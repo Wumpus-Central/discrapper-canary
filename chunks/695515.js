@@ -23,8 +23,8 @@ let c = null,
     C = [],
     O = [],
     R = null,
-    y = null,
     L = null,
+    y = null,
     b = null,
     D = {},
     v = {},
@@ -71,8 +71,8 @@ function x() {
         (C = []),
         (O = []),
         (R = null),
-        (y = null),
         (L = null),
+        (y = null),
         (b = null),
         (D = {}),
         (v = {}));
@@ -166,8 +166,8 @@ function $(e) {
         (C = _),
         (O = E),
         (R = A),
-        (y = f),
-        (L = h ?? null),
+        (L = f),
+        (y = h ?? null),
         (b = I ?? null),
         (P = i ?? null),
         (g = !1),
@@ -213,8 +213,8 @@ function q(e) {
         (g = !1),
         (S = l.default.fromTimestamp(Date.now())),
         (R = _),
-        (y = E),
-        (L = h ?? null),
+        (L = E),
+        (y = h ?? null),
         (b = I ?? null));
 }
 function Q(e) {
@@ -393,7 +393,7 @@ class es extends r.A {
         return R;
     }
     getTotalSpendCurrency() {
-        return y;
+        return L;
     }
     getTotalGiftValue() {
         let e = null,
@@ -407,7 +407,7 @@ class es extends r.A {
         return n && null != e ? { amount: t, currency: e } : null;
     }
     getSpendingLimit() {
-        return L;
+        return y;
     }
     getMonthlyPurchases() {
         return b;

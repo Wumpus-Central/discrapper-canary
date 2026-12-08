@@ -1,4 +1,4 @@
-n.d(t, { r: () => L });
+n.d(t, { r: () => y });
 var i = n(115560),
     r = n(323889),
     a = n(69114),
@@ -83,8 +83,8 @@ function R(e) {
             shouldExtendSession: N,
             adUser: O,
             questContentPosition: R,
-            questContentRowIndex: y,
-            trackGuildAndChannelMetadata: L,
+            questContentRowIndex: L,
+            trackGuildAndChannelMetadata: y,
         } = e,
         b = {
             min_view_time_seconds: m,
@@ -151,14 +151,14 @@ function R(e) {
             })(t),
             impression_id: i,
             is_quest_enrollment_blocked: S,
-            ...(0, o.fF)(t, R, y),
+            ...(0, o.fF)(t, R, L),
         };
     if (e.adCreativeType === r.p.QUEST) {
         let t = e.adCreativeId;
         (0, l.av)({
             event: C.HAw.QUEST_CONTENT_VIEWED,
             questId: t,
-            trackGuildAndChannelMetadata: L,
+            trackGuildAndChannelMetadata: y,
             shouldExtendSession: N,
             sourceQuestContent: n,
             properties: {
@@ -176,16 +176,16 @@ function R(e) {
         noFillDecision: e.noFillDecision,
         relatedQuestId: e.relatedQuestId,
         adCreativeType: e.adCreativeType,
-        trackGuildAndChannelMetadata: L,
+        trackGuildAndChannelMetadata: y,
         shouldExtendSession: N,
         sourceQuestContent: n,
         properties: { ...b },
     });
 }
-function y(e) {
+function L(e) {
     (0, m.L)().error("captureAdUserAction failed to report an ad user action", e);
 }
-function L(e) {
+function y(e) {
     try {
         switch (e.type) {
             case N.F.END_CONTENT_LOAD:
@@ -254,12 +254,12 @@ function L(e) {
                         return;
                     }
                     await O(e);
-                })(e).catch(y);
+                })(e).catch(L);
                 break;
             case N.F.CLICK_EXTERNAL_ADVERTISER_CTA:
                 (async function (e) {
                     await O(e);
-                })(e).catch(y);
+                })(e).catch(L);
                 break;
             case N.F.VIEW_INTERNAL_SURFACE_IMPRESSION:
                 (async function (e) {
@@ -274,12 +274,12 @@ function L(e) {
                         return;
                     }
                     R(e);
-                })(e).catch(y);
+                })(e).catch(L);
                 break;
             case N.F.VIEW_EXTERNAL_PAID_AD_PLACEMENT_IMPRESSION:
                 R(e);
         }
     } catch (e) {
-        y(e);
+        L(e);
     }
 }

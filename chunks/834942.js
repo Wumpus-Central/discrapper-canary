@@ -39,7 +39,7 @@ function I(e) {
         C = !1,
         O = !1,
         R = 0,
-        y = 0;
+        L = 0;
     if (A && !l.isPhoneVerified()) {
         let e = !1;
         if (null != m) {
@@ -55,19 +55,19 @@ function I(e) {
         }
         !e &&
             ((R = +l.createdAt + 6e4 * _.$8o.ACCOUNT_AGE - Date.now()),
-            (y = +r.joinedAt + 6e4 * _.$8o.MEMBER_AGE - Date.now()),
+            (L = +r.joinedAt + 6e4 * _.$8o.MEMBER_AGE - Date.now()),
             (T = r.verificationLevel >= _.PvD.LOW && !l.isClaimed()),
             l.isStaff() ||
                 ((S = r.verificationLevel >= _.PvD.LOW && !l.verified),
                 (N = r.verificationLevel >= _.PvD.VERY_HIGH),
                 (C = r.verificationLevel >= _.PvD.MEDIUM && R > 0),
-                (O = r.verificationLevel >= _.PvD.HIGH && y > 0)));
+                (O = r.verificationLevel >= _.PvD.HIGH && L > 0)));
     }
-    let L = [];
-    (O && L.push(y),
-        C && L.push(R),
-        L.length > 0 &&
-            (n = setTimeout(() => a.h.dispatch({ type: "GUILD_VERIFICATION_CHECK", guildId: e }), Math.max(...L))),
+    let y = [];
+    (O && y.push(L),
+        C && y.push(R),
+        y.length > 0 &&
+            (n = setTimeout(() => a.h.dispatch({ type: "GUILD_VERIFICATION_CHECK", guildId: e }), Math.max(...y))),
         (h[e] = {
             notClaimed: T,
             notEmailVerified: S,
@@ -78,7 +78,7 @@ function I(e) {
             verificationRole: t,
             canChat: !(T || S || N || C || O || g),
             accountDeadline: new Date(Date.now() + R),
-            memberDeadline: new Date(Date.now() + y),
+            memberDeadline: new Date(Date.now() + L),
             timeoutRef: n,
         }));
 }

@@ -36,34 +36,34 @@ class T extends s.A {
             S = c.A.getGuild(e.guildId),
             [N, C] = (0, I.Ay)(p.jQ.PRESET_DOCUMENTS, T, S?.premiumTier) ?? [p.on.RESOLUTION_SOURCE, p.kn.FPS_5],
             [O, R] = (0, I.Ay)(p.jQ.PRESET_VIDEO, T, S?.premiumTier, e.guildId) ?? [p.on.RESOLUTION_720, p.kn.FPS_30],
-            y = null;
+            L = null;
         if (
             (s.entropy < 10 && (i.resolution !== N || i.fps !== C)
                 ? (m.info("Low entropy average, switching to screenshare preset."),
-                  (y = {
+                  (L = {
                       qualityOptions: { preset: p.jQ.PRESET_AUTO, resolution: N, frameRate: C },
                       context: r.x.STREAM,
                   }))
                 : s.entropy > 20 &&
                   (i.resolution !== O || i.fps !== R) &&
                   (m.info("High entropy average, switching to video preset."),
-                  (y = {
+                  (L = {
                       qualityOptions: { preset: p.jQ.PRESET_AUTO, resolution: O, frameRate: R },
                       context: r.x.STREAM,
                   })),
-            null != y)
+            null != L)
         ) {
             if (null != n.desktopSource)
-                y.desktopSettings = { sourceId: n.desktopSource.id, sound: i.soundshareEnabled };
+                L.desktopSettings = { sourceId: n.desktopSource.id, sound: i.soundshareEnabled };
             else {
                 if (null == n.cameraSource) return;
-                y.cameraSettings = {
+                L.cameraSettings = {
                     videoDeviceGuid: n.cameraSource.videoDeviceGuid,
                     audioDeviceGuid: n.cameraSource.audioDeviceGuid,
                     sound: i.soundshareEnabled,
                 };
             }
-            (t.autoQualityChange(), a.default.setGoLiveSource(y));
+            (t.autoQualityChange(), a.default.setGoLiveSource(L));
         }
     }
     handlePostConnectionOpen() {

@@ -74,12 +74,12 @@ function R(e) {
     let { channelId: t, messages: n } = e;
     (T.add(t), n.forEach((e) => N(e, !0)));
 }
-function y(e) {
+function L(e) {
     let { firstMessages: t } = e;
     if (null == t) return !1;
     t?.forEach((e) => N(e));
 }
-class L extends a.Ay.Store {
+class y extends a.Ay.Store {
     static displayName = "GiftCodeStore";
     initialize() {
         this.waitFor(u.default);
@@ -121,7 +121,7 @@ class L extends a.Ay.Store {
         return h;
     }
 }
-let b = new L(l.h, {
+let b = new y(l.h, {
     CONNECTION_OPEN: function () {
         return (T.clear(), !1);
     },
@@ -217,8 +217,8 @@ let b = new L(l.h, {
             i = A.get(n);
         null != i && A.set(n, i.set("uses", Math.max(i.uses, t)));
     },
-    LOAD_THREADS_SUCCESS: y,
-    LOAD_ARCHIVED_THREADS_SUCCESS: y,
+    LOAD_THREADS_SUCCESS: L,
+    LOAD_ARCHIVED_THREADS_SUCCESS: L,
     LOAD_FORUM_POSTS: function (e) {
         let { threads: t } = e;
         Object.values(t).map((e) => {

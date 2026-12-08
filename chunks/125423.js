@@ -246,9 +246,9 @@ var S = n(566980),
     O = n(786300);
 n(205816);
 var R = n(462180);
-function y(e, t) {
+function L(e, t) {
     if ((0, R.x)(e, t)) return !0;
-    if (L(e) && L(t)) {
+    if (y(e) && y(t)) {
         let n = Object.keys(e);
         if (n.length !== Object.keys(t).length) return !1;
         for (let i of n) if (!Object.hasOwn(t, i) || !(0, R.x)(e[i], t[i])) return !1;
@@ -256,7 +256,7 @@ function y(e, t) {
     }
     return !1;
 }
-function L(e) {
+function y(e) {
     if ("object" != typeof e || null == e) return !1;
     let t = Object.getPrototypeOf(e);
     return t === Object.prototype || null === t;
@@ -330,7 +330,7 @@ var ee = n(442467),
     eu = n(860841);
 let [e_, eE] = (0, O.A)();
 function eA(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : y;
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L;
     return eE()(e, t);
 }
 function ef(e) {
@@ -1141,5 +1141,5 @@ function ef(e) {
             readySlideId: null,
             setReadySlideId: (t) => e({ readySlideId: t ?? null }),
         };
-    }, y);
+    }, L);
 }

@@ -22,8 +22,8 @@ var l = n(477900),
     y = n(409626),
     b = n(422069),
     _ = n(652215),
-    j = n(624458),
-    v = n(821124),
+    v = n(624458),
+    j = n(821124),
     T = n(202384),
     N = n(513461),
     M = n(709977),
@@ -149,7 +149,7 @@ class eu extends i.PureComponent {
                 subtitle: L.intl.string(L.t["13tjTU"]),
                 variant: "primary",
                 confirmText: L.intl.string(L.t["cY+Oob"]),
-                onConfirm: () => j.A.removeGuildJoinRequest(e.id),
+                onConfirm: () => v.A.removeGuildJoinRequest(e.id),
             });
     };
     handleViewApplicationRejection = () => {
@@ -226,9 +226,9 @@ class eu extends i.PureComponent {
     renderMemberVerificationSuccessModal = () => {
         let { guild: e, guildJoinRequest: t } = this.props,
             n = t?.applicationStatus === N.B5.APPROVED;
-        if (null == e || null == t || !n || (0, v.NK)(t)) return null;
+        if (null == e || null == t || !n || (0, j.NK)(t)) return null;
         function i() {
-            null != e && null != t && j.A.ackUserGuildJoinRequest(e.id, t.joinRequestId);
+            null != e && null != t && v.A.ackUserGuildJoinRequest(e.id, t.joinRequestId);
         }
         return (0, l.jsx)(h.aF, {
             renderModal: (t) => (0, l.jsx)(P, { ...t, onAccept: i, guild: e }),
@@ -258,8 +258,8 @@ class eu extends i.PureComponent {
                 isStaff: S,
                 guildJoinRequest: y,
                 showLinkedLobbyApplicationLoadingIndicator: b,
-                requiredLinkedLobbyApplication: j,
-                shouldRelaunchLinkedLobbyApplication: v,
+                requiredLinkedLobbyApplication: v,
+                shouldRelaunchLinkedLobbyApplication: j,
                 pendingGameProfileReturn: T,
                 guild: M,
             } = this.props,
@@ -304,7 +304,7 @@ class eu extends i.PureComponent {
                 ? ((k.message = L.intl.format(L.t.HbivnU, { roleName: `@${E.name}` })),
                   null === E.tags.guild_connections &&
                       ((k.buttonText = L.intl.string(L.t["6Ge2LG"])), (k.onButtonClick = () => (0, x.b)(E, M.id))))
-                : b || null == j
+                : b || null == v
                   ? i && !S
                       ? ((k.message = L.intl.string(L.t["2dThMM"])),
                         (k.buttonText = L.intl.string(L.t["50gfOv"])),
@@ -320,14 +320,14 @@ class eu extends i.PureComponent {
                             ? ((k.message = L.intl.formatToPlainString(L.t["2JA2GH"], { min: _.$8o.ACCOUNT_AGE })),
                               (k.countdown = c))
                             : null != T && ed(k, T)
-                  : ((k.imageSrc = j.getIconURL(er.iu.SMALL) ?? void 0),
-                    v
-                        ? (k.message = L.intl.format(L.t["SU2mY/"], { name: j.name }))
-                        : ((k.message = L.intl.format(L.t.EvDn1D, { name: j.name })),
-                          null != j.connectionEntrypointUrl &&
+                  : ((k.imageSrc = v.getIconURL(er.iu.SMALL) ?? void 0),
+                    j
+                        ? (k.message = L.intl.format(L.t["SU2mY/"], { name: v.name }))
+                        : ((k.message = L.intl.format(L.t.EvDn1D, { name: v.name })),
+                          null != v.connectionEntrypointUrl &&
                               ((k.buttonText = L.intl.string(L.t.S0W8Z5)),
                               (k.onButtonClick = () => {
-                                  window.open(j.connectionEntrypointUrl, "_blank");
+                                  window.open(v.connectionEntrypointUrl, "_blank");
                               }))));
         return (0, l.jsx)(m.Y, {
             targetElementRef: this.textAreaContainerRef,
@@ -382,8 +382,8 @@ function eh(e) {
         E = (0, r.bG)([R.A], () => R.A.getRequest(s)),
         {
             showLinkedLobbyApplicationLoadingIndicator: x,
-            requiredLinkedLobbyApplication: j,
-            shouldRelaunchLinkedLobbyApplication: v,
+            requiredLinkedLobbyApplication: v,
+            shouldRelaunchLinkedLobbyApplication: j,
         } = (0, es.A)(t.linkedLobby),
         T = (function (e) {
             let { channelId: t } = e,
@@ -428,8 +428,8 @@ function eh(e) {
             guildJoinRequestStatus: E?.applicationStatus ?? N.B5.STARTED,
             guildJoinRequest: E,
             showLinkedLobbyApplicationLoadingIndicator: x,
-            requiredLinkedLobbyApplication: j,
-            shouldRelaunchLinkedLobbyApplication: v,
+            requiredLinkedLobbyApplication: v,
+            shouldRelaunchLinkedLobbyApplication: j,
             useReducedMotion: C.Ay.useReducedMotion,
             isStaff: m,
             pendingGameProfileReturn: T,

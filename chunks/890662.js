@@ -23,8 +23,8 @@ var i,
     C = n(111162),
     O = n(129230),
     R = n(353835),
-    y = n(927813),
-    L = n(723702),
+    L = n(927813),
+    y = n(723702),
     b = n(856383),
     D = n(175306);
 (n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162));
@@ -998,7 +998,7 @@ let el = new (class {
     }),
     ed = (function () {
         let e;
-        if (L.isPlatformEmbedded) {
+        if (y.isPlatformEmbedded) {
             try {
                 e = P.Ay.requireModule("discord_erlpack");
             } catch {
@@ -1134,23 +1134,23 @@ let eC = Object.freeze({
         count_dispatches_left_after_yield: [0, 0],
         count_initial_dispatches_length: [0, 0],
     }),
-    ey = Object.freeze({
+    eL = Object.freeze({
         longer_dispatch: 0,
         exceeded_max_consecutive_flushes: 0,
         fired_due_to_max_timeout: 0,
         skip_idle_callback_due_to_backgrounded: 0,
     });
-class eL {
+class ey {
     _timeTracking = (0, eg.cloneDeep)(eC);
     _timingStats = (0, eg.cloneDeep)(eO);
     _measurements = (0, eg.cloneDeep)(eR);
-    _eventCounts = (0, eg.cloneDeep)(ey);
+    _eventCounts = (0, eg.cloneDeep)(eL);
     _enabled = !1;
     reset() {
         ((this._timeTracking = (0, eg.cloneDeep)(eC)),
             (this._timingStats = (0, eg.cloneDeep)(eO)),
             (this._measurements = (0, eg.cloneDeep)(eR)),
-            (this._eventCounts = (0, eg.cloneDeep)(ey)));
+            (this._eventCounts = (0, eg.cloneDeep)(eL)));
     }
     clearTime(e) {
         this._timeTracking[e] = null;
@@ -1248,7 +1248,7 @@ class ew {
     _isBackgrounded = !1;
     _enableRequestIdleCallback = !0;
     _criticalWorkScheduled = !1;
-    telemetry = new eL();
+    telemetry = new ey();
     _logger = eU;
     _trackAppBackgrounded(e) {
         this._isBackgrounded === e ||
@@ -2090,9 +2090,9 @@ function tl(e) {
     ts = e;
 }
 function to() {}
-let td = 30 * y.A.Millis.SECOND,
-    tc = 3 * y.A.Millis.MINUTE,
-    tu = +y.A.Millis.MINUTE;
+let td = 30 * L.A.Millis.SECOND,
+    tc = 3 * L.A.Millis.MINUTE,
+    tu = +L.A.Millis.MINUTE;
 function t_(e) {
     return null == e ? 0 : "string" == typeof e ? e.length : e.byteLength;
 }
@@ -2484,7 +2484,7 @@ class tA extends eQ {
         }
     }
     _tryDetectInvalidIOSToken(e, t, n) {
-        (0, L.un)() &&
+        (0, y.un)() &&
             null != this.token &&
             1001 === e &&
             "Stream end encountered" === t &&

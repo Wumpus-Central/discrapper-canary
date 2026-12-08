@@ -24,8 +24,8 @@ var u = n(343328),
     C = n(927813),
     O = n(679164),
     R = n(326337),
-    y = n(652215),
-    L = n(746080),
+    L = n(652215),
+    y = n(746080),
     b = n(792996);
 let D = 10 * C.A.Millis.SECOND,
     v = new _.A("MessageManager");
@@ -42,10 +42,10 @@ function P(e) {
         fetchKey: h,
         useNativeMessagePrefetch: I,
     } = e;
-    if (null == n || (0, L.jq)(n)) return;
+    if (null == n || (0, y.jq)(n)) return;
     let p,
         S = m.A.getChannel(n);
-    if (S?.type === y.rbe.GUILD_STORE || (S?.type != null && y.kvI.GUILD_THREADS_ONLY.has(S.type))) return;
+    if (S?.type === L.rbe.GUILD_STORE || (S?.type != null && L.kvI.GUILD_THREADS_ONLY.has(S.type))) return;
     let N = c.A.getOrCreate(n);
     (N.some(O.$r) &&
         (v.log("Found expired attachment link, clearing messages"), c.A.clear(n), (N = c.A.getOrCreate(n))),
@@ -128,7 +128,7 @@ let M = 90 * C.A.Millis.DAY,
     U = "viewedThreadIds";
 function w(e) {
     let t = (0, A.B)((0, f.JK)().location.pathname, {
-        path: y.BVt.CHANNEL(":guild", ":channel", ":message"),
+        path: L.BVt.CHANNEL(":guild", ":channel", ":message"),
         exact: !0,
     });
     return { channelId: e, messageId: t?.params?.message };
@@ -180,7 +180,7 @@ function H() {
 }
 function j(e) {
     let { guildId: t, channelId: n, context: i } = e;
-    i === y.QCW && (P({ guildId: t, channelId: n }), V(t, n));
+    i === L.QCW && (P({ guildId: t, channelId: n }), V(t, n));
 }
 function W(e) {
     let { channel: t, messageId: n } = e,
@@ -190,7 +190,7 @@ function W(e) {
 function Y(e) {
     let { response: t } = e;
     if (null == t || null == t.body) return null;
-    if (t.body.code === y.t02.CHANNEL_FOLLOWING_EDIT_RATE_LIMITED) {
+    if (t.body.code === L.t02.CHANNEL_FOLLOWING_EDIT_RATE_LIMITED) {
         let e = t.body.retry_after;
         null != e &&
             s.A.show({

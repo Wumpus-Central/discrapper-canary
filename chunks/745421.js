@@ -32,13 +32,13 @@ function A(e) {
               graphic: (0, i.jsx)(d.A, { size: 32, sticker: (0, u.Id)(t), disableAnimation: !0 }),
           };
 }
-let x = l.memo(function (e) {
+let y = l.memo(function (e) {
     let { stickersGrid: t, channel: n, currentUser: l, className: a } = e,
         u = r.bM.useStore((e) => e.inspectedExpressionPosition),
         m = null == u.source ? null : (t[u.rowIndex]?.[u.columnIndex] ?? null),
         { item: f, isClosing: p } = (0, g.A)(m),
-        x = f?.type === c.op.STICKER ? f.sticker : null,
-        y = (0, E.A)(x);
+        y = f?.type === c.op.STICKER ? f.sticker : null,
+        x = (0, E.A)(y);
     if (null == f) return null;
     if (f.type === c.op.CREATE_STICKER)
         return (0, i.jsx)(h.A, {
@@ -50,18 +50,18 @@ let x = l.memo(function (e) {
             }),
             titlePrimary: f.name,
         });
-    if (null == x) return null;
-    let { graphic: _, title: j } = A(x),
-        N = (0, o.W$)(x, l, n) !== o.Ux.SENDABLE;
+    if (null == y) return null;
+    let { graphic: _, title: j } = A(y),
+        C = (0, o.W$)(y, l, n) !== o.Ux.SENDABLE;
     return (0, i.jsx)(h.A, {
         className: a,
         isClosing: p,
-        graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: x, disableAnimation: !0 }),
+        graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: y, disableAnimation: !0 }),
         graphicSecondary: _,
-        titlePrimary: x.name,
+        titlePrimary: y.name,
         titleSecondary: j,
-        isLocked: N,
-        glowColors: y,
+        isLocked: C,
+        glowColors: x,
     });
 });
-n.d(t, {}, { A: x, s: A });
+n.d(t, {}, { A: y, s: A });

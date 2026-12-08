@@ -86,8 +86,8 @@ var I = n(419490),
     C = n(46653),
     O = n(734057),
     R = n(877717),
-    y = n(24898),
-    L = n(544180),
+    L = n(24898),
+    y = n(544180),
     b = n(495867),
     D = n(873985),
     v = n(129230),
@@ -392,12 +392,12 @@ class W extends A.A {
                 e === U.S7L.RTC_CONNECTED &&
                     (this._connection?.on(
                         d.yq.ScreenshareFinish,
-                        (e, t, n, i, r, a, s, l, o, d, c, u, _, E, A, f, h, I, p, m, S, N, C, O, R, y) => {
-                            let L = this.analyticsContext.getStreamApplicationFromHistory(
+                        (e, t, n, i, r, a, s, l, o, d, c, u, _, E, A, f, h, I, p, m, S, N, C, O, R, L) => {
+                            let y = this.analyticsContext.getStreamApplicationFromHistory(
                                 this.screenshareFinishedCount,
                             );
                             this.screenshareFinishedCount++;
-                            let { gameName: b, gameId: D, exe: M, distributor: w } = (0, g.wH)(L),
+                            let { gameName: b, gameId: D, exe: M, distributor: w } = (0, g.wH)(y),
                                 G = this.getMediaSessionId(),
                                 x = this.getRTCConnectionId(),
                                 k = (d ?? 0) + (c ?? 0) + (u ?? 0) + (_ ?? 0) + (E ?? 0);
@@ -412,7 +412,7 @@ class W extends A.A {
                                                   gpu_memory: g.gpu_memory,
                                               }
                                             : null,
-                                    L =
+                                    y =
                                         (e ?? 0) +
                                         (t ?? 0) +
                                         (n ?? 0) +
@@ -443,7 +443,7 @@ class W extends A.A {
                                     quartz_frames: f,
                                     screencapturekit_frames: m,
                                     go_live_camera_frames: p,
-                                    total_frames: L,
+                                    total_frames: y,
                                     total_frames_unique: k,
                                     desktop_capturer_type: h,
                                     media_session_id: G,
@@ -464,14 +464,14 @@ class W extends A.A {
                                     target_window_elevated: C,
                                     pipewire_frames: O,
                                     x11_frames: R,
-                                    videohook_backend: y,
+                                    videohook_backend: L,
                                     ...T,
                                 });
                             });
                         },
                     ),
                     this._connection?.on(d.yq.SoundshareAttached, () => {
-                        let e = y.Ay.getGoLiveSource();
+                        let e = L.Ay.getGoLiveSource();
                         e?.desktopSource != null &&
                             v.default.track(U.HAw.SOUNDSHARE_ATTACHED, {
                                 ...(0, F.A)(e?.desktopSource),
@@ -480,11 +480,11 @@ class W extends A.A {
                     }),
                     this._connection?.on(d.yq.SoundshareFailed, (e) => {
                         let { failureCode: t, failureReason: n, willRetry: i } = e,
-                            r = y.Ay.getGoLiveSource();
+                            r = L.Ay.getGoLiveSource();
                         this.reportSoundshareFailure(r?.desktopSource, t, n, i);
                     }),
                     this._connection?.on(d.yq.SoundshareSpeaking, () => {
-                        let e = y.Ay.getGoLiveSource();
+                        let e = L.Ay.getGoLiveSource();
                         e?.desktopSource != null &&
                             (v.default.track(U.HAw.SOUNDSHARE_TRANSMITTING, {
                                 ...(0, F.A)(e?.desktopSource),
@@ -494,7 +494,7 @@ class W extends A.A {
                                 c.h.dispatch({ type: "MEDIA_ENGINE_SOUNDSHARE_TRANSMITTING" }));
                     }),
                     this._connection?.on(d.yq.SoundshareTrace, (e) => {
-                        let t = y.Ay.getGoLiveSource();
+                        let t = L.Ay.getGoLiveSource();
                         switch ((this.soundshareStats.traceEvent(t?.desktopSource?.soundshareSession, e), e.type)) {
                             case "soundshare_attach_requested":
                                 this.errorTimer.start(H, () => {
@@ -681,7 +681,7 @@ class W extends A.A {
     getSoundshareAnalyticsProperties() {
         return {
             rtc_connection_id: this.getRTCConnectionId(),
-            soundshare_experimental: y.Ay.getExperimentalSoundshare(),
+            soundshare_experimental: L.Ay.getExperimentalSoundshare(),
         };
     }
     trackVideoStartStats() {
@@ -689,9 +689,9 @@ class W extends A.A {
         v.default.track(U.HAw.VIDEO_STREAM_STARTED, {
             ...this.getStreamAnalyticsProperties(),
             ...e,
-            connection_type: L.A.getType(),
-            effective_connection_speed: L.A.getEffectiveConnectionSpeed(),
-            service_provider: L.A.getServiceProvider(),
+            connection_type: y.A.getType(),
+            effective_connection_speed: y.A.getEffectiveConnectionSpeed(),
+            service_provider: y.A.getServiceProvider(),
             duration_go_live_modal: this.analyticsContext.goLiveModalDurationMs,
             source_location_stack: this.analyticsContext.analyticsLocations,
         });
@@ -723,9 +723,9 @@ class W extends A.A {
                         channel_type: i,
                         max_viewers: this.analyticsContext.maxViewers,
                         hostname: this.hostname,
-                        hardware_enabled: y.Ay.getHardwareEncoding(),
+                        hardware_enabled: L.Ay.getHardwareEncoding(),
                         device_performance_class: this.isOwner ? (0, m.A)() : null,
-                        soundshare_experimental: y.Ay.getExperimentalSoundshare(),
+                        soundshare_experimental: L.Ay.getExperimentalSoundshare(),
                         quality_preset: S.A.getState().preset,
                         discord_is_elevated: P.A.getDiscordIsElevated(),
                     });
@@ -747,7 +747,7 @@ class W extends A.A {
                         channel_type: i,
                         max_viewers: this.analyticsContext.maxViewers,
                         hostname: this.hostname,
-                        hardware_enabled: y.Ay.getHardwareEncoding(),
+                        hardware_enabled: L.Ay.getHardwareEncoding(),
                         device_performance_class: this.isOwner ? (0, m.A)() : null,
                     });
             }),
@@ -802,7 +802,7 @@ function ea() {
 }
 class es extends o.Ay.Store {
     initialize() {
-        this.waitFor(C.default, y.Ay, b.A, u.Ay);
+        this.waitFor(C.default, L.Ay, b.A, u.Ay);
     }
     static displayName = "StreamRTCConnectionStore";
     getRTCConnections() {
@@ -815,7 +815,7 @@ class es extends o.Ay.Store {
         return ei[e];
     }
     getQuality(e) {
-        return (0, K.A)(y.Ay) && null != e ? (ei[e]?.quality ?? U.bFR.UNKNOWN) : U.bFR.UNKNOWN;
+        return (0, K.A)(L.Ay) && null != e ? (ei[e]?.quality ?? U.bFR.UNKNOWN) : U.bFR.UNKNOWN;
     }
     getMediaSessionId(e) {
         if (null == e) return null;
@@ -876,7 +876,7 @@ class es extends o.Ay.Store {
 }
 let el = new es(
     c.h,
-    !y.Ay.isSupported() || __OVERLAY__
+    !L.Ay.isSupported() || __OVERLAY__
         ? {}
         : {
               CONNECTION_OPEN: function (e) {

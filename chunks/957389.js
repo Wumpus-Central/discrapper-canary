@@ -48,22 +48,22 @@ function m(e) {
             isGift: C,
             initialPlanId: O = null,
             shouldDisallowPlanSelection: R = !1,
-            children: y,
+            children: L,
         } = e,
-        L = (0, r.bG)([u.default], () => u.default.getCurrentUser()),
+        y = (0, r.bG)([u.default], () => u.default.getCurrentUser()),
         b = (0, r.bG)([_.A], () => _.A.getPremiumTypeSubscription()),
         { analyticsLocations: D } = (0, s.Ay)(),
         v = (0, E.V)(),
         P = !C && null != v && null != A && I.kb[v.trialId].skus.includes(A);
-    return y({
+    return L({
         onClick: function (e) {
-            if ((e.preventDefault(), null == L))
+            if ((e.preventDefault(), null == y))
                 return void (0, o.pX)(p.BVt.LOGIN, { source: "premium_subscribe_button" });
             if ((t?.(e), b?.status === p.Dmq.ACCOUNT_HOLD)) {
                 ((0, l.xf)(), (0, c.openUserSettings)(d.X.NITRO_PANEL), m?.(!1));
                 return;
             }
-            if (!L.isClaimed())
+            if (!y.isClaimed())
                 return void (0, a.mM)(async () => {
                     let { default: e } = await Promise.all([n.e(671464), n.e(112206), n.e(709998), n.e(480388)]).then(
                         n.bind(n, 195759),
@@ -73,7 +73,7 @@ function m(e) {
                         return (0, i.jsx)(e, { ...r, onClose: n });
                     };
                 });
-            if (!L.verified)
+            if (!y.verified)
                 return void (0, a.mM)(async () => {
                     let { default: e } = await Promise.all([n.e(928873), n.e(874913), n.e(112206), n.e(590406)]).then(
                         n.bind(n, 661925),

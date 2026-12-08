@@ -14,8 +14,8 @@ var r,
     j = n(34457),
     f = n(317525),
     N = n(111613),
-    p = n(403362),
-    A = n(488926),
+    A = n(403362),
+    p = n(488926),
     I = n(555337),
     b = n(927573),
     S = n(652215),
@@ -138,7 +138,7 @@ let W = o().debounce(() => {
         e && $.emitChange());
 }, 500);
 function X(e, t) {
-    let n = t.map((t) => e.get(t)).filter(p.Vq),
+    let n = t.map((t) => e.get(t)).filter(A.Vq),
         i = new Set(t);
     e.forEach((e, t) => {
         i.has(t) || n.push(e);
@@ -260,7 +260,7 @@ let $ = new Q(
               GUILD_SETTINGS_ROLES_SORT_UPDATE: function (e) {
                   let { roles: t } = e;
                   if (null != L && t.length !== L.length) return !1;
-                  ((L = t.map((e) => q(e)).filter(p.Vq)), (G = !0), W());
+                  ((L = t.map((e) => q(e)).filter(A.Vq)), (G = !0), W());
               },
               GUILD_SETTINGS_ROLES_UPDATE_PERMISSIONS: function (e) {
                   let { id: t, flag: n, allow: i } = e,
@@ -277,7 +277,7 @@ let $ = new Q(
               GUILD_SETTINGS_ROLES_CLEAR_PERMISSIONS: function (e) {
                   let { id: t } = e,
                       n = q(t);
-                  return null != n && K(n, { permissions: A.x3 });
+                  return null != n && K(n, { permissions: p.x3 });
               },
               GUILD_SETTINGS_ROLES_UPDATE_NAME: function (e) {
                   let { id: t, name: n } = e,

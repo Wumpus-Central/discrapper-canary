@@ -27,8 +27,8 @@ var g = n(815807),
     C = n(734057),
     O = n(72314),
     R = n(808728),
-    y = n(696451),
-    L = n(71393),
+    L = n(696451),
+    y = n(71393),
     b = n(576705),
     D = n(994500),
     v = n(309010),
@@ -160,7 +160,7 @@ function z(e) {
 class X extends l.Ay.Store {
     static displayName = "MessageStore";
     initialize() {
-        (this.waitFor(N.default, C.A, O.A, I.A, R.A, y.Ay, L.A, h.A, T.default, b.A, D.A, v.Ay, P.A, M.default),
+        (this.waitFor(N.default, C.A, O.A, I.A, R.A, L.Ay, y.A, h.A, T.default, b.A, D.A, v.Ay, P.A, M.default),
             this.syncWith([h.A], () => {}));
     }
     getMessages(e) {

@@ -19,8 +19,8 @@ n.d(t, {
     CI: () => D,
     ZV: () => C,
     Ko: () => O,
-    EM: () => L,
-    qh: () => y,
+    EM: () => y,
+    qh: () => L,
     fP: () => v,
     eA: () => U,
     kL: () => $,
@@ -120,8 +120,8 @@ let S = new Set([A.L.NITRO_2_POINT_0_CTA, A.L.ORBS_MULTIPLIER_QUEST, A.L.XBOX_GA
     C = { tension: 900, friction: 45, clamp: !0 },
     O = { tension: 360, friction: 30, clamp: !0 };
 var R = (((r = {}).CONSOLE = "CONSOLE"), (r.DESKTOP = "DESKTOP"), r),
-    y = (((a = {}).IN_GAME = "in_game"), (a.WEB = "web"), a);
-let L = 2640 / 740,
+    L = (((a = {}).IN_GAME = "in_game"), (a.WEB = "web"), a);
+let y = 2640 / 740,
     b = (function (e) {
         let { apiBaseUrl: t, pageHost: n, isDevelopmentBuild: i, isLocalBackend: r } = e,
             a = r || -1 !== t.indexOf("localhost") || -1 !== t.indexOf("127.0.0.1"),

@@ -21,15 +21,15 @@ let I = new Set(),
     C = null,
     O = null,
     R = o.w.get(h.t0) || !1;
-function y(e) {
+function L(e) {
     let t = e.getGuildId(),
         n = { ...e.permissionOverwrites };
     return (null != t && null == n[t] && (n[t] = _.xT(t)), n);
 }
-function L() {
+function y() {
     if (((S = E.A.getChannel()), (N = E.A.getCategory()), null == S)) return !1;
     let e = S.getGuildId();
-    ((T = g = y(S)),
+    ((T = g = L(S)),
         null == g[C] && (C = e),
         (r = null != N),
         (i = _.r(S, N, (0, c.GY)(S))),
@@ -84,9 +84,9 @@ let D = new b(d.h, {
     CHANNEL_SETTINGS_SET_SECTION: function (e) {
         let { section: t } = e;
         if (null != S || t !== f.p_A.PERMISSIONS) return !1;
-        L();
+        y();
     },
-    CHANNEL_SETTINGS_PERMISSIONS_INIT: L,
+    CHANNEL_SETTINGS_PERMISSIONS_INIT: y,
     CHANNEL_SETTINGS_PERMISSIONS_UPDATE_PERMISSION: function (e) {
         let { id: t, allow: n, deny: r } = e,
             a = g?.[t];
@@ -107,7 +107,7 @@ let D = new b(d.h, {
         }
     },
     CHANNEL_SETTINGS_INIT: function () {
-        E.A.getSection() === f.p_A.PERMISSIONS && L();
+        E.A.getSection() === f.p_A.PERMISSIONS && y();
     },
     CHANNEL_SETTINGS_CLOSE: function () {
         ((p = f.XlH.CLOSED),
@@ -131,7 +131,7 @@ let D = new b(d.h, {
                     N = E.A.getCategory();
                     let t = S.getGuildId();
                     if (null == t) return !1;
-                    T = y(S);
+                    T = L(S);
                     let n = {};
                     return (
                         I.forEach((e) => {
@@ -152,7 +152,7 @@ let D = new b(d.h, {
     },
     CHANNEL_SETTINGS_PERMISSIONS_SAVE_SUCCESS: function (e) {
         let { silent: t } = e;
-        t ? (p = f.XlH.OPEN) : ((p = f.XlH.CLOSED), L());
+        t ? (p = f.XlH.OPEN) : ((p = f.XlH.CLOSED), y());
     },
     CHANNEL_SETTINGS_PERMISSIONS_SET_ADVANCED_MODE: function (e) {
         let { advancedMode: t } = e;

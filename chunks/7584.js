@@ -123,10 +123,10 @@ function O(e) {
     return null != t ? C(t) : null;
 }
 let R = new Map();
-function y(e) {
+function L(e) {
     return E.test(e);
 }
-function L(e) {
+function y(e) {
     let t = S(e)?.names[0];
     return null != t ? { type: "emoji", surrogate: e, emojiName: `:${t}:` } : { type: "text", text: e };
 }
@@ -134,7 +134,7 @@ let b = String.fromCodePoint(917631),
     D = String.fromCodePoint(127988),
     v = /^[\u{E0061}-\u{E007A}]$/u;
 function P(e, t) {
-    if (!0 !== t && !y(e)) return [{ type: "text", text: e }];
+    if (!0 !== t && !L(e)) return [{ type: "text", text: e }];
     let n = "",
         i = [],
         r = e.match(A) ?? [];
@@ -145,12 +145,12 @@ function P(e, t) {
             else if (v.test(t)) {
                 n += t;
                 continue;
-            } else (i.push(L(n)), (n = ""));
+            } else (i.push(y(n)), (n = ""));
         else if (t === D) {
             n = t;
             continue;
         }
-        let a = L(t);
+        let a = y(t);
         if (i.length > 0) {
             let e = i[i.length - 1];
             if ("text" === a.type && "text" === e.type) {
@@ -160,7 +160,7 @@ function P(e, t) {
         }
         i.push(a);
     }
-    return (null != n && "" !== n && i.push(L(n)), i);
+    return (null != n && "" !== n && i.push(y(n)), i);
 }
 function M(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "";
@@ -195,12 +195,12 @@ n.d(
                 }
                 return t;
             },
-            contentHasUnicodeOrEmoji: y,
+            contentHasUnicodeOrEmoji: L,
             translateInlineEmojiToSurrogates: function (e) {
                 return e.replace(u, (e, t) => M(t, e));
             },
             maybeTranslateSurrogatesToInlineEmoji: function (e) {
-                if (!y(e)) return null;
+                if (!L(e)) return null;
                 let t = P(e, !0)
                     .map((e) => ("text" === e.type ? e.text : e.emojiName))
                     .join("");

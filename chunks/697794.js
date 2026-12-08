@@ -24,8 +24,8 @@ var I = n(729160),
     C = n(362280),
     O = n(971276),
     R = n(216934),
-    y = n(976860),
-    L = n(832163),
+    L = n(976860),
+    y = n(832163),
     b = n(227327),
     D = n(11376),
     v = n(432518);
@@ -213,7 +213,7 @@ function K(e) {
                 );
             e?.preventDefault();
             let [r] = t.skuIds,
-                a = L.A.getGuildIdFromApplicationId(i);
+                a = y.A.getGuildIdFromApplicationId(i);
             if (null != a)
                 return (
                     n
@@ -402,7 +402,7 @@ function K(e) {
     if (ee && Q?.startsWith("/discovery/quests"))
         return (e) => (e?.preventDefault(), (0, R.m)({ fromContent: r.u.QUEST_BADGE }), !0);
     if (ee && Q?.startsWith("/quest-home"))
-        return (e) => (e?.preventDefault(), (0, y.pX)(j.BVt.QUEST_HOME, { search: J, hash: Z }), !0);
+        return (e) => (e?.preventDefault(), (0, L.pX)(j.BVt.QUEST_HOME, { search: J, hash: Z }), !0);
     if (ee && Q?.startsWith("/quest-bar-preview")) {
         let e = new URLSearchParams(J ?? "").get("ad_creative_ids");
         if (null != e)
@@ -420,7 +420,7 @@ function K(e) {
     return ee && Q?.startsWith("/quest-preview")
         ? (e) => (
               e?.preventDefault(),
-              (0, y.pX)(j.BVt.QUEST_HOME + `?tab=preview_tool&quest_id=${Q.split("/").at(-1)}`),
+              (0, L.pX)(j.BVt.QUEST_HOME + `?tab=preview_tool&quest_id=${Q.split("/").at(-1)}`),
               !0
           )
         : ee && Q?.startsWith("/discovery/servers")

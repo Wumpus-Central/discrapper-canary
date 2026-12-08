@@ -105,11 +105,11 @@ function O(e, t, n) {
 function R(e, t) {
     (0, d.W)(e, "capture-release", { prepareId: t }, { timeoutMs: 1e3 }).catch(() => {});
 }
-function y(e) {
+function L(e) {
     let { bounds: t, scale: n } = e;
     return { width: Math.max(1, Math.round(t.width * n)), height: Math.max(1, Math.round(t.height * n)) };
 }
-function L(e, t, n) {
+function y(e, t, n) {
     let i = T();
     return null == i
         ? Promise.reject(Error("activityCapture unavailable"))
@@ -117,7 +117,7 @@ function L(e, t, n) {
               frameId: e,
               rect: t.bounds,
               viewportSize: t.viewport,
-              outputSize: y(t),
+              outputSize: L(t),
               format: n?.format ?? "webp",
               quality: n?.quality ?? 92,
               timeoutMs: 1500,
@@ -201,7 +201,7 @@ async function v(e) {
     try {
         let i = await O(e, n, void 0);
         if ("ready" !== i.phase) return g("frame refused", { code: i.code, error: i.error });
-        let r = await L(t, i, void 0);
+        let r = await y(t, i, void 0);
         return new Blob([r.data], { type: r.mimeType });
     } catch (e) {
         return g("frame surface capture failed", { err: e });
@@ -353,7 +353,7 @@ async function U(e, t) {
 async function w(e, t) {
     let n = (0, c.B0)(e);
     if ((null == n && g("frame identity unknown"), null != T() && null != n)) {
-        let i = await b(e, t, (e) => L(n, e, t.spec));
+        let i = await b(e, t, (e) => y(n, e, t.spec));
         if (null != i) return i;
     }
     if ((0, a.t8)(e)) {
@@ -363,7 +363,7 @@ async function w(e, t) {
                     r = n?.quality ?? 92,
                     s = (0, a.oe)(e, {
                         rect: t.bounds,
-                        outputSize: y(t),
+                        outputSize: L(t),
                         format: "jpeg" === i ? "jpeg" : "png",
                         quality: r,
                     });

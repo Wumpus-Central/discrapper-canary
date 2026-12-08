@@ -163,7 +163,7 @@ class R extends i.Ay.PersistedStore {
         return f.notifCenterTabFocused;
     }
 }
-let y = new R(r.h, {
+let L = new R(r.h, {
     CONNECTION_OPEN: function (e) {
         I();
         let t = [],
@@ -299,4 +299,4 @@ let y = new R(r.h, {
         );
     },
 });
-n.d(t, {}, { A: y });
+n.d(t, {}, { A: L });

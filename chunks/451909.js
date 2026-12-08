@@ -23,8 +23,8 @@ var i = n(435558),
     C = n(576705),
     O = n(994500),
     R = n(351906),
-    y = n(287809),
-    L = n(53799),
+    L = n(287809),
+    y = n(53799),
     b = n(690521),
     D = n(403362),
     v = n(562153),
@@ -206,7 +206,7 @@ let F = E.Ay.RULES,
             match: s().anyScopeRegex(V),
             parse(e, t, n) {
                 let { isNotification: i, guild: a, channelId: s } = n,
-                    l = y.default.getUser(e[1]);
+                    l = L.default.getUser(e[1]);
                 if (null == l) return { content: e[0] };
                 let o = P.Ay.getUserTag(l, { identifiable: i && R.A.enabled ? "never" : "always" });
                 if (i) {
@@ -241,7 +241,7 @@ let F = E.Ay.RULES,
             match: s().anyScopeRegex(j),
             parse(e) {
                 let t = m.A.getChannel(e[1]);
-                return { content: null == t ? e[0] : (0, o.m1)(t, y.default, O.A, !0, !0) };
+                return { content: null == t ? e[0] : (0, o.m1)(t, L.default, O.A, !0, !0) };
             },
         },
         emoji: {
@@ -342,7 +342,7 @@ function J(e, t) {
         s = C.A.can(M.xBc.MENTION_EVERYONE, e);
     if (e?.isPrivate()) {
         n = e.recipients.map((e) => ({ userId: e, nick: null }));
-        let t = y.default.getCurrentUser();
+        let t = L.default.getCurrentUser();
         null != t && n.push({ userId: t.id, nick: null });
     } else
         n =
@@ -355,7 +355,7 @@ function J(e, t) {
     let l = r()(
             n.reduce((e, t) => {
                 let { userId: n } = t,
-                    i = y.default.getUser(n);
+                    i = L.default.getUser(n);
                 return (null == i || e.push({ id: n, text: i.tag }), e);
             }, []),
         ),
@@ -374,13 +374,13 @@ function J(e, t) {
         }),
         _ =
             null != i
-                ? r()(L.L3)
+                ? r()(y.L3)
                       .filter((e) => e !== g.I)
                       .flatMap((e) =>
                           g.A.getChannels(i)[e].map((e) =>
                               e.channel.isCategory() && !C.A.can(M.xBc.VIEW_CHANNEL, e.channel)
                                   ? null
-                                  : { id: e.channel.id, text: (0, o.m1)(e.channel, y.default, O.A) },
+                                  : { id: e.channel.id, text: (0, o.m1)(e.channel, L.default, O.A) },
                           ),
                       )
                       .filter(D.Vq)
@@ -388,7 +388,7 @@ function J(e, t) {
                 : [],
         E =
             null != i
-                ? I.A.computeAllActiveJoinedThreads(i).map((e) => ({ id: e.id, text: (0, o.m1)(e, y.default, O.A) }))
+                ? I.A.computeAllActiveJoinedThreads(i).map((e) => ({ id: e.id, text: (0, o.m1)(e, L.default, O.A) }))
                 : [],
         A = c.Ay.getDisambiguatedEmojiContext(i),
         f = A.getEscapedCustomEmoticonNames(),

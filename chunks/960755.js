@@ -22,72 +22,72 @@ var i = n(435558),
     C = n(791513),
     O = n(355097);
 let R = null,
-    y = null,
-    L = new C.Ay();
+    L = null,
+    y = new C.Ay();
 function b() {
     let e = g.Ay.getChannelId(),
         t = g.Ay.getVoiceChannelId();
-    return ((R = e), (y = t), L.clear());
+    return ((R = e), (L = t), y.clear());
 }
 function D(e) {
     let {
         guild: { id: t },
     } = e;
-    return L.clearGuildId(t);
+    return y.clearGuildId(t);
 }
 function v(e) {
     let {
         channel: { guild_id: t },
     } = e;
-    return L.clearGuildId(t);
+    return y.clearGuildId(t);
 }
 function P(e) {
     let { guildId: t } = e;
-    return L.clearGuildId(t);
+    return y.clearGuildId(t);
 }
 function M(e) {
     let { channelId: t } = e;
-    return L.nonPositionalChannelIdUpdate(t);
+    return y.nonPositionalChannelIdUpdate(t);
 }
 function U(e) {
     let { channel: t } = e;
-    return L.nonPositionalChannelIdUpdate(t.id);
+    return y.nonPositionalChannelIdUpdate(t.id);
 }
 function w(e) {
     let { id: t } = e;
-    return L.nonPositionalChannelIdUpdate(t);
+    return y.nonPositionalChannelIdUpdate(t);
 }
 function G() {
     let e = g.Ay.getChannelId(),
         t = g.Ay.getVoiceChannelId(),
-        n = R !== e || y !== t;
+        n = R !== e || L !== t;
     return (
         !!n &&
-        (r()([R, y, e, t])
+        (r()([R, L, e, t])
             .uniq()
             .forEach((e) => {
-                null != e && L.nonPositionalChannelIdUpdate(e) && (n = !0);
+                null != e && y.nonPositionalChannelIdUpdate(e) && (n = !0);
             }),
         (R = e),
-        (y = t),
+        (L = t),
         !0)
     );
 }
 function x(e) {
     let { id: t } = e,
         n = h.A.getChannel(t);
-    return null == n ? L.clearGuildId(t) : L.clearGuildId(n.guild_id);
+    return null == n ? y.clearGuildId(t) : y.clearGuildId(n.guild_id);
 }
 function k(e) {
     let { guildId: t } = e;
-    return L.clearGuildId(t);
+    return y.clearGuildId(t);
 }
 function F() {
-    return L.updateSubtitles();
+    return y.updateSubtitles();
 }
 function B(e) {
     let { guildScheduledEvent: t } = e;
-    return L.updateSubtitles(t.guild_id);
+    return y.updateSubtitles(t.guild_id);
 }
 class V extends a.Ay.Store {
     static displayName = "ChannelListStore";
@@ -95,16 +95,16 @@ class V extends a.Ay.Store {
         this.waitFor(u.A, A.default, f.A, h.A, I.A, l.Ay, d.A, c.Ay, _.A, p.A, m.Ay, g.Ay, T.Ay, E.A);
     }
     getGuild(e, t) {
-        let n = L.getGuild(e, t?.guildActionRows ?? [], t?.channelNoticeRows ?? []);
+        let n = y.getGuild(e, t?.guildActionRows ?? [], t?.channelNoticeRows ?? []);
         return { guildChannelsVersion: n.version, guildChannels: n };
     }
     getGuildWithoutChangingGuildActionRows(e) {
-        let t = L.getGuildChannelRowsOnly(e);
+        let t = y.getGuildChannelRowsOnly(e);
         return { guildChannelsVersion: t.version, guildChannels: t };
     }
     recentsChannelCount(e) {
         if (null == e) return 0;
-        let t = L.getGuildChannelRowsOnly(e);
+        let t = y.getGuildChannelRowsOnly(e);
         return t.getCategoryFromSection(t.recentsSectionNumber).getShownChannelIds().length;
     }
 }
@@ -125,7 +125,7 @@ let H = new V(s.h, {
                 .filter(S.Vq)
                 .uniq()
                 .forEach((e) => {
-                    L.clearGuildId(e) && (n = !0);
+                    y.clearGuildId(e) && (n = !0);
                 }),
             n
         );
@@ -139,7 +139,7 @@ let H = new V(s.h, {
     CHANNEL_ACK: M,
     CHANNEL_COLLAPSE: function (e) {
         let { channelId: t } = e;
-        return L.clearGuildId(h.A.getChannel(t)?.guild_id);
+        return y.clearGuildId(h.A.getChannel(t)?.guild_id);
     },
     CHANNEL_CREATE: v,
     CHANNEL_DELETE: v,
@@ -149,7 +149,7 @@ let H = new V(s.h, {
     CHANNEL_SELECT: G,
     CHANNEL_INFO: function (e) {
         let { guildId: t } = e;
-        return L.clearGuildId(t);
+        return y.clearGuildId(t);
     },
     CHANNEL_UPDATES: function (e) {
         let { channels: t } = e,
@@ -159,7 +159,7 @@ let H = new V(s.h, {
                 .map((e) => e.guild_id)
                 .uniq()
                 .forEach((e) => {
-                    L.clearGuildId(e) && (n = !0);
+                    y.clearGuildId(e) && (n = !0);
                 }),
             n
         );
@@ -172,11 +172,11 @@ let H = new V(s.h, {
     DISABLE_AUTOMATIC_ACK: M,
     DISMISS_FAVORITE_SUGGESTION: function (e) {
         let { channelId: t } = e;
-        return L.nonPositionalChannelIdUpdate(t);
+        return y.nonPositionalChannelIdUpdate(t);
     },
     EMBEDDED_ACTIVITY_UPDATE_V2: function (e) {
         let { instance: t } = e;
-        return L.updateSubtitles((0, o.D)(t.location), (0, o.H)(t.location));
+        return y.updateSubtitles((0, o.D)(t.location), (0, o.H)(t.location));
     },
     EMBEDDED_ACTIVITY_LAUNCH_START: function (e) {
         F();
@@ -185,7 +185,7 @@ let H = new V(s.h, {
     ENABLE_AUTOMATIC_ACK: M,
     FETCH_GUILD_EVENTS_FOR_GUILD: function (e) {
         let { guildId: t } = e;
-        return L.updateSubtitles(t);
+        return y.updateSubtitles(t);
     },
     GAMES_DATABASE_FETCH_FAIL: F,
     GAMES_DATABASE_FETCH: F,
@@ -195,7 +195,7 @@ let H = new V(s.h, {
     GUILD_DELETE: D,
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e;
-        return A.default.getId() === n.id && L.clearGuildId(t);
+        return A.default.getId() === n.id && y.clearGuildId(t);
     },
     GUILD_MUTE_EXPIRED: P,
     GUILD_ROLE_CREATE: P,
@@ -213,21 +213,21 @@ let H = new V(s.h, {
     LOAD_CHANNELS: function (e) {
         e.channels.forEach((e) => {
             let { guildId: t } = e;
-            return L.clearGuildId(t);
+            return y.clearGuildId(t);
         });
     },
     LOAD_MESSAGES_SUCCESS: M,
     MESSAGE_ACK: M,
     MESSAGE_CREATE: function (e) {
         let { channelId: t } = e;
-        return L.nonPositionalChannelIdUpdate(t);
+        return y.nonPositionalChannelIdUpdate(t);
     },
     MESSAGE_DELETE_BULK: M,
     MESSAGE_DELETE: M,
     NOTIFICATION_SETTINGS_UPDATE: b,
     OVERLAY_INITIALIZE: b,
     PASSIVE_UPDATE_V2: function (e) {
-        return L.clearGuildId(e.guildId);
+        return y.clearGuildId(e.guildId);
     },
     RECOMPUTE_READ_STATES: b,
     RESORT_THREADS: M,
@@ -235,7 +235,7 @@ let H = new V(s.h, {
     THREAD_CREATE: U,
     THREAD_DELETE: function (e) {
         let { channel: t } = e;
-        return L.nonPositionalChannelUpdate(t);
+        return y.nonPositionalChannelUpdate(t);
     },
     THREAD_LIST_SYNC: P,
     THREAD_MEMBER_UPDATE: w,
@@ -245,7 +245,7 @@ let H = new V(s.h, {
     UPDATE_CHANNEL_DIMENSIONS: M,
     UPDATE_CHANNEL_LIST_SUBTITLES: function (e) {
         let { guildId: t } = e;
-        L.updateSubtitles(t);
+        y.updateSubtitles(t);
     },
     USER_GUILD_SETTINGS_CHANNEL_UPDATE_BULK: P,
     USER_GUILD_SETTINGS_CHANNEL_UPDATE: P,
@@ -253,7 +253,7 @@ let H = new V(s.h, {
         let { userGuildSettings: t } = e;
         t.forEach((e) => {
             let { guild_id: t } = e;
-            return L.clearGuildId(t);
+            return y.clearGuildId(t);
         });
     },
     USER_GUILD_SETTINGS_GUILD_AND_CHANNELS_UPDATE: P,
@@ -266,7 +266,7 @@ let H = new V(s.h, {
         return (
             null != n &&
                 N.default.keys(n).forEach((e) => {
-                    null != n[e].guildRecentsDismissedAt && (i = L.updateRecentsCategory(e) || i);
+                    null != n[e].guildRecentsDismissedAt && (i = y.updateRecentsCategory(e) || i);
                 }),
             i
         );
@@ -275,19 +275,19 @@ let H = new V(s.h, {
     VOICE_CATEGORY_EXPAND: k,
     VOICE_CHANNEL_SELECT: G,
     VOICE_CHANNEL_STATUS_UPDATE: function (e) {
-        return L.nonPositionalChannelIdUpdate(e.id);
+        return y.nonPositionalChannelIdUpdate(e.id);
     },
     VOICE_STATE_UPDATES: function (e) {
         let { voiceStates: t } = e,
             n = G(),
             i = new Set();
         for (let { channelId: e, oldChannelId: r } of t)
-            (null == r || i.has(r) || (L.nonPositionalChannelIdUpdate(r) && (n = !0), i.add(r)),
-                null == e || i.has(e) || (L.nonPositionalChannelIdUpdate(e) && (n = !0), i.add(e)));
+            (null == r || i.has(r) || (y.nonPositionalChannelIdUpdate(r) && (n = !0), i.add(r)),
+                null == e || i.has(e) || (y.nonPositionalChannelIdUpdate(e) && (n = !0), i.add(e)));
         return n;
     },
     WINDOW_FOCUS: function () {
-        return null != R && L.nonPositionalChannelIdUpdate(R);
+        return null != R && y.nonPositionalChannelIdUpdate(R);
     },
 });
 n.d(t, {}, { A: H });

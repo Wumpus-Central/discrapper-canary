@@ -1,15 +1,15 @@
 var n = a(477900);
-if ((a(582128), 221552 == a.j)) var r = a(192308);
-let s = "hexagon-campaign-perks-modal";
+if ((a(582128), 221552 == a.j)) var s = a(192308);
+let r = "hexagon-campaign-perks-modal";
 a.d(
     t,
     {},
     {
         A: function (e) {
             let { sourceQuestContent: t } = e,
-                i = (0, r.lx)(),
-                c = { current: !1 };
-            (0, r.mM)(
+                i = (0, s.lx)(),
+                o = { current: !1 };
+            (0, s.mM)(
                 async () => {
                     let { default: e } = await Promise.all([
                         a.e(317446),
@@ -409,13 +409,13 @@ a.d(
                         a.e(871835),
                         a.e(5562),
                     ]).then(a.bind(a, 412409));
-                    return (a) => (0, n.jsx)(e, { ...a, sourceQuestContent: t, savingRef: c });
+                    return (a) => (0, n.jsx)(e, { ...a, sourceQuestContent: t, savingRef: o });
                 },
                 {
-                    modalKey: s,
+                    modalKey: r,
                     contextKey: i,
                     onCloseRequest: () => {
-                        c.current || (0, r.Oo)(s, i);
+                        o.current || (0, s.Oo)(r, i);
                     },
                 },
             );

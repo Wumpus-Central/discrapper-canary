@@ -117,16 +117,16 @@ class R extends r.PureComponent {
         });
     }
 }
-function y(e, t) {
+function L(e, t) {
     return e.reduce((e, n) => {
         let { applicationId: i, branchId: r } = n,
             a = t.getState(i, r);
         return (null != a && e.push(a), e);
     }, []);
 }
-let L = o.Ay.connectStores([p.A, I.A, A.A], () => {
+let y = o.Ay.connectStores([p.A, I.A, A.A], () => {
     let e = p.A.activeItems,
-        t = y(e, I.A),
+        t = L(e, I.A),
         { total: n, progress: i } = m.zY(t);
     return {
         percent: m.uA(i, n),
@@ -143,4 +143,4 @@ let L = o.Ay.connectStores([p.A, I.A, A.A], () => {
           })
         : (0, i.jsx)(R, { ...n });
 });
-n.d(t, {}, { A: L, v: y });
+n.d(t, {}, { A: y, v: L });

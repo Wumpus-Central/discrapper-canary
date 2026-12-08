@@ -22,20 +22,20 @@ var i = n(909504),
     C = n(792996);
 let O = new Date("06/16/2020"),
     R = [N.ftr.AGE_RESTRICTED, N.ftr.EXPLICIT],
-    y = new Set([S.w_.NSFW_SERVER, S.w_.NSFW_SERVER_INVITE, S.w_.NSFW_SERVER_INVITE_EMBED]);
-function L() {
+    L = new Set([S.w_.NSFW_SERVER, S.w_.NSFW_SERVER_INVITE, S.w_.NSFW_SERVER_INVITE_EMBED]);
+function y() {
     let e = h.default.getCurrentUser();
     if (null == e) return !1;
     let t = (0, T.r)();
     return !0 !== e.nsfwAllowed || t;
 }
 function b(e) {
-    if (!L() || null == e) return !1;
+    if (!y() || null == e) return !1;
     let t = A.A.getGuild(e);
     return null != t && (0, u.wh)(t);
 }
 function D(e) {
-    return !!L() && null != e && M(_.A.getChannel(e));
+    return !!y() && null != e && M(_.A.getChannel(e));
 }
 function v(e) {
     return (0, T.r)() && D(e);
@@ -66,7 +66,7 @@ n.d(
     t,
     { $v: () => g.$v, Gc: () => g.Gc },
     {
-        Bc: y,
+        Bc: L,
         F2: v,
         Gn: function (e) {
             let t = (0, s.b8)(),
@@ -181,7 +181,7 @@ n.d(
                 let i = t ?? f.Ay.getCurrentlySelectedChannelId(),
                     r = null != i ? _.A.getChannel(i) : null;
                 if (M(r) && (0, o.Tw)(A.A.getGuild(e), r)) return;
-                let a = null != n && y.has(n) ? n : S.w_.NSFW_SERVER;
+                let a = null != n && L.has(n) ? n : S.w_.NSFW_SERVER;
                 (0, m.yO)(a);
                 return;
             }
@@ -216,7 +216,7 @@ n.d(
             if (P.has(e)) return S.ln.DATE_OF_BIRTH;
             if ((0, T.r)()) return S.ln.AGE_ASSURANCE;
             let t = _.A.getChannel(f.Ay.getChannelId());
-            return h.default.getCurrentUser()?.nsfwAllowed === !1 && (M(t) || y.has(e))
+            return h.default.getCurrentUser()?.nsfwAllowed === !1 && (M(t) || L.has(e))
                 ? S.ln.AGE_ASSURANCE
                 : S.ln.DATE_OF_BIRTH;
         },

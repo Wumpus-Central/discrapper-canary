@@ -44,10 +44,10 @@ function k(e) {
             user: V,
             onGameJoin: F,
             onClose: $,
-            location: B,
-            supportsAskToJoin: H = !0,
+            location: H,
+            supportsAskToJoin: B = !0,
         } = e,
-        { analyticsLocations: J } = (0, S.Ay)(B ?? []),
+        { analyticsLocations: J } = (0, S.Ay)(H ?? []),
         [W, z] = l.useState(!1),
         Z = k?.applicationId ?? n?.application_id,
         X = null != k || (0, I.A)(n),
@@ -124,7 +124,7 @@ function k(e) {
           ? em || et || null == n || (t = Y.intl.formatToPlainString(Y.t.SqJBnN, { name: n.name }))
           : (t = Y.intl.string(Y.t["0OiwfH"]));
     let ef = k?.launchId ?? n?.session_id;
-    if ((eu === h.o.CANNOT_JOIN && !H) || (eu === h.o.CANNOT_JOIN && (0, N.D)(ei)) || (!eh && !W && null == t))
+    if ((eu === h.o.CANNOT_JOIN && !B) || (eu === h.o.CANNOT_JOIN && (0, N.D)(ei)) || (!eh && !W && null == t))
         return null;
     let eg = eu === h.o.CAN_JOIN ? Y.intl.string(Y.t.VJlc0S) : Y.intl.string(Y.t.OKsSCR);
     return (

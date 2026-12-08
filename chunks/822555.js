@@ -917,7 +917,7 @@ function eP(e) {
         }, [g, eZ, eX]));
     let e3 = (0, W.I2)({ location: "SlateChannelTextArea" }).enabled,
         e6 = (0, G.n9)(e3),
-        e9 = i.useCallback(
+        e7 = i.useCallback(
             (e) => [
                 ...(e3
                     ? e6
@@ -952,7 +952,7 @@ function eP(e) {
             ],
             [eZ, g, e3, e6],
         ),
-        e7 = i.useCallback(
+        e9 = i.useCallback(
             (e) => {
                 if ("timestamp" === e.element.type)
                     return (0, l.jsx)(et, { ...e, element: e.element, editor: eZ }, g.id);
@@ -1041,8 +1041,8 @@ function eP(e) {
                         onPaste: e1,
                         onKeyDown: eJ,
                         onKeyUp: e0,
-                        decorate: e9,
-                        renderExtraElement: e7,
+                        decorate: e7,
+                        renderExtraElement: e9,
                         renderExtraLeaf: e4,
                         "aria-owns": ek,
                         "aria-haspopup": eP,

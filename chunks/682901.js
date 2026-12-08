@@ -56,14 +56,14 @@ n.d(t, {
     Hp: () => es,
     fY: () => el,
     lj: () => eR,
-    HF: () => ey,
+    HF: () => eL,
     TU: () => ep,
     k4: () => er,
     gd: () => e_,
     VY: () => j,
     KG: () => em,
     pX: () => ea,
-    V2: () => eL,
+    V2: () => ey,
     sC: () => ew,
     Dw: () => ec,
     Tt: () => eA,
@@ -128,9 +128,9 @@ var i,
     C,
     O = n(536001),
     R = n(334279),
-    y = n(652215);
+    L = n(652215);
 n(307731);
-var L = n(792996),
+var y = n(792996),
     b = (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"), (i[(i.FRIEND_ANNIVERSARY = 1)] = "FRIEND_ANNIVERSARY"), i),
     D = (((r = {})[(r.PREMIUM_TRIAL = 0)] = "PREMIUM_TRIAL"), (r[(r.PREMIUM_DISCOUNT = 1)] = "PREMIUM_DISCOUNT"), r),
     v = (((a = {})[(a.TIER_1 = 1)] = "TIER_1"), (a[(a.TIER_2 = 2)] = "TIER_2"), (a[(a.TIER_0 = 3)] = "TIER_0"), a);
@@ -226,7 +226,7 @@ var X = (((o = {})[(o.MONTH = 1)] = "MONTH"), (o[(o.YEAR = 2)] = "YEAR"), (o[(o.
         (d[(d.MONTH = 3)] = "MONTH"),
         (d[(d.YEAR = 4)] = "YEAR"),
         d);
-let Q = Object.freeze({ 3: L.t["t9uG/o"], 1: L.t.FSOz78, 2: L.t.lG6a5x }),
+let Q = Object.freeze({ 3: y.t["t9uG/o"], 1: y.t.FSOz78, 2: y.t.lG6a5x }),
     J = Object.freeze({
         628379151761408000: {
             id: "628379151761408000",
@@ -401,8 +401,8 @@ let Q = Object.freeze({ 3: L.t["t9uG/o"], 1: L.t.FSOz78, 2: L.t.lG6a5x }),
     eC = "1565485890367913984",
     eO = [eg, eT, eS, eN, eC],
     eR = "1215346678383509504",
-    ey = "1215366184820539392",
-    eL = "1488790996522238054",
+    eL = "1215366184820539392",
+    ey = "1488790996522238054",
     eb = "1223319122125783040",
     eD = "1223380890109870080",
     ev = [eb, eD],
@@ -558,14 +558,14 @@ let ej = Object.freeze({
     ez = 0x3200000,
     eX = 0x6400000,
     eq = 262144e3,
-    eQ = { [y.TVA.NONE]: 5, [y.TVA.TIER_1]: 10, [y.TVA.TIER_2]: 15, [y.TVA.TIER_3]: 30 },
+    eQ = { [L.TVA.NONE]: 5, [L.TVA.TIER_1]: 10, [L.TVA.TIER_2]: 15, [L.TVA.TIER_3]: 30 },
     eJ = {
-        [y.TVA.NONE]: eQ[y.TVA.NONE],
-        [y.TVA.TIER_1]: eQ[y.TVA.NONE] + eQ[y.TVA.TIER_1],
-        [y.TVA.TIER_2]: eQ[y.TVA.NONE] + eQ[y.TVA.TIER_1] + eQ[y.TVA.TIER_2],
-        [y.TVA.TIER_3]: eQ[y.TVA.NONE] + eQ[y.TVA.TIER_1] + eQ[y.TVA.TIER_2] + eQ[y.TVA.TIER_3],
+        [L.TVA.NONE]: eQ[L.TVA.NONE],
+        [L.TVA.TIER_1]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1],
+        [L.TVA.TIER_2]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1] + eQ[L.TVA.TIER_2],
+        [L.TVA.TIER_3]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1] + eQ[L.TVA.TIER_2] + eQ[L.TVA.TIER_3],
     },
-    eZ = { [y.TVA.NONE]: 8, [y.TVA.TIER_1]: 24, [y.TVA.TIER_2]: 36, [y.TVA.TIER_3]: 48 };
+    eZ = { [L.TVA.NONE]: 8, [L.TVA.TIER_1]: 24, [L.TVA.TIER_2]: 36, [L.TVA.TIER_3]: 48 };
 var e0 =
     (((_ = {})[(_.EMOJI = 1)] = "EMOJI"),
     (_[(_.AUDIO = 2)] = "AUDIO"),
@@ -580,38 +580,38 @@ var e0 =
     (_[(_.SOUNDBOARD = 13)] = "SOUNDBOARD"),
     _);
 let e1 = Object.freeze({
-        [y.TVA.NONE]: {
+        [L.TVA.NONE]: {
             features: [],
             limits: {
                 emoji: 50,
                 bitrate: 96e3,
-                fileSize: y.TbF,
+                fileSize: L.TbF,
                 screenShareQualityFramerate: 30,
                 screenShareQualityResolution: "720p",
-                soundboardSounds: eZ[y.TVA.NONE],
-                stickers: eJ[y.TVA.NONE],
+                soundboardSounds: eZ[L.TVA.NONE],
+                stickers: eJ[L.TVA.NONE],
                 stageVideoUsers: 50,
             },
         },
-        [y.TVA.TIER_1]: {
-            features: [y.GuildFeatures.INVITE_SPLASH, y.GuildFeatures.ANIMATED_ICON],
+        [L.TVA.TIER_1]: {
+            features: [L.GuildFeatures.INVITE_SPLASH, L.GuildFeatures.ANIMATED_ICON],
             limits: {
                 emoji: 100,
                 bitrate: 128e3,
-                fileSize: y.TbF,
+                fileSize: L.TbF,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "720p",
-                soundboardSounds: eZ[y.TVA.TIER_1],
-                stickers: eJ[y.TVA.TIER_1],
+                soundboardSounds: eZ[L.TVA.TIER_1],
+                stickers: eJ[L.TVA.TIER_1],
                 stageVideoUsers: 50,
             },
         },
-        [y.TVA.TIER_2]: {
+        [L.TVA.TIER_2]: {
             features: [
-                y.GuildFeatures.INVITE_SPLASH,
-                y.GuildFeatures.ANIMATED_ICON,
-                y.GuildFeatures.BANNER,
-                y.GuildFeatures.ROLE_ICONS,
+                L.GuildFeatures.INVITE_SPLASH,
+                L.GuildFeatures.ANIMATED_ICON,
+                L.GuildFeatures.BANNER,
+                L.GuildFeatures.ROLE_ICONS,
             ],
             limits: {
                 emoji: 150,
@@ -619,19 +619,19 @@ let e1 = Object.freeze({
                 fileSize: 0x3200000,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "1080p",
-                soundboardSounds: eZ[y.TVA.TIER_2],
-                stickers: eJ[y.TVA.TIER_2],
+                soundboardSounds: eZ[L.TVA.TIER_2],
+                stickers: eJ[L.TVA.TIER_2],
                 stageVideoUsers: 150,
             },
         },
-        [y.TVA.TIER_3]: {
+        [L.TVA.TIER_3]: {
             features: [
-                y.GuildFeatures.INVITE_SPLASH,
-                y.GuildFeatures.ANIMATED_ICON,
-                y.GuildFeatures.BANNER,
-                y.GuildFeatures.ANIMATED_BANNER,
-                y.GuildFeatures.VANITY_URL,
-                y.GuildFeatures.ROLE_ICONS,
+                L.GuildFeatures.INVITE_SPLASH,
+                L.GuildFeatures.ANIMATED_ICON,
+                L.GuildFeatures.BANNER,
+                L.GuildFeatures.ANIMATED_BANNER,
+                L.GuildFeatures.VANITY_URL,
+                L.GuildFeatures.ROLE_ICONS,
             ],
             limits: {
                 emoji: 250,
@@ -639,8 +639,8 @@ let e1 = Object.freeze({
                 fileSize: 0x6400000,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "1080p",
-                soundboardSounds: eZ[y.TVA.TIER_3],
-                stickers: eJ[y.TVA.TIER_3],
+                soundboardSounds: eZ[L.TVA.TIER_3],
+                stickers: eJ[L.TVA.TIER_3],
                 stageVideoUsers: 300,
             },
         },
@@ -747,8 +747,8 @@ let tc = [
     tu = {
         premium_tenure_1_month_v2: {
             id: "premium_tenure_1_month_v2",
-            nameUnformatted: L.t.LR1C0a,
-            nameUnformattedNitro: L.t.tx9Fvw,
+            nameUnformatted: y.t.LR1C0a,
+            nameUnformattedNitro: y.t.tx9Fvw,
             tenureReqNumMonths: 1,
             hasWideArt: !1,
             glowColor: "#b54913",
@@ -756,8 +756,8 @@ let tc = [
         },
         premium_tenure_3_month_v2: {
             id: "premium_tenure_3_month_v2",
-            nameUnformatted: L.t["rI1/3H"],
-            nameUnformattedNitro: L.t.xJNb5C,
+            nameUnformatted: y.t["rI1/3H"],
+            nameUnformattedNitro: y.t.xJNb5C,
             tenureReqNumMonths: 3,
             hasWideArt: !1,
             glowColor: "#9e9e9e",
@@ -765,8 +765,8 @@ let tc = [
         },
         premium_tenure_6_month_v2: {
             id: "premium_tenure_6_month_v2",
-            nameUnformatted: L.t.VkhVKS,
-            nameUnformattedNitro: L.t["4scBFY"],
+            nameUnformatted: y.t.VkhVKS,
+            nameUnformattedNitro: y.t["4scBFY"],
             tenureReqNumMonths: 6,
             hasWideArt: !1,
             glowColor: "#ffa813",
@@ -774,8 +774,8 @@ let tc = [
         },
         premium_tenure_12_month_v2: {
             id: "premium_tenure_12_month_v2",
-            nameUnformatted: L.t.gzUfNS,
-            nameUnformattedNitro: L.t["83Jw2B"],
+            nameUnformatted: y.t.gzUfNS,
+            nameUnformattedNitro: y.t["83Jw2B"],
             tenureReqNumMonths: 12,
             hasWideArt: !1,
             glowColor: "#5eacc2",
@@ -783,8 +783,8 @@ let tc = [
         },
         premium_tenure_24_month_v2: {
             id: "premium_tenure_24_month_v2",
-            nameUnformatted: L.t.fuwTPm,
-            nameUnformattedNitro: L.t.vRSCKv,
+            nameUnformatted: y.t.fuwTPm,
+            nameUnformattedNitro: y.t.vRSCKv,
             tenureReqNumMonths: 24,
             hasWideArt: !1,
             glowColor: "#6d5cf2",
@@ -792,8 +792,8 @@ let tc = [
         },
         premium_tenure_36_month_v2: {
             id: "premium_tenure_36_month_v2",
-            nameUnformatted: L.t.qNhNk4,
-            nameUnformattedNitro: L.t.mV86tk,
+            nameUnformatted: y.t.qNhNk4,
+            nameUnformattedNitro: y.t.mV86tk,
             tenureReqNumMonths: 36,
             hasWideArt: !1,
             glowColor: "#32c102",
@@ -801,8 +801,8 @@ let tc = [
         },
         premium_tenure_60_month_v2: {
             id: "premium_tenure_60_month_v2",
-            nameUnformatted: L.t["wvX+eD"],
-            nameUnformattedNitro: L.t.WcsLxW,
+            nameUnformatted: y.t["wvX+eD"],
+            nameUnformattedNitro: y.t.WcsLxW,
             tenureReqNumMonths: 60,
             hasWideArt: !0,
             glowColor: "#f29cc3",
@@ -810,8 +810,8 @@ let tc = [
         },
         premium_tenure_72_month_v2: {
             id: "premium_tenure_72_month_v2",
-            nameUnformatted: L.t["/menIw"],
-            nameUnformattedNitro: L.t["Z/qgMK"],
+            nameUnformatted: y.t["/menIw"],
+            nameUnformattedNitro: y.t["Z/qgMK"],
             tenureReqNumMonths: 72,
             hasWideArt: !0,
             glowColor: "#078292",

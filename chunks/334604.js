@@ -6,8 +6,8 @@ n.d(t, {
     GG: () => C,
     rK: () => v,
     Av: () => P,
-    kv: () => y,
-    d1: () => L,
+    kv: () => L,
+    d1: () => y,
 });
 var i = n(77729);
 n(321073);
@@ -392,11 +392,11 @@ let O = N()
           })
         : null,
     R = null;
-async function y(e) {
+async function L(e) {
     let t = await O;
     null != t && (t.enabled = e);
 }
-async function L(e) {
+async function y(e) {
     let t = await O;
     null != t && t.setLearnedWords(e);
 }

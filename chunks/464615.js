@@ -44,7 +44,7 @@ function O(e, t, n, i, g) {
         (0, A.j)(l.A.settings, e)
     )
         return;
-    let T = !o.A.isSoundDisabled(y),
+    let T = !o.A.isSoundDisabled(L),
         S = c.A.getGuildId();
     if (
         (_.A.getShownProjectId() === e ||
@@ -55,7 +55,7 @@ function O(e, t, n, i, g) {
         T && (0, a.Ak)(R, b);
         return;
     }
-    let N = t ?? (0, h.oX)(L);
+    let N = t ?? (0, h.oX)(y);
     f.A.presentTurnNotification({
         projectId: e,
         guildId: N,
@@ -67,8 +67,8 @@ function O(e, t, n, i, g) {
     });
 }
 let R = "bit_message1",
-    y = "message1",
-    L = "ConjureChatStore",
+    L = "message1",
+    y = "ConjureChatStore",
     b = 0.4,
     D = new Map();
 n.d(t, {}, { A: T });

@@ -23,8 +23,8 @@ var r,
     C = n(516780);
 let O = new _.A("AuthenticationActionCreators"),
     R = null;
-var y = (((r = {}).MFA = "MFA"), (r.SUCCESS = "SUCCESS"), r);
-function L(e) {
+var L = (((r = {}).MFA = "MFA"), (r.SUCCESS = "SUCCESS"), r);
+function y(e) {
     g.A.clearNavigationHistory();
     let t = { type: "LOGOUT", userId: p.default.getId() ?? void 0, ...e };
     d.h.dispatch(t).catch((e) => {
@@ -33,7 +33,7 @@ function L(e) {
 }
 function b(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : N.BVt.DEFAULT_LOGGED_OUT;
-    if ((L(), null == t)) return;
+    if ((y(), null == t)) return;
     let n = (0, E.Y)();
     null == n ? (0, A.pX)(t, { source: e }) : (S.A.popAll(), n.reset({ index: 0, routes: [{ name: "auth" }] }));
 }
@@ -103,7 +103,7 @@ n.d(
                             let i = new c.Wl(e);
                             if (null != e.body && e.body?.suspended_user_token != null)
                                 throw (
-                                    u && L({ isSwitchingAccount: !0 }),
+                                    u && y({ isSwitchingAccount: !0 }),
                                     d.h.dispatch({
                                         type: "LOGIN_SUSPENDED_USER",
                                         suspendedUserToken: e.body?.suspended_user_token,
@@ -264,7 +264,7 @@ n.d(
                 d.h.dispatch({ type: "LOGIN_STATUS_RESET" });
             },
             logoutInternal(e) {
-                L(e);
+                y(e);
             },
             logout(e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : N.BVt.DEFAULT_LOGGED_OUT,
@@ -290,7 +290,7 @@ n.d(
                     n = p.default.getToken();
                 return (
                     O.log("Switching accounts", { wasLoggedIn: null != n, tokenHasChanged: e !== n }),
-                    L({ isSwitchingAccount: !0, goHomeAfterSwitching: t }),
+                    y({ isSwitchingAccount: !0, goHomeAfterSwitching: t }),
                     this.loginToken(e, !0).then(() => {
                         let t = e === p.default.getToken();
                         return (O.log("Switched accounts finished", { isCorrectToken: t }), t);
@@ -462,6 +462,6 @@ n.d(
                 d.h.dispatch({ type: "CLOSE_SUSPENDED_USER" });
             },
         },
-        W: y,
+        W: L,
     },
 );

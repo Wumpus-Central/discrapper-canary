@@ -24,15 +24,15 @@ var i = n(284009),
 var O = n(367513);
 n(597798);
 var R = n(652215),
-    y = n(55010);
-function L(e, t) {
+    L = n(55010);
+function y(e, t) {
     let n = I.A.getChannel(t);
     return (r()(null != n, "Cannot join a null voice channel"), !g.A.isInChannel(t) && (0, T.Pd)(n, g.A, p.A));
 }
 function b(e, t) {
     if (null != o.default.getRemoteSessionId()) return;
     let { guildId: n, channelId: i } = e;
-    if (null != n && L(n, i)) return;
+    if (null != n && y(n, i)) return;
     let r = (0, d._z)(e),
         a =
             t?.forceMultiple ||
@@ -64,7 +64,7 @@ n.d(
         },
         Nl: function (e, t) {
             let { guildId: n, channelId: i } = e;
-            if (null != n && L(n, i)) return;
+            if (null != n && y(n, i)) return;
             b(e, t);
             let r = _.A.getWindowOpen(R.MLl.CHANNEL_CALL_POPOUT),
                 a = m.Ay.getVoiceChannelId();
@@ -76,7 +76,7 @@ n.d(
         },
         Tp: async function (e, t, n) {
             if (!E.A.shouldFetchPreview(e, t, n)) return;
-            let i = (0, d._z)({ streamType: null != e ? y.U4.GUILD : y.U4.CALL, guildId: e, channelId: t, ownerId: n });
+            let i = (0, d._z)({ streamType: null != e ? L.U4.GUILD : L.U4.CALL, guildId: e, channelId: t, ownerId: n });
             l.h.dispatch({ type: "STREAM_PREVIEW_FETCH_START", streamKey: i });
             try {
                 let e = await s.Bo.get({
@@ -95,7 +95,7 @@ n.d(
         XI: function (e, t, n) {
             l.h.dispatch({
                 type: "STREAM_START",
-                streamType: null != e ? y.U4.GUILD : y.U4.CALL,
+                streamType: null != e ? L.U4.GUILD : L.U4.CALL,
                 guildId: e,
                 channelId: t,
                 appContext: __OVERLAY__ ? R.BRT.OVERLAY : R.BRT.APP,

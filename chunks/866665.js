@@ -31,7 +31,7 @@ n.d(
                     ariaHidden: O = !1,
                     ...R
                 } = e,
-                { targetElement: y, setTargetElementRef: L } = (0, u.q)(S, T),
+                { targetElement: L, setTargetElementRef: y } = (0, u.q)(S, T),
                 {
                     tooltipId: b,
                     isVisible: D,
@@ -39,7 +39,7 @@ n.d(
                     trigger: P,
                 } = (0, _.D)({
                     children: t,
-                    targetElementRef: L,
+                    targetElementRef: y,
                     asContainer: h,
                     containerTag: I,
                     ariaHidden: O,
@@ -81,7 +81,7 @@ n.d(
                               isVisible: D,
                               isRendered: x,
                               targetElementRef: v,
-                              targetElement: y,
+                              targetElement: L,
                               anchorRef: S,
                               id: b,
                               content: w,

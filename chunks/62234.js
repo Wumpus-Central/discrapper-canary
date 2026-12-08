@@ -1,30 +1,30 @@
-(a(323874), a(14289), a(35956));
-var n = a(582128);
-if (221552 == a.j) var r = a(806163);
-var s = a(506988),
-    i = a(216934),
-    c = a(976860),
-    o = a(484063),
-    u = a(324061);
-let d = "open_hexagon_perks_modal";
-a.d(
-    t,
+(r(323874), r(14289), r(35956));
+var t = r(582128);
+if (221552 == r.j) var n = r(806163);
+var s = r(506988),
+    h = r(216934),
+    u = r(976860),
+    c = r(484063),
+    o = r(324061);
+let _ = "open_hexagon_perks_modal";
+r.d(
+    a,
     {},
     {
         Ay: function () {
-            let e = (0, r.zy)(),
-                t = (0, u.A)("useOpenHexagonCampaignPerksModalFromQuery");
-            n.useEffect(() => {
-                if (!t) return;
-                let a = new URLSearchParams(e.search);
-                if ("true" !== a.get(d)) return;
-                ((0, o.A)({ sourceQuestContent: s.uF.NITRO_HOME_PERK_CARD }), a.delete(d));
-                let n = a.toString();
-                (0, c.bG)({ pathname: e.pathname, search: "" !== n ? `?${n}` : "", hash: e.hash });
-            }, [t, e.pathname, e.search, e.hash]);
+            let e = (0, n.zy)(),
+                a = (0, o.A)("useOpenHexagonCampaignPerksModalFromQuery");
+            t.useEffect(() => {
+                if (!a) return;
+                let r = new URLSearchParams(e.search);
+                if ("true" !== r.get(_)) return;
+                ((0, c.A)({ sourceQuestContent: s.uF.NITRO_HOME_PERK_CARD }), r.delete(_));
+                let t = r.toString();
+                (0, u.bG)({ pathname: e.pathname, search: "" !== t ? `?${t}` : "", hash: e.hash });
+            }, [a, e.pathname, e.search, e.hash]);
         },
         v6: function () {
-            (0, i.m)({ fromContent: s.uF.NITRO_HOME_PERK_CARD, searchParams: { [d]: "true" } });
+            (0, h.m)({ fromContent: s.uF.NITRO_HOME_PERK_CARD, searchParams: { [_]: "true" } });
         },
     },
 );

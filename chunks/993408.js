@@ -45,8 +45,8 @@ function R(e, t, n) {
     let i = e.prices[t]?.countryPrices?.prices;
     return null == i ? null : ((null == n ? i[0] : i.find((e) => e.currency === n)) ?? null);
 }
-let y = { original: -1, discountPercentage: -1 };
-function L(e) {
+let L = { original: -1, discountPercentage: -1 };
+function y(e) {
     return e.reduce(
         (e, t) =>
             null != t && t.type === a.R.VARIANTS_GROUP && null != t.variants
@@ -64,7 +64,7 @@ function L(e) {
 }
 function b(e, t) {
     let n = (0, r.flatMap)([...e.values()], "products");
-    return (0, r.uniqBy)(t ? L(n) : n, "storeListingId");
+    return (0, r.uniqBy)(t ? y(n) : n, "storeListingId");
 }
 function D(e, t) {
     if (t === a.R.AVATAR_DECORATION) {
@@ -211,7 +211,7 @@ function x(e) {
             },
             WU: G,
             Wj: w,
-            XS: L,
+            XS: y,
             Zu: function (e) {
                 let { product: t, isPartiallyOwnedBundle: n, isPurchased: i } = e;
                 return !n && !(I.Dp.ORB_PROFILE_BADGE === t?.skuId && i);
@@ -232,11 +232,11 @@ function x(e) {
                 return null != e ? h.M.fromServer(e) : void 0;
             },
             fT: function (e, t, n) {
-                if (null == e) return y;
+                if (null == e) return L;
                 let i = O(e, n);
-                if (i <= 0) return y;
+                if (i <= 0) return L;
                 let r = R(e, C(t, n), n);
-                return null == r ? y : { original: i, discountPercentage: Math.round(((i - r.amount) / i) * 100) };
+                return null == r ? L : { original: i, discountPercentage: Math.round(((i - r.amount) / i) * 100) };
             },
             gA: function (e) {
                 return e?.purchaseType === s.z.PREMIUM_PURCHASE;
@@ -261,7 +261,7 @@ function x(e) {
             ps: function (e, t) {
                 return (0, r.uniqBy)([...P(e), ...v(t, a.R.AVATAR_DECORATION)], "skuId");
             },
-            rr: y,
+            rr: L,
             sz: function (e, t) {
                 let n = U(t),
                     i = w(e).filter((e) => {

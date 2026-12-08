@@ -1,4 +1,4 @@
-(n.d(t, { bg: () => I, FW: () => p, RH: () => C }), n(134528), n(947204));
+(n.d(t, { bg: () => I, FW: () => S, RH: () => C }), n(134528), n(947204));
 var r,
     u = (((r = {}).AD_ATTRIBUTION_KIT = "aak"), r),
     l = n(626584),
@@ -52,12 +52,12 @@ function C(e) {
                 }
             })({ metadataSealed: n, impressionId: t, specs: [l], signal: u.signAbort.signal });
             if (!E(t, u)) return;
-            let p = null != C ? (C.at(0)?.payload ?? null) : null;
-            if (null == p) {
+            let S = null != C ? (C.at(0)?.payload ?? null) : null;
+            if (null == S) {
                 ((0, i.$8)(i.vI.SIGN_FAILED, r, t), A.delete(t));
                 return;
             }
-            let I = await (0, o.EO)(t, r, JSON.stringify(p));
+            let I = await (0, o.EO)(t, r, JSON.stringify(S));
             if (!E(t, u)) return void T(I);
             if (null == I) {
                 ((0, i.$8)(i.vI.NO_TOKEN, r, t), A.delete(t));
@@ -68,7 +68,7 @@ function C(e) {
             _(t, u);
         })));
 }
-async function p(e) {
+async function S(e) {
     let { impressionId: t } = e,
         n = (0, o.BU)();
     if (null == n || null == c[n]) return;

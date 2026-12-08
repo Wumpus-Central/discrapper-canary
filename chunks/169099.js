@@ -1,20 +1,20 @@
-a.d(t, { r: () => i });
-var n = a(477900),
-    r = a(582128),
-    s = a(62617);
-function i(e) {
-    let { alt: t, ariaLabel: a, ariaHidden: i, role: c, width: o, height: u, className: d, style: l } = e,
-        h = r.useMemo(
-            () => (0, s.H)({ width: o, height: u, intrinsicWidth: 288, intrinsicHeight: 162, style: l }),
-            [o, u, l],
+n.d(t, { r: () => r });
+var s = n(477900),
+    a = n(582128),
+    i = n(62617);
+function r(e) {
+    let { alt: t, ariaLabel: n, ariaHidden: r, role: l, width: d, height: c, className: o, style: u } = e,
+        m = a.useMemo(
+            () => (0, i.H)({ width: d, height: c, intrinsicWidth: 288, intrinsicHeight: 162, style: u }),
+            [d, c, u],
         );
-    return (0, n.jsx)("img", {
-        style: h,
+    return (0, s.jsx)("img", {
+        style: m,
         src: "https://cdn.discordapp.com/assets/content/f7e273b7dc25e6660e31315b01153be32ddbbb5d2934b9021b70aff085d022b2.svg",
-        className: (0, s.Z)(d),
+        className: (0, i.Z)(o),
         alt: t,
-        "aria-label": a,
-        "aria-hidden": i,
-        role: c ?? "img",
+        "aria-label": n,
+        "aria-hidden": r,
+        role: l ?? "img",
     });
 }

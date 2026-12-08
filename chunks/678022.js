@@ -7,14 +7,14 @@ n.d(t, {
     ab: () => R,
     iU: () => v,
     wK: () => S,
-    QB: () => y,
+    QB: () => L,
     Zg: () => F,
     Pi: () => Y,
     Qb: () => W,
     tx: () => O,
     PL: () => j,
     vB: () => N,
-    hF: () => L,
+    hF: () => y,
     _M: () => $,
     hw: () => U,
     JZ: () => M,
@@ -136,10 +136,10 @@ function O(e) {
 function R(e) {
     return h(r.bb.INCREASED_FILE_UPLOAD_SIZE, e);
 }
-function y(e) {
+function L(e) {
     return h(r.bb.PROFILE_BADGES, e);
 }
-function L(e) {
+function y(e) {
     return h(r.bb.INCREASED_VIDEO_UPLOAD_QUALITY, e);
 }
 function b(e) {

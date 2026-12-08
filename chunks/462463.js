@@ -1,5 +1,5 @@
-var a = n(582128),
-    s = n(259065),
+var s = n(582128),
+    a = n(259065),
     i = n(287809),
     r = n(100663);
 n.d(
@@ -9,7 +9,7 @@ n.d(
         A: function () {
             let { analyticsLocations: e, shouldOpenDisplayNameStyles: t = !1 } =
                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            return (0, a.useCallback)(() => {
+            return (0, s.useCallback)(() => {
                 let n = i.default.getCurrentUser();
                 null != n &&
                     (0, r.openUserProfileModal)({
@@ -17,7 +17,7 @@ n.d(
                         sourceAnalyticsLocations: e,
                         onModalOpen: t
                             ? () => {
-                                  (0, s.L)({ analyticsLocations: e ?? [], stackingBehavior: "stack" });
+                                  (0, a.L)({ analyticsLocations: e ?? [], stackingBehavior: "stack" });
                               }
                             : void 0,
                     });

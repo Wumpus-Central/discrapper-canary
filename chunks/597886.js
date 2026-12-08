@@ -1,4 +1,4 @@
-(n.d(t, { ip: () => S, wY: () => N, Ay: () => L }), n(321073));
+(n.d(t, { ip: () => S, wY: () => N, Ay: () => y }), n(321073));
 var i,
     r,
     a = n(713402),
@@ -47,7 +47,7 @@ function O(e) {
 function R(e) {
     return e === m.zF.REQUESTED_TO_SPEAK || e === m.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
 }
-function y(e) {
+function L(e) {
     let { speaker: t, role: n, rtsState: i, blocked: r, ignored: a, isFriend: s } = e,
         l = [];
     return (
@@ -59,11 +59,11 @@ function y(e) {
         l
     );
 }
-class L {
+class y {
     channelId;
     guildId;
     participants = {};
-    _participantsIndex = new a.J(y, C);
+    _participantsIndex = new a.J(L, C);
     _requestToSpeakIndex = new a.J(() => [], O);
     constructor(e) {
         ((this.channelId = e), (this.guildId = d.A.getChannel(e)?.getGuildId()));

@@ -414,8 +414,8 @@ class C extends a.Ay.PersistedStore {
 }
 var O = n(73153),
     R = n(380610),
-    y = n(46653),
-    L = n(129230);
+    L = n(46653),
+    y = n(129230);
 n(321073);
 var b = n(319771);
 let D = { writer: !0, reads: !1, exposures: !1, suppressions: !1 },
@@ -589,7 +589,7 @@ class F {
     }
     updateUnits() {
         let e = (0, b.c)("installation", { location: "apex_launch_latch" });
-        this.setUnits(y.default.isAuthenticated() ? y.default.getId() : null, "" === e ? null : e);
+        this.setUnits(L.default.isAuthenticated() ? L.default.getId() : null, "" === e ? null : e);
     }
     setUnits(e, t) {
         if (
@@ -764,7 +764,7 @@ let V = new (class extends C {
                 CONNECTION_OPEN: (e) => this.handleConnectionOpen(e),
                 CONNECTION_OPEN_STATE_UPDATE: (e) => {
                     this.updateLaunchLatchUnits();
-                    let t = this.setGatewayExperimentAssignments(e.apexExperiments, void 0, y.default.getId());
+                    let t = this.setGatewayExperimentAssignments(e.apexExperiments, void 0, L.default.getId());
                     return (null != e.apexExperiments && this.drainLaunchLatchReceipts(), t);
                 },
                 GUILD_CREATE: (e) => this.handleGuildCreate(e),
@@ -790,25 +790,25 @@ let V = new (class extends C {
             this.registerExperiment(v),
             (this.track = function () {
                 for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                return L.default.track(...t);
+                return y.default.track(...t);
             }),
             (this.surface = "discord_app"),
             this.addChangeListener(() => this.maybeEmitDebugExperimentEvent()));
     }
     initialize(e) {
-        (this.waitFor(y.default),
+        (this.waitFor(L.default),
             this.loadStoredState(e, (0, R.DI)()),
             this.initializeLaunchLatch(),
             this.updateLaunchLatchUnits());
     }
     trackCommonTriggerPointExposures(e) {
-        super.trackCommonTriggerPointExposures(e, y.default.getId(), (0, b.o)());
+        super.trackCommonTriggerPointExposures(e, L.default.getId(), (0, b.o)());
     }
     getInstallationUnitIdForSuppression() {
         return (0, b.o)();
     }
     maybeEmitDebugExperimentEvent() {
-        let e = y.default.getId(),
+        let e = L.default.getId(),
             [, t] = this.getEvaluationAndAssignment("user", e, "2026-03-debug-experiment"),
             n = t?.variantId;
         if (null == n || 0 === n) {
@@ -817,7 +817,7 @@ let V = new (class extends C {
         }
         n !== this.lastEmittedDebugVariantId &&
             ((this.lastEmittedDebugVariantId = n),
-            L.default.track(B.HAw.EXPERIMENT_APEX_DEBUGGING_EVENT, {
+            y.default.track(B.HAw.EXPERIMENT_APEX_DEBUGGING_EVENT, {
                 experiment: "2026-03-debug-experiment",
                 apex_debug_variant: n,
                 experiment_location: "apex_assignments_received",

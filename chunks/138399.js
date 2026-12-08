@@ -24,14 +24,14 @@ var I = n(53677),
     C = n(35425),
     O = n(607399),
     R = n(309010),
-    y = n(967198),
-    L = n(129230),
+    L = n(967198),
+    y = n(129230),
     b = n(652215);
 function D(e, t) {
-    L.default.track(b.HAw.APP_DIRECTORY_PROFILE_EMBED_SENT, {
+    y.default.track(b.HAw.APP_DIRECTORY_PROFILE_EMBED_SENT, {
         application_id: e,
         device_platform: O.Fr ? "mobile_web" : "desktop_web",
-        guild_id: y.A.getGuildId(),
+        guild_id: L.A.getGuildId(),
         channel_id: R.Ay.getChannelId(),
         section: t,
     });
@@ -66,7 +66,7 @@ function Q(e) {
     let n = null == e.apiResponseTimestamp ? null : e.apiResponseTimestamp - e.initialSendTimestamp,
         i = null == e.gatewaySeenTimestamp ? null : e.gatewaySeenTimestamp - e.initialSendTimestamp,
         r = (0, Y.O)();
-    L.default.track(b.HAw.SEND_MESSAGE_ROUNDTRIP, {
+    y.default.track(b.HAw.SEND_MESSAGE_ROUNDTRIP, {
         ...(0, W.A)(),
         api_latency_ms: n,
         gateway_latency_ms: i,
@@ -155,8 +155,8 @@ var eS = n(71393),
     eC = n(596344),
     eO = n(576705),
     eR = n(290863),
-    ey = n(217366),
-    eL = n(101392),
+    eL = n(217366),
+    ey = n(101392),
     eb = n(287809),
     eD = n(927813),
     ev = n(45938),
@@ -565,7 +565,7 @@ let eK = {
                                         .sort(eU.default.compare)
                                         .indexOf(O);
                                 if ((r < i - 1 && (u = !1), t.length - r < e && (_ = !1), _ && t.length > 0)) {
-                                    let e = ey.Ay.lastMessageId(n);
+                                    let e = eL.Ay.lastMessageId(n);
                                     t[0].id === e && (_ = !1);
                                 }
                             }
@@ -861,7 +861,7 @@ ${a}`),
                     stickerIds: C,
                     messageReference: O,
                     allowedMentions: R,
-                    poll: y,
+                    poll: L,
                     sharedCustomTheme: v,
                     contentInventoryEntry: G,
                     attachments: x,
@@ -884,7 +884,7 @@ ${a}`),
                 "" === l &&
                 null == A &&
                 null == C &&
-                null == y &&
+                null == L &&
                 null == v &&
                 null == G &&
                 !eo &&
@@ -905,7 +905,7 @@ ${a}`),
                     allowedMentions: R,
                     flags: 0 !== z ? z : void 0,
                     nonce: em,
-                    poll: (0, es.G8)(y),
+                    poll: (0, es.G8)(L),
                     sharedCustomTheme: v,
                     mediaMention: Y,
                 });
@@ -966,7 +966,7 @@ ${a}`),
                 }
             }
             if (
-                (null != y && (eN.message.poll = y),
+                (null != L && (eN.message.poll = L),
                 null != v && (eN.message.shared_client_theme = v),
                 null != C && (eN.message.sticker_ids = C),
                 ea.A.isEnabled() && (eN.message.has_poggermode_enabled = !0),
@@ -1064,7 +1064,7 @@ ${a}`),
                                 (ee.donateSentMessage(l, e),
                                     e$.receiveMessage(e, E.body, !0, {
                                         sendAnalytics: { duration: A, queueSize: d },
-                                        poll: y,
+                                        poll: L,
                                     }));
                                 let s = eU.default.cast(e),
                                     u = U.A.getRequest(s);
@@ -1081,7 +1081,7 @@ ${a}`),
                                 (Z.recordMessageSendApiResponse(em),
                                     o.h.dispatch({
                                         type: "SLOWMODE_RESET_COOLDOWN",
-                                        slowmodeType: eL.R.SendMessage,
+                                        slowmodeType: ey.R.SendMessage,
                                         channelId: e,
                                     }),
                                     o.h.dispatch({ type: "EMOJI_TRACK_USAGE", emojiUsed: c }),
@@ -1181,7 +1181,7 @@ ${a}`),
                                                         break;
                                                     }
                                                     case g.I.GAME_PROFILE:
-                                                        L.default.track(b.HAw.GAME_PROFILE_LINK_EMBED_SENT, {
+                                                        y.default.track(b.HAw.GAME_PROFILE_LINK_EMBED_SENT, {
                                                             game_id: d,
                                                         });
                                                         break;
@@ -1233,7 +1233,7 @@ ${a}`),
                                         (V = E.body.id),
                                         (H = f ?? "chat_input"),
                                         null != (a = K.A.getChannel(e)) &&
-                                            L.default.track(b.HAw.MESSAGE_SENT_WITH_GIF, {
+                                            y.default.track(b.HAw.MESSAGE_SENT_WITH_GIF, {
                                                 location: H,
                                                 message_id: V,
                                                 gif_provider: B.gif_provider,
@@ -1269,7 +1269,7 @@ ${a}`),
                                             let o =
                                                 l.state === e_.a.LOADED &&
                                                 l.message.attachments.some((e) => e.clip_remote_id === a.remoteClipId);
-                                            L.default.track(b.HAw.CLIP_SHARED, {
+                                            y.default.track(b.HAw.CLIP_SHARED, {
                                                 ...I.Zy(a),
                                                 ...I.lc(),
                                                 channel_id: t,
@@ -1316,7 +1316,7 @@ ${a}`),
                                             o.h.dispatch({
                                                 type: "SLOWMODE_SET_COOLDOWN",
                                                 channelId: e,
-                                                slowmodeType: eL.R.SendMessage,
+                                                slowmodeType: ey.R.SendMessage,
                                                 cooldownMs: t * eD.A.Millis.SECOND,
                                             });
                                     } else
@@ -1330,7 +1330,7 @@ ${a}`),
                                               ? o.h.dispatch({ type: "POGGERMODE_TEMPORARILY_DISABLED" })
                                               : E.body.code === b.t02.EXPLICIT_CONTENT
                                                 ? (t = eF.ty.EXPLICIT_CONTENT)
-                                                : null != y || eo || null != G || e$.sendClydeError(e, E.body.code);
+                                                : null != L || eo || null != G || e$.sendClydeError(e, E.body.code);
                                 (r
                                     ? null != eC.A.getMessage(e, em) && e$.deleteMessage(e, em, !0)
                                     : (null != i &&

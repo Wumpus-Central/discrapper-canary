@@ -29,8 +29,8 @@ n.d(
                     setIsOpen: C,
                     refs: O,
                     floatingStyles: R,
-                    getFloatingProps: y,
-                    getReferenceProps: L,
+                    getFloatingProps: L,
+                    getReferenceProps: y,
                     transitionStyles: b,
                 } = (0, l.G)();
             return (0, i.jsxs)(a.iS, {
@@ -50,7 +50,7 @@ n.d(
                         ref: O.setReference,
                         placeholder: m,
                         ...u,
-                        ...L(),
+                        ...y(),
                         onKeyDown: h,
                         onBlur: p,
                         selectOnBlur: S,
@@ -62,7 +62,7 @@ n.d(
                             ref: O.setFloating,
                             className: o.S_,
                             style: { ...R, ...b },
-                            ...y(),
+                            ...L(),
                             children: (0, i.jsx)(a.X2, {
                                 renderListItem: (e) => (0, i.jsx)(s.c, { ...e }),
                                 maxVisibleItems: d,

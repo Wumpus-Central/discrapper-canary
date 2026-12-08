@@ -19,8 +19,8 @@ function C(e) {
         x = (0, f.A)(),
         [I, S] = l.useState(!1),
         [y, b] = l.useState(!1),
-        [_, j] = l.useState(!1),
-        [v, T] = l.useState(!1),
+        [_, v] = l.useState(!1),
+        [j, T] = l.useState(!1),
         [N, M] = l.useState(!1),
         R = I || y || _,
         D = l.useCallback(
@@ -76,7 +76,7 @@ function C(e) {
             async (e) => {
                 if (!R) {
                     if (null != t && null == o.A.getMutualGuilds(t.id)) {
-                        j(!0);
+                        v(!0);
                         try {
                             await (0, c.A)(t.id, t.getAvatarURL(void 0, 80), {
                                 withMutualGuilds: !0,
@@ -84,7 +84,7 @@ function C(e) {
                             });
                         } catch (e) {
                         } finally {
-                            j(!1);
+                            v(!1);
                         }
                     }
                     !(function (e) {
@@ -164,7 +164,7 @@ function C(e) {
         isAcceptLoading: I,
         isRejectLoading: y,
         isUserProfileLoading: _,
-        isOptimisticAccepted: v,
+        isOptimisticAccepted: j,
         isOptimisticRejected: N,
     };
 }

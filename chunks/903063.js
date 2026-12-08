@@ -27,8 +27,8 @@ function O() {
     return !__OVERLAY__ && (0, C.Q)(window.location.pathname);
 }
 var R = n(604594),
-    y = n(4043),
-    L = n(287809),
+    L = n(4043),
+    y = n(287809),
     b = n(652215);
 let D = 15 * h.A.Millis.MINUTE,
     v = h.A.Millis.SECOND,
@@ -204,7 +204,7 @@ function ei() {
             (G = {
                 id: setInterval(() => {
                     let e;
-                    !(null != j && null != (e = L.default.getCurrentUser()) && (e.isStaff() || (0, y.r)(e.id, 0.02))) ||
+                    !(null != j && null != (e = y.default.getCurrentUser()) && (e.isStaff() || (0, L.r)(e.id, 0.02))) ||
                         u() - k <= D ||
                         f.default.track(b.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 32 });
                 }, D),

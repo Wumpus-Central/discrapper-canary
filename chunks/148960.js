@@ -1,4 +1,4 @@
-n.d(t, { Yz: () => V, fZ: () => J, zU: () => K });
+n.d(t, { Yz: () => H, fZ: () => J, zU: () => K });
 var i = n(477900),
     l = n(582128),
     s = n(855986),
@@ -16,12 +16,12 @@ var i = n(477900),
     p = n(451731),
     I = n(850992),
     A = n(413599),
-    x = n(253932),
-    y = n(71393),
+    y = n(253932),
+    x = n(71393),
     _ = n(531685),
     j = n(486020),
-    N = n(690521),
-    C = n(400041),
+    C = n(690521),
+    N = n(400041),
     S = n(974504),
     v = n(377912),
     b = n(750506),
@@ -29,26 +29,26 @@ var i = n(477900),
     O = n(60317),
     T = n(815807),
     k = n(421501);
-let L = 1600 / 39;
-function P(e) {
+let w = 1600 / 39;
+function L(e) {
     let { emoji: t, channelId: n, messageId: r, isEnabled: o, children: a } = e,
         u = (0, s.bG)([c.Ay], () => c.Ay.useReducedMotion, []),
-        d = x.Sf.useSetting(),
+        d = y.Sf.useSetting(),
         m = l.useRef(null),
         [f, h] = l.useState(null),
         [g, E] = l.useState(null),
         [p, I] = l.useState(!1),
         A = o && d && !u,
-        [y, _] = l.useState(A);
-    y !== A && (_(A), A || (E(null), I(!1)));
-    let { id: j, name: C, animated: S } = (0, T.jq)(t);
+        [x, _] = l.useState(A);
+    x !== A && (_(A), A || (E(null), I(!1)));
+    let { id: j, name: N, animated: S } = (0, T.jq)(t);
     (l.useEffect(() => {
         if (!A) return;
         let e = !0;
         return (
             !(async function () {
                 try {
-                    let t = await (0, N.D_)({ id: j, name: C });
+                    let t = await (0, C.D_)({ id: j, name: N });
                     e && Array.isArray(t) && t.length > 0 && h(t[0]);
                 } catch {
                     return;
@@ -58,7 +58,7 @@ function P(e) {
                 e = !1;
             }
         );
-    }, [A, j, C]),
+    }, [A, j, N]),
         l.useEffect(() => {
             if (!A || null == f) return;
             let e = setTimeout(() => {
@@ -66,29 +66,29 @@ function P(e) {
                 null == e ||
                     E({
                         effect: {
-                            ...(0, O.e)({ id: j, name: C, animated: S }, f, n, { emojiSize: R.x.LARGE, messageId: r }),
-                            cacheKey: `expression-picker-preview:${n}:${r}:${j ?? C}:${f}`,
+                            ...(0, O.e)({ id: j, name: N, animated: S }, f, n, { emojiSize: R.x.LARGE, messageId: r }),
+                            cacheKey: `expression-picker-preview:${n}:${r}:${j ?? N}:${f}`,
                         },
                         left: e.left + e.width / 2 - 20,
-                        top: e.top + e.height / 2 - 40 - L / 2,
+                        top: e.top + e.height / 2 - 40 - w / 2,
                     });
             }, 200);
             return () => clearTimeout(e);
-        }, [A, f, j, C, S, n, r]),
+        }, [A, f, j, N, S, n, r]),
         l.useEffect(() => {
             if (null == g || p) return;
             let e = setTimeout(() => E(null), 1500);
             return () => clearTimeout(e);
         }, [g, p]));
     let v = l.useCallback(() => I(!0), []),
-        P = l.useCallback(() => {
+        L = l.useCallback(() => {
             (E(null), I(!1));
         }, []),
-        w = A && null != g;
+        P = A && null != g;
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)("span", { ref: m, className: w && p ? k.H : void 0, children: a }),
-            w
+            (0, i.jsx)("span", { ref: m, className: P && p ? k.H : void 0, children: a }),
+            P
                 ? (0, i.jsx)(b.Ay, {
                       children: (0, i.jsx)("div", {
                           className: k.N,
@@ -96,7 +96,7 @@ function P(e) {
                           "aria-hidden": !0,
                           children: (0, i.jsx)(
                               R.A,
-                              { className: "", effect: g.effect, emojiSize: L, onStart: v, onComplete: P },
+                              { className: "", effect: g.effect, emojiSize: w, onStart: v, onComplete: L },
                               g.effect.animationId,
                           ),
                       }),
@@ -105,7 +105,7 @@ function P(e) {
         ],
     });
 }
-var w = n(888600),
+var P = n(888600),
     M = n(732139),
     D = n(792996),
     U = n(997758),
@@ -147,7 +147,7 @@ function J(e, t) {
                   className: G.J_,
                   children: "surrogates" in e ? e.surrogates : null,
               })
-            : (0, i.jsx)("img", { alt: (0, N.N)(e) ?? "", src: t, className: G.Zg });
+            : (0, i.jsx)("img", { alt: (0, C.N)(e) ?? "", src: t, className: G.Zg });
     }
     if ("EXPAND_OR_COLLAPSE_EMOJI" !== e.type) return null;
     {
@@ -160,7 +160,7 @@ function J(e, t) {
             : (0, i.jsx)("img", { className: G.Kk, src: (0, r.M)(o) ? t : l, alt: "" });
     }
 }
-let V = l.memo(function (e) {
+let H = l.memo(function (e) {
     let t,
         { className: n, emojiGrid: r, guildId: o, pickerIntention: a, channel: j, burstPreviewMessageId: b = null } = e,
         R = I.Om.useStore((e) => e.inspectedExpressionPosition),
@@ -179,11 +179,11 @@ let V = l.memo(function (e) {
         default:
             t = null;
     }
-    let L = (0, s.bG)([y.A], () => (null !== t && t.type === h.i.GUILD ? y.A.getGuild(t.guildId) : null), [t]),
+    let w = (0, s.bG)([x.A], () => (null !== t && t.type === h.i.GUILD ? x.A.getGuild(t.guildId) : null), [t]),
         U = (0, s.bG)([g.A], () => (null !== t && t.type === h.i.PACK ? g.A.getPack(t.packId) : null), [t]),
         G = (0, s.bG)([_.A], () => _.A.isFocused()),
-        V = (0, s.bG)([c.Ay], () => c.Ay.useReducedMotion, []),
-        H = x.Sf.useSetting(),
+        H = (0, s.bG)([c.Ay], () => c.Ay.useReducedMotion, []),
+        V = y.Sf.useSetting(),
         $ = (0, u.O7)(o, F(t) ? t : null),
         B = (0, s.bG)([f.Ay], () => f.Ay.expandedSectionsByGuildIds),
         { newlyAddedEmojis: W } = (0, d.A)(o, a),
@@ -205,28 +205,28 @@ let V = l.memo(function (e) {
                     }));
         };
     });
-    let X = (0, w.A)(T?.type === m.bm.EMOJI ? T.emoji : null);
+    let Z = (0, P.A)(T?.type === m.bm.EMOJI ? T.emoji : null);
     if (null == t) return null;
-    let Z = J(t, { allowAnimatedEmoji: H, sectionsExpandedFromThreeRows: B, theme: A.A.theme }),
-        q = null != L ? (0, i.jsx)(C.A, { guild: L, size: 32, shouldAnimate: !V && G }) : null,
+    let X = J(t, { allowAnimatedEmoji: V, sectionsExpandedFromThreeRows: B, theme: A.A.theme }),
+        q = null != w ? (0, i.jsx)(N.A, { guild: w, size: 32, shouldAnimate: !H && G }) : null,
         Y =
             "EXPAND_OR_COLLAPSE_EMOJI" === t.type
                 ? D.intl.string(B.has(t.guildId) ? D.t["/K2RDH"] : D.t.NZI2Zk)
-                : (0, N.N)(t),
-        Q = K({ inspectedEmoji: t, channel: j, guildId: o, intention: a, guild: L, pack: U });
+                : (0, C.N)(t),
+        Q = K({ inspectedEmoji: t, channel: j, guildId: o, intention: a, guild: w, pack: U });
     return (0, i.jsx)(S.A, {
         isClosing: k,
         className: n,
         graphicPrimary:
             null != b && null != j && F(t)
-                ? (0, i.jsx)(P, { emoji: t, channelId: j.id, messageId: b, isEnabled: !k, children: Z }, t.id ?? t.name)
-                : Z,
+                ? (0, i.jsx)(L, { emoji: t, channelId: j.id, messageId: b, isEnabled: !k, children: X }, t.id ?? t.name)
+                : X,
         graphicSecondary: q,
         titlePrimary: Y,
         titleSecondary: Q,
         isFavorite: $,
         isLocked: T?.type === m.bm.EMOJI && T.isDisabled,
-        glowColors: X,
+        glowColors: Z,
         emojiSubCategory: z,
     });
 });

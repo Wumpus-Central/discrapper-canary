@@ -1,1 +1,1 @@
-n.exports = { H: "organizationIcon_wogUjp" };
+i.exports = { H: "organizationIcon_wogUjp" };

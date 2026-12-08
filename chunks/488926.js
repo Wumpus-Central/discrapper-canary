@@ -22,8 +22,8 @@ var i = n(435558),
     C = n(652215),
     O = n(340837);
 let R = a.iu(0),
-    y = a.kg(...r().values(C.xBc)),
-    L = a.kg(
+    L = a.kg(...r().values(C.xBc)),
+    y = a.kg(
         C.xBc.CREATE_INSTANT_INVITE,
         C.xBc.CHANGE_NICKNAME,
         C.xBc.VIEW_CHANNEL,
@@ -128,14 +128,14 @@ function x(e) {
     let c = (s = null != s ? { ...m.A.getUnsafeMutableRoles(i.id), ...s } : m.A.getUnsafeMutableRoles(i.id))[
             (0, A.af)(i)
         ],
-        _ = null != c ? c.permissions : L;
+        _ = null != c ? c.permissions : y;
     if (null != n)
         for (let e = 0; e < n.roles.length; e++) {
             let t = s[n.roles[e]];
             void 0 !== t && (_ = a.WQ(_, t.permissions));
         }
     return (
-        (_ = a.zy(_, C.xBc.ADMINISTRATOR) ? y : G(i.id, n, _, r)),
+        (_ = a.zy(_, C.xBc.ADMINISTRATOR) ? L : G(i.id, n, _, r)),
         (u.A.isLurking(i.id) || n?.isPending) && (_ = a.pb(_, d)),
         p.Ay.isCurrentUserGuest(i.id) && (_ = a.pb(_, D)),
         w(_, i, t, l)
@@ -166,7 +166,7 @@ function k(e) {
         t = null != e ? g.A.getGuild(e) : null;
     } else ((r = r ?? {}), (t = i));
     if (null == t) return R;
-    if (!(o === T.default.getCurrentUser()?.id && c.A.isViewingRoles(t.id)) && (0, A.bM)(t, o)) return w(y, t, o, s);
+    if (!(o === T.default.getCurrentUser()?.id && c.A.isViewingRoles(t.id)) && (0, A.bM)(t, o)) return w(L, t, o, s);
     let u = p.Ay.getMember(t.id, o);
     return x({
         userId: o,
@@ -314,7 +314,7 @@ n.d(
         li: function (e, t) {
             return null == t.hoistRoleId ? null : m.A.getRole(e.id, t.hoistRoleId);
         },
-        qN: L,
+        qN: y,
         r: function (e, t, n) {
             if (E.Le.has(e.type)) return !0;
             let { guild_id: i } = e;

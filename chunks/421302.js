@@ -670,8 +670,8 @@ var eZ = n(554146),
     e8 = n(826673),
     e3 = n(209932),
     e6 = n(71393),
-    e9 = n(532624),
-    e7 = n(723702),
+    e7 = n(532624),
+    e9 = n(723702),
     e4 = n(350535),
     te = n(974504),
     tt = n(377912),
@@ -697,9 +697,9 @@ function tl(e) {
 }
 function ti(e) {
     let { className: t, onClose: r } = e,
-        a = (0, u.bG)([e9.Ay], () => e9.Ay.getKeybindForAction(eA.hCu.SOUNDBOARD_HOLD)),
+        a = (0, u.bG)([e7.Ay], () => e7.Ay.getKeybindForAction(eA.hCu.SOUNDBOARD_HOLD)),
         [o, c] = i.useState(() => (0, e8.k8)(eZ.M.SOUNDBOARD_KEYBIND_TIP));
-    if (null == a || !(0, e7.uF)() || o) return null;
+    if (null == a || !(0, e9.uF)() || o) return null;
     let d = () => {
         (r(),
             (0, eY.mM)(async () => {

@@ -40,8 +40,8 @@ var l,
     F = n(299846),
     $ = n(693879);
 n(424994);
-var B = n(792996),
-    H = n(681978);
+var H = n(792996),
+    B = n(681978);
 let J = {
     [m.ContentInventoryEntryType.TOP_ARTIST]: [er],
     [m.ContentInventoryEntryType.PLAYED_GAME]: [K, ee, q, eo, et, ei, es, el, en],
@@ -68,7 +68,7 @@ function Z() {
 }
 function X(e) {
     let { children: t, ...n } = e;
-    return (0, i.jsx)("div", { className: H.fC, ...n, children: t });
+    return (0, i.jsx)("div", { className: B.fC, ...n, children: t });
 }
 function Q(e) {
     let { Icon: t, text: n, iconColor: l, tooltipText: a, showTooltip: r, a11yText: s } = e,
@@ -83,7 +83,7 @@ function Q(e) {
                 (0, i.jsx)(g.E, {
                     variant: "body-xs/normal",
                     color: o,
-                    className: H.KT,
+                    className: B.KT,
                     scaleFontToUserSetting: 5 === c,
                     "aria-hidden": null != s || void 0,
                     children: n,
@@ -137,7 +137,7 @@ function et(e) {
         { location: n } = Z(),
         l = (0, G.S1)(n, [0, 3]) ? I.A.colors.STATUS_POSITIVE : void 0;
     return (0, V.Rf)(t)
-        ? (0, i.jsx)(Q, { Icon: E.NewUserSimpleIcon, text: B.intl.string(B.t.keY6mW), iconColor: l })
+        ? (0, i.jsx)(Q, { Icon: E.NewUserSimpleIcon, text: H.intl.string(H.t.keY6mW), iconColor: l })
         : null;
 }
 function en(e) {
@@ -161,7 +161,7 @@ function el(e) {
         Icon: j.RetryIcon,
         showTooltip: !l,
         tooltipText: r,
-        text: l ? r : B.intl.string(B.t.adnLsB),
+        text: l ? r : H.intl.string(H.t.adnLsB),
     });
 }
 function ei(e) {
@@ -172,9 +172,9 @@ function ei(e) {
         ? (0, i.jsx)(Q, {
               Icon: _.FlashIcon,
               showTooltip: 0 === n,
-              text: B.intl.formatToPlainString(B.t["Klie/P"], { days: l }),
-              tooltipText: B.intl.formatToPlainString(B.t.PwMe0s, { days: l }),
-              a11yText: B.intl.formatToPlainString(B.t.nVLPBf, { days: l }),
+              text: H.intl.formatToPlainString(H.t["Klie/P"], { days: l }),
+              tooltipText: H.intl.formatToPlainString(H.t.PwMe0s, { days: l }),
+              a11yText: H.intl.formatToPlainString(H.t.nVLPBf, { days: l }),
           })
         : null;
 }
@@ -184,14 +184,14 @@ function ea(e) {
         l = 0 !== n,
         a = (0, V.ty)(t);
     if (null == a) return null;
-    let r = l ? B.t.C0AxoR : B.t.SDRHgr;
+    let r = l ? H.t.C0AxoR : H.t.SDRHgr;
     return (0, i.jsx)(Q, {
         Icon: b.TrophyIcon,
         text: (0, i.jsxs)(i.Fragment, {
             children: [
-                B.intl.string(B.t["/50eHi"]),
+                H.intl.string(H.t["/50eHi"]),
                 l ? " \u2014 " : ": ",
-                B.intl.format(r, { hours: Math.round(a / M.A.Seconds.HOUR) }),
+                H.intl.format(r, { hours: Math.round(a / M.A.Seconds.HOUR) }),
             ],
         }),
     });
@@ -202,8 +202,8 @@ function er(e) {
         l = (0, V.Pv)(t, A.K.AGGREGATE_COUNT)?.count;
     if (null == l) return null;
     let a = (0, G.S1)(n, [1, 2, 5])
-        ? B.intl.formatToPlainString(B.t.HtifnG, { count: l })
-        : B.intl.formatToPlainString(B.t["jq/Bmu"], { count: l });
+        ? H.intl.formatToPlainString(H.t.HtifnG, { count: l })
+        : H.intl.formatToPlainString(H.t["jq/Bmu"], { count: l });
     return (0, i.jsx)(Q, { Icon: b.TrophyIcon, text: a });
 }
 function es(e) {
@@ -213,7 +213,7 @@ function es(e) {
     let l = (0, V.CZ)(t);
     return null == l || l === p.m.TRENDING_TYPE_UNSPECIFIED
         ? null
-        : (0, i.jsx)(Q, { Icon: P.FireIcon, text: B.intl.string(B.t.kAlUsy) });
+        : (0, i.jsx)(Q, { Icon: P.FireIcon, text: H.intl.string(H.t.kAlUsy) });
 }
 function eo(e) {
     let { entry: t } = e,
@@ -222,7 +222,7 @@ function eo(e) {
     let l = w.default.extractTimestamp(t.extra.application_id);
     return u()().diff(u()(l), "days") > 7
         ? null
-        : (0, i.jsx)(Q, { Icon: R.StarShootingIcon, text: B.intl.string(B.t.vYuyWf) });
+        : (0, i.jsx)(Q, { Icon: R.StarShootingIcon, text: H.intl.string(H.t.vYuyWf) });
 }
 function eu(e) {
     let { entry: t, hovered: n } = e,
@@ -230,7 +230,7 @@ function eu(e) {
         s = (0, V.Hd)(t) && 4 === r,
         o = s ? I.A.colors.TEXT_FEEDBACK_POSITIVE : a;
     return (0, i.jsxs)("div", {
-        className: H.fC,
+        className: B.fC,
         children: [
             (0, i.jsx)(O.TvIcon, { size: "xxs", color: o }),
             (0, i.jsx)($.A, { entry: t, textColor: s ? "text-feedback-positive" : l, hovered: n }),
@@ -283,7 +283,7 @@ function em(e) {
     return (0, i.jsx)(z.Provider, {
         value: r,
         children: (0, i.jsx)("div", {
-            className: s()(H.cV, { [H.u3]: 0 === t, [H.BQ]: (0, G.S1)(t, [1, 2, 10]), [H.DY]: 3 === t }, l),
+            className: s()(B.cV, { [B.u3]: 0 === t, [B.BQ]: (0, G.S1)(t, [1, 2, 10]), [B.DY]: 3 === t }, l),
             children: n,
         }),
     });
@@ -302,7 +302,7 @@ n.d(
                 s = (0, V.Hd)(t) && (0, G.S1)(r, [0, 4]),
                 o = s ? I.A.colors.TEXT_FEEDBACK_POSITIVE : a;
             return (0, i.jsxs)("div", {
-                className: H.fC,
+                className: B.fC,
                 children: [
                     (0, i.jsx)(N.MusicIcon, { size: "xxs", color: o }),
                     (0, i.jsx)($.A, { entry: t, textColor: s ? "text-feedback-positive" : l, hovered: n }),

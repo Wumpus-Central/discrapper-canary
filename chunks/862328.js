@@ -29,8 +29,8 @@ function u(e) {
         C = null != I,
         O = r.useId(),
         R = `${O}-upper_badge_masks`,
-        y = `${O}-lower_badge_masks`,
-        L = `${O}-blob_mask`,
+        L = `${O}-lower_badge_masks`,
+        y = `${O}-blob_mask`,
         b = `${O}-stroke_mask`,
         D = `${O}-highlight_mask`,
         v = _?.width != null ? _.width : 16,
@@ -90,7 +90,7 @@ function u(e) {
                             (0, i.jsxs)("defs", {
                                 children: [
                                     E && (0, i.jsx)("path", { d: w, id: D }),
-                                    (0, i.jsx)("path", { d: w, id: L }),
+                                    (0, i.jsx)("path", { d: w, id: y }),
                                     null != h
                                         ? (0, i.jsx)("rect", {
                                               id: R,
@@ -104,7 +104,7 @@ function u(e) {
                                         : null,
                                     null != I
                                         ? (0, i.jsx)("rect", {
-                                              id: y,
+                                              id: L,
                                               x: n - (v + 2 * A) + A,
                                               y: n - (P + 2 * A) + A,
                                               width: v + 2 * A,
@@ -126,13 +126,13 @@ function u(e) {
                                     E && (0, i.jsx)("use", { href: `#${D}`, fill: "black" }),
                                     g
                                         ? (0, i.jsx)("use", {
-                                              href: `#${L}`,
+                                              href: `#${y}`,
                                               fill: "white",
                                               className: s()({ [c.OV]: E }),
                                           })
                                         : (0, i.jsx)("rect", { width: n, height: n, fill: "white" }),
                                     N ? (0, i.jsx)("use", { href: `#${R}`, fill: "black" }) : null,
-                                    C ? (0, i.jsx)("use", { href: `#${y}`, fill: "black" }) : null,
+                                    C ? (0, i.jsx)("use", { href: `#${L}`, fill: "black" }) : null,
                                 ],
                             }),
                             N || C
@@ -147,7 +147,7 @@ function u(e) {
                                               fill: "white",
                                           }),
                                           N ? (0, i.jsx)("use", { href: `#${R}`, fill: "black" }) : null,
-                                          C ? (0, i.jsx)("use", { href: `#${y}`, fill: "black" }) : null,
+                                          C ? (0, i.jsx)("use", { href: `#${L}`, fill: "black" }) : null,
                                       ],
                                   })
                                 : null,
@@ -157,13 +157,13 @@ function u(e) {
                                           (0, i.jsx)("g", {
                                               className: c.ZD,
                                               mask: `url(#${b})`,
-                                              children: (0, i.jsx)("use", { href: `#${L}` }),
+                                              children: (0, i.jsx)("use", { href: `#${y}` }),
                                           }),
                                           (0, i.jsxs)("g", {
                                               className: c.e7,
                                               children: [
                                                   null != h ? (0, i.jsx)("use", { href: `#${R}` }) : null,
-                                                  null != I ? (0, i.jsx)("use", { href: `#${y}` }) : null,
+                                                  null != I ? (0, i.jsx)("use", { href: `#${L}` }) : null,
                                               ],
                                           }),
                                       ],

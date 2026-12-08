@@ -1,15 +1,15 @@
 (n.d(t, {
     IG: () => w,
-    $J: () => N,
-    W1: () => L,
-    _Q: () => D,
+    $J: () => L,
+    W1: () => N,
+    _Q: () => k,
     se: () => G,
     v0: () => P,
     b6: () => Q,
     pu: () => U,
     Ps: () => q,
-    bg: () => R,
-    UR: () => b,
+    bg: () => b,
+    UR: () => R,
 }),
     n(321073),
     n(323874),
@@ -32,14 +32,14 @@ var r = n(115560),
     _ = n(723702),
     T = n(914313),
     C = n(561844),
-    p = n(590202),
+    S = n(590202),
     I = n(506988);
-function m(e, t, n) {
+function p(e, t, n) {
     switch (e) {
         case C.Dq.MAIN_CTA:
             (0, a.r)({
                 type: s.F.CLICK_EXTERNAL_ADVERTISER_CTA,
-                questContentCTA: p.Cy.GAME_STORE_OPEN_GAME_LINK,
+                questContentCTA: S.Cy.GAME_STORE_OPEN_GAME_LINK,
                 ...n,
                 ...t,
             });
@@ -47,27 +47,27 @@ function m(e, t, n) {
         case C.Dq.RATING_STAT:
             (0, a.r)({
                 type: s.F.CLICK_EXTERNAL_ADVERTISER_CTA,
-                questContentCTA: p.Cy.GAME_STORE_OPEN_REVIEWS,
+                questContentCTA: S.Cy.GAME_STORE_OPEN_REVIEWS,
                 ...n,
                 ...t,
             });
             break;
         case C.Dq.SEE_MORE:
-            (0, a.r)({ type: s.F.CLICK_INTERNAL, questContentCTA: p.Cy.EXPAND, ...n, ...t });
+            (0, a.r)({ type: s.F.CLICK_INTERNAL, questContentCTA: S.Cy.EXPAND, ...n, ...t });
     }
 }
-var S = n(651892),
+var m = n(651892),
     O = n(792620),
     g = n(577090),
     h = n(652215),
     v = n(792996);
-function b(e) {
+function R(e) {
     let t = (0, O.t)({ quest: e }) || (0, O.fE)({ quest: e }) || (0, O.I6)(e),
         n = (0, O.uD)(e),
         r = [];
     return (t && r.push(g.fO.DESKTOP), n && r.push(g.fO.CONSOLE), r);
 }
-function R(e) {
+function b(e) {
     let t = Object.keys(e.config.taskConfigV2.tasks),
         n = [];
     for (let e of t)
@@ -80,13 +80,13 @@ function R(e) {
         }
     return n;
 }
-function L(e) {
+function N(e) {
     let t = (0, O.vv)(e),
         n = (0, O.vl)(e),
         r = (0, O.Hi)(e);
     return t || n || r;
 }
-function N(e) {
+function L(e) {
     return "xbox" === e.connected_account_type ? h.fg2.XBOX : h.fg2.PLAYSTATION;
 }
 function P(e, t) {
@@ -103,7 +103,7 @@ function P(e, t) {
         (0, f.A)({ platformType: n, location: t.ctaContent }));
 }
 function w(e) {
-    return N(e) === h.fg2.XBOX ? v.t["mytEv+"] : v.t.iDiwby;
+    return L(e) === h.fg2.XBOX ? v.t["mytEv+"] : v.t.iDiwby;
 }
 function y(e) {
     if (((0, _.un)() || "ios" === (0, _.R0)()) && e.ios?.iosAppId != null) {
@@ -128,7 +128,7 @@ function M(e) {
     }
     return null;
 }
-function k(e) {
+function D(e) {
     let {
         link: t,
         directLink: n,
@@ -145,8 +145,8 @@ function U(e, t) {
     let n,
         l,
         i,
-        o = (0, S.Jx)(e.config),
-        f = null == (n = e.config.ctaConfig) ? null : y({ url: (0, S.Jx)(e.config), android: n.android, ios: n.ios });
+        o = (0, m.Jx)(e.config),
+        f = null == (n = e.config.ctaConfig) ? null : y({ url: (0, m.Jx)(e.config), android: n.android, ios: n.ios });
     (null != f && (o = f),
         (function (e) {
             try {
@@ -166,13 +166,13 @@ function U(e, t) {
     let { impressionId: A } = t,
         _ = null != A ? (0, d.vV)(e.config.ctaConfig?.ios?.iosAppId != null, t.sourceQuestContent, e.id) : null;
     (E._.dispatch(h.jej.QUEST_GAME_LINK_OPENED),
-        k({
+        D({
             link: o,
             directLink: f,
             inlineStoreParams:
                 null == (l = e.config.ctaConfig)
                     ? null
-                    : M({ url: (0, S.Jx)(e.config), android: l.android, ios: l.ios }),
+                    : M({ url: (0, m.Jx)(e.config), android: l.android, ios: l.ios }),
             trackOverlayEvent: (n, r, u, l, i) =>
                 (0, C.eA)({
                     quest: e,
@@ -186,7 +186,7 @@ function U(e, t) {
             trackOverlaySurfaceClick: (n) =>
                 (function (e) {
                     let { questId: t, trackingCtx: n, overlaySurface: r } = e;
-                    m(
+                    p(
                         r,
                         {
                             surfaceId: I.uF.CUSTOM_APP_STORE_OVERLAY,
@@ -204,7 +204,7 @@ function U(e, t) {
                 ? (0, a.r)({
                       type: s.F.CLICK_INTERNAL,
                       ...(t.adCreative ?? { adCreativeType: u.p.QUEST, adCreativeId: e.id }),
-                      questContentCTA: p.Cy.OPEN_CUSTOM_APP_STORE,
+                      questContentCTA: S.Cy.OPEN_CUSTOM_APP_STORE,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
                       questContentPosition: t.position,
@@ -223,7 +223,7 @@ function U(e, t) {
                   });
         }));
 }
-function D(e, t) {
+function k(e, t) {
     let { adContentId: n, adCreativeType: r, cta: u } = e;
     return (function (e, t, n) {
         let { adContentId: r, adCreativeType: u, cta: l } = e,
@@ -233,7 +233,7 @@ function D(e, t) {
         (null != A && (f = A), E._.dispatch(h.jej.QUEST_GAME_LINK_OPENED));
         let { impressionId: _ } = t,
             T = null != _ ? (0, d.vV)(l.ios?.iosAppId != null, t.sourceQuestContent, r) : null,
-            S = M(l),
+            m = M(l),
             O = null != T && null != _ ? () => (0, c.FW)({ impressionId: _ }) : void 0;
         function g(e) {
             "custom" === e
@@ -241,7 +241,7 @@ function D(e, t) {
                       type: s.F.CLICK_INTERNAL,
                       adCreativeType: u,
                       adCreativeId: r,
-                      questContentCTA: p.Cy.OPEN_CUSTOM_APP_STORE,
+                      questContentCTA: S.Cy.OPEN_CUSTOM_APP_STORE,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
                       questContentPosition: t.position,
@@ -260,10 +260,10 @@ function D(e, t) {
         }
         return i && null == O
             ? ((0, o.A)(f), g(!1), Promise.resolve(!1))
-            : k({
+            : D({
                   link: f,
                   directLink: A,
-                  inlineStoreParams: S,
+                  inlineStoreParams: m,
                   trackOverlayEvent: (e, n, l, i, o) =>
                       (0, C.YE)({
                           adContentId: r,
@@ -278,7 +278,7 @@ function D(e, t) {
                   trackOverlaySurfaceClick: (e) =>
                       (function (e) {
                           let { adContentId: t, adCreativeType: n, trackingCtx: r, overlaySurface: u } = e;
-                          m(
+                          p(
                               u,
                               {
                                   surfaceId: I.uF.CUSTOM_APP_STORE_OVERLAY,
@@ -326,7 +326,7 @@ function G(e, t) {
         questContentPosition: t.position,
         questContentRowIndex: t.rowIndex,
     });
-    let r = R(n);
+    let r = b(n);
     if (1 === r.length) return (0, f.A)({ platformType: r.at(0) });
     i.h.dispatch({
         type: "CONNECTIONS_GRID_MODAL_SHOW",

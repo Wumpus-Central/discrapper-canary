@@ -84,7 +84,7 @@ function R() {
         ((T.userDiscountOffers = r().pick(T.userDiscountOffers, I.i_)), (T.userTrialOffers = {}), !0)
     );
 }
-function y() {
+function L() {
     let e = E.default.getCurrentUser()?.id;
     if (null == e) return !1;
     let t = o.A.getAllRelevantReferralTrialOffers().filter((t) => t.userId === e);
@@ -94,7 +94,7 @@ function y() {
     }
     return !1;
 }
-class L extends a.Ay.PersistedStore {
+class y extends a.Ay.PersistedStore {
     static displayName = "UserOfferStore";
     static persistKey = "UserOfferStore";
     static migrations = [
@@ -171,7 +171,7 @@ class L extends a.Ay.PersistedStore {
             this.waitFor(A.A, o.A, h.A, E.default),
             this.syncWith([E.default], C),
             this.syncWith([h.A], R),
-            this.syncWith([o.A], y));
+            this.syncWith([o.A], L));
     }
     getUserTrialOffer(e) {
         if (null !== e) return T.userTrialOffers[e];
@@ -278,7 +278,7 @@ class L extends a.Ay.PersistedStore {
         return Math.floor((performance.now() - m) / 1e3);
     }
 }
-let b = new L(s.h, {
+let b = new y(s.h, {
     BILLING_USER_OFFER_FETCH_START: function () {
         T.isFetching = !0;
     },

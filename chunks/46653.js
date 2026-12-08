@@ -25,8 +25,8 @@ var m = n(252919),
     C = n(536802),
     O = n(204925),
     R = n(855554);
-let y = new A.A("AuthenticationStore"),
-    L = "fingerprint",
+let L = new A.A("AuthenticationStore"),
+    y = "fingerprint",
     b = "installation_id_v3",
     D = "user_id_cache",
     v = null,
@@ -54,7 +54,7 @@ let y = new A.A("AuthenticationStore"),
 function Z(e) {
     let t = null != a.getToken(),
         n = null != o.w.get(h.ilC);
-    y.verbose(e, { tokenManagerHasToken: t, storageHasToken: n });
+    L.verbose(e, { tokenManagerHasToken: t, storageHasToken: n });
 }
 function ee() {
     let e = o.w.get(b);
@@ -64,7 +64,7 @@ function ee() {
 }
 function et() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
-    if (((w = o.w.get(L)), (x = ee()), null != $)) return $;
+    if (((w = o.w.get(y)), (x = ee()), null != $)) return $;
     let t = null != w ? w : a.getToken();
     return !(0, I.m)() || (!e && null != t) || N.A.isHandoffAvailable()
         ? Promise.resolve()
@@ -109,7 +109,7 @@ function en(e) {
     );
 }
 function ei() {
-    ((G = w), (w = null), o.w.remove(L));
+    ((G = w), (w = null), o.w.remove(y));
 }
 function er(e, t) {
     (Z("setAuthToken called."), (null == t || t !== v) && a.removeAnalyticsToken(), a.setToken(e, t));
@@ -368,7 +368,7 @@ let e_ = new eu(
                       }),
                       (w = t),
                       (G = t),
-                      o.w.set(L, w))
+                      o.w.set(y, w))
                     : et()
                 : null != t &&
                   w !== t &&

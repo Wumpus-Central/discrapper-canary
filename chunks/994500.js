@@ -28,10 +28,10 @@ function O(e) {
 function R() {
     (C.add("ignored"), C.add("blockedOrIgnored"));
 }
-function y() {
+function L() {
     (C.add("friends"), C.add("blocked"), C.add("ignored"), C.add("blockedOrIgnored"));
 }
-function L() {
+function y() {
     for (let e of C) N[e] = void 0;
     C.clear();
 }
@@ -173,7 +173,7 @@ let G = new w(r.h, {
             f.clear(),
             A.clear(),
             h.clear(),
-            y(),
+            L(),
             (I = {}),
             (m = {}),
             e.relationships.forEach((e) => {
@@ -185,12 +185,12 @@ let G = new w(r.h, {
                     null != e.origin_application_id && (I[e.id] = e.origin_application_id),
                     e.user_ignored && (b(e.id), e.type === o.eA$.PENDING_INCOMING && h.add(e.id)));
             }),
-            L(),
+            y(),
             U());
     },
     OVERLAY_INITIALIZE: function (e) {
-        for (let [t, n] of (c.clear(), v.clear(), y(), e.relationships)) P(t, n);
-        (L(), U());
+        for (let [t, n] of (c.clear(), v.clear(), L(), e.relationships)) P(t, n);
+        (y(), U());
     },
     RELATIONSHIP_ADD: function (e) {
         let t = c.get(e.relationship.id);
@@ -207,7 +207,7 @@ let G = new w(r.h, {
                       ? h.add(e.relationship.id)
                       : e.relationship.type === o.eA$.FRIEND && h.delete(e.relationship.id))
                 : (D(e.relationship.id), h.delete(e.relationship.id)),
-            L(),
+            y(),
             U(),
             e.relationship.type === o.eA$.FRIEND &&
                 t === o.eA$.PENDING_OUTGOING &&
@@ -222,7 +222,7 @@ let G = new w(r.h, {
             e.relationship.userIgnored || D(e.relationship.id),
             h.delete(e.relationship.id),
             A.delete(e.relationship.id),
-            L(),
+            y(),
             U());
     },
     RELATIONSHIP_UPDATE: function (e) {
@@ -235,7 +235,7 @@ let G = new w(r.h, {
             null != m[t.id] && delete m[t.id],
             null == t.originApplicationId ? delete I[t.id] : (I[t.id] = t.originApplicationId),
             t.userIgnored ? (b(t.id), t.type === o.eA$.PENDING_INCOMING && h.add(t.id)) : (D(t.id), h.delete(t.id)),
-            L(),
+            y(),
             U());
     },
     RELATIONSHIP_PENDING_INCOMING_REMOVED: function (e) {
@@ -249,15 +249,15 @@ let G = new w(r.h, {
                     (t.includes(d.w.IGNORED) && h.has(e))) &&
                 (M(e), A.delete(e), h.delete(e), delete m[e], (n = !0));
         if (!n) return !1;
-        (L(), U());
+        (y(), U());
     },
     RELATIONSHIP_IGNORE_USER_SUCCESS: function (e) {
         let { userId: t } = e;
-        (b(t), c.get(t) === o.eA$.PENDING_INCOMING && h.add(t), L(), U());
+        (b(t), c.get(t) === o.eA$.PENDING_INCOMING && h.add(t), y(), U());
     },
     RELATIONSHIP_UNIGNORE_USER_SUCCESS: function (e) {
         let { userId: t } = e;
-        (D(t), h.delete(t), L(), U());
+        (D(t), h.delete(t), y(), U());
     },
     UPDATE_STRANGER_STATUS: function (e) {
         m[e.userId] = { expiry: Date.now() + 3e5, isStranger: e.isStranger };

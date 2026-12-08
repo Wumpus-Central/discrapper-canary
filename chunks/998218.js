@@ -1,4 +1,4 @@
-(n.d(t, { A: () => y }), n(323874), n(14289), n(35956));
+(n.d(t, { A: () => L }), n(323874), n(14289), n(35956));
 var i = n(477450),
     r = n.n(i),
     a = n(435558),
@@ -84,7 +84,7 @@ function O(e) {
 function R(e) {
     return null != e && T(l.qg(e).protocol);
 }
-let y = {
+let L = {
     URL_REGEX: h,
     makeUrl: function (e, t) {
         let n = (t ?? (0, o.m6)()) ? window.GLOBAL_ENV.INVITE_HOST : location.host;

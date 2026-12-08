@@ -63,20 +63,20 @@ function O(e, t, n, i, r) {
     });
 }
 var R = n(855986),
-    y = n(194486);
-class L extends R.Ay.PersistedStore {
+    L = n(194486);
+class y extends R.Ay.PersistedStore {
     static displayName = "VoiceChannelEffectsPersistedStore";
     static persistKey = "VoiceChannelEffectsPersistedStore";
     initialize(e) {
-        i = e?.animationType ?? y.B.PREMIUM;
+        i = e?.animationType ?? L.B.PREMIUM;
     }
     getState() {
         return { animationType: i };
     }
 }
-let b = new L(s.h, {
+let b = new y(s.h, {
     VOICE_CHANNEL_EFFECT_TOGGLE_ANIMATION_TYPE: function () {
-        i = i === y.B.BASIC ? y.B.PREMIUM : y.B.BASIC;
+        i = i === L.B.BASIC ? L.B.PREMIUM : L.B.BASIC;
     },
 });
 var D = n(716365);
@@ -176,7 +176,7 @@ async function q(e) {
             (0, k.qP)(s, a),
             (function (e, t, n) {
                 let { abortController: i, onRequestProgress: r } = v(e),
-                    a = b.getState().animationType ?? y.B.BASIC,
+                    a = b.getState().animationType ?? L.B.BASIC,
                     s = { animation_type: a, animation_id: (0, D.oS)(a, D.m4) };
                 (A.Bo.post({
                     url: N.Rsh.CUSTOM_CALL_SOUNDS(e),

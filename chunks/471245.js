@@ -110,7 +110,7 @@ function I() {
             { name: A.intl.string(A.t.mQaro3), value: "dot" },
             { name: A.intl.string(A.t.Ji2EVJ), value: "hidden" },
         ],
-        y = [
+        L = [
             (0, i.jsx)(
                 a.rX,
                 {
@@ -155,9 +155,9 @@ function I() {
             ),
         ];
     return (
-        y.push(...n),
+        L.push(...n),
         C &&
-            y.push(
+            L.push(
                 (0, i.jsx)(
                     a.rX,
                     {
@@ -183,7 +183,7 @@ function I() {
                     "hdr-dynamic-range",
                 ),
             ),
-        y.push(
+        L.push(
             (0, i.jsx)(
                 a.rX,
                 {
@@ -218,7 +218,7 @@ function I() {
                 "display-name-styles",
             ),
         ),
-        y.push(
+        L.push(
             (0, i.jsx)(
                 a.rX,
                 {
@@ -232,6 +232,6 @@ function I() {
                 "switch-icons",
             ),
         ),
-        y
+        L
     );
 }

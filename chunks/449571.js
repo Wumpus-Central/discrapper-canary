@@ -22,8 +22,8 @@ var i = n(477900),
     C = n(461782),
     O = n(334463),
     R = n(309010),
-    y = n(287809),
-    L = n(991898),
+    L = n(287809),
+    y = n(991898),
     b = n(933958),
     D = n(851907),
     v = n(838274),
@@ -108,7 +108,7 @@ function Y(e) {
     )
         return null;
     let ef = Array.from(A.userIds)
-            .map((e) => y.default.getUser(e))
+            .map((e) => L.default.getUser(e))
             .filter((e) => null != e),
         eh = (0, x.A)(A, t);
     return (0, i.jsx)(C.Ay, {
@@ -153,7 +153,7 @@ function Y(e) {
                                             onMouseDown: n,
                                             onMouseLeave: r,
                                             onJumpToChannel: () => {
-                                                (eE(), (0, L.gk)(k.Gd.PANEL));
+                                                (eE(), (0, y.gk)(k.Gd.PANEL));
                                             },
                                             channel: t,
                                             applicationId: A.applicationId,

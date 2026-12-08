@@ -5,8 +5,8 @@
     dn: () => W,
     ax: () => R,
     jJ: () => V,
-    xD: () => y,
-    resolveCampaignComponents: () => L,
+    xD: () => L,
+    resolveCampaignComponents: () => y,
     FJ: () => b,
     rh: () => K,
 }),
@@ -51,7 +51,7 @@ function O(e, t) {
 function R(e, t, n) {
     return (0, r.Ht)(e, t, { keys: [n, "id"], sorter: (e) => e.sort((e, t) => e.index - t.index) });
 }
-function y(e) {
+function L(e) {
     let t = Date.now();
     return Object.values(S)
         .map((n) => ({
@@ -66,7 +66,7 @@ function y(e) {
         }))
         .filter((e) => e.campaigns.length > 0);
 }
-function L(e, t, n, i, r) {
+function y(e, t, n, i, r) {
     let s = a.j.DESKTOP,
         d = e.filter((e) => e.platform === s && !v(e)),
         c = new Map();

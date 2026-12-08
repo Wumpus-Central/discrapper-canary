@@ -233,13 +233,13 @@ function R(e) {
               }),
           });
 }
-function y(e) {
+function L(e) {
     let { question: t, questionId: n, value: r, onValueChange: a } = e;
     return t.Selector === N.BO.SINGLE_ANSWER
         ? (0, i.jsx)(O, { question: t, questionId: n, value: r, onValueChange: a })
         : (0, i.jsx)(R, { question: t, questionId: n, value: r, onValueChange: a });
 }
-var L = n(103557),
+var y = n(103557),
     b = n(424349);
 function D(e) {
     let { question: t, questionId: n, value: r, onValueChange: a } = e,
@@ -247,7 +247,7 @@ function D(e) {
     return (0, i.jsx)("div", {
         className: b.k,
         children: s
-            ? (0, i.jsx)(L.f, { value: r, onChange: (e) => a(n, e), placeholder: "Enter your response...", rows: 4 })
+            ? (0, i.jsx)(y.f, { value: r, onChange: (e) => a(n, e), placeholder: "Enter your response...", rows: 4 })
             : (0, i.jsx)(g.k, { value: r, onChange: (e) => a(n, e), placeholder: "Enter your response..." }),
     });
 }
@@ -260,7 +260,7 @@ function M(e) {
                 case N.SQ.TEXT_ENTRY:
                     return (0, i.jsx)(D, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
                 case N.SQ.MULTIPLE_CHOICE:
-                    return (0, i.jsx)(y, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
+                    return (0, i.jsx)(L, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
                 case N.SQ.DESCRIPTIVE_BLOCK:
                     return (0, i.jsx)("div", {});
                 default:
@@ -301,7 +301,7 @@ function G(e) {
     function R(e, n) {
         h(t, e, n);
     }
-    let y = r.useCallback(
+    let L = r.useCallback(
             () => (
                 C
                     ? a()
@@ -329,7 +329,7 @@ function G(e) {
             ),
             [a, C],
         ),
-        L = r.useMemo(
+        y = r.useMemo(
             () =>
                 null == g
                     ? []
@@ -475,14 +475,14 @@ function G(e) {
                 }
                 return { blockId: null, pageIndex: 0, questionIds: [], isComplete: !0 };
             })(n, { blockId: g, pageIndex: S, responses: p });
-            (I(t, L), e.isComplete && d.Ay.submitSurveyResponse(t, p), T(e.blockId), N(e.pageIndex), O(e.isComplete));
-        }, [n, g, S, p, t, L, I]);
+            (I(t, y), e.isComplete && d.Ay.submitSurveyResponse(t, p), T(e.blockId), N(e.pageIndex), O(e.isComplete));
+        }, [n, g, S, p, t, y, I]);
     r.useEffect(() => {
-        0 === L.length && b();
-    }, [L, b]);
+        0 === y.length && b();
+    }, [y, b]);
     let D = r.useMemo(() => {
         if (C) return !1;
-        for (let e of L) {
+        for (let e of y) {
             let t = n.Questions[e];
             if (t?.Validation?.Settings?.ForceResponse === "ON") {
                 let t = p[e];
@@ -490,7 +490,7 @@ function G(e) {
             }
         }
         return !0;
-    }, [C, L, n, p]);
+    }, [C, y, n, p]);
     return C
         ? (0, i.jsxs)(s.a, {
               transitionState: u,
@@ -505,18 +505,18 @@ function G(e) {
           })
         : (0, i.jsx)(s.a, {
               transitionState: u,
-              onClose: y,
+              onClose: L,
               title: U.intl.string(U.t.OSqLUF),
               size: "md",
               actions: [{ variant: "primary", text: U.intl.string(U.t.PDTjLN), onClick: b, disabled: !D }],
               children: (0, i.jsx)("div", {
                   style: { width: "100%" },
                   children:
-                      0 === L.length
+                      0 === y.length
                           ? null
                           : (0, i.jsx)("div", {
                                 className: w.Qs,
-                                children: L.map((e) => {
+                                children: y.map((e) => {
                                     let t = n.Questions[e];
                                     return null == t
                                         ? null

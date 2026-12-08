@@ -33,11 +33,11 @@ function O(e) {
 function R(e) {
     h[e.id] = c.A.createFromServer(e);
 }
-function y(e) {
+function L(e) {
     let { entitlements: t } = e;
     for (let e of t) O(e);
 }
-function L(e) {
+function y(e) {
     return O(e.entitlement);
 }
 class b extends o.il {
@@ -150,14 +150,14 @@ let D = new b(d.h, {
         let { entitlements: t } = e;
         ((h = {}), t.forEach(R));
     },
-    SKU_PURCHASE_SUCCESS: y,
-    VIRTUAL_CURRENCY_REDEEM_SUCCESS: y,
+    SKU_PURCHASE_SUCCESS: L,
+    VIRTUAL_CURRENCY_REDEEM_SUCCESS: L,
     LIBRARY_FETCH_SUCCESS: function (e) {
         let { libraryApplications: t } = e;
         for (let e of t) if (null != e.entitlements) for (let t of e.entitlements) O(t);
     },
-    ENTITLEMENT_CREATE: L,
-    ENTITLEMENT_UPDATE: L,
+    ENTITLEMENT_CREATE: y,
+    ENTITLEMENT_UPDATE: y,
     ENTITLEMENT_DELETE: function (e) {
         return (function (e) {
             delete f[e.id];

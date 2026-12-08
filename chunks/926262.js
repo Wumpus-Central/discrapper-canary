@@ -36,7 +36,7 @@ n.d(
                 _ = i.useCallback(() => {
                     (E?.(), t());
                 }, [E, t]),
-                j = i.useRef(null);
+                v = i.useRef(null);
             return (
                 i.useEffect(() => {
                     let e,
@@ -50,9 +50,9 @@ n.d(
                                     (0, a.M)(t) ? y.dark() : y.light(),
                                 ]);
                                 l ||
-                                    null == j.current ||
+                                    null == v.current ||
                                     (e = i.loadAnimation({
-                                        container: j.current,
+                                        container: v.current,
                                         renderer: "svg",
                                         loop: !0,
                                         autoplay: !0,
@@ -73,7 +73,7 @@ n.d(
                             (0, l.jsxs)("div", {
                                 className: A.rf,
                                 children: [
-                                    null != y && (0, l.jsx)("div", { className: A.lY, ref: j }),
+                                    null != y && (0, l.jsx)("div", { className: A.lY, ref: v }),
                                     (0, l.jsxs)("div", {
                                         className: A.Qs,
                                         children: [

@@ -103,7 +103,7 @@ let k = function (e) {
 var V = n(626584),
     F = n(55730),
     $ = n(652215);
-function B(e) {
+function H(e) {
     let { activity: t, user: n, variant: i = "secondary", onAction: a, ...r } = e;
     return (0, F.A)(t, $.jUm.INSTANCE)
         ? (0, l.jsx)(_.$, {
@@ -118,7 +118,7 @@ function B(e) {
           })
         : null;
 }
-var H = n(607781),
+var B = n(607781),
     J = n(866665),
     W = n(109487),
     z = n(353411);
@@ -351,7 +351,7 @@ let eh = (0, A.A)((e) => {
                       children: [
                           (0, l.jsx)(eA, { isCurrentUser: L.id === i.id, applicationStream: r, onAction: U }),
                           z.length > 0
-                              ? (0, l.jsx)(H.A, {
+                              ? (0, l.jsx)(B.A, {
                                     distributorCTAConfigs: z,
                                     applicationId: W ?? "",
                                     analyticsLocations: Z,
@@ -371,10 +371,10 @@ let eh = (0, A.A)((e) => {
                               variant: J ? "secondary" : R,
                               onAction: U,
                           }),
-                          (0, l.jsx)(B, { activity: t, user: i, variant: J ? "secondary" : R, onAction: U }),
+                          (0, l.jsx)(H, { activity: t, user: i, variant: J ? "secondary" : R, onAction: U }),
                           (0, l.jsx)(M, { user: i, activity: t, variant: J ? "secondary" : R, onAction: U }),
                           z.length > 0
-                              ? (0, l.jsx)(H.A, {
+                              ? (0, l.jsx)(B.A, {
                                     distributorCTAConfigs: z,
                                     applicationId: W ?? "",
                                     analyticsLocations: Z,

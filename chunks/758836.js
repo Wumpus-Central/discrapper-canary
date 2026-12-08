@@ -64,12 +64,12 @@ var O =
         (u[(u.TENURE_REWARD = 4)] = "TENURE_REWARD"),
         (u[(u.GIFT = 5)] = "GIFT"),
         u);
-let y = {
+let L = {
         ORB_PROFILE_BADGE: "1342211853484429445",
         FRACTIONAL_PREMIUM: h.j.PREMIUM_TIER_2_3_DAY,
         FRACTIONAL_PREMIUM_1_DAY: h.j.PREMIUM_TIER_2_1_DAY,
     },
-    L = new Set(Object.values(y)),
+    y = new Set(Object.values(L)),
     b = [E.q.AVATAR_DECORATION, E.q.NAMEPLATE, E.q.PROFILE_EFFECT, E.q.PROFILE_FRAME, E.q.BUNDLE],
     D = [
         { sortType: f.$.RELEVANCE, sortDirection: A.A.DESC },
@@ -111,7 +111,7 @@ n.d(
     t,
     {},
     {
-        Dp: y,
+        Dp: L,
         EZ: function (e) {
             return h.I.ALL.has(e);
         },
@@ -471,7 +471,7 @@ n.d(
         },
         gs: R,
         pQ: function (e) {
-            return L.has(e);
+            return y.has(e);
         },
         sH: v,
         tD: "game_server_game_id",

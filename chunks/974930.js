@@ -58,12 +58,12 @@ function R(e) {
         })
     );
 }
-function y(e) {
+function L(e) {
     let t = N(e.toDate().getDay()),
         n = N(e.toDate().getUTCDay());
     return n.weekday - t.weekday > 0 ? h : n.weekday - t.weekday < 0 ? f : A;
 }
-function L(e) {
+function y(e) {
     let t = N(e.toDate().getDay()),
         n = N(e.toDate().getUTCDay());
     return n.weekday - t.weekday > 0 ? m : n.weekday - t.weekday < 0 ? p : I;
@@ -181,8 +181,8 @@ n.d(
         },
         nG: function (e, t) {
             let n = (function (e, t) {
-                let n = y(t),
-                    i = L(t),
+                let n = L(t),
+                    i = y(t),
                     r = N(t.toDate().getUTCDay()),
                     a = Math.ceil(t.toDate().getUTCDate() / 7),
                     l = t.toDate();
@@ -269,8 +269,8 @@ n.d(
                     return u.z.MONTHLY;
                 case s.p3.DAILY:
                     if (null == n.options.byweekday || 0 === n.options.byweekday.length) return u.z.DAILY;
-                    if ((0, i.isEqual)(n.options.byweekday, y(e))) return u.z.WEEKDAY_ONLY;
-                    if ((0, i.isEqual)(n.options.byweekday, L(e))) return u.z.WEEKEND_ONLY;
+                    if ((0, i.isEqual)(n.options.byweekday, L(e))) return u.z.WEEKDAY_ONLY;
+                    if ((0, i.isEqual)(n.options.byweekday, y(e))) return u.z.WEEKEND_ONLY;
                     return u.z.NONE;
                 default:
                     return u.z.NONE;

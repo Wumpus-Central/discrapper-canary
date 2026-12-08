@@ -40,8 +40,8 @@ function N(e) {
             tooltipSpacing: N,
             role: O,
             "aria-label": R,
-            "aria-hidden": y,
-            "aria-checked": L,
+            "aria-hidden": L,
+            "aria-checked": y,
             "aria-expanded": b,
             "aria-haspopup": D,
             "data-jump-section": v,
@@ -78,7 +78,7 @@ function N(e) {
                           ref: P,
                           className: s()(t, S.P0, { [S.Ir]: l }),
                           "aria-label": w,
-                          children: U(y),
+                          children: U(L),
                       })
                     : (0, i.jsxs)(u.D, {
                           innerRef: P,
@@ -88,9 +88,9 @@ function N(e) {
                           className: s()(t, { [S.P0]: !0, [S.vk]: !l && null != h, [S.wH]: a, [S.Ir]: l }),
                           role: O,
                           "aria-label": w,
-                          "aria-hidden": y,
+                          "aria-hidden": L,
                           "aria-disabled": l,
-                          "aria-checked": L,
+                          "aria-checked": y,
                           "aria-haspopup": D,
                           "aria-expanded": b,
                           tabIndex: l || null == h ? -1 : 0,
@@ -151,10 +151,10 @@ function R(e) {
             disableFocusRingScope: O = !1,
             keepToastsBelow: R = !1,
         } = e,
-        y = r.useRef(null),
-        L = r.useContext(p.A),
+        L = r.useRef(null),
+        y = r.useContext(p.A),
         b = (0, T.Us)();
-    (0, f.g)(h.a[b], y, R && !C && !N);
+    (0, f.g)(h.a[b], L, R && !C && !N);
     let D = (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsxs)("div", {
@@ -163,7 +163,7 @@ function R(e) {
                     (0, i.jsxs)("div", {
                         className: s()(S.Y_, n, { [S.lE]: g }),
                         onDoubleClick: _,
-                        children: [o.Fr && null != L ? (0, i.jsx)(l._, { onClick: L, className: S.cz }) : null, d],
+                        children: [o.Fr && null != y ? (0, i.jsx)(l._, { onClick: y, className: S.cz }) : null, d],
                     }),
                     null != u ? (0, i.jsx)("div", { className: s()(S.KE, a), children: u }) : null,
                 ],
@@ -176,8 +176,8 @@ function R(e) {
         "aria-label": E,
         "aria-labelledby": A,
         role: m,
-        ref: y,
-        children: O ? D : (0, i.jsx)(I.xp, { containerRef: y, children: D }),
+        ref: L,
+        children: O ? D : (0, i.jsx)(I.xp, { containerRef: L, children: D }),
     });
 }
 ((R.Icon = N),
@@ -208,7 +208,7 @@ function R(e) {
                 "aria-controls": O,
                 "aria-current": R,
             } = e,
-            y = (0, i.jsx)(d.F, {
+            L = (0, i.jsx)(d.F, {
                 forceLevel: p,
                 children: (0, i.jsx)(c.D, {
                     variant: "body-md/medium",
@@ -235,7 +235,7 @@ function R(e) {
                   "aria-selected": C,
                   "aria-controls": O,
                   "aria-current": R,
-                  children: y,
+                  children: L,
               })
             : (0, i.jsx)("div", {
                   ref: m,
@@ -251,7 +251,7 @@ function R(e) {
                   "aria-selected": C,
                   "aria-controls": O,
                   "aria-current": R,
-                  children: y,
+                  children: L,
               });
     }),
     (R.Divider = function (e) {

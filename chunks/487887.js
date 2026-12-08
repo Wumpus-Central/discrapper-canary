@@ -4,7 +4,7 @@ n.d(t, {
     _J: () => R,
     CS: () => O,
     M1: () => M,
-    aX: () => y,
+    aX: () => L,
     Gl: () => b,
     DY: () => g,
     qA: () => f,
@@ -66,12 +66,12 @@ var O =
     (i.OTHER = "OTHER"),
     i);
 let R = new Set(["755600276941176913", "880218832743055411", "1050941315912835122", h]);
-var y =
+var L =
     (((r = {})[(r.UNHANDLED = -1)] = "UNHANDLED"),
     (r[(r.PORTRAIT = 0)] = "PORTRAIT"),
     (r[(r.LANDSCAPE = 1)] = "LANDSCAPE"),
     r);
-let L = { label_type: d.Hr.NONE, release_phase: "", label_from: null, label_until: null, omit_badge_from_surfaces: [] },
+let y = { label_type: d.Hr.NONE, release_phase: "", label_from: null, label_until: null, omit_badge_from_surfaces: [] },
     b = {
         application_id: "",
         requires_age_gate: !1,
@@ -79,7 +79,7 @@ let L = { label_type: d.Hr.NONE, release_phase: "", label_from: null, label_unti
         default_orientation_lock_state: l.o.UNLOCKED,
         tablet_default_orientation_lock_state: l.o.UNLOCKED,
         supported_platforms: [o.Y.WEB],
-        client_platform_config: { [o.Y.WEB]: L, [o.Y.IOS]: L, [o.Y.ANDROID]: L },
+        client_platform_config: { [o.Y.WEB]: y, [o.Y.IOS]: y, [o.Y.ANDROID]: y },
         has_csp_exception: !1,
         displays_advertisements: !1,
         blocked_locales: [],

@@ -25,8 +25,8 @@ let p = new c.A("PopoutWindowStore"),
 function R() {
     return w.emitChange();
 }
-let y = s().debounce(R, 150);
-function L(e) {
+let L = s().debounce(R, 150);
+function y(e) {
     let t = T[e];
     null == t ||
         t.closed ||
@@ -55,13 +55,13 @@ function D(e) {
     let t = T[e];
     if (null != t) {
         let n, i;
-        (t.closed || L(e),
+        (t.closed || y(e),
             p.info("Unmounting popout window", e),
             (n = T[e]),
             r()(null != n, "Popout window was null during unmount"),
             n.removeEventListener("focus", R),
             n.removeEventListener("blur", R),
-            n.removeEventListener("resize", y),
+            n.removeEventListener("resize", L),
             (i = S[e]),
             r()(null != i, "Window root was null while unmounting"),
             i.unmount(),
@@ -95,7 +95,7 @@ function v(e) {
                             ((0, h.a3)(i, R),
                                 t.addEventListener("focus", R),
                                 t.addEventListener("blur", R),
-                                t.addEventListener("resize", y));
+                                t.addEventListener("resize", L));
                             for (let e of document.querySelectorAll('link[rel="stylesheet"]'))
                                 b(t, e.href, e.integrity);
                             let a = (0, l.createRoot)(i.getElementById(O));
@@ -238,7 +238,7 @@ let w = new U(d.h, {
         POPOUT_WINDOW_CLOSE: function (e) {
             let { key: t } = e,
                 n = T[t];
-            null != n && !n.closed && (L(t), E.default.preventPopoutClose || P(n));
+            null != n && !n.closed && (y(t), E.default.preventPopoutClose || P(n));
         },
         POPOUT_WINDOW_SET_ALWAYS_ON_TOP: function (e) {
             let { key: t, alwaysOnTop: n } = e;

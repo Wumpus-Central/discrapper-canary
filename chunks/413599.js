@@ -31,11 +31,11 @@ let N = 0,
 function R(e) {
     return "string" == typeof e && C.has(e);
 }
-function y(e) {
+function L(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : f.NJ8.DARK;
     return R(e) ? e : t;
 }
-function L(e) {
+function y(e) {
     return r()(O, (t, n) => {
         let i = e[n];
         return R(i) ? i : t;
@@ -50,7 +50,7 @@ let b = { ...O },
 function w() {
     let e =
         __OVERLAY__ || null == P
-            ? y(
+            ? L(
                   (function (e, t) {
                       let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
                       if (__OVERLAY__) return f.NJ8.DARK;
@@ -73,7 +73,7 @@ function w() {
                             : (0, u.GX)(i[s?.theme ?? d.Sx.UNSET], s?.clientThemeSettings?.customUserThemeSettings);
                   })(D, b, U),
               )
-            : y(P);
+            : L(P);
     return e !== v && (g((v = e)), !0);
 }
 class G extends a.Ay.PersistedStore {
@@ -86,16 +86,16 @@ class G extends a.Ay.PersistedStore {
         },
         (e) => e,
         (e) => {
-            let t = null == e.preferences ? e.preferences : L(e.preferences),
-                n = null == e.theme ? e.theme : y(e.theme, t?.[h.Fc.DARK]);
+            let t = null == e.preferences ? e.preferences : y(e.preferences),
+                n = null == e.theme ? e.theme : L(e.theme, t?.[h.Fc.DARK]);
             return { ...e, theme: n, preferences: t };
         },
     ];
     initialize(e) {
         (e?.theme != null &&
             ((N = 1),
-            null != e.preferences && (b = L(e.preferences)),
-            g((v = y(e.theme, b[h.Fc.DARK]))),
+            null != e.preferences && (b = y(e.preferences)),
+            g((v = L(e.theme, b[h.Fc.DARK]))),
             null != e.syncedClientThemes && (M = e.syncedClientThemes),
             null != e.syncedThemesEnabled && (U = e.syncedThemesEnabled),
             (0, s.M)(v) && (b = { ...b, [h.Fc.DARK]: v })),
@@ -155,7 +155,7 @@ let x = new G(l.h, {
         return ((D = t), w());
     },
     UPDATE_THEME_PREFERENCES: function (e) {
-        return ((b = L({ ...b, ...e.preferences })), w());
+        return ((b = y({ ...b, ...e.preferences })), w());
     },
     UPDATE_SYNCED_CLIENT_THEME: function (e) {
         return ((M = { ...M, [e.systemTheme]: e.clientTheme }), !0);

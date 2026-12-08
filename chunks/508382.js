@@ -28,8 +28,8 @@ function I(e) {
             reference: C,
             overrideTargetRect: O,
             placement: R = "bottom",
-            spacing: y = 8,
-            alignmentSpacing: L,
+            spacing: L = 8,
+            alignmentSpacing: y,
             autoFlip: b = !0,
             crossAccessFlip: D = !0,
             autoShift: v = !0,
@@ -50,7 +50,7 @@ function I(e) {
         j.current = I ?? null;
     }, [I]);
     let W = r.useMemo(() => {
-            let e = [(0, a.cY)({ mainAxis: y, alignmentAxis: L })];
+            let e = [(0, a.cY)({ mainAxis: L, alignmentAxis: y })];
             return (
                 b && e.push((0, a.UU)({ crossAxis: D, padding: x, boundary: m.body })),
                 v && e.push((0, a.BN)({ padding: k ?? x, limiter: (0, a.ER)(), boundary: m.body })),
@@ -69,7 +69,7 @@ function I(e) {
                     ),
                 e
             );
-        }, [y, L, b, v, x, k, D, m, F]),
+        }, [L, y, b, v, x, k, D, m, F]),
         Y = (0, s.fI)(),
         {
             refs: K,

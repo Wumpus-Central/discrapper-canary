@@ -27,7 +27,7 @@ function O() {
 function R() {
     return f.Ay.getInputDevices()[f.Ay.getInputDeviceId()];
 }
-function y(e, t, n, i) {
+function L(e, t, n, i) {
     let { location: r, analyticsLocations: a } = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {};
     if (t === n) return;
     let s = I.Ay.getVoiceChannelId(),
@@ -51,7 +51,7 @@ function y(e, t, n, i) {
     });
 }
 C.enableNativeLogger(!0);
-let L = r()((e, t, n) => {
+let y = r()((e, t, n) => {
         m.default.track(T.HAw.USER_VOLUME_SETTING_UPDATED, {
             target_user_id: e,
             context: t,
@@ -138,7 +138,7 @@ n.d(
             setLocalVolume(e, t) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : N.x.DEFAULT,
                     i = (0, c.z)(t, n);
-                (a.h.dispatch({ type: "AUDIO_SET_LOCAL_VOLUME", context: n, userId: e, volume: i }), L(e, n, i));
+                (a.h.dispatch({ type: "AUDIO_SET_LOCAL_VOLUME", context: n, userId: e, volume: i }), y(e, n, i));
             },
             setSpatialAudioOverrides(e, t) {
                 a.h.dispatch({ type: "AUDIO_SET_SPATIAL_AUDIO_OVERRIDES", overrides: e, source: t });
@@ -231,7 +231,7 @@ n.d(
                 if (v()) return;
                 let i = f.Ay.getInputDeviceId();
                 ((null != t || null != n) &&
-                    y(f.Ay.getInputDevices(), i, e, "Audio Input", { location: t, analyticsLocations: n }),
+                    L(f.Ay.getInputDevices(), i, e, "Audio Input", { location: t, analyticsLocations: n }),
                     a.h.dispatch({ type: "AUDIO_SET_INPUT_DEVICE", id: e, oldId: i }),
                     O());
             },
@@ -241,7 +241,7 @@ n.d(
                 if (v()) return;
                 let i = f.Ay.getOutputDeviceId();
                 ((null != t || null != n) &&
-                    y(f.Ay.getOutputDevices(), i, e, "Audio Output", { location: t, analyticsLocations: n }),
+                    L(f.Ay.getOutputDevices(), i, e, "Audio Output", { location: t, analyticsLocations: n }),
                     a.h.dispatch({ type: "AUDIO_SET_OUTPUT_DEVICE", id: e, oldId: i }),
                     O());
             },
@@ -251,7 +251,7 @@ n.d(
                 if (v()) return;
                 let i = f.Ay.getVideoDeviceId();
                 ((null != t || null != n) &&
-                    y(f.Ay.getVideoDevices(), i, e, "Video", { location: t, analyticsLocations: n }),
+                    L(f.Ay.getVideoDevices(), i, e, "Video", { location: t, analyticsLocations: n }),
                     a.h.dispatch({ type: "MEDIA_ENGINE_SET_VIDEO_DEVICE", id: e, oldId: i }));
             },
             setActiveInputProfile(e) {

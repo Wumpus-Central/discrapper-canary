@@ -32,12 +32,12 @@ function O() {
 function R() {
     return (N(), O(), (p = null), null != m && ((m = null), !0));
 }
-function y(e) {
+function L(e) {
     if (null == m || (m.party?.id ?? null) === e) return !1;
     let { party: t, ...n } = m;
     return ((m = null != e ? { ...n, party: { id: e } } : n), !0);
 }
-function L(e) {
+function y(e) {
     let { withGracePeriod: t } = e;
     if (l.A.isIdle() || (null != p && null == A.Ay.getProject(p))) return R();
     let n = (function () {
@@ -68,10 +68,10 @@ function L(e) {
         return (r?.user_id ?? t.owner_user_id) === s.default.getId() ? e : null;
     })(n);
     return n === p && null != m
-        ? y(r)
+        ? L(r)
         : ((p = n),
           (m = { type: i.$.PLAYING, name: h.Vb, details: C(), timestamps: { start: Date.now() } }),
-          y(r),
+          L(r),
           !(function e() {
               (O(),
                   (T = setTimeout(() => {
@@ -84,14 +84,14 @@ class b extends r.Ay.Store {
     static displayName = "ConjureRichPresenceStore";
     initialize() {
         (this.waitFor(s.default, c.A, E.A, A.Ay, l.A, o.Ay, d.A),
-            this.syncWith([l.A, o.Ay, d.A, A.Ay, E.A, c.A], () => L({ withGracePeriod: !0 })));
+            this.syncWith([l.A, o.Ay, d.A, A.Ay, E.A, c.A], () => y({ withGracePeriod: !0 })));
     }
     getActivity() {
         return m;
     }
 }
 let D = new b(a.h, {
-    CONNECTION_OPEN: () => L({ withGracePeriod: !1 }),
+    CONNECTION_OPEN: () => y({ withGracePeriod: !1 }),
     POST_CONNECTION_OPEN: () => (
         !(async function () {
             if (!S && ((S = !0), (0, _.zN)("conjure_resume")))

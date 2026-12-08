@@ -62,7 +62,7 @@ class O {
     }
 }
 var R = n(488430);
-class y {
+class L {
     dismissibleContent;
     version;
     refTargetBackground;
@@ -81,7 +81,7 @@ class y {
             (this.showHoverGradient = e.showHoverGradient));
     }
     static fromServer(e) {
-        return new y({
+        return new L({
             ...e,
             dismissibleContent: e.dismissible_content,
             refTargetBackground: e.ref_target_background,
@@ -92,13 +92,13 @@ class y {
         });
     }
     static fromPersisted(e) {
-        return new y({
+        return new L({
             ...e,
             badgeCountdownEndsAt: null != e.badgeCountdownEndsAt ? new Date(e.badgeCountdownEndsAt) : void 0,
         });
     }
 }
-class L {
+class y {
     title;
     body;
     asset;
@@ -115,10 +115,10 @@ class L {
             (this.revertTextColor = e.revert_text_color));
     }
     static fromServer(e) {
-        return new L(e);
+        return new y(e);
     }
     static fromPersisted(e) {
-        return new L({ ...e, popout_asset: e.popoutAsset, revert_text_color: e.revertTextColor });
+        return new y({ ...e, popout_asset: e.popoutAsset, revert_text_color: e.revertTextColor });
     }
 }
 class b {
@@ -224,9 +224,9 @@ class v {
                     let [t, n] = e;
                     switch (n?.type) {
                         case R.G.BADGE:
-                            return [t, y.fromServer(n)];
-                        case R.G.BANNER:
                             return [t, L.fromServer(n)];
+                        case R.G.BANNER:
+                            return [t, y.fromServer(n)];
                         case R.G.COACHMARK:
                             return [t, b.fromServer(n)];
                         case R.G.TAB_TOOLTIP:
@@ -819,9 +819,9 @@ function ep(e) {
                         let [t, n] = e;
                         switch (n?.type) {
                             case R.G.BADGE:
-                                return [t, y.fromPersisted(n)];
-                            case R.G.BANNER:
                                 return [t, L.fromPersisted(n)];
+                            case R.G.BANNER:
+                                return [t, y.fromPersisted(n)];
                             case R.G.COACHMARK:
                                 return [t, b.fromPersisted(n)];
                             case R.G.TAB_TOOLTIP:

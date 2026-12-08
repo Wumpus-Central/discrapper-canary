@@ -33,11 +33,11 @@ function O() {
 function R(e) {
     return u.Ay.getMediaEngine().getSpatialAudioVersion() >= 1 ? e : "";
 }
-function y() {
+function L() {
     return m.isSpatial && g === f.D1.ACTIVE;
 }
-function L() {
-    let e = y();
+function y() {
+    let e = L();
     (u.Ay.getMediaEngine().eachConnection((t) => t.setSpatialAudioActive(e), f.x.DEFAULT),
         _.A.getRTCConnection()?.setSpatialAudioActive(e));
 }
@@ -56,7 +56,7 @@ function b() {
         n || (g = f.D1.UNKNOWN),
         i.eachConnection((e) => e.setSpatialAudioEnabled(n), f.x.DEFAULT),
         _.A.getRTCConnection()?.setSpatialAudioEnabled(n),
-        L(),
+        y(),
         !0
     );
 }
@@ -65,7 +65,7 @@ function D() {
     return ((S = C().defaultOn), b() || O() !== e);
 }
 function v(e) {
-    return e !== g && ((g = e), L(), !0);
+    return e !== g && ((g = e), y(), !0);
 }
 class P extends a.Ay.DeviceSettingsStore {
     static displayName = "SpatialAudioStore";
@@ -75,7 +75,7 @@ class P extends a.Ay.DeviceSettingsStore {
         ((h = { enabled: e?.enabled }), this.waitFor(d.A, u.Ay, _.A), this.syncWith([d.A], D));
         let t = u.Ay.getMediaEngine();
         (t.on(s.bg.Connection, (e) => {
-            (e.setSpatialAudioEnabled(m.isSpatial), e.setSpatialAudioActive(y()));
+            (e.setSpatialAudioEnabled(m.isSpatial), e.setSpatialAudioActive(L()));
         }),
             t.on(s.bg.SpatialAudioStatus, (e) => {
                 v(e) &&

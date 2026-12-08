@@ -1,69 +1,69 @@
 var n = i(855986),
-    l = i(73153),
-    r = i(951217);
+    r = i(73153),
+    l = i(951217);
 let a = {},
-    d = {},
     o = {},
+    d = {},
     u = {},
-    A = {};
-function _(e) {
-    ((o[e.id] = e), (u[e.guildId] = e), delete d[e.guildId], delete a[e.guildId]);
+    c = {};
+function A(t) {
+    ((d[t.id] = t), (u[t.guildId] = t), delete o[t.guildId], delete a[t.guildId]);
 }
-function c(e) {
-    (delete o[e.id], delete u[e.guildId], delete A[e.guildId], delete d[e.guildId], delete a[e.guildId]);
+function _(t) {
+    (delete d[t.id], delete u[t.guildId], delete c[t.guildId], delete o[t.guildId], delete a[t.guildId]);
 }
-class g extends n.Ay.Store {
+class I extends n.Ay.Store {
     static displayName = "GameOrganizationStore";
-    getGameOrganization(e) {
-        return o[e];
+    getGameOrganization(t) {
+        return d[t];
     }
-    getGameOrganizationByGuildId(e) {
-        return null == e ? null : (u[e] ?? null);
+    getGameOrganizationByGuildId(t) {
+        return null == t ? null : (u[t] ?? null);
     }
-    getDisplayNounByGuildId(e) {
-        return null == e ? null : (A[e] ?? null);
+    getDisplayNounByGuildId(t) {
+        return null == t ? null : (c[t] ?? null);
     }
-    isLoadingForGuild(e) {
-        return null != e && (a[e] ?? !1);
+    isLoadingForGuild(t) {
+        return null != t && (a[t] ?? !1);
     }
-    getErrorForGuild(e) {
-        return null == e ? null : (d[e] ?? null);
+    getErrorForGuild(t) {
+        return null == t ? null : (o[t] ?? null);
     }
 }
-let I = new g(l.h, {
-    GAME_ORGANIZATION_FETCH_START: function (e) {
-        let { guildId: t } = e;
-        a[t] = !0;
+let g = new I(r.h, {
+    GAME_ORGANIZATION_FETCH_START: function (t) {
+        let { guildId: e } = t;
+        a[e] = !0;
     },
-    GAME_ORGANIZATION_FETCH_SUCCESS: function (e) {
-        let { gameOrganization: t, displayNoun: i } = e;
-        (_(t), (A[t.guildId] = i));
+    GAME_ORGANIZATION_FETCH_SUCCESS: function (t) {
+        let { gameOrganization: e, displayNoun: i } = t;
+        (A(e), (c[e.guildId] = i));
     },
-    GAME_ORGANIZATION_FETCH_FAILURE: function (e) {
-        let { guildId: t, error: i } = e;
-        (delete a[t], (d[t] = i));
+    GAME_ORGANIZATION_FETCH_FAILURE: function (t) {
+        let { guildId: e, error: i } = t;
+        (delete a[e], (o[e] = i));
     },
-    GAME_ORGANIZATION_INVITE_RESOLVE_SUCCESS: function (e) {
+    GAME_ORGANIZATION_INVITE_RESOLVE_SUCCESS: function (t) {
         let {
-                invite: { game_organization: t, application_config: i },
-            } = e,
-            n = (0, r.p)(t);
-        (_(n), null != i && (A[n.guildId] = i.display_noun), delete d[n.guildId]);
+                invite: { game_organization: e, application_config: i },
+            } = t,
+            n = (0, l.p)(e);
+        (A(n), null != i && (c[n.guildId] = i.display_noun), delete o[n.guildId]);
     },
-    GUILD_UPDATE: function (e) {
-        let { guild: t } = e,
-            i = u[t.id];
+    GUILD_UPDATE: function (t) {
+        let { guild: e } = t,
+            i = u[e.id];
         return (
             null != i &&
-            (t.linked_game_organization?.application_id !== i.applicationId ||
-                t.linked_game_organization?.game_organization_id !== i?.id) &&
-            (c(i), !0)
+            (e.linked_game_organization?.application_id !== i.applicationId ||
+                e.linked_game_organization?.game_organization_id !== i?.id) &&
+            (_(i), !0)
         );
     },
-    GUILD_DELETE: function (e) {
-        let { guild: t } = e,
-            i = u[t.id];
-        return null != i && (c(i), !0);
+    GUILD_DELETE: function (t) {
+        let { guild: e } = t,
+            i = u[e.id];
+        return null != i && (_(i), !0);
     },
 });
-i.d(t, {}, { A: I });
+i.d(e, {}, { A: g });

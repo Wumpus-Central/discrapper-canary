@@ -23,8 +23,8 @@ var i,
     C = n(707606),
     O = n(475743),
     R = n(573648),
-    y = n(991898),
-    L = n(933958),
+    L = n(991898),
+    y = n(933958),
     b = n(260643),
     D = n(24898),
     v = n(379848),
@@ -361,8 +361,8 @@ var ed = n(688810),
     eC = n(263775),
     eO = n(197184),
     eR = n(747180),
-    ey = n(625180),
-    eL = n(91242),
+    eL = n(625180),
+    ey = n(91242),
     eb = n(778858);
 function eD(e) {
     let { targetElementRef: t, gameId: n, gameName: i, gameCommunityGuildId: s, markAsDismissed: l } = e,
@@ -501,8 +501,8 @@ var to = n(994314),
     tC = n(650684),
     tO = n(176781),
     tR = n(442433),
-    ty = n(42473),
-    tL = n(419490),
+    tL = n(42473),
+    ty = n(419490),
     tb = n(572164),
     tD = n(489496),
     tv = n(464132),
@@ -517,11 +517,11 @@ let tU = function (e) {
     let { isActivity: t = !1 } = e,
         { parentAnalyticsLocation: n } = (0, ed.Ay)(),
         i = (0, tb.E)(),
-        a = (0, tN.bG)([tL.Ay], () => tL.Ay.getIsAtMaxSaveClipOperations()),
+        a = (0, tN.bG)([ty.Ay], () => ty.Ay.getIsAtMaxSaveClipOperations()),
         { tooltip: s, clipsSourceAttached: l } = (0, tP.A)({ isActivity: t }),
         o = "auto" === (0, tv.U)().value;
     return i
-        ? (0, r.jsx)(ty.A, {
+        ? (0, r.jsx)(tL.A, {
               disabled: a || !l,
               tooltipText: s,
               onClick: () => {
@@ -641,7 +641,7 @@ let t3 = a.memo(function (e) {
             hasAlreadyLinked: O,
             connectionApp: R,
         } = e,
-        { parentAnalyticsLocation: y, analyticsLocations: L } = (0, ed.Ay)(),
+        { parentAnalyticsLocation: L, analyticsLocations: y } = (0, ed.Ay)(),
         D = (0, tz.A)(p?.id),
         v = t2(p, I, A),
         P = (0, tx.H)({ location: "activity-panel" }),
@@ -655,25 +655,25 @@ let t3 = a.memo(function (e) {
                     game_id: _?.id ?? null,
                     application_id: I.application_id,
                 }),
-                (0, eI.XJ)(y, eI.OP.INVITE),
+                (0, eI.XJ)(L, eI.OP.INVITE),
                 x.default.track(F.HAw.OPEN_MODAL, {
                     type: "Send Join Invite",
                     application_id: I.application_id,
                     location: m.location,
                 }),
                 (0, g.qf)(I, !1));
-        }, [I, m, y, _]),
+        }, [I, m, L, _]),
         k = a.useCallback(
             (e, t) => () => {
-                ((0, eI.XJ)(y, eI.OP.LEAVE_ACTIVITY), (0, tg.d)({ location: t, applicationId: e, showFeedback: !0 }));
+                ((0, eI.XJ)(L, eI.OP.LEAVE_ACTIVITY), (0, tg.d)({ location: t, applicationId: e, showFeedback: !0 }));
             },
-            [y],
+            [L],
         ),
         B = a.useCallback(
             (e) => () => {
-                ((0, eI.XJ)(y, eI.OP.LEAVE_ACTIVITY), (0, tw.r)(e));
+                ((0, eI.XJ)(L, eI.OP.LEAVE_ACTIVITY), (0, tw.r)(e));
             },
-            [y],
+            [L],
         ),
         V = a.useCallback(() => {
             (0, tW.A)(i);
@@ -700,10 +700,10 @@ let t3 = a.memo(function (e) {
                         ...t,
                         sourcePID: (0, ts.uF)() ? _?.pid : void 0,
                         selectSource: null != tn.Ay.getVoiceChannelId(),
-                        analyticsLocations: L,
+                        analyticsLocations: y,
                     });
             });
-        }, [_, L]),
+        }, [_, y]),
         j = null == _ && l && (null != A || null != f),
         W = a.useCallback(() => {
             let e = (0, b.YX)();
@@ -730,10 +730,10 @@ let t3 = a.memo(function (e) {
                               ...n,
                               activitySource: e,
                               selectSource: null != tn.Ay.getVoiceChannelId(),
-                              analyticsLocations: L,
+                              analyticsLocations: y,
                           });
                   });
-        }, [H, L]),
+        }, [H, y]),
         Y = (0, t$.A)(o ? i : null),
         { enabled: K } = tY.A.useConfig({ guildId: c?.guild_id ?? "", location: "ActivityActions" }),
         $ = (0, t0.y)(o ? i : null),
@@ -764,7 +764,7 @@ let t3 = a.memo(function (e) {
                 ? null
                 : (0, r.jsx)("div", {
                       className: t1.IF,
-                      children: (0, r.jsx)(ty.A, {
+                      children: (0, r.jsx)(tL.A, {
                           tooltipText: Y?.label ?? tK.Q.NOTHING_STREAMING,
                           disabled: null == Y,
                           onClick: Y?.toggle ?? null,
@@ -780,7 +780,7 @@ let t3 = a.memo(function (e) {
                 o
                     ? ((e = !1),
                       (t = () => {
-                          (V(), (0, eI.XJ)(y, eI.OP.STREAM, !1));
+                          (V(), (0, eI.XJ)(L, eI.OP.STREAM, !1));
                       }),
                       (n = tE.ScreenXIcon),
                       (i = Q.intl.string(Q.t.S5anIc)))
@@ -788,7 +788,7 @@ let t3 = a.memo(function (e) {
                       ? M || (0, ts.uF)()
                           ? ((e = !1),
                             (t = () => {
-                                (j ? W() : H(), (0, eI.XJ)(y, eI.OP.STREAM, !0));
+                                (j ? W() : H(), (0, eI.XJ)(L, eI.OP.STREAM, !0));
                             }),
                             (n = tA.ScreenArrowIcon),
                             (i =
@@ -804,13 +804,13 @@ let t3 = a.memo(function (e) {
                         null != c && (0, e6.gV)(c.type) && (i = Q.intl.string(Q.t.uQn9B8))),
                 (0, r.jsx)("div", {
                     className: t1.IF,
-                    children: (0, r.jsx)(ty.A, { tooltipText: i, disabled: e, onClick: t, icon: n }),
+                    children: (0, r.jsx)(tL.A, { tooltipText: i, disabled: e, onClick: t, icon: n }),
                 })
             );
         })(),
         er =
             v && null == A
-                ? (0, r.jsx)(ty.A, {
+                ? (0, r.jsx)(tL.A, {
                       ref: T,
                       tooltipText: Q.intl.string(Q.t["hC/Zey"]),
                       onClick: G,
@@ -820,7 +820,7 @@ let t3 = a.memo(function (e) {
         ea =
             null == A
                 ? null
-                : (0, r.jsx)(ty.A, {
+                : (0, r.jsx)(tL.A, {
                       tooltipText: Q.intl.string(Q.t["R/FK4A"]),
                       onClick: k(A.applicationId, A.location),
                       icon: th.DoorExitIcon,
@@ -828,7 +828,7 @@ let t3 = a.memo(function (e) {
         es =
             null == f || f.intent !== tZ.sV.MAIN
                 ? null
-                : (0, r.jsx)(ty.A, {
+                : (0, r.jsx)(tL.A, {
                       tooltipText: Q.intl.string(Q.t["R/FK4A"]),
                       onClick: B(f.id),
                       icon: th.DoorExitIcon,
@@ -839,7 +839,7 @@ let t3 = a.memo(function (e) {
                 : (0, r.jsx)(t6, {
                       runningGame: _,
                       startAuthorization: function () {
-                          N({ analyticsLocations: L }) === tQ._M.RPC &&
+                          N({ analyticsLocations: y }) === tQ._M.RPC &&
                               (Z(!0),
                               null != q.current && clearTimeout(q.current),
                               (q.current = setTimeout(() => {
@@ -881,7 +881,7 @@ let t3 = a.memo(function (e) {
 });
 function t6(e) {
     let { runningGame: t, startAuthorization: n, connectionApp: i, ref: a } = e;
-    return (0, r.jsx)(ty.A, {
+    return (0, r.jsx)(tL.A, {
         ref: a,
         onClick: () => {
             (x.default.track(F.HAw.ACTIVITY_PANEL_BUTTON_CLICKED, {
@@ -924,7 +924,7 @@ function t5(e) {
                 className: t1.IF,
                 children: [
                     (0, r.jsx)("div", { className: t1.uD, children: (0, r.jsx)("div", { className: t1.Z9 }) }),
-                    (0, r.jsx)(ty.A, { ref: c, tooltipText: t, onClick: g, icon: t_.GameControllerIcon }),
+                    (0, r.jsx)(tL.A, { ref: c, tooltipText: t, onClick: g, icon: t_.GameControllerIcon }),
                     p === o && (0, r.jsx)(tS.a, { top: 2, right: 2, alert: !0 }),
                 ],
             }),
@@ -974,7 +974,7 @@ function t7(e) {
         l = a.useCallback(() => {
             (x.default.track(F.HAw.RTC_GAME_SHOP_BUTTON_CLICKED, { application_id: t }), s());
         }, [t, s]);
-    return (0, r.jsx)(ty.A, {
+    return (0, r.jsx)(tL.A, {
         tooltipText: Q.intl.string(Q.t.vyaWs7),
         onClick: l,
         onMouseDown: i,
@@ -1082,8 +1082,8 @@ var nS = n(37595),
     nC = n(455426),
     nO = n(207228),
     nR = n(887287),
-    ny = n(532624),
-    nL = n(350535),
+    nL = n(532624),
+    ny = n(350535),
     nb = n(258576),
     nD = n(369409);
 let nv = [A.M.AUTOCLIPPING_EARLY_ACCESS_RTC_NUDGE_ACKNOWLEDGMENT],
@@ -1184,8 +1184,8 @@ function nU(e) {
 }
 function nw(e) {
     let { isCurrentlyRunningGame: t, gamePid: n, onClickNotSharing: i, isSharingPopoutOpen: a } = e,
-        s = (0, E.bG)([ny.Ay], () => ny.Ay.getKeybindForAction(F.hCu.SAVE_CLIP)),
-        o = null != s && s.shortcut.length > 0 ? nL.dI(s.shortcut, !0) : null,
+        s = (0, E.bG)([nL.Ay], () => nL.Ay.getKeybindForAction(F.hCu.SAVE_CLIP)),
+        o = null != s && s.shortcut.length > 0 ? ny.dI(s.shortcut, !0) : null,
         d = (0, tb.E)(),
         c = (0, nc.W1)(),
         u = U.tz.useSetting(),
@@ -1663,7 +1663,7 @@ function n1(e) {
                         a.id,
                         (0, eh.Qt)({ applicationId: i.applicationId, instanceId: i.compositeInstanceId }),
                     ),
-                (0, e6.pQ)(a.type) && (0, y.gk)(nV.Gd.PANEL)));
+                (0, e6.pQ)(a.type) && (0, L.gk)(nV.Gd.PANEL)));
     }
     null != l && null != a
         ? ((t = F.BVt.CHANNEL(l.id, a.id)), (f = `${f} / ${l.name}`))
@@ -1722,7 +1722,7 @@ function n2(e) {
                                     null != e && (0, e3.pX)(F.BVt.CHANNEL((0, eR.A)(t.surface) ?? F.ME, e));
                                     return;
                                 }
-                                ey.A.updateFrameLayoutMode({ frameId: t.id, layoutMode: tZ.y0.FOCUSED });
+                                eL.A.updateFrameLayoutMode({ frameId: t.id, layoutMode: tZ.y0.FOCUSED });
                             },
                             onMouseDown: (e) => {
                                 e.stopPropagation();
@@ -1791,14 +1791,14 @@ let n6 = (0, C.A)(function (e) {
             return { previouslyRunningGame: n, isWithinThreshold: i < eF };
         })(),
         p = (0, E.bG)([tn.Ay, e4.A], () => e4.A.getChannel(tn.Ay.getVoiceChannelId())),
-        m = (0, E.bG)([L.Ay], () => L.Ay.getConnectedActivityChannelId()),
+        m = (0, E.bG)([y.Ay], () => y.Ay.getConnectedActivityChannelId()),
         g = (0, E.bG)([e4.A], () => e4.A.getChannel(m)),
         T = (0, E.bG)([e8.A], () => e8.A.getGuild(g?.guild_id)),
         [S, N] = (0, E.yK)([eJ.A], () => [eJ.A.getCurrentUserActiveStream(), eJ.A.getStreamerActiveStreamMetadata()]),
-        C = (0, E.bG)([L.Ay], () => L.Ay.getCurrentEmbeddedActivity()),
+        C = (0, E.bG)([y.Ay], () => y.Ay.getCurrentEmbeddedActivity()),
         R = g?.type === F.rbe.GUILD_SPACE ? null : C,
-        y = (0, E.bG)([eL.A, eA.A, eg.Ay], () => {
-            let e = (0, tZ.ny)(eL.A.getMainFrame());
+        L = (0, E.bG)([ey.A, eA.A, eg.Ay], () => {
+            let e = (0, tZ.ny)(ey.A.getMainFrame());
             return null != e && (0, em.A)(e) ? null : e;
         }),
         v = (0, E.bG)([e8.A, e9.A], () => null == p || ej.vz(p, e8.A, e9.A, !1)),
@@ -1807,11 +1807,11 @@ let n6 = (0, C.A)(function (e) {
                 if (null != N && null != N.id) return N.id;
                 if (null != c) return c.id;
                 if (null != R) return R.applicationId;
-                if (null != y) return y.applicationId;
+                if (null != L) return L.applicationId;
                 if (null != h && null != h.id) return h.id;
             })(),
         ]),
-        U = (0, E.bG)([D.Ay], b.sV) && (null != R || null != y),
+        U = (0, E.bG)([D.Ay], b.sV) && (null != R || null != L),
         w = tl.useConfig({ location: "ActivityPanelGameCard" }),
         G = null != c && !(0, ts.uF)() && w.enabled,
         k = (0, E.bG)([D.Ay], () => (0, eW.A)(D.Ay) && ((0, ts.uF)() || G), [G]) || U,
@@ -1956,16 +1956,16 @@ let n6 = (0, C.A)(function (e) {
                             activityPopoutTargetRef: i,
                             isActivityPopoutOpen: K,
                         })
-                      : null != y &&
+                      : null != L &&
                           null != P &&
                           (function (e) {
                               let { application: t, frame: n } = e;
                               return null != t && null != n && n.applicationId === t.id;
-                          })({ application: P, frame: y })
+                          })({ application: P, frame: L })
                         ? (0, r.jsx)(n2, {
                               application: P,
                               accountLinkUpsellTargetRef: s,
-                              frame: y,
+                              frame: L,
                               isActivityPopoutOpen: K,
                           })
                         : V
@@ -1977,7 +1977,7 @@ let n6 = (0, C.A)(function (e) {
                           : null != eI
                             ? eT(P, eI, { isGameRunning: !1 })
                             : null,
-            [N, B, P, H, g, R, y, T, K, W, V, eu, eI, eT, c, j],
+            [N, B, P, H, g, R, L, T, K, W, V, eu, eI, eT, c, j],
         );
     return null == eS
         ? null
@@ -1999,7 +1999,7 @@ let n6 = (0, C.A)(function (e) {
                           activity: B,
                           application: P,
                           embeddedActivity: R,
-                          frame: y,
+                          frame: L,
                           analyticsContext: t,
                           inviteButtonRef: o,
                           accountLinkButtonRef: er,

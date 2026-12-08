@@ -40,16 +40,16 @@ n.d(
             let { hideBadges: t = !1, stream: n, location: s, ...u } = e,
                 h = r.useRef(null),
                 { analyticsLocations: N, parentAnalyticsLocation: R } = (0, o.Ay)(),
-                y = (0, a.bG)([f.default], () => I.Ay.isPremium(f.default.getCurrentUser(), T.PremiumTypes.TIER_1)),
-                L = (0, a.bG)([A.A], () => A.A.getChannel(n?.channelId)),
+                L = (0, a.bG)([f.default], () => I.Ay.isPremium(f.default.getCurrentUser(), T.PremiumTypes.TIER_1)),
+                y = (0, a.bG)([A.A], () => A.A.getChannel(n?.channelId)),
                 b = r.useMemo(() => (null != n ? [n] : []), [n]),
                 D = r.useCallback(() => {
-                    null != L && (0, E.A)(L.getGuildId(), L.id, N);
-                }, [L, N]);
-            if (null == n || null == L) return null;
+                    null != y && (0, E.A)(y.getGuildId(), y.id, N);
+                }, [y, N]);
+            if (null == n || null == y) return null;
             let v = C;
             return (
-                t || y || (v = O),
+                t || L || (v = O),
                 (0, i.jsx)(l.Y, {
                     targetElementRef: h,
                     position: "top",
@@ -57,7 +57,7 @@ n.d(
                         let { closePopout: t } = e;
                         return (0, i.jsx)(p.A, {
                             children: (0, i.jsx)(_.A, {
-                                channel: L,
+                                channel: y,
                                 currentUser: f.default.getCurrentUser(),
                                 activeStreams: b,
                                 onClose: t,

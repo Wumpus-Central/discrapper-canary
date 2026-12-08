@@ -101,8 +101,8 @@ function N(e) {
             trailing: N,
             progressBarProps: R,
         } = e,
-        { headingId: y } = (0, I.k)(),
-        L = null != t,
+        { headingId: L } = (0, I.k)(),
+        y = null != t,
         b = (0, _.Oy)(n),
         D =
             null != n &&
@@ -115,7 +115,7 @@ function N(e) {
             }),
         v = (0, i.jsx)(E.D, {
             className: p.headerTitle,
-            id: y,
+            id: L,
             variant: o ?? "heading-lg/semibold",
             color: "text-strong",
             children: l,
@@ -138,7 +138,7 @@ function N(e) {
                         children: (0, i.jsx)(h ? (b ? T : S) : g, {
                             leading: m,
                             trailing: N,
-                            hasGradient: L,
+                            hasGradient: y,
                             children: (0, i.jsxs)("div", {
                                 className: p.headerMain,
                                 children: [
@@ -158,7 +158,7 @@ function N(e) {
                 ],
             }),
         });
-    return L ? (0, i.jsx)(c.h, { color: t, className: p.headerGradient, children: M }) : M;
+    return y ? (0, i.jsx)(c.h, { color: t, className: p.headerGradient, children: M }) : M;
 }
 function C(e) {
     let { badge: t, position: n } = e;

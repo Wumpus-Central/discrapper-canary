@@ -51,10 +51,10 @@ function R(e) {
     let t = O(e);
     return (null == t && C(e, (t = S(1))), t);
 }
-async function y(e) {
+async function L(e) {
     (await (0, o.yy)(200), null != O(e) && C(e, { requestState: 3, abortController: null, lastUpdated: Date.now() }));
 }
-function L(e) {
+function y(e) {
     var t;
     ((t = T(e)),
         (0, l.r)(() => {
@@ -174,7 +174,7 @@ async function D(e) {
                 return (null != p && (I.sort = p), I);
             })(s)),
             null == S ? t : { ...t, ...S }),
-        L = s.selectedSort ?? f.mF.ORDER_BY_GUILD_JOINED_AT_DESC;
+        y = s.selectedSort ?? f.mF.ORDER_BY_GUILD_JOINED_AT_DESC;
     if (((n = R(o)), r()(n.query, N) && (0, a.isEqual)(c, d.cursor))) return;
     let D =
         ((i = O(o)),
@@ -186,7 +186,7 @@ async function D(e) {
             query: N,
             cursor: c,
             previousPagination: l,
-            sort: L,
+            sort: y,
         }));
     try {
         if ((g.info("Making member search request", { query: D.query, guildId: e }), null == D.query))
@@ -208,7 +208,7 @@ async function D(e) {
         null != O(o) && C(o, { requestState: 0, abortController: null, lastUpdated: Date.now() });
         return;
     }
-    await y(o);
+    await L(o);
 }
 function v(e) {
     return N((t) => {
@@ -234,11 +234,11 @@ class M extends d.A {
     };
     handleInitialize(e) {
         let { guildId: t } = e;
-        return (L(t), D(t));
+        return (y(t), D(t));
     }
     handleGuildDelete(e) {
         let { guild: t } = e;
-        return L(t.id);
+        return y(t.id);
     }
     handleSearchStateUpdate(e) {
         let { guildId: t } = e;
@@ -250,7 +250,7 @@ class M extends d.A {
     }
     handleGuildMemberSearchSuccess(e) {
         let { guildId: t } = e;
-        return y(T(t));
+        return L(T(t));
     }
     handleGuildMemberSearchStillIndexing(e) {
         let { guildId: t } = e;

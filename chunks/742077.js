@@ -22,8 +22,8 @@ var i = n(91871),
     C = n(583613),
     O = n(403362),
     R = n(674378),
-    y = n(723702),
-    L = n(253400),
+    L = n(723702),
+    y = n(253400),
     b = n(144914),
     D = n(227841),
     v = n(652215);
@@ -162,8 +162,8 @@ function W() {
         (w = null != h.A.lastFetched && I.A.fetched),
         !s().isEqual(a, M) &&
             ((M = a),
-            y.isPlatformEmbedded &&
-                L.Ay.setSystemTrayApplications(
+            L.isPlatformEmbedded &&
+                y.Ay.setSystemTrayApplications(
                     F(M)
                         .map((e) => e.application)
                         .slice(0, 5),

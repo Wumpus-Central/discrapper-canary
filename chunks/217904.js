@@ -1,4 +1,4 @@
-n.exports = {
+i.exports = {
     kw: "organization_VYUDYN",
     gB: "organizationDetails_VYUDYN",
     xb: "organizationMetadata_VYUDYN",

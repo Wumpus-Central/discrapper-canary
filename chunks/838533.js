@@ -146,7 +146,7 @@ function R(e) {
     for (let n of s.A.getAllThreadsForGuild(e.id)) o.A.can(g.xBc.VIEW_CHANNEL, n) && r.push(C(n, e, t));
     return { id: e.id, items: r, defaultThumbnailURL: n, isUpdate: t };
 }
-function y(e) {
+function L(e) {
     if (
         !m.getCurrentConfig(
             { location: "NativeIntentsManager" },
@@ -196,7 +196,7 @@ function y(e) {
         };
     p.setActivity(_);
 }
-function L(e) {
+function y(e) {
     let t = s.A.getDMChannelFromUserId(e);
     null != t && b([t]);
 }
@@ -240,7 +240,7 @@ class D extends i.A {
         USER_UPDATE: this.handleUserUpdate,
     };
     handleInit() {
-        (y(c.Ay.getCurrentlySelectedChannelId()),
+        (L(c.Ay.getCurrentlySelectedChannelId()),
             S() && p.clearSearchIndex(),
             T() &&
                 (function () {
@@ -260,7 +260,7 @@ class D extends i.A {
     }
     handleChannelSelect(e) {
         let { channelId: t } = e;
-        y(t);
+        L(t);
     }
     handleChannelCreate(e) {
         let { channel: t } = e;
@@ -295,11 +295,11 @@ class D extends i.A {
     }
     handleUserUpdate(e) {
         let { user: t } = e;
-        L(t.id);
+        y(t.id);
     }
     handleRelationshipChange(e) {
         let { relationship: t } = e;
-        L(t.id);
+        y(t.id);
     }
 }
 let v = new D();

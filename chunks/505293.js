@@ -24,8 +24,8 @@ var r = n(192308),
     C = n(55010),
     O = n(652215);
 let R = (0, o.debounce)(u.a8, 1e3),
-    y = {},
     L = {},
+    y = {},
     b = 3 * S.A.Millis.MINUTE,
     D = 5 * S.A.Millis.SECOND,
     v = 12 * S.A.Millis.SECOND,
@@ -37,10 +37,10 @@ function U() {
     });
 }
 function w(e) {
-    (y[e]?.stop(), delete y[e]);
+    (L[e]?.stop(), delete L[e]);
 }
 function G(e) {
-    (L[e]?.stop(), delete L[e]);
+    (y[e]?.stop(), delete y[e]);
 }
 function x(e, t) {
     if (m.Ay.getVoiceChannelId() !== e) return !1;
@@ -58,8 +58,8 @@ function k(e, t) {
 }
 function F(e, t) {
     if (g.A.getAllActiveStreamKeys().includes(e)) return;
-    let n = L[e] ?? new d.Ep();
-    ((L[e] = n),
+    let n = y[e] ?? new d.Ep();
+    ((y[e] = n),
         n.start(t ? v : D, () => {
             c.h.dispatch({ type: "STREAM_TIMED_OUT", streamKey: e });
         }));
@@ -138,8 +138,8 @@ class B extends _.A {
                 if (null != e && e.channelId === n) {
                     if (!r && e.state !== O.XYD.ENDED) {
                         let t = (0, N._z)(e),
-                            n = y[t] ?? new d.Ep();
-                        (n.start(b, () => (0, u.Xi)(t, !1)), (y[t] = n));
+                            n = L[t] ?? new d.Ep();
+                        (n.start(b, () => (0, u.Xi)(t, !1)), (L[t] = n));
                     }
                     if (r && e.state === O.XYD.ENDED) {
                         w((0, N._z)(e));

@@ -28,20 +28,20 @@ let S = !1,
     C = 0,
     O = !1,
     R = {};
-function y() {
+function L() {
     return _.Ay.getUseSystemScreensharePicker();
 }
-function L() {
-    let e = y() && (C > 0 || (S && 0 === N));
+function y() {
+    let e = L() && (C > 0 || (S && 0 === N));
     e !== O && ((O = e), _.Ay.getMediaEngine()?.setNativeDesktopVideoSourcePickerActive?.(O));
 }
 function b() {
     return (0, a.useEffect)(
         () => (
             N++,
-            L(),
+            y(),
             () => {
-                0 == --N && L();
+                0 == --N && y();
             }
         ),
         [],
@@ -51,9 +51,9 @@ function D() {
     return (0, a.useEffect)(
         () => (
             C++,
-            L(),
+            y(),
             () => {
-                (--C, L());
+                (--C, y());
             }
         ),
         [],
@@ -61,7 +61,7 @@ function D() {
 }
 function v() {
     let e = c.A.getChannel(A.Ay.getVoiceChannelId());
-    return ((S = null != e && (0, h.A)(_.Ay) && (0, f.vz)(e, u.A, E.A, !1)), L(), !1);
+    return ((S = null != e && (0, h.A)(_.Ay) && (0, f.vz)(e, u.A, E.A, !1)), y(), !1);
 }
 function P() {
     return null != i ? (0, I.A)(i) : null;
@@ -84,7 +84,7 @@ class U extends s.Ay.Store {
         return _.Ay.supports(m.O5.NATIVE_SCREENSHARE_PICKER);
     }
     enabled() {
-        return y();
+        return L();
     }
     releasePickerStream() {
         (0, p.E)();

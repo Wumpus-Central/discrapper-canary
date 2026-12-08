@@ -46,9 +46,9 @@ function T(e, t, n) {
         ),
         C = (0, r.bG)([l.A], () => l.A.hasLoaded(p.oD.PRELOADED_USER_SETTINGS)),
         O = T.find((e) => (!g(e) || N.includes(e.content)) && (0, c.z)(e, S, C)) ?? null,
-        { version: R, snowflakeId: y } = null != O ? (0, _.JK)(O) : m,
-        L = T.some((e) => !(0, _.vv)(e)),
-        b = (0, r.bG)([o.A], () => (L ? o.A.getGuildId() : null)),
+        { version: R, snowflakeId: L } = null != O ? (0, _.JK)(O) : m,
+        y = T.some((e) => !(0, _.vv)(e)),
+        b = (0, r.bG)([o.A], () => (y ? o.A.getGuildId() : null)),
         D = null != O && (0, _.vv)(O) ? O.scope.guildId : b,
         v = O?.content ?? null,
         P = (function (e, t, n, o) {
@@ -95,12 +95,12 @@ function T(e, t, n) {
                 }, [e, n, S, T, c, _, f]),
                 h && null != e ? e : null
             );
-        })(v, D, t, { version: R, snowflakeId: y, deduplicateImpressions: n }),
+        })(v, D, t, { version: R, snowflakeId: L, deduplicateImpressions: n }),
         M = i.useCallback(
             (e, n) => {
                 null != O && (0, h.c)(O, { dismissAction: e, groupName: t, guildId: D, forceTrack: n });
             },
-            [v, t, D, R, y],
+            [v, t, D, R, L],
         );
     return { candidate: O, visibleContent: P, markAsDismissed: M };
 }

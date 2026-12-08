@@ -1,4 +1,4 @@
-n.d(t, { ST: () => L, oM: () => m });
+n.d(t, { ST: () => y, oM: () => m });
 var i,
     r = n(477900),
     a = n(582128),
@@ -95,7 +95,7 @@ let N = (e) => {
     C = { scale: 0.95, opacity: 0 },
     O = { scale: 1, opacity: 0 },
     R = { scale: 1, opacity: 1 };
-function y(e) {
+function L(e) {
     let { isVisible: t, onAnimationRest: n, targetElementRef: i, ...s } = e,
         { reducedMotion: l } = a.useContext(_.C);
     return (0, E.p)(
@@ -113,7 +113,7 @@ function y(e) {
         t ? (0, r.jsx)(N, { "data-migration-pending": !0, animationStyle: e, targetElementRef: i, ...s }) : null,
     );
 }
-class L extends a.Component {
+class y extends a.Component {
     static Colors = m;
     static defaultProps = {
         hideOnClick: !0,
@@ -205,7 +205,7 @@ class L extends a.Component {
             m = null;
         return (
             (m = e instanceof Function ? (p ? e() : null) : e),
-            (0, r.jsx)(y, {
+            (0, r.jsx)(L, {
                 disableTooltipPointerEvents: (!1 !== d && !I) || !0 === d,
                 targetElementRef: this.domElementRef,
                 tooltipStyle: l,

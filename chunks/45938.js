@@ -36,10 +36,10 @@ var R =
     (i[(i.CUSTOM_STYLE = 1)] = "CUSTOM_STYLE"),
     (i[(i.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD = 2)] = "CUSTOM_MESSAGE_EMOJI_SOUNDBOARD"),
     i);
-function y(e, t) {
+function L(e, t) {
     return a.Fr || a.v1 ? 0 : null != e || t ? 2 : 1;
 }
-function L(e) {
+function y(e) {
     return e.replace(/[^A-Za-z0-9]/g, "");
 }
 function b(e, t, n, i, r) {
@@ -116,7 +116,7 @@ n.d(
             }
         },
         Ik: function (e) {
-            return 0 !== y(e);
+            return 0 !== L(e);
         },
         Kx: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
@@ -182,8 +182,8 @@ n.d(
             let t;
             if (null == e) return [];
             let n = new Set();
-            for (; null != (t = g.exec(e)) && n.size < 3;) n.add(L(t[1]));
-            for (; null != (t = S.exec(e)) && n.size < 3;) n.add(L(t[t.length - 1]));
+            for (; null != (t = g.exec(e)) && n.size < 3;) n.add(y(t[1]));
+            for (; null != (t = S.exec(e)) && n.size < 3;) n.add(y(t[t.length - 1]));
             return Array.from(n);
         },
         eN: D,
@@ -227,7 +227,7 @@ n.d(
                     return p.intl.formatToPlainString(p.t.l6Ea4Z, { skuName: n.name });
             }
         },
-        lo: y,
+        lo: L,
         n$: function (e, t, n) {
             switch (e) {
                 case h.frR.ERROR:

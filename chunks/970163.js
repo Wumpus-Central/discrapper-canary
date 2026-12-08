@@ -74,7 +74,7 @@ n.d(
                     with_games: !!n?.withGames || void 0,
                     with_guild_experiments: !!n?.withGuildExperiments || void 0,
                 },
-                y = u.A.get({
+                L = u.A.get({
                     url: h.Rsh.INVITE(r),
                     signal: S.signal,
                     onRequestCreated: () => {
@@ -163,7 +163,7 @@ n.d(
                     },
                 );
             return (
-                (O.promise = Promise.race([y, C]).finally(() => {
+                (O.promise = Promise.race([L, C]).finally(() => {
                     for (let t of (p.get(e) === O && p.delete(e), O.consumers)) t.stop();
                     O.consumers.clear();
                 })),

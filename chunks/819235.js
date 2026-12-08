@@ -25,10 +25,10 @@ function R() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 0;
     return Math.random() * (e + 1) * p;
 }
-function y(e, t) {
+function L(e, t) {
     a.h.dispatch({ type: "CONTENT_INVENTORY_SET_FEED_STATE", feedId: e, state: t });
 }
-function L(e) {
+function y(e) {
     if (S.has(e) || (e === h.X1.GAME_PROFILE_FEED && void 0 !== f.A.getFeed(e))) return !1;
     if (e === m) {
         if (
@@ -44,18 +44,18 @@ function L(e) {
     return !0;
 }
 function b(e) {
-    y(e, { loading: !1 });
+    L(e, { loading: !1 });
     let t = T.get(e);
     void 0 !== t && (clearTimeout(t), T.delete(e));
 }
 function D() {
     let e = N.get(m) ?? 0;
-    if ((e > 0 && e <= 4) || (b(m), !L(m))) return;
+    if ((e > 0 && e <= 4) || (b(m), !y(m))) return;
     let t = f.A.getFeed(m);
     if (t?.refresh_stale_inbox_after_ms != null && null == C) return;
     let n = t?.expired_at == null ? 0 : new Date(t.expired_at).getTime() - Date.now(),
         i = Math.max(0, null == C ? 0 : new Date(C).getTime() - Date.now(), n) + (e > 0 ? R() : 0);
-    (y(m, { loading: !1, nextFetchDate: new Date(Date.now() + i) }),
+    (L(m, { loading: !1, nextFetchDate: new Date(Date.now() + i) }),
         T.set(
             m,
             setTimeout(() => v({ feedId: m, feature: r.M.INBOX }), i),
@@ -63,15 +63,15 @@ function D() {
 }
 async function v(e) {
     let { feedId: t, feature: n, force: i = !1 } = e;
-    if (L(t) || i)
+    if (y(t) || i)
         try {
             let e = f.A.getFeed(t);
-            (S.add(t), y(t, { loading: !0 }));
+            (S.add(t), L(t, { loading: !0 }));
             let i = await (0, E.sy)({ token: e?.refresh_token, feedId: t, feature: n });
             (a.h.dispatch({ type: "CONTENT_INVENTORY_SET_FEED", feedId: t, feed: i }),
                 N.set(t, 0),
                 S.delete(t),
-                y(t, { loading: !1 }),
+                L(t, { loading: !1 }),
                 t === m && ((C = null), D()));
         } catch (r) {
             let e = N.get(t) ?? 0;

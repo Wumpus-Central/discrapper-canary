@@ -129,9 +129,9 @@ var S = n(343446),
     O = n(384684);
 (n(582128), n(164636));
 var R = n(71393),
-    y = n(723702);
+    L = n(723702);
 n(652215).GuildFeatures.ROLE_SUBSCRIPTIONS_AVAILABLE_FOR_PURCHASE;
-var L = n(773669),
+var y = n(773669),
     b = n(617617),
     D = n(696451),
     v = n(184989),
@@ -506,7 +506,7 @@ function em(e) {
     if (null == t) return;
     let n = U.default.getCurrentUser();
     if (null == n) return;
-    let i = !!(0, y.un)() && !1;
+    let i = !!(0, L.un)() && !1;
     ea[e] = new J(e, n.id, t, i);
 }
 function eg() {
@@ -582,7 +582,7 @@ class eN extends _.Ay.PersistedStore {
     static displayName = "EmojiStore";
     static persistKey = "EmojiStoreV2";
     initialize(e) {
-        (this.waitFor(j.A, S.A, D.Ay, v.A, P.A, R.A, L.default, V.A, M.Ay, O.A, W.A, b.A, U.default),
+        (this.waitFor(j.A, S.A, D.Ay, v.A, P.A, R.A, y.default, V.A, M.Ay, O.A, W.A, b.A, U.default),
             null != e &&
                 (null != e.pendingUsages && (q.pendingUsages = e.pendingUsages),
                 null != e.emojiReactionPendingUsages && (q.emojiReactionPendingUsages = e.emojiReactionPendingUsages),
@@ -802,7 +802,7 @@ let eC = new eN(E.h, {
             settings: { type: t },
             wasSaved: n,
         } = e;
-        if ((g(L.default.locale), t !== z.oD.FRECENCY_AND_FAVORITES_SETTINGS || !n)) return !1;
+        if ((g(y.default.locale), t !== z.oD.FRECENCY_AND_FAVORITES_SETTINGS || !n)) return !1;
         ((q.pendingUsages = []), (q.emojiReactionPendingUsages = []));
     },
     GUILD_ROLE_CREATE: eS,

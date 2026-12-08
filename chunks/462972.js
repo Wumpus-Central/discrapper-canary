@@ -23,15 +23,15 @@ var i = n(115560),
     C = n(400115),
     O = n(652215);
 let R = {},
-    y = {};
-function L(e) {
+    L = {};
+function y(e) {
     return { releasePhase: e?.activity?.client_platform_config[(0, N.A)((0, p.R0)())].release_phase };
 }
 function b(e, t) {
     let n = (0, C.S)(e),
         i = t ?? n;
     if (null == i) return;
-    let r = y[e];
+    let r = L[e];
     return {
         ...i,
         analyticsLocations: i.analyticsLocations ?? r?.locations,
@@ -53,7 +53,7 @@ n.d(
     t,
     {},
     {
-        AT: y,
+        AT: L,
         DV: function (e) {
             return R[e];
         },
@@ -71,8 +71,8 @@ n.d(
                     source: N,
                     interactionId: C,
                 } = n,
-                y = h.default.getCurrentUser();
-            if (null == y) return;
+                L = h.default.getCurrentUser();
+            if (null == L) return;
             let v = null != u ? A.A.getChannel(u) : null,
                 P = n.guildId ?? v?.getGuildId() ?? null,
                 M = n.locationKind ?? (null == v ? void 0 : null != P ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL),
@@ -94,7 +94,7 @@ n.d(
                 k = m.A.getState().shelfOrder,
                 F = (0, T.A)({ applicationId: e, activityConfigs: x }),
                 B = 1 + k.findIndex((t) => t === e),
-                { releasePhase: V } = L(F),
+                { releasePhase: V } = y(F),
                 H = c.A.getRawThermalState();
             (I.default.track(O.HAw.ACTIVITY_SESSION_JOINED, {
                 channel_id: u,
@@ -103,7 +103,7 @@ n.d(
                 activity_session_id: E,
                 application_id: e,
                 location_stack: S,
-                user_premium_tier: y.premiumType,
+                user_premium_tier: L.premiumType,
                 raw_thermal_state: H,
                 n_participants: null != v ? d.A.getUserParticipantCount(v.id) : null,
                 is_activity_start: l,
@@ -136,7 +136,7 @@ n.d(
                     embedded_activity_location_kind: M,
                 }));
         },
-        al: L,
+        al: y,
         iG: function (e) {
             let t = R[e],
                 n = h.default.getCurrentUser();
@@ -146,7 +146,7 @@ n.d(
                 a = null != i ? A.A.getChannel(i) : null,
                 s = g.Ay.getShelfActivities(r),
                 l = (0, T.A)({ applicationId: e, activityConfigs: s }),
-                { releasePhase: o } = L(l),
+                { releasePhase: o } = y(l),
                 d = c.A.getRawThermalState(),
                 u = null != t.connectedSince ? Date.now() - t.connectedSince : null;
             (I.default.track(O.HAw.ACTIVITY_SESSION_LEFT, {

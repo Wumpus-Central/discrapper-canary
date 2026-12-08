@@ -29,7 +29,7 @@ function R(e, t) {
     let n = O.get(e);
     null != n && (O.delete(e), n.callback(t));
 }
-function y(e) {
+function L(e) {
     if (null == e.overlayFrameId) return;
     let t = e.overlayWindow?.deref();
     if (null != t)
@@ -39,10 +39,10 @@ function y(e) {
             A.warn("Unable to cancel overlay RAF callback", e);
         }
 }
-function L(e) {
+function y(e) {
     if (null == e) return;
     let t = O.get(e);
-    null == t ? h(e) : (O.delete(e), y(t), null != t.mainFrameId && h(t.mainFrameId));
+    null == t ? h(e) : (O.delete(e), L(t), null != t.mainFrameId && h(t.mainFrameId));
 }
 function b(e, t, n) {
     let i = n.performance.timeOrigin - performance.timeOrigin;
@@ -84,14 +84,14 @@ function M(e) {
 function U() {
     ((N = (0, a.ZT)("overlay_window_raf_manager")),
         (window.requestAnimationFrame = M),
-        (window.cancelAnimationFrame = L));
+        (window.cancelAnimationFrame = y));
 }
 function w() {
     return !l.A.isFocused() || !l.A.isVisible();
 }
 function G() {
     O.forEach((e, t) => {
-        null != e.overlayFrameId && (y(e), (e.overlayFrameId = null), (e.mainFrameId = f((e) => R(t, e))));
+        null != e.overlayFrameId && (L(e), (e.overlayFrameId = null), (e.mainFrameId = f((e) => R(t, e))));
     });
 }
 function x() {

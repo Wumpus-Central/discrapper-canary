@@ -173,8 +173,8 @@ n.d(
                     fullWidth: T = !1,
                     focusProps: O,
                     loading: R,
-                    loadingStartedLabel: y,
-                    loadingFinishedLabel: L,
+                    loadingStartedLabel: L,
+                    loadingFinishedLabel: y,
                     rounded: b = !1,
                     type: D = "button",
                     rel: v,
@@ -212,11 +212,11 @@ n.d(
                 en = (0, l.q)(ee),
                 ei = r.useRef(!1);
             r.useEffect(() => {
-                (!0 === R && ((ei.current = !0), o.O.announce(y ?? et.BUTTON_LOADING_STARTED_LABEL)),
+                (!0 === R && ((ei.current = !0), o.O.announce(L ?? et.BUTTON_LOADING_STARTED_LABEL)),
                     !1 === R &&
                         !0 === ei.current &&
-                        (o.O.announce(L ?? et.BUTTON_LOADING_FINISHED_LABEL), (ei.current = !1)));
-            }, [R, y, L, et.BUTTON_LOADING_STARTED_LABEL, et.BUTTON_LOADING_FINISHED_LABEL]);
+                        (o.O.announce(y ?? et.BUTTON_LOADING_FINISHED_LABEL), (ei.current = !1)));
+            }, [R, L, y, et.BUTTON_LOADING_STARTED_LABEL, et.BUTTON_LOADING_FINISHED_LABEL]);
             let er = (0, i.jsxs)("div", {
                     className: s()(I.buttonChildren, { [I.loading]: R }),
                     children: [

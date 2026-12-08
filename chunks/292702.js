@@ -1,4 +1,4 @@
-n.d(t, { A: () => L });
+n.d(t, { A: () => y });
 var i = n(485967),
     r = n(626584),
     a = n(216132),
@@ -83,7 +83,7 @@ function R(e, t, n) {
               250 * i <= 12e4 ? R(e, t, n, i + 1) : n();
           }, 250);
 }
-function y(e) {
+function L(e) {
     return (
         T.info("launch", e),
         new Promise((t, n) => {
@@ -93,7 +93,7 @@ function y(e) {
         })
     );
 }
-let L = {
+let y = {
     waitSubscribed: (e, t) => new Promise((n, i) => R(() => l.A.isSubscribed(e, t), n, i)),
     waitFrameSubscribed: (e, t) => {
         var n;
@@ -112,7 +112,7 @@ let L = {
         O({ id: e })
             .then((e) => null != e)
             .catch(() => !1),
-    launch: (e) => O(C(e)).then(y),
+    launch: (e) => O(C(e)).then(L),
     launchDispatchApplication(e, t, n, r, a) {
         let {
             launchOptions: l,
@@ -154,7 +154,7 @@ let L = {
             s = `${r}\\icon.ico`;
         return N().then((i) => i.createShortcuts?.(e, t, n, a, s) ?? !1);
     },
-    launchGame: (e) => (d.A.isConnected(e) ? Promise.resolve() : O({ id: e }).then(y)),
+    launchGame: (e) => (d.A.isConnected(e) ? Promise.resolve() : O({ id: e }).then(L)),
     isProtocolRegistered: (e) =>
         N()
             .then((t) => t.isProtocolSchemeRegistered?.(e) ?? !1)

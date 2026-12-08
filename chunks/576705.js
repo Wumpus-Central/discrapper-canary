@@ -22,8 +22,8 @@ var i = n(435558),
     C = n(402655);
 let O = {},
     R = {},
-    y = {},
-    L = 0;
+    L = {},
+    y = 0;
 function b(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = O[e];
@@ -51,11 +51,11 @@ function v(e) {
     return null != n ? n : (R[e] = D(e, t));
 }
 function P(e) {
-    null != e && (y[e] = (y[e] ?? 0) + 1);
+    null != e && (L[e] = (L[e] ?? 0) + 1);
 }
 function M() {
-    for (let e in ((O = {}), (R = {}), y)) y[e] += 1;
-    L += 1;
+    for (let e in ((O = {}), (R = {}), L)) L[e] += 1;
+    y += 1;
 }
 function U() {
     M();
@@ -85,7 +85,7 @@ function F(e) {
     (r().forEach(n, (e) => {
         delete R[e.id];
     }),
-        (L += 1),
+        (y += 1),
         P(t));
 }
 function B(e) {
@@ -95,7 +95,7 @@ function B(e) {
     let i = S.default.getCurrentUser(),
         r = p.cc({ user: i, context: n });
     if (r === R[n.id]) return !1;
-    ((R[n.id] = r), (L += 1));
+    ((R[n.id] = r), (y += 1));
 }
 function V(e) {
     let { guildId: t } = e;
@@ -104,7 +104,7 @@ function V(e) {
     (r().forEach(n, (e) => {
         delete R[e.id];
     }),
-        (L += 1),
+        (y += 1),
         P(t));
 }
 function H(e, t, n, i) {
@@ -208,14 +208,14 @@ class j extends s.Ay.Store {
         return i && (r || t.id === n?.id);
     }
     getGuildVersion(e) {
-        return y[e] ?? 0;
+        return L[e] ?? 0;
     }
     getChannelsVersion() {
-        return L;
+        return y;
     }
 }
 function W() {
-    ((R = {}), (O = {}), (y = {}), (L = 0));
+    ((R = {}), (O = {}), (L = {}), (y = 0));
 }
 let Y = new j(l.h, {
     BACKGROUND_SYNC: U,
@@ -241,7 +241,7 @@ let Y = new j(l.h, {
         let i = S.default.getCurrentUser(),
             r = p.cc({ user: i, context: n });
         if (R[n.id] === r) return !1;
-        ((R[n.id] = r), (L += 1), P(n.getGuildId()));
+        ((R[n.id] = r), (y += 1), P(n.getGuildId()));
     },
     THREAD_CREATE: x,
     THREAD_UPDATE: x,
@@ -258,7 +258,7 @@ let Y = new j(l.h, {
                 r = p.cc({ user: i, context: t });
             R[t.id] !== r && ((R[t.id] = r), P(t.getGuildId()), (n = !0));
         }
-        return !!n && ((L += 1), n);
+        return !!n && ((y += 1), n);
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
         let { messages: t } = e;
@@ -274,7 +274,7 @@ let Y = new j(l.h, {
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        return (delete R[t.id], (L += 1), P(t.guild_id), !1);
+        return (delete R[t.id], (y += 1), P(t.guild_id), !1);
     },
     GUILD_ROLE_CREATE: F,
     GUILD_ROLE_UPDATE: F,

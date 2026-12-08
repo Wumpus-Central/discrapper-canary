@@ -22,8 +22,8 @@ let d = {},
     C = null,
     O = o.Iv.DIDNT_VIOLATE_POLICY,
     R = "",
-    y = "",
     L = "",
+    y = "",
     b = 0,
     D = null,
     v = !1,
@@ -31,7 +31,7 @@ let d = {},
     M = null;
 function U(e) {
     let {} = e;
-    ((L = ""), (D = null), (v = !1));
+    ((y = ""), (D = null), (v = !1));
 }
 let w = {
     [o.aC.PENDING]: o.qN.LOADING,
@@ -114,10 +114,10 @@ class x extends a.Ay.Store {
         return C;
     }
     getUsername() {
-        return y;
+        return L;
     }
     getAgeVerificationWebviewUrl() {
-        return L;
+        return y;
     }
     getAgeVerificationError() {
         return D;
@@ -159,7 +159,7 @@ let k = new x(s.h, {
             (_ = !1),
             (E = !0),
             (A = null),
-            (y = s),
+            (L = s),
             (p = l),
             (m = o),
             (g = c),
@@ -175,7 +175,7 @@ let k = new x(s.h, {
     },
     SAFETY_HUB_FETCH_CLASSIFICATION_SUCCESS: function (e) {
         let { classification: t, accountStanding: n, isDsaEligible: i, username: r, isAppealEligible: a } = e;
-        ((d[t.id] = t), (c[t.id] = l.nU.SUCCESS), (u = n), (_ = !1), (A = null), (h = i), (I = a), (E = !0), (y = r));
+        ((d[t.id] = t), (c[t.id] = l.nU.SUCCESS), (u = n), (_ = !1), (A = null), (h = i), (I = a), (E = !0), (L = r));
     },
     SAFETY_HUB_FETCH_CLASSIFICATION_FAILURE: function (e) {
         let { error: t, classificationId: n } = e;
@@ -210,15 +210,15 @@ let k = new x(s.h, {
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_START: function (e) {
         let {} = e;
-        ((L = ""), (D = null), (v = !0));
+        ((y = ""), (D = null), (v = !0));
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_SUCCESS: function (e) {
         let { verificationWebviewUrl: t } = e;
-        ((L = t), (D = null), (v = !1));
+        ((y = t), (D = null), (v = !1));
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_FAILURE: function (e) {
         let { error: t } = e;
-        ((L = ""), (D = t), (v = !1));
+        ((y = ""), (D = t), (v = !1));
     },
     SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_OPEN: U,
     SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_CLOSE: U,

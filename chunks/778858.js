@@ -27,8 +27,8 @@ var m = n(45645),
     C = n(362280),
     O = n(854492),
     R = n(398884),
-    y = n(700241),
-    L = n(890946),
+    L = n(700241),
+    y = n(890946),
     b = n(976860),
     D = n(46653),
     v = n(383394),
@@ -62,7 +62,7 @@ let Y = {
             { source: i, loadId: r, lurkLocation: l, autoNavigate: d = !0 } = t,
             c = t.lurker ?? !1,
             u = w.default.getCurrentUser();
-        if (u?.hasFlag(f.nhx.QUARANTINED)) throw ((0, y.default)(), new g.w());
+        if (u?.hasFlag(f.nhx.QUARANTINED)) throw ((0, L.default)(), new g.w());
         s.h.dispatch({ type: "GUILD_JOIN", guildId: e, lurker: c, source: i, loadId: r });
         try {
             let t = U.A.getGuildId(),
@@ -127,7 +127,7 @@ let Y = {
     waitForGuild: W,
     async transitionToGuildSync(e, t, n, i) {
         var r;
-        let a = ((r = (await W(e)).id), null != n ? n : (0, L.q)(r)[0]),
+        let a = ((r = (await W(e)).id), null != n ? n : (0, y.q)(r)[0]),
             s = t;
         (t?.hasOwnProperty("welcomeModalChannelId") &&
             null == t.welcomeModalChannelId &&

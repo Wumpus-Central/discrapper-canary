@@ -44,12 +44,12 @@ function p(e, t, n, i) {
             0 !== e.length && ((O = Math.min(O, e[0].timestamp_ms)), (R = Math.max(R, e[e.length - 1].timestamp_ms)));
     }
     null != N && O <= R && (s = N.calculateModifiers?.(O, R));
-    let y = (function (e) {
+    let L = (function (e) {
         if (null == e) return () => 1;
         let t = new Map(e.map((e) => [e.timestamp_ms, e.modifier]));
         return (e) => t.get(1e3 * Math.floor(e / 1e3)) ?? 1;
     })(s);
-    function L(e) {
+    function y(e) {
         return N?.eventScoreMultiplier?.(e) ?? 1;
     }
     function b(e) {
@@ -173,11 +173,11 @@ function p(e, t, n, i) {
                     S = (0, u.Mf)([...m, ...T], t.eventChainGapChunks),
                     N = (0, u.tf)(S, h, I, s, t),
                     { laughter: C, shouting: O } = (0, u.Lj)(d, c, a, t),
-                    { coOccurrenceScore: R, coContribPerChunk: y } = (0, u.k0)(C, O, t),
-                    L = p,
+                    { coOccurrenceScore: R, coContribPerChunk: L } = (0, u.k0)(C, O, t),
+                    y = p,
                     b = N;
                 if (t.normalizeComponents) {
-                    ((L = (p - t.sMainMedian) / t.sMainIqr), (b = (N - t.sReactionMedian) / t.sReactionIqr));
+                    ((y = (p - t.sMainMedian) / t.sMainIqr), (b = (N - t.sReactionMedian) / t.sReactionIqr));
                     let e = Math.max(1, o - 1);
                     n = (R - t.sCoMedianPerPair * e) / (t.sCoIqrPerPair * e);
                 } else n = Math.log1p(R);
@@ -185,9 +185,9 @@ function p(e, t, n, i) {
                     v = D ? t.soloReactionWeight : t.reactionWeight,
                     P = D ? t.soloCoOccurrenceWeight : t.coOccurrenceWeight;
                 return {
-                    audioScore: t.mainWeight * L + v * b + P * n,
+                    audioScore: t.mainWeight * y + v * b + P * n,
                     components: t.normalizeComponents
-                        ? { mainEventScore: L, reactionScore: b, coOccurrenceScore: n }
+                        ? { mainEventScore: y, reactionScore: b, coOccurrenceScore: n }
                         : { mainEventScore: p, reactionScore: N, coOccurrenceScore: R },
                     debug: {
                         pGatedLaughter: E,
@@ -197,7 +197,7 @@ function p(e, t, n, i) {
                         rmsWeighted: f,
                         mainEvents: g,
                         reactionAnchors: S,
-                        coContribPerChunk: y,
+                        coContribPerChunk: L,
                     },
                 };
             })({ pLaughter: f, pShouting: S, rms: N, main: v, gameEventChunks: e, participantCount: T }, h),
@@ -209,7 +209,7 @@ function p(e, t, n, i) {
                     i += (r.score ?? 0) * e * a;
                 }
                 return i;
-            })(P, y, L),
+            })(P, L, y),
             G = (0.5 + (0, _.ry)(U.audioScore)) * (1 + Math.tanh(w / h.gameSquashScale)) - 0.5,
             x = D(s, i.decision.timestamp),
             k = x.gridStartMs,

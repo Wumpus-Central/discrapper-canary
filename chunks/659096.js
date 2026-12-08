@@ -39,8 +39,8 @@ let T = +f.A.Millis.MINUTE,
     C = !1,
     O = 0,
     R = 0,
-    y = 0,
-    L = [],
+    L = 0,
+    y = [],
     b = [],
     D = [],
     v = !1;
@@ -65,7 +65,7 @@ let w = r().throttle(function (e) {
     G = r().throttle(function (e) {
         let t = Date.now(),
             n = t - T;
-        L = (L = [{ bytes: e, timestamp: t }, ...L]).slice(0, 200).filter((e) => {
+        y = (y = [{ bytes: e, timestamp: t }, ...y]).slice(0, 200).filter((e) => {
             let { timestamp: t } = e;
             return t >= n;
         });
@@ -119,7 +119,7 @@ class F extends a.Ay.Store {
         return null == n || null == n.launchOptions ? [] : Object.values(n.launchOptions);
     }
     getHistoricalTotalBytesRead() {
-        return L;
+        return y;
     }
     getHistoricalTotalBytesDownloaded() {
         return b;
@@ -278,7 +278,7 @@ let B = new F(s.h, {
                     let i = k(n, c, M);
                     i > 0 && x((R += i));
                     let r = k(n, c, U);
-                    if ((r > 0 && G((y += r)), a === t)) {
+                    if ((r > 0 && G((L += r)), a === t)) {
                         let e = n[c];
                         if (
                             !0 !== e.paused &&

@@ -21,7 +21,7 @@ let m = l.memo(function (e) {
         } = e,
         I = l.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [x, y, _] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
+        [y, x, _] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
         j = l.useCallback(
             (e) => {
                 (a.Om.setActiveCategoryIndex("" === e ? 0 : -1),
@@ -32,7 +32,7 @@ let m = l.memo(function (e) {
             },
             [t],
         ),
-        N = l.useCallback(() => {
+        C = l.useCallback(() => {
             j("");
         }, [j]);
     return (
@@ -41,8 +41,8 @@ let m = l.memo(function (e) {
             autoFocus: h,
             query: A,
             ref: I,
-            placeholder: y ?? g,
-            onClear: N,
+            placeholder: x ?? g,
+            onClear: C,
             onKeyDown: function (e) {
                 switch (e.key) {
                     case u.dh.ARROW_LEFT:
@@ -65,7 +65,7 @@ let m = l.memo(function (e) {
                 ...(null != E
                     ? { "aria-activedescendant": E.id ?? void 0 }
                     : _
-                      ? { "aria-activedescendant": (0, r.Aq)(n, x.columnIndex, x.rowIndex) }
+                      ? { "aria-activedescendant": (0, r.Aq)(n, y.columnIndex, y.rowIndex) }
                       : void 0),
             },
         })

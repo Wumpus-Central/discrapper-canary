@@ -55,7 +55,7 @@ let C = {
         [C.LARGER]: [19, 19, 17, 17, 15, 13, 11],
         [C.XLARGE]: [20, 20, 18, 18, 16, 14, 12],
     };
-class y extends r.PureComponent {
+class L extends r.PureComponent {
     renderAcronym() {
         let { guild: e, iconSrc: t } = this.props;
         return null != e.icon || null != t ? null : (0, i.jsx)("div", { className: N.acronym, children: (0, m.Rb)(e) });
@@ -95,16 +95,16 @@ class y extends r.PureComponent {
                 ...C
             } = this.props,
             O = R[a],
-            y = null != _ ? c.D : "div",
-            L = (0, m.Rb)(e);
-        return (0, i.jsxs)(y, {
+            L = null != _ ? c.D : "div",
+            y = (0, m.Rb)(e);
+        return (0, i.jsxs)(L, {
             className: s()(N.icon, t, (0, S.t)(N, "iconSize", a), {
                 [(0, S.t)(N, "iconActive", a) ?? ""]: r,
                 [N.iconInactive]: !r,
                 [N.noIcon]: null == e.icon,
             }),
             "aria-hidden": p,
-            style: null == e.icon ? { fontSize: (O[L.length] ?? O[O.length - 1]) * o, ...l } : l,
+            style: null == e.icon ? { fontSize: (O[y.length] ?? O[O.length - 1]) * o, ...l } : l,
             onClick: null != E || null == _ ? void 0 : _,
             tabIndex: h,
             ...C,
@@ -130,7 +130,7 @@ class y extends r.PureComponent {
             : this.renderTooltip();
     }
 }
-let L = o.Ay.connectStores([g.A], (e) => {
+let y = o.Ay.connectStores([g.A], (e) => {
     let { guild: t, animate: n, iconSrc: i, style: r, size: a, iconSize: s, lossless: l } = e;
     return (
         null == i &&
@@ -182,7 +182,7 @@ let L = o.Ay.connectStores([g.A], (e) => {
             }
         }
         return (E()(t, e), t);
-    })((e) => (0, i.jsx)(y, { ...e })),
+    })((e) => (0, i.jsx)(L, { ...e })),
 );
 class b extends r.PureComponent {
     static Sizes = C;
@@ -197,7 +197,7 @@ class b extends r.PureComponent {
         animate: !1,
     };
     render() {
-        return (0, i.jsx)(L, { ...this.props });
+        return (0, i.jsx)(y, { ...this.props });
     }
 }
 let D = b;

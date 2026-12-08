@@ -99,7 +99,7 @@ class R extends s.Ay.Store {
         return g;
     }
 }
-let y = new R(l.h, {
+let L = new R(l.h, {
     IDLE: function (e) {
         I = e.idle;
     },
@@ -121,4 +121,4 @@ let y = new R(l.h, {
     OVERLAY_INITIALIZE: O,
     OVERLAY_SET_INPUT_LOCKED: O,
 });
-n.d(t, {}, { A: y });
+n.d(t, {}, { A: L });

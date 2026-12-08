@@ -33,10 +33,10 @@ var h = n(400492),
     C = n(129230),
     O = n(486020),
     R = n(562153),
-    y = n(723702),
-    L = n(253400),
+    L = n(723702),
+    y = n(253400),
     b = n(652215);
-let D = y.isPlatformEmbedded && (0, y.uF)(),
+let D = L.isPlatformEmbedded && (0, L.uF)(),
     v = D && 10 > parseFloat(o.A.os.release),
     P = !0;
 if (D && !v) {
@@ -56,7 +56,7 @@ let G =
 async function x() {
     if (o.A?.features.supports("notifications"))
         try {
-            return await L.Ay.invoke("NOTIFICATIONS_GET_SETTINGS");
+            return await y.Ay.invoke("NOTIFICATIONS_GET_SETTINGS");
         } catch (e) {
             M.warn("Fetching native notification settings failed with error: ", e);
         }
@@ -78,7 +78,7 @@ async function B(e) {
         })()
     )
         try {
-            await L.Ay.invoke("NOTIFICATIONS_SEND_NOTIFICATION", { sound: F(e, n) });
+            await y.Ay.invoke("NOTIFICATIONS_SEND_NOTIFICATION", { sound: F(e, n) });
             return;
         } catch (e) {
             M.warn("Native notification sound failed with error: ", e);
@@ -87,17 +87,17 @@ async function B(e) {
 }
 let V = r().throttle(B, 1e3, { leading: !0 });
 function H() {
-    L.Ay.flashFrame(!1);
+    y.Ay.flashFrame(!1);
 }
-D && (window.addEventListener("focus", H), L.Ay.on("MAIN_WINDOW_FOCUS", H));
+D && (window.addEventListener("focus", H), y.Ay.on("MAIN_WINDOW_FOCUS", H));
 let j = window.Notification;
 if (v) {
     let e = {};
-    (L.Ay.on("NOTIFICATION_CLICK", (t, n) => {
+    (y.Ay.on("NOTIFICATION_CLICK", (t, n) => {
         let i = e[n];
         null != i && (i.onclick(), i.close());
     }),
-        L.Ay.send("NOTIFICATIONS_CLEAR"),
+        y.Ay.send("NOTIFICATIONS_CLEAR"),
         (j = class t {
             static permission = "granted";
             static _id = 0;
@@ -122,7 +122,7 @@ if (v) {
                     (this.icon = i),
                     setImmediate(() => this.onshow()),
                     (e[this.id] = this),
-                    L.Ay.send("NOTIFICATION_SHOW", {
+                    y.Ay.send("NOTIFICATION_SHOW", {
                         id: this.id,
                         title: this.title,
                         body: this.body,
@@ -130,14 +130,14 @@ if (v) {
                     }));
             }
             close() {
-                null != e[this.id] && (delete e[this.id], L.Ay.send("NOTIFICATION_CLOSE", this.id), this.onclose());
+                null != e[this.id] && (delete e[this.id], y.Ay.send("NOTIFICATION_CLOSE", this.id), this.onclose());
             }
         }));
 }
 let W = {};
 if (o.A?.features.supports("notifications")) {
     try {
-        (L.Ay.on("NOTIFICATIONS_RECEIVED_RESPONSE", (e, t, n, i, r) => {
+        (y.Ay.on("NOTIFICATIONS_RECEIVED_RESPONSE", (e, t, n, i, r) => {
             if ("failed" === t) {
                 (w("failed", "native_ipc_error", "native"), delete W[n]);
                 return;
@@ -145,7 +145,7 @@ if (o.A?.features.supports("notifications")) {
             if ("dismiss" === t) return void delete W[n];
             {
                 let e = W[n];
-                if ((y.isPlatformEmbedded ? L.Ay.focus() : window.focus(), null != e)) {
+                if ((L.isPlatformEmbedded ? y.Ay.focus() : window.focus(), null != e)) {
                     (e.options?.omitClickTracking ||
                         (C.default.track(b.HAw.NOTIFICATION_ACTION, { action: "CLICK", ...e.trackingProps }),
                         C.default.track(b.HAw.NOTIFICATION_CLICKED, e.clickTrackingProps)),
@@ -164,7 +164,7 @@ if (o.A?.features.supports("notifications")) {
                 }
             }
         }),
-            L.Ay.invoke("NOTIFICATIONS_REMOVE_ALL_NOTIFICATIONS"));
+            y.Ay.invoke("NOTIFICATIONS_REMOVE_ALL_NOTIFICATIONS"));
     } catch (e) {
         M.warn("Native notification setup failed with error: ", e);
     }
@@ -174,13 +174,13 @@ if (o.A?.features.supports("notifications")) {
                 ? (await x())?.authorizationStatus !== "undetermined"
                 : null != j && "default" !== j.permission;
         })().then((e) => {
-            e || L.Ay.invoke("NOTIFICATIONS_GET_AUTHORIZATION", !0).catch(() => {});
+            e || y.Ay.invoke("NOTIFICATIONS_GET_AUTHORIZATION", !0).catch(() => {});
         });
 }
 async function Y() {
-    if (!y.isPlatformEmbedded) return !1;
+    if (!L.isPlatformEmbedded) return !1;
     let e = await K();
-    return L.Ay.shouldDisplayNotifications() && e;
+    return y.Ay.shouldDisplayNotifications() && e;
 }
 async function K() {
     if (o.A?.features.supports("notifications")) {
@@ -199,7 +199,7 @@ let z = {
     requestPermission: function (e) {
         if (o.A?.features.supports("notifications"))
             try {
-                L.Ay.invoke("NOTIFICATIONS_GET_AUTHORIZATION")
+                y.Ay.invoke("NOTIFICATIONS_GET_AUTHORIZATION")
                     .then((t) => {
                         e(t);
                     })
@@ -223,7 +223,7 @@ let z = {
             u = c?.authorizationStatus === "authorized" || c?.authorizationStatus === "provisional",
             _ = null != c ? u : await K(),
             h = S.A.disableNotifications && null == r.overrideStreamerMode,
-            I = !y.isPlatformEmbedded || ((0, y.cX)() && u) || L.Ay.shouldDisplayNotifications(),
+            I = !L.isPlatformEmbedded || ((0, L.cX)() && u) || y.Ay.shouldDisplayNotifications(),
             p = { ...i, action: void 0, ping: void 0, banner: void 0, badge: void 0 };
         if (((i.banner = await Y()), !(!h && _ && I))) {
             (w("suppressed", h ? "streamer_mode" : _ ? "os_disabled" : "permission_denied"),
@@ -278,7 +278,7 @@ let z = {
                             e(o.src);
                         }));
                 }))),
-            D && g.A.taskbarFlash && L.Ay.flashFrame(!0));
+            D && g.A.taskbarFlash && y.Ay.flashFrame(!0));
         let V = null;
         if (u) {
             let a = { title: t, body: n };
@@ -288,7 +288,7 @@ let z = {
                 r?.tag != null && (a.identifier = r.tag),
                 r?.fallbackDeepLink != null && (a.fallbackDeepLink = r.fallbackDeepLink),
                 Array.isArray(r.actions) && (a.actions = r.actions),
-                null != r.messageRecord && (0, y.cX)())
+                null != r.messageRecord && (0, L.cX)())
             ) {
                 let e = r.messageRecord.channel_id,
                     t = r.messageRecord.author;
@@ -308,7 +308,7 @@ let z = {
             }
             try {
                 let e =
-                    ((s = await L.Ay.invoke("NOTIFICATIONS_SEND_NOTIFICATION", a)),
+                    ((s = await y.Ay.invoke("NOTIFICATIONS_SEND_NOTIFICATION", a)),
                     "string" == typeof s ? { identifier: s, delivered: !0 } : s);
                 if (e.delivered) {
                     let t = e.identifier;
@@ -316,7 +316,7 @@ let z = {
                     let n = {
                         close() {
                             try {
-                                L.Ay.invoke("NOTIFICATIONS_REMOVE_NOTIFICATIONS", [t]);
+                                y.Ay.invoke("NOTIFICATIONS_REMOVE_NOTIFICATIONS", [t]);
                             } catch (e) {
                                 M.warn("Native notification removal failed with error: ", e);
                             }
@@ -328,8 +328,8 @@ let z = {
             } catch (e) {
                 ((V = "native_ipc_error"), M.warn("Native notification failed with error: ", e));
             }
-        } else if (y.isPlatformEmbedded && ((0, y.cX)() || (0, y.uF)())) {
-            let e = await (null == U && (U = L.Ay.invoke("NOTIFICATIONS_GET_MODULE_STATUS").catch(() => null)), U);
+        } else if (L.isPlatformEmbedded && ((0, L.cX)() || (0, L.uF)())) {
+            let e = await (null == U && (U = y.Ay.invoke("NOTIFICATIONS_GET_MODULE_STATUS").catch(() => null)), U);
             V =
                 null == e
                     ? "native_status_unknown"
@@ -339,7 +339,7 @@ let z = {
         }
         null != r.sound && u && ($(r.sound, r.volume ?? 1, r.soundpack), (i.ping = !0));
         let H = { icon: e, body: n, tag: v, silent: !0 },
-            z = y.isPlatformEmbedded && (0, y.cX)();
+            z = L.isPlatformEmbedded && (0, L.cX)();
         if (z) {
             let { result: e, reason: t } = f({ embeddedMac: z, constructed: !1, nativeFailureReason: V });
             w(e, t, "html5");
@@ -356,7 +356,7 @@ let z = {
         return (w(X, q, "html5"),
         B(l, i),
         (l.onclick = (e) => {
-            (y.isPlatformEmbedded ? L.Ay.focus() : (window.focus(), l.close()),
+            (L.isPlatformEmbedded ? y.Ay.focus() : (window.focus(), l.close()),
                 r.omitClickTracking ||
                     (C.default.track(b.HAw.NOTIFICATION_ACTION, { action: "CLICK", ...i }),
                     C.default.track(b.HAw.NOTIFICATION_CLICKED, p)),

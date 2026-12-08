@@ -51,8 +51,8 @@ n.d(
                 titlePrimary: u,
                 titleSecondary: d,
                 isFavorite: p = !1,
-                isLocked: x = !1,
-                glowColors: y,
+                isLocked: y = !1,
+                glowColors: x,
                 emojiSubCategory: _ = m.tm.NONE,
                 isClosing: j = !1,
             } = e;
@@ -62,18 +62,18 @@ n.d(
                     className: r()(g.qV, t, { [g.NO]: j }),
                     "data-inspector-closing": !!j || void 0,
                     children: [
-                        null != y
+                        null != x
                             ? (0, i.jsx)("div", {
                                   className: g.ys,
                                   "aria-hidden": !0,
                                   children: (0, i.jsx)("div", {
                                       className: g.Js,
                                       style:
-                                          y.length > 0
+                                          x.length > 0
                                               ? (function (e) {
                                                     let [t, n = t, i = n] = e;
                                                     return { [E[0]]: t, [E[1]]: n, [E[2]]: i };
-                                                })(y)
+                                                })(x)
                                               : void 0,
                                   }),
                               })
@@ -97,7 +97,7 @@ n.d(
                                     }),
                             ],
                         }),
-                        x
+                        y
                             ? (0, i.jsx)("div", {
                                   className: g.Gy,
                                   children: (0, i.jsx)(a.LockIcon, {

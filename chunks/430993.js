@@ -41,11 +41,11 @@ function h(e) {
     r.useEffect(() => {
         C.current?.();
     });
-    let y = null != a;
+    let L = null != a;
     return (
         r.useLayoutEffect(() => {
             let e = new (N?.current?.ownerDocument?.defaultView ?? window).ResizeObserver(() => {
-                    if (y) return void g(!0);
+                    if (L) return void g(!0);
                     let e = T?.current?.getScrollerNode() ?? null;
                     if (null == e || N?.current == null) return;
                     let t = e.getBoundingClientRect();
@@ -53,7 +53,7 @@ function h(e) {
                 }),
                 t = T?.current?.getScrollerNode() ?? null;
             return (null != t && e.observe(t), N?.current != null && e.observe(N.current), () => e.disconnect());
-        }, [y]),
+        }, [L]),
         (0, i.jsxs)(c.F, {
             children: [
                 (0, i.jsx)("div", { className: s()(A.bodySpacerTop, { [A.bodySpacerTopBorder]: m && null == t }) }),

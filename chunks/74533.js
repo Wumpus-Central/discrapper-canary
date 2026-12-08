@@ -35,8 +35,8 @@ function g(e, t, n, a) {
                 onScroll: C,
                 onResize: O = null,
                 onContentResize: R = null,
-                sections: y,
-                sectionHeight: L,
+                sections: L,
+                sectionHeight: y,
                 rowHeight: b,
                 footerHeight: D = 0,
                 sidebarHeight: v,
@@ -114,11 +114,11 @@ function g(e, t, n, a) {
                         break;
                     }
                 }
-                let y = (0, r.useMemo)(() => {
+                let L = (0, r.useMemo)(() => {
                         let e = Math.max(0, T * o);
                         return null != s && e < s;
                     }, [o, T, s]),
-                    L = (0, r.useMemo)(
+                    y = (0, r.useMemo)(
                         () =>
                             g > 0
                                 ? p.current
@@ -137,13 +137,13 @@ function g(e, t, n, a) {
                     );
                 return (
                     (0, r.useLayoutEffect)(() => {
-                        p.current = L;
+                        p.current = y;
                     }),
-                    { ...L, listComputer: m, forceUpdateOnChunkChange: N, anchor: O, isSidebarVisible: y }
+                    { ...y, listComputer: m, forceUpdateOnChunkChange: N, anchor: O, isSidebarVisible: L }
                 );
             })({
-                sections: y,
-                sectionHeight: L,
+                sections: L,
+                sectionHeight: y,
                 rowHeight: b,
                 footerHeight: D,
                 sidebarHeight: v,
@@ -177,10 +177,10 @@ function g(e, t, n, a) {
                 }, [eE]),
                 r.useCallback(() => T.current, [])),
             eC =
-                ((S = r.useRef(y)),
+                ((S = r.useRef(L)),
                 r.useEffect(() => {
-                    S.current = y;
-                }, [y]),
+                    S.current = L;
+                }, [L]),
                 r.useCallback((e) => {
                     let { current: t } = S,
                         n = 0;

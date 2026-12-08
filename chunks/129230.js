@@ -159,10 +159,10 @@ let O = {
         [f.HAw.TYPING_INDICATOR_STYLE_SEEN]: { throttlePeriod: 864e5, throttleKeys: () => [] },
     },
     R = () => h.O.NONE;
-function y(e) {
+function L(e) {
     u.includes(e) || A.A.addBreadcrumb({ category: "analytics", message: e });
 }
-let L = (0, a.trackMaker)({ addBreadcrumb: y, analyticEventConfigs: O, dispatcher: o.h, TRACK_ACTION_NAME: "TRACK" });
+let y = (0, a.trackMaker)({ addBreadcrumb: L, analyticEventConfigs: O, dispatcher: o.h, TRACK_ACTION_NAME: "TRACK" });
 function b(e) {
     let t = e ?? {};
     if (null != t.location) {
@@ -219,7 +219,7 @@ function D(e, t) {
     (_.default.isLoggingAnalyticsEvents && console.info("AnalyticsUtils.track(...):", e, t),
         n ? c.z8("Analytics", e, t) : c.z8("Analytics", e));
 }
-let v = (0, a.trackMaker)({ addBreadcrumb: y, analyticEventConfigs: O, dispatcher: o.h, TRACK_ACTION_NAME: "TRACK" });
+let v = (0, a.trackMaker)({ addBreadcrumb: L, analyticEventConfigs: O, dispatcher: o.h, TRACK_ACTION_NAME: "TRACK" });
 function P(e) {
     return e === I.S7.GAME || e === I.S7.DEPRECATED_GAME;
 }
@@ -242,6 +242,6 @@ let w = {
             i = String(e);
         if (null != n.throttlePercent && Math.random() > n.throttlePercent) return Promise.resolve();
         let r = b(t);
-        return (D(i, r, n.logEventProperties), L(e, r, { flush: n.flush, fingerprint: n.fingerprint }));
+        return (D(i, r, n.logEventProperties), y(e, r, { flush: n.flush, fingerprint: n.fingerprint }));
     },
 };

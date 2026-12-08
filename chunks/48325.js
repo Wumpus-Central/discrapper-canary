@@ -32,8 +32,8 @@ var h = n(964404),
     C = n(565150),
     O = n(313034),
     R = n(972711),
-    y = n(452661),
-    L = n(652215);
+    L = n(452661),
+    y = n(652215);
 let b = () => Promise.all([n.e(632467), n.e(392837)]).then(n.bind(n, 673060)),
     D = new c.A("CloudUpload.tsx"),
     v = new Set([429]);
@@ -342,15 +342,15 @@ class w extends C.Ay {
                 this.item.platform === A.x.WEB &&
                 !0 !== this.item.imageConversionEvaluated &&
                 null != this.item.file
-                    ? (0, y.E5)(this.item.file)
+                    ? (0, L.E5)(this.item.file)
                         ? "heic"
-                        : (0, y.Tn)(this.item.file)
+                        : (0, L.Tn)(this.item.file)
                           ? "jxr"
                           : null
                     : null;
         if (null != t && this.item.platform === A.x.WEB && null != this.item.file) {
             (null == this.mimeType || "" === this.mimeType) &&
-                (this.mimeType = "heic" === t ? (0, y.II)(this.item.file) : (0, y.NX)(this.item.file));
+                (this.mimeType = "heic" === t ? (0, L.II)(this.item.file) : (0, L.NX)(this.item.file));
             let n = this.item.file,
                 i = await w.tryConvertToJpeg({
                     file: this.item.file,
@@ -389,7 +389,7 @@ class w extends C.Ay {
         let n = await i.getUploadPayload(this),
             r = (0, O.B)(this.item.target);
         if (null == n.filename || "" === n.filename) {
-            (D.error("File does not have a filename.", JSON.stringify(n)), this.handleError(L.t02.INVALID_FILE_ASSET));
+            (D.error("File does not have a filename.", JSON.stringify(n)), this.handleError(y.t02.INVALID_FILE_ASSET));
             return;
         }
         if (0 === this.currentSize && null != this.item.file)
@@ -402,9 +402,9 @@ class w extends C.Ay {
                     error: e instanceof Error ? e.message : String(e),
                 });
             }
-        if (0 === this.currentSize) return void this.handleError(L.t02.ENTITY_EMPTY);
+        if (0 === this.currentSize) return void this.handleError(y.t02.ENTITY_EMPTY);
         let a = r.getMaxFileSize(this.channelId);
-        if ((this.currentSize ?? 0) > a) return void this.handleError(L.t02.ENTITY_TOO_LARGE);
+        if ((this.currentSize ?? 0) > a) return void this.handleError(y.t02.ENTITY_TOO_LARGE);
         if (u.Ay.get("upload_fail_50") && 0.5 > Math.random())
             return void setTimeout(() => {
                 this.handleError(500);
@@ -425,7 +425,7 @@ class w extends C.Ay {
                 this.setUploadedFilename(e.body.attachments[0].upload_filename));
         } catch (t) {
             let e = t?.body?.code ?? t.status;
-            (e !== L.t02.ENTITY_TOO_LARGE &&
+            (e !== y.t02.ENTITY_TOO_LARGE &&
                 (D.error(`Requesting upload url failed with code ${e ?? JSON.stringify(t.body)} for ${this.id}`),
                 S.A.captureException(t)),
                 this.handleError(e));
@@ -690,7 +690,7 @@ class w extends C.Ay {
         this.uploadedFilename = e;
     }
     trackUploadStart() {
-        p.default.track(L.HAw.ATTACHMENT_UPLOAD_STARTED, {
+        p.default.track(y.HAw.ATTACHMENT_UPLOAD_STARTED, {
             file_size: this.currentSize,
             mime_type: this.mimeType ?? "unknown",
             video_upload_quality: h.Ay.videoUploadQuality,
@@ -704,7 +704,7 @@ class w extends C.Ay {
     }
     trackUploadFinished(e) {
         let t = null != this.startTime ? performance.now() - this.startTime : -1;
-        p.default.track(L.HAw.ATTACHMENT_UPLOAD_FINISHED, {
+        p.default.track(y.HAw.ATTACHMENT_UPLOAD_FINISHED, {
             duration_ms: t,
             file_size: this.currentSize,
             pre_compression_file_size: this.preCompressionSize,

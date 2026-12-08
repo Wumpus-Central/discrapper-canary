@@ -89,7 +89,7 @@ function C(e, t) {
 }
 let O = new Map(),
     R = new Map();
-function y(e, t) {
+function L(e, t) {
     a.h.dispatch({ type: "SOCIAL_LAYER_STOREFRONT_SET_PREVIEW", applicationId: e, storefrontId: t });
 }
 n.d(
@@ -236,7 +236,7 @@ n.d(
                     a.h.dispatch({ type: "SOCIAL_LAYER_STOREFRONT_CONFIG_FETCH_FAILURE" });
                 }
         },
-        ZR: y,
+        ZR: L,
         ap: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
             return m({ type: "application", applicationId: e }, E.Rsh.SOCIAL_LAYER_STOREFRONT_BY_APPLICATION_ID(e), t);
@@ -287,7 +287,7 @@ n.d(
                 } catch (n) {
                     (i.fail(),
                         a.h.dispatch({ type: "SOCIAL_LAYER_STOREFRONT_BY_ID_LOAD_FAILURE", storefrontId: t }),
-                        u.A.getPreviewStorefrontId(e) === t && y(e, null));
+                        u.A.getPreviewStorefrontId(e) === t && L(e, null));
                 }
         },
         iR: function (e, t) {

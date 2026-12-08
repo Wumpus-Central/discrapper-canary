@@ -13,9 +13,9 @@
         resetFrameLayoutModes: () => b,
         setFramePictureInPictureInteractive: () => O,
         setFrameRunsInBackground: () => C,
-        setFrameUserMuted: () => y,
+        setFrameUserMuted: () => L,
         updateFrameLayoutMode: () => N,
-        updateFramePanelMode: () => L,
+        updateFramePanelMode: () => y,
     }));
 var i = n(73153),
     r = n(730602),
@@ -138,14 +138,14 @@ function O(e, t) {
 function R(e) {
     O(e, !1);
 }
-function y(e, t) {
+function L(e, t) {
     i.h.dispatch({ type: "FRAME_SET_USER_MUTED", frameId: e, muted: t });
 }
-function L(e, t) {
+function y(e, t) {
     i.h.dispatch({ type: "FRAME_SET_PANEL_MODE", frameId: e, activityPanelMode: t });
 }
 function b(e) {
-    (N({ frameId: e, layoutMode: h.y0.FOCUSED }), L(e, I.Gd.PANEL));
+    (N({ frameId: e, layoutMode: h.y0.FOCUSED }), y(e, I.Gd.PANEL));
 }
 function D(e, t) {
     i.h.dispatch({ type: "FRAME_IFRAME_MOUNT", frameId: e, iframeId: t });

@@ -101,8 +101,8 @@ function R(e, t) {
     let s = a[a.length - 1];
     return (O(s, { method: t, isNewTab: !0, focused: p.A.getActiveTabId() === s.id, newTabPickerSelection: n }), s);
 }
-var y = (((i = {}).Passthrough = "passthrough"), (i.Noop = "noop"), (i.Navigated = "navigated"), i);
-function L(e, t) {
+var L = (((i = {}).Passthrough = "passthrough"), (i.Noop = "noop"), (i.Navigated = "navigated"), i);
+function y(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : T,
         i = p.A.getTabs().find((t) => t.id === e);
     null == i ||
@@ -167,7 +167,7 @@ n.d(
             let i = p.A.getActiveTab();
             if (i?.kind === "channel" && i.channelId === e) return !1;
             let r = p.A.getTabs().find((t) => "channel" === t.kind && t.channelId === e);
-            return null != r && (L(r.id, t, { openVoiceChat: !1, transitionExtras: n }), !0);
+            return null != r && (y(r.id, t, { openVoiceChat: !1, transitionExtras: n }), !0);
         },
         Qg: function (e, t) {
             let n = p.A.getOtherTabsToClose(e, t);
@@ -196,9 +196,9 @@ n.d(
             let n = t.findIndex((e) => e.id === p.A.getActiveTabId());
             if (-1 === n) return;
             let i = (n + e + t.length) % t.length;
-            L(t[i].id, "keyboard_cycle");
+            y(t[i].id, "keyboard_cycle");
         },
-        ZD: L,
+        ZD: y,
         ZW: function (e) {
             let t;
             if (!(0, m.Z6)("navigateActiveTabHistory")) return "passthrough";
@@ -277,6 +277,6 @@ n.d(
         oZ: function (e) {
             (0, m.Z6)("showCallViewOnJoin") && c.A.getChannel(e)?.isGuildVocal() === !0 && a.A.updateChatOpen(e, !1);
         },
-        ug: y,
+        ug: L,
     },
 );

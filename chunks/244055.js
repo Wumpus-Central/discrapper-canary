@@ -32,11 +32,11 @@ function R(e) {
     ((0, c._r)(e, "renderer_window_focus_lost", { popoutInitializationStages: p.A.getPopoutInitializationStages() }),
         (0, c.C7)(e));
 }
-function y(e) {
+function L(e) {
     ((0, c._r)(e, "successfully_shown", { popoutInitializationStages: p.A.getPopoutInitializationStages() }),
         (0, c.oW)(e));
 }
-function L(e) {
+function y(e) {
     ((0, c._r)(null, "window_handle_initialized", {
         real_initialized: e,
         popoutInitializationStages: p.A.getPopoutInitializationStages(),
@@ -94,8 +94,8 @@ class b {
                 (e = this.module),
                 e.setFocusCallback?.(O),
                 e.setFocusLostCallback?.(R),
-                e.setSuccessfullyShownCallback?.(y),
-                e.setOnWindowHandleInitializedCallback?.(L),
+                e.setSuccessfullyShownCallback?.(L),
+                e.setOnWindowHandleInitializedCallback?.(y),
                 (0, c._r)(null, "native_module_callbacks_setup"),
                 C.verbose("Native module callbacks setup"),
                 (0, c.Mi)(),

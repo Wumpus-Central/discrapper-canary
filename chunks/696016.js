@@ -27,13 +27,13 @@ let N = 6 * m.A.Millis.SECOND,
     O = new p.A("Clips"),
     R = 60 * m.A.Millis.SECOND;
 m.A.Millis.DAY;
-var y =
+var L =
         (((s = {}).ALL = ":all"),
         (s.APPLICATION = ":application"),
         (s.VOICE = ":voice"),
         (s.SOUNDBOARD = ":soundboard"),
         s),
-    L =
+    y =
         (((l = {}).MANUAL = "manual"),
         (l.DISTRIBUTED = "distributed"),
         (l.SHOUTING = "shouting"),
@@ -107,7 +107,7 @@ n.d(
         Fv: T,
         G$: ["png", "jpg", "jpeg", "webp"],
         GU: O,
-        Gy: L,
+        Gy: y,
         Hz: x,
         I4: "clip-share-watermark",
         LX: g,
@@ -136,7 +136,7 @@ n.d(
         cF: 0x40000000,
         cM: (e) => `Clip - ${new Date(e).toLocaleString()}`,
         fz: C,
-        gC: y,
+        gC: L,
         k9: D,
         mO: { none: 0, small: 1 / 16, medium: 1 / 8, large: 0.25 },
         mY: { text: "#D53FAE", image: "#3F7FD5" },

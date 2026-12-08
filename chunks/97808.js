@@ -76,7 +76,7 @@ function R(e) {
         ...(0, _.v)({ status: t, size: s.status, isMobile: a, isTyping: i, topOffset: 2, leftOffset: 6 }),
     };
 }
-function y(e) {
+function L(e) {
     let {
             children: t,
             size: n,
@@ -94,8 +94,8 @@ function y(e) {
             isMobile: C = !1,
             isVR: O = !1,
             isTyping: R = !1,
-            avatarDecoration: y,
-            typingOffset: L,
+            avatarDecoration: L,
+            typingOffset: y,
             specs: b,
         } = e,
         D = { width: (0, p.FT)(n), height: (0, p.FT)(n) },
@@ -225,13 +225,13 @@ function y(e) {
             }
             return null;
         })(N, n, C, R, O);
-    (0, f.HZ)(null != y ? M : null);
+    (0, f.HZ)(null != L ? M : null);
     let U =
-        null != y &&
+        null != L &&
         (0, i.jsx)("svg", {
-            width: P + L,
+            width: P + y,
             height: P,
-            viewBox: `0 0 ${P + L} ${P}`,
+            viewBox: `0 0 ${P + y} ${P}`,
             className: g.DX,
             "aria-hidden": !0,
             children: (0, i.jsx)("foreignObject", {
@@ -240,7 +240,7 @@ function y(e) {
                 width: P,
                 height: P,
                 mask: null != M ? `url(#${M})` : void 0,
-                children: (0, i.jsx)("img", { className: g.M, src: y, alt: " ", "aria-hidden": !0 }),
+                children: (0, i.jsx)("img", { className: g.M, src: L, alt: " ", "aria-hidden": !0 }),
             }),
         });
     return null != r || null != a
@@ -270,7 +270,7 @@ function y(e) {
               children: [t, U],
           });
 }
-function L(e) {
+function y(e) {
     let { src: t, voiceStatus: n, className: r, voiceDb: a = -1 / 0, speakingStylesConfig: l, ref: o } = e,
         d = (0, E.v)({ voiceStatus: n, voiceDb: a, spreadDirection: E.O.INSET_ONLY, maxInnerSpreadRadius: 4, ...l });
     return (0, i.jsxs)(
@@ -429,7 +429,7 @@ function b(e) {
     return (
         (0, f.HZ)(B),
         (0, f.HZ)(V),
-        (0, i.jsx)(y, {
+        (0, i.jsx)(L, {
             ...e,
             ariaLabel: P,
             ariaHidden: v,
@@ -450,7 +450,7 @@ function b(e) {
                         width: G.size,
                         height: G.size,
                         mask: `url(#${B})`,
-                        children: (0, i.jsx)(L, {
+                        children: (0, i.jsx)(y, {
                             ref: m,
                             src: t,
                             voiceStatus: T,
@@ -545,7 +545,7 @@ function D(e) {
             S() ? "animate-always" : "animate-never",
             [k, D],
         );
-    return (0, i.jsx)(y, {
+    return (0, i.jsx)(L, {
         ...e,
         ariaLabel: G,
         ariaHidden: w,
@@ -574,7 +574,7 @@ function D(e) {
                     width: Q,
                     height: Q,
                     mask: `url(#${B})`,
-                    children: (0, i.jsx)(L, {
+                    children: (0, i.jsx)(y, {
                         src: b,
                         voiceStatus: f,
                         voiceDb: I,
@@ -624,7 +624,7 @@ function D(e) {
         }),
     });
 }
-L.displayName = "AvatarImg";
+y.displayName = "AvatarImg";
 let v = r.memo(function (e) {
     var t, n;
     let { statusColor: a, status: s, ...l } = e,
@@ -655,4 +655,4 @@ let v = r.memo(function (e) {
             : (0, i.jsx)(b, { ...l, status: s, statusColor: A })
     );
 });
-n.d(t, {}, { Js: v, Rb: C, d9: L, eu: b });
+n.d(t, {}, { Js: v, Rb: C, d9: y, eu: b });

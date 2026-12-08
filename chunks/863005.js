@@ -26,14 +26,14 @@ function R() {
     for (let e in ((p = {}), (S = {}), (m = {}), (g = {}), (T = {}), (C = _.Ay.getChannelId()), O)) clearTimeout(O[e]);
     ((O = {}),
         A.A.forEachGuild((e) => {
-            L(e);
+            y(e);
         }),
         b());
 }
-function y(e) {
-    for (let t in (delete p[e], delete S[e], delete m[e], delete g[e], delete T[e], L(e), g[e])) v(e, t);
-}
 function L(e) {
+    for (let t in (delete p[e], delete S[e], delete m[e], delete g[e], delete T[e], y(e), g[e])) v(e, t);
+}
+function y(e) {
     let t = A.A.getThreadsForGuild(e);
     for (let e in t)
         for (let n in t[e]) {
@@ -278,7 +278,7 @@ let Q = new q(s.h, {
     OVERLAY_INITIALIZE: R,
     THREAD_LIST_SYNC: function (e) {
         let { guildId: t } = e;
-        return y(t);
+        return L(t);
     },
     LOAD_THREADS_SUCCESS: R,
     LOAD_ARCHIVED_THREADS_SUCCESS: R,
@@ -286,7 +286,7 @@ let Q = new q(s.h, {
     MOD_VIEW_SEARCH_MESSAGES_SUCCESS: R,
     GUILD_CREATE: function (e) {
         let { guild: t } = e;
-        return y(t.id);
+        return L(t.id);
     },
     GUILD_DELETE: R,
     CURRENT_USER_UPDATE: R,
@@ -354,7 +354,7 @@ let Q = new q(s.h, {
         (w(e), x());
     },
     PASSIVE_UPDATE_V2: function (e) {
-        if (e.channels.length > 0) return y(e.guildId);
+        if (e.channels.length > 0) return L(e.guildId);
     },
     WINDOW_FOCUS: G,
     UPDATE_CHANNEL_DIMENSIONS: function (e) {

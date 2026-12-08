@@ -37,11 +37,11 @@ var c = n(662090),
     C = n(257120);
 let O = /(?:\s*#?((?:"(\\\\|\\"|[^\\"])*")|(?:[^\s]+)))/i,
     R = /(?:\s*([^\s]+))/;
-function y(e) {
+function L(e) {
     let t = [...e].sort((e, t) => t.length - e.length);
     return RegExp(`(?:\\s*(-?(?:${t.map((e) => C.A.escape(e)).join("|")})))`, "i");
 }
-function L(e, t, n) {
+function y(e, t, n) {
     let i = n.getMatch(1),
         r = i.startsWith("-"),
         a = t[r ? i.slice(1) : i];
@@ -224,10 +224,10 @@ function $(e, t) {
     return n ? `-${r}` : r;
 }
 function z(e) {
-    return L("has", Y(), e);
+    return y("has", Y(), e);
 }
 function X(e) {
-    return L("author_type", K(), e);
+    return y("author_type", K(), e);
 }
 function q(e) {
     let t = e.getMatch(1);
@@ -481,7 +481,7 @@ function ea(e) {
             },
         },
         [b.LWr.ANSWER_HAS]: {
-            regex: y(n),
+            regex: L(n),
             follows: [b.LWr.FILTER_HAS],
             validator: z,
             componentType: "ANSWER",
@@ -624,7 +624,7 @@ function ea(e) {
             },
         },
         [b.LWr.ANSWER_AUTHOR_TYPE]: {
-            regex: y(t),
+            regex: L(t),
             follows: [b.LWr.FILTER_AUTHOR_TYPE],
             validator: X,
             componentType: "ANSWER",

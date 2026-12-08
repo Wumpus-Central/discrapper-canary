@@ -23,8 +23,8 @@ var i = n(858899),
     C = n(617617),
     O = n(734057),
     R = n(495867),
-    y = n(753181),
-    L = n(287809),
+    L = n(753181),
+    y = n(287809),
     b = n(129230);
 let D = (0, n(945810).mj)({
     kind: "user",
@@ -88,7 +88,7 @@ class W extends T.A {
                 if (null == i) return;
                 let { ownerId: e } = (0, u.Iy)(i);
                 if (e !== r) return;
-                let t = y.A.getRTCConnection(i);
+                let t = L.A.getRTCConnection(i);
                 if (null == t) return;
                 this.applyStreamRecording(r, t);
             }
@@ -104,7 +104,7 @@ class W extends T.A {
     handleRTCConnectionFlags(e) {
         let { userId: t, channelId: n, guildId: i } = e;
         (this.maybeShowClipsWarning(t), this.applyUserVoiceRecording(t), this.applyUserSoundboardRecording(t));
-        let r = y.A.getRTCConnection(
+        let r = L.A.getRTCConnection(
             u._z({ streamType: null != i ? V.U4.GUILD : V.U4.CALL, ownerId: t, channelId: n, guildId: i }),
         );
         null != r && this.applyStreamRecording(t, r);
@@ -178,7 +178,7 @@ class W extends T.A {
     }
     getClipsDefaultSettingsDecision(e) {
         if (e === P.k9.UNKNOWN || v.Ay.getClipsDefaultSettingsState().version >= 1) return null;
-        let t = L.default.getCurrentUser();
+        let t = y.default.getCurrentUser();
         if (!(0, m.qj)(t) || !p.A.getConfig({ location: "getClipsDefaultSettingsDecision" }).enabled) return null;
         let n = t?.nsfwAllowed ?? null,
             i = !0 === n && e === P.k9.MEETS_AUTO_ENABLE,
@@ -195,7 +195,7 @@ class W extends T.A {
     handleRTCConnectionVideo(e) {
         let { userId: t, context: n, channelId: i, guildId: r } = e;
         if (n !== g.x.STREAM || !(0, m.ri)(h.Ay)) return;
-        let a = y.A.getRTCConnection(
+        let a = L.A.getRTCConnection(
             u._z({ streamType: null != r ? V.U4.GUILD : V.U4.CALL, ownerId: t, channelId: i, guildId: r }),
         );
         null != a && this.applyStreamRecording(t, a);
@@ -376,7 +376,7 @@ let ea = new (class extends W {
         if (t.length > 0) return void (0, J.eM)();
         let i = n.map((e) => e.id).find((e) => null != e);
         null == i ||
-            (!(0, m.qj)(L.default.getCurrentUser()) &&
+            (!(0, m.qj)(y.default.getCurrentUser()) &&
                 (0, z.o)("autoclips_ea:post_session_nitro_offer") &&
                 (0, J.OT)(i));
     }

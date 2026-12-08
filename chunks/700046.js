@@ -753,8 +753,8 @@ function eB(e) {
             },
             [eV.length, eq, eQ, ez],
         ),
-        e9 = i.useCallback((e, t) => (0, l.jsx)("div", { children: t }, e), []),
-        e7 = i.useCallback(
+        e7 = i.useCallback((e, t) => (0, l.jsx)("div", { children: t }, e), []),
+        e9 = i.useCallback(
             (e, n) => {
                 let i = `${e.key}`,
                     r = x && (0, ec.B)(e.categoryInfo, ed, t),
@@ -934,9 +934,9 @@ function eB(e) {
                       hasSearchResults: eT.length > 0,
                       defaultSearchPlaceholder: ej.intl.string(ej.t.sKt3xS),
                       renderRow: e1,
-                      renderSectionHeader: e7,
+                      renderSectionHeader: e9,
                       renderSectionFooter: e4,
-                      renderSection: e9,
+                      renderSection: e7,
                       renderCategoryList: tl,
                       renderHeaderAccessories: tn,
                       rowHeight: 48,

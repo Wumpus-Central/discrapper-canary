@@ -52,8 +52,8 @@ var S = n(51906),
     y = n(554146),
     b = n(192308),
     _ = n(383669),
-    j = n(793574),
-    v = n(149468),
+    v = n(793574),
+    j = n(149468),
     T = n(435558),
     N = n.n(T),
     M = n(855687),
@@ -184,7 +184,7 @@ function ee(e) {
                     handleAddApplication: ec,
                     handleBoost: ed,
                 } = ((p = i.useCallback(() => {
-                    (v.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
+                    (j.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
                         setup_type: X.XT.CHANNEL_WELCOME,
                         action: X.AG.INVITE,
                     }),
@@ -215,7 +215,7 @@ function ee(e) {
                             }));
                 }, [t])),
                 (A = i.useCallback(() => {
-                    (v.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
+                    (j.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
                         setup_type: X.XT.CHANNEL_WELCOME,
                         action: X.AG.SEND_MESSAGE,
                     }),
@@ -225,14 +225,14 @@ function ee(e) {
                                 : (0, z.iN)(e.id)));
                 }, [t?.id, e])),
                 (f = i.useCallback(() => {
-                    (v.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
+                    (j.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
                         setup_type: X.XT.CHANNEL_WELCOME,
                         action: X.AG.PERSONALIZE_SERVER,
                     }),
                         null != t && F.A.open(t.id, (0, B.x)(), { section: w.JJy.CHANNEL_WELCOME_CTA }));
                 }, [t])),
                 (C = i.useCallback(() => {
-                    (v.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
+                    (j.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
                         setup_type: X.XT.CHANNEL_WELCOME,
                         action: X.AG.DOWNLOAD,
                     }),
@@ -250,7 +250,7 @@ function ee(e) {
                     handleDownload: C,
                     handleAddApplication: i.useCallback(() => {
                         null != t &&
-                            (v.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
+                            (j.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
                                 setup_type: X.XT.CHANNEL_WELCOME,
                                 action: X.AG.ADD_APP,
                             }),
@@ -267,11 +267,11 @@ function ee(e) {
                             }));
                     }, [t]),
                     handleBoost: i.useCallback(() => {
-                        (v.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
+                        (j.Ay.trackWithMetadata(w.HAw.SERVER_SETUP_CTA_CLICKED, {
                             setup_type: X.XT.CHANNEL_WELCOME,
                             action: X.AG.BOOST,
                         }),
-                            null != t && (0, V.A)(t.id, j.A.GUILD_POWERUPS_CHANNEL_WELCOME_CTA));
+                            null != t && (0, V.A)(t.id, v.A.GUILD_POWERUPS_CHANNEL_WELCOME_CTA));
                     }, [t]),
                 }),
                 [eu, eh] = i.useState({ guildId: "", applicationIds: [] }),

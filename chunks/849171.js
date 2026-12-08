@@ -23,8 +23,8 @@ let N = "recentMentionFilterSettings",
     C = [],
     O = {},
     R = {},
-    y = !1,
-    L = !0,
+    L = !1,
+    y = !0,
     b = s.w.get(N, { guildFilter: E.KE7.ALL_SERVERS, everyoneFilter: !0, roleFilter: !0 }),
     D = !1,
     v = 0,
@@ -173,10 +173,10 @@ class j extends a.Ay.Store {
         return R[e];
     }
     get loading() {
-        return y;
+        return L;
     }
     get hasMore() {
-        return L;
+        return y;
     }
     get guildFilter() {
         return b.guildFilter;
@@ -200,7 +200,7 @@ class j extends a.Ay.Store {
 let W = new j(o.h, {
     LOAD_RECENT_MENTIONS: function (e) {
         let { guildId: t } = e;
-        ((y = !0), null == t && b.guildFilter === E.KE7.THIS_SERVER && F({ guildFilter: E.KE7.ALL_SERVERS }));
+        ((L = !0), null == t && b.guildFilter === E.KE7.THIS_SERVER && F({ guildFilter: E.KE7.ALL_SERVERS }));
     },
     LOAD_RECENT_MENTIONS_SUCCESS: function (e) {
         let { hasMoreAfter: t, messages: n, isAfter: i } = e,
@@ -210,13 +210,13 @@ let W = new j(o.h, {
             r().forEach(a, (e) => {
                 R[e.id] = !0;
             }),
-            (y = !1),
-            (L = t),
+            (L = !1),
+            (y = t),
             (v = (0, l.tB)()),
             (D = !0));
     },
     LOAD_RECENT_MENTIONS_FAILURE: function () {
-        y = !1;
+        L = !1;
     },
     SET_RECENT_MENTIONS_FILTER: F,
     CLEAR_MENTIONS: function (e) {
@@ -226,7 +226,7 @@ let W = new j(o.h, {
         let { size: t } = e;
         M({ deletedMessages: C.slice(t) });
         for (let e = t; e < C.length; ++e) delete R[C[e].id];
-        C.length > (C = C.slice(0, t)).length && (L = !0);
+        C.length > (C = C.slice(0, t)).length && (y = !0);
     },
     CHANNEL_SELECT: function () {
         if (b.guildFilter !== E.KE7.THIS_SERVER) return !1;

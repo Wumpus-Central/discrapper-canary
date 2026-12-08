@@ -118,7 +118,7 @@ class R extends i.Ay.Store {
         return O(d.rzx.PREMIUM, (e) => e.hasAnyPremiumGroup && e.statusAllowsPerks, !0);
     }
 }
-let y = new R(r.h, {
+let L = new R(r.h, {
     BILLING_SUBSCRIPTION_FETCH_SUCCESS: function (e) {
         let { subscriptions: t, lastLazyPerkSync: n } = e,
             i = {},
@@ -202,4 +202,4 @@ let y = new R(r.h, {
     },
     LOGOUT: N,
 });
-n.d(t, {}, { A: y });
+n.d(t, {}, { A: L });

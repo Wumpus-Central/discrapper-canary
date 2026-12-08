@@ -1,5 +1,5 @@
-var a = n(477900),
-    s = n(582128),
+var s = n(477900),
+    a = n(582128),
     i = n(503698),
     r = n.n(i),
     l = n(435558),
@@ -50,25 +50,25 @@ n.d(
                     containerClassName: H,
                 } = e,
                 X = (0, x.TM)(),
-                W = s.useRef(null),
-                z = s.useRef(0),
+                W = a.useRef(null),
+                z = a.useRef(0),
                 { sectionRef: F, handleVisibilityChange: K } = (0, A.A)({ boxType: t }),
                 q = (0, h.A)("(min-width: 1140px)"),
                 $ = Y === R.Tb.OVERLAY && (B !== R.A0.LARGE || !q),
                 J = B === R.A0.LARGE && q && Y === R.Tb.OVERLAY,
                 Z = null != V && q && B === R.A0.LARGE,
-                Q = s.useMemo(
+                Q = a.useMemo(
                     () =>
                         (0, l.debounce)(() => {
                             N.default.track(_.HAw.PREMIUM_WHATS_NEW_BOX_CTA_CLICKED, { box_type: (0, l.snakeCase)(t) });
                         }, 800),
                     [t],
                 ),
-                ee = (0, a.jsx)("div", {
+                ee = (0, s.jsx)("div", {
                     className: r()(v.captionWrapper, v[`${B}`]),
                     children:
                         "string" == typeof i
-                            ? (0, a.jsx)(m.E, { variant: "body-sm/normal", color: "text-muted", children: i })
+                            ? (0, s.jsx)(m.E, { variant: "body-sm/normal", color: "text-muted", children: i })
                             : i,
                 });
             function et() {
@@ -79,21 +79,21 @@ n.d(
                 (null == W.current || U || ((z.current = W.current.currentTime), W.current.pause()),
                     U || D?.current?.pause());
             }
-            let ea = B === R.A0.LARGE ? "heading-xxl/semibold" : "heading-xl/semibold";
-            function es() {
+            let es = B === R.A0.LARGE ? "heading-xxl/semibold" : "heading-xl/semibold";
+            function ea() {
                 let e = null != C && null != S,
                     t = null != w && w.length > 0;
                 if (!e && !t) return null;
                 let n = e ? [{ variant: "secondary", onClick: S, text: C }] : w;
-                return (0, a.jsx)("div", {
+                return (0, s.jsx)("div", {
                     className: v.bentoBoxButton,
-                    children: (0, a.jsx)(f.e, {
+                    children: (0, s.jsx)(f.e, {
                         children: n?.map((e, t) => {
-                            let { onClick: n, ...s } = e;
-                            return (0, a.jsx)(
+                            let { onClick: n, ...a } = e;
+                            return (0, s.jsx)(
                                 o.$,
                                 {
-                                    ...s,
+                                    ...a,
                                     onClick: function (e) {
                                         (Q(), n?.(e));
                                     },
@@ -105,55 +105,55 @@ n.d(
                 });
             }
             function ei() {
-                return (0, a.jsxs)("div", {
+                return (0, s.jsxs)("div", {
                     className: r()(v.textBox, v[`${B}`], J && v.overlayTextBox),
                     children: [
-                        (0, a.jsxs)("div", {
+                        (0, s.jsxs)("div", {
                             children: [
                                 null == L
                                     ? null
                                     : "gradient" === k
-                                      ? (0, a.jsx)("div", {
+                                      ? (0, s.jsx)("div", {
                                             className: v.badgeContainer,
-                                            children: (0, a.jsx)("div", {
+                                            children: (0, s.jsx)("div", {
                                                 className: v.badge,
-                                                children: (0, a.jsx)(b.D, {
+                                                children: (0, s.jsx)(b.D, {
                                                     variant: "body-xs/semibold",
                                                     color: "text-overlay-light",
                                                     children: L,
                                                 }),
                                             }),
                                         })
-                                      : (0, a.jsx)("div", {
+                                      : (0, s.jsx)("div", {
                                             className: v.badgeContainer,
-                                            children: (0, a.jsx)(c.E, { type: { text: L }, variant: k }),
+                                            children: (0, s.jsx)(c.E, { type: { text: L }, variant: k }),
                                         }),
                                 null != i && B === R.A0.LARGE && ee,
-                                (0, a.jsx)(b.D, {
-                                    variant: ea,
+                                (0, s.jsx)(b.D, {
+                                    variant: es,
                                     color: "text-strong",
                                     className: v.header,
                                     children: n,
                                 }),
                             ],
                         }),
-                        (0, a.jsx)(m.E, {
+                        (0, s.jsx)(m.E, {
                             variant: "body-md/medium",
                             color: "text-strong",
                             className: v.description,
                             children: I,
                         }),
-                        (0, a.jsx)(es, {}),
+                        (0, s.jsx)(ea, {}),
                     ],
                 });
             }
             function er() {
-                return (0, a.jsxs)("div", {
+                return (0, s.jsxs)("div", {
                     className: r()(v.boxArtContainer, v[`${B}`], G),
                     children: [
                         null == M && (0, u.O)(P) && "string" != typeof P
                             ? P
-                            : (0, a.jsx)(
+                            : (0, s.jsx)(
                                   E.A,
                                   {
                                       playsInline: !0,
@@ -163,24 +163,24 @@ n.d(
                                       loop: !0,
                                       className: r()(J ? v.overlayImage : v.boxVideo, { [y]: null != y }),
                                       ref: W,
-                                      children: (0, a.jsx)("source", { src: M, type: X ? O.a.MP4 : O.a.WEBM }),
+                                      children: (0, s.jsx)("source", { src: M, type: X ? O.a.MP4 : O.a.WEBM }),
                                   },
                                   M,
                               ),
                         null != i &&
                             B !== R.A0.LARGE &&
-                            (0, a.jsxs)(a.Fragment, {
-                                children: [(0, a.jsx)("div", { className: v.captionGradient, "aria-hidden": !0 }), ee],
+                            (0, s.jsxs)(s.Fragment, {
+                                children: [(0, s.jsx)("div", { className: v.captionGradient, "aria-hidden": !0 }), ee],
                             }),
                     ],
                 });
             }
             let el = T % 2 != 0;
-            return (0, a.jsx)(d.L, {
+            return (0, s.jsx)(d.L, {
                 innerRef: F,
                 onChange: K,
                 threshold: 0.5,
-                children: (0, a.jsxs)(p.h, {
+                children: (0, s.jsxs)(p.h, {
                     ref: F,
                     id: t,
                     className: r()(
@@ -199,18 +199,18 @@ n.d(
                     color: "purple",
                     children: [
                         Z &&
-                            (0, a.jsx)("div", {
+                            (0, s.jsx)("div", {
                                 className: v.backgroundVideoContainer,
-                                children: (0, a.jsx)(g.A, {
+                                children: (0, s.jsx)(g.A, {
                                     preload: j ? "auto" : "none",
                                     className: v.backgroundVideo,
                                     src: V,
                                 }),
                             }),
-                        (0, a.jsx)(function () {
+                        (0, s.jsx)(function () {
                             return el
-                                ? (0, a.jsxs)(a.Fragment, { children: [(0, a.jsx)(ei, {}), (0, a.jsx)(er, {})] })
-                                : (0, a.jsxs)(a.Fragment, { children: [(0, a.jsx)(er, {}), (0, a.jsx)(ei, {})] });
+                                ? (0, s.jsxs)(s.Fragment, { children: [(0, s.jsx)(ei, {}), (0, s.jsx)(er, {})] })
+                                : (0, s.jsxs)(s.Fragment, { children: [(0, s.jsx)(er, {}), (0, s.jsx)(ei, {})] });
                         }, {}),
                     ],
                 }),

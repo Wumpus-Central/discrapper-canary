@@ -127,10 +127,10 @@ n.d(
                 countryCode: C,
                 quantity: O,
                 applyWalletBalance: R,
-                expectedPaymentLegs: y,
+                expectedPaymentLegs: L,
             } = { ...p, ...n };
             a.h.dispatch({ type: "SKU_PURCHASE_START", applicationId: e, skuId: t, isGift: g, loadId: N });
-            let L = (0, c.Fs)(e);
+            let y = (0, c.Fs)(e);
             try {
                 let e = {
                         gift: g,
@@ -140,7 +140,7 @@ n.d(
                         gift_info_options: T,
                     },
                     n = u.A.getPromotionIdOverride();
-                if ((null != n && (e.promotion_id_override = n), L)) e.test_mode = !0;
+                if ((null != n && (e.promotion_id_override = n), y)) e.test_mode = !0;
                 else {
                     if (
                         null != i &&
@@ -158,8 +158,8 @@ n.d(
                     (e.purchase_token = (0, f.r)()),
                     null != O && (e.quantity = O),
                     (e.apply_wallet_balance = R ?? !1),
-                    null != y &&
-                        (e.expected_payment_legs = y.map((e) => {
+                    null != L &&
+                        (e.expected_payment_legs = L.map((e) => {
                             let { payment_gateway: t, amount: n } = e;
                             return { payment_gateway: t, amount: n };
                         })));

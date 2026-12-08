@@ -32,11 +32,11 @@ function R(e) {
     let { className: t, channel: n, size: r } = e;
     return (0, i.jsx)(N, { src: (0, E.Y)(n), size: r, className: a()(S.TP, t), "aria-hidden": !0 });
 }
-function y(e) {
+function L(e) {
     let { className: t, children: n } = e;
     return (0, i.jsx)("div", { className: a()(S.om, t), children: n });
 }
-function L(e) {
+function y(e) {
     let { className: t, children: n } = e;
     return (0, i.jsx)(o.E, { variant: "body-xs/normal", className: a()(S.Sv, t), children: n });
 }
@@ -97,7 +97,7 @@ function b(e) {
             F4: R,
             KE: function (e) {
                 let { className: t } = e;
-                return (0, i.jsxs)(y, {
+                return (0, i.jsxs)(L, {
                     className: t,
                     children: [
                         (0, i.jsx)(u.$, {
@@ -106,7 +106,7 @@ function b(e) {
                             fullWidth: !0,
                             onClick: () => window.open((0, p.SU)()),
                         }),
-                        (0, i.jsx)(L, {
+                        (0, i.jsx)(y, {
                             className: S.UM,
                             children: T.intl.format(T.t.wO1VBk, {
                                 supportedBrowserURL: m.A.getArticleURL(g.MVz.SUPPORTED_BROWSERS),
@@ -115,7 +115,7 @@ function b(e) {
                     ],
                 });
             },
-            ME: L,
+            ME: y,
             R1: function (e) {
                 let t,
                     { online: n, total: r, className: s, flat: l, textClassName: o, renderText: d = b } = e;
@@ -149,7 +149,7 @@ function b(e) {
                 let { className: t, src: n } = e;
                 return (0, i.jsx)("img", { alt: "", src: n, className: a()(S.Sl, t) });
             },
-            eB: y,
+            eB: L,
             eu: C,
             hE: function (e) {
                 let { className: t, id: n, children: r, variant: s = "heading-xl/semibold" } = e;

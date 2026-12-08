@@ -23,8 +23,8 @@ var i,
     C = n(205693),
     O = n(499979),
     R = n(73153),
-    y = n(157559),
-    L = n(894539),
+    L = n(157559),
+    y = n(894539),
     b = n(124838);
 let D = (0, n(400845).Ay)({
     kind: "user",
@@ -556,7 +556,7 @@ let eN = {
         reflectionsSimUs: "reflections_sim_us",
     },
     eR = ["mean", "p75", "p95", "p99", "max"];
-function ey() {
+function eL() {
     let e = ep.A.getConfig({ location: "SpatialAudioSessionStats" }, { autoTrackExposure: !1 }),
         t = em.default.getId(),
         n = null != t ? ef.A.getAssignment("user", t, ep.A.definition.name) : void 0;
@@ -566,7 +566,7 @@ function ey() {
         variantId: null == n || n.useAsEligibility ? null : n.variantId,
     };
 }
-function eL() {
+function ey() {
     return {
         status: eT.A.getSpatialAudioStatus(),
         outputDeviceId: eg.Ay.getOutputDeviceId(),
@@ -629,8 +629,8 @@ function eb(e, t) {
 }
 class eD {
     timestampProducer;
-    experiment = ey();
-    current = eb(eL(), this.experiment.enabled);
+    experiment = eL();
+    current = eb(ey(), this.experiment.enabled);
     lastTimestamp;
     frozen = !1;
     durations = new Map();
@@ -783,7 +783,7 @@ class eD {
     }
     handleStoreChange = () => {
         var e;
-        let t = eL();
+        let t = ey();
         ((e = this.current),
             (t.status !== e.status ||
                 t.outputDeviceId !== e.outputDeviceId ||
@@ -796,7 +796,7 @@ class eD {
                 this.update(t));
     };
     refreshExperiment = () => {
-        ((this.experiment = ey()), this.update(eL()));
+        ((this.experiment = eL()), this.update(ey()));
     };
     update(e) {
         this.accrue();
@@ -1911,8 +1911,8 @@ class tC {
 }
 var tO = n(637936),
     tR = n(357758),
-    ty = n(912630),
-    tL = n(544180);
+    tL = n(912630),
+    ty = n(544180);
 function tb(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
     return null != e ? Math.round(e) : t;
@@ -1954,9 +1954,9 @@ class tD {
     }
     incrementNetworkStats(e) {
         let t = (e - this._lastSampleTimestamp) / 1e3,
-            n = tL.A.getEffectiveConnectionSpeed();
+            n = ty.A.getEffectiveConnectionSpeed();
         n === e2.NKC.SLOW_TWO_G && (n = e2.NKC.TWO_G);
-        let i = tL.A.getType();
+        let i = ty.A.getType();
         (i === e2.wY_.WIMAX && (i = e2.wY_.WIFI),
             (this._networkStats.effectiveConnectionSpeedBuckets[n] += t),
             (this._networkStats.connectionTypeBuckets[i] += t),
@@ -2442,8 +2442,8 @@ class tU extends N.A {
                 packets: C,
                 packetsLost: O,
                 nackCount: R,
-                pliCount: y,
-                qpSum: L,
+                pliCount: L,
+                qpSum: y,
                 pauseCount: b,
                 freezeCount: D,
                 totalPausesDuration: v,
@@ -2497,8 +2497,8 @@ class tU extends N.A {
                 time_to_first_frame_ms: e.timeToFirstFrame,
                 num_frames_dropped: E + A,
                 num_nacks: R,
-                num_plis: y,
-                qp_sum: L,
+                num_plis: L,
+                qp_sum: y,
                 num_keyframes: w,
                 cryptor_passthrough_count: G,
                 cryptor_success_count: x,
@@ -2537,7 +2537,7 @@ class tU extends N.A {
             (this.cameraSendDuration.value = this.connection.context === C.x.DEFAULT && null != t.camera && r > 0),
             this.cameraDuration.value && !l && this.cameraToggles++,
             (this.videoBackgroundEnabledDuration.value =
-                this.connection.context === C.x.DEFAULT && null != t.camera && ty.A.liveBackgroundEnabled));
+                this.connection.context === C.x.DEFAULT && null != t.camera && tL.A.liveBackgroundEnabled));
         let o = eJ().max(n.map((e) => e.quality)),
             d = t.rtp.outbound.filter((e) => "video" === e.type && e?.videoEntropy != null)[0],
             c = d?.videoEntropy;
@@ -4841,7 +4841,7 @@ class nl extends N.A {
                 (this.userId === e && this.sendSpeaking(t, n), this.emit(e1.q.Speaking, nn(e), t));
             }),
             u.on(C.yq.NativeMuteChanged, (e) => {
-                this.context === q.x.DEFAULT && L.A.nativeMuteChanged(e);
+                this.context === q.x.DEFAULT && y.A.nativeMuteChanged(e);
             }),
             u.on(C.yq.Video, (e, t, n, i, r, a) => {
                 (this._handleVideoStreamId({
@@ -5843,7 +5843,7 @@ class nl extends N.A {
                 eventLog: ns(),
             }),
             e.includes("GetPersistedKeyPair")
-                ? y.A.show({ title: t8.intl.string(t8.t.fJUioH), body: t8.intl.string(t8.t.CQLWvo) })
+                ? L.A.show({ title: t8.intl.string(t8.t.fJUioH), body: t8.intl.string(t8.t.CQLWvo) })
                 : this._alertMLSFailureDebouced(e, t));
     }
     _trackMLSFailures(e) {
@@ -5884,7 +5884,7 @@ class nl extends N.A {
     _alertMLSFailure(e, t) {
         let n = eV.default.getCurrentUser();
         (n?.isStaff() || n?.isStaffPersonal()) &&
-            y.A.show({
+            L.A.show({
                 title: `MLS Error in ${e}`,
                 body: `Error: ${t}! Please upload your logs in A/V settings and ask everyone in the call to do the same, and ping us in #av-e2ee in Core Tech!`,
             });

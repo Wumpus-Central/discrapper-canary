@@ -20,8 +20,8 @@ let A = 10 * u.A.Millis.SECOND,
     C = {},
     O = h,
     R = m,
-    y = !1,
-    L = {},
+    L = !1,
+    y = {},
     b = 0;
 function D(e) {
     R = new Map([...(O = e).values()].map((e) => [e.storeListingId, e]));
@@ -36,13 +36,13 @@ function v() {
     ((O = h),
         (g = I),
         (r = void 0),
-        (y = !1),
+        (L = !1),
         (C = {}),
         Object.values(N).forEach((e) => e.cancel()),
         (N = {}),
         (i = void 0),
         (a = void 0),
-        (L = {}),
+        (y = {}),
         (b = 0));
 }
 class P extends o.Ay.Store {
@@ -51,7 +51,7 @@ class P extends o.Ay.Store {
         this.syncWith([c.default], v);
     }
     get isFetchingCategories() {
-        return y;
+        return L;
     }
     isFetchingProduct(e) {
         return null != e && C[e]?.state === "fetching";
@@ -69,7 +69,7 @@ class P extends o.Ay.Store {
         return r;
     }
     get lastFetchOptions() {
-        return L;
+        return y;
     }
     get categories() {
         return O;
@@ -108,7 +108,7 @@ class P extends o.Ay.Store {
 }
 let M = new P(d.h, {
     COLLECTIBLES_CATEGORIES_FETCH: function (e) {
-        ((y = !0), (i = void 0), (a = void 0), (L = e.options));
+        ((L = !0), (i = void 0), (a = void 0), (y = e.options));
     },
     COLLECTIBLES_CATEGORIES_FETCH_SUCCESS: function (e) {
         let t =
@@ -124,11 +124,11 @@ let M = new P(d.h, {
             }),
                 D(e));
         }
-        ((r = Date.now()), (y = !1), (i = void 0), (a = void 0));
+        ((r = Date.now()), (L = !1), (i = void 0), (a = void 0));
     },
     COLLECTIBLES_CATEGORIES_FETCH_FAILURE: function (e) {
         let { error: t } = e;
-        ((O = h), (g = I), (y = !1), (C = {}), (i = t), (a = Date.now()));
+        ((O = h), (g = I), (L = !1), (C = {}), (i = t), (a = Date.now()));
     },
     COLLECTIBLES_PRODUCT_FETCH: function (e) {
         let { skuId: t, startedAt: n } = e;

@@ -119,7 +119,7 @@ n.d(
                     C = N.length,
                     O = null != f.gameFacet,
                     R = null != f.clippedWithFacet,
-                    y = Array.from(c.entries())
+                    L = Array.from(c.entries())
                         .map((e) => {
                             let [t, { name: n, count: i }] = e,
                                 r = f.gameFacet === t;
@@ -133,7 +133,7 @@ n.d(
                             };
                         })
                         .sort((e, t) => e.name.toLowerCase().localeCompare(t.name.toLowerCase())),
-                    L = Array.from(p.entries())
+                    y = Array.from(p.entries())
                         .map((e) => {
                             let [t, n] = e,
                                 i = f.clippedWithFacet === t;
@@ -159,8 +159,8 @@ n.d(
                 return {
                     allClips: s,
                     filteredClips: N,
-                    gamesFacet: y,
-                    participantsFacet: L,
+                    gamesFacet: L,
+                    participantsFacet: y,
                     distributedClipInitiatorsFacet: b,
                     mainLinkCounts: {
                         allClips: D && f.activeMainLink === d.oH.ALL_CLIPS ? C : g.allClips,

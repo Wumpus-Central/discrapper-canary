@@ -58,7 +58,7 @@ function d(e) {
             ref: p,
         } = e,
         I = l.useRef(null),
-        [A, x] = l.useState(!1);
+        [A, y] = l.useState(!1);
     return (
         l.useEffect(() => {
             A && null !== I.current && ((0, s.Oo)(I.current), (I.current = null));
@@ -79,7 +79,7 @@ function d(e) {
                         (0, i.jsx)(e, {
                             processFiles: () =>
                                 (async function (e) {
-                                    (g?.(!0), await u(e, t), x(!0), g?.(!1));
+                                    (g?.(!0), await u(e, t), y(!0), g?.(!1));
                                 })(l),
                             ...n,
                         });

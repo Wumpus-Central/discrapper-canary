@@ -70,7 +70,7 @@ function R(e) {
             d.preview,
         );
 }
-function y(e) {
+function L(e) {
     let {
         adContentId: t,
         relatedQuestId: n,
@@ -123,7 +123,7 @@ function y(e) {
         !1,
     );
 }
-async function L(e) {
+async function y(e) {
     let {
             questContent: t,
             questContentPosition: n,
@@ -163,7 +163,7 @@ n.d(
             o.Ay.trackWithMetadata(g.HAw.QUEST_EMBED_FALLBACK_VIEWED, { quest_id: e, reason: t });
         },
         Dq: { MAIN_CTA: "main_cta", RATING_STAT: "rating_stat", SEE_MORE: "see_more" },
-        LW: L,
+        LW: y,
         OQ: function (e) {
             let { searchSessionId: t } = e,
                 n = (0, s.sN)().uuid;
@@ -173,11 +173,11 @@ n.d(
                 search_session_id: t,
             });
         },
-        Qg: y,
+        Qg: L,
         Wc: function (e) {
             let { adContentId: t, adCreativeType: n, questContent: i, sourceQuestContent: r, mode: a, prevMode: s } = e,
                 l = (0, p.fF)(i);
-            y({
+            L({
                 adContentId: t,
                 adCreativeType: n,
                 event: g.HAw.QUEST_BAR_MODE_CHANGED,
@@ -212,7 +212,7 @@ n.d(
                 questId: t,
                 event: g.HAw.QUEST_CONTENT_CLICKED,
                 properties: {
-                    ...(await L({
+                    ...(await y({
                         questContent: n,
                         questContentPosition: r,
                         questContentRowIndex: a,
@@ -251,7 +251,7 @@ n.d(
                 };
             switch (s) {
                 case g.HAw.QUEST_APP_STORE_OVERLAY_CLOSED:
-                    y({
+                    L({
                         adContentId: t,
                         adCreativeType: n,
                         event: s,
@@ -260,7 +260,7 @@ n.d(
                     });
                     break;
                 case g.HAw.QUEST_APP_STORE_OVERLAY_RETURNED:
-                    y({
+                    L({
                         adContentId: t,
                         adCreativeType: n,
                         event: s,
@@ -269,7 +269,7 @@ n.d(
                     });
                     break;
                 case g.HAw.QUEST_APP_STORE_OVERLAY_BACKGROUNDED:
-                    y({
+                    L({
                         adContentId: t,
                         adCreativeType: n,
                         event: s,
@@ -279,7 +279,7 @@ n.d(
                     break;
                 case g.HAw.QUEST_APP_STORE_OVERLAY_OPEN_SUCCEEDED:
                 case g.HAw.QUEST_APP_STORE_OVERLAY_OPEN_FAILED:
-                    y({
+                    L({
                         adContentId: t,
                         adCreativeType: n,
                         event: s,
@@ -379,7 +379,7 @@ n.d(
                     impressionId: s,
                 } = e,
                 l = (0, p.fF)(i);
-            y({
+            L({
                 adContentId: t,
                 adCreativeType: n,
                 event: g.HAw.QUEST_CONTENT_RENDERING_FAILURE,

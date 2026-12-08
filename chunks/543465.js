@@ -23,7 +23,7 @@ let g = {},
     C = { flags: 0 },
     O = new o.Ay(),
     R = new o.Ay(),
-    y = {
+    L = {
         suppress_everyone: !1,
         suppress_roles: !1,
         mute_scheduled_events: !1,
@@ -37,9 +37,9 @@ let g = {},
         version: -1,
         mute_config: null,
     },
-    L = {
-        [h.orn.ALL_MESSAGES]: { ...y, message_notifications: h.orn.ALL_MESSAGES },
-        [h.orn.ONLY_MENTIONS]: { ...y, message_notifications: h.orn.ONLY_MENTIONS },
+    y = {
+        [h.orn.ALL_MESSAGES]: { ...L, message_notifications: h.orn.ALL_MESSAGES },
+        [h.orn.ONLY_MENTIONS]: { ...L, message_notifications: h.orn.ONLY_MENTIONS },
     },
     b = {},
     D = {},
@@ -117,7 +117,7 @@ function V(e, t, n) {
 }
 function H(e) {
     let t = A.A.getGuild(e);
-    return L[null != t ? t.defaultMessageNotifications : h.orn.ALL_MESSAGES];
+    return y[null != t ? t.defaultMessageNotifications : h.orn.ALL_MESSAGES];
 }
 function j() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};

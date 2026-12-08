@@ -16,20 +16,20 @@ var i = n(582128),
     p = n(898578),
     I = n(832628),
     A = n(378058),
-    x = n(652215),
-    y = n(792996);
+    y = n(652215),
+    x = n(792996);
 function _() {
     i.useEffect(() => {
         (0, g.YB)();
     }, []);
 }
 let j = [];
-function N() {
+function C() {
     let e = (0, r.k)();
     return e.favoriteStickers?.stickerIds ?? j;
 }
-function C() {
-    let e = N();
+function N() {
+    let e = C();
     return (0, l.yK)(
         [p.A],
         () => e.map((e) => p.A.getStickerById(e)).filter((e) => null != e && (!(0, A.Xw)(e) || (0, A.Y4)(e))),
@@ -40,7 +40,7 @@ n.d(
     t,
     {},
     {
-        Gc: C,
+        Gc: N,
         Sr: function (e) {
             _();
             let t = (0, l.bG)([p.A], () => p.A.hasLoadedStickerPacks);
@@ -123,7 +123,7 @@ n.d(
                     g = [],
                     E = [],
                     p = 0,
-                    x = 0,
+                    y = 0,
                     _ = 0;
                 if (0 !== r) {
                     function j(t, n) {
@@ -135,9 +135,9 @@ n.d(
                             f = d.findIndex((e) => e.type === I.Z2.RECENT),
                             j = t.length;
                         null != l && o === l.id && r && t.length < (0, m.aG)(l.premiumTier) && j++;
-                        let N = Math.ceil(j / e);
-                        g[x] = i ? 0 : N;
-                        for (let s = 0; s < N; s++) {
+                        let C = Math.ceil(j / e);
+                        g[y] = i ? 0 : C;
+                        for (let s = 0; s < C; s++) {
                             let r = s * e,
                                 o = r + e,
                                 a = t
@@ -146,21 +146,21 @@ n.d(
                                         type: I.op.STICKER,
                                         sticker: e,
                                         packId: (0, A.FD)(e) ? e.pack_id : "TODO - fix",
-                                        gridSectionIndex: x,
+                                        gridSectionIndex: y,
                                         rowIndex: p,
                                         columnIndex: t,
                                         visibleRowIndex: _,
                                         category: n,
                                     }));
-                            (x > f &&
-                                x > u &&
+                            (y > f &&
+                                y > u &&
                                 null != l &&
                                 j > t.length &&
                                 a.push({
                                     type: I.op.CREATE_STICKER,
                                     guild_id: l.id,
-                                    name: y.intl.string(y.t["UwF+Cw"]),
-                                    gridSectionIndex: x,
+                                    name: x.intl.string(x.t["UwF+Cw"]),
+                                    gridSectionIndex: y,
                                     rowIndex: p,
                                     columnIndex: a.length,
                                     visibleRowIndex: _,
@@ -168,13 +168,13 @@ n.d(
                                 i || (_++, E.push(a), h.push(a.length)),
                                 p++);
                         }
-                        x++;
+                        y++;
                     }
                     if (null == n)
                         for (let e of d)
                             e.stickers.length > 0
                                 ? (p++, j(e.stickers, e.type, t?.has(e.id) === !0))
-                                : e.type === I.Z2.EMPTY_GUILD_UPSELL && ((g[x] = 0), x++);
+                                : e.type === I.Z2.EMPTY_GUILD_UPSELL && ((g[y] = 0), y++);
                     else
                         (n.sendable.length > 0 && j(n.sendable, I.Z2.SEARCH_RESULTS),
                             n.sendableWithPremium.length > 0 && j(n.sendableWithPremium, I.Z2.SEARCH_RESULTS, f));
@@ -182,13 +182,13 @@ n.d(
                 return { rowCount: p, rowCountBySection: g, stickersGrid: E, gutterWidth: i, columnCounts: h };
             }, [t, n, l, r, o, u, d, f]);
         },
-        ln: N,
+        ln: C,
         pD: function (e) {
             let t = (function (e) {
                 let t,
                     n,
                     r,
-                    o = C(),
+                    o = N(),
                     { packs: c, frequentlyUsedStickers: m } = (0, l.cf)(
                         [p.A, E.A],
                         () => ({
@@ -240,7 +240,7 @@ n.d(
                                           stickers: [],
                                       }),
                                     null == r ||
-                                        f.$3({ permission: x.xBc.USE_EXTERNAL_EMOJIS, user: r, context: e }) ||
+                                        f.$3({ permission: y.xBc.USE_EXTERNAL_EMOJIS, user: r, context: e }) ||
                                         (i = i.filter((t) => t.id === e.getGuildId())));
                             }
                             return i;
@@ -248,11 +248,11 @@ n.d(
                 return i.useMemo(() => {
                     let t = c.map(A.T5);
                     return [
-                        { type: I.Z2.FAVORITE, id: I.Z2.FAVORITE, name: y.intl.string(y.t.y3LQCG), stickers: o },
+                        { type: I.Z2.FAVORITE, id: I.Z2.FAVORITE, name: x.intl.string(x.t.y3LQCG), stickers: o },
                         {
                             type: I.Z2.RECENT,
                             id: I.Z2.RECENT,
-                            name: y.intl.string(y.t["6hjpXW"]),
+                            name: x.intl.string(x.t["6hjpXW"]),
                             stickers:
                                 m?.filter((t) =>
                                     (0, A.Xw)(t)

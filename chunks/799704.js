@@ -23,8 +23,8 @@ var i = n(607399),
     C = n(746080),
     O = n(818348);
 let R = "message_requests",
-    y = !1,
     L = !1,
+    y = !1,
     b = !0,
     D = !0,
     v = !1,
@@ -97,8 +97,8 @@ class K extends r.Ay.PersistedStore {
     ];
     initialize(e) {
         (null != e &&
-            ((y = e.isMembersOpen ?? !1),
-            (L = e.isSummariesOpen ?? !1),
+            ((L = e.isMembersOpen ?? !1),
+            (y = e.isSummariesOpen ?? !1),
             (b = e.isProfileOpen ?? !0),
             (D = e.isFriendsOpen ?? !0),
             (v = e.isAppBarToggleOpen ?? !1),
@@ -109,8 +109,8 @@ class K extends r.Ay.PersistedStore {
     }
     getState() {
         return {
-            isMembersOpen: y,
-            isSummariesOpen: L,
+            isMembersOpen: L,
+            isSummariesOpen: y,
             isProfileOpen: b,
             isFriendsOpen: D,
             isAppBarToggleOpen: v,
@@ -127,9 +127,9 @@ class K extends r.Ay.PersistedStore {
               ? d.YvQ.FRIENDS
               : t && b
                 ? d.YvQ.PROFILE
-                : L
+                : y
                   ? d.YvQ.SUMMARIES
-                  : y && !t
+                  : L && !t
                     ? d.YvQ.MEMBERS
                     : d.YvQ.NONE;
     }
@@ -179,13 +179,13 @@ let $ = new K(a.h, {
         return !!w && ((w = !1), !0);
     },
     CHANNEL_TOGGLE_MEMBERS_SECTION: function () {
-        (w && I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), L && (L = j(L)), (y = j(y, !0)));
+        (w && I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), y && (y = j(y)), (L = j(L, !0)));
     },
     USER_PROFILE_SIDEBAR_TOGGLE_SECTION: function () {
         (b || I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), (b = j(b, !0)));
     },
     CHANNEL_TOGGLE_SUMMARIES_SECTION: function () {
-        (y && (y = j(y)), (L = j(L, !0)));
+        (L && (L = j(L)), (y = j(y, !0)));
     },
     SIDEBAR_VIEW_CHANNEL: function (e) {
         let { sidebarType: t, baseChannelId: n, channelId: i, details: r } = e;
@@ -239,7 +239,7 @@ let $ = new K(a.h, {
     CHANNEL_SELECT: function (e) {
         let { channelId: t, messageId: n } = e,
             r = !1;
-        if ((i.Fr && y && ((y = !1), (L = !1), (r = !0)), null == t || null == n)) return r;
+        if ((i.Fr && L && ((L = !1), (y = !1), (r = !0)), null == t || null == n)) return r;
         let a = M[t];
         return (a?.type === h.PE.VIEW_CHANNEL && a.channelId === t) ||
             !(function (e) {

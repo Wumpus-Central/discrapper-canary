@@ -27,8 +27,8 @@ let d = new Map(),
     C = null,
     O = new Set(),
     R = new Map(),
-    y = "unattempted",
-    L = "unattempted";
+    L = "unattempted",
+    y = "unattempted";
 function b(e) {
     return l(e) || h.has(e.id);
 }
@@ -109,10 +109,10 @@ class D extends i.Ay.Store {
         return R.get(e) ?? "unattempted";
     }
     getOwnedProjectsFetchState() {
-        return y;
+        return L;
     }
     getSharedWithMeProjectsFetchState() {
-        return L;
+        return y;
     }
     isConjureProjectApplication(e) {
         return null != e && null != this.findProjectByApplicationId(e);
@@ -153,14 +153,14 @@ let v = new D(r.h, {
             R.clear(),
             (C = null),
             (T = !1),
-            (y = "unattempted"),
             (L = "unattempted"),
+            (y = "unattempted"),
             (S = null),
             (N = !1));
     },
     CONJURE_PROJECTS_FETCH_START: function (e) {
         let { guildId: t } = e;
-        null != t ? R.set(t, "loading") : ((y = "loading"), (L = "loading"), (p = !1), (C = { type: "loading" }));
+        null != t ? R.set(t, "loading") : ((L = "loading"), (y = "loading"), (p = !1), (C = { type: "loading" }));
     },
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
         let { projects: t, guildId: n } = e,
@@ -178,11 +178,11 @@ let v = new D(r.h, {
             (O.add(n), R.set(n, "success"));
             return;
         }
-        ((L = "success"), (T = !0), (y = "success"), (C = { type: "success", fetchedAt: Date.now() }));
+        ((y = "success"), (T = !0), (L = "success"), (C = { type: "success", fetchedAt: Date.now() }));
     },
     CONJURE_PROJECTS_FETCH_FAIL: function (e) {
         let { guildId: t } = e;
-        null != t ? R.set(t, "error") : ((y = "error"), (L = "error"), (C = { type: "error", fetchedAt: Date.now() }));
+        null != t ? R.set(t, "error") : ((L = "error"), (y = "error"), (C = { type: "error", fetchedAt: Date.now() }));
     },
     CONJURE_PARTICIPATING_PROJECTS_MARK: function (e) {
         let { projectIds: t } = e,

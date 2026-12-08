@@ -175,10 +175,10 @@ let C = [
         [l.r.MAGICAL_CITRINE]: l.r.MAGICAL_DEFAULT,
     },
     R = {};
-function y(e) {
+function L(e) {
     return O[e];
 }
-function L(e, t) {
+function y(e, t) {
     let n = m[e][t];
     return null != n && I(n) ? n : void 0;
 }
@@ -192,8 +192,8 @@ function L(e, t) {
         t,
         {},
         {
-            $C: L,
-            FA: y,
+            $C: y,
+            FA: L,
             Rk: T,
             XI: function (e) {
                 return {
@@ -216,11 +216,11 @@ function L(e, t) {
             tS: function (e, t, n) {
                 let { stats: i, hasNitro: r, savedCharacter: a } = n;
                 if (a?.[e] === t) return !1;
-                let s = L(e, t);
+                let s = y(e, t);
                 return null == s ? !N(e, t) : s === _.K.NITRO ? !r : !A(e, i).has(s);
             },
             wD: function (e) {
-                let t = y(e);
+                let t = L(e);
                 return null != t ? (R[t] ?? []) : [];
             },
         },

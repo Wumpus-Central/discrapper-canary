@@ -107,10 +107,10 @@ n.d(
                       (R.display_name_effect_id = null),
                       (R.display_name_colors = null)),
                 void 0 !== C && (R.typing_indicator_style = null != C ? (0, o.El)(C) : null));
-            let y = r.w.get(u.Xlh),
-                L = (0, _.oH)();
+            let L = r.w.get(u.Xlh),
+                y = (0, _.oH)();
             return (
-                null != L && null != y && ((R.push_provider = L), (R.push_token = y)),
+                null != y && null != L && ((R.push_provider = y), (R.push_token = L)),
                 r.w.get(u.Ahp),
                 E(R, { headers: s.A.buildHeadersForMd5({ [l.f.USER_DEFAULT_PROFILE_AVATAR]: O }) }).then(
                     (e) => (

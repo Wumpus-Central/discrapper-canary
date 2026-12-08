@@ -4,7 +4,7 @@
     WV: () => P,
     UX: () => D,
     Yt: () => b,
-    vm: () => y,
+    vm: () => L,
     tW: () => N,
     lR: () => v,
     dv: () => R,
@@ -173,7 +173,7 @@ function N(e, t, n, i, r) {
             let i = c.CI;
             return t.includes("/") ? ((i = c.GD), `${i}${t}`) : `${i}${e}${n?.theme != null ? `/${n.theme}` : ""}/${t}`;
         })(l, o, { theme: f(u?.theme) })),
-        (p = null != (h = y(o)) && I.includes(h)),
+        (p = null != (h = L(o)) && I.includes(h)),
         { url: A, mimetype: h, isAnimated: p });
     return C && null == O.mimetype ? null : O;
 }
@@ -186,7 +186,7 @@ function O(e) {
 function R(e) {
     return C(e);
 }
-function y(e) {
+function L(e) {
     if (null == e) return null;
     if (e.startsWith("blob:")) {
         let t = l.A.toURLSafe(e)?.searchParams.get("mimetype") ?? void 0;
@@ -221,7 +221,7 @@ function y(e) {
             return null;
     }
 }
-function L(e) {
+function y(e) {
     return Math.min(Math.ceil(e), 4096);
 }
 function b(e, t) {
@@ -235,8 +235,8 @@ function D(e) {
     return null == n
         ? e
         : (null != t.format && n.searchParams.set("format", t.format),
-          null != t.width && n.searchParams.set("width", `${L(t.width)}`),
-          null != t.height && n.searchParams.set("height", `${L(t.height)}`),
+          null != t.width && n.searchParams.set("width", `${y(t.width)}`),
+          null != t.height && n.searchParams.set("height", `${y(t.height)}`),
           n.toString());
 }
 function v(e) {
@@ -250,6 +250,6 @@ function P(e, t) {
     return null == n
         ? null
         : (n.searchParams.set("format", "webp"),
-          null != t && (n.searchParams.set("width", `${L(t.width)}`), n.searchParams.set("height", `${L(t.height)}`)),
+          null != t && (n.searchParams.set("width", `${y(t.width)}`), n.searchParams.set("height", `${y(t.height)}`)),
           n.toString());
 }

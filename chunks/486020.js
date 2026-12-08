@@ -121,12 +121,12 @@ function R(e) {
     let E = { size: (0, d.kr)(l * (0, d.mZ)()) };
     return ("webp" === c && a && V(r) && (E.animated = !0), (t += `?${s.As(E)}`));
 }
-function y(e) {
+function L(e) {
     let { userId: t, avatar: n, guildId: i } = e,
         r = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     return null == n ? null : R({ userId: t, avatar: n, guildId: i, canAnimate: r });
 }
-function L(e) {
+function y(e) {
     let t,
         { id: n, banner: i, canAnimate: r, size: a } = e;
     if (null == i) return;
@@ -349,15 +349,15 @@ n.d(
         Ay: {
             getUserAvatarURL: O,
             getDefaultAvatarURL: N,
-            getGuildMemberAvatarURL: y,
+            getGuildMemberAvatarURL: L,
             getGuildMemberAvatarURLSimple: R,
             getGuildMemberAvatarSource: function (e, t) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                    i = y(e, n);
+                    i = L(e, n);
                 return null != i ? j(i) : t.getAvatarSource(e.guildId, n);
             },
             getGuildMemberBannerURL: D,
-            getUserBannerURL: L,
+            getUserBannerURL: y,
             getAvatarDecorationURL: b,
             hasAnimatedGuildIcon: function (e) {
                 return V(e?.icon);
@@ -455,7 +455,7 @@ n.d(
         q6: H,
         s7: R,
         vI: f,
-        xT: y,
-        z: L,
+        xT: L,
+        z: y,
     },
 );

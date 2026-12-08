@@ -242,8 +242,8 @@ let S = window.DiscordNative,
     C = new Set(["webp", "avif"]),
     O = new Set(["jpg", "jpeg", "jfif", "png", "webp", "gif", "tiff", "bmp", "avif"]),
     R = null,
-    y = null,
     L = null,
+    y = null,
     b = {},
     D = {};
 null != S &&
@@ -251,8 +251,8 @@ null != S &&
         .getVersion()
         .split(".")
         .map((e) => parseInt(e))),
-    (L = S.app.getModuleVersions()),
-    (y = S.app.getBuildNumber()));
+    (y = S.app.getModuleVersions()),
+    (L = S.app.getBuildNumber()));
 let v = new Set([
         "discord_erlpack",
         "discord_game_utils",
@@ -518,10 +518,10 @@ let Y = {
             return R;
         },
         get buildNumber() {
-            return y;
+            return L;
         },
         get moduleVersions() {
-            return L;
+            return y;
         },
         get parsedOSRelease() {
             return p.isPlatformEmbedded ? S.os.release.split(".").map((e) => parseInt(e, 10)) : [];

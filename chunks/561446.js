@@ -38,9 +38,9 @@ n.d(
                     };
                 }),
                 _ = (0, i.bG)([c.A], () => (null != y ? c.A.getMemberCount(y) : 0)),
-                j = null != b && (_ ?? 0) >= b,
+                v = null != b && (_ ?? 0) >= b,
                 {
-                    approveRequest: v,
+                    approveRequest: j,
                     rejectRequest: T,
                     submitting: N,
                 } = (0, p.W)(I?.guildId, I?.userId, I?.joinRequestId);
@@ -50,14 +50,14 @@ n.d(
                       children: [
                           (0, l.jsx)(s.m, {
                               text: f.intl.string(f.t.cdPGbE),
-                              shouldShow: j,
+                              shouldShow: v,
                               children: (0, l.jsx)(a.$, {
                                   variant: "active",
                                   size: "sm",
                                   text: f.intl.string(f.t.BzjDQJ),
                                   loading: N,
-                                  onClick: v,
-                                  disabled: j,
+                                  onClick: j,
+                                  disabled: v,
                               }),
                           }),
                           (0, l.jsx)(a.$, {

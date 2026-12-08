@@ -23,9 +23,9 @@ var N = n(515183),
     C = n(592598),
     O = n(682763),
     R = n(244055),
-    y = n(394072);
+    L = n(394072);
 n(672396);
-var L = n(392164);
+var y = n(392164);
 let b = new d.A("OverlayRenderStore"),
     D = g.V6.UNSET,
     v = !1,
@@ -506,7 +506,7 @@ class ec extends i.Ay.Store {
         return D;
     }
     isAnyOverlayRendering() {
-        return (0, y.LK)() ? E.A.getWindowOpen(L.f) : this.getOverlayRenderingTrackedGames().length > 0;
+        return (0, L.LK)() ? E.A.getWindowOpen(y.f) : this.getOverlayRenderingTrackedGames().length > 0;
     }
     getOverlayMethod(e) {
         return __OVERLAY__ ? g.Ue.Hook : (Y(e)?.overlayMethod ?? g.Ue.Disabled);

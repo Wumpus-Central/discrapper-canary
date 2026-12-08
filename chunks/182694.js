@@ -29,15 +29,15 @@ n.d(
                 E = (0, l.bG)([s.Ay], () => s.Ay.useReducedMotion, []),
                 [p, I] = i.useState(() => new Map()),
                 A = i.useRef(new Map()),
-                x = i.useRef(new Set()),
-                y = i.useRef(null),
+                y = i.useRef(new Set()),
+                x = i.useRef(null),
                 _ = i.useRef(new Map()),
                 j = i.useRef(null),
-                N = i.useRef(n);
+                C = i.useRef(n);
             i.useLayoutEffect(() => {
-                N.current = n;
+                C.current = n;
             }, [n]);
-            let C = i.useCallback((e) => {
+            let N = i.useCallback((e) => {
                     (clearTimeout(A.current.get(e)),
                         A.current.delete(e),
                         I((t) => {
@@ -61,7 +61,7 @@ n.d(
                         let i = t.current;
                         if (null == i) return;
                         let l = h(i.getScrollerNode(), e)[0];
-                        y.current = {
+                        x.current = {
                             sectionIndex: e,
                             nextSectionIndex: null == l ? null : f(l),
                             nextSectionTopBefore: null == l ? null : l.getBoundingClientRect().top - m(l),
@@ -90,8 +90,8 @@ n.d(
                 );
             (i.useLayoutEffect(() => {
                 var e, n;
-                let i = y.current;
-                y.current = null;
+                let i = x.current;
+                x.current = null;
                 let l = t.current;
                 if (null == i || null == l) return;
                 let s = l.getScrollerNode(),
@@ -144,40 +144,40 @@ n.d(
                 i.useEffect(() => {
                     let e = A.current,
                         t = _.current,
-                        n = x.current;
+                        n = y.current;
                     return () => {
                         (e.forEach((e) => clearTimeout(e)),
                             e.clear(),
                             t.forEach((e) => e.cancel()),
                             j.current?.cancel(),
-                            n.size > 0 && (o(new Set([...N.current, ...n])), n.clear()));
+                            n.size > 0 && (o(new Set([...C.current, ...n])), n.clear()));
                     };
                 }, [o]));
             let R = i.useCallback(
                     (e, t) => {
-                        if ("closing" === p.get(e)) return (x.current.delete(e), S(e, "opening", 370, () => C(e)), !0);
+                        if ("closing" === p.get(e)) return (y.current.delete(e), S(e, "opening", 370, () => N(e)), !0);
                         let i = n.has(e),
                             l = !E && t >= 0;
                         if (i) {
                             let i = new Set(n);
-                            return (i.delete(e), l && (v(t, !1), S(e, "opening", 370, () => C(e))), o(i), !0);
+                            return (i.delete(e), l && (v(t, !1), S(e, "opening", 370, () => N(e))), o(i), !0);
                         }
                         let s = () => {
                             t >= 0 && b(t);
-                            let n = new Set(N.current);
+                            let n = new Set(C.current);
                             (n.add(e), o(n));
                         };
                         return (
                             l
-                                ? (x.current.add(e),
+                                ? (y.current.add(e),
                                   S(e, "closing", 100, () => {
-                                      (x.current.delete(e), v(t, !0), s(), S(e, "closed", 190, () => C(e)));
+                                      (y.current.delete(e), v(t, !0), s(), S(e, "closed", 190, () => N(e)));
                                   }))
                                 : s(),
                             !1
                         );
                     },
-                    [n, p, E, v, b, S, C, o],
+                    [n, p, E, v, b, S, N, o],
                 ),
                 O = i.useCallback((e) => n.has(e) || "closing" === p.get(e), [n, p]);
             return {

@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     ue: "verificationRoleCard_gtRsYC",
     ZZ: "verificationRoleHeader_gtRsYC",
     N1: "verificationRoleContent_gtRsYC",

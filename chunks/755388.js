@@ -191,8 +191,8 @@ function F(e) {
     });
 }
 var $ = n(835072),
-    B = n(935154),
-    H = n(652215),
+    H = n(935154),
+    B = n(652215),
     J = n(802341),
     W = n(10862);
 function z(e) {
@@ -208,7 +208,7 @@ function z(e) {
             showPopout: d = !1,
             isStreaming: m = !1,
         } = e,
-        A = (0, B.S3)(H.clD.ONLINE),
+        A = (0, H.S3)(B.clD.ONLINE),
         p = (0, L.Ay)(t),
         h = t.isDM() || t.isGroupDM(),
         f = d && !o && t.isGuildVocal(),
@@ -300,15 +300,15 @@ function Q(e) {
         ),
         k = n?.find((e) => e.name === U?.name),
         V = t?.bot === !0,
-        B = (0, u.bG)([S.A], () => S.A.isBlockedOrIgnored(t?.id)),
-        H = L?.state != null,
+        H = (0, u.bG)([S.A], () => S.A.isBlockedOrIgnored(t?.id)),
+        B = L?.state != null,
         J = null != O,
         W = !R && !J && null != c,
         Q = w.length + (J || W ? 1 : 0),
         q = Q > 1,
         K = L?.state != null && "xs" === I,
         ee = b && !j && !V && null != t && w.length > 0 && null == O;
-    if (B) return null;
+    if (H) return null;
     function et(e) {
         return null == c
             ? null
@@ -356,7 +356,7 @@ function Q(e) {
         return (0, l.jsx)(Z, {
             textVariant: `body-${I}/medium`,
             className: g,
-            hasCustomStatusText: H,
+            hasCustomStatusText: B,
             totalActivityCount: Q,
         });
     }

@@ -24,18 +24,18 @@ function N(e) {
 function C(e) {
     let { session: t } = e,
         { id: n, target: d, width: p, height: m, playing: C, node: O } = t,
-        [R, y] = r.useState(null),
-        L = r.useRef(new Set()),
+        [R, L] = r.useState(null),
+        y = r.useRef(new Set()),
         b = r.useCallback((e) => {
             function t() {
-                let e = [...L.current];
-                y(e.find((t) => !e.some((e) => e !== t && e.contains(t))) ?? null);
+                let e = [...y.current];
+                L(e.find((t) => !e.some((e) => e !== t && e.contains(t))) ?? null);
             }
             return (
-                L.current.add(e),
+                y.current.add(e),
                 t(),
                 () => {
-                    (L.current.delete(e), t());
+                    (y.current.delete(e), t());
                 }
             );
         }, []),

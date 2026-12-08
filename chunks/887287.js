@@ -1,4 +1,4 @@
-n.d(t, { A: () => eL });
+n.d(t, { A: () => ey });
 var i = n(855986),
     r = n(73153),
     a = n(684013),
@@ -35,7 +35,7 @@ function R(e, t) {
     let n = l.Ay.getGameOrTransformedSubgameForPID(e);
     return { crash_type: t, gameName: n?.name };
 }
-class y extends i.Ay.Store {
+class L extends i.Ay.Store {
     static displayName = "Overlay-v3-Native-Analytics-Store";
     initialize() {
         this.waitFor(p.default, g.A, l.Ay);
@@ -47,7 +47,7 @@ class y extends i.Ay.Store {
         return R(e, t);
     }
 }
-let L = new y(
+let y = new L(
     r.h,
     __OVERLAY__ || !u.O
         ? {}
@@ -421,7 +421,7 @@ function eO(e) {
 class eR extends i.Ay.Store {
     static displayName = "Overlay-V3-Store";
     initialize() {
-        this.waitFor(o.default, d.A, L, q, Q.A, J.A, g.A, A.A, l.Ay);
+        this.waitFor(o.default, d.A, y, q, Q.A, J.A, g.A, A.A, l.Ay);
     }
     isOverlayV3EnabledForPID(e) {
         return ei.has(e);
@@ -476,7 +476,7 @@ class eR extends i.Ay.Store {
         return eA[e] ?? null;
     }
 }
-let ey = new eR(
+let eL = new eR(
         r.h,
         __OVERLAY__ || !u.O
             ? { OVERLAY_FOCUSED: eO }
@@ -488,7 +488,7 @@ let ey = new eR(
                               e.overlayMethod === _.Ue.OutOfProcessLimitedInteraction
                                   ? (await eC(), eI(e.pid, e.overlayMethod))
                                   : ep(e.pid),
-                                  ey.emitChange());
+                                  eL.emitChange());
                           })(e));
                   },
                   OVERLAY_UPDATE_OVERLAY_STATE: function (e) {
@@ -622,4 +622,4 @@ let ey = new eR(
                   },
               },
     ),
-    eL = ey;
+    ey = eL;

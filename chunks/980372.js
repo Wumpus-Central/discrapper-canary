@@ -1,4 +1,4 @@
-(n.d(t, { kF: () => C, Oc: () => O, GY: () => y, M$: () => L, Fv: () => R }), n(667532));
+(n.d(t, { kF: () => C, Oc: () => O, GY: () => L, M$: () => y, Fv: () => R }), n(667532));
 var i = n(310953),
     r = n(473529),
     a = n(335934),
@@ -77,12 +77,12 @@ let C = { binds: ["alt+down"], comboKeysBindGlobal: !0, action: () => (p(), !1) 
             return (null != e && (0, g.u)(e), !1);
         },
     },
-    y = {
+    L = {
         binds: (0, N.cX)() || (0, N.Sn)() ? ["mod+["] : ["alt+left"],
         comboKeysBindGlobal: !0,
         action: () => ((0, m.OE)("keybind"), !1),
     },
-    L = {
+    y = {
         binds: (0, N.cX)() || (0, N.Sn)() ? ["mod+]"] : ["alt+right"],
         comboKeysBindGlobal: !0,
         action: () => ((0, m.Qb)("keybind"), !1),

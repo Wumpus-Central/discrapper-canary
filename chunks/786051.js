@@ -29,10 +29,10 @@ n.d(
                     onSecondaryButtonClick: y,
                     children: b,
                     useReducedMotion: _ = !1,
-                    buttonVariant: j,
+                    buttonVariant: v,
                 } = e,
-                v = (0, a.bG)([m.Ay], () => m.Ay.getState().isMembersOpen);
-            if (s.Fr && v) return null;
+                j = (0, a.bG)([m.Ay], () => m.Ay.getState().isMembersOpen);
+            if (s.Fr && j) return null;
             if (null == t) return (0, l.jsx)(l.Fragment, { children: i.Children.only(b) });
             let T = null;
             return (
@@ -82,7 +82,7 @@ n.d(
                                         children: (0, l.jsx)(u.$, {
                                             text: A,
                                             size: "sm",
-                                            variant: j ?? "secondary",
+                                            variant: v ?? "secondary",
                                             onClick: E,
                                             loading: C,
                                             icon: f,

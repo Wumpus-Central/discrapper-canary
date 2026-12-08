@@ -14,14 +14,14 @@ class c extends l.G {
             { no: 3, name: "favorite_stickers", kind: "message", T: () => m },
             { no: 4, name: "sticker_frecency", kind: "message", T: () => T },
             { no: 5, name: "favorite_emojis", kind: "message", T: () => N },
-            { no: 6, name: "emoji_frecency", kind: "message", T: () => y },
+            { no: 6, name: "emoji_frecency", kind: "message", T: () => L },
             { no: 7, name: "application_command_frecency", kind: "message", T: () => b },
             { no: 8, name: "favorite_soundboard_sounds", kind: "message", T: () => M },
             { no: 9, name: "application_frecency", kind: "message", T: () => F },
             { no: 10, name: "heard_sound_frecency", kind: "message", T: () => w },
             { no: 11, name: "played_sound_frecency", kind: "message", T: () => x },
             { no: 12, name: "guild_and_channel_frecency", kind: "message", T: () => V },
-            { no: 13, name: "emoji_reaction_frecency", kind: "message", T: () => y },
+            { no: 13, name: "emoji_reaction_frecency", kind: "message", T: () => L },
             { no: 14, name: "pinned_emoji_packs", kind: "message", T: () => O },
         ]);
     }
@@ -55,7 +55,7 @@ class c extends l.G {
                     a.favoriteEmojis = N.internalBinaryRead(e, e.uint32(), n, a.favoriteEmojis);
                     break;
                 case 6:
-                    a.emojiFrecency = y.internalBinaryRead(e, e.uint32(), n, a.emojiFrecency);
+                    a.emojiFrecency = L.internalBinaryRead(e, e.uint32(), n, a.emojiFrecency);
                     break;
                 case 7:
                     a.applicationCommandFrecency = b.internalBinaryRead(e, e.uint32(), n, a.applicationCommandFrecency);
@@ -76,7 +76,7 @@ class c extends l.G {
                     a.guildAndChannelFrecency = V.internalBinaryRead(e, e.uint32(), n, a.guildAndChannelFrecency);
                     break;
                 case 13:
-                    a.emojiReactionFrecency = y.internalBinaryRead(e, e.uint32(), n, a.emojiReactionFrecency);
+                    a.emojiReactionFrecency = L.internalBinaryRead(e, e.uint32(), n, a.emojiReactionFrecency);
                     break;
                 case 14:
                     a.pinnedEmojiPacks = O.internalBinaryRead(e, e.uint32(), n, a.pinnedEmojiPacks);
@@ -100,7 +100,7 @@ class c extends l.G {
                 T.internalBinaryWrite(e.stickerFrecency, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             e.favoriteEmojis &&
                 N.internalBinaryWrite(e.favoriteEmojis, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
-            e.emojiFrecency && y.internalBinaryWrite(e.emojiFrecency, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
+            e.emojiFrecency && L.internalBinaryWrite(e.emojiFrecency, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
             e.applicationCommandFrecency &&
                 b.internalBinaryWrite(e.applicationCommandFrecency, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.favoriteSoundboardSounds &&
@@ -114,7 +114,7 @@ class c extends l.G {
             e.guildAndChannelFrecency &&
                 V.internalBinaryWrite(e.guildAndChannelFrecency, t.tag(12, r.O0.LengthDelimited).fork(), n).join(),
             e.emojiReactionFrecency &&
-                y.internalBinaryWrite(e.emojiReactionFrecency, t.tag(13, r.O0.LengthDelimited).fork(), n).join(),
+                L.internalBinaryWrite(e.emojiReactionFrecency, t.tag(13, r.O0.LengthDelimited).fork(), n).join(),
             e.pinnedEmojiPacks &&
                 O.internalBinaryWrite(e.pinnedEmojiPacks, t.tag(14, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
@@ -564,8 +564,8 @@ class R extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let y = new R();
-class L extends l.G {
+let L = new R();
+class y extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.ApplicationCommandFrecency", [
             { no: 1, name: "application_commands", kind: "map", K: 9, V: { kind: "message", T: () => v } },
@@ -627,7 +627,7 @@ class L extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let b = new L();
+let b = new y();
 class D extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FrecencyItem", [
@@ -997,4 +997,4 @@ class B extends l.G {
     }
 }
 let V = new B();
-n.d(t, {}, { Do: T, F1: V, Q8: y, Qn: M, TL: d, Zc: b, aw: u, cC: F, gW: N, kc: x, tC: I, tQ: m, uz: E, zT: v });
+n.d(t, {}, { Do: T, F1: V, Q8: L, Qn: M, TL: d, Zc: b, aw: u, cC: F, gW: N, kc: x, tC: I, tQ: m, uz: E, zT: v });

@@ -1,4 +1,4 @@
-n.d(t, { A: () => y });
+n.d(t, { A: () => L });
 var i = n(385244),
     r = n(718564),
     a = n(826059),
@@ -58,7 +58,7 @@ function R(e, t) {
               }),
           );
 }
-let y = {
+let L = {
     stringify: function (e, t) {
         let n = (function (e) {
                 let [t] = e.mentions ?? [];
@@ -85,8 +85,8 @@ let y = {
                 );
             case l.lAJ.RECIPIENT_REMOVE:
                 if (null == n) return;
-                let y = e.author;
-                if (null == y || y.id === n.id)
+                let L = e.author;
+                if (null == L || L.id === n.id)
                     return (0, a.$)(o.intl.formatToParts(o.t["Qn5+Lf"], { username: N, usernameOnClick: l.tEg }));
                 return (0, a.$)(
                     o.intl.formatToParts(o.t.QtZ0RD, {
@@ -97,8 +97,8 @@ let y = {
                     }),
                 );
             case l.lAJ.CALL:
-                let { call: L } = e;
-                if (null != L && -1 === L.participants.indexOf(h.default.getId()))
+                let { call: y } = e;
+                if (null != y && -1 === y.participants.indexOf(h.default.getId()))
                     return (0, a.$)(o.intl.formatToParts(o.t.DbgSA0, { username: N, usernameOnClick: l.tEg }));
                 return;
             case l.lAJ.CHANNEL_NAME_CHANGE:

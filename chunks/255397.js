@@ -741,8 +741,8 @@ function e3(e) {
     });
 }
 var e6 = n(709372),
-    e9 = n(984680);
-let e7 = i.memo(function (e) {
+    e7 = n(984680);
+let e9 = i.memo(function (e) {
     var t;
     let { channelId: n } = e,
         r = i.useRef(null);
@@ -816,14 +816,14 @@ let e7 = i.memo(function (e) {
         T = E ? x : f,
         j = E && null == T;
     return (0, l.jsxs)("div", {
-        className: e9.M0,
+        className: e7.M0,
         role: "group",
         "aria-label": k.intl.string(k.t.lwy6aX),
         children: [
             null != T
                 ? (0, l.jsx)(e3, { playback: T, durationSecs: a.recordedDurationSecs ?? 0, animateWaveformEntrance: E })
                 : (0, l.jsxs)("div", {
-                      className: e9.Fg,
+                      className: e7.Fg,
                       children: [
                           o
                               ? (0, l.jsx)(Y.m, {
@@ -842,19 +842,19 @@ let e7 = i.memo(function (e) {
                               : null,
                           (0, l.jsx)(e$, {
                               channelId: n,
-                              className: e9.ou,
+                              className: e7.ou,
                               recording: o,
                               reducedMotion: d,
                               collapsing: j,
                               onCollapseComplete: C,
                           }),
                           (0, l.jsxs)("div", {
-                              className: e9.RE,
+                              className: e7.RE,
                               children: [
-                                  (0, l.jsx)("div", { className: s()(e9.Zz, { [e9.Py]: !o }), "aria-hidden": !0 }),
+                                  (0, l.jsx)("div", { className: s()(e7.Zz, { [e7.Py]: !o }), "aria-hidden": !0 }),
                                   (0, l.jsx)(eF.E, {
                                       variant: "body-sm/normal",
-                                      className: s()(e9.O1, { [e9.w2]: h }),
+                                      className: s()(e7.O1, { [e7.w2]: h }),
                                       tabularNumbers: !0,
                                       children: (0, eK.rB)(N),
                                   }),
@@ -862,7 +862,7 @@ let e7 = i.memo(function (e) {
                           }),
                       ],
                   }),
-            (0, l.jsx)("div", { className: e9.yF, "aria-hidden": !0 }),
+            (0, l.jsx)("div", { className: e7.yF, "aria-hidden": !0 }),
             (0, l.jsx)(Y.m, {
                 text: k.intl.string(k.t.oyYWHE),
                 children: (0, l.jsx)("div", {
@@ -883,8 +883,8 @@ let e7 = i.memo(function (e) {
                     onKeyDown: b,
                     children: (0, l.jsx)(eB.A, {
                         ref: r,
-                        className: e9.jo,
-                        childClassName: s()(e9.Jp, { [e9.Tq]: !v }),
+                        className: e7.jo,
+                        childClassName: s()(e7.Jp, { [e7.Tq]: !v }),
                         onClick: v ? I : void 0,
                         disabled: !v,
                         noHover: !v,
@@ -893,7 +893,7 @@ let e7 = i.memo(function (e) {
                         children: (0, l.jsx)(eG.SendMessageIcon, {
                             size: "xs",
                             color: "currentColor",
-                            className: e9.AO,
+                            className: e7.AO,
                         }),
                     }),
                 }),
@@ -1378,8 +1378,8 @@ function t6(e) {
               ],
           });
 }
-var t9 = n(12764),
-    t7 = n(102077),
+var t7 = n(12764),
+    t9 = n(102077),
     t4 = n(194640),
     ne = n(135261),
     nt = n(265872),
@@ -1882,7 +1882,7 @@ let nb = i.memo(function (e) {
             },
             [D, k.commands?.enabled, eY],
         ),
-        { submitting: e5, submit: e3, handleSubmit: e9 } = nd(G, k, ey, eI, T.id),
+        { submitting: e5, submit: e3, handleSubmit: e7 } = nd(G, k, ey, eI, T.id),
         { autocompleteRef: te, handleMaybeShowAutocomplete: tt, handleHideAutocomplete: ti } = nx(),
         ts = nh(e3, k, ey),
         ta = nm(ey),
@@ -2063,11 +2063,11 @@ let nb = i.memo(function (e) {
         t2 =
             null != L
                 ? L()
-                : (0, l.jsx)(t9.A, {
+                : (0, l.jsx)(t7.A, {
                       type: k,
                       disabled: eW,
                       channel: T,
-                      handleSubmit: e9,
+                      handleSubmit: e7,
                       isEmpty: tG,
                       showAllButtons: !eP && !eO,
                       expressionButtonsHidden: eO,
@@ -2118,7 +2118,7 @@ let nb = i.memo(function (e) {
                                     (0, l.jsx)(tP, { channelId: T.id, chatInputType: k }),
                                     k.hideAttachmentArea
                                         ? null
-                                        : (0, l.jsx)(t7.A, { channelId: T.id, type: k, canAttachFiles: eG }),
+                                        : (0, l.jsx)(t9.A, { channelId: T.id, type: k, canAttachFiles: eG }),
                                     (0, l.jsxs)("div", {
                                         className: s()(e8.vW, {
                                             [e8.mb]: tK,
@@ -2132,7 +2132,7 @@ let nb = i.memo(function (e) {
                                         children: [
                                             t1,
                                             tK
-                                                ? (0, l.jsx)(e7, { channelId: T.id })
+                                                ? (0, l.jsx)(e9, { channelId: T.id })
                                                 : (0, l.jsxs)(l.Fragment, {
                                                       children: [
                                                           tO,

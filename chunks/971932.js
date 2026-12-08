@@ -88,7 +88,7 @@ function R(e, t) {
     let n = [...e.candidates.keys()].filter((e) => e !== t?.content);
     return C(N(e, e.shownFatigableCandidate), t, n);
 }
-let y = new o.OC(
+let L = new o.OC(
     async (e) => {
         let t = p;
         if (((p = null), null == t || t.epoch !== I)) return;
@@ -167,7 +167,7 @@ let y = new o.OC(
     },
     { delay: 250, maxConcurrentInvocations: 1 },
 );
-function L(e, t) {
+function y(e, t) {
     if (0 === e.candidates.size) return { state: e, arbitration: { type: "settled" } };
     let n = new Date().getTime() - e.lastWinnerTime > 3e5;
     if (
@@ -176,7 +176,7 @@ function L(e, t) {
         null == e.shownFatigableCandidate &&
         !n
     )
-        return y.isInvoking()
+        return L.isInvoking()
             ? { state: e, arbitration: null != t ? { type: "request", candidates: [t] } : { type: "unchanged" } }
             : {
                   state: R(
@@ -186,7 +186,7 @@ function L(e, t) {
                   arbitration: { type: "settled" },
               };
     return null == e.shownFatigableCandidate || n
-        ? y.isPending()
+        ? L.isPending()
             ? { state: e, arbitration: null != t ? { type: "request", candidates: [t] } : { type: "unchanged" } }
             : M(e)
               ? { state: e, arbitration: { type: "unchanged" } }
@@ -197,15 +197,15 @@ function b(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     ("settled" === e.arbitration.type || ("request" === e.arbitration.type && t) ? v() : t && h.succeed(),
         "request" === e.arbitration.type &&
-            (y.isPending() || y.isInvoking() || !(h.fails >= 3) || h.succeed(),
+            (L.isPending() || L.isInvoking() || !(h.fails >= 3) || h.succeed(),
             D(e.arbitration.candidates, "candidate")));
 }
 function D(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : I;
-    n === I && (y.isPending() || (p = { epoch: n, source: t }), y.queue(e).catch(f.tEg));
+    n === I && (L.isPending() || (p = { epoch: n, source: t }), L.queue(e).catch(f.tEg));
 }
 function v() {
-    ((I = {}), (p = null), h.succeed(), y.reset());
+    ((I = {}), (p = null), h.succeed(), L.reset());
 }
 function P() {
     return M(g.getState());
@@ -221,7 +221,7 @@ function U(e) {
     ((0, a.r)(() => {
         g.setState((i) => {
             let r = S(i);
-            return T ? r : t ? C(r, e) : (n = L((r.candidates.set(e.content, e), r), e.content)).state;
+            return T ? r : t ? C(r, e) : (n = y((r.candidates.set(e.content, e), r), e.content)).state;
         });
     }),
         null != n && b(n));
@@ -239,7 +239,7 @@ function w(e, t) {
                 A.getConfig({ location: "dismissible_content_unchanged_pool_removal" }).enabled
             )
                 return N(O(s, e), e);
-            if (((i = s.shownFatigableCandidate?.content === e.content), t)) return (n = L(N(O(s, e), e), null)).state;
+            if (((i = s.shownFatigableCandidate?.content === e.content), t)) return (n = y(N(O(s, e), e), null)).state;
             {
                 let t = N(O(s, e), e);
                 return ((r = i || 0 === t.candidates.size), t);

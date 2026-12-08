@@ -31,17 +31,17 @@ n.d(
                 N = r.useId(),
                 C = `${N}label`,
                 O = `${N}description`,
-                [R, y] = (0, r.useState)(void 0),
-                L = (0, r.useRef)(!1),
+                [R, L] = (0, r.useState)(void 0),
+                y = (0, r.useRef)(!1),
                 b = null != A && "" !== A,
                 D = null != n && "" !== n,
                 v = null != h ? h : null;
             (0, r.useEffect)(() => {
-                if (!L.current) {
-                    L.current = !0;
+                if (!y.current) {
+                    y.current = !0;
                     return;
                 }
-                y(t ? "animateIn" : "animateOut");
+                L(t ? "animateIn" : "animateOut");
             }, [t]);
             let P = s()(u.nj, {
                     [u.GA]: b,

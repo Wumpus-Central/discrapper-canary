@@ -22,8 +22,8 @@ var l,
     y = n(969632),
     b = n(554146),
     _ = n(263775),
-    j = n(287809),
-    v = n(92684),
+    v = n(287809),
+    j = n(92684),
     T = n(682901),
     N = (((l = {}).SUBSCRIBER = "subscriber"), (l.UPSELL = "upsell"), l),
     M = n(43105),
@@ -141,8 +141,8 @@ var eI = n(350835),
     ey = n(81369),
     eb = n(176781),
     e_ = n(523056),
-    ej = n(642846),
-    ev = n(323384),
+    ev = n(642846),
+    ej = n(323384),
     eT = n(111219),
     eN = n(835723),
     eM = n(39623),
@@ -612,12 +612,12 @@ let eV = a.memo(function (e) {
                         badgeColor: eS.A.colors.BACKGROUND_BRAND.css,
                     }),
                 n && p.push({ type: "CREATE_THREAD", icon: e_.ThreadPlusIcon, display: G.intl.string(G.t.rBIGBL) }),
-                c && p.push({ type: "POLL", icon: ej.PollsIcon, display: G.intl.string(G.t.Flr51u) }),
+                c && p.push({ type: "POLL", icon: ev.PollsIcon, display: G.intl.string(G.t.Flr51u) }),
                 l &&
                     i &&
                     (m
-                        ? p.push({ type: "SLASH_COMMAND", icon: ev.AppsIcon, display: G.intl.string(G.t.Bbvp6G) })
-                        : p.push({ type: "APP_LAUNCHER", icon: ev.AppsIcon, display: G.intl.string(G.t.hSQgW9) })),
+                        ? p.push({ type: "SLASH_COMMAND", icon: ej.AppsIcon, display: G.intl.string(G.t.Bbvp6G) })
+                        : p.push({ type: "APP_LAUNCHER", icon: ej.AppsIcon, display: G.intl.string(G.t.hSQgW9) })),
                 r.forEach((e) => {
                     !(0, eL.A)(e, eU.jUm.EMBEDDED) &&
                         (e.type === eI.$.PLAYING &&
@@ -626,7 +626,7 @@ let eV = a.memo(function (e) {
                                 type: "INVITE_TO_GAME",
                                 icon: eT.DpadIcon,
                                 display: G.intl.formatToPlainString(G.t["KHLo+F"], {
-                                    channel: (0, eP.m1)(a, j.default, eO.A, !0),
+                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
                                     game: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -637,7 +637,7 @@ let eV = a.memo(function (e) {
                                 type: "INVITE_TO_LISTEN",
                                 icon: eN.UserPlayIcon,
                                 display: G.intl.formatToPlainString(G.t.I479px, {
-                                    channel: (0, eP.m1)(a, j.default, eO.A, !0),
+                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -648,7 +648,7 @@ let eV = a.memo(function (e) {
                                 type: "INVITE_TO_WATCH",
                                 icon: eM.EyeIcon,
                                 display: G.intl.formatToPlainString(G.t["EvCP/g"], {
-                                    channel: (0, eP.m1)(a, j.default, eO.A, !0),
+                                    channel: (0, eP.m1)(a, v.default, eO.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -694,16 +694,16 @@ let eV = a.memo(function (e) {
         })({ isEligible: eE }),
         { eclairAnnouncementVariant: eW, dismissEclairAnnouncement: eq } = (function (e) {
             let { isEligible: t, location: n } = e,
-                l = (0, c.bG)([j.default], () => {
+                l = (0, c.bG)([v.default], () => {
                     var e;
-                    return null == (e = j.default.getCurrentUser()) || e.premiumType === T.PremiumTypes.TIER_2
+                    return null == (e = v.default.getCurrentUser()) || e.premiumType === T.PremiumTypes.TIER_2
                         ? null
                         : e.premiumType === T.PremiumTypes.TIER_0
                           ? "subscriber"
                           : "upsell";
                 }),
                 i = null != l ? (l === N.SUBSCRIBER ? b.M.ECLAIR_ANNOUNCEMENT : b.M.ECLAIR_UPSELL) : null,
-                { enabled: s } = v.S.useConfig({ location: n }, { autoTrackExposure: t && null != i }),
+                { enabled: s } = j.S.useConfig({ location: n }, { autoTrackExposure: t && null != i }),
                 [a, r] = (0, _.kn)(s && t && null != i ? [i] : []);
             return { eclairAnnouncementVariant: null != a ? l : null, dismissEclairAnnouncement: r };
         })({ isEligible: eh && !eV, location: "ChannelAttachButton" });

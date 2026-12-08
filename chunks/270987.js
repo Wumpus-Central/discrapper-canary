@@ -441,7 +441,7 @@ class N extends l.G {
 let C = new N();
 var O = n(24197),
     R = n(174929);
-class y extends l.G {
+class L extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.OutboundPromotionClaimModalCard", [
             { no: 1, name: "asset", kind: "message", T: () => d.i },
@@ -477,7 +477,7 @@ class y extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let L = new y();
+let y = new L();
 class b extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.OutboundPromotionPopover", [
@@ -2009,8 +2009,8 @@ class eR extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ey = new eR();
-var eL = n(297204),
+let eL = new eR();
+var ey = n(297204),
     eb = n(670474);
 class eD extends l.G {
     constructor() {
@@ -2108,8 +2108,8 @@ class eM extends l.G {
             { no: 2, name: "announcement_modal_variant_1", kind: "message", oneof: "properties", T: () => eP.ih },
             { no: 4, name: "premium_tab", kind: "message", oneof: "properties", T: () => ev },
             { no: 5, name: "marketing_page_banner", kind: "message", oneof: "properties", T: () => eb.C },
-            { no: 6, name: "payment_modal_banner", kind: "message", oneof: "properties", T: () => eL.Y },
-            { no: 7, name: "mobile_bottom_sheet", kind: "message", oneof: "properties", T: () => ey },
+            { no: 6, name: "payment_modal_banner", kind: "message", oneof: "properties", T: () => ey.Y },
+            { no: 7, name: "mobile_bottom_sheet", kind: "message", oneof: "properties", T: () => eL },
             { no: 8, name: "gift_icon", kind: "message", oneof: "properties", T: () => eC },
             { no: 9, name: "gift_icon_coachmark", kind: "message", oneof: "properties", T: () => eS.l },
             { no: 10, name: "gift_plan_selection_card_banner", kind: "message", oneof: "properties", T: () => eT.s },
@@ -2132,7 +2132,7 @@ class eM extends l.G {
             { no: 28, name: "premium_home_rewards_perk_card", kind: "message", oneof: "properties", T: () => U },
             { no: 29, name: "marketing_page_rewards_bento_box", kind: "message", oneof: "properties", T: () => P },
             { no: 30, name: "outbound_promotion_popover", kind: "message", oneof: "properties", T: () => D },
-            { no: 31, name: "outbound_promotion_claim_modal_card", kind: "message", oneof: "properties", T: () => L },
+            { no: 31, name: "outbound_promotion_claim_modal_card", kind: "message", oneof: "properties", T: () => y },
             { no: 32, name: "shop_coachmark", kind: "message", oneof: "properties", T: () => R.I },
             { no: 33, name: "nitro_perk_card", kind: "message", oneof: "properties", T: () => O.p },
             { no: 34, name: "collection_page_marketing_block", kind: "message", oneof: "properties", T: () => C },
@@ -2193,13 +2193,13 @@ class eM extends l.G {
                 case 6:
                     a.properties = {
                         oneofKind: "paymentModalBanner",
-                        paymentModalBanner: eL.Y.internalBinaryRead(e, e.uint32(), n, a.properties.paymentModalBanner),
+                        paymentModalBanner: ey.Y.internalBinaryRead(e, e.uint32(), n, a.properties.paymentModalBanner),
                     };
                     break;
                 case 7:
                     a.properties = {
                         oneofKind: "mobileBottomSheet",
-                        mobileBottomSheet: ey.internalBinaryRead(e, e.uint32(), n, a.properties.mobileBottomSheet),
+                        mobileBottomSheet: eL.internalBinaryRead(e, e.uint32(), n, a.properties.mobileBottomSheet),
                     };
                     break;
                 case 8:
@@ -2397,7 +2397,7 @@ class eM extends l.G {
                 case 31:
                     a.properties = {
                         oneofKind: "outboundPromotionClaimModalCard",
-                        outboundPromotionClaimModalCard: L.internalBinaryRead(
+                        outboundPromotionClaimModalCard: y.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2513,13 +2513,13 @@ class eM extends l.G {
                     n,
                 ).join(),
             "paymentModalBanner" === e.properties.oneofKind &&
-                eL.Y.internalBinaryWrite(
+                ey.Y.internalBinaryWrite(
                     e.properties.paymentModalBanner,
                     t.tag(6, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             "mobileBottomSheet" === e.properties.oneofKind &&
-                ey.internalBinaryWrite(e.properties.mobileBottomSheet, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                eL.internalBinaryWrite(e.properties.mobileBottomSheet, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             "giftIcon" === e.properties.oneofKind &&
                 eC.internalBinaryWrite(e.properties.giftIcon, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
             "giftIconCoachmark" === e.properties.oneofKind &&
@@ -2627,11 +2627,13 @@ class eM extends l.G {
                     n,
                 ).join(),
             "outboundPromotionClaimModalCard" === e.properties.oneofKind &&
-                L.internalBinaryWrite(
-                    e.properties.outboundPromotionClaimModalCard,
-                    t.tag(31, r.O0.LengthDelimited).fork(),
-                    n,
-                ).join(),
+                y
+                    .internalBinaryWrite(
+                        e.properties.outboundPromotionClaimModalCard,
+                        t.tag(31, r.O0.LengthDelimited).fork(),
+                        n,
+                    )
+                    .join(),
             "shopCoachmark" === e.properties.oneofKind &&
                 R.I.internalBinaryWrite(e.properties.shopCoachmark, t.tag(32, r.O0.LengthDelimited).fork(), n).join(),
             "nitroPerkCard" === e.properties.oneofKind &&

@@ -31,8 +31,8 @@ async function f(e) {
             onModalClose: O,
             shouldOpen: R,
         } = e,
-        y = Date.now(),
-        L = u.default.getUser(t);
+        L = Date.now(),
+        y = u.default.getUser(t);
     if (
         (!(async function (e) {
             try {
@@ -45,7 +45,7 @@ async function f(e) {
                 A.log(`Failed to fetch content inventory outbox for ${e}:`, t);
             }
         })(t),
-        null == L)
+        null == y)
     )
         try {
             await (0, a.eO)(t, {
@@ -65,10 +65,10 @@ async function f(e) {
             }
         }
     else
-        (0, _.A)(L.id, L.getAvatarURL(void 0, E), {
+        (0, _.A)(y.id, y.getAvatarURL(void 0, E), {
             type: "modal",
             guildId: n ?? void 0,
-            withMutualFriendsCount: !L.bot,
+            withMutualFriendsCount: !y.bot,
             withMutualFriends: !1,
             withMutualGuilds: !0,
             joinRequestId: I,
@@ -85,7 +85,7 @@ async function f(e) {
               messageId: c ?? void 0,
               roleId: f ?? void 0,
               sessionId: h ?? void 0,
-              openedAt: y,
+              openedAt: L,
               customStatusPrompt: N,
               tabSection: p,
               scrollTarget: m,

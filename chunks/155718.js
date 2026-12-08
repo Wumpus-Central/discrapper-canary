@@ -29,12 +29,12 @@ var i,
         (r[(r.INFERRED_TEEN = 5)] = "INFERRED_TEEN"),
         (r[(r.CLIENT_ONLY_PENDING = 99999)] = "CLIENT_ONLY_PENDING"),
         r),
-    y =
+    L =
         (((a = {})[(a.UNKNOWN = 0)] = "UNKNOWN"),
         (a[(a.PUBLISHER = 1)] = "PUBLISHER"),
         (a[(a.DEVELOPER = 2)] = "DEVELOPER"),
         a),
-    L = (((s = {})[(s.NONE = 0)] = "NONE"), (s[(s.NEW = 1)] = "NEW"), (s[(s.UPDATED = 2)] = "UPDATED"), s),
+    y = (((s = {})[(s.NONE = 0)] = "NONE"), (s[(s.NEW = 1)] = "NEW"), (s[(s.UPDATED = 2)] = "UPDATED"), s),
     b = (((l = {}).VOICE_LAUNCHER = "voice_launcher"), (l.TEXT_LAUNCHER = "text_launcher"), l),
     D = (((o = {})[(o.LINKED = 1)] = "LINKED"), (o[(o.OFFICIAL = 2)] = "OFFICIAL"), (o[(o.NVIDIA = 3)] = "NVIDIA"), o),
     v = (((d = {})[(d.MEDIA_PROXY = 1)] = "MEDIA_PROXY"), (d[(d.YOUTUBE = 2)] = "YOUTUBE"), d),
@@ -136,7 +136,7 @@ n.d(
     {
         C8: j,
         Ge: B,
-        Hr: L,
+        Hr: y,
         I5: k,
         LZ: v,
         Mh: D,
@@ -154,7 +154,7 @@ n.d(
         n4: w,
         qz: V,
         r2: O,
-        wk: y,
+        wk: L,
         yR: H,
     },
 );

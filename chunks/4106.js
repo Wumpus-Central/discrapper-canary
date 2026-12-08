@@ -23,8 +23,8 @@ let T = Promise.resolve(),
     C = 0,
     O = 0,
     R = 0,
-    y = 0,
     L = 0,
+    y = 0,
     b = 0,
     D = new i.A(1e3, 6e4),
     v = new Set(),
@@ -42,8 +42,8 @@ function k() {
         (C = 0),
         (O = 0),
         (R = 0),
-        (y = 0),
         (L = 0),
+        (y = 0),
         (b = 0),
         D.succeed(),
         S?.abort(),
@@ -113,8 +113,8 @@ function V() {
                 recordDiscoverJoin() {
                     R++;
                 },
-                hasDiscoverJoinSinceLoad: () => R !== y,
-                shouldSkipDiscoverPullRefresh: () => O > 0 && R === y && Date.now() - O < 6e4,
+                hasDiscoverJoinSinceLoad: () => R !== L,
+                shouldSkipDiscoverPullRefresh: () => O > 0 && R === L && Date.now() - O < 6e4,
                 async fetchDehydrated() {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         { isInitialLoad: t, isReloading: n, forceRefresh: i } = e;
@@ -201,16 +201,16 @@ function V() {
                                                 i && s.h.dispatch({ type: "ICYMI_SET_REFRESHING", refreshing: !0 });
                                                 try {
                                                     let l, o;
-                                                    if (Date.now() < L)
+                                                    if (Date.now() < y)
                                                         throw (
-                                                            (V = L),
+                                                            (V = y),
                                                             (j = "rate_limited_local"),
                                                             (t = Error("Discover is rate limited"))
                                                         );
                                                     let d = new URLSearchParams();
                                                     for (let e of c.FM) d.append("supported_item_types", e);
                                                     for (let t of e?.picks ?? u.A.getPicks()) d.append("game_ids", t);
-                                                    (p || (m && r !== y)) && d.append("refresh", "true");
+                                                    (p || (m && r !== L)) && d.append("refresh", "true");
                                                     let _ = Date.now();
                                                     ((C = _), (S = H = new AbortController()));
                                                     let E = H.signal,
@@ -257,7 +257,7 @@ function V() {
                                                         isInitialLoad: null != e || n,
                                                         discoverRequest: F,
                                                     }),
-                                                        K() && (D.succeed(), (b = 0), (O = Date.now()), (y = r)),
+                                                        K() && (D.succeed(), (b = 0), (O = Date.now()), (L = r)),
                                                         K() &&
                                                             (null == l.body.error_code ||
                                                                 "empty_feed" === l.body.error_code ||
@@ -300,7 +300,7 @@ function V() {
                                                         "number" == typeof t && Number.isFinite(t) && t >= 0
                                                             ? Math.max(1, t)
                                                             : 5;
-                                                V = L = Math.max(L, Date.now() + 1e3 * n);
+                                                V = y = Math.max(y, Date.now() + 1e3 * n);
                                             }
                                             try {
                                                 await s.h.dispatch({

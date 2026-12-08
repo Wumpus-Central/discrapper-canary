@@ -46,8 +46,8 @@ let N = /^\/([a-zA-Z0-9-]+)$/,
     C = /^\/channels\/([0-9]+|@me)\/([0-9]+)$/,
     O = /^\/(invite|template)\/([a-zA-Z0-9-]+)\/?\.?$/,
     R = RegExp("^/events/(\\d+)(?:/)(\\d+)?((?:/)(\\d+))?"),
-    y = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/?((about|images|privacy)\/?)?$/,
-    L = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/store\/?([0-9-]+)?\/?$/,
+    L = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/?((about|images|privacy)\/?)?$/,
+    y = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/store\/?([0-9-]+)?\/?$/,
     b = /^\/activities\/([0-9-]+)\/?$/,
     D = /^\/channels\/([0-9]+)\/shop\/([0-9]+)$/,
     v =
@@ -186,12 +186,12 @@ function ei(e) {
                     e.scopes?.some((e) => e !== a.F.APPLICATIONS_COMMANDS) ||
                     r(A.I.APP_OAUTH2_LINK, t);
             }
-            let g = h?.match(y);
+            let g = h?.match(L);
             if (null != g) {
                 let e = g[2];
                 r(A.I.APP_DIRECTORY_PROFILE, e);
             }
-            let T = h?.match(L);
+            let T = h?.match(y);
             if (null != T) {
                 let e = T[2],
                     t = T[3];

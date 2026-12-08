@@ -16,12 +16,12 @@ var i = n(477900),
     p = n(523527),
     I = n(976860),
     A = n(129230),
-    x = n(676279),
-    y = n(927578),
+    y = n(676279),
+    x = n(927578),
     _ = n(694080),
     j = n(82498),
-    N = n(77528),
-    C = n(369805),
+    C = n(77528),
+    N = n(369805),
     S = n(792656),
     v = n(682901),
     b = n(652215),
@@ -34,9 +34,9 @@ function k(e) {
             title: n,
             description: s,
             analyticsLocationSection: k,
-            upsellViewedTrackingData: L,
-            onClose: P,
-            onDisplay: w,
+            upsellViewedTrackingData: w,
+            onClose: L,
+            onDisplay: P,
             onUpsellClicked: M,
             isEmojiPickerOverlay: D = !1,
             graphic: U,
@@ -44,26 +44,26 @@ function k(e) {
             fillsPanel: F = !1,
         } = e;
     l.useEffect(() => {
-        (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, L),
-            (0, _.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, L.location_stack, () =>
-                (0, j.uq)(L.type, L.has_premium_stream_fps, L.has_premium_stream_resolution),
+        (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, w),
+            (0, _.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, w.location_stack, () =>
+                (0, j.uq)(w.type, w.has_premium_stream_fps, w.has_premium_stream_resolution),
             ),
-            w?.());
-    }, [w, L]);
-    let K = (0, N.V)(),
-        J = l.useCallback(() => (0, y.LE)(K, v.pe.TIER_2) ?? R.intl.string(R.t.pj0XBN), [K]),
-        V = (0, C.A)(v.pe.TIER_2);
+            P?.());
+    }, [P, w]);
+    let K = (0, C.V)(),
+        J = l.useCallback(() => (0, x.LE)(K, v.pe.TIER_2) ?? R.intl.string(R.t.pj0XBN), [K]),
+        H = (0, N.A)(v.pe.TIER_2);
     return (
         (t = D
-            ? (0, x.TM)()
+            ? (0, y.TM)()
                 ? "https://cdn.discordapp.com/assets/content/c0f100da7d39f5e84ae361150c05077f9ca94ea62d0f7dd086ba1aa8fe17ae68.mov"
                 : "https://cdn.discordapp.com/assets/content/75e94ffcd07b3b84cdd4305c93b43b3c94bf3ae56ace551f59b8dba7f3616c1c.webm"
-            : (0, x.TM)()
+            : (0, y.TM)()
               ? "https://cdn.discordapp.com/assets/content/f1a56c8da8561a47006a76435c179b24321640c79e997c64a71ef7a84c960829.mov"
               : "https://cdn.discordapp.com/assets/content/c6188b952b5f1901da6986f4f06d690db24c805dfed5df35db3537ed5efb35a5.webm"),
         (0, i.jsxs)(i.Fragment, {
             children: [
-                (0, i.jsx)(a.p, { onClick: P, isVisible: !0 }),
+                (0, i.jsx)(a.p, { onClick: L, isVisible: !0 }),
                 (0, i.jsx)(c.h, {
                     color: D || G ? "nitro-pink" : "green",
                     className: r()(O.kL, { [O.Uz]: F }),
@@ -74,7 +74,7 @@ function k(e) {
                             (0, i.jsxs)("div", {
                                 className: O.Qs,
                                 children: [
-                                    (0, i.jsx)(o.s_, { "data-migration-pending": !0, onClick: P, className: O.b }),
+                                    (0, i.jsx)(o.s_, { "data-migration-pending": !0, onClick: L, className: O.b }),
                                     (0, i.jsxs)("div", {
                                         className: O.hQ,
                                         children: [
@@ -84,9 +84,9 @@ function k(e) {
                                                     U ??
                                                     (0, i.jsx)(d.v, { type: "video", src: t, loop: !0, loopAt: 5 }),
                                             }),
-                                            null != V && (0, i.jsx)(m.E, { type: { text: V }, variant: "primary" }),
+                                            null != H && (0, i.jsx)(m.E, { type: { text: H }, variant: "primary" }),
                                             (0, i.jsx)(f.D, {
-                                                className: r()(O.DD, { [O.GU]: null != V }),
+                                                className: r()(O.DD, { [O.GU]: null != H }),
                                                 variant: "heading-xl/semibold",
                                                 color: "text-strong",
                                                 children: n,
@@ -115,7 +115,7 @@ function k(e) {
                                                 }),
                                                     M?.(),
                                                     (0, p.A)(),
-                                                    P(),
+                                                    L(),
                                                     (0, E.jH)(),
                                                     (0, I.pX)(b.BVt.APPLICATION_STORE));
                                             },
@@ -126,7 +126,7 @@ function k(e) {
                                             premiumModalAnalyticsLocation: { section: k, object: b.ZSU.BUTTON_CTA },
                                             subscriptionTier: v.pe.TIER_2,
                                             onClick: () => {
-                                                (P(), M?.());
+                                                (L(), M?.());
                                             },
                                             defaultTextOverride: J(),
                                             fullWidth: !0,

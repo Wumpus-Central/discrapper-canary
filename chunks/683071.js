@@ -38,7 +38,7 @@ n.d(
     {},
     {
         w: function (e) {
-            let { type: t, title: n, message: a, messageList: p, onDismiss: O, action: R, role: y, hidden: L } = e,
+            let { type: t, title: n, message: a, messageList: p, onDismiss: O, action: R, role: L, hidden: y } = e,
                 { i18n: b } = (0, I.G9)(),
                 D = r.useId(),
                 v = r.useId(),
@@ -70,12 +70,12 @@ n.d(
                 U = [M, (0, o.O)(n), (0, o.O)(a), ...(p ?? []).map(o.O)].filter(Boolean).join(", ");
             return (
                 r.useEffect(() => {
-                    "status" !== y || L || d.O.announce(U, "polite");
-                }, [y, L, U]),
+                    "status" !== L || y || d.O.announce(U, "polite");
+                }, [L, y, U]),
                 (0, i.jsx)(S, {
-                    hidden: L,
+                    hidden: y,
                     children: (0, i.jsxs)("div", {
-                        role: "alert" === y ? "alert" : void 0,
+                        role: "alert" === L ? "alert" : void 0,
                         className: s()(g.container, g[t]),
                         children: [
                             (0, i.jsxs)("div", {

@@ -39,8 +39,8 @@ var i = n(435558),
     C = n(796637),
     O = n(93055),
     R = n(5180),
-    y = n(635233),
-    L = n(928424),
+    L = n(635233),
+    y = n(928424),
     b = n(858899),
     D = n(27232),
     v = n(792996),
@@ -122,7 +122,7 @@ function B(e, t) {
 function V(e) {
     let { limit: t, canUpsell: n } = e;
     n
-        ? (0, L.A)(t)
+        ? (0, y.A)(t)
         : o.A.show({ title: v.intl.string(v.t["+XYXtZ"]), body: v.intl.formatToPlainString(v.t.JaIyFi, { count: t }) });
 }
 function H(e) {
@@ -176,9 +176,9 @@ async function K(e, t, n) {
                     x(e.favoriteChannels),
                     k(e.favoriteChannels, a),
                     (o = !0),
-                    (0, y.LO)(n, c?.type ?? null, F(e.favoriteChannels)));
+                    (0, L.LO)(n, c?.type ?? null, F(e.favoriteChannels)));
             }
-            o && a && !i && ((e.guildVisible = l._t.create({ value: !0 })), (0, y.uS)("auto", !0));
+            o && a && !i && ((e.guildVisible = l._t.create({ value: !0 })), (0, L.uS)("auto", !0));
         },
     }),
         !i && r.some((e) => S.A.isFavorite(e)) && (0, b.P0)({ text: v.intl.string(v.t["4tSWQg"]), icon: D.StarIcon }));
@@ -199,7 +199,7 @@ function z(e) {
                         i.favoriteChannels[t].parentId === e && (i.favoriteChannels[t].parentId = "0");
                 (x(i.favoriteChannels),
                     t &&
-                        (0, y.TX)(
+                        (0, L.TX)(
                             n.type === s.Ip.CATEGORY ? null : (f.A.getChannel(e)?.type ?? null),
                             F(i.favoriteChannels),
                         ));
@@ -243,7 +243,7 @@ async function Z() {
                     let i = (0, N.wm)(t).filter((t) => n.has(t.id) && null != e.favoriteChannels[t.id]);
                     if (0 === i.length) return !1;
                     for (let t of (G(new Set(i.map((e) => e.id))), i))
-                        (delete e.favoriteChannels[t.id], (0, y.TX)(t.type, F(e.favoriteChannels)));
+                        (delete e.favoriteChannels[t.id], (0, L.TX)(t.type, F(e.favoriteChannels)));
                 },
             });
         })(a, n));
@@ -336,7 +336,7 @@ function el(e) {
                         void 0 !== n.parent_id &&
                             ((t.favoriteChannels[e].parentId = n.parent_id ?? "0"), k(t.favoriteChannels, e)));
                 }
-                (0, y.P)();
+                (0, L.P)();
             },
         });
 }
@@ -362,7 +362,7 @@ function ed(e) {
     j({
         update: (n) => {
             if (n.guildVisible?.value === e) return !1;
-            ((n.guildVisible = l._t.create({ value: e })), (0, y.uS)(t, e));
+            ((n.guildVisible = l._t.create({ value: e })), (0, L.uS)(t, e));
         },
     });
 }

@@ -84,8 +84,8 @@ function R(e, t, n) {
     }
     return i;
 }
-var y = n(435558);
-function L(e) {
+var L = n(435558);
+function y(e) {
     return 1e3 * Math.floor(e / 1e3);
 }
 function b(e) {
@@ -730,12 +730,12 @@ function W(e) {
                                       if (0 === e.length) return () => 0;
                                       let n = () => 1;
                                       if (t?.calculateModifiers != null) {
-                                          let i = L(e[0].timestamp_ms),
-                                              r = L(e[e.length - 1].timestamp_ms),
+                                          let i = y(e[0].timestamp_ms),
+                                              r = y(e[e.length - 1].timestamp_ms),
                                               a = new Map(
                                                   t.calculateModifiers(i, r).map((e) => [e.timestamp_ms, e.modifier]),
                                               );
-                                          n = (e) => a.get(L(e)) ?? 1;
+                                          n = (e) => a.get(y(e)) ?? 1;
                                       }
                                       let i = new Float64Array(e.length + 1),
                                           r = 0;
@@ -751,9 +751,9 @@ function W(e) {
                                                   `automontage: ignored ${r} non-finite event score(s) while scoring sections`,
                                               ),
                                           (t, n) => {
-                                              let r = (0, y.sortedIndexBy)(e, { timestamp_ms: t }, "timestamp_ms");
+                                              let r = (0, L.sortedIndexBy)(e, { timestamp_ms: t }, "timestamp_ms");
                                               return (
-                                                  i[(0, y.sortedLastIndexBy)(e, { timestamp_ms: n }, "timestamp_ms")] -
+                                                  i[(0, L.sortedLastIndexBy)(e, { timestamp_ms: n }, "timestamp_ms")] -
                                                   i[r]
                                               );
                                           }

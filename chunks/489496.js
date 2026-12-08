@@ -1,5 +1,5 @@
 (n.d(t, {
-    ef: () => ey,
+    ef: () => eL,
     TE: () => em,
     Su: () => eg,
     Ts: () => eB,
@@ -7,7 +7,7 @@
     oH: () => eM,
     $N: () => eV,
     VO: () => ew,
-    t9: () => eL,
+    t9: () => ey,
     EM: () => ev,
     _o: () => eN,
     Zw: () => es,
@@ -57,15 +57,15 @@ var i = n(517846),
     C = n(856383),
     O = n(53677),
     R = n(734066),
-    y = n(457538),
-    L = n(419490),
+    L = n(457538),
+    y = n(419490),
     b = n(341923),
     D = n(696016);
 function v() {
     return (0, N.xl)() && s.A.features.supports("clips_storage_size");
 }
 function P(e) {
-    return "auto" === e && v() && (0, b.s)() && L.Ay.getEnableAutoclipping();
+    return "auto" === e && v() && (0, b.s)() && y.Ay.getEnableAutoclipping();
 }
 function M(e) {
     return s.A.fileManager.join(e, D.SC);
@@ -325,9 +325,9 @@ async function W(e) {
             delete e.emotionHistory,
             null != e.decision && delete e.decision.emotionHistory);
         let n = e?.editMetadata;
-        for (let e of (n?.speakerVolumes != null && (n.speakerVolumes = (0, y.ud)(n.speakerVolumes)),
+        for (let e of (n?.speakerVolumes != null && (n.speakerVolumes = (0, L.ud)(n.speakerVolumes)),
         ["applicationVolume", "soundboardVolume"]))
-            n?.[e] != null && ("number" == typeof n[e] ? (n[e] = (0, y.pX)(n[e])) : delete n[e]);
+            n?.[e] != null && ("number" == typeof n[e] ? (n[e] = (0, L.pX)(n[e])) : delete n[e]);
         return (t.assert(e, i), null == e.version && (e.version = 0), H.slice(e.version).reduce((e, t) => t(e), e));
     } catch (e) {
         return null;
@@ -366,7 +366,7 @@ async function er(e) {
 }
 async function ea(e) {
     let { clipsEnabled: t, guildId: n, trackAnalytics: i = !1, analyticsLocation: r, skipOptOutSurvey: s = !1 } = e,
-        l = L.Ay.getState().clipsSettings.clipsEnabled;
+        l = y.Ay.getState().clipsSettings.clipsEnabled;
     (await a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { clipsEnabled: t } }),
         i && S.default.track(ei.HAw.CLIPS_SETTINGS_UPDATED, { location: r, ...O.lc(), clips_enabled: t, guild_id: n }),
         !l || t || s || es());
@@ -425,10 +425,10 @@ async function ef(e) {
         isCandidate: N,
         session: C,
         decisionSignals: R,
-        onNativeSaveStart: y,
+        onNativeSaveStart: L,
         onCandidateSaved: b,
     } = e;
-    if (L.Ay.getIsAtMaxSaveClipOperations())
+    if (y.Ay.getIsAtMaxSaveClipOperations())
         return void a.h.dispatch({ type: "CLIPS_SAVE_CLIP_NO_OP", clipMethod: t, reason: D.RC.MAX_CONCURRENT_SAVES });
     if (!(0, et.t_)()) {
         (D.GU.warn("Save clip ignored: discord_clips module not loaded yet"),
@@ -480,7 +480,7 @@ async function ef(e) {
                     decisionSignals: c,
                     onNativeSaveStart: u,
                 } = e,
-                A = L.Ay.getSettings(),
+                A = y.Ay.getSettings(),
                 f = P(i),
                 m = f ? M(A.storageLocation) : A.storageLocation,
                 T = (0, ee.A)(i, D.nQ.CLIP, a, l, d),
@@ -488,7 +488,7 @@ async function ef(e) {
                 C = (0, $.p)(N);
             T.isCandidate = o ?? !1;
             let R = `${(0, _.A)(T.applicationName.substring(0, 20))}_${T.id}.mp4`,
-                y = s.A.fileManager.join(m, R),
+                L = s.A.fileManager.join(m, R),
                 b = g.Ay.getMediaEngine(),
                 v = JSON.stringify(T),
                 U = O.TX(T),
@@ -515,7 +515,7 @@ async function ef(e) {
                     thumbnail: l,
                     metadata: d,
                 } = await b.saveClipEx({
-                    filepath: y,
+                    filepath: L,
                     metadata: v,
                     thumbnailMs: k,
                     startMs: G,
@@ -525,7 +525,7 @@ async function ef(e) {
                     userId: null != h.A.getCurrentUserActiveStream() ? I.default.getId() : void 0,
                     freeSpaceRequiredBytes: "auto" === i ? 5 * D.cF : 0,
                 });
-                if (o && null != c && L.Ay.getEnableAutoclipping())
+                if (o && null != c && y.Ay.getEnableAutoclipping())
                     try {
                         e = (function (e, t, n, i, r) {
                             let a = e.applicationId,
@@ -566,18 +566,18 @@ async function ef(e) {
                     else {
                         let e = "";
                         try {
-                            e = await (0, Z.m)(s.A.clips.getClipProtocolURLFromPath(y), 0);
+                            e = await (0, Z.m)(s.A.clips.getClipProtocolURLFromPath(L), 0);
                         } catch (e) {
                             D.GU.warn("Failed to generate clip thumbnail:", e);
                         }
-                        ((T.thumbnail = e), await b.updateClipMetadata(y, JSON.stringify(T)));
+                        ((T.thumbnail = e), await b.updateClipMetadata(L, JSON.stringify(T)));
                     }
                     t = T;
                 }
                 return (
                     S.default.track(ei.HAw.CLIP_SAVED, _),
                     D.GU.info(`Clip save succeeded with ${n}ms and thumbnail ${t.thumbnail.length} bytes thumbnail.`),
-                    { ...t, filepath: y, sizeBytes: a.clipSizeBytes }
+                    { ...t, filepath: L, sizeBytes: a.clipSizeBytes }
                 );
             } catch (e) {
                 if (!("errorMessage" in e)) throw (S.default.track(ei.HAw.CLIP_SAVE_FAILURE, { ...O.lc(), ...U }), e);
@@ -599,7 +599,7 @@ async function ef(e) {
             isCandidate: N,
             clipsSessionId: C?.id,
             decisionSignals: R,
-            onNativeSaveStart: y,
+            onNativeSaveStart: L,
         });
         if (N && null != C && !C.isActive) {
             (a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: t }), eM(e));
@@ -609,7 +609,7 @@ async function ef(e) {
             a.h.dispatch({ type: "CLIPS_SAVE_CLIP", clip: e, session: C }),
             P(t) &&
                 (await (async function (e) {
-                    let { storageLocation: t } = L.Ay.getSettings();
+                    let { storageLocation: t } = y.Ay.getSettings();
                     for (let n of (function (e, t, n) {
                         let i = e.reduce((e, t) => e + (t.sizeBytes ?? 0), 0);
                         if (i <= t) return [];
@@ -623,7 +623,7 @@ async function ef(e) {
                         }
                         return a;
                     })(
-                        [...Object.values(L.Ay.getClips()), ...L.Ay.getClipCandidates()].filter((e) =>
+                        [...Object.values(y.Ay.getClips()), ...y.Ay.getClipCandidates()].filter((e) =>
                             U(e.filepath, t),
                         ),
                         D.CN,
@@ -698,16 +698,16 @@ async function ef(e) {
     } finally {
         clearTimeout(X);
     }
-    D.GU.info(`${L.Ay.getSettings().clipsLength / 1e3}s clip save took ${Math.round(performance.now() - K)}ms`);
+    D.GU.info(`${y.Ay.getSettings().clipsLength / 1e3}s clip save took ${Math.round(performance.now() - K)}ms`);
 }
 async function eh(e) {
     let t, n;
-    if (L.Ay.getIsAtMaxSaveClipOperations()) return;
+    if (y.Ay.getIsAtMaxSaveClipOperations()) return;
     if (!(0, et.t_)()) return void D.GU.warn("Screenshot ignored: discord_clips module not loaded yet");
-    let i = L.Ay.getActiveClipsSession(),
+    let i = y.Ay.getActiveClipsSession(),
         r = g.Ay.getMediaEngine(),
         l = (0, ee.A)(e, D.nQ.SCREENSHOT),
-        o = L.Ay.getSettings().storageLocation,
+        o = y.Ay.getSettings().storageLocation,
         d = `${(0, _.A)(l.applicationName.substring(0, 20))}_${l.id}.jpeg`,
         c = s.A.fileManager.join(o, d);
     if (
@@ -750,7 +750,7 @@ async function eh(e) {
 }
 async function eI(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-        i = L.Ay.getClipById(e);
+        i = y.Ay.getClipById(e);
     if (null == i) return;
     let r = { ...i, ...t };
     if (null == (await W(r))) return;
@@ -784,7 +784,7 @@ async function eS(e) {
     return n;
 }
 function eN() {
-    Object.keys(L.Ay.getClips()).length > 0 && A.Ay.fireSurveyAction(i.w.POPULATED_CLIP_GALLERY_CLOSED);
+    Object.keys(y.Ay.getClips()).length > 0 && A.Ay.fireSurveyAction(i.w.POPULATED_CLIP_GALLERY_CLOSED);
 }
 let eC = !1;
 async function eO(e) {
@@ -810,11 +810,11 @@ async function eO(e) {
 async function eR(e, t, n, i) {
     let r = e,
         l = { isCandidate: !1, audioEvents: i },
-        { storageLocation: o } = L.Ay.getSettings();
+        { storageLocation: o } = y.Ay.getSettings();
     if (v() && U(e.filepath, o))
         try {
             let t = await (async function (e) {
-                let { storageLocation: t } = L.Ay.getSettings(),
+                let { storageLocation: t } = y.Ay.getSettings(),
                     n = s.A.fileManager.join(t, s.A.fileManager.basename(e.filepath));
                 return (await s.A.clips.moveClip(e.filepath, n), n);
             })(e);
@@ -833,10 +833,10 @@ async function eR(e, t, n, i) {
         { ...r, ...l }
     );
 }
-function ey(e) {
+function eL(e) {
     a.h.dispatch({ type: "CLIPS_MONTAGE_RENDER_START", clip: e });
 }
-async function eL(e) {
+async function ey(e) {
     a.h.dispatch({ type: "CLIPS_MONTAGE_RENDER_ERROR", clipId: e.id });
     try {
         let t = await s.A.clips.deleteClip(e.filepath);
@@ -933,7 +933,7 @@ async function ew() {
                             soundboardAudio: !0,
                             mutedSpeakerIds: [],
                         }),
-                        trackVolumes: (0, y.hT)(e.editMetadata),
+                        trackVolumes: (0, L.hT)(e.editMetadata),
                         crop: d ?? void 0,
                         tracks: l
                             ? []
@@ -1113,7 +1113,7 @@ function eF(e) {
         n = arguments.length > 2 ? arguments[2] : void 0,
         i = P("auto");
     if ((a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { enableAutoclipping: e } }), !i && P("auto"))) {
-        let { storageLocation: e } = L.Ay.getSettings();
+        let { storageLocation: e } = y.Ay.getSettings();
         ec(e, "Failed to reload clips after enabling autoclipping");
     }
     t && S.default.track(ei.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), autoclips_enabled: e, location: n });

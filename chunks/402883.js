@@ -26,9 +26,9 @@ function c(e) {
             asContainer: C = !1,
             containerTag: O = "span",
             ariaHidden: R = !1,
-            ...y
+            ...L
         } = e,
-        L =
+        y =
             ((c = i.useRef(null)),
             {
                 triggerRef: i.useCallback(
@@ -104,12 +104,12 @@ function c(e) {
                     },
                     [E, S, f],
                 ),
-                y = i.useCallback(() => {
+                L = i.useCallback(() => {
                     (p.current?.stop(), N());
                 }, [N]),
-                L = i.useMemo(
-                    () => ({ onMouseEnter: O, onMouseLeave: y, onFocus: R, onBlur: N, onContextMenu: N, onClick: C }),
-                    [O, y, R, N, C],
+                y = i.useMemo(
+                    () => ({ onMouseEnter: O, onMouseLeave: L, onFocus: R, onBlur: N, onContextMenu: N, onClick: C }),
+                    [O, L, R, N, C],
                 );
             return (
                 i.useEffect(() => {
@@ -138,13 +138,13 @@ function c(e) {
                         }
                     );
                 }, [T, N, f]),
-                { isVisible: T, triggerProps: L }
+                { isVisible: T, triggerProps: y }
             );
-        })({ targetElementRef: L.targetElementRef, ...y }),
+        })({ targetElementRef: y.targetElementRef, ...L }),
         P = R ? void 0 : b,
         M =
             ((t = i.isValidElement(S) ? S : d),
-            (n = L.triggerRef),
+            (n = y.triggerRef),
             (u = i.useCallback(
                 (e) => {
                     null == e ? n(null) : "function" == typeof e.getBoundingClientRect && n(e);
@@ -222,6 +222,6 @@ function c(e) {
                       }),
                   };
             return (0, a.EE)({ tag: l, children: t, triggerHandlers: o, triggerRef: i });
-        })(C, S, v, L.triggerRef, b, R, O);
-    return { tooltipId: b, isVisible: D, targetElementRef: L.targetElementRef, trigger: U ?? M, describedById: P };
+        })(C, S, v, y.triggerRef, b, R, O);
+    return { tooltipId: b, isVisible: D, targetElementRef: y.targetElementRef, trigger: U ?? M, describedById: P };
 }

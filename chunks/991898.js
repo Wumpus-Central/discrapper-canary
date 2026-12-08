@@ -35,8 +35,8 @@ var i = n(613412),
     C = n(568598),
     O = n(628983),
     R = n(577483),
-    y = n(543862),
-    L = n(982844),
+    L = n(543862),
+    y = n(982844),
     b = n(744230),
     D = n(113267),
     v = n(625180),
@@ -89,7 +89,7 @@ async function e_(e) {
             sectionName: A,
             source: C,
             onExecutedCallback: O,
-            referrerId: y,
+            referrerId: L,
             customId: M,
             inviterUserId: X,
             renderInFramePool: ed,
@@ -110,7 +110,7 @@ async function e_(e) {
         if (
             (!0 !== ed && v.A.clearMainFrameSlot(),
             eh && (0, R.A)(t),
-            (0, ea.y)({ applicationId: s, launch: { customId: M, referrerId: y } }))
+            (0, ea.y)({ applicationId: s, launch: { customId: M, referrerId: L } }))
         ) {
             if (!eh) return !0;
             return (
@@ -134,7 +134,7 @@ async function e_(e) {
             source: C,
             commandOrigin: E,
             inviterUserId: X,
-            launchParams: { customId: M, referrerId: y, renderInFramePool: ed },
+            launchParams: { customId: M, referrerId: L, renderInFramePool: ed },
             focusedActivityLayout: (function (e) {
                 let { commandOrigin: t, embeddedActivityConfig: n } = e;
                 return t === Z.iw.APP_DMS_ENTRY_POINT_COMMAND_BUTTON || n?.default_focused_layout === J.V.NO_CHAT
@@ -142,7 +142,7 @@ async function e_(e) {
                     : ee.E8.RESIZABLE;
             })({ commandOrigin: E, embeddedActivityConfig: (e_ ?? ef)?.embeddedActivityConfig }),
         });
-        let [e] = await Promise.all([(0, $.D2)(s, t ?? void 0), (0, L.Ay)(s)]);
+        let [e] = await Promise.all([(0, $.D2)(s, t ?? void 0), (0, y.Ay)(s)]);
         d.h.dispatch({
             type: "EMBEDDED_ACTIVITY_LAUNCH_SET_PROXY_TICKET",
             applicationId: s,
@@ -162,7 +162,7 @@ async function e_(e) {
                     locationObject: u,
                     analyticsLocations: o ?? [],
                     source: C,
-                    referrerId: y,
+                    referrerId: L,
                     inviterUserId: X,
                 }),
             l)
@@ -453,7 +453,7 @@ async function eh(e) {
 }
 function eI() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ed.i.INDIRECT_ACTION;
-    (0, y.$l)(o.M.ACTIVITIES_VOICE_LAUNCHER_BADGE, Math.floor(new Date().getTime() / 1e3), { dismissAction: e });
+    (0, L.$l)(o.M.ACTIVITIES_VOICE_LAUNCHER_BADGE, Math.floor(new Date().getTime() / 1e3), { dismissAction: e });
 }
 async function ep(e) {
     let t = el.Rsh.ACTIVITY_TEST_MODE(e);

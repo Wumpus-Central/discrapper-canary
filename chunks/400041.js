@@ -27,7 +27,7 @@ n.d(
                     size: I = 40,
                 } = e,
                 A = (0, u.Iv)(r, I, E && g),
-                x = (0, u.Rb)(r);
+                y = (0, u.Rb)(r);
             return (0, i.jsxs)("div", {
                 className: s()(d.Vs, l),
                 children: [
@@ -42,9 +42,9 @@ n.d(
                                       style: {
                                           "--custom-guild-acronym-scale":
                                               ((t = h.filter((e) => c.iu[e] <= I).pop() ?? c.DN.SMOL),
-                                              Math.min(1, ((n = c.s[t])[x.length] ?? n[n.length - 1]) / f)),
+                                              Math.min(1, ((n = c.s[t])[y.length] ?? n[n.length - 1]) / f)),
                                       },
-                                      children: x,
+                                      children: y,
                                   })
                                 : (0, i.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
                     }),

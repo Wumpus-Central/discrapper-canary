@@ -61,8 +61,8 @@ function _(e) {
         ],
     });
 }
-var j = n(228098),
-    v = n(157259),
+var v = n(228098),
+    j = n(157259),
     T = n(941504),
     N = n(503698),
     M = n.n(N),
@@ -154,7 +154,7 @@ function U(e) {
 var G = n(626360);
 let w = i.memo(function (e) {
     let { channel: t, narrow: n } = e,
-        d = (0, j.A)(t),
+        d = (0, v.A)(t),
         u = (0, s.A)(),
         { showUnreadsNotice: h, clearUnreadsNotice: m } = (function (e) {
             let t = (0, o.os)("useShouldRenderBanner"),
@@ -181,6 +181,6 @@ let w = i.memo(function (e) {
               : g.visible
                 ? (0, l.jsx)(T.KT, { channel: t, onDismiss: g.dismiss })
                 : d && u.includes(G.i.OPT_IN_CHANNEL)
-                  ? (0, l.jsx)(v.A, { channel: t, narrow: n })
+                  ? (0, l.jsx)(j.A, { channel: t, narrow: n })
                   : null;
 });

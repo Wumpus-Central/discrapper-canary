@@ -22,8 +22,8 @@ var l = n(477900),
     y = n(820284),
     b = n(955572),
     _ = n(775602),
-    j = n(149468),
-    v = n(211401),
+    v = n(149468),
+    j = n(211401),
     T = n(989837),
     N = n(500049),
     M = n(721768),
@@ -87,8 +87,8 @@ var eo = n(598071),
     ey = n(723702),
     eb = n(518960),
     e_ = n(486319),
-    ej = n(719442),
-    ev = n(267102),
+    ev = n(719442),
+    ej = n(267102),
     eT = n(140177),
     eN = n(323350),
     eM = n(339200),
@@ -110,10 +110,10 @@ function eL(e) {
             onPlainTextChange: d,
             onEnter: u,
         } = e,
-        h = i.useContext(ev.Ay),
+        h = i.useContext(ej.Ay),
         m = i.useRef(o),
         [g] = i.useState(() => {
-            let e = (0, ej.ie)();
+            let e = (0, ev.ie)();
             return (
                 (e.children = (0, w.x7)(o)),
                 (e.selection = { anchor: eD.K, focus: eD.K }),
@@ -135,7 +135,7 @@ function eL(e) {
                         (e.insertText = (n) => {
                             let l = n.replace(/\r\n|\r|\n/g, " ");
                             (0, eN.WO)(eM.VW.richValue(e), { mode: "raw" }).length -
-                                (null != e.selection && ej.Q6.isExpanded(e.selection)
+                                (null != e.selection && ev.Q6.isExpanded(e.selection)
                                     ? (0, eN.WO)(eM.VW.richValue(e), { mode: "raw", range: e.selection }).length
                                     : 0) +
                                 l.length <=
@@ -220,8 +220,8 @@ let eq = i.memo(function (e) {
             onChange: S,
             onResize: y,
             onBlur: b,
-            onFocus: j,
-            onKeyDown: v,
+            onFocus: v,
+            onKeyDown: j,
             onSubmit: T,
             promptToUpload: N,
             canMentionRoles: M,
@@ -249,8 +249,8 @@ let eq = i.memo(function (e) {
         em = (0, eU.L0)(s),
         eS = i.useRef(null),
         eb = i.useRef(null),
-        ej = (0, eU.Wh)(em, eb),
-        ev = i.useRef(null),
+        ev = (0, eU.Wh)(em, eb),
+        ej = i.useRef(null),
         eT = i.useRef(null),
         eN = i.useRef(X);
     U?.(eb.current);
@@ -406,18 +406,18 @@ let eq = i.memo(function (e) {
         }),
         ty = i.useRef(null),
         [tb, t_] = i.useState(!1),
-        tj = i.useRef(!1),
-        tv = i.useCallback(() => {
-            tj.current = !0;
+        tv = i.useRef(!1),
+        tj = i.useCallback(() => {
+            tv.current = !0;
             let e = setTimeout(() => {
-                tj.current && t_(!0);
+                tv.current && t_(!0);
             }, 100);
             return () => clearTimeout(e);
         }, []),
         tT = i.useCallback(() => {
-            tj.current = !1;
+            tv.current = !1;
             let e = setTimeout(() => {
-                tj.current || t_(!1);
+                tv.current || t_(!1);
             }, 100);
             return () => clearTimeout(e);
         }, []),
@@ -435,7 +435,7 @@ let eq = i.memo(function (e) {
                     onMouseDown: tE,
                     children: [
                         (0, l.jsx)("div", {
-                            ref: ev,
+                            ref: ej,
                             onScroll: tl,
                             className: a()(ez.Ui, { [ez.k6]: !H }),
                             children: (0, l.jsxs)("div", {
@@ -510,8 +510,8 @@ let eq = i.memo(function (e) {
                                                         onChange: S,
                                                         onResize: ts,
                                                         onBlur: b,
-                                                        onFocus: j,
-                                                        onKeyDown: v,
+                                                        onFocus: v,
+                                                        onKeyDown: j,
                                                         onSubmit: e8,
                                                         onTab: ta,
                                                         onEnter: tr,
@@ -567,7 +567,7 @@ let eq = i.memo(function (e) {
                                     children: (0, l.jsx)("div", {
                                         ref: ty,
                                         className: eV.Qo,
-                                        onMouseEnter: tv,
+                                        onMouseEnter: tj,
                                         onMouseLeave: tT,
                                         children: (0, l.jsx)(m.Y, {
                                             targetElementRef: ty,
@@ -646,7 +646,7 @@ let eq = i.memo(function (e) {
                 tu
                     ? null
                     : (0, l.jsx)(ed.A, {
-                          returnRef: ej,
+                          returnRef: ev,
                           positionTargetRef: em,
                           type: E,
                           onSelectGIF: tp,
@@ -1031,8 +1031,8 @@ function ty(e) {
 }
 var tb = n(885071),
     t_ = n(39738),
-    tj = n(513609),
-    tv = n(892414),
+    tv = n(513609),
+    tj = n(892414),
     tT = n(176781),
     tN = n(636107),
     tM = n(273692);
@@ -1275,8 +1275,8 @@ var no = n(631576),
     ny = n(47167),
     nb = n(480870),
     n_ = n(390756),
-    nj = n(178653),
-    nv = n(626977),
+    nv = n(178653),
+    nj = n(626977),
     nT = n(549400);
 function nN() {
     return (0, l.jsxs)("div", {
@@ -1448,7 +1448,7 @@ class n$ extends i.PureComponent {
     };
     handleEditLastMessage(e) {
         let { channel: t } = this.props;
-        (E.A.startEditMessageRecord(t.id, e), j.Ay.trackWithMetadata(eF.HAw.MESSAGE_EDIT_UP_ARROW));
+        (E.A.startEditMessageRecord(t.id, e), v.Ay.trackWithMetadata(eF.HAw.MESSAGE_EDIT_UP_ARROW));
     }
     handleRecallLastCommand(e) {
         if (null == e.interactionData) return;
@@ -1837,7 +1837,7 @@ class nZ extends i.PureComponent {
     };
     handleOpenAppLauncher = (e) => {
         let { applicationId: t } = e;
-        return v.R(N.s4.TEXT, this.props.chatInputType, { applicationId: t }, this.props.channel.id);
+        return j.R(N.s4.TEXT, this.props.chatInputType, { applicationId: t }, this.props.channel.id);
     };
     handleChatInteract = () => {
         this.dispatchGroupRef.current?.bumpDispatchPriority();
@@ -1889,7 +1889,7 @@ class nZ extends i.PureComponent {
                 showLinkedLobbyApplicationLoadingIndicator: b,
                 announcementComposerEnabled: _,
             } = this.props,
-            { textAreaFocused: j, textAreaHighlighted: v } = this.state,
+            { textAreaFocused: v, textAreaHighlighted: j } = this.state,
             T = o === G.oU.SIDEBAR;
         e =
             T && t.type === eF.rbe.GUILD_VOICE
@@ -1911,8 +1911,8 @@ class nZ extends i.PureComponent {
                     children: (0, l.jsx)(nq, {
                         ref: this.refToChannelTextAreaFormComponent,
                         refInstance: this.containerDomRef,
-                        focused: j,
-                        highlighted: v,
+                        focused: v,
+                        highlighted: j,
                         channel: t,
                         guild: n,
                         keyboardModeEnabled: i,
@@ -1937,7 +1937,7 @@ class nZ extends i.PureComponent {
             y.A,
             {
                 page: (0, nf.DJ)(this.props.channel),
-                children: (0, l.jsx)(tj.di, {
+                children: (0, l.jsx)(tv.di, {
                     children: (0, l.jsx)(t_.X, {
                         children: (0, l.jsxs)(nC.Ah, {
                             ref: this.dispatchGroupRef,
@@ -1961,7 +1961,7 @@ class nZ extends i.PureComponent {
                                     onFocus: this.handleChatInteract,
                                     style: this.props.guildOfficialMessageStyle,
                                     children: [
-                                        (0, l.jsx)(nv.A, { channel: t, guild: n, narrow: T }),
+                                        (0, l.jsx)(nj.A, { channel: t, guild: n, narrow: T }),
                                         (0, l.jsxs)(p.F, {
                                             component: (0, l.jsx)(A.A, {
                                                 children: (0, l.jsx)(p.H, {
@@ -1972,9 +1972,9 @@ class nZ extends i.PureComponent {
                                                 (0, l.jsxs)(e4.h1, {
                                                     channelId: t.id,
                                                     children: [
-                                                        (0, l.jsx)(nj.A.Provider, {
+                                                        (0, l.jsx)(nv.A.Provider, {
                                                             value: this.openEmojiPacks,
-                                                            children: (0, l.jsx)(tv.Qc.Provider, {
+                                                            children: (0, l.jsx)(tj.Qc.Provider, {
                                                                 value: `chat:${t.id}`,
                                                                 children: (0, l.jsx)(tF.A, {
                                                                     channel: t,
@@ -2015,7 +2015,7 @@ class nZ extends i.PureComponent {
                                                               })),
                                                     ],
                                                 }),
-                                                (0, l.jsx)(tj.lr, {}),
+                                                (0, l.jsx)(tv.lr, {}),
                                             ],
                                         }),
                                     ],
@@ -2058,11 +2058,11 @@ let nX = i.memo(function (e) {
             )),
         y = (0, tb.A)(a.id),
         b = ((n = a.id), (0, h.bG)([eE.A], () => eE.A.getScheduledMessage(n))),
-        j = (0, h.bG)([t$.Ay, tn.default], () => t$.Ay.getUserCombo(tn.default.getId(), a.id)),
-        v = (0, S.rj)(a),
+        v = (0, h.bG)([t$.Ay, tn.default], () => t$.Ay.getUserCombo(tn.default.getId(), a.id)),
+        j = (0, S.rj)(a),
         T = (0, S.aW)(a),
         N = (0, e5.L)(a.id),
-        M = v.length > 0 || a.rateLimitPerUser > 0 || null != j || null != T || N,
+        M = j.length > 0 || a.rateLimitPerUser > 0 || null != v || null != T || N,
         { showLinkedLobbyApplicationLoadingIndicator: R } = (0, nS.A)(a.linkedLobby),
         D = e3.useConfig({ location: "ChannelChat" }).announcementComposer,
         k = (0, tH.A)((0, tO.GP)(r, "ChannelChat") ? (r?.officialMessageColor ?? nH.aj) : null),

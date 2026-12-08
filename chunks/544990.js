@@ -23,8 +23,8 @@ function I(e) {
         y,
         b,
         _,
-        j,
         v,
+        j,
         T,
         N,
         { channel: M, children: R } = e,
@@ -34,31 +34,31 @@ function I(e) {
         (y = S?.changelogId),
         (b = (0, s.bG)([c.default], () => c.default.locale)),
         (_ = (0, s.bG)([h.A], () => h.A.getChangelog(y ?? "", b), [y, b])),
-        (j = (0, g.A)(t)),
-        (v = i.useRef(j ? Date.now() : null)),
+        (v = (0, g.A)(t)),
+        (j = i.useRef(v ? Date.now() : null)),
         (T = (0, s.bG)([d.Ay], () => d.Ay.getUnreadCount(t), [t])),
         (N = i.useRef(T)),
         i.useEffect(() => {
             N.current = T;
         }),
         i.useEffect(() => {
-            v.current = Date.now();
-        }, [j]),
+            j.current = Date.now();
+        }, [v]),
         i.useEffect(() => {
-            j && null != y && o.A.fetchChangelog(y, b, !0);
-        }, [y, b, j]),
+            v && null != y && o.A.fetchChangelog(y, b, !0);
+        }, [y, b, v]),
         i.useEffect(() => {
-            j &&
+            v &&
                 null != _ &&
                 u.default.track(p.HAw.CHANGE_LOG_OPENED, {
                     change_log_id: `${_.date}:${_.revision}`,
                     unread_count: N.current,
                 });
-        }, [j, _]),
+        }, [v, _]),
         i.useEffect(() => {
-            let e = v.current;
+            let e = j.current;
             return () => {
-                j &&
+                v &&
                     null != _ &&
                     null != e &&
                     (u.default.track(p.HAw.CHANGE_LOG_CLOSED, {
@@ -66,9 +66,9 @@ function I(e) {
                         change_log_id: `${_.date}:${_.revision}`,
                         unread_count: N.current,
                     }),
-                    (v.current = 0));
+                    (j.current = 0));
             };
-        }, [j, _]));
+        }, [v, _]));
     let k = (0, g.A)(M.id),
         L = M.isSystemDM(),
         P = D && !L && !M.isMultiUserDM(),

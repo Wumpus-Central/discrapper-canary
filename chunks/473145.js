@@ -49,7 +49,7 @@ function R(e) {
     let t = 8 + (e.premiumFeatures?.additionalSoundSlots ?? 0);
     return Math.max(e.features.has(E.GuildFeatures.MORE_SOUNDBOARD) ? 200 : 8, t);
 }
-function y(e) {
+function L(e) {
     return e.subscription?.status === E.Dmq.CANCELED || e.canceled;
 }
 (E.TVA.NONE,
@@ -62,7 +62,7 @@ function y(e) {
         {
             Cp: T,
             D$: C,
-            I5: y,
+            I5: L,
             Nc: function (e) {
                 let { fractionalState: t } = e,
                     n = u.A.getPremiumTypeSubscription(),
@@ -78,7 +78,7 @@ function y(e) {
                     c.A.boostSlots,
                 ).reduce(
                     (e, t) => (
-                        y(t) && e.numCanceledGuildBoostSlots++,
+                        L(t) && e.numCanceledGuildBoostSlots++,
                         t.isAvailable() && e.numAvailableGuildBoostSlots++,
                         e
                     ),

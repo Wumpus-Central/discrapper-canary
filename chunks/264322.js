@@ -23,8 +23,8 @@ var i = n(582128),
     C = n(12115),
     O = n(56494),
     R = n(26909),
-    y = n(577700),
-    L = n(210978),
+    L = n(577700),
+    y = n(210978),
     b = n(392054),
     D = n(168186),
     v = n(240591),
@@ -87,7 +87,7 @@ async function X(e) {
         n = new o.K();
     K(e, { fetchState: { fetching: !0, abort: t, promise: n.promise } }, !0);
     try {
-        n.resolve(await (0, y.E)(e, t));
+        n.resolve(await (0, L.E)(e, t));
     } catch (e) {
         n.reject(e);
     }
@@ -236,13 +236,13 @@ class J extends d.Ay.Store {
                 el(r) &&
                     null != i &&
                     (null != i.guild_id
-                        ? (0, y.$)({ type: "guild", guildId: i.guild_id })
-                        : (0, y.$)({ type: "channel", channelId: i.id }),
+                        ? (0, L.$)({ type: "guild", guildId: i.guild_id })
+                        : (0, L.$)({ type: "channel", channelId: i.id }),
                     (u = !0))),
-            el(a) && ((0, y.$)({ type: "user" }), (u = !0)),
+            el(a) && ((0, L.$)({ type: "user" }), (u = !0)),
             el(s) &&
                 null != n.applicationId &&
-                ((0, y.$)({ type: "application", applicationId: n.applicationId }), (u = !0)));
+                ((0, L.$)({ type: "application", applicationId: n.applicationId }), (u = !0)));
         let _ = er({
             permissionContext: o,
             text: t.text,
@@ -266,7 +266,7 @@ class J extends d.Ay.Store {
             this.query(
                 null != n ? { channel: n, type: "channel" } : { type: "contextless" },
                 { commandTypes: [_.kc.CHAT] },
-                { placeholderCount: 5, scoreMethod: L.M.COMMAND_ONLY, applicationId: e, allowFetch: !0 },
+                { placeholderCount: 5, scoreMethod: y.M.COMMAND_ONLY, applicationId: e, allowFetch: !0 },
             );
     }
 }
@@ -356,7 +356,7 @@ function ee(e, t, n) {
         i.useEffect(() => {
             if (r) {
                 if ("contextless" === e.type) {
-                    n && el(s) && (0, y.$)({ type: "user" });
+                    n && el(s) && (0, L.$)({ type: "user" });
                     return;
                 }
                 (n &&
@@ -368,8 +368,8 @@ function ee(e, t, n) {
                     }),
                     el(s) &&
                         (null != e.channel.guild_id
-                            ? (0, y.$)({ type: "guild", guildId: e.channel.guild_id })
-                            : (0, y.$)({ type: "channel", channelId: e.channel.id }))),
+                            ? (0, L.$)({ type: "guild", guildId: e.channel.guild_id })
+                            : (0, L.$)({ type: "channel", channelId: e.channel.id }))),
                     a(!1));
             }
         }, [s, n, e, t, r]),
@@ -381,7 +381,7 @@ function et(e, t) {
         a = (0, d.cf)([Z], () => Z.getUserState());
     return (
         i.useEffect(() => {
-            n && (t && el(a) && e && (0, y.$)({ type: "user" }), r(!1));
+            n && (t && el(a) && e && (0, L.$)({ type: "user" }), r(!1));
         }, [a, t, e, n]),
         a
     );
@@ -403,7 +403,7 @@ function ei(e, t, n) {
             let [n, r] = i.useState(!0),
                 a = (0, d.bG)([Z], () => Z.getApplicationState(e));
             i.useEffect(() => {
-                n && (t && el(a) && null != e && (0, y.$)({ type: "application", applicationId: e }), r(!1));
+                n && (t && el(a) && null != e && (0, L.$)({ type: "application", applicationId: e }), r(!1));
             }, [t, e, a, n]);
         })(n.applicationId, n.allowFetch),
         i.useMemo(
@@ -452,20 +452,20 @@ function er(e) {
             userState: i,
             applicationStates: r,
             text: a,
-            builtIns: s = L.n.ALLOW,
+            builtIns: s = y.n.ALLOW,
             allowApplicationCommands: o = !0,
             singleApplicationId: d,
             allowEmptySections: c = !1,
             allowFetch: u = !1,
-            scoreMethod: _ = L.M.NONE,
+            scoreMethod: _ = y.M.NONE,
             sortOptions: A = en,
             installOnDemand: f = !1,
         } = e,
         { commandTypes: h } = t,
         p = a?.toLowerCase(),
         m = p?.split(" "),
-        g = s === L.n.ONLY_TEXT,
-        S = s !== L.n.DENY ? (0, C.Ez)(h, !0, g) : [],
+        g = s === y.n.ONLY_TEXT,
+        S = s !== y.n.DENY ? (0, C.Ez)(h, !0, g) : [],
         N = [],
         O = {
             permissionContext: t,
@@ -475,13 +475,13 @@ function er(e) {
             scoreMethod: _,
             installOnDemand: f,
         },
-        y = n.result?.sections ?? {},
+        L = n.result?.sections ?? {},
         b = i.result?.sections ?? {},
         D = new Set();
     if (o) {
         if (t.hasBaseAccessPermissions)
-            for (let e in y) {
-                let t = y[e];
+            for (let e in L) {
+                let t = L[e];
                 (null == d || t.descriptor.id === d) && D.add(e);
             }
         for (let e in b) {
@@ -498,7 +498,7 @@ function er(e) {
     for (let e of Array.from(D)) {
         let t,
             n,
-            i = y[e],
+            i = L[e],
             r = b[e],
             a = v.get(e),
             s = null != i,
@@ -527,7 +527,7 @@ function er(e) {
     if (
         (u && A.applications.useFrecency && I.bW.loadIfNecessary(),
         N.sort((e, t) => {
-            if (A.applications.useScore && _ === L.M.APPLICATION_ONLY) {
+            if (A.applications.useScore && _ === y.M.APPLICATION_ONLY) {
                 let n = e.data[0]?.score ?? Number.MAX_VALUE,
                     i = t.data[0]?.score ?? Number.MAX_VALUE;
                 if (n !== i) return n - i;
@@ -545,7 +545,7 @@ function er(e) {
         null != e && N.push(e);
     }
     let P = N.flatMap((e) => e.data.map((t) => ({ ...t, section: e.section })));
-    if (_ === L.M.COMMAND_ONLY || _ === L.M.COMMAND_OR_APPLICATION) {
+    if (_ === y.M.COMMAND_ONLY || _ === y.M.COMMAND_OR_APPLICATION) {
         let e = t.context,
             n = T.A.getGuild(t?.context?.guild_id),
             i = N.some((e) => e.section.id !== M.Ik.BUILT_IN && e.data.length > 0);
@@ -599,11 +599,11 @@ function ea(e, t, n, i, r) {
         }) === P.CA.ALLOWED && m.push(r);
     return 0 !==
         (s =
-            c !== L.M.NONE && null != l && null != o
+            c !== y.M.NONE && null != l && null != o
                 ? (function (e, t, n, i, r) {
                       let s,
                           l = [];
-                      if (r === L.M.APPLICATION_ONLY || r === L.M.COMMAND_OR_APPLICATION) {
+                      if (r === y.M.APPLICATION_ONLY || r === y.M.COMMAND_OR_APPLICATION) {
                           let t = i.name.toLocaleLowerCase();
                           if (t.startsWith(e)) s = 5;
                           else if (t.includes(e)) s = 6;
@@ -616,7 +616,7 @@ function ea(e, t, n, i, r) {
                           d = t.slice(1).join(" ");
                       for (let t of n) {
                           let n;
-                          ((r === L.M.COMMAND_ONLY || r === L.M.COMMAND_OR_APPLICATION) &&
+                          ((r === y.M.COMMAND_ONLY || r === y.M.COMMAND_OR_APPLICATION) &&
                               (n = (function (e, t, n, i) {
                                   let r = e.untranslatedName.toLocaleLowerCase(),
                                       s = e.displayName.toLocaleLowerCase();
@@ -656,7 +656,7 @@ function ea(e, t, n, i, r) {
                       return l;
                   })(l, o, m, e, c)
                 : m).length || d
-        ? ((c === L.M.NONE || c === L.M.APPLICATION_ONLY) && s.sort((e, t) => eu(e.displayName, t.displayName)),
+        ? ((c === y.M.NONE || c === y.M.APPLICATION_ONLY) && s.sort((e, t) => eu(e.displayName, t.displayName)),
           { section: e, data: s })
         : null;
 }
@@ -718,7 +718,7 @@ n.d(
                                 miss: null == a.result,
                                 size: Object.keys(Z.indices).length,
                             }),
-                            el(a) && (0, y.$)({ type: "guild", guildId: e })),
+                            el(a) && (0, L.$)({ type: "guild", guildId: e })),
                         r(!1));
                 }, [a, t, e, n]),
                 a

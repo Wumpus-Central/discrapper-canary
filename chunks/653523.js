@@ -49,12 +49,12 @@ function C(e) {
             ariaDescribedBy: O,
         } = e,
         R = (0, c.Gx)({ label: n, isSelected: d }),
-        y = r.useMemo(() => ({ "--custom-theme-selection-size": `${t}px` }), [t]);
+        L = r.useMemo(() => ({ "--custom-theme-selection-size": `${t}px` }), [t]);
     return (0, i.jsx)(_.m, {
         __unsupportedReactNodeAsText: n,
         children: (0, i.jsxs)("div", {
             className: S.RH,
-            style: y,
+            style: L,
             children: [
                 (0, i.jsx)(E.D, {
                     ...R,

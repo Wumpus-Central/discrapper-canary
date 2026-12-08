@@ -61,7 +61,7 @@ function O(e, t) {
 function R(e, t, n) {
     return !(null == e || !e.isThread() || e.isMediaThread()) && (e.threadMetadata?.locked ? n : t);
 }
-function y(e) {
+function L(e) {
     let t = (0, s.bG)(
             [h.A],
             () => null != e && h.A.can(m.xBc.SEND_MESSAGES_IN_THREADS, e) && h.A.can(m.xBc.SEND_MESSAGES, e),
@@ -77,14 +77,14 @@ function y(e) {
         i = D(e);
     return R(e, t && n, i);
 }
-function L(e) {
+function y(e) {
     let t = O(e, h.A),
         n = O(null != e ? f.A.getChannel(e.parent_id) : null, h.A),
         i = v(e);
     return R(e, t && n, i);
 }
 function b(e) {
-    let t = y(e);
+    let t = L(e);
     return (
         null != e &&
         (!e.isThread() || e.isActiveThread() || (e.isArchivedThread() && e.threadMetadata?.locked !== !0 && t))
@@ -118,7 +118,7 @@ n.d(
                 : a.kg(m.xBc.CREATE_PUBLIC_THREADS, m.xBc.READ_MESSAGE_HISTORY);
             return C(h.A.can(n, e), e, t);
         },
-        Et: L,
+        Et: y,
         H_: D,
         Id: b,
         NI: function (e) {
@@ -169,10 +169,10 @@ n.d(
                 null != e &&
                 (!e.isThread() ||
                     e.isActiveThread() ||
-                    (e.isArchivedThread() && e.threadMetadata?.locked !== !0 && L(e)))
+                    (e.isArchivedThread() && e.threadMetadata?.locked !== !0 && y(e)))
             );
         },
-        lK: y,
+        lK: L,
         n: T,
         qi: function (e) {
             return (0, s.bG)([f.A, h.A, A.default], () => {

@@ -27,11 +27,11 @@ let _ = {
                 null != n && r.push(n),
                 r.push(_.GUILD_EVENT(t)),
                 null != i && r.push(_.CHANNEL_EVENT(i)),
-                y(e) &&
+                L(e) &&
                     (r.push(_.EVENT_ACTIVE),
                     r.push(_.GUILD_EVENT_ACTIVE(t)),
                     null != i && r.push(_.CHANNEL_EVENT_ACTIVE(i))),
-                L(e) &&
+                y(e) &&
                     (r.push(_.EVENT_UPCOMING),
                     r.push(_.GUILD_EVENT_UPCOMING(t)),
                     null != i && r.push(_.CHANNEL_EVENT_UPCOMING(i))),
@@ -40,7 +40,7 @@ let _ = {
         },
         function (e) {
             let { id: t, scheduled_start_time: n } = e,
-                i = y(e) ? "\0" : "\x01";
+                i = L(e) ? "\0" : "\x01";
             return `${i}-${new Date(n).getTime()}-${t}`;
         },
     ),
@@ -118,10 +118,10 @@ function R(e) {
         r = [...n.guild_scheduled_event_exceptions];
     return (i < 0 ? r.push(t) : (r[i] = t), m({ ...n, guild_scheduled_event_exceptions: r }), !0);
 }
-function y(e) {
+function L(e) {
     return null != e && e?.status === u.XG.ACTIVE;
 }
-function L(e) {
+function y(e) {
     return !u.lV.has(e.status);
 }
 class b extends a.Ay.Store {
@@ -165,7 +165,7 @@ class b extends a.Ay.Store {
         return p[e]?.[t ?? h] != null;
     }
     isActive(e) {
-        return null != e && y(E.get(e));
+        return null != e && L(E.get(e));
     }
     getActiveEventByChannel(e) {
         if (null != e) return this.getGuildScheduledEventsByIndex(_.CHANNEL_EVENT_ACTIVE(e))[0];
@@ -280,11 +280,11 @@ n.d(
             return null != e && u.lV.has(e.status);
         },
         Ay: D,
-        Fd: y,
+        Fd: L,
         W$: function (e, t) {
             return new Date(e.scheduled_start_time).getTime() < Date.now() + 1e3 * t;
         },
-        d6: L,
+        d6: y,
         ej: _,
     },
 );
