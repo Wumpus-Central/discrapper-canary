@@ -6,9 +6,9 @@ n.d(
     {},
     {
         A: function (e) {
-            let { width: t = 14, height: n = 13, color: s = "currentColor", foreground: r, ...a } = e;
+            let { width: t = 14, height: n = 13, color: s = "currentColor", foreground: r, ...o } = e;
             return (0, i.jsx)("svg", {
-                ...(0, l.A)({ ...a }),
+                ...(0, l.A)({ ...o }),
                 width: t,
                 height: n,
                 viewBox: `0 0 ${t} ${n}`,

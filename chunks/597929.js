@@ -1,5 +1,5 @@
 var i = n(127258),
-    s = n(155718);
+    l = n(155718);
 n.d(
     t,
     {},
@@ -7,7 +7,7 @@ n.d(
         V: function (e) {
             return (
                 e.interactionMetadata?.type === i.G.APPLICATION_COMMAND &&
-                e.interactionMetadata?.command_type === s.kc.PRIMARY_ENTRY_POINT
+                e.interactionMetadata?.command_type === l.kc.PRIMARY_ENTRY_POINT
             );
         },
         _: function (e) {

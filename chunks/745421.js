@@ -2,8 +2,8 @@ var i = n(477900),
     l = n(582128),
     s = n(307301),
     r = n(850992),
-    a = n(361670),
-    o = n(898578),
+    o = n(361670),
+    a = n(898578),
     c = n(832628),
     u = n(378058),
     d = n(148355),
@@ -24,7 +24,7 @@ function A(e) {
                   graphic: (0, i.jsx)(f.A, { guild: t, size: 32, shouldAnimate: !1 }),
               };
     }
-    let t = o.A.getStickerPack(e.pack_id);
+    let t = a.A.getStickerPack(e.pack_id);
     return null == t
         ? { title: null, graphic: null }
         : {
@@ -32,17 +32,17 @@ function A(e) {
               graphic: (0, i.jsx)(d.A, { size: 32, sticker: (0, u.Id)(t), disableAnimation: !0 }),
           };
 }
-let y = l.memo(function (e) {
-    let { stickersGrid: t, channel: n, currentUser: l, className: o } = e,
+let x = l.memo(function (e) {
+    let { stickersGrid: t, channel: n, currentUser: l, className: a } = e,
         u = r.bM.useStore((e) => e.inspectedExpressionPosition),
         m = null == u.source ? null : (t[u.rowIndex]?.[u.columnIndex] ?? null),
         { item: f, isClosing: p } = (0, g.A)(m),
-        y = f?.type === c.op.STICKER ? f.sticker : null,
-        x = (0, E.A)(y);
+        x = f?.type === c.op.STICKER ? f.sticker : null,
+        y = (0, E.A)(x);
     if (null == f) return null;
     if (f.type === c.op.CREATE_STICKER)
         return (0, i.jsx)(h.A, {
-            className: o,
+            className: a,
             isClosing: p,
             graphicPrimary: (0, i.jsx)("div", {
                 className: I.P,
@@ -50,18 +50,18 @@ let y = l.memo(function (e) {
             }),
             titlePrimary: f.name,
         });
-    if (null == y) return null;
-    let { graphic: j, title: N } = A(y),
-        C = (0, a.W$)(y, l, n) !== a.Ux.SENDABLE;
+    if (null == x) return null;
+    let { graphic: _, title: j } = A(x),
+        N = (0, o.W$)(x, l, n) !== o.Ux.SENDABLE;
     return (0, i.jsx)(h.A, {
-        className: o,
+        className: a,
         isClosing: p,
-        graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: y, disableAnimation: !0 }),
-        graphicSecondary: j,
-        titlePrimary: y.name,
-        titleSecondary: N,
-        isLocked: C,
-        glowColors: x,
+        graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: x, disableAnimation: !0 }),
+        graphicSecondary: _,
+        titlePrimary: x.name,
+        titleSecondary: j,
+        isLocked: N,
+        glowColors: y,
     });
 });
-n.d(t, {}, { A: y, s: A });
+n.d(t, {}, { A: x, s: A });

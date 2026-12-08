@@ -2,9 +2,9 @@ n.d(t, { e: () => v, A: () => I });
 var l = n(477900),
     s = n(582128),
     a = n(503698),
-    r = n.n(a),
-    i = n(796873),
-    o = n.n(i),
+    i = n.n(a),
+    r = n(796873),
+    o = n.n(r),
     c = n(855986),
     u = n(911608),
     d = n(939249),
@@ -13,11 +13,11 @@ var l = n(477900),
     p = n(834730),
     f = n(73153),
     g = n(31717),
-    C = n(399263);
-let A = {
+    A = n(399263);
+let C = {
     cancel(e, t) {
         f.h.dispatch({ type: "UPLOAD_CANCEL_REQUEST", channelId: e, file: t });
-        let n = C.A.getMessageForFile(t.id);
+        let n = A.A.getMessageForFile(t.id);
         null == n ||
             ("" === g.A.getDraft(n.channel_id, g.C.ChannelMessage) &&
                 f.h.dispatch({
@@ -45,8 +45,8 @@ function N(e) {
 }
 function v(e) {
     let { channelId: t, file: n } = e,
-        a = (0, c.bG)([C.A], () => C.A.getMessageForFile(n.id)?.content),
-        r = s.useMemo(() => {
+        a = (0, c.bG)([A.A], () => A.A.getMessageForFile(n.id)?.content),
+        i = s.useMemo(() => {
             let e = n.items;
             return null == e
                 ? j.intl.string(j.t.jfKTes)
@@ -54,8 +54,8 @@ function v(e) {
                   ? e[0].filename
                   : j.intl.formatToPlainString(j.t.D0noUt, { count: e.length });
         }, [n.items]),
-        i = s.useCallback(() => {
-            A.cancel(t, n);
+        r = s.useCallback(() => {
+            C.cancel(t, n);
         }, [t, n]),
         h = !0 === n.isPreparing || 100 === n.progress,
         p = !h && n.currentSize > 0,
@@ -72,14 +72,14 @@ function v(e) {
                 children: (0, l.jsxs)("div", {
                     className: _.NJ,
                     children: [
-                        (0, l.jsx)(N, { filename: r }),
+                        (0, l.jsx)(N, { filename: i }),
                         (0, l.jsxs)("div", {
                             className: _.Jg,
                             children: [
                                 (0, l.jsxs)("div", {
                                     className: _.tP,
                                     children: [
-                                        (0, l.jsx)("div", { className: _.iW, children: r }),
+                                        (0, l.jsx)("div", { className: _.iW, children: i }),
                                         p
                                             ? (0, l.jsx)("div", {
                                                   className: _.Ej,
@@ -95,14 +95,14 @@ function v(e) {
                                             ? j.intl.string(j.t.B3vFdU)
                                             : h
                                               ? f
-                                              : (0, l.jsx)(u.z, { value: n.progress, "aria-label": r }),
+                                              : (0, l.jsx)(u.z, { value: n.progress, "aria-label": i }),
                                 }),
                             ],
                         }),
                         h
                             ? null
                             : (0, l.jsx)(d.D, {
-                                  onClick: i,
+                                  onClick: r,
                                   "aria-label": j.intl.string(!0 === n.preparationFailed ? j.t.oyYWHE : j.t["ETE/oC"]),
                                   children: (0, l.jsx)(m.XSmallIcon, {
                                       size: "md",
@@ -117,9 +117,9 @@ function v(e) {
     });
 }
 let I = function (e) {
-    let { className: t, url: n, fileName: s, fileSize: a, onClick: i, onContextMenu: c, renderAdjacentContent: u } = e;
+    let { className: t, url: n, fileName: s, fileSize: a, onClick: r, onContextMenu: c, renderAdjacentContent: u } = e;
     return (0, l.jsxs)("div", {
-        className: r()(_.Ig, t),
+        className: i()(_.Ig, t),
         children: [
             (0, l.jsxs)("div", {
                 className: _.NJ,
@@ -133,7 +133,7 @@ let I = function (e) {
                                 children: (0, l.jsx)(h.Anchor, {
                                     className: _.AD,
                                     href: n,
-                                    onClick: i,
+                                    onClick: r,
                                     onContextMenu: c,
                                     children: s,
                                 }),

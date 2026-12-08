@@ -14,8 +14,8 @@ var l = n(477900),
     g = n(866665),
     x = n(521588),
     S = n(713517),
-    E = n(724511),
-    y = n(850992),
+    y = n(724511),
+    E = n(850992),
     C = n(318845),
     A = n(407698),
     I = n(941971),
@@ -27,8 +27,8 @@ var l = n(477900),
     j = n(652215),
     _ = n(698279),
     R = n(682901),
-    O = n(792996),
-    w = n(130496),
+    w = n(792996),
+    O = n(130496),
     P = n(120052);
 let L = [8, 8, 8, 8],
     M = "soundboard_guild_",
@@ -89,7 +89,7 @@ function F(e, t, n, i, r, s) {
                     listItemProps: i,
                     onClick: t,
                     children: [
-                        (0, l.jsx)(E.A, { guild: e.categoryInfo.guild, isSelected: n, isLocked: r }),
+                        (0, l.jsx)(y.A, { guild: e.categoryInfo.guild, isSelected: n, isLocked: r }),
                         s && (0, l.jsx)(x.a, { bottom: -2, right: -2, showBlurpleTreatment: !0 }),
                     ],
                 },
@@ -111,24 +111,24 @@ function W(e) {
     return t.categoryInfo.type === T.Cx.GUILD
         ? (0, l.jsx)(A.Q, {
               guild: t.categoryInfo.guild,
-              subtitle: o > 0 ? O.intl.formatToPlainString(O.t.uXsbSw, { count: o }) : void 0,
+              subtitle: o > 0 ? w.intl.formatToPlainString(w.t.uXsbSw, { count: o }) : void 0,
               children: F(t, i, r, u, s, o > 0),
           })
         : (0, l.jsx)(g.m, {
               text: (function (e) {
                   switch (e.categoryInfo.type) {
                       case T.Cx.FAVORITES:
-                          return O.intl.string(O.t.k8fFjp);
+                          return w.intl.string(w.t.k8fFjp);
                       case T.Cx.FREQUENTLY_USED:
-                          return O.intl.string(O.t["+cGVV6"]);
+                          return w.intl.string(w.t["+cGVV6"]);
                       case T.Cx.GUILD:
                           return e.categoryInfo.guild.name;
                       case T.Cx.DEFAULTS:
-                          return O.intl.string(O.t.Rtvk9X);
+                          return w.intl.string(w.t.Rtvk9X);
                       case T.Cx.NITRO_PREMIUM:
-                          return O.intl.string(w.default.Nws1CD);
+                          return w.intl.string(O.default.Nws1CD);
                       case T.Cx.TOP_SOUNDS:
-                          return O.intl.formatToPlainString(O.t.GXs41w, { guildName: e.categoryInfo.guild.name });
+                          return w.intl.formatToPlainString(w.t.GXs41w, { guildName: e.categoryInfo.guild.name });
                   }
               })(t),
               position: "right",
@@ -174,7 +174,7 @@ n.d(
                         }),
                     [r, h, n, m, t, f],
                 ),
-                E = i.useCallback(
+                y = i.useCallback(
                     (e, t, n, i) => {
                         let r = a && G(e.categoryInfo, x, c);
                         return (0, l.jsx)(W, {
@@ -203,10 +203,10 @@ n.d(
                 className: s()(d ? P.HZ : P.jv),
                 categoryListRef: p,
                 expressionsListRef: t,
-                store: y.LW,
+                store: E.LW,
                 categories: r,
                 listPadding: u,
-                renderCategoryListItem: E,
+                renderCategoryListItem: y,
                 getScrollOffsetForCategory: S,
                 rowCount: r.length,
                 categoryHeight: 40,

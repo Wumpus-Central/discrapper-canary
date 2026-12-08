@@ -2,8 +2,8 @@ var i = n(477900),
     l = n(582128),
     s = n(503698),
     r = n.n(s),
-    a = n(284009),
-    o = n.n(a),
+    o = n(284009),
+    a = n.n(o),
     c = n(156150),
     u = n(855986),
     d = n(831259),
@@ -15,15 +15,15 @@ var i = n(477900),
     p = n(776231),
     I = n(750506),
     A = n(218394),
-    y = n(256449),
-    x = n(832628),
-    j = n(378058),
-    N = n(792996),
-    C = n(193833);
-function S(e) {
+    x = n(256449),
+    y = n(832628),
+    _ = n(378058),
+    j = n(792996),
+    N = n(193833);
+function C(e) {
     return e.preventDefault();
 }
-let _ = { tension: 1100, friction: 40 },
+let S = { tension: 1100, friction: 40 },
     v = { tension: 1600, friction: 60 };
 function b(e, t) {
     return l.cloneElement(e, {
@@ -35,37 +35,37 @@ function b(e, t) {
 }
 function R(e) {
     let t = "description" in e && null != e.description ? `${e.name}, ${e.description}` : e.name;
-    return N.intl.formatToPlainString(N.t.rk6pOw, { stickerName: t });
+    return j.intl.formatToPlainString(j.t.rk6pOw, { stickerName: t });
 }
 function O(e) {
-    let { children: t, hasError: n, isLoading: l, maskAsset: s, size: a, withLoadingIndicator: o = !0 } = e,
-        c = a >= 33;
+    let { children: t, hasError: n, isLoading: l, maskAsset: s, size: o, withLoadingIndicator: a = !0 } = e,
+        c = o >= 33;
     return (0, i.jsxs)("div", {
-        className: r()(C.c6, { [C.v2]: n || s }),
-        style: { height: a, width: a },
+        className: r()(N.c6, { [N.v2]: n || s }),
+        style: { height: o, width: o },
         children: [
             n
                 ? (0, i.jsxs)("div", {
-                      className: C.z3,
+                      className: N.z3,
                       children: [
                           (0, i.jsx)(m.StickerSadIcon, {
                               size: "custom",
                               width: 20,
                               height: 20,
                               color: "currentColor",
-                              className: C.ik,
+                              className: N.ik,
                           }),
                           c &&
                               (0, i.jsx)(f.E, {
-                                  className: C.kc,
+                                  className: N.kc,
                                   color: "text-default",
                                   variant: "body-sm/normal",
-                                  children: N.intl.string(N.t["tWYWJ+"]),
+                                  children: j.intl.string(j.t["tWYWJ+"]),
                               }),
                       ],
                   })
                 : t,
-            o && l && (0, i.jsx)("div", { className: C.Mz, "data-expression-loading": !n || void 0 }),
+            a && l && (0, i.jsx)("div", { className: N.Mz, "data-expression-loading": !n || void 0 }),
         ],
     });
 }
@@ -74,7 +74,7 @@ function T(e) {
             shouldAnimate: t,
             size: s,
             sticker: r,
-            fileUri: a,
+            fileUri: o,
             assetData: c,
             isFocused: u,
             className: d,
@@ -85,12 +85,12 @@ function T(e) {
         } = e,
         E = l.useRef(null),
         I = l.useRef(null),
-        [A, y] = l.useState(!0),
-        [x, S] = l.useState(!1),
-        _ = l.useRef(!1);
-    _.current = t && u;
-    let v = null == a ? (0, j.zg)(r) : a;
-    return (o()(null != v, `Unable to determine sticker asset URL. Sticker ID: ${r.id}`),
+        [A, x] = l.useState(!0),
+        [y, C] = l.useState(!1),
+        S = l.useRef(!1);
+    S.current = t && u;
+    let v = null == o ? (0, _.zg)(r) : o;
+    return (a()(null != v, `Unable to determine sticker asset URL. Sticker ID: ${r.id}`),
     l.useEffect(() => {
         if (null == E.current || null == v) return;
         let e = Math.min(2, (0, p.mZ)());
@@ -107,13 +107,13 @@ function T(e) {
                         assetUrl: v,
                         assetData: c,
                         onInitialDraw: () => {
-                            t || y(!1);
+                            t || x(!1);
                         },
                         onError: () => {
-                            t || (y(!1), S(!0), g?.());
+                            t || (x(!1), C(!0), g?.());
                         },
                     })),
-                    _.current && I.current.setState(!0));
+                    S.current && I.current.setState(!0));
             })(),
             () => {
                 (I.current?.drop(), (I.current = null), (t = !0));
@@ -129,15 +129,15 @@ function T(e) {
         : (0, i.jsx)("div", {
               role: "img",
               className: d,
-              "aria-label": x ? N.intl.string(N.t.yEvsK9) : R(r),
+              "aria-label": y ? j.intl.string(j.t.yEvsK9) : R(r),
               ref: f,
               children: (0, i.jsx)(O, {
-                  hasError: x,
+                  hasError: y,
                   isLoading: A,
                   maskAsset: m,
                   size: s,
                   withLoadingIndicator: h,
-                  children: b((0, i.jsx)("canvas", { className: C.ex, ref: E }), r),
+                  children: b((0, i.jsx)("canvas", { className: N.ex, ref: E }), r),
               }),
           });
 }
@@ -146,8 +146,8 @@ let k = (e) => {
                 shouldAnimate: t,
                 sticker: n,
                 isFocused: s,
-                size: a,
-                className: o,
+                size: o,
+                className: a,
                 maskAsset: c,
                 positionRef: u,
                 withLoadingIndicator: m,
@@ -156,50 +156,50 @@ let k = (e) => {
             [h, g] = l.useState(!1),
             [E, p] = l.useState(!0),
             [I, A] = l.useState(!1),
-            y = l.useRef(null),
             x = l.useRef(null),
-            N = f ?? (0, j.zg)(n, { isPreview: !t || !h || !s, size: a }),
-            _ = l.useCallback(() => {
+            y = l.useRef(null),
+            j = f ?? (0, _.zg)(n, { isPreview: !t || !h || !s, size: o }),
+            S = l.useCallback(() => {
                 p(!1);
             }, []),
             v = l.useCallback(() => {
                 A(!0);
             }, []);
         return (l.useEffect(() => {
-            if (null != y.current) {
-                let { isVisible: e } = y.current;
+            if (null != x.current) {
+                let { isVisible: e } = x.current;
                 g(e);
             }
         }, []),
         l.useLayoutEffect(() => {
-            x.current?.complete === !0 && p(!1);
+            y.current?.complete === !0 && p(!1);
         }, []),
-        null == N)
+        null == j)
             ? null
             : (0, i.jsx)(d.L, {
                   innerRef: u,
-                  ref: y,
+                  ref: x,
                   onChange: g,
                   threshold: 0.7,
                   children: (0, i.jsx)("div", {
-                      className: r()(o, C.__invalid_pngImageWrapper),
+                      className: r()(a, N.__invalid_pngImageWrapper),
                       ref: u,
                       children: (0, i.jsx)(O, {
                           hasError: I,
                           isLoading: E,
                           maskAsset: c,
-                          size: a,
+                          size: o,
                           withLoadingIndicator: m,
                           children: b(
                               (0, i.jsx)("img", {
-                                  className: C.r3,
+                                  className: N.r3,
                                   alt: R(n),
-                                  src: N,
+                                  src: j,
                                   draggable: !1,
                                   onError: v,
-                                  onLoad: _,
-                                  onContextMenu: S,
-                                  ref: x,
+                                  onLoad: S,
+                                  onContextMenu: C,
+                                  ref: y,
                               }),
                               n,
                           ),
@@ -213,55 +213,55 @@ let k = (e) => {
                 enlargeScaleFactor: n,
                 enlargeWithName: s,
                 isInteracting: r,
-                positionRef: a,
-                size: o,
+                positionRef: o,
+                size: a,
                 sticker: d,
             } = e,
             m = (0, u.bG)([E.Ay], () => E.Ay.useReducedMotion),
             p = l.useRef(null),
             A = { transform: `scale(${m ? 1 : 1 / n})`, opacity: 0 },
-            y = (0, h.p)(r, { ref: p, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: _ }),
-            x = l.useRef(null),
-            j = (0, g.z)(
-                { ref: x, transform: r || m ? "translateY(0)" : "translateY(-25px)", opacity: +!!r, config: v },
+            x = (0, h.p)(r, { ref: p, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: S }),
+            y = l.useRef(null),
+            _ = (0, g.z)(
+                { ref: y, transform: r || m ? "translateY(0)" : "translateY(-25px)", opacity: +!!r, config: v },
                 "animate-always",
             );
         return (
-            (0, c.useChain)(r ? [p, x] : [x, p], r ? [0, 0.0625] : [0, 0]),
-            y(
+            (0, c.useChain)(r ? [p, y] : [y, p], r ? [0, 0.0625] : [0, 0]),
+            x(
                 (e, l) =>
                     l &&
                     (0, i.jsx)(I.nE, {
-                        className: C.O2,
+                        className: N.O2,
                         fixed: !0,
                         align: "center",
                         position: "center",
-                        targetRef: a,
+                        targetRef: o,
                         children: () =>
                             (0, i.jsxs)("div", {
-                                className: C._7,
+                                className: N._7,
                                 children: [
                                     (0, i.jsx)(c.animated.div, {
-                                        className: C.tm,
+                                        className: N.tm,
                                         style: e,
                                         children: (0, i.jsx)(P, {
-                                            className: C.__invalid_overlaySticker,
+                                            className: N.__invalid_overlaySticker,
                                             disableAnimation: t,
                                             enlargeOnInteraction: !1,
                                             isInteracting: r,
                                             maskAsset: !1,
                                             sticker: d,
-                                            size: Math.round(o * n),
+                                            size: Math.round(a * n),
                                             withLoadingIndicator: !1,
                                         }),
                                     }),
                                     s &&
                                         (0, i.jsx)(c.animated.div, {
-                                            className: C.av,
-                                            style: j,
+                                            className: N.av,
+                                            style: _,
                                             children: (0, i.jsx)(f.E, {
                                                 variant: "body-sm/medium",
-                                                className: C.FZ,
+                                                className: N.FZ,
                                                 children: d.name,
                                             }),
                                         }),
@@ -277,8 +277,8 @@ function P(e) {
             disableAnimation: n = !1,
             enlargeOnInteraction: s = !1,
             enlargeWithName: r = !0,
-            enlargeScaleFactor: a = 1.55,
-            maskAsset: o = !1,
+            enlargeScaleFactor: o = 1.55,
+            maskAsset: a = !1,
             size: c,
             sticker: u,
             className: d,
@@ -288,21 +288,21 @@ function P(e) {
             onError: g,
         } = e,
         E = (0, A.j)(),
-        p = (0, y.Th)(t) && !n,
+        p = (0, x.Th)(t) && !n,
         I = l.useRef(null);
     if (null == u) return null;
-    let j = u.format_type === x.TG.LOTTIE ? T : k;
+    let _ = u.format_type === y.TG.LOTTIE ? T : k;
     return (0, i.jsxs)(
         l.Fragment,
         {
             children: [
-                (0, i.jsx)(j, {
+                (0, i.jsx)(_, {
                     shouldAnimate: p,
                     isFocused: E,
                     size: c,
                     sticker: u,
                     className: d,
-                    maskAsset: o,
+                    maskAsset: a,
                     positionRef: I,
                     withLoadingIndicator: m,
                     assetData: f,
@@ -312,7 +312,7 @@ function P(e) {
                 s &&
                     (0, i.jsx)(L, {
                         disableAnimation: n,
-                        enlargeScaleFactor: a,
+                        enlargeScaleFactor: o,
                         enlargeWithName: r,
                         isInteracting: t,
                         positionRef: I,

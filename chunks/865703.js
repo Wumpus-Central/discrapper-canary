@@ -3,8 +3,8 @@ var i,
     l = n(477900),
     s = n(582128),
     r = n(503698),
-    a = n.n(r),
-    o = n(73153),
+    o = n.n(r),
+    a = n(73153),
     c = n(900210),
     u = n(297494);
 let d = [
@@ -77,7 +77,7 @@ function E(e) {
                                     null != i.messageId &&
                                     null != i.emoji &&
                                     i.key === c.W.HOVER &&
-                                    o.h.dispatch({
+                                    a.h.dispatch({
                                         type: "BURST_REACTION_ANIMATION_ADD",
                                         channelId: i.channelId,
                                         messageId: i.messageId,
@@ -94,7 +94,7 @@ function E(e) {
         (0, l.jsx)("div", {
             className: h.Y,
             children: (0, l.jsx)("div", {
-                className: a()(h.Q, t),
+                className: o()(h.Q, t),
                 style: { transform: I, height: E, width: E },
                 ref: g,
             }),

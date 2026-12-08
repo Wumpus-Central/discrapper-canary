@@ -15,8 +15,8 @@ var l = n(485845),
     g = n(734057),
     x = n(31717),
     S = n(317525),
-    E = n(287809),
-    y = n(317681),
+    y = n(287809),
+    E = n(317681),
     C = n(186306),
     A = n(323350),
     I = n(35277),
@@ -42,8 +42,8 @@ function _(e, t) {
         1 !== t.options.length ||
         !0 === t.options[0].required ||
         T.has(t.options[0].type) ||
-        y.O7(e).length > 0 ||
-        null == y.n$(e)
+        E.O7(e).length > 0 ||
+        null == E.n$(e)
     )
         return !1;
     let n = b.VW.getFirstText(e);
@@ -110,19 +110,19 @@ function R(e) {
     }
     p && s.H2(n, m);
 }
-function O(e) {
-    let t = y.n$(e);
+function w(e) {
+    let t = E.n$(e);
     if (null == t) return { command: null, commandText: null };
     let [n] = t,
         l = n.children[0];
     return b.l5.isText(l) ? { command: n.command, commandText: l.text } : { command: n.command, commandText: null };
 }
-function w(e, t) {
-    let n = y.O7(e)[0];
+function O(e, t) {
+    let n = E.O7(e)[0];
     t();
     let l = b.ZF.toPoint(e.selection);
-    if (null == l || n === y.O7(e)[0]) return;
-    let { command: i, commandText: r } = O(e);
+    if (null == l || n === E.O7(e)[0]) return;
+    let { command: i, commandText: r } = w(e);
     !(null == i || null == r || r.endsWith(" ")) &&
         b.Kh.equals(l, { path: N.fP, offset: i.displayName.length + 1 }) &&
         I.b.insertText(e, " ");
@@ -135,7 +135,7 @@ function P(e, t, n) {
     let s = i.value?.toString();
     return l.type === r.n4.CHANNEL || (l.type === r.n4.MENTIONABLE && null != g.A.getChannel(s))
         ? `<#${s}>	`
-        : l.type === r.n4.USER || (l.type === r.n4.MENTIONABLE && null != E.default.getUser(s))
+        : l.type === r.n4.USER || (l.type === r.n4.MENTIONABLE && null != y.default.getUser(s))
           ? `<@${s}>`
           : l.type === r.n4.ROLE || (l.type === r.n4.MENTIONABLE && null != S.A.getRole(t.guild_id, s ?? ""))
             ? `<@&${s}>`
@@ -151,7 +151,7 @@ n.d(
                 isInline: h,
                 isVoid: g,
                 onChange: S,
-                deleteBackward: E,
+                deleteBackward: y,
                 deleteForward: L,
                 deleteFragment: M,
             } = e;
@@ -188,13 +188,13 @@ n.d(
                 (e.isInline = (e) => !!v.has(e.type) || h(e)),
                 (e.isVoid = (e) => !!("applicationCommandOption" === e.type && T.has(e.optionType)) || g(e)),
                 (e.deleteBackward = (t) => {
-                    w(e, () => E(t));
+                    O(e, () => y(t));
                 }),
                 (e.deleteForward = (t) => {
-                    w(e, () => L(t));
+                    O(e, () => L(t));
                 }),
                 (e.deleteFragment = (t) => {
-                    w(e, () => M(t));
+                    O(e, () => M(t));
                 }));
             let D = null,
                 U = null,
@@ -222,12 +222,12 @@ n.d(
                                             commandChanged: u,
                                             previousOptionValues: d,
                                         } = e,
-                                        { command: h, commandText: g } = O(t),
+                                        { command: h, commandText: g } = w(t),
                                         S = n.activeCommand,
-                                        E = t.chatInputType.commands?.enabled === !0,
+                                        y = t.chatInputType.commands?.enabled === !0,
                                         C = null != p.A.getPendingReply(a.id);
                                     if (
-                                        (!E && S?.integration_types?.includes(l.b.GUILD_INSTALL)) ||
+                                        (!y && S?.integration_types?.includes(l.b.GUILD_INSTALL)) ||
                                         (C &&
                                             S?.inputType !== c.y$.BUILT_IN_TEXT &&
                                             S?.inputType !== c.y$.BUILT_IN_INTEGRATION)
@@ -244,7 +244,7 @@ n.d(
                                         if (
                                             null == g ||
                                             !g.startsWith(e) ||
-                                            (0 === y.O7(t).length && (g.length < e.length + 1 || " " !== g[e.length]))
+                                            (0 === E.O7(t).length && (g.length < e.length + 1 || " " !== g[e.length]))
                                         )
                                             return (
                                                 i.A.clearDraftCommand(a.id, x.C.ChannelMessage), j(t, a.id, S, !0), null
@@ -255,7 +255,7 @@ n.d(
                                                     let l,
                                                         { initialValues: i, activeCommand: r } = n;
                                                     if (null == r) return null;
-                                                    let s = (r.options?.length ?? 0) > 0 ? y.pY(e, r) : null,
+                                                    let s = (r.options?.length ?? 0) > 0 ? E.pY(e, r) : null,
                                                         a = (0, A.WO)(b.VW.richValue(e), {
                                                             mode: "raw",
                                                             range: {
@@ -342,7 +342,7 @@ n.d(
                                                         g
                                                     );
                                                 })(t, a, n),
-                                                l = y.SQ(t, S, a.id);
+                                                l = E.SQ(t, S, a.id);
                                             return (
                                                 R({
                                                     guildId: a.guild_id,
@@ -398,7 +398,7 @@ n.d(
                                     if (null != S && null != h) {
                                         !(function (e, t) {
                                             if (null == t.options || 0 === t.options.length) return !1;
-                                            let n = y.pY(e, t);
+                                            let n = E.pY(e, t);
                                             return (
                                                 0 !== n.length &&
                                                 (b.VW.withoutNormalizing(e, () => {
@@ -428,7 +428,7 @@ n.d(
                                                 !0)
                                             );
                                         })(t, S) && _(t, S);
-                                        let e = y.SQ(t, S, a.id),
+                                        let e = E.SQ(t, S, a.id),
                                             n = b.VW.above(t, {
                                                 match: (e) =>
                                                     b.VW.isInline(t, e) && "applicationCommandOption" === e.type,

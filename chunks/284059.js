@@ -1,17 +1,17 @@
-var t = n(317097),
-    i = n(652215);
-n.d(
+var n = t(317097),
+    r = t(652215);
+t.d(
     l,
     {},
     {
         r: function (e, l) {
-            let n = e
-                .map((l, n) => {
-                    let r = e.length > 1 ? (n / (e.length - 1)) * 100 : 0;
-                    return `${(0, t.Hl)(l ?? i.TGz)} ${r}%`;
+            let t = e
+                .map((l, t) => {
+                    let i = e.length > 1 ? (t / (e.length - 1)) * 100 : 0;
+                    return `${(0, n.Hl)(l ?? r.TGz)} ${i}%`;
                 })
                 .join(", ");
-            return `linear-gradient(${l}deg, ${n})`;
+            return `linear-gradient(${l}deg, ${t})`;
         },
     },
 );

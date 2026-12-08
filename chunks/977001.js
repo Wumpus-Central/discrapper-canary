@@ -6,11 +6,11 @@ var n = t(477900),
     c = t(583846),
     d = t(506326),
     o = t(868065),
-    x = t(804779);
-let m = [d.Xr],
-    u = [r.j.WEEK];
+    u = t(804779);
+let x = [d.Xr],
+    m = [r.j.WEEK];
 function j(e) {
-    return null != e && u.includes(e);
+    return null != e && m.includes(e);
 }
 let _ =
     221552 == t.j
@@ -21,8 +21,8 @@ let _ =
                       showCoverImage: !1,
                       trackingSource: "memberlist_top_game_content_row",
                   }),
-                  u = (0, c.TQ)(i);
-              return null != u && j(u)
+                  m = (0, c.TQ)(i);
+              return null != m && j(m)
                   ? (0, n.jsxs)(o.Zp, {
                         selected: l,
                         children: [
@@ -32,14 +32,14 @@ let _ =
                                     (0, n.jsx)(o.ZB, { children: i.extra.game_name }),
                                     (0, n.jsx)(d.mG, {
                                         location: d.N5.CARD,
-                                        children: m.map((e, t) => (0, n.jsx)(e, { entry: i }, t)),
+                                        children: x.map((e, t) => (0, n.jsx)(e, { entry: i }, t)),
                                     }),
                                 ],
                             }),
-                            (0, n.jsx)(a.V, { src: r?.src, size: 48, className: x.xn, alt: r?.alt }),
+                            (0, n.jsx)(a.V, { src: r?.src, size: 48, className: u.xn, alt: r?.alt }),
                         ],
                     })
                   : null;
           })
         : null;
-t.d(i, {}, { Ay: _, _E: j, ac: m });
+t.d(i, {}, { Ay: _, _E: j, ac: x });

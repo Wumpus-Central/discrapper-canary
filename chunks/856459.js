@@ -2,8 +2,8 @@ var i = n(477900),
     l = n(582128),
     s = n(646514),
     r = n(331322),
-    a = n(403581),
-    o = n(534514),
+    o = n(403581),
+    a = n(534514),
     c = n(805251),
     u = n(834730),
     d = n(43990),
@@ -15,8 +15,8 @@ var i = n(477900),
     p = n(997758),
     I = n(792996),
     A = n(857913),
-    y = n(298079);
-let x = (0, g.xI)(s.A.space.PX_128) - 1;
+    x = n(298079);
+let y = (0, g.xI)(s.A.space.PX_128) - 1;
 n.d(
     t,
     {},
@@ -54,11 +54,11 @@ n.d(
                                         gap: 4,
                                         fullWidth: !1,
                                         children: [
-                                            (0, i.jsx)(a.NitroWheelIcon, {
+                                            (0, i.jsx)(o.NitroWheelIcon, {
                                                 color: s.A.colors.ICON_DEFAULT,
                                                 size: "xs",
                                             }),
-                                            (0, i.jsx)(o.D, {
+                                            (0, i.jsx)(a.D, {
                                                 id: g,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",
@@ -87,7 +87,7 @@ n.d(
                     }),
                     (0, i.jsx)("div", {
                         className: A.Sl,
-                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: y.A }),
+                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: x.A }),
                     }),
                     (0, i.jsx)("div", {
                         className: A.VN,
@@ -105,6 +105,6 @@ n.d(
                 ],
             });
         },
-        D: x,
+        D: y,
     },
 );

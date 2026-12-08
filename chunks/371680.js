@@ -4,12 +4,12 @@ n(582128);
 var l = n(503698),
     s = n.n(l),
     r = n(834730),
-    a = n(27232),
-    o = n(953727);
+    o = n(27232),
+    a = n(953727);
 function c(e) {
     let { width: t = 10, height: n = 13, color: l = "currentColor", foreground: s, ...r } = e;
     return (0, i.jsx)("svg", {
-        ...(0, o.A)({ ...r }),
+        ...(0, a.A)({ ...r }),
         width: t,
         height: n,
         viewBox: `0 0 ${t} ${n}`,
@@ -45,7 +45,7 @@ let g = function (e) {
         className: t,
         graphicPrimary: n,
         graphicSecondary: l,
-        titlePrimary: o,
+        titlePrimary: a,
         titleSecondary: c,
         isFavorite: u = !1,
         emojiSubCategory: g = d.tm.NONE,
@@ -62,16 +62,16 @@ let g = function (e) {
                         variant: "body-md/semibold",
                         children: [
                             u
-                                ? (0, i.jsx)(a.StarIcon, {
+                                ? (0, i.jsx)(o.StarIcon, {
                                       size: "custom",
                                       color: "currentColor",
-                                      "aria-label": m.intl.formatToPlainString(m.t["+fdUkf"], { names: o }),
+                                      "aria-label": m.intl.formatToPlainString(m.t["+fdUkf"], { names: a }),
                                       width: 15,
                                       height: 15,
                                       className: f.BI,
                                   })
                                 : null,
-                            o,
+                            a,
                         ],
                     }),
                     null != c && (0, i.jsx)(r.E, { className: f.Fm, variant: "body-xs/normal", children: c }),

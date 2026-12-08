@@ -11,16 +11,16 @@ var n = r(477900),
     g = r(594061),
     I = r(188567),
     _ = r(652215),
-    E = r(650583),
-    h = r(792996),
+    h = r(650583),
+    E = r(792996),
     m = r(47299);
 let p = i.memo(function (e) {
     let { width: t, height: r, src: l, gifSrc: p, url: S, format: y, className: R } = e,
         [G, F] = i.useState(!1),
         [A, C] = i.useState(!1),
         T = (0, d.km)((0, f.xo)(S), A),
-        w = T ? h.intl.string(h.t["5/NS74"]) : h.intl.string(h.t.nIH0v8),
-        v = T ? a.StarIcon : s.StarOutlineIcon;
+        v = T ? E.intl.string(E.t["5/NS74"]) : E.intl.string(E.t.nIH0v8),
+        w = T ? a.StarIcon : s.StarOutlineIcon;
     function D(e) {
         (e.preventDefault(),
             e.stopPropagation(),
@@ -42,9 +42,9 @@ let p = i.memo(function (e) {
             return () => clearTimeout(e);
         }, [G]),
         (0, n.jsx)(u.m, {
-            text: w,
+            text: v,
             children: (0, n.jsx)(c.D, {
-                "aria-label": w,
+                "aria-label": v,
                 ignoreKeyPress: !0,
                 className: o()(R, m.jj, { [m.wH]: T, [m.TV]: G }),
                 onMouseDown: (e) => e.preventDefault(),
@@ -52,10 +52,10 @@ let p = i.memo(function (e) {
                 onFocus: N,
                 onClick: D,
                 onKeyDown: function (e) {
-                    (e.key === E.dh.ENTER || e.key === E.dh.SPACE) && D(e);
+                    (e.key === h.dh.ENTER || e.key === h.dh.SPACE) && D(e);
                 },
                 onDoubleClick: (e) => e.preventDefault(),
-                children: (0, n.jsx)(v, {
+                children: (0, n.jsx)(w, {
                     color: "currentColor",
                     className: m.Kk,
                     size: "custom",

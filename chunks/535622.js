@@ -2,8 +2,8 @@ var i = n(477900),
     l = n(582128),
     s = n(406810),
     r = n(27232),
-    a = n(369606),
-    o = n(460905),
+    o = n(369606),
+    a = n(460905),
     c = n(413249),
     u = n(141060),
     d = n(687966),
@@ -22,9 +22,9 @@ let I = l.memo(function (e) {
                 case p.R2.FAVORITES:
                     return r.StarIcon;
                 case p.R2.TOP_GUILD_EMOJI:
-                    return a.TrophyIcon;
+                    return o.TrophyIcon;
                 case p.R2.PEOPLE:
-                    return o.ReactionIcon;
+                    return a.ReactionIcon;
                 case p.R2.NATURE:
                     return c.NatureIcon;
                 case p.R2.FOOD:

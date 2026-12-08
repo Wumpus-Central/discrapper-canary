@@ -3,8 +3,8 @@ n(582128);
 var l = n(503698),
     s = n.n(l),
     r = n(206471),
-    a = n(834730),
-    o = n(194261),
+    o = n(834730),
+    a = n(194261),
     c = n(682163),
     u = n(260509),
     d = n(69379);
@@ -27,7 +27,7 @@ n.d(
                     size: I = 40,
                 } = e,
                 A = (0, u.Iv)(r, I, E && g),
-                y = (0, u.Rb)(r);
+                x = (0, u.Rb)(r);
             return (0, i.jsxs)("div", {
                 className: s()(d.Vs, l),
                 children: [
@@ -35,23 +35,23 @@ n.d(
                         className: d.Kk,
                         children:
                             null == A
-                                ? (0, i.jsx)(a.E, {
+                                ? (0, i.jsx)(o.E, {
                                       variant: m,
                                       color: "text-default",
                                       className: d.Hj,
                                       style: {
                                           "--custom-guild-acronym-scale":
                                               ((t = h.filter((e) => c.iu[e] <= I).pop() ?? c.DN.SMOL),
-                                              Math.min(1, ((n = c.s[t])[y.length] ?? n[n.length - 1]) / f)),
+                                              Math.min(1, ((n = c.s[t])[x.length] ?? n[n.length - 1]) / f)),
                                       },
-                                      children: y,
+                                      children: x,
                                   })
                                 : (0, i.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
                     }),
                     p
                         ? (0, i.jsx)("div", {
                               className: d.NE,
-                              children: (0, i.jsx)(o.LockIcon, {
+                              children: (0, i.jsx)(a.LockIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   width: 10,

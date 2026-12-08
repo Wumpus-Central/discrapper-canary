@@ -3,8 +3,8 @@ var i = n(582128),
     l = n(435558),
     s = n.n(l),
     r = n(741918),
-    a = n(118057),
-    o = n(788413),
+    o = n(118057),
+    a = n(788413),
     c = n(23339),
     u = n(319060),
     d = n(60587);
@@ -16,7 +16,7 @@ function f(e) {
             gridNavigatorId: n,
             itemGrid: l,
             itemList: s,
-            onGridNavigatorItemSelect: o,
+            onGridNavigatorItemSelect: a,
             onGridNavigatorPositionChange: c,
         } = e,
         u = i.useRef(!1),
@@ -59,16 +59,16 @@ function f(e) {
         h = i.useCallback(
             (e, t, n) => {
                 let i = d(e, t);
-                null != i && o(i, n);
+                null != i && a(i, n);
             },
-            [d, o],
+            [d, a],
         ),
         {
             dispatch: g,
             getItemProps: E,
             getRowProps: p,
             getContainerProps: I,
-        } = (0, a.A)({
+        } = (0, o.A)({
             navId: n,
             columnCounts: t,
             onDispatch: f,
@@ -76,7 +76,7 @@ function f(e) {
             autoFocusElement: !1,
             useVirtualFocus: !0,
         }),
-        { gridContainerProps: A, handleGridContainerKeyDown: y } = i.useMemo(() => {
+        { gridContainerProps: A, handleGridContainerKeyDown: x } = i.useMemo(() => {
             let e = I();
             return { gridContainerProps: e, handleGridContainerKeyDown: e.onKeyDown };
         }, [I]);
@@ -92,7 +92,7 @@ function f(e) {
             getItemProps: E,
             getRowProps: p,
             gridContainerProps: A,
-            handleGridContainerKeyDown: y,
+            handleGridContainerKeyDown: x,
             isUsingKeyboardNavigation: u,
         }
     );
@@ -122,8 +122,8 @@ n.d(
                     listRef: n,
                     isScrolling: l,
                     searchQuery: r,
-                    scrollOffset: a = 0,
-                    onActiveCategoryIndexChange: o,
+                    scrollOffset: o = 0,
+                    onActiveCategoryIndexChange: a,
                     disableForSearch: c = !0,
                 } = e,
                 u = i.useRef(0),
@@ -146,15 +146,15 @@ n.d(
                                     if (null == t) return;
                                     let i = t.findIndex((n, i) => {
                                             let l = t[i + 1],
-                                                s = e + a >= n.offset.top,
-                                                r = null != l && e + a < l.offset.top;
+                                                s = e + o >= n.offset.top,
+                                                r = null != l && e + o < l.offset.top;
                                             return (null != l && !s && !r) || (s && r) || (s && null == l);
                                         }),
                                         l = -1 === i ? 0 : i;
-                                    d.current !== l && o(l);
+                                    d.current !== l && a(l);
                                 })));
                         }, 0),
-                    [r, n, a, o, c],
+                    [r, n, o, a, c],
                 );
             return i.useCallback(
                 (e) => {
@@ -170,7 +170,7 @@ n.d(
                     expressionsListRef: l,
                     store: s,
                     gridNavigatorId: r,
-                    onSelectItem: a,
+                    onSelectItem: o,
                 } = e,
                 {
                     gridDispatch: c,
@@ -184,7 +184,7 @@ n.d(
                     gridNavigatorId: r,
                     itemGrid: n,
                     itemList: l,
-                    onGridNavigatorItemSelect: a,
+                    onGridNavigatorItemSelect: o,
                     onGridNavigatorPositionChange: s.setInspectedExpressionPosition,
                 });
             return (
@@ -195,7 +195,7 @@ n.d(
                             (e) => {
                                 if (null == e) return;
                                 let { columnIndex: t, rowIndex: n, source: i } = e;
-                                i !== d.t.GRID_NAVIGATOR_EVENT && c({ type: o.n.SET_FOCUSED_POSITION, x: t, y: n });
+                                i !== d.t.GRID_NAVIGATOR_EVENT && c({ type: a.n.SET_FOCUSED_POSITION, x: t, y: n });
                             },
                         ),
                     [c, s],
@@ -215,13 +215,13 @@ n.d(
                     containerWidth: n,
                     showingEmptyState: l,
                     listPaddingLeft: r = m,
-                    listScrollbarWidth: a = 8,
+                    listScrollbarWidth: o = 8,
                 } = e,
-                [o, c] = i.useState(void 0),
+                [a, c] = i.useState(void 0),
                 u = i.useCallback(() => {
                     if (null == t.current) return null;
-                    c(t.current.offsetWidth - r - a);
-                }, [t, r, a]);
+                    c(t.current.offsetWidth - r - o);
+                }, [t, r, o]);
             return (
                 i.useLayoutEffect(() => {
                     u();
@@ -230,7 +230,7 @@ n.d(
                     let e = s().debounce(u, 250);
                     return (window.addEventListener("resize", e), () => window.removeEventListener("resize", e));
                 }, [u]),
-                o
+                a
             );
         },
         se: function (e) {
@@ -240,12 +240,12 @@ n.d(
                 gridWidth: l = 0,
                 listPaddingRight: s = 0,
                 itemNodeWidth: r,
-                itemNodeMargin: a = 0,
+                itemNodeMargin: o = 0,
             } = e;
             return i.useMemo(() => {
-                let e = Math.max(1, Math.floor((l - s + a) / (r + a))),
-                    i = Math.floor(Math.max(a, (l - s - r * e) / (e - 1))),
-                    o = [],
+                let e = Math.max(1, Math.floor((l - s + o) / (r + o))),
+                    i = Math.floor(Math.max(o, (l - s - r * e) / (e - 1))),
+                    a = [],
                     c = [],
                     u = [],
                     d = 0,
@@ -261,7 +261,7 @@ n.d(
                                 for (let s = 0; s < l; s++) {
                                     let l = s * e,
                                         r = l + e,
-                                        a = t
+                                        o = t
                                             .slice(l, r)
                                             .map((e, t) => ({
                                                 item: e,
@@ -271,7 +271,7 @@ n.d(
                                                 visibleRowIndex: f,
                                                 category: n,
                                             }));
-                                    (i || (f++, u.push(a), o.push(a.length)), d++);
+                                    (i || (f++, u.push(o), a.push(o.length)), d++);
                                 }
                                 m++;
                             })(i.items, i.categoryInfo.type, n?.has(`${i.key}`) ?? !1);
@@ -279,11 +279,11 @@ n.d(
                     expressionsGrid: u,
                     rowCount: d,
                     rowCountBySection: c,
-                    columnCounts: o,
+                    columnCounts: a,
                     gutterWidth: i,
                     maxColumns: e,
                 };
-            }, [t, n, l, a, r, s]);
+            }, [t, n, l, o, r, s]);
         },
     },
 );

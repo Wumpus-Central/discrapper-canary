@@ -2,8 +2,8 @@ var i = n(477900),
     l = n(582128),
     s = n(503698),
     r = n.n(s),
-    a = n(939249),
-    o = n(834730),
+    o = n(939249),
+    a = n(834730),
     c = n(847374),
     u = n(650583),
     d = n(628095);
@@ -27,7 +27,7 @@ let m = "data-expression-section-heading",
             style: g,
             [m]: !0,
             children: [
-                (0, i.jsxs)(a.D, {
+                (0, i.jsxs)(o.D, {
                     onClick: I,
                     onKeyDown: (e) => {
                         e.key !== u.dh.ESCAPE && e.stopPropagation();
@@ -37,7 +37,7 @@ let m = "data-expression-section-heading",
                     "aria-label": A,
                     children: [
                         null != E && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: E }),
-                        (0, i.jsx)(o.E, {
+                        (0, i.jsx)(a.E, {
                             tag: "span",
                             variant: "body-sm/semibold",
                             color: "none",

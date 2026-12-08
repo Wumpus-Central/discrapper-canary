@@ -1,7 +1,7 @@
 var i = t(582128),
     l = t(462180),
-    s = t(465532),
-    r = t(138399),
+    r = t(465532),
+    s = t(138399),
     a = t(608299),
     o = t(23658),
     d = t(425059),
@@ -32,19 +32,19 @@ t.d(
                     useDefaultThreadName: x,
                 } = e,
                 I = i.useCallback((e, n, t, i) => {
-                    r.A.sendMessage(e.id, u.Ay.parse(e, t), void 0, {
+                    s.A.sendMessage(e.id, u.Ay.parse(e, t), void 0, {
                         eagerDispatch: !1,
                         location: p.Hx.THREAD_CREATION,
                         stickerIds: i,
                         attachmentsToUpload: n,
-                        onAttachmentUploadError: (i, l, r, d) => {
+                        onAttachmentUploadError: (i, l, s, d) => {
                             ((0, o.openUploadError)({
                                 title: g.intl.string(g.t.B3vFdU),
                                 help: d?.message ?? g.intl.string(g.t.zMEjJg),
                             }),
                                 "" !== t &&
                                     "" === h.A.getDraft(e.id, h.C.FirstThreadMessage) &&
-                                    s.A.saveDraft(e.id, t, h.C.FirstThreadMessage),
+                                    r.A.saveDraft(e.id, t, h.C.FirstThreadMessage),
                                 0 === A.A.getUploadCount(e.id, h.C.FirstThreadMessage) &&
                                     a.A.setUploads({ channelId: e.id, uploads: n, draftType: h.C.FirstThreadMessage }));
                         },

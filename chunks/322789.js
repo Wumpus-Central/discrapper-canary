@@ -6,13 +6,13 @@ if (221552 == t.j) var a = t(939249);
 if (221552 == t.j) var c = t(414499);
 if (221552 == t.j) var d = t(646514);
 if (221552 == t.j) var o = t(834730);
-if (221552 == t.j) var x = t(805251);
-var m = t(359549),
-    u = t(627363),
+if (221552 == t.j) var u = t(805251);
+var x = t(359549),
+    m = t(627363),
     j = t(263775),
     _ = t(409626),
-    h = t(692969),
-    p = t(932413),
+    p = t(692969),
+    h = t(932413),
     A = t(100663),
     g = t(964195),
     E = t(325158),
@@ -34,19 +34,19 @@ let R = [C.iq, C.Zc, C.Xy, C.$X, C.tR, C.K7, C.fg, C.sp, C.MK],
                           channel: t,
                           selected: l,
                           hovered: D,
-                          isFirstApplicationOccurrence: W,
-                          trackRankingItemInteraction: k,
+                          isFirstApplicationOccurrence: M,
+                          trackRankingItemInteraction: W,
                       } = e,
-                      { largeImage: M } = (0, E.nO)({
+                      { largeImage: k } = (0, E.nO)({
                           entry: i,
                           showCoverImage: !1,
                           trackingSource: "memberlist_gaming_content_row",
                       }),
-                      { data: b } = (0, u.YY)(i.extra.application_id),
-                      S = (0, m.JC)(b) && W,
-                      O = S ? [s.M.CLOUD_PLAY_NEW_BADGE] : [],
+                      { data: S } = (0, m.YY)(i.extra.application_id),
+                      b = (0, x.JC)(S) && M,
+                      O = b ? [s.M.CLOUD_PLAY_NEW_BADGE] : [],
                       [U] = (0, j.kn)(O),
-                      Z = (0, h.A)(
+                      Z = (0, p.A)(
                           {
                               location: "Member List Activity Card",
                               applicationId: i.extra.application_id,
@@ -54,22 +54,22 @@ let R = [C.iq, C.Zc, C.Xy, C.$X, C.tR, C.K7, C.fg, C.sp, C.MK],
                               trackEntryPointImpression: !0,
                               sourceUserId: i.author_id,
                           },
-                          { onOpened: () => k(y.PA.OPENED_GAME_PROFILE) },
+                          { onOpened: () => W(y.PA.OPENED_GAME_PROFILE) },
                       ),
-                      B = G.intl.formatToPlainString(G.t["9sZWVp"], { gameName: i.extra.game_name }),
-                      T = (0, n.jsx)(v.V, {
-                          alt: M?.text ?? M?.alt,
-                          src: M?.src,
+                      T = G.intl.formatToPlainString(G.t["9sZWVp"], { gameName: i.extra.game_name }),
+                      B = (0, n.jsx)(v.V, {
+                          alt: k?.text ?? k?.alt,
+                          src: k?.src,
                           size: 48,
                           className: P.xn,
-                          showTooltip: M?.text != null,
+                          showTooltip: k?.text != null,
                       }),
                       V = (0, n.jsx)(N.ZB, { children: i.extra.game_name });
                   return (0, n.jsxs)(N.Zp, {
                       selected: l,
                       usesCardRows: !0,
                       children: [
-                          (0, n.jsx)(p.A, {
+                          (0, n.jsx)(h.A, {
                               applicationId: i.extra.application_id,
                               questContent: r.u.MEMBERS_LIST_CARD,
                               children: (e) =>
@@ -94,14 +94,14 @@ let R = [C.iq, C.Zc, C.Xy, C.$X, C.tR, C.K7, C.fg, C.sp, C.MK],
                                               ? (0, n.jsx)(a.D, {
                                                     className: f.vi,
                                                     onClick: Z,
-                                                    "aria-label": B,
-                                                    children: T,
+                                                    "aria-label": T,
+                                                    children: B,
                                                 })
-                                              : T,
+                                              : B,
                                       ],
                                   }),
                           }),
-                          S &&
+                          b &&
                               (0, n.jsxs)(n.Fragment, {
                                   children: [
                                       (0, n.jsx)(N.ik, {}),
@@ -123,7 +123,7 @@ let R = [C.iq, C.Zc, C.Xy, C.$X, C.tR, C.K7, C.fg, C.sp, C.MK],
                                                   ],
                                               }),
                                               U === s.M.CLOUD_PLAY_NEW_BADGE &&
-                                                  (0, n.jsx)(x.E, { type: "new", variant: "primary" }),
+                                                  (0, n.jsx)(u.E, { type: "new", variant: "primary" }),
                                           ],
                                       }),
                                   ],
@@ -137,7 +137,7 @@ let R = [C.iq, C.Zc, C.Xy, C.$X, C.tR, C.K7, C.fg, C.sp, C.MK],
                                   className: f.AB,
                                   compactViewMore: !0,
                                   onClickViewMore: () => {
-                                      (k(y.PA.APPLICATION_WIDGET_PREVIEW_VIEW_MORE),
+                                      (W(y.PA.APPLICATION_WIDGET_PREVIEW_VIEW_MORE),
                                           (0, A.openUserProfileModal)({
                                               userId: i.author_id,
                                               tabSection: w.RP.WIDGETS,

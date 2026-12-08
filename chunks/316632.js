@@ -8,5 +8,5 @@ t.exports = {
     ax: "nitroWheel_KxXBlr",
     h_: "description_KxXBlr",
     lO: "cta_KxXBlr",
-    xF: "subscribeButton_KxXBlr " + s(954251).x,
+    xF: "subscribeButton_KxXBlr " + n(954251).x,
 };

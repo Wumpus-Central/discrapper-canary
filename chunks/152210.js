@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(915089),
     x = n(462446),
     S = n(750506),
-    E = n(513609),
-    y = n(71393),
+    y = n(513609),
+    E = n(71393),
     C = n(597184),
     A = n(105330),
     I = n(265431),
@@ -28,8 +28,8 @@ var l = n(477900),
     j = n(576705),
     _ = n(351906),
     R = n(287809),
-    O = n(31498),
-    w = n(116903),
+    w = n(31498),
+    O = n(116903),
     P = n(741918),
     L = n(267102),
     M = n(652215),
@@ -43,11 +43,11 @@ function W(e) {
         { ref: r, ...W } = e,
         { channel: G, type: B, editorHeight: K, onVisibilityChange: H, editorScrollerRef: z, barsHeight: q } = W,
         Q = (0, g.GV)(),
-        $ = (0, o.bG)([y.A], () => y.A.getGuild(G.guild_id) ?? null, [G.guild_id]),
+        $ = (0, o.bG)([E.A], () => E.A.getGuild(G.guild_id) ?? null, [G.guild_id]),
         Z = i.useRef(null),
         [X, Y, J] = (function (e, t, n) {
             let { channel: l, type: r } = e,
-                [s, a] = i.useState(() => (0, O.Ur)()),
+                [s, a] = i.useState(() => (0, w.Ur)()),
                 u = (0, I.A)(),
                 c = (0, o.bG)([k.Ay, R.default], () => {
                     let e = R.default.getCurrentUser();
@@ -93,7 +93,7 @@ function W(e) {
                             (u.setFocus(e.toString()), r?.(e));
                         }
                     }
-                    let u = (0, w.Ay)({
+                    let u = (0, O.Ay)({
                             id: t,
                             isEnabled: l.isVisible,
                             orientation: P.Gl.VERTICAL,
@@ -120,14 +120,14 @@ function W(e) {
                 })({ navId: "channel-autocomplete", scrollerRef: n, state: s, onFocus: (e) => A.setSelectedIndex(e) }),
                 x = e.editorRef.current?.getCurrentWord(),
                 S = e.editorRef.current?.getSlateEditor(),
-                E = null;
-            null != S && (E = T.VW.getSelectedParentOfType(S, O.mk)?.[0] ?? null);
-            let y = {
+                y = null;
+            null != S && (y = T.VW.getSelectedParentOfType(S, w.mk)?.[0] ?? null);
+            let E = {
                     ...e,
                     navigator: g,
                     activeCommand: m,
                     activeCommandOption: f,
-                    activeInlineAutocompleteInput: E,
+                    activeInlineAutocompleteInput: y,
                     canMentionUsers: r.users?.allowMentioning ?? !1,
                     canMentionEveryone: d,
                     hidePersonalInformation: h,
@@ -145,10 +145,10 @@ function W(e) {
                             ? (0, b.AA)({ [f.name]: e.editorRef.current?.getCurrentCommandOptionValue() ?? [] }, f.name)
                             : "",
                 },
-                [A] = i.useState(() => new O.Ay(y));
+                [A] = i.useState(() => new w.Ay(E));
             return (
                 i.useEffect(() => {
-                    A.updateProps(y);
+                    A.updateProps(E);
                 }),
                 i.useImperativeHandle(t, () => A, [A]),
                 i.useEffect(() => () => A.unmount(), [A]),
@@ -179,7 +179,7 @@ function W(e) {
                 [s, A, g]
             );
         })({ ...W, guild: $ }, r, Z),
-        ee = B.autocomplete?.forceChatLayer ? E.Ay : S.Ay,
+        ee = B.autocomplete?.forceChatLayer ? y.Ay : S.Ay,
         et = i.useMemo(() => {
             if (!X.isVisible || X.query?.type !== C.DB.MENTIONS) return null;
             let e = X.query.results.users;

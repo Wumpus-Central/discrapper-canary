@@ -15,8 +15,8 @@ var l = n(582128),
     g = n(620632),
     x = n(73153),
     S = n(463347),
-    E = n(125831),
-    y = n(652215),
+    y = n(125831),
+    E = n(652215),
     C = n(805143),
     A = n(194567),
     I = n(980504),
@@ -69,7 +69,7 @@ function _(e) {
         k = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         j = (0, i.bG)([d.default], () => d.default.getCurrentUser()),
         _ = m.Ay.isPremium(j, b.PremiumTypes.TIER_2),
-        [R, O, w, P] = (0, i.yK)([f.A], () => [
+        [R, w, O, P] = (0, i.yK)([f.A], () => [
             f.A.getSounds(),
             f.A.getFavorites(),
             f.A.getFrequentlyUsedSoundIds(),
@@ -102,8 +102,8 @@ function _(e) {
                 ...[...M, "0"].flatMap((e) => (R.get(e) ?? I.pD).map((e) => e.soundId)),
                 ...n.map((e) => e.soundId),
             ]);
-            return w.filter((t) => !O.has(t) && e.has(t)).slice(0, 3);
-        }, [w, O, R, M, n]),
+            return O.filter((t) => !w.has(t) && e.has(t)).slice(0, 3);
+        }, [O, w, R, M, n]),
         G = (0, i.bG)([c.Ay, a.A, o.A], () => {
             let e = c.Ay.getVoiceChannelId(),
                 t = null != e ? a.A.getChannel(e) : null;
@@ -118,12 +118,12 @@ function _(e) {
                 let { topSoundsTTL: e } = n;
                 if (null == e || Date.now() < e) return;
             }
-            E.A.getIsFetching(e) ||
+            y.A.getIsFetching(e) ||
                 ((t = e),
                 (0, S.tZ)(t) ||
                     (x.h.dispatch({ type: "TOP_SOUNDBOARD_SOUNDS_FETCH", guildId: t }),
                     g.Bo.get({
-                        url: y.Rsh.TOP_SOUNDBOARD_SOUNDS_FOR_GUILD(t),
+                        url: E.Rsh.TOP_SOUNDBOARD_SOUNDS_FOR_GUILD(t),
                         oldFormErrors: !0,
                         rejectWithError: !0,
                     }).then(
@@ -174,7 +174,7 @@ function _(e) {
                   sections: i,
                   guildIds: M,
                   allSounds: R,
-                  potentialSoundIdsForSection: Array.from(O),
+                  potentialSoundIdsForSection: Array.from(w),
                   sectionType: p.Cx.FAVORITES,
                   sortSoundsFn: A.XP,
                   additionalSounds: n,
@@ -236,9 +236,9 @@ function _(e) {
                   categories: i,
                   availableSounds: Array.from(R.values()).flat(),
                   isFetching: P,
-                  soundCounts: { favoriteSoundCount: O.size, unlockedCustomSoundCount: e, lockedCustomSoundCount: l },
+                  soundCounts: { favoriteSoundCount: w.size, unlockedCustomSoundCount: e, lockedCustomSoundCount: l },
               });
-    }, [M, R, O, !0, V, F, t, U, D, k, P, _, L, W, G, K, n]);
+    }, [M, R, w, !0, V, F, t, U, D, k, P, _, L, W, G, K, n]);
 }
 function R(e, t, n) {
     return l.useMemo(

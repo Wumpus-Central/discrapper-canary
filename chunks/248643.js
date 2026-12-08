@@ -1,8 +1,8 @@
 var l = n(477900),
     s = n(582128),
     a = n(453771),
-    r = n(619517),
-    i = n(153440);
+    i = n(619517),
+    r = n(153440);
 n(739034);
 var o = n(792996);
 class c extends s.Component {
@@ -20,8 +20,8 @@ class c extends s.Component {
             downloadable: p = !0,
             volume: f,
             autoPlay: g,
-            autoMute: C,
-            responsive: A,
+            autoMute: A,
+            responsive: C,
             mediaLayoutType: x,
             mimeType: E,
             renderOverlayContent: j,
@@ -43,39 +43,39 @@ class c extends s.Component {
             videoRef: P,
             mediaPlayerRef: U,
             initialTimeSec: F,
-            alt: B = o.intl.string(o.t.FlNoSV),
-            ...H
+            alt: V = o.intl.string(o.t.FlNoSV),
+            ...B
         } = this.props;
-        return (0, l.jsx)(r.A, {
-            alt: B,
+        return (0, l.jsx)(i.A, {
+            alt: V,
             className: n,
             src: c,
-            ...H,
-            minWidth: i.Ay.minWidth,
-            minHeight: i.Ay.minHeight,
+            ...B,
+            minWidth: r.Ay.minWidth,
+            minHeight: r.Ay.minHeight,
             shouldLink: !1,
             shouldAnimate: !1,
             mediaLayoutType: x,
-            responsive: A,
+            responsive: C,
             children: (n) => {
                 let {
-                    src: r,
+                    src: i,
                     size: { width: o, height: c },
                 } = n;
-                return (0, l.jsx)(i.Ay, {
+                return (0, l.jsx)(r.Ay, {
                     ref: U,
-                    alt: B,
+                    alt: V,
                     className: s,
                     forceExternal: !((d <= 6016 && m <= 3384) || (d <= 3384 && m <= 6016)),
                     src: e,
-                    poster: r,
+                    poster: i,
                     width: o,
                     height: c,
-                    responsive: A,
+                    responsive: C,
                     volume: f,
                     autoPlay: g ?? !1,
-                    autoMute: C ?? !1,
-                    type: i.Ay.Types.VIDEO,
+                    autoMute: A ?? !1,
+                    type: r.Ay.Types.VIDEO,
                     mediaLayoutType: x,
                     fileName: u,
                     fileSize: null == t ? void 0 : (0, a.Hb)(t),

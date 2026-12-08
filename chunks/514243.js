@@ -6,11 +6,11 @@ var n = t(477900),
     c = t(868065),
     d = t(804779);
 let o = [a.zi, a.Rq],
-    x =
+    u =
         221552 == t.j
             ? l.memo(function (e) {
                   let { entry: i, channel: t, selected: l } = e,
-                      { largeImage: x } = (0, r.nO)({ entry: i, trackingSource: "memberlist_watch_content_row" });
+                      { largeImage: u } = (0, r.nO)({ entry: i, trackingSource: "memberlist_watch_content_row" });
                   return (0, n.jsxs)(c.Zp, {
                       selected: l,
                       children: [
@@ -24,9 +24,9 @@ let o = [a.zi, a.Rq],
                                   }),
                               ],
                           }),
-                          (0, n.jsx)(s.V, { src: x?.src, size: 48, className: d.xn, alt: x?.alt }),
+                          (0, n.jsx)(s.V, { src: u?.src, size: 48, className: d.xn, alt: u?.alt }),
                       ],
                   });
               })
             : null;
-t.d(i, {}, { A: x, R: o });
+t.d(i, {}, { A: u, R: o });

@@ -15,8 +15,8 @@ var l = n(626551),
     g = n(818948),
     x = n(323350),
     S = n(35277),
-    E = n(339200),
-    y = n(551483),
+    y = n(339200),
+    E = n(551483),
     C = n(891031),
     A = n(611818);
 let I = new o.Vy("withCodeBlocks"),
@@ -63,7 +63,7 @@ function v(e) {
                     })(e, n, t);
                 let l = [],
                     i = null;
-                for (let t of E.VW.blocks(e))
+                for (let t of y.VW.blocks(e))
                     ((i = (function (e, t, n, l, i) {
                         let r = (function (e) {
                                 let t,
@@ -73,13 +73,13 @@ function v(e) {
                                     r = /\\|```/g;
                                 for (let e = 0; e < n.children.length; e++) {
                                     let s = n.children[e];
-                                    if (E.l5.isText(s))
+                                    if (y.l5.isText(s))
                                         for (r.lastIndex = 0; null != (t = r.exec(s.text));) {
                                             if ("\\" === t[0]) {
                                                 r.lastIndex += 1;
                                                 continue;
                                             }
-                                            i.push({ path: E.PW.child(l, e), offset: t.index });
+                                            i.push({ path: y.PW.child(l, e), offset: t.index });
                                         }
                                 }
                                 return i;
@@ -88,7 +88,7 @@ function v(e) {
                             a = r[r.length - 1],
                             o = null;
                         if (null != a) {
-                            let [t] = E.VW.node(e, a.path);
+                            let [t] = y.VW.node(e, a.path);
                             o = t.text.substring(a.offset + 3);
                         }
                         let u = n && null != s,
@@ -146,9 +146,9 @@ function v(e) {
                                 i = !1;
                                 try {
                                     (p.o.withoutSaving(e, () => {
-                                        E.VW.withoutNormalizing(e, r);
+                                        y.VW.withoutNormalizing(e, r);
                                     }),
-                                        (n = E.VW.richValue(e)));
+                                        (n = y.VW.richValue(e)));
                                 } catch (e) {
                                     I.warn("error applying syntax highlighting to editor", e);
                                 }
@@ -158,11 +158,11 @@ function v(e) {
     return (
         (e.onChange = () => {
             let i = (0, g.Sd)(e);
-            ((E.VW.richValue(e) !== n || i !== l) &&
+            ((y.VW.richValue(e) !== n || i !== l) &&
                 (p.o.withoutSaving(e, () => {
-                    E.VW.withoutNormalizing(e, r);
+                    y.VW.withoutNormalizing(e, r);
                 }),
-                (n = E.VW.richValue(e)),
+                (n = y.VW.richValue(e)),
                 (l = i)),
                 t());
         }),
@@ -223,7 +223,7 @@ function k(e, t) {
                                 g = _.get(p);
                             if (null === g) return null;
                             if (null != g && g.length === n) {
-                                for (let e of w.get(p) ?? []) l?.(e, u);
+                                for (let e of O.get(p) ?? []) l?.(e, u);
                                 return g;
                             }
                             if (R.has(p)) return null;
@@ -233,12 +233,12 @@ function k(e, t) {
                                 );
                                 if (null == t) return (_.set(p, null), null);
                                 if (((i = t.spans), null != l && t.missingInjections.length > 0)) {
-                                    let e = w.get(p);
+                                    let e = O.get(p);
                                     for (let n of (null == e &&
-                                        O(p) &&
+                                        w(p) &&
                                         ((e = t.missingInjections),
                                         !(async function (e, t, n) {
-                                            (w.set(e, t), await (0, h.jr)(t, n), w.delete(e));
+                                            (O.set(e, t), await (0, h.jr)(t, n), O.delete(e));
                                         })(p, e, u)),
                                     e ?? []))
                                         l(n, u);
@@ -313,8 +313,8 @@ function k(e, t) {
 let j = { max: 250, maxAge: +m.A.Millis.MINUTE, updateAgeOnGet: !0 },
     _ = new (r())(j),
     R = new (r())(j),
-    O = (0, u.Gn)(),
-    w = new Map();
+    w = (0, u.Gn)(),
+    O = new Map();
 (0, h.cP)(() => {
     _.reset();
 });
@@ -325,13 +325,13 @@ function L(e, t) {
 }
 function M(e, t) {
     let n = 0;
-    for (let l of E.VW.nodes(e, {
-        at: { anchor: { path: y.fP, offset: 0 }, focus: t },
+    for (let l of y.VW.nodes(e, {
+        at: { anchor: { path: E.fP, offset: 0 }, focus: t },
         mode: "lowest",
-        match: (e) => E.l5.isText(e),
+        match: (e) => y.l5.isText(e),
     })) {
         let e = l[0].text;
-        E.PW.equals(l[1], t.path) && (e = e.substring(0, t.offset));
+        y.PW.equals(l[1], t.path) && (e = e.substring(0, t.offset));
         let i = e.match(/```/g);
         n += i?.length ?? 0;
     }
@@ -339,6 +339,6 @@ function M(e, t) {
 }
 function D(e) {
     if (null == e.selection) return !1;
-    let t = E.ZF.start(e.selection);
+    let t = y.ZF.start(e.selection);
     return M(e, t);
 }

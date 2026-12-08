@@ -19,39 +19,39 @@ t.d(
                     size: t,
                     constrain: n = "height",
                     className: L,
-                    alt: p,
-                    fallbackSrc: x,
-                    "aria-hidden": f,
-                    showTooltip: g = !1,
+                    alt: E,
+                    fallbackSrc: A,
+                    "aria-hidden": p,
+                    showTooltip: x = !1,
                 } = e,
                 v = (0, h.Ay)(),
-                m = `${t}px`,
-                [w, A] = l.useState(!1),
-                [M, j] = l.useState(!1),
-                R = null == x || M;
-            if (null == C || (w && R))
+                f = `${t}px`,
+                [g, m] = l.useState(!1),
+                [w, N] = l.useState(!1),
+                _ = null == A || w;
+            if (null == C || (g && _))
                 return (0, i.jsx)(s.UnknownGameIcon, {
                     size: "custom",
                     width: "100%",
                     height: "100%",
                     color: (0, r.M)(v) ? a.A.colors.WHITE : a.A.colors.BLACK,
-                    style: { maxWidth: m },
+                    style: { maxWidth: f },
                     className: o()(u.f, L),
                 });
-            let V = "height" === n ? { maxWidth: m, height: m } : { maxWidth: m, minHeight: m };
+            let I = "height" === n ? { maxWidth: f, height: f } : { maxWidth: f, minHeight: f };
             return (0, i.jsx)(
                 d.m,
                 {
-                    "aria-label": p,
-                    __unsupportedReactNodeAsText: p,
-                    shouldShow: g,
+                    "aria-label": E,
+                    __unsupportedReactNodeAsText: E,
+                    shouldShow: x,
                     children: (0, i.jsx)("img", {
-                        style: V,
+                        style: I,
                         className: o()(u.f, L),
-                        src: w && null != x ? x : C,
-                        "aria-hidden": f,
-                        alt: p ?? (f ? void 0 : c.intl.string(c.t["2B/phM"])),
-                        onError: (e) => (w ? j(!0) : A(!0)),
+                        src: g && null != A ? A : C,
+                        "aria-hidden": p,
+                        alt: E ?? (p ? void 0 : c.intl.string(c.t["2B/phM"])),
+                        onError: (e) => (g ? N(!0) : m(!0)),
                     }),
                 },
                 "content-image",

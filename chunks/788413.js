@@ -7,7 +7,7 @@ var i,
 function r(e, t) {
     return Number.isNaN(e) ? t : Number.isNaN(t) ? e : Math.max(e, t);
 }
-function a(e, t) {
+function o(e, t) {
     return Number.isNaN(e) ? t : Number.isNaN(t) ? e : Math.min(e, t);
 }
 n.d(
@@ -20,23 +20,23 @@ n.d(
                     let n;
                     return (
                         (n = r(0, e.focusedY - 1)),
-                        { ...e, focusedX: a(e.columnCounts[n] - 1, e.focusedX), focusedY: n }
+                        { ...e, focusedX: o(e.columnCounts[n] - 1, e.focusedX), focusedY: n }
                     );
                 case l.X2.NAVIGATE_DOWN:
                     let i;
                     return (
-                        (i = a(e.focusedY + 1, e.columnCounts.length - 1)),
-                        { ...e, focusedX: a(e.columnCounts[i] - 1, e.focusedX), focusedY: i }
+                        (i = o(e.focusedY + 1, e.columnCounts.length - 1)),
+                        { ...e, focusedX: o(e.columnCounts[i] - 1, e.focusedX), focusedY: i }
                     );
                 case l.X2.NAVIGATE_RIGHT:
-                    let s, o, c;
+                    let s, a, c;
                     return (
-                        (o = (s =
+                        (a = (s =
                             e.focusedY !== e.columnCounts.length - 1 && e.focusedX + 1 === e.columnCounts[e.focusedY])
                             ? 0
-                            : a(e.focusedX + 1, e.columnCounts[e.focusedY] - 1)),
+                            : o(e.focusedX + 1, e.columnCounts[e.focusedY] - 1)),
                         (c = s ? e.focusedY + 1 : e.focusedY),
-                        { ...e, focusedX: o, focusedY: c }
+                        { ...e, focusedX: a, focusedY: c }
                     );
                 case l.X2.NAVIGATE_LEFT:
                     let u, d, m;
@@ -57,19 +57,19 @@ n.d(
                 case "UPDATE_COLUMN_COUNTS":
                     return (function (e, t) {
                         let { columnCounts: n } = t,
-                            i = a(r(0, n.length - 1), e.focusedY);
+                            i = o(r(0, n.length - 1), e.focusedY);
                         return {
                             ...e,
                             columnCounts: n,
-                            focusedX: a(null == n[i] ? 0 : n[i] - 1, e.focusedX),
+                            focusedX: o(null == n[i] ? 0 : n[i] - 1, e.focusedX),
                             focusedY: i,
                         };
                     })(e, t);
                 case "SET_FOCUSED_POSITION":
                     return (function (e, t) {
                         let { x: n, y: i } = t,
-                            l = r(0, a(i, e.columnCounts.length - 1));
-                        return { ...e, focusedX: r(0, a(n, e.columnCounts[l] - 1)), focusedY: l };
+                            l = r(0, o(i, e.columnCounts.length - 1));
+                        return { ...e, focusedX: r(0, o(n, e.columnCounts[l] - 1)), focusedY: l };
                     })(e, t);
                 case l.X2.SELECT_FOCUSED_ITEM:
                     break;

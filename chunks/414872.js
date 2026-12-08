@@ -2,8 +2,8 @@ var i = n(477900),
     l = n(582128),
     s = n(503698),
     r = n.n(s),
-    a = n(855986),
-    o = n(554146),
+    o = n(855986),
+    a = n(554146),
     c = n(366010),
     u = n(194261),
     d = n(604121),
@@ -44,9 +44,9 @@ n.d(
             });
         },
         a: function () {
-            let e = (0, a.bG)([g.Ay], () => g.Ay.useReducedMotion),
-                [t, s] = (0, E.kn)([o.M.TRIAL_NUX_EMOJI_PICKER]),
-                c = t === o.M.TRIAL_NUX_EMOJI_PICKER;
+            let e = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
+                [t, s] = (0, E.kn)([a.M.TRIAL_NUX_EMOJI_PICKER]),
+                c = t === a.M.TRIAL_NUX_EMOJI_PICKER;
             return (
                 l.useEffect(
                     () => () => {

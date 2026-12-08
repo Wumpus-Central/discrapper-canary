@@ -2,8 +2,8 @@ var i = n(435558),
     l = n(115560),
     s = n(776231),
     r = n(716365),
-    a = n(998304),
-    o = n(297494);
+    o = n(998304),
+    a = n(297494);
 let c = (0, i.memoize)(
     (e, t, n, i) =>
         new Promise((e) => {
@@ -14,7 +14,7 @@ let c = (0, i.memoize)(
                     let t = 32 * (0, s.mZ)(),
                         r = JSON.stringify(n);
                     if (
-                        (null != i && (r = (0, o.v)(r, (0, a.E2)(i))),
+                        (null != i && (r = (0, a.v)(r, (0, o.E2)(i))),
                         (l.width === t && l.height === t) || (0 === l.width && 0 === l.height))
                     )
                         e(JSON.parse(r));
@@ -37,9 +37,9 @@ n.d(
     {},
     {
         e: function (e, t, n, i) {
-            let { emojiSize: s, key: a, messageId: o } = i ?? {},
+            let { emojiSize: s, key: o, messageId: a } = i ?? {},
                 c = (0, r.Br)(e, null != s ? 2 * s : void 0);
-            return { channelId: n, messageId: o, emoji: e, animationId: (0, l.A)(), url: c, key: a, color: t };
+            return { channelId: n, messageId: a, emoji: e, animationId: (0, l.A)(), url: c, key: o, color: t };
         },
         f: c,
     },

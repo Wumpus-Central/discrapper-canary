@@ -14,8 +14,8 @@ var l = n(477900),
     g = n(676279),
     x = n(448645),
     S = n(652215),
-    E = n(682901),
-    y = n(792996),
+    y = n(682901),
+    E = n(792996),
     C = n(876708),
     A = n(642313);
 n.d(
@@ -27,20 +27,20 @@ n.d(
                     onClose: t,
                     analyticsLocations: n,
                     showBetaBadge: r = !1,
-                    upsellType: I = E.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
+                    upsellType: I = y.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
                     location: b,
                     ...N
                 } = e,
                 v = (0, g.TM)() ? C.A : A.A,
                 { analyticsLocations: T } = (0, o.Ay)(n, a.A.PREMIUM_UPSELL),
-                k = I === E.e.SOUND_PICKER_SOUND_CLICKED;
+                k = I === y.e.SOUND_PICKER_SOUND_CLICKED;
             (0, s.Ay)(() => {
                 (p.default.track(S.HAw.PREMIUM_UPSELL_VIEWED, {
                     type: I,
                     is_external: !0,
                     ...(null != b ? { location: b } : { location_section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL }),
                     location_stack: T,
-                    sku_id: x.Ay.getSkuIdForPremiumType(E.PremiumTypes.TIER_2),
+                    sku_id: x.Ay.getSkuIdForPremiumType(y.PremiumTypes.TIER_2),
                     voice_guild_id: f.A.getGuildId() ?? null,
                 }),
                     (0, c.sq)(S.U7l.PREMIUM_UPSELL_VIEWED, T, () => (0, d.uq)(I)));
@@ -57,15 +57,15 @@ n.d(
             return (0, l.jsx)(o.f5, {
                 value: k ? n : T,
                 children: (0, l.jsx)(h.A, {
-                    title: y.intl.string(y.t.jGDYF0),
-                    subtitle: y.intl.string(y.t["grL/hg"]),
+                    title: E.intl.string(E.t.jGDYF0),
+                    subtitle: E.intl.string(E.t["grL/hg"]),
                     graphic: { type: "video", src: v, loop: !0, loopAt: 5 },
                     badgeType: r ? "beta" : null,
                     badgeVariant: r ? "primary" : void 0,
                     premiumModalAnalyticsLocation: k
                         ? { section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL, object: S.ZSU.BUTTON_CTA }
                         : void 0,
-                    secondaryCTA: y.intl.string(y.t.ZnqyZ2),
+                    secondaryCTA: E.intl.string(E.t.ZnqyZ2),
                     onSecondaryClick: j,
                     onClose: t,
                     ...N,

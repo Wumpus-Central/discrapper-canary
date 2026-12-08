@@ -16,7 +16,7 @@ async function h(e, t, h) {
         g = null != e.selection ? i.KE.rangeRef(e, e.selection) : null,
         x = o.AS.isType(m, "timestampMentionInput"),
         S = !1;
-    function E() {
+    function y() {
         return f.current.isConnected && null != p.current && i.bP.has(e, p.current) && i.bP.get(e, p.current) === m;
     }
     try {
@@ -30,7 +30,7 @@ async function h(e, t, h) {
                         inserting: x,
                         returnRef: f,
                         onSave: (t) => {
-                            E() &&
+                            y() &&
                                 null != p.current &&
                                 (S = x
                                     ? (function (e, t, n) {
@@ -79,7 +79,7 @@ async function h(e, t, h) {
             },
             {
                 onCloseCallback: () => {
-                    let t = E(),
+                    let t = y(),
                         n = g?.unref();
                     (p.unref(),
                         f.current.isConnected &&

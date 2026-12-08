@@ -3,8 +3,8 @@ var i = n(477900),
     l = n(582128),
     s = n(192308),
     r = n(307955),
-    a = n(946274),
-    o = n(534606),
+    o = n(946274),
+    a = n(534606),
     c = n(693591);
 async function u(e, t) {
     var l;
@@ -28,7 +28,7 @@ async function u(e, t) {
                             n = new Image();
                         return ((n.src = t), await n.decode(), { image: n, dataURI: t });
                     } catch {
-                        throw o.o.WRONG_TYPE;
+                        throw a.o.WRONG_TYPE;
                     }
                 })(i),
                 l = i.type === c.a.MP4 ? await t(n, i) : await t(n, i, e);
@@ -47,7 +47,7 @@ async function u(e, t) {
 function d(e) {
     let {
             onChange: t,
-            multiple: o = !0,
+            multiple: a = !0,
             disabled: c,
             className: d,
             tabIndex: m = -1,
@@ -58,7 +58,7 @@ function d(e) {
             ref: p,
         } = e,
         I = l.useRef(null),
-        [A, y] = l.useState(!1);
+        [A, x] = l.useState(!1);
     return (
         l.useEffect(() => {
             A && null !== I.current && ((0, s.Oo)(I.current), (I.current = null));
@@ -79,14 +79,14 @@ function d(e) {
                         (0, i.jsx)(e, {
                             processFiles: () =>
                                 (async function (e) {
-                                    (g?.(!0), await u(e, t), y(!0), g?.(!1));
+                                    (g?.(!0), await u(e, t), x(!0), g?.(!1));
                                 })(l),
                             ...n,
                         });
                 });
             },
-            filters: h ?? (0, a.gA)(),
-            multiple: o,
+            filters: h ?? (0, o.gA)(),
+            multiple: a,
             disabled: c,
             className: d,
             tabIndex: m,

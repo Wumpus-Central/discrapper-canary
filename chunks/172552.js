@@ -7,10 +7,10 @@ n.d(
     {},
     {
         F: function (e) {
-            let { descriptor: t, currentUser: n, channel: a, onSelect: o } = e;
-            switch ((0, s.W$)(t.sticker, n, a)) {
+            let { descriptor: t, currentUser: n, channel: o, onSelect: a } = e;
+            switch ((0, s.W$)(t.sticker, n, o)) {
                 case s.Ux.SENDABLE:
-                    o(t);
+                    a(t);
                     break;
                 case s.Ux.SENDABLE_WITH_PREMIUM:
                     (i.default.track(r.HAw.PREMIUM_PROMOTION_OPENED, {

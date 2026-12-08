@@ -2,8 +2,8 @@ var i = n(477900),
     l = n(582128),
     s = n(536637),
     r = n.n(s),
-    a = n(855986),
-    o = n(506774),
+    o = n(855986),
+    a = n(506774),
     c = n(834730),
     u = n(403581),
     d = n(28863),
@@ -15,13 +15,13 @@ var i = n(477900),
     p = n(766075),
     I = n(166403),
     A = n(448645),
-    y = n(822123),
-    x = n(652215),
-    j = n(682901),
-    N = n(792996),
-    C = n(506150);
-let S = "premiumRetentionEmojiPickerNotice",
-    _ = o.w.get(S);
+    x = n(822123),
+    y = n(652215),
+    _ = n(682901),
+    j = n(792996),
+    N = n(506150);
+let C = "premiumRetentionEmojiPickerNotice",
+    S = a.w.get(C);
 n.d(
     t,
     {},
@@ -29,7 +29,7 @@ n.d(
         A: function (e) {
             let { closePopout: t, channel: n } = e,
                 [s, v] = l.useState(!1),
-                { subscription: b, hasFetchedSubscriptions: R } = (0, a.cf)([I.A], () => ({
+                { subscription: b, hasFetchedSubscriptions: R } = (0, o.cf)([I.A], () => ({
                     subscription: I.A.getPremiumSubscription(),
                     hasFetchedSubscriptions: I.A.hasFetchedSubscriptions(),
                 }));
@@ -40,27 +40,27 @@ n.d(
                 null == b || !(0, A.PK)(b.status) || s)
             )
                 return null;
-            let O = b.status === x.Dmq.PAST_DUE ? (0, A.ji)(b).expiresDate : r()(b.currentPeriodStart).add(30),
+            let O = b.status === y.Dmq.PAST_DUE ? (0, A.ji)(b).expiresDate : r()(b.currentPeriodStart).add(30),
                 T = `${b.id}:${O.toISOString()}`;
-            if (_ === T) return null;
+            if (S === T) return null;
             let k =
-                A.Ay.getPremiumType(b.planId) === j.PremiumTypes.TIER_0
+                A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_0
                     ? g.k0.PREMIUM_TIER_0
-                    : A.Ay.getPremiumType(b.planId) === j.PremiumTypes.TIER_1
+                    : A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_1
                       ? g.k0.PREMIUM_TIER_1
                       : g.k0.PREMIUM_TIER_2;
             return (0, i.jsxs)(c.E, {
                 variant: "body-xs/medium",
                 color: "text-default",
-                className: C.g$,
+                className: N.g$,
                 children: [
-                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: C.lu, color: k }),
+                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: N.lu, color: k }),
                     (0, i.jsxs)("div", {
-                        className: C.Xn,
+                        className: N.Xn,
                         children: [
                             (0, i.jsx)(c.E, {
                                 variant: "body-xs/normal",
-                                children: N.intl.format(N.t.bTMjiO, {
+                                children: j.intl.format(j.t.bTMjiO, {
                                     planName: A.Ay.getTierDisplayNameByPlanId(b.planId),
                                     endsAt: O.toDate(),
                                 }),
@@ -68,18 +68,18 @@ n.d(
                             (0, i.jsx)("div", {
                                 children: (0, i.jsx)(d.Anchor, {
                                     onClick: () => {
-                                        ((0, y.xf)(n), t(), (0, p.openUserSettings)(E.X.NITRO_PANEL));
+                                        ((0, x.xf)(n), t(), (0, p.openUserSettings)(E.X.NITRO_PANEL));
                                     },
-                                    children: N.intl.string(N.t.W3aavh),
+                                    children: j.intl.string(j.t.W3aavh),
                                 }),
                             }),
                         ],
                     }),
                     (0, i.jsx)(m.D, {
                         onClick: () => {
-                            (o.w.set(S, T), (_ = T), v(!0));
+                            (a.w.set(C, T), (S = T), v(!0));
                         },
-                        children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: C.YF }),
+                        children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: N.YF }),
                     }),
                 ],
             });

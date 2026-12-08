@@ -12,13 +12,13 @@ function r(e) {
         {
             A: function (e) {
                 let { emojis: t, totalCount: n, className: l } = e,
-                    a = t.flatMap((e) => {
+                    o = t.flatMap((e) => {
                         let t = r(e);
                         return null == t
                             ? []
                             : [(0, i.jsx)("img", { src: t, alt: "" }, e.id ?? e.uniqueName ?? e.name)];
                     });
-                return (0, i.jsx)(s.A, { items: a, totalCount: n, framed: !0, className: l });
+                return (0, i.jsx)(s.A, { items: o, totalCount: n, framed: !0, className: l });
             },
             I: r,
         },

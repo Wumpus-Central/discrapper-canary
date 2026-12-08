@@ -3,8 +3,8 @@ n(582128);
 var l = n(803805),
     s = n(646514),
     r = n(442433),
-    a = n(607470),
-    o = n(439401),
+    o = n(607470),
+    a = n(439401),
     c = n(957565),
     u = n(240248),
     d = n(415078),
@@ -17,7 +17,7 @@ function g(e) {
 function E(e) {
     let { item: t } = e;
     return t.format === l.TL.VIDEO && null == t.gifSrc
-        ? (0, i.jsx)(a.A, { className: m.k, src: t.src, muted: !0, playsInline: !0, preload: "metadata" })
+        ? (0, i.jsx)(o.A, { className: m.k, src: t.src, muted: !0, playsInline: !0, preload: "metadata" })
         : (0, i.jsx)("img", { className: m.k, src: t.gifSrc ?? t.src, alt: "" });
 }
 n.d(
@@ -34,7 +34,7 @@ n.d(
             });
         },
         Sb: function (e) {
-            return (0, i.jsx)(o.A, { className: f.uJ, ...e });
+            return (0, i.jsx)(a.A, { className: f.uJ, ...e });
         },
         TB: function (e, t) {
             c.p5 &&

@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(47167),
     x = n(442247),
     S = n(454908),
-    E = n(545868),
-    y = n(376943),
+    y = n(545868),
+    E = n(376943),
     C = n(465365),
     A = n(78390),
     I = n(678473),
@@ -29,8 +29,8 @@ var l = n(477900),
     _ = n(593284),
     R = n(967144);
 n(209932);
-var O = n(342296),
-    w = n(734057),
+var w = n(342296),
+    O = n(734057),
     P = n(317525),
     L = n(994500),
     M = n(351906),
@@ -104,7 +104,7 @@ function $(e) {
             position: "top",
             "aria-label": F.Ay.getUserTag(s, { decoration: "never" }),
             asContainer: !0,
-            children: (0, l.jsx)(O.A, {
+            children: (0, l.jsx)(w.A, {
                 targetElementRef: d,
                 user: s,
                 guildId: n,
@@ -149,7 +149,7 @@ function Z(e) {
         : (0, l.jsx)(h.Y, {
               targetElementRef: m,
               preload: async () => {
-                  await (0, E.a)(n, t);
+                  await (0, y.a)(n, t);
               },
               renderPopout: (e) => (0, l.jsx)(_.Y, { guildId: n, channelId: r, roleId: t, popoutProps: e }),
               position: "top",
@@ -158,14 +158,14 @@ function Z(e) {
 }
 function X(e) {
     let { id: t } = e,
-        n = (0, o.bG)([w.A], () => w.A.getChannel(t)),
+        n = (0, o.bG)([O.A], () => O.A.getChannel(t)),
         i = (0, T.A)({ channelId: t }),
         r = G.intl.string(G.t.zLZPmk).toLowerCase(),
         s = "text",
         a = !0;
     return (null != n &&
-        ((r = (0, y.nc)(n) ? (0, g.m1)(n, D.default, L.A) : G.intl.string(G.t["/YzI63"])),
-        (s = (0, y.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
+        ((r = (0, E.nc)(n) ? (0, g.m1)(n, D.default, L.A) : G.intl.string(G.t["/YzI63"])),
+        (s = (0, E.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
         (a = (0, C.Y)(n.type))),
     a)
         ? (0, l.jsx)(N.A, { iconType: s, onContextMenu: null == n ? void 0 : i, children: r })

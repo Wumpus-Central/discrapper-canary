@@ -6,11 +6,11 @@ var n = t(477900),
     c = t(868065),
     d = t(804779);
 let o = [a.iq, a.Zc, a.Xy, a.$X, a.fg, a.MK],
-    x =
+    u =
         221552 == t.j
             ? l.memo(function (e) {
-                  let { entry: i, channel: t, selected: l, hovered: x } = e,
-                      { largeImage: m } = (0, r.nO)({
+                  let { entry: i, channel: t, selected: l, hovered: u } = e,
+                      { largeImage: x } = (0, r.nO)({
                           entry: i,
                           showCoverImage: !1,
                           trackingSource: "memberlist_activity_content_row",
@@ -24,13 +24,13 @@ let o = [a.iq, a.Zc, a.Xy, a.$X, a.fg, a.MK],
                                   (0, n.jsx)(c.ZB, { children: i.extra.activity_name }),
                                   (0, n.jsx)(a.mG, {
                                       location: a.N5.CARD,
-                                      children: o.map((e, t) => (0, n.jsx)(e, { entry: i, hovered: x }, t)),
+                                      children: o.map((e, t) => (0, n.jsx)(e, { entry: i, hovered: u }, t)),
                                   }),
                               ],
                           }),
-                          (0, n.jsx)(s.V, { alt: m?.alt, src: m?.src, size: 48, className: d.xn }),
+                          (0, n.jsx)(s.V, { alt: x?.alt, src: x?.src, size: 48, className: d.xn }),
                       ],
                   });
               })
             : null;
-t.d(i, {}, { $: o, A: x });
+t.d(i, {}, { $: o, A: u });

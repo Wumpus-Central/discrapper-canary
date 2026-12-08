@@ -10,13 +10,13 @@ n.d(
     {},
     {
         Bi: {},
-        Ez: function (e, t, n, a) {
-            let { getId: o, getName: c, getUsageKey: u } = a;
+        Ez: function (e, t, n, o) {
+            let { getId: a, getName: c, getUsageKey: u } = o;
             switch (t) {
                 case l.h.DEFAULT:
                     return [...e];
                 case l.h.NEWEST:
-                    return [...e].sort((e, t) => i.default.compare(o(t), o(e)));
+                    return [...e].sort((e, t) => i.default.compare(a(t), a(e)));
                 case l.h.FREQUENT:
                     return r(e, (e) => n[u(e)]?.totalUses ?? 0, -1);
                 case l.h.RECENT:

@@ -3,10 +3,10 @@ var i = n(477900),
     l = n(582128),
     s = n(62617);
 function r(e) {
-    let { alt: t, ariaLabel: n, ariaHidden: r, role: a, width: o, height: c, className: u, style: d } = e,
+    let { alt: t, ariaLabel: n, ariaHidden: r, role: o, width: a, height: c, className: u, style: d } = e,
         m = l.useMemo(
-            () => (0, s.H)({ width: o, height: c, intrinsicWidth: 288, intrinsicHeight: 162, style: d }),
-            [o, c, d],
+            () => (0, s.H)({ width: a, height: c, intrinsicWidth: 288, intrinsicHeight: 162, style: d }),
+            [a, c, d],
         );
     return (0, i.jsx)("img", {
         style: m,
@@ -15,6 +15,6 @@ function r(e) {
         alt: t,
         "aria-label": n,
         "aria-hidden": r,
-        role: a ?? "img",
+        role: o ?? "img",
     });
 }

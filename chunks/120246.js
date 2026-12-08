@@ -1,4 +1,4 @@
-(n.d(t, { A: () => eE }), n(321073));
+(n.d(t, { A: () => ey }), n(321073));
 var l,
     i = n(477900),
     r = n(582128),
@@ -15,8 +15,8 @@ var l,
     g = n(866323),
     x = n(565645),
     S = n(114166),
-    E = n(793574),
-    y = n(688810),
+    y = n(793574),
+    E = n(688810),
     C = n(209932),
     A = n(458976),
     I = n(73153),
@@ -43,7 +43,7 @@ class R extends u.Ay.Store {
         return k.get(e);
     }
 }
-let O = new R(I.h, {
+let w = new R(I.h, {
     VOICE_CHANNEL_EFFECT_SEND: function (e) {
         let {
             soundId: t,
@@ -125,7 +125,7 @@ let O = new R(I.h, {
         (l.delete(t), (k = l));
     },
 });
-var w = n(994500),
+var O = n(994500),
     P = n(287809),
     L = n(562153),
     M = n(427262),
@@ -187,7 +187,7 @@ function es(e) {
 }
 function ea(e) {
     let { sourceGuildName: t, isExternal: n } = e,
-        { analyticsLocations: l } = (0, y.Ay)(E.A.SOUNDBOARD_ECHO, E.A.PREMIUM_UPSELL);
+        { analyticsLocations: l } = (0, E.Ay)(y.A.SOUNDBOARD_ECHO, y.A.PREMIUM_UPSELL);
     return (
         (0, G.Ay)(() => {
             !(function (e) {
@@ -201,7 +201,7 @@ function ea(e) {
                 });
             })({ isExternal: n, analyticsLocations: l });
         }),
-        (0, i.jsx)(y.f5, {
+        (0, i.jsx)(E.f5, {
             value: l,
             children: (0, i.jsxs)("div", {
                 className: er.Kt,
@@ -270,7 +270,7 @@ function eu(e) {
             );
         })(l),
         o = (0, u.bG)([P.default], () => $.Ay.canUseSoundboardEverywhere(P.default.getCurrentUser())),
-        { analyticsLocations: c } = (0, y.Ay)();
+        { analyticsLocations: c } = (0, E.Ay)();
     switch (
         (r.useEffect(() => {
             "LOADING" !== a.state &&
@@ -341,9 +341,9 @@ function ec(e) {
         m = (function (e) {
             let { playedByUserIds: t, guildId: n, channelId: l } = e,
                 i = t.size,
-                r = (0, u.yK)([P.default, w.A], () =>
+                r = (0, u.yK)([P.default, O.A], () =>
                     U()(Array.from(t))
-                        .reject((e) => w.A.isBlockedOrIgnored(e))
+                        .reject((e) => O.A.isBlockedOrIgnored(e))
                         .take(3)
                         .map((e) => {
                             let t = P.default.getUser(e);
@@ -365,8 +365,8 @@ function ec(e) {
                   : ei.intl.formatToPlainString(ei.t["3Zq6FM"], { a: r[0], b: r[1], c: r[2] });
         })({ playedByUserIds: s, guildId: t, channelId: n }),
         [g, S] = r.useState(!1),
-        E = r.useCallback((e) => e?.focus(), []),
-        { analyticsLocations: C } = (0, y.Ay)();
+        y = r.useCallback((e) => e?.focus(), []),
+        { analyticsLocations: C } = (0, E.Ay)();
     return (
         (0, G.Ay)(() => {
             el({ action: ee.HOVER, guildId: t, channelId: n, echo: { sound: l, startedAt: a }, analyticsLocations: C });
@@ -387,7 +387,7 @@ function ec(e) {
                 }),
                 g
                     ? (0, i.jsx)("div", {
-                          ref: E,
+                          ref: y,
                           tabIndex: -1,
                           className: er.bT,
                           children: (0, i.jsx)(eu, { guildId: t, channelId: n, sound: l, startedAt: a }, l.soundId),
@@ -422,7 +422,7 @@ function ep(e) {
         [p, x] = r.useState({}),
         S = r.useRef(null),
         C = r.useRef(null),
-        { analyticsLocations: A } = (0, y.Ay)(E.A.SOUNDBOARD_ECHO),
+        { analyticsLocations: A } = (0, E.Ay)(y.A.SOUNDBOARD_ECHO),
         I = (0, g.p)(d, {
             from: { scale: 0, opacity: 0 },
             enter: { scale: 1, opacity: 1 },
@@ -550,15 +550,15 @@ function eS(e) {
             onDetailsMouseEnter: N,
             onDetailsMouseLeave: v,
         } = e,
-        { authorUser: T, mostRecentPlayedUser: k } = (0, u.cf)([P.default, w.A], () => {
-            let e = w.A.isBlockedOrIgnored(o ?? void 0);
+        { authorUser: T, mostRecentPlayedUser: k } = (0, u.cf)([P.default, O.A], () => {
+            let e = O.A.isBlockedOrIgnored(o ?? void 0);
             return {
                 authorUser: P.default.getUser(s),
                 mostRecentPlayedUser: e || s === o ? null : P.default.getUser(o),
             };
         }),
         j = r.useRef(null),
-        { analyticsLocations: _ } = (0, y.Ay)(E.A.SOUNDBOARD_ECHO);
+        { analyticsLocations: _ } = (0, E.Ay)(y.A.SOUNDBOARD_ECHO);
     r.useEffect(() => {
         null == t ||
             null == T ||
@@ -581,7 +581,7 @@ function eS(e) {
     let R = r.useCallback(() => {
             N(l.soundId);
         }, [N, l.soundId]),
-        O = r.useCallback(() => {
+        w = r.useCallback(() => {
             (0, A.CZ)(l, n, _);
         }, [_, n, l]),
         L = (0, u.bG)([C.A], () => C.A.isPlayingSound(l.soundId), [l]),
@@ -637,7 +637,7 @@ function eS(e) {
                     innerRef: M,
                     style: { marginInlineEnd: U },
                     className: a()(eg.nG, { [eg.Tz]: L, [eg.Jx]: d }),
-                    onClick: d ? () => null : O,
+                    onClick: d ? () => null : w,
                     "aria-label": ei.intl.formatToPlainString(ei.t.VOmeSq, { name: B }),
                     children: [
                         (null != W || null != F) &&
@@ -662,11 +662,11 @@ function eS(e) {
         ],
     });
 }
-function eE(e) {
+function ey(e) {
     let { guildId: t, channelId: n } = e,
-        { activeEchoes: l, expiredEchoes: s } = (0, u.cf)([O], () => ({
-            activeEchoes: O.getActiveSoundboardEchoes(),
-            expiredEchoes: O.getExpiredSoundboardEchoes(),
+        { activeEchoes: l, expiredEchoes: s } = (0, u.cf)([w], () => ({
+            activeEchoes: w.getActiveSoundboardEchoes(),
+            expiredEchoes: w.getExpiredSoundboardEchoes(),
         })),
         [a, c] = r.useState(new Map()),
         [d, h] = r.useState(!1),
@@ -704,15 +704,15 @@ function eE(e) {
             },
             config: o.config.gentle,
         }),
-        [E, y] = r.useState(null),
+        [y, E] = r.useState(null),
         C = r.useRef(null);
     (r.useEffect(() => () => clearTimeout(C.current), []),
-        null == E || p.some((e) => e.sound.soundId === E) || y(null));
+        null == y || p.some((e) => e.sound.soundId === y) || E(null));
     let A = r.useCallback((e) => {
-            (clearTimeout(C.current), y(e));
+            (clearTimeout(C.current), E(e));
         }, []),
         I = r.useCallback(() => {
-            (clearTimeout(C.current), (C.current = setTimeout(() => y(null), 200)));
+            (clearTimeout(C.current), (C.current = setTimeout(() => E(null), 200)));
         }, []);
     return (0, i.jsx)("div", {
         className: eg.ei,
@@ -732,7 +732,7 @@ function eE(e) {
                             disabled: l.echo.disabled ?? !1,
                             onDetailsMouseEnter: A,
                             onDetailsMouseLeave: I,
-                            showDetails: E === l.echo.sound.soundId,
+                            showDetails: y === l.echo.sound.soundId,
                         }),
                     }),
                     (0, i.jsx)(ep, { guildId: t, channelId: n, echo: l.echo }),

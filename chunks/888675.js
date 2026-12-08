@@ -1,7 +1,7 @@
 var i = n(477900);
 n(582128);
-var s = n(503698),
-    l = n.n(s),
+var l = n(503698),
+    s = n.n(l),
     a = n(28863),
     r = n(776579),
     o = n(224929);
@@ -9,7 +9,7 @@ function c(e) {
     let {
         icon: t,
         iconNode: n,
-        timestamp: s,
+        timestamp: l,
         timestampFormat: a,
         className: c,
         children: d,
@@ -21,23 +21,23 @@ function c(e) {
         additionalContent: f,
     } = e;
     return (0, i.jsxs)("div", {
-        className: l()(c, { [o.kL]: !0, [o.oE]: g, [o.E]: !g }),
+        className: s()(c, { [o.kL]: !0, [o.oE]: g, [o.E]: !g }),
         children: [
-            null != n && (0, i.jsx)("div", { className: l()(o.zc, x), children: n }),
+            null != n && (0, i.jsx)("div", { className: s()(o.zc, x), children: n }),
             null != t &&
                 (0, i.jsx)("div", {
                     className: o.zc,
                     children: (0, i.jsx)("div", {
                         "data-accessibility": "desaturate",
-                        className: l()(o.Kk, o.RK, m),
+                        className: s()(o.Kk, o.RK, m),
                         style: { backgroundImage: `url('${t}')` },
                     }),
                 }),
             (0, i.jsxs)("div", {
-                className: l()(u, o.Qs),
+                className: s()(u, o.Qs),
                 children: [
                     (0, i.jsxs)("div", {
-                        children: [d, null != s && (0, i.jsx)(r.A, { timestamp: s, timestampFormat: a, className: h })],
+                        children: [d, null != l && (0, i.jsx)(r.A, { timestamp: l, timestampFormat: a, className: h })],
                     }),
                     f,
                 ],

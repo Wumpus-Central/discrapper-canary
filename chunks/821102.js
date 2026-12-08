@@ -32,8 +32,8 @@ let u = "webm",
     g = "",
     I = "",
     _ = [],
-    E = [],
     h = [],
+    E = [],
     m = [];
 function p(e) {
     return e.replace(/^https?:/, "");
@@ -60,7 +60,7 @@ class y extends n.Ay.Store {
         return _;
     }
     getTrendingCategories() {
-        return E;
+        return h;
     }
     getSelectedFormat() {
         return c;
@@ -69,7 +69,7 @@ class y extends n.Ay.Store {
         return f;
     }
     getSuggestions() {
-        return h;
+        return E;
     }
     getTrendingSearchTerms() {
         return m;
@@ -80,7 +80,7 @@ let R = new y(l.h, {
         d = e.analyticsID;
     },
     GIF_PICKER_QUERY: function (e) {
-        "" === (g = e.query) && ((I = ""), (_ = []), (h = []));
+        "" === (g = e.query) && ((I = ""), (_ = []), (E = []));
     },
     GIF_PICKER_QUERY_SUCCESS: function (e) {
         if (null != e.query && g === I) return !1;
@@ -97,7 +97,7 @@ let R = new y(l.h, {
     },
     GIF_PICKER_TRENDING_FETCH_SUCCESS: function (e) {
         let t = e.trendingCategories;
-        E = [
+        h = [
             ...(null != e.trendingGIFPreview
                 ? [
                       {
@@ -113,7 +113,7 @@ let R = new y(l.h, {
     },
     GIF_PICKER_SUGGESTIONS_SUCCESS: function (e) {
         let { items: t } = e;
-        h = t;
+        E = t;
     },
     GIF_PICKER_TRENDING_SEARCH_TERMS_SUCCESS: function (e) {
         let { items: t } = e;

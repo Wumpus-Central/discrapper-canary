@@ -2,8 +2,8 @@ var i = n(477900),
     l = n(582128),
     s = n(462180),
     r = n(602034),
-    a = n(683438),
-    o = n(850992),
+    o = n(683438),
+    a = n(850992),
     c = n(151271);
 n(732139);
 var u = n(650583),
@@ -21,28 +21,28 @@ let m = l.memo(function (e) {
         } = e,
         I = l.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [y, x, j] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
-        N = l.useCallback(
+        [x, y, _] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
+        j = l.useCallback(
             (e) => {
-                (o.Om.setActiveCategoryIndex("" === e ? 0 : -1),
-                    o.Om.setInspectedExpressionPosition(0, 0),
-                    o.Om.setSearchPlaceholder(null),
+                (a.Om.setActiveCategoryIndex("" === e ? 0 : -1),
+                    a.Om.setInspectedExpressionPosition(0, 0),
+                    a.Om.setSearchPlaceholder(null),
                     (0, c.Ri)(e),
                     t.current?.scrollTo(0));
             },
             [t],
         ),
-        C = l.useCallback(() => {
-            N("");
-        }, [N]);
+        N = l.useCallback(() => {
+            j("");
+        }, [j]);
     return (
         l.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
-        (0, i.jsx)(a.I, {
+        (0, i.jsx)(o.I, {
             autoFocus: h,
             query: A,
             ref: I,
-            placeholder: x ?? g,
-            onClear: C,
+            placeholder: y ?? g,
+            onClear: N,
             onKeyDown: function (e) {
                 switch (e.key) {
                     case u.dh.ARROW_LEFT:
@@ -54,7 +54,7 @@ let m = l.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: N,
+            onChange: j,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),
@@ -64,8 +64,8 @@ let m = l.memo(function (e) {
                 "aria-expanded": !0,
                 ...(null != E
                     ? { "aria-activedescendant": E.id ?? void 0 }
-                    : j
-                      ? { "aria-activedescendant": (0, r.Aq)(n, y.columnIndex, y.rowIndex) }
+                    : _
+                      ? { "aria-activedescendant": (0, r.Aq)(n, x.columnIndex, x.rowIndex) }
                       : void 0),
             },
         })
