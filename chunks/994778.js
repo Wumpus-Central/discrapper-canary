@@ -38,6 +38,16 @@ n.d(
                     return r.intl.string(r.t.gRSaOa);
                 case i.hCu.NAVIGATE_FORWARD:
                     return r.intl.string(r.t.zOXpjU);
+                case i.hCu.TOGGLE_QUICKSWITCHER:
+                    return r.intl.string(r.t["6K1f+H"]);
+                case i.hCu.NEW_CHANNEL_TAB:
+                    return r.intl.string(r.t["doJbY+"]);
+                case i.hCu.CLOSE_CHANNEL_TAB:
+                    return r.intl.string(r.t.lc2VLy);
+                case i.hCu.NEXT_CHANNEL_TAB:
+                    return r.intl.string(r.t.Jr50DK);
+                case i.hCu.PREVIOUS_CHANNEL_TAB:
+                    return r.intl.string(r.t["op+V1J"]);
                 case i.hCu.SWITCH_TO_VOICE_CHANNEL:
                     return r.intl.string(r.t.ty7Lxy);
                 case i.hCu.DISCONNECT_FROM_VOICE_CHANNEL:

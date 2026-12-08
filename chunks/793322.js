@@ -24,8 +24,8 @@ var i = n(192308),
     R = n(254838),
     L = n(718446),
     y = n(95701),
-    D = n(734057),
-    b = n(189081),
+    b = n(734057),
+    D = n(189081),
     v = n(309010),
     P = n(967198),
     M = n(129230),
@@ -88,7 +88,7 @@ function j(e, t) {
         num_results_group_dms: w.A.getResultTotals(_.rD.GROUP_DM),
     };
     if (null != o) {
-        let e = D.A.getChannel(o);
+        let e = b.A.getChannel(o);
         h.current_channel_type = null != e ? e.type : null;
     }
     if (null != t) {
@@ -114,14 +114,39 @@ function j(e, t) {
 function W() {
     r.h.dispatch({ type: "QUICKSWITCHER_HIDE" });
 }
-let Y = new Set([E.t1.SETTINGS, E.t1.PLAYGROUND, E.t1.SHOP_ORBS_TAB]);
-function K(e) {
+function Y() {
+    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "KEYBIND",
+        t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
+        { isTabPicker: n } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+    (!(function (e) {
+        let t;
+        if (w.A.isOpen()) return;
+        let n = P.A.getGuildId(),
+            i = v.Ay.getChannelId(n);
+        if (null != i) {
+            let e = b.A.getChannel(i);
+            t = null != e ? e.type : null;
+        }
+        M.default.track(G.HAw.QUICKSWITCHER_OPENED, {
+            source: e,
+            current_guild_id: n,
+            current_channel_id: i,
+            current_channel_type: t,
+        });
+    })(e),
+        r.h.dispatch({ type: "QUICKSWITCHER_SHOW", ...H(t), isTabPicker: n }));
+}
+function K() {
+    (j(G.HAw.QUICKSWITCHER_CLOSED, void 0, w.A.isTabPicker()), W());
+}
+let $ = new Set([E.t1.SETTINGS, E.t1.PLAYGROUND, E.t1.SHOP_ORBS_TAB]);
+function z(e) {
     (j(G.HAw.QUICKSWITCHER_RESULT_SELECTED, e, w.A.isTabPicker()), W(), (0, i.s7)());
 }
-function $(e) {
+function X(e) {
     let t,
         i = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-    K(e);
+    z(e);
     let { type: m, record: S } = e,
         C = { page: G.liQ.QUICK_SWITCHER };
     function O(e, t) {
@@ -132,25 +157,25 @@ function $(e) {
             (0, T.u)(S.id, { navigationReplace: !0 });
             break;
         case _.rD.TEXT_CHANNEL:
-            null != (t = D.A.getChannel(S.id)) && O(t.id, { state: { analyticsSource: C }, navigationReplace: !0 });
+            null != (t = b.A.getChannel(S.id)) && O(t.id, { state: { analyticsSource: C }, navigationReplace: !0 });
             break;
         case _.rD.VOICE_CHANNEL:
-            if (null == (t = D.A.getChannel(S.id))) break;
+            if (null == (t = b.A.getChannel(S.id))) break;
             (i ? s.A.updateChatOpen(S.id, !0) : (c.default.selectVoiceChannel(S.id), (0, N.oZ)(S.id)),
                 O(t.id, { state: { analyticsSource: C }, navigationReplace: !0 }));
             break;
         case _.rD.USER: {
-            let e = D.A.getDMFromUserId(S.id);
+            let e = b.A.getDMFromUserId(S.id);
             if (null != e && (0, N.KV)(e, "quick_switcher")) break;
             (a.A.openPrivateChannel({ recipientIds: [S.id], location: "Quickswitcher" }),
-                l.A.channelListScrollTo(G.ME, D.A.getDMFromUserId(S.id)));
+                l.A.channelListScrollTo(G.ME, b.A.getDMFromUserId(S.id)));
             break;
         }
         case _.rD.GROUP_DM:
             (O(S.id, { navigationReplace: !0 }), l.A.channelListScrollTo(G.ME, S.id));
             break;
         case _.rD.APPLICATION:
-            let R = b.A.getActiveLibraryApplication(S.id);
+            let R = D.A.getActiveLibraryApplication(S.id);
             F(S.id, R, { analyticsParams: { source: G.ThZ.QUICK_SWITCHER, location: G.ThZ.QUICK_SWITCHER } });
             break;
         case _.rD.GAME_PROFILE:
@@ -203,10 +228,10 @@ n.d(
                     arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { type: i } = e;
             function s() {
-                (K(e), r.h.dispatch({ type: "QUICKSWITCHER_SWITCH_TO", result: e }));
+                (z(e), r.h.dispatch({ type: "QUICKSWITCHER_SWITCH_TO", result: e }));
             }
             function l(i, r) {
-                if (!(0, O.Z6)("switchToResultInNewTab")) return void $(e);
+                if (!(0, O.Z6)("switchToResultInNewTab")) return void X(e);
                 if ((s(), !(0, R.H)())) return;
                 if (0 === C.A.getTabs().length) return void r();
                 let a = (0, S.dR)(i) ?? (0, S.C2)();
@@ -218,8 +243,8 @@ n.d(
                 case _.rD.GROUP_DM:
                 case _.rD.DM: {
                     var o, d;
-                    let i = D.A.getChannel(e.record.id);
-                    if (null == i) return void $(e);
+                    let i = b.A.getChannel(e.record.id);
+                    if (null == i) return void X(e);
                     ((o = i.id),
                         (d = i.getGuildId() ?? null),
                         s(),
@@ -246,48 +271,29 @@ n.d(
                     return;
                 case _.rD.LINK: {
                     let t = e.record;
-                    if (null != t.inviteCode) return void $(e);
+                    if (null != t.inviteCode) return void X(e);
                     l(t.path, () => (0, p.A)(t.path, { navigationReplace: !0 }));
                     return;
                 }
                 case _.rD.IN_APP_NAVIGATION: {
-                    if (Y.has(e.record.type)) return void $(e);
+                    if ($.has(e.record.type)) return void X(e);
                     let { path: t } = e.record;
                     l(t, () => (0, p.A)(t, { navigationReplace: !0 }));
                     return;
                 }
                 default:
-                    $(e);
+                    X(e);
             }
         },
-        F6: $,
+        F6: X,
+        L$: function () {
+            let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "KEYBIND";
+            w.A.isTabPicker() ? (K(), Y(e)) : w.A.isOpen() ? K() : Y(e);
+        },
         LV: H,
-        Pc: Y,
-        WU: function () {
-            let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "KEYBIND",
-                t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
-                { isTabPicker: n } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-            (!(function (e) {
-                let t;
-                if (w.A.isOpen()) return;
-                let n = P.A.getGuildId(),
-                    i = v.Ay.getChannelId(n);
-                if (null != i) {
-                    let e = D.A.getChannel(i);
-                    t = null != e ? e.type : null;
-                }
-                M.default.track(G.HAw.QUICKSWITCHER_OPENED, {
-                    source: e,
-                    current_guild_id: n,
-                    current_channel_id: i,
-                    current_channel_type: t,
-                });
-            })(e),
-                r.h.dispatch({ type: "QUICKSWITCHER_SHOW", ...H(t), isTabPicker: n }));
-        },
-        jD: function () {
-            (j(G.HAw.QUICKSWITCHER_CLOSED, void 0, w.A.isTabPicker()), W());
-        },
+        Pc: $,
+        WU: Y,
+        jD: K,
         wf: function (e) {
             r.h.dispatch({ type: "QUICKSWITCHER_SELECT", selectedIndex: e });
         },

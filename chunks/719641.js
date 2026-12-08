@@ -1,4 +1,4 @@
-n.d(t, { nK: () => g, VT: () => N, $J: () => C, T3: () => m, P$: () => T });
+n.d(t, { nK: () => N, VT: () => R, $J: () => L, T3: () => m, P$: () => C, Vt: () => T, xU: () => S, Dc: () => g });
 var i = n(333007),
     r = n(621466),
     a = n(793322),
@@ -16,24 +16,33 @@ var i = n(333007),
     I = n(287809),
     p = n(792996);
 let m = {
-        binds: ["mod+t"],
-        comboKeysBindGlobal: !0,
-        action: () =>
-            (!s.A.isOpen() || !!s.A.isTabPicker()) &&
-            ((0, u.Z6)("OPEN_CHANNEL_TAB")
-                ? !(0, c.k)("keyboard_shortcut") && void 0
-                : (l.A.hasLayers() || (0, a.WU)(), !1)),
-    },
-    g = {
+    binds: ["mod+t"],
+    comboKeysBindGlobal: !0,
+    action: () =>
+        (!s.A.isOpen() || !!s.A.isTabPicker()) &&
+        ((0, u.Z6)("OPEN_CHANNEL_TAB")
+            ? !(0, c.k)("keyboard_shortcut") && void 0
+            : (l.A.hasLayers() || (0, a.WU)(), !1)),
+};
+function g(e) {
+    (0, u.Z6)("openNewChannelTab") && (0, c.k)(e);
+}
+function T(e) {
+    if (!(0, u.Z6)("CLOSE_CHANNEL_TAB") || (0, _.w)()) return !1;
+    let t = d.A.getActiveTab();
+    return null != t && !(d.A.getTabs().length <= 1) && ((0, o.f5)(t.id, e), !0);
+}
+function S(e) {
+    (0, u.Z6)("cycleActiveChannelTab") && !(0, _.w)() && (0, o.TC)(e);
+}
+let N = {
         binds: ["mod+w"],
         comboKeysBindGlobal: !0,
         action() {
-            if (!(0, u.Z6)("CLOSE_CHANNEL_TAB") || (0, _.w)()) return;
-            let e = d.A.getActiveTab();
-            if (null != e && !(d.A.getTabs().length <= 1)) return ((0, o.f5)(e.id, "keyboard_shortcut"), !1);
+            if (T("keyboard_shortcut")) return !1;
         },
     },
-    T = {
+    C = {
         binds: ["mod+shift+p"],
         comboKeysBindGlobal: !0,
         action() {
@@ -42,7 +51,7 @@ let m = {
             if (null != e) return ((0, o.RL)(e.id, !e.pinned, "keyboard_shortcut"), !1);
         },
     };
-function S(e) {
+function O(e) {
     if (!(0, u.Z6)("MOVE_CHANNEL_TAB") || (0, _.w)()) return;
     let t = document.activeElement;
     if (!(0, r.vq)(t, HTMLElement)) return;
@@ -77,5 +86,5 @@ function S(e) {
             !1
         );
 }
-let N = { binds: ["ctrl+shift+up"], comboKeysBindGlobal: !0, action: () => S(-1) },
-    C = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => S(1) };
+let R = { binds: ["ctrl+shift+up"], comboKeysBindGlobal: !0, action: () => O(-1) },
+    L = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => O(1) };
