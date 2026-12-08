@@ -16,12 +16,15 @@ n.d(
         J: function (e) {
             let { value: t, onSelect: n, dateFormat: A = "ll", minDate: f, maxDate: h, disabled: I = !1, ...p } = e,
                 { required: m } = p,
-                g = r.useRef(null);
+                g = r.useRef(null),
+                T = r.useId(),
+                S = r.useId();
             return (0, i.jsx)(_.Y, {
                 targetElementRef: g,
                 renderPopout: function (e) {
                     let { closePopout: r } = e;
                     return (0, i.jsx)(u.l, {
+                        id: S,
                         returnRef: g,
                         children: (0, i.jsx)(c.CalendarPicker, {
                             minDate: f,
@@ -37,30 +40,42 @@ n.d(
                 },
                 position: "bottom",
                 children: (e) => {
-                    let { onClick: n, ...r } = e;
+                    let { onClick: n, onKeyDown: r, "aria-controls": c, "aria-expanded": u, ..._ } = e;
                     return (0, i.jsx)(a.D, {
                         ...p,
-                        children: (e) =>
-                            (0, i.jsxs)(s.F, {
+                        children: (e) => {
+                            let a;
+                            return (0, i.jsxs)(s.F, {
                                 as: l.D,
                                 tag: "div",
+                                role: "combobox",
+                                "aria-haspopup": "dialog",
                                 innerRef: g,
                                 disabled: I,
                                 "aria-disabled": I,
-                                ...r,
+                                ..._,
+                                "aria-controls": null != c ? S : void 0,
+                                "aria-expanded": u,
                                 id: e?.controlId,
-                                "aria-labelledby": null != e ? `${e.labelId} ${e.controlId}` : void 0,
+                                "aria-labelledby":
+                                    (a = [e?.labelId, null != t ? T : void 0].filter((e) => null != e)).length > 0
+                                        ? a.join(" ")
+                                        : void 0,
                                 "aria-describedby": e?.describedById,
                                 "aria-errormessage": e?.errorMessageId,
                                 "aria-invalid": e?.errorMessageId != null,
                                 "aria-required": m,
                                 className: E.k,
                                 onClick: I ? void 0 : n,
+                                onKeyDown: (e) => {
+                                    (r(e), "ArrowDown" !== e.key || I || u || (e.preventDefault(), n()));
+                                },
                                 children: [
-                                    (0, i.jsx)(o.E, { variant: "body-md/normal", children: t?.format(A) }),
+                                    (0, i.jsx)(o.E, { id: T, variant: "body-md/normal", children: t?.format(A) }),
                                     (0, i.jsx)(d.CalendarIcon, { size: "sm" }),
                                 ],
-                            }),
+                            });
+                        },
                     });
                 },
             });
