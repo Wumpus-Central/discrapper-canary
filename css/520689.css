@@ -91,11 +91,15 @@
 }
 
 .textLink_2zQQDh {
+    font-size: 12px;
+    padding-inline-start: 10px
+}
+
+.inlineTextLink_2zQQDh,
+.textLink_2zQQDh {
     color: currentColor;
-    padding-inline-start: 10px;
     text-decoration: underline;
-    -webkit-app-region: no-drag;
-    font-size: 12px
+    -webkit-app-region: no-drag
 }
 
 .testModeSKUSelector_2zQQDh {
@@ -204,4 +208,4 @@
     display: none
 }
 
-/*# sourceMappingURL=520689.f21ef37de6a9ac38.css.map*/
+/*# sourceMappingURL=520689.ef6e542f340a9940.css.map*/
