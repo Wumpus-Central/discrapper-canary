@@ -3,12 +3,11 @@ var i = n(477900),
     s = n(503698),
     r = n.n(s),
     o = n(834730),
-    a = n(676279),
-    c = n(546117),
-    u = n(259594);
-let d = "data-expression-collapsed-preview",
-    m = { x: -100, y: -100, width: 300, height: 300 };
-function f(e) {
+    a = n(546117),
+    c = n(259594);
+let u = "data-expression-collapsed-preview",
+    d = { min: -100, max: 200 };
+function m(e) {
     let t = getComputedStyle(e),
         [n, i] = t.transformOrigin.split(" ").map(parseFloat),
         l = "none" === t.transform ? new DOMMatrix() : new DOMMatrix(t.transform);
@@ -17,101 +16,70 @@ function f(e) {
         .multiply(l)
         .translate(-n, -i);
 }
-function h(e) {
-    let { a: t, b: n, c: i, d: l, e: s, f: r } = e;
-    return `matrix(${[t, n, i, l, s, r].map((e) => e.toFixed(3)).join(", ")})`;
-}
-function g(e) {
-    let { idPrefix: t, notches: n } = e;
-    return (0, i.jsx)("svg", {
-        className: u.oK,
-        "aria-hidden": !0,
-        children: (0, i.jsx)("defs", {
-            children: n.map((e, n) =>
-                null == e
-                    ? null
-                    : (0, i.jsxs)(
-                          "mask",
-                          {
-                              id: `${t}-${n}`,
-                              maskUnits: "userSpaceOnUse",
-                              ...m,
-                              children: [
-                                  (0, i.jsx)("rect", { ...m, fill: "white" }),
-                                  "rect" === e.shape
-                                      ? (0, i.jsx)("rect", {
-                                            x: -2,
-                                            y: -2,
-                                            fill: "black",
-                                            className: u.Tq,
-                                            style: {
-                                                "--custom-notch-size": `${e.size}px`,
-                                                "--custom-notch-radius": `${e.radius}px`,
-                                                "--custom-notch-transform": e.transform,
-                                            },
-                                        })
-                                      : (0, i.jsx)("circle", {
-                                            fill: "black",
-                                            className: u.Tq,
-                                            style: {
-                                                "--custom-notch-cx": `${e.cx}px`,
-                                                "--custom-notch-cy": `${e.cy}px`,
-                                                "--custom-notch-r": `${e.r}px`,
-                                                "--custom-notch-transform": e.transform,
-                                            },
-                                        }),
-                              ],
-                          },
-                          n,
-                      ),
-            ),
-        }),
-    });
+function f(e, t, n) {
+    let i = e.transformPoint(new DOMPoint(t, n));
+    return `${i.x.toFixed(2)} ${i.y.toFixed(2)}`;
 }
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { items: t, totalCount: n, framed: s, className: m } = e,
-                [E, p] = l.useState(null),
-                I = l.useRef([]),
-                A = l.useRef(null),
-                x = (function (e, t, n) {
+            let { items: t, totalCount: n, framed: s, className: h } = e,
+                [g, E] = l.useState(null),
+                p = l.useRef([]),
+                I = l.useRef(null),
+                A = (function (e, t, n) {
                     let [i, s] = l.useState(null);
                     return (
                         l.useEffect(() => {
-                            let i = e?.closest(`[${c.y}]`) ?? e?.parentElement;
-                            if (null == e || null == i || (0, a.nr)()) return;
+                            let i = e?.closest(`[${a.y}]`) ?? e?.parentElement;
+                            if (null == e || null == i) return;
                             let l = "rtl" === getComputedStyle(e).direction,
                                 r = null,
                                 o = 0,
-                                u = () => {
+                                c = () => {
                                     (s(
                                         (function (e, t, n) {
                                             if (e.every((e) => "none" === getComputedStyle(e).transform)) return null;
-                                            let i = e.map(f);
+                                            let i = e.map(m),
+                                                { min: l, max: s } = d,
+                                                r = `M ${l} ${l} H ${s} V ${s} H ${l} Z`;
                                             return e.map((l, s) => {
-                                                let r = i[s].inverse(),
-                                                    o = e[s + 1];
-                                                if (null != o) {
-                                                    let e = o.offsetWidth + 4;
-                                                    return {
-                                                        shape: "rect",
-                                                        size: e,
-                                                        radius: (6 * e) / 28,
-                                                        transform: h(r.multiply(i[s + 1])),
-                                                    };
+                                                let o = i[s].inverse(),
+                                                    a = e[s + 1],
+                                                    c = null;
+                                                if (null != a) {
+                                                    let e = a.offsetWidth + 4;
+                                                    c = (function (e, t, n) {
+                                                        let i = (n * Math.hypot(e.a, e.b)).toFixed(2),
+                                                            l = -2 + t;
+                                                        function s(t, n) {
+                                                            return `A ${i} ${i} 0 0 1 ${f(e, t, n)}`;
+                                                        }
+                                                        return [
+                                                            `M ${f(e, -2 + n, -2)}`,
+                                                            `L ${f(e, l - n, -2)}`,
+                                                            s(l, -2 + n),
+                                                            `L ${f(e, l, l - n)}`,
+                                                            s(l - n, l),
+                                                            `L ${f(e, -2 + n, l)}`,
+                                                            s(-2, l - n),
+                                                            `L ${f(e, -2, -2 + n)}`,
+                                                            s(-2 + n, -2),
+                                                            "Z",
+                                                        ].join(" ");
+                                                    })(o.multiply(i[s + 1]), e, (6 * e) / 28);
+                                                } else if (null != t) {
+                                                    var u, d;
+                                                    let e,
+                                                        i = t.offsetHeight / 2,
+                                                        l = n ? t.offsetLeft + t.offsetWidth - i : t.offsetLeft + i;
+                                                    ((u = t.offsetTop + i),
+                                                        (e = ((d = i + 2) * Math.hypot(o.a, o.b)).toFixed(2)),
+                                                        (c = `M ${f(o, l - d, u)} A ${e} ${e} 0 1 1 ${f(o, l + d, u)} A ${e} ${e} 0 1 1 ${f(o, l - d, u)} Z`));
                                                 }
-                                                if (null == t) return null;
-                                                let a = t.offsetHeight / 2;
-                                                return {
-                                                    shape: "circle",
-                                                    cx: n ? t.offsetLeft + t.offsetWidth - a : t.offsetLeft + a,
-                                                    cy: t.offsetTop + a,
-                                                    r: a + 2,
-                                                    transform: h(r),
-                                                };
+                                                return null == c ? null : `path(evenodd, '${r} ${c}')`;
                                             });
                                         })(
                                             t.current.filter((e) => null != e),
@@ -119,60 +87,62 @@ n.d(
                                             l,
                                         ),
                                     ),
-                                        (r = performance.now() < o ? requestAnimationFrame(u) : null));
+                                        (r = performance.now() < o ? requestAnimationFrame(c) : null));
                                 },
-                                d = () => {
-                                    ((o = performance.now() + 320), (r ??= requestAnimationFrame(u)));
+                                u = () => {
+                                    ((o = performance.now() + 320), (r ??= requestAnimationFrame(c)));
                                 },
-                                m = ["mouseenter", "mouseleave", "focusin", "focusout"];
+                                h = ["mouseenter", "mouseleave", "focusin", "focusout"];
                             return (
-                                m.forEach((e) => i.addEventListener(e, d)),
-                                d(),
+                                h.forEach((e) => i.addEventListener(e, u)),
+                                u(),
                                 () => {
-                                    (m.forEach((e) => i.removeEventListener(e, d)),
+                                    (h.forEach((e) => i.removeEventListener(e, u)),
                                         null != r && cancelAnimationFrame(r));
                                 }
                             );
                         }, [e, t, n]),
                         i
                     );
-                })(E, I, A),
-                y = `expression-stack-notch${l.useId().replace(/[^\w-]/g, "")}`,
-                _ = t.slice(0, 3);
-            return 0 === _.length
+                })(g, p, I),
+                y = t.slice(0, 3);
+            return 0 === y.length
                 ? null
                 : (0, i.jsxs)("div", {
-                      ref: p,
-                      className: r()(u.t$, { [u.g$]: s }, m),
+                      ref: E,
+                      className: r()(c.t$, { [c.g$]: s }, h),
                       "aria-hidden": !0,
-                      [d]: !0,
+                      [u]: !0,
                       children: [
-                          _.map((e, t) => {
-                              let n = x?.[t] != null;
+                          y.map((e, t) => {
+                              let n = A?.[t];
                               return (0, i.jsx)(
                                   "div",
                                   {
                                       ref: (e) => {
-                                          I.current[t] = e;
+                                          p.current[t] = e;
                                       },
-                                      className: r()(u.AS, { [u.ly]: s, [u.FR]: t === _.length - 1, [u.CT]: n }),
-                                      style: n ? { "--custom-stack-notch-mask": `url(#${y}-${t})` } : void 0,
+                                      className: r()(c.AS, {
+                                          [c.ly]: s,
+                                          [c.FR]: t === y.length - 1,
+                                          [c.CT]: null != n,
+                                      }),
+                                      style: null != n ? { "--custom-stack-notch-clip": n } : void 0,
                                       children: e,
                                   },
                                   t,
                               );
                           }),
                           (0, i.jsx)(o.E, {
-                              ref: A,
+                              ref: I,
                               variant: "body-xs/semibold",
                               color: "none",
-                              className: u.ju,
+                              className: c.ju,
                               children: n.toLocaleString(),
                           }),
-                          null != x ? (0, i.jsx)(g, { idPrefix: y, notches: x }) : null,
                       ],
                   });
         },
-        Q: d,
+        Q: u,
     },
 );
