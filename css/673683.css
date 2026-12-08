@@ -1,3 +1,20 @@
+.iconHost_dDMJKI {
+    position: relative
+}
+
+.burst_dDMJKI {
+    height: 20px;
+    pointer-events: none;
+    position: fixed;
+    translate: -10px -30.25641px;
+    width: 20px;
+    z-index: 10000
+}
+
+.iconHidden_dDMJKI svg {
+    opacity: 0
+}
+
 .wrapper_vhuLMo {
     --custom-emoji-picker-constants-emoji-size-large: var(--space-40);
     --custom-emoji-picker-constants-emoji-size-medium: var(--space-40);
@@ -215,8 +232,312 @@
     border-top: 1px solid CanvasText
 }
 
-.isBurstReactionPicker_vhuLMo {
-    box-shadow: 0 0 0 2px var(--background-brand)
+.wrapper_vhuLMo.isBurstReactionPicker_vhuLMo {
+    --custom-burst-glow-height: 160px;
+    --custom-burst-glow-opacity: 0.35;
+    --custom-expression-picker-sticky-header-background: transparent;
+    isolation: isolate
+}
+
+.theme-light .wrapper_vhuLMo.isBurstReactionPicker_vhuLMo {
+    --custom-burst-glow-opacity: 0.14
+}
+
+.isBurstReactionPicker_vhuLMo .categoryList_vhuLMo,
+.isBurstReactionPicker_vhuLMo .emojiPicker_vhuLMo,
+.isBurstReactionPicker_vhuLMo .header_vhuLMo {
+    background-color: transparent
+}
+
+.burstGlowBack_vhuLMo {
+    border-radius: inherit;
+    inset: 0
+}
+
+.burstGlowBack_vhuLMo,
+.burstHeadingBacking_vhuLMo {
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1
+}
+
+.burstHeadingBacking_vhuLMo {
+    background-color: var(--custom-expression-picker-list-background);
+    inset: 0 0 calc(var(--space-8)*-1);
+    -webkit-mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
+    mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent)
+}
+
+.burstHeadingGlow_vhuLMo .burstGlowFill_vhuLMo,
+.full-motion .burstHeadingGlow_vhuLMo .burstGlowFill_vhuLMo {
+    animation: none
+}
+
+.burstHeadingGlow_vhuLMo {
+    z-index: auto
+}
+
+.burstGlow_vhuLMo {
+    border-radius: inherit;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: 20
+}
+
+.burstGlowFill_vhuLMo {
+    background: var(--custom-premium-colors-premium-gradient-tier-2-tri-color);
+    filter: blur(16px);
+    height: var(--custom-burst-glow-height);
+    inset-inline: -64px;
+    -webkit-mask-composite: source-in, xor;
+    mask-composite: intersect;
+    -webkit-mask-image: radial-gradient(ellipse 47% 68% at 50% 100%, transparent 20%, currentColor 100%), radial-gradient(ellipse 50% 82% at 50% 100%, transparent 20%, currentColor 100%), linear-gradient(180deg, currentColor 40%, transparent);
+    mask-image: radial-gradient(ellipse 47% 68% at 50% 100%, transparent 20%, currentColor 100%), radial-gradient(ellipse 50% 82% at 50% 100%, transparent 20%, currentColor 100%), linear-gradient(180deg, currentColor 40%, transparent);
+    opacity: var(--custom-burst-glow-opacity);
+    position: absolute;
+    top: -24px
+}
+
+.theme-light .burstGlowFill_vhuLMo {
+    background: var(--custom-expression-picker-nitro-glow)
+}
+
+.full-motion .burstGlowFill_vhuLMo {
+    animation: burstGlowIn_vhuLMo .4s cubic-bezier(.22, 1, .36, 1) both, burstGlowSlideIn_vhuLMo .6s cubic-bezier(.22, 1, .36, 1) both
+}
+
+.burstRim_vhuLMo {
+    border-radius: inherit;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, currentColor 0, transparent var(--custom-burst-glow-height));
+    mask-image: linear-gradient(to bottom, currentColor 0, transparent var(--custom-burst-glow-height));
+    position: absolute
+}
+
+.full-motion .burstRim_vhuLMo {
+    animation: burstRimIn_vhuLMo .4s ease-out both
+}
+
+.burstRing_vhuLMo,
+.burstRingGlow_vhuLMo {
+    background: var(--custom-premium-colors-premium-gradient-tier-2-tri-color);
+    border-radius: inherit;
+    inset: 0;
+    -webkit-mask-clip: content-box, border-box;
+    mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    -webkit-mask-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    mask-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    padding: 1px;
+    position: absolute
+}
+
+.theme-light .burstRing_vhuLMo,
+.theme-light .burstRingGlow_vhuLMo {
+    background: var(--custom-expression-picker-nitro-glow)
+}
+
+.burstRingGlow_vhuLMo {
+    filter: blur(3px);
+    opacity: .6
+}
+
+.burstGlowClosing_vhuLMo .burstGlowFill_vhuLMo,
+.burstGlowClosing_vhuLMo .burstRim_vhuLMo {
+    opacity: 0
+}
+
+.full-motion .burstGlowClosing_vhuLMo .burstGlowFill_vhuLMo {
+    animation: burstGlowOut_vhuLMo .3s cubic-bezier(.22, 1, .36, 1) both
+}
+
+.full-motion .burstGlowClosing_vhuLMo .burstRim_vhuLMo {
+    animation: burstRimOut_vhuLMo .3s cubic-bezier(.22, 1, .36, 1) both
+}
+
+@keyframes burstGlowOut_vhuLMo {
+    0% {
+        opacity: var(--custom-burst-glow-opacity);
+        transform: none
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-100px)
+    }
+}
+
+@keyframes burstRimOut_vhuLMo {
+    0% {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+@keyframes burstGlowIn_vhuLMo {
+    0% {
+        opacity: 0
+    }
+}
+
+@keyframes burstGlowSlideIn_vhuLMo {
+    0% {
+        transform: translateY(-100px)
+    }
+}
+
+@keyframes burstRimIn_vhuLMo {
+    0% {
+        opacity: 0
+    }
+}
+
+.burstPulse_vhuLMo {
+    border-radius: inherit;
+    container-type: size;
+    inset: 0;
+    position: absolute
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .burstPulse_vhuLMo {
+        display: none
+    }
+}
+
+.reduced-motion .burstPulse_vhuLMo {
+    display: none
+}
+
+.burstPulseLight_vhuLMo {
+    --custom-burst-pulse-corner: atan2(50cqw, 50cqh);
+    --custom-burst-pulse-angle: calc(var(--custom-burst-pulse-corner) - var(--custom-burst-pulse-travel));
+    animation: burstPulseTravel_vhuLMo .78s cubic-bezier(.45, .05, .4, 1) both, burstPulseBreathe_vhuLMo .78s ease-in-out both, burstPulseColor_vhuLMo .78s linear both, burstPulseFade_vhuLMo .78s both;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(from var(--custom-burst-pulse-color) r g b/85%), inset 0 0 6px rgb(from var(--custom-burst-pulse-color) r g b/55%);
+    inset: 0;
+    -webkit-mask-image: conic-gradient(from calc(var(--custom-burst-pulse-angle) - var(--custom-burst-pulse-spread)), transparent 0deg, currentColor calc(var(--custom-burst-pulse-spread)*2/3), currentColor calc(var(--custom-burst-pulse-spread)*4/3), transparent calc(var(--custom-burst-pulse-spread)*2), transparent 1turn);
+    mask-image: conic-gradient(from calc(var(--custom-burst-pulse-angle) - var(--custom-burst-pulse-spread)), transparent 0deg, currentColor calc(var(--custom-burst-pulse-spread)*2/3), currentColor calc(var(--custom-burst-pulse-spread)*4/3), transparent calc(var(--custom-burst-pulse-spread)*2), transparent 1turn);
+    opacity: 0;
+    position: absolute
+}
+
+.burstPulseLight_vhuLMo:after {
+    border-radius: inherit;
+    box-shadow: inset 0 0 var(--custom-burst-pulse-depth) calc(var(--custom-burst-pulse-depth)/8) rgb(from var(--custom-burst-pulse-color) r g b/32%);
+    content: "";
+    inset: 0;
+    -webkit-mask-image: repeating-conic-gradient(from calc(var(--custom-burst-pulse-travel)*2.5), currentColor 0deg, rgba(0, 0, 0, .3) 4deg, currentColor 9deg);
+    mask-image: repeating-conic-gradient(from calc(var(--custom-burst-pulse-travel)*2.5), currentColor 0deg, rgba(0, 0, 0, .3) 4deg, currentColor 9deg);
+    position: absolute
+}
+
+.burstPulseLightTrailing_vhuLMo {
+    --custom-burst-pulse-angle: calc(var(--custom-burst-pulse-corner) + var(--custom-burst-pulse-travel));
+    animation: burstPulseTravel_vhuLMo .9s cubic-bezier(.55, 0, .35, 1) both, burstPulseBreatheTrailing_vhuLMo .9s ease-in-out both, burstPulseColor_vhuLMo .9s linear -.15s both, burstPulseFade_vhuLMo .9s both
+}
+
+@keyframes burstPulseTravel_vhuLMo {
+    0% {
+        --custom-burst-pulse-travel: 0deg
+    }
+
+    to {
+        --custom-burst-pulse-travel: 180deg
+    }
+}
+
+@keyframes burstPulseBreathe_vhuLMo {
+    0% {
+        --custom-burst-pulse-spread: 10deg;
+        --custom-burst-pulse-depth: 12px
+    }
+
+    30% {
+        --custom-burst-pulse-spread: 18deg;
+        --custom-burst-pulse-depth: 26px
+    }
+
+    62% {
+        --custom-burst-pulse-spread: 12deg;
+        --custom-burst-pulse-depth: 14px
+    }
+
+    85% {
+        --custom-burst-pulse-spread: 15deg;
+        --custom-burst-pulse-depth: 20px
+    }
+
+    to {
+        --custom-burst-pulse-spread: 0deg;
+        --custom-burst-pulse-depth: 8px
+    }
+}
+
+@keyframes burstPulseBreatheTrailing_vhuLMo {
+    0% {
+        --custom-burst-pulse-spread: 12deg;
+        --custom-burst-pulse-depth: 14px
+    }
+
+    22% {
+        --custom-burst-pulse-spread: 14deg;
+        --custom-burst-pulse-depth: 18px
+    }
+
+    50% {
+        --custom-burst-pulse-spread: 20deg;
+        --custom-burst-pulse-depth: 30px
+    }
+
+    78% {
+        --custom-burst-pulse-spread: 13deg;
+        --custom-burst-pulse-depth: 16px
+    }
+
+    to {
+        --custom-burst-pulse-spread: 0deg;
+        --custom-burst-pulse-depth: 8px
+    }
+}
+
+@keyframes burstPulseColor_vhuLMo {
+
+    0%,
+    to {
+        --custom-burst-pulse-color: var(--premium-tier-2-purple)
+    }
+
+    33% {
+        --custom-burst-pulse-color: color-mix(in oklch, var(--premium-tier-2-purple-for-gradients-2), #fff 30%)
+    }
+
+    66% {
+        --custom-burst-pulse-color: var(--premium-tier-2-pink)
+    }
+}
+
+@keyframes burstPulseFade_vhuLMo {
+    0% {
+        opacity: 0
+    }
+
+    72%,
+    8% {
+        animation-timing-function: cubic-bezier(.3, 0, .7, .6);
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
 }
 
 .reorderBlockedNotice_vhuLMo {
@@ -684,4 +1005,4 @@
     padding-bottom: 0
 }
 
-/*# sourceMappingURL=233820.2a28fde12565c801.css.map*/
+/*# sourceMappingURL=673683.8ebfbb1ac419cd3c.css.map*/

@@ -237,7 +237,7 @@
 }
 
 .stickyHeader_rV69ht:before {
-    background-color: var(--custom-expression-picker-list-background);
+    background-color: var(--custom-expression-picker-sticky-header-background, var(--custom-expression-picker-list-background));
     content: "";
     inset: 0 0 calc(var(--space-8)*-1);
     -webkit-mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
@@ -1129,4 +1129,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=935625.053a2544c06c752a.css.map*/
+/*# sourceMappingURL=935625.5032021eb09945b3.css.map*/
