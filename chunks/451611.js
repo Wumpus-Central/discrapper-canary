@@ -388,7 +388,10 @@ let ej = r.memo(function (e) {
             .filter((e) => null != e)
             .join(", "),
         eX = t.pinned ? eE.intl.formatToPlainString(eE.t["GyrJO+"], { tabLabel: eK }) : eK,
-        eY = null != k ? eE.intl.formatToPlainString(eE.t.gT4jAr, { channelName: P, guildName: k.name }) : P,
+        eY =
+            null == k || k.name === P
+                ? P
+                : eE.intl.formatToPlainString(eE.t.gT4jAr, { channelName: P, guildName: k.name }),
         eW = null;
     return (
         (!s || t.pinned || ez || eU) &&
@@ -458,7 +461,7 @@ let ej = r.memo(function (e) {
                     text: eY,
                     delay: 500,
                     shouldShow: !eu && !u,
-                    ariaHidden: null == k,
+                    ariaHidden: eY === P,
                     children: (0, l.jsx)(H.D, {
                         className: ev.eg,
                         onPointerDown: _,
