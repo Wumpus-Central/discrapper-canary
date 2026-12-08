@@ -10,9 +10,9 @@ n.d(t, {
     j: () => A,
     Fg: () => R,
     pp: () => S,
-    PC: () => y,
+    PC: () => L,
     Sp: () => N,
-    zv: () => L,
+    zv: () => y,
     U1: () => f,
     jD: () => I,
     vB: () => g,
@@ -51,8 +51,8 @@ let S = Object.freeze({ client_theme: "client_theme", display_name_style: "displ
 Date.parse("2026-11-16T18:00:00+00:00");
 let O = Date.parse("2026-11-23T18:00:00+00:00"),
     R = Date.parse("2026-12-13T18:00:00+00:00"),
-    L = Date.parse("2027-02-20T18:00:00+00:00"),
-    y = Object.freeze({
+    y = Date.parse("2027-02-20T18:00:00+00:00"),
+    L = Object.freeze({
         display_name_style: c.PremiumTypes.TIER_2,
         client_theme: c.PremiumTypes.TIER_2,
         app_icon: c.PremiumTypes.TIER_2,

@@ -4,7 +4,7 @@ n.d(t, {
     AF: () => f,
     mk: () => I,
     V5: () => B,
-    il: () => L,
+    il: () => y,
     UT: () => $,
     Ay: () => z,
     My: () => F.My,
@@ -291,7 +291,7 @@ let C = [],
             (e(), (i = null));
         };
     });
-class L {
+class y {
     _changeCallbacks = new N();
     _reactChangeCallbacks = new N();
     _syncWiths = [];
@@ -401,9 +401,9 @@ class L {
         this._mustEmitChanges = e;
     }
 }
-let y = { _state: void 0, _version: void 0 },
+let L = { _state: void 0, _version: void 0 },
     b = null;
-class D extends L {
+class D extends y {
     static allPersistKeys = new Set();
     static userAgnosticPersistKeys = new Set();
     static _writePromises = new Map();
@@ -429,7 +429,7 @@ class D extends L {
                                 D.allPersistKeys.forEach((t) => {
                                     D.shouldClear(e, t) && S.w.remove(t);
                                 }),
-                                L.getAll().forEach((t) => {
+                                y.getAll().forEach((t) => {
                                     t instanceof D &&
                                         D.shouldClear(e, t.getClass().persistKey) &&
                                         ((t._isInitialized = !1), t.initializeIfNeeded());
@@ -468,14 +468,14 @@ class D extends L {
             let e = {};
             return (
                 D.allPersistKeys.forEach((t) => {
-                    e[t] = (S.w.get(t) ?? y)._state;
+                    e[t] = (S.w.get(t) ?? L)._state;
                 }),
                 e
             );
         });
     }
     static initializeAll(e) {
-        L.getAll().forEach((t) => {
+        y.getAll().forEach((t) => {
             if (t instanceof D) {
                 let n = t.getClass().persistKey;
                 e.hasOwnProperty(n) && t.initializeFromState(e[n]);
@@ -490,7 +490,7 @@ class D extends L {
     }
     static destroy() {
         ((b = null),
-            L.destroy(),
+            y.destroy(),
             D.clearPersistQueue({ type: "all" }),
             D.allPersistKeys.clear(),
             D.userAgnosticPersistKeys.clear());
@@ -525,7 +525,7 @@ class D extends L {
     }
     static migrateAndReadStoreState(e, t) {
         if (null != b && D.shouldClear(b, e)) return (S.w.remove(e), { state: void 0, requiresPersist: !1 });
-        let { _state: n, _version: i, ...r } = (null != D._clearAllPromise ? null : S.w.get(e)) ?? y,
+        let { _state: n, _version: i, ...r } = (null != D._clearAllPromise ? null : S.w.get(e)) ?? L,
             a = null == t ? 0 : t.length;
         if (0 !== a && i !== a && null != t) {
             let e = i ?? 0,
@@ -785,7 +785,7 @@ function $(e, t) {
 }
 let z = {
     Emitter: c.A,
-    Store: L,
+    Store: y,
     PersistedStore: D,
     DeviceSettingsStore: class extends v {},
     OfflineCacheStore: class extends v {},
@@ -852,9 +852,9 @@ let z = {
               })(e, t);
     },
     initialize: function () {
-        L.initialize();
+        y.initialize();
     },
     get initialized() {
-        return L.initialized;
+        return y.initialized;
     },
 };

@@ -40,8 +40,8 @@ function N() {
 let C = new Set(),
     O = new Set(),
     R = null,
-    L = !1,
     y = !1,
+    L = !1,
     b = !1,
     D = new Set(),
     v = new WeakMap(),
@@ -322,7 +322,7 @@ function eR(e) {
         for (let e of r) e.removeAttribute(z);
     }
 }
-function eL(e) {
+function ey(e) {
     let { iframe: t, clip: n } = e;
     return eR(() => {
         let e = [];
@@ -348,13 +348,13 @@ function eL(e) {
         return e.join(" ");
     }, eO(t));
 }
-function ey() {
+function eL() {
     let e = g;
     if (null != e && eC(e)) return ((b = !0), !0);
     if (b || null == R || null == e) return !1;
-    for (let t of l.values()) if (t.iframe !== e && e7(t.iframe)?.clip != null) return !1;
-    let t = e7(e);
-    return t?.clip != null && JSON.stringify(t) === R.layout && eL({ iframe: e, clip: t.clip }) === R.value;
+    for (let t of l.values()) if (t.iframe !== e && e8(t.iframe)?.clip != null) return !1;
+    let t = e8(e);
+    return t?.clip != null && JSON.stringify(t) === R.layout && ey({ iframe: e, clip: t.clip }) === R.value;
 }
 function eb(e) {
     if (((I = !1), (m = e[0]?.clip ?? null), (g = 1 === e.length ? e[0].iframe : null), (h = performance.now()), x)) {
@@ -519,7 +519,7 @@ function eb(e) {
         })(e, n),
         M?.mutations.takeRecords(),
         (R = null),
-        (L = !0));
+        (y = !0));
 }
 function eD(e) {
     for (let [t, n] of ((m = e), [...en.keys(), ...er].map((e) => [e, e_(e)]))) eE(t, e, n);
@@ -619,7 +619,7 @@ function eY(e) {
                 ek.clear();
                 let n = ex;
                 if (((ex = !1), null != e)) {
-                    if (JSON.stringify(e7(e.iframe)) !== e.lastLayout) return void eW();
+                    if (JSON.stringify(e8(e.iframe)) !== e.lastLayout) return void eW();
                     for (let n of t.keys())
                         if (
                             !(!n.isConnected || n === e.iframe || n.contains(e.iframe) || T.has(n)) &&
@@ -640,7 +640,7 @@ function eK() {
                 if (null == e) return !1;
                 let t = !1;
                 for (let [n, i] of l) {
-                    let r = e7(i.iframe),
+                    let r = e8(i.iframe),
                         a = JSON.stringify(r);
                     a !== i.lastLayout &&
                         ((i.lastLayout = a),
@@ -666,10 +666,10 @@ function ez() {
         ? eY(!0)
         : 0 === l.size ||
           null == m ||
-          y ||
-          ((y = !0),
+          L ||
+          ((L = !0),
           requestAnimationFrame(() => {
-              ((y = !1), ey() || e$(!0));
+              ((L = !1), eL() || e$(!0));
           }));
 }
 function eX() {
@@ -677,7 +677,7 @@ function eX() {
 }
 function eq() {
     if (((u = null), null == c && 0 !== l.size)) {
-        if (ey()) {
+        if (eL()) {
             ((_ = Math.min(_ + 1, d.length - 1)), eX(), ej());
             return;
         }
@@ -694,7 +694,7 @@ function eQ() {
     let t = [],
         n = !1;
     for (let [i, r] of l) {
-        let a = e7(r.iframe);
+        let a = e8(r.iframe);
         a?.clip != null &&
             t.push({
                 iframe: r.iframe,
@@ -780,13 +780,13 @@ function eQ() {
     else {
         if (a) return (eX(), o);
         (I && eb(t),
-            L &&
-                ((L = !1),
+            y &&
+                ((y = !1),
                 (function (e) {
                     if (((R = null), 1 !== e.length)) return;
                     let { iframe: t } = e[0],
-                        n = e7(t);
-                    n?.clip != null && (R = { layout: JSON.stringify(n), value: eL({ iframe: t, clip: n.clip }) });
+                        n = e8(t);
+                    n?.clip != null && (R = { layout: JSON.stringify(n), value: ey({ iframe: t, clip: n.clip }) });
                 })(t)),
             eX(),
             ej());
@@ -932,7 +932,7 @@ let e0 = ["left", "middle", "right"],
 function e4() {
     return window.DiscordNative?.frameView ?? null;
 }
-function e8(e, t) {
+function e7(e, t) {
     let n = Math.max(e.x, t.left),
         i = Math.max(e.y, t.top);
     return {
@@ -942,7 +942,7 @@ function e8(e, t) {
         height: Math.max(0, Math.min(e.y + e.height, t.bottom) - i),
     };
 }
-function e7(e) {
+function e8(e) {
     if (!e.isConnected) return null;
     let t = e.getBoundingClientRect();
     if (t.width <= 0 || t.height <= 0) return null;
@@ -950,10 +950,10 @@ function e7(e) {
         { devicePixelRatio: i } = window;
     if (!e.checkVisibility({ opacityProperty: !0, visibilityProperty: !0 }))
         return { frame: n, clip: null, devicePixelRatio: i };
-    let r = e8(n, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight });
+    let r = e7(n, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight });
     for (let t = e.parentElement; null != t && r.width > 0; t = t.parentElement) {
         let { overflowX: e, overflowY: n } = getComputedStyle(t);
-        ("visible" !== e || "visible" !== n) && (r = e8(r, t.getBoundingClientRect()));
+        ("visible" !== e || "visible" !== n) && (r = e7(r, t.getBoundingClientRect()));
     }
     return {
         frame: n,
@@ -1334,7 +1334,7 @@ n.d(
                             (eU = null),
                             ek.clear(),
                             (R = null),
-                            (L = !1),
+                            (y = !1),
                             (p = null),
                             (A = !1),
                             null != u && (clearTimeout(u), (u = null))),

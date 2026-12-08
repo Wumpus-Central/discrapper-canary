@@ -119,8 +119,8 @@ var T = n(343446),
 n(963307);
 var O = n(799704),
     R = n(734057),
-    L = n(919638),
-    y = n(696451),
+    y = n(919638),
+    L = n(696451),
     b = n(71393),
     D = n(495867),
     v = n(994500),
@@ -232,7 +232,7 @@ let U = new (class {
         !g(e) || t.has(e) || (t.add(e), this._enqueue(e, n));
     }
 })((e) => {
-    for (let t in e) null != b.A.getGuild(t) || L.A.isUnavailable(t) || delete e[t];
+    for (let t in e) null != b.A.getGuild(t) || y.A.isUnavailable(t) || delete e[t];
     l.h.dispatch({ type: "GUILD_SUBSCRIPTIONS_FLUSH", subscriptions: e });
 });
 function w(e, t) {
@@ -277,7 +277,7 @@ function k(e) {
 }
 function F(e) {
     let { guildId: t, channelId: n } = e;
-    return !L.A.isUnavailable(t) && G(t, n);
+    return !y.A.isUnavailable(t) && G(t, n);
 }
 function B() {
     return G(M.A.getGuildId(), P.Ay.getChannelId());
@@ -288,7 +288,7 @@ function V() {
     else {
         let { userId: t } = e;
         if ((null != i && i.userId === t) || v.A.isFriend(t)) return !1;
-        let n = y.Ay.memberOf(t);
+        let n = L.Ay.memberOf(t);
         if (0 === n.length) return !1;
         let [r] = n;
         ((i = { guildId: r, userId: t }), U.subscribeUser(r, t));
@@ -298,7 +298,7 @@ function V() {
 class H extends s.Ay.Store {
     static displayName = "GuildSubscriptionsStore";
     initialize() {
-        (this.waitFor(C.default, O.Ay, R.A, T.A, L.A, y.Ay, b.A, S.A, D.A, v.A, P.Ay, M.A, N.A),
+        (this.waitFor(C.default, O.Ay, R.A, T.A, y.A, L.Ay, b.A, S.A, D.A, v.A, P.Ay, M.A, N.A),
             this.syncWith([N.A], V),
             this.syncWith([O.Ay], B));
     }

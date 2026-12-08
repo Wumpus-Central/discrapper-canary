@@ -2,8 +2,8 @@ var l = n(377941),
     r = n.n(l),
     i = n(855986),
     a = n(506774),
-    u = n(73153),
-    o = n(449275),
+    o = n(73153),
+    u = n(449275),
     s = n(334604);
 let c = "SpellcheckStore",
     f = !0,
@@ -15,7 +15,7 @@ class h extends i.Ay.Store {
     static displayName = "SpellcheckStore";
     initialize() {
         let e = a.w.get(c);
-        (null != e && ((f = e.enabled), (p = new Set(e.learnedWords)), (0, s.kv)(f), (0, s.d1)(p)), (0, o.I)(s.Av));
+        (null != e && ((f = e.enabled), (p = new Set(e.learnedWords)), (0, s.kv)(f), (0, s.d1)(p)), (0, u.I)(s.Av));
     }
     isEnabled() {
         return f;
@@ -30,7 +30,7 @@ class h extends i.Ay.Store {
         return null;
     }
 }
-let m = new h(u.h, {
+let m = new h(o.h, {
     SPELLCHECK_TOGGLE() {
         ((f = !f), (0, s.kv)(f), d());
     },

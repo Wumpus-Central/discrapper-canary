@@ -15,17 +15,17 @@ n.d(
             let { user: t, guildId: n, size: h, avatarDecorationOverride: m, onlyAnimateOnHoverOrFocus: g = !1 } = e,
                 [f, p] = i.useState(!1),
                 { canAnimate: A } = (0, o.T)(f, g),
-                E = (0, l.bG)([r.Ay], () => (null != n && null != t ? r.Ay.getMember(n, t.id) : null)),
-                x = (0, u.A)(
-                    (0, s.lw)({ userValue: t?.avatarDecoration, guildValue: E?.avatarDecoration, guildId: n }),
+                x = (0, l.bG)([r.Ay], () => (null != n && null != t ? r.Ay.getMember(n, t.id) : null)),
+                E = (0, u.A)(
+                    (0, s.lw)({ userValue: t?.avatarDecoration, guildValue: x?.avatarDecoration, guildId: n }),
                 ),
                 _ = (0, c.VU)(),
                 j = i.useMemo(
                     () =>
                         null != _ && "" !== _
                             ? _
-                            : (0, a.F_)({ avatarDecoration: void 0 !== m ? m : x, canAnimate: A, size: h }),
-                    [_, m, x, A, h],
+                            : (0, a.F_)({ avatarDecoration: void 0 !== m ? m : E, canAnimate: A, size: h }),
+                    [_, m, E, A, h],
                 );
             return {
                 avatarPlaceholderSrc: d,

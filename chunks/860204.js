@@ -22,7 +22,7 @@ var i = n(991690),
     N = n(917550),
     C = n(792996);
 async function O(e) {
-    let { application: t, userId: n, activity: O, sessionId: R, channelId: L, messageId: y, intent: b = N.W.PLAY } = e,
+    let { application: t, userId: n, activity: O, sessionId: R, channelId: y, messageId: L, intent: b = N.W.PLAY } = e,
         D = t.id;
     null != R && r.h.dispatch({ type: "ACTIVITY_JOIN_LOADING", applicationId: D });
     let v = O ?? (null != R ? { application_id: D, session_id: R } : null),
@@ -64,7 +64,7 @@ async function O(e) {
     let k = null;
     if (null != R)
         try {
-            ({ secret: k } = await a.A.getJoinSecret(n, R, D, null != y ? L : (G ?? w?.channelId ?? L), y));
+            ({ secret: k } = await a.A.getJoinSecret(n, R, D, null != L ? y : (G ?? w?.channelId ?? y), L));
         } catch (t) {
             let e = await (0, d.f)(new o.A(t), D);
             return ((0, u.A)(e.errorCode === S.t02.UNKNOWN_SESSION ? C.intl.string(C.t["7XR9+7"]) : e.message), x());
@@ -75,7 +75,7 @@ async function O(e) {
             : (0, p.A)({
                   applicationId: D,
                   channel: w,
-                  invite: null != L && null != y ? { channelId: L, messageId: y } : void 0,
+                  invite: null != y && null != L ? { channelId: y, messageId: L } : void 0,
               });
     if (null == k) return !0;
     r.h.dispatch({ type: "ACTIVITY_JOIN_NAVIGATION_COMPLETE", applicationId: D });

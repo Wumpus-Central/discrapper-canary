@@ -9,14 +9,14 @@ var i = n(477900),
     d = n(52133),
     h = n(684013),
     m = n(869146),
-    f = n(373954),
-    p = n(723702),
+    p = n(373954),
+    f = n(723702),
     g = n(41984),
     A = n(127242),
     v = n(545807),
     E = n(392164),
-    I = n(85290);
-function y(e, t, n) {
+    y = n(85290);
+function I(e, t, n) {
     return {
         name: e,
         left: Math.ceil(t.left),
@@ -49,7 +49,7 @@ let C = r.createContext(
             let n = this.zones.get(e);
             null != n && this.resizeObserver.unobserve(n.element);
             let i = e.getBoundingClientRect();
-            (this.zones.set(e, { element: e, zone: y(n?.zone.name ?? (0, u.A)(), i, t) }),
+            (this.zones.set(e, { element: e, zone: I(n?.zone.name ?? (0, u.A)(), i, t) }),
                 this.elements.add(e),
                 this.resizeObserver.observe(e),
                 this.updateZones());
@@ -69,7 +69,7 @@ let C = r.createContext(
                 let e = !1;
                 for (let [t, n] of this.zones) {
                     let i = t.getBoundingClientRect(),
-                        r = y(n.zone.name, i, n.zone.expireAfterMs);
+                        r = I(n.zone.name, i, n.zone.expireAfterMs);
                     (0, d.A)(r, n.zone) || ((e = !0), (n = { element: n.element, zone: r }), this.zones.set(t, n));
                 }
                 e && this.updateZones();
@@ -78,7 +78,7 @@ let C = r.createContext(
             { trailing: !0, maxWait: 1e3 },
         );
         updateZones() {
-            if (!p.isPlatformEmbedded) return;
+            if (!f.isPlatformEmbedded) return;
             let e = m.A.getWindow(E.f);
             null != e &&
                 h.A.setClickZones(
@@ -113,8 +113,8 @@ n.d(
             let { observe: t = !0, expireAfterMs: n, className: l, style: a, children: o } = e,
                 u = r.useContext(C),
                 d = (0, c.bG)([A.A], () => A.A.hasRenderDebugMode(g.x7.ClickZones)),
-                h = (0, c.bG)([f.default], () => f.default.disableClickableRegions),
-                [{ refHandler: m, setObserve: p }] = r.useState(() => {
+                h = (0, c.bG)([p.default], () => p.default.disableClickableRegions),
+                [{ refHandler: m, setObserve: f }] = r.useState(() => {
                     let e = null;
                     return {
                         setObserve(t, n) {
@@ -127,12 +127,12 @@ n.d(
                 });
             return (
                 r.useLayoutEffect(() => {
-                    p(t && !h, n);
-                }, [t, n, p, h]),
+                    f(t && !h, n);
+                }, [t, n, f, h]),
                 (0, i.jsx)("div", {
                     ref: m,
                     style: a,
-                    className: s()(l, I.v, d && I.p),
+                    className: s()(l, y.v, d && y.p),
                     "data-click-zone": !0,
                     children: o,
                 })

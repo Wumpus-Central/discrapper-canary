@@ -22,10 +22,10 @@ e.d(
                     renewalInvoice: e,
                     onClose: l,
                     handleCancellation: P,
-                    renewalInvoiceDetails: g,
-                    fullPrice: h,
+                    renewalInvoiceDetails: h,
+                    fullPrice: x,
                 } = (0, f.X)(),
-                [x, C] = r.useState(!1),
+                [g, C] = r.useState(!1),
                 [v, E] = r.useState(!1);
             if (null == e) return null;
             let b = [
@@ -40,14 +40,14 @@ e.d(
                             (E(!0), C(!1));
                         }
                     },
-                    disabled: x,
+                    disabled: g,
                     variant: "critical-primary",
-                    loading: x,
+                    loading: g,
                 },
             ];
-            if (null == g) return null;
-            let { intervalType: D, intervalCount: j } = g,
-                N = null != h ? (0, c.CE)(`${h}`, D, j) : "";
+            if (null == h) return null;
+            let { intervalType: D, intervalCount: j } = h,
+                N = null != x ? (0, c.CE)(`${x}`, D, j) : "";
             return (0, i.jsxs)(s.a, {
                 size: "md",
                 transitionState: t,

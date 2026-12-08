@@ -1,8 +1,8 @@
 var n = l(477900),
     a = l(582128),
     r = l(834730),
-    s = l(866665),
-    i = l(290136),
+    i = l(866665),
+    s = l(290136),
     o = l(297689),
     c = l(423389);
 l.d(
@@ -14,8 +14,8 @@ l.d(
                     label: t,
                     defaultExpanded: l = !1,
                     onExpandedChange: r,
-                    isDisabled: s = !1,
-                    collapsedContent: i,
+                    isDisabled: i = !1,
+                    collapsedContent: s,
                     children: d,
                 } = e,
                 [u, m] = a.useState(l),
@@ -27,7 +27,7 @@ l.d(
                 );
             return (0, n.jsxs)(o.nD, {
                 defaultExpanded: l,
-                isDisabled: s,
+                isDisabled: i,
                 onExpandedChange: x,
                 children: [
                     (0, n.jsxs)("div", {
@@ -38,7 +38,7 @@ l.d(
                                 color: u ? "text-strong" : "text-muted",
                                 children: t,
                             }),
-                            (!u || s) && i,
+                            (!u || i) && s,
                         ],
                     }),
                     (0, n.jsx)(o.vr, { children: (0, n.jsx)("div", { className: c.CS, children: d }) }),
@@ -54,9 +54,9 @@ l.d(
                     valueColor: u = "text-muted",
                     valueIcon: m,
                     icon: x,
-                    tooltip: h,
+                    tooltip: f,
                     tooltipAriaLabel: p,
-                    subText: f,
+                    subText: h,
                     subTextColor: v = "text-muted",
                     subTextHasStrikethrough: j,
                 } = e,
@@ -67,7 +67,7 @@ l.d(
                         className: c.U4,
                         children: [null != m && (0, n.jsx)(m, { size: "xs" }), o],
                     });
-                    return null == f
+                    return null == h
                         ? e
                         : (0, n.jsxs)("div", {
                               className: c.Lm,
@@ -77,14 +77,14 @@ l.d(
                                       variant: "body-xs/medium",
                                       color: v,
                                       className: j ? c.tP : void 0,
-                                      children: f,
+                                      children: h,
                                   }),
                               ],
                           });
-                }, [o, m, f, j, u, v]),
-                g = a.useId(),
-                E = a.useMemo(() => {
-                    let e = (0, n.jsx)("span", { id: g, children: t });
+                }, [o, m, h, j, u, v]),
+                E = a.useId(),
+                g = a.useMemo(() => {
+                    let e = (0, n.jsx)("span", { id: E, children: t });
                     return null == l
                         ? e
                         : (0, n.jsxs)("div", {
@@ -93,11 +93,11 @@ l.d(
                                   (0, n.jsx)(r.E, { variant: "body-xs/normal", color: "text-subtle", children: l }),
                               ],
                           });
-                }, [t, l, g]);
+                }, [t, l, E]);
             return (0, n.jsxs)("div", {
                 className: c.Yn,
                 role: "group",
-                "aria-labelledby": g,
+                "aria-labelledby": E,
                 children: [
                     (0, n.jsxs)(r.E, {
                         variant: "body-md/normal",
@@ -105,11 +105,11 @@ l.d(
                         className: c.yB,
                         children: [
                             x,
-                            E,
-                            null != h &&
-                                (0, n.jsx)(s.m, {
-                                    text: h,
-                                    children: (0, n.jsx)(i.CircleQuestionIcon, { size: "xs", "aria-label": p }),
+                            g,
+                            null != f &&
+                                (0, n.jsx)(i.m, {
+                                    text: f,
+                                    children: (0, n.jsx)(s.CircleQuestionIcon, { size: "xs", "aria-label": p }),
                                 }),
                         ],
                     }),

@@ -120,11 +120,11 @@ function O(e, t) {
 function R() {
     m.clear();
 }
-function L(e) {
+function y(e) {
     let { firstMessages: t } = e;
     return null != t && T(t, (e) => g(e));
 }
-class y extends s.Ay.Store {
+class L extends s.Ay.Store {
     static displayName = "ReferencedMessageStore";
     initialize() {
         this.waitFor(E.A, _.A, o.A, d.A);
@@ -141,7 +141,7 @@ class y extends s.Ay.Store {
         return (null != e && (t = m.getCachedMessageIdsForChannel(e)), t ?? I);
     }
 }
-let b = new y(l.h, {
+let b = new L(l.h, {
     CACHE_LOADED: function (e) {
         let { messages: t } = e;
         return T(Object.values(t), (e) => T(Object.values(e), (e) => g(e)));
@@ -166,8 +166,8 @@ let b = new y(l.h, {
             return T(t ?? [], (e) => g(e));
         });
     },
-    LOAD_THREADS_SUCCESS: L,
-    LOAD_ARCHIVED_THREADS_SUCCESS: L,
+    LOAD_THREADS_SUCCESS: y,
+    LOAD_ARCHIVED_THREADS_SUCCESS: y,
     MESSAGE_EXPLICIT_CONTENT_SCAN_TIMEOUT: function (e) {
         let { messageId: t, channelId: n } = e;
         if (!m.has(n, t)) return !1;

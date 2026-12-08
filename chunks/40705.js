@@ -42,8 +42,8 @@ let $ = "-:--",
         [c.Q6.PAUSED]: { icon: D.PlayIcon, label: U.t.RscU7I },
         [c.Q6.ENDED]: { icon: I.RetryIcon, label: U.t.hsvh0i },
     },
-    O = { [c.oA.SM]: c.n4.SM, [c.oA.MD]: c.n4.MD, [c.oA.LG]: c.n4.LG };
-function Q(e) {
+    Q = { [c.oA.SM]: c.n4.SM, [c.oA.MD]: c.n4.MD, [c.oA.LG]: c.n4.LG };
+function O(e) {
     let { compact: t = !1 } = e,
         [n, a] = l.useState(null),
         [u, o] = l.useState(null),
@@ -152,14 +152,14 @@ function G(e) {
         }),
     });
 }
-var X = n(636537),
-    H = n(260612),
-    V = n(953727);
-function Y(e) {
+var H = n(636537),
+    X = n(260612),
+    Y = n(953727);
+function V(e) {
     let { size: t = "md", width: n, height: l, color: a = k.A.colors.WHITE, ...i } = e,
-        u = (0, H.J)(t);
+        u = (0, X.J)(t);
     return (0, r.jsxs)("svg", {
-        ...(0, V.A)(i),
+        ...(0, Y.A)(i),
         xmlns: "http://www.w3.org/2000/svg",
         width: u?.width ?? n,
         height: u?.height ?? l,
@@ -232,8 +232,8 @@ function er(e) {
             volume: B,
             muted: F,
             transcriptEnabled: $,
-            captionEnabled: H,
-            handlePlaybackBtnClick: V,
+            captionEnabled: X,
+            handlePlaybackBtnClick: Y,
             handleTranscriptBtnClick: ee,
             handleCaptionBtnClick: et,
             handleFullScreenBtnClick: en,
@@ -269,16 +269,16 @@ function er(e) {
         })),
         e_ = l.useRef(null),
         [e$, eK] = l.useState(1),
-        [eO, eQ] = l.useState(B),
-        [eG, eX] = l.useState(F);
-    (B !== eO || F !== eG) && (eQ(B), eX(F), eC(F ? 0 : B));
-    let eH = l.useCallback(
+        [eQ, eO] = l.useState(B),
+        [eG, eH] = l.useState(F);
+    (B !== eQ || F !== eG) && (eO(B), eH(F), eC(F ? 0 : B));
+    let eX = l.useCallback(
             (e) => {
                 (eK(e), null != eg.current && (eg.current.playbackRate = e));
             },
             [eg],
         ),
-        eV = l.useCallback(() => {
+        eY = l.useCallback(() => {
             if (null == P) return;
             let e = k?.split("/");
             (R.default.track(q.HAw.MEDIA_DOWNLOAD_BUTTON_TAPPED, {
@@ -287,7 +287,7 @@ function er(e) {
             }),
                 window.open(P, "_blank"));
         }, [P, k]),
-        eY = l.useCallback(
+        eV = l.useCallback(
             (e) => {
                 null != eg.current &&
                     (e !== eg.current.volume && (eg.current.volume = e),
@@ -297,15 +297,15 @@ function er(e) {
             [eg, eS],
         );
     function ez(e) {
-        (eY(e), em(e), eN && (eA(!1), eo || ed(!1)), F && e > 0 ? ef(!1) : F || 0 !== e || ef(!0));
+        (eV(e), em(e), eN && (eA(!1), eo || ed(!1)), F && e > 0 ? ef(!1) : F || 0 !== e || ef(!0));
     }
     let eW = l.useCallback(() => {
         if (null != eg.current)
             if (0 === eS) {
                 let e = 0 === B ? 0.3 : B;
-                (eY(e), ef(!1), em(e));
-            } else (em(eS), eY(0), ef(!0));
-    }, [eg, eS, eY, B, ef, em]);
+                (eV(e), ef(!1), em(e));
+            } else (em(eS), eV(0), ef(!0));
+    }, [eg, eS, eV, B, ef, em]);
     function eZ() {
         (eP(!0), ep(!0));
     }
@@ -342,10 +342,10 @@ function er(e) {
             if (!(e.metaKey || ((0, o.vq)(e.target) && (0, o.Cw)(e.target))))
                 switch (e.key) {
                     case c.TJ.PLAYBACK:
-                        (e.stopPropagation(), V());
+                        (e.stopPropagation(), Y());
                         break;
                     case c.TJ.SPACE:
-                        (e.stopPropagation(), ev || (e.preventDefault(), V()));
+                        (e.stopPropagation(), ev || (e.preventDefault(), Y()));
                         break;
                     case c.TJ.SEEK_BACK:
                     case c.TJ.SEEK_BACK_ALT:
@@ -365,7 +365,7 @@ function er(e) {
                         (e.stopPropagation(), eW());
                 }
         },
-        [et, en, V, er, ea, eW, E, S, ev],
+        [et, en, Y, er, ea, eW, E, S, ev],
     );
     (l.useEffect(() => {
         D && null != e_.current && e_.current.focus();
@@ -392,7 +392,7 @@ function er(e) {
         { icon: e8, label: e9 } = K[t],
         e7 = U.intl.string(e9),
         e3 = (0, r.jsx)(G, {
-            iconComponent: Y,
+            iconComponent: V,
             visible: a,
             onClick: eW,
             ariaLabel: e4,
@@ -400,7 +400,7 @@ function er(e) {
             hideTooltip: eB,
             className: !es && (eB || ew || eN) ? _.jN : void 0,
             shortcut: c.TJ.MUTE,
-            buttonSize: O[w],
+            buttonSize: Q[w],
             clickableProps: {
                 style: {
                     "--custom-volume-wave-1": Math.min(1, Math.max(0, 3 * eS)),
@@ -429,7 +429,7 @@ function er(e) {
             maxValue: 1,
             onValueChange: ez,
             asValueChanges: function (e) {
-                (eY(e), !eN && (eA(!0), eo || ed(!0)));
+                (eV(e), !eN && (eA(!0), eo || ed(!0)));
             },
             fillStyles: { background: "var(--custom-dvp-slider-fill)" },
             orientation: "horizontal",
@@ -449,9 +449,9 @@ function er(e) {
                         ariaLabel: e7,
                         tooltipLabel: e7,
                         shortcut: c.TJ.PLAYBACK,
-                        onClick: V,
+                        onClick: Y,
                         ref: e_,
-                        buttonSize: O[w],
+                        buttonSize: Q[w],
                         "data-testid": "discord-web-video-player-play-pause-btn",
                     }),
                     !y &&
@@ -464,7 +464,7 @@ function er(e) {
                                     ariaLabel: U.intl.string(J.default["dRVF+Z"]),
                                     tooltipLabel: U.intl.string(J.default["dRVF+Z"]),
                                     shortcut: c.TJ.SEEK_BACK,
-                                    buttonSize: O[w],
+                                    buttonSize: Q[w],
                                     "data-testid": "discord-web-video-player-seek-backward-btn",
                                 }),
                                 (0, r.jsx)(G, {
@@ -476,7 +476,7 @@ function er(e) {
                                     tooltipLabel: g ? U.intl.string(J.default.yV2FLL) : U.intl.string(J.default.YWbiPw),
                                     tooltipDelayMs: 1500 * !!g,
                                     shortcut: c.TJ.SEEK_FORWARD,
-                                    buttonSize: O[w],
+                                    buttonSize: Q[w],
                                     "data-testid": "discord-web-video-player-seek-forward-btn",
                                 }),
                             ],
@@ -506,7 +506,7 @@ function er(e) {
                                 renderPopout: () =>
                                     (0, r.jsx)("div", {
                                         id: ek,
-                                        className: i()(X.i.blurple, _.p8, _.Gl),
+                                        className: i()(H.i.blurple, _.p8, _.Gl),
                                         onMouseEnter: eJ,
                                         onMouseLeave: e0,
                                         "data-testid": "discord-web-video-player-volume-popout",
@@ -551,7 +551,7 @@ function er(e) {
                                     }),
                                 ],
                             }),
-                    (0, r.jsx)(Q, { compact: ec }),
+                    (0, r.jsx)(O, { compact: ec }),
                 ],
             }),
             (0, r.jsxs)("div", {
@@ -609,12 +609,12 @@ function er(e) {
                             hideTranscriptBtn: b,
                             hideCaptionBtn: E,
                             transcriptEnabled: $,
-                            captionEnabled: H,
+                            captionEnabled: X,
                             playerState: t,
                             handleTranscriptBtnClick: ee,
                             handleCaptionBtnClick: et,
                             downloadUrl: P,
-                            handleDownloadButtonClick: eV,
+                            handleDownloadButtonClick: eY,
                             extraButtons: M,
                         }),
                         visible: a,
@@ -623,7 +623,7 @@ function er(e) {
                     !(!0 === C || ("inline" === C && !ex)) &&
                         (0, r.jsx)(ei, {
                             playbackRate: e$,
-                            onPlaybackRateChange: eH,
+                            onPlaybackRateChange: eX,
                             visible: a,
                             size: w,
                             handleControlBarPendingInteraction: ed,
@@ -639,7 +639,7 @@ function er(e) {
                             tooltipLabel: j.label,
                             tooltipDelayMs: j.tooltipDelayMs,
                             shortcut: j.shortcut,
-                            buttonSize: O[w],
+                            buttonSize: Q[w],
                             "data-testid": j["data-testid"],
                         }),
                     !S &&
@@ -650,7 +650,7 @@ function er(e) {
                             ariaLabel: U.intl.string(J.default.z9Cnzv),
                             tooltipLabel: U.intl.string(J.default.z9Cnzv),
                             shortcut: c.TJ.FULLSCREEN,
-                            buttonSize: O[w],
+                            buttonSize: Q[w],
                             "data-testid": "discord-web-video-player-fullscreen-btn",
                         }),
                 ],
@@ -679,7 +679,7 @@ function el(e) {
                             tooltipLabel: e.label,
                             tooltipDelayMs: e.tooltipDelayMs,
                             shortcut: e.shortcut,
-                            buttonSize: O[a],
+                            buttonSize: Q[a],
                             "data-testid": e["data-testid"],
                         },
                         e.id,
@@ -741,7 +741,7 @@ function ea(e) {
                 visible: n,
                 ariaLabel: u,
                 tooltipLabel: u,
-                buttonSize: O[a],
+                buttonSize: Q[a],
                 clickableProps: e,
                 "data-testid": "discord-web-video-player-overflow-menu-button",
             }),
@@ -782,7 +782,7 @@ function ei(e) {
                     : void 0,
                 ariaLabel: s,
                 tooltipLabel: s,
-                buttonSize: O[i],
+                buttonSize: Q[i],
                 className: n ? _.CX : void 0,
                 clickableProps: { ...e, "aria-haspopup": "dialog" },
                 "data-testid": "discord-web-video-player-playback-speed-btn",
@@ -797,7 +797,7 @@ function eu(e) {
         (0, C.tj)(u),
         (0, r.jsxs)("div", {
             ref: u,
-            className: i()(X.i.blurple, _.p8, _.qp),
+            className: i()(H.i.blurple, _.p8, _.qp),
             role: "dialog",
             "aria-label": a,
             "data-testid": "discord-web-video-player-playback-speed-popout",

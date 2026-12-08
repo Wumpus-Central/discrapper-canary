@@ -1,9 +1,9 @@
-d.d(
-    i,
+t.d(
+    n,
     {},
     {
-        A: function (s, i, d) {
-            return null != s && s.id !== i && !s.bot && !s.isSystemUser() && !d.isBlockedOrIgnored(s.id);
+        A: function (e, n, t) {
+            return null != e && e.id !== n && !e.bot && !e.isSystemUser() && !t.isBlockedOrIgnored(e.id);
         },
     },
 );

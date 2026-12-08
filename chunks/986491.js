@@ -1,4 +1,4 @@
-n.d(t, { A: () => S });
+n.d(t, { A: () => b });
 var l = n(477900);
 n(582128);
 var i = n(503698),
@@ -26,16 +26,16 @@ var v = n(232198),
     C = n(753070),
     j = n(792996),
     I = n(890054);
-function S(e) {
+function b(e) {
     let { streamerId: t, guildId: n, idle: i } = e,
         r = (0, a.bG)([g.default], () => g.default.getUser(t) ?? null, [t]),
         s = (0, a.bG)([p.A], () => (null != n ? (p.A.getGuild(n)?.premiumTier ?? null) : null), [n]),
         o = (0, m.A)(C.jQ.PRESET_VIDEO, C.on.RESOLUTION_1080, C.kn.FPS_60, r ?? void 0, s),
         u = (0, h.d)(r),
         c = x.useConfig({ location: "HD_STREAMING_CONTEXTUAL_UPSELL" }).enabled;
-    return null != r && u && !o && c ? (0, l.jsx)(b, { streamer: r, idle: i }) : null;
+    return null != r && u && !o && c ? (0, l.jsx)(S, { streamer: r, idle: i }) : null;
 }
-function b(e) {
+function S(e) {
     let { streamer: t, idle: n } = e;
     return (0, A.p)(t.id) ? (0, l.jsx)(y, { recipient: t, idle: n }) : null;
 }

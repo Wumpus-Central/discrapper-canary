@@ -23,8 +23,8 @@ var i = n(121197),
     C = n(521427),
     O = n(56595),
     R = n(871123),
-    L = n(353202),
-    y = n(317525),
+    y = n(353202),
+    L = n(317525),
     b = n(71393),
     D = n(403362),
     v = n(891897),
@@ -44,7 +44,7 @@ async function w(e, t) {
         !(await (async function (e) {
             let { guildId: t, channelId: n } = e,
                 i = b.A.getGuild(t),
-                r = y.A.getUnsafeMutableRoles(t);
+                r = L.A.getUnsafeMutableRoles(t);
             if (null == i && t !== P.ME && n !== M.VV.GAME_SHOP) return !1;
             if (null == n) return !0;
             if ((0, M.jq)(n))
@@ -103,7 +103,7 @@ async function w(e, t) {
             let s = o.A.getChannel(n);
             return (
                 (null != s ||
-                    (await L.A.loadThread(n),
+                    (await y.A.loadThread(n),
                     null == (s = o.A.getChannel(n)) && t === P.ME && (s = await c.A.openChannel(n)),
                     null != s)) &&
                 (0, v.A)(s)

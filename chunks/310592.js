@@ -32,8 +32,8 @@ function N(e) {
             errorMessageId: C,
             value: O,
             defaultValue: R,
-            minValue: L = 0,
-            maxValue: y = 100,
+            minValue: y = 0,
+            maxValue: L = 100,
             step: b = 1,
             onChange: D,
             onChangeEnd: v,
@@ -71,7 +71,7 @@ function N(e) {
         return null != e && Q ? S(q, e) : e;
     }
     function Z(e) {
-        return Math.min(Math.max(((e - L) / (y - L)) * 100, 0), 100);
+        return Math.min(Math.max(((e - y) / (L - y)) * 100, 0), 100);
     }
     let ee = (0, l.J)();
     function et(e) {
@@ -80,8 +80,8 @@ function N(e) {
     let en = (0, A.S)({
             value: J(O),
             defaultValue: J(R),
-            minValue: Q ? 0 : L,
-            maxValue: Q ? q.length - 1 : y,
+            minValue: Q ? 0 : y,
+            maxValue: Q ? q.length - 1 : L,
             step: Q ? 1 : b,
             isDisabled: a,
             numberFormatter: ee,
@@ -127,7 +127,7 @@ function N(e) {
                     t.isThumbDragging(0) && t.setThumbDragging(0, !1);
                 },
             };
-        })({ state: en, trackRef: H, inputRef: Y, sortedMarks: q, minValue: L, maxValue: y, disabled: a }),
+        })({ state: en, trackRef: H, inputRef: Y, sortedMarks: q, minValue: y, maxValue: L, disabled: a }),
         ec = ((t = en.getThumbValue(0)), Q ? q[t] : t),
         eu = et(ec),
         e_ = `${Z(ec)}%`,
@@ -206,8 +206,8 @@ function N(e) {
                                     "aria-errormessage": C,
                                     "aria-invalid": null != C,
                                     "aria-valuetext": eu,
-                                    "aria-valuemin": Q ? q[0] : L,
-                                    "aria-valuemax": Q ? q[q.length - 1] : y,
+                                    "aria-valuemin": Q ? q[0] : y,
+                                    "aria-valuemax": Q ? q[q.length - 1] : L,
                                     "aria-valuenow": ec,
                                 }),
                             }),

@@ -1,4 +1,4 @@
-let i, r, a, s, l, o, d, c, u, _, E, A, f, h, I, p, m, g, T, S, N, C, O, R, L, y;
+let i, r, a, s, l, o, d, c, u, _, E, A, f, h, I, p, m, g, T, S, N, C, O, R, y, L;
 n.d(t, { A: () => el });
 var b = n(435558),
     D = n(412703),
@@ -45,9 +45,9 @@ function $() {
         (O = new Map()),
         ei(),
         (R = null),
-        (L = null),
+        (y = null),
         er(),
-        (y = new Map()),
+        (L = new Map()),
         (K = new Map()));
 }
 function z(e, t) {
@@ -61,9 +61,9 @@ function X(e, t) {
     let n = (l = new Map(l)).get(e);
     if (null != n) {
         let i = { ...n, ...t };
-        if ((z(e, t), l.set(e, i), y.has(e))) {
-            let n = y.get(e);
-            null != n && (y = new Map(y)).set(e, { ...n, ...t });
+        if ((z(e, t), l.set(e, i), L.has(e))) {
+            let n = L.get(e);
+            null != n && (L = new Map(L)).set(e, { ...n, ...t });
         }
     }
 }
@@ -151,10 +151,10 @@ class ea extends P.Ay.Store {
         return R;
     }
     get questAccessSuspendedUntil() {
-        return L;
+        return y;
     }
     get isQuestAccessSuspended() {
-        return null != L;
+        return null != y;
     }
     getFetchQuestPreviewError(e) {
         return K.get(e);
@@ -205,7 +205,7 @@ class ea extends P.Ay.Store {
         return O.get(e) ?? !1;
     }
     getQuestLoadedViaPreview(e) {
-        return y.get(e);
+        return L.get(e);
     }
     get isFetchingEarnedQuestToDeliver() {
         return a;
@@ -280,18 +280,18 @@ let es = new ea(M.h, {
                             `Delivered ${e.config.messages.questName} (${e.id})`,
                         ));
             for (let e of ((o = new Map()), n)) o.set(e.id, e);
-            for (let e of y?.values()) l.has(e.id) || (l.set(e.id, e), E.set(e.id, (0, B.Ic)(e)));
+            for (let e of L?.values()) l.has(e.id) || (l.set(e.id, e), E.set(e.id, (0, B.Ic)(e)));
             ((O = E),
                 en(),
                 (R = null != r ? new Date(r) : null),
-                (L = null != a ? new Date(a) : null),
+                (y = null != a ? new Date(a) : null),
                 (function () {
-                    if ((er(), null == L)) return;
-                    let e = L.getTime() - Date.now();
+                    if ((er(), null == y)) return;
+                    let e = y.getTime() - Date.now();
                     e > 864e6 ||
                         (Y = setTimeout(
                             () => {
-                                ((Y = null), (L = null), es.emitChange());
+                                ((Y = null), (y = null), es.emitChange());
                             },
                             Math.max(e, 0),
                         ));
@@ -339,7 +339,7 @@ let es = new ea(M.h, {
         QUESTS_FETCH_PREVIEW_SUCCESS: function (e) {
             let { questId: t, quest: n } = e;
             ((I = new Set(I)).delete(t),
-                (y = new Map(y)).set(t, n),
+                (L = new Map(L)).set(t, n),
                 (l = new Map(l)).set(t, n),
                 (K = new Map(K)).delete(t));
         },

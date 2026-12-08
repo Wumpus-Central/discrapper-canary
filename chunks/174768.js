@@ -23,8 +23,8 @@ var r = n(435558),
     C = n(217366),
     O = n(309010),
     R = n(967198),
-    L = n(543465),
-    y = n(53799),
+    y = n(543465),
+    L = n(53799),
     b = n(403362),
     D = n(652215),
     v = n(792996);
@@ -106,19 +106,19 @@ function q(e, t) {
                               case d.rD.USER_GLOBAL:
                               case d.rD.USER: {
                                   let e = h.default.getId();
-                                  return y.Ay.getRecentlyTalked(i, 100).filter((t) => {
+                                  return L.Ay.getRecentlyTalked(i, 100).filter((t) => {
                                       let { record: n } = t;
                                       return n.id !== e;
                                   });
                               }
                               case d.rD.APPLICATION:
-                                  return y.Ay.queryApplications({ query: "", limit: 100, fuzzy: !0 });
+                                  return L.Ay.queryApplications({ query: "", limit: 100, fuzzy: !0 });
                               case d.rD.GAME_PROFILE:
                                   return [];
                               case d.rD.GUILD:
-                                  return y.Ay.queryGuilds({ query: "", limit: 100, fuzzy: !0 });
+                                  return L.Ay.queryGuilds({ query: "", limit: 100, fuzzy: !0 });
                               case d.rD.TEXT_CHANNEL:
-                                  return y.Ay.queryChannels({
+                                  return L.Ay.queryChannels({
                                       query: "",
                                       guildId: R.A.getGuildId(),
                                       limit: 100,
@@ -126,7 +126,7 @@ function q(e, t) {
                                       allowEmptyQueries: !0,
                                   });
                               case d.rD.VOICE_CHANNEL:
-                                  return y.Ay.queryChannels({
+                                  return L.Ay.queryChannels({
                                       query: "",
                                       guildId: R.A.getGuildId(),
                                       limit: 100,
@@ -190,8 +190,8 @@ function q(e, t) {
                                               null == t ||
                                               e === i ||
                                               a.has(e) ||
-                                              L.Ay.isChannelMuted(t.guild_id, e) ||
-                                              (null != t.parent_id && L.Ay.isChannelMuted(t.guild_id, t.parent_id))
+                                              y.Ay.isChannelMuted(t.guild_id, e) ||
+                                              (null != t.parent_id && y.Ay.isChannelMuted(t.guild_id, t.parent_id))
                                           ) && (0, _.Y)(t)
                                       );
                                   })
@@ -272,7 +272,7 @@ class Z extends s.Ay.PersistedStore {
     static displayName = "QuickSwitcherStore";
     static persistKey = "QuickSwitcherStore";
     initialize(e) {
-        (this.waitFor(A.A, h.default, I.Ay, p.A, m.A, u.A, g.A, T.Ay, S.A, N.A, C.Ay, O.Ay, R.A, f.A, L.Ay),
+        (this.waitFor(A.A, h.default, I.Ay, p.A, m.A, u.A, g.A, T.Ay, S.A, N.A, C.Ay, O.Ay, R.A, f.A, y.Ay),
             this.syncWith([f.A], () => !0),
             (G = l.w.get(P) || !1),
             (j = e?.channelHistory ?? []));

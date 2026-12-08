@@ -23,8 +23,8 @@ var r = n(503698),
     C = n(290863),
     O = n(217366),
     R = n(994500),
-    L = n(287809),
-    y = n(607567),
+    y = n(287809),
+    L = n(607567),
     b = n(147036),
     D = n(427262),
     v = n(320264),
@@ -127,10 +127,10 @@ function k(e) {
                     : { unread: !1, mentions: 0, isMentionLowImportance: !1 },
             [t, n],
         ),
-        _ = (0, s.bG)([y.Ay], () => (null != r ? y.Ay.getVoiceStates(t.guild_id)[t.id] : void 0), [t, r]),
+        _ = (0, s.bG)([L.Ay], () => (null != r ? L.Ay.getVoiceStates(t.guild_id)[t.id] : void 0), [t, r]),
         E = (0, f.gU)(t),
-        h = (0, A.m1)(t, L.default, R.A),
-        I = null != o ? (0, A.m1)(o, L.default, R.A) : null;
+        h = (0, A.m1)(t, y.default, R.A),
+        I = null != o ? (0, A.m1)(o, y.default, R.A) : null;
     return (0, i.jsx)(x, {
         ...a,
         icon: null != l ? (0, i.jsx)(G, { guild: l }) : (0, i.jsx)(w, { Icon: E }),
@@ -179,7 +179,7 @@ function B(e) {
             },
             [t],
         ),
-        l = (0, A.m1)(t, L.default, R.A);
+        l = (0, A.m1)(t, y.default, R.A);
     return (0, i.jsx)(x, {
         ...n,
         icon: (0, i.jsx)(c.eu, {

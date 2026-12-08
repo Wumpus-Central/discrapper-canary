@@ -23,8 +23,8 @@ let N = new Map(),
     C = g.pD,
     O = new Map(),
     R = new Map(),
-    L = new Set(),
-    y = 0,
+    y = new Set(),
+    L = 0,
     b = 5 * h.A.Millis.SECOND,
     D = 5 * h.A.Millis.MINUTE,
     v = new l.A(b, D),
@@ -72,8 +72,8 @@ function W() {
 }
 function Y(e) {
     let t = e?.audioContextSettings?.user ?? {};
-    for (let [e, n] of Object.entries(t)) n.soundboardMuted ? L.add(e) : L.delete(e);
-    for (let e of L.keys()) null == t[e] && L.delete(e);
+    for (let [e, n] of Object.entries(t)) n.soundboardMuted ? y.add(e) : y.delete(e);
+    for (let e of y.keys()) null == t[e] && y.delete(e);
 }
 class K extends o.Ay.Store {
     static displayName = "SoundboardStore";
@@ -84,7 +84,7 @@ class K extends o.Ay.Store {
         return {
             soundboardSounds: Object.fromEntries(N),
             favoritedSoundIds: Array.from(U),
-            localSoundboardMutes: Array.from(L),
+            localSoundboardMutes: Array.from(y),
         };
     }
     getSounds() {
@@ -109,16 +109,16 @@ class K extends o.Ay.Store {
         return 1 === M;
     }
     isFetchingDefaultSounds() {
-        return 1 === y;
+        return 1 === L;
     }
     isFetching() {
         return this.isFetchingSounds() || this.isFetchingDefaultSounds();
     }
     shouldFetchDefaultSounds() {
-        return 0 === y && (null == P || Date.now() >= P);
+        return 0 === L && (null == P || Date.now() >= P);
     }
     hasFetchedDefaultSounds() {
-        return 2 === y;
+        return 2 === L;
     }
     isUserPlayingSounds(e) {
         let t = w.get(e);
@@ -152,7 +152,7 @@ class K extends o.Ay.Store {
         return x;
     }
     isLocalSoundboardMuted(e) {
-        return L.has(e);
+        return y.has(e);
     }
     isSoundboardVolumeMuted() {
         return B;
@@ -161,10 +161,10 @@ class K extends o.Ay.Store {
         return F;
     }
     hasFetchedAllSounds() {
-        return 2 === M && 2 === y;
+        return 2 === M && 2 === L;
     }
     isFetchingAnySounds() {
-        return 1 === M || 1 === y;
+        return 1 === M || 1 === L;
     }
 }
 let $ = new K(d.h, {
@@ -176,7 +176,7 @@ let $ = new K(d.h, {
             w.clear(),
             (F = !1),
             (M = 0),
-            (y = 0),
+            (L = 0),
             v.succeed(),
             (P = null),
             (B = !1),
@@ -243,14 +243,14 @@ let $ = new K(d.h, {
         }
     },
     SOUNDBOARD_FETCH_DEFAULT_SOUNDS: function () {
-        y = 1;
+        L = 1;
     },
     SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS: function (e) {
         let { soundboardSounds: t, premiumSounds: n } = e;
-        (N.set("0", t), (C = n), (y = 2), v.succeed(), (P = null));
+        (N.set("0", t), (C = n), (L = 2), v.succeed(), (P = null));
     },
     SOUNDBOARD_FETCH_DEFAULT_SOUNDS_FAILURE: function () {
-        ((y = 0), (P = Date.now() + v.fail()));
+        ((L = 0), (P = Date.now() + v.fail()));
     },
     SOUNDBOARD_SOUNDS_RECEIVED: function (e) {
         let { updates: t } = e;
@@ -266,13 +266,13 @@ let $ = new K(d.h, {
     },
     AUDIO_TOGGLE_LOCAL_SOUNDBOARD_MUTE: function (e) {
         let { userId: t } = e;
-        L.has(t) ? L.delete(t) : L.add(t);
+        y.has(t) ? y.delete(t) : y.add(t);
     },
     OVERLAY_INITIALIZE: function (e) {
         let { soundboardStoreState: t } = e;
         ((N = new Map(p.default.entries(t.soundboardSounds))),
             (U = new Set(t.favoritedSoundIds)),
-            (L = new Set(t.localSoundboardMutes)));
+            (y = new Set(t.localSoundboardMutes)));
     },
     TOP_SOUNDBOARD_SOUNDS_FETCH_SUCCESS: function (e) {
         let { guildId: t, topSoundsMetadata: n } = e;

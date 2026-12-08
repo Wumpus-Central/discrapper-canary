@@ -49,9 +49,9 @@ function A(e, t) {
     let C = c.A.getMutualGuilds(e),
         O = c.A.getMutualFriends(e),
         R = c.A.getMutualFriendsCount(e),
-        L = null == h ? null == g : null == T,
-        y = !L && (N || (null == C && u) || (null == O && A) || (null == R && _));
-    if (!L && !y) return Promise.resolve();
+        y = null == h ? null == g : null == T,
+        L = !y && (N || (null == C && u) || (null == O && A) || (null == R && _));
+    if (!y && !L) return Promise.resolve();
     let b = null != h ? T?.profileEffect : g?.profileEffect;
     null != b && (0, s.RE)(b.skuId);
     let D = null != h ? T?.profileFrame : g?.profileFrame;
@@ -68,5 +68,5 @@ function A(e, t) {
                 null == h ? void 0 : (0, l._g)({ guildMember: d.Ay.getMember(h, e), channel: o.A.getChannel(I) })?.id,
         },
         P = (0, r.eO)(e, v, E);
-    return y && !f ? ((0, i.yO)(P), Promise.resolve()) : P;
+    return L && !f ? ((0, i.yO)(P), Promise.resolve()) : P;
 }

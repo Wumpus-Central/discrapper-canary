@@ -23,8 +23,8 @@ var i = n(477900),
     C = n(485947),
     O = n(915089),
     R = n(840251),
-    L = n(688151);
-let y = new R.E([], L.$G.DM_GDM_LIST_RENDER, { location: "dm/gdm list rendered" });
+    y = n(688151);
+let L = new R.E([], y.$G.DM_GDM_LIST_RENDER, { location: "dm/gdm list rendered" });
 var b = n(611924),
     D = n(142920),
     v = n(380335),
@@ -315,7 +315,7 @@ let Z = function (e) {
             let e = $.A.getPrivateChannelIds();
             return (0, P.eh)(e, [v.A, M.A]);
         });
-    (0, b.P)(y);
+    (0, b.P)(L);
     let { analyticsLocations: f } = (0, T.Ay)(m.A.CONTACTS_LIST),
         I = (0, W.NC)(),
         { keyboardModeEnabled: g, version: S } = (0, u.cf)([p.Ay, Y.A], () => ({
@@ -339,7 +339,7 @@ let Z = function (e) {
             },
             [C],
         ),
-        L = r.useCallback(
+        y = r.useCallback(
             () =>
                 new Promise((e) => {
                     let t = C.current;
@@ -365,7 +365,7 @@ let Z = function (e) {
         w = (0, c.Ay)({
             id: `private-channels-${U}`,
             isEnabled: g,
-            scrollToStart: L,
+            scrollToStart: y,
             scrollToEnd: D,
             defaultFocused: (o + 1).toString(),
             setFocus: R,

@@ -36,7 +36,7 @@ n.d(
                 } = e,
                 R = (0, l.W6)();
             null == I && null != p && (n = A[(t = (0, _.oN)(p)).length - 1] ?? A[A.length - 1]);
-            let L = r.useCallback(
+            let y = r.useCallback(
                     (e) => {
                         if (null == S);
                         else if ("string" == typeof S) R.push(S);
@@ -48,10 +48,10 @@ n.d(
                     },
                     [R, S, N],
                 ),
-                y = (0, u.r)(c.A.modules.guildbar.AVATAR_SIZE);
+                L = (0, u.r)(c.A.modules.guildbar.AVATAR_SIZE);
             return (0, i.jsxs)(o.D, {
                 ...O,
-                onClick: L,
+                onClick: y,
                 className: s()(g, E.iE, { [E.wH]: C }),
                 style: { ...T, fontSize: n },
                 focusProps: { enabled: !1 },
@@ -65,8 +65,8 @@ n.d(
                               className: E.Kk,
                               src: I,
                               alt: " ",
-                              width: y,
-                              height: y,
+                              width: L,
+                              height: L,
                               "aria-hidden": !0,
                           })
                         : null,

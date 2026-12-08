@@ -1,4 +1,4 @@
-n.d(t, { e: () => v, A: () => I });
+n.d(t, { e: () => N, A: () => I });
 var l = n(477900),
     s = n(582128),
     a = n(503698),
@@ -13,11 +13,11 @@ var l = n(477900),
     p = n(834730),
     f = n(73153),
     g = n(31717),
-    A = n(399263);
-let C = {
+    C = n(399263);
+let x = {
     cancel(e, t) {
         f.h.dispatch({ type: "UPLOAD_CANCEL_REQUEST", channelId: e, file: t });
-        let n = A.A.getMessageForFile(t.id);
+        let n = C.A.getMessageForFile(t.id);
         null == n ||
             ("" === g.A.getDraft(n.channel_id, g.C.ChannelMessage) &&
                 f.h.dispatch({
@@ -28,11 +28,11 @@ let C = {
                 }));
     },
 };
-var x = n(46054),
+var A = n(46054),
     E = n(453771),
     j = n(792996),
     _ = n(745268);
-function N(e) {
+function v(e) {
     let { filename: t } = e,
         s = (0, E.GD)(t),
         a = n(165025)(`./icon-file-${s}.svg`);
@@ -43,9 +43,9 @@ function N(e) {
         title: s,
     });
 }
-function v(e) {
+function N(e) {
     let { channelId: t, file: n } = e,
-        a = (0, c.bG)([A.A], () => A.A.getMessageForFile(n.id)?.content),
+        a = (0, c.bG)([C.A], () => C.A.getMessageForFile(n.id)?.content),
         i = s.useMemo(() => {
             let e = n.items;
             return null == e
@@ -55,7 +55,7 @@ function v(e) {
                   : j.intl.formatToPlainString(j.t.D0noUt, { count: e.length });
         }, [n.items]),
         r = s.useCallback(() => {
-            C.cancel(t, n);
+            x.cancel(t, n);
         }, [t, n]),
         h = !0 === n.isPreparing || 100 === n.progress,
         p = !h && n.currentSize > 0,
@@ -63,7 +63,7 @@ function v(e) {
             !0 === n.isPreparing && null != n.preparedTotal && n.preparedTotal > 1
                 ? j.intl.formatToPlainString(j.t.V9LZxW, { prepared: n.preparedCount ?? 0, total: n.preparedTotal })
                 : j.intl.string(j.t.jfKTes),
-        g = s.useMemo(() => (null == a || "" === a.trim() ? null : x.A.parse(a)), [a]);
+        g = s.useMemo(() => (null == a || "" === a.trim() ? null : A.A.parse(a)), [a]);
     return (0, l.jsxs)(l.Fragment, {
         children: [
             null != g && (0, l.jsx)("div", { className: _.Qs, children: g }),
@@ -72,7 +72,7 @@ function v(e) {
                 children: (0, l.jsxs)("div", {
                     className: _.NJ,
                     children: [
-                        (0, l.jsx)(N, { filename: i }),
+                        (0, l.jsx)(v, { filename: i }),
                         (0, l.jsxs)("div", {
                             className: _.Jg,
                             children: [
@@ -124,7 +124,7 @@ let I = function (e) {
             (0, l.jsxs)("div", {
                 className: _.NJ,
                 children: [
-                    (0, l.jsx)(N, { filename: s }),
+                    (0, l.jsx)(v, { filename: s }),
                     (0, l.jsxs)("div", {
                         className: _.Jg,
                         children: [

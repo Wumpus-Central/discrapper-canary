@@ -12,7 +12,7 @@ var l = n(582128),
     p = n(391820),
     f = n(652215);
 let g = 30 * h.A.Millis.SECOND;
-async function A(e) {
+async function C(e) {
     let t, n;
     if (!p.A.shouldFetch(e)) return;
     let l = Date.now();
@@ -33,10 +33,10 @@ async function A(e) {
             receivedAt: Date.now(),
         }));
 }
-function C(e, t) {
+function x(e, t) {
     o.h.dispatch({ type: "SET_HIGHLIGHTED_SUMMARY", channelId: e, summaryId: t ?? null });
 }
-function x(e, t) {
+function A(e, t) {
     (null != e &&
         null != t &&
         (async function (e, t) {
@@ -113,7 +113,7 @@ async function _(e) {
         error: t,
     });
 }
-async function N(e) {
+async function v(e) {
     try {
         (await r.Bo.del({ url: f.BVt.CHANNEL_SUMMARY(e.channelId, e.id), rejectWithError: !1 }),
             o.h.dispatch({ type: "DELETE_SUMMARY", summary: e }));
@@ -121,14 +121,14 @@ async function N(e) {
         throw new c.LG(e);
     }
 }
-let v =
+let N =
         221552 == n.j
             ? {
                   setSummaryFeedback: j,
                   updateVisibleMessages: E,
-                  setSelectedSummary: x,
-                  setHighlightedSummary: C,
-                  fetchSummaries: A,
+                  setSelectedSummary: A,
+                  setHighlightedSummary: x,
+                  fetchSummaries: C,
                   fetchSummariesBulk: _,
                   useChannelSummaries: function (e) {
                       let { channelIds: t = [] } = e;
@@ -171,23 +171,23 @@ let v =
                           (0, i.yK)([p.A], () => p.A.topSummaries(), [])
                       );
                   },
-                  deleteSummary: N,
+                  deleteSummary: v,
               }
             : null,
-    I = 221552 == n.j ? v : null;
+    I = 221552 == n.j ? N : null;
 n.d(
     t,
     {},
     {
-        $T: A,
+        $T: C,
         Ay: I,
-        C6: C,
+        C6: x,
         C7: j,
-        O$: N,
+        O$: v,
         Oz: function () {
             o.h.dispatch({ type: "TOGGLE_TOPICS_BAR" });
         },
-        sK: x,
+        sK: A,
         s_: E,
     },
 );

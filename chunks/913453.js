@@ -1,51 +1,51 @@
-var i = n(582128),
-    r = n(435558),
-    u = n(819169),
-    l = n(855986),
-    a = n(812020),
-    s = n(711014),
-    o = n(851767);
-n.d(
-    t,
+var n = e(582128),
+    u = e(435558),
+    r = e(819169),
+    l = e(855986),
+    s = e(812020),
+    d = e(711014),
+    a = e(851767);
+e.d(
+    i,
     {},
     {
-        A: function (e) {
-            let [t, n, d, c, f] = (0, l.yK)([o.A], () => [
-                    o.A.getMutualFriendsCount(e.id),
-                    o.A.getMutualFriends(e.id),
-                    o.A.getMutualGuilds(e.id),
-                    o.A.isFetchingProfile(e.id),
-                    o.A.isFetchingFriends(e.id),
+        A: function (t) {
+            let [i, e, o, A, g] = (0, l.yK)([a.A], () => [
+                    a.A.getMutualFriendsCount(t.id),
+                    a.A.getMutualFriends(t.id),
+                    a.A.getMutualGuilds(t.id),
+                    a.A.isFetchingProfile(t.id),
+                    a.A.isFetchingFriends(t.id),
                 ]),
-                g = (0, l.bG)([a.A], () => a.A.getUserAffinitiesMap()),
-                A = (0, l.bG)([s.Ay], () => s.Ay.getFlattenedGuildIds()),
-                m = (0, i.useMemo)(
+                c = (0, l.bG)([s.A], () => s.A.getUserAffinitiesMap()),
+                m = (0, l.bG)([d.Ay], () => d.Ay.getFlattenedGuildIds()),
+                h = (0, n.useMemo)(
                     () =>
-                        null == n || n.length < 2
-                            ? n
-                            : (0, r.sortBy)(n, (e) => {
-                                  let { user: t } = e;
-                                  return -((g.get(t.id)?.communicationProbability ?? -1) * 1);
+                        null == e || e.length < 2
+                            ? e
+                            : (0, u.sortBy)(e, (t) => {
+                                  let { user: i } = t;
+                                  return -((c.get(i.id)?.communicationProbability ?? -1) * 1);
                               }),
-                    [n, g],
+                    [e, c],
                 ),
-                h = (0, i.useMemo)(() => {
-                    if (null == d || d.length < 2) return d;
-                    let e = Object.fromEntries(A.map((e, t) => [e, t]));
-                    return (0, r.sortBy)(d, (t) => {
-                        let { guild: n } = t;
-                        return e[n.id] ?? A.length;
+                p = (0, n.useMemo)(() => {
+                    if (null == o || o.length < 2) return o;
+                    let t = Object.fromEntries(m.map((t, i) => [t, i]));
+                    return (0, u.sortBy)(o, (i) => {
+                        let { guild: e } = i;
+                        return t[e.id] ?? m.length;
                     });
-                }, [d, A]),
-                b = (0, u.A)(t),
-                p = (0, u.A)(m),
-                y = (0, u.A)(h);
+                }, [o, m]),
+                f = (0, r.A)(i),
+                F = (0, r.A)(h),
+                b = (0, r.A)(p);
             return {
-                mutualFriendsCount: t ?? b,
-                mutualFriends: m ?? p,
-                mutualGuilds: h ?? y,
-                isFetching: c,
-                isFetchingFriends: f,
+                mutualFriendsCount: i ?? f,
+                mutualFriends: h ?? F,
+                mutualGuilds: p ?? b,
+                isFetching: A,
+                isFetchingFriends: g,
             };
         },
     },

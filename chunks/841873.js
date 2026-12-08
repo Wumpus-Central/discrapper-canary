@@ -121,11 +121,11 @@ let N = ["bytes"],
         "u" < typeof FinalizationRegistry
             ? { register: () => {}, unregister: () => {} }
             : new FinalizationRegistry((e) => i.__wbg_blockeddomainsstore_free(e >>> 0, 1)),
-    L =
+    y =
         "u" < typeof FinalizationRegistry
             ? { register: () => {}, unregister: () => {} }
             : new FinalizationRegistry((e) => i.__wbg_experimentcacher_free(e >>> 0, 1)),
-    y =
+    L =
         "u" < typeof FinalizationRegistry
             ? { register: () => {}, unregister: () => {} }
             : new FinalizationRegistry((e) => i.__wbg_fluxapi_free(e >>> 0, 1)),
@@ -216,7 +216,7 @@ n.d(
         GZ: class {
             __destroy_into_raw() {
                 let e = this.__wbg_ptr;
-                return ((this.__wbg_ptr = 0), y.unregister(this), e);
+                return ((this.__wbg_ptr = 0), L.unregister(this), e);
             }
             free() {
                 let e = this.__destroy_into_raw();
@@ -245,7 +245,7 @@ n.d(
             }
             constructor() {
                 let e = i.fluxapi_new();
-                return ((this.__wbg_ptr = e >>> 0), y.register(this, this.__wbg_ptr, this), this);
+                return ((this.__wbg_ptr = e >>> 0), L.register(this, this.__wbg_ptr, this), this);
             }
         },
         Gu: function (e) {
@@ -517,7 +517,7 @@ n.d(
         eT: class {
             __destroy_into_raw() {
                 let e = this.__wbg_ptr;
-                return ((this.__wbg_ptr = 0), L.unregister(this), e);
+                return ((this.__wbg_ptr = 0), y.unregister(this), e);
             }
             free() {
                 let e = this.__destroy_into_raw();

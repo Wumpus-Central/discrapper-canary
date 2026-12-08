@@ -34,8 +34,8 @@ var T = n(612200),
     C = n(392054),
     O = n(197111),
     R = n(507263),
-    L = n(202384),
-    y = n(51758),
+    y = n(202384),
+    L = n(51758),
     b = n(473529),
     D = n(707592),
     v = n(698441),
@@ -186,7 +186,7 @@ function e_(e, t) {
                                                             commandOrigin: C.iw.CHAT,
                                                         })));
                                             };
-                                        !_ && (0, y.V)(t, [Y.A, Q.default, W.Ay]) ? (0, L.Ze)(t, l) : l();
+                                        !_ && (0, L.V)(t, [Y.A, Q.default, W.Ay]) ? (0, y.Ze)(t, l) : l();
                                     });
                                 })
                               : (0, m.AX)(h) &&

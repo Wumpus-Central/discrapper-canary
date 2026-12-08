@@ -46,7 +46,7 @@ function R(e) {
         (0, c.ar)(e.applicationStatus) && (C.delete(e.joinRequestId), N.set(e.joinRequestId, e)),
         (0, c.mf)(e.applicationStatus) && (N.delete(e.joinRequestId), C.set(e.joinRequestId, e)));
 }
-function L(e) {
+function y(e) {
     let { guildId: t, request: n } = e,
         i = (0, _.j)(n),
         r = o.default.getCurrentUser();
@@ -54,7 +54,7 @@ function L(e) {
     let a = O(i.joinRequestId)?.applicationStatus;
     return (h(t, i.applicationStatus, a), R(i), !0);
 }
-let y = {},
+let L = {},
     b = {},
     D = {},
     v = {},
@@ -84,7 +84,7 @@ class M extends a.Ay.Store {
     }
     getSelectedApplicationTab(e) {
         let t = u.B5.SUBMITTED;
-        return y[e] ?? t;
+        return L[e] ?? t;
     }
     getSelectedSortOrder(e) {
         return b[e] ?? u._e.TIMESTAMP_DESC;
@@ -123,8 +123,8 @@ let U = new M(l.h, {
         let { guildId: t, status: n } = e;
         p.delete(g(t, n));
     },
-    GUILD_JOIN_REQUEST_CREATE: L,
-    GUILD_JOIN_REQUEST_UPDATE: L,
+    GUILD_JOIN_REQUEST_CREATE: y,
+    GUILD_JOIN_REQUEST_UPDATE: y,
     GUILD_JOIN_REQUEST_DELETE: function (e) {
         let { id: t, guildId: n } = e,
             i = O(t);
@@ -132,7 +132,7 @@ let U = new M(l.h, {
     },
     GUILD_JOIN_REQUESTS_SET_APPLICATION_TAB: function (e) {
         let { guildId: t, applicationTab: n } = e;
-        n !== y[t] && (y[t] = n);
+        n !== L[t] && (L[t] = n);
     },
     GUILD_JOIN_REQUESTS_SET_SORT_ORDER: function (e) {
         let { guildId: t, sortOrder: n, applicationStatus: i } = e;

@@ -32,8 +32,8 @@ n.d(
                 } = e,
                 O = r.useId(),
                 R = r.useMemo(() => ({ id: O, headingId: `heading-${O}`, onClose: S, dismissable: g }), [g, O, S]),
-                L = (0, _.kS)(t, n),
-                y = r.useRef(null);
+                y = (0, _.kS)(t, n),
+                L = r.useRef(null);
             return (0, i.jsx)(u.V.Provider, {
                 value: R,
                 children: (0, i.jsx)(o.lG, {
@@ -49,14 +49,14 @@ n.d(
                             children: [
                                 N,
                                 (0, i.jsx)(l.animated.div, {
-                                    ref: y,
+                                    ref: L,
                                     "data-mana-component": "modal",
                                     className: s()(A.container, A[`size-${a}`], A[`padding-size-${f}`], {
                                         [A.maxHeightViewport]: "viewport" === T,
                                         [A.exiting]: t === E.i.EXITING || t === E.i.EXITED,
                                     }),
-                                    style: L,
-                                    children: (0, i.jsx)(d.xp, { containerRef: y, children: C }),
+                                    style: y,
+                                    children: (0, i.jsx)(d.xp, { containerRef: L, children: C }),
                                 }),
                             ],
                         }),

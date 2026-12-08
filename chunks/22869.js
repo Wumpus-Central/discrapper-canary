@@ -1,7 +1,7 @@
 var l = t(477900),
     r = t(582128),
-    a = t(503698),
-    i = t.n(a),
+    i = t(503698),
+    a = t.n(i),
     s = t(834730),
     o = t(73392),
     u = t(291594),
@@ -14,7 +14,7 @@ t.d(
             let {
                     user: n,
                     text: t,
-                    channel: a,
+                    channel: i,
                     textClassName: d,
                     onPopoutClosed: m,
                     enableDisplayNameStyles: h = !1,
@@ -25,7 +25,7 @@ t.d(
             return (0, l.jsx)(c.A, {
                 targetElementRef: x,
                 participants: p,
-                channel: a,
+                channel: i,
                 onPopoutClosed: m,
                 children: (e) =>
                     (0, l.jsx)(u.A, {
@@ -33,7 +33,7 @@ t.d(
                         tag: "span",
                         children: (0, l.jsx)(s.E, {
                             ref: x,
-                            className: h ? i()(d, f) : d,
+                            className: h ? a()(d, f) : d,
                             variant: "body-sm/semibold",
                             color: "text-strong",
                             lineClamp: 1,

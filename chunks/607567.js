@@ -21,7 +21,7 @@ let g = Object.freeze([]),
     S = null;
 function N(e) {
     let t = T[e];
-    return (null == t && ((t = new y(e)), (T[e] = t)), t);
+    return (null == t && ((t = new L(e)), (T[e] = t)), t);
 }
 function C(e, t) {
     return A.Ay.getMember(e, t.id);
@@ -33,7 +33,7 @@ function O(e, t, n) {
 function R(e, t) {
     return `${e.selfStream ? "\0" : "\x01"}${t.toLowerCase()}\0${e.userId}`;
 }
-function L(e, t, n, i) {
+function y(e, t, n, i) {
     var r;
     let a = f.default.getUser(n),
         s = null == a;
@@ -49,7 +49,7 @@ function L(e, t, n, i) {
         };
     return (s && (d._isPlaceholder = !0), d);
 }
-class y {
+class L {
     guildId;
     _pending = new Set();
     _voiceStates = new l.J(
@@ -73,7 +73,7 @@ class y {
             n = this._voiceStates.get(e),
             i = f.default.getUser(e);
         if (null != t && null != i) {
-            if (null == n) return (this._voiceStates.set(e, L(t, this.guildId, e)), !0);
+            if (null == n) return (this._voiceStates.set(e, y(t, this.guildId, e)), !0);
             else if (n.voiceState !== t) {
                 let r = C(this.guildId, i),
                     a = r?.nick ?? p.Ay.getName(i);
@@ -101,7 +101,7 @@ class y {
             this._voiceStates.values().reduce((e, t) => {
                 let n = f.default.getUser(t.user.id);
                 return null != n && t.user !== n
-                    ? (this._voiceStates.set(n.id, L(t.voiceState, this.guildId, n.id, t)), !0)
+                    ? (this._voiceStates.set(n.id, y(t.voiceState, this.guildId, n.id, t)), !0)
                     : e;
             }, !1)
         );
@@ -259,4 +259,4 @@ let U = new M(o.h, {
         return t;
     },
 });
-n.d(t, {}, { Ay: U, RQ: L, hz: R });
+n.d(t, {}, { Ay: U, RQ: y, hz: R });

@@ -1,10 +1,10 @@
-n.d(t, { kc: () => m, vy: () => _, iX: () => R });
+n.d(t, { kc: () => h, vy: () => E, iX: () => R });
 var l = n(477900),
     r = n(582128),
     i = n(265872),
     o = n(165862),
-    s = n(503002),
-    a = n(939496),
+    a = n(503002),
+    s = n(939496),
     u = n(993401);
 let c = (0, n(945810).mj)({
     name: "2026-11-shop-this-look-full-profile-button",
@@ -15,30 +15,30 @@ let c = (0, n(945810).mj)({
 var d = n(674954),
     f = n(996988),
     p = n(792996);
-let E = r.createContext(!1);
+let _ = r.createContext(!1);
 function R() {
-    let e = r.useContext(E),
-        { themeType: t } = (0, a.E)();
+    let e = r.useContext(_),
+        { themeType: t } = (0, s.E)();
     return e && t === f.d.MODAL_V2;
 }
-function g(e) {
+function A(e) {
     let { children: t } = e,
         { enabled: n } = c.useConfig({ location: "FullProfileShopThisLook" });
-    return (0, l.jsx)(E.Provider, { value: n, children: t });
+    return (0, l.jsx)(_.Provider, { value: n, children: t });
 }
-function _(e) {
+function E(e) {
     let { user: t, guildId: n, children: r } = e,
         { visible: i } = (0, d.aC)(t, n, null);
-    return i ? (0, l.jsx)(g, { children: r }) : r;
+    return i ? (0, l.jsx)(A, { children: r }) : r;
 }
-function m(e) {
+function h(e) {
     let { user: t, guildId: n } = e,
-        a = R(),
-        { visible: c, contents: f, hasRenderableContent: E } = (0, d.aC)(t, n, "full_profile_button"),
-        g = r.useRef(null);
-    return a && c && E
+        s = R(),
+        { visible: c, contents: f, hasRenderableContent: _ } = (0, d.aC)(t, n, "full_profile_button"),
+        A = r.useRef(null);
+    return s && c && _
         ? (0, l.jsx)(i.Y, {
-              targetElementRef: g,
+              targetElementRef: A,
               renderPopout: (e) => {
                   let { closePopout: t } = e;
                   return (0, l.jsx)(o.W, {
@@ -52,9 +52,9 @@ function m(e) {
               children: (e) =>
                   (0, l.jsx)(u.q3, {
                       ...e,
-                      buttonRef: g,
+                      buttonRef: A,
                       action: "PRESS_SHOP_THIS_LOOK",
-                      icon: s.ShopSparkleIcon,
+                      icon: a.ShopSparkleIcon,
                       tooltipText: p.intl.string(p.t.xNdRDO),
                   }),
           })

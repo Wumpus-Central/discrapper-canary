@@ -23,10 +23,10 @@ var i = n(812729),
     C = n(491009),
     O = n(290863),
     R = n(528767),
-    L = n(652215);
-let y = !1,
-    b = L.clD.ONLINE,
-    D = L.clD.UNKNOWN,
+    y = n(652215);
+let L = !1,
+    b = y.clD.ONLINE,
+    D = y.clD.UNKNOWN,
     v = 0,
     P = [],
     M = [],
@@ -77,14 +77,14 @@ function H(e) {
 }
 function j() {
     if (((v = S.A.getIdleSince() ?? 0), (U = S.A.isAFK()), w)) b = D;
-    else if (y) b = L.clD.INVISIBLE;
+    else if (L) b = y.clD.INVISIBLE;
     else {
         let e = p.jP.getSetting();
-        b = e !== L.clD.UNKNOWN ? e : L.clD.ONLINE;
+        b = e !== y.clD.UNKNOWN ? e : y.clD.ONLINE;
     }
-    b === L.clD.ONLINE && v > 0 && (b = L.clD.IDLE);
+    b === y.clD.ONLINE && v > 0 && (b = y.clD.IDLE);
     let e = !1,
-        t = w || b === L.clD.INVISIBLE ? [] : C.A.getActivities().filter(H);
+        t = w || b === y.clD.INVISIBLE ? [] : C.A.getActivities().filter(H);
     r()(P, t) || ((P = t), (M = B(t)), (e = !0));
     let n = R.A.getRemoteActivities();
     G !== n && ((G = n), (e = !0));
@@ -98,7 +98,7 @@ function j() {
             )));
 }
 function W() {
-    ((w = !1), (D = L.clD.UNKNOWN), j(), O.A.setCurrentUserOnConnectionOpen(b, k));
+    ((w = !1), (D = y.clD.UNKNOWN), j(), O.A.setCurrentUserOnConnectionOpen(b, k));
 }
 class Y extends o.Ay.Store {
     static displayName = "SelfPresenceStore";
@@ -160,13 +160,13 @@ let K = new Y(d.h, {
         ((w = !0), (D = b), j());
     },
     FORCE_INVISIBLE: function (e) {
-        return ((y = e.invisible), j());
+        return ((L = e.invisible), j());
     },
     WINDOW_FOCUS: function () {
-        return ((y = !1), j());
+        return ((L = !1), j());
     },
     APP_STATE_UPDATE: function (e) {
-        if (e.state !== L.g6G.ACTIVE || !y) return !1;
-        ((y = !1), j());
+        if (e.state !== y.g6G.ACTIVE || !L) return !1;
+        ((L = !1), j());
     },
 });

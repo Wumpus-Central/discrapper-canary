@@ -1,14 +1,14 @@
 t.d(s, { A: () => p });
-var c = t(582128),
+var d = t(582128),
     e = t(969935),
     n = t(77157);
-function p(u) {
-    let s = (0, n.A)(u),
-        t = null != u && null == s;
+function p(c) {
+    let s = (0, n.A)(c),
+        t = null != c && null == s;
     return (
-        c.useEffect(() => {
-            t && (0, e.RE)(u);
-        }, [t, u]),
+        d.useEffect(() => {
+            t && (0, e.RE)(c);
+        }, [t, c]),
         s
     );
 }

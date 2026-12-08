@@ -21,8 +21,8 @@ var s = n(435558),
     C = n(129230),
     O = n(913659),
     R = n(927813),
-    L = n(403362),
-    y = n(107750),
+    y = n(403362),
+    L = n(107750),
     b = n(272984),
     D = n(652215);
 let v = A.A.get(D.fg2.SPOTIFY),
@@ -120,8 +120,8 @@ class et {
         (B.info("WS Connected"),
             this.backoff.succeed(),
             this.pingInterval.start(M, () => this.ping()),
-            (0, y.E$)(this.accountId, this.accessToken),
-            (0, y.oG)(this.accountId, this.accessToken));
+            (0, L.E$)(this.accountId, this.accessToken),
+            (0, L.oG)(this.accountId, this.accessToken));
     }
     handleMessage(e) {
         let { data: t } = e;
@@ -130,7 +130,7 @@ class et {
         if ("message" === n) {
             if ("string" == typeof i && i.startsWith(P))
                 ((this.connectionId = decodeURIComponent(i.split(P)[1])),
-                    (0, y.tO)(this.accountId, this.accessToken, this.connectionId));
+                    (0, L.tO)(this.accountId, this.accessToken, this.connectionId));
             else if (Array.isArray(r)) {
                 for (let { events: e } of r) if (null != e) for (let t of e) this.handleEvent(t);
             }
@@ -156,7 +156,7 @@ class et {
         }
     }
     handleDeviceStateChange = l().throttle(() => {
-        ((0, y.oG)(this.accountId, this.accessToken), eu(this.accountId, this.accessToken));
+        ((0, L.oG)(this.accountId, this.accessToken), eu(this.accountId, this.accessToken));
     }, F);
 }
 function en(e, t) {
@@ -186,7 +186,7 @@ function ea(e, t, n) {
     null != E && !1 === E.repeat && (_ = null);
     let A = (0, b.NJ)(t.metadata?.type ?? b.M0.TRACK);
     if (null == A) return;
-    ((0, y.ZH)(a.accountId, a.accessToken, l, A, { position: +u, deviceId: s.id, repeat: _ }),
+    ((0, L.ZH)(a.accountId, a.accessToken, l, A, { position: +u, deviceId: s.id, repeat: _ }),
         (r = { userId: e, partyId: o.id, trackId: l, startTime: c }));
     let f = "presence change";
     (n && ((f = "started"), C.default.track(D.HAw.SPOTIFY_LISTEN_ALONG_STARTED, { party_id: o.id, other_user_id: e })),
@@ -203,7 +203,7 @@ function es() {
     if (null == t) return;
     let { socket: n } = t,
         i = z[n.accountId];
-    null != i && i.track.id === e && (0, y.v7)(n.accountId, n.accessToken);
+    null != i && i.track.id === e && (0, L.v7)(n.accountId, n.accessToken);
 }
 function el() {
     let e = Object.keys(K),
@@ -224,7 +224,7 @@ function el() {
                 en(n.id, n.accessToken);
                 continue;
             }
-            (0, y.iD)(n.id);
+            (0, L.iD)(n.id);
         }
     return r;
 }
@@ -234,7 +234,7 @@ function eo() {
     if (null == e) return;
     let { socket: t } = e;
     ((X = !0),
-        (0, y.v7)(t.accountId, t.accessToken),
+        (0, L.v7)(t.accountId, t.accessToken),
         C.default.track(D.HAw.SPOTIFY_AUTO_PAUSED),
         B.info("Playback auto paused"));
 }
@@ -264,7 +264,7 @@ function ec(e, t, n) {
                     image: d.album?.images[0],
                     type: d.album?.type ?? b.M0.ALBUM,
                 },
-                artists: Array.isArray(d.artists) ? d.artists.filter((e) => (0, L.Vq)(e.id) && (0, L.Vq)(e.name)) : [],
+                artists: Array.isArray(d.artists) ? d.artists.filter((e) => (0, y.Vq)(e.id) && (0, y.Vq)(e.name)) : [],
                 isLocal: d.is_local || !1,
             }));
     } else
@@ -294,7 +294,7 @@ function ec(e, t, n) {
                 ? Promise.resolve(n.context)
                 : c.type === b.M0.ALBUM
                   ? Promise.resolve(c)
-                  : y.tB
+                  : L.tB
                         .get(e, t, { url: c.href })
                         .then((e) => {
                             let { body: t } = e;
@@ -321,7 +321,7 @@ function ec(e, t, n) {
     });
 }
 function eu(e, t) {
-    return y.tB
+    return L.tB
         .get(e, t, {
             url: b.RQ.PLAYER,
             query: { additional_types: `${b.M0.TRACK},${b.M0.EPISODE}` },
@@ -356,7 +356,7 @@ class e_ extends d.Ay.Store {
                     return s || l ? ea(e, t, !1) : null != a && a.id !== r.partyId && ((r.partyId = a.id), !0);
                 })(),
             ),
-            (0, y.f0)());
+            (0, L.f0)());
     }
     hasConnectedAccount() {
         return Object.keys(K).length > 0;
@@ -538,7 +538,7 @@ let eE = new e_(_.h, {
             (null != i && (t = i.context_uri),
             null != r && es(),
             null != i &&
-                void ((0, y.ZH)(s.accountId, s.accessToken, o, i.type ?? b.M0.TRACK, { contextUri: t, deviceId: l.id }),
+                void ((0, L.ZH)(s.accountId, s.accessToken, o, i.type ?? b.M0.TRACK, { contextUri: t, deviceId: l.id }),
                 B.info(`Play started: ${s.accountId} playing ${o} on ${l.name}`)))
         );
     },

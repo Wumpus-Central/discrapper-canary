@@ -1,32 +1,32 @@
-var n = r(435558),
-    a = r.n(n),
-    l = r(855986),
-    i = r(506774),
-    o = r(73153);
+var r = n(435558),
+    l = n.n(r),
+    a = n(855986),
+    i = n(506774),
+    o = n(73153);
 let s = "ConjureComposerDrafts";
-function c() {
+function u() {
     return i.w.get(s) ?? {};
 }
-let u = new Map(),
-    d = a().throttle(() => {
-        if (0 === u.size) return;
-        let e = c();
-        for (let [t, r] of u) "" === r ? delete e[t] : (e[t] = r);
-        (u.clear(), i.w.set(s, e));
+let c = new Map(),
+    d = l().throttle(() => {
+        if (0 === c.size) return;
+        let e = u();
+        for (let [t, n] of c) "" === n ? delete e[t] : (e[t] = n);
+        (c.clear(), i.w.set(s, e));
     }, 1e3);
-class f extends l.Ay.Store {
+class f extends a.Ay.Store {
     getDraft(e) {
-        let t = u.get(e);
-        return null != t ? t : (c()[e] ?? "");
+        let t = c.get(e);
+        return null != t ? t : (u()[e] ?? "");
     }
 }
 let m = new f(o.h, {
     LOGOUT: function () {
-        return (u.clear(), d.cancel(), i.w.remove(s), !0);
+        return (c.clear(), d.cancel(), i.w.remove(s), !0);
     },
     CONJURE_COMPOSER_DRAFT_SET: function (e) {
-        let { projectId: t, draft: r } = e;
-        return (u.set(t, r), d(), "" === r && d.flush(), !0);
+        let { projectId: t, draft: n } = e;
+        return (c.set(t, n), d(), "" === n && d.flush(), !0);
     },
 });
-r.d(t, {}, { A: m });
+n.d(t, {}, { A: m });

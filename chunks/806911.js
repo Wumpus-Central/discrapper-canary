@@ -22,8 +22,8 @@ var i = n(477900),
     C = n(47167),
     O = n(958713),
     R = n(525505),
-    L = n(652896),
-    y = n(880144),
+    y = n(652896),
+    L = n(880144),
     b = n(638480),
     D = n(338771),
     v = n(697682),
@@ -78,11 +78,11 @@ class ec extends r.PureComponent {
     }
     get streamerPaused() {
         let { isMainWindowFocused: e, activeSelfStream: t, participantOnScreen: n } = this.props;
-        return null != t && n?.id === (0, L._z)(t) && !e;
+        return null != t && n?.id === (0, y._z)(t) && !e;
     }
     get activeStreamForSelectedParticipant() {
         let { participantOnScreen: e, activeStreams: t } = this.props;
-        return (0, el.Ay)(e) ? t.find((t) => (0, L._z)(t) === e.id) : null;
+        return (0, el.Ay)(e) ? t.find((t) => (0, y._z)(t) === e.id) : null;
     }
     getScreenMessage() {
         let { participantOnScreen: e, currentUserId: t } = this.props;
@@ -113,7 +113,7 @@ class ec extends r.PureComponent {
             (0, U.KV)(e.id, "picture_in_picture") || (0, M.uh)(t, e.id),
             f.A.channelListScrollTo(t, e.id));
         let n = this.activeStreamForSelectedParticipant;
-        null != n && A.A.selectParticipant(n.channelId, (0, L._z)(n));
+        null != n && A.A.selectParticipant(n.channelId, (0, y._z)(n));
     };
     handleStopStream = () => {
         let { participantOnScreen: e } = this.props;
@@ -181,7 +181,7 @@ class ec extends r.PureComponent {
     renderSettingsIcon = () => {
         let { participantOnScreen: e, activeStreams: t } = this.props;
         s()((0, el.Ay)(e), "Cannot render settings for non stream participant");
-        let n = t.find((t) => (0, L._z)(t) === e.id);
+        let n = t.find((t) => (0, y._z)(t) === e.id);
         return null == n || n.state === es.XYD.ENDED
             ? null
             : (0, i.jsx)(V.A, { stream: n, className: eo.iq, appContext: es.BRT.APP, location: I.A.VIDEO_PIP });
@@ -310,7 +310,7 @@ n.d(
                 u = null == s || s.disabled,
                 _ = !u,
                 E = (0, d.bG)([W.Ay], () => !u && W.Ay.isVideoEnabled(), [u]),
-                A = (0, d.bG)([W.Ay], () => (0, y.A)(W.Ay)),
+                A = (0, d.bG)([W.Ay], () => (0, L.A)(W.Ay)),
                 f = (0, d.bG)([j.default], () => j.default.getId()),
                 h = (0, d.bG)([H.A], () => H.A.getCurrentUserActiveStream()),
                 I = null != a && "user" in a ? a.user.id : "",

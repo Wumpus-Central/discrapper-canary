@@ -55,21 +55,21 @@ function c(e) {
     function R(e) {
         return (C.current ?? document).querySelector(e);
     }
-    function L(e) {
+    function y(e) {
         R(e)?.focus();
     }
     i.useLayoutEffect(() => {
         O.current = c;
     }, [c]);
-    let y = i.useCallback(
+    let L = i.useCallback(
             (e, t) => {
-                O.current && (f ?? L)(e, t);
+                O.current && (f ?? y)(e, t);
             },
             [f],
         ),
         b = i.useCallback(
             (e) => {
-                O.current && (h ?? L)(e);
+                O.current && (h ?? y)(e);
             },
             [h],
         ),
@@ -78,9 +78,9 @@ function c(e) {
                 if (((S.current = e), null == e)) return void (0, a.T)(t, null, I);
                 let n = (0, s.Mz)(e),
                     i = (0, s.HP)(e);
-                (y(n, i), (0, a.T)(t, i, I));
+                (L(n, i), (0, a.T)(t, i, I));
             },
-            [t, I, y],
+            [t, I, L],
         ),
         v = i.useMemo(
             () =>
@@ -132,7 +132,7 @@ function c(e) {
                     let t = (0, s.Mz)(n),
                         i = R(t);
                     if (null != i) {
-                        if (!0 !== N.current) return y(t, (0, s.HP)(n));
+                        if (!0 !== N.current) return L(t, (0, s.HP)(n));
                         else if (
                             await (function (e, t) {
                                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 0.5;
@@ -148,7 +148,7 @@ function c(e) {
                                 });
                             })(e, i)
                         )
-                            return y(t, (0, s.HP)(n));
+                            return L(t, (0, s.HP)(n));
                     }
                 }
                 let i = await l(e, d(t, C));
@@ -157,7 +157,7 @@ function c(e) {
             function a() {
                 N.current = !0;
             }
-        }, [c, t, I, y, h, b, D]));
+        }, [c, t, I, L, h, b, D]));
     let w = i.useMemo(
             () => ({
                 wrap: m,

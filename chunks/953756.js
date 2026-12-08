@@ -1,10 +1,10 @@
 var l = t(477900),
     r = t(582128);
-let a = r.createContext(null),
-    i = {
+let i = r.createContext(null),
+    a = {
         Root(e) {
             let { containerInnerWidth: n, children: t } = e,
-                i = r.useMemo(
+                a = r.useMemo(
                     () => ({
                         isParentWidthLimited: !0,
                         parentContainerInnerWidth: n,
@@ -13,10 +13,10 @@ let a = r.createContext(null),
                     }),
                     [n],
                 );
-            return (0, l.jsx)(a.Provider, { value: i, children: t });
+            return (0, l.jsx)(i.Provider, { value: a, children: t });
         },
         NestedContainer(e) {
-            let { containerOuterWidth: n, containerInnerWidth: t, children: i } = e,
+            let { containerOuterWidth: n, containerInnerWidth: t, children: a } = e,
                 {
                     isParentWidthLimited: o,
                     parentContainerInnerWidth: u,
@@ -34,16 +34,16 @@ let a = r.createContext(null),
                     }),
                     [m, t, c, d, h],
                 );
-            return (0, l.jsx)(a.Provider, { value: p, children: i });
+            return (0, l.jsx)(i.Provider, { value: p, children: a });
         },
         AutoMeasuredNestedContainer(e) {
             let { children: n } = e,
-                [t, r, a] = o(!0);
-            return (0, l.jsx)(i.NestedContainer, { containerOuterWidth: r, containerInnerWidth: a, children: n(t) });
+                [t, r, i] = o(!0);
+            return (0, l.jsx)(a.NestedContainer, { containerOuterWidth: r, containerInnerWidth: i, children: n(t) });
         },
     };
 function s() {
-    let e = r.useContext(a);
+    let e = r.useContext(i);
     if (null == e) throw Error("Cannot use the ComponentLayoutLimitContext system when not within the context");
     return e;
 }
@@ -51,7 +51,7 @@ function o() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
         n = r.useRef(null),
         [t, l] = r.useState(0),
-        [a, i] = r.useState(0);
+        [i, a] = r.useState(0);
     return (
         r.useLayoutEffect(() => {
             if (null == n.current) return;
@@ -60,7 +60,7 @@ function o() {
                     r = getComputedStyle(n.current);
                 (l(t + (parseFloat(r.marginLeft) + parseFloat(r.marginRight))),
                     e &&
-                        i(
+                        a(
                             t -
                                 (parseFloat(r.paddingLeft) +
                                     parseFloat(r.paddingRight) +
@@ -70,7 +70,7 @@ function o() {
             });
             return (t.observe(n.current), () => t.disconnect());
         }, [e]),
-        [n, t, a]
+        [n, t, i]
     );
 }
 t.d(
@@ -81,7 +81,7 @@ t.d(
             let { isParentWidthLimited: n, parentContainerInnerWidth: t } = s();
             return n && t === e;
         },
-        O7: i,
+        O7: a,
         QR: function () {
             let { rootContainerInnerWidth: e, widthReductions: n } = s();
             return 0 === e || (e > 480 && e - n >= 440);

@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(97808),
     h = n(778712),
     m = n(939249),
-    f = n(717421),
-    p = n(684013),
+    p = n(717421),
+    f = n(684013),
     g = n(789645),
     A = n(616566);
 let v = (e) => {
@@ -26,8 +26,8 @@ let v = (e) => {
 };
 v.displayName = "DismissButton";
 var E = n(302614),
-    I = n(887287),
-    y = n(222506),
+    y = n(887287),
+    I = n(222506),
     C = n(57019),
     S = n(652215),
     b = n(792996),
@@ -40,8 +40,8 @@ let T = r.memo(function (e) {
         n,
         {
             maxBodyLines: l,
-            expand: f = !1,
-            onNotificationShow: p,
+            expand: p = !1,
+            onNotificationShow: f,
             onDismissClick: g,
             onConfirmClick: A,
             onCancelClick: E,
@@ -62,11 +62,11 @@ let T = r.memo(function (e) {
             unreadAccessory: G,
         } = e,
         [W, V] = r.useState(!1),
-        F = f || W || j === S.yFH.FOCUSED,
-        q = (0, o.bG)([y.A, I.A], () => y.A.isInputLocked(I.A.getTargetPID()));
+        F = p || W || j === S.yFH.FOCUSED,
+        q = (0, o.bG)([I.A, y.A], () => I.A.isInputLocked(y.A.getTargetPID()));
     r.useEffect(() => {
-        p?.();
-    }, [p]);
+        f?.();
+    }, [f]);
     let H = r.useCallback(
             (e) => {
                 (e.stopPropagation(), g?.(e));
@@ -245,16 +245,16 @@ function P(e) {
         E = r.useCallback(() => {
             c(u);
         }, [c, u]),
-        I = r.useCallback(
+        y = r.useCallback(
             (e) => {
-                (p.A.updateNotificationStatus(u), d?.(e, u));
+                (f.A.updateNotificationStatus(u), d?.(e, u));
             },
             [u, d],
         ),
-        { clickSpring: y, handleMouseClick: S } = (function () {
+        { clickSpring: I, handleMouseClick: S } = (function () {
             let [e, t] = r.useState(!1),
                 [n, i] = r.useState(!1),
-                l = (0, f.z)({
+                l = (0, p.z)({
                     scale: e ? 0.975 : 1,
                     config: k,
                     onRest: () => {
@@ -310,7 +310,7 @@ function P(e) {
     return (0, i.jsx)(_, {
         transitionState: a,
         springs: H,
-        scaleOverride: y?.scale,
+        scaleOverride: I?.scale,
         index: n,
         locked: l,
         animationWrapperClassName: v,
@@ -319,11 +319,11 @@ function P(e) {
             className: z,
             children: (0, i.jsx)(T, {
                 ...G,
-                title: "function" == typeof G.title ? G.title(I) : G.title,
+                title: "function" == typeof G.title ? G.title(y) : G.title,
                 containerRef: q,
                 notificationId: t.id,
                 onNotificationShow: 0 === n ? E : void 0,
-                onDismissClick: I,
+                onDismissClick: y,
                 onNotificationClick: b,
                 onConfirmClick: null != m ? w : void 0,
                 onCancelClick: null != g ? x : void 0,

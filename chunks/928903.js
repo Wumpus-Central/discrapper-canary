@@ -1,6 +1,6 @@
 var l = t(582128);
 let r = l.createContext(null),
-    a = r.Provider;
+    i = r.Provider;
 t.d(
     n,
     {},
@@ -8,6 +8,6 @@ t.d(
         O: function () {
             return l.useContext(r);
         },
-        U: a,
+        U: i,
     },
 );

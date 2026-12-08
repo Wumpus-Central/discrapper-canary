@@ -10,14 +10,14 @@ var i = n(477900),
     d = n(401843),
     h = n(71689),
     m = n(338771),
-    f = n(208603),
-    p = n(174100),
+    p = n(208603),
+    f = n(174100),
     g = n(310685),
     A = n(929921),
     v = n(734057),
     E = n(71393),
-    I = n(24898),
-    y = n(495867),
+    y = n(24898),
+    I = n(495867),
     C = n(723702),
     S = n(74329),
     b = n(192308),
@@ -43,34 +43,34 @@ function U(e) {
             minimal: W = !1,
             appContext: V = M.BRT.APP,
         } = e,
-        { desktopSourceId: F, lastPickedContent: q } = (0, l.cf)([h.Ay, I.Ay], () => {
-            let { desktopSource: e } = I.Ay.getGoLiveSource() ?? {},
+        { desktopSourceId: F, lastPickedContent: q } = (0, l.cf)([h.Ay, y.Ay], () => {
+            let { desktopSource: e } = y.Ay.getGoLiveSource() ?? {},
                 t = h.Ay.getLastPickedContent();
             return { desktopSourceId: e?.id, lastPickedContent: t };
         }),
         H = t?.channelId,
         B = (0, l.bG)(
-            [v.A, E.A, y.A],
+            [v.A, E.A, I.A],
             () => {
                 let e = v.A.getChannel(H);
-                return (0, p.HB)(e, E.A.getGuild(e?.guild_id), y.A.getRTCConnection());
+                return (0, f.HB)(e, E.A.getGuild(e?.guild_id), I.A.getRTCConnection());
             },
             [H],
         ),
         K = (0, g.TC)(H, "SelfStreamContextMenu"),
         X = (0, l.bG)([A.A], () => A.A.getState().streamDrawingEnabled),
         Y = (0, l.bG)([A.A], () => A.A.getState().soundshareEnabled),
-        $ = I.Ay.supports(D.O5.DESKTOP_CAPTURE_APPLICATIONS),
-        J = (0, l.bG)([I.Ay], () => I.Ay.supports(D.O5.SOUNDSHARE)),
-        Q = (0, l.bG)([I.Ay], () => I.Ay.supportsScreenSoundshare()),
-        Z = (function (e, t) {
+        $ = y.Ay.supports(D.O5.DESKTOP_CAPTURE_APPLICATIONS),
+        J = (0, l.bG)([y.Ay], () => y.Ay.supports(D.O5.SOUNDSHARE)),
+        Z = (0, l.bG)([y.Ay], () => y.Ay.supportsScreenSoundshare()),
+        Q = (function (e, t) {
             let { preset: a, resolution: o, fps: u, soundshareEnabled: d } = (0, l.cf)([A.A], () => A.A.getState()),
-                h = (0, l.bG)([I.Ay], () => I.Ay.getGoLiveSource()),
+                h = (0, l.bG)([y.Ay], () => y.Ay.getGoLiveSource()),
                 m = (0, l.bG)([P.default], () => P.default.getCurrentUser()),
-                f = (0, l.bG)([E.A], () => E.A.getGuild(e?.guildId)?.premiumTier),
-                { location: p } = (0, x.p)(),
+                p = (0, l.bG)([E.A], () => E.A.getGuild(e?.guildId)?.premiumTier),
+                { location: f } = (0, x.p)(),
                 g = (0, l.bG)([k.Ay, v.A], () => v.A.getChannel(k.Ay.getVoiceChannelId())),
-                y = r.useCallback(
+                I = r.useCallback(
                     (e, r, l, s) => {
                         if (e) {
                             if (null != h) {
@@ -90,7 +90,7 @@ function U(e) {
                             }
                         } else {
                             var a;
-                            ((a = { ...p, object: M.ZSU.RADIO_ITEM, objectType: s }),
+                            ((a = { ...f, object: M.ZSU.RADIO_ITEM, objectType: s }),
                                 (0, b.mM)(
                                     async () => {
                                         let { default: e } = await Promise.all([
@@ -107,20 +107,20 @@ function U(e) {
                                 ));
                         }
                     },
-                    [t, p, d, h],
+                    [t, f, d, h],
                 );
             if (null == e) return null;
             let C = a === O.jQ.PRESET_DOCUMENTS ? O.kn.FPS_30 : u,
                 S = (0, _.A)("useStreamSettingsItems", m, e.guildId),
                 j = o === S?.maxResolution && u === S?.maxFPS;
             function L(e) {
-                return j ? ((0, R.A)(e, m, f, g) ?? o) : o;
+                return j ? ((0, R.A)(e, m, p, g) ?? o) : o;
             }
             let U = L(u),
                 z = O.ce.map((e) => {
                     let { value: t, label: n, subtext: r } = e,
                         l = L(t),
-                        a = (0, T.A)(O.jQ.PRESET_CUSTOM, l, t, m, f, g);
+                        a = (0, T.A)(O.jQ.PRESET_CUSTOM, l, t, m, p, g);
                     return (0, i.jsx)(
                         s.iD,
                         {
@@ -130,7 +130,7 @@ function U(e) {
                             subtext: r,
                             checked: t === u,
                             action: () => {
-                                (j && t === u) || y(a, l, t, M.btD.RESOLUTION);
+                                (j && t === u) || I(a, l, t, M.btD.RESOLUTION);
                             },
                         },
                         `stream-settings-fps-${t}`,
@@ -138,7 +138,7 @@ function U(e) {
                 }),
                 G = O.Jk.map((e) => {
                     let { value: t, label: n, subtext: r } = e,
-                        l = (0, T.A)(O.jQ.PRESET_CUSTOM, t, C, m, f, g);
+                        l = (0, T.A)(O.jQ.PRESET_CUSTOM, t, C, m, p, g);
                     return (0, i.jsx)(
                         s.iD,
                         {
@@ -148,7 +148,7 @@ function U(e) {
                             subtext: r,
                             checked: t === U,
                             action: () => {
-                                (j && t === U) || y(l, t, C, M.btD.RESOLUTION);
+                                (j && t === U) || I(l, t, C, M.btD.RESOLUTION);
                             },
                         },
                         `stream-settings-resolution-${t}`,
@@ -162,12 +162,12 @@ function U(e) {
             });
         })(t, V),
         ee = (0, S.A)(t, V, j.FX),
-        et = null != F && J && (!F.startsWith("screen") || Q),
-        en = (0, l.bG)([I.Ay], () => I.Ay.getUseSystemScreensharePicker() && (0, C.j9)()),
-        ei = (0, f.A)(t),
+        et = null != F && J && (!F.startsWith("screen") || Z),
+        en = (0, l.bG)([y.Ay], () => y.Ay.getUseSystemScreensharePicker() && (0, C.j9)()),
+        ei = (0, p.A)(t),
         er = r.useCallback(() => {
             F?.startsWith("prepicked:")
-                ? I.Ay.getMediaEngine().eachConnection((e) => {
+                ? y.Ay.getMediaEngine().eachConnection((e) => {
                       e.context === D.x.STREAM && e.presentDesktopSourcePicker("window");
                   })
                 : U();
@@ -198,7 +198,7 @@ function U(e) {
             action: U,
         });
     let ec = C.isPlatformEmbedded
-            ? (0, i.jsx)(s.Dr, { id: "stream-settings", label: N.intl.string(N.t.ytAD9d), children: Z })
+            ? (0, i.jsx)(s.Dr, { id: "stream-settings", label: N.intl.string(N.t.ytAD9d), children: Q })
             : null,
         ed = et
             ? (0, i.jsx)(s.sL, {
@@ -227,7 +227,7 @@ function U(e) {
                       leadingAccessory: { type: "icon", icon: a.ScreenArrowIcon },
                       action: er,
                   }),
-        ef = (0, i.jsx)(s.Dr, {
+        ep = (0, i.jsx)(s.Dr, {
             id: "stop-streaming",
             color: "danger",
             label: N.intl.string(N.t.S5anIc),
@@ -235,7 +235,7 @@ function U(e) {
             leadingAccessory: { type: "icon", icon: o.ScreenXIcon },
             action: () => (0, m.A)(t),
         }),
-        ep =
+        ef =
             null != ei
                 ? (0, i.jsx)(s.Dr, {
                       id: "pass-controller",
@@ -246,6 +246,6 @@ function U(e) {
                   })
                 : null;
     return W
-        ? (0, i.jsxs)(i.Fragment, { children: [ef, em, ec, ed, eh, ep] })
-        : (0, i.jsxs)(i.Fragment, { children: [ec, z ? ee : null, ed, eh, em, ef, ep] });
+        ? (0, i.jsxs)(i.Fragment, { children: [ep, em, ec, ed, eh, ef] })
+        : (0, i.jsxs)(i.Fragment, { children: [ec, z ? ee : null, ed, eh, em, ep, ef] });
 }

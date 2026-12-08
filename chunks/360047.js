@@ -9,23 +9,23 @@ t.d(
     {},
     {
         LW: async function (e, l) {
-            let { callers: t, live: n, has_preview: r } = await a(e),
-                i = t.find((e) => e.project_id === l);
+            let { callers: t, live: n, has_preview: i } = await a(e),
+                r = t.find((e) => e.project_id === l);
             return {
                 live: !0 === n,
-                hasPreview: r,
-                build: i?.build ?? (!0 === n ? "published" : "auto"),
-                purpose: i?.purpose ?? null,
-                flow: i?.flow ?? null,
+                hasPreview: i,
+                build: r?.build ?? (!0 === n ? "published" : "auto"),
+                purpose: r?.purpose ?? null,
+                flow: r?.flow ?? null,
             };
         },
         Ol: async function (e, l) {
-            let { build: t, purpose: a, flow: r } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                i = await (0, n.h)(e, "/agent/linked-apps", {
+            let { build: t, purpose: a, flow: i } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+                r = await (0, n.h)(e, "/agent/linked-apps", {
                     method: "PUT",
-                    json: { caller_project_id: l, build: t, purpose: a, flow: r },
+                    json: { caller_project_id: l, build: t, purpose: a, flow: i },
                 });
-            if (!i.ok) throw Error(`Linking apps failed: ${i.status}`);
+            if (!r.ok) throw Error(`Linking apps failed: ${r.status}`);
         },
         k_: a,
         n9: async function (e, l) {

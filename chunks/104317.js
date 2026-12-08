@@ -1,12 +1,12 @@
 var l = n(477900);
 n(582128);
 var a = n(683063),
-    s = n(56681),
-    r = n(615839),
+    r = n(56681),
+    s = n(615839),
     i = n(115982),
-    o = n(566424),
-    d = n(101147),
-    u = n(308665),
+    u = n(566424),
+    o = n(101147),
+    d = n(308665),
     c = n(258576),
     m = n(792996),
     f = n(59678);
@@ -24,40 +24,40 @@ n.d(
                     projectId: t,
                     steps: n,
                     fallbackLabel: h,
-                    live: k,
-                    durationMs: x,
+                    live: x,
+                    durationMs: k,
                     connectsDown: p = !1,
                     closed: g = !1,
                     tier: j,
                 } = e,
-                _ = (0, i.SY)(n),
-                b = (0, s.Q7)(m.intl.string(c.default.uk6jhJ), j),
-                v = k ? void 0 : x,
-                y = null != v ? (0, r.nY)(v) : null != _ ? (0, i.WQ)(_) : (h ?? m.intl.string(c.default.t8skVB)),
+                b = (0, i.SY)(n),
+                _ = (0, r.Q7)(m.intl.string(c.default.uk6jhJ), j),
+                v = x ? void 0 : k,
+                y = null != v ? (0, s.nY)(v) : null != b ? (0, i.WQ)(b) : (h ?? m.intl.string(c.default.t8skVB)),
                 w =
                     n.length > 1 ||
                     n.some((e) => e.detail.length > 0 || e.screenshots.length > 0 || e.attachments.length > 0);
-            return (0, l.jsx)(o.A, {
+            return (0, l.jsx)(u.A, {
                 glyph: (0, l.jsx)(a.u, {
-                    asset: (0, l.jsx)(u.A, { size: 32 }),
+                    asset: (0, l.jsx)(d.A, { size: 32 }),
                     assetSize: 32,
-                    title: b.title,
-                    body: b.body,
+                    title: _.title,
+                    body: _.body,
                     position: "left",
-                    children: (0, l.jsx)("span", { className: f.nC, children: (0, l.jsx)(u.A, {}) }),
+                    children: (0, l.jsx)("span", { className: f.nC, children: (0, l.jsx)(d.A, {}) }),
                 }),
                 line: y,
                 anchor: !0,
-                live: k,
-                settled: null != v || (!k && g),
+                live: x,
+                settled: null != v || (!x && g),
                 connectsDown: p,
                 detail: w
                     ? (0, l.jsx)("ol", {
                           className: f.dO,
                           children: n.map((e) =>
                               (0, l.jsx)(
-                                  d.A,
-                                  { projectId: t, node: e, presentation: "detail", active: k && e === _ },
+                                  o.A,
+                                  { projectId: t, node: e, presentation: "detail", active: x && e === b },
                                   e.id,
                               ),
                           ),

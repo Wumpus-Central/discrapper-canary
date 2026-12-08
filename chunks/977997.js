@@ -75,14 +75,14 @@ function R(e, t) {
         }
     });
 }
-function L(e) {
+function y(e) {
     let { guild: t } = e;
     (s().forEach(f[t.id], (e) => {
         O(t.id, e.userId, () => null);
     }),
         delete f[t.id]);
 }
-class y extends l.Ay.Store {
+class L extends l.Ay.Store {
     static displayName = "VoiceStateStore";
     getAllVoiceStates() {
         return f;
@@ -149,7 +149,7 @@ class y extends l.Ay.Store {
         return E;
     }
 }
-let b = new y(o.h, {
+let b = new L(o.h, {
     CONNECTION_OPEN: function (e) {
         let { user: t, sessionId: n } = e,
             a = null != i && i !== t.id;
@@ -178,8 +178,8 @@ let b = new y(o.h, {
                 : e;
         }, !1);
     },
-    GUILD_DELETE: L,
-    GUILD_CREATE: L,
+    GUILD_DELETE: y,
+    GUILD_CREATE: y,
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
         N(t.id);

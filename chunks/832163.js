@@ -22,8 +22,8 @@ let o = {},
     C = {},
     O = {},
     R = new Set(),
-    L = null;
-function y(e) {
+    y = null;
+function L(e) {
     return {
         guildId: "guild" === e.type ? e.guildId : N[e.applicationId],
         applicationId: "guild" === e.type ? S[e.guildId] : e.applicationId,
@@ -51,7 +51,7 @@ class v extends r.Ay.Store {
         return Object.keys(c);
     }
     getStorefrontFetchState(e) {
-        let { guildId: t, applicationId: n } = y(e);
+        let { guildId: t, applicationId: n } = L(e);
         return null != t ? d[t] : null != n ? c[n] : void 0;
     }
     getSkuAssets() {
@@ -115,7 +115,7 @@ class v extends r.Ay.Store {
         return I[e]?.state !== "ineligible";
     }
     getAnnouncementModalContentConfig() {
-        return L;
+        return y;
     }
 }
 let P = new v(a.h, {
@@ -137,7 +137,7 @@ let P = new v(a.h, {
             (C = {}),
             (O = {}),
             (R = new Set()),
-            (L = null));
+            (y = null));
     },
     STOREFRONT_PROMOTION_ID_OVERRIDE_SET: function () {
         ((c = {}), (d = {}));
@@ -173,12 +173,12 @@ let P = new v(a.h, {
     },
     SOCIAL_LAYER_STOREFRONT_LOAD: function (e) {
         let { guildOrApplicationId: t } = e,
-            { guildId: n, applicationId: i } = y(t);
+            { guildId: n, applicationId: i } = L(t);
         b(n, i, { state: "loading" });
     },
     SOCIAL_LAYER_STOREFRONT_LOAD_SUCCESS: function (e) {
         let { guildOrApplicationId: t, storefront: n } = e,
-            i = "guild" === t.type ? t.guildId : y(t).guildId;
+            i = "guild" === t.type ? t.guildId : L(t).guildId;
         (null != i && null == S[i] && ((S[i] = n.applicationId), (S = { ...S })),
             null != n.applicationId &&
                 null != i &&
@@ -197,7 +197,7 @@ let P = new v(a.h, {
     },
     SOCIAL_LAYER_STOREFRONT_LOAD_FAILURE: function (e) {
         let { guildOrApplicationId: t, eager: n } = e,
-            { guildId: i, applicationId: r } = y(t),
+            { guildId: i, applicationId: r } = L(t),
             a = null != i ? d[i] : null != r ? c[r] : void 0;
         if (null == a) return !1;
         if (n)
@@ -298,10 +298,10 @@ let P = new v(a.h, {
     },
     SOCIAL_LAYER_STOREFRONT_LAUNCH_ANNOUNCEMENT_FETCH_SUCCESS: function (e) {
         let { config: t } = e;
-        L = t;
+        y = t;
     },
     SOCIAL_LAYER_STOREFRONT_LAUNCH_ANNOUNCEMENT_FETCH_FAILURE: function () {
-        L = null;
+        y = null;
     },
 });
 n.d(t, {}, { A: P });

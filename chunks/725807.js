@@ -31,8 +31,8 @@ n.d(
                     disableShine: C,
                     applicationId: O,
                     shinyButtonClassName: R,
-                    showGradient: L = !1,
-                    confirmationFooter: y,
+                    showGradient: y = !1,
+                    confirmationFooter: L,
                     color: b,
                     iconColor: D = "currentColor",
                     ...v
@@ -51,7 +51,7 @@ n.d(
                     color: U,
                     size: a,
                     className: R,
-                    wrapperClassName: s()({ [h.PJ]: L && t === f.pe.TIER_2, [h.Up]: L && t === f.pe.TIER_1 }, I),
+                    wrapperClassName: s()({ [h.PJ]: y && t === f.pe.TIER_2, [h.Up]: y && t === f.pe.TIER_1 }, I),
                     buttonShineClassName:
                         "buttonShineClassName" in v
                             ? v.buttonShineClassName
@@ -72,7 +72,7 @@ n.d(
                 onSubscribeModalClose: T,
                 premiumModalAnalyticsLocation: S,
                 applicationId: O,
-                confirmationFooter: y,
+                confirmationFooter: L,
                 children: (e) => {
                     let { onClick: t } = e,
                         n = r.cloneElement(w, { onClick: t });

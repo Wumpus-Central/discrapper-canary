@@ -93,7 +93,7 @@ function F() {
             return t;
         });
 }
-let B = function (e) {
+let M = function (e) {
     let { sprites: t, ref: n } = e,
         [r, a] = s.useState(null),
         { confettiCanvas: l } = s.useContext(f.x),
@@ -124,7 +124,7 @@ let B = function (e) {
         (0, i.jsx)(p.K_, { ref: a, colors: R, sprites: t, spriteWidth: 48, spriteHeight: 48 })
     );
 };
-function M(e) {
+function B(e) {
     let { children: t } = e,
         n = s.useRef({}),
         [r, a] = s.useState(null),
@@ -185,7 +185,7 @@ function M(e) {
                   Object.keys(V).map((e) => {
                       let t = V[e];
                       return (0, i.jsx)(
-                          B,
+                          M,
                           {
                               ref: (t) => {
                                   null != t ? (n.current[e] = t) : delete n.current[e];
@@ -252,7 +252,7 @@ function I(e) {
         r = s.useCallback((e, t) => {
             switch (t) {
                 case c.n.THROW_EMOJI:
-                    return (0, i.jsx)(M, { children: e });
+                    return (0, i.jsx)(B, { children: e });
                 case c.n.SNOW:
                     return (0, i.jsx)(A, { children: e });
             }

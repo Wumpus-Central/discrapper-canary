@@ -224,11 +224,11 @@ class N {
 let C = new N(o.nT, g.oD.PRELOADED_USER_SETTINGS),
     O = new N(l.aw, g.oD.FRECENCY_AND_FAVORITES_SETTINGS),
     R = { [g.oD.PRELOADED_USER_SETTINGS]: C, [g.oD.FRECENCY_AND_FAVORITES_SETTINGS]: O };
-function L(e, t, n) {
+function y(e, t, n) {
     return C.updateAsync("guilds", (n) => (0, m.$o)(n, e, t), n);
 }
-function y(e, t) {
-    return L(
+function L(e, t) {
+    return y(
         e,
         (e) => {
             e.guildThemeSourcePreference = t;
@@ -275,10 +275,10 @@ n.d(
             );
         },
         Sh: function (e) {
-            return y(e, o.tI.UNSPECIFIED);
+            return L(e, o.tI.UNSPECIFIED);
         },
-        TG: L,
-        XW: y,
+        TG: y,
+        XW: L,
         _N: function (e) {
             return b(e, {
                 lastDismissedVersion: 0,
@@ -290,7 +290,7 @@ n.d(
         bW: O,
         cE: function () {},
         ji: function (e, t, n, i) {
-            return L(e, (e) => (0, m.VB)(e, t, n), i);
+            return y(e, (e) => (0, m.VB)(e, t, n), i);
         },
         nT: function () {
             return C.updateAsync(
@@ -334,7 +334,7 @@ n.d(
             );
         },
         xs: async function (e, t, n) {
-            return await L(
+            return await y(
                 t,
                 (t) => {
                     t.guildDismissibleContentStates[e] = { ...t.guildDismissibleContentStates[e], ...n };

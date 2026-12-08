@@ -28,17 +28,17 @@ let p = {
     C = 0,
     O = null,
     R = !1;
-function L() {
+function y() {
     r.h.dispatch({ type: "GAME_MODE_DISCORD_FOCUS_CHANGE", focused: _.A.isFocused() });
 }
-function y(e) {
+function L(e) {
     r.h.dispatch({ type: "GAME_MODE_DISCORD_HOVER_CHANGE", hovered: e });
 }
 function b() {
-    (T.stop(), y(!0));
+    (T.stop(), L(!0));
 }
 function D() {
-    T.start(2e3, () => y(!1));
+    T.start(2e3, () => L(!1));
 }
 function v() {
     ((R = !1),
@@ -60,8 +60,8 @@ function U() {
             ? ((R = !0),
               document.documentElement.addEventListener("mouseenter", b),
               document.documentElement.addEventListener("mouseleave", D),
-              y(document.documentElement.matches(":hover")))
-            : (v(), y(!1))),
+              L(document.documentElement.matches(":hover")))
+            : (v(), L(!1))),
         P((0, A.A)()),
         M((0, A.j)()));
     let t = E.A.isThrottling,
@@ -83,11 +83,11 @@ class x extends s.A {
     actions = {
         POST_CONNECTION_OPEN: () => {
             S.start(0, () => {
-                (L(), U());
+                (y(), U());
             });
         },
         WINDOW_FOCUS: () => {
-            g.start(2e3, L);
+            g.start(2e3, y);
         },
         LOGOUT: () => G(),
     };

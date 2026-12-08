@@ -1,43 +1,43 @@
-var a = n(477900),
-    t = n(582128),
-    o = n(574211),
-    s = n(31300),
-    l = n(646270),
-    i = n(687966),
-    c = n(924895),
-    h = n(140735),
-    d = n(773669),
-    m = n(418151),
-    u = n(468039);
-let x = {
-    [o.Z.DESKTOP]: s.ScreenIcon,
-    [o.Z.MOBILE]: l.MobilePhoneIcon,
-    [o.Z.CONSOLE]: i.GameControllerIcon,
-    [o.Z.ROBLOX]: c.RobloxNeutralIcon,
+var r = s(477900),
+    t = s(582128),
+    l = s(574211),
+    o = s(31300),
+    a = s(646270),
+    c = s(687966),
+    i = s(924895),
+    h = s(140735),
+    d = s(773669),
+    u = s(418151),
+    m = s(468039);
+let p = {
+    [l.Z.DESKTOP]: o.ScreenIcon,
+    [l.Z.MOBILE]: a.MobilePhoneIcon,
+    [l.Z.CONSOLE]: c.GameControllerIcon,
+    [l.Z.ROBLOX]: i.RobloxNeutralIcon,
 };
-n.d(
-    r,
+s.d(
+    n,
     {},
     {
         A: function (e) {
-            let { platforms: r } = e,
-                n = t.useMemo(() => (0, m.RV)(r), [r]),
-                o = t.useMemo(() => new Intl.ListFormat(d.default.locale).format(n.map(m.n7)), [n]);
-            return (0, a.jsxs)(a.Fragment, {
+            let { platforms: n } = e,
+                s = t.useMemo(() => (0, u.RV)(n), [n]),
+                l = t.useMemo(() => new Intl.ListFormat(d.default.locale).format(s.map(u.n7)), [s]);
+            return (0, r.jsxs)(r.Fragment, {
                 children: [
-                    (0, a.jsx)("span", {
-                        className: u.B,
+                    (0, r.jsx)("span", {
+                        className: m.B,
                         "aria-hidden": !0,
-                        children: n.map((e) => {
-                            let r = x[e];
-                            return (0, a.jsx)(
+                        children: s.map((e) => {
+                            let n = p[e];
+                            return (0, r.jsx)(
                                 "span",
-                                { className: u.t, children: (0, a.jsx)(r, { size: "xs", color: "currentColor" }) },
+                                { className: m.t, children: (0, r.jsx)(n, { size: "xs", color: "currentColor" }) },
                                 e,
                             );
                         }),
                     }),
-                    n.length > 0 && (0, a.jsx)(h.A, { children: o }),
+                    s.length > 0 && (0, r.jsx)(h.A, { children: l }),
                 ],
             });
         },

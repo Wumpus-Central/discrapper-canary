@@ -46,8 +46,8 @@ n.d(
                 onClickBanner: k,
             } = e;
             T = (0, f.Q)(T);
-            let { primaryColor: R, secondaryColor: L } = (0, A.A)(N ?? c),
-                M = `linear-gradient(45deg, ${R}, ${L})`,
+            let { primaryColor: R, secondaryColor: M } = (0, A.A)(N ?? c),
+                L = `linear-gradient(45deg, ${R}, ${M})`,
                 P = (0, d.bG)([p.Ay], () => p.Ay.useReducedMotion),
                 O = (0, x.DC)(T),
                 D = null != c && !_,
@@ -95,7 +95,7 @@ n.d(
             return (0, l.jsxs)("div", {
                 ref: O,
                 className: E.E6,
-                style: { background: M },
+                style: { background: L },
                 children: [
                     U &&
                         (0, l.jsxs)(C, {

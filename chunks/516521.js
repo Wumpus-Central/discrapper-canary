@@ -26,13 +26,13 @@ function f(e, t, n) {
                 gap: C,
                 experimental_useStack: O,
                 disableFocusRingScope: R = !1,
-                ref: L,
-                ...y
+                ref: y,
+                ...L
             } = a,
             { scrollerRef: b, getScrollerState: D } = (0, d.A)(),
             v = (0, c.A)(b, p);
         r.useImperativeHandle(
-            L,
+            y,
             () => ({ getScrollerNode: () => b.current, getScrollerState: D, ...(0, u.A)(b, D, v, p) }),
             [b, D, p, v],
         );
@@ -45,7 +45,7 @@ function f(e, t, n) {
                   className: s()(h, M, { [e]: !0, [t]: g, [n]: T }),
                   style: (0, E.Ay)(N, p, m),
                   dir: I,
-                  ...y,
+                  ...L,
                   children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [f, P] }),
               })
             : (0, i.jsx)("div", {
@@ -53,7 +53,7 @@ function f(e, t, n) {
                   className: s()(h, M, { [e]: !0, [t]: g, [n]: T }),
                   style: (0, E.Ay)(N, p, m),
                   dir: I,
-                  ...y,
+                  ...L,
                   children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [f, P] }),
               });
     };

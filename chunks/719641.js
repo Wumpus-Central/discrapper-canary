@@ -1,4 +1,4 @@
-n.d(t, { nK: () => N, VT: () => R, $J: () => L, T3: () => m, P$: () => C, Vt: () => T, xU: () => S, Dc: () => g });
+n.d(t, { nK: () => N, VT: () => R, $J: () => y, T3: () => m, P$: () => C, Vt: () => T, xU: () => S, Dc: () => g });
 var i = n(333007),
     r = n(621466),
     a = n(793322),
@@ -87,4 +87,4 @@ function O(e) {
         );
 }
 let R = { binds: ["ctrl+shift+up"], comboKeysBindGlobal: !0, action: () => O(-1) },
-    L = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => O(1) };
+    y = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => O(1) };

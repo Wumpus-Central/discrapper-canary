@@ -86,11 +86,11 @@ function R(e) {
     let t = f.get((0, d.m0)(e));
     return t?.inviteKey === e && !t.controller.signal.aborted;
 }
-function L(e) {
+function y(e) {
     let t = h.get(e);
     if (null != t) for (let n of t) null == n.onPendingChange || n.signal?.aborted || n.onPendingChange(R(e));
 }
-function y(e) {
+function L(e) {
     if (R(e)) return !0;
     let t = (0, d.m0)(e),
         n = S().length;
@@ -113,7 +113,7 @@ n.d(
     t,
     {},
     {
-        Gz: y,
+        Gz: L,
         WL: function (e, t, n, i) {
             let l,
                 p = new AbortController(),
@@ -151,7 +151,7 @@ n.d(
             async function P() {
                 let t;
                 if (v()) {
-                    if ((T(P), N?.(y(e)), v())) {
+                    if ((T(P), N?.(L(e)), v())) {
                         try {
                             t = await (async function (e, t) {
                                 let n = (0, d.m0)(e),
@@ -162,7 +162,7 @@ n.d(
                                 }
                                 if ("reserved" !== i) return "cached" === i;
                                 let l = { controller: new AbortController(), inviteKey: e };
-                                (f.set(n, l), L(e));
+                                (f.set(n, l), y(e));
                                 try {
                                     return await (0, s.qF)(
                                         async () => {
@@ -200,7 +200,7 @@ n.d(
                                     if (l.controller.signal.aborted) return !1;
                                     throw e;
                                 } finally {
-                                    (f.delete(n), L(e), O(), g());
+                                    (f.delete(n), y(e), O(), g());
                                 }
                             })(e, p.signal);
                         } catch {

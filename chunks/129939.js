@@ -15,11 +15,11 @@ var i,
     g = n(240248),
     A = n(613412);
 n(181658);
-var E = n(499785),
-    v = n(652215);
-let x = a.createContext(null);
+var x = n(499785),
+    E = n(652215);
+let v = a.createContext(null);
 function C() {
-    let e = a.useContext(x);
+    let e = a.useContext(v);
     if (null == e) throw Error("useSafetyFlowTask must be used within a SafetyFlowTaskContext Provider");
     return e;
 }
@@ -153,7 +153,7 @@ function eh(e) {
         h = f?.username ?? n.parent_username,
         g = h !== p,
         A = f?.avatar ?? n.parent_avatar,
-        { isConnected: E, isResolved: v } = (function (e) {
+        { isConnected: x, isResolved: E } = (function (e) {
             let t = (0, O.bG)([$.A], () => $.A.getLinkedUsers()[e]?.link_status),
                 [n, i] = a.useState(() =>
                     t === el.Ef.ACTIVE ? "connected" : null == t || t === el.Ef.PENDING ? null : "declined",
@@ -172,7 +172,7 @@ function eh(e) {
                 o = "declined" === n;
             return { isConnected: s, isDeclined: o, isResolved: s || o };
         })(n.parent_id),
-        x = ((t = n.created_at), (0, ed.mV)(Date.parse(t), em)),
+        v = ((t = n.created_at), (0, ed.mV)(Date.parse(t), em)),
         C = ec.Ay.getUserAvatarURL({ id: n.parent_id, avatar: A }, !1, (0, er.FT)(er._3.SIZE_40));
     return (0, r.jsxs)("div", {
         className: ep.nM,
@@ -197,14 +197,14 @@ function eh(e) {
                             lineClamp: 1,
                             children: h,
                         }),
-                    (0, r.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: x }),
+                    (0, r.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: v }),
                 ],
             }),
-            v
+            E
                 ? (0, r.jsx)(d.E, {
                       variant: "body-sm/normal",
                       color: "text-muted",
-                      children: b.intl.string(E ? _.default.YQP5dE : _.default["2HvOvh"]),
+                      children: b.intl.string(x ? _.default.YQP5dE : _.default["2HvOvh"]),
                   })
                 : (0, r.jsxs)("div", {
                       className: ep.o1,
@@ -285,28 +285,28 @@ function eg(e) {
                     },
                     [m, h, u],
                 ),
-                [E, v] = a.useState(t),
-                [x, C] = a.useState(t),
+                [x, E] = a.useState(t),
+                [v, C] = a.useState(t),
                 [_, b] = a.useState(n);
             return (
                 n && !_
                     ? (b(!0),
                       C(t),
-                      v((e) => {
+                      E((e) => {
                           let n = new Map();
                           for (let t of e) f.has(t.parent_id) && n.set(t.parent_id, t);
                           for (let e of t) n.set(e.parent_id, e);
                           return Array.from(n.values());
                       }))
-                    : t !== x &&
+                    : t !== v &&
                       (C(t),
-                      v((e) => {
+                      E((e) => {
                           let n = new Map(e.map((e) => [e.parent_id, e]));
                           for (let e of t) n.set(e.parent_id, e);
                           return Array.from(n.values());
                       })),
                 {
-                    seenRequests: E,
+                    seenRequests: x,
                     hasMaxConnections: l,
                     actioningUserId: r,
                     isAcceptLoading: c,
@@ -345,9 +345,9 @@ function eg(e) {
           });
 }
 var eA = n(818348),
-    eE = n(703687);
-let ev = "https://support.discord.com/hc/articles/14155060633623";
-var ex = n(846330);
+    ex = n(703687);
+let eE = "https://support.discord.com/hc/articles/14155060633623";
+var ev = n(846330);
 let eC = {
         refresh_app: (e) => {
             let { onSubmit: t, disabled: n } = e,
@@ -355,17 +355,17 @@ let eC = {
                     (await t({ type: N.Empty }), window.location.reload());
                 }, [t]);
             return (0, r.jsxs)("div", {
-                className: ex.kL,
+                className: ev.kL,
                 children: [
                     (0, r.jsx)(c.D, {
                         variant: "heading-lg/semibold",
-                        className: ex.DD,
+                        className: ev.DD,
                         children: b.intl.string(_.default.v52itt),
                     }),
                     (0, r.jsx)(d.E, {
                         variant: "body-md/normal",
                         color: "text-muted",
-                        className: ex.h_,
+                        className: ev.h_,
                         children: b.intl.string(_.default["5am8D3"]),
                     }),
                     (0, r.jsx)(u.B, {
@@ -434,15 +434,15 @@ let eC = {
                     };
                 }, [l]),
                 A = (0, ee.VT)(),
-                E = (0, ee.Du)(),
-                v = (0, O.bG)([$.A], () => $.A.getLinkedUsers()),
-                x = (0, O.bG)([$.A], () => $.A.getAreLinkedUsersProcessed()),
+                x = (0, ee.Du)(),
+                E = (0, O.bG)([$.A], () => $.A.getLinkedUsers()),
+                v = (0, O.bG)([$.A], () => $.A.getAreLinkedUsersProcessed()),
                 C =
                     ((t = g.pending_requests),
                     (n = (0, O.bG)([$.A], () => $.A.getLinkedUsers())),
                     (i = (0, O.bG)([k.default], () => k.default.getCurrentUser()?.id)),
                     a.useMemo(() => {
-                        if (!x) return t;
+                        if (!v) return t;
                         let e = new Map(t.map((e) => [e.parent_id, e])),
                             l = [];
                         for (let t of Object.values(n)) {
@@ -457,9 +457,9 @@ let eC = {
                             });
                         }
                         return l;
-                    }, [x, n, i, t])),
-                y = x ? Object.values(v).some((e) => null != e) : g.pending_requests.length > 0,
-                T = x ? A : g.pending_requests.length,
+                    }, [v, n, i, t])),
+                y = v ? Object.values(E).some((e) => null != e) : g.pending_requests.length > 0,
+                T = v ? A : g.pending_requests.length,
                 S = (0, O.bG)([$.A], () => $.A.getLinkCode()),
                 I = (0, O.bG)([$.A], () => $.A.getLinkCodeExpiresAt()),
                 j = S ?? g.link_code,
@@ -480,8 +480,8 @@ let eC = {
             (0, J.A)(F);
             let B = !D || U,
                 V = B
-                    ? b.intl.format(_.default["6GaRTu"], { link: ev })
-                    : b.intl.format(_.default["Ke+kz5"], { pendingCount: T, link: ev });
+                    ? b.intl.format(_.default["6GaRTu"], { link: eE })
+                    : b.intl.format(_.default["Ke+kz5"], { pendingCount: T, link: eE });
             return (0, r.jsxs)(K.d, {
                 transitionState: p,
                 onClose: eA.tE,
@@ -491,7 +491,7 @@ let eC = {
                 children: [
                     U &&
                         (0, r.jsx)("div", {
-                            className: eE.g,
+                            className: ex.g,
                             children: (0, r.jsx)(m.$, {
                                 variant: "secondary",
                                 size: "sm",
@@ -512,7 +512,7 @@ let eC = {
                                 }),
                             (0, r.jsx)("div", {
                                 hidden: B,
-                                children: (0, r.jsx)(eg, { pendingRequests: C, linkedUsersProcessed: x }),
+                                children: (0, r.jsx)(eg, { pendingRequests: C, linkedUsersProcessed: v }),
                             }),
                         ],
                     }),
@@ -532,7 +532,7 @@ let eC = {
                                           text: b.intl.string(_.default.OaHZUf),
                                           variant: "primary",
                                           onClick: P,
-                                          disabled: !E || c,
+                                          disabled: !x || c,
                                       },
                                   ]
                                 : void 0,
@@ -541,7 +541,7 @@ let eC = {
                     (0, r.jsx)(d.E, {
                         variant: "body-md/normal",
                         color: "text-subtle",
-                        className: eE.r,
+                        className: ex.r,
                         children: b.intl.format(_.default["0DHxym"], {
                             handleLogOut: () => (0, R.k)("safety_flows_parental_consent_connection"),
                         }),
@@ -683,7 +683,7 @@ function eN(e) {
         o(t);
     }, [t]);
     let c = I.has(s.task_type);
-    return (0, r.jsxs)(x.Provider, {
+    return (0, r.jsxs)(v.Provider, {
         value: u,
         children: [!c && (0, r.jsx)(eS, {}), (0, r.jsx)(e_, { onSubmit: n, disabled: i, transitionState: l })],
     });
@@ -691,15 +691,15 @@ function eN(e) {
 let eR = function (e) {
     let { transitionState: t, onClose: n } = e,
         [i, l] = a.useState(null),
-        [x, C] = a.useState(!0),
+        [v, C] = a.useState(!0),
         [j, O] = a.useState(null),
         [M, P] = a.useState(!1),
         k = a.useCallback(async () => {
             (C(!0), O(null));
             try {
                 let e = await (async function () {
-                    let e = await E.A.get({
-                        url: v.Rsh.SAFETY_FLOWS_TASK,
+                    let e = await x.A.get({
+                        url: E.Rsh.SAFETY_FLOWS_TASK,
                         trackedActionData: { event: A.NetworkActionNames.USER_VERIFY },
                         rejectWithError: !0,
                     });
@@ -729,8 +729,8 @@ let eR = function (e) {
                         let t = { task_id: i.task_id, flow_id: i.flow_context.flow_id, data: e };
                         (await (async function (e) {
                             return (
-                                await E.A.post({
-                                    url: v.Rsh.SAFETY_FLOWS_TASK,
+                                await x.A.post({
+                                    url: E.Rsh.SAFETY_FLOWS_TASK,
                                     body: e,
                                     trackedActionData: { event: A.NetworkActionNames.USER_VERIFY },
                                     rejectWithError: !0,
@@ -771,7 +771,7 @@ let eR = function (e) {
                   ? (0, r.jsx)(eN, { task: i, handleSubmit: L, disabled: M, transitionState: t ?? s.ip.ENTERED })
                   : (0, r.jsx)("div", {
                         className: eI.nA,
-                        children: x
+                        children: v
                             ? (0, r.jsx)(o.y, { type: o.y.Type.SPINNING_CIRCLE })
                             : (0, r.jsx)("div", {
                                   className: eI.kL,

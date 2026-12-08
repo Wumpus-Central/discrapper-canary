@@ -89,14 +89,14 @@ n.d(
                     cardWidth: S = 332,
                     cardHeight: k,
                     thumbnailHeight: R = 187,
-                    descriptionTextVariant: L = "body-sm/normal",
-                    isDraft: M = !1,
+                    descriptionTextVariant: M = "body-sm/normal",
+                    isDraft: L = !1,
                 } = e,
                 P = (0, g.Ld)(),
                 O = (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)(E, {
-                            showDraftBadge: M,
+                            showDraftBadge: L,
                             hidePurchaseToUnlockBadge: !0,
                             children: (0, i.jsx)("img", { alt: "", src: t, className: I.K_, style: { height: R } }),
                         }),
@@ -115,13 +115,13 @@ n.d(
                                         }),
                                         (0, i.jsx)(u.M, {
                                             children: (0, i.jsx)(p.A, {
-                                                variant: L,
+                                                variant: M,
                                                 color: "text-muted",
                                                 lineClamp: T,
                                                 text: l,
                                             }),
                                         }),
-                                        A && (0, i.jsx)(v, { onShowFullDescription: C, variant: L }),
+                                        A && (0, i.jsx)(v, { onShowFullDescription: C, variant: M }),
                                         b || null == o || "" === o.name
                                             ? null
                                             : (0, i.jsxs)(i.Fragment, {

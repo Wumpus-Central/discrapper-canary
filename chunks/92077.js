@@ -5,9 +5,9 @@ n.d(t, {
     NQ: () => S,
     Ts: () => I,
     U: () => N,
-    Vt: () => L,
+    Vt: () => y,
     ZT: () => R,
-    jU: () => y,
+    jU: () => L,
     oc: () => m,
     qv: () => g,
     v7: () => C,
@@ -117,10 +117,10 @@ function O(e, t) {
 function R(e, t) {
     (E.A.cancel(e, t), r.h.dispatch({ type: "DISPATCH_APPLICATION_CANCEL", applicationId: e, branchId: t }));
 }
-function L(e, t) {
+function y(e, t) {
     r.h.dispatch({ type: "DISPATCH_APPLICATION_REMOVE_FINISHED", applicationId: e, branchId: t });
 }
-function y(e, t) {
+function L(e, t) {
     let n = a.A.getApplication(e);
     null != n && _.A.createShortcuts(o.uB.getSetting(), o.Pf.getSetting(), n.name, n.id, t.installPath);
 }

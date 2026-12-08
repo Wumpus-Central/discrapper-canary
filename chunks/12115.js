@@ -28,8 +28,8 @@ var f = n(838111),
     C = n(287809),
     O = n(927813),
     R = n(427262),
-    L = n(392054),
-    y = n(73510),
+    y = n(392054),
+    L = n(73510),
     b = n(652215),
     D = n(46013),
     v = n(200700),
@@ -40,16 +40,16 @@ function w(e, t) {
     return e.find((e) => e.name === t)?.value;
 }
 let G = {
-        [y.Ik.BUILT_IN]: {
-            id: y.Ik.BUILT_IN,
-            type: L.Hf.BUILT_IN,
+        [L.Ik.BUILT_IN]: {
+            id: L.Ik.BUILT_IN,
+            type: y.Hf.BUILT_IN,
             get name() {
                 return M.intl.string(M.t.fI5MTa);
             },
         },
-        [y.Ik.FRECENCY]: {
-            id: y.Ik.FRECENCY,
-            type: L.Hf.BUILT_IN,
+        [L.Ik.FRECENCY]: {
+            id: L.Ik.FRECENCY,
+            type: y.Hf.BUILT_IN,
             get name() {
                 return M.intl.string(M.t["+cGVV6"]);
             },
@@ -62,8 +62,8 @@ let G = {
             untranslatedName: "shrug",
             displayName: "shrug",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.j5xUSW);
             },
@@ -93,8 +93,8 @@ let G = {
             untranslatedName: "tableflip",
             displayName: "tableflip",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.nrQRce);
             },
@@ -124,8 +124,8 @@ let G = {
             untranslatedName: "unflip",
             displayName: "unflip",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.pnnn8e);
             },
@@ -155,8 +155,8 @@ let G = {
             untranslatedName: "tts",
             displayName: "tts",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.jZcIid);
             },
@@ -188,8 +188,8 @@ let G = {
             untranslatedName: "me",
             displayName: "me",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.UGO8fU);
             },
@@ -220,8 +220,8 @@ let G = {
             untranslatedName: "spoiler",
             displayName: "spoiler",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.v0eDdV);
             },
@@ -252,8 +252,8 @@ let G = {
             untranslatedName: "nick",
             displayName: "nick",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t["jiHfS/"]);
             },
@@ -294,8 +294,8 @@ let G = {
             untranslatedName: "thread",
             displayName: "thread",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.t6ZAS0);
             },
@@ -349,8 +349,8 @@ let G = {
             untranslatedName: "kick",
             displayName: "kick",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t["03N0UL"]);
             },
@@ -412,8 +412,8 @@ let G = {
             untranslatedName: "ban",
             displayName: "ban",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.HWuskv);
             },
@@ -524,8 +524,8 @@ let G = {
             untranslatedName: "timeout",
             displayName: "timeout",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.KkPcep);
             },
@@ -610,8 +610,8 @@ let G = {
             untranslatedName: "msg",
             displayName: "msg",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.Dg8XZw);
             },
@@ -667,8 +667,8 @@ let G = {
             untranslatedName: "roll-dice",
             displayName: "roll-dice",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.reVgOh);
             },
@@ -720,7 +720,7 @@ function F(e, t, n) {
     return i.filter(
         (t) =>
             e.includes(t.type) &&
-            (!n || t.inputType === L.y$.BUILT_IN_TEXT || t.inputType === L.y$.BUILT_IN_INTEGRATION) &&
+            (!n || t.inputType === y.y$.BUILT_IN_TEXT || t.inputType === y.y$.BUILT_IN_INTEGRATION) &&
             (r || "roll-dice" !== t.untranslatedName),
     );
 }

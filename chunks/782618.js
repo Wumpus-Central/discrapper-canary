@@ -102,7 +102,7 @@ n.d(
                     analyticsLocations: g,
                     ref: S,
                 } = e,
-                { name: L, emojiId: y, emojiName: b } = t,
+                { name: y, emojiId: L, emojiName: b } = t,
                 D = (0, o.bG)([p.default], () => p.default.getCurrentUser()),
                 {
                     playSoundboardSound: v,
@@ -118,7 +118,7 @@ n.d(
                 w = `sound-${t.soundId}`,
                 G = (0, l.rm)(w),
                 x = r.useMemo(() => ({ ...G, id: w, role: "button" }), [G, w]),
-                k = null != y || null != b,
+                k = null != L || null != b,
                 F = !(0, m.Ir)(D, t, n, !1),
                 [B, V] = r.useState(!1),
                 H = r.useCallback(
@@ -132,13 +132,13 @@ n.d(
                 className: s()(O.H, a),
                 onMouseEnter: _,
                 children: (0, i.jsx)(u.m, {
-                    text: L,
+                    text: y,
                     position: "top",
                     shouldShow: !B,
                     delay: 500,
                     children: (0, i.jsxs)(A.s, {
                         buttonProps: x,
-                        "aria-label": C.intl.formatToPlainString(C.t.tuMUJ2, { emojiName: b, soundName: L }),
+                        "aria-label": C.intl.formatToPlainString(C.t.tuMUJ2, { emojiName: b, soundName: y }),
                         className: s()(O.aG, O.CS, { [O.he]: M, [O.wT]: c, [O.fx]: !c }, d),
                         onClick: H,
                         children: [
@@ -147,12 +147,12 @@ n.d(
                                 "aria-hidden": !0,
                                 ref: U,
                                 children: [
-                                    k && (0, i.jsx)(h.A, { emojiId: y, emojiName: b, className: O.Zg }),
+                                    k && (0, i.jsx)(h.A, { emojiId: L, emojiName: b, className: O.Zg }),
                                     (0, i.jsx)(f.E, {
                                         variant: "body-xs/medium",
                                         color: c ? "text-default" : "text-muted",
                                         className: s()(O.TW, { [O.hn]: k }),
-                                        children: L,
+                                        children: y,
                                     }),
                                 ],
                             }),

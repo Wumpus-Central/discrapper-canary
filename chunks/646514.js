@@ -9616,8 +9616,8 @@ let { Themes: c } = d.zv,
     },
     {
         Layout: R,
-        Space: L,
-        SpacePx: y,
+        Space: y,
+        SpacePx: L,
     } = {
         Layout: {
             SPACE_0: 0,
@@ -9869,14 +9869,14 @@ let P = o()(g, (e) => r()(e)),
         spacing: o()(C, (e) => `${e}px`),
         layout: o()(R, (e) => ("number" == typeof e ? `${e}px` : e)),
         space: {
-            ...o()(L, (e) => ({
+            ...o()(y, (e) => ({
                 css: e.css,
                 resolve(t) {
                     let { density: n } = t;
                     return e.resolve(n);
                 },
             })),
-            ...o()(y, (e) => `${e}px`),
+            ...o()(L, (e) => `${e}px`),
         },
     };
 function U(e, t) {

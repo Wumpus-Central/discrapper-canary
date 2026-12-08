@@ -27,8 +27,8 @@ function y(e) {
         { staticBannerSrc: b, videoBannerSrc: T, bannerAspectRatio: S } = (0, p.f)(s),
         k = f.Ay.getApplicationIconURL({ id: s.id, icon: s.icon }),
         R = (0, C.i)(s),
-        L = (0, r.bG)([A.A], () => A.A.getCurrentUserActiveStream()),
-        M = (0, r.bG)([x.A], () => x.A.getChannelId()),
+        M = (0, r.bG)([A.A], () => A.A.getCurrentUserActiveStream()),
+        L = (0, r.bG)([x.A], () => x.A.getChannelId()),
         P = (0, v.A)(l.id),
         O = (0, i.jsx)(i.Fragment, { children: (0, c.uk)(l, a, t) }),
         { analyticsLocations: D } = (0, m.Ay)(o, u.A.REQUEST_TO_STREAM_INVITE_EMBED),
@@ -38,9 +38,9 @@ function y(e) {
     return (
         P
             ? ((U = N.intl.string(j.default.u4QmWl)), (w = !0))
-            : null != L
+            : null != M
               ? ((U = N.intl.string(j.default.P0wwmM)), (w = !0))
-              : M !== a.id
+              : L !== a.id
                 ? ((U = N.intl.string(j.default.qRXats)), (w = !0))
                 : null == R && ((U = N.intl.string(j.default["43zohO"])), (w = !0)),
         (0, i.jsx)(h.h, {
@@ -109,8 +109,8 @@ var b = n(666176),
     S = n(629016),
     k = n(491009),
     R = n(290863),
-    L = n(894768),
-    M = n(287809),
+    M = n(894768),
+    L = n(287809),
     P = n(454292),
     O = n(628289),
     D = n(125017),
@@ -370,8 +370,8 @@ function ec(e) {
         }, [T]),
         k = (0, H.F)(o),
         R = l.useMemo(() => (null != y ? y : null != k && v ? k : void 0), [v, y, k]),
-        { canStartAuthorization: L, hasAlreadyLinked: M, startAuthorization: P } = (0, B.RD)(o),
-        O = (0, w.z)(P, M),
+        { canStartAuthorization: M, hasAlreadyLinked: L, startAuthorization: P } = (0, B.RD)(o),
+        O = (0, w.z)(P, L),
         D = !(0, K.A)(E, A, o.id),
         G = (0, c.n$)(_, A.activity?.type, D);
     return D
@@ -411,7 +411,7 @@ function ec(e) {
               hideParty: h,
               partyStatusElement: I,
               analyticsLocations: a,
-              canPromptAuth: L && !M,
+              canPromptAuth: M && !L,
               startAuthorization: O,
           });
 }
@@ -609,7 +609,7 @@ function ev(e) {
         c = l.useMemo(
             () =>
                 a.map((e) => {
-                    let t = M.default.getUser(e);
+                    let t = L.default.getUser(e);
                     return null != t ? t : G.mt;
                 }),
             [a],
@@ -644,7 +644,7 @@ function eC(e) {
             },
             [a, l, h],
         ),
-        p = (0, r.bG)([k.A, L.A], () => (0, P.A)(k.A, L.A, m.id), [m.id]),
+        p = (0, r.bG)([k.A, M.A], () => (0, P.A)(k.A, M.A, m.id), [m.id]),
         A = ev({ presenceActivity: g, channel: l, activityActionType: a.activity?.type });
     return (0, eI.pH)(g?.party?.id) || m.id === b.HT.id
         ? (0, i.jsx)(ef, {

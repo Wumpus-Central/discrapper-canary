@@ -123,8 +123,8 @@ var S = n(152007),
         });
     },
 }));
-var L = n(95701),
-    y = n(734057),
+var y = n(95701),
+    L = n(734057),
     b = n(71393),
     D = n(495867),
     v = n(994500),
@@ -179,8 +179,8 @@ function $(e, t) {
     let r = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
         a = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
     if (null != e.flags && (0, i.Lt)(e.flags, j.pr7.SUPPRESS_NOTIFICATIONS)) return !1;
-    let l = y.A.getChannel(t);
-    e.type === j.lAJ.THREAD_STARTER_MESSAGE && (l = y.A.getChannel(l?.parent_id));
+    let l = L.A.getChannel(t);
+    e.type === j.lAJ.THREAD_STARTER_MESSAGE && (l = L.A.getChannel(l?.parent_id));
     let o = U.default.getCurrentUser(),
         d = U.default.getUser(e.author?.id);
     if (
@@ -200,7 +200,7 @@ function $(e, t) {
         let n = s.Ay.getCurrentEmbeddedActivity();
         if (n?.applicationId === e.application_id && n.location.channel_id === t) return !1;
     }
-    if (L.Le.has(l.type)) {
+    if (y.Le.has(l.type)) {
         if (S.A.isMuted(l.id)) return !1;
         let t = (0, N.l)(l);
         return (
@@ -210,7 +210,7 @@ function $(e, t) {
         );
     }
     {
-        let t = !L.OU.has(l.type) || D.A.getChannelId() === l.id;
+        let t = !y.OU.has(l.type) || D.A.getChannelId() === l.id;
         if (M.Ay.allowAllMessages(l) && t) return !0;
         let n = M.Ay.isSuppressEveryoneEnabled(l.getGuildId()),
             i = M.Ay.isSuppressRolesEnabled(l.getGuildId());
@@ -219,8 +219,8 @@ function $(e, t) {
 }
 function z(e, t) {
     if (c.Ay.getChannelId(u.A.getGuildId()) !== t) return !1;
-    let n = y.A.getChannel(t);
-    e.type === j.lAJ.THREAD_STARTER_MESSAGE && (n = y.A.getChannel(n?.parent_id));
+    let n = L.A.getChannel(t);
+    e.type === j.lAJ.THREAD_STARTER_MESSAGE && (n = L.A.getChannel(n?.parent_id));
     let i = U.default.getCurrentUser(),
         r = U.default.getUser(e.author?.id);
     return !(
@@ -305,9 +305,9 @@ function Z(e, t, n) {
         case j.rbe.ANNOUNCEMENT_THREAD:
         case j.rbe.PUBLIC_THREAD:
         case j.rbe.PRIVATE_THREAD:
-            let o = y.A.getChannel(e.parent_id);
+            let o = L.A.getChannel(e.parent_id);
             t.type === j.lAJ.THREAD_STARTER_MESSAGE && null != o
-                ? (l = Q(l, o, y.A.getChannel(o.parent_id)))
+                ? (l = Q(l, o, L.A.getChannel(o.parent_id)))
                 : (0, T.A)(t)
                   ? null != b.A.getGuild(e.getGuildId()) && (l = Q(l, e, o))
                   : (l = Q(l, e, o));

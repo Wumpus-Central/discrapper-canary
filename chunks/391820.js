@@ -10,13 +10,13 @@ var r = n(435558),
     p = n(174768),
     f = n(734057),
     g = n(71393),
-    A = n(217366),
-    C = n(309010),
-    x = n(543465),
+    C = n(217366),
+    x = n(309010),
+    A = n(543465),
     E = n(287809),
     j = n(927813),
     _ = n(661191);
-function N(e, t) {
+function v(e, t) {
     return {
         id: e.id,
         topic: e.topic,
@@ -30,7 +30,7 @@ function N(e, t) {
         type: e.type,
     };
 }
-var v = n(521732);
+var N = n(521732);
 let I = {},
     y = {},
     S = null,
@@ -53,7 +53,7 @@ class O extends c.Ay.PersistedStore {
     }
     initialize(e) {
         ((l = e?.shouldShowTopicsBar ?? !0),
-            this.waitFor(f.A, h.A, g.A, p.A, A.Ay, C.Ay, x.Ay, E.default),
+            this.waitFor(f.A, h.A, g.A, p.A, C.Ay, x.Ay, A.Ay, E.default),
             this.syncWith([p.A], D));
     }
     allSummaries() {
@@ -97,7 +97,7 @@ class O extends c.Ay.PersistedStore {
         if (null != t) {
             let e = n?.summaryIdLastRequestedAt ?? 0,
                 l = Date.now() - e;
-            return t !== n?.summaryId || l > v.hf;
+            return t !== n?.summaryId || l > N.hf;
         }
         let s = n?.lastReceivedAt ?? 0;
         return !n?.fetching && 0 === s;
@@ -126,7 +126,7 @@ class O extends c.Ay.PersistedStore {
             l &&
                 (a = a.filter((e) => {
                     let t = f.A.getChannel(e);
-                    return null != t && !x.Ay.isChannelMuted(t.guild_id, e) && A.Ay.hasUnread(e);
+                    return null != t && !A.Ay.isChannelMuted(t.guild_id, e) && C.Ay.hasUnread(e);
                 })),
             (a = a.filter((e) => {
                 let t = f.A.getChannel(e);
@@ -153,7 +153,7 @@ let P = new O(u.h, {
     RECEIVE_CHANNEL_SUMMARY(e) {
         let { summary: t, channelId: n, error: l, receivedAt: s } = e;
         if (null != t && Object.keys(t).length > 0) {
-            let e = N(t, n),
+            let e = v(t, n),
                 l = [...(I[n] ?? [])],
                 s = l.findIndex((t) => t.id === e?.id);
             (s > -1 ? (l[s] = e) : l.push(e), (I[n] = l));
@@ -167,7 +167,7 @@ let P = new O(u.h, {
     },
     RECEIVE_CHANNEL_SUMMARIES(e) {
         let { summaries: t, channelId: n, error: l, receivedAt: s } = e,
-            a = t.filter((e) => Object.keys(e).length > 0).map((e) => N(e, n));
+            a = t.filter((e) => Object.keys(e).length > 0).map((e) => v(e, n));
         if (null != i && i.channelId === n && !a.some((e) => e.id === i?.summaryId)) {
             let e = (I[n] ?? []).find((e) => e.id === i?.summaryId);
             null != e && a.push(e);
@@ -192,7 +192,7 @@ let P = new O(u.h, {
         }
     },
     UPDATE_VISIBLE_MESSAGES(e) {
-        let t = C.Ay.getChannelId();
+        let t = x.Ay.getChannelId();
         if (t !== e.channelId) return !1;
         if (null != t)
             if (((S = e.topVisibleMessage), null != s && s.channelId === t && null != s.summaryId)) {
@@ -254,7 +254,7 @@ let P = new O(u.h, {
                 .reduce((e, t) => {
                     let [n, l] = t,
                         s = o()
-                            .chain(l.map((e) => N(e, n)))
+                            .chain(l.map((e) => v(e, n)))
                             .sortBy((e) => _.default.extractTimestamp(e.startId))
                             .takeRight(75)
                             .reverse()
@@ -283,7 +283,7 @@ let P = new O(u.h, {
                 .chain(n)
                 .sortBy((e) => _.default.extractTimestamp(e.start_id))
                 .filter((e) => Object.keys(e).length > 0)
-                .map((e) => N(e, t))
+                .map((e) => v(e, t))
                 .reverse()
                 .value(),
             i = I[t] ?? [],

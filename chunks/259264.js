@@ -28,8 +28,8 @@ let v = r.memo(function (e) {
             hidden: C = !1,
             children: j,
             onVideoElement: I,
-            streamPreviewURL: S,
-            videoSpinnerContext: b,
+            streamPreviewURL: b,
+            videoSpinnerContext: S,
             userId: y,
             streamKey: _,
             emptyPreviewAspectRatio: N = "16 / 9",
@@ -50,7 +50,7 @@ let v = r.memo(function (e) {
             r.useEffect(() => {
                 s || (a ? o.onSpinnerStarted() : null != i && o.trackSpinnerDuration(n, l, i));
             }, [a, s, i, o, n, l]);
-        })({ location: "VideoStream", videoSpinnerContext: b, userId: y, streamId: t, loading: w, paused: E }));
+        })({ location: "VideoStream", videoSpinnerContext: S, userId: y, streamId: t, loading: w, paused: E }));
     let { onReady: M } = (function (e) {
             let { streamId: t, userId: n, videoSpinnerContext: l, streamKey: i, loading: a, paused: s = !1 } = e,
                 o = r.useRef(new c.Ep()),
@@ -74,8 +74,8 @@ let v = r.memo(function (e) {
                     }, [n, p]),
                 }
             );
-        })({ streamId: t, userId: y, loading: w, videoSpinnerContext: b, streamKey: _, paused: E }),
-        O = r.useCallback(() => {
+        })({ streamId: t, userId: y, loading: w, videoSpinnerContext: S, streamKey: _, paused: E }),
+        P = r.useCallback(() => {
             (R(!1), M());
         }, [M]);
     return (0, i.jsxs)("div", {
@@ -87,7 +87,7 @@ let v = r.memo(function (e) {
                     className: s()(A.video, (0, h.t)(A, "video", L), { [A.mirror]: v }, p),
                     streamId: t,
                     onResize: D,
-                    onReady: O,
+                    onReady: P,
                     onVideoElement: I,
                     paused: E,
                 }),
@@ -100,8 +100,8 @@ let v = r.memo(function (e) {
                           w &&
                           (0, i.jsxs)(r.Fragment, {
                               children: [
-                                  null != S
-                                      ? (0, i.jsx)("img", { src: S, alt: "", className: A.previewImage })
+                                  null != b
+                                      ? (0, i.jsx)("img", { src: b, alt: "", className: A.previewImage })
                                       : (0, i.jsx)("div", {
                                             className: A.emptyPreviewWrapper,
                                             style: { aspectRatio: N },

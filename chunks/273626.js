@@ -25,8 +25,8 @@ let N = S("/detectables/games.json", g.Rsh.GAMES_DETECTABLE),
     C = S("/detectables/non-games.json", g.Rsh.NON_GAMES_DETECTABLE);
 var O = n(651743),
     R = n(311043),
-    L = n(773669),
-    y = n(134861),
+    y = n(773669),
+    L = n(134861),
     b = n(189081),
     D = n(659096),
     v = n(129230),
@@ -222,7 +222,7 @@ function e_(e) {
 }
 function eE(e) {
     let { applicationId: t, branchId: n } = e;
-    if (y.A.isConnected(t)) return Promise.resolve();
+    if (L.A.isConnected(t)) return Promise.resolve();
     let r = null;
     if (null == n) {
         let e = b.A.getActiveLibraryApplication(t);
@@ -256,7 +256,7 @@ function eE(e) {
                     throw e;
                 },
             )
-            .then((t) => P.A.launchDispatchApplication(e, t, L.default.locale, o.getBranchName(), s));
+            .then((t) => P.A.launchDispatchApplication(e, t, y.default.locale, o.getBranchName(), s));
     } else {
         let e = _.A.getApplication(t),
             n = I.A.getDetectableGame(t) ?? R.A.getGame(U.default.cast(t)) ?? e;
@@ -541,7 +541,7 @@ let ef = {
                 LibraryApplicationStore: b.A,
                 LaunchableGameStore: O.A,
                 DispatchApplicationStore: D.A,
-                ConnectedAppsStore: y.A,
+                ConnectedAppsStore: L.A,
                 applicationId: n,
             }) && (await eE({ applicationId: n }), !0)
         );

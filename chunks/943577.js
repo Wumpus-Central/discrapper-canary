@@ -23,8 +23,8 @@ var i = n(435558),
     C = n(907459),
     O = n(666176),
     R = n(823441),
-    L = n(47407),
-    y = n(616356),
+    y = n(47407),
+    L = n(616356),
     b = n(734057),
     D = n(153488),
     v = n(629016),
@@ -63,7 +63,7 @@ function q(e) {
 }
 function Q(e) {
     let t = Y.get(e);
-    return (null == t && ((t = new L.A({ name: e })), Y.set(e, t)), t);
+    return (null == t && ((t = new y.A({ name: e })), Y.set(e, t)), t);
 }
 function J(e) {
     return (null == K[e] && (K = { ...K, [e]: new R.A({ url: e }) }), K[e]);
@@ -99,11 +99,11 @@ function ei(e, t, n) {
         A = _.filter((t) => e.has(t.id)),
         h = !1,
         m = [],
-        L = new Set(),
+        y = new Set(),
         D = !1,
         w = [];
     for (let e of _) {
-        let t = y.A.getAnyStreamForUser(e.id),
+        let t = L.A.getAnyStreamForUser(e.id),
             n = b.A.getChannel(t?.channelId);
         if ((0, f.qR)(n)) continue;
         let i = q(e.id);
@@ -146,7 +146,7 @@ function ei(e, t, n) {
             )
                 continue;
         }
-        if (!T.IS(i) || null == l || L.has(l.id)) continue;
+        if (!T.IS(i) || null == l || y.has(l.id)) continue;
         let E = null != i ? ee(i) : null;
         (null == E || E.id !== l.id) && (i = null);
         let A = [];
@@ -162,7 +162,7 @@ function ei(e, t, n) {
                       return null != n && n.id === l.id;
                   })),
             (A = r().orderBy(A, [en], ["desc"])).length !== _.length && (h = !0),
-            L.add(l.id),
+            y.add(l.id),
             m.push({
                 application: l,
                 activity: i,
@@ -318,8 +318,8 @@ function el() {
 class eo extends s.Ay.Store {
     static displayName = "NowPlayingViewStore";
     initialize() {
-        (this.syncWith([G.default, I.A, U.A, v.A, x.A, y.A, w.A, D.A, S.A], el),
-            this.waitFor(I.A, y.A, b.A, D.A, v.A, m.A, P.A, M.A, U.A, w.A, S.A, G.default, x.A));
+        (this.syncWith([G.default, I.A, U.A, v.A, x.A, L.A, w.A, D.A, S.A], el),
+            this.waitFor(I.A, L.A, b.A, D.A, v.A, m.A, P.A, M.A, U.A, w.A, S.A, G.default, x.A));
     }
     get currentActivityParties() {
         return j;

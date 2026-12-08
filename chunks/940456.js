@@ -1,18 +1,18 @@
 i.d(t, {
     Wp: () => x,
     e_: () => j,
-    jL: () => N,
+    jL: () => R,
     z9: () => A,
     cq: () => I,
     tT: () => S,
     Jr: () => G,
     dk: () => C,
     hU: () => y,
-    hE: () => M,
+    hE: () => V,
     KH: () => v,
     pj: () => b,
-    QK: () => R,
-    Ce: () => V,
+    QK: () => N,
+    Ce: () => M,
     as: () => U,
     Kz: () => P,
 });
@@ -292,10 +292,10 @@ function x(e, t) {
 function v() {
     r.h.dispatch({ type: "GAME_SERVER_REGION_PING_STATE_RESET" });
 }
-function R(e, t) {
+function N(e, t) {
     r.h.dispatch({ type: "GAME_SERVER_REGION_PING_STATE_UPDATE", pingUrl: e, state: t });
 }
-function N(e, t, i, s) {
+function R(e, t, i, s) {
     return n.Bo.post({
         url: f.Rsh.GUILD_POWERUP_TOGGLE(e, t),
         body: { game_server_name: i, game_server_region: s },
@@ -350,12 +350,12 @@ function y() {
         });
     });
 }
-function M(e) {
+function V(e) {
     let t = d.A.getGameServers().find((t) => t.subscription_id === e);
     null != t &&
         r.h.dispatch({ type: "GAME_SERVER_UPDATE", guildId: void 0, gameServer: { ...t, status: s.M.STARTING } });
 }
-function V(e, t) {
+function M(e, t) {
     let i = d.A.getGameServers().find((t) => t.subscription_id === e);
     return null == i
         ? Promise.resolve()

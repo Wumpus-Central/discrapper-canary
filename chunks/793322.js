@@ -22,8 +22,8 @@ var i = n(192308),
     C = n(442325),
     O = n(858760),
     R = n(254838),
-    L = n(718446),
-    y = n(95701),
+    y = n(718446),
+    L = n(95701),
     b = n(734057),
     D = n(189081),
     v = n(309010),
@@ -99,7 +99,7 @@ function j(e, t) {
                 break;
             case _.rD.TEXT_CHANNEL:
             case _.rD.VOICE_CHANNEL:
-                (r instanceof y.YB && (h.selected_guild_id = null != r.guild_id ? r.guild_id : null),
+                (r instanceof L.YB && (h.selected_guild_id = null != r.guild_id ? r.guild_id : null),
                     (h.selected_channel_id = r.id));
                 break;
             case _.rD.GROUP_DM:
@@ -196,8 +196,8 @@ function X(e) {
         case _.rD.IN_APP_NAVIGATION:
             if (e.record.type === E.t1.SETTINGS) {
                 let { openUserSettings: t } = n(766075),
-                    i = (0, L.parseSettingsUrl)({ path: e.record.path });
-                ((0, L.trackParseSettingsUrl)(i, "quickswitcher"), t(i.target, { path: i.path }));
+                    i = (0, y.parseSettingsUrl)({ path: e.record.path });
+                ((0, y.trackParseSettingsUrl)(i, "quickswitcher"), t(i.target, { path: i.path }));
             } else if (e.record.type === E.t1.PLAYGROUND) {
                 if (!(0, f.mz)("quickswitcher_action")) return;
                 {

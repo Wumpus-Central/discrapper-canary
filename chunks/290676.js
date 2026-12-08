@@ -1,4 +1,4 @@
-(n.d(t, { A: () => L }), n(321073), n(323874), n(14289), n(35956));
+(n.d(t, { A: () => y }), n(321073), n(323874), n(14289), n(35956));
 var i = n(435558),
     r = n.n(i),
     a = n(478676),
@@ -39,7 +39,7 @@ let O = Object.freeze({});
 function R(e, t) {
     return t.frecencyBoosters ? (0, p.X3)(e) : {};
 }
-class L {
+class y {
     query = "";
     options = O;
     results = [];

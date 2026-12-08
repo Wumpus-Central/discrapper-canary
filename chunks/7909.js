@@ -1,4 +1,4 @@
-(n.d(t, { A: () => L }), n(938796));
+(n.d(t, { A: () => y }), n(938796));
 var i = n(392421),
     r = n(620632),
     a = n(73153),
@@ -43,7 +43,7 @@ function R(e, t) {
         isJoining: t,
     });
 }
-let L = {
+let y = {
     archiveThread(e, t) {
         let n = { archived: !0 };
         return (t && (n.locked = !0), O(e, n));

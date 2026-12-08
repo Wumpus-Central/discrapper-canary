@@ -28,8 +28,8 @@ var i,
     S = n(205184),
     k = n(928550),
     R = n(689168),
-    L = n(403362),
-    M = n(456060),
+    M = n(403362),
+    L = n(456060),
     P = n(723702),
     O = n(628289),
     D = n(206589),
@@ -139,7 +139,7 @@ function en(e) {
                                 return null;
                         }
                     })
-                    .filter(L.Vq),
+                    .filter(M.Vq),
             [r],
         );
     if (!(null != n || a.length > 0)) return null;
@@ -207,7 +207,7 @@ function el(e) {
             onView: x,
             presenceActivity: I,
             currentUserPresenceActivity: y,
-            hideParty: L,
+            hideParty: M,
             hideBanner: X = !1,
             partyStatusElement: q,
             analyticsLocations: $,
@@ -235,7 +235,7 @@ function el(e) {
                     className: et.dS,
                     color: "none",
                     lineClamp: 2,
-                    children: [er ? (0, M.YC)(t, i, r, c, !1) : (0, l.jsx)(ei, { activity: I }), er ? null : eo],
+                    children: [er ? (0, L.YC)(t, i, r, c, !1) : (0, l.jsx)(ei, { activity: I }), er ? null : eo],
                 }),
             [er, t, i, r, c, I, eo],
         ),
@@ -246,8 +246,8 @@ function el(e) {
                 : (0, l.jsx)(f.E, { variant: "body-xs/normal", color: "none", lineClamp: 1, children: e });
         }, [I?.details]),
         eu = s.useMemo(
-            () => (0, l.jsxs)("div", { className: et.pq, children: [ec, ed, L || er ? null : q] }),
-            [ed, L, er, q, ec],
+            () => (0, l.jsxs)("div", { className: et.pq, children: [ec, ed, M || er ? null : q] }),
+            [ed, M, er, q, ec],
         ),
         em = !!(0, k.au)(n.id),
         eh = (0, T.VS)(n),

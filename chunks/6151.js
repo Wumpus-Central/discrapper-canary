@@ -2,50 +2,50 @@ l(321073);
 var n = l(477900),
     a = l(582128),
     r = l(646514),
-    s = l(355522),
-    i = l(37766),
+    i = l(355522),
+    s = l(37766),
     o = l(637956),
     c = l(352224),
     d = l(866665),
     u = l(885574),
     m = l(691885),
     x = l(834730),
-    h = l(939249),
+    f = l(939249),
     p = l(46054),
-    f = l(812745),
+    h = l(812745),
     v = l(60498),
     j = l(792996),
     b = l(381909);
-let g = "new_payment_source_id";
+let E = "new_payment_source_id";
 l.d(
     t,
     {},
     {
-        a: g,
+        a: E,
         v: function (e) {
             let {
                     value: t,
                     options: l,
-                    onChange: E,
+                    onChange: g,
                     onNew: y,
-                    noticeMessage: N,
-                    newPaymentMethodOptionLabel: T,
+                    noticeMessage: T,
+                    newPaymentMethodOptionLabel: N,
                     disabled: I = !1,
-                    error: C,
+                    error: A,
                 } = e,
-                A = a.useMemo(() => {
+                C = a.useMemo(() => {
                     let e = l.map((e) => {
                         let t =
                                 null != e.icon
-                                    ? e.icon === f.Be.BANK
-                                        ? (0, n.jsx)(s.BankIcon, { className: b.s7 })
-                                        : e.icon === f.Be.GIFT_CARD
-                                          ? (0, n.jsx)(i.PaymentTypeGiftCardIcon, { className: b.s7 })
-                                          : e.icon === f.Be.PIX
+                                    ? e.icon === h.Be.BANK
+                                        ? (0, n.jsx)(i.BankIcon, { className: b.s7 })
+                                        : e.icon === h.Be.GIFT_CARD
+                                          ? (0, n.jsx)(s.PaymentTypeGiftCardIcon, { className: b.s7 })
+                                          : e.icon === h.Be.PIX
                                             ? (0, n.jsx)(o.PaymentTypePixLogoIcon, { className: b.s7 })
-                                            : e.icon === f.Be.IDEAL
+                                            : e.icon === h.Be.IDEAL
                                               ? (0, n.jsx)(c.PaymentTypeIDealWeroIcon, { className: b.s7 })
-                                              : (0, n.jsx)("img", { src: (0, f.Nj)(e.icon), alt: "", className: b.s7 })
+                                              : (0, n.jsx)("img", { src: (0, h.Nj)(e.icon), alt: "", className: b.s7 })
                                     : void 0,
                             l =
                                 null != e.tooltipText
@@ -70,20 +70,20 @@ l.d(
                     });
                     return (
                         e.push({
-                            id: g,
-                            value: g,
-                            label: T ?? j.intl.string(v.default.rNF29q),
+                            id: E,
+                            value: E,
+                            label: N ?? j.intl.string(v.default.rNF29q),
                             leading: void 0,
                             description: void 0,
                         }),
                         e
                     );
-                }, [l, T]),
+                }, [l, N]),
                 _ = a.useCallback(
                     (e) => {
-                        e === g ? y() : null != e && E(e);
+                        e === E ? y() : null != e && g(e);
                     },
-                    [y, E],
+                    [y, g],
                 ),
                 D = (0, n.jsxs)(n.Fragment, {
                     children: [
@@ -92,15 +92,15 @@ l.d(
                             hideLabel: !0,
                             placeholder: j.intl.string(v.default.rNF29q),
                             value: t,
-                            options: A,
+                            options: C,
                             onSelectionChange: _,
                             selectionMode: "single",
                             disabled: I || 0 === l.length,
-                            errorMessage: C,
+                            errorMessage: A,
                             fullWidth: !0,
                             variant: "unsupported_payment_modal_card",
                         }),
-                        null != N
+                        null != T
                             ? (0, n.jsxs)("div", {
                                   className: b.T4,
                                   children: [
@@ -111,7 +111,7 @@ l.d(
                                       (0, n.jsx)(x.E, {
                                           variant: "body-xs/normal",
                                           color: "text-feedback-info",
-                                          children: "string" == typeof N ? p.A.parse(N, !1, { allowLinks: !0 }) : N,
+                                          children: "string" == typeof T ? p.A.parse(T, !1, { allowLinks: !0 }) : T,
                                       }),
                                   ],
                               })
@@ -120,7 +120,7 @@ l.d(
                 });
             return 0 !== l.length || I
                 ? D
-                : (0, n.jsx)(h.D, {
+                : (0, n.jsx)(f.D, {
                       onClick: y,
                       "aria-label": j.intl.string(v.default.rNF29q),
                       className: b.OV,

@@ -45,7 +45,7 @@ let C = new Set([p.xo.CACHED, p.xo.SKIPPED, p.xo.PREFETCHED, p.xo.IN_FLIGHT]),
         [p.Vj.ABANDONED]: p.nW.ABANDONED,
     };
 var R = (((i = {}).STARTED = "started"), (i.LAUNCHED = "launched"), (i.CLOSED = "closed"), i);
-class L {
+class y {
     launchId = (0, f.A)();
     frameId;
     startTime = performance.now();
@@ -280,7 +280,7 @@ class L {
     }
     buildStepRecord(e) {
         let t = null;
-        null != e.end && (t = y(e.end - e.start));
+        null != e.end && (t = L(e.end - e.start));
         let n = [];
         for (let { kind: t, entry: i } of e.claims)
             null != i &&
@@ -340,10 +340,10 @@ class L {
         (clearTimeout(this.timer), (this.timer = setTimeout(() => this.finish({ type: t }), e)));
     }
     relative(e) {
-        return null == e ? null : y(e - this.startTime);
+        return null == e ? null : L(e - this.startTime);
     }
 }
-function y(e) {
+function L(e) {
     return Math.round(10 * e) / 10;
 }
 var b = n(430593),
@@ -422,7 +422,7 @@ function G(e, t, n, i) {
         case R.LAUNCHED:
             a.finish({ type: p.Vj.SUPERSEDED });
     }
-    let s = new L({
+    let s = new y({
         frameId: t,
         applicationId: n,
         surface: i,

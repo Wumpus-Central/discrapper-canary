@@ -66,8 +66,8 @@ var S = n(869146),
     C = n(773669),
     O = n(413599),
     R = n(531685),
-    L = n(253400),
-    y = n(418842),
+    y = n(253400),
+    L = n(418842),
     b = n(607399),
     D = n(112834),
     v = n(723702);
@@ -103,9 +103,9 @@ function G(e) {
             isPopoutWindow: O,
             children: R,
         } = e,
-        L = window.CSS.supports("selector(::-webkit-scrollbar)"),
-        y = (0, o.bG)([A.Ay], () => A.Ay.zoom),
-        G = O ? "" : `--custom-zoom: ${y};`,
+        y = window.CSS.supports("selector(::-webkit-scrollbar)"),
+        L = (0, o.bG)([A.Ay], () => A.Ay.zoom),
+        G = O ? "" : `--custom-zoom: ${L};`,
         x = (0, M.A)("highlight_mana_buttons"),
         k = (0, M.A)("highlight_mana_components"),
         F = (0, M.A)("highlight_mana_text"),
@@ -162,8 +162,8 @@ function G(e) {
                 "low-saturation": I <= 0.4,
                 "keyboard-mode": h,
                 "decorate-links": S,
-                "no-webkit-scrollbar": !L,
-                "has-webkit-scrollbar": L,
+                "no-webkit-scrollbar": !y,
+                "has-webkit-scrollbar": y,
                 "mouse-mode": f,
                 "reduce-motion": T,
                 "full-motion": !T,
@@ -198,7 +198,7 @@ var x = n(989324),
 function j(e) {
     let { windowKey: t, themeOverride: n, children: i } = e,
         s = null != t,
-        [u] = a.useState(() => L.Ay.getEnableHardwareAcceleration()),
+        [u] = a.useState(() => y.Ay.getEnableHardwareAcceleration()),
         {
             locale: _,
             theme: g,
@@ -269,7 +269,7 @@ function j(e) {
         })(v, __OVERLAY__ || b),
         q = 0;
     1 !== w && (q |= d.REDUCE_SATURATION_ENABLED);
-    let Q = (0, y.C)(),
+    let Q = (0, L.C)(),
         J = (0, m.qK)("RootThemeContextProvider"),
         Z = (0, m.k5)("RootThemeContextProvider"),
         ee = (0, m.lV)("RootThemeContextProvider"),
@@ -278,7 +278,7 @@ function j(e) {
         ei = !s && en,
         er = (0, f.m2)({ isPopoutWindow: s, hasChannelTabs: ei });
     a.useEffect(() => {
-        s || L.Ay.setTrafficLightPosition(ei ? { x: 14, y: 14 } : { x: 9, y: 9 });
+        s || y.Ay.setTrafficLightPosition(ei ? { x: 14, y: 14 } : { x: 9, y: 9 });
     }, [s, ei]);
     let ea = (function (e) {
         let { theme: t, saturation: n, enabledExperiments: i, focused: r, mainWindowVisible: s, locale: l } = e,

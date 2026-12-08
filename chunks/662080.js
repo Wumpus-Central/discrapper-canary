@@ -22,8 +22,8 @@ var i = n(477900),
     C = n(465794),
     O = n(326616),
     R = n(594061),
-    L = n(120246),
-    y = n(495867),
+    y = n(120246),
+    L = n(495867),
     b = n(287809),
     D = n(977997),
     v = n(129230),
@@ -127,7 +127,7 @@ n.d(
             let { channel: t, guildId: n, analyticsSource: a, openFullPicker: o, showEchoes: d = !1 } = e,
                 { analyticsLocations: _ } = (0, T.Ay)(g.A.SOUNDBOARD_QUICK_ACCESS_POPOUT),
                 { sounds: E, hasLockedSound: A, isFetching: m } = (0, w.A)({ channel: t, currentGuildId: n }),
-                N = (0, c.bG)([y.A], () => y.A.getMediaSessionId()),
+                N = (0, c.bG)([L.A], () => L.A.getMediaSessionId()),
                 C = (0, c.bG)([U.A], () => U.A.getFavorites().size);
             return (
                 (0, S.A)({
@@ -151,7 +151,7 @@ n.d(
                             (0, i.jsxs)("div", {
                                 className: s()(H.kL, A && H.Dx),
                                 children: [
-                                    d && null != n ? (0, i.jsx)(L.A, { guildId: n, channelId: t.id }) : null,
+                                    d && null != n ? (0, i.jsx)(y.A, { guildId: n, channelId: t.id }) : null,
                                     (0, i.jsxs)("div", {
                                         className: H.N1,
                                         children: [

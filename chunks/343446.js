@@ -54,7 +54,7 @@ function R(e) {
         }
     return { min: t, max: n };
 }
-let L = {
+let y = {
     [s().v3("guild_ids")]: (e) => {
         let t = [];
         for (let [n, i] of e) n === s().v3("guild_ids") && (t = i);
@@ -112,7 +112,7 @@ let L = {
         };
     },
 };
-var y = n(688151),
+var L = n(688151),
     b = n(652215);
 let D = "scientist:triggered",
     v = "exerimentOverrides",
@@ -147,9 +147,9 @@ function q(e, t, n, i) {
     let r = `${t.type}|${e}`,
         a = t.triggerDebuggingEnabled && void 0 !== n && n.length > 0;
     switch (t.type) {
-        case y.Vh.USER:
+        case L.Vh.USER:
             return (a && ((r += `|${n}`), i && (r += "|triggerDebugging")), r);
-        case y.Vh.GUILD:
+        case L.Vh.GUILD:
             return ((r += `|${t.guildId}`), a && ((r += `|${n}`), i && (r += "|triggerDebugging")), r);
         default:
             throw Error(`Unknown experiment type: ${t}`);
@@ -157,9 +157,9 @@ function q(e, t, n, i) {
 }
 function Q(e) {
     switch (e.type) {
-        case y.Vh.USER:
+        case L.Vh.USER:
             return z(`${e.bucket}|${e.revision}`);
-        case y.Vh.GUILD:
+        case L.Vh.GUILD:
             return z(`${e.bucket}|${e.revision}|${e.guildId}`);
         default:
             throw Error(`Unknown experiment type: ${e}`);
@@ -194,12 +194,12 @@ function Z(e) {
             d = !0;
     }
     if (n.override) return !1;
-    let c = o === y.vf.AUTO_FALLBACK && !!n.triggerDebuggingEnabled,
+    let c = o === L.vf.AUTO_FALLBACK && !!n.triggerDebuggingEnabled,
         _ = q(t, n, i, c),
         A = Q(n);
     if ((d && x.get(_) === A) || J(_, A)) return !1;
     switch (n.type) {
-        case y.Vh.USER: {
+        case L.Vh.USER: {
             let e = {
                 name: t,
                 revision: n.revision,
@@ -231,7 +231,7 @@ function Z(e) {
             } else E.default.track(_, e, { flush: !0, fingerprint: s });
             break;
         }
-        case y.Vh.GUILD: {
+        case L.Vh.GUILD: {
             let e = c ? b.HAw.EXPERIMENT_GUILD_TRIGGERED_FALLBACK : b.HAw.EXPERIMENT_GUILD_TRIGGERED,
                 a = {
                     name: t,
@@ -266,7 +266,7 @@ function Z(e) {
 }
 function ee(e) {
     let [t, n] = e;
-    return null != L[t] ? L[t](n) : null;
+    return null != y[t] ? y[t](n) : null;
 }
 function et(e) {
     let [t, n] = e;
@@ -375,7 +375,7 @@ function er(e, t, n) {
                 return n >= t && n < i;
             });
         });
-        if ((i = null != t ? t.bucket : y.RE.CONTROL) === y.RE.NOT_ELIGIBLE) break;
+        if ((i = null != t ? t.bucket : L.RE.CONTROL) === L.RE.NOT_ELIGIBLE) break;
         return i;
     }
     return null;
@@ -427,7 +427,7 @@ function ec() {
         t = __OVERLAY__ ? Y : (0, d.DI)();
     for (let n in t)
         ((j[n] = {
-            type: y.Vh.USER,
+            type: L.Vh.USER,
             revision: 1,
             population: 0,
             override: !0,
@@ -436,7 +436,7 @@ function ec() {
             bucket: t[n],
         }),
             (W[n] = {
-                type: y.Vh.GUILD,
+                type: L.Vh.GUILD,
                 revision: 1,
                 override: !0,
                 fromCookie: !0,
@@ -545,10 +545,10 @@ class eh extends _.A {
                     continue;
                 }
                 switch (i.type) {
-                    case y.Vh.USER:
+                    case L.Vh.USER:
                         j[e] = i;
                         break;
-                    case y.Vh.GUILD:
+                    case L.Vh.GUILD:
                         W[e] = i;
                         break;
                     default:
@@ -598,10 +598,10 @@ class eh extends _.A {
                 l = r.overrides[t],
                 o = r.triggerDebuggingEnabled;
             if (null != l)
-                return l === y.RE.NOT_ELIGIBLE
+                return l === L.RE.NOT_ELIGIBLE
                     ? null
                     : {
-                          type: y.Vh.GUILD,
+                          type: L.Vh.GUILD,
                           guildId: t,
                           revision: a,
                           bucket: l,
@@ -614,7 +614,7 @@ class eh extends _.A {
             for (let e of r.overridesFormatted ?? [])
                 if (null !== (c = er(t, e, d)))
                     return {
-                        type: y.Vh.GUILD,
+                        type: L.Vh.GUILD,
                         guildId: t,
                         revision: r.revision,
                         bucket: c,
@@ -635,7 +635,7 @@ class eh extends _.A {
                 u?.bucket === r.holdoutControlBucket)
                 ? null
                 : {
-                      type: y.Vh.GUILD,
+                      type: L.Vh.GUILD,
                       guildId: t,
                       revision: r.revision,
                       bucket: c,
@@ -654,11 +654,11 @@ class eh extends _.A {
     }
     getUserExperimentBucket(e) {
         let t = this.getUserExperimentDescriptor(e);
-        return null != t ? t.bucket : y.RE.NOT_ELIGIBLE;
+        return null != t ? t.bucket : L.RE.NOT_ELIGIBLE;
     }
     getGuildExperimentBucket(e, t) {
         let n = this.getGuildExperimentDescriptor(e, t);
-        return null != n ? n.bucket : y.RE.NOT_ELIGIBLE;
+        return null != n ? n.bucket : L.RE.NOT_ELIGIBLE;
     }
     getAllUserExperimentDescriptors() {
         return B;

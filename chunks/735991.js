@@ -23,14 +23,14 @@ var i = n(487899),
     C = n(381941),
     O = n(792996);
 let R = { id: N.Ik.BUILT_IN };
-function L(e) {
+function y(e) {
     return e.id !== N.Ik.BUILT_IN;
 }
-function y(e) {
+function L(e) {
     return e instanceof I.Ay ? e.conjureProjectId : e.conjure_project_id;
 }
 function b(e) {
-    return L(e) && (0, f.W)(e, r.U.MAIN);
+    return y(e) && (0, f.W)(e, r.U.MAIN);
 }
 function D(e) {
     let t = v(e),
@@ -44,7 +44,7 @@ function D(e) {
         : l.Hr.NONE;
 }
 function v(e) {
-    return L(e) && b(e) ? (e instanceof I.Ay ? e.embeddedActivityConfig : e.embedded_activity_config) : null;
+    return y(e) && b(e) ? (e instanceof I.Ay ? e.embeddedActivityConfig : e.embedded_activity_config) : null;
 }
 function P(e) {
     return e instanceof I.Ay
@@ -65,7 +65,7 @@ n.d(
     t,
     {},
     {
-        $B: L,
+        $B: y,
         Cx: v,
         EF: function (e) {
             return {
@@ -86,7 +86,7 @@ n.d(
             }
         },
         K4: function (e) {
-            return !!L(e) && (e instanceof I.Ay ? e.isMonetized : e.is_monetized);
+            return !!y(e) && (e instanceof I.Ay ? e.isMonetized : e.is_monetized);
         },
         ME: function (e) {
             let t = v(e);
@@ -137,11 +137,11 @@ n.d(
         },
         N3: R,
         NO: function (e) {
-            return L(e) && (0, E.n)(e, S.gfo.PROMOTED);
+            return y(e) && (0, E.n)(e, S.gfo.PROMOTED);
         },
         Pp: P,
         SU: function (e) {
-            return { ...P(e), id: e.id, conjureProjectId: y(e) };
+            return { ...P(e), id: e.id, conjureProjectId: L(e) };
         },
         V1: function (e, t) {
             let n = null != t ? d.Ay.getGuildState(t) : null,
@@ -151,7 +151,7 @@ n.d(
         X2: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { fakeAppIconURL: n, ...i } = t;
-            return L(e)
+            return y(e)
                 ? {
                       iconURL: p.Ay.getApplicationIconURL({ ...i, id: e.id, icon: e.icon }),
                       name: e.name,
@@ -160,9 +160,9 @@ n.d(
                 : { iconURL: n ?? null, name: O.intl.string(O.t.UB2gG2), description: O.intl.string(O.t.X9fusn) };
         },
         Z$: b,
-        Zd: y,
+        Zd: L,
         b7: function (e) {
-            return L(e) && (0, E.n)(e, S.gfo.PARTNER);
+            return y(e) && (0, E.n)(e, S.gfo.PARTNER);
         },
         fl: D,
         hX: function (e) {
@@ -179,16 +179,16 @@ n.d(
             return null == e ? "" : (e.charAt(0).toLocaleUpperCase() + e.slice(1)).replaceAll("_", " ");
         },
         lq: function (e) {
-            return L(e) ? e.name : O.intl.string(O.t.UB2gG2);
+            return y(e) ? e.name : O.intl.string(O.t.UB2gG2);
         },
         sw: function (e) {
             return e === T.s4.TEXT;
         },
         u8: function (e) {
-            return L(e) ? e.description : O.intl.string(O.t.X9fusn);
+            return y(e) ? e.description : O.intl.string(O.t.X9fusn);
         },
         vW: function (e, t) {
-            return null == e.icon && (y(e) ?? t) != null;
+            return null == e.icon && (L(e) ?? t) != null;
         },
     },
 );

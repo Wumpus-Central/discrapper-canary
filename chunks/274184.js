@@ -31,18 +31,18 @@ var R =
     (i.GUILD_PERMISSIONS = "guild_permissions"),
     (i.GUILD_SIZE_ALL = "guild_size_all"),
     i);
-let L = new Set(Object.values(R));
-function y() {
+let y = new Set(Object.values(R));
+function L() {
     return null == m.lastFetched || Date.now() - m.lastFetched >= C;
 }
 function b() {
-    !S && (y() || null != m.surveyOverride) && ((S = !0), (0, c.B)(m.surveyOverride, !0));
+    !S && (L() || null != m.surveyOverride) && ((S = !0), (0, c.B)(m.surveyOverride, !0));
 }
 function D(e) {
     return (function (e) {
         let { guild_requirements: t = [], guild_size: n = [null, null], guild_permissions: i = [] } = e;
         if (0 === t.length) return !0;
-        for (let e of t) if (!L.has(e)) return !1;
+        for (let e of t) if (!y.has(e)) return !1;
         let r = t.includes("guild_size_all"),
             a = !0;
         for (let l of E.A.getGuildsArray()) {
@@ -127,7 +127,7 @@ class M extends l.Ay.PersistedStore {
         return m;
     }
     getCurrentSurvey() {
-        return y() ? null : T;
+        return L() ? null : T;
     }
     getSurveyOverride() {
         return m.surveyOverride;

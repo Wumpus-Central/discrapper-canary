@@ -102,7 +102,7 @@ let C = function () {
         [C] = (0, u.RF)(!f || n ? null : o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h?.version ?? 0, void 0, !0),
         O = (0, d.Rv)(),
         R = (0, S.bv)(h),
-        L = i.useMemo(
+        y = i.useMemo(
             () =>
                 null == C || O
                     ? null
@@ -168,12 +168,12 @@ let C = function () {
                       })(R, h),
             [C, O, R, h],
         ),
-        y = O ? null : e;
+        L = O ? null : e;
     return {
-        shopButtonDisplayOptions: y ?? L,
+        shopButtonDisplayOptions: L ?? y,
         dismissShopButtonDC: i.useCallback(
             (e) => {
-                if (null != y) {
+                if (null != L) {
                     (t(e),
                         null != h &&
                             (0, c.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
@@ -181,14 +181,14 @@ let C = function () {
                             }));
                     return;
                 }
-                null != L &&
+                null != y &&
                     null != h &&
                     (0, c.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
                         dismissAction: e,
                         version: h.version,
                     });
             },
-            [y, L, t, h],
+            [L, y, t, h],
         ),
     };
 };

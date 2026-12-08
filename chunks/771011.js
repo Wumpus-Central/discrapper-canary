@@ -236,8 +236,8 @@ let O = {
         ArrowRight: 39,
     },
     R = [12, 13, 14, 15, 8, 9, null, null, 5, 4, 6, 7, 0, 1, 2, 3],
-    L = 1e3 / 120;
-function y(e) {
+    y = 1e3 / 120;
+function L(e) {
     return Math.max(-32768, Math.min(32767, Math.round((e ?? 0) * 32767)));
 }
 function b(e) {
@@ -418,7 +418,7 @@ class D {
             (this.lastLeftTrigger = 0),
             (this.lastRightTrigger = 0),
             this.connection.sendControllerPlug(this.sessionId, !0),
-            (this.gamepadPollInterval = setInterval(this.gamepadPollHandler, L)),
+            (this.gamepadPollInterval = setInterval(this.gamepadPollHandler, y)),
             this._pollGamepad());
     }
     _unplugGamepad() {
@@ -444,12 +444,12 @@ class D {
         let n = b(e.buttons[7]);
         n !== this.lastRightTrigger &&
             ((this.lastRightTrigger = n), this.connection.sendControllerTrigger(this.sessionId, !1, n));
-        let i = y(e.axes[0]),
-            r = y(-(e.axes[1] ?? 0));
+        let i = L(e.axes[0]),
+            r = L(-(e.axes[1] ?? 0));
         (i !== this.lastLeftStick[0] || r !== this.lastLeftStick[1]) &&
             ((this.lastLeftStick = [i, r]), this.connection.sendControllerStick(this.sessionId, !0, i, r));
-        let a = y(e.axes[2]),
-            s = y(-(e.axes[3] ?? 0));
+        let a = L(e.axes[2]),
+            s = L(-(e.axes[3] ?? 0));
         (a !== this.lastRightStick[0] || s !== this.lastRightStick[1]) &&
             ((this.lastRightStick = [a, s]), this.connection.sendControllerStick(this.sessionId, !1, a, s));
     }

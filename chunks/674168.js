@@ -9,9 +9,9 @@ var i = n(477900),
     u = n(866665),
     h = n(408278),
     C = n(789645),
-    A = n(403581),
-    E = n(534514),
-    _ = n(834730),
+    E = n(403581),
+    _ = n(534514),
+    A = n(834730),
     g = n(43990),
     p = n(465794),
     T = n(326616),
@@ -23,8 +23,8 @@ var i = n(477900),
     O = n(49999),
     x = n(682901),
     v = n(792996),
-    L = n(316632);
-let U = (0, i.jsx)(o.h, { color: "nitro-pink", offsetBottom: -1.25, className: L.D7, "aria-hidden": !0 });
+    U = n(316632);
+let L = (0, i.jsx)(o.h, { color: "nitro-pink", offsetBottom: -1.25, className: U.D7, "aria-hidden": !0 });
 function R(e) {
     let { markAsDismissed: t } = e,
         { theme: n } = (0, c.wR)(),
@@ -51,12 +51,12 @@ let D = r.memo(function (e) {
                   : v.intl.string(v.t.SblICW),
         T = I.Ay.canUseCustomCallSounds(o);
     return (0, i.jsxs)("div", {
-        className: l()(L.Sp, { [L.BB]: (0, d.q)(s), [L.Zt]: null != r }),
+        className: l()(U.Sp, { [U.BB]: (0, d.q)(s), [U.Zt]: null != r }),
         children: [
-            U,
+            L,
             null != r
                 ? (0, i.jsx)("div", {
-                      className: L.VN,
+                      className: U.VN,
                       children: (0, i.jsx)(u.m, {
                           text: v.intl.string(v.t.cpT0Cq),
                           children: (0, i.jsx)(h.K, {
@@ -70,19 +70,19 @@ let D = r.memo(function (e) {
                   })
                 : null,
             (0, i.jsxs)("div", {
-                className: L.ex,
+                className: U.ex,
                 children: [
-                    (0, i.jsx)(A.NitroWheelIcon, { size: "xs", color: "currentColor", className: L.ax }),
-                    (0, i.jsx)(E.D, {
+                    (0, i.jsx)(E.NitroWheelIcon, { size: "xs", color: "currentColor", className: U.ax }),
+                    (0, i.jsx)(_.D, {
                         variant: "heading-xs/semibold",
                         color: "text-strong",
                         children: v.intl.string(v.t.dTbAxx),
                     }),
                 ],
             }),
-            (0, i.jsx)(_.E, { variant: "body-sm/normal", color: "none", className: L.h_, children: p }),
+            (0, i.jsx)(A.E, { variant: "body-sm/normal", color: "none", className: U.h_, children: p }),
             (0, i.jsx)("div", {
-                className: L.lO,
+                className: U.lO,
                 children: T
                     ? (0, i.jsx)(g.$, {
                           size: "sm",
@@ -91,7 +91,7 @@ let D = r.memo(function (e) {
                           },
                           text: v.intl.string(v.t.RzWDqY),
                       })
-                    : (0, i.jsx)("div", { className: L.xF, children: (0, i.jsx)(R, { markAsDismissed: r }) }),
+                    : (0, i.jsx)("div", { className: U.xF, children: (0, i.jsx)(R, { markAsDismissed: r }) }),
             }),
         ],
     });

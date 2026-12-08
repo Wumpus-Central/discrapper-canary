@@ -1,4 +1,4 @@
-(n.d(t, { A: () => v, b: () => y }), n(667532), n(321073), n(30146));
+(n.d(t, { A: () => v, b: () => L }), n(667532), n(321073), n(30146));
 var i = n(855986),
     r = n(73153),
     a = n(260498),
@@ -69,7 +69,7 @@ function N(e) {
 function C(e) {
     let t = _.delete(e),
         n = R.delete(e),
-        i = L.delete(e),
+        i = y.delete(e),
         r = E.delete(e),
         a = A.delete(e),
         s = h.delete(e),
@@ -98,7 +98,7 @@ class O extends i.Ay.Store {
         return R.has(e);
     }
     isHistoryUnavailable(e) {
-        return L.has(e);
+        return y.has(e);
     }
     getFinishedAt(e) {
         return S(e) ? null : (E.get(e) ?? null);
@@ -120,8 +120,8 @@ class O extends i.Ay.Store {
     }
 }
 let R = new Map(),
-    L = new Set();
-function y(e) {
+    y = new Set();
+function L(e) {
     return R.get(e) ?? null;
 }
 function b(e) {
@@ -161,7 +161,7 @@ let v = new O(r.h, {
             0 === p.size &&
             0 === m.size &&
             0 === R.size &&
-            0 === L.size &&
+            0 === y.size &&
             0 === f.length
         )
             return !1;
@@ -173,14 +173,14 @@ let v = new O(r.h, {
             p.clear(),
             m.clear(),
             R.clear(),
-            L.clear(),
+            y.clear(),
             (f.length = 0));
     },
     CONJURE_CHAT_HISTORY_SET: function (e) {
         let { projectId: t, entries: n, cursor: i, degraded: r } = e,
             a = R.get(t),
             s = R.has(t) ? (_.get(t) ?? []) : [];
-        (R.set(t, i ?? null), !0 === r ? L.add(t) : L.delete(t), I.delete(t), p.delete(t), m.delete(t));
+        (R.set(t, i ?? null), !0 === r ? y.add(t) : y.delete(t), I.delete(t), p.delete(t), m.delete(t));
         let o = new Set(),
             d = n.filter((e) => null == e.id || (!o.has(e.id) && (o.add(e.id), !0))),
             c = (0, l.Bd)(d),

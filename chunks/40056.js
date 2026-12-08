@@ -53,8 +53,8 @@ let p = { x: 0, y: 0 },
             [A, x] = i.useState(!1),
             [v, E] = i.useState(!1),
             [C, j] = i.useState(!1),
-            [I, S] = i.useState(16 / 9),
-            [b, y] = i.useState({ x: 0, y: 0 }),
+            [I, b] = i.useState(16 / 9),
+            [S, y] = i.useState({ x: 0, y: 0 }),
             _ = i.useRef(null),
             N = i.useRef(null);
         (0, s.l0)(() => {
@@ -104,14 +104,14 @@ let p = { x: 0, y: 0 },
                     isSlidering: C,
                     setIsSlidering: j,
                     videoAspectRatio: I,
-                    setVideoAspectRatio: S,
+                    setVideoAspectRatio: b,
                     doZoom: R,
-                    panOffset: b,
+                    panOffset: S,
                     setPanOffset: y,
                     wrapperRef: _,
                     clampPanOffset: w,
                 }),
-                [w, R, A, C, v, m, o, n, b, I, c],
+                [w, R, A, C, v, m, o, n, S, I, c],
             );
         return (0, l.jsx)(g.Provider, { value: k, children: u });
     });

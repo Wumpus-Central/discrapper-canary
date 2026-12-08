@@ -52,8 +52,8 @@ var f = n(582128),
     C = n(70909),
     O = n(782425),
     R = n(143236),
-    L = n(737005),
-    y = n.n(L),
+    y = n(737005),
+    L = n.n(y),
     b = n(731854);
 let D = null != navigator.mediaDevices && null != navigator.mediaDevices.enumerateDevices,
     v = D && "setSinkId" in HTMLAudioElement.prototype;
@@ -79,7 +79,7 @@ async function w() {
     if (!D) return M();
     try {
         let e = await navigator.mediaDevices.enumerateDevices(),
-            { [b.oh.AUDIO_INPUT]: t = [], [b.oh.AUDIO_OUTPUT]: n = [], [b.oh.VIDEO_INPUT]: i = [] } = y()(e, "kind"),
+            { [b.oh.AUDIO_INPUT]: t = [], [b.oh.AUDIO_OUTPUT]: n = [], [b.oh.VIDEO_INPUT]: i = [] } = L()(e, "kind"),
             [r, a, s] = [t, n, i].map((e) => e.map(U));
         return { [b.oh.AUDIO_INPUT]: r, [b.oh.AUDIO_OUTPUT]: v ? a : [P(b.oh.AUDIO_OUTPUT)], [b.oh.VIDEO_INPUT]: s };
     } catch {
@@ -1469,13 +1469,13 @@ function eR(e) {
     );
     return ((t.codecs = eh()(t.codecs, z())), t);
 }
-function eL(e) {
+function ey(e) {
     let { codecs: t } = eR(e),
         n = t.find((e) => e.name === b.UK.VP8),
         i = RegExp(`^a=ice|a=extmap|a=fingerprint|opus|VP8|${n?.rtxPayloadType ?? 0} rtx`, "i");
     return { sdp: [...new Set(e.split(/\r\n/).filter((e) => i.test(e)))].join("\n"), codecs: t };
 }
-function ey(e) {
+function eL(e) {
     if (!e.includes("a=fingerprint")) return (ep.error("Remote SDP does not include fingerprint!"), !1);
     if (!e.includes("a=ice-ufrag")) return (ep.error("Remote SDP does not include ICE user name!"), !1);
     if (!e.includes("a=ice-pwd")) return (ep.error("Remote SDP does not include ICE password!"), !1);
@@ -1540,7 +1540,7 @@ class eD extends R.EventEmitter {
         return this._sdp;
     }
     set sdp(e) {
-        if (!ey(e)) throw Error(`Incorrect SDP received from rtc-worker: ${e}`);
+        if (!eL(e)) throw Error(`Incorrect SDP received from rtc-worker: ${e}`);
         ((this._sdp = e),
             this.createAnswer(),
             (this.connected = !0),
@@ -2332,7 +2332,7 @@ class eZ extends e_ {
         this.enableAudioNack = e > 0;
     }
     setSDP(e) {
-        if (!ey(e)) throw Error(`Incorrect SDP received from rtc-worker: ${e}`);
+        if (!eL(e)) throw Error(`Incorrect SDP received from rtc-worker: ${e}`);
         if ("have-local-offer" !== this.signalingState) throw Error(`Invalid signaling state ${this.signalingState}`);
         let { outboundStreams: t } = this.parseLocalDescription();
         ((this.sdp = e), this.setRemoteAnswer(t, [], [], new Map()));
@@ -2821,7 +2821,7 @@ class eZ extends e_ {
                     u,
                     this.videoStreamParameters,
                 )),
-            null == this.sdp ? this.emit(W.y.Connected, "webrtc", eL(s)) : this.setRemoteAnswer(l, t, n, i));
+            null == this.sdp ? this.emit(W.y.Connected, "webrtc", ey(s)) : this.setRemoteAnswer(l, t, n, i));
     }
     handlePeerConnectionStateChange = () => {
         let e = this.peerConnectionState;
@@ -2945,7 +2945,7 @@ class e1 extends e_ {
             }),
             n.once("offer", (e) => {
                 let { sdp: t } = e;
-                this.emit(W.y.Connected, "webrtc", eL(t));
+                this.emit(W.y.Connected, "webrtc", ey(t));
             }),
             null != this.input.stream ? n.setStream(this.input.stream) : n.negotiationNeeded(),
             (this.pc = n));
@@ -3155,9 +3155,9 @@ class e4 {
         this.pool[e.id] = e;
     }
 }
-var e8 = n(935399),
-    e7 = n(503698),
-    e9 = n.n(e7),
+var e7 = n(935399),
+    e8 = n(503698),
+    e9 = n.n(e8),
     te = n(51906);
 function tt(e) {
     let { streamId: t, paused: n = !1, onReady: i, onResize: r, onVideoElement: a, className: s, ...l } = e,
@@ -3231,7 +3231,7 @@ function tn(e) {
             ),
             [o, a],
         ),
-        (0, e8.l0)(() => {
+        (0, e7.l0)(() => {
             o.destroy();
         }),
         f.useEffect(() => {

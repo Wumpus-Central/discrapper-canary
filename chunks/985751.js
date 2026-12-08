@@ -1,24 +1,24 @@
-var e = l(582128);
-l.d(
+var l = e(582128);
+e.d(
     n,
     {},
     {
         r: function (t, n) {
-            let [l, u] = e.useState(() => Date.now());
+            let [e, i] = l.useState(() => Date.now());
             return (
-                e.useEffect(() => {
+                l.useEffect(() => {
                     if (null == t) return;
-                    let e = (function (t, n, l, e) {
-                        let u = n.map((n) => t + n);
-                        if (u.some((t) => t > l && t <= e)) return 0;
-                        let i = u.filter((t) => t > e);
-                        return i.length > 0 ? Math.min(...i) - e : null;
-                    })(t, n, l, Date.now());
-                    if (null == e) return;
-                    let i = setTimeout(() => u(Date.now()), e);
-                    return () => clearTimeout(i);
-                }, [t, n, l]),
-                l
+                    let l = (function (t, n, e, l) {
+                        let i = n.map((n) => t + n);
+                        if (i.some((t) => t > e && t <= l)) return 0;
+                        let u = i.filter((t) => t > l);
+                        return u.length > 0 ? Math.min(...u) - l : null;
+                    })(t, n, e, Date.now());
+                    if (null == l) return;
+                    let u = setTimeout(() => i(Date.now()), l);
+                    return () => clearTimeout(u);
+                }, [t, n, e]),
+                e
             );
         },
     },

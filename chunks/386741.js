@@ -107,14 +107,14 @@ function R(e) {
         ((i = E.Ay.isLocalMute(n, t)), (0, h.gq)(t, n, { muted: i }), S.cancel(), C());
     }
 }
-function L(e) {
+function y(e) {
     let { context: t, userId: n } = e;
     if (n !== _.default.getId()) {
         var i;
         ((i = u.A.isLocalSoundboardMuted(n)), (0, h.gq)(t, n, { soundboardMuted: i }), S.cancel(), C());
     }
 }
-function y(e) {
+function L(e) {
     let {} = e;
     f.wc.updateAsync(
         "audioContextSettings",
@@ -129,8 +129,8 @@ class b extends o.A {
         POST_CONNECTION_OPEN: T,
         AUDIO_SET_LOCAL_VOLUME: O,
         AUDIO_TOGGLE_LOCAL_MUTE: R,
-        AUDIO_TOGGLE_LOCAL_SOUNDBOARD_MUTE: L,
-        MEDIA_ENGINE_RESET_SETTINGS: y,
+        AUDIO_TOGGLE_LOCAL_SOUNDBOARD_MUTE: y,
+        MEDIA_ENGINE_RESET_SETTINGS: L,
     };
 }
 let D = new b();

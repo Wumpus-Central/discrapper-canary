@@ -22,15 +22,15 @@ var i = n(477900),
     C = n(287809),
     O = n(403362),
     R = n(562153),
-    L = n(806931),
-    y = n(652215),
+    y = n(806931),
+    L = n(652215),
     b = n(792996),
     D = n(552244);
 function v(e, t) {
     switch (e) {
-        case L.lp.ACTIVITY:
+        case y.lp.ACTIVITY:
             return b.intl.formatToPlainString(b.t.TCM94S, { numUsers: t });
-        case L.lp.STREAM:
+        case y.lp.STREAM:
             return b.intl.formatToPlainString(b.t.BR7Tno, { numViewers: t });
         default:
             throw Error("Unknown participant type.");
@@ -118,11 +118,11 @@ n.d(
                 w = (0, d.yK)(
                     [N.A, C.default],
                     () => {
-                        if (l.type === L.lp.STREAM) {
+                        if (l.type === y.lp.STREAM) {
                             let e = N.A.getViewerIds(l.id);
                             return e.length > 0 ? e.map((e) => C.default.getUser(e)).filter(O.Vq) : U;
                         }
-                        return l.type === L.lp.ACTIVITY && l.participants.length > 0
+                        return l.type === y.lp.ACTIVITY && l.participants.length > 0
                             ? Array.from(l.participants)
                                   .map((e) => C.default.getUser(e.userId))
                                   .filter(O.Vq)
@@ -215,7 +215,7 @@ n.d(
                         "overflow",
                     )),
                 (0, i.jsx)(g.A, {
-                    section: y.JJy.STREAM_VIEWER_POPOUT,
+                    section: L.JJy.STREAM_VIEWER_POPOUT,
                     children: (0, i.jsx)("div", {
                         onMouseEnter: G,
                         onMouseLeave: x,

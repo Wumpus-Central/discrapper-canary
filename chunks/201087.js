@@ -250,10 +250,10 @@ let e1 = a()(j.bo, 200),
     e2 = a()(j.Wi, 200),
     e3 = a()(T.Qz, 200),
     e5 = a()(T.HA, 200);
-function e4(e) {
+function e8(e) {
     e.currentTarget.removeAttribute(b.J);
 }
-function e8(e) {
+function e4(e) {
     let { indexOf: t, channel: n, pickerIntention: l } = e,
         s = ez((e) => e.item);
     return (0, i.jsx)(eC, {
@@ -288,8 +288,8 @@ let e6 = l.memo(function (e) {
                           alt: "",
                           draggable: !1,
                           loading: "lazy",
-                          onLoad: e4,
-                          onError: e4,
+                          onLoad: e8,
+                          onError: e8,
                           [b.J]: !0,
                       },
                       u,
@@ -613,7 +613,7 @@ function ta(e) {
                   };
     }, [eJ]);
     let eX = (0, m.bG)([F.Ay], () => F.Ay.expressionSearchCollapsedSections),
-        e4 = l.useMemo(() => new Set(eX), [eX]),
+        e8 = l.useMemo(() => new Set(eX), [eX]),
         e7 = l.useCallback((e) => {
             x.Ay.updatedUnsyncedSettings({ expressionSearchCollapsedSections: [...e] });
         }, []),
@@ -622,10 +622,10 @@ function ta(e) {
             isHeaderCollapsed: tn,
             getSectionClassName: ti,
             getPreview: ta,
-        } = (0, Z.Ay)({ listRef: eB, collapsedSections: e4, setCollapsedSections: e7 }),
-        tc = e4.has(eD),
-        tu = e4.has(eU),
-        td = e4.has(eG),
+        } = (0, Z.Ay)({ listRef: eB, collapsedSections: e8, setCollapsedSections: e7 }),
+        tc = e8.has(eD),
+        tu = e8.has(eU),
+        td = e8.has(eG),
         tm = l.useMemo(() => [b, ...eK.filter((e) => e !== b)], [b]),
         {
             items: tf,
@@ -1156,7 +1156,7 @@ function ta(e) {
                   })
                 : null,
             (0, i.jsx)(eu, { scroller: eJ, stuckIds: t$, footers: tV, numSections: tH.length }),
-            (0, i.jsx)(e8, { indexOf: tE, channel: c, pickerIntention: d }),
+            (0, i.jsx)(e4, { indexOf: tE, channel: c, pickerIntention: d }),
             ey ? (0, i.jsx)(G.A, { onUpsellClicked: B }) : null,
             null == R && tI?.type === N.a2.PREMIUM
                 ? (0, i.jsx)(C.default, {

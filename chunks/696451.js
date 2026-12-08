@@ -23,8 +23,8 @@ var i = n(435558),
     C = n(71393),
     O = n(340837);
 let R = new _.A("GuildMemberStore"),
-    L = {},
     y = {},
+    L = {},
     b = {},
     D = {},
     v = {},
@@ -109,7 +109,7 @@ function K(e) {
             displayNameStyles: p,
             gamingLeaderboardData: m,
         } = e,
-        { colorString: S, colorStrings: N, colorRoleId: C, iconRoleId: R, hoistRoleId: y, highestRoleId: D } = Y(l, o),
+        { colorString: S, colorStrings: N, colorRoleId: C, iconRoleId: R, hoistRoleId: L, highestRoleId: D } = Y(l, o),
         v = {
             userId: t,
             nick: n,
@@ -121,7 +121,7 @@ function K(e) {
             colorStrings: N,
             colorRoleId: C,
             iconRoleId: R,
-            hoistRoleId: y,
+            hoistRoleId: L,
             highestRoleId: D,
             premiumSince: d,
             isPending: c,
@@ -136,7 +136,7 @@ function K(e) {
         };
     if (
         ((0, a.Lt)(v.flags ?? 0, O.D.IS_GUEST) && (v.flags = (0, a.UI)(v.flags ?? 0, O.D.BYPASSES_VERIFICATION)),
-        null == L[i])
+        null == y[i])
     )
         return v;
     if (t === T.default.getId())
@@ -151,9 +151,9 @@ function $(e) {
         if (
             null != t.member &&
             (null == D[t.id] ? (D[t.id] = t.member) : (D[t.id] = { ...t.member, roles: t.member.roles }),
-            null != L[t.id])
+            null != y[t.id])
         ) {
-            let e = L[t.id];
+            let e = y[t.id];
             null != e[t.member.userId] && (e[t.member.userId] = { ...e[t.member.userId], roles: t.member.roles });
         }
 }
@@ -175,7 +175,7 @@ function z(e) {
             displayNameStyles: f,
             gamingLeaderboardData: h,
         } = e,
-        I = L[t];
+        I = y[t];
     if (null == I) return !1;
     let p = C.A.getGuild(t);
     if (null == p) return (R.warn(`Guild ${t} not found during GUILD_MEMBER_UPDATE.`), !1);
@@ -201,7 +201,7 @@ function z(e) {
         k(t, I[n.id]));
 }
 function X(e, t) {
-    let n = L[e];
+    let n = y[e];
     if (null == n) return !1;
     let i = C.A.getGuild(e);
     return null == i
@@ -236,7 +236,7 @@ function q(e) {
     return (0, c.Xq)(e.avatar_decoration_data);
 }
 function Q(e, t) {
-    let n = L[e];
+    let n = y[e];
     if (null == n || null == n[t]) return !1;
     (delete n[t], F(e, t), U++);
 }
@@ -245,10 +245,10 @@ function J(e, t) {
 }
 function Z(e) {
     let t = e.id;
-    t in L || (L[e.id] = {});
+    t in y || (y[e.id] = {});
     let n = C.A.getGuild(t);
     if (null == n) return !1;
-    let i = L[t];
+    let i = y[t];
     for (let r of e.members) {
         let a = r.user.id,
             s = i[a],
@@ -276,7 +276,7 @@ function Z(e) {
     return !0;
 }
 function ee(e) {
-    let t = L[e.guildId];
+    let t = y[e.guildId];
     if (null == t) return !1;
     let n = C.A.getGuild(e.guildId);
     if (null == n) return (R.warn(`Guild ${e.guildId} not found during ${e.type}.`), !1);
@@ -308,7 +308,7 @@ function ee(e) {
 }
 function et(e) {
     let { guildId: t } = e,
-        n = L[t];
+        n = y[t];
     if (null == n) return !1;
     let i = C.A.getGuild(t);
     if (null == i) return (R.warn(`Guild ${t} not found during IMPERSONATE_UPDATE.`), !1);
@@ -389,10 +389,10 @@ class eo extends s.Ay.Store {
         this.waitFor(T.default, S.A, N.A, C.A, I.A);
     }
     getMutableAllGuildsAndMembers() {
-        return L;
+        return y;
     }
     memberOf(e) {
-        return r()(L)
+        return r()(y)
             .toPairs()
             .filter((t) => {
                 let [n, i] = t;
@@ -406,8 +406,8 @@ class eo extends s.Ay.Store {
     }
     getNicknameGuildsMapping(e) {
         let t = {};
-        for (let n in L) {
-            let i = L[n],
+        for (let n in y) {
+            let i = y[n],
                 r = i[e]?.nick;
             null != r && (Object.prototype.hasOwnProperty.call(t, r) || (t[r] = []), t[r].push(n));
         }
@@ -418,34 +418,34 @@ class eo extends s.Ay.Store {
     }
     isMember(e, t) {
         if (null == e || null == t) return !1;
-        let n = L[e];
+        let n = y[e];
         return null != n && null != n[t];
     }
     isGuestOrLurker(e, t) {
         if (null == e || null == t) return !1;
-        let n = L[e];
+        let n = y[e];
         return null != n && n[t]?.joinedAt == null;
     }
     isCurrentUserGuest(e) {
         if (null == e) return !1;
         let t = T.default.getId(),
-            n = L[e];
+            n = y[e];
         if (null == n || null == n[t]) return !1;
         let i = n[t].flags;
         return null != i && (0, a.Lt)(i, O.D.IS_GUEST);
     }
     getMemberIds(e) {
         if (null == e) return [];
-        let t = L[e];
+        let t = y[e];
         return null == t ? [] : g.default.keys(t);
     }
     getMembers(e) {
         if (null == e) return [];
-        let t = L[e];
+        let t = y[e];
         return null == t ? [] : Object.values(t);
     }
     getTrueMember(e, t) {
-        let n = L[e];
+        let n = y[e];
         return null != n ? n[t] : null;
     }
     getMember(e, t) {
@@ -458,12 +458,12 @@ class eo extends s.Ay.Store {
         return this.getMember(e, T.default.getId());
     }
     getSelfMemberJoinedAt(e) {
-        let t = y[e];
+        let t = L[e];
         if (null != t) return t;
         let n = this.getSelfMember(e);
         if (null == n || null == n.joinedAt) return null;
         let i = new Date(n.joinedAt);
-        return ((y[e] = i), i);
+        return ((L[e] = i), i);
     }
     getCachedSelfMember(e) {
         return D[e] ?? null;
@@ -493,7 +493,7 @@ class eo extends s.Ay.Store {
 }
 let ed = new eo(l.h, {
     CONNECTION_OPEN: function (e) {
-        (P ? (P = !1) : ((L = {}), (y = {})),
+        (P ? (P = !1) : ((y = {}), (L = {})),
             (v = {}),
             e.guilds.forEach((e) => {
                 Z(e);
@@ -511,11 +511,11 @@ let ed = new eo(l.h, {
     },
     OVERLAY_INITIALIZE: function (e) {
         let { guildMembers: t } = e;
-        ((L = { ...t }), (y = {}));
+        ((y = { ...t }), (L = {}));
     },
     CACHE_LOADED: function (e) {
         let { guildMembers: t, guilds: n } = e;
-        ((P = !0), (L = { ...t }), (y = {}), (D = {}), $(n));
+        ((P = !0), (y = { ...t }), (L = {}), (D = {}), $(n));
     },
     CACHE_LOADED_LAZY: function (e) {
         let { guilds: t } = e;
@@ -527,14 +527,14 @@ let ed = new eo(l.h, {
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        (delete L[t.id], delete y[t.id], F(t.id));
+        (delete y[t.id], delete L[t.id], F(t.id));
     },
     GUILD_MEMBER_ADD: z,
     GUILD_MEMBER_UPDATE: z,
     GUILD_MEMBER_UPDATE_LOCAL: function (e) {
         let { guildId: t, roles: n, addedRoleIds: i, removedRoleIds: a, flags: s } = e,
             l = T.default.getId(),
-            o = L[t],
+            o = y[t],
             d = null != o ? o[l] : null;
         if (null == d) return !1;
         let c = C.A.getGuild(t);
@@ -605,7 +605,7 @@ let ed = new eo(l.h, {
     GUILD_ROLE_DELETE: ee,
     GUILD_ROLE_MEMBER_REMOVE: function (e) {
         let { guildId: t, userId: n, roleId: i } = e,
-            r = L[t];
+            r = y[t];
         if (null == r) return !1;
         let a = C.A.getGuild(t);
         if (null == a) return (R.warn(`Guild ${t} not found during GUILD_MEMBER_UPDATE.`), !1);
@@ -617,7 +617,7 @@ let ed = new eo(l.h, {
     },
     GUILD_ROLE_MEMBER_ADD: function (e) {
         let { guildId: t, userId: n, roleId: i } = e,
-            r = L[t];
+            r = y[t];
         if (null == r) return !1;
         let a = C.A.getGuild(t);
         if (null == a) return (R.warn(`Guild ${t} not found during GUILD_MEMBER_UPDATE.`), !1);
@@ -629,7 +629,7 @@ let ed = new eo(l.h, {
     },
     GUILD_MEMBER_PROFILE_UPDATE: function (e) {
         let { guildMember: t, guildId: n } = e,
-            i = L[n];
+            i = y[n];
         if (null == i) return !1;
         let r = C.A.getGuild(n);
         if (null == r) return (R.warn(`Guild ${n} not found during GUILD_MEMBER_UPDATE.`), !1);
@@ -666,10 +666,10 @@ let ed = new eo(l.h, {
     },
     LOCAL_MESSAGES_LOADED: function (e) {
         if (null == e.guildId || null == C.A.getGuild(e.guildId)) return !1;
-        ((P = !0), (L[e.guildId] = L[e.guildId] ?? {}));
+        ((P = !0), (y[e.guildId] = y[e.guildId] ?? {}));
         let t = !1;
-        for (let n of ((P = !0), (L[e.guildId] = L[e.guildId] ?? {}), e.members))
-            null == L[e.guildId][n.userId] && ((t = !0), (L[e.guildId][n.userId] = n));
+        for (let n of ((P = !0), (y[e.guildId] = y[e.guildId] ?? {}), e.members))
+            null == y[e.guildId][n.userId] && ((t = !0), (y[e.guildId][n.userId] = n));
         return t;
     },
     MESSAGE_CREATE: er,

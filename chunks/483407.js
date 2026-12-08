@@ -1,11 +1,11 @@
-n.d(e, { A: () => o });
+n.d(t, { A: () => a });
 var i = n(855986),
-    r = n(773669),
-    l = n(792996);
-function o(t) {
-    let e,
+    l = n(773669),
+    r = n(792996);
+function a(e) {
+    let t,
         n =
-            ((e = (0, i.bG)([r.default], () => r.default.locale.startsWith("en-"))),
-            ":pizza:" === t && e ? l.intl.formatToPlainString(l.t["1knDPI"], { emojiName: t }) : t);
-    return ":pizza:" === t ? n : t;
+            ((t = (0, i.bG)([l.default], () => l.default.locale.startsWith("en-"))),
+            ":pizza:" === e && t ? r.intl.formatToPlainString(r.t["1knDPI"], { emojiName: e }) : e);
+    return ":pizza:" === e ? n : e;
 }

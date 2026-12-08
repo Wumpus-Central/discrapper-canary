@@ -51,8 +51,8 @@ let C = (0, h.mj)({
 });
 var O = n(917445);
 let R = "MessageCodedLinkManager";
-var L = n(799704),
-    y = n(596344),
+var y = n(799704),
+    L = n(596344),
     b = n(309010),
     D = n(780788),
     v = n(818348);
@@ -210,12 +210,12 @@ class G extends i.A {
     updateMessageInvites = (e) => {
         let { channel_id: t, id: n } = e;
         if (null == t || null == n || !this.channelInvites.has(t)) return;
-        let i = y.A.getMessages(t).get(n);
+        let i = L.A.getMessages(t).get(n);
         this.setMessageInvites(t, n, null == i ? P : this.getMessageInvites(i));
     };
     rebuildChannelInvites(e) {
         if (!this.channelInvites.has(e)) return;
-        let t = y.A.getMessages(e);
+        let t = L.A.getMessages(e);
         (this.channelCacheLoads.set(e, t.cacheLoadSequenceId),
             this.channelMemberships.set(e, t.membershipVersion),
             this.pruneChannelInvites(e),
@@ -224,12 +224,12 @@ class G extends i.A {
     pruneChannelInvites(e) {
         let t = this.channelInvites.get(e);
         if (null == t || 0 === t.size) return;
-        let n = y.A.getMessages(e);
+        let n = L.A.getMessages(e);
         for (let i of t.keys()) n.has(i, !1) || this.setMessageInvites(e, i, P);
     }
     refreshInviteSubscriptions = () => {
         let e = b.Ay.getChannelId(),
-            t = null == e ? null : L.Ay.getCurrentSidebarChannelId(e),
+            t = null == e ? null : y.Ay.getCurrentSidebarChannelId(e),
             n = new Set([e, t]);
         for (let [e, t] of this.channelInvites)
             if (!n.has(e)) {
@@ -239,10 +239,10 @@ class G extends i.A {
         for (let e of n)
             null != e &&
                 (this.channelInvites.has(e)
-                    ? this.channelCacheLoads.get(e) !== y.A.getMessages(e).cacheLoadSequenceId
+                    ? this.channelCacheLoads.get(e) !== L.A.getMessages(e).cacheLoadSequenceId
                         ? this.rebuildChannelInvites(e)
-                        : this.channelMemberships.get(e) !== y.A.getMessages(e).membershipVersion &&
-                          (this.channelMemberships.set(e, y.A.getMessages(e).membershipVersion),
+                        : this.channelMemberships.get(e) !== L.A.getMessages(e).membershipVersion &&
+                          (this.channelMemberships.set(e, L.A.getMessages(e).membershipVersion),
                           this.pruneChannelInvites(e))
                     : (this.channelInvites.set(e, new Map()), this.rebuildChannelInvites(e)));
     };
@@ -300,9 +300,9 @@ class G extends i.A {
                     }
                 },
             }),
-            this.stores.set(y.A, this.refreshInviteSubscriptions),
+            this.stores.set(L.A, this.refreshInviteSubscriptions),
             this.stores.set(b.Ay, this.refreshInviteSubscriptions),
-            this.stores.set(L.Ay, this.refreshInviteSubscriptions));
+            this.stores.set(y.Ay, this.refreshInviteSubscriptions));
     }
     _terminate() {
         for (let { unsubscribe: e } of this.inviteSubscriptions.values()) e();

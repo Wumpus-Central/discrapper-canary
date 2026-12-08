@@ -68,12 +68,12 @@ let N = _.ej.create(),
     C = !1,
     O = 0,
     R = !1,
-    L = !1,
     y = !1,
+    L = !1,
     b = 0,
     D = !1;
 function v() {
-    ((y = !1), (R = !0), (s = void 0), (L = !1));
+    ((L = !1), (R = !0), (s = void 0), (y = !1));
 }
 function P() {
     return (
@@ -114,7 +114,7 @@ function w(e) {
         (a = l),
         (R = !1),
         (s = void 0),
-        (L = !1),
+        (y = !1),
         (o = null != d ? F(d) : void 0));
 }
 function G() {
@@ -223,10 +223,10 @@ class V extends u.Ay.PersistedStore {
         return !U() || Date.now() - O > 3e5;
     }
     get hasCompletedEffectiveSettingsFetch() {
-        return y;
+        return L;
     }
     get isEffectiveSettingsLoading() {
-        return L;
+        return y;
     }
     get isEffectiveSettingsScreenOpen() {
         return b > 0;
@@ -272,7 +272,7 @@ new V(E.h, {
     CONNECTION_OPEN: function (e) {
         let { notificationSettings: t } = e;
         ((s = void 0),
-            (L = !1),
+            (y = !1),
             null != t.declarativeSettings && (N = t.declarativeSettings),
             null != c && c.offlineEditDataVersion !== k(c) && x(),
             null != d && d.offlineEditDataVersion !== k(d) && (d = void 0),
@@ -331,8 +331,8 @@ new V(E.h, {
             (a = void 0),
             (R = !1),
             (s = void 0),
-            (L = !1),
             (y = !1),
+            (L = !1),
             (b = 0),
             (D = !1),
             (l = void 0),
@@ -356,17 +356,17 @@ new V(E.h, {
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_FETCH_START: (e) => {
         let { requestId: t } = e;
-        ((s = t), (L = !0));
+        ((s = t), (y = !0));
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_FETCH_SUCCESS: (e) => {
         let { requestId: t, snapshot: n } = e;
         if (t !== s) return !1;
-        ((y = !0), (L = !1), (s = void 0), w(n));
+        ((L = !0), (y = !1), (s = void 0), w(n));
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_FETCH_FAILURE: (e) => {
         let { requestId: t } = e;
         if (t !== s) return !1;
-        ((s = void 0), (L = !1), (y = !0));
+        ((s = void 0), (y = !1), (L = !0));
     },
     EFFECTIVE_NOTIFICATION_SETTINGS_SCREEN_OPEN: () => {
         b++;

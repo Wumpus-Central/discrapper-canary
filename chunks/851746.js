@@ -25,10 +25,10 @@ let d = null,
 function R() {
     return !0;
 }
-function L() {
+function y() {
     ((p = new Set()), (m = []), (g = []));
 }
-function y(e) {
+function L(e) {
     (p.delete(e), (m = m.filter((t) => t !== e)), (g = g.filter((t) => t !== e)));
 }
 function b(e) {
@@ -123,7 +123,7 @@ let P = new v(a.h, {
             (u = r),
             (C = s),
             (O = l),
-            0 === d && L(),
+            0 === d && y(),
             (h = 0),
             (I = null));
     },
@@ -139,14 +139,14 @@ let P = new v(a.h, {
         ((0, l.xM)(),
             f.set(t.id, t),
             c.add(t.userId),
-            y(t.userId),
-            n || null == d || (0 === (d = Math.max(0, d - 1)) && L()));
+            L(t.userId),
+            n || null == d || (0 === (d = Math.max(0, d - 1)) && y()));
     },
     CREATE_REFERRALS_SUCCESS: function (e) {
         let { userTrialOffers: t } = e,
             n = new Set(t.filter((e) => !c.has(e.userId)).map((e) => e.userId));
-        for (let e of ((0, l.xM)(), t)) (f.set(e.id, e), c.add(e.userId), y(e.userId));
-        null != d && 0 === (d = Math.max(0, d - n.size)) && L();
+        for (let e of ((0, l.xM)(), t)) (f.set(e.id, e), c.add(e.userId), L(e.userId));
+        null != d && 0 === (d = Math.max(0, d - n.size)) && y();
     },
     BILLING_REFERRAL_RESOLVE_SUCCESS: function (e) {
         let { userTrialOffer: t } = e;
@@ -173,7 +173,7 @@ let P = new v(a.h, {
     RELATIONSHIP_REMOVE: function (e) {
         let { relationship: t } = e,
             n = t.id;
-        return (!!p.has(n) || !!m.includes(n) || !!g.includes(n)) && (y(n), !0);
+        return (!!p.has(n) || !!m.includes(n) || !!g.includes(n)) && (L(n), !0);
     },
     LOAD_MESSAGES_SUCCESS: b,
     MESSAGE_CREATE: function (e) {
@@ -190,7 +190,7 @@ let P = new v(a.h, {
             (f = new Map()),
             (h = 0),
             (I = null),
-            L(),
+            y(),
             (T = !1),
             (S = !1),
             (N = null),

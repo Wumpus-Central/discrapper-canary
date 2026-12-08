@@ -61,7 +61,7 @@ function O(e, t, n) {
 function R(e) {
     return O(e.channelId, e.messageId, (t) => (0, f.y4)(e, t));
 }
-function L() {
+function y() {
     let e = !1;
     return (
         p.forEach((t) => {
@@ -74,7 +74,7 @@ function L() {
         e
     );
 }
-function y(e, t) {
+function L(e, t) {
     let n = p.peek(e);
     if (null == n) return !1;
     let i = n.messageMetadataByMessageId.get(t),
@@ -300,17 +300,17 @@ let P = new v(s.h, {
     },
     MESSAGE_DELETE: function (e) {
         let { channelId: t, id: n } = e;
-        return y(t, n);
+        return L(t, n);
     },
     MESSAGE_DELETE_BULK: function (e) {
         let { channelId: t, ids: n } = e,
             i = !1;
-        for (let e of n) y(t, e) && (i = !0);
+        for (let e of n) L(t, e) && (i = !0);
         return i;
     },
-    RELATIONSHIP_ADD: L,
-    RELATIONSHIP_UPDATE: L,
-    RELATIONSHIP_REMOVE: L,
+    RELATIONSHIP_ADD: y,
+    RELATIONSHIP_UPDATE: y,
+    RELATIONSHIP_REMOVE: y,
     LOGOUT: function () {
         (p.reset(), m.clear(), T.clear());
     },

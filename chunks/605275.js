@@ -23,8 +23,8 @@ var i = n(435558),
     C = n(486020),
     O = n(147036),
     R = n(240248),
-    L = n(465365),
-    y = n(704726),
+    y = n(465365),
+    L = n(704726),
     b = n(652215),
     D = n(792996);
 function v(e) {
@@ -80,7 +80,7 @@ function w(e, t) {
               name: (0, m.m1)(n, A.default, N.A),
               isDm: n.isPrivate(),
               isForumPost: n.isForumPost(),
-              isMentionable: (0, L.Y)(n.type),
+              isMentionable: (0, y.Y)(n.type),
               canViewChannel: (0, T.nc)(n),
               roleSubscriptionGated: i,
               iconType: r,
@@ -163,7 +163,7 @@ function F(e, t, n, i) {
     };
 }
 let B = {
-        order: y.Ay.order,
+        order: L.Ay.order,
         requiredFirstCharacters: ["<"],
         match: (e) => /^<#(\d+)>/.exec(e),
         parse(e, t, n) {
@@ -219,9 +219,9 @@ var j = n(223637),
     X = n(690521);
 let q = {
     s: { requiredFirstCharacters: ["~"], match: s().inlineRegex(/^~~([\s\S]+?)~~(?!_)/) },
-    highlight: { order: y.Ay.order, match: () => null },
+    highlight: { order: L.Ay.order, match: () => null },
     emoji: {
-        order: y.Ay.order,
+        order: L.Ay.order,
         requiredFirstCharacters: [":"],
         match(e) {
             let t = l.Ay.EMOJI_NAME_AND_DIVERSITY_RE.exec(e);
@@ -393,7 +393,7 @@ let eo = {
         em: s().defaultRules.em,
         u: s().defaultRules.u,
         br: s().defaultRules.br,
-        text: y.Ay,
+        text: L.Ay,
         inlineCode: {
             ...s().defaultRules.inlineCode,
             parse(e, t, n) {
@@ -402,7 +402,7 @@ let eo = {
             },
         },
         emoticon: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["\xaf"],
             match: (e) => /^(\xaf\\_\(\u30c4\)_\/\xaf)/.exec(e),
             parse: (e) => ({ type: "text", content: e[1] }),
@@ -414,7 +414,7 @@ let eo = {
             parse: (e, t, n) => ({ lang: e[1] ?? "", content: e[2] ?? "", inQuote: n.inQuote || n.formatInline || !1 }),
         },
         roleMention: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<"],
             match: (e) => /^<@&(\d+)>/.exec(e),
             parse(e, t, n) {
@@ -450,7 +450,7 @@ let eo = {
             },
         },
         mention: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<", "@"],
             match(e) {
                 let t = /^<@!?(\d+)>|^(@(?:everyone|here))/.exec(e);
@@ -486,7 +486,7 @@ let eo = {
                       })({ fullMatch: e[0], id: e[1], everyoneOrHere: e[2] }, n),
         },
         silentPrefix: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["@"],
             match: (e, t, n) => (null == n || "" === n ? /^(@silent(?![^\s]))/.exec(e) : null),
             parse: function (e) {
@@ -533,7 +533,7 @@ let eo = {
             parse: (e) => ({ type: "gameMention", gameId: e[1] }),
         },
         emoji: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: [":"],
             match(e) {
                 let t = l.Ay.EMOJI_NAME_RE.exec(e);
@@ -545,19 +545,19 @@ let eo = {
             },
         },
         soundboard: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<"],
             match: (e) => c.ds.exec(e),
             parse: (e, t, n) => (0, c.Ay)(e, n),
         },
         customEmoji: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<"],
             match: (e) => /^<a?:(\w+):(\d+)>/.exec(e),
             parse: (e) => ({ type: "text", content: `:${e[1]}:` }),
         },
         timestamp: {
-            order: y.Ay.order - 1,
+            order: L.Ay.order - 1,
             requiredFirstCharacters: ["<"],
             match: (e) => J.l9.exec(e),
             parse(e) {
@@ -573,13 +573,13 @@ let eo = {
             parse: s().defaultRules.u.parse,
         },
         spoiler: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["|"],
             match: (e) => b.VFs.exec(e),
             parse: (e, t, n) => ({ content: t(e[1], n), channelId: n.channelId }),
         },
         staticRouteLink: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<"],
             match: (e) => b.P0V.exec(e),
             parse(e, t, n) {

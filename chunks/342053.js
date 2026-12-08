@@ -1,4 +1,4 @@
-let i = (0, n(945810).mj)({
+let r = (0, n(945810).mj)({
     name: "2026-08-profile-embed-share-button",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -9,7 +9,7 @@ n.d(
     {},
     {
         g: function (e) {
-            let { enabled: t } = i.useConfig({ location: e });
+            let { enabled: t } = r.useConfig({ location: e });
             return t;
         },
     },

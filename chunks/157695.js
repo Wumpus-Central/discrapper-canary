@@ -48,7 +48,7 @@ function R(e, t) {
     );
 }
 N();
-class L extends _.Ay.Store {
+class y extends _.Ay.Store {
     static displayName = "AdDeliveryStore";
     get lastFetchedQuestToDeliver() {
         return r;
@@ -84,7 +84,7 @@ class L extends _.Ay.Store {
         return S.has(e);
     }
 }
-let y = new L(E.h, {
+let L = new y(E.h, {
     LOGOUT: function () {
         N();
     },
@@ -199,4 +199,4 @@ let y = new L(E.h, {
         );
     },
 });
-n.d(t, {}, { A: y });
+n.d(t, {}, { A: L });

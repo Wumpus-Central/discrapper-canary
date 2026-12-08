@@ -1,3 +1,3 @@
-var c,
-    d = (((c = {}).FRONT = "front"), (c.BACK = "back"), c);
-a.d(s, {}, { u: d });
+var i,
+    s = (((i = {}).FRONT = "front"), (i.BACK = "back"), i);
+a.d(r, {}, { u: s });

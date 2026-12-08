@@ -8,8 +8,8 @@ n.d(t, {
     zv: () => g,
     wT: () => R,
     c7: () => T,
-    U: () => L,
-    so: () => y,
+    U: () => y,
+    so: () => L,
     ZV: () => v,
 });
 var i = n(115560),
@@ -110,7 +110,7 @@ function R(e, t) {
         return null;
     })(e);
 }
-function L(e) {
+function y(e) {
     switch (e.type) {
         case a.I5.BUTTON:
         case a.I5.STRING_SELECT:
@@ -143,7 +143,7 @@ function L(e) {
             return !1;
     }
 }
-function y(e) {
+function L(e) {
     return JSON.stringify({ type: "component-upload", containerId: e, uniqueId: crypto.randomUUID?.() ?? (0, i.A)() });
 }
 function b(e) {

@@ -22,35 +22,35 @@ e.d(
                     transitionState: t,
                     onClose: n,
                     premiumType: e,
-                    setStep: g,
-                    premiumSubscription: h,
-                    paymentsBlocked: x,
+                    setStep: h,
+                    premiumSubscription: x,
+                    paymentsBlocked: g,
                     planId: C,
                     handleCancellation: v,
                 } = (0, d.X)(),
                 [E, b] = (0, r.useState)(!1),
                 [D, j] = (0, r.useState)(null),
                 N =
-                    (h.items.some((t) => {
+                    (x.items.some((t) => {
                         let { planId: n } = t;
                         return !m.JM.has(n);
                     }) &&
-                        null == h.renewalMutations) ||
-                    h.renewalMutations?.items.find((t) => {
+                        null == x.renewalMutations) ||
+                    x.renewalMutations?.items.find((t) => {
                         let { planId: n } = t;
                         return !m.JM.has(n);
                     }) != null,
-                A = [];
-            (A.push({ text: P.intl.string(P.t.rzVN6j), onClick: () => n(), variant: "secondary" }),
+                S = [];
+            (S.push({ text: P.intl.string(P.t.rzVN6j), onClick: () => n(), variant: "secondary" }),
                 N
-                    ? A.push({
+                    ? S.push({
                           text: P.intl.string(P.t.PDTjLN),
-                          onClick: () => g(c.g.PREVIEW),
+                          onClick: () => h(c.g.PREVIEW),
                           disabled: E,
                           variant: "critical-primary",
                           loading: E,
                       })
-                    : A.push({
+                    : S.push({
                           text: P.intl.string(P.t["cY+Oob"]),
                           onClick: () =>
                               (async function () {
@@ -67,8 +67,8 @@ e.d(
                           variant: "critical-primary",
                           loading: E,
                       }));
-            let S = (0, u.Zb)(C),
-                T = S ? P.intl.string(y.default.qbDPGM) : P.intl.string(P.t.LZunzZ);
+            let A = (0, u.Zb)(C),
+                T = A ? P.intl.string(y.default.qbDPGM) : P.intl.string(P.t.LZunzZ);
             return (0, i.jsx)(l.a, {
                 size: "md",
                 transitionState: t,
@@ -109,8 +109,8 @@ e.d(
                                         : P.intl.format(P.t.fCdmNs, { date: e.currentPeriodEnd });
                             }
                     }
-                })(x, e, h, S),
-                actions: A,
+                })(g, e, x, A),
+                actions: S,
                 onClose: async () => n(),
                 children:
                     null != D

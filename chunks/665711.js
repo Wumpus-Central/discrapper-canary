@@ -1,15 +1,15 @@
-var e = i(477900),
-    l = i(582128),
-    a = i(486020),
-    o = i(264837);
-i.d(
-    n,
+var n = l(477900),
+    a = l(582128),
+    r = l(486020),
+    i = l(264837);
+l.d(
+    t,
     {},
     {
-        W: function (t) {
-            let { application: n, iconSize: i = 20 } = t,
-                r = l.useMemo(() => a.Ay.getApplicationIconURL({ id: n.id, icon: n.icon, size: i }), [n, i]);
-            return (0, e.jsx)("img", { className: o.I, src: r, alt: "", height: i, width: i });
+        W: function (e) {
+            let { application: t, iconSize: l = 20 } = e,
+                s = a.useMemo(() => r.Ay.getApplicationIconURL({ id: t.id, icon: t.icon, size: l }), [t, l]);
+            return (0, n.jsx)("img", { className: i.I, src: s, alt: "", height: l, width: l });
         },
     },
 );

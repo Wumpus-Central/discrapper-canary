@@ -68,7 +68,7 @@ function R() {
     if (0 === m.size || u) return !1;
     u = !0;
 }
-class L extends i.Ay.Store {
+class y extends i.Ay.Store {
     static displayName = "SavedMessagesStore";
     initialize() {
         this.waitFor(l.default);
@@ -130,7 +130,7 @@ class L extends i.Ay.Store {
         return null != n && null != n.saveData.dueAt;
     }
 }
-let y = new L(a.h, {
+let L = new y(a.h, {
     POST_CONNECTION_OPEN: function () {
         u = !0;
     },
@@ -229,4 +229,4 @@ let y = new L(a.h, {
         E.add(t.saveData.messageId);
     },
 });
-n.d(t, {}, { A: y });
+n.d(t, {}, { A: L });

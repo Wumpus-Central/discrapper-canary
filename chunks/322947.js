@@ -28,7 +28,7 @@ let R = [
     { name: "H264", encode: !0, decode: !0 },
     { name: "VP8", encode: !0, decode: !0 },
 ];
-function L(e, t) {
+function y(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = t.concat(R),
         r = [];
@@ -46,7 +46,7 @@ function L(e, t) {
     }
     return r;
 }
-function y(e) {
+function L(e) {
     let t = [],
         n = e.has(O.fd.SIGNAL_AV1_ENCODE),
         i = e.has(O.fd.SIGNAL_AV1_DECODE);
@@ -412,13 +412,13 @@ class W extends N.A {
                 (n.on(u.y.Stats, n.handleStats),
                     n.conn.setOnVideoCallback(n.handleVideo),
                     i.getCodecCapabilities((t) => {
-                        let i = y(n.experimentFlags);
+                        let i = L(n.experimentFlags);
                         ((n.codecs = [
                             { type: "audio", name: O.UK.OPUS, priority: 1, payloadType: 120 },
                             ...(n.videoSupported
                                 ? (function (e, t) {
                                       let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-                                      return L(b(e), t, n);
+                                      return y(b(e), t, n);
                                   })(t, i).map((e, t) => {
                                       let n = 101 + 2 * t;
                                       return {
@@ -479,14 +479,14 @@ class W extends N.A {
                     n.getCodecCapabilities((i) => {
                         ((this.onVideoCodecsCallbackAt = performance.now()),
                             this.logger.info(`Available engine codecs: ${JSON.stringify(i)}`));
-                        let r = y(this.experimentFlags);
+                        let r = L(this.experimentFlags);
                         this.logger.info(`Experimental codecs: ${JSON.stringify(r)}`);
                         let o = b(i),
                             d = this.lastOverrideCodecDenylist.length > 0;
                         this.codecs = [
                             { type: "audio", name: O.UK.OPUS, priority: 1, payloadType: 120 },
                             ...(this.videoSupported
-                                ? L(o, r, d).map((e, t) => {
+                                ? y(o, r, d).map((e, t) => {
                                       let n = 101 + 2 * t;
                                       return {
                                           type: "video",

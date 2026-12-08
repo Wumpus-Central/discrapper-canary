@@ -9,18 +9,18 @@ var i = n(435558),
     u = n(723702),
     h = n(792205),
     C = n(731854);
-let A = { ignoredDevices: {} },
-    E = A,
-    _ = !1,
+let E = { ignoredDevices: {} },
+    _ = E,
+    A = !1,
     g = {},
     p = {},
     T = {},
     m = { id: null, justChanged: !1 },
-    f = { id: null, justChanged: !1 },
-    N = /\((.+)\)\s*$/;
+    N = { id: null, justChanged: !1 },
+    f = /\((.+)\)\s*$/;
 function I(e) {
     if ((0, u.uo)() === u.fg.WINDOWS) {
-        let t = e.name.match(N);
+        let t = e.name.match(f);
         if (null != t) return t[1];
     }
     return e.name;
@@ -41,13 +41,13 @@ class x extends s.Ay.DeviceSettingsStore {
     static persistKey = "ConnectedDeviceStore";
     static migrations = [(e) => (null == e.ignoredDevices ? { ...e, ignoredDevices: {} } : e)];
     initialize(e) {
-        (this.waitFor(c.Ay, o.A, d.A), (E = e ?? A));
+        (this.waitFor(c.Ay, o.A, d.A), (_ = e ?? E));
     }
     getUserAgnosticState() {
-        return E;
+        return _;
     }
     get initialized() {
-        return _;
+        return A;
     }
     get lastDeviceConnected() {
         return T;
@@ -62,7 +62,7 @@ class x extends s.Ay.DeviceSettingsStore {
         return p;
     }
     get lastOutputSystemDevice() {
-        return f;
+        return N;
     }
 }
 let v = new x(l.h, {
@@ -80,18 +80,18 @@ let v = new x(l.h, {
             }));
         let s = {};
         if (
-            ((f.justChanged = !1),
+            ((N.justChanged = !1),
             n.forEach((e) => {
                 if (e.id === C.dx) {
                     let t = e.originalId ?? e.originalName;
-                    (t !== f.id && (f.justChanged = !0), (f.id = t));
+                    (t !== N.id && (N.justChanged = !0), (N.id = t));
                     return;
                 }
                 s[I(e)] = e.id;
             }),
-            !_)
+            !A)
         ) {
-            ((g = i), (p = s), (_ = !0));
+            ((g = i), (p = s), (A = !0));
             return;
         }
         let l = Object.keys(g),
@@ -99,16 +99,16 @@ let v = new x(l.h, {
             o = Object.keys(p),
             c = Object.keys(s),
             u = r().difference(l, a),
-            A = r().difference(o, c),
-            E = r().difference(a, l),
-            N = r().difference(c, o);
+            E = r().difference(o, c),
+            _ = r().difference(a, l),
+            f = r().difference(c, o);
         return (
-            (u.length > 0 || A.length > 0) && (T = {}),
+            (u.length > 0 || E.length > 0) && (T = {}),
             d.A.isConnected() &&
-                (E.forEach((e) => {
+                (_.forEach((e) => {
                     T[e] = S(T[e], e, h.E.INPUT);
                 }),
-                N.forEach((e) => {
+                f.forEach((e) => {
                     T[e] = S(T[e], e, h.E.OUTPUT);
                 })),
             !(r().isEqual(l, a) && r().isEqual(o, c)) && ((g = i), (p = s), !0)
@@ -137,11 +137,11 @@ let v = new x(l.h, {
     },
     CONNECTED_DEVICE_IGNORE: function (e) {
         let { displayName: t } = e;
-        ((E.ignoredDevices[t] = !0), (T = {}));
+        ((_.ignoredDevices[t] = !0), (T = {}));
     },
     CONNECTED_DEVICE_NEVER_SHOW_MODAL: function (e) {
         let { neverShowModal: t } = e;
-        (t && (T = {}), (E.neverShowModal = t));
+        (t && (T = {}), (_.neverShowModal = t));
     },
 });
 n.d(t, {}, { A: v, x: I });

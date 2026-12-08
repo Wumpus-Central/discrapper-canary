@@ -26,8 +26,8 @@ let C = "NO_GUILD",
         (e) => e.id,
     ),
     R = new Set(),
-    L = {};
-function y(e) {
+    y = {};
+function L(e) {
     return O.values(e ?? void 0, !0).map((e) => {
         let { id: t } = e;
         return t;
@@ -43,20 +43,20 @@ function b(e) {
             }));
 }
 function D(e) {
-    let t = L[e];
+    let t = y[e];
     if (null != t) return t;
     let n = E.A.getChannel(e);
     return null != n && n.isGuildStageVoice() && (b(n.guild_id), P(n)) ? v(e) : null;
 }
 function v(e) {
-    let t = L[e];
-    return (null == t && ((t = new T.Ay(e)), (L[e] = t), t.rebuild()), t);
+    let t = y[e];
+    return (null == t && ((t = new T.Ay(e)), (y[e] = t), t.rebuild()), t);
 }
 function P(e) {
     return null != e && e.isGuildStageVoice() && g.Ay.countVoiceStatesForChannel(e.id) > 0;
 }
 function M(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : y();
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L();
     return t.reduce((t, n) => {
         let i,
             r = v(n);
@@ -71,19 +71,19 @@ function M(e) {
     }, !1);
 }
 function U(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : y();
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L();
     return M((t) => t.updateParticipant(e), t);
 }
 function w(e) {
-    return null != e && (delete L[e], O.delete(e), !0);
+    return null != e && (delete y[e], O.delete(e), !0);
 }
 function G() {
-    (R.clear(), O.clear(), (L = {}));
+    (R.clear(), O.clear(), (y = {}));
 }
 function x(e, t, n) {
     if (null == n || e.has(n)) return;
     let i = E.A.getChannel(n);
-    i?.isGuildStageVoice() && (t.add(n), null == L[n] && e.add(n));
+    i?.isGuildStageVoice() && (t.add(n), null == y[n] && e.add(n));
 }
 function k(e) {
     let { user: t } = e;
@@ -96,7 +96,7 @@ function F(e) {
 function B(e) {
     let { guild: t } = e;
     var n = t.id;
-    for (let e of O.values(n)) (O.delete(e.id), delete L[e.id]);
+    for (let e of O.values(n)) (O.delete(e.id), delete y[e.id]);
     R.delete(n);
 }
 function V(e) {
@@ -184,7 +184,7 @@ let W = new j(d.h, {
     },
     GUILD_ROLE_UPDATE: function (e) {
         let { guildId: t } = e;
-        if (R.has(t)) return M((e) => e.rebuild(), y(t));
+        if (R.has(t)) return M((e) => e.rebuild(), L(t));
     },
     RTC_CONNECTION_VIDEO: function (e) {
         let { channelId: t, guildId: n, userId: i } = e;
@@ -199,7 +199,7 @@ let W = new j(d.h, {
     GUILD_DELETE: B,
     PASSIVE_UPDATE_V2: function (e) {
         let t = !1;
-        for (let n of y(e.guildId)) t = v(n).rebuild() || t;
+        for (let n of L(e.guildId)) t = v(n).rebuild() || t;
         return t;
     },
 });

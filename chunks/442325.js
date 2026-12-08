@@ -25,8 +25,8 @@ let p = [],
     C = !1,
     O = !1,
     R = !1,
-    L = [],
-    y = new Set(),
+    y = [],
+    L = new Set(),
     b = null,
     D = new Map(),
     v = [],
@@ -38,29 +38,29 @@ function M() {
 function U(e) {
     var t;
     return "route" === e.kind && e.routePath === f.BVt.FRIENDS
-        ? (y.add(e.id), !1)
-        : (y.delete(e.id),
+        ? (L.add(e.id), !1)
+        : (L.delete(e.id),
           !("channel" !== e.kind || (0, h.jq)(e.channelId)) &&
-              ((t = e.channelId), P.track(t), M(), (L = L.filter((e) => e.channelId !== t)), !0));
+              ((t = e.channelId), P.track(t), M(), (y = y.filter((e) => e.channelId !== t)), !0));
 }
 function w(e) {
     return (t) => {
         let n = !1 !== e(t),
             i = p.find((e) => e.id === m),
-            r = null != i && y.has(i.id) && U(i);
+            r = null != i && L.has(i.id) && U(i);
         return n || r;
     };
 }
 function G(e) {
-    if ((y.delete(e.id), "channel" !== e.kind)) return;
+    if ((L.delete(e.id), "channel" !== e.kind)) return;
     let { channelId: t, guildId: n } = e;
-    L = [{ channelId: t, guildId: n, closedAt: Date.now() }, ...L.filter((e) => e.channelId !== t)].slice(0, 10);
+    y = [{ channelId: t, guildId: n, closedAt: Date.now() }, ...y.filter((e) => e.channelId !== t)].slice(0, 10);
 }
 function x(e) {
     null != g && (e.has(g.tabId) || e.has(g.openerId)) && (g = null);
 }
 function k() {
-    (null != m && g?.tabId === m && y.has(m)) || (g = null);
+    (null != m && g?.tabId === m && L.has(m)) || (g = null);
 }
 function F(e) {
     p = p.map((t) => {
@@ -225,8 +225,8 @@ function es(e) {
             }, 0) + 1),
         null == m || p.some((e) => e.id === m) || (m = p[0]?.id ?? null),
         (g = null),
-        (y = new Set()),
-        (L = []),
+        (L = new Set()),
+        (y = []),
         D.clear(),
         P.overwriteHistory(
             (function (e) {
@@ -297,7 +297,7 @@ class eo extends i.Ay.PersistedStore {
         return $(e, "right").length;
     }
     getRecentlyClosed() {
-        return L;
+        return y;
     }
     getFrequentlyOpenedChannelIds() {
         let e = P.frequently;

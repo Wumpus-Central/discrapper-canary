@@ -33,8 +33,8 @@ function I(e) {
         S = (0, l.bG)([c.A], () => c.A.getGuild(I), [I]),
         k = (0, l.bG)([d.A], () => d.A.getRole(I, t?.role_id ?? "")),
         R = (0, r.R)(t, 600),
-        L = (0, A.z)(t),
-        M = (0, m.BB)(S),
+        M = (0, A.z)(t),
+        L = (0, m.BB)(S),
         { shouldHideGuildPurchaseEntryPoints: P } = (0, o.MH)(I),
         O = (0, A.X)(t),
         D = (0, f.A)({ guildId: I, guildProductListingId: t.id, sourceAnalyticsLocations: E });
@@ -58,13 +58,13 @@ function I(e) {
     let U = (0, i.jsx)(x.i, {
         product: t,
         guildId: I,
-        showEditProduct: M,
+        showEditProduct: L,
         showUnpublishProduct: !1,
         showCopyLink: !0,
         showTestDownload: !1,
         showDeleteProduct: !1,
         showReportProduct: !0,
-        onEditProduct: M
+        onEditProduct: L
             ? function () {
                   null != S && g.q(S.id, t.id);
               }
@@ -94,7 +94,7 @@ function I(e) {
             formattedPrice: O,
             role: k,
             ctaComponent: (0, i.jsx)(s.$, { ...D }),
-            productType: L,
+            productType: M,
             shouldShowFullDescriptionButton: v,
             onShowFullDescription: G,
             onTapCard: G,

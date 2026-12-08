@@ -22,8 +22,8 @@ var a = n(478437),
     C = n(309010),
     O = n(543465),
     R = n(977997),
-    L = n(661191),
-    y = n(652215);
+    y = n(661191),
+    L = n(652215);
 let b = Object.freeze({
         audio: !1,
         video: !1,
@@ -44,7 +44,7 @@ function x() {
     return 0 !== D.size && (v++, P++, !0);
 }
 function k(e) {
-    if (null == e || e === y.ME) return !1;
+    if (null == e || e === L.ME) return !1;
     M?.selectedVoiceGuildId === e && P++;
     let t = D.get(e);
     return !(null == t || (t.version === v && t.value === b && O.Ay.isMuted(e))) && ((t.version = -1), !0);
@@ -59,7 +59,7 @@ function B(e, t, n) {
         null != i &&
         i.type !== a.r.GUILD_STAGE_VOICE &&
         n !== i.id &&
-        !!S.A.canBasicChannel(y.hVb.VIEW_CHANNEL, i) &&
+        !!S.A.canBasicChannel(L.hVb.VIEW_CHANNEL, i) &&
         !O.Ay.isChannelMuted(e, t)
     );
 }
@@ -149,9 +149,9 @@ class j extends s.Ay.Store {
                         A = !0;
                         break;
                     }
-                let y = t.streamChannelIdsByGuild.get(e),
-                    D = null != y && y.some((t) => !O.Ay.isChannelMuted(e, t)),
-                    x = L.default.keys(h.A.getStageInstancesByGuild(e)).some((e) => {
+                let L = t.streamChannelIdsByGuild.get(e),
+                    D = null != L && L.some((t) => !O.Ay.isChannelMuted(e, t)),
+                    x = y.default.keys(h.A.getStageInstancesByGuild(e)).some((e) => {
                         let t = g.A.getBasicChannel(e);
                         return null != t && (0, E.A)(t, S.A);
                     }),

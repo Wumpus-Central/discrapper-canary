@@ -1,48 +1,48 @@
-n.d(t, { A: () => N });
-var a = n(477900),
-    i = n(855986),
-    r = n(477782),
-    l = n(570287),
-    u = n(734057),
-    A = n(994500),
-    o = n(287809),
-    s = n(899360),
-    d = n(242225),
-    c = n(931937),
-    I = n(149164),
-    g = n(192308),
-    f = n(291848),
-    p = n(792996);
-let G = [];
-function N(e) {
-    let { user: t, location: N, source: m } = e,
-        O = (0, c.A)(N),
-        _ = (0, i.bG)([o.default, A.A], () => (0, d.A)(t, o.default.getCurrentUser()?.id, A.A), [t]),
-        y = (0, i.bG)([u.A], () => null != u.A.getDMFromUserId(t.id), [t.id]),
-        E = (0, l.A)(t.id),
-        b = O.length > 0 && _ && (y || E),
-        { data: S } = (0, I.s)(b ? O : G);
-    if (!b) return null;
-    let T = (0, s.m$)((0, s.Ay)(S));
-    return (0, a.jsx)(r.Dr, {
+t.d(n, { A: () => p });
+var l = t(477900),
+    i = t(855986),
+    r = t(477782),
+    a = t(570287),
+    u = t(734057),
+    o = t(994500),
+    A = t(287809),
+    s = t(899360),
+    d = t(242225),
+    c = t(931937),
+    f = t(149164),
+    g = t(192308),
+    I = t(291848),
+    _ = t(792996);
+let m = [];
+function p(e) {
+    let { user: n, location: p, source: y } = e,
+        N = (0, c.A)(p),
+        b = (0, i.bG)([A.default, o.A], () => (0, d.A)(n, A.default.getCurrentUser()?.id, o.A), [n]),
+        v = (0, i.bG)([u.A], () => null != u.A.getDMFromUserId(n.id), [n.id]),
+        E = (0, a.A)(n.id),
+        G = N.length > 0 && b && (v || E),
+        { data: T } = (0, f.s)(G ? N : m);
+    if (!G) return null;
+    let O = (0, s.m$)((0, s.Ay)(T));
+    return (0, l.jsx)(r.Dr, {
         id: "invite-to-linked-game-organization",
-        label: p.intl.string(f.default["wkSug+"]),
-        subtext: T,
-        disabled: null != T,
+        label: _.intl.string(I.default["wkSug+"]),
+        subtext: O,
+        disabled: null != O,
         action: () => {
             var e;
             return (
-                (e = t.id),
+                (e = n.id),
                 void (0, g.mM)(async () => {
-                    let { default: t } = await Promise.all([
-                        n.e(672402),
-                        n.e(740775),
-                        n.e(229657),
-                        n.e(635864),
-                        n.e(248988),
-                        n.e(184761),
-                    ]).then(n.bind(n, 739103));
-                    return (n) => (0, a.jsx)(t, { userId: e, source: m, ...n });
+                    let { default: n } = await Promise.all([
+                        t.e(672402),
+                        t.e(740775),
+                        t.e(229657),
+                        t.e(635864),
+                        t.e(248988),
+                        t.e(184761),
+                    ]).then(t.bind(t, 739103));
+                    return (t) => (0, l.jsx)(n, { userId: e, source: y, ...t });
                 })
             );
         },

@@ -1,10 +1,10 @@
-e.d(
-    l,
+t.d(
+    n,
     {},
     {
-        A: function (n) {
-            let { memberCount: l, maxMembers: e } = n;
-            return null != l && null != e && l >= e;
+        A: function (e) {
+            let { memberCount: n, maxMembers: t } = e;
+            return null != n && null != t && n >= t;
         },
     },
 );

@@ -1,71 +1,71 @@
-(r(323874), r(14289), r(35956));
-var n = r(477900),
-    a = r(582128),
-    l = r(834730),
-    i = r(289873),
-    o = r(285796),
-    s = r(666476),
-    c = r(287111),
-    u = r(922329),
-    d = r(466280),
-    f = r(258576),
-    m = r(792996),
-    p = r(153171);
-function h(e, t, r, n) {
-    let a = (0, c.GU)(e, t).length,
-        l = r.map((e) => {
+(n(323874), n(14289), n(35956));
+var r = n(477900),
+    l = n(582128),
+    a = n(834730),
+    i = n(289873),
+    o = n(285796),
+    s = n(666476),
+    u = n(287111),
+    c = n(922329),
+    d = n(466280),
+    f = n(258576),
+    m = n(792996),
+    p = n(153171);
+function h(e, t, n, r) {
+    let l = (0, u.GU)(e, t).length,
+        a = n.map((e) => {
             let t = (0, d.Ft)(e),
-                r = { name: e.name, contentType: t };
-            if (a++ >= 10) return { draft: { ...r, status: "error", errorText: (0, d.XV)() } };
+                n = { name: e.name, contentType: t };
+            if (l++ >= 10) return { draft: { ...n, status: "error", errorText: (0, d.XV)() } };
             switch ((0, d.R9)(e, t)) {
                 case "too-large":
-                    return { draft: { ...r, status: "error", errorText: (0, c.iW)(t) } };
+                    return { draft: { ...n, status: "error", errorText: (0, u.iW)(t) } };
                 case "webp":
                     return {
-                        draft: { ...r, status: "uploading", previewUrl: URL.createObjectURL(e) },
+                        draft: { ...n, status: "uploading", previewUrl: URL.createObjectURL(e) },
                         upload: async () => {
-                            let r = await (0, d.th)(e);
-                            return null == r
-                                ? { errorText: (0, c.iW)(t) }
-                                : { ...(await n(r)), converted: { name: r.name, contentType: r.type } };
+                            let n = await (0, d.th)(e);
+                            return null == n
+                                ? { errorText: (0, u.iW)(t) }
+                                : { ...(await r(n)), converted: { name: n.name, contentType: n.type } };
                         },
                     };
                 case "fits": {
-                    let a = s.XB.has(t) ? URL.createObjectURL(e) : void 0;
-                    return { draft: { ...r, status: "uploading", previewUrl: a }, upload: () => n(e) };
+                    let l = s.XB.has(t) ? URL.createObjectURL(e) : void 0;
+                    return { draft: { ...n, status: "uploading", previewUrl: l }, upload: () => r(e) };
                 }
             }
         });
-    (0, c.fD)(e, t, l);
+    (0, u.fD)(e, t, a);
 }
-r.d(
+n.d(
     t,
     {},
     {
         FM: function (e) {
-            let { projectId: t, surface: r, onUploadFile: n } = e,
-                l = (0, c.G)(t, r),
-                i = a.useCallback((e) => h(t, r, e, n), [t, r, n]),
+            let { projectId: t, surface: n, onUploadFile: r } = e,
+                a = (0, u.G)(t, n),
+                i = l.useCallback((e) => h(t, n, e, r), [t, n, r]),
                 o = (0, d.sm)(i),
-                s = a.useCallback((e) => (0, c.XR)(t, r, e), [t, r]),
-                u = a.useCallback(() => (0, c.lc)(t, r), [t, r]);
+                s = l.useCallback((e) => (0, u.XR)(t, n, e), [t, n]),
+                c = l.useCallback(() => (0, u.lc)(t, n), [t, n]);
             return {
-                drafts: l,
+                drafts: a,
                 addFiles: i,
                 pasteFiles: o,
                 removeDraft: s,
-                settled: l.every((e) => "ready" === e.status),
-                takeRefs: u,
+                settled: a.every((e) => "ready" === e.status),
+                takeRefs: c,
             };
         },
         Nl: function (e) {
-            let { draft: t, onRemove: r } = e;
-            return (0, n.jsxs)(u.p, {
+            let { draft: t, onRemove: n } = e;
+            return (0, r.jsxs)(c.p, {
                 name: t.name,
                 thumbSrc: t.previewUrl,
                 subText:
                     "error" === t.status
-                        ? (0, n.jsx)(l.E, {
+                        ? (0, r.jsx)(a.E, {
                               variant: "body-xs/normal",
                               color: "text-feedback-critical",
                               children: t.errorText,
@@ -73,14 +73,14 @@ r.d(
                         : null,
                 children: [
                     "uploading" === t.status
-                        ? (0, n.jsx)(i.y, { type: i.t.SPINNING_CIRCLE_SIMPLE, className: p.Rk })
+                        ? (0, r.jsx)(i.y, { type: i.t.SPINNING_CIRCLE_SIMPLE, className: p.Rk })
                         : null,
-                    (0, n.jsx)("button", {
+                    (0, r.jsx)("button", {
                         type: "button",
                         className: p.o1,
-                        onClick: () => r(t.localId),
+                        onClick: () => n(t.localId),
                         "aria-label": m.intl.string(f.default.Slam9g),
-                        children: (0, n.jsx)(o.CircleXIcon, { size: "xs", color: "currentColor" }),
+                        children: (0, r.jsx)(o.CircleXIcon, { size: "xs", color: "currentColor" }),
                     }),
                 ],
             });

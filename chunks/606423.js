@@ -13,10 +13,10 @@ var i = e(477900),
     p = e(122328),
     y = e(816252),
     P = e(473702),
-    g = e(916974),
-    h = e(394660);
+    h = e(916974),
+    x = e(394660);
 e(88001);
-var x = e(707328),
+var g = e(707328),
     C = e(792996),
     v = e(298501);
 function E(t) {
@@ -25,7 +25,7 @@ function E(t) {
         ? null
         : (0, i.jsx)("div", {
               className: v.i,
-              children: e ? (0, i.jsx)(h.o, { userDiscountOffer: n }) : (0, i.jsx)(y._, { userDiscountOffer: n }),
+              children: e ? (0, i.jsx)(x.o, { userDiscountOffer: n }) : (0, i.jsx)(y._, { userDiscountOffer: n }),
           });
 }
 e.d(
@@ -39,12 +39,12 @@ e.d(
                     onClose: e,
                     premiumType: l,
                     setStep: y,
-                    churnUserDiscountOffer: h,
+                    churnUserDiscountOffer: x,
                     isFetchingChurnDiscountOffer: v,
                     planId: b,
                     isPremiumGroupContinuation: D,
                     fullPrice: j,
-                } = (0, g.X)(),
+                } = (0, h.X)(),
                 N = (0, s.bG)([d.default], () => {
                     let t = d.default.getCurrentUser();
                     return (a()(null != t, "ProfileItem: currentUser cannot be undefined"), t);
@@ -52,8 +52,8 @@ e.d(
             r.useEffect(() => {
                 (0, c.A)(N.id, N.getAvatarURL(null, 80));
             }, [N]);
-            let A = (0, f.A)(),
-                S = "US" === A.ipCountryCode && "CA" === A.ipSubdivisionCode,
+            let S = (0, f.A)(),
+                A = "US" === S.ipCountryCode && "CA" === S.ipSubdivisionCode,
                 T = (0, m.Zb)(b);
             if (v)
                 return (0, i.jsx)(o.a, {
@@ -64,14 +64,14 @@ e.d(
                         e();
                     },
                 });
-            let I = T ? C.intl.string(x.default.z2vO3h) : C.intl.string(C.t.PWq8TL);
+            let I = T ? C.intl.string(g.default.z2vO3h) : C.intl.string(C.t.PWq8TL);
             t = D
                 ? void 0
                 : T
-                  ? C.intl.formatToPlainString(x.default.stVlc6, { cooldownMonths: 12 })
+                  ? C.intl.formatToPlainString(g.default.stVlc6, { cooldownMonths: 12 })
                   : C.intl.string(C.t.SOC4ML);
             let M = [],
-                L = null != h && null != j;
+                L = null != x && null != j;
             return (
                 L
                     ? M.push({
@@ -82,7 +82,7 @@ e.d(
                       })
                     : M.push({ text: C.intl.string(C.t.rzVN6j), onClick: () => e(), variant: "secondary" }),
                 M.push({
-                    text: S ? C.intl.string(C.t.PfnxqD) : C.intl.string(C.t["3PatSz"]),
+                    text: A ? C.intl.string(C.t.PfnxqD) : C.intl.string(C.t["3PatSz"]),
                     onClick: () => y(P.g.CONFIRM),
                     variant: "primary",
                 }),
@@ -91,7 +91,7 @@ e.d(
                     title: I,
                     subtitle: t,
                     actions: M,
-                    preview: L && (0, i.jsx)(E, { churnUserDiscountOffer: h, isPremiumGroupContinuation: D }),
+                    preview: L && (0, i.jsx)(E, { churnUserDiscountOffer: x, isPremiumGroupContinuation: D }),
                     onClose: async () => e(),
                     children: (0, i.jsx)(p.l, {
                         currentUser: N,

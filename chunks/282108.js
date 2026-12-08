@@ -23,7 +23,7 @@ function p(e) {
         : (function (e, t) {
               let n = u.default.getCurrentUser();
               if (null == n || t === n.id) return f.LO.NONE;
-              let i = L(e, t, [o.A, c.A]);
+              let i = y(e, t, [o.A, c.A]);
               return null == i ? f.LO.NONE : m(i);
           })(t, n);
 }
@@ -82,7 +82,7 @@ function N(e, t) {
                     ("image" in n && null != n.image && n.image?.width === 0 && n.image?.height === 0) ||
                     ("images" in n && n.images?.some((e) => null != e && 0 === e.width && 0 === e.height))
                 ) &&
-                    y(
+                    L(
                         null != (r = n).content_scan_version
                             ? r.content_scan_version
                             : null != r.contentScanVersion || null != r.contentScanVersion
@@ -96,14 +96,14 @@ function N(e, t) {
                 (a = e.media),
                 0 !== (l = c).length &&
                     0 !== l.filter((e) => !C(e, { type: E.D.Attachment, media: a })).length &&
-                    y(a.content_scan_version ?? a.contentScanVersion, l)
+                    L(a.content_scan_version ?? a.contentScanVersion, l)
             );
         case E.D.GenericMedia:
             return (
                 (o = e.media),
                 0 !== (d = c).length &&
                     0 !== d.filter((e) => !C(e, { type: E.D.GenericMedia, media: o })).length &&
-                    y(o.contentScanMetadata?.version, d)
+                    L(o.contentScanMetadata?.version, d)
             );
         default:
             return !1;
@@ -145,7 +145,7 @@ function R(e) {
     for (let n of I()) (e & n.bitmask) > 0 && t.push(n.harmType);
     return t;
 }
-function L(e, t) {
+function y(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [o.A, c.A],
         [i, r] = n,
         a = i.getChannel(e),
@@ -158,7 +158,7 @@ function L(e, t) {
               : E.v.NON_FRIEND_DM
           : E.v.GUILD;
 }
-function y(e, t) {
+function L(e, t) {
     let n = A.A.validContentScanVersion;
     return -1 !== e && (t.includes(f.kn.GORE) || t.includes(f.kn.SELF_HARM) ? null == e || e < n : null == e);
 }
@@ -207,7 +207,7 @@ function D(e) {
             },
             O8: m,
             b: S,
-            c2: L,
+            c2: y,
             f: b,
             gh: C,
             ku: I,

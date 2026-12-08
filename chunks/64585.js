@@ -10,27 +10,27 @@ var i = n(73153),
     u = n(3137),
     h = n(559908),
     C = n(652215);
-let A = (0, s.aN)("poggermode_applause", l.A.getSoundpack()),
-    E = !1,
+let E = (0, s.aN)("poggermode_applause", l.A.getSoundpack()),
     _ = !1,
+    A = !1,
     g = [],
     p = null;
 function T() {
-    (A.stop(), (E = !1));
+    (E.stop(), (_ = !1));
 }
 function m() {
     let e = u.A.isEnabled(),
         t = u.A.comboSoundsEnabled;
     return !!e && !!t && null != c.Ay.getChannelId();
 }
-function f() {
-    if (0 === g.length || !m() || _) return;
-    _ = !0;
-    let [e, t] = g[g.length - 1];
-    ((0, s.Ak)(e, t), (p = setTimeout(N, 1e3)));
-}
 function N() {
-    (g.pop(), (_ = !1), f());
+    if (0 === g.length || !m() || A) return;
+    A = !0;
+    let [e, t] = g[g.length - 1];
+    ((0, s.Ak)(e, t), (p = setTimeout(f, 1e3)));
+}
+function f() {
+    (g.pop(), (A = !1), N());
 }
 class I extends r.A {
     _initialize() {
@@ -52,7 +52,7 @@ class I extends r.A {
     }
     setVolume(e) {
         let { state: t } = e;
-        t === C.S7L.RTC_CONNECTED ? (A.volume = 0.1) : (A.volume = 1);
+        t === C.S7L.RTC_CONNECTED ? (E.volume = 0.1) : (E.volume = 1);
     }
     handleTypingStop(e) {
         let { userId: t } = e;
@@ -69,14 +69,14 @@ class I extends r.A {
             n = d.A.isTyping(e, t),
             i = h.Ay.getUserCombo(t, e),
             r = i?.multiplier ?? 1;
-        n && r >= 7 ? E || (A.loop(), (E = !0)) : T();
+        n && r >= 7 ? _ || (E.loop(), (_ = !0)) : T();
     }
     playAchievementUnlockSound() {
         m() &&
             (function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
                     n = o.A.isConnected();
-                (g.push([e, t * (n ? 0.1 : 1)]), f());
+                (g.push([e, t * (n ? 0.1 : 1)]), N());
             })("poggermode_achievement_unlock");
     }
 }

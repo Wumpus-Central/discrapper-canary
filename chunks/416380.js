@@ -25,7 +25,7 @@ class S extends s.A {
         (A.bW.beforeSendCallbacks.push({
             hasChanges: () => !1,
             processProto: () => {
-                y(m, !1);
+                L(m, !1);
             },
         }),
             A.bW.beforeSendCallbacks.push({
@@ -108,21 +108,21 @@ class S extends s.A {
     }
 }
 function N() {
-    ((T = !0), y(p, !0));
+    ((T = !0), L(p, !0));
 }
 function C() {
     ((T = !1), clearTimeout(g), (g = null));
 }
 function O(e) {
-    T && "active" !== e.state && (clearTimeout(g), (g = null), L(!1));
+    T && "active" !== e.state && (clearTimeout(g), (g = null), y(!1));
 }
 function R() {
-    T && (clearTimeout(g), (g = null), L(!1));
+    T && (clearTimeout(g), (g = null), y(!1));
 }
-async function L(e) {
+async function y(e) {
     if (T) {
         if (
-            (y(m, !1),
+            (L(m, !1),
             !f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                 (u.A.hasPendingUsage() ||
                     d.Ay.hasPendingUsage() ||
@@ -143,8 +143,8 @@ async function L(e) {
         });
     }
 }
-function y(e, t) {
-    (null != g && clearTimeout(g), (g = setTimeout(() => L(t), e)));
+function L(e, t) {
+    (null != g && clearTimeout(g), (g = setTimeout(() => y(t), e)));
 }
 let b = new S();
 n.d(t, {}, { A: b });

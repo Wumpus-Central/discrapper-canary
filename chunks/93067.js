@@ -38,20 +38,20 @@ n.d(
                 })(r);
             E = null != C ? `${t} ${C}` : t;
             let [I] = i.useState(new s.Ep()),
-                [S, b] = i.useState(!1),
+                [b, S] = i.useState(!1),
                 [y, _] = i.useState(!1),
                 N = i.useCallback(() => {
                     I.start(
                         250,
                         () => {
-                            b(!1);
+                            S(!1);
                         },
                         !1,
                     );
-                }, [I, b]),
+                }, [I, S]),
                 w = i.useCallback(() => {
-                    (I.stop(), b(!0));
-                }, [I, b]),
+                    (I.stop(), S(!0));
+                }, [I, S]),
                 R = i.useCallback(() => {
                     _(!0);
                 }, []),
@@ -78,7 +78,7 @@ n.d(
                         }),
                     }),
                 targetElementRef: v,
-                shouldShow: y || S,
+                shouldShow: y || b,
                 position: "bottom",
                 children: (e) =>
                     (0, l.jsx)(f.A, {

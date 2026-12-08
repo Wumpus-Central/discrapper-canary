@@ -23,8 +23,8 @@ var i,
     C,
     O,
     R = n(852015),
-    L = n(144367),
-    y = n(428420),
+    y = n(144367),
+    L = n(428420),
     b = n(505816),
     D = n(467276),
     v = n(82180);
@@ -66,8 +66,8 @@ class P extends b.G {
     create(e) {
         let t = { seconds: "0", nanos: 0 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -133,8 +133,8 @@ class x extends b.G {
     create(e) {
         let t = { type: 0, filters: [], subtype: 0, hash: "" };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -194,8 +194,8 @@ class F extends b.G {
     create(e) {
         let t = { variationId: 0 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -240,7 +240,7 @@ class V extends b.G {
             { no: 14, name: "user_has_flag", kind: "message", oneof: "filter", T: () => e0 },
             { no: 15, name: "unit_id_in_range_by_hash", kind: "message", oneof: "filter", T: () => e2 },
             { no: 16, name: "client_release_channel", kind: "message", oneof: "filter", T: () => e6 },
-            { no: 17, name: "always", kind: "message", oneof: "filter", T: () => e7 },
+            { no: 17, name: "always", kind: "message", oneof: "filter", T: () => e8 },
             { no: 18, name: "client_system_locale", kind: "message", oneof: "filter", T: () => ee },
             { no: 19, name: "unit_id_in_experiment", kind: "message", oneof: "filter", T: () => te },
             { no: 20, name: "user_premium_type", kind: "message", oneof: "filter", T: () => tn },
@@ -260,8 +260,8 @@ class V extends b.G {
     create(e) {
         let t = { filter: { oneofKind: void 0 }, negate: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -358,7 +358,7 @@ class V extends b.G {
                 case 17:
                     r.filter = {
                         oneofKind: "always",
-                        always: e7.internalBinaryRead(e, e.uint32(), n, r.filter.always),
+                        always: e8.internalBinaryRead(e, e.uint32(), n, r.filter.always),
                     };
                     break;
                 case 18:
@@ -489,7 +489,7 @@ class V extends b.G {
             "clientReleaseChannel" === e.filter.oneofKind &&
                 e6.internalBinaryWrite(e.filter.clientReleaseChannel, t.tag(16, R.O0.LengthDelimited).fork(), n).join(),
             "always" === e.filter.oneofKind &&
-                e7.internalBinaryWrite(e.filter.always, t.tag(17, R.O0.LengthDelimited).fork(), n).join(),
+                e8.internalBinaryWrite(e.filter.always, t.tag(17, R.O0.LengthDelimited).fork(), n).join(),
             "clientSystemLocale" === e.filter.oneofKind &&
                 ee.internalBinaryWrite(e.filter.clientSystemLocale, t.tag(18, R.O0.LengthDelimited).fork(), n).join(),
             "unitIdInExperiment" === e.filter.oneofKind &&
@@ -544,8 +544,8 @@ class j extends b.G {
     create(e) {
         let t = { workAccounts: !1, personalAccounts: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -590,8 +590,8 @@ class Y extends b.G {
     create(e) {
         let t = { guildIds: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -636,8 +636,8 @@ class $ extends b.G {
     create(e) {
         let t = { userIds: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -682,8 +682,8 @@ class X extends b.G {
     create(e) {
         let t = { locales: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -721,8 +721,8 @@ class Q extends b.G {
     create(e) {
         let t = { locales: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -760,8 +760,8 @@ class Z extends b.G {
     create(e) {
         let t = { locales: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -799,8 +799,8 @@ class et extends b.G {
     create(e) {
         let t = { locations: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -839,8 +839,8 @@ class ei extends b.G {
     create(e) {
         let t = { city: "", subdivision: "", country: "" };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -888,8 +888,8 @@ class ea extends b.G {
     create(e) {
         let t = { isoCountry: "", isoSubdivision: "" };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -934,8 +934,8 @@ class el extends b.G {
     create(e) {
         let t = { location: { oneofKind: void 0 } };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -995,8 +995,8 @@ class ed extends b.G {
     create(e) {
         let t = { locations: [], preferClientIp: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1042,8 +1042,8 @@ class eu extends b.G {
     create(e) {
         let t = { isoCountries: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1081,8 +1081,8 @@ class eE extends b.G {
     create(e) {
         let t = { blocks: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1123,8 +1123,8 @@ class ef extends b.G {
     create(e) {
         let t = { blocks: [], preferClientIp: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1177,8 +1177,8 @@ class eI extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1238,7 +1238,7 @@ let ep = new eI();
 class em extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersion", [
-            { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => ey },
+            { no: 1, name: "ranges", kind: "message", repeat: 1, T: () => eL },
             { no: 2, name: "work_around_pyoto_bug", kind: "scalar", T: 8 },
             { no: 3, name: "os_version", kind: "message", T: () => eS },
             { no: 4, name: "allow_sdk_fallback", kind: "scalar", T: 8 },
@@ -1247,8 +1247,8 @@ class em extends b.G {
     create(e) {
         let t = { ranges: [], workAroundPyotoBug: !1, allowSdkFallback: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1259,7 +1259,7 @@ class em extends b.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.ranges.push(ey.internalBinaryRead(e, e.uint32(), n));
+                    r.ranges.push(eL.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
                     r.workAroundPyotoBug = e.bool();
@@ -1282,7 +1282,7 @@ class em extends b.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.ranges.length; i++)
-            ey.internalBinaryWrite(e.ranges[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+            eL.internalBinaryWrite(e.ranges[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
         (!1 !== e.workAroundPyotoBug && t.tag(2, R.O0.Varint).bool(e.workAroundPyotoBug),
             e.osVersion && eS.internalBinaryWrite(e.osVersion, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.allowSdkFallback && t.tag(4, R.O0.Varint).bool(e.allowSdkFallback));
@@ -1300,8 +1300,8 @@ class eT extends b.G {
     create(e) {
         let t = { ranges: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1339,8 +1339,8 @@ class eN extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1384,8 +1384,8 @@ class eO extends b.G {
     create(e) {
         let t = { version: "", inclusive: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1419,7 +1419,7 @@ class eO extends b.G {
     }
 }
 let eR = new eO();
-class eL extends b.G {
+class ey extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersionRange", [
             { no: 1, name: "lower_bound", kind: "message", T: () => eD },
@@ -1429,8 +1429,8 @@ class eL extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1463,7 +1463,7 @@ class eL extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ey = new eL();
+let eL = new ey();
 class eb extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.SDKVersionRangeBound", [
@@ -1474,8 +1474,8 @@ class eb extends b.G {
     create(e) {
         let t = { inclusive: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1518,8 +1518,8 @@ class ev extends b.G {
     create(e) {
         let t = { version: 0 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1564,8 +1564,8 @@ class eM extends b.G {
     create(e) {
         let t = { allowNonNativeWeb: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1627,8 +1627,8 @@ class ew extends b.G {
     create(e) {
         let t = { ranges: [], workAroundPyotoBug: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1673,8 +1673,8 @@ class ex extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1718,8 +1718,8 @@ class eF extends b.G {
     create(e) {
         let t = { inclusive: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1764,8 +1764,8 @@ class eV extends b.G {
     create(e) {
         let t = { major: 0 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1813,8 +1813,8 @@ class ej extends b.G {
     create(e) {
         let t = { commitHashes: [], prNumbers: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1865,8 +1865,8 @@ class eY extends b.G {
     create(e) {
         let t = { isBot: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1907,8 +1907,8 @@ class e$ extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1951,8 +1951,8 @@ class eX extends b.G {
     create(e) {
         let t = { value: "0" };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -1993,8 +1993,8 @@ class eQ extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2039,8 +2039,8 @@ class eZ extends b.G {
     create(e) {
         let t = { mask: "0" };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2082,8 +2082,8 @@ class e1 extends b.G {
     create(e) {
         let t = { hashKey: "", stopRingPosition: 0, startRingPosition: 0 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2132,8 +2132,8 @@ class e3 extends b.G {
     create(e) {
         let t = { releaseChannels: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2171,8 +2171,8 @@ class e5 extends b.G {
     create(e) {
         let t = { designIds: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2205,7 +2205,7 @@ class e5 extends b.G {
     }
 }
 let e4 = new e5();
-class e8 extends b.G {
+class e7 extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Always", [{ no: 1, name: "value", kind: "scalar", T: 8 }], {
             "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_UTILITY",
@@ -2214,8 +2214,8 @@ class e8 extends b.G {
     create(e) {
         let t = { value: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2241,7 +2241,7 @@ class e8 extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e8();
+let e8 = new e7();
 class e9 extends b.G {
     constructor() {
         super(
@@ -2259,8 +2259,8 @@ class e9 extends b.G {
     create(e) {
         let t = { experimentId: "0", variationIds: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2310,8 +2310,8 @@ class tt extends b.G {
     create(e) {
         let t = { premiumTypes: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2359,8 +2359,8 @@ class ti extends b.G {
     create(e) {
         let t = { filterSnapshotName: "", targetFilterValues: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2416,8 +2416,8 @@ class ta extends b.G {
     create(e) {
         let t = { guildIds: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2468,8 +2468,8 @@ class tl extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2520,8 +2520,8 @@ class td extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2569,8 +2569,8 @@ class tu extends b.G {
     create(e) {
         let t = { features: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2608,8 +2608,8 @@ class tE extends b.G {
     create(e) {
         let t = { installationIds: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -2712,12 +2712,12 @@ var tf = n(335871),
         (f[(f.RANDOM_PER_CHECK = 1)] = "RANDOM_PER_CHECK"),
         (f[(f.LEGACY_HASH = 2)] = "LEGACY_HASH"),
         f),
-    tL =
+    ty =
         (((h = {})[(h.LEVEL_UNSPECIFIED = 0)] = "LEVEL_UNSPECIFIED"),
         (h[(h.ORGANIZATION = 1)] = "ORGANIZATION"),
         (h[(h.SQUAD = 2)] = "SQUAD"),
         h),
-    ty =
+    tL =
         (((I = {})[(I.FISCAL_PERIOD_UNSPECIFIED = 0)] = "FISCAL_PERIOD_UNSPECIFIED"),
         (I[(I.H1 = 1)] = "H1"),
         (I[(I.H2 = 2)] = "H2"),
@@ -2925,8 +2925,8 @@ class tx extends b.G {
             officialHoldoutOptOutReason: "",
         };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3226,8 +3226,8 @@ class tk extends b.G {
     create(e) {
         let t = { mode: 0, linkedId: "0", sharedControl: !1 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3293,8 +3293,8 @@ class tB extends b.G {
             conversationType: "",
         };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3355,13 +3355,13 @@ class tH extends b.G {
                 no: 1,
                 name: "level",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.Level", tL],
+                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.Level", ty],
             },
             {
                 no: 2,
                 name: "fiscal_period",
                 kind: "enum",
-                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.FiscalPeriod", ty],
+                T: () => ["discord_protos.discord_experimentation.v1.HoldoutScope.FiscalPeriod", tL],
             },
             { no: 3, name: "fiscal_year", kind: "scalar", T: 5 },
             {
@@ -3375,8 +3375,8 @@ class tH extends b.G {
     create(e) {
         let t = { level: 0, fiscalPeriod: 0, fiscalYear: 0, readoutFrequency: 0 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3447,8 +3447,8 @@ class tW extends b.G {
             owningSlotId: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3536,8 +3536,8 @@ class tK extends b.G {
     create(e) {
         let t = { start: 0, stop: 0, type: 0, assignmentMode: 0, exposureMode: 0 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3590,8 +3590,8 @@ class tz extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3611,8 +3611,8 @@ class tX extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3646,8 +3646,8 @@ class tq extends b.G {
             decisionLogSampleRate: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3707,8 +3707,8 @@ class tJ extends b.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3759,8 +3759,8 @@ class t0 extends b.G {
     create(e) {
         let t = { status: 0, rampSteps: [], id: "0" };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3815,8 +3815,8 @@ class t2 extends b.G {
     create(e) {
         let t = { status: 0, rampSteps: [], id: "0" };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3858,7 +3858,7 @@ let t3 = new t2();
 class t6 extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.RampStep", [
-            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t8 },
+            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t7 },
             { no: 2, name: "hold_duration", kind: "message", T: () => M },
             { no: 3, name: "require_manual_approval", kind: "scalar", T: 8 },
             { no: 4, name: "started_at", kind: "message", T: () => tf.D },
@@ -3875,8 +3875,8 @@ class t6 extends b.G {
     create(e) {
         let t = { variationBuckets: [], requireManualApproval: !1, status: 0 };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3887,7 +3887,7 @@ class t6 extends b.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.variationBuckets.push(t8.internalBinaryRead(e, e.uint32(), n));
+                    r.variationBuckets.push(t7.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
                     r.holdDuration = M.internalBinaryRead(e, e.uint32(), n, r.holdDuration);
@@ -3919,7 +3919,7 @@ class t6 extends b.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.variationBuckets.length; i++)
-            t8.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+            t7.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
         (e.holdDuration && M.internalBinaryWrite(e.holdDuration, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.requireManualApproval && t.tag(3, R.O0.Varint).bool(e.requireManualApproval),
             e.startedAt && tf.D.internalBinaryWrite(e.startedAt, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
@@ -3942,8 +3942,8 @@ class t4 extends b.G {
     create(e) {
         let t = { variationId: 0, buckets: [] };
         return (
-            globalThis.Object.defineProperty(t, y.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, L.x)(this, t, e),
+            globalThis.Object.defineProperty(t, L.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, y.x)(this, t, e),
             t
         );
     }
@@ -3977,4 +3977,4 @@ class t4 extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t8 = new t4();
+let t7 = new t4();

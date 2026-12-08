@@ -23,8 +23,8 @@ var i = n(681154),
     C = n(927813),
     O = n(449054),
     R = n(983253),
-    L = n(435713),
-    y = n(116127),
+    y = n(435713),
+    L = n(116127),
     b = n(596720),
     D = n(449e3),
     v = n(859524),
@@ -99,7 +99,7 @@ function eC(e, t) {
     return !1;
 }
 function eO(e) {
-    if (!y.A.filterStaffContent()) return !0;
+    if (!L.A.filterStaffContent()) return !0;
     if ((0, v.xj)(e)) {
         if (e.data.guild_id === b.VL) return !0;
         let t = I.A.getGuild(e.data.guild_id);
@@ -116,7 +116,7 @@ function eR(e, t, n, i) {
         r
     );
 }
-function eL() {
+function ey() {
     if (
         ((ea = ea.filter((e) => e.type !== b.Mm.RECOMMENDED_GUILDS)),
         (es = es.filter((e) => e.type !== b.Mm.RECOMMENDED_GUILDS)),
@@ -135,7 +135,7 @@ function eL() {
         ea.splice(e, 0, i);
     } else ea.splice(5, 0, i);
 }
-function ey() {
+function eL() {
     let e = new Set();
     if (
         (W.forEach((t) => {
@@ -236,7 +236,7 @@ function eb(e) {
         }),
         (ea = eR(ea, r, b.Mm.ACTIVITY, 5)),
         (es = eR(es, a, b.Mm.ACTIVITY, 5)),
-        eL(),
+        ey(),
         null != K.load_id &&
             H !== K.load_id &&
             ((0, w.h)({
@@ -315,7 +315,7 @@ class ek extends r.Ay.PersistedStore {
     static displayName = "ICYMIStore";
     static persistKey = "ICYMIStore";
     initialize(e) {
-        (this.waitFor(c.A, A.default, f.A, s.A, d.A, h.A, u.Ay, I.A, y.A, D.A, p.A, m.A, g.Ay, T.A, S.Ay, N.default),
+        (this.waitFor(c.A, A.default, f.A, s.A, d.A, h.A, u.Ay, I.A, L.A, D.A, p.A, m.A, g.Ay, T.A, S.Ay, N.default),
             this.syncWith([c.A, A.default, N.default], eS),
             null != e &&
                 ((V = e.dehydratedItems ?? []).forEach((e) => {
@@ -516,7 +516,7 @@ let eF = new ek(a.h, {
     },
     LOAD_ICYMI_FROM_NOTIFICATION: function (e) {
         let { messageItem: t, customStatusItem: n } = e;
-        if (null != n) return ((ei = n), null != H && ((W = W.length > 0 ? W : [...V]), ey(), eb()), !0);
+        if (null != n) return ((ei = n), null != H && ((W = W.length > 0 ? W : [...V]), eL(), eb()), !0);
         if (null != t) {
             let e = {
                 id: t.message.id,
@@ -597,12 +597,12 @@ let eF = new ek(a.h, {
         }
         ((W = c.items),
             null != d && ((eI = (0, R.Sw)(eI, { type: "success", items: c.discoverItems, loadId: a })), (ep = d)),
-            ey(),
+            eL(),
             (K = {
                 load_id: null != d && "none" === a && 0 === r.length ? null : a,
                 load_time_millis: Date.now() - s,
                 feed_item_ids: W.flatMap((e) => {
-                    let t = (0, L.v)(e);
+                    let t = (0, y.v)(e);
                     return null == t ? [] : [t];
                 }),
             }));
@@ -689,7 +689,7 @@ let eF = new ek(a.h, {
     },
     LOAD_ICYMI_RECOMMENDED_GUILDS: function (e) {
         let { guilds: t } = e;
-        ((eo = t.map((e) => (0, O.jE)(e.guild))), eL());
+        ((eo = t.map((e) => (0, O.jE)(e.guild))), ey());
     },
     ICYMI_CUSTOM_SCORES_UPDATED: function (e) {
         let { channelScores: t, guildId: n, guildScore: i } = e;

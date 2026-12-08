@@ -1,8 +1,8 @@
 n.d(t, {
     Ys: () => T,
-    zK: () => y,
+    zK: () => L,
     yF: () => b,
-    HW: () => L,
+    HW: () => y,
     z5: () => D,
     tB: () => U,
     x2: () => p,
@@ -121,12 +121,12 @@ function O(e) {
 function R(e, t) {
     s.h.dispatch({ type: "GUILD_ROOM_PENDING_NOTE_PLACE", roomId: e, position: t });
 }
-function L(e) {
+function y(e) {
     s.h.dispatch({ type: "GUILD_ROOM_PENDING_NOTE_DELETE", roomId: e });
 }
-async function y(e, t, n, i) {
+async function L(e, t, n, i) {
     let r = d.default.fromTimestamp(Date.now());
-    (s.h.dispatch({ type: "GUILD_ROOM_NOTE_CREATE_START", roomId: t, localId: r, position: i }), L(t));
+    (s.h.dispatch({ type: "GUILD_ROOM_NOTE_CREATE_START", roomId: t, localId: r, position: i }), y(t));
     try {
         (await (async function (e, t, n) {
             return await a.Bo.post({ url: h.Rsh.GUILD_ROOM_OBJECT_CREATE(e, t), body: n, rejectWithError: !0 });

@@ -47,7 +47,7 @@ function N(e) {
         timestamp: new Date(e.timestamp),
         editedTimestamp: null != e.edited_timestamp ? new Date(e.edited_timestamp) : null,
         attachments: e.attachments ?? [],
-        embeds: y(e),
+        embeds: L(e),
         components: (0, s.ZV)(e.components ?? []),
         codedLinks: g.MRS.NON_PARSED.has(e.type) ? [] : (0, a.Ay)(e.content),
     });
@@ -65,7 +65,7 @@ function C(e) {
         C = e?.gift_info,
         O = e.gifting_prompt,
         R = null != e.interaction ? u.createFromServer(e.interaction) : null,
-        y = e.type === g.lAJ.THREAD_STARTER_MESSAGE ? e.referenced_message?.author?.id : void 0,
+        L = e.type === g.lAJ.THREAD_STARTER_MESSAGE ? e.referenced_message?.author?.id : void 0,
         b = e.content;
     return (
         e.type === g.lAJ.PREMIUM_REFERRAL &&
@@ -79,8 +79,8 @@ function C(e) {
             author: h,
             actor: null != e.actor ? S(e.actor) : null,
             webhookId: e.webhook_id,
-            blocked: A.A.isBlockedForMessage(e) || (null != y && A.A.isBlocked(y)),
-            ignored: A.A.isIgnoredForMessage(e) || (null != y && A.A.isIgnored(y)),
+            blocked: A.A.isBlockedForMessage(e) || (null != L && A.A.isBlocked(L)),
+            ignored: A.A.isIgnoredForMessage(e) || (null != L && A.A.isIgnored(L)),
             mentionEveryone: e.mention_everyone,
             mentions: s,
             mentionRoles: o,
@@ -97,7 +97,7 @@ function C(e) {
             content: b,
             referralTrialOfferId: t,
             premiumGroupInviteId: n,
-            call: L(e.call, a.timestamp),
+            call: y(e.call, a.timestamp),
             messageSnapshots: v(e),
             reactions: D(i ?? e.reactions, e.poll),
             interaction: R,
@@ -123,12 +123,12 @@ function R(e, t) {
     let n = e,
         i = !1;
     return (
-        null != t.call && (n = n.set("call", L(t.call, e.timestamp))),
+        null != t.call && (n = n.set("call", y(t.call, e.timestamp))),
         null != t.attachments && (n = n.set("attachments", t.attachments)),
         null != t.application && (n = n.set("application", t.application)),
         null != t.activity && (n = n.set("activity", t.activity)),
         null != t.content && "" !== t.content && (n = n.set("content", t.content)),
-        null != t.embeds && (n = n.set("embeds", y(t))),
+        null != t.embeds && (n = n.set("embeds", L(t))),
         null != t.message_snapshots && (n = n.set("messageSnapshots", v(t))),
         t.pinned !== n.pinned && (n = n.set("pinned", t.pinned)),
         null != n.webhookId && null != t.author && (n = n.set("author", new c.A(t.author))),
@@ -149,7 +149,7 @@ function R(e, t) {
         n
     );
 }
-function L(e, t) {
+function y(e, t) {
     if (null != e) {
         let n = null != e.ended_timestamp ? r()(new Date(e.ended_timestamp)) : null,
             i = null != n ? r().duration(n.diff(t)) : null;
@@ -157,7 +157,7 @@ function L(e, t) {
     }
     return null;
 }
-function y(e) {
+function L(e) {
     if (null == e.embeds) return [];
     let t = e.embeds.map((t) => (0, h.fK)(e.channel_id, e.id, t));
     return (0, h.nh)(t);

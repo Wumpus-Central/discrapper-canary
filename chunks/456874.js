@@ -81,7 +81,7 @@ function R(e) {
             n.forEach(N));
     });
 }
-function L() {
+function y() {
     for (let e in h) {
         let t = h[e];
         if (null != t && null != t.mostRecentMessage) {
@@ -91,7 +91,7 @@ function L() {
         }
     }
 }
-class y extends a.Ay.Store {
+class L extends a.Ay.Store {
     static displayName = "ThreadMessageStore";
     initialize() {
         this.waitFor(u.A, _.A);
@@ -117,7 +117,7 @@ class y extends a.Ay.Store {
         return h;
     }
 }
-let b = new y(s.h, {
+let b = new L(s.h, {
     CONNECTION_OPEN: function (e) {
         ((I = {}), f.clear(), e.guilds.forEach(g));
     },
@@ -157,9 +157,9 @@ let b = new y(s.h, {
     },
     LOAD_THREADS_SUCCESS: O,
     LOAD_ARCHIVED_THREADS_SUCCESS: O,
-    RELATIONSHIP_ADD: L,
-    RELATIONSHIP_UPDATE: L,
-    RELATIONSHIP_REMOVE: L,
+    RELATIONSHIP_ADD: y,
+    RELATIONSHIP_UPDATE: y,
+    RELATIONSHIP_REMOVE: y,
     SEARCH_MESSAGES_SUCCESS: R,
     MOD_VIEW_SEARCH_MESSAGES_SUCCESS: R,
     THREAD_DELETE: function (e) {

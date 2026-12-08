@@ -5,8 +5,8 @@ var e = n(582128),
     r = n(314116),
     u = n(858899),
     c = n(233470),
-    s = n(258576),
-    o = n(792996),
+    o = n(258576),
+    s = n(792996),
     d = n(167483);
 function f(t, l) {
     let n = (0, a.Bs)(t);
@@ -15,12 +15,12 @@ function f(t, l) {
         if (null != e && null != n) (0, d.A)({ project: e, target: n, action: "delete" });
         else
             (0, r.A)({
-                title: o.intl.formatToPlainString(s.default.CJBhb2, { name: l }),
-                subtitle: o.intl.string(s.default["0OmrVn"]),
-                confirmText: o.intl.string(o.t.oyYWHE),
+                title: s.intl.formatToPlainString(o.default.CJBhb2, { name: l }),
+                subtitle: s.intl.string(o.default["0OmrVn"]),
+                confirmText: s.intl.string(s.t.oyYWHE),
                 variant: "critical",
                 onConfirm: () => {
-                    (0, c.K)(t, () => (0, u.P0)({ text: o.intl.string(s.default["0XDHob"]), variant: "critical" }));
+                    (0, c.K)(t, () => (0, u.P0)({ text: s.intl.string(o.default["0XDHob"]), variant: "critical" }));
                 },
             });
     }, [t, l, n]);

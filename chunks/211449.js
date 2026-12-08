@@ -31,11 +31,11 @@ function p(e) {
                     referrerId: O,
                 } = e,
                 R = r.A.getChannel(o),
-                L = R?.getGuildId(),
-                y = null == L || "" === L,
+                y = R?.getGuildId(),
+                L = null == y || "" === y,
                 b = s.default.getCurrentUser();
             if (null == b) return !1;
-            if (null == R || (y && !R.isPrivate()) || null == o) return Promise.resolve(!1);
+            if (null == R || (L && !R.isPrivate()) || null == o) return Promise.resolve(!1);
             let D = c.Ay.getCurrentEmbeddedActivity();
             if (
                 (D?.applicationId != null && (t = i.A.getApplication(D?.applicationId)),
@@ -44,7 +44,7 @@ function p(e) {
                     D.applicationId === n &&
                     (0, _.H)(D.location) === a.Ay.getVoiceChannelId())
             )
-                return ((0, h.A)(L, D.location), Promise.resolve(!0));
+                return ((0, h.A)(y, D.location), Promise.resolve(!0));
             let v = await (0, E.A)(n, o);
             if (
                 !(await (0, u.O)({

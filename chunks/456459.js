@@ -12,7 +12,7 @@ var i = e(477900),
     p = e(792996),
     y = e(871710),
     P = e(303930),
-    g = e(977544);
+    h = e(977544);
 e.d(
     n,
     {},
@@ -22,8 +22,8 @@ e.d(
                     transitionState: t,
                     onClose: n,
                     premiumType: e,
-                    isPremiumGroupContinuation: h,
-                    confettiCanvas: x,
+                    isPremiumGroupContinuation: x,
+                    confettiCanvas: g,
                     churnUserDiscountOffer: C,
                     discountedPrice: v,
                 } = (0, c.X)(),
@@ -42,14 +42,14 @@ e.d(
                 ref: E,
                 children: [
                     (0, i.jsx)(a.k, {
-                        graphic: { type: "image", src: N ? g.A : P },
+                        graphic: { type: "image", src: N ? h.A : P },
                         gradientColor: N ? "nitro-pink" : "nitro-green",
                         transitionState: t,
-                        title: h ? p.intl.string(f.default.rblVTR) : p.intl.string(p.t.PZSyRk),
+                        title: x ? p.intl.string(f.default.rblVTR) : p.intl.string(p.t.PZSyRk),
                         onClose: async () => n(),
                         children: (0, i.jsx)("div", {
                             className: y.TA,
-                            children: h
+                            children: x
                                 ? (0, i.jsx)(d.o, { offerState: u.b.APPLIED, userDiscountOffer: C })
                                 : (0, i.jsx)(u._, { offerState: u.b.APPLIED, userDiscountOffer: C }),
                         }),
@@ -58,7 +58,7 @@ e.d(
                         b &&
                         (0, i.jsx)(o.A, {
                             confettiTarget: E.current,
-                            confettiCanvas: x,
+                            confettiCanvas: g,
                             confettiVelocityMultiplier: 0.75,
                         }),
                 ],

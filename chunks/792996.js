@@ -8,7 +8,7 @@
         intl: () => R,
         systemLocale: () => C,
         t: () => I,
-        useSyncMessages: () => L,
+        useSyncMessages: () => y,
     }));
 var i = n(477900),
     r = n(582128),
@@ -107,6 +107,6 @@ let C = N("en-US"),
         formatToMarkdownString: a.markdownFormatter,
         formatToParts: a.astFormatter,
     });
-function L(e) {
+function y(e) {
     return (0, p.tp)(e, R);
 }

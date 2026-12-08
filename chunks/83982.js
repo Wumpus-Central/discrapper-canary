@@ -19,8 +19,8 @@ var l = n(477900),
     C = n(697682),
     j = n(259264),
     I = n(869146),
-    S = n(718734),
-    b = n(854627),
+    b = n(718734),
+    S = n(854627),
     y = n(912630),
     _ = n(530804),
     N = n(46653),
@@ -31,8 +31,8 @@ var l = n(477900),
     D = n(566566),
     L = n(289552),
     M = n(652215),
-    O = n(731854),
-    P = n(792996),
+    P = n(731854),
+    O = n(792996),
     G = n(584841);
 let V = o._3.SIZE_80,
     F = o._3.SIZE_40;
@@ -58,29 +58,29 @@ n.d(
                 } = e,
                 z = w.Ay.getVideoComponent(),
                 W = (0, s.bG)([N.default], () => N.default.getId()),
-                { user: $, streamId: B, speaking: K } = t,
+                { user: $, streamId: K, speaking: B } = t,
                 Y = $.id === W,
-                X = (0, T.Ay)(t),
-                Z = (0, s.bG)([R.A], () => R.A.isFocused()),
+                Z = (0, T.Ay)(t),
+                X = (0, s.bG)([R.A], () => R.A.isFocused()),
                 Q = (0, s.bG)([I.A], () => I.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
                 q = (0, s.bG)([w.Ay], () => null != $.id && w.Ay.isLocalVideoDisabled($.id, (0, h.A)(t.type)), [
                     $.id,
                     t.type,
                 ]),
                 J = (0, E.A)(n.guild_id, $.id),
-                ee = k.Ay.getName(n.getGuildId(), n.id, $) + (J ? ` ${P.intl.string(P.t["pFO/Ph"])}` : ""),
-                et = K && (Q || Z),
+                ee = k.Ay.getName(n.getGuildId(), n.id, $) + (J ? ` ${O.intl.string(O.t["pFO/Ph"])}` : ""),
+                et = B && (Q || X),
                 en = o < 124 ? F : V,
-                { avatarSrc: el, avatarDecorationSrc: ei } = (0, b.A)({
+                { avatarSrc: el, avatarDecorationSrc: ei } = (0, S.A)({
                     userId: $.id,
                     guildId: n.guild_id,
                     size: en,
                     animateOnHover: !et,
                 }),
                 er = (0, s.bG)([f.A], () => f.A.getSelectedParticipant(n.id)),
-                ea = (0, v.A)(O.x.DEFAULT, t.user.id),
+                ea = (0, v.A)(P.x.DEFAULT, t.user.id),
                 es = (0, x.A)(t.user.id),
-                eo = (0, S.e)(n, "UserTile"),
+                eo = (0, b.e)(n, "UserTile"),
                 eu = { channel: n, selectedParticipant: er, user: $, isStageUnifiedCall: eo },
                 ec = i.useRef(eu);
             return (i.useEffect(() => {
@@ -88,9 +88,9 @@ n.d(
             }),
             i.useEffect(() => {
                 let { channel: e, selectedParticipant: t, user: n, isStageUnifiedCall: l } = ec.current;
-                !l && e.isGuildStageVoice() && !X && t?.id === n.id && p.A.selectParticipant(e.id, null);
-            }, [X]),
-            r && !q && !L && X && !u && null != z && w.Ay.supports(O.O5.VIDEO))
+                !l && e.isGuildStageVoice() && !Z && t?.id === n.id && p.A.selectParticipant(e.id, null);
+            }, [Z]),
+            r && !q && !L && Z && !u && null != z && w.Ay.supports(P.O5.VIDEO))
                 ? null != ea && null == es
                     ? (0, l.jsx)(D.A, { avError: ea, userId: t.id, width: o, selected: u })
                     : (0, l.jsx)(
@@ -100,14 +100,14 @@ n.d(
                               wrapperClassName: c !== A.N.CALL_TILE ? G.tN : void 0,
                               className: G.Qs,
                               mirror: Y,
-                              streamId: B,
+                              streamId: K,
                               videoComponent: z,
                               fit: d,
                               videoSpinnerContext: $.id === W ? g.u.SELF_VIDEO : g.u.REMOTE_VIDEO,
                               paused: U,
                               userId: $.id,
                           },
-                          B,
+                          K,
                       )
                 : (0, l.jsx)("div", {
                       className: a()(G.Qs, { [G.Kx]: y || _ }),
@@ -118,7 +118,7 @@ n.d(
                           guildId: n.guild_id,
                           pulseSpeakingIndicator: H,
                           size: en,
-                          speaking: K,
+                          speaking: B,
                           src: el,
                           userId: $.id,
                       }),
@@ -132,7 +132,7 @@ n.d(
                 p = (0, s.bG)([y.A], () => y.A.videoBackgroundUnavailable);
             return r
                 ? (0, l.jsx)(u.m, {
-                      text: P.intl.string(P.t["6mh541"]),
+                      text: O.intl.string(O.t["6mh541"]),
                       position: "bottom",
                       children: (0, l.jsx)("div", {
                           className: a()(G.h5, G.bG),
@@ -141,7 +141,7 @@ n.d(
                   })
                 : i
                   ? (0, l.jsx)(u.m, {
-                        text: P.intl.string(P.t.HFwRpk),
+                        text: O.intl.string(O.t.HFwRpk),
                         position: "bottom",
                         children: (0, l.jsx)("div", {
                             className: G.bG,
@@ -150,7 +150,7 @@ n.d(
                     })
                   : n.user.id === o && p
                     ? (0, l.jsx)(u.m, {
-                          text: P.intl.string(P.t["8n9gj5"]),
+                          text: O.intl.string(O.t["8n9gj5"]),
                           position: "bottom",
                           children: (0, l.jsx)("div", {
                               className: G.bG,

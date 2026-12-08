@@ -1,23 +1,23 @@
-var t = e(855986),
-    i = e(696451),
-    r = e(317525),
-    u = e(576705),
-    a = e(372058),
-    o = e(652215);
-function d(n, l, e, t) {
+var l = t(855986),
+    i = t(696451),
+    r = t(317525),
+    a = t(576705),
+    u = t(372058),
+    o = t(652215);
+function A(e, n, t, l) {
     var i;
-    if (null == n.linkedGameOrganization || !l.can(o.xBc.CREATE_INSTANT_INVITE, n)) return !1;
-    let r = e.getSelfMember(n.id);
-    return null != r && ((i = n.id), r.roles.some((n) => t.getRole(i, n)?.tags.game_organization_can_invite === null));
+    if (null == e.linkedGameOrganization || !n.can(o.xBc.CREATE_INSTANT_INVITE, e)) return !1;
+    let r = t.getSelfMember(e.id);
+    return null != r && ((i = e.id), r.roles.some((e) => l.getRole(i, e)?.tags.game_organization_can_invite === null));
 }
-e.d(
-    l,
+t.d(
+    n,
     {},
     {
-        Ay: function (n, l) {
-            let e = (0, a.E9)(l);
-            return (0, t.bG)([i.Ay, r.A, u.A], () => e && d(n, u.A, i.Ay, r.A), [e, n]);
+        Ay: function (e, n) {
+            let t = (0, u.E9)(n);
+            return (0, l.bG)([i.Ay, r.A, a.A], () => t && A(e, a.A, i.Ay, r.A), [t, e]);
         },
-        Dr: d,
+        Dr: A,
     },
 );

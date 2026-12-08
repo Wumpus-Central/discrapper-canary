@@ -30,11 +30,11 @@ function R(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
     return { id: "1001", action: T.hCu.TOGGLE_OVERLAY_INPUT_LOCK, shortcut: e, enabled: t, managed: !0, params: {} };
 }
-function L(e) {
+function y(e) {
     let t = (0, m.Z0)("shift");
     return null != t && (1 !== e.length || e[0][1] !== t);
 }
-function y(e, t, n, i) {
+function L(e, t, n, i) {
     let r = (0, p.Ze)(!1).get("Backquote"),
         a = (0, p.Ze)(!0).get("Backquote");
     C.log(e, {
@@ -62,28 +62,28 @@ function b() {
         n,
         i,
         r = O();
-    "shift" === r && (y("Default overlay keybind is only shift", r, null), (r = "shift+`"));
+    "shift" === r && (L("Default overlay keybind is only shift", r, null), (r = "shift+`"));
     let a =
         ((e = r),
         (t = (0, m.OH)(e)),
         (n = (0, p.Q_)("`")),
         (i = n?.keyCode ?? (0, m.Z0)("`")),
-        L(t)
+        y(t)
             ? t
             : null == i
-              ? (y("Unable to get backtick code for overlay default keybind", e, t, { rawBacktickShape: n }), null)
-              : (y("Default overlay keybind is unsupported", e, t, { rawBacktickCode: i }),
+              ? (L("Unable to get backtick code for overlay default keybind", e, t, { rawBacktickShape: n }), null)
+              : (L("Default overlay keybind is unsupported", e, t, { rawBacktickCode: i }),
                 [...t, [S.zY.KEYBOARD_KEY, i, (0, m._$)()]]));
     if (null == a) return R([], !1);
-    if (L(a)) return R(a, !0);
+    if (y(a)) return R(a, !0);
     let s = (0, m.Z0)("shift"),
         l = (0, p.Q_)("`");
     return (
         0 === a.length
-            ? y("Default overlay keybind combo is empty", r, a)
+            ? L("Default overlay keybind combo is empty", r, a)
             : null == s
-              ? y("Unable to get shift code", r, a, { shiftCode: s })
-              : null == l && y("Unable to get backtick code", r, a),
+              ? L("Unable to get shift code", r, a, { shiftCode: s })
+              : null == l && L("Unable to get backtick code", r, a),
         R(a, !1)
     );
 }
@@ -509,4 +509,4 @@ let et = new ee(o.h, {
         for (let n of e) t[String(n.eventId)] = n;
         ((Q = t), et.emitChange());
     }),
-    n.d(t, {}, { Ay: et, DV: L, aS: b }));
+    n.d(t, {}, { Ay: et, DV: y, aS: b }));

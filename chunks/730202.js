@@ -1,30 +1,30 @@
 var l = r(855986),
     n = r(73153);
 let c = {},
-    o = {},
     i = {},
+    o = {},
     u = {},
     s = {},
-    _ = {};
-class a extends l.Ay.Store {
+    a = {};
+class d extends l.Ay.Store {
     static displayName = "StorefrontCollectionStore";
     getFetchState(e) {
         return null != e ? c[e]?.state : void 0;
     }
     getFetchStateForApplication(e) {
-        return null != e ? o[e]?.state : void 0;
+        return null != e ? i[e]?.state : void 0;
     }
     getFetchedAt(e) {
         return null != e ? c[e]?.fetchedAt : void 0;
     }
     getFetchedAtForApplication(e) {
-        return null != e ? o[e]?.fetchedAt : void 0;
+        return null != e ? i[e]?.fetchedAt : void 0;
     }
     getFetchError(e) {
         return null != e ? c[e]?.fetchError : void 0;
     }
     getFetchErrorForApplication(e) {
-        return null != e ? o[e]?.fetchError : void 0;
+        return null != e ? i[e]?.fetchError : void 0;
     }
     getCollection(e) {
         let t = null != e ? c[e] : null;
@@ -38,21 +38,21 @@ class a extends l.Ay.Store {
         return t?.state === "success" ? t.pricingKey : void 0;
     }
     getFetchParamsForApplication(e) {
-        let t = null != e ? o[e] : null;
+        let t = null != e ? i[e] : null;
         return t?.state === "success" ? { includePricing: t.includePricing, skuTypes: t.skuTypes } : void 0;
     }
     getCollectionsForApplication(e) {
-        let t = null != e ? o[e] : null;
+        let t = null != e ? i[e] : null;
         return null == t || "error" === t.state || null == t.collections ? null : t.collections;
     }
     getCollectionPageFetchState(e) {
-        return i[e]?.state;
+        return o[e]?.state;
     }
     getCollectionPageFetchedAt(e) {
-        return i[e]?.fetchedAt;
+        return o[e]?.fetchedAt;
     }
     getCollectionPageIds(e) {
-        let t = i[e];
+        let t = o[e];
         return null == t || "error" === t.state || null == t.collectionIds ? null : t.collectionIds;
     }
     getCollectionListTotal(e) {
@@ -69,10 +69,10 @@ class a extends l.Ay.Store {
         return null == t || "error" === t.state || null == t.collectionIds ? null : t.collectionIds;
     }
     getCollectionOrSummary(e) {
-        return null == e ? null : (this.getCollection(e) ?? _[e] ?? null);
+        return null == e ? null : (this.getCollection(e) ?? a[e] ?? null);
     }
 }
-let d = new a(n.h, {
+let _ = new d(n.h, {
     STOREFRONT_COLLECTIONS_WITH_PRODUCTS_FETCH: function (e) {
         let { collectionIds: t, includePricing: r } = e;
         t.forEach((e) => {
@@ -86,19 +86,19 @@ let d = new a(n.h, {
     },
     STOREFRONT_COLLECTIONS_WITH_PRODUCTS_FETCH_SUCCESS: function (e) {
         let { collectionIds: t, collections: r, includePricing: l, pricingKey: n = "" } = e,
-            o = Date.now(),
-            i = new Set();
+            i = Date.now(),
+            o = new Set();
         (r.forEach((e) => {
-            i.add(e.id);
+            o.add(e.id);
             let t = c[e.id];
             if (!l && t?.state === "success" && t.includePricing) {
-                c[e.id] = { ...t, fetchedAt: o };
+                c[e.id] = { ...t, fetchedAt: i };
                 return;
             }
-            c[e.id] = { state: "success", collection: e, fetchedAt: o, includePricing: l, pricingKey: n };
+            c[e.id] = { state: "success", collection: e, fetchedAt: i, includePricing: l, pricingKey: n };
         }),
             t.forEach((e) => {
-                i.has(e) || delete c[e];
+                o.has(e) || delete c[e];
             }));
     },
     STOREFRONT_COLLECTIONS_WITH_PRODUCTS_FETCH_FAILURE: function (e) {
@@ -110,36 +110,36 @@ let d = new a(n.h, {
     },
     STOREFRONT_COLLECTIONS_FOR_APPLICATION_FETCH: function (e) {
         let { applicationId: t } = e;
-        o[t] = { state: "loading", collections: o[t]?.collections };
+        i[t] = { state: "loading", collections: i[t]?.collections };
     },
     STOREFRONT_COLLECTIONS_FOR_APPLICATION_FETCH_SUCCESS: function (e) {
         let { applicationId: t, collections: r, includePricing: l, skuTypes: n } = e,
-            i = Date.now();
-        ((o[t] = { state: "success", collections: r, fetchedAt: i, includePricing: l, skuTypes: n }),
+            o = Date.now();
+        ((i[t] = { state: "success", collections: r, fetchedAt: o, includePricing: l, skuTypes: n }),
             r.forEach((e) => {
-                c[e.id] = { state: "success", collection: e, fetchedAt: i, includePricing: l, pricingKey: "" };
+                c[e.id] = { state: "success", collection: e, fetchedAt: o, includePricing: l, pricingKey: "" };
             }));
     },
     STOREFRONT_COLLECTIONS_FOR_APPLICATION_FETCH_FAILURE: function (e) {
         let { applicationId: t, apiError: r } = e;
-        o[t] = { state: "error", fetchedAt: Date.now(), fetchError: r };
+        i[t] = { state: "error", fetchedAt: Date.now(), fetchError: r };
     },
     STOREFRONT_COLLECTIONS_FOR_APPLICATION_PAGE_FETCH: function (e) {
         let { pageKey: t } = e;
-        i[t] = { state: "loading", collectionIds: i[t]?.collectionIds };
+        o[t] = { state: "loading", collectionIds: o[t]?.collectionIds };
     },
     STOREFRONT_COLLECTIONS_FOR_APPLICATION_PAGE_FETCH_SUCCESS: function (e) {
-        let { pageKey: t, listKey: r, collections: l, total: n, pricingKey: o = "" } = e,
+        let { pageKey: t, listKey: r, collections: l, total: n, pricingKey: i = "" } = e,
             s = Date.now();
-        ((i[t] = { state: "success", collectionIds: l.map((e) => e.id), fetchedAt: s }),
+        ((o[t] = { state: "success", collectionIds: l.map((e) => e.id), fetchedAt: s }),
             (u[r] = n),
             l.forEach((e) => {
-                c[e.id] = { state: "success", collection: e, fetchedAt: s, includePricing: !0, pricingKey: o };
+                c[e.id] = { state: "success", collection: e, fetchedAt: s, includePricing: !0, pricingKey: i };
             }));
     },
     STOREFRONT_COLLECTIONS_FOR_APPLICATION_PAGE_FETCH_FAILURE: function (e) {
         let { pageKey: t, apiError: r } = e;
-        i[t] = { state: "error", fetchedAt: Date.now(), fetchError: r };
+        o[t] = { state: "error", fetchedAt: Date.now(), fetchError: r };
     },
     STOREFRONT_COLLECTIONS_AFTER_FETCH: function (e) {
         let { requestKey: t } = e;
@@ -149,7 +149,7 @@ let d = new a(n.h, {
         let { requestKey: t, collections: r } = e;
         ((s[t] = { state: "success", collectionIds: r.map((e) => e.id), fetchedAt: Date.now() }),
             r.forEach((e) => {
-                _[e.id] = e;
+                a[e.id] = e;
             }));
     },
     STOREFRONT_COLLECTIONS_AFTER_FETCH_FAILURE: function (e) {
@@ -157,7 +157,7 @@ let d = new a(n.h, {
         s[t] = { state: "error", fetchedAt: Date.now(), fetchError: r };
     },
     LOGOUT: function (e) {
-        ((c = {}), (o = {}), (i = {}), (u = {}), (s = {}), (_ = {}));
+        ((c = {}), (i = {}), (o = {}), (u = {}), (s = {}), (a = {}));
     },
 });
-r.d(t, {}, { A: d });
+r.d(t, {}, { A: _ });

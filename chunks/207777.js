@@ -22,8 +22,8 @@ let m = [],
     C = s.n.MATCH_SOME,
     O = 0,
     R = [],
-    L = !1,
-    y = [],
+    y = !1,
+    L = [],
     b = a().chain(m),
     D = a().chain(m),
     v = new Set(),
@@ -50,7 +50,7 @@ function w() {
         (N = l.T.LATEST_ACTIVITY),
         (C = s.n.MATCH_SOME),
         (O = 0),
-        (y = []),
+        (L = []),
         (b = a().chain(m)),
         (D = a().chain(m)),
         P.clear(),
@@ -66,16 +66,16 @@ function x(e) {
     let r = A.A.getChannel(T);
     if (null == r) return;
     (e?.refreshThreadIds &&
-        ((y = Object.values(u.A.getThreadsForParent(r.guild_id, r.id)).map((e) => {
+        ((L = Object.values(u.A.getThreadsForParent(r.guild_id, r.id)).map((e) => {
             let { id: t } = e;
             return t;
         })),
         (O = 0),
-        (L = !0)),
-        0 !== v.size && ((y = y.filter((e) => !v.has(e))), v.clear()),
-        0 !== P.size && ((y = Array.from(new Set([...y, ...P]))), P.clear()),
+        (y = !0)),
+        0 !== v.size && ((L = L.filter((e) => !v.has(e))), v.clear()),
+        0 !== P.size && ((L = Array.from(new Set([...L, ...P]))), P.clear()),
         (e?.refreshThreadIds || e?.sortThreadIds) &&
-            ((D = a().chain(y).sort(U(l.T.LATEST_ACTIVITY))), (b = a().chain(y).sort(U(l.T.CREATION_DATE)))));
+            ((D = a().chain(L).sort(U(l.T.LATEST_ACTIVITY))), (b = a().chain(L).sort(U(l.T.CREATION_DATE)))));
     let o = (N === l.T.LATEST_ACTIVITY ? D : b).value(),
         d = (R =
             0 === S.size
@@ -105,7 +105,7 @@ class k extends d.Ay.Store {
         return O;
     }
     getCanAckThreads() {
-        return L;
+        return y;
     }
     getThreadIds(e, t, n, i) {
         let r = e !== T,
@@ -176,7 +176,7 @@ let F = new k(c.h, {
     CHANNEL_ACK: function (e) {
         let { channelId: t } = e;
         if (null == t || t !== T) return !1;
-        L = !1;
+        y = !1;
     },
 });
 n.d(

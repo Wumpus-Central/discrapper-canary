@@ -17,8 +17,8 @@ var l = n(477900),
     f = n(49999),
     I = n(682901),
     j = n(636107),
-    _ = n(792996),
-    A = n(821939);
+    A = n(792996),
+    _ = n(821939);
 function E(e) {
     let { markAsDismissed: t } = e,
         { trackViewed: n, trackInteracted: i } = (0, g.r)(I.e.AUTOCLIPS_EA_CHAT_UPSELL, p.A.CLIPS_EA_CHAT_UPSELL);
@@ -28,13 +28,13 @@ function E(e) {
     return (
         s.useEffect(() => n(), [n]),
         (0, l.jsxs)("div", {
-            className: A.U,
+            className: _.U,
             children: [
                 (0, l.jsx)(m.NitroWheelIcon, { size: "xs", color: "currentColor" }),
                 (0, l.jsx)(h.E, {
                     variant: "body-sm/medium",
                     color: "text-default",
-                    children: _.intl.format(j.default["0AhA1F"], {
+                    children: A.intl.format(j.default["0AhA1F"], {
                         nitroHook: (e, t) => (0, l.jsx)(x.Anchor, { onClick: a, children: e }, t),
                     }),
                 }),
@@ -43,11 +43,11 @@ function E(e) {
     );
 }
 var N = n(38021),
-    S = n(650684),
-    y = n(265872),
+    y = n(650684),
+    S = n(265872),
     v = n(900797),
-    P = n(847374),
-    L = n(939249),
+    L = n(847374),
+    P = n(939249),
     M = n(789645),
     T = n(267102),
     O = n(129230),
@@ -55,7 +55,7 @@ var N = n(38021),
     U = n(419490),
     w = n(652215),
     R = n(204915);
-function H(e) {
+function k(e) {
     let { markAsDismissed: t, onMenuOpenChange: i } = e,
         a = s.useRef(null),
         { theme: r } = (0, N.wR)(),
@@ -85,16 +85,16 @@ function H(e) {
             (0, l.jsxs)("div", {
                 className: R.R4,
                 children: [
-                    (0, l.jsx)(S.ClipsAutoIcon, { size: "xs", color: "currentColor" }),
+                    (0, l.jsx)(y.ClipsAutoIcon, { size: "xs", color: "currentColor" }),
                     (0, l.jsxs)("div", {
                         className: R.Qs,
                         children: [
                             (0, l.jsx)(h.E, {
                                 variant: "body-sm/medium",
                                 color: "text-default",
-                                children: _.intl.string(j.default.Lym9gZ),
+                                children: A.intl.string(j.default.Lym9gZ),
                             }),
-                            (0, l.jsx)(y.Q, {
+                            (0, l.jsx)(S.Q, {
                                 targetElementRef: a,
                                 renderPopout: u,
                                 position: "top",
@@ -114,8 +114,8 @@ function H(e) {
                                 },
                                 children: (e, t) => {
                                     let { isShown: n } = t,
-                                        s = n ? v.ChevronSmallUpIcon : P.ChevronSmallDownIcon;
-                                    return (0, l.jsxs)(L.D, {
+                                        s = n ? v.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
+                                    return (0, l.jsxs)(P.D, {
                                         ...e,
                                         className: R.lO,
                                         "aria-haspopup": "menu",
@@ -124,7 +124,7 @@ function H(e) {
                                                 variant: "body-sm/medium",
                                                 color: "none",
                                                 className: R.hk,
-                                                children: _.intl.string(j.default.iHA2eT),
+                                                children: A.intl.string(j.default.iHA2eT),
                                             }),
                                             (0, l.jsx)(s, { size: "xs", color: "currentColor" }),
                                         ],
@@ -135,17 +135,17 @@ function H(e) {
                     }),
                 ],
             }),
-            (0, l.jsx)(L.D, {
+            (0, l.jsx)(P.D, {
                 className: R.VN,
-                "aria-label": _.intl.string(_.t.cpT0Cq),
+                "aria-label": A.intl.string(A.t.cpT0Cq),
                 onClick: () => t(f.i.USER_DISMISS),
                 children: (0, l.jsx)(M.XSmallIcon, { size: "xs", color: "currentColor" }),
             }),
         ],
     });
 }
-var k = n(176781);
-function D(e) {
+var H = n(176781);
+function W(e) {
     let { markAsDismissed: t, onMenuOpenChange: i } = e,
         a = s.useRef(null),
         { theme: r } = (0, N.wR)(),
@@ -175,16 +175,16 @@ function D(e) {
             (0, l.jsxs)("div", {
                 className: R.R4,
                 children: [
-                    (0, l.jsx)(k.ClipsIcon, { size: "xs", color: "currentColor" }),
+                    (0, l.jsx)(H.ClipsIcon, { size: "xs", color: "currentColor" }),
                     (0, l.jsxs)("div", {
                         className: R.Qs,
                         children: [
                             (0, l.jsx)(h.E, {
                                 variant: "body-sm/medium",
                                 color: "text-default",
-                                children: _.intl.string(j.default["G+P4p/"]),
+                                children: A.intl.string(j.default["G+P4p/"]),
                             }),
-                            (0, l.jsx)(y.Q, {
+                            (0, l.jsx)(S.Q, {
                                 targetElementRef: a,
                                 renderPopout: u,
                                 position: "top",
@@ -201,8 +201,8 @@ function D(e) {
                                 },
                                 children: (e, t) => {
                                     let { isShown: n } = t,
-                                        s = n ? v.ChevronSmallUpIcon : P.ChevronSmallDownIcon;
-                                    return (0, l.jsxs)(L.D, {
+                                        s = n ? v.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
+                                    return (0, l.jsxs)(P.D, {
                                         ...e,
                                         className: R.lO,
                                         "aria-haspopup": "menu",
@@ -211,7 +211,7 @@ function D(e) {
                                                 variant: "body-sm/medium",
                                                 color: "none",
                                                 className: R.hk,
-                                                children: _.intl.string(j.default.vxs365),
+                                                children: A.intl.string(j.default.vxs365),
                                             }),
                                             (0, l.jsx)(s, { size: "xs", color: "currentColor" }),
                                         ],
@@ -222,16 +222,16 @@ function D(e) {
                     }),
                 ],
             }),
-            (0, l.jsx)(L.D, {
+            (0, l.jsx)(P.D, {
                 className: R.VN,
-                "aria-label": _.intl.string(_.t.cpT0Cq),
+                "aria-label": A.intl.string(A.t.cpT0Cq),
                 onClick: () => t(f.i.USER_DISMISS),
                 children: (0, l.jsx)(M.XSmallIcon, { size: "xs", color: "currentColor" }),
             }),
         ],
     });
 }
-var W = n(607399),
+var D = n(607399),
     G = n(855986),
     F = n(596344),
     V = n(287809),
@@ -240,15 +240,15 @@ var W = n(607399),
 n(938796);
 var X = n(665260),
     B = n(33358),
-    Y = n(294520),
-    K = n(288254),
-    Q = n(734057),
-    Z = n(464132);
-function $(e) {
+    Q = n(294520),
+    Y = n(288254),
+    K = n(734057),
+    $ = n(464132);
+function Z(e) {
     return (0, X.Lt)(e.flags ?? 0, w.sbO.IS_CLIP);
 }
 function J(e) {
-    return e.attachments.some($);
+    return e.attachments.some(Z);
 }
 let ee = new WeakMap();
 function et(e, t) {
@@ -260,9 +260,9 @@ function et(e, t) {
 function en(e) {
     let t = (0, B.P)(e),
         n = e.channel_id,
-        l = (0, G.bG)([Q.A], () => Q.A.getChannel(n), [n]);
+        l = (0, G.bG)([K.A], () => K.A.getChannel(n), [n]);
     return e.attachments.some(
-        (e) => $(e) && null == (0, Y.iW)(e, t, (0, X.Lt)(e.flags ?? 0, w.sbO.IS_SPOILER) || (0, K.BV)(l)),
+        (e) => Z(e) && null == (0, Q.iW)(e, t, (0, X.Lt)(e.flags ?? 0, w.sbO.IS_SPOILER) || (0, Y.BV)(l)),
     );
 }
 let el = [
@@ -297,35 +297,35 @@ function es(e) {
                 f,
                 I,
                 j,
-                _,
                 A,
+                _,
                 E,
                 N,
-                S,
                 y,
+                S,
                 v,
-                P,
                 L,
+                P,
                 M,
                 O,
                 b,
                 U,
                 R,
-                H,
-                k = s.useId(),
-                [D, X] = s.useState(null),
+                k,
+                H = s.useId(),
+                [W, X] = s.useState(null),
                 B = {
                     received:
-                        ((t = "received" === D),
+                        ((t = "received" === W),
                         (l = (0, T.Us)()),
                         (i = (0, q.Vl)()),
-                        (a = "off" === (0, Z.U)().value),
+                        (a = "off" === (0, $.U)().value),
                         (r = en(e)),
                         (o = e.channel_id),
                         (u = e.id),
                         (m = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
-                        (h = i && e.author.id !== m && J(e) && (a || t) && !W.Fr && l === w.BRT.APP),
-                        (p = null == (x = (0, c._C)("received")) ? "none" : x === k ? "self" : "other"),
+                        (h = i && e.author.id !== m && J(e) && (a || t) && !D.Fr && l === w.BRT.APP),
+                        (p = null == (x = (0, c._C)("received")) ? "none" : x === H ? "self" : "other"),
                         (C = (0, G.bG)([F.A], () => h && "none" === p && et(F.A.getMessages(o), m) === u, [
                             h,
                             p,
@@ -337,59 +337,59 @@ function es(e) {
                         (f = (0, z.H)("autoclips_ea:received_clip_nudge", g)),
                         g && f),
                     manual_sent:
-                        ((n = "manual_sent" === D),
+                        ((n = "manual_sent" === W),
                         (I = (0, T.Us)()),
-                        (j = "auto" === (0, Z.U)().value),
-                        (_ = (0, c._C)("manual_sent") === e.id),
-                        (A = (0, c._C)("manual_sent_instance")),
+                        (j = "auto" === (0, $.U)().value),
+                        (A = (0, c._C)("manual_sent") === e.id),
+                        (_ = (0, c._C)("manual_sent_instance")),
                         (E = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
-                        (N = _ && (null == A || A === k) && e.author.id === E && (!j || n) && !W.Fr && I === w.BRT.APP),
-                        (S = (0, z.H)("autoclips_ea:manual_clip_sent_nudge", N)),
-                        N && S),
+                        (N = A && (null == _ || _ === H) && e.author.id === E && (!j || n) && !D.Fr && I === w.BRT.APP),
+                        (y = (0, z.H)("autoclips_ea:manual_clip_sent_nudge", N)),
+                        N && y),
                     chat_upsell:
-                        ((y = (0, T.Us)()),
+                        ((S = (0, T.Us)()),
                         (v = en(e)),
-                        (P = (0, c._C)("chat_upsell")),
-                        (L = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
+                        (L = (0, c._C)("chat_upsell")),
+                        (P = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
                         (M = (0, q.Vl)()),
-                        (O = e.author.id !== L && !M && !W.Fr && y === w.BRT.APP && J(e)),
+                        (O = e.author.id !== P && !M && !D.Fr && S === w.BRT.APP && J(e)),
                         (b = e.channel_id),
                         (U = e.id),
-                        (R = (0, G.bG)([F.A], () => O && null == P && et(F.A.getMessages(b), L) === U, [
+                        (R = (0, G.bG)([F.A], () => O && null == L && et(F.A.getMessages(b), P) === U, [
                             O,
-                            P,
+                            L,
                             b,
                             U,
-                            L,
+                            P,
                         ])),
-                        (H = O && (R || P === k) && v),
-                        (0, z.H)("autoclips_ea:chat_upsell", H)),
+                        (k = O && (R || L === H) && v),
+                        (0, z.H)("autoclips_ea:chat_upsell", k)),
                 },
-                Y = (0, c.wc)(e.id),
-                K = el.filter((e) => {
+                Q = (0, c.wc)(e.id),
+                Y = el.filter((e) => {
                     let { id: t } = e;
-                    return B[t] && (null == Y || Y === t);
+                    return B[t] && (null == Q || Q === t);
                 }),
-                Q = (0, c.Jk)(),
-                $ = K.map((e) => {
+                K = (0, c.Jk)(),
+                Z = Y.map((e) => {
                     let { claim: t } = e;
                     return t;
                 }).join(" ");
             (s.useLayoutEffect(() => {
-                let e = $.split(" ");
-                for (let { claim: t } of el) e.includes(t) ? (0, c.K)(t, k) : (0, c.Rx)(t, k);
-            }, [$, Q, k]),
+                let e = Z.split(" ");
+                for (let { claim: t } of el) e.includes(t) ? (0, c.K)(t, H) : (0, c.Rx)(t, H);
+            }, [Z, K, H]),
                 s.useLayoutEffect(
                     () => () =>
                         el.forEach((e) => {
                             let { claim: t } = e;
-                            return (0, c.Rx)(t, k);
+                            return (0, c.Rx)(t, H);
                         }),
-                    [k],
+                    [H],
                 ));
-            let ee = K.filter((e) => {
+            let ee = Y.filter((e) => {
                     let { claim: t } = e;
-                    return Q[t] === k;
+                    return K[t] === H;
                 }),
                 [es, ei] = (0, d.kn)(
                     ee.map((e) => {
@@ -418,9 +418,9 @@ function es(e) {
         })(t);
     switch (n) {
         case "received":
-            return (0, l.jsx)(D, { markAsDismissed: i, onMenuOpenChange: a });
+            return (0, l.jsx)(W, { markAsDismissed: i, onMenuOpenChange: a });
         case "manual_sent":
-            return (0, l.jsx)(H, { markAsDismissed: i, onMenuOpenChange: a });
+            return (0, l.jsx)(k, { markAsDismissed: i, onMenuOpenChange: a });
         case "chat_upsell":
             return (0, l.jsx)(E, { markAsDismissed: i });
         case null:

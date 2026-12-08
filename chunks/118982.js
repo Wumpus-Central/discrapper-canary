@@ -1,48 +1,48 @@
-var e = i(811996),
-    l = i(773669),
-    a = i(832163);
-i(652215);
-var o = i(804280),
-    r = i(792996);
-let f = {
-        [e.U.DESKTOP]: "PC",
-        [e.U.XBOX]: "Xbox",
-        [e.U.PLAYSTATION]: "PlayStation",
-        [e.U.SWITCH]: "Switch",
-        [e.U.APPLE_ARCADE]: "Apple Arcade",
-        [e.U.NETFLIX]: "Netflix",
-        [e.U.AMAZON_KIDS_PLUS]: "Amazon Kids+",
+var n = l(811996),
+    a = l(773669),
+    r = l(832163);
+l(652215);
+var i = l(804280),
+    s = l(792996);
+let o = {
+        [n.U.DESKTOP]: "PC",
+        [n.U.XBOX]: "Xbox",
+        [n.U.PLAYSTATION]: "PlayStation",
+        [n.U.SWITCH]: "Switch",
+        [n.U.APPLE_ARCADE]: "Apple Arcade",
+        [n.U.NETFLIX]: "Netflix",
+        [n.U.AMAZON_KIDS_PLUS]: "Amazon Kids+",
     },
-    u = [e.U.PLAYSTATION];
-function d(t) {
-    let n = (function (t) {
-        if (null == t) return u;
-        let n = a.A.getConfigForApplicationId(t);
-        return null == n ? u : n.excludedPlatforms;
-    })(t);
-    return 0 === n.length
+    c = [n.U.PLAYSTATION];
+function d(e) {
+    let t = (function (e) {
+        if (null == e) return c;
+        let t = r.A.getConfigForApplicationId(e);
+        return null == t ? c : t.excludedPlatforms;
+    })(e);
+    return 0 === t.length
         ? ""
-        : r.intl.formatToPlainString(o.default["5h8p5P"], {
-              platforms: new Intl.ListFormat(l.default.locale).format(n.map((t) => f[t])),
-              count: n.length,
+        : s.intl.formatToPlainString(i.default["5h8p5P"], {
+              platforms: new Intl.ListFormat(a.default.locale).format(t.map((e) => o[e])),
+              count: t.length,
           });
 }
-i.d(
-    n,
+l.d(
+    t,
     {},
     {
-        dI: function (t) {
-            let n = t.name;
-            return r.intl.format(o.default.fO4b1C, { applicationName: n, platforms_info: d(t.id) });
+        dI: function (e) {
+            let t = e.name;
+            return s.intl.format(i.default.fO4b1C, { applicationName: t, platforms_info: d(e.id) });
         },
-        k3: function (t) {
-            return r.intl.format(o.default.Q0dHYO, { platforms_info: d(t?.id) });
+        k3: function (e) {
+            return s.intl.format(i.default.Q0dHYO, { platforms_info: d(e?.id) });
         },
-        x0: function (t, n) {
-            let { hasAlreadyLinked: i } = n,
-                e = t.name,
-                l = i ? o.default.yqAKVO : o.default.vyAtfo;
-            return r.intl.format(l, { applicationName: e, platforms_info: d(t.id) });
+        x0: function (e, t) {
+            let { hasAlreadyLinked: l } = t,
+                n = e.name,
+                a = l ? i.default.yqAKVO : i.default.vyAtfo;
+            return s.intl.format(a, { applicationName: n, platforms_info: d(e.id) });
         },
     },
 );

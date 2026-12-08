@@ -1,4 +1,4 @@
-n.d(t, { A: () => I });
+n.d(t, { A: () => y });
 var i = n(477900),
     r = n(582128),
     l = n(503698),
@@ -15,8 +15,8 @@ let d = function (e) {
 };
 var h = n(543699),
     m = n(527212),
-    f = n(991988),
-    p = n(917445);
+    p = n(991988),
+    f = n(917445);
 let g = (0, n(945810).mj)({
     name: "2026-09-video-background-profile-fetch",
     kind: "user",
@@ -26,23 +26,23 @@ let g = (0, n(945810).mj)({
 var A = n(652215),
     v = n(996988),
     E = n(621647);
-let I = function (e) {
+let y = function (e) {
     let {
             style: t,
             src: n,
             backgroundSrc: l,
             userId: c,
-            guildId: I,
-            pulseSpeakingIndicator: y = !1,
+            guildId: y,
+            pulseSpeakingIndicator: I = !1,
             speaking: C = !1,
             ...S
         } = e,
         b = l ?? n,
         w = (0, u.Ay)(b, a.A.unsafe_rawColors.PRIMARY_800.css),
         x = g.useConfig({ location: "VideoBackground" }).enabled,
-        T = (0, m.Ay)(c ?? "", I),
+        T = (0, m.Ay)(c ?? "", y),
         _ = (0, h.tM)(T?.themeColors?.[0]) ?? A.NJ8.DARK,
-        { profileThemeStyle: R, profileThemeClassName: k } = (0, f.A)({
+        { profileThemeStyle: R, profileThemeClassName: k } = (0, p.A)({
             theme: _,
             themeType: v.d.VIDEO_TILE_BACKGROUND,
             primaryColor: T?.themeColors?.[0] ?? null,
@@ -51,8 +51,8 @@ let I = function (e) {
         P = T?.themeColors?.[0] != null && T?.themeColors?.[1] != null;
     if (
         (r.useEffect(() => {
-            null != c && x && (0, p.A)(c, void 0, { guildId: I });
-        }, [x, c, I]),
+            null != c && x && (0, f.A)(c, void 0, { guildId: y });
+        }, [x, c, y]),
         null == n)
     )
         return null;
@@ -61,6 +61,6 @@ let I = function (e) {
     return (0, i.jsx)("div", {
         style: P ? { ...t, ...R } : { ...O },
         className: s()(E.T, { [k]: P }),
-        children: y ? (0, i.jsx)(d, { shouldAnimate: C, children: M }) : M,
+        children: I ? (0, i.jsx)(d, { shouldAnimate: C, children: M }) : M,
     });
 };

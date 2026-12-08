@@ -1,7 +1,7 @@
 n.d(t, {
     dI: () => D,
     Ou: () => b,
-    H$: () => y,
+    H$: () => L,
     QS: () => v,
     Ay: () => G,
     dL: () => w,
@@ -33,8 +33,8 @@ var i = n(435558),
     C = n(488926),
     O = n(787763),
     R = n(652215),
-    L = n(746080);
-function y(e) {
+    y = n(746080);
+function L(e) {
     if (null == e) return null;
     let t = A.A.getGuild(e);
     if (null == t) return null;
@@ -118,8 +118,8 @@ function P(e) {
         l = null == s ? (r ?? null) : s.isPrivate() ? null : (s.getGuildId() ?? r ?? null),
         o = {
             ...t,
-            ...y(l),
-            ...(null != r && null != a && (0, L.jq)(a) ? { channel_static_route: a, channel_hidden: !1 } : D(s)),
+            ...L(l),
+            ...(null != r && null != a && (0, y.jq)(a) ? { channel_static_route: a, channel_hidden: !1 } : D(s)),
         };
     N.default.track(e, o, { flush: n });
 }

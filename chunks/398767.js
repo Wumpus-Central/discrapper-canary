@@ -60,7 +60,7 @@ function R(e) {
         min: t.min,
     };
 }
-let L = new (class {
+let y = new (class {
     cpuHistogram = new T.d();
     memoryHistogram = new T.d();
     discordMemoryHistogram = new T.d();
@@ -155,7 +155,7 @@ let L = new (class {
         }
     }
 })();
-var y = n(863160),
+var L = n(863160),
     b = n(652215);
 let D = new l.A("RunningGameHeartbeatManager"),
     v = 5 * h.A.Millis.MINUTE;
@@ -187,11 +187,11 @@ class M extends s.A {
         n.includes("tool-service") && ("running" === t.state ? m.enable() : m.reset());
     }
     _terminate() {
-        (this.heartbeatInterval.stop(), m.disable(), L.disable(), this.disableWindowTracking());
+        (this.heartbeatInterval.stop(), m.disable(), y.disable(), this.disableWindowTracking());
     }
     handleLogout() {
         (m.disable(),
-            L.disable(),
+            y.disable(),
             this.disableWindowTracking(),
             this.gameSessions.clear(),
             this.heartbeatInterval.stop());
@@ -240,10 +240,10 @@ class M extends s.A {
     }
     scheduleHeartbeatTracking() {
         if ((this.processSessionChanges(), 0 === this.gameSessions.size)) {
-            (this.heartbeatInterval.stop(), L.disable(), this.disableWindowTracking());
+            (this.heartbeatInterval.stop(), y.disable(), this.disableWindowTracking());
             return;
         }
-        (L.enable(),
+        (y.enable(),
             this.enableWindowTracking(),
             this.heartbeatInterval.isStarted() || this.heartbeatInterval.start(v, this.logRunningGameHeartbeats));
     }
@@ -264,7 +264,7 @@ class M extends s.A {
                 game_name: h,
                 game_distributor: s.distributor,
                 game_distributor_game_id: s.sku,
-                game_metadata: (0, I.EQ)(s, null != s.processGame, (0, I.wH)((0, y.Un)(s)).gameId),
+                game_metadata: (0, I.EQ)(s, null != s.processGame, (0, I.wH)((0, L.Un)(s)).gameId),
                 game_executable: (0, I.Ic)(s.exePath),
                 game_detection_enabled: (0, g.Xr)(s),
                 initial_heartbeat: t,
@@ -349,7 +349,7 @@ class M extends s.A {
             }
     }
     logRunningGameHeartbeats = () => {
-        let e = L.getSnapshot(),
+        let e = y.getSnapshot(),
             t = this.getWindowStateDurationsSnapshot();
         for (let n of this.gameSessions.values()) this.logHeartbeat(n, !1, !1, e, t);
     };

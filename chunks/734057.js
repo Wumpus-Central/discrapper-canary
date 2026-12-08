@@ -23,8 +23,8 @@ var i = n(435558),
 let C = new A.A("ChannelStore"),
     O = {},
     R = {},
-    L = {},
     y = {},
+    L = {},
     b = null,
     D = {},
     v = {},
@@ -105,23 +105,23 @@ function j(e, t, n) {
     C.verbose(`hydration complete (guild: ${e}, channels: ${s.length}, guilds_loaded: ${V})`);
 }
 function W(e, t, n) {
-    if (!Object.hasOwn(R, e) && !Object.hasOwn(y, e) && !Object.hasOwn(D, e) && !Object.hasOwn(w, e) && 1 === t) {
+    if (!Object.hasOwn(R, e) && !Object.hasOwn(L, e) && !Object.hasOwn(D, e) && !Object.hasOwn(w, e) && 1 === t) {
         let i = u.A.getBasicChannel(e);
         i?.guild_id != null && j(i.guild_id, t, n);
     }
 }
 function Y(e) {
-    if ((C.fileOnly(`Deleting guild channels for ${e}`), null != L[e])) {
-        for (let t of p.default.keys(L[e])) delete R[t];
-        delete L[e];
+    if ((C.fileOnly(`Deleting guild channels for ${e}`), null != y[e])) {
+        for (let t of p.default.keys(y[e])) delete R[t];
+        delete y[e];
     }
     null != v[e] && delete v[e];
 }
 function K(e) {
-    return (W(e, 0, "getBasicChannel"), R[e] ?? y[e] ?? D[e] ?? w[e] ?? u.A.getBasicChannel(e));
+    return (W(e, 0, "getBasicChannel"), R[e] ?? L[e] ?? D[e] ?? w[e] ?? u.A.getBasicChannel(e));
 }
 function $(e) {
-    return (W(e, 1, "getChannel"), R[e] ?? y[e] ?? D[e] ?? w[e] ?? F[e]);
+    return (W(e, 1, "getChannel"), R[e] ?? L[e] ?? D[e] ?? w[e] ?? F[e]);
 }
 function z(e) {
     if (e.isPrivate()) {
@@ -134,7 +134,7 @@ function z(e) {
 }
 function X(e) {
     if (null != e.recipients.find((e) => (0, E.A)(e))) return !1;
-    ((y[e.id] = e), e.type === S.rbe.DM && (P[e.getRecipientId()] = e.id), (M += 1));
+    ((L[e.id] = e), e.type === S.rbe.DM && (P[e.getRecipientId()] = e.id), (M += 1));
 }
 function q(e) {
     let t = R[e.parent_id];
@@ -144,8 +144,8 @@ function q(e) {
 function Q(e) {
     let { id: t, guild_id: n } = e;
     ((R[t] = e),
-        (L[n] = L[n] ?? {}),
-        (L[n][t] = e),
+        (y[n] = y[n] ?? {}),
+        (y[n][t] = e),
         (U[n] = (U[n] ?? 0) + 1),
         null != e.linkedLobby ? ((v[n] = v[n] ?? {}), (v[n][t] = e)) : delete v[n]?.[t]);
 }
@@ -180,18 +180,18 @@ function ee(e) {
 function et(e) {
     if (null == e) return;
     let t = e.guild_id;
-    (e.id in y && delete y[e.id],
+    (e.id in L && delete L[e.id],
         e.id in R && delete R[e.id],
         e.id in D && delete D[e.id],
         null != t &&
-            (null != L[t] && e.id in L[t] && delete L[t][e.id], null != v[t] && e.id in v[t] && delete v[t][e.id]),
+            (null != y[t] && e.id in y[t] && delete y[t][e.id], null != v[t] && e.id in v[t] && delete v[t][e.id]),
         null == e.guild_id || h.Le.has(e.type)
             ? (0, h.Gw)(e.type) && (M += 1)
             : (U[e.guild_id] = (U[e.guild_id] ?? 0) + 1));
 }
 function en(e) {
     let { channel: t } = e,
-        n = R[t.id] ?? y[t.id] ?? D[t.id];
+        n = R[t.id] ?? L[t.id] ?? D[t.id];
     if (null == n) return !1;
     (et(n),
         (function (e) {
@@ -247,21 +247,21 @@ class el extends s.Ay.Store {
     }
     loadAllGuildAndPrivateChannelsFromDisk() {
         for (let e of g.A.getGuildIds()) j(e, 1, "loadAllGuildAndPrivateChannelsFromDisk");
-        return { ...R, ...y };
+        return { ...R, ...L };
     }
     getChannelIds(e) {
         return (j(e, 0, "getChannelIds"), null == e)
-            ? p.default.keys(y)
-            : p.default.keys(u.A.getGuildBasicChannels(e) ?? L[e] ?? O);
+            ? p.default.keys(L)
+            : p.default.keys(u.A.getGuildBasicChannels(e) ?? y[e] ?? O);
     }
     getMutablePrivateChannels() {
-        return y;
+        return L;
     }
     getMutableBasicGuildChannelsForGuild(e) {
-        return (j(e, 0, "getMutableBasicGuildChannelsForGuild"), u.A.getGuildBasicChannels(e) ?? L[e] ?? O);
+        return (j(e, 0, "getMutableBasicGuildChannelsForGuild"), u.A.getGuildBasicChannels(e) ?? y[e] ?? O);
     }
     getMutableGuildChannelsForGuild(e) {
-        return (j(e, 1, "getMutableGuildChannelsForGuild"), L[e] ?? O);
+        return (j(e, 1, "getMutableGuildChannelsForGuild"), y[e] ?? O);
     }
     getSortedLinkedChannelsForGuild(e) {
         return r()
@@ -269,7 +269,7 @@ class el extends s.Ay.Store {
             .sort((e, t) => p.default.compare(e.id, t.id));
     }
     getSortedPrivateChannels() {
-        return r()(y)
+        return r()(L)
             .values()
             .sort((e, t) => p.default.compare(e.lastMessageId, t.lastMessageId))
             .reverse()
@@ -304,27 +304,27 @@ class el extends s.Ay.Store {
             .filter((t) => t.guild_id === e);
     }
     getInitialOverlayState() {
-        return { ...R, ...y, ...D };
+        return { ...R, ...L, ...D };
     }
     getDebugInfo() {
         return {
             loadedGuildIds: Array.from(G).sort(p.default.compare),
             pendingGuildLoads: Object.keys(x).sort(p.default.compare),
-            guildSizes: Object.keys(L)
+            guildSizes: Object.keys(y)
                 .sort(p.default.compare)
                 .map((e) => `${e}: ${eo(e)}`),
         };
     }
 }
 function eo(e) {
-    return null == L[e] ? null : Object.keys(L[e]).length;
+    return null == y[e] ? null : Object.keys(y[e]).length;
 }
 let ed = new el(l.h, {
     BACKGROUND_SYNC: function (e) {
         let { guilds: t } = e,
-            n = L;
+            n = y;
         ((R = {}),
-            (L = {}),
+            (y = {}),
             (U = {}),
             (v = {}),
             t.forEach((e) => {
@@ -380,13 +380,13 @@ let ed = new el(l.h, {
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { lazyPrivateChannels: t } = e;
-        (null != b && ((y = {}), b.forEach(X)), t.forEach(X));
+        (null != b && ((L = {}), b.forEach(X)), t.forEach(X));
     },
     CONNECTION_OPEN: function (e) {
-        let t = L;
+        let t = y;
         for (let n of ((P = {}),
         (R = {}),
-        (L = {}),
+        (y = {}),
         (v = {}),
         (D = {}),
         (U = {}),
@@ -438,10 +438,10 @@ let ed = new el(l.h, {
         (C.fileOnly("initializeClear()"),
             (P = {}),
             (R = {}),
-            (L = {}),
+            (y = {}),
             (U = {}),
             (v = {}),
-            (y = {}),
+            (L = {}),
             (F = {}),
             (D = {}),
             (G = new Set()),

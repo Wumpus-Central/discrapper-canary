@@ -126,9 +126,9 @@ let R = {
             A = f(a),
             h = f(null != l ? l : ""),
             R = E.whitespaceSanitized,
-            L = A.fullySanitized,
-            y = h.fullySanitized,
-            b = L.trim();
+            y = A.fullySanitized,
+            L = h.fullySanitized,
+            b = y.trim();
         if (0 === R.trim().length || 0 === b.length) return u();
         let D = O(o().unescapeUrl(s));
         if (null == D || (0, d.F9)(l)) return u();
@@ -138,10 +138,10 @@ let R = {
             U = n.allowEmojiLinks ? p : I,
             w = [...U, ...m],
             G = [...g, ...T],
-            x = t(L, M);
+            x = t(y, M);
         if (S(P)) return u();
         let k = N(x, w, [_.D.EMOJI]),
-            F = t(y, M);
+            F = t(L, M);
         if (S(P)) return u();
         let B = N(F, G);
         if (null == k || null == B) return u();
@@ -184,8 +184,8 @@ let R = {
             return n;
         })(k);
         if (0 === V.trim().length || (0, d.Ay)(V).length > 0) return u();
-        if (V !== L) {
-            if ((0, d.Ay)(L).length > 0) return u();
+        if (V !== y) {
+            if ((0, d.Ay)(y).length > 0) return u();
             let e = t(V, M);
             if (S(P) || null == N(e, [...w, _.D.EMOJI])) return u();
         }

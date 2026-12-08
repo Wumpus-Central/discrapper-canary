@@ -1,6 +1,6 @@
-var l = n(477900),
-    r = n(503698),
-    i = n.n(r),
+var i = n(477900),
+    l = n(503698),
+    r = n.n(l),
     o = n(194261),
     s = n(834730),
     a = n(792996),
@@ -11,11 +11,11 @@ n.d(
     {
         A: function (e) {
             let { className: t } = e;
-            return (0, l.jsxs)("div", {
-                className: i()(u.v, t),
+            return (0, i.jsxs)("div", {
+                className: r()(u.v, t),
                 children: [
-                    (0, l.jsx)(o.LockIcon, { size: "xs", color: "currentColor" }),
-                    (0, l.jsx)(s.E, {
+                    (0, i.jsx)(o.LockIcon, { size: "xs", color: "currentColor" }),
+                    (0, i.jsx)(s.E, {
                         variant: "body-sm/semibold",
                         className: u.Q,
                         children: a.intl.string(a.t.KPnd2O),

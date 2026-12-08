@@ -23,9 +23,9 @@ function j(e) {
 function I(e) {
     return (1 & e.buttons) == 1;
 }
-let S = i.memo(function (e) {
+let b = i.memo(function (e) {
     let { mirror: t = !1, streamId: n, paused: r } = e,
-        { onActive: S, onPreventIdle: b, onAllowIdle: y } = i.useContext(h.k3),
+        { onActive: b, onPreventIdle: S, onAllowIdle: y } = i.useContext(h.k3),
         {
             enabled: _,
             zoomLevel: N,
@@ -36,8 +36,8 @@ let S = i.memo(function (e) {
             isSlidering: D,
             setIsSlidering: L,
             doZoom: M,
-            isZooming: O,
-            videoAspectRatio: P,
+            isZooming: P,
+            videoAspectRatio: O,
             wrapperRef: G,
             panOffset: V,
             setPanOffset: F,
@@ -46,17 +46,17 @@ let S = i.memo(function (e) {
         [U, z] = i.useState(!1),
         W = i.useRef(null),
         $ = N > w,
-        B = i.useCallback(() => {
-            b("interact");
-        }, [b]),
         K = i.useCallback(() => {
+            S("interact");
+        }, [S]),
+        B = i.useCallback(() => {
             (z(!1), y("interact"));
         }, [y]),
         Y = i.useMemo(() => {
-            let e = 120 * Math.min(P, 32 / 9);
+            let e = 120 * Math.min(O, 32 / 9);
             return { "--custom-zoom-minimap-width": `${e}px`, "--custom-zoom-minimap-height": "120px" };
-        }, [P]),
-        X = i.useCallback(
+        }, [O]),
+        Z = i.useCallback(
             (e) => {
                 if (null == W.current || null == G.current) return;
                 let t = W.current.getBoundingClientRect(),
@@ -68,17 +68,17 @@ let S = i.memo(function (e) {
             },
             [H, N, G, F],
         ),
-        Z = i.useCallback(
+        X = i.useCallback(
             (e) => {
-                I(e) && (e.preventDefault(), e.stopPropagation(), z(!0), X({ x: e.clientX, y: e.clientY }));
+                I(e) && (e.preventDefault(), e.stopPropagation(), z(!0), Z({ x: e.clientX, y: e.clientY }));
             },
-            [X],
+            [Z],
         ),
         Q = i.useCallback(
             (e) => {
-                U && (e.preventDefault(), e.stopPropagation(), X({ x: e.clientX, y: e.clientY }));
+                U && (e.preventDefault(), e.stopPropagation(), Z({ x: e.clientX, y: e.clientY }));
             },
-            [U, X],
+            [U, Z],
         ),
         q = i.useCallback(
             (e) => {
@@ -122,29 +122,29 @@ let S = i.memo(function (e) {
             (e) => {
                 (L(!0),
                     M(e, x.qd, "slider"),
-                    S(),
+                    b(),
                     null == el.current && (el.current = new o.Ep()),
                     el.current.start(100, () => {
                         L(!1);
                     }));
             },
-            [M, S, L],
+            [M, b, L],
         );
     return ((0, f.l0)(() => {
         el.current?.stop();
     }),
     _ && null != n)
         ? (0, l.jsxs)("div", {
-              className: a()(C.ne, { [C.Ge]: O || $ }),
-              onMouseEnter: B,
-              onMouseLeave: K,
+              className: a()(C.ne, { [C.Ge]: P || $ }),
+              onMouseEnter: K,
+              onMouseLeave: B,
               onClick: j,
               children: [
-                  (O || $) &&
+                  (P || $) &&
                       (0, l.jsx)(u.D, {
                           onClick: j,
-                          onMouseEnter: B,
-                          onMouseLeave: K,
+                          onMouseEnter: K,
+                          onMouseLeave: B,
                           children: (0, l.jsxs)("div", {
                               ref: W,
                               className: C.Wc,
@@ -152,7 +152,7 @@ let S = i.memo(function (e) {
                               onPointerDown: function (e) {
                                   I(e) && e.currentTarget.setPointerCapture(e.pointerId);
                               },
-                              onMouseDown: Z,
+                              onMouseDown: X,
                               onMouseMove: Q,
                               onMouseUp: q,
                               children: [
@@ -169,7 +169,7 @@ let S = i.memo(function (e) {
                   (0, l.jsxs)("div", {
                       className: C.xu,
                       children: [
-                          (O || $) &&
+                          (P || $) &&
                               (0, l.jsxs)(l.Fragment, {
                                   children: [
                                       (0, l.jsx)(c.m, {
@@ -213,4 +213,4 @@ let S = i.memo(function (e) {
           })
         : null;
 });
-n.d(t, {}, { A: S });
+n.d(t, {}, { A: b });

@@ -155,14 +155,14 @@ function P(e) {
             onDragStateChange: _,
             indicatorConfig: $,
             scrubPreviewCues: K,
-            onIndicatorSeek: O,
-            getCurrentTimeSec: Q,
+            onIndicatorSeek: Q,
+            getCurrentTimeSec: O,
             "data-testid": G,
         } = e,
-        X = l.useContext(x.qb),
-        H = X?.controlBarConfig ?? g.X4[u.oA.MD],
-        V = k ?? H.timelineHeightPx,
-        Y = j ?? (null == k ? H.hoverTimelineHeightPx : void 0),
+        H = l.useContext(x.qb),
+        X = H?.controlBarConfig ?? g.X4[u.oA.MD],
+        Y = k ?? X.timelineHeightPx,
+        V = j ?? (null == k ? X.hoverTimelineHeightPx : void 0),
         {
             contRef: z,
             boundingRect: W,
@@ -380,25 +380,25 @@ function P(e) {
         eb = l.useRef(null),
         ey = l.useRef(null);
     l.useEffect(() => {
-        if (!a || null == Q || R <= 0 || ep <= 0) return;
-        ((eb.current = eE.current ?? Q()), (ey.current = performance.now()));
+        if (!a || null == O || R <= 0 || ep <= 0) return;
+        ((eb.current = eE.current ?? O()), (ey.current = performance.now()));
         let e = 0,
             t = !1;
         return (
             (e = requestAnimationFrame(function n() {
-                if (t || null == Q) return;
+                if (t || null == O) return;
                 let r = performance.now(),
                     l = ey.current;
                 ey.current = r;
                 let a = eb.current;
                 if (null != a) {
                     a += null != l ? (r - l) / 1e3 : 0;
-                    let e = Q();
+                    let e = O();
                     if (null != e && Number.isFinite(e)) {
                         let t = e - a;
                         a = Math.abs(t) > 0.5 ? e : a + 0.1 * t;
                     }
-                } else a = Q() ?? null;
+                } else a = O() ?? null;
                 if (null != a && Number.isFinite(a)) {
                     ((eb.current = a), (eE.current = a));
                     let e = Math.min(Math.max(0, (a / R) * ep), ep);
@@ -410,18 +410,18 @@ function P(e) {
                 ((t = !0), cancelAnimationFrame(e), (eb.current = null), (ey.current = null));
             }
         );
-    }, [a, Q, R, ep, ev]);
-    let eS = a && null != Q && R > 0;
+    }, [a, O, R, ep, ev]);
+    let eS = a && null != O && R > 0;
     l.useEffect(() => {
         let e;
         if (!eS) {
-            if (null != Q && R > 0 && ep > 0) {
-                let t = Q();
+            if (null != O && R > 0 && ep > 0) {
+                let t = O();
                 null != t && Number.isFinite(t) && ((eE.current = t), (e = Math.min(Math.max(0, (t / R) * ep), ep)));
             }
             (null == e && (e = null == ef || Number.isNaN(ef) ? 0 : ef), ex({ playbackPxSpring: e, immediate: !0 }));
         }
-    }, [ef, eS, ex, Q, R, ep]);
+    }, [ef, eS, ex, O, R, ep]);
     let eC = R > 1,
         ew = $?.indicators,
         eP = l.useMemo(() => {
@@ -481,8 +481,8 @@ function P(e) {
         ref: z,
         "data-testid": G,
         style: {
-            "--custom-timeline-height": `${null != Y && er ? Y : V}px`,
-            "--custom-initial-timeline-height": `${D ?? V}px`,
+            "--custom-timeline-height": `${null != V && er ? V : Y}px`,
+            "--custom-initial-timeline-height": `${D ?? Y}px`,
             "--custom-timeline-track-background": b,
         },
         children: (0, r.jsxs)(c.D, {
@@ -530,7 +530,7 @@ function P(e) {
                         return $?.renderIndicator(
                             e,
                             null != ef && !Number.isNaN(ef) ? ef : 0,
-                            !0 === e.source.clickable && null != O ? () => O(e.source.timeSec) : void 0,
+                            !0 === e.source.clickable && null != Q ? () => Q(e.source.timeSec) : void 0,
                             ((t = (0, o.DX)(e.source.timeSec, R, W)),
                             null != en && t < en
                                 ? "var(--custom-timeline-seekable-background)"

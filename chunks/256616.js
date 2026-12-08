@@ -1,56 +1,56 @@
-var l = i(477900),
-    n = i(582128),
-    e = i(855986),
-    s = i(404938),
-    c = i(858899),
-    o = i(192308),
-    r = i(587895),
-    u = i(664619),
-    p = i(258576),
-    d = i(792996);
-function f(t) {
-    let { project: a, ...i } = t,
-        [o, f] = n.useState(!1),
-        [g, m] = n.useState(null),
-        b = (0, e.bG)([r.A], () => r.A.getApplication(a.application_id)?.name ?? a.name, [a.application_id, a.name]),
-        k = d.intl.formatToPlainString(p.default.m8KWic, { app: b });
-    return (0, l.jsx)(s.a, {
-        ...i,
+var e = n(477900),
+    i = n(582128),
+    a = n(855986),
+    r = n(404938),
+    u = n(858899),
+    c = n(192308),
+    o = n(587895),
+    s = n(664619),
+    d = n(258576),
+    f = n(792996);
+function g(t) {
+    let { project: l, ...n } = t,
+        [c, g] = i.useState(!1),
+        [p, m] = i.useState(null),
+        v = (0, a.bG)([o.A], () => o.A.getApplication(l.application_id)?.name ?? l.name, [l.application_id, l.name]),
+        A = f.intl.formatToPlainString(d.default.m8KWic, { app: v });
+    return (0, e.jsx)(r.a, {
+        ...n,
         role: "alertdialog",
-        title: k,
-        subtitle: d.intl.string("guild" === a.install_scope ? p.default["6upWvS"] : p.default.wve4kB),
-        "aria-label": k,
-        notice: null == g ? void 0 : { message: g, type: "critical", role: "alert" },
+        title: A,
+        subtitle: f.intl.string("guild" === l.install_scope ? d.default["6upWvS"] : d.default.wve4kB),
+        "aria-label": A,
+        notice: null == p ? void 0 : { message: p, type: "critical", role: "alert" },
         actions: [
-            { text: d.intl.string(d.t["ETE/oC"]), variant: "secondary", onClick: i.onClose },
+            { text: f.intl.string(f.t["ETE/oC"]), variant: "secondary", onClick: n.onClose },
             {
-                text: d.intl.string(p.default.GqcQyH),
+                text: f.intl.string(d.default.GqcQyH),
                 variant: "critical-primary",
-                loading: o,
-                disabled: o,
+                loading: c,
+                disabled: c,
                 onClick: () => {
                     (async function () {
-                        (f(!0), m(null));
-                        let t = await (0, u.qt)(a);
-                        (f(!1), t)
-                            ? ((0, c.P0)({
-                                  text: d.intl.formatToPlainString(p.default.b8LN7N, { app: b }),
+                        (g(!0), m(null));
+                        let t = await (0, s.qt)(l);
+                        (g(!1), t)
+                            ? ((0, u.P0)({
+                                  text: f.intl.formatToPlainString(d.default.b8LN7N, { app: v }),
                                   variant: "success",
                               }),
-                              i.onClose())
-                            : m(d.intl.string(p.default["rE/0SD"]));
+                              n.onClose())
+                            : m(f.intl.string(d.default["rE/0SD"]));
                     })().catch(() => {});
                 },
             },
         ],
     });
 }
-i.d(
-    a,
+n.d(
+    l,
     {},
     {
         A: function (t) {
-            (0, o.qf)((a) => (0, l.jsx)(f, { ...a, ...t }));
+            (0, c.qf)((l) => (0, e.jsx)(g, { ...l, ...t }));
         },
     },
 );

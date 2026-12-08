@@ -23,8 +23,8 @@ var i = n(582128),
     C = n(652215),
     O = n(307731),
     R = n(698279),
-    L = n(682901),
-    y = n(792996);
+    y = n(682901),
+    L = n(792996);
 let b = /-/g;
 function D(e) {
     switch (e) {
@@ -131,29 +131,29 @@ function U(e) {
             Nu: function (e, t) {
                 switch (e) {
                     case N.R2.TOP_GUILD_EMOJI:
-                        return y.intl.formatToPlainString(y.t.W6Wi1X, { guildName: t });
+                        return L.intl.formatToPlainString(L.t.W6Wi1X, { guildName: t });
                     case N.R2.RECENT:
-                        return y.intl.string(y.t["5TvaSm"]);
+                        return L.intl.string(L.t["5TvaSm"]);
                     case N.R2.FAVORITES:
-                        return y.intl.string(y.t.y3LQCG);
+                        return L.intl.string(L.t.y3LQCG);
                     case N.R2.ACTIVITY:
-                        return y.intl.string(y.t.O783tR);
+                        return L.intl.string(L.t.O783tR);
                     case N.R2.FLAGS:
-                        return y.intl.string(y.t.vvaizu);
+                        return L.intl.string(L.t.vvaizu);
                     case N.R2.FOOD:
-                        return y.intl.string(y.t.ldm9aY);
+                        return L.intl.string(L.t.ldm9aY);
                     case N.R2.NATURE:
-                        return y.intl.string(y.t.egIBDH);
+                        return L.intl.string(L.t.egIBDH);
                     case N.R2.OBJECTS:
-                        return y.intl.string(y.t.gWm7Mk);
+                        return L.intl.string(L.t.gWm7Mk);
                     case N.R2.PEOPLE:
-                        return y.intl.string(y.t.GX594D);
+                        return L.intl.string(L.t.GX594D);
                     case N.R2.SYMBOLS:
-                        return y.intl.string(y.t.QXMYAb);
+                        return L.intl.string(L.t.QXMYAb);
                     case N.R2.TRAVEL:
-                        return y.intl.string(y.t.w33hIP);
+                        return L.intl.string(L.t.w33hIP);
                     case N.R2.PREMIUM_UPSELL:
-                        return y.intl.string(y.t.pAF6xE);
+                        return L.intl.string(L.t.pAF6xE);
                     default:
                         return t ?? e;
                 }
@@ -248,13 +248,13 @@ function U(e) {
                     } = e;
                 switch (((0, _.Kh)(), r)) {
                     case O.EmojiIntention.REACTION:
-                        t = c ? L.e.EMOJI_PICKER_SUPER_REACTION_EMOJI_CLICKED : L.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED;
+                        t = c ? y.e.EMOJI_PICKER_SUPER_REACTION_EMOJI_CLICKED : y.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED;
                         break;
                     case O.EmojiIntention.STATUS:
-                        t = L.e.EMOJI_PICKER_STATUS_EMOJI_CLICKED;
+                        t = y.e.EMOJI_PICKER_STATUS_EMOJI_CLICKED;
                         break;
                     default:
-                        t = L.e.EMOJI_PICKER_EMOJI_CLICKED;
+                        t = y.e.EMOJI_PICKER_EMOJI_CLICKED;
                 }
                 let f = n.uniqueName ?? n.name;
                 l.Ay.trackWithMetadata(
@@ -328,8 +328,8 @@ function U(e) {
                     { allEmojis: p } = (0, T.A)({ topEmojis: E, newlyAddedEmojis: I }),
                     C = (0, s.bG)([o.Ay], () => o.Ay.getDisambiguatedEmojiContext(n), [n]),
                     R = (0, s.bG)([A.A], () => A.A.getGuild(n)?.name),
-                    L = (0, s.bG)([h.default], () => h.default.getCurrentUser()),
-                    b = (0, g.ki)(L),
+                    y = (0, s.bG)([h.default], () => h.default.getCurrentUser()),
+                    b = (0, g.ki)(y),
                     D = i.useMemo(() => {
                         let i = C.getGroupedCustomEmoji(),
                             a = f.Ay.getFlattenedGuildIds(),
@@ -378,7 +378,7 @@ function U(e) {
                                     t.push({
                                         type: N.s.TOP_GUILD_EMOJI,
                                         id: i,
-                                        name: y.intl.formatToPlainString(y.t.W6Wi1X, { guildName: R }),
+                                        name: L.intl.formatToPlainString(L.t.W6Wi1X, { guildName: R }),
                                         isNitroLocked: !1,
                                         emojis: n,
                                         emojisDisabled: e,
@@ -393,7 +393,7 @@ function U(e) {
                                     t.push({
                                         type: N.s.RECENT,
                                         id: i,
-                                        name: y.intl.string(y.t["5TvaSm"]),
+                                        name: L.intl.string(L.t["5TvaSm"]),
                                         isNitroLocked: !1,
                                         emojis: r,
                                         emojisDisabled: n,
@@ -404,7 +404,7 @@ function U(e) {
                                     t.push({
                                         type: N.s.FAVORITES,
                                         id: i,
-                                        name: y.intl.string(y.t.y3LQCG),
+                                        name: L.intl.string(L.t.y3LQCG),
                                         isNitroLocked: !1,
                                         emojis: n,
                                         emojisDisabled: e,
@@ -428,7 +428,7 @@ function U(e) {
                         return {
                             type: N.s.SUGGESTED,
                             id: N.R2.SUGGESTED,
-                            name: y.intl.string(y.t.YUcvdQ),
+                            name: L.intl.string(L.t.YUcvdQ),
                             isNitroLocked: !1,
                             emojis: [...t, ...n],
                             emojisDisabled: i,
@@ -439,9 +439,9 @@ function U(e) {
             wT: function (e, t) {
                 return e === O.EmojiIntention.REACTION
                     ? t
-                        ? y.intl.string(y.t["h7ES+n"])
-                        : y.intl.string(y.t["6any2A"])
-                    : y.intl.string(y.t.KgK5qg);
+                        ? L.intl.string(L.t["h7ES+n"])
+                        : L.intl.string(L.t["6any2A"])
+                    : L.intl.string(L.t.KgK5qg);
             },
             wt: function (e, t) {
                 return e.type !== N.s.GUILD ? e.id : null != t ? t.name : "";

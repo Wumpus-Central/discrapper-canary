@@ -97,13 +97,13 @@ let R = (0, _.c$)(
     (e) => e?.value ?? !0,
     (e) => l._t.create({ value: !!e }),
 );
-let L = (0, _.c$)(
+let y = (0, _.c$)(
         "notifications",
         "enableFriendOnlineNotifications",
         (e) => e?.value ?? !0,
         (e) => l._t.create({ value: !!e }),
     ),
-    y = (0, _.c$)(
+    L = (0, _.c$)(
         "notifications",
         "enableFriendAnniversaryNotifications",
         (e) => e?.value ?? !0,
@@ -449,13 +449,13 @@ let eC = (0, _.c$)(
         (e) => (null != e && eO.has(e.value) ? e.value : h.clD.UNKNOWN),
         (e) => l.hU.create({ value: e }),
     ),
-    eL = (0, _.c$)(
+    ey = (0, _.c$)(
         "status",
         "statusExpiresAtMs",
         (e) => e ?? "0",
         (e) => e,
     ),
-    ey = (0, _.c$)(
+    eL = (0, _.c$)(
         "status",
         "statusCreatedAtMs",
         (e) => e,
@@ -774,7 +774,7 @@ let e4 = (0, _.c$)("textAndImages", "goreContentSettings", e6, e5);
         (e) => e?.value ?? !1,
         (e) => l._t.create({ value: e }),
     ));
-let e8 = (0, _.c$)(
+let e7 = (0, _.c$)(
     "appearance",
     "timestampHourCycle",
     (e) => e ?? s.PZ.AUTO,
@@ -793,7 +793,7 @@ let e8 = (0, _.c$)(
         (e) => e ?? s.kW.SWIPE_RIGHT_TO_LEFT_UNSET,
         (e) => e,
     ));
-let e7 = (0, _.c$)(
+let e8 = (0, _.c$)(
         "userContent",
         "lastReceivedChangelogId",
         (e) => e ?? "0",
@@ -840,7 +840,7 @@ n.d(
     {
         $s: ei,
         BQ: S,
-        CY: eL,
+        CY: ey,
         D_: p,
         Eb: K,
         FA: er,
@@ -858,8 +858,8 @@ n.d(
         ML: g,
         NF: e6,
         NO: P,
-        NR: L,
-        PZ: e8,
+        NR: y,
+        PZ: e7,
         Pf: z,
         Pw: eK,
         Q$: eD,
@@ -889,7 +889,7 @@ n.d(
         Zr: J,
         Zt: et,
         _3: F,
-        _6: ey,
+        _6: eL,
         _8: e5,
         _Z: eX,
         _z: k,
@@ -920,9 +920,9 @@ n.d(
         m$: eQ,
         n6: en,
         on: eg,
-        oz: y,
+        oz: L,
         pE: ez,
-        pK: e7,
+        pK: e8,
         pR: W,
         qN: e4,
         rs: eM,

@@ -1,36 +1,36 @@
-r.d(t, { Ft: () => o, R9: () => s, XV: () => u, th: () => c, sm: () => d });
-var n = r(582128),
-    a = r(666476);
-(r(323874), r(14289), r(35956));
-var l = r(258576),
-    i = r(792996);
+n.d(t, { Ft: () => o, R9: () => s, XV: () => c, th: () => u, sm: () => d });
+var r = n(582128),
+    l = n(666476);
+(n(323874), n(14289), n(35956));
+var a = n(258576),
+    i = n(792996);
 function o(e) {
     return "" === e.type ? "application/octet-stream" : e.type;
 }
 function s(e, t) {
-    return (0, a.Oq)(e.size, t)
+    return (0, l.Oq)(e.size, t)
         ? "fits"
-        : "image/png" === t && e.size <= a.km && "u" > typeof Worker && "u" > typeof OffscreenCanvas
+        : "image/png" === t && e.size <= l.km && "u" > typeof Worker && "u" > typeof OffscreenCanvas
           ? "webp"
           : "too-large";
 }
-async function c(e) {
+async function u(e) {
     let t;
     try {
         t = await (async function (e) {
-            let t = new Worker(new URL("/assets/" + r.u(638664), r.b));
+            let t = new Worker(new URL("/assets/" + n.u(638664), n.b));
             try {
-                let r = await new Promise((r) => {
+                let n = await new Promise((n) => {
                     (t.addEventListener("message", (e) => {
                         let { data: t } = e;
-                        return r(t);
+                        return n(t);
                     }),
-                        t.addEventListener("error", () => r(null)),
-                        t.addEventListener("messageerror", () => r(null)),
+                        t.addEventListener("error", () => n(null)),
+                        t.addEventListener("messageerror", () => n(null)),
                         t.postMessage(e));
                 });
-                if (null == r) return null;
-                return new File([r], `${e.name.replace(/\.png$/i, "")}.webp`, {
+                if (null == n) return null;
+                return new File([n], `${e.name.replace(/\.png$/i, "")}.webp`, {
                     type: "image/webp",
                     lastModified: e.lastModified,
                 });
@@ -41,17 +41,17 @@ async function c(e) {
     } catch {
         return null;
     }
-    return null != t && (0, a.Oq)(t.size, t.type) ? t : null;
+    return null != t && (0, l.Oq)(t.size, t.type) ? t : null;
 }
-function u() {
-    return i.intl.formatToPlainString(l.default.Q0aCVZ, { count: 10 });
+function c() {
+    return i.intl.formatToPlainString(a.default.Q0aCVZ, { count: 10 });
 }
 function d(e) {
-    return n.useCallback(
+    return r.useCallback(
         (t) => {
             if (t.defaultPrevented) return;
-            let r = Array.from(t.clipboardData?.files ?? []);
-            0 !== r.length && (t.preventDefault(), e(r));
+            let n = Array.from(t.clipboardData?.files ?? []);
+            0 !== n.length && (t.preventDefault(), e(n));
         },
         [e],
     );

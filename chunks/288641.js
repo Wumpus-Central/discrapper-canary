@@ -23,10 +23,10 @@ var i,
     C = n(244055),
     O = (((i = {}).PRIVATE_CHANNELS = "PRIVATE_CHANNELS"), (i.GUILD_CHANNELS = "GUILD_CHANNELS"), i),
     R = (((r = {})[(r.READ = 0)] = "READ"), (r[(r.UNREAD = 1)] = "UNREAD"), (r[(r.MENTION = 2)] = "MENTION"), r);
-function L(e, t) {
+function y(e, t) {
     return String(Math.max(0, Math.min(Math.floor(e), Number.MAX_SAFE_INTEGER))).padStart(t, "0");
 }
-let y = new s.J(
+let L = new s.J(
         function (e) {
             return [e.isPrivateChannel ? O.PRIVATE_CHANNELS : O.GUILD_CHANNELS];
         },
@@ -34,8 +34,8 @@ let y = new s.J(
             let t = e.isPrivateChannel ? "0" : "1",
                 n = e.mentionCount > 0 ? R.MENTION : e.hasUnread ? R.UNREAD : R.READ,
                 i = String(R.MENTION - n),
-                r = L(Number.MAX_SAFE_INTEGER - e.mentionCount, 16),
-                a = L(Number.MAX_SAFE_INTEGER - e.lastActivityAtMs, 16);
+                r = y(Number.MAX_SAFE_INTEGER - e.mentionCount, 16),
+                a = y(Number.MAX_SAFE_INTEGER - e.lastActivityAtMs, 16);
             return `${t}\0${i}\0${r}\0${a}\0${e.channelId}`;
         },
     ),
@@ -63,7 +63,7 @@ function w(e, t, n, i, r) {
     };
 }
 function G() {
-    (y.clear(), (b = null), (D = null), (v = !1), (P = null));
+    (L.clear(), (b = null), (D = null), (v = !1), (P = null));
 }
 function x() {
     let e = Date.now();
@@ -73,11 +73,11 @@ function x() {
         (function (e) {
             let t = A.Ay.getChannelId();
             if (null != t && null != c.A.getChannel(t)) {
-                if (((b = t), !y.has(t))) {
+                if (((b = t), !L.has(t))) {
                     let n = U(t),
                         i = c.A.getChannel(t)?.lastMessageId ?? void 0,
                         r = w(t, g.B9.MANUAL, e, n, i);
-                    y.set(t, r);
+                    L.set(t, r);
                 }
             }
         })(e),
@@ -86,7 +86,7 @@ function x() {
                 n = 0;
             for (let i of t) {
                 if (n >= 3) return;
-                if (y.has(i)) continue;
+                if (L.has(i)) continue;
                 let t = c.A.getChannel(i);
                 if (null == t || !t.isPrivate() || f.Ay.isChannelMuted(null, i) || o.A.isMessageRequest(i)) continue;
                 let r = t.lastMessageId;
@@ -94,7 +94,7 @@ function x() {
                 let a = p.default.extractTimestamp(r);
                 if (e - a > M) continue;
                 let s = w(i, g.B9.MANUAL, e, a, r);
-                (y.set(i, s), n++);
+                (L.set(i, s), n++);
             }
         })(e),
         B());
@@ -103,8 +103,8 @@ function k() {
     return _.A.getChannelId() ?? null;
 }
 function F(e) {
-    if (null == e) return y.values()[0]?.channelId ?? null;
-    for (let t of y.values()) if (t.channelId !== e) return t.channelId;
+    if (null == e) return L.values()[0]?.channelId ?? null;
+    for (let t of L.values()) if (t.channelId !== e) return t.channelId;
     return null;
 }
 function B() {
@@ -123,11 +123,11 @@ function V() {
     return t || n || i;
 }
 function H(e) {
-    let t = y.get(e);
+    let t = L.get(e);
     if (null == t) return !1;
     let n = E.Ay.getMentionCount(e),
         i = E.Ay.hasUnread(e);
-    return (t.mentionCount !== n || t.hasUnread !== i) && (y.set(e, { ...t, mentionCount: n, hasUnread: i }), !0);
+    return (t.mentionCount !== n || t.hasUnread !== i) && (L.set(e, { ...t, mentionCount: n, hasUnread: i }), !0);
 }
 function j(e) {
     let { channelId: t } = e;
@@ -139,10 +139,10 @@ class W extends a.Ay.Store {
         (this.waitFor(C.A, N.A, S.A, d.A, c.A, u.A, o.A, _.A, h.A, E.Ay, A.Ay, f.Ay), x());
     }
     isChannelTracked(e) {
-        return y.has(e);
+        return L.has(e);
     }
     getSessionEntries(e) {
-        return [null != e ? y.values(e) : y.values(), y.version];
+        return [null != e ? L.values(e) : L.values(), L.version];
     }
     getSelectedChannelId() {
         return b;
@@ -185,12 +185,12 @@ let K = new W(
                       if (null == e) return !1;
                       (null == D && (D = Date.now()), b !== e && (b = e));
                       let n = k();
-                      if ((null != n && e === n && v && (v = !1), null != b && !y.has(b))) {
+                      if ((null != n && e === n && v && (v = !1), null != b && !L.has(b))) {
                           let e = Date.now(),
                               n = U(b),
                               i = c.A.getChannel(b)?.lastMessageId ?? void 0,
                               r = w(b, t, e, n, i);
-                          y.set(b, r);
+                          L.set(b, r);
                       }
                       return !0;
                   })(t ?? null, n);
@@ -198,11 +198,11 @@ let K = new W(
               OVERLAY_TEXT_CHAT_ADD_OR_UPDATE_CHANNEL: Y(function (e) {
                   let t = (function (e) {
                           let { channelId: t, source: n, lastActivityAtMs: i, lastMessageId: r } = e,
-                              a = y.get(t) ?? null,
+                              a = L.get(t) ?? null,
                               s = null == a ? i : Math.max(a.lastActivityAtMs, i),
                               l = r ?? a?.lastMessageId,
                               o = w(t, n, a?.addedOnMs ?? i, s, l);
-                          return y.set(t, o);
+                          return L.set(t, o);
                       })({
                           channelId: e.channelId,
                           source: e.source,
@@ -213,7 +213,7 @@ let K = new W(
                   return (null == b && ((b = e.channelId), (n = !0)), t || n);
               }),
               OVERLAY_TEXT_CHAT_REMOVE_CHANNEL: Y(function (e) {
-                  let t = y.delete(e.channelId),
+                  let t = L.delete(e.channelId),
                       n = !1;
                   if (b === e.channelId) {
                       let e = k();
@@ -222,8 +222,8 @@ let K = new W(
                   return t || n;
               }),
               OVERLAY_TEXT_CHAT_REMOVE_ALL_CHANNELS: Y(function () {
-                  let e = y.size() > 0;
-                  y.clear();
+                  let e = L.size() > 0;
+                  L.clear();
                   let t = k();
                   return ((b = v || null == t ? null : t), e);
               }),

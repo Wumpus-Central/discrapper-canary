@@ -10,8 +10,8 @@ var i = n(665260),
     d = n(71393),
     h = n(495867),
     m = n(174100),
-    f = n(753181),
-    p = n(129230),
+    p = n(753181),
+    f = n(129230),
     g = n(289208),
     A = n(652215);
 class v {
@@ -28,7 +28,7 @@ class v {
             guild_id: t,
             channel_id: n,
             sender_user_id: i,
-            media_session_id: f.A.getRTCConnection(e)?.getMediaSessionId(),
+            media_session_id: p.A.getRTCConnection(e)?.getMediaSessionId(),
             parent_media_session_id: h.A.getMediaSessionId(),
         };
     }
@@ -49,7 +49,7 @@ class v {
     flush() {
         this.flushed ||
             ((this.flushed = !0),
-            p.default.track(A.HAw.STREAM_DRAWING_EXITED, {
+            f.default.track(A.HAw.STREAM_DRAWING_EXITED, {
                 ...this.context,
                 duration_seconds: Math.floor((performance.now() - this.startedAt) / 1e3),
                 num_lines: this.numLines,
@@ -60,8 +60,8 @@ class v {
     }
 }
 var E = n(55010),
-    I = n(731854);
-let y = new Set(),
+    y = n(731854);
+let I = new Set(),
     C = { tool: "pencil", emoji: void 0, color: void 0 },
     S = null,
     b = null,
@@ -77,11 +77,11 @@ function _() {
     return ((b = null), (w = C), e);
 }
 function R() {
-    let e = null != S || y.size > 0;
-    return (T(null), y.clear(), _() || e);
+    let e = null != S || I.size > 0;
+    return (T(null), I.clear(), _() || e);
 }
 function k(e) {
-    return (0, s.Iy)(e).ownerId === u.default.getId() ? o.A.getState().streamDrawingEnabled : y.has(e);
+    return (0, s.Iy)(e).ownerId === u.default.getId() ? o.A.getState().streamDrawingEnabled : I.has(e);
 }
 function P(e) {
     let { guildId: t, channelId: n, userId: i } = e;
@@ -155,11 +155,11 @@ let N = new D(l.h, {
     VOICE_STATE_UPDATES: O,
     RTC_CONNECTION_STATE: function (e) {
         let t = !1;
-        return (e.context === I.x.DEFAULT && e.state === A.S7L.DISCONNECTED && ((t = y.size > 0), y.clear()), O() || t);
+        return (e.context === y.x.DEFAULT && e.state === A.S7L.DISCONNECTED && ((t = I.size > 0), I.clear()), O() || t);
     },
     RTC_CONNECTION_CLIENT_DISCONNECT: function (e) {
         let t = !1;
-        return (e.context === I.x.DEFAULT && (t = y.delete(P(e))), O() || t);
+        return (e.context === y.x.DEFAULT && (t = I.delete(P(e))), O() || t);
     },
     POST_CONNECTION_OPEN: R,
     PASS_THE_CONTROLLER_UPDATE: O,
@@ -168,10 +168,10 @@ let N = new D(l.h, {
     },
     RTC_CONNECTION_FLAGS: function (e) {
         let t = !1;
-        if (e.context === I.x.DEFAULT) {
+        if (e.context === y.x.DEFAULT) {
             let n = P(e),
                 r = (0, i.Lt)(e.flags, A.Ajs.ALLOW_STREAM_DRAWING);
-            ((t = r !== y.has(n)), r ? y.add(n) : y.delete(n));
+            ((t = r !== I.has(n)), r ? I.add(n) : I.delete(n));
         }
         return O() || t;
     },

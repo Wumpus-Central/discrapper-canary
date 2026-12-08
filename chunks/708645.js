@@ -1,31 +1,31 @@
-var l = t(477900),
-    r = t(582128),
-    i = t(855986),
-    a = t(46653),
-    s = t(609425),
-    d = t(245175);
-let c = r.createContext(d.yw.OFF);
-function u() {
-    return r.useContext(c);
+var l = n(477900),
+    r = n(582128),
+    a = n(855986),
+    i = n(46653),
+    s = n(609425),
+    d = n(245175);
+let u = r.createContext(d.yw.OFF);
+function o() {
+    return r.useContext(u);
 }
-function o(e) {
-    let { location: n, children: t } = e,
-        { placement: r } = d.fM.useConfig({ location: n });
-    return (0, l.jsx)(c.Provider, { value: r, children: t });
+function c(e) {
+    let { location: t, children: n } = e,
+        { placement: r } = d.fM.useConfig({ location: t });
+    return (0, l.jsx)(u.Provider, { value: r, children: n });
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         ZQ: function (e) {
-            let { user: n, guildId: t, location: r, children: d } = e,
-                c = (0, i.bG)([a.default], () => a.default.getId() === n.id),
-                u = (0, s.A)({ userId: n.id, guildId: t });
-            return c || null == u ? d : (0, l.jsx)(o, { location: r, children: d });
+            let { user: t, guildId: n, location: r, children: d } = e,
+                u = (0, a.bG)([i.default], () => i.default.getId() === t.id),
+                o = (0, s.A)({ userId: t.id, guildId: n });
+            return u || null == o ? d : (0, l.jsx)(c, { location: r, children: d });
         },
         sn: function () {
-            return !(0, d.rA)(u(), d.yw.OFF);
+            return !(0, d.rA)(o(), d.yw.OFF);
         },
-        uh: u,
+        uh: o,
     },
 );

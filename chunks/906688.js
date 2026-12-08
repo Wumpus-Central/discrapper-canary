@@ -14,23 +14,23 @@ let C = {
         locked: r.A.unsafe_rawColors.PRIMARY_400.css,
         unlocked: r.A.unsafe_rawColors.GREEN_330.css,
     },
-    A = {
+    E = {
         trophy: r.A.unsafe_rawColors.PRIMARY_400.css,
         locked: r.A.unsafe_rawColors.PRIMARY_400.css,
         unlocked: r.A.unsafe_rawColors.GREEN_330.css,
     };
-function E(e) {
+function _(e) {
     let { achievementId: t, unlocked: n, size: r = l._3.SIZE_40 } = e,
-        E = (0, c.Ay)(),
-        _ = (0, u.vM)(t);
-    if (null == _) return null;
+        _ = (0, c.Ay)(),
+        A = (0, u.vM)(t);
+    if (null == A) return null;
     let g = (0, l.Kj)(r),
-        { name: p, rarity: T } = _,
+        { name: p, rarity: T } = A,
         { color: m } = (0, u.ag)(T),
-        f = (0, s.M)(E) ? C : A,
-        N = (g.size - g.offset - 2 * g.stroke) * 0.8,
+        N = (0, s.M)(_) ? C : E,
+        f = (g.size - g.offset - 2 * g.stroke) * 0.8,
         I = g.size - g.stroke,
-        S = { width: 0.4 * N, height: 0.4 * N },
+        S = { width: 0.4 * f, height: 0.4 * f },
         O = { width: S.width + 1, height: S.height + 1, right: g.stroke + 1, bottom: g.stroke + 1, padding: 0 };
     return (0, i.jsxs)("div", {
         className: h.kL,
@@ -39,13 +39,13 @@ function E(e) {
         children: [
             (0, i.jsx)("div", {
                 className: h.r5,
-                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? m : f.trophy, width: N, height: N }),
+                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? m : N.trophy, width: f, height: f }),
             }),
             !n &&
                 (0, i.jsx)("div", {
                     className: h.dq,
                     style: O,
-                    children: (0, i.jsx)(o.LockIcon, { size: "custom", color: f.locked, ...S }),
+                    children: (0, i.jsx)(o.LockIcon, { size: "custom", color: N.locked, ...S }),
                 }),
             n &&
                 T === u.md.LEGENDARY &&
@@ -53,4 +53,4 @@ function E(e) {
         ],
     });
 }
-((E.Sizes = l._3), n.d(t, {}, { A: E }));
+((_.Sizes = l._3), n.d(t, {}, { A: _ }));
