@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"3uRAgZ":["Phoenix"],"SdwcaZ":["Get Nitro"]}');
+e.exports = JSON.parse(
+    '{"3uRAgZ":["Phoenix"],"TUZMAM":["Cancel Switch"],"SdwcaZ":["Get Nitro"],"4AA4MK":["Phoenix is coming to everyone for free once it\u2019s ready. Nitro members can test it early on desktop and mobile, and switch back at any time."],"y9iUhJ":["Try Phoenix early with Nitro"],"zq7l/x":["Phoenix is ready to try"],"o26UKJ":["Close Discord and open it again to finish switching."],"a606CH":["Reopen Discord"],"55ZUo0":["Switch Back"],"vVxb4Y":["Switch to Phoenix"],"GvgJlW":["You\u2019re using Phoenix"],"2QbaDb":["Thanks for trying it early. We\u2019re still smoothing out rough edges before it comes to everyone."],"sDKQNC":["This toggle only applies to this device, and you can switch back at any time."]}',
+);

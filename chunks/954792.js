@@ -1,1 +1,3 @@
-s.exports = JSON.parse('{"3uRAgZ":["F\xf8niks"],"SdwcaZ":["F\xe5 Nitro"]}');
+e.exports = JSON.parse(
+    '{"3uRAgZ":["Phoenix"],"TUZMAM":["Avbryt bytte"],"SdwcaZ":["F\xe5 Nitro"],"4AA4MK":["Phoenix blir gratis for alle. Nitro-medlemmer kan teste appen tidlig p\xe5 PC og mobil og bytte tilbake n\xe5r som helst."],"y9iUhJ":["Pr\xf8v Phoenix tidlig med Nitro"],"zq7l/x":["Pr\xf8v Phoenix"],"o26UKJ":["Lukk Discord og \xe5pne appen igjen for \xe5 ferdigstille byttet."],"a606CH":["\xc5pne Discord igjen"],"55ZUo0":["Bytt tilbake"],"vVxb4Y":["Bytt til Phoenix"],"GvgJlW":["Du bruker Phoenix"],"2QbaDb":["Takk for at du pr\xf8ver tidlig. Vi finsliper fortsatt appen f\xf8r den blir tilgjengelig for alle."],"sDKQNC":["Dette gjelder bare for denne enheten, og du kan bytte tilbake n\xe5r du vil."]}',
+);
