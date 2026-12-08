@@ -13,7 +13,7 @@ let r = {
     },
     AutomodRemovedContentManager: { actions: ["AUTO_MODERATION_CONTENT_DELETED"], inlineRequire: () => n(8619).A },
     AutoUpdateManager: {
-        actions: ["POST_CONNECTION_OPEN", "AUTO_UPDATER_QUIT_AND_INSTALL"],
+        actions: ["POST_CONNECTION_OPEN", "AUTO_UPDATER_QUIT_AND_INSTALL", "MULTI_ACCOUNT_SWITCH_START", "LOGOUT"],
         inlineRequire: () => n(578152).A,
     },
     AgeVerificationManager: {
