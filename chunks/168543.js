@@ -1,20 +1,17 @@
-let i = (0, n(945810).mj)({
-    name: "2026-08-profile-embed-rendering",
-    kind: "user",
-    defaultConfig: { enabled: !1 },
-    variations: { 1: { enabled: !0 } },
-});
+var l = n(855986),
+    r = n(945810),
+    i = n(71393),
+    a = n(499466);
 n.d(
     t,
     {},
     {
-        c: function (e) {
-            let { enabled: t } = i.useConfig({ location: e });
-            return t;
-        },
-        l: function (e) {
-            let { enabled: t } = i.getConfig({ location: e });
-            return t;
+        A: function (e, t) {
+            return (0, l.bG)(
+                [i.A, r.Bt],
+                () => null != e && null != i.A.getGuild(e) && (0, a.L0)({ guildId: e, location: t }),
+                [e, t],
+            );
         },
     },
 );
