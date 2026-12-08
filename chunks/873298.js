@@ -3094,7 +3094,7 @@ class e6 extends v.G {
     }
 }
 let e5 = new e6();
-class e8 extends v.G {
+class e4 extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.CustomUserThemeSettings", [
             { no: 1, name: "colors", kind: "scalar", repeat: 2, T: 9 },
@@ -3154,12 +3154,12 @@ class e8 extends v.G {
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e4 = new e8();
-class e7 extends v.G {
+let e7 = new e4();
+class e8 extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ClientThemeSettings", [
             { no: 2, name: "background_gradient_preset_id", kind: "message", T: () => P.ZQ },
-            { no: 4, name: "custom_user_theme_settings", kind: "message", T: () => e4 },
+            { no: 4, name: "custom_user_theme_settings", kind: "message", T: () => e7 },
         ]);
     }
     create(e) {
@@ -3185,7 +3185,7 @@ class e7 extends v.G {
                     );
                     break;
                 case 4:
-                    r.customUserThemeSettings = e4.internalBinaryRead(e, e.uint32(), n, r.customUserThemeSettings);
+                    r.customUserThemeSettings = e7.internalBinaryRead(e, e.uint32(), n, r.customUserThemeSettings);
                     break;
                 default:
                     let a = n.readUnknownField;
@@ -3201,12 +3201,12 @@ class e7 extends v.G {
         (e.backgroundGradientPresetId &&
             P.ZQ.internalBinaryWrite(e.backgroundGradientPresetId, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
             e.customUserThemeSettings &&
-                e4.internalBinaryWrite(e.customUserThemeSettings, t.tag(4, y.O0.LengthDelimited).fork(), n).join());
+                e7.internalBinaryWrite(e.customUserThemeSettings, t.tag(4, y.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e9 = new e7();
+let e9 = new e8();
 class te extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GuildFolders", [
@@ -4171,10 +4171,11 @@ class tU extends v.G {
         super("discord_protos.discord_users.v1.ApplicationSettings", [
             { no: 1, name: "app_dm_settings", kind: "message", T: () => tx },
             { no: 2, name: "app_sharing_settings", kind: "message", T: () => tF },
+            { no: 3, name: "server_widget_upsell_dismissed", kind: "scalar", T: 8 },
         ]);
     }
     create(e) {
-        let t = {};
+        let t = { serverWidgetUpsellDismissed: !1 };
         return (
             globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
             void 0 !== e && (0, b.x)(this, t, e),
@@ -4193,6 +4194,9 @@ class tU extends v.G {
                 case 2:
                     r.appSharingSettings = tF.internalBinaryRead(e, e.uint32(), n, r.appSharingSettings);
                     break;
+                case 3:
+                    r.serverWidgetUpsellDismissed = e.bool();
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
@@ -4206,7 +4210,8 @@ class tU extends v.G {
     internalBinaryWrite(e, t, n) {
         (e.appDmSettings && tx.internalBinaryWrite(e.appDmSettings, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
             e.appSharingSettings &&
-                tF.internalBinaryWrite(e.appSharingSettings, t.tag(2, y.O0.LengthDelimited).fork(), n).join());
+                tF.internalBinaryWrite(e.appSharingSettings, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.serverWidgetUpsellDismissed && t.tag(3, y.O0.Varint).bool(e.serverWidgetUpsellDismissed));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -4658,6 +4663,7 @@ n.d(
         Y2: w,
         YW: eO,
         Zy: tZ,
+        _o: tw,
         ak: ti,
         eF: G,
         fL: K,
