@@ -24,8 +24,8 @@ var i = n(477900),
     R = n(971649),
     x = n(651892),
     M = n(710969),
-    w = n(792620),
-    P = n(814793),
+    P = n(792620),
+    w = n(814793),
     O = n(201805),
     L = n(321538),
     q = n(577090),
@@ -41,7 +41,7 @@ function j(t) {
         U = [N.uF.QUEST_BAR_V2, N.uF.QUEST_BAR].includes(t.questContent),
         k = (0, R.wW)(),
         F = (0, x.wr)(t.quest),
-        G = !0 === t.showShareLink && (0, P.E0)(t.quest.config),
+        G = !0 === t.showShareLink && (0, w.E0)(t.quest.config),
         {
             handleComplete: H,
             handleProgress: V,
@@ -52,6 +52,7 @@ function j(t) {
         K = (0, S.do)({
             quest: t.quest,
             content: t.questContent,
+            position: t.questContentPosition,
             ctaContent: v.Cy.CONTEXT_MENU_OPEN_GAME_LINK,
             sourceQuestContent: t.sourceQuestContent,
         }),
@@ -244,7 +245,7 @@ function j(t) {
                                 },
                             }),
                             (0, i.jsx)(o.Dr, { id: "complete", label: D.intl.string(D.t.jQEfRT), action: H }),
-                            (0, w.g5)(t.quest) &&
+                            (0, P.g5)(t.quest) &&
                                 (0, i.jsxs)(o.Dr, {
                                     id: "console",
                                     label: D.intl.string(D.t.YNxR98),
@@ -252,7 +253,7 @@ function j(t) {
                                         (0, i.jsx)(o.Dr, {
                                             disabled: !0,
                                             id: "status",
-                                            label: D.intl.string((0, w.YL)(t.quest) ? D.t["+cobPu"] : D.t["pSn/VW"]),
+                                            label: D.intl.string((0, P.YL)(t.quest) ? D.t["+cobPu"] : D.t["pSn/VW"]),
                                         }),
                                         (0, i.jsx)(o.Dr, {
                                             id: "start",

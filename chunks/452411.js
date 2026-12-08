@@ -146,8 +146,8 @@ var Q = n(323889),
     P = n(141628),
     h = n(509434),
     v = n(438457),
-    U = n(144779),
-    p = n(506988),
+    p = n(144779),
+    U = n(506988),
     j = n(971649),
     M = n(651892),
     b = n(574112),
@@ -176,7 +176,7 @@ function F(t) {
             beforeRequest: () => {
                 (c ? I.startAnimation() : O(!0),
                     (0, v.r)({
-                        type: U.F.CLICK_INTERNAL,
+                        type: p.F.CLICK_INTERNAL,
                         adCreativeType: Q.p.QUEST,
                         adCreativeId: e.id,
                         questContentCTA: E.Cy.DEFIBRILLATOR,
@@ -256,17 +256,17 @@ function tc(t) {
         [D, R] = C.useState(_?.getAutoOpen() ?? !1),
         [Q, P] = C.useState(null),
         v = C.useRef(null),
-        U = (0, j.go)(),
-        p = (0, Z.O)((t) => t.errorHintsByQuestId.get(e.id));
+        p = (0, j.go)(),
+        U = (0, Z.O)((t) => t.errorHintsByQuestId.get(e.id));
     (0, B.u5)(() => {
         (_?.setAutoOpen(!1), D && _?.onMenuOpen());
     });
     let M = C.useCallback(
             (t) => {
                 if (y === O.fO.CONSOLE && g === t && S.has(t))
-                    return p?.some((t) => (0, b.$J)(t) === g) ? "error" : "connected";
+                    return U?.some((t) => (0, b.$J)(t) === g) ? "error" : "connected";
             },
-            [y, g, p, S],
+            [y, g, U, S],
         ),
         w = C.useCallback(
             (t) => {
@@ -275,8 +275,9 @@ function tc(t) {
                         N(O.fO.DESKTOP),
                         (0, b.pu)(e, {
                             content: l,
+                            position: d,
                             ctaContent: E.Cy.OPEN_GAME_LINK,
-                            impressionId: U,
+                            impressionId: p,
                             sourceQuestContent: u,
                         }));
                     return;
@@ -289,7 +290,7 @@ function tc(t) {
                             ctaContent: E.Cy.CONNECT_CONSOLE,
                             position: d,
                             rowIndex: A,
-                            impressionId: U,
+                            impressionId: p,
                             sourceQuestContent: u,
                         },
                         t,
@@ -297,7 +298,7 @@ function tc(t) {
                     m(t),
                     N(O.fO.CONSOLE));
             },
-            [S, N, e, l, d, A, u, U],
+            [S, N, e, l, d, A, u, p],
         ),
         q = C.useCallback(
             (t) => (t === O.fO.DESKTOP ? y === O.fO.DESKTOP : y === O.fO.CONSOLE && g === t && S.has(t)),
@@ -468,7 +469,7 @@ function tC(t) {
         I = (0, o.Vn)(e),
         f = (0, o.fc)(e),
         [O, S, _] = (0, o.Qo)(e, f);
-    return I || O === p.X0.DESKTOP
+    return I || O === U.X0.DESKTOP
         ? (0, s.jsx)(i.$, {
               variant: "secondary",
               size: C,
@@ -563,7 +564,7 @@ function td(t) {
             C
                 ? (0, T.FS)()
                 : ((0, v.r)({
-                      type: U.F.CLICK_INTERNAL,
+                      type: p.F.CLICK_INTERNAL,
                       adCreativeType: Q.p.QUEST,
                       adCreativeId: e.id,
                       questContentCTA: E.Cy.OPEN_ACCOUNT_LINK_MODAL,
@@ -840,37 +841,39 @@ let tN = function (t) {
             P = r.id,
             h = (0, c.b2)(x),
             { isEnrolling: v } = (0, g.cf)([m.A], () => ({ isEnrolling: m.A.isEnrolling(P) }), [P]),
-            { icon: U, iconPosition: p } = h ? (0, T.Q_)(r) : { icon: (0, T.Oz)(r) },
+            { icon: p, iconPosition: U } = h ? (0, T.Q_)(r) : { icon: (0, T.Oz)(r) },
             M = (0, tS.Ut)(),
-            w = (function (t, e, n, s, i) {
-                let { launchInGameActivity: r } = (0, o.zW)(e),
-                    a = (0, j.wW)(),
-                    l = (0, c.b2)(i);
+            w = (function (t, e, n, s) {
+                let { questContent: i, sourceQuestContent: r, questContentPosition: a } = n,
+                    { launchInGameActivity: l } = (0, o.zW)(e),
+                    u = (0, j.wW)(),
+                    C = (0, c.b2)(s);
                 if ((0, A.K$)(e))
                     return () => {
                         (0, T.Fy)(e);
                     };
-                if (ty(e, i)) return null;
+                if (ty(e, s)) return null;
                 switch (t) {
                     case d.n.ACHIEVEMENT_IN_ACTIVITY:
                     case d.n.PLAY_ACTIVITY:
                         return () => {
-                            r();
+                            l();
                         };
                     case d.n.ACHIEVEMENT_IN_GAME:
-                        return l
+                        return C
                             ? () => {
-                                  (0, T._x)({ quest: e, sourceQuestContent: s });
+                                  (0, T._x)({ quest: e, sourceQuestContent: r });
                               }
                             : null;
                     case d.n.PLAY_ON_DESKTOP:
-                        return l && (0, A.no)(e)
+                        return C && (0, A.no)(e)
                             ? () => {
                                   (0, b.pu)(e, {
-                                      content: n,
+                                      content: i,
+                                      position: a,
                                       ctaContent: E.Cy.OPEN_GAME_LINK,
-                                      impressionId: a(),
-                                      sourceQuestContent: s,
+                                      impressionId: u(),
+                                      sourceQuestContent: r,
                                   });
                               }
                             : null;
@@ -879,7 +882,7 @@ let tN = function (t) {
                     default:
                         return null;
                 }
-            })(a, r, y, N, x),
+            })(a, r, Q, x),
             { badge: q } = C.useContext(f.f),
             W = h
                 ? (0, l.C0)(r)
@@ -945,8 +948,8 @@ let tN = function (t) {
                 (S?.(), X());
             },
             text: W,
-            icon: U,
-            iconPosition: p,
+            icon: p,
+            iconPosition: U,
             fullWidth: !0,
             "aria-disabled": _ || void 0,
         });

@@ -497,13 +497,13 @@ function eP(e) {
     return i.useMemo(() => (null == e ? "" : new Date(e).toLocaleDateString(n, t)), [e, t, n]);
 }
 function ew(e) {
-    let { quest: t, content: n, ctaContent: r, sourceQuestContent: u } = e,
-        l = (0, Y.wW)();
+    let { quest: t, content: n, position: r, ctaContent: u, sourceQuestContent: l } = e,
+        o = (0, Y.wW)();
     return i.useCallback(() => {
         t.id === el.Fw
             ? window.open(k.A.getArticleURL(ei.MVz.VIRTUAL_CURRENCY_LEARN_MORE))
-            : (0, ee.pu)(t, { content: n, ctaContent: r, impressionId: l(), sourceQuestContent: u });
-    }, [t, n, r, l, u]);
+            : (0, ee.pu)(t, { content: n, position: r, ctaContent: u, impressionId: o(), sourceQuestContent: l });
+    }, [t, n, r, u, o, l]);
 }
 function ey(e) {
     return (0, p.bG)([q.A], () => q.A.isProgressingOnDesktop(e.id));

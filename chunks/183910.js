@@ -2001,7 +2001,7 @@ function sB(e) {
         a = (0, h.bG)([eL.A], () => i === sq.UA.UNENROLLED && null != eL.A.questEnrollmentBlockedUntil, [i]),
         o = !(0, t8.no)(t) || ![sq.UA.ENROLLED, sq.UA.UNENROLLED, sq.UA.INCOMPLETE].includes(i),
         c = i === sq.UA.EXPIRED || i === sq.UA.EXPIRED_CLAIMED || (i === sq.UA.CLAIMED && (0, t8.GL)(t)),
-        u = (0, eT.do)({ quest: t, content: s, ctaContent: et.Cy.OPEN_GAME_LINK, sourceQuestContent: n });
+        u = (0, eT.do)({ quest: t, content: s, position: l, ctaContent: et.Cy.OPEN_GAME_LINK, sourceQuestContent: n });
     return (0, r.jsxs)(x.e, {
         direction: "horizontal",
         fullWidth: !0,
