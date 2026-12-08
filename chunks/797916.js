@@ -1,16 +1,16 @@
 var i = n(841873);
-e.exports = n.v(t, "b22ac3682f70445d.module.wasm", {
+e.exports = n.v(t, "4e382ce920233ca7.module.wasm", {
     "./libdiscore_wasm_bg.js": {
-        __wbindgen_error_new: i.Rj,
-        __wbindgen_string_new: i.yc,
-        __wbg_warn_2159aed0435b2f46: i.CI,
-        __wbindgen_is_undefined: i.vU,
-        __wbindgen_number_new: i.N8,
         __wbindgen_is_string: i.Gu,
         __wbindgen_string_get: i.qN,
         __wbindgen_is_object: i.qv,
+        __wbindgen_is_undefined: i.vU,
         __wbindgen_in: i.zE,
+        __wbindgen_error_new: i.Rj,
+        __wbindgen_string_new: i.yc,
+        __wbg_warn_2159aed0435b2f46: i.CI,
         __wbindgen_is_null: i.QR,
+        __wbindgen_number_new: i.N8,
         __wbg_set_3f1d0b984ed272ed: i.NJ,
         __wbindgen_jsval_loose_eq: i.U8,
         __wbindgen_boolean_get: i.eF,
@@ -111,9 +111,9 @@ e.exports = n.v(t, "b22ac3682f70445d.module.wasm", {
         __wbindgen_memory: i.Py,
         __wbindgen_throw: i.Qn,
         __wbindgen_debug_string: i.rl,
-        __wbindgen_closure_wrapper1634: i.Ni,
-        __wbindgen_closure_wrapper1733: i.Hy,
-        __wbindgen_closure_wrapper2531: i.OM,
+        __wbindgen_closure_wrapper1568: i.tG,
+        __wbindgen_closure_wrapper1668: i.io,
+        __wbindgen_closure_wrapper2465: i.M0,
         __wbindgen_init_externref_table: i.bL,
     },
 });

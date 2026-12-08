@@ -1,6 +1,6 @@
 {
   "libdiscore": {
-    "asset": "b22ac3682f70445d.module.wasm",
+    "asset": "4e382ce920233ca7.module.wasm",
     "toolchain": [
       "Rust",
       "rustc 1.102.0-nightly (739adecd4 2026-11-24)",
