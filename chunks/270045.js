@@ -1,8 +1,8 @@
 var i = n(477900),
     s = n(582128),
     a = n(323889),
-    r = n(855986),
-    l = n(858899),
+    l = n(855986),
+    r = n(858899),
     o = n(477782),
     u = n(165862),
     c = n(743368),
@@ -11,15 +11,15 @@ var i = n(477900),
     _ = n(265872),
     C = n(442433),
     f = n(181658),
-    T = n(438457),
-    p = n(144779),
-    g = n(976860),
+    g = n(438457),
+    T = n(144779),
+    p = n(976860),
     m = n(246356),
     A = n(957565),
-    h = n(449010),
-    I = n(122760),
-    S = n(506988),
-    N = n(859799),
+    I = n(449010),
+    h = n(122760),
+    N = n(506988),
+    S = n(859799),
     v = n(590202),
     R = n(971649),
     x = n(651892),
@@ -28,106 +28,106 @@ var i = n(477900),
     P = n(814793),
     O = n(201805),
     L = n(321538),
-    b = n(577090),
-    q = n(652215),
+    q = n(577090),
+    b = n(652215),
     y = n(818348),
     D = n(792996);
-function j(e) {
-    let t = (0, r.bG)([I.A], () => I.A.getQuestPreviewOverride(S.uF.QUEST_BAR_V2), []),
-        n = (0, r.bG)([I.A], () => I.A.getQuestPreviewOverride(S.uF.ACTIVITY_PANEL), []),
-        _ = (0, r.bG)([I.A], () => I.A.getQuestPreviewOverride(S.uF.QUEST_LIVE_STREAM), []),
-        m = (0, r.bG)([I.A], () => I.A.getQuestPreviewOverride(S.uF.MEMBERS_LIST), []),
-        j = (0, M.vy)(e.questContent),
-        U = [S.uF.QUEST_BAR_V2, S.uF.QUEST_BAR].includes(e.questContent),
-        F = (0, R.wW)(),
-        k = (0, x.wr)(e.quest),
-        H = !0 === e.showShareLink && (0, P.E0)(e.quest.config),
+function j(t) {
+    let e = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(N.uF.QUEST_BAR_V2), []),
+        n = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(N.uF.ACTIVITY_PANEL), []),
+        _ = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(N.uF.QUEST_LIVE_STREAM), []),
+        m = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(N.uF.MEMBERS_LIST), []),
+        j = (0, M.vy)(t.questContent),
+        U = [N.uF.QUEST_BAR_V2, N.uF.QUEST_BAR].includes(t.questContent),
+        k = (0, R.wW)(),
+        F = (0, x.wr)(t.quest),
+        G = !0 === t.showShareLink && (0, P.E0)(t.quest.config),
         {
-            handleComplete: G,
+            handleComplete: H,
             handleProgress: V,
             handleResetDismissibilityClick: Q,
             handleResetStatusClick: B,
             handleOverridePreviewClick: Z,
-        } = (0, N.j$)(e.quest.id),
-        K = (0, N.do)({
-            quest: e.quest,
-            content: e.questContent,
+        } = (0, S.j$)(t.quest.id),
+        K = (0, S.do)({
+            quest: t.quest,
+            content: t.questContent,
             ctaContent: v.Cy.CONTEXT_MENU_OPEN_GAME_LINK,
-            sourceQuestContent: e.sourceQuestContent,
+            sourceQuestContent: t.sourceQuestContent,
         }),
-        X = (0, O.Lk)({
-            isShareable: H,
-            questId: e.quest.id,
+        W = (0, O.Lk)({
+            isShareable: G,
+            questId: t.quest.id,
             trackingCtx: s.useMemo(
                 () => ({
-                    content: e.questContent,
-                    position: e.questContentPosition,
+                    content: t.questContent,
+                    position: t.questContentPosition,
                     ctaContent: v.Cy.CONTEXT_MENU_COPY_LINK,
-                    sourceQuestContent: e.sourceQuestContent,
+                    sourceQuestContent: t.sourceQuestContent,
                 }),
-                [e.questContent, e.questContentPosition, e.sourceQuestContent],
+                [t.questContent, t.questContentPosition, t.sourceQuestContent],
             ),
         });
-    function J(e) {
-        return (0, l.P0)({ text: new f.A(e, e.status).message, variant: "critical" });
+    function X(t) {
+        return (0, r.P0)({ text: new f.A(t, t.status).message, variant: "critical" });
     }
-    function W() {
-        return (0, h.CV)(e.quest.id).catch(J);
+    function J() {
+        return (0, I.CV)(t.quest.id).catch(X);
     }
-    let Y = (0, N.Ns)(e.quest),
+    let Y = (0, S.Ns)(t.quest),
         z = s.useMemo(
             () =>
                 (0, i.jsx)(o.sL, {
                     id: "delivery",
-                    label: "Show in Quest Bar",
-                    checked: t?.id === e.quest.id,
-                    action: () => Z(S.uF.QUEST_BAR_V2),
+                    label: D.intl.string(D.t.UW1Eqt),
+                    checked: e?.id === t.quest.id,
+                    action: () => Z(N.uF.QUEST_BAR_V2),
                 }),
-            [Z, e.quest.id, t?.id],
+            [Z, t.quest.id, e?.id],
         ),
         $ = s.useMemo(
             () =>
                 (0, i.jsx)(o.sL, {
                     id: "activity-panel",
-                    label: "Show in Activity Panel",
-                    checked: n?.id === e.quest.id,
-                    action: () => Z(S.uF.ACTIVITY_PANEL),
+                    label: D.intl.string(D.t.WkhwPC),
+                    checked: n?.id === t.quest.id,
+                    action: () => Z(N.uF.ACTIVITY_PANEL),
                 }),
-            [Z, e.quest.id, n?.id],
+            [Z, t.quest.id, n?.id],
         ),
-        ee = s.useMemo(
+        tt = s.useMemo(
             () =>
                 (0, i.jsx)(o.sL, {
                     id: "channel-call-header",
-                    label: "Show in Voice Channel Header",
-                    checked: _?.id === e.quest.id,
-                    action: () => Z(S.uF.QUEST_LIVE_STREAM),
+                    label: D.intl.string(D.t.bg0AOx),
+                    checked: _?.id === t.quest.id,
+                    action: () => Z(N.uF.QUEST_LIVE_STREAM),
                 }),
-            [Z, e.quest.id, _?.id],
+            [Z, t.quest.id, _?.id],
         ),
-        et = s.useMemo(
+        te = s.useMemo(
             () =>
                 (0, i.jsx)(o.sL, {
                     id: "members-list",
-                    label: "Show in Members List",
-                    checked: m?.id === e.quest.id,
-                    action: () => Z(S.uF.MEMBERS_LIST),
+                    label: D.intl.string(D.t.smWHul),
+                    checked: m?.id === t.quest.id,
+                    action: () => Z(N.uF.MEMBERS_LIST),
                 }),
-            [Z, e.quest.id, m?.id],
+            [Z, t.quest.id, m?.id],
         ),
-        en = s.useCallback(() => {
-            (0, g.pX)(q.BVt.QUEST_PREVIEW_TOOL_2(e.quest.id));
-        }, [e.quest.id]),
-        ei = e.shouldShowDisclosure && e.quest.id !== b.Fw;
+        tn = s.useCallback(() => {
+            (0, p.pX)(b.BVt.QUEST_PREVIEW_TOOL_2(t.quest.id));
+        }, [t.quest.id]),
+        ti = t.shouldShowDisclosure && t.quest.id !== q.Fw;
     return (0, i.jsxs)(u.W, {
         "data-menu-migrated": !0,
         variant: "fixed",
         onSelect: function () {
-            null != e.onSelect ? e.onSelect() : (0, C.Z_)();
+            null != t.onSelect ? t.onSelect() : (0, C.Z_)();
         },
         navId: "quests-entry",
         "aria-label": D.intl.string(D.t.ogxXGq),
-        onClose: e?.onClose ?? y.tE,
+        onClose: t?.onClose ?? y.tE,
         children: [
             (0, i.jsxs)(
                 o.rX,
@@ -135,23 +135,23 @@ function j(e) {
                     children: [
                         (0, i.jsx)(o.Dr, {
                             id: "play-game",
-                            label: k,
+                            label: F,
                             action: K,
                             icon: c.LinkExternalMediumIcon,
                             leadingAccessory: { type: "icon", icon: c.LinkExternalMediumIcon },
                         }),
-                        H &&
+                        G &&
                             (0, i.jsx)(o.Dr, {
                                 id: "share-link",
                                 label: D.intl.string(D.t.RDE0Sc),
-                                action: X,
+                                action: W,
                                 icon: d.LinkIcon,
                                 leadingAccessory: { type: "icon", icon: d.LinkIcon },
                             }),
                         Y && z,
                         Y && $,
-                        Y && ee,
-                        Y && et,
+                        Y && tt,
+                        Y && te,
                     ],
                 },
                 "major-actions",
@@ -160,41 +160,41 @@ function j(e) {
                 o.rX,
                 {
                     children: [
-                        !e.hideLearnMore &&
+                        !t.hideLearnMore &&
                             (0, i.jsx)(o.Dr, {
                                 id: "learn-more",
                                 label: D.intl.string(D.t["Ws2Bl+"]),
                                 action: function () {
-                                    ((0, T.r)({
-                                        type: p.F.CLICK_INTERNAL,
+                                    ((0, g.r)({
+                                        type: T.F.CLICK_INTERNAL,
                                         adCreativeType: a.p.QUEST,
-                                        adCreativeId: e.quest.id,
+                                        adCreativeId: t.quest.id,
                                         questContentCTA: v.Cy.CONTEXT_MENU_LEARN_MORE,
-                                        surfaceId: e.questContent,
-                                        sourceQuestContent: e.sourceQuestContent,
-                                        impressionId: F(),
-                                        questContentPosition: e.questContentPosition,
+                                        surfaceId: t.questContent,
+                                        sourceQuestContent: t.sourceQuestContent,
+                                        impressionId: k(),
+                                        questContentPosition: t.questContentPosition,
                                     }),
-                                        (0, L.mA)({ fromContent: e.questContent, questId: e.quest.id }));
+                                        (0, L.mA)({ fromContent: t.questContent, questId: t.quest.id }));
                                 },
                                 icon: E.QuestsIcon,
                                 leadingAccessory: { type: "icon", icon: E.QuestsIcon },
                             }),
-                        ei &&
+                        ti &&
                             (0, i.jsx)(o.Dr, {
                                 id: "display-disclosure",
                                 label: D.intl.string(D.t.GcsZKJ),
                                 action: function () {
                                     (0, L.Zc)(
-                                        { type: a.p.QUEST, quest: e.quest },
+                                        { type: a.p.QUEST, quest: t.quest },
                                         {
-                                            content: e.questContent,
-                                            position: e.questContentPosition,
+                                            content: t.questContent,
+                                            position: t.questContentPosition,
                                             ctaContent: v.Cy.CONTEXT_MENU_OPEN_DISCLOSURE,
-                                            impressionId: F(),
-                                            sourceQuestContent: e.sourceQuestContent,
+                                            impressionId: k(),
+                                            sourceQuestContent: t.sourceQuestContent,
                                         },
-                                        e.returnRef,
+                                        t.returnRef,
                                     );
                                 },
                             }),
@@ -203,18 +203,18 @@ function j(e) {
                                 id: "hide-entrypoint",
                                 label: D.intl.string(D.t.NN79E9),
                                 action: function () {
-                                    ((0, T.r)({
-                                        type: p.F.CLICK_INTERNAL,
+                                    ((0, g.r)({
+                                        type: T.F.CLICK_INTERNAL,
                                         adCreativeType: a.p.QUEST,
-                                        adCreativeId: e.quest.id,
+                                        adCreativeId: t.quest.id,
                                         questContentCTA: v.Cy.CONTEXT_MENU_HIDE_CONTENT,
-                                        surfaceId: e.questContent,
-                                        sourceQuestContent: e.sourceQuestContent,
-                                        impressionId: F(),
-                                        questContentPosition: e.questContentPosition,
+                                        surfaceId: t.questContent,
+                                        sourceQuestContent: t.sourceQuestContent,
+                                        impressionId: k(),
+                                        questContentPosition: t.questContentPosition,
                                     }),
-                                        (0, M.vy)(e.questContent) &&
-                                            ((0, h.g5)(e.quest.id, e.questContent), U && (0, L.z6)(e.quest)));
+                                        (0, M.vy)(t.questContent) &&
+                                            ((0, I.g5)(t.quest.id, t.questContent), U && (0, L.z6)(t.quest)));
                                 },
                                 subtext: D.intl.string(D.t.RK9gxo),
                             }),
@@ -222,7 +222,7 @@ function j(e) {
                 },
                 "minor-actions",
             ),
-            e.quest.preview &&
+            t.quest.preview &&
                 (0, i.jsxs)(
                     o.rX,
                     {
@@ -233,7 +233,7 @@ function j(e) {
                                 id: "enrollment",
                                 label: D.intl.string(D.t.taqkwK),
                                 action: function () {
-                                    (B(), W());
+                                    (B(), J());
                                 },
                             }),
                             (0, i.jsx)(o.Dr, {
@@ -243,35 +243,35 @@ function j(e) {
                                     V(0.9 * Math.random() + 0.03);
                                 },
                             }),
-                            (0, i.jsx)(o.Dr, { id: "complete", label: D.intl.string(D.t.jQEfRT), action: G }),
-                            (0, w.g5)(e.quest) &&
+                            (0, i.jsx)(o.Dr, { id: "complete", label: D.intl.string(D.t.jQEfRT), action: H }),
+                            (0, w.g5)(t.quest) &&
                                 (0, i.jsxs)(o.Dr, {
                                     id: "console",
-                                    label: "Console Heartbeat",
+                                    label: D.intl.string(D.t.YNxR98),
                                     children: [
                                         (0, i.jsx)(o.Dr, {
                                             disabled: !0,
                                             id: "status",
-                                            label: `Status: ${(0, w.YL)(e.quest) ? "alive" : "dead"}`,
+                                            label: D.intl.string((0, w.YL)(t.quest) ? D.t["+cobPu"] : D.t["pSn/VW"]),
                                         }),
                                         (0, i.jsx)(o.Dr, {
                                             id: "start",
-                                            label: "Start heartbeat (cheatmode)",
+                                            label: D.intl.string(D.t["vbpZ+M"]),
                                             action: function () {
-                                                return (0, h.vD)(e.quest.id, !0).catch(J);
+                                                return (0, I.vD)(t.quest.id, !0).catch(X);
                                             },
                                         }),
-                                        (0, i.jsx)(o.Dr, { id: "stop", label: "Stop heartbeat", action: W }),
+                                        (0, i.jsx)(o.Dr, { id: "stop", label: D.intl.string(D.t.fhamSZ), action: J }),
                                     ],
                                 }),
                             (0, i.jsx)(o.Dr, {
                                 id: "copy-quest-id",
                                 label: D.intl.string(D.t.oisrFi),
                                 action: () => {
-                                    (0, A.C)(e.quest.id);
+                                    (0, A.C)(t.quest.id);
                                 },
                             }),
-                            (0, i.jsx)(o.Dr, { id: "preview", label: D.intl.string(D.t.tx5Ax5), action: en }),
+                            (0, i.jsx)(o.Dr, { id: "preview", label: D.intl.string(D.t.tx5Ax5), action: tn }),
                         ],
                     },
                     "preview-controls",
@@ -280,26 +280,26 @@ function j(e) {
     });
 }
 n.d(
-    t,
+    e,
     {},
     {
-        C: function (e) {
+        C: function (t) {
             let {
-                    children: t,
+                    children: e,
                     onOpen: n,
-                    onClose: r,
-                    preventIdle: l,
+                    onClose: l,
+                    preventIdle: r,
                     quest: o,
                     questContent: u,
                     questContentPosition: c,
                     sourceQuestContent: d,
                     ...E
-                } = e,
+                } = t,
                 C = (0, R.wW)(),
                 f = s.useRef(null),
-                g = s.useCallback(() => {
-                    ((0, T.r)({
-                        type: p.F.CLICK_INTERNAL,
+                p = s.useCallback(() => {
+                    ((0, g.r)({
+                        type: T.F.CLICK_INTERNAL,
                         adCreativeType: a.p.QUEST,
                         adCreativeId: o.id,
                         questContentCTA: v.Cy.OPEN_CONTEXT_MENU,
@@ -312,18 +312,18 @@ n.d(
                 }, [n, o.id, u, c, d, C]);
             return (0, i.jsx)(_.Y, {
                 targetElementRef: f,
-                onRequestOpen: g,
-                onRequestClose: r,
-                renderPopout: (e) => {
-                    let { closePopout: t } = e;
-                    return l
+                onRequestOpen: p,
+                onRequestClose: l,
+                renderPopout: (t) => {
+                    let { closePopout: e } = t;
+                    return r
                         ? (0, i.jsx)(m.A, {
                               children: (0, i.jsx)(j, {
                                   ...E,
                                   quest: o,
                                   questContent: u,
                                   questContentPosition: c,
-                                  onClose: t,
+                                  onClose: e,
                                   sourceQuestContent: d,
                               }),
                           })
@@ -332,12 +332,12 @@ n.d(
                               quest: o,
                               questContent: u,
                               questContentPosition: c,
-                              onClose: t,
+                              onClose: e,
                               sourceQuestContent: d,
                           });
                 },
                 animation: _.Y.Animation.NONE,
-                children: (e) => (0, i.jsx)("div", { ref: f, children: t(e) }),
+                children: (t) => (0, i.jsx)("div", { ref: f, children: e(t) }),
             });
         },
     },
