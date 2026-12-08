@@ -3,120 +3,84 @@ var i = n(477900),
     a = n(503698),
     s = n.n(a),
     l = n(613412),
-    o = n(837381),
-    d = n(935399),
-    c = n(855986),
-    u = n(113325),
-    _ = n(315629),
-    E = n(38021),
-    A = n(366010),
-    f = n(834730),
-    h = n(7807),
-    I = n(646514),
-    p = n(123292),
-    m = n(260762),
-    g = n(793574),
-    T = n(688810),
-    S = n(139286),
-    N = n(915089),
-    C = n(465794),
-    O = n(326616),
-    R = n(594061),
-    L = n(120246),
-    y = n(495867),
-    b = n(287809),
-    D = n(977997),
-    v = n(129230),
-    P = n(927578),
-    M = n(796774),
-    U = n(209932),
-    w = n(453997),
-    G = n(368309),
-    x = n(782618),
-    k = n(980504),
-    F = n(652215),
-    B = n(682901),
-    V = n(792996),
-    H = n(454992);
-let j = (0, i.jsx)(_.h, { color: "nitro-pink", offsetBottom: -9, className: H.D7, "aria-hidden": !0 }),
-    W = (0, i.jsx)(_.h, { color: "nitro-pink", offsetBottom: -2.125, className: H.D7, "aria-hidden": !0 }),
-    Y = r.memo(function (e) {
+    o = n(935399),
+    d = n(855986),
+    c = n(113325),
+    u = n(315629),
+    _ = n(38021),
+    E = n(366010),
+    A = n(834730),
+    f = n(7807),
+    h = n(646514),
+    I = n(123292),
+    p = n(793574),
+    m = n(688810),
+    g = n(139286),
+    T = n(465794),
+    S = n(326616),
+    N = n(594061),
+    C = n(120246),
+    O = n(495867),
+    R = n(287809),
+    L = n(977997),
+    y = n(129230),
+    b = n(927578),
+    D = n(796774),
+    v = n(209932),
+    P = n(453997),
+    M = n(260533),
+    U = n(368309),
+    w = n(439096),
+    G = n(980504),
+    x = n(652215),
+    k = n(682901),
+    F = n(792996),
+    B = n(454992);
+let V = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -9, className: B.D7, "aria-hidden": !0 }),
+    H = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -2.125, className: B.D7, "aria-hidden": !0 }),
+    j = r.memo(function (e) {
         let { analyticsLocations: t, voiceGuildId: n } = e,
-            { theme: a } = (0, E.wR)(),
-            l = (0, O.A)({ location: "soundboard_quick_access_cta", fallback: V.intl.string(V.t.pj0XBN) }),
-            { analyticsLocations: o } = (0, T.Ay)(g.A.PREMIUM_UPSELL),
+            { theme: a } = (0, _.wR)(),
+            l = (0, S.A)({ location: "soundboard_quick_access_cta", fallback: F.intl.string(F.t.pj0XBN) }),
+            { analyticsLocations: d } = (0, m.Ay)(p.A.PREMIUM_UPSELL),
             c = r.useCallback(() => {
-                (0, G.p)(t);
+                (0, U.p)(t);
             }, [t]);
-        (0, d.Ay)(() => {
-            v.default.track(F.HAw.PREMIUM_UPSELL_VIEWED, {
-                type: B.e.SOUNDBOARD_QUICK_ACCESS_PICKER_UPSELL,
-                location_stack: o,
-                sku_id: P.Ay.getSkuIdForPremiumType(B.PremiumTypes.TIER_2),
+        (0, o.Ay)(() => {
+            y.default.track(x.HAw.PREMIUM_UPSELL_VIEWED, {
+                type: k.e.SOUNDBOARD_QUICK_ACCESS_PICKER_UPSELL,
+                location_stack: d,
+                sku_id: b.Ay.getSkuIdForPremiumType(k.PremiumTypes.TIER_2),
                 voice_guild_id: n,
             });
         });
         let u = r.useMemo(
-                () => V.intl.format(V.t["tw/SSq"], { nitroTierName: (0, P.Dd)(B.PremiumTypes.TIER_2), onClick: c }),
+                () => F.intl.format(F.t["tw/SSq"], { nitroTierName: (0, b.Dd)(k.PremiumTypes.TIER_2), onClick: c }),
                 [c],
             ),
-            _ = (0, i.jsx)(C.A, {
+            f = (0, i.jsx)(T.A, {
                 size: "sm",
-                variantOverride: (0, A.q)(a) ? "primary" : void 0,
-                subscriptionTier: B.pe.TIER_2,
+                variantOverride: (0, E.q)(a) ? "primary" : void 0,
+                subscriptionTier: k.pe.TIER_2,
                 buttonTextOverride: l,
                 premiumModalAnalyticsLocation: {
-                    section: F.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
-                    object: F.ZSU.BUTTON_CTA,
+                    section: x.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
+                    object: x.ZSU.BUTTON_CTA,
                 },
             });
         return (0, i.jsxs)("div", {
-            className: s()(H.Sp, (0, A.q)(a) && H.BB),
+            className: s()(B.Sp, (0, E.q)(a) && B.BB),
             children: [
-                (0, A.q)(a) ? W : j,
-                (0, i.jsx)(f.E, { variant: "body-sm/medium", color: "text-default", children: u }),
-                (0, A.q)(a) ? (0, i.jsx)("div", { className: H.xF, children: _ }) : _,
+                (0, E.q)(a) ? H : V,
+                (0, i.jsx)(A.E, { variant: "body-sm/medium", color: "text-default", children: u }),
+                (0, E.q)(a) ? (0, i.jsx)("div", { className: B.xF, children: f }) : f,
             ],
         });
     });
-function K() {
+function W() {
     return (0, i.jsx)("ul", {
-        className: H.G2,
-        children: Array.from({ length: 6 }).map((e, t) => (0, i.jsx)("li", { className: H.bP }, t)),
-    });
-}
-function $(e) {
-    let { channel: t, guildId: n, analyticsLocations: r, sounds: a } = e,
-        s = (0, N.GV)(),
-        l = (0, m.A)(s),
-        d = (0, c.bG)([b.default], () => b.default.getCurrentUser()),
-        u = (0, c.bG)([D.A], () => D.A.getVoiceState(n, d?.id ?? "")),
-        _ = u?.selfDeaf || u?.mute || u?.suppress;
-    return (0, i.jsx)(o.hD, {
-        navigator: l,
-        children: (0, i.jsx)(o.PR, {
-            children: (e) => {
-                let { ref: n, ...s } = e;
-                return (0, i.jsx)("ul", {
-                    ...s,
-                    ref: n,
-                    className: H.G2,
-                    children: a.map((e) =>
-                        (0, i.jsx)(
-                            x.A,
-                            {
-                                channel: t,
-                                interactive: !_,
-                                analyticsLocations: [...r, e.analyticsLocationSection],
-                                sound: e,
-                                openUpsellForSound: () => (0, G.p)(r),
-                            },
-                            e.soundId,
-                        ),
-                    ),
-                });
-            },
-        }),
+        className: B.G2,
+        children: Array.from({ length: 6 }).map((e, t) => (0, i.jsx)("li", { className: B.bP }, t)),
     });
 }
 n.d(
@@ -124,66 +88,94 @@ n.d(
     {},
     {
         A: function (e) {
-            let { channel: t, guildId: n, analyticsSource: a, openFullPicker: o, showEchoes: d = !1 } = e,
-                { analyticsLocations: _ } = (0, T.Ay)(g.A.SOUNDBOARD_QUICK_ACCESS_POPOUT),
-                { sounds: E, hasLockedSound: A, isFetching: m } = (0, w.A)({ channel: t, currentGuildId: n }),
-                N = (0, c.bG)([y.A], () => y.A.getMediaSessionId()),
-                C = (0, c.bG)([U.A], () => U.A.getFavorites().size);
+            let t,
+                n,
+                {
+                    channel: a,
+                    guildId: o,
+                    analyticsSource: u,
+                    openFullPicker: _,
+                    showEchoes: E = !1,
+                    onNitroSoundsTakeoverViewClick: T,
+                } = e,
+                { analyticsLocations: S } = (0, m.Ay)(p.A.SOUNDBOARD_QUICK_ACCESS_POPOUT),
+                { sounds: y, hasLockedSound: b, isFetching: U } = (0, P.A)({ channel: a, currentGuildId: o }),
+                x = (0, d.bG)([O.A], () => O.A.getMediaSessionId()),
+                k = (0, d.bG)([v.A], () => v.A.getFavorites().size),
+                V =
+                    ((t = (0, d.bG)([R.default], () => R.default.getCurrentUser())),
+                    (n = (0, d.bG)([L.A], () => L.A.getVoiceState(o, t?.id ?? ""))),
+                    n?.selfDeaf !== !0 && n?.mute !== !0 && n?.suppress !== !0),
+                H = null != T,
+                Y = b && !H,
+                K = H || Y;
             return (
-                (0, S.A)({
+                (0, g.A)({
                     type: l.ImpressionTypes.POPOUT,
                     name: l.ImpressionNames.SOUNDBOARD_POPOUT,
                     properties: {
-                        source: a,
-                        guild_id: n,
-                        media_session_id: N,
-                        favorite_sounds_count: C,
-                        type: k.c4.QUICK_ACCESS,
+                        source: u,
+                        guild_id: o,
+                        media_session_id: x,
+                        favorite_sounds_count: k,
+                        type: G.c4.QUICK_ACCESS,
                     },
                 }),
                 r.useEffect(() => {
-                    (M.E7(), R.bW.loadIfNecessary());
+                    (D.E7(), N.bW.loadIfNecessary());
                 }, []),
-                (0, i.jsx)(T.f5, {
-                    value: _,
-                    children: (0, i.jsxs)(u.lG, {
+                (0, i.jsx)(m.f5, {
+                    value: S,
+                    children: (0, i.jsxs)(c.lG, {
                         children: [
                             (0, i.jsxs)("div", {
-                                className: s()(H.kL, A && H.Dx),
+                                className: s()(B.kL, K && B.Dx),
                                 children: [
-                                    d && null != n ? (0, i.jsx)(L.A, { guildId: n, channelId: t.id }) : null,
+                                    E && null != o ? (0, i.jsx)(C.A, { guildId: o, channelId: a.id }) : null,
                                     (0, i.jsxs)("div", {
-                                        className: H.N1,
+                                        className: B.N1,
                                         children: [
                                             (0, i.jsxs)("div", {
-                                                className: H.TK,
+                                                className: B.TK,
                                                 children: [
-                                                    (0, i.jsx)(h.SoundboardIcon, {
+                                                    (0, i.jsx)(f.SoundboardIcon, {
                                                         size: "xs",
-                                                        color: I.A.colors.ICON_DEFAULT,
+                                                        color: h.A.colors.ICON_DEFAULT,
                                                     }),
-                                                    (0, i.jsx)(f.E, {
+                                                    (0, i.jsx)(A.E, {
                                                         variant: "body-sm/medium",
                                                         color: "text-default",
-                                                        children: V.intl.string(V.t["1a/hIV"]),
+                                                        children: F.intl.string(F.t["1a/hIV"]),
                                                     }),
                                                 ],
                                             }),
-                                            (0, i.jsx)(p.Q, {
-                                                text: V.intl.string(V.t.hmBVph),
-                                                onClick: o,
+                                            (0, i.jsx)(I.Q, {
+                                                text: F.intl.string(F.t.hmBVph),
+                                                onClick: _,
                                                 size: "sm",
                                                 variant: "primary",
                                                 textVariant: "body-sm/medium",
                                             }),
                                         ],
                                     }),
-                                    m
-                                        ? (0, i.jsx)(K, {})
-                                        : (0, i.jsx)($, { sounds: E, channel: t, guildId: n, analyticsLocations: _ }),
+                                    U
+                                        ? (0, i.jsx)(W, {})
+                                        : (0, i.jsx)(w.A, {
+                                              sounds: y,
+                                              channel: a,
+                                              isInteractive: V,
+                                              analyticsLocations: S,
+                                          }),
                                 ],
                             }),
-                            A && (0, i.jsx)(Y, { analyticsLocations: _, voiceGuildId: n }),
+                            null != T &&
+                                (0, i.jsx)(M.A, {
+                                    channel: a,
+                                    isInteractive: V,
+                                    analyticsLocations: S,
+                                    onViewClick: T,
+                                }),
+                            Y && (0, i.jsx)(j, { analyticsLocations: S, voiceGuildId: o }),
                         ],
                     }),
                 })

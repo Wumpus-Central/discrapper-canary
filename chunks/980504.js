@@ -5,6 +5,7 @@ n.d(
     {},
     {
         K1: "SoundboardSoundGrid",
+        _T: "NitroSoundsQuickAccessTakeover",
         c4: r,
         ed: { width: 424, height: 424, padding: 100 },
         ht: "nitro_sounds",
