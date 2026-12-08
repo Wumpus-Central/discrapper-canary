@@ -476,7 +476,7 @@ function eD(e) {
                                   t.e(849256),
                                   t.e(271494),
                                   t.e(673683),
-                                  t.e(521332),
+                                  t.e(474750),
                                   t.e(424199),
                                   t.e(596104),
                                   t.e(342551),
@@ -932,8 +932,8 @@ function eJ(e) {
 }
 var e0 = t(789645),
     e1 = t(81466),
-    e8 = t(21599),
-    e7 = t(279208),
+    e7 = t(21599),
+    e8 = t(279208),
     e4 = t(312556),
     e2 = t(489673),
     e5 = t(958590),
@@ -957,9 +957,9 @@ function nt(e) {
         );
     if (null == t) return (n(), null);
     let c = a?.vanityURLCode ?? u?.code,
-        g = null != c ? (0, e8.WU)({ baseCode: c, guildScheduledEventId: o }) : null,
+        g = null != c ? (0, e7.WU)({ baseCode: c, guildScheduledEventId: o }) : null,
         h = null == g || null == u,
-        x = (0, e7.A)(g ?? ""),
+        x = (0, e8.A)(g ?? ""),
         v = u?.maxAge ?? ne.value,
         f = u?.maxUses ?? nn.value;
     return (0, i.jsxs)("div", {
