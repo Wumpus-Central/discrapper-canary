@@ -59,10 +59,7 @@ n.d(
                 } = n,
                 E = r.useMemo(() => ({ id: a, setFocus: s }), [a, s]),
                 A = r.useMemo(() => ({ onKeyDown: l, orientation: _, ref: o, id: a, tabIndex: u }), [l, _, o, a, u]);
-            return (0, i.jsxs)(c.Provider, {
-                value: A,
-                children: [(0, i.jsx)(d.Provider, { value: E, children: t }), " "],
-            });
+            return (0, i.jsx)(c.Provider, { value: A, children: (0, i.jsx)(d.Provider, { value: E, children: t }) });
         },
         nC: c,
         rm: u,

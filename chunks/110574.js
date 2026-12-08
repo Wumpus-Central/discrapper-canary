@@ -39,8 +39,8 @@ var l = n(477900),
     V = n(240248),
     F = n(427262),
     $ = n(652215),
-    B = n(31408),
-    H = n(792996),
+    H = n(31408),
+    B = n(792996),
     J = n(590218);
 let W = (0, C.Fe)({
     createPromise: () =>
@@ -89,32 +89,34 @@ let z = i.memo(function (e) {
         let { isOwner: t, lostPermissionTooltipText: n, ownerTooltipText: i } = e;
         return null != t && t && null == n
             ? (0, l.jsx)(c.m, {
-                  __unsupportedReactNodeAsText: i ?? H.intl.string(H.t.pclUFJ),
+                  __unsupportedReactNodeAsText: i ?? B.intl.string(B.t.pclUFJ),
                   children: (0, l.jsx)(d.CrownIcon, {
                       size: "md",
                       color: "currentColor",
                       className: J.Dd,
-                      "aria-label": i ?? H.intl.string(H.t.pclUFJ),
+                      "aria-label": i ?? B.intl.string(B.t.pclUFJ),
                   }),
               })
             : null;
     }),
     Z = i.memo(function (e) {
         let { premiumSince: t, onClickPremiumGuildIcon: n } = e;
-        return null == t
-            ? null
-            : (0, l.jsx)(c.m, {
-                  text: H.intl.formatToPlainString(H.t.IWkAq7, { date: t }),
-                  asContainer: !0,
-                  children: (0, l.jsx)(m.D, {
-                      onClick: n,
-                      tabIndex: -1,
-                      children: (0, l.jsx)(A.BoostGemIcon, {
-                          color: p.A.unsafe_rawColors.GUILD_BOOSTING_PINK,
-                          className: J.PC,
-                      }),
-                  }),
-              });
+        if (null == t) return null;
+        let i = B.intl.formatToPlainString(B.t.IWkAq7, { date: t });
+        return (0, l.jsx)(c.m, {
+            text: i,
+            asContainer: !0,
+            ariaHidden: !0,
+            children: (0, l.jsx)(m.D, {
+                onClick: n,
+                tabIndex: -1,
+                "aria-label": i,
+                children: (0, l.jsx)(A.BoostGemIcon, {
+                    color: p.A.unsafe_rawColors.GUILD_BOOSTING_PINK,
+                    className: J.PC,
+                }),
+            }),
+        });
     }),
     X = i.memo(function (e) {
         let { user: t } = e;
@@ -222,7 +224,7 @@ let z = i.memo(function (e) {
                     (0, l.jsx)(L.A, {
                         confettiSpawnRef: A,
                         shouldFire: c && null != p && t.id !== p.id,
-                        confettiLocation: B.k.MEMBER_USER,
+                        confettiLocation: H.k.MEMBER_USER,
                     }),
                 ],
             })
@@ -298,8 +300,8 @@ let z = i.memo(function (e) {
                 hideSubtext: U = !1,
                 hideTooltip: L = !1,
                 onMouseDown: V,
-                onKeyDown: B,
-                onClick: H,
+                onKeyDown: H,
+                onClick: B,
                 onContextMenu: z,
                 onClickPremiumGuildIcon: Z,
                 "aria-controls": X,
@@ -382,8 +384,8 @@ let z = i.memo(function (e) {
                           selected: t,
                           className: r()(J.Dc, R, { [J.WK]: S === $.clD.OFFLINE && !t, [J.PJ]: eO }),
                           innerClassName: J.Hz,
-                          onClick: H,
-                          onKeyDown: B,
+                          onClick: B,
+                          onKeyDown: H,
                           onMouseDown: V,
                           onContextMenu: z,
                           onMouseEnter: eD,
