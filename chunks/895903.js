@@ -20,7 +20,7 @@ var i = t(477900),
     j = t(505543),
     v = t(792996),
     N = t(269341);
-function _(e) {
+function T(e) {
     let { onClick: n, className: t } = e,
         l = c.MicrophoneIcon;
     return (0, i.jsx)(h.A, {
@@ -33,7 +33,7 @@ function _(e) {
         className: t,
     });
 }
-function T(e) {
+function _(e) {
     let { channel: n } = e,
         { participants: t, usersInSummary: l } = (0, I.A)(n.id);
     return (0, i.jsxs)("div", {
@@ -97,8 +97,8 @@ t.d(
                             A ? null : (0, i.jsx)(g.A, { channelId: n.id, showDismiss: !1 }),
                             s ? (0, i.jsx)(x.A, { className: N.fN, channel: n }) : null,
                             c ? (0, i.jsx)(m.A, { className: N.fN, guildId: o }) : null,
-                            s ? (0, i.jsx)(_, { className: a()({ [N.fN]: !0 }), onClick: t }) : null,
-                            (0, i.jsx)(T, { channel: n }),
+                            s ? (0, i.jsx)(T, { className: a()({ [N.fN]: !0 }), onClick: t }) : null,
+                            (0, i.jsx)(_, { channel: n }),
                         ],
                     }),
                 ],

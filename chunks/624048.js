@@ -7,10 +7,10 @@ var l = n(886540),
     a = n(233470);
 let s = "conjureMoveSettling",
     o = new Map(),
-    c = new Set(),
-    d = new Set();
+    d = new Set(),
+    c = new Set();
 function m() {
-    for (let e of [...d]) e();
+    for (let e of [...c]) e();
 }
 function f() {
     return i.w.get(s) ?? {};
@@ -33,9 +33,9 @@ function w(e) {
 }
 function v(e, t) {
     o.get(e) === t &&
-        (w(t), o.delete(e), c.add(e), g(e, t) && h(e, null), 0 === o.size && u.A.removeChangeListener(q), m());
+        (w(t), o.delete(e), d.add(e), g(e, t) && h(e, null), 0 === o.size && u.A.removeChangeListener(q), m());
 }
-function y(e, t) {
+function p(e, t) {
     o.get(e) !== t ||
         t.finishing ||
         ((t.finishing = !0),
@@ -48,14 +48,14 @@ function y(e, t) {
             v(e, t);
         })(e, t));
 }
-function p(e, t) {
+function y(e, t) {
     (t.timers.forEach(clearTimeout),
-        (t.timers = [setTimeout(() => y(e, t), Math.max(0, t.movedAt + 3e5 - Date.now()))]),
+        (t.timers = [setTimeout(() => p(e, t), Math.max(0, t.movedAt + 3e5 - Date.now()))]),
         null != t.turnStartBy &&
             t.timers.push(
                 setTimeout(
                     () => {
-                        t.turnSeen || y(e, t);
+                        t.turnSeen || p(e, t);
                     },
                     Math.max(0, t.turnStartBy - Date.now()),
                 ),
@@ -114,8 +114,8 @@ function S(e, t) {
         (t.quietMs = n),
         (t.quietTimer = setTimeout(() => {
             ((t.quietTimer = null), !t.earlierTurn)
-                ? y(e, t)
-                : ((t.earlierTurn = !1), (t.earlierTurns = null), (t.turnStartBy = Date.now() + 3e4), p(e, t));
+                ? p(e, t)
+                : ((t.earlierTurn = !1), (t.earlierTurns = null), (t.turnStartBy = Date.now() + 3e4), y(e, t));
         }, n)));
 }
 function q() {
@@ -139,19 +139,19 @@ function M(e, t, n, r) {
         quietMs: 0,
         replaced: i,
     };
-    return (0 === o.size && u.A.addChangeListener(q), o.set(e, l), c.delete(e), p(e, l), m(), l);
+    return (0 === o.size && u.A.addChangeListener(q), o.set(e, l), d.delete(e), y(e, l), m(), l);
 }
 function b(e) {
-    return (d.add(e), () => d.delete(e));
+    return (c.add(e), () => c.delete(e));
 }
 for (let [e, t] of Object.entries(f())) {
-    if (o.has(e) || c.has(e)) continue;
+    if (o.has(e) || d.has(e)) continue;
     if ("number" != typeof t?.movedAt || Date.now() - t.movedAt >= 3e5) {
         h(e, null);
         continue;
     }
     let n = M(e, t.movedAt, !0 === t.moved, t.owner);
-    ((n.watching = !0), n.moved && (n.turnStartBy = Date.now() + 3e4), p(e, n), S(e, n));
+    ((n.watching = !0), n.moved && (n.turnStartBy = Date.now() + 3e4), y(e, n), S(e, n));
 }
 n.d(
     t,
@@ -189,8 +189,8 @@ n.d(
                 a ? n.earlierTurn || (n.turnStartBy = Date.now() + 3e4) : (n.turnStartBy = Date.now()),
                 o.get(e) === n)
             ) {
-                if (!a) return void y(e, n);
-                (p(e, n), S(e, n));
+                if (!a) return void p(e, n);
+                (y(e, n), S(e, n));
             }
         },
         MX: function (e) {
@@ -203,11 +203,11 @@ n.d(
                 (o.delete(e), r && h(e, null), 0 === o.size && u.A.removeChangeListener(q), m());
                 return;
             }
-            (o.set(e, n), r && T(e, n), n.finishing) ? v(e, n) : (p(e, n), S(e, n));
+            (o.set(e, n), r && T(e, n), n.finishing) ? v(e, n) : (y(e, n), S(e, n));
         },
         ss: function (e) {
             return r.useSyncExternalStore(b, () =>
-                null == e ? null : o.has(e) ? "settling" : c.has(e) ? "settled" : null,
+                null == e ? null : o.has(e) ? "settling" : d.has(e) ? "settled" : null,
             );
         },
         u6: function (e) {

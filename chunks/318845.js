@@ -56,11 +56,11 @@ let p = function (e) {
             rowCountBySection: O,
             renderSection: R,
             navId: T,
-            itemIdPrefix: L,
+            itemIdPrefix: k,
         } = e,
-        k = d.useStore((e) => e.activeCategoryIndex),
-        P = null != T && null != L,
-        { itemIdForIndex: M, parseIndex: w } = l.useMemo(() => E(L ?? "expression-category-"), [L]),
+        L = d.useStore((e) => e.activeCategoryIndex),
+        P = null != T && null != k,
+        { itemIdForIndex: M, parseIndex: w } = l.useMemo(() => E(k ?? "expression-category-"), [k]),
         D = (function (e) {
             let {
                     navId: t,
@@ -173,7 +173,7 @@ let p = function (e) {
             itemIdForIndex: M,
             parseIndex: w,
             rowCount: _,
-            activeIndex: k,
+            activeIndex: L,
             getScrollOffsetForIndex: N,
             enabled: P,
         });
@@ -192,7 +192,7 @@ let p = function (e) {
                     (n.current.scrollRowIntoView(t, { animate: !0, offset: l }), (s.current = 0), (r.current = t));
                 })));
         }, [t, n, i]);
-    })({ activeIndex: k, categoryListRef: t, getScrollOffsetForIndex: N });
+    })({ activeIndex: L, categoryListRef: t, getScrollOffsetForIndex: N });
     let U = l.useCallback(
             (e) => {
                 let { searchQuery: t } = c.RQ.getState();
@@ -201,7 +201,7 @@ let p = function (e) {
             },
             [n, d, C],
         ),
-        G = l.useCallback((e) => v(s[e], e, () => U(e), k === e), [k, s, U, v]),
+        G = l.useCallback((e) => v(s[e], e, () => U(e), L === e), [L, s, U, v]),
         F = l.useMemo(() => ("function" == typeof S ? (e) => S(s[e], e) : S), [s, S]),
         K = (0, i.jsx)(o.A, {
             listPadding: j,

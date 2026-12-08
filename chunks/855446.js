@@ -25,10 +25,10 @@ var v =
 function N(e) {
     let { context: n, activityItem: t, onClick: i, aspectRatio: a = 0, animatedDivClass: v, commandOrigin: N } = e,
         {
-            onActivityItemSelected: _,
-            imageBackground: T,
-            activityAction: b,
-            labelType: S,
+            onActivityItemSelected: T,
+            imageBackground: _,
+            activityAction: S,
+            labelType: b,
         } = (0, g.Ay)({
             context: n,
             activityItem: t,
@@ -42,19 +42,19 @@ function N(e) {
         R = s.useCallback(() => {
             O(!0);
         }, [O]),
-        P = s.useCallback(() => {
+        D = s.useCallback(() => {
             O(!1);
         }, [O]),
         M = s.useMemo(
             () =>
                 (0, l.jsx)("div", {
                     className: E.Gz,
-                    children: (0, l.jsx)("div", { className: E.fC, children: (0, l.jsx)(C.A, { labelType: S }) }),
+                    children: (0, l.jsx)("div", { className: E.fC, children: (0, l.jsx)(C.A, { labelType: b }) }),
                 }),
-            [S],
+            [b],
         ),
-        D = s.useMemo(() => {
-            switch (b) {
+        P = s.useMemo(() => {
+            switch (S) {
                 case g.o6.JOIN:
                     return (0, l.jsx)("div", {
                         className: E.m9,
@@ -83,13 +83,13 @@ function N(e) {
                 default:
                     return null;
             }
-        }, [b]);
+        }, [S]);
     return (0, l.jsx)(d.D, {
-        onClick: _,
+        onClick: T,
         onFocus: R,
-        onBlur: P,
+        onBlur: D,
         onMouseEnter: R,
-        onMouseLeave: P,
+        onMouseLeave: D,
         className: E.XA,
         children: (0, l.jsx)(A.c, {
             config: j,
@@ -110,13 +110,13 @@ function N(e) {
                                     style: { transform: n.to([0, 1], [1, 1.05]).to((e) => `scale(${e})`) },
                                     children: [
                                         (0, l.jsx)(x.A, {
-                                            imageBackground: T,
+                                            imageBackground: _,
                                             applicationName: t.application.name,
                                             imageClassName: E.jj,
                                             imageNotFoundClassName: E.v_,
                                         }),
                                         M,
-                                        D,
+                                        P,
                                     ],
                                 }),
                         }),

@@ -49,10 +49,10 @@ t.d(
                     toggleRequestToSpeakSidebar: f,
                     ...N
                 } = e,
-                { parentAnalyticsLocation: _ } = (0, u.Ay)(),
-                { disabled: T } = N,
-                b = l.useRef(null),
-                S = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
+                { parentAnalyticsLocation: T } = (0, u.Ay)(),
+                { disabled: _ } = N,
+                S = l.useRef(null),
+                b = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
                 {
                     isShowing: y,
                     unreadCount: O,
@@ -73,9 +73,9 @@ t.d(
                         { isShowing: s || t > 0 || i, unreadCount: n, mentionCount: t }
                     );
                 })(t),
-                P = l.useCallback(() => {
-                    ((0, A.XJ)(_, A.OP.CHAT, !S), h?.(), !S && g && f?.(), c.A.updateChatOpen(t, !S));
-                }, [t, S, h, g, f, _]),
+                D = l.useCallback(() => {
+                    ((0, A.XJ)(T, A.OP.CHAT, !b), h?.(), !b && g && f?.(), c.A.updateChatOpen(t, !b));
+                }, [t, b, h, g, f, T]),
                 M = l.useCallback(
                     (e) => {
                         let { className: n } = e;
@@ -83,10 +83,10 @@ t.d(
                     },
                     [t],
                 ),
-                D = l.useCallback(() => {
-                    b.current?.focus();
+                P = l.useCallback(() => {
+                    S.current?.focus();
                 }, []);
-            (0, x.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: T ? null : D });
+            (0, x.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: _ ? null : P });
             let [L, G] = l.useState(!1),
                 k = l.useCallback(() => {
                     m && G(!0);
@@ -105,14 +105,14 @@ t.d(
                     );
                 }, [L]));
             let U = [
-                (n = m && T ? I.intl.string(I.t.DPgc5h) : S ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
+                (n = m && _ ? I.intl.string(I.t.DPgc5h) : b ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
             ];
             return (
                 R > 0 && U.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),
                 O > 0 && U.push(I.intl.string(I.t.x5zAGZ)),
                 (0, i.jsx)(p.A, {
-                    buttonRef: b,
-                    onClick: P,
+                    buttonRef: S,
+                    onClick: D,
                     label: n,
                     "aria-label": U.join(", "),
                     iconComponent: M,

@@ -14,8 +14,8 @@ var l = n(477900),
     g = n(775602),
     x = n(47167),
     S = n(713654),
-    y = n(418842),
-    E = n(734057),
+    E = n(418842),
+    y = n(734057),
     C = n(696451),
     A = n(71393),
     I = n(225142),
@@ -29,7 +29,7 @@ var l = n(477900),
 let R = { compact: 58, cozy: 74, default: 64 };
 function O(e) {
     let { action: t } = e,
-        n = (0, o.bG)([E.A], () => E.A.getChannel(t.channelId)),
+        n = (0, o.bG)([y.A], () => y.A.getChannel(t.channelId)),
         i = (0, x.Ay)(n, !0);
     return null == n
         ? (0, l.jsx)(u.E, {
@@ -45,7 +45,7 @@ function O(e) {
 }
 function w(e) {
     let { channelId: t, emojiId: n, emojiName: i } = e,
-        r = (0, o.bG)([E.A], () => E.A.getChannel(t));
+        r = (0, o.bG)([y.A], () => y.A.getChannel(t));
     if (null == r) return null;
     let s = (0, S.gU)(r) ?? c.TextIcon;
     return (0, l.jsx)(T.A, {
@@ -59,23 +59,23 @@ function P(e) {
     let { guildId: t, channel: n, className: r } = e,
         { channelAction: c, completed: x } = (0, N.j4)(t, n),
         S = (0, N.Lr)(t, c?.channelId),
-        E = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
+        y = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
         C = c?.actionType === b.NewMemberActionTypes.VIEW,
         A = (0, d.r)(h.A.colors.WHITE),
-        v = R[(0, y.C)()],
+        v = R[(0, E.C)()],
         [T, k] = i.useState(!1),
         [P] = i.useState(new a.A.Value(0)),
         [L] = i.useState(new a.A.Value(0));
     (i.useEffect(() => {
         x
-            ? a.A.timing(P, { toValue: 0, duration: E ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !C }).start(() =>
+            ? a.A.timing(P, { toValue: 0, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !C }).start(() =>
                   k(!0),
               )
-            : a.A.timing(P, { toValue: 1, duration: E ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
-    }, [x, P, C, E]),
+            : a.A.timing(P, { toValue: 1, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
+    }, [x, P, C, y]),
         i.useEffect(() => {
-            x && T && a.A.timing(L, { toValue: 1, duration: 350 * !E, easing: a.A.Easing.quad, delay: 400 }).start();
-        }, [x, L, T, E]));
+            x && T && a.A.timing(L, { toValue: 1, duration: 350 * !y, easing: a.A.Easing.quad, delay: 400 }).start();
+        }, [x, L, T, y]));
     let M = i.useCallback(() => {
         null != S && (0, I.qo)(t, S.channelId);
     }, [t, S]);

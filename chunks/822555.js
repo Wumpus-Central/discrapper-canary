@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(626584),
     x = n(274652),
     S = n(522602),
-    y = n(234320),
-    E = n(453771),
+    E = n(234320),
+    y = n(453771),
     C = n(741394),
     A = n(355622),
     I = n(408018),
@@ -137,7 +137,7 @@ class V extends i.PureComponent {
         } = this.props;
         return (0, l.jsxs)(l.Fragment, {
             children: [
-                (0, l.jsx)(y.EG, { event: M.jej.GLOBAL_CLIPBOARD_PASTE, handler: this.handleGlobalPaste }),
+                (0, l.jsx)(E.EG, { event: M.jej.GLOBAL_CLIPBOARD_PASTE, handler: this.handleGlobalPaste }),
                 (0, l.jsx)(_.y, {
                     ref: this.handleSetRef,
                     className: s()(a, c),
@@ -336,8 +336,8 @@ var ef = n(68059),
     eg = n.n(ep),
     ex = n(277683),
     eS = n(2368),
-    ey = n(551483);
-function eE(e, t) {
+    eE = n(551483);
+function ey(e, t) {
     let n = f.A.getActiveCommand(e.id),
         l = n?.options?.find((e) => e.name === t.optionName);
     return null != l && (l.type !== m.n4.STRING || l?.choices != null || l?.autocomplete);
@@ -379,7 +379,7 @@ let e_ = (e) => {
         ),
         g = (0, ek.bG)([S.A], () => S.A.getUpload(n, r.optionName, ej.C.SlashCommand), [n, r.optionName]),
         x = s()(Y.S0, Y.xP, { [Y.t$]: c && u, [Y.$2]: (!c || !u) && p }),
-        y = i.useCallback(() => {
+        E = i.useCallback(() => {
             eu.VW.isVoid(d, r) || eo.b.selectCommandOption(d, r.optionName, !0);
         }, [d, r]);
     return (
@@ -404,7 +404,7 @@ let e_ = (e) => {
                 (0, l.jsxs)("span", {
                     className: Y.gA,
                     contentEditable: !1,
-                    onClick: y,
+                    onClick: E,
                     children: [r.optionDisplayName, "\u200B"],
                 }),
                 t,
@@ -464,7 +464,7 @@ function eP(e) {
             type: p,
             channel: g,
             className: x,
-            id: E,
+            id: y,
             disabled: C,
             submitting: I,
             placeholder: b,
@@ -640,7 +640,7 @@ function eP(e) {
                     }
                     if (!eu.l5.isText(l)) break;
                     let e = l.text[r];
-                    if (ey.ug.test(e)) break;
+                    if (eE.ug.test(e)) break;
                     s = e + s;
                 }
                 let o = s,
@@ -648,7 +648,7 @@ function eP(e) {
                     [c] = eu.VW.node(eZ, e.anchor.path);
                 for (; eu.l5.isText(c) && !(u >= c.text.length);) {
                     let e = c.text[u];
-                    if (ey.ug.test(e)) break;
+                    if (eE.ug.test(e)) break;
                     ((o += e), u++);
                 }
                 let d = (0, w.h3)(s, o);
@@ -679,7 +679,7 @@ function eP(e) {
                     n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
                 er.o.withSingleEntry(eZ, () => {
                     let l = ei.M3(eZ),
-                        i = null != l && eE(g, l[0]);
+                        i = null != l && ey(g, l[0]);
                     if (
                         (null != t && i && (eo.b.removeInlineChildren(eZ, l), (n = !1)),
                         eC(eZ, e, t, n),
@@ -700,7 +700,7 @@ function eP(e) {
                         arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
                 er.o.withSingleEntry(eZ, () => {
                     let i = ei.M3(eZ),
-                        r = null != i && eE(g, i[0]);
+                        r = null != i && ey(g, i[0]);
                     if (r) (eo.b.removeInlineChildren(eZ, i), (n = !1));
                     else {
                         let { word: e, fullWord: t } = this.getCurrentWord();
@@ -1017,14 +1017,14 @@ function eP(e) {
         );
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            (0, l.jsx)(y.EG, { event: M.jej.GLOBAL_CLIPBOARD_PASTE, handler: e2 }),
+            (0, l.jsx)(E.EG, { event: M.jej.GLOBAL_CLIPBOARD_PASTE, handler: e2 }),
             (0, l.jsx)("div", {
                 ref: eW,
                 className: s()(x, ew.pC),
                 children: (0, l.jsx)(ee.Provider, {
                     value: ez,
                     children: (0, l.jsx)(es.A, {
-                        id: E,
+                        id: y,
                         editor: eZ,
                         channelId: g.id,
                         guildId: g.guild_id,
@@ -1238,7 +1238,7 @@ class eD extends i.Component {
                 canOnlyUseTextCommands: g,
                 className: x,
                 id: S,
-                required: E,
+                required: y,
                 maxCharacterCount: C,
                 allowNewLines: I,
                 "aria-describedby": b,
@@ -1252,7 +1252,7 @@ class eD extends i.Component {
                 className: s()(x, eL.Tg, { [eL.w5]: m, [eL.Rr]: n || k }),
                 id: S,
                 placeholder: this.getPlaceholder(),
-                required: E,
+                required: y,
                 accessibilityLabel: v,
                 disabled: n || !1,
                 submitting: k,
@@ -1303,8 +1303,8 @@ class eD extends i.Component {
                 : (0, l.jsx)(V, { ref: this.ref, ..._, value: n && !T ? "" : e });
         return (0, l.jsxs)(l.Fragment, {
             children: [
-                (0, l.jsx)(y.EG, { event: M.jej.INSERT_TEXT, handler: this.handleInsertText }),
-                (0, l.jsx)(y.EG, { event: M.jej.CLEAR_TEXT, handler: this.handleClearText }),
+                (0, l.jsx)(E.EG, { event: M.jej.INSERT_TEXT, handler: this.handleInsertText }),
+                (0, l.jsx)(E.EG, { event: M.jej.CLEAR_TEXT, handler: this.handleClearText }),
                 R,
             ],
         });
@@ -1359,7 +1359,7 @@ class eD extends i.Component {
                 ? (u ?? c ?? l)
                 : l;
         if (null == s || (!p.isPrivate() && !i) || (p.isPrivate() && p.isManaged())) return !1;
-        let { files: g, errors: y } = (function (e, t) {
+        let { files: g, errors: E } = (function (e, t) {
             let n = [],
                 l = [],
                 i = null,
@@ -1396,7 +1396,7 @@ class eD extends i.Component {
                                     if (null != e && e.length > 0) return `${e}.png`;
                                 }
                             })(e.getData(r.type)) ?? t.name;
-                    return { files: [(0, E.VE)(t, n, t.type)], errors: s };
+                    return { files: [(0, y.VE)(t, n, t.type)], errors: s };
                 }
                 return { files: l, errors: s };
             }
@@ -1404,7 +1404,7 @@ class eD extends i.Component {
                 let n = e.getData(i.type);
                 if (n.length > t) {
                     let e = new Blob([n], { type: "text/plain" });
-                    return { files: [(0, E.VE)(e, "message.txt", "text/plain")], convertedStringToFile: !0, errors: s };
+                    return { files: [(0, y.VE)(e, "message.txt", "text/plain")], convertedStringToFile: !0, errors: s };
                 }
             }
             return { files: [], errors: s };
@@ -1420,8 +1420,8 @@ class eD extends i.Component {
             }),
         ),
         0 === g.length)
-            ? (null != y &&
-                  y.length > 0 &&
+            ? (null != E &&
+                  E.length > 0 &&
                   (0, h.openUploadError)({ title: X.intl.string(X.t.azO1Pe), help: X.intl.string(X.t["Koklr/"]) }),
               !1)
             : (e.preventDefault(),

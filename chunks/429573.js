@@ -28,8 +28,8 @@ var i = n(477900),
     O = n(320448),
     R = n(834040),
     T = n(499373),
-    L = n(559106),
-    k = n(442433),
+    k = n(559106),
+    L = n(442433),
     P = n(565645),
     M = n(915089),
     w = n(60587),
@@ -135,7 +135,7 @@ let F = l.memo(function (e) {
                                 text: `:${e.name}:`,
                                 ariaHidden: !0,
                                 asContainer: !0,
-                                children: (0, i.jsx)(L.vN, {
+                                children: (0, i.jsx)(k.vN, {
                                     children: (0, i.jsx)("button", {
                                         ...r,
                                         ref: s,
@@ -152,7 +152,7 @@ let F = l.memo(function (e) {
                                         },
                                         onContextMenu: (e) => {
                                             let t = e.currentTarget;
-                                            (0, k.L3)(e, async () => {
+                                            (0, L.L3)(e, async () => {
                                                 let { default: e } = await Promise.all([n.e(904774), n.e(446132)]).then(
                                                     n.bind(n, 233503),
                                                 );
@@ -188,8 +188,8 @@ function V(e) {
         O = (0, p.RQ)((e) => e.showSelectedEmojiPackId),
         R = (0, a.bG)([C.A], () => C.A.getPacks()),
         T = null != O && R.some((e) => e.id === O),
-        L = (0, a.bG)([y.default], () => y.default.getCurrentUser()),
-        k = (0, j.ki)(L, K.PremiumTypes.TIER_2),
+        k = (0, a.bG)([y.default], () => y.default.getCurrentUser()),
+        L = (0, j.ki)(k, K.PremiumTypes.TIER_2),
         P = null != t;
     (l.useLayoutEffect(() => {
         T
@@ -197,8 +197,8 @@ function V(e) {
               v.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }))
             : P || b.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 });
     }, [T, O, P]),
-        (0, _.i3)(k),
-        (0, _.$W)("emoji_picker", k));
+        (0, _.i3)(L),
+        (0, _.$W)("emoji_picker", L));
     let M = (0, x.k)().pinnedEmojiPacks?.packIds,
         w = l.useCallback((e) => {
             (0, N.Ls)(e.id);
@@ -264,7 +264,7 @@ function V(e) {
                                 }),
                             ],
                         }),
-                        k
+                        L
                             ? null
                             : (0, i.jsx)(I.Y, {
                                   newLocations: [_.Vg.emoji_picker.location],

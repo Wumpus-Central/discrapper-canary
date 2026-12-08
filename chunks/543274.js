@@ -20,18 +20,18 @@ var i = t(477900),
     j = t(376086),
     v = t(652215),
     N = t(49999),
-    _ = t(792996);
+    T = t(792996);
 t.d(
     n,
     {},
     {
         K: function (e) {
-            let { channel: n, idle: t, whichPopoutIsOpen: T, setWhichPopoutIsOpen: b } = e,
-                S = (0, s.bG)([u.Ay], () => u.Ay.isLaunchingActivity()),
+            let { channel: n, idle: t, whichPopoutIsOpen: _, setWhichPopoutIsOpen: S } = e,
+                b = (0, s.bG)([u.Ay], () => u.Ay.isLaunchingActivity()),
                 y = (0, A.et)(n.id),
                 O = (0, A.dL)(y),
-                R = y !== A.xy.CAN_LAUNCH || S,
-                { isHovered: P, setIsHovered: M, onMouseEnter: D, onMouseLeave: L } = (0, E.A)(200, 300),
+                R = y !== A.xy.CAN_LAUNCH || b,
+                { isHovered: D, setIsHovered: M, onMouseEnter: P, onMouseLeave: L } = (0, E.A)(200, 300),
                 G = (0, d.b)({ surface: c.YI.VOICE_LAUNCHER }),
                 k = (0, s.bG)(
                     [u.Ay],
@@ -40,9 +40,9 @@ t.d(
                 U = !R,
                 V = l.useCallback(
                     (e) => {
-                        "focus" !== e.type && D();
+                        "focus" !== e.type && P();
                     },
-                    [D],
+                    [P],
                 ),
                 B = (0, p.Us)() === v.BRT.POPOUT,
                 { parentAnalyticsLocation: w, newestAnalyticsLocation: H } = (0, g.Ay)(),
@@ -61,21 +61,21 @@ t.d(
                 contentTypes: K,
                 children: (e) => {
                     let { visibleContent: l, markAsDismissed: s } = e,
-                        c = l === a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !P;
+                        c = l === a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !D;
                     return (
                         z.current && !c && s(N.i.AUTO_DISMISS),
                         z.current !== c && (z.current = c),
                         (0, i.jsx)(r.Y, {
                             targetElementRef: F,
                             fixed: !0,
-                            shouldShow: P && (T === j.P.ACTIVITY || null == T),
+                            shouldShow: D && (_ === j.P.ACTIVITY || null == _),
                             animation: r.Y.Animation.FADE,
                             animationPosition: "top",
                             position: "top",
                             align: "center",
                             spacing: 16,
                             onRequestClose: () => {
-                                (M(!1), b?.(void 0));
+                                (M(!1), S?.(void 0));
                             },
                             renderPopout: (e) => {
                                 let { closePopout: t, setPopoutRef: l } = e;
@@ -86,9 +86,9 @@ t.d(
                                           },
                                           channel: n,
                                           closePopout: t,
-                                          onMouseEnter: D,
+                                          onMouseEnter: P,
                                           onMouseLeave: L,
-                                          isHovered: P,
+                                          isHovered: D,
                                           onClick: () => s(N.i.UNKNOWN),
                                       })
                                     : (0, i.jsx)(i.Fragment, {});
@@ -102,7 +102,7 @@ t.d(
                                         return (0, i.jsxs)(i.Fragment, {
                                             children: [
                                                 (0, i.jsx)(o.m, {
-                                                    text: _.intl.string(_.t.P8vmUv),
+                                                    text: T.intl.string(T.t.P8vmUv),
                                                     forceOpen: !0,
                                                     shouldShow: c,
                                                     children: (0, i.jsx)("div", {

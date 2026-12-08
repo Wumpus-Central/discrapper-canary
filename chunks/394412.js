@@ -26,7 +26,7 @@ t.d(
                 j = null != (0, m.Qs)(n),
                 { canManageGuildEvent: v } = (0, o.nr)(E),
                 N = (0, l.bG)([u.A], () => I.filter((e) => !u.A.isEventDismissed(e.id)), [I]),
-                _ = (0, l.cf)(
+                T = (0, l.cf)(
                     [A.Ay],
                     () => N.reduce((e, n) => ((e[n.id] = A.Ay.getUserCount(n.id, (0, g.G3)(n))), e), {}),
                     [N],
@@ -73,7 +73,7 @@ t.d(
                                             return ((n = e.id), void (0, h.Nt)(n));
                                         }
                                       : void 0,
-                                  userCount: _[e.id],
+                                  userCount: T[e.id],
                                   className: f.f,
                               },
                               e.id,

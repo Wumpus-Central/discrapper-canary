@@ -18,12 +18,12 @@ n.d(
             let { participants: t, maxVisibleParticipants: n, overflowLabel: c, guildId: f, layerContext: b } = e,
                 g = r.useRef(null),
                 h = t.length - n,
-                p = (0, r.useCallback)(
+                m = (0, r.useCallback)(
                     () => (0, a.jsx)(r.Suspense, { fallback: null, children: (0, a.jsx)(d, { users: t, guildId: f }) }),
                     [t, f],
                 );
             return (0, a.jsx)(i.Y, {
-                renderPopout: p,
+                renderPopout: m,
                 layerContext: b,
                 targetElementRef: g,
                 position: "right",

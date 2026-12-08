@@ -29,8 +29,8 @@ let S = function (e) {
             children: s,
             actions: g,
             handleEditModal: S,
-            keyboardModeEnabled: y,
-            onKeyDown: E,
+            keyboardModeEnabled: E,
+            onKeyDown: y,
             draftType: C,
             size: A = 1,
             ref: I,
@@ -70,7 +70,7 @@ let S = function (e) {
                 }
             },
             onKeyDown: function (e) {
-                if (y) {
+                if (E) {
                     switch (e.which) {
                         case m.Ks6.D:
                             (e.preventDefault(), c.A.remove(n, t, C));
@@ -87,7 +87,7 @@ let S = function (e) {
                             if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
                             (e.preventDefault(), h._.dispatchToLastSubscribed(m.jej.FOCUS_MESSAGES, { atEnd: !0 }));
                     }
-                    E?.(e);
+                    y?.(e);
                 }
             },
             className: a()(p.Se, l),

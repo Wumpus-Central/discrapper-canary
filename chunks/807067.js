@@ -21,16 +21,16 @@ var i = t(477900),
     j = t(392054),
     v = t(503406),
     N = t(111042),
-    _ = t(684249),
-    T = t(267102),
-    b = t(246356),
-    S = t(111162),
+    T = t(684249),
+    _ = t(267102),
+    S = t(246356),
+    b = t(111162),
     y = t(129230),
     O = t(991898),
     R = t(994428),
-    P = t(855446),
+    D = t(855446),
     M = t(652215),
-    D = t(792996),
+    P = t(792996),
     L = t(472489);
 let G = r.K.APP_LAUNCHER_IN_VOICE_BANNER,
     k = `vc-activities-${(0, s.A)()}`;
@@ -39,7 +39,7 @@ function U(e) {
         t,
         { channel: s, openInPopout: r, onClick: d } = e,
         { fetchState: A, voiceBannerCollection: h } =
-            ((n = (0, c.bG)([S.default], () => S.default.onlyShowPreviewAppCollections) ? a.W.PREVIEW : a.W.ACTIVE),
+            ((n = (0, c.bG)([b.default], () => b.default.onlyShowPreviewAppCollections) ? a.W.PREVIEW : a.W.ACTIVE),
             l.useEffect(() => {
                 (0, v.An)({ surface: G, activeState: n });
             }, [n]),
@@ -64,7 +64,7 @@ function U(e) {
         ? null
         : (null != g.id &&
               null != g.image_hash &&
-              (t = (0, _.DH)({ itemId: g.id, hash: g.image_hash, containerWidth: 584 })),
+              (t = (0, T.DH)({ itemId: g.id, hash: g.image_hash, containerWidth: 584 })),
           (0, i.jsxs)(u.D, {
               className: L.V8,
               innerRef: x,
@@ -106,9 +106,9 @@ t.d(
                 l.useEffect(() => {
                     s || a();
                 }, [a, s]));
-            let _ = (0, T.Us)(),
-                { analyticsLocations: S, newestAnalyticsLocation: G } = (0, f.Ay)(C.A.ACTIVITIES_MINI_SHELF),
-                V = _ === M.BRT.POPOUT,
+            let T = (0, _.Us)(),
+                { analyticsLocations: b, newestAnalyticsLocation: G } = (0, f.Ay)(C.A.ACTIVITIES_MINI_SHELF),
+                V = T === M.BRT.POPOUT,
                 B = ((n = t.getGuildId()), (0, R.A)({ guildId: n }).slice(0, 5));
             l.useEffect(() => {
                 let e = setTimeout(() => O.LK(), 1e3);
@@ -134,8 +134,8 @@ t.d(
                     [r, t],
                 );
             return (0, i.jsx)(f.f5, {
-                value: S,
-                children: (0, i.jsx)(b.A, {
+                value: b,
+                children: (0, i.jsx)(S.A, {
                     children: (0, i.jsxs)(d.l, {
                         ref: E,
                         "aria-labelledby": k,
@@ -144,7 +144,7 @@ t.d(
                             (0, i.jsx)(A.F, {
                                 forceLevel: 2,
                                 children: (0, i.jsx)(h.A, {
-                                    children: (0, i.jsx)(A.H, { id: k, children: D.intl.string(D.t["2lnYtB"]) }),
+                                    children: (0, i.jsx)(A.H, { id: k, children: P.intl.string(P.t["2lnYtB"]) }),
                                 }),
                             }),
                             (0, i.jsxs)("div", {
@@ -165,7 +165,7 @@ t.d(
                                                     }),
                                                     (0, i.jsx)(g.E, {
                                                         variant: "body-sm/medium",
-                                                        children: D.intl.string(D.t.f3Cz25),
+                                                        children: P.intl.string(P.t.f3Cz25),
                                                     }),
                                                 ],
                                             }),
@@ -175,7 +175,7 @@ t.d(
                                                 children: [
                                                     (0, i.jsx)(g.E, {
                                                         variant: "body-sm/medium",
-                                                        children: D.intl.string(D.t["K8+z4S"]),
+                                                        children: P.intl.string(P.t["K8+z4S"]),
                                                     }),
                                                     (0, i.jsx)(x.ChevronSmallRightIcon, {
                                                         size: "custom",
@@ -199,14 +199,14 @@ t.d(
                                         className: L.ht,
                                         children: B.map((e) =>
                                             (0, i.jsx)(
-                                                P.C,
+                                                D.C,
                                                 {
                                                     context: { channel: t, type: "channel" },
                                                     activityItem: e,
                                                     onClick: () => {
                                                         (a(), c());
                                                     },
-                                                    aspectRatio: P.C.AspectRatio.THIRTEEN_BY_ELEVEN,
+                                                    aspectRatio: D.C.AspectRatio.THIRTEEN_BY_ELEVEN,
                                                     animatedDivClass: L.KU,
                                                     commandOrigin: j.iw.MINI_SHELF,
                                                 },

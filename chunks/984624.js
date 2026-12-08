@@ -26,17 +26,17 @@ t.d(
                 j = (0, s.bG)([m.A], () => m.A.getChannel(n), [n]),
                 { canManageGuildEvent: v } = (0, d.nr)(j),
                 N = v(I),
-                _ = l.useRef(null);
+                T = l.useRef(null);
             if (null == I) return null;
-            function T() {
+            function _() {
                 null != j && (0, C.A)(j) ? (0, g.Py)(j, E) : t();
             }
-            function b() {
+            function S() {
                 null != I && x.default.endEvent(I.id, I.guild_id);
             }
             return N
                 ? (0, i.jsx)(a.Y, {
-                      targetElementRef: _,
+                      targetElementRef: T,
                       renderPopout: (e) => {
                           let { closePopout: n } = e;
                           return (0, i.jsx)(A.A, {
@@ -49,7 +49,7 @@ t.d(
                                   children: (0, i.jsx)(o.Dr, {
                                       id: "end-voice-event",
                                       color: "danger",
-                                      action: b,
+                                      action: S,
                                       label: p.intl.string(p.t.qaYzPA),
                                       leadingAccessory: { type: "icon", icon: c.CircleXIcon },
                                       icon: c.CircleXIcon,
@@ -63,9 +63,9 @@ t.d(
                       children: (e) => {
                           let { onClick: n } = e;
                           return (0, i.jsx)(h.A, {
-                              buttonRef: _,
+                              buttonRef: T,
                               label: p.intl.string(p.t["6vrfgt"]),
-                              onClick: T,
+                              onClick: _,
                               onPopoutClick: n,
                           });
                       },

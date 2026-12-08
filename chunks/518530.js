@@ -28,10 +28,10 @@ t.d(
             l.useEffect(() => {
                 (0, m.Dr)(s.M.CALL_CHAT_BUTTON_TEXT_IN_VOICE_COACH_MARK, { dismissAction: E.i.AUTO });
             }, []);
-            let _ = l.useCallback(() => {
+            let T = l.useCallback(() => {
                     (o.A.updateChatOpen(n.id, !1), C._.safeDispatch(p.jej.FOCUS_CHAT_BUTTON));
                 }, [n.id]),
-                T = (0, i.jsx)(g.Ay.Icon, { icon: a.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: _ });
+                _ = (0, i.jsx)(g.Ay.Icon, { icon: a.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: T });
             return (0, i.jsxs)(A.A, {
                 sidebarType: A.X.CallChatSidebar,
                 maxWidth: v,
@@ -39,7 +39,7 @@ t.d(
                 children: [
                     (0, i.jsx)(c.A, { channel: n, draftType: x.C.ChannelMessage }),
                     (0, i.jsxs)(g.Ay, {
-                        toolbar: T,
+                        toolbar: _,
                         "aria-label": I.intl.string(I.t.BIYAqa),
                         children: [
                             (0, i.jsx)(g.Ay.ChannelIcon, { icon: r.ChatIcon, "aria-label": I.intl.string(I.t.Kx5kCN) }),

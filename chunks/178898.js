@@ -43,7 +43,7 @@ n.d(
             let R = v.status === y.Dmq.PAST_DUE ? (0, A.ji)(v).expiresDate : r()(v.currentPeriodStart).add(30),
                 T = `${v.id}:${R.toISOString()}`;
             if (S === T) return null;
-            let L =
+            let k =
                 A.Ay.getPremiumType(v.planId) === j.PremiumTypes.TIER_0
                     ? g.k0.PREMIUM_TIER_0
                     : A.Ay.getPremiumType(v.planId) === j.PremiumTypes.TIER_1
@@ -54,7 +54,7 @@ n.d(
                 color: "text-default",
                 className: N.g$,
                 children: [
-                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: N.lu, color: L }),
+                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: N.lu, color: k }),
                     (0, i.jsxs)("div", {
                         className: N.Xn,
                         children: [

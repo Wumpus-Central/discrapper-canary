@@ -20,16 +20,16 @@ var i = t(477900),
     j = t(730134),
     v = t(964486),
     N = t(80682),
-    _ = t(58736),
-    T = t(967144),
-    b = t(342296),
-    S = t(696451),
+    T = t(58736),
+    _ = t(967144),
+    S = t(342296),
+    b = t(696451),
     y = t(576705),
     O = t(290863),
     R = t(849736),
-    P = t(113783),
+    D = t(113783),
     M = t(925931),
-    D = t(105530),
+    P = t(105530),
     L = t(699970),
     G = t(345687),
     k = t(818348),
@@ -38,17 +38,17 @@ var i = t(477900),
     B = t(888299);
 let w = l.memo(function (e) {
     let { toggleRequestToSpeakSidebar: n, chatOpen: t } = e,
-        l = (0, i.jsx)(_.Ay.Icon, { icon: u.XSmallIcon, tooltip: V.intl.string(V.t.cpT0Cq), onClick: n });
-    return (0, i.jsxs)(_.Ay, {
+        l = (0, i.jsx)(T.Ay.Icon, { icon: u.XSmallIcon, tooltip: V.intl.string(V.t.cpT0Cq), onClick: n });
+    return (0, i.jsxs)(T.Ay, {
         toolbar: l,
         className: a()(B.N1, { [B.X_]: t }),
         children: [
-            (0, i.jsx)(_.Ay.Icon, {
+            (0, i.jsx)(T.Ay.Icon, {
                 icon: d.HandRequestSpeakIcon,
                 disabled: !0,
                 "aria-label": V.intl.string(V.t.TYZgzW),
             }),
-            (0, i.jsx)(_.Ay.Title, { children: V.intl.string(V.t.TYZgzW) }),
+            (0, i.jsx)(T.Ay.Title, { children: V.intl.string(V.t.TYZgzW) }),
         ],
     });
 });
@@ -96,11 +96,11 @@ let Y = l.memo(function (e) {
                 isMobile: O.A.isMobileOnline(s.user.id),
                 status: O.A.getStatus(s.user.id, r),
             })),
-            A = (0, c.bG)([S.Ay], () => S.Ay.getMember(r, s.user.id)),
-            h = (0, T.gn)(n.guild_id, A?.userId, A?.colorStrings ?? null),
+            A = (0, c.bG)([b.Ay], () => b.Ay.getMember(r, s.user.id)),
+            h = (0, _.gn)(n.guild_id, A?.userId, A?.colorStrings ?? null),
             m = l.useMemo(() => ({ [r]: [s.user.id] }), [r, s.user.id]);
         (0, N.Eq)(m, "RequestToSpeakSidebar");
-        let p = s.rtsState === D.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
+        let p = s.rtsState === P.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
         function E(e) {
             null != r &&
                 (0, I.L3)(e, async () => {
@@ -137,7 +137,7 @@ let Y = l.memo(function (e) {
         return (0, i.jsxs)("div", {
             className: B.fn,
             children: [
-                (0, i.jsx)(b.A, {
+                (0, i.jsx)(S.A, {
                     targetElementRef: a,
                     user: s.user,
                     guildId: n.guild_id,
@@ -213,7 +213,7 @@ t.d(
     {
         Ay: function (e) {
             let { channel: n, toggleRequestToSpeakSidebar: t, chatOpen: l } = e,
-                s = (0, P.J2)(n.id),
+                s = (0, D.J2)(n.id),
                 r = [
                     +!!(0, c.bG)([y.A], () => y.A.can(k.xB.MANAGE_CHANNELS, n) || y.A.can(k.xB.MANAGE_ROLES, n)),
                     Math.max(1, s.length),

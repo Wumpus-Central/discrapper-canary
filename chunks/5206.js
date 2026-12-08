@@ -283,7 +283,7 @@ let eq = i.memo(function (e) {
         e3 = i.useCallback(() => eb.current?.focus(), []),
         e4 = (0, ef.n)(C);
     (0, eU.N_)(E, ek, C.id);
-    let { eventEmitter: e5, handleEditorSelectionChanged: e7 } = (0, eU.ml)(eb, c, d),
+    let { eventEmitter: e7, handleEditorSelectionChanged: e5 } = (0, eU.ml)(eb, c, d),
         e6 = i.useCallback(
             (e) => {
                 function t(e) {
@@ -393,7 +393,7 @@ let eq = i.memo(function (e) {
         tg = (0, eU.NO)(eb),
         tp = (0, eU.Vu)(e8, E, eb),
         tA = (0, eU.C)({ editorRef: eb, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e6 });
-    (0, e_.R)(e5, C.guild_id, C.id);
+    (0, e_.R)(e7, C.guild_id, C.id);
     let [tf, tC] = i.useState(!1),
         tE = i.useCallback(() => {
             (th(), tC(!0));
@@ -425,7 +425,7 @@ let eq = i.memo(function (e) {
             (null != Y && I.A.remove(C.id, Y, eE.C.ChannelMessage), er(C.id, { heroUploadId: null }));
         }, [C.id, Y]);
     return (0, l.jsx)(eo.Sv, {
-        value: e5,
+        value: e7,
         children: (0, l.jsxs)(ei.f5, {
             value: eh,
             children: [
@@ -517,7 +517,7 @@ let eq = i.memo(function (e) {
                                                         onEnter: tr,
                                                         onSpace: to,
                                                         onMoveSelection: tc,
-                                                        onSelectionChanged: e7,
+                                                        onSelectionChanged: e5,
                                                         onMaybeShowAutocomplete: tt,
                                                         onHideAutocomplete: tn,
                                                         promptToUpload: N,
@@ -830,8 +830,8 @@ let e3 = (0, n(945810).mj)({
     variations: { 1: { announcementComposer: !0 } },
 });
 var e4 = n(319365),
-    e5 = n(151271),
-    e7 = n(407278),
+    e7 = n(151271),
+    e5 = n(407278),
     e6 = n(81400),
     e8 = n(353182),
     e9 = n(727875);
@@ -1214,18 +1214,18 @@ let t0 = i.memo(function (e) {
     });
 var t3 = n(208343),
     t4 = n(31408),
-    t5 = n(810685),
-    t7 = n(806621),
+    t7 = n(810685),
+    t5 = n(806621),
     t6 = n(596344);
 let t8 = function (e, t) {
-    let n = (0, t7.r)(t),
+    let n = (0, t5.r)(t),
         l = (0, h.bG)([t6.A], () => t6.A.getMessages(t.id).length > 0, [t]);
     return null != e && e.hasFlag(eF.nhx.QUARANTINED) && n && !l;
 };
 var t9 = n(831502);
 let ne = function () {
     return (0, l.jsx)(te, {
-        bannerIcon: (0, l.jsx)(t5.M, { alt: "", width: 80, height: 40 }),
+        bannerIcon: (0, l.jsx)(t7.M, { alt: "", width: 80, height: 40 }),
         bannerHeader: eK.intl.string(eK.t.EouHwv),
         bannerSubtext: eK.intl.format(eK.t.PThBel, { appealLink: t9.q }),
     });
@@ -1827,12 +1827,12 @@ class n$ extends i.PureComponent {
     };
     handleOpenExpressionPicker = (e) => {
         let { activeView: t } = e;
-        (0, e5.bf)(t, this.props.chatInputType, this.props.channel.id);
+        (0, e7.bf)(t, this.props.chatInputType, this.props.channel.id);
     };
     openEmojiPacks = (e) => {
         let { channel: t, chatInputType: n, announcementComposerEnabled: l } = this.props,
             i = t.type === eF.rbe.GUILD_ANNOUNCEMENT && l ? G.oU.CREATE_ANNOUNCEMENT_POST : n;
-        (0, e5.bf)(nw.kx.EMOJI, i, t.id, { showSelectedEmojiPackId: e });
+        (0, e7.bf)(nw.kx.EMOJI, i, t.id, { showSelectedEmojiPackId: e });
     };
     handleOpenAppLauncher = (e) => {
         let { applicationId: t } = e;
@@ -2057,7 +2057,7 @@ let nJ = i.memo(function (e) {
         j = (0, h.bG)([tq.Ay, tn.default], () => tq.Ay.getUserCombo(tn.default.getId(), a.id)),
         v = (0, S.rj)(a),
         T = (0, S.aW)(a),
-        N = (0, e7.L)(a.id),
+        N = (0, e5.L)(a.id),
         M = v.length > 0 || a.rateLimitPerUser > 0 || null != j || null != T || N,
         { showLinkedLobbyApplicationLoadingIndicator: R } = (0, nI.A)(a.linkedLobby),
         D = e3.useConfig({ location: "ChannelChat" }).announcementComposer,

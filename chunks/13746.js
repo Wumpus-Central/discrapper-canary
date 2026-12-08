@@ -5,15 +5,15 @@ class a extends Error {
         if (n && n.start <= n.end) {
             var i,
                 s,
-                l = n.lexer.input;
+                o = n.lexer.input;
             ((i = n.start),
                 (s = n.end),
-                i === l.length ? (r += " at end of input: ") : (r += " at position " + (i + 1) + ": "));
-            var o = l.slice(i, s).replace(/[^]/g, "$&\u0332");
+                i === o.length ? (r += " at end of input: ") : (r += " at position " + (i + 1) + ": "));
+            var l = o.slice(i, s).replace(/[^]/g, "$&\u0332");
             r +=
-                (i > 15 ? "\u2026" + l.slice(i - 15, i) : l.slice(0, i)) +
-                o +
-                (s + 15 < l.length ? l.slice(s, s + 15) + "\u2026" : l.slice(s));
+                (i > 15 ? "\u2026" + o.slice(i - 15, i) : o.slice(0, i)) +
+                l +
+                (s + 15 < o.length ? o.slice(s, s + 15) + "\u2026" : o.slice(s));
         }
         (super(r),
             (this.name = "ParseError"),
@@ -29,8 +29,8 @@ class a extends Error {
 var n,
     i,
     s,
-    l = /([A-Z])/g,
-    o = (e) => e.replace(l, "-$1").toLowerCase(),
+    o = /([A-Z])/g,
+    l = (e) => e.replace(o, "-$1").toLowerCase(),
     h = { "&": "&amp;", ">": "&gt;", "<": "&lt;", '"': "&quot;", "'": "&#x27;" },
     u = /[&><"']/g,
     c = (e) => String(e).replace(u, (e) => h[e]),
@@ -276,8 +276,8 @@ var S = function (e, t, r) {
             n,
             i,
             s,
-            l,
             o,
+            l,
             h = "";
         switch (e) {
             case "sqrtMain":
@@ -347,29 +347,29 @@ var S = function (e, t, r) {
             case "sqrtSize4":
                 h =
                     "M473," +
-                    (2713 + (l = t) + 80) +
+                    (2713 + (o = t) + 80) +
                     "\nc339.3,-1799.3,509.3,-2700,510,-2702 l" +
-                    l / 5.298 +
+                    o / 5.298 +
                     " -" +
-                    l +
+                    o +
                     "\nc3.3,-7.3,9.3,-11,18,-11 H400000v" +
-                    (40 + l) +
+                    (40 + o) +
                     "H1017.7\ns-90.5,478,-276.2,1466c-185.7,988,-279.5,1483,-281.5,1485c-2,6,-10,9,-24,9\nc-8,0,-12,-0.7,-12,-2c0,-1.3,-5.3,-32,-16,-92c-50.7,-293.3,-119.7,-693.3,-207,-1200\nc0,-1.3,-5.3,8.7,-16,30c-10.7,21.3,-21.3,42.7,-32,64s-16,33,-16,33s-26,-26,-26,-26\ns76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,104,\n606zM" +
-                    (1001 + l) +
+                    (1001 + o) +
                     " 80h400000v" +
-                    (40 + l) +
+                    (40 + o) +
                     "H1017.7z";
                 break;
             case "sqrtTall":
                 h =
                     "M702 " +
-                    ((o = t) + 80) +
+                    ((l = t) + 80) +
                     "H400000" +
-                    (40 + o) +
+                    (40 + l) +
                     "\nH742v" +
-                    (r - 54 - 80 - o) +
+                    (r - 54 - 80 - l) +
                     "l-4 4-4 4c-.667.7 -2 1.5-4 2.5s-4.167 1.833-6.5 2.5-5.5 1-9.5 1\nh-12l-28-84c-16.667-52-96.667 -294.333-240-727l-212 -643 -85 170\nc-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667\n219 661 l218 661zM702 80H400000v" +
-                    (40 + o) +
+                    (40 + l) +
                     "H742z";
         }
         return h;
@@ -391,11 +391,11 @@ var S = function (e, t, r) {
                 let s;
                 return (s = "M457 0 H583 V" + t + " H457z") + " " + s;
             case "\u23A2":
-                let l;
-                return (l = "M319 0 H403 V" + t + " H319z") + " " + l;
-            case "\u23A5":
                 let o;
-                return (o = "M263 0 H347 V" + t + " H263z") + " " + o;
+                return (o = "M319 0 H403 V" + t + " H319z") + " " + o;
+            case "\u23A5":
+                let l;
+                return (l = "M263 0 H347 V" + t + " H263z") + " " + l;
             case "\u23AA":
                 let h;
                 return (h = "M384 0 H504 V" + t + " H384z") + " " + h;
@@ -677,17 +677,17 @@ var B = {
         }
         return Math.min(e.number * r, t.maxSize);
     },
-    L = function (e) {
+    O = function (e) {
         return +e.toFixed(4) + "em";
     },
-    N = function (e) {
+    L = function (e) {
         return e.filter((e) => e).join(" ");
     },
-    O = function (e) {
+    N = function (e) {
         var t = "";
         for (var r of Object.keys(e)) {
             var a = e[r];
-            void 0 !== a && (t += o(r) + ":" + a + ";");
+            void 0 !== a && (t += l(r) + ":" + a + ";");
         }
         return t;
     },
@@ -708,7 +708,7 @@ var B = {
     },
     J = function (e) {
         var t = document.createElement(e);
-        for (var r of ((t.className = N(this.classes)),
+        for (var r of ((t.className = L(this.classes)),
         Object.assign(t.style, this.style),
         Object.keys(this.attributes)))
             t.setAttribute(r, this.attributes[r]);
@@ -718,8 +718,8 @@ var B = {
     P = /[\s"'>/=\x00-\x1f]/,
     U = function (e) {
         var t = "<" + e;
-        this.classes.length && (t += ' class="' + c(N(this.classes)) + '"');
-        var r = O(this.style);
+        this.classes.length && (t += ' class="' + c(L(this.classes)) + '"');
+        var r = N(this.style);
         for (var n of (r && (t += ' style="' + c(r) + '"'), Object.keys(this.attributes))) {
             if (P.test(n)) throw new a("Invalid attribute name '" + n + "'");
             t += " " + n + '="' + c(this.attributes[n]) + '"';
@@ -807,13 +807,13 @@ class V {
     }
     toMarkup() {
         var e = '<img src="' + c(this.src) + '" alt="' + c(this.alt) + '"',
-            t = O(this.style);
+            t = N(this.style);
         return (t && (e += ' style="' + c(t) + '"'), (e += "'/>"));
     }
 }
 var Z = { "\xee": "\u0131\u0302", "\xef": "\u0131\u0308", "\xed": "\u0131\u0301", "\xec": "\u0131\u0300" };
 class X {
-    constructor(e, t, r, a, n, i, s, l) {
+    constructor(e, t, r, a, n, i, s, o) {
         ((this.text = void 0),
             (this.height = void 0),
             (this.depth = void 0),
@@ -830,9 +830,9 @@ class X {
             (this.skew = n || 0),
             (this.width = i || 0),
             (this.classes = s || []),
-            (this.style = l || {}),
+            (this.style = o || {}),
             (this.maxFontSize = 0));
-        var o = (function (e) {
+        var l = (function (e) {
             for (var t = 0; t < _.length; t++)
                 for (var r = _[t], a = 0; a < r.blocks.length; a++) {
                     var n = r.blocks[a];
@@ -840,7 +840,7 @@ class X {
                 }
             return null;
         })(this.text.charCodeAt(0));
-        (o && this.classes.push(o + "_fallback"), /[\xee\xef\xed\xec]/.test(this.text) && (this.text = Z[this.text]));
+        (l && this.classes.push(l + "_fallback"), /[\xee\xef\xed\xec]/.test(this.text) && (this.text = Z[this.text]));
     }
     hasClass(e) {
         return this.classes.includes(e);
@@ -848,8 +848,8 @@ class X {
     toNode() {
         var e = document.createTextNode(this.text),
             t = null;
-        return (this.italic > 0 && ((t = document.createElement("span")).style.marginRight = L(this.italic)),
-        this.classes.length > 0 && ((t = t || document.createElement("span")).className = N(this.classes)),
+        return (this.italic > 0 && ((t = document.createElement("span")).style.marginRight = O(this.italic)),
+        this.classes.length > 0 && ((t = t || document.createElement("span")).className = L(this.classes)),
         Object.keys(this.style).length > 0 &&
             Object.assign((t = t || document.createElement("span")).style, this.style),
         t)
@@ -859,10 +859,10 @@ class X {
     toMarkup() {
         var e = !1,
             t = "<span";
-        this.classes.length && ((e = !0), (t += ' class="'), (t += c(N(this.classes))), (t += '"'));
+        this.classes.length && ((e = !0), (t += ' class="'), (t += c(L(this.classes))), (t += '"'));
         var r = "";
-        (this.italic > 0 && (r += "margin-right:" + L(this.italic) + ";"),
-            (r += O(this.style)) && ((e = !0), (t += ' style="' + c(r) + '"')));
+        (this.italic > 0 && (r += "margin-right:" + O(this.italic) + ";"),
+            (r += N(this.style)) && ((e = !0), (t += ' style="' + c(r) + '"')));
         var a = c(this.text);
         return e ? ((t += ">"), (t += a), (t += "</span>")) : a;
     }
@@ -3113,8 +3113,8 @@ function ei(e, t, r, a, n, i) {
     ((en[e][n] = { font: t, group: r, replace: a }), i && a && (en[e][a] = en[e][n]));
 }
 var es = "math",
-    el = "text",
-    eo = "main",
+    eo = "text",
+    el = "main",
     eh = "accent-token",
     eu = "close",
     ec = "inner",
@@ -3124,103 +3124,103 @@ var es = "math",
     ef = "punct",
     eg = "spacing",
     eb = "textord";
-(ei(es, eo, "rel", "\u2261", "\\equiv", !0),
-    ei(es, eo, "rel", "\u227A", "\\prec", !0),
-    ei(es, eo, "rel", "\u227B", "\\succ", !0),
-    ei(es, eo, "rel", "\u223C", "\\sim", !0),
-    ei(es, eo, "rel", "\u22A5", "\\perp"),
-    ei(es, eo, "rel", "\u2AAF", "\\preceq", !0),
-    ei(es, eo, "rel", "\u2AB0", "\\succeq", !0),
-    ei(es, eo, "rel", "\u2243", "\\simeq", !0),
-    ei(es, eo, "rel", "\u2223", "\\mid", !0),
-    ei(es, eo, "rel", "\u226A", "\\ll", !0),
-    ei(es, eo, "rel", "\u226B", "\\gg", !0),
-    ei(es, eo, "rel", "\u224D", "\\asymp", !0),
-    ei(es, eo, "rel", "\u2225", "\\parallel"),
-    ei(es, eo, "rel", "\u22C8", "\\bowtie", !0),
-    ei(es, eo, "rel", "\u2323", "\\smile", !0),
-    ei(es, eo, "rel", "\u2291", "\\sqsubseteq", !0),
-    ei(es, eo, "rel", "\u2292", "\\sqsupseteq", !0),
-    ei(es, eo, "rel", "\u2250", "\\doteq", !0),
-    ei(es, eo, "rel", "\u2322", "\\frown", !0),
-    ei(es, eo, "rel", "\u220B", "\\ni", !0),
-    ei(es, eo, "rel", "\u221D", "\\propto", !0),
-    ei(es, eo, "rel", "\u22A2", "\\vdash", !0),
-    ei(es, eo, "rel", "\u22A3", "\\dashv", !0),
-    ei(es, eo, "rel", "\u220B", "\\owns"),
-    ei(es, eo, ef, ".", "\\ldotp"),
-    ei(es, eo, ef, "\u22C5", "\\cdotp"),
-    ei(es, eo, ef, "\u22C5", "\xb7"),
-    ei(el, eo, eb, "\u22C5", "\xb7"),
-    ei(es, eo, eb, "#", "\\#"),
-    ei(el, eo, eb, "#", "\\#"),
-    ei(es, eo, eb, "&", "\\&"),
-    ei(el, eo, eb, "&", "\\&"),
-    ei(es, eo, eb, "\u2135", "\\aleph", !0),
-    ei(es, eo, eb, "\u2200", "\\forall", !0),
-    ei(es, eo, eb, "\u210F", "\\hbar", !0),
-    ei(es, eo, eb, "\u2203", "\\exists", !0),
-    ei(es, eo, eb, "\u2207", "\\nabla", !0),
-    ei(es, eo, eb, "\u266D", "\\flat", !0),
-    ei(es, eo, eb, "\u2113", "\\ell", !0),
-    ei(es, eo, eb, "\u266E", "\\natural", !0),
-    ei(es, eo, eb, "\u2663", "\\clubsuit", !0),
-    ei(es, eo, eb, "\u2118", "\\wp", !0),
-    ei(es, eo, eb, "\u266F", "\\sharp", !0),
-    ei(es, eo, eb, "\u2662", "\\diamondsuit", !0),
-    ei(es, eo, eb, "\u211C", "\\Re", !0),
-    ei(es, eo, eb, "\u2661", "\\heartsuit", !0),
-    ei(es, eo, eb, "\u2111", "\\Im", !0),
-    ei(es, eo, eb, "\u2660", "\\spadesuit", !0),
-    ei(es, eo, eb, "\xa7", "\\S", !0),
-    ei(el, eo, eb, "\xa7", "\\S"),
-    ei(es, eo, eb, "\xb6", "\\P", !0),
-    ei(el, eo, eb, "\xb6", "\\P"),
-    ei(es, eo, eb, "\u2020", "\\dag"),
-    ei(el, eo, eb, "\u2020", "\\dag"),
-    ei(el, eo, eb, "\u2020", "\\textdagger"),
-    ei(es, eo, eb, "\u2021", "\\ddag"),
-    ei(el, eo, eb, "\u2021", "\\ddag"),
-    ei(el, eo, eb, "\u2021", "\\textdaggerdbl"),
-    ei(es, eo, eu, "\u23B1", "\\rmoustache", !0),
-    ei(es, eo, ed, "\u23B0", "\\lmoustache", !0),
-    ei(es, eo, eu, "\u27EF", "\\rgroup", !0),
-    ei(es, eo, ed, "\u27EE", "\\lgroup", !0),
-    ei(es, eo, "bin", "\u2213", "\\mp", !0),
-    ei(es, eo, "bin", "\u2296", "\\ominus", !0),
-    ei(es, eo, "bin", "\u228E", "\\uplus", !0),
-    ei(es, eo, "bin", "\u2293", "\\sqcap", !0),
-    ei(es, eo, "bin", "\u2217", "\\ast"),
-    ei(es, eo, "bin", "\u2294", "\\sqcup", !0),
-    ei(es, eo, "bin", "\u25EF", "\\bigcirc", !0),
-    ei(es, eo, "bin", "\u2219", "\\bullet", !0),
-    ei(es, eo, "bin", "\u2021", "\\ddagger"),
-    ei(es, eo, "bin", "\u2240", "\\wr", !0),
-    ei(es, eo, "bin", "\u2A3F", "\\amalg"),
-    ei(es, eo, "bin", "&", "\\And"),
-    ei(es, eo, "rel", "\u27F5", "\\longleftarrow", !0),
-    ei(es, eo, "rel", "\u21D0", "\\Leftarrow", !0),
-    ei(es, eo, "rel", "\u27F8", "\\Longleftarrow", !0),
-    ei(es, eo, "rel", "\u27F6", "\\longrightarrow", !0),
-    ei(es, eo, "rel", "\u21D2", "\\Rightarrow", !0),
-    ei(es, eo, "rel", "\u27F9", "\\Longrightarrow", !0),
-    ei(es, eo, "rel", "\u2194", "\\leftrightarrow", !0),
-    ei(es, eo, "rel", "\u27F7", "\\longleftrightarrow", !0),
-    ei(es, eo, "rel", "\u21D4", "\\Leftrightarrow", !0),
-    ei(es, eo, "rel", "\u27FA", "\\Longleftrightarrow", !0),
-    ei(es, eo, "rel", "\u21A6", "\\mapsto", !0),
-    ei(es, eo, "rel", "\u27FC", "\\longmapsto", !0),
-    ei(es, eo, "rel", "\u2197", "\\nearrow", !0),
-    ei(es, eo, "rel", "\u21A9", "\\hookleftarrow", !0),
-    ei(es, eo, "rel", "\u21AA", "\\hookrightarrow", !0),
-    ei(es, eo, "rel", "\u2198", "\\searrow", !0),
-    ei(es, eo, "rel", "\u21BC", "\\leftharpoonup", !0),
-    ei(es, eo, "rel", "\u21C0", "\\rightharpoonup", !0),
-    ei(es, eo, "rel", "\u2199", "\\swarrow", !0),
-    ei(es, eo, "rel", "\u21BD", "\\leftharpoondown", !0),
-    ei(es, eo, "rel", "\u21C1", "\\rightharpoondown", !0),
-    ei(es, eo, "rel", "\u2196", "\\nwarrow", !0),
-    ei(es, eo, "rel", "\u21CC", "\\rightleftharpoons", !0),
+(ei(es, el, "rel", "\u2261", "\\equiv", !0),
+    ei(es, el, "rel", "\u227A", "\\prec", !0),
+    ei(es, el, "rel", "\u227B", "\\succ", !0),
+    ei(es, el, "rel", "\u223C", "\\sim", !0),
+    ei(es, el, "rel", "\u22A5", "\\perp"),
+    ei(es, el, "rel", "\u2AAF", "\\preceq", !0),
+    ei(es, el, "rel", "\u2AB0", "\\succeq", !0),
+    ei(es, el, "rel", "\u2243", "\\simeq", !0),
+    ei(es, el, "rel", "\u2223", "\\mid", !0),
+    ei(es, el, "rel", "\u226A", "\\ll", !0),
+    ei(es, el, "rel", "\u226B", "\\gg", !0),
+    ei(es, el, "rel", "\u224D", "\\asymp", !0),
+    ei(es, el, "rel", "\u2225", "\\parallel"),
+    ei(es, el, "rel", "\u22C8", "\\bowtie", !0),
+    ei(es, el, "rel", "\u2323", "\\smile", !0),
+    ei(es, el, "rel", "\u2291", "\\sqsubseteq", !0),
+    ei(es, el, "rel", "\u2292", "\\sqsupseteq", !0),
+    ei(es, el, "rel", "\u2250", "\\doteq", !0),
+    ei(es, el, "rel", "\u2322", "\\frown", !0),
+    ei(es, el, "rel", "\u220B", "\\ni", !0),
+    ei(es, el, "rel", "\u221D", "\\propto", !0),
+    ei(es, el, "rel", "\u22A2", "\\vdash", !0),
+    ei(es, el, "rel", "\u22A3", "\\dashv", !0),
+    ei(es, el, "rel", "\u220B", "\\owns"),
+    ei(es, el, ef, ".", "\\ldotp"),
+    ei(es, el, ef, "\u22C5", "\\cdotp"),
+    ei(es, el, ef, "\u22C5", "\xb7"),
+    ei(eo, el, eb, "\u22C5", "\xb7"),
+    ei(es, el, eb, "#", "\\#"),
+    ei(eo, el, eb, "#", "\\#"),
+    ei(es, el, eb, "&", "\\&"),
+    ei(eo, el, eb, "&", "\\&"),
+    ei(es, el, eb, "\u2135", "\\aleph", !0),
+    ei(es, el, eb, "\u2200", "\\forall", !0),
+    ei(es, el, eb, "\u210F", "\\hbar", !0),
+    ei(es, el, eb, "\u2203", "\\exists", !0),
+    ei(es, el, eb, "\u2207", "\\nabla", !0),
+    ei(es, el, eb, "\u266D", "\\flat", !0),
+    ei(es, el, eb, "\u2113", "\\ell", !0),
+    ei(es, el, eb, "\u266E", "\\natural", !0),
+    ei(es, el, eb, "\u2663", "\\clubsuit", !0),
+    ei(es, el, eb, "\u2118", "\\wp", !0),
+    ei(es, el, eb, "\u266F", "\\sharp", !0),
+    ei(es, el, eb, "\u2662", "\\diamondsuit", !0),
+    ei(es, el, eb, "\u211C", "\\Re", !0),
+    ei(es, el, eb, "\u2661", "\\heartsuit", !0),
+    ei(es, el, eb, "\u2111", "\\Im", !0),
+    ei(es, el, eb, "\u2660", "\\spadesuit", !0),
+    ei(es, el, eb, "\xa7", "\\S", !0),
+    ei(eo, el, eb, "\xa7", "\\S"),
+    ei(es, el, eb, "\xb6", "\\P", !0),
+    ei(eo, el, eb, "\xb6", "\\P"),
+    ei(es, el, eb, "\u2020", "\\dag"),
+    ei(eo, el, eb, "\u2020", "\\dag"),
+    ei(eo, el, eb, "\u2020", "\\textdagger"),
+    ei(es, el, eb, "\u2021", "\\ddag"),
+    ei(eo, el, eb, "\u2021", "\\ddag"),
+    ei(eo, el, eb, "\u2021", "\\textdaggerdbl"),
+    ei(es, el, eu, "\u23B1", "\\rmoustache", !0),
+    ei(es, el, ed, "\u23B0", "\\lmoustache", !0),
+    ei(es, el, eu, "\u27EF", "\\rgroup", !0),
+    ei(es, el, ed, "\u27EE", "\\lgroup", !0),
+    ei(es, el, "bin", "\u2213", "\\mp", !0),
+    ei(es, el, "bin", "\u2296", "\\ominus", !0),
+    ei(es, el, "bin", "\u228E", "\\uplus", !0),
+    ei(es, el, "bin", "\u2293", "\\sqcap", !0),
+    ei(es, el, "bin", "\u2217", "\\ast"),
+    ei(es, el, "bin", "\u2294", "\\sqcup", !0),
+    ei(es, el, "bin", "\u25EF", "\\bigcirc", !0),
+    ei(es, el, "bin", "\u2219", "\\bullet", !0),
+    ei(es, el, "bin", "\u2021", "\\ddagger"),
+    ei(es, el, "bin", "\u2240", "\\wr", !0),
+    ei(es, el, "bin", "\u2A3F", "\\amalg"),
+    ei(es, el, "bin", "&", "\\And"),
+    ei(es, el, "rel", "\u27F5", "\\longleftarrow", !0),
+    ei(es, el, "rel", "\u21D0", "\\Leftarrow", !0),
+    ei(es, el, "rel", "\u27F8", "\\Longleftarrow", !0),
+    ei(es, el, "rel", "\u27F6", "\\longrightarrow", !0),
+    ei(es, el, "rel", "\u21D2", "\\Rightarrow", !0),
+    ei(es, el, "rel", "\u27F9", "\\Longrightarrow", !0),
+    ei(es, el, "rel", "\u2194", "\\leftrightarrow", !0),
+    ei(es, el, "rel", "\u27F7", "\\longleftrightarrow", !0),
+    ei(es, el, "rel", "\u21D4", "\\Leftrightarrow", !0),
+    ei(es, el, "rel", "\u27FA", "\\Longleftrightarrow", !0),
+    ei(es, el, "rel", "\u21A6", "\\mapsto", !0),
+    ei(es, el, "rel", "\u27FC", "\\longmapsto", !0),
+    ei(es, el, "rel", "\u2197", "\\nearrow", !0),
+    ei(es, el, "rel", "\u21A9", "\\hookleftarrow", !0),
+    ei(es, el, "rel", "\u21AA", "\\hookrightarrow", !0),
+    ei(es, el, "rel", "\u2198", "\\searrow", !0),
+    ei(es, el, "rel", "\u21BC", "\\leftharpoonup", !0),
+    ei(es, el, "rel", "\u21C0", "\\rightharpoonup", !0),
+    ei(es, el, "rel", "\u2199", "\\swarrow", !0),
+    ei(es, el, "rel", "\u21BD", "\\leftharpoondown", !0),
+    ei(es, el, "rel", "\u21C1", "\\rightharpoondown", !0),
+    ei(es, el, "rel", "\u2196", "\\nwarrow", !0),
+    ei(es, el, "rel", "\u21CC", "\\rightleftharpoons", !0),
     ei(es, "ams", "rel", "\u226E", "\\nless", !0),
     ei(es, "ams", "rel", "\uE010", "\\@nleqslant"),
     ei(es, "ams", "rel", "\uE011", "\\@nleqq"),
@@ -3285,7 +3285,7 @@ var es = "math",
     ei(es, "ams", eb, "\u25CA", "\\lozenge"),
     ei(es, "ams", eb, "\u24C8", "\\circledS"),
     ei(es, "ams", eb, "\xae", "\\circledR"),
-    ei(el, "ams", eb, "\xae", "\\circledR"),
+    ei(eo, "ams", eb, "\xae", "\\circledR"),
     ei(es, "ams", eb, "\u2221", "\\measuredangle", !0),
     ei(es, "ams", eb, "\u2204", "\\nexists"),
     ei(es, "ams", eb, "\u2127", "\\mho"),
@@ -3300,16 +3300,16 @@ var es = "math",
     ei(es, "ams", eb, "\u2222", "\\sphericalangle", !0),
     ei(es, "ams", eb, "\u2201", "\\complement", !0),
     ei(es, "ams", eb, "\xf0", "\\eth", !0),
-    ei(el, eo, eb, "\xf0", "\xf0"),
+    ei(eo, el, eb, "\xf0", "\xf0"),
     ei(es, "ams", eb, "\u2571", "\\diagup"),
     ei(es, "ams", eb, "\u2572", "\\diagdown"),
     ei(es, "ams", eb, "\u25A1", "\\square"),
     ei(es, "ams", eb, "\u25A1", "\\Box"),
     ei(es, "ams", eb, "\u25CA", "\\Diamond"),
     ei(es, "ams", eb, "\xa5", "\\yen", !0),
-    ei(el, "ams", eb, "\xa5", "\\yen", !0),
+    ei(eo, "ams", eb, "\xa5", "\\yen", !0),
     ei(es, "ams", eb, "\u2713", "\\checkmark", !0),
-    ei(el, "ams", eb, "\u2713", "\\checkmark"),
+    ei(eo, "ams", eb, "\u2713", "\\checkmark"),
     ei(es, "ams", eb, "\u2136", "\\beth", !0),
     ei(es, "ams", eb, "\u2138", "\\daleth", !0),
     ei(es, "ams", eb, "\u2137", "\\gimel", !0),
@@ -3390,7 +3390,7 @@ var es = "math",
     ei(es, "ams", "bin", "\u22B2", "\\lhd"),
     ei(es, "ams", "bin", "\u22B3", "\\rhd"),
     ei(es, "ams", "rel", "\u2242", "\\eqsim", !0),
-    ei(es, eo, "rel", "\u22C8", "\\Join"),
+    ei(es, el, "rel", "\u22C8", "\\Join"),
     ei(es, "ams", "rel", "\u2251", "\\Doteq", !0),
     ei(es, "ams", "bin", "\u2214", "\\dotplus", !0),
     ei(es, "ams", "bin", "\u2216", "\\smallsetminus"),
@@ -3428,8 +3428,8 @@ var es = "math",
     ei(es, "ams", "rel", "\u21C8", "\\upuparrows", !0),
     ei(es, "ams", "rel", "\u21BF", "\\upharpoonleft", !0),
     ei(es, "ams", "rel", "\u21C3", "\\downharpoonleft", !0),
-    ei(es, eo, "rel", "\u22B6", "\\origof", !0),
-    ei(es, eo, "rel", "\u22B7", "\\imageof", !0),
+    ei(es, el, "rel", "\u22B6", "\\origof", !0),
+    ei(es, el, "rel", "\u22B7", "\\imageof", !0),
     ei(es, "ams", "rel", "\u22B8", "\\multimap", !0),
     ei(es, "ams", "rel", "\u21AD", "\\leftrightsquigarrow", !0),
     ei(es, "ams", "rel", "\u21C9", "\\rightrightarrows", !0),
@@ -3447,354 +3447,354 @@ var es = "math",
     ei(es, "ams", "rel", "\u21DD", "\\leadsto"),
     ei(es, "ams", "rel", "\u21DB", "\\Rrightarrow", !0),
     ei(es, "ams", "rel", "\u21BE", "\\restriction"),
-    ei(es, eo, eb, "\u2018", "`"),
-    ei(es, eo, eb, "$", "\\$"),
-    ei(el, eo, eb, "$", "\\$"),
-    ei(el, eo, eb, "$", "\\textdollar"),
-    ei(es, eo, eb, "%", "\\%"),
-    ei(el, eo, eb, "%", "\\%"),
-    ei(es, eo, eb, "_", "\\_"),
-    ei(el, eo, eb, "_", "\\_"),
-    ei(el, eo, eb, "_", "\\textunderscore"),
-    ei(es, eo, eb, "\u2220", "\\angle", !0),
-    ei(es, eo, eb, "\u221E", "\\infty", !0),
-    ei(es, eo, eb, "\u2032", "\\prime"),
-    ei(es, eo, eb, "\u25B3", "\\triangle"),
-    ei(es, eo, eb, "\u0393", "\\Gamma", !0),
-    ei(es, eo, eb, "\u0394", "\\Delta", !0),
-    ei(es, eo, eb, "\u0398", "\\Theta", !0),
-    ei(es, eo, eb, "\u039B", "\\Lambda", !0),
-    ei(es, eo, eb, "\u039E", "\\Xi", !0),
-    ei(es, eo, eb, "\u03A0", "\\Pi", !0),
-    ei(es, eo, eb, "\u03A3", "\\Sigma", !0),
-    ei(es, eo, eb, "\u03A5", "\\Upsilon", !0),
-    ei(es, eo, eb, "\u03A6", "\\Phi", !0),
-    ei(es, eo, eb, "\u03A8", "\\Psi", !0),
-    ei(es, eo, eb, "\u03A9", "\\Omega", !0),
-    ei(es, eo, eb, "A", "\u0391"),
-    ei(es, eo, eb, "B", "\u0392"),
-    ei(es, eo, eb, "E", "\u0395"),
-    ei(es, eo, eb, "Z", "\u0396"),
-    ei(es, eo, eb, "H", "\u0397"),
-    ei(es, eo, eb, "I", "\u0399"),
-    ei(es, eo, eb, "K", "\u039A"),
-    ei(es, eo, eb, "M", "\u039C"),
-    ei(es, eo, eb, "N", "\u039D"),
-    ei(es, eo, eb, "O", "\u039F"),
-    ei(es, eo, eb, "P", "\u03A1"),
-    ei(es, eo, eb, "T", "\u03A4"),
-    ei(es, eo, eb, "X", "\u03A7"),
-    ei(es, eo, eb, "\xac", "\\neg", !0),
-    ei(es, eo, eb, "\xac", "\\lnot"),
-    ei(es, eo, eb, "\u22A4", "\\top"),
-    ei(es, eo, eb, "\u22A5", "\\bot"),
-    ei(es, eo, eb, "\u2205", "\\emptyset"),
+    ei(es, el, eb, "\u2018", "`"),
+    ei(es, el, eb, "$", "\\$"),
+    ei(eo, el, eb, "$", "\\$"),
+    ei(eo, el, eb, "$", "\\textdollar"),
+    ei(es, el, eb, "%", "\\%"),
+    ei(eo, el, eb, "%", "\\%"),
+    ei(es, el, eb, "_", "\\_"),
+    ei(eo, el, eb, "_", "\\_"),
+    ei(eo, el, eb, "_", "\\textunderscore"),
+    ei(es, el, eb, "\u2220", "\\angle", !0),
+    ei(es, el, eb, "\u221E", "\\infty", !0),
+    ei(es, el, eb, "\u2032", "\\prime"),
+    ei(es, el, eb, "\u25B3", "\\triangle"),
+    ei(es, el, eb, "\u0393", "\\Gamma", !0),
+    ei(es, el, eb, "\u0394", "\\Delta", !0),
+    ei(es, el, eb, "\u0398", "\\Theta", !0),
+    ei(es, el, eb, "\u039B", "\\Lambda", !0),
+    ei(es, el, eb, "\u039E", "\\Xi", !0),
+    ei(es, el, eb, "\u03A0", "\\Pi", !0),
+    ei(es, el, eb, "\u03A3", "\\Sigma", !0),
+    ei(es, el, eb, "\u03A5", "\\Upsilon", !0),
+    ei(es, el, eb, "\u03A6", "\\Phi", !0),
+    ei(es, el, eb, "\u03A8", "\\Psi", !0),
+    ei(es, el, eb, "\u03A9", "\\Omega", !0),
+    ei(es, el, eb, "A", "\u0391"),
+    ei(es, el, eb, "B", "\u0392"),
+    ei(es, el, eb, "E", "\u0395"),
+    ei(es, el, eb, "Z", "\u0396"),
+    ei(es, el, eb, "H", "\u0397"),
+    ei(es, el, eb, "I", "\u0399"),
+    ei(es, el, eb, "K", "\u039A"),
+    ei(es, el, eb, "M", "\u039C"),
+    ei(es, el, eb, "N", "\u039D"),
+    ei(es, el, eb, "O", "\u039F"),
+    ei(es, el, eb, "P", "\u03A1"),
+    ei(es, el, eb, "T", "\u03A4"),
+    ei(es, el, eb, "X", "\u03A7"),
+    ei(es, el, eb, "\xac", "\\neg", !0),
+    ei(es, el, eb, "\xac", "\\lnot"),
+    ei(es, el, eb, "\u22A4", "\\top"),
+    ei(es, el, eb, "\u22A5", "\\bot"),
+    ei(es, el, eb, "\u2205", "\\emptyset"),
     ei(es, "ams", eb, "\u2205", "\\varnothing"),
-    ei(es, eo, em, "\u03B1", "\\alpha", !0),
-    ei(es, eo, em, "\u03B2", "\\beta", !0),
-    ei(es, eo, em, "\u03B3", "\\gamma", !0),
-    ei(es, eo, em, "\u03B4", "\\delta", !0),
-    ei(es, eo, em, "\u03F5", "\\epsilon", !0),
-    ei(es, eo, em, "\u03B6", "\\zeta", !0),
-    ei(es, eo, em, "\u03B7", "\\eta", !0),
-    ei(es, eo, em, "\u03B8", "\\theta", !0),
-    ei(es, eo, em, "\u03B9", "\\iota", !0),
-    ei(es, eo, em, "\u03BA", "\\kappa", !0),
-    ei(es, eo, em, "\u03BB", "\\lambda", !0),
-    ei(es, eo, em, "\u03BC", "\\mu", !0),
-    ei(es, eo, em, "\u03BD", "\\nu", !0),
-    ei(es, eo, em, "\u03BE", "\\xi", !0),
-    ei(es, eo, em, "\u03BF", "\\omicron", !0),
-    ei(es, eo, em, "\u03C0", "\\pi", !0),
-    ei(es, eo, em, "\u03C1", "\\rho", !0),
-    ei(es, eo, em, "\u03C3", "\\sigma", !0),
-    ei(es, eo, em, "\u03C4", "\\tau", !0),
-    ei(es, eo, em, "\u03C5", "\\upsilon", !0),
-    ei(es, eo, em, "\u03D5", "\\phi", !0),
-    ei(es, eo, em, "\u03C7", "\\chi", !0),
-    ei(es, eo, em, "\u03C8", "\\psi", !0),
-    ei(es, eo, em, "\u03C9", "\\omega", !0),
-    ei(es, eo, em, "\u03B5", "\\varepsilon", !0),
-    ei(es, eo, em, "\u03D1", "\\vartheta", !0),
-    ei(es, eo, em, "\u03D6", "\\varpi", !0),
-    ei(es, eo, em, "\u03F1", "\\varrho", !0),
-    ei(es, eo, em, "\u03C2", "\\varsigma", !0),
-    ei(es, eo, em, "\u03C6", "\\varphi", !0),
-    ei(es, eo, "bin", "\u2217", "*", !0),
-    ei(es, eo, "bin", "+", "+"),
-    ei(es, eo, "bin", "\u2212", "-", !0),
-    ei(es, eo, "bin", "\u22C5", "\\cdot", !0),
-    ei(es, eo, "bin", "\u2218", "\\circ", !0),
-    ei(es, eo, "bin", "\xf7", "\\div", !0),
-    ei(es, eo, "bin", "\xb1", "\\pm", !0),
-    ei(es, eo, "bin", "\xd7", "\\times", !0),
-    ei(es, eo, "bin", "\u2229", "\\cap", !0),
-    ei(es, eo, "bin", "\u222A", "\\cup", !0),
-    ei(es, eo, "bin", "\u2216", "\\setminus", !0),
-    ei(es, eo, "bin", "\u2227", "\\land"),
-    ei(es, eo, "bin", "\u2228", "\\lor"),
-    ei(es, eo, "bin", "\u2227", "\\wedge", !0),
-    ei(es, eo, "bin", "\u2228", "\\vee", !0),
-    ei(es, eo, eb, "\u221A", "\\surd"),
-    ei(es, eo, ed, "\u27E8", "\\langle", !0),
-    ei(es, eo, ed, "\u2223", "\\lvert"),
-    ei(es, eo, ed, "\u2225", "\\lVert"),
-    ei(es, eo, eu, "?", "?"),
-    ei(es, eo, eu, "!", "!"),
-    ei(es, eo, eu, "\u27E9", "\\rangle", !0),
-    ei(es, eo, eu, "\u2223", "\\rvert"),
-    ei(es, eo, eu, "\u2225", "\\rVert"),
-    ei(es, eo, "rel", "=", "="),
-    ei(es, eo, "rel", ":", ":"),
-    ei(es, eo, "rel", "\u2248", "\\approx", !0),
-    ei(es, eo, "rel", "\u2245", "\\cong", !0),
-    ei(es, eo, "rel", "\u2265", "\\ge"),
-    ei(es, eo, "rel", "\u2265", "\\geq", !0),
-    ei(es, eo, "rel", "\u2190", "\\gets"),
-    ei(es, eo, "rel", ">", "\\gt", !0),
-    ei(es, eo, "rel", "\u2208", "\\in", !0),
-    ei(es, eo, "rel", "\uE020", "\\@not"),
-    ei(es, eo, "rel", "\u2282", "\\subset", !0),
-    ei(es, eo, "rel", "\u2283", "\\supset", !0),
-    ei(es, eo, "rel", "\u2286", "\\subseteq", !0),
-    ei(es, eo, "rel", "\u2287", "\\supseteq", !0),
+    ei(es, el, em, "\u03B1", "\\alpha", !0),
+    ei(es, el, em, "\u03B2", "\\beta", !0),
+    ei(es, el, em, "\u03B3", "\\gamma", !0),
+    ei(es, el, em, "\u03B4", "\\delta", !0),
+    ei(es, el, em, "\u03F5", "\\epsilon", !0),
+    ei(es, el, em, "\u03B6", "\\zeta", !0),
+    ei(es, el, em, "\u03B7", "\\eta", !0),
+    ei(es, el, em, "\u03B8", "\\theta", !0),
+    ei(es, el, em, "\u03B9", "\\iota", !0),
+    ei(es, el, em, "\u03BA", "\\kappa", !0),
+    ei(es, el, em, "\u03BB", "\\lambda", !0),
+    ei(es, el, em, "\u03BC", "\\mu", !0),
+    ei(es, el, em, "\u03BD", "\\nu", !0),
+    ei(es, el, em, "\u03BE", "\\xi", !0),
+    ei(es, el, em, "\u03BF", "\\omicron", !0),
+    ei(es, el, em, "\u03C0", "\\pi", !0),
+    ei(es, el, em, "\u03C1", "\\rho", !0),
+    ei(es, el, em, "\u03C3", "\\sigma", !0),
+    ei(es, el, em, "\u03C4", "\\tau", !0),
+    ei(es, el, em, "\u03C5", "\\upsilon", !0),
+    ei(es, el, em, "\u03D5", "\\phi", !0),
+    ei(es, el, em, "\u03C7", "\\chi", !0),
+    ei(es, el, em, "\u03C8", "\\psi", !0),
+    ei(es, el, em, "\u03C9", "\\omega", !0),
+    ei(es, el, em, "\u03B5", "\\varepsilon", !0),
+    ei(es, el, em, "\u03D1", "\\vartheta", !0),
+    ei(es, el, em, "\u03D6", "\\varpi", !0),
+    ei(es, el, em, "\u03F1", "\\varrho", !0),
+    ei(es, el, em, "\u03C2", "\\varsigma", !0),
+    ei(es, el, em, "\u03C6", "\\varphi", !0),
+    ei(es, el, "bin", "\u2217", "*", !0),
+    ei(es, el, "bin", "+", "+"),
+    ei(es, el, "bin", "\u2212", "-", !0),
+    ei(es, el, "bin", "\u22C5", "\\cdot", !0),
+    ei(es, el, "bin", "\u2218", "\\circ", !0),
+    ei(es, el, "bin", "\xf7", "\\div", !0),
+    ei(es, el, "bin", "\xb1", "\\pm", !0),
+    ei(es, el, "bin", "\xd7", "\\times", !0),
+    ei(es, el, "bin", "\u2229", "\\cap", !0),
+    ei(es, el, "bin", "\u222A", "\\cup", !0),
+    ei(es, el, "bin", "\u2216", "\\setminus", !0),
+    ei(es, el, "bin", "\u2227", "\\land"),
+    ei(es, el, "bin", "\u2228", "\\lor"),
+    ei(es, el, "bin", "\u2227", "\\wedge", !0),
+    ei(es, el, "bin", "\u2228", "\\vee", !0),
+    ei(es, el, eb, "\u221A", "\\surd"),
+    ei(es, el, ed, "\u27E8", "\\langle", !0),
+    ei(es, el, ed, "\u2223", "\\lvert"),
+    ei(es, el, ed, "\u2225", "\\lVert"),
+    ei(es, el, eu, "?", "?"),
+    ei(es, el, eu, "!", "!"),
+    ei(es, el, eu, "\u27E9", "\\rangle", !0),
+    ei(es, el, eu, "\u2223", "\\rvert"),
+    ei(es, el, eu, "\u2225", "\\rVert"),
+    ei(es, el, "rel", "=", "="),
+    ei(es, el, "rel", ":", ":"),
+    ei(es, el, "rel", "\u2248", "\\approx", !0),
+    ei(es, el, "rel", "\u2245", "\\cong", !0),
+    ei(es, el, "rel", "\u2265", "\\ge"),
+    ei(es, el, "rel", "\u2265", "\\geq", !0),
+    ei(es, el, "rel", "\u2190", "\\gets"),
+    ei(es, el, "rel", ">", "\\gt", !0),
+    ei(es, el, "rel", "\u2208", "\\in", !0),
+    ei(es, el, "rel", "\uE020", "\\@not"),
+    ei(es, el, "rel", "\u2282", "\\subset", !0),
+    ei(es, el, "rel", "\u2283", "\\supset", !0),
+    ei(es, el, "rel", "\u2286", "\\subseteq", !0),
+    ei(es, el, "rel", "\u2287", "\\supseteq", !0),
     ei(es, "ams", "rel", "\u2288", "\\nsubseteq", !0),
     ei(es, "ams", "rel", "\u2289", "\\nsupseteq", !0),
-    ei(es, eo, "rel", "\u22A8", "\\models"),
-    ei(es, eo, "rel", "\u2190", "\\leftarrow", !0),
-    ei(es, eo, "rel", "\u2264", "\\le"),
-    ei(es, eo, "rel", "\u2264", "\\leq", !0),
-    ei(es, eo, "rel", "<", "\\lt", !0),
-    ei(es, eo, "rel", "\u2192", "\\rightarrow", !0),
-    ei(es, eo, "rel", "\u2192", "\\to"),
+    ei(es, el, "rel", "\u22A8", "\\models"),
+    ei(es, el, "rel", "\u2190", "\\leftarrow", !0),
+    ei(es, el, "rel", "\u2264", "\\le"),
+    ei(es, el, "rel", "\u2264", "\\leq", !0),
+    ei(es, el, "rel", "<", "\\lt", !0),
+    ei(es, el, "rel", "\u2192", "\\rightarrow", !0),
+    ei(es, el, "rel", "\u2192", "\\to"),
     ei(es, "ams", "rel", "\u2271", "\\ngeq", !0),
     ei(es, "ams", "rel", "\u2270", "\\nleq", !0),
-    ei(es, eo, eg, "\xa0", "\\ "),
-    ei(es, eo, eg, "\xa0", "\\space"),
-    ei(es, eo, eg, "\xa0", "\\nobreakspace"),
-    ei(el, eo, eg, "\xa0", "\\ "),
-    ei(el, eo, eg, "\xa0", " "),
-    ei(el, eo, eg, "\xa0", "\\space"),
-    ei(el, eo, eg, "\xa0", "\\nobreakspace"),
-    ei(es, eo, eg, "", "\\nobreak"),
-    ei(es, eo, eg, "", "\\allowbreak"),
-    ei(es, eo, ef, ",", ","),
-    ei(es, eo, ef, ";", ";"),
+    ei(es, el, eg, "\xa0", "\\ "),
+    ei(es, el, eg, "\xa0", "\\space"),
+    ei(es, el, eg, "\xa0", "\\nobreakspace"),
+    ei(eo, el, eg, "\xa0", "\\ "),
+    ei(eo, el, eg, "\xa0", " "),
+    ei(eo, el, eg, "\xa0", "\\space"),
+    ei(eo, el, eg, "\xa0", "\\nobreakspace"),
+    ei(es, el, eg, "", "\\nobreak"),
+    ei(es, el, eg, "", "\\allowbreak"),
+    ei(es, el, ef, ",", ","),
+    ei(es, el, ef, ";", ";"),
     ei(es, "ams", "bin", "\u22BC", "\\barwedge", !0),
     ei(es, "ams", "bin", "\u22BB", "\\veebar", !0),
-    ei(es, eo, "bin", "\u2299", "\\odot", !0),
-    ei(es, eo, "bin", "\u2295", "\\oplus", !0),
-    ei(es, eo, "bin", "\u2297", "\\otimes", !0),
-    ei(es, eo, eb, "\u2202", "\\partial", !0),
-    ei(es, eo, "bin", "\u2298", "\\oslash", !0),
+    ei(es, el, "bin", "\u2299", "\\odot", !0),
+    ei(es, el, "bin", "\u2295", "\\oplus", !0),
+    ei(es, el, "bin", "\u2297", "\\otimes", !0),
+    ei(es, el, eb, "\u2202", "\\partial", !0),
+    ei(es, el, "bin", "\u2298", "\\oslash", !0),
     ei(es, "ams", "bin", "\u229A", "\\circledcirc", !0),
     ei(es, "ams", "bin", "\u22A1", "\\boxdot", !0),
-    ei(es, eo, "bin", "\u25B3", "\\bigtriangleup"),
-    ei(es, eo, "bin", "\u25BD", "\\bigtriangledown"),
-    ei(es, eo, "bin", "\u2020", "\\dagger"),
-    ei(es, eo, "bin", "\u22C4", "\\diamond"),
-    ei(es, eo, "bin", "\u22C6", "\\star"),
-    ei(es, eo, "bin", "\u25C3", "\\triangleleft"),
-    ei(es, eo, "bin", "\u25B9", "\\triangleright"),
-    ei(es, eo, ed, "{", "\\{"),
-    ei(el, eo, eb, "{", "\\{"),
-    ei(el, eo, eb, "{", "\\textbraceleft"),
-    ei(es, eo, eu, "}", "\\}"),
-    ei(el, eo, eb, "}", "\\}"),
-    ei(el, eo, eb, "}", "\\textbraceright"),
-    ei(es, eo, ed, "{", "\\lbrace"),
-    ei(es, eo, eu, "}", "\\rbrace"),
-    ei(es, eo, ed, "[", "\\lbrack", !0),
-    ei(el, eo, eb, "[", "\\lbrack", !0),
-    ei(es, eo, eu, "]", "\\rbrack", !0),
-    ei(el, eo, eb, "]", "\\rbrack", !0),
-    ei(es, eo, ed, "(", "\\lparen", !0),
-    ei(es, eo, eu, ")", "\\rparen", !0),
-    ei(el, eo, eb, "<", "\\textless", !0),
-    ei(el, eo, eb, ">", "\\textgreater", !0),
-    ei(es, eo, ed, "\u230A", "\\lfloor", !0),
-    ei(es, eo, eu, "\u230B", "\\rfloor", !0),
-    ei(es, eo, ed, "\u2308", "\\lceil", !0),
-    ei(es, eo, eu, "\u2309", "\\rceil", !0),
-    ei(es, eo, eb, "\\", "\\backslash"),
-    ei(es, eo, eb, "\u2223", "|"),
-    ei(es, eo, eb, "\u2223", "\\vert"),
-    ei(el, eo, eb, "|", "\\textbar", !0),
-    ei(es, eo, eb, "\u2225", "\\|"),
-    ei(es, eo, eb, "\u2225", "\\Vert"),
-    ei(el, eo, eb, "\u2225", "\\textbardbl"),
-    ei(el, eo, eb, "~", "\\textasciitilde"),
-    ei(el, eo, eb, "\\", "\\textbackslash"),
-    ei(el, eo, eb, "^", "\\textasciicircum"),
-    ei(es, eo, "rel", "\u2191", "\\uparrow", !0),
-    ei(es, eo, "rel", "\u21D1", "\\Uparrow", !0),
-    ei(es, eo, "rel", "\u2193", "\\downarrow", !0),
-    ei(es, eo, "rel", "\u21D3", "\\Downarrow", !0),
-    ei(es, eo, "rel", "\u2195", "\\updownarrow", !0),
-    ei(es, eo, "rel", "\u21D5", "\\Updownarrow", !0),
-    ei(es, eo, ep, "\u2210", "\\coprod"),
-    ei(es, eo, ep, "\u22C1", "\\bigvee"),
-    ei(es, eo, ep, "\u22C0", "\\bigwedge"),
-    ei(es, eo, ep, "\u2A04", "\\biguplus"),
-    ei(es, eo, ep, "\u22C2", "\\bigcap"),
-    ei(es, eo, ep, "\u22C3", "\\bigcup"),
-    ei(es, eo, ep, "\u222B", "\\int"),
-    ei(es, eo, ep, "\u222B", "\\intop"),
-    ei(es, eo, ep, "\u222C", "\\iint"),
-    ei(es, eo, ep, "\u222D", "\\iiint"),
-    ei(es, eo, ep, "\u220F", "\\prod"),
-    ei(es, eo, ep, "\u2211", "\\sum"),
-    ei(es, eo, ep, "\u2A02", "\\bigotimes"),
-    ei(es, eo, ep, "\u2A01", "\\bigoplus"),
-    ei(es, eo, ep, "\u2A00", "\\bigodot"),
-    ei(es, eo, ep, "\u222E", "\\oint"),
-    ei(es, eo, ep, "\u222F", "\\oiint"),
-    ei(es, eo, ep, "\u2230", "\\oiiint"),
-    ei(es, eo, ep, "\u2A06", "\\bigsqcup"),
-    ei(es, eo, ep, "\u222B", "\\smallint"),
-    ei(el, eo, ec, "\u2026", "\\textellipsis"),
-    ei(es, eo, ec, "\u2026", "\\mathellipsis"),
-    ei(el, eo, ec, "\u2026", "\\ldots", !0),
-    ei(es, eo, ec, "\u2026", "\\ldots", !0),
-    ei(es, eo, ec, "\u22EF", "\\@cdots", !0),
-    ei(es, eo, ec, "\u22F1", "\\ddots", !0),
-    ei(es, eo, eb, "\u22EE", "\\varvdots"),
-    ei(el, eo, eb, "\u22EE", "\\varvdots"),
-    ei(es, eo, eh, "\u02CA", "\\acute"),
-    ei(es, eo, eh, "\u02CB", "\\grave"),
-    ei(es, eo, eh, "\xa8", "\\ddot"),
-    ei(es, eo, eh, "~", "\\tilde"),
-    ei(es, eo, eh, "\u02C9", "\\bar"),
-    ei(es, eo, eh, "\u02D8", "\\breve"),
-    ei(es, eo, eh, "\u02C7", "\\check"),
-    ei(es, eo, eh, "^", "\\hat"),
-    ei(es, eo, eh, "\u20D7", "\\vec"),
-    ei(es, eo, eh, "\u02D9", "\\dot"),
-    ei(es, eo, eh, "\u02DA", "\\mathring"),
-    ei(es, eo, em, "\uE131", "\\@imath"),
-    ei(es, eo, em, "\uE237", "\\@jmath"),
-    ei(es, eo, eb, "\u0131", "\u0131"),
-    ei(es, eo, eb, "\u0237", "\u0237"),
-    ei(el, eo, eb, "\u0131", "\\i", !0),
-    ei(el, eo, eb, "\u0237", "\\j", !0),
-    ei(el, eo, eb, "\xdf", "\\ss", !0),
-    ei(el, eo, eb, "\xe6", "\\ae", !0),
-    ei(el, eo, eb, "\u0153", "\\oe", !0),
-    ei(el, eo, eb, "\xf8", "\\o", !0),
-    ei(el, eo, eb, "\xc6", "\\AE", !0),
-    ei(el, eo, eb, "\u0152", "\\OE", !0),
-    ei(el, eo, eb, "\xd8", "\\O", !0),
-    ei(el, eo, eh, "\u02CA", "\\'"),
-    ei(el, eo, eh, "\u02CB", "\\`"),
-    ei(el, eo, eh, "\u02C6", "\\^"),
-    ei(el, eo, eh, "\u02DC", "\\~"),
-    ei(el, eo, eh, "\u02C9", "\\="),
-    ei(el, eo, eh, "\u02D8", "\\u"),
-    ei(el, eo, eh, "\u02D9", "\\."),
-    ei(el, eo, eh, "\xb8", "\\c"),
-    ei(el, eo, eh, "\u02DA", "\\r"),
-    ei(el, eo, eh, "\u02C7", "\\v"),
-    ei(el, eo, eh, "\xa8", '\\"'),
-    ei(el, eo, eh, "\u02DD", "\\H"),
-    ei(el, eo, eh, "\u25EF", "\\textcircled"));
+    ei(es, el, "bin", "\u25B3", "\\bigtriangleup"),
+    ei(es, el, "bin", "\u25BD", "\\bigtriangledown"),
+    ei(es, el, "bin", "\u2020", "\\dagger"),
+    ei(es, el, "bin", "\u22C4", "\\diamond"),
+    ei(es, el, "bin", "\u22C6", "\\star"),
+    ei(es, el, "bin", "\u25C3", "\\triangleleft"),
+    ei(es, el, "bin", "\u25B9", "\\triangleright"),
+    ei(es, el, ed, "{", "\\{"),
+    ei(eo, el, eb, "{", "\\{"),
+    ei(eo, el, eb, "{", "\\textbraceleft"),
+    ei(es, el, eu, "}", "\\}"),
+    ei(eo, el, eb, "}", "\\}"),
+    ei(eo, el, eb, "}", "\\textbraceright"),
+    ei(es, el, ed, "{", "\\lbrace"),
+    ei(es, el, eu, "}", "\\rbrace"),
+    ei(es, el, ed, "[", "\\lbrack", !0),
+    ei(eo, el, eb, "[", "\\lbrack", !0),
+    ei(es, el, eu, "]", "\\rbrack", !0),
+    ei(eo, el, eb, "]", "\\rbrack", !0),
+    ei(es, el, ed, "(", "\\lparen", !0),
+    ei(es, el, eu, ")", "\\rparen", !0),
+    ei(eo, el, eb, "<", "\\textless", !0),
+    ei(eo, el, eb, ">", "\\textgreater", !0),
+    ei(es, el, ed, "\u230A", "\\lfloor", !0),
+    ei(es, el, eu, "\u230B", "\\rfloor", !0),
+    ei(es, el, ed, "\u2308", "\\lceil", !0),
+    ei(es, el, eu, "\u2309", "\\rceil", !0),
+    ei(es, el, eb, "\\", "\\backslash"),
+    ei(es, el, eb, "\u2223", "|"),
+    ei(es, el, eb, "\u2223", "\\vert"),
+    ei(eo, el, eb, "|", "\\textbar", !0),
+    ei(es, el, eb, "\u2225", "\\|"),
+    ei(es, el, eb, "\u2225", "\\Vert"),
+    ei(eo, el, eb, "\u2225", "\\textbardbl"),
+    ei(eo, el, eb, "~", "\\textasciitilde"),
+    ei(eo, el, eb, "\\", "\\textbackslash"),
+    ei(eo, el, eb, "^", "\\textasciicircum"),
+    ei(es, el, "rel", "\u2191", "\\uparrow", !0),
+    ei(es, el, "rel", "\u21D1", "\\Uparrow", !0),
+    ei(es, el, "rel", "\u2193", "\\downarrow", !0),
+    ei(es, el, "rel", "\u21D3", "\\Downarrow", !0),
+    ei(es, el, "rel", "\u2195", "\\updownarrow", !0),
+    ei(es, el, "rel", "\u21D5", "\\Updownarrow", !0),
+    ei(es, el, ep, "\u2210", "\\coprod"),
+    ei(es, el, ep, "\u22C1", "\\bigvee"),
+    ei(es, el, ep, "\u22C0", "\\bigwedge"),
+    ei(es, el, ep, "\u2A04", "\\biguplus"),
+    ei(es, el, ep, "\u22C2", "\\bigcap"),
+    ei(es, el, ep, "\u22C3", "\\bigcup"),
+    ei(es, el, ep, "\u222B", "\\int"),
+    ei(es, el, ep, "\u222B", "\\intop"),
+    ei(es, el, ep, "\u222C", "\\iint"),
+    ei(es, el, ep, "\u222D", "\\iiint"),
+    ei(es, el, ep, "\u220F", "\\prod"),
+    ei(es, el, ep, "\u2211", "\\sum"),
+    ei(es, el, ep, "\u2A02", "\\bigotimes"),
+    ei(es, el, ep, "\u2A01", "\\bigoplus"),
+    ei(es, el, ep, "\u2A00", "\\bigodot"),
+    ei(es, el, ep, "\u222E", "\\oint"),
+    ei(es, el, ep, "\u222F", "\\oiint"),
+    ei(es, el, ep, "\u2230", "\\oiiint"),
+    ei(es, el, ep, "\u2A06", "\\bigsqcup"),
+    ei(es, el, ep, "\u222B", "\\smallint"),
+    ei(eo, el, ec, "\u2026", "\\textellipsis"),
+    ei(es, el, ec, "\u2026", "\\mathellipsis"),
+    ei(eo, el, ec, "\u2026", "\\ldots", !0),
+    ei(es, el, ec, "\u2026", "\\ldots", !0),
+    ei(es, el, ec, "\u22EF", "\\@cdots", !0),
+    ei(es, el, ec, "\u22F1", "\\ddots", !0),
+    ei(es, el, eb, "\u22EE", "\\varvdots"),
+    ei(eo, el, eb, "\u22EE", "\\varvdots"),
+    ei(es, el, eh, "\u02CA", "\\acute"),
+    ei(es, el, eh, "\u02CB", "\\grave"),
+    ei(es, el, eh, "\xa8", "\\ddot"),
+    ei(es, el, eh, "~", "\\tilde"),
+    ei(es, el, eh, "\u02C9", "\\bar"),
+    ei(es, el, eh, "\u02D8", "\\breve"),
+    ei(es, el, eh, "\u02C7", "\\check"),
+    ei(es, el, eh, "^", "\\hat"),
+    ei(es, el, eh, "\u20D7", "\\vec"),
+    ei(es, el, eh, "\u02D9", "\\dot"),
+    ei(es, el, eh, "\u02DA", "\\mathring"),
+    ei(es, el, em, "\uE131", "\\@imath"),
+    ei(es, el, em, "\uE237", "\\@jmath"),
+    ei(es, el, eb, "\u0131", "\u0131"),
+    ei(es, el, eb, "\u0237", "\u0237"),
+    ei(eo, el, eb, "\u0131", "\\i", !0),
+    ei(eo, el, eb, "\u0237", "\\j", !0),
+    ei(eo, el, eb, "\xdf", "\\ss", !0),
+    ei(eo, el, eb, "\xe6", "\\ae", !0),
+    ei(eo, el, eb, "\u0153", "\\oe", !0),
+    ei(eo, el, eb, "\xf8", "\\o", !0),
+    ei(eo, el, eb, "\xc6", "\\AE", !0),
+    ei(eo, el, eb, "\u0152", "\\OE", !0),
+    ei(eo, el, eb, "\xd8", "\\O", !0),
+    ei(eo, el, eh, "\u02CA", "\\'"),
+    ei(eo, el, eh, "\u02CB", "\\`"),
+    ei(eo, el, eh, "\u02C6", "\\^"),
+    ei(eo, el, eh, "\u02DC", "\\~"),
+    ei(eo, el, eh, "\u02C9", "\\="),
+    ei(eo, el, eh, "\u02D8", "\\u"),
+    ei(eo, el, eh, "\u02D9", "\\."),
+    ei(eo, el, eh, "\xb8", "\\c"),
+    ei(eo, el, eh, "\u02DA", "\\r"),
+    ei(eo, el, eh, "\u02C7", "\\v"),
+    ei(eo, el, eh, "\xa8", '\\"'),
+    ei(eo, el, eh, "\u02DD", "\\H"),
+    ei(eo, el, eh, "\u25EF", "\\textcircled"));
 var ev = { "--": !0, "---": !0, "``": !0, "''": !0 };
-(ei(el, eo, eb, "\u2013", "--", !0),
-    ei(el, eo, eb, "\u2013", "\\textendash"),
-    ei(el, eo, eb, "\u2014", "---", !0),
-    ei(el, eo, eb, "\u2014", "\\textemdash"),
-    ei(el, eo, eb, "\u2018", "`", !0),
-    ei(el, eo, eb, "\u2018", "\\textquoteleft"),
-    ei(el, eo, eb, "\u2019", "'", !0),
-    ei(el, eo, eb, "\u2019", "\\textquoteright"),
-    ei(el, eo, eb, "\u201C", "``", !0),
-    ei(el, eo, eb, "\u201C", "\\textquotedblleft"),
-    ei(el, eo, eb, "\u201D", "''", !0),
-    ei(el, eo, eb, "\u201D", "\\textquotedblright"),
-    ei(es, eo, eb, "\xb0", "\\degree", !0),
-    ei(el, eo, eb, "\xb0", "\\degree"),
-    ei(el, eo, eb, "\xb0", "\\textdegree", !0),
-    ei(es, eo, eb, "\xa3", "\\pounds"),
-    ei(es, eo, eb, "\xa3", "\\mathsterling", !0),
-    ei(el, eo, eb, "\xa3", "\\pounds"),
-    ei(el, eo, eb, "\xa3", "\\textsterling", !0),
+(ei(eo, el, eb, "\u2013", "--", !0),
+    ei(eo, el, eb, "\u2013", "\\textendash"),
+    ei(eo, el, eb, "\u2014", "---", !0),
+    ei(eo, el, eb, "\u2014", "\\textemdash"),
+    ei(eo, el, eb, "\u2018", "`", !0),
+    ei(eo, el, eb, "\u2018", "\\textquoteleft"),
+    ei(eo, el, eb, "\u2019", "'", !0),
+    ei(eo, el, eb, "\u2019", "\\textquoteright"),
+    ei(eo, el, eb, "\u201C", "``", !0),
+    ei(eo, el, eb, "\u201C", "\\textquotedblleft"),
+    ei(eo, el, eb, "\u201D", "''", !0),
+    ei(eo, el, eb, "\u201D", "\\textquotedblright"),
+    ei(es, el, eb, "\xb0", "\\degree", !0),
+    ei(eo, el, eb, "\xb0", "\\degree"),
+    ei(eo, el, eb, "\xb0", "\\textdegree", !0),
+    ei(es, el, eb, "\xa3", "\\pounds"),
+    ei(es, el, eb, "\xa3", "\\mathsterling", !0),
+    ei(eo, el, eb, "\xa3", "\\pounds"),
+    ei(eo, el, eb, "\xa3", "\\textsterling", !0),
     ei(es, "ams", eb, "\u2720", "\\maltese"),
-    ei(el, "ams", eb, "\u2720", "\\maltese"));
+    ei(eo, "ams", eb, "\u2720", "\\maltese"));
 for (var ex = '0123456789/@."', ey = 0; ey < ex.length; ey++) {
     var ew = ex.charAt(ey);
-    ei(es, eo, eb, ew, ew);
+    ei(es, el, eb, ew, ew);
 }
 for (var ek = '0123456789!@*()-=+";:?/.,', eA = 0; eA < ek.length; eA++) {
     var eC = ek.charAt(eA);
-    ei(el, eo, eb, eC, eC);
+    ei(eo, el, eb, eC, eC);
 }
 for (var eR = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", e_ = 0; e_ < eR.length; e_++) {
     var eD = eR.charAt(e_);
-    (ei(es, eo, em, eD, eD), ei(el, eo, eb, eD, eD));
+    (ei(es, el, em, eD, eD), ei(eo, el, eb, eD, eD));
 }
 (ei(es, "ams", eb, "C", "\u2102"),
-    ei(el, "ams", eb, "C", "\u2102"),
+    ei(eo, "ams", eb, "C", "\u2102"),
     ei(es, "ams", eb, "H", "\u210D"),
-    ei(el, "ams", eb, "H", "\u210D"),
+    ei(eo, "ams", eb, "H", "\u210D"),
     ei(es, "ams", eb, "N", "\u2115"),
-    ei(el, "ams", eb, "N", "\u2115"),
+    ei(eo, "ams", eb, "N", "\u2115"),
     ei(es, "ams", eb, "P", "\u2119"),
-    ei(el, "ams", eb, "P", "\u2119"),
+    ei(eo, "ams", eb, "P", "\u2119"),
     ei(es, "ams", eb, "Q", "\u211A"),
-    ei(el, "ams", eb, "Q", "\u211A"),
+    ei(eo, "ams", eb, "Q", "\u211A"),
     ei(es, "ams", eb, "R", "\u211D"),
-    ei(el, "ams", eb, "R", "\u211D"),
+    ei(eo, "ams", eb, "R", "\u211D"),
     ei(es, "ams", eb, "Z", "\u2124"),
-    ei(el, "ams", eb, "Z", "\u2124"),
-    ei(es, eo, em, "h", "\u210E"),
-    ei(el, eo, em, "h", "\u210E"));
+    ei(eo, "ams", eb, "Z", "\u2124"),
+    ei(es, el, em, "h", "\u210E"),
+    ei(eo, el, em, "h", "\u210E"));
 for (var ez = 0; ez < eR.length; ez++) {
     var eS = eR.charAt(ez);
-    (ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56320 + ez))),
-        ei(el, eo, eb, eS, s),
-        ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56372 + ez))),
-        ei(el, eo, eb, eS, s),
-        ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56424 + ez))),
-        ei(el, eo, eb, eS, s),
-        ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56580 + ez))),
-        ei(el, eo, eb, eS, s),
-        ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56684 + ez))),
-        ei(el, eo, eb, eS, s),
-        ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56736 + ez))),
-        ei(el, eo, eb, eS, s),
-        ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56788 + ez))),
-        ei(el, eo, eb, eS, s),
-        ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56840 + ez))),
-        ei(el, eo, eb, eS, s),
-        ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56944 + ez))),
-        ei(el, eo, eb, eS, s),
+    (ei(es, el, em, eS, (s = String.fromCharCode(55349, 56320 + ez))),
+        ei(eo, el, eb, eS, s),
+        ei(es, el, em, eS, (s = String.fromCharCode(55349, 56372 + ez))),
+        ei(eo, el, eb, eS, s),
+        ei(es, el, em, eS, (s = String.fromCharCode(55349, 56424 + ez))),
+        ei(eo, el, eb, eS, s),
+        ei(es, el, em, eS, (s = String.fromCharCode(55349, 56580 + ez))),
+        ei(eo, el, eb, eS, s),
+        ei(es, el, em, eS, (s = String.fromCharCode(55349, 56684 + ez))),
+        ei(eo, el, eb, eS, s),
+        ei(es, el, em, eS, (s = String.fromCharCode(55349, 56736 + ez))),
+        ei(eo, el, eb, eS, s),
+        ei(es, el, em, eS, (s = String.fromCharCode(55349, 56788 + ez))),
+        ei(eo, el, eb, eS, s),
+        ei(es, el, em, eS, (s = String.fromCharCode(55349, 56840 + ez))),
+        ei(eo, el, eb, eS, s),
+        ei(es, el, em, eS, (s = String.fromCharCode(55349, 56944 + ez))),
+        ei(eo, el, eb, eS, s),
         ez < 26 &&
-            (ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56632 + ez))),
-            ei(el, eo, eb, eS, s),
-            ei(es, eo, em, eS, (s = String.fromCharCode(55349, 56476 + ez))),
-            ei(el, eo, eb, eS, s)));
+            (ei(es, el, em, eS, (s = String.fromCharCode(55349, 56632 + ez))),
+            ei(eo, el, eb, eS, s),
+            ei(es, el, em, eS, (s = String.fromCharCode(55349, 56476 + ez))),
+            ei(eo, el, eb, eS, s)));
 }
-(ei(es, eo, em, "k", (s = String.fromCharCode(55349, 56668))), ei(el, eo, eb, "k", s));
+(ei(es, el, em, "k", (s = String.fromCharCode(55349, 56668))), ei(eo, el, eb, "k", s));
 for (var eM = 0; eM < 10; eM++) {
     var eT = eM.toString();
-    (ei(es, eo, em, eT, (s = String.fromCharCode(55349, 57294 + eM))),
-        ei(el, eo, eb, eT, s),
-        ei(es, eo, em, eT, (s = String.fromCharCode(55349, 57314 + eM))),
-        ei(el, eo, eb, eT, s),
-        ei(es, eo, em, eT, (s = String.fromCharCode(55349, 57324 + eM))),
-        ei(el, eo, eb, eT, s),
-        ei(es, eo, em, eT, (s = String.fromCharCode(55349, 57334 + eM))),
-        ei(el, eo, eb, eT, s));
+    (ei(es, el, em, eT, (s = String.fromCharCode(55349, 57294 + eM))),
+        ei(eo, el, eb, eT, s),
+        ei(es, el, em, eT, (s = String.fromCharCode(55349, 57314 + eM))),
+        ei(eo, el, eb, eT, s),
+        ei(es, el, em, eT, (s = String.fromCharCode(55349, 57324 + eM))),
+        ei(eo, el, eb, eT, s),
+        ei(es, el, em, eT, (s = String.fromCharCode(55349, 57334 + eM))),
+        ei(eo, el, eb, eT, s));
 }
 for (var eE = "\xd0\xde\xfe", eF = 0; eF < eE.length; eF++) {
     var eB = eE.charAt(eF);
-    (ei(es, eo, em, eB, eB), ei(el, eo, eb, eB, eB));
+    (ei(es, el, em, eB, eB), ei(eo, el, eb, eB, eB));
 }
 var eq = { mathClass: "mathbf", textClass: "textbf", font: "Main-Bold" },
     eI = { mathClass: "mathnormal", textClass: "textit", font: "Math-Italic" },
     ej = { mathClass: "boldsymbol", textClass: "boldsymbol", font: "Main-BoldItalic" },
-    eL = { mathClass: "", textClass: "", font: "" },
-    eN = { mathClass: "mathfrak", textClass: "textfrak", font: "Fraktur-Regular" },
-    eO = { mathClass: "mathbb", textClass: "textbb", font: "AMS-Regular" },
+    eO = { mathClass: "", textClass: "", font: "" },
+    eL = { mathClass: "mathfrak", textClass: "textfrak", font: "Fraktur-Regular" },
+    eN = { mathClass: "mathbb", textClass: "textbb", font: "AMS-Regular" },
     eH = { mathClass: "mathboldfrak", textClass: "textboldfrak", font: "Fraktur-Regular" },
     eJ = { mathClass: "mathsf", textClass: "textsf", font: "SansSerif-Regular" },
     eP = { mathClass: "mathboldsf", textClass: "textboldsf", font: "SansSerif-Bold" },
@@ -3808,13 +3808,13 @@ var eq = { mathClass: "mathbf", textClass: "textbf", font: "Main-Bold" },
         ej,
         ej,
         { mathClass: "mathscr", textClass: "textscr", font: "Script-Regular" },
-        eL,
+        eO,
+        eO,
+        eO,
         eL,
         eL,
         eN,
         eN,
-        eO,
-        eO,
         eH,
         eH,
         eJ,
@@ -3823,28 +3823,28 @@ var eq = { mathClass: "mathbf", textClass: "textbf", font: "Main-Bold" },
         eP,
         eU,
         eU,
-        eL,
-        eL,
+        eO,
+        eO,
         e$,
         e$,
     ],
-    eV = [eq, eL, eJ, eP, e$];
+    eV = [eq, eO, eJ, eP, e$];
 function eZ(e) {
     var t = e.strict,
         r = e.errorCode,
         n = e.errorMsg,
         i = e.token,
         s = e.report,
-        l = t;
+        o = t;
     if ("function" == typeof t)
-        if (s) l = t(r, n, i);
+        if (s) o = t(r, n, i);
         else
             try {
-                l = t(r, n, i);
+                o = t(r, n, i);
             } catch (e) {
-                l = "error";
+                o = "error";
             }
-    switch (l) {
+    switch (o) {
         case !0:
         case "error":
             if (!s) return !0;
@@ -3872,11 +3872,11 @@ var eX = function (e, t, r) {
     eG = function (e, t, r, a, n) {
         var i,
             s = eX(e, t, r),
-            l = s.metrics;
-        if (((e = s.value), l)) {
-            var o = l.italic;
-            (("text" === r || (a && "mathit" === a.font)) && (o = 0),
-                (i = new X(e, l.height, l.depth, o, l.skew, l.width, n)));
+            o = s.metrics;
+        if (((e = s.value), o)) {
+            var l = o.italic;
+            (("text" === r || (a && "mathit" === a.font)) && (l = 0),
+                (i = new X(e, o.height, o.depth, l, o.skew, o.width, n)));
         } else
             (eZ({
                 strict: a.strict,
@@ -3901,12 +3901,12 @@ var eX = function (e, t, r) {
             n = e.mode,
             i = e.text,
             s = ["mord"],
-            l = t.font,
-            o = t.fontFamily,
+            o = t.font,
+            l = t.fontFamily,
             h = t.fontWeight,
             u = t.fontShape,
-            c = "math" === n || ("text" === n && !!l),
-            m = c ? l : o,
+            c = "math" === n || ("text" === n && !!o),
+            m = c ? o : l,
             p = "",
             d = "";
         if (55349 === i.charCodeAt(0)) {
@@ -3915,7 +3915,7 @@ var eX = function (e, t, r) {
                 if (119808 <= t && t < 120484) return eW[Math.floor((t - 119808) / 26)];
                 if (120782 <= t && t <= 120831) return eV[Math.floor((t - 120782) / 10)];
                 if (120485 === t || 120486 === t) return eW[0];
-                if (120486 < t && t < 120782) return eL;
+                if (120486 < t && t < 120782) return eO;
                 throw new a("Unsupported character: " + e);
             })(i);
             ((p = f.font), (d = f[n + "Class"]));
@@ -3930,7 +3930,7 @@ var eX = function (e, t, r) {
                             ? { fontName: "Math-BoldItalic", fontClass: "boldsymbol" }
                             : { fontName: "Main-Bold", fontClass: "mathbf" };
                 ((g = v.fontName), (b = [v.fontClass]));
-            } else c ? ((g = tr[l].fontName), (b = [l])) : ((g = tt(o, h, u)), (b = [o, h, u]));
+            } else c ? ((g = tr[o].fontName), (b = [o])) : ((g = tt(l, h, u)), (b = [l, h, u]));
             if (eX(i, g, n).metrics) return eG(i, g, n, t, s.concat(b));
             if (Object.prototype.hasOwnProperty.call(ev, i) && "Typewriter" === g.slice(0, 10)) {
                 for (var x = [], y = 0; y < i.length; y++) x.push(eG(i[y], g, n, t, s.concat(b)));
@@ -3949,7 +3949,7 @@ var eX = function (e, t, r) {
     },
     eQ = (e, t) => {
         if (
-            N(e.classes) !== N(t.classes) ||
+            L(e.classes) !== L(t.classes) ||
             e.skew !== t.skew ||
             e.maxFontSize !== t.maxFontSize ||
             (0 !== e.italic && e.hasClass("mathnormal"))
@@ -3995,7 +3995,7 @@ var eX = function (e, t, r) {
         var a = e4([e], [], t);
         return (
             (a.height = Math.max(r || t.fontMetrics().defaultRuleThickness, t.minRuleThickness)),
-            (a.style.borderBottomWidth = L(a.height)),
+            (a.style.borderBottomWidth = O(a.height)),
             (a.maxFontSize = 1),
             a
         );
@@ -4018,9 +4018,9 @@ var eX = function (e, t, r) {
                 s < r.length;
                 s++
             ) {
-                var l = -r[s].shift - i - r[s].elem.depth,
-                    o = l - (r[s - 1].elem.height + r[s - 1].elem.depth);
-                ((i += l), a.push({ type: "kern", size: o }), a.push(r[s]));
+                var o = -r[s].shift - i - r[s].elem.depth,
+                    l = o - (r[s - 1].elem.height + r[s - 1].elem.depth);
+                ((i += o), a.push({ type: "kern", size: l }), a.push(r[s]));
             }
             return { children: a, depth: n };
         }
@@ -4041,23 +4041,23 @@ var eX = function (e, t, r) {
         return { children: e.children, depth: t };
     },
     e9 = function (e, t) {
-        for (var r, a = e8(e), n = a.children, i = a.depth, s = 0, l = 0; l < n.length; l++) {
-            var o = n[l];
-            if ("elem" === o.type) {
-                var h = o.elem;
+        for (var r, a = e8(e), n = a.children, i = a.depth, s = 0, o = 0; o < n.length; o++) {
+            var l = n[o];
+            if ("elem" === l.type) {
+                var h = l.elem;
                 s = Math.max(s, h.maxFontSize, h.height);
             }
         }
         s += 2;
         var u = e4(["pstrut"], []);
-        u.style.height = L(s);
+        u.style.height = O(s);
         for (var c = [], m = i, p = i, d = i, f = 0; f < n.length; f++) {
             var g = n[f];
             if ("kern" === g.type) d += g.size;
             else {
                 var b = g.elem,
                     v = e4(g.wrapperClasses || [], [u, b], void 0, g.wrapperStyle || {});
-                ((v.style.top = L(-s - d - b.depth)),
+                ((v.style.top = O(-s - d - b.depth)),
                     g.marginLeft && (v.style.marginLeft = g.marginLeft),
                     g.marginRight && (v.style.marginRight = g.marginRight),
                     c.push(v),
@@ -4066,10 +4066,10 @@ var eX = function (e, t, r) {
             ((m = Math.min(m, d)), (p = Math.max(p, d)));
         }
         var x = e4(["vlist"], c);
-        if (((x.style.height = L(p)), m < 0)) {
+        if (((x.style.height = O(p)), m < 0)) {
             var y = e4([], []),
                 w = e4(["vlist"], [y]);
-            w.style.height = L(-m);
+            w.style.height = O(-m);
             var k = e4(["vlist-s"], [new X("\u200B")]);
             r = [e4(["vlist-r"], [x, k]), e4(["vlist-r"], [w])];
         } else r = [e4(["vlist-r"], [x])];
@@ -4079,7 +4079,7 @@ var eX = function (e, t, r) {
     te = (e, t) => {
         var r = e4(["mspace"], [], t),
             a = j(e, t);
-        return ((r.style.marginRight = L(a)), r);
+        return ((r.style.marginRight = O(a)), r);
     },
     tt = (e, t, r) => {
         var a;
@@ -4141,29 +4141,29 @@ var eX = function (e, t, r) {
                 ["katex-overlay"],
                 [
                     new G([new Y(a)], {
-                        width: L(n),
-                        height: L(i),
-                        style: "width:" + L(n),
+                        width: O(n),
+                        height: O(i),
+                        style: "width:" + O(n),
                         viewBox: "0 0 " + 1e3 * n + " " + 1e3 * i,
                         preserveAspectRatio: "xMinYMin",
                     }),
                 ],
                 t,
             );
-        return ((s.height = i), (s.style.height = L(i)), (s.style.width = L(n)), s);
+        return ((s.height = i), (s.style.height = O(i)), (s.style.width = O(n)), s);
     },
     ti = { number: 3, unit: "mu" },
     ts = { number: 4, unit: "mu" },
-    tl = { number: 5, unit: "mu" },
-    to = {
-        mord: { mop: ti, mbin: ts, mrel: tl, minner: ti },
-        mop: { mord: ti, mop: ti, mrel: tl, minner: ti },
+    to = { number: 5, unit: "mu" },
+    tl = {
+        mord: { mop: ti, mbin: ts, mrel: to, minner: ti },
+        mop: { mord: ti, mop: ti, mrel: to, minner: ti },
         mbin: { mord: ts, mop: ts, mopen: ts, minner: ts },
-        mrel: { mord: tl, mop: tl, mopen: tl, minner: tl },
+        mrel: { mord: to, mop: to, mopen: to, minner: to },
         mopen: {},
-        mclose: { mop: ti, mbin: ts, mrel: tl, minner: ti },
-        mpunct: { mord: ti, mop: ti, mrel: tl, mopen: ti, mclose: ti, mpunct: ti, minner: ti },
-        minner: { mord: ti, mop: ti, mbin: ts, mrel: tl, mopen: ti, mpunct: ti, minner: ti },
+        mclose: { mop: ti, mbin: ts, mrel: to, minner: ti },
+        mpunct: { mord: ti, mop: ti, mrel: to, mopen: ti, mclose: ti, mpunct: ti, minner: ti },
+        minner: { mord: ti, mop: ti, mbin: ts, mrel: to, mopen: ti, mpunct: ti, minner: ti },
     },
     th = {
         mord: { mop: ti },
@@ -4212,15 +4212,15 @@ var tf = function (e) {
         for (var n = [], i = 0; i < e.length; i++) {
             var s = tD(e[i], t);
             if (s instanceof F) {
-                var l = s.children;
-                n.push(...l);
+                var o = s.children;
+                n.push(...o);
             } else n.push(s);
         }
         if ((e0(n), !r)) return n;
-        var o = t;
+        var l = t;
         if (1 === e.length) {
             var h = e[0];
-            "sizing" === h.type ? (o = t.havingSize(h.size)) : "styling" === h.type && (o = t.havingStyle(tx[h.style]));
+            "sizing" === h.type ? (l = t.havingSize(h.size)) : "styling" === h.type && (l = t.havingStyle(tx[h.style]));
         }
         var u = e4([a[0] || "leftmost"], [], t),
             c = e4([a[1] || "rightmost"], [], t),
@@ -4252,11 +4252,11 @@ var tf = function (e) {
                                     ? null == (r = th[n])
                                         ? void 0
                                         : r[i]
-                                    : null == (a = to[n])
+                                    : null == (a = tl[n])
                                       ? void 0
                                       : a[i]
                                 : null;
-                    if (s) return te(s, o);
+                    if (s) return te(s, l);
                 },
                 { node: u },
                 c,
@@ -4270,17 +4270,17 @@ var tf = function (e) {
         for (var i = 0; i < e.length; i++) {
             let a;
             var s = e[i],
-                l = tA(s);
-            if (l) {
-                tk(l.children, t, r, null, n);
+                o = tA(s);
+            if (o) {
+                tk(o.children, t, r, null, n);
                 continue;
             }
-            var o = !s.hasClass("mspace");
-            if (o) {
+            var l = !s.hasClass("mspace");
+            if (l) {
                 var h = t(s, r.node);
                 h && (r.insertAfter ? r.insertAfter(h) : (e.unshift(h), i++));
             }
-            (o ? (r.node = s) : n && s.hasClass("katex-newline") && (r.node = e4(["leftmost"])),
+            (l ? (r.node = s) : n && s.hasClass("katex-newline") && (r.node = e4(["leftmost"])),
                 (a = i),
                 (r.insertAfter = (t) => {
                     (e.splice(a + 1, 0, t), i++);
@@ -4326,8 +4326,8 @@ function tz(e, t) {
     var r = e4(["katex-base"], e, t),
         a = e4(["katex-strut"]);
     return (
-        (a.style.height = L(r.height + r.depth)),
-        r.depth && (a.style.verticalAlign = L(-r.depth)),
+        (a.style.height = O(r.height + r.depth)),
+        r.depth && (a.style.verticalAlign = O(-r.depth)),
         r.children.unshift(a),
         r
     );
@@ -4339,18 +4339,18 @@ function tS(e, t) {
     1 === e.length && "tag" === e[0].type && ((n = e[0].tag), (e = e[0].body));
     var i = tw(e, t, "root");
     2 === i.length && i[1].hasClass("katex-tag") && (r = i.pop());
-    for (var s = [], l = [], o = 0; o < i.length; o++)
-        if ((l.push(i[o]), i[o].hasClass("mbin") || i[o].hasClass("mrel") || i[o].hasClass("allowbreak"))) {
-            for (var h = !1; o < i.length - 1 && i[o + 1].hasClass("mspace") && !i[o + 1].hasClass("katex-newline");)
-                (o++, l.push(i[o]), i[o].hasClass("nobreak") && (h = !0));
-            h || (s.push(tz(l, t)), (l = []));
-        } else i[o].hasClass("katex-newline") && (l.pop(), l.length > 0 && (s.push(tz(l, t)), (l = [])), s.push(i[o]));
-    (l.length > 0 && s.push(tz(l, t)),
+    for (var s = [], o = [], l = 0; l < i.length; l++)
+        if ((o.push(i[l]), i[l].hasClass("mbin") || i[l].hasClass("mrel") || i[l].hasClass("allowbreak"))) {
+            for (var h = !1; l < i.length - 1 && i[l + 1].hasClass("mspace") && !i[l + 1].hasClass("katex-newline");)
+                (l++, o.push(i[l]), i[l].hasClass("nobreak") && (h = !0));
+            h || (s.push(tz(o, t)), (o = []));
+        } else i[l].hasClass("katex-newline") && (o.pop(), o.length > 0 && (s.push(tz(o, t)), (o = [])), s.push(i[l]));
+    (o.length > 0 && s.push(tz(o, t)),
         n ? (((a = tz(tw(n, t, !0), t)).classes = ["katex-tag"]), s.push(a)) : r && s.push(r));
     var u = e4(["katex-html"], s);
     if ((u.setAttribute("aria-hidden", "true"), a)) {
         var c = a.children[0];
-        ((c.style.height = L(u.height + u.depth)), u.depth && (c.style.verticalAlign = L(-u.depth)));
+        ((c.style.height = O(u.height + u.depth)), u.depth && (c.style.verticalAlign = O(-u.depth)));
     }
     return u;
 }
@@ -4378,7 +4378,7 @@ class tM {
                 a = t[1];
             e.setAttribute(r, a);
         }
-        this.classes.length > 0 && (e.className = N(this.classes));
+        this.classes.length > 0 && (e.className = L(this.classes));
         for (var n = 0; n < this.children.length; n++)
             if (this.children[n] instanceof tT && this.children[n + 1] instanceof tT) {
                 for (
@@ -4397,7 +4397,7 @@ class tM {
                 a = t[1];
             ((e += " " + r + '="'), (e += c(a)), (e += '"'));
         }
-        (this.classes.length > 0 && (e += ' class ="' + c(N(this.classes)) + '"'), (e += ">"));
+        (this.classes.length > 0 && (e += ' class ="' + c(L(this.classes)) + '"'), (e += ">"));
         for (var n = 0; n < this.children.length; n++) e += this.children[n].toMarkup();
         return e + ("</" + this.type + ">");
     }
@@ -4445,10 +4445,10 @@ class tE {
     toNode() {
         if (this.character) return document.createTextNode(this.character);
         var e = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mspace");
-        return (e.setAttribute("width", L(this.width)), e);
+        return (e.setAttribute("width", O(this.width)), e);
     }
     toMarkup() {
-        return this.character ? "<mtext>" + this.character + "</mtext>" : '<mspace width="' + L(this.width) + '"/>';
+        return this.character ? "<mtext>" + this.character + "</mtext>" : '<mspace width="' + O(this.width) + '"/>';
     }
     toText() {
         return this.character ? this.character : " ";
@@ -4486,7 +4486,7 @@ var tF = new Set(["\\imath", "\\jmath"]),
         mathsf: "sans-serif",
         mathtt: "monospace",
     },
-    tL = (e, t) => {
+    tO = (e, t) => {
         if ("text" === e.mode) {
             if ("texttt" === t.fontFamily) return "monospace";
             else if ("textsf" === t.fontFamily)
@@ -4511,7 +4511,7 @@ var tF = new Set(["\\imath", "\\jmath"]),
         }
         return er(i, tr[r].fontName, a) ? tr[r].variant : null;
     };
-function tN(e) {
+function tL(e) {
     if (!e) return !1;
     if ("mi" === e.type && 1 === e.children.length) {
         var t = e.children[0];
@@ -4528,7 +4528,7 @@ function tN(e) {
     var r = e.children[0];
     return r instanceof tT && "," === r.text;
 }
-var tO = function (e, t, r) {
+var tN = function (e, t, r) {
         if (1 === e.length) {
             var a,
                 n = tJ(e[0], t);
@@ -4541,49 +4541,49 @@ var tO = function (e, t, r) {
             );
         }
         for (var i = [], s = 0; s < e.length; s++) {
-            var l = tJ(e[s], t);
-            if (l instanceof tM && a instanceof tM) {
+            var o = tJ(e[s], t);
+            if (o instanceof tM && a instanceof tM) {
                 if (
-                    "mtext" === l.type &&
+                    "mtext" === o.type &&
                     "mtext" === a.type &&
-                    l.getAttribute("mathvariant") === a.getAttribute("mathvariant")
+                    o.getAttribute("mathvariant") === a.getAttribute("mathvariant")
                 ) {
-                    a.children.push(...l.children);
+                    a.children.push(...o.children);
                     continue;
-                } else if ("mn" === l.type && "mn" === a.type) {
-                    a.children.push(...l.children);
+                } else if ("mn" === o.type && "mn" === a.type) {
+                    a.children.push(...o.children);
                     continue;
-                } else if (tN(l) && "mn" === a.type) {
-                    a.children.push(...l.children);
+                } else if (tL(o) && "mn" === a.type) {
+                    a.children.push(...o.children);
                     continue;
-                } else if ("mn" === l.type && tN(a)) ((l.children = [...a.children, ...l.children]), i.pop());
+                } else if ("mn" === o.type && tL(a)) ((o.children = [...a.children, ...o.children]), i.pop());
                 else if (
-                    ("msup" === l.type || "msub" === l.type) &&
-                    l.children.length >= 1 &&
-                    ("mn" === a.type || tN(a))
+                    ("msup" === o.type || "msub" === o.type) &&
+                    o.children.length >= 1 &&
+                    ("mn" === a.type || tL(a))
                 ) {
-                    var o = l.children[0];
-                    o instanceof tM && "mn" === o.type && ((o.children = [...a.children, ...o.children]), i.pop());
+                    var l = o.children[0];
+                    l instanceof tM && "mn" === l.type && ((l.children = [...a.children, ...l.children]), i.pop());
                 } else if ("mi" === a.type && 1 === a.children.length) {
                     var h = a.children[0];
                     if (
                         h instanceof tT &&
                         "\u0338" === h.text &&
-                        ("mo" === l.type || "mi" === l.type || "mn" === l.type)
+                        ("mo" === o.type || "mi" === o.type || "mn" === o.type)
                     ) {
-                        var u = l.children[0];
+                        var u = o.children[0];
                         u instanceof tT &&
                             u.text.length > 0 &&
                             ((u.text = u.text.slice(0, 1) + "\u0338" + u.text.slice(1)), i.pop());
                     }
                 }
             }
-            (i.push(l), (a = l));
+            (i.push(o), (a = o));
         }
         return i;
     },
     tH = function (e, t, r) {
-        return tI(tO(e, t, r));
+        return tI(tN(e, t, r));
     },
     tJ = function (e, t) {
         if (!e) return new tM("mrow");
@@ -4592,12 +4592,12 @@ var tO = function (e, t, r) {
     };
 function tP(e, t, r, a, n) {
     var i,
-        s = tO(e, r);
+        s = tN(e, r);
     i = 1 === s.length && s[0] instanceof tM && tB.has(s[0].type) ? s[0] : new tM("mrow", s);
-    var l = new tM("annotation", [new tT(t)]);
-    l.setAttribute("encoding", "application/x-tex");
-    var o = new tM("semantics", [i, l]),
-        h = new tM("math", [o]);
+    var o = new tM("annotation", [new tT(t)]);
+    o.setAttribute("encoding", "application/x-tex");
+    var l = new tM("semantics", [i, o]),
+        h = new tM("math", [l]);
     return (
         h.setAttribute("xmlns", "http://www.w3.org/1998/Math/MathML"),
         a && h.setAttribute("display", "block"),
@@ -4874,22 +4874,22 @@ var tZ = (e) =>
                     var n,
                         i,
                         s,
-                        l = "ordgroup" === e.base.type ? e.base.body.length : 1;
-                    if (l > 5)
+                        o = "ordgroup" === e.base.type ? e.base.body.length : 1;
+                    if (o > 5)
                         "widehat" === a || "widecheck" === a
                             ? ((n = 420), (r = 2364), (s = 0.42), (i = a + "4"))
                             : ((n = 312), (r = 2340), (s = 0.34), (i = "tilde4"));
                     else {
-                        var o = [1, 1, 2, 2, 3, 3][l];
+                        var l = [1, 1, 2, 2, 3, 3][o];
                         "widehat" === a || "widecheck" === a
-                            ? ((r = [0, 1062, 2364, 2364, 2364][o]),
-                              (n = [0, 239, 300, 360, 420][o]),
-                              (s = [0, 0.24, 0.3, 0.3, 0.36, 0.42][o]),
-                              (i = a + o))
-                            : ((r = [0, 600, 1033, 2339, 2340][o]),
-                              (n = [0, 260, 286, 306, 312][o]),
-                              (s = [0, 0.26, 0.286, 0.3, 0.306, 0.34][o]),
-                              (i = "tilde" + o));
+                            ? ((r = [0, 1062, 2364, 2364, 2364][l]),
+                              (n = [0, 239, 300, 360, 420][l]),
+                              (s = [0, 0.24, 0.3, 0.3, 0.36, 0.42][l]),
+                              (i = a + l))
+                            : ((r = [0, 600, 1033, 2339, 2340][l]),
+                              (n = [0, 260, 286, 306, 312][l]),
+                              (s = [0, 0.26, 0.286, 0.3, 0.306, 0.34][l]),
+                              (i = "tilde" + l));
                     }
                     return {
                         span: e5(
@@ -4897,7 +4897,7 @@ var tZ = (e) =>
                             [
                                 new G([new Y(i)], {
                                     width: "100%",
-                                    height: L(s),
+                                    height: O(s),
                                     viewBox: "0 0 " + r + " " + n,
                                     preserveAspectRatio: "none",
                                 }),
@@ -4933,38 +4933,38 @@ var tZ = (e) =>
                 for (var v = 0; v < b; v++) {
                     var x = new G([new Y(p[v])], {
                             width: "400em",
-                            height: L(g),
+                            height: O(g),
                             viewBox: "0 0 " + r + " " + f,
                             preserveAspectRatio: u[v] + " slice",
                         }),
                         y = e5([h[v]], [x], t);
                     if (1 === b) return { span: y, minWidth: d, height: g };
-                    ((y.style.height = L(g)), c.push(y));
+                    ((y.style.height = O(g)), c.push(y));
                 }
                 return { span: e4(["katex-stretchy"], c, t), minWidth: d, height: g };
             })(),
             a = r.span,
             n = r.minWidth,
             i = r.height;
-        return ((a.height = i), (a.style.height = L(i)), n > 0 && (a.style.minWidth = L(n)), a);
+        return ((a.height = i), (a.style.height = O(i)), n > 0 && (a.style.minWidth = O(n)), a);
     },
     t4 = function (e, t, r, a, n) {
         var i,
             s = e.height + e.depth + r + a;
         if (/fbox|color|angl/.test(t)) {
             if (((i = e4(["katex-stretchy", t], [], n)), "fbox" === t)) {
-                var l = n.color && n.getColor();
-                l && (i.style.borderColor = l);
+                var o = n.color && n.getColor();
+                o && (i.style.borderColor = o);
             }
         } else {
-            var o = [];
+            var l = [];
             (/^[bx]cancel$/.test(t) &&
-                o.push(new K({ x1: "0", y1: "0", x2: "100%", y2: "100%", "stroke-width": "0.046em" })),
+                l.push(new K({ x1: "0", y1: "0", x2: "100%", y2: "100%", "stroke-width": "0.046em" })),
                 /^x?cancel$/.test(t) &&
-                    o.push(new K({ x1: "0", y1: "100%", x2: "100%", y2: "0", "stroke-width": "0.046em" })),
-                (i = e5([], [new G(o, { width: "100%", height: L(s) })], n)));
+                    l.push(new K({ x1: "0", y1: "100%", x2: "100%", y2: "0", "stroke-width": "0.046em" })),
+                (i = e5([], [new G(l, { width: "100%", height: O(s) })], n)));
         }
-        return ((i.height = s), (i.style.height = L(s)), i);
+        return ((i.height = s), (i.style.height = O(s)), i);
     },
     t5 = new Set(["bin", "close", "inner", "open", "punct", "rel"]),
     t3 = new Set(["accent-token", "mathord", "op-token", "spacing", "textord"]);
@@ -4997,56 +4997,56 @@ var t9 = (e) =>
               : void 0,
     re = (e, t) => {
         e && "supsub" === e.type
-            ? ((l = (o = t6(e.base, "accent")).base),
-              (e.base = l),
+            ? ((o = (l = t6(e.base, "accent")).base),
+              (e.base = o),
               (h = (function (e) {
                   if (e instanceof $) return e;
                   throw Error("Expected span<HtmlDomNode> but got " + String(e) + ".");
               })(tD(e, t))),
-              (e.base = o))
-            : (l = (o = t6(e, "accent")).base);
-        var r = tD(l, t.havingCrampedStyle()),
-            a = o.isShifty && d(l),
+              (e.base = l))
+            : (o = (l = t6(e, "accent")).base);
+        var r = tD(o, t.havingCrampedStyle()),
+            a = l.isShifty && d(o),
             n = 0;
         a && (n = null != (u = null == (c = t9(r)) ? void 0 : c.skew) ? u : 0);
-        var i = "\\c" === o.label,
+        var i = "\\c" === l.label,
             s = i ? r.height + r.depth : Math.min(r.height, t.fontMetrics().xHeight);
-        if (o.isStretchy)
+        if (l.isStretchy)
             f = e9({
                 positionType: "firstBaseline",
                 children: [
                     { type: "elem", elem: r },
                     {
                         type: "elem",
-                        elem: (f = t1(o, t)),
+                        elem: (f = t1(l, t)),
                         wrapperClasses: ["svg-align"],
-                        wrapperStyle: n > 0 ? { width: "calc(100% - " + L(2 * n) + ")", marginLeft: L(2 * n) } : void 0,
+                        wrapperStyle: n > 0 ? { width: "calc(100% - " + O(2 * n) + ")", marginLeft: O(2 * n) } : void 0,
                     },
                 ],
             });
         else {
-            "\\vec" === o.label
+            "\\vec" === l.label
                 ? ((m = tn("vec", t)), (p = ta.vec[1]))
                 : (((m = (function (e) {
                       if (e instanceof X) return e;
                       throw Error("Expected symbolNode but got " + String(e) + ".");
-                  })((m = eK({ type: "textord", mode: o.mode, text: o.label }, t)))).italic = 0),
+                  })((m = eK({ type: "textord", mode: l.mode, text: l.label }, t)))).italic = 0),
                   (p = m.width),
                   i && (s += m.depth));
-            var l,
-                o,
+            var o,
+                l,
                 h,
                 u,
                 c,
                 m,
                 p,
                 f = e4(["accent-body"], [m]),
-                g = "\\textcircled" === o.label;
+                g = "\\textcircled" === l.label;
             g && (f.classes.push("accent-full"), (s = r.height));
             var b = n;
             (g || (b -= p / 2),
-                (f.style.left = L(b)),
-                "\\textcircled" === o.label && (f.style.top = ".2em"),
+                (f.style.left = O(b)),
+                "\\textcircled" === l.label && (f.style.top = ".2em"),
                 (f = e9({
                     positionType: "firstBaseline",
                     children: [
@@ -5228,19 +5228,19 @@ var rr = (e) => {
             n = t.style,
             i = t.havingStyle(n.sup()),
             s = e2(tD(e.body, i, t), t),
-            l = "\\x" === e.label.slice(0, 2) ? "x" : "cd";
-        (s.classes.push(l + "-arrow-pad"),
-            e.below && ((i = t.havingStyle(n.sub())), (r = e2(tD(e.below, i, t), t)).classes.push(l + "-arrow-pad")));
-        var o = t1(e, t),
-            h = -t.fontMetrics().axisHeight + 0.5 * o.height,
-            u = -t.fontMetrics().axisHeight - 0.5 * o.height - 0.111;
+            o = "\\x" === e.label.slice(0, 2) ? "x" : "cd";
+        (s.classes.push(o + "-arrow-pad"),
+            e.below && ((i = t.havingStyle(n.sub())), (r = e2(tD(e.below, i, t), t)).classes.push(o + "-arrow-pad")));
+        var l = t1(e, t),
+            h = -t.fontMetrics().axisHeight + 0.5 * l.height,
+            u = -t.fontMetrics().axisHeight - 0.5 * l.height - 0.111;
         if (((s.depth > 0.25 || "\\xleftequilibrium" === e.label) && (u -= s.depth), r)) {
-            var c = -t.fontMetrics().axisHeight + r.height + 0.5 * o.height + 0.111;
+            var c = -t.fontMetrics().axisHeight + r.height + 0.5 * l.height + 0.111;
             a = e9({
                 positionType: "individualShift",
                 children: [
                     { type: "elem", elem: s, shift: u },
-                    { type: "elem", elem: o, shift: h, wrapperClasses: ["svg-align"] },
+                    { type: "elem", elem: l, shift: h, wrapperClasses: ["svg-align"] },
                     { type: "elem", elem: r, shift: c },
                 ],
             });
@@ -5249,7 +5249,7 @@ var rr = (e) => {
                 positionType: "individualShift",
                 children: [
                     { type: "elem", elem: s, shift: u },
-                    { type: "elem", elem: o, shift: h, wrapperClasses: ["svg-align"] },
+                    { type: "elem", elem: l, shift: h, wrapperClasses: ["svg-align"] },
                 ],
             });
         return e4(["mrel", "x-arrow"], [a], t);
@@ -5281,7 +5281,7 @@ var rr = (e) => {
         },
         mathmlBuilder: function (e, t) {
             var r,
-                a = tO(e.body, t);
+                a = tN(e.body, t);
             return (
                 "minner" === e.mclass
                     ? (r = new tM("mpadded", a))
@@ -5327,7 +5327,7 @@ var ra = (e) => {
                 i = t[1],
                 s = t[0];
             r = "\\stackrel" !== n ? ra(i) : "mrel";
-            var l = {
+            var o = {
                     type: "op",
                     mode: i.mode,
                     limits: !0,
@@ -5337,11 +5337,11 @@ var ra = (e) => {
                     suppressBaseShift: "\\stackrel" !== n,
                     body: tg(i),
                 },
-                o =
+                l =
                     "\\underset" === n
-                        ? { type: "supsub", mode: s.mode, base: l, sub: s }
-                        : { type: "supsub", mode: s.mode, base: l, sup: s };
-            return { type: "mclass", mode: a.mode, mclass: r, body: [o], isCharacterBox: d(o) };
+                        ? { type: "supsub", mode: s.mode, base: o, sub: s }
+                        : { type: "supsub", mode: s.mode, base: o, sup: s };
+            return { type: "mclass", mode: a.mode, mclass: r, body: [l], isCharacterBox: d(l) };
         },
     }),
     tp({
@@ -5356,7 +5356,7 @@ var ra = (e) => {
             return ((a.style.textShadow = "0.02em 0.01em 0.04px"), a);
         },
         mathmlBuilder(e, t) {
-            var r = new tM("mstyle", tO(e.body, t));
+            var r = new tM("mstyle", tN(e.body, t));
             return (r.setAttribute("style", "text-shadow: 0.02em 0.01em 0.04px"), r);
         },
     }));
@@ -5371,7 +5371,7 @@ var rn = {
     },
     ri = () => ({ type: "styling", body: [], mode: "math", style: "display", resetFont: !0 }),
     rs = (e) => "textord" === e.type && "@" === e.text,
-    rl = (e, t) => ("mathord" === e.type || "atom" === e.type) && e.text === t;
+    ro = (e, t) => ("mathord" === e.type || "atom" === e.type) && e.text === t;
 (tp({
     type: "cdlabel",
     names: ["\\\\cdleft", "\\\\cdright"],
@@ -5385,7 +5385,7 @@ var rn = {
         var r = t.havingStyle(t.style.sup()),
             a = e2(tD(e.label, r, t), t);
         return (
-            a.classes.push("cd-label-" + e.side), (a.style.bottom = L(0.8 - a.depth)), (a.height = 0), (a.depth = 0), a
+            a.classes.push("cd-label-" + e.side), (a.style.bottom = O(0.8 - a.depth)), (a.height = 0), (a.depth = 0), a
         );
     },
     mathmlBuilder(e, t) {
@@ -5445,7 +5445,7 @@ var rn = {
         },
         htmlBuilder: (e, t) => e7(tw(e.body, t.withColor(e.color), !1)),
         mathmlBuilder: (e, t) => {
-            var r = new tM("mstyle", tO(e.body, t.withColor(e.color)));
+            var r = new tM("mstyle", tN(e.body, t.withColor(e.color)));
             return (r.setAttribute("mathcolor", e.color), r);
         },
     }),
@@ -5485,18 +5485,18 @@ var rn = {
         },
         htmlBuilder(e, t) {
             var r = e4(["mspace"], [], t);
-            return (e.newLine && (r.classes.push("katex-newline"), e.size && (r.style.marginTop = L(j(e.size, t)))), r);
+            return (e.newLine && (r.classes.push("katex-newline"), e.size && (r.style.marginTop = O(j(e.size, t)))), r);
         },
         mathmlBuilder(e, t) {
             var r = new tM("mspace");
             return (
                 e.newLine &&
-                    (r.setAttribute("linebreak", "newline"), e.size && r.setAttribute("height", L(j(e.size, t)))),
+                    (r.setAttribute("linebreak", "newline"), e.size && r.setAttribute("height", O(j(e.size, t)))),
                 r
             );
         },
     }));
-var ro = {
+var rl = {
         "\\global": "\\global",
         "\\long": "\\\\globallong",
         "\\\\globallong": "\\\\globallong",
@@ -5528,9 +5528,9 @@ var ro = {
             r = e.funcName;
         t.consumeSpaces();
         var n = t.fetch();
-        if (ro[n.text])
+        if (rl[n.text])
             return (
-                ("\\global" === r || "\\\\globallong" === r) && (n.text = ro[n.text]), t6(t.parseFunction(), "internal")
+                ("\\global" === r || "\\\\globallong" === r) && (n.text = rl[n.text]), t6(t.parseFunction(), "internal")
             );
         throw new a("Invalid token after macro prefix", n);
     },
@@ -5548,23 +5548,23 @@ var ro = {
                 i = r.gullet.popToken(),
                 s = i.text;
             if (/^(?:[\\{}$&#^_]|EOF)$/.test(s)) throw new a("Expected a control sequence", i);
-            for (var l = 0, o = [[]]; "{" !== r.gullet.future().text;)
+            for (var o = 0, l = [[]]; "{" !== r.gullet.future().text;)
                 if ("#" === (i = r.gullet.popToken()).text) {
                     if ("{" === r.gullet.future().text) {
-                        ((t = r.gullet.future()), o[l].push("{"));
+                        ((t = r.gullet.future()), l[o].push("{"));
                         break;
                     }
                     if (((i = r.gullet.popToken()), !/^[1-9]$/.test(i.text)))
                         throw new a('Invalid argument number "' + i.text + '"');
-                    if (parseInt(i.text) !== l + 1) throw new a('Argument number "' + i.text + '" out of order');
-                    (l++, o.push([]));
+                    if (parseInt(i.text) !== o + 1) throw new a('Argument number "' + i.text + '" out of order');
+                    (o++, l.push([]));
                 } else if ("EOF" === i.text) throw new a("Expected a macro definition");
-                else o[l].push(i.text);
+                else l[o].push(i.text);
             var h = r.gullet.consumeArg().tokens;
             return (
                 t && h.unshift(t),
                 ("\\edef" === n || "\\xdef" === n) && (h = r.gullet.expandTokens(h)).reverse(),
-                r.gullet.macros.set(s, { tokens: h, numArgs: l, delimiters: o }, n === ro[n]),
+                r.gullet.macros.set(s, { tokens: h, numArgs: o, delimiters: l }, n === rl[n]),
                 { type: "internal", mode: r.mode }
             );
         },
@@ -5623,7 +5623,7 @@ var rc = function (e, t, r) {
     rp = function (e, t, r) {
         var a = t.havingBaseStyle(r),
             n = (1 - t.sizeMultiplier / a.sizeMultiplier) * t.fontMetrics().axisHeight;
-        (e.classes.push("delimcenter"), (e.style.top = L(n)), (e.height -= n), (e.depth += n));
+        (e.classes.push("delimcenter"), (e.style.top = O(n)), (e.height -= n), (e.depth += n));
     },
     rd = function (e, t, r, a, n, i) {
         var s = rm(eG(e, "Main-Regular", n, a), t, a, i);
@@ -5631,8 +5631,8 @@ var rc = function (e, t, r) {
     },
     rf = function (e, t, r, a, n, i) {
         var s = eG(e, "Size" + t + "-Regular", n, a),
-            l = rm(e4(["delimsizing", "size" + t], [s], a), R.TEXT, a, i);
-        return (r && rp(l, a, R.TEXT), l);
+            o = rm(e4(["delimsizing", "size" + t], [s], a), R.TEXT, a, i);
+        return (r && rp(o, a, R.TEXT), o);
     },
     rg = function (e, t, r, a) {
         return {
@@ -5651,135 +5651,135 @@ var rc = function (e, t, r) {
                 [],
                 [
                     new G([new Y("inner", M(e, Math.round(1e3 * t)))], {
-                        width: L(a),
-                        height: L(t),
-                        style: "width:" + L(a),
+                        width: O(a),
+                        height: O(t),
+                        style: "width:" + O(a),
                         viewBox: "0 0 " + 1e3 * a + " " + Math.round(1e3 * t),
                         preserveAspectRatio: "xMinYMin",
                     }),
                 ],
                 r,
             );
-        return ((n.height = t), (n.style.height = L(t)), (n.style.width = L(a)), { type: "elem", elem: n });
+        return ((n.height = t), (n.style.height = O(t)), (n.style.width = O(a)), { type: "elem", elem: n });
     },
     rv = { type: "kern", size: -0.008 },
     rx = new Set(["|", "\\lvert", "\\rvert", "\\vert"]),
     ry = new Set(["\\|", "\\lVert", "\\rVert", "\\Vert"]),
     rw = function (e, t, r, a, n, i) {
         var s,
-            l,
             o,
+            l,
             h,
             u = "",
             c = 0;
-        ((s = o = h = e), (l = null));
+        ((s = l = h = e), (o = null));
         var m = "Size1-Regular";
         "\\uparrow" === e
-            ? (o = h = "\u23D0")
+            ? (l = h = "\u23D0")
             : "\\Uparrow" === e
-              ? (o = h = "\u2016")
+              ? (l = h = "\u2016")
               : "\\downarrow" === e
-                ? (s = o = "\u23D0")
+                ? (s = l = "\u23D0")
                 : "\\Downarrow" === e
-                  ? (s = o = "\u2016")
+                  ? (s = l = "\u2016")
                   : "\\updownarrow" === e
-                    ? ((s = "\\uparrow"), (o = "\u23D0"), (h = "\\downarrow"))
+                    ? ((s = "\\uparrow"), (l = "\u23D0"), (h = "\\downarrow"))
                     : "\\Updownarrow" === e
-                      ? ((s = "\\Uparrow"), (o = "\u2016"), (h = "\\Downarrow"))
+                      ? ((s = "\\Uparrow"), (l = "\u2016"), (h = "\\Downarrow"))
                       : rx.has(e)
-                        ? ((o = "\u2223"), (u = "vert"), (c = 333))
+                        ? ((l = "\u2223"), (u = "vert"), (c = 333))
                         : ry.has(e)
-                          ? ((o = "\u2225"), (u = "doublevert"), (c = 556))
+                          ? ((l = "\u2225"), (u = "doublevert"), (c = 556))
                           : "[" === e || "\\lbrack" === e
                             ? ((s = "\u23A1"),
-                              (o = "\u23A2"),
+                              (l = "\u23A2"),
                               (h = "\u23A3"),
                               (m = "Size4-Regular"),
                               (u = "lbrack"),
                               (c = 667))
                             : "]" === e || "\\rbrack" === e
                               ? ((s = "\u23A4"),
-                                (o = "\u23A5"),
+                                (l = "\u23A5"),
                                 (h = "\u23A6"),
                                 (m = "Size4-Regular"),
                                 (u = "rbrack"),
                                 (c = 667))
                               : "\\lfloor" === e || "\u230A" === e
-                                ? ((o = s = "\u23A2"), (h = "\u23A3"), (m = "Size4-Regular"), (u = "lfloor"), (c = 667))
+                                ? ((l = s = "\u23A2"), (h = "\u23A3"), (m = "Size4-Regular"), (u = "lfloor"), (c = 667))
                                 : "\\lceil" === e || "\u2308" === e
                                   ? ((s = "\u23A1"),
-                                    (o = h = "\u23A2"),
+                                    (l = h = "\u23A2"),
                                     (m = "Size4-Regular"),
                                     (u = "lceil"),
                                     (c = 667))
                                   : "\\rfloor" === e || "\u230B" === e
-                                    ? ((o = s = "\u23A5"),
+                                    ? ((l = s = "\u23A5"),
                                       (h = "\u23A6"),
                                       (m = "Size4-Regular"),
                                       (u = "rfloor"),
                                       (c = 667))
                                     : "\\rceil" === e || "\u2309" === e
                                       ? ((s = "\u23A4"),
-                                        (o = h = "\u23A5"),
+                                        (l = h = "\u23A5"),
                                         (m = "Size4-Regular"),
                                         (u = "rceil"),
                                         (c = 667))
                                       : "(" === e || "\\lparen" === e
                                         ? ((s = "\u239B"),
-                                          (o = "\u239C"),
+                                          (l = "\u239C"),
                                           (h = "\u239D"),
                                           (m = "Size4-Regular"),
                                           (u = "lparen"),
                                           (c = 875))
                                         : ")" === e || "\\rparen" === e
                                           ? ((s = "\u239E"),
-                                            (o = "\u239F"),
+                                            (l = "\u239F"),
                                             (h = "\u23A0"),
                                             (m = "Size4-Regular"),
                                             (u = "rparen"),
                                             (c = 875))
                                           : "\\{" === e || "\\lbrace" === e
                                             ? ((s = "\u23A7"),
-                                              (l = "\u23A8"),
+                                              (o = "\u23A8"),
                                               (h = "\u23A9"),
-                                              (o = "\u23AA"),
+                                              (l = "\u23AA"),
                                               (m = "Size4-Regular"))
                                             : "\\}" === e || "\\rbrace" === e
                                               ? ((s = "\u23AB"),
-                                                (l = "\u23AC"),
+                                                (o = "\u23AC"),
                                                 (h = "\u23AD"),
-                                                (o = "\u23AA"),
+                                                (l = "\u23AA"),
                                                 (m = "Size4-Regular"))
                                               : "\\lgroup" === e || "\u27EE" === e
                                                 ? ((s = "\u23A7"),
                                                   (h = "\u23A9"),
-                                                  (o = "\u23AA"),
+                                                  (l = "\u23AA"),
                                                   (m = "Size4-Regular"))
                                                 : "\\rgroup" === e || "\u27EF" === e
                                                   ? ((s = "\u23AB"),
                                                     (h = "\u23AD"),
-                                                    (o = "\u23AA"),
+                                                    (l = "\u23AA"),
                                                     (m = "Size4-Regular"))
                                                   : "\\lmoustache" === e || "\u23B0" === e
                                                     ? ((s = "\u23A7"),
                                                       (h = "\u23AD"),
-                                                      (o = "\u23AA"),
+                                                      (l = "\u23AA"),
                                                       (m = "Size4-Regular"))
                                                     : ("\\rmoustache" === e || "\u23B1" === e) &&
                                                       ((s = "\u23AB"),
                                                       (h = "\u23A9"),
-                                                      (o = "\u23AA"),
+                                                      (l = "\u23AA"),
                                                       (m = "Size4-Regular"));
         var p = rc(s, m, n),
             d = p.height + p.depth,
-            f = rc(o, m, n),
+            f = rc(l, m, n),
             g = f.height + f.depth,
             b = rc(h, m, n),
             v = b.height + b.depth,
             x = 0,
             y = 1;
-        if (null !== l) {
-            var w = rc(l, m, n);
+        if (null !== o) {
+            var w = rc(o, m, n);
             ((x = w.height + w.depth), (y = 2));
         }
         var k = d + v + x,
@@ -5793,15 +5793,15 @@ var rc = function (e, t, r) {
             var S = Math.round(1e3 * C),
                 M = E(u, Math.round(1e3 * (C - d - v))),
                 T = new Y(u, M),
-                F = L(c / 1e3),
-                B = L(S / 1e3),
+                F = O(c / 1e3),
+                B = O(S / 1e3),
                 q = e5([], [new G([T], { width: F, height: B, viewBox: "0 0 " + c + " " + S })], a);
             ((q.height = S / 1e3), (q.style.width = F), (q.style.height = B), z.push({ type: "elem", elem: q }));
         } else {
-            if ((z.push(rg(h, m, n, a)), z.push(rv), null === l)) z.push(rb(o, C - d - v + 0.016, a));
+            if ((z.push(rg(h, m, n, a)), z.push(rv), null === o)) z.push(rb(l, C - d - v + 0.016, a));
             else {
                 var I = (C - d - v - x) / 2 + 0.016;
-                (z.push(rb(o, I, a)), z.push(rv), z.push(rg(l, m, n, a)), z.push(rv), z.push(rb(o, I, a)));
+                (z.push(rb(l, I, a)), z.push(rv), z.push(rg(o, m, n, a)), z.push(rv), z.push(rb(l, I, a)));
             }
             (z.push(rv), z.push(rg(s, m, n, a)));
         }
@@ -5820,7 +5820,7 @@ var rc = function (e, t, r) {
             [
                 new G([new Y(e, i)], {
                     width: "400em",
-                    height: L(t),
+                    height: O(t),
                     viewBox: "0 0 400000 " + r,
                     preserveAspectRatio: "xMinYMin slice",
                 }),
@@ -5834,30 +5834,30 @@ var rc = function (e, t, r) {
             n,
             i,
             s,
-            l = t.havingBaseSizing(),
-            o = rF("\\surd", e * l.sizeMultiplier, rT, l),
-            h = l.sizeMultiplier,
+            o = t.havingBaseSizing(),
+            l = rF("\\surd", e * o.sizeMultiplier, rT, o),
+            h = o.sizeMultiplier,
             u = Math.max(0, t.minRuleThickness - t.fontMetrics().sqrtRuleThickness);
         return (
-            "small" === o.type
+            "small" === l.type
                 ? ((i = 1e3 + 1e3 * u + 80),
                   e < 1 ? (h = 1) : e < 1.4 && (h = 0.7),
                   (a = (1 + u + 0.08) / h),
                   (n = (1 + u) / h),
                   ((r = rk("sqrtMain", a, i, u, t)).style.minWidth = "0.853em"),
                   (s = 0.833 / h))
-                : "large" === o.type
-                  ? ((i = 1080 * rD[o.size]),
-                    (n = (rD[o.size] + u) / h),
-                    (a = (rD[o.size] + u + 0.08) / h),
-                    ((r = rk("sqrtSize" + o.size, a, i, u, t)).style.minWidth = "1.02em"),
+                : "large" === l.type
+                  ? ((i = 1080 * rD[l.size]),
+                    (n = (rD[l.size] + u) / h),
+                    (a = (rD[l.size] + u + 0.08) / h),
+                    ((r = rk("sqrtSize" + l.size, a, i, u, t)).style.minWidth = "1.02em"),
                     (s = 1 / h))
                   : ((a = e + u + 0.08),
                     (n = e + u),
                     ((r = rk("sqrtTall", a, (i = Math.floor(1e3 * e + u) + 80), u, t)).style.minWidth = "0.742em"),
                     (s = 1.056)),
             (r.height = n),
-            (r.style.height = L(a)),
+            (r.style.height = O(a)),
             { span: r, advanceWidth: s, ruleWidth: (t.fontMetrics().sqrtRuleThickness + u) * h }
         );
     },
@@ -5956,9 +5956,9 @@ var rc = function (e, t, r) {
         for (var n = Math.min(2, 3 - a.style.size), i = n; i < r.length; i++) {
             var s = r[i];
             if ("stack" === s.type) break;
-            var l = rc(e, rE(s), "math"),
-                o = l.height + l.depth;
-            if (("small" === s.type && (o *= a.havingBaseStyle(s.style).sizeMultiplier), o > t)) return s;
+            var o = rc(e, rE(s), "math"),
+                l = o.height + o.depth;
+            if (("small" === s.type && (l *= a.havingBaseStyle(s.style).sizeMultiplier), l > t)) return s;
         }
         return r[r.length - 1];
     },
@@ -5967,18 +5967,18 @@ var rc = function (e, t, r) {
             ? (e = "\\langle")
             : (">" === e || "\\gt" === e || "\u27E9" === e) && (e = "\\rangle");
         var s = r_.has(e) ? rS : rC.has(e) ? rT : rM,
-            l = rF(e, t, s, a);
-        return "small" === l.type
-            ? rd(e, l.style, r, a, n, i)
-            : "large" === l.type
-              ? rf(e, l.size, r, a, n, i)
+            o = rF(e, t, s, a);
+        return "small" === o.type
+            ? rd(e, o.style, r, a, n, i)
+            : "large" === o.type
+              ? rf(e, o.size, r, a, n, i)
               : rw(e, t, r, a, n, i);
     },
     rq = function (e, t, r, a, n, i) {
         var s = a.fontMetrics().axisHeight * a.sizeMultiplier,
-            l = 5 / a.fontMetrics().ptPerEm,
-            o = Math.max(t - s, r + s);
-        return rB(e, Math.max((o / 500) * 901, 2 * o - l), !0, a, n, i);
+            o = 5 / a.fontMetrics().ptPerEm,
+            l = Math.max(t - s, r + s);
+        return rB(e, Math.max((l / 500) * 901, 2 * l - o), !0, a, n, i);
     },
     rI = {
         "\\bigl": { mclass: "mopen", size: 1 },
@@ -6053,16 +6053,16 @@ var rc = function (e, t, r) {
         "\\Updownarrow",
         ".",
     ]);
-function rL(e) {
+function rO(e) {
     return "isMiddle" in e;
 }
-function rN(e, t) {
+function rL(e, t) {
     var r = t2(e);
     if (r && rj.has(r.text)) return r;
     if (r) throw new a("Invalid delimiter '" + r.text + "' after '" + t.funcName + "'", e);
     throw new a("Invalid delimiter type '" + e.type + "'", e);
 }
-function rO(e) {
+function rN(e) {
     if (!e.body) throw Error("Bug: The leftright ParseNode wasn't fully parsed.");
 }
 (tp({
@@ -6088,7 +6088,7 @@ function rO(e) {
     numArgs: 1,
     argTypes: ["primitive"],
     handler: (e, t) => {
-        var r = rN(tf(t[0]), e);
+        var r = rL(tf(t[0]), e);
         return {
             type: "delimsizing",
             mode: e.parser.mode,
@@ -6106,7 +6106,7 @@ function rO(e) {
             ? r.setAttribute("fence", "true")
             : r.setAttribute("fence", "false"),
             r.setAttribute("stretchy", "true"));
-        var a = L(rD[e.size]);
+        var a = O(rD[e.size]);
         return (r.setAttribute("minsize", a), r.setAttribute("maxsize", a), r);
     },
 }),
@@ -6118,7 +6118,7 @@ function rO(e) {
         handler: (e, t) => {
             var r = e.parser.gullet.macros.get("\\current@color");
             if (r && "string" != typeof r) throw new a("\\current@color set to non-string in \\right");
-            return { type: "leftright-right", mode: e.parser.mode, delim: rN(t[0], e).text, color: r };
+            return { type: "leftright-right", mode: e.parser.mode, delim: rL(t[0], e).text, color: r };
         },
     }),
     tp({
@@ -6127,7 +6127,7 @@ function rO(e) {
         numArgs: 1,
         primitive: !0,
         handler: (e, t) => {
-            var r = rN(t[0], e),
+            var r = rL(t[0], e),
                 a = e.parser;
             ++a.leftrightDepth;
             var n = a.parseExpression(!1);
@@ -6136,19 +6136,19 @@ function rO(e) {
             return { type: "leftright", mode: a.mode, body: n, left: r.text, right: i.delim, rightColor: i.color };
         },
         htmlBuilder: (e, t) => {
-            rO(e);
-            for (var r, a, n = tw(e.body, t, !0, ["mopen", "mclose"]), i = 0, s = 0, l = !1, o = 0; o < n.length; o++)
-                rL(n[o]) ? (l = !0) : ((i = Math.max(n[o].height, i)), (s = Math.max(n[o].depth, s)));
+            rN(e);
+            for (var r, a, n = tw(e.body, t, !0, ["mopen", "mclose"]), i = 0, s = 0, o = !1, l = 0; l < n.length; l++)
+                rO(n[l]) ? (o = !0) : ((i = Math.max(n[l].height, i)), (s = Math.max(n[l].depth, s)));
             if (
                 ((i *= t.sizeMultiplier),
                 (s *= t.sizeMultiplier),
                 (r = "." === e.left ? t_(t, ["mopen"]) : rq(e.left, i, s, t, e.mode, ["mopen"])),
                 n.unshift(r),
-                l)
+                o)
             )
                 for (var h = 1; h < n.length; h++) {
                     var u = n[h];
-                    if (rL(u)) {
+                    if (rO(u)) {
                         var c = u.isMiddle;
                         n[h] = rq(c.delim, i, s, c.options, e.mode, []);
                     }
@@ -6161,8 +6161,8 @@ function rO(e) {
             return (n.push(a), e4(["minner"], n, t));
         },
         mathmlBuilder: (e, t) => {
-            rO(e);
-            var r = tO(e.body, t);
+            rN(e);
+            var r = tN(e.body, t);
             if ("." !== e.left) {
                 var a = new tM("mo", [tq(e.left, e.mode)]);
                 (a.setAttribute("fence", "true"), r.unshift(a));
@@ -6180,7 +6180,7 @@ function rO(e) {
         numArgs: 1,
         primitive: !0,
         handler: (e, t) => {
-            var r = rN(t[0], e);
+            var r = rL(t[0], e);
             if (!e.parser.leftrightDepth) throw new a("\\middle without preceding \\left", r);
             return { type: "middle", mode: e.parser.mode, delim: r.text };
         },
@@ -6226,11 +6226,11 @@ function rO(e) {
                 (((c = e4(["katex-stretchy", "katex-sout"])).height = t.fontMetrics().defaultRuleThickness / i),
                     (m = -0.5 * t.fontMetrics().xHeight));
             else if ("phase" === n) {
-                var l = j({ number: 0.6, unit: "pt" }, t),
-                    o = j({ number: 0.35, unit: "ex" }, t);
+                var o = j({ number: 0.6, unit: "pt" }, t),
+                    l = j({ number: 0.35, unit: "ex" }, t);
                 i /= t.havingBaseSizing().sizeMultiplier;
-                var h = a.height + a.depth + l + o;
-                a.style.paddingLeft = L(h / 2 + l);
+                var h = a.height + a.depth + o + l;
+                a.style.paddingLeft = O(h / 2 + o);
                 var u = Math.floor(1e3 * h * i);
                 (((c = e5(
                     ["hide-tail"],
@@ -6244,15 +6244,15 @@ function rO(e) {
                             ],
                             {
                                 width: "400em",
-                                height: L(u / 1e3),
+                                height: O(u / 1e3),
                                 viewBox: "0 0 400000 " + u,
                                 preserveAspectRatio: "xMinYMin slice",
                             },
                         ),
                     ],
                     t,
-                )).style.height = L(h)),
-                    (m = a.depth + l + o));
+                )).style.height = O(h)),
+                    (m = a.depth + o + l));
             } else {
                 /cancel/.test(n)
                     ? s || a.classes.push("cancel-pad")
@@ -6273,10 +6273,10 @@ function rO(e) {
                       : (f = p = 0.2 * !!s),
                     (c = t4(a, n, p, f, t)),
                     /fbox|boxed|fcolorbox/.test(n)
-                        ? ((c.style.borderStyle = "solid"), (c.style.borderWidth = L(g)))
+                        ? ((c.style.borderStyle = "solid"), (c.style.borderWidth = O(g)))
                         : "angl" === n &&
                           0.049 !== g &&
-                          ((c.style.borderTopWidth = L(g)), (c.style.borderRightWidth = L(g))),
+                          ((c.style.borderTopWidth = O(g)), (c.style.borderRightWidth = O(g))),
                     (m = a.depth + f),
                     e.backgroundColor &&
                         ((c.style.backgroundColor = e.backgroundColor),
@@ -6340,7 +6340,7 @@ function rO(e) {
                         "\\fcolorbox" === e.label)
                     ) {
                         var n = Math.max(t.fontMetrics().fboxrule, t.minRuleThickness);
-                        a.setAttribute("style", "border: " + L(n) + " solid " + e.borderColor);
+                        a.setAttribute("style", "border: " + O(n) + " solid " + e.borderColor);
                     }
                     break;
                 case "\\xcancel":
@@ -6360,8 +6360,8 @@ function rO(e) {
                 n = e.funcName,
                 i = t6(t[0], "color-token").color,
                 s = t6(t[1], "color-token").color,
-                l = t[2];
-            return { type: "enclose", mode: a.mode, label: n, backgroundColor: s, borderColor: i, body: l };
+                o = t[2];
+            return { type: "enclose", mode: a.mode, label: n, backgroundColor: s, borderColor: i, body: o };
         },
     }),
     tp({
@@ -6419,12 +6419,12 @@ function rJ(e) {
             n = e.handler,
             i = e.htmlBuilder,
             s = e.mathmlBuilder,
-            l = { type: t, numArgs: a.numArgs || 0, allowedInText: !1, numOptionalArgs: 0, handler: n },
-            o = 0;
-        o < r.length;
-        ++o
+            o = { type: t, numArgs: a.numArgs || 0, allowedInText: !1, numOptionalArgs: 0, handler: n },
+            l = 0;
+        l < r.length;
+        ++l
     )
-        rH[r[o]] = l;
+        rH[r[l]] = o;
     (i && (tc[t] = i), s && (tm[t] = s));
 }
 var rP = {};
@@ -6480,17 +6480,17 @@ function rG(e, t, r) {
     var n = t.hskipBeforeAndAfter,
         i = t.addJot,
         s = t.cols,
-        l = t.arraystretch,
-        o = t.colSeparationType,
+        o = t.arraystretch,
+        l = t.colSeparationType,
         h = t.autoTag,
         u = t.singleRow,
         c = t.emptySingleRow,
         m = t.maxNumCols,
         p = t.leqno;
-    if ((e.gullet.beginGroup(), u || e.gullet.macros.set("\\cr", "\\\\\\relax"), !l)) {
+    if ((e.gullet.beginGroup(), u || e.gullet.macros.set("\\cr", "\\\\\\relax"), !o)) {
         var d = e.gullet.expandMacroAsText("\\arraystretch");
-        if (null == d) l = 1;
-        else if (!(l = parseFloat(d)) || l < 0) throw new a("Invalid \\arraystretch: " + d);
+        if (null == d) o = 1;
+        else if (!(o = parseFloat(d)) || o < 0) throw new a("Invalid \\arraystretch: " + d);
     }
     e.gullet.beginGroup();
     var f = [],
@@ -6515,7 +6515,7 @@ function rG(e, t, r) {
         var C = e.fetch().text;
         if ("&" === C) {
             if (m && f.length === m)
-                if (u || o) throw new a("Too many tab characters: &", e.nextToken);
+                if (u || l) throw new a("Too many tab characters: &", e.nextToken);
                 else
                     eZ({
                         strict: e.settings.strict,
@@ -6556,13 +6556,13 @@ function rG(e, t, r) {
             type: "array",
             mode: e.mode,
             addJot: i,
-            arraystretch: l,
+            arraystretch: o,
             body: g,
             cols: s,
             rowGaps: b,
             hskipBeforeAndAfter: n,
             hLinesBeforeRow: v,
-            colSeparationType: o,
+            colSeparationType: l,
             tags: x,
             leqno: p,
         }
@@ -6576,8 +6576,8 @@ var rK = function (e, t) {
             n = e.hLinesBeforeRow,
             i = 0,
             s = Array(r),
-            l = [],
-            o = Math.max(t.fontMetrics().arrayRuleWidth, t.minRuleThickness),
+            o = [],
+            l = Math.max(t.fontMetrics().arrayRuleWidth, t.minRuleThickness),
             h = 1 / t.fontMetrics().ptPerEm,
             u = 5 * h;
         e.colSeparationType &&
@@ -6590,7 +6590,7 @@ var rK = function (e, t) {
             f = 0.3 * p,
             g = 0;
         function b(e) {
-            for (var t = 0; t < e.length; ++t) (t > 0 && (g += 0.25), l.push({ pos: g, isDashed: e[t] }));
+            for (var t = 0; t < e.length; ++t) (t > 0 && (g += 0.25), o.push({ pos: g, isDashed: e[t] }));
         }
         for (b(n[0]), B = 0; B < e.body.length; ++B) {
             var v = e.body[B],
@@ -6628,31 +6628,31 @@ var rK = function (e, t) {
                     (F.height = M.height),
                     S.push({ type: "elem", elem: F, shift: T }));
             }
-        for (q = 0, N = 0; q < i || N < D.length; ++q, ++N) {
+        for (q = 0, L = 0; q < i || L < D.length; ++q, ++L) {
             for (
-                var B, q, I, N, O, H, J, P, U, $, W = D[N], V = !0;
+                var B, q, I, L, N, H, J, P, U, $, W = D[L], V = !0;
                 (null == (H = W) ? void 0 : H.type) === "separator";
             ) {
                 if (
-                    (V || (((I = e4(["arraycolsep"], [])).style.width = L(t.fontMetrics().doubleRuleSep)), z.push(I)),
+                    (V || (((I = e4(["arraycolsep"], [])).style.width = O(t.fontMetrics().doubleRuleSep)), z.push(I)),
                     "|" === W.separator || ":" === W.separator)
                 ) {
                     var Z = "|" === W.separator ? "solid" : "dashed",
                         X = e4(["vertical-separator"], [], t);
-                    ((X.style.height = L(g)),
-                        (X.style.borderRightWidth = L(o)),
+                    ((X.style.height = O(g)),
+                        (X.style.borderRightWidth = O(l)),
                         (X.style.borderRightStyle = Z),
-                        (X.style.margin = "0 " + L(-o / 2)));
+                        (X.style.margin = "0 " + O(-l / 2)));
                     var G = g - _;
-                    (G && (X.style.verticalAlign = L(-G)), z.push(X));
+                    (G && (X.style.verticalAlign = O(-G)), z.push(X));
                 } else throw new a("Invalid separator type: " + W.separator);
-                ((W = D[++N]), (V = !1));
+                ((W = D[++L]), (V = !1));
             }
             if (!(q >= i)) {
                 var Y = void 0;
                 (q > 0 || e.hskipBeforeAndAfter) &&
                     0 !== (Y = null != (J = null == (P = W) ? void 0 : P.pregap) ? J : u) &&
-                    (((I = e4(["arraycolsep"], [])).style.width = L(Y)), z.push(I));
+                    (((I = e4(["arraycolsep"], [])).style.width = O(Y)), z.push(I));
                 var K = [];
                 for (B = 0; B < r; ++B) {
                     var Q = s[B],
@@ -6663,28 +6663,28 @@ var rK = function (e, t) {
                     }
                 }
                 var er = e9({ positionType: "individualShift", children: K }),
-                    ea = e4(["col-align-" + ((null == (O = W) ? void 0 : O.align) || "c")], [er]);
+                    ea = e4(["col-align-" + ((null == (N = W) ? void 0 : N.align) || "c")], [er]);
                 (z.push(ea),
                     (q < i - 1 || e.hskipBeforeAndAfter) &&
                         0 !== (Y = null != (U = null == ($ = W) ? void 0 : $.postgap) ? U : u) &&
-                        (((I = e4(["arraycolsep"], [])).style.width = L(Y)), z.push(I)));
+                        (((I = e4(["arraycolsep"], [])).style.width = O(Y)), z.push(I)));
             }
         }
         var en = e4(["mtable"], z);
-        if (l.length > 0) {
+        if (o.length > 0) {
             for (
-                var ei = e3("katex-hline", t, o),
-                    es = e3("katex-hdashline", t, o),
-                    el = [{ type: "elem", elem: en, shift: 0 }];
-                l.length > 0;
+                var ei = e3("katex-hline", t, l),
+                    es = e3("katex-hdashline", t, l),
+                    eo = [{ type: "elem", elem: en, shift: 0 }];
+                o.length > 0;
             ) {
-                var eo = l.pop(),
-                    eh = eo.pos - _;
-                eo.isDashed
-                    ? el.push({ type: "elem", elem: es, shift: eh })
-                    : el.push({ type: "elem", elem: ei, shift: eh });
+                var el = o.pop(),
+                    eh = el.pos - _;
+                el.isDashed
+                    ? eo.push({ type: "elem", elem: es, shift: eh })
+                    : eo.push({ type: "elem", elem: ei, shift: eh });
             }
-            en = e9({ positionType: "individualShift", children: el });
+            en = e9({ positionType: "individualShift", children: eo });
         }
         return 0 === S.length
             ? e4(["mord"], [en], t)
@@ -6697,13 +6697,13 @@ var rK = function (e, t) {
             i < e.body.length;
             i++
         ) {
-            for (var s = e.body[i], l = [], o = 0; o < s.length; o++) l.push(new tM("mtd", [tJ(s[o], t)]));
-            (e.tags && e.tags[i] && (l.unshift(a), l.push(a), e.leqno ? l.unshift(n) : l.push(n)),
-                r.push(new tM("mtr", l)));
+            for (var s = e.body[i], o = [], l = 0; l < s.length; l++) o.push(new tM("mtd", [tJ(s[l], t)]));
+            (e.tags && e.tags[i] && (o.unshift(a), o.push(a), e.leqno ? o.unshift(n) : o.push(n)),
+                r.push(new tM("mtr", o)));
         }
         var h = new tM("mtable", r),
             u = 0.5 === e.arraystretch ? 0.1 : 0.16 + e.arraystretch - 1 + 0.09 * !!e.addJot;
-        h.setAttribute("rowspacing", L(u));
+        h.setAttribute("rowspacing", O(u));
         var c = "",
             m = "";
         if (e.cols && e.cols.length > 0) {
@@ -6762,27 +6762,27 @@ var rK = function (e, t) {
                 "display",
             ),
             s = 0,
-            l = 0,
-            o = { type: "ordgroup", mode: e.mode, body: [] };
+            o = 0,
+            l = { type: "ordgroup", mode: e.mode, body: [] };
         if (t[0] && "ordgroup" === t[0].type) {
             var h = "Number of columns should be a positive integer",
                 u = t8(t[0], h);
             if (!/^[0-9]+$/.test(u) || 1 > Number(u)) throw new a(h, t[0]);
-            l = 2 * (s = Number(u));
+            o = 2 * (s = Number(u));
         }
-        var c = !l;
+        var c = !o;
         i.body.forEach(function (e) {
             for (var t = 1; t < e.length; t += 2) {
                 var r = t6(e[t], "styling");
-                t6(r.body[0], "ordgroup").body.unshift(o);
+                t6(r.body[0], "ordgroup").body.unshift(l);
             }
-            if (c) l < e.length && (l = e.length);
+            if (c) o < e.length && (o = e.length);
             else {
                 var n = e.length / 2;
                 if (s < n) throw new a("Too many math in a row: expected " + s + ", but got " + n, e[0]);
             }
         });
-        for (var m = 0; m < l; ++m) {
+        for (var m = 0; m < o; ++m) {
             var p = "r",
                 d = 0;
             (m % 2 == 1 ? (p = "l") : m > 0 && c && (d = 1),
@@ -6849,9 +6849,9 @@ var rK = function (e, t) {
                 }
             }
             var s = rG(e.parser, n, rY(e.envName)),
-                l = Math.max(0, ...s.body.map((e) => e.length));
+                o = Math.max(0, ...s.body.map((e) => e.length));
             return (
-                (s.cols = Array(l).fill({ type: "align", align: r })),
+                (s.cols = Array(o).fill({ type: "align", align: r })),
                 t ? { type: "leftright", mode: e.mode, body: [s], left: t[0], right: t[1], rightColor: void 0 } : s
             );
         },
@@ -6986,10 +6986,10 @@ var rK = function (e, t) {
                     } else throw new a("Expected \\\\ or \\cr or \\end", e.nextToken);
                 }
                 for (var n = [], i = [n], s = 0; s < t.length; s++) {
-                    for (var l = t[s], o = ri(), h = 0; h < l.length; h++)
-                        if (rs(l[h])) {
-                            n.push(o);
-                            var u = t7(l[(h += 1)]).text,
+                    for (var o = t[s], l = ri(), h = 0; h < o.length; h++)
+                        if (rs(o[h])) {
+                            n.push(l);
+                            var u = t7(o[(h += 1)]).text,
                                 c = [, ,];
                             if (
                                 ((c[0] = { type: "ordgroup", mode: "math", body: [] }),
@@ -6998,18 +6998,18 @@ var rK = function (e, t) {
                             );
                             else if ("<>AV".includes(u))
                                 for (var m = 0; m < 2; m++) {
-                                    for (var p = !0, d = h + 1; d < l.length; d++) {
-                                        if (rl(l[d], u)) {
+                                    for (var p = !0, d = h + 1; d < o.length; d++) {
+                                        if (ro(o[d], u)) {
                                             ((p = !1), (h = d));
                                             break;
                                         }
-                                        if (rs(l[d]))
-                                            throw new a("Missing a " + u + " character to complete a CD arrow.", l[d]);
-                                        c[m].body.push(l[d]);
+                                        if (rs(o[d]))
+                                            throw new a("Missing a " + u + " character to complete a CD arrow.", o[d]);
+                                        c[m].body.push(o[d]);
                                     }
-                                    if (p) throw new a("Missing a " + u + " character to complete a CD arrow.", l[h]);
+                                    if (p) throw new a("Missing a " + u + " character to complete a CD arrow.", o[h]);
                                 }
-                            else throw new a('Expected one of "<>AV=|." after @', l[h]);
+                            else throw new a('Expected one of "<>AV=|." after @', o[h]);
                             var f = {
                                 type: "styling",
                                 body: [
@@ -7050,9 +7050,9 @@ var rK = function (e, t) {
                                 style: "display",
                                 resetFont: !0,
                             };
-                            (n.push(f), (o = ri()));
-                        } else o.body.push(l[h]);
-                    (s % 2 == 0 ? n.push(o) : n.shift(), (n = []), i.push(n));
+                            (n.push(f), (l = ri()));
+                        } else l.body.push(o[h]);
+                    (s % 2 == 0 ? n.push(l) : n.shift(), (n = []), i.push(n));
                 }
                 (e.gullet.endGroup(), e.gullet.endGroup());
                 var g = Array(i[0].length).fill({ type: "align", align: "c", pregap: 0.25, postgap: 0.25 });
@@ -7097,12 +7097,12 @@ var rK = function (e, t) {
             var s = t8(i, "Environment name should contain only text characters and spaces", !0);
             if ("\\begin" === n) {
                 if (!Object.prototype.hasOwnProperty.call(rH, s)) throw new a("No such environment: " + s, i);
-                var l = rH[s],
-                    o = r.parseArguments("\\begin{" + s + "}", l),
-                    h = o.args,
-                    u = o.optArgs,
+                var o = rH[s],
+                    l = r.parseArguments("\\begin{" + s + "}", o),
+                    h = l.args,
+                    u = l.optArgs,
                     c = { mode: r.mode, envName: s, parser: r },
-                    m = l.handler(c, h, u);
+                    m = o.handler(c, h, u);
                 r.expect("\\end", !1);
                 var p = r.nextToken,
                     d = t6(r.parseFunction(), "environment");
@@ -7209,8 +7209,8 @@ var r5 = (e, t) => (t ? { type: "styling", mode: e.mode, style: t, body: [e] } :
             n = e.funcName,
             i = t[0],
             s = t[1],
-            l = null,
-            o = null;
+            o = null,
+            l = null;
         switch (n) {
             case "\\cfrac":
             case "\\dfrac":
@@ -7224,13 +7224,13 @@ var r5 = (e, t) => (t ? { type: "styling", mode: e.mode, style: t, body: [e] } :
             case "\\dbinom":
             case "\\binom":
             case "\\tbinom":
-                ((r = !1), (l = "("), (o = ")"));
+                ((r = !1), (o = "("), (l = ")"));
                 break;
             case "\\\\bracefrac":
-                ((r = !1), (l = "\\{"), (o = "\\}"));
+                ((r = !1), (o = "\\{"), (l = "\\}"));
                 break;
             case "\\\\brackfrac":
-                ((r = !1), (l = "["), (o = "]"));
+                ((r = !1), (o = "["), (l = "]"));
                 break;
             default:
                 throw Error("Unrecognized genfrac command");
@@ -7247,8 +7247,8 @@ var r5 = (e, t) => (t ? { type: "styling", mode: e.mode, style: t, body: [e] } :
                     denom: s,
                     continued: h,
                     hasBarLine: r,
-                    leftDelim: l,
-                    rightDelim: o,
+                    leftDelim: o,
+                    rightDelim: l,
                     barSize: null,
                 },
                 u,
@@ -7261,8 +7261,8 @@ var r5 = (e, t) => (t ? { type: "styling", mode: e.mode, style: t, body: [e] } :
             n,
             i,
             s,
-            l,
             o,
+            l,
             h,
             u,
             c,
@@ -7286,29 +7286,29 @@ var r5 = (e, t) => (t ? { type: "styling", mode: e.mode, style: t, body: [e] } :
                   (i = a.height))
                 : ((a = null), (n = 0), (i = t.fontMetrics().defaultRuleThickness)),
             p.size === R.DISPLAY.size
-                ? ((s = t.fontMetrics().num1), (l = n > 0 ? 3 * i : 7 * i), (o = t.fontMetrics().denom1))
-                : (n > 0 ? ((s = t.fontMetrics().num2), (l = i)) : ((s = t.fontMetrics().num3), (l = 3 * i)),
-                  (o = t.fontMetrics().denom2)),
+                ? ((s = t.fontMetrics().num1), (o = n > 0 ? 3 * i : 7 * i), (l = t.fontMetrics().denom1))
+                : (n > 0 ? ((s = t.fontMetrics().num2), (o = i)) : ((s = t.fontMetrics().num3), (o = 3 * i)),
+                  (l = t.fontMetrics().denom2)),
             a)
         ) {
             var y = t.fontMetrics().axisHeight;
-            (s - g.depth - (y + 0.5 * n) < l && (s += l - (s - g.depth - (y + 0.5 * n))),
-                y - 0.5 * n - (x.height - o) < l && (o += l - (y - 0.5 * n - (x.height - o))),
+            (s - g.depth - (y + 0.5 * n) < o && (s += o - (s - g.depth - (y + 0.5 * n))),
+                y - 0.5 * n - (x.height - l) < o && (l += o - (y - 0.5 * n - (x.height - l))),
                 (h = e9({
                     positionType: "individualShift",
                     children: [
-                        { type: "elem", elem: x, shift: o },
+                        { type: "elem", elem: x, shift: l },
                         { type: "elem", elem: a, shift: -(y - 0.5 * n) },
                         { type: "elem", elem: g, shift: -s },
                     ],
                 })));
         } else {
-            var w = s - g.depth - (x.height - o);
-            (w < l && ((s += 0.5 * (l - w)), (o += 0.5 * (l - w))),
+            var w = s - g.depth - (x.height - l);
+            (w < o && ((s += 0.5 * (o - w)), (l += 0.5 * (o - w))),
                 (h = e9({
                     positionType: "individualShift",
                     children: [
-                        { type: "elem", elem: x, shift: o },
+                        { type: "elem", elem: x, shift: l },
                         { type: "elem", elem: g, shift: -s },
                     ],
                 })));
@@ -7337,7 +7337,7 @@ var r5 = (e, t) => (t ? { type: "styling", mode: e.mode, style: t, body: [e] } :
         if (e.hasBarLine) {
             if (e.barSize) {
                 var a = j(e.barSize, t);
-                r.setAttribute("linethickness", L(a));
+                r.setAttribute("linethickness", O(a));
             }
         } else r.setAttribute("linethickness", "0px");
         if (null != e.leftDelim || null != e.rightDelim) {
@@ -7404,9 +7404,9 @@ var r3 = ["display", "text", "script", "scriptscript"],
             n = t[4],
             i = t[5],
             s = tf(t[0]),
-            l = "atom" === s.type && "open" === s.family ? r6(s.text) : null,
-            o = tf(t[1]),
-            h = "atom" === o.type && "close" === o.family ? r6(o.text) : null,
+            o = "atom" === s.type && "open" === s.family ? r6(s.text) : null,
+            l = tf(t[1]),
+            h = "atom" === l.type && "close" === l.family ? r6(l.text) : null,
             u = t6(t[2], "size"),
             c = null;
         r = !!u.isBlank || (c = u.value).number > 0;
@@ -7425,7 +7425,7 @@ var r3 = ["display", "text", "script", "scriptscript"],
                     continued: !1,
                     hasBarLine: r,
                     barSize: c,
-                    leftDelim: l,
+                    leftDelim: o,
                     rightDelim: h,
                 },
                 m,
@@ -7488,7 +7488,7 @@ var r7 = (e, t) => {
           (a = t6(e.base, "horizBrace")))
         : (a = t6(e, "horizBrace"));
     var s = tD(a.base, t.havingBaseStyle(R.DISPLAY)),
-        l = t1(a, t);
+        o = t1(a, t);
     if (
         ((n = a.isOver
             ? e9({
@@ -7496,37 +7496,37 @@ var r7 = (e, t) => {
                   children: [
                       { type: "elem", elem: s },
                       { type: "kern", size: 0.1 },
-                      { type: "elem", elem: l, wrapperClasses: ["svg-align"] },
+                      { type: "elem", elem: o, wrapperClasses: ["svg-align"] },
                   ],
               })
             : e9({
                   positionType: "bottom",
-                  positionData: s.depth + 0.1 + l.height,
+                  positionData: s.depth + 0.1 + o.height,
                   children: [
-                      { type: "elem", elem: l, wrapperClasses: ["svg-align"] },
+                      { type: "elem", elem: o, wrapperClasses: ["svg-align"] },
                       { type: "kern", size: 0.1 },
                       { type: "elem", elem: s },
                   ],
               })),
         r)
     ) {
-        var o = e4(["minner", a.isOver ? "mover" : "munder"], [n], t);
+        var l = e4(["minner", a.isOver ? "mover" : "munder"], [n], t);
         n = a.isOver
             ? e9({
                   positionType: "firstBaseline",
                   children: [
-                      { type: "elem", elem: o },
+                      { type: "elem", elem: l },
                       { type: "kern", size: 0.2 },
                       { type: "elem", elem: r },
                   ],
               })
             : e9({
                   positionType: "bottom",
-                  positionData: o.depth + 0.2 + r.height + r.depth,
+                  positionData: l.depth + 0.2 + r.height + r.depth,
                   children: [
                       { type: "elem", elem: r },
                       { type: "kern", size: 0.2 },
-                      { type: "elem", elem: o },
+                      { type: "elem", elem: l },
                   ],
               });
     }
@@ -7584,8 +7584,8 @@ var r7 = (e, t) => {
                 var s = a[i];
                 ("~" === s && (s = "\\textasciitilde"), n.push({ type: "textord", mode: "text", text: s }));
             }
-            var l = { type: "text", mode: r.mode, font: "\\texttt", body: n };
-            return { type: "href", mode: r.mode, href: a, body: tg(l) };
+            var o = { type: "text", mode: r.mode, font: "\\texttt", body: n };
+            return { type: "href", mode: r.mode, href: a, body: tg(o) };
         },
     }),
     tp({
@@ -7597,7 +7597,7 @@ var r7 = (e, t) => {
         primitive: !0,
         handler: (e, t) => ({ type: "hbox", mode: e.parser.mode, body: tg(t[0]) }),
         htmlBuilder: (e, t) => e7(tw(e.body, t.withFont(""), !1)),
-        mathmlBuilder: (e, t) => new tM("mrow", tO(e.body, t.withFont(""))),
+        mathmlBuilder: (e, t) => new tM("mrow", tN(e.body, t.withFont(""))),
     }),
     tp({
         type: "html",
@@ -7611,7 +7611,7 @@ var r7 = (e, t) => {
                 i = e.funcName;
             e.token;
             var s = t6(t[0], "raw").string,
-                l = t[1];
+                o = t[1];
             n.settings.strict &&
                 eZ({
                     strict: n.settings.strict,
@@ -7619,16 +7619,16 @@ var r7 = (e, t) => {
                     errorMsg: "HTML extension is disabled on strict mode",
                     report: !0,
                 });
-            var o = {};
+            var l = {};
             switch (i) {
                 case "\\htmlClass":
-                    ((o.class = s), (r = { command: "\\htmlClass", class: s }));
+                    ((l.class = s), (r = { command: "\\htmlClass", class: s }));
                     break;
                 case "\\htmlId":
-                    ((o.id = s), (r = { command: "\\htmlId", id: s }));
+                    ((l.id = s), (r = { command: "\\htmlId", id: s }));
                     break;
                 case "\\htmlStyle":
-                    ((o.style = s), (r = { command: "\\htmlStyle", style: s }));
+                    ((l.style = s), (r = { command: "\\htmlStyle", style: s }));
                     break;
                 case "\\htmlData":
                     for (var h = [], u = "", c = 0; c < s.length; c++)
@@ -7644,15 +7644,15 @@ var r7 = (e, t) => {
                         if (d < 0) throw new a("\\htmlData key/value '" + p + "' missing equals sign");
                         var f = p.slice(0, d),
                             g = p.slice(d + 1);
-                        o["data-" + f.trim()] = g;
+                        l["data-" + f.trim()] = g;
                     }
-                    r = { command: "\\htmlData", attributes: o };
+                    r = { command: "\\htmlData", attributes: l };
                     break;
                 default:
                     throw Error("Unrecognized html command");
             }
             return n.settings.isTrusted(r)
-                ? { type: "html", mode: n.mode, attributes: o, body: tg(l) }
+                ? { type: "html", mode: n.mode, attributes: l, body: tg(o) }
                 : n.formatUnsupportedCmd(i);
         },
         htmlBuilder: (e, t) => {
@@ -7662,8 +7662,8 @@ var r7 = (e, t) => {
             var n = e4(a, r, t);
             for (var i of Object.entries(e.attributes)) {
                 var s = i[0],
-                    l = i[1];
-                "class" !== s && n.setAttribute(s, l);
+                    o = i[1];
+                "class" !== s && n.setAttribute(s, o);
             }
             return n;
         },
@@ -7698,8 +7698,8 @@ var r2 = function (e) {
         var n = e.parser,
             i = { number: 0, unit: "em" },
             s = { number: 0.9, unit: "em" },
-            l = { number: 0, unit: "em" },
-            o = "";
+            o = { number: 0, unit: "em" },
+            l = "";
         if (r[0])
             for (var h = t6(r[0], "raw").string.split(","), u = 0; u < h.length; u++) {
                 var c = h[u].split("=");
@@ -7707,7 +7707,7 @@ var r2 = function (e) {
                     var m = c[1].trim();
                     switch (c[0].trim()) {
                         case "alt":
-                            o = m;
+                            l = m;
                             break;
                         case "width":
                             i = r2(m);
@@ -7716,7 +7716,7 @@ var r2 = function (e) {
                             s = r2(m);
                             break;
                         case "totalheight":
-                            l = r2(m);
+                            o = r2(m);
                             break;
                         default:
                             throw new a("Invalid key: '" + c[0] + "' in \\includegraphics.");
@@ -7724,9 +7724,9 @@ var r2 = function (e) {
                 }
             }
         var p = t6(t[0], "url").url;
-        return ("" === o && (o = (o = (o = p).replace(/^.*[\\/]/, "")).substring(0, o.lastIndexOf("."))),
+        return ("" === l && (l = (l = (l = p).replace(/^.*[\\/]/, "")).substring(0, l.lastIndexOf("."))),
         n.settings.isTrusted({ command: "\\includegraphics", url: p }))
-            ? { type: "includegraphics", mode: n.mode, alt: o, width: i, height: s, totalheight: l, src: p }
+            ? { type: "includegraphics", mode: n.mode, alt: l, width: i, height: s, totalheight: o, src: p }
             : n.formatUnsupportedCmd("\\includegraphics");
     },
     htmlBuilder: (e, t) => {
@@ -7735,8 +7735,8 @@ var r2 = function (e) {
         e.totalheight.number > 0 && (a = j(e.totalheight, t) - r);
         var n = 0;
         e.width.number > 0 && (n = j(e.width, t));
-        var i = { height: L(r + a) };
-        (n > 0 && (i.width = L(n)), a > 0 && (i.verticalAlign = L(-a)));
+        var i = { height: O(r + a) };
+        (n > 0 && (i.width = O(n)), a > 0 && (i.verticalAlign = O(-a)));
         var s = new V(e.src, e.alt, i);
         return ((s.height = r), (s.depth = a), s);
     },
@@ -7746,12 +7746,12 @@ var r2 = function (e) {
         var a = j(e.height, t),
             n = 0;
         if (
-            (e.totalheight.number > 0 && ((n = j(e.totalheight, t) - a), r.setAttribute("valign", L(-n))),
-            r.setAttribute("height", L(a + n)),
+            (e.totalheight.number > 0 && ((n = j(e.totalheight, t) - a), r.setAttribute("valign", O(-n))),
+            r.setAttribute("height", O(a + n)),
             e.width.number > 0)
         ) {
             var i = j(e.width, t);
-            r.setAttribute("width", L(i));
+            r.setAttribute("width", O(i));
         }
         return (r.setAttribute("src", e.src), r);
     },
@@ -7818,8 +7818,8 @@ var r2 = function (e) {
                 n = e4([e.alignment], [r, a], t),
                 i = e4(["katex-strut"]);
             return (
-                (i.style.height = L(n.height + n.depth)),
-                n.depth && (i.style.verticalAlign = L(-n.depth)),
+                (i.style.height = O(n.height + n.depth)),
+                n.depth && (i.style.verticalAlign = O(-n.depth)),
                 n.children.unshift(i),
                 (n = e4(["katex-thinbox"], [n], t)),
                 e4(["mord", "katex-vbox"], [n], t)
@@ -7894,60 +7894,60 @@ tp({
 });
 var r9 = (e, t, r, a, n, i, s) => {
         e = e4([], [e]);
-        var l,
-            o,
+        var o,
+            l,
             h,
             u = r && d(r);
         if (t) {
             var c = tD(t, a.havingStyle(n.sup()), a);
-            o = { elem: c, kern: Math.max(a.fontMetrics().bigOpSpacing1, a.fontMetrics().bigOpSpacing3 - c.depth) };
+            l = { elem: c, kern: Math.max(a.fontMetrics().bigOpSpacing1, a.fontMetrics().bigOpSpacing3 - c.depth) };
         }
         if (r) {
             var m = tD(r, a.havingStyle(n.sub()), a);
-            l = { elem: m, kern: Math.max(a.fontMetrics().bigOpSpacing2, a.fontMetrics().bigOpSpacing4 - m.height) };
+            o = { elem: m, kern: Math.max(a.fontMetrics().bigOpSpacing2, a.fontMetrics().bigOpSpacing4 - m.height) };
         }
-        if (o && l)
+        if (l && o)
             h = e9({
                 positionType: "bottom",
-                positionData: a.fontMetrics().bigOpSpacing5 + l.elem.height + l.elem.depth + l.kern + e.depth + s,
+                positionData: a.fontMetrics().bigOpSpacing5 + o.elem.height + o.elem.depth + o.kern + e.depth + s,
                 children: [
                     { type: "kern", size: a.fontMetrics().bigOpSpacing5 },
-                    { type: "elem", elem: l.elem, marginLeft: L(-i) },
-                    { type: "kern", size: l.kern },
-                    { type: "elem", elem: e },
+                    { type: "elem", elem: o.elem, marginLeft: O(-i) },
                     { type: "kern", size: o.kern },
-                    { type: "elem", elem: o.elem, marginLeft: L(i) },
+                    { type: "elem", elem: e },
+                    { type: "kern", size: l.kern },
+                    { type: "elem", elem: l.elem, marginLeft: O(i) },
                     { type: "kern", size: a.fontMetrics().bigOpSpacing5 },
                 ],
             });
-        else if (l)
+        else if (o)
             h = e9({
                 positionType: "top",
                 positionData: e.height - s,
                 children: [
                     { type: "kern", size: a.fontMetrics().bigOpSpacing5 },
-                    { type: "elem", elem: l.elem, marginLeft: L(-i) },
-                    { type: "kern", size: l.kern },
+                    { type: "elem", elem: o.elem, marginLeft: O(-i) },
+                    { type: "kern", size: o.kern },
                     { type: "elem", elem: e },
                 ],
             });
         else {
-            if (!o) return e;
+            if (!l) return e;
             h = e9({
                 positionType: "bottom",
                 positionData: e.depth + s,
                 children: [
                     { type: "elem", elem: e },
-                    { type: "kern", size: o.kern },
-                    { type: "elem", elem: o.elem, marginLeft: L(i) },
+                    { type: "kern", size: l.kern },
+                    { type: "elem", elem: l.elem, marginLeft: O(i) },
                     { type: "kern", size: a.fontMetrics().bigOpSpacing5 },
                 ],
             });
         }
         var p = [h];
-        if (l && 0 !== i && !u) {
+        if (o && 0 !== i && !u) {
             var f = e4(["mspace"], [], a);
-            ((f.style.marginRight = L(i)), p.unshift(f));
+            ((f.style.marginRight = O(i)), p.unshift(f));
         }
         return e4(["mop", "op-limits"], p, a);
     },
@@ -7958,9 +7958,9 @@ var r9 = (e, t, r, a, n, i, s) => {
             n,
             i,
             s,
-            l,
-            o = !1;
-        "supsub" === e.type ? ((r = e.sup), (a = e.sub), (n = t6(e.base, "op")), (o = !0)) : (n = t6(e, "op"));
+            o,
+            l = !1;
+        "supsub" === e.type ? ((r = e.sup), (a = e.sub), (n = t6(e.base, "op")), (l = !0)) : (n = t6(e, "op"));
         var h = t.style,
             u = !1;
         if ((h.size === R.DISPLAY.size && n.symbol && !ae.has(n.name) && (u = !0), n.symbol)) {
@@ -7991,10 +7991,10 @@ var r9 = (e, t, r, a, n, i, s) => {
             b = 0;
         return ((i instanceof X || "\\oiint" === n.name || "\\oiiint" === n.name) &&
             !n.suppressBaseShift &&
-            ((g = (i.height - i.depth) / 2 - t.fontMetrics().axisHeight), (b = null != (l = i.italic) ? l : 0)),
-        o)
+            ((g = (i.height - i.depth) / 2 - t.fontMetrics().axisHeight), (b = null != (o = i.italic) ? o : 0)),
+        l)
             ? r9(i, r, a, t, h, b, g)
-            : (g && ((i.style.position = "relative"), (i.style.top = L(g))), i);
+            : (g && ((i.style.position = "relative"), (i.style.top = O(g))), i);
     },
     ar = {
         "\u220F": "\\prod",
@@ -8053,7 +8053,7 @@ var r9 = (e, t, r, a, n, i, s) => {
     mathmlBuilder: (e, t) => {
         var r;
         if (e.symbol) ((r = new tM("mo", [tq(e.name, e.mode)])), ae.has(e.name) && r.setAttribute("largeop", "false"));
-        else if (e.body) r = new tM("mo", tO(e.body, t));
+        else if (e.body) r = new tM("mo", tN(e.body, t));
         else {
             r = new tM("mi", [new tT(e.name.slice(1))]);
             var a = new tM("mo", [tq("\u2061", "text")]);
@@ -8174,7 +8174,7 @@ var an = (e, t) => {
         n.body.length > 0)
     ) {
         for (
-            var l = tw(
+            var o = tw(
                     n.body.map((e) => {
                         var t = ("text" in e) ? e.text : void 0;
                         return "string" == typeof t ? { type: "textord", mode: e.mode, text: t } : e;
@@ -8182,14 +8182,14 @@ var an = (e, t) => {
                     t.withFont("mathrm"),
                     !0,
                 ),
-                o = 0;
-            o < l.length;
-            o++
+                l = 0;
+            l < o.length;
+            l++
         ) {
-            var h = l[o];
+            var h = o[l];
             h instanceof X && (h.text = h.text.replace(/\u2212/, "-").replace(/\u2217/, "*"));
         }
-        i = e4(["mop"], l, t);
+        i = e4(["mop"], o, t);
     } else i = e4(["mop"], [], t);
     return s ? r9(i, r, a, t, t.style, 0, 0) : i;
 };
@@ -8212,7 +8212,7 @@ var an = (e, t) => {
     },
     htmlBuilder: an,
     mathmlBuilder: (e, t) => {
-        for (var r = tO(e.body, t.withFont("mathrm")), a = !0, n = 0; n < r.length; n++) {
+        for (var r = tN(e.body, t.withFont("mathrm")), a = !0, n = 0; n < r.length; n++) {
             var i = r[n];
             if (i instanceof tE);
             else if (i instanceof tM)
@@ -8234,10 +8234,10 @@ var an = (e, t) => {
             else a = !1;
         }
         a && (r = [new tT(r.map((e) => e.toText()).join(""))]);
-        var l = new tM("mi", r);
-        l.setAttribute("mathvariant", "normal");
-        var o = new tM("mo", [tq("\u2061", "text")]);
-        return e.parentIsSupSub ? new tM("mrow", [l, o]) : new F([l, o]);
+        var o = new tM("mi", r);
+        o.setAttribute("mathvariant", "normal");
+        var l = new tM("mo", [tq("\u2061", "text")]);
+        return e.parentIsSupSub ? new tM("mrow", [o, l]) : new F([o, l]);
     },
 }),
     (rP["\\operatorname"] = "\\@ifstar\\operatornamewithlimits\\operatorname@"),
@@ -8293,7 +8293,7 @@ var an = (e, t) => {
             return { type: "phantom", mode: r.mode, body: tg(a) };
         },
         htmlBuilder: (e, t) => e7(tw(e.body, t.withPhantom(), !1)),
-        mathmlBuilder: (e, t) => new tM("mphantom", tO(e.body, t)),
+        mathmlBuilder: (e, t) => new tM("mphantom", tN(e.body, t)),
     }),
     (rP["\\hphantom"] = "\\smash{\\phantom{#1}}"),
     tp({
@@ -8312,7 +8312,7 @@ var an = (e, t) => {
             return e4(["mord", "rlap"], [r, a], t);
         },
         mathmlBuilder: (e, t) => {
-            var r = new tM("mphantom", tO(tg(e.body), t)),
+            var r = new tM("mphantom", tN(tg(e.body), t)),
                 a = new tM("mpadded", [r]);
             return (a.setAttribute("width", "0px"), a);
         },
@@ -8391,9 +8391,9 @@ function as(e, t, r) {
                 n = j(e.height, t),
                 i = e.shift ? j(e.shift, t) : 0;
             return (
-                (r.style.borderRightWidth = L(a)),
-                (r.style.borderTopWidth = L(n)),
-                (r.style.bottom = L(i)),
+                (r.style.borderRightWidth = O(a)),
+                (r.style.borderTopWidth = O(n)),
+                (r.style.bottom = O(i)),
                 (r.width = a),
                 (r.height = n + i),
                 (r.depth = -i),
@@ -8407,18 +8407,18 @@ function as(e, t, r) {
                 n = e.shift ? j(e.shift, t) : 0,
                 i = (t.color && t.getColor()) || "black",
                 s = new tM("mspace");
-            (s.setAttribute("mathbackground", i), s.setAttribute("width", L(r)), s.setAttribute("height", L(a)));
-            var l = new tM("mpadded", [s]);
+            (s.setAttribute("mathbackground", i), s.setAttribute("width", O(r)), s.setAttribute("height", O(a)));
+            var o = new tM("mpadded", [s]);
             return (
                 n >= 0
-                    ? l.setAttribute("height", L(n))
-                    : (l.setAttribute("height", L(n)), l.setAttribute("depth", L(-n))),
-                l.setAttribute("voffset", L(n)),
-                l
+                    ? o.setAttribute("height", O(n))
+                    : (o.setAttribute("height", O(n)), o.setAttribute("depth", O(-n))),
+                o.setAttribute("voffset", O(n)),
+                o
             );
         },
     }));
-var al = [
+var ao = [
     "\\tiny",
     "\\sixptsize",
     "\\scriptsize",
@@ -8433,7 +8433,7 @@ var al = [
 ];
 (tp({
     type: "sizing",
-    names: al,
+    names: ao,
     numArgs: 0,
     allowedInText: !0,
     handler: (e, t) => {
@@ -8441,7 +8441,7 @@ var al = [
             a = e.funcName,
             n = e.parser,
             i = n.parseExpression(!1, r);
-        return { type: "sizing", mode: n.mode, size: al.indexOf(a) + 1, body: i };
+        return { type: "sizing", mode: n.mode, size: ao.indexOf(a) + 1, body: i };
     },
     htmlBuilder: (e, t) => {
         var r = t.havingSize(e.size);
@@ -8449,8 +8449,8 @@ var al = [
     },
     mathmlBuilder: (e, t) => {
         var r = t.havingSize(e.size),
-            a = new tM("mstyle", tO(e.body, r));
-        return (a.setAttribute("mathsize", L(r.sizeMultiplier)), a);
+            a = new tM("mstyle", tN(e.body, r));
+        return (a.setAttribute("mathsize", O(r.sizeMultiplier)), a);
     },
 }),
     tp({
@@ -8464,10 +8464,10 @@ var al = [
                 n = e.parser,
                 i = !1,
                 s = !1,
-                l = r[0] && t6(r[0], "ordgroup");
-            if (l)
-                for (var o = 0; o < l.body.length; ++o)
-                    if ("t" === (a = t7(l.body[o]).text)) i = !0;
+                o = r[0] && t6(r[0], "ordgroup");
+            if (o)
+                for (var l = 0; l < o.body.length; ++l)
+                    if ("t" === (a = t7(o.body[l]).text)) i = !0;
                     else if ("b" === a) s = !0;
                     else {
                         ((i = !1), (s = !1));
@@ -8513,20 +8513,20 @@ var al = [
             t.style.id < R.TEXT.id && (n = t.fontMetrics().xHeight);
             var i = a + n / 4,
                 s = rA(r.height + r.depth + i + a, t),
-                l = s.span,
-                o = s.ruleWidth,
+                o = s.span,
+                l = s.ruleWidth,
                 h = s.advanceWidth,
-                u = l.height - o;
+                u = o.height - l;
             u > r.height + r.depth + i && (i = (i + u - r.height - r.depth) / 2);
-            var c = l.height - r.height - i - o;
-            r.style.paddingLeft = L(h);
+            var c = o.height - r.height - i - l;
+            r.style.paddingLeft = O(h);
             var m = e9({
                 positionType: "firstBaseline",
                 children: [
                     { type: "elem", elem: r, wrapperClasses: ["svg-align"] },
                     { type: "kern", size: -(r.height + c) },
-                    { type: "elem", elem: l },
-                    { type: "kern", size: o },
+                    { type: "elem", elem: o },
+                    { type: "kern", size: l },
                 ],
             });
             if (!e.index) return e4(["mord", "sqrt"], [m], t);
@@ -8550,7 +8550,7 @@ var al = [
             return a ? new tM("mroot", [tJ(r, t), tJ(a, t)]) : new tM("msqrt", [tJ(r, t)]);
         },
     }));
-var ao = { display: R.DISPLAY, text: R.TEXT, script: R.SCRIPT, scriptscript: R.SCRIPTSCRIPT };
+var al = { display: R.DISPLAY, text: R.TEXT, script: R.SCRIPT, scriptscript: R.SCRIPTSCRIPT };
 tp({
     type: "styling",
     names: ["\\displaystyle", "\\textstyle", "\\scriptstyle", "\\scriptscriptstyle"],
@@ -8563,19 +8563,19 @@ tp({
             n = e.parser,
             i = n.parseExpression(!0, r),
             s = a.slice(1, a.length - 5);
-        if (!(s in ao)) throw Error("Unknown style: " + s);
+        if (!(s in al)) throw Error("Unknown style: " + s);
         return { type: "styling", mode: n.mode, style: s, body: i };
     },
     htmlBuilder(e, t) {
-        var r = ao[e.style],
+        var r = al[e.style],
             a = t.havingStyle(r);
         return (e.resetFont && (a = a.withFont("")), as(e.body, a, t));
     },
     mathmlBuilder(e, t) {
-        var r = ao[e.style],
+        var r = al[e.style],
             a = t.havingStyle(r);
         e.resetFont && (a = a.withFont(""));
-        var n = new tM("mstyle", tO(e.body, a)),
+        var n = new tM("mstyle", tN(e.body, a)),
             i = { display: ["0", "true"], text: ["0", "false"], script: ["1", "false"], scriptscript: ["2", "false"] }[
                 e.style
             ];
@@ -8601,22 +8601,22 @@ var ah = function (e, t) {
         var n = e.base,
             i = e.sup,
             s = e.sub,
-            l = tD(n, t),
-            o = t.fontMetrics(),
+            o = tD(n, t),
+            l = t.fontMetrics(),
             h = 0,
             u = 0,
             c = n && d(n);
         if (i) {
             var m = t.havingStyle(t.style.sup());
-            ((v = tD(i, m, t)), c || (h = l.height - (m.fontMetrics().supDrop * m.sizeMultiplier) / t.sizeMultiplier));
+            ((v = tD(i, m, t)), c || (h = o.height - (m.fontMetrics().supDrop * m.sizeMultiplier) / t.sizeMultiplier));
         }
         if (s) {
             var p = t.havingStyle(t.style.sub());
-            ((x = tD(s, p, t)), c || (u = l.depth + (p.fontMetrics().subDrop * p.sizeMultiplier) / t.sizeMultiplier));
+            ((x = tD(s, p, t)), c || (u = o.depth + (p.fontMetrics().subDrop * p.sizeMultiplier) / t.sizeMultiplier));
         }
-        y = t.style === R.DISPLAY ? o.sup1 : t.style.cramped ? o.sup3 : o.sup2;
+        y = t.style === R.DISPLAY ? l.sup1 : t.style.cramped ? l.sup3 : l.sup2;
         var f = t.sizeMultiplier,
-            g = L(0.5 / o.ptPerEm / f),
+            g = O(0.5 / l.ptPerEm / f),
             b = null;
         if (x) {
             var v,
@@ -8628,14 +8628,14 @@ var ah = function (e, t) {
                     "op" === e.base.type &&
                     e.base.name &&
                     ("\\oiint" === e.base.name || "\\oiiint" === e.base.name);
-            (l instanceof X || k) && (b = L(-(null != (w = l.italic) ? w : 0)));
+            (o instanceof X || k) && (b = O(-(null != (w = o.italic) ? w : 0)));
         }
         if (v && x) {
-            ((h = Math.max(h, y, v.depth + 0.25 * o.xHeight)), (u = Math.max(u, o.sub2)));
-            var A = 4 * o.defaultRuleThickness;
+            ((h = Math.max(h, y, v.depth + 0.25 * l.xHeight)), (u = Math.max(u, l.sub2)));
+            var A = 4 * l.defaultRuleThickness;
             if (h - v.depth - (x.height - u) < A) {
                 u = A - (h - v.depth) + x.height;
-                var C = 0.8 * o.xHeight - (h - v.depth);
+                var C = 0.8 * l.xHeight - (h - v.depth);
                 C > 0 && ((h += C), (u -= C));
             }
             r = e9({
@@ -8648,17 +8648,17 @@ var ah = function (e, t) {
         } else if (x)
             r = e9({
                 positionType: "shift",
-                positionData: (u = Math.max(u, o.sub1, x.height - 0.8 * o.xHeight)),
+                positionData: (u = Math.max(u, l.sub1, x.height - 0.8 * l.xHeight)),
                 children: [{ type: "elem", elem: x, marginLeft: b, marginRight: g }],
             });
         else if (v)
             r = e9({
                 positionType: "shift",
-                positionData: -(h = Math.max(h, y, v.depth + 0.25 * o.xHeight)),
+                positionData: -(h = Math.max(h, y, v.depth + 0.25 * l.xHeight)),
                 children: [{ type: "elem", elem: v, marginRight: g }],
             });
         else throw Error("supsub must have either sup or sub.");
-        return e4([tR(l, "right") || "mord"], [l, e4(["msupsub"], [r])], t);
+        return e4([tR(o, "right") || "mord"], [o, e4(["msupsub"], [r])], t);
     },
     mathmlBuilder(e, t) {
         var r,
@@ -8677,18 +8677,18 @@ var ah = function (e, t) {
                         ? "munderover"
                         : "msubsup";
             } else {
-                var l = e.base;
+                var o = e.base;
                 a =
-                    (l && "op" === l.type && l.limits && (t.style === R.DISPLAY || l.alwaysHandleSupSub)) ||
-                    (l && "operatorname" === l.type && l.alwaysHandleSupSub && (l.limits || t.style === R.DISPLAY))
+                    (o && "op" === o.type && o.limits && (t.style === R.DISPLAY || o.alwaysHandleSupSub)) ||
+                    (o && "operatorname" === o.type && o.alwaysHandleSupSub && (o.limits || t.style === R.DISPLAY))
                         ? "munder"
                         : "msub";
             }
         else {
-            var o = e.base;
+            var l = e.base;
             a =
-                (o && "op" === o.type && o.limits && (t.style === R.DISPLAY || o.alwaysHandleSupSub)) ||
-                (o && "operatorname" === o.type && o.alwaysHandleSupSub && (o.limits || t.style === R.DISPLAY))
+                (l && "op" === l.type && l.limits && (t.style === R.DISPLAY || l.alwaysHandleSupSub)) ||
+                (l && "operatorname" === l.type && l.alwaysHandleSupSub && (l.limits || t.style === R.DISPLAY))
                     ? "mover"
                     : "msup";
         }
@@ -8701,7 +8701,7 @@ var ah = function (e, t) {
         mathmlBuilder(e, t) {
             var r = new tM("mo", [tq(e.text, e.mode)]);
             if ("bin" === e.family) {
-                var a = tL(e, t);
+                var a = tO(e, t);
                 "bold-italic" === a && r.setAttribute("mathvariant", a);
             } else
                 "punct" === e.family
@@ -8716,7 +8716,7 @@ var au = { mi: "italic", mn: "normal", mtext: "normal" };
     htmlBuilder: (e, t) => eK(e, t),
     mathmlBuilder(e, t) {
         var r = new tM("mi", [tq(e.text, e.mode, t)]),
-            a = tL(e, t) || "italic";
+            a = tO(e, t) || "italic";
         return (a !== au[r.type] && r.setAttribute("mathvariant", a), r);
     },
 }),
@@ -8726,7 +8726,7 @@ var au = { mi: "italic", mn: "normal", mtext: "normal" };
         mathmlBuilder(e, t) {
             var r,
                 a = tq(e.text, e.mode, t),
-                n = tL(e, t) || "normal";
+                n = tO(e, t) || "normal";
             return (
                 n !==
                     au[
@@ -9100,17 +9100,17 @@ var a_ = (e, t, r, n) => {
     var i = e.consumeArg().tokens;
     if (1 !== i.length) throw new a("\\newcommand's first argument must be a macro name");
     var s = i[0].text,
-        l = e.isDefined(s);
-    if (l && !t) throw new a("\\newcommand{" + s + "} attempting to redefine " + s + "; use \\renewcommand");
-    if (!l && !r) throw new a("\\renewcommand{" + s + "} when command " + s + " does not yet exist; use \\newcommand");
-    var o = 0;
+        o = e.isDefined(s);
+    if (o && !t) throw new a("\\newcommand{" + s + "} attempting to redefine " + s + "; use \\renewcommand");
+    if (!o && !r) throw new a("\\renewcommand{" + s + "} when command " + s + " does not yet exist; use \\newcommand");
+    var l = 0;
     if (1 === (i = e.consumeArg().tokens).length && "[" === i[0].text) {
         for (var h = "", u = e.expandNextToken(); "]" !== u.text && "EOF" !== u.text;)
             ((h += u.text), (u = e.expandNextToken()));
         if (!h.match(/^\s*[0-9]+\s*$/)) throw new a("Invalid number of arguments: " + h);
-        ((o = parseInt(h)), (i = e.consumeArg().tokens));
+        ((l = parseInt(h)), (i = e.consumeArg().tokens));
     }
-    return ((l && n) || e.macros.set(s, { tokens: i, numArgs: o }), "");
+    return ((o && n) || e.macros.set(s, { tokens: i, numArgs: l }), "");
 };
 ((rP["\\newcommand"] = (e) => a_(e, !1, !0, !1)),
     (rP["\\renewcommand"] = (e) => a_(e, !0, !1, !1)),
@@ -9344,7 +9344,7 @@ var aS = {
     (rP["\\mod"] = "\\allowbreak\\mathchoice{\\mkern18mu}{\\mkern12mu}{\\mkern12mu}{\\mkern12mu}{\\rm mod}\\,\\,#1"),
     (rP["\\newline"] = "\\\\\\relax"),
     (rP["\\TeX"] = "\\textrm{\\html@mathml{T\\kern-.1667em\\raisebox{-.5ex}{E}\\kern-.125emX}{TeX}}"));
-var aM = L(Q["Main-Regular"][84][1] - 0.7 * Q["Main-Regular"][65][1]);
+var aM = O(Q["Main-Regular"][84][1] - 0.7 * Q["Main-Regular"][65][1]);
 ((rP["\\LaTeX"] =
     "\\textrm{\\html@mathml{L\\kern-.36em\\raisebox{" + aM + "}{\\scriptstyle A}\\kern-.15em\\TeX}{LaTeX}}"),
     (rP["\\KaTeX"] =
@@ -9514,16 +9514,16 @@ var aT = (e) => (t) => {
         n = t.consumeArg().tokens,
         i = t.consumeArg().tokens,
         s = t.macros.get("|"),
-        l = t.macros.get("\\|");
+        o = t.macros.get("\\|");
     t.macros.beginGroup();
-    var o = (t) => (r) => {
-        e && (r.macros.set("|", s), n.length && r.macros.set("\\|", l));
+    var l = (t) => (r) => {
+        e && (r.macros.set("|", s), n.length && r.macros.set("\\|", o));
         var i = t;
         return (
             !t && n.length && "|" === r.future().text && (r.popToken(), (i = !0)), { tokens: i ? n : a, numArgs: 0 }
         );
     };
-    (t.macros.set("|", o(!1)), n.length && t.macros.set("\\|", o(!0)));
+    (t.macros.set("|", l(!1)), n.length && t.macros.set("\\|", l(!0)));
     var h = t.consumeArg().tokens,
         u = t.expandTokens([...i, ...h, ...r]);
     return (t.macros.endGroup(), { tokens: u.reverse(), numArgs: 0 });
@@ -9661,20 +9661,20 @@ class aF {
         n || this.consumeSpaces();
         var i = this.future(),
             s = 0,
-            l = 0;
+            o = 0;
         do {
             if (((t = this.popToken()), r.push(t), "{" === t.text)) ++s;
             else if ("}" === t.text) {
                 if (-1 == --s) throw new a("Extra }", t);
             } else if ("EOF" === t.text)
-                throw new a("Unexpected end of input in a macro argument, expected '" + (e && n ? e[l] : "}") + "'", t);
+                throw new a("Unexpected end of input in a macro argument, expected '" + (e && n ? e[o] : "}") + "'", t);
             if (e && n)
-                if ((0 === s || (1 === s && "{" === e[l])) && t.text === e[l]) {
-                    if (++l === e.length) {
-                        r.splice(-l, l);
+                if ((0 === s || (1 === s && "{" === e[o])) && t.text === e[o]) {
+                    if (++o === e.length) {
+                        r.splice(-o, o);
                         break;
                     }
-                } else l = 0;
+                } else o = 0;
         } while (0 !== s || n);
         return (
             "{" === i.text && "}" === r[r.length - 1].text && (r.pop(), r.shift()),
@@ -9690,7 +9690,7 @@ class aF {
                 if (r[n] !== i.text) throw new a("Use of the macro doesn't match its definition", i);
             }
         }
-        for (var s = [], l = 0; l < e; l++) s.push(this.consumeArg(t && t[l + 1]).tokens);
+        for (var s = [], o = 0; o < e; o++) s.push(this.consumeArg(t && t[o + 1]).tokens);
         return s;
     }
     countExpansion(e) {
@@ -9710,13 +9710,13 @@ class aF {
             s = this.consumeArgs(n.numArgs, n.delimiters);
         if (n.numArgs) {
             i = i.slice();
-            for (var l = i.length - 1; l >= 0; --l) {
-                var o = i[l];
-                if ("#" === o.text) {
-                    if (0 === l) throw new a("Incomplete placeholder at end of macro body", o);
-                    if ("#" === (o = i[--l]).text) i.splice(l + 1, 1);
-                    else if (/^[1-9]$/.test(o.text)) i.splice(l, 2, ...s[o.text - 1]);
-                    else throw new a("Not a valid argument number", o);
+            for (var o = i.length - 1; o >= 0; --o) {
+                var l = i[o];
+                if ("#" === l.text) {
+                    if (0 === o) throw new a("Incomplete placeholder at end of macro body", l);
+                    if ("#" === (l = i[--o]).text) i.splice(o + 1, 1);
+                    else if (/^[1-9]$/.test(l.text)) i.splice(o, 2, ...s[l.text - 1]);
+                    else throw new a("Not a valid argument number", l);
                 }
             }
         }
@@ -9760,8 +9760,8 @@ class aF {
         if ("string" == typeof a) {
             var n = 0;
             if (a.includes("#")) for (var i = a.replace(/##/g, ""); i.includes("#" + (n + 1));) ++n;
-            for (var s = new aA(a, this.settings), l = [], o = s.lex(); "EOF" !== o.text;) (l.push(o), (o = s.lex()));
-            return (l.reverse(), { tokens: l, numArgs: n });
+            for (var s = new aA(a, this.settings), o = [], l = s.lex(); "EOF" !== l.text;) (o.push(l), (l = s.lex()));
+            return (o.reverse(), { tokens: o, numArgs: n });
         }
         return a;
     }
@@ -10247,7 +10247,7 @@ var aB =
         Ώ: "\u03A9\u0301",
         Ὼ: "\u03A9\u0300",
     };
-class aL {
+class aO {
     constructor(e, t) {
         ((this.mode = void 0),
             (this.gullet = void 0),
@@ -10294,7 +10294,7 @@ class aL {
         for (var r = []; ;) {
             "math" === this.mode && this.consumeSpaces();
             var a = this.fetch();
-            if (aL.endOfExpression.has(a.text) || (t && a.text === t) || (e && tu[a.text] && tu[a.text].infix)) break;
+            if (aO.endOfExpression.has(a.text) || (t && a.text === t) || (e && tu[a.text] && tu[a.text].infix)) break;
             var n = this.parseAtom(t);
             if (n) {
                 if ("internal" === n.type) continue;
@@ -10314,13 +10314,13 @@ class aL {
         if (-1 === t || !i) return e;
         var i,
             s,
-            l,
-            o = e.slice(0, t),
+            o,
+            l = e.slice(0, t),
             h = e.slice(t + 1);
         return (
-            (s = 1 === o.length && "ordgroup" === o[0].type ? o[0] : { type: "ordgroup", mode: this.mode, body: o }),
-            (l = 1 === h.length && "ordgroup" === h[0].type ? h[0] : { type: "ordgroup", mode: this.mode, body: h }),
-            ["\\\\abovefrac" === i ? this.callFunction(i, [s, e[t], l], []) : this.callFunction(i, [s, l], [])]
+            (s = 1 === l.length && "ordgroup" === l[0].type ? l[0] : { type: "ordgroup", mode: this.mode, body: l }),
+            (o = 1 === h.length && "ordgroup" === h[0].type ? h[0] : { type: "ordgroup", mode: this.mode, body: h }),
+            ["\\\\abovefrac" === i ? this.callFunction(i, [s, e[t], o], []) : this.callFunction(i, [s, o], [])]
         );
     }
     handleSupSubscript(e) {
@@ -10360,20 +10360,20 @@ class aL {
             } else if ("'" === i.text) {
                 if (t) throw new a("Double superscript", i);
                 var s = { type: "textord", mode: this.mode, text: "\\prime" },
-                    l = [s];
-                for (this.consume(); "'" === this.fetch().text;) (l.push(s), this.consume());
-                ("^" === this.fetch().text && l.push(this.handleSupSubscript("superscript")),
-                    (t = { type: "ordgroup", mode: this.mode, body: l }));
+                    o = [s];
+                for (this.consume(); "'" === this.fetch().text;) (o.push(s), this.consume());
+                ("^" === this.fetch().text && o.push(this.handleSupSubscript("superscript")),
+                    (t = { type: "ordgroup", mode: this.mode, body: o }));
             } else if (aq[i.text]) {
-                var o = aB.test(i.text),
+                var l = aB.test(i.text),
                     h = [];
                 for (h.push(new r$(aq[i.text])), this.consume(); ;) {
                     var u = this.fetch().text;
-                    if (!aq[u] || aB.test(u) !== o) break;
+                    if (!aq[u] || aB.test(u) !== l) break;
                     (h.unshift(new r$(aq[u])), this.consume());
                 }
                 var c = this.subparse(h);
-                o
+                l
                     ? (r = { type: "ordgroup", mode: "math", body: c })
                     : (t = { type: "ordgroup", mode: "math", body: c });
             } else break;
@@ -10398,9 +10398,9 @@ class aL {
                 throw new a("Can't use function '" + n + "' in math mode", r);
         } else throw new a("Can't use function '" + n + "' in text mode", r);
         var s = this.parseArguments(n, i),
-            l = s.args,
-            o = s.optArgs;
-        return this.callFunction(n, l, o, r, e);
+            o = s.args,
+            l = s.optArgs;
+        return this.callFunction(n, o, l, r, e);
     }
     callFunction(e, t, r, n, i) {
         var s = tu[e];
@@ -10408,15 +10408,15 @@ class aL {
         throw new a("No function handler for " + e);
     }
     parseArguments(e, t) {
-        var r = null != (o = t.numOptionalArgs) ? o : 0,
+        var r = null != (l = t.numOptionalArgs) ? l : 0,
             n = t.numArgs + r;
         if (0 === n) return { args: [], optArgs: [] };
-        for (var i = [], s = [], l = 0; l < n; l++) {
-            var o,
+        for (var i = [], s = [], o = 0; o < n; o++) {
+            var l,
                 h,
-                u = null == (h = t.argTypes) ? void 0 : h[l],
-                c = l < r;
-            (("primitive" in t && t.primitive && null == u) || ("sqrt" === t.type && 1 === l && null == s[0])) &&
+                u = null == (h = t.argTypes) ? void 0 : h[o],
+                c = o < r;
+            (("primitive" in t && t.primitive && null == u) || ("sqrt" === t.type && 1 === o && null == s[0])) &&
                 (u = "primitive");
             var m = this.parseGroupOfType("argument to '" + e + "'", u, c);
             if (c) s.push(m);
@@ -10450,9 +10450,9 @@ class aL {
                 );
             case "primitive":
                 if (r) throw new a("A primitive argument cannot be optional");
-                var l = this.parseGroup(e);
-                if (null == l) throw new a("Expected group as " + e, this.fetch());
-                return l;
+                var o = this.parseGroup(e);
+                if (null == o) throw new a("Expected group as " + e, this.fetch());
+                return o;
             case "original":
             case void 0:
                 return this.parseArgumentGroup(r);
@@ -10529,15 +10529,15 @@ class aL {
             this.consume();
             var s = "{" === i ? "}" : "\\endgroup";
             this.gullet.beginGroup();
-            var l = this.parseExpression(!1, s),
-                o = this.fetch();
+            var o = this.parseExpression(!1, s),
+                l = this.fetch();
             (this.expect(s),
                 this.gullet.endGroup(),
                 (r = {
                     type: "ordgroup",
                     mode: this.mode,
-                    loc: rU.range(n, o),
-                    body: l,
+                    loc: rU.range(n, l),
+                    body: o,
                     semisimple: "\\begingroup" === i || void 0,
                 }));
         } else if (
@@ -10611,12 +10611,12 @@ class aL {
                     token: e,
                 });
             var s,
-                l,
-                o = en[this.mode][t].group,
+                o,
+                l = en[this.mode][t].group,
                 h = rU.range(e);
-            s = l = t5.has(o)
-                ? { type: "atom", mode: this.mode, family: o, loc: h, text: t }
-                : { type: o, mode: this.mode, loc: h, text: t };
+            s = o = t5.has(l)
+                ? { type: "atom", mode: this.mode, family: l, loc: h, text: t }
+                : { type: l, mode: this.mode, loc: h, text: t };
         } else {
             if (!(t.charCodeAt(0) >= 128)) return null;
             (this.settings.strict &&
@@ -10657,11 +10657,11 @@ class aL {
         return s;
     }
 }
-aL.endOfExpression = new Set(["}", "\\endgroup", "\\end", "\\right", "&"]);
-var aN = function (e, t) {
+aO.endOfExpression = new Set(["}", "\\endgroup", "\\end", "\\right", "&"]);
+var aL = function (e, t) {
         if (!("string" == typeof e || e instanceof String))
             throw TypeError("KaTeX can only parse string typed expression");
-        var r = new aL(e, t);
+        var r = new aO(e, t);
         delete r.gullet.macros.current["\\df@tag"];
         var n = r.parse();
         if (
@@ -10674,7 +10674,7 @@ var aN = function (e, t) {
         }
         return n;
     },
-    aO = function (e, t, r) {
+    aN = function (e, t, r) {
         t.textContent = "";
         var a = aJ(e, r).toNode();
         t.appendChild(a);
@@ -10683,7 +10683,7 @@ var aN = function (e, t) {
     "CSS1Compat" !== document.compatMode &&
     ("u" > typeof console &&
         console.warn("Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype."),
-    (aO = function () {
+    (aN = function () {
         throw new a("KaTeX doesn't work in quirks mode.");
     }));
 var aH = function (e, t, r) {
@@ -10694,7 +10694,7 @@ var aH = function (e, t, r) {
     aJ = function (e, t) {
         var r = new g(t);
         try {
-            var a = aN(e, r);
+            var a = aL(e, r);
             return tG(a, e, r);
         } catch (t) {
             return aH(t, e, r);
@@ -10702,21 +10702,21 @@ var aH = function (e, t, r) {
     },
     aP = {
         version: "0.19.1",
-        render: aO,
+        render: aN,
         renderToString: function (e, t) {
             return aJ(e, t).toMarkup();
         },
         ParseError: a,
         SETTINGS_SCHEMA: f,
         __parse: function (e, t) {
-            return aN(e, new g(t));
+            return aL(e, new g(t));
         },
         __renderToDomTree: aJ,
         __renderToHTMLTree: function (e, t) {
             var r,
                 a = new g(t);
             try {
-                return ((r = aN(e, a)), tX(e4(["katex"], [tS(r, tZ(a))]), a));
+                return ((r = aL(e, a)), tX(e4(["katex"], [tS(r, tZ(a))]), a));
             } catch (t) {
                 return aH(t, e, a);
             }

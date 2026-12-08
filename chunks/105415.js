@@ -15,8 +15,8 @@ var l = n(582128),
     g = n(620632),
     x = n(73153),
     S = n(463347),
-    y = n(125831),
-    E = n(652215),
+    E = n(125831),
+    y = n(652215),
     C = n(805143),
     A = n(194567),
     I = n(980504),
@@ -118,12 +118,12 @@ function _(e) {
                 let { topSoundsTTL: e } = n;
                 if (null == e || Date.now() < e) return;
             }
-            y.A.getIsFetching(e) ||
+            E.A.getIsFetching(e) ||
                 ((t = e),
                 (0, S.tZ)(t) ||
                     (x.h.dispatch({ type: "TOP_SOUNDBOARD_SOUNDS_FETCH", guildId: t }),
                     g.Bo.get({
-                        url: E.Rsh.TOP_SOUNDBOARD_SOUNDS_FOR_GUILD(t),
+                        url: y.Rsh.TOP_SOUNDBOARD_SOUNDS_FOR_GUILD(t),
                         oldFormErrors: !0,
                         rejectWithError: !0,
                     }).then(

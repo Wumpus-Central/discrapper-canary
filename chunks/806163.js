@@ -186,8 +186,8 @@ var y = (function (t) {
             e
         );
     })(r.Component),
-    x = {},
-    b = 0;
+    b = {},
+    x = 0;
 function _(t, e) {
     return (
         void 0 === t && (t = "/"),
@@ -195,9 +195,9 @@ function _(t, e) {
         "/" === t
             ? t
             : (function (t) {
-                  if (x[t]) return x[t];
+                  if (b[t]) return b[t];
                   var e = c().compile(t);
-                  return (b < 1e4 && ((x[t] = e), b++), e);
+                  return (x < 1e4 && ((b[t] = e), x++), e);
               })(t)(e, { pretty: !0 })
     );
 }

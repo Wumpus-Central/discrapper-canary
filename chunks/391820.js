@@ -37,10 +37,10 @@ let I = {},
     b = [],
     M = {},
     T = { status: "ok", lastRequest: null, lastResponse: null },
-    L = [],
-    w = [];
+    w = [],
+    L = [];
 function k() {
-    L = p.A.getProps()
+    w = p.A.getProps()
         .results.filter((e) => e.type === m.rD.TEXT_CHANNEL && 0 === e.record.type)
         .map((e) => e.record.id);
 }
@@ -68,7 +68,7 @@ class R extends c.Ay.PersistedStore {
             .sort((e, t) => _.default.extractTimestamp(t.endId) - _.default.extractTimestamp(e.endId));
     }
     summaries(e) {
-        return I[e] ?? w;
+        return I[e] ?? L;
     }
     shouldShowTopicsBar() {
         return l;
@@ -119,7 +119,7 @@ class R extends c.Ay.PersistedStore {
         let { withQuickSwitcher: t, withChannelAffinities: n, withUnreads: l, numChannels: s = 25 } = e,
             a = [];
         return (
-            t && (a = a.concat(L)),
+            t && (a = a.concat(w)),
             n && (a = a.concat(b.map((e) => e.channel_id))),
             l &&
                 (a = a.filter((e) => {

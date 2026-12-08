@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(478531),
     x = n(607470),
     S = n(274652),
-    y = n(256905),
-    E = n(302031),
+    E = n(256905),
+    y = n(302031),
     C = n(734057),
     A = n(515718),
     I = n(851023),
@@ -28,10 +28,10 @@ let k = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "vi
 function j(e) {
     let { alt: t, spoiler: n, renderContent: r, size: a } = e,
         [o, u] = i.useState(!1);
-    return (0, l.jsx)(E.Bs.Provider, {
+    return (0, l.jsx)(y.Bs.Provider, {
         value: !n,
-        children: (0, l.jsx)(E.Ay, {
-            type: E.Ay.Types.ATTACHMENT,
+        children: (0, l.jsx)(y.Ay, {
+            type: y.Ay.Types.ATTACHMENT,
             onReveal: () => u(!0),
             className: s()(T.spoilerContainer, {
                 [T.sizeXSmall]: a === b.L.XSMALL,
@@ -104,7 +104,7 @@ function _(e) {
         ),
         g = i.useCallback(() => {
             null != c &&
-                (0, y.R)({
+                (0, E.R)({
                     location: "ChannelAttachmentUpload",
                     items: [{ type: "IMAGE", url: c }],
                     shouldHideMediaOptions: !0,
@@ -235,8 +235,8 @@ n.d(
                     keyboardModeEnabled: g,
                     label: x,
                     size: S = b.L.MEDIUM,
-                    canEdit: y = !0,
-                    hideFileName: E = !1,
+                    canEdit: E = !0,
+                    hideFileName: y = !1,
                     clip: A,
                 } = e,
                 k = null != A,
@@ -310,7 +310,7 @@ n.d(
             return (0, l.jsxs)(b.A, {
                 actions: (0, l.jsxs)(i.Fragment, {
                     children: [
-                        y
+                        E
                             ? (0, l.jsx)(I.A, {
                                   className: s()({ [T.action]: j }),
                                   tooltip: k ? N.intl.string(N.t.MYgdY2) : N.intl.string(N.t.cuurzA),
@@ -330,7 +330,7 @@ n.d(
                                         }),
                               })
                             : null,
-                        y
+                        E
                             ? (0, l.jsx)(I.A, {
                                   className: s()({ [T.action]: j }),
                                   tooltip: k ? N.intl.string(v.default.V8YlF7) : N.intl.string(N.t.Y8ujqr),
@@ -364,7 +364,7 @@ n.d(
                 className: s()({ [T.attachmentItemSmall]: j }),
                 children: [
                     (0, l.jsx)(O, { upload: o, size: S, clip: A, guildId: _ }),
-                    !E &&
+                    !y &&
                         (0, l.jsx)("div", {
                             className: T.filenameContainer,
                             "aria-hidden": !0,

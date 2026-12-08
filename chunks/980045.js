@@ -1,10 +1,10 @@
-(t.d(l, { No: () => x, OT: () => E, VB: () => w, py: () => k, OY: () => q }), t(321073));
-var r = t(582128),
-    s = t(626551),
-    n = t(635377),
-    a = t.n(n),
-    o = t(181370),
-    i = t.n(o);
+(l.d(t, { No: () => x, OT: () => E, VB: () => w, py: () => k, OY: () => q }), l(321073));
+var r = l(582128),
+    s = l(626551),
+    n = l(635377),
+    a = l.n(n),
+    o = l(181370),
+    i = l.n(o);
 let c = new Set([
     "ada",
     "agda",
@@ -109,11 +109,11 @@ let c = new Set([
     "zig",
     "zsh",
 ]);
-var p = t(52133),
-    h = t(856383),
-    u = t(1145),
-    m = t(98424),
-    d = t(280164);
+var p = l(52133),
+    h = l(856383),
+    u = l(1145),
+    m = l(98424),
+    d = l(280164);
 let g = /^[a-z0-9_+\-.#]+$/,
     f = new (a())({ max: 256 }),
     j = new (a())({ max: 256 }),
@@ -252,47 +252,47 @@ let g = /^[a-z0-9_+\-.#]+$/,
     x = new Set([...c, ...Object.keys(y)]);
 function k(e) {
     if (null == e) return;
-    let l = e.toLowerCase();
-    if (!g.test(l)) return;
-    if (c.has(l)) return l;
-    let t = y[l];
-    if (null != t && c.has(t)) return t;
+    let t = e.toLowerCase();
+    if (!g.test(t)) return;
+    if (c.has(t)) return t;
+    let l = y[t];
+    if (null != l && c.has(l)) return l;
 }
 function w(e) {
     if (e.length > 1e4) return !1;
-    for (let l of e.split("\n")) if (l.length > 1e3) return !1;
+    for (let t of e.split("\n")) if (t.length > 1e3) return !1;
     return !0;
 }
-function q(e, l) {
-    let t = m.m.useConfig({ location: "syntax_highlighting_message" }),
-        s = (0, m.j)(e, t),
+function q(e, t) {
+    let l = m.m.useConfig({ location: "syntax_highlighting_message" }),
+        s = (0, m.j)(e, l),
         n = (0, d.Ct)(e ?? "", s),
         a = r.use(n),
         o = (0, d.F0)(e ?? "", s),
-        c = r.useMemo(() => i()(`${o}\0${e}\0${l}`), [o, e, l]),
+        c = r.useMemo(() => i()(`${o}\0${e}\0${t}`), [o, e, t]),
         u = r.useCallback(
             function () {
-                let t,
+                let l,
                     r = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : a;
                 if (j.has(c)) return;
                 let s = f.get(c);
                 if (void 0 !== s) return s;
                 if (null != r) {
                     try {
-                        t = (0, d.jL)(o, "message", () => ("v1" !== o || w(l) ? r.highlightToHtml(l) : null));
-                    } catch (l) {
+                        l = (0, d.jL)(o, "message", () => ("v1" !== o || w(t) ? r.highlightToHtml(t) : null));
+                    } catch (t) {
                         (j.set(c, !0),
                             f.del(c),
-                            h.A.captureException(l instanceof Error ? l : Error(String(l)), {
+                            h.A.captureException(t instanceof Error ? t : Error(String(t)), {
                                 tags: { app_context: "syntax_highlighting" },
                                 extra: { lang: e, engine: o },
                             }));
                         return;
                     }
-                    return (f.set(c, t ?? null), t);
+                    return (f.set(c, l ?? null), l);
                 }
             },
-            [c, l, o, a, e],
+            [c, t, o, a, e],
         ),
         [g, y] = r.useState(u);
     return (
@@ -300,25 +300,25 @@ function q(e, l) {
             y(u());
         }, [u]),
         r.useEffect(() => {
-            let l,
-                t = g?.missingInjections;
-            if (null == t || 0 === t.length) return;
+            let t,
+                l = g?.missingInjections;
+            if (null == l || 0 === l.length) return;
             let r =
-                (null == (l = v.get(c)) &&
+                (null == (t = v.get(c)) &&
                     b(c) &&
-                    ((l = (async function (e, l, t) {
-                        let r = await (0, d.jr)(l, t);
+                    ((t = (async function (e, t, l) {
+                        let r = await (0, d.jr)(t, l);
                         return (v.delete(e), f.del(e), r);
-                    })(c, t, o)),
-                    v.set(c, l)),
-                l);
+                    })(c, l, o)),
+                    v.set(c, t)),
+                t);
             if (null == r) return;
             let a = !1;
             return (
-                !(async function (l) {
-                    let t = await l,
+                !(async function (t) {
+                    let l = await t,
                         r = (0, d.Ct)(e ?? "", s);
-                    if (!t && r === n) return;
+                    if (!l && r === n) return;
                     let o = await r;
                     if (a) return;
                     let i = u(o);
@@ -339,20 +339,20 @@ function q(e, l) {
         g?.html ?? null
     );
 }
-let C = Object.fromEntries(s.W$.map((e, l) => [e, `var(--custom-ansi-color-${l})`])),
+let C = Object.fromEntries(s.W$.map((e, t) => [e, `var(--custom-ansi-color-${t})`])),
     _ = (0, s.rQ)(C);
 function E(e) {
-    let l = {};
-    (null != e.foreground && (l.color = _.value(e.foreground)),
-        null != e.background && (l.backgroundColor = _.value(e.background)),
-        e.decorations.has("bold") && (l.fontWeight = "bold"),
-        e.decorations.has("italic") && (l.fontStyle = "italic"));
-    let t = [];
+    let t = {};
+    (null != e.foreground && (t.color = _.value(e.foreground)),
+        null != e.background && (t.backgroundColor = _.value(e.background)),
+        e.decorations.has("bold") && (t.fontWeight = "bold"),
+        e.decorations.has("italic") && (t.fontStyle = "italic"));
+    let l = [];
     return (
-        e.decorations.has("underline") && t.push("underline"),
-        e.decorations.has("strikethrough") && t.push("line-through"),
-        e.decorations.has("overline") && t.push("overline"),
-        t.length > 0 && (l.textDecorationLine = t.join(" ")),
-        Object.keys(l).length > 0 ? l : void 0
+        e.decorations.has("underline") && l.push("underline"),
+        e.decorations.has("strikethrough") && l.push("line-through"),
+        e.decorations.has("overline") && l.push("overline"),
+        l.length > 0 && (t.textDecorationLine = l.join(" ")),
+        Object.keys(t).length > 0 ? t : void 0
     );
 }

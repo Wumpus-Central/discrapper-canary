@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(991898),
     x = n(211401),
     S = n(989837),
-    y = n(500049),
-    E = n(598071),
+    E = n(500049),
+    y = n(598071),
     C = n(60809),
     A = n(792996),
     I = n(215837);
@@ -27,7 +27,7 @@ let b = function (e) {
                 () => S.A.shouldShowPopup() && S.A.activeViewType() === t && S.A.activeChannelId() === n,
             ),
             { Component: o, events: u, play: c } = (0, f.c)(),
-            d = i.useContext(E.Ay);
+            d = i.useContext(y.Ay);
         i.useEffect(() => {
             function e() {
                 u.onMouseEnter();
@@ -40,7 +40,7 @@ let b = function (e) {
             );
         }, [d, u]);
         let h = i.useCallback(() => {
-                (a ? x.k(y.Se.DISMISSED) : (x.R(y.s4.TEXT, t, void 0, n), g.LK()), c());
+                (a ? x.k(E.Se.DISMISSED) : (x.R(E.s4.TEXT, t, void 0, n), g.LK()), c());
             }, [a, t, n, c]),
             b = (0, l.jsx)(o, { size: "refresh_sm", color: "currentColor" });
         return (0, l.jsx)("div", {
@@ -175,7 +175,7 @@ let el = i.memo(function (e) {
     let S = i.useCallback(() => {
             (0, W.r$)(K.kx.GIF, n, r.id);
         }, [n, r.id]),
-        { Component: y, events: E, play: C } = (0, Y.V)();
+        { Component: E, events: y, play: C } = (0, Y.V)();
     if (t) return null;
     let I = d === K.kx.GIF && h === n && p === r.id;
     return (0, l.jsx)(J.m, {
@@ -187,8 +187,8 @@ let el = i.memo(function (e) {
             className: m()(K.VQ, $.UD),
             children: (0, l.jsx)(en.A, {
                 className: $.x6,
-                onMouseEnter: E.onMouseEnter,
-                onMouseLeave: E.onMouseLeave,
+                onMouseEnter: y.onMouseEnter,
+                onMouseLeave: y.onMouseLeave,
                 onClick: () => {
                     (S(), C());
                 },
@@ -198,7 +198,7 @@ let el = i.memo(function (e) {
                 "aria-expanded": I,
                 "aria-haspopup": "dialog",
                 "aria-controls": f,
-                children: (0, l.jsx)(y, { size: "refresh_sm", color: "currentColor" }),
+                children: (0, l.jsx)(E, { size: "refresh_sm", color: "currentColor" }),
             }),
         }),
     });
@@ -245,11 +245,11 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
             { disabled: u, type: c, channel: d, ref: h } = e,
             [f, p, g, x] = (0, W.RQ)((e) => [e.activeView, e.pickerId, e.activeChannelId, e.activeViewType], M.x),
             S = f === K.kx.STICKER && x === c && g === d.id,
-            y = i.useCallback(() => {
+            E = i.useCallback(() => {
                 (0, W.r$)(K.kx.STICKER, c, d.id);
             }, [c, d.id]),
             {
-                Component: E,
+                Component: y,
                 events: C,
                 play: I,
             } = ((t = i.useRef(null)),
@@ -283,7 +283,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                       className: m()($.x6, $.KE),
                       ...C,
                       onClick: () => {
-                          (y(), I());
+                          (E(), I());
                       },
                       isActive: S,
                       "aria-label": A.intl.string(A.t.rZpidU),
@@ -291,7 +291,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                       "aria-haspopup": "dialog",
                       "aria-controls": p,
                       sparkle: !1,
-                      children: (0, l.jsx)(E, { size: "refresh_sm", color: "currentColor" }),
+                      children: (0, l.jsx)(y, { size: "refresh_sm", color: "currentColor" }),
                   }),
               });
     }),
@@ -303,8 +303,8 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 disabled: g,
                 channel: x,
                 handleSubmit: S,
-                isEmpty: y,
-                showAllButtons: E,
+                isEmpty: E,
+                showAllButtons: y,
                 expressionButtonsHidden: C,
             } = e,
             A = (0, T.n)("ChannelTextAreaButtons"),
@@ -323,7 +323,7 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
             F =
                 ((n = x.id),
                 (h = p),
-                (m = y),
+                (m = E),
                 (0, s.bG)([v.A, w.A], () => {
                     let e = v.A.getStickerPreview(n, h.drafts.type),
                         t = null != e && e.length > 0;
@@ -371,20 +371,20 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 K.push((0, l.jsx)(ei.A, { disabled: g, channel: x }, "gift")),
             p.gifs?.button != null &&
                 null == W &&
-                E &&
+                y &&
                 U &&
                 !C &&
                 K.push((0, l.jsx)(el, { disabled: g, type: p, channel: x }, "gif")),
             p.stickers?.button != null &&
                 null == W &&
-                E &&
+                y &&
                 V &&
                 !C &&
                 K.push((0, l.jsx)(ec, { disabled: g, type: p, channel: x }, "sticker"))),
         p.emojis?.button != null &&
             !C &&
             J &&
-            (E || C
+            (y || C
                 ? D && K.push((0, l.jsx)(Z, { disabled: g, type: p, channelId: x.id }, "emoji"))
                 : K.push((0, l.jsx)(X.A, { disabled: g, type: p, channel: x }, "expression"))),
         q && M && K.push((0, l.jsx)(N, { channelId: x.id, type: p }, "appLauncher")),

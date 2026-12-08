@@ -28,8 +28,8 @@ var i = n(477900),
     O = n(410558),
     R = n(891090),
     T = n(256449),
-    L = n(898578),
-    k = n(832628),
+    k = n(898578),
+    L = n(832628),
     P = n(378058),
     M = n(148355),
     w = n(172552),
@@ -168,8 +168,8 @@ var ex = n(710790),
     eO = n(581184);
 let eR = "data-search-index",
     eT = "data-search-columns",
-    eL = "search-emoji",
-    ek = "search-stickers",
+    ek = "search-emoji",
+    eL = "search-stickers",
     eP = "search-gifs",
     eM = "expression-search-results",
     ew = ["emoji", "sticker", "gif"];
@@ -438,7 +438,7 @@ function e3(e) {
         ea = l.useMemo(() => es?.locked ?? [], [es]);
     (0, T.XQ)();
     let eo = (0, d.bG)([F.default], () => F.default.getCurrentUser()),
-        ec = (0, d.bG)([L.A], () => L.A.hasLoadedStickerPacks),
+        ec = (0, d.bG)([k.A], () => k.A.hasLoadedStickerPacks),
         eu = null != u,
         ed = l.useMemo(() => (eu && ec ? (0, D.y)(Z, eo, a) : null), [eu, ec, Z, eo, a]),
         em = l.useMemo(() => ed?.sendable ?? [], [ed]),
@@ -492,11 +492,11 @@ function e3(e) {
             },
             [eD],
         ),
-        eF = l.useCallback(() => eG(eL), [eG]),
-        eJ = l.useCallback(() => eG(ek), [eG]),
+        eF = l.useCallback(() => eG(ek), [eG]),
+        eJ = l.useCallback(() => eG(eL), [eG]),
         eq = l.useCallback(() => eG(eP), [eG]),
-        e3 = eD.includes(eL),
-        e5 = eD.includes(ek),
+        e3 = eD.includes(ek),
+        e5 = eD.includes(eL),
         e4 = eD.includes(eP),
         e8 = l.useMemo(() => [f, ...ew.filter((e) => e !== f)], [f]),
         {
@@ -605,9 +605,9 @@ function e3(e) {
                 }
                 if (null == u || null == a) return;
                 let i = {
-                    type: k.op.STICKER,
+                    type: L.op.STICKER,
                     sticker: e.sticker,
-                    category: k.Z2.SEARCH_RESULTS,
+                    category: L.Z2.SEARCH_RESULTS,
                     packId: (0, P.FD)(e.sticker) ? e.sticker.pack_id : e.sticker.guild_id,
                     gridSectionIndex: 0,
                     rowIndex: 0,
@@ -619,7 +619,7 @@ function e3(e) {
                     currentUser: eo,
                     channel: a,
                     onSelect: () => {
-                        ((0, R.nQ)(i, Z, eh), u.onSelect(e.sticker, k.D6.STICKER_PICKER));
+                        ((0, R.nQ)(i, Z, eh), u.onSelect(e.sticker, L.D6.STICKER_PICKER));
                     },
                 });
             },

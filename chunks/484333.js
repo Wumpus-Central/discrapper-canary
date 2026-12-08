@@ -28,7 +28,7 @@ var i,
     O = n(792996),
     R = (((i = {})[(i.EMOJI = 0)] = "EMOJI"), (i[(i.EXPAND_OR_COLLAPSE_EMOJIS = 1)] = "EXPAND_OR_COLLAPSE_EMOJIS"), i);
 let T = [b.Am.DISALLOW_EXTERNAL, b.Am.DISALLOW_CUSTOM];
-var L = (((l = {})[(l.PREMIUM = 0)] = "PREMIUM"), (l[(l.ROLE_SUBSCRIPTION = 1)] = "ROLE_SUBSCRIPTION"), l);
+var k = (((l = {})[(l.PREMIUM = 0)] = "PREMIUM"), (l[(l.ROLE_SUBSCRIPTION = 1)] = "ROLE_SUBSCRIPTION"), l);
 n.d(
     t,
     {},
@@ -71,7 +71,7 @@ n.d(
                 [n, t, l, r, f, a, o],
             );
         },
-        a2: L,
+        a2: k,
         bm: R,
         cr: function (e) {
             let { emojiListRef: t } = e,
@@ -96,10 +96,10 @@ n.d(
                     emojiSpriteSize: h,
                     pinnedPacks: g,
                     showOnlyUnicode: R,
-                    sortSectionEmojis: L,
+                    sortSectionEmojis: k,
                 } = e,
-                k = (0, c.bG)([d.Ay], () => d.Ay.categories),
-                P = s.useMemo(() => (R ? f.Ay.getCategories() : k), [k, R]),
+                L = (0, c.bG)([d.Ay], () => d.Ay.categories),
+                P = s.useMemo(() => (R ? f.Ay.getCategories() : L), [L, R]),
                 M = (0, c.bG)([p.A], () => p.A.getGuild(t?.getGuildId()), [t]),
                 w = t?.getGuildId() ?? n,
                 D = (0, c.bG)([d.Ay], () => d.Ay.getDisambiguatedEmojiContext(w), [w]),
@@ -125,7 +125,7 @@ n.d(
                     let j = Math.floor(u / (h + 2 * m)),
                         C = 3 * j;
                     function A(r, o) {
-                        let u = L?.(r, o) ?? r,
+                        let u = k?.(r, o) ?? r,
                             m = new Map(),
                             f = i.has(o.sectionId),
                             [g, I] = a().partition(u, (e) => {
@@ -298,7 +298,7 @@ n.d(
                     }
                 }
                 return { columnCounts: c, emojiGrid: s, rowCountBySection: e, sectionDescriptors: n };
-            }, [D, u, h, m, r, i, X, H, t, l, K, J, $, W, P, M, V, g, F, G, U, z, L]);
+            }, [D, u, h, m, r, i, X, H, t, l, K, J, $, W, P, M, V, g, F, G, U, z, k]);
         },
     },
 );

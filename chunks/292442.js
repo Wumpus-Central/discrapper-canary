@@ -1,9 +1,9 @@
-var n = t(582128);
-let s = (0, n.createContext)(null),
-    a = { didCatch: !1, error: null };
-class i extends n.Component {
+var s = r(582128);
+let o = (0, s.createContext)(null),
+    n = { didCatch: !1, error: null };
+class i extends s.Component {
     constructor(e) {
-        (super(e), (this.resetErrorBoundary = this.resetErrorBoundary.bind(this)), (this.state = a));
+        (super(e), (this.resetErrorBoundary = this.resetErrorBoundary.bind(this)), (this.state = n));
     }
     static getDerivedStateFromError(e) {
         return { didCatch: !0, error: e };
@@ -11,48 +11,48 @@ class i extends n.Component {
     resetErrorBoundary() {
         let { error: e } = this.state;
         if (null !== e) {
-            for (var r, t, n = arguments.length, s = Array(n), i = 0; i < n; i++) s[i] = arguments[i];
-            (null == (r = (t = this.props).onReset) || r.call(t, { args: s, reason: "imperative-api" }),
-                this.setState(a));
+            for (var t, r, s = arguments.length, o = Array(s), i = 0; i < s; i++) o[i] = arguments[i];
+            (null == (t = (r = this.props).onReset) || t.call(r, { args: o, reason: "imperative-api" }),
+                this.setState(n));
         }
     }
-    componentDidCatch(e, r) {
-        var t, n;
-        null == (t = (n = this.props).onError) || t.call(n, e, r);
+    componentDidCatch(e, t) {
+        var r, s;
+        null == (r = (s = this.props).onError) || r.call(s, e, t);
     }
-    componentDidUpdate(e, r) {
-        let { didCatch: t } = this.state,
-            { resetKeys: n } = this.props;
+    componentDidUpdate(e, t) {
+        let { didCatch: r } = this.state,
+            { resetKeys: s } = this.props;
         if (
-            t &&
-            null !== r.error &&
+            r &&
+            null !== t.error &&
             (function () {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [],
-                    r = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
-                return e.length !== r.length || e.some((e, t) => !Object.is(e, r[t]));
-            })(e.resetKeys, n)
+                    t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
+                return e.length !== t.length || e.some((e, r) => !Object.is(e, t[r]));
+            })(e.resetKeys, s)
         ) {
-            var s, i;
-            (null == (s = (i = this.props).onReset) || s.call(i, { next: n, prev: e.resetKeys, reason: "keys" }),
-                this.setState(a));
+            var o, i;
+            (null == (o = (i = this.props).onReset) || o.call(i, { next: s, prev: e.resetKeys, reason: "keys" }),
+                this.setState(n));
         }
     }
     render() {
-        let { children: e, fallbackRender: r, FallbackComponent: t, fallback: a } = this.props,
-            { didCatch: i, error: o } = this.state,
-            c = e;
+        let { children: e, fallbackRender: t, FallbackComponent: r, fallback: n } = this.props,
+            { didCatch: i, error: a } = this.state,
+            l = e;
         if (i) {
-            let e = { error: o, resetErrorBoundary: this.resetErrorBoundary };
-            if ("function" == typeof r) c = r(e);
-            else if (t) c = (0, n.createElement)(t, e);
-            else if (void 0 !== a) c = a;
-            else throw o;
+            let e = { error: a, resetErrorBoundary: this.resetErrorBoundary };
+            if ("function" == typeof t) l = t(e);
+            else if (r) l = (0, s.createElement)(r, e);
+            else if (void 0 !== n) l = n;
+            else throw a;
         }
-        return (0, n.createElement)(
-            s.Provider,
-            { value: { didCatch: i, error: o, resetErrorBoundary: this.resetErrorBoundary } },
-            c,
+        return (0, s.createElement)(
+            o.Provider,
+            { value: { didCatch: i, error: a, resetErrorBoundary: this.resetErrorBoundary } },
+            l,
         );
     }
 }
-t.d(r, {}, { tH: i });
+r.d(t, {}, { tH: i });

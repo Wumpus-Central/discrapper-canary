@@ -37,7 +37,7 @@ n.d(
             let O = (0, s.bG)([I.A], () => I.A.getGuild(C)),
                 R = (0, s.bG)([p.A], () => null != C && p.A.getUserSubscriptionRoles(C).size > 0),
                 T = R ? j.intl.string(j.t.GoLM9z) : j.intl.formatToPlainString(j.t["h0u/Hi"], { serverName: O?.name }),
-                L = R ? j.intl.string(j.t.PjZ7Db) : j.intl.string(j.t.p8FG1D);
+                k = R ? j.intl.string(j.t.PjZ7Db) : j.intl.string(j.t.p8FG1D);
             return (0, i.jsxs)("div", {
                 className: _.kL,
                 children: [
@@ -73,7 +73,7 @@ n.d(
                             }),
                             (0, i.jsx)(c.h, { size: 24 }),
                             (0, i.jsx)(A.A, {
-                                text: L,
+                                text: k,
                                 onClick: function () {
                                     (0, E.pX)(x.BVt.CHANNEL(C, y.VV.ROLE_SUBSCRIPTIONS), { sourceLocationStack: v });
                                 },

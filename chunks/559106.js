@@ -182,7 +182,7 @@ function v(t, e) {
 function y(t) {
     if (t) return parseInt(t) > 0 ? t : void 0;
 }
-class x {
+class b {
     constructor() {
         (l(this, "targetElement"),
             l(this, "targetAncestry"),
@@ -312,9 +312,9 @@ class x {
         return e;
     }
 }
-let b = new x();
-"u" > typeof window && b.setContainer(document.body);
-let _ = o.createContext(b);
+let x = new b();
+"u" > typeof window && x.setContainer(document.body);
+let _ = o.createContext(x);
 var w = function (t, e, n, i) {
     var r = n ? n.call(i, t, e) : void 0;
     if (void 0 !== r) return !!r;
@@ -410,7 +410,7 @@ n.d(
                 [g, m] = o.useState(!1),
                 v = o.useContext(_),
                 y = o.Children.only(c),
-                { onBlur: x, onFocus: b, ...w } = y.props,
+                { onBlur: b, onFocus: x, ...w } = y.props,
                 E = o.useMemo(() => ({ className: l, offset: r }), [l, r]);
             (P(() => {
                 n && v.invalidate();
@@ -455,9 +455,9 @@ n.d(
                 }, [e, E, i, v, a, s]));
             let S = o.useCallback(
                     (t) => {
-                        (v.hide(), (d.current = !1), m(!1), null == x || x(t));
+                        (v.hide(), (d.current = !1), m(!1), null == b || b(t));
                     },
-                    [x, v],
+                    [b, v],
                 ),
                 T = o.useCallback(
                     (t) => {
@@ -465,9 +465,9 @@ n.d(
                         (t.currentTarget === t.target
                             ? ((d.current = !0), v.showElement(null != n ? n : t.currentTarget, E))
                             : (m(!0), e && v.showElement(null != n ? n : t.currentTarget, E)),
-                            null == b || b(t));
+                            null == x || x(t));
                     },
-                    [s, e, b, v, E],
+                    [s, e, x, v, E],
                 );
             return n && null == a && null == i
                 ? o.cloneElement(y, {
@@ -480,7 +480,7 @@ n.d(
         },
         xp: function (t) {
             let { containerRef: e, children: n, themeOptions: i } = t,
-                r = o.useRef(new x());
+                r = o.useRef(new b());
             return (
                 o.useEffect(() => {
                     (r.current.setContainer(e.current), r.current.setThemeOptions(i));

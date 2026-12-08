@@ -15,8 +15,8 @@ var l = n(477900),
     g = n(47167),
     x = n(442247),
     S = n(454908),
-    y = n(545868),
-    E = n(376943),
+    E = n(545868),
+    y = n(376943),
     C = n(465365),
     A = n(78390),
     I = n(678473),
@@ -149,7 +149,7 @@ function Z(e) {
         : (0, l.jsx)(h.Y, {
               targetElementRef: m,
               preload: async () => {
-                  await (0, y.a)(n, t);
+                  await (0, E.a)(n, t);
               },
               renderPopout: (e) => (0, l.jsx)(_.Y, { guildId: n, channelId: r, roleId: t, popoutProps: e }),
               position: "top",
@@ -164,8 +164,8 @@ function X(e) {
         s = "text",
         a = !0;
     return (null != n &&
-        ((r = (0, E.nc)(n) ? (0, g.m1)(n, D.default, L.A) : G.intl.string(G.t["/YzI63"])),
-        (s = (0, E.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
+        ((r = (0, y.nc)(n) ? (0, g.m1)(n, D.default, L.A) : G.intl.string(G.t["/YzI63"])),
+        (s = (0, y.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
         (a = (0, C.Y)(n.type))),
     a)
         ? (0, l.jsx)(N.A, { iconType: s, onContextMenu: null == n ? void 0 : i, children: r })

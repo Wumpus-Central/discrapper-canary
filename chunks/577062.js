@@ -27,13 +27,13 @@ t.d(
                 E = n || t || A,
                 I = h ? u.l : u.A,
                 j = (0, o.A)(n, t, A, m),
-                { events: v, play: N, Component: _ } = (0, s.L)(E ? "unmute" : "mute"),
-                T = t || A ? a.MicrophoneDenyIcon : _;
+                { events: v, play: N, Component: T } = (0, s.L)(E ? "unmute" : "mute"),
+                _ = t || A ? a.MicrophoneDenyIcon : T;
             return (
                 l.useEffect(() => () => N(), [N, E]),
                 (0, i.jsx)(I, {
                     ...f,
-                    iconComponent: T,
+                    iconComponent: _,
                     isTrayButton: !0,
                     caretColor: E ? "red" : "primaryDark",
                     caretAriaLabel: d.intl.string(d.t["+ybWO4"]),

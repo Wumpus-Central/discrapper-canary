@@ -20,16 +20,16 @@ var i = t(477900),
     j = t(793574),
     v = t(688810),
     N = t(628983),
-    _ = t(385318),
-    T = t(28499),
-    b = t(183184),
-    S = t(384059),
+    T = t(385318),
+    _ = t(28499),
+    S = t(183184),
+    b = t(384059),
     y = t(480890),
     O = t(643501),
     R = t(880144),
-    P = t(698441),
+    D = t(698441),
     M = t(394412),
-    D = t(859894),
+    P = t(859894),
     L = t(267102),
     G = t(931991),
     k = t(151476),
@@ -103,7 +103,7 @@ function eI(e) {
                 })(c, d, A, h, g),
                 iconComponent: A ? r.HandRequestDenyIcon : o.HandRequestSpeakIcon,
                 onClick: () => {
-                    ((0, S.XJ)(t, S.OP.REQUEST_TO_SPEAK, !c),
+                    ((0, b.XJ)(t, b.OP.REQUEST_TO_SPEAK, !c),
                         x(!0),
                         A
                             ? E.A.showAgeVerificationGetStartedModal({ entryPoint: I.q1.STAGE_CHANNEL_RAISE_HAND })
@@ -145,7 +145,7 @@ let ej = l.memo(function (e) {
             (0, i.jsxs)("div", {
                 className: ep.qi,
                 children: [
-                    (0, i.jsx)(eT, { channelId: n.id }),
+                    (0, i.jsx)(e_, { channelId: n.id }),
                     t ? (0, i.jsx)(eI, { channel: n }) : null,
                     (0, i.jsx)(H.A, { channel: n }),
                 ],
@@ -161,7 +161,7 @@ function ev(e) {
     return (0, i.jsx)(F.l, {
         isTrayButton: !0,
         onClick: function () {
-            ((0, S.XJ)(t, S.OP.SPEAK_ON_STAGE), l)
+            ((0, b.XJ)(t, b.OP.SPEAK_ON_STAGE), l)
                 ? E.A.showAgeVerificationGetStartedModal({ entryPoint: I.q1.STAGE_CHANNEL_RAISE_HAND })
                 : (0, et.e7)(n, !1);
         },
@@ -174,7 +174,7 @@ function eN(e) {
         a = (0, L.Us)(),
         { canManageGuildEvent: r } = (0, G.nr)(n),
         o = (0, s.bG)([ea.A], () => ea.A.getStageInstanceByChannel(n.id), [n.id]),
-        c = (0, s.bG)([P.Ay], () => P.Ay.getGuildScheduledEvent(o?.guild_scheduled_event_id)),
+        c = (0, s.bG)([D.Ay], () => D.Ay.getGuildScheduledEvent(o?.guild_scheduled_event_id)),
         { suppress: u } = (0, B.A)(n),
         g = W.default.getId(),
         [x] = (0, ex.A)(n),
@@ -183,10 +183,10 @@ function eN(e) {
         E = r(c),
         { parentAnalyticsLocation: I } = (0, v.Ay)(),
         N = l.useRef(null);
-    function _() {
+    function T() {
         return (function (e) {
             let { channel: n, appContext: t } = e;
-            ((0, S.XJ)(j.A.VOICE_CONTROL_TRAY, S.OP.DISCONNECT), (0, ed.A)(n))
+            ((0, b.XJ)(j.A.VOICE_CONTROL_TRAY, b.OP.DISCONNECT), (0, ed.A)(n))
                 ? (0, en.j3)(n, t)
                 : f.default.disconnect();
         })({ channel: n, appContext: a });
@@ -225,17 +225,17 @@ function eN(e) {
                   return (0, i.jsx)(X.A, {
                       ref: N,
                       label: ef.intl.string(ef.t.c6qKwr),
-                      onClick: _,
+                      onClick: T,
                       onPopoutClick: t,
                       popoutOpen: l,
                   });
               },
           })
         : (u && !p) || x
-          ? (0, i.jsx)(X.A, { label: ef.intl.string(ef.t.SMKyih), onClick: _ })
-          : (0, i.jsx)(X.A, { label: ef.intl.string(ef.t.c6qKwr), onClick: _ });
+          ? (0, i.jsx)(X.A, { label: ef.intl.string(ef.t.SMKyih), onClick: T })
+          : (0, i.jsx)(X.A, { label: ef.intl.string(ef.t.c6qKwr), onClick: T });
 }
-function e_(e) {
+function eT(e) {
     let { channel: n } = e,
         { parentAnalyticsLocation: t } = (0, v.Ay)();
     return (0, i.jsx)(F.l, {
@@ -243,11 +243,11 @@ function e_(e) {
         iconComponent: g.GroupArrowDownIcon,
         label: ef.intl.string(ef.t.ezLpY6),
         onClick: function () {
-            ((0, S.XJ)(t, S.OP.MOVE_TO_AUDIENCE), (0, et.Tf)(n));
+            ((0, b.XJ)(t, b.OP.MOVE_TO_AUDIENCE), (0, et.Tf)(n));
         },
     });
 }
-function eT(e) {
+function e_(e) {
     let { channelId: n } = e,
         { parentAnalyticsLocation: t } = (0, v.Ay)(),
         l = (0, s.bG)([eu.A], () => eu.A.isMuted()),
@@ -261,7 +261,7 @@ function eT(e) {
               iconComponent: l ? x.MusicSlashIcon : C.MusicIcon,
               color: l ? void 0 : "green",
               onClick: () => {
-                  ((0, S.XJ)(t, S.OP.STAGE_MUSIC, l), (0, eo.k)(!l));
+                  ((0, b.XJ)(t, b.OP.STAGE_MUSIC, l), (0, eo.k)(!l));
               },
           })
         : (0, i.jsx)(F.l, {
@@ -271,11 +271,11 @@ function eT(e) {
               iconComponent: r ? C.MusicIcon : x.MusicSlashIcon,
               color: r ? "green" : void 0,
               onClick: () => {
-                  ((0, S.XJ)(t, S.OP.STAGE_MUSIC, !r), (0, eo.C)(!r));
+                  ((0, b.XJ)(t, b.OP.STAGE_MUSIC, !r), (0, eo.C)(!r));
               },
           });
 }
-let eb = l.memo(function (e) {
+let eS = l.memo(function (e) {
     let { channel: n } = e,
         { parentAnalyticsLocation: t } = (0, v.Ay)(),
         { suppress: a, selfMute: r, mute: o } = (0, B.A)(n),
@@ -290,17 +290,17 @@ let eb = l.memo(function (e) {
         E = (0, s.bG)([N.A], () => N.A.getStreamParticipants(n.id)[0], [n.id]),
         I = (0, er.qT)(n.id),
         j = g > 0,
-        S = (x && !I) || (null != E && E.user.id !== C?.id),
-        P = (0, y.s)("AudioDeviceMenu", t, { entrypoint: eC.GK.CARET }),
+        b = (x && !I) || (null != E && E.user.id !== C?.id),
+        D = (0, y.s)("AudioDeviceMenu", t, { entrypoint: eC.GK.CARET }),
         M = l.useRef(null),
-        D = l.useRef(null);
+        P = l.useRef(null);
     if (null == C) return null;
     let L = (0, i.jsx)(d.Y, {
         targetElementRef: M,
         renderPopout: (e) => {
             let { closePopout: n } = e;
             return (0, i.jsx)(z.A, {
-                children: (0, i.jsx)(T.A, {
+                children: (0, i.jsx)(_.A, {
                     onClose: n,
                     minimal: !0,
                     onInteraction: (0, y.s)("VideoDeviceMenu", t, { entrypoint: eC.GK.CARET }),
@@ -337,11 +337,11 @@ let eb = l.memo(function (e) {
                       className: ep.qi,
                       children: [
                           (0, i.jsx)(d.Y, {
-                              targetElementRef: D,
+                              targetElementRef: P,
                               renderPopout: (e) => {
                                   let { closePopout: n } = e;
                                   return (0, i.jsx)(z.A, {
-                                      children: (0, i.jsx)(_.default, {
+                                      children: (0, i.jsx)(T.default, {
                                           onClose: n,
                                           renderInputDevices: !0,
                                           renderInputModes: !0,
@@ -350,7 +350,7 @@ let eb = l.memo(function (e) {
                                           renderOutputVolume: !0,
                                           renderDeafen: !0,
                                           minimal: !0,
-                                          onInteraction: P,
+                                          onInteraction: D,
                                       }),
                                   });
                               },
@@ -362,14 +362,14 @@ let eb = l.memo(function (e) {
                                   let { onClick: t } = e,
                                       { isShown: l } = n;
                                   return (0, i.jsx)(q.A, {
-                                      ref: D,
+                                      ref: P,
                                       centerButton: !0,
                                       onPopoutClick: t,
                                       selfMute: r,
                                       serverMute: o,
                                       suppress: a,
                                       popoutOpen: l,
-                                      onClick: () => (0, b.A)(o, a, "Stage Channel Controls"),
+                                      onClick: () => (0, S.A)(o, a, "Stage Channel Controls"),
                                       awaitingRemote: u,
                                   });
                               },
@@ -388,13 +388,13 @@ let eb = l.memo(function (e) {
                               exitFullScreen: () => null,
                               canGoLive: f,
                               hasPermission: m,
-                              disabled: S,
+                              disabled: b,
                           })
                         : null,
-                    (0, i.jsx)(eT, { channelId: n.id }),
+                    (0, i.jsx)(e_, { channelId: n.id }),
                     p && (0, i.jsx)(eI, { channel: n }),
                     p && c && a && (0, i.jsx)(ev, { channel: n }),
-                    p && !a && (0, i.jsx)(e_, { channel: n }),
+                    p && !a && (0, i.jsx)(eT, { channel: n }),
                     (0, i.jsx)(H.A, { channel: n }),
                 ],
             }),
@@ -402,12 +402,12 @@ let eb = l.memo(function (e) {
         ],
     });
 });
-function eS(e) {
+function eb(e) {
     let { channel: n } = e;
     return (0, i.jsxs)("div", {
         className: ep.iE,
         children: [
-            (0, i.jsx)("div", { className: ep.qi, children: (0, i.jsx)(eT, { channelId: n.id }) }),
+            (0, i.jsx)("div", { className: ep.qi, children: (0, i.jsx)(e_, { channelId: n.id }) }),
             (0, i.jsx)(eN, { channel: n }),
         ],
     });
@@ -422,7 +422,7 @@ let ey = l.memo(function (e) {
         u = (0, s.bG)([N.A], () => (null != n ? N.A.getSelectedParticipant(n.id) : null)),
         d = !c && null == u;
     return t
-        ? (0, i.jsx)(eS, { channel: n })
+        ? (0, i.jsx)(eb, { channel: n })
         : l || a
           ? (0, i.jsxs)("div", {
                 className: ep.My,
@@ -432,11 +432,11 @@ let ey = l.memo(function (e) {
                         children: [
                             d ? (0, i.jsx)(M.A, { channelId: n?.id }) : null,
                             (0, i.jsx)("div", { className: ep.me }),
-                            d && r && !o ? (0, i.jsx)(D.A, { highlight: !0, channel: n }) : null,
+                            d && r && !o ? (0, i.jsx)(P.A, { highlight: !0, channel: n }) : null,
                             (0, i.jsx)("div", { className: ep.me }),
                         ],
                     }),
-                    (0, i.jsx)(eb, { channel: n }),
+                    (0, i.jsx)(eS, { channel: n }),
                 ],
             })
           : (0, i.jsx)(ej, { channel: n });

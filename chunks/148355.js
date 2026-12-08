@@ -141,7 +141,7 @@ function T(e) {
               }),
           });
 }
-let L = (e) => {
+let k = (e) => {
         let {
                 shouldAnimate: t,
                 sticker: n,
@@ -207,7 +207,7 @@ let L = (e) => {
                   }),
               });
     },
-    k = (e) => {
+    L = (e) => {
         let {
                 disableAnimation: t,
                 enlargeScaleFactor: n,
@@ -291,7 +291,7 @@ function P(e) {
         I = (0, x.Th)(t) && !n,
         p = l.useRef(null);
     if (null == u) return null;
-    let j = u.format_type === y.TG.LOTTIE ? T : L;
+    let j = u.format_type === y.TG.LOTTIE ? T : k;
     return (0, i.jsxs)(
         l.Fragment,
         {
@@ -310,7 +310,7 @@ function P(e) {
                     onError: g,
                 }),
                 s &&
-                    (0, i.jsx)(k, {
+                    (0, i.jsx)(L, {
                         disableAnimation: n,
                         enlargeScaleFactor: a,
                         enlargeWithName: r,
