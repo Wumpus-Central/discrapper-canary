@@ -8,7 +8,6 @@ e.exports = {
     wx: "header_QkVRhi",
     fP: "emojiGrid_QkVRhi",
     _X: "emojiItem_QkVRhi",
-    mp: "emojiImage_QkVRhi",
     sd: "stickerGrid_QkVRhi",
     fo: "stickerItem_QkVRhi",
     VB: "itemInspected_QkVRhi",

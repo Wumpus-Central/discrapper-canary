@@ -639,8 +639,8 @@ let e6 = (0, a.throttle)(
     300,
     { leading: !1, trailing: !0 },
 );
-var e9 = n(307301),
-    e7 = n(371680),
+var e7 = n(307301),
+    e9 = n(371680),
     e4 = n(683522);
 let te = (0, q.xI)(M.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_BAR_GRAPHIC_PRIMARY_DIMENSIONS),
     tt = (0, q.xI)(M.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_BAR_GRAPHIC_SECONDARY_DIMENSIONS),
@@ -681,13 +681,13 @@ let te = (0, q.xI)(M.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_B
                     ? (0, l.jsx)(ec.A, { isInteracting: !0, size: te, sticker: r, disableAnimation: !0 })
                     : (0, l.jsx)("div", {
                           className: e4.P,
-                          children: (0, l.jsx)(e9.PlusSmallIcon, {
+                          children: (0, l.jsx)(e7.PlusSmallIcon, {
                               size: "md",
                               color: "currentColor",
                               className: e4.K,
                           }),
                       });
-        return (0, l.jsx)(e7.A, {
+        return (0, l.jsx)(e9.A, {
             graphicPrimary: o,
             graphicSecondary: s,
             titlePrimary: r.name,
@@ -800,7 +800,7 @@ let tc = i.memo(function (e) {
                                     !b && (0, l.jsx)("div", { className: tu.fw }),
                                     (0, l.jsx)("div", {
                                         className: tu.P0,
-                                        children: (0, l.jsx)(e9.PlusSmallIcon, {
+                                        children: (0, l.jsx)(e7.PlusSmallIcon, {
                                             size: "md",
                                             color: "currentColor",
                                             className: tu.Kk,
@@ -1687,10 +1687,10 @@ var t2 = n(964404),
     t8 = n(203982),
     t3 = n(607180),
     t6 = n(49999),
-    t9 = n(732139),
-    t7 = n(307731),
+    t7 = n(732139),
+    t9 = n(307731),
     t4 = n(818625);
-let ne = 498 + t9.as.MEDIUM,
+let ne = 498 + t7.as.MEDIUM,
     nt = i.memo(function (e) {
         let { isActive: t, className: n, viewType: i, autoFocus: r = !1, "aria-controls": a, ...o } = e;
         return (0, l.jsx)(f.D, {
@@ -1806,7 +1806,7 @@ let ne = 498 + t9.as.MEDIUM,
             ea = M.gifs?.allowSending && !u.Fr && null != a,
             eo = M.stickers?.allowSending && null != O,
             eu = !M.expressionPicker?.onlyEmojis && (ea || eo),
-            ec = M.expressionPicker?.emojiIntention ?? t7.EmojiIntention.CHAT,
+            ec = M.expressionPicker?.emojiIntention ?? t9.EmojiIntention.CHAT,
             ef = en && (0, I.z)(ec),
             ep = ef && el,
             eg = eu && !ep,
@@ -1902,8 +1902,8 @@ let ne = 498 + t9.as.MEDIUM,
             eT = null != V ? V : "left" === U ? t4.sj : t4.Jg,
             ek = ea
                 ? (0, l.jsx)(nt, {
-                      id: t9.g9,
-                      "aria-controls": t9.ni,
+                      id: t7.g9,
+                      "aria-controls": t7.ni,
                       "aria-selected": $ === eh.kx.GIF,
                       isActive: $ === eh.kx.GIF,
                       viewType: eh.kx.GIF,
@@ -1922,8 +1922,8 @@ let ne = 498 + t9.as.MEDIUM,
                   })
                 : null,
             e_ = (0, l.jsx)(nt, {
-                id: t9.k1,
-                "aria-controls": t9.Do,
+                id: t7.k1,
+                "aria-controls": t7.Do,
                 "aria-selected": $ === eh.kx.EMOJI,
                 isActive: $ === eh.kx.EMOJI,
                 viewType: eh.kx.EMOJI,
@@ -1970,8 +1970,8 @@ let ne = 498 + t9.as.MEDIUM,
                                                                 et &&
                                                                     eN &&
                                                                     (0, l.jsx)(nt, {
-                                                                        id: t9.N6,
-                                                                        "aria-controls": t9.AA,
+                                                                        id: t7.N6,
+                                                                        "aria-controls": t7.AA,
                                                                         "aria-selected": $ === eh.kx.SOUNDBOARD,
                                                                         isActive: $ === eh.kx.SOUNDBOARD,
                                                                         viewType: eh.kx.SOUNDBOARD,
@@ -2016,7 +2016,7 @@ let ne = 498 + t9.as.MEDIUM,
                                                         persistSearch: !0,
                                                         channel: L,
                                                         containerWidth: q,
-                                                        emojiSize: null != q && q < ne ? t9.as.MEDIUM : t9.as.LARGE,
+                                                        emojiSize: null != q && q < ne ? t7.as.MEDIUM : t7.as.LARGE,
                                                         pickerIntention: ec,
                                                         showAddEmojiButton: null == L || null != L.guild_id,
                                                         closePopout: eS,
@@ -2195,7 +2195,7 @@ function nC(e) {
         : (0, l.jsx)(ng.A, { channel: t, closePopout: i });
 }
 var nA = n(728655),
-    nI = n(922618),
+    nI = n(780970),
     nb = n(580055),
     nN = n(646514),
     nv = n(996566),
@@ -2238,10 +2238,10 @@ let nX = (0, q.xI)(nN.A.space.PX_40),
     n8 = { ...n5, bottom: nJ },
     n3 = ":skeleton:",
     n6 = "gif-favorites";
-function n9(e, t) {
+function n7(e, t) {
     return `${e.id}:${(0, nF.se)(t)}`;
 }
-function n7(e) {
+function n9(e) {
     let { children: t } = e,
         n = i.useRef(null),
         [r, a] = i.useState({ start: !1, end: !1 }),
@@ -2514,7 +2514,7 @@ function le(e) {
                 if (null == n) return null;
                 if (n.isLoading) return `${n.id}${n3}${t}`;
                 let l = n.items[t];
-                return null == l ? null : n9(n, l);
+                return null == l ? null : n7(n, l);
             },
             [T],
         ),
@@ -2648,7 +2648,7 @@ function le(e) {
         Z = i.useCallback(
             (e, t) => {
                 for (let n of T) {
-                    let l = n.items.findIndex((t) => n9(n, t) === e);
+                    let l = n.items.findIndex((t) => n7(n, t) === e);
                     if (-1 !== l) return void F(n, n.items[l], l, t);
                 }
             },
@@ -2707,7 +2707,7 @@ function le(e) {
                 ? (0, l.jsx)("div", {
                       className: nZ.Ec,
                       "data-gif-category-strip": !0,
-                      children: (0, l.jsx)(n7, {
+                      children: (0, l.jsx)(n9, {
                           children: M.map((e) =>
                               (0, l.jsx)(
                                   n4,
@@ -2854,7 +2854,7 @@ class lu extends i.PureComponent {
             ? (0, l.jsx)(nj.Ay, {
                   ref: this.props.searchResultsRef,
                   channel: this.props.channel,
-                  pickerIntention: t7.EmojiIntention.CHAT,
+                  pickerIntention: t9.EmojiIntention.CHAT,
                   config: n,
                   primaryType: "gif",
                   analyticsLocation: this.props.analyticsLocation,
@@ -2874,9 +2874,9 @@ class lu extends i.PureComponent {
     }
     render() {
         return (0, l.jsxs)("div", {
-            id: t9.ni,
+            id: t7.ni,
             role: "tabpanel",
-            "aria-labelledby": t9.g9,
+            "aria-labelledby": t7.g9,
             className: ll.iE,
             onClick: ls,
             ref: this.props.forwardedRef,
@@ -3164,7 +3164,7 @@ let lM = i.memo(function (e) {
                                     !I && (0, l.jsx)("div", { className: lL.fw }),
                                     (0, l.jsx)("div", {
                                         className: lL.P0,
-                                        children: (0, l.jsx)(e9.PlusSmallIcon, {
+                                        children: (0, l.jsx)(e7.PlusSmallIcon, {
                                             size: "md",
                                             color: "currentColor",
                                             className: lL.Kk,
@@ -3812,8 +3812,8 @@ function l6(e) {
         i = (0, nj.vm)();
     return (0, l.jsx)(tV, { ...n, activeDescendant: t ? i : void 0 });
 }
-var l9 = n(627167);
-let l7 = { getId: (e) => e.id, getName: (e) => e.name, getUsageKey: (e) => e.id },
+var l7 = n(627167);
+let l9 = { getId: (e) => e.id, getName: (e) => e.name, getUsageKey: (e) => e.id },
     l4 = new Set([Z.Z2.GUILD, Z.Z2.PACK, Z.Z2.FAVORITE, Z.Z2.RECENT]);
 var ie = n(671644);
 let it = (0, q.xI)(M.A.STICKERS_CONSTANTS_STICKER_PICKER_BREAKPOINT_SMALL),
@@ -3851,11 +3851,11 @@ function ih(e) {
         b = (0, d.bG)([lh.A], () => ((0, lp.P5)(I) ? lh.A.stickerFrecencyWithoutFetchingLatest.usageHistory : lp.Bi)),
         N = i.useMemo(
             () =>
-                I === l9.h.DEFAULT
+                I === l7.h.DEFAULT
                     ? A
                     : A.map((e) => {
                           var t;
-                          return l4.has(e.type) ? { ...e, stickers: ((t = e.stickers), (0, lp.Ez)(t, I, b, l7)) } : e;
+                          return l4.has(e.type) ? { ...e, stickers: ((t = e.stickers), (0, lp.Ez)(t, I, b, l9)) } : e;
                       }),
             [A, I, b],
         ),
@@ -3986,7 +3986,7 @@ function ih(e) {
                     ? (0, l.jsx)(nj.Ay, {
                           ref: M,
                           channel: n,
-                          pickerIntention: t7.EmojiIntention.CHAT,
+                          pickerIntention: t9.EmojiIntention.CHAT,
                           config: a,
                           primaryType: "sticker",
                           analyticsLocation: c,
@@ -4189,7 +4189,7 @@ let ix = i.memo(function (e) {
             ep = V.gifs?.allowSending && !u.Fr && null != O,
             eg = V.stickers?.allowSending && null != L,
             ex = !V.expressionPicker?.onlyEmojis && (ep || eg),
-            eS = V.expressionPicker?.emojiIntention ?? t7.EmojiIntention.CHAT,
+            eS = V.expressionPicker?.emojiIntention ?? t9.EmojiIntention.CHAT,
             ey = ea && (0, I.z)(eS),
             eE = ey && eo,
             eC = (0, G.RQ)((e) => "" !== e.searchQuery);
@@ -4226,7 +4226,7 @@ let ix = i.memo(function (e) {
                     [],
                 ),
                 f),
-            eb = null != D.guild_id && eS !== t7.EmojiIntention.NO_CUSTOM_EMOJI,
+            eb = null != D.guild_id && eS !== t9.EmojiIntention.NO_CUSTOM_EMOJI,
             eN =
                 ee === eh.kx.EMOJI
                     ? { type: "emoji", showSortOptions: (0, nb.M)(eS, D.guild_id) }
@@ -4345,8 +4345,8 @@ let ix = i.memo(function (e) {
             eK = null != B ? B : "left" === W ? ig.sj : ig.Jg,
             eH = ep
                 ? (0, l.jsx)(ix, {
-                      id: t9.g9,
-                      "aria-controls": t9.ni,
+                      id: t7.g9,
+                      "aria-controls": t7.ni,
                       "aria-selected": ee === eh.kx.GIF,
                       isActive: ee === eh.kx.GIF,
                       viewType: eh.kx.GIF,
@@ -4369,8 +4369,8 @@ let ix = i.memo(function (e) {
                   })
                 : null,
             eq = (0, l.jsx)(ix, {
-                id: t9.k1,
-                "aria-controls": t9.Do,
+                id: t7.k1,
+                "aria-controls": t7.Do,
                 "aria-selected": ee === eh.kx.EMOJI,
                 isActive: ee === eh.kx.EMOJI,
                 viewType: eh.kx.EMOJI,
@@ -4426,8 +4426,8 @@ let ix = i.memo(function (e) {
                                                                 es &&
                                                                     eU &&
                                                                     (0, l.jsx)(ix, {
-                                                                        id: t9.N6,
-                                                                        "aria-controls": t9.AA,
+                                                                        id: t7.N6,
+                                                                        "aria-controls": t7.AA,
                                                                         "aria-selected": ee === eh.kx.SOUNDBOARD,
                                                                         isActive: ee === eh.kx.SOUNDBOARD,
                                                                         viewType: eh.kx.SOUNDBOARD,

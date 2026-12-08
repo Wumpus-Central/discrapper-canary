@@ -471,11 +471,11 @@ function eD(e) {
                                   t.e(166336),
                                   t.e(901992),
                                   t.e(405714),
-                                  t.e(935625),
+                                  t.e(523753),
                                   t.e(192985),
                                   t.e(849256),
                                   t.e(271494),
-                                  t.e(673683),
+                                  t.e(669287),
                                   t.e(521332),
                                   t.e(424199),
                                   t.e(596104),
@@ -526,7 +526,7 @@ function eD(e) {
                                   t.e(220507),
                                   t.e(837811),
                                   t.e(488990),
-                                  t.e(32799),
+                                  t.e(136015),
                                   t.e(662355),
                                   t.e(872648),
                                   t.e(565065),
@@ -937,8 +937,8 @@ var e0 = t(789645),
     e4 = t(312556),
     e2 = t(489673),
     e5 = t(958590),
-    e9 = t(129230),
-    e6 = t(957565),
+    e6 = t(129230),
+    e9 = t(957565),
     e3 = t(673707);
 let { INVITE_OPTIONS_7_DAYS: ne, INVITE_OPTIONS_UNLIMITED: nn } = I.Ay;
 function nt(e) {
@@ -1003,9 +1003,9 @@ function nt(e) {
                         autoFocus: !1,
                         onCopy: function (e) {
                             if (null == t || h) return;
-                            (0, e6.C)(e);
+                            (0, e9.C)(e);
                             let n = (0, M.dy)(t.entity_type);
-                            e9.default.track(eo.HAw.COPY_INSTANT_INVITE, {
+                            e6.default.track(eo.HAw.COPY_INSTANT_INVITE, {
                                 server: t.guild_id,
                                 channel: d,
                                 channel_type: n,
