@@ -689,6 +689,7 @@ var ey =
         (N.ADS_MANAGER_PAGE_VIEWED = "ads_manager_page_viewed"),
         (N.ADS_MANAGER_CTA_CLICKED = "ads_manager_cta_clicked"),
         (N.ADS_MANAGER_NO_AD_ACCOUNTS_VIEWED = "ads_manager_no_ad_accounts_viewed"),
+        (N.ADS_MANAGER_NOTICE_VIEWED = "ads_manager_notice_viewed"),
         N),
     eb = (((C = {}).CLIENT_TELEMETRY = "client_telemetry"), C),
     eD = (((O = {}).CLIENT_TELEMETRY = "/beaker"), O),
