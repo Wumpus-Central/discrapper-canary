@@ -175,7 +175,7 @@ let P = (e) => {
                   alt: "",
                   "aria-hidden": !0,
               }))
-            : (P("reset"), (0, n.jsx)("img", { src: T.Ut, alt: "", "aria-hidden": !0 }));
+            : (P("reset"), (0, n.jsx)("img", { src: T.U, alt: "", "aria-hidden": !0 }));
     },
     M = (e) => {
         let {
