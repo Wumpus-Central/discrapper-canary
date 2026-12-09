@@ -718,7 +718,7 @@ if (null == e8 || "0.0.0" !== e8.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 691325, Version Hash: e93caf20ba78b3ed72b9b96a0031d22aa18d9168`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 691349, Version Hash: 68c4c2baa5b05827282b0130f22ddc5b0a79aaec`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "691325";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "691349";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17051,7 +17051,7 @@ let pg = "isHideDevBanner",
                     className: t_()(pm.Wz, pm.mr),
                     children: [
                         (0, D.jsx)(pp, { className: pm.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "691325" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "691349" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -49012,18 +49012,6 @@ function xk(e) {
         [l, o] = em.useState(""),
         d = em.useId(),
         c = em.useId();
-    function u(e) {
-        let i = e.trim();
-        (K.default.track(V.HAw.SENTIMENT_SURVEY_ACTIONED, {
-            survey_id: t.id,
-            response_id: n,
-            action_type: "submitted",
-            score: a,
-            has_text: "" !== i,
-            free_text: "" !== i ? i : void 0,
-        }),
-            r("thanks"));
-    }
     return (0, D.jsx)(xM, {
         title: tR.intl.string(xG.default["h/+y3n"]),
         invitation: tR.intl.string(xG.default["8I9sPr"]),
@@ -49050,16 +49038,24 @@ function xk(e) {
                       disabled: null == a,
                       onClick: () => r("reason"),
                   })
-                : (0, D.jsxs)(D.Fragment, {
-                      children: [
-                          (0, D.jsx)(td.$, {
-                              variant: "secondary",
-                              minWidth: 96,
-                              text: tR.intl.string(tR.t["5Wxrcd"]),
-                              onClick: () => u(""),
-                          }),
-                          (0, D.jsx)(td.$, { minWidth: 96, text: tR.intl.string(tR.t.geKm7t), onClick: () => u(l) }),
-                      ],
+                : (0, D.jsx)(td.$, {
+                      minWidth: 96,
+                      text: tR.intl.string(tR.t.geKm7t),
+                      onClick: () => {
+                          let e;
+                          return (
+                              (e = l.trim()),
+                              void (K.default.track(V.HAw.SENTIMENT_SURVEY_ACTIONED, {
+                                  survey_id: t.id,
+                                  response_id: n,
+                                  action_type: "submitted",
+                                  score: a,
+                                  has_text: "" !== e,
+                                  free_text: "" !== e ? e : void 0,
+                              }),
+                              r("thanks"))
+                          );
+                      },
                   }),
         children: (0, D.jsxs)(T1.B, {
             gap: 16,
