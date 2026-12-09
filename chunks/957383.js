@@ -3754,7 +3754,6 @@ function r$(e) {
                                 )));
                         else if (t instanceof rB.kM)
                             for (let { localClipId: n, name: l } of ((i.gameIds = t.clips.map((e) => e.gameId)),
-                            (i.tags = t.clips.flatMap((e) => e.tags ?? []).map((e) => e.toString())),
                             (function (e, t) {
                                 let n = e.find((e) => e instanceof rB.kM),
                                     i = new Map(n?.clips.map((e) => [e.id, e.title])),
@@ -6276,9 +6275,9 @@ function o$(e) {
     }
 }
 var oQ = n(10974),
-    o0 = n(132085),
+    o0 = n(958479),
     o1 = n(741934),
-    o6 = n(368754),
+    o6 = n(592576),
     o2 = n(998556);
 function o4(e) {
     let { scrollerRef: t } = e,

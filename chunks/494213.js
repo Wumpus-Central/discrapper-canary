@@ -417,7 +417,6 @@ function Z(e) {
                                               spritesheetImageURL: e.spritesheetImageURL,
                                               spritesheetVttURL: e.spritesheetVttURL,
                                               title: e.title,
-                                              tags: e.tags,
                                           },
                                       ]
                                     : [],

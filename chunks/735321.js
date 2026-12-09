@@ -9,8 +9,8 @@ var l = n(761915),
     g = n(289173),
     a = n(851767),
     o = n(958805),
-    c = n(61881),
-    _ = n(229231);
+    _ = n(61881),
+    c = n(229231);
 n(600253);
 var f = n(792996);
 function p(e) {
@@ -22,7 +22,7 @@ function E() {
     return t?.widgets ?? [];
 }
 function m() {
-    return c.A.hasPendingChanges() ? (c.A.getPendingWidgets() ?? []) : E();
+    return _.A.hasPendingChanges() ? (_.A.getPendingWidgets() ?? []) : E();
 }
 function h(e) {
     return (
@@ -50,17 +50,7 @@ function y(e) {
 function A() {
     return m().find((e) => e instanceof d.kM) ?? null;
 }
-function G(e, t) {
-    if (t.length > 20) return;
-    let n = A();
-    if (null == n) return;
-    let i = new d.kM({
-        id: n.id,
-        clips: n.clips.map((n) => (n.id === e ? { ...n, tags: t.length > 0 ? t : void 0 } : n)),
-    });
-    o.A.setPendingWidgets(I(i));
-}
-function S(e, t, n) {
+function G(e, t, n) {
     let i = Object.values(l.X).length;
     if (n.length > i) return;
     let s = h(e);
@@ -76,7 +66,6 @@ n.d(
     t,
     {},
     {
-        $6: G,
         $C: function (e) {
             let t = A(),
                 n = t?.clips ?? [];
@@ -93,19 +82,8 @@ n.d(
                     ? f.intl.string(f.t.wiXdEa)
                     : f.intl.format(f.t["zR1+0/"], { numGames: i.u[e.type] });
         },
-        Fo: function (e, t) {
-            let n = A();
-            if (null == n) return;
-            let i = n.clips.find((t) => t.id === e);
-            i?.tags != null &&
-                0 !== i.tags.length &&
-                G(
-                    e,
-                    i.tags.filter((e) => e !== t),
-                );
-        },
         L: function (e) {
-            return _.Ok[e.type](e);
+            return c.Ok[e.type](e);
         },
         N5: function (e, t) {
             let n = A();
@@ -224,14 +202,14 @@ n.d(
             let t = m().filter((t) => t.getUniqueKey() !== e.getUniqueKey());
             o.A.setPendingWidgets(t);
         },
-        s1: S,
+        s1: G,
         tg: function (e, t, n) {
             let i = h(e);
             if (null == i) return;
             let l = i.games.find((e) => e.gameId === t);
             if (null == l || null == l.tags || 0 === l.tags.length) return;
             let s = l.tags.filter((e) => e !== n);
-            S(i.type, t, s.length > 0 ? s : []);
+            G(i.type, t, s.length > 0 ? s : []);
         },
         uA: function (e) {
             let t = p(e.type);

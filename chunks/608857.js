@@ -1,10 +1,10 @@
-var i = a(582128);
-a.d(
+var a = i(582128);
+i.d(
     t,
     {},
     {
         A: function (e) {
-            return i.useMemo(
+            return a.useMemo(
                 () =>
                     e.clips.map((e) => {
                         switch (e.status) {
@@ -19,7 +19,6 @@ a.d(
                                     spritesheetVttURL: e.spritesheetVttURL,
                                     clipEventsTimeline: e.clipEventsTimeline,
                                     title: e.title,
-                                    tags: e.tags,
                                 };
                             case "pending":
                                 return {
@@ -28,7 +27,6 @@ a.d(
                                     gameId: e.gameId,
                                     thumbnail: e.thumbnail,
                                     title: e.title,
-                                    tags: e.tags,
                                 };
                             case "uploading":
                                 return { status: "uploading", key: e.id, gameId: e.gameId, thumbnail: e.thumbnail };
