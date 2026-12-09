@@ -71,7 +71,7 @@ function I(e) {
         p = (0, i.bG)([u.A], () => u.A.getPremiumTypeSubscription()),
         m = (0, i.bG)([E.A], () => E.A.getPremiumTypeOverride()),
         g = l(s.t["2pG5Ga"], "2026-11-nitro-mking-page-main-cta", "element1", o),
-        T = (0, A.T)();
+        T = (0, A.TT)();
     if (null != T) return { buttonText: T, disabled: !1 };
     let S = a ?? s.intl.string(g),
         N = null != p ? (0, _.EL)(p) : null,

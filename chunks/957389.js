@@ -15,7 +15,7 @@ var r = n(855986),
     f = n(363075);
 function h(e) {
     if (!0 !== e.isGift && null == e.subscription && null == e.openInvoiceId) {
-        let t = (0, f.I)();
+        let t = (0, f.I3)();
         if (null != t)
             return void (0, A.A)({
                 initialPlanId: t.premiumPlanIdFromItems,
