@@ -1,4 +1,4 @@
-n.d(t, { wu: () => D, G6: () => S, nV: () => y, E5: () => U, H0: () => m, W5: () => g, Vj: () => p, s6: () => R });
+n.d(t, { wu: () => D, G6: () => S, nV: () => p, E5: () => U, H0: () => m, W5: () => g, Vj: () => y, s6: () => R });
 var r = n(620632),
     a = n(73153),
     i = n(149468),
@@ -86,14 +86,14 @@ async function S(e) {
         N((await r.Bo.post({ url: O.Rsh.GUILD_AUTOMOD_RULES(e.guildId), body: t, rejectWithError: (0, r.fT)() })).body)
     );
 }
-async function p(e) {
+async function y(e) {
     let t = M(e);
     return N(
         (await r.Bo.patch({ url: O.Rsh.GUILD_AUTOMOD_RULE(e.guildId, e.id), body: t, rejectWithError: (0, r.fT)() }))
             .body,
     );
 }
-async function y(e, t) {
+async function p(e, t) {
     return (await r.Bo.del({ url: O.Rsh.GUILD_AUTOMOD_RULE(t, e), rejectWithError: (0, r.fT)() }), !0);
 }
 async function m(e) {
@@ -112,12 +112,12 @@ function g(e, t, n) {
     let a = l.A.getGuild(e);
     null == a ||
         (d.A.can(O.xBc.MANAGE_GUILD, a) &&
-            (0, I.rI)(function () {
+            (0, I.rI)(async function () {
                 ((0, i.zV)(O.HAw.GUILD_AUTOMOD_FEEDBACK, {
                     feedback_type: E.Gb.MENTION_RAID_REMOVE_RESTRICTION,
                     decision_id: t,
                 }),
-                    r.Bo.post({ url: O.Rsh.GUILD_AUTOMOD_CLEAR_MENTION_RAID(e), rejectWithError: !0 }),
+                    await r.Bo.post({ url: O.Rsh.GUILD_AUTOMOD_CLEAR_MENTION_RAID(e), rejectWithError: !0 }),
                     n());
             }));
 }
