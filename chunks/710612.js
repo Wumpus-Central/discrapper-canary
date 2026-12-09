@@ -718,7 +718,7 @@ if (null == e8 || "0.0.0" !== e8.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 691297, Version Hash: b2484ecd097a60f8099a4de01df8bc27137355ec`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 691303, Version Hash: 7743d78e9a30a1b45c861af6f6b1fc6340483f44`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "691297";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "691303";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2242,8 +2242,7 @@ let ra = (0, ri.qT)({
             n.e(894292),
             n.e(242967),
             n.e(557729),
-            n.e(537014),
-            n.e(693615),
+            n.e(463143),
             n.e(804365),
             n.e(332447),
             n.e(77333),
@@ -4397,8 +4396,7 @@ let sI = (0, ri.Fe)({
                 n.e(391384),
                 n.e(242967),
                 n.e(557729),
-                n.e(537014),
-                n.e(693615),
+                n.e(463143),
                 n.e(363750),
                 n.e(28420),
                 n.e(477550),
@@ -17053,7 +17051,7 @@ let pg = "isHideDevBanner",
                     className: t_()(pm.Wz, pm.mr),
                     children: [
                         (0, D.jsx)(pp, { className: pm.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "691297" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "691303" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -32273,7 +32271,7 @@ let Rg = (0, ri.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(102170),
-                n.e(474750),
+                n.e(521332),
                 n.e(80148),
                 n.e(636373),
                 n.e(886913),
@@ -46870,7 +46868,7 @@ let G1 = (0, t$.Fe)({
             n.e(411938),
             n.e(198496),
             n.e(797845),
-            n.e(474750),
+            n.e(521332),
             n.e(174394),
             n.e(267526),
             n.e(669174),
@@ -47119,8 +47117,7 @@ let G1 = (0, t$.Fe)({
             n.e(391384),
             n.e(242967),
             n.e(557729),
-            n.e(537014),
-            n.e(693615),
+            n.e(463143),
             n.e(363750),
             n.e(28420),
             n.e(477550),

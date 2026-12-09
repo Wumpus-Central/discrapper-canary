@@ -1,0 +1,3 @@
+p.exports = JSON.parse(
+    '{"oRVh5u":["\u0E40\u0E14\u0E2A\u0E01\u0E4C\u0E17\u0E47\u0E2D\u0E1B"],"Wm4OMS":["\u0E41\u0E25\u0E47\u0E1B\u0E17\u0E47\u0E2D\u0E1B"]}',
+);
