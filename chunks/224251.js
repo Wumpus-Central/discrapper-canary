@@ -1,44 +1,51 @@
-var i = n(451988),
-    r = n(169604),
-    a = n(401843),
-    s = n(439372),
-    l = n(628983),
-    o = n(626584),
-    d = n(652896),
-    c = n(616356),
-    u = n(46653),
-    _ = n(495867),
-    E = n(434349),
-    A = n(294176),
-    f = n(957658),
-    h = n(134294),
-    I = n(218189),
-    p = n(652215),
-    m = n(731854);
-let g = "CallTransferManager",
-    T = new o.A(g);
-function S(e) {
+var i = n(855986),
+    r = n(451988),
+    a = n(827343),
+    s = n(169604),
+    l = n(597798),
+    o = n(401843),
+    d = n(439372),
+    c = n(628983),
+    u = n(626584),
+    _ = n(652896),
+    E = n(616356),
+    A = n(46653),
+    f = n(24898),
+    h = n(495867),
+    I = n(434349),
+    p = n(294176),
+    m = n(957658),
+    g = n(134294),
+    T = n(218189),
+    S = n(652215),
+    N = n(731854);
+let C = "CallTransferManager",
+    O = new u.A(C);
+function R() {
+    return m.p.getConfig({ location: C }, m.O).remoteControls;
+}
+function y(e) {
     return async (t) => {
         try {
             await e(t);
         } catch (e) {
-            T.error("Failed to handle remote voice command", e);
+            O.error("Failed to handle remote voice command", e);
         }
     };
 }
-class N extends s.A {
+class L extends d.A {
     watchedStreamCarry = null;
-    watchedStreamCarryTimeout = new i.Ep();
+    watchedStreamCarryTimeout = new r.Ep();
     askedDeviceInfoSessionIds = new Set();
     actions = {
-        POST_CONNECTION_OPEN: S(() => {
+        POST_CONNECTION_OPEN: y(() => {
             (this.askedDeviceInfoSessionIds.clear(), this.queryOtherDeviceInfo());
         }),
-        VOICE_STATE_UPDATES: S((e) => this.handleVoiceStateUpdates(e)),
-        PASSIVE_UPDATE_V2: S((e) => this.handleVoiceStateUpdates(e)),
-        REMOTE_COMMAND_RECEIVED: S((e) => this.handleRemoteCommandReceived(e)),
-        CALL_TRANSFER_WATCHED_STREAM_REQUESTED: S((e) => this.handleWatchedStreamRequested(e)),
-        RTC_CONNECTION_STATE: S((e) => this.handleRTCConnectionState(e)),
+        VOICE_STATE_UPDATES: y((e) => this.handleVoiceStateUpdates(e)),
+        PASSIVE_UPDATE_V2: y((e) => this.handleVoiceStateUpdates(e)),
+        REMOTE_COMMAND_RECEIVED: y((e) => this.handleRemoteCommandReceived(e)),
+        CALL_TRANSFER_WATCHED_STREAM_REQUESTED: y((e) => this.handleWatchedStreamRequested(e)),
+        RTC_CONNECTION_STATE: y((e) => this.handleRTCConnectionState(e)),
     };
     _terminate() {
         this.clearWatchedStreamCarry();
@@ -47,23 +54,36 @@ class N extends s.A {
         let { payload: t } = e,
             n = t.from_session_id;
         switch (t.type) {
-            case I.ym.WATCHED_STREAM_QUERY:
-                return void (0, E.pk)(
+            case T.ym.WATCHED_STREAM_QUERY:
+                return void (0, I.pk)(
                     n,
                     (function () {
-                        let e = u.default.getId(),
-                            t = c.A.getAllActiveStreams().filter(
-                                (t) => t.ownerId !== e && t.state !== p.XYD.ENDED && t.state !== p.XYD.FAILED,
+                        let e = A.default.getId(),
+                            t = E.A.getAllActiveStreams().filter(
+                                (t) => t.ownerId !== e && t.state !== S.XYD.ENDED && t.state !== S.XYD.FAILED,
                             );
                         if (0 === t.length) return null;
-                        let n = l.A.getSelectedParticipantId(t[0].channelId),
-                            i = t.find((e) => (0, d._z)(e) === n);
-                        return (0, d._z)(i ?? t[0]);
+                        let n = c.A.getSelectedParticipantId(t[0].channelId),
+                            i = t.find((e) => (0, _._z)(e) === n);
+                        return (0, _._z)(i ?? t[0]);
                     })(),
                 );
-            case I.ym.DEVICE_INFO_QUERY:
-                return void (0, E.rY)(n, await (0, A.H)());
-            case I.ym.WATCHED_STREAM_STATE: {
+            case T.ym.DEVICE_INFO_QUERY:
+                return void (0, I.rY)(n, await (0, p.H)(), R());
+            case T.ym.VOICE_STATE_UPDATE: {
+                let { self_mute: e, self_deaf: n } = t;
+                if ("boolean" != typeof e || "boolean" != typeof n || !R() || null == h.A.getChannelId()) return;
+                i.Ay.Emitter.batched(() => {
+                    (n !== f.Ay.isSelfDeaf() && a.default.toggleSelfDeaf({ syncRemote: !1, location: C }),
+                        n || e === f.Ay.getSettings().mute || a.default.setSelfMute(N.x.DEFAULT, e));
+                });
+                return;
+            }
+            case T.ym.DISCONNECT:
+                if (!R() || null == h.A.getChannelId()) return;
+                l.default.disconnect();
+                return;
+            case T.ym.WATCHED_STREAM_STATE: {
                 let e = this.watchedStreamCarry,
                     { stream_key: i } = t;
                 if (null == e || e.sessionId !== n) return;
@@ -77,16 +97,16 @@ class N extends s.A {
         let { voiceStates: t } = e;
         t.some((e) => {
             let { userId: t } = e;
-            return t === u.default.getId();
+            return t === A.default.getId();
         }) && this.queryOtherDeviceInfo();
     };
     queryOtherDeviceInfo() {
-        let e = (0, h.hW)();
+        let e = (0, g.hW)();
         null == e ||
-            !f.p.getConfig({ location: g }, f.O).enabled ||
-            (null != _.A.getRemoteDisconnectVoiceChannelId() && r.A.clearRemoteDisconnectVoiceChannelId(),
+            !m.p.getConfig({ location: C }, m.O).enabled ||
+            (null != h.A.getRemoteDisconnectVoiceChannelId() && s.A.clearRemoteDisconnectVoiceChannelId(),
             this.askedDeviceInfoSessionIds.has(e.sessionId) ||
-                (this.askedDeviceInfoSessionIds.add(e.sessionId), (0, E.NZ)(e.sessionId)));
+                (this.askedDeviceInfoSessionIds.add(e.sessionId), (0, I.NZ)(e.sessionId)));
     }
     clearWatchedStreamCarry() {
         ((this.watchedStreamCarry = null), this.watchedStreamCarryTimeout.stop());
@@ -98,18 +118,18 @@ class N extends s.A {
     };
     handleRTCConnectionState = (e) => {
         let { context: t } = e;
-        t === m.x.DEFAULT && (this.maybeWatchCarriedStream(), this.queryOtherDeviceInfo());
+        t === N.x.DEFAULT && (this.maybeWatchCarriedStream(), this.queryOtherDeviceInfo());
     };
     maybeWatchCarriedStream() {
         let e = this.watchedStreamCarry;
-        if (e?.streamKey == null || _.A.getChannelId() !== e.channelId || _.A.getState() !== p.S7L.RTC_CONNECTED)
+        if (e?.streamKey == null || h.A.getChannelId() !== e.channelId || h.A.getState() !== S.S7L.RTC_CONNECTED)
             return;
         let { streamKey: t } = e;
         this.clearWatchedStreamCarry();
-        let { ownerId: n, guildId: i } = (0, d.Iy)(t),
-            r = c.A.getStreamForUser(n, i);
-        null != r && (0, d._z)(r) === t && null == c.A.getActiveStreamForStreamKey(t) && (0, a.A9)(r);
+        let { ownerId: n, guildId: i } = (0, _.Iy)(t),
+            r = E.A.getStreamForUser(n, i);
+        null != r && (0, _._z)(r) === t && null == E.A.getActiveStreamForStreamKey(t) && (0, o.A9)(r);
     }
 }
-let C = new N();
-n.d(t, {}, { A: C });
+let b = new L();
+n.d(t, {}, { A: b });

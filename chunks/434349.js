@@ -32,9 +32,9 @@ n.d(
         pk: function (e, t) {
             u(e, { type: d.ym.WATCHED_STREAM_STATE, stream_key: t });
         },
-        rY: function (e, t) {
-            let { platform: n, formFactor: i, name: r } = t;
-            u(e, { type: d.ym.DEVICE_INFO_STATE, platform: n, form_factor: i, name: r });
+        rY: function (e, t, n) {
+            let { platform: i, formFactor: r, name: a } = t;
+            u(e, { type: d.ym.DEVICE_INFO_STATE, platform: i, form_factor: r, name: a, remote_controls: n });
         },
     },
 );

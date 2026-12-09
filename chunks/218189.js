@@ -4,6 +4,8 @@ var i,
         (i.WATCHED_STREAM_STATE = "WATCHED_STREAM_STATE"),
         (i.DEVICE_INFO_QUERY = "DEVICE_INFO_QUERY"),
         (i.DEVICE_INFO_STATE = "DEVICE_INFO_STATE"),
+        (i.VOICE_STATE_UPDATE = "VOICE_STATE_UPDATE"),
+        (i.DISCONNECT = "DISCONNECT"),
         i);
 n.d(
     t,

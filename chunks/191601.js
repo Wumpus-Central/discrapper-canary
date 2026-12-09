@@ -2,19 +2,23 @@ var i = n(435558),
     r = n(855986),
     a = n(73153),
     s = n(218189);
-let l = {};
-function o() {
-    l = {};
+let l = {},
+    o = new Set();
+function d() {
+    ((l = {}), o.clear());
 }
-class d extends r.Ay.Store {
+class c extends r.Ay.Store {
     static displayName = "CallTransferStore";
     getDeviceInfo(e) {
         return l[e];
     }
+    supportsRemoteControls(e) {
+        return o.has(e);
+    }
 }
-let c = new d(a.h, {
-    CONNECTION_OPEN: o,
-    LOGOUT: o,
+let u = new c(a.h, {
+    CONNECTION_OPEN: d,
+    LOGOUT: d,
     REMOTE_COMMAND_RECEIVED: function (e) {
         let { payload: t } = e,
             n = t.from_session_id;
@@ -30,8 +34,11 @@ let c = new d(a.h, {
                   }
                 : null;
         })(t);
-        if (null == r || (0, i.isEqual)(l[n], r)) return !1;
-        l = { ...l, [n]: r };
+        if (null == r) return !1;
+        let a = !0 === t.remote_controls,
+            d = !(0, i.isEqual)(l[n], r);
+        if (!d && o.has(n) === a) return !1;
+        (d && (l = { ...l, [n]: r }), a ? o.add(n) : o.delete(n));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });
