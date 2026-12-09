@@ -91,27 +91,6 @@
     border-radius: inherit
 }
 
-.removeClipButton_eFDzrU {
-    inset-inline-end: var(--space-8);
-    opacity: 0;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: opacity 50ms ease-in
-}
-
-.removeClipButton_eFDzrU:focus-within,
-.slot_eFDzrU:hover .removeClipButton_eFDzrU,
-.keyboard-mode .slot_eFDzrU:focus-within .removeClipButton_eFDzrU {
-    opacity: 1;
-    transition: opacity .15s ease-out
-}
-
-.isDragging_eFDzrU .removeClipButton_eFDzrU,
-.keyboard-mode .slot_eFDzrU:focus-within .isDragging_eFDzrU .removeClipButton_eFDzrU {
-    opacity: 0
-}
-
 .dragHandle_eFDzrU {
     align-items: center;
     border-radius: var(--radius-sm);
@@ -171,4 +150,4 @@
     transition: color .15s ease-out, border-color .15s ease-out
 }
 
-/*# sourceMappingURL=edf56f940b9e048d.css.map*/
+/*# sourceMappingURL=affe7bfb85fd97b5.css.map*/

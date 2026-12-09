@@ -210,12 +210,12 @@
     position: absolute
 }
 
-.previewControls_gjSLrr {
+.topControls_gjSLrr {
     opacity: 0;
     transition: opacity 50ms ease-in
 }
 
-.previewControls_gjSLrr,
+.topControls_gjSLrr,
 .uploadControls_gjSLrr {
     display: flex;
     gap: var(--space-8);
@@ -225,13 +225,13 @@
 }
 
 .bottomControls_gjSLrr:focus-within,
-.previewControls_gjSLrr:focus-within,
 .previewFrame_gjSLrr:hover .bottomControls_gjSLrr,
-.previewFrame_gjSLrr:hover .previewControls_gjSLrr,
+.previewFrame_gjSLrr:hover .topControls_gjSLrr,
+.topControls_gjSLrr:focus-within,
 .keyboard-mode .previewFrame_gjSLrr:focus-within .bottomControls_gjSLrr,
-.keyboard-mode .previewFrame_gjSLrr:focus-within .previewControls_gjSLrr {
+.keyboard-mode .previewFrame_gjSLrr:focus-within .topControls_gjSLrr {
     opacity: 1;
     transition: opacity .15s ease-out
 }
 
-/*# sourceMappingURL=7040b0f144e78579.css.map*/
+/*# sourceMappingURL=d48dc29c72091d48.css.map*/

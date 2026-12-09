@@ -11,6 +11,6 @@ r.exports = {
     AT: "previewGameIcon_gjSLrr",
     q6: "bottomControls_gjSLrr",
     Wg: "bareBottomControls_gjSLrr",
-    nP: "previewControls_gjSLrr",
+    K1: "topControls_gjSLrr",
     MY: "uploadControls_gjSLrr",
 };
