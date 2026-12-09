@@ -42,7 +42,8 @@ l.d(
                     ? p.intl.format(k.default.PlrZal, { username: A })
                     : p.intl.format(k.default.XyRW4c, { username: A }),
                 I = w ? p.intl.string(k.default.PGQBnk) : p.intl.string(k.default.eiABQz),
-                K = w ? p.intl.string(k.default["0ki7+P"]) : p.intl.string(k.default.sCbKs4);
+                K = w ? p.intl.string(k.default["0ki7+P"]) : p.intl.string(k.default.sCbKs4),
+                O = (!B || E) && D;
             return (0, a.jsxs)(n.d, {
                 transitionState: v,
                 onClose: y,
@@ -95,13 +96,14 @@ l.d(
                                     (0, a.jsxs)(u.B, {
                                         gap: 16,
                                         children: [
-                                            (0, a.jsx)(h.S, {
-                                                checked: E,
-                                                onChange: (t) => {
-                                                    (N(t), L(!1));
-                                                },
-                                                label: I,
-                                            }),
+                                            B &&
+                                                (0, a.jsx)(h.S, {
+                                                    checked: E,
+                                                    onChange: (t) => {
+                                                        (N(t), L(!1));
+                                                    },
+                                                    label: I,
+                                                }),
                                             (0, a.jsx)(h.S, {
                                                 checked: D,
                                                 onChange: (t) => {
@@ -125,7 +127,7 @@ l.d(
                                 onClick: function () {
                                     (L(!1), W(l.id));
                                 },
-                                disabled: !E || !D || X,
+                                disabled: !O || X,
                                 loading: X,
                             },
                         ],
