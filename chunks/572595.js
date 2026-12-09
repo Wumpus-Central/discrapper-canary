@@ -1,9 +1,9 @@
 var r = n(477900);
 n(582128);
 var i = n(192308),
-    s = n(857512),
-    l = n(4227),
-    a = n(466459);
+    l = n(857512),
+    a = n(4227),
+    s = n(466459);
 let u = "collectibles shop product details modal";
 n.d(
     t,
@@ -18,16 +18,16 @@ n.d(
                 category: o,
                 analyticsSource: c,
                 analyticsLocations: d,
-                returnRef: p,
-                tab: f,
-                giftRecipient: I,
+                returnRef: I,
+                tab: p,
+                giftRecipient: f,
                 giftingOrigin: m,
                 cardId: v,
                 sessionId: g,
-                tilePosition: h,
+                tilePosition: x,
             } = e;
             if (t.isCategoryReward) {
-                let { isPurchased: e } = (0, a.o)(l.A, t);
+                let { isPurchased: e } = (0, s.o)(a.A, t);
                 if (!e) return;
             }
             (0, i.mM)(
@@ -425,25 +425,25 @@ n.d(
                         n.e(375966),
                         n.e(48303),
                         n.e(535874),
-                        n.e(805197),
+                        n.e(673680),
                         n.e(519125),
                         n.e(993734),
                         n.e(864316),
                         n.e(806221),
-                        n.e(656332),
-                    ]).then(n.bind(n, 777671));
+                        n.e(186159),
+                    ]).then(n.bind(n, 119858));
                     return (n) =>
-                        (0, r.jsx)(s.R9, {
-                            newValue: { cardId: v, sessionId: g, tilePosition: h },
+                        (0, r.jsx)(l.R9, {
+                            newValue: { cardId: v, sessionId: g, tilePosition: x },
                             children: (0, r.jsx)(e, {
                                 ...n,
                                 product: t,
                                 category: o,
                                 analyticsSource: c,
                                 analyticsLocations: d,
-                                returnRef: p,
-                                tab: f,
-                                giftRecipient: I,
+                                returnRef: I,
+                                tab: p,
+                                giftRecipient: f,
                                 giftingOrigin: m,
                             }),
                         });
