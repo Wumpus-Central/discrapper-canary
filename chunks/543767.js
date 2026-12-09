@@ -57,7 +57,27 @@ async function E(e) {
         throw new o.Ey(e);
     }
 }
-function A(e, t, n) {
+async function A(e) {
+    let {
+        paymentSourceId: t,
+        skuId: n,
+        subscriptionPlanId: i,
+        currency: r,
+        loadId: s,
+        quantity: l,
+        applyWalletBalance: c,
+    } = e;
+    a()(null != n && "" !== n, "SKU ID is missing for one time purchase gift invoice preview");
+    let E = { gift: !0, payment_source_id: t, sku_subscription_plan_id: i, currency: r, load_id: s };
+    (null != l && (E.quantity = l), null != c && (E.apply_wallet_balance = c));
+    try {
+        let e = await (0, u.aP)({ url: _.Rsh.STORE_SKU_PURCHASE(n), query: E, oldFormErrors: !0, rejectWithError: !1 });
+        return d.A.createFromOTPPreview(e.body);
+    } catch (e) {
+        throw new o.Ey(e);
+    }
+}
+function f(e, t, n) {
     let { preventFetch: r = !1 } = e,
         [a, s] = (0, i.useState)(null),
         [l, o] = (0, i.useState)(null),
@@ -88,14 +108,14 @@ n.d(
     t,
     {},
     {
-        $n: A,
+        $n: f,
         C8: function (e, t) {
             let n = (0, i.useRef)(e);
             (0, i.useEffect)(() => {
                 n.current = e;
             });
             let r = JSON.stringify(e);
-            return A(
+            return f(
                 e,
                 (0, i.useCallback)(
                     () =>
@@ -121,50 +141,18 @@ n.d(
             (0, i.useEffect)(() => {
                 n.current = e;
             });
-            let s = JSON.stringify(e);
-            return A(
+            let a = JSON.stringify(e);
+            return f(
                 e,
                 (0, i.useCallback)(() => {
                     let e = n.current,
                         t = r.current ? e : { ...e, paymentSourceId: null };
-                    return (
-                        (r.current = !0),
-                        (async function (e) {
-                            let {
-                                paymentSourceId: t,
-                                skuId: n,
-                                subscriptionPlanId: i,
-                                currency: r,
-                                loadId: s,
-                                quantity: l,
-                                applyWalletBalance: c,
-                            } = e;
-                            a()(null != n && "" !== n, "SKU ID is missing for one time purchase gift invoice preview");
-                            let E = {
-                                gift: !0,
-                                payment_source_id: t,
-                                sku_subscription_plan_id: i,
-                                currency: r,
-                                load_id: s,
-                            };
-                            (null != l && (E.quantity = l), null != c && (E.apply_wallet_balance = c));
-                            try {
-                                let e = await (0, u.aP)({
-                                    url: _.Rsh.STORE_SKU_PURCHASE(n),
-                                    query: E,
-                                    oldFormErrors: !0,
-                                    rejectWithError: !1,
-                                });
-                                return d.A.createFromOTPPreview(e.body);
-                            } catch (e) {
-                                throw new o.Ey(e);
-                            }
-                        })(t)
-                    );
-                }, [s]),
+                    return ((r.current = !0), A(t));
+                }, [a]),
                 t,
             );
         },
+        Qx: A,
         YV: function (e, t) {
             let n, r, a;
             if ("subscriptionId" in e && null == e.subscriptionId) {
@@ -172,7 +160,7 @@ n.d(
                 e = n;
             }
             let u = (0, i.useRef)(e),
-                f = (0, i.useRef)(!1),
+                A = (0, i.useRef)(!1),
                 {
                     serverPricedPreviewRef: h,
                     shouldReturnInvoiceCache: I,
@@ -212,11 +200,11 @@ n.d(
             let m = JSON.stringify(e),
                 g = (0, i.useCallback)(() => {
                     let e = u.current,
-                        t = f.current ? e : { ...e, paymentSourceId: null };
-                    if ("subscriptionId" in t) return ((f.current = !0), E(t));
+                        t = A.current ? e : { ...e, paymentSourceId: null };
+                    if ("subscriptionId" in t) return ((A.current = !0), E(t));
                     if (!("items" in t)) return null;
                     {
-                        f.current = !0;
+                        A.current = !0;
                         let e = JSON.stringify({ ...t, paymentSourceId: "exclude_from_dedupe" }),
                             n = h.current;
                         return null != n && I(t, e)
@@ -270,7 +258,7 @@ n.d(
                               })(t).then((n) => (p(n, e, t.paymentSourceId), n));
                     }
                 }, [m, h, I, p]);
-            return A(e, g, t);
+            return f(e, g, t);
         },
         sL: function (e) {
             let t = e.subscriptionPlanPrice;
