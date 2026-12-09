@@ -8,7 +8,7 @@ var n = i(477900),
     d = i(692768),
     c = i(948468),
     u = i(832521);
-function m(e) {
+function h(e) {
     return o.bI.create({
         status: o.Ph.IN_PROGRESS,
         pageId: 10,
@@ -17,7 +17,7 @@ function m(e) {
         content: { oneofKind: "questions", questions: { questions: [o.yy.create({ id: 11, required: !0, ...e })] } },
     });
 }
-function h(e, t) {
+function m(e, t) {
     let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
     return o.fu.create({ id: e, text: t, ...i });
 }
@@ -31,12 +31,30 @@ let g = [
     {
         id: "single-choice",
         name: "Single choice",
-        page: m({
+        page: h({
             text: "Which game do you play most on Discord?",
             kind: {
                 oneofKind: "singleChoice",
                 singleChoice: {
-                    choices: [h(14, "Minecraft"), h(12, "Fortnite"), h(15, "Valorant"), h(13, "League of Legends")],
+                    choices: [m(14, "Minecraft"), m(12, "Fortnite"), m(15, "Valorant"), m(13, "League of Legends")],
+                },
+            },
+        }),
+    },
+    {
+        id: "single-choice-other",
+        name: "Single choice with \u201COther\u201D text",
+        page: h({
+            text: "Why did you cancel your subscription today?",
+            kind: {
+                oneofKind: "singleChoice",
+                singleChoice: {
+                    choices: [
+                        m(51, "Too expensive"),
+                        m(52, "Not using it enough"),
+                        m(53, "Missing features I want"),
+                        m(54, "Other (please explain more)", { allowText: !0, textMaxLength: { value: 80 } }),
+                    ],
                 },
             },
         }),
@@ -44,18 +62,18 @@ let g = [
     {
         id: "dropdown",
         name: "Dropdown",
-        page: m({
+        page: h({
             text: "Where do you live?",
             kind: {
                 oneofKind: "dropdown",
                 dropdown: {
                     choices: [
-                        h(21, "Brazil"),
-                        h(22, "Canada"),
-                        h(23, "Germany"),
-                        h(24, "India"),
-                        h(25, "Japan"),
-                        h(26, "United States"),
+                        m(21, "Brazil"),
+                        m(22, "Canada"),
+                        m(23, "Germany"),
+                        m(24, "India"),
+                        m(25, "Japan"),
+                        m(26, "United States"),
                     ],
                 },
             },
@@ -64,17 +82,17 @@ let g = [
     {
         id: "multi-choice",
         name: "Multiple choice (1 to 3, with an exclusive choice)",
-        page: m({
+        page: h({
             text: "Which of these have you used in the last month?",
             kind: {
                 oneofKind: "multiChoice",
                 multiChoice: {
                     choices: [
-                        h(33, "Voice channels"),
-                        h(31, "Stage channels"),
-                        h(34, "Screen share"),
-                        h(32, "Activities"),
-                        h(36, "None of these", { exclusive: !0 }),
+                        m(33, "Voice channels"),
+                        m(31, "Stage channels"),
+                        m(34, "Screen share"),
+                        m(32, "Activities"),
+                        m(36, "None of these", { exclusive: !0 }),
                     ],
                     minSelected: { value: 1 },
                     maxSelected: { value: 3 },
@@ -85,16 +103,16 @@ let g = [
     {
         id: "choice-other",
         name: "Multiple choice with \u201COther\u201D text",
-        page: m({
+        page: h({
             text: "How did you hear about Discord?",
             kind: {
                 oneofKind: "multiChoice",
                 multiChoice: {
                     choices: [
-                        h(41, "A friend"),
-                        h(44, "Other", { allowText: !0, textMaxLength: { value: 80 } }),
-                        h(42, "A game"),
-                        h(43, "Social media"),
+                        m(41, "A friend"),
+                        m(44, "Other", { allowText: !0, textMaxLength: { value: 80 } }),
+                        m(42, "A game"),
+                        m(43, "Social media"),
                     ],
                 },
             },
@@ -103,7 +121,7 @@ let g = [
     {
         id: "rank",
         name: "Rank (top 3 of 5)",
-        page: m({
+        page: h({
             text: "Rank the three things you\u2019d most like us to improve.",
             kind: {
                 oneofKind: "rank",
@@ -123,7 +141,7 @@ let g = [
     {
         id: "matrix",
         name: "Matrix",
-        page: m({
+        page: h({
             text: "How satisfied are you with each of these?",
             kind: {
                 oneofKind: "matrix",
@@ -148,7 +166,7 @@ let g = [
     {
         id: "scale",
         name: "Scale (1 to 5)",
-        page: m({
+        page: h({
             text: "How easy was it to find what you were looking for?",
             kind: {
                 oneofKind: "scale",
@@ -159,7 +177,7 @@ let g = [
     {
         id: "nps",
         name: "NPS (0 to 10)",
-        page: m({
+        page: h({
             text: "How likely are you to recommend Discord to a friend?",
             kind: {
                 oneofKind: "scale",
@@ -176,7 +194,7 @@ let g = [
     {
         id: "text-single",
         name: "Text, single line",
-        page: m({
+        page: h({
             text: "What do your friends call your squad?",
             kind: { oneofKind: "freeText", freeText: { multiline: !1, maxLength: { value: 300 } } },
         }),
@@ -184,7 +202,7 @@ let g = [
     {
         id: "text-multi",
         name: "Text, multi-line",
-        page: m({
+        page: h({
             text: "Anything else you\u2019d like to tell us?",
             kind: { oneofKind: "freeText", freeText: { multiline: !0, maxLength: { value: 300 } } },
         }),
@@ -192,7 +210,7 @@ let g = [
     {
         id: "info",
         name: "Info text",
-        page: m({
+        page: h({
             text: "Thanks for helping make Discord better. The next questions are about voice chat.",
             required: !1,
             kind: { oneofKind: "info", info: {} },
@@ -293,13 +311,13 @@ function b(e) {
 }
 function S(e) {
     let { fixture: t } = e,
-        [i, m] = a.useState(t.page),
-        [h, p] = a.useState(() => (0, d.oC)(t.page)),
+        [i, h] = a.useState(t.page),
+        [m, p] = a.useState(() => (0, d.oC)(t.page)),
         [x, g] = a.useState([]),
         [S, k] = a.useState(v),
-        [j, N] = a.useState(null),
-        [w, I] = a.useState(0),
-        C = (function (e) {
+        [j, w] = a.useState(null),
+        [N, C] = a.useState(0),
+        I = (function (e) {
             function t(t, i) {
                 return o.Xd.create({ pageId: e.pageId, code: t, message: i });
             }
@@ -329,17 +347,17 @@ function S(e) {
                     u.N,
                     {
                         page: i,
-                        request: h,
+                        request: m,
                         onRequestChange: p,
                         errors: x,
                         onSubmit: function () {
-                            let e = (0, c.o)(i, h);
-                            if ((g(e), e.length > 0)) return void N(null);
-                            let t = C.find((e) => {
+                            let e = (0, c.o)(i, m);
+                            if ((g(e), e.length > 0)) return void w(null);
+                            let t = I.find((e) => {
                                 let { id: t } = e;
                                 return t === S;
                             });
-                            if (null == t) return void N({ kind: "accepted", sent: h });
+                            if (null == t) return void w({ kind: "accepted", sent: m });
                             let n = (function (e, t, i) {
                                 let { error: n } = i,
                                     a = n.code === o.u2.STALE;
@@ -349,11 +367,11 @@ function S(e) {
                                     submittedAnswers: a ? [] : t.answers,
                                     errors: [n],
                                 });
-                            })(i, h, t);
-                            (N({ kind: "rejected", sent: h, response: n }), m(n), p((0, d.oC)(n)), g(n.errors));
+                            })(i, m, t);
+                            (w({ kind: "rejected", sent: m, response: n }), h(n), p((0, d.oC)(n)), g(n.errors));
                         },
                     },
-                    `${i.revision}-${w}`,
+                    `${i.revision}-${N}`,
                 ),
             }),
             (0, n.jsxs)("div", {
@@ -366,7 +384,7 @@ function S(e) {
                         selectionMode: "single",
                         options: [
                             { id: v, label: "None: the server accepts", value: v },
-                            ...C.map((e) => {
+                            ...I.map((e) => {
                                 let { id: t, name: i } = e;
                                 return { id: t, label: i, value: t };
                             }),
@@ -381,7 +399,7 @@ function S(e) {
                             variant: "secondary",
                             text: "Reset page",
                             onClick: function () {
-                                (m(t.page), p((0, d.oC)(t.page)), g([]), N(null), I((e) => e + 1));
+                                (h(t.page), p((0, d.oC)(t.page)), g([]), w(null), C((e) => e + 1));
                             },
                         }),
                     }),

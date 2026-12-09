@@ -18,6 +18,13 @@
     outline: none
 }
 
+.questionHeader_6VEs7c {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8)
+}
+
 .questionText_6VEs7c {
     white-space: pre-wrap
 }
@@ -27,18 +34,61 @@
     margin-inline-start: var(--space-4)
 }
 
-.choiceList_6VEs7c {
+.checkboxList_6VEs7c {
+    gap: var(--space-4)
+}
+
+.checkboxList_6VEs7c,
+.radioList_6VEs7c {
+    display: flex;
+    flex-direction: column
+}
+
+.radioList_6VEs7c {
+    gap: var(--space-12)
+}
+
+.choiceRow_6VEs7c {
     display: flex;
     flex-direction: column;
     gap: var(--space-8)
 }
 
-.radioGroup_6VEs7c {
-    margin-top: calc(var(--space-8)*-1)
+.choiceTextBelow_6VEs7c {
+    margin-inline-start: calc(20px + var(--space-12))
 }
 
-.choiceText_6VEs7c {
-    margin-inline-start: var(--space-32)
+.choiceRadio_6VEs7c {
+    border-radius: var(--radius-sm);
+    color: var(--text-default);
+    cursor: pointer;
+    display: block;
+    min-height: 20px;
+    padding-inline-start: calc(20px + var(--space-12));
+    position: relative
+}
+
+.choiceRadioInput_6VEs7c {
+    cursor: pointer;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute
+}
+
+.choiceRadioIndicator_6VEs7c {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    position: absolute
+}
+
+.choiceRadio_6VEs7c:has(.choiceRadioInput_6VEs7c:focus-visible) {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px
+}
+
+.radioGroup_6VEs7c {
+    margin-top: calc(var(--space-8)*-1)
 }
 
 .pageQuestion_6VEs7c {
@@ -375,4 +425,4 @@
     }
 }
 
-/*# sourceMappingURL=7d7c6ebcb2d7fc35.css.map*/
+/*# sourceMappingURL=ecdb4ed642d51b25.css.map*/
