@@ -26100,6 +26100,7 @@
   "Up6Ssw": "Your copy didn’t finish setting up. {reason}",
   "PrV2rD": "You will be able to use this in the location you selected. Make changes to make it your own, or use it as-is.",
   "vU1gB6": "Make a copy of {projectName}",
+  "k3tQjA": "Setting up your widget…",
   "8OKM1N": "This takes the live app out of {server}, with its bot and App Channels. The project stays there as a draft until its owner publishes it again.",
   "0a7JdI": "You can’t remove its bot from {server}, so the bot stays there until someone who can kick it does.",
   "pE4Cec": "{channels} will stay in the server. Deleting channels takes Manage Channels.",
