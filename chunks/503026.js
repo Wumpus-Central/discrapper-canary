@@ -12267,28 +12267,35 @@ function uJ(e, t) {
 }
 let uZ = function (e) {
     let t,
-        { guild: i, guildId: l, className: s, headerContent: r, failedItemsOnly: a = !1 } = e,
-        [o, d] = (0, G.yK)([uY.Ay], () => [uY.Ay.getDiscoveryChecklist(l), uY.Ay.isLoading()], [l]),
-        { nsfwProperties: c } = o ?? {},
-        u = i?.features.has(ed.GuildFeatures.PARTNERED),
-        m = c?.channels_banned_keywords,
-        g = (0, G.bG)(
+        {
+            guild: i,
+            guildId: l,
+            className: s,
+            headerContent: r,
+            failedItemsOnly: a = !1,
+            hideItemsWhenEligible: o = !1,
+        } = e,
+        [d, c] = (0, G.yK)([uY.Ay], () => [uY.Ay.getDiscoveryChecklist(l), uY.Ay.isLoading()], [l]),
+        { nsfwProperties: u } = d ?? {},
+        m = i?.features.has(ed.GuildFeatures.PARTNERED),
+        g = u?.channels_banned_keywords,
+        h = (0, G.bG)(
             [el.A],
             () => {
-                if (null == m) return [];
+                if (null == g) return [];
                 let e = (el.A.getChannels(i.id) ?? {})[el.I] ?? [],
                     t = e?.map((e) => e.channel).reduce((e, t) => ({ ...e, [t.id]: t }), {}) ?? {};
-                return null == m
+                return null == g
                     ? []
-                    : Object.entries(m).map((e) => {
+                    : Object.entries(g).map((e) => {
                           let [n, i] = e;
                           return [t[n], i];
                       });
             },
-            [i.id, m],
+            [i.id, g],
             uJ,
         );
-    if (d || null == o)
+    if (c || null == d)
         return (0, A.jsxs)("div", {
             className: q()(uK.kL, uK.NQ, s),
             children: [
@@ -12301,8 +12308,8 @@ let uZ = function (e) {
                 (0, A.jsx)(k.y, { className: uK.__invalid_spinner }),
             ],
         });
-    let h = u ? eb.t["WH+1Yz"] : eb.t.a4MYDO,
-        x = [
+    let x = m ? eb.t["WH+1Yz"] : eb.t.a4MYDO,
+        E = [
             {
                 name: eb.intl.string(eb.t.yvk9py),
                 failingName: eb.intl.string(eb.t["IY/UT/"]),
@@ -12311,31 +12318,31 @@ let uZ = function (e) {
                     termsURL: ed.X7G.TERMS,
                     guidelinesURL: eK.A.getArticleURL(ed.MVz.PUBLIC_GUILD_GUILDLINES),
                 }),
-                checked: o?.safeEnvironment,
+                checked: d?.safeEnvironment,
             },
             {
-                name: eb.intl.formatToPlainString(eb.t.NYovA2, { minMembers: o.minimumGuildSize }),
+                name: eb.intl.formatToPlainString(eb.t.NYovA2, { minMembers: d.minimumGuildSize }),
                 failingName: eb.intl.formatToPlainString(eb.t.wvJwYs, {
-                    minMembers: o.minimumGuildSize.toLocaleString(),
+                    minMembers: d.minimumGuildSize.toLocaleString(),
                 }),
                 description: null,
-                failingDescription: eb.intl.format(h, { minMembers: o.minimumGuildSize.toLocaleString() }),
-                checked: o?.size,
+                failingDescription: eb.intl.format(x, { minMembers: d.minimumGuildSize.toLocaleString() }),
+                checked: d?.size,
             },
             {
                 name: eb.intl.string(eb.t.PtxOCK),
                 failingName: eb.intl.string(eb.t.JPF5IL),
                 description: eb.intl.formatToPlainString(eb.t.VT0bQJ, {
-                    minimumGuildAge: Math.ceil(o.minimumGuildAge / 7),
+                    minimumGuildAge: Math.ceil(d.minimumGuildAge / 7),
                 }),
                 failingDescription: eb.intl.formatToPlainString(eb.t.jYwM1Y, {
-                    minimumGuildAge: Math.ceil(o.minimumGuildAge / 7),
-                    passDate: l0()(uX.default.extractTimestamp(l)).add(o.minimumGuildAge, "days").format("LL"),
+                    minimumGuildAge: Math.ceil(d.minimumGuildAge / 7),
+                    passDate: l0()(uX.default.extractTimestamp(l)).add(d.minimumGuildAge, "days").format("LL"),
                 }),
-                checked: o?.age,
+                checked: d?.age,
             },
             {
-                name: o?.healthScorePending ? eb.intl.string(eb.t.G77ud0) : eb.intl.string(eb.t["95nW0H"]),
+                name: d?.healthScorePending ? eb.intl.string(eb.t.G77ud0) : eb.intl.string(eb.t["95nW0H"]),
                 failingName: eb.intl.string(eb.t["+GHxPy"]),
                 description: eb.intl.string(eb.t.rTWJwX),
                 failingDescription: (0, A.jsxs)(A.Fragment, {
@@ -12346,14 +12353,14 @@ let uZ = function (e) {
                             variant: "body-sm/normal",
                             children: eb.intl.string(eb.t.LjqS0G),
                         }),
-                        o?.engagementHealthy
+                        d?.engagementHealthy
                             ? null
                             : (0, A.jsx)(L.E, {
                                   color: "text-feedback-critical",
                                   variant: "body-sm/normal",
                                   children: eb.intl.string(eb.t.X8Lt77),
                               }),
-                        o?.retentionHealthy
+                        d?.retentionHealthy
                             ? null
                             : (0, A.jsx)(L.E, {
                                   color: "text-feedback-critical",
@@ -12361,8 +12368,8 @@ let uZ = function (e) {
                                   children: eb.intl.string(eb.t.esdy89),
                               }),
                         (function () {
-                            if (null == o || null == o.healthScore) return !1;
-                            let { retentionHealthy: e, engagementHealthy: t, healthScore: n } = o,
+                            if (null == d || null == d.healthScore) return !1;
+                            let { retentionHealthy: e, engagementHealthy: t, healthScore: n } = d,
                                 {
                                     avg_nonnew_participators: i,
                                     avg_nonnew_communicators: l,
@@ -12377,19 +12384,19 @@ let uZ = function (e) {
                                         let { default: e } = await Promise.all([n.e(530009), n.e(963401)]).then(
                                             n.bind(n, 247920),
                                         );
-                                        return (t) => (0, A.jsx)(e, { ...t, guildChecklist: o });
+                                        return (t) => (0, A.jsx)(e, { ...t, guildChecklist: d });
                                     }),
                                 text: eb.intl.string(eb.t.qyiTH8),
                             }),
                     ],
                 }),
-                pendingDescription: o?.size
+                pendingDescription: d?.size
                     ? eb.intl.format(eb.t.ALtXIF, {
                           checkBackHook: (e, t) => (0, A.jsx)("strong", { className: uK.eb, children: e }, t),
                       })
                     : eb.intl.formatToPlainString(eb.t["6S/96D"], { minMembers: 200 }),
-                checked: o?.healthy,
-                pending: o?.healthScorePending,
+                checked: d?.healthy,
+                pending: d?.healthScorePending,
             },
             {
                 name: eb.intl.string(eb.t["AUUV/x"]),
@@ -12397,7 +12404,7 @@ let uZ = function (e) {
                 description: eb.intl.string(eb.t.wikb1q),
                 failingDescription: (0, A.jsxs)(A.Fragment, {
                     children: [
-                        c?.channels != null
+                        u?.channels != null
                             ? (0, A.jsx)(L.E, {
                                   color: "text-muted",
                                   variant: "body-sm/normal",
@@ -12406,10 +12413,10 @@ let uZ = function (e) {
                                   }),
                               })
                             : null,
-                        g.length > 0
+                        h.length > 0
                             ? (0, A.jsx)("div", {
                                   className: uK.pZ,
-                                  children: g.map((e) => {
+                                  children: h.map((e) => {
                                       let [t, n] = e;
                                       return null != t
                                           ? (0, A.jsxs)(
@@ -12425,7 +12432,7 @@ let uZ = function (e) {
                                   }),
                               })
                             : null,
-                        c?.name != null
+                        u?.name != null
                             ? (0, A.jsx)(L.E, {
                                   color: "text-muted",
                                   variant: "body-sm/normal",
@@ -12434,7 +12441,7 @@ let uZ = function (e) {
                                   }),
                               })
                             : null,
-                        c?.description != null
+                        u?.description != null
                             ? (0, A.jsx)(L.E, {
                                   color: "text-muted",
                                   variant: "body-sm/normal",
@@ -12444,7 +12451,7 @@ let uZ = function (e) {
                                   }),
                               })
                             : null,
-                        c?.icon != null || c?.discovery_splash != null || c?.invite_splash != null || c?.banner != null
+                        u?.icon != null || u?.discovery_splash != null || u?.invite_splash != null || u?.banner != null
                             ? (0, A.jsx)(L.E, {
                                   color: "text-muted",
                                   variant: "body-sm/normal",
@@ -12453,7 +12460,7 @@ let uZ = function (e) {
                             : null,
                     ],
                 }),
-                checked: null == c || 0 === Object.keys(c).length,
+                checked: null == u || 0 === Object.keys(u).length,
             },
             {
                 name: eb.intl.string(eb.t.lSXnL9),
@@ -12462,33 +12469,32 @@ let uZ = function (e) {
                 failingDescription: eb.intl.format(eb.t.kBXInb, {
                     onClick: () => en.A.setSection(ed.BEX.SAFETY, ed.nd0.SAFETY_PERMISSIONS),
                 }),
-                checked: o?.protected,
+                checked: d?.protected,
             },
-        ];
+        ],
+        j = o && null != r && !0 === d.sufficient ? [] : E.filter((e) => !a || null == e.checked || !e.checked);
     return (0, A.jsxs)("div", {
         className: q()(uK.kL, s),
         children: [
-            ((t = o?.sufficient ? n(617416) : n(848887)),
+            ((t = d?.sufficient ? n(617416) : n(848887)),
             null == r
                 ? null
                 : (0, A.jsxs)("div", {
                       className: uK.wx,
                       children: [(0, A.jsx)("img", { alt: "", src: t, className: uK.nr, width: 40 }), r],
                   })),
-            x
-                .filter((e) => !a || null == e.checked || !e.checked)
-                .map((e, t) =>
-                    (0, A.jsxs)(
-                        R.Fragment,
-                        {
-                            children: [
-                                (0, A.jsx)(uq, { ...e }),
-                                t < x.length - 1 ? (0, A.jsx)("hr", { className: uK.me }) : null,
-                            ],
-                        },
-                        `${e.name}`,
-                    ),
+            j.map((e, t) =>
+                (0, A.jsxs)(
+                    R.Fragment,
+                    {
+                        children: [
+                            (0, A.jsx)(uq, { ...e }),
+                            t < j.length - 1 ? (0, A.jsx)("hr", { className: uK.me }) : null,
+                        ],
+                    },
+                    `${e.name}`,
                 ),
+            ),
         ],
     });
 };
@@ -12674,7 +12680,8 @@ function u6() {
         x = o?.features.has(ed.GuildFeatures.DISCOVERABLE) === !0,
         E = g?.isPublished === !0,
         j = (0, G.bG)([H.A], () => (null != o && E ? H.A.getSlug() : null), [o, E]),
-        f = o?.id;
+        f = o?.id,
+        N = (0, G.bG)([uY.Ay], () => null != f && uY.Ay.getDiscoveryChecklist(f)?.sufficient === !0, [f]);
     R.useEffect(() => {
         null != f &&
             m &&
@@ -12684,10 +12691,10 @@ function u6() {
             sK.default.track(ed.HAw.GUILD_SETTINGS_SWP_PAGE_VIEWED, { guild_id: f, automatic: !0 }),
             x || uz(f));
     }, [f, m, h, x]);
-    let [N, p] = R.useState([!0]),
-        [I, b] = R.useState(!0),
-        [S, C] = R.useState([!1]),
-        [_, v] = R.useState([""]);
+    let [p, I] = R.useState([!0]),
+        [b, S] = R.useState(!0),
+        [C, _] = R.useState([!1]),
+        [v, T] = R.useState([""]);
     R.useEffect(() => {
         if (null !== g) {
             let e = [],
@@ -12709,19 +12716,19 @@ function u6() {
                     null !== l ? ((t[i] = l), (e[i] = !0)) : (e[i] = !1);
                 } else e[i] = !0;
             }),
-                v(t),
-                p(e),
-                b(e.every((e) => !0 === e)));
+                T(t),
+                I(e),
+                S(e.every((e) => !0 === e)));
         }
     }, [g]);
-    let T = (0, G.bG)([H.A], () => (null != o ? H.A.getErrors() : null)),
-        k = (0, cn.RI)(o?.id),
-        P = (0, cn.oM)();
+    let k = (0, G.bG)([H.A], () => (null != o ? H.A.getErrors() : null)),
+        P = (0, cn.RI)(o?.id),
+        w = (0, cn.oM)();
     if (null == o || null == g) return null;
-    function w(e) {
+    function F(e) {
         en.A.updateGuild({ discoverySplash: e });
     }
-    function F(e) {
+    function B(e) {
         if (null != o) {
             if (e) return void t();
             null != o.vanityURLCode
@@ -12765,11 +12772,11 @@ function u6() {
                 en.A.saveGuild(o.id, { discoverySplash: o.discoverySplash, description: o.description }));
         }
     }
-    function B(e) {
+    function V(e) {
         let { reason: t = "", emoji_name: n = "" } = e;
         return null !== t && t.length >= 10 && t.length <= 128 && null !== n;
     }
-    let V = [
+    let z = [
         {
             title: eb.intl.string(eb.t["/SWsH3"]),
             items: [
@@ -12798,14 +12805,14 @@ function u6() {
                                 (function (e) {
                                     let { reason: t = "", emoji_name: n = "" } = e;
                                     return (null === t || "" === t) && null === n;
-                                })(e) || B(e),
+                                })(e) || V(e),
                         ) &&
-                        g.reasonsToJoin.filter(B).length >= 2,
+                        g.reasonsToJoin.filter(V).length >= 2,
                 },
             ],
         },
     ];
-    function z(e) {
+    function Y(e) {
         if (null != o) {
             var t;
             ((t = o.id),
@@ -12813,11 +12820,11 @@ function u6() {
                 en.A.setSection(ed.BEX.ACCESS, e));
         }
     }
-    function Y(e, t) {
-        let n = [...S];
-        ((n[e] = t), C(n));
+    function W(e, t) {
+        let n = [...C];
+        ((n[e] = t), _(n));
     }
-    return null != P
+    return null != w
         ? (0, A.jsx)("div", {
               className: u2.ed,
               children: (0, A.jsx)("div", {
@@ -12834,7 +12841,7 @@ function u6() {
                                       className: u2.kL,
                                       children: (0, A.jsx)("div", {
                                           className: u2.rb,
-                                          children: (0, A.jsx)(cn.Nk, { guildId: o.id, featureKey: P, disabled: !u }),
+                                          children: (0, A.jsx)(cn.Nk, { guildId: o.id, featureKey: w, disabled: !u }),
                                       }),
                                   }),
                               }),
@@ -12868,8 +12875,8 @@ function u6() {
                                                           (0, A.jsxs)(O.D, {
                                                               variant: "heading-lg/semibold",
                                                               children: [
-                                                                  k?.title ?? eb.intl.string(eb.t.kGlQGF),
-                                                                  null != k || h
+                                                                  P?.title ?? eb.intl.string(eb.t.kGlQGF),
+                                                                  null != P || h
                                                                       ? null
                                                                       : (0, A.jsx)(y.A, { className: u2.TN }),
                                                               ],
@@ -12877,8 +12884,8 @@ function u6() {
                                                           (0, A.jsx)(L.E, {
                                                               variant: "body-sm/normal",
                                                               children:
-                                                                  null != k
-                                                                      ? k.description
+                                                                  null != P
+                                                                      ? P.description
                                                                       : (0, A.jsxs)(A.Fragment, {
                                                                             children: [
                                                                                 h
@@ -12891,7 +12898,7 @@ function u6() {
                                                                                                   window.GLOBAL_ENV
                                                                                                       .MARKETING_ENDPOINT,
                                                                                               onClickAccess: () =>
-                                                                                                  z(
+                                                                                                  Y(
                                                                                                       ed.nd0
                                                                                                           .ACCESS_DISCOVERABLE,
                                                                                                   ),
@@ -12922,6 +12929,7 @@ function u6() {
                                                                   : (0, A.jsx)(uZ, {
                                                                         guild: o,
                                                                         guildId: o.id,
+                                                                        hideItemsWhenEligible: !0,
                                                                         headerContent: (0, A.jsxs)(M.B, {
                                                                             gap: 8,
                                                                             children: [
@@ -12935,10 +12943,12 @@ function u6() {
                                                                                     variant: "body-sm/normal",
                                                                                     color: "text-subtle",
                                                                                     children: eb.intl.format(
-                                                                                        u1.default["5fvKvC"],
+                                                                                        N
+                                                                                            ? u1.default["9K1YSh"]
+                                                                                            : u1.default["5fvKvC"],
                                                                                         {
                                                                                             onClickAccess: () =>
-                                                                                                z(
+                                                                                                Y(
                                                                                                     ed.nd0
                                                                                                         .ACCESS_DISCOVERABLE,
                                                                                                 ),
@@ -12986,12 +12996,12 @@ function u6() {
                                                                               guildMetadata: g,
                                                                               disabled: !u,
                                                                           }),
-                                                                          T?.category != null
+                                                                          k?.category != null
                                                                               ? (0, A.jsx)(L.E, {
                                                                                     color: "text-feedback-critical",
                                                                                     className: u2.z3,
                                                                                     variant: "body-sm/normal",
-                                                                                    children: T.category,
+                                                                                    children: k.category,
                                                                                 })
                                                                               : null,
                                                                       ],
@@ -13006,8 +13016,8 @@ function u6() {
                                                                           label: eb.intl.string(eb.t["8bT/Cu"]),
                                                                           description: eb.intl.string(eb.t.WCWT7A),
                                                                           errorMessage:
-                                                                              T?.discovery_splash != null
-                                                                                  ? T.discovery_splash
+                                                                              k?.discovery_splash != null
+                                                                                  ? k.discovery_splash
                                                                                   : void 0,
                                                                           layout: "horizontal",
                                                                           children: (0, A.jsxs)(M.B, {
@@ -13026,7 +13036,7 @@ function u6() {
                                                                                               },
                                                                                           ),
                                                                                       disabled: !u,
-                                                                                      onChange: w,
+                                                                                      onChange: F,
                                                                                       hint: eb.intl.string(eb.t.uPvxqJ),
                                                                                       imageClassName: u2.$U,
                                                                                       hideSize: !0,
@@ -13036,7 +13046,7 @@ function u6() {
                                                                                       variant: "secondary",
                                                                                       fullWidth: !0,
                                                                                       text: eb.intl.string(eb.t.yG2pUi),
-                                                                                      onChange: w,
+                                                                                      onChange: F,
                                                                                       disabled: !u,
                                                                                   }),
                                                                               ],
@@ -13090,8 +13100,8 @@ function u6() {
                                                                             })
                                                                           : eb.intl.string(eb.t.esnBnW),
                                                                       errorMessage:
-                                                                          T?.reasons_to_join != null
-                                                                              ? T.reasons_to_join
+                                                                          k?.reasons_to_join != null
+                                                                              ? k.reasons_to_join
                                                                               : void 0,
                                                                       children: (0, A.jsx)(u$, {
                                                                           reasonMinLength: 10 * !h,
@@ -13122,7 +13132,7 @@ function u6() {
                                                                                       )
                                                                                     : eb.intl.string(eb.t.ozSi8g),
                                                                                 error:
-                                                                                    T?.about != null ? T.about : void 0,
+                                                                                    k?.about != null ? k.about : void 0,
                                                                                 showCharacterCount: !0,
                                                                                 rows: 10,
                                                                                 value: g.about,
@@ -13147,14 +13157,14 @@ function u6() {
                                                                     label: eb.intl.string(eb.t.V5mNyb),
                                                                     description: eb.intl.string(eb.t.d3kA9a),
                                                                     errorMessage:
-                                                                        T?.social_links != null
-                                                                            ? T.social_links
+                                                                        k?.social_links != null
+                                                                            ? k.social_links
                                                                             : void 0,
                                                                     children: [
                                                                         g.socialLinks.map((e, t) => {
                                                                             var n;
                                                                             let i,
-                                                                                l = _[t],
+                                                                                l = v[t],
                                                                                 s = Object.values(u0).find(
                                                                                     (e) => e.presentation === l,
                                                                                 ),
@@ -13163,19 +13173,19 @@ function u6() {
                                                                                 "div",
                                                                                 {
                                                                                     className: u2.Au,
-                                                                                    onMouseOver: () => Y(t, !0),
-                                                                                    onFocus: () => Y(t, !0),
-                                                                                    onMouseOut: () => Y(t, !1),
-                                                                                    onBlur: () => Y(t, !1),
+                                                                                    onMouseOver: () => W(t, !0),
+                                                                                    onFocus: () => W(t, !0),
+                                                                                    onMouseOut: () => W(t, !1),
+                                                                                    onBlur: () => W(t, !1),
                                                                                     children: [
                                                                                         (0, A.jsx)(t8.l, {
                                                                                             selectionMode: "single",
                                                                                             options:
-                                                                                                ((n = _[t]),
+                                                                                                ((n = v[t]),
                                                                                                 (i = Object.entries(u0)
                                                                                                     .filter(
                                                                                                         (e) =>
-                                                                                                            !_.includes(
+                                                                                                            !v.includes(
                                                                                                                 e[1]
                                                                                                                     .presentation,
                                                                                                             ),
@@ -13200,7 +13210,7 @@ function u6() {
                                                                                             placeholder: eb.intl.string(
                                                                                                 eb.t.xSALIK,
                                                                                             ),
-                                                                                            value: _[t],
+                                                                                            value: v[t],
                                                                                             onSelectionChange: (e) =>
                                                                                                 (function (e, t) {
                                                                                                     if (
@@ -13211,17 +13221,17 @@ function u6() {
                                                                                                     let n = [
                                                                                                             ...g.socialLinks,
                                                                                                         ],
-                                                                                                        i = [..._],
-                                                                                                        l = [...N];
+                                                                                                        i = [...v],
+                                                                                                        l = [...p];
                                                                                                     ((i[t] = e),
                                                                                                         (n[t] =
                                                                                                             u0[
                                                                                                                 e
                                                                                                             ].baseUrl),
                                                                                                         (l[t] = !0),
-                                                                                                        p(l),
-                                                                                                        v(i),
-                                                                                                        b(
+                                                                                                        I(l),
+                                                                                                        T(i),
+                                                                                                        S(
                                                                                                             l.every(
                                                                                                                 (e) =>
                                                                                                                     !0 ===
@@ -13279,7 +13289,7 @@ function u6() {
                                                                                                       ),
                                                                                             maxLength: 150,
                                                                                             disabled:
-                                                                                                !u || null == _[t],
+                                                                                                !u || null == v[t],
                                                                                             fullWidth: !0,
                                                                                             leading: r,
                                                                                             trailing: u
@@ -13302,29 +13312,29 @@ function u6() {
                                                                                                               )
                                                                                                                   return;
                                                                                                               let t = [
-                                                                                                                  ...S,
+                                                                                                                  ...C,
                                                                                                               ];
                                                                                                               (t.splice(
                                                                                                                   e,
                                                                                                                   1,
                                                                                                               ),
-                                                                                                                  C(t));
+                                                                                                                  _(t));
                                                                                                               let n = [
-                                                                                                                  ...N,
+                                                                                                                  ...p,
                                                                                                               ];
                                                                                                               (n.splice(
                                                                                                                   e,
                                                                                                                   1,
                                                                                                               ),
-                                                                                                                  p(n));
+                                                                                                                  I(n));
                                                                                                               let i = [
-                                                                                                                  ..._,
+                                                                                                                  ...v,
                                                                                                               ];
                                                                                                               (i.splice(
                                                                                                                   e,
                                                                                                                   1,
                                                                                                               ),
-                                                                                                                  v(i));
+                                                                                                                  T(i));
                                                                                                               let l = [
                                                                                                                   ...g.socialLinks,
                                                                                                               ];
@@ -13358,7 +13368,7 @@ function u6() {
                                                                                 ) {
                                                                                     let e = [...g.socialLinks];
                                                                                     ((0, uU.uh)(o.id, e.concat("")),
-                                                                                        v(_.concat("")));
+                                                                                        T(v.concat("")));
                                                                                 }
                                                                             },
                                                                             disabled: !u || g.socialLinks.length >= 9,
@@ -13374,7 +13384,7 @@ function u6() {
                                                                             variant: "body-sm/normal",
                                                                             children: eb.intl.format(
                                                                                 u1.default["vm3i+i"],
-                                                                                { onClickAccess: () => z() },
+                                                                                { onClickAccess: () => Y() },
                                                                             ),
                                                                         }),
                                                                     ],
@@ -13390,17 +13400,17 @@ function u6() {
                                                                                 variant: "critical-primary",
                                                                                 size: "sm",
                                                                                 text: eb.intl.string(eb.t["DCHd/G"]),
-                                                                                onClick: () => F(!1),
+                                                                                onClick: () => B(!1),
                                                                                 disabled: !u,
                                                                             }),
                                                                         }),
                                                                     ],
                                                                 }),
-                                                          T?.is_published != null
+                                                          k?.is_published != null
                                                               ? (0, A.jsx)(L.E, {
                                                                     color: "text-feedback-critical",
                                                                     variant: "body-sm/normal",
-                                                                    children: T.is_published,
+                                                                    children: k.is_published,
                                                                 })
                                                               : null,
                                                       ],
@@ -13408,7 +13418,7 @@ function u6() {
                                               ],
                                           }),
                                           h
-                                              ? V.every((e) => {
+                                              ? z.every((e) => {
                                                     let { items: t } = e;
                                                     return t.every((e) => e.completed);
                                                 })
@@ -13420,7 +13430,7 @@ function u6() {
                                                                 variant: "heading-md/semibold",
                                                                 children: eb.intl.string(u1.default["4R5duO"]),
                                                             }),
-                                                            V.flatMap((t) => {
+                                                            z.flatMap((t) => {
                                                                 let { items: n } = t;
                                                                 return n.map((t) =>
                                                                     (0, A.jsx)(
@@ -13477,10 +13487,10 @@ function u6() {
                                                   className: u2.D4,
                                                   children: (0, A.jsx)(uP, {
                                                       title: eb.intl.string(eb.t["2kCyn/"]),
-                                                      children: V,
+                                                      children: z,
                                                       buttonLabel: eb.intl.string(eb.t.tVK6S9),
-                                                      buttonCallback: () => F(!0),
-                                                      disabled: !u || !I,
+                                                      buttonCallback: () => B(!0),
+                                                      disabled: !u || !b,
                                                   }),
                                               }),
                                       ],
