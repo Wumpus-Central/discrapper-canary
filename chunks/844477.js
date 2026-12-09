@@ -87,6 +87,5 @@ n.d(
                 children: (0, r.jsx)(u.E, { type: s, variant: "inverted", icon: o }),
             });
         },
-        s: x,
     },
 );

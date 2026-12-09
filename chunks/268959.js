@@ -79,7 +79,7 @@ function x(e) {
 }
 n.d(
     t,
-    { s: () => f.s },
+    {},
     {
         A: function (e) {
             let { skuId: t, badgeOverride: n, className: i, prioritizedCurrency: l, tabIndex: a } = e,
