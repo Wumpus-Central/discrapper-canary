@@ -11,12 +11,14 @@ let s = null,
     _ = !1,
     E = !1,
     A = !1,
-    f = !1,
-    h = 100,
-    I = !1,
-    p = !1;
-function m() {
-    ((s = null),
+    f = "unknown",
+    h = !1,
+    I = 100,
+    p = !1,
+    m = !1;
+function g() {
+    ((f = "unknown"),
+        (s = null),
         (l = null),
         (o = !1),
         (d = 0),
@@ -25,66 +27,72 @@ function m() {
         (_ = !1),
         (E = !1),
         (A = !1),
-        (f = !1),
-        (h = 100),
-        (I = !1),
-        (p = !1));
+        (h = !1),
+        (I = 100),
+        (p = !1),
+        (m = !1));
 }
-function g() {
+function T() {
     return (c?.quantity ?? 0) + (u?.quantity ?? 0) + d;
 }
-function T(e) {
+function S(e) {
     let { userId: t } = e;
     return t === a.default.getId();
 }
-function S() {
+function N() {
     ((c = u), (u = null));
 }
-class N extends i.Ay.PersistedStore {
+class C extends i.Ay.PersistedStore {
     static displayName = "OrbVoidStore";
     static persistKey = "OrbVoidStore";
     initialize(e) {
         (this.waitFor(a.default),
-            m(),
+            g(),
             (s = e?.snapshot ?? null),
             (c = e?.batch ?? null),
             (u = e?.nextBatch ?? null),
-            (f = e?.hasConsented ?? !1),
-            (h = e?.soundVolume ?? 100),
-            (I = e?.isSoundMuted ?? !1),
-            (p = e?.hasHeardElevatorMusic ?? !1));
+            (h = e?.hasConsented ?? !1),
+            (I = e?.soundVolume ?? 100),
+            (p = e?.isSoundMuted ?? !1),
+            (m = e?.hasHeardElevatorMusic ?? !1));
     }
     getState() {
         return {
             snapshot: s,
             batch: c,
             nextBatch: u,
-            hasConsented: f,
-            soundVolume: h,
-            isSoundMuted: I,
-            hasHeardElevatorMusic: p,
+            hasConsented: h,
+            soundVolume: I,
+            isSoundMuted: p,
+            hasHeardElevatorMusic: m,
         };
     }
     get hasConsented() {
-        return f;
-    }
-    get hasHeardElevatorMusic() {
-        return p;
-    }
-    get soundVolume() {
         return h;
     }
-    get isSoundMuted() {
+    get hasHeardElevatorMusic() {
+        return m;
+    }
+    get soundVolume() {
         return I;
     }
+    get isSoundMuted() {
+        return p;
+    }
     get soundLevel() {
-        return I ? 0 : h / 100;
+        return p ? 0 : I / 100;
     }
     get eligible() {
         return o;
     }
     get isModalOpen() {
         return A;
+    }
+    get analyticsEntrypoint() {
+        return f;
+    }
+    get serverSnapshot() {
+        return s;
     }
     get isRejected() {
         return E;
@@ -93,10 +101,10 @@ class N extends i.Ay.PersistedStore {
         return null != l;
     }
     getDisplayedBalance() {
-        return null == s ? null : Math.max(0, s.balance - g());
+        return null == s ? null : Math.max(0, s.balance - T());
     }
     getDisplayedTotal() {
-        return null == s ? null : s.totalBurned + g();
+        return null == s ? null : s.totalBurned + T();
     }
     getBatchToSend() {
         return _ || E ? null : c;
@@ -106,44 +114,44 @@ class N extends i.Ay.PersistedStore {
         return !!o && null != l && null != t && !(t < e) && (u?.quantity ?? 0) + d + e <= l.maxBatchQuantity;
     }
 }
-let C = new N(r.h, {
+let O = new C(r.h, {
     ORB_VOID_CONSENT_GRANT: function () {
-        if (f) return !1;
-        f = !0;
+        if (h) return !1;
+        h = !0;
     },
     ORB_VOID_ELEVATOR_MUSIC_HEARD: function () {
-        if (p) return !1;
-        p = !0;
+        if (m) return !1;
+        m = !0;
     },
     ORB_VOID_SOUND_MUTE_TOGGLE: function () {
-        if (!I && 0 === h) {
-            h = 100;
+        if (!p && 0 === I) {
+            I = 100;
             return;
         }
-        I = !I;
+        p = !p;
     },
     ORB_VOID_SOUND_VOLUME_SET: function (e) {
         let { volume: t } = e,
             n = Math.min(200, Math.max(0, t));
-        if (n === h && !I) return !1;
-        ((h = n), (I = !1));
+        if (n === I && !p) return !1;
+        ((I = n), (p = !1));
     },
-    ORB_VOID_MODAL_OPEN: function () {
+    ORB_VOID_MODAL_OPEN: function (e) {
         if (A) return !1;
-        A = !0;
+        ((A = !0), (f = e.entrypoint));
     },
     ORB_VOID_MODAL_CLOSE: function () {
         if (!A) return !1;
         A = !1;
     },
     ORB_VOID_STATE_FETCH_SUCCESS: function (e) {
-        if (!T(e)) return !1;
+        if (!S(e)) return !1;
         (E && ((c = null), (E = !1)),
             (o = e.state.eligible),
             (l = e.state.config),
             (_ && null != s) || (s = e.state.snapshot));
         let t = (u?.quantity ?? 0) + d;
-        ((!o || s.balance < t) && ((u = null), (d = 0)), o || _ || (c = null), null == c && S());
+        ((!o || s.balance < t) && ((u = null), (d = 0)), o || _ || (c = null), null == c && N());
     },
     ORB_VOID_CLICK: function (e) {
         let { amount: t } = e;
@@ -163,15 +171,15 @@ let C = new N(r.h, {
         _ = !0;
     },
     ORB_VOID_BURN_SUCCESS: function (e) {
-        if (!T(e) || c?.sinkId !== e.sinkId) return !1;
-        ((s = e.snapshot), S(), (_ = !1));
+        if (!S(e) || c?.sinkId !== e.sinkId) return !1;
+        ((s = e.snapshot), N(), (_ = !1));
     },
     ORB_VOID_BURN_FAILURE: function (e) {
-        if (!T(e) || c?.sinkId !== e.sinkId) return !1;
+        if (!S(e) || c?.sinkId !== e.sinkId) return !1;
         ((_ = !1), (E = !e.retryable));
     },
     LOGOUT: function () {
-        m();
+        g();
     },
 });
-n.d(t, {}, { A: C });
+n.d(t, {}, { A: O });

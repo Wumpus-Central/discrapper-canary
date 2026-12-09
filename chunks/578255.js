@@ -1,5 +1,5 @@
-let i, n, r;
-a.d(t, { default: () => a_ });
+let n, i, r;
+a.d(t, { default: () => aW });
 var l,
     o = a(477900),
     s = a(582128),
@@ -22,34 +22,34 @@ function R(e) {
     return Math.max(0, Math.min(1, e));
 }
 function k(e, t, a) {
-    var i, n, r;
-    return [((i = e[0]), i + (t[0] - i) * a), ((n = e[1]), n + (t[1] - n) * a), ((r = e[2]), r + (t[2] - r) * a)];
+    var n, i, r;
+    return [((n = e[0]), n + (t[0] - n) * a), ((i = e[1]), i + (t[1] - i) * a), ((r = e[2]), r + (t[2] - r) * a)];
 }
 function T(e, t, a) {
-    let i = R((a - e) / (t - e));
-    return i * i * (3 - 2 * i);
+    let n = R((a - e) / (t - e));
+    return n * n * (3 - 2 * n);
 }
 function M(e, t, a) {
     return null == t ? e : e * (1 + (t - 1) * a);
 }
 function E(e, t) {
     let a = R(t),
-        i = e.agitation;
+        n = e.agitation;
     return {
         ...e,
-        radius: M(e.radius, i.radius, a),
-        glowIntensity: M(e.glowIntensity, i.glowIntensity, a),
-        glowWidth: M(e.glowWidth, i.glowWidth, a),
-        noiseSpeed: M(e.noiseSpeed, i.noiseSpeed, a),
-        glowTint: k(e.glowTint, i.glowTint, a),
+        radius: M(e.radius, n.radius, a),
+        glowIntensity: M(e.glowIntensity, n.glowIntensity, a),
+        glowWidth: M(e.glowWidth, n.glowWidth, a),
+        noiseSpeed: M(e.noiseSpeed, n.noiseSpeed, a),
+        glowTint: k(e.glowTint, n.glowTint, a),
     };
 }
 let F = [0.5, 0.5],
     P = { coreRadius: 0.25, glowIntensity: 1.8, layerIntensity: 0.6 };
 function L(e) {
-    let { look: t, agitation: a, surge: i } = e,
-        n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : P;
-    return E(t.core, a).radius * (1 + n.coreRadius * Math.max(0, i));
+    let { look: t, agitation: a, surge: n } = e,
+        i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : P;
+    return E(t.core, a).radius * (1 + i.coreRadius * Math.max(0, n));
 }
 let C = { Haze: "haze", Streaks: "streaks", Swirl: "swirl", "Swirl echo": "echo" },
     I = [
@@ -227,24 +227,24 @@ let W = {
     heatBoost: 1,
 };
 function O(e, t, a) {
-    var i;
-    return null == e && null == t ? void 0 : (i = e ?? 1) + ((t ?? 1) - i) * a;
+    var n;
+    return null == e && null == t ? void 0 : (n = e ?? 1) + ((t ?? 1) - n) * a;
 }
 function G(e, t, a) {
-    var i, n, r, l, o, s, u, h, c, f, d, m, g, p, w;
+    var n, i, r, l, o, s, u, h, c, f, d, m, g, p, w;
     return a <= 0
         ? e
         : a >= 1
           ? t
           : {
-                layers: t.layers.map((t, i) => {
-                    var n, r, l, o, s, u, h, c, f, d, m, g, p, w, v, x, y, b, A, S, R, T, M, E, F;
+                layers: t.layers.map((t, n) => {
+                    var i, r, l, o, s, u, h, c, f, d, m, g, p, w, v, x, y, b, A, S, R, T, M, E, F;
                     return (
-                        (n = e.layers[i]),
+                        (i = e.layers[n]),
                         {
                             ...t,
                             agitation:
-                                ((r = n.agitation),
+                                ((r = i.agitation),
                                 (l = t.agitation),
                                 {
                                     opacity: O(r.opacity, l.opacity, a),
@@ -257,52 +257,52 @@ function G(e, t, a) {
                                     glow: O(r.glow, l.glow, a),
                                     tint: k(r.tint, l.tint, a),
                                 }),
-                            tint: k(n.tint, t.tint, a),
-                            opacity: ((o = n.opacity), o + (t.opacity - o) * a),
-                            intensity: ((s = n.intensity), s + (t.intensity - s) * a),
-                            blackPoint: ((u = n.blackPoint), u + (t.blackPoint - u) * a),
-                            gamma: ((h = n.gamma), h + (t.gamma - h) * a),
-                            glow: ((c = n.glow), c + (t.glow - c) * a),
-                            glowTail: ((f = n.glowTail), f + (t.glowTail - f) * a),
-                            glowReach: ((d = n.glowReach), d + (t.glowReach - d) * a),
-                            ...(null == n.glowTint && null == t.glowTint
+                            tint: k(i.tint, t.tint, a),
+                            opacity: ((o = i.opacity), o + (t.opacity - o) * a),
+                            intensity: ((s = i.intensity), s + (t.intensity - s) * a),
+                            blackPoint: ((u = i.blackPoint), u + (t.blackPoint - u) * a),
+                            gamma: ((h = i.gamma), h + (t.gamma - h) * a),
+                            glow: ((c = i.glow), c + (t.glow - c) * a),
+                            glowTail: ((f = i.glowTail), f + (t.glowTail - f) * a),
+                            glowReach: ((d = i.glowReach), d + (t.glowReach - d) * a),
+                            ...(null == i.glowTint && null == t.glowTint
                                 ? { glowTint: void 0, glowTintFollow: void 0 }
                                 : {
-                                      glowTint: k(n.glowTint ?? n.tint, t.glowTint ?? t.tint, a),
-                                      glowTintFollow: ((m = +(null == n.glowTint)), m + ((null == t.glowTint) - m) * a),
+                                      glowTint: k(i.glowTint ?? i.tint, t.glowTint ?? t.tint, a),
+                                      glowTintFollow: ((m = +(null == i.glowTint)), m + ((null == t.glowTint) - m) * a),
                                   }),
-                            ...(null == n.glowMaskOuter && null == t.glowMaskOuter
+                            ...(null == i.glowMaskOuter && null == t.glowMaskOuter
                                 ? { glowMaskOuter: void 0, glowMaskFollow: void 0 }
                                 : {
                                       glowMaskOuter:
-                                          ((g = n.glowMaskOuter ?? n.maskOuter),
+                                          ((g = i.glowMaskOuter ?? i.maskOuter),
                                           g + ((t.glowMaskOuter ?? t.maskOuter) - g) * a),
                                       glowMaskFollow:
-                                          ((p = +(null == n.glowMaskOuter)), p + ((null == t.glowMaskOuter) - p) * a),
+                                          ((p = +(null == i.glowMaskOuter)), p + ((null == t.glowMaskOuter) - p) * a),
                                   }),
-                            whiteout: ((w = n.whiteout), w + (t.whiteout - w) * a),
-                            scale: ((v = n.scale), v + (t.scale - v) * a),
-                            rotation: ((x = n.rotation), x + (t.rotation - x) * a),
-                            spin: ((y = n.spin), y + (t.spin - y) * a),
-                            maskInner: ((b = n.maskInner), b + (t.maskInner - b) * a),
-                            maskOuter: ((A = n.maskOuter), A + (t.maskOuter - A) * a),
-                            waveSpeed: ((S = n.waveSpeed), S + (t.waveSpeed - S) * a),
-                            flowAmount: ((R = n.flowAmount), R + (t.flowAmount - R) * a),
-                            swirl: ((T = n.swirl), T + (t.swirl - T) * a),
-                            pull: ((M = n.pull), M + (t.pull - M) * a),
-                            noiseScale: ((E = n.noiseScale), E + (t.noiseScale - E) * a),
-                            noiseSeed: ((F = n.noiseSeed), F + (t.noiseSeed - F) * a),
+                            whiteout: ((w = i.whiteout), w + (t.whiteout - w) * a),
+                            scale: ((v = i.scale), v + (t.scale - v) * a),
+                            rotation: ((x = i.rotation), x + (t.rotation - x) * a),
+                            spin: ((y = i.spin), y + (t.spin - y) * a),
+                            maskInner: ((b = i.maskInner), b + (t.maskInner - b) * a),
+                            maskOuter: ((A = i.maskOuter), A + (t.maskOuter - A) * a),
+                            waveSpeed: ((S = i.waveSpeed), S + (t.waveSpeed - S) * a),
+                            flowAmount: ((R = i.flowAmount), R + (t.flowAmount - R) * a),
+                            swirl: ((T = i.swirl), T + (t.swirl - T) * a),
+                            pull: ((M = i.pull), M + (t.pull - M) * a),
+                            noiseScale: ((E = i.noiseScale), E + (t.noiseScale - E) * a),
+                            noiseSeed: ((F = i.noiseSeed), F + (t.noiseSeed - F) * a),
                         }
                     );
                 }),
                 core:
-                    ((i = e.core),
-                    (n = t.core),
+                    ((n = e.core),
+                    (i = t.core),
                     {
-                        ...n,
+                        ...i,
                         agitation:
-                            ((r = i.agitation),
-                            (l = n.agitation),
+                            ((r = n.agitation),
+                            (l = i.agitation),
                             {
                                 radius: O(r.radius, l.radius, a),
                                 glowIntensity: O(r.glowIntensity, l.glowIntensity, a),
@@ -310,35 +310,35 @@ function G(e, t, a) {
                                 noiseSpeed: O(r.noiseSpeed, l.noiseSpeed, a),
                                 glowTint: k(r.glowTint, l.glowTint, a),
                             }),
-                        radius: ((o = i.radius), o + (n.radius - o) * a),
-                        softness: ((s = i.softness), s + (n.softness - s) * a),
-                        noiseAmount: ((u = i.noiseAmount), u + (n.noiseAmount - u) * a),
-                        noiseScale: ((h = i.noiseScale), h + (n.noiseScale - h) * a),
-                        noiseSpeed: ((c = i.noiseSpeed), c + (n.noiseSpeed - c) * a),
-                        glowTint: k(i.glowTint, n.glowTint, a),
-                        glowIntensity: ((f = i.glowIntensity), f + (n.glowIntensity - f) * a),
-                        glowOffset: ((d = i.glowOffset), d + (n.glowOffset - d) * a),
-                        glowWidth: ((m = i.glowWidth), m + (n.glowWidth - m) * a),
-                        glowTail: ((g = i.glowTail), g + (n.glowTail - g) * a),
-                        glowWhiteout: ((p = i.glowWhiteout), p + (n.glowWhiteout - p) * a),
+                        radius: ((o = n.radius), o + (i.radius - o) * a),
+                        softness: ((s = n.softness), s + (i.softness - s) * a),
+                        noiseAmount: ((u = n.noiseAmount), u + (i.noiseAmount - u) * a),
+                        noiseScale: ((h = n.noiseScale), h + (i.noiseScale - h) * a),
+                        noiseSpeed: ((c = n.noiseSpeed), c + (i.noiseSpeed - c) * a),
+                        glowTint: k(n.glowTint, i.glowTint, a),
+                        glowIntensity: ((f = n.glowIntensity), f + (i.glowIntensity - f) * a),
+                        glowOffset: ((d = n.glowOffset), d + (i.glowOffset - d) * a),
+                        glowWidth: ((m = n.glowWidth), m + (i.glowWidth - m) * a),
+                        glowTail: ((g = n.glowTail), g + (i.glowTail - g) * a),
+                        glowWhiteout: ((p = n.glowWhiteout), p + (i.glowWhiteout - p) * a),
                     }),
                 grade: { saturation: ((w = e.grade.saturation), w + (t.grade.saturation - w) * a) },
             };
 }
 let D = Object.keys(W).filter((e) => "number" == typeof W[e]);
-function U(e, t, a, i) {
+function U(e, t, a, n) {
     for (let r of D) {
-        var n;
-        i[r] = ((n = e[r]), n + (t[r] - n) * a);
+        var i;
+        n[r] = ((i = e[r]), i + (t[r] - i) * a);
     }
-    i.flareTint = k(e.flareTint, t.flareTint, a);
+    n.flareTint = k(e.flareTint, t.flareTint, a);
     let r = T(0, 1, 2 * Math.abs(a - 0.5));
     return (
-        (i.chromaSamples = a < 0.5 ? e.chromaSamples : t.chromaSamples),
-        e.chromaSamples !== t.chromaSamples && ((i.chroma *= r), (i.chromaWave *= r)),
-        (i.waveSpiral = a < 0.5 ? e.waveSpiral : t.waveSpiral),
-        e.waveSpiral !== t.waveSpiral && ((i.wave *= r), (i.waveLift *= r), (i.chromaWave *= r)),
-        i
+        (n.chromaSamples = a < 0.5 ? e.chromaSamples : t.chromaSamples),
+        e.chromaSamples !== t.chromaSamples && ((n.chroma *= r), (n.chromaWave *= r)),
+        (n.waveSpiral = a < 0.5 ? e.waveSpiral : t.waveSpiral),
+        e.waveSpiral !== t.waveSpiral && ((n.wave *= r), (n.waveLift *= r), (n.chromaWave *= r)),
+        n
     );
 }
 function B(e, t) {
@@ -393,7 +393,7 @@ function z(e, t) {
 }
 let j = {
     phases:
-        ((i = N(
+        ((n = N(
             (l = {
                 layers: [
                     {
@@ -590,7 +590,7 @@ let j = {
                 core: { radius: 0.3741, noiseSpeed: 0.3422, glowIntensity: 1.4642 },
             },
         )),
-        (n = N(B(l, { coreRadius: 1.25, glow: 1.5, intensity: 1.25, speed: 1.6, spin: 1.5, flow: 1.3 }), {
+        (i = N(B(l, { coreRadius: 1.25, glow: 1.5, intensity: 1.25, speed: 1.6, spin: 1.5, flow: 1.3 }), {
             layers: {
                 Haze: { tint: [0.22, 0.04, 0.95], agitation: { tint: [0.55, 0.05, 0.8] } },
                 Streaks: { tint: [0.55, 0.3, 1], agitation: { tint: [0.85, 0.4, 1] } },
@@ -630,7 +630,7 @@ let j = {
             {
                 name: "Hungry",
                 threshold: 25,
-                look: z(i, 0.7),
+                look: z(n, 0.7),
                 fx: {
                     ...W,
                     vignette: 0.15,
@@ -655,7 +655,7 @@ let j = {
             {
                 name: "Ravenous",
                 threshold: 100,
-                look: z(n, 0.5),
+                look: z(i, 0.5),
                 fx: {
                     ...W,
                     chroma: 0.009824561403508772,
@@ -751,7 +751,7 @@ let j = {
 };
 function V(e, t) {
     let a = 0;
-    for (let i = 0; i < e.length; i++) t >= e[i].threshold && (a = i);
+    for (let n = 0; n < e.length; n++) t >= e[n].threshold && (a = n);
     return a;
 }
 let H = {
@@ -866,18 +866,18 @@ class ee {
     }
     consume(e, t, a) {
         ((this.fed += 1), (this.lastFedAt = a), Q(this.renderState, { angle: e, radius: t, bornAt: a }));
-        let { phases: i, overdrive: n } = this.arc,
-            r = this.fed - i[i.length - 1].threshold,
+        let { phases: n, overdrive: i } = this.arc,
+            r = this.fed - n[n.length - 1].threshold,
             l = null == this.transition,
-            o = this.phaseIndex === i.length - 1,
-            s = n.ringEvery > 0,
-            u = r % n.ringEvery == 0;
+            o = this.phaseIndex === n.length - 1,
+            s = i.ringEvery > 0,
+            u = r % i.ringEvery == 0;
         l &&
             o &&
             s &&
             r > 0 &&
             u &&
-            K(this.renderState, { bornAt: a, gain: n.ringGain, shake: this.tuning.milestoneShake });
+            K(this.renderState, { bornAt: a, gain: i.ringGain, shake: this.tuning.milestoneShake });
     }
     swallow(e, t, a) {
         (Q(this.renderState, { angle: e, radius: t, bornAt: a }),
@@ -892,7 +892,7 @@ class ee {
             this.listeners.forEach((e) => e(0.35, 1.3)));
     }
     step(e) {
-        var t, a, i, n, r, l, o;
+        var t, a, n, i, r, l, o;
         let s,
             u = null == this.lastStepAt ? 0 : Math.min(0.1, (e - this.lastStepAt) / 1e3);
         this.lastStepAt = e;
@@ -942,9 +942,9 @@ class ee {
         else if (x.settling) {
             let t = d[x.toIndex],
                 a = Math.min(1, (e - x.startedAt) / 1e3 / Math.max(0.01, h.settleBlendSeconds)),
-                i = T(0, 1, a);
-            ((c.look = G(x.from, t.look, i)),
-                U(x.fromFx, t.fx, i, this.restFx),
+                n = T(0, 1, a);
+            ((c.look = G(x.from, t.look, n)),
+                U(x.fromFx, t.fx, n, this.restFx),
                 (c.surge = 0),
                 a >= 1 &&
                     ((this.phaseIndex = x.toIndex),
@@ -954,15 +954,15 @@ class ee {
         } else {
             let t = d[x.toIndex],
                 a = t.intro,
-                i = a.inhaleSeconds,
-                n = (e - x.startedAt) / 1e3;
-            if (n < i)
+                n = a.inhaleSeconds,
+                i = (e - x.startedAt) / 1e3;
+            if (i < n)
                 ((c.look = x.from),
                     Object.assign(this.restFx, x.fromFx),
-                    (v = T(0, 1, n / Math.max(0.01, i))),
+                    (v = T(0, 1, i / Math.max(0.01, n))),
                     (c.surge = 0));
             else {
-                let r = n - i;
+                let r = i - n;
                 x.ringsSent = this.sendRings(a, x.ringsSent, r, e);
                 let l = Math.min(1, r / Math.max(0.01, h.riseBlendSeconds)),
                     o = Z(l) + (T(0, 1, l) - Z(l)) * h.riseBlendEaseIn;
@@ -971,7 +971,7 @@ class ee {
                     (h.burstAttackSeconds > 0 ? T(0, 1, r / h.burstAttackSeconds) : 1) *
                     Math.exp(-r / Math.max(0.01, h.burstSeconds));
                 ((c.surge = s), h.inhaleReleaseSeconds > 0 && (v = Math.exp(-r / h.inhaleReleaseSeconds)));
-                let u = x.startedAt + 1e3 * i;
+                let u = x.startedAt + 1e3 * n;
                 (this.flash?.startedAt !== u && (this.flash = { startedAt: u, amount: a.flash }),
                     (p = a.chromaSpike * h.spikeScale * s),
                     (w = a.flareSpike * h.spikeScale * s));
@@ -1018,11 +1018,11 @@ class ee {
             let e, s, u, h, d;
             ((t = c.look),
                 (a = f.overdrive),
-                (i = this.overdrive),
-                (e = 1 + (a.speed - 1) * i),
-                (s = 1 + (a.spin - 1) * i),
-                (u = 1 + (a.glow - 1) * i),
-                (h = 1 + (a.heatScale - 1) * i),
+                (n = this.overdrive),
+                (e = 1 + (a.speed - 1) * n),
+                (s = 1 + (a.spin - 1) * n),
+                (u = 1 + (a.glow - 1) * n),
+                (h = 1 + (a.heatScale - 1) * n),
                 (c.look = {
                     ...t,
                     layers: t.layers.map((t) => ({
@@ -1037,17 +1037,17 @@ class ee {
                     })),
                     core: { ...t.core, noiseSpeed: t.core.noiseSpeed * e, glowIntensity: t.core.glowIntensity * u },
                 }),
-                (n = this.restFx),
+                (i = this.restFx),
                 (r = f.overdrive),
                 (l = this.overdrive),
-                Object.assign((o = c.fx), n),
-                (o.chroma = n.chroma * (1 + (r.chroma - 1) * l)),
-                (o.flare = n.flare * (1 + (r.flare - 1) * l)),
+                Object.assign((o = c.fx), i),
+                (o.chroma = i.chroma * (1 + (r.chroma - 1) * l)),
+                (o.flare = i.flare * (1 + (r.flare - 1) * l)),
                 (d = 1 + (r.wave - 1) * l),
-                (o.wave = n.wave * d),
-                (o.waveLift = n.waveLift * d),
-                (o.chromaWave = n.chromaWave * (1 + (r.chroma - 1) * l)),
-                (o.waveSpeed = n.waveSpeed * (1 + (r.speed - 1) * l)));
+                (o.wave = i.wave * d),
+                (o.waveLift = i.waveLift * d),
+                (o.chromaWave = i.chromaWave * (1 + (r.chroma - 1) * l)),
+                (o.waveSpeed = i.waveSpeed * (1 + (r.speed - 1) * l)));
         } else Object.assign(c.fx, this.restFx);
         ((c.fx.chroma += p),
             (c.fx.flare = c.fx.flare * (1 - v) + w),
@@ -1079,7 +1079,7 @@ class ee {
         return Math.max(0.6, this.tuning.riseBlendSeconds);
     }
     paletteAt(e) {
-        var t, a, i, n, r, l;
+        var t, a, n, i, r, l;
         let o = this.recolour;
         if (null == o) return this.palette;
         let s = (e - o.startsAt) / 1e3 / this.recolourSeconds();
@@ -1089,69 +1089,69 @@ class ee {
               ? ((this.recolour = null), this.palette)
               : ((t = o.from),
                 (a = this.palette),
-                (i = Z(s)),
+                (n = Z(s)),
                 null == t
                     ? null == a
                         ? null
-                        : { ...a, strength: a.strength * i, coreScale: 1 + (a.coreScale - 1) * i }
+                        : { ...a, strength: a.strength * n, coreScale: 1 + (a.coreScale - 1) * n }
                     : null == a
-                      ? { ...t, strength: t.strength * (1 - i), coreScale: (n = t.coreScale) + (1 - n) * i }
+                      ? { ...t, strength: t.strength * (1 - n), coreScale: (i = t.coreScale) + (1 - i) * n }
                       : {
-                            strength: ((r = t.strength), r + (a.strength - r) * i),
-                            haze: k(t.haze, a.haze, i),
-                            streaks: k(t.streaks, a.streaks, i),
-                            swirl: k(t.swirl, a.swirl, i),
-                            echo: k(t.echo, a.echo, i),
-                            core: k(t.core, a.core, i),
-                            heat: k(t.heat, a.heat, i),
-                            coreScale: ((l = t.coreScale), l + (a.coreScale - l) * i),
+                            strength: ((r = t.strength), r + (a.strength - r) * n),
+                            haze: k(t.haze, a.haze, n),
+                            streaks: k(t.streaks, a.streaks, n),
+                            swirl: k(t.swirl, a.swirl, n),
+                            echo: k(t.echo, a.echo, n),
+                            core: k(t.core, a.core, n),
+                            heat: k(t.heat, a.heat, n),
+                            coreScale: ((l = t.coreScale), l + (a.coreScale - l) * n),
                         });
     }
     paint(e, t) {
         let a = this.paletteAt(t);
         if (null == a) return e;
-        let i = this.painted;
-        if (null != i && i.source === e && i.palette === a) return i.look;
-        let n = (function (e, t) {
-            let { strength: a, coreScale: i } = t;
-            return a <= 0 && 1 === i
+        let n = this.painted;
+        if (null != n && n.source === e && n.palette === a) return n.look;
+        let i = (function (e, t) {
+            let { strength: a, coreScale: n } = t;
+            return a <= 0 && 1 === n
                 ? e
                 : {
                       ...e,
                       layers: e.layers.map((e) => {
-                          let i = C[e.name];
-                          if (null == i) return e;
-                          let n = t[i],
-                              r = "swirl" === i || "echo" === i ? t.heat : k(n, t.heat, 0.4);
+                          let n = C[e.name];
+                          if (null == n) return e;
+                          let i = t[n],
+                              r = "swirl" === n || "echo" === n ? t.heat : k(i, t.heat, 0.4);
                           return {
                               ...e,
-                              tint: k(e.tint, n, a),
-                              glowTint: null == e.glowTint ? void 0 : k(e.glowTint, n, a),
+                              tint: k(e.tint, i, a),
+                              glowTint: null == e.glowTint ? void 0 : k(e.glowTint, i, a),
                               agitation: { ...e.agitation, tint: k(e.agitation.tint, r, a) },
                           };
                       }),
                       core: {
                           ...e.core,
-                          radius: e.core.radius * i,
+                          radius: e.core.radius * n,
                           glowTint: k(e.core.glowTint, t.core, a),
                           agitation: { ...e.core.agitation, glowTint: k(e.core.agitation.glowTint, t.heat, a) },
                       },
                   };
         })(e, a);
-        return ((this.painted = { source: e, palette: a, look: n }), n);
+        return ((this.painted = { source: e, palette: a, look: i }), i);
     }
-    sendRings(e, t, a, i) {
-        let n = t,
+    sendRings(e, t, a, n) {
+        let i = t,
             r = this.ringsFor(e);
-        for (; n < r && a >= n * e.ringSpacing;) {
-            let t = e.ringFalloff ** n;
-            (K(this.renderState, { bornAt: i, gain: e.ringGain * t, shake: Math.min(1, e.shake * t) }), n++);
+        for (; i < r && a >= i * e.ringSpacing;) {
+            let t = e.ringFalloff ** i;
+            (K(this.renderState, { bornAt: n, gain: e.ringGain * t, shake: Math.min(1, e.shake * t) }), i++);
         }
-        return n;
+        return i;
     }
     flashAt(e) {
-        let { flashScale: t, flashAttackSeconds: a, flashSeconds: i } = this.tuning;
-        return t * (a > 0 ? T(0, 1, e / a) : 1) * Math.exp(-e / Math.max(0.01, i));
+        let { flashScale: t, flashAttackSeconds: a, flashSeconds: n } = this.tuning;
+        return t * (a > 0 ? T(0, 1, e / a) : 1) * Math.exp(-e / Math.max(0.01, n));
     }
     ringsFor(e) {
         let t = this.tuning.maxRings;
@@ -1188,7 +1188,7 @@ let et = {
         eggMaxLive: 2,
     },
     ea = { ...et, orbitSpeed: 0, inwardSpeed: 0, tumble: 0, impactKick: 0, wakePush: 0, pulseKick: 0 },
-    ei = {
+    en = {
         motesPerOrb: 6,
         pulse: H,
         wake: $,
@@ -1196,7 +1196,7 @@ let et = {
         rocks: et,
         director: { ...J, pulseLife: Math.max(H.life, 1.2) },
     },
-    en = {
+    ei = {
         motesPerOrb: 0,
         pulse: Y,
         wake: q,
@@ -1223,22 +1223,22 @@ var er = a(333007),
     el = a(47322);
 function eo(e) {
     let { director: t, host: a } = e,
-        i = s.useRef(null),
-        n = s.useRef(null);
+        n = s.useRef(null),
+        i = s.useRef(null);
     return (
         s.useEffect(() => {
-            let e = i.current,
-                r = n.current;
+            let e = n.current,
+                r = i.current;
             if (null == e || null == r) return;
             let l = t.clock.now();
             function o() {
                 if (null == e || null == r) return;
-                let i = a.getBoundingClientRect(),
-                    n = a.offsetWidth > 0 ? i.width / a.offsetWidth : 1;
-                ((e.style.left = `${-i.left / n}px`),
-                    (e.style.top = `${-i.top / n}px`),
-                    (e.style.width = `${window.innerWidth / n}px`),
-                    (e.style.height = `${window.innerHeight / n}px`));
+                let n = a.getBoundingClientRect(),
+                    i = a.offsetWidth > 0 ? n.width / a.offsetWidth : 1;
+                ((e.style.left = `${-n.left / i}px`),
+                    (e.style.top = `${-n.top / i}px`),
+                    (e.style.width = `${window.innerWidth / i}px`),
+                    (e.style.height = `${window.innerHeight / i}px`));
                 let o = 1 - (1 - Math.min(1, (t.clock.now() - l) / 3e5)) ** 2;
                 ((e.style.opacity = (+o).toFixed(3)),
                     (r.style.opacity = (1 - o).toFixed(3)),
@@ -1255,8 +1255,8 @@ function eo(e) {
         }, [t, a]),
         (0, o.jsxs)(o.Fragment, {
             children: [
-                (0, er.createPortal)((0, o.jsx)("div", { ref: i, className: el.G, "aria-hidden": !0 }), a),
-                (0, o.jsx)("div", { ref: n, className: el.n, "aria-hidden": !0 }),
+                (0, er.createPortal)((0, o.jsx)("div", { ref: n, className: el.G, "aria-hidden": !0 }), a),
+                (0, o.jsx)("div", { ref: i, className: el.n, "aria-hidden": !0 }),
             ],
         })
     );
@@ -1279,29 +1279,29 @@ function ey() {
 function eb(e, t) {
     let a = em.get(t);
     if (null != a) return Promise.resolve(a);
-    let i = eg.get(t);
-    if (null == i) {
+    let n = eg.get(t);
+    if (null == n) {
         let a = ep.get(t);
         if (null != a && performance.now() < a.retryAt) return Promise.reject(a.error);
-        ((i = (async function (e, t) {
+        ((n = (async function (e, t) {
             let a = ex;
             try {
-                let i = await fetch(t);
-                if (!i.ok) throw Error(`Void sound fetch failed with ${i.status}`);
-                let n = await e.decodeAudioData(await i.arrayBuffer());
-                return (a === ex && (em.set(t, n), ep.delete(t)), n);
+                let n = await fetch(t);
+                if (!n.ok) throw Error(`Void sound fetch failed with ${n.status}`);
+                let i = await e.decodeAudioData(await n.arrayBuffer());
+                return (a === ex && (em.set(t, i), ep.delete(t)), i);
             } catch (r) {
-                var i, n;
+                var n, i;
                 let e;
                 throw (
                     a === ex &&
-                        ((i = t),
-                        (n = r),
-                        (e = ep.get(i)?.backoff ?? new ef.A(1e3, 6e4)),
-                        ep.set(i, {
+                        ((n = t),
+                        (i = r),
+                        (e = ep.get(n)?.backoff ?? new ef.A(1e3, 6e4)),
+                        ep.set(n, {
                             backoff: e,
                             retryAt: performance.now() + e.fail(),
-                            error: n instanceof Error ? n : Error(String(n)),
+                            error: i instanceof Error ? i : Error(String(i)),
                         })),
                     r
                 );
@@ -1309,9 +1309,9 @@ function eb(e, t) {
                 a === ex && eg.delete(t);
             }
         })(e, t)),
-            eg.set(t, i));
+            eg.set(t, n));
     }
-    return i;
+    return n;
 }
 async function eA(e, t) {
     try {
@@ -1385,31 +1385,31 @@ function eY(e) {
 function e$() {
     return 1 + (2 * Math.random() - 1) * 0.1;
 }
-function eq(e, t, a, i) {
+function eq(e, t, a, n) {
     let {
-            rate: n = 1,
+            rate: i = 1,
             startsIn: r = 0,
             endsIn: l,
         } = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
         o = em.get(t);
     if (null == o || a.active >= a.max || !eR(e)) return;
-    let s = 2 * i * eL() * (eh.Ay.getOutputVolume() / 100);
+    let s = 2 * n * eL() * (eh.Ay.getOutputVolume() / 100);
     if (s <= 0) return;
     let u = e.createGain();
     ((u.gain.value = s), u.connect(e.destination));
     let h = e.createBufferSource();
     ((h.buffer = o),
-        (h.playbackRate.value = n),
+        (h.playbackRate.value = i),
         h.connect(u),
         (a.active += 1),
         (h.onended = () => {
             ((a.active -= 1), h.disconnect(), u.disconnect());
         }));
     let c = e.currentTime,
-        f = null == l ? r : l - o.duration / n;
+        f = null == l ? r : l - o.duration / i;
     f >= 0
         ? h.start(c + f)
-        : (u.gain.setValueAtTime(0, c), u.gain.linearRampToValueAtTime(s, c + 0.02), h.start(c, -f * n));
+        : (u.gain.setValueAtTime(0, c), u.gain.linearRampToValueAtTime(s, c + 0.02), h.start(c, -f * i));
 }
 let eK =
         "https://cdn.discordapp.com/assets/content/380f46df8cf6698285b496284553910748c0f8e1e40536990388e29342f64919.mp3",
@@ -1417,10 +1417,10 @@ let eK =
 function eJ() {
     return 0.7 + 0.05 * Math.max(0, (0, ec.VL)((0, ec.ol)(), S.A.getDisplayedTotal() ?? 0));
 }
-async function eZ(e, t, a, i, n) {
+async function eZ(e, t, a, n, i) {
     try {
         let r = await eb(e, t);
-        if (i()) return null;
+        if (n()) return null;
         let l = e.createBufferSource();
         return (
             (l.buffer = r),
@@ -1429,7 +1429,7 @@ async function eZ(e, t, a, i, n) {
             (l.loopEnd = 15.5),
             l.connect(a),
             l.start(0, 0.5),
-            n?.(),
+            i?.(),
             l
         );
     } catch {
@@ -1507,19 +1507,19 @@ class e8 {
 }
 function e7(e) {
     let { digit: t, rules: a } = e,
-        i = s.useRef(null),
-        [n] = s.useState(() => new e8(a, t)),
+        n = s.useRef(null),
+        [i] = s.useState(() => new e8(a, t)),
         [r] = s.useState(() => ({ "--custom-rolling-cell": t }));
     (s.useLayoutEffect(() => {
-        n.show(i.current, t, a);
-    }, [t, a, n]),
-        s.useEffect(() => () => n.stop(), [n]));
-    let l = s.useCallback(() => n.settle(), [n]);
+        i.show(n.current, t, a);
+    }, [t, a, i]),
+        s.useEffect(() => () => i.stop(), [i]));
+    let l = s.useCallback(() => i.settle(), [i]);
     return (0, o.jsx)("span", {
         className: e2.x,
         "aria-hidden": !0,
         children: (0, o.jsx)("span", {
-            ref: i,
+            ref: n,
             className: e2.bB,
             style: r,
             onTransitionEnd: l,
@@ -1530,28 +1530,28 @@ function e7(e) {
 let e9 = /^[0-9]$/;
 function te(e) {
     let { value: t, forwardsOnly: a = !1 } = e,
-        i = a ? e4 : e6,
-        n = t.toLocaleString(),
-        r = n.split(""),
+        n = a ? e4 : e6,
+        i = t.toLocaleString(),
+        r = i.split(""),
         l = r.filter((e) => e9.test(e)).length;
     return (0, o.jsxs)("span", {
         className: e2.PB,
         children: [
-            (0, o.jsx)("span", { className: e2.HD, children: n }),
+            (0, o.jsx)("span", { className: e2.HD, children: i }),
             r.map((e, t) => {
                 if (!e9.test(e)) return (0, o.jsx)("span", { "aria-hidden": !0, children: e }, `separator-${t}`);
                 let a = l--;
-                return (0, o.jsx)(e7, { digit: Number(e), rules: i }, a);
+                return (0, o.jsx)(e7, { digit: Number(e), rules: n }, a);
             }),
         ],
     });
 }
 var tt = a(765548),
     ta = a(31978);
-function ti(e) {
-    let { title: t, note: a, icon: i, onDone: n } = e,
+function tn(e) {
+    let { title: t, note: a, icon: n, onDone: i } = e,
         [r, l] = s.useState(!1),
-        u = (0, tt.A)(n);
+        u = (0, tt.A)(i);
     return (
         s.useEffect(() => {
             let e = setTimeout(() => l(!0), 3e3),
@@ -1564,7 +1564,7 @@ function ti(e) {
             className: h()(ta.oR, r ? ta.KS : ta.bY),
             role: "status",
             children: [
-                null != i && (0, o.jsx)("img", { className: ta.Kk, src: i, alt: "", "aria-hidden": !0 }),
+                null != n && (0, o.jsx)("img", { className: ta.Kk, src: n, alt: "", "aria-hidden": !0 }),
                 (0, o.jsxs)("div", {
                     className: ta.Qs,
                     children: [
@@ -1581,7 +1581,7 @@ function ti(e) {
         })
     );
 }
-var tn = a(559106),
+var ti = a(559106),
     tr = a(66455);
 function tl() {
     return { x: 0, y: 0, shown: !1, pressedAt: null, onChange: null };
@@ -1594,8 +1594,8 @@ let to = [
     ],
     ts = [0.2, 0.8, 0.3, 1];
 function tu(e, t, a) {
-    let i = 1 - a;
-    return 3 * i * i * a * e + 3 * i * a * a * t + a * a * a;
+    let n = 1 - a;
+    return 3 * n * n * a * e + 3 * n * a * a * t + a * a * a;
 }
 (a(393431), a(532706), a(42231), a(232424), a(949626), a(767709), a(65162));
 let th = [0, 0.06, 0.14, 0.3],
@@ -1616,20 +1616,20 @@ function tw(e) {
 }
 let tv = Array.from({ length: 48 }, (e, t) => 1 + 3 * tp(t)),
     tx = Array.from({ length: 48 }, (e, t) => tw(tp(t)));
-function ty(e, t, a, i) {
-    let n = Math.max(0, Math.min(47, Math.round(Math.log(i / tm) / tg))),
-        r = a * tv[n],
+function ty(e, t, a, n) {
+    let i = Math.max(0, Math.min(47, Math.round(Math.log(n / tm) / tg))),
+        r = a * tv[i],
         l = e.globalAlpha,
         o = e.imageSmoothingQuality;
-    ((e.globalAlpha = l / tx[n]),
+    ((e.globalAlpha = l / tx[i]),
         (e.imageSmoothingQuality = "medium"),
-        e.drawImage(t, (n % 8) * 64, 64 * Math.floor(n / 8), 64, 64, -r / 2, -r / 2, r, r),
+        e.drawImage(t, (i % 8) * 64, 64 * Math.floor(i / 8), 64, 64, -r / 2, -r / 2, r, r),
         (e.imageSmoothingQuality = o),
         (e.globalAlpha = l));
 }
 function tb(e, t, a) {
-    let i = 43758.5453 * Math.sin(12.9898 * e + 78.233 * t + 37.719 * a);
-    return i - Math.floor(i);
+    let n = 43758.5453 * Math.sin(12.9898 * e + 78.233 * t + 37.719 * a);
+    return n - Math.floor(n);
 }
 let tA = (function () {
     let e = [0.1 * tb(6, 0, 9) - 0.05, 0.1 * tb(6, 1, 9) - 0.05],
@@ -1638,23 +1638,23 @@ let tA = (function () {
         let a = ((e + (tb(6, e, 8) - 0.5) * 0.7) / 6) * Math.PI * 2;
         t.push([1.1 * Math.cos(a), 1.1 * Math.sin(a)]);
     }
-    return t.map((a, i) => {
-        let n = t[(i + 1) % 6];
+    return t.map((a, n) => {
+        let i = t[(n + 1) % 6];
         return {
-            points: [e, a, n],
-            cx: (e[0] + 0.5 * a[0] + 0.5 * n[0]) / 2,
-            cy: (e[1] + 0.5 * a[1] + 0.5 * n[1]) / 2,
+            points: [e, a, i],
+            cx: (e[0] + 0.5 * a[0] + 0.5 * i[0]) / 2,
+            cy: (e[1] + 0.5 * a[1] + 0.5 * i[1]) / 2,
         };
     });
 })();
-function tS(e, t, a, i) {
-    let n = e.globalAlpha,
+function tS(e, t, a, n) {
+    let i = e.globalAlpha,
         r = e.globalCompositeOperation;
     ((e.globalCompositeOperation = "lighter"),
-        (e.globalAlpha = n * i),
+        (e.globalAlpha = i * n),
         e.drawImage(t, -a / 2, -a / 2, a, a),
         (e.globalCompositeOperation = r),
-        (e.globalAlpha = n));
+        (e.globalAlpha = i));
 }
 let tR = Math.PI / 4;
 function tk(e) {
@@ -1662,12 +1662,12 @@ function tk(e) {
     ((t.width = 32), (t.height = 32));
     let a = t.getContext("2d");
     if (null == a) return t;
-    let [i, n, r] = e.map((e) => Math.round(255 * R(e))),
+    let [n, i, r] = e.map((e) => Math.round(255 * R(e))),
         l = a.createRadialGradient(16, 16, 0, 16, 16, 16);
     return (
         l.addColorStop(0, "rgba(255, 255, 255, 1)"),
-        l.addColorStop(0.25, `rgba(${i}, ${n}, ${r}, 0.9)`),
-        l.addColorStop(1, `rgba(${i}, ${n}, ${r}, 0)`),
+        l.addColorStop(0.25, `rgba(${n}, ${i}, ${r}, 0.9)`),
+        l.addColorStop(1, `rgba(${n}, ${i}, ${r}, 0)`),
         (a.fillStyle = l),
         a.fillRect(0, 0, 32, 32),
         t
@@ -1676,23 +1676,23 @@ function tk(e) {
 var tT = a(690941);
 let tM = 320;
 function tE(e, t, a) {
-    let i = t * t,
-        n = e.radius + (a - e.radius) * i,
+    let n = t * t,
+        i = e.radius + (a - e.radius) * n,
         r = e.angle + e.sweep * Math.pow(t, 1.3);
-    return { x: Math.cos(r) * n, y: Math.sin(r) * n, angle: r, radius: n, scale: 1 - 0.8666666666666667 * i, fall: i };
+    return { x: Math.cos(r) * i, y: Math.sin(r) * i, angle: r, radius: i, scale: 1 - 0.8666666666666667 * n, fall: n };
 }
 function tF(e, t, a) {
-    let i = tE(e, t, a),
-        n = tE(e, Math.min(1, t + 0.02), a),
+    let n = tE(e, t, a),
+        i = tE(e, Math.min(1, t + 0.02), a),
         r = (0.02 * e.duration) / 1e3;
-    return [(n.x - i.x) / r, (n.y - i.y) / r];
+    return [(i.x - n.x) / r, (i.y - n.y) / r];
 }
 function tP(e) {
     let {
             ref: t,
             director: a,
-            motesPerOrb: i,
-            surge: n,
+            motesPerOrb: n,
+            surge: i,
             wake: r,
             pixelRatio: l,
             fixedCoreRadius: u,
@@ -1704,7 +1704,7 @@ function tP(e) {
         m = s.useRef([]),
         g = s.useRef([]),
         p = s.useRef(null),
-        w = (0, tr.A)({ motesPerOrb: i, surge: n, wake: r, pixelRatio: l, fixedCoreRadius: u, view: h, onToss: f }),
+        w = (0, tr.A)({ motesPerOrb: n, surge: i, wake: r, pixelRatio: l, fixedCoreRadius: u, view: h, onToss: f }),
         v = s.useCallback(() => w.current.fixedCoreRadius ?? L(a.renderState, w.current.surge), [a, w]),
         x = s.useRef(null),
         y = s.useCallback(() => {
@@ -1723,13 +1723,13 @@ function tP(e) {
             (e, t) => {
                 let a = y();
                 if (0 === a) return [0, 1];
-                let { view: i } = w.current,
-                    n = e - a / 2 - i.x,
-                    r = t - a / 2 - i.y,
-                    l = Math.cos(i.turn),
-                    o = Math.sin(i.turn),
-                    s = a / 2 + (n * l + r * o) / i.zoom,
-                    u = a / 2 + (r * l - n * o) / i.zoom,
+                let { view: n } = w.current,
+                    i = e - a / 2 - n.x,
+                    r = t - a / 2 - n.y,
+                    l = Math.cos(n.turn),
+                    o = Math.sin(n.turn),
+                    s = a / 2 + (i * l + r * o) / n.zoom,
+                    u = a / 2 + (r * l - i * o) / n.zoom,
                     h = (s / a - F["0"]) / 0.32,
                     c = (u / a - F["1"]) / 0.32;
                 return [Math.atan2(c, h), Math.hypot(h, c)];
@@ -1739,18 +1739,18 @@ function tP(e) {
         A = s.useCallback(
             (e, t) => {
                 if (w.current.onToss?.(e, t) === !1) return !1;
-                let i = a.clock.now(),
-                    [n, r] = b(e, t);
-                a.tossOrb(i);
+                let n = a.clock.now(),
+                    [i, r] = b(e, t);
+                a.tossOrb(n);
                 let l = v(),
                     o = 0.75 + 0.5 * Math.random(),
                     s = 0.18933333333333333 * (0.85 + 0.3 * Math.random()),
                     u = Math.max(r, l + 0.12);
                 return (
                     m.current.push({
-                        bornAt: i,
+                        bornAt: n,
                         duration: 1.16 * o * 1e3,
-                        angle: n,
+                        angle: i,
                         radius: u,
                         sweep: 1.6 * o * Math.min(1.5, Math.max(0.5, r)),
                         size: s,
@@ -1785,20 +1785,20 @@ function tP(e) {
         s.useEffect(() => {
             let e,
                 t = d.current,
-                i = t?.getContext("2d");
-            if (null == t || null == i) return;
-            let n = new Image(),
+                n = t?.getContext("2d");
+            if (null == t || null == n) return;
+            let i = new Image(),
                 r = null,
                 l = null,
                 o = !1;
-            ((n.onload = () => {
+            ((i.onload = () => {
                 ((r = th.map((e) => {
                     let t = document.createElement("canvas");
                     ((t.width = 240), (t.height = 240));
                     let a = t.getContext("2d");
                     return (
                         null == a ||
-                            (e > 0 && (a.filter = `blur(${(96 * e).toFixed(1)}px)`), a.drawImage(n, 72, 72, 96, 96)),
+                            (e > 0 && (a.filter = `blur(${(96 * e).toFixed(1)}px)`), a.drawImage(i, 72, 72, 96, 96)),
                         t
                     );
                 })),
@@ -1809,38 +1809,38 @@ function tP(e) {
                                 let a = t.getContext("2d", { willReadFrequently: !0 });
                                 if (null == a) return null;
                                 ((a.imageSmoothingQuality = "high"), a.drawImage(e, 0, 0, 12, 12));
-                                let i = a.getImageData(0, 0, 12, 12).data,
-                                    n = new Float32Array(144);
-                                for (let e = 0; e < n.length; e++) n[e] = i[4 * e + 3] / 255;
-                                return n;
+                                let n = a.getImageData(0, 0, 12, 12).data,
+                                    i = new Float32Array(144);
+                                for (let e = 0; e < i.length; e++) i[e] = n[4 * e + 3] / 255;
+                                return i;
                             })(e),
                             a = document.createElement("canvas");
                         ((a.width = 512), (a.height = 384));
-                        let i = a.getContext("2d");
-                        if (null == t || null == i) return null;
-                        let n = i.createImageData(a.width, a.height);
-                        n.data.fill(255);
+                        let n = a.getContext("2d");
+                        if (null == t || null == n) return null;
+                        let i = n.createImageData(a.width, a.height);
+                        i.data.fill(255);
                         let r = new Float64Array(768),
                             l = new Float64Array(768),
                             o = new Float64Array(64);
                         for (let e = 0; e < 48; e++) {
-                            let i = tp(e),
-                                s = i / 2,
-                                u = 1 + 3 * i;
+                            let n = tp(e),
+                                s = n / 2,
+                                u = 1 + 3 * n;
                             for (let e = 0; e < 64; e++) {
                                 let t = ((e + 0.5) / 64 - 0.5) * u;
                                 for (let a = 0; a < 12; a++) {
-                                    let i = (t - ((a + 0.5) / 12 - 0.5)) / s;
-                                    r[12 * e + a] = Math.exp(-0.5 * i * i) / (s * Math.sqrt(2 * Math.PI) * 12);
+                                    let n = (t - ((a + 0.5) / 12 - 0.5)) / s;
+                                    r[12 * e + a] = Math.exp(-0.5 * n * n) / (s * Math.sqrt(2 * Math.PI) * 12);
                                 }
                             }
                             for (let e = 0; e < 12; e++)
                                 for (let a = 0; a < 64; a++) {
-                                    let i = 0;
-                                    for (let n = 0; n < 12; n++) i += t[12 * e + n] * r[12 * a + n];
-                                    l[64 * e + a] = i;
+                                    let n = 0;
+                                    for (let i = 0; i < 12; i++) n += t[12 * e + i] * r[12 * a + i];
+                                    l[64 * e + a] = n;
                                 }
-                            let h = 0.9 * tw(i) * 255,
+                            let h = 0.9 * tw(n) * 255,
                                 c = (e % 8) * 64,
                                 f = 64 * Math.floor(e / 8);
                             for (let e = 0; e < 64; e++) {
@@ -1850,14 +1850,14 @@ function tP(e) {
                                     for (let e = 0; e < 64; e++) o[e] += l[64 * t + e] * a;
                                 }
                                 let t = ((f + e) * a.width + c) * 4 + 3;
-                                for (let e = 0; e < 64; e++) n.data[t + 4 * e] = o[e] * h;
+                                for (let e = 0; e < 64; e++) i.data[t + 4 * e] = o[e] * h;
                             }
                         }
-                        return (i.putImageData(n, 0, 0), a);
-                    })(n)));
+                        return (n.putImageData(i, 0, 0), a);
+                    })(i)));
             }),
-                (n.crossOrigin = "anonymous"),
-                (n.src =
+                (i.crossOrigin = "anonymous"),
+                (i.src =
                     "https://cdn.discordapp.com/assets/content/4ace3ad50e89d2094a2794a2239680b88722af7f48d21bf0f89470083a68fe97.png"));
             let s = null,
                 u =
@@ -1883,10 +1883,10 @@ function tP(e) {
                 if (((_.shown = null != W), null == W)) return;
                 ((_.x = c.x), (_.y = c.y), (_.scale = O));
                 let e = 28 * O;
-                (i.setTransform(G, 0, 0, G, 0, 0),
-                    (i.globalAlpha = 0.6),
-                    i.drawImage(W, c.x - e / 2, c.y - e / 2, e, e),
-                    (i.globalAlpha = 1));
+                (n.setTransform(G, 0, 0, G, 0, 0),
+                    (n.globalAlpha = 0.6),
+                    n.drawImage(W, c.x - e / 2, c.y - e / 2, e, e),
+                    (n.globalAlpha = 1));
             }
             let U = a.clock.now();
             function B(e) {
@@ -1906,7 +1906,7 @@ function tP(e) {
                 let N = Math.round(B * Math.min(devicePixelRatio > 0 ? devicePixelRatio : 1, w.current.pixelRatio));
                 ((t.width !== N || t.height !== N) && ((t.width = N), (t.height = N)),
                     (G = N / B),
-                    i.setTransform(1, 0, 0, 1, 0, 0));
+                    n.setTransform(1, 0, 0, 1, 0, 0));
                 let X = u.complete && u.naturalWidth > 0 ? u : null;
                 O =
                     null != (W = c.shown ? X : null)
@@ -1914,20 +1914,20 @@ function tP(e) {
                               if (null == e.pressedAt) return 1;
                               let a = (t - e.pressedAt) / 240;
                               if (a <= 0 || a >= 1) return 1;
-                              let i = (function (e) {
-                                  let [t, a, i, n] = ts,
+                              let n = (function (e) {
+                                  let [t, a, n, i] = ts,
                                       r = 0,
                                       l = 1;
                                   for (let a = 0; a < 16; a++) {
                                       let a = (r + l) / 2;
-                                      tu(t, i, a) < e ? (r = a) : (l = a);
+                                      tu(t, n, a) < e ? (r = a) : (l = a);
                                   }
-                                  return tu(a, n, (r + l) / 2);
+                                  return tu(a, i, (r + l) / 2);
                               })(a);
                               for (let e = 1; e < to.length; e++) {
                                   let [t, a] = to[e - 1],
-                                      [n, r] = to[e];
-                                  if (i <= n) return a + ((r - a) * (i - t)) / (n - t);
+                                      [i, r] = to[e];
+                                  if (n <= i) return a + ((r - a) * (n - t)) / (i - t);
                               }
                               return 1;
                           })(c, performance.now())
@@ -1935,7 +1935,7 @@ function tP(e) {
                 let z = null == W ? _.shown : !_.shown || c.x !== _.x || c.y !== _.y || O !== _.scale,
                     j = 0 === m.current.length && 0 === g.current.length,
                     V = !j || I || z;
-                if ((V && i.clearRect(0, 0, t.width, t.height), (I = !j), j)) {
+                if ((V && n.clearRect(0, 0, t.width, t.height), (I = !j), j)) {
                     (a.renderState.wakes.length > 0 && (a.renderState.wakes = []), V && D());
                     return;
                 }
@@ -1945,7 +1945,7 @@ function tP(e) {
                     q = Math.sin(Y.turn) * Y.zoom,
                     K = (F["0"] - 0.5) * N,
                     Q = (F["1"] - 0.5) * N;
-                i.setTransform(
+                n.setTransform(
                     $ * H,
                     q * H,
                     -q * H,
@@ -1963,20 +1963,20 @@ function tP(e) {
                     (x = null),
                     (o = !1),
                     ([S, k, M] = Z.map((e) => Math.round(255 * e))));
-                let ee = n.complete && n.naturalWidth > 0,
+                let ee = i.complete && i.naturalWidth > 0,
                     et = m.current;
                 ((L.length = 0), (C.length = 0));
                 let ea = 0;
                 for (let t of et) {
                     let u = Math.max(0, (e - t.bornAt) / t.duration);
                     if (u >= 1) {
-                        let i = tE(t, 1, J);
-                        a.consume(i.angle, i.radius, e);
+                        let n = tE(t, 1, J);
+                        a.consume(n.angle, n.radius, e);
                         for (let t = 0; t < w.current.motesPerOrb; t++)
                             g.current.push({
                                 bornAt: e,
                                 life: 0.9 * (0.6 + 0.8 * Math.random()) * 1e3,
-                                angle: i.angle + (Math.random() - 0.5) * 0.5,
+                                angle: n.angle + (Math.random() - 0.5) * 0.5,
                                 lift: 0.05 + 0.25 * Math.random(),
                                 orbit: 1.5 + 2 * Math.random(),
                                 size: 0.015 + 0.025 * Math.random(),
@@ -2005,72 +2005,72 @@ function tP(e) {
                     if (null != X && F < 1.3) {
                         let e = 1 + 0.35 * (1 - T(0, 1, 4 * F)),
                             a = t.size * m.scale * 1.1 * e;
-                        if ((i.save(), (i.globalCompositeOperation = "lighter"), i.translate(m.x, m.y), F < 0.3)) {
+                        if ((n.save(), (n.globalCompositeOperation = "lighter"), n.translate(m.x, m.y), F < 0.3)) {
                             let e = 1.6 * a * (0.5 + F);
-                            ((i.globalAlpha = 1 - F / 0.3), i.drawImage(f, -e / 2, -e / 2, e, e));
+                            ((n.globalAlpha = 1 - F / 0.3), n.drawImage(f, -e / 2, -e / 2, e, e));
                         }
-                        let n = T(0, 1, 12 * F) * (1 - T(0, 1, (F - 0.45) / (1.3 - 0.45)));
-                        (n > 0 &&
-                            ((i.globalAlpha = n),
+                        let i = T(0, 1, 12 * F) * (1 - T(0, 1, (F - 0.45) / (1.3 - 0.45)));
+                        (i > 0 &&
+                            ((n.globalAlpha = i),
                             (function (e, t, a) {
-                                let i = a * (1 + 3 * 0.3);
-                                e.drawImage(t, -i / 2, -i / 2, i, i);
+                                let n = a * (1 + 3 * 0.3);
+                                e.drawImage(t, -n / 2, -n / 2, n, n);
                             })(
-                                i,
+                                n,
                                 (h ??= (function (e) {
                                     let t = document.createElement("canvas");
                                     ((t.width = 96), (t.height = 96));
                                     let a = t.getContext("2d");
                                     if (null == a) return t;
-                                    let i = 96 / (1 + 3 * 0.3),
-                                        n = (96 - 96 / (1 + 3 * 0.3)) / 2;
+                                    let n = 96 / (1 + 3 * 0.3),
+                                        i = (96 - 96 / (1 + 3 * 0.3)) / 2;
                                     return (
                                         (a.shadowColor = "rgba(255, 255, 255, 0.7)"),
-                                        (a.shadowBlur = 0.3 * i),
+                                        (a.shadowBlur = 0.3 * n),
                                         (a.shadowOffsetX = 96),
-                                        a.drawImage(e, n - 96, n, i, i),
+                                        a.drawImage(e, i - 96, i, n, n),
                                         t
                                     );
                                 })(X)),
                                 a,
                             ),
-                            i.drawImage(X, -a / 2, -a / 2, a, a)),
-                            i.restore());
+                            n.drawImage(X, -a / 2, -a / 2, a, a)),
+                            n.restore());
                     }
                     let I = ee
                             ? (x ??= (function (e, t) {
                                   let a = document.createElement("canvas");
                                   ((a.width = 128), (a.height = 128));
-                                  let i = a.getContext("2d");
-                                  if (null == i) return a;
-                                  let [n, r, l] = t.map((e) => Math.round(255 * R(e)));
+                                  let n = a.getContext("2d");
+                                  if (null == n) return a;
+                                  let [i, r, l] = t.map((e) => Math.round(255 * R(e)));
                                   return (
-                                      i.drawImage(e, 0, 0, 128, 128),
-                                      (i.globalCompositeOperation = "color"),
-                                      (i.fillStyle = `rgba(${n}, ${r}, ${l}, 0.631578947368421)`),
-                                      i.fillRect(0, 0, 128, 128),
-                                      (i.globalCompositeOperation = "screen"),
-                                      (i.fillStyle = `rgba(${n}, ${r}, ${l}, 0.39649122807017545)`),
-                                      i.fillRect(0, 0, 128, 128),
-                                      (i.globalCompositeOperation = "destination-in"),
-                                      i.drawImage(e, 0, 0, 128, 128),
+                                      n.drawImage(e, 0, 0, 128, 128),
+                                      (n.globalCompositeOperation = "color"),
+                                      (n.fillStyle = `rgba(${i}, ${r}, ${l}, 0.631578947368421)`),
+                                      n.fillRect(0, 0, 128, 128),
+                                      (n.globalCompositeOperation = "screen"),
+                                      (n.fillStyle = `rgba(${i}, ${r}, ${l}, 0.39649122807017545)`),
+                                      n.fillRect(0, 0, 128, 128),
+                                      (n.globalCompositeOperation = "destination-in"),
+                                      n.drawImage(e, 0, 0, 128, 128),
                                       a
                                   );
-                              })(n, Z))
+                              })(i, Z))
                             : null,
                         _ = T(0, 1, d / 50);
-                    (i.save(), (i.globalAlpha = E), i.translate(m.x, m.y));
+                    (n.save(), (n.globalAlpha = E), n.translate(m.x, m.y));
                     let W = t.spin * u;
-                    if ((i.rotate(W), v)) {
+                    if ((n.rotate(W), v)) {
                         let e = c / tM;
                         if (e > 0) {
-                            (i.save(), (i.globalCompositeOperation = "lighter"), (i.globalAlpha = e * e * 0.9));
+                            (n.save(), (n.globalCompositeOperation = "lighter"), (n.globalAlpha = e * e * 0.9));
                             let t = b * (1 + e) * 1.8;
-                            (i.drawImage(s, -t / 2, -t / 2, t, t), i.restore());
+                            (n.drawImage(s, -t / 2, -t / 2, t, t), n.restore());
                         }
                         (null != I &&
                             (function (e, t, a) {
-                                let { size: i, reach: n, seed: r, u: l } = a,
+                                let { size: n, reach: i, seed: r, u: l } = a,
                                     o = e.globalAlpha;
                                 tA.forEach((a, s) => {
                                     let u = 0.4 * tb(r, s, 0),
@@ -2079,49 +2079,49 @@ function tP(e) {
                                     let c = R((l - u) / 0.6),
                                         f = 1 - c * c,
                                         d = Math.atan2(a.cy, a.cx) + (tb(r, s, 1) - 0.5) * 0.9,
-                                        m = 1.1866666666666665 * n * (0.6 + 0.8 * tb(r, s, 2)) * f;
+                                        m = 1.1866666666666665 * i * (0.6 + 0.8 * tb(r, s, 2)) * f;
                                     (e.save(),
                                         (e.globalAlpha = o * Math.min(1, 2 * h)),
                                         e.translate(Math.cos(d) * m, Math.sin(d) * m),
-                                        e.translate(a.cx * i, a.cy * i),
+                                        e.translate(a.cx * n, a.cy * n),
                                         e.rotate((tb(r, s, 3) - 0.5) * 3.5 * f),
                                         e.scale(h, h),
-                                        e.translate(-a.cx * i, -a.cy * i),
+                                        e.translate(-a.cx * n, -a.cy * n),
                                         e.beginPath(),
                                         a.points.forEach((t, a) => {
-                                            let [n, r] = t;
-                                            return 0 === a ? e.moveTo(n * i, r * i) : e.lineTo(n * i, r * i);
+                                            let [i, r] = t;
+                                            return 0 === a ? e.moveTo(i * n, r * n) : e.lineTo(i * n, r * n);
                                         }),
                                         e.closePath(),
                                         e.clip(),
-                                        e.drawImage(t, -i / 2, -i / 2, i, i),
-                                        tS(e, t, i, 0.7087719298245614),
+                                        e.drawImage(t, -n / 2, -n / 2, n, n),
+                                        tS(e, t, n, 0.7087719298245614),
                                         e.restore());
                                 });
-                            })(i, I, { size: b, reach: t.size * m.scale, seed: t.seed, u: e }),
-                            i.restore());
+                            })(n, I, { size: b, reach: t.size * m.scale, seed: t.seed, u: e }),
+                            n.restore());
                         continue;
                     }
                     let O = tf(m.fall, p);
                     if (
                         (null == l
-                            ? ((i.shadowColor = `rgba(${S}, ${k}, ${M}, 0.9)`), (i.shadowBlur = b * H * O))
+                            ? ((n.shadowColor = `rgba(${S}, ${k}, ${M}, 0.9)`), (n.shadowBlur = b * H * O))
                             : o ||
-                              (!(function (e, t, a, i) {
-                                  let n = e.getContext("2d");
-                                  null != n &&
-                                      ((n.globalCompositeOperation = "source-in"),
-                                      (n.fillStyle = `rgb(${t}, ${a}, ${i})`),
-                                      n.fillRect(0, 0, e.width, e.height));
+                              (!(function (e, t, a, n) {
+                                  let i = e.getContext("2d");
+                                  null != i &&
+                                      ((i.globalCompositeOperation = "source-in"),
+                                      (i.fillStyle = `rgb(${t}, ${a}, ${n})`),
+                                      i.fillRect(0, 0, e.width, e.height));
                               })(l, S, k, M),
                               (o = !0)),
                         ee)
                     ) {
                         if (
-                            (!(function (e, t, a, i, n) {
-                                let { size: r, blur: l, spread: o } = n;
+                            (!(function (e, t, a, n, i) {
+                                let { size: r, blur: l, spread: o } = i;
                                 if (null == a || l <= 0) {
-                                    (null != i && ty(e, i, r, o), e.drawImage(t, -r / 2, -r / 2, r, r));
+                                    (null != n && ty(e, n, r, o), e.drawImage(t, -r / 2, -r / 2, r, r));
                                     return;
                                 }
                                 let s = l / Math.max(r, 1e-4),
@@ -2133,26 +2133,26 @@ function tP(e) {
                                     m = 2.5 * r,
                                     g = e.globalAlpha;
                                 ((e.globalAlpha = g * (1 - d)),
-                                    null != i && ty(e, i, r, td(o, f)),
+                                    null != n && ty(e, n, r, td(o, f)),
                                     e.drawImage(a[f], -m / 2, -m / 2, m, m),
                                     (e.globalAlpha = g * d),
-                                    null != i && ty(e, i, r, td(o, c)),
+                                    null != n && ty(e, n, r, td(o, c)),
                                     e.drawImage(a[c], -m / 2, -m / 2, m, m),
                                     (e.globalAlpha = g));
-                            })(i, n, r, l, { size: b, blur: A, spread: O }),
-                            (i.shadowBlur = 0),
+                            })(n, i, r, l, { size: b, blur: A, spread: O }),
+                            (n.shadowBlur = 0),
                             null != I && _ < 1)
                         ) {
-                            let e = i.globalAlpha;
-                            ((i.globalAlpha = e * (1 - _)),
-                                i.drawImage(I, -b / 2, -b / 2, b, b),
-                                tS(i, I, b, 0.7087719298245614 * (1 - _)),
-                                (i.globalAlpha = e));
+                            let e = n.globalAlpha;
+                            ((n.globalAlpha = e * (1 - _)),
+                                n.drawImage(I, -b / 2, -b / 2, b, b),
+                                tS(n, I, b, 0.7087719298245614 * (1 - _)),
+                                (n.globalAlpha = e));
                         }
                         p < 1 &&
                             null != P &&
-                            (function (e, t, a, i) {
-                                let { size: n, t: r, turned: l } = i,
+                            (function (e, t, a, n) {
+                                let { size: i, t: r, turned: l } = n,
                                     o = (r - 0.12) / 0.88;
                                 if (o <= 0 || o >= 1) return;
                                 let s = (2 * (o < 0.5 ? 2 * o * o : 1 - 2 * (1 - o) * (1 - o)) - 1) * 121.6,
@@ -2183,35 +2183,35 @@ function tP(e) {
                                     p = e.globalAlpha;
                                 e.globalCompositeOperation = "lighter";
                                 for (let a = 1.2350877192982457; a > 0; a -= 1)
-                                    ((e.globalAlpha = p * Math.min(1, a)), e.drawImage(t.canvas, -n / 2, -n / 2, n, n));
+                                    ((e.globalAlpha = p * Math.min(1, a)), e.drawImage(t.canvas, -i / 2, -i / 2, i, i));
                                 ((e.globalCompositeOperation = g), (e.globalAlpha = p));
-                            })(i, P, n, { size: b, t: p, turned: W });
+                            })(n, P, i, { size: b, t: p, turned: W });
                     } else
-                        ((i.fillStyle = `rgb(${S}, ${k}, ${M})`),
-                            i.beginPath(),
-                            i.arc(0, 0, b / 2, 0, 2 * Math.PI),
-                            i.fill());
-                    i.restore();
+                        ((n.fillStyle = `rgb(${S}, ${k}, ${M})`),
+                            n.beginPath(),
+                            n.arc(0, 0, b / 2, 0, 2 * Math.PI),
+                            n.fill());
+                    n.restore();
                 }
                 et.length = ea;
-                let ei = [],
-                    en = Math.max(1, Math.min(4, Math.floor(24 / Math.max(1, L.length)))),
+                let en = [],
+                    ei = Math.max(1, Math.min(4, Math.floor(24 / Math.max(1, L.length)))),
                     er = w.current.wake.length;
-                for (let e = L.length - 1; e >= 0 && ei.length < 24; e--)
-                    !(function (e, t, a, i, n) {
-                        let { trail: r, segments: l } = n,
+                for (let e = L.length - 1; e >= 0 && en.length < 24; e--)
+                    !(function (e, t, a, n, i) {
+                        let { trail: r, segments: l } = i,
                             o = Math.min(1, 6 * a) * (1 - Math.max(0, (a - 0.85) / 0.15));
                         if (o <= 0) return;
                         let s = r / l,
-                            [u, h] = tF(t, a, i),
+                            [u, h] = tF(t, a, n),
                             c = Math.hypot(u, h),
                             f = c > 1e-4 ? s / (c * (t.duration / 1e3)) : 0;
-                        for (let n = 0; n < l; n++) {
-                            let c = a - n * f;
-                            if (c <= 0 && n > 0) break;
-                            let d = tE(t, Math.max(0, c), i),
-                                [m, g] = 0 === n ? [u, h] : tF(t, Math.max(0, c), i),
-                                p = n * s;
+                        for (let i = 0; i < l; i++) {
+                            let c = a - i * f;
+                            if (c <= 0 && i > 0) break;
+                            let d = tE(t, Math.max(0, c), n),
+                                [m, g] = 0 === i ? [u, h] : tF(t, Math.max(0, c), n),
+                                p = i * s;
                             e.push({
                                 x: d.x,
                                 y: d.y,
@@ -2220,23 +2220,23 @@ function tP(e) {
                                 strength: o * Math.exp(-p / Math.max(r, 0.001)),
                                 spacing: s,
                                 widthScale: 1 + 3 * p,
-                                head: 0 === n,
-                                tail: n === l - 1 || a - (n + 1) * f <= 0,
+                                head: 0 === i,
+                                tail: i === l - 1 || a - (i + 1) * f <= 0,
                             });
                         }
-                    })(ei, L[e], C[e], J, { trail: er, segments: Math.min(en, 24 - ei.length) });
-                a.renderState.wakes = ei;
+                    })(en, L[e], C[e], J, { trail: er, segments: Math.min(ei, 24 - en.length) });
+                a.renderState.wakes = en;
                 let el = g.current;
-                for (let t of ((i.globalCompositeOperation = "lighter"), (ea = 0), el)) {
+                for (let t of ((n.globalCompositeOperation = "lighter"), (ea = 0), el)) {
                     let a = Math.max(0, (e - t.bornAt) / t.life);
                     if (a >= 1) continue;
                     el[ea++] = t;
-                    let n = J * (1 + t.lift * (1 - a)),
+                    let i = J * (1 + t.lift * (1 - a)),
                         r = t.angle + t.orbit * a * (t.life / 1e3),
                         l = t.size * (1 - 0.5 * a);
-                    ((i.globalAlpha = 1 - a), i.drawImage(s, Math.cos(r) * n - l, Math.sin(r) * n - l, 2 * l, 2 * l));
+                    ((n.globalAlpha = 1 - a), n.drawImage(s, Math.cos(r) * i - l, Math.sin(r) * i - l, 2 * l, 2 * l));
                 }
-                ((el.length = ea), (i.globalCompositeOperation = "source-over"), (i.globalAlpha = 1), D());
+                ((el.length = ea), (n.globalCompositeOperation = "source-over"), (n.globalAlpha = 1), D());
             }
             let N = 0;
             c.onChange = () => {
@@ -2248,7 +2248,7 @@ function tP(e) {
             };
             let X = a.clock.run(B);
             return () => {
-                (X(), cancelAnimationFrame(N), (c.onChange = null), (n.onload = null));
+                (X(), cancelAnimationFrame(N), (c.onChange = null), (i.onload = null));
             };
         }, [c, a, A, y, v, w]),
         (0, o.jsx)("canvas", { ref: d, className: tT.q, "aria-hidden": !0 })
@@ -2262,56 +2262,56 @@ function tI(e) {
     return e <= 0.0031308 ? 12.92 * e : 1.055 * e ** (1 / 2.4) - 0.055;
 }
 function t_(e, t, a) {
-    let i = e.createShader(e.VERTEX_SHADER),
-        n = e.createShader(e.FRAGMENT_SHADER),
-        r = null != i && null != n ? e.createProgram() : null;
-    return null == i || null == n || null == r
-        ? (e.deleteShader(i), e.deleteShader(n), null)
-        : (e.shaderSource(i, t),
-          e.compileShader(i),
-          e.shaderSource(n, a),
+    let n = e.createShader(e.VERTEX_SHADER),
+        i = e.createShader(e.FRAGMENT_SHADER),
+        r = null != n && null != i ? e.createProgram() : null;
+    return null == n || null == i || null == r
+        ? (e.deleteShader(n), e.deleteShader(i), null)
+        : (e.shaderSource(n, t),
           e.compileShader(n),
-          e.attachShader(r, i),
+          e.shaderSource(i, a),
+          e.compileShader(i),
           e.attachShader(r, n),
+          e.attachShader(r, i),
           e.linkProgram(r),
-          { program: r, vertex: i, fragment: n });
+          { program: r, vertex: n, fragment: i });
 }
 function tW(e, t, a) {
-    let i = e.getExtension("KHR_parallel_shader_compile"),
-        n = 0;
+    let n = e.getExtension("KHR_parallel_shader_compile"),
+        i = 0;
     return (
         !(function r() {
-            ((n = 0),
-                null != i &&
+            ((i = 0),
+                null != n &&
                 !e.isContextLost() &&
-                t.some((t) => null != t && !1 === e.getProgramParameter(t.program, i.COMPLETION_STATUS_KHR))
-                    ? (n = requestAnimationFrame(r))
+                t.some((t) => null != t && !1 === e.getProgramParameter(t.program, n.COMPLETION_STATUS_KHR))
+                    ? (i = requestAnimationFrame(r))
                     : a());
         })(),
-        () => cancelAnimationFrame(n)
+        () => cancelAnimationFrame(i)
     );
 }
 function tO(e, t) {
     if (null == t) return null;
-    let { program: a, vertex: i, fragment: n } = t,
+    let { program: a, vertex: n, fragment: i } = t,
         r = !0 === e.getProgramParameter(a, e.LINK_STATUS);
     if (!r) {
-        for (let t of [i, n])
+        for (let t of [n, i])
             !0 !== e.getShaderParameter(t, e.COMPILE_STATUS) &&
                 tL.error("shader failed to compile", e.getShaderInfoLog(t));
         tL.error("program failed to link", e.getProgramInfoLog(a));
     }
-    return (e.deleteShader(i), e.deleteShader(n), r) ? a : (e.deleteProgram(a), null);
+    return (e.deleteShader(n), e.deleteShader(i), r) ? a : (e.deleteProgram(a), null);
 }
 function tG(e, t) {
     null != t && (e.deleteShader(t.vertex), e.deleteShader(t.fragment), e.deleteProgram(t.program));
 }
 function tD(e, t) {
     let a = new Map();
-    return (i) => {
+    return (n) => {
         if (null == t) return null;
-        let n = a.get(i);
-        return (void 0 === n && ((n = e.getUniformLocation(t, i)), a.set(i, n)), n);
+        let i = a.get(n);
+        return (void 0 === i && ((i = e.getUniformLocation(t, n)), a.set(n, i)), i);
     };
 }
 function tU(e, t) {
@@ -2319,11 +2319,11 @@ function tU(e, t) {
 }
 function tB(e) {
     return new Promise((t, a) => {
-        let i = new Image();
-        ((i.onload = () => t(i)),
-            (i.onerror = () => a(Error(`could not load ${e}`))),
-            (i.crossOrigin = "anonymous"),
-            (i.src = e));
+        let n = new Image();
+        ((n.onload = () => t(n)),
+            (n.onerror = () => a(Error(`could not load ${e}`))),
+            (n.crossOrigin = "anonymous"),
+            (n.src = e));
     });
 }
 var tN = a(463297);
@@ -2354,13 +2354,13 @@ function tV(e) {
             core: (function (e) {
                 let { core: t } = e,
                     a = R(t.glowIntensity - 0.65) * t.glowWhiteout,
-                    i = t.glowTint.map((e) => Math.round((e + (1 - e) * a) * 255)).join(" "),
-                    n = t.radius + t.glowOffset,
-                    r = `rgb(0 0 0) ${tj(t.radius - t.softness)}, rgb(${i}) ${tj(n)}, rgb(${i} / 50%) ${tj(n + t.glowWidth)}, rgb(${i} / 0%) ${tj(n + 3 * t.glowWidth)}`;
+                    n = t.glowTint.map((e) => Math.round((e + (1 - e) * a) * 255)).join(" "),
+                    i = t.radius + t.glowOffset,
+                    r = `rgb(0 0 0) ${tj(t.radius - t.softness)}, rgb(${n}) ${tj(i)}, rgb(${n} / 50%) ${tj(i + t.glowWidth)}, rgb(${n} / 0%) ${tj(i + 3 * t.glowWidth)}`;
                 return `radial-gradient(circle closest-side at ${100 * F["0"]}% ${100 * F["1"]}%, ${r})`;
             })(t),
         })),
-        i = s.useId();
+        n = s.useId();
     return (0, o.jsxs)("div", {
         className: tN.Hc,
         children: [
@@ -2368,23 +2368,23 @@ function tV(e) {
                 className: tN.pb,
                 "aria-hidden": !0,
                 children: (0, o.jsx)("filter", {
-                    id: i,
+                    id: n,
                     colorInterpolationFilters: "linearRGB",
                     children: (0, o.jsx)("feColorMatrix", { type: "matrix", values: a.matrix }),
                 }),
             }),
-            (0, o.jsx)("img", { className: tN.pN, src: tX, alt: "", draggable: !1, style: { filter: `url("#${i}")` } }),
+            (0, o.jsx)("img", { className: tN.pN, src: tX, alt: "", draggable: !1, style: { filter: `url("#${n}")` } }),
             (0, o.jsx)("div", { className: tN.I8, style: { background: a.core } }),
         ],
     });
 }
 let tH = new Float32Array(1),
     tY = new Int32Array(tH.buffer);
-function t$(e, t, a, i, n) {
-    for (let o = a; o < i; o++)
+function t$(e, t, a, n, i) {
+    for (let o = a; o < n; o++)
         if (e[o] !== t[o]) {
             var r, l;
-            if (n <= 0 || !(Math.abs(((r = e[o]), (tY[0] = r), tH[0] - ((l = t[o]), (tY[0] = l), tH[0]))) <= n))
+            if (i <= 0 || !(Math.abs(((r = e[o]), (tY[0] = r), tH[0] - ((l = t[o]), (tY[0] = l), tH[0]))) <= i))
                 return !1;
         }
     return !0;
@@ -2411,11 +2411,11 @@ class tq {
         if (e <= 0 || this.reshaped || this.count !== this.sentCount) return !0;
         let { ints: t, sent: a } = this;
         if (null == a) return ((this.sent = new Int32Array(t.length)), !0);
-        let i = 0;
-        for (let n = 0; n < this.count; n++) {
-            let r = i + this.sizes[n];
-            if (!t$(t, a, i, r, "uniform1i" === this.calls[n] || "uniform1iv" === this.calls[n] ? 0 : e)) return !0;
-            i = r;
+        let n = 0;
+        for (let i = 0; i < this.count; i++) {
+            let r = n + this.sizes[i];
+            if (!t$(t, a, n, r, "uniform1i" === this.calls[i] || "uniform1iv" === this.calls[i] ? 0 : e)) return !0;
+            n = r;
         }
         return !1;
     }
@@ -2424,31 +2424,31 @@ class tq {
     }
     send(e) {
         let { floats: t, ints: a } = this,
-            i = 0;
-        for (let n = 0; n < this.count; n++) {
-            let r = this.calls[n],
-                l = this.locations[n],
-                o = this.sizes[n];
+            n = 0;
+        for (let i = 0; i < this.count; i++) {
+            let r = this.calls[i],
+                l = this.locations[i],
+                o = this.sizes[i];
             switch (r) {
                 case "uniform1f":
-                    e.uniform1f(l, t[i]);
+                    e.uniform1f(l, t[n]);
                     break;
                 case "uniform2f":
-                    e.uniform2f(l, t[i], t[i + 1]);
+                    e.uniform2f(l, t[n], t[n + 1]);
                     break;
                 case "uniform3f":
-                    e.uniform3f(l, t[i], t[i + 1], t[i + 2]);
+                    e.uniform3f(l, t[n], t[n + 1], t[n + 2]);
                     break;
                 case "uniform1i":
-                    e.uniform1i(l, a[i]);
+                    e.uniform1i(l, a[n]);
                     break;
                 case "uniform1iv":
-                    e.uniform1iv(l, a, i, o);
+                    e.uniform1iv(l, a, n, o);
                     break;
                 default:
-                    e[r](l, t, i, o);
+                    e[r](l, t, n, o);
             }
-            i += o;
+            n += o;
         }
         ((this.sentCount = this.count),
             (this.changed = !1),
@@ -2463,8 +2463,8 @@ class tq {
     uniform2f(e, t, a) {
         (this.set("uniform2f", e, 2), this.holdFloat(t), this.holdFloat(a));
     }
-    uniform3f(e, t, a, i) {
-        (this.set("uniform3f", e, 3), this.holdFloat(t), this.holdFloat(a), this.holdFloat(i));
+    uniform3f(e, t, a, n) {
+        (this.set("uniform3f", e, 3), this.holdFloat(t), this.holdFloat(a), this.holdFloat(n));
     }
     uniform1i(e, t) {
         (this.set("uniform1i", e, 1), this.hold(t));
@@ -2490,11 +2490,11 @@ class tq {
         for (let e = 0; e < a.length; e++) this.holdFloat(a[e]);
     }
     set(e, t, a) {
-        let i = this.count++;
-        (this.calls[i] !== e || this.locations[i] !== t || this.sizes[i] !== a) &&
-            ((this.calls[i] = e),
-            (this.locations[i] = t),
-            (this.sizes[i] = a),
+        let n = this.count++;
+        (this.calls[n] !== e || this.locations[n] !== t || this.sizes[n] !== a) &&
+            ((this.calls[n] = e),
+            (this.locations[n] = t),
+            (this.sizes[n] = a),
             (this.changed = !0),
             (this.reshaped = !0),
             (this.stirred = !0));
@@ -2540,8 +2540,8 @@ class tK {
             for (let t = 0; t < a; t++) this.spawn(t, e, !0);
             this.filled = !0;
         }
-        let i = Math.min(Math.max(e.dt, 0), 0.05),
-            n = 1 + (t.heatSpeed - 1) * R(e.agitation);
+        let n = Math.min(Math.max(e.dt, 0), 0.05),
+            i = 1 + (t.heatSpeed - 1) * R(e.agitation);
         (this.applyImpacts(e, a), this.applyPulses(e, a));
         let { wakes: r } = e,
             l = 0 !== t.wakePush ? r.length : 0,
@@ -2550,7 +2550,7 @@ class tK {
             let a = Math.max(e.wake.width * r[t].widthScale * 2, 0.001);
             o[t] = a * a;
         }
-        let s = 1 - Math.exp(-t.settle * i),
+        let s = 1 - Math.exp(-t.settle * n),
             u = t.spawnRadius + 0.25;
         for (let h = 0; h < a; h++) {
             let a = this.x[h],
@@ -2559,75 +2559,75 @@ class tK {
                 d = Math.atan2(c, a);
             if (l > 0) {
                 let e = 0,
-                    n = 0;
+                    i = 0;
                 for (let t = 0; t < l; t++) {
-                    let i = r[t],
-                        l = a - i.x,
-                        s = c - i.y,
-                        u = Math.exp(-(l * l + s * s) / o[t]) * i.strength;
-                    ((e += i.vx * u), (n += i.vy * u));
+                    let n = r[t],
+                        l = a - n.x,
+                        s = c - n.y,
+                        u = Math.exp(-(l * l + s * s) / o[t]) * n.strength;
+                    ((e += n.vx * u), (i += n.vy * u));
                 }
-                let s = t.wakePush * this.give[h] * i;
-                this.push(h, f, e * s, n * s);
+                let s = t.wakePush * this.give[h] * n;
+                this.push(h, f, e * s, i * s);
             }
-            let m = t.inwardSpeed * n * this.sink[h];
-            this.home[h] -= m * i;
+            let m = t.inwardSpeed * i * this.sink[h];
+            this.home[h] -= m * n;
             let g = t.tether * (1 === this.loose[h] ? 0.3 : 1),
-                p = t.orbitSpeed * n * Math.max(f, 0.2) ** -t.orbitFalloff;
+                p = t.orbitSpeed * i * Math.max(f, 0.2) ** -t.orbitFalloff;
             ((this.vr[h] += (-m - g * (f - this.home[h]) - this.vr[h]) * s), (this.vt[h] += (p * f - this.vt[h]) * s));
-            let w = Math.max(f + this.vr[h] * i, 1e-4),
+            let w = Math.max(f + this.vr[h] * n, 1e-4),
                 v = Math.min(0.95 * e.coreRadius, this.home[h]);
             (0 === this.loose[h] && w < v && ((w = v), (this.vr[h] = Math.max(this.vr[h], 0))),
-                (d += (this.vt[h] / f) * i),
+                (d += (this.vt[h] / f) * n),
                 (this.x[h] = Math.cos(d) * w),
                 (this.y[h] = Math.sin(d) * w));
             let x = this.shape[h] >= 0 ? 0.25 : 1;
-            ((this.rotation[h] += this.tumbleRate[h] * t.tumble * x * n * i),
-                (this.age[h] += i),
+            ((this.rotation[h] += this.tumbleRate[h] * t.tumble * x * i * n),
+                (this.age[h] += n),
                 (w < 0.8 * e.coreRadius || w > u + 0.5) && this.spawn(h, e, !1),
                 this.write(h, e));
         }
         return a;
     }
-    push(e, t, a, i) {
-        let n = this.x[e] / t,
+    push(e, t, a, n) {
+        let i = this.x[e] / t,
             r = this.y[e] / t;
-        ((this.vr[e] += a * n + i * r), (this.vt[e] += -a * r + i * n));
+        ((this.vr[e] += a * i + n * r), (this.vt[e] += -a * r + n * i));
     }
     spawn(e, t, a) {
-        let { tuning: i, coreRadius: n } = t,
+        let { tuning: n, coreRadius: i } = t,
             r = Math.random() * Math.PI * 2,
-            l = Math.max(1.3 * n, 0.2),
-            o = a ? l + Math.random() * (i.spawnRadius + 0.25 - l) : i.spawnRadius + 0.25 * Math.random();
+            l = Math.max(1.3 * i, 0.2),
+            o = a ? l + Math.random() * (n.spawnRadius + 0.25 - l) : n.spawnRadius + 0.25 * Math.random();
         ((this.x[e] = Math.cos(r) * o), (this.y[e] = Math.sin(r) * o));
-        let s = R(i.sinkSpread);
+        let s = R(n.sinkSpread);
         ((this.sink[e] = 1 + s * (2 * Math.random() - 1)),
-            (this.vr[e] = -i.inwardSpeed * this.sink[e]),
-            (this.vt[e] = i.orbitSpeed * Math.max(o, 0.2) ** -i.orbitFalloff * o),
+            (this.vr[e] = -n.inwardSpeed * this.sink[e]),
+            (this.vt[e] = n.orbitSpeed * Math.max(o, 0.2) ** -n.orbitFalloff * o),
             (this.home[e] = o));
         let u = Math.random() ** 2.2;
-        ((this.size[e] = i.sizeMin + (i.sizeMax - i.sizeMin) * u),
+        ((this.size[e] = n.sizeMin + (n.sizeMax - n.sizeMin) * u),
             this.shape[e] >= 0 && this.liveSilhouettes--,
             (this.shape[e] = this.pickSilhouette(t)),
             this.shape[e] >= 0 && ((this.size[e] = 0.028 + (0.036 - 0.028) * Math.random()), this.liveSilhouettes++),
             (this.seed[e] = Math.random()),
             (this.rotation[e] = Math.random() * Math.PI * 2),
             (this.tumbleRate[e] = (2 * Math.random() - 1) * (0.3 + 0.7 * (1 - u))),
-            (this.loose[e] = +(Math.random() < i.looseShare)),
-            (this.give[e] = (1 === this.loose[e] ? 1 : R(i.anchoredGive)) * (1 - 0.4 * u)),
+            (this.loose[e] = +(Math.random() < n.looseShare)),
+            (this.give[e] = (1 === this.loose[e] ? 1 : R(n.anchoredGive)) * (1 - 0.4 * u)),
             (this.age[e] = 0.8 * !!a));
     }
     hatch(e, t) {
         if (0 === e.eggLayers) return;
-        let { tuning: a, coreRadius: i } = e,
-            n = 1.6 * i,
+        let { tuning: a, coreRadius: n } = e,
+            i = 1.6 * n,
             r = -1,
             l = 0,
             o = 0;
         for (let e = 0; e < t; e++) {
             if (this.shape[e] >= 0) continue;
             let t = Math.hypot(this.x[e], this.y[e]);
-            t >= n && t <= 1.1 ? Math.random() * ++o < 1 && (r = e) : 0 === o && Math.random() * ++l < 1 && (r = e);
+            t >= i && t <= 1.1 ? Math.random() * ++o < 1 && (r = e) : 0 === o && Math.random() * ++l < 1 && (r = e);
         }
         r < 0 ||
             ((this.shape[r] = Math.floor(Math.random() * e.eggLayers)),
@@ -2645,10 +2645,10 @@ class tK {
             : Math.floor(Math.random() * e.eggLayers);
     }
     write(e, t) {
-        let { tuning: a, coreRadius: i } = t,
-            n = Math.hypot(this.x[e], this.y[e]),
-            r = T(0.85 * i, 1.15 * i, n),
-            l = r * T(0, 0.8, this.age[e]) * (1 - T(a.spawnRadius + 0.25, a.spawnRadius + 0.25 + 0.3, n)),
+        let { tuning: a, coreRadius: n } = t,
+            i = Math.hypot(this.x[e], this.y[e]),
+            r = T(0.85 * n, 1.15 * n, i),
+            l = r * T(0, 0.8, this.age[e]) * (1 - T(a.spawnRadius + 0.25, a.spawnRadius + 0.25 + 0.3, i)),
             o = 7 * e;
         ((this.instances[o] = this.x[e]),
             (this.instances[o + 1] = this.y[e]),
@@ -2660,37 +2660,37 @@ class tK {
     }
     applyImpacts(e, t) {
         let { tuning: a } = e,
-            i = Math.max(a.impactReach, 0.001);
-        for (let n of e.impacts) {
-            if (this.kickedImpacts.has(n)) continue;
-            this.kickedImpacts.add(n);
-            let e = Math.cos(n.angle) * n.radius,
-                r = Math.sin(n.angle) * n.radius;
-            for (let n = 0; n < t; n++) {
-                let t = this.x[n] - e,
-                    l = this.y[n] - r,
+            n = Math.max(a.impactReach, 0.001);
+        for (let i of e.impacts) {
+            if (this.kickedImpacts.has(i)) continue;
+            this.kickedImpacts.add(i);
+            let e = Math.cos(i.angle) * i.radius,
+                r = Math.sin(i.angle) * i.radius;
+            for (let i = 0; i < t; i++) {
+                let t = this.x[i] - e,
+                    l = this.y[i] - r,
                     o = Math.max(Math.hypot(t, l), 1e-4),
-                    s = this.kick(a, n, a.impactKick * Math.exp(-((o / i) ** 2))),
-                    u = Math.max(Math.hypot(this.x[n], this.y[n]), 1e-4);
-                this.push(n, u, (t / o) * s, (l / o) * s);
+                    s = this.kick(a, i, a.impactKick * Math.exp(-((o / n) ** 2))),
+                    u = Math.max(Math.hypot(this.x[i], this.y[i]), 1e-4);
+                this.push(i, u, (t / o) * s, (l / o) * s);
             }
         }
     }
     applyPulses(e, t) {
         let { tuning: a } = e;
-        for (let i of e.pulses)
-            if (!(i.bornAt > e.now || this.kickedPulses.has(i))) {
-                this.kickedPulses.add(i);
+        for (let n of e.pulses)
+            if (!(n.bornAt > e.now || this.kickedPulses.has(n))) {
+                this.kickedPulses.add(n);
                 for (let e = 0; e < t; e++) {
                     let t = Math.max(Math.hypot(this.x[e], this.y[e]), 1e-4);
-                    this.vr[e] += this.kick(a, e, (a.pulseKick * i.gain) / Math.max(t, 0.5));
+                    this.vr[e] += this.kick(a, e, (a.pulseKick * n.gain) / Math.max(t, 0.5));
                 }
-                !0 === i.egg && this.hatch(e, t);
+                !0 === n.egg && this.hatch(e, t);
             }
     }
     kick(e, t, a) {
-        let i = Math.max(e.kickCap, 0.001);
-        return i * Math.tanh((a * this.give[t]) / i);
+        let n = Math.max(e.kickCap, 0.001);
+        return n * Math.tanh((a * this.give[t]) / n);
     }
 }
 function tQ() {
@@ -2714,28 +2714,28 @@ let tJ = [
         src: "https://cdn.discordapp.com/assets/content/d9503e74fd5682aa3aefbc412182292a416c616b196a0b55e076c36b85f1d6d5.svg",
     },
 ];
-function tZ(e, t, a, i, n) {
-    let { sourceCosts: r, nearestSamples: l, boundaries: o } = n;
+function tZ(e, t, a, n, i) {
+    let { sourceCosts: r, nearestSamples: l, boundaries: o } = i;
     ((l[0] = 0), (o[0] = -1e20), (o[1] = 1e20), (r[0] = e[t]));
-    for (let n = 1, s = 0, u = 0; n < i; n++) {
-        r[n] = e[t + n * a];
-        let i = n * n;
+    for (let i = 1, s = 0, u = 0; i < n; i++) {
+        r[i] = e[t + i * a];
+        let n = i * i;
         do {
             let e = l[s];
-            u = (r[n] - r[e] + i - e * e) / (n - e) / 2;
+            u = (r[i] - r[e] + n - e * e) / (i - e) / 2;
         } while (u <= o[s] && --s > -1);
-        ((l[++s] = n), (o[s] = u), (o[s + 1] = 1e20));
+        ((l[++s] = i), (o[s] = u), (o[s + 1] = 1e20));
     }
-    for (let n = 0, s = 0; n < i; n++) {
-        for (; o[s + 1] < n;) s++;
-        let i = l[s],
-            u = n - i;
-        e[t + n * a] = r[i] + u * u;
+    for (let i = 0, s = 0; i < n; i++) {
+        for (; o[s + 1] < i;) s++;
+        let n = l[s],
+            u = i - n;
+        e[t + i * a] = r[n] + u * u;
     }
 }
 function t0(e, t, a) {
-    for (let i = 0; i < t; i++) tZ(e, i, t, t, a);
-    for (let i = 0; i < t; i++) tZ(e, i * t, 1, t, a);
+    for (let n = 0; n < t; n++) tZ(e, n, t, t, a);
+    for (let n = 0; n < t; n++) tZ(e, n * t, 1, t, a);
 }
 let t1 = null,
     t2 = `
@@ -3431,21 +3431,21 @@ void main() {
   rgb = min(rgb, vec3(alpha));
   fragColor = vec4(rgb, alpha);
 }`;
-function t7(e, t, a, i, n) {
+function t7(e, t, a, n, i) {
     let r = 2 * a + 1;
     for (let o = 0; o < 256; o++)
         for (let s = 0; s < 3; s++) {
             function l(e) {
-                return (i ? 256 * o + e : 256 * e + o) * 3 + s;
+                return (n ? 256 * o + e : 256 * e + o) * 3 + s;
             }
-            for (let t = 0; t < 256; t++) n[t] = e[l(t)];
+            for (let t = 0; t < 256; t++) i[t] = e[l(t)];
             let u = 0;
-            for (let e = -a; e <= a; e++) e >= 0 && e < 256 && (u += n[e]);
+            for (let e = -a; e <= a; e++) e >= 0 && e < 256 && (u += i[e]);
             for (let e = 0; e < 256; e++) {
                 t[l(e)] = u / r;
-                let i = e - a,
+                let n = e - a,
                     o = e + a + 1;
-                (i >= 0 && (u -= n[i]), o < 256 && (u += n[o]));
+                (n >= 0 && (u -= i[n]), o < 256 && (u += i[o]));
             }
         }
 }
@@ -3697,11 +3697,11 @@ void main() {
   // The frame is premultiplied, so fading it is one multiply.
   fragColor = texture(uFrame, vTex) * fade;
 }`;
-var ai = a(253400);
-let an = /swiftshader|llvmpipe|lavapipe|softpipe|software|basic render/i;
+var an = a(253400);
+let ai = /swiftshader|llvmpipe|lavapipe|softpipe|software|basic render/i;
 function ar(e) {
     let t = e.getExtension("WEBGL_debug_renderer_info");
-    return an.test(String(e.getParameter(null != t ? t.UNMASKED_RENDERER_WEBGL : e.RENDERER)));
+    return ai.test(String(e.getParameter(null != t ? t.UNMASKED_RENDERER_WEBGL : e.RENDERER)));
 }
 function al() {
     try {
@@ -3713,7 +3713,7 @@ function al() {
         } finally {
             tU(e, t);
         }
-        return ai.Ay.getEnableHardwareAcceleration() ? "full" : "low";
+        return an.Ay.getEnableHardwareAcceleration() ? "full" : "low";
     } catch {
         return "full";
     }
@@ -3879,8 +3879,8 @@ function ag(e) {
     let {
             renderState: t,
             clock: a,
-            pulse: i,
-            wake: n,
+            pulse: n,
+            wake: i,
             surge: r,
             rocks: l,
             quality: u,
@@ -3891,8 +3891,8 @@ function ag(e) {
         m = s.useRef(null),
         g = (0, tr.A)({
             renderState: t,
-            pulse: i,
-            wake: n,
+            pulse: n,
+            wake: i,
             surge: r,
             rocks: l,
             quality: u,
@@ -3906,9 +3906,9 @@ function ag(e) {
             if (null == e) return;
             let t = e.getContext("webgl2", { alpha: !0, premultipliedAlpha: !0, antialias: !1 });
             if (null == t || t.isContextLost()) return void g.current.onDegrade("still");
-            let i = e.ownerDocument,
-                n = new tK(),
-                r = new Int32Array(n.instances.buffer),
+            let n = e.ownerDocument,
+                i = new tK(),
+                r = new Int32Array(i.instances.buffer),
                 l = {
                     dt: 0,
                     now: 0,
@@ -3961,8 +3961,8 @@ function ag(e) {
                 Z = 0,
                 ee = 0,
                 ea = new WeakSet(),
-                ei = new Uint8Array(4 * ac),
-                en = new Uint8Array(ac),
+                en = new Uint8Array(4 * ac),
+                ei = new Uint8Array(ac),
                 er = null,
                 el = null,
                 eo = 0,
@@ -3972,11 +3972,11 @@ function ag(e) {
                 ec = -1 / 0,
                 ef = !0,
                 ed = null,
-                em = new Int32Array(n.instances.length),
+                em = new Int32Array(i.instances.length),
                 eg = 0,
                 ep = !1,
                 ew = !1,
-                ev = new Int32Array(n.instances.length),
+                ev = new Int32Array(i.instances.length),
                 ex = 0,
                 ey = null,
                 eb = null,
@@ -3999,23 +3999,23 @@ function ag(e) {
                 (eA(),
                     null != eb && (tG(t, eb.scene), tG(t, eb.rocks), tG(t, eb.lens), tG(t, eb.present), (eb = null)));
             }
-            function eM(i, m) {
+            function eM(n, m) {
                 eT();
                 let $ = {
                     scene: t_(t, t4, t8),
                     rocks: t_(t, ao, as),
-                    lens: i ? t_(t, t9, ae) : null,
+                    lens: n ? t_(t, t9, ae) : null,
                     present: t_(t, at, aa),
                 };
                 ((eb = $),
                     (eA = tW(t, [$.scene, $.rocks, $.lens, $.present], () => {
                         ((eb = null),
                             m(
-                                (function (i) {
-                                    let m = tO(t, i.scene),
-                                        $ = tO(t, i.rocks),
-                                        et = tO(t, i.lens),
-                                        eo = tO(t, i.present);
+                                (function (n) {
+                                    let m = tO(t, n.scene),
+                                        $ = tO(t, n.rocks),
+                                        et = tO(t, n.lens),
+                                        eo = tO(t, n.present);
                                     if (null == m || null == eo)
                                         return (
                                             t.deleteProgram(m),
@@ -4078,15 +4078,15 @@ function ag(e) {
                                         (t.enableVertexAttribArray(e),
                                             t.vertexAttribPointer(e, 2, t.FLOAT, !1, 0, 0),
                                             t.bindBuffer(t.ARRAY_BUFFER, eF),
-                                            t.bufferData(t.ARRAY_BUFFER, n.instances.byteLength, t.DYNAMIC_DRAW));
+                                            t.bufferData(t.ARRAY_BUFFER, i.instances.byteLength, t.DYNAMIC_DRAW));
                                         let a = t.getAttribLocation($, "aRock");
                                         (t.enableVertexAttribArray(a),
                                             t.vertexAttribPointer(a, 4, t.FLOAT, !1, 28, 0),
                                             t.vertexAttribDivisor(a, 1));
-                                        let i = t.getAttribLocation($, "aRockExtra");
-                                        (t.enableVertexAttribArray(i),
-                                            t.vertexAttribPointer(i, 3, t.FLOAT, !1, 28, 16),
-                                            t.vertexAttribDivisor(i, 1),
+                                        let n = t.getAttribLocation($, "aRockExtra");
+                                        (t.enableVertexAttribArray(n),
+                                            t.vertexAttribPointer(n, 3, t.FLOAT, !1, 28, 16),
+                                            t.vertexAttribDivisor(n, 1),
                                             t.useProgram($),
                                             t.uniform2f(eP("uCenter"), F["0"], F["1"]),
                                             t.uniform1f(eP("uRadius"), 0.32),
@@ -4137,10 +4137,10 @@ function ag(e) {
                                         eU = tD(t, eo);
                                     (t.bindVertexArray(eD), t.bindBuffer(t.ARRAY_BUFFER, eh));
                                     let eB = t.getAttribLocation(eo, "aPosition");
-                                    function eN(e, a, i) {
-                                        (a !== e.width || i !== e.height) &&
+                                    function eN(e, a, n) {
+                                        (a !== e.width || n !== e.height) &&
                                             ((e.width = a),
-                                            (e.height = i),
+                                            (e.height = n),
                                             t.activeTexture(t.TEXTURE0 + 2),
                                             t.bindTexture(t.TEXTURE_2D, e.texture),
                                             t.texImage2D(
@@ -4148,7 +4148,7 @@ function ag(e) {
                                                 0,
                                                 t.RGBA8,
                                                 a,
-                                                i,
+                                                n,
                                                 0,
                                                 t.RGBA,
                                                 t.UNSIGNED_BYTE,
@@ -4203,16 +4203,16 @@ function ag(e) {
                                     return (
                                         null != el && eV(el),
                                         {
-                                            render: function (i) {
+                                            render: function (n) {
                                                 var el, eh, ey;
                                                 let ek = a.paused,
                                                     eE = g.current,
                                                     eL = eE.quality,
                                                     eO = eL.surfaceFps > 0 ? 1e3 / eL.surfaceFps : 0;
-                                                if (!ek && ((el = ec), !(eO <= 0) && !(i >= el - eO * (1 - 0.9))))
+                                                if (!ek && ((el = ec), !(eO <= 0) && !(n >= el - eO * (1 - 0.9))))
                                                     return;
                                                 let eB = ec;
-                                                ek || (ec = i + eO);
+                                                ek || (ec = n + eO);
                                                 let { width: eX, height: eV } = (ed ??= {
                                                     width: e.clientWidth,
                                                     height: e.clientHeight,
@@ -4243,58 +4243,58 @@ function ag(e) {
                                                                 ? arguments[2]
                                                                 : P;
                                                         if (0 === t) return e;
-                                                        let i = Math.max(0, t),
-                                                            n = 1 + a.layerIntensity * i;
+                                                        let n = Math.max(0, t),
+                                                            i = 1 + a.layerIntensity * n;
                                                         return {
                                                             ...e,
                                                             layers: e.layers.map((e) => ({
                                                                 ...e,
-                                                                intensity: e.intensity * n,
+                                                                intensity: e.intensity * i,
                                                             })),
                                                             core: {
                                                                 ...e.core,
-                                                                radius: e.core.radius * (1 + a.coreRadius * i),
+                                                                radius: e.core.radius * (1 + a.coreRadius * n),
                                                                 glowIntensity:
-                                                                    e.core.glowIntensity * (1 + a.glowIntensity * i),
+                                                                    e.core.glowIntensity * (1 + a.glowIntensity * n),
                                                             },
                                                         };
                                                     })(
                                                         {
                                                             layers: e0.layers.map((e) =>
                                                                 (function (e, t) {
-                                                                    var a, i;
-                                                                    let n,
+                                                                    var a, n;
+                                                                    let i,
                                                                         r =
                                                                             ((a = e),
-                                                                            (i = R(t)),
-                                                                            (n = a.agitation),
+                                                                            (n = R(t)),
+                                                                            (i = a.agitation),
                                                                             {
                                                                                 ...a,
-                                                                                opacity: M(a.opacity, n.opacity, i),
+                                                                                opacity: M(a.opacity, i.opacity, n),
                                                                                 waveSpeed: M(
                                                                                     a.waveSpeed,
-                                                                                    n.waveSpeed,
-                                                                                    i,
+                                                                                    i.waveSpeed,
+                                                                                    n,
                                                                                 ),
                                                                                 flowAmount: M(
                                                                                     a.flowAmount,
-                                                                                    n.flowAmount,
-                                                                                    i,
+                                                                                    i.flowAmount,
+                                                                                    n,
                                                                                 ),
-                                                                                spin: M(a.spin, n.spin, i),
+                                                                                spin: M(a.spin, i.spin, n),
                                                                                 maskOuter: M(
                                                                                     a.maskOuter,
-                                                                                    n.maskOuter,
-                                                                                    i,
+                                                                                    i.maskOuter,
+                                                                                    n,
                                                                                 ),
-                                                                                scale: M(a.scale, n.scale, i),
+                                                                                scale: M(a.scale, i.scale, n),
                                                                                 intensity: M(
                                                                                     a.intensity,
-                                                                                    n.intensity,
-                                                                                    i,
+                                                                                    i.intensity,
+                                                                                    n,
                                                                                 ),
-                                                                                glow: M(a.glow, n.glow, i),
-                                                                                tint: k(a.tint, n.tint, i),
+                                                                                glow: M(a.glow, i.glow, n),
+                                                                                tint: k(a.tint, i.tint, n),
                                                                             }),
                                                                         l = e.glowMaskFollow,
                                                                         o = e.glowTintFollow;
@@ -4325,10 +4325,10 @@ function ag(e) {
                                                 for (let e = 0; e < e5; e++) {
                                                     let a = e2[e];
                                                     G[e] = +("over" === a.blendMode);
-                                                    let i = af[a.channel];
-                                                    ((o[3 * e] = i[0]),
-                                                        (o[3 * e + 1] = i[1]),
-                                                        (o[3 * e + 2] = i[2]),
+                                                    let n = af[a.channel];
+                                                    ((o[3 * e] = n[0]),
+                                                        (o[3 * e + 1] = n[1]),
+                                                        (o[3 * e + 2] = n[2]),
                                                         (s[3 * e] = tC(a.tint[0])),
                                                         (s[3 * e + 1] = tC(a.tint[1])),
                                                         (s[3 * e + 2] = tC(a.tint[2])),
@@ -4352,21 +4352,21 @@ function ag(e) {
                                                                     });
                                                                     if (null == a) return null;
                                                                     a.drawImage(e, 0, 0, 256, 256);
-                                                                    let { data: i } = a.getImageData(0, 0, 256, 256),
-                                                                        n = new Float32Array(256);
-                                                                    for (let e = 0; e < 256; e++) n[e] = tC(e / 255);
+                                                                    let { data: n } = a.getImageData(0, 0, 256, 256),
+                                                                        i = new Float32Array(256);
+                                                                    for (let e = 0; e < 256; e++) i[e] = tC(e / 255);
                                                                     let r = new Float32Array(196608);
                                                                     for (let e = 0; e < 65536; e++)
                                                                         for (let t = 0; t < 3; t++)
-                                                                            r[3 * e + t] = n[i[4 * e + t]];
+                                                                            r[3 * e + t] = i[n[4 * e + t]];
                                                                     return r;
                                                                 })(e);
                                                                 null != a &&
                                                                     (t.deleteTexture(ez),
                                                                     (ez = (function (e, t) {
                                                                         let a = new Float32Array(1048576),
-                                                                            i = new Float32Array(196608),
                                                                             n = new Float32Array(196608),
+                                                                            i = new Float32Array(196608),
                                                                             r = new Float32Array(256);
                                                                         for (let e = 0; e < 4; e++) {
                                                                             let l = 6 + e,
@@ -4378,15 +4378,15 @@ function ag(e) {
                                                                                             2,
                                                                                     ),
                                                                                 );
-                                                                            i.set(t);
+                                                                            n.set(t);
                                                                             for (let e = 0; e < 3; e++)
-                                                                                (t7(i, n, s, !0, r),
-                                                                                    t7(n, i, s, !1, r));
+                                                                                (t7(n, i, s, !0, r),
+                                                                                    t7(i, n, s, !1, r));
                                                                             let u = 65536 * e * 4;
                                                                             for (let e = 0; e < 65536; e++)
-                                                                                ((a[u + 4 * e] = i[3 * e]),
-                                                                                    (a[u + 4 * e + 1] = i[3 * e + 1]),
-                                                                                    (a[u + 4 * e + 2] = i[3 * e + 2]),
+                                                                                ((a[u + 4 * e] = n[3 * e]),
+                                                                                    (a[u + 4 * e + 1] = n[3 * e + 1]),
+                                                                                    (a[u + 4 * e + 2] = n[3 * e + 2]),
                                                                                     (a[u + 4 * e + 3] = 1));
                                                                         }
                                                                         let l = e.createTexture();
@@ -4430,10 +4430,10 @@ function ag(e) {
                                                                     })(t, a)),
                                                                     (ef = !0));
                                                             })(er));
-                                                    let n = a.glowTint ?? a.tint;
-                                                    ((v[3 * e] = tC(n[0])),
-                                                        (v[3 * e + 1] = tC(n[1])),
-                                                        (v[3 * e + 2] = tC(n[2])),
+                                                    let i = a.glowTint ?? a.tint;
+                                                    ((v[3 * e] = tC(i[0])),
+                                                        (v[3 * e + 1] = tC(i[1])),
+                                                        (v[3 * e + 2] = tC(i[2])),
                                                         (x[e] = a.glowMaskOuter ?? a.maskOuter),
                                                         (y[e] = a.whiteout),
                                                         (b[e] = a.scale));
@@ -4563,11 +4563,11 @@ function ag(e) {
                                                     eA.uniform1f(eb("uPulseRippleScale"), tt.rippleScale),
                                                     eA.uniform1f(eb("uPulseSpin"), tt.spin));
                                                 let ta = eE.wake,
-                                                    ti = 0 === ta.push && 0 === ta.glow ? ad : eQ.wakes,
-                                                    tn = Math.max(0, ti.length - 24),
+                                                    tn = 0 === ta.push && 0 === ta.glow ? ad : eQ.wakes,
+                                                    ti = Math.max(0, tn.length - 24),
                                                     tr = 0;
-                                                for (let e = tn; e < ti.length; e++) {
-                                                    let t = ti[e];
+                                                for (let e = ti; e < tn.length; e++) {
+                                                    let t = tn[e];
                                                     ((H[4 * tr] = t.x),
                                                         (H[4 * tr + 1] = t.y),
                                                         (H[4 * tr + 2] = t.vx),
@@ -4614,9 +4614,9 @@ function ag(e) {
                                                             td > 0.001 ||
                                                             tl.vignette > 0.001 ||
                                                             tm > 0.001),
-                                                    tp = (function (e, t, a, i, r) {
+                                                    tp = (function (e, t, a, n, r) {
                                                         if (null == $) return 0;
-                                                        ((l.dt = i),
+                                                        ((l.dt = n),
                                                             (l.now = a),
                                                             (l.tuning = e),
                                                             (l.wake = g.current.wake),
@@ -4625,7 +4625,7 @@ function ag(e) {
                                                             (l.impacts = r.impacts),
                                                             (l.pulses = r.pulses),
                                                             (l.wakes = r.wakes));
-                                                        let o = n.step(l);
+                                                        let o = i.step(l);
                                                         return (
                                                             eS.begin(),
                                                             eS.uniform3f(
@@ -4675,21 +4675,21 @@ function ag(e) {
                                                     let t = tl.flareAngle + ee,
                                                         a = 0;
                                                     for (let e = e4; e < e6.length; e++) {
-                                                        let i = e6[e],
-                                                            n = Math.max(0, (eq - i.bornAt) / 1e3) / 0.8;
-                                                        if (n >= 1) continue;
+                                                        let n = e6[e],
+                                                            i = Math.max(0, (eq - n.bornAt) / 1e3) / 0.8;
+                                                        if (i >= 1) continue;
                                                         let r = Math.atan2(
-                                                            Math.sin(t - i.angle),
-                                                            Math.cos(t - i.angle),
+                                                            Math.sin(t - n.angle),
+                                                            Math.cos(t - n.angle),
                                                         );
-                                                        a += Math.exp(-r * r * 4) * (1 - n) * (1 - n);
+                                                        a += Math.exp(-r * r * 4) * (1 - i) * (1 - i);
                                                     }
-                                                    let i =
+                                                    let n =
                                                         Math.max(tl.flareDistance, 1 + e3.noiseAmount) *
                                                         e3.radius *
                                                         (1 + 0.04 * a) *
                                                         0.32;
-                                                    (eR.uniform2f(eW("uFlareSource"), Math.cos(t) * i, Math.sin(t) * i),
+                                                    (eR.uniform2f(eW("uFlareSource"), Math.cos(t) * n, Math.sin(t) * n),
                                                         eR.uniform1f(eW("uFlareSize"), tl.flareSource),
                                                         eR.uniform1f(eW("uFlareRays"), tl.flareRays),
                                                         eR.uniform1f(eW("uFlareGhosts"), tl.flareGhosts),
@@ -4739,7 +4739,7 @@ function ag(e) {
                                                     return;
                                                 ((ef = !1),
                                                     (ex = 0),
-                                                    ek || (ec = i - eB < eO ? eB + eO : i + eO),
+                                                    ek || (ec = n - eB < eO ? eB + eO : n + eO),
                                                     (ep = tg),
                                                     (ew = tw),
                                                     (eg = tp),
@@ -4758,7 +4758,7 @@ function ag(e) {
                                                         (t.useProgram($),
                                                         t.bindVertexArray(eM),
                                                         t.bindBuffer(t.ARRAY_BUFFER, eF),
-                                                        t.bufferSubData(t.ARRAY_BUFFER, 0, n.instances, 0, 7 * tp),
+                                                        t.bufferSubData(t.ARRAY_BUFFER, 0, i.instances, 0, 7 * tp),
                                                         eS.send(t),
                                                         t.drawArraysInstanced(t.TRIANGLES, 0, 6, tp)));
                                                 let tx = null;
@@ -4788,11 +4788,11 @@ function ag(e) {
                                                     t.enable(t.BLEND)),
                                                     eE.echoes &&
                                                         (t.bindFramebuffer(t.READ_FRAMEBUFFER, tx?.framebuffer ?? null),
-                                                        (function (a, i, n, r, l) {
+                                                        (function (a, n, i, r, l) {
                                                             for (let o of a) {
                                                                 if (ea.has(o)) continue;
                                                                 let a = Math.max(0.01, r.life),
-                                                                    s = (n - o.bornAt) / 1e3;
+                                                                    s = (i - o.bornAt) / 1e3;
                                                                 if (s < 0) continue;
                                                                 let u =
                                                                     1 -
@@ -4802,28 +4802,28 @@ function ag(e) {
                                                                     );
                                                                 if (u < 0.75) continue;
                                                                 ea.add(o);
-                                                                let h = i.radius + r.speed * a * u,
+                                                                let h = n.radius + r.speed * a * u,
                                                                     c = r.width * (1 + s * r.soften);
                                                                 t.bindFramebuffer(t.DRAW_FRAMEBUFFER, l);
                                                                 for (let a = 0; a < 12; a++) {
-                                                                    let i = (a / 12) * Math.PI * 2;
-                                                                    for (let n = 0; n < ah.length; n++) {
-                                                                        let r = (h + ah[n] * c) * 0.32,
+                                                                    let n = (a / 12) * Math.PI * 2;
+                                                                    for (let i = 0; i < ah.length; i++) {
+                                                                        let r = (h + ah[i] * c) * 0.32,
                                                                             l = Math.round(
-                                                                                (F["0"] + Math.cos(i) * r) * e.width,
+                                                                                (F["0"] + Math.cos(n) * r) * e.width,
                                                                             ),
                                                                             o = Math.round(
-                                                                                (F["1"] + Math.sin(i) * r) * e.height,
+                                                                                (F["1"] + Math.sin(n) * r) * e.height,
                                                                             ),
-                                                                            s = a * ah.length + n;
-                                                                        ((en[s] =
+                                                                            s = a * ah.length + i;
+                                                                        ((ei[s] =
                                                                             l < 0 ||
                                                                             o < 0 ||
                                                                             l >= e.width ||
                                                                             o >= e.height
                                                                                 ? 0
                                                                                 : 1),
-                                                                            1 === en[s] &&
+                                                                            1 === ei[s] &&
                                                                                 t.blitFramebuffer(
                                                                                     l,
                                                                                     o,
@@ -4846,33 +4846,33 @@ function ag(e) {
                                                                         1,
                                                                         t.RGBA,
                                                                         t.UNSIGNED_BYTE,
-                                                                        ei,
+                                                                        en,
                                                                     ),
                                                                     t.bindFramebuffer(t.FRAMEBUFFER, null));
                                                                 let f = [0, 0, 0];
                                                                 for (let e = 0; e < 12; e++) {
                                                                     let t = -1,
                                                                         a = 0,
-                                                                        i = 0,
-                                                                        n = 0;
+                                                                        n = 0,
+                                                                        i = 0;
                                                                     for (let r = 0; r < ah.length; r++) {
                                                                         let l = e * ah.length + r;
-                                                                        if (0 === en[l]) continue;
+                                                                        if (0 === ei[l]) continue;
                                                                         let o = Math.max(
-                                                                            ei[4 * l],
-                                                                            ei[4 * l + 1],
-                                                                            ei[4 * l + 2],
+                                                                            en[4 * l],
+                                                                            en[4 * l + 1],
+                                                                            en[4 * l + 2],
                                                                         );
                                                                         o > t &&
                                                                             ((t = o),
-                                                                            (a = ei[4 * l]),
-                                                                            (i = ei[4 * l + 1]),
-                                                                            (n = ei[4 * l + 2]));
+                                                                            (a = en[4 * l]),
+                                                                            (n = en[4 * l + 1]),
+                                                                            (i = en[4 * l + 2]));
                                                                     }
                                                                     t < 0 ||
                                                                         ((f[0] += tC(a / 255)),
-                                                                        (f[1] += tC(i / 255)),
-                                                                        (f[2] += tC(n / 255)));
+                                                                        (f[1] += tC(n / 255)),
+                                                                        (f[2] += tC(i / 255)));
                                                                 }
                                                                 let d = Math.max(f[0], f[1], f[2]);
                                                                 d < 0.001 ||
@@ -4886,7 +4886,7 @@ function ag(e) {
                                                         t.bindFramebuffer(t.FRAMEBUFFER, null)));
                                             },
                                             showPlate: function (e) {
-                                                let a, i;
+                                                let a, n;
                                                 ((a = t.createTexture()),
                                                     t.activeTexture(t.TEXTURE0 + 0),
                                                     t.bindTexture(t.TEXTURE_2D, a),
@@ -4910,9 +4910,9 @@ function ag(e) {
                                                     ),
                                                     t.generateMipmap(t.TEXTURE_2D),
                                                     (eX = a),
-                                                    (i = t.createTexture()),
+                                                    (n = t.createTexture()),
                                                     t.activeTexture(t.TEXTURE0 + 1),
-                                                    t.bindTexture(t.TEXTURE_2D_ARRAY, i),
+                                                    t.bindTexture(t.TEXTURE_2D_ARRAY, n),
                                                     t.texParameteri(t.TEXTURE_2D_ARRAY, t.TEXTURE_MIN_FILTER, t.LINEAR),
                                                     t.texParameteri(t.TEXTURE_2D_ARRAY, t.TEXTURE_MAG_FILTER, t.LINEAR),
                                                     t.texImage3D(
@@ -4927,7 +4927,7 @@ function ag(e) {
                                                         t.FLOAT,
                                                         new Float32Array(4),
                                                     ),
-                                                    (ez = i),
+                                                    (ez = n),
                                                     t.useProgram(m),
                                                     t.uniform1i(eb("uPlate"), 0),
                                                     t.uniform1i(eb("uWideGlow"), 1),
@@ -4978,8 +4978,8 @@ function ag(e) {
             }
             function eL() {
                 let e = ar(t);
-                eM(g.current.quality.lens && !e, (i) => {
-                    if (null == (ey = i)) {
+                eM(g.current.quality.lens && !e, (n) => {
+                    if (null == (ey = n)) {
                         t.isContextLost() || g.current.onDegrade("still");
                         return;
                     }
@@ -4992,7 +4992,7 @@ function ag(e) {
             function eI() {
                 ((ed = null), a.paused && ek());
             }
-            let e_ = new (i.defaultView ?? window).ResizeObserver(eI);
+            let e_ = new (n.defaultView ?? window).ResizeObserver(eI);
             e_.observe(e);
             let eW = () => {};
             return (
@@ -5005,7 +5005,7 @@ function ag(e) {
                 })(),
                 e.addEventListener("webglcontextlost", eP),
                 e.addEventListener("webglcontextrestored", eL),
-                i.addEventListener("visibilitychange", eC),
+                n.addEventListener("visibilitychange", eC),
                 (eu = a.now()),
                 !(async function () {
                     try {
@@ -5039,39 +5039,39 @@ function ag(e) {
                                                     }),
                                                 ),
                                                 a = new Float32Array(65536 * Math.max(e.length, 1)),
-                                                i = 0;
+                                                n = 0;
                                             for (let e of t)
                                                 null != e &&
                                                     (function (e, t, a) {
-                                                        let i = e.naturalWidth > 0 ? e.naturalWidth : 512,
-                                                            n = e.naturalHeight > 0 ? e.naturalHeight : 512,
-                                                            r = 512 / Math.max(i, n),
+                                                        let n = e.naturalWidth > 0 ? e.naturalWidth : 512,
+                                                            i = e.naturalHeight > 0 ? e.naturalHeight : 512,
+                                                            r = 512 / Math.max(n, i),
                                                             l = document.createElement("canvas");
-                                                        ((l.width = Math.max(1, Math.round(i * r))),
-                                                            (l.height = Math.max(1, Math.round(n * r))));
+                                                        ((l.width = Math.max(1, Math.round(n * r))),
+                                                            (l.height = Math.max(1, Math.round(i * r))));
                                                         let o = l.getContext("2d", { willReadFrequently: !0 });
                                                         if (null == o) return !1;
                                                         o.drawImage(e, 0, 0, l.width, l.height);
                                                         let s = o.getImageData(0, 0, l.width, l.height).data,
                                                             u = (function (e, t) {
-                                                                let { width: a, height: i } = e,
-                                                                    n = a,
-                                                                    r = i,
+                                                                let { width: a, height: n } = e,
+                                                                    i = a,
+                                                                    r = n,
                                                                     l = -1,
                                                                     o = -1;
-                                                                for (let e = 0; e < i; e++)
-                                                                    for (let i = 0; i < a; i++)
-                                                                        0 !== t[(e * a + i) * 4 + 3] &&
-                                                                            ((n = Math.min(n, i)),
+                                                                for (let e = 0; e < n; e++)
+                                                                    for (let n = 0; n < a; n++)
+                                                                        0 !== t[(e * a + n) * 4 + 3] &&
+                                                                            ((i = Math.min(i, n)),
                                                                             (r = Math.min(r, e)),
-                                                                            (l = Math.max(l, i)),
+                                                                            (l = Math.max(l, n)),
                                                                             (o = Math.max(o, e)));
-                                                                return l < n
+                                                                return l < i
                                                                     ? null
                                                                     : {
-                                                                          x: n,
+                                                                          x: i,
                                                                           y: r,
-                                                                          width: l - n + 1,
+                                                                          width: l - i + 1,
                                                                           height: o - r + 1,
                                                                       };
                                                             })(l, s);
@@ -5089,38 +5089,38 @@ function ag(e) {
                                                         let x = (function (e) {
                                                                 let t = new Float64Array(65536),
                                                                     a = new Float64Array(65536);
-                                                                for (let i = 0; i < 65536; i++) {
-                                                                    let n = e[4 * i + 3] / 255;
-                                                                    ((t[i] =
-                                                                        n >= 1
+                                                                for (let n = 0; n < 65536; n++) {
+                                                                    let i = e[4 * n + 3] / 255;
+                                                                    ((t[n] =
+                                                                        i >= 1
                                                                             ? 0
-                                                                            : n <= 0
+                                                                            : i <= 0
                                                                               ? 1e20
-                                                                              : Math.max(0, 0.5 - n) ** 2),
-                                                                        (a[i] =
-                                                                            n >= 1
+                                                                              : Math.max(0, 0.5 - i) ** 2),
+                                                                        (a[n] =
+                                                                            i >= 1
                                                                                 ? 1e20
-                                                                                : n <= 0
+                                                                                : i <= 0
                                                                                   ? 0
-                                                                                  : Math.max(0, n - 0.5) ** 2));
+                                                                                  : Math.max(0, i - 0.5) ** 2));
                                                                 }
-                                                                let i = {
+                                                                let n = {
                                                                     sourceCosts: new Float64Array(256),
                                                                     nearestSamples: new Uint16Array(256),
                                                                     boundaries: new Float64Array(257),
                                                                 };
-                                                                (t0(t, 256, i), t0(a, 256, i));
-                                                                let n = new Float64Array(65536);
+                                                                (t0(t, 256, n), t0(a, 256, n));
+                                                                let i = new Float64Array(65536);
                                                                 for (let e = 0; e < 65536; e++)
-                                                                    n[e] = Math.sqrt(t[e]) - Math.sqrt(a[e]);
+                                                                    i[e] = Math.sqrt(t[e]) - Math.sqrt(a[e]);
                                                                 return (
                                                                     (function (e) {
                                                                         let t = new Float64Array(256),
                                                                             a = Array.from({ length: 7 }, (e, t) =>
                                                                                 Math.exp(-(((t - 3) / (0.6 * 3)) ** 2)),
                                                                             ),
-                                                                            i = a.reduce((e, t) => e + t, 0);
-                                                                        for (let [n, r] of [
+                                                                            n = a.reduce((e, t) => e + t, 0);
+                                                                        for (let [i, r] of [
                                                                             [1, 256],
                                                                             [256, 1],
                                                                         ])
@@ -5139,24 +5139,24 @@ function ag(e) {
                                                                                                             r + t,
                                                                                                         ),
                                                                                                     ) *
-                                                                                                        n
+                                                                                                        i
                                                                                             ] * a[t + 3];
-                                                                                    t[r] = l / i;
+                                                                                    t[r] = l / n;
                                                                                 }
                                                                                 for (let a = 0; a < 256; a++)
-                                                                                    e[o + a * n] = t[a];
+                                                                                    e[o + a * i] = t[a];
                                                                             }
-                                                                    })(n),
-                                                                    n
+                                                                    })(i),
+                                                                    i
                                                                 );
                                                             })(p.getImageData(0, 0, 256, 256).data),
                                                             y = 3 / 256;
                                                         for (let e = 0; e < 65536; e++)
                                                             t[a + e] = Math.max(-32, Math.min(32, x[e])) * y;
                                                         return !0;
-                                                    })(e, a, 256 * i * 256) &&
-                                                    i++;
-                                            return 0 === i ? null : { layers: i, sdf: a.subarray(0, 256 * i * 256) };
+                                                    })(e, a, 256 * n * 256) &&
+                                                    n++;
+                                            return 0 === n ? null : { layers: n, sdf: a.subarray(0, 256 * n * 256) };
                                         })(tJ);
                                         return (e?.layers !== tJ.length && (t1 = null), e);
                                     } catch (e) {
@@ -5180,7 +5180,7 @@ function ag(e) {
                         eW(),
                         e.removeEventListener("webglcontextlost", eP),
                         e.removeEventListener("webglcontextrestored", eL),
-                        i.removeEventListener("visibilitychange", eC),
+                        n.removeEventListener("visibilitychange", eC),
                         ey?.release(),
                         (ey = null),
                         tU(e, t));
@@ -5197,15 +5197,15 @@ var ap = a(60135);
 function aw(e) {
     let t = e.clientWidth,
         a = Math.random() * Math.PI * 2,
-        i = 0.42 * t;
-    return [t / 2 + Math.cos(a) * i, t / 2 + Math.sin(a) * i];
+        n = 0.42 * t;
+    return [t / 2 + Math.cos(a) * n, t / 2 + Math.sin(a) * n];
 }
 function av(e) {
     let {
             director: t,
             tuning: a,
-            quality: i,
-            echoes: n,
+            quality: n,
+            echoes: i,
             still: r,
             view: l,
             onDegrade: u,
@@ -5223,32 +5223,32 @@ function av(e) {
                 a = (0, d.bG)([x.Ay], () => x.Ay.useReducedMotion);
             return (
                 s.useEffect(() => {
-                    let i = e.current;
-                    if (null != i)
+                    let n = e.current;
+                    if (null != n)
                         return (
-                            i.addEventListener("pointermove", r),
-                            i.addEventListener("pointerenter", r),
-                            i.addEventListener("pointerdown", l),
-                            i.addEventListener("pointerleave", n),
+                            n.addEventListener("pointermove", r),
+                            n.addEventListener("pointerenter", r),
+                            n.addEventListener("pointerdown", l),
+                            n.addEventListener("pointerleave", i),
                             () => {
-                                (i.removeEventListener("pointermove", r),
-                                    i.removeEventListener("pointerenter", r),
-                                    i.removeEventListener("pointerdown", l),
-                                    i.removeEventListener("pointerleave", n),
-                                    n());
+                                (n.removeEventListener("pointermove", r),
+                                    n.removeEventListener("pointerenter", r),
+                                    n.removeEventListener("pointerdown", l),
+                                    n.removeEventListener("pointerleave", i),
+                                    i());
                             }
                         );
-                    function n() {
+                    function i() {
                         t.shown && ((t.shown = !1), t.onChange?.());
                     }
                     function r(e) {
-                        if (null == i) return;
-                        if ("touch" === e.pointerType) return void n();
-                        let a = i.getBoundingClientRect();
+                        if (null == n) return;
+                        if ("touch" === e.pointerType) return void i();
+                        let a = n.getBoundingClientRect();
                         0 !== a.width &&
                             0 !== a.height &&
-                            ((t.x = ((e.clientX - a.left) / a.width) * i.offsetWidth),
-                            (t.y = ((e.clientY - a.top) / a.height) * i.offsetHeight),
+                            ((t.x = ((e.clientX - a.left) / a.width) * n.offsetWidth),
+                            (t.y = ((e.clientY - a.top) / a.height) * n.offsetHeight),
                             (t.shown = !0),
                             t.onChange?.());
                     }
@@ -5297,10 +5297,10 @@ function av(e) {
         F = s.useCallback((e) => {
             let t = w.current?.releasedAt;
             if (null != t && ((w.current = null), performance.now() - t < 1e3)) return;
-            let [a, i] = aw(e.currentTarget);
-            m.current?.tossOnce(a, i);
+            let [a, n] = aw(e.currentTarget);
+            m.current?.tossOnce(a, n);
         }, []);
-    return (0, o.jsx)(tn.vN, {
+    return (0, o.jsx)(ti.vN, {
         ringTarget: f,
         offset: 4,
         children: (0, o.jsxs)("button", {
@@ -5327,8 +5327,8 @@ function av(e) {
                           wake: a.wake,
                           surge: a.surge,
                           rocks: a.rocks,
-                          quality: i,
-                          echoes: n,
+                          quality: n,
+                          echoes: i,
                           view: l,
                           onDegrade: u,
                       }),
@@ -5338,7 +5338,7 @@ function av(e) {
                     motesPerOrb: a.motesPerOrb,
                     surge: a.surge,
                     wake: a.wake,
-                    pixelRatio: i.orbPixelRatio,
+                    pixelRatio: n.orbPixelRatio,
                     fixedCoreRadius: g?.core.radius ?? null,
                     view: l,
                     cursor: y,
@@ -5437,12 +5437,12 @@ void main() {
 `;
 var ab = a(453748);
 function aA(e) {
-    let { director: t, voidRef: a, host: i } = e,
-        n = s.useRef(null),
+    let { director: t, voidRef: a, host: n } = e,
+        i = s.useRef(null),
         r = (0, d.bG)([x.Ay], () => x.Ay.useReducedMotion);
     return (s.useEffect(() => {
         if (r) return;
-        let e = n.current;
+        let e = i.current;
         if (null == e) return;
         let l = e.getContext("webgl2", { alpha: !0, premultipliedAlpha: !0, antialias: !1 });
         if (null == l || l.isContextLost()) return;
@@ -5457,9 +5457,9 @@ function aA(e) {
         function g() {
             d = null;
         }
-        let p = i.ownerDocument.defaultView ?? window,
+        let p = n.ownerDocument.defaultView ?? window,
             w = new p.ResizeObserver(g);
-        (w.observe(i), p.addEventListener("resize", g));
+        (w.observe(n), p.addEventListener("resize", g));
         let v = !1,
             x = "",
             y = () => {},
@@ -5468,13 +5468,13 @@ function aA(e) {
             S = () => {};
         function R() {
             (S(), tG(l, A));
-            let n = t_(l, ax, ay);
-            ((A = n),
-                (S = tW(l, [n], () => {
+            let i = t_(l, ax, ay);
+            ((A = i),
+                (S = tW(l, [i], () => {
                     ((A = null),
                         null !=
-                            (b = (function (n) {
-                                let r = tO(l, n);
+                            (b = (function (i) {
+                                let r = tO(l, i);
                                 if (null == r) return null;
                                 let g = l.createBuffer();
                                 (l.bindBuffer(l.ARRAY_BUFFER, g),
@@ -5490,8 +5490,8 @@ function aA(e) {
                                 let y = tD(l, r);
                                 return {
                                     render: function () {
-                                        let n = a.current;
-                                        if (null == n) return;
+                                        let i = a.current;
+                                        if (null == i) return;
                                         let g = t.renderState,
                                             w = o.now(),
                                             b = 0,
@@ -5501,10 +5501,10 @@ function aA(e) {
                                                 a = (w - t.bornAt) / 1e3;
                                             if (a < 0 || a >= 1.2) continue;
                                             ((s[2 * b] = a), (s[2 * b + 1] = t.gain));
-                                            let i = c.get(t);
-                                            (null == i && ((i = f++ % 64), c.set(t, i)), (u[b] = i));
-                                            let n = t.color ?? g.look.core.glowTint;
-                                            for (let e = 0; e < 3; e++) h[3 * b + e] = tC(n[e]);
+                                            let n = c.get(t);
+                                            (null == n && ((n = f++ % 64), c.set(t, n)), (u[b] = n));
+                                            let i = t.color ?? g.look.core.glowTint;
+                                            for (let e = 0; e < 3; e++) h[3 * b + e] = tC(i[e]);
                                             b++;
                                         }
                                         if (0 === b) {
@@ -5513,9 +5513,9 @@ function aA(e) {
                                         }
                                         (null == d || performance.now() < m) &&
                                             (d = {
-                                                host: i.getBoundingClientRect(),
-                                                void: n.getBoundingClientRect(),
-                                                across: i.offsetWidth,
+                                                host: n.getBoundingClientRect(),
+                                                void: i.getBoundingClientRect(),
+                                                across: n.offsetWidth,
                                             });
                                         let { host: S, void: R } = d,
                                             k = d.across > 0 ? S.width / d.across : 1,
@@ -5577,7 +5577,7 @@ function aA(e) {
                                         (l.deleteVertexArray(p), l.deleteBuffer(g), l.deleteProgram(r));
                                     },
                                 };
-                            })(n)) && (y = o.run(b.render)));
+                            })(i)) && (y = o.run(b.render)));
                 })));
         }
         function k(e) {
@@ -5604,10 +5604,10 @@ function aA(e) {
                     tU(e, l));
             }
         );
-    }, [r, t, a, i]),
+    }, [r, t, a, n]),
     r)
         ? null
-        : (0, er.createPortal)((0, o.jsx)("canvas", { ref: n, className: ab.J, "aria-hidden": !0 }), i);
+        : (0, er.createPortal)((0, o.jsx)("canvas", { ref: i, className: ab.J, "aria-hidden": !0 }), n);
 }
 let aS = {
         surfaceScale: 1,
@@ -5634,23 +5634,24 @@ function ak(e, t) {
     return e <= a ? e : a + a * Math.tanh((e - a) / a);
 }
 var aT = a(70283),
-    aM = a(192308);
-function aE() {
+    aM = a(192308),
+    aE = a(42374);
+function aF() {
     return { voided: S.A.getDisplayedTotal() ?? 0, balance: S.A.getDisplayedBalance() ?? 0 };
 }
 a(475489);
-var aF = a(991104),
-    aP = a(792996),
-    aL = a(227273);
-function aC(e) {
+var aP = a(991104),
+    aL = a(792996),
+    aC = a(227273);
+function aI(e) {
     let t,
-        { onClose: i, overflowHost: n } = e,
+        { onClose: n, overflowHost: i } = e,
         r = (0, d.bG)([x.Ay], () => x.Ay.useReducedMotion),
         [l, u] = s.useState(al),
         h = s.useCallback((e) => {
             u((t) => ("still" === t ? t : e));
         }, []),
-        c = "full" !== l || r ? en : ei,
+        c = "full" !== l || r ? ei : en,
         f = "full" === l ? aS : aR,
         R = !r && f.echoes,
         k = (0, b.j)(),
@@ -5671,14 +5672,14 @@ function aC(e) {
             if (t) return;
             let a = (0, eu.v)();
             if (null == a) return;
-            let i =
+            let n =
                 ((ew += 1),
                 null != ev && (clearTimeout(ev), (ev = null)),
                 (e = !0),
                 () => {
                     !e || ((e = !1), (ew -= 1) > 0 || (ev = setTimeout(ey, 3e4)));
                 });
-            function n() {
+            function i() {
                 return !document.hidden && !T.clock.paused;
             }
             (eS(a), eA(a, eK));
@@ -5699,7 +5700,7 @@ function aC(e) {
             };
             (S.A.addChangeListener(h), es.Ay.addChangeListener(h));
             let c = a.createGain();
-            ((c.gain.value = +!!n()), c.connect(s));
+            ((c.gain.value = +!!i()), c.connect(s));
             let f = a.createGain();
             f.connect(c);
             let d = a.createGain();
@@ -5764,7 +5765,7 @@ function aC(e) {
                 F = () => {
                     let e = a.currentTime;
                     (c.gain.cancelScheduledValues(e),
-                        n() ? (eS(a), c.gain.setTargetAtTime(1, e, 0.3)) : c.gain.setTargetAtTime(0, e, 0.05),
+                        i() ? (eS(a), c.gain.setTargetAtTime(1, e, 0.3)) : c.gain.setTargetAtTime(0, e, 0.05),
                         document.hidden && !T.clock.paused && (R = null),
                         M());
                 };
@@ -5787,7 +5788,7 @@ function aC(e) {
                             (await e)?.stop(t);
                         } catch {}
                     })(t, e);
-                (setTimeout(() => r.disconnect(), 200), i());
+                (setTimeout(() => r.disconnect(), 200), n());
             };
         }, [T, t]),
         (function (e) {
@@ -5795,33 +5796,33 @@ function aC(e) {
                 [a] = s.useState(() => e.clock.now());
             s.useEffect(() => {
                 if (t || S.A.hasHeardElevatorMusic) return;
-                let i = null,
-                    n = 0,
+                let n = null,
+                    i = 0,
                     r = 0,
                     l = () => {};
                 l = e.clock.run(function (e) {
-                    if (null == i) {
+                    if (null == n) {
                         if (e - a < 18e5 || 0 >= eL()) return;
-                        ((i = (0, e0.Qh)(e1, e1, 0)), (n = e), (0, A.Av)(), i.play());
+                        ((n = (0, e0.Qh)(e1, e1, 0)), (i = e), (0, A.Av)(), n.play());
                     }
-                    let t = (e - n) / 1e3;
+                    let t = (e - i) / 1e3;
                     if (t >= 30) {
-                        (i.stop(), (i = null), l());
+                        (n.stop(), (n = null), l());
                         return;
                     }
                     let o = Math.min(
                         1,
                         0.25 * Math.min(1, t / 2, (30 - t) / 4) * eL() * (eh.Ay.getOutputVolume() / 100),
                     );
-                    Math.abs(o - r) > 0.002 && ((r = o), (i.volume = o));
+                    Math.abs(o - r) > 0.002 && ((r = o), (n.volume = o));
                 });
                 let o = () => {
-                    null != i && (document.hidden || e.clock.paused ? i.pause() : i.play());
+                    null != n && (document.hidden || e.clock.paused ? n.pause() : n.play());
                 };
                 document.addEventListener("visibilitychange", o);
                 let s = e.clock.watch(o);
                 return () => {
-                    (l(), s(), document.removeEventListener("visibilitychange", o), i?.stop());
+                    (l(), s(), document.removeEventListener("visibilitychange", o), n?.stop());
                 };
             }, [e, t, a]);
         })(T));
@@ -5833,8 +5834,8 @@ function aC(e) {
     let P = s.useRef(null),
         C = s.useRef(null),
         { kick: _, view: W } = (function (e, t, a) {
-            let i = (0, d.bG)([x.Ay], () => x.Ay.useReducedMotion),
-                n = a && !i,
+            let n = (0, d.bG)([x.Ay], () => x.Ay.useReducedMotion),
+                i = a && !n,
                 r = s.useRef(0),
                 l = s.useRef(0),
                 [o] = s.useState(tQ),
@@ -5843,25 +5844,25 @@ function aC(e) {
                 }, []);
             return (
                 s.useEffect(() => {
-                    if (!n) return;
+                    if (!i) return;
                     let { clock: a } = e,
-                        i = a.now(),
-                        s = i,
+                        n = a.now(),
+                        s = n,
                         u = 0,
                         h = !1,
                         c = 1,
                         f = a.run(function (a) {
-                            let n = Math.min(0.05, (a - i) / 1e3);
-                            i = a;
+                            let i = Math.min(0.05, (a - n) / 1e3);
+                            n = a;
                             let f = r.current;
-                            r.current = Math.max(0, f - f * n * 7 - 0.15 * n);
+                            r.current = Math.max(0, f - f * i * 7 - 0.15 * i);
                             let d = 1 - 0.032 * r.current,
                                 m = l.current;
-                            l.current = Math.max(0, m - m * n * 9 - 0.3 * n);
+                            l.current = Math.max(0, m - m * i * 9 - 0.3 * i);
                             let { renderState: g } = e;
                             for (let e of g.pulses)
                                 e.bornAt <= s || e.bornAt > a || ((s = e.bornAt), (u = Math.max(u, e.shake)));
-                            u = Math.max(0, u - u * n * 3.2 - 0.05 * n);
+                            u = Math.max(0, u - u * i * 3.2 - 0.05 * i);
                             let { fx: p } = g,
                                 w = p.tremor * (1 + (p.heatBoost - 1) * g.agitation),
                                 v = l.current > 0 || u > 0 || w > 0 || c > 1.0001;
@@ -5894,19 +5895,19 @@ function aC(e) {
                                 L = P?.parentElement,
                                 C =
                                     null != P && null != L
-                                        ? (function (e, t, a, i) {
-                                              let n = t.offsetWidth,
+                                        ? (function (e, t, a, n) {
+                                              let i = t.offsetWidth,
                                                   r = t.offsetHeight;
-                                              if (n <= 0 || r <= 0) return 1;
-                                              let l = (Math.abs(i) * Math.PI) / 180,
+                                              if (i <= 0 || r <= 0) return 1;
+                                              let l = (Math.abs(n) * Math.PI) / 180,
                                                   o = Math.cos(l),
                                                   s = Math.sin(l),
                                                   u = e.clientWidth / 2 + a,
                                                   h = e.clientHeight / 2 + a;
-                                              return Math.max(1, (u * o + h * s) / (n / 2), (u * s + h * o) / (r / 2));
+                                              return Math.max(1, (u * o + h * s) / (i / 2), (u * s + h * o) / (r / 2));
                                           })(L, P, b * S, A * R) / Math.max(1, 1 + F)
                                         : 1;
-                            ((c = C >= c ? C : Math.max(C, c - (c - C) * Math.min(1, 3 * n))),
+                            ((c = C >= c ? C : Math.max(C, c - (c - C) * Math.min(1, 3 * i))),
                                 (o.x = T * S),
                                 (o.y = M * S),
                                 (o.turn = (E * R * Math.PI) / 180),
@@ -5915,7 +5916,7 @@ function aC(e) {
                     return () => {
                         (f(), (o.x = 0), (o.y = 0), (o.turn = 0), (o.zoom = 1));
                     };
-                }, [n, e, t, o]),
+                }, [i, e, t, o]),
                 s.useMemo(() => ({ kick: u, view: o }), [u, o])
             );
         })(T, P, f.shake),
@@ -5933,29 +5934,29 @@ function aC(e) {
             dismissMilestone: Y,
         } = (function (e) {
             let { onTermsAccepted: t } = e,
-                { ready: i, eligible: n } = (0, d.cf)([S.A], () => ({
+                { ready: n, eligible: i } = (0, d.cf)([S.A], () => ({
                     ready: S.A.hasFetchedState(),
                     eligible: S.A.eligible,
                 })),
                 [{ voided: r, balance: l }, u] = (function () {
-                    let [e, t] = s.useState(aE),
+                    let [e, t] = s.useState(aF),
                         a = s.useRef(() => {});
                     return (
                         s.useEffect(() => {
                             let e = null,
-                                i = null,
-                                n = -1 / 0;
+                                n = null,
+                                i = -1 / 0;
                             function r() {
                                 (null != e && clearTimeout(e), (e = null));
-                                let a = aE();
-                                (null == i || a.voided !== i.voided || a.balance !== i.balance) &&
-                                    (null != i && (n = performance.now()),
-                                    (i = a),
+                                let a = aF();
+                                (null == n || a.voided !== n.voided || a.balance !== n.balance) &&
+                                    (null != n && (i = performance.now()),
+                                    (n = a),
                                     t((e) => (e.voided === a.voided && e.balance === a.balance ? e : a)));
                             }
                             function l() {
                                 if (null != e) return;
-                                let t = n + 100 - performance.now();
+                                let t = i + 100 - performance.now();
                                 t <= 0 ? r() : (e = setTimeout(r, t));
                             }
                             return (
@@ -5977,8 +5978,8 @@ function aC(e) {
                 m = (0, tt.A)(t),
                 g = s.useRef(null);
             (s.useEffect(() => {
-                i && h.length > 0 && null == g.current && (g.current = (0, ec.VL)(h, S.A.getDisplayedTotal() ?? 0));
-            }, [i, h]),
+                n && h.length > 0 && null == g.current && (g.current = (0, ec.VL)(h, S.A.getDisplayedTotal() ?? 0));
+            }, [n, h]),
                 s.useEffect(() => {
                     let e = ed.A.isVisible();
                     function t() {
@@ -5996,17 +5997,19 @@ function aC(e) {
             let p = s.useCallback(() => {
                     if (!S.A.hasConsented)
                         return (
-                            !(function (e) {
-                                let { onAccept: t } = e;
-                                (0, aM.mM)(
-                                    async () => {
-                                        let { default: e } = await Promise.all([a.e(919202), a.e(994768)]).then(
-                                            a.bind(a, 369875),
-                                        );
-                                        return (a) => (0, o.jsx)(e, { ...a, onAccept: t });
-                                    },
-                                    { modalKey: "orb-void-terms-modal", stackingBehavior: "stack" },
-                                );
+                            !(async function (e) {
+                                let { onAccept: t } = e,
+                                    n = (0, aM.lx)(),
+                                    i = await (0, aM.mM)(
+                                        async () => {
+                                            let { default: e } = await Promise.all([a.e(919202), a.e(994768)]).then(
+                                                a.bind(a, 369875),
+                                            );
+                                            return (a) => (0, o.jsx)(e, { ...a, onAccept: t });
+                                        },
+                                        { contextKey: n, modalKey: "orb-void-terms-modal", stackingBehavior: "stack" },
+                                    );
+                                return ((0, aE.p)("consent_viewed", i, n), i);
                             })({
                                 onAccept: () => {
                                     ((0, A.A)(), m());
@@ -6021,26 +6024,34 @@ function aC(e) {
                             S.A.hasFetchedState() &&
                                 S.A.eligible &&
                                 e &&
-                                (0, aM.mM)(
-                                    async () => {
-                                        let { default: e } = await Promise.all([
-                                            a.e(454048),
-                                            a.e(257709),
-                                            a.e(210034),
-                                            a.e(90648),
-                                        ]).then(a.bind(a, 776779));
-                                        return (t) => (0, o.jsx)(e, { ...t });
-                                    },
-                                    { modalKey: "orb-void-out-of-orbs-modal", stackingBehavior: "stack" },
-                                ),
+                                (async function () {
+                                    let e = (0, aM.lx)(),
+                                        t = await (0, aM.mM)(
+                                            async () => {
+                                                let { default: e } = await Promise.all([
+                                                    a.e(454048),
+                                                    a.e(257709),
+                                                    a.e(210034),
+                                                    a.e(90648),
+                                                ]).then(a.bind(a, 776779));
+                                                return (t) => (0, o.jsx)(e, { ...t });
+                                            },
+                                            {
+                                                contextKey: e,
+                                                modalKey: "orb-void-out-of-orbs-modal",
+                                                stackingBehavior: "stack",
+                                            },
+                                        );
+                                    return ((0, aE.p)("out_of_orbs_viewed", t, e), t);
+                                })(),
                             !1
                         );
                     }
                     let t = (0, ec.ol)(),
-                        i = (0, ec.VL)(t, e);
-                    if (null != g.current && i > g.current) {
-                        g.current = i;
-                        let a = t[i];
+                        n = (0, ec.VL)(t, e);
+                    if (null != g.current && n > g.current) {
+                        g.current = n;
+                        let a = t[n];
                         (u(),
                             (function () {
                                 if (eP()) return;
@@ -6049,7 +6060,7 @@ function aC(e) {
                             })(),
                             f({
                                 title: a.name,
-                                note: aP.intl.formatToPlainString(aF.default.e0rggb, { count: a.threshold }),
+                                note: aL.intl.formatToPlainString(aP.default.e0rggb, { count: a.threshold }),
                                 icon: a.largeIcon ?? a.icon,
                                 key: e,
                             }));
@@ -6066,8 +6077,8 @@ function aC(e) {
                 isMaxRank: h.length > 0 && v === h.length - 1,
                 rankFloor: v >= 0 ? h[v].threshold : 0,
                 milestone: c,
-                ready: i,
-                eligible: n,
+                ready: n,
+                eligible: i,
                 spend: p,
                 dismissMilestone: w,
             };
@@ -6103,7 +6114,7 @@ function aC(e) {
         null != e && e.known && q && D > e.rankIndex ? T.earnTier(t, T.clock.now()) : T.setPalette(t);
     }, [T, D, q]);
     let Q = G <= 0,
-        Z = z ? (V ? (Q ? aP.intl.string(aF.default.sVAKxG) : null) : aP.intl.string(aF.default["qf3+h9"])) : null,
+        Z = z ? (V ? (Q ? aL.intl.string(aP.default.sVAKxG) : null) : aL.intl.string(aP.default["qf3+h9"])) : null,
         et = s.useCallback(() => {
             let e;
             return (
@@ -6132,43 +6143,43 @@ function aC(e) {
         }, [H, _]),
         ea = null != U ? U.threshold.toLocaleString() : null,
         er = (0, o.jsxs)("div", {
-            className: aL.W0,
+            className: aC.W0,
             children: [
                 (0, o.jsx)(m.E, {
                     variant: "body-xs/medium",
                     color: "text-strong",
-                    className: aL.UP,
-                    children: aP.intl.string(aF.default.JxuATR),
+                    className: aC.UP,
+                    children: aL.intl.string(aP.default.JxuATR),
                 }),
                 (0, o.jsxs)(m.E, {
                     variant: "display-md",
                     color: "text-strong",
-                    className: aL.N4,
+                    className: aC.N4,
                     children: [
                         (0, o.jsx)(te, { value: O, forwardsOnly: !0 }),
                         (0, o.jsx)("img", {
-                            className: aL.gB,
+                            className: aC.gB,
                             src: "https://cdn.discordapp.com/assets/content/a1c1ab55aa0de5eda78ca8107f50197f94c1a80fc8acb5990f459a4c0ddf4fe8.png",
-                            alt: aP.intl.string(aP.t.ElYQFS),
+                            alt: aL.intl.string(aL.t.ElYQFS),
                         }),
                     ],
                 }),
             ],
         }),
         el = (0, o.jsxs)("div", {
-            className: aL.__,
+            className: aC.__,
             children: [
                 (0, o.jsx)(m.E, {
                     tag: "span",
                     variant: "heading-xs/medium",
                     color: "text-overlay-light",
-                    children: aP.intl.string(aF.default["9QAJ8n"]),
+                    children: aL.intl.string(aP.default["9QAJ8n"]),
                 }),
                 (0, o.jsx)(m.E, {
                     tag: "span",
                     variant: "heading-xs/semibold",
                     color: "text-overlay-light",
-                    className: aL.Se,
+                    className: aC.Se,
                     children: G.toLocaleString(),
                 }),
                 (0, o.jsx)(g.OrbsIcon, { size: "sm", color: p.A.colors.ICON_OVERLAY_LIGHT, "aria-hidden": !0 }),
@@ -6177,7 +6188,7 @@ function aC(e) {
         ef =
             null != U &&
             (0, o.jsxs)("div", {
-                className: aL.zg,
+                className: aC.zg,
                 children: [
                     (0, o.jsx)(m.E, {
                         tag: "span",
@@ -6185,37 +6196,37 @@ function aC(e) {
                         color: "text-default",
                         children: U.name,
                     }),
-                    null != U.icon && (0, o.jsx)("img", { className: aL.Qe, src: U.icon, alt: "", "aria-hidden": !0 }),
+                    null != U.icon && (0, o.jsx)("img", { className: aC.Qe, src: U.icon, alt: "", "aria-hidden": !0 }),
                 ],
             }),
         em = (0, o.jsxs)("div", {
-            className: aL.oO,
+            className: aC.oO,
             children: [
                 (0, o.jsxs)("div", {
-                    className: aL.P4,
+                    className: aC.P4,
                     children: [
                         B
                             ? (0, o.jsx)(m.E, {
                                   tag: "span",
                                   variant: "heading-xs/medium",
                                   color: "text-default",
-                                  children: aP.intl.string(aF.default.rfBNN3),
+                                  children: aL.intl.string(aP.default.rfBNN3),
                               })
                             : (0, o.jsxs)("div", {
-                                  className: aL.vI,
+                                  className: aC.vI,
                                   children: [
                                       (0, o.jsx)(m.E, {
                                           tag: "span",
                                           variant: "heading-xs/medium",
                                           color: "text-muted",
-                                          children: aP.intl.string(aF.default["0VlVju"]),
+                                          children: aL.intl.string(aP.default["0VlVju"]),
                                       }),
                                       null != ea &&
                                           (0, o.jsx)(m.E, {
                                               tag: "span",
                                               variant: "heading-xs/semibold",
                                               color: "text-default",
-                                              className: aL.Se,
+                                              className: aC.Se,
                                               children: ea,
                                           }),
                                   ],
@@ -6224,32 +6235,32 @@ function aC(e) {
                     ],
                 }),
                 (0, o.jsxs)("div", {
-                    className: aL.m9,
+                    className: aC.m9,
                     children: [
                         (0, o.jsx)(w.z, {
                             value: null != U || B ? O : N,
                             minValue: N,
                             maxValue: U?.threshold ?? Math.max(O, 1),
                             size: "lg",
-                            "aria-label": aP.intl.string(aF.default["+5QXTB"]),
-                            className: aL.hr,
+                            "aria-label": aL.intl.string(aP.default["+5QXTB"]),
+                            className: aC.hr,
                         }),
-                        null != X && (0, o.jsx)("div", { className: aL.wd, "aria-hidden": !0 }, X.key),
+                        null != X && (0, o.jsx)("div", { className: aC.wd, "aria-hidden": !0 }, X.key),
                     ],
                 }),
             ],
         });
     return (0, o.jsxs)(o.Fragment, {
         children: [
-            null != n && (0, o.jsx)(eo, { director: T, host: n }),
-            null != n && R && (0, o.jsx)(aA, { director: T, voidRef: P, host: n }),
+            null != i && (0, o.jsx)(eo, { director: T, host: i }),
+            null != i && R && (0, o.jsx)(aA, { director: T, voidRef: P, host: i }),
             (0, o.jsxs)("div", {
                 ref: C,
-                className: aL.dw,
+                className: aC.dw,
                 children: [
                     (0, o.jsx)("div", {
                         ref: P,
-                        className: aL.Qw,
+                        className: aC.Qw,
                         children: (0, o.jsx)(av, {
                             director: T,
                             tuning: $,
@@ -6259,31 +6270,31 @@ function aC(e) {
                             view: W,
                             onDegrade: h,
                             onToss: et,
-                            label: Z ?? aP.intl.string(aF.default.CrvXky),
+                            label: Z ?? aL.intl.string(aP.default.CrvXky),
                             ringTarget: C,
                         }),
                     }),
                     (0, o.jsxs)("div", {
-                        className: aL.wx,
+                        className: aC.wx,
                         children: [
                             (0, o.jsx)(m.E, {
                                 variant: "display-md",
                                 color: "text-strong",
-                                className: aL.DD,
-                                children: aP.intl.string(aF.default.hUfeUJ),
+                                className: aC.DD,
+                                children: aL.intl.string(aP.default.hUfeUJ),
                             }),
                             el,
                         ],
                     }),
                     (0, o.jsxs)("div", {
-                        className: aL.ne,
+                        className: aC.ne,
                         children: [
                             (0, o.jsx)(y.A, {
-                                className: aL.pD,
-                                iconClassName: aL.Wh,
+                                className: aC.pD,
+                                iconClassName: aC.Wh,
                                 iconColor: "currentColor",
-                                sliderWrapperClassName: aL.MQ,
-                                sliderClassName: aL.Oe,
+                                sliderWrapperClassName: aC.MQ,
+                                sliderClassName: aC.Oe,
                                 value: M,
                                 maxValue: 200,
                                 muted: E,
@@ -6291,49 +6302,49 @@ function aC(e) {
                                 onValueChange: A.DE,
                                 onToggleMute: A.wC,
                             }),
-                            (0, o.jsx)(v.J, { onClick: i, size: "sm", autoFocus: !0 }),
+                            (0, o.jsx)(v.J, { onClick: n, size: "sm", autoFocus: !0 }),
                         ],
                     }),
-                    null != X && (0, o.jsx)(ti, { title: X.title, note: X.note, icon: X.icon, onDone: Y }, X.key),
+                    null != X && (0, o.jsx)(tn, { title: X.title, note: X.note, icon: X.icon, onDone: Y }, X.key),
                     null != Z &&
                         (0, o.jsx)(m.E, {
                             variant: "body-sm/medium",
                             color: "text-strong",
-                            className: aL.oj,
+                            className: aC.oj,
                             children: Z,
                         }),
                 ],
             }),
             (0, o.jsxs)("div", {
-                className: aL.qr,
-                children: [er, (0, o.jsx)("div", { className: aL.FK, children: em })],
+                className: aC.qr,
+                children: [er, (0, o.jsx)("div", { className: aC.FK, children: em })],
             }),
         ],
     });
 }
-var aI = a(652215);
-function a_(e) {
+var a_ = a(652215);
+function aW(e) {
     let { transitionState: t, onClose: a } = e,
-        [i, n] = s.useState(null);
+        [n, i] = s.useState(null);
     return (0, o.jsx)(f.N, {
-        theme: aI.NJ8.DARK,
+        theme: a_.NJ8.DARK,
         disableAdaptiveTheme: !0,
         children: (e) =>
             (0, o.jsxs)(c.EO, {
                 "data-migration-pending": !0,
                 parentComponent: "VoidModal",
-                "aria-label": aP.intl.string(aF.default.hUfeUJ),
+                "aria-label": aL.intl.string(aP.default.hUfeUJ),
                 transitionState: t,
                 size: c.rI.DYNAMIC,
                 hideShadow: !0,
-                className: h()(e, aL.CR),
+                className: h()(e, aC.CR),
                 children: [
-                    (0, o.jsx)("div", { ref: n, className: aL.Zc, "aria-hidden": !0 }),
+                    (0, o.jsx)("div", { ref: i, className: aC.Zc, "aria-hidden": !0 }),
                     (0, o.jsx)(c.$m, {
                         "data-migration-pending": !0,
                         scrollbarType: "none",
-                        className: aL.jE,
-                        children: (0, o.jsx)(aC, { onClose: a, overflowHost: i }),
+                        className: aC.jE,
+                        children: (0, o.jsx)(aI, { onClose: a, overflowHost: n }),
                     }),
                 ],
             }),
