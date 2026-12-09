@@ -52,7 +52,7 @@ function O(e) {
 }
 var R = s(623373),
     y = s(599062),
-    v = s(119858);
+    v = s(777671);
 let g = (0, s(945810).mj)({
     name: "2026-11-shop-pdp-similar-items",
     kind: "user",

@@ -40,8 +40,8 @@ r.d(
                     minLength: s,
                     maxLength: p,
                     error: y,
-                    defaultDirty: f,
-                    showCharacterCount: v,
+                    defaultDirty: v,
+                    showCharacterCount: f,
                     showRemainingCharacterCount: w = !0,
                     rows: j = 3,
                     maxRows: z,
@@ -49,27 +49,27 @@ r.d(
                     ...V
                 } = e,
                 { fieldProps: M, props: P } = (0, d.n)(V),
-                { disabled: A } = M,
-                F = (0, b.Y)({ validateOn: "change", error: y, value: t, minLength: s, maxLength: p, defaultDirty: f }),
-                $ = o.useMemo(() => {
-                    if (!v || null == p) return 10;
+                { disabled: A, required: F } = M,
+                $ = (0, b.Y)({ validateOn: "change", error: y, value: t, minLength: s, maxLength: p, defaultDirty: v }),
+                k = o.useMemo(() => {
+                    if (!f || null == p) return 10;
                     let e = `${p}`.length;
                     return 7.23 * (e += `${p} / `.length) + 10;
-                }, [p, v]),
-                k = v ? (0, a.jsx)(g.n, { value: t, maxLength: w && null != p ? p : void 0 }) : null;
+                }, [p, f]),
+                I = f ? (0, a.jsx)(g.n, { value: t, maxLength: w && null != p ? p : void 0 }) : null;
             return (0, a.jsx)(d.D, {
                 ...M,
-                trailingAuxiliaryContent: k,
-                errorMessage: F.hasError ? (F.errorMessage ?? void 0) : void 0,
+                trailingAuxiliaryContent: I,
+                errorMessage: $.hasError ? ($.errorMessage ?? void 0) : void 0,
                 children: (0, a.jsx)(c.F, {
-                    validation: F,
+                    validation: $,
                     disabled: A,
                     children: (0, a.jsx)(i.vN, {
                         children: (0, a.jsx)(m, {
                             autosize: u,
                             maxRows: z,
                             className: n()(h.Tg, x.qD),
-                            style: { paddingRight: $ },
+                            style: { paddingRight: k },
                             placeholder: r,
                             value: t,
                             autoFocus: l,
@@ -77,11 +77,13 @@ r.d(
                             maxLength: p,
                             rows: j,
                             disabled: A,
+                            required: F,
+                            "aria-required": F || void 0,
                             "data-mana-component": "text-area",
                             ...P,
                             onChange: (e) => {
                                 let { onChange: t } = P;
-                                (t?.(e.currentTarget.value), F.setShouldValidate(!0));
+                                (t?.(e.currentTarget.value), $.setShouldValidate(!0));
                             },
                             ref: C,
                         }),
