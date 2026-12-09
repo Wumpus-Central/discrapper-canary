@@ -4893,7 +4893,7 @@ var ti = a(249686),
     ts = a.n(ti),
     tr = a(43105),
     td = a(206248),
-    tu = a(566345),
+    tu = a(164433),
     tc = a(195118),
     tb = a(31188),
     tp = a(916845),
@@ -4949,7 +4949,7 @@ function ty(e) {
                 ? { alignmentStrategy: "edge", align: m.align }
                 : { alignmentStrategy: "trigger-center" }),
         };
-    return (0, o.jsx)(tc.x, {
+    return (0, o.jsx)(tc.x0, {
         ...C,
         children: (0, o.jsxs)("div", {
             ref: u,
@@ -4958,10 +4958,7 @@ function ty(e) {
                 null != v.graphic &&
                     (0, o.jsx)("div", {
                         className: s()(th.graphic, { [th[`graphic--${t}`]]: null != t }),
-                        children: (0, o.jsx)(tu.v, {
-                            ...v.graphic,
-                            aspectRatio: v.graphic.aspectRatio ?? ("sm" === t ? "2/1" : "16/9"),
-                        }),
+                        children: (0, o.jsx)(tu.v, { ...(0, tc.ss)(v.graphic, t) }),
                     }),
                 (0, o.jsx)(tm.D, { title: v.title, body: v.body, badge: v.badge, textLink: v.textLink }),
                 (0, o.jsx)("div", {

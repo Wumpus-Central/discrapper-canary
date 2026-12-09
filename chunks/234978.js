@@ -1,4 +1,4 @@
-s.r(
+a.r(
     (t.exports = {
         container: "container_sYj23M",
         "aspect-ratio-21/9": "aspect-ratio-21/9_sYj23M",
@@ -8,6 +8,7 @@ s.r(
         "aspect-ratio-1/1": "aspect-ratio-1/1_sYj23M",
         image: "image_sYj23M",
         video: "video_sYj23M",
+        animatedAsset: "animatedAsset_sYj23M",
         lottie: "lottie_sYj23M",
         rive: "rive_sYj23M",
     }),

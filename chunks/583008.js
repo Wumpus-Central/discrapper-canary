@@ -58,7 +58,7 @@ function N(e) {
 function E(e) {
     let { position: t, nudge: n, children: a } = e,
         s = l.useMemo(() => ({ position: t, caretConfig: { align: "custom", customOffset: n } }), [t, n]);
-    return (0, i.jsx)(o.e.Provider, { value: s, children: a });
+    return (0, i.jsx)(o.eq.Provider, { value: s, children: a });
 }
 n.d(
     t,

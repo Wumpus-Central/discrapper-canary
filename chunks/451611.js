@@ -562,7 +562,7 @@ function eF(e) {
     function d(e) {
         s(null == e || "user:explicit" === e || "user:escape" === e ? ez.i.USER_DISMISS : ez.i.AUTO_DISMISS);
     }
-    return (0, l.jsx)(eP.x, {
+    return (0, l.jsx)(eP.x0, {
         targetElementRef: t,
         shouldShow: !n,
         position: "bottom",

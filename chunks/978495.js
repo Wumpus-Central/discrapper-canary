@@ -17,6 +17,9 @@ function o(e) {
 function d(e) {
     return "type" in e && "rive" === e.type && "function" == typeof e.rive;
 }
+function c(e) {
+    return "type" in e && "animated-asset" === e.type;
+}
 n.d(
     t,
     {},
@@ -26,7 +29,7 @@ n.d(
             return "type" in e && "dynamic" === e.type && "component" in e;
         },
         Oy: function (e) {
-            return null != e && ((!!a(e) && null != e.src && s(e.src)) || l(e) || o(e) || d(e));
+            return null != e && ((!!a(e) && null != e.src && s(e.src)) || l(e) || o(e) || d(e) || c(e));
         },
         RJ: s,
         al: o,
@@ -35,6 +38,7 @@ n.d(
             let t = e.toLowerCase().split(".").pop();
             return null != t && r.includes(t);
         },
+        qY: c,
         wu: a,
     },
 );

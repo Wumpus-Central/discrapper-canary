@@ -1,4 +1,4 @@
-n.d(t, { v: () => p });
+n.d(t, { v: () => m });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -67,33 +67,49 @@ function I(e) {
           });
 }
 function p(e) {
-    let { aspectRatio: t = "16/9", ...n } = e,
-        a = (0, u.G9)(),
-        l = (0, o.Rs)(),
-        d = a.isWindowFocused?.() ?? l;
-    return null == n
-        ? null
-        : (0, i.jsx)("div", {
-              className: s()(E.container, E[`aspect-ratio-${t}`]),
-              children: (function () {
-                  if ((0, _.wu)(n)) return (0, i.jsx)(A, { ...n });
-                  if ((0, _.al)(n)) return (0, i.jsx)(f, { ...n });
-                  if ((0, _.$P)(n)) return (0, i.jsx)(h, { ...n });
-                  if ((0, _.cZ)(n)) return (0, i.jsx)(I, { ...n, isWindowFocused: d });
-                  if ((0, _.Kh)(n))
-                      return null == a.dynamicGraphicComponents
-                          ? (console.warn(
-                                "Dynamic graphic used but no dynamicGraphicComponents provided in ManaContext",
-                            ),
-                            null)
-                          : (function (e) {
-                                let { component: t, props: n, componentMap: a } = e,
-                                    s = a[t];
-                                return null == s
-                                    ? (console.warn("No component found for dynamic graphic:", t), null)
-                                    : (0, i.jsx)(r.Suspense, { fallback: null, children: (0, i.jsx)(s, { ...n }) });
-                            })({ component: n.component, props: n.props, componentMap: a.dynamicGraphicComponents });
-                  return null;
-              })(),
-          });
+    let { animation: t, fit: n = "pad", anchor: r, padColor: a, loop: s } = e;
+    return (0, i.jsx)("div", {
+        className: E.animatedAsset,
+        children: (0, i.jsx)(t, {
+            width: "100%",
+            height: "100%",
+            fit: n,
+            anchor: r,
+            padColor: a,
+            loop: s,
+            "aria-hidden": !0,
+        }),
+    });
+}
+function m(e) {
+    var t;
+    let { aspectRatio: n, ...a } = e,
+        l = (0, u.G9)(),
+        d = (0, o.Rs)(),
+        c = l.isWindowFocused?.() ?? d;
+    if (null == a) return null;
+    let m = null == n && (0, _.qY)(a) ? (t = a.animation).asset.width / t.asset.height : void 0;
+    return (0, i.jsx)("div", {
+        className: s()(E.container, null == m && E[`aspect-ratio-${n ?? "16/9"}`]),
+        style: null != m ? { aspectRatio: m } : void 0,
+        children: (function () {
+            if ((0, _.wu)(a)) return (0, i.jsx)(A, { ...a });
+            if ((0, _.al)(a)) return (0, i.jsx)(f, { ...a });
+            if ((0, _.$P)(a)) return (0, i.jsx)(h, { ...a });
+            if ((0, _.cZ)(a)) return (0, i.jsx)(I, { ...a, isWindowFocused: c });
+            if ((0, _.qY)(a)) return (0, i.jsx)(p, { ...a });
+            else if ((0, _.Kh)(a))
+                return null == l.dynamicGraphicComponents
+                    ? (console.warn("Dynamic graphic used but no dynamicGraphicComponents provided in ManaContext"),
+                      null)
+                    : (function (e) {
+                          let { component: t, props: n, componentMap: a } = e,
+                              s = a[t];
+                          return null == s
+                              ? (console.warn("No component found for dynamic graphic:", t), null)
+                              : (0, i.jsx)(r.Suspense, { fallback: null, children: (0, i.jsx)(s, { ...n }) });
+                      })({ component: a.component, props: a.props, componentMap: l.dynamicGraphicComponents });
+            return null;
+        })(),
+    });
 }

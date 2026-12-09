@@ -57,7 +57,7 @@ n.d(
                               ...D,
                               children: (0, i.jsx)(N.A, { roomWidth: a }),
                           }),
-                          (0, i.jsxs)(o.x, {
+                          (0, i.jsxs)(o.x0, {
                               shouldShow: R,
                               onRequestClose: () => {
                                   O(!1);

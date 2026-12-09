@@ -54,7 +54,7 @@ function f(e) {
 }
 function p(e) {
     let { className: t } = e,
-        r = a.useContext(l.e);
+        r = a.useContext(l.eq);
     if (null == r) throw Error("PopoverCaret must be used within a BasePopover");
     let { position: o, caretConfig: i } = r,
         p = (0, u.g)(o),

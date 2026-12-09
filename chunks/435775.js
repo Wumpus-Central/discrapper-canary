@@ -150,7 +150,7 @@ function J(e) {
             return null;
         }, [L, B, w, T, S, D]),
         G = (M ?? 0) >= 4100;
-    return (0, s.jsx)(_.x, {
+    return (0, s.jsx)(_.x0, {
         targetElementRef: a,
         shouldShow: t,
         onRequestClose: r,

@@ -73,7 +73,7 @@ n.d(
             return (0, l.jsxs)(l.Fragment, {
                 children: [
                     (0, l.jsx)("div", { children: y }),
-                    (0, l.jsx)(s.x, {
+                    (0, l.jsx)(s.x0, {
                         targetElementRef: t,
                         onRequestClose: () => n(E.i.USER_DISMISS),
                         alignmentStrategy: "edge",

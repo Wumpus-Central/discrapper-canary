@@ -18,7 +18,7 @@ t.d(
                 i.useEffect(() => {
                     if (t) return (p(), h);
                 }, [t, p, h]),
-                (0, l.jsxs)(s.x, {
+                (0, l.jsxs)(s.x0, {
                     targetElementRef: n,
                     shouldShow: t,
                     position: "bottom",
