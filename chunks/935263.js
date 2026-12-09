@@ -1,4 +1,4 @@
-i.d(e, { default: () => tj });
+i.d(e, { default: () => tE });
 var n = i(477900),
     s = i(582128),
     l = i(503698),
@@ -14,8 +14,8 @@ var n = i(477900),
     m = i(775602),
     g = i(793574),
     A = i(688810),
-    y = i(627363),
-    x = i(587895),
+    x = i(627363),
+    y = i(587895),
     R = i(590180),
     S = i(993408),
     C = i(674658),
@@ -23,9 +23,9 @@ var n = i(477900),
     T = i(97808),
     j = i(289873),
     E = i(242874),
-    N = i(635676),
-    O = i(287809),
-    v = i(562819),
+    v = i(635676),
+    N = i(287809),
+    O = i(562819),
     _ = i(215689),
     b = i(872200),
     P = i(139136),
@@ -33,14 +33,14 @@ var n = i(477900),
     k = i(842385),
     M = i(864449);
 let G = I._3.SIZE_152,
-    w = (0, v.Te)(G);
-function U(t) {
+    w = (0, O.Te)(G);
+function F(t) {
     let { responsive: e } = t;
     return !0 !== e;
 }
-function F(t) {
+function U(t) {
     let { item: e } = t,
-        i = (0, o.bG)([O.default], () => O.default.getCurrentUser()),
+        i = (0, o.bG)([N.default], () => N.default.getCurrentUser()),
         {
             avatarDecorationSrc: s,
             avatarPlaceholderSrc: l,
@@ -57,7 +57,7 @@ function D(t) {
 }
 function H(t) {
     let { item: e } = t;
-    return (0, n.jsx)("div", { className: M.pI, children: (0, n.jsx)(L.A, { frame: e, filterLayer: U }) });
+    return (0, n.jsx)("div", { className: M.pI, children: (0, n.jsx)(L.A, { frame: e, filterLayer: F }) });
 }
 function V(t) {
     let { item: e } = t;
@@ -84,7 +84,7 @@ let B = function (t) {
     let l = i?.items[0];
     switch (l?.type) {
         case a.R.AVATAR_DECORATION:
-            return (0, n.jsx)(F, { item: l });
+            return (0, n.jsx)(U, { item: l });
         case a.R.PROFILE_EFFECT:
             return (0, n.jsx)(D, { item: l });
         case a.R.NAMEPLATE:
@@ -93,7 +93,7 @@ let B = function (t) {
             return (0, n.jsx)(H, { item: l });
         default:
             return null != e.giftStyle
-                ? (0, n.jsx)(N.A, {
+                ? (0, n.jsx)(v.A, {
                       defaultAnimationState: E.oA.ACTION,
                       idleAnimationState: E.oA.LOOP,
                       className: M.l$,
@@ -103,11 +103,11 @@ let B = function (t) {
     }
 };
 var q = i(61750),
-    W = i(21161),
-    K = i(915089),
-    Y = i(769015),
-    $ = i(976860),
-    Q = i(871123),
+    K = i(21161),
+    W = i(915089),
+    $ = i(769015),
+    Q = i(976860),
+    Y = i(871123),
     J = i(192308),
     X = i(129230),
     Z = i(188275),
@@ -125,16 +125,17 @@ var ti = i(946261),
     tc = i(427262),
     tf = i(153626),
     tp = i(84740),
-    th = i(518926),
-    tm = i(920569),
-    tg = i(682901),
-    tA = i(758836),
+    th = i(352532),
+    tm = i(518926),
+    tg = i(920569),
+    tA = i(682901),
+    tx = i(758836),
     ty = i(67640),
-    tx = i(792996),
-    tR = i(368773);
-function tS(t) {
+    tR = i(792996),
+    tS = i(368773);
+function tC(t) {
     let { openedGift: e } = t,
-        { createMultipleConfettiAt: i } = s.useContext(W.x);
+        { createMultipleConfettiAt: i } = s.useContext(K.x);
     return (
         s.useEffect(() => {
             e && i(window.innerWidth / 2, window.innerHeight / 4);
@@ -142,7 +143,7 @@ function tS(t) {
         null
     );
 }
-function tC(t) {
+function tI(t) {
     let { step: e, soundId: i } = t;
     return (
         s.useEffect(() => {
@@ -153,7 +154,7 @@ function tC(t) {
         null
     );
 }
-class tI extends s.Component {
+class tT extends s.Component {
     state = {
         error: null,
         accepted: !1,
@@ -166,12 +167,12 @@ class tI extends s.Component {
     modalRef = s.createRef();
     componentDidMount() {
         let { application: t, sku: e, customGiftMessage: i, giftCode: n, emojiName: s } = this.props;
-        null == t && null != e && y.Ay.fetchApplication(e.applicationId);
+        null == t && null != e && x.Ay.fetchApplication(e.applicationId);
         let l = null != i || null != n.giftStyle,
             r = (0, S.hU)(n),
             a = null != s ? to.Ay.getURL(s) : void 0;
         (this.setState({ isCustomGift: l, isCollectiblesGift: r, emojiURL: a, opened: r }),
-            null == n.giftStyle || r || (0, tm.w)(n.giftStyle, [E.oA.ACTION, E.oA.LOOP]),
+            null == n.giftStyle || r || (0, tg.w)(n.giftStyle, [E.oA.ACTION, E.oA.LOOP]),
             this.trackStepAnalytics());
     }
     get step() {
@@ -188,48 +189,48 @@ class tI extends s.Component {
     get firstHeaderText() {
         let { isCustomGift: t, opened: e, accepted: i } = this.state,
             { giftCode: n, subscriptionPlan: s, collectiblesItemType: l } = this.props;
-        if (t && this.step === tt.frR.ERROR) return tx.intl.formatToMarkdownString(tx.t.JUvC0s, {});
+        if (t && this.step === tt.frR.ERROR) return tR.intl.formatToMarkdownString(tR.t.JUvC0s, {});
         if (this.isConfirmingPendingGiftSubscription)
-            return tx.intl.formatToPlainString(ty.default.lhj054, { name: tc.Ay.getName(O.default.getUser(n.userId)) });
+            return tR.intl.formatToPlainString(ty.default.lhj054, { name: tc.Ay.getName(N.default.getUser(n.userId)) });
         if (t && !i)
             if (!e)
-                return tx.intl.formatToPlainString(tx.t.xHzRub, {
-                    recipientDisplayName: tc.Ay.getName(O.default.getCurrentUser()),
+                return tR.intl.formatToPlainString(tR.t.xHzRub, {
+                    recipientDisplayName: tc.Ay.getName(N.default.getCurrentUser()),
                 });
             else {
-                let t = O.default.getUser(n.userId),
+                let t = N.default.getUser(n.userId),
                     e = tc.Ay.getName(t);
                 if (null != l)
                     switch (l) {
                         case a.R.AVATAR_DECORATION:
-                            return tx.intl.formatToPlainString(tx.t.SKduyh, { sender: e });
+                            return tR.intl.formatToPlainString(tR.t.SKduyh, { sender: e });
                         case a.R.PROFILE_EFFECT:
-                            return tx.intl.formatToPlainString(tx.t["1w42T2"], { sender: e });
+                            return tR.intl.formatToPlainString(tR.t["1w42T2"], { sender: e });
                         case a.R.NAMEPLATE:
-                            return tx.intl.formatToPlainString(tx.t.vFiQlU, { sender: e });
+                            return tR.intl.formatToPlainString(tR.t.vFiQlU, { sender: e });
                         case a.R.PROFILE_FRAME:
-                            return tx.intl.formatToPlainString(tx.t["UH/EQL"], { sender: e });
+                            return tR.intl.formatToPlainString(tR.t["UH/EQL"], { sender: e });
                         default:
-                            return tx.intl.formatToPlainString(tx.t.U4Ko2y, { sender: e });
+                            return tR.intl.formatToPlainString(tR.t.U4Ko2y, { sender: e });
                     }
-                return s?.interval === tg.WT.MONTH && s.intervalCount > 1
-                    ? tx.intl.formatToPlainString(ty.default.E7QYGI, { sender: e, intervalCount: s.intervalCount })
-                    : tx.intl.formatToPlainString(tx.t["0UR0u4"], {
+                return s?.interval === tA.WT.MONTH && s.intervalCount > 1
+                    ? tR.intl.formatToPlainString(ty.default.E7QYGI, { sender: e, intervalCount: s.intervalCount })
+                    : tR.intl.formatToPlainString(tR.t["0UR0u4"], {
                           sender: e,
                           timeInterval:
-                              s?.interval === tg.WT.MONTH ? tx.intl.string(tx.t.FPybU7) : tx.intl.string(tx.t.tfqrhj),
+                              s?.interval === tA.WT.MONTH ? tR.intl.string(tR.t.FPybU7) : tR.intl.string(tR.t.tfqrhj),
                       });
             }
         return null == this.props.sku ? null : (0, tu.n$)(this.step, this.props.giftCode, this.props.sku);
     }
     get secondHeaderText() {
         let { isCustomGift: t, opened: e, accepted: i } = this.state,
-            { giftCode: n, subscriptionPlan: s } = this.props;
-        if (this.isConfirmingPendingGiftSubscription && null != s)
-            return tx.intl.string(s.interval === tg.WT.MONTH ? ty.default.p3wUY4 : ty.default.RdrnRc);
+            { giftCode: s, subscriptionPlan: l } = this.props;
+        if (this.isConfirmingPendingGiftSubscription && null != l)
+            return (0, n.jsx)(th._, { renews: s.giftSubscriptionAgreement?.renews, interval: l.interval });
         if (!t || i || e) return null;
-        let l = O.default.getUser(n.userId);
-        return tx.intl.formatToPlainString(tx.t.DDO4Wz, { sender: tc.Ay.getName(l) });
+        let r = N.default.getUser(s.userId);
+        return tR.intl.formatToPlainString(tR.t.DDO4Wz, { sender: tc.Ay.getName(r) });
     }
     get bodyText() {
         let { sku: t, accepting: e, libraryApplication: i, subscriptionPlan: n } = this.props;
@@ -238,7 +239,7 @@ class tI extends s.Component {
         return (!a && r) || this.isConfirmingPendingGiftSubscription
             ? null
             : this.step === tt.frR.SUCCESS && (0, tf.mn)(this.props.giftCode)
-              ? tx.intl.string(ty.default.fdrOGN)
+              ? tR.intl.string(ty.default.fdrOGN)
               : (0, tu.e_)({
                     step: this.step,
                     sku: t,
@@ -287,7 +288,7 @@ class tI extends s.Component {
     };
     handleGoToLibrary = () => {
         let { onClose: t, libraryApplication: e } = this.props;
-        ((0, $.pX)(tt.BVt.APPLICATION_LIBRARY, { state: { applicationId: null != e ? e.id : void 0 } }), t());
+        ((0, Q.pX)(tt.BVt.APPLICATION_LIBRARY, { state: { applicationId: null != e ? e.id : void 0 } }), t());
     };
     getDefaultAnimationStatus = () => (this.step === tt.frR.OPEN ? E.oA.IDLE : E.oA.ACTION);
     getIdleAnimationStatus = () => {
@@ -300,7 +301,7 @@ class tI extends s.Component {
             to_step: this.step,
             location_stack: l,
             has_custom_message: r,
-            is_custom_message_edited: r && e !== tx.intl.string(tx.t.ZkOo1U),
+            is_custom_message_edited: r && e !== tR.intl.string(tR.t.ZkOo1U),
             gift_style: t.giftStyle,
             gift_code: t.code,
             emoji_name: i,
@@ -323,13 +324,13 @@ class tI extends s.Component {
                 onComplete: m,
                 customGiftMessage: g,
                 emojiName: A,
-                soundId: y,
+                soundId: x,
             } = this.props,
-            x = O.default.getUser(a.userId),
+            y = N.default.getUser(a.userId),
             { isCustomGift: R, isCollectiblesGift: S, accepted: C, opened: I, emojiURL: T } = this.state,
-            j = O.default.getCurrentUser(),
+            j = N.default.getCurrentUser(),
             E = this.step === tt.frR.ERROR,
-            v = a?.userId != null && null != j && j?.id != null && a.userId === j.id;
+            O = a?.userId != null && null != j && j?.id != null && a.userId === j.id;
         switch (this.step) {
             case tt.frR.ERROR:
                 m?.(a, !1);
@@ -344,35 +345,35 @@ class tI extends s.Component {
                     "data-migration-pending": !0,
                     transitionState: p,
                     size: u.rI.SMALL,
-                    className: tR.yl,
+                    className: tS.yl,
                     "aria-labelledby": o,
                     parentComponent: "GiftCodeModal",
                     children: [
                         null != a.giftStyle &&
                             !R &&
                             !S &&
-                            (0, n.jsx)(N.A, {
+                            (0, n.jsx)(v.A, {
                                 defaultAnimationState: this.getDefaultAnimationStatus(),
                                 idleAnimationState: this.getIdleAnimationStatus(),
                                 giftStyle: a.giftStyle,
-                                className: tR.C9,
+                                className: tS.C9,
                             }),
-                        !R && (0, n.jsx)("div", { className: tR.Dv }),
-                        !S && (0, n.jsx)(u.s_, { "data-migration-pending": !0, onClick: l, className: tR.b }),
+                        !R && (0, n.jsx)("div", { className: tS.Dv }),
+                        !S && (0, n.jsx)(u.s_, { "data-migration-pending": !0, onClick: l, className: tS.b }),
                         (0, n.jsxs)(u.$m, {
                             "data-migration-pending": !0,
-                            className: r()({ [tR.Qs]: !R, [tR.Fl]: R }),
+                            className: r()({ [tS.Qs]: !R, [tS.Fl]: R }),
                             children: [
                                 !S && (null == a.giftStyle || (R && C))
-                                    ? (0, n.jsx)(Y.A, { size: Y.M.LARGE, game: t, skuId: a.skuId })
+                                    ? (0, n.jsx)($.A, { size: $.M.LARGE, game: t, skuId: a.skuId })
                                     : null,
                                 (0, n.jsxs)(d.D, {
                                     id: o,
-                                    className: r()({ [tR.Ry]: R && !C, [tR.wx]: !R || C }),
+                                    className: r()({ [tS.Ry]: R && !C, [tS.wx]: !R || C }),
                                     variant: "heading-xs/semibold",
                                     children: [
                                         (0, n.jsx)("div", {
-                                            className: r()({ [tR.Qw]: R }),
+                                            className: r()({ [tS.Qw]: R }),
                                             children: this.firstHeaderText,
                                         }),
                                         (0, n.jsx)("div", { children: this.secondHeaderText }),
@@ -380,7 +381,7 @@ class tI extends s.Component {
                                 }),
                                 !(R && !C) &&
                                     (0, n.jsx)(c.E, {
-                                        className: tR.rf,
+                                        className: tS.rf,
                                         variant: "body-sm/normal",
                                         children: this.bodyText,
                                     }),
@@ -389,16 +390,16 @@ class tI extends s.Component {
                                     null != a.giftStyle &&
                                     !C &&
                                     !E &&
-                                    (0, n.jsx)(N.A, {
+                                    (0, n.jsx)(v.A, {
                                         defaultAnimationState: this.getDefaultAnimationStatus(),
                                         idleAnimationState: this.getIdleAnimationStatus(),
-                                        className: tR.l$,
+                                        className: tS.l$,
                                         giftStyle: a.giftStyle,
                                     }),
                                 this.state.opened && !E && S && (0, n.jsx)(B, { giftCode: a }),
                                 E &&
                                     (0, n.jsx)(c.E, {
-                                        className: tR.rf,
+                                        className: tS.rf,
                                         variant: "body-md/normal",
                                         children: this.errorMessage,
                                     }),
@@ -408,16 +409,16 @@ class tI extends s.Component {
                                     !E &&
                                     null != g &&
                                     "" !== g &&
-                                    !v &&
+                                    !O &&
                                     (0, n.jsxs)(n.Fragment, {
                                         children: [
                                             (0, n.jsx)(d.D, {
                                                 id: o,
                                                 variant: "heading-sm/semibold",
-                                                children: tx.intl.format(tx.t.DDO4Wz, { sender: tc.Ay.getName(x) }),
+                                                children: tR.intl.format(tR.t.DDO4Wz, { sender: tc.Ay.getName(y) }),
                                             }),
                                             (0, n.jsx)(c.E, {
-                                                className: tR.$B,
+                                                className: tS.$B,
                                                 variant: "body-md/semibold",
                                                 children: g,
                                             }),
@@ -442,17 +443,17 @@ class tI extends s.Component {
                     !e &&
                     I &&
                     (null == A || null == T
-                        ? (0, n.jsx)(tS, { openedGift: !0 })
-                        : (0, n.jsx)(th.A, { confettiTarget: this.modalRef.current, emojiURL: T })),
-                !C && !e && I && null != y && (0, n.jsx)(tC, { soundId: y, step: this.step }),
+                        ? (0, n.jsx)(tC, { openedGift: !0 })
+                        : (0, n.jsx)(tm.A, { confettiTarget: this.modalRef.current, emojiURL: T })),
+                !C && !e && I && null != x && (0, n.jsx)(tI, { soundId: x, step: this.step }),
             ],
         });
     }
 }
-let tT = o.Ay.connectStores([tl.A, ta.A, x.A, ts.A, tr.A, m.Ay, R.A], (t) => {
+let tj = o.Ay.connectStores([tl.A, ta.A, y.A, ts.A, tr.A, m.Ay, R.A], (t) => {
         let { giftCode: e } = t,
             i = ta.A.get(e.skuId),
-            n = null != i ? x.A.getApplication(i.applicationId) : null,
+            n = null != i ? y.A.getApplication(i.applicationId) : null,
             s = m.Ay.useReducedMotion;
         return {
             sku: i,
@@ -476,7 +477,7 @@ let tT = o.Ay.connectStores([tl.A, ta.A, x.A, ts.A, tr.A, m.Ay, R.A], (t) => {
                 emojiName: c,
                 soundId: f,
             } = t,
-            h = null != l && (0, Q.bF)(l);
+            h = null != l && (0, Y.bF)(l);
         return (s.useEffect(() => {
             if (h) {
                 (((t) => {
@@ -551,18 +552,18 @@ let tT = o.Ay.connectStores([tl.A, ta.A, x.A, ts.A, tr.A, m.Ay, R.A], (t) => {
         }, [l, h, a, o, r, u, d, c, f, e]),
         h)
             ? null
-            : (0, n.jsx)(tI, { ...t });
+            : (0, n.jsx)(tT, { ...t });
     }),
-    tj = function (t) {
+    tE = function (t) {
         let { channelContext: e, code: i, customGiftMessage: s, emojiName: l, soundId: r, onClose: a, ...u } = t,
-            d = (0, K.GV)(),
+            d = (0, W.GV)(),
             c = (0, o.bG)([ts.A], () => ts.A.get(i)),
             { analyticsLocations: f } = (0, A.Ay)(g.A.GIFT_CODE_MODAL),
             { product: p } = (0, C.q)(c?.skuId, !0),
             { isResolvingAgreement: h } = (0, tp.A)(c);
         return null == c
             ? null
-            : (0, n.jsx)(tT, {
+            : (0, n.jsx)(tj, {
                   ...u,
                   customGiftMessage: s,
                   channelContext: e,
@@ -577,7 +578,7 @@ let tT = o.Ay.connectStores([tl.A, ta.A, x.A, ts.A, tr.A, m.Ay, R.A], (t) => {
                   onAccept:
                       null != p
                           ? () => {
-                                (a(), (0, q.A)({ product: p, analyticsLocations: f, purchaseType: tA.gs.GIFT }));
+                                (a(), (0, q.A)({ product: p, analyticsLocations: f, purchaseType: tx.gs.GIFT }));
                             }
                           : void 0,
               });
