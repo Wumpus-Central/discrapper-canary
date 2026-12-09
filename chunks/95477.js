@@ -68,11 +68,13 @@ function b(e) {
 }
 function D(e) {
     let { onClick: t, disabled: n } = e,
-        { i18n: r } = (0, g.G9)();
+        { i18n: a } = (0, g.G9)(),
+        s = r.useContext(A._);
     return (0, i.jsx)(u.D, {
         className: y.clearButton,
         onClick: n ? void 0 : t,
-        "aria-label": r.TEXT_INPUT_CLEAR,
+        "aria-label": a.TEXT_INPUT_CLEAR,
+        "aria-describedby": s?.labelId,
         "aria-disabled": n,
         tabIndex: n ? -1 : 0,
         children: (0, i.jsx)(h.CircleXIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
