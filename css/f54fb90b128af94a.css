@@ -1,0 +1,61 @@
+.body_iHks5K,
+.root_iHks5K {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text
+}
+
+.screenshotFrame_iHks5K {
+    background: var(--background-base-lower);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: center;
+    padding: var(--space-12)
+}
+
+.screenshot_iHks5K {
+    border-radius: var(--radius-sm);
+    display: block;
+    max-height: 240px;
+    max-width: 100%;
+    -o-object-fit: contain;
+    object-fit: contain
+}
+
+.list_iHks5K {
+    align-items: baseline;
+    -moz-column-gap: var(--space-16);
+    column-gap: var(--space-16);
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin: 0;
+    row-gap: var(--space-10)
+}
+
+.row_iHks5K {
+    display: contents
+}
+
+.term_iHks5K {
+    margin: 0
+}
+
+.description_iHks5K {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.code_iHks5K {
+    background: var(--background-mod-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    padding: var(--space-6) var(--space-8);
+    white-space: pre-wrap;
+    width: 100%;
+    word-break: break-all
+}
+
+/*# sourceMappingURL=f54fb90b128af94a.css.map*/

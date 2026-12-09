@@ -9,9 +9,9 @@ var l = n(284009),
     c = n(323350),
     d = n(35277),
     h = n(339200);
-let m =
+let f =
         /(@[^@#]+(?:#0|#\d{4}))|(@[^\s\t@#:]+)(?=[\s\t@:])|(:[a-zA-Z0-9_~]+:)|(#"(?:\\\\|\\"|(?!")[^\\])+")|(#[^\s\t@#:]+(?=[\s\t@#:]))/g,
-    f = new Set([
+    m = new Set([
         "emoji",
         "customEmoji",
         "textMention",
@@ -28,46 +28,46 @@ let m =
     g = new Set(["gameMentionInput", "timestampMentionInput"]),
     x = new Set(["line", "blockQuote"]),
     S = new Set(["applicationCommandOption"]);
-function y(e, t, n) {
+function E(e, t, n) {
     let l = h.VW.areStylesDisabled(e);
     for (let i of h.VW.blocks(e))
-        if (x.has(i[0].type)) l ? C(e, i, !0, null) : E(e, i, t, n);
+        if (x.has(i[0].type)) l ? A(e, i, !0, null) : y(e, i, t, n);
         else {
             let [r, s] = i;
             for (let i = r.children.length - 1; i >= 0; i--) {
                 let a = r.children[i];
                 if (!h.l5.isText(a) && S.has(a.type)) {
                     let r = [a, h.PW.child(s, i)];
-                    l ? C(e, r, !0, null) : E(e, r, t, n);
+                    l ? A(e, r, !0, null) : y(e, r, t, n);
                 }
             }
         }
 }
-function E(e, t, n, l) {
+function y(e, t, n, l) {
     let r = "line" === t[0].type && t[0].codeBlockState?.isInCodeBlock === !0,
         s = h.cv.markdown(t[0], n);
-    (C(e, t, r, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n))),
+    (A(e, t, r, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n))),
         !r &&
             ((function (e, t, n, l, r) {
                 let [s, o] = t,
                     u = !1,
                     c = b(e, o);
-                for (let f = s.children.length - 1; f >= 0; f--) {
+                for (let m = s.children.length - 1; m >= 0; m--) {
                     let p,
-                        g = s.children[f];
+                        g = s.children[m];
                     if (!h.l5.isText(g)) continue;
-                    let x = h.PW.child(o, f),
+                    let x = h.PW.child(o, m),
                         S = [];
-                    for (m.lastIndex = 0; null != (p = m.exec(g.text));) {
+                    for (f.lastIndex = 0; null != (p = f.exec(g.text));) {
                         if (0 !== p.index && null == g.text.charAt(p.index - 1).match(/(\t|\s)/)) {
-                            m.lastIndex = p.index + 1;
+                            f.lastIndex = p.index + 1;
                             continue;
                         }
-                        if (N(c, { path: x, offset: p.index }, r)) continue;
+                        if (v(c, { path: x, offset: p.index }, r)) continue;
                         let i = (0, a.p)(p[0], n, l);
-                        null != i && v(e, l, t[0], i)
+                        null != i && N(e, l, t[0], i)
                             ? S.push({ index: p.index, length: p[0].length, node: i })
-                            : (m.lastIndex = p.index + 1);
+                            : (f.lastIndex = p.index + 1);
                     }
                     for (let t of S.reverse())
                         ((function (e, t, n, l, r) {
@@ -83,14 +83,14 @@ function E(e, t, n, l) {
                                     "Failed to find valid end position for raw mention replace",
                                 ),
                                 d.b.textToVoid(e, r, { anchor: o, focus: u }));
-                        })(e, [g, h.PW.child(o, f)], t.index, t.length, t.node),
+                        })(e, [g, h.PW.child(o, m)], t.index, t.length, t.node),
                             (u = !0));
                 }
                 return u;
             })(e, t, n, l, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n))),
-            A(e, t, l, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n)))));
+            C(e, t, l, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n)))));
 }
-function C(e, t, n, l) {
+function A(e, t, n, l) {
     let [i, r] = t,
         s = !1,
         a = n || null == l ? null : b(e, r);
@@ -115,15 +115,16 @@ function C(e, t, n, l) {
                 (d.b.voidToText(e, (0, c.IQ)(n, { mode: "plain", preventEmojiSurrogates: !0 }), l), (s = !0));
             }
         } else if (h.cv.isElement(o) && e.isVoid(o)) {
+            if ("hostInlineVoid" === o.type && !0 === o.atomic) continue;
             let i = h.PW.child(r, t),
                 u = { path: h.PW.child(i, 0), offset: 0 };
-            (n || (null != l && N(a, u, l))) &&
+            (n || (null != l && v(a, u, l))) &&
                 (d.b.voidToText(e, (0, c.IQ)(o, { mode: "plain", preventEmojiSurrogates: !0 }), i), (s = !0));
         }
     }
     return s;
 }
-function A(e, t, n, l) {
+function C(e, t, n, l) {
     let i = t[1],
         r = !1,
         s = [...l.entries].reverse(),
@@ -131,10 +132,10 @@ function A(e, t, n, l) {
         o = a.includes('#"');
     for (let c = 0; c < s.length; c++) {
         let h,
-            m = s[c],
-            f = s[c + 1];
-        if (null != f && f.text.endsWith("\\") && m.start === f.start + f.text.length) continue;
-        switch (m.attributes[0]) {
+            f = s[c],
+            m = s[c + 1];
+        if (null != m && m.text.endsWith("\\") && f.start === m.start + m.text.length) continue;
+        switch (f.attributes[0]) {
             case "emoji":
                 if (
                     o &&
@@ -147,16 +148,16 @@ function A(e, t, n, l) {
                             if ("\\" === i[e]) e++;
                             else if ('"' === i[e]) return !1;
                         return !0;
-                    })(a, m.start)
+                    })(a, f.start)
                 )
                     continue;
                 h = {
                     type: "emoji",
                     emoji: {
-                        name: m.data.name,
-                        src: m.data.src,
-                        surrogate: m.data.surrogate,
-                        jumboable: !0 === m.data.jumboable,
+                        name: f.data.name,
+                        src: f.data.src,
+                        surrogate: f.data.surrogate,
+                        jumboable: !0 === f.data.jumboable,
                     },
                     children: [{ text: "" }],
                 };
@@ -165,47 +166,47 @@ function A(e, t, n, l) {
                 h = {
                     type: "customEmoji",
                     emoji: {
-                        emojiId: m.data.emojiId,
-                        name: m.data.name,
-                        animated: m.data.animated,
-                        jumboable: !0 === m.data.jumboable,
+                        emojiId: f.data.emojiId,
+                        name: f.data.name,
+                        animated: f.data.animated,
+                        jumboable: !0 === f.data.jumboable,
                     },
                     children: [{ text: "" }],
                 };
                 break;
             case "textMention":
-                h = { type: "textMention", name: m.data.text, children: [{ text: "" }] };
+                h = { type: "textMention", name: f.data.text, children: [{ text: "" }] };
                 break;
             case "mention":
-                h = { type: "userMention", userId: m.data.id, children: [{ text: "" }] };
+                h = { type: "userMention", userId: f.data.id, children: [{ text: "" }] };
                 break;
             case "roleMention":
-                h = { type: "roleMention", roleId: m.data.id, children: [{ text: "" }] };
+                h = { type: "roleMention", roleId: f.data.id, children: [{ text: "" }] };
                 break;
             case "channelMention":
-                h = { type: "channelMention", channelId: m.data.id, children: [{ text: "" }] };
+                h = { type: "channelMention", channelId: f.data.id, children: [{ text: "" }] };
                 break;
             case "staticRouteLink":
-                h = { type: "staticRouteLink", id: m.data.id, itemId: m.data.itemId, children: [{ text: "" }] };
+                h = { type: "staticRouteLink", id: f.data.id, itemId: f.data.itemId, children: [{ text: "" }] };
                 break;
             case "soundboard":
-                h = { type: "soundboard", guildId: m.data.guildId, soundId: m.data.soundId, children: [{ text: "" }] };
+                h = { type: "soundboard", guildId: f.data.guildId, soundId: f.data.soundId, children: [{ text: "" }] };
                 break;
             case "timestamp":
-                h = { type: "timestamp", parsed: m.data, children: [{ text: "" }] };
+                h = { type: "timestamp", parsed: f.data, children: [{ text: "" }] };
                 break;
             case "gameMention":
-                h = { type: "gameMention", gameId: m.data.id, children: [{ text: "" }] };
+                h = { type: "gameMention", gameId: f.data.id, children: [{ text: "" }] };
                 break;
             case "timestampMentionInput":
-                h = { type: "timestampMentionInput", children: [{ text: m.data.content }] };
+                h = { type: "timestampMentionInput", children: [{ text: f.data.content }] };
                 break;
             default:
                 continue;
         }
-        if (!v(e, n, t[0], h)) continue;
-        let p = (0, u.Q)(e, i, l.serializedChildren, m.start),
-            g = (0, u.Q)(e, i, l.serializedChildren, m.start + m.text.length);
+        if (!N(e, n, t[0], h)) continue;
+        let p = (0, u.Q)(e, i, l.serializedChildren, f.start),
+            g = (0, u.Q)(e, i, l.serializedChildren, f.start + f.text.length);
         (d.b.textToVoid(e, h, { anchor: p, focus: g }), (r = !0));
     }
     return r;
@@ -220,7 +221,7 @@ function b(e, t) {
     for (let [e, t] of l) (n.set(I(t), i), (i += h.l5.isText(e) ? e.text.length : 1));
     return n;
 }
-function N(e, t, n) {
+function v(e, t, n) {
     if (null == e) return !1;
     let l = e.get(I(t.path));
     if (null != l) l += t.offset;
@@ -237,7 +238,7 @@ function N(e, t, n) {
     }
     return !1;
 }
-function v(e, t, n, l) {
+function N(e, t, n, l) {
     if (e.chatInputType.markdown?.disableMentions === !0 && p.has(l.type)) return !1;
     if ("applicationCommandOption" !== n.type) return !0;
     switch (n.optionType) {
@@ -267,8 +268,8 @@ n.d(
     {
         Ay: function (e, t, n) {
             let { isInline: l, isVoid: i, onChange: r } = e;
-            ((e.isVoid = (e) => !!f.has(e.type) || i(e)),
-                (e.isInline = (e) => !!(f.has(e.type) || g.has(e.type)) || l(e)));
+            ((e.isVoid = (e) => !!m.has(e.type) || i(e)),
+                (e.isInline = (e) => !!(m.has(e.type) || g.has(e.type)) || l(e)));
             let s = null,
                 a = !0;
             return (
@@ -276,7 +277,7 @@ n.d(
                     let l = h.VW.richValue(e);
                     ((l !== s || e.previewMarkdown !== a) &&
                         (o.o.withMergedEntry(e, () => {
-                            h.VW.withoutNormalizing(e, () => y(e, t, n));
+                            h.VW.withoutNormalizing(e, () => E(e, t, n));
                         }),
                         (s = l),
                         (a = e.previewMarkdown)),
@@ -285,7 +286,7 @@ n.d(
                 e
             );
         },
-        eF: y,
-        lE: A,
+        eF: E,
+        lE: C,
     },
 );
