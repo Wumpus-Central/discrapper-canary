@@ -4,8 +4,8 @@ var l = n(477900),
     i = n(855986),
     a = n(265872),
     s = n(663341),
-    u = n(189252),
-    o = n(793322),
+    o = n(189252),
+    u = n(793322),
     c = n(174768),
     d = n(309010),
     f = n(253400),
@@ -58,8 +58,8 @@ var l = n(477900),
     ei = n(575926),
     ea = n(5180),
     es = n(682163),
-    eu = n(514179),
-    eo = n(365571),
+    eo = n(514179),
+    eu = n(365571),
     ec = n(616356),
     ed = n(470710),
     ef = n(734057),
@@ -92,7 +92,7 @@ let eR = {
     [eA.VV.CONJURE_PROJECT]: S.MagicWandIcon,
     [eA.VV.GAME_SHOP]: A.ShopIcon,
     [eA.VV.GUILD_SHOP]: ei.A,
-    [eA.VV.ROLE_SUBSCRIPTIONS]: eu.A,
+    [eA.VV.ROLE_SUBSCRIPTIONS]: eo.A,
     [eA.VV.MEMBER_APPLICATIONS]: w.GroupIcon,
     [eA.VV.MEMBER_SAFETY]: w.GroupIcon,
     [eA.VV.GUILD_HOME]: T.SignPostIcon,
@@ -124,8 +124,8 @@ let ej = r.memo(function (e) {
             tab: t,
             isActive: a,
             isOnlyTab: s,
-            isExiting: u,
-            isConnectedVoiceChannel: o,
+            isExiting: o,
+            isConnectedVoiceChannel: u,
             registerTabNode: c,
             onDragStart: d,
             onDragMove: f,
@@ -174,16 +174,16 @@ let ej = r.memo(function (e) {
         ),
         en = r.useCallback(
             (e) => {
-                u || s || (0, eC.f5)(t.id, e);
+                o || s || (0, eC.f5)(t.id, e);
             },
-            [u, s, t.id],
+            [o, s, t.id],
         );
     r.useEffect(() => {
-        if (!u) return;
+        if (!o) return;
         if (b) return void p(t.id);
         let e = setTimeout(() => p(t.id), 150);
         return () => clearTimeout(e);
-    }, [u, b, p, t.id]);
+    }, [o, b, p, t.id]);
     let er = r.useCallback((e) => {
             1 === e.button && e.preventDefault();
         }, []),
@@ -193,7 +193,7 @@ let ej = r.memo(function (e) {
             },
             [en],
         ),
-        [eu, eA] = r.useState(!1),
+        [eo, eA] = r.useState(!1),
         ej = r.useCallback(
             (e, t) => {
                 (eA(!0), d(e, t));
@@ -210,45 +210,45 @@ let ej = r.memo(function (e) {
             let { itemId: t, onDragStart: n, onDragMove: l, onDragEnd: i } = e,
                 a = r.useRef(null),
                 s = r.useRef(null),
-                u = r.useRef({ itemId: t, onDragStart: n, onDragMove: l, onDragEnd: i });
+                o = r.useRef({ itemId: t, onDragStart: n, onDragMove: l, onDragEnd: i });
             r.useLayoutEffect(() => {
-                u.current = { itemId: t, onDragStart: n, onDragMove: l, onDragEnd: i };
+                o.current = { itemId: t, onDragStart: n, onDragMove: l, onDragEnd: i };
             });
-            let o = r.useCallback((e) => {
+            let u = r.useCallback((e) => {
                     let t = s.current;
-                    null != t && ((s.current = null), t.listeners.abort(), t.dragging && u.current.onDragEnd(e));
+                    null != t && ((s.current = null), t.listeners.abort(), t.dragging && o.current.onDragEnd(e));
                 }, []),
                 c = r.useCallback(
                     (e) => {
                         let t = s.current;
                         if (null == t || t.pointerId !== e.pointerId) return;
-                        if ((1 & e.buttons) == 0) return void o(0 !== e.buttons);
-                        let { itemId: n, onDragStart: l, onDragMove: r } = u.current;
+                        if ((1 & e.buttons) == 0) return void u(0 !== e.buttons);
+                        let { itemId: n, onDragStart: l, onDragMove: r } = o.current;
                         if (!t.dragging) {
                             if (3 > Math.hypot(e.clientX - t.startX, e.clientY - t.startY)) return;
                             ((t.dragging = !0), a.current?.setPointerCapture(e.pointerId), l(n, t.startX));
                         }
                         (e.preventDefault(), r(n, e.clientX));
                     },
-                    [o],
+                    [u],
                 ),
                 d = r.useCallback(
                     (e) => {
-                        s.current?.pointerId === e.pointerId && o(0 === e.button);
+                        s.current?.pointerId === e.pointerId && u(0 === e.button);
                     },
-                    [o],
+                    [u],
                 ),
                 f = r.useCallback(
                     (e) => {
-                        s.current?.pointerId === e.pointerId && o(!1);
+                        s.current?.pointerId === e.pointerId && u(!1);
                     },
-                    [o],
+                    [u],
                 ),
-                h = r.useCallback(() => o(!1), [o]),
+                h = r.useCallback(() => u(!1), [u]),
                 g = r.useCallback(
                     (e) => {
                         if (0 !== e.button) return;
-                        o(!1);
+                        u(!1);
                         let t = new AbortController(),
                             { signal: n } = t;
                         (window.addEventListener("pointermove", c, { signal: n }),
@@ -264,7 +264,7 @@ let ej = r.memo(function (e) {
                                 listeners: t,
                             }));
                     },
-                    [o, c, d, f, h],
+                    [u, c, d, f, h],
                 );
             return (r.useEffect(() => h, [h]), { nodeRef: a, handlePointerDown: g });
         })({ itemId: t.id, onDragStart: ej, onDragMove: f, onDragEnd: eT }),
@@ -299,11 +299,11 @@ let ej = r.memo(function (e) {
         eO = r.useRef(!1);
     r.useLayoutEffect(() => {
         let e = eD.current;
-        u &&
+        o &&
             null != e &&
             (e.contains(document.activeElement) || (eO.current && document.activeElement === document.body)) &&
             eM(e.parentElement);
-    }, [u, eD]);
+    }, [o, eD]);
     let {
             mentionCount: eG,
             isLowImportanceMention: eV,
@@ -345,8 +345,8 @@ let ej = r.memo(function (e) {
         ),
         e$ = (0, i.bG)(
             [ed.A],
-            () => (o && "channel" === t.kind && ed.A.isCallActive(t.channelId) ? ed.A.getMessageId(t.channelId) : null),
-            [o, t],
+            () => (u && "channel" === t.kind && ed.A.isCallActive(t.channelId) ? ed.A.getMessageId(t.channelId) : null),
+            [u, t],
         ),
         eH = null;
     if ("route" === t.kind && null == k) {
@@ -366,7 +366,7 @@ let ej = r.memo(function (e) {
         null != e && (eH = (0, l.jsx)("img", { className: ev.ro, src: e, alt: "", "aria-hidden": !0, draggable: !1 }));
     }
     let eq = null;
-    o && null != E && E.isPrivate()
+    u && null != E && E.isPrivate()
         ? (eq = eF ? B.ScreenArrowIcon : z.VoiceNormalIcon)
         : "channel" === t.kind && null != k && null != E
           ? (eq = (0, el.gU)(E, null, { stream: eF }))
@@ -381,7 +381,7 @@ let ej = r.memo(function (e) {
                       isOngoingCall: null != e$,
                   })
                 : P,
-            o ? eE.intl.string(eE.t["LV+CXH"]) : null,
+            u ? eE.intl.string(eE.t["LV+CXH"]) : null,
             eF ? eE.intl.string(eE.t.dI3q4h) : null,
             ez ? eE.intl.string(eE.t.NcD0yW) : null,
         ]
@@ -447,7 +447,7 @@ let ej = r.memo(function (e) {
             className: I()(ev.Mf, {
                 [ev.yR]: a,
                 [ev.MY]: C,
-                [ev.nE]: u,
+                [ev.nE]: o,
                 [ev.y7]: t.pinned,
                 [ev.Z5]: !a && (eG > 0 || eB),
                 [ev.zL]: null != eW,
@@ -460,10 +460,11 @@ let ej = r.memo(function (e) {
                     position: "bottom",
                     text: eY,
                     delay: 500,
-                    shouldShow: !eu && !u,
+                    shouldShow: !eo && !o,
                     ariaHidden: eY === P,
                     children: (0, l.jsx)(H.D, {
                         className: ev.eg,
+                        focusProps: { offset: 4 },
                         onPointerDown: _,
                         onMouseDown: er,
                         onMouseUp: er,
@@ -487,7 +488,7 @@ let ej = r.memo(function (e) {
                                                     (0, l.jsx)(eq, {
                                                         size: "xs",
                                                         color: "currentColor",
-                                                        className: I()(ev.j1, { [ev.Av]: o }),
+                                                        className: I()(ev.j1, { [ev.Av]: u }),
                                                     }),
                                                 (0, l.jsx)(Y.E, {
                                                     variant: "body-sm/medium",
@@ -517,12 +518,12 @@ let ej = r.memo(function (e) {
                                         : x.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css,
                                 }),
                             }),
-                        o && null != E && E.isGuildVocal() && 0 === eG && !ez && !eB && (0, l.jsx)(eS, { channel: E }),
+                        u && null != E && E.isGuildVocal() && 0 === eG && !ez && !eB && (0, l.jsx)(eS, { channel: E }),
                         null != e$ &&
                             0 === eG &&
                             !ez &&
                             !eB &&
-                            (0, l.jsx)(eo.A, { callMessageId: e$, className: ev.XE }),
+                            (0, l.jsx)(eu.A, { callMessageId: e$, className: ev.XE }),
                         eW,
                     ],
                 }),
@@ -544,19 +545,19 @@ var eT = n(621466),
 function eF(e) {
     let { targetElementRef: t, suppressed: n, onOpenNewTab: i } = e,
         [a, s] = (0, eB.kn)([eD.M.CHANNEL_TABS_UPSELL_POPOVER]),
-        u = r.useId(),
-        o = a === eD.M.CHANNEL_TABS_UPSELL_POPOVER,
+        o = r.useId(),
+        u = a === eD.M.CHANNEL_TABS_UPSELL_POPOVER,
         c = r.useEffectEvent((e) => {
             let n = t.current;
             null != n && (0, eT.vq)(e.target, Node) && n.contains(e.target) && s(ez.i.TAKE_ACTION);
         });
     if (
         (r.useEffect(() => {
-            if (!o) return;
+            if (!u) return;
             let e = t.current?.ownerDocument ?? document;
             return (e.addEventListener("click", c, !0), () => e.removeEventListener("click", c, !0));
-        }, [o, t]),
-        !o)
+        }, [u, t]),
+        !u)
     )
         return null;
     function d(e) {
@@ -570,7 +571,7 @@ function eF(e) {
         children: (0, l.jsxs)(eO.s, {
             className: eU.vk,
             "aria-label": eE.intl.string(eE.t.GR7NIF),
-            "aria-describedby": u,
+            "aria-describedby": o,
             onClick: function () {
                 (s(ez.i.TAKE_ACTION), i());
             },
@@ -589,7 +590,7 @@ function eF(e) {
                         }),
                         (0, l.jsx)(eV.D, { variant: "heading-sm/semibold", children: eE.intl.string(eE.t.lJzCAB) }),
                         (0, l.jsx)(Y.E, {
-                            id: u,
+                            id: o,
                             variant: "body-sm/normal",
                             color: "text-subtle",
                             children: eE.intl.string(eE.t.wSX6N3),
@@ -621,7 +622,7 @@ function eQ(e) {
         case eX.rD.GUILD:
             return !0;
         case eX.rD.IN_APP_NAVIGATION:
-            return !o.Pc.has(e.record.type);
+            return !u.Pc.has(e.record.type);
         case eX.rD.LINK:
             return null == e.record.inviteCode;
         default:
@@ -649,9 +650,9 @@ function e7(e) {
         n = r.useId(),
         a = r.useId(),
         s = r.useRef(null),
-        u = r.useRef(null);
+        o = r.useRef(null);
     r.useLayoutEffect(() => {
-        u.current = t.current;
+        o.current = t.current;
     }, [t]);
     let [f, h] = r.useState(""),
         [m, p] = r.useState(null),
@@ -720,14 +721,14 @@ function e7(e) {
         T = f.trim(),
         D = N ? w.length : 0;
     function P(e) {
-        (h(e), p(null), (0, o.$P)(e), s.current?.focus());
+        (h(e), p(null), (0, u.$P)(e), s.current?.focus());
     }
     function L(e) {
         let { result: t, section: n, sectionIndex: l } = e;
         (0, e0.H)()
-            ? ((u.current = null),
-              (0, o.$U)(t, { source: "new_tab_popout", newTabPickerSelection: { section: n, resultIndex: l } }))
-            : (0, o.jD)();
+            ? ((o.current = null),
+              (0, u.$U)(t, { source: "new_tab_popout", newTabPickerSelection: { section: n, resultIndex: l } }))
+            : (0, u.jD)();
     }
     return (
         r.useEffect(() => {
@@ -744,7 +745,7 @@ function e7(e) {
         (0, l.jsxs)(eH.l, {
             className: e5.SW,
             "aria-label": eE.intl.string(eE.t.GR7NIF),
-            returnRef: u,
+            returnRef: o,
             onMouseMove: () => I(!1),
             children: [
                 (0, l.jsx)(eq.I, {
@@ -759,7 +760,7 @@ function e7(e) {
                                 results: S,
                                 selectedIndex: j,
                                 onSearch: P,
-                                onDismiss: o.jD,
+                                onDismiss: u.jD,
                                 onSelectIndex: p,
                                 onPick: () => L(w[j]),
                             }));
@@ -858,8 +859,8 @@ function e7(e) {
         })
     );
 }
-var e2 = n(333007),
-    e4 = n(717421);
+var e4 = n(333007),
+    e2 = n(717421);
 function e9(e, t) {
     ((e.style.flexGrow = "0"),
         (e.style.flexShrink = "0"),
@@ -912,15 +913,15 @@ function tl() {
             handleStripFocus: N,
             handleStripBlur: w,
         } = (function (e) {
-            let [, t] = (0, e4.z)(() => ({ progress: 0, config: { duration: 150 } })),
+            let [, t] = (0, e2.z)(() => ({ progress: 0, config: { duration: 150 } })),
                 n = r.useRef(null);
             r.useEffect(() => () => n.current?.(!1), []);
             let l = r.useRef(null),
                 i = r.useRef(new Map()),
                 a = r.useRef(null),
                 s = r.useRef(null),
-                u = r.useRef(null),
-                o = r.useRef(0),
+                o = r.useRef(null),
+                u = r.useRef(0),
                 c = r.useRef(0),
                 d = r.useRef([]),
                 f = r.useRef(0),
@@ -1090,7 +1091,7 @@ function tl() {
                 G.current = e;
             }, [e]);
             let V = r.useCallback((e, t) => {
-                    if (null != u.current) return;
+                    if (null != o.current) return;
                     let n = G.current,
                         r = l.current,
                         g = i.current.get(e);
@@ -1144,7 +1145,7 @@ function tl() {
                     }),
                         (d.current = M),
                         (f.current = Number.isFinite(k) ? k : 0),
-                        (o.current = t));
+                        (u.current = t));
                     let j = parseFloat(g.style.left);
                     c.current = j;
                     let T = Number.isFinite(w) ? w : j,
@@ -1154,7 +1155,7 @@ function tl() {
                         (I.current = n.findIndex((t) => t.id === e)),
                         (y.current = j),
                         (s.current = e),
-                        (u.current = e),
+                        (o.current = e),
                         (g.style.zIndex = "1"),
                         (g.style.boxShadow = "var(--shadow-high)"));
                 }, []),
@@ -1162,15 +1163,15 @@ function tl() {
                     if (s.current !== e) return;
                     let n = i.current.get(e);
                     if (null == n) return;
-                    let l = Math.min(Math.max(c.current + t - o.current, p.current), b.current);
+                    let l = Math.min(Math.max(c.current + t - u.current, p.current), b.current);
                     n.style.left = `${l}px`;
                     let r = d.current,
                         a = h.current,
-                        u = l + a,
+                        o = l + a,
                         g = c.current + a / 2,
                         x = 0;
                     for (let e of r) {
-                        let t = e.center > g ? u : l;
+                        let t = e.center > g ? o : l;
                         e.center < t && x++;
                     }
                     let C = m.current,
@@ -1185,9 +1186,9 @@ function tl() {
                 }, []),
                 z = r.useCallback(
                     async (e, l) => {
-                        if (u.current !== e || ((u.current = null), s.current !== e)) return;
+                        if (o.current !== e || ((o.current = null), s.current !== e)) return;
                         let r = i.current.get(e),
-                            o = null != r ? parseFloat(r.style.left) : 0 / 0;
+                            u = null != r ? parseFloat(r.style.left) : 0 / 0;
                         l ||
                             d.current.forEach((e) => {
                                 e.node.style.left = `${e.center - e.size / 2}px`;
@@ -1202,19 +1203,19 @@ function tl() {
                                 if (b) return;
                                 ((b = !0), (n.current = null));
                                 let r = g.A.getTabs(),
-                                    u = r.find((t) => t.id === e),
-                                    o = r.filter((t) => t.id !== e),
-                                    c = (e) => o.some((t) => t.id === e && t.pinned === u?.pinned),
+                                    o = r.find((t) => t.id === e),
+                                    u = r.filter((t) => t.id !== e),
+                                    c = (e) => u.some((t) => t.id === e && t.pinned === o?.pinned),
                                     f = m.find(c),
                                     h = p.find(c),
                                     I =
                                         null != f
-                                            ? o.findIndex((e) => e.id === f)
+                                            ? u.findIndex((e) => e.id === f)
                                             : null != h
-                                              ? o.findIndex((e) => e.id === h) + 1
-                                              : o.length,
+                                              ? u.findIndex((e) => e.id === h) + 1
+                                              : u.length,
                                     y = () => (0, eC.Aq)(e, I);
-                                (l && null != u && (t ? (0, e2.flushSync)(y) : y()),
+                                (l && null != o && (t ? (0, e4.flushSync)(y) : y()),
                                     i.current.forEach(te),
                                     null != a.current && te(a.current),
                                     (s.current = null),
@@ -1226,7 +1227,7 @@ function tl() {
                                     (C.current = x));
                             };
                         (null == r ||
-                            !Number.isFinite(o) ||
+                            !Number.isFinite(u) ||
                             Z.Ay.useReducedMotion ||
                             ((n.current = x),
                             await t({
@@ -1235,7 +1236,7 @@ function tl() {
                                 reset: !0,
                                 onChange: (e) => {
                                     let { progress: t } = e;
-                                    b || (r.style.left = `${o + (f - o) * t}px`);
+                                    b || (r.style.left = `${u + (f - u) * t}px`);
                                 },
                             })),
                             x());
@@ -1318,13 +1319,13 @@ function tl() {
                         (0, l.jsx)(a.Y, {
                             targetElementRef: E,
                             shouldShow: I,
-                            onRequestClose: o.jD,
+                            onRequestClose: u.jD,
                             position: "bottom",
                             align: "left",
                             animation: a.Y.Animation.FADE,
                             renderPopout: () => (0, l.jsx)(e7, { returnFocusRef: x }),
                             children: () =>
-                                (0, l.jsx)(u.A, {
+                                (0, l.jsx)(o.A, {
                                     ref: x,
                                     icon: s.PlusLargeIcon,
                                     size: "xs",
