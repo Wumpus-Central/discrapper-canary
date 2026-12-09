@@ -1,4 +1,4 @@
-i.d(n, { $: () => G, A: () => M });
+i.d(n, { $: () => W, A: () => w });
 var e = i(477900),
     o = i(582128),
     l = i(855986),
@@ -23,34 +23,34 @@ var e = i(477900),
     j = i(627363),
     y = i(587895),
     k = i(792996);
-let v = "useReportAppItemModal";
-var C = i(50268),
+let C = "useReportAppItemModal";
+var v = i(50268),
     E = i(239211),
     N = i(399476),
-    U = i(183555),
-    m = i(851767),
-    L = i(256847),
-    B = i(993401),
-    S = i(518477);
-function w(t) {
-    let { user: n, guildId: i, viewProfileItem: o, popoutTargetRef: B, children: w } = t,
-        { trackUserProfileAction: G } = (0, U.NJ)(),
-        { analyticsLocations: M, newestAnalyticsLocation: W } = (0, p.Ay)(u.A.USER_PROFILE_OVERFLOW_MENU),
-        K = (0, l.bG)([m.A], () => m.A.getUserProfile(n.id)),
-        T = K?.application,
+    m = i(183555),
+    L = i(851767),
+    U = i(256847),
+    S = i(993401),
+    B = i(518477);
+function G(t) {
+    let { user: n, guildId: i, viewProfileItem: o, popoutTargetRef: S, children: G } = t,
+        { trackUserProfileAction: W } = (0, m.NJ)(),
+        { analyticsLocations: w, newestAnalyticsLocation: K } = (0, p.Ay)(u.A.USER_PROFILE_OVERFLOW_MENU),
+        M = (0, l.bG)([L.A], () => L.A.getUserProfile(n.id)),
+        T = M?.application,
         V = (0, E.A)({
             user: n,
             guildId: i,
-            location: W,
-            onBlock: () => G({ action: "BLOCK", analyticsLocations: M }),
-            onUnblock: () => G({ action: "UNBLOCK", analyticsLocations: M }),
+            location: K,
+            onBlock: () => W({ action: "BLOCK", analyticsLocations: w }),
+            onUnblock: () => W({ action: "UNBLOCK", analyticsLocations: w }),
         }),
         Y = (0, N.A)({
             user: n,
             guildId: i,
-            location: W,
-            onIgnore: () => G({ action: "IGNORE", analyticsLocations: M }),
-            onUnignore: () => G({ action: "UNIGNORE", analyticsLocations: M }),
+            location: K,
+            onIgnore: () => W({ action: "IGNORE", analyticsLocations: w }),
+            onUnignore: () => W({ action: "UNIGNORE", analyticsLocations: w }),
         }),
         D = (function (t) {
             let { applicationId: n, ...i } = t;
@@ -63,7 +63,7 @@ function w(t) {
                       action: () =>
                           (function (t, n) {
                               function i() {
-                                  ((0, R.Oo)(v), n.onSubmit?.());
+                                  ((0, R.Oo)(C), n.onSubmit?.());
                               }
                               (0, R.mM)(
                                   async () => {
@@ -102,7 +102,7 @@ function w(t) {
                                               }),
                                           });
                                   },
-                                  { modalKey: v },
+                                  { modalKey: C },
                               );
                           })(n, i),
                   });
@@ -110,13 +110,13 @@ function w(t) {
             applicationId: T?.id,
             user: n,
             guildId: i,
-            onSubmit: () => G({ action: "REPORT", analyticsLocations: M }),
+            onSubmit: () => W({ action: "REPORT", analyticsLocations: w }),
             color: "danger",
         }),
-        F = (0, C.A)({
+        F = (0, v.A)({
             id: T?.id,
             label: k.intl.string(k.t["+NP/b2"]),
-            onSuccess: () => G({ action: "COPY_APP_ID", analyticsLocations: M }),
+            onSuccess: () => W({ action: "COPY_APP_ID", analyticsLocations: w }),
         }),
         X = (function (t) {
             let { application: n, label: i, onSuccess: o, showIconFirst: l } = t;
@@ -145,17 +145,17 @@ function w(t) {
         })({
             application: T,
             label: k.intl.string(k.t.WqhZss),
-            onSuccess: () => G({ action: "COPY_APP_LINK", analyticsLocations: M }),
+            onSuccess: () => W({ action: "COPY_APP_LINK", analyticsLocations: w }),
         }),
         q = [
-            [o, (0, L.A)({ user: n, location: "BotUserProfileOverflowMenuButton" })],
+            [o, (0, U.A)({ user: n })],
             [Y, V, D],
             [X, F],
         ];
     return q.every((t) => t.every((t) => null == t))
         ? null
         : (0, e.jsx)(r.Y, {
-              targetElementRef: B,
+              targetElementRef: S,
               renderPopout: (t) => {
                   let { closePopout: n } = t;
                   return (0, e.jsx)(c.W, {
@@ -168,19 +168,19 @@ function w(t) {
                   });
               },
               children: (t) =>
-                  w({
+                  G({
                       ...t,
-                      action: S.pt.PRESS_OPTIONS,
+                      action: B.pt.PRESS_OPTIONS,
                       icon: s.MoreHorizontalIcon,
                       tooltipText: k.intl.string(k.t["UKOtz+"]),
                   }),
           });
 }
-function G(t) {
+function W(t) {
     let n = o.useRef(null);
-    return (0, e.jsx)(w, { ...t, popoutTargetRef: n, children: (t) => (0, e.jsx)(B.br, { buttonRef: n, ...t }) });
+    return (0, e.jsx)(G, { ...t, popoutTargetRef: n, children: (t) => (0, e.jsx)(S.br, { buttonRef: n, ...t }) });
 }
-function M(t) {
+function w(t) {
     let n = o.useRef(null);
-    return (0, e.jsx)(w, { ...t, popoutTargetRef: n, children: (t) => (0, e.jsx)(B.q3, { buttonRef: n, ...t }) });
+    return (0, e.jsx)(G, { ...t, popoutTargetRef: n, children: (t) => (0, e.jsx)(S.q3, { buttonRef: n, ...t }) });
 }

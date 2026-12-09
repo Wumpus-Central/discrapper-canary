@@ -1,67 +1,65 @@
-n.d(t, { A: () => c });
-var r = n(477900),
-    a = n(477782),
-    u = n(342053),
-    i = n(23722),
-    s = n(192308),
-    l = n(294454),
-    o = n(792996);
-function c(e) {
-    let { user: t, location: c } = e,
-        d = (0, u.g)(c),
-        f = (0, i.A)(() => {
+t.d(r, { A: () => l });
+var n = t(477900),
+    a = t(477782),
+    u = t(23722),
+    s = t(192308),
+    i = t(294454),
+    c = t(792996);
+function l(e) {
+    let { user: r } = e,
+        l = (0, u.A)(() => {
             !(function (e) {
-                let { user: t, source: a } = e;
+                let { user: r, source: a } = e;
                 (0, s.mM)(
                     async () => {
                         let { default: e } = await Promise.all([
-                            n.e(796662),
-                            n.e(25343),
-                            n.e(592e3),
-                            n.e(524434),
-                            n.e(99965),
-                            n.e(706073),
-                            n.e(227512),
-                            n.e(933947),
-                            n.e(769281),
-                            n.e(392833),
-                            n.e(927719),
-                            n.e(361079),
-                            n.e(481647),
-                            n.e(749248),
-                            n.e(900361),
-                            n.e(844780),
-                            n.e(45072),
-                            n.e(577084),
-                            n.e(708692),
-                            n.e(957506),
-                            n.e(329004),
-                            n.e(97210),
-                            n.e(387933),
-                            n.e(260218),
-                            n.e(362422),
-                            n.e(789573),
-                            n.e(732272),
-                            n.e(935948),
-                            n.e(401518),
-                            n.e(236946),
-                            n.e(593020),
-                            n.e(692639),
-                            n.e(334119),
-                            n.e(890480),
-                            n.e(440963),
-                            n.e(766031),
-                            n.e(394317),
-                            n.e(428967),
-                            n.e(12762),
-                            n.e(304329),
-                            n.e(472041),
-                        ]).then(n.bind(n, 627664));
-                        return (n) => (0, r.jsx)(e, { ...n, user: t, source: a });
+                            t.e(796662),
+                            t.e(25343),
+                            t.e(592e3),
+                            t.e(524434),
+                            t.e(99965),
+                            t.e(706073),
+                            t.e(227512),
+                            t.e(933947),
+                            t.e(769281),
+                            t.e(392833),
+                            t.e(927719),
+                            t.e(361079),
+                            t.e(481647),
+                            t.e(749248),
+                            t.e(900361),
+                            t.e(844780),
+                            t.e(45072),
+                            t.e(577084),
+                            t.e(708692),
+                            t.e(957506),
+                            t.e(329004),
+                            t.e(97210),
+                            t.e(387933),
+                            t.e(260218),
+                            t.e(362422),
+                            t.e(789573),
+                            t.e(732272),
+                            t.e(935948),
+                            t.e(401518),
+                            t.e(236946),
+                            t.e(593020),
+                            t.e(692639),
+                            t.e(334119),
+                            t.e(890480),
+                            t.e(440963),
+                            t.e(766031),
+                            t.e(394317),
+                            t.e(428967),
+                            t.e(12762),
+                            t.e(304329),
+                            t.e(472041),
+                        ]).then(t.bind(t, 627664));
+                        return (t) => (0, n.jsx)(e, { ...t, user: r, source: a });
                     },
-                    { stackingBehavior: "stack", modalKey: l.aU },
+                    { stackingBehavior: "stack", modalKey: i.aU },
                 );
-            })({ user: t, source: "user-profile-embed" });
+            })({ user: r, source: "user-profile-embed" });
         });
-    return d ? (0, r.jsx)(a.Dr, { id: "share-profile", label: o.intl.string(o.t["sFN1/M"]), action: f }) : null;
+    return (0, n.jsx)(a.Dr, { id: "share-profile", label: c.intl.string(c.t["sFN1/M"]), action: l });
 }
