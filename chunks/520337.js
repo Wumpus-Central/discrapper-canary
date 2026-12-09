@@ -73,7 +73,7 @@ function H(e) {
     return (0, s.jsx)(M.A, {
         targetElementRef: l,
         graphic: { type: "image", src: F.A, aspectRatio: "6/4" },
-        badge: { type: "beta", variant: "expressive" },
+        badge: { type: "beta", variant: "primary" },
         position: "top",
         align: "left",
         caretConfig: { align: "start" },
@@ -81,7 +81,6 @@ function H(e) {
         size: "md",
         title: u,
         body: h,
-        gradientColor: "nitro-pink",
         onRequestClose: c,
         actions: [m],
     });
