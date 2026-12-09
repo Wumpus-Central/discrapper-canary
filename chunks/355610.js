@@ -7219,37 +7219,35 @@ function s9(e) {
                             let {
                                     skuId: t,
                                     loadId: n,
-                                    useOrdersAPI: l,
-                                    onCheckoutSuccess: i,
-                                    onSignFailure: r,
-                                    order: a,
-                                    onSetIsSubmitting: s,
+                                    onCheckoutSuccess: l,
+                                    onSignFailure: i,
+                                    order: r,
+                                    onSetIsSubmitting: a,
                                 } = e,
                                 {
-                                    redeemVirtualCurrency: o,
-                                    isSubmitting: u,
-                                    error: c,
+                                    redeemVirtualCurrency: s,
+                                    isSubmitting: o,
+                                    error: u,
                                 } = (0, sV.Q)({
                                     skuId: t,
                                     loadId: n,
-                                    useOrdersAPI: l,
-                                    order: a,
-                                    onSignFailure: r,
-                                    onSetIsSubmitting: s,
+                                    order: r,
+                                    onSignFailure: i,
+                                    onSetIsSubmitting: a,
                                 });
                             return {
                                 onRedeemVirtualCurrency: (0, m.useCallback)(
                                     (e) => {
-                                        o(t, n, (n) => {
-                                            (i?.({ entitlements: n, skuId: t }), e(n));
+                                        s(t, n, (n) => {
+                                            (l?.({ entitlements: n, skuId: t }), e(n));
                                         });
                                     },
-                                    [t, n, o, i],
+                                    [t, n, s, l],
                                 ),
-                                isRedeeming: u,
-                                orbRedemptionError: c,
+                                isRedeeming: o,
+                                orbRedemptionError: u,
                             };
-                        })({ skuId: l, loadId: C, useOrdersAPI: !0, order: p, onSignFailure: h, onSetIsSubmitting: S });
+                        })({ skuId: l, loadId: C, order: p, onSignFailure: h, onSetIsSubmitting: S });
                     (0, m.useEffect)(() => {
                         E(A ?? null);
                     }, [A, E]);

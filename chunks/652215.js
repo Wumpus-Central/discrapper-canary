@@ -1695,7 +1695,6 @@ let ny = Object.freeze({
         VOICE_PUBLIC_KEYS: () => "/voice/public-keys",
         VOICE_MATCH_PUBLIC_KEY: (e) => `/voice/${e}/match-public-key`,
         ACCOUNT_REVERT: "/auth/revert",
-        VIRTUAL_CURRENCY_SKU_REDEEM: (e) => `/virtual-currency/skus/${e}/redeem`,
         VIRTUAL_CURRENCY_USER_BALANCE: "/users/@me/virtual-currency/balance",
         VIRTUAL_CURRENCY_USER_TOTAL_REDEEMED: "/users/@me/virtual-currency/total-redeemed",
         ORB_USER_CHALLENGES_LIST: "/users/@me/achievements/list?reward_type=orbs",
