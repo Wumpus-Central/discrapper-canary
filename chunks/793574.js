@@ -421,6 +421,7 @@ var i,
         (i.VIEW_ALL_RENTALS_MODAL = "view all rentals modal"),
         (i.PREMIUM_BILLING_INFO = "premium billing info"),
         (i.PREMIUM_SUBSCRIPTION_DETAILS = "premium subscription details"),
+        (i.MOBILE_PREMIUM_DUPLICATE_SUBSCRIPTIONS_NOTICE = "mobile premium duplicate subscriptions notice"),
         (i.APP_SUBSCRIPTION_PAYMENT_SOURCE_WITH_INVOICE = "application subscription payment source with invoice"),
         (i.GUILD_BOOST_SLOT_CANCELLATION_MODAL_CURRENT_INVOICE_PREVIEW =
             "guild boost slot cancellation modal current invoice preview"),
