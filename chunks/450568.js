@@ -6,8 +6,8 @@ var a = i(477900),
     s = i(776231),
     o = i(713021),
     d = i(892414),
-    c = i(445386),
-    m = i(925056),
+    m = i(445386),
+    c = i(925056),
     u = i(889767),
     h = i(608628),
     g = i(777501),
@@ -44,7 +44,7 @@ function M(e) {
     });
 }
 function T(e) {
-    return (0, a.jsx)(c.A, {
+    return (0, a.jsx)(m.A, {
         id: `attachment:${e.message.channel_id}:${e.message.id}:${e.item.originalItem.id}`,
         messageId: e.message.id,
         channelId: e.message.channel_id,
@@ -125,7 +125,7 @@ function k(e) {
             n,
             r = null != l.width && null != l.height && l.height > l.width ? "portrait" : "landscape",
             d = !0 === t.isSingleMosaicItem,
-            c = null != l.description && "" !== l.description ? l.description : w.intl.string(w.t.FlNoSV),
+            m = null != l.description && "" !== l.description ? l.description : w.intl.string(w.t.FlNoSV),
             { width: g, height: p } = (function (e) {
                 let { width: t, height: i, maxWidth: a, maxHeight: n, fillTile: l } = e;
                 if (l) return { width: a, height: n };
@@ -180,7 +180,7 @@ function k(e) {
                         minWidth: 0,
                         minHeight: 0,
                         height: o ? "100%" : d ? "auto" : "100%",
-                        maxHeight: o || d ? void 0 : "inherit",
+                        maxHeight: o ? void 0 : d ? (!0 === t.useFullWidth ? (t.maxHeight ?? 350) : void 0) : "inherit",
                         aspectRatio: o ? void 0 : `${g} / ${p}`,
                         position: "relative",
                         display: "flex",
@@ -191,7 +191,7 @@ function k(e) {
                         (0, a.jsx)(v.A, {
                             attachmentLayout: d ? "single" : "tile",
                             crossOrigin: null,
-                            alt: c,
+                            alt: m,
                             src: l.url,
                             poster: _,
                             fileSizeBytes: l.size,
@@ -212,7 +212,7 @@ function k(e) {
                             onOpenInMediaViewer: t.onOpenInMediaViewer,
                             renderOverlay: t.renderOverlayContent ?? void 0,
                             hideFullScreenBtn: !(t.allowFullScreen ?? !0),
-                            renderTopStartOverlay: (0, h.PR)((0, u.o)(l, t.message), m.u.MOSAIC),
+                            renderTopStartOverlay: (0, h.PR)((0, u.o)(l, t.message), c.u.MOSAIC),
                         }),
                         (0, a.jsx)(y._z, {
                             alt: l.description,
@@ -229,7 +229,7 @@ function k(e) {
     return j(t, i);
 }
 function E(e) {
-    return (0, a.jsx)(c.A, {
+    return (0, a.jsx)(m.A, {
         id: `attachment:${e.message.channel_id}:${e.message.id}:${e.item.originalItem.id}`,
         messageId: e.message.id,
         channelId: e.message.channel_id,
@@ -246,7 +246,7 @@ function z(e) {
     return (0, y.gL)({ ...t, fileSize: i.size, fileName: (0, f.A)(i), src: i.url });
 }
 function V(e) {
-    return (0, a.jsx)(c.A, {
+    return (0, a.jsx)(m.A, {
         id: `attachment:${e.message.channel_id}:${e.message.id}:${e.item.originalItem.id}`,
         messageId: e.message.id,
         channelId: e.message.channel_id,
@@ -277,7 +277,7 @@ function O(e) {
             },
             [i, l.duration_secs],
         ),
-        c = n.useCallback(
+        m = n.useCallback(
             (e, t) => {
                 var a, n, r;
                 ((a = i.id),
@@ -293,7 +293,7 @@ function O(e) {
             },
             [i, l.duration_secs],
         ),
-        m = n.useCallback(
+        c = n.useCallback(
             (e) => {
                 var t, a;
                 ((t = i.id),
@@ -310,8 +310,8 @@ function O(e) {
         durationSecs: l.duration_secs,
         waveform: l.waveform,
         onPlay: s,
-        onPause: c,
-        onError: m,
+        onPause: m,
+        onError: c,
         playbackCacheKey: r,
     });
 }

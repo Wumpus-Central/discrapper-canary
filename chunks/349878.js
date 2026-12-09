@@ -42,8 +42,8 @@ function E(e) {
         })
     );
 }
-var N = n(38021),
-    y = n(650684),
+var y = n(38021),
+    N = n(650684),
     S = n(265872),
     v = n(900797),
     L = n(847374),
@@ -58,7 +58,7 @@ var N = n(38021),
 function k(e) {
     let { markAsDismissed: t, onMenuOpenChange: i } = e,
         a = s.useRef(null),
-        { theme: r } = (0, N.wR)(),
+        { theme: r } = (0, y.wR)(),
         o = (0, T.Us)(),
         u = s.useCallback(async () => {
             let { default: e } = await Promise.all([n.e(277162), n.e(827037)]).then(n.bind(n, 707116));
@@ -85,7 +85,7 @@ function k(e) {
             (0, l.jsxs)("div", {
                 className: R.R4,
                 children: [
-                    (0, l.jsx)(y.ClipsAutoIcon, { size: "xs", color: "currentColor" }),
+                    (0, l.jsx)(N.ClipsAutoIcon, { size: "xs", color: "currentColor" }),
                     (0, l.jsxs)("div", {
                         className: R.Qs,
                         children: [
@@ -145,10 +145,10 @@ function k(e) {
     });
 }
 var H = n(176781);
-function W(e) {
+function D(e) {
     let { markAsDismissed: t, onMenuOpenChange: i } = e,
         a = s.useRef(null),
-        { theme: r } = (0, N.wR)(),
+        { theme: r } = (0, y.wR)(),
         o = (0, T.Us)(),
         u = s.useCallback(async () => {
             let { default: e } = await Promise.all([n.e(277162), n.e(827037)]).then(n.bind(n, 707116));
@@ -231,7 +231,7 @@ function W(e) {
         ],
     });
 }
-var D = n(607399),
+var W = n(607399),
     G = n(855986),
     F = n(596344),
     V = n(287809),
@@ -300,8 +300,8 @@ function es(e) {
                 A,
                 _,
                 E,
-                N,
                 y,
+                N,
                 S,
                 v,
                 L,
@@ -313,10 +313,10 @@ function es(e) {
                 R,
                 k,
                 H = s.useId(),
-                [W, X] = s.useState(null),
+                [D, X] = s.useState(null),
                 B = {
                     received:
-                        ((t = "received" === W),
+                        ((t = "received" === D),
                         (l = (0, T.Us)()),
                         (i = (0, q.Vl)()),
                         (a = "off" === (0, $.U)().value),
@@ -324,7 +324,7 @@ function es(e) {
                         (o = e.channel_id),
                         (u = e.id),
                         (m = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
-                        (h = i && e.author.id !== m && J(e) && (a || t) && !D.Fr && l === w.BRT.APP),
+                        (h = i && e.author.id !== m && J(e) && (a || t) && !W.Fr && l === w.BRT.APP),
                         (p = null == (x = (0, c._C)("received")) ? "none" : x === H ? "self" : "other"),
                         (C = (0, G.bG)([F.A], () => h && "none" === p && et(F.A.getMessages(o), m) === u, [
                             h,
@@ -337,22 +337,22 @@ function es(e) {
                         (f = (0, z.H)("autoclips_ea:received_clip_nudge", g)),
                         g && f),
                     manual_sent:
-                        ((n = "manual_sent" === W),
+                        ((n = "manual_sent" === D),
                         (I = (0, T.Us)()),
                         (j = "auto" === (0, $.U)().value),
                         (A = (0, c._C)("manual_sent") === e.id),
                         (_ = (0, c._C)("manual_sent_instance")),
                         (E = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
-                        (N = A && (null == _ || _ === H) && e.author.id === E && (!j || n) && !D.Fr && I === w.BRT.APP),
-                        (y = (0, z.H)("autoclips_ea:manual_clip_sent_nudge", N)),
-                        N && y),
+                        (y = A && (null == _ || _ === H) && e.author.id === E && (!j || n) && !W.Fr && I === w.BRT.APP),
+                        (N = (0, z.H)("autoclips_ea:manual_clip_sent_nudge", y)),
+                        y && N),
                     chat_upsell:
                         ((S = (0, T.Us)()),
                         (v = en(e)),
                         (L = (0, c._C)("chat_upsell")),
                         (P = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
                         (M = (0, q.Vl)()),
-                        (O = e.author.id !== P && !M && !D.Fr && S === w.BRT.APP && J(e)),
+                        (O = e.author.id !== P && !M && !W.Fr && S === w.BRT.APP && J(e)),
                         (b = e.channel_id),
                         (U = e.id),
                         (R = (0, G.bG)([F.A], () => O && null == L && et(F.A.getMessages(b), P) === U, [
@@ -418,7 +418,7 @@ function es(e) {
         })(t);
     switch (n) {
         case "received":
-            return (0, l.jsx)(W, { markAsDismissed: i, onMenuOpenChange: a });
+            return (0, l.jsx)(D, { markAsDismissed: i, onMenuOpenChange: a });
         case "manual_sent":
             return (0, l.jsx)(k, { markAsDismissed: i, onMenuOpenChange: a });
         case "chat_upsell":
@@ -452,10 +452,17 @@ function ed(e) {
 }
 function ec(e) {
     let { itemsForLayout: t, maxWidth: n, isSingleImage: s } = e,
-        i = t[0];
+        i = t[0],
+        r = "VIDEO" === i.item.type || "CLIP" === i.item.type;
     return (0, l.jsx)("div", {
         className: a()(eu.EO, { [eu.Gj]: s, [eu.Kv]: !s }),
-        children: (0, l.jsx)(eC, { props: i, useFullWidth: !s, isSingleItem: !0, maxWidth: n }),
+        children: (0, l.jsx)(eC, {
+            props: i,
+            useFullWidth: !s,
+            isSingleItem: !0,
+            maxWidth: n,
+            maxHeight: !s && r ? 280 : void 0,
+        }),
     });
 }
 function em(e) {
