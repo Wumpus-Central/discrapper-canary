@@ -14,13 +14,16 @@ var r = l(834730),
     p = l(792996),
     h = l(484742);
 function v(e) {
-    let { value: t, onChange: l, disabled: n } = e;
+    let { value: t, onChange: l, disabled: n, hasStatutoryRefundCopy: s } = e;
     return (0, a.jsxs)(a.Fragment, {
         children: [
             (0, a.jsx)(r.E, {
                 variant: "body-xs/normal",
                 color: "text-muted",
-                children: p.intl.string(f.default["5dmUS+"]),
+                children:
+                    !0 === s
+                        ? p.intl.format(f.default.WW8FQx, { refundPolicyUrl: c.A.getArticleURL(m.MVz.REFUND_POLICY) })
+                        : p.intl.string(f.default["5dmUS+"]),
             }),
             (0, a.jsx)(i.S, { disabled: n, label: p.intl.string(f.default.XBtSMa), checked: t, onChange: l }),
         ],
