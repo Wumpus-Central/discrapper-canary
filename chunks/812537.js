@@ -11,8 +11,8 @@ var s = i(477900),
     m = i(534514),
     x = i(403581),
     g = i(366010),
-    h = i(736653),
-    p = i(793574),
+    p = i(736653),
+    h = i(793574),
     f = i(688810),
     N = i(927578),
     A = i(580630),
@@ -20,9 +20,9 @@ var s = i(477900),
     b = i(423814),
     E = i(77528),
     T = i(511484),
-    C = i(795269);
+    I = i(795269);
 i(321073);
-var I = i(325499),
+var C = i(325499),
     v = i(914313),
     R = i(773669),
     _ = i(975571),
@@ -172,9 +172,9 @@ let K = function (e) {
             variant: o = "default",
         } = e,
         d = "settings" === o,
-        u = (0, h.Ay)(),
+        u = (0, p.Ay)(),
         x = d && (0, g.q)(u),
-        { analyticsLocations: j } = (0, f.Ay)(p.A.PREMIUM_MARKETING_PLAN_COMPARISON),
+        { analyticsLocations: j } = (0, f.Ay)(h.A.PREMIUM_MARKETING_PLAN_COMPARISON),
         H = (0, E.V)(),
         F = H?.subscriptionTrial?.skuId,
         W = (0, b.O)(),
@@ -185,7 +185,7 @@ let K = function (e) {
         q = (0, N.JM)(D.gD.PREMIUM_MONTH_TIER_0),
         J = (0, N.JM)(D.gD.PREMIUM_MONTH_TIER_2),
         Q = (function () {
-            let e = (0, I.b)("premium_marketing_comparison"),
+            let e = (0, C.b)("premium_marketing_comparison"),
                 t = (0, S.Z)("useGetPlanComparisonTableRowsApplicationHome", { showEclairUploadLimit: !0 }),
                 i = [
                     {
@@ -380,7 +380,7 @@ let K = function (e) {
     if (r) t = null;
     else {
         let e = null != H ? L.intl.string(L.t.IBYG5U) : L.intl.string(L.t.TR2B4T);
-        t = (0, s.jsx)(C.R, { disableGradient: x, className: l()(G.Io, { [G.SP]: !x, [G.u8]: x }), text: e });
+        t = (0, s.jsx)(I.R, { disableGradient: x, className: l()(G.Io, { [G.SP]: !x, [G.u8]: x }), text: e });
     }
     let $ = F === D.pe.TIER_0 || c === D.PremiumTypes.TIER_0;
     return (0, s.jsx)(f.f5, {

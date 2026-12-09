@@ -21,13 +21,13 @@ n.d(
                     iconType: x,
                     onMouseEnter: p,
                     onMouseLeave: j,
-                    ...g
+                    ...f
                 } = e,
-                [f, v] = s.useState(!1),
+                [g, v] = s.useState(!1),
                 { gradientStyle: N, gradientClassname: I } = (0, o.v5)({
                     colorStrings: h ?? null,
                     roleStyle: "username",
-                    animateGradient: f,
+                    animateGradient: g,
                 }),
                 b = s.useCallback(
                     (e) => {
@@ -43,16 +43,16 @@ n.d(
                 ),
                 A = {};
             return (
-                null != m && (A = { color: (0, r.Hl)(m), backgroundColor: f ? (0, r.gq)(m, 0.3) : (0, r.gq)(m, 0.1) }),
+                null != m && (A = { color: (0, r.Hl)(m), backgroundColor: g ? (0, r.gq)(m, 0.3) : (0, r.gq)(m, 0.1) }),
                 (0, l.jsx)(c.D, {
-                    ...g,
+                    ...f,
                     innerRef: t,
                     tag: "span",
-                    className: i()(a, { [d.i]: !0, interactive: g.onClick }),
+                    className: i()(a, { [d.i]: !0, interactive: f.onClick }),
                     onMouseEnter: b,
                     onMouseLeave: E,
                     style: A,
-                    tabIndex: null != g.onClick ? 0 : -1,
+                    tabIndex: null != f.onClick ? 0 : -1,
                     children:
                         null != x
                             ? (0, l.jsx)(u.A, { iconType: x, children: n })

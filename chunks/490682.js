@@ -11,17 +11,17 @@ function a(e, t, n, r) {
             let c = r[a - 1],
                 d = r[a + 1],
                 h = { anchor: (0, l.Q)(e, t, n, u.start), focus: (0, l.Q)(e, t, n, u.start + u.text.length) },
-                m = i.VW.nodes(e, { at: h, mode: "lowest", voids: !1 }),
-                f = {};
+                f = i.VW.nodes(e, { at: h, mode: "lowest", voids: !1 }),
+                m = {};
             for (let e of u.attributes)
-                if (((f[e] = !0), "syntaxBefore" === e && null != d))
-                    for (let e of d.attributes) o(e) || (f[`before_${e}`] = !0);
-                else if ("syntaxAfter" === e && null != c) for (let e of c.attributes) o(e) || (f[`after_${e}`] = !0);
-            for (let [t, n] of m) {
+                if (((m[e] = !0), "syntaxBefore" === e && null != d))
+                    for (let e of d.attributes) o(e) || (m[`before_${e}`] = !0);
+                else if ("syntaxAfter" === e && null != c) for (let e of c.attributes) o(e) || (m[`after_${e}`] = !0);
+            for (let [t, n] of f) {
                 let t = { anchor: i.VW.start(e, n), focus: i.VW.end(e, n) };
                 (i.Kh.isBefore(t.anchor, h.anchor) && (t.anchor = h.anchor),
                     i.Kh.isAfter(t.focus, h.focus) && (t.focus = h.focus),
-                    s.push({ ...f, ...t }));
+                    s.push({ ...m, ...t }));
             }
         }
     }

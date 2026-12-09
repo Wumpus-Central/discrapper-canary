@@ -9,7 +9,7 @@ var l = n(877413),
     c = n(35277),
     d = n(339200),
     h = n(652215);
-function m(e, t) {
+function f(e, t) {
     let { cmd: n = !1, ctrl: l = !1, alt: i = !1, shift: r = !1 } = t;
     return (
         (null == n || e.metaKey === n) &&
@@ -18,7 +18,7 @@ function m(e, t) {
         (null == r || e.shiftKey === r)
     );
 }
-function f(e, t) {
+function m(e, t) {
     let n = a.rL.findDocumentOrShadowRoot(e).getSelection();
     if (null == n || 0 === n.rangeCount) return !1;
     n.modify("move", t, "lineboundary");
@@ -35,22 +35,22 @@ n.d(
                     let n = e.isMac;
                     switch (t.which) {
                         case h.Ks6.B:
-                            if (!d.VW.isEditorEmpty(e) && m(t, { ctrl: !n, cmd: n })) return ((0, u.Px)(e, "bold"), !0);
+                            if (!d.VW.isEditorEmpty(e) && f(t, { ctrl: !n, cmd: n })) return ((0, u.Px)(e, "bold"), !0);
                             break;
                         case h.Ks6.I:
-                            if (!d.VW.isEditorEmpty(e) && m(t, { ctrl: !n, cmd: n }))
+                            if (!d.VW.isEditorEmpty(e) && f(t, { ctrl: !n, cmd: n }))
                                 return ((0, u.Px)(e, "italics"), !0);
                             break;
                         case h.Ks6.U:
-                            if (!d.VW.isEditorEmpty(e) && m(t, { ctrl: !n, cmd: n }))
+                            if (!d.VW.isEditorEmpty(e) && f(t, { ctrl: !n, cmd: n }))
                                 return ((0, u.Px)(e, "underline"), !0);
                             break;
                         case h.Ks6.S:
-                            if (!d.VW.isEditorEmpty(e) && m(t, { ctrl: !n, cmd: n, shift: !0 }))
+                            if (!d.VW.isEditorEmpty(e) && f(t, { ctrl: !n, cmd: n, shift: !0 }))
                                 return ((0, u.Px)(e, "strikethrough"), !0);
                             break;
                         case h.Ks6.TAB:
-                            if (null != e.selection && m(t, { shift: null })) {
+                            if (null != e.selection && f(t, { shift: null })) {
                                 let [n, l] = d.ZF.edges(e.selection),
                                     i = d.VW.blocks(e).slice(n.path[0], l.path[0] + 1),
                                     r = !0;
@@ -99,9 +99,9 @@ n.d(
                         case h.Ks6.ARROW_LEFT:
                         case h.Ks6.ARROW_RIGHT: {
                             let l;
-                            if (m(t, { shift: null })) l = "character";
-                            else if (m(t, { ctrl: !n, alt: n, shift: null })) l = "word";
-                            else if (n && m(t, { cmd: !0, shift: null })) return !1;
+                            if (f(t, { shift: null })) l = "character";
+                            else if (f(t, { ctrl: !n, alt: n, shift: null })) l = "word";
+                            else if (n && f(t, { cmd: !0, shift: null })) return !1;
                             else return !1;
                             let r = e.children[e.selection?.focus?.path[0] ?? 0],
                                 s = "rtl" === i()(d.AS.string(r)),
@@ -113,7 +113,7 @@ n.d(
                         case h.Ks6.A:
                             if (
                                 n &&
-                                m(t, { ctrl: !0 }) &&
+                                f(t, { ctrl: !0 }) &&
                                 (function (e) {
                                     let t = d.VW.getCurrentBlock(e);
                                     if (null != t) {
@@ -128,7 +128,7 @@ n.d(
                         case h.Ks6.E:
                             if (
                                 n &&
-                                m(t, { ctrl: !0 }) &&
+                                f(t, { ctrl: !0 }) &&
                                 (function (e) {
                                     let t = d.VW.getCurrentBlock(e);
                                     if (null != t) {
@@ -143,7 +143,7 @@ n.d(
                         case h.Ks6.T:
                             if (
                                 n &&
-                                m(t, { ctrl: !0 }) &&
+                                f(t, { ctrl: !0 }) &&
                                 (function (e) {
                                     let { selection: t } = e;
                                     if (null == t || !d.ZF.isCollapsed(t)) return !1;
@@ -175,19 +175,19 @@ n.d(
                                 return !0;
                             break;
                         case h.Ks6.HOME:
-                            if (m(t, { shift: !1, ctrl: !1 }) && f(e, "backward")) return !0;
+                            if (f(t, { shift: !1, ctrl: !1 }) && m(e, "backward")) return !0;
                             break;
                         case h.Ks6.END:
-                            if (m(t, { shift: !1, ctrl: !1 }) && f(e, "forward")) return !0;
+                            if (f(t, { shift: !1, ctrl: !1 }) && m(e, "forward")) return !0;
                             break;
                         case h.Ks6.BACKSPACE:
                         case h.Ks6.DELETE:
                         case h.Ks6.K:
                             let l = t.which === h.Ks6.BACKSPACE;
                             if (
-                                ((!n && t.which !== h.Ks6.K && m(t, { ctrl: !0, shift: !0 })) ||
-                                    (n && t.which !== h.Ks6.K && m(t, { cmd: !0 })) ||
-                                    (n && t.which === h.Ks6.K && m(t, { ctrl: !0 }))) &&
+                                ((!n && t.which !== h.Ks6.K && f(t, { ctrl: !0, shift: !0 })) ||
+                                    (n && t.which !== h.Ks6.K && f(t, { cmd: !0 })) ||
+                                    (n && t.which === h.Ks6.K && f(t, { ctrl: !0 }))) &&
                                 null != e.selection
                             ) {
                                 let [t, n] = d.ZF.edges(e.selection),
@@ -204,6 +204,6 @@ n.d(
                 e
             );
         },
-        j: m,
+        j: f,
     },
 );

@@ -12,8 +12,8 @@ var l = n(477900),
     x = n(43990),
     p = n(847374),
     j = n(866665),
-    g = n(778858),
-    f = n(565645),
+    f = n(778858),
+    g = n(565645),
     v = n(793574),
     N = n(688810),
     I = n(139286),
@@ -59,10 +59,10 @@ let Q = (e) => {
         { id: o, icon: u, name: x } = n,
         p = z.Ay.getGuildIconURL({ id: o, icon: u, size: 32, canAnimate: !0 }),
         j = (s = s ?? !0) || n.isDiscoverable();
-    function g() {
+    function f() {
         n.isDiscoverable() ? (r(), (0, W.Z2)(o, {})) : s && (r(), (0, w.pX)(q.BVt.CHANNEL(o, L.Ay.getChannelId(o))));
     }
-    let f = n.isDiscoverable() && null != n.presenceCount;
+    let g = n.isDiscoverable() && null != n.presenceCount;
     return (0, l.jsxs)(b.A, {
         align: b.A.Align.CENTER,
         children: [
@@ -75,7 +75,7 @@ let Q = (e) => {
                     null != p && j
                         ? (0, l.jsxs)(m.D, {
                               "aria-label": x,
-                              onClick: g,
+                              onClick: f,
                               children: [(0, l.jsx)("img", { src: p, alt: "", className: Z.$f }), " :"],
                           })
                         : (0, l.jsx)(O.Ay, { size: O.Ay.Sizes.SMALL, className: Z.oi, guild: n }),
@@ -90,7 +90,7 @@ let Q = (e) => {
                             (0, l.jsx)(R.A, { guild: n, className: Z.n2 }),
                             j
                                 ? (0, l.jsx)(m.D, {
-                                      onClick: g,
+                                      onClick: f,
                                       className: Z.bM,
                                       children: (0, l.jsx)(h.D, {
                                           className: Z.J5,
@@ -106,7 +106,7 @@ let Q = (e) => {
                     }),
                     (0, l.jsx)(b.A, {
                         align: b.A.Align.CENTER,
-                        children: f
+                        children: g
                             ? ((t = !a && !s),
                               (0, l.jsxs)(l.Fragment, {
                                   children: [
@@ -119,7 +119,7 @@ let Q = (e) => {
                                       t
                                           ? (0, l.jsx)(m.D, {
                                                 className: Z.Ki,
-                                                onClick: g,
+                                                onClick: f,
                                                 children: (0, l.jsx)(d.E, {
                                                     variant: "body-xs/normal",
                                                     color: "text-link",
@@ -229,8 +229,8 @@ function ee(e) {
             nonce: L,
             demoMode: w,
         }),
-        eg = em.type === H.u.JOIN_GUILD,
-        ef = em.type === H.u.GET_PREMIUM,
+        ef = em.type === H.u.JOIN_GUILD,
+        eg = em.type === H.u.GET_PREMIUM,
         [ev, eN] = s.useState(!1),
         eI = es || (el && !en) || null != j;
     return (0, l.jsxs)(K.Uq, {
@@ -242,7 +242,7 @@ function ee(e) {
                     y();
                     let e = j.id;
                     try {
-                        (await g.A.joinGuild(e), g.A.transitionToGuildSync(e));
+                        (await f.A.joinGuild(e), f.A.transitionToGuildSync(e));
                     } catch {}
                 }
                 let t = !el && es;
@@ -251,7 +251,7 @@ function ee(e) {
                     children: [
                         (0, l.jsxs)(b.A, {
                             children: [
-                                (0, l.jsx)(f.A, {
+                                (0, l.jsx)(g.A, {
                                     className: Z.P$,
                                     emojiId: a.emojiId,
                                     emojiName: a.name,
@@ -279,7 +279,7 @@ function ee(e) {
                                 }),
                             ],
                         }),
-                        ef
+                        eg
                             ? (0, l.jsx)("div", {
                                   "data-button-hoisted-classname-wrapper": !0,
                                   className: Z.lI,
@@ -293,7 +293,7 @@ function ee(e) {
                                       premiumModalAnalyticsLocation: ea,
                                   }),
                               })
-                            : eg
+                            : ef
                               ? (0, l.jsx)("div", {
                                     "data-button-hoisted-classname-wrapper": !0,
                                     className: Z.lI,
@@ -314,7 +314,7 @@ function ee(e) {
                                 onClick: function () {
                                     (y(),
                                         E?.id != null &&
-                                            g.A.transitionToGuildSync(
+                                            f.A.transitionToGuildSync(
                                                 E.id,
                                                 {
                                                     sourceLocationStack: [
@@ -349,7 +349,7 @@ function ee(e) {
                         (0, l.jsx)(Q, {
                             expressionSourceGuild: j ?? _.GO.createFromGuildRecord(E),
                             hasJoinedExpressionSourceGuild: el,
-                            isDisplayingJoinGuildButtonInPopout: eg,
+                            isDisplayingJoinGuildButtonInPopout: ef,
                             closePopout: y,
                         }),
                         n &&
@@ -391,7 +391,7 @@ function ee(e) {
                                             popoutData: em,
                                             onClose: y,
                                             hasJoinedEmojiSourceGuild: el,
-                                            isDisplayingButtonInTopSection: eg || ef,
+                                            isDisplayingButtonInTopSection: ef || eg,
                                         }),
                                 ],
                             }),
@@ -425,7 +425,7 @@ function et(e) {
                           {
                               text: e.require_colons ? `:${e.name}:` : e.name,
                               ...K.Uk,
-                              children: (0, l.jsx)(f.A, { className: Z.Th, emojiId: e.id, animated: e.animated }),
+                              children: (0, l.jsx)(g.A, { className: Z.Th, emojiId: e.id, animated: e.animated }),
                           },
                           e.id,
                       ),
@@ -489,7 +489,7 @@ n.d(
                     children: (0, l.jsxs)(b.A, {
                         className: Z.gH,
                         children: [
-                            (0, l.jsx)(f.A, {
+                            (0, l.jsx)(g.A, {
                                 emojiName: t.name,
                                 className: Z.P$,
                                 src: t.src,

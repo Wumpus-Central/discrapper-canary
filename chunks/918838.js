@@ -1,25 +1,25 @@
 var r = n(582128),
     i = n(613412),
-    l = n(172218),
-    a = n(688810),
-    s = n(139286),
+    s = n(172218),
+    l = n(688810),
+    a = n(139286),
     u = n(857512),
     o = n(298072),
     c = n(993408),
     d = n(623373),
-    I = n(331884);
-function p(e) {
+    p = n(331884);
+function f(e) {
     let { onImpression: t, tracksAgainAfterHidden: n } = e,
         i = r.useRef(null),
-        a = r.useRef(!1),
-        s = (0, l.K)((e) => {
+        l = r.useRef(!1),
+        a = (0, s.K)((e) => {
             e
-                ? a.current ||
+                ? l.current ||
                   (null === i.current &&
                       (i.current = setTimeout(() => {
-                          (t(), (a.current = !0), (i.current = null));
+                          (t(), (l.current = !0), (i.current = null));
                       }, 1e3)))
-                : (n && (a.current = !1), null !== i.current && (clearTimeout(i.current), (i.current = null)));
+                : (n && (l.current = !1), null !== i.current && (clearTimeout(i.current), (i.current = null)));
         }, 0.5);
     return (
         r.useEffect(
@@ -29,10 +29,10 @@ function p(e) {
             [],
         ),
         {
-            visibilityRef: s,
+            visibilityRef: a,
             trackPendingImpression: r.useCallback(() => {
-                a.current ||
-                    (null !== i.current && (clearTimeout(i.current), (i.current = null)), t(), (a.current = !0));
+                l.current ||
+                    (null !== i.current && (clearTimeout(i.current), (i.current = null)), t(), (l.current = !0));
             }, [t]),
         }
     );
@@ -43,18 +43,18 @@ n.d(
     {
         U: function (e) {
             let t = (0, u.uM)(),
-                { analyticsLocations: n } = (0, a.Ay)(),
-                l = (0, o.Q)(e),
-                f = (0, I.o)(),
-                m = (0, c.xM)(f),
-                v = r.useRef(l);
+                { analyticsLocations: n } = (0, l.Ay)(),
+                s = (0, o.Q)(e),
+                I = (0, p.o)(),
+                m = (0, c.xM)(I),
+                v = r.useRef(s);
             r.useEffect(() => {
-                v.current = l;
-            }, [l]);
-            let { visibilityRef: g } = p({
+                v.current = s;
+            }, [s]);
+            let { visibilityRef: g } = f({
                 onImpression: r.useCallback(() => {
                     let r = (0, d.B1)(e);
-                    (0, s.x)(
+                    (0, a.x)(
                         {
                             name: i.ImpressionNames.SHOP_CARD,
                             type: i.ImpressionTypes.VIEW,
@@ -76,6 +76,6 @@ n.d(
             });
             return g;
         },
-        w: p,
+        w: f,
     },
 );

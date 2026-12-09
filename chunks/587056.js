@@ -24,16 +24,16 @@ n.d(
                 );
             if (-1 === d || null == r) return 0;
             let h = i[d][0].gridSectionIndex,
-                m = d - 3,
-                f = i[m]?.[0]?.gridSectionIndex === h,
+                f = d - 3,
+                m = i[f]?.[0]?.gridSectionIndex === h,
                 p = r.getRowDescriptors(),
                 g = p[d],
-                x = f ? p[m] : null,
+                x = m ? p[f] : null,
                 S = r.getSectionDescriptors()[h];
             if (null == g || null == S) return 0;
-            let y = 0 === h ? 0 : S.offset.top,
-                E = g.offset.bottom - S.offset.top <= r.getListDimensions().height;
-            return null == x || E ? 0 : (x.offset.top + x.offset.bottom) / 2 - o(h) - y;
+            let E = 0 === h ? 0 : S.offset.top,
+                y = g.offset.bottom - S.offset.top <= r.getListDimensions().height;
+            return null == x || y ? 0 : (x.offset.top + x.offset.bottom) / 2 - o(h) - E;
         },
     },
 );

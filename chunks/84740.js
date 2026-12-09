@@ -1,31 +1,31 @@
-var i = r(582128),
-    n = r(869038),
+var n = r(582128),
+    i = r(869038),
     c = r(153626);
 r.d(
-    t,
+    e,
     {},
     {
-        A: function (e) {
-            let t = e?.code,
-                r = (0, c.$k)(e),
-                [s, o] = i.useState(!1);
+        A: function (t) {
+            let e = t?.code,
+                r = (0, c.$k)(t),
+                [u, s] = n.useState(!1);
             return (
-                i.useEffect(() => {
-                    null != t &&
+                n.useEffect(() => {
+                    null != e &&
                         r &&
-                        (async function (e) {
+                        (async function (t) {
                             try {
-                                await n.Ay.resolveGiftCode(e, {
+                                await i.Ay.resolveGiftCode(t, {
                                     withSubscriptionPlan: !0,
                                     withGiftSubscriptionAgreement: !0,
                                 });
-                            } catch (e) {
-                                n.Ay.reportUnexpectedGiftCodeError(e);
+                            } catch (t) {
+                                i.Ay.reportUnexpectedGiftCodeError(t);
                             }
-                            o(!0);
-                        })(t);
-                }, [t, r]),
-                { isResolvingAgreement: r && !s }
+                            s(!0);
+                        })(e);
+                }, [e, r]),
+                { isResolvingAgreement: r && !u }
             );
         },
     },

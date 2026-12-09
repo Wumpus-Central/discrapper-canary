@@ -1,5 +1,5 @@
-var i = n(582128),
-    r = n(855986),
+var r = n(582128),
+    i = n(855986),
     o = n(873298),
     l = n(444802),
     u = n(440121),
@@ -24,27 +24,27 @@ n.d(
         NZ: function () {
             let t = (0, p.x)(),
                 e = d.up.useControlledSetting(t?.id),
-                n = i.useMemo(() => (0, s.Lx)(e), [e]);
+                n = r.useMemo(() => (0, s.Lx)(e), [e]);
             return n.mutualGuilds && !n.all;
         },
         gr: function () {
             let t = (0, p.x)(),
                 e = d.oQ.useControlledSetting(t?.id);
             if (null == t) return null;
-            let { goreContentNonFriendDm: n, goreContentFriendDm: i } = e ?? {};
+            let { goreContentNonFriendDm: n, goreContentFriendDm: r } = e ?? {};
             return {
                 goreContentNonFriendDm: (0, C.ky)(n) ? n : (0, l.jj)({ isDm: !0 }),
-                goreContentFriendDm: (0, C.ky)(i) ? i : (0, l.jj)({ isDm: !0, isFriend: !0 }),
+                goreContentFriendDm: (0, C.ky)(r) ? r : (0, l.jj)({ isDm: !0, isFriend: !0 }),
                 goreContentGuilds: o.TO.BLUR,
             };
         },
         lH: function (t) {
             let e, n;
             return {
-                hasConsented: ((e = (0, p.k)()), (0, r.bG)([a.A], () => a.A.hasConsented(e, t))),
+                hasConsented: ((e = (0, p.k)()), (0, i.bG)([a.A], () => a.A.hasConsented(e, t))),
                 updateConsent:
                     ((n = (0, p.k)()),
-                    i.useCallback(
+                    r.useCallback(
                         async (e) => {
                             if (null != n)
                                 try {

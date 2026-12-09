@@ -19,17 +19,17 @@ n.d(
                 x = (0, a.bG)([u.default], () => u.default.locale),
                 p = l.useMemo(() => [t], [t]),
                 [j] = (0, m.A)(p),
-                g = l.useMemo(() => (0, s.VG)(n?.profile ?? void 0), [n?.profile]),
-                f = (0, a.bG)([c.A], () => c.A.getFetchState(e) !== c.e.FETCHED),
+                f = l.useMemo(() => (0, s.VG)(n?.profile ?? void 0), [n?.profile]),
+                g = (0, a.bG)([c.A], () => c.A.getFetchState(e) !== c.e.FETCHED),
                 v = (0, a.bG)([r.A], () => r.A.getAssets(t)),
                 N = l.useMemo(() => Object.values(v ?? {}).filter(d.Vq), [v]),
                 I = l.useCallback((e) => (0, i.Q)(t, e, e.metadata.width), [t]);
             return {
                 locale: x,
                 surfaceConfigs: j?.surfaces ?? {},
-                isLoading: f,
+                isLoading: g,
                 hasIdentity: null != n,
-                resolutionContext: { data: g, applicationAssets: N, getApplicationAssetUrl: I, localizedStrings: h },
+                resolutionContext: { data: f, applicationAssets: N, getApplicationAssetUrl: I, localizedStrings: h },
             };
         },
     },

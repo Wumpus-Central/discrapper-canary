@@ -15,8 +15,8 @@ n.d(
     {
         R: function (e, t, n) {
             let i = (0, o.A)(),
-                [h, m] = l.useState(!1),
-                f = l.useMemo(
+                [h, f] = l.useState(!1),
+                m = l.useMemo(
                     () =>
                         r().debounce(
                             (e) => {
@@ -25,7 +25,7 @@ n.d(
                                         !(e.length > i) &&
                                         -1 !== e.indexOf(c) &&
                                         ((0, s.Ey)(t, n, a.L), 1))) &&
-                                    m(!0);
+                                    f(!0);
                             },
                             200,
                             { maxWait: 500 },
@@ -36,12 +36,12 @@ n.d(
                 let l = u.Ay.getProps(t, n).groups;
                 if (null != t && !d(l) && !h)
                     return (
-                        e.addListener("text-changed", f),
+                        e.addListener("text-changed", m),
                         () => {
-                            (e.removeListener("text-changed", f), f.cancel());
+                            (e.removeListener("text-changed", m), m.cancel());
                         }
                     );
-            }, [h, f, e, t, n]);
+            }, [h, m, e, t, n]);
         },
     },
 );

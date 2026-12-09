@@ -12,8 +12,8 @@ var l,
     x = n(952270),
     p = n(939249),
     j = n(478835),
-    g = n(171576),
-    f = n(36149),
+    f = n(171576),
+    g = n(36149),
     v = n(390248),
     N = n(338717),
     I = n(403362),
@@ -96,7 +96,7 @@ class R extends a.PureComponent {
             (0, v.Wi)({ obscure: this.state.visible }),
             this.props.shouldAgeVerify)
         )
-            return void j.A.showAgeVerificationGetStartedModal({ entryPoint: g.q1.OBSCURED_MEDIA });
+            return void j.A.showAgeVerificationGetStartedModal({ entryPoint: f.q1.OBSCURED_MEDIA });
         let { onToggleObscurity: t } = this.props;
         (null != t && t(e), this.setState((e) => ({ visible: !e.visible })));
     };
@@ -273,7 +273,7 @@ class R extends a.PureComponent {
 }
 function G(e) {
     let t = (0, v._R)() && null != e.reason && N.tY.has(e.reason),
-        n = (0, f.yM)();
+        n = (0, g.yM)();
     return (0, s.jsx)(R, { ...e, shouldAgeVerify: t, isVerifiedTeen: n });
 }
 ((G.Types = A), (G.Reasons = N.Oc), n.d(t, {}, { Ay: G, Bs: O }));

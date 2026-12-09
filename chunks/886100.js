@@ -28,7 +28,7 @@ var m = n(503698),
     x = n(834730),
     p = n(779300),
     j = n(835792);
-function g(e) {
+function f(e) {
     let { variant: t, media: n, alt: l } = e;
     return null != n
         ? (0, s.jsx)(x.E, {
@@ -43,15 +43,15 @@ function g(e) {
           })
         : null;
 }
-var f = n(436385);
+var g = n(436385);
 function v(e) {
     let { width: t, variant: n, className: l } = e;
     return (0, s.jsx)(x.E, {
         variant: n ?? "body-md/normal",
         children: (0, s.jsx)("div", {
-            className: h()(f.z, l),
+            className: h()(g.z, l),
             style: null != t ? { "--skeleton-text-width": t } : void 0,
-            children: (0, s.jsx)("div", { className: f.v }),
+            children: (0, s.jsx)("div", { className: g.v }),
         }),
     });
 }
@@ -68,15 +68,15 @@ function I(e) {
             hideLabel: c = !1,
         } = e,
         { resolveFieldValue: u, numberFormat: m, renderText: j } = d(),
-        f = (0, p.Hx)(t, u, m, a, c);
-    if ("hidden" === f.status) return null;
-    if ("skeleton" === f.status) return (0, s.jsx)(v, { variant: n, className: i });
-    let I = null != f.icon ? (0, s.jsx)(g, { media: f.icon, variant: n }) : null;
+        g = (0, p.Hx)(t, u, m, a, c);
+    if ("hidden" === g.status) return null;
+    if ("skeleton" === g.status) return (0, s.jsx)(v, { variant: n, className: i });
+    let I = null != g.icon ? (0, s.jsx)(f, { media: g.icon, variant: n }) : null;
     return (0, s.jsxs)("div", {
         className: h()(N.k, i),
         children: [
             null != I && "left" === o ? I : null,
-            (0, s.jsx)(x.E, { variant: n, color: l, lineClamp: r, children: j?.(f.text) ?? f.text }),
+            (0, s.jsx)(x.E, { variant: n, color: l, lineClamp: r, children: j?.(g.text) ?? g.text }),
             null != I && "right" === o ? I : null,
         ],
     });
@@ -386,7 +386,7 @@ function q(e) {
                                     children: r?.(o.value.text) ?? o.value.text,
                                 }),
                                 null != o.value.icon &&
-                                    (0, s.jsx)(g, { variant: "body-sm/medium", media: o.value.icon }),
+                                    (0, s.jsx)(f, { variant: "body-sm/medium", media: o.value.icon }),
                             ],
                         })
                       : (0, s.jsx)(v, { variant: "body-sm/medium", width: "8ch" }),

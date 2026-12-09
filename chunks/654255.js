@@ -13,8 +13,8 @@ var l = n(477900),
     x = n(936755),
     p = n(827669);
 let j = 0,
-    g = "data-mention-game-id",
-    f = new Set([
+    f = "data-mention-game-id",
+    g = new Set([
         "DIV",
         "P",
         "LI",
@@ -39,7 +39,7 @@ function v(e) {
 }
 function N(e) {
     let t = e.nodeType === Node.ELEMENT_NODE ? e : e.parentElement;
-    return t?.closest(`[${g}]`) ?? null;
+    return t?.closest(`[${f}]`) ?? null;
 }
 function I(e) {
     let t;
@@ -53,14 +53,14 @@ function I(e) {
     }
     if (t.collapsed || v(t.startContainer) || v(t.endContainer)) return;
     let l = t.cloneContents(),
-        s = null != l.querySelector(`[${g}]`),
+        s = null != l.querySelector(`[${f}]`),
         a = N(t.startContainer),
         i = N(t.endContainer),
         r = !s && null != a && a === i;
     if (s || r) {
         let t, n;
         if (r) {
-            let t = a.getAttribute(g);
+            let t = a.getAttribute(f);
             if (null == t || "" === t) return;
             (e.preventDefault(), e.clipboardData.setData("text/plain", (0, p.KW)(t)));
             return;
@@ -76,7 +76,7 @@ function I(e) {
                             if (n > 200) return "";
                             if (t.nodeType === Node.TEXT_NODE) return t.textContent ?? "";
                             if (t.nodeType !== Node.ELEMENT_NODE) return "";
-                            let l = t.getAttribute(g);
+                            let l = t.getAttribute(f);
                             if (null != l) return (0, p.KW)(l);
                             let s = t.tagName.toUpperCase();
                             if ("IMG" === s) {
@@ -88,15 +88,15 @@ function I(e) {
                             if ("BR" === s) return "\n";
                             let a = "";
                             for (let l = 0; l < t.childNodes.length; l++) a += e(t.childNodes[l], n + 1);
-                            return (f.has(s) && "" !== a && !a.endsWith("\n") && (a += "\n"), a);
+                            return (g.has(s) && "" !== a && !a.endsWith("\n") && (a += "\n"), a);
                         })(e.childNodes[n]);
                     return t.endsWith("\n") ? t.slice(0, -1) : t;
                 })(l),
             ),
             e.clipboardData.setData(
                 "text/html",
-                ((t = l.cloneNode(!0)).querySelectorAll(`[${g}]`).forEach((e) => {
-                    let t = e.getAttribute(g);
+                ((t = l.cloneNode(!0)).querySelectorAll(`[${f}]`).forEach((e) => {
+                    let t = e.getAttribute(f);
                     if (null == t || "" === t) return;
                     let n = e.ownerDocument ?? document;
                     e.parentNode?.replaceChild(n.createTextNode((0, p.KW)(t)), e);
@@ -109,8 +109,8 @@ function I(e) {
 var b = n(792996),
     E = n(379961);
 let A = function (e) {
-    let { gameId: t, authorId: p, onKeyDown: g } = e,
-        f = (0, o.I)(),
+    let { gameId: t, authorId: p, onKeyDown: f } = e,
+        g = (0, o.I)(),
         v = (0, c.K)(t),
         N = null != v,
         A = v?.gameName ?? b.intl.string(b.t["11pdXZ"]),
@@ -140,10 +140,10 @@ let A = function (e) {
                             n.e(518103),
                         ]).then(n.bind(n, 368970));
                         return (n) =>
-                            (0, l.jsx)(e, { composerChannelId: f, ...n, gameId: t, gameName: s.gameName, authorId: p });
+                            (0, l.jsx)(e, { composerChannelId: g, ...n, gameId: t, gameName: s.gameName, authorId: p });
                     });
             },
-            [t, p, f],
+            [t, p, g],
         ),
         y = s.useCallback(() => {
             (0, a.mM)(async () => {
@@ -175,7 +175,7 @@ let A = function (e) {
             "data-mention-game-id": t,
             onContextMenu: T,
             onClick: _,
-            onKeyDown: g,
+            onKeyDown: f,
             children: [
                 (0, l.jsx)(x.A, {
                     children: (0, l.jsx)("span", {

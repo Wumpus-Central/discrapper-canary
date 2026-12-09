@@ -29,7 +29,7 @@ let d = `
         "border-width",
         "box-sizing",
     ];
-class m extends r.PureComponent {
+class f extends r.PureComponent {
     static defaultProps = { autoFocus: !1, disabled: !1, autoCorrect: "off" };
     _textArea;
     constructor(e) {
@@ -123,4 +123,4 @@ class m extends r.PureComponent {
         (t?.(e), this.calculateSize());
     };
 }
-n.d(t, {}, { y: m });
+n.d(t, {}, { y: f });

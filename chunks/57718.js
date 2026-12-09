@@ -28,10 +28,10 @@ n.d(
                     withCosponsor: T = !0,
                     withGameTile: O = !0,
                     logotypeStyle: L,
-                    onLoadComplete: S,
+                    onLoadComplete: _,
                 } = t,
-                _ = (0, u.M)(f) ? A.NJ8.DARK : A.NJ8.LIGHT,
-                y = (0, C.a5)(o.id, _),
+                S = (0, u.M)(f) ? A.NJ8.DARK : A.NJ8.LIGHT,
+                y = (0, C.a5)(o.id, S),
                 N = T && null != o.config.cosponsorMetadata && null != y;
             return (0, i.jsxs)("div", {
                 className: r()(x.Iu, e),
@@ -44,7 +44,7 @@ n.d(
                                     ref: t,
                                     className: x._Y,
                                     alt: "",
-                                    src: (0, d.tW)(o, d.fY.GAME_TILE, _).url,
+                                    src: (0, d.tW)(o, d.fY.GAME_TILE, S).url,
                                     style: {
                                         borderRadius: (function (t) {
                                             switch (t) {
@@ -57,7 +57,7 @@ n.d(
                                         width: s,
                                         height: s,
                                     },
-                                    onLoad: S,
+                                    onLoad: _,
                                 }),
                         }),
                     (0, i.jsx)(E._M, {
@@ -68,8 +68,8 @@ n.d(
                                 className: r()(x.lW, n, { [x.TO]: N }),
                                 style: L,
                                 alt: o.config.messages.gameTitle,
-                                src: (0, d.tW)(o, d.fY.LOGO_TYPE, _).url,
-                                onLoad: S,
+                                src: (0, d.tW)(o, d.fY.LOGO_TYPE, S).url,
+                                onLoad: _,
                             }),
                     }),
                     N &&
@@ -92,7 +92,7 @@ n.d(
                                             style: L,
                                             alt: o.config.cosponsorMetadata?.name ?? "",
                                             src: y.url,
-                                            onLoad: S,
+                                            onLoad: _,
                                         }),
                                 }),
                             ],

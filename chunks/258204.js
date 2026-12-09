@@ -8,8 +8,8 @@ var l = n(582128),
     c = n(661191),
     d = n(209932),
     h = n(49999);
-let m = Date.parse("2026-11-01T00:00:00Z"),
-    f = c.default.fromTimestamp(m);
+let f = Date.parse("2026-11-01T00:00:00Z"),
+    m = c.default.fromTimestamp(f);
 function p(e) {
     let t = a.A.getGuildDismissedContentState(e)?.[r.M.SOUNDBOARD_NEW_SOUNDS_BADGE]?.lastDismissedObjectId;
     return null == t || "0" === t ? null : t;
@@ -19,12 +19,12 @@ function g(e, t) {
 }
 function x(e) {
     let t = o.A.getGuild(e)?.joinedAt;
-    return null == t ? null : g(g(f, c.default.fromTimestamp(t.getTime())), p(e));
+    return null == t ? null : g(g(m, c.default.fromTimestamp(t.getTime())), p(e));
 }
 function S() {
     return new Map(o.A.getGuildIds().map((e) => [e, x(e)]));
 }
-function y(e, t, n) {
+function E(e, t, n) {
     return null != t && !!e.available && e.userId !== n && 1 === c.default.compare(e.soundId, t);
 }
 n.d(
@@ -36,7 +36,7 @@ n.d(
                 [t] = l.useState(S),
                 n = l.useRef(new Set());
             return {
-                isNewSound: l.useCallback((n) => y(n, t.get(n.guildId) ?? null, e), [e, t]),
+                isNewSound: l.useCallback((n) => E(n, t.get(n.guildId) ?? null, e), [e, t]),
                 markGuildSeen: l.useCallback((e) => {
                     if (n.current.has(e)) return;
                     let t = (function (e) {
@@ -60,7 +60,7 @@ n.d(
                 if (null == e) return !1;
                 let t = u.default.getCurrentUser()?.id,
                     n = x(e);
-                return (d.A.getSoundsForGuild(e) ?? []).some((e) => y(e, n, t));
+                return (d.A.getSoundsForGuild(e) ?? []).some((e) => E(e, n, t));
             });
         },
     },

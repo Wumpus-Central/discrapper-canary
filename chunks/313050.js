@@ -1,4 +1,4 @@
-n.d(t, { A: () => B });
+n.d(t, { A: () => G });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -9,72 +9,72 @@ var l = n(477900),
     c = n(623646),
     d = n(811024),
     h = n(933958),
-    m = n(969151),
-    f = n(765178),
+    f = n(969151),
+    m = n(765178),
     p = n(792996),
     g = n(927659),
     x = n(579940),
     S = n(915089),
-    y = n(462446),
-    E = n(750506),
-    C = n(513609),
-    A = n(71393),
+    E = n(462446),
+    y = n(750506),
+    A = n(513609),
+    C = n(71393),
     I = n(597184),
     b = n(105330),
-    N = n(265431),
-    v = n(151596),
-    T = n(861382),
-    k = n(355622),
+    v = n(265431),
+    N = n(151596),
+    k = n(861382),
+    T = n(355622),
     j = n(339200),
     _ = n(696451),
     R = n(576705),
-    w = n(351906),
+    P = n(351906),
     O = n(287809),
-    P = n(31498),
+    w = n(31498),
     L = n(116903),
     M = n(741918),
     D = n(267102),
     U = n(652215),
     V = n(307731);
-let F = new Map([["thread", new Set(["name"])]]);
-var W = n(5867),
-    G = n(940169);
-function B(e) {
-    var t, n, r, B;
+let W = new Map([["thread", new Set(["name"])]]);
+var F = n(5867),
+    B = n(940169);
+function G(e) {
+    var t, n, r, G;
     let K,
         H,
         { ref: z, ...q } = e,
         { channel: Q, type: $, editorHeight: Z, onVisibilityChange: X, editorScrollerRef: Y, barsHeight: J } = q,
         ee = (0, S.GV)(),
-        et = (0, o.bG)([A.A], () => A.A.getGuild(Q.guild_id) ?? null, [Q.guild_id]),
+        et = (0, o.bG)([C.A], () => C.A.getGuild(Q.guild_id) ?? null, [Q.guild_id]),
         en = i.useRef(null),
         [el, ei, er] = (function (e, t, n) {
             let { channel: l, type: r } = e,
-                [s, a] = i.useState(() => (0, P.Ur)()),
-                u = (0, N.A)(),
+                [s, a] = i.useState(() => (0, w.Ur)()),
+                u = (0, v.A)(),
                 c = (0, o.bG)([_.Ay, O.default], () => {
                     let e = O.default.getCurrentUser();
                     return (null != l.guild_id && null != e ? _.Ay.getMember(l.guild_id, e.id)?.isPending : null) ?? !1;
                 }),
                 { canMentionEveryone: d, hidePersonalInformation: h } = (0, o.cf)(
-                    [R.A, w.A],
+                    [R.A, P.A],
                     () => ({
                         canMentionEveryone:
-                            l.isPrivate() || c || r === k.oU.RULES_INPUT || R.A.can(U.xBc.MENTION_EVERYONE, l),
-                        hidePersonalInformation: w.A.hidePersonalInformation,
+                            l.isPrivate() || c || r === T.oU.RULES_INPUT || R.A.can(U.xBc.MENTION_EVERYONE, l),
+                        hidePersonalInformation: P.A.hidePersonalInformation,
                     }),
                     [l, r, c],
                 ),
-                { activeCommand: m, activeCommandOption: f } = (0, o.cf)([T.A], () => ({
-                    activeCommand: T.A.getActiveCommand(l.id),
-                    activeCommandOption: T.A.getActiveOption(l.id),
+                { activeCommand: f, activeCommandOption: m } = (0, o.cf)([k.A], () => ({
+                    activeCommand: k.A.getActiveCommand(l.id),
+                    activeCommandOption: k.A.getActiveOption(l.id),
                 })),
                 p = i.useMemo(
                     () =>
-                        m?.untranslatedName != null &&
-                        f?.name != null &&
-                        (F.get(m.untranslatedName)?.has(f.name) ?? !1),
-                    [m?.untranslatedName, f?.name],
+                        f?.untranslatedName != null &&
+                        m?.name != null &&
+                        (W.get(f.untranslatedName)?.has(m.name) ?? !1),
+                    [f?.untranslatedName, m?.name],
                 ),
                 g = (function (e) {
                     let { navId: t, scrollerRef: n, state: l, onFocus: r } = e,
@@ -120,23 +120,23 @@ function B(e) {
                         }, [l.query?.type, l.query?.queryText, l.query?.isLoading, l.isVisible, l.isInitialAfterError]),
                         u
                     );
-                })({ navId: "channel-autocomplete", scrollerRef: n, state: s, onFocus: (e) => C.setSelectedIndex(e) }),
+                })({ navId: "channel-autocomplete", scrollerRef: n, state: s, onFocus: (e) => A.setSelectedIndex(e) }),
                 x = e.editorRef.current?.getCurrentWord(),
                 S = e.editorRef.current?.getSlateEditor(),
-                y = null;
-            null != S && (y = j.VW.getSelectedParentOfType(S, P.mk)?.[0] ?? null);
-            let E = {
+                E = null;
+            null != S && (E = j.VW.getSelectedParentOfType(S, w.mk)?.[0] ?? null);
+            let y = {
                     ...e,
                     navigator: g,
-                    activeCommand: m,
-                    activeCommandOption: f,
-                    activeInlineAutocompleteInput: y,
+                    activeCommand: f,
+                    activeCommandOption: m,
+                    activeInlineAutocompleteInput: E,
                     canMentionUsers: r.users?.allowMentioning ?? !1,
                     canMentionEveryone: d,
                     hidePersonalInformation: h,
-                    hideMentionDescription: r === k.oU.RULES_INPUT,
+                    hideMentionDescription: r === T.oU.RULES_INPUT,
                     emojiIntention:
-                        r === k.oU.RULES_INPUT
+                        r === T.oU.RULES_INPUT
                             ? V.EmojiIntention.COMMUNITY_CONTENT
                             : p
                               ? V.EmojiIntention.NO_CUSTOM_EMOJI
@@ -144,45 +144,45 @@ function B(e) {
                     currentWord: x?.word ?? "",
                     currentWordIsAtStart: x?.isAtStart === !0,
                     optionText:
-                        null != f
-                            ? (0, v.AA)({ [f.name]: e.editorRef.current?.getCurrentCommandOptionValue() ?? [] }, f.name)
+                        null != m
+                            ? (0, N.AA)({ [m.name]: e.editorRef.current?.getCurrentCommandOptionValue() ?? [] }, m.name)
                             : "",
                 },
-                [C] = i.useState(() => new P.Ay(E));
+                [A] = i.useState(() => new w.Ay(y));
             return (
                 i.useEffect(() => {
-                    C.updateProps(E);
+                    A.updateProps(y);
                 }),
-                i.useImperativeHandle(t, () => C, [C]),
-                i.useEffect(() => () => C.unmount(), [C]),
+                i.useImperativeHandle(t, () => A, [A]),
+                i.useEffect(() => () => A.unmount(), [A]),
                 i.useEffect(() => {
                     function e(e) {
                         return a(e);
                     }
                     return (
-                        C.on("change", e),
-                        C.on("update", u),
+                        A.on("change", e),
+                        A.on("update", u),
                         () => {
-                            (C.off("change", e), C.off("update", u));
+                            (A.off("change", e), A.off("update", u));
                         }
                     );
-                }, [u, C]),
+                }, [u, A]),
                 i.useEffect(() => {
                     let e = s.query?.typeInfo.stores;
                     if (null != e) {
                         function t() {
-                            return C.queryResults();
+                            return A.queryResults();
                         }
                         for (let n of e) n.addChangeListener(t);
                         return () => {
                             for (let n of e) n.removeChangeListener(t);
                         };
                     }
-                }, [C, s.query?.typeInfo]),
-                [s, C, g]
+                }, [A, s.query?.typeInfo]),
+                [s, A, g]
             );
         })({ ...q, guild: et }, z, en),
-        es = $.autocomplete?.forceChatLayer ? C.Ay : E.Ay,
+        es = $.autocomplete?.forceChatLayer ? A.Ay : y.Ay,
         ea = i.useMemo(() => {
             if (!el.isVisible || el.query?.type !== I.DB.MENTIONS) return null;
             let e = el.query.results.users;
@@ -194,14 +194,14 @@ function B(e) {
             );
         }, [el.isVisible, el.query]);
     ((t = Q.guild_id),
-        (K = (0, y.A)(t)),
+        (K = (0, E.A)(t)),
         i.useEffect(() => {
             null == ea ? K.cancel() : K(ea);
         }, [ea, K]));
     let eo = q.focused && null == q.expressionPickerView && el.query?.type === I.DB.MENTIONS ? el.query : null;
     ((n = null != eo),
         (r = null == eo || eo.isLoading ? null : eo.queryText),
-        (B = eo?.resultCount ?? 0),
+        (G = eo?.resultCount ?? 0),
         (H = i.useRef(null)),
         i.useEffect(() => {
             if (!n) {
@@ -211,16 +211,16 @@ function B(e) {
             if (null == r) return;
             let e = H.current,
                 t = e?.query === r;
-            if (t && (e.resultCount === B || e.wasCorrected)) return;
+            if (t && (e.resultCount === G || e.wasCorrected)) return;
             let l = setTimeout(
                 () => {
-                    ((H.current = { query: r, resultCount: B, wasCorrected: t }),
-                        f.O.announce(p.intl.formatToPlainString(p.t.VRczbQ, { count: B }), "polite"));
+                    ((H.current = { query: r, resultCount: G, wasCorrected: t }),
+                        m.O.announce(p.intl.formatToPlainString(p.t.VRczbQ, { count: G }), "polite"));
                 },
-                0 === B ? 1500 : 500,
+                0 === G ? 1500 : 500,
             );
             return () => clearTimeout(l);
-        }, [n, r, B]));
+        }, [n, r, G]));
     let eu = (0, g.aI)(el.selectedIndex);
     (0, x.gf)(ee, el.isVisible, eu);
     let ec = (0, b.l)({ editorHeight: Z, type: $, state: el }),
@@ -229,7 +229,7 @@ function B(e) {
             () => {
                 let e = h.Ay.getSelfEmbeddedActivityForChannel(Q.id),
                     t = h.Ay.getActivityPanelMode();
-                return (0, d.AX)(Q) && null != e && (0, m.H)(e.location) === Q.id && t === W.Gd.PANEL;
+                return (0, d.AX)(Q) && null != e && (0, f.H)(e.location) === Q.id && t === F.Gd.PANEL;
             },
             [Q],
         ),
@@ -247,7 +247,7 @@ function B(e) {
         !el.isVisible || null == el.query || void 0 === ec)
     )
         return null;
-    let em =
+    let ef =
         el.query.typeInfo.renderResults({
             results: el.query.results,
             selectedIndex: el.selectedIndex,
@@ -258,8 +258,8 @@ function B(e) {
             onHover: (e) => ei.onResultHover(e),
             onClick: (e) => ei.onResultClick(e),
         }) ?? null;
-    if (null == em) return null;
-    let ef = { [G.pK]: null == ec, [G.YB]: null != ec, [G.sQ]: null == ec && "bottom" === q.position, [G.mO]: ed },
+    if (null == ef) return null;
+    let em = { [B.pK]: null == ec, [B.YB]: null != ec, [B.sQ]: null == ec && "bottom" === q.position, [B.mO]: ed },
         ep = 490;
     null != ec && (ep = $.autocomplete?.small ? 200 : el.query?.type === I.DB.EMOJIS_AND_STICKERS ? 490 : 245);
     let eg = Math.max(Z, Y?.current?.clientHeight ?? 0),
@@ -267,8 +267,8 @@ function B(e) {
     ep = Math.min(window.innerHeight - 120 - ex - (J ?? 0), ep);
     let eS = (0, l.jsx)(g.Ay, {
         id: ee,
-        className: s()(G.nx, ef),
-        innerClassName: G.Fv,
+        className: s()(B.nx, em),
+        innerClassName: B.Fv,
         onMouseDown: (e) => e.preventDefault(),
         children: (0, l.jsx)(a.hD, {
             navigator: er,
@@ -283,11 +283,11 @@ function B(e) {
                         orientation: "vertical",
                         overflow: "auto",
                         ...n,
-                        className: G.XG,
+                        className: B.XG,
                         style: { maxHeight: ep },
                         role: "listbox",
                         "aria-labelledby": (0, g.Sz)(ee),
-                        children: em,
+                        children: ef,
                     });
                 },
             }),

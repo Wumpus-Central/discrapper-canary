@@ -17,15 +17,15 @@ n.d(
                     onKeyDown: c,
                     gridNavigatorId: d,
                     expressionsListRef: h,
-                    defaultSearchPlaceholder: m,
-                    emptySearchPlaceholder: f,
+                    defaultSearchPlaceholder: f,
+                    emptySearchPlaceholder: m,
                     ref: p,
                 } = e,
                 g = i.useRef(null),
                 [x, S] = (0, o.RQ)((e) => [e.searchQuery, e.isSearchSuggestion], r.x),
-                y = t.useStore((e) => e.searchPlaceholder),
-                [E, C] = t.useStore((e) => [e.inspectedExpressionPosition, e.hasInteracted], r.x),
-                A = i.useCallback(
+                E = t.useStore((e) => e.searchPlaceholder),
+                [y, A] = t.useStore((e) => [e.inspectedExpressionPosition, e.hasInteracted], r.x),
+                C = i.useCallback(
                     (e) => {
                         (t.setActiveCategoryIndex("" === e ? 0 : -1),
                             t.setInspectedExpressionPosition(0, 0),
@@ -36,8 +36,8 @@ n.d(
                     [h, t],
                 ),
                 I = i.useCallback(() => {
-                    A("");
-                }, [A]);
+                    C("");
+                }, [C]);
             return (
                 i.useImperativeHandle(p, () => ({ focus: () => g.current?.focus() })),
                 i.useLayoutEffect(() => {
@@ -50,15 +50,15 @@ n.d(
                         disabled: !n,
                         query: x,
                         ref: g,
-                        placeholder: null != y ? y : n || null == f ? m : f,
+                        placeholder: null != E ? E : n || null == m ? f : m,
                         onClear: I,
                         onKeyDown: c,
-                        onChange: A,
+                        onChange: C,
                         inputProps: {
                             "aria-haspopup": "grid",
                             "aria-controls": d,
                             "aria-expanded": !0,
-                            ...(C ? { "aria-activedescendant": (0, s.Aq)(d, E.columnIndex, E.rowIndex) } : void 0),
+                            ...(A ? { "aria-activedescendant": (0, s.Aq)(d, y.columnIndex, y.rowIndex) } : void 0),
                         },
                     }),
                 })

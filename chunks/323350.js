@@ -9,8 +9,8 @@ var l = n(284009),
     c = n(994500),
     d = n(967198),
     h = n(287809),
-    m = n(427262),
-    f = n(339200),
+    f = n(427262),
+    m = n(339200),
     p = n(827669);
 function g(e, t) {
     let {
@@ -22,36 +22,36 @@ function g(e, t) {
             ignoreTrailingEmptyNodes: a,
             preventEmojiSurrogates: o,
         } = t ?? {},
-        u = e.length > 0 && !f.l5.isText(e[0]);
+        u = e.length > 0 && !m.l5.isText(e[0]);
     null == r && (r = u ? "\n" : "");
     let c = l?.path[0] ?? 0,
         d = i?.path[0] ?? e.length - 1;
     if (a)
         for (let t = d; t >= c; t--) {
             let n = e[t];
-            if (f.l5.isText(n)) {
+            if (m.l5.isText(n)) {
                 if (n.text.length > 0) {
                     d = t;
                     break;
                 }
-            } else if (!f.cv.isEmpty(n)) {
+            } else if (!m.cv.isEmpty(n)) {
                 d = t;
                 break;
             }
             if (t === c) return "";
         }
-    let h = c > 0 && f.AS.isType(e[c - 1], "blockQuote"),
-        m = f.AS.isType(e[c], "blockQuote"),
-        p = f.AS.isType(e[d], "blockQuote"),
+    let h = c > 0 && m.AS.isType(e[c - 1], "blockQuote"),
+        f = m.AS.isType(e[c], "blockQuote"),
+        p = m.AS.isType(e[d], "blockQuote"),
         g = [];
     for (let t = c; t <= d; t++) {
         let r = e[t];
-        if (s && f.l5.isText(r) && 0 === r.text.length) continue;
+        if (s && m.l5.isText(r) && 0 === r.text.length) continue;
         let a = x(r, {
             mode: n,
             start: null != l && t === c ? { path: l.path.slice(1), offset: l.offset } : void 0,
             end: null != i && t === d ? { path: i.path.slice(1), offset: i.offset } : void 0,
-            allowBlockQuotePrefix: null == l || null == i || (!h && (!m || p)),
+            allowBlockQuotePrefix: null == l || null == i || (!h && (!f || p)),
             preventEmojiSurrogates: o,
         });
         (!s || a.length > 0) && g.push(a);
@@ -60,7 +60,7 @@ function g(e, t) {
 }
 function x(e, t) {
     let { mode: n, start: l, allowBlockQuotePrefix: x = !1, preventEmojiSurrogates: S = !1 } = t ?? {};
-    if (f.l5.isText(e))
+    if (m.l5.isText(e))
         return (function (e, t) {
             let { start: n, end: l } = t ?? {};
             return (
@@ -126,7 +126,7 @@ function x(e, t) {
             if ("raw" === n) return t;
             let l = h.default.getUser(e.userId);
             if (null == l) return t;
-            return `@${m.Ay.getUserTag(l, { decoration: "never" })}`;
+            return `@${f.Ay.getUserTag(l, { decoration: "never" })}`;
         }
         case "commandMention":
             return `</${e.commandName}:${e.commandId}>`;
@@ -162,7 +162,7 @@ n.d(
         IQ: x,
         WO: function (e, t) {
             let { mode: n, ignoreTrailingEmptyNodes: l, preventEmojiSurrogates: i } = t ?? {},
-                [r, s] = t?.range != null ? f.ZF.edges(t.range) : [void 0, void 0];
+                [r, s] = t?.range != null ? m.ZF.edges(t.range) : [void 0, void 0];
             return g(e, { mode: n, start: r, end: s, ignoreTrailingEmptyNodes: l, preventEmojiSurrogates: i });
         },
     },

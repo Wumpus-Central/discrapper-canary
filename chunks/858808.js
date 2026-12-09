@@ -1,34 +1,34 @@
-var l = n(477900);
-n(582128);
-var i = n(765178),
-    a = n(866665),
-    s = n(408278),
-    r = n(241326),
-    d = n(183555),
-    o = n(735321),
-    c = n(792996);
-n.d(
+var n = l(477900);
+l(582128);
+var i = l(765178),
+    a = l(866665),
+    s = l(408278),
+    r = l(241326),
+    d = l(183555),
+    c = l(735321),
+    o = l(792996);
+l.d(
     t,
     {},
     {
         A: function (e) {
-            let { game: t, widgetType: n, className: u, onRemove: g } = e,
+            let { game: t, widgetType: l, className: u, onRemove: g } = e,
                 { trackUserProfileEditAction: m } = (0, d.NJ)(),
-                x = c.intl.string(c.t.HUvyDc);
-            return (0, l.jsx)("div", {
+                x = o.intl.string(o.t.HUvyDc);
+            return (0, n.jsx)("div", {
                 className: u,
-                children: (0, l.jsx)(a.m, {
+                children: (0, n.jsx)(a.m, {
                     text: x,
                     ariaHidden: !0,
-                    children: (0, l.jsx)(s.K, {
+                    children: (0, n.jsx)(s.K, {
                         "aria-label": x,
                         icon: r.TrashIcon,
                         size: "sm",
                         variant: "overlay-secondary",
                         onClick: function () {
-                            ((0, o.ef)(n, t.gameId),
-                                i.O.announce(c.intl.string(c.t["08HmMj"])),
-                                m({ action: "GAME_REMOVED", gameId: t.gameId, widgetEdited: n }),
+                            ((0, c.ef)(l, t.gameId),
+                                i.O.announce(o.intl.string(o.t["08HmMj"])),
+                                m({ action: "GAME_REMOVED", gameId: t.gameId, widgetEdited: l }),
                                 g?.());
                         },
                     }),

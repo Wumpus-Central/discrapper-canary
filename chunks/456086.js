@@ -13,8 +13,8 @@ var l,
     x = n(7807),
     p = n(265872),
     j = n(866665),
-    g = n(983851),
-    f = n(885574),
+    f = n(983851),
+    g = n(885574),
     v = n(967198),
     N = n(287809),
     I = n(824744),
@@ -80,10 +80,10 @@ function z(e) {
         { sound: r, channel: c, closePopout: d, refreshPosition: h, renderSoundButton: x } = e,
         p = "0" === r.guildId,
         j = (0, o.bG)([M.A], () => M.A.getGuild(r.guildId)),
-        g = !p && null != j,
-        [f, v] = a.useState(),
+        f = !p && null != j,
+        [g, v] = a.useState(),
         I = (0, E.t)({ location: "SoundmojiGuildInfo" }),
-        A = p || g || null != f || !I,
+        A = p || f || null != g || !I,
         [C, T] = a.useState(!A);
     a.useEffect(() => {
         A ||
@@ -102,12 +102,12 @@ function z(e) {
             (l = (0, E.t)({ location: "useSoundmojiGuildInfoData" })),
             (i = r.guildId !== c?.guild_id),
             {
-                buttonType: a.useMemo(() => (t || !l ? 2 : n ? (g || null == f ? 2 : 0) : 1), [t, n, l, g, f]),
+                buttonType: a.useMemo(() => (t || !l ? 2 : n ? (f || null == g ? 2 : 0) : 1), [t, n, l, f, g]),
                 description: a.useMemo(() => {
-                    let e = null != f;
+                    let e = null != g;
                     return (0, k.YW)({
                         hasSoundmojiPermissions: n,
-                        isInGuild: g,
+                        isInGuild: f,
                         isGuildDiscoverable: e,
                         isSoundFromDifferentGuild: i,
                         canSendSoundmojis: l,
@@ -141,13 +141,13 @@ function z(e) {
                             P.intl.string(P.t.qRkWhZ),
                         )
                         .exhaustive();
-                }, [t, f, n, g, i, l]),
+                }, [t, g, n, f, i, l]),
             }),
         L = y === w.JOIN_GUILD,
         U = !p && C,
         z = a.useMemo(
-            () => (g ? _.GO.createFromGuildRecord(j) : null != f ? _.GO.createFromDiscoverableGuild(f) : void 0),
-            [j, g, f],
+            () => (f ? _.GO.createFromGuildRecord(j) : null != g ? _.GO.createFromDiscoverableGuild(g) : void 0),
+            [j, f, g],
         );
     return U
         ? (0, s.jsx)(O.Y0, {})
@@ -177,18 +177,18 @@ function z(e) {
                                           variant: "body-sm/medium",
                                           color: "text-muted",
                                           className: B.x$,
-                                          children: g ? P.intl.string(P.t.tGDabk) : P.intl.string(P.t.rnOmOa),
+                                          children: f ? P.intl.string(P.t.tGDabk) : P.intl.string(P.t.rnOmOa),
                                       }),
                                       (0, s.jsx)("div", {
                                           className: B.Ff,
                                           children: (0, s.jsx)(S.G7, {
                                               expressionSourceGuild: z,
-                                              hasJoinedExpressionSourceGuild: g,
+                                              hasJoinedExpressionSourceGuild: f,
                                               isDisplayingJoinGuildButtonInPopout: L,
                                               closePopout: d,
                                           }),
                                       }),
-                                      (0, s.jsx)(V, { buttonType: y, discoverableGuildId: f?.id, closePopout: d }),
+                                      (0, s.jsx)(V, { buttonType: y, discoverableGuildId: g?.id, closePopout: d }),
                                   ],
                               }),
                       ],
@@ -295,21 +295,21 @@ function K(e) {
             },
             [u],
         ),
-        g = a.useCallback(() => {
+        f = a.useCallback(() => {
             h(String(Date.now()));
         }, []),
-        f = a.useRef(null);
+        g = a.useRef(null);
     a.useEffect(() => {
-        (u ? f.current?.focus() : f.current?.blur(), r?.(u));
+        (u ? g.current?.focus() : g.current?.blur(), r?.(u));
     }, [u, r]);
     let v = !u;
     return (0, s.jsx)(p.Y, {
-        targetElementRef: f,
+        targetElementRef: g,
         renderPopout: (e) =>
             (0, s.jsx)(c.D, {
                 onClick: (e) => e.stopPropagation(),
                 onMouseOver: (e) => e.stopPropagation(),
-                children: t({ ...e, refreshPosition: g }),
+                children: t({ ...e, refreshPosition: f }),
             }),
         align: "center",
         nudgeAlignIntoViewport: !0,
@@ -332,7 +332,7 @@ function K(e) {
                 shouldShow: v,
                 children: (0, s.jsx)(c.D, {
                     ...e,
-                    innerRef: f,
+                    innerRef: g,
                     "aria-label": l,
                     onClick: x,
                     className: o,
@@ -350,14 +350,14 @@ function q(e) {
                 renderPopout: () => (0, s.jsx)(F, {}),
                 tooltipText: P.intl.string(P.t["19lt24"]),
                 position: "top",
-                children: (0, s.jsx)(g.VoiceNormalIcon, { size: "md", color: "currentColor", className: W.Wo }),
+                children: (0, s.jsx)(f.VoiceNormalIcon, { size: "md", color: "currentColor", className: W.Wo }),
             }),
             (0, s.jsx)(K, {
                 setTooltipShowing: l,
                 renderPopout: (e) => (0, s.jsx)(z, { sound: t, channel: n, renderSoundButton: a, ...e }),
                 tooltipText: P.intl.string(P.t["KVbJU/"]),
                 position: "right",
-                children: (0, s.jsx)(f.CircleInformationIcon, { size: "md", color: "currentColor", className: W.Wo }),
+                children: (0, s.jsx)(g.CircleInformationIcon, { size: "md", color: "currentColor", className: W.Wo }),
             }),
         ],
     });

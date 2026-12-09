@@ -1,4 +1,4 @@
-n.d(t, { J: () => y });
+n.d(t, { J: () => E });
 var l = n(151596),
     i = n(392054),
     r = n(284009),
@@ -9,8 +9,8 @@ var l = n(151596),
     c = n(522602),
     d = n(360161),
     h = n(168186),
-    m = n(792996);
-let f = {
+    f = n(792996);
+let m = {
     [a.n4.SUB_COMMAND]: () => ({ success: !1 }),
     [a.n4.SUB_COMMAND_GROUP]: () => ({ success: !1 }),
     [a.n4.BOOLEAN]: (e) => {
@@ -43,12 +43,12 @@ let f = {
                     if (void 0 !== t.maxLength && void 0 !== t.minLength && t.minLength === t.maxLength)
                         return {
                             success: !1,
-                            error: m.intl.formatToPlainString(n.exactRangeErrorMessage, { value: x(t.minLength) }),
+                            error: f.intl.formatToPlainString(n.exactRangeErrorMessage, { value: x(t.minLength) }),
                         };
                     else if (void 0 !== t.maxLength && void 0 !== t.minLength)
                         return {
                             success: !1,
-                            error: m.intl.formatToPlainString(n.rangeErrorMessage, {
+                            error: f.intl.formatToPlainString(n.rangeErrorMessage, {
                                 minimum: x(t.minLength),
                                 maximum: x(t.maxLength),
                             }),
@@ -56,20 +56,20 @@ let f = {
                     else if (void 0 !== t.minLength)
                         return {
                             success: !1,
-                            error: m.intl.formatToPlainString(n.minErrorMessage, { minimum: x(t.minLength) }),
+                            error: f.intl.formatToPlainString(n.minErrorMessage, { minimum: x(t.minLength) }),
                         };
                     else if (void 0 !== t.maxLength)
                         return {
                             success: !1,
-                            error: m.intl.formatToPlainString(n.maxErrorMessage, { maximum: x(t.maxLength) }),
+                            error: f.intl.formatToPlainString(n.maxErrorMessage, { maximum: x(t.maxLength) }),
                         };
                 }
                 return { success: !0 };
             })(i, t, {
-                exactRangeErrorMessage: m.t["e+9/SY"],
-                rangeErrorMessage: m.t.IE1sTh,
-                minErrorMessage: m.t.rXAFQD,
-                maxErrorMessage: m.t["ycEPx/"],
+                exactRangeErrorMessage: f.t["e+9/SY"],
+                rangeErrorMessage: f.t.IE1sTh,
+                minErrorMessage: f.t.rXAFQD,
+                maxErrorMessage: f.t["ycEPx/"],
             });
             if (!e.success) return e;
         }
@@ -84,7 +84,7 @@ let f = {
         let r = Number(l.ib(u.default.locale, i));
         return null == r || isNaN(r) || !Number.isInteger(r) || !Number.isSafeInteger(r)
             ? { success: !1 }
-            : g(r, t, m.t["8Y5zsp"], m.t.CyRLmH, m.t["VD3Q+S"]);
+            : g(r, t, f.t["8Y5zsp"], f.t.CyRLmH, f.t["VD3Q+S"]);
     },
     [a.n4.NUMBER]: (e, t, n) => {
         s()(t.type === a.n4.NUMBER, "option type must match validator type");
@@ -95,7 +95,7 @@ let f = {
         let r = Number(l.ib(u.default.locale, i));
         return isNaN(r) || r > Number.MAX_SAFE_INTEGER || r < Number.MIN_SAFE_INTEGER
             ? { success: !1 }
-            : g(r, t, m.t["8Y5zsp"], m.t.CyRLmH, m.t["VD3Q+S"]);
+            : g(r, t, f.t["8Y5zsp"], f.t.CyRLmH, f.t["VD3Q+S"]);
     },
     [a.n4.USER]: (e, t, n, l) => {
         if ("text" !== e.type) return { success: "userMention" === e.type };
@@ -143,31 +143,31 @@ function g(e, t, n, l, i) {
         if (null != t.maxValue && null != t.minValue)
             return {
                 success: !1,
-                error: m.intl.formatToPlainString(n, { minimum: x(t.minValue), maximum: x(t.maxValue) }),
+                error: f.intl.formatToPlainString(n, { minimum: x(t.minValue), maximum: x(t.maxValue) }),
             };
         else if (null != t.minValue)
-            return { success: !1, error: m.intl.formatToPlainString(l, { minimum: x(t.minValue) }) };
+            return { success: !1, error: f.intl.formatToPlainString(l, { minimum: x(t.minValue) }) };
         else if (null != t.maxValue)
-            return { success: !1, error: m.intl.formatToPlainString(i, { maximum: x(t.maxValue) }) };
+            return { success: !1, error: f.intl.formatToPlainString(i, { maximum: x(t.maxValue) }) };
     }
     return { success: !0 };
 }
 function x(e) {
-    return e.toLocaleString(m.intl.currentLocale, { useGrouping: !1 });
+    return e.toLocaleString(f.intl.currentLocale, { useGrouping: !1 });
 }
 var S = n(73510);
-function y(e) {
+function E(e) {
     let { option: t, content: n, guildId: r, channelId: s, allowEmptyValues: a, commandOrigin: o = i.iw.CHAT } = e,
         u = null != n ? (0, l.AA)({ content: n }, "content").trim() : "",
         c = t.required;
-    if (null == n) return c ? { success: !1, error: m.intl.string(m.t.JZJQL2) } : { success: !0 };
+    if (null == n) return c ? { success: !1, error: f.intl.string(f.t.JZJQL2) } : { success: !0 };
     if ("" === u)
         return a
             ? { success: !0 }
             : c
-              ? { success: !1, error: m.intl.string(m.t.JZJQL2) }
+              ? { success: !1, error: f.intl.string(f.t.JZJQL2) }
               : { success: !1, error: (0, S.tE)(t) };
     let d = n.length > 1 ? { type: "text", text: u } : n[0],
-        h = f[t.type](d, t, s, r, o);
+        h = m[t.type](d, t, s, r, o);
     return (h.success || null != h.error || (h.error = (0, S.tE)(t)), h);
 }

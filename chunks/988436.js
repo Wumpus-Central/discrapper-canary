@@ -16,8 +16,8 @@ var s = n(477900),
     T = n(738188),
     O = n(192308),
     L = n(775602),
-    S = n(438457),
-    _ = n(144779),
+    _ = n(438457),
+    S = n(144779),
     y = n(413599),
     N = n(178540),
     g = n(506988),
@@ -28,49 +28,49 @@ var s = n(477900),
     P = n(574112),
     h = n(792620),
     v = n(227168),
-    U = n(201805),
-    p = n(818348),
-    j = n(792996),
-    M = n(175276);
+    p = n(201805),
+    U = n(818348),
+    M = n(792996),
+    j = n(175276);
 function b(t) {
     let { icon: e, text: n, errors: i = [], gameTile: o } = t,
         a = i.length > 0,
         l = a ? I.ConnectionUnknownIcon : f.ConnectionFineIcon;
     return (0, s.jsxs)("div", {
-        className: M.dJ,
+        className: j.dJ,
         children: [
             (0, s.jsxs)("div", {
-                className: r()(M.w_, { [M.qu]: a }),
+                className: r()(j.w_, { [j.qu]: a }),
                 children: [
                     (0, s.jsxs)("div", {
-                        className: M.d3,
+                        className: j.d3,
                         children: [
                             e,
                             (0, s.jsx)(d.E, { variant: "body-sm/medium", color: "text-default", children: n }),
                         ],
                     }),
                     (0, s.jsxs)("div", {
-                        className: M.d3,
+                        className: j.d3,
                         children: [
                             o,
                             (0, s.jsx)(l, {
                                 color: "currentColor",
                                 size: "sm",
-                                className: r()({ [M.kX]: !a, [M.z3]: a }),
+                                className: r()({ [j.kX]: !a, [j.z3]: a }),
                             }),
                         ],
                     }),
                 ],
             }),
             (0, s.jsx)("div", {
-                className: M.Tt,
+                className: j.Tt,
                 children: i.map((t) =>
                     (0, s.jsxs)(
                         "div",
                         {
-                            className: M.Ff,
+                            className: j.Ff,
                             children: [
-                                (0, s.jsx)(T.WarningIcon, { size: "sm", color: "currentColor", className: M.z3 }),
+                                (0, s.jsx)(T.WarningIcon, { size: "sm", color: "currentColor", className: j.z3 }),
                                 (0, s.jsx)(d.E, { variant: "body-xs/medium", color: "text-muted", children: t }),
                             ],
                         },
@@ -92,17 +92,17 @@ n.d(
                 v = (0, m.UX)(),
                 w = (0, Q.vU)()?.getId(),
                 q = (0, l.bG)([L.Ay], () => L.Ay.useReducedMotion),
-                W = (0, U.Xf)({ useReducedMotion: q, className: M.Zf }),
-                k = T.filter((t) => ["xbox", "playstation"].includes(t.connected_account_type)),
+                k = (0, p.Xf)({ useReducedMotion: q, className: j.Zf }),
+                W = T.filter((t) => ["xbox", "playstation"].includes(t.connected_account_type)),
                 X = (0, h.YL)(e),
                 z = (0, l.bG)([y.A], () => y.A.getState().theme),
-                F = (0, c.M)(z) ? p.NJ.DARK : p.NJ.LIGHT,
-                { startConsoleQuest: B, startingConsoleQuest: K } = (0, m.Wj)({
+                B = (0, c.M)(z) ? U.NJ.DARK : U.NJ.LIGHT,
+                { startConsoleQuest: F, startingConsoleQuest: K } = (0, m.Wj)({
                     questId: e.id,
                     beforeRequest: () => {
-                        (W.startAnimation(),
-                            (0, S.r)({
-                                type: _.F.CLICK_INTERNAL,
+                        (k.startAnimation(),
+                            (0, _.r)({
+                                type: S.F.CLICK_INTERNAL,
                                 adCreativeType: a.p.QUEST,
                                 adCreativeId: e.id,
                                 questContentCTA: R.Cy.DEFIBRILLATOR,
@@ -112,17 +112,17 @@ n.d(
                             }));
                     },
                     afterRequest: () => {
-                        W.stopAnimation();
+                        k.stopAnimation();
                     },
                 });
             return (
                 (0, i.useEffect)(() => {
-                    f && !O.current && (B(), (O.current = !0));
-                }, [f, B]),
+                    f && !O.current && (F(), (O.current = !0));
+                }, [f, F]),
                 (0, s.jsx)(u.a, {
                     transitionState: n,
                     onClose: o,
-                    title: j.intl.string(j.t.W5lmKt),
+                    title: M.intl.string(M.t.W5lmKt),
                     subtitle: v.message,
                     actions: [
                         {
@@ -138,51 +138,51 @@ n.d(
                                         sourceQuestContent: I,
                                     },
                                 )),
-                            text: j.intl.string(j.t["qiS+xj"]),
+                            text: M.intl.string(M.t["qiS+xj"]),
                         },
-                        { variant: "primary", onClick: () => o(), text: j.intl.string(j.t.cpT0Cq) },
+                        { variant: "primary", onClick: () => o(), text: M.intl.string(M.t.cpT0Cq) },
                     ],
                     children: (0, s.jsxs)(s.Fragment, {
                         children: [
                             (0, s.jsxs)("div", {
-                                className: M.$Q,
+                                className: j.$Q,
                                 children: [
                                     (0, s.jsx)(d.E, {
                                         variant: "body-sm/medium",
                                         color: "text-default",
-                                        children: j.intl.string(j.t["+/hZM/"]),
+                                        children: M.intl.string(M.t["+/hZM/"]),
                                     }),
                                     (0, s.jsxs)(E.D, {
-                                        className: r()(M.Tm, { [M.r9]: K }),
-                                        onClick: B,
+                                        className: r()(j.Tm, { [j.r9]: K }),
+                                        onClick: F,
                                         children: [
-                                            W.render(),
+                                            k.render(),
                                             (0, s.jsx)(d.E, {
                                                 variant: "body-sm/medium",
                                                 color: "currentColor",
-                                                className: M.Zf,
-                                                children: j.intl.string(j.t.wzzjk9),
+                                                className: j.Zf,
+                                                children: M.intl.string(M.t.wzzjk9),
                                             }),
                                         ],
                                     }),
                                 ],
                             }),
                             (0, s.jsxs)("div", {
-                                className: M.ei,
+                                className: j.ei,
                                 children: [
                                     (0, s.jsx)(b, {
                                         icon: (0, s.jsx)(A.ScreenIcon, { size: "sm" }),
-                                        text: j.intl.string(j.t.br3uIi),
+                                        text: M.intl.string(M.t.br3uIi),
                                     }),
                                     (0, s.jsx)(b, {
                                         icon: (0, s.jsx)(x.GameControllerIcon, { size: "sm" }),
-                                        text: j.intl.string(j.t.XF4wuA),
-                                        errors: X ? void 0 : k.map((t) => t.message),
+                                        text: M.intl.string(M.t.XF4wuA),
+                                        errors: X ? void 0 : W.map((t) => t.message),
                                         gameTile: X
                                             ? (0, s.jsx)(C.m, {
                                                   "aria-label": e.config.messages.gameTitle,
                                                   __unsupportedReactNodeAsText: (0, s.jsxs)("div", {
-                                                      className: M.YL,
+                                                      className: j.YL,
                                                       children: [
                                                           (0, s.jsx)(d.E, {
                                                               variant: "body-sm/medium",
@@ -191,14 +191,14 @@ n.d(
                                                           (0, s.jsx)(d.E, {
                                                               variant: "body-xs/normal",
                                                               color: "text-muted",
-                                                              children: j.intl.string(j.t.STpNEC),
+                                                              children: M.intl.string(M.t.STpNEC),
                                                           }),
                                                       ],
                                                   }),
                                                   children: (0, s.jsx)("img", {
-                                                      className: M.rC,
+                                                      className: j.rC,
                                                       alt: e.config.messages.gameTitle,
-                                                      src: (0, D.tW)(e, D.fY.GAME_TILE, F).url,
+                                                      src: (0, D.tW)(e, D.fY.GAME_TILE, B).url,
                                                   }),
                                               })
                                             : null,

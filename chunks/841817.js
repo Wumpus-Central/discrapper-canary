@@ -20,38 +20,38 @@ var l = n(477900),
     c = n(626584),
     d = n(274652),
     h = n(458914),
-    m = n(118517),
-    f = n(853145),
+    f = n(118517),
+    m = n(853145),
     p = n(378570),
     g = n(400492),
     x = n(734057),
     S = n(803224),
-    y = n(74477),
-    E = n(934581),
-    C = n(582128),
-    A = n(404938),
+    E = n(74477),
+    y = n(934581),
+    A = n(582128),
+    C = n(404938),
     I = n(778712),
     b = n(97808),
-    N = n(825484),
-    v = n(43990),
-    T = n(559106),
-    k = n(939249),
+    v = n(825484),
+    N = n(43990),
+    k = n(559106),
+    T = n(939249),
     j = n(834730),
     _ = n(47167),
     R = n(713654),
-    w = n(598104),
+    P = n(598104),
     O = n(145497),
-    P = n(71393),
+    w = n(71393),
     L = n(994500),
     M = n(287809),
     D = n(427262),
     U = n(652215),
     V = n(792996),
-    F = n(510723);
-function W(e) {
+    W = n(510723);
+function F(e) {
     return e.isForumPost() ? (x.A.getChannel(e.parent_id) ?? e) : e;
 }
-function G(e, t) {
+function B(e, t) {
     let n = (0, R.gU)(e);
     return null == n
         ? null
@@ -59,28 +59,28 @@ function G(e, t) {
           ? (0, l.jsx)(n, { size: "custom", width: 12, height: 12, color: "currentColor", "aria-hidden": !0 })
           : (0, l.jsx)(n, { size: t, color: "currentColor", "aria-hidden": !0 });
 }
-function B(e) {
+function G(e) {
     let { channel: t, targetChannel: n, transitionState: i, onClose: r, onReturn: s, onDiscard: a } = e,
-        o = W(t),
+        o = F(t),
         u = t.getGuildId(),
         c =
             null == u || u !== n.getGuildId()
                 ? (function (e) {
-                      let t = W(e),
-                          n = P.A.getGuild(e.getGuildId());
+                      let t = F(e),
+                          n = w.A.getGuild(e.getGuildId());
                       if (null != n)
                           return {
-                              icon: (0, l.jsx)(O.Ay, { guild: n, iconSize: 32, className: F.sm }),
+                              icon: (0, l.jsx)(O.Ay, { guild: n, iconSize: 32, className: W.sm }),
                               primary: n.name,
                               secondary: (0, _.m1)(t, M.default, L.A),
                           };
                       let i = (e.recipients ?? []).map((e) => M.default.getUser(e)).filter(Boolean);
                       if (e.type === U.rbe.GROUP_DM)
                           return {
-                              icon: (0, l.jsx)(w.A, {
+                              icon: (0, l.jsx)(P.A, {
                                   channel: e,
                                   size: I._3.SIZE_32,
-                                  className: F.sm,
+                                  className: W.sm,
                                   "aria-hidden": !0,
                               }),
                               primary: (0, _.m1)(e, M.default, L.A),
@@ -93,7 +93,7 @@ function B(e) {
                                   ? (0, l.jsx)(b.eu, {
                                         size: I._3.SIZE_32,
                                         src: r.getAvatarURL(null, 32),
-                                        className: F.sm,
+                                        className: W.sm,
                                         "aria-hidden": !0,
                                     })
                                   : null,
@@ -102,13 +102,13 @@ function B(e) {
                       };
                   })(t)
                 : null,
-        d = C.useCallback(() => {
+        d = A.useCallback(() => {
             (r(), s());
         }, [r, s]),
-        h = C.useCallback(() => {
+        h = A.useCallback(() => {
             (a(), r());
         }, [r, a]);
-    return (0, l.jsx)(A.a, {
+    return (0, l.jsx)(C.a, {
         size: "sm",
         title: V.intl.string(V.t.YeUur2),
         subtitle: (function (e) {
@@ -120,16 +120,16 @@ function B(e) {
                     recipientName: D.Ay.getName(n) ?? (0, _.m1)(e, M.default, L.A),
                     recipientHook: (e) => (0, l.jsx)("strong", { children: e }),
                 });
-            let i = W(e),
-                r = P.A.getGuild(e.getGuildId()),
+            let i = F(e),
+                r = w.A.getGuild(e.getGuildId()),
                 s = (0, _.m1)(i, M.default, L.A),
                 a = null != r ? s : (D.Ay.getName(n) ?? s);
             return V.intl.format(V.t.hjBbhU, {
                 destinationName: a,
                 destinationHook: (e) =>
                     (0, l.jsxs)("span", {
-                        className: F.Fx,
-                        children: [null != r ? G(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
+                        className: W.Fx,
+                        children: [null != r ? B(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
                     }),
             });
         })(t),
@@ -137,30 +137,30 @@ function B(e) {
         onClose: r,
         role: "alertdialog",
         actions: [],
-        actionBarInput: (0, l.jsxs)(N.e, {
-            className: F.o1,
+        actionBarInput: (0, l.jsxs)(v.e, {
+            className: W.o1,
             direction: "vertical",
             fullWidth: !0,
             children: [
-                (0, l.jsx)(v.$, { autoFocus: !0, text: V.intl.string(V.t.h7tN5I), variant: "secondary", onClick: d }),
-                (0, l.jsx)(v.$, { text: V.intl.string(V.t.IQrVoF), variant: "critical-primary", onClick: h }),
+                (0, l.jsx)(N.$, { autoFocus: !0, text: V.intl.string(V.t.h7tN5I), variant: "secondary", onClick: d }),
+                (0, l.jsx)(N.$, { text: V.intl.string(V.t.IQrVoF), variant: "critical-primary", onClick: h }),
             ],
         }),
         children:
             null != c
-                ? (0, l.jsx)(T.vN, {
+                ? (0, l.jsx)(k.vN, {
                       offset: { right: 4, bottom: 4 },
-                      children: (0, l.jsxs)(k.D, {
-                          className: F.j_,
+                      children: (0, l.jsxs)(T.D, {
+                          className: W.j_,
                           onClick: d,
                           "aria-label": V.intl.string(V.t.h7tN5I),
                           children: [
                               c.icon,
                               (0, l.jsxs)("div", {
-                                  className: F.Yr,
+                                  className: W.Yr,
                                   children: [
                                       (0, l.jsx)(j.E, {
-                                          className: F.ed,
+                                          className: W.ed,
                                           variant: "body-md/semibold",
                                           color: "text-default",
                                           lineClamp: 1,
@@ -168,11 +168,11 @@ function B(e) {
                                       }),
                                       null != c.secondary && "" !== c.secondary
                                           ? (0, l.jsxs)("div", {
-                                                className: F.lj,
+                                                className: W.lj,
                                                 children: [
-                                                    null != t.getGuildId() ? G(o, 12) : null,
+                                                    null != t.getGuildId() ? B(o, 12) : null,
                                                     (0, l.jsx)(j.E, {
-                                                        className: F.ed,
+                                                        className: W.ed,
                                                         variant: "body-xs/medium",
                                                         color: "text-muted",
                                                         lineClamp: 1,
@@ -212,7 +212,7 @@ function en(e) {
 }
 function el(e) {
     if (0 === e.length) return "";
-    let t = (e.length > 256 ? (0, E.A)(e, 256) : e).map((e) => Math.min(Math.round(e), 255));
+    let t = (e.length > 256 ? (0, y.A)(e, 256) : e).map((e) => Math.min(Math.round(e), 255));
     return i.fromByteArray(new Uint8Array(t));
 }
 function ei(e) {
@@ -224,7 +224,7 @@ function er(e) {
 }
 async function es(e) {
     if (!(0, H.t)()) return void Z.warn("Voice message recording is not supported on this client");
-    if (!y.A.getConfig({ location: y.R }).enabled || (0, K.tO)()) return;
+    if (!E.A.getConfig({ location: E.R }).enabled || (0, K.tO)()) return;
     let t = (0, K.yC)();
     if (null != t)
         if (null == x.A.getChannel(t)) er(t);
@@ -236,7 +236,7 @@ async function es(e) {
             null != n &&
                 null != i &&
                 (0, s.qf)((e) =>
-                    (0, l.jsx)(B, {
+                    (0, l.jsx)(G, {
                         ...e,
                         channel: n,
                         targetChannel: i,
@@ -286,7 +286,7 @@ async function ea(e) {
     }
     if (t.durationSecs < 0.5) return void Y(t);
     let l = el(n.samples);
-    em(e, t.file, t.durationSecs, l, t.cleanup);
+    ef(e, t.file, t.durationSecs, l, t.cleanup);
 }
 function eo(e) {
     let t = J;
@@ -336,14 +336,14 @@ async function ed(e) {
             return;
         }
         if (t.durationSecs < 0.5) return void Y(t);
-        em(e, t.file, t.durationSecs, n.waveform, t.cleanup);
+        ef(e, t.file, t.durationSecs, n.waveform, t.cleanup);
     }
 }
 function eh(e) {
     let t = J;
     (null != t && t.channelId === e && (ee(t), t.backend.cancel(), (J = null)), er(e), (0, K.zh)(e));
 }
-function em(e, t, n, l, i) {
+function ef(e, t, n, l, i) {
     let r = x.A.getChannel(e);
     if (null == r) return void i?.();
     let s = new u.bK({ platform: d.x.WEB, file: t, channelId: r.id }, r.id);
@@ -354,7 +354,7 @@ function em(e, t, n, l, i) {
         }
         (s.once("complete", a), s.once("error", a));
     }
-    let c = f.A.getPendingReply(e),
+    let c = m.A.getPendingReply(e),
         p = o.A.getSendMessageOptionsForReply(c);
     (o.A.sendMessage(r.id, { content: "", tts: !1, invalidEmojis: [], validNonShortcutEmojis: [] }, void 0, {
         flags: U.pr7.IS_VOICE_MESSAGE,
@@ -365,7 +365,7 @@ function em(e, t, n, l, i) {
         },
         ...p,
     }),
-        (0, m.Jx)(e));
+        (0, f.Jx)(e));
 }
 a.h.subscribe("LOGOUT", function () {
     let e = J;

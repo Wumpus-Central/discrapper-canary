@@ -28,12 +28,12 @@ let d = `
     ];
 function s(e, t, r, o) {
     var l, i, s, c, g, b;
-    let p, h, x, m, y, f;
+    let p, h, x, m, y, v;
     if (null == e) return;
     ((o = o ?? e.value),
         null == a && null != document.body && ((a = document.createElement("textarea")), document.body.appendChild(a)));
     let {
-            paddingSize: v,
+            paddingSize: f,
             borderSize: w,
             boxSizing: j,
             sizingStyle: z,
@@ -55,7 +55,7 @@ function s(e, t, r, o) {
         }),
         { minHeight: C, maxHeight: V } =
             ((i = z),
-            (s = v),
+            (s = f),
             (c = w),
             (g = j),
             (b = r),
@@ -68,14 +68,14 @@ function s(e, t, r, o) {
             (y = a.scrollHeight),
             a.setAttribute("rows", `${b}`),
             (a.value = ""),
-            (f = a.scrollHeight),
-            "border-box" === g ? ((y += c), (f += c)) : "content-box" === g && ((y -= s), (f -= s)),
-            { minHeight: y, maxHeight: f });
+            (v = a.scrollHeight),
+            "border-box" === g ? ((y += c), (v += c)) : "content-box" === g && ((y -= s), (v -= s)),
+            { minHeight: y, maxHeight: v });
     (a.setAttribute("style", z + ";" + d),
         (a.value = o),
         null != t ? a.setAttribute("rows", `${t}`) : a.removeAttribute("rows"));
     let M = Math.ceil(a.scrollHeight + 1);
-    return ("border-box" === j ? (M += w) : "content-box" === j && (M -= v), (M = Math.max(C, Math.min(M, V))));
+    return ("border-box" === j ? (M += w) : "content-box" === j && (M -= f), (M = Math.max(C, Math.min(M, V))));
 }
 r.d(
     t,

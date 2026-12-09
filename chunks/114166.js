@@ -15,7 +15,7 @@ function h(e, t, n) {
         return null != n && n > 0 ? Math.min(l, n) * t : l * t;
     }
 }
-class m extends r.PureComponent {
+class f extends r.PureComponent {
     static Positions = c;
     prevAnimate;
     currAnimate;
@@ -109,4 +109,4 @@ class m extends r.PureComponent {
         });
     }
 }
-n.d(t, {}, { A: m, x: h });
+n.d(t, {}, { A: f, x: h });

@@ -13,10 +13,10 @@ var l = n(855986),
                     c = (0, i.A)(),
                     d = n.length,
                     h = null != t.upsellLongMessages && d > 2e3 && u,
-                    m = null != t.upsellLongMessages && !u,
-                    f = (a ?? c) - d,
-                    p = f > (o ?? a ?? c / 10);
-                return { isVisible: (h && f >= 0) || !p, showsUpsell: m && !p };
+                    f = null != t.upsellLongMessages && !u,
+                    m = (a ?? c) - d,
+                    p = m > (o ?? a ?? c / 10);
+                return { isVisible: (h && m >= 0) || !p, showsUpsell: f && !p };
             },
         },
     ));

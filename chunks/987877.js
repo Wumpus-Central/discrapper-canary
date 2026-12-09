@@ -6,8 +6,8 @@ var l = t(448741),
     s = t(71393),
     o = t(449054),
     c = t(661191),
-    u = t(652215),
-    d = t(575279);
+    d = t(652215),
+    u = t(575279);
 t.d(
     n,
     {},
@@ -28,8 +28,8 @@ t.d(
                     }
             }
             let h = new URLSearchParams();
-            (null != m && c.default.isProbablyAValidSnowflake(m) && h.append(d.Nl, m),
-                (0, i.A)(u.BVt.CHANNEL(e, n, t), { search: h.toString() }));
+            (null != m && c.default.isProbablyAValidSnowflake(m) && h.append(u.Nl, m),
+                (0, i.A)(d.BVt.CHANNEL(e, n, t), { search: h.toString() }));
         },
     },
 );

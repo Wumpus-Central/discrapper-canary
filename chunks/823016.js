@@ -1,7 +1,7 @@
-var l = n(477900),
-    i = n(582128),
-    a = n(775602),
-    s = n(818348);
+var n = l(477900),
+    i = l(582128),
+    a = l(775602),
+    s = l(818348);
 let r = i.createContext(null),
     d = {
         registerItemRef: () => s.tE,
@@ -9,21 +9,21 @@ let r = i.createContext(null),
         manageFocusOnReorder: s.tE,
         manageFocusOnDelete: s.tE,
     };
-n.d(
+l.d(
     t,
     {},
     {
         B: function (e) {
-            let { children: t, emptyListFallbackRef: n } = e,
+            let { children: t, emptyListFallbackRef: l } = e,
                 s = i.useRef(new Map()),
                 d = i.useRef(new Map()),
-                o = i.useRef([]),
-                c = i.useCallback(() => {
-                    o.current = Array.from(s.current.keys()).sort((e, t) => {
-                        let n = s.current.get(e),
-                            l = s.current.get(t);
-                        if (null == n || null == l) return 0;
-                        let i = n.compareDocumentPosition(l);
+                c = i.useRef([]),
+                o = i.useCallback(() => {
+                    c.current = Array.from(s.current.keys()).sort((e, t) => {
+                        let l = s.current.get(e),
+                            n = s.current.get(t);
+                        if (null == l || null == n) return 0;
+                        let i = l.compareDocumentPosition(n);
                         return (i & Node.DOCUMENT_POSITION_FOLLOWING) != 0
                             ? -1
                             : +((i & Node.DOCUMENT_POSITION_PRECEDING) != 0);
@@ -51,11 +51,11 @@ n.d(
                 x = i.useCallback(
                     (e) => {
                         if (!a.Ay.keyboardModeEnabled) return;
-                        c();
-                        let t = o.current,
-                            l = t.indexOf(e);
-                        if (-1 === l) return;
-                        let i = l + 1 < t.length ? l + 1 : l - 1;
+                        o();
+                        let t = c.current,
+                            n = t.indexOf(e);
+                        if (-1 === n) return;
+                        let i = n + 1 < t.length ? n + 1 : n - 1;
                         if (i >= 0) {
                             let e = t[i];
                             requestAnimationFrame(() => {
@@ -64,10 +64,10 @@ n.d(
                             });
                         } else
                             requestAnimationFrame(() => {
-                                n?.focus();
+                                l?.focus();
                             });
                     },
-                    [n, c],
+                    [l, o],
                 ),
                 f = i.useMemo(
                     () => ({
@@ -78,7 +78,7 @@ n.d(
                     }),
                     [u, g, m, x],
                 );
-            return (0, l.jsx)(r.Provider, { value: f, children: t });
+            return (0, n.jsx)(r.Provider, { value: f, children: t });
         },
         r: function () {
             return i.useContext(r) ?? d;

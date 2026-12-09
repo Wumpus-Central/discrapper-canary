@@ -13,17 +13,17 @@ var l = n(477900),
     x = n(470020),
     p = n(456086),
     j = n(102597),
-    g = n(904054),
-    f = n(584014),
+    f = n(904054),
+    g = n(584014),
     v = n(253932),
     N = n(129230),
     I = n(652215);
 function b(e, t) {
-    let { isPlaying: n, playSound: l } = (0, f.A)(null != e ? (0, j.A)(e.soundId) : null);
+    let { isPlaying: n, playSound: l } = (0, g.A)(null != e ? (0, j.A)(e.soundId) : null);
     return {
         isPlaying: n,
         playSound: s.useCallback(async () => {
-            let n = (0, g.A)(e?.volume ?? 1, v.HO.getSetting());
+            let n = (0, f.A)(e?.volume ?? 1, v.HO.getSetting());
             return (
                 !!(await l({ volume: n })) &&
                 (N.default.track(I.HAw.SOUNDMOJI_PLAY, {
@@ -90,13 +90,13 @@ let G = function (e) {
         d = (0, r.bG)([E.A], () => E.A.getSoundById(a), [a]),
         h = s.useMemo(() => (0, x.A)(t, n, a, i) ?? d, [t, n, a, i, d]),
         j = (0, r.bG)([T.A], () => T.A.getChannel(t)),
-        g = (0, m.X)({ location: "SoundboardMention" }),
-        f = s.useRef(null),
+        f = (0, m.X)({ location: "SoundboardMention" }),
+        g = s.useRef(null),
         { isPlaying: N, playSound: I } = b(h, j),
         y = s.useCallback(async () => {
-            (await I()) && f.current?.addAnimation();
+            (await I()) && g.current?.addAnimation();
         }, [I]);
-    return g
+    return f
         ? null == h
             ? (0, l.jsx)(S, { playSound: y })
             : o && !c
@@ -114,7 +114,7 @@ let G = function (e) {
                         tooltipClassName: _.YL,
                         tooltipContentClassName: _.R3,
                         tooltipOverride: (0, l.jsx)(p.WE, { sound: h }),
-                        soundmojiVisualEffectRef: f,
+                        soundmojiVisualEffectRef: g,
                     },
                     `${h.soundId}`,
                 )

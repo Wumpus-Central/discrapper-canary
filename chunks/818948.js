@@ -61,7 +61,7 @@ n.d(
                     }
                     return t.filter((e) => e.length > 0);
                 })(e.children),
-                m = e.children
+                f = e.children
                     .map((e) => {
                         var t;
                         return s.AS.isInTypes(e, a)
@@ -69,8 +69,8 @@ n.d(
                             : "\x02";
                     })
                     .join("\n");
-            if (null != n && n.key === m && n.syntax === t) return ((n.children = e.children), n.document);
-            let f = (function (e, t, n) {
+            if (null != n && n.key === f && n.syntax === t) return ((n.children = e.children), n.document);
+            let m = (function (e, t, n) {
                 let i = { blocks: Array(t).fill(null), codeBlocks: [], inlineCodes: [] },
                     s = 0;
                 for (let t of e)
@@ -97,14 +97,14 @@ n.d(
                                 let n = d + a[e].length;
                                 (c.push({ start: d, contentStart: d + t[e].prefix.length, end: n }), (d = n + 1));
                             }
-                            function m(e) {
+                            function f(e) {
                                 let t = c.findIndex((t) => {
                                     let { end: n } = t;
                                     return e <= n;
                                 });
                                 return -1 === t ? null : t;
                             }
-                            let f = new Set();
+                            let m = new Set();
                             for (let l of (function (e) {
                                 let t = [];
                                 return (
@@ -131,10 +131,10 @@ n.d(
                                     t
                                 );
                             })(s)) {
-                                let i = m(l.openStart);
+                                let i = f(l.openStart);
                                 if (null == i) continue;
-                                let r = m(l.closeStart);
-                                for (let e = i + 1; e < (r ?? t.length); e++) f.add(e);
+                                let r = f(l.closeStart);
+                                for (let e = i + 1; e < (r ?? t.length); e++) m.add(e);
                                 e.codeBlocks.push({
                                     openLine: t[i].index,
                                     closeLine: null != r ? t[r].index : null,
@@ -261,7 +261,7 @@ n.d(
                                         r = Math.min(t, s);
                                     if (
                                         (r > n &&
-                                            !(f.has(l) && e.attributes.includes("codeBlockText")) &&
+                                            !(m.has(l) && e.attributes.includes("codeBlockText")) &&
                                             o.push({
                                                 ...e,
                                                 text: e.text.slice(n - e.start, r - e.start),
@@ -296,7 +296,7 @@ n.d(
                         })(i, t, s, n) + 1;
                 return i;
             })(d, e.children.length, t);
-            return (u.set(e, { children: e.children, syntax: t, key: m, document: f }), f);
+            return (u.set(e, { children: e.children, syntax: t, key: f, document: m }), m);
         },
         tA: function (e, t) {
             let n = d(e, t);

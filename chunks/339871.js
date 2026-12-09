@@ -28,8 +28,8 @@ function d(e, t) {
     let s = l.substring(i, r),
         u = {};
     return (
-        m({ result: u, text: s, startIndex: i, syntax: "***", type1: "italics", type2: "bold" }),
-        m({ result: u, text: s, startIndex: i, syntax: "___", type1: "italics", type2: "underline" }),
+        f({ result: u, text: s, startIndex: i, syntax: "***", type1: "italics", type2: "bold" }),
+        f({ result: u, text: s, startIndex: i, syntax: "___", type1: "italics", type2: "underline" }),
         h(u, s, i, "**", "bold"),
         h(u, s, i, "*", "italics"),
         h(u, s, i, "_", "italics"),
@@ -41,17 +41,17 @@ function d(e, t) {
     );
 }
 function h(e, t, n, l, i) {
-    let r = f(t, l);
+    let r = m(t, l);
     r >= 0 && (e[i] = { chars: l, location: n + r });
 }
-function m(e) {
+function f(e) {
     let { result: t, text: n, startIndex: l, syntax: i, type1: r, type2: s } = e,
-        a = f(n, i);
+        a = m(n, i);
     a >= 0 &&
         ((t[r] = { chars: i.substring(0, 1), location: a + l }),
         (t[s] = { chars: i.substring(1), location: a + l + 1 }));
 }
-function f(e, t) {
+function m(e, t) {
     let n = e.indexOf(t);
     if (n >= 0) {
         let l = t.charAt(0);
@@ -72,9 +72,9 @@ n.d(
                         o = r.before[t],
                         d = r.after[t],
                         h = a.VW.node(e, n.path),
-                        m = a.VW.node(e, l.path);
-                    if (null == h || null == m || !a.l5.isText(h[0]) || !a.l5.isText(m[0])) return;
-                    let f = a.PW.equals(h[1], m[1]);
+                        f = a.VW.node(e, l.path);
+                    if (null == h || null == f || !a.l5.isText(h[0]) || !a.l5.isText(f[0])) return;
+                    let m = a.PW.equals(h[1], f[1]);
                     if (null != o && null != d) {
                         let t = { path: n.path, offset: o.location },
                             i = { path: l.path, offset: d.location };
@@ -83,7 +83,7 @@ n.d(
                         let r = n.offset,
                             u = l.offset;
                         (a.Kh.isBefore(n, t) || (r -= o.chars.length),
-                            f && !a.Kh.isBefore(l, t) && (u -= o.chars.length),
+                            m && !a.Kh.isBefore(l, t) && (u -= o.chars.length),
                             a.Kh.isAfter(l, i) && (u -= d.chars.length),
                             s.b.select(e, {
                                 anchor: { path: n.path, offset: Math.max(0, r) },
@@ -93,10 +93,10 @@ n.d(
                         let i = u[t];
                         (s.b.insertText(e, i, { at: l }), s.b.insertText(e, i, { at: n }));
                         let r = h[0].text.length + i.length,
-                            a = m[0].text.length + (f ? 2 * i.length : i.length);
+                            a = f[0].text.length + (m ? 2 * i.length : i.length);
                         s.b.select(e, {
                             anchor: { path: n.path, offset: Math.min(r, n.offset + i.length) },
-                            focus: { path: l.path, offset: Math.min(a, l.offset + (f ? i.length : 0)) },
+                            focus: { path: l.path, offset: Math.min(a, l.offset + (m ? i.length : 0)) },
                         });
                     }
                 });

@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => v, Q9: () => D, W: () => L }), n(321073));
+(n.d(t, { Ay: () => N, Q9: () => D, W: () => L }), n(321073));
 var l = n(626551),
     i = n(635377),
     r = n.n(i),
@@ -9,20 +9,20 @@ var l = n(626551),
     c = n(98424),
     d = n(980045),
     h = n(280164),
-    m = n(927813),
-    f = n(856383),
+    f = n(927813),
+    m = n(856383),
     p = n(186306),
     g = n(818948),
     x = n(323350),
     S = n(35277),
-    y = n(339200),
-    E = n(551483),
-    C = n(891031),
-    A = n(611818);
+    E = n(339200),
+    y = n(551483),
+    A = n(891031),
+    C = n(611818);
 let I = new o.Vy("withCodeBlocks"),
     b = new Set(["line"]),
-    N = /^[a-z0-9_+\-.#]+$/i;
-function v(e) {
+    v = /^[a-z0-9_+\-.#]+$/i;
+function N(e) {
     let { onChange: t } = e,
         n = null,
         l = null,
@@ -59,11 +59,11 @@ function v(e) {
                             null != e.closeLine &&
                                 ((l[e.closeLine].wasInCodeBlock = !0), (l[e.closeLine].closesCodeBlock = !0));
                         }
-                        return (k(l, n), l);
+                        return (T(l, n), l);
                     })(e, n, t);
                 let l = [],
                     i = null;
-                for (let t of y.VW.blocks(e))
+                for (let t of E.VW.blocks(e))
                     ((i = (function (e, t, n, l, i) {
                         let r = (function (e) {
                                 let t,
@@ -73,13 +73,13 @@ function v(e) {
                                     r = /\\|```/g;
                                 for (let e = 0; e < n.children.length; e++) {
                                     let s = n.children[e];
-                                    if (y.l5.isText(s))
+                                    if (E.l5.isText(s))
                                         for (r.lastIndex = 0; null != (t = r.exec(s.text));) {
                                             if ("\\" === t[0]) {
                                                 r.lastIndex += 1;
                                                 continue;
                                             }
-                                            i.push({ path: y.PW.child(l, e), offset: t.index });
+                                            i.push({ path: E.PW.child(l, e), offset: t.index });
                                         }
                                 }
                                 return i;
@@ -88,25 +88,25 @@ function v(e) {
                             a = r[r.length - 1],
                             o = null;
                         if (null != a) {
-                            let [t] = y.VW.node(e, a.path);
+                            let [t] = E.VW.node(e, a.path);
                             o = t.text.substring(a.offset + 3);
                         }
                         let u = n && null != s,
                             c = n && 0 === r.length,
                             d = l && 0 === r.length,
                             h = (u ? r.slice(1) : r).length % 2 == 1,
-                            m = h && (null == o || "" === o || null != o.match(N)),
-                            f = m && null != o && "" !== o ? o.toLowerCase() : null;
+                            f = h && (null == o || "" === o || null != o.match(v)),
+                            m = f && null != o && "" !== o ? o.toLowerCase() : null;
                         return {
                             blockEntry: t,
                             wasInCodeBlock: n,
                             isInCodeBlock: c,
                             isStyledCodeBlockLine: d,
-                            lang: h || u ? f : i,
+                            lang: h || u ? m : i,
                             hljsTypes: null,
                             closesCodeBlock: u,
                             opensCodeBlock: h,
-                            opensCodeBlockOnOwnLine: m,
+                            opensCodeBlockOnOwnLine: f,
                         };
                     })(
                         e,
@@ -116,7 +116,7 @@ function v(e) {
                         null != i && (i.opensCodeBlock || !i.closesCodeBlock) ? i.lang : null,
                     )),
                         l.push(i));
-                return (k(l, t), l);
+                return (T(l, t), l);
             })(e, t);
             var l,
                 i = e,
@@ -146,9 +146,9 @@ function v(e) {
                                 i = !1;
                                 try {
                                     (p.o.withoutSaving(e, () => {
-                                        y.VW.withoutNormalizing(e, r);
+                                        E.VW.withoutNormalizing(e, r);
                                     }),
-                                        (n = y.VW.richValue(e)));
+                                        (n = E.VW.richValue(e)));
                                 } catch (e) {
                                     I.warn("error applying syntax highlighting to editor", e);
                                 }
@@ -158,20 +158,20 @@ function v(e) {
     return (
         (e.onChange = () => {
             let i = (0, g.Sd)(e);
-            ((y.VW.richValue(e) !== n || i !== l) &&
+            ((E.VW.richValue(e) !== n || i !== l) &&
                 (p.o.withoutSaving(e, () => {
-                    y.VW.withoutNormalizing(e, r);
+                    E.VW.withoutNormalizing(e, r);
                 }),
-                (n = y.VW.richValue(e)),
+                (n = E.VW.richValue(e)),
                 (l = i)),
                 t());
         }),
         e
     );
 }
-let T = new Map();
-for (let [e, t] of Object.entries(A)) e.startsWith("a-") && null != t && T.set(e, t);
-function k(e, t) {
+let k = new Map();
+for (let [e, t] of Object.entries(C)) e.startsWith("a-") && null != t && k.set(e, t);
+function T(e, t) {
     let n = [],
         i = !1;
     for (let r of e) {
@@ -182,7 +182,7 @@ function k(e, t) {
             if (null != i && "ansi" === (0, d.py)(i)) {
                 let t = (function (e, t) {
                     let n = a()(e),
-                        i = P.get(n);
+                        i = w.get(n);
                     if (null != i && i.length === t) return i;
                     let r = [[]],
                         s = 0;
@@ -200,11 +200,11 @@ function k(e, t) {
                     }
                     let u = 0;
                     for (let t of (0, l.$M)(e)) {
-                        o(e.substring(u, t.position), [C.ansiControlSequence]);
+                        o(e.substring(u, t.position), [A.ansiControlSequence]);
                         let n = (0, d.OT)(t);
-                        (o(t.value, null != n ? [A.ansi] : [], n), (u = t.position + t.value.length));
+                        (o(t.value, null != n ? [C.ansi] : [], n), (u = t.position + t.value.length));
                     }
-                    return (o(e.substring(u), [C.ansiControlSequence]), r.length !== t) ? null : (P.set(n, r), r);
+                    return (o(e.substring(u), [A.ansiControlSequence]), r.length !== t) ? null : (w.set(n, r), r);
                 })(e, n.length);
                 for (let e = 0; e < n.length; e++) n[e].hljsTypes = t?.[e] ?? [];
             } else
@@ -217,8 +217,8 @@ function k(e, t) {
                             let s = c.m.getConfig({ location: "syntax_highlighting_editor" }),
                                 o = (0, c.j)(r, s),
                                 u = (0, h.F0)(r, o),
-                                m = (0, h.Hv)(r, o);
-                            if (null == m) return (l?.(r, u), null);
+                                f = (0, h.Hv)(r, o);
+                            if (null == f) return (l?.(r, u), null);
                             let p = a()(`${u}\0${r}\0${e}`),
                                 g = _.get(p);
                             if (null === g) return null;
@@ -229,13 +229,13 @@ function k(e, t) {
                             if (R.has(p)) return null;
                             try {
                                 let t = (0, h.jL)(u, "editor", () =>
-                                    "v1" !== u || (0, d.VB)(e) ? m.highlightToSpans(e) : null,
+                                    "v1" !== u || (0, d.VB)(e) ? f.highlightToSpans(e) : null,
                                 );
                                 if (null == t) return (_.set(p, null), null);
                                 if (((i = t.spans), null != l && t.missingInjections.length > 0)) {
                                     let e = O.get(p);
                                     for (let n of (null == e &&
-                                        w(p) &&
+                                        P(p) &&
                                         ((e = t.missingInjections),
                                         !(async function (e, t, n) {
                                             (O.set(e, t), await (0, h.jr)(t, n), O.delete(e));
@@ -246,7 +246,7 @@ function k(e, t) {
                             } catch (e) {
                                 return (
                                     R.set(p, !0),
-                                    f.A.captureException(e instanceof Error ? e : Error(String(e)), {
+                                    m.A.captureException(e instanceof Error ? e : Error(String(e)), {
                                         tags: { app_context: "syntax_highlighting" },
                                         extra: { lang: r, surface: "editor", engine: u },
                                     }),
@@ -299,7 +299,7 @@ function k(e, t) {
                                         t >= 0 && a.splice(t, 1);
                                     }
                                 return (d(e.length), i);
-                            })(e, i, T);
+                            })(e, i, k);
                             return x.length !== n ? null : (_.set(p, x), x);
                         })(e, t, n.length, l);
                         if (null != i) for (let e = 0; e < n.length; e++) n[e].hljsTypes = i[e];
@@ -310,28 +310,28 @@ function k(e, t) {
         (i && n.push(r), r.opensCodeBlock && (i = !0));
     }
 }
-let j = { max: 250, maxAge: +m.A.Millis.MINUTE, updateAgeOnGet: !0 },
+let j = { max: 250, maxAge: +f.A.Millis.MINUTE, updateAgeOnGet: !0 },
     _ = new (r())(j),
     R = new (r())(j),
-    w = (0, u.Gn)(),
+    P = (0, u.Gn)(),
     O = new Map();
 (0, h.cP)(() => {
     _.reset();
 });
-let P = new (r())(j);
+let w = new (r())(j);
 function L(e, t) {
     let n = (0, g.p0)(e);
     return null != n ? (0, g.tA)(n, t) : M(e, t);
 }
 function M(e, t) {
     let n = 0;
-    for (let l of y.VW.nodes(e, {
-        at: { anchor: { path: E.fP, offset: 0 }, focus: t },
+    for (let l of E.VW.nodes(e, {
+        at: { anchor: { path: y.fP, offset: 0 }, focus: t },
         mode: "lowest",
-        match: (e) => y.l5.isText(e),
+        match: (e) => E.l5.isText(e),
     })) {
         let e = l[0].text;
-        y.PW.equals(l[1], t.path) && (e = e.substring(0, t.offset));
+        E.PW.equals(l[1], t.path) && (e = e.substring(0, t.offset));
         let i = e.match(/```/g);
         n += i?.length ?? 0;
     }
@@ -339,6 +339,6 @@ function M(e, t) {
 }
 function D(e) {
     if (null == e.selection) return !1;
-    let t = y.ZF.start(e.selection);
+    let t = E.ZF.start(e.selection);
     return M(e, t);
 }

@@ -15,13 +15,13 @@ t.d(
                     height: s,
                     color: o = a.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: c = "",
-                    ...u
+                    ...d
                 } = e,
-                d = (0, r.J)(n),
-                m = d?.width ?? t,
-                h = d?.height ?? s;
+                u = (0, r.J)(n),
+                m = u?.width ?? t,
+                h = u?.height ?? s;
             return (0, l.jsxs)("svg", {
-                ...(0, i.A)(u),
+                ...(0, i.A)(d),
                 xmlns: "http://www.w3.org/2000/svg",
                 width: m,
                 height: h,

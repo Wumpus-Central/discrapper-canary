@@ -5,8 +5,8 @@ var l = t(477900),
     s = t(939249),
     o = t(173936),
     c = t(834730),
-    u = t(331322),
-    d = t(776078),
+    d = t(331322),
+    u = t(776078),
     m = t(43990),
     h = t(46653),
     p = t(287809),
@@ -74,16 +74,16 @@ t.d(
                           (0, l.jsx)("div", {
                               children: (0, l.jsx)("div", {
                                   className: C.wx,
-                                  children: (0, l.jsxs)(u.B, {
+                                  children: (0, l.jsxs)(d.B, {
                                       direction: "horizontal",
                                       justify: "space-between",
                                       children: [
-                                          (0, l.jsxs)(u.B, {
+                                          (0, l.jsxs)(d.B, {
                                               direction: "horizontal",
                                               gap: 8,
                                               children: [
-                                                  (0, l.jsx)(d.ScienceIcon, { size: "lg" }),
-                                                  (0, l.jsxs)(u.B, {
+                                                  (0, l.jsx)(u.ScienceIcon, { size: "lg" }),
+                                                  (0, l.jsxs)(d.B, {
                                                       direction: "vertical",
                                                       gap: 0,
                                                       children: [

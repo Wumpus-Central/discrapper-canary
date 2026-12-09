@@ -9,22 +9,22 @@ var l = n(582128),
     c = n(309010),
     d = n(287809),
     h = n(473145),
-    m = n(927578),
-    f = n(209932),
+    f = n(927578),
+    m = n(209932),
     p = n(807348),
     g = n(620632),
     x = n(73153),
     S = n(463347),
-    y = n(125831),
-    E = n(652215),
-    C = n(805143),
-    A = n(194567),
+    E = n(125831),
+    y = n(652215),
+    A = n(805143),
+    C = n(194567),
     I = n(980504),
     b = n(682901);
-function N(e, t) {
+function v(e, t) {
     return (null != t && (e = t(e)), e.map((e, t) => ({ type: p.uq.SOUND, sound: e, index: t })));
 }
-function v(e) {
+function N(e) {
     let {
             sections: t,
             guildIds: n,
@@ -42,14 +42,14 @@ function v(e) {
         let t = o[e];
         null != t && u.push(t);
     }
-    let c = N(u, s);
+    let c = v(u, s);
     c.length > 0 && t.push({ key: r, categoryInfo: { type: r }, items: c });
 }
-function T(e, t) {
-    let n = t.get("0") ?? I.pD;
-    e.push({ key: p.Cx.DEFAULTS, categoryInfo: { type: p.Cx.DEFAULTS }, items: N(n, A.U9) });
-}
 function k(e, t) {
+    let n = t.get("0") ?? I.pD;
+    e.push({ key: p.Cx.DEFAULTS, categoryInfo: { type: p.Cx.DEFAULTS }, items: v(n, C.U9) });
+}
+function T(e, t) {
     return e.find((e) => {
         let { categoryInfo: n } = e;
         return n.type === t;
@@ -57,8 +57,8 @@ function k(e, t) {
 }
 function j(e, t, n) {
     if (0 === t.length) return e;
-    let l = { key: p.Cx.NITRO_PREMIUM, categoryInfo: { type: p.Cx.NITRO_PREMIUM, isNitroLocked: !n }, items: N(t) },
-        i = n ? (k(e, p.Cx.FREQUENTLY_USED) ?? k(e, p.Cx.FAVORITES)) : k(e, p.Cx.DEFAULTS);
+    let l = { key: p.Cx.NITRO_PREMIUM, categoryInfo: { type: p.Cx.NITRO_PREMIUM, isNitroLocked: !n }, items: v(t) },
+        i = n ? (T(e, p.Cx.FREQUENTLY_USED) ?? T(e, p.Cx.FAVORITES)) : T(e, p.Cx.DEFAULTS);
     if (null == i) return n ? [l, ...e] : e;
     let r = e.indexOf(i) + 1;
     return [...e.slice(0, r), l, ...e.slice(r)];
@@ -66,17 +66,17 @@ function j(e, t, n) {
 function _(e) {
     let { filterOutEmptyCurrentGuild: t = !1, favoritableNitroPremiumSounds: n = I.pD } =
             arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-        k = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
+        T = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         j = (0, i.bG)([d.default], () => d.default.getCurrentUser()),
-        _ = m.Ay.isPremium(j, b.PremiumTypes.TIER_2),
-        [R, w, O, P] = (0, i.yK)([f.A], () => [
-            f.A.getSounds(),
-            f.A.getFavorites(),
-            f.A.getFrequentlyUsedSoundIds(),
-            f.A.isFetching(),
+        _ = f.Ay.isPremium(j, b.PremiumTypes.TIER_2),
+        [R, P, O, w] = (0, i.yK)([m.A], () => [
+            m.A.getSounds(),
+            m.A.getFavorites(),
+            m.A.getFrequentlyUsedSoundIds(),
+            m.A.isFetching(),
         ]),
-        L = (0, A.IJ)(),
-        M = (0, C.Y)(e, !1),
+        L = (0, C.IJ)(),
+        M = (0, A.Y)(e, !1),
         D = (0, i.yK)([o.A], () => {
             let e = [];
             return (
@@ -87,9 +87,9 @@ function _(e) {
                 e
             );
         }),
-        U = m.Ay.canUseSoundboardEverywhere(j),
+        U = f.Ay.canUseSoundboardEverywhere(j),
         V = (0, i.bG)([o.A], () => o.A.getGuild(e?.guild_id)),
-        F = (0, i.bG)(
+        W = (0, i.bG)(
             [u.A],
             () => {
                 let { canCreateExpressions: e } = (0, s.ie)(V);
@@ -97,14 +97,14 @@ function _(e) {
             },
             [V],
         ),
-        W = l.useMemo(() => {
+        F = l.useMemo(() => {
             let e = new Set([
                 ...[...M, "0"].flatMap((e) => (R.get(e) ?? I.pD).map((e) => e.soundId)),
                 ...n.map((e) => e.soundId),
             ]);
-            return O.filter((t) => !w.has(t) && e.has(t)).slice(0, 3);
-        }, [O, w, R, M, n]),
-        G = (0, i.bG)([c.Ay, a.A, o.A], () => {
+            return O.filter((t) => !P.has(t) && e.has(t)).slice(0, 3);
+        }, [O, P, R, M, n]),
+        B = (0, i.bG)([c.Ay, a.A, o.A], () => {
             let e = c.Ay.getVoiceChannelId(),
                 t = null != e ? a.A.getChannel(e) : null;
             return t?.guild_id != null ? o.A.getGuild(t.guild_id) : void 0;
@@ -113,17 +113,17 @@ function _(e) {
         !(function (e) {
             var t;
             if (null == e || null == d.default.getCurrentUser()) return;
-            let n = f.A.getTopSoundboardSoundsMetadata(e);
+            let n = m.A.getTopSoundboardSoundsMetadata(e);
             if (null != n) {
                 let { topSoundsTTL: e } = n;
                 if (null == e || Date.now() < e) return;
             }
-            y.A.getIsFetching(e) ||
+            E.A.getIsFetching(e) ||
                 ((t = e),
                 (0, S.tZ)(t) ||
                     (x.h.dispatch({ type: "TOP_SOUNDBOARD_SOUNDS_FETCH", guildId: t }),
                     g.Bo.get({
-                        url: E.Rsh.TOP_SOUNDBOARD_SOUNDS_FOR_GUILD(t),
+                        url: y.Rsh.TOP_SOUNDBOARD_SOUNDS_FOR_GUILD(t),
                         oldFormErrors: !0,
                         rejectWithError: !0,
                     }).then(
@@ -137,23 +137,23 @@ function _(e) {
                             }),
                         () => x.h.dispatch({ type: "TOP_SOUNDBOARD_SOUNDS_FETCH_FAILURE", guildId: t }),
                     )));
-        })(G?.id);
+        })(B?.id);
     });
-    let B = (0, i.yK)([f.A], () => f.A.getTopSoundboardSoundIds(G?.id)),
-        K = l.useMemo(() => B.slice(0, 3), [B]);
+    let G = (0, i.yK)([m.A], () => m.A.getTopSoundboardSoundIds(B?.id)),
+        K = l.useMemo(() => G.slice(0, 3), [G]);
     return l.useMemo(() => {
         let e = 0,
             l = 0,
             i = [];
-        return k
-            ? (T(i, R),
+        return T
+            ? (k(i, R),
               {
                   categories: i,
                   availableSounds: R.get("0") ?? I.pD,
-                  isFetching: P,
+                  isFetching: w,
                   soundCounts: { favoriteSoundCount: 0, unlockedCustomSoundCount: 0, lockedCustomSoundCount: 0 },
               })
-            : (null != G &&
+            : (null != B &&
                   (function (e, t, n) {
                       let { allSounds: l, topSoundIds: i } = n,
                           r = {};
@@ -167,24 +167,24 @@ function _(e) {
                           e.push({
                               key: p.Cx.TOP_SOUNDS,
                               categoryInfo: { type: p.Cx.TOP_SOUNDS, guild: t },
-                              items: N(s),
+                              items: v(s),
                           });
-                  })(i, G, { allSounds: R, topSoundIds: K }),
-              v({
+                  })(i, B, { allSounds: R, topSoundIds: K }),
+              N({
                   sections: i,
                   guildIds: M,
                   allSounds: R,
-                  potentialSoundIdsForSection: Array.from(w),
+                  potentialSoundIdsForSection: Array.from(P),
                   sectionType: p.Cx.FAVORITES,
-                  sortSoundsFn: A.XP,
+                  sortSoundsFn: C.XP,
                   additionalSounds: n,
               }),
-              W.length > 0 &&
-                  v({
+              F.length > 0 &&
+                  N({
                       sections: i,
                       guildIds: M,
                       allSounds: R,
-                      potentialSoundIdsForSection: W,
+                      potentialSoundIdsForSection: F,
                       sectionType: p.Cx.FREQUENTLY_USED,
                       additionalSounds: n,
                   }),
@@ -197,7 +197,7 @@ function _(e) {
                               sortSoundsFn: s,
                           } = n,
                           a = i.get(t.id) ?? [],
-                          o = N(a, s),
+                          o = v(a, s),
                           u = a.length < (0, h.fA)(t) && l,
                           c = 0 === o.length;
                       ((u || c) && !r && o.push({ type: p.uq.ADD_SOUND, guild: t }),
@@ -208,17 +208,17 @@ function _(e) {
                                   items: o,
                               }));
                   })(i, V, {
-                      currentGuildHasAddPermissions: F,
+                      currentGuildHasAddPermissions: W,
                       allSounds: R,
                       filterOutEmptyCurrentGuild: t,
                       sortSoundsFn: L,
                   }),
-              U || T(i, R),
+              U || k(i, R),
               !(function (e) {
                   let { sections: t, guilds: n, currentGuildId: l, allSounds: i, hasNitro: r, sortSoundsFn: s } = e;
                   for (let e of n) {
                       if (e.id === l) continue;
-                      let n = N(i.get(e.id) ?? [], s);
+                      let n = v(i.get(e.id) ?? [], s);
                       n.length > 0 &&
                           t.push({
                               categoryInfo: { type: p.Cx.GUILD, guild: e, isNitroLocked: !r },
@@ -227,7 +227,7 @@ function _(e) {
                           });
                   }
               })({ sections: i, guilds: D, currentGuildId: V?.id, allSounds: R, hasNitro: _, sortSoundsFn: L }),
-              U && T(i, R),
+              U && k(i, R),
               i.forEach((t) => {
                   t.categoryInfo.type === p.Cx.GUILD &&
                       (t.categoryInfo.isNitroLocked ? (l += t.items.length) : (e += t.items.length));
@@ -235,14 +235,14 @@ function _(e) {
               {
                   categories: i,
                   availableSounds: Array.from(R.values()).flat(),
-                  isFetching: P,
-                  soundCounts: { favoriteSoundCount: w.size, unlockedCustomSoundCount: e, lockedCustomSoundCount: l },
+                  isFetching: w,
+                  soundCounts: { favoriteSoundCount: P.size, unlockedCustomSoundCount: e, lockedCustomSoundCount: l },
               });
-    }, [M, R, w, !0, V, F, t, U, D, k, P, _, L, W, G, K, n]);
+    }, [M, R, P, !0, V, W, t, U, D, T, w, _, L, F, B, K, n]);
 }
 function R(e, t, n) {
     return l.useMemo(
-        () => (n.length > 0 ? [{ key: p.Cx.SEARCH, categoryInfo: { type: p.Cx.SEARCH }, items: N(t) }] : e),
+        () => (n.length > 0 ? [{ key: p.Cx.SEARCH, categoryInfo: { type: p.Cx.SEARCH }, items: v(t) }] : e),
         [e, n.length, t],
     );
 }

@@ -13,8 +13,8 @@ var l = n(477900),
     x = n(27232),
     p = n(505930),
     j = n(194261),
-    g = n(782134),
-    f = n(307301),
+    f = n(782134),
+    g = n(307301),
     v = n(834730),
     N = n(890856),
     I = n(565645),
@@ -203,11 +203,11 @@ function ee(e) {
             (ee ? k.HO.getSetting() : k.dG.getSetting()?.volume) ?? 100,
             !ee && h?.isVocal() ? K.a.VOICE : K.a.DEFAULT,
         ),
-        { createMultipleConfettiAt: eg } = s.useContext(A.x),
-        ef = s.useRef(null),
+        { createMultipleConfettiAt: ef } = s.useContext(A.x),
+        eg = s.useRef(null),
         ev =
             ((t = m.soundId),
-            (n = ef.current),
+            (n = eg.current),
             s.useMemo(() => {
                 if (null == n || "1" !== t) return { x: 0, y: 0 };
                 let e = n.getBoundingClientRect();
@@ -223,7 +223,7 @@ function ee(e) {
         ey = !(0, z.Ir)(em, m, h) && !ee,
         e_ = y || (S && !ey),
         eS = C.LW.useStore().bottomPosition ?? 0,
-        eO = ef.current?.getBoundingClientRect().bottom ?? 0,
+        eO = eg.current?.getBoundingClientRect().bottom ?? 0,
         [eR, eG] = s.useState(!1),
         eM = s.useCallback(() => {
             eG(!0);
@@ -237,7 +237,7 @@ function ee(e) {
         (eE &&
             !eN &&
             ((eI.current = Math.min(eI.current + 0.01, 0.1)),
-            Math.random() < eI.current && eg(ev.x, ev.y, void 0, void 0, { sprite: J.dR })),
+            Math.random() < eI.current && ef(ev.x, ev.y, void 0, void 0, { sprite: J.dR })),
         null != M)
             ? M(e)
             : O || ex(P);
@@ -256,7 +256,7 @@ function ee(e) {
                       className: i()($.C4, $.hz, e, { [$.hn]: eT }),
                   })
                 : null
-            : (0, l.jsx)(g.PlayIcon, { size: "xs", color: "currentColor", className: i()($.C4, e) });
+            : (0, l.jsx)(f.PlayIcon, { size: "xs", color: "currentColor", className: i()($.C4, e) });
     }
     let eB = (0, l.jsx)("div", {
         onMouseEnter: eM,
@@ -274,7 +274,7 @@ function ee(e) {
         );
     }, [eE]);
     let eV =
-            ((a = ef.current),
+            ((a = eg.current),
             null == (u = a?.parentElement?.getBoundingClientRect())
                 ? { width: 0, height: 0 }
                 : { width: u.width, height: u.height }),
@@ -317,7 +317,7 @@ function ee(e) {
                         (0, l.jsxs)("div", {
                             className: i()($.KM, { [$.hn]: eT, [$.o6]: eP }),
                             "aria-hidden": !0,
-                            ref: ef,
+                            ref: eg,
                             children: [
                                 eT && eP
                                     ? (0, l.jsxs)("span", {
@@ -355,7 +355,7 @@ function ee(e) {
                                                     (0, l.jsxs)("div", {
                                                         className: $.c9,
                                                         children: [
-                                                            (0, l.jsx)(f.PlusSmallIcon, {
+                                                            (0, l.jsx)(g.PlusSmallIcon, {
                                                                 size: "md",
                                                                 color: "currentColor",
                                                                 className: $.y_,

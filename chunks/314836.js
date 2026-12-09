@@ -1,4 +1,4 @@
-n.d(t, { A: () => E });
+n.d(t, { A: () => y });
 var l = n(582128),
     i = n(850992),
     r = n(807348),
@@ -9,15 +9,15 @@ var l = n(582128),
     c = n(866665),
     d = n(890856),
     h = n(307301),
-    m = n(834730),
-    f = n(931991),
+    f = n(834730),
+    m = n(931991),
     p = n(797179),
     g = n(792996),
     x = n(948611),
     S = n(308078);
-function y(e) {
+function E(e) {
     let { guild: t, focused: n, onSelectItem: l, ...i } = e,
-        { canCreateExpressions: r } = (0, f.nr)(t);
+        { canCreateExpressions: r } = (0, m.nr)(t);
     return (0, a.jsx)(c.m, {
         text: g.intl.string(g.t["fHo+z1"]),
         shouldShow: !r,
@@ -30,7 +30,7 @@ function y(e) {
                 onClick: () => (null != l ? l() : (0, p.A)(t.id)),
                 children: [
                     (0, a.jsx)(h.PlusSmallIcon, { size: "sm", color: "currentColor" }),
-                    (0, a.jsx)(m.E, {
+                    (0, a.jsx)(f.E, {
                         variant: "body-xs/semibold",
                         color: r ? "currentColor" : "text-muted",
                         children: g.intl.string(g.t["8Fu/S7"]),
@@ -40,7 +40,7 @@ function y(e) {
         }),
     });
 }
-function E(e) {
+function y(e) {
     let {
             descriptor: t,
             soundButtonProps: n,
@@ -50,40 +50,40 @@ function E(e) {
             suppressPlaySound: c,
             getItemProps: d,
             onSelectItem: h,
-            onItemMouseEnter: m,
-            buttonOverlay: f,
+            onItemMouseEnter: f,
+            buttonOverlay: m,
             isNitroLocked: p,
             showLockForDisabledSound: g,
             inExpressionPicker: x,
             isNew: S,
         } = e,
-        E = i.LW.useStore((e) => e.inspectedExpressionPosition),
-        C = `${a}-${o}`,
-        A = u && E.rowIndex === a && E.columnIndex === o;
+        y = i.LW.useStore((e) => e.inspectedExpressionPosition),
+        A = `${a}-${o}`,
+        C = u && y.rowIndex === a && y.columnIndex === o;
     switch (t.item.type) {
         case r.uq.SOUND:
             return (0, l.createElement)(s.Ay, {
                 ...d(o),
                 ...n,
-                key: C,
+                key: A,
                 sound: t.item.sound,
                 suppressPlaySound: c,
-                focused: A,
-                onMouseEnter: () => m(o),
+                focused: C,
+                onMouseEnter: () => f(o),
                 onSelectItem: (e) => h(t, e),
                 enableSecondaryActions: !0,
-                buttonOverlay: f,
+                buttonOverlay: m,
                 inNitroLockedSection: p,
                 showLockForDisabledSound: g,
                 isSoundmoji: !0 === x,
                 isNew: S,
             });
         case r.uq.ADD_SOUND:
-            return (0, l.createElement)(y, {
+            return (0, l.createElement)(E, {
                 ...d(o),
-                key: C,
+                key: A,
                 guild: t.item.guild,
-                focused: A,
+                focused: C,
                 onSelectItem: () => h(t),
             });
     }

@@ -9,8 +9,8 @@ var l,
     c = n(608299),
     d = n(101555),
     h = n(203982),
-    m = n(652215),
-    f = n(792996),
+    f = n(652215),
+    m = n(792996),
     p = n(33720),
     g =
         (((l = {})[(l.SMALL = 0)] = "SMALL"),
@@ -29,15 +29,15 @@ let S = function (e) {
             children: s,
             actions: g,
             handleEditModal: S,
-            keyboardModeEnabled: y,
-            onKeyDown: E,
-            draftType: C,
-            size: A = 1,
+            keyboardModeEnabled: E,
+            onKeyDown: y,
+            draftType: A,
+            size: C = 1,
             ref: I,
         } = e,
         b = r.useRef(null),
-        { onFocus: N, ...v } = (0, o.rm)(t),
-        { handleFocus: T, handleBlur: k } = (function (e) {
+        { onFocus: v, ...N } = (0, o.rm)(t),
+        { handleFocus: k, handleBlur: T } = (function (e) {
             let [t, n] = (0, r.useState)(!1);
             return {
                 handleFocus: (0, r.useCallback)(
@@ -55,14 +55,14 @@ let S = function (e) {
                 ),
                 isFocused: t,
             };
-        })(N),
-        j = 0 === A,
+        })(v),
+        j = 0 === C,
         _ = null != g;
     return (0, i.jsx)(u.vN, {
         children: (0, i.jsx)("li", {
-            ...v,
-            onFocus: T,
-            onBlur: k,
+            ...N,
+            onFocus: k,
+            onBlur: T,
             onClick: function (e) {
                 if (0 === e.detail && null != b.current) {
                     let e = b.current.querySelector('[role="button"], button');
@@ -70,24 +70,24 @@ let S = function (e) {
                 }
             },
             onKeyDown: function (e) {
-                if (y) {
+                if (E) {
                     switch (e.which) {
-                        case m.Ks6.D:
-                            (e.preventDefault(), c.A.remove(n, t, C));
+                        case f.Ks6.D:
+                            (e.preventDefault(), c.A.remove(n, t, A));
                             return;
-                        case m.Ks6.E:
+                        case f.Ks6.E:
                             null != S && (e.preventDefault(), S(e));
                             return;
-                        case m.Ks6.BACKSPACE:
+                        case f.Ks6.BACKSPACE:
                             e.ctrlKey
-                                ? (e.preventDefault(), c.A.clearAll(n, C))
-                                : (e.preventDefault(), c.A.remove(n, t, C));
+                                ? (e.preventDefault(), c.A.clearAll(n, A))
+                                : (e.preventDefault(), c.A.remove(n, t, A));
                             return;
-                        case m.Ks6.ARROW_UP:
+                        case f.Ks6.ARROW_UP:
                             if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
-                            (e.preventDefault(), h._.dispatchToLastSubscribed(m.jej.FOCUS_MESSAGES, { atEnd: !0 }));
+                            (e.preventDefault(), h._.dispatchToLastSubscribed(f.jej.FOCUS_MESSAGES, { atEnd: !0 }));
                     }
-                    E?.(e);
+                    y?.(e);
                 }
             },
             className: a()(p.Se, l),
@@ -103,7 +103,7 @@ let S = function (e) {
                               children: (0, i.jsx)("div", {
                                   className: a()(p.KY, { [p.BN]: j }),
                                   onContextMenu: x,
-                                  "aria-label": f.intl.string(f.t["8Lu3Du"]),
+                                  "aria-label": m.intl.string(m.t["8Lu3Du"]),
                                   children: (0, i.jsx)(d.Ay, { className: a()({ [p.BX]: j }), children: g }),
                               }),
                           })

@@ -18,7 +18,7 @@ n.d(
                 disabled: c = !1,
                 dangerous: d,
                 ref: h,
-                ...m
+                ...f
             } = e;
             return (0, l.jsx)(s.D, {
                 innerRef: h,
@@ -26,7 +26,7 @@ n.d(
                 onContextMenu: c ? void 0 : n,
                 "aria-disabled": !!c || void 0,
                 className: r()(i, { [a.x6]: !0, [a.wH]: o, [a.r9]: c, [a.lv]: d }),
-                ...m,
+                ...f,
                 children: u,
             });
         },

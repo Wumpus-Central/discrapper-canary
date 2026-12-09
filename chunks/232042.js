@@ -13,8 +13,8 @@ var s = n(503698),
     x = n(446057),
     p = n(778492),
     j = n(922288),
-    g = n(986226),
-    f = n(56059),
+    f = n(986226),
+    g = n(56059),
     v = n(781481),
     N = n(760911),
     I = n(534890),
@@ -134,7 +134,7 @@ n.d(
                     });
                     break;
                 case "announcement-spoiler":
-                    s = (0, l.jsx)(g.AnnouncementsSpoilerIcon, {
+                    s = (0, l.jsx)(f.AnnouncementsSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,
@@ -142,7 +142,7 @@ n.d(
                     });
                     break;
                 case "forum":
-                    s = (0, l.jsx)(f.ForumIcon, {
+                    s = (0, l.jsx)(g.ForumIcon, {
                         size: "md",
                         color: "currentColor",
                         className: G.Kk,

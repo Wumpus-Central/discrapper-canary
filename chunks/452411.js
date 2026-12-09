@@ -1,4 +1,4 @@
-n.d(e, { A: () => t_ });
+n.d(e, { A: () => tS });
 var s = n(477900),
     i = n(43990),
     o = n(859799),
@@ -17,10 +17,10 @@ var s = n(477900),
     T = n(321538),
     O = n(577090),
     L = n(792996);
-function S(t, e) {
+function _(t, e) {
     return d.o.VIDEO.has(t) ? E.Cy.WATCH_VIDEO : (0, x.vA)(e) ? E.Cy.START_QUEST : E.Cy.ACCEPT_QUEST;
 }
-function _(t, e, n, s) {
+function S(t, e, n, s) {
     let { launchInGameActivity: i } = (0, o.zW)(t);
     return (0, A.K$)(t)
         ? () => {
@@ -47,7 +47,7 @@ let y = function (t) {
                 isQuestAccessSuspended: E = !1,
             } = t,
             y = (0, o.fc)(e),
-            N = _(e, r, a, S(n, e)),
+            N = S(e, r, a, _(n, e)),
             g = (0, c.b2)(d),
             m = g ? (0, T.Q_)(e).icon : (0, T.Oz)(e),
             { badge: D } = C.useContext(f.f),
@@ -100,7 +100,7 @@ let y = function (t) {
                 sourceQuestContent: r,
             }),
             T = (0, l.vj)(e),
-            O = _(e, o, r, S(n, e));
+            O = S(e, o, r, _(n, e));
         return (0, s.jsx)(i.$, { variant: (0, c.wX)(A), fullWidth: !0, size: E, onClick: x ? O : f, text: x ? T : I });
     };
 var g = n(855986),
@@ -146,14 +146,14 @@ var Q = n(323889),
     P = n(141628),
     h = n(509434),
     v = n(438457),
-    U = n(144779),
-    p = n(506988),
-    j = n(971649),
-    M = n(651892),
+    p = n(144779),
+    U = n(506988),
+    M = n(971649),
+    j = n(651892),
     b = n(574112),
     w = n(73142),
     q = n(284846);
-function W(t) {
+function k(t) {
     let {
             quest: e,
             analyticsCtxQuestContent: n,
@@ -163,14 +163,14 @@ function W(t) {
             size: u,
             isQuestAccessSuspended: c = !1,
         } = t,
-        d = (0, j.wW)(),
+        d = (0, M.wW)(),
         [A, x] = C.useState(!1),
         { startingConsoleQuest: I, startConsoleQuest: f } = (0, o.Wj)({
             questId: e.id,
             beforeRequest: () => {
                 (x(!0),
                     (0, v.r)({
-                        type: U.F.CLICK_INTERNAL,
+                        type: p.F.CLICK_INTERNAL,
                         adCreativeType: Q.p.QUEST,
                         adCreativeId: e.id,
                         questContentCTA: E.Cy.DEFIBRILLATOR,
@@ -197,11 +197,11 @@ function W(t) {
         text: L.intl.string(L.t.nPThNb),
     });
 }
-var k = n(935399),
+var W = n(935399),
     X = n(847374),
     z = n(265872),
-    F = n(165862),
-    B = n(477782),
+    B = n(165862),
+    F = n(477782),
     K = n(834730),
     V = n(820081),
     Y = n(663417),
@@ -230,27 +230,27 @@ function ta(t) {
             isQuestAccessSuspended: x = !1,
         } = t,
         { xboxAccounts: I, playstationAccounts: f } = (0, o.Du)(),
-        S = C.useMemo(() => {
+        _ = C.useMemo(() => {
             let t = new Set();
             return (I.length > 0 && t.add(tr.fg2.XBOX), f.length > 0 && t.add(tr.fg2.PLAYSTATION), t);
         }, [I.length, f.length]),
-        _ = C.useContext(J.q),
+        S = C.useContext(J.q),
         [y, N] = (0, o.tZ)(e.id),
         [g, m] = C.useState(null),
-        [D, R] = C.useState(_?.getAutoOpen() ?? !1),
+        [D, R] = C.useState(S?.getAutoOpen() ?? !1),
         [Q, P] = C.useState(null),
         v = C.useRef(null),
-        U = (0, j.go)(),
-        p = (0, G.O)((t) => t.errorHintsByQuestId.get(e.id));
-    (0, k.u5)(() => {
-        (_?.setAutoOpen(!1), D && _?.onMenuOpen());
+        p = (0, M.go)(),
+        U = (0, G.O)((t) => t.errorHintsByQuestId.get(e.id));
+    (0, W.u5)(() => {
+        (S?.setAutoOpen(!1), D && S?.onMenuOpen());
     });
-    let M = C.useCallback(
+    let j = C.useCallback(
             (t) => {
-                if (y === O.fO.CONSOLE && g === t && S.has(t))
-                    return p?.some((t) => (0, b.$J)(t) === g) ? "error" : "connected";
+                if (y === O.fO.CONSOLE && g === t && _.has(t))
+                    return U?.some((t) => (0, b.$J)(t) === g) ? "error" : "connected";
             },
-            [y, g, p, S],
+            [y, g, U, _],
         ),
         w = C.useCallback(
             (t) => {
@@ -261,12 +261,12 @@ function ta(t) {
                             content: l,
                             position: d,
                             ctaContent: E.Cy.OPEN_GAME_LINK,
-                            impressionId: U,
+                            impressionId: p,
                             sourceQuestContent: u,
                         }));
                     return;
                 }
-                (S.has(t) ||
+                (_.has(t) ||
                     (0, b.Ps)(
                         { quest: e },
                         {
@@ -274,7 +274,7 @@ function ta(t) {
                             ctaContent: E.Cy.CONNECT_CONSOLE,
                             position: d,
                             rowIndex: A,
-                            impressionId: U,
+                            impressionId: p,
                             sourceQuestContent: u,
                         },
                         t,
@@ -282,17 +282,17 @@ function ta(t) {
                     m(t),
                     N(O.fO.CONSOLE));
             },
-            [S, N, e, l, d, A, u, U],
+            [_, N, e, l, d, A, u, p],
         ),
         q = C.useCallback(
-            (t) => (t === O.fO.DESKTOP ? y === O.fO.DESKTOP : y === O.fO.CONSOLE && g === t && S.has(t)),
-            [y, g, S],
+            (t) => (t === O.fO.DESKTOP ? y === O.fO.DESKTOP : y === O.fO.CONSOLE && g === t && _.has(t)),
+            [y, g, _],
         ),
-        W = [
+        k = [
             ...n.map((t) => ({
                 value: t,
                 get label() {
-                    return S.has(t)
+                    return _.has(t)
                         ? L.intl.formatToPlainString(L.t.LEgD7t, {
                               platform: L.intl.string(t === tr.fg2.XBOX ? L.t.CoT7ML : L.t.fFl4jo),
                           })
@@ -323,25 +323,25 @@ function ta(t) {
               position: "bottom",
               shouldShow: D,
               onRequestOpen: () => {
-                  (_?.onMenuOpen(), R(!0));
+                  (S?.onMenuOpen(), R(!0));
               },
               onRequestClose: () => {
-                  (_?.onMenuClose(), R(!1), P(null));
+                  (S?.onMenuClose(), R(!1), P(null));
               },
               renderPopout: (t) => {
                   let { closePopout: n } = t;
                   return (0, s.jsx)("div", {
                       style: { minWidth: v.current?.offsetWidth },
                       onMouseLeave: () => P(null),
-                      children: (0, s.jsxs)(F.W, {
+                      children: (0, s.jsxs)(B.W, {
                           "data-menu-migrated": !0,
                           navId: `play-quest-platform-select-${e.id}`,
                           "aria-label": L.intl.string(L.t["TWSB/5"]),
                           onClose: n,
                           onSelect: void 0,
                           children: [
-                              (0, s.jsx)(B.rX, {
-                                  children: W.map((t) => {
+                              (0, s.jsx)(F.rX, {
+                                  children: k.map((t) => {
                                       let e = q(t.value),
                                           n = t.value === O.fO.DESKTOP && Q === t.value,
                                           i = (function (t, e) {
@@ -365,7 +365,7 @@ function ta(t) {
                                                   default:
                                                       return (0, to.xb)(t);
                                               }
-                                          })(t.value, M(t.value)),
+                                          })(t.value, j(t.value)),
                                           o = (function (t) {
                                               switch (t) {
                                                   case O.fO.DESKTOP:
@@ -379,7 +379,7 @@ function ta(t) {
                                               }
                                           })(t.value);
                                       return (0, s.jsx)(
-                                          B.Dr,
+                                          F.Dr,
                                           {
                                               id: o,
                                               void_label: (0, s.jsx)(K.E, {
@@ -411,9 +411,9 @@ function ta(t) {
                               }),
                               y === O.fO.CONSOLE &&
                                   null != g &&
-                                  S.has(g) &&
-                                  (0, s.jsx)(B.rX, {
-                                      children: (0, s.jsx)(B.Dr, {
+                                  _.has(g) &&
+                                  (0, s.jsx)(F.rX, {
+                                      children: (0, s.jsx)(F.Dr, {
                                           id: "play-quest-platform-select-check-connection",
                                           void_label: (0, s.jsx)(K.E, {
                                               variant: "body-md/normal",
@@ -450,11 +450,11 @@ function tl(t) {
             isQuestAccessSuspended: d,
         } = t,
         A = (0, o.RR)({ quest: e }),
-        x = (0, j.wW)(),
+        x = (0, M.wW)(),
         I = (0, o.Vn)(e),
         f = (0, o.fc)(e),
-        [O, S, _] = (0, o.Qo)(e, f);
-    return I || O === p.X0.DESKTOP
+        [O, _, S] = (0, o.Qo)(e, f);
+    return I || O === U.X0.DESKTOP
         ? (0, s.jsx)(i.$, {
               variant: "secondary",
               size: C,
@@ -485,7 +485,7 @@ function tl(t) {
                 fullWidth: !0,
                 "aria-disabled": d || void 0,
             })
-          : (0, s.jsx)(W, {
+          : (0, s.jsx)(k, {
                 quest: e,
                 analyticsCtxQuestContent: r,
                 analyticsCtxSourceQuestContent: a,
@@ -507,14 +507,14 @@ function tu(t) {
             isQuestAccessSuspended: C,
         } = t,
         { hasAlreadyLinked: d } = (0, q.U)(e),
-        A = (0, j.wW)();
+        A = (0, M.wW)();
     if (!0 === d)
         return n === c.V3.QUEST_BAR_FOOTER
             ? (0, s.jsx)(i.$, {
                   size: u,
                   fullWidth: !0,
                   variant: "secondary",
-                  text: (0, M.wr)(e),
+                  text: (0, j.wr)(e),
                   onClick: () => {
                       C
                           ? (0, T.FS)()
@@ -550,7 +550,7 @@ function tu(t) {
             C
                 ? (0, T.FS)()
                 : ((0, v.r)({
-                      type: U.F.CLICK_INTERNAL,
+                      type: p.F.CLICK_INTERNAL,
                       adCreativeType: Q.p.QUEST,
                       adCreativeId: e.id,
                       questContentCTA: E.Cy.OPEN_ACCOUNT_LINK_MODAL,
@@ -590,7 +590,7 @@ function tC(t) {
             isQuestAccessSuspended: C,
         } = t,
         d = (0, b.bg)(e),
-        A = (0, j.wW)();
+        A = (0, M.wW)();
     return 0 === d.length
         ? (0, s.jsx)(i.$, {
               size: o,
@@ -803,15 +803,15 @@ function tO(t) {
 function tL(t, e) {
     return (0, c.b2)(e) && !(0, A.K$)(t) && !(0, A.I6)(t) && (0, b.bg)(t).length > 0;
 }
-let tS = function (t) {
+let t_ = function (t) {
         var e, n;
         let {
                 quest: r,
                 taskType: a,
                 size: u = "sm",
                 surface: x,
-                preClickCallback: S,
-                isQuestAccessSuspended: _ = !1,
+                preClickCallback: _,
+                isQuestAccessSuspended: S = !1,
                 analyticsCtxQuestContent: y,
                 analyticsCtxSourceQuestContent: N,
                 analyticsCtxQuestContentPosition: D,
@@ -827,12 +827,12 @@ let tS = function (t) {
             P = r.id,
             h = (0, c.b2)(x),
             { isEnrolling: v } = (0, g.cf)([m.A], () => ({ isEnrolling: m.A.isEnrolling(P) }), [P]),
-            { icon: U, iconPosition: p } = h ? (0, T.Q_)(r) : { icon: (0, T.Oz)(r) },
-            M = (0, tT.Ut)(),
+            { icon: p, iconPosition: U } = h ? (0, T.Q_)(r) : { icon: (0, T.Oz)(r) },
+            j = (0, tT.Ut)(),
             w = (function (t, e, n, s) {
                 let { questContent: i, sourceQuestContent: r, questContentPosition: a } = n,
                     { launchInGameActivity: l } = (0, o.zW)(e),
-                    u = (0, j.wW)(),
+                    u = (0, M.wW)(),
                     C = (0, c.b2)(s);
                 if ((0, A.K$)(e))
                     return () => {
@@ -870,7 +870,7 @@ let tS = function (t) {
                 }
             })(a, r, Q, x),
             { badge: q } = C.useContext(f.f),
-            W = h
+            k = h
                 ? (0, l.C0)(r)
                 : (function (t, e) {
                       let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
@@ -888,10 +888,10 @@ let tS = function (t) {
                               return L.intl.string(L.t.kUQLMJ);
                       }
                   })(a, r, q.duration),
-            k = C.useContext(J.q),
+            W = C.useContext(J.q),
             X =
                 ((e = w ?? void 0),
-                (n = tL(r, x) ? k?.setAutoOpen : void 0),
+                (n = tL(r, x) ? W?.setAutoOpen : void 0),
                 a === d.n.WATCH_VIDEO
                     ? async () => {
                           await (0, T.e0)(r, {
@@ -919,8 +919,8 @@ let tS = function (t) {
             loading: v,
             variant: (0, c.wX)(x, "primary"),
             onClick: () => {
-                if (_) {
-                    (M({
+                if (S) {
+                    (j({
                         questId: P,
                         questContent: y,
                         questContentCTA: E.Cy.QUEST_ACCESS_SUSPENDED,
@@ -931,16 +931,16 @@ let tS = function (t) {
                         (0, T.FS)());
                     return;
                 }
-                (S?.(), X());
+                (_?.(), X());
             },
-            text: W,
-            icon: U,
-            iconPosition: p,
+            text: k,
+            icon: p,
+            iconPosition: U,
             fullWidth: !0,
-            "aria-disabled": _ || void 0,
+            "aria-disabled": S || void 0,
         });
     },
-    t_ = function (t) {
+    tS = function (t) {
         let {
                 quest: e,
                 surface: n,
@@ -959,7 +959,7 @@ let tS = function (t) {
             f = (function () {
                 switch (A) {
                     case c.UA.UNENROLLED:
-                        return (0, s.jsx)(tS, {
+                        return (0, s.jsx)(t_, {
                             quest: e,
                             taskType: I,
                             size: E,

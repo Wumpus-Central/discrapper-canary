@@ -29,8 +29,8 @@ n.d(
                 [A, E] = i.useState(p),
                 [g, j] = i.useState(null),
                 v = null != c ? o.GO.createFromGuildRecord(c) : null,
-                [x, I] = i.useState(v),
-                [_, b] = i.useState(null),
+                [x, b] = i.useState(v),
+                [I, _] = i.useState(null),
                 [y, T] = i.useState(null),
                 N = i.useRef(n);
             return (
@@ -44,10 +44,10 @@ n.d(
                               if (null != e)
                                   switch ((j(e.type), e.type)) {
                                       case o.rV.APPLICATION:
-                                          b(e.application);
+                                          _(e.application);
                                           break;
                                       case o.rV.GUILD:
-                                          I(e.guild);
+                                          b(e.guild);
                                           break;
                                       case o.rV.PACK:
                                           T(e.pack);
@@ -58,7 +58,7 @@ n.d(
                 }, [t, p]),
                 {
                     expressionSourceGuild: x,
-                    expressionSourceApplication: _,
+                    expressionSourceApplication: I,
                     expressionSourcePack: y,
                     sourceType: g,
                     joinedEmojiSourceGuildRecord: c,

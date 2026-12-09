@@ -17,9 +17,9 @@ var i = n(477900),
     j = n(287809),
     v = n(129230),
     x = n(562153),
-    I = n(49303),
-    _ = n(313627),
-    b = n(251812),
+    b = n(49303),
+    I = n(313627),
+    _ = n(251812),
     y = n(651026),
     T = n(32090),
     N = n(652215),
@@ -47,12 +47,12 @@ function O(e) {
             title: p,
             detailText: E,
         } = e,
-        _ = (0, o.bG)([g.Ay], () => g.Ay.getChannelId(t)),
-        b = (0, o.bG)([j.default], () => j.default.getUser(n)),
-        y = x.Ay.useName(t, _, b),
+        I = (0, o.bG)([g.Ay], () => g.Ay.getChannelId(t)),
+        _ = (0, o.bG)([j.default], () => j.default.getUser(n)),
+        y = x.Ay.useName(t, I, _),
         T = "winner" === s ? "Leaderboard Winner Badge Popout" : "Leaderboard Leader Badge Popout";
     (0, h.Ay)(() => {
-        v.default.track(N.HAw.OPEN_POPOUT, { type: T, guild_id: t, channel_id: _ });
+        v.default.track(N.HAw.OPEN_POPOUT, { type: T, guild_id: t, channel_id: I });
     });
     let U =
         "winner" === s
@@ -89,7 +89,7 @@ function O(e) {
                     fullWidth: !0,
                     onClick: function () {
                         (l(),
-                            (0, I.jb)(t, "winner" === s ? I.Rk.WINNER_BADGE : I.Rk.LEADER_BADGE),
+                            (0, b.jb)(t, "winner" === s ? b.Rk.WINNER_BADGE : b.Rk.LEADER_BADGE),
                             (0, A.vn)(t, L.VV.GUILD_SPACE, { source: T }));
                     },
                 }),
@@ -97,17 +97,17 @@ function O(e) {
         ],
     });
 }
-function w(e) {
+function R(e) {
     let { guildId: t, userId: n, winnerData: r, leaderData: a } = e,
         s = (0, o.bG)([E.A], () => E.A.getGuild(t), [t]),
-        u = (0, _.mN)(s),
-        d = null != s && (0, _.W8)(s, u),
+        u = (0, I.mN)(s),
+        d = null != s && (0, I.W8)(s, u),
         c = l.useRef(null),
         { isHovered: h, setIsHovered: A, onMouseEnter: g, onMouseLeave: j, cancelTimers: v } = (0, p.A)(200, 100),
         x = l.useCallback(() => {
             (v(), A(!1));
         }, [v, A]),
-        I = l.useCallback(
+        b = l.useCallback(
             (e) => {
                 (e.preventDefault(), e.stopPropagation(), v(), A(!h));
             },
@@ -115,7 +115,7 @@ function w(e) {
         ),
         T = (function (e, t) {
             if (null != e) {
-                let t = (0, b.K)(e.winningStat).name,
+                let t = (0, _.K)(e.winningStat).name,
                     n = (e.winningStreak ?? 0) > 1;
                 return {
                     variant: "winner",
@@ -126,14 +126,14 @@ function w(e) {
                 };
             }
             if (null != t) {
-                let e = (0, b.K)(t.currentLeaderStat).name;
+                let e = (0, _.K)(t.currentLeaderStat).name;
                 return { variant: "leader", isStreak: !1, statName: e, title: e, detailText: (0, y.Xf)() };
             }
             return null;
         })(r, a);
     if (null == T || !d) return null;
-    let { variant: N, isStreak: L, title: C, detailText: w } = T,
-        R = null != w ? `${C}. ${w}` : C;
+    let { variant: N, isStreak: L, title: C, detailText: R } = T,
+        w = null != R ? `${C}. ${R}` : C;
     return (0, i.jsx)(m.Y, {
         targetElementRef: c,
         animation: m.Y.Animation.TRANSLATE,
@@ -152,10 +152,10 @@ function w(e) {
                 tag: "span",
                 innerRef: c,
                 className: U.UT,
-                "aria-label": R,
+                "aria-label": w,
                 "aria-haspopup": "dialog",
                 "aria-expanded": h && d,
-                onClick: I,
+                onClick: b,
                 onMouseEnter: g,
                 onMouseLeave: j,
                 children: (0, i.jsx)(k, { variant: N, isStreak: L, placement: "badge" }),
@@ -170,8 +170,8 @@ n.d(
             let { guildId: t, userId: n } = e,
                 l = (0, T.Ay)(t, n),
                 r = (0, T.iW)(t, n);
-            return (0, i.jsx)(w, { guildId: t, userId: n, winnerData: l, leaderData: r });
+            return (0, i.jsx)(R, { guildId: t, userId: n, winnerData: l, leaderData: r });
         },
-        J: w,
+        J: R,
     },
 );

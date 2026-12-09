@@ -14,9 +14,9 @@ n.d(
                 c = r.R.useConfig({ location: t }),
                 d = (0, a.V)(),
                 h = (0, s.O)(),
-                m = (0, l.bG)([i.default], () => i.default.getCurrentUser()?.premiumType);
+                f = (0, l.bG)([i.default], () => i.default.getCurrentUser()?.premiumType);
             return c
-                ? (0, o.A)({ trialOffer: d, discountOffer: h, subscriptionTier: u.pe.TIER_2, currentPremiumType: m })
+                ? (0, o.A)({ trialOffer: d, discountOffer: h, subscriptionTier: u.pe.TIER_2, currentPremiumType: f })
                 : n;
         },
     },

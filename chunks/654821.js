@@ -9,7 +9,7 @@ var l = n(235599);
                 anchorNode: c,
                 anchorOffset: d,
                 focusNode: h,
-                focusOffset: m,
+                focusOffset: f,
             } = null != (s = (r = t) && r.anchorNode && u(r.anchorNode)) && r instanceof s.Selection
                 ? {
                       anchorNode: t.anchorNode,
@@ -23,13 +23,13 @@ var l = n(235599);
                       focusNode: t.endContainer,
                       focusOffset: t.endOffset,
                   },
-            f = i(c, d, h, m);
-        if (null == c || null == h || null == d || null == m) {
+            m = i(c, d, h, f);
+        if (null == c || null == h || null == d || null == f) {
             if (o) return null;
             throw Error("Cannot resolve a Slate range from DOM range");
         }
         let p = l.rL.toSlatePoint(e, [c, d], { exactMatch: a, suppressThrow: o }),
-            g = f ? p : l.rL.toSlatePoint(e, [h, m], { exactMatch: a, suppressThrow: o });
+            g = m ? p : l.rL.toSlatePoint(e, [h, f], { exactMatch: a, suppressThrow: o });
         return null != p && null != g ? { anchor: p, focus: g } : null;
     };
     let e = l.rL.toSlatePoint;

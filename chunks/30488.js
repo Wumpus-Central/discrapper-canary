@@ -10,14 +10,14 @@ var i = n(719442),
     c = n(186306),
     d = n(379418);
 async function h(e, t, h) {
-    let m = i.bP.get(e, t),
-        f = { current: r.rL.toDOMNode(e, e) },
+    let f = i.bP.get(e, t),
+        m = { current: r.rL.toDOMNode(e, e) },
         p = i.KE.pathRef(e, t),
         g = null != e.selection ? i.KE.rangeRef(e, e.selection) : null,
-        x = o.AS.isType(m, "timestampMentionInput"),
+        x = o.AS.isType(f, "timestampMentionInput"),
         S = !1;
-    function y() {
-        return f.current.isConnected && null != p.current && i.bP.has(e, p.current) && i.bP.get(e, p.current) === m;
+    function E() {
+        return m.current.isConnected && null != p.current && i.bP.has(e, p.current) && i.bP.get(e, p.current) === f;
     }
     try {
         await (0, s.mM)(
@@ -28,9 +28,9 @@ async function h(e, t, h) {
                         ...n,
                         initial: h,
                         inserting: x,
-                        returnRef: f,
+                        returnRef: m,
                         onSave: (t) => {
-                            y() &&
+                            E() &&
                                 null != p.current &&
                                 (S = x
                                     ? (function (e, t, n) {
@@ -79,10 +79,10 @@ async function h(e, t, h) {
             },
             {
                 onCloseCallback: () => {
-                    let t = y(),
+                    let t = E(),
                         n = g?.unref();
                     (p.unref(),
-                        f.current.isConnected &&
+                        m.current.isConnected &&
                             (S || t) &&
                             (!S && null != n && o.Ot.isValid(e, n) && a.b.select(e, n), r.rL.focus(e)));
                 },

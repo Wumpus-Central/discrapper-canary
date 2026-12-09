@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => s7 }));
+(n.r(t), n.d(t, { default: () => s3 }));
 var i,
     l,
     s,
@@ -565,8 +565,8 @@ var eJ = n(21599),
     e2 = n(646514),
     e4 = n(993077),
     e8 = n(235986),
-    e7 = n(408738);
-function e3(e) {
+    e3 = n(408738);
+function e7(e) {
     let { text: t, buttonCta: i, onClick: l } = e;
     return (0, c.jsxs)(c.Fragment, {
         children: [
@@ -574,26 +574,26 @@ function e3(e) {
             (0, c.jsx)(w.hE, { className: B()(z.QX, z.QB, ej.tR), children: Q.intl.string(Q.t.eL5z0i) }),
             (0, c.jsx)(w.tK, { className: z.C2, children: Q.intl.string(Q.t.poAv63) }),
             (0, c.jsxs)(e4.Z, {
-                className: e7.Nr,
+                className: e3.Nr,
                 type: e4.Z.Types.CUSTOM,
                 children: [
-                    (0, c.jsx)("img", { alt: "", className: e7.q8, src: n(133531) }),
-                    (0, c.jsx)("img", { alt: "", className: e7.dw, src: n(610925) }),
+                    (0, c.jsx)("img", { alt: "", className: e3.q8, src: n(133531) }),
+                    (0, c.jsx)("img", { alt: "", className: e3.dw, src: n(610925) }),
                     (0, c.jsxs)(e8.A, {
-                        className: e7.p_,
+                        className: e3.p_,
                         direction: e8.A.Direction.VERTICAL,
                         align: e8.A.Align.STRETCH,
                         grow: 0,
                         children: [
                             (0, c.jsx)(F.E, {
                                 tag: "strong",
-                                className: e7.p8,
+                                className: e3.p8,
                                 variant: "body-md/normal",
                                 style: { color: e2.A.unsafe_rawColors.PRIMARY_300.css },
                                 children: t,
                             }),
                             (0, c.jsx)("div", {
-                                className: e7.x6,
+                                className: e3.x6,
                                 children: (0, c.jsx)(M.$, { text: i, fullWidth: !0, onClick: l }),
                             }),
                         ],
@@ -605,7 +605,7 @@ function e3(e) {
 }
 function e9(e) {
     let { text: t, buttonCta: n, theme: i = L.NJ8.DARK, onClick: l } = e;
-    return (0, c.jsx)(w.Ay, { theme: i, children: (0, c.jsx)(e3, { text: t, buttonCta: n, onClick: l }) });
+    return (0, c.jsx)(w.Ay, { theme: i, children: (0, c.jsx)(e7, { text: t, buttonCta: n, onClick: l }) });
 }
 var e5 = n(765671),
     e6 = n(71393),
@@ -1005,9 +1005,9 @@ var tJ = n(153488),
     t2 = n(866665),
     t4 = n(627784),
     t8 = n(934337),
-    t7 = n(15552),
-    t3 = n(536637),
-    t9 = n.n(t3),
+    t3 = n(15552),
+    t7 = n(536637),
+    t9 = n.n(t7),
     t5 = n(955437),
     t6 = n(295562),
     ne = n(831167);
@@ -1193,7 +1193,7 @@ function nh(e) {
                     p(a?.invite_join_deferred_code));
             } catch (t) {
                 if ((x(!1), !(t instanceof t4.LG))) return;
-                let e = (0, t7.W)(t);
+                let e = (0, t3.W)(t);
                 (g(e),
                     null != e.email || null != e.phone ? I.current?.focus() : null != e.password && C.current?.focus(),
                     "number" == typeof e.retry_after && _(e.retry_after));
@@ -1672,8 +1672,8 @@ function nb(e) {
 function nR(e) {
     let { invite: t, onAcceptInvite: n } = e;
     return t?.state === L.elq.BANNED
-        ? (0, c.jsx)(e3, { text: Q.intl.string(Q.t["5AkWAd"]), buttonCta: Q.intl.string(Q.t["8osdkn"]), onClick: n })
-        : (0, c.jsx)(e3, { text: Q.intl.string(Q.t["usP+Mb"]), buttonCta: Q.intl.string(Q.t["8osdkn"]), onClick: n });
+        ? (0, c.jsx)(e7, { text: Q.intl.string(Q.t["5AkWAd"]), buttonCta: Q.intl.string(Q.t["8osdkn"]), onClick: n })
+        : (0, c.jsx)(e7, { text: Q.intl.string(Q.t["usP+Mb"]), buttonCta: Q.intl.string(Q.t["8osdkn"]), onClick: n });
 }
 function nL(e) {
     let { children: t, cardChildren: n, startAnimHeightPx: i, sectionClassName: l, inviteCardClassName: s = ny.qF } = e,
@@ -1999,7 +1999,7 @@ var n1 = n(939249),
     n2 = n(921853),
     n4 = n(43008);
 let n8 = { [nX.tY.MESSAGE]: Q.t.fuqnBC, [nX.tY.USER]: Q.t.F4jrRW, [nX.tY.GUILD]: Q.t.gH3aMs },
-    n7 = (e) => {
+    n3 = (e) => {
         let { title: t, menuType: n, onReopen: i } = e,
             l = u.useCallback(() => {
                 n0(n, i)();
@@ -2013,7 +2013,7 @@ let n8 = { [nX.tY.MESSAGE]: Q.t.fuqnBC, [nX.tY.USER]: Q.t.F4jrRW, [nX.tY.GUILD]:
             ],
         });
     },
-    n3 = (e) => {
+    n7 = (e) => {
         let { dsaCapabilities: t, onReopen: n } = e;
         return (0, c.jsx)(eD.B, {
             gap: 16,
@@ -2022,7 +2022,7 @@ let n8 = { [nX.tY.MESSAGE]: Q.t.fuqnBC, [nX.tY.USER]: Q.t.F4jrRW, [nX.tY.GUILD]:
                 children: t.map((e) =>
                     e === nX.tY.MEDIA_TAKEDOWN || null == n8[e]
                         ? null
-                        : (0, c.jsx)(n7, { title: Q.intl.string(n8[e]), menuType: e, onReopen: n }, e),
+                        : (0, c.jsx)(n3, { title: Q.intl.string(n8[e]), menuType: e, onReopen: n }, e),
                 ),
             }),
         });
@@ -2269,7 +2269,7 @@ let ic = (e) => {
                     transitionState: t,
                     onClose: n,
                     dismissable: !1,
-                    children: (0, c.jsx)(n3, { dsaCapabilities: _, onReopen: v }),
+                    children: (0, c.jsx)(n7, { dsaCapabilities: _, onReopen: v }),
                 });
             if (j)
                 return (0, c.jsx)(nK.a, {
@@ -2295,7 +2295,7 @@ let ic = (e) => {
                         supportURL: n$.A.getArticleURL(L.MVz.COPYRIGHT_AND_IP_POLICY),
                     }),
                 },
-                body: (0, c.jsx)(n3, { dsaCapabilities: _, onReopen: v }),
+                body: (0, c.jsx)(n7, { dsaCapabilities: _, onReopen: v }),
             },
             {
                 stepKey: ii.TIDA,
@@ -2698,17 +2698,17 @@ function i4(e) {
     });
 }
 var i8 = n(700156),
-    i7 = n(785161),
-    i3 = n(228916);
+    i3 = n(785161),
+    i7 = n(228916);
 function i9(e) {
     let { children: t, className: n, ...i } = e,
         l = t();
     return (0, c.jsx)(w.Ay, {
         ...i,
-        className: B()(n, i3.kL),
-        contentClassName: i3.Qs,
+        className: B()(n, i7.kL),
+        contentClassName: i7.Qs,
         children: l.map((e, t) =>
-            (0, c.jsx)("div", { className: i3.fi, style: { flexBasis: `${100 / l.length}%` }, children: e }, t),
+            (0, c.jsx)("div", { className: i7.fi, style: { flexBasis: `${100 / l.length}%` }, children: e }, t),
         ),
     });
 }
@@ -3092,7 +3092,7 @@ function lA(e) {
                                 children: (0, c.jsx)(eu.Q, {
                                     text: Q.intl.string(Q.t["/kpMDt"]),
                                     textVariant: "body-sm/normal",
-                                    onClick: () => (0, i7.w)(E),
+                                    onClick: () => (0, i3.w)(E),
                                     disabled: T,
                                 }),
                             }),
@@ -3163,7 +3163,7 @@ function lA(e) {
                               gap: r ? 24 : 64,
                               children: [
                                   V,
-                                  (0, c.jsx)(i7.A, {
+                                  (0, c.jsx)(i3.A, {
                                       horizontal: r,
                                       onAuthenticateSuccess: O,
                                       conditionalMediationAbortController: E,
@@ -3370,7 +3370,7 @@ function lS(e) {
                                 invite: t,
                             });
                         } catch (e) {
-                            w((0, t7.p)(e));
+                            w((0, t3.p)(e));
                         }
                     },
                     [D, j, x, C, v, P, G, t],
@@ -3434,7 +3434,7 @@ function lS(e) {
                                       subtitle: Q.intl.format(Q.t["6u5hQ9"], { email: t }),
                                   });
                         } catch (e) {
-                            w((0, t7.p)(e));
+                            w((0, t3.p)(e));
                         }
                     },
                     [x, j],
@@ -3738,7 +3738,7 @@ function lB(e) {
                     o?.());
             } catch (t) {
                 if ((W(!1), !(t instanceof t4.LG))) return;
-                let e = (0, t7.W)(t);
+                let e = (0, t3.W)(t);
                 (Y(e), s?.(e), "number" == typeof e.retry_after && q(e.retry_after));
             }
         }, [i, l, n, N, s, o, E, T, y, O, k, G, q]),
@@ -4084,7 +4084,7 @@ function lz(e) {
                 r?.(e?.invite_join_deferred_code != null);
             } catch (t) {
                 if ((j(!1), !(t instanceof t4.LG))) return;
-                let e = (0, t7.W)(t);
+                let e = (0, t3.W)(t);
                 (C(e), l?.(e), "number" == typeof e.retry_after && T(e.retry_after));
             }
         }, [t, m, p, x, l, r, T, C, j]),
@@ -4584,13 +4584,13 @@ var l1 = n(584265),
     l2 = n(833397),
     l4 = n(894778),
     l8 = n(315290),
-    l7 = n(396574),
-    l3 = n(838697);
+    l3 = n(396574),
+    l7 = n(838697);
 f.Ay.initialize();
 class l9 extends u.PureComponent {
     componentDidMount() {
         ((0, P.d0)("guildTemplate"),
-            l7.VP || eZ.A.launch("discord://" + L.BVt.GUILD_TEMPLATE(this.props.code), () => void 0));
+            l3.VP || eZ.A.launch("discord://" + L.BVt.GUILD_TEMPLATE(this.props.code), () => void 0));
     }
     componentDidUpdate(e) {
         this.props.code !== e.code && eT.A.resolveGuildTemplate(this.props.code);
@@ -4600,7 +4600,7 @@ class l9 extends u.PureComponent {
         t(e);
     };
     renderButton(e, t) {
-        return l7.VP
+        return l3.VP
             ? (0, c.jsx)("div", { className: z.eT, children: (0, c.jsx)(M.$, { text: e, fullWidth: !0, onClick: t }) })
             : (0, c.jsx)(w.KE, { className: z.eT });
     }
@@ -4628,7 +4628,7 @@ class l9 extends u.PureComponent {
     renderAuthenticatedOrDownload() {
         let { guildTemplate: e } = this.props;
         return (eK()(null != e, "guild template must not be null"), e.state === lf.QB.RESOLVING)
-            ? (0, c.jsx)(w.Ay, { className: l3.sL, children: (0, c.jsx)(l2.A, { guildTemplate: e }) })
+            ? (0, c.jsx)(w.Ay, { className: l7.sL, children: (0, c.jsx)(l2.A, { guildTemplate: e }) })
             : (0, c.jsx)(l5, { guildTemplate: e });
     }
     renderContinue() {
@@ -4648,7 +4648,7 @@ class l9 extends u.PureComponent {
             case lf.QB.RESOLVING:
                 return this.renderSpinner(Q.intl.string(Q.t["Z+hCVU"]));
             case lf.QB.RESOLVED:
-                if (n || !l7.VP) return this.renderAuthenticatedOrDownload();
+                if (n || !l3.VP) return this.renderAuthenticatedOrDownload();
                 if (this.props.login) return (0, c.jsx)(lS, { guildTemplate: e, transitionTo: i, location: l });
                 return (0, c.jsx)(lY, {
                     guildTemplate: e,
@@ -4672,19 +4672,19 @@ function l5(e) {
     l4.A.flowStep(l8.do.ORGANIC_GUILD_TEMPLATES, l8.jC.GUILD_CREATE);
     let l = (0, c.jsxs)(c.Fragment, {
         children: [
-            (0, c.jsx)(w.hE, { className: l3.wx, children: Q.intl.string(Q.t.UNFvtM) }),
+            (0, c.jsx)(w.hE, { className: l7.wx, children: Q.intl.string(Q.t.UNFvtM) }),
             n,
             (0, c.jsx)("div", {
-                className: l3.Tf,
+                className: l7.Tf,
                 children: (0, c.jsx)(M.$, { text: Q.intl.string(Q.t.xr59t7), fullWidth: !0, onClick: i }),
             }),
         ],
     });
     return (0, c.jsx)(i9, {
-        className: l3.sL,
+        className: l7.sL,
         children: () => [
             (0, c.jsx)(i5.A, { guildTemplate: t }, "template"),
-            (0, c.jsx)("div", { className: l3.KJ, children: l }, "contents"),
+            (0, c.jsx)("div", { className: l7.KJ, children: l }, "contents"),
         ],
     });
 }
@@ -4802,7 +4802,7 @@ function sC(e) {
     let { message: t, onClick: n, invite: i, className: l, notice: s, secondaryAction: r } = e,
         a = i?.guild_scheduled_event != null,
         o = a ? "active" : "primary";
-    return l7.VP
+    return l3.VP
         ? (0, c.jsx)("div", {
               className: l ?? (a ? z.QX : z.eT),
               children: (0, c.jsxs)(eD.B, {
@@ -4832,10 +4832,10 @@ function sv(e) {
         r = (0, f.bG)([te.A], () => (t.state === L.elq.ERROR ? te.A.getInviteError(n) : void 0)),
         a = t.guild_scheduled_event,
         o = r?.code === L.t02.INVALID_CANNOT_FRIEND_SELF,
-        d = l7.VP && !o && tT(t),
+        d = l3.VP && !o && tT(t),
         h = null == a ? (0, c.jsx)(sA.A, { invite: t, location: s }) : null,
         { label: m } = sx.useConfig({ location: "InviteAuthenticated" }),
-        g = l7.VP && !nG.isPlatformEmbedded && !o;
+        g = l3.VP && !nG.isPlatformEmbedded && !o;
     g && sx.getConfig({ location: "InviteAuthenticated.eligible" });
     let p =
         g && null != m
@@ -4927,7 +4927,7 @@ function sv(e) {
     );
 }
 function sy(e) {
-    return l7.VP
+    return l3.VP
         ? (0, c.jsx)(sS, { ...e })
         : (0, c.jsxs)(w.Ay, {
               children: [(0, c.jsx)(i8.A, { invite: e.invite }), (0, c.jsx)(w.KE, { className: z.eT })],
@@ -5181,7 +5181,7 @@ let sG = iv(lS),
                     : e$.default.isAuthenticated() && nz.rQ({ withAnalyticsToken: !0 }).catch(L.tEg),
                 b.default.track(L.HAw.INVITE_VIEWED, { invite_code: t }, { flush: !0 }),
                 (0, P.d0)("invite"),
-                l7.VP || eZ.A.launch("discord://" + L.BVt.INVITE(t), () => void 0),
+                l3.VP || eZ.A.launch("discord://" + L.BVt.INVITE(t), () => void 0),
                 !l && m)
             ) {
                 let { baseCode: e } = (0, eJ.y$)(t);
@@ -5311,7 +5311,7 @@ let sG = iv(lS),
                 );
             if (null != r.type && ty.uR.has(r.type) && p)
                 return (0, c.jsx)(sT, { title: Q.intl.string(Q.t["Z+hCVU"]) });
-            if (!d && l7.VP)
+            if (!d && l3.VP)
                 return j === sI
                     ? (0, c.jsx)(lS, { invite: r, transitionTo: i, location: n })
                     : (0, c.jsx)(lY, {
@@ -6122,7 +6122,7 @@ class s8 extends u.PureComponent {
         });
     }
 }
-let s7 = f.Ay.connectStores([e$.default, te.A, id.A, ev.A, eS.A], (e) => {
+let s3 = f.Ay.connectStores([e$.default, te.A, id.A, ev.A, eS.A], (e) => {
     let { match: t, location: n } = e,
         i = t?.params?.inviteCode,
         l = null != i ? (0, eJ.fB)(i, n.search) : void 0,

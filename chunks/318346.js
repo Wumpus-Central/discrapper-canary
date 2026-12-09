@@ -1,15 +1,15 @@
-var o = a(129230),
-    i = a(652215);
-a.d(
-    c,
+var i = n(129230),
+    r = n(652215);
+n.d(
+    t,
     {},
     {
-        Y: function (t) {
-            let { pageType: c, sectionType: a, ctaObject: e } = t;
-            o.default.track(i.HAw.ORBS_ENTRYPOINT_CLICKED, {
-                location_page: c,
-                location_section: a,
-                location_object: e,
+        Y: function (e) {
+            let { pageType: t, sectionType: n, ctaObject: a } = e;
+            i.default.track(r.HAw.ORBS_ENTRYPOINT_CLICKED, {
+                location_page: t,
+                location_section: n,
+                location_object: a,
             });
         },
     },

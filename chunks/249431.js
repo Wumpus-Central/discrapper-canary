@@ -33,15 +33,15 @@ n.d(
         A: function (e, t) {
             let n,
                 i,
-                { attributes: u, children: h, leaf: m, text: f } = t,
+                { attributes: u, children: h, leaf: f, text: m } = t,
                 p = e.chatInputType.markdown?.disableLinks === !0,
                 g = !1,
-                [x] = s.VW.node(e, s.PW.parent(s.VW.findPath(e, f)));
+                [x] = s.VW.node(e, s.PW.parent(s.VW.findPath(e, m)));
             switch (s.VW.isEditor(x) ? "editor" : x.type) {
                 case "line":
                 case "blockQuote": {
                     g = void 0;
-                    let e = Object.entries(m)
+                    let e = Object.entries(f)
                         .filter((e) => {
                             let [t] = e;
                             return "text" !== t;
@@ -63,11 +63,11 @@ n.d(
                         })
                         .filter((e) => null != e)
                         .join(" ");
-                    ((i = m.ansiStyle), (n = r()(e, { [a.syntaxOverride]: "||" === m.text || "\\" === m.text })));
+                    ((i = f.ansiStyle), (n = r()(e, { [a.syntaxOverride]: "||" === f.text || "\\" === f.text })));
                 }
             }
             return (
-                (n = r()(n, { [o.BI]: "" === f.text })),
+                (n = r()(n, { [o.BI]: "" === m.text })),
                 (0, l.jsx)("span", { ...u, className: n, style: i, spellCheck: g, children: h })
             );
         },
