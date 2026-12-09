@@ -82,7 +82,8 @@ var P = i(287809);
 i(690521);
 var D = i(488926);
 i(307731);
-var k = i(887017);
+var k = i(887017),
+    L = i(792996);
 (b.gm.UNSPECIFIED,
     k.default["6Cdy4a"],
     b.gm.YAPPING,
@@ -109,7 +110,7 @@ var k = i(887017);
     k.default["/wXIQV"],
     b.gm.SQUEAKING,
     k.default.khnYc8);
-let L = {
+let M = {
         [b.gm.UNSPECIFIED]: k.default.kh4K4F,
         [b.gm.YAPPING]: k.default.m9AeqG,
         [b.gm.VENTING]: k.default["SZ0/Qu"],
@@ -124,7 +125,7 @@ let L = {
         [b.gm.THINKING]: k.default.kz3mf0,
         [b.gm.SQUEAKING]: k.default.HyvucT,
     },
-    M = [
+    w = [
         b.gm.UNSPECIFIED,
         b.gm.YAPPING,
         b.gm.VENTING,
@@ -134,28 +135,28 @@ let L = {
         b.gm.DAYDREAMING,
         b.gm.MEOWING,
     ],
-    w = [b.gm.PURRING, b.gm.CHIRPING, b.gm.KEYSMASHING, b.gm.THINKING, b.gm.SQUEAKING];
-function B() {
+    B = [b.gm.PURRING, b.gm.CHIRPING, b.gm.KEYSMASHING, b.gm.THINKING, b.gm.SQUEAKING];
+function H() {
     return (0, u.bG)([U.Ay], () => U.Ay.get("preview_own_typing_indicator"));
 }
-([...M, ...w], b.pR.PULSE, b.pR.RING, b.pR.WAVE);
-var H = i(565645),
-    V = i(250944);
-let K = { [b.pR.PULSE]: V.U6, [b.pR.RING]: V.hN, [b.pR.WAVE]: V.Mz };
-function W(e) {
+([...w, ...B], b.pR.PULSE, b.pR.RING, b.pR.WAVE);
+var V = i(565645),
+    K = i(250944);
+let W = { [b.pR.PULSE]: K.U6, [b.pR.RING]: K.hN, [b.pR.WAVE]: K.Mz };
+function F(e) {
     let { config: t, className: i } = e,
-        l = K[(0, T.Zc)(t)],
+        l = W[(0, T.Zc)(t)],
         a = (0, T.aj)(t.emojis);
     return (0, n.jsx)(
         "div",
         {
-            className: s()(V.nI, i),
+            className: s()(K.nI, i),
             "aria-hidden": !0,
             children: t.emojis.map((e, t) =>
                 (0, n.jsx)(
-                    H.A,
+                    V.A,
                     {
-                        className: s()(V.Zg, l),
+                        className: s()(K.Zg, l),
                         emojiId: e.id,
                         emojiName: null == e.id ? e.name : void 0,
                         surrogate: null == e.id ? e.name : void 0,
@@ -171,44 +172,43 @@ function W(e) {
         a,
     );
 }
-var F = i(810181),
-    Y = i(608960),
-    q = i(741961);
-let Q = (0, i(945810).mj)({
+var Y = i(810181),
+    q = i(608960),
+    Q = i(741961);
+let Z = (0, i(945810).mj)({
     kind: "user",
     name: "2026-11-cti-desktop-viewer",
     defaultConfig: !1,
     variations: { 0: !1, 1: !0 },
 });
-var Z = i(407278);
-let z = {};
-class X extends u.Ay.PersistedStore {
+var z = i(407278);
+let X = {};
+class J extends u.Ay.PersistedStore {
     static displayName = "ActivityInviteEducationStore";
     static persistKey = "ActivityInviteEducationExperimentStore";
     initialize(e) {
-        Object.assign(z, e);
+        Object.assign(X, e);
     }
     getState() {
-        return z;
+        return X;
     }
     shouldShowEducation(e) {
-        return !0 !== z[e];
+        return !0 !== X[e];
     }
 }
-let J = new X(g.h, {
+let $ = new J(g.h, {
     ACTIVITY_INVITE_EDUCATION_DISMISS: function (e) {
-        return ((z[e.key] = e.value), !0);
+        return ((X[e.key] = e.value), !0);
     },
 });
-var $ = i(629016),
-    ee = i(576705),
-    et = i(994500),
-    ei = i(894768),
-    en = i(531685),
-    el = i(403362),
-    ea = i(562153),
-    es = i(345870),
-    ed = i(792996),
+var ee = i(629016),
+    et = i(576705),
+    ei = i(994500),
+    en = i(894768),
+    el = i(531685),
+    ea = i(403362),
+    es = i(562153),
+    ed = i(345870),
     er = i(24504);
 let eu = [];
 class eo extends l.PureComponent {
@@ -243,7 +243,7 @@ class eo extends l.PureComponent {
             children: [
                 (0, n.jsx)("div", { className: er.GZ }),
                 (0, n.jsx)("span", {
-                    children: ed.intl.format(ed.t["i/MoCt"], {
+                    children: L.intl.format(L.t["i/MoCt"], {
                         game: e.name,
                         dismissOnClick: this.handleDismissInviteEducation,
                     }),
@@ -277,7 +277,7 @@ function em(e) {
             isInTextChannel: I = !1,
             shouldShowLegacyGameInviteCreationBanner: A = !1,
         } = e,
-        f = (0, es.v)("TypingUsers"),
+        f = (0, ed.v)("TypingUsers"),
         { rateLimitPerUser: N } = u,
         E = l.useRef(null),
         p = l.useRef(null),
@@ -293,14 +293,14 @@ function em(e) {
     1 === a.length
         ? (j =
               null != d
-                  ? ed.intl.format(L[d.typingSuggestion] ?? L[b.gm.UNSPECIFIED], { name: C })
-                  : ed.intl.format(ed.t.lJ9sZX, { a: C }))
+                  ? L.intl.format(M[d.typingSuggestion] ?? M[b.gm.UNSPECIFIED], { name: C })
+                  : L.intl.format(L.t.lJ9sZX, { a: C }))
         : 2 === a.length
-          ? (j = ed.intl.format(ed.t.rB0CUa, { a: C, b: x }))
+          ? (j = L.intl.format(L.t.rB0CUa, { a: C, b: x }))
           : 3 === a.length
-            ? (j = ed.intl.format(ed.t.StKThj, { a: C, b: x, c: y }))
-            : a.length > 3 && (j = ed.intl.format(ed.t.Q8lUnE, {}));
-    let _ = null == d && G && a.length > 0 && a.length <= 3 ? ed.intl.format(ed.t["qD/0qZ"], {}) : j,
+            ? (j = L.intl.format(L.t.StKThj, { a: C, b: x, c: y }))
+            : a.length > 3 && (j = L.intl.format(L.t.Q8lUnE, {}));
+    let _ = null == d && G && a.length > 0 && a.length <= 3 ? L.intl.format(L.t["qD/0qZ"], {}) : j,
         U = a.length > 0 || N > 0 || A,
         O = !U && null != t,
         P = null;
@@ -310,7 +310,7 @@ function em(e) {
             "data-mtctest-ignore": "true",
             children: [
                 0 === a.length && A
-                    ? (0, n.jsx)(Z.A, {})
+                    ? (0, n.jsx)(z.A, {})
                     : (0, n.jsxs)("div", {
                           className: er.y5,
                           ref: E,
@@ -318,7 +318,7 @@ function em(e) {
                               a.length > 0 &&
                                   !1 !== m &&
                                   (null != d && (0, T.zM)(d.emojis)
-                                      ? (0, n.jsx)(W, { config: d, className: er.n6 })
+                                      ? (0, n.jsx)(F, { config: d, className: er.n6 })
                                       : f
                                         ? (0, n.jsx)(ec, {})
                                         : (0, n.jsx)(c.n, { className: er.gO, dotRadius: 3.5, themed: !0 })),
@@ -341,22 +341,22 @@ function em(e) {
     });
 }
 function eg(e) {
-    let t = (0, u.bG)([q.A], () => q.A.getTypingUsers(e.id)),
+    let t = (0, u.bG)([Q.A], () => Q.A.getTypingUsers(e.id)),
         i = (0, u.bG)([P.default], () => P.default.getCurrentUser());
-    return B() && null != i
-        ? [ea.Ay.getName(e.guild_id, e.id, i)]
+    return H() && null != i
+        ? [es.Ay.getName(e.guild_id, e.id, i)]
         : r()(t)
               .keys()
               .filter((e) => e !== i?.id)
-              .reject((e) => et.A.isBlockedOrIgnored(e))
+              .reject((e) => ei.A.isBlockedOrIgnored(e))
               .map((e) => P.default.getUser(e))
-              .filter(el.Vq)
-              .map((t) => ea.Ay.getName(e.guild_id, e.id, t))
+              .filter(ea.Vq)
+              .map((t) => es.Ay.getName(e.guild_id, e.id, t))
               .value();
 }
 function eI(e) {
-    let t = (0, u.bG)([ei.A], () => ei.A.findActivity((e) => null != e.application_id));
-    return (0, u.bG)([J, E.A, et.A, $.A, ee.A], () =>
+    let t = (0, u.bG)([en.A], () => en.A.findActivity((e) => null != e.application_id));
+    return (0, u.bG)([$, E.A, ei.A, ee.A, et.A], () =>
         (function (e) {
             let {
                     channel: t,
@@ -388,11 +388,11 @@ function eI(e) {
         })({
             channel: e,
             activity: t,
-            ActivityInviteEducationStore: J,
+            ActivityInviteEducationStore: $,
             ApplicationStore: E.A,
-            RelationshipStore: et.A,
-            GamePartyStore: $.A,
-            PermissionStore: ee.A,
+            RelationshipStore: ei.A,
+            GamePartyStore: ee.A,
+            PermissionStore: et.A,
         }),
     )
         ? t
@@ -408,9 +408,9 @@ function eA(e) {
         { channel: g, isThreadCreation: f = !1, ...h } = e,
         N = eg(g),
         E =
-            ((t = Q.useConfig({ location: "TypingUsers" })),
-            (i = B()),
-            (a = (0, F.m)(g.id, 2)),
+            ((t = Z.useConfig({ location: "TypingUsers" })),
+            (i = H()),
+            (a = (0, Y.m)(g.id, 2)),
             (s = (function (e) {
                 let { isThreadCreation: t, isPreviewingOwnTypingIndicator: i, currentUserId: n, typingUserIds: l } = e;
                 return t ? null : i ? (n ?? null) : 1 === l.length ? l[0] : null;
@@ -423,13 +423,13 @@ function eA(e) {
             (c =
                 null !=
                 (d = (0, u.bG)(
-                    [q.A, P.default, Y.A],
+                    [Q.A, P.default, q.A],
                     () => {
                         if (null == s || !t) return null;
-                        let e = i ? P.default.getUser(s)?.typingIndicatorStyle : q.A.getCustomTypingIndicatorConfig(s);
+                        let e = i ? P.default.getUser(s)?.typingIndicatorStyle : Q.A.getCustomTypingIndicatorConfig(s);
                         if (null == e) return null;
                         let n = g.getGuildId(),
-                            l = null != n ? Y.A.getGuildEmojis(n) : null;
+                            l = null != n ? q.A.getGuildEmojis(n) : null;
                         if (
                             null == g.getGuildId() ||
                             0 === e.emojis.length ||
@@ -448,7 +448,7 @@ function eA(e) {
                 c && I.default.track(A.HAw.TYPING_INDICATOR_STYLE_SEEN, { channel_id: g.id, channel_type: g.type });
             }, [c, g.id, g.type]),
             d),
-        p = (0, Z.L)(g.id),
+        p = (0, z.L)(g.id),
         G = {
             ...h,
             baseTextColor: (0, m.r)(o.A.colors.INTERACTIVE_TEXT_DEFAULT).hex(),
@@ -456,7 +456,7 @@ function eA(e) {
             activityInviteEducationActivity: eI(g),
             typingUsers: f ? [] : N,
             customTypingIndicatorConfig: E,
-            isFocused: (0, u.bG)([en.A], () => en.A.isFocused()),
+            isFocused: (0, u.bG)([el.A], () => el.A.isFocused()),
             guildId: g.guild_id,
             channel: g,
             isThreadCreation: f,
