@@ -317,16 +317,13 @@ let el = new (class extends Y {
         (super(),
             Object.assign(this.actions, {
                 CLIPS_SAVE_CLIP: (e) => {
-                    let { clip: t } = e;
+                    let { clip: t, freeBytes: n } = e;
                     (t.isCandidate || this.maybeOpenQuickBar(),
-                        "auto" === t.clipMethod && ((0, en.Ht)(!1), (0, en.RL)()));
+                        "auto" === t.clipMethod && (0, en.RJ)(t.clipsSessionId, n));
                 },
                 CLIPS_SAVE_CLIP_NO_OP: (e) => {
-                    let { clipMethod: t, reason: n } = e;
-                    "auto" !== t ||
-                        n !== M.RC.INSUFFICIENT_DISK_SPACE ||
-                        (0, en.fk)() ||
-                        ((0, en.Ht)(!0), (0, en.XD)());
+                    let { clipMethod: t, reason: n, clipsSessionId: i, freeBytes: r } = e;
+                    "auto" === t && n === M.RC.INSUFFICIENT_DISK_SPACE && (0, en.jd)(i, r) && (0, en.XD)();
                 },
                 CLIPS_PROMOTE_CLIP_CANDIDATE: (e) => this.maybeOpenQuickBar(),
                 CLIPS_SESSION_STOP: (e) => {
@@ -342,7 +339,7 @@ let el = new (class extends Y {
                 },
                 CLIPS_SESSION_START: (e) => {
                     let { previousGameId: t } = e;
-                    null != t ? this.handleClipsReminder(t) : ((0, en.Ht)(!1), (0, en.kF)(), (0, en.RL)());
+                    null != t ? this.handleClipsReminder(t) : ((0, en.HQ)(), (0, en.kF)(), (0, en.RL)());
                 },
                 RPC_SERVER_READY: () => this.installGameEventIntegrations(),
                 CLIPS_APPLY_DEFAULT_SETTINGS: (e) => {
@@ -406,7 +403,7 @@ let el = new (class extends Y {
     }
     handleClipsReminder(e) {
         let t = (0, en.fk)();
-        if (((0, en.Ht)(!1), null == e || !P.Ay.canShowReminders())) return;
+        if (((0, en.HQ)(), null == e || !P.Ay.canShowReminders())) return;
         let n = P.Ay.getLastClipsSession();
         if (null == n || !n.hasClips) return;
         let i = !P.Ay.getSettings().showPovClipsInGallery;

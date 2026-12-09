@@ -462,7 +462,7 @@ async function e_(e) {
                 a.h.dispatch({ type: "CLIPS_SAVE_CLIP_TIMEOUT", clipMethod: t, elapsedMs: G.ut }));
         }, G.ut);
     try {
-        let e = await (async function (e) {
+        let { clip: e, freeBytes: u } = await (async function (e) {
             let t,
                 n,
                 {
@@ -572,7 +572,7 @@ async function e_(e) {
                 return (
                     S.default.track(Z.HAw.CLIP_SAVED, _),
                     G.GU.info(`Clip save succeeded with ${n}ms and thumbnail ${t.thumbnail.length} bytes thumbnail.`),
-                    { ...t, filepath: y, sizeBytes: a.clipSizeBytes }
+                    { clip: { ...t, filepath: y, sizeBytes: a.clipSizeBytes }, freeBytes: a.freeBytes }
                 );
             } catch (e) {
                 if (!("errorMessage" in e)) throw (S.default.track(Z.HAw.CLIP_SAVE_FAILURE, { ...O.lc(), ...P }), e);
@@ -597,11 +597,11 @@ async function e_(e) {
             onNativeSaveStart: y,
         });
         if (N && null != C && !C.isActive) {
-            (a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: t }), eM(e));
+            (a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: t }), eM(e, !0, "session_end"));
             return;
         }
         (N && P?.(e),
-            a.h.dispatch({ type: "CLIPS_SAVE_CLIP", clip: e, session: C }),
+            a.h.dispatch({ type: "CLIPS_SAVE_CLIP", clip: e, freeBytes: u, session: C }),
             (0, L.C5)(t) &&
                 (await (async function (e) {
                     let { storageLocation: t } = b.Ay.getSettings(),
@@ -670,7 +670,13 @@ async function e_(e) {
         null != i
             ? (G.GU.warn(`Clip save no-op (${i}): ${n ?? i}`),
               Y?.stop(),
-              a.h.dispatch({ type: "CLIPS_SAVE_CLIP_NO_OP", clipMethod: t, reason: i }))
+              a.h.dispatch({
+                  type: "CLIPS_SAVE_CLIP_NO_OP",
+                  clipMethod: t,
+                  reason: i,
+                  clipsSessionId: C?.id,
+                  freeBytes: r.freeBytes,
+              }))
             : (G.GU.error("Clip Failed to Save", r),
               Y?.stop(),
               N || (0, f.Ak)("clip_error", 0.5),
@@ -896,11 +902,12 @@ async function eP(e) {
     return !0;
 }
 async function eM(e) {
-    let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
+    let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
+        n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "user";
     if (!(0, N.xl)() || s.A.clips?.deleteClip == null) return;
-    let { filepath: n, id: i } = e;
+    let { filepath: i, id: r } = e;
     (await eP(e))
-        ? (a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: i, filepath: n }),
+        ? (a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: r, filepath: i }),
           t &&
               S.default.track(Z.HAw.CLIP_DELETED, {
                   ...O.lc(),
@@ -908,8 +915,9 @@ async function eM(e) {
                   application_name: e.applicationName,
                   application_id: e.applicationId,
                   clip_uuid: e.id,
+                  reason: n,
               }))
-        : a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: i, filepath: n });
+        : a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: r, filepath: i });
 }
 let eU = Promise.resolve();
 async function ew() {
