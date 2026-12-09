@@ -6,4 +6,4 @@ var i,
         (i[(i.EXITED = 3)] = "EXITED"),
         (i[(i.HIDDEN = 4)] = "HIDDEN"),
         i);
-n.d(t, {}, { i: r });
+n.d(t, {}, { i: r, p: { overflowX: void 0, overflowY: void 0 } });

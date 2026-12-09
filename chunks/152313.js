@@ -11,9 +11,7 @@ i.d(
             1 === e.length
                 ? (0, s.A)(e[0].id, t, r.SL)
                 : (0, a.mM)(async () => {
-                      let { default: r } = await Promise.all([i.e(227100), i.e(710911), i.e(483261)]).then(
-                          i.bind(i, 208652),
-                      );
+                      let { default: r } = await Promise.all([i.e(227100), i.e(483261)]).then(i.bind(i, 208652));
                       return (i) => (0, n.jsx)(r, { guilds: e, analyticsLocation: t, returnRef: l, ...i });
                   });
         },
