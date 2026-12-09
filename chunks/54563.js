@@ -17,8 +17,8 @@ var h = n(156150),
     A = n(683063),
     v = n(265872),
     x = n(460905),
-    E = n(110384),
-    C = n(939249),
+    C = n(110384),
+    E = n(939249),
     _ = n(834730),
     b = n(138399),
     y = n(565645),
@@ -210,7 +210,7 @@ function K(e) {
                         }),
                             w._.dispatch(R.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: q.id }));
                     },
-                    children: (0, i.jsx)(E.ArrowAngleLeftUpIcon, { size: "sm" }),
+                    children: (0, i.jsx)(C.ArrowAngleLeftUpIcon, { size: "sm" }),
                 }),
             }),
             ei > 0 &&
@@ -218,7 +218,7 @@ function K(e) {
                 (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)(Y, {}),
-                        (0, i.jsx)(C.D, {
+                        (0, i.jsx)(E.D, {
                             className: W.jC,
                             tag: "span",
                             onClick: function (e) {
@@ -312,7 +312,7 @@ function es(e) {
         { videoRef: c, isActive: d, isControlBarExpanded: m } = (0, p.X$)(),
         [f, g] = l.useState(!1),
         [v, x] = l.useState(!1),
-        [E, _] = l.useState(!1);
+        [C, _] = l.useState(!1);
     l.useEffect(() => {
         let e = c.current;
         if (null != e) return (e.addEventListener("timeupdate", n), () => e.removeEventListener("timeupdate", n));
@@ -342,7 +342,7 @@ function es(e) {
         null == t)
     )
         return null;
-    let j = (0, i.jsx)(C.D, {
+    let j = (0, i.jsx)(E.D, {
         className: ei.xL,
         style: { left: a, display: r ? "none" : "block" },
         inert: r,
@@ -380,7 +380,7 @@ function es(e) {
         ? j
         : (0, i.jsx)(A.u, {
               positionKey: `${m}`,
-              forceOpen: f && null == s && !E,
+              forceOpen: f && null == s && !C,
               asset: (0, i.jsx)(Z.eu, {
                   src: t.author.getAvatarURL(void 0, 16),
                   size: J._3.SIZE_16,
@@ -424,8 +424,8 @@ var ep = n(419490),
     eA = n(110742),
     ev = n(352527),
     ex = n(996682),
-    eE = n(27989);
-function eC(e) {
+    eC = n(27989);
+function eE(e) {
     let {
             size: t = "md",
             width: n,
@@ -434,7 +434,7 @@ function eC(e) {
             colorClass: a = "",
             ...s
         } = e,
-        o = (0, eE.J)(t),
+        o = (0, eC.J)(t),
         u = o?.width ?? n,
         c = o?.height ?? l;
     return (0, i.jsxs)("svg", {
@@ -525,7 +525,7 @@ function eb(e) {
               className: a()(e_.eZ, { [e_.vu]: s, [e_.jn]: !o }),
               onClick: h,
               children: [
-                  (0, i.jsx)(eC, { size: "refresh_sm", color: X.A.colors.WHITE }),
+                  (0, i.jsx)(eE, { size: "refresh_sm", color: X.A.colors.WHITE }),
                   (0, i.jsx)(_.E, {
                       variant: "body-xs/semibold",
                       color: "text-overlay-light",
@@ -546,8 +546,8 @@ function eT(e) {
             attachment: A,
             guildId: v,
             isFullScreen: x,
-            showParticipants: E,
-            showTextContent: C,
+            showParticipants: C,
+            showTextContent: E,
             channelId: _,
             messageId: b,
             showSpeakingIndicators: y,
@@ -570,7 +570,7 @@ function eT(e) {
                 children: [
                     (0, i.jsx)(eo.A, {
                         createdAt: null != A.clip_created_at ? Date.parse(A.clip_created_at) : void 0,
-                        participantIds: E ? T : [],
+                        participantIds: C ? T : [],
                         applicationId: A.application?.id,
                         title: A.title,
                         guildId: v,
@@ -578,7 +578,7 @@ function eT(e) {
                         isControlBarExpanded: r,
                         isFullScreen: x,
                         activeLayer: M,
-                        showTextContent: C,
+                        showTextContent: E,
                         isGridView: N,
                         setIsGridView: j,
                     }),

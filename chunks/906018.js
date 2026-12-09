@@ -169,7 +169,7 @@ class w extends u.G {
             { no: 2, name: "show_if", kind: "message", T: () => eg },
             { no: 3, name: "end_if", kind: "message", T: () => v },
             { no: 4, name: "questions", kind: "message", oneof: "kind", T: () => $ },
-            { no: 5, name: "conjoint", kind: "message", oneof: "kind", T: () => B },
+            { no: 5, name: "conjoint", kind: "message", oneof: "kind", T: () => j },
             { no: 6, name: "maxdiff", kind: "message", oneof: "kind", T: () => C },
         ]);
     }
@@ -205,7 +205,7 @@ class w extends u.G {
                 case 5:
                     r.kind = {
                         oneofKind: "conjoint",
-                        conjoint: B.internalBinaryRead(e, e.uint32(), t, r.kind.conjoint),
+                        conjoint: j.internalBinaryRead(e, e.uint32(), t, r.kind.conjoint),
                     };
                     break;
                 case 6:
@@ -228,7 +228,7 @@ class w extends u.G {
             "questions" === e.kind.oneofKind &&
                 $.internalBinaryWrite(e.kind.questions, n.tag(4, l.O0.LengthDelimited).fork(), t).join(),
             "conjoint" === e.kind.oneofKind &&
-                B.internalBinaryWrite(e.kind.conjoint, n.tag(5, l.O0.LengthDelimited).fork(), t).join(),
+                j.internalBinaryWrite(e.kind.conjoint, n.tag(5, l.O0.LengthDelimited).fork(), t).join(),
             "maxdiff" === e.kind.oneofKind &&
                 C.internalBinaryWrite(e.kind.maxdiff, n.tag(6, l.O0.LengthDelimited).fork(), t).join());
         let i = t.writeUnknownFields;
@@ -428,8 +428,8 @@ class O extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let B = new O();
-class j extends u.G {
+let j = new O();
+class B extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.ConjointFeature", [
             { no: 1, name: "id", kind: "scalar", T: 13 },
@@ -484,7 +484,7 @@ class j extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let I = new j();
+let I = new B();
 class _ extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.ConjointLevel", [
@@ -769,7 +769,7 @@ class P extends u.G {
             { no: 7, name: "single_choice", kind: "message", oneof: "kind", T: () => G },
             { no: 8, name: "dropdown", kind: "message", oneof: "kind", T: () => G },
             { no: 9, name: "multi_choice", kind: "message", oneof: "kind", T: () => X },
-            { no: 10, name: "rank", kind: "message", oneof: "kind", T: () => M },
+            { no: 10, name: "rank", kind: "message", oneof: "kind", T: () => A },
             { no: 11, name: "free_text", kind: "message", oneof: "kind", T: () => ee },
             { no: 12, name: "scale", kind: "message", oneof: "kind", T: () => et },
             { no: 13, name: "matrix", kind: "message", oneof: "kind", T: () => er },
@@ -827,7 +827,7 @@ class P extends u.G {
                     };
                     break;
                 case 10:
-                    r.kind = { oneofKind: "rank", rank: M.internalBinaryRead(e, e.uint32(), t, r.kind.rank) };
+                    r.kind = { oneofKind: "rank", rank: A.internalBinaryRead(e, e.uint32(), t, r.kind.rank) };
                     break;
                 case 11:
                     r.kind = {
@@ -868,7 +868,7 @@ class P extends u.G {
             "multiChoice" === e.kind.oneofKind &&
                 X.internalBinaryWrite(e.kind.multiChoice, n.tag(9, l.O0.LengthDelimited).fork(), t).join(),
             "rank" === e.kind.oneofKind &&
-                M.internalBinaryWrite(e.kind.rank, n.tag(10, l.O0.LengthDelimited).fork(), t).join(),
+                A.internalBinaryWrite(e.kind.rank, n.tag(10, l.O0.LengthDelimited).fork(), t).join(),
             "freeText" === e.kind.oneofKind &&
                 ee.internalBinaryWrite(e.kind.freeText, n.tag(11, l.O0.LengthDelimited).fork(), t).join(),
             "scale" === e.kind.oneofKind &&
@@ -1026,7 +1026,7 @@ class Q extends u.G {
     }
 }
 let X = new Q();
-class A extends u.G {
+class M extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.RankQuestion", [
             { no: 1, name: "choice_source", kind: "message", T: () => q },
@@ -1070,7 +1070,7 @@ class A extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let M = new A();
+let A = new M();
 class Z extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.ChoicesFrom", [
@@ -1586,7 +1586,7 @@ class ek extends u.G {
             { no: 4, name: "selected", kind: "message", oneof: "kind", T: () => eb },
             { no: 5, name: "matrix_selected", kind: "message", oneof: "kind", T: () => ev },
             { no: 6, name: "ranked_within", kind: "message", oneof: "kind", T: () => e$ },
-            { no: 7, name: "answered", kind: "message", oneof: "kind", T: () => eB },
+            { no: 7, name: "answered", kind: "message", oneof: "kind", T: () => ej },
             { no: 8, name: "compare", kind: "message", oneof: "kind", T: () => eR },
             { no: 10, name: "score_band", kind: "message", oneof: "kind", T: () => eL },
             { no: 11, name: "displayed", kind: "message", oneof: "kind", T: () => eI },
@@ -1636,7 +1636,7 @@ class ek extends u.G {
                 case 7:
                     r.kind = {
                         oneofKind: "answered",
-                        answered: eB.internalBinaryRead(e, e.uint32(), t, r.kind.answered),
+                        answered: ej.internalBinaryRead(e, e.uint32(), t, r.kind.answered),
                     };
                     break;
                 case 8:
@@ -1678,7 +1678,7 @@ class ek extends u.G {
             "rankedWithin" === e.kind.oneofKind &&
                 e$.internalBinaryWrite(e.kind.rankedWithin, n.tag(6, l.O0.LengthDelimited).fork(), t).join(),
             "answered" === e.kind.oneofKind &&
-                eB.internalBinaryWrite(e.kind.answered, n.tag(7, l.O0.LengthDelimited).fork(), t).join(),
+                ej.internalBinaryWrite(e.kind.answered, n.tag(7, l.O0.LengthDelimited).fork(), t).join(),
             "compare" === e.kind.oneofKind &&
                 eR.internalBinaryWrite(e.kind.compare, n.tag(8, l.O0.LengthDelimited).fork(), t).join(),
             "scoreBand" === e.kind.oneofKind &&
@@ -1922,8 +1922,8 @@ class eO extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let eB = new eO();
-class ej extends u.G {
+let ej = new eO();
+class eB extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.DisplayedCondition", [
             { no: 1, name: "question_id", kind: "scalar", T: 13 },
@@ -1959,7 +1959,7 @@ class ej extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let eI = new ej();
+let eI = new eB();
 class e_ extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.CompareCondition", [
@@ -2143,7 +2143,7 @@ class eF extends u.G {
             { no: 1, name: "choices", kind: "message", oneof: "kind", T: () => eK },
             { no: 2, name: "ranked", kind: "message", oneof: "kind", T: () => eV },
             { no: 3, name: "text", kind: "message", oneof: "kind", T: () => eQ },
-            { no: 4, name: "number", kind: "message", oneof: "kind", T: () => eA },
+            { no: 4, name: "number", kind: "message", oneof: "kind", T: () => eM },
             { no: 5, name: "matrix", kind: "message", oneof: "kind", T: () => eZ },
             { no: 6, name: "conjoint", kind: "message", oneof: "kind", T: () => eJ },
             { no: 7, name: "maxdiff", kind: "message", oneof: "kind", T: () => e1 },
@@ -2173,7 +2173,7 @@ class eF extends u.G {
                     r.kind = { oneofKind: "text", text: eQ.internalBinaryRead(e, e.uint32(), t, r.kind.text) };
                     break;
                 case 4:
-                    r.kind = { oneofKind: "number", number: eA.internalBinaryRead(e, e.uint32(), t, r.kind.number) };
+                    r.kind = { oneofKind: "number", number: eM.internalBinaryRead(e, e.uint32(), t, r.kind.number) };
                     break;
                 case 5:
                     r.kind = { oneofKind: "matrix", matrix: eZ.internalBinaryRead(e, e.uint32(), t, r.kind.matrix) };
@@ -2205,7 +2205,7 @@ class eF extends u.G {
             "text" === e.kind.oneofKind &&
                 eQ.internalBinaryWrite(e.kind.text, n.tag(3, l.O0.LengthDelimited).fork(), t).join(),
             "number" === e.kind.oneofKind &&
-                eA.internalBinaryWrite(e.kind.number, n.tag(4, l.O0.LengthDelimited).fork(), t).join(),
+                eM.internalBinaryWrite(e.kind.number, n.tag(4, l.O0.LengthDelimited).fork(), t).join(),
             "matrix" === e.kind.oneofKind &&
                 eZ.internalBinaryWrite(e.kind.matrix, n.tag(5, l.O0.LengthDelimited).fork(), t).join(),
             "conjoint" === e.kind.oneofKind &&
@@ -2440,8 +2440,8 @@ class eX extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let eA = new eX();
-class eM extends u.G {
+let eM = new eX();
+class eA extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.MatrixAnswer", [
             { no: 1, name: "question_id", kind: "scalar", T: 13 },
@@ -2486,7 +2486,7 @@ class eM extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let eZ = new eM();
+let eZ = new eA();
 class ez extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.MatrixRowAnswer", [
@@ -3554,7 +3554,7 @@ let nT = new nv();
 class n$ extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.RenderedConjointTask", [
-            { no: 1, name: "concepts", kind: "message", repeat: 1, T: () => nj },
+            { no: 1, name: "concepts", kind: "message", repeat: 1, T: () => nB },
         ]);
     }
     create(e) {
@@ -3570,7 +3570,7 @@ class n$ extends u.G {
             a = e.pos + n;
         for (; e.pos < a;) {
             let [n, i] = e.tag();
-            if (1 === n) r.concepts.push(nj.internalBinaryRead(e, e.uint32(), t));
+            if (1 === n) r.concepts.push(nB.internalBinaryRead(e, e.uint32(), t));
             else {
                 let a = t.readUnknownField;
                 if ("throw" === a)
@@ -3583,13 +3583,13 @@ class n$ extends u.G {
     }
     internalBinaryWrite(e, n, t) {
         for (let i = 0; i < e.concepts.length; i++)
-            nj.internalBinaryWrite(e.concepts[i], n.tag(1, l.O0.LengthDelimited).fork(), t).join();
+            nB.internalBinaryWrite(e.concepts[i], n.tag(1, l.O0.LengthDelimited).fork(), t).join();
         let i = t.writeUnknownFields;
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
 let nO = new n$();
-class nB extends u.G {
+class nj extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.RenderedConjointConcept", [
             { no: 1, name: "label", kind: "scalar", T: 9 },
@@ -3634,7 +3634,7 @@ class nB extends u.G {
         return (!1 !== i && (!0 == i ? l.f$.onWrite : i)(this.typeName, e, n), n);
     }
 }
-let nj = new nB();
+let nB = new nj();
 class nI extends u.G {
     constructor() {
         super("discord_protos.discord_surveys.v1.RenderedConjointLevel", [

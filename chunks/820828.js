@@ -1,4 +1,4 @@
-n.d(t, { YG: () => A, bd: () => E, zp: () => v, jB: () => x, Oc: () => C, Zs: () => g, Td: () => h, bg: () => p });
+n.d(t, { YG: () => A, bd: () => C, zp: () => v, jB: () => x, Oc: () => E, Zs: () => g, Td: () => h, bg: () => p });
 var i = n(582128),
     l = n(196765),
     r = n(621466),
@@ -41,14 +41,14 @@ function v() {
 function x(e) {
     return (0, a.xl)() && e.types.includes(d) && s.getConfig({ location: "isClipDrag" }).enabled;
 }
-function E(e) {
+function C(e) {
     if (!x(e)) return;
     let t = e.getData(d);
     if (m?.clipId !== t) return;
     let n = o.Ay.getClipById(t);
     if (null != n && !0 !== n.pending && !(o.Ay.getExportingClipIds().size > 0)) return n;
 }
-function C(e) {
+function E(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         { enabled: n } = s.useConfig({ location: "useClipDrag" }),
         l = (0, a.xl)() && n,
@@ -75,12 +75,12 @@ function C(e) {
                         null != e.dataTransfer && (e.dataTransfer.dropEffect = "none");
                     },
                     v = (e) => {
-                        "Escape" === e.key && (e.preventDefault(), e.stopPropagation(), E());
+                        "Escape" === e.key && (e.preventDefault(), e.stopPropagation(), C());
                     },
-                    x = () => E(),
-                    E = function () {
+                    x = () => C(),
+                    C = function () {
                         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-                        (clearTimeout(C),
+                        (clearTimeout(E),
                             a(e),
                             s.removeEventListener("dragover", c, !0),
                             s.removeEventListener("dragend", x, !0),
@@ -90,13 +90,13 @@ function C(e) {
                             f.setState({ phase: "idle" }),
                             (g.current = null));
                     };
-                ((m = { clipId: e.id, finish: E }),
+                ((m = { clipId: e.id, finish: C }),
                     f.setState({ phase: "starting" }),
-                    (g.current = E),
+                    (g.current = C),
                     s.addEventListener("dragover", c, !0),
                     s.addEventListener("dragend", x, !0),
                     s.addEventListener("keydown", v, !0));
-                let C = setTimeout(() => {
+                let E = setTimeout(() => {
                     (f.setState({ phase: "dragging" }), (i.dataset.clipDragging = "true"));
                 }, 0);
             },

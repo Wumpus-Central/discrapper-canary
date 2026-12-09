@@ -16,8 +16,8 @@ var i = n(477900),
     A = n(413599),
     v = n(870570),
     x = n(446868),
-    E = n(503698),
-    C = n.n(E),
+    C = n(503698),
+    E = n.n(C),
     _ = n(607399),
     b = n(43990),
     y = n(331322),
@@ -52,7 +52,7 @@ class P extends l.PureComponent {
                 (0, i.jsxs)(y.B, {
                     gap: 16,
                     fullWidth: !1,
-                    className: C()(O.kL, { [O.Fr]: _.Fr }),
+                    className: E()(O.kL, { [O.Fr]: _.Fr }),
                     align: "center",
                     direction: "vertical",
                     justify: "center",
@@ -114,7 +114,7 @@ class P extends l.PureComponent {
                                     className: O.qr,
                                     children: R.intl.format(R.t.WL51ZR, { supportURL: j.A.getSubmitRequestURL() }),
                                 }),
-                                (0, i.jsx)("div", { className: C()(O.qr, O.mf), children: "\u2022" }),
+                                (0, i.jsx)("div", { className: E()(O.qr, O.mf), children: "\u2022" }),
                                 (0, i.jsx)(S.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
@@ -136,9 +136,9 @@ var k = n(87404),
     L = n(53516);
 function D() {
     let { action: e, theme: t } = (0, a.cf)([v.A, A.A], () => ({ action: v.A.getAction(), theme: A.A.theme })),
-        E = x.A.getVerificationTypes(e),
-        [C, _] = l.useState(0),
-        b = (0, m.Ay)(E);
+        C = x.A.getVerificationTypes(e),
+        [E, _] = l.useState(0),
+        b = (0, m.Ay)(C);
     function y() {
         ((0, d.Cw)(),
             (0, o.mM)(
@@ -156,10 +156,10 @@ function D() {
             {
                 type: r.ImpressionTypes.MODAL,
                 name: r.ImpressionNames.USER_ACTION_REQUIRED,
-                properties: { verification_type: E[0], verification_types: E },
+                properties: { verification_type: C[0], verification_types: C },
             },
             {},
-            [E.toString()],
+            [C.toString()],
         ),
         l.useEffect(
             () => (
@@ -172,7 +172,7 @@ function D() {
         ),
         l.useEffect(() => {
             b?.[0] === N.Fz7.PHONE &&
-                E?.[0] === N.Fz7.EMAIL &&
+                C?.[0] === N.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
@@ -186,10 +186,10 @@ function D() {
                     },
                     { modalKey: k.Pr, Layer: h.Ay, onCloseCallback: y },
                 );
-        }, [E, b]),
+        }, [C, b]),
         (0, i.jsx)(P, {
-            types: E,
-            captchaKey: C,
+            types: C,
+            captchaKey: E,
             onCaptchaVerify: function (e) {
                 s.Bo.post({
                     url: N.Rsh.CAPTCHA,
