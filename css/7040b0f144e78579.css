@@ -98,8 +98,12 @@
 }
 
 .clickable_wt0TKq {
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-sm);
     cursor: pointer
+}
+
+.icon_wt0TKq {
+    box-shadow: var(--shadow-low)
 }
 
 .emptyState_gjSLrr {
@@ -120,13 +124,39 @@
 }
 
 .previewFrame_gjSLrr {
-    overflow: hidden;
+    --custom-clips-gallery-preview-radius: var(--radius-md);
+    --custom-clips-gallery-preview-inset: var(--space-12);
+    border-radius: var(--custom-clips-gallery-preview-radius);
+    box-shadow: var(--shadow-medium);
+    isolation: isolate;
     position: relative
 }
 
-.preview_gjSLrr,
-.previewFrame_gjSLrr {
-    border-radius: var(--radius-md)
+.previewFrame_gjSLrr:before {
+    background: linear-gradient(138deg, hsla(0, 0%, 100%, .12), transparent 50%);
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1
+}
+
+.previewFrame_gjSLrr:after {
+    border: 1px solid var(--border-normal);
+    border-radius: inherit;
+    box-sizing: border-box;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1
+}
+
+.mediaClip_gjSLrr {
+    border-radius: inherit;
+    overflow: hidden;
+    position: relative
 }
 
 .preview_gjSLrr {
@@ -139,15 +169,45 @@
     position: absolute
 }
 
-.previewGameIcon_gjSLrr {
-    inset-inline-start: var(--space-12)
+.bottomRow_gjSLrr {
+    gap: var(--space-8)
 }
 
-.previewControls_gjSLrr,
+.bottomRow_gjSLrr,
+.titleSlot_gjSLrr {
+    align-items: center;
+    display: flex;
+    min-width: 0
+}
+
+.titleSlot_gjSLrr {
+    flex: 1;
+    gap: var(--space-4)
+}
+
+.titleSlot_gjSLrr>:last-child:not(.previewGameIcon_gjSLrr) {
+    flex: 1;
+    margin-inline: 0;
+    min-width: 0
+}
+
+.bottomControls_gjSLrr,
 .previewGameIcon_gjSLrr {
     display: flex;
-    position: absolute;
-    top: var(--space-12)
+    flex-shrink: 0
+}
+
+.bottomControls_gjSLrr {
+    gap: var(--space-8);
+    margin-inline-start: auto;
+    opacity: 0;
+    transition: opacity 50ms ease-in
+}
+
+.bareBottomControls_gjSLrr {
+    bottom: var(--custom-clips-gallery-preview-inset);
+    inset-inline-end: var(--custom-clips-gallery-preview-inset);
+    position: absolute
 }
 
 .previewControls_gjSLrr {
@@ -157,21 +217,21 @@
 
 .previewControls_gjSLrr,
 .uploadControls_gjSLrr {
-    gap: var(--space-8);
-    inset-inline-end: var(--space-12)
-}
-
-.uploadControls_gjSLrr {
     display: flex;
+    gap: var(--space-8);
+    inset-inline-end: var(--custom-clips-gallery-preview-inset);
     position: absolute;
-    top: var(--space-12)
+    top: var(--custom-clips-gallery-preview-inset)
 }
 
+.bottomControls_gjSLrr:focus-within,
 .previewControls_gjSLrr:focus-within,
+.previewFrame_gjSLrr:hover .bottomControls_gjSLrr,
 .previewFrame_gjSLrr:hover .previewControls_gjSLrr,
+.keyboard-mode .previewFrame_gjSLrr:focus-within .bottomControls_gjSLrr,
 .keyboard-mode .previewFrame_gjSLrr:focus-within .previewControls_gjSLrr {
     opacity: 1;
     transition: opacity .15s ease-out
 }
 
-/*# sourceMappingURL=a0fc369aeef18b45.css.map*/
+/*# sourceMappingURL=7040b0f144e78579.css.map*/
