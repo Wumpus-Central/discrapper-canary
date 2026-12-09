@@ -1,4 +1,4 @@
-(n.d(t, { _c: () => p, he: () => I, Ay: () => ee }), n(321073), n(938796));
+(n.d(t, { _c: () => p, he: () => I, Ay: () => et }), n(321073), n(938796));
 var i = n(665260),
     r = n(855986),
     a = n(73153),
@@ -57,8 +57,12 @@ let I = "default",
         debugTooltipsEnabled: !1,
         enableAutoclipping: void 0,
         showPovClipsInGallery: !1,
+        autoDeleteEnabled: !1,
+        autoDeleteScope: u.EF.AUTO,
+        autoDeleteAfterDays: 7,
     },
-    Y = {
+    Y = { lastShownAt: null, dontShowAgain: !1 },
+    K = {
         clipsSettings: W,
         hardwareClassification: null,
         hardwareClassificationVersion: 0,
@@ -68,30 +72,31 @@ let I = "default",
         hasClips: !1,
         hasTakenDecoupledClip: !1,
         clipsEducationState: { dismissedAt: null, numberOfGamesLaunchedSinceDismissal: 0, numberOfTimesDismissed: 0 },
+        largeLibraryPromptState: Y,
     };
-function K() {
+function $() {
     let e = [];
     return (null != C && e.push(C), null != M && M !== C && e.push(M), e);
 }
-function $(e, t, n) {
+function z(e, t, n) {
     (O++,
         y.has(e.id) || y.set(e.id, (null != t ? R.get(t) : null) ?? O),
         null == t || (n(t), t.hasClips && (null == M || M.startedAt <= t.startedAt) && (M = t)));
 }
-function z(e) {
+function X(e) {
     return (null != e.processGame ? [e.id, e.processGame.id] : [e.id]).filter((t) => null != t || null == e.id);
 }
-function X(e) {
-    return Math.max(0, ...z(e).map((e) => L.get(e) ?? 0));
+function q(e) {
+    return Math.max(0, ...X(e).map((e) => L.get(e) ?? 0));
 }
-function q(e, t) {
+function Q(e, t) {
     let n = !1;
     for (let i of e)
         for (let e of t)
             null != (0, A.hL)(i, e) && (B.set(i.attachmentId, [...(B.get(i.attachmentId) ?? []), e]), (n = !0));
     return n;
 }
-function Q(e) {
+function J(e) {
     if (!E.A.getConfig({ location: "trackClipMessage" }).enableDistributedClips) return !1;
     let t = e.attachments?.filter((e) => (0, i.Lt)(e.flags ?? 0, f.sbO.IS_CLIP)) ?? [];
     if (0 === t.length || V.has(e.id)) return !1;
@@ -111,11 +116,11 @@ function Q(e) {
         a = !(null == r || e.author?.id !== o.default.getId() || F.has(r)) && (F.add(r), !0),
         s = !1;
     return (
-        null != r && ((s = q(V.get(r) ?? [], n)), H.set(r, [...(H.get(r) ?? []), ...n])),
-        (s = q(n, H.get(e.id) ?? []) || s) || a
+        null != r && ((s = Q(V.get(r) ?? [], n)), H.set(r, [...(H.get(r) ?? []), ...n])),
+        (s = Q(n, H.get(e.id) ?? []) || s) || a
     );
 }
-class J extends r.Ay.DeviceSettingsStore {
+class Z extends r.Ay.DeviceSettingsStore {
     static displayName = "ClipsStore";
     static persistKey = "ClipsStore";
     static migrations = [
@@ -219,12 +224,22 @@ class J extends r.Ay.DeviceSettingsStore {
                     (t === u.k9.MEETS_MINIMUM && (e.hasClips || e.hasTakenDecoupledClip)),
             };
         },
+        (e) => ({
+            ...e,
+            clipsSettings: {
+                ...e.clipsSettings,
+                autoDeleteEnabled: e.clipsSettings.autoDeleteEnabled ?? W.autoDeleteEnabled,
+                autoDeleteScope: e.clipsSettings.autoDeleteScope ?? W.autoDeleteScope,
+                autoDeleteAfterDays: e.clipsSettings.autoDeleteAfterDays ?? W.autoDeleteAfterDays,
+            },
+        }),
+        (e) => ({ ...e, largeLibraryPromptState: e.largeLibraryPromptState ?? Y }),
     ];
     initialize(e) {
-        (null != e && (Y = e),
+        (null != e && (K = e),
             (async function () {
                 let e;
-                if (Y.clipsSettings.storageLocation === I && null != s.A && null != s.A.app) {
+                if (K.clipsSettings.storageLocation === I && null != s.A && null != s.A.app) {
                     try {
                         let t = await s.A.app.getPath("videos");
                         e = (0, d.CN)(t, p);
@@ -232,7 +247,7 @@ class J extends r.Ay.DeviceSettingsStore {
                         (u.GU.error("Failed to resolve videos path for default storage migration", t),
                             (e = await s.A.app.getPath("documents")));
                     }
-                    ((Y.clipsSettings.storageLocation = e), Z.emitChange());
+                    ((K.clipsSettings.storageLocation = e), ee.emitChange());
                 }
             })(),
             this.waitFor(l.Ay));
@@ -248,26 +263,29 @@ class J extends r.Ay.DeviceSettingsStore {
         if (null != t) return m[t];
     }
     getClipCandidates() {
-        return K().flatMap((e) => e.candidates);
+        return $().flatMap((e) => e.candidates);
     }
     getPendingMontageClips() {
         return T;
     }
     getUserAgnosticState() {
-        return Y;
+        return K;
     }
     getSettings() {
-        return Y.clipsSettings;
+        return K.clipsSettings;
+    }
+    getLargeLibraryPromptState() {
+        return K.largeLibraryPromptState;
     }
     getEnableAutoclipping() {
         return (
-            Y.clipsSettings.enableAutoclipping ??
-            Y.clipsDefaultSettingsState.enableAutoclipping ??
+            K.clipsSettings.enableAutoclipping ??
+            K.clipsDefaultSettingsState.enableAutoclipping ??
             c.getConfig({ location: "getAutoclippingDefault" }).enabled
         );
     }
     hasUserSetAutoclippingSettings() {
-        return null != Y.clipsSettings.enableAutoclipping;
+        return null != K.clipsSettings.enableAutoclipping;
     }
     getLastClipsSession() {
         return M;
@@ -283,7 +301,7 @@ class J extends r.Ay.DeviceSettingsStore {
         if (null == t || t.dismissed) return P;
         let n = D.get(t.game.pid);
         if (n?.revision === O) return n.clipIds;
-        let i = z(t.game),
+        let i = X(t.game),
             r = Object.values(m)
                 .filter((e) => i.includes(e.applicationId) && (y.get(e.id) ?? 0) > t.after)
                 .map((e) => e.id);
@@ -296,13 +314,13 @@ class J extends r.Ay.DeviceSettingsStore {
         return N === e;
     }
     getHardwareClassification() {
-        return Y.hardwareClassification;
+        return K.hardwareClassification;
     }
     getHardwareClassificationVersion() {
-        return Y.hardwareClassificationVersion;
+        return K.hardwareClassificationVersion;
     }
     getClipsDefaultSettingsState() {
-        return Y.clipsDefaultSettingsState;
+        return K.clipsDefaultSettingsState;
     }
     hasFinishedApplyingDefaultSettings() {
         return k;
@@ -320,16 +338,16 @@ class J extends r.Ay.DeviceSettingsStore {
         return U[e]?.allowVoiceRecording ?? !1;
     }
     hasClips() {
-        return Y.hasClips;
+        return K.hasClips;
     }
     hasTakenDecoupledClip() {
-        return Y.hasTakenDecoupledClip;
+        return K.hasTakenDecoupledClip;
     }
     canShowReminders() {
-        return Y.clipsSettings.remindersEnabled;
+        return K.clipsSettings.remindersEnabled;
     }
     getNewClipIds() {
-        return Y.newClipIds;
+        return K.newClipIds;
     }
     isClipExporting(e) {
         return G.has(e);
@@ -347,21 +365,21 @@ class J extends r.Ay.DeviceSettingsStore {
         return B.get(e) ?? j;
     }
 }
-let Z = new J(a.h, {
+let ee = new Z(a.h, {
         CLIPS_SETTINGS_UPDATE: function (e) {
             let { settings: t } = e,
                 n =
                     null != t.clipsEnabled
-                        ? { ...Y.clipsDefaultSettingsState, clipsEnabledSource: u.$D.USER }
-                        : Y.clipsDefaultSettingsState;
-            Y = { ...Y, clipsSettings: { ...Y.clipsSettings, ...t }, clipsDefaultSettingsState: n };
+                        ? { ...K.clipsDefaultSettingsState, clipsEnabledSource: u.$D.USER }
+                        : K.clipsDefaultSettingsState;
+            K = { ...K, clipsSettings: { ...K.clipsSettings, ...t }, clipsDefaultSettingsState: n };
         },
         CLIPS_DEV_SET_GAME_CLIPS: function (e) {
             let { game: t, clips: n } = e;
             for (let e of (b.set(t.pid, {
                 ...b.get(t.pid),
                 dismissed: !1,
-                after: b.get(t.pid)?.after ?? X(t),
+                after: b.get(t.pid)?.after ?? q(t),
                 game: t,
             }),
             D.delete(t.pid),
@@ -377,23 +395,23 @@ let Z = new J(a.h, {
         CLIPS_SAVE_CLIP: function (e) {
             let { clip: t, session: n } = e;
             ((S = Math.max(S - 1, 0)),
-                $(t, n, (e) => e.recordSavedClip(t)),
+                z(t, n, (e) => e.recordSavedClip(t)),
                 t.isCandidate ||
-                    ((Y = { ...Y, newClipIds: [...(Y.newClipIds ?? []), t.id] }),
+                    ((K = { ...K, newClipIds: [...(K.newClipIds ?? []), t.id] }),
                     (m[t.id] = t),
                     null != t.remoteClipId && (g[t.remoteClipId] = t.id),
-                    (Y.hasClips = !0)));
+                    (K.hasClips = !0)));
         },
         CLIPS_PROMOTE_CLIP_CANDIDATE: function (e) {
             let { clip: t, session: n } = e;
-            ($(t, n, (e) => e.recordPromotedClip(t)),
-                (Y = { ...Y, newClipIds: [...(Y.newClipIds ?? []), t.id] }),
+            (z(t, n, (e) => e.recordPromotedClip(t)),
+                (K = { ...K, newClipIds: [...(K.newClipIds ?? []), t.id] }),
                 (m[t.id] = t),
-                (Y.hasClips = !0));
+                (K.hasClips = !0));
         },
         CLIPS_SAVE_CLIP_START: function (e) {
             let { clipType: t } = e;
-            ((S += 1), (Y.hasTakenDecoupledClip = Y.hasTakenDecoupledClip || t === u.Fv.DECOUPLED));
+            ((S += 1), (K.hasTakenDecoupledClip = K.hasTakenDecoupledClip || t === u.Fv.DECOUPLED));
         },
         CLIPS_SAVE_CLIP_ERROR: function () {
             S = Math.max(S - 1, 0);
@@ -416,24 +434,24 @@ let Z = new J(a.h, {
             (C.end(), (C = null));
         },
         CLIPS_CLEAR_NEW_CLIP_IDS: function () {
-            Y.newClipIds = [];
+            K.newClipIds = [];
         },
         CLIPS_REMOVE_SINGLE_NEW_CLIP_ID: function (e) {
             let { clipId: t } = e;
-            Y.newClipIds = Y.newClipIds.filter((e) => e !== t);
+            K.newClipIds = K.newClipIds.filter((e) => e !== t);
         },
         CLIPS_LOAD_DIRECTORY_SUCCESS: function (e) {
             for (let t of (O++, (m = {}), e.clips))
                 t.isCandidate || ((m[t.id] = t), null != t.remoteClipId && (g[t.remoteClipId] = t.id));
-            Y.hasClips = Object.keys(m).length > 0;
+            K.hasClips = Object.keys(m).length > 0;
         },
         CLIPS_DELETE_CLIP: function (e) {
             (O++, y.delete(e.id));
             let t = m[e.id];
-            for (let t of K()) t.removeClip(e.id);
+            for (let t of $()) t.removeClip(e.id);
             (delete m[e.id],
                 t?.remoteClipId != null && delete g[t.remoteClipId],
-                (Y.hasClips = Object.keys(m).length > 0));
+                (K.hasClips = Object.keys(m).length > 0));
         },
         CLIPS_UPDATE_METADATA: function (e) {
             let { clip: t } = e;
@@ -456,17 +474,17 @@ let Z = new J(a.h, {
         },
         CLIPS_APPLY_DEFAULT_SETTINGS: function (e) {
             let { classification: t, decision: n } = e,
-                i = Y.hardwareClassification;
-            ((Y.hardwareClassificationVersion = 3), (Y.hardwareClassification = t));
+                i = K.hardwareClassification;
+            ((K.hardwareClassificationVersion = 3), (K.hardwareClassification = t));
             let r =
-                    Y.clipsDefaultSettingsState.clipsEnabledSource === u.$D.UNSET &&
+                    K.clipsDefaultSettingsState.clipsEnabledSource === u.$D.UNSET &&
                     t === u.k9.MEETS_AUTO_ENABLE &&
-                    !Y.hasAutoEnabledClipsForHardware,
-                a = r && !Y.clipsSettings.clipsEnabled;
+                    !K.hasAutoEnabledClipsForHardware,
+                a = r && !K.clipsSettings.clipsEnabled;
             if (
                 (r &&
-                    ((Y.clipsSettings = { ...Y.clipsSettings, clipsEnabled: !0 }),
-                    (Y.hasAutoEnabledClipsForHardware = !0)),
+                    ((K.clipsSettings = { ...K.clipsSettings, clipsEnabled: !0 }),
+                    (K.hasAutoEnabledClipsForHardware = !0)),
                 null != n)
             ) {
                 let { clipsEnabled: e, defaultState: t } = (function (e) {
@@ -491,12 +509,12 @@ let Z = new J(a.h, {
                         }
                     );
                 })({
-                    defaultState: Y.clipsDefaultSettingsState,
-                    clipsEnabled: Y.clipsSettings.clipsEnabled,
+                    defaultState: K.clipsDefaultSettingsState,
+                    clipsEnabled: K.clipsSettings.clipsEnabled,
                     decision: n,
                     previousHardwareClassification: a ? u.k9.MEETS_AUTO_ENABLE : i,
                 });
-                Y = { ...Y, clipsSettings: { ...Y.clipsSettings, clipsEnabled: e }, clipsDefaultSettingsState: t };
+                K = { ...K, clipsSettings: { ...K.clipsSettings, clipsEnabled: e }, clipsDefaultSettingsState: t };
             }
         },
         CLIPS_APPLY_DEFAULT_SETTINGS_COMPLETE: function () {
@@ -518,10 +536,17 @@ let Z = new J(a.h, {
                     break;
                 case u.P4.Disabled:
                 case u.P4.Enabled:
-                    ((Y.clipsEducationState.dismissedAt = Date.now()),
-                        (Y.clipsEducationState.numberOfGamesLaunchedSinceDismissal = 0),
-                        (Y.clipsEducationState.numberOfTimesDismissed += 1));
+                    ((K.clipsEducationState.dismissedAt = Date.now()),
+                        (K.clipsEducationState.numberOfGamesLaunchedSinceDismissal = 0),
+                        (K.clipsEducationState.numberOfTimesDismissed += 1));
             }
+        },
+        CLIPS_LARGE_LIBRARY_PROMPT_SHOWN: function () {
+            K = { ...K, largeLibraryPromptState: { ...K.largeLibraryPromptState, lastShownAt: Date.now() } };
+        },
+        CLIPS_LARGE_LIBRARY_PROMPT_DONT_SHOW_AGAIN: function () {
+            if (K.largeLibraryPromptState.dontShowAgain) return !1;
+            K = { ...K, largeLibraryPromptState: { ...K.largeLibraryPromptState, dontShowAgain: !0 } };
         },
         RUNNING_GAMES_CHANGE: function (e) {
             let { games: t, added: n } = e;
@@ -529,14 +554,14 @@ let Z = new J(a.h, {
             let i = v;
             for (let [e, n] of ((v = new Map()), b))
                 if (!t.some((t) => t.pid === e)) {
-                    for (let e of z(n.game)) L.set(e, ++O);
+                    for (let e of X(n.game)) L.set(e, ++O);
                     (v.set(e, n), b.delete(e));
                 }
             for (let e of t) {
-                let t = b.get(e.pid) ?? i.get(e.pid) ?? { after: X(e), game: e };
+                let t = b.get(e.pid) ?? i.get(e.pid) ?? { after: q(e), game: e };
                 ((t.game = e), b.set(e.pid, t));
             }
-            n.length > 0 && (Y.clipsEducationState.numberOfGamesLaunchedSinceDismissal += 1);
+            n.length > 0 && (K.clipsEducationState.numberOfGamesLaunchedSinceDismissal += 1);
         },
         CLIPS_SET_EXPORTING: function (e) {
             let { clipIds: t } = e;
@@ -559,8 +584,8 @@ let Z = new J(a.h, {
                 return n !== t.id;
             })),
                 (m[t.id] = t),
-                $(t, n, (e) => e.recordMontageClip(t)),
-                ((Y = { ...Y, newClipIds: [...(Y.newClipIds ?? []), t.id] }).hasClips = !0));
+                z(t, n, (e) => e.recordMontageClip(t)),
+                ((K = { ...K, newClipIds: [...(K.newClipIds ?? []), t.id] }).hasClips = !0));
         },
         CLIPS_MONTAGE_RENDER_ERROR: function (e) {
             let { clipId: t } = e;
@@ -574,11 +599,11 @@ let Z = new J(a.h, {
             x = t;
         },
         MESSAGE_CREATE: function (e) {
-            return Q(e.message);
+            return J(e.message);
         },
         LOAD_MESSAGES_SUCCESS: function (e) {
             let t = !1;
-            for (let n of e.messages) t = Q(n) || t;
+            for (let n of e.messages) t = J(n) || t;
             return t;
         },
         LOGOUT: function () {
@@ -600,4 +625,4 @@ let Z = new J(a.h, {
                 (k = !1));
         },
     }),
-    ee = Z;
+    et = ee;

@@ -5,6 +5,8 @@ let i = (0, n(196765).v)(() => ({
     showDiskSpaceNotice: !1,
     autoclipsBlockedForDiskSpace: !1,
     showDiskFullPopover: !1,
+    largeLibraryPopover: null,
+    largeLibraryPopoverShownInfo: null,
 }));
 n.d(
     t,
@@ -20,11 +22,20 @@ n.d(
         RL: function () {
             i.setState({ showDiskFullPopover: !1 });
         },
+        Uo: function (e) {
+            i.setState({ largeLibraryPopoverShownInfo: e });
+        },
+        Vr: function (e) {
+            i.setState({ largeLibraryPopover: e, largeLibraryPopoverShownInfo: null });
+        },
         XD: function () {
             i.setState({ showDiskFullPopover: !0 });
         },
         fk: function () {
             return i.getState().autoclipsBlockedForDiskSpace;
+        },
+        h8: function () {
+            i.setState({ largeLibraryPopover: null, largeLibraryPopoverShownInfo: null });
         },
         kF: function () {
             i.setState({ isOpen: !1, openedAt: null, applicationId: null, showDiskSpaceNotice: !1 });

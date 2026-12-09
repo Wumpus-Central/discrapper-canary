@@ -1252,35 +1252,40 @@ ${a}`),
                                             attachmentsToUpload: r,
                                             messageReference: a,
                                         } = e;
+                                        r.some((e) => {
+                                            let { clip: t } = e;
+                                            return t?.clipMethod === "manual";
+                                        }) && (0, p.K)("manual_sent", n);
+                                        let s = r.flatMap((e) => {
+                                            let { clip: t } = e;
+                                            return null != t ? [t.id] : [];
+                                        });
                                         if (
-                                            (r.some((e) => {
-                                                let { clip: t } = e;
-                                                return t?.clipMethod === "manual";
-                                            }) && (0, p.K)("manual_sent", n),
+                                            (s.length > 0 && o.h.dispatch({ type: "CLIPS_POSTED", clipIds: s }),
                                             i.length !== r.length)
                                         )
                                             return;
-                                        let s = K.A.getChannel(t);
-                                        if (null == s) return;
-                                        let l = e_.A.getMessageByReference(a);
+                                        let l = K.A.getChannel(t);
+                                        if (null == l) return;
+                                        let d = e_.A.getMessageByReference(a);
                                         r.forEach((e, r) => {
                                             let { clip: a } = e;
                                             if (null == a) return;
-                                            let o =
-                                                l.state === e_.a.LOADED &&
-                                                l.message.attachments.some((e) => e.clip_remote_id === a.remoteClipId);
+                                            let s =
+                                                d.state === e_.a.LOADED &&
+                                                d.message.attachments.some((e) => e.clip_remote_id === a.remoteClipId);
                                             L.default.track(b.HAw.CLIP_SHARED, {
                                                 ...I.Zy(a),
                                                 ...I.lc(),
                                                 channel_id: t,
-                                                guild_id: s.getGuildId(),
-                                                channel_type: s.type,
+                                                guild_id: l.getGuildId(),
+                                                channel_type: l.type,
                                                 application_id: a.applicationId,
                                                 clip_uuid: a.id,
                                                 remote_clip_id: a.remoteClipId,
                                                 message_id: n,
                                                 attachment_id: i[r].id,
-                                                is_distributed_clip_reply: o,
+                                                is_distributed_clip_reply: s,
                                             });
                                         });
                                     })({

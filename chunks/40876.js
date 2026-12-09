@@ -696,6 +696,8 @@ let r = {
             "CLIPS_PROMOTE_CLIP_CANDIDATE",
             "CLIPS_SESSION_START",
             "CLIPS_SESSION_STOP",
+            "CLIPS_LOAD_DIRECTORY_SUCCESS",
+            "CLIPS_POSTED",
         ],
         inlineRequire: () => n(506684).A,
         neverLoadBeforeConnectionOpen: !0,

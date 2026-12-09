@@ -10,6 +10,9 @@ var r,
 let o = new i.A("Clips");
 (l.A.Millis.SECOND,
     l.A.Millis.DAY,
+    l.A.Millis.HOUR,
+    l.A.Millis.WEEK,
+    l.A.Millis.SECOND,
     self.addEventListener("message", async (e) => {
         let t,
             {

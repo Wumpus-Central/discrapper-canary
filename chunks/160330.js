@@ -97,6 +97,7 @@ n.d(
                 activity: N,
                 users: Array.from(y),
                 clipMethod: e,
+                isPosted: !1,
                 guildId: R ?? void 0,
                 channelId: O ?? void 0,
                 timeline: n,

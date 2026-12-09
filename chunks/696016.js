@@ -13,58 +13,63 @@ var i,
     f,
     h,
     I,
-    p = n(626584),
-    m = n(927813),
-    g =
-        (((i = {})[(i.SECONDS_30 = 30 * m.A.Millis.SECOND)] = "SECONDS_30"),
-        (i[(i.MINUTES_1 = m.A.Millis.MINUTE)] = "MINUTES_1"),
-        (i[(i.MINUTES_2 = 2 * m.A.Millis.MINUTE)] = "MINUTES_2"),
+    p,
+    m = n(626584),
+    g = n(927813),
+    T =
+        (((i = {})[(i.SECONDS_30 = 30 * g.A.Millis.SECOND)] = "SECONDS_30"),
+        (i[(i.MINUTES_1 = g.A.Millis.MINUTE)] = "MINUTES_1"),
+        (i[(i.MINUTES_2 = 2 * g.A.Millis.MINUTE)] = "MINUTES_2"),
         i),
-    T = (((r = {}).DECOUPLED = "decoupled"), (r.STREAMER = "streamer"), (r.VOICE = "voice"), r),
-    S = (((a = {})[(a.Error = 0)] = "Error"), (a[(a.Disabled = 1)] = "Disabled"), (a[(a.Enabled = 2)] = "Enabled"), a);
-let N = 6 * m.A.Millis.SECOND,
-    C = m.A.Millis.MINUTE,
-    O = new p.A("Clips"),
-    R = 60 * m.A.Millis.SECOND;
-m.A.Millis.DAY;
-var y =
-        (((s = {}).ALL = ":all"),
-        (s.APPLICATION = ":application"),
-        (s.VOICE = ":voice"),
-        (s.SOUNDBOARD = ":soundboard"),
-        s),
-    L =
-        (((l = {}).MANUAL = "manual"),
-        (l.DISTRIBUTED = "distributed"),
-        (l.SHOUTING = "shouting"),
-        (l.LAUGHTER = "laughter"),
-        (l.GAME_EVENT = "game_event"),
-        (l.SPEAKING = "speaking"),
-        (l.SOUNDBOARD = "soundboard"),
+    S = (((r = {}).DECOUPLED = "decoupled"), (r.STREAMER = "streamer"), (r.VOICE = "voice"), r),
+    N = (((a = {})[(a.Error = 0)] = "Error"), (a[(a.Disabled = 1)] = "Disabled"), (a[(a.Enabled = 2)] = "Enabled"), a);
+let C = 6 * g.A.Millis.SECOND,
+    O = g.A.Millis.MINUTE,
+    R = new m.A("Clips"),
+    y = 60 * g.A.Millis.SECOND;
+g.A.Millis.DAY;
+var L = (((s = {}).ALL = "all"), (s.AUTO = "auto"), (s.MANUAL = "manual"), s);
+let b = g.A.Millis.HOUR,
+    D = g.A.Millis.WEEK,
+    v = 20 * g.A.Millis.SECOND;
+var P =
+        (((l = {}).ALL = ":all"),
+        (l.APPLICATION = ":application"),
+        (l.VOICE = ":voice"),
+        (l.SOUNDBOARD = ":soundboard"),
         l),
-    b =
-        (((o = {})[(o.LAUGHTER = 1)] = "LAUGHTER"),
-        (o[(o.SHOUTING = 2)] = "SHOUTING"),
-        (o[(o.GAME_EVENTS = 4)] = "GAME_EVENTS"),
+    M =
+        (((o = {}).MANUAL = "manual"),
+        (o.DISTRIBUTED = "distributed"),
+        (o.SHOUTING = "shouting"),
+        (o.LAUGHTER = "laughter"),
+        (o.GAME_EVENT = "game_event"),
+        (o.SPEAKING = "speaking"),
+        (o.SOUNDBOARD = "soundboard"),
         o),
-    D =
-        (((d = {}).UNKNOWN = "unknown"),
-        (d.BELOW_MINIMUM = "below_minimum"),
-        (d.MEETS_MINIMUM = "meets_minimum"),
-        (d.MEETS_AUTO_ENABLE = "meets_auto_enable"),
+    U =
+        (((d = {})[(d.LAUGHTER = 1)] = "LAUGHTER"),
+        (d[(d.SHOUTING = 2)] = "SHOUTING"),
+        (d[(d.GAME_EVENTS = 4)] = "GAME_EVENTS"),
         d),
-    v = (((c = {}).UNSET = "unset"), (c.DEFAULT = "default"), (c.USER = "user"), c),
-    P =
-        (((u = {}).MAX_CONCURRENT_SAVES = "max_concurrent_saves"),
-        (u.NO_ELIGIBLE_SOURCE = "no_eligible_source"),
-        (u.MODULE_NOT_LOADED = "module_not_loaded"),
-        (u.BUFFER_WARMING_UP = "buffer_warming_up"),
-        (u.BRIDGE_SHUTDOWN = "bridge_shutdown"),
-        (u.RECORDING_NOT_READY = "recording_not_ready"),
-        (u.INSUFFICIENT_DISK_SPACE = "insufficient_disk_space"),
-        u),
-    M = (((_ = {}).ORIGINAL = "original"), (_.PORTRAIT_9_16 = "9:16"), (_.LANDSCAPE_16_9 = "16:9"), _);
-function U(e) {
+    w =
+        (((c = {}).UNKNOWN = "unknown"),
+        (c.BELOW_MINIMUM = "below_minimum"),
+        (c.MEETS_MINIMUM = "meets_minimum"),
+        (c.MEETS_AUTO_ENABLE = "meets_auto_enable"),
+        c),
+    G = (((u = {}).UNSET = "unset"), (u.DEFAULT = "default"), (u.USER = "user"), u),
+    x =
+        (((_ = {}).MAX_CONCURRENT_SAVES = "max_concurrent_saves"),
+        (_.NO_ELIGIBLE_SOURCE = "no_eligible_source"),
+        (_.MODULE_NOT_LOADED = "module_not_loaded"),
+        (_.BUFFER_WARMING_UP = "buffer_warming_up"),
+        (_.BRIDGE_SHUTDOWN = "bridge_shutdown"),
+        (_.RECORDING_NOT_READY = "recording_not_ready"),
+        (_.INSUFFICIENT_DISK_SPACE = "insufficient_disk_space"),
+        _),
+    k = (((E = {}).ORIGINAL = "original"), (E.PORTRAIT_9_16 = "9:16"), (E.LANDSCAPE_16_9 = "16:9"), E);
+function F(e) {
     switch (e) {
         case "9:16":
             return 9 / 16;
@@ -74,60 +79,64 @@ function U(e) {
             return null;
     }
 }
-var w = (((E = {}).TEXT = "text"), (E.IMAGE = "image"), E),
-    G = (((A = {}).NONE = "none"), (A.SMALL = "small"), (A.MEDIUM = "medium"), (A.LARGE = "large"), A),
-    x = (((f = {}).NONE = "none"), (f.SMALL = "small"), (f.MEDIUM = "medium"), (f.LARGE = "large"), f),
-    k = (((h = {}).CLIP = "clip"), (h.SCREENSHOT = "screenshot"), (h.VOICE_CLIP = "voice_clip"), h),
-    F =
-        (((I = {}).UNCLASSIFIED = "unclassified"),
-        (I.KILL = "kill"),
-        (I.MULTIKILL = "multikill"),
-        (I.DEATH = "death"),
-        (I.ASSIST = "assist"),
-        (I.ITEM = "item"),
-        (I.VICTORY = "victory"),
-        (I.DEFEAT = "defeat"),
-        (I.LEVEL_UP = "level_up"),
-        (I.TREASURE = "treasure"),
-        (I.OBJECTIVE_KILL = "objective_kill"),
-        I);
+var B = (((A = {}).TEXT = "text"), (A.IMAGE = "image"), A),
+    V = (((f = {}).NONE = "none"), (f.SMALL = "small"), (f.MEDIUM = "medium"), (f.LARGE = "large"), f),
+    H = (((h = {}).NONE = "none"), (h.SMALL = "small"), (h.MEDIUM = "medium"), (h.LARGE = "large"), h),
+    j = (((I = {}).CLIP = "clip"), (I.SCREENSHOT = "screenshot"), (I.VOICE_CLIP = "voice_clip"), I),
+    W =
+        (((p = {}).UNCLASSIFIED = "unclassified"),
+        (p.KILL = "kill"),
+        (p.MULTIKILL = "multikill"),
+        (p.DEATH = "death"),
+        (p.ASSIST = "assist"),
+        (p.ITEM = "item"),
+        (p.VICTORY = "victory"),
+        (p.DEFEAT = "defeat"),
+        (p.LEVEL_UP = "level_up"),
+        (p.TREASURE = "treasure"),
+        (p.OBJECTIVE_KILL = "objective_kill"),
+        p);
 n.d(
     t,
     {},
     {
-        $D: v,
+        $D: G,
+        $c: D,
         A_: "killIds",
         CN: 0x3c0000000,
         DX: 40 / 608,
         EC: { none: 0, small: 0.02, medium: 0.05, large: 0.1 },
+        EF: L,
         Ew: function (e) {
             let t = (((15 * Math.round(e / 15)) % 360) + 360) % 360;
             return t > 180 ? t - 360 : t;
         },
-        Fv: T,
+        Fv: S,
         G$: ["png", "jpg", "jpeg", "webp"],
-        GU: O,
-        Gy: L,
-        Hz: x,
+        GU: R,
+        Gy: M,
+        HR: b,
+        Hz: H,
         I4: "clip-share-watermark",
-        LX: g,
-        Me: w,
+        LX: T,
+        Me: B,
         Mu: "clips_player",
-        P4: S,
+        P4: N,
         QK: { fontSize: 0.06, color: "#FFFFFF", strokeWidth: "none", strokeColor: "#000000" },
-        QY: U,
+        QY: F,
         Qh: 0.21875,
         Qw: function (e, t) {
             return Math.max(0.02, Math.min(0.35, (0.5 * e) / t));
         },
-        RC: P,
+        RC: x,
         SC: ".autoclip-cache",
-        UY: G,
-        Vi: N,
+        UY: V,
+        Vi: C,
+        Yb: [1, 3, 7, 14, 30],
         Yj: 213 / 1080,
         _1: function (e) {
             if (e?.bounds != null) return e.bounds;
-            let t = U(e?.preset);
+            let t = F(e?.preset);
             return null != t ? { aspectRatio: t } : null;
         },
         _9: ["image/png", "image/jpeg", "image/webp"],
@@ -135,21 +144,24 @@ n.d(
         b1: 24 / 1080,
         cF: 0x40000000,
         cM: (e) => `Clip - ${new Date(e).toLocaleString()}`,
-        fz: C,
-        gC: y,
-        k9: D,
+        f0: v,
+        fz: O,
+        gC: P,
+        k9: w,
         mO: { none: 0, small: 1 / 16, medium: 1 / 8, large: 0.25 },
         mY: { text: "#D53FAE", image: "#3F7FD5" },
-        nQ: k,
+        nQ: j,
         nm: "clips-gallery",
-        pZ: b,
+        pZ: U,
         pk: "#000000",
+        qc: 0xc0000000,
         rD: 2097152,
-        rb: F,
+        rb: W,
         sL: 0x2000000,
-        ut: R,
+        ut: y,
         w6: "image/webp",
         xv: "#00000024",
-        yz: M,
+        yC: 0x280000000,
+        yz: k,
     },
 );

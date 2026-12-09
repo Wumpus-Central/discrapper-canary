@@ -1,22 +1,22 @@
-var i = l(696016),
-    o = l(753070),
-    a = l(636107),
-    e = l(792996);
-l.d(
-    t,
+var i = t(696016),
+    a = t(753070),
+    o = t(636107),
+    e = t(792996);
+t.d(
+    n,
     {},
     {
         Fz: function () {
             return [
                 {
                     id: "30",
-                    value: o.kn.FPS_30,
-                    label: e.intl.formatToPlainString(a.default.eztvbI, { fps: o.kn.FPS_30 }),
+                    value: a.kn.FPS_30,
+                    label: e.intl.formatToPlainString(o.default.eztvbI, { fps: a.kn.FPS_30 }),
                 },
                 {
                     id: "60",
-                    value: o.kn.FPS_60,
-                    label: e.intl.formatToPlainString(a.default.eztvbI, { fps: o.kn.FPS_60 }),
+                    value: a.kn.FPS_60,
+                    label: e.intl.formatToPlainString(o.default.eztvbI, { fps: a.kn.FPS_60 }),
                 },
             ];
         },
@@ -31,26 +31,40 @@ l.d(
             return [
                 {
                     id: "480p",
-                    value: o.on.RESOLUTION_480,
-                    label: e.intl.formatToPlainString(e.t.TEOC0I, { resolution: o.on.RESOLUTION_480 }),
+                    value: a.on.RESOLUTION_480,
+                    label: e.intl.formatToPlainString(e.t.TEOC0I, { resolution: a.on.RESOLUTION_480 }),
                 },
                 {
                     id: "720p",
-                    value: o.on.RESOLUTION_720,
-                    label: e.intl.formatToPlainString(e.t.TEOC0I, { resolution: o.on.RESOLUTION_720 }),
+                    value: a.on.RESOLUTION_720,
+                    label: e.intl.formatToPlainString(e.t.TEOC0I, { resolution: a.on.RESOLUTION_720 }),
                 },
                 {
                     id: "1080p",
-                    value: o.on.RESOLUTION_1080,
-                    label: e.intl.formatToPlainString(e.t.TEOC0I, { resolution: o.on.RESOLUTION_1080 }),
+                    value: a.on.RESOLUTION_1080,
+                    label: e.intl.formatToPlainString(e.t.TEOC0I, { resolution: a.on.RESOLUTION_1080 }),
                 },
                 {
                     id: "1440p",
-                    value: o.on.RESOLUTION_1440,
-                    label: e.intl.formatToPlainString(e.t.TEOC0I, { resolution: o.on.RESOLUTION_1440 }),
+                    value: a.on.RESOLUTION_1440,
+                    label: e.intl.formatToPlainString(e.t.TEOC0I, { resolution: a.on.RESOLUTION_1440 }),
                 },
-                { id: "source", value: o.on.RESOLUTION_SOURCE, label: e.intl.string(e.t.XjXqzh) },
+                { id: "source", value: a.on.RESOLUTION_SOURCE, label: e.intl.string(e.t.XjXqzh) },
             ];
+        },
+        mJ: function () {
+            return [
+                { id: "all", value: i.EF.ALL, label: e.intl.string(o.default.lscwjQ) },
+                { id: "auto", value: i.EF.AUTO, label: e.intl.string(o.default.xrOIkz) },
+                { id: "manual", value: i.EF.MANUAL, label: e.intl.string(o.default.D7HSLJ) },
+            ];
+        },
+        wz: function () {
+            return i.Yb.map((l) => ({
+                id: `${l}d`,
+                value: l,
+                label: e.intl.formatToPlainString(o.default["9ol8D6"], { days: l }),
+            }));
         },
     },
 );

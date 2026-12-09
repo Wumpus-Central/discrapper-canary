@@ -6,7 +6,7 @@ var n = l(477900),
     s = l(77729),
     o = l(723702),
     c = l(457538),
-    u = l(489496);
+    u = l(627894);
 let d = new Map(),
     m = new Map();
 var f = l(956050),
@@ -532,7 +532,7 @@ function k(e) {
         e2 = a.useCallback((e) => {
             H((t) => ({ ...t, soundboardVolume: (0, c.pX)(e) }));
         }, []),
-        e4 = a.useMemo(
+        e7 = a.useMemo(
             () =>
                 function () {
                     let [e, t] = a.useState(er.current);
@@ -557,7 +557,7 @@ function k(e) {
         ),
         e8 = a.useMemo(
             () => ({
-                useCurrentTime: e4,
+                useCurrentTime: e7,
                 duration: es,
                 isPlaying: ec,
                 isLoaded: ed,
@@ -614,7 +614,7 @@ function k(e) {
             }),
             [
                 T,
-                e4,
+                e7,
                 es,
                 ec,
                 ed,
