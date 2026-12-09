@@ -24,8 +24,8 @@ function C(e) {
 }
 let O = new Map(),
     R = null,
-    L = !1;
-async function y() {
+    y = !1;
+async function L() {
     try {
         return (
             await Promise.all([
@@ -395,7 +395,7 @@ async function y() {
                 n.e(912773),
                 n.e(237834),
                 n.e(68904),
-                n.e(796867),
+                n.e(138048),
                 n.e(86721),
                 n.e(919307),
                 n.e(924862),
@@ -502,7 +502,7 @@ function b(e) {
     O.set(t, s);
 }
 async function D(e) {
-    let t = await y();
+    let t = await L();
     if (!(null == t || g.A.isInputLocked(m.A.getTargetPID())))
         for (let n of t.getNotificationsForChannel(e, T.zb.TEXT)) i.A.updateNotificationStatus(n.id, N.yFH.DISMISSED);
 }
@@ -542,7 +542,7 @@ function M(e) {
 }
 function U(e) {
     let { channelId: t, guildId: n, messageId: i, source: r } = e;
-    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((L = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
+    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((y = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
 }
 function w(e) {
     let { channelId: t } = e,
@@ -550,14 +550,14 @@ function w(e) {
     (null != n && (clearTimeout(n), O.delete(t)),
         setTimeout(() => {
             let e = A.A.getSelectedChannelId();
-            if ((null == e && (L = !1), null == e || e === t)) return;
+            if ((null == e && (y = !1), null == e || e === t)) return;
             let n = o.A.getChannel(e);
             b({ channelId: e, guildId: n?.getGuildId?.() ?? n?.guild_id ?? null, messageId: null });
         }, 0));
 }
 function G() {
     for (let [e, t] of O) (clearTimeout(t), O.delete(e));
-    L = !1;
+    y = !1;
 }
 function x(e) {
     let { minimized: t } = e;
@@ -588,13 +588,13 @@ async function B(e) {
         null != e && i.A.ackTextChatChannel(e);
         return;
     }
-    let t = await y();
+    let t = await L();
     if (null == t || !p.default.isAnyOverlayRendering()) return;
     let n = A.A.getSelectedChannelId();
     if (null != n && t.hasNotificationForChannel(n)) return;
     let r = null,
         a = t.getMostRecentNotificationChannelId();
-    (null != a ? (r = a) : L || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
+    (null != a ? (r = a) : y || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
 }
 class V extends r.A {
     actions = {

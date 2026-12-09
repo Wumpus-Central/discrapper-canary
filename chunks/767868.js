@@ -4,7 +4,7 @@ var s = n(477900),
     i = n(462180),
     l = n(876230),
     u = n(645577),
-    o = n(91982),
+    o = n(781507),
     a = n(544180),
     d = n(723702),
     c = n(449010),
@@ -710,10 +710,10 @@ function ec(e) {
             },
             [e$, eN, eM, eG],
         ),
-        e2 = r.useCallback(() => {
+        e8 = r.useCallback(() => {
             ex(eA);
         }, [ex, eA]),
-        e8 = r.useCallback(
+        e2 = r.useCallback(
             (e) => {
                 (eX(e), ew(e));
             },
@@ -726,13 +726,13 @@ function ec(e) {
             },
             [eJ, eQ, h],
         ),
-        e9 = r.useCallback(
+        e5 = r.useCallback(
             (e) => {
                 (N(e), eH(e));
             },
             [N, eH],
         ),
-        e5 = r.useCallback(
+        e9 = r.useCallback(
             (e) => {
                 (em(e), ej(e));
             },
@@ -799,16 +799,16 @@ function ec(e) {
         maxSeekableTimeSec: eO,
         captionTrackUrl: tn?.url,
         onPlayerStateChange: e7,
-        onLoadStart: e2,
-        onLoadEnd: e8,
+        onLoadStart: e8,
+        onLoadEnd: e2,
         onFirstFrame: e4,
         onBufferingStart: eF,
         onBufferingEnd: ey,
         onFocusChange: eP,
-        onFullscreenChange: e9,
+        onFullscreenChange: e5,
         initialVolume: ep,
         initialMuted: eS,
-        onVolumeChange: e5,
+        onVolumeChange: e9,
         onMutedChange: function (e) {
             eI(e);
         },

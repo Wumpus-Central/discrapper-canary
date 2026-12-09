@@ -1,4 +1,4 @@
-(n.d(t, { A: () => er }), n(321073));
+(n.d(t, { A: () => el }), n(321073));
 var r = n(477900),
     l = n(582128),
     a = n(503698),
@@ -13,43 +13,45 @@ var r = n(477900),
     p = n(86147),
     h = n(729475),
     v = n(261958),
-    x = n(32880),
-    g = n(165862),
-    E = n(477782),
-    b = n(365199),
-    y = n(268791),
-    S = n(834730),
-    C = n(315710),
-    w = n(534514),
-    P = n(893007),
-    N = n(765548),
-    A = n(775602),
-    R = n(129230),
-    L = n(683574),
-    T = n(530567),
-    k = n(646514),
-    M = n(61491),
-    j = n(113494),
-    D = n(782134),
-    I = n(417270),
-    B = n(939249),
-    F = n(866665),
-    U = n(792996),
-    _ = n(862649);
-let $ = "-:--",
-    K = {
-        [c.Q6.PLAYING]: { icon: j.PauseIcon, label: U.t.ZcgDJX },
-        [c.Q6.PAUSED]: { icon: D.PlayIcon, label: U.t.RscU7I },
-        [c.Q6.ENDED]: { icon: I.RetryIcon, label: U.t.hsvh0i },
+    x = n(455793),
+    g = n(699285),
+    E = n(32880),
+    b = n(165862),
+    y = n(477782),
+    S = n(365199),
+    w = n(268791),
+    P = n(834730),
+    N = n(315710),
+    A = n(534514),
+    C = n(893007),
+    R = n(765548),
+    T = n(775602),
+    L = n(129230),
+    k = n(683574),
+    M = n(530567),
+    j = n(646514),
+    I = n(61491),
+    D = n(113494),
+    B = n(782134),
+    F = n(417270),
+    U = n(939249),
+    _ = n(866665),
+    $ = n(792996),
+    K = n(862649);
+let O = "-:--",
+    Q = {
+        [c.Q6.PLAYING]: { icon: D.PauseIcon, label: $.t.ZcgDJX },
+        [c.Q6.PAUSED]: { icon: B.PlayIcon, label: $.t.RscU7I },
+        [c.Q6.ENDED]: { icon: F.RetryIcon, label: $.t.hsvh0i },
     },
-    Q = { [c.oA.SM]: c.n4.SM, [c.oA.MD]: c.n4.MD, [c.oA.LG]: c.n4.LG };
-function O(e) {
+    G = { [c.oA.SM]: c.n4.SM, [c.oA.MD]: c.n4.MD, [c.oA.LG]: c.n4.LG };
+function H(e) {
     let { compact: t = !1 } = e,
         [n, a] = l.useState(null),
         [u, o] = l.useState(null),
         [s, d] = l.useState(!1),
-        { videoRef: m, controlBarConfig: f, isControlBarExpanded: p } = (0, L.X$)(),
-        h = (f ?? T.X4[c.oA.MD]).timeTextVariant;
+        { videoRef: m, controlBarConfig: f, isControlBarExpanded: p } = (0, k.X$)(),
+        h = (f ?? M.X4[c.oA.MD]).timeTextVariant;
     l.useEffect(() => {
         let e = m.current;
         function t() {
@@ -68,26 +70,26 @@ function O(e) {
             );
     }, [m]);
     let v = Number.isFinite(n) && Number.isFinite(u) ? Math.max(0, u - n) : null,
-        x = s ? (null != v ? `-${(0, M.rB)(v)}` : $) : Number.isFinite(n) ? (0, M.rB)(n) : $,
-        g = Number.isFinite(u) ? (0, M.rB)(u) : $;
-    return (0, r.jsxs)(B.D, {
-        className: i()(_.d$, _.jk),
-        focusProps: { enabled: p, ringClassName: _.KE },
+        x = s ? (null != v ? `-${(0, I.rB)(v)}` : O) : Number.isFinite(n) ? (0, I.rB)(n) : O,
+        g = Number.isFinite(u) ? (0, I.rB)(u) : O;
+    return (0, r.jsxs)(U.D, {
+        className: i()(K.d$, K.jk),
+        focusProps: { enabled: p, ringClassName: K.KE },
         "data-testid": "discord-web-video-player-duration",
         onClick: () => d((e) => !e),
         children: [
-            (0, r.jsx)(S.E, { variant: h, className: _.Ue, tabularNumbers: !0, children: x }),
+            (0, r.jsx)(P.E, { variant: h, className: K.Ue, tabularNumbers: !0, children: x }),
             !t &&
                 (0, r.jsxs)(r.Fragment, {
                     children: [
-                        (0, r.jsx)(S.E, { variant: h, className: _.zO, children: "/" }),
-                        (0, r.jsx)(S.E, { variant: h, className: _.Ue, tabularNumbers: !0, children: g }),
+                        (0, r.jsx)(P.E, { variant: h, className: K.zO, children: "/" }),
+                        (0, r.jsx)(P.E, { variant: h, className: K.Ue, tabularNumbers: !0, children: g }),
                     ],
                 }),
         ],
     });
 }
-function G(e) {
+function V(e) {
     let {
             iconComponent: t,
             visible: n,
@@ -106,60 +108,60 @@ function G(e) {
             clickableProps: g,
             ref: E,
         } = e,
-        { controlBarConfig: b } = (0, L.X$)(),
-        y = b ?? T.X4[h],
+        { controlBarConfig: b } = (0, k.X$)(),
+        y = b ?? M.X4[h],
         S = y.iconSize,
-        C = "" !== (f ?? "").trim();
-    return (0, r.jsx)(F.m, {
+        w = "" !== (f ?? "").trim();
+    return (0, r.jsx)(_.m, {
         text: n ? s : void 0,
-        keyboardShortcut: C ? f : void 0,
+        keyboardShortcut: w ? f : void 0,
         ariaHidden: !0,
         shouldShow: !m,
         delay: d,
-        children: (0, r.jsx)(B.D, {
+        children: (0, r.jsx)(U.D, {
             onClick: !0 === u ? void 0 : p,
-            className: i()(_.K5, { [_.Iy]: u }, v),
+            className: i()(K.K5, { [K.Iy]: u }, v),
             "aria-label": l,
-            "aria-keyshortcuts": C ? f : void 0,
+            "aria-keyshortcuts": w ? f : void 0,
             "aria-disabled": u,
-            focusProps: { enabled: n, ringClassName: _.KE },
+            focusProps: { enabled: n, ringClassName: K.KE },
             "data-testid": x,
             "data-active": !0 === a,
             innerRef: E,
             ...g,
             children: (0, r.jsx)("div", {
-                className: _.K5,
+                className: K.K5,
                 style: { height: `${y.buttonHeightPx}px` },
                 children:
                     null != o
                         ? (0, r.jsxs)("span", {
-                              className: _.bT,
+                              className: K.bT,
                               children: [
                                   (0, r.jsx)(t, {
                                       size: S,
-                                      color: !0 !== u ? k.A.colors.WHITE : k.A.colors.TEXT_MUTED,
-                                      className: i()(_.jk, { [_.x2]: a, [_.Wr]: !u }),
+                                      color: !0 !== u ? j.A.colors.WHITE : j.A.colors.TEXT_MUTED,
+                                      className: i()(K.jk, { [K.x2]: a, [K.Wr]: !u }),
                                   }),
                                   o,
                               ],
                           })
                         : (0, r.jsx)(t, {
                               size: S,
-                              color: !0 !== u ? k.A.colors.WHITE : k.A.colors.TEXT_MUTED,
-                              className: i()(_.jk, { [_.x2]: a, [_.Wr]: !u }),
+                              color: !0 !== u ? j.A.colors.WHITE : j.A.colors.TEXT_MUTED,
+                              className: i()(K.jk, { [K.x2]: a, [K.Wr]: !u }),
                           }),
             }),
         }),
     });
 }
-var H = n(636537),
+var Y = n(636537),
     X = n(260612),
-    Y = n(953727);
-function V(e) {
-    let { size: t = "md", width: n, height: l, color: a = k.A.colors.WHITE, ...i } = e,
+    z = n(953727);
+function W(e) {
+    let { size: t = "md", width: n, height: l, color: a = j.A.colors.WHITE, ...i } = e,
         u = (0, X.J)(t);
     return (0, r.jsxs)("svg", {
-        ...(0, Y.A)(i),
+        ...(0, z.A)(i),
         xmlns: "http://www.w3.org/2000/svg",
         width: u?.width ?? n,
         height: u?.height ?? l,
@@ -177,306 +179,307 @@ function V(e) {
                 strokeLinecap: "round",
                 children: [
                     (0, r.jsxs)("g", {
-                        className: _.I4,
+                        className: K.I4,
                         children: [
-                            (0, r.jsx)("path", { className: _.Ew, pathLength: "1", d: "M14 12Q14 10.2 12.5 9" }),
-                            (0, r.jsx)("path", { className: _.Ew, pathLength: "1", d: "M14 12Q14 13.8 12.5 15" }),
+                            (0, r.jsx)("path", { className: K.Ew, pathLength: "1", d: "M14 12Q14 10.2 12.5 9" }),
+                            (0, r.jsx)("path", { className: K.Ew, pathLength: "1", d: "M14 12Q14 13.8 12.5 15" }),
                         ],
                     }),
                     (0, r.jsxs)("g", {
-                        className: _.RL,
+                        className: K.RL,
                         children: [
-                            (0, r.jsx)("path", { className: _.Ew, pathLength: "1", d: "M17.5 12Q17.5 8.5 15 6.5" }),
-                            (0, r.jsx)("path", { className: _.Ew, pathLength: "1", d: "M17.5 12Q17.5 15.5 15 17.5" }),
+                            (0, r.jsx)("path", { className: K.Ew, pathLength: "1", d: "M17.5 12Q17.5 8.5 15 6.5" }),
+                            (0, r.jsx)("path", { className: K.Ew, pathLength: "1", d: "M17.5 12Q17.5 15.5 15 17.5" }),
                         ],
                     }),
                     (0, r.jsxs)("g", {
-                        className: _.zT,
+                        className: K.zT,
                         children: [
-                            (0, r.jsx)("path", { className: _.Ew, pathLength: "1", d: "M21 12Q21 7 17.5 4" }),
-                            (0, r.jsx)("path", { className: _.Ew, pathLength: "1", d: "M21 12Q21 17 17.5 20" }),
+                            (0, r.jsx)("path", { className: K.Ew, pathLength: "1", d: "M21 12Q21 7 17.5 4" }),
+                            (0, r.jsx)("path", { className: K.Ew, pathLength: "1", d: "M21 12Q21 17 17.5 20" }),
                         ],
                     }),
-                    (0, r.jsx)("path", { className: _.n0, d: "m15 9 6 6m-6 0 6-6" }),
+                    (0, r.jsx)("path", { className: K.n0, d: "m15 9 6 6m-6 0 6-6" }),
                 ],
             }),
         ],
     });
 }
-var z = n(91034),
-    W = n(710434),
-    Z = n(634156),
-    q = n(652215),
-    J = n(230972);
-let ee = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
-    et = ee[0],
-    en = ee[ee.length - 1];
-function er(e) {
+var Z = n(710434),
+    q = n(634156),
+    J = n(652215),
+    ee = n(230972);
+let et = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
+    en = et[0],
+    er = et[et.length - 1];
+function el(e) {
     let {
             playerState: t,
             animSpring: n,
             visible: a,
-            seekForwardEnabled: g,
-            hideCaptionBtn: E = !1,
-            hideTranscriptBtn: b = !1,
-            hideSkipButtons: y = !1,
-            hideFullScreenBtn: S = !1,
-            hidePlaybackSpeedBtn: C = !1,
-            size: w,
-            downloadUrl: P,
-            downloadContentType: k,
-            extraButtons: M,
-            expandButton: j,
-            autoFocus: D = !1,
-            keyDownHandlerRef: I,
-            volume: B,
-            muted: F,
-            transcriptEnabled: $,
+            seekForwardEnabled: b,
+            hideCaptionBtn: y = !1,
+            hideTranscriptBtn: S = !1,
+            hideSkipButtons: w = !1,
+            hideFullScreenBtn: P = !1,
+            hidePlaybackSpeedBtn: N = !1,
+            size: A,
+            downloadUrl: C,
+            downloadContentType: j,
+            extraButtons: I,
+            expandButton: D,
+            autoFocus: B = !1,
+            keyDownHandlerRef: F,
+            volume: U,
+            muted: _,
+            transcriptEnabled: O,
             captionEnabled: X,
-            handlePlaybackBtnClick: Y,
-            handleTranscriptBtnClick: ee,
-            handleCaptionBtnClick: et,
-            handleFullScreenBtnClick: en,
-            handleSeekBackBtnClick: er,
-            handleSeekForwardBtnClick: ea,
-            autoHideVolumeSlider: eu = !1,
-            floatingVolumeSlider: eo = !1,
-            hideVolumeSlider: es = !1,
-            compactTimeDisplay: ec = !1,
-            handleControlBarPendingInteraction: ed,
-            onVolumeChange: em,
-            onMutedChange: ef,
-            onVolumeExpandedChange: ep,
+            handlePlaybackBtnClick: z,
+            handleTranscriptBtnClick: et,
+            handleCaptionBtnClick: en,
+            handleFullScreenBtnClick: er,
+            handleSeekBackBtnClick: el,
+            handleSeekForwardBtnClick: ei,
+            autoHideVolumeSlider: eo = !1,
+            floatingVolumeSlider: es = !1,
+            hideVolumeSlider: ec = !1,
+            compactTimeDisplay: ed = !1,
+            handleControlBarPendingInteraction: em,
+            onVolumeChange: ef,
+            onMutedChange: ep,
+            onVolumeExpandedChange: eh,
         } = e,
-        eh = (0, s.bG)([A.Ay], () => A.Ay.useReducedMotion),
-        ev = (0, s.bG)([A.Ay], () => A.Ay.keyboardModeEnabled),
-        { isFullscreen: ex, videoRef: eg, activeLayer: eE, controlBarConfig: eb } = (0, L.X$)(),
-        ey = eb ?? T.X4[w],
-        [eS, eC] = l.useState(F ? 0 : B),
-        [ew, eP] = l.useState(!1),
+        ev = (0, s.bG)([T.Ay], () => T.Ay.useReducedMotion),
+        ex = (0, s.bG)([T.Ay], () => T.Ay.keyboardModeEnabled),
+        { isFullscreen: eg, videoRef: eE, activeLayer: eb, controlBarConfig: ey } = (0, k.X$)(),
+        eS = ey ?? M.X4[A],
+        [ew, eP] = l.useState(_ ? 0 : U),
         [eN, eA] = l.useState(!1),
-        [eR, eL] = l.useState(!1),
-        eT = l.useRef(null),
-        ek = l.useId(),
-        eM = l.useRef(void 0),
-        [ej, eD] = l.useState(eo);
-    eo !== ej && (eD(eo), eP(!1), eL(!1), eA(!1));
-    let eI = eo && !es,
-        eB = eI && (ew || eR || eN),
-        [{ volumeAnimSpring: eF }, eU] = (0, d.z)(() => ({
+        [eC, eR] = l.useState(!1),
+        [eT, eL] = l.useState(!1),
+        ek = l.useRef(null),
+        eM = l.useId(),
+        ej = l.useRef(void 0),
+        [eI, eD] = l.useState(es);
+    es !== eI && (eD(es), eA(!1), eL(!1), eR(!1));
+    let eB = es && !ec,
+        eF = eB && (eN || eT || eC),
+        [{ volumeAnimSpring: eU }, e_] = (0, d.z)(() => ({
             from: { volumeAnimSpring: 0 },
             config: { tension: 100, friction: 3, clamp: !0 },
         })),
-        e_ = l.useRef(null),
-        [e$, eK] = l.useState(1),
-        [eQ, eO] = l.useState(B),
-        [eG, eH] = l.useState(F);
-    (B !== eQ || F !== eG) && (eO(B), eH(F), eC(F ? 0 : B));
-    let eX = l.useCallback(
+        e$ = l.useRef(null),
+        [eK, eO] = l.useState(1),
+        [eQ, eG] = l.useState(U),
+        [eH, eV] = l.useState(_);
+    (U !== eQ || _ !== eH) && (eG(U), eV(_), eP(_ ? 0 : U));
+    let eY = l.useCallback(
             (e) => {
-                (eK(e), null != eg.current && (eg.current.playbackRate = e));
+                (eO(e), null != eE.current && (eE.current.playbackRate = e));
             },
-            [eg],
+            [eE],
         ),
-        eY = l.useCallback(() => {
-            if (null == P) return;
-            let e = k?.split("/");
-            (R.default.track(q.HAw.MEDIA_DOWNLOAD_BUTTON_TAPPED, {
+        eX = l.useCallback(() => {
+            if (null == C) return;
+            let e = j?.split("/");
+            (L.default.track(J.HAw.MEDIA_DOWNLOAD_BUTTON_TAPPED, {
                 attachment_type: e?.[0],
                 attachment_subtype: e?.[1],
             }),
-                window.open(P, "_blank"));
-        }, [P, k]),
-        eV = l.useCallback(
+                window.open(C, "_blank"));
+        }, [C, j]),
+        ez = l.useCallback(
             (e) => {
-                null != eg.current &&
-                    (e !== eg.current.volume && (eg.current.volume = e),
-                    (eg.current.muted = 0 === e),
-                    e !== eS && eC(e));
+                null != eE.current &&
+                    (e !== eE.current.volume && (eE.current.volume = e),
+                    (eE.current.muted = 0 === e),
+                    e !== ew && eP(e));
             },
-            [eg, eS],
+            [eE, ew],
         );
-    function ez(e) {
-        (eV(e), em(e), eN && (eA(!1), eo || ed(!1)), F && e > 0 ? ef(!1) : F || 0 !== e || ef(!0));
+    function eW(e) {
+        (ez(e), ef(e), eC && (eR(!1), es || em(!1)), _ && e > 0 ? ep(!1) : _ || 0 !== e || ep(!0));
     }
-    let eW = l.useCallback(() => {
-        if (null != eg.current)
-            if (0 === eS) {
-                let e = 0 === B ? 0.3 : B;
-                (eV(e), ef(!1), em(e));
-            } else (em(eS), eV(0), ef(!0));
-    }, [eg, eS, eV, B, ef, em]);
-    function eZ() {
-        (eP(!0), ep(!0));
-    }
+    let eZ = l.useCallback(() => {
+        if (null != eE.current)
+            if (0 === ew) {
+                let e = 0 === U ? 0.3 : U;
+                (ez(e), ep(!1), ef(e));
+            } else (ef(ew), ez(0), ep(!0));
+    }, [eE, ew, ez, U, ep, ef]);
     function eq() {
-        (eP(!1), ep(!1));
+        (eA(!0), eh(!0));
     }
     function eJ() {
-        (window.clearTimeout(eM.current), eP(!0));
+        (eA(!1), eh(!1));
     }
     function e0() {
-        (window.clearTimeout(eM.current), (eM.current = window.setTimeout(() => eP(!1), 150)));
+        (window.clearTimeout(ej.current), eA(!0));
     }
-    function e1(e) {
+    function e1() {
+        (window.clearTimeout(ej.current), (ej.current = window.setTimeout(() => eA(!1), 150)));
+    }
+    function e2(e) {
         if ("ArrowUp" !== e.key && "ArrowDown" !== e.key) return;
         (e.preventDefault(), e.stopPropagation());
-        let t = Math.round(100 * eS),
+        let t = Math.round(100 * ew),
             n = Math.min(1, Math.max(0, ("ArrowUp" === e.key ? Math.floor(t / 10) + 1 : Math.ceil(t / 10) - 1) / 10));
-        n !== eS && ez(n);
+        n !== ew && eW(n);
     }
-    l.useEffect(() => () => window.clearTimeout(eM.current), []);
-    let e2 = (0, N.A)(ep);
+    l.useEffect(() => () => window.clearTimeout(ej.current), []);
+    let e6 = (0, R.A)(eh);
     l.useEffect(() => {
-        if (eB)
+        if (eF)
             return (
-                ed(!0),
-                e2(!0),
+                em(!0),
+                e6(!0),
                 () => {
-                    (ed(!1), e2(!1));
+                    (em(!1), e6(!1));
                 }
             );
-    }, [eB, ed, e2]);
-    let e6 = l.useCallback(
+    }, [eF, em, e6]);
+    let e3 = l.useCallback(
         (e) => {
             if (!(e.metaKey || ((0, o.vq)(e.target) && (0, o.Cw)(e.target))))
                 switch (e.key) {
                     case c.TJ.PLAYBACK:
-                        (e.stopPropagation(), Y());
+                        (e.stopPropagation(), z());
                         break;
                     case c.TJ.SPACE:
-                        (e.stopPropagation(), ev || (e.preventDefault(), Y()));
+                        (e.stopPropagation(), ex || (e.preventDefault(), z()));
                         break;
                     case c.TJ.SEEK_BACK:
                     case c.TJ.SEEK_BACK_ALT:
-                        (e.stopPropagation(), er());
+                        (e.stopPropagation(), el());
                         break;
                     case c.TJ.SEEK_FORWARD:
                     case c.TJ.SEEK_FORWARD_ALT:
-                        (e.stopPropagation(), ea());
+                        (e.stopPropagation(), ei());
                         break;
                     case c.TJ.CAPTION:
-                        (e.stopPropagation(), E || et());
+                        (e.stopPropagation(), y || en());
                         break;
                     case c.TJ.FULLSCREEN:
-                        (e.stopPropagation(), S || en());
+                        (e.stopPropagation(), P || er());
                         break;
                     case c.TJ.MUTE:
-                        (e.stopPropagation(), eW());
+                        (e.stopPropagation(), eZ());
                 }
         },
-        [et, en, Y, er, ea, eW, E, S, ev],
+        [en, er, z, el, ei, eZ, y, P, ex],
     );
     (l.useEffect(() => {
-        D && null != e_.current && e_.current.focus();
-    }, [D]),
+        B && null != e$.current && e$.current.focus();
+    }, [B]),
         l.useEffect(
             () => (
-                null != I && (I.current = e6),
+                null != F && (F.current = e3),
                 () => {
-                    null != I && (I.current = null);
+                    null != F && (F.current = null);
                 }
             ),
-            [e6, I],
+            [e3, F],
         ),
         l.useEffect(
             () => (
-                eU({ volumeAnimSpring: !eu || eN || ew ? 1 : 0, immediate: eh }),
+                e_({ volumeAnimSpring: !eo || eC || eN ? 1 : 0, immediate: ev }),
                 () => {
-                    eF.stop();
+                    eU.stop();
                 }
             ),
-            [eu, eN, ew, eU, eh, eF],
+            [eo, eC, eN, e_, ev, eU],
         ));
-    let e4 = U.intl.string(0 === eS ? U.t.YqAjXy : U.t.w4m945),
-        { icon: e8, label: e9 } = K[t],
-        e7 = U.intl.string(e9),
-        e3 = (0, r.jsx)(G, {
-            iconComponent: V,
+    let e7 = $.intl.string(0 === ew ? $.t.YqAjXy : $.t.w4m945),
+        { icon: e4, label: e5 } = Q[t],
+        e8 = $.intl.string(e5),
+        e9 = (0, r.jsx)(V, {
+            iconComponent: W,
             visible: a,
-            onClick: eW,
-            ariaLabel: e4,
-            tooltipLabel: e4,
-            hideTooltip: eB,
-            className: !es && (eB || ew || eN) ? _.jN : void 0,
+            onClick: eZ,
+            ariaLabel: e7,
+            tooltipLabel: e7,
+            hideTooltip: eF,
+            className: !ec && (eF || eN || eC) ? K.jN : void 0,
             shortcut: c.TJ.MUTE,
-            buttonSize: Q[w],
+            buttonSize: G[A],
             clickableProps: {
                 style: {
-                    "--custom-volume-wave-1": Math.min(1, Math.max(0, 3 * eS)),
-                    "--custom-volume-wave-2": Math.min(1, Math.max(0, 3 * eS - 1)),
-                    "--custom-volume-wave-3": Math.min(1, Math.max(0, 3 * eS - 2)),
-                    "--custom-volume-muted": +(0 === eS),
+                    "--custom-volume-wave-1": Math.min(1, Math.max(0, 3 * ew)),
+                    "--custom-volume-wave-2": Math.min(1, Math.max(0, 3 * ew - 1)),
+                    "--custom-volume-wave-3": Math.min(1, Math.max(0, 3 * ew - 2)),
+                    "--custom-volume-muted": +(0 === ew),
                 },
-                ...(eI
+                ...(eB
                     ? {
-                          "aria-expanded": eB,
-                          "aria-controls": eB ? ek : void 0,
+                          "aria-expanded": eF,
+                          "aria-controls": eF ? eM : void 0,
                           "aria-keyshortcuts": `${c.TJ.MUTE} ArrowUp ArrowDown`,
                       }
                     : void 0),
             },
             "data-testid": "discord-web-video-player-volume-btn",
         }),
-        e5 = (0, r.jsx)(m.G, {
+        te = (0, r.jsx)(m.G, {
             mini: !0,
-            className: _.nA,
-            barClassName: _.i1,
-            grabberClassName: _.VA,
-            value: eS,
+            className: K.nA,
+            barClassName: K.i1,
+            grabberClassName: K.VA,
+            value: ew,
             keyboardStep: 0.1,
             minValue: 0,
             maxValue: 1,
-            onValueChange: ez,
+            onValueChange: eW,
             asValueChanges: function (e) {
-                (eV(e), !eN && (eA(!0), eo || ed(!0)));
+                (ez(e), !eC && (eR(!0), es || em(!0)));
             },
             fillStyles: { background: "var(--custom-dvp-slider-fill)" },
             orientation: "horizontal",
-            "aria-label": U.intl.string(J.default.XiLvuG),
-            getAriaValueText: (e) => U.intl.formatToPlainString(J.default["5L6uDs"], { percent: Math.round(100 * e) }),
+            "aria-label": $.intl.string(ee.default.XiLvuG),
+            getAriaValueText: (e) => $.intl.formatToPlainString(ee.default["5L6uDs"], { percent: Math.round(100 * e) }),
         });
     return (0, r.jsxs)(u.animated.div, {
-        className: _.uN,
+        className: K.uN,
         style: { opacity: (0, u.to)([n], (e) => `${e}`) },
         children: [
             (0, r.jsxs)("div", {
-                className: _.X3,
+                className: K.X3,
                 children: [
-                    (0, r.jsx)(G, {
-                        iconComponent: e8,
+                    (0, r.jsx)(V, {
+                        iconComponent: e4,
                         visible: a,
-                        ariaLabel: e7,
-                        tooltipLabel: e7,
+                        ariaLabel: e8,
+                        tooltipLabel: e8,
                         shortcut: c.TJ.PLAYBACK,
-                        onClick: Y,
-                        ref: e_,
-                        buttonSize: Q[w],
+                        onClick: z,
+                        ref: e$,
+                        buttonSize: G[A],
                         "data-testid": "discord-web-video-player-play-pause-btn",
                     }),
-                    !y &&
+                    !w &&
                         (0, r.jsxs)(r.Fragment, {
                             children: [
-                                (0, r.jsx)(G, {
-                                    iconComponent: W.q,
+                                (0, r.jsx)(V, {
+                                    iconComponent: Z.q,
                                     visible: a,
-                                    onClick: er,
-                                    ariaLabel: U.intl.string(J.default["dRVF+Z"]),
-                                    tooltipLabel: U.intl.string(J.default["dRVF+Z"]),
+                                    onClick: el,
+                                    ariaLabel: $.intl.string(ee.default["dRVF+Z"]),
+                                    tooltipLabel: $.intl.string(ee.default["dRVF+Z"]),
                                     shortcut: c.TJ.SEEK_BACK,
-                                    buttonSize: Q[w],
+                                    buttonSize: G[A],
                                     "data-testid": "discord-web-video-player-seek-backward-btn",
                                 }),
-                                (0, r.jsx)(G, {
-                                    iconComponent: Z.i,
+                                (0, r.jsx)(V, {
+                                    iconComponent: q.i,
                                     visible: a,
-                                    onClick: ea,
-                                    disabled: !g,
-                                    ariaLabel: g ? U.intl.string(J.default.yV2FLL) : U.intl.string(J.default.YWbiPw),
-                                    tooltipLabel: g ? U.intl.string(J.default.yV2FLL) : U.intl.string(J.default.YWbiPw),
-                                    tooltipDelayMs: 1500 * !!g,
+                                    onClick: ei,
+                                    disabled: !b,
+                                    ariaLabel: b ? $.intl.string(ee.default.yV2FLL) : $.intl.string(ee.default.YWbiPw),
+                                    tooltipLabel: b
+                                        ? $.intl.string(ee.default.yV2FLL)
+                                        : $.intl.string(ee.default.YWbiPw),
+                                    tooltipDelayMs: 1500 * !!b,
                                     shortcut: c.TJ.SEEK_FORWARD,
-                                    buttonSize: Q[w],
+                                    buttonSize: G[A],
                                     "data-testid": "discord-web-video-player-seek-forward-btn",
                                 }),
                             ],
@@ -484,81 +487,81 @@ function er(e) {
                 ],
             }),
             (0, r.jsxs)("div", {
-                className: i()(_.X3, _.L1),
+                className: i()(K.X3, K.L1),
                 children: [
-                    es
+                    ec
                         ? (0, r.jsx)("div", {
-                              className: _.RD,
+                              className: K.RD,
                               "data-testid": "discord-web-video-player-volume-control",
-                              children: e3,
+                              children: e9,
                           })
-                        : eo
+                        : es
                           ? (0, r.jsx)(f.Y, {
-                                targetElementRef: eT,
-                                shouldShow: eB,
+                                targetElementRef: ek,
+                                shouldShow: eF,
                                 scrollBehavior: "close",
                                 onRequestClose: () => {
-                                    (window.clearTimeout(eM.current), eP(!1), eL(!1), eA(!1));
+                                    (window.clearTimeout(ej.current), eA(!1), eL(!1), eR(!1));
                                 },
-                                layerContext: eE,
+                                layerContext: eb,
                                 position: "top",
                                 align: "center",
                                 renderPopout: () =>
                                     (0, r.jsx)("div", {
-                                        id: ek,
-                                        className: i()(H.i.blurple, _.p8, _.Gl),
-                                        onMouseEnter: eJ,
-                                        onMouseLeave: e0,
+                                        id: eM,
+                                        className: i()(Y.i.blurple, K.p8, K.Gl),
+                                        onMouseEnter: e0,
+                                        onMouseLeave: e1,
                                         "data-testid": "discord-web-video-player-volume-popout",
                                         children: (0, r.jsx)("div", {
                                             "data-testid": "discord-web-video-player-volume-slider",
-                                            children: e5,
+                                            children: te,
                                         }),
                                     }),
                                 children: () =>
                                     (0, r.jsx)("div", {
-                                        ref: eT,
-                                        onMouseEnter: eJ,
-                                        onMouseLeave: e0,
-                                        onFocus: () => eL(A.Ay.keyboardModeEnabled),
+                                        ref: ek,
+                                        onMouseEnter: e0,
+                                        onMouseLeave: e1,
+                                        onFocus: () => eL(T.Ay.keyboardModeEnabled),
                                         onBlur: () => eL(!1),
-                                        onKeyDown: e1,
-                                        className: _.RD,
+                                        onKeyDown: e2,
+                                        className: K.RD,
                                         "data-testid": "discord-web-video-player-volume-control",
-                                        children: e3,
+                                        children: e9,
                                     }),
                             })
                           : (0, r.jsxs)("div", {
-                                onMouseEnter: eZ,
-                                onMouseLeave: eq,
-                                onFocus: eZ,
-                                onBlur: eq,
-                                className: i()(_.RD, _.u3),
+                                onMouseEnter: eq,
+                                onMouseLeave: eJ,
+                                onFocus: eq,
+                                onBlur: eJ,
+                                className: i()(K.RD, K.u3),
                                 "data-testid": "discord-web-video-player-volume-control",
                                 children: [
-                                    e3,
+                                    e9,
                                     (0, r.jsx)(u.animated.div, {
-                                        className: _.MQ,
+                                        className: K.MQ,
                                         "data-testid": "discord-web-video-player-volume-slider",
                                         style: {
-                                            opacity: (0, u.to)([eF], (e) => `${e}`),
+                                            opacity: (0, u.to)([eU], (e) => `${e}`),
                                             width: (0, u.to)(
-                                                [eF.to({ range: [0, 1], output: [0, ey.volumeSliderWidthPx] })],
+                                                [eU.to({ range: [0, 1], output: [0, eS.volumeSliderWidthPx] })],
                                                 (e) => `${e}px`,
                                             ),
                                         },
-                                        children: e5,
+                                        children: te,
                                     }),
                                 ],
                             }),
-                    (0, r.jsx)(O, { compact: ec }),
+                    (0, r.jsx)(H, { compact: ed }),
                 ],
             }),
             (0, r.jsxs)("div", {
-                className: i()(_.X3, _.ST),
+                className: i()(K.X3, K.ST),
                 children: [
-                    (0, r.jsx)(el, {
-                        canCollapse: null != M && M.length > 0,
+                    (0, r.jsx)(ea, {
+                        canCollapse: null != I && I.length > 0,
                         buttons: (function (e) {
                             let {
                                     hideTranscriptBtn: t = !1,
@@ -578,7 +581,7 @@ function er(e) {
                                     m.push({
                                         id: "transcript",
                                         iconComponent: v.PaperIcon,
-                                        label: U.intl.string(J.default["6EjGUv"]),
+                                        label: $.intl.string(ee.default["6EjGUv"]),
                                         onClick: i,
                                         active: r && a !== c.Q6.ENDED,
                                         disabled: a === c.Q6.ENDED,
@@ -587,8 +590,8 @@ function er(e) {
                                 n ||
                                     m.push({
                                         id: "caption",
-                                        iconComponent: z.I,
-                                        label: U.intl.string(J.default["0DbPcL"]),
+                                        iconComponent: l ? x.ClosedCaptionsIcon : g.ClosedCaptionsOutlineIcon,
+                                        label: $.intl.string(ee.default["0DbPcL"]),
                                         onClick: u,
                                         active: l,
                                         shortcut: c.TJ.CAPTION,
@@ -597,8 +600,8 @@ function er(e) {
                                 null != o &&
                                     m.push({
                                         id: "download",
-                                        iconComponent: x.DownloadIcon,
-                                        label: U.intl.string(U.t["1WjMbC"]),
+                                        iconComponent: E.DownloadIcon,
+                                        label: $.intl.string($.t["1WjMbC"]),
                                         onClick: s,
                                         "data-testid": "discord-web-video-player-download-btn",
                                     }),
@@ -606,51 +609,51 @@ function er(e) {
                                 m
                             );
                         })({
-                            hideTranscriptBtn: b,
-                            hideCaptionBtn: E,
-                            transcriptEnabled: $,
+                            hideTranscriptBtn: S,
+                            hideCaptionBtn: y,
+                            transcriptEnabled: O,
                             captionEnabled: X,
                             playerState: t,
-                            handleTranscriptBtnClick: ee,
-                            handleCaptionBtnClick: et,
-                            downloadUrl: P,
-                            handleDownloadButtonClick: eY,
-                            extraButtons: M,
+                            handleTranscriptBtnClick: et,
+                            handleCaptionBtnClick: en,
+                            downloadUrl: C,
+                            handleDownloadButtonClick: eX,
+                            extraButtons: I,
                         }),
                         visible: a,
-                        size: w,
+                        size: A,
                     }),
-                    !(!0 === C || ("inline" === C && !ex)) &&
-                        (0, r.jsx)(ei, {
-                            playbackRate: e$,
-                            onPlaybackRateChange: eX,
+                    !(!0 === N || ("inline" === N && !eg)) &&
+                        (0, r.jsx)(eu, {
+                            playbackRate: eK,
+                            onPlaybackRateChange: eY,
                             visible: a,
-                            size: w,
-                            handleControlBarPendingInteraction: ed,
+                            size: A,
+                            handleControlBarPendingInteraction: em,
                         }),
-                    null != j &&
-                        !ex &&
-                        (0, r.jsx)(G, {
-                            iconComponent: j.iconComponent,
+                    null != D &&
+                        !eg &&
+                        (0, r.jsx)(V, {
+                            iconComponent: D.iconComponent,
                             visible: a,
-                            onClick: j.onClick,
-                            disabled: j.disabled,
-                            ariaLabel: j.label,
-                            tooltipLabel: j.label,
-                            tooltipDelayMs: j.tooltipDelayMs,
-                            shortcut: j.shortcut,
-                            buttonSize: Q[w],
-                            "data-testid": j["data-testid"],
+                            onClick: D.onClick,
+                            disabled: D.disabled,
+                            ariaLabel: D.label,
+                            tooltipLabel: D.label,
+                            tooltipDelayMs: D.tooltipDelayMs,
+                            shortcut: D.shortcut,
+                            buttonSize: G[A],
+                            "data-testid": D["data-testid"],
                         }),
-                    !S &&
-                        (0, r.jsx)(G, {
-                            iconComponent: ex ? p.FullscreenExitIcon : h.FullscreenEnterIcon,
+                    !P &&
+                        (0, r.jsx)(V, {
+                            iconComponent: eg ? p.FullscreenExitIcon : h.FullscreenEnterIcon,
                             visible: a,
-                            onClick: en,
-                            ariaLabel: U.intl.string(J.default.z9Cnzv),
-                            tooltipLabel: U.intl.string(J.default.z9Cnzv),
+                            onClick: er,
+                            ariaLabel: $.intl.string(ee.default.z9Cnzv),
+                            tooltipLabel: $.intl.string(ee.default.z9Cnzv),
                             shortcut: c.TJ.FULLSCREEN,
-                            buttonSize: Q[w],
+                            buttonSize: G[A],
                             "data-testid": "discord-web-video-player-fullscreen-btn",
                         }),
                 ],
@@ -658,16 +661,16 @@ function er(e) {
         ],
     });
 }
-function el(e) {
+function ea(e) {
     let { buttons: t, canCollapse: n, visible: l, size: a } = e;
     return 0 === t.length
         ? null
-        : (0, T.Kj)(t.length, n)
-          ? (0, r.jsx)(ea, { buttons: t, visible: l, size: a })
+        : (0, M.Kj)(t.length, n)
+          ? (0, r.jsx)(ei, { buttons: t, visible: l, size: a })
           : (0, r.jsx)(r.Fragment, {
                 children: t.map((e) =>
                     (0, r.jsx)(
-                        G,
+                        V,
                         {
                             iconComponent: e.iconComponent,
                             visible: l,
@@ -679,7 +682,7 @@ function el(e) {
                             tooltipLabel: e.label,
                             tooltipDelayMs: e.tooltipDelayMs,
                             shortcut: e.shortcut,
-                            buttonSize: Q[a],
+                            buttonSize: G[a],
                             "data-testid": e["data-testid"],
                         },
                         e.id,
@@ -687,11 +690,11 @@ function el(e) {
                 ),
             });
 }
-function ea(e) {
+function ei(e) {
     let { buttons: t, visible: n, size: a } = e,
         i = l.useRef(null),
-        u = U.intl.string(U.t.PdRCRg),
-        { activeLayer: o } = (0, L.X$)();
+        u = $.intl.string($.t.PdRCRg),
+        { activeLayer: o } = (0, k.X$)();
     return (0, r.jsx)(f.Y, {
         targetElementRef: i,
         position: "top",
@@ -699,7 +702,7 @@ function ea(e) {
         layerContext: o,
         renderPopout: (e) => {
             let { closePopout: n } = e;
-            return (0, r.jsx)(g.W, {
+            return (0, r.jsx)(b.W, {
                 navId: "video-player-overflow",
                 "aria-label": u,
                 onClose: n,
@@ -708,7 +711,7 @@ function ea(e) {
                     let t = { type: "icon", icon: e.iconComponent };
                     return null != e.active
                         ? (0, r.jsx)(
-                              E.sL,
+                              y.sL,
                               {
                                   id: e.id,
                                   label: e.label,
@@ -720,7 +723,7 @@ function ea(e) {
                               e.id,
                           )
                         : (0, r.jsx)(
-                              E.Dr,
+                              y.Dr,
                               {
                                   id: e.id,
                                   label: e.label,
@@ -735,23 +738,23 @@ function ea(e) {
             });
         },
         children: (e) =>
-            (0, r.jsx)(G, {
+            (0, r.jsx)(V, {
                 ref: i,
-                iconComponent: b.MoreHorizontalIcon,
+                iconComponent: S.MoreHorizontalIcon,
                 visible: n,
                 ariaLabel: u,
                 tooltipLabel: u,
-                buttonSize: Q[a],
+                buttonSize: G[a],
                 clickableProps: e,
                 "data-testid": "discord-web-video-player-overflow-menu-button",
             }),
     });
 }
-function ei(e) {
+function eu(e) {
     let { playbackRate: t, onPlaybackRateChange: n, visible: a, size: i, handleControlBarPendingInteraction: u } = e,
         o = l.useRef(null),
-        s = U.intl.string(J.default.ZwPhbB),
-        { activeLayer: c } = (0, L.X$)();
+        s = $.intl.string(ee.default.ZwPhbB),
+        { activeLayer: c } = (0, k.X$)();
     return (0, r.jsx)(f.Y, {
         targetElementRef: o,
         layerContext: c,
@@ -762,57 +765,57 @@ function ei(e) {
         onRequestClose: () => {
             (u(!1), o.current?.focus({ preventScroll: !0 }));
         },
-        renderPopout: () => (0, r.jsx)(eu, { playbackRate: t, onPlaybackRateChange: n, label: s }),
+        renderPopout: () => (0, r.jsx)(eo, { playbackRate: t, onPlaybackRateChange: n, label: s }),
         children: (e) => {
             let n = 1 !== t;
-            return (0, r.jsx)(G, {
+            return (0, r.jsx)(V, {
                 ref: o,
-                iconComponent: y.SpeedometerIcon,
+                iconComponent: w.SpeedometerIcon,
                 visible: a,
                 active: n,
                 overlay: n
-                    ? (0, r.jsx)(S.E, {
+                    ? (0, r.jsx)(P.E, {
                           "aria-hidden": !0,
                           variant: "footnote/semibold",
                           color: "none",
-                          className: _.IG,
+                          className: K.IG,
                           tabularNumbers: !0,
                           children: `${t}x`,
                       })
                     : void 0,
                 ariaLabel: s,
                 tooltipLabel: s,
-                buttonSize: Q[i],
-                className: n ? _.CX : void 0,
+                buttonSize: G[i],
+                className: n ? K.CX : void 0,
                 clickableProps: { ...e, "aria-haspopup": "dialog" },
                 "data-testid": "discord-web-video-player-playback-speed-btn",
             });
         },
     });
 }
-function eu(e) {
+function eo(e) {
     let { playbackRate: t, onPlaybackRateChange: n, label: a } = e,
         u = l.useRef(null);
     return (
-        (0, C.tj)(u),
+        (0, N.tj)(u),
         (0, r.jsxs)("div", {
             ref: u,
-            className: i()(H.i.blurple, _.p8, _.qp),
+            className: i()(Y.i.blurple, K.p8, K.qp),
             role: "dialog",
             "aria-label": a,
             "data-testid": "discord-web-video-player-playback-speed-popout",
             children: [
-                (0, r.jsx)(w.D, {
+                (0, r.jsx)(A.D, {
                     variant: "heading-sm/semibold",
                     color: "text-default",
-                    className: _.xl,
+                    className: K.xl,
                     children: a,
                 }),
-                (0, r.jsx)(P.A, {
+                (0, r.jsx)(C.A, {
                     value: t,
-                    minValue: et,
-                    maxValue: en,
-                    marks: ee,
+                    minValue: en,
+                    maxValue: er,
+                    marks: et,
                     snapToMarks: !0,
                     defaultMark: 1,
                     onChange: n,
