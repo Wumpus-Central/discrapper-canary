@@ -26,7 +26,10 @@ function E(e) {
                     : (t.state = s.elq.EXPIRED);
           });
 }
-class A extends i.Ay.Store {
+function A(e) {
+    d.get(e)?.transient && d.delete(e);
+}
+class f extends i.Ay.Store {
     static displayName = "InviteStore";
     getInvite(e) {
         return l.get(e);
@@ -47,7 +50,7 @@ class A extends i.Ay.Store {
         return u.get(e);
     }
 }
-let f = new A(r.h, {
+let h = new f(r.h, {
     INVITE_RESOLVE: function (e) {
         let { code: t } = e,
             n = (0, a.y$)(t);
@@ -110,25 +113,38 @@ let f = new A(r.h, {
                 (t.roles = e.invite.roles));
         });
     },
+    DISPLAYED_INVITE_SHOW: function (e) {
+        let { code: t } = e;
+        if (!d.get(t)?.transient) return !1;
+        A(t);
+    },
     INVITE_ACCEPT: function (e) {
-        return _(e.code, (e) => {
-            e.state = s.elq.ACCEPTING;
-        });
+        return (
+            A(e.code ?? ""),
+            _(e.code, (e) => {
+                e.state = s.elq.ACCEPTING;
+            })
+        );
     },
     INVITE_ACCEPT_SUCCESS: function (e) {
-        return _(e.code, (t) => {
-            ((t.state = s.elq.ACCEPTED),
-                (t.guild = e.invite.guild),
-                (t.new_member = e.invite.new_member),
-                (t.channel = { ...t.channel, ...e.invite.channel }));
-        });
+        return (
+            A(e.code),
+            _(e.code, (t) => {
+                ((t.state = s.elq.ACCEPTED),
+                    (t.guild = e.invite.guild),
+                    (t.new_member = e.invite.new_member),
+                    (t.channel = { ...t.channel, ...e.invite.channel }));
+            })
+        );
     },
     INVITE_ACCEPT_FAILURE: function (e) {
+        let t = !0 === e.cancelled || e.error?.transient === !0;
         return (
-            d.set(e.code, e.error),
+            (!t || l.get(e.code)?.state === s.elq.ACCEPTING) &&
+            (e.cancelled ? d.delete(e.code) : d.set(e.code, e.error),
             _(e.code, (e) => {
-                e.state = s.elq.ERROR;
-            })
+                e.state = t ? s.elq.RESOLVED : s.elq.ERROR;
+            }))
         );
     },
     INVITE_APP_OPENING: function (e) {
@@ -154,4 +170,4 @@ let f = new A(r.h, {
         (u = new Map(u)).delete(e.code);
     },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: h });
