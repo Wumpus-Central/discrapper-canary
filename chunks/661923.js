@@ -7660,16 +7660,24 @@ function uc(e) {
               onSaved: l.markSaved,
               isPreview: !0,
               children: (e) => {
-                  let { fields: t, canSave: n, saving: l, submit: r } = e;
+                  let { fields: t, canSave: n, saving: l, saveError: r, submit: a } = e;
                   return (0, i.jsxs)("form", {
                       className: f,
                       noValidate: !0,
                       onSubmit: async (e) => {
-                          (e.preventDefault(), await r());
+                          (e.preventDefault(), await a());
                       },
                       children: [
                           g,
                           t,
+                          null != r
+                              ? (0, i.jsx)(p.E, {
+                                    variant: "body-xs/normal",
+                                    color: "text-feedback-critical",
+                                    role: "alert",
+                                    children: r,
+                                })
+                              : null,
                           (0, i.jsx)("div", {
                               className: uo.o1,
                               children: (0, i.jsx)(x.$, {

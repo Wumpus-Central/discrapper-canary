@@ -39,5 +39,9 @@ let c = new a(s.h, {
         let { projectId: t, enabled: n } = e;
         return null != l.get(t) && (l.set(t, { enabled: n, pending: !0, error: null }), !0);
     },
+    CONJURE_DOWNSTREAM_UPDATES_UNANSWERED: function (e) {
+        let { projectId: t, enabled: n } = e;
+        return l.get(t)?.pending === !0 && (l.set(t, { enabled: n, pending: !1, error: null }), !0);
+    },
 });
 n.d(t, {}, { A: c });

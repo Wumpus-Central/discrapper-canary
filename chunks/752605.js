@@ -1,110 +1,119 @@
-t.d(n, { A: () => y });
-var l = t(582128),
-    i = t(71393),
-    u = t(260498),
-    a = t(426035),
-    r = t(29790),
-    s = t(722701),
-    c = t(984782),
-    o = t(381991),
-    d = t(134431),
-    f = t(738604),
-    p = t(118512);
-function h(e) {
-    return (0, p.Lm)(e) || (0, f.zZ)(e);
+n.d(t, { A: () => w });
+var l = n(582128),
+    i = n(71393),
+    u = n(260498),
+    a = n(426035),
+    r = n(959508),
+    s = n(505807),
+    o = n(29790),
+    c = n(722701),
+    d = n(984782),
+    f = n(381991),
+    p = n(134431),
+    g = n(738604),
+    v = n(118512);
+function m(e) {
+    return (0, v.Lm)(e) || (0, g.zZ)(e);
 }
-var g = t(477900),
-    v = t(192308);
-let m = "conjure-publish";
-function C(e, n) {
-    return !0 === n.busy || (0, f.t8)(e) || s.A.isProjectPublishing(e);
+var h = n(477900),
+    y = n(192308);
+let A = "conjure-publish";
+function C(e, t) {
+    return !0 === t.busy || (0, g.t8)(e) || c.A.isProjectPublishing(e);
 }
-function y(e, n, y) {
-    let w = l.useContext(f.bI),
-        A = y ?? w;
+function w(e, t, w) {
+    let _ = l.useContext(g.bI),
+        b = w ?? _;
     return l.useCallback(
         (l) => {
             null == e ||
-                null == n ||
-                null == A ||
-                n.disabled ||
-                (async function (e, n, l) {
-                    let y = { projectId: e, publishOptions: l, entryPoint: n },
-                        w = C(e, l)
+                null == t ||
+                null == b ||
+                t.disabled ||
+                (async function (e, t, l) {
+                    let w = { projectId: e, publishOptions: l, entryPoint: t },
+                        _ = C(e, l)
                             ? "not_listed"
                             : await (async function (e) {
-                                  let { projectId: n } = e;
-                                  if ((0, p.EC)(n)) return ((0, p.GC)(), "shown");
-                                  if (h(n)) return "cancelled";
-                                  if (null == u.Ay.getProject(n) || !(0, d.SB)(s.A.getPublishStatus(n)))
+                                  let { projectId: t } = e;
+                                  if ((0, v.EC)(t)) return ((0, v.GC)(), "shown");
+                                  if (m(t)) return "cancelled";
+                                  if (null == u.Ay.getProject(t) || !(0, p.SB)(c.A.getPublishStatus(t)))
                                       return "not_listed";
-                                  let t = (0, p.aC)(n);
-                                  (0, p.Rr)(n, !0);
+                                  let n = (0, v.aC)(t);
+                                  (0, v.Rr)(t, !0);
                                   try {
-                                      if ((await (0, d.ms)(n), h(n))) return "cancelled";
-                                      let l = (0, p.aC)(n);
-                                      if (t && !l) return "cancelled";
-                                      return (l || (0, o.A)(n), (0, p.B0)(e), "shown");
+                                      if ((await (0, p.ms)(t), m(t))) return "cancelled";
+                                      let l = (0, v.aC)(t);
+                                      if (n && !l) return "cancelled";
+                                      return (l || (0, f.A)(t), (0, v.B0)(e), "shown");
                                   } finally {
-                                      (0, p.Rr)(n, !1);
+                                      (0, v.Rr)(t, !1);
                                   }
-                              })(y);
-                    if ("shown" !== w && "cancelled" !== w) {
+                              })(w);
+                    if ("shown" !== _ && "cancelled" !== _) {
                         if (
-                            (function (e, n) {
-                                let t = u.Ay.getProject(e);
-                                if (null == t || C(e, n)) return !1;
-                                let l = s.A.getPublishStatus(e),
-                                    o = (0, a.P8)(
-                                        t,
-                                        null == t.guild_id ? null : i.A.getGuild(t.guild_id),
+                            (function (e, t) {
+                                let n = u.Ay.getProject(e);
+                                if (null == n || C(e, t)) return !1;
+                                let l = c.A.getPublishStatus(e),
+                                    f = (0, a.P8)(
+                                        n,
+                                        null == n.guild_id ? null : i.A.getGuild(n.guild_id),
                                         u.Ay.getIntegrationStatus(e),
                                     );
-                                return null != (0, c.a1)(t, l, o) || (l?.safetyHold !== !0 && (0, r.oH)(l?.views));
+                                return (
+                                    null != (0, d.a1)(n, l, f) ||
+                                    (l?.safetyHold !== !0 &&
+                                        ((0, o.oH)(l?.views) ||
+                                            (0, s.T)(l?.views, r.A.getPending(e), {
+                                                personal: "user" === n.install_scope,
+                                            })))
+                                );
                             })(e, l)
                         ) {
-                            let e, n;
-                            return void ((e = (0, v.lx)()),
-                            (n = { current: !1 }),
-                            (0, v.mM)(
+                            let e, t;
+                            return void ((e = (0, y.lx)()),
+                            (t = { current: !1 }),
+                            (0, y.mM)(
                                 async () => {
                                     let { default: e } = await Promise.all([
-                                        t.e(483754),
-                                        t.e(884903),
-                                        t.e(461007),
-                                        t.e(41250),
-                                        t.e(460773),
-                                        t.e(208018),
-                                        t.e(134504),
-                                        t.e(608457),
-                                        t.e(155326),
-                                        t.e(788064),
-                                        t.e(801342),
-                                        t.e(459506),
-                                        t.e(425420),
-                                        t.e(924945),
-                                    ]).then(t.bind(t, 12904));
-                                    return (t) => (0, g.jsx)(e, { ...t, ...y, savingRef: n });
+                                        n.e(483754),
+                                        n.e(884903),
+                                        n.e(461007),
+                                        n.e(41250),
+                                        n.e(460773),
+                                        n.e(208018),
+                                        n.e(134504),
+                                        n.e(608457),
+                                        n.e(155326),
+                                        n.e(788064),
+                                        n.e(459506),
+                                        n.e(801342),
+                                        n.e(119956),
+                                        n.e(822668),
+                                    ]).then(n.bind(n, 856583));
+                                    return (n) => (0, h.jsx)(e, { ...n, ...w, savingRef: t });
                                 },
                                 {
-                                    modalKey: m,
+                                    modalKey: A,
                                     contextKey: e,
                                     onCloseRequest: () => {
-                                        n.current || (0, v.Oo)(m, e);
+                                        t.current || (0, y.Oo)(A, e);
                                     },
                                 },
                             ));
                         }
-                        !(async function (e, n, t) {
+                        !(async function (e, t, n) {
                             try {
-                                await (0, f.FZ)(e, n, t);
-                            } catch (n) {
-                                console.error("[conjure] publish action failed", e, n);
+                                await (0, g.FZ)(e, t, n);
+                            } catch (t) {
+                                console.error("[conjure] publish action failed", e, t);
                             }
-                        })(e, n, l);
+                        })(e, t, l);
                     }
-                })(e, l, A);
+                })(e, l, b);
         },
-        [e, n, A],
+        [e, t, b],
     );
 }

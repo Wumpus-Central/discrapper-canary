@@ -29,8 +29,8 @@ let C = (0, n(600975).C)({
 });
 var O = n(12351),
     R = n(915089),
-    L = n(719067),
-    y = n(858760),
+    y = n(719067),
+    L = n(858760),
     b = n(734057),
     D = n(458294),
     v = n(71393),
@@ -607,6 +607,7 @@ class es extends r.PureComponent {
                         n.e(308555),
                         n.e(857467),
                         n.e(599201),
+                        n.e(41250),
                         n.e(508371),
                         n.e(763096),
                         n.e(571210),
@@ -615,7 +616,6 @@ class es extends r.PureComponent {
                         n.e(586127),
                         n.e(977547),
                         n.e(554241),
-                        n.e(41250),
                         n.e(179049),
                         n.e(132737),
                         n.e(141049),
@@ -634,6 +634,7 @@ class es extends r.PureComponent {
                         n.e(470068),
                         n.e(817989),
                         n.e(88599),
+                        n.e(177102),
                         n.e(147626),
                         n.e(647177),
                         n.e(613867),
@@ -645,7 +646,6 @@ class es extends r.PureComponent {
                         n.e(412743),
                         n.e(717602),
                         n.e(787813),
-                        n.e(177102),
                         n.e(437065),
                         n.e(891585),
                         n.e(203589),
@@ -973,8 +973,8 @@ class es extends r.PureComponent {
                                 n.e(412255),
                                 n.e(150773),
                                 n.e(63340),
-                                n.e(430997),
                                 n.e(356675),
+                                n.e(430997),
                                 n.e(741111),
                                 n.e(935483),
                                 n.e(379995),
@@ -1155,7 +1155,7 @@ class es extends r.PureComponent {
                 onSelectIndex: o.wf,
                 onAltEnter: this.handleContextMenu,
                 onPick: (e, t) => {
-                    (t.metaKey || t.ctrlKey) && (0, y.Z6)("QuickSwitcher") ? (0, o.$U)(e) : this.selectResult(e);
+                    (t.metaKey || t.ctrlKey) && (0, L.Z6)("QuickSwitcher") ? (0, o.$U)(e) : this.selectResult(e);
                 },
             }));
     };
@@ -1383,7 +1383,7 @@ class es extends r.PureComponent {
                         onFocus: this.focusNode,
                         game: n.record,
                         inlineLabel: W.intl.string(W.t["9CHfCO"]),
-                        children: (0, i.jsx)(L.A, { platforms: n.record.platformAvailability }),
+                        children: (0, i.jsx)(y.A, { platforms: n.record.platformAvailability }),
                     },
                     `${n.type}-${n.record.id}`,
                 );
@@ -1459,7 +1459,7 @@ class es extends r.PureComponent {
 }
 function el(e) {
     let t = (0, _.cf)([d.A], () => d.A.getProps()),
-        n = (0, y.SU)("QuickSwitcherRows");
+        n = (0, L.SU)("QuickSwitcherRows");
     return (0, i.jsx)(es, { ...t, ...e, twoLineRows: n });
 }
 let eo = "QUICK_SWITCHER_MODAL_KEY";
