@@ -43,7 +43,7 @@
 }
 
 .tabPinned_ve0N80 {
-    min-width: calc(var(--icon-size-sm) + var(--space-8)*2)
+    min-width: 48px
 }
 
 .tab_ve0N80:hover+.tab_ve0N80:before,
@@ -263,6 +263,51 @@
     }
 }
 
+@container (width <=48px) {
+    .tabButton_ve0N80 {
+        padding-inline: 0
+    }
+
+    .tabButtonContent_ve0N80 {
+        grid-column: 1/-1;
+        justify-content: center
+    }
+
+    .tabButtonFade_ve0N80,
+    .tabButtonFade_ve0N80:dir(rtl) {
+        flex: 0 0 auto;
+        -webkit-mask-image: none;
+        mask-image: none
+    }
+
+    .channelTypeIconContainer_ve0N80,
+    .tabPinned_ve0N80 .tabButtonFade_ve0N80,
+    .trail_ve0N80 {
+        display: none
+    }
+
+    .tabActive_ve0N80:not(.tabPinned_ve0N80):has(.trailButton_ve0N80) .tabButtonContent_ve0N80 {
+        visibility: hidden
+    }
+
+    .tabActive_ve0N80:not(.tabPinned_ve0N80):has(.trailButton_ve0N80) .trail_ve0N80 {
+        display: flex;
+        grid-column: 1/-1;
+        justify-self: center;
+        margin-inline: 0
+    }
+
+    .tabActive_ve0N80:not(.tabPinned_ve0N80):has(.trailButton_ve0N80) .trail_ve0N80>:not(.trailButton_ve0N80) {
+        display: none
+    }
+
+    .tabActive_ve0N80:not(.tabPinned_ve0N80):has(.trailButton_ve0N80) .trailButton_ve0N80 {
+        display: flex;
+        margin-inline: 0;
+        width: var(--space-24)
+    }
+}
+
 .clickable_ZWUM0d {
     border-radius: var(--radius-md);
     cursor: pointer;
@@ -364,4 +409,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=384126cadd89a049.css.map*/
+/*# sourceMappingURL=7824394b7f99e002.css.map*/
