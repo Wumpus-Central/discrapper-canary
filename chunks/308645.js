@@ -1,195 +1,179 @@
-var E = _(620632),
-    i = _(73153),
-    n = _(273185),
-    a = _(46653),
-    r = _(207913),
-    A = _(393033),
-    s = _(239093),
-    l = _(652215);
+var i = n(620632),
+    _ = n(73153),
+    a = n(273185),
+    E = n(46653),
+    l = n(207913),
+    r = n(393033),
+    s = n(239093),
+    A = n(652215);
 async function o() {
-    i.h.dispatch({ type: "SAFETY_HUB_FETCH_START" });
-    let e = a.default.getSuspendedUserToken(),
-        t = null != e ? l.Rsh.SAFETY_HUB_SUSPENDED : l.Rsh.SAFETY_HUB,
-        _ =
+    _.h.dispatch({ type: "SAFETY_HUB_FETCH_START" });
+    let e = E.default.getSuspendedUserToken(),
+        t = null != e ? A.Rsh.SAFETY_HUB_SUSPENDED : A.Rsh.SAFETY_HUB,
+        n =
             null != e
-                ? E.Bo.post({ url: t, body: { token: e }, rejectWithError: (0, E.fT)() })
-                : E.Bo.get({ url: t, rejectWithError: (0, E.fT)() });
-    await _.then((e) => {
-        let { body: t } = e,
-            {
-                classifications: _,
-                guild_classifications: E,
-                account_standing: n,
-                is_dsa_eligible: a,
-                username: r,
-                is_appeal_eligible: A,
-                appeal_eligibility: s,
-                show_expressive_modal_subtitle_alt: l,
-                manual_review_fallback_enabled: o,
-                manual_review_decided_underage: T,
-            } = t,
-            S = _.map((e) => (c(e), e));
-        i.h.dispatch({
-            type: "SAFETY_HUB_FETCH_SUCCESS",
-            classifications: S.concat(E ?? []),
-            accountStanding: n,
-            isDsaEligible: a,
-            username: r,
-            isAppealEligible: A,
-            appealEligibility: s ?? [],
-            showExpressiveModalSubtitleAlt: l ?? !1,
-            manualReviewFallbackEnabled: o ?? !1,
-            manualReviewDecidedUnderage: T ?? !1,
+                ? i.Bo.post({ url: t, body: { token: e }, rejectWithError: (0, i.fT)() })
+                : i.Bo.get({ url: t, rejectWithError: (0, i.fT)() });
+    await n
+        .then((e) => {
+            let { body: t } = e,
+                {
+                    classifications: n,
+                    guild_classifications: i,
+                    account_standing: a,
+                    is_dsa_eligible: E,
+                    username: l,
+                    is_appeal_eligible: r,
+                    appeal_eligibility: s,
+                    show_expressive_modal_subtitle_alt: A,
+                    manual_review_fallback_enabled: o,
+                    manual_review_decided_underage: u,
+                } = t,
+                d = n.map((e) => (c(e), e));
+            _.h.dispatch({
+                type: "SAFETY_HUB_FETCH_SUCCESS",
+                classifications: d.concat(i ?? []),
+                accountStanding: a,
+                isDsaEligible: E,
+                username: l,
+                isAppealEligible: r,
+                appealEligibility: s ?? [],
+                showExpressiveModalSubtitleAlt: A ?? !1,
+                manualReviewFallbackEnabled: o ?? !1,
+                manualReviewDecidedUnderage: u ?? !1,
+            });
+        })
+        .catch((e) => {
+            _.h.dispatch({ type: "SAFETY_HUB_FETCH_FAILURE", error: e?.body?.message ?? "Unknown error" });
         });
-    }).catch((e) => {
-        i.h.dispatch({ type: "SAFETY_HUB_FETCH_FAILURE", error: e?.body?.message ?? "Unknown error" });
-    });
 }
 function c(e) {
     if (null != e.flagged_content && e.flagged_content.length > 0) {
         let t = e.flagged_content[0];
         ((t.attachments = t.attachments.filter((e) => {
             let { filename: t } = e;
-            return (0, n.u)(t) || (0, n.AE)(t);
+            return (0, a.u)(t) || (0, a.AE)(t);
         })),
-            (e.flagged_content = (0, A.Jn)(t) ? [] : [t]));
+            (e.flagged_content = (0, r.Jn)(t) ? [] : [t]));
     }
 }
-function T() {
-    i.h.dispatch({ type: "SAFETY_HUB_RESET_AGE_CHECK_STATUS" });
+function u() {
+    _.h.dispatch({ type: "SAFETY_HUB_RESET_AGE_CHECK_STATUS" });
 }
-_.d(
+n.d(
     t,
     {},
     {
-        Gf: async function (e, t, _) {
-            let n = a.default.getSuspendedUserToken(),
-                r = null != n ? l.Rsh.SAFETY_HUB_REQUEST_SUSPENDED_USER_REVIEW(e) : l.Rsh.SAFETY_HUB_REQUEST_REVIEW(e),
-                A =
-                    null != n
-                        ? E.Bo.put({
-                              url: r,
-                              body: { signal: t, user_input: _, token: n },
-                              rejectWithError: (0, E.fT)(),
+        Gf: async function (e, t, n) {
+            let a = E.default.getSuspendedUserToken(),
+                l = null != a ? A.Rsh.SAFETY_HUB_REQUEST_SUSPENDED_USER_REVIEW(e) : A.Rsh.SAFETY_HUB_REQUEST_REVIEW(e),
+                r =
+                    null != a
+                        ? i.Bo.put({
+                              url: l,
+                              body: { signal: t, user_input: n, token: a },
+                              rejectWithError: (0, i.fT)(),
                           })
-                        : E.Bo.put({ url: r, body: { signal: t, user_input: _ }, rejectWithError: (0, E.fT)() });
-            (i.h.dispatch({ type: "SAFETY_HUB_REQUEST_REVIEW_START" }),
-                await A.then(() => {
-                    i.h.dispatch({ type: "SAFETY_HUB_REQUEST_REVIEW_SUCCESS", classificationId: e });
-                }).catch((e) => {
-                    throw (
-                        i.h.dispatch({
-                            type: "SAFETY_HUB_REQUEST_REVIEW_FAILURE",
-                            error: e?.body?.message ?? "Unknown error",
-                        }),
-                        e
-                    );
-                }));
+                        : i.Bo.put({ url: l, body: { signal: t, user_input: n }, rejectWithError: (0, i.fT)() });
+            (_.h.dispatch({ type: "SAFETY_HUB_REQUEST_REVIEW_START" }),
+                await r
+                    .then(() => {
+                        _.h.dispatch({ type: "SAFETY_HUB_REQUEST_REVIEW_SUCCESS", classificationId: e });
+                    })
+                    .catch((e) => {
+                        throw (
+                            _.h.dispatch({
+                                type: "SAFETY_HUB_REQUEST_REVIEW_FAILURE",
+                                error: e?.body?.message ?? "Unknown error",
+                            }),
+                            e
+                        );
+                    }));
         },
         Yn: o,
         d: async function e() {
-            i.h.dispatch({ type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_START" });
-            let t = a.default.getSuspendedUserToken(),
-                _ = r.A.getAgeCheckAttempts(),
-                n = l.Rsh.SAFETY_HUB_CHECK_SUSPENDED_AGE_VERIFICATION,
-                A = E.Bo.post({ url: n, body: { token: t }, rejectWithError: (0, E.fT)() });
-            await A.then((t) => {
-                let { body: E } = t,
-                    { success: n } = E;
-                (!n && _ < 5 && setTimeout(() => e(), 15e3),
-                    i.h.dispatch({ type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_SUCCESS", success: n }));
-            }).catch((e) => {
-                i.h.dispatch({
-                    type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_FAILURE",
-                    error: e?.body?.message ?? "Unknown error",
+            _.h.dispatch({ type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_START" });
+            let t = E.default.getSuspendedUserToken(),
+                n = l.A.getAgeCheckAttempts(),
+                a = A.Rsh.SAFETY_HUB_CHECK_SUSPENDED_AGE_VERIFICATION,
+                r = i.Bo.post({ url: a, body: { token: t }, rejectWithError: (0, i.fT)() });
+            await r
+                .then((t) => {
+                    let { body: i } = t,
+                        { success: a } = i;
+                    (!a && n < 5 && setTimeout(() => e(), 15e3),
+                        _.h.dispatch({ type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_SUCCESS", success: a }));
+                })
+                .catch((e) => {
+                    _.h.dispatch({
+                        type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_FAILURE",
+                        error: e?.body?.message ?? "Unknown error",
+                    });
                 });
-            });
         },
         hH: async function (e) {
-            i.h.dispatch({ type: "SAFETY_HUB_FETCH_CLASSIFICATION_START", classificationId: e });
-            let t = a.default.getSuspendedUserToken(),
-                _ = null != t ? l.Rsh.SAFETY_HUB_SUSPENDED : l.Rsh.SAFETY_HUB,
-                n =
+            _.h.dispatch({ type: "SAFETY_HUB_FETCH_CLASSIFICATION_START", classificationId: e });
+            let t = E.default.getSuspendedUserToken(),
+                n = null != t ? A.Rsh.SAFETY_HUB_SUSPENDED : A.Rsh.SAFETY_HUB,
+                a =
                     null != t
-                        ? E.Bo.post({ url: _, body: { token: t }, rejectWithError: (0, E.fT)() })
-                        : E.Bo.get({ url: _, rejectWithError: (0, E.fT)() });
-            await n
+                        ? i.Bo.post({ url: n, body: { token: t }, rejectWithError: (0, i.fT)() })
+                        : i.Bo.get({ url: n, rejectWithError: (0, i.fT)() });
+            await a
                 .then((t) => {
-                    let { body: _ } = t,
+                    let { body: n } = t,
                         {
-                            classifications: E,
-                            account_standing: n,
-                            is_dsa_eligible: a,
-                            username: r,
-                            is_appeal_eligible: A,
-                        } = _,
-                        s = E.find((t) => t.id === e);
+                            classifications: i,
+                            account_standing: a,
+                            is_dsa_eligible: E,
+                            username: l,
+                            is_appeal_eligible: r,
+                        } = n,
+                        s = i.find((t) => t.id === e);
                     null != s
                         ? (c(s),
-                          i.h.dispatch({
+                          _.h.dispatch({
                               type: "SAFETY_HUB_FETCH_CLASSIFICATION_SUCCESS",
                               classification: s,
-                              accountStanding: n,
-                              isDsaEligible: a,
-                              username: r,
-                              isAppealEligible: A,
+                              accountStanding: a,
+                              isDsaEligible: E,
+                              username: l,
+                              isAppealEligible: r,
                           }))
-                        : i.h.dispatch({
+                        : _.h.dispatch({
                               type: "SAFETY_HUB_FETCH_CLASSIFICATION_FAILURE",
                               error: "Classification not found.",
                               classificationId: e,
                           });
                 })
                 .catch((t) => {
-                    i.h.dispatch({
+                    _.h.dispatch({
                         type: "SAFETY_HUB_FETCH_CLASSIFICATION_FAILURE",
                         error: t?.body?.message ?? "Unknown error",
                         classificationId: e,
                     });
                 });
         },
-        hn: T,
-        k9: async function (e) {
-            i.h.dispatch({ type: "SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_START" });
-            let t = a.default.getSuspendedUserToken(),
-                _ = l.Rsh.SAFETY_HUB_REQUEST_SUSPENDED_AGE_VERIFICATION,
-                n = E.Bo.post({ url: _, body: { token: t, from_classification_id: e }, rejectWithError: (0, E.fT)() });
-            await n
-                .then((e) => {
-                    let { body: t } = e,
-                        { verification_request_id: _, verification_webview_url: E } = t;
-                    i.h.dispatch({
-                        type: "SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_SUCCESS",
-                        verificationRequestId: _,
-                        verificationWebviewUrl: E,
-                    });
-                })
-                .catch((e) => {
-                    i.h.dispatch({
-                        type: "SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_FAILURE",
-                        error: e?.body?.message ?? "Unknown error",
-                    });
-                });
-        },
+        hn: u,
         vN: async function e(t) {
-            i.h.dispatch({ type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_START" });
-            let _ = a.default.getSuspendedUserToken(),
-                n = r.A.getAgeCheckAttempts(),
-                A = l.Rsh.SAFETY_HUB_CHECK_SUSPENDED_AGE_VERIFICATION_V2,
-                c = E.Bo.post({ url: A, body: { token: _, requested_at: t }, rejectWithError: (0, E.fT)() });
+            _.h.dispatch({ type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_START" });
+            let n = E.default.getSuspendedUserToken(),
+                a = l.A.getAgeCheckAttempts(),
+                r = A.Rsh.SAFETY_HUB_CHECK_SUSPENDED_AGE_VERIFICATION_V2,
+                c = i.Bo.post({ url: r, body: { token: n, requested_at: t }, rejectWithError: (0, i.fT)() });
             await c
-                .then((_) => {
-                    let { body: E } = _,
-                        { status: a } = E;
-                    a === s.aC.PENDING
-                        ? n < 5
+                .then((n) => {
+                    let { body: i } = n,
+                        { status: E } = i;
+                    E === s.Je.PENDING
+                        ? a < 5
                             ? setTimeout(() => e(t), 15e3)
-                            : T()
-                        : ((a === s.aC.UNBANNED || a === s.aC.VERIFIED_OTHER_VIOLATIONS_REMAIN) && o(),
-                          i.h.dispatch({ type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_SUCCESS_V2", status: a }));
+                            : u()
+                        : ((E === s.Je.UNBANNED || E === s.Je.VERIFIED_OTHER_VIOLATIONS_REMAIN) && o(),
+                          _.h.dispatch({ type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_SUCCESS_V2", status: E }));
                 })
                 .catch((e) => {
-                    i.h.dispatch({
+                    _.h.dispatch({
                         type: "SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_FAILURE",
                         error: e?.body?.message ?? "Unknown error",
                     });

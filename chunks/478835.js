@@ -153,7 +153,6 @@ let m = {
             webviewUrl: e,
             verificationVendorName: A.XM.K_ID,
             entryPoint: d.q1.MANUAL_REVIEW,
-            shouldShowExpressiveModal: !0,
             onComplete: () => {},
             onClose: t,
         });

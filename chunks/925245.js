@@ -9813,10 +9813,6 @@ let ow = {
         let { default: e } = await Promise.all([a.e(213042), a.e(319623), a.e(121007)]).then(a.bind(a, 110744));
         return (t) => (0, r.jsx)(e, { claimRequired: !0, ...t });
     },
-    AutomatedUnderageAppealModal: async () => {
-        let { default: e } = await Promise.all([a.e(51194), a.e(909018)]).then(a.bind(a, 466702));
-        return (t) => (0, r.jsx)(e, { ...t, classificationId: "123" });
-    },
     AutomodRaidResolveModal: async () => {
         let { default: e } = await Promise.all([a.e(513221), a.e(710727), a.e(307133)]).then(a.bind(a, 580812));
         return (t) => (0, r.jsx)(e, { ...t, guildId: "123", messageId: null });

@@ -33,11 +33,11 @@ function M(e) {
     ((y = ""), (b = null), (D = !1));
 }
 let U = {
-    [o.aC.PENDING]: o.qN.LOADING,
-    [o.aC.UNBANNED]: o.qN.VERIFIED,
-    [o.aC.VERIFIED_OTHER_VIOLATIONS_REMAIN]: o.qN.VERIFIED_OTHER_VIOLATIONS_REMAIN,
-    [o.aC.UNDERAGE]: o.qN.UNDERAGE,
-    [o.aC.UNDERAGE_MANUAL_REVIEW]: o.qN.UNDERAGE_MANUAL_REVIEW,
+    [o.Je.PENDING]: o.qN.LOADING,
+    [o.Je.UNBANNED]: o.qN.VERIFIED,
+    [o.Je.VERIFIED_OTHER_VIOLATIONS_REMAIN]: o.qN.VERIFIED_OTHER_VIOLATIONS_REMAIN,
+    [o.Je.UNDERAGE]: o.qN.UNDERAGE,
+    [o.Je.UNDERAGE_MANUAL_REVIEW]: o.qN.UNDERAGE_MANUAL_REVIEW,
 };
 function w() {
     ((_ = !1),

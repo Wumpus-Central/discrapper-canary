@@ -278,8 +278,8 @@ function J(t) {
                         s.e(533015),
                         s.e(935948),
                         s.e(144989),
-                        s.e(51194),
                         s.e(637867),
+                        s.e(51194),
                         s.e(668615),
                     ]).then(s.bind(s, 163002));
                     return (e) => (0, n.jsx)(t, { classificationId: r, source: W.XN.StandingTab, ...e });
