@@ -23,8 +23,8 @@ let p = [I.Hi.AUTHENTICATION_FAILED, I.Hi.NOT_ENTITLED],
     C = null,
     O = !1,
     R = new Map(),
-    L = !1,
-    y = null;
+    y = !1,
+    L = null;
 function b() {
     let e = { queue: g, paused: S, userActions: Array.from(R) };
     s.w.set(m, e);
@@ -42,7 +42,7 @@ function D() {
             let e = c.default.getToken(),
                 t = c.default.getId();
             if (null == e) throw Error("missing user token");
-            L = !E.A.setCurrentTask(i, r, n, t, e);
+            y = !E.A.setCurrentTask(i, r, n, t, e);
         }
     }
 }
@@ -80,7 +80,7 @@ function w() {
 function G() {
     for (let e of d.Ay.getRunningDiscordApplicationIds()) o.ZT(e, e);
     let e = d.Ay.getVisibleGame();
-    return (S || null == e || e.pid === y || o.v7(), (y = null == e ? null : e.pid), !1);
+    return (S || null == e || e.pid === L || o.v7(), (L = null == e ? null : e.pid), !1);
 }
 class x extends a.Ay.Store {
     static displayName = "DispatchManagerStore";
@@ -109,7 +109,7 @@ class x extends a.Ay.Store {
         return v(e, t);
     }
     isCorruptInstallation() {
-        return L;
+        return y;
     }
 }
 let k = new x(l.h, {

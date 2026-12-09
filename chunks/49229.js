@@ -27,7 +27,7 @@ var R =
     (((i = {})[(i.SHOW_ALWAYS = 0)] = "SHOW_ALWAYS"),
     (i[(i.SHOW_ONLY_IF_ACTION_NEEDED = 1)] = "SHOW_ONLY_IF_ACTION_NEEDED"),
     i);
-function L(e, t, n) {
+function y(e, t, n) {
     let { status: i, body: r } = e,
         a = r && r.code;
     switch (i) {
@@ -62,7 +62,7 @@ function L(e, t, n) {
     }
     throw e;
 }
-function y(e) {
+function L(e) {
     e === g.eA$.PENDING_INCOMING
         ? d.Ay.fireSurveyAction(r.w.FRIEND_REQUEST_ACCEPTED)
         : e === g.eA$.NONE && d.Ay.fireSurveyAction(r.w.FRIEND_REQUEST_SENT);
@@ -81,9 +81,9 @@ let b = {
                 oldFormErrors: !0,
                 rejectWithError: (0, a.fT)(),
             });
-            return (y(c), e);
+            return (L(c), e);
         } catch (e) {
-            L(e, s, t);
+            y(e, s, t);
         }
     },
     addRelationship(e, t) {
@@ -108,10 +108,10 @@ let b = {
             .then(() => {
                 (s === g.eA$.BLOCKED && E !== g.eA$.BLOCKED
                     ? d.Ay.fireSurveyAction(r.w.USER_BLOCKED)
-                    : (null == s || s === g.eA$.FRIEND) && y(E),
+                    : (null == s || s === g.eA$.FRIEND) && L(E),
                     t?.());
             })
-            .catch((e) => (L(e, u, I.Ay.getUserTag(_)), Promise.reject(e)));
+            .catch((e) => (y(e, u, I.Ay.getUserTag(_)), Promise.reject(e)));
     },
     acceptFriendRequest: (e) =>
         b.addRelationship(e, function () {

@@ -26,8 +26,8 @@ var T = n(265422),
     C = n(652215),
     O = n(192308),
     R = n(630685),
-    L = n(272613),
-    y = n(398884),
+    y = n(272613),
+    L = n(398884),
     b = n(819638),
     D = n(723702),
     v = n(186111),
@@ -242,10 +242,10 @@ let eg = {
         binds: ["mod+shift+n"],
         comboKeysBindGlobal: !0,
         action() {
-            if ((0, O.kB)(b.fc)) L.A.updateCreateGuildModal({ slide: b.oS.JOIN_GUILD, location: "Keyboard Shortcut" });
+            if ((0, O.kB)(b.fc)) y.A.updateCreateGuildModal({ slide: b.oS.JOIN_GUILD, location: "Keyboard Shortcut" });
             else {
-                let e = !(0, y.Sn)() && (0, R.i)("guild_list_add_server");
-                L.A.openCreateGuildModal({ location: "Keyboard Shortcut", joinFirst: e });
+                let e = !(0, L.Sn)() && (0, R.i)("guild_list_add_server");
+                y.A.openCreateGuildModal({ location: "Keyboard Shortcut", joinFirst: e });
             }
         },
     },

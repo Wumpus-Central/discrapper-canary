@@ -95,7 +95,7 @@ function R(e) {
         T.moveInto(a, e, i);
     } else T.moveNextTo(a, s, i);
 }
-function L(e) {
+function y(e) {
     let { sourceIds: t, name: n } = e,
         i = t.shift();
     if (null == i) return !1;
@@ -108,7 +108,7 @@ function L(e) {
             null != t && T.moveInto(t, a, !0);
         }));
 }
-function y(e) {
+function L(e) {
     let { targetId: t, sourceIds: n, ...i } = e,
         r = T.getNode(t);
     if (null == r || r.type !== d.PJ.FOLDER) return !1;
@@ -208,8 +208,8 @@ class F extends p.A {
             GUILD_MEMBER_ADD: D,
             USER_SETTINGS_PROTO_UPDATE: O,
             GUILD_MOVE_BY_ID: R,
-            GUILD_FOLDER_CREATE_LOCAL: L,
-            GUILD_FOLDER_EDIT_LOCAL: y,
+            GUILD_FOLDER_CREATE_LOCAL: y,
+            GUILD_FOLDER_EDIT_LOCAL: L,
             GUILD_FOLDER_DELETE_LOCAL: b,
             TOGGLE_GUILD_FOLDER_EXPAND: v,
             SET_GUILD_FOLDER_EXPANDED: P,

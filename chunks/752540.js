@@ -92,8 +92,8 @@ let N = (e, t) => e.number(t),
     C = (e, t) => e.string(t),
     O = (e, t) => e.boolean(t),
     R = (e, t) => e.color(t),
-    L = (e, t) => e.enum(t),
-    y = (e, t) => e.trigger(t);
+    y = (e, t) => e.enum(t),
+    L = (e, t) => e.trigger(t);
 function b(e, t, n, i, a) {
     let s = r.useRef(a);
     r.useEffect(() => {
@@ -256,10 +256,10 @@ function U(e, t, n, i, a) {
 }
 function w(e, t, n, i, a) {
     (r.useEffect(() => {
-        let i = null == t || null == n ? null : L(t, e);
+        let i = null == t || null == n ? null : y(t, e);
         null != i && null != n && ((i.value = n), a?.());
     }, [n, a, e, t]),
-        b(t, e, L, D, i));
+        b(t, e, y, D, i));
 }
 function G(e, t, n, i, a) {
     var s, l, o, d;
@@ -271,11 +271,11 @@ function G(e, t, n, i, a) {
         let i = _.current;
         (i?.instance === t && i.value === n) ||
             ((_.current = { instance: t, value: n }),
-            ("boolean" == typeof n ? n : null != n && 0 !== n) && (y(t, e)?.trigger(), a?.()));
+            ("boolean" == typeof n ? n : null != n && 0 !== n) && (L(t, e)?.trigger(), a?.()));
     }, [n, a, e, t]),
         (s = t),
         (l = e),
-        (o = y),
+        (o = L),
         (d = r.useMemo(() => (null == i ? void 0 : () => i()), [i])),
         (c = r.useRef(d)),
         r.useEffect(() => {

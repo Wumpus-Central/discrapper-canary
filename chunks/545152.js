@@ -23,8 +23,8 @@ var i = n(284009),
     C = n(71393),
     O = n(522602),
     R = n(287809),
-    L = n(453771),
-    y = n(403362),
+    y = n(453771),
+    L = n(403362),
     b = n(292348),
     D = n(721768),
     v = n(360161),
@@ -74,14 +74,14 @@ function B(e) {
     }),
         null != r && r.length > 0
             ? (async function (e, t, n, i) {
-                  let r = (0, m.C)((0, L.o2)(n)),
+                  let r = (0, m.C)((0, y.o2)(n)),
                       a = (0, b.jS)({ location: "executeCommand.stageAttachments" });
                   function s(e) {
                       (i?.(r, e),
                           I.C1(
                               t,
                               x.t02.ENTITY_TOO_LARGE,
-                              F.intl.formatToPlainString(F.t.fxEKdS, { maxSize: (0, L.Hb)(r) }),
+                              F.intl.formatToPlainString(F.t.fxEKdS, { maxSize: (0, y.Hb)(r) }),
                           ));
                   }
                   let { totalSize: l, largestUploadedFileSize: o } = await W(e, !1);
@@ -392,7 +392,7 @@ n.d(
                                                 ? f.Ay.getCustomEmojiById(e.emojiId)
                                                 : null,
                                       )
-                                      .filter(y.Vq),
+                                      .filter(L.Vq),
                               )).length > 0 && s.h.dispatch({ type: "EMOJI_TRACK_USAGE", emojiUsed: e });
                           },
                           analytics_location: j(m),

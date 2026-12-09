@@ -57,7 +57,7 @@ var g = (((i = {})[(i.PARENT = 1)] = "PARENT"), (i[(i.CHILD = 2)] = "CHILD"), i)
         l),
     O = (((o = {}).SIDENAV = "SIDENAV"), (o.SETTINGS = "SETTINGS"), o),
     R = (((d = {})[(d.SIDENAV = 0)] = "SIDENAV"), (d[(d.SETTINGS = 1)] = "SETTINGS"), d),
-    L =
+    y =
         (((c = {})[(c.TabChange = 0)] = "TabChange"),
         (c[(c.ShowQRCodeModal = 1)] = "ShowQRCodeModal"),
         (c[(c.RevealQRCode = 2)] = "RevealQRCode"),
@@ -70,7 +70,7 @@ var g = (((i = {})[(i.PARENT = 1)] = "PARENT"), (i[(i.CHILD = 2)] = "CHILD"), i)
         (c[(c.ShareLink = 9)] = "ShareLink"),
         (c[(c.CopyLink = 10)] = "CopyLink"),
         c);
-let y = new Map([
+let L = new Map([
     [
         3,
         {
@@ -252,9 +252,9 @@ n.d(
             days: A.default.pWig18,
             date: A.default.MP3khg,
         }),
-        ly: y,
+        ly: L,
         nz: p,
-        qb: L,
+        qb: y,
         tN: I,
         u9: N,
         vW: b,

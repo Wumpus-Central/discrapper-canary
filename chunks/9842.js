@@ -123,7 +123,7 @@ function R(e) {
     let { firstMessages: t } = e;
     return null != t && g(t, (e) => m(e));
 }
-class L extends s.Ay.Store {
+class y extends s.Ay.Store {
     static displayName = "ReferencedMessageStore";
     initialize() {
         this.waitFor(_.A, u.A, o.A);
@@ -140,7 +140,7 @@ class L extends s.Ay.Store {
         return (null != e && (t = p.getCachedMessageIdsForChannel(e)), t ?? h);
     }
 }
-let y = new L(l.h, {
+let L = new y(l.h, {
     CACHE_LOADED: function (e) {
         let { messages: t } = e;
         return g(Object.values(t), (e) => g(Object.values(e), (e) => m(e)));
@@ -214,4 +214,4 @@ let y = new L(l.h, {
     CONNECTION_OPEN: O,
     LOGOUT: O,
 });
-n.d(t, {}, { A: y, a: A });
+n.d(t, {}, { A: L, a: A });

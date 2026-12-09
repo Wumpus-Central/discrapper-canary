@@ -92,15 +92,15 @@ function I(e) {
         !n)
     )
         return null;
-    let L = (0, o.Pv)(p, m),
-        y = u ?? a.current;
+    let y = (0, o.Pv)(p, m),
+        L = u ?? a.current;
     return (0, i.jsx)(o.Ow, {
         className: c.BM,
         open: n,
         dismissOnEscapeKey: !1,
         spacing: g,
-        placement: L,
-        reference: y,
+        placement: y,
+        reference: L,
         ownerDocument: O,
         autoUpdate: null != N,
         renderLayer: (e) => {

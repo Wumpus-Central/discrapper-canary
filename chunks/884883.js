@@ -39,10 +39,10 @@ let T = g(),
     C = new Set(),
     O = {},
     R = null,
-    L = null,
-    y = null;
+    y = null,
+    L = null;
 function b() {
-    return y ?? Date.now();
+    return L ?? Date.now();
 }
 function D() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
@@ -103,8 +103,8 @@ function U(e) {
     R = e;
     let n = E.A.getFriendIDs().filter((e) => !E.A.isIgnored(e)),
         i = new Set(n),
-        a = null != L && L.length === e && L.every((e) => i.has(e)) ? L : r().sampleSize(n, e);
-    ((L = a),
+        a = null != y && y.length === e && y.every((e) => i.has(e)) ? y : r().sampleSize(n, e);
+    ((y = a),
         a.forEach((e) => {
             let t = E.A.getSince(e);
             if (null != t) {
@@ -185,7 +185,7 @@ class w extends a.Ay.PersistedStore {
         return R;
     }
     getDevToolCurrentDate() {
-        return y;
+        return L;
     }
     getHighestAffinityFriendAnniversaries() {
         return Array.from(N);
@@ -236,19 +236,19 @@ let G = new w(s.h, {
     DEV_TOOLS_SET_FRIEND_ANNIVERSARY_COUNT: function (e) {
         let { total: t } = e;
         if (null == t) {
-            ((R = null), (L = null), v());
+            ((R = null), (y = null), v());
             return;
         }
         U(t);
     },
     DEV_TOOLS_RESAMPLE_FRIEND_ANNIVERSARIES: function () {
-        return null != R && ((L = null), U(R), !0);
+        return null != R && ((y = null), U(R), !0);
     },
     DEV_TOOLS_SET_CURRENT_DATE: function (e) {
         let { date: t } = e;
-        y = t;
+        L = t;
     },
     DEV_TOOLS_RESET_CURRENT_DATE: function () {
-        y = null;
+        L = null;
     },
 });

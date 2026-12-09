@@ -1,4 +1,4 @@
-n.d(t, { fO: () => y, $L: () => b, kL: () => N, cr: () => S, au: () => O, d1: () => C, io: () => R });
+n.d(t, { fO: () => L, $L: () => b, kL: () => N, cr: () => S, au: () => O, d1: () => C, io: () => R });
 var i = n(602137),
     r = n(970278),
     a = n(152007),
@@ -58,11 +58,11 @@ function O(e) {
 function R(e, t) {
     return Object.keys(r.A.getThreadsForParent(e, t)).length;
 }
-function L(e) {
+function y(e) {
     let { loaded: t, firstMessage: n } = E.A.getMessage(e);
     return t ? n : null;
 }
-function y(e) {
+function L(e) {
     let { channelId: t, sessionId: n } = e,
         i = o.A.getChannel(t);
     return null != i && i.isForumLikeChannel()
@@ -94,7 +94,7 @@ function b(e) {
     let u = o.A.getChannel(c.parent_id);
     return null != u && u.isForumLikeChannel()
         ? {
-              ...y({ channelId: u.id, sessionId: d }),
+              ...L({ channelId: u.id, sessionId: d }),
               thread_approximate_member_count: s.A.getMemberCount(r),
               thread_approximate_message_count: l.A.getCount(r),
               thread_archived: c.threadMetadata?.archived === !0,
@@ -103,8 +103,8 @@ function b(e) {
               thread_approximate_creation_date: _.default.extractTimestamp(r),
               forum_post_id: c.id,
               forum_post_first_message_id: _.default.castChannelIdAsMessageId(c.id),
-              forum_post_num_reactions: null == (t = L(c.id)) ? 0 : t.reactions.reduce((e, t) => e + t.count, 0),
-              forum_post_num_unique_reactions: null == (n = L(c.id)) ? 0 : n.reactions.length,
+              forum_post_num_reactions: null == (t = y(c.id)) ? 0 : t.reactions.reduce((e, t) => e + t.count, 0),
+              forum_post_num_unique_reactions: null == (n = y(c.id)) ? 0 : n.reactions.length,
               forum_post_applied_tag_ids: (function (e) {
                   let t = o.A.getChannel(e);
                   if (null == t) return [];
@@ -119,7 +119,7 @@ function b(e) {
               forum_post_is_unread: f.A.getReadStateSnapshotAnalytics(c.id)?.hasUnreads,
               forum_post_is_following: a.A.hasJoined(c.id),
               forum_post_attachment_mimetypes:
-                  null == (i = L(c.id)) ? [] : i.attachments.map((e) => e.content_type ?? "unknown"),
+                  null == (i = y(c.id)) ? [] : i.attachments.map((e) => e.content_type ?? "unknown"),
           }
         : null;
 }

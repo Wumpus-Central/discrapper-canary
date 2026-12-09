@@ -22,8 +22,8 @@ var i = n(477900),
     C = n(120246),
     O = n(495867),
     R = n(287809),
-    L = n(977997),
-    y = n(129230),
+    y = n(977997),
+    L = n(129230),
     b = n(927578),
     D = n(796774),
     v = n(209932),
@@ -47,7 +47,7 @@ let V = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -9, className: B.D7
                 (0, U.p)(t);
             }, [t]);
         (0, o.Ay)(() => {
-            y.default.track(x.HAw.PREMIUM_UPSELL_VIEWED, {
+            L.default.track(x.HAw.PREMIUM_UPSELL_VIEWED, {
                 type: k.e.SOUNDBOARD_QUICK_ACCESS_PICKER_UPSELL,
                 location_stack: d,
                 sku_id: b.Ay.getSkuIdForPremiumType(k.PremiumTypes.TIER_2),
@@ -99,12 +99,12 @@ n.d(
                     onNitroSoundsTakeoverViewClick: T,
                 } = e,
                 { analyticsLocations: S } = (0, m.Ay)(p.A.SOUNDBOARD_QUICK_ACCESS_POPOUT),
-                { sounds: y, hasLockedSound: b, isFetching: U } = (0, P.A)({ channel: a, currentGuildId: o }),
+                { sounds: L, hasLockedSound: b, isFetching: U } = (0, P.A)({ channel: a, currentGuildId: o }),
                 x = (0, d.bG)([O.A], () => O.A.getMediaSessionId()),
                 k = (0, d.bG)([v.A], () => v.A.getFavorites().size),
                 V =
                     ((t = (0, d.bG)([R.default], () => R.default.getCurrentUser())),
-                    (n = (0, d.bG)([L.A], () => L.A.getVoiceState(o, t?.id ?? ""))),
+                    (n = (0, d.bG)([y.A], () => y.A.getVoiceState(o, t?.id ?? ""))),
                     n?.selfDeaf !== !0 && n?.mute !== !0 && n?.suppress !== !0),
                 H = null != T,
                 Y = b && !H,
@@ -161,7 +161,7 @@ n.d(
                                     U
                                         ? (0, i.jsx)(W, {})
                                         : (0, i.jsx)(w.A, {
-                                              sounds: y,
+                                              sounds: L,
                                               channel: a,
                                               isInteractive: V,
                                               analyticsLocations: S,

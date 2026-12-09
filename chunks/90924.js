@@ -13,27 +13,27 @@ var i = n(567243),
     _ = n(596344),
     h = n(290863),
     y = n(287809),
-    f = n(977997),
-    g = n(927813),
+    g = n(977997),
+    f = n(927813),
     A = n(562153),
     I = n(257120),
     v = n(998218),
     E = n(636401),
     S = n(574165),
-    w = n(448875),
-    C = n(639621),
+    C = n(448875),
+    w = n(639621),
     b = n(613057),
     O = n(652215);
 let T = v.A.toURLSafe(window.GLOBAL_ENV.API_ENDPOINT)?.host ?? "localhost",
-    L = (function () {
+    N = (function () {
         let e = T.split(":")[0];
         if (!e.includes(".")) return e;
         let t = e.split("."),
             n = t[t.length - 1];
         return /^\d+$/.test(n) ? e : t.slice(-2).join(".");
     })(),
-    N = RegExp(`^${I.A.escape("https://")}(?:[a-z]+\\.)?(${I.A.escape(L)}|discordapp.com|discord.com)$`),
-    R = +g.A.Millis.MINUTE,
+    L = RegExp(`^${I.A.escape("https://")}(?:[a-z]+\\.)?(${I.A.escape(N)}|discordapp.com|discord.com)$`),
+    R = +f.A.Millis.MINUTE,
     k = {};
 function D(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
@@ -52,7 +52,7 @@ function j(e, t, n) {
         volume: m.Ay.getLocalVolume(c.id),
         pan: m.Ay.getLocalPan(c.id),
         voice_state: { mute: i, deaf: o, self_mute: r, self_deaf: l, suppress: a },
-        user: (0, C.A)(c),
+        user: (0, w.A)(c),
     };
 }
 function V(e) {
@@ -114,7 +114,7 @@ n.d(
             return e.id;
         },
         Gc: function (e, t) {
-            return { type: e, user: (0, C.A)(t), presence: { status: h.A.getStatus(t.id, null), activity: null } };
+            return { type: e, user: (0, w.A)(t), presence: { status: h.A.getStatus(t.id, null), activity: null } };
         },
         IR: function (e) {
             let t;
@@ -128,7 +128,7 @@ n.d(
             }
             return (
                 (window.location.hostname === t && "localhost" === t) ||
-                (null == e.match("staging") && !!(N.test(e) && N.test(n)))
+                (null == e.match("staging") && !!(L.test(e) && L.test(n)))
             );
         },
         LP: function (e, t) {
@@ -195,9 +195,9 @@ n.d(
                 Promise.all(i).then(() => {
                     let n =
                             (!e.isNSFW() || y.default.getCurrentUser()?.nsfwAllowed === !0) && t
-                                ? _.A.getMessages(e.id).toArray().map(w.Z)
+                                ? _.A.getMessages(e.id).toArray().map(C.Z)
                                 : [],
-                        i = Object.values(f.A.getVoiceStatesForChannel(e.id)).map((t) => j(o, e.id, t));
+                        i = Object.values(g.A.getVoiceStatesForChannel(e.id)).map((t) => j(o, e.id, t));
                     return {
                         id: e.id,
                         name: e.name,

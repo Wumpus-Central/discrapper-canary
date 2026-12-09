@@ -23,10 +23,10 @@ let p = 15 * _.A.Millis.MINUTE,
     C = +_.A.Millis.DAY,
     O = 10 * _.A.Millis.MINUTE,
     R = 60 * _.A.Millis.MINUTE;
-function L() {
+function y() {
     return E.isPlatformEmbedded && (0, E.uF)();
 }
-class y extends a.A {
+class L extends a.A {
     _checkIntervalNativeHeap = null;
     _checkIntervalPA = null;
     _checkIntervalV8 = null;
@@ -40,7 +40,7 @@ class y extends a.A {
     actions = { POST_CONNECTION_OPEN: () => this.handlePostConnectionOpen() };
     _initialize() {}
     _terminate() {
-        L() &&
+        y() &&
             (clearInterval(this._checkIntervalNativeHeap),
             (this._checkIntervalNativeHeap = null),
             clearInterval(this._checkIntervalPA),
@@ -55,7 +55,7 @@ class y extends a.A {
             A.A.stopCPUProfiling());
     }
     handlePostConnectionOpen() {
-        if (!L()) return;
+        if (!y()) return;
         let e = s.A.app.getReleaseChannel();
         ("development" !== e && "canary" !== e && (this._supportedNativeChannel = !1),
             clearInterval(this._checkIntervalNativeHeap),
@@ -339,5 +339,5 @@ class y extends a.A {
             }, 11e3));
     }
 }
-let b = new y();
+let b = new L();
 n.d(t, {}, { A: b });

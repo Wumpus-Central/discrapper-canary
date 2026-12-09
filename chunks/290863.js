@@ -39,7 +39,7 @@ function R(e) {
             return 0;
     }
 }
-function L(e, t) {
+function y(e, t) {
     var n, i;
     return (
         R(t) - R(e) ||
@@ -47,14 +47,14 @@ function L(e, t) {
         (t.created_at ?? 0) - (e.created_at ?? 0)
     );
 }
-function y(e) {
+function L(e) {
     if (0 === e.length) return e;
     let t = [],
         n = [];
     for (let i of e) i.type !== l.$.PLAYING || (0, _.$_)(i) ? t.push(i) : n.push(i);
     if (n.length <= 1) return e;
-    let i = [...n].sort(L)[0];
-    return [...t, i].sort(L);
+    let i = [...n].sort(y)[0];
+    return [...t, i].sort(y);
 }
 let b = new WeakMap();
 function D(e) {
@@ -63,7 +63,7 @@ function D(e) {
     return (null == t && ((t = e.filter((e) => !(0, _.$_)(e))), b.set(e, t)), t);
 }
 function v(e, t) {
-    ((g[e] = t), (T[e] = y(t)));
+    ((g[e] = t), (T[e] = L(t)));
 }
 function P(e) {
     if ((delete m[e], delete g[e], delete T[e], delete S[e], delete N[e], null == p[e])) return;
@@ -122,7 +122,7 @@ function w(e) {
     }
     if (d) c[t] = { status: i, clientStatus: a, activities: I, hiddenActivities: I, processedAtTimestamp: o };
     else {
-        let e = s.length > 1 ? [...s].sort(L) : s,
+        let e = s.length > 1 ? [...s].sort(y) : s,
             n = M(l ?? []),
             d = c[t];
         ((s = null != d && r()(d.activities, e) ? d.activities : e),
@@ -149,7 +149,7 @@ function G(e) {
     }
     if (o) d[t] = { status: i, clientStatus: r, activities: I, hiddenActivities: I, processedAtTimestamp: l };
     else {
-        let e = a.length > 1 ? [...a].sort(L) : a,
+        let e = a.length > 1 ? [...a].sort(y) : a,
             n = M(s ?? []);
         d[t] = { status: i, clientStatus: r, activities: e, hiddenActivities: n, processedAtTimestamp: l };
     }
@@ -169,7 +169,7 @@ class F extends o.Ay.Store {
         this.waitFor(A.default, f.default);
     }
     setCurrentUserOnConnectionOpen(e, t) {
-        ((m[A.default.getId()] = e), v(A.default.getId(), [...t].sort(L)));
+        ((m[A.default.getId()] = e), v(A.default.getId(), [...t].sort(y)));
     }
     getStatus(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
@@ -183,7 +183,7 @@ class F extends o.Ay.Store {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
         if (null == t) return D(T[e] ?? I);
         let n = O(e, t);
-        return null == n || null == n.activities ? I : D(y(n.activities));
+        return null == n || null == n.activities ? I : D(L(n.activities));
     }
     getUnfilteredActivities(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
@@ -435,7 +435,7 @@ let B = new F(d.h, {
     SELF_PRESENCE_STORE_UPDATE: function (e) {
         let t = A.default.getId();
         if (m[t] === e.status && g[t] === e.activities && S[t] === e.hiddenActivities) return !1;
-        ((m[t] = e.status), v(t, [...e.activities].sort(L)), (S[t] = [...e.hiddenActivities].sort(L)), delete C[t]);
+        ((m[t] = e.status), v(t, [...e.activities].sort(y)), (S[t] = [...e.hiddenActivities].sort(y)), delete C[t]);
     },
 });
-n.d(t, {}, { A: B, m: L });
+n.d(t, {}, { A: B, m: y });

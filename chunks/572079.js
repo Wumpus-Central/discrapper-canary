@@ -79,8 +79,8 @@ function I(e) {
         O = t === f.pe.TIER_2 && null != C && [f.PremiumTypes.TIER_0, f.PremiumTypes.TIER_1].includes(C),
         R = null != n && null != N && N?.planId !== n;
     (O || R) && (S = s.intl.string(s.t.IJI7yk));
-    let L = null != p && (0, _.Nc)(p);
-    if (!((null != p && p.status !== h.Dmq.ACCOUNT_HOLD && !(0, d.m1)(p.planId) && !O && !R && void 0 === m) || L))
+    let y = null != p && (0, _.Nc)(p);
+    if (!((null != p && p.status !== h.Dmq.ACCOUNT_HOLD && !(0, d.m1)(p.planId) && !O && !R && void 0 === m) || y))
         return { buttonText: r ?? S };
     {
         let e = (function (e) {
@@ -102,7 +102,7 @@ function I(e) {
                         : null == o && null != r && r === f.PremiumTypes.TIER_2 && (n = s.intl.string(s.t.jXaaRk)),
                 { disabledButtonText: t, disabledButtonTooltipText: n }
             );
-        })({ ctaSubscriptionSkuId: t, currentPremiumType: C, isSwitchingDisabled: L, subscription: p });
+        })({ ctaSubscriptionSkuId: t, currentPremiumType: C, isSwitchingDisabled: y, subscription: p });
         return {
             buttonText: e.disabledButtonText ?? r ?? S,
             buttonTooltipText: e.disabledButtonTooltipText,

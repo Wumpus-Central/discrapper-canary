@@ -175,8 +175,8 @@ class T extends a.A {
             CONNECTION_OPEN_SUPPLEMENTAL: N,
             GUILD_DELETE: b,
             LOGIN_SUCCESS: D,
-            THREAD_DELETE: y,
-            THREAD_UPDATE: L,
+            THREAD_DELETE: L,
+            THREAD_UPDATE: y,
         });
     }
     initialize() {
@@ -302,10 +302,10 @@ function O(e) {
 function R(e) {
     T.deleteChannel(e.channel.id);
 }
-function L(e) {
+function y(e) {
     C(e.channel);
 }
-function y(e) {
+function L(e) {
     T.deleteChannel(e.channel.id);
 }
 function b(e) {

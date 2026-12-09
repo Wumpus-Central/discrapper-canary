@@ -1,38 +1,38 @@
-var i = n(855986),
-    r = n(73153),
-    a = n(951178);
-let c = [],
-    o = c,
-    s = "unattempted";
-function l(t) {
-    return "guild" === t.install_scope && t.supported_surfaces?.includes(a.q7.PROFILE_WIDGET) === !0;
+var r = n(855986),
+    s = n(73153),
+    c = n(951178);
+let i = [],
+    u = i,
+    E = "unattempted";
+function _(t) {
+    return "guild" === t.install_scope && t.supported_surfaces?.includes(c.q7.PROFILE_WIDGET) === !0;
 }
-class u extends i.Ay.Store {
+class o extends r.Ay.Store {
     static displayName = "ConjureServerWidgetStore";
     getProjects() {
-        return o;
+        return u;
     }
     getProject(t) {
-        return o.find((e) => e.application_id === t);
+        return u.find((e) => e.application_id === t);
     }
     getFetchState() {
-        return s;
+        return E;
     }
 }
-let d = new u(r.h, {
+let a = new o(s.h, {
     CONJURE_SERVER_PROFILE_WIDGETS_FETCH_START: function () {
-        s = "loading";
+        E = "loading";
     },
     CONJURE_SERVER_PROFILE_WIDGETS_FETCH_SUCCESS: function (t) {
         let { projects: e } = t,
-            n = e.filter(l);
-        ((o = 0 === n.length ? c : n), (s = "success"));
+            n = e.filter(_);
+        ((u = 0 === n.length ? i : n), (E = "success"));
     },
     CONJURE_SERVER_PROFILE_WIDGETS_FETCH_FAIL: function () {
-        s = "error";
+        E = "error";
     },
     LOGOUT: function () {
-        ((o = c), (s = "unattempted"));
+        ((u = i), (E = "unattempted"));
     },
 });
-n.d(e, {}, { A: d });
+n.d(e, {}, { A: a });

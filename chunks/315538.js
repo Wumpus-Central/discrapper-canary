@@ -33,8 +33,8 @@ var N = n(135598),
     C = n(930125),
     O = n(390248),
     R = n(457699),
-    L = n(811602),
-    y = n(282108);
+    y = n(811602),
+    L = n(282108);
 n(961440);
 var b = n(652215),
     D = n(355097);
@@ -59,8 +59,8 @@ function U(e, t) {
                 if (t === O.VL.UPDATE) {
                     let t = e.attachments ?? [],
                         n = e.embeds ?? [],
-                        i = t.filter((e) => (0, y.gh)(L.kn.EXPLICIT, { type: C.D.Attachment, media: e })),
-                        r = n.filter((e) => (0, y.gh)(L.kn.EXPLICIT, { type: C.D.Embed, media: e }));
+                        i = t.filter((e) => (0, L.gh)(y.kn.EXPLICIT, { type: C.D.Attachment, media: e })),
+                        r = n.filter((e) => (0, L.gh)(y.kn.EXPLICIT, { type: C.D.Embed, media: e }));
                     (0, O.Kl)({
                         messageId: e.id,
                         channelId: e.channel_id,
@@ -94,8 +94,8 @@ function G(e) {
 function x(e, t) {
     let { forceBatchScan: n = !1, jitter: i = !1 } = t ?? {},
         r = t?.isMessageUpdate
-            ? e.filter((e) => (0, y.s9)(e) && (0, y.mS)(e)).filter(G)
-            : e.filter((e) => (0, y.s9)(e)).filter(G);
+            ? e.filter((e) => (0, L.s9)(e) && (0, L.mS)(e)).filter(G)
+            : e.filter((e) => (0, L.s9)(e)).filter(G);
     r.forEach((e) => {
         let t = P(e);
         null == v[t] &&
@@ -107,7 +107,7 @@ function x(e, t) {
                         if (U(e, O.VL.TIMEOUT)) {
                             let t = h.A.getMessage(e.channel_id, e.id);
                             if (null != t) {
-                                let { attachmentIds: n, embedIds: i } = (0, y.M)(t);
+                                let { attachmentIds: n, embedIds: i } = (0, L.M)(t);
                                 (0, O.gm)({ channelId: e.channel_id, messageId: e.id, attachmentIds: n, embedIds: i });
                             }
                             o.h.dispatch({
@@ -156,7 +156,7 @@ function k(e) {
                     }));
             let i = e.attachments?.length ?? 0,
                 r = e.embeds?.length ?? 0,
-                { attachmentIds: a, embedIds: s } = (0, y.M)(e),
+                { attachmentIds: a, embedIds: s } = (0, L.M)(e),
                 l = t[e.channel_id];
             ((l.numOfAttachments += i),
                 (l.numOfEmbeds += r),
@@ -166,19 +166,19 @@ function k(e) {
             ((o.numOfAttachments += i),
                 (o.numOfEmbeds += r),
                 (o.numOfExplicitAttachments =
-                    e.attachments?.filter((e) => (0, y.gh)(L.kn.EXPLICIT, { type: C.D.Attachment, media: e })).length ??
+                    e.attachments?.filter((e) => (0, L.gh)(y.kn.EXPLICIT, { type: C.D.Attachment, media: e })).length ??
                     0),
                 (o.numOfExplicitEmbeds =
-                    e.embeds?.filter((e) => (0, y.gh)(L.kn.EXPLICIT, { type: C.D.Embed, media: e })).length ?? 0),
+                    e.embeds?.filter((e) => (0, L.gh)(y.kn.EXPLICIT, { type: C.D.Embed, media: e })).length ?? 0),
                 (o.numOfGoreAttachments =
-                    e.attachments?.filter((e) => (0, y.gh)(L.kn.GORE, { type: C.D.Attachment, media: e })).length ?? 0),
+                    e.attachments?.filter((e) => (0, L.gh)(y.kn.GORE, { type: C.D.Attachment, media: e })).length ?? 0),
                 (o.numOfGoreEmbeds =
-                    e.embeds?.filter((e) => (0, y.gh)(L.kn.GORE, { type: C.D.Embed, media: e })).length ?? 0),
+                    e.embeds?.filter((e) => (0, L.gh)(y.kn.GORE, { type: C.D.Embed, media: e })).length ?? 0),
                 (o.numOfSelfHarmAttachments =
-                    e.attachments?.filter((e) => (0, y.gh)(L.kn.SELF_HARM, { type: C.D.Attachment, media: e }))
+                    e.attachments?.filter((e) => (0, L.gh)(y.kn.SELF_HARM, { type: C.D.Attachment, media: e }))
                         .length ?? 0),
                 (o.numOfSelfHarmEmbeds =
-                    e.embeds?.filter((e) => (0, y.gh)(L.kn.SELF_HARM, { type: C.D.Embed, media: e })).length ?? 0));
+                    e.embeds?.filter((e) => (0, L.gh)(y.kn.SELF_HARM, { type: C.D.Embed, media: e })).length ?? 0));
         }),
         { channelLookup: t, messageLookup: n }
     );
@@ -195,7 +195,7 @@ function F(e, t) {
             attributesByMessageId: c,
         } = ((n = e.filter((e) => {
             let t = S(e),
-                n = 0 !== (0, y.Fg)(e);
+                n = 0 !== (0, L.Fg)(e);
             return t && n;
         })),
         (i = e
@@ -205,14 +205,14 @@ function F(e, t) {
                     "referenced_message" in e &&
                     null != e.referenced_message &&
                     S(e.referenced_message) &&
-                    0 !== (0, y.Fg)(e.referenced_message)
+                    0 !== (0, L.Fg)(e.referenced_message)
                 )
                     return e.referenced_message;
             })
             .filter(function (e) {
                 return null != e;
             })).length > 0 && (n = [...n, ...i]),
-        (a = (r = s()(n, (e, t) => e.id === t.id && e.channel_id === t.channel_id)).filter((e) => (0, y.mS)(e))),
+        (a = (r = s()(n, (e, t) => e.id === t.id && e.channel_id === t.channel_id)).filter((e) => (0, L.mS)(e))),
         {
             messagesPendingScan: a,
             attributesByMessageId: (l = k(r)).messageLookup,
@@ -252,17 +252,17 @@ function B(e) {
     if (
         null == t.channel_id ||
         null == t.id ||
-        (0, y.nx)(t).authorId === E.default.getId() ||
+        (0, L.nx)(t).authorId === E.default.getId() ||
         (null == t.embeds && null == t.attachments && !(0, O.aY)(t)) ||
         (t.embeds?.length === 0 && t.attachments?.length === 0 && !(0, O.aY)(t))
     )
         return !1;
-    if (!(0, y.mS)(t)) {
+    if (!(0, L.mS)(t)) {
         let e =
             h.A.getMessage(t.channel_id, t.id) ??
             R.A.getMessage(t.id, t.channel_id) ??
             _.A.getMessage(t.channel_id, t.id)?.message;
-        null == e || (0, y.mS)((0, c.IU)(e, t)) || U(e, O.VL.UPDATE);
+        null == e || (0, L.mS)((0, c.IU)(e, t)) || U(e, O.VL.UPDATE);
     }
     let n = I.Ay.getChannelId(),
         i = A.Ay.getCurrentSidebarChannelId(n);
@@ -272,7 +272,7 @@ function B(e) {
 }
 function V(e) {
     let { channelId: t, message: n, optimistic: i, isPushNotification: r } = e;
-    if (i || r || null == t || (0, y.nx)(n).authorId === E.default.getId()) return !1;
+    if (i || r || null == t || (0, L.nx)(n).authorId === E.default.getId()) return !1;
     let a = I.Ay.getChannelId(),
         s = A.Ay.getCurrentSidebarChannelId(a),
         l = t === a || t === s,
@@ -358,7 +358,7 @@ function Q(e) {
                     messagesPendingScan: l,
                     attributesByChannelId: o,
                     attributesByMessageId: d,
-                } = ((t = e.filter((e) => S(e) && 0 !== (0, y.Fg)(e))),
+                } = ((t = e.filter((e) => S(e) && 0 !== (0, L.Fg)(e))),
                 (n = e
                     .map((e) => {
                         if (b.sl8.has(e.type) && null != e.messageReference) {
@@ -367,7 +367,7 @@ function Q(e) {
                                 t.state === _.a.LOADED &&
                                 null != t.message &&
                                 S(t.message) &&
-                                0 !== (0, y.Fg)(t.message)
+                                0 !== (0, L.Fg)(t.message)
                             )
                                 return t.message;
                         }
@@ -376,7 +376,7 @@ function Q(e) {
                         return null != e;
                     })).length > 0 && (t = [...t, ...n]),
                 (r = (i = s()(t, (e, t) => e.id === t.id && e.channel_id === t.channel_id)).filter((e) =>
-                    (0, y.mS)(e),
+                    (0, L.mS)(e),
                 )),
                 {
                     messagesPendingScan: r,

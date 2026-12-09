@@ -117,7 +117,7 @@ class R extends i.Ay.Store {
         );
     }
 }
-let L = new R(r.h, {
+let y = new R(r.h, {
     CONNECTION_OPEN: S,
     OVERLAY_INITIALIZE: S,
     CACHE_LOADED_LAZY: S,
@@ -146,4 +146,4 @@ let L = new R(r.h, {
         p.add(t);
     },
 });
-n.d(t, {}, { A: L });
+n.d(t, {}, { A: y });

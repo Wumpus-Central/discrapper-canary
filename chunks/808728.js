@@ -23,8 +23,8 @@ let N = "SELECTABLE",
     C = "VOCAL",
     O = null,
     R = {},
-    L = {},
     y = {},
+    L = {},
     b = null,
     D = {},
     v = {
@@ -43,7 +43,7 @@ function G(e, t) {
     return n - i;
 }
 function x() {
-    ((R = {}), (D = {}), (L = {}), (y = {}), null != O && k(O));
+    ((R = {}), (D = {}), (y = {}), (L = {}), null != O && k(O));
 }
 function k(e) {
     var t, n;
@@ -93,7 +93,7 @@ function k(e) {
         s[N].sort(G),
         s[C].sort(G),
         s[S.rbe.GUILD_CATEGORY].sort(G),
-        (i = L[(t = s).id] = {}),
+        (i = y[(t = s).id] = {}),
         (a = {}),
         t[N].forEach((e) => {
             let { channel: t } = e,
@@ -112,8 +112,8 @@ function k(e) {
             for (let { channel: t } of a) if (H(e, t)) return !0;
             return !1;
         })(T.default.getCurrentUser(), n)
-            ? delete y[n]
-            : (y[n] = !0),
+            ? delete L[n]
+            : (L[n] = !0),
         s
     );
 }
@@ -203,7 +203,7 @@ class Y extends s.Ay.Store {
         return this.getSelectableChannelIds(e).includes(t);
     }
     hasElevatedPermissions(e) {
-        return y[e] || !1;
+        return L[e] || !1;
     }
     hasChannels(e) {
         return this.getChannels(e).count > 0;
@@ -212,7 +212,7 @@ class Y extends s.Ay.Store {
         return this.getChannels(e)[S.rbe.GUILD_CATEGORY].length > 1;
     }
     getTextChannelNameDisambiguations(e) {
-        return null != e ? (L[e] ?? U) : U;
+        return null != e ? (y[e] ?? U) : U;
     }
 }
 let K = new Y(l.h, {
@@ -231,7 +231,7 @@ let K = new Y(l.h, {
         let {
             guild: { id: t },
         } = e;
-        return (delete R[t], delete L[t], delete y[t], delete D[t], !0);
+        return (delete R[t], delete y[t], delete L[t], delete D[t], !0);
     },
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e;

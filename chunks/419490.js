@@ -28,8 +28,8 @@ let I = "default",
     C = null,
     O = 0,
     R = new WeakMap(),
-    L = new Map(),
     y = new Map(),
+    L = new Map(),
     b = new Map(),
     D = new Map(),
     v = new Map(),
@@ -75,14 +75,14 @@ function K() {
 }
 function $(e, t, n) {
     (O++,
-        L.has(e.id) || L.set(e.id, (null != t ? R.get(t) : null) ?? O),
+        y.has(e.id) || y.set(e.id, (null != t ? R.get(t) : null) ?? O),
         null == t || (n(t), t.hasClips && (null == M || M.startedAt <= t.startedAt) && (M = t)));
 }
 function z(e) {
     return (null != e.processGame ? [e.id, e.processGame.id] : [e.id]).filter((t) => null != t || null == e.id);
 }
 function X(e) {
-    return Math.max(0, ...z(e).map((e) => y.get(e) ?? 0));
+    return Math.max(0, ...z(e).map((e) => L.get(e) ?? 0));
 }
 function q(e, t) {
     let n = !1;
@@ -285,7 +285,7 @@ class J extends r.Ay.DeviceSettingsStore {
         if (n?.revision === O) return n.clipIds;
         let i = z(t.game),
             r = Object.values(m)
-                .filter((e) => i.includes(e.applicationId) && (L.get(e.id) ?? 0) > t.after)
+                .filter((e) => i.includes(e.applicationId) && (y.get(e.id) ?? 0) > t.after)
                 .map((e) => e.id);
         return (D.set(t.game.pid, { revision: O, clipIds: r }), r);
     }
@@ -366,7 +366,7 @@ let Z = new J(a.h, {
             }),
             D.delete(t.pid),
             n))
-                L.has(e.id) || L.set(e.id, ++O);
+                y.has(e.id) || y.set(e.id, ++O);
         },
         CLIPS_DISMISS_QUICK_BAR: function (e) {
             let { pid: t } = e,
@@ -428,7 +428,7 @@ let Z = new J(a.h, {
             Y.hasClips = Object.keys(m).length > 0;
         },
         CLIPS_DELETE_CLIP: function (e) {
-            (O++, L.delete(e.id));
+            (O++, y.delete(e.id));
             let t = m[e.id];
             for (let t of K()) t.removeClip(e.id);
             (delete m[e.id],
@@ -529,7 +529,7 @@ let Z = new J(a.h, {
             let i = v;
             for (let [e, n] of ((v = new Map()), b))
                 if (!t.some((t) => t.pid === e)) {
-                    for (let e of z(n.game)) y.set(e, ++O);
+                    for (let e of z(n.game)) L.set(e, ++O);
                     (v.set(e, n), b.delete(e));
                 }
             for (let e of t) {
@@ -585,8 +585,8 @@ let Z = new J(a.h, {
             (b.clear(),
                 D.clear(),
                 v.clear(),
-                y.clear(),
                 L.clear(),
+                y.clear(),
                 (R = new WeakMap()),
                 O++,
                 F.clear(),

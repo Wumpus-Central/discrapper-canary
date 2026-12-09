@@ -51,12 +51,12 @@ let N = (0, h.mj)({
 var C = n(917445),
     O = n(799704),
     R = n(596344),
-    L = n(309010),
-    y = n(780788),
+    y = n(309010),
+    L = n(780788),
     b = n(818348);
 let D = new Set();
 function v(e, t) {
-    let n = (0, y.Ay)(e);
+    let n = (0, L.Ay)(e);
     null != n &&
         0 !== n.length &&
         n.forEach((e) => {
@@ -227,7 +227,7 @@ class U extends i.A {
         for (let i of t.keys()) n.has(i, !1) || this.setMessageInvites(e, i, D);
     }
     refreshInviteSubscriptions = () => {
-        let e = L.Ay.getChannelId(),
+        let e = y.Ay.getChannelId(),
             t = null == e ? null : O.Ay.getCurrentSidebarChannelId(e),
             n = new Set([e, t]);
         for (let [e, t] of this.channelInvites)
@@ -300,7 +300,7 @@ class U extends i.A {
                 },
             }),
             this.stores.set(R.A, this.refreshInviteSubscriptions),
-            this.stores.set(L.Ay, this.refreshInviteSubscriptions),
+            this.stores.set(y.Ay, this.refreshInviteSubscriptions),
             this.stores.set(O.Ay, this.refreshInviteSubscriptions));
     }
     _terminate() {

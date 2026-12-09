@@ -1,19 +1,19 @@
-t.d(n, { A: () => y });
-var l = t(858899),
-    i = t(582128),
-    u = t(738604),
-    a = t(258576),
-    r = t(792996),
-    s = t(373540),
-    c = t(477900),
-    o = t(404938),
-    d = t(771871),
-    f = t(192308);
+n.d(t, { A: () => A });
+var l = n(858899),
+    i = n(582128),
+    u = n(738604),
+    a = n(258576),
+    r = n(792996),
+    s = n(373540),
+    o = n(477900),
+    c = n(404938),
+    d = n(771871),
+    f = n(192308);
 function p(e) {
-    let { options: n, onDone: t, transitionState: l, onClose: u } = e,
-        [s, f] = i.useState(n.selected_destination_id),
+    let { options: t, onDone: n, transitionState: l, onClose: u } = e,
+        [s, f] = i.useState(t.selected_destination_id),
         p = r.intl.string(a.default.lJrOGW);
-    return (0, c.jsx)(o.a, {
+    return (0, o.jsx)(c.a, {
         transitionState: l,
         onClose: u,
         title: p,
@@ -24,27 +24,27 @@ function p(e) {
                 text: r.intl.string(a.default.zh1Izp),
                 variant: "primary",
                 onClick: () => {
-                    (t(s), u());
+                    (n(s), u());
                 },
             },
         ],
-        children: (0, c.jsx)(d.z, {
+        children: (0, o.jsx)(d.z, {
             label: p,
-            options: n.destinations.map((e) => {
-                let { id: n, label: t } = e;
-                return { name: t, value: n };
+            options: t.destinations.map((e) => {
+                let { id: t, label: n } = e;
+                return { name: n, value: t };
             }),
             value: s,
             onChange: f,
         }),
     });
 }
-var h = t(962998),
-    g = t(855986),
-    v = t(722701);
-function m(e) {
-    let { projectId: n, ...t } = e,
-        l = (0, g.bG)([v.A], () => v.A.getSafetyRecheck(n), [n]),
+var g = n(962998),
+    v = n(855986),
+    m = n(722701);
+function h(e) {
+    let { projectId: t, ...n } = e,
+        l = (0, v.bG)([m.A], () => m.A.getSafetyRecheck(t), [t]),
         i = (function (e) {
             switch (e?.status) {
                 case void 0:
@@ -70,9 +70,9 @@ function m(e) {
             l?.status === "cleared"
                 ? { title: r.intl.string(a.default.vVnbEq), body: r.intl.string(a.default["qY/RLI"]) }
                 : { title: r.intl.string(a.default.ebqlWe), body: r.intl.string(a.default.UOr0cK) },
-        s = { text: r.intl.string(r.t.BddRzS), onClick: t.onClose };
-    return (0, c.jsx)(o.a, {
-        ...t,
+        s = { text: r.intl.string(r.t.BddRzS), onClick: n.onClose };
+    return (0, o.jsx)(c.a, {
+        ...n,
         title: u.title,
         subtitle: u.body,
         notice:
@@ -86,49 +86,49 @@ function m(e) {
                           text: r.intl.string(a.default["nmwy0/"]),
                           variant: "primary",
                           loading: l?.status === "pending",
-                          onClick: () => (0, h.zu)(n),
+                          onClick: () => (0, g.zu)(t),
                       },
                   ],
     });
 }
-let C = {
+let y = {
     showPublishBlocked: s.A,
     showSafetyHold: function (e) {
-        ((0, h.$N)(e), (0, f.qf)((n) => (0, c.jsx)(m, { ...n, projectId: e })));
+        ((0, g.$N)(e), (0, f.qf)((t) => (0, o.jsx)(h, { ...t, projectId: e })));
     },
     promptPublishDestination: function (e) {
-        return new Promise((n) => {
-            let t = null;
+        return new Promise((t) => {
+            let n = null;
             (0, f.qf)(
-                (n) =>
-                    (0, c.jsx)(p, {
-                        ...n,
+                (t) =>
+                    (0, o.jsx)(p, {
+                        ...t,
                         options: e,
                         onDone: (e) => {
-                            t = e;
+                            n = e;
                         },
                     }),
-                { onCloseCallback: () => n(t) },
+                { onCloseCallback: () => t(n) },
             );
         });
     },
     showError: (e) => (0, l.P0)({ text: e, variant: "critical" }),
     showConfirmation: (e) => (0, l.P0)({ text: e, variant: "success" }),
 };
-function y(e, n, t) {
-    let l, s, c, o;
+function A(e, t, n) {
+    let l, s, o, c;
     return (
-        (l = i.useMemo(() => ({ guildId: n, platform: C, busy: t }), [n, C, t])),
+        (l = i.useMemo(() => ({ guildId: t, platform: y, busy: n }), [t, y, n])),
         (s = (0, u.Ay)(e, l)),
-        (o = "up_to_date" === (c = s?.state ?? "hidden") || "auto_synced" === c),
+        (c = "up_to_date" === (o = s?.state ?? "hidden") || "auto_synced" === o),
         {
             publishOptions: l,
             publish: s,
-            state: c,
-            variant: o ? "secondary" : "primary",
-            text: o ? r.intl.string(a.default.kAfbEN) : (s?.label ?? r.intl.string(a.default["120EFN"])),
-            indicator: "publishing" === c ? "publishing" : "action_needed" === c ? "unpublished" : null,
-            hint: s?.failure ?? ("auto_synced" === c ? r.intl.string(a.default.W4LzCY) : null),
+            state: o,
+            variant: c ? "secondary" : "primary",
+            text: c ? r.intl.string(a.default.kAfbEN) : (s?.label ?? r.intl.string(a.default["120EFN"])),
+            indicator: "publishing" === o ? "publishing" : "action_needed" === o ? "unpublished" : null,
+            hint: s?.failure ?? ("auto_synced" === o ? r.intl.string(a.default.W4LzCY) : null),
             pendingChanges: null != s && (s.isUpdate || s.status?.publishState === "not_live"),
         }
     );

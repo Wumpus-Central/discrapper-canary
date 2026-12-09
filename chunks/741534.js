@@ -2,10 +2,10 @@
     XH: () => T,
     UI: () => C,
     CD: () => S,
-    wd: () => L,
+    wd: () => y,
     am: () => D,
     Wn: () => R,
-    Tu: () => y,
+    Tu: () => L,
     vP: () => b,
     un: () => v,
     pT: () => P,
@@ -146,7 +146,7 @@ function R(e) {
         has_unread_indicator: u,
     });
 }
-function L(e) {
+function y(e) {
     if (
         !(function (e) {
             let { performanceAnalyticsEnabled: t } = h.getConfig({ location: e });
@@ -182,7 +182,7 @@ function L(e) {
             time_to_fetch_ms: c,
         });
 }
-function y(e) {
+function L(e) {
     var t;
     let {
         guildId: n,

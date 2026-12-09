@@ -549,10 +549,10 @@ let C = r.memo(function (e) {
                       }),
             [n, t, a, A],
         ),
-        L = r.useCallback(() => {
+        y = r.useCallback(() => {
             O(!0);
         }, []),
-        y = r.useCallback(() => {
+        L = r.useCallback(() => {
             O(!1);
         }, []),
         b = r.useCallback(
@@ -576,8 +576,8 @@ let C = r.memo(function (e) {
                       onMove: d,
                       onResize: c,
                       onHeightChange: b,
-                      onDragStart: L,
-                      onDragEnd: y,
+                      onDragStart: y,
+                      onDragEnd: L,
                       maxX: l,
                       maxY: o,
                       width: a,

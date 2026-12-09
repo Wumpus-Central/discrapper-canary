@@ -34,8 +34,8 @@ var i = n(477900),
     C = n(708988),
     O = n(192308),
     R = n(73153),
-    L = n(830215),
-    y = n(803306),
+    y = n(830215),
+    L = n(803306),
     b = n(736653),
     D = n(573648),
     v = n(149468),
@@ -186,7 +186,7 @@ var eT = n(214947),
     eC = n(625903),
     eO = n(975571),
     eR = n(441945);
-function eL(e) {
+function ey(e) {
     let t,
         { application: n, accountScopes: r } = e,
         a = [],
@@ -240,12 +240,12 @@ function eL(e) {
                   null != t ? (0, i.jsx)(T.D, { variant: "heading-xs/medium", className: eR.a9, children: t }) : null,
                   a.map((e, t) => {
                       let { icon: n, text: r } = e;
-                      return (0, i.jsx)(ey, { icon: n, text: r }, t);
+                      return (0, i.jsx)(eL, { icon: n, text: r }, t);
                   }),
               ],
           });
 }
-function ey(e) {
+function eL(e) {
     let { icon: t, text: n } = e;
     return (0, i.jsxs)("div", {
         className: eR.f_,
@@ -1088,13 +1088,13 @@ function te(e) {
         ef = (0, l.zy)(),
         eh = (0, f.bG)([V.A], () => V.A.hasLoadedExperiments);
     r.useEffect(() => {
-        $.default.isAuthenticated() && !eh && L.A.getExperiments();
+        $.default.isAuthenticated() && !eh && y.A.getExperiments();
     }, [eh]);
     let [eI, ep] = r.useState(null),
         [eg, eT] = r.useState(null),
         [eS, eN] = r.useState(null),
         [eC, eO] = r.useState(!1),
-        [eR, ey] = r.useState(!1),
+        [eR, eL] = r.useState(!1),
         eb = eI?.guilds,
         [eD, ev] = r.useState(U ?? null),
         [eP, eM] = r.useState(x ?? null),
@@ -1129,7 +1129,7 @@ function te(e) {
         let e = $.default.getAnalyticsToken();
         null != e
             ? R.h.dispatch({ type: "SET_ANALYTICS_TOKEN", analyticsToken: e, userId: $.default.getId() })
-            : (0, y.rQ)({ withAnalyticsToken: !0 }).catch(et.tEg);
+            : (0, L.rQ)({ withAnalyticsToken: !0 }).catch(et.tEg);
     }),
         r.useEffect(() => {
             if (!e5.current && null == ed) {
@@ -1292,7 +1292,7 @@ function te(e) {
                     : ts();
         }, [tt, ts, eQ, e2, eY, eI, eS]));
     let td = r.useCallback((e) => {
-            e && ey(!0);
+            e && eL(!0);
         }, []),
         tc = (0, o.K)(td);
     if (eS instanceof Error)
@@ -1364,7 +1364,7 @@ function te(e) {
                             connectedAccount: ex,
                             applicationName: eI.application.name,
                         }),
-                    (0, i.jsx)(eL, { application: eI.application, accountScopes: eZ }),
+                    (0, i.jsx)(ey, { application: eI.application, accountScopes: eZ }),
                     (0, i.jsx)(eU, {
                         application: eI.application,
                         accountScopes: eZ,

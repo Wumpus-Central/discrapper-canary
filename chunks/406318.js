@@ -107,7 +107,7 @@ class C {
 }
 var O = n(230959);
 let R = 3 * _.A.Millis.SECOND;
-class L {
+class y {
     guildId;
     lastRefreshTimestamp = 0;
     lastCursorTimestamp = Date.now();
@@ -395,14 +395,14 @@ class L {
         return (t.delete(e), this.updateSearchState({ selectedRoleIds: t }));
     }
 }
-var y = n(70738),
+var L = n(70738),
     b = n(166233),
     D = n(11541);
 n(652215);
 let v = !1,
     P = {};
 function M(e) {
-    return (null == P[e] && (P[e] = new L(e)), P[e]);
+    return (null == P[e] && (P[e] = new y(e)), P[e]);
 }
 function U(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
@@ -690,8 +690,8 @@ let F = new k(r.h, {
             {
                 totalResultsCount: a,
                 elasticSearchCursor: {
-                    before: (0, y.vf)({ joinedAt: t?.member?.joined_at, userId: t?.member?.user.id ?? "" }),
-                    after: (0, y.vf)({ joinedAt: n?.member?.joined_at, userId: n?.member?.user.id ?? "" }),
+                    before: (0, L.vf)({ joinedAt: t?.member?.joined_at, userId: t?.member?.user.id ?? "" }),
+                    after: (0, L.vf)({ joinedAt: n?.member?.joined_at, userId: n?.member?.user.id ?? "" }),
                 },
             },
             !1,

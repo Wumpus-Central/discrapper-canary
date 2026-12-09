@@ -42,10 +42,10 @@ function R(e, t) {
     let n = (0, c.gW)(e, t);
     return h[n] ?? I[n];
 }
-function L() {
+function y() {
     return { ...I, ...h };
 }
-class y extends s.Ay.Store {
+class L extends s.Ay.Store {
     static displayName = "LibraryApplicationStore";
     initialize() {
         this.waitFor(u.default);
@@ -59,17 +59,17 @@ class y extends s.Ay.Store {
         let t;
         return (
             (e = (e) => !e.isHidden()),
-            Object.keys((t = L())).forEach((n) => {
+            Object.keys((t = y())).forEach((n) => {
                 e(t[n]) || delete t[n];
             }),
             t
         );
     }
     getAllLibraryApplications() {
-        return L();
+        return y();
     }
     hasLibraryApplication() {
-        return Object.keys(L()).length > 0;
+        return Object.keys(y()).length > 0;
     }
     hasApplication(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
@@ -89,7 +89,7 @@ class y extends s.Ay.Store {
                 r = h[i] ?? I[i];
             if (null != r && (0, c.XZ)(r) && (t || !r.isHidden())) return r;
         }
-        let i = L();
+        let i = y();
         for (let n in i)
             if (i[n].id === e) {
                 let e = i[n];
@@ -106,7 +106,7 @@ class y extends s.Ay.Store {
         return f;
     }
     get entitledBranchIds() {
-        return r()(L())
+        return r()(y())
             .values()
             .filter((e) => (0, c.XZ)(e))
             .map((e) => e.branchId)
@@ -121,7 +121,7 @@ class y extends s.Ay.Store {
         });
     }
 }
-let b = new y(o.h, {
+let b = new L(o.h, {
     LOGOUT: function () {
         f = !1;
     },

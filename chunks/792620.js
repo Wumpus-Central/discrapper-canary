@@ -63,7 +63,7 @@ function O(e) {
 function R(e, t) {
     return e > 0 ? (0, i.floor)(Math.min(t / e, 1), 4) : 0;
 }
-function L(e) {
+function y(e) {
     let { quest: t, taskType: n, includeTaskTypes: s = r.o.ALL } = e,
         d = t.config.taskConfigV2,
         c = n ?? Object.values(d.tasks).filter((e) => s.has(e.type))[0]?.type,
@@ -113,7 +113,7 @@ function L(e) {
         applications: f,
     };
 }
-function y(e) {
+function L(e) {
     let t = e.taskConfigV2.tasks[r.n.WATCH_VIDEO],
         n = e.taskConfigV2.tasks[r.n.WATCH_VIDEO_ON_MOBILE];
     return null != t && null != n ? t : (n ?? t ?? null);
@@ -179,7 +179,7 @@ n.d(
                 taskType: r.n.WATCH_VIDEO_ON_MOBILE,
             };
         },
-        Xi: y,
+        Xi: L,
         YL: C,
         Yh: function (e, t) {
             var n, i;
@@ -187,7 +187,7 @@ n.d(
                 ((n = e),
                 (i = t),
                 u(n)
-                    ? L({ quest: n, taskType: r.n.ACHIEVEMENT_IN_PLATFORM })
+                    ? y({ quest: n, taskType: r.n.ACHIEVEMENT_IN_PLATFORM })
                     : f(n)
                       ? {
                             progressSeconds: 0,
@@ -219,20 +219,20 @@ n.d(
                                   var i;
                                   let a = ((i = e.eventName), r.o.ALL.has(i) ? i : null);
                                   if (null == a || !n?.has(a)) continue;
-                                  let s = L({ quest: t, taskType: a, includeTaskTypes: n });
+                                  let s = y({ quest: t, taskType: a, includeTaskTypes: n });
                                   if (null != s) return s;
                               }
-                              return L({ quest: t, includeTaskTypes: n });
+                              return y({ quest: t, includeTaskTypes: n });
                           })({ quest: n, includeTaskTypes: i ?? (C(n) ? r.o.CONSOLE : r.o.ALL) })
                         : m(n)
-                          ? L({ quest: n, taskType: y(n.config)?.type })
+                          ? y({ quest: n, taskType: L(n.config)?.type })
                           : E(n)
-                            ? L({ quest: n, taskType: r.n.PLAY_ON_DESKTOP })
+                            ? y({ quest: n, taskType: r.n.PLAY_ON_DESKTOP })
                             : _(n)
-                              ? L({ quest: n, taskType: r.n.PLAY_ACTIVITY })
-                              : L({ quest: n, taskType: r.n.STREAM_ON_DESKTOP }));
+                              ? y({ quest: n, taskType: r.n.PLAY_ACTIVITY })
+                              : y({ quest: n, taskType: r.n.STREAM_ON_DESKTOP }));
             if (null != a) return a;
-            let l = L({ quest: e });
+            let l = y({ quest: e });
             return null != l
                 ? l
                 : {

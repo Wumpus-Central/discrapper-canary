@@ -151,8 +151,8 @@ class R {
         return { reach: s(this.reach.intervals), speaking: s(this.speaking.intervals), triggeredAtMs: n };
     }
 }
-var L = n(489496),
-    y = n(31048),
+var y = n(489496),
+    L = n(31048),
     b = n(997649),
     D = n(73153),
     v = n(311043),
@@ -211,7 +211,7 @@ class W extends l.A {
     currentSessionGameKey = null;
     pendingSessionGameKey = null;
     constructor() {
-        (super(), (this.timeline = new T(H(), y.l)));
+        (super(), (this.timeline = new T(H(), L.l)));
     }
     actions = {
         CLIPS_SIGNAL_CREATED: (e) => this.handleClipsSignalCreated(e.signal, e.timestamp),
@@ -241,7 +241,7 @@ class W extends l.A {
             null == e ||
             E.A.getChannel(e)?.isGuildStageVoice() === !0
         ) {
-            (this.participationActive && this.participation?.deactivate((0, y.l)()), (this.participationActive = !1));
+            (this.participationActive && this.participation?.deactivate((0, L.l)()), (this.participationActive = !1));
             return;
         }
         ((this.participationActive = !0), (this.participation ??= new R()));
@@ -258,7 +258,7 @@ class W extends l.A {
                 allowsVoiceRecording: (e) => g.Ay.isVoiceRecordingAllowedForUser(e),
             },
             (e) => I.A.isSpeaking(e),
-            (0, y.l)(),
+            (0, L.l)(),
             H(),
         );
     }
@@ -343,7 +343,7 @@ class W extends l.A {
     }
     calculateWindowedAutoclipRequest(e) {
         let t = e.endMs - e.startMs <= 3e4 ? (e.startMs + e.endMs + 3e4) / 2 : e.endMs,
-            n = Math.max(Math.min(t + 15e3, e.startMs + 6e4), t, (0, y.l)()),
+            n = Math.max(Math.min(t + 15e3, e.startMs + 6e4), t, (0, L.l)()),
             i = n - 6e4;
         return {
             startMs: Math.round(i),
@@ -388,7 +388,7 @@ class W extends l.A {
         );
     }
     process(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : (0, y.l)(),
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : (0, L.l)(),
             n = (0, S.A)(e);
         if (null != n)
             switch (((e = n), this.timeline.add({ signal: e, timestamp: t }), e.type)) {
@@ -407,8 +407,8 @@ class W extends l.A {
                         n =
                             null != (i = e.clipWindow ?? null)
                                 ? this.calculateWindowedAutoclipRequest(i)
-                                : this.calculateAutoclipRequest(Math.max((0, y.l)(), t + 1e4));
-                    } else n = this.calculateAutoclipRequest((0, y.l)() + 1e4);
+                                : this.calculateAutoclipRequest(Math.max((0, L.l)(), t + 1e4));
+                    } else n = this.calculateAutoclipRequest((0, L.l)() + 1e4);
                     if (
                         this.scheduledClips.some(
                             (e) =>
@@ -463,7 +463,7 @@ class W extends l.A {
             r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
             a = g.Ay.getActiveClipsSession();
         if (i && !this.canScheduleClipCandidate(e, a)) return;
-        let l = (0, y.l)(),
+        let l = (0, L.l)(),
             o = n?.endMs != null ? n.endMs : l,
             d = n?.startMs != null ? n.startMs : o - Number(g.Ay.getSettings().clipsLength),
             c = {
@@ -488,11 +488,11 @@ class W extends l.A {
                     (V.GU.info(
                         `decider: scheduled timeout fired \u{2014} saving clip (signal=${e.type}, finalRequest=${JSON.stringify(l)})`,
                     ),
-                        await (0, L.yd)({
+                        await (0, y.yd)({
                             clipMethod: e.type === V.Gy.MANUAL ? "manual" : "auto",
                             request: l,
                             timeline: [...this.timeline.read(l.startMs, l.endMs)],
-                            decision: { signal: e, timestamp: (0, y.l)() },
+                            decision: { signal: e, timestamp: (0, L.l)() },
                             isCandidate: i,
                             session: a,
                             decisionSignals: s,
@@ -502,7 +502,7 @@ class W extends l.A {
                                           (this.updateParticipation(),
                                               (n = this.participation?.capture(
                                                   c.startMs,
-                                                  (0, y.l)(),
+                                                  (0, L.l)(),
                                                   t,
                                                   _.default.getId(),
                                                   (e) => g.Ay.isVoiceRecordingAllowedForUser(e),
@@ -625,7 +625,7 @@ class W extends l.A {
     debugCreateRankableLaughterClip() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _.default.getId(),
             t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1e4,
-            n = (0, y.l)(),
+            n = (0, L.l)(),
             i = this.decisionSignals.audioModelDataPerUser[e];
         if (null != i) {
             for (let e of i.laughterData) e.timestamp_ms >= n - t && (e.value = 1);

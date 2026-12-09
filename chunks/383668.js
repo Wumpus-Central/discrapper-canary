@@ -2,8 +2,8 @@ t.d(l, { A: () => g });
 var n = t(477900);
 t(582128);
 var a = t(834730),
-    i = t(908492);
-let r = RegExp(
+    r = t(908492);
+let i = RegExp(
         "^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+(?:com|org|net|gov|edu|io|dev|app|gg|co|ai|me|tv|xyz|info|us|uk|de|fr|jp|ca|au)(?:/[^\\s?#]*)?$",
         "i",
     ),
@@ -15,7 +15,7 @@ function d(e) {
         t = e.slice(l.length),
         n = o.exec(t)?.[0] ?? "",
         a = t.slice(0, t.length - n.length);
-    return r.test(a) ? `${l}[${a}](https://${a})${n}` : e;
+    return i.test(a) ? `${l}[${a}](https://${a})${n}` : e;
 }
 let c = /(`[^`]*`|\[[^\]]*\]\((?:[^()]|\([^()]*\))*\)|<[^>\s]+>)/g,
     f = /\bhttps?:\/\/[^\s<]+/gi,
@@ -26,12 +26,12 @@ function v(e, l) {
     return e.split(l).length - 1;
 }
 function g(e) {
-    let { text: l, variant: t, color: r, shortLinks: u = !1 } = e;
+    let { text: l, variant: t, color: i, shortLinks: u = !1 } = e;
     return (0, n.jsx)(a.E, {
         variant: t,
-        color: r,
+        color: i,
         selectable: !0,
-        children: (0, i.U)(
+        children: (0, r.U)(
             (u
                 ? l
                       .split(c)

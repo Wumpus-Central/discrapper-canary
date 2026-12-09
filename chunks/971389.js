@@ -23,8 +23,8 @@ var i,
     C = n(31717),
     O = n(596344),
     R = n(101392),
-    L = n(927813),
-    y = n(661191),
+    y = n(927813),
+    L = n(661191),
     b = n(292348),
     D = n(268761),
     v = n(406704),
@@ -99,7 +99,7 @@ function H(e) {
                 O = "" !== e ? e : G.intl.string(G.t["7Xm5QI"]);
             }
             let R = (0, D.Gl)(t),
-                L = N.A.getChannel(y.default.castMessageIdAsChannelId(n)),
+                y = N.A.getChannel(L.default.castMessageIdAsChannelId(n)),
                 b = await Y(t, [], void 0, () => {
                     let e = null != n ? U.Rsh.CHANNEL_MESSAGE_THREADS(t.id, n) : U.Rsh.CHANNEL_THREADS(t.id);
                     return s.Bo.post({
@@ -117,7 +117,7 @@ function H(e) {
                         rejectWithError: (0, s.fT)(),
                     });
                 });
-            (b !== L &&
+            (b !== y &&
                 (c.A.clearDraft(t.id, C.C.ThreadSettings),
                 c.A.clearDraft(t.id, C.C.FirstThreadMessage),
                 o?.(b),
@@ -164,16 +164,16 @@ function W(e) {
                 N,
                 O,
                 R,
-                L = 0,
-                [y, v] = (0, T.Ay)(e);
-            y && ((e = v), (L = (0, a.UI)(L, U.pr7.SUPPRESS_NOTIFICATIONS)));
+                y = 0,
+                [L, v] = (0, T.Ay)(e);
+            L && ((e = v), (y = (0, a.UI)(y, U.pr7.SUPPRESS_NOTIFICATIONS)));
             let P = (0, D.Gl)(t, null),
                 M = U.Rsh.CHANNEL_THREADS(t.id) + "?use_nested_fields=true",
                 G = {
                     name: n,
                     auto_archive_duration: P,
                     applied_tags: i,
-                    message: { content: e, sticker_ids: r, flags: 0 !== L ? L : void 0 },
+                    message: { content: e, sticker_ids: r, flags: 0 !== y ? y : void 0 },
                 },
                 x =
                     null != u
@@ -265,7 +265,7 @@ async function Y(e, t, i, r) {
                     type: "SLOWMODE_SET_COOLDOWN",
                     channelId: e.id,
                     slowmodeType: R.R.CreateThread,
-                    cooldownMs: t * L.A.Millis.SECOND,
+                    cooldownMs: t * y.A.Millis.SECOND,
                 });
         } else if (429 === r.status)
             d.A.show({

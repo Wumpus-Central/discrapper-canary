@@ -72,24 +72,24 @@ function R(e) {
         .replace(/^_+|_+$/g, "")
         .slice(0, 48);
 }
-class L extends Error {
+class y extends Error {
     classification;
     key;
     shouldReport;
     source;
     cause;
     constructor(e, t) {
-        let n = L.classify(t);
-        (super(L.getMessage(n)),
+        let n = y.classify(t);
+        (super(y.getMessage(n)),
             (this.classification = n),
             (this.source = e),
-            (this.key = L.getKeyFor(this.classification)),
+            (this.key = y.getKeyFor(this.classification)),
             (this.shouldReport = this.getShouldReport()),
             (this.cause = t instanceof Error ? t : void 0),
             (this.name = `${_[e.site]}Error[${this.key}]`));
     }
     static report(e, t, n) {
-        let i = new L(e, t),
+        let i = new y(e, t),
             r = i.getSentryOptions(n),
             a = { fingerprint: r.fingerprint, tags: r.tags, ...(u ? { extra: r.extra } : {}) };
         return (
@@ -128,7 +128,7 @@ class L extends Error {
             }
             case "billing_error": {
                 let { code: t, status: n } = e.error,
-                    i = L.getBillingErrorFieldNames(e.error);
+                    i = y.getBillingErrorFieldNames(e.error);
                 if (i.length > 0) return `BillingError (field error: ${i.join(", ")})`;
                 return t > 0 ? `BillingError (code: ${t})` : `BillingError${null != n ? ` (HTTP ${n})` : ""}`;
             }
@@ -136,7 +136,7 @@ class L extends Error {
                 return `Stripe Wallet Exception (code: ${e.error.code})`;
             default: {
                 let t = T(e.error, "message");
-                return null != t && "" !== t ? t : L.getKeyFor(e);
+                return null != t && "" !== t ? t : y.getKeyFor(e);
             }
         }
     }
@@ -144,7 +144,7 @@ class L extends Error {
         switch (e.shape) {
             case "billing_error": {
                 let { error: t } = e,
-                    n = L.getBillingErrorFieldNames(t);
+                    n = y.getBillingErrorFieldNames(t);
                 if (n.length > 0) return `field_error:${n.join("+")}`;
                 if (t.code > 0) return String(t.code);
                 if (null != t.status) return `http_${t.status}`;
@@ -174,12 +174,12 @@ class L extends Error {
     }
     getShouldReport() {
         let { classification: e } = this;
-        if (L.isClosedCaptcha(e.error)) return !1;
+        if (y.isClosedCaptcha(e.error)) return !1;
         switch (e.shape) {
             case "billing_error": {
                 let { error: t } = e;
                 if (t.code === r.Ay.ErrorCodes.INVALID_PAYMENT_SOURCE) return !1;
-                if (L.getBillingErrorFieldNames(t).some((e) => !h.has(e))) return !0;
+                if (y.getBillingErrorFieldNames(t).some((e) => !h.has(e))) return !0;
                 return !(0, l.gr)(t);
             }
             case "stripe_error": {
@@ -230,7 +230,7 @@ class L extends Error {
             case "billing_error":
                 return {
                     error_code: String(e.error.code),
-                    has_field_error: String(L.getBillingErrorFieldNames(e.error).length > 0),
+                    has_field_error: String(y.getBillingErrorFieldNames(e.error).length > 0),
                     http_status: null != e.error.status ? String(e.error.status) : null,
                 };
             case "stripe_error":
@@ -260,7 +260,7 @@ class L extends Error {
             case "billing_error": {
                 let { code: t, status: n, message: i } = e.error;
                 return {
-                    raw_error: O({ code: t, status: n, message: i, fields: L.getBillingErrorFieldNames(e.error) }),
+                    raw_error: O({ code: t, status: n, message: i, fields: y.getBillingErrorFieldNames(e.error) }),
                 };
             }
             case "stripe_error": {
@@ -326,4 +326,4 @@ class L extends Error {
         };
     }
 }
-n.d(t, {}, { r: L });
+n.d(t, {}, { r: y });

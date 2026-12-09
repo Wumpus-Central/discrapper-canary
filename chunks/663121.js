@@ -31,7 +31,7 @@ n.d(
                     sizeBounds: O,
                     mountRef: R,
                 } = e,
-                L = {
+                y = {
                     position: T,
                     width: S,
                     aspectRatio: N,
@@ -40,8 +40,8 @@ n.d(
                     maxX: window.innerWidth,
                     maxY: window.innerHeight,
                 },
-                [y, b] = r.useState(L);
-            g || (0, a.isEqual)(y, L) || b(L);
+                [L, b] = r.useState(y);
+            g || (0, a.isEqual)(L, y) || b(y);
             let D = r.useRef(null),
                 [v, P] = r.useState(null);
             return (0, i.jsx)(A.S8, {
@@ -49,19 +49,19 @@ n.d(
                 id: t,
                 dragHandleSelector: "[data-media-pip-drag]",
                 controlsInset: E.Di,
-                position: y.position,
+                position: L.position,
                 hidden: !m,
-                maxX: y.maxX,
-                maxY: y.maxY,
+                maxX: L.maxX,
+                maxY: L.maxY,
                 edgeOffsetTop: 80,
                 edgeOffsetBottom: 132,
                 edgeOffsetLeft: 80,
                 edgeOffsetRight: 80,
-                width: y.width,
-                aspectRatio: y.aspectRatio,
-                fixedHeight: y.fixedHeight,
+                width: L.width,
+                aspectRatio: L.aspectRatio,
+                fixedHeight: L.fixedHeight,
                 roundCorners: !0,
-                resizeConfig: { minWidth: y.sizeBounds.minWidth, maxWidth: y.sizeBounds.maxWidth, allowOvershoot: !1 },
+                resizeConfig: { minWidth: L.sizeBounds.minWidth, maxWidth: L.sizeBounds.maxWidth, allowOvershoot: !1 },
                 onResizeEnd: (e) => (0, _.CS)((0, E.LI)(e, O)),
                 onDragStart: () => P(T),
                 onDragSettle: () => P(null),

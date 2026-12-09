@@ -1,4 +1,4 @@
-n.d(t, { so: () => y, t_: () => b, mj: () => L, NV: () => D, mD: () => v });
+n.d(t, { so: () => L, t_: () => b, mj: () => y, NV: () => D, mD: () => v });
 var i,
     r = n(24898),
     a = n(253400),
@@ -135,7 +135,7 @@ let p = { stable: 0.05, ptb: 1, canary: 1, development: 1 },
     C = null,
     O = null,
     R = null;
-function L() {
+function y() {
     if (!(0, s.ri)(r.Ay)) return;
     let e = (0, u.T)(),
         t = r.Ay.getMediaEngine(),
@@ -163,11 +163,11 @@ function L() {
               })())
             : !1 !== R && (I.GU.info(`clips v3 ml flag set ml=false (was ${R})`), t.setClipsV3MLEnabled(!1), (R = !1)));
 }
-function y() {
+function L() {
     return (0, s.ri)(r.Ay)
         ? null != g
             ? g
-            : (L(),
+            : (y(),
               (g = (async () => {
                   try {
                       await a.Ay.ensureModule("discord_clips");

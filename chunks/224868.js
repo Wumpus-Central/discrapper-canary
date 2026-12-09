@@ -73,24 +73,24 @@ function S(e, t, n, m) {
         case "#":
             let O;
             var R = e,
-                L = t;
-            if (null == L) break;
+                y = t;
+            if (null == y) break;
             O =
                 R.length > 3 && '"' === R[1] && '"' === R[R.length - 1]
                     ? (0, i.LG)(R.slice(2, R.length - 1))
                     : R.slice(1);
-            let y = d.A.getTextChannelNameDisambiguations(L);
-            for (let e of p.default.keys(y))
-                if (y[e].name === O) return { type: "channelMention", channelId: e, children: [{ text: "" }] };
+            let L = d.A.getTextChannelNameDisambiguations(y);
+            for (let e of p.default.keys(L))
+                if (L[e].name === O) return { type: "channelMention", channelId: e, children: [{ text: "" }] };
             for (let e of h.L3)
                 if (e !== d.I) {
-                    for (let { channel: t } of d.A.getChannels(L)[e])
+                    for (let { channel: t } of d.A.getChannels(y)[e])
                         if ((0, i.m1)(t, f.default, A.A) === O) {
                             if (t.isCategory() && !E.A.can(g.xBc.VIEW_CHANNEL, t)) continue;
                             return { type: "channelMention", channelId: t.id, children: [{ text: "" }] };
                         }
                 }
-            let b = l.A.getActiveJoinedThreadsForGuild(L);
+            let b = l.A.getActiveJoinedThreadsForGuild(y);
             for (let e of p.default.keys(b))
                 for (let t of p.default.keys(b[e])) {
                     let { channel: n } = b[e][t];

@@ -35,9 +35,9 @@ n.d(
                 t.isThread() &&
                     (await u.A.unarchiveThreadIfNecessary(t.id),
                     c.A.hasJoined(t.id) || (await u.A.joinThread(t, "Join Voice")));
-                let L = s.default.getRemoteSessionId(),
-                    y = A.A.getVoiceStateForSession(_.default.getId(), L),
-                    b = y?.channelId === t.id || E.Ay.getChannelId() === A.A.getCurrentClientVoiceChannelId(t.guild_id),
+                let y = s.default.getRemoteSessionId(),
+                    L = A.A.getVoiceStateForSession(_.default.getId(), y),
+                    b = L?.channelId === t.id || E.Ay.getChannelId() === A.A.getCurrentClientVoiceChannelId(t.guild_id),
                     D = d.A.getBlockedUsersForVoiceChannel(t.id),
                     v = d.A.getIgnoredUsersForVoiceChannel(t.id);
                 return ((0, o.oE)(new Set([...D, ...v])) && (C = !0), C || T || m || (!(D.size > 0) && !(v.size > 0)))

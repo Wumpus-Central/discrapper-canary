@@ -17,8 +17,8 @@ var c = n(855986),
     C = n(24898),
     O = n(576705),
     R = n(495867),
-    L = n(309010),
-    y = n(977997),
+    y = n(309010),
+    L = n(977997),
     b = n(652215),
     D = n(55010);
 let v = null,
@@ -52,7 +52,7 @@ function k(e, t) {
 function F(e) {
     if (k(e.streamType, e.channelId)) return !0;
     let t = S.A.getBasicChannel(e.channelId);
-    return null != t && (0, f.eo)(t, y.A, N.A, O.A, _.default)[0];
+    return null != t && (0, f.eo)(t, L.A, N.A, O.A, _.default)[0];
 }
 U();
 class B extends c.Ay.PersistedStore {
@@ -60,7 +60,7 @@ class B extends c.Ay.PersistedStore {
     static persistKey = "ApplicationStreamingStore";
     initialize(e) {
         (this.syncWith([O.A], () => !0),
-            this.waitFor(T.default, S.A, O.A, R.A, E.Ay, L.Ay),
+            this.waitFor(T.default, S.A, O.A, R.A, E.Ay, y.Ay),
             e?.selfStreamParticipantsHidden !== void 0 && Object.assign(P, e?.selfStreamParticipantsHidden));
     }
     getState() {
@@ -87,7 +87,7 @@ class B extends c.Ay.PersistedStore {
         return this.getActiveStreamForStreamKey(t) ?? null;
     }
     getCurrentUserActiveStream() {
-        let e = L.Ay.getVoiceChannelId(),
+        let e = y.Ay.getVoiceChannelId(),
             t = S.A.getChannel(e);
         return null == t ? null : this.getActiveStreamForUser(T.default.getId(), t.getGuildId());
     }
@@ -101,7 +101,7 @@ class B extends c.Ay.PersistedStore {
             : (this.getAllActiveStreams().find((t) => t.ownerId === e) ?? null);
     }
     getStreamerActiveStreamMetadata() {
-        let e = L.Ay.getVoiceChannelId(),
+        let e = y.Ay.getVoiceChannelId(),
             t = S.A.getChannel(e);
         if (null == t) return null;
         let n = this.getActiveStreamForUser(T.default.getId(), t.getGuildId());

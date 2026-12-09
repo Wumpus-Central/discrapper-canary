@@ -72,10 +72,10 @@ function R(e) {
     let C = e.app_transaction_ids;
     return (void 0 !== C && ((e.appTransactionIds = C), delete e.app_transaction_ids), e);
 }
-function L(e) {
+function y(e) {
     return e.id !== p.default.getId();
 }
-function y(e) {
+function L(e) {
     let t,
         n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         i = T[e.id],
@@ -130,30 +130,30 @@ function v(e, t) {
     if (e?.users == null) return !1;
     for (let n in e.users) {
         let i = e.users[n];
-        L(i) && y(i, t);
+        y(i) && L(i, t);
     }
 }
 function P(e, t) {
-    (null != e.author && "SENDING" !== e.state && L(e.author) && y(e.author, t),
+    (null != e.author && "SENDING" !== e.state && y(e.author) && L(e.author, t),
         e.mentions?.forEach((e) => {
-            L(e) && y(e, t);
+            y(e) && L(e, t);
         }),
-        e.interaction?.user != null && L(e.interaction?.user) && y(e.interaction.user, t),
+        e.interaction?.user != null && y(e.interaction?.user) && L(e.interaction.user, t),
         e.attachments?.forEach((e) => {
             e.clip_participants?.forEach((e) => {
-                L(e) && y(e, t);
+                y(e) && L(e, t);
             });
         }),
         v(e.resolved, t),
-        e.interaction_metadata?.user != null && L(e.interaction_metadata.user) && y(e.interaction_metadata.user, t),
-        null != e.actor && L(e.actor) && y(e.actor, t),
+        e.interaction_metadata?.user != null && y(e.interaction_metadata.user) && L(e.interaction_metadata.user, t),
+        null != e.actor && y(e.actor) && L(e.actor, t),
         null != e.message_snapshots &&
             e.message_snapshots.forEach((e) => {
-                (e.moderator_report?.reported_member?.user != null && y(e.moderator_report.reported_member.user, t),
+                (e.moderator_report?.reported_member?.user != null && L(e.moderator_report.reported_member.user, t),
                     e.moderator_report?.reporting_member?.user != null &&
-                        y(e.moderator_report.reporting_member.user, t),
+                        L(e.moderator_report.reporting_member.user, t),
                     Object.values(e.message?.resolved?.users ?? {}).forEach((e) => {
-                        L(e) && y(e, t);
+                        y(e) && L(e, t);
                     }));
             }));
 }
@@ -161,9 +161,9 @@ function M(e) {
     let { user: t, users: n, guilds: i } = e;
     (delete t.premium,
         delete t.banner_color,
-        y(t),
+        L(t),
         n.forEach((e) => {
-            y(e);
+            L(e);
         }),
         i.forEach((e) => {
             e.members.forEach((t) => {
@@ -188,7 +188,7 @@ function U(e) {
     }),
         n?.forEach((e) => {
             e.rawRecipients?.forEach((e) => {
-                y(e);
+                L(e);
             });
         }));
 }
@@ -200,25 +200,25 @@ function G(e) {
 }
 function x(e) {
     let { user: t } = e;
-    if (!L(t)) return !1;
-    y(t);
+    if (!y(t)) return !1;
+    L(t);
 }
 function k(e) {
     let { userId: t, restrictedSchedule: n } = e;
-    return y({ id: t, restricted_schedule: n });
+    return L({ id: t, restricted_schedule: n });
 }
 function F(e) {
     let { userProfile: t } = e;
-    if (!L(t.user)) return !1;
-    y(t.user);
+    if (!y(t.user)) return !1;
+    L(t.user);
 }
 function B(e) {
     let { user: t } = e;
-    y(t);
+    L(t);
 }
 function V(e) {
     let { user: t } = e;
-    return y({ id: t.id, premiumType: b((0, f.I9)(t), t.premiumType) }, !0);
+    return L({ id: t.id, premiumType: b((0, f.I9)(t), t.premiumType) }, !0);
 }
 function H(e) {
     let { messages: t } = e;
@@ -264,7 +264,7 @@ function $(e) {
             }),
                 n.forEach((e) => {
                     (e.type === g.rbe.DM || e.type === g.rbe.GROUP_DM) &&
-                        (e.recipients?.forEach((e) => y(e)), null != e.recipient && y(e.recipient));
+                        (e.recipients?.forEach((e) => L(e)), null != e.recipient && L(e.recipient));
                 }));
         }),
         !1
@@ -276,13 +276,13 @@ function z(e) {
 }
 function X(e) {
     let { firstMessages: t, owners: n } = e;
-    (null != t && t.forEach((e) => P(e, !0)), null != n && n.forEach((e) => y(e.user, !0)));
+    (null != t && t.forEach((e) => P(e, !0)), null != n && n.forEach((e) => L(e.user, !0)));
 }
 function q(e) {
     let { threads: t } = e;
     Object.values(t).forEach((e) => {
         let { first_message: t, most_recent_message: n, owner: i } = e;
-        (null != t && P(t, !0), null != n && P(n, !0), null != i && null != i.user && y(i.user, !0));
+        (null != t && P(t, !0), null != n && P(n, !0), null != i && null != i.user && L(i.user, !0));
     });
 }
 function Q(e) {
@@ -297,13 +297,13 @@ function J(e) {
     t.forEach((e) => {
         let { user: t, member: i } = e;
         if (null == t) return;
-        y(t);
+        L(t);
         let r = i?.avatar;
         null != r && C(t.id, n, r);
     });
 }
 function Z(e) {
-    (null != e.other_user && y(e.other_user), null != e.message && P(e.message, !0));
+    (null != e.other_user && L(e.other_user), null != e.message && P(e.message, !0));
 }
 function ee(e) {
     let { items: t } = e;
@@ -328,11 +328,11 @@ function ei(e) {
     let {
         channel: { rawRecipients: t },
     } = e;
-    return (null != t && t.forEach((e) => y(e)), !1);
+    return (null != t && t.forEach((e) => L(e)), !1);
 }
 function er(e) {
     let { channels: t } = e;
-    for (let { rawRecipients: e } of t) null != e && e.forEach((e) => y(e));
+    for (let { rawRecipients: e } of t) null != e && e.forEach((e) => L(e));
     return !1;
 }
 let ea = ["username", "avatar", "global_name", "discriminator", "bot", "primary_guild"];
@@ -355,20 +355,20 @@ function es(e) {
 }
 function el(e) {
     let { bans: t } = e;
-    t.forEach((e) => y(e.user));
+    t.forEach((e) => L(e.user));
 }
 function eo(e) {
     let { bans: t } = e;
-    t.forEach((e) => y(e.user));
+    t.forEach((e) => L(e.user));
 }
 function ed(e) {
-    return y(e.user);
+    return L(e.user);
 }
 function ec(e) {
-    return !!e.isMember && y(e.user);
+    return !!e.isMember && L(e.user);
 }
 function eu(e) {
-    let t = y(e.user);
+    let t = L(e.user);
     return C(e.user.id, e.guildId, e.avatar) || t;
 }
 function e_(e) {
@@ -387,19 +387,19 @@ function eE(e) {
     for (let e of t)
         n =
             e.members.reduce((t, n) => {
-                let i = y(n.user);
+                let i = L(n.user);
                 return C(n.user.id, e.guildId, n.avatar) || i || t;
             }, !1) || n;
     return n;
 }
 function eA(e) {
     let t = !1;
-    for (let n of e.members) (y(n.user) && (t = !0), C(n.user.id, e.guildId, n.avatar) && (t = !0));
+    for (let n of e.members) (L(n.user) && (t = !0), C(n.user.id, e.guildId, n.avatar) && (t = !0));
     return t;
 }
 function ef(e) {
     let t = !1;
-    for (let n of e.users ?? []) Object.hasOwn(T, n.id) || (t = y(n) || t);
+    for (let n of e.users ?? []) Object.hasOwn(T, n.id) || (t = L(n) || t);
     return t;
 }
 function eh(e) {
@@ -407,7 +407,7 @@ function eh(e) {
         n = !1;
     return (
         t.forEach((e) => {
-            (null != e.member && y(e.member.user) && (n = !0), null != e.presence && y(e.presence.user) && (n = !0));
+            (null != e.member && L(e.member.user) && (n = !0), null != e.presence && L(e.presence.user) && (n = !0));
         }),
         n
     );
@@ -417,7 +417,7 @@ function eI(e) {
         n = !1;
     return (
         t?.forEach((e) => {
-            (null != e.member && y(e.member.user) && (n = !0), null != e.presence && y(e.presence.user) && (n = !0));
+            (null != e.member && L(e.member.user) && (n = !0), null != e.presence && L(e.presence.user) && (n = !0));
         }),
         n
     );
@@ -429,25 +429,25 @@ function ep(e) {
             user: { id: n, username: i, avatar: r, discriminator: a, bot: s },
             avatar: l,
         } = e;
-        (n !== p.default.getId() && y({ id: n, username: i, avatar: r, discriminator: a, bot: s }), C(n, t.id, l));
+        (n !== p.default.getId() && L({ id: n, username: i, avatar: r, discriminator: a, bot: s }), C(n, t.id, l));
     });
 }
 function em(e) {
-    return y(e.relationship.user);
+    return L(e.relationship.user);
 }
 function eg(e) {
-    return y(e.gameRelationship.user);
+    return L(e.gameRelationship.user);
 }
 function eT(e) {
     let { relationships: t } = e;
-    return t.reduce((e, t) => y(t.user) || e, !1);
+    return t.reduce((e, t) => L(t.user) || e, !1);
 }
 function eS(e) {
-    return y(e.suggestion.suggested_user);
+    return L(e.suggestion.suggested_user);
 }
 function eN(e) {
     let { suggestions: t } = e;
-    return t.reduce((e, t) => y(t.suggested_user) || e, !1);
+    return t.reduce((e, t) => L(t.suggested_user) || e, !1);
 }
 function eC(e) {
     let { users: t } = e;
@@ -457,49 +457,49 @@ function eC(e) {
 }
 function eO(e) {
     let { giftCode: t } = e;
-    return null != t.user && y(t.user);
+    return null != t.user && L(t.user);
 }
 function eR(e) {
     let { appliedBoosts: t } = e;
     t.forEach((e) => {
         let { user: t } = e;
-        null != t && y(t);
+        null != t && L(t);
     });
 }
-function eL(e) {
+function ey(e) {
     let { request: t } = e,
         { user: n, actioned_by_user: i } = t,
         r = !1;
-    return (null != n && (r = y(n)), null != i && (r = r || y(i)), r);
+    return (null != n && (r = L(n)), null != i && (r = r || L(i)), r);
 }
-function ey(e) {
+function eL(e) {
     let { users: t, familyCenterTeenActivity: n } = e,
         { users: i } = n;
-    return [...t, ...i].reduce((e, t) => y(t) || e, !1);
+    return [...t, ...i].reduce((e, t) => L(t) || e, !1);
 }
 function eb(e) {
     let { users: t } = e;
-    return t.reduce((e, t) => y(t) || e, !1);
+    return t.reduce((e, t) => L(t) || e, !1);
 }
 function eD(e) {
     let { users: t } = e;
-    return t.reduce((e, t) => y(t) || e, !1);
+    return t.reduce((e, t) => L(t) || e, !1);
 }
 function ev(e) {
     let { familyCenterTeenActivity: t } = e;
     if (void 0 === t) return;
     let { users: n } = t;
-    return n.reduce((e, t) => y(t) || e, !1);
+    return n.reduce((e, t) => L(t) || e, !1);
 }
 function eP(e) {
     let { familyCenterTeenActivity: t } = e,
         { users: n } = t;
-    return n.reduce((e, t) => y(t) || e, !1);
+    return n.reduce((e, t) => L(t) || e, !1);
 }
 function eM(e) {
     let { members: t } = e,
         n = p.default.getId();
-    return t.reduce((e, t) => (t.member.user.id === n ? e : y(t.member.user) || e), !1);
+    return t.reduce((e, t) => (t.member.user.id === n ? e : L(t.member.user) || e), !1);
 }
 function eU(e) {
     let { messageItems: t } = e;
@@ -509,7 +509,7 @@ function eU(e) {
 }
 function ew(e) {
     let { instance: t } = e;
-    return t.participants.reduce((e, t) => ((0, s.A)(t) && y(t.member.user)) || e, !1);
+    return t.participants.reduce((e, t) => ((0, s.A)(t) && L(t.member.user)) || e, !1);
 }
 function eG(e) {
     let {} = e,
@@ -531,7 +531,7 @@ function ek(e) {
 }
 function eF(e) {
     let { stickers: t } = e;
-    return t.reduce((e, t) => (null != t.user && y(t.user)) || e, !1);
+    return t.reduce((e, t) => (null != t.user && L(t.user)) || e, !1);
 }
 class eB extends m.A {
     static displayName = "UserStore";
@@ -571,8 +571,8 @@ class eB extends m.A {
             CHANNEL_RECIPIENT_ADD: ec,
             CHANNEL_RECIPIENT_REMOVE: ec,
             GUILD_STICKERS_FETCH_SUCCESS: eF,
-            GUILD_JOIN_REQUEST_CREATE: eL,
-            GUILD_JOIN_REQUEST_UPDATE: eL,
+            GUILD_JOIN_REQUEST_CREATE: ey,
+            GUILD_JOIN_REQUEST_UPDATE: ey,
             GUILD_MEMBER_ADD: eu,
             GUILD_MEMBER_UPDATE: eu,
             GUILD_MEMBERS_CHUNK_BATCH: eE,
@@ -599,7 +599,7 @@ class eB extends m.A {
             LOAD_MESSAGE_REQUESTS_SUPPLEMENTAL_DATA_SUCCESS: Q,
             PASSIVE_UPDATE_V2: eA,
             LOCAL_MESSAGES_LOADED: ef,
-            FAMILY_CENTER_INITIAL_LOAD: ey,
+            FAMILY_CENTER_INITIAL_LOAD: eL,
             FAMILY_CENTER_LINKED_USERS_FETCH_SUCCESS: eb,
             FAMILY_CENTER_TEEN_ACTIVITY_FETCH_SUCCESS: ev,
             FAMILY_CENTER_TEEN_ACTIVITY_MORE_FETCH_SUCCESS: eP,
@@ -624,7 +624,7 @@ class eB extends m.A {
         if (null != t) for (let e of t.users) T[e.id] = new h.A(e);
         if (null != e.users) for (let t of e.users) (t.id in T && w(t)) || (T[t.id] = new h.A(t));
         for (let t of [e.privateChannels, e.initialGuildChannels])
-            for (let e of t) e.rawRecipients?.forEach((e) => y(e, !1));
+            for (let e of t) e.rawRecipients?.forEach((e) => L(e, !1));
     }
     getUserStoreVersion() {
         return S;

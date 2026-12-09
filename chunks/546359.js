@@ -23,8 +23,8 @@ let T = { key: "active_now", type: m.ik.ACTIVE_NOW },
     C = Object.freeze([]),
     O = m.Vj.ACTIVE_NOW,
     R = !0,
-    L = !1,
-    y = new Map(),
+    y = !1,
+    L = new Map(),
     b = new Map(),
     D = [],
     v = null;
@@ -128,7 +128,7 @@ function V(e) {
     return t;
 }
 function H() {
-    for (let e of (b.clear(), (D = []), (v = null), y.values())) {
+    for (let e of (b.clear(), (D = []), (v = null), L.values())) {
         let t = M(e, O),
             n = b.get(t.key) ?? F(t),
             i = U(e);
@@ -175,23 +175,23 @@ function j(e) {
     return e.snapshot;
 }
 function W(e) {
-    return !!L && e();
+    return !!y && e();
 }
 function Y() {
-    if (!L) {
-        for (let e of (y.clear(), _.A.getFriendIDs())) {
+    if (!y) {
+        for (let e of (L.clear(), _.A.getFriendIDs())) {
             let t = P(e);
-            null != t && y.set(e, t);
+            null != t && L.set(e, t);
         }
-        (H(), (L = !0));
+        (H(), (y = !0));
     }
 }
 function K() {
-    let e = L;
-    return ((L = !1), y.clear(), b.clear(), (D = []), (v = null), e);
+    let e = y;
+    return ((y = !1), L.clear(), b.clear(), (D = []), (v = null), e);
 }
 function $(e) {
-    let t = y.get(e),
+    let t = L.get(e),
         n = P(e);
     return (
         !((null == t && null == n) || (null != t && null != n && (0, a.A)(t, n))) &&
@@ -217,7 +217,7 @@ function $(e) {
                         (b.delete(i.key), -1 !== (t = D.indexOf(i)) && D.splice(t, 1), (v = null)));
             })(t),
         null != n
-            ? (y.set(e, n),
+            ? (L.set(e, n),
               !(function (e) {
                   let t = M(e, O),
                       n = b.get(t.key) ?? F(t),
@@ -229,7 +229,7 @@ function $(e) {
                   } else I.Yr(n.rows, e, i);
                   k(n);
               })(n))
-            : y.delete(e),
+            : L.delete(e),
         !0)
     );
 }
@@ -254,14 +254,14 @@ function q(e) {
 function Q(e) {
     return W(() => {
         let t = !1;
-        for (let n of y.values()) n.voiceChannelId === e && (t = $(n.userId) || t);
+        for (let n of L.values()) n.voiceChannelId === e && (t = $(n.userId) || t);
         return t;
     });
 }
 function J() {
     return W(() => {
         let e = !1;
-        for (let t of Array.from(y.values()))
+        for (let t of Array.from(L.values()))
             A.A.getVoiceStateForUser(t.userId)?.channelId != null && (e = $(t.userId) || e);
         return e;
     });
@@ -295,7 +295,7 @@ class ee extends r.Ay.PersistedStore {
         return (Y(), null == v && (v = 0 === D.length ? C : D.map(j)), v);
     }
     getRow(e) {
-        return (Y(), y.get(e));
+        return (Y(), L.get(e));
     }
 }
 let et = new ee(s.h, {

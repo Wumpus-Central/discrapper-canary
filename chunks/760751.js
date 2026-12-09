@@ -23,8 +23,8 @@ let I = u.A.Millis.DAY,
     C = null,
     O = !1,
     R = "",
-    L = [],
     y = [],
+    L = [],
     b = new Map(),
     D = u.A.Millis.HOUR,
     v = new Set(),
@@ -77,8 +77,8 @@ class V extends r.Ay.PersistedStore {
         null != e &&
             (null != e.detectableGamesEtag && (T = e.detectableGamesEtag),
             null != e.blocklistEtag && (R = e.blocklistEtag),
-            null != e.blocklistExecutables && (L = e.blocklistExecutables),
-            null != e.blocklistPatterns && (y = e.blocklistPatterns.map((e) => RegExp(e, "i"))),
+            null != e.blocklistExecutables && (y = e.blocklistExecutables),
+            null != e.blocklistPatterns && (L = e.blocklistPatterns.map((e) => RegExp(e, "i"))),
             e.detectableGames?.forEach((e) => B(e)));
     }
     getState() {
@@ -87,8 +87,8 @@ class V extends r.Ay.PersistedStore {
                   detectableGamesEtag: T,
                   detectableGames: p.values(),
                   blocklistEtag: R,
-                  blocklistExecutables: L,
-                  blocklistPatterns: y.map((e) => e.source),
+                  blocklistExecutables: y,
+                  blocklistPatterns: L.map((e) => e.source),
               }
             : {
                   detectableGamesEtag: "",
@@ -208,17 +208,17 @@ class V extends r.Ay.PersistedStore {
             let n = this.getDetectableGame(e.id);
             if (null != n && n.executables.some((e) => e.os === M && t.endsWith(e.name.toLowerCase()))) return !1;
         }
-        let n = L.find((e) => t.includes(e));
+        let n = y.find((e) => t.includes(e));
         if (null != n) return (this.maybeTrackBlock(e, "explicit_list", n), !0);
-        let i = y.find((t) => t.test(e.exePath));
+        let i = L.find((t) => t.test(e.exePath));
         return null != i && (this.maybeTrackBlock(e, "pattern_match", i.source), !0);
     }
     getBlockReason(e) {
         if (null == e.exePath || "" === e.exePath) return null;
         let t = e.exePath.toLowerCase(),
-            n = L.find((e) => t.includes(e));
+            n = y.find((e) => t.includes(e));
         if (null != n) return { matchedExe: n, matchedPattern: null };
-        let i = y.find((t) => t.test(e.exePath));
+        let i = L.find((t) => t.test(e.exePath));
         return null != i ? { matchedExe: null, matchedPattern: i.source } : null;
     }
     maybeTrackApplicationLookupFallthrough(e, t, n) {
@@ -295,7 +295,7 @@ let H = new V(a.h, {
     },
     GAMES_BLOCKLIST_UPDATE: function (e) {
         let { executables: t, patterns: n, etag: i } = e;
-        (null != i && R !== i && ((R = i), (L = t.map((e) => e.toLowerCase())), (y = n.map((e) => RegExp(e, "i")))),
+        (null != i && R !== i && ((R = i), (y = t.map((e) => e.toLowerCase())), (L = n.map((e) => RegExp(e, "i")))),
             (O = !1),
             (C = Date.now()));
     },

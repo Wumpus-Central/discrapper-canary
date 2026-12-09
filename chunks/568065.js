@@ -46,8 +46,8 @@ let O = {
         [A.GuildFeatures.GUILD_THEME]: { boostPrice: 3, isEnabled: () => !1 },
     },
     R = { [A.GuildFeatures.GAME_SERVERS]: { boostPrice: 3, isEnabled: (e) => (0, _.TS)(e, "GuildPowerupsConstants") } },
-    L = { [c.FB]: A.TVA.TIER_3 };
-var y =
+    y = { [c.FB]: A.TVA.TIER_3 };
+var L =
         (((r = {}).INACTIVE = "inactive"),
         (r.POWERUP_ACTIVATED = "powerup_activated"),
         (r.LEVEL_ACTIVATED = "level_activated"),
@@ -85,7 +85,7 @@ n.d(
         YV: R,
         a8: m,
         aH: D,
-        b_: y,
+        b_: L,
         mB: "525479941211684874",
         m_: v,
         o2: I,
@@ -134,7 +134,7 @@ n.d(
             },
         }),
         wc: p,
-        wr: L,
+        wr: y,
         y7: g,
         yG: M,
         ys: N,

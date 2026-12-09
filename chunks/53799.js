@@ -1,5 +1,5 @@
 let i;
-(n.d(t, { L3: () => em, zy: () => ef, Ay: () => eL, X3: () => ep, XA: () => eh }), n(321073), n(667532));
+(n.d(t, { L3: () => em, zy: () => ef, Ay: () => ey, X3: () => ep, XA: () => eh }), n(321073), n(667532));
 var r = n(91871),
     a = n.n(r),
     s = n(435558),
@@ -39,8 +39,8 @@ var h = n(626584),
     C = n(361670),
     O = n(931959),
     R = n(898578),
-    L = n(832628),
-    y = n(863005),
+    y = n(832628),
+    L = n(863005),
     b = n(152007),
     D = n(253932),
     v = n(594061),
@@ -314,7 +314,7 @@ let eR = (0, z.L_)((e, t, n) => {
             { channelsByRecipientId: i, recipientsById: r, recipients: a }
         );
     }),
-    eL = {
+    ey = {
         queryFriends(e) {
             let { query: t, limit: n = 10, _fuzzy: i = !0, filter: r } = e;
             return eN({
@@ -455,11 +455,11 @@ let eR = (0, z.L_)((e, t, n) => {
                 null != s
                     ? l()(G.A.getChannels(s)[f])
                           .map((e) => e.channel)
-                          .concat(S ? (g ? _.A.getAllThreadsForGuild(s) : y.A.computeAllActiveJoinedThreads(s)) : [])
+                          .concat(S ? (g ? _.A.getAllThreadsForGuild(s) : L.A.computeAllActiveJoinedThreads(s)) : [])
                           .value()
                     : l()(_.A.loadAllGuildAndPrivateChannelsFromDisk())
                           .values()
-                          .concat(S ? y.A.computeAllActiveJoinedThreads() : [])
+                          .concat(S ? L.A.computeAllActiveJoinedThreads() : [])
                           .value();
             let N = {},
                 C = [],
@@ -990,14 +990,14 @@ let eR = (0, z.L_)((e, t, n) => {
                             let { type: i, value: r } = n,
                                 a = (function (e) {
                                     switch (e) {
-                                        case L.cG.STICKER_NAME:
+                                        case y.cG.STICKER_NAME:
                                             return 11;
-                                        case L.cG.CORRELATED_EMOJI:
+                                        case y.cG.CORRELATED_EMOJI:
                                             return 6;
-                                        case L.cG.TAG:
+                                        case y.cG.TAG:
                                             return 1;
-                                        case L.cG.GUILD_NAME:
-                                        case L.cG.PACK_NAME:
+                                        case y.cG.GUILD_NAME:
+                                        case y.cG.PACK_NAME:
                                             return 8;
                                         default:
                                             return 1;
@@ -1009,7 +1009,7 @@ let eR = (0, z.L_)((e, t, n) => {
                                     ? (s = 10 * a)
                                     : d.test(r)
                                       ? (s = 7 * a)
-                                      : (i === L.cG.GUILD_NAME || i === L.cG.PACK_NAME || i === L.cG.STICKER_NAME) &&
+                                      : (i === y.cG.GUILD_NAME || i === y.cG.PACK_NAME || i === y.cG.STICKER_NAME) &&
                                         c.test(r) &&
                                         (s = 5 * a)
                                 : r === e && ((s = 10 * a), (_ = r)),

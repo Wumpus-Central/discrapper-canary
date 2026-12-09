@@ -78,12 +78,12 @@ n.d(
                 let t = (0, h.A)(e.signal);
                 return null != t ? [{ ...e, signal: t }] : [];
             });
-            let L = new Set([c.default.getId()]);
+            let y = new Set([c.default.getId()]);
             n.forEach((e) => {
                 let { signal: t } = e;
-                "userId" in t && null != t.userId && L.add(t.userId);
+                "userId" in t && null != t.userId && y.add(t.userId);
             });
-            let y = C && t === I.nQ.CLIP ? I.nQ.VOICE_CLIP : t,
+            let L = C && t === I.nQ.CLIP ? I.nQ.VOICE_CLIP : t,
                 b = Date.now(),
                 D = a.A.ntpClock?.getSyncInfo(),
                 v = D?.synced === !0 ? b + D.offsetMs : void 0;
@@ -95,7 +95,7 @@ n.d(
                 applicationName: T ?? p.intl.string(p.t.qtSJxb),
                 applicationId: S,
                 activity: N,
-                users: Array.from(L),
+                users: Array.from(y),
                 clipMethod: e,
                 guildId: R ?? void 0,
                 channelId: O ?? void 0,
@@ -105,7 +105,7 @@ n.d(
                 remoteClipId: m?.signal?.type === I.Gy.DISTRIBUTED ? m.signal.remoteTriggerClipId : void 0,
                 length: 0,
                 thumbnail: "",
-                type: y,
+                type: L,
             };
         },
     },

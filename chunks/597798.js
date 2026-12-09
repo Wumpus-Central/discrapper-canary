@@ -23,8 +23,8 @@ var i = n(73153),
     C = n(309010),
     O = n(287809),
     R = n(446685),
-    L = n(71393),
-    y = n(834942),
+    y = n(71393),
+    L = n(834942),
     b = n(576705),
     D = n(977997),
     v = n(147036);
@@ -77,10 +77,10 @@ let U = {
                           arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
                       o = c.A.getChannel(e),
                       d = D.A.getCurrentClientVoiceChannelId(t ?? null) === e,
-                      P = null != o ? y.A.getCheck(o.guild_id) : null;
+                      P = null != o ? L.A.getCheck(o.guild_id) : null;
                   if (!(null != t && (0, f.V)(t)) && (null == P || P.canChat || (0, h.pC)(o))) {
                       if (null != o && !d) {
-                          let e = (0, v.Pd)(o, D.A, L.A);
+                          let e = (0, v.Pd)(o, D.A, y.A);
                           if (e && o.isGuildStageVoice() && (0, I.xn)(o.id))
                               return (0, E.mM)(async () => {
                                   let { default: e } = await Promise.all([

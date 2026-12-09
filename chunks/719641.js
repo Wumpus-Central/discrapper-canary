@@ -1,8 +1,8 @@
 n.d(t, {
     nK: () => N,
-    hH: () => y,
+    hH: () => L,
     VT: () => R,
-    $J: () => L,
+    $J: () => y,
     T3: () => m,
     P$: () => C,
     Vt: () => T,
@@ -97,8 +97,8 @@ function O(e) {
         );
 }
 let R = { binds: ["ctrl+shift+up"], comboKeysBindGlobal: !0, action: () => O(-1) },
-    L = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => O(1) },
-    y = {
+    y = { binds: ["ctrl+shift+down"], comboKeysBindGlobal: !0, action: () => O(1) },
+    L = {
         binds: ["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((e) => `ctrl+shift+${e}`),
         comboKeysBindGlobal: !0,
         action(e, t) {

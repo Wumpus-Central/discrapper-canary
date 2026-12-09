@@ -13,9 +13,9 @@ n.d(t, {
     _Z: () => D,
     tU: () => R,
     K9: () => N,
-    HG: () => L,
+    HG: () => y,
     KK: () => O,
-    r7: () => y,
+    r7: () => L,
     ks: () => C,
     Y7: () => P,
     JX: () => v,
@@ -85,10 +85,10 @@ function O(e) {
 function R(e) {
     return null != g(e);
 }
-function L(e) {
+function y(e) {
     return e.rewardsConfig.rewards.some((e) => e.type === d.l.IN_GAME);
 }
-function y(e) {
+function L(e) {
     return e.rewardsConfig.rewards.some((e) => e.type === d.l.REWARD_CODE);
 }
 function b(e) {

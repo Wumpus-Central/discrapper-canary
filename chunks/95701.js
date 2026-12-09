@@ -87,10 +87,10 @@ let O = new Set([I.rbe.GUILD_VOICE, I.rbe.GUILD_STAGE_VOICE]);
 function R(e) {
     return "SELECTABLE" !== e && O.has(e);
 }
-let L = new Set([I.rbe.GUILD_STAGE_VOICE]),
-    y = new Set([I.rbe.DM, I.rbe.GROUP_DM]);
+let y = new Set([I.rbe.GUILD_STAGE_VOICE]),
+    L = new Set([I.rbe.DM, I.rbe.GROUP_DM]);
 function b(e) {
-    return y.has(e);
+    return L.has(e);
 }
 let D = new Set([I.rbe.GROUP_DM]);
 function v(e) {
@@ -1024,7 +1024,7 @@ n.d(
     {
         A_: g,
         B4: X,
-        Do: L,
+        Do: y,
         Gw: b,
         IY: W,
         JT: V,

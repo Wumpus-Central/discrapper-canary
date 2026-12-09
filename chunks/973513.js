@@ -1,6 +1,6 @@
 (n.r(t),
     n.d(t, {
-        ATTACHMENT_CONTROL_BAR_CONFIG: () => T.Xq,
+        ATTACHMENT_CONTROL_BAR_CONFIG: () => L.Xq,
         COMPACT_CONTROL_BAR_MAX_WIDTH_PX: () => 400,
         FULL_SCREEN_MEASURE_TIMEOUT_MS: () => q,
         default: () => ee,
@@ -26,29 +26,29 @@ var r = n(477900),
     b = n(770178),
     y = n(765548),
     S = n(775602),
-    C = n(892414),
-    w = n(475815),
-    P = n(614269),
-    N = n(53200),
-    A = n(23590),
+    w = n(892414),
+    P = n(475815),
+    N = n(614269),
+    A = n(53200),
+    C = n(23590),
     R = n(683574),
-    L = n(40705),
-    T = n(530567);
-let { Layer: k, LayerContainer: M, LayerProvider: j, layerContext: D } = (0, n(365912).Ay)("DiscordVideoPlayer");
-var I = n(565164),
+    T = n(40705),
+    L = n(530567);
+let { Layer: k, LayerContainer: M, LayerProvider: j, layerContext: I } = (0, n(365912).Ay)("DiscordVideoPlayer");
+var D = n(565164),
     B = n(636537),
     F = n(894413),
     U = n(408121),
     _ = n(984212),
     $ = n(246047),
     K = n(739416),
-    Q = n(931853);
-let O = "(hover: none)";
+    O = n(931853);
+let Q = "(hover: none)";
 var G = n(90721),
     H = n(920228),
-    X = n(953584),
+    V = n(953584),
     Y = n(338659),
-    V = n(838541),
+    X = n(838541),
     z = n(792996),
     W = n(862649);
 let Z = l.lazy(() =>
@@ -87,32 +87,32 @@ function ee(e) {
             getInitialVolume: eb,
             getInitialMuted: ey,
             onLoadStart: eS,
-            onLoadEnd: eC,
-            onFirstFrame: ew,
-            onBufferingStart: eP,
-            onBufferingEnd: eN,
-            onFocusChange: eA,
+            onLoadEnd: ew,
+            onFirstFrame: eP,
+            onBufferingStart: eN,
+            onBufferingEnd: eA,
+            onFocusChange: eC,
             onVisibilityChange: eR,
-            onSeek: eL,
-            onTimelineDragStateChange: eT,
+            onSeek: eT,
+            onTimelineDragStateChange: eL,
             renderOverlay: ek,
             renderPersistentOverlay: eM,
             transcriptClassName: ej,
-            onHlsInstance: eD,
-            onClick: eI,
+            onHlsInstance: eI,
+            onClick: eD,
             preload: eB,
             downloadUrl: eF,
             fileSizeBytes: eU,
             downloadContentType: e_,
             extraButtons: e$,
             expandButton: eK,
-            renderTopStartOverlay: eQ,
-            hideFullScreenBtn: eO = !1,
+            renderTopStartOverlay: eO,
+            hideFullScreenBtn: eQ = !1,
             hideSkipButtons: eG,
             compactTimeDisplay: eH = !1,
-            autoCompactTimeDisplay: eX = !1,
+            autoCompactTimeDisplay: eV = !1,
             hidePlaybackSpeedBtn: eY = !1,
-            autoFitControls: eV = !1,
+            autoFitControls: eX = !1,
             controlBarConfig: ez,
             getPlaybackBlockedMessage: eW,
             progressClassName: eZ,
@@ -122,12 +122,12 @@ function ee(e) {
             autoFocus: e1 = !1,
             autoHideVolumeSlider: e2 = !1,
             floatingVolumeSlider: e6 = !1,
-            timelineIndicatorConfig: e4,
-            scrubPreviewVttUrl: e8,
-            scrubPreviewImageUrl: e9,
-            loadingSpinnerPosition: e7 = "top-left",
-            crossOrigin: e3 = "anonymous",
-            withVideoHalo: e5 = !1,
+            timelineIndicatorConfig: e3,
+            scrubPreviewVttUrl: e7,
+            scrubPreviewImageUrl: e4,
+            loadingSpinnerPosition: e5 = "top-left",
+            crossOrigin: e8 = "anonymous",
+            withVideoHalo: e9 = !1,
             objectFit: te = "contain",
             minWidth: tt = 240,
             minHeight: tn = 180,
@@ -137,50 +137,50 @@ function ee(e) {
             ref: ti,
         } = e,
         tu = k ?? et,
-        to = eW ?? Q.u,
+        to = eW ?? O.u,
         { focused: ts, focusedChanged: tc } = (0, K.A7)(),
         { visible: td, visibleChanged: tm, targetRef: tf } = (0, K.O7)(),
         [tp, th] = l.useState(n ? d.Q6.PLAYING : d.Q6.PAUSED),
         [tv, tx] = l.useState(!1),
         [tg, tE] = l.useState(!1),
         [tb, ty] = l.useState(!1),
-        [tS, tC] = l.useState(0),
-        [tw, tP] = l.useState(null),
-        tN = l.useCallback((e) => {
-            (tP(null), tC(e));
+        [tS, tw] = l.useState(0),
+        [tP, tN] = l.useState(null),
+        tA = l.useCallback((e) => {
+            (tN(null), tw(e));
         }, []),
-        tA = l.useRef(null),
+        tC = l.useRef(null),
         tR = l.useRef(null),
-        tL = l.useRef(null),
-        [tT, tk] = l.useState(!1),
+        tT = l.useRef(null),
+        [tL, tk] = l.useState(!1),
         tM = l.useRef(null),
-        [tj, tD] = l.useState(d.h$.LOADING),
-        tI = l.useRef(!1),
+        [tj, tI] = l.useState(d.h$.LOADING),
+        tD = l.useRef(!1),
         tB = l.useRef(null),
         [tF, tU] = l.useState([]),
         [t_, t$] = l.useState(!1),
         tK = l.useRef(!1),
-        tQ = l.useRef(!1),
         tO = l.useRef(!1),
+        tQ = l.useRef(!1),
         tG = l.useRef(!1),
-        [tH, tX] = l.useState(!0),
+        [tH, tV] = l.useState(!0),
         tY = l.useRef(!0),
-        tV = l.useRef(null),
+        tX = l.useRef(null),
         tz = l.useRef(null),
         [tW, tZ] = l.useState(n || er),
         [tq, tJ] = l.useState(eg),
         [t0, t1] = l.useState(eE),
         [t2, t6] = l.useState(!1),
-        [t4, t8] = l.useState(!1),
-        [t9, t7] = l.useState(!1),
-        t3 = eV && t4 && !t2,
-        t5 = eV && t9 && !t2,
-        ne = e6 || t3,
+        [t3, t7] = l.useState(!1),
+        [t4, t5] = l.useState(!1),
+        t8 = eX && t3 && !t2,
+        t9 = eX && t4 && !t2,
+        ne = e6 || t8,
         nt = (function () {
-            let [e, t] = l.useState(() => window.matchMedia?.(O)?.matches ?? !1);
+            let [e, t] = l.useState(() => window.matchMedia?.(Q)?.matches ?? !1);
             return (
                 l.useEffect(() => {
-                    let e = window.matchMedia?.(O);
+                    let e = window.matchMedia?.(Q);
                     if (null != e) return (n(), e.addListener(n), () => e.removeListener(n));
                     function n() {
                         t(e.matches);
@@ -202,7 +202,7 @@ function ee(e) {
         nh = l.useRef(!0),
         [nv, nx] = l.useState(null),
         ng = l.useRef(null),
-        nE = (0, I.z5)(tW, ng, e8, e9),
+        nE = (0, D.z5)(tW, ng, e7, e4),
         nb = l.useCallback(() => nd.current?.currentTime ?? null, []),
         ny = l.useMemo(
             () => ({
@@ -212,22 +212,22 @@ function ee(e) {
             }),
             [],
         );
-    (0, G.A)({ videoRef: ny, canvasRef: nf, enabled: tW && e5 && !ns, canvasWidth: 32, canvasHeight: 18 });
+    (0, G.A)({ videoRef: ny, canvasRef: nf, enabled: tW && e9 && !ns, canvasWidth: 32, canvasHeight: 18 });
     let {
             showStats: nS,
-            videoStats: nC,
-            onCloseStats: nw,
+            videoStats: nw,
+            onCloseStats: nP,
         } = (function (e) {
             let { videoRef: t, src: n, fileSizeBytes: r } = e,
                 a = null != n && "" !== n,
-                i = (0, c.bG)([X.Ay], () => !!a && X.Ay.isVideoStatsEnabled(n)),
+                i = (0, c.bG)([V.Ay], () => !!a && V.Ay.isVideoStatsEnabled(n)),
                 [u, o] = l.useState(null);
             return (
                 l.useEffect(() => {
                     if (!i) return;
                     let e = t.current;
                     if (null == e) {
-                        a && (0, X.Vh)(n, !1);
+                        a && (0, V.Vh)(n, !1);
                         return;
                     }
                     let l = new Y.s(e, r ?? void 0);
@@ -240,7 +240,7 @@ function ee(e) {
                 }, [i, t, n, a, r]),
                 l.useEffect(
                     () => () => {
-                        a && (0, X.ke)(n);
+                        a && (0, V.ke)(n);
                     },
                     [n, a],
                 ),
@@ -248,18 +248,18 @@ function ee(e) {
                     showStats: i,
                     videoStats: i ? u : null,
                     onCloseStats: l.useCallback(() => {
-                        a && (0, X.Vh)(n, !1);
+                        a && (0, V.Vh)(n, !1);
                     }, [n, a]),
                 }
             );
         })({ videoRef: nd, src: tu, fileSizeBytes: eU }),
-        nP = l.useCallback(
+        nN = l.useCallback(
             (e, t) => {
                 eo?.(e, t);
             },
             [eo],
         ),
-        { isHlsActive: nN, hls: nA } = (function (e, t) {
+        { isHlsActive: nA, hls: nC } = (function (e, t) {
             let { src: n, initialTimeSec: r = 0, onError: a, onHlsInstance: i, crossOrigin: u = "anonymous" } = t,
                 o = l.useRef(null),
                 [s, c] = l.useState(null),
@@ -276,7 +276,7 @@ function ee(e) {
                     p.current = i;
                 }, [i]));
             let [v, x] = l.useState(!1),
-                g = !v && P.u.isHlsUrl(n) && (0, N.Ap)();
+                g = !v && N.u.isHlsUrl(n) && (0, A.Ap)();
             return (
                 l.useEffect(() => {
                     if (!g || null == n || null == e.current) return;
@@ -285,7 +285,7 @@ function ee(e) {
                         l = null,
                         a = null;
                     return (
-                        (0, N.E)().then((e) => {
+                        (0, A.E)().then((e) => {
                             if (r) return;
                             if (!e.isSupported()) return void x(!0);
                             let i = (l = new e({
@@ -376,22 +376,22 @@ function ee(e) {
                 }, [g, n, e]),
                 { isHlsActive: g, hlsRef: o, hls: s }
             );
-        })(ny, { src: tu, initialTimeSec: ea, onError: nP, onHlsInstance: eD, crossOrigin: e3 }),
-        { isReady: nR } = (0, A.A)({ videoRef: ny, hls: nA, contentMetadata: tr, isHls: nN }),
-        nL = tl && !nR && !nN,
-        [nT, nk] = l.useState(null),
+        })(ny, { src: tu, initialTimeSec: ea, onError: nN, onHlsInstance: eI, crossOrigin: e8 }),
+        { isReady: nR } = (0, C.A)({ videoRef: ny, hls: nC, contentMetadata: tr, isHls: nA }),
+        nT = tl && !nR && !nA,
+        [nL, nk] = l.useState(null),
         [nM, nj] = l.useState(0),
-        [nD, nI] = l.useState(0),
+        [nI, nD] = l.useState(0),
         [nB, nF] = l.useState(!1),
         nU = es ?? nd.current?.duration ?? 0,
         n_ = l.useRef(null),
         [n$, nK] = l.useState(!1),
-        nQ = eV && t4 ? d.oA.SM : d.oA.MD,
-        { size: nO, config: nG } = l.useMemo(() => (0, T.ZH)(nQ, ez, t2), [nQ, ez, t2]),
-        nH = (eG ?? "portrait" === a) || t5,
-        nX = t5 ? void 0 : eK,
-        nY = !1 !== eY ? eY : !!t5 && "inline",
-        nV = (0, T.eD)({
+        nO = eX && t3 ? d.oA.SM : d.oA.MD,
+        { size: nQ, config: nG } = l.useMemo(() => (0, L.ZH)(nO, ez, t2), [nO, ez, t2]),
+        nH = (eG ?? "portrait" === a) || t9,
+        nV = t9 ? void 0 : eK,
+        nY = !1 !== eY ? eY : !!t9 && "inline",
+        nX = (0, L.eD)({
             hideTranscriptBtn: null == ed,
             hideCaptionBtn: null == ec,
             hasDownloadBtn: null != eF,
@@ -399,20 +399,20 @@ function ee(e) {
         }),
         nz = l.useMemo(
             () =>
-                eX
-                    ? (0, T.Dq)(
-                          (0, T.ZH)(nQ, ez).config,
+                eV
+                    ? (0, L.Dq)(
+                          (0, L.ZH)(nO, ez).config,
                           {
                               showSkipButtons: !nH,
                               showInlineVolumeSlider: !ne && !nt,
-                              trailingButtonCount: nV + +(null != nX),
+                              trailingButtonCount: nX + +(null != nV),
                               showPlaybackSpeedBtn: !1 === nY,
-                              showFullScreenBtn: !eO,
+                              showFullScreenBtn: !eQ,
                           },
-                          nD,
+                          nI,
                       )
                     : null,
-            [eX, nQ, ez, nH, ne, nt, nV, nX, nY, eO, nD],
+            [eV, nO, ez, nH, ne, nt, nX, nV, nY, eQ, nI],
         ),
         nW = (0, y.A)(() => {
             let e = n_.current;
@@ -432,38 +432,38 @@ function ee(e) {
     }, [n0]);
     let n1 = l.useMemo(() => {
             if (!t2 || null == nq) return 0;
-            let e = (0, T.ZH)(nQ, ez, !0).config,
+            let e = (0, L.ZH)(nO, ez, !0).config,
                 t = {
                     showSkipButtons: !nH,
                     showInlineVolumeSlider: !nt,
-                    trailingButtonCount: nV,
+                    trailingButtonCount: nX,
                     showPlaybackSpeedBtn: !0 !== nY,
-                    showFullScreenBtn: !eO,
+                    showFullScreenBtn: !eQ,
                 },
                 n = [t, { ...t, showInlineVolumeSlider: !1 }, { ...t, showInlineVolumeSlider: !1, compactTime: !0 }],
-                r = n.findIndex((t) => nq >= (0, T.Dq)(e, t, nD));
+                r = n.findIndex((t) => nq >= (0, L.Dq)(e, t, nI));
             return -1 === r ? n.length : r;
-        }, [t2, nq, nQ, ez, nH, nt, nV, nY, eO, nD]),
+        }, [t2, nq, nO, ez, nH, nt, nX, nY, eQ, nI]),
         [n2, n6] = l.useState(t2);
     t2 !== n2 && (n6(t2), nJ(null));
-    let n4 = t2 ? n1 >= 1 : ne,
-        n8 = t2 ? n1 >= 2 : eH || n$,
-        n9 = nH || (t2 && n1 >= 3),
-        n7 = nn || n4,
-        [n3, n5] = l.useState(n7);
-    n7 !== n3 && (n5(n7), nl(!n7));
+    let n3 = t2 ? n1 >= 1 : ne,
+        n7 = t2 ? n1 >= 2 : eH || n$,
+        n4 = nH || (t2 && n1 >= 3),
+        n5 = nn || n3,
+        [n8, n9] = l.useState(n5);
+    n5 !== n8 && (n9(n5), nl(!n5));
     let re = (0, y.A)((e) => {
             let t = e.contentRect.width;
             if (!(t <= 0)) {
                 if (t2) {
                     let e = nZ.current;
-                    null != e && (0, w._U)(e) && nJ(t);
+                    null != e && (0, P._U)(e) && nJ(t);
                     return;
                 }
-                ((n_.current = t), t8(t < 400), eV && t7(t < 240), nW());
+                ((n_.current = t), t7(t < 400), eX && t5(t < 240), nW());
             }
         }),
-        rt = eX || eV || t2;
+        rt = eV || eX || t2;
     (0, b.g)(nm, re, [], { enabled: rt, fireOnMount: rt });
     let rn = nG.timelineVerticalPaddingPx;
     (0, E.u5)(() => {
@@ -516,8 +516,8 @@ function ee(e) {
             },
         }),
         l.useEffect(() => {
-            tc && eA?.(ts, tp);
-        }, [ts, tc, tp, eA]),
+            tc && eC?.(ts, tp);
+        }, [ts, tc, tp, eC]),
         l.useEffect(() => {
             tm && eR?.(td, tp);
         }, [td, tm, tp, eR]));
@@ -579,18 +579,18 @@ function ee(e) {
     }, [rf, rd]);
     let rE = l.useRef(eh);
     function rb() {
-        return (0, w.qf)(nm.current, ny.current);
+        return (0, P.qf)(nm.current, ny.current);
     }
     rE.current = eh;
     let ry = (0, y.A)(() => {
         let e = nZ.current;
         if (null == e) return;
-        if ((0, w._U)(e)) {
+        if ((0, P._U)(e)) {
             let e = nm.current?.getBoundingClientRect().width ?? 0;
             e > 0 && nJ(e);
             return;
         }
-        (e.removeEventListener(w.Wb, ry), (nZ.current = null), t6(!1), rE.current?.(!1));
+        (e.removeEventListener(P.Wb, ry), (nZ.current = null), t6(!1), rE.current?.(!1));
         let t = ny.current;
         if (e !== t) return;
         t.muted !== t0 && r$(t.muted);
@@ -599,43 +599,43 @@ function ee(e) {
     });
     function rS() {
         null == nd.current ||
-            (rw(Math.max((tB.current ?? nd.current.currentTime) - 10, 0)),
+            (rP(Math.max((tB.current ?? nd.current.currentTime) - 10, 0)),
             tp === d.Q6.ENDED && ra(d.Q6.PAUSED, d.KB.SEEK));
     }
-    function rC() {
+    function rw() {
         if (null == nd.current) return;
         let e = Math.min((tB.current ?? nd.current.currentTime) + 10, nU);
-        (rw(e), tp !== d.Q6.ENDED && e >= nd.current.duration && ra(d.Q6.ENDED, d.KB.SEEK));
+        (rP(e), tp !== d.Q6.ENDED && e >= nd.current.duration && ra(d.Q6.ENDED, d.KB.SEEK));
     }
     l.useEffect(
         () => () => {
-            nZ.current?.removeEventListener(w.Wb, ry);
+            nZ.current?.removeEventListener(P.Wb, ry);
         },
         [ry],
     );
-    let rw = l.useCallback(
+    let rP = l.useCallback(
         function (e) {
             let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
             if (null == nd.current) return;
             let n = nd.current.currentTime;
             ((tB.current = e),
-                tP((e / (nd.current.duration ?? 1)) * 100),
+                tN((e / (nd.current.duration ?? 1)) * 100),
                 tk(!0),
                 null != tM.current && clearTimeout(tM.current),
                 (tM.current = setTimeout(() => {
                     (tk(!1), (tM.current = null));
                 }, 100)),
-                (tI.current = !0),
+                (tD.current = !0),
                 (nd.current.currentTime = e),
-                t && eL?.(n, e));
+                t && eT?.(n, e));
         },
-        [eL],
+        [eT],
     );
-    function rP() {
+    function rN() {
         if (null != nd.current)
             switch (tp) {
                 case d.Q6.ENDED:
-                    (rw(0), ra(d.Q6.PLAYING, d.KB.USER));
+                    (rP(0), ra(d.Q6.PLAYING, d.KB.USER));
                     break;
                 case d.Q6.PLAYING:
                     (nx(d.KB.USER), ra(d.Q6.PAUSED, d.KB.USER));
@@ -644,28 +644,28 @@ function ee(e) {
                     ra(d.Q6.PLAYING, d.KB.USER);
             }
     }
-    function rN() {
-        (tZ(!0), rP());
+    function rA() {
+        (tZ(!0), rN());
     }
-    function rA(e, t) {
+    function rC(e, t) {
         return (
             e === ny.current ||
-            (!tW && (e === t || e === nm.current || ((0, o.vq)(e, Node) && tL.current?.contains(e))))
+            (!tW && (e === t || e === nm.current || ((0, o.vq)(e, Node) && tT.current?.contains(e))))
         );
     }
     function rR(e) {
-        null != eI ? eI(e) : rN();
+        null != eD ? eD(e) : rA();
     }
-    let rL = (0, y.A)(() => {
+    let rT = (0, y.A)(() => {
         let e = nd.current?.duration;
-        null != e && e > 0 && isFinite(e) && nI(e);
+        null != e && e > 0 && isFinite(e) && nD(e);
     });
     l.useEffect(() => {
         let e = nd.current;
-        if (null != e && eX)
-            return (e.addEventListener("durationchange", rL), () => e.removeEventListener("durationchange", rL));
-    }, [eX, rL]);
-    let rT = l.useCallback(() => {
+        if (null != e && eV)
+            return (e.addEventListener("durationchange", rT), () => e.removeEventListener("durationchange", rT));
+    }, [eV, rT]);
+    let rL = l.useCallback(() => {
         if (null == nd.current || 0 === nd.current.textTracks.length) return;
         let e = nd.current.textTracks[0];
         if (((e.mode = "hidden"), null != e.cues))
@@ -686,16 +686,16 @@ function ee(e) {
         if (null != nd.current) {
             if (tj === d.h$.BUFFERING) {
                 let e = null != tz.current ? performance.now() - tz.current : null;
-                eN?.(e);
+                eA?.(e);
             } else if (tj === d.h$.LOADING) {
-                let e = null != tV.current ? performance.now() - tV.current : null;
-                eC?.(e);
+                let e = null != tX.current ? performance.now() - tX.current : null;
+                ew?.(e);
             }
-            (tD(d.h$.READY), tp === d.Q6.PLAYING && (tK.current || ra(d.Q6.PLAYING, d.KB.BUFFERING_RECOVERY)));
+            (tI(d.h$.READY), tp === d.Q6.PLAYING && (tK.current || ra(d.Q6.PLAYING, d.KB.BUFFERING_RECOVERY)));
         }
     }
     function rM(e) {
-        if ((rw(e), tp === d.Q6.ENDED && !tQ.current)) {
+        if ((rP(e), tp === d.Q6.ENDED && !tO.current)) {
             let t = nd.current?.duration;
             (null == t || Number.isNaN(t) || e < t) && ra(d.Q6.PLAYING, d.KB.USER);
         }
@@ -704,74 +704,74 @@ function ee(e) {
         if (null == np.current) return;
         let e = np.current;
         return (
-            e.addEventListener("load", rT),
+            e.addEventListener("load", rL),
             () => {
-                null != e && e.removeEventListener("load", rT);
+                null != e && e.removeEventListener("load", rL);
             }
         );
-    }, [rT]);
-    let [{ controlBarAnimSpring: rj }, rD] = (0, f.z)(() => ({
+    }, [rL]);
+    let [{ controlBarAnimSpring: rj }, rI] = (0, f.z)(() => ({
             from: { controlBarAnimSpring: 0 },
             config: J,
             onStart: () => {
-                tX(!1);
+                tV(!1);
             },
             onRest: () => {
-                tX(!0);
+                tV(!0);
             },
             onChange: {
                 controlBarAnimSpring: (e) => {
-                    1 === e && tX(!0);
+                    1 === e && tV(!0);
                 },
             },
         })),
-        rI = (0, l.useRef)(null),
+        rD = (0, l.useRef)(null),
         [{ captionHeightSpring: rB }, rF] = (0, f.z)(() => ({ from: { captionHeightSpring: 0 }, config: J }));
     (l.useEffect(
         () => (
             rF({
-                captionHeightSpring: nu && null != nT ? (rI.current?.clientHeight ?? 0) : 0,
+                captionHeightSpring: nu && null != nL ? (rD.current?.clientHeight ?? 0) : 0,
                 default: { immediate: ns },
             }),
             () => {
                 rB.stop();
             }
         ),
-        [nu, rF, ns, nT, rB],
+        [nu, rF, ns, nL, rB],
     ),
         l.useEffect(
             () => (
-                rD({ controlBarAnimSpring: rh || t_ ? 1 : 0, default: { immediate: ns } }),
+                rI({ controlBarAnimSpring: rh || t_ ? 1 : 0, default: { immediate: ns } }),
                 () => {
                     rj.stop();
                 }
             ),
-            [rh, rD, ns, t_, rj],
+            [rh, rI, ns, t_, rj],
         ));
     let rU = tp === d.Q6.ENDED && null != em,
         r_ = l.useCallback(
             function () {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : d.KB.USER;
-                null != nd.current && (rw(0), ra(d.Q6.PLAYING, e));
+                null != nd.current && (rP(0), ra(d.Q6.PLAYING, e));
             },
-            [rw, ra],
+            [rP, ra],
         );
     function r$(e) {
         (t1(e), ex?.(e));
     }
     let rK = l.useRef(null),
-        rQ = (0, y.A)(rP),
-        rO = l.useCallback(
+        rO = (0, y.A)(rN),
+        rQ = l.useCallback(
             (e) => {
                 (rd(), rK.current?.(e.nativeEvent));
             },
             [rd],
         ),
-        rG = l.useContext(C.wH),
+        rG = l.useContext(w.wH),
         rH = l.useRef(null);
-    (0, C.vL)(rH);
-    let rX = l.useContext(C.oH),
-        rY = (0, C.b5)(() => ra(d.Q6.PAUSED, d.KB.USER), t_, !0, ry);
+    (0, w.vL)(rH);
+    let rV = l.useContext(w.oH),
+        rY = (0, w.b5)(() => ra(d.Q6.PAUSED, d.KB.USER), t_, !0, ry);
     (l.useEffect(() => {
         tp !== d.Q6.PLAYING && null != ny.current && rY?.playback(ny.current, !1);
     }, [rY, tp, ny]),
@@ -785,15 +785,15 @@ function ee(e) {
                     ra(d.Q6.PAUSED, d.KB.USER);
                 },
                 togglePlayback: () => {
-                    rQ();
+                    rO();
                 },
                 seek: (e) => {
-                    rw(e);
+                    rP(e);
                 },
             }),
-            [ra, rw, rQ],
+            [ra, rP, rO],
         ));
-    let rV = {
+    let rX = {
             ref: l.useCallback(
                 (e) => {
                     nd.current = e;
@@ -804,7 +804,7 @@ function ee(e) {
             ),
             alt: ee,
             playsInline: !0,
-            mediaLayoutType: t2 ? V.d.STATIC : V.d.RESPONSIVE,
+            mediaLayoutType: t2 ? X.d.STATIC : X.d.RESPONSIVE,
             className: i()({ [W.R]: rU, [W.IR]: !0, [W.FP]: "cover" === te && !t2 && !rG }),
             controls: !1,
             poster: en,
@@ -814,32 +814,32 @@ function ee(e) {
             onTimeUpdate: function (e) {
                 null != nd.current &&
                     (ei?.(nd.current.currentTime, nd.current.duration),
-                    tI.current || tN((nd.current.currentTime / nd.current.duration) * 100));
+                    tD.current || tA((nd.current.currentTime / nd.current.duration) * 100));
             },
             onEnded: function (e) {
-                (tD(d.h$.READY), eu?.(), tQ.current || ra(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE));
+                (tI(d.h$.READY), eu?.(), tO.current || ra(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE));
             },
             onLoadedData: function (e) {
                 if (tj === d.h$.LOADING) {
-                    let e = null != tV.current ? performance.now() - tV.current : null;
-                    (eC?.(e), tD(d.h$.READY));
+                    let e = null != tX.current ? performance.now() - tX.current : null;
+                    (ew?.(e), tI(d.h$.READY));
                 }
             },
             onLoadedMetadata: function (e) {
                 if (null == nd.current) return;
-                (ea > 0 && !nN && rw(ea, !1), rr());
+                (ea > 0 && !nA && rP(ea, !1), rr());
                 let t = nd.current.duration;
-                (t > 0 && isFinite(t) && nj(t), rL(), nF(!0));
+                (t > 0 && isFinite(t) && nj(t), rT(), nF(!0));
             },
             onLoadStart: function () {
-                ((tV.current = performance.now()), eS?.());
+                ((tX.current = performance.now()), eS?.());
             },
             onPlaying: function () {
                 (null != ny.current && rY?.playback(ny.current, !0),
-                    tY.current && (ew?.(performance.now()), (tY.current = !1)));
+                    tY.current && (eP?.(performance.now()), (tY.current = !1)));
             },
             onWaiting: function (e) {
-                ((tz.current = performance.now()), eP?.(), tD(d.h$.BUFFERING));
+                ((tz.current = performance.now()), eN?.(), tI(d.h$.BUFFERING));
             },
             onProgress: function (e) {
                 if (null == nd.current) return;
@@ -854,27 +854,27 @@ function ee(e) {
             onCanPlay: rk,
             onCanPlayThrough: rk,
             onSeeked: function () {
-                ((tI.current = !1),
+                ((tD.current = !1),
                     (tB.current = null),
-                    null != nd.current && tN((nd.current.currentTime / nd.current.duration) * 100));
+                    null != nd.current && tA((nd.current.currentTime / nd.current.duration) * 100));
             },
             onAbort: function () {
-                return nP(d.SB.ABORT);
+                return nN(d.SB.ABORT);
             },
             onError: function () {
-                return nP(d.SB.ERROR);
+                return nN(d.SB.ERROR);
             },
             onEmptied: function () {
-                return nP(d.SB.EMPTIED);
+                return nN(d.SB.EMPTIED);
             },
             onStalled: function () {
-                return nP(d.SB.STALLED);
+                return nN(d.SB.STALLED);
             },
             onClick: rR,
-            crossOrigin: e3 ?? void 0,
-            src: nN || nL ? null : (tu ?? null),
+            crossOrigin: e8 ?? void 0,
+            src: nA || nT ? null : (tu ?? null),
             onSourceError: function () {
-                return nP(d.SB.SOURCE_ERROR);
+                return nN(d.SB.SOURCE_ERROR);
             },
             isScrubbing: t_,
             children: (0, r.jsxs)(r.Fragment, {
@@ -888,13 +888,13 @@ function ee(e) {
                             srcLang: "en",
                             default: !0,
                         }),
-                    null != e8 && (0, r.jsx)("track", { ref: ng, src: e8, kind: "metadata" }),
+                    null != e7 && (0, r.jsx)("track", { ref: ng, src: e7, kind: "metadata" }),
                 ],
             }),
         },
         rz = (0, r.jsx)(j, {
             children: (0, r.jsx)(R.pT, {
-                activeLayer: t2 ? D : void 0,
+                activeLayer: t2 ? I : void 0,
                 isFullscreen: t2,
                 videoRef: nd,
                 isActive: tW,
@@ -902,13 +902,13 @@ function ee(e) {
                 isControlBarExpanded: rh,
                 children: (0, r.jsx)(p.D, {
                     innerRef: rH,
-                    className: i()(W.W6, B.i.blurple, { [W.YN]: rX, [W.D$]: null != rY, [W.nZ]: !tW }),
-                    style: rX ? void 0 : { minWidth: tt, minHeight: tn },
+                    className: i()(W.W6, B.i.blurple, { [W.YN]: rV, [W.D$]: null != rY, [W.nZ]: !tW }),
+                    style: rV ? void 0 : { minWidth: tt, minHeight: tn },
                     "data-fullscreen": t2,
                     "data-dvp-controls-visible": rh || t_,
                     "data-testid": "discord-web-video-player-container",
                     tabIndex: tW ? -1 : 0,
-                    focusProps: tW ? void 0 : { ringTarget: tL },
+                    focusProps: tW ? void 0 : { ringTarget: tT },
                     onMouseEnter: function () {
                         (tx(!0),
                             ru(!1),
@@ -924,17 +924,17 @@ function ee(e) {
                     onKeyDown: function (e) {
                         e.key !== d.TJ.SPACE ||
                             (e.target !== e.currentTarget && e.target !== nm.current) ||
-                            (e.preventDefault(), tW || e.repeat || (rd(), rN()));
+                            (e.preventDefault(), tW || e.repeat || (rd(), rA()));
                     },
                     onPointerDown: function (e) {
                         (rm(),
-                            (tA.current = null),
+                            (tC.current = null),
                             (tR.current = null),
                             "touch" !== e.pointerType ||
                                 (e.isPrimary &&
-                                    null == eI &&
-                                    rA(e.target, e.currentTarget) &&
-                                    (tA.current = {
+                                    null == eD &&
+                                    rC(e.target, e.currentTarget) &&
+                                    (tC.current = {
                                         pointerId: e.pointerId,
                                         x: e.clientX,
                                         y: e.clientY,
@@ -943,27 +943,27 @@ function ee(e) {
                                     })));
                     },
                     onPointerMove: function (e) {
-                        let t = tA.current;
+                        let t = tC.current;
                         null != t && Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 && (t.moved = !0);
                     },
                     onPointerUp: function (e) {
-                        let t = tA.current;
-                        ((tA.current = null),
+                        let t = tC.current;
+                        ((tC.current = null),
                             null == t ||
                                 "touch" !== e.pointerType ||
                                 e.pointerId !== t.pointerId ||
-                                !rA(e.target, e.currentTarget) ||
+                                !rC(e.target, e.currentTarget) ||
                                 ((tR.current = { target: e.target, expiresAt: performance.now() + 1e4 }),
                                 t.moved ||
                                     performance.now() - t.startedAt > 500 ||
                                     Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 ||
-                                    rN()));
+                                    rA()));
                     },
                     onPointerCancel: () => {
-                        tA.current = null;
+                        tC.current = null;
                     },
                     onPointerLeave: () => {
-                        tA.current = null;
+                        tC.current = null;
                     },
                     onClickCapture: function (e) {
                         let t = tR.current;
@@ -980,7 +980,7 @@ function ee(e) {
                         ref: nm,
                         className: i()(W.NS, { [W.DO]: "portrait" === a, [W.r7]: "landscape" === a }),
                         tabIndex: -1,
-                        onKeyDown: rO,
+                        onKeyDown: rQ,
                         "data-testid": "discord-web-video-player-frame",
                         style: {
                             "--custom-footer-horizontal-padding": `${nG.footerHorizontalPaddingPx}px`,
@@ -991,7 +991,7 @@ function ee(e) {
                             "--custom-duration-margin": `${nG.durationMarginPx}px`,
                             "--custom-playhead-size": `${nG.playheadSizePx}px`,
                             "--custom-timeline-hitbox-offset": `${nG.timelineHitboxOffsetPx}px`,
-                            "--custom-dvp-timeline-row-gap": nO === d.oA.LG ? "var(--space-6)" : "var(--space-4)",
+                            "--custom-dvp-timeline-row-gap": nQ === d.oA.LG ? "var(--space-6)" : "var(--space-4)",
                             "--custom-volume-slider-margin-start": `${nG.volumeSliderMarginStartPx}px`,
                             "--custom-volume-slider-padding-inline": `${nG.volumeSliderPaddingInlinePx}px`,
                             "--custom-volume-group-margin-end": `${nG.volumeGroupMarginEndPx}px`,
@@ -1000,27 +1000,27 @@ function ee(e) {
                                 null != nG.trailingGroupWidthPx ? `${nG.trailingGroupWidthPx}px` : "auto",
                         },
                         children: [
-                            tW && e5 && !ns && (0, r.jsx)("canvas", { ref: nf, className: W.Xm }),
+                            tW && e9 && !ns && (0, r.jsx)("canvas", { ref: nf, className: W.Xm }),
                             rU && em?.({ replay: r_ }),
-                            ef(rV),
+                            ef(rX),
                             tj !== d.h$.READY &&
                                 tp === d.Q6.PLAYING &&
                                 null != tu &&
                                 (0, r.jsx)("span", {
-                                    className: i()(W.S, { [W.F]: "center" === e7 }),
+                                    className: i()(W.S, { [W.F]: "center" === e5 }),
                                     "data-testid": "discord-web-video-player-loading-spinner",
                                     children: (0, r.jsx)(h.y, { type: h.y.Type.WANDERING_CUBES }),
                                 }),
-                            (0, r.jsx)(Q.A, {
+                            (0, r.jsx)(O.A, {
                                 message: to({ hasVideoAsset: null != tu, playerState: tp, pauseReason: nv }),
                                 showOverlay: null == tu,
                             }),
                             !rG &&
                                 nS &&
-                                null != nC &&
+                                null != nw &&
                                 (0, r.jsx)(l.Suspense, {
                                     fallback: null,
-                                    children: (0, r.jsx)(Z, { stats: nC, onClose: nw }),
+                                    children: (0, r.jsx)(Z, { stats: nw, onClose: nP }),
                                 }),
                             !rG &&
                                 null != ek &&
@@ -1039,13 +1039,13 @@ function ee(e) {
                                 }),
                             !rG &&
                                 tW &&
-                                null != eQ &&
+                                null != eO &&
                                 (0, r.jsx)("div", {
                                     className: W.Wq,
                                     "data-testid": "discord-web-video-player-top-start-overlay",
                                     onFocus: rv,
                                     onBlur: rx,
-                                    children: eQ({ visible: rh, animSpring: rj, size: nO }),
+                                    children: eO({ visible: rh, animSpring: rj, size: nQ }),
                                 }),
                             na &&
                                 tp !== d.Q6.ENDED &&
@@ -1100,11 +1100,11 @@ function ee(e) {
                                 tp,
                             ),
                             nu &&
-                                null != nT &&
+                                null != nL &&
                                 !rU &&
                                 (0, r.jsx)(u.animated.div, {
                                     className: W.o$,
-                                    ref: rI,
+                                    ref: rD,
                                     "data-testid": "discord-web-video-player-captions",
                                     style: {
                                         translateY: (0, u.to)(
@@ -1116,7 +1116,7 @@ function ee(e) {
                                         variant: "body-lg/semibold",
                                         color: "text-overlay-light",
                                         className: W.qh,
-                                        children: nT.text,
+                                        children: nL.text,
                                     }),
                                 }),
                             tW &&
@@ -1145,10 +1145,10 @@ function ee(e) {
                                                 ),
                                             },
                                             children: (0, r.jsx)(F.Ay, {
-                                                percent: null != tw ? tw : tS,
+                                                percent: null != tP ? tP : tS,
                                                 animate:
                                                     !0 !== nh.current &&
-                                                    !tT &&
+                                                    !tL &&
                                                     tp === d.Q6.PLAYING &&
                                                     nB &&
                                                     tj === d.h$.READY,
@@ -1163,14 +1163,14 @@ function ee(e) {
                                                 persistPlayhead: e0,
                                                 onClick: rM,
                                                 onScrubBack: rS,
-                                                onScrubForward: rC,
+                                                onScrubForward: rw,
                                                 onDragStateChange: function (e) {
-                                                    if (((tQ.current = e), eT?.(e), t$(e), e))
+                                                    if (((tO.current = e), eL?.(e), t$(e), e))
                                                         ((tK.current = tp === d.Q6.PLAYING),
-                                                            (tO.current = tp === d.Q6.ENDED),
+                                                            (tQ.current = tp === d.Q6.ENDED),
                                                             tK.current
                                                                 ? nd.current?.pause()
-                                                                : tO.current && ra(d.Q6.PAUSED, d.KB.SEEK));
+                                                                : tQ.current && ra(d.Q6.PAUSED, d.KB.SEEK));
                                                     else {
                                                         let e = nd.current,
                                                             t =
@@ -1180,15 +1180,15 @@ function ee(e) {
                                                         tK.current
                                                             ? ((tK.current = !1),
                                                               t ? ra(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE) : e?.play())
-                                                            : tO.current
-                                                              ? ((tO.current = !1),
+                                                            : tQ.current
+                                                              ? ((tQ.current = !1),
                                                                 t
                                                                     ? ra(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE)
                                                                     : ra(d.Q6.PLAYING, d.KB.USER))
                                                               : t && ra(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE);
                                                     }
                                                 },
-                                                indicatorConfig: e4,
+                                                indicatorConfig: e3,
                                                 scrubPreviewCues: nE,
                                                 onIndicatorSeek: rM,
                                                 getCurrentTimeSec: nb,
@@ -1213,7 +1213,7 @@ function ee(e) {
                                                     (e) => (e < 0.3 ? "none" : "auto"),
                                                 ),
                                             },
-                                            children: (0, r.jsx)(L.A, {
+                                            children: (0, r.jsx)(T.A, {
                                                 playerState: tp,
                                                 animSpring: rj,
                                                 visible: rh,
@@ -1221,22 +1221,22 @@ function ee(e) {
                                                     null == es || (nd.current?.currentTime ?? 0) + 1 < nU,
                                                 hideCaptionBtn: null == ec,
                                                 hideTranscriptBtn: null == ed,
-                                                hideFullScreenBtn: eO,
+                                                hideFullScreenBtn: eQ,
                                                 hidePlaybackSpeedBtn: nY,
-                                                hideSkipButtons: n9,
-                                                compactTimeDisplay: n8,
-                                                size: nO,
+                                                hideSkipButtons: n4,
+                                                compactTimeDisplay: n7,
+                                                size: nQ,
                                                 downloadUrl: eF,
                                                 downloadContentType: e_,
                                                 extraButtons: e$,
-                                                expandButton: nX,
+                                                expandButton: nV,
                                                 autoFocus: e1,
                                                 keyDownHandlerRef: rK,
                                                 volume: tq,
                                                 muted: t0,
                                                 transcriptEnabled: na,
                                                 captionEnabled: nu,
-                                                handlePlaybackBtnClick: rP,
+                                                handlePlaybackBtnClick: rN,
                                                 handleTranscriptBtnClick: function () {
                                                     ni(!na);
                                                 },
@@ -1249,25 +1249,25 @@ function ee(e) {
                                                         let e = rb();
                                                         if (null == e) return;
                                                         try {
-                                                            (0, w.tl)(e);
+                                                            (0, P.tl)(e);
                                                         } catch {
                                                             return;
                                                         }
-                                                        ((nZ.current = e), e.addEventListener(w.Wb, ry), eh?.(!0));
+                                                        ((nZ.current = e), e.addEventListener(P.Wb, ry), eh?.(!0));
                                                     } else {
                                                         let e = nZ.current ?? rb();
                                                         ((nZ.current = null),
                                                             null != e &&
-                                                                (e.removeEventListener(w.Wb, ry),
+                                                                (e.removeEventListener(P.Wb, ry),
                                                                 eh?.(!1),
-                                                                (0, w.sP)(e)));
+                                                                (0, P.sP)(e)));
                                                     }
                                                     t6(e);
                                                 },
                                                 handleSeekBackBtnClick: rS,
-                                                handleSeekForwardBtnClick: rC,
+                                                handleSeekForwardBtnClick: rw,
                                                 autoHideVolumeSlider: nn,
-                                                floatingVolumeSlider: n4,
+                                                floatingVolumeSlider: n3,
                                                 hideVolumeSlider: nt,
                                                 handleControlBarPendingInteraction: t$,
                                                 onVolumeChange: function (e) {
@@ -1275,7 +1275,7 @@ function ee(e) {
                                                 },
                                                 onMutedChange: r$,
                                                 onVolumeExpandedChange: function (e) {
-                                                    nl(e || !n7);
+                                                    nl(e || !n5);
                                                 },
                                             }),
                                         }),
@@ -1296,7 +1296,7 @@ function ee(e) {
                             !tW &&
                                 (0, r.jsx)("div", {
                                     className: W.mF,
-                                    ref: tL,
+                                    ref: tT,
                                     children: (0, r.jsx)(v.PlayIcon, {
                                         size: "xs",
                                         color: "currentColor",

@@ -97,8 +97,8 @@ var S = n(761821),
     C = n(46653),
     O = n(734057),
     R = n(808728),
-    L = n(83880),
-    y = n(967198),
+    y = n(83880),
+    L = n(967198),
     b = n(531685),
     D = n(672396);
 let v = Object.freeze({
@@ -467,7 +467,7 @@ class X extends i.Ay.PersistedStore {
     ];
     initialize(e) {
         if (
-            (this.waitFor(C.default, O.A, R.A, L.A, y.A, b.A),
+            (this.waitFor(C.default, O.A, R.A, y.A, L.A, b.A),
             this.syncWith([C.default], () => {
                 let e = C.default.getId();
                 H = null != e ? V(e) : { ...v };
@@ -499,12 +499,12 @@ class X extends i.Ay.PersistedStore {
         return P === e;
     }
     isPinned(e) {
-        let t = L.A.getLayout(u.YU);
+        let t = y.A.getLayout(u.YU);
         return (
             null != t &&
             null !=
                 t.widgets.find((t) => {
-                    let n = L.A.getWidget(t);
+                    let n = y.A.getWidget(t);
                     return null != n && n.type === e && !!n.pinned;
                 })
         );
@@ -619,7 +619,7 @@ let q = new X(a.h, {
                 (R.A.hasChannels(e) && (null == t || R.A.hasSelectableChannel(e, t))) ||
                 ((e = null), (t = null)),
             null != t && null == O.A.getChannel(t) && ((e = null), (t = null)),
-            null == e && null == t && (e = y.A.getGuildId()),
+            null == e && null == t && (e = L.A.getGuildId()),
             null != e && null == t)
         ) {
             let n = R.A.getDefaultChannel(e);

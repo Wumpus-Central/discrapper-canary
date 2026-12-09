@@ -71,8 +71,8 @@ n.d(
                 } = t,
                 {
                     applicationAllowedForUser: R,
-                    applicationAllowedForChannel: L,
-                    isGuildInstalled: y,
+                    applicationAllowedForChannel: y,
+                    isGuildInstalled: L,
                     isUserInstalled: b,
                     commandBotId: D,
                 } = n;
@@ -94,12 +94,12 @@ n.d(
             let P = null != i ? (0, f.wz)(i) : void 0;
             if (null == P || l.zy(p, I.xBc.ADMINISTRATOR) || (b && e.integration_types?.includes(s.b.USER_INSTALL)))
                 return 0;
-            if ((!C || !O) && y && (null == e.integration_types || e.integration_types.includes(s.b.GUILD_INSTALL)))
+            if ((!C || !O) && L && (null == e.integration_types || e.integration_types.includes(s.b.GUILD_INSTALL)))
                 return 5;
             if (i instanceof u.YB) {
-                a()(void 0 !== L, "missing applicationAllowedForChannel");
+                a()(void 0 !== y, "missing applicationAllowedForChannel");
                 let t = m(e.permissions, i, P);
-                if (!1 === t || (!0 !== t && !1 === L)) return 6;
+                if (!1 === t || (!0 !== t && !1 === y)) return 6;
             }
             let M = g(e.permissions, P, T, S, N);
             if (!0 === M) return 0;

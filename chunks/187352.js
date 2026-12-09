@@ -1,5 +1,5 @@
 let i, r;
-n.d(t, { Ay: () => U, Zs: () => L });
+n.d(t, { Ay: () => U, Zs: () => y });
 var a = n(143236),
     s = n(424899),
     l = n.n(s),
@@ -79,7 +79,7 @@ class R {
         return [e, n];
     }
 }
-function L(e) {
+function y(e) {
     let t, n, a;
     ((t = c().parserFor(e(T))),
         (n = c().reactFor(c().ruleOutput(T, "react"))),
@@ -90,9 +90,9 @@ function L(e) {
         (a = c().parserFor(T)),
         (r = (e, t, n) => a(e + "\n\n", { inline: !1, context: t, unsafeContext: n })));
 }
-function y(e, t) {
+function L(e, t) {
     if (null == e) return "";
-    (null == i && L(n(759794).A), (e = e.replace(/^\n+|\n+$/g, "")));
+    (null == i && y(n(759794).A), (e = e.replace(/^\n+|\n+$/g, "")));
     let r = S.test(e),
         a = N.test(e);
     return r || a ? new R(e, t, a) : e;
@@ -220,7 +220,7 @@ class M extends a.EventEmitter {
             this.emit("locale", this._chosenLocale, t));
     }
     setUpdateRules(e) {
-        L(e);
+        y(e);
     }
     getLanguages() {
         return this._languages;
@@ -282,13 +282,13 @@ class M extends a.EventEmitter {
             s = i[t] || r[t];
         if ("object" == typeof s) return n({ messages: s, defaultMessages: r[t], locale: a });
         try {
-            return y(s, a);
+            return L(s, a);
         } catch (e) {
             if (
                 (console.warn(`Failed parsing intl key '${String(t)}' in locale '${a}' defaulting to English`, e),
                 "string" == typeof (s = r[t]))
             )
-                return y(s, a);
+                return L(s, a);
         }
         return "";
     };

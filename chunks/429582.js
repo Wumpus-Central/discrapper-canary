@@ -40,8 +40,8 @@ function N() {
 let C = new Set(),
     O = new Set(),
     R = null,
-    L = !1,
     y = !1,
+    L = !1,
     b = !1,
     D = new Set(),
     v = new WeakMap(),
@@ -322,7 +322,7 @@ function eR(e) {
         for (let e of r) e.removeAttribute(z);
     }
 }
-function eL(e) {
+function ey(e) {
     let { iframe: t, clip: n } = e;
     return eR(() => {
         let e = [];
@@ -348,13 +348,13 @@ function eL(e) {
         return e.join(" ");
     }, eO(t));
 }
-function ey() {
+function eL() {
     let e = g;
     if (null != e && eC(e)) return ((b = !0), !0);
     if (b || null == R || null == e) return !1;
     for (let t of l.values()) if (t.iframe !== e && e8(t.iframe)?.clip != null) return !1;
     let t = e8(e);
-    return t?.clip != null && JSON.stringify(t) === R.layout && eL({ iframe: e, clip: t.clip }) === R.value;
+    return t?.clip != null && JSON.stringify(t) === R.layout && ey({ iframe: e, clip: t.clip }) === R.value;
 }
 function eb(e) {
     if (((I = !1), (m = e[0]?.clip ?? null), (g = 1 === e.length ? e[0].iframe : null), (h = performance.now()), x)) {
@@ -519,7 +519,7 @@ function eb(e) {
         })(e, n),
         M?.mutations.takeRecords(),
         (R = null),
-        (L = !0));
+        (y = !0));
 }
 function eD(e) {
     for (let [t, n] of ((m = e), [...en.keys(), ...er].map((e) => [e, e_(e)]))) eE(t, e, n);
@@ -666,10 +666,10 @@ function ez() {
         ? eY(!0)
         : 0 === l.size ||
           null == m ||
-          y ||
-          ((y = !0),
+          L ||
+          ((L = !0),
           requestAnimationFrame(() => {
-              ((y = !1), ey() || e$(!0));
+              ((L = !1), eL() || e$(!0));
           }));
 }
 function eX() {
@@ -677,7 +677,7 @@ function eX() {
 }
 function eq() {
     if (((u = null), null == c && 0 !== l.size)) {
-        if (ey()) {
+        if (eL()) {
             ((_ = Math.min(_ + 1, d.length - 1)), eX(), ej());
             return;
         }
@@ -780,13 +780,13 @@ function eQ() {
     else {
         if (a) return (eX(), o);
         (I && eb(t),
-            L &&
-                ((L = !1),
+            y &&
+                ((y = !1),
                 (function (e) {
                     if (((R = null), 1 !== e.length)) return;
                     let { iframe: t } = e[0],
                         n = e8(t);
-                    n?.clip != null && (R = { layout: JSON.stringify(n), value: eL({ iframe: t, clip: n.clip }) });
+                    n?.clip != null && (R = { layout: JSON.stringify(n), value: ey({ iframe: t, clip: n.clip }) });
                 })(t)),
             eX(),
             ej());
@@ -1334,7 +1334,7 @@ n.d(
                             (eU = null),
                             ek.clear(),
                             (R = null),
-                            (L = !1),
+                            (y = !1),
                             (p = null),
                             (A = !1),
                             null != u && (clearTimeout(u), (u = null))),

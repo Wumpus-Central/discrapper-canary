@@ -23,9 +23,9 @@ var i = n(284009),
     C = n(645959),
     O = n(661191),
     R = n(851109),
-    L = n(989342),
-    y = n(435558),
-    b = n.n(y),
+    y = n(989342),
+    L = n(435558),
+    b = n.n(L),
     D = n(849077);
 let v = class {
     _messages = [];
@@ -459,7 +459,7 @@ let ei = new en(s.h, {
     },
     NOTIFICATIONS_INBOX_ITEM_ACK: function (e) {
         let { channelId: t, messageId: n } = e;
-        (0, L.z)({ channelId: t, id: n }, Y) && (Y = null);
+        (0, y.z)({ channelId: t, id: n }, Y) && (Y = null);
     },
     NOTIFICATIONS_INBOX_CLOSE: function () {
         Y = null;

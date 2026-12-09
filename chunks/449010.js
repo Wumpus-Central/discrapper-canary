@@ -11,7 +11,7 @@
     yO: () => eg,
     xB: () => eN,
     Yf: () => eR,
-    IV: () => eL,
+    IV: () => ey,
     dQ: () => eC,
     jh: () => el,
     r8: () => em,
@@ -60,8 +60,8 @@ var s = n(517846),
     C = n(383394),
     O = n(544180),
     R = n(711014),
-    L = n(129230),
-    y = n(927813),
+    y = n(129230),
+    L = n(927813),
     b = n(856383),
     D = n(499785),
     v = n(789999),
@@ -71,7 +71,7 @@ function U(e) {
     if (Math.random() > 0.1) return;
     let t = null == e.apiResponseTimestamp ? null : e.apiResponseTimestamp - e.initialSendTimestamp,
         n = (0, P.O)();
-    L.default.track(M.HAw.EARNED_DECISION_ROUNDTRIP, {
+    y.default.track(M.HAw.EARNED_DECISION_ROUNDTRIP, {
         ...(0, m.A)(),
         endpoint: e.endpoint,
         was_successful: e.wasSuccessful,
@@ -117,7 +117,7 @@ function x(e, t, n) {
     if (Math.random() > 0.1) return;
     let i = null == e.apiResponseTimestamp ? null : e.apiResponseTimestamp - e.initialSendTimestamp,
         r = (0, P.O)();
-    L.default.track(M.HAw.QUEST_DECISION_ROUNDTRIP, {
+    y.default.track(M.HAw.QUEST_DECISION_ROUNDTRIP, {
         ...(0, m.A)(),
         endpoint: e.endpoint,
         was_successful: e.wasSuccessful,
@@ -556,7 +556,7 @@ async function em(e, t) {
         (c?.uuid != null && N.append("client_heartbeat_session_id", c.uuid),
             null != u.uuid && N.append("client_ad_session_id", u.uuid),
             T.forEach((e) => N.append("visible_guild_ids", e)));
-        let y = (
+        let L = (
                 await l.Bo.get({
                     url: `${M.Rsh.QUEST_FETCH_QUEST_TO_DELIVER}?${N.toString()}`,
                     rejectWithError: !1,
@@ -567,7 +567,7 @@ async function em(e, t) {
                 e === j.p9.MOBILE_HOME_DOCK_AREA ||
                 (e === j.p9.DESKTOP_ACCOUNT_PANEL_AREA &&
                     Y.w.getConfig({ location: "QuestActionCreators.fetchQuestToDeliver" }).enabled),
-            D = y.creative?.creative_type !== a.p.BOUNTY || b ? y.creative : null,
+            D = L.creative?.creative_type !== a.p.BOUNTY || b ? L.creative : null,
             v = null,
             P = null;
         if (null != D)
@@ -575,7 +575,7 @@ async function em(e, t) {
                 case a.p.QUEST: {
                     let e = D.creative_content,
                         t = e.id,
-                        i = y.user_status,
+                        i = L.user_status,
                         r = null != i && i.quest_id !== t;
                     ((s =
                         n && void 0 !== i && !r
@@ -585,7 +585,7 @@ async function em(e, t) {
                                   user_status: i,
                                   targeted_content: [],
                                   preview: !1,
-                                  traffic_metadata_sealed: y.traffic_metadata_sealed,
+                                  traffic_metadata_sealed: L.traffic_metadata_sealed,
                               })).config
                             : (0, B.Yn)(e)),
                         (v = { type: a.p.QUEST, questId: s.id }),
@@ -600,7 +600,7 @@ async function em(e, t) {
                     P = D.creative_content?.ad_content_id ?? null;
             }
         else {
-            let e = y.quest;
+            let e = L.quest;
             null != e && ((s = (0, B.Yn)(e)), (v = { type: a.p.QUEST, questId: s.id }), n && (await en()));
         }
         (o.h.dispatch({
@@ -611,43 +611,43 @@ async function em(e, t) {
             isNoFill: D?.creative_type === a.p.NO_FILL,
             noFillAdContentId: P,
             adDecisionData: {
-                ad_id: y.ad_identifiers?.ad_id,
-                adset_id: y.ad_identifiers?.adset_id,
-                ad_set_id: y.ad_identifiers?.ad_set_id,
-                campaign_id: y.ad_identifiers?.campaign_id,
-                creative_id: y.ad_identifiers?.creative_id,
-                creative_type: y.ad_identifiers?.creative_type,
-                decision_id: y.request_id,
-                is_targeted: null != y.ad_identifiers,
+                ad_id: L.ad_identifiers?.ad_id,
+                adset_id: L.ad_identifiers?.adset_id,
+                ad_set_id: L.ad_identifiers?.ad_set_id,
+                campaign_id: L.ad_identifiers?.campaign_id,
+                creative_id: L.ad_identifiers?.creative_id,
+                creative_type: L.ad_identifiers?.creative_type,
+                decision_id: L.request_id,
+                is_targeted: null != L.ad_identifiers,
             },
-            metadataSealed: y.metadata_sealed,
-            trafficMetadataSealed: y.traffic_metadata_sealed,
-            provenanceMetadataSealed: y.provenance_metadata_sealed,
-            adContext: y.ad_context,
-            responseTtlSeconds: y.response_ttl_seconds,
+            metadataSealed: L.metadata_sealed,
+            trafficMetadataSealed: L.traffic_metadata_sealed,
+            provenanceMetadataSealed: L.provenance_metadata_sealed,
+            adContext: L.ad_context,
+            responseTtlSeconds: L.response_ttl_seconds,
             placement: e,
             fetchedAt: i,
         }),
             k.recordQuestRequestApiResponse(r, {
                 wasSuccessful: !0,
-                adRequestId: String(y.request_id),
+                adRequestId: String(L.request_id),
                 currentCreative: v,
                 currentFetchedAt: i,
             }));
         let U = (0, A.K2)(v);
         if (null == v || null == U) return;
         (e === j.p9.DESKTOP_ACCOUNT_PANEL_AREA && G.A.startTracking(U, v.type),
-            L.default.track(M.HAw.QUEST_DECISION_RECEIVED, {
+            y.default.track(M.HAw.QUEST_DECISION_RECEIVED, {
                 ...(0, m.A)(),
                 quest_id: v.type === a.p.QUEST ? U : null,
                 ad_content_id: U,
                 creative_type: v.type,
                 caller_source: t,
-                ad_request_id: String(y.request_id),
+                ad_request_id: String(L.request_id),
             }));
     } catch (n) {
         (k.recordQuestRequestApiResponse(r, { wasSuccessful: !1, currentFetchedAt: i }),
-            L.default.track(M.HAw.QUEST_DECISION_ROUNDTRIP_ERROR, {
+            y.default.track(M.HAw.QUEST_DECISION_ROUNDTRIP_ERROR, {
                 ...(0, m.A)(),
                 reason: n?.message ?? null,
                 api_error: new d.A(n).getAnyErrorMessage(),
@@ -734,7 +734,7 @@ async function eC(e) {
         }
     }
 }
-let eO = 5 * y.A.Millis.MINUTE;
+let eO = 5 * L.A.Millis.MINUTE;
 async function eR() {
     let e = j.p9.QUEST_HOME_BANNER_DESKTOP;
     if (c.A.isFetchingAdToDeliverByPlacement(e) || !c.A.canRefreshAd(e)) return;
@@ -788,7 +788,7 @@ async function eR() {
         throw (o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_FAILURE", error: new d.A(t), placement: e }), t);
     }
 }
-async function eL(e) {
+async function ey(e) {
     let t = j.p9.QUEST_HOME_BANNER_DESKTOP,
         n = Date.now();
     o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_BEGIN", placement: t });
@@ -826,7 +826,7 @@ async function eL(e) {
         throw (o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_FAILURE", error: new d.A(e), placement: t }), e);
     }
 }
-let ey = new Map();
+let eL = new Map();
 async function eb(e, t, n, i) {
     if (null == i) {
         let i = es.get(e);
@@ -867,7 +867,7 @@ async function eb(e, t, n, i) {
         return (es.set(e, r), r);
     }
     let r = await (function (e, t) {
-        let n = ey.get(e.id);
+        let n = eL.get(e.id);
         if (null != n) return n;
         let i = (async function (e, t) {
             try {
@@ -910,10 +910,10 @@ async function eb(e, t, n, i) {
                     }
                 })(e, t);
             } finally {
-                ey.delete(e);
+                eL.delete(e);
             }
         })(e.id, t);
-        return (ey.set(e.id, i), i);
+        return (eL.set(e.id, i), i);
     })(i, j.uF.QUEST_HOME_HERO);
     if (r.errors.length > 0) throw Error("Failed to claim quest series reward");
     return r;

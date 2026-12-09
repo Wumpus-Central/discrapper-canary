@@ -25,7 +25,7 @@ function R(e) {
     let { x: t, y: n } = e;
     return `${t},${n}`;
 }
-function L(e, t) {
+function y(e, t) {
     let n = C[e];
     if (null == n || 0 === n.length) return;
     let i = t.get(o.N.NOTE);
@@ -35,7 +35,7 @@ function L(e, t) {
         l = n.filter((e) => !s.has(R(e.position)));
     l.length !== n.length && (0 === l.length ? delete C[e] : (C[e] = l));
 }
-function y() {
+function L() {
     let e = l.Ay.getVoiceChannelId();
     null != e && (m.delete(e), (p[e] = p[e] ?? !0));
 }
@@ -44,7 +44,7 @@ class b extends i.Ay.PersistedStore {
     static persistKey = "GuildRoomStore";
     initialize(e) {
         (this.waitFor(a.default, s.A, l.Ay),
-            this.syncWith([l.Ay], y),
+            this.syncWith([l.Ay], L),
             (g = (T = e?.rememberVideoOverlayVisibility ?? !1) && (e?.videoOverlayVisibility ?? !1)));
     }
     getState() {
@@ -94,7 +94,7 @@ let D = new b(r.h, {
         ((E[t.roomId] = a),
             (A[t.roomId] = i),
             (f[t.roomId] = r),
-            L(t.roomId, r),
+            y(t.roomId, r),
             null != n && (null != h && (h = null), null != I && (I = null)));
     },
     GUILD_ROOM_CONNECT_FAILURE: function (e) {
@@ -116,7 +116,7 @@ let D = new b(r.h, {
     GUILD_ROOM_UPDATE: function (e) {
         let { room: t } = e,
             { users: n, objects: i, ...r } = t;
-        ((E[t.roomId] = r), (f[t.roomId] = i), L(t.roomId, i));
+        ((E[t.roomId] = r), (f[t.roomId] = i), y(t.roomId, i));
         let s = a.default.getId(),
             l = A[t.roomId]?.get(s);
         ((A[t.roomId] = n), null != l && A[t.roomId]?.set(s, l));

@@ -187,7 +187,7 @@ function g(e) {
         } = e,
         C = r.useContext(c._),
         { ref: O, ...R } = m({ labelledBy: T ?? C?.labelId, orientation: S, isDisabled: I }),
-        L = g.some((e) => e.value === d);
+        y = g.some((e) => e.value === d);
     return (0, i.jsx)("div", {
         ...R,
         ref: O,
@@ -200,7 +200,7 @@ function g(e) {
             (0, i.jsx)(
                 p,
                 {
-                    hasSelection: L,
+                    hasSelection: y,
                     disabled: I,
                     checked: d === e.value,
                     option: e,

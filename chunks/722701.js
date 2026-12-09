@@ -81,8 +81,8 @@ let I = [],
                 C = !m && c.delete(n),
                 O = !m && u.delete(n),
                 R = o.get(n),
-                L = (m || (null != R && R.publishedRevision !== A)) && _.delete(n),
-                y =
+                y = (m || (null != R && R.publishedRevision !== A)) && _.delete(n),
+                L =
                     null == g ||
                     ((t = R?.patchNotesSent ?? f),
                     t.length === g.length &&
@@ -94,7 +94,7 @@ let I = [],
             if (
                 !C &&
                 !O &&
-                !L &&
+                !y &&
                 R?.publishState === i &&
                 R.surface === a &&
                 (0, r.v)(R.previewAppChannels, s) &&
@@ -103,7 +103,7 @@ let I = [],
                 R.publishedRevision === A &&
                 R.publishedAt === h &&
                 R.publishing === m &&
-                R.patchNotesSent === y &&
+                R.patchNotesSent === L &&
                 R.newUiUnpublished === T &&
                 (R.safetyHold ?? !1) === S &&
                 (0, l.t)(R.views ?? null, N)
@@ -118,7 +118,7 @@ let I = [],
                 publishedRevision: A,
                 publishedAt: h,
                 publishing: m,
-                patchNotesSent: y,
+                patchNotesSent: L,
                 newUiUnpublished: T,
                 safetyHold: S,
                 views: N,

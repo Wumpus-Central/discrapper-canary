@@ -1,8 +1,8 @@
-var l = t(582128);
-let i = (0, t(196765).v)(() => ({ request: null, startingProjectIds: new Set(), openingProjectIds: new Set() }));
-function u(e, n, t) {
+var l = n(582128);
+let i = (0, n(196765).v)(() => ({ request: null, startingProjectIds: new Set(), openingProjectIds: new Set() }));
+function u(e, t, n) {
     let l = new Set(e);
-    return (t ? l.add(n) : l.delete(n), l);
+    return (n ? l.add(t) : l.delete(t), l);
 }
 let a = new Map();
 function r() {
@@ -11,8 +11,8 @@ function r() {
 function s(e) {
     return i.getState().request?.projectId === e;
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         B0: function (e) {
@@ -23,14 +23,14 @@ t.d(
         Lm: function (e) {
             return i.getState().startingProjectIds.has(e);
         },
-        Rr: function (e, n) {
-            i.setState((t) => {
-                let { openingProjectIds: l } = t;
-                return { openingProjectIds: u(l, e, n) };
+        Rr: function (e, t) {
+            i.setState((n) => {
+                let { openingProjectIds: l } = n;
+                return { openingProjectIds: u(l, e, t) };
             });
         },
         ZJ: function (e) {
-            return i((n) => n.request?.projectId === e || n.openingProjectIds.has(e));
+            return i((t) => t.request?.projectId === e || t.openingProjectIds.has(e));
         },
         aC: function (e) {
             return (a.get(e) ?? 0) > 0;
@@ -41,22 +41,22 @@ t.d(
                     () => (
                         a.set(e, (a.get(e) ?? 0) + 1),
                         () => {
-                            let n = (a.get(e) ?? 1) - 1;
-                            n > 0 ? a.set(e, n) : (a.delete(e), s(e) && r());
+                            let t = (a.get(e) ?? 1) - 1;
+                            t > 0 ? a.set(e, t) : (a.delete(e), s(e) && r());
                         }
                     ),
                     [e],
                 ),
-                i((n) => (n.request?.projectId === e ? n.request : null))
+                i((t) => (t.request?.projectId === e ? t.request : null))
             );
         },
         sB: function (e) {
-            return i((n) => null != e && n.startingProjectIds.has(e));
+            return i((t) => null != e && t.startingProjectIds.has(e));
         },
-        zv: function (e, n) {
-            i.setState((t) => {
-                let { startingProjectIds: l } = t;
-                return { startingProjectIds: u(l, e, n) };
+        zv: function (e, t) {
+            i.setState((n) => {
+                let { startingProjectIds: l } = n;
+                return { startingProjectIds: u(l, e, t) };
             });
         },
     },

@@ -66,7 +66,7 @@ function O(e) {
     return `${t} ${n} ${i} ${r} ${a}`;
 }
 let R = null;
-function L() {
+function y() {
     return (
         null == R &&
             (R = new Map(
@@ -89,7 +89,7 @@ function L() {
         R
     );
 }
-let y = new Map();
+let L = new Map();
 function b(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = e?.isConnected === !0 ? e : document,
@@ -114,16 +114,16 @@ let D = function (e) {
     },
     v = function (e, t) {
         let n = (0, h.fl)(e),
-            i = y.get(e),
+            i = L.get(e),
             r = !1;
         if ("keydown" === t.type) {
             if (
                 null == n ||
                 ((0, f.t8)(n) ? !(0, f.r8)(n) : !n.ownerDocument.hasFocus() || n.ownerDocument.activeElement !== n) ||
-                !L().has(O(t))
+                !y().has(O(t))
             )
                 return;
-            (null == i && ((i = new Map()), y.set(e, i)), (r = i.has(t.keyCode)), i.set(t.keyCode, t));
+            (null == i && ((i = new Map()), L.set(e, i)), (r = i.has(t.keyCode)), i.set(t.keyCode, t));
         } else if (
             i?.delete(t.keyCode) !== !0 ||
             ("release" === t.type &&
@@ -137,8 +137,8 @@ let D = function (e) {
         b(n, { ...t, type: "keydown" === t.type ? "keydown" : "keyup" }, r);
     },
     P = function (e) {
-        let t = y.get(e);
-        if ((y.delete(e), null == t)) return;
+        let t = L.get(e);
+        if ((L.delete(e), null == t)) return;
         let n = (0, h.fl)(e);
         for (let e of t.values()) b(n, { ...e, type: "keyup" });
     },
@@ -194,7 +194,7 @@ function W(e) {
     ((e.parentState = j(e.iframeId)), e.host.dispatch({ type: i.Ii.STATE_UPDATED, state: e.parentState }));
 }
 function Y() {
-    return { type: i.Ii.KEYBINDS_UPDATED, keybinds: [...L().values()] };
+    return { type: i.Ii.KEYBINDS_UPDATED, keybinds: [...y().values()] };
 }
 function K(e) {
     let t = [...e.launchTimingsRequests.values()];

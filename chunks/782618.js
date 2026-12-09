@@ -22,7 +22,7 @@ var i = n(477900),
     C = n(257645),
     O = n(792996),
     R = n(948611);
-function L(e) {
+function y(e) {
     let { sound: t, disabled: n, setIsChildTooltipShowing: a, previewSound: l, analyticsLocations: o } = e,
         { emojiId: A, emojiName: f } = t,
         { text: h, icon: I } = (function (e) {
@@ -103,7 +103,7 @@ n.d(
                     analyticsLocations: T,
                     ref: N,
                 } = e,
-                { emojiId: y, emojiName: b } = t,
+                { emojiId: L, emojiName: b } = t,
                 D = (0, m._9)(t),
                 v = (0, o.bG)([p.default], () => p.default.getCurrentUser()),
                 {
@@ -120,7 +120,7 @@ n.d(
                 G = `sound-${t.soundId}`,
                 x = (0, l.rm)(G),
                 k = r.useMemo(() => ({ ...x, id: G, role: "button" }), [x, G]),
-                F = null != y || null != b,
+                F = null != L || null != b,
                 B = !(0, g.Ir)(v, t, n, !1),
                 [V, H] = r.useState(!1),
                 j = r.useCallback(
@@ -149,7 +149,7 @@ n.d(
                                 "aria-hidden": !0,
                                 ref: w,
                                 children: [
-                                    F && (0, i.jsx)(h.A, { emojiId: y, emojiName: b, className: R.Zg }),
+                                    F && (0, i.jsx)(h.A, { emojiId: L, emojiName: b, className: R.Zg }),
                                     (0, i.jsx)(f.E, {
                                         variant: "body-xs/medium",
                                         color: c ? "text-default" : "text-muted",
@@ -158,7 +158,7 @@ n.d(
                                     }),
                                 ],
                             }),
-                            (0, i.jsx)(L, {
+                            (0, i.jsx)(y, {
                                 sound: t,
                                 disabled: B,
                                 setIsChildTooltipShowing: H,

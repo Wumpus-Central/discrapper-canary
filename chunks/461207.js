@@ -192,7 +192,7 @@ function R(e) {
     }
     return A.delete(e);
 }
-function L(e) {
+function y(e) {
     let t = E.get(e);
     null != t && I(e, t);
     let n = E.delete(e),
@@ -200,10 +200,10 @@ function L(e) {
         r = h.delete(e);
     return n || i || r;
 }
-function y(e) {
+function L(e) {
     let t = !1;
-    for (let [n, { conversation: i }] of E) e(i.channelId, i.guildId) && L(n) && (t = !0);
-    for (let [n, i] of f) e(i.channelId, i.guildId) && L(n) && (t = !0);
+    for (let [n, { conversation: i }] of E) e(i.channelId, i.guildId) && y(n) && (t = !0);
+    for (let [n, i] of f) e(i.channelId, i.guildId) && y(n) && (t = !0);
     return t;
 }
 class b extends i.Ay.Store {
@@ -243,7 +243,7 @@ class b extends i.Ay.Store {
     }
     retainWhere(e) {
         let t = !1;
-        for (let n of new Set([...E.keys(), ...f.keys()])) !e(n) && L(n) && (t = !0);
+        for (let n of new Set([...E.keys(), ...f.keys()])) !e(n) && y(n) && (t = !0);
         t && this.emitChange();
     }
 }
@@ -285,11 +285,11 @@ let D = new b(r.h, {
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        return y((e) => e === t.id);
+        return L((e) => e === t.id);
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        return (!("unavailable" in t) || !0 !== t.unavailable) && y((e, n) => n === t.id);
+        return (!("unavailable" in t) || !0 !== t.unavailable) && L((e, n) => n === t.id);
     },
     MESSAGE_UPDATE: function (e) {
         let { message: t } = e;

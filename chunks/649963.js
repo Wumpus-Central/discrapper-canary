@@ -88,14 +88,14 @@ n.d(
             let I,
                 T = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "Message",
                 R = arguments.length > 4 ? arguments[4] : void 0,
-                L = null != R && !!R.burst,
-                y = null != R && !!R.isRetry;
+                y = null != R && !!R.burst,
+                L = null != R && !!R.isRetry;
             if (
-                !y &&
+                !L &&
                 ((s = t),
                 (u = n),
                 (f = i),
-                (h = L),
+                (h = y),
                 null != (I = E.A.getMessage(s, u)) && I.userHasReactedWithEmoji(f, h))
             )
                 return void l.A.show({
@@ -103,13 +103,13 @@ n.d(
                     body: g.intl.string(g.t.psMorl),
                     confirmText: g.intl.string(g.t["NX+WJN"]),
                 });
-            let b = await O(i, L);
+            let b = await O(i, y);
             return (
-                N("MESSAGE_REACTION_ADD", t, n, i, { burst: L, colors: b }),
+                N("MESSAGE_REACTION_ADD", t, n, i, { burst: y, colors: b }),
                 await c.A.unarchiveThreadIfNecessary(t),
                 r.Bo.put({
                     url: C({ channelId: t, messageId: n, emoji: i, userId: "@me" }),
-                    query: { location: T, type: L ? d.v6.BURST : d.v6.NORMAL },
+                    query: { location: T, type: y ? d.v6.BURST : d.v6.NORMAL },
                     oldFormErrors: !0,
                     rejectWithError: (0, r.fT)(),
                 })
@@ -126,7 +126,7 @@ n.d(
                                 ...(0, o.dI)(e),
                             });
                         }
-                        L
+                        y
                             ? (a.O.announce(g.intl.formatToPlainString(g.t["RJlG+R"], { name: i.name })),
                               p.A.triggerFullscreenAnimation({
                                   channelId: t,
@@ -136,9 +136,9 @@ n.d(
                             : a.O.announce(g.intl.formatToPlainString(g.t.ol4acF, { name: i.name }));
                     })
                     .catch((r) => {
-                        S(r, () => e(t, n, i, T, { burst: L, isRetry: !0 }), { isRetry: y }) &&
-                            (N("MESSAGE_REACTION_REMOVE", t, n, i, { burst: L }),
-                            L
+                        S(r, () => e(t, n, i, T, { burst: y, isRetry: !0 }), { isRetry: L }) &&
+                            (N("MESSAGE_REACTION_REMOVE", t, n, i, { burst: y }),
+                            y
                                 ? a.O.announce(g.intl.formatToPlainString(g.t.fJeu87, { name: i.name }))
                                 : a.O.announce(g.intl.formatToPlainString(g.t["UUn5V+"], { name: i.name })));
                     })

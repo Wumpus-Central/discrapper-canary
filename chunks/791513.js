@@ -82,7 +82,7 @@ function R() {
           ? (N[n].add(e), !0)
           : void 0;
 }
-class L extends A.Ay.PersistedStore {
+class y extends A.Ay.PersistedStore {
     static displayName = "FavoritesSuggestionStore";
     static persistKey = "FavoritesSuggestionStore";
     initialize(e) {
@@ -99,7 +99,7 @@ class L extends A.Ay.PersistedStore {
         return { suggestedChannels: {}, dismissedSuggestions: {}, channelOpensByChannelId: {} };
     }
 }
-let y = new L(f.h, {
+let L = new y(f.h, {
         DISMISS_FAVORITE_SUGGESTION: function (e) {
             let { guildId: t, channelId: n } = e;
             return (null == C[t] && (C[t] = new Set()), C[t].add(n), N[t].delete(n), !0);
@@ -265,7 +265,7 @@ class ei {
             (this.optInEnabled = (0, P.WW)(this.id)),
             (this.hideResourceChannels = (0, u.K)(this.id)),
             (this.favoriteChannelIds = new Set(S.Ay.getGuildFavorites(this.id) ?? [])),
-            (this.suggestedFavoriteChannelId = y.getSuggestedChannelId(this.id)),
+            (this.suggestedFavoriteChannelId = L.getSuggestedChannelId(this.id)),
             (this.collapsedCategoryIds = F.A.getCollapsedCategories()));
         let i = g.A.getMutableGuildChannelsForGuild(this.id),
             a = V.A.getGuild(this.id);
@@ -642,7 +642,7 @@ class el extends er {
                 .map((e) => new ef(this, e, t))
                 .keyBy((e) => e.id)
                 .value()));
-        let n = y.getSuggestedChannelId(e.id),
+        let n = L.getSuggestedChannelId(e.id),
             i = g.A.getChannel(n);
         null != i &&
             null != n &&
@@ -654,7 +654,7 @@ class el extends er {
     }
     updateChannel(e, t) {
         let n = e.id in this.channels && S.Ay.isFavorite(e.guild_id, e.id),
-            i = y.getSuggestedChannelId(e.guild_id);
+            i = L.getSuggestedChannelId(e.guild_id);
         return (e.id !== i || n || (t = { ...t, activeJoinedRelevantThreads: {}, activeJoinedUnreadThreads: {} }),
         e.id in this.channels && this.channels[e.id].updateChannel(e, t))
             ? (this.invalidate(), !0)

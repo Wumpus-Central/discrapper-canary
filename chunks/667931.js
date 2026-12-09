@@ -117,8 +117,8 @@ n.d(
                         y = 1 === o.length && null != d.marker,
                         m = y && null != e.ended_at && "end" === d.marker,
                         T = null != e.ended_at && p >= e.ended_at,
-                        { service: O, operation: b } = u(d),
-                        N = t.categorize(d, O),
+                        { service: O, operation: N } = u(d),
+                        b = t.categorize(d, O),
                         C = {
                             key: 1 === o.length ? `span-${d.id}` : `fold-${d.id}`,
                             depth: l,
@@ -142,27 +142,27 @@ n.d(
                             ),
                             outlivedParent: _ > c && !T,
                             service: O,
-                            operation: b,
-                            category: N,
-                            colorSlot: (0, r.bF)(t, N),
+                            operation: N,
+                            category: b,
+                            colorSlot: (0, r.bF)(t, b),
                             significant: !1,
                             marker: y,
                             endMark: m,
                             children: [],
                             descendants: 0,
                         },
-                        R = new Map();
-                    for (let e of S) i(e) && R.set(h(e), (R.get(h(e)) ?? 0) + 1);
-                    let k = new Set(),
-                        A = C.marker ? 1 / 0 : _;
+                        A = new Map();
+                    for (let e of S) i(e) && A.set(h(e), (A.get(h(e)) ?? 0) + 1);
+                    let R = new Set(),
+                        k = C.marker ? 1 / 0 : _;
                     for (let e of S) {
                         let t = h(e);
-                        if (i(e) && (R.get(t) ?? 0) >= 4) {
-                            if (k.has(t)) continue;
-                            k.add(t);
+                        if (i(e) && (A.get(t) ?? 0) >= 4) {
+                            if (R.has(t)) continue;
+                            R.add(t);
                             let e = S.filter((e) => i(e) && h(e) === t);
-                            C.children.push(s(e, l + 1, S, A));
-                        } else C.children.push(s([e], l + 1, S, A));
+                            C.children.push(s(e, l + 1, S, k));
+                        } else C.children.push(s([e], l + 1, S, k));
                     }
                     return ((C.descendants = C.children.reduce((e, t) => e + t.count + t.descendants, 0)), C);
                 })([o], 0, [], 1 / 0),

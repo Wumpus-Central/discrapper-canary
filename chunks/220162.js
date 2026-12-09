@@ -60,7 +60,7 @@ function R(e) {
             return !1;
     return !0;
 }
-class L extends p.A {
+class y extends p.A {
     feedbackTypeToShow = null;
     possiblyShowFeedbackModal(e, t, n) {
         !(function (e) {
@@ -83,8 +83,8 @@ class L extends p.A {
         } else t?.();
     }, 200);
 }
-var y = n(652215);
-let b = new (class extends L {
+var L = n(652215);
+let b = new (class extends y {
     actions = {
         VOICE_CHANNEL_SHOW_FEEDBACK: (e) => this.handleVoiceChannelFeedback(e),
         STREAM_CLOSE: (e) => this.handleStreamClose(e),
@@ -192,7 +192,7 @@ let b = new (class extends L {
             E = (0, s.H)(o),
             f = _.A.getChannel(E),
             h = { rtc_connection_id: A.A.getRTCConnectionId(), media_session_id: A.A.getMediaSessionId() },
-            I = c.A.getWindowOpen(y.MLl.CHANNEL_CALL_POPOUT) ? "popout" : a.SY;
+            I = c.A.getWindowOpen(L.MLl.CHANNEL_CALL_POPOUT) ? "popout" : a.SY;
         null != u &&
             d &&
             this.possiblyShowFeedbackModal(N.MW.ACTIVITY, () => {

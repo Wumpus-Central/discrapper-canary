@@ -1,7 +1,7 @@
 var n = t(582128),
     a = t(855986),
-    i = t(778858),
-    r = t(696451),
+    r = t(778858),
+    i = t(696451),
     s = t(317525),
     u = t(287809),
     o = t(403362),
@@ -13,10 +13,10 @@ t.d(
     {
         B5: function (e) {
             return (0, a.yK)(
-                [r.Ay, u.default],
+                [i.Ay, u.default],
                 () =>
                     null != e
-                        ? r.Ay.getMemberIds(e)
+                        ? i.Ay.getMemberIds(e)
                               .map((e) => u.default.getUser(e))
                               .filter(o.Vq)
                         : [],
@@ -32,8 +32,8 @@ t.d(
             return (
                 n.useEffect(() => {
                     if (null == e || "" === t) return;
-                    let l = t.split(",").filter((l) => !r.Ay.isMember(e, l));
-                    l.length > 0 && i.A.requestMembersById(e, l);
+                    let l = t.split(",").filter((l) => !i.Ay.isMember(e, l));
+                    l.length > 0 && r.A.requestMembersById(e, l);
                 }, [e, t]),
                 n.useCallback(
                     (l) => {

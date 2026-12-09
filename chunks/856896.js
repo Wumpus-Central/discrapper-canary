@@ -2,9 +2,9 @@ n.d(t, {
     P7: () => O,
     WF: () => g,
     ik: () => T,
-    qC: () => y,
+    qC: () => L,
     Rl: () => R,
-    oq: () => L,
+    oq: () => y,
     xI: () => C,
     Eg: () => N,
     p7: () => b,
@@ -137,7 +137,7 @@ function C(e, t, n) {
         null == t ||
         (a.h.dispatch({ type: "SET_SELECTED_CONVERSATION", channelId: e, conversationId: t }),
         (async function (e, t, n) {
-            (await ("preview" === n ? T(e, t) : S(e, t)), _.A.getSelectedConversationId(e) === t && y(e, t, {}));
+            (await ("preview" === n ? T(e, t) : S(e, t)), _.A.getSelectedConversationId(e) === t && L(e, t, {}));
         })(e, t, i),
         !r)
     )
@@ -151,10 +151,10 @@ function O(e, t) {
 function R(e) {
     a.h.dispatch({ type: "CONVERSATION_FOCUS_REQUEST", messageId: e });
 }
-function L(e, t, n) {
+function y(e, t, n) {
     a.h.dispatch({ type: "SET_CONVERSATION_FEEDBACK_RATING", channelId: e, conversationId: t, rating: n });
 }
-async function y(e, t, n) {
+async function L(e, t, n) {
     let { previewLimit: i, includeMessageReferences: s, includeReactions: l } = n,
         o = null == i;
     if (

@@ -15,8 +15,8 @@ i.d(
                 compact: r,
                 animateAvatar: o,
                 guildId: d,
-                isGroupStart: c = !0,
-                roleIcon: m,
+                isGroupStart: m = !0,
+                roleIcon: c,
                 hideTimestamp: u,
                 hideGuildTag: h,
                 preview: g,
@@ -24,7 +24,7 @@ i.d(
                 avatarOverride: _,
                 usernameClassName: I,
             } = e;
-            return !(0, l.A)(t) && (c || r)
+            return !(0, l.A)(t) && (m || r)
                 ? (0, a.jsx)(s, {
                       message: t,
                       channel: i,
@@ -32,7 +32,7 @@ i.d(
                       guildId: d,
                       compact: r,
                       animate: o,
-                      roleIcon: m,
+                      roleIcon: c,
                       hideTimestamp: u,
                       hideGuildTag: h,
                       preview: g,

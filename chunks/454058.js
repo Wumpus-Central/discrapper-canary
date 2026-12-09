@@ -64,16 +64,16 @@ function R(e) {
         )),
         (T[e] = Date.now()));
 }
-function L() {
+function y() {
     I.default.keys(g).forEach((e) => {
         let t = g[e];
         g[e] = new Set([...t].filter((t) => !f.Ay.isChannelOrParentOptedIn(e, t)));
     });
 }
-class y extends i.Ay.Store {
+class L extends i.Ay.Store {
     static displayName = "NewChannelsStore";
     initialize() {
-        (this.waitFor(d.default, c.A, u.A, _.Ay, E.A, A.Ay, f.Ay, o.A), this.syncWith([f.Ay], L));
+        (this.waitFor(d.default, c.A, u.A, _.Ay, E.A, A.Ay, f.Ay, o.A), this.syncWith([f.Ay], y));
     }
     getNewChannelIds(e) {
         null != e && null == g[e] && R(e);
@@ -91,7 +91,7 @@ class y extends i.Ay.Store {
         );
     }
 }
-let b = new y(r.h, {
+let b = new L(r.h, {
     BULK_CLEAR_RECENTS: function (e) {
         let { guildId: t, channelIds: n } = e;
         if (null == g[t]) return !1;

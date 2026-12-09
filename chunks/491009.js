@@ -38,8 +38,8 @@ class N extends c.Ay.Store {
 let C = new N(u.h);
 var O = n(155718),
     R = n(977556),
-    L = n(655116),
-    y = n(253932),
+    y = n(655116),
+    L = n(253932),
     b = n(617617),
     D = n(616356),
     v = n(734057),
@@ -54,7 +54,7 @@ let x = [],
     B = null;
 function V() {
     let e = [],
-        t = y.G2.getSetting();
+        t = L.G2.getSetting();
     null != t &&
         ("0" === t.expiresAtMs || new Date(Number(t.expiresAtMs)).getTime() - new Date().getTime() > 0) &&
         e.push((0, f.F)(t));
@@ -121,7 +121,7 @@ function V() {
             ...(0, R.CO)(d),
         });
     }
-    let g = L.A.getActivity();
+    let g = y.A.getActivity();
     return (null != g && e.push({ type: o.$.LISTENING, ...g }), !r()(x, e) && ((x = e), !0));
 }
 function H(e) {
@@ -130,7 +130,7 @@ function H(e) {
 class j extends c.Ay.Store {
     static displayName = "LocalActivityStore";
     initialize() {
-        (this.waitFor(A.A, D.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, L.A, b.A), this.syncWith([C], () => V()));
+        (this.waitFor(A.A, D.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, y.A, b.A), this.syncWith([C], () => V()));
     }
     getActivities() {
         return x;

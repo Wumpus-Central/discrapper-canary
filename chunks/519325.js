@@ -59,8 +59,8 @@ var S = n(539197),
 let C = null,
     O = null,
     R = new Map(),
-    L = null,
-    y = 0;
+    y = null,
+    L = 0;
 function b() {
     return window.DiscordNative?.frameDebugger ?? null;
 }
@@ -92,8 +92,8 @@ async function D(e, t) {
             return null;
         }
         if (
-            (L !== n &&
-                ((L = n),
+            (y !== n &&
+                ((y = n),
                 n.onDetached((e) => {
                     C?.id === e && ((0, S.nI)(C.projectId), (C = null));
                 }),
@@ -108,7 +108,7 @@ async function D(e, t) {
             (C = s),
             (s.earlierEvents = await (async function (e) {
                 let t = await Promise.race([
-                    (0, N.J)(e, `native-cdp-${Date.now()}-${++y}`, {
+                    (0, N.J)(e, `native-cdp-${Date.now()}-${++L}`, {
                         steps: [{ action: "cdp", calls: [{ method: "Runtime.releaseObjectGroup", params: {} }] }],
                         passive: !0,
                     }),

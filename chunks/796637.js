@@ -23,9 +23,9 @@ var i = n(582128),
     C = n(181079),
     O = n(266599),
     R = n(93055),
-    L = n(774452);
+    y = n(774452);
 n(349828);
-var y = n(281405),
+var L = n(281405),
     b = n(818348);
 let D = [l.Ay, C.A, o.A, p.A, d.Ay, u.A, _.A, f.A, h.A, m.A, g.Ay, T.Ay, S.Ay];
 function v(e) {
@@ -61,7 +61,7 @@ function P(e) {
         let t = n[e],
             i = h.A.getChannel(t.id);
         if (null == i || t.type === s.Ip.CATEGORY) continue;
-        let r = (0, L.R)(n, t, i);
+        let r = (0, y.R)(n, t, i);
         if (null == t.parentId || null == n[t.parentId] || n[t.parentId].type !== s.Ip.CATEGORY) {
             E.push(r);
             continue;
@@ -149,7 +149,7 @@ function P(e) {
     for (let e of [P, ...M]) for (let t of ((e.position = ++U), e.channelList)) t.position = ++U;
     let w = { isEmpty: () => !0, getRows: () => [], getRow: () => null },
         G = [];
-    t && G.push(y.r.FAVORITES_SUGGESTIONS);
+    t && G.push(L.r.FAVORITES_SUGGESTIONS);
     let x = { isEmpty: () => 0 === G.length, getRows: () => G, getRow: (e) => G[e] ?? null };
     return {
         id: "373",

@@ -714,11 +714,11 @@ class R {
     }
     put(e, t, n) {
         let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace;
-        return this.table.put(y(e, t, n), i);
+        return this.table.put(L(e, t, n), i);
     }
     putAll(e, t, n) {
         let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace,
-            r = n.map((n) => y(e, t, n));
+            r = n.map((n) => L(e, t, n));
         return this.table.putAll(r, i);
     }
     deleteAll() {
@@ -734,30 +734,30 @@ class R {
         return this.table.delete([e, t, b(n)]);
     }
     transaction(e, t) {
-        return this.table.transaction((t) => e(new L(t)), t);
+        return this.table.transaction((t) => e(new y(t)), t);
     }
     upgradeTransaction(e) {
-        return new L(this.table.upgradeTransaction(e));
+        return new y(this.table.upgradeTransaction(e));
     }
 }
-class L {
+class y {
     transaction;
     static fromTableTransaction(e) {
-        return new L(e);
+        return new y(e);
     }
     static fromDatabaseTransaction(e, t, n) {
-        return new L(new h(e, t, n));
+        return new y(new h(e, t, n));
     }
     constructor(e) {
         this.transaction = e;
     }
     put(e, t, n) {
         let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace;
-        this.transaction.put(y(e, t, n), i);
+        this.transaction.put(L(e, t, n), i);
     }
     putAll(e, t, n) {
         let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace,
-            r = n.map((n) => y(e, t, n));
+            r = n.map((n) => L(e, t, n));
         this.transaction.putAll(r, i);
     }
     replaceChannel(e, t, n) {
@@ -788,7 +788,7 @@ class L {
         this.transaction.messages.trimChannelsNotIn(e, t);
     }
 }
-function y(e, t, n) {
+function L(e, t, n) {
     let i = b(n.id);
     return { key: [e, t, i], data: n, generation: i };
 }

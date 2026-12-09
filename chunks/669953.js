@@ -23,7 +23,7 @@ var i = n(435558),
     C = n(652215),
     O = n(340837),
     R = n(790782);
-function L(e) {
+function y(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     if (_.A.isFullServerPreview(e)) return;
     let n = t ? T.A.getOnboardingPromptsForOnboarding(e) : T.A.getOnboardingPrompts(e),
@@ -80,7 +80,7 @@ function L(e) {
                   );
               });
 }
-let y = {
+let L = {
     selectOption(e, t, n, i) {
         let a = T.A.getOnboardingPrompt(t);
         if (null == a) return;
@@ -94,7 +94,7 @@ let y = {
             removedOptionIds: s,
         });
     },
-    updateOnboardingResponses: r().debounce(L, 1e3),
+    updateOnboardingResponses: r().debounce(y, 1e3),
     updateRolesLocal: function (e, t, n) {
         let i = f.Ay.getSelfMember(e)?.roles ?? [];
         _.A.isViewingRoles(e)
@@ -116,8 +116,8 @@ let y = {
             l = T.A.getEnabled(e) ? T.A.getDefaultChannelIds(e) : [],
             [c, E] = (0, S._N)(e, t, l),
             m = [...s, ...l],
-            y = m.map((e) => A.A.getChannel(e)).filter(p.Vq),
-            b = (0, N.w)(e, new Set(m), y, !0).length,
+            L = m.map((e) => A.A.getChannel(e)).filter(p.Vq),
+            b = (0, N.w)(e, new Set(m), L, !0).length,
             D = null == n ? [] : n.options.map((e) => e.id),
             v = T.A.getConnections(e),
             P = (0, S.H_)(v),
@@ -141,7 +141,7 @@ let y = {
                 application_connections_not_connected: M.notConnected,
             }),
             (0, o.hK)(e, R.P.GUILD_ONBOARDING_QUESTION, g.default.fromTimestamp(Date.now())),
-            L(e, !0),
+            y(e, !0),
             _.A.isFullServerPreview(e))
         ) {
             ((0, u.$u)(e, m, []), (0, u.Z$)(e, { optInEnabled: l.length > 0 }), (0, u.ID)(e, Array.from(r)));
@@ -171,4 +171,4 @@ let y = {
         }
     },
 };
-n.d(t, {}, { A: y });
+n.d(t, {}, { A: L });

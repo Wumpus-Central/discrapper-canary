@@ -26,7 +26,7 @@ function E(e) {
 }
 let S = new Map();
 function y(e, t) {
-    (r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), R(e, t));
+    (r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), A(e, t));
     let n = S.get(e);
     null != n && (S.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
@@ -36,12 +36,12 @@ function T(e, t) {
     null != n && (m.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 let O = new Set(h.n),
-    b = new Set(["activity", "automod", "widget", "bot"]);
-function N(e) {
-    return null != e && b.has(e) ? e : null;
+    N = new Set(["activity", "automod", "widget", "bot"]);
+function b(e) {
+    return null != e && N.has(e) ? e : null;
 }
 let C = new Map();
-function R(e, t) {
+function A(e, t) {
     let n = C.get(e);
     null != n && (C.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
@@ -219,7 +219,7 @@ n.d(
                         turnId: e.turn_id,
                         patch: {
                             publishCta: {
-                                surface: N(e.publish_cta.surface),
+                                surface: b(e.publish_cta.surface),
                                 reason: "new_ui" === e.publish_cta.reason ? "new_ui" : "first_publish",
                             },
                         },
@@ -231,7 +231,7 @@ n.d(
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
                     projectId: n,
                     publishState: e.publish_state,
-                    surface: N(e.surface),
+                    surface: b(e.surface),
                     previewAppChannels: Array.isArray(e.preview_app_channels)
                         ? e.preview_app_channels.filter((e) => "string" == typeof e)
                         : [],
@@ -303,14 +303,14 @@ n.d(
                         destinations: [{ id: "conjuring", label: "Conjuring" }],
                         selected_destination_id: "conjuring",
                     });
-                R(e, "Superseded by a newer publish request");
+                A(e, "Superseded by a newer publish request");
                 let s = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    o = setTimeout(() => R(e, "Could not load publish destinations. Try again."), 15e3);
+                    o = setTimeout(() => A(e, "Could not load publish destinations. Try again."), 15e3);
                 C.set(e, { resolve: t, reject: n, timeout: o, nonce: s });
                 try {
                     r.sendPublishOptions(s);
                 } catch {
-                    R(e, "Could not load publish destinations. Try again.");
+                    A(e, "Could not load publish destinations. Try again.");
                 }
             });
         },

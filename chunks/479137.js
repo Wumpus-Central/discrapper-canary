@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     g4: "securedBanner_ymaupl",
     me: "separator_ymaupl",
     n2: "copyButtonWrapper_ymaupl",

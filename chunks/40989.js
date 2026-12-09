@@ -11,8 +11,8 @@ var i = n(477900),
     g = n(172218),
     f = n(704824);
 n(456647);
-var h = n(633075),
-    m = n(451395),
+var m = n(633075),
+    h = n(451395),
     x = n(716804),
     p = n(675816),
     j = n(855986),
@@ -33,11 +33,11 @@ var h = n(633075),
     w = n(518477),
     W = n(792996),
     S = n(347727);
-function O(e) {
+function G(e) {
     let { widget: t, className: n, buttonRef: l, additionalMenuItems: r } = e,
         s = (0, d.L)(t),
         c = (0, o.GV)();
-    return (0, i.jsx)(G, {
+    return (0, i.jsx)(O, {
         targetRef: l,
         widget: t,
         additionalMenuItems: r,
@@ -89,7 +89,7 @@ function M(e) {
         children: t,
     });
 }
-function G(e) {
+function O(e) {
     let { children: t, widget: l, targetRef: r, additionalMenuItems: a } = e,
         { trackUserProfileEditAction: s } = (0, c.NJ)();
     function o(e) {
@@ -416,7 +416,7 @@ function Y(e) {
         o = l.useRef(null);
     function c() {
         !(function (e, t) {
-            if (!(t instanceof h.R)) return (0, H.GJ)(e, t);
+            if (!(t instanceof m.R)) return (0, H.GJ)(e, t);
             let { applicationId: n } = t;
             B.A.isHydrated(n)
                 ? K(e, t, B.A.getApplication(n))
@@ -521,14 +521,14 @@ function Q(e) {
     let { index: t, widget: n, additionalManageWidgetMenuItems: r, children: s, getWidth: c } = e,
         u = l.useRef(null),
         g = l.useRef(null),
-        { registerManageWidgetButtonRef: f, manageFocusOnReorder: h } = (0, Z.r)(),
+        { registerManageWidgetButtonRef: f, manageFocusOnReorder: m } = (0, Z.r)(),
         x = n.getUniqueKey();
     l.useLayoutEffect(() => {
         let e = f(n.type, x);
         return (e(u.current), () => e(null));
     }, [f, n.type, x]);
     let p = l.useMemo(() => n.id ?? (0, o.Ld)(), [n.id]),
-        { isDragging: j, dragSourcePosition: I } = (0, m.gY)({
+        { isDragging: j, dragSourcePosition: I } = (0, h.gY)({
             dragRef: u,
             dropRef: g,
             index: t,
@@ -537,7 +537,7 @@ function Q(e) {
             itemId: p,
             itemPreviewProps: { widget: n, getWidth: c },
             onReorder: d.R_,
-            onEnd: () => h(n.type),
+            onEnd: () => m(n.type),
         }),
         E = null != I,
         b = E && t < I,
@@ -546,7 +546,7 @@ function Q(e) {
         ref: g,
         className: a()($.wX, { [$.A]: b, [$.Ze]: A, [$.Id]: j }),
         "aria-label": W.intl.formatToPlainString(W.t.YLczh4, { positionNumber: t + 1 }),
-        children: [(0, i.jsx)(O, { buttonRef: u, widget: n, className: $.vn, additionalMenuItems: r }), s],
+        children: [(0, i.jsx)(G, { buttonRef: u, widget: n, className: $.vn, additionalMenuItems: r }), s],
     });
 }
 function ee(e) {
@@ -555,7 +555,7 @@ function ee(e) {
             widget: n,
             children: r,
             allowEditing: d,
-            disableInteraction: m,
+            disableInteraction: h,
             className: p,
             index: j,
             trailingContent: I,
@@ -572,7 +572,7 @@ function ee(e) {
         T = (function (e) {
             let { widget: t, onAction: n } = e,
                 [i, r] = (0, l.useState)(!1),
-                a = t instanceof h.R ? t.applicationId : null,
+                a = t instanceof m.R ? t.applicationId : null,
                 { fetched: s } = (0, f.U)(a),
                 o = (0, l.useCallback)(
                     (e) => {
@@ -584,7 +584,7 @@ function ee(e) {
         })({ widget: n, onAction: D }),
         P = k === n.type;
     (0, u.A)(T, P);
-    let R = d && null != j && !m;
+    let R = d && null != j && !h;
     function _() {
         return (0, i.jsxs)("div", {
             ref: N,
@@ -597,7 +597,7 @@ function ee(e) {
                     subtitle: b,
                     actionButtons: A,
                     widget: n,
-                    disableInteraction: m,
+                    disableInteraction: h,
                     className: v,
                     additionalMenuItems: C,
                 }),

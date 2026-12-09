@@ -20,8 +20,8 @@ var l = n(477900),
     A = n(302031),
     _ = n(734057),
     E = n(129230),
-    N = n(515718),
-    y = n(448381),
+    y = n(515718),
+    N = n(448381),
     S = n(838541),
     v = n(652215),
     L = n(792996),
@@ -135,7 +135,7 @@ function O(e) {
             onContextMenu: g,
             onPlay: f,
             renderImageComponent: A,
-            renderVideoComponent: y,
+            renderVideoComponent: N,
             renderAudioComponent: M,
             renderPlaintextFilePreview: O,
             renderGenericFileComponent: b,
@@ -144,8 +144,8 @@ function O(e) {
             imgContainerClassName: R,
             imgClassName: k,
             focusable: H,
-            hiddenSpoilers: W,
-            mediaLayoutType: D,
+            hiddenSpoilers: D,
+            mediaLayoutType: W,
             maxWidth: G,
             maxHeight: F,
             useFullWidth: V,
@@ -165,7 +165,7 @@ function O(e) {
         er = !1;
     if (q) {
         (null == K || null == $) && (er = !0);
-        let e = (0, N.U8)({ width: K ?? 0, height: $ ?? 0, maxWidth: G ?? 550, maxHeight: F ?? 350 });
+        let e = (0, y.U8)({ width: K ?? 0, height: $ ?? 0, maxWidth: G ?? 550, maxHeight: F ?? 350 });
         !V && (e * (K ?? 0) < 40 || e * ($ ?? 0) < 40) && (er = !0);
     }
     let eo = s.useCallback(() => {
@@ -182,7 +182,7 @@ function O(e) {
             });
         }, [es]),
         ec = s.useCallback(() => {
-            if (D === S.d.MOSAIC) {
+            if (W === S.d.MOSAIC) {
                 let e = (!ei && ["VIDEO", "CLIP", "AUDIO"].includes(J)) || "OTHER" === J;
                 return er
                     ? null
@@ -208,7 +208,7 @@ function O(e) {
                     children: (0, l.jsx)(m.XSmallIcon, { size: "xs", color: "currentColor" }),
                 })
             );
-        }, [D, a, Z, ei, J, er, et, ea, n, eo, eu, o, q, r, Q]);
+        }, [W, a, Z, ei, J, er, et, ea, n, eo, eu, o, q, r, Q]);
     if (B)
         return (0, l.jsx)(h._, {
             className: w,
@@ -218,7 +218,7 @@ function O(e) {
             height: $ ?? 350,
             maxWidth: G,
             maxHeight: F,
-            mediaLayoutType: D,
+            mediaLayoutType: W,
             useFullWidth: V,
             zoomable: !1,
         });
@@ -231,7 +231,7 @@ function O(e) {
                         message: t,
                         width: K,
                         height: $,
-                        autoPlay: i && !W,
+                        autoPlay: i && !D,
                         onClick: c,
                         onContextMenu: g,
                         shouldHideMediaOptions: ei,
@@ -241,9 +241,9 @@ function O(e) {
                         className: R,
                         imageClassName: k,
                         shouldLink: H,
-                        hiddenSpoilers: W,
+                        hiddenSpoilers: D,
                         responsive: !0,
-                        mediaLayoutType: D,
+                        mediaLayoutType: W,
                         maxWidth: G,
                         maxHeight: F,
                         useFullWidth: V,
@@ -253,7 +253,7 @@ function O(e) {
             });
         case "VIDEO":
         case "CLIP":
-            return (0, l.jsx)(y, {
+            return (0, l.jsx)(N, {
                 item: n,
                 message: t,
                 width: K,
@@ -268,8 +268,8 @@ function O(e) {
                 className: w,
                 playable: H,
                 responsive: !0,
-                hiddenSpoilers: W,
-                mediaLayoutType: D,
+                hiddenSpoilers: D,
+                mediaLayoutType: W,
                 maxWidth: G,
                 maxHeight: F,
                 useFullWidth: V,
@@ -290,7 +290,7 @@ function O(e) {
                 imageClassName: k,
                 maxWidth: G,
                 maxHeight: F,
-                mediaLayoutType: D,
+                mediaLayoutType: W,
                 useFullWidth: V,
             });
         case "AUDIO":
@@ -352,16 +352,16 @@ n.d(
                 M = u === S.d.MOSAIC,
                 T = !M && ((null != h && h < 200) || (null != x && x < 50)),
                 b = "IMAGE" === p || "VIDEO" === p || "CLIP" === p,
-                U = (0, y.Xg)(p),
+                U = (0, N.Xg)(p),
                 w = d && null != I && (0, C.j8)(h, x),
                 [R, k] = s.useState(!1);
             function H() {
                 k(!0);
             }
-            function W() {
+            function D() {
                 k(!1);
             }
-            function D() {
+            function W() {
                 let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                 return (0, l.jsx)(O, {
                     ...m,
@@ -382,7 +382,7 @@ n.d(
                     useFullWidth: (!!w && !!e) || o,
                     isVisualMediaType: U,
                     onVideoControlsShow: H,
-                    onVideoControlsHide: W,
+                    onVideoControlsHide: D,
                     forcePlaceholder: L && E,
                 });
             }
@@ -401,7 +401,7 @@ n.d(
                                   if (!t) return;
                                   let l = e.width;
                                   if (void 0 !== e.width && void 0 !== e.height) {
-                                      let { width: t } = (0, N.Uj)({
+                                      let { width: t } = (0, y.Uj)({
                                           width: e.width,
                                           height: e.height,
                                           maxWidth: 400,
@@ -418,16 +418,16 @@ n.d(
                               })(n, b, u),
                               obscurityControlClassName: a()({ [P.yi]: "VIDEO" === p && d && !E && R }),
                               onToggleObscurity: () => v((e) => !e),
-                              children: (e) => D(e),
+                              children: (e) => W(e),
                           })
-                        : D(),
+                        : W(),
             });
         },
         rC: function (e, t) {
             return {
                 uniqueId: e.id,
                 originalItem: e,
-                type: (0, y.NI)(e, t),
+                type: (0, N.NI)(e, t),
                 downloadUrl: e.url,
                 height: e.height,
                 width: e.width,

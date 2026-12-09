@@ -44,8 +44,8 @@ var C = n(601973),
     O = n(483084),
     R = n(715022);
 n(650583);
-var L = n(358983),
-    y = n(470791);
+var y = n(358983),
+    L = n(470791);
 let b = { keys: ["label"] };
 function D(e) {
     let {
@@ -72,7 +72,7 @@ function D(e) {
         T = r.useId(),
         S = r.useRef(null),
         [C, R] = r.useState(null),
-        [L, y] = r.useState(!1),
+        [y, L] = r.useState(!1),
         [D, v] = r.useState(""),
         [P, M] = r.useState(""),
         {
@@ -110,8 +110,8 @@ function D(e) {
             [I, U, u],
         );
     (r.useEffect(() => {
-        L || ("single" === u && k(H.current?.label ?? "", ""));
-    }, [k, j, u, L]),
+        y || ("single" === u && k(H.current?.label ?? "", ""));
+    }, [k, j, u, y]),
         r.useEffect(() => {
             n && !s && "multiple" === u && k("", "");
         }, [n, s, u, k]),
@@ -133,7 +133,7 @@ function D(e) {
                       : h(t[0]?.value),
                     "multiple" !== u || n || k("", ""),
                     A && s && o?.(!1),
-                    y(!1));
+                    L(!1));
             },
             [W, u, n, h, A, s, o, g, k],
         ),
@@ -159,8 +159,8 @@ function D(e) {
             handleSelectionChange: Y,
             isOpen: s,
             setIsOpen: o,
-            isEditing: L,
-            setIsEditing: y,
+            isEditing: y,
+            setIsEditing: L,
             ...c,
         },
         children: t,
@@ -353,7 +353,7 @@ function P(e) {
                 if (ea) return null;
                 let e = Array.from(et)[0];
                 return (0, i.jsx)("div", {
-                    className: y.OS,
+                    className: L.OS,
                     children: (0, i.jsx)(g.c, { ...e, onClick: eh, "aria-hidden": !0, inInput: !0 }),
                 });
             }
@@ -397,10 +397,10 @@ function P(e) {
                 handleToggle: ec,
                 handleClear: eu,
                 children: (0, i.jsx)("div", {
-                    className: s()(y._U, { [y.kS]: el, [y.kj]: el && b }),
+                    className: s()(L._U, { [L.kS]: el, [L.kj]: el && b }),
                     onClick: ef,
                     children: (0, i.jsxs)("div", {
-                        className: y.P$,
+                        className: L.P$,
                         children: [
                             eg,
                             (0, i.jsx)(u.vN, {
@@ -408,7 +408,7 @@ function P(e) {
                                 children: (0, i.jsx)(p.p, {
                                     ref: P,
                                     id: t,
-                                    className: s()(L.input, y.kk, { [y.kK]: "single" === k && X && !ea }),
+                                    className: s()(y.input, L.kk, { [L.kK]: "single" === k && X && !ea }),
                                     autoFocus: n,
                                     placeholder: eo ? void 0 : (a ?? w.SELECT_PLACEHOLDER),
                                     role: "combobox",

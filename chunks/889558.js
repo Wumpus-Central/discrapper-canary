@@ -103,8 +103,8 @@ let T = new Set(),
 var C = n(11376),
     O = n(432518),
     R = n(734057),
-    L = n(71393),
-    y = n(855986),
+    y = n(71393),
+    L = n(855986),
     b = n(506774),
     D = n(998218),
     v = n(155078),
@@ -130,7 +130,7 @@ function k(e) {
     let t = (0, v.J)(e);
     return w.has(t);
 }
-class F extends y.Ay.Store {
+class F extends L.Ay.Store {
     static displayName = "MaskedLinkStore";
     initialize() {
         let e = b.w.get(M) ?? {};
@@ -170,7 +170,7 @@ function Y(e, t) {
 function K(e, t) {
     let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
         s = arguments.length > 3 ? arguments[3] : void 0,
-        { trusted: c, onClick: u, onConfirm: E, onCancel: g, shouldConfirm: T, messageId: y, channelId: b } = e,
+        { trusted: c, onClick: u, onConfirm: E, onCancel: g, shouldConfirm: T, messageId: L, channelId: b } = e,
         D = g ?? (() => {}),
         P = r().sanitizeUrl(e.href);
     if (null == P) {
@@ -192,14 +192,14 @@ function K(e, t) {
     }
     let U = null,
         w = !1,
-        G = y,
+        G = L,
         x = b,
         k = null;
-    if (null != y && null != b) {
-        let e = V.A.getMessage(b, y),
+    if (null != L && null != b) {
+        let e = V.A.getMessage(b, L),
             t = R.A.getBasicChannel(b);
         U = t?.guild_id ?? null;
-        let n = L.A.getGuild(U),
+        let n = y.A.getGuild(U),
             i =
                 e?.messageReference?.guild_id != null &&
                 e?.webhookId != null &&
@@ -216,7 +216,7 @@ function K(e, t) {
     }
     if (null != b) {
         let e = R.A.getChannel(b),
-            t = L.A.getGuild(e?.getGuildId());
+            t = y.A.getGuild(e?.getGuildId());
         (null != e &&
             null != t &&
             t.features.has(f.GuildFeatures.DISCOVERABLE) &&
@@ -227,7 +227,7 @@ function K(e, t) {
         if (u(t)) return;
     } else {
         let { default: e } = n(697794),
-            r = e(M, { skipExtensionCheck: void 0, analyticsLocations: i, messageId: y, channelId: b });
+            r = e(M, { skipExtensionCheck: void 0, analyticsLocations: i, messageId: L, channelId: b });
         if (null != r && r(t)) return;
     }
     function F() {

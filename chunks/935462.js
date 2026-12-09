@@ -22,8 +22,8 @@ var i,
     C = n(818348),
     O = n(792996),
     R = n(268814),
-    L = (((i = {}).SMALL = "small"), (i.MEDIUM = "medium"), (i.LARGE = "large"), (i.DYNAMIC = "dynamic"), i);
-let y = Object.freeze({ small: R.EX, medium: R.Y, large: R.as, dynamic: null });
+    y = (((i = {}).SMALL = "small"), (i.MEDIUM = "medium"), (i.LARGE = "large"), (i.DYNAMIC = "dynamic"), i);
+let L = Object.freeze({ small: R.EX, medium: R.Y, large: R.as, dynamic: null });
 var b = (((r = {}).DEFAULT = "default"), (r.SUBTLE = "subtle"), r);
 n.d(
     t,
@@ -71,7 +71,7 @@ n.d(
                     parentComponent: S,
                     ...O
                 } = e,
-                L = t === N.ip.ENTERING || t === N.ip.ENTERED;
+                y = t === N.ip.ENTERING || t === N.ip.ENTERED;
             s.useContext(T.A)(
                 { type: c.ImpressionTypes.PAGE, name: c.ImpressionNames.MODAL_ROOT_LEGACY, properties: { variant: S } },
                 { omitFromImpressionStack: !0 },
@@ -79,8 +79,8 @@ n.d(
             let { reducedMotion: b } = s.useContext(E.C),
                 D = (0, A.z)(
                     {
-                        opacity: +!!L,
-                        transform: L || b.enabled || "subtle" === m ? "scale(1)" : "scale(0.7)",
+                        opacity: +!!y,
+                        transform: y || b.enabled || "subtle" === m ? "scale(1)" : "scale(0.7)",
                         config: { duration: 200, easing: u.A.Easing.out(u.A.Easing.quad), clamp: !0 },
                         onRest: I,
                     },
@@ -102,7 +102,7 @@ n.d(
                     "aria-labelledby": P ? void 0 : G.headerId,
                     ...O,
                     children: (0, a.jsx)(d.animated.div, {
-                        className: o()(l, R.zr, y[i], { [R.z]: _, [R.vl]: !h }),
+                        className: o()(l, R.zr, L[i], { [R.z]: _, [R.vl]: !h }),
                         ref: v,
                         style: D,
                         children: (0, a.jsx)(f.xp, { containerRef: v, children: n }),
@@ -123,7 +123,7 @@ n.d(
                 children: (0, a.jsx)(I.F, { children: e.children }),
             });
         },
-        rI: L,
+        rI: y,
         rQ: function (e) {
             let { headerId: t, headerIdIsManaged: n } = s.useContext(N.CP);
             return (0, a.jsx)(S.A, {

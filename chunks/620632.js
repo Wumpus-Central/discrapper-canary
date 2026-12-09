@@ -293,12 +293,12 @@ function N(e, t, n) {
 let C = N.bind(null, "get"),
     O = N.bind(null, "post"),
     R = N.bind(null, "put"),
-    L = N.bind(null, "patch"),
-    y = N.bind(null, "del"),
-    b = { get: C, post: O, put: R, patch: L, del: y };
+    y = N.bind(null, "patch"),
+    L = N.bind(null, "del"),
+    b = { get: C, post: O, put: R, patch: y, del: L };
 if (n.g.isServerRendering) {
     let e = (e, t) => Promise.resolve({ ok: !0, status: 200, headers: {}, body: null, text: "" });
-    ((C = e), (O = e), (R = e), (L = e), (y = e));
+    ((C = e), (O = e), (R = e), (y = e), (L = e));
 }
 function D() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];

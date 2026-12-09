@@ -69,56 +69,56 @@ function m(e) {
         let f, h, m, T, S, N, C, O;
         if (null == e) return I;
         let R = [],
-            { type: L, data: y } = e;
+            { type: y, data: L } = e;
         return (
-            "minimal" === L
-                ? null != y.discord_classifications && R.push(g(a.DISCORD_CLASSIFICATION, y.discord_classifications))
-                : null != y.manual_classifications
-                  ? R.push(g(a.MANUAL_CLASSIFICATION, y.manual_classifications))
-                  : null != y.automated_classifications &&
-                    R.push(g(a.AUTOMATED_CLASSIFICATION, y.automated_classifications)),
-            null != y.agency_ratings &&
-                (null != y.agency_ratings.esrb &&
+            "minimal" === y
+                ? null != L.discord_classifications && R.push(g(a.DISCORD_CLASSIFICATION, L.discord_classifications))
+                : null != L.manual_classifications
+                  ? R.push(g(a.MANUAL_CLASSIFICATION, L.manual_classifications))
+                  : null != L.automated_classifications &&
+                    R.push(g(a.AUTOMATED_CLASSIFICATION, L.automated_classifications)),
+            null != L.agency_ratings &&
+                (null != L.agency_ratings.esrb &&
                     R.push(
-                        ((t = y.agency_ratings.esrb),
+                        ((t = L.agency_ratings.esrb),
                         (f = o.IS_ADULT_ONLY.has(t.rating) ? s.Y.ADULT : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_ESRB, status: f }),
                     ),
-                null != y.agency_ratings.pegi &&
+                null != L.agency_ratings.pegi &&
                     R.push(
-                        ((n = y.agency_ratings.pegi),
+                        ((n = L.agency_ratings.pegi),
                         (h = u.IS_ADULT_ONLY.has(n.rating) ? s.Y.ADULT : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_PEGI, status: h }),
                     ),
-                null != y.agency_ratings.gop &&
+                null != L.agency_ratings.gop &&
                     R.push(
-                        ((i = y.agency_ratings.gop),
+                        ((i = L.agency_ratings.gop),
                         (m = d.IS_ADULT.has(i.classification) ? s.Y.ADULT : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_GOP, status: m }),
                     ),
-                null != y.agency_ratings.igdb &&
+                null != L.agency_ratings.igdb &&
                     R.push(
-                        ((T = (y.agency_ratings.igdb.themes ?? []).some((e) => c.ADULT_THEMES.has(e))
+                        ((T = (L.agency_ratings.igdb.themes ?? []).some((e) => c.ADULT_THEMES.has(e))
                             ? s.Y.ADULT
                             : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_IGDB, status: T }),
                     ),
-                null != y.agency_ratings.apple &&
+                null != L.agency_ratings.apple &&
                     R.push(
-                        ((r = y.agency_ratings.apple),
+                        ((r = L.agency_ratings.apple),
                         (S = l.IS_ADULT_ONLY.has(r.rating) ? s.Y.ADULT : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_APPLE, status: S }),
                     ),
-                null != y.agency_ratings.roblox &&
+                null != L.agency_ratings.roblox &&
                     R.push(
-                        ((E = y.agency_ratings.roblox),
+                        ((E = L.agency_ratings.roblox),
                         (N = _.IS_ADULT_ONLY.has(E.rating) ? s.Y.ADULT : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_ROBLOX, status: N }),
                     ),
-                "full" === L &&
-                    null != y.agency_ratings.igdb_csr &&
+                "full" === y &&
+                    null != L.agency_ratings.igdb_csr &&
                     R.push(
-                        ((C = y.agency_ratings.igdb_csr.ratings.some((e) => {
+                        ((C = L.agency_ratings.igdb_csr.ratings.some((e) => {
                             let t = p[e.category];
                             return null != t && e.severity >= t;
                         })
@@ -126,11 +126,11 @@ function m(e) {
                             : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_IGDB_CSR, status: C }),
                     )),
-            "minimal" === L
-                ? !0 === y.developer_age_restricted && R.push({ source: a.DEVELOPER_SELF_LABEL, status: s.Y.ADULT })
-                : (y.developer_self_labels?.length ?? 0) > 0 &&
+            "minimal" === y
+                ? !0 === L.developer_age_restricted && R.push({ source: a.DEVELOPER_SELF_LABEL, status: s.Y.ADULT })
+                : (L.developer_self_labels?.length ?? 0) > 0 &&
                   R.push(
-                      ((A = y.developer_self_labels),
+                      ((A = L.developer_self_labels),
                       (O = (A?.length ?? 0) > 0 ? s.Y.ADULT : s.Y.EVERYONE),
                       { source: a.DEVELOPER_SELF_LABEL, status: O }),
                   ),

@@ -23,8 +23,8 @@ var i,
     C = n(77528),
     O = n(811611),
     R = n(450232),
-    L = n(973654),
-    y = n(413599),
+    y = n(973654),
+    L = n(413599),
     b = n(964404),
     D = n(253932),
     v = n(830543),
@@ -270,7 +270,7 @@ function ef(e) {
         [_, f] = (0, d.yK)([w.A], () => [w.A.isPreview, w.A.gradientPreset?.id]),
         [S, C] = a.useState(!1),
         [O, R] = a.useState(-1),
-        y = (0, d.bG)([I.Ay], () => I.Ay.useReducedMotion),
+        L = (0, d.bG)([I.Ay], () => I.Ay.useReducedMotion),
         b = "SETTINGS" === l,
         D = (0, T.GV)(),
         P = b && _ ? D : void 0,
@@ -281,9 +281,9 @@ function ef(e) {
             ((0, U.bc)(e.id),
             eu({ isPersisted: !_, analyticsLocations: u, themeName: c.ju[e.id] }),
             _ && "SETTINGS" === l
-                ? ((n = e), (0, L.GQ)(n.theme), (0, g.nf)(g.HP.CLIENT_THEMES), (0, v.default)())
+                ? ((n = e), (0, y.GQ)(n.theme), (0, g.nf)(g.HP.CLIENT_THEMES), (0, v.default)())
                 : _
-                  ? (0, L.GQ)(e.theme)
+                  ? (0, y.GQ)(e.theme)
                   : (0, h.u_)({ backgroundGradientPresetId: e.id, theme: e.theme }, o),
             b && (0, x.cO)(),
             null != t)
@@ -349,7 +349,7 @@ function ef(e) {
                                           let { default: e } = await n.e(103408).then(n.t.bind(n, 707827, 19));
                                           return e;
                                       },
-                                      shouldAnimate: !y,
+                                      shouldAnimate: !L,
                                       className: el._7,
                                   }),
                               ],
@@ -363,8 +363,8 @@ function eh(e) {
     let { size: t, systemSelectorFirst: n, hideSystemSelector: i = !1 } = e,
         { type: s, delay: l } = a.useContext(ec),
         { analyticsLocations: o } = (0, m.Ay)(p.A.CLIENT_THEMES_THEME_SELECTOR),
-        [c, u, _] = (0, d.yK)([y.A, b.Ay, w.A], () => [
-            y.A.theme,
+        [c, u, _] = (0, d.yK)([L.A, b.Ay, w.A], () => [
+            L.A.theme,
             null == w.A.gradientPreset && null == D.eh.getSetting().customUserThemeSettings,
             b.Ay.useSystemTheme === er.Q_.ON,
         ]);

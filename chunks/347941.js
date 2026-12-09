@@ -1,8 +1,8 @@
 var n = t(477900);
 t(582128);
 var a = t(646514),
-    i = t(628284),
-    r = t(834730),
+    r = t(628284),
+    i = t(834730),
     s = t(43990),
     u = t(95477),
     o = t(998445),
@@ -49,12 +49,12 @@ t.d(
                             ? (0, n.jsxs)("span", {
                                   className: m.aW,
                                   children: [
-                                      (0, n.jsx)(i.CircleCheckIcon, {
+                                      (0, n.jsx)(r.CircleCheckIcon, {
                                           size: "xs",
                                           color: a.A.colors.ICON_FEEDBACK_POSITIVE,
                                           "aria-hidden": !0,
                                       }),
-                                      (0, n.jsx)(r.E, {
+                                      (0, n.jsx)(i.E, {
                                           variant: "body-xs/semibold",
                                           color: "text-feedback-positive",
                                           tag: "span",
@@ -68,7 +68,7 @@ t.d(
                         ? (0, n.jsxs)("div", {
                               className: m.su,
                               children: [
-                                  (0, n.jsx)(r.E, {
+                                  (0, n.jsx)(i.E, {
                                       variant: "body-sm/normal",
                                       color: "text-muted",
                                       tag: "span",
@@ -112,7 +112,7 @@ t.d(
                                       color: a.A.colors.ICON_MUTED,
                                       "aria-hidden": !0,
                                   }),
-                                  (0, n.jsx)(r.E, {
+                                  (0, n.jsx)(i.E, {
                                       variant: "body-xs/normal",
                                       color: "text-muted",
                                       id: E,

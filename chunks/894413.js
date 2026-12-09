@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => P }), n(321073));
+(n.d(t, { Ay: () => N }), n(321073));
 var r = n(477900),
     l = n(582128),
     a = n(503698),
@@ -26,7 +26,7 @@ let S = l.memo(function (e) {
             style: { left: n && null != l ? `${l}px` : t.to((e) => `${e}px`) },
         });
     }),
-    C = (e) => {
+    w = (e) => {
         let {
                 segment: t,
                 animatingIndex: n,
@@ -43,12 +43,12 @@ let S = l.memo(function (e) {
             } = e,
             { startPx: v, endPx: x, leftIndicatorIndex: g, rightIndicatorIndex: E } = t,
             S = x - v,
-            C = l.to((e) => Math.min(Math.max(0, e - v), S)),
-            w = null != n && null != c && g === n,
-            P = !w && null != n && null != c && E === n,
-            N = w || P,
-            A = o && null != s ? Math.min(Math.max(0, s - v), S) : null,
-            { progressToPlayheadBarTransform: R, glowWidth: L } = (function (e) {
+            w = l.to((e) => Math.min(Math.max(0, e - v), S)),
+            P = null != n && null != c && g === n,
+            N = !P && null != n && null != c && E === n,
+            A = P || N,
+            C = o && null != s ? Math.min(Math.max(0, s - v), S) : null,
+            { progressToPlayheadBarTransform: R, glowWidth: T } = (function (e) {
                 let {
                     segmentWidth: t,
                     dragFillWidth: n,
@@ -78,22 +78,22 @@ let S = l.memo(function (e) {
                           };
             })({
                 segmentWidth: S,
-                dragFillWidth: A,
-                shrinkEnd: P,
-                isAnimating: N,
-                fillWidthAnimated: C,
+                dragFillWidth: C,
+                shrinkEnd: N,
+                isAnimating: A,
+                fillWidthAnimated: w,
                 expansionSpring: c,
             }),
-            T = null != A ? (A <= 0 ? 0 : 1) : C.to((e) => (e <= 0 ? 0 : 1)),
+            L = null != C ? (C <= 0 ? 0 : 1) : w.to((e) => (e <= 0 ? 0 : 1)),
             k = a !== u.Q6.ENDED,
             M = Math.max(0, f ?? 0),
             j = m.filter((e) => e.endPx >= v && e.startPx <= x),
-            D = { borderRadius: `${p}px` };
+            I = { borderRadius: `${p}px` };
         return (0, r.jsxs)(b.animated.div, {
             className: i()(y.Td, h),
             style: {
-                left: w ? c.to((e) => v + e) : v,
-                width: N ? c.to((e) => S - e) : S,
+                left: P ? c.to((e) => v + e) : v,
+                width: A ? c.to((e) => S - e) : S,
                 "--custom-r-left": l.to((e) => (0 === v || e >= v ? "99px" : "0px")),
                 "--custom-r-right": l.to((e) => (x >= d || e >= x ? "99px" : "0px")),
                 "--custom-timeline-width": `${d}px`,
@@ -104,14 +104,14 @@ let S = l.memo(function (e) {
                     children: [
                         (0, r.jsxs)(b.animated.div, {
                             className: y._I,
-                            style: { left: w ? c.to((e) => -(v + e)) : -v },
+                            style: { left: P ? c.to((e) => -(v + e)) : -v },
                             children: [
                                 j.map((e) =>
                                     (0, r.jsx)(
                                         "div",
                                         {
                                             className: y.Zn,
-                                            style: { width: `${e.endPx - e.startPx}px`, left: `${e.startPx}px`, ...D },
+                                            style: { width: `${e.endPx - e.startPx}px`, left: `${e.startPx}px`, ...I },
                                         },
                                         `${e.startPx}:${e.endPx}`,
                                     ),
@@ -119,50 +119,50 @@ let S = l.memo(function (e) {
                                 M > 0 &&
                                     (0, r.jsx)("div", {
                                         className: y.YK,
-                                        style: { width: `${M}px`, opacity: 1, ...D },
+                                        style: { width: `${M}px`, opacity: 1, ...I },
                                     }),
                             ],
                         }),
-                        (0, r.jsx)(b.animated.div, { className: y.wx, style: { transform: R, opacity: T } }),
+                        (0, r.jsx)(b.animated.div, { className: y.wx, style: { transform: R, opacity: L } }),
                     ],
                 }),
-                k && (0, r.jsx)(b.animated.div, { className: y.fk, style: { width: L, opacity: T } }),
+                k && (0, r.jsx)(b.animated.div, { className: y.fk, style: { width: T, opacity: L } }),
             ],
         });
     };
 y.f5;
-let w = { tension: 300, friction: 30, clamp: !0 };
-function P(e) {
+let P = { tension: 300, friction: 30, clamp: !0 };
+function N(e) {
     let {
             isFullyVisible: t,
             percent: n,
             animate: a,
             interactionEnabled: d,
             backgroundColor: b,
-            playerState: P,
-            preloadedBuffers: A,
+            playerState: N,
+            preloadedBuffers: C,
             durationSec: R,
-            maxSeekableTime: L,
-            progressClassName: T,
+            maxSeekableTime: T,
+            progressClassName: L,
             timelineHeightPx: k,
             segmentBorderRadius: M,
             hoverTimelineHeightPx: j,
-            initialTimelineHeightPx: D,
-            persistPlayhead: I = !0,
+            initialTimelineHeightPx: I,
+            persistPlayhead: D = !0,
             onClick: B,
             onScrubBack: F,
             onScrubForward: U,
             onDragStateChange: _,
             indicatorConfig: $,
             scrubPreviewCues: K,
-            onIndicatorSeek: Q,
-            getCurrentTimeSec: O,
+            onIndicatorSeek: O,
+            getCurrentTimeSec: Q,
             "data-testid": G,
         } = e,
         H = l.useContext(x.qb),
-        X = H?.controlBarConfig ?? g.X4[u.oA.MD],
-        Y = k ?? X.timelineHeightPx,
-        V = j ?? (null == k ? X.hoverTimelineHeightPx : void 0),
+        V = H?.controlBarConfig ?? g.X4[u.oA.MD],
+        Y = k ?? V.timelineHeightPx,
+        X = j ?? (null == k ? V.hoverTimelineHeightPx : void 0),
         {
             contRef: z,
             boundingRect: W,
@@ -194,11 +194,11 @@ function P(e) {
                 [x, g] = l.useState(null),
                 [E, b] = l.useState(null),
                 [y, S] = l.useState(!1),
-                [C, w] = l.useState(!1),
-                [P, N] = l.useState(null),
-                [A, R] = l.useState(!1),
-                { i18n: L } = (0, f.G9)(),
-                T = l.useMemo(() => {
+                [w, P] = l.useState(!1),
+                [N, A] = l.useState(null),
+                [C, R] = l.useState(!1),
+                { i18n: T } = (0, f.G9)(),
+                L = l.useMemo(() => {
                     let e = { role: "progressbar", "aria-label": "Progress Bar" };
                     return (
                         null != s &&
@@ -206,16 +206,16 @@ function P(e) {
                             ((e["aria-valuenow"] = s),
                             (e["aria-valuemin"] = 0),
                             (e["aria-valuemax"] = 100),
-                            (e["aria-label"] = L.PERCENT_COMPLETE(Math.round(s)))),
+                            (e["aria-label"] = T.PERCENT_COMPLETE(Math.round(s)))),
                         e
                     );
-                }, [s, L]),
+                }, [s, T]),
                 k = l.useMemo(() => (null == x || null == r ? null : (0, o.DX)(r, i, x)), [x, r, i]),
                 M = (0, h.A)((e) => {
                     g(e.contentRect);
                 }),
                 j = (0, p.w)(M);
-            function D(e) {
+            function I(e) {
                 if (null != j.current) {
                     let t = j.current.getBoundingClientRect(),
                         n = e.clientX - t.left,
@@ -223,7 +223,7 @@ function P(e) {
                     (R(null != l && n > l), b(n));
                 }
             }
-            let I = l.useRef(!1),
+            let D = l.useRef(!1),
                 B = l.useRef(null),
                 F = l.useRef(null),
                 U = (0, h.A)((e, t) => {
@@ -244,7 +244,7 @@ function P(e) {
             return (
                 l.useEffect(
                     () => () => {
-                        ((I.current = !1), F.current?.(), (F.current = null));
+                        ((D.current = !1), F.current?.(), (F.current = null));
                     },
                     [],
                 ),
@@ -252,13 +252,13 @@ function P(e) {
                     contRef: j,
                     boundingRect: x,
                     handlePointerEnter: function (e) {
-                        a && "touch" !== e.pointerType && (S(!0), D(e));
+                        a && "touch" !== e.pointerType && (S(!0), I(e));
                     },
                     handlePointerLeave: function (e) {
-                        a && "touch" !== e.pointerType && !I.current && (S(!1), b(null), R(!1));
+                        a && "touch" !== e.pointerType && !D.current && (S(!1), b(null), R(!1));
                     },
                     handlePointerMove: function (e) {
-                        a && "touch" !== e.pointerType && y && D(e);
+                        a && "touch" !== e.pointerType && y && I(e);
                     },
                     handlePointerDown: function (e) {
                         if (!a || null == u || 0 !== e.button) return;
@@ -275,13 +275,13 @@ function P(e) {
                             v = !1,
                             x = !1;
                         function g(e) {
-                            ((v = !0), (I.current = !0), w(!0), c?.(!0));
+                            ((v = !0), (D.current = !0), P(!0), c?.(!0));
                             let t = Math.max(0, Math.min(e - n.left, n.width));
-                            (s || (S(!0), b(t)), N(t), d?.(t), U(e, n));
+                            (s || (S(!0), b(t)), A(t), d?.(t), U(e, n));
                         }
                         function E(e) {
-                            if ((A(), v)) {
-                                if (((I.current = !1), w(!1), N(null), c?.(!1), R(!1), !s)) {
+                            if ((C(), v)) {
+                                if (((D.current = !1), P(!1), A(null), c?.(!1), R(!1), !s)) {
                                     (S(!1), b(null));
                                     return;
                                 }
@@ -310,28 +310,28 @@ function P(e) {
                                         n = Math.max(0, Math.min(e.clientX - t.left, t.width)),
                                         l = null != r ? (r / i) * t.width : null,
                                         a = null != l ? Math.min(n, l) : n;
-                                    (R(null != l && n > l), b(n), N(a), d?.(a), U(e.clientX, t));
+                                    (R(null != l && n > l), b(n), A(a), d?.(a), U(e.clientX, t));
                                 } else U(e.clientX, n);
                             }
                         }
-                        function C(e) {
+                        function w(e) {
                             e.pointerId === t && (v || x || g(p), E(e));
                         }
-                        function P(e) {
+                        function N(e) {
                             e.pointerId === t && E(e);
                         }
-                        function A() {
+                        function C() {
                             ((B.current = null),
                                 (F.current = null),
                                 window.removeEventListener("pointermove", y),
-                                window.removeEventListener("pointerup", C),
-                                window.removeEventListener("pointercancel", P));
+                                window.removeEventListener("pointerup", w),
+                                window.removeEventListener("pointercancel", N));
                         }
                         if (
                             (window.addEventListener("pointermove", y),
-                            window.addEventListener("pointerup", C),
-                            window.addEventListener("pointercancel", P),
-                            (F.current = A),
+                            window.addEventListener("pointerup", w),
+                            window.addEventListener("pointercancel", N),
+                            (F.current = C),
                             s)
                         )
                             return void g(p);
@@ -343,17 +343,17 @@ function P(e) {
                     hoveredAtX: E,
                     maxSeekableX: k,
                     isHovering: y,
-                    isDragging: C,
-                    dragX: P,
-                    isHoverBeyondMax: A,
+                    isDragging: w,
+                    dragX: N,
+                    isHoverBeyondMax: C,
                     handleClick: function () {},
-                    ariaProps: T,
+                    ariaProps: L,
                 }
             );
         })({
             onScrubBack: F,
             onScrubForward: U,
-            maxSeekableTime: L,
+            maxSeekableTime: T,
             interactionEnabled: d,
             durationSec: R,
             percent: n,
@@ -368,8 +368,8 @@ function P(e) {
             if (null != W) return (0, o.TO)(n, W);
         }, [n, W]),
         ep = W?.width != null && W?.width !== 0 ? W?.width : 1,
-        eh = l.useMemo(() => A?.map((e) => ({ startPx: e.start * ep, endPx: (e.start + e.size) * ep })) ?? [], [A, ep]),
-        [{ playbackPxSpring: ev }, ex] = (0, s.z)(() => ({ playbackPxSpring: 0, config: w })),
+        eh = l.useMemo(() => C?.map((e) => ({ startPx: e.start * ep, endPx: (e.start + e.size) * ep })) ?? [], [C, ep]),
+        [{ playbackPxSpring: ev }, ex] = (0, s.z)(() => ({ playbackPxSpring: 0, config: P })),
         eg = l.useRef(el);
     l.useLayoutEffect(() => {
         let e = eg.current;
@@ -380,25 +380,25 @@ function P(e) {
         eb = l.useRef(null),
         ey = l.useRef(null);
     l.useEffect(() => {
-        if (!a || null == O || R <= 0 || ep <= 0) return;
-        ((eb.current = eE.current ?? O()), (ey.current = performance.now()));
+        if (!a || null == Q || R <= 0 || ep <= 0) return;
+        ((eb.current = eE.current ?? Q()), (ey.current = performance.now()));
         let e = 0,
             t = !1;
         return (
             (e = requestAnimationFrame(function n() {
-                if (t || null == O) return;
+                if (t || null == Q) return;
                 let r = performance.now(),
                     l = ey.current;
                 ey.current = r;
                 let a = eb.current;
                 if (null != a) {
                     a += null != l ? (r - l) / 1e3 : 0;
-                    let e = O();
+                    let e = Q();
                     if (null != e && Number.isFinite(e)) {
                         let t = e - a;
                         a = Math.abs(t) > 0.5 ? e : a + 0.1 * t;
                     }
-                } else a = O() ?? null;
+                } else a = Q() ?? null;
                 if (null != a && Number.isFinite(a)) {
                     ((eb.current = a), (eE.current = a));
                     let e = Math.min(Math.max(0, (a / R) * ep), ep);
@@ -410,25 +410,25 @@ function P(e) {
                 ((t = !0), cancelAnimationFrame(e), (eb.current = null), (ey.current = null));
             }
         );
-    }, [a, O, R, ep, ev]);
-    let eS = a && null != O && R > 0;
+    }, [a, Q, R, ep, ev]);
+    let eS = a && null != Q && R > 0;
     l.useEffect(() => {
         let e;
         if (!eS) {
-            if (null != O && R > 0 && ep > 0) {
-                let t = O();
+            if (null != Q && R > 0 && ep > 0) {
+                let t = Q();
                 null != t && Number.isFinite(t) && ((eE.current = t), (e = Math.min(Math.max(0, (t / R) * ep), ep)));
             }
             (null == e && (e = null == ef || Number.isNaN(ef) ? 0 : ef), ex({ playbackPxSpring: e, immediate: !0 }));
         }
-    }, [ef, eS, ex, O, R, ep]);
-    let eC = R > 1,
-        ew = $?.indicators,
-        eP = l.useMemo(() => {
+    }, [ef, eS, ex, Q, R, ep]);
+    let ew = R > 1,
+        eP = $?.indicators,
+        eN = l.useMemo(() => {
             let e;
-            return null != ew && null != W && eC
+            return null != eP && null != W && ew
                 ? ((e = W.width),
-                  ew.map((t) => {
+                  eP.map((t) => {
                       let n = Math.max(
                           0,
                           Math.min(
@@ -440,8 +440,8 @@ function P(e) {
                       return { leftPx: n, rightPx: n + t.widthPx, gapPx: t.gapPx, index: t.index, source: t };
                   }))
                 : void 0;
-        }, [ew, R, W, eC]),
-        eN = l.useMemo(
+        }, [eP, R, W, ew]),
+        eA = l.useMemo(
             () =>
                 (function (e, t) {
                     let n = [{ startPx: 0, endPx: e, leftIndicatorIndex: null, rightIndicatorIndex: null }];
@@ -461,28 +461,28 @@ function P(e) {
                                 }));
                     }
                     return n;
-                })(ep, eP),
-            [ep, eP],
+                })(ep, eN),
+            [ep, eN],
         ),
-        eA = $?.hoverExpansionPx ?? 0,
+        eC = $?.hoverExpansionPx ?? 0,
         eR = l.useCallback(
             (e) =>
                 null != e &&
-                null != eP &&
-                eP.some(
+                null != eN &&
+                eN.some(
                     (t) =>
-                        e >= t.leftPx - t.gapPx - ($?.animatingIndex === t.index ? eA : 0) &&
-                        e <= t.rightPx + t.gapPx + ($?.animatingIndex === t.index ? eA : 0),
+                        e >= t.leftPx - t.gapPx - ($?.animatingIndex === t.index ? eC : 0) &&
+                        e <= t.rightPx + t.gapPx + ($?.animatingIndex === t.index ? eC : 0),
                 ),
-            [eP, $?.animatingIndex, eA],
+            [eN, $?.animatingIndex, eC],
         );
     return (0, r.jsx)("div", {
-        className: i()(y.jD, { [y.Wd]: null != T }),
+        className: i()(y.jD, { [y.Wd]: null != L }),
         ref: z,
         "data-testid": G,
         style: {
-            "--custom-timeline-height": `${null != V && er ? V : Y}px`,
-            "--custom-initial-timeline-height": `${D ?? Y}px`,
+            "--custom-timeline-height": `${null != X && er ? X : Y}px`,
+            "--custom-initial-timeline-height": `${I ?? Y}px`,
             "--custom-timeline-track-background": b,
         },
         children: (0, r.jsxs)(c.D, {
@@ -503,13 +503,13 @@ function P(e) {
                     ...es,
                     children:
                         null != W &&
-                        eN.map((e, t) =>
+                        eA.map((e, t) =>
                             (0, r.jsx)(
-                                C,
+                                w,
                                 {
                                     segment: e,
                                     playbackPxSpring: ev,
-                                    playerState: P,
+                                    playerState: N,
                                     isDragging: el,
                                     dragX: ea,
                                     animatingIndex: $?.animatingIndex,
@@ -518,19 +518,19 @@ function P(e) {
                                     bufferedRanges: eh,
                                     maxSeekableX: en,
                                     segmentBorderRadius: M,
-                                    progressClassName: T,
+                                    progressClassName: L,
                                 },
                                 t,
                             ),
                         ),
                 }),
                 null != W &&
-                    eP?.map((e) => {
+                    eN?.map((e) => {
                         var t;
                         return $?.renderIndicator(
                             e,
                             null != ef && !Number.isNaN(ef) ? ef : 0,
-                            !0 === e.source.clickable && null != Q ? () => Q(e.source.timeSec) : void 0,
+                            !0 === e.source.clickable && null != O ? () => O(e.source.timeSec) : void 0,
                             ((t = (0, o.DX)(e.source.timeSec, R, W)),
                             null != en && t < en
                                 ? "var(--custom-timeline-seekable-background)"
@@ -539,7 +539,7 @@ function P(e) {
                                   : "var(--custom-timeline-track-background)"),
                         );
                     }),
-                (0, r.jsx)(N, {
+                (0, r.jsx)(A, {
                     isHovering: er,
                     hoveredAtX: et,
                     hoveredTimeSec: ec,
@@ -549,7 +549,7 @@ function P(e) {
                     scrubPreviewCue: em,
                     timelineWidthPx: ep,
                 }),
-                (er || I) &&
+                (er || D) &&
                     d &&
                     null != ef &&
                     !eR(el && null != ea ? ea : ef) &&
@@ -558,7 +558,7 @@ function P(e) {
         }),
     });
 }
-function N(e) {
+function A(e) {
     let {
         isHovering: t,
         hoveredAtX: n,

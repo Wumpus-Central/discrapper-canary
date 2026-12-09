@@ -23,8 +23,8 @@ var i = n(477900),
     C = n(25044),
     O = n(957565),
     R = n(101715),
-    L = n(331322),
-    y = n(683438),
+    y = n(331322),
+    L = n(683438),
     b = n(834730),
     D = n(761508);
 function v(e) {
@@ -39,9 +39,9 @@ function v(e) {
         }, [t, s]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)(L.B, {
+            (0, i.jsx)(y.B, {
                 style: { marginBottom: "var(--space-12)" },
-                children: (0, i.jsx)(y.I, {
+                children: (0, i.jsx)(L.I, {
                     size: "sm",
                     query: s,
                     onChange: l,
@@ -130,7 +130,7 @@ function H(e) {
         ? null
         : (0, i.jsx)("div", {
               className: B.in,
-              children: (0, i.jsx)(L.B, {
+              children: (0, i.jsx)(y.B, {
                   gap: 16,
                   children: o.map((e) => {
                       let [t, a] = e,
