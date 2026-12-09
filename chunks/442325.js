@@ -160,6 +160,7 @@ function Z() {
             (function () {
                 if (performance.getEntriesByType("navigation")[0]?.type === "reload" && p.some((e) => e.id === m))
                     return !1 !== q(W());
+                if (window.location.pathname === f.BVt.APP && p.length > 1 && p.some((e) => e.id === m)) return !1;
                 let e = W() ?? (0, E.rv)({ pathname: d.A.defaultRoute });
                 if (null == e) return !1;
                 let t = p.at(-1);
@@ -302,6 +303,14 @@ class eo extends i.Ay.PersistedStore {
     getFrequentlyOpenedChannelIds() {
         let e = P.frequently;
         return (e !== b && ((b = e), (v = e.filter((e) => (P.usageHistory[e]?.totalUses ?? 0) >= 2))), v);
+    }
+    getAppStartRoute() {
+        let e = R && p.length > 1 ? this.getActiveTab() : null;
+        return null == e
+            ? null
+            : "route" === e.kind
+              ? { path: e.routePath, isPage: !0 }
+              : { path: f.BVt.CHANNEL(e.guildId ?? f.ME, e.channelId), isPage: !1 };
     }
     getMaxTabs() {
         return I();

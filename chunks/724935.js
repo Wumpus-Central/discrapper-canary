@@ -718,7 +718,7 @@ if (null == e8 || "0.0.0" !== e8.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 690961, Version Hash: f72b37b4516672a4f9eb46c1419ad30620e0d17d`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 690963, Version Hash: 04a563e844acb38c68c936dd7c845b6ac3581436`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "690961";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "690963";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17031,7 +17031,7 @@ let pI = "isHideDevBanner",
                     className: t_()(ph.Wz, ph.mr),
                     children: [
                         (0, D.jsx)(pf, { className: ph.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "690961" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "690963" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -45485,13 +45485,17 @@ let Gu = t9((e) => {
             })
         );
     }),
-    GE = ef.Ay.connectStores([s1.A, pu.A, ea.default, eV.default], () => ({
-        isConnected: s1.A.isConnected(),
-        hasCurrentUser: null != eV.default.getCurrentUser(),
-        defaultRoute: pu.A.defaultRoute,
-        defaultRouteFallback: pu.A.fallbackRoute,
-        token: ea.default.getToken(),
-    }))(
+    GE = ef.Ay.connectStores([s1.A, pu.A, rH.A, ea.default, eV.default], () => {
+        let e = rH.A.getAppStartRoute();
+        return {
+            isConnected: s1.A.isConnected(),
+            hasCurrentUser: null != eV.default.getCurrentUser(),
+            defaultRoute: e?.path ?? pu.A.defaultRoute,
+            defaultRouteFallback: pu.A.fallbackRoute,
+            isPageTabRoute: e?.isPage === !0,
+            token: ea.default.getToken(),
+        };
+    })(
         class extends em.Component {
             render() {
                 let {
@@ -45500,13 +45504,16 @@ let Gu = t9((e) => {
                     defaultRoute: n,
                     token: i,
                     defaultRouteFallback: r,
+                    isPageTabRoute: a,
                 } = this.props;
                 if (null == i) return (0, D.jsx)(tB.rd, { to: V.BVt.DEFAULT_LOGGED_OUT });
                 if (e && t) {
                     let e = Gg(n);
                     return null == e ||
-                        ((e.params.guildId === V.ME || null != e1.A.getGuild(e.params.guildId)) &&
-                            null != nS.A.getChannel(e.params.channelId))
+                        ((e.params.guildId === V.ME ||
+                            (a && (null == e.params.guildId || (0, pc.tZ)(e.params.guildId))) ||
+                            null != e1.A.getGuild(e.params.guildId)) &&
+                            (a || null != nS.A.getChannel(e.params.channelId)))
                         ? (0, D.jsx)(tB.rd, { to: n })
                         : (0, D.jsx)(tB.rd, { to: r });
                 }
