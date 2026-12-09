@@ -3647,6 +3647,9 @@
     --chip-yellow-light-background: #ffcf75;
     --chip-yellow-light-text: #572100;
     --collectibles-tab-gradient-center: #ff6e0d;
+    --collectibles-tab-gradient-green-center: #21ba63;
+    --collectibles-tab-gradient-green-inner: rgba(33, 186, 99, .4);
+    --collectibles-tab-gradient-green-outer: rgba(0, 102, 56, 0);
     --collectibles-tab-gradient-inner: rgba(168, 36, 46, .5);
     --collectibles-tab-gradient-orange-center: #f25e0c;
     --collectibles-tab-gradient-orange-inner: rgba(189, 41, 51, .5);
@@ -4399,6 +4402,9 @@
     --chip-yellow-light-background: #ffcf75;
     --chip-yellow-light-text: #572100;
     --collectibles-tab-gradient-center: #ffe047;
+    --collectibles-tab-gradient-green-center: #21ba63;
+    --collectibles-tab-gradient-green-inner: rgba(33, 186, 99, .4);
+    --collectibles-tab-gradient-green-outer: rgba(0, 102, 56, 0);
     --collectibles-tab-gradient-inner: rgba(168, 36, 46, .5);
     --collectibles-tab-gradient-orange-center: #f25e0c;
     --collectibles-tab-gradient-orange-inner: rgba(189, 41, 51, .5);
@@ -5151,6 +5157,9 @@
     --chip-yellow-light-background: #ffcf75;
     --chip-yellow-light-text: #572100;
     --collectibles-tab-gradient-center: #ff6e0d;
+    --collectibles-tab-gradient-green-center: #21ba63;
+    --collectibles-tab-gradient-green-inner: rgba(33, 186, 99, .4);
+    --collectibles-tab-gradient-green-outer: rgba(0, 102, 56, 0);
     --collectibles-tab-gradient-inner: rgba(168, 36, 46, .5);
     --collectibles-tab-gradient-orange-center: #f25e0c;
     --collectibles-tab-gradient-orange-inner: rgba(189, 41, 51, .5);
@@ -5903,6 +5912,9 @@
     --chip-yellow-light-background: #ffcf75;
     --chip-yellow-light-text: #572100;
     --collectibles-tab-gradient-center: #ff6e0d;
+    --collectibles-tab-gradient-green-center: #21ba63;
+    --collectibles-tab-gradient-green-inner: rgba(33, 186, 99, .4);
+    --collectibles-tab-gradient-green-outer: rgba(0, 102, 56, 0);
     --collectibles-tab-gradient-inner: rgba(168, 36, 46, .5);
     --collectibles-tab-gradient-orange-center: #f25e0c;
     --collectibles-tab-gradient-orange-inner: rgba(189, 41, 51, .5);
@@ -6449,4 +6461,4 @@
     --white: #fff
 }
 
-/*# sourceMappingURL=c0e3016ba060b9f3.css.map*/
+/*# sourceMappingURL=a4ca1bbafc9e76ef.css.map*/

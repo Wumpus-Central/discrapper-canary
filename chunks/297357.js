@@ -718,7 +718,7 @@ if (null == e8 || "0.0.0" !== e8.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 690436, Version Hash: d0763a36115bdbeca7b8653eb0bec7d7c1c134fa`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 690466, Version Hash: f3ad777fd16925e32c844e8b9ad6ad8586eba353`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "690436";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "690466";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -14945,12 +14945,19 @@ function fK(e) {
                 hoverGradientMiddle: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_ORANGE_INNER,
                 hoverGradientEnd: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_ORANGE_OUTER,
             }
-          : {
-                showHoverGradient: !0,
-                hoverGradientStart: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_CENTER,
-                hoverGradientMiddle: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_INNER,
-                hoverGradientEnd: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_OUTER,
-            };
+          : 112 === e.version
+            ? {
+                  showHoverGradient: !0,
+                  hoverGradientStart: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_GREEN_CENTER,
+                  hoverGradientMiddle: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_GREEN_INNER,
+                  hoverGradientEnd: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_GREEN_OUTER,
+              }
+            : {
+                  showHoverGradient: !0,
+                  hoverGradientStart: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_CENTER,
+                  hoverGradientMiddle: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_INNER,
+                  hoverGradientEnd: a_.A.colors.COLLECTIBLES_TAB_GRADIENT_OUTER,
+              };
 }
 function f$(e) {
     let { displayOptions: t, onTabTooltipVisibilityChange: n, ...i } = e,
@@ -17020,7 +17027,7 @@ let pI = "isHideDevBanner",
                     className: t_()(ph.Wz, ph.mr),
                     children: [
                         (0, D.jsx)(pf, { className: ph.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "690436" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "690466" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
