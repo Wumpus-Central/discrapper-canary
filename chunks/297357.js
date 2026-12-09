@@ -718,7 +718,7 @@ if (null == e8 || "0.0.0" !== e8.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 690338, Version Hash: 33d10b835a8661cf681eb9588d8dffc63f4e46bd`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 690354, Version Hash: ebe376ee465d38defb40e854934e537701d055a1`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "690338";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "690354";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2640,7 +2640,7 @@ let rC = (0, ri.Fe)({
     rO = (0, ri.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(111263),
+                n.e(705638),
                 n.e(189908),
                 n.e(432528),
                 n.e(947665),
@@ -3285,7 +3285,7 @@ let rC = (0, ri.Fe)({
                 n.e(167867),
                 n.e(864905),
                 n.e(459506),
-                n.e(104300),
+                n.e(957939),
                 n.e(242761),
                 n.e(765643),
                 n.e(334893),
@@ -17020,7 +17020,7 @@ let pI = "isHideDevBanner",
                     className: t_()(ph.Wz, ph.mr),
                     children: [
                         (0, D.jsx)(pf, { className: ph.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "690338" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "690354" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -20845,7 +20845,7 @@ let Sc = (0, t$.Fe)({
     Sf = (0, t$.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(111263),
+                n.e(705638),
                 n.e(189908),
                 n.e(432528),
                 n.e(947665),
@@ -21484,7 +21484,7 @@ let Sc = (0, t$.Fe)({
                 n.e(167867),
                 n.e(864905),
                 n.e(459506),
-                n.e(104300),
+                n.e(957939),
                 n.e(203379),
             ]).then(n.bind(n, 703465)),
         webpackId: 703465,

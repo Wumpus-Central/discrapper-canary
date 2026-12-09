@@ -24,7 +24,6 @@
                         d = new URLSearchParams({
                             ticket: n,
                             debug: "on_demand",
-                            preview_add_bot_prompt: "1",
                             ...(null != r ? { template: r } : {}),
                             builder: s ? "1" : "0",
                         }),
@@ -228,19 +227,6 @@
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
                         throw Error("WebSocket not open");
                     this.socket.send(JSON.stringify({ type: "builder_opened" }));
-                }
-                sendPreviewBotAnswer(e, t) {
-                    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [];
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(
-                        JSON.stringify({
-                            type: "preview_bot_answer",
-                            id: e,
-                            answer: t,
-                            ...(n.length > 0 ? { allowed: n } : {}),
-                        }),
-                    );
                 }
                 sendRestartSandbox() {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
