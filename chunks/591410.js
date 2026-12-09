@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(834730),
     g = n(939249),
     f = n(339350),
-    h = n(43990),
-    m = n(331322),
+    m = n(43990),
+    h = n(331322),
     x = n(534514),
     p = n(477782),
     j = n(687966),
@@ -32,56 +32,57 @@ var i = n(477900),
     w = n(46653),
     W = n(183555),
     S = n(40989),
-    O = n(58266);
+    G = n(58266);
 function M(e) {
     let {
         isCurrentUser: t,
         isLoading: n,
         hasData: l,
-        showConnectCta: r,
-        showReconnectCta: a,
-        handleConnect: s,
-        disableCTA: o,
-        disableCTAActions: c,
-        cta: d,
+        isGame: r,
+        showConnectCta: a,
+        showReconnectCta: s,
+        handleConnect: o,
+        disableCTA: c,
+        disableCTAActions: d,
+        cta: g,
     } = e;
-    return !t || o
+    return !t || c
         ? null
-        : (c && ((r = !1), (a = !1), (d = void 0)),
+        : (d && ((a = !1), (s = !1), (g = void 0)),
           (0, i.jsxs)("div", {
-              className: O.qr,
+              className: G.qr,
               children: [
-                  n || l || r || a
+                  n || l || a || s
                       ? null
                       : (0, i.jsxs)("div", {
-                            className: O.o8,
+                            className: G.o8,
                             children: [
                                 (0, i.jsx)(f.HourglassIcon, { size: "xxs" }),
                                 (0, i.jsx)(u.E, {
                                     variant: "body-sm/medium",
                                     color: "text-subtle",
-                                    children: k.intl.string(k.t.z5K4Uv),
+                                    children: k.intl.string(r ? k.t.z5K4Uv : k.t["dHt+Mt"]),
                                 }),
                             ],
                         }),
-                  r
-                      ? (0, i.jsx)(G, {
+                  a
+                      ? (0, i.jsx)(O, {
                             heading: k.intl.string(k.t.UDPRLO),
                             content: k.intl.string(k.t["OW/2al"]),
-                            buttons: (0, i.jsx)(h.$, { text: k.intl.string(k.t.S0W8Z5), onClick: s }),
+                            buttons: (0, i.jsx)(m.$, { text: k.intl.string(k.t.S0W8Z5), onClick: o }),
                         })
-                      : a
-                        ? (0, i.jsx)(G, {
+                      : s
+                        ? (0, i.jsx)(O, {
                               heading: k.intl.string(k.t["9WarGY"]),
                               content: k.intl.string(k.t.qgxnKe),
-                              buttons: (0, i.jsx)(h.$, { text: k.intl.string(k.t.vD60Pv), onClick: s }),
+                              buttons: (0, i.jsx)(m.$, { text: k.intl.string(k.t.vD60Pv), onClick: o }),
                           })
-                        : d,
+                        : g,
               ],
           }));
 }
-function G(e) {
-    let t = (0, i.jsxs)(m.B, {
+function O(e) {
+    let t = (0, i.jsxs)(h.B, {
         gap: 4,
         children: [
             e.showSuggestedForYou &&
@@ -96,14 +97,14 @@ function G(e) {
         ],
     });
     return null != e.icon
-        ? (0, i.jsxs)(m.B, {
+        ? (0, i.jsxs)(h.B, {
               gap: 12,
               padding: 12,
               fullWidth: !1,
-              className: O.lO,
+              className: G.lO,
               children: [
-                  (0, i.jsxs)(m.B, { direction: "horizontal", gap: 12, align: "start", children: [e.icon, t] }),
-                  (0, i.jsx)(m.B, {
+                  (0, i.jsxs)(h.B, { direction: "horizontal", gap: 12, align: "start", children: [e.icon, t] }),
+                  (0, i.jsx)(h.B, {
                       direction: "horizontal",
                       gap: 12,
                       align: "center",
@@ -112,15 +113,15 @@ function G(e) {
                   }),
               ],
           })
-        : (0, i.jsxs)(m.B, {
+        : (0, i.jsxs)(h.B, {
               direction: "horizontal",
               gap: 24,
               padding: 12,
               fullWidth: !1,
-              className: O.lO,
+              className: G.lO,
               children: [
                   t,
-                  (0, i.jsx)(m.B, {
+                  (0, i.jsx)(h.B, {
                       direction: "horizontal",
                       gap: 12,
                       align: "center",
@@ -138,10 +139,10 @@ let L = Object.assign(
                 widget: n,
                 disableCTA: r,
                 disableCTAActions: f,
-                exclusiveCTA: h = !1,
-                cta: m,
+                exclusiveCTA: m = !1,
+                cta: h,
                 subtle: x = !1,
-                embedded: G = !1,
+                embedded: O = !1,
                 allowEditing: L,
                 disableInteraction: U,
                 index: F,
@@ -154,15 +155,15 @@ let L = Object.assign(
                     { user: n, widget: r, cta: s } = e,
                     o = (0, d.bG)([w.default], () => w.default.getId()) === n.id,
                     f = (0, D.h)(r.applicationId),
-                    h = f?.getIconURL(16),
-                    m = (function (e) {
+                    m = f?.getIconURL(16),
+                    h = (function (e) {
                         let t = e?.getCanonicalGameId(),
                             { data: n } = (0, _.I)(t);
                         return n;
                     })(f),
                     x = (0, R.A)({
                         location: "UserProfileApplicationWidget",
-                        applicationId: m?.id,
+                        applicationId: h?.id,
                         source: P.GameProfileSources.UserProfileApplicationWidget,
                         sourceUserId: n.id,
                         trackEntryPointImpression: !0,
@@ -197,27 +198,28 @@ let L = Object.assign(
                         !C.scopes.includes(c.F.SDK_SOCIAL_LAYER_PRESENCE),
                     S = (0, i.jsxs)(i.Fragment, {
                         children: [
-                            null != h
-                                ? (0, i.jsx)("img", { className: O.Z2, src: h, width: 16, height: 16, alt: "" })
-                                : (0, i.jsx)("span", { className: O.qP }),
+                            null != m
+                                ? (0, i.jsx)("img", { className: G.Z2, src: m, width: 16, height: 16, alt: "" })
+                                : (0, i.jsx)("span", { className: G.qP }),
                             (0, i.jsx)(u.E, {
                                 variant: "body-sm/medium",
-                                children: f?.name != null ? f.name : (0, i.jsx)("div", { className: O.jC }),
+                                children: f?.name != null ? f.name : (0, i.jsx)("div", { className: G.jC }),
                             }),
                         ],
                     }),
                     M =
-                        null == m
-                            ? (0, i.jsx)("div", { className: O.qd, children: S })
-                            : (0, i.jsx)(g.D, { className: a()(O.qd, O.vk), onClick: x, children: S });
+                        null == h
+                            ? (0, i.jsx)("div", { className: G.qd, children: S })
+                            : (0, i.jsx)(g.D, { className: a()(G.qd, G.vk), onClick: x, children: S });
                 return {
                     isCurrentUser: o,
-                    game: m,
+                    game: h,
                     openGameProfileModal: x,
                     handleConnect: N,
                     showConnectCta: k,
                     showReconnectCta: T,
                     headerTitle: M,
+                    isGame: f?.getCanonicalGameId() != null,
                 };
             })(e),
             q = (0, C.A)(t.id, n.applicationId),
@@ -254,8 +256,8 @@ let L = Object.assign(
                   disableInteraction: U,
                   index: F,
                   trailingContent: z,
-                  className: a()(O.Y5, H, { [O.aK]: x, [O.F9]: G }),
-                  headerClassName: O.JE,
+                  className: a()(G.Y5, H, { [G.aK]: x, [G.F9]: O }),
+                  headerClassName: G.JE,
                   additionalManageWidgetMenuItems: (0, i.jsxs)(i.Fragment, {
                       children: [
                           null != K.game
@@ -283,15 +285,16 @@ let L = Object.assign(
                           isCurrentUser: K.isCurrentUser,
                           isLoading: Y.isLoading,
                           hasData: Y.hasIdentity,
-                          showConnectCta: !h && K.showConnectCta,
-                          showReconnectCta: !h && K.showReconnectCta,
+                          isGame: K.isGame,
+                          showConnectCta: !m && K.showConnectCta,
+                          showReconnectCta: !m && K.showReconnectCta,
                           handleConnect: K.handleConnect,
                           disableCTA: r,
-                          disableCTAActions: !h && (!0 === f || !1 !== J),
-                          cta: m,
+                          disableCTAActions: !m && (!0 === f || !1 !== J),
+                          cta: h,
                       }),
                   ],
               });
     },
-    { Cta: G },
+    { Cta: O },
 );
