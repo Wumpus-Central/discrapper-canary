@@ -15795,7 +15795,7 @@ function m1(e) {
     function l() {
         n((e) => e + 1);
     }
-    return !0 === e.screenExpected ? (0, i.jsx)(m2, { ...e, onRetry: l }, t) : (0, i.jsx)(m3, { ...e, onRetry: l }, t);
+    return !0 === e.moved ? (0, i.jsx)(m2, { ...e, onRetry: l }, t) : (0, i.jsx)(m3, { ...e, onRetry: l }, t);
 }
 function m2(e) {
     let { applicationId: t, surface: n, launch: l, framed: r = !0, onRetry: s } = e,
@@ -15808,11 +15808,12 @@ function m2(e) {
         [p, x] = a.useState(!1),
         v = a.useCallback(async () => {
             x(!0);
+            let e = !1;
             try {
-                await (0, tI.$N)(t);
+                (await (0, tI.$N)(t), (e = !0));
             } catch {}
-            x(!1);
-        }, [t]),
+            (x(!1), e && s());
+        }, [t, s]),
         b = a.useRef({ surface: n, launch: l });
     return (a.useLayoutEffect(() => {
         b.current = { surface: n, launch: l };
@@ -15854,11 +15855,12 @@ function m3(e) {
         [m, h] = a.useState(!1),
         g = a.useCallback(async () => {
             h(!0);
+            let e = !1;
             try {
-                await (0, tI.$N)(t);
+                (await (0, tI.$N)(t), (e = !0));
             } catch {}
-            h(!1);
-        }, [t]);
+            (h(!1), e && c());
+        }, [t, c]);
     if (((0, mq.A)(t, n), f === mO.n.Launched)) {
         let e = (0, i.jsx)(mD.A, { frameId: d.id, level: mL.A.WithinAppContent, className: mJ.Z7, overlay: r });
         return (0, e9.Q5)(n) ? (0, i.jsx)(m4, { frame: d, framed: s, children: e }) : e;
@@ -16215,7 +16217,13 @@ function hh(e) {
                             "--custom-conjure-overlay-widget-end": `${m.end}px`,
                             "--custom-conjure-overlay-widget-scale": String(m.scale),
                         },
-                        children: (0, i.jsx)(m1, { applicationId: t, surface: e9.p$, frameOverlay: r, framed: !1 }),
+                        children: (0, i.jsx)(m1, {
+                            applicationId: t,
+                            surface: e9.p$,
+                            frameOverlay: r,
+                            framed: !1,
+                            screenExpected: !0,
+                        }),
                     }),
                 }),
                 null != n ? (0, i.jsx)(hf, { projectId: n }) : null,
@@ -16476,7 +16484,8 @@ function hI(e) {
                           surface: l,
                           launch: r,
                           frameOverlay: v?.(l),
-                          screenExpected: "settled" === C && f.modes.includes("frame"),
+                          screenExpected: f.modes.includes("frame"),
+                          moved: "settled" === C && f.modes.includes("frame"),
                           isAutomod: A,
                       })
                 : null,
