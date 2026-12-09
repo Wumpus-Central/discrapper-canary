@@ -60,7 +60,8 @@ let S = new f(s.h, {
         if (i?.target !== n) return !1;
         if (i.playing || i.retained) {
             let e = o.BC.isFrozen(i.node.element);
-            (e || i.node.park(), h.set(t, { ...i, target: null, retained: i.retained || e }));
+            (!e && n.contains(i.node.element) && i.node.park(),
+                h.set(t, { ...i, target: null, retained: i.retained || e }));
         } else c(t);
     },
     MEDIA_PIP_SESSION_RETAIN: function (e) {
