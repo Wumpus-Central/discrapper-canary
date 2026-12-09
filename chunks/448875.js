@@ -35,7 +35,7 @@ function y(e) {
         flags: e.flags,
     };
 }
-function f(e) {
+function g(e) {
     return {
         custom_id: e.customId,
         disabled: e.disabled,
@@ -45,12 +45,12 @@ function f(e) {
         max_values: e.maxValues,
     };
 }
-function g(e) {
+function f(e) {
     return e
         ?.map(function e(t) {
             switch (t.type) {
                 case i.I5.ACTION_ROW:
-                    return { type: t.type, id: t.id, components: g(t.components) };
+                    return { type: t.type, id: t.id, components: f(t.components) };
                 case i.I5.BUTTON:
                     return {
                         type: t.type,
@@ -67,7 +67,7 @@ function g(e) {
                     return {
                         type: t.type,
                         id: t.id,
-                        ...f(t),
+                        ...g(t),
                         options: t.options.map((e) => ({
                             label: e.label,
                             value: e.value,
@@ -79,12 +79,12 @@ function g(e) {
                 case i.I5.USER_SELECT:
                 case i.I5.ROLE_SELECT:
                 case i.I5.MENTIONABLE_SELECT:
-                    return { type: t.type, id: t.id, ...f(t), default_values: t.defaultValues };
+                    return { type: t.type, id: t.id, ...g(t), default_values: t.defaultValues };
                 case i.I5.CHANNEL_SELECT:
                     return {
                         type: t.type,
                         id: t.id,
-                        ...f(t),
+                        ...g(t),
                         channel_types: t.channelTypes,
                         default_values: t.defaultValues,
                     };
@@ -92,7 +92,7 @@ function g(e) {
                     if (null == t.accessory) return null;
                     let n = e(t.accessory);
                     if (null == n) return null;
-                    return { type: t.type, id: t.id, components: g(t.components), accessory: n };
+                    return { type: t.type, id: t.id, components: f(t.components), accessory: n };
                 }
                 case i.I5.TEXT_DISPLAY:
                     return { type: t.type, id: t.id, content: t.content };
@@ -134,19 +134,19 @@ function g(e) {
                         id: t.id,
                         accent_color: t.accentColor,
                         spoiler: t.spoiler,
-                        components: g(t.components),
+                        components: f(t.components),
                     };
                 case i.I5.COLLAPSIBLE:
                     return {
                         type: t.type,
                         id: t.id,
-                        items: t.items.map((e) => ({ ...e, components: g(e.components) })),
+                        items: t.items.map((e) => ({ ...e, components: f(e.components) })),
                     };
                 case i.I5.OVERFLOW_MENU:
                     return {
                         type: t.type,
                         id: t.id,
-                        groups: t.groups.map((e) => ({ label: e.label, components: g(e.components) })),
+                        groups: t.groups.map((e) => ({ label: e.label, components: f(e.components) })),
                     };
                 case i.I5.MENU_ACTION_ITEM:
                     return {
@@ -159,6 +159,14 @@ function g(e) {
                         description: t.description,
                         url: t.url,
                         emoji: h(t.emoji),
+                    };
+                case i.I5.SECTION_V2:
+                    return {
+                        type: t.type,
+                        id: t.id,
+                        components: f(t.components),
+                        leading_accessory: null != t.leadingAccessory ? (e(t.leadingAccessory) ?? void 0) : void 0,
+                        trailing_accessory: null != t.trailingAccessory ? (e(t.trailingAccessory) ?? void 0) : void 0,
                     };
                 default:
                     return (t.type, null);
@@ -208,7 +216,7 @@ function I(e) {
             if (null != e) return { text: e.text, icon_url: e.iconURL, proxy_icon_url: e.iconProxyURL };
         })(e.footer),
         reference_id: e.referenceId,
-        components: g(e.components),
+        components: f(e.components),
     };
 }
 function v(e) {
@@ -255,7 +263,7 @@ n.d(
                     let t = (e.images ?? []).filter((t) => t !== e.image);
                     return [I(e), ...t.map((t) => I({ id: e.id, type: m.Auw.RICH, url: e.url, image: t }))];
                 }),
-                components: g(e.components),
+                components: f(e.components),
                 reactions: v(
                     e.reactions
                         .filter((e) => e.count_details?.vote == null)

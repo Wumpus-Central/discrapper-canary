@@ -8,8 +8,8 @@ n.d(t, {
     zv: () => g,
     wT: () => R,
     c7: () => T,
-    U: () => L,
-    so: () => y,
+    U: () => y,
+    so: () => L,
     ZV: () => v,
 });
 var i = n(115560),
@@ -110,7 +110,7 @@ function R(e, t) {
         return null;
     })(e);
 }
-function L(e) {
+function y(e) {
     switch (e.type) {
         case a.I5.BUTTON:
         case a.I5.STRING_SELECT:
@@ -139,11 +139,12 @@ function L(e) {
         case a.I5.CHECKPOINT_CARD:
         case a.I5.COLLAPSIBLE:
         case a.I5.OVERFLOW_MENU:
+        case a.I5.SECTION_V2:
         default:
             return !1;
     }
 }
-function y(e) {
+function L(e) {
     return JSON.stringify({ type: "component-upload", containerId: e, uniqueId: crypto.randomUUID?.() ?? (0, i.A)() });
 }
 function b(e) {
@@ -201,6 +202,7 @@ function v(e) {
                         case a.I5.OVERFLOW_MENU:
                         case a.I5.MENU_ACTION_ITEM:
                         case a.I5.COLOR_PICKER:
+                        case a.I5.SECTION_V2:
                             return !0;
                         default:
                             return !1;
@@ -495,6 +497,19 @@ function v(e) {
                         required: t.required ?? !1,
                         default: t.default ?? void 0,
                     };
+                case a.I5.SECTION_V2: {
+                    let e = t.components.map(n).filter(A.Vq);
+                    if (0 === e.length) return null;
+                    let i = null != t.leading_accessory ? n(t.leading_accessory) : null,
+                        r = null != t.trailing_accessory ? n(t.trailing_accessory) : null;
+                    return {
+                        type: a.I5.SECTION_V2,
+                        id: t.id,
+                        components: e,
+                        leadingAccessory: i,
+                        trailingAccessory: r,
+                    };
+                }
                 default:
                     return (p.warn("transformComponent: Unknown component type", t.type), null);
             }

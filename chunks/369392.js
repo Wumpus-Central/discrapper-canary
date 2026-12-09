@@ -1,4 +1,5 @@
-var i = n(155718);
+var i = n(155718),
+    r = n(403362);
 n.d(
     t,
     {},
@@ -17,6 +18,13 @@ n.d(
                     return e.items.flatMap((e) => e.components);
                 case i.I5.OVERFLOW_MENU:
                     return e.groups.flatMap((e) => e.components);
+                case i.I5.SECTION_V2: {
+                    let [t, n] =
+                        "leadingAccessory" in e
+                            ? [e.leadingAccessory, e.trailingAccessory]
+                            : [e.leading_accessory, e.trailing_accessory];
+                    return [t, ...e.components, n].filter(r.Vq);
+                }
                 default:
                     return (e.type, []);
             }

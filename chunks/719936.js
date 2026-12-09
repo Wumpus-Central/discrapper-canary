@@ -1,4 +1,4 @@
-t.d(n, { Ay: () => l5, fD: () => l1 });
+t.d(n, { Ay: () => l4, fD: () => l2 });
 var l,
     r,
     i,
@@ -222,9 +222,9 @@ function V(e) {
         })
     );
 }
-var K = t(678708),
-    W = t(713654),
-    Y = t(734057),
+var W = t(678708),
+    Y = t(713654),
+    K = t(734057),
     q = t(71393),
     X = (((l = {}).USER = "user"), (l.ROLE = "role"), (l.CHANNEL = "channel"), l),
     $ = t(47167),
@@ -256,7 +256,7 @@ function er(e, n) {
                 }
                 case X.CHANNEL: {
                     if (null == l) return null;
-                    let n = Y.A.getChannel(e.id);
+                    let n = K.A.getChannel(e.id);
                     if (null == n || n.guild_id !== l.id || (t.length > 0 && !t.includes(n.type))) return null;
                     return { type: z.iw.CHANNEL, value: n.id, label: (0, $.m1)(n, ee.default, Q.A) };
                 }
@@ -407,14 +407,14 @@ function ef(e) {
     let { channelTypes: n } = e,
         t = (0, h.jc)(),
         l = t?.channelId,
-        r = Y.A.getChannel(l),
+        r = K.A.getChannel(l),
         i = q.A.getGuild(r?.getGuildId()),
         o = s.useMemo(() => er(e.defaultValues, i?.id, n), [e.defaultValues, i, n]);
     return (0, a.jsx)(ep, {
         selectActionComponent: e,
         queryOptions: function (e) {
             let t;
-            return null == (t = Y.A.getChannel(l))
+            return null == (t = K.A.getChannel(l))
                 ? []
                 : en.Ay.queryApplicationCommandChannelResults({
                       query: e,
@@ -424,9 +424,9 @@ function ef(e) {
                   }).channels.map((e) => ({ type: z.iw.CHANNEL, value: e.id, label: (0, $.m1)(e, ee.default, Q.A) }));
         },
         renderIcon: function (e, n) {
-            let t = Y.A.getChannel(e?.value);
+            let t = K.A.getChannel(e?.value);
             if (null == t) return null;
-            let l = t.type === w.rbe.GUILD_CATEGORY ? K.FolderIcon : (0, W.gU)(t);
+            let l = t.type === w.rbe.GUILD_CATEGORY ? W.FolderIcon : (0, Y.gU)(t);
             return null != l ? (0, a.jsx)(l, { size: "custom", color: "currentColor", width: n, height: n }) : null;
         },
         renderOptionLabel: function (e) {
@@ -573,16 +573,16 @@ var eR = t(81369),
     eG = t(409481),
     eH = t(274652),
     eV = t(31717),
-    eK = t(255438),
-    eW = t(453771),
-    eY = t(518960),
+    eW = t(255438),
+    eY = t(453771),
+    eK = t(518960),
     eq = t(382287),
     eX = t(522602),
     e$ = t(283655);
 function eZ(e) {
     let { dropping: n, fileInputRef: t, minValues: l, maxValues: r, types: i, guildId: s } = e,
-        o = (0, eG.C)((0, eW.o2)(s)),
-        c = (0, eK.Xq)(o / 1024, { useKibibytes: !0, useSpace: !0 });
+        o = (0, eG.C)((0, eY.o2)(s)),
+        c = (0, eW.Xq)(o / 1024, { useKibibytes: !0, useSpace: !0 });
     return (0, a.jsxs)("div", {
         className: e$.pp,
         children: [
@@ -701,7 +701,7 @@ function e0(e) {
                 { uploadIds: a, setUploadIds: c, currentUploads: u, error: i }
             );
         })(e),
-        N = (0, A.bG)([Y.A], () => Y.A.getBasicChannel(m));
+        N = (0, A.bG)([K.A], () => K.A.getBasicChannel(m));
     ea()(null != N, "FileUploadActionComponent requires a valid channel");
     let E = s.useCallback((e) => {
             (e.preventDefault(), e.dataTransfer?.types.includes("Files") && o(!0));
@@ -717,7 +717,7 @@ function e0(e) {
                         title: U.intl.string(U.t.wOr6hB),
                         help: U.intl.formatToPlainString(U.t.dy6viJ, { maxValues: t }),
                     });
-                if ((0, eq.fJ)({ files: e, guildId: N.guild_id, canDeferSizeChecks: !1 })) return (0, eY.V)(N, e);
+                if ((0, eq.fJ)({ files: e, guildId: N.guild_id, canDeferSizeChecks: !1 })) return (0, eK.V)(N, e);
                 if (!g(e.map((e) => e.name))) return v();
                 let l = e.map((e) => {
                     let t = (0, eu.so)(p),
@@ -824,7 +824,7 @@ var ne = t(386784),
 function nr(e) {
     let n = (0, h.jc)(),
         t = n?.channelId,
-        l = Y.A.getChannel(t),
+        l = K.A.getChannel(t),
         r = q.A.getGuild(l?.getGuildId()),
         i = (0, ne.A)(r?.id, 1e3),
         o = (0, e7.A)(r?.id);
@@ -839,7 +839,7 @@ function nr(e) {
         queryOptions: function (n) {
             let l = (function (e, n, t) {
                 let { request: l = !0 } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-                    r = Y.A.getChannel(t);
+                    r = K.A.getChannel(t);
                 if (null == r) return [];
                 let i = e === d.I5.USER_SELECT || e === d.I5.MENTIONABLE_SELECT,
                     a = e === d.I5.ROLE_SELECT || e === d.I5.MENTIONABLE_SELECT,
@@ -1271,19 +1271,19 @@ function nV(e) {
               sourceMetadata: { message: n.message },
           }));
 }
-var nK = t(564107),
-    nW = t(349878),
-    nY = t(644447);
+var nW = t(564107),
+    nY = t(349878),
+    nK = t(644447);
 function nq(e) {
     let { message: n } = (0, h.jc)(),
-        t = (0, A.bG)([Y.A], () => Y.A.getChannel(n?.channel_id)),
+        t = (0, A.bG)([K.A], () => K.A.getChannel(n?.channel_id)),
         {
             shouldHideMediaOptions: l,
             enabledContentHarmTypeFlags: r,
             gifAutoPlay: i,
             getGifFavButton: s,
             getOnMediaItemContextMenu: o,
-        } = (0, nK.X)();
+        } = (0, nW.X)();
     if (null == n || null == t) return null;
     let u = e.items.map((e) => (0, nT.FX)(e.media, n)).filter((e) => "INVALID" !== e.type),
         {
@@ -1329,11 +1329,11 @@ function nq(e) {
                 onRemoveItem: w.tEg,
                 onEditItem: w.tEg,
             },
-            u = (0, nY.E)({ proxyURL: l.proxyUrl, url: l.url });
+            u = (0, nK.E)({ proxyURL: l.proxyUrl, url: l.url });
         return (u in c && ((a.onClick = c[u]), (a.handlePreloadImage = d[u]), (a.onSeekRequest = m[u])), a);
     });
     return (0, a.jsx)("div", {
-        children: (0, a.jsx)(nW.A, { items: x, isInAppComponentsV2: !0, hideClipMessageNotice: !0 }),
+        children: (0, a.jsx)(nY.A, { items: x, isInAppComponentsV2: !0, hideClipMessageNotice: !0 }),
     });
 }
 var nX = t(210716);
@@ -1406,7 +1406,7 @@ function te(e) {
         o = u()(n9.Dg, { [n9.Y]: 60 === i, [n9.EX]: 40 === i }),
         c = (0, nO.wz)(n),
         m = (0, nb.Lt)(n.flags, nS.e5.IS_ANIMATED),
-        { gifAutoPlay: h } = (0, nK.X)(),
+        { gifAutoPlay: h } = (0, nW.X)(),
         [x, f] = s.useState(t),
         [g, v] = s.useState(t);
     function C(e) {
@@ -1714,7 +1714,7 @@ function tN(e) {
                       (async function (e) {
                           let { message: n, authorId: t } = e;
                           (0, tl.w)("onTapCheckpointCard") &&
-                              ((0, ti.Jt)(t, Y.A.getChannel(n.channel_id)), await (0, tr.D)("message_component"));
+                              ((0, ti.Jt)(t, K.A.getChannel(n.channel_id)), await (0, tr.D)("message_component"));
                       })({ message: t, authorId: t.author.id })
                 : void 0;
     switch (n.version) {
@@ -1794,9 +1794,9 @@ function tG(e) {
 }
 var tH = t(205327),
     tV = t(647092),
-    tK = t(261020),
-    tW = t(272984),
-    tY = t(913659);
+    tW = t(261020),
+    tY = t(272984),
+    tK = t(913659);
 let tq = s.createContext(void 0);
 function tX(e, n) {
     return s.useMemo(() => ({ parsedEntry: e, location: n }), [e, n]);
@@ -1873,13 +1873,13 @@ function tQ(e) {
                     { provider: r, image_url: i } = t.extra.media,
                     a = t.extra.artist.name,
                     s = {
-                        onClick: () => (0, tK.n)(tW.M0.ALBUM, t.extra.media.external_parent_id),
+                        onClick: () => (0, tW.n)(tY.M0.ALBUM, t.extra.media.external_parent_id),
                         ariaDescription: U.intl.formatToPlainString(U.t.xTsar2, {
                             itemName: t.extra.media.parent_title,
                         }),
                     },
                     o = {
-                        onClick: () => (0, tK.n)(tW.M0.ARTIST, t.extra.artist.external_id),
+                        onClick: () => (0, tW.n)(tY.M0.ARTIST, t.extra.artist.external_id),
                         ariaDescription: U.intl.formatToPlainString(U.t.xTsar2, { itemName: a }),
                     };
                 return (
@@ -1918,7 +1918,7 @@ function t5(e) {
                     { entry: t, baseEntryData: l } = e,
                     r = (0, tT.h)(t.extra.application_id),
                     i = r?.getIconURL(128),
-                    a = (0, tY.uD)(t.extra.application_id, t.extra.media_assets_large_image, [
+                    a = (0, tK.uD)(t.extra.application_id, t.extra.media_assets_large_image, [
                         tO.iu.LARGE,
                         tO.iu.LARGE,
                     ]),
@@ -1964,17 +1964,17 @@ function t8(e) {
                     { title: a, provider: s, image_url: o } = r,
                     u = r.media_type === tV.M.PODCAST,
                     c = u ? r.parent_title : i?.name,
-                    d = u ? tW.M0.EPISODE : tW.M0.TRACK,
-                    m = u ? tW.M0.SHOW : tW.M0.ARTIST,
+                    d = u ? tY.M0.EPISODE : tY.M0.TRACK,
+                    m = u ? tY.M0.SHOW : tY.M0.ARTIST,
                     h = u ? r.external_parent_id : i?.external_id,
                     p = {
-                        onClick: () => (0, tK.n)(d, r.external_id),
+                        onClick: () => (0, tW.n)(d, r.external_id),
                         ariaDescription: U.intl.formatToPlainString(U.t.xTsar2, { itemName: a }),
                     },
                     x =
                         null != c && "" !== c && null != h && "" !== h
                             ? {
-                                  onClick: () => (0, tK.n)(m, h),
+                                  onClick: () => (0, tW.n)(m, h),
                                   ariaDescription: U.intl.formatToPlainString(U.t.xTsar2, { itemName: c }),
                               }
                             : void 0;
@@ -2240,7 +2240,7 @@ function lA(e) {
         "Component context is not defined. Did you forget to wrap your component in a ComponentStateContextProvider?",
     );
     let { channelId: t } = n,
-        l = (0, A.bG)([Y.A], () => Y.A.getChannel(t));
+        l = (0, A.bG)([K.A], () => K.A.getChannel(t));
     return (
         ea()(null != l, "channel must be defined"),
         (0, a.jsx)(tZ, {
@@ -2497,9 +2497,9 @@ function lV(e) {
               ],
           });
 }
-var lK = t(509434),
-    lW = t(408278),
-    lY = t(365199),
+var lW = t(509434),
+    lY = t(408278),
+    lK = t(365199),
     lq = t(690521),
     lX = t(475743);
 function l$(e) {
@@ -2565,7 +2565,7 @@ function l$(e) {
                                             ? { type: "emoji", emojiId: n.id, animated: n.animated }
                                             : { type: "emoji", src: lq.Ay.getURL(n.name) }
                                         : void 0,
-                                trailingIndicator: l ? { type: "icon", icon: lK.LinkExternalSmallIcon } : void 0,
+                                trailingIndicator: l ? { type: "icon", icon: lW.LinkExternalSmallIcon } : void 0,
                                 action: () =>
                                     (function (e) {
                                         if (e.style === d.Ge.LINK) {
@@ -2596,10 +2596,10 @@ function lZ(e) {
             return (0, a.jsx)(l$, { component: e, closePopout: t });
         },
         children: (e) =>
-            (0, a.jsx)(lW.K, {
+            (0, a.jsx)(lY.K, {
                 ...e,
                 buttonRef: n,
-                icon: lY.MoreHorizontalIcon,
+                icon: lK.MoreHorizontalIcon,
                 size: "sm",
                 variant: "secondary",
                 "aria-label": U.intl.string(U.t.asPo8x),
@@ -2607,9 +2607,14 @@ function lZ(e) {
             }),
     });
 }
-var lJ = t(572891);
+var lJ = t(755071);
 function lQ(e) {
-    let { components: n, accessory: t, renderComponents: l } = e,
+    let { leadingAccessory: n } = e,
+        t = (0, a.jsx)(l0, { ...e });
+    return null == n ? t : (0, a.jsx)(l1, { leadingAccessory: n, children: t });
+}
+function l0(e) {
+    let { components: n, trailingAccessory: t, renderComponents: l } = e,
         { message: r } = (0, h.jc)(),
         [i, o] = (0, p.zn)(),
         c = (0, p.Hq)(o),
@@ -2693,8 +2698,33 @@ function lQ(e) {
         ],
     });
 }
-var l0 = t(359886);
 function l1(e) {
+    let { leadingAccessory: n, children: t } = e,
+        [l, r] = (0, p.zn)(),
+        [i, s] = (0, p.zn)();
+    return (0, a.jsxs)("div", {
+        className: lJ.W6,
+        ref: l,
+        children: [
+            (0, a.jsx)("div", { className: lJ.Vy, children: (0, a.jsx)(te, { ...n }) }),
+            (0, a.jsx)("div", {
+                className: lJ.EY,
+                ref: i,
+                children: (0, a.jsx)(p.O7.NestedContainer, {
+                    containerOuterWidth: r,
+                    containerInnerWidth: s,
+                    children: t,
+                }),
+            }),
+        ],
+    });
+}
+function l5(e) {
+    let { accessory: n, ...t } = e;
+    return (0, a.jsx)(lQ, { ...t, type: d.I5.SECTION_V2, leadingAccessory: null, trailingAccessory: n });
+}
+var l8 = t(359886);
+function l2(e) {
     let n = e.length - 1;
     return e.map((e, t) =>
         (0, a.jsxs)(
@@ -2704,7 +2734,7 @@ function l1(e) {
                     (function e(n, t) {
                         switch (n.type) {
                             case d.I5.ACTION_ROW:
-                                return (0, a.jsx)(lb, { ...n, renderComponents: l1 }, t);
+                                return (0, a.jsx)(lb, { ...n, renderComponents: l2 }, t);
                             case d.I5.BUTTON:
                                 return (0, a.jsx)(V, { ...n }, t);
                             case d.I5.STRING_SELECT:
@@ -2718,7 +2748,7 @@ function l1(e) {
                             case d.I5.CHANNEL_SELECT:
                                 return (0, a.jsx)(ef, { ...n }, t);
                             case d.I5.SECTION:
-                                return (0, a.jsx)(lQ, { ...n, renderComponents: l1 }, t);
+                                return (0, a.jsx)(l5, { ...n, renderComponents: l2 }, t);
                             case d.I5.TEXT_DISPLAY:
                                 return (0, a.jsx)(n7, { ...n }, t);
                             case d.I5.THUMBNAIL:
@@ -2732,7 +2762,7 @@ function l1(e) {
                             case d.I5.CONTENT_INVENTORY_ENTRY:
                                 return (0, a.jsx)(lA, { ...n }, t);
                             case d.I5.CONTAINER:
-                                return (0, a.jsx)(lz, { ...n, renderComponents: l1 }, t);
+                                return (0, a.jsx)(lz, { ...n, renderComponents: l2 }, t);
                             case d.I5.LABEL:
                                 return (0, a.jsx)(lV, { ...n, renderComponent: e }, t);
                             case d.I5.FILE_UPLOAD:
@@ -2746,13 +2776,15 @@ function l1(e) {
                             case d.I5.CHECKBOX:
                                 return (0, a.jsx)(ev, { ...n }, t);
                             case d.I5.COLLAPSIBLE:
-                                return (0, a.jsx)(lU, { ...n, renderComponents: l1 }, t);
+                                return (0, a.jsx)(lU, { ...n, renderComponents: l2 }, t);
                             case d.I5.OVERFLOW_MENU:
                                 return (0, a.jsx)(lZ, { ...n }, t);
                             case d.I5.MENU_ACTION_ITEM:
                                 return null;
                             case d.I5.COLOR_PICKER:
                                 return (0, a.jsx)(eL, { ...n }, t);
+                            case d.I5.SECTION_V2:
+                                return (0, a.jsx)(lQ, { ...n, renderComponents: l2 }, t);
                             default:
                                 return (0, a.jsx)(tt, {}, t);
                         }
@@ -2764,7 +2796,7 @@ function l1(e) {
         ),
     );
 }
-function l5(e) {
+function l4(e) {
     let { message: n, shouldDisableInteractiveComponents: t } = e,
         { components: l } = n,
         [r, i] = (0, p.zn)();
@@ -2782,8 +2814,8 @@ function l5(e) {
                           children: (e) =>
                               (0, a.jsx)("div", {
                                   ref: e,
-                                  className: u()([l0.k, { [l0.z]: (0, m._c)(n) }]),
-                                  children: l1(l),
+                                  className: u()([l8.k, { [l8.z]: (0, m._c)(n) }]),
+                                  children: l2(l),
                               }),
                       }),
                   }),
