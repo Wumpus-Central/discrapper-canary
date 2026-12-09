@@ -1,0 +1,14 @@
+.container_aA5szP {
+    display: flex;
+    flex-direction: column;
+    max-height: 880px;
+    width: 500px
+}
+
+@media (max-width:500px) {
+    .container_aA5szP {
+        width: 100%
+    }
+}
+
+/*# sourceMappingURL=cb975810a66e12c0.css.map*/

@@ -1,0 +1,43 @@
+.container_Xv8aJa {
+    margin-bottom: 16px;
+    margin-top: 0
+}
+
+.appContainer_Xv8aJa {
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 12px
+}
+
+.header_Xv8aJa {
+    color: var(--text-default);
+    margin-bottom: 8px
+}
+
+.appInfo_Xv8aJa {
+    align-items: center;
+    display: flex
+}
+
+.appIconMask_Xv8aJa {
+    margin-inline-end: 16px;
+    min-height: 32px;
+    min-width: 32px
+}
+
+.appIcon_Xv8aJa {
+    cursor: pointer;
+    height: 100%;
+    width: 100%
+}
+
+.textContainer_Xv8aJa {
+    display: flex;
+    flex-direction: column
+}
+
+.guildStack_Xv8aJa {
+    margin-top: 4px
+}
+
+/*# sourceMappingURL=36660007e9a19717.css.map*/

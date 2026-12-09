@@ -21741,7 +21741,7 @@ let yv = function () {
 };
 var yj = n(940856),
     yO = n(612244),
-    yD = n(871309),
+    yD = n(478835),
     yP = n(171576);
 function yR() {
     yD.A.openUrl(eN.A.getArticleURL(_.MVz.AGE_VERIFICATION_LEARN_MORE));

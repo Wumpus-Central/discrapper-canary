@@ -1,0 +1,47 @@
+.classificationEvidenceCard_8ppOUf {
+    background: var(--channeltextarea-background);
+    border: 1px solid var(--background-base-lowest);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: row;
+    padding-block: 20px;
+    padding-inline: var(--space-8) var(--space-8)
+}
+
+.classificationEvidenceMessageAttachment_8ppOUf {
+    max-width: 356px
+}
+
+.classificationEvidenceContainer_8Ghq05 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    margin-top: var(--space-32)
+}
+
+.modalRoot_bmGE2U {
+    width: 600px
+}
+
+.modalContent_bmGE2U {
+    display: flex;
+    flex-direction: column
+}
+
+.headerContainer_bmGE2U {
+    display: flex;
+    flex-direction: row
+}
+
+.modalClose_bmGE2U {
+    inset-inline-end: 16px;
+    position: absolute;
+    top: 16px;
+    z-index: 999
+}
+
+.modalHeader_bmGE2U {
+    margin: 0 var(--space-40)
+}
+
+/*# sourceMappingURL=ab6eb26569c3d06c.css.map*/

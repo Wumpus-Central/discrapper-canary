@@ -1,4 +1,4 @@
-n.d(t, { A: () => T });
+n.d(t, { A: () => m });
 var i = n(477900);
 n(582128);
 var r = n(892491),
@@ -6,33 +6,26 @@ var r = n(892491),
     s = n(73153),
     l = n(80556),
     o = n(287809),
-    d = n(171576),
-    c = n(945810);
-let u = (0, c.mj)({
-        kind: "user",
-        name: "2025-11-age-verification-expressive-everywhere",
-        defaultConfig: { enabled: !1 },
-        variations: { 1: { enabled: !0 } },
-    }),
-    _ = (0, c.mj)({
-        kind: "user",
-        name: "2026-06-age-verification-incode",
-        defaultConfig: { enabled: !1 },
-        variations: { 1: { enabled: !0 } },
-    });
-function E(e) {
-    return _.getConfig({ location: e }).enabled;
+    d = n(171576);
+let c = (0, n(945810).mj)({
+    kind: "user",
+    name: "2026-06-age-verification-incode",
+    defaultConfig: { enabled: !1 },
+    variations: { 1: { enabled: !0 } },
+});
+function u(e) {
+    return c.getConfig({ location: e }).enabled;
 }
-var A = n(36149),
-    f = n(895595),
-    h = n(40449);
-function I(e) {
-    if (null != e) return (0, A.Sr)(e) ? r.F.LIGHTBOX : void 0;
+var _ = n(36149),
+    E = n(895595),
+    A = n(40449);
+function f(e) {
+    if (null != e) return (0, _.Sr)(e) ? r.F.LIGHTBOX : void 0;
 }
-function p(e) {
+function h(e) {
     var t;
     let { entryPoint: r, onClose: s, onComplete: o, onCancel: d, incodeParameters: c } = e,
-        u = (t = c?.method) === h.VF.FACIAL_AGE_ESTIMATION || t === h.VF.ID_VERIFICATION ? c.method : null,
+        u = (t = c?.method) === A.VF.FACIAL_AGE_ESTIMATION || t === A.VF.ID_VERIFICATION ? c.method : null,
         _ =
             null != c && null != u
                 ? {
@@ -51,7 +44,7 @@ function p(e) {
                 n.e(168267),
                 n.e(201596),
                 n.e(871220),
-                n.e(847727),
+                n.e(728431),
                 n.e(300559),
                 n.e(371583),
                 n.e(454048),
@@ -60,9 +53,8 @@ function p(e) {
                 n.e(600607),
                 n.e(384794),
                 n.e(87109),
-                n.e(669464),
-                n.e(902420),
-            ]).then(n.bind(n, 112954));
+                n.e(88470),
+            ]).then(n.bind(n, 311360));
             return (t) =>
                 null != _ && null != u
                     ? (0, i.jsx)(e, {
@@ -75,73 +67,53 @@ function p(e) {
                       })
                     : (0, i.jsx)(e, { pickerMode: !0, entryPoint: r, onComplete: o, onCancel: d, ...t });
         },
-        { modalKey: h.SW, onCloseCallback: s, backdropStyle: I(r), Layer: l.Ay },
+        { modalKey: A.SW, onCloseCallback: s, backdropStyle: f(r), Layer: l.Ay },
     );
 }
-function m(e) {
-    let {
-        onClose: t,
-        entryPoint: r,
-        shouldShowExpressiveModal: s = !1,
-        webviewUrl: o,
-        verificationVendorName: d,
-        incodeParameters: c,
-        ..._
-    } = e;
-    if (d === h.XM.INCODE && E(r))
+function I(e) {
+    let { onClose: t, entryPoint: r, webviewUrl: s, verificationVendorName: o, incodeParameters: d, ...c } = e;
+    if (o === A.XM.INCODE && u(r))
         return (
             !!(
-                null != c &&
+                null != d &&
                 ["api_url", "session_token", "interview_id", "consent_id"].every(
-                    (e) => "string" == typeof c[e] && c[e].length > 0,
+                    (e) => "string" == typeof d[e] && d[e].length > 0,
                 )
             ) &&
-            (p({ entryPoint: r, onClose: t, onComplete: _.onComplete, onCancel: _.onCancel, incodeParameters: c }), !0)
+            (h({ entryPoint: r, onClose: t, onComplete: c.onComplete, onCancel: c.onCancel, incodeParameters: d }), !0)
         );
-    if (null == o) return !1;
-    let A = s || u.getConfig({ location: r }).enabled,
-        f = { modalKey: h.SW, onCloseCallback: t, backdropStyle: I(r), Layer: l.Ay, dismissable: !A };
     return (
-        A
-            ? (0, a.mM)(async () => {
-                  let { default: e } = await Promise.all([n.e(300559), n.e(918024), n.e(324947)]).then(
-                      n.bind(n, 662558),
-                  );
-                  return (t) => (0, i.jsx)(e, { webviewUrl: o, entryPoint: r, ..._, ...t });
-              }, f)
-            : (0, a.mM)(async () => {
-                  let { default: e } = await Promise.all([
-                      n.e(589302),
-                      n.e(300559),
-                      n.e(188941),
-                      n.e(669464),
-                      n.e(123425),
-                  ]).then(n.bind(n, 745336));
-                  return (t) => (0, i.jsx)(e, { webviewUrl: o, ..._, ...t });
-              }, f),
-        !0
+        null != s &&
+        ((0, a.mM)(
+            async () => {
+                let { default: e } = await Promise.all([n.e(300559), n.e(918024), n.e(324947)]).then(n.bind(n, 662558));
+                return (t) => (0, i.jsx)(e, { webviewUrl: s, entryPoint: r, ...c, ...t });
+            },
+            { modalKey: A.SW, onCloseCallback: t, backdropStyle: f(r), Layer: l.Ay, dismissable: !1 },
+        ),
+        !0)
     );
 }
-function g(e, t) {
+function p(e, t) {
     (0, a.mM)(
         async () => {
             let { default: e } = await Promise.all([n.e(787813), n.e(409609)]).then(n.bind(n, 475376));
             return (t) => (0, i.jsx)(e, { ...t });
         },
-        { modalKey: h.NC, backdropStyle: I(e), Layer: l.Ay, onCloseCallback: t },
+        { modalKey: A.NC, backdropStyle: f(e), Layer: l.Ay, onCloseCallback: t },
     );
 }
-let T = {
-    showAgeVerification: m,
+let m = {
+    showAgeVerification: I,
     showAgeVerificationGetStartedModal: function (e) {
         let { onClose: t, entryPoint: r } = e;
-        if (E(r)) {
+        if (u(r)) {
             let e = o.default.getCurrentUser()?.ageVerificationStatus;
             function d() {
                 s.h.dispatch({ type: "CLOSE_AGE_VERIFICATION_MODAL", status: e });
             }
             (s.h.dispatch({ type: "INITIATE_AGE_VERIFICATION" }),
-                p({
+                h({
                     entryPoint: r,
                     onClose: () => {
                         (d(), t?.());
@@ -152,8 +124,8 @@ let T = {
             return;
         }
         (async () => {
-            (await (0, f.L)(r))
-                ? g(r, t)
+            (await (0, E.L)(r))
+                ? p(r, t)
                 : (0, a.mM)(
                       async () => {
                           let { default: e } = await Promise.all([
@@ -163,8 +135,8 @@ let T = {
                               n.e(253729),
                               n.e(637038),
                               n.e(774542),
-                              n.e(87109),
                               n.e(748582),
+                              n.e(87109),
                               n.e(404833),
                               n.e(107186),
                               n.e(252175),
@@ -172,14 +144,14 @@ let T = {
                           ]).then(n.bind(n, 12247));
                           return (t) => (0, i.jsx)(e, { ...t, entryPoint: r });
                       },
-                      { modalKey: h.NC, backdropStyle: I(r), Layer: l.Ay, onCloseCallback: t },
+                      { modalKey: A.NC, backdropStyle: f(r), Layer: l.Ay, onCloseCallback: t },
                   );
         })();
     },
     showManualReviewWebview: function (e, t) {
-        return m({
+        return I({
             webviewUrl: e,
-            verificationVendorName: h.XM.K_ID,
+            verificationVendorName: A.XM.K_ID,
             entryPoint: d.q1.MANUAL_REVIEW,
             shouldShowExpressiveModal: !0,
             onComplete: () => {},
@@ -193,7 +165,7 @@ let T = {
                 let { default: e } = await Promise.all([n.e(787813), n.e(272647)]).then(n.bind(n, 986362));
                 return (n) => (0, i.jsx)(e, { ...n, teenAgeRange: t, decidedPassed: r });
             },
-            { modalKey: h.xO },
+            { modalKey: A.xO },
         );
     },
     showManualReviewPendingModal: function () {
@@ -202,10 +174,10 @@ let T = {
                 let { default: e } = await Promise.all([n.e(787813), n.e(492758)]).then(n.bind(n, 174453));
                 return (t) => (0, i.jsx)(e, { ...t });
             },
-            { modalKey: h.v7 },
+            { modalKey: A.v7 },
         );
     },
-    showManualReviewFallbackModal: g,
+    showManualReviewFallbackModal: p,
     openUrl: function (e) {
         window.open(e, "_blank");
     },

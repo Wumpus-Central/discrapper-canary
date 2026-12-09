@@ -18,43 +18,42 @@ let d = {},
     g = !1,
     T = !1,
     S = !1,
-    N = !1,
-    C = null,
-    O = o.Iv.DIDNT_VIOLATE_POLICY,
+    N = null,
+    C = o.Iv.DIDNT_VIOLATE_POLICY,
+    O = "",
     R = "",
     y = "",
-    L = "",
-    b = 0,
-    D = null,
-    v = !1,
-    P = o.qN.NONE,
-    M = null;
-function U(e) {
+    L = 0,
+    b = null,
+    D = !1,
+    v = o.qN.NONE,
+    P = null;
+function M(e) {
     let {} = e;
-    ((L = ""), (D = null), (v = !1));
+    ((y = ""), (b = null), (D = !1));
 }
-let w = {
+let U = {
     [o.aC.PENDING]: o.qN.LOADING,
     [o.aC.UNBANNED]: o.qN.VERIFIED,
     [o.aC.VERIFIED_OTHER_VIOLATIONS_REMAIN]: o.qN.VERIFIED_OTHER_VIOLATIONS_REMAIN,
     [o.aC.UNDERAGE]: o.qN.UNDERAGE,
     [o.aC.UNDERAGE_MANUAL_REVIEW]: o.qN.UNDERAGE_MANUAL_REVIEW,
 };
-function G() {
+function w() {
     ((_ = !1),
         (d = {}),
         (u = { state: l.PN.ALL_GOOD }),
         (f = null),
-        (O = o.Iv.DIDNT_VIOLATE_POLICY),
-        (R = ""),
+        (C = o.Iv.DIDNT_VIOLATE_POLICY),
+        (O = ""),
         (p = []),
+        (m = !1),
         (g = !1),
-        (T = !1),
-        (P = o.qN.NONE),
-        (b = 0),
-        (M = null));
+        (v = o.qN.NONE),
+        (L = 0),
+        (P = null));
 }
-class x extends a.Ay.Store {
+class G extends a.Ay.Store {
     static displayName = "SafetyHubStore";
     isFetching() {
         return _;
@@ -89,53 +88,50 @@ class x extends a.Ay.Store {
     getAppealEligibility() {
         return p;
     }
-    getIsExpressiveModalV2Enabled() {
+    getShowExpressiveModalSubtitleAlt() {
         return m;
     }
-    getShowExpressiveModalSubtitleAlt() {
+    getIsManualReviewFallbackEnabled() {
         return g;
     }
-    getIsManualReviewFallbackEnabled() {
+    getIsManualReviewDecidedUnderage() {
         return T;
     }
-    getIsManualReviewDecidedUnderage() {
-        return S;
-    }
     getAppealSignal() {
-        return O;
-    }
-    getFreeTextAppealReason() {
-        return R;
-    }
-    getIsSubmitting() {
-        return N;
-    }
-    getSubmitError() {
         return C;
     }
+    getFreeTextAppealReason() {
+        return O;
+    }
+    getIsSubmitting() {
+        return S;
+    }
+    getSubmitError() {
+        return N;
+    }
     getUsername() {
-        return y;
+        return R;
     }
     getAgeVerificationWebviewUrl() {
-        return L;
+        return y;
     }
     getAgeVerificationError() {
-        return D;
-    }
-    getIsLoadingAgeVerification() {
-        return v;
-    }
-    getAgeCheckStatus() {
-        return P;
-    }
-    getAgeCheckError() {
-        return M;
-    }
-    getAgeCheckAttempts() {
         return b;
     }
+    getIsLoadingAgeVerification() {
+        return D;
+    }
+    getAgeCheckStatus() {
+        return v;
+    }
+    getAgeCheckError() {
+        return P;
+    }
+    getAgeCheckAttempts() {
+        return L;
+    }
 }
-let k = new x(s.h, {
+let x = new G(s.h, {
     SAFETY_HUB_FETCH_START: function (e) {
         _ = !0;
     },
@@ -147,10 +143,9 @@ let k = new x(s.h, {
             isAppealEligible: a,
             username: s,
             appealEligibility: l,
-            expressiveModalV2Enabled: o,
-            showExpressiveModalSubtitleAlt: c,
-            manualReviewFallbackEnabled: f,
-            manualReviewDecidedUnderage: N,
+            showExpressiveModalSubtitleAlt: o,
+            manualReviewFallbackEnabled: c,
+            manualReviewDecidedUnderage: f,
         } = e;
         ((d = r()(t, "id")),
             (u = n),
@@ -159,12 +154,11 @@ let k = new x(s.h, {
             (_ = !1),
             (E = !0),
             (A = null),
-            (y = s),
+            (R = s),
             (p = l),
             (m = o),
             (g = c),
-            (T = f),
-            (S = N));
+            (T = f));
     },
     SAFETY_HUB_FETCH_FAILURE: function (e) {
         let { error: t } = e;
@@ -175,7 +169,7 @@ let k = new x(s.h, {
     },
     SAFETY_HUB_FETCH_CLASSIFICATION_SUCCESS: function (e) {
         let { classification: t, accountStanding: n, isDsaEligible: i, username: r, isAppealEligible: a } = e;
-        ((d[t.id] = t), (c[t.id] = l.nU.SUCCESS), (u = n), (_ = !1), (A = null), (h = i), (I = a), (E = !0), (y = r));
+        ((d[t.id] = t), (c[t.id] = l.nU.SUCCESS), (u = n), (_ = !1), (A = null), (h = i), (I = a), (E = !0), (R = r));
     },
     SAFETY_HUB_FETCH_CLASSIFICATION_FAILURE: function (e) {
         let { error: t, classificationId: n } = e;
@@ -186,75 +180,75 @@ let k = new x(s.h, {
         f = t;
     },
     SAFETY_HUB_APPEAL_CLOSE: function () {
-        ((f = null), (O = o.Iv.DIDNT_VIOLATE_POLICY), (R = ""));
+        ((f = null), (C = o.Iv.DIDNT_VIOLATE_POLICY), (O = ""));
     },
     SAFETY_HUB_APPEAL_SIGNAL_SELECT: function (e) {
         let { signal: t } = e;
-        O = t;
+        C = t;
     },
     SAFETY_HUB_APPEAL_SIGNAL_CUSTOM_INPUT_CHANGE: function (e) {
         let { userInput: t } = e;
-        R = t;
+        O = t;
     },
     SAFETY_HUB_REQUEST_REVIEW_START: function (e) {
         let {} = e;
-        ((N = !0), (C = null));
+        ((S = !0), (N = null));
     },
     SAFETY_HUB_REQUEST_REVIEW_SUCCESS: function (e) {
         let { classificationId: t } = e;
-        ((N = !1), (C = null), (d[t].appeal_status = { status: l.Wi.REVIEW_PENDING }));
+        ((S = !1), (N = null), (d[t].appeal_status = { status: l.Wi.REVIEW_PENDING }));
     },
     SAFETY_HUB_REQUEST_REVIEW_FAILURE: function (e) {
         let { error: t } = e;
-        ((N = !1), (C = t));
+        ((S = !1), (N = t));
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_START: function (e) {
         let {} = e;
-        ((L = ""), (D = null), (v = !0));
+        ((y = ""), (b = null), (D = !0));
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_SUCCESS: function (e) {
         let { verificationWebviewUrl: t } = e;
-        ((L = t), (D = null), (v = !1));
+        ((y = t), (b = null), (D = !1));
     },
     SAFETY_HUB_REQUEST_AUTOMATED_UNDERAGE_APPEAL_FAILURE: function (e) {
         let { error: t } = e;
-        ((L = ""), (D = t), (v = !1));
+        ((y = ""), (b = t), (D = !1));
     },
-    SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_OPEN: U,
-    SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_CLOSE: U,
+    SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_OPEN: M,
+    SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_CLOSE: M,
     SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_SUBMIT_SUCCESS: function (e) {
         let {} = e;
-        for (let e in ((P = o.qN.LOADING), d)) d[e].is_coppa && (d[e].appeal_status = { status: l.Wi.REVIEW_PENDING });
+        for (let e in ((v = o.qN.LOADING), d)) d[e].is_coppa && (d[e].appeal_status = { status: l.Wi.REVIEW_PENDING });
     },
     SAFETY_HUB_EXPRESSIVE_MODAL_V2_VERIFICATION_SUBMITTED: function (e) {
         let {} = e;
-        P = o.qN.LOADING;
+        v = o.qN.LOADING;
     },
     SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_START_POLL: function (e) {
         let {} = e;
-        ((P = o.qN.LOADING), (M = null));
+        ((v = o.qN.LOADING), (P = null));
     },
     SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_START: function (e) {
         let {} = e;
-        ((P = o.qN.LOADING), (M = null), (b += 1));
+        ((v = o.qN.LOADING), (P = null), (L += 1));
     },
     SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_SUCCESS: function (e) {
         let { success: t } = e;
-        ((P = t ? o.qN.SUCCESS : b < 5 ? o.qN.LOADING : o.qN.FAILURE), (M = null));
+        ((v = t ? o.qN.SUCCESS : L < 5 ? o.qN.LOADING : o.qN.FAILURE), (P = null));
     },
     SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_SUCCESS_V2: function (e) {
         let { status: t } = e;
-        ((P = w[t]), (M = null));
+        ((v = U[t]), (P = null));
     },
     SAFETY_HUB_CHECK_AUTOMATED_UNDERAGE_APPEAL_FAILURE: function (e) {
         let { error: t } = e;
-        ((P = o.qN.ERROR), (M = t));
+        ((v = o.qN.ERROR), (P = t));
     },
     SAFETY_HUB_RESET_AGE_CHECK_STATUS: function (e) {
         let {} = e;
-        ((P = o.qN.NONE), (b = 0), (M = null));
+        ((v = o.qN.NONE), (L = 0), (P = null));
     },
-    LOGOUT: G,
-    LOGIN_SUSPENDED_USER: G,
+    LOGOUT: w,
+    LOGIN_SUSPENDED_USER: w,
 });
-n.d(t, {}, { A: k });
+n.d(t, {}, { A: x });

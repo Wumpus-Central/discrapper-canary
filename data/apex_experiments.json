@@ -262,22 +262,6 @@
   },
   {
     "kind": "user",
-    "name": "2025-11-age-verification-expressive-everywhere",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "kind": "user",
     "name": "2025-11-global-frame-pool-lock",
     "defaultConfig": {
       "enabled": false
@@ -864,22 +848,6 @@
   {
     "name": "2026-02-wgc-dirty-regions-all",
     "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "kind": "user",
-    "name": "2026-03-age-verification-google-wallet",
     "defaultConfig": {
       "enabled": false
     },
@@ -2208,25 +2176,6 @@
         "variant": 0
       },
       "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "kind": "user",
-    "name": "2026-07-expressive-modal-v2",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      },
-      "2": {
         "enabled": true
       }
     }
