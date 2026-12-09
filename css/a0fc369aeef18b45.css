@@ -105,6 +105,7 @@
 .emptyState_gjSLrr {
     display: flex;
     justify-content: center;
+    padding: var(--space-16) 0;
     text-align: center
 }
 
@@ -173,4 +174,4 @@
     transition: opacity .15s ease-out
 }
 
-/*# sourceMappingURL=736c817d108b7771.css.map*/
+/*# sourceMappingURL=a0fc369aeef18b45.css.map*/
