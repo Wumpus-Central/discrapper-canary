@@ -1,7 +1,7 @@
 l.d(t, {
     s7: () => X,
     ch: () => H.c,
-    ec: () => T,
+    ec: () => N,
     Z4: () => F,
     jw: () => I.jw,
     a6: () => I.a6,
@@ -18,7 +18,7 @@ l.d(t, {
     q7: () => h,
     Lo: () => p,
     f7: () => I.f7,
-    _D: () => N._,
+    _D: () => T._,
 });
 var n = l(744615),
     a = l(477900),
@@ -177,7 +177,7 @@ function E(e) {
 }
 var g = l(682901),
     y = l(792996);
-function T(e) {
+function N(e) {
     let t,
         { premiumType: l, size: n, className: r, tag: i = "span", ...s } = e;
     switch (l) {
@@ -192,7 +192,7 @@ function T(e) {
     }
     return (0, a.jsx)(m.E, { tag: i, variant: `nitro-${n}`, className: r, ...s, children: t });
 }
-var N = l(669510),
+var T = l(669510),
     I = l(241989),
     A = l(6151);
 l(165272);

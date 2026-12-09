@@ -28,8 +28,8 @@ var s = n(477900),
     P = n(574112),
     h = n(792620),
     v = n(227168),
-    p = n(201805),
-    U = n(818348),
+    U = n(201805),
+    p = n(818348),
     j = n(792996),
     M = n(175276);
 function b(t) {
@@ -92,11 +92,11 @@ n.d(
                 v = (0, m.UX)(),
                 w = (0, Q.vU)()?.getId(),
                 q = (0, l.bG)([L.Ay], () => L.Ay.useReducedMotion),
-                W = (0, p.Xf)({ useReducedMotion: q, className: M.Zf }),
+                W = (0, U.Xf)({ useReducedMotion: q, className: M.Zf }),
                 k = T.filter((t) => ["xbox", "playstation"].includes(t.connected_account_type)),
                 X = (0, h.YL)(e),
                 z = (0, l.bG)([y.A], () => y.A.getState().theme),
-                F = (0, c.M)(z) ? U.NJ.DARK : U.NJ.LIGHT,
+                F = (0, c.M)(z) ? p.NJ.DARK : p.NJ.LIGHT,
                 { startConsoleQuest: B, startingConsoleQuest: K } = (0, m.Wj)({
                     questId: e.id,
                     beforeRequest: () => {

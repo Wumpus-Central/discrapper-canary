@@ -901,8 +901,8 @@ var eq = n(31823),
 let e4 = 0,
     e7 = null,
     e6 = null,
-    e8 = null;
-class e5 extends s.Ay.Store {
+    e5 = null;
+class e8 extends s.Ay.Store {
     static displayName = "BrowserCheckoutStateStore";
     get browserCheckoutState() {
         return e4;
@@ -914,15 +914,15 @@ class e5 extends s.Ay.Store {
         return e6;
     }
     get planId() {
-        return e8;
+        return e5;
     }
 }
-let e9 = new e5(u.h, {
+let e9 = new e8(u.h, {
     USER_PAYMENT_BROWSER_CHECKOUT_STARTED: function (e) {
         ((e4 = 1), (e7 = e.loadId));
     },
     USER_PAYMENT_BROWSER_CHECKOUT_DONE: function (e) {
-        e7 === e.loadId && ((e6 = e.skuId ?? null), (e8 = e.skuSubscriptionPlanId ?? null), (e4 = 2));
+        e7 === e.loadId && ((e6 = e.skuId ?? null), (e5 = e.skuSubscriptionPlanId ?? null), (e4 = 2));
     },
 });
 var te = n(682901),

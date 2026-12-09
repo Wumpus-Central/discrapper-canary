@@ -28,8 +28,8 @@ l.d(
                     options: l,
                     onChange: g,
                     onNew: y,
-                    noticeMessage: T,
-                    newPaymentMethodOptionLabel: N,
+                    noticeMessage: N,
+                    newPaymentMethodOptionLabel: T,
                     disabled: I = !1,
                     error: A,
                 } = e,
@@ -72,13 +72,13 @@ l.d(
                         e.push({
                             id: E,
                             value: E,
-                            label: N ?? j.intl.string(v.default.rNF29q),
+                            label: T ?? j.intl.string(v.default.rNF29q),
                             leading: void 0,
                             description: void 0,
                         }),
                         e
                     );
-                }, [l, N]),
+                }, [l, T]),
                 _ = a.useCallback(
                     (e) => {
                         e === E ? y() : null != e && g(e);
@@ -100,7 +100,7 @@ l.d(
                             fullWidth: !0,
                             variant: "unsupported_payment_modal_card",
                         }),
-                        null != T
+                        null != N
                             ? (0, n.jsxs)("div", {
                                   className: b.T4,
                                   children: [
@@ -111,7 +111,7 @@ l.d(
                                       (0, n.jsx)(x.E, {
                                           variant: "body-xs/normal",
                                           color: "text-feedback-info",
-                                          children: "string" == typeof T ? p.A.parse(T, !1, { allowLinks: !0 }) : T,
+                                          children: "string" == typeof N ? p.A.parse(N, !1, { allowLinks: !0 }) : N,
                                       }),
                                   ],
                               })
