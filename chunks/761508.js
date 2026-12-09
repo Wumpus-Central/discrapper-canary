@@ -1,17 +1,17 @@
 var l = r(477900),
-    s = r(582128),
+    a = r(582128),
     n = r(503698),
     o = r.n(n),
-    a = r(52724),
+    s = r(52724),
     i = r(317097),
     d = r(646514),
     u = r(939249),
     c = r(834730),
     h = r(650583),
     p = r(516580);
-let f = { side: p.Cf, top: p.Mn, "top-pill": p.vO };
-function b(e) {
-    let { className: t, onClick: r, children: s, "aria-expanded": n, "aria-controls": a, ref: i } = e;
+let b = { side: p.Cf, top: p.Mn, "top-pill": p.vO };
+function f(e) {
+    let { className: t, onClick: r, children: a, "aria-expanded": n, "aria-controls": s, ref: i } = e;
     return null == r
         ? (0, l.jsx)("div", {
               className: o()(p.wx, t),
@@ -21,7 +21,7 @@ function b(e) {
                   color: "text-muted",
                   className: p.TK,
                   ref: i,
-                  children: s,
+                  children: a,
               }),
           })
         : (0, l.jsx)(u.D, {
@@ -29,29 +29,41 @@ function b(e) {
               className: o()(p.wx, t),
               onClick: r,
               "aria-expanded": n,
-              "aria-controls": a,
+              "aria-controls": s,
               focusProps: { offset: { top: -6 } },
               children: (0, l.jsx)(c.E, {
                   tag: "div",
                   variant: "heading-xs/medium",
                   color: "text-muted",
                   className: p.TK,
-                  children: s,
+                  children: a,
               }),
           });
 }
-function m(e) {
+function v(e) {
     let { style: t } = e;
     return (0, l.jsx)("div", { className: p.me, style: t });
 }
-let v = function (e) {
-    let { children: t, id: r, ref: s, ...n } = e;
-    return (0, l.jsx)("div", { ...n, ref: s, role: "tabpanel", id: x(r), tabIndex: -1, children: t });
+let m = function (e) {
+    let { children: t, id: r, ref: a, "aria-labelledby": n, ...o } = e,
+        s = n ?? (null != o["aria-label"] ? void 0 : g(r));
+    return (0, l.jsx)("div", {
+        ...o,
+        ref: a,
+        role: "tabpanel",
+        id: y(r),
+        "aria-labelledby": s,
+        tabIndex: -1,
+        children: t,
+    });
 };
-function x(e) {
+function y(e) {
     return `${e.replace(/\s+/g, "-").toLowerCase()}-tab`;
 }
-function g(e, t) {
+function g(e) {
+    return `${e.replace(/\s+/g, "-").toLowerCase()}-tab-label`;
+}
+function x(e, t) {
     if (null == e) return;
     let r = {};
     return (
@@ -61,12 +73,12 @@ function g(e, t) {
         r
     );
 }
-class y extends s.Component {
+class C extends a.Component {
     static defaultProps = { disabled: !1, look: "grey", disableItemStyles: !1 };
     state = { hover: !1, active: !1 };
     handleClick = (e) => {
-        let { disabled: t, onClick: r, id: l, onItemSelect: s } = this.props;
-        t || (null != r ? r(e) : null != s && s(l));
+        let { disabled: t, onClick: r, id: l, onItemSelect: a } = this.props;
+        t || (null != r ? r(e) : null != a && a(l));
     };
     handleMouseDown = () => {
         let { color: e } = this.props;
@@ -85,12 +97,12 @@ class y extends s.Component {
     };
     getStyle() {
         let { color: e, id: t, selectedItem: r, itemType: l } = this.props,
-            { hover: s, active: n } = this.state;
+            { hover: a, active: n } = this.state;
         if (null != e) {
-            if ("side" === l) return (null != t && r === t) || n ? g(e, "Selected") : s ? g(e, "Hover") : g(e);
+            if ("side" === l) return (null != t && r === t) || n ? x(e, "Selected") : a ? x(e, "Hover") : x(e);
             if ("top" === l)
                 if (r === t) return { borderColor: e, color: e };
-                else if (s) return { borderColor: (0, i.xp)(e, 0.1), color: (0, i.xp)(e, 0.6) };
+                else if (a) return { borderColor: (0, i.xp)(e, 0.1), color: (0, i.xp)(e, 0.6) };
                 else return { borderColor: "transparent", color: (0, i.xp)(e, 0.4) };
             if ("top-pill" === l)
                 if (r === t) return { backgroundColor: (0, i.xp)(e, 0.2), color: e };
@@ -102,47 +114,48 @@ class y extends s.Component {
                 children: e,
                 className: t,
                 id: r,
-                selectedItem: s,
+                selectedItem: a,
                 color: n,
-                variant: a,
+                variant: s,
                 disabled: i,
                 onContextMenu: d,
                 clickableRef: h,
-                innerRef: f,
-                look: b,
-                disableItemStyles: m,
-                role: v = "tab",
-                onFocus: g,
-                onBlur: y,
+                innerRef: b,
+                look: f,
+                disableItemStyles: v,
+                role: m = "tab",
+                onFocus: x,
+                onBlur: C,
             } = this.props,
-            C = this.props["aria-label"],
-            w = s === r,
-            E = "button" === v;
+            w = this.props["aria-label"],
+            E = a === r,
+            M = "button" === m;
         return (0, l.jsx)(u.D, {
             className: o()(t, {
-                [p.AS]: !m,
-                [p.wk]: "brand" === b,
-                [p.wH]: null == n && w,
-                [p.Sp]: "grey" === b,
+                [p.AS]: !v,
+                [p.wk]: "brand" === f,
+                [p.wH]: null == n && E,
+                [p.Sp]: "grey" === f,
                 [p.r9]: null == n && i,
-                [p.RD]: "destructive" === a,
+                [p.RD]: "destructive" === s,
             }),
             style: this.getStyle(),
-            role: v,
-            "aria-selected": E ? void 0 : w,
-            "aria-controls": E ? void 0 : w ? x(`${r}`) : void 0,
+            role: m,
+            id: M || null == r ? void 0 : g(`${r}`),
+            "aria-selected": M ? void 0 : E,
+            "aria-controls": M ? void 0 : E ? y(`${r}`) : void 0,
             "aria-disabled": i,
-            tabIndex: E ? (!0 === i ? -1 : 0) : w ? 0 : -1,
+            tabIndex: M ? (!0 === i ? -1 : 0) : E ? 0 : -1,
             onMouseEnter: this.handleMouseOver,
             onClick: this.handleClick,
             onMouseLeave: this.handleMouseOut,
             onMouseUp: null != n ? this.handleMouseUp : void 0,
             onMouseDown: this.handleMouseDown,
             onContextMenu: d,
-            onFocus: g,
-            onBlur: y,
-            "aria-label": C,
-            innerRef: f,
+            onFocus: x,
+            onBlur: C,
+            "aria-label": w,
+            innerRef: b,
             ref: h,
             children: (0, l.jsx)(c.E, {
                 variant: "top" === this.props.itemType ? "body-sm/semibold" : "body-md/medium",
@@ -153,13 +166,13 @@ class y extends s.Component {
         });
     }
 }
-class C extends s.Component {
-    static Header = b;
-    static Item = y;
-    static Separator = m;
-    static Panel = v;
-    tabBarRef = s.createRef();
-    focusManager = (0, a.C)({
+class w extends a.Component {
+    static Header = f;
+    static Item = C;
+    static Separator = v;
+    static Panel = m;
+    tabBarRef = a.createRef();
+    focusManager = (0, s.C)({
         getFocusableElements: () => {
             let e = this.tabBarRef.current;
             return null != e ? Array.from(e.querySelectorAll('[role="tab"]')) : [];
@@ -169,17 +182,17 @@ class C extends s.Component {
     renderChildren = (e) => {
         let { selectedItem: t, onItemSelect: r, type: l = "side", look: n = "grey" } = this.props,
             o = !1;
-        return s.Children.toArray(e).map((e, a) => {
-            if (!s.isValidElement(e)) return null;
+        return a.Children.toArray(e).map((e, s) => {
+            if (!a.isValidElement(e)) return null;
             let i = t;
             return (
                 null != t ||
                     o ||
-                    e.type !== y ||
+                    e.type !== C ||
                     null == e.props.id ||
                     !0 === e.props.disabled ||
                     ((i = e.props.id), (o = !0)),
-                s.cloneElement(e, { key: e.key ?? a, selectedItem: i, onItemSelect: r, itemType: l, look: n })
+                a.cloneElement(e, { key: e.key ?? s, selectedItem: i, onItemSelect: r, itemType: l, look: n })
             );
         });
     };
@@ -208,20 +221,20 @@ class C extends s.Component {
             className: e,
             children: t,
             type: r = "side",
-            style: s,
+            style: a,
             "aria-label": n,
-            orientation: a = "horizontal",
+            orientation: s = "horizontal",
         } = this.props;
         return (0, l.jsx)("div", {
             ref: this.tabBarRef,
-            className: o()(e, f[r]),
-            style: s,
+            className: o()(e, b[r]),
+            style: a,
             role: "tablist",
-            "aria-orientation": a,
+            "aria-orientation": s,
             onKeyDown: this.handleKeyDown,
             "aria-label": n,
             children: null != t ? this.renderChildren(t) : null,
         });
     }
 }
-r.d(t, {}, { V: C });
+r.d(t, {}, { V: w });
