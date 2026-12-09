@@ -21,7 +21,7 @@ function i(e, t) {
         serverTiming: (function (e) {
             if (!Array.isArray(e)) return null;
             let t = [];
-            for (let n of e.slice(0, 20)) {
+            for (let n of e.slice(0, 100)) {
                 if (!c(n)) continue;
                 let { name: e, duration: i, description: r } = n;
                 "string" == typeof e &&
