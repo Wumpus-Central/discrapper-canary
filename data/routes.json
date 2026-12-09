@@ -825,6 +825,7 @@
   "QUESTS_CLAIMED_QUESTS": "/quests/@me/claimed",
   "QUEST": "/quests/:param",
   "QUEST_PREVIEW": "/quests/:param/preview",
+  "QUESTS_IN_PLATFORM_CHECK": "/quests/:param/in-platform/check",
   "QUESTS_ENROLL": "/quests/:param/enroll",
   "QUEST_ON_CONSOLE_START": "/quests/:param/console/start",
   "QUEST_ON_CONSOLE_STOP": "/quests/:param/console/stop",

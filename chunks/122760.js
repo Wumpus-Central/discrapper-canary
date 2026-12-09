@@ -366,6 +366,10 @@ let es = new ea(M.h, {
             let { enrolledQuestUserStatus: t } = e;
             (X(t.questId, { userStatus: t }), Z(t.questId));
         },
+        QUESTS_IN_PLATFORM_CHECK_SUCCESS: (e) => {
+            let { userStatus: t } = e;
+            X(t.questId, { userStatus: t });
+        },
         QUESTS_ENROLL_FAILURE: function (e) {
             let { questId: t } = e;
             Z(t);
