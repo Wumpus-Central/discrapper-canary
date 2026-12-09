@@ -1,24 +1,24 @@
-var r = n(582128),
-    a = n(207803),
-    u = n(485745);
-n.d(
-    t,
+var n = t(582128),
+    a = t(207803),
+    u = t(485745);
+t.d(
+    r,
     {},
     {
         A: function (e) {
-            let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-                n = (0, u.A)(),
-                i = r.useRef(e);
+            let r = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
+                t = (0, u.A)(),
+                s = n.useRef(e);
             return (
-                r.useLayoutEffect(() => {
-                    i.current = e;
+                n.useLayoutEffect(() => {
+                    s.current = e;
                 }),
-                r.useCallback(
+                n.useCallback(
                     function () {
-                        for (var e = arguments.length, r = Array(e), u = 0; u < e; u++) r[u] = arguments[u];
-                        t && n ? (0, a.VQ)() : i.current(...r);
+                        for (var e = arguments.length, n = Array(e), u = 0; u < e; u++) n[u] = arguments[u];
+                        r && t ? (0, a.VQ)() : s.current(...n);
                     },
-                    [t, n],
+                    [r, t],
                 )
             );
         },

@@ -1,44 +1,44 @@
-a.r(s);
-var i = a(477900);
-a(582128);
-var t = a(646514),
-    l = a(996682),
-    h = a(27989);
-a.d(
-    s,
+e.r(a);
+var l = e(477900);
+e(582128);
+var t = e(646514),
+    i = e(996682),
+    h = e(27989);
+e.d(
+    a,
     {},
     {
-        StickerIcon: function (e) {
+        StickerIcon: function (s) {
             let {
-                    size: s = "md",
-                    width: a,
+                    size: a = "md",
+                    width: e,
                     height: n,
-                    color: d = t.A.colors.INTERACTIVE_ICON_DEFAULT,
-                    colorClass: c = "",
-                    ...o
-                } = e,
-                r = (0, h.J)(s),
-                p = r?.width ?? a,
-                v = r?.height ?? n;
-            return (0, i.jsxs)("svg", {
-                ...(0, l.A)(o),
+                    color: o = t.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    colorClass: d = "",
+                    ...r
+                } = s,
+                c = (0, h.J)(a),
+                w = c?.width ?? e,
+                p = c?.height ?? n;
+            return (0, l.jsxs)("svg", {
+                ...(0, i.A)(r),
                 xmlns: "http://www.w3.org/2000/svg",
-                width: p,
-                height: v,
+                width: w,
+                height: p,
                 fill: "none",
                 viewBox: "0 0 24 24",
                 children: [
-                    (0, i.jsx)("path", {
-                        fill: "string" == typeof d ? d : d.css,
+                    (0, l.jsx)("path", {
+                        fill: "string" == typeof o ? o : o.css,
                         fillRule: "evenodd",
                         d: "M6 2h12a4 4 0 0 1 4 4v7.5a.5.5 0 0 1-.5.5H19a5 5 0 0 0-5 5v2.5a.5.5 0 0 1-.5.5H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Zm.5 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM19 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm-9.91 2.94a1 1 0 0 0-1.66 1.12 5.5 5.5 0 0 0 9.14 0 1 1 0 0 0-1.66-1.12 3.5 3.5 0 0 1-5.82 0Z",
                         clipRule: "evenodd",
-                        className: c,
+                        className: d,
                     }),
-                    (0, i.jsx)("path", {
-                        fill: "string" == typeof d ? d : d.css,
+                    (0, l.jsx)("path", {
+                        fill: "string" == typeof o ? o : o.css,
                         d: "M21.66 16c.03 0 .05.03.04.06a3 3 0 0 1-.58.82l-4.24 4.24a3 3 0 0 1-.82.58.04.04 0 0 1-.06-.04V19a3 3 0 0 1 3-3h2.66Z",
-                        className: c,
+                        className: d,
                     }),
                 ],
             });

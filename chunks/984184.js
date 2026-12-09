@@ -29,8 +29,8 @@ var l = n(477900),
     j = n(65238),
     R = n(436912),
     O = n(306396),
-    M = n(664749),
-    L = n(518865),
+    L = n(664749),
+    M = n(518865),
     k = n(536572),
     w = n(652215),
     D = n(792996),
@@ -62,11 +62,11 @@ function Q(e) {
                 c = (0, j.d3)(u)?.collectionId,
                 d = (0, s.bG)([R.A], () => (null != c ? R.A.getSequencedOffersForCollection(c) : null));
             (0, i.useEffect)(() => {
-                let e = (0, M.AD)(u, t);
+                let e = (0, L.AD)(u, t);
                 switch (e?.type) {
                     case b.hE.COLLECT_AND_CLAIM: {
                         if (null == n) break;
-                        let t = (0, M.L0)(n, u),
+                        let t = (0, L.L0)(n, u),
                             i = t?.progress;
                         if (null == i) break;
                         let s = Math.min(i.current + (0, O.oO)(n, e.collectionId), i.target);
@@ -85,7 +85,7 @@ function Q(e) {
                     }
                     case b.hE.TARGETED_OFFER: {
                         let { reward: t } = e;
-                        (l(t.collected?.overrideTitle), r(void 0), a((0, L.lG)(t.flavor)), o(!1));
+                        (l(t.collected?.overrideTitle), r(void 0), a((0, M.lG)(t.flavor)), o(!1));
                         return;
                     }
                     case b.hE.COLLECTION_SALE: {
@@ -371,7 +371,7 @@ function eE(e) {
                         })(r, n?.orbsReward ?? null, K.default.locale);
                         if (null != e) return (0, l.jsx)(Y.Q, { ...e });
                         let t = (function (e, t, n) {
-                            let l = (0, M.AD)(e, n);
+                            let l = (0, L.AD)(e, n);
                             switch (l?.type) {
                                 case b.hE.TARGETED_OFFER:
                                     var i;
@@ -385,7 +385,7 @@ function eE(e) {
                                             : {
                                                   Icon: (0, V.s)(r?.icon),
                                                   text: (0, G.U)(a),
-                                                  gradientColor: (0, L.aJ)(i.flavor),
+                                                  gradientColor: (0, M.aJ)(i.flavor),
                                               }
                                     );
                                 case b.hE.COLLECTION_SALE:

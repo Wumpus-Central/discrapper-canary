@@ -38,8 +38,8 @@ var l = n(477900),
     j = n(742655),
     R = n(841907),
     O = n(650583),
-    M = n(452027),
-    L = n(403581),
+    L = n(452027),
+    M = n(403581),
     k = n(646514),
     w = n(682901),
     D = n(67640),
@@ -147,7 +147,7 @@ function Z(e) {
         gap: 24,
         padding: { bottom: 12 },
         children: [
-            (0, l.jsx)(M.D, {
+            (0, l.jsx)(L.D, {
                 label: U.intl.string(D.default.UWycjR),
                 role: "radiogroup",
                 children: (0, l.jsx)("div", {
@@ -203,7 +203,7 @@ function Z(e) {
                     }),
                 }),
             }),
-            (0, l.jsx)(M.D, {
+            (0, l.jsx)(L.D, {
                 label: U.intl.string(D.default.H3pTAa),
                 role: "group",
                 children: (0, l.jsxs)("div", {
@@ -225,7 +225,7 @@ function Z(e) {
                                         (0, l.jsx)("div", {
                                             className: G.E6,
                                             "aria-hidden": "true",
-                                            children: (0, l.jsx)(L.NitroWheelIcon, {
+                                            children: (0, l.jsx)(M.NitroWheelIcon, {
                                                 size: "sm",
                                                 color: k.A.colors.ICON_STRONG,
                                             }),
@@ -508,13 +508,13 @@ function ey(e) {
             selectedGiftStyle: T,
             customGiftMessage: j,
             setCustomGiftMessage: O,
-            claimableRewards: M,
-            setSelectedGiftingPromotionRewards: L,
+            claimableRewards: L,
+            setSelectedGiftingPromotionRewards: M,
         } = (0, E.Pv)(),
         k = (0, p.A)(),
         w = (0, h.t4)((e) => e.getIsRecurringGiftCheckout());
     (0, R.r)(w);
-    let D = (0, N.kz)(k, x && (0, g.Ik)(_), M);
+    let D = (0, N.kz)(k, x && (0, g.Ik)(_), L);
     a()(void 0 !== f, "should not be undefined");
     let U = (0, b.A)(x ? null : f),
         [G, F] = (0, s.yK)([S.A], () => [null != f ? S.A.get(f.planId) : null, null != t ? S.A.get(t) : null]),
@@ -540,8 +540,8 @@ function ey(e) {
         }
     }, [$, x, l, G, d, z, P, U]),
         i.useEffect(() => {
-            D && null != M && M.length > 0 && L(M);
-        }, [M, L, D]));
+            D && null != L && L.length > 0 && M(L);
+        }, [L, M, D]));
     let { ref: Q, ...J } = (0, o._u)(),
         X = V?.id != null ? (0, y.y8)(V.id, !1, x, Y) : void 0,
         { ipCountryCode: ee } = (0, ei.A)(),
@@ -843,8 +843,8 @@ function ej(e) {
             isEligibleForTrial: N,
             giftRecipient: R,
             customGiftMessage: O,
-            setCustomGiftMessage: M,
-            selectedGiftStyle: L,
+            setCustomGiftMessage: L,
+            selectedGiftStyle: M,
             isPlansEligibleForDiscount: k,
             discountedPlanRegularPrice: D,
             userTrialOffer: G,
@@ -903,8 +903,8 @@ function ej(e) {
         return (0, l.jsx)(ev, {
             giftRecipient: R,
             customGiftMessage: O,
-            setCustomGiftMessage: M,
-            selectedGiftStyle: L,
+            setCustomGiftMessage: L,
+            selectedGiftStyle: M,
             isPrepaid: B,
             canContinue: q,
             selectedPlan: C,

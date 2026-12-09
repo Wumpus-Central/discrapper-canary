@@ -279,7 +279,7 @@ function k(e) {
                             })(e),
                             a = l;
                         if (e.kind === r.tP.IFRAME) {
-                            let t = S(n, e);
+                            let t = C(n, e);
                             t.ms < l &&
                                 ((a = t.ms),
                                 (i.reported_end = `+${E(l)}ms. The browser reports this request as ending at the page's load.`),
@@ -303,7 +303,7 @@ function k(e) {
                     })(e, x);
             })(t, i);
     }
-    let C = (function (e, t) {
+    let S = (function (e, t) {
         let n = e.steps.find((e) => e.step === r.aY.IFRAME_CREATED);
         if (null == n) return null;
         let l = e.steps.find((e) => e.step === r.aY.READY),
@@ -317,14 +317,14 @@ function k(e) {
         if (null == o)
             ((s = a.C.UNATTRIBUTED), (u = "The browser recorded no request for the document, so this also holds it."));
         else {
-            let t = S(e, o);
+            let t = C(e, o);
             ((d = t.ms), (f = I(t)));
         }
         if (i <= d) return null;
         let m = { starts: f };
         return (null != u && (m[c] = u), { parent: t, name: "app.page", start: d, end: i, category: s, details: m });
     })(e, k);
-    (null != C && b(C),
+    (null != S && b(S),
         null != e.firstContentfulPaintMs && b(A("first_contentful_paint", "moment", e.firstContentfulPaintMs, k)));
     let _ = {
         id: `frame-launch:${e.launchId}`,
@@ -351,15 +351,15 @@ function k(e) {
 function A(e, t, n, l) {
     return { parent: l, name: y(e), start: n, end: n, category: a.C.CLIENT, marker: t };
 }
-function S(e, t) {
+function C(e, t) {
     let n = t.startMs + t.durationMs;
     if (d(t)) return { ms: n, source: "response_end" };
     let l = null;
-    if ((null != e.frame && (l = (0, i.YK)(e.frame)), null != l && C(t, l))) return { ms: l, source: "page_report" };
+    if ((null != e.frame && (l = (0, i.YK)(e.frame)), null != l && S(t, l))) return { ms: l, source: "page_report" };
     let r = e.shimConnectedMs;
-    return null != r && C(t, r) ? { ms: r, source: "shim_connected" } : { ms: n, source: "request_end" };
+    return null != r && S(t, r) ? { ms: r, source: "shim_connected" } : { ms: n, source: "request_end" };
 }
-function C(e, t) {
+function S(e, t) {
     return t > e.startMs && t <= e.startMs + e.durationMs;
 }
 function I(e) {

@@ -3,7 +3,7 @@ var l = n(477900);
 n(582128);
 var r = n(646514),
     i = n(996682),
-    o = n(27989);
+    a = n(27989);
 n.d(
     t,
     {},
@@ -12,14 +12,14 @@ n.d(
             let {
                     size: t = "md",
                     width: n,
-                    height: a,
+                    height: o,
                     color: s = r.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: u = "",
                     ...c
                 } = e,
-                d = (0, o.J)(t),
+                d = (0, a.J)(t),
                 f = d?.width ?? n,
-                p = d?.height ?? a;
+                p = d?.height ?? o;
             return (0, l.jsxs)("svg", {
                 ...(0, i.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",

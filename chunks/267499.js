@@ -40,7 +40,7 @@ function O() {
         a = (0, P.dA)(r?.endDate, t);
     return null == n || null == e || 0 === e.length
         ? null
-        : (0, i.jsx)(M, {
+        : (0, i.jsx)(L, {
               rewardImageUrl: l,
               countdownText: a,
               header: (0, x.uJ)(n.header) ? j.intl.string(j.t.OEtqpm) : n.header,
@@ -49,7 +49,7 @@ function O() {
                   : n.desktopBody,
           });
 }
-function M(e) {
+function L(e) {
     let { rewardImageUrl: t, countdownText: n, header: l, body: r } = e;
     return (0, i.jsx)("div", {
         className: R.KE,
@@ -66,7 +66,7 @@ function M(e) {
         }),
     });
 }
-var L = n(887257),
+var M = n(887257),
     k = n(423814),
     w = n(77528),
     D = n(35587),
@@ -254,13 +254,13 @@ function eo(e) {
         b = P?.hasActiveTrial ? x?.premiumType : null,
         N = P?.planIdFromItems === W.gD.PREMIUM_YEAR_TIER_2,
         R = (0, k.O)(),
-        M = (0, g.k5)(),
-        { showsActiveDiscount: F } = (0, L.k)(),
-        B = null != T || null != b ? W.Vk.PREMIUM_TRIAL : null != R || M ? W.Vk.PREMIUM_DISCOUNT : null,
+        L = (0, g.k5)(),
+        { showsActiveDiscount: F } = (0, M.k)(),
+        B = null != T || null != b ? W.Vk.PREMIUM_TRIAL : null != R || L ? W.Vk.PREMIUM_DISCOUNT : null,
         H = (0, c.q)((0, h.Ay)()),
         V = !a && null != R && (0, U.hm)(R),
         Y = !a && F && N && B === W.Vk.PREMIUM_DISCOUNT,
-        K = (0, G.rm)(M, b, a ? null : R, _, T),
+        K = (0, G.rm)(L, b, a ? null : R, _, T),
         Z = (0, D.Sq)() && !a && null == B,
         q = null != t || E ? (0, i.jsxs)(i.Fragment, { children: [t, E && (0, i.jsx)(O, {})] }) : null,
         z = u && !a,

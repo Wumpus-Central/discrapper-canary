@@ -28,22 +28,22 @@ function m(e) {
         }
     );
 }
-function y(e) {
+function h(e) {
     if ((e && null != v.pending && g({ ...v, pending: null }), e !== p)) for (let l of ((p = e), b)) l();
 }
-let h = new Set(),
+let y = new Set(),
     v = { pending: null, replayId: 0 },
     f = 0;
 function x(e) {
     return (
-        h.add(e),
+        y.add(e),
         () => {
-            h.delete(e);
+            y.delete(e);
         }
     );
 }
 function g(e) {
-    for (let l of ((v = e), h)) l();
+    for (let l of ((v = e), y)) l();
 }
 function V(e) {
     p || g({ ...v, pending: { action: e, id: ++f } });
@@ -63,7 +63,7 @@ a.d(
             return (0, o.bG)([d], () => d.getConfig());
         },
         aL: function () {
-            (d.setConfig(null), y(!1));
+            (d.setConfig(null), h(!1));
         },
         dR: function () {
             return t.useSyncExternalStore(m, () => p);
@@ -79,6 +79,6 @@ a.d(
             (c(e), V("replay"));
         },
         nh: c,
-        s2: y,
+        s2: h,
     },
 );

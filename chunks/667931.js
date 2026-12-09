@@ -153,13 +153,13 @@ n.d(
                         },
                         R = new Map();
                     for (let e of S) i(e) && R.set(h(e), (R.get(h(e)) ?? 0) + 1);
-                    let w = new Set(),
+                    let k = new Set(),
                         A = C.marker ? 1 / 0 : _;
                     for (let e of S) {
                         let t = h(e);
                         if (i(e) && (R.get(t) ?? 0) >= 4) {
-                            if (w.has(t)) continue;
-                            w.add(t);
+                            if (k.has(t)) continue;
+                            k.add(t);
                             let e = S.filter((e) => i(e) && h(e) === t);
                             C.children.push(s(e, l + 1, S, A));
                         } else C.children.push(s([e], l + 1, S, A));

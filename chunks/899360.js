@@ -1,13 +1,13 @@
 var i = t(839516),
-    r = t(673383),
-    l = t(291848),
+    l = t(673383),
+    r = t(291848),
     a = t(792996);
 let u = { kind: "available" },
     o = { kind: "all_full" };
 function A(e) {
     let { name: n } = e,
-        t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : r.XG.GUILD;
-    return a.intl.formatToPlainString(l.default.xuM052, { orgName: n, displayNoun: t });
+        t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.XG.GUILD;
+    return a.intl.formatToPlainString(r.default.xuM052, { orgName: n, displayNoun: t });
 }
 t.d(
     n,
@@ -36,7 +36,7 @@ t.d(
                 case "single_full":
                     return A(e.organization, n.get(e.organization.applicationId)?.displayNoun);
                 case "all_full":
-                    return a.intl.string(l.default.bY80Jh);
+                    return a.intl.string(r.default.bY80Jh);
             }
         },
         zA: A,

@@ -1,14 +1,14 @@
-var i = n(477900);
-n(582128);
-var a = n(192308);
-n.d(
-    e,
+var l = t(477900);
+t(582128);
+var i = t(192308);
+t.d(
+    n,
     {},
     {
-        A: function (t) {
-            (0, a.mM)(async () => {
-                let { default: e } = await Promise.all([n.e(834460), n.e(898991), n.e(714215)]).then(n.bind(n, 982234));
-                return (n) => (0, i.jsx)(e, { ...n, projectId: t });
+        A: function (e) {
+            (0, i.mM)(async () => {
+                let { default: n } = await Promise.all([t.e(834460), t.e(898991), t.e(714215)]).then(t.bind(t, 982234));
+                return (t) => (0, l.jsx)(n, { ...t, projectId: e });
             });
         },
     },

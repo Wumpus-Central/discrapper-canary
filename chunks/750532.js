@@ -28,20 +28,20 @@ var l = n(477900),
     j = n(67640),
     R = n(116956),
     O = n(711729);
-function M(e) {
+function L(e) {
     let { onClose: t } = e,
         {
             selectedSkuId: n,
             selectedPlanId: c,
             purchaseState: g,
-            quantity: M,
+            quantity: L,
         } = (0, d.t4)((e) => ({
             selectedSkuId: e.selectedSkuId,
             selectedPlanId: e.selectedPlanId,
             purchaseState: e.purchaseState,
             quantity: e.quantity,
         })),
-        L = (0, r.bG)([h.A], () => h.A.isDisplayingWowMomentConfirmation),
+        M = (0, r.bG)([h.A], () => h.A.isDisplayingWowMomentConfirmation),
         { isPremium: k, isPremiumGroupPurchase: w, isEligibleForTrial: D, isEligibleForDiscount: U } = (0, m.i)(),
         G = (0, u.S3)(),
         F = (0, o.s2)(),
@@ -66,10 +66,10 @@ function M(e) {
                       alignCenter: !0,
                       gradientColor: "nitro-pink",
                       graphic: { type: "image", src: O.A, aspectRatio: "16/9" },
-                      title: b.intl.formatToPlainString(j.default["7Zw7AB"], { giftCount: M }),
+                      title: b.intl.formatToPlainString(j.default["7Zw7AB"], { giftCount: L }),
                       titleTextVariant: "heading-xl/semibold",
                       subtitle: b.intl.format(j.default.geFoof, {
-                          giftCount: M,
+                          giftCount: L,
                           skuName: null != c ? (0, v.RH)(c) : "",
                       }),
                   }))
@@ -78,7 +78,7 @@ function M(e) {
                         alignCenter: !0,
                         gradientColor: "blue",
                         graphic: { type: "image", src: O.A, aspectRatio: "16/9" },
-                        title: b.intl.formatToPlainString(N.default.qDxWRO, { count: M }),
+                        title: b.intl.formatToPlainString(N.default.qDxWRO, { count: L }),
                         titleTextVariant: "heading-xl/semibold",
                     }))
                   : Q
@@ -113,15 +113,15 @@ function M(e) {
                                       giftRecipient: W,
                                       isEligibleForTrial: D,
                                       enablePremiumBrandRefresh: k,
-                                      isDisplayingWowMomentConfirmation: L,
+                                      isDisplayingWowMomentConfirmation: M,
                                       isPremiumGroupPurchase: w,
                                   })
                                 : (0, l.jsx)(s.rQ, { title: b.intl.string(b.t.q9EGps) })),
             e
         );
-    }, [H, ee, g, n, F, D, U, M, c, q, $, Q, V, X, B, W, k, L, w]);
+    }, [H, ee, g, n, F, D, U, L, c, q, $, Q, V, X, B, W, k, M, w]);
 }
-function L(e) {
+function M(e) {
     let { premiumDiscountPercent: t, isPremiumDiscountAppliedToCheckoutInvoice: n } = (0, d.t4)((e) => ({
             premiumDiscountPercent: e.get("premiumDiscountPercent"),
             isPremiumDiscountAppliedToCheckoutInvoice: e.get("isPremiumDiscountAppliedToCheckoutInvoice"),
@@ -145,17 +145,17 @@ function L(e) {
     }, [e, l, r, a, s, t, n]);
 }
 function k() {
-    let e = L();
+    let e = M();
     return (0, l.jsx)(c.f, { headerBadgeConfig: e });
 }
 n.d(
     t,
     {},
     {
-        Fe: L,
+        Fe: M,
         kc: function (e) {
             let { isGift: t } = (0, P.Pv)();
-            return e.step !== x.pn.PLAN_SELECT || t ? (0, l.jsx)(M, { ...e }) : (0, l.jsx)(k, {});
+            return e.step !== x.pn.PLAN_SELECT || t ? (0, l.jsx)(L, { ...e }) : (0, l.jsx)(k, {});
         },
     },
 );

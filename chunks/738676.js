@@ -2,8 +2,8 @@ n.d(t, { kc: () => h, vy: () => E, iX: () => R });
 var l = n(477900),
     r = n(582128),
     i = n(265872),
-    o = n(165862),
-    a = n(503002),
+    a = n(165862),
+    o = n(503002),
     s = n(939496),
     u = n(993401);
 let c = (0, n(945810).mj)({
@@ -41,7 +41,7 @@ function h(e) {
               targetElementRef: A,
               renderPopout: (e) => {
                   let { closePopout: t } = e;
-                  return (0, l.jsx)(o.W, {
+                  return (0, l.jsx)(a.W, {
                       navId: "full-profile-shop-this-look",
                       onSelect: void 0,
                       onClose: t,
@@ -54,7 +54,7 @@ function h(e) {
                       ...e,
                       buttonRef: A,
                       action: "PRESS_SHOP_THIS_LOOK",
-                      icon: a.ShopSparkleIcon,
+                      icon: o.ShopSparkleIcon,
                       tooltipText: p.intl.string(p.t.xNdRDO),
                   }),
           })

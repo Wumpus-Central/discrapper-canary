@@ -1,4 +1,4 @@
-n.d(t, { gG: () => j, j_: () => k, ZL: () => y, EG: () => b, HJ: () => w, AV: () => A, KK: () => S });
+n.d(t, { gG: () => j, j_: () => k, ZL: () => y, EG: () => b, HJ: () => w, AV: () => A, KK: () => C });
 var l = n(582128),
     r = n(158390),
     i = n(73153),
@@ -216,7 +216,7 @@ function A(e, t) {
         n
     );
 }
-function S(e, t, n) {
+function C(e, t, n) {
     let { fps: r, onFrame: i, enabled: a = !0, width: s = 0 } = n,
         u = l.useCallback(
             (n) => {

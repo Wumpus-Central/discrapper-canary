@@ -1,42 +1,42 @@
-var n = l(477900),
-    r = l(582128),
-    u = l(503698),
-    a = l.n(u),
-    c = l(855986),
-    o = l(950305),
-    i = l(834730),
-    t = l(260498),
-    d = l(694185),
-    p = l(967828),
-    x = l(258576),
-    h = l(792996),
-    b = l(98478);
-function j(s) {
-    let { icon: e, label: l } = s;
-    return (0, n.jsxs)("li", {
+var s = n(477900),
+    u = n(582128),
+    r = n(503698),
+    o = n.n(r),
+    a = n(855986),
+    i = n(950305),
+    c = n(834730),
+    t = n(260498),
+    d = n(694185),
+    p = n(967828),
+    h = n(258576),
+    x = n(792996),
+    b = n(98478);
+function j(l) {
+    let { icon: e, label: n } = l;
+    return (0, s.jsxs)("li", {
         className: b.tag,
         children: [
-            (0, n.jsx)(e, { size: "xxs", color: "currentColor", "aria-hidden": !0 }),
-            (0, n.jsx)(i.E, { className: b.label, variant: "body-xs/medium", color: "none", children: l }),
+            (0, s.jsx)(e, { size: "xxs", color: "currentColor", "aria-hidden": !0 }),
+            (0, s.jsx)(c.E, { className: b.label, variant: "body-xs/medium", color: "none", children: n }),
         ],
     });
 }
-l.d(
+n.d(
     e,
     {},
     {
-        A: function (s) {
-            let { projectId: e, size: l, onCover: u, preview: i = !1, className: _ } = s,
-                f = (0, c.bG)([t.Ay], () => (null != e ? t.Ay.getProject(e) : void 0), [e]),
-                m = i ? (f?.preview_supported_surfaces ?? f?.supported_surfaces) : f?.supported_surfaces,
-                v = r.useMemo(() => (0, d.bQ)(m ?? []), [m]),
-                g = f?.install_scope === "user";
+        A: function (l) {
+            let { projectId: e, size: n, onCover: r, preview: c = !1, className: f } = l,
+                _ = (0, a.bG)([t.Ay], () => (null != e ? t.Ay.getProject(e) : void 0), [e]),
+                m = c ? (_?.preview_supported_surfaces ?? _?.supported_surfaces) : _?.supported_surfaces,
+                v = u.useMemo(() => (0, d.bQ)(m ?? []), [m]),
+                g = _?.install_scope === "user";
             return null != v || g
-                ? (0, n.jsxs)("ul", {
-                      className: a()(b.tags, b[l], { [b.onCover]: u }, _),
+                ? (0, s.jsxs)("ul", {
+                      className: o()(b.tags, b[n], { [b.onCover]: r }, f),
                       children: [
-                          null != v ? (0, n.jsx)(j, { icon: p.d[v], label: (0, d.T8)(v) }) : null,
-                          g ? (0, n.jsx)(j, { icon: o.UserIcon, label: h.intl.string(x.default.KxFFKT) }) : null,
+                          null != v ? (0, s.jsx)(j, { icon: p.d[v], label: (0, d.T8)(v) }) : null,
+                          g ? (0, s.jsx)(j, { icon: i.UserIcon, label: x.intl.string(h.default.KxFFKT) }) : null,
                       ],
                   })
                 : null;
