@@ -40,8 +40,8 @@ var p = n(777334),
     C = n(887287),
     O = n(222506),
     R = n(244055),
-    L = n(761821),
-    y = n(46653),
+    y = n(761821),
+    L = n(46653),
     b = n(760751),
     D = n(83880),
     v = n(129230),
@@ -107,7 +107,7 @@ let B = !1,
                 : ("USER_SETTINGS_PROTO_UPDATE" === e.type &&
                       (e = {
                           ...e,
-                          settings: { type: e.settings.type, proto: (0, L.aw)(e.settings.type, e.settings.proto) },
+                          settings: { type: e.settings.type, proto: (0, y.aw)(e.settings.type, e.settings.proto) },
                       }),
                   this.actionsToFlush.add(e),
                   null == this.timeout &&
@@ -553,8 +553,8 @@ function ec(e, t, n) {
               en(e, "CONNECT_FAILED", "CONNECTING")));
 }
 function eu() {
-    let e = y.default.getToken(),
-        t = y.default.getId();
+    let e = L.default.getToken(),
+        t = L.default.getId();
     null != e &&
         u.tN({
             type: w.kGV.DISPATCH,
@@ -577,7 +577,7 @@ function e_(e) {
 function eE(e) {
     switch (e.type) {
         case w.kGV.CONNECT:
-            let t = y.default.getToken();
+            let t = L.default.getToken();
             if (null == t) break;
             ((0, l.Vz)(M.YU, D.A.getDefaultLayout(M.YU), 0),
                 Promise.all([
@@ -646,10 +646,10 @@ class ep extends r.Ay.Store {
     initialize() {
         !(0, M.kA)() ||
             __OVERLAY__ ||
-            (this.waitFor(y.default, E.A, b.A, D.A, S.default, O.A, R.A, C.A, A.Ay),
+            (this.waitFor(L.default, E.A, b.A, D.A, S.default, O.A, R.A, C.A, A.Ay),
             this.syncWith([E.A], eI),
             u.Le(eE, e_),
-            y.default.addChangeListener(eu),
+            L.default.addChangeListener(eu),
             s.h.addInterceptor(K.queueDispatch));
     }
     isFocusedPidInputLocked() {
@@ -763,7 +763,7 @@ let em = new ep(
                       let { port: t } = e;
                       W = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(8))));
                       let n = new URLSearchParams();
-                      (n.append("build_id", "39055dc519977a4ae767ad6cf6daba891a1c7498"),
+                      (n.append("build_id", "a9d0aededfa043ec2384f73257eea76b69443b57"),
                           n.append("rpc", String(t)),
                           n.append("rpc_auth_token", W),
                           (i = `${location.protocol}//${location.host}/overlay?${n.toString()}`));

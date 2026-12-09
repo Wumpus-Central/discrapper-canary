@@ -18,7 +18,7 @@ let i, r, a, s, l, o, d, c, u;
         getSuperProperties: () => eS,
         getSuperPropertiesBase64: () => eN,
         isThrottled: () => eR,
-        trackMaker: () => eL,
+        trackMaker: () => ey,
     }));
 var _,
     E = n(812729),
@@ -43,8 +43,8 @@ var g = n(80703),
     C = n(611599),
     O = n(818348);
 let R = "x-science-test",
-    L = new C.Vy("AnalyticsTrackingStore"),
-    y = [0, 100, 1e3],
+    y = new C.Vy("AnalyticsTrackingStore"),
+    L = [0, 100, 1e3],
     b = 1500,
     D = 0,
     v = 0,
@@ -180,7 +180,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                 (w = Date.now()),
                 (U = D),
                 I([e], O.mX.CLIENT_TELEMETRY).catch((e) => {
-                    L.trace(`client telemetry flush failed (status ${e?.status ?? "unknown"})`);
+                    y.trace(`client telemetry flush failed (status ${e?.status ?? "unknown"})`);
                 })
             );
         }
@@ -290,7 +290,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             }
             submitEventsImmediately = I;
             requestDrain = () => {
-                for (let e of (h(), y))
+                for (let e of (h(), L))
                     setTimeout(() => {
                         h();
                     }, e);
@@ -539,7 +539,7 @@ eT(
     (o = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == l.release_channel || "" === l.release_channel) &&
         (l.release_channel = o.split("-")[0]),
-    isNaN((d = parseInt("690525", 10))) || (l.client_build_number = d),
+    isNaN((d = parseInt("690527", 10))) || (l.client_build_number = d),
     null == (c = eE?.app.getBuildNumber()) || isNaN(c) || (l.native_build_number = c),
     (l.client_event_source = (function () {
         try {
@@ -557,7 +557,7 @@ let eC = {},
 function eR(e) {
     return null != eC[e] && eC[e] > Date.now();
 }
-let eL = (e) => {
+let ey = (e) => {
     let { addBreadcrumb: t, analyticEventConfigs: i, dispatcher: r, TRACK_ACTION_NAME: a } = e,
         s = function (e, t, n) {
             return new Promise((i) => {

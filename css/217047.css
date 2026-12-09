@@ -334,6 +334,10 @@
     padding-top: calc(var(--custom-guild-list-padding) - var(--custom-panels-spacing) - 2px)
 }
 
+.otherDeviceContainer_9U6LUN.otherDeviceContainer_9U6LUN {
+    padding-top: calc(var(--custom-guild-list-padding) - var(--custom-panels-spacing) + var(--space-4))
+}
+
 .inner_9U6LUN {
     flex: 1;
     min-width: 0
@@ -641,4 +645,4 @@ a:hover>.channel_9U6LUN {
     margin-inline-start: 4px
 }
 
-/*# sourceMappingURL=217047.e7dc2f08d4714e0b.css.map*/
+/*# sourceMappingURL=217047.639faa13f7f21582.css.map*/

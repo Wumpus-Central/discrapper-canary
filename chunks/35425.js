@@ -23,8 +23,8 @@ var i = n(435558),
     C = n(753181),
     O = n(723702),
     R = n(175306),
-    L = n(77729),
-    y = n(376463),
+    y = n(77729),
+    L = n(376463),
     b = n(129230),
     D = n(209489),
     v = n(890662),
@@ -226,7 +226,7 @@ let W = new c.A("ConnectionStore"),
         n = h.default.getInstallationForTracking();
     return {
         token: e,
-        userId: h.default.getId() ?? y.A.getTargetUserId(),
+        userId: h.default.getId() ?? L.A.getTargetUserId(),
         properties: {
             ...b.default.getSuperProperties(),
             client_app_state: t,
@@ -238,7 +238,7 @@ let W = new c.A("ConnectionStore"),
     };
 }),
     (0, O.xl)() &&
-        L.A.powerMonitor.on("resume", () => {
+        y.A.powerMonitor.on("resume", () => {
             Y.expeditedHeartbeat(5e3, "power monitor resumed");
         }),
     D.A.addOfflineCallback(() => {
@@ -303,8 +303,8 @@ var ed = n(159993),
     eC = n.n(eN),
     eO = n(723176),
     eR = n(766034),
-    eL = n(958824),
-    ey = n(531743),
+    ey = n(958824),
+    eL = n(531743),
     eb = n(732040),
     eD = n(937724);
 let ev = null,
@@ -753,8 +753,8 @@ function e1(e) {
                     (n = (0, eD.O)() ? eR.A.getCommittedVersions() : Promise.resolve({})),
                     Promise.all([
                         n,
-                        (0, eD.O)() ? ey.A.getGuildIds() : Promise.resolve(new Set()),
-                        null != t ? eL.A.okAsync(t) : Promise.resolve(!1),
+                        (0, eD.O)() ? eL.A.getGuildIds() : Promise.resolve(new Set()),
+                        null != t ? ey.A.okAsync(t) : Promise.resolve(!1),
                     ]).then((e) => {
                         let [t, n, i] = e;
                         return { guildVersions: t, guildChannels: n, databaseOk: i };
@@ -1800,6 +1800,10 @@ function e1(e) {
             partyId: e.party_id ?? null,
             remoteClipId: e.remote_clip_id,
         });
+    }),
+    eK(["REMOTE_COMMAND"], (e) => {
+        let t = e?.from_session_id;
+        "string" == typeof t && t !== h.default.getSessionId() && eX({ type: "REMOTE_COMMAND_RECEIVED", payload: e });
     }),
     eK(["GUILD_SOUNDBOARD_SOUND_CREATE"], (e) => {
         eX({

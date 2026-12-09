@@ -1,5 +1,6 @@
 e.exports = {
     kL: "container_9U6LUN",
+    go: "otherDeviceContainer_9U6LUN",
     vW: "inner_9U6LUN",
     Ix: "channel_9U6LUN",
     dD: "noiseCancellationPopout_9U6LUN",

@@ -1,0 +1,16 @@
+var i,
+    r =
+        (((i = {}).WATCHED_STREAM_QUERY = "WATCHED_STREAM_QUERY"),
+        (i.WATCHED_STREAM_STATE = "WATCHED_STREAM_STATE"),
+        (i.DEVICE_INFO_QUERY = "DEVICE_INFO_QUERY"),
+        (i.DEVICE_INFO_STATE = "DEVICE_INFO_STATE"),
+        i);
+n.d(
+    t,
+    {},
+    {
+        HS: ["phone", "tablet", "laptop", "desktop", "browser"],
+        M6: ["ios", "android", "mac", "windows", "linux", "web", "other"],
+        ym: r,
+    },
+);

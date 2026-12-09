@@ -235,6 +235,18 @@ let r = {
         ],
         inlineRequire: () => n(896560).A,
     },
+    CallTransferManager: {
+        actions: [
+            "POST_CONNECTION_OPEN",
+            "VOICE_STATE_UPDATES",
+            "PASSIVE_UPDATE_V2",
+            "REMOTE_COMMAND_RECEIVED",
+            "CALL_TRANSFER_WATCHED_STREAM_REQUESTED",
+            "RTC_CONNECTION_STATE",
+        ],
+        inlineRequire: () => n(224251).A,
+        neverLoadBeforeConnectionOpen: !0,
+    },
     GuildRoomManager: {
         actions: ["VOICE_STATE_UPDATES", "CONNECTION_RESUMED"],
         inlineRequire: () => n(602350).A,
