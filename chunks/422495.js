@@ -836,27 +836,27 @@ let e4 = (e) => {
               ],
           });
 };
-var e2 = l(486020),
-    e8 = l(695451);
-let e9 = (e) => {
+var e8 = l(486020),
+    e9 = l(695451);
+let e2 = (e) => {
     let { entry: t } = e,
         { id: l, icon: a, name: i } = t,
-        s = e2.Ay.getGuildIconURL({ id: l, icon: a, size: 32 }) ?? void 0;
+        s = e8.Ay.getGuildIconURL({ id: l, icon: a, size: 32 }) ?? void 0;
     return (0, n.jsxs)("div", {
-        className: e8.kL,
+        className: e9.kL,
         children: [
-            (0, n.jsx)(v.D, { className: e8.wx, variant: "heading-xs/medium", children: C.intl.string(C.t.nTe4HC) }),
+            (0, n.jsx)(v.D, { className: e9.wx, variant: "heading-xs/medium", children: C.intl.string(C.t.nTe4HC) }),
             (0, n.jsx)("div", {
-                className: e8.bo,
+                className: e9.bo,
                 children: (0, n.jsxs)("div", {
-                    className: e8.OA,
+                    className: e9.OA,
                     children: [
                         (0, n.jsx)(W.Ay, {
                             mask: W.Ay.Masks.SQUIRCLE,
                             width: 32,
                             height: 32,
-                            className: e8.$d,
-                            children: (0, n.jsx)("img", { src: s, alt: "", className: e8.$f }),
+                            className: e9.$d,
+                            children: (0, n.jsx)("img", { src: s, alt: "", className: e9.$f }),
                         }),
                         (0, n.jsx)(V.E, { color: "text-default", variant: "body-sm/normal", children: i }),
                     ],
@@ -1512,20 +1512,20 @@ function t3(e) {
         : null;
 }
 var t4 = l(778712),
-    t2 = l(730134),
-    t8 = l(243899);
-let t9 = (e) => {
+    t8 = l(730134),
+    t9 = l(243899);
+let t2 = (e) => {
     let { user: t } = e;
     return (0, n.jsxs)("div", {
-        className: t8.kL,
+        className: t9.kL,
         children: [
-            (0, n.jsx)(v.D, { className: t8.wx, variant: "heading-xs/medium", children: C.intl.string(C.t.Rsth7z) }),
+            (0, n.jsx)(v.D, { className: t9.wx, variant: "heading-xs/medium", children: C.intl.string(C.t.Rsth7z) }),
             (0, n.jsx)("div", {
-                className: t8.f1,
+                className: t9.f1,
                 children: (0, n.jsxs)("div", {
-                    className: t8.eF,
+                    className: t9.eF,
                     children: [
-                        (0, n.jsx)(t2.A, { className: t8.Hk, user: t, size: t4._3.SIZE_40 }),
+                        (0, n.jsx)(t8.A, { className: t9.Hk, user: t, size: t4._3.SIZE_40 }),
                         (0, n.jsxs)("div", {
                             children: [
                                 null != t.globalName &&
@@ -1547,7 +1547,7 @@ let t9 = (e) => {
         ],
     });
 };
-var t5 = l(206181),
+var t5 = l(368754),
     t7 = l(287809),
     t6 = l(818972);
 let le = (e) => {
@@ -1854,7 +1854,7 @@ let ls = (e) => {
                     null != ln(t, "message_preview") &&
                         ("message" === l.name || "first_dm" === l.name || "report_to_mod_message" === l.name) &&
                         (0, n.jsx)(tj, { message: l.record }),
-                    null != ln(t, "user_preview") && "user" === l.name ? (0, n.jsx)(t9, { user: l.record }) : null,
+                    null != ln(t, "user_preview") && "user" === l.name ? (0, n.jsx)(t2, { user: l.record }) : null,
                     null != ln(t, "widget_preview") && "widget" === l.name
                         ? (0, n.jsx)(le, { widget: l.widget, userId: l.user_id })
                         : null,
@@ -1940,7 +1940,7 @@ let ls = (e) => {
                         (0, n.jsx)(e4, { entry: l.record }),
                     null != ln(t, "guild_discovery_preview") &&
                         "guild_discovery" === l.name &&
-                        (0, n.jsx)(e9, { entry: l.record }),
+                        (0, n.jsx)(e2, { entry: l.record }),
                     null != ln(t, "app_preview") && "application" === l.name && (0, n.jsx)(J, { entry: l.record }),
                     null != M && (0, n.jsx)(tS, { element: M, onChange: em, state: X }),
                     ll.includes(l.name) && null != W && (0, n.jsx)(eR, { element: W, onChange: eh, state: et }),
