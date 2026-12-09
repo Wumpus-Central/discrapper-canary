@@ -2,6 +2,11 @@ n.d(
     e,
     {},
     {
+        CF: function (t, e, n) {
+            if (null == t) return e;
+            let r = parseFloat(t);
+            return Number.isNaN(r) ? null : Math.round(r * 10 ** n);
+        },
         Ky: function (t, e) {
             return (
                 (null == t && null == e) ||
@@ -18,11 +23,8 @@ n.d(
                 return t.toUpperCase();
             }
         },
-        cU: function (t, e) {
-            if (0 === e) return t.replace(/[^0-9]/g, "");
-            let n = t.replace(/[^0-9.]/g, ""),
-                i = n.split(".");
-            return 1 === i.length ? n : `${i[0]}.${i.slice(1).join("").slice(0, e)}`;
+        cU: function (t) {
+            return t.replace(/[^0-9]/g, "");
         },
         o3: function () {
             let t = new Date(),

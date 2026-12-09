@@ -1,6 +1,6 @@
 l.d(n, { default: () => S });
-var e = l(477900),
-    a = l(582128),
+var a = l(477900),
+    e = l(582128),
     i = l(646514),
     r = l(404938),
     s = l(331322),
@@ -28,43 +28,42 @@ function S(t) {
             handleAmountChange: N,
             currency: w,
             currencySymbol: B,
-            exponent: L,
-            isClearingCap: M,
-            isOverspending: P,
-            canSave: T,
-            isSubmitting: D,
+            isClearingCap: L,
+            isOverspending: M,
+            canSave: P,
+            isSubmitting: T,
             renewalDate: F,
-            monthlySpend: G,
-            save: I,
+            monthlySpend: D,
+            save: G,
         } = (function (t, n) {
             let l = p.fD.useControlledSetting(t),
-                e = (0, h.bG)([b.A], () => b.A.getSpendingLimit()),
+                a = (0, h.bG)([b.A], () => b.A.getSpendingLimit()),
                 i = (0, h.bG)([b.A], () => b.A.getMonthlyPurchases()?.total_amount ?? null),
-                r = (l?.currency ?? e?.currency ?? "usd").toLowerCase(),
+                r = (l?.currency ?? a?.currency ?? "usd").toLowerCase(),
                 s = m.yR[r] ?? 2,
-                o = a.useMemo(() => (0, y.Qn)(r), [r]),
-                u = a.useMemo(y.o3, []),
-                d = a.useRef(!1),
+                o = e.useMemo(() => (0, y.Qn)(r), [r]),
+                u = e.useMemo(y.o3, []),
+                d = e.useRef(!1),
                 c = (0, C.A)(t, () => {
                     ((d.current = !0), n());
                 });
-            a.useEffect(
+            e.useEffect(
                 () => () => {
                     d.current && x.Ay.showTeenSettingsLoadErrorToast();
                 },
                 [],
             );
-            let [g, f] = a.useState(null),
-                k = g ?? (null == l ? "" : String(l.amount / 10 ** s)),
-                v = a.useCallback((t) => f((0, y.cU)(t, s)), [s]),
+            let [g, f] = e.useState(null),
+                k = g ?? (null == l ? "" : String(Math.trunc(l.amount / 10 ** s))),
+                v = e.useCallback((t) => f((0, y.cU)(t)), []),
                 j = "" === k && null != l,
                 S = parseFloat(k),
                 E = !Number.isNaN(S) && S >= 0,
                 A = c && (j || E),
-                N = E ? Math.round(S * 10 ** s) : null,
+                N = (0, y.CF)(g, l?.amount ?? null, s),
                 w = null != i && i > 0 && null != N && N <= i,
-                [B, L] = a.useState(!1),
-                M = a.useCallback(async () => {
+                [B, L] = e.useState(!1),
+                M = e.useCallback(async () => {
                     if (A) {
                         L(!0);
                         try {
@@ -82,7 +81,6 @@ function S(t) {
                 handleAmountChange: v,
                 currency: r,
                 currencySymbol: o,
-                exponent: s,
                 isClearingCap: j,
                 isOverspending: w,
                 canSave: A,
@@ -92,81 +90,81 @@ function S(t) {
                 save: M,
             };
         })(S, l);
-    async function R() {
+    async function I() {
         try {
-            (await I(), (0, d.P0)({ text: v.intl.string(k.default["2WKfG1"]), variant: "success" }), l());
+            (await G(), (0, d.P0)({ text: v.intl.string(k.default["2WKfG1"]), variant: "success" }), l());
         } catch {
             (0, d.P0)({ text: v.intl.string(k.default.Wu8BK2), variant: "critical" });
         }
     }
-    let W = { variant: "secondary", text: v.intl.string(v.t["ETE/oC"]), onClick: l, disabled: D },
-        _ = M
+    let R = { variant: "secondary", text: v.intl.string(v.t["ETE/oC"]), onClick: l, disabled: T },
+        W = L
             ? {
                   variant: "critical-primary",
                   text: v.intl.string(k.default.JZDGJ8),
-                  onClick: R,
-                  disabled: D,
-                  loading: D,
+                  onClick: I,
+                  disabled: T,
+                  loading: T,
               }
-            : { text: v.intl.string(v.t["R3BPH+"]), onClick: R, disabled: !T || D, loading: D },
-        K = null != G && G > 0 ? (0, f.$g)(G, w) : null;
-    return (0, e.jsx)(r.a, {
+            : { text: v.intl.string(v.t["R3BPH+"]), onClick: I, disabled: !P || T, loading: T },
+        _ = null != D && D > 0 ? (0, f.$g)(D, w) : null;
+    return (0, a.jsx)(r.a, {
         transitionState: n,
         onClose: l,
         title: v.intl.string(k.default.oBkFiL),
         subtitle: v.intl.string(k.default.IFguF2),
-        actions: E ? [W, _] : [W],
+        actions: E ? [R, W] : [R],
         children: E
-            ? (0, e.jsxs)(s.B, {
+            ? (0, a.jsxs)(s.B, {
                   gap: 8,
                   children: [
-                      (0, e.jsx)(u.E, { variant: "body-sm/semibold", children: v.intl.string(k.default.gMeekL) }),
-                      (0, e.jsx)(u.E, {
+                      (0, a.jsx)(u.E, { variant: "body-sm/semibold", children: v.intl.string(k.default.gMeekL) }),
+                      (0, a.jsx)(u.E, {
                           variant: "body-sm/normal",
                           color: "text-muted",
                           children: v.intl.formatToPlainString(k.default.IWdrfp, { date: F }),
                       }),
-                      (0, e.jsx)("div", {
-                          className: P ? j.B : void 0,
-                          children: (0, e.jsx)(c.k, {
+                      (0, a.jsx)("div", {
+                          className: M ? j.B : void 0,
+                          children: (0, a.jsx)(c.k, {
                               label: v.intl.string(k.default.gMeekL),
                               hideLabel: !0,
                               value: A,
                               onChange: N,
                               leading: A.length > 0 ? B : void 0,
                               placeholder: v.intl.string(k.default.YEnpaj),
-                              inputMode: L > 0 ? "decimal" : "numeric",
+                              inputMode: "numeric",
                           }),
                       }),
-                      null == K
+                      null == _
                           ? null
-                          : P
-                            ? (0, e.jsxs)(s.B, {
+                          : M
+                            ? (0, a.jsxs)(s.B, {
                                   direction: "horizontal",
                                   gap: 6,
                                   align: "start",
                                   children: [
-                                      (0, e.jsx)(o.WarningIcon, {
+                                      (0, a.jsx)(o.WarningIcon, {
                                           size: "sm",
                                           color: i.A.colors.ICON_FEEDBACK_WARNING,
                                       }),
-                                      (0, e.jsx)(u.E, {
+                                      (0, a.jsx)(u.E, {
                                           variant: "body-sm/normal",
                                           className: j.i,
                                           children: v.intl.formatToPlainString(k.default.Tk6x4X, {
-                                              amount: K,
+                                              amount: _,
                                               date: F,
                                           }),
                                       }),
                                   ],
                               })
-                            : (0, e.jsx)(u.E, {
+                            : (0, a.jsx)(u.E, {
                                   variant: "body-sm/normal",
                                   color: "text-muted",
-                                  children: v.intl.formatToPlainString(k.default.pfAlRY, { amount: K }),
+                                  children: v.intl.formatToPlainString(k.default.pfAlRY, { amount: _ }),
                               }),
                   ],
               })
-            : (0, e.jsx)(g.y, {}),
+            : (0, a.jsx)(g.y, {}),
     });
 }
