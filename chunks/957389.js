@@ -28,7 +28,19 @@ function h(e) {
                 returnRef: e.returnRef,
                 onClose: e.onClose,
                 onComplete: e.onComplete,
-                onSubscriptionConfirmation: e.onSubscriptionConfirmation,
+                onSubscriptionConfirmation: () => {
+                    (e.onSubscriptionConfirmation?.(),
+                        (0, a.mM)(async () => {
+                            let { default: e } = await Promise.all([
+                                n.e(454048),
+                                n.e(257709),
+                                n.e(420912),
+                                n.e(896238),
+                                n.e(448549),
+                            ]).then(n.bind(n, 43844));
+                            return (t) => (0, i.jsx)(e, { ...t });
+                        }));
+                },
             });
     }
     (0, A.A)(e);

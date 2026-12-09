@@ -718,7 +718,7 @@ if (null == e8 || "0.0.0" !== e8.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 691373, Version Hash: fab5c9bc443dfe35a4ca73307eb999b6e9f4fd43`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 691382, Version Hash: 9e899efd3b35faa1563866dbb8eea0e61b1e39e8`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "691373";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "691382";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2279,8 +2279,9 @@ let ra = (0, ri.qT)({
             n.e(787462),
             n.e(313052),
             n.e(334624),
+            n.e(420912),
             n.e(819305),
-            n.e(956026),
+            n.e(720818),
             n.e(183751),
             n.e(439518),
             n.e(706687),
@@ -4968,10 +4969,11 @@ let sI = (0, ri.Fe)({
                 n.e(876892),
                 n.e(373267),
                 n.e(334624),
+                n.e(420912),
                 n.e(819305),
                 n.e(816799),
                 n.e(492618),
-                n.e(956026),
+                n.e(720818),
                 n.e(37373),
                 n.e(997283),
                 n.e(46071),
@@ -17051,7 +17053,7 @@ let pg = "isHideDevBanner",
                     className: t_()(pm.Wz, pm.mr),
                     children: [
                         (0, D.jsx)(pp, { className: pm.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "691373" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "691382" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -48096,12 +48098,13 @@ let G1 = (0, t$.Fe)({
             n.e(373267),
             n.e(239367),
             n.e(334624),
+            n.e(420912),
             n.e(819305),
             n.e(816799),
             n.e(492618),
             n.e(375966),
             n.e(124981),
-            n.e(956026),
+            n.e(720818),
             n.e(37373),
             n.e(997283),
             n.e(46071),
