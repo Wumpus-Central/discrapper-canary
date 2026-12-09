@@ -44,5 +44,6 @@ var i,
         (i[(i.RENEWABLE_END_DATE = 44)] = "RENEWABLE_END_DATE"),
         (i[(i.EXCLUDE_FROM_FEATURED = 45)] = "EXCLUDE_FROM_FEATURED"),
         (i[(i.QUEST_SERIES_REWARD = 46)] = "QUEST_SERIES_REWARD"),
+        (i[(i.HERO_QUEST_SERIES_QUEST = 47)] = "HERO_QUEST_SERIES_QUEST"),
         i);
 n.d(t, {}, { L: r });
