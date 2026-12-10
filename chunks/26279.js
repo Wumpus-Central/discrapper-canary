@@ -24,7 +24,7 @@ var i,
     u =
         (((s = {})[(s.FIAT = 1)] = "FIAT"),
         (s[(s.ORBS = 2)] = "ORBS"),
-        (s[(s.FIAT_AND_ORBS = 3)] = "FIAT_AND_ORBS"),
+        (s[(s.SPLIT_FIAT_ORBS = 3)] = "SPLIT_FIAT_ORBS"),
         s),
     _ =
         (((l = {})[(l.SMITE_TOKEN_AUTHORIZATION_REQUIRED = 1003)] = "SMITE_TOKEN_AUTHORIZATION_REQUIRED"),

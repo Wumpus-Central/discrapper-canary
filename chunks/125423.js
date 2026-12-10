@@ -304,7 +304,7 @@ let z = [P.__0.COMPLETED, P.__0.FAILED, P.__0.CANCELED],
         awaitingPaymentId: null,
         paymentAuthWasCancelled: !1,
     };
-(V.u4.ORBS, V.u4.FIAT_AND_ORBS);
+(V.u4.ORBS, V.u4.SPLIT_FIAT_ORBS);
 var q = n(155718),
     Q = n(202613);
 function J(e) {
