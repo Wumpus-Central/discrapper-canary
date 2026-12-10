@@ -1,6 +1,7 @@
 var i = o(196765),
-    t = o(492428);
-let l = (0, i.v)((n) => ({
+    t = o(854442),
+    l = o(492428);
+let s = (0, i.v)((n) => ({
     userId: null,
     generation: 0,
     origin: null,
@@ -9,18 +10,20 @@ let l = (0, i.v)((n) => ({
     detailsModalOpen: !1,
     instructionsPosition: null,
     setInstructionsPosition: (e) => n({ instructionsPosition: e }),
-    start: (e, o) =>
-        n((n) =>
-            null == n.userId && (0, t.R)()
-                ? {
-                      origin: e,
-                      userId: o,
-                      mode: null == e ? "copy" : "capture",
-                      detailsModalOpen: !1,
-                      generation: n.generation + 1,
-                  }
-                : n,
-        ),
+    start: (e, o) => {
+        ((0, l.R)() && (0, t.yJ)(),
+            n((n) =>
+                null == n.userId && (0, l.R)()
+                    ? {
+                          origin: e,
+                          userId: o,
+                          mode: null == e ? "copy" : "capture",
+                          detailsModalOpen: !1,
+                          generation: n.generation + 1,
+                      }
+                    : n,
+            ));
+    },
     stop: () => n((n) => ({ origin: null, userId: null, detailsModalOpen: !1, generation: n.generation + 1 })),
 }));
-o.d(e, {}, { M: l });
+o.d(e, {}, { M: s });

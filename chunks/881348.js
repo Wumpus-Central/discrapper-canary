@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => ee }));
+(n.r(t), n.d(t, { default: () => Q }));
 var r = n(477900),
     l = n(582128),
     i = n(333007),
@@ -158,9 +158,8 @@ function V(e) {
     );
 }
 var G = n(957565),
-    K = n(854442),
-    W = n(863629);
-async function q(e) {
+    K = n(863629);
+async function W(e) {
     let t = e;
     for (; null != t && "http://www.w3.org/1999/xhtml" !== t.namespaceURI;) t = t.parentElement;
     if (null == t) throw Error("No renderable element");
@@ -199,39 +198,43 @@ async function q(e) {
         exclude: ["[data-cap-capture-ui]", "[inert]"],
     });
 }
-var X = n(160676),
-    Y = n(792996),
-    Z = n(379003);
-function J(e) {
+var q = n(160676),
+    X = n(792996),
+    Y = n(379003);
+function Z(e) {
     let { children: t } = e;
-    return (0, r.jsx)("div", { className: Z._V, children: t });
+    return (0, r.jsx)("div", { className: Y._V, children: t });
 }
-let Q = "cap-capture-screenshot";
-function ee() {
+let J = "cap-capture-screenshot";
+function Q() {
     let e = (0, P.y)();
-    l.useEffect(() => {
-        if (e) {
-            if (((0, K.yJ)(), 0 == R++)) {
-                for (let e of (0, L.g3)()) F(e);
-                for (let e of H) $.h.subscribe(e, O);
-                ($.h.subscribe("UPLOAD_ATTACHMENT_REMOVE_FILE", D),
-                    $.h.subscribe("UPLOAD_ATTACHMENT_REMOVE_FILES", D),
-                    $.h.subscribe("DRAFT_CHANGE", z));
-            }
-            return () => {
-                if (0 == --R) {
-                    for (let e of H) $.h.unsubscribe(e, O);
-                    ($.h.unsubscribe("UPLOAD_ATTACHMENT_REMOVE_FILE", D),
-                        $.h.unsubscribe("UPLOAD_ATTACHMENT_REMOVE_FILES", D),
-                        $.h.unsubscribe("DRAFT_CHANGE", z),
-                        k.clear());
-                }
-            };
-        }
-    }, [e]);
-    let t = (0, W.M)((e) => e.origin),
-        n = (0, W.M)((e) => e.userId);
-    l.useEffect(() => () => W.M.getState().stop(), []);
+    l.useEffect(
+        () =>
+            e
+                ? (function () {
+                      if (0 == R++) {
+                          for (let e of (0, L.g3)()) F(e);
+                          for (let e of H) $.h.subscribe(e, O);
+                          ($.h.subscribe("UPLOAD_ATTACHMENT_REMOVE_FILE", D),
+                              $.h.subscribe("UPLOAD_ATTACHMENT_REMOVE_FILES", D),
+                              $.h.subscribe("DRAFT_CHANGE", z));
+                      }
+                      return () => {
+                          if (0 == --R) {
+                              for (let e of H) $.h.unsubscribe(e, O);
+                              ($.h.unsubscribe("UPLOAD_ATTACHMENT_REMOVE_FILE", D),
+                                  $.h.unsubscribe("UPLOAD_ATTACHMENT_REMOVE_FILES", D),
+                                  $.h.unsubscribe("DRAFT_CHANGE", z),
+                                  k.clear());
+                          }
+                      };
+                  })()
+                : void 0,
+        [e],
+    );
+    let t = (0, K.M)((e) => e.origin),
+        n = (0, K.M)((e) => e.userId);
+    l.useEffect(() => () => K.M.getState().stop(), []);
     let i = (0, o.bG)(
         [A.default, E.A],
         () => null == n || (A.default.getCurrentUser()?.id === n && (null == t || null != E.A.getChannel(t.channelId))),
@@ -239,18 +242,18 @@ function ee() {
     );
     return (
         l.useEffect(() => {
-            (i && e) || W.M.getState().stop();
+            (i && e) || K.M.getState().stop();
         }, [i, e]),
-        e && null != n && i ? (0, r.jsx)(et, { origin: t, userId: n }, `${n}:${t?.channelId ?? "copy"}`) : null
+        e && null != n && i ? (0, r.jsx)(ee, { origin: t, userId: n }, `${n}:${t?.channelId ?? "copy"}`) : null
     );
 }
-function et(e) {
+function ee(e) {
     let { origin: t, userId: n } = e,
-        $ = (0, W.M)((e) => e.detailsModalOpen),
-        M = (0, W.M)((e) => e.mode),
+        $ = (0, K.M)((e) => e.detailsModalOpen),
+        M = (0, K.M)((e) => e.mode),
         [S, L] = l.useState(0),
         _ = l.useRef(0),
-        N = (0, W.M)((e) => e.instructionsPosition),
+        N = (0, K.M)((e) => e.instructionsPosition),
         k = (0, o.bG)([C.A], () => C.A.windowSize()),
         [R] = l.useState(() => {
             let e;
@@ -277,9 +280,9 @@ function et(e) {
     return (
         l.useEffect(() => {
             u.O.announce(
-                `${Y.intl.string(X.default.rqCZ5j)}. ${Y.intl.string("copy" === W.M.getState().mode ? X.default.Frd4Ct : X.default["5EIAVV"])}`,
+                `${X.intl.string(q.default.rqCZ5j)}. ${X.intl.string("copy" === K.M.getState().mode ? q.default.Frd4Ct : q.default["5EIAVV"])}`,
             );
-            let e = W.M.getState().generation,
+            let e = K.M.getState().generation,
                 r = 0,
                 l = { x: 0, y: 0 },
                 i = null,
@@ -294,7 +297,7 @@ function et(e) {
                 let e = document.elementFromPoint(l.x, l.y),
                     t = H.current;
                 if (null == t) return;
-                if (null == e || f(e) || W.M.getState().detailsModalOpen) {
+                if (null == e || f(e) || K.M.getState().detailsModalOpen) {
                     ((t.hidden = !0), D(null));
                     return;
                 }
@@ -318,7 +321,7 @@ function et(e) {
                 ((l = { x: e.clientX, y: e.clientY }), g());
             }
             function b() {
-                let r = W.M.getState();
+                let r = K.M.getState();
                 return (
                     r.generation === e &&
                     r.userId === n &&
@@ -331,9 +334,9 @@ function et(e) {
             function y(e) {
                 let t =
                     "limit" === e
-                        ? Y.intl.formatToPlainString(X.default.Ds45OZ, { limit: 5 })
-                        : Y.intl.string(X.default.T6QgSo);
-                (0, c.P0)({ text: t, variant: "critical", toastKey: Q });
+                        ? X.intl.formatToPlainString(q.default.Ds45OZ, { limit: 5 })
+                        : X.intl.string(q.default.T6QgSo);
+                (0, c.P0)({ text: t, variant: "critical", toastKey: J });
             }
             async function C(e) {
                 let n;
@@ -349,7 +352,7 @@ function et(e) {
                 let r = e.target,
                     l = (0, j.xY)(r),
                     i = crypto.randomUUID();
-                if ("copy" === W.M.getState().mode) {
+                if ("copy" === K.M.getState().mode) {
                     if (s) return;
                     s = !0;
                     let e = _.current + 1;
@@ -371,14 +374,14 @@ function et(e) {
                                     );
                                 } catch {}
                             return (await new Promise((t, n) => (0, G.C)(e, t, n)), "text");
-                        })((0, j.Hb)(l, e, i), q(r));
+                        })((0, j.Hb)(l, e, i), W(r));
                         if (!b()) return;
                         ((_.current = e), L(e));
-                        let n = Y.intl.string("image" === t ? X.default["017b/O"] : X.default.rakaBr);
-                        (0, c.P0)({ text: n, variant: "success", toastKey: Q });
+                        let n = X.intl.string("image" === t ? q.default["017b/O"] : q.default.rakaBr);
+                        (0, c.P0)({ text: n, variant: "success", toastKey: J });
                     } catch {
                         if (!b()) return;
-                        (0, c.P0)({ text: Y.intl.string(X.default.VPnMde), variant: "critical", toastKey: Q });
+                        (0, c.P0)({ text: X.intl.string(q.default.VPnMde), variant: "critical", toastKey: J });
                     } finally {
                         s = !1;
                     }
@@ -387,7 +390,7 @@ function et(e) {
                 if (null == t) return;
                 let u = t.channelId;
                 if ((0, j.Cw)(v.A.getDraft(u, v.C.ChannelMessage)) >= 5) return void y("limit");
-                let p = q(r);
+                let p = W(r);
                 (Promise.allSettled([p]),
                     (n = d),
                     (d = (async () => {
@@ -419,9 +422,9 @@ function et(e) {
                                     ((n = !0),
                                         (0, T.a5)(u, e, r),
                                         (0, c.P0)({
-                                            text: Y.intl.string(X.default["+E7F7e"]),
+                                            text: X.intl.string(q.default["+E7F7e"]),
                                             variant: "success",
-                                            toastKey: Q,
+                                            toastKey: J,
                                         }));
                                 } catch {
                                     if (!b()) return;
@@ -430,18 +433,18 @@ function et(e) {
                                         if ("number" != typeof e) return void y(e);
                                     }
                                     (0, c.P0)({
-                                        text: Y.intl.string(X.default["PEzSO+"]),
+                                        text: X.intl.string(q.default["PEzSO+"]),
                                         variant: "critical",
-                                        toastKey: Q,
+                                        toastKey: J,
                                     });
                                 }
                             })();
                         } catch {
                             b() &&
                                 (0, c.P0)({
-                                    text: Y.intl.string(X.default["PEzSO+"]),
+                                    text: X.intl.string(q.default["PEzSO+"]),
                                     variant: "critical",
-                                    toastKey: Q,
+                                    toastKey: J,
                                 });
                         }
                     })()));
@@ -454,13 +457,13 @@ function et(e) {
                     e.ctrlKey ||
                     e.metaKey ||
                     e.shiftKey ||
-                    W.M.getState().detailsModalOpen ||
+                    K.M.getState().detailsModalOpen ||
                     [...document.querySelectorAll('[role="dialog"], [role="menu"], [role="listbox"]')].some(
                         (e) => e.getClientRects().length > 0 && "visible" === getComputedStyle(e).visibility,
                     ) ||
                     (e.preventDefault(),
                     e.stopImmediatePropagation(),
-                    W.M.getState().stop(),
+                    K.M.getState().stop(),
                     null != t &&
                         A.default.getCurrentUser()?.id === n &&
                         null != E.A.getChannel(t.channelId) &&
@@ -492,47 +495,47 @@ function et(e) {
         }, [t, n]),
         (0, i.createPortal)(
             (0, r.jsxs)("div", {
-                className: $ ? `${Z.zr} ${Z.IU}` : Z.zr,
+                className: $ ? `${Y.zr} ${Y.IU}` : Y.zr,
                 "data-cap-capture-ui": !0,
                 children: [
-                    (0, r.jsx)("div", { className: Z.Zt, ref: H, hidden: !0 }),
+                    (0, r.jsx)("div", { className: Y.Zt, ref: H, hidden: !0 }),
                     (0, r.jsx)(b.A, {
-                        className: Z.TJ,
+                        className: Y.TJ,
                         initialPosition: R,
                         maxX: k.width,
                         maxY: k.height,
-                        selector: `.${CSS.escape(Z.wx)}, .${CSS.escape(Z.ay)}`,
+                        selector: `.${CSS.escape(Y.wx)}, .${CSS.escape(Y.ay)}`,
                         snapOrientation: !0,
-                        onDragEnd: (e) => W.M.getState().setInstructionsPosition(e),
-                        children: (0, r.jsx)(J, {
+                        onDragEnd: (e) => K.M.getState().setInstructionsPosition(e),
+                        children: (0, r.jsx)(Z, {
                             children: (0, r.jsxs)(d.B, {
                                 gap: 8,
                                 padding: 12,
-                                className: Z.GA,
+                                className: Y.GA,
                                 children: [
                                     (0, r.jsxs)(d.B, {
                                         direction: "horizontal",
                                         align: "center",
                                         wrap: !0,
                                         gap: 8,
-                                        className: Z.wx,
+                                        className: Y.wx,
                                         children: [
                                             (0, r.jsx)(f.E, {
                                                 variant: "body-md/semibold",
-                                                children: Y.intl.string(
-                                                    "copy" === M ? X.default["3JRCAt"] : X.default.rqCZ5j,
+                                                children: X.intl.string(
+                                                    "copy" === M ? q.default["3JRCAt"] : q.default.rqCZ5j,
                                                 ),
                                             }),
                                             ("copy" === M ? S : F) > 0 &&
                                                 (0, r.jsx)("span", {
-                                                    className: Z.U9,
+                                                    className: Y.U9,
                                                     children: (0, r.jsx)(
                                                         "span",
                                                         {
-                                                            className: z ? void 0 : Z.r1,
+                                                            className: z ? void 0 : Y.r1,
                                                             children: (0, r.jsx)(p.v, {
-                                                                text: Y.intl.formatToPlainString(
-                                                                    "copy" === M ? X.default.Pa7EPV : X.default.VmZmz4,
+                                                                text: X.intl.formatToPlainString(
+                                                                    "copy" === M ? q.default.Pa7EPV : q.default.VmZmz4,
                                                                     { count: "copy" === M ? S : F, limit: 5 },
                                                                 ),
                                                                 variant: "blurpleLight",
@@ -546,22 +549,22 @@ function et(e) {
                                     null != t &&
                                         (0, r.jsx)(g.l, {
                                             selectionMode: "single",
-                                            label: Y.intl.string(X.default["/tVANr"]),
+                                            label: X.intl.string(q.default["/tVANr"]),
                                             hideLabel: !0,
                                             value: M,
                                             options: [
                                                 {
                                                     id: "capture",
                                                     value: "capture",
-                                                    label: Y.intl.string(X.default.sAGd6q),
+                                                    label: X.intl.string(q.default.sAGd6q),
                                                 },
-                                                { id: "copy", value: "copy", label: Y.intl.string(X.default.IYvgFp) },
+                                                { id: "copy", value: "copy", label: X.intl.string(q.default.IYvgFp) },
                                             ],
-                                            onSelectionChange: (e) => W.M.getState().setMode(e),
+                                            onSelectionChange: (e) => K.M.getState().setMode(e),
                                         }),
                                     (0, r.jsxs)(d.B, {
                                         gap: 6,
-                                        className: Z.ay,
+                                        className: Y.ay,
                                         children: [
                                             (0, r.jsxs)(d.B, {
                                                 direction: "horizontal",
@@ -569,7 +572,7 @@ function et(e) {
                                                 gap: 8,
                                                 children: [
                                                     (0, r.jsx)("span", {
-                                                        className: Z.Eb,
+                                                        className: Y.Eb,
                                                         children: (0, r.jsx)(m.MagnifyingGlassIcon, {
                                                             size: "sm",
                                                             color: s.A.colors.ICON_DEFAULT,
@@ -577,7 +580,7 @@ function et(e) {
                                                     }),
                                                     (0, r.jsx)(f.E, {
                                                         variant: "body-sm/medium",
-                                                        children: Y.intl.string(X.default.gHOWuP),
+                                                        children: X.intl.string(q.default.gHOWuP),
                                                     }),
                                                 ],
                                             }),
@@ -587,15 +590,15 @@ function et(e) {
                                                 gap: 8,
                                                 children: [
                                                     (0, r.jsx)("span", {
-                                                        className: Z.Eb,
+                                                        className: Y.Eb,
                                                         children: (0, r.jsx)(h.e, {
-                                                            shortcut: ["shift", Y.intl.string(X.default.u2rQd3)],
+                                                            shortcut: ["shift", X.intl.string(q.default.u2rQd3)],
                                                         }),
                                                     }),
                                                     (0, r.jsx)(f.E, {
                                                         variant: "body-sm/medium",
-                                                        children: Y.intl.string(
-                                                            "copy" === M ? X.default.GoY1h0 : X.default.RUYdcC,
+                                                        children: X.intl.string(
+                                                            "copy" === M ? q.default.GoY1h0 : q.default.RUYdcC,
                                                         ),
                                                     }),
                                                 ],
@@ -606,12 +609,12 @@ function et(e) {
                                                 gap: 8,
                                                 children: [
                                                     (0, r.jsx)("span", {
-                                                        className: Z.Eb,
+                                                        className: Y.Eb,
                                                         children: (0, r.jsx)(h.e, { shortcut: "esc" }),
                                                     }),
                                                     (0, r.jsx)(f.E, {
                                                         variant: "body-sm/medium",
-                                                        children: Y.intl.string(X.default.xzUfkM),
+                                                        children: X.intl.string(q.default.xzUfkM),
                                                     }),
                                                 ],
                                             }),
