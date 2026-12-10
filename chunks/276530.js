@@ -894,7 +894,7 @@ var ew = n(46653),
     eR = n(287809),
     eM = n(152056),
     eD = n(780964),
-    eB = n(861910),
+    eB = n(956197),
     eO = n(165862),
     eL = n(477782),
     eF = n(28863),
@@ -914,13 +914,13 @@ var ew = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "692301",
-        r = "a545a968f72bdd6f4115433647f58bdde39d57ea".substring(0, 7),
+        n = "692315",
+        r = "72cc88e22b41e2e07a530f2b574a5c0d3286259d".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eZ.A)("1796934068314", !1) : null,
+        u = null != c ? (0, eZ.A)("1796934504118", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eX()?.os?.toString();
@@ -1028,7 +1028,7 @@ function e1(e) {
         }),
     });
 }
-function e5() {
+function e2() {
     let e = r.useRef(null);
     return (0, l.jsxs)("div", {
         children: [
@@ -1085,7 +1085,7 @@ function e5() {
         ],
     });
 }
-var e2 = n(402651),
+var e5 = n(402651),
     e3 = n(669067),
     e6 = n(830543),
     e4 = n(953056);
@@ -1105,7 +1105,7 @@ function e7(e) {
         return (
             ew.default.addChangeListener(e),
             () => {
-                (ew.default.removeChangeListener(e), e2.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
+                (ew.default.removeChangeListener(e), e5.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
             }
         );
     }, []),
@@ -1115,7 +1115,7 @@ function e7(e) {
               partialRoot: eB.D,
               searchBar: te,
               emptyState: tt,
-              sidebarFooter: e5,
+              sidebarFooter: e2,
               onViewChange: function (e) {
                   e9.has(e) || (0, e3._)(e);
                   let t = e8.get(e);
@@ -1123,9 +1123,9 @@ function e7(e) {
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
                           name: t,
-                          properties: { source: e2.A.getField("source") },
+                          properties: { source: e5.A.getField("source") },
                       }),
-                      e2.A.setState({ source: void 0 }));
+                      e5.A.setState({ source: void 0 }));
               },
               target: t,
               defaultTarget: eD.X.ACCOUNT_PANEL,

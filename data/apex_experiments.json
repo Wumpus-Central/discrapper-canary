@@ -6277,6 +6277,22 @@
     }
   },
   {
+    "name": "2026-12-holiday-gift-card-marketing",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-mega-lettuce",
     "kind": "user",
     "defaultConfig": null,
