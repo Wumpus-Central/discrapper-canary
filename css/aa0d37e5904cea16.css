@@ -220,7 +220,7 @@
 }
 
 .typeThread_TNyK-N .unread_TNyK-N {
-    inset-inline-start: calc((16px + var(--space-md))*-1 + 1px)
+    inset-inline-start: calc((8px + var(--space-xs) + 20px + var(--space-xs) - var(--space-xs))*-1 + 1px)
 }
 
 .typeThread_TNyK-N.withGuildIcon_TNyK-N {
@@ -542,4 +542,4 @@
     opacity: 1
 }
 
-/*# sourceMappingURL=9e09193efff1ac51.css.map*/
+/*# sourceMappingURL=aa0d37e5904cea16.css.map*/
