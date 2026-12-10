@@ -8,8 +8,8 @@ var n = l(582128),
     d = l(435558),
     c = l(196765),
     u = l(540185),
-    g = l(282435);
-let m = (0, d.sampleSize)(g.sx, g.sx.length),
+    m = l(282435);
+let g = (0, d.sampleSize)(m.sx, m.sx.length),
     x = (0, c.v)((e, t) => ({
         stack: [],
         wishlistStack: [],
@@ -19,7 +19,7 @@ let m = (0, d.sampleSize)(g.sx, g.sx.length),
             let a = new Set(i.map((e) => e.gameId)),
                 s = l.filter((e) => !a.has(e)),
                 r = n.filter((e) => !a.has(e));
-            for (let l of (e({ stack: [...s, ...m], wishlistStack: [...r, ...m] }), Object.values(u.x)))
+            for (let l of (e({ stack: [...s, ...g], wishlistStack: [...r, ...g] }), Object.values(u.x)))
                 t().setNext(6, l);
         },
         setNext: (e, l) => {

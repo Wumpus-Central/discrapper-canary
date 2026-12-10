@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(284009),
     s = t.n(l),
-    a = t(855986),
-    r = t(43990),
+    r = t(855986),
+    a = t(43990),
     o = t(698441),
     c = t(520006),
     u = t(71393),
@@ -27,15 +27,15 @@ t.d(
                 } = e,
                 f = l?.getGuildId(),
                 E = l?.id,
-                I = (0, a.bG)([u.A], () => (null != f ? u.A.getGuild(f) : null), [f]),
-                j = (0, a.bG)([o.Ay], () => o.Ay.getActiveEventByChannel(E), [E]);
+                I = (0, r.bG)([u.A], () => (null != f ? u.A.getGuild(f) : null), [f]),
+                j = (0, r.bG)([o.Ay], () => o.Ay.getActiveEventByChannel(E), [E]);
             if (!(null != I && null != l && d.A.can(A.xBc.CREATE_INSTANT_INVITE, l))) return null;
             let v = h.intl.string(h.t.VINpSK);
             return (
                 null != n ? (v = h.intl.string(h.t["6VQaqd"])) : null != t && (v = h.intl.string(h.t["OzOM/q"])),
                 (0, i.jsx)("div", {
                     className: x,
-                    children: (0, i.jsx)(r.$, {
+                    children: (0, i.jsx)(a.$, {
                         size: p,
                         variant: "secondary",
                         text: v,

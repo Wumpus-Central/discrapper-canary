@@ -1,4 +1,4 @@
-i.exports = {
+o.exports = {
     y4: "logsControls_3VQvL6",
     KT: "logsSearch_3VQvL6",
     $F: "logsTab_3VQvL6",

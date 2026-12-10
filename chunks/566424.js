@@ -24,9 +24,9 @@ n.d(
                     detail: p,
                     connected: g = !1,
                     connectsDown: j = !1,
-                    anchor: b = !1,
+                    anchor: _ = !1,
                 } = e,
-                [_, v] = a.useState(!1),
+                [b, v] = a.useState(!1),
                 y = a.useRef(null);
             a.useLayoutEffect(() => {
                 r && y.current?.style.setProperty("--custom-conjure-shine-delay", `${-(performance.now() % 2e3)}ms`);
@@ -34,7 +34,7 @@ n.d(
             let w = a.useId(),
                 S = a.useCallback(() => v((e) => !e), []),
                 { text: N, phase: C } = (0, c.Q)(n),
-                A = _ ? i.ChevronSmallDownIcon : u.ChevronSmallRightIcon,
+                A = b ? i.ChevronSmallDownIcon : u.ChevronSmallRightIcon,
                 I = null != p,
                 E = (0, l.jsxs)(l.Fragment, {
                     children: [
@@ -68,21 +68,21 @@ n.d(
                 "data-settled": x,
                 "data-connected": g,
                 "data-connects-down": j,
-                "data-conjure-turn-status": b ? "true" : void 0,
+                "data-conjure-turn-status": _ ? "true" : void 0,
                 style: null != k ? { "--custom-conjure-shimmer-tint": k } : void 0,
                 children: [
                     I
                         ? (0, l.jsx)(d.D, {
                               tag: "div",
                               className: s()(h.ep, h.EK),
-                              "aria-expanded": _,
+                              "aria-expanded": b,
                               "aria-controls": w,
                               "aria-label": f.intl.formatToPlainString(m.default.yByAPh, { activity: N }),
                               onClick: S,
                               children: M,
                           })
                         : (0, l.jsx)("div", { className: h.ep, children: M }),
-                    (0, l.jsx)("div", { id: w, hidden: !_, "data-conjure-entrance": !0, className: h.BA, children: p }),
+                    (0, l.jsx)("div", { id: w, hidden: !b, "data-conjure-entrance": !0, className: h.BA, children: p }),
                 ],
             });
         },

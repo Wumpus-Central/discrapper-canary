@@ -35,13 +35,13 @@ l.d(
                     },
                     [],
                 ),
-                g = i.useCallback(
+                m = i.useCallback(
                     (e) => (t) => {
                         null != t ? s.current.set(e, t) : s.current.delete(e);
                     },
                     [],
                 ),
-                m = i.useCallback((e) => {
+                g = i.useCallback((e) => {
                     a.Ay.keyboardModeEnabled &&
                         requestAnimationFrame(() => {
                             let t = o.current.get(e);
@@ -72,11 +72,11 @@ l.d(
                 f = i.useMemo(
                     () => ({
                         registerDragHandleRef: u,
-                        registerItemRef: g,
-                        manageFocusOnReorder: m,
+                        registerItemRef: m,
+                        manageFocusOnReorder: g,
                         manageFocusOnDelete: x,
                     }),
-                    [u, g, m, x],
+                    [u, m, g, x],
                 );
             return (0, n.jsx)(r.Provider, { value: f, children: t });
         },

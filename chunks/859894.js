@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(646514),
     s = t(451394),
-    a = t(267102),
-    r = t(993838),
+    r = t(267102),
+    a = t(993838),
     o = t(418208),
     c = t(47868),
     u = t(792996);
@@ -13,7 +13,7 @@ t.d(
     {
         A: function (e) {
             let { className: n, channel: t, highlight: d } = e,
-                A = (0, a.Us)();
+                A = (0, r.Us)();
             return (0, o.zU)()
                 ? null
                 : (0, i.jsx)(c.A, {
@@ -24,7 +24,7 @@ t.d(
                       title: u.intl.string(u.t.OYbHfv),
                       description: u.intl.string(u.t.yXwLMQ),
                       onClick: function () {
-                          (0, r.tQ)(t, A);
+                          (0, a.tQ)(t, A);
                       },
                   });
         },

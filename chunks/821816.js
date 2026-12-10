@@ -999,8 +999,8 @@ var e5 = n(705285),
     e8 = n(199781),
     e3 = n(923477),
     e7 = n(269249),
-    e9 = n(833385),
-    e4 = n(758836),
+    e4 = n(833385),
+    e9 = n(758836),
     te = n(111108);
 function tt(e) {
     let { isGameServerHostingInShopEnabled: t } = e;
@@ -1010,7 +1010,7 @@ function tn(e) {
     let { isGameServerHostingInShopEnabled: t } = e,
         n = (0, I.zy)(),
         l = (0, I.W6)(),
-        { servers: s, refetch: r } = (0, e9.f)(),
+        { servers: s, refetch: r } = (0, e4.f)(),
         o = s.length > 0,
         c = (0, _.bG)([E.default], () => M.Ay.canUseShopDiscounts(E.default.getCurrentUser())),
         { games: u, hasError: d, isEmpty: m, isLoading: g, refetch: h } = (0, e7.Y)();
@@ -1065,7 +1065,7 @@ function tn(e) {
             [x, A],
         ),
         F = i.useMemo(() => {
-            let e = new URLSearchParams(n.search).get(e4.tD);
+            let e = new URLSearchParams(n.search).get(e9.tD);
             return null != e && "" !== e ? e : void 0;
         }, [n.search]);
     i.useEffect(() => {
@@ -1074,7 +1074,7 @@ function tn(e) {
         if (null == e) return;
         B(e, e5.cl.ACTIVITY_PANEL_DEEP_LINK);
         let s = new URLSearchParams(n.search);
-        (s.delete(e4.tD), l.replace(`${n.pathname}?${s.toString()}`));
+        (s.delete(e9.tD), l.replace(`${n.pathname}?${s.toString()}`));
     }, [t, F, u, g, B, l, n.pathname, n.search]);
     let H = i.useCallback(() => {
             (N.A.setState({ scrollToGameServers: !0 }), (0, T.openUserSettings)(O.X.SUBSCRIPTIONS_PANEL));
@@ -1275,7 +1275,7 @@ function tH(e) {
             (tc.default.track(eW.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                 collectibles_shop_session_id: d?.sessionId,
                 sku_id: n.skuId,
-                page_type: e4.G2.CATALOG,
+                page_type: e9.G2.CATALOG,
                 page_section: d?.pageSection,
                 page_category: n.name,
                 page_index: d?.pageIndex,
@@ -1383,7 +1383,7 @@ function tw(e) {
         (0, t_.z)({
             sessionId: o,
             checkpoint: t_.t.SHOP_MOUNTED,
-            tab: e4.G2.CATALOG,
+            tab: e9.G2.CATALOG,
             unpublishedCategoriesShown: u,
             cacheDisabled: c,
         });
@@ -1394,7 +1394,7 @@ function tw(e) {
             (0, t_.z)({
                 sessionId: o,
                 checkpoint: t_.t.SHOP_RENDERED,
-                tab: e4.G2.CATALOG,
+                tab: e9.G2.CATALOG,
                 unpublishedCategoriesShown: u,
                 cacheDisabled: c,
             });
@@ -1444,7 +1444,7 @@ let t$ = function () {
         l = (0, h.uM)(),
         s = (0, tY.yB)("CollectiblesSortSelect"),
         r = n(),
-        c = i.useMemo(() => e4.QB.filter((e) => e.sortType !== tV.$.RELEVANCE || r), [r]),
+        c = i.useMemo(() => e9.QB.filter((e) => e.sortType !== tV.$.RELEVANCE || r), [r]),
         u = i.useCallback((e) => {
             let { sortType: t, sortDirection: n } = e;
             return t === tV.$.RECENCY
@@ -1533,8 +1533,8 @@ var tq =
     t8 = n(373846),
     t3 = n(308323),
     t7 = n(608599),
-    t9 = n(685761),
-    t4 = n(157225),
+    t4 = n(685761),
+    t9 = n(157225),
     ne = n(413249),
     nt = n(510241),
     nn = n(601198),
@@ -1596,7 +1596,7 @@ function nr() {
                         role: "group",
                         "aria-labelledby": g,
                         className: ni.mM,
-                        children: e4._6.map((e) => (0, a.jsx)(no, { filter: e, trackFilterAction: C }, e)),
+                        children: e9._6.map((e) => (0, a.jsx)(no, { filter: e, trackFilterAction: C }, e)),
                     }),
                 ],
             }),
@@ -1803,12 +1803,12 @@ function ng(e) {
                 },
                 {
                     name: Y.intl.string(Y.t["4IaUIM"]),
-                    icon: (0, a.jsx)(t9.MagicDoorIcon, { size: "xs", color: c(tZ.FANTASY) }),
+                    icon: (0, a.jsx)(t4.MagicDoorIcon, { size: "xs", color: c(tZ.FANTASY) }),
                     enum: tZ.FANTASY,
                 },
                 {
                     name: Y.intl.string(Y.t["w0nSG/"]),
-                    icon: (0, a.jsx)(t4.PawPrintIcon, { size: "xs", color: c(tZ.ANIMALS_PETS) }),
+                    icon: (0, a.jsx)(t9.PawPrintIcon, { size: "xs", color: c(tZ.ANIMALS_PETS) }),
                     enum: tZ.ANIMALS_PETS,
                 },
                 {
@@ -1866,8 +1866,8 @@ function nE(e) {
                 { name: Y.intl.string(Y.t.yuEmLj), icon: t8.TeacupIcon, enum: tZ.CUTE_COZY },
                 { name: Y.intl.string(Y.t.mMvCHo), icon: t3.ThemeMidnightIcon, enum: tZ.SCI_FI },
                 { name: Y.intl.string(Y.t.TlhOQC), icon: t7.BurgerIcon, enum: tZ.FOOD_DRINKS },
-                { name: Y.intl.string(Y.t["4IaUIM"]), icon: t9.MagicDoorIcon, enum: tZ.FANTASY },
-                { name: Y.intl.string(Y.t["w0nSG/"]), icon: t4.PawPrintIcon, enum: tZ.ANIMALS_PETS },
+                { name: Y.intl.string(Y.t["4IaUIM"]), icon: t4.MagicDoorIcon, enum: tZ.FANTASY },
+                { name: Y.intl.string(Y.t["w0nSG/"]), icon: t9.PawPrintIcon, enum: tZ.ANIMALS_PETS },
                 { name: Y.intl.string(Y.t.cJng7v), icon: ne.NatureIcon, enum: tZ.NATURE },
                 { name: Y.intl.string(Y.t["5mUvyM"]), icon: nt.ClipsGalleryIcon, enum: tZ.MOVIES_TV_SHOWS },
                 { name: Y.intl.string(Y.t.MB9H5Z), icon: nn.DyingRoseIcon, enum: tZ.DARK_MOODY },
@@ -2232,7 +2232,7 @@ let nN = function () {
             ],
         });
     },
-    nO = [e4.G2.HOME, e4.G2.ORBS];
+    nO = [e9.G2.HOME, e9.G2.ORBS];
 async function nT() {
     try {
         await (0, ts.gB)();
@@ -2273,7 +2273,7 @@ function ny(e) {
         [m, g] = i.useState(d),
         [h, f] = i.useState(null == d),
         C = i.useMemo(() => {
-            let e = new URLSearchParams(u.search).get(e4.P1);
+            let e = new URLSearchParams(u.search).get(e9.P1);
             return null != e && "" !== e ? e : void 0;
         }, [u.search]),
         x = i.useCallback(
@@ -2286,7 +2286,7 @@ function ny(e) {
                     isOrbsExclusive: r,
                 } = e;
                 if ((s(t, l), null != l && i && !r)) return void c.push(eW.BVt.COLLECTIBLES_SHOP_COLLECTION_DETAIL(l));
-                let o = r ? e4.G2.ORBS : e4.G2.CATALOG;
+                let o = r ? e9.G2.ORBS : e9.G2.CATALOG;
                 (g(l), f(!i), n(o, a));
             },
             [n, s, c],
@@ -2298,10 +2298,10 @@ function ny(e) {
           ? (0, a.jsx)(nL.h, { onRetry: nT, errorMessage: r, errorOrigin: nL.A.SHOP_PAGE })
           : nO.includes(t)
             ? (0, a.jsx)(nv.A, { handleTransition: x, tab: t, transitionState: l })
-            : t === e4.G2.GAME_SERVERS
+            : t === e9.G2.GAME_SERVERS
               ? o
                   ? (0, a.jsx)(tt, { isGameServerHostingInShopEnabled: o })
-                  : (0, a.jsx)(I.rd, { to: eW.BVt.COLLECTIBLES_SHOP_WITH_TAB(e4.G2.HOME) })
+                  : (0, a.jsx)(I.rd, { to: eW.BVt.COLLECTIBLES_SHOP_WITH_TAB(e9.G2.HOME) })
               : (0, a.jsx)(n_, {
                     tab: t,
                     initialCategoryId: m ?? C,
@@ -2330,7 +2330,7 @@ function nD(e) {
     );
 }
 let nB = function (e) {
-    let { tab: t = e4.G2.HOME, sessionId: n, containerRef: l } = e,
+    let { tab: t = e9.G2.HOME, sessionId: n, containerRef: l } = e,
         s = (0, c.bG)([E.default], () => E.default.getCurrentUser()),
         { onClose: r } = (function () {
             let { search: e } = (0, I.zy)(),
@@ -2350,7 +2350,7 @@ let nB = function (e) {
             };
         })(),
         { currentTab: u, hasFilters: _ } = (0, A.vs)(),
-        b = i.useMemo(() => (t === e4.G2.HOME && null != u && _() ? u : t), [t, u, _]);
+        b = i.useMemo(() => (t === e9.G2.HOME && null != u && _() ? u : t), [t, u, _]);
     (0, p.Wg)();
     let [L, v] = i.useState(),
         j = (0, g.A)("shop_include_unpublished"),
@@ -2387,9 +2387,9 @@ let nB = function (e) {
                         (0, a.jsx)(nk.A, { tab: P, handleTransition: D }),
                         (0, a.jsx)("div", {
                             className: o()(tj.td, {
-                                [tj.RK]: G === e4.Pf.VISIBLE,
-                                [tj.in]: G === e4.Pf.IN,
-                                [tj.FD]: G === e4.Pf.OUT,
+                                [tj.RK]: G === e9.Pf.VISIBLE,
+                                [tj.in]: G === e9.Pf.IN,
+                                [tj.FD]: G === e9.Pf.OUT,
                             }),
                             children: (0, a.jsx)(ny, {
                                 tab: P,

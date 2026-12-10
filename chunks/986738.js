@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(646514),
     s = t(192308),
-    a = t(81466),
-    r = t(823508),
+    r = t(81466),
+    a = t(823508),
     o = t(47868),
     c = t(792996);
 t.d(
@@ -12,10 +12,10 @@ t.d(
     {
         A: function (e) {
             let { className: n, guildId: u } = e,
-                d = (0, r.A)();
+                d = (0, a.A)();
             return (0, i.jsx)(o.A, {
                 className: n,
-                icon: (0, i.jsx)(a.CalendarIcon, { size: "custom", color: "currentColor", height: 20, width: 20 }),
+                icon: (0, i.jsx)(r.CalendarIcon, { size: "custom", color: "currentColor", height: 20, width: 20 }),
                 color: l.A.unsafe_rawColors.BRAND_500.css,
                 title: c.intl.string(c.t["60lJ0C"]),
                 description: c.intl.string(c.t["EYn7/y"]),

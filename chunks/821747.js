@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(503698),
     s = t.n(l),
-    a = t(855986),
-    r = t(827343),
+    r = t(855986),
+    a = t(827343),
     o = t(384059),
     c = t(20504),
     u = t(24898),
@@ -25,7 +25,7 @@ t.d(
                     currentWindow: x = window,
                     location: p,
                 } = e,
-                { currentVolume: f, muted: E } = (0, a.cf)([u.Ay], () => ({
+                { currentVolume: f, muted: E } = (0, r.cf)([u.Ay], () => ({
                     currentVolume: u.Ay.getLocalVolume(g, C),
                     muted: u.Ay.isLocalMute(g, C),
                 }));
@@ -39,10 +39,10 @@ t.d(
                     muted: E,
                     maxValue: A.isPlatformEmbedded ? 200 : 100,
                     onValueChange: (e) => {
-                        (e > 0 && E && r.default.toggleLocalMute(g, C), r.default.setLocalVolume(g, (0, d.w)(e), C));
+                        (e > 0 && E && a.default.toggleLocalMute(g, C), a.default.setLocalVolume(g, (0, d.w)(e), C));
                     },
                     onToggleMute: () => {
-                        (null != p && (0, o.XJ)(p, o.OP.VOLUME, E), r.default.toggleLocalMute(g, C));
+                        (null != p && (0, o.XJ)(p, o.OP.VOLUME, E), a.default.toggleLocalMute(g, C));
                     },
                 }),
             });

@@ -17,8 +17,8 @@ l.d(
                     onDismiss: t,
                     children: l,
                     className: i,
-                    headingVariant: g = "body-xs/medium",
-                    compactHeader: m = !1,
+                    headingVariant: m = "body-xs/medium",
+                    compactHeader: g = !1,
                 } = e,
                 x = (0, d.GV)();
             return (0, n.jsxs)("aside", {
@@ -26,7 +26,7 @@ l.d(
                 "aria-labelledby": x,
                 children: [
                     (0, n.jsxs)("div", {
-                        className: a()(u.wx, m && u.xn),
+                        className: a()(u.wx, g && u.xn),
                         children: [
                             (0, n.jsx)(s.D, {
                                 className: u.r,
@@ -36,7 +36,7 @@ l.d(
                             }),
                             (0, n.jsx)(o.D, {
                                 id: x,
-                                variant: g,
+                                variant: m,
                                 color: "text-subtle",
                                 children: c.intl.string(c.t.zMUr6Z),
                             }),

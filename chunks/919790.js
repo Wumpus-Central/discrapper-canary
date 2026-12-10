@@ -41,7 +41,7 @@ function k(e) {
         { id: x, name: k } = n[s],
         [p, g] = a.useState(null),
         j = m.has(x),
-        [b, _] = a.useState(0);
+        [_, b] = a.useState(0);
     a.useEffect(() => {
         let e = !1;
         return (
@@ -55,7 +55,7 @@ function k(e) {
                 e = !0;
             }
         );
-    }, [t, x, b]);
+    }, [t, x, _]);
     let v = a.useCallback(() => {
         Promise.all(
             n.map(async (e) =>
@@ -87,7 +87,7 @@ function k(e) {
                   (g(null),
                       (0, i.n6)(t, x).then(
                           (e) => {
-                              e ? 0 === b && _(1) : f(x);
+                              e ? 0 === _ && b(1) : f(x);
                           },
                           () => {},
                       ));

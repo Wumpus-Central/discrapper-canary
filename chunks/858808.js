@@ -12,8 +12,8 @@ l.d(
     {},
     {
         A: function (e) {
-            let { game: t, widgetType: l, className: u, onRemove: g } = e,
-                { trackUserProfileEditAction: m } = (0, o.NJ)(),
+            let { game: t, widgetType: l, className: u, onRemove: m } = e,
+                { trackUserProfileEditAction: g } = (0, o.NJ)(),
                 x = c.intl.string(c.t.HUvyDc);
             return (0, n.jsx)("div", {
                 className: u,
@@ -28,8 +28,8 @@ l.d(
                         onClick: function () {
                             ((0, d.ef)(l, t.gameId),
                                 i.O.announce(c.intl.string(c.t["08HmMj"])),
-                                m({ action: "GAME_REMOVED", gameId: t.gameId, widgetEdited: l }),
-                                g?.());
+                                g({ action: "GAME_REMOVED", gameId: t.gameId, widgetEdited: l }),
+                                m?.());
                         },
                     }),
                 }),

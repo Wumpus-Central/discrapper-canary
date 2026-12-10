@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(554146),
-    a = t(789645),
-    r = t(534890),
+    r = t(789645),
+    a = t(534890),
     o = t(367513),
     c = t(738876),
     u = t(47167),
@@ -31,7 +31,7 @@ t.d(
             let S = l.useCallback(() => {
                     (o.A.updateChatOpen(n.id, !1), x._.safeDispatch(f.jej.FOCUS_CHAT_BUTTON));
                 }, [n.id]),
-                b = (0, i.jsx)(g.Ay.Icon, { icon: a.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: S });
+                b = (0, i.jsx)(g.Ay.Icon, { icon: r.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: S });
             return (0, i.jsxs)(A.A, {
                 sidebarType: A.X.CallChatSidebar,
                 maxWidth: v,
@@ -44,7 +44,7 @@ t.d(
                         toolbar: b,
                         "aria-label": I.intl.string(I.t.BIYAqa),
                         children: [
-                            (0, i.jsx)(g.Ay.ChannelIcon, { icon: r.ChatIcon, "aria-label": I.intl.string(I.t.Kx5kCN) }),
+                            (0, i.jsx)(g.Ay.ChannelIcon, { icon: a.ChatIcon, "aria-label": I.intl.string(I.t.Kx5kCN) }),
                             (0, i.jsx)(g.Ay.Title, { children: T }),
                         ],
                     }),

@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(43105),
-    a = t(447404),
-    r = t(676279),
+    r = t(447404),
+    a = t(676279),
     o = t(49999),
     c = t(792996),
     u = t(130496),
@@ -14,12 +14,12 @@ t.d(
     {
         A: function (e) {
             let { markAsDismissed: n, targetElementRef: t, premiumSoundCount: h, isSuppressed: m, onTryItOut: g } = e,
-                { preventIdle: C, allowIdle: x } = (0, a.o)("popup"),
+                { preventIdle: C, allowIdle: x } = (0, r.o)("popup"),
                 p = !m;
             l.useEffect(() => {
                 if (p) return (C(), () => x());
             }, [p, C, x]);
-            let f = (0, r.TM)() ? d.A : A.A;
+            let f = (0, a.TM)() ? d.A : A.A;
             return (0, i.jsx)(s.A, {
                 targetElementRef: t,
                 shouldShow: !m,

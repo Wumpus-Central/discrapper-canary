@@ -2,8 +2,8 @@ t(938796);
 var i = t(477900),
     l = t(582128),
     s = t(115560),
-    a = t(724002),
-    r = t(287174),
+    r = t(724002),
+    a = t(287174),
     o = t(487899),
     c = t(855986),
     u = t(939249),
@@ -32,14 +32,14 @@ var i = t(477900),
     M = t(652215),
     P = t(792996),
     L = t(472489);
-let G = r.K.APP_LAUNCHER_IN_VOICE_BANNER,
+let G = a.K.APP_LAUNCHER_IN_VOICE_BANNER,
     k = `vc-activities-${(0, s.A)()}`;
 function U(e) {
     let n,
         t,
-        { channel: s, openInPopout: r, onClick: d } = e,
+        { channel: s, openInPopout: a, onClick: d } = e,
         { fetchState: A, voiceBannerCollection: h } =
-            ((n = (0, c.bG)([b.default], () => b.default.onlyShowPreviewAppCollections) ? a.W.PREVIEW : a.W.ACTIVE),
+            ((n = (0, c.bG)([b.default], () => b.default.onlyShowPreviewAppCollections) ? r.W.PREVIEW : r.W.ACTIVE),
             l.useEffect(() => {
                 (0, v.An)({ surface: G, activeState: n });
             }, [n]),
@@ -72,7 +72,7 @@ function U(e) {
                   (d(),
                       (0, I.A)({
                           context: { type: "channel", channel: s },
-                          openInPopout: r,
+                          openInPopout: a,
                           analyticsLocation: x.A.APP_LAUNCHER_IN_VOICE_BANNER,
                           initialState: { applicationId: g.application.id },
                       }));
@@ -92,8 +92,8 @@ t.d(
             let {
                     channel: t,
                     isHovered: s,
-                    closePopout: a,
-                    onMouseEnter: r,
+                    closePopout: r,
+                    onMouseEnter: a,
                     onMouseLeave: o,
                     onClick: c,
                     className: f,
@@ -104,8 +104,8 @@ t.d(
                 y.default.track(M.HAw.ACTIVITIES_CENTER_CONTROL_TRAY_BUTTON_HOVERED, { channel_id: v, guild_id: N });
             }, [v, N]),
                 l.useEffect(() => {
-                    s || a();
-                }, [a, s]));
+                    s || r();
+                }, [r, s]));
             let _ = (0, T.Us)(),
                 { analyticsLocations: b, newestAnalyticsLocation: G } = (0, p.Ay)(x.A.ACTIVITIES_MINI_SHELF),
                 V = _ === M.BRT.POPOUT,
@@ -125,13 +125,13 @@ t.d(
                 }, [t, G, c, o, V]),
                 H = l.useCallback(
                     (e) => {
-                        (r(),
+                        (a(),
                             y.default.track(M.HAw.ACTIVITIES_MINI_SHELF_HOVERED, {
                                 channel_id: t.id,
                                 guild_id: t.getGuildId(),
                             }));
                     },
-                    [r, t],
+                    [a, t],
                 );
             return (0, i.jsx)(p.f5, {
                 value: b,
@@ -192,7 +192,7 @@ t.d(
                                         openInPopout: V,
                                         channel: t,
                                         onClick: () => {
-                                            (c(), a());
+                                            (c(), r());
                                         },
                                     }),
                                     (0, i.jsx)("div", {
@@ -204,7 +204,7 @@ t.d(
                                                     context: { channel: t, type: "channel" },
                                                     activityItem: e,
                                                     onClick: () => {
-                                                        (a(), c());
+                                                        (r(), c());
                                                     },
                                                     aspectRatio: D.C.AspectRatio.THIRTEEN_BY_ELEVEN,
                                                     animatedDivClass: L.KU,

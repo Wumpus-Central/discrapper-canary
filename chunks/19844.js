@@ -2,7 +2,7 @@ t(321073);
 var i = t(855986),
     l = t(996439),
     s = t(63995),
-    a = t(597886);
+    r = t(597886);
 t.d(
     n,
     {},
@@ -12,7 +12,7 @@ t.d(
                 [t] = (0, i.bG)(
                     [s.A],
                     () => {
-                        let t = s.A.getMutableParticipants(e).filter((e) => e.type === a.wY.VOICE),
+                        let t = s.A.getMutableParticipants(e).filter((e) => e.type === r.wY.VOICE),
                             i = [];
                         for (let e of t) {
                             if (i.length >= n) break;
