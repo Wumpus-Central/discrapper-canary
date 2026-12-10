@@ -1,5 +1,5 @@
 (n.d(t, {
-    OAuth2AuthorizeModal: () => e7,
+    OAuth2AuthorizeModal: () => e4,
     k: () => e5,
     getOAuth2AuthorizeProps: () => tr,
     openOAuth2Modal: () => ti,
@@ -690,19 +690,19 @@ let e6 = (0, F.Fe)({
             n.e(300699),
             n.e(543039),
             n.e(44561),
+            n.e(901555),
             n.e(253729),
             n.e(110116),
             n.e(234236),
-            n.e(901555),
+            n.e(620506),
+            n.e(827708),
+            n.e(266900),
             n.e(976759),
             n.e(490028),
             n.e(879315),
             n.e(776195),
-            n.e(620506),
-            n.e(827708),
             n.e(221825),
             n.e(143613),
-            n.e(266900),
             n.e(948804),
             n.e(314243),
             n.e(37085),
@@ -712,78 +712,78 @@ let e6 = (0, F.Fe)({
             n.e(638221),
             n.e(593600),
             n.e(463095),
+            n.e(588940),
             n.e(707826),
+            n.e(417286),
             n.e(809915),
+            n.e(511527),
             n.e(190889),
             n.e(851130),
-            n.e(588940),
             n.e(672727),
-            n.e(417286),
-            n.e(511527),
+            n.e(599141),
+            n.e(763070),
             n.e(927211),
             n.e(82367),
             n.e(116670),
+            n.e(87306),
             n.e(757598),
             n.e(361626),
             n.e(646506),
+            n.e(530943),
             n.e(61129),
             n.e(445124),
             n.e(76428),
             n.e(27773),
             n.e(445421),
             n.e(783988),
-            n.e(599141),
             n.e(133179),
             n.e(401827),
             n.e(832823),
             n.e(776750),
             n.e(302008),
             n.e(761935),
-            n.e(763070),
+            n.e(466322),
             n.e(509177),
             n.e(276863),
-            n.e(87306),
             n.e(502018),
-            n.e(530943),
             n.e(441432),
             n.e(728633),
             n.e(173547),
             n.e(35403),
             n.e(628439),
             n.e(964320),
+            n.e(226475),
             n.e(913376),
             n.e(570506),
             n.e(539620),
             n.e(225990),
-            n.e(466322),
             n.e(951811),
             n.e(151016),
             n.e(351588),
             n.e(661852),
             n.e(910006),
+            n.e(123353),
             n.e(401590),
-            n.e(226475),
             n.e(243710),
             n.e(466354),
             n.e(76705),
             n.e(349460),
             n.e(489218),
             n.e(991991),
-            n.e(123353),
             n.e(55348),
+            n.e(165595),
             n.e(967288),
             n.e(593176),
-            n.e(165595),
             n.e(912875),
             n.e(494768),
             n.e(858514),
+            n.e(486309),
             n.e(344265),
             n.e(621624),
             n.e(489949),
             n.e(332470),
             n.e(949954),
             n.e(177104),
-            n.e(486309),
             n.e(695881),
             n.e(637721),
             n.e(413875),
@@ -795,8 +795,8 @@ let e6 = (0, F.Fe)({
             n.e(231578),
             n.e(288705),
             n.e(371133),
-            n.e(562168),
             n.e(678050),
+            n.e(562168),
             n.e(556385),
             n.e(291220),
             n.e(58405),
@@ -891,7 +891,7 @@ function e5() {
     }
     return (0, i.jsx)(eZ.$, {
         removeChildWrapper: !0,
-        children: (0, i.jsx)(e7, {
+        children: (0, i.jsx)(e4, {
             transitionState: I.i.ENTERED,
             ...t,
             showLogout: !0,
@@ -900,7 +900,7 @@ function e5() {
         }),
     });
 }
-function e7(e) {
+function e4(e) {
     let {
             label: t,
             title: n,
@@ -942,7 +942,7 @@ function e7(e) {
         children: (0, i.jsx)(W.A, { className: e3.dx, obscured: !0 === A, children: f }),
     });
 }
-function e4(e) {
+function e7(e) {
     let { clientId: t, platformType: n, platformName: a } = e,
         s = (0, f.bG)([U.A], () => U.A.getApplication(t), [t]),
         l = (0, f.bG)([$.default, X.default], () => (null != $.default.getId() ? X.default.getCurrentUser() : null)),
@@ -1122,7 +1122,7 @@ function te(e) {
         }, [eq?.scopes, b, e$]),
         e2 = r.useMemo(() => (e$ ? E.iu(eq?.permissions ?? 0) : P) ?? Q.x3, [eq?.permissions, P, e$]),
         e5 = r.useRef(!1),
-        [e7, te] = r.useState(ed ?? []),
+        [e4, te] = r.useState(ed ?? []),
         [tt, tn] = r.useState(null != ed && ed.length > 0);
     ((0, d.Ay)(() => {
         let e = $.default.getAnalyticsToken();
@@ -1175,7 +1175,7 @@ function te(e) {
                         guildId: eY === u.b.GUILD_INSTALL && null != eD ? eD : void 0,
                         channelId: eY === u.b.GUILD_INSTALL && null != eP ? eP : void 0,
                     });
-                    if ((e && (await (0, w.Yx)(A, e7)), null != q))
+                    if ((e && (await (0, w.Yx)(A, e4)), null != q))
                         (q({ application: eI?.application, location: n.location, guild: eW, scopes: eQ, canceled: t }),
                             eo?.());
                     else if (null != n.location) {
@@ -1193,7 +1193,7 @@ function te(e) {
                         eO(!1));
                 }
             },
-            [ee, q, eI?.application, eW, eo, A, eQ, h, I, p, m, T, S, e2, ew, eD, eY, eE, eP, e7],
+            [ee, q, eI?.application, eW, eo, A, eQ, h, I, p, m, T, S, e2, ew, eD, eY, eE, eP, e4],
         ),
         ta = r.useRef(!1),
         ts = r.useCallback(async () => {
@@ -1325,7 +1325,7 @@ function te(e) {
         case null:
             return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
         case "CONNECT_ACCOUNT":
-            ((t = (0, i.jsx)(e4, { clientId: A, platformType: eE, platformName: tu })),
+            ((t = (0, i.jsx)(e7, { clientId: A, platformType: eE, platformName: tu })),
                 (tA = !1),
                 (tf = !1),
                 (th = !1),
@@ -1419,7 +1419,7 @@ function te(e) {
                 (0, i.jsx)(em, {
                     application: eI.application,
                     scopes: eQ,
-                    disclosures: e7,
+                    disclosures: e4,
                     redirectUri: eI.redirect_uri ?? null,
                     approximateGuildCount: void 0 !== e ? e : null,
                     isEmbeddedFlow: W,
@@ -1499,7 +1499,7 @@ function tn(e, t) {
     (0, H._9)() ? B.A.openCreateGuildModal({ onSuccess: (n) => ti({ ...e, guildId: n }, t) }) : ti(e, t);
 }
 function ti(e, t) {
-    (0, O.qf)((t) => (0, i.jsx)(e7, { ...t, ...e, callback: tt.bind(null, e) }), { onCloseCallback: t });
+    (0, O.qf)((t) => (0, i.jsx)(e4, { ...t, ...e, callback: tt.bind(null, e) }), { onCloseCallback: t });
 }
 function tr(e) {
     let { hostname: t = "", host: n, pathname: i, search: r } = J.A.toURLSafe(e) ?? {};

@@ -1,0 +1,281 @@
+.server_Onlfe1 {
+    background: var(--background-surface-high);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-sizing: border-box;
+    isolation: isolate;
+    max-height: 388px;
+    overflow: clip;
+    overflow-clip-margin: border-box;
+    padding-bottom: calc(var(--space-96) + var(--space-48) + var(--space-4));
+    position: relative;
+    width: 100%
+}
+
+.server_Onlfe1:before {
+    border: 1px solid var(--border-strong);
+    border-radius: inherit;
+    content: "";
+    inset: -1px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 50% at 50% 0, currentColor, transparent);
+    mask-image: radial-gradient(ellipse 75% 50% at 50% 0, currentColor, transparent);
+    pointer-events: none;
+    position: absolute
+}
+
+.server_Onlfe1:after {
+    background: var(--background-surface-highest);
+    content: "";
+    height: 1px;
+    position: absolute;
+    top: -1px;
+    inset-inline: calc(var(--space-20) - 1px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, currentColor, transparent);
+    mask-image: linear-gradient(90deg, transparent, currentColor, transparent);
+    pointer-events: none
+}
+
+.server_Onlfe1 .banner_Onlfe1 {
+    display: block;
+    height: var(--space-64);
+    position: relative;
+    width: 100%
+}
+
+.serverContent_Onlfe1 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-16) var(--space-16) 0;
+    position: relative
+}
+
+.guildIcon_Onlfe1,
+.membershipGuildIcon_Onlfe1 {
+    border: 1px solid var(--border-subtle);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    overflow: hidden
+}
+
+.guildIcon_Onlfe1 {
+    border-radius: calc(var(--radius-sm) + 3px);
+    height: var(--space-40);
+    width: var(--space-40)
+}
+
+.footer_Onlfe1 {
+    padding-top: var(--space-12);
+    position: relative
+}
+
+.footer_Onlfe1:before {
+    border-top: 1px solid var(--border-subtle);
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: calc(var(--space-16)*-1);
+    -webkit-mask-image: linear-gradient(90deg, transparent, currentColor, transparent);
+    mask-image: linear-gradient(90deg, transparent, currentColor, transparent);
+    pointer-events: none
+}
+
+.identity_Onlfe1 {
+    align-items: center;
+    display: flex;
+    gap: calc(var(--space-12)/2);
+    overflow-wrap: anywhere
+}
+
+.counts_Onlfe1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-12)
+}
+
+.count_Onlfe1 {
+    align-items: center;
+    display: flex;
+    gap: var(--space-4)
+}
+
+.memberDot_Onlfe1,
+.onlineDot_Onlfe1 {
+    border-radius: var(--radius-round);
+    flex-shrink: 0;
+    height: var(--space-8);
+    width: var(--space-8)
+}
+
+.onlineDot_Onlfe1 {
+    background: var(--text-feedback-positive)
+}
+
+.memberDot_Onlfe1 {
+    background: var(--text-subtle)
+}
+
+.membership_Onlfe1 {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8)
+}
+
+.membershipAvatars_Onlfe1 {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: var(--space-12) calc(var(--space-16) + var(--space-4));
+    height: calc(var(--space-16) + var(--space-4))
+}
+
+.membershipGuildIcon_Onlfe1 {
+    border-radius: calc(var(--radius-sm) - 2px);
+    grid-area: 1/1
+}
+
+.memberAvatar_Onlfe1,
+.membershipGuildIcon_Onlfe1 {
+    height: calc(var(--space-16) + var(--space-4));
+    width: calc(var(--space-16) + var(--space-4))
+}
+
+.memberAvatar_Onlfe1 {
+    border-radius: var(--radius-round);
+    grid-area: 1/2
+}
+
+.completedServer_Onlfe1 {
+    padding-bottom: calc(var(--space-96) + var(--space-4))
+}
+
+.noticeServer_Onlfe1 {
+    max-height: 356px;
+    padding-bottom: calc(var(--space-96) + var(--space-16) + var(--space-4))
+}
+
+.innerGlow_Onlfe1 {
+    height: 96px;
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    -webkit-mask-image: radial-gradient(ellipse 90% 100% at 50% 0, currentColor, 50%, transparent);
+    mask-image: radial-gradient(ellipse 90% 100% at 50% 0, currentColor, 50%, transparent);
+    overflow: hidden;
+    pointer-events: none
+}
+
+.glowLift_Onlfe1 {
+    background: var(--background-mod-muted)
+}
+
+.glowArt_Onlfe1,
+.glowLift_Onlfe1 {
+    inset: 0;
+    position: absolute
+}
+
+.glowArt_Onlfe1 {
+    filter: blur(var(--space-96)) saturate(.5);
+    height: 100%;
+    mix-blend-mode: color;
+    -o-object-fit: cover;
+    object-fit: cover;
+    opacity: .45;
+    width: 100%
+}
+
+.panel_YvNkVz {
+    height: 100%;
+    overflow: hidden
+}
+
+.panel_YvNkVz>:only-child {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    isolation: isolate;
+    padding-bottom: 0;
+    position: relative
+}
+
+.panel_YvNkVz>:only-child:after,
+.panel_YvNkVz>:only-child:before {
+    bottom: 0;
+    content: "";
+    grid-area: 4/1/6/2;
+    pointer-events: none;
+    position: absolute;
+    top: -20px;
+    z-index: 1
+}
+
+.panel_YvNkVz>:only-child:before {
+    background: var(--background-surface-high);
+    inset-inline: calc(var(--space-16)*-1);
+    -webkit-mask-image: linear-gradient(transparent, currentColor 50px);
+    mask-image: linear-gradient(transparent, currentColor 50px)
+}
+
+.panel_YvNkVz>:only-child:after {
+    background: var(--background-base-lower);
+    inset-inline: calc(var(--space-24)*-1);
+    -webkit-mask-image: linear-gradient(transparent min(30px, 100%), currentColor min(132px, 100%));
+    mask-image: linear-gradient(transparent min(30px, 100%), currentColor min(132px, 100%))
+}
+
+.panel_YvNkVz>:only-child:has(.notice_YvNkVz):after,
+.panel_YvNkVz>:only-child:has(.notice_YvNkVz):before {
+    top: calc(var(--space-12)*-1)
+}
+
+.content_YvNkVz {
+    --custom-quest-server-card-overlap: calc(var(--space-96) + var(--space-48) + var(--space-4));
+    align-self: end;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    grid-area: 3/1;
+    height: 100%;
+    justify-content: flex-end;
+    margin: 0 calc(var(--space-16)*-1);
+    max-height: 260px;
+    min-height: 0;
+    padding-bottom: var(--space-20);
+    position: relative;
+    z-index: 0
+}
+
+.content_YvNkVz>:only-child {
+    flex-shrink: 0;
+    margin-bottom: calc(var(--custom-quest-server-card-overlap)*-1);
+    margin-top: auto;
+    max-height: none
+}
+
+.content_YvNkVz~:last-child,
+.notice_YvNkVz {
+    margin-top: 0;
+    position: relative;
+    z-index: 2
+}
+
+.content_YvNkVz~:last-child {
+    grid-area: 5/1;
+    padding-bottom: var(--space-24)
+}
+
+.completedContent_YvNkVz {
+    --custom-quest-server-card-overlap: calc(var(--space-96) + var(--space-4));
+    max-height: 340px
+}
+
+.noticeContent_YvNkVz {
+    padding-bottom: var(--space-8)
+}
+
+.notice_YvNkVz {
+    border-top: 1px solid var(--border-subtle);
+    grid-area: 4/1;
+    padding-block: var(--space-8)
+}
+
+/*# sourceMappingURL=3b6f0e3dc0edf197.css.map*/

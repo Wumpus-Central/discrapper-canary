@@ -1,0 +1,23 @@
+.contentContainer_Q7Cp1t {
+    display: flex;
+    flex-direction: column;
+    height: 100%
+}
+
+.previewContainer_Q7Cp1t {
+    align-content: center;
+    flex: 1;
+    justify-items: center
+}
+
+.copyContainer_Q7Cp1t {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px
+}
+
+.heading_Q7Cp1t {
+    margin-bottom: 4px
+}
+
+/*# sourceMappingURL=2c5ecd387db31d8f.css.map*/

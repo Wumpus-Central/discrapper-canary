@@ -318,20 +318,20 @@ function eJ(e) {
     });
 }
 var e0 = n(613412),
-    e1 = n(164636),
-    e3 = n(139286),
+    e3 = n(164636),
+    e1 = n(139286),
     e6 = n(727419),
     e8 = n(792996),
     e5 = n(330766);
 function e7(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e,
-        l = (0, e1.bG)([H.A, em.default], () => {
+        l = (0, e3.bG)([H.A, em.default], () => {
             let e = em.default.getCurrentUser(),
                 n = H.A.getGuild(t);
             return null != n && (0, eE.bM)(n, e);
         });
     return (
-        (0, e3.A)({
+        (0, e1.A)({
             type: e0.ImpressionTypes.POPOUT,
             name: e0.ImpressionNames.ENABLE_CREATOR_MONETIZATION_GUILD_HEADER_UPSELL,
             properties: { guild_id: t, is_owner: l },
@@ -787,8 +787,8 @@ var tK = n(503698),
     t$ = n(104171),
     tJ = n(47167),
     t0 = n(713654),
-    t1 = n(976860),
-    t3 = n(129095),
+    t3 = n(976860),
+    t1 = n(129095),
     t6 = n(110618),
     t8 = n(46653),
     t5 = n(309010),
@@ -1056,7 +1056,7 @@ function nE(e) {
             text: n,
             fullWidth: !0,
             onClick: function () {
-                null != t && null != t.getGuildId() && ((0, t3.av)(t), (0, t1.uh)(t.getGuildId(), t.id));
+                null != t && null != t.getGuildId() && ((0, t1.av)(t), (0, t3.uh)(t.getGuildId(), t.id));
             },
         }),
     });
@@ -1482,10 +1482,10 @@ let nZ = new nQ(m.h),
     ],
     nJ = n$.map((e) => e.store).filter(t2.Vq),
     n0 = new Set([o.M.CHANNEL_NOTICE_PREMIUM_GUILD_SUBSCRIPTION, o.M.CHANNEL_NOTICE_GUILD_BANNER]);
-function n1(e) {
+function n3(e) {
     e.stopPropagation();
 }
-let n3 = [];
+let n1 = [];
 function n6(e) {
     var t, n;
     let i,
@@ -1509,7 +1509,7 @@ function n6(e) {
             (c = d && u),
             l.useMemo(() => {
                 let e = [];
-                return (c && e.push(o.M.GAME_CLAIM_COACHMARK), e.length > 0 ? e : n3);
+                return (c && e.push(o.M.GAME_CLAIM_COACHMARK), e.length > 0 ? e : n1);
             }, [c])),
         [g, I] = (0, q.ww)(m, A.id, el.m.CHANNEL_NOTICES, !0),
         C = null != g,
@@ -1556,7 +1556,7 @@ function n6(e) {
                     return null;
             }
         })();
-    return null == b ? null : (0, s.jsx)("div", { onContextMenu: n1, children: b });
+    return null == b ? null : (0, s.jsx)("div", { onContextMenu: n3, children: b });
 }
 let n8 = function (e) {
     let { guild: t } = e;
@@ -1824,7 +1824,8 @@ class ii extends l.PureComponent {
                     n.e(179301),
                     n.e(918347),
                     n.e(689521),
-                    n.e(10886),
+                    n.e(942305),
+                    n.e(147637),
                     n.e(84993),
                     n.e(592268),
                     n.e(374962),
@@ -1973,13 +1974,14 @@ class ii extends l.PureComponent {
                     n.e(282833),
                     n.e(393766),
                     n.e(21921),
-                    n.e(391763),
                     n.e(811310),
+                    n.e(391763),
                     n.e(676418),
                     n.e(838090),
                     n.e(844780),
                     n.e(763096),
                     n.e(362274),
+                    n.e(857467),
                     n.e(331549),
                     n.e(570849),
                     n.e(45072),
@@ -1992,18 +1994,18 @@ class ii extends l.PureComponent {
                     n.e(166495),
                     n.e(357688),
                     n.e(308555),
-                    n.e(857467),
+                    n.e(885434),
                     n.e(599201),
                     n.e(41250),
                     n.e(508371),
                     n.e(571210),
-                    n.e(885434),
+                    n.e(344502),
                     n.e(554241),
+                    n.e(836863),
                     n.e(179049),
                     n.e(132737),
-                    n.e(344502),
+                    n.e(470068),
                     n.e(146070),
-                    n.e(836863),
                     n.e(854622),
                     n.e(629482),
                     n.e(590365),
@@ -2011,9 +2013,9 @@ class ii extends l.PureComponent {
                     n.e(37977),
                     n.e(600607),
                     n.e(136149),
-                    n.e(470068),
                     n.e(817989),
                     n.e(88599),
+                    n.e(203589),
                     n.e(147626),
                     n.e(647177),
                     n.e(613867),
@@ -2027,16 +2029,17 @@ class ii extends l.PureComponent {
                     n.e(787813),
                     n.e(437065),
                     n.e(891585),
-                    n.e(203589),
                     n.e(382465),
                     n.e(294857),
                     n.e(15481),
                     n.e(952548),
                     n.e(893917),
+                    n.e(491793),
                     n.e(631358),
                     n.e(335395),
                     n.e(636373),
                     n.e(882777),
+                    n.e(214285),
                     n.e(945413),
                     n.e(402026),
                     n.e(163235),
@@ -2046,7 +2049,6 @@ class ii extends l.PureComponent {
                     n.e(124791),
                     n.e(648344),
                     n.e(170104),
-                    n.e(491793),
                     n.e(889638),
                     n.e(553984),
                     n.e(902564),
@@ -2054,7 +2056,6 @@ class ii extends l.PureComponent {
                     n.e(265914),
                     n.e(704727),
                     n.e(374916),
-                    n.e(214285),
                     n.e(248330),
                     n.e(803332),
                     n.e(373004),
@@ -2713,7 +2714,7 @@ function is(e) {
             o.M.EXPIRING_POWERUP_COACHMARK,
         ]),
         e0 = (0, eR.Dq)(O) && !eJ,
-        e1 = (function (e) {
+        e3 = (function (e) {
             let t = (0, es.uF)(ei.oW.GUILD_HEADER_COACHMARK),
                 n = t?.surface,
                 i = null != e && !(0, $.ai)(e),
@@ -2728,7 +2729,7 @@ function is(e) {
                 markAsDismissed: l,
             };
         })(e0 ? null : R),
-        [e3, e6] = (0, q.kn)(e0 ? [] : e$, { groupName: el.m.GUILD_HEADER_TOOLTIPS }),
+        [e1, e6] = (0, q.kn)(e0 ? [] : e$, { groupName: el.m.GUILD_HEADER_TOOLTIPS }),
         [e8, e5] = (0, ex.vB)(eK && !1 === eB && !(0, $.ai)(R) && !e0, el.m.GUILD_HEADER_TOOLTIPS),
         [e7, e2] = (0, q.D8)(
             eQ && !e0 ? o.M.BOOST_TO_UNLOCK_COACHMARK : null,
@@ -2744,14 +2745,14 @@ function is(e) {
         ),
         te = l.useMemo(
             () =>
-                e1.shouldShow && null != e1.marketingComponent
+                e3.shouldShow && null != e3.marketingComponent
                     ? {
                           contentType: o.M.GUILD_HEADER_COACHMARK,
-                          data: { marketingComponent: e1.marketingComponent },
-                          markAsDismissed: e1.markAsDismissed,
+                          data: { marketingComponent: e3.marketingComponent },
+                          markAsDismissed: e3.markAsDismissed,
                       }
-                    : null != e3
-                      ? { contentType: e3, data: null, markAsDismissed: e6 }
+                    : null != e1
+                      ? { contentType: e1, data: null, markAsDismissed: e6 }
                       : e8 === o.M.GAME_SERVER_NEW_GAMES_COACHMARK
                         ? { contentType: e8, data: null, markAsDismissed: e5 }
                         : e7 === o.M.BOOST_TO_UNLOCK_COACHMARK && null != ez
@@ -2759,7 +2760,7 @@ function is(e) {
                           : e4 === o.M.EXPIRING_POWERUP_COACHMARK && null != eZ
                             ? { contentType: e4, data: { featuredExpiringPowerup: eZ }, markAsDismissed: e9 }
                             : null,
-            [e1.shouldShow, e1.marketingComponent, e1.markAsDismissed, e3, e8, e7, e4, ez, eZ, e6, e5, e2, e9],
+            [e3.shouldShow, e3.marketingComponent, e3.markAsDismissed, e1, e8, e7, e4, ez, eZ, e6, e5, e2, e9],
         );
     return (0, s.jsx)(ii, {
         guildId: R,

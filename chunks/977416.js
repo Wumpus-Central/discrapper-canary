@@ -8,6 +8,9 @@ n.d(
         Ic: function (e) {
             return i(e.config);
         },
+        bC: function (e) {
+            return new Date(e.config.rewardsConfig.rewardsExpireAt).valueOf() <= Date.now();
+        },
         kd: i,
         v1: function (e) {
             let t = null,

@@ -1,7 +1,7 @@
 var s,
     i,
-    o = n(412703),
-    r = n(859799),
+    r = n(412703),
+    o = n(859799),
     a = n(710969),
     l = n(977416),
     u = n(792620),
@@ -47,14 +47,28 @@ n.d(
             let e = t.userStatus?.enrolledAt != null,
                 n = t.userStatus?.completedAt != null,
                 s = t.userStatus?.claimedAt != null,
-                i = (0, r.fc)(t).percentComplete > 0;
-            return (0, l.Ic)(t) ? (s ? 7 : (0, a.if)(t) && n ? 6 : 5) : s ? 4 : e && n ? 3 : e && i ? 2 : +!!e;
+                i = (0, o.fc)(t).percentComplete > 0;
+            return (0, l.Ic)(t)
+                ? s
+                    ? 7
+                    : e && !n && (0, u.Hi)(t) && !(0, l.bC)(t)
+                      ? 1
+                      : (0, a.if)(t) && n
+                        ? 6
+                        : 5
+                : s
+                  ? 4
+                  : e && n
+                    ? 3
+                    : e && i
+                      ? 2
+                      : +!!e;
         },
         UA: c,
         V3: C,
         b2: d,
         cc: function (t) {
-            return (0, u.IO)(t) ? o.n.WATCH_VIDEO : Object.values(t.config.taskConfigV2.tasks)[0].type;
+            return (0, u.IO)(t) ? r.n.WATCH_VIDEO : Object.values(t.config.taskConfigV2.tasks)[0].type;
         },
         wX: function (t) {
             let e = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "primary";

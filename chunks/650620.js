@@ -17,9 +17,9 @@ n.d(
                         (u &&
                             (0, a.L3)(i, async () => {
                                 let { default: i } = await Promise.all([
+                                    n.e(123216),
                                     n.e(592028),
                                     n.e(425906),
-                                    n.e(123216),
                                     n.e(182408),
                                     n.e(542822),
                                 ]).then(n.bind(n, 179589));
