@@ -7807,13 +7807,8 @@ function uk(e) {
         { shouldLogExposure: x } = (0, sh.A)(t),
         { primaryColor: A } = (0, sC.E)(),
         I = null != A ? "neutral" : "primary",
-        v = l.useRef(!1),
-        j = u.some((e) => !0 === e.showNewContentDot);
-    l.useEffect(() => {
-        j && !v.current && ((v.current = !0), h({ action: "VIEW_NEW_CONTENT_TAB_BADGE" }));
-    }, [j, h]);
-    let [b, y] = l.useState(() => (u.find((e) => e.section === g) ?? u[0]).section),
-        C = (function (e) {
+        [v, j] = l.useState(() => (u.find((e) => e.section === g) ?? u[0]).section),
+        b = (function (e) {
             let { user: t, currentUser: n, displayProfile: i, guildId: l, items: r } = e,
                 {
                     isFetching: s,
@@ -7844,11 +7839,17 @@ function uk(e) {
                       !u)
             );
         })({ user: t, currentUser: n, displayProfile: r, guildId: s, items: u }),
-        [E, S] = l.useState(!1);
-    !E && null != C && (S(!0), null == g && C && y(tn.RP.WISHLIST));
-    let N = u.find((e) => e.section === b) ?? u[0];
+        [y, C] = l.useState(!1);
+    !y && null != b && (C(!0), null == g && b && j(tn.RP.WISHLIST));
+    let E = u.find((e) => e.section === v) ?? u[0];
+    E.section !== v && j(E.section);
+    let S = u.filter((e) => !0 === e.showNewContentDot && e.section !== E.section).map((e) => e.section),
+        N = S.length > 0,
+        k = l.useRef(!1);
     return (
-        N.section !== b && y(N.section),
+        l.useEffect(() => {
+            N && !k.current && ((k.current = !0), h({ action: "VIEW_NEW_CONTENT_TAB_BADGE" }));
+        }, [N, h]),
         (0, i.jsxs)("div", {
             className: sV.kL,
             children: [
@@ -7861,39 +7862,35 @@ function uk(e) {
                     children: (0, i.jsx)(sm.V, {
                         type: "top",
                         look: "custom",
-                        selectedItem: N.section,
+                        selectedItem: E.section,
                         onItemSelect: function (e) {
-                            rV.A.hasUnsavedChanges() && N.section === tn.RP.WIDGETS
+                            rV.A.hasUnsavedChanges() && E.section === tn.RP.WIDGETS
                                 ? (0, nQ.VQ)()
-                                : (h({ action: "PRESS_SECTION", section: e }), y(e), S(!0));
+                                : (h({ action: "PRESS_SECTION", section: e }), j(e), C(!0));
                         },
-                        children: u.map((e) =>
-                            (0, i.jsxs)(
+                        children: u.map((e) => {
+                            let t = S.includes(e.section);
+                            return (0, i.jsxs)(
                                 sm.V.Item,
                                 {
                                     className: sV.YU,
                                     id: e.section,
-                                    "aria-label":
-                                        !0 === e.showNewContentDot
-                                            ? eW.intl.formatToPlainString(eW.t.c4JwHL, { tabName: e.text })
-                                            : e.text,
-                                    children: [
-                                        e.text,
-                                        !0 === e.showNewContentDot &&
-                                            (0, i.jsx)(sf.N, { variant: I, className: sV.Pf }),
-                                    ],
+                                    "aria-label": t
+                                        ? eW.intl.formatToPlainString(eW.t.c4JwHL, { tabName: e.text })
+                                        : e.text,
+                                    children: [e.text, t && (0, i.jsx)(sf.N, { variant: I, className: sV.Pf })],
                                 },
                                 e.section,
-                            ),
-                        ),
+                            );
+                        }),
                     }),
                 }),
                 (0, i.jsx)(sm.V.Panel, {
-                    id: N.section,
-                    "aria-label": N.text,
+                    id: E.section,
+                    "aria-label": E.text,
                     className: sV.NM,
                     children: (0, i.jsx)(f.F, {
-                        component: (0, i.jsx)(m.A, { children: (0, i.jsx)(f.H, { children: N.text }) }),
+                        component: (0, i.jsx)(m.A, { children: (0, i.jsx)(f.H, { children: E.text }) }),
                         children: (0, i.jsx)(uN, {
                             user: t,
                             currentUser: n,
@@ -7901,7 +7898,7 @@ function uk(e) {
                             guildId: s,
                             channelId: o,
                             modalKey: d,
-                            section: N.section,
+                            section: E.section,
                             onClose: p,
                         }),
                     }),
