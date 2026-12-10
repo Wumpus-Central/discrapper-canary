@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    a = t(554146),
-    r = t(621956),
+    r = t(554146),
+    a = t(621956),
     o = t(265872),
     c = t(442433),
     u = t(688810),
@@ -11,236 +11,229 @@ var i = t(477900),
     h = t(263775),
     m = t(160761),
     g = t(421773),
-    C = t(600597),
-    x = t(209932),
-    p = t(458976),
-    f = t(123741),
-    E = t(258204),
-    I = t(674168),
-    j = t(406559),
-    v = t(987933),
-    N = t(714736),
-    _ = t(829834),
-    T = t(662080),
-    S = t(700046),
-    b = t(173660),
-    y = t(120246),
-    O = t(24898),
-    R = t(607567),
-    D = t(246356),
-    M = t(693409),
-    P = t(49999);
+    C = t(209932),
+    x = t(458976),
+    p = t(123741),
+    f = t(258204),
+    E = t(674168),
+    I = t(406559),
+    j = t(987933),
+    v = t(714736),
+    N = t(829834),
+    _ = t(662080),
+    T = t(700046),
+    S = t(173660),
+    b = t(120246),
+    y = t(24898),
+    O = t(607567),
+    R = t(246356),
+    D = t(693409),
+    M = t(49999);
 t(980504);
-var L = t(376086),
-    G = t(792996),
-    k = t(772998);
+var P = t(376086),
+    L = t(792996),
+    G = t(772998);
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { channel: n, themeable: U, whichPopoutIsOpen: V, setWhichPopoutIsOpen: B, idle: w } = e,
-                { parentAnalyticsLocation: H } = (0, u.Ay)(),
+            let { channel: n, themeable: k, whichPopoutIsOpen: U, setWhichPopoutIsOpen: V, idle: B } = e,
+                { parentAnalyticsLocation: w } = (0, u.Ay)(),
                 {
-                    Component: K,
-                    play: Y,
-                    events: { onMouseEnter: F, onMouseLeave: z },
-                } = (0, r.E)(),
-                X = n.getGuildId(),
-                { mute: q, suppress: J } = (0, b.A)(n),
-                Q = (0, s.bG)([O.Ay], () => O.Ay.isDeaf()),
-                W = q || J || Q,
-                $ = (0, p.VE)({ isSoundboardButtonDisabled: W }),
-                [Z, ee] = (0, m.DP)($),
-                { analyticsLocations: en } = (0, u.Ay)(),
-                et = (0, E.t)(X) && !W,
-                ei = (0, s.bG)([x.A], () => x.A.getPremiumSounds().length),
-                el = !W && ei > 0,
-                { placement: es } = f.fe.useConfig(
+                    Component: H,
+                    play: K,
+                    events: { onMouseEnter: Y, onMouseLeave: F },
+                } = (0, a.E)(),
+                z = n.getGuildId(),
+                { mute: X, suppress: q } = (0, S.A)(n),
+                J = (0, s.bG)([y.Ay], () => y.Ay.isDeaf()),
+                Q = X || q || J,
+                W = (0, x.VE)({ isSoundboardButtonDisabled: Q }),
+                [$, Z] = (0, m.DP)(W),
+                { analyticsLocations: ee } = (0, u.Ay)(),
+                en = (0, f.t)(z) && !Q,
+                et = (0, s.bG)([C.A], () => C.A.getPremiumSounds().length),
+                ei = !Q && et > 0,
+                { placement: el } = p.fe.useConfig(
                     { location: "ActionBarSoundboardButton" },
-                    { autoTrackExposure: !W },
+                    { autoTrackExposure: !Q },
                 ),
-                ea = (0, f.oI)(es, f.XQ.ACTION_BAR),
-                [er, eo] = (0, h.kn)(el && ea ? [a.M.DEFAULT_NITRO_SOUNDS_COACHMARK] : [], { bypassAutoDismiss: !0 }),
-                ec = er === a.M.DEFAULT_NITRO_SOUNDS_COACHMARK,
-                [eu, ed] = l.useState(!1),
-                { showQuickAccess: eA } = (0, C.j)("ActionBarSoundboardButton"),
-                eh = (0, f.oI)(es, f.XQ.QUICK_ACCESS_TAKEOVER),
-                em = el && eh && eA,
-                [eg, eC] = (0, h.kn)(em ? [a.M.DEFAULT_NITRO_SOUNDS_SUGGESTED_POPOVER] : [], { bypassAutoDismiss: !0 }),
-                ex = null != eg,
-                ep = ec || ex,
-                ef = l.useCallback(
+                es = (0, p.oI)(el, p.XQ.ACTION_BAR),
+                [er, ea] = (0, h.kn)(ei && es ? [r.M.DEFAULT_NITRO_SOUNDS_COACHMARK] : [], { bypassAutoDismiss: !0 }),
+                eo = er === r.M.DEFAULT_NITRO_SOUNDS_COACHMARK,
+                [ec, eu] = l.useState(!1),
+                ed = (0, p.oI)(el, p.XQ.QUICK_ACCESS_TAKEOVER),
+                [eA, eh] = (0, h.kn)(ei && ed ? [r.M.DEFAULT_NITRO_SOUNDS_SUGGESTED_POPOVER] : [], {
+                    bypassAutoDismiss: !0,
+                }),
+                em = null != eA,
+                eg = eo || em,
+                eC = l.useCallback(
                     (e) =>
                         (0, i.jsxs)("span", {
-                            className: k.P,
+                            className: G.P,
                             children: [
-                                ep &&
+                                eg &&
                                     (0, i.jsx)("span", {
-                                        className: k.o,
+                                        className: G.o,
                                         "data-testid": "nitro-glow",
                                         "aria-hidden": !0,
                                     }),
-                                (0, i.jsx)(_.A, { showDot: et || ep, children: (0, i.jsx)(K, { ...e }) }),
+                                (0, i.jsx)(N.A, { showDot: en || eg, children: (0, i.jsx)(H, { ...e }) }),
                             ],
                         }),
-                    [K, et, ep],
+                    [H, en, eg],
                 ),
-                [eE, eI] = l.useState(eA),
-                ej = l.useCallback(
-                    (e) => {
-                        eA && eI(e);
-                    },
-                    [eA],
-                ),
-                ev = l.useCallback(() => ej(!1), [ej]),
-                eN = ex && eE,
-                { enabled: e_ } = (0, N.W)(X ?? "0", "ActionBarSoundboardButton"),
-                { isHovered: eT, setIsHovered: eS, onMouseEnter: eb, onMouseLeave: ey } = (0, g.A)(200, 300),
-                eO = l.useMemo(() => (eT && (V === L.P.SOUNDBOARD || null == V)) || V === L.P.SOUNDBOARD, [eT, V]);
-            function eR() {
-                return q
-                    ? G.intl.string(G.t["Ox4/zU"])
-                    : J
-                      ? G.intl.string(G.t["+YBKYI"])
-                      : Q
-                        ? G.intl.string(G.t.X1lQli)
-                        : G.intl.string(G.t["6EJvHt"]);
+                [ex, ep] = l.useState(!0),
+                ef = l.useCallback(() => ep(!1), []),
+                eE = em && ex,
+                { enabled: eI } = (0, v.W)(z ?? "0", "ActionBarSoundboardButton"),
+                { isHovered: ej, setIsHovered: ev, onMouseEnter: eN, onMouseLeave: e_ } = (0, g.A)(200, 300),
+                eT = l.useMemo(() => (ej && (U === P.P.SOUNDBOARD || null == U)) || U === P.P.SOUNDBOARD, [ej, U]);
+            function eS() {
+                return X
+                    ? L.intl.string(L.t["Ox4/zU"])
+                    : q
+                      ? L.intl.string(L.t["+YBKYI"])
+                      : J
+                        ? L.intl.string(L.t.X1lQli)
+                        : L.intl.string(L.t["6EJvHt"]);
             }
-            function eD(e) {
+            function eb(e) {
                 (0, c.L3)(e, async () => {
                     let { default: e } = await t.e(702894).then(t.bind(t, 507773));
                     return (n) =>
                         (0, i.jsx)(e, {
-                            guildId: X ?? void 0,
-                            sourceAnalyticsLocations: en,
+                            guildId: z ?? void 0,
+                            sourceAnalyticsLocations: ee,
                             ...n,
-                            onInteraction: (0, A.s)("SoundboardContextMenu", H),
+                            onInteraction: (0, A.s)("SoundboardContextMenu", w),
                         });
                 });
             }
-            function eM() {
-                (Y(), null != V && eb(), eE && ev(), B?.(L.P.SOUNDBOARD));
+            function ey() {
+                (K(), null != U && eN(), ex && ef(), V?.(P.P.SOUNDBOARD));
             }
-            function eP() {
-                (ed(!0), eM());
+            function eO() {
+                (eu(!0), ey());
             }
-            function eL() {
-                (eC(P.i.TAKE_ACTION), eP());
+            function eR() {
+                (eh(M.i.TAKE_ACTION), eO());
             }
-            function eG() {
-                ((0, d.XJ)(H, d.OP.SOUNDBOARD),
-                    ex && eC(P.i.USER_DISMISS),
-                    V === L.P.SOUNDBOARD ? (B?.(void 0), ey()) : eM());
+            function eD() {
+                ((0, d.XJ)(w, d.OP.SOUNDBOARD),
+                    em && eh(M.i.USER_DISMISS),
+                    U === P.P.SOUNDBOARD ? (V?.(void 0), e_()) : ey());
             }
             (l.useEffect(() => {
-                eO || eE || ej(!0);
-            }, [eO, eE, ej]),
+                eT || ex || ep(!0);
+            }, [eT, ex]),
                 l.useEffect(() => {
-                    eO || ed(!1);
-                }, [eO]));
-            let ek = l.useCallback(() => {
-                    null == V && B?.(L.P.SOUNDBOARD);
-                }, [V, B]),
-                eU = l.useRef(null),
-                { usersInChannel: eV } = (0, s.cf)(
-                    [R.Ay],
-                    () => ({ usersInChannel: R.Ay.countVoiceStatesForChannel(n.id) }),
+                    eT || eu(!1);
+                }, [eT]));
+            let eM = l.useCallback(() => {
+                    null == U && V?.(P.P.SOUNDBOARD);
+                }, [U, V]),
+                eP = l.useRef(null),
+                { usersInChannel: eL } = (0, s.cf)(
+                    [O.Ay],
+                    () => ({ usersInChannel: O.Ay.countVoiceStatesForChannel(n.id) }),
                     [n],
                 ),
-                [eB, ew] = l.useState(!1);
+                [eG, ek] = l.useState(!1);
             return (
                 l.useEffect(() => {
-                    let e = eV >= 2 && !W && null == V;
-                    if (w || !e) return void ew(!1);
-                    let n = setTimeout(() => ew(!0), 300);
+                    let e = eL >= 2 && !Q && null == U;
+                    if (B || !e) return void ek(!1);
+                    let n = setTimeout(() => ek(!0), 300);
                     return () => clearTimeout(n);
-                }, [w, W, eV, V]),
+                }, [B, Q, eL, U]),
                 (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)(o.Y, {
-                            targetElementRef: eU,
-                            shouldShow: eO,
+                            targetElementRef: eP,
+                            shouldShow: eT,
                             animation: o.Y.Animation.FADE,
                             animationPosition: "top",
                             position: "top",
                             align: "center",
                             spacing: 16,
                             onRequestClose: () => {
-                                (eN && eC(P.i.USER_DISMISS), eS(!1), B?.(void 0));
+                                (eE && eh(M.i.USER_DISMISS), ev(!1), V?.(void 0));
                             },
                             renderPopout: (e) => {
                                 let { closePopout: t } = e;
-                                return W
+                                return Q
                                     ? null
-                                    : (0, i.jsx)(D.A, {
+                                    : (0, i.jsx)(R.A, {
                                           children: (0, i.jsx)("div", {
-                                              onMouseEnter: eb,
-                                              onMouseLeave: ey,
-                                              onMouseDown: ek,
-                                              children: eE
-                                                  ? (0, i.jsx)(T.A, {
+                                              onMouseEnter: eN,
+                                              onMouseLeave: e_,
+                                              onMouseDown: eM,
+                                              children: ex
+                                                  ? (0, i.jsx)(_.A, {
                                                         channel: n,
-                                                        guildId: X,
-                                                        openFullPicker: ev,
+                                                        guildId: z,
+                                                        openFullPicker: ef,
                                                         onClose: t,
                                                         analyticsSource: "action bar button",
-                                                        showEchoes: e_,
-                                                        onNitroSoundsTakeoverViewClick: ex ? eL : void 0,
+                                                        showEchoes: eI,
+                                                        onNitroSoundsTakeoverViewClick: em ? eR : void 0,
                                                     })
-                                                  : (0, i.jsx)(S.A, {
-                                                        guildId: X,
+                                                  : (0, i.jsx)(T.A, {
+                                                        guildId: z,
                                                         channel: n,
                                                         onClose: t,
                                                         gridNotice:
-                                                            Z === a.M.CUSTOM_CALL_SOUNDS_PICKER_UPSELL &&
-                                                            (0, i.jsx)(I.m, { onClose: t, markAsDismissed: ee }),
+                                                            $ === r.M.CUSTOM_CALL_SOUNDS_PICKER_UPSELL &&
+                                                            (0, i.jsx)(E.m, { onClose: t, markAsDismissed: Z }),
                                                         analyticsSource: "action bar button",
-                                                        showEchoes: e_,
-                                                        opensAtNitroSoundsSection: eu,
+                                                        showEchoes: eI,
+                                                        opensAtNitroSoundsSection: ec,
                                                     }),
                                           }),
                                       });
                             },
                             children: () =>
-                                (0, i.jsx)(M.l, {
-                                    ref: eU,
+                                (0, i.jsx)(D.l, {
+                                    ref: eP,
                                     isTrayButton: !0,
-                                    themeable: U,
-                                    label: eR(),
-                                    "aria-label": et ? G.intl.string(G.t.D923q4) : eR(),
-                                    iconComponent: ef,
-                                    disabled: W,
-                                    onContextMenu: eD,
-                                    onClick: eG,
+                                    themeable: k,
+                                    label: eS(),
+                                    "aria-label": en ? L.intl.string(L.t.D923q4) : eS(),
+                                    iconComponent: eC,
+                                    disabled: Q,
+                                    onContextMenu: eb,
+                                    onClick: eD,
                                     onMouseEnter: (e) => {
-                                        F();
+                                        Y();
                                         let n = "focus" === e.type,
-                                            t = !ec;
-                                        !n && t && eb();
+                                            t = !eo;
+                                        !n && t && eN();
                                     },
                                     onMouseLeave: () => {
-                                        null == V && (ey(), z());
+                                        null == U && (e_(), F());
                                     },
-                                    isActive: eT || V === L.P.SOUNDBOARD,
-                                    color: eT || V === L.P.SOUNDBOARD ? "primaryDark" : void 0,
+                                    isActive: ej || U === P.P.SOUNDBOARD,
+                                    color: ej || U === P.P.SOUNDBOARD ? "primaryDark" : void 0,
                                 }),
                         }),
-                        !eO && null != X && e_ ? (0, i.jsx)(y.A, { guildId: X, channelId: n.id }) : null,
-                        ec &&
-                            (0, i.jsx)(j.A, {
-                                markAsDismissed: eo,
-                                targetElementRef: eU,
-                                premiumSoundCount: ei,
-                                isSuppressed: eO,
-                                onTryItOut: eP,
+                        !eT && null != z && eI ? (0, i.jsx)(b.A, { guildId: z, channelId: n.id }) : null,
+                        eo &&
+                            (0, i.jsx)(I.A, {
+                                markAsDismissed: ea,
+                                targetElementRef: eP,
+                                premiumSoundCount: et,
+                                isSuppressed: eT,
+                                onTryItOut: eO,
                             }),
-                        eB &&
-                            !ep &&
-                            (0, i.jsx)(v.A, {
-                                targetElementRef: eU,
-                                openSoundboardPicker: eM,
-                                shouldShowSoundboardPicker: eO,
+                        eG &&
+                            !eg &&
+                            (0, i.jsx)(j.A, {
+                                targetElementRef: eP,
+                                openSoundboardPicker: ey,
+                                shouldShowSoundboardPicker: eT,
                             }),
                     ],
                 })
