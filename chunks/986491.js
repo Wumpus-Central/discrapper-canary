@@ -14,7 +14,7 @@ var i = n(503698),
     g = n(287809),
     f = n(129230),
     h = n(834708),
-    A = n(154486);
+    A = n(686124);
 let x = (0, n(945810).mj)({
     name: "2026-10-hd-streaming-contextual-referrals",
     kind: "user",
@@ -37,7 +37,7 @@ function b(e) {
 }
 function S(e) {
     let { streamer: t, idle: n } = e;
-    return (0, A.p)(t.id) ? (0, l.jsx)(y, { recipient: t, idle: n }) : null;
+    return (0, A.A)([t.id]) ? (0, l.jsx)(y, { recipient: t, idle: n }) : null;
 }
 function y(e) {
     let { recipient: t, idle: i } = e,
