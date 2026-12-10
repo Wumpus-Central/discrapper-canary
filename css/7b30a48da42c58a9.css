@@ -27,28 +27,30 @@
     padding-inline-end: var(--space-12)
 }
 
-header.headerCollapsed_62dgo7 {
+section>.headerCollapsed_62dgo7 {
     border-bottom: none;
     border-radius: var(--radius-md)
 }
 
 .trailing_62dgo7 {
+    align-items: center;
+    display: flex;
     gap: var(--space-4)
 }
 
-.toggle_62dgo7,
-.trailing_62dgo7 {
-    align-items: center;
-    display: flex
+.headerToggle_62dgo7 {
+    cursor: pointer
 }
 
-.toggle_62dgo7 {
-    border-radius: var(--radius-xs);
-    color: var(--icon-muted);
-    justify-content: center
+.headerToggle_62dgo7:hover {
+    background: var(--background-mod-strong)
 }
 
-.toggle_62dgo7:hover {
+.headerChevron_62dgo7 {
+    color: var(--icon-muted)
+}
+
+.headerToggle_62dgo7:hover .headerChevron_62dgo7 {
     color: var(--icon-strong)
 }
 
@@ -530,4 +532,4 @@ header.headerCollapsed_62dgo7 {
     padding: var(--space-12)
 }
 
-/*# sourceMappingURL=5a3a7912b2aa04c6.css.map*/
+/*# sourceMappingURL=7b30a48da42c58a9.css.map*/

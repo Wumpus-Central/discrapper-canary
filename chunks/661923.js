@@ -1819,18 +1819,21 @@ var nD = n(104317),
     nB = n(320448),
     nK = n(138212);
 function nW(e) {
-    let { title: t, trailing: n, children: l, className: r, headerClassName: a, ...s } = e;
+    let { title: t, trailing: n, children: l, className: r, headerClassName: a, headerButtonProps: s, ...u } = e,
+        c = o()(nK.wx, null != n && nK.o5, a),
+        d = (0, i.jsxs)(i.Fragment, {
+            children: [
+                (0, i.jsx)(p.E, { tag: "span", variant: "body-sm/medium", color: "text-subtle", children: t }),
+                n,
+            ],
+        });
     return (0, i.jsxs)("section", {
         className: o()(nK.Nr, r),
-        ...s,
+        ...u,
         children: [
-            (0, i.jsxs)("header", {
-                className: o()(nK.wx, null != n && nK.o5, a),
-                children: [
-                    (0, i.jsx)(p.E, { tag: "span", variant: "body-sm/medium", color: "text-subtle", children: t }),
-                    n,
-                ],
-            }),
+            null != s
+                ? (0, i.jsx)(tl.D, { className: c, ...s, children: d })
+                : (0, i.jsx)("header", { className: c, children: d }),
             l,
         ],
     });
@@ -1841,48 +1844,27 @@ function nV(e) {
     return (0, i.jsx)(p.E, { variant: "body-sm/medium", color: "text-subtle", tag: "span", children: t });
 }
 function nX(e) {
-    let {
-            title: t,
-            meta: n,
-            superseded: l = !1,
-            showLabel: r,
-            hideLabel: s,
-            bodyClassName: u,
-            beforeBody: c,
-            children: d,
-            ...f
-        } = e,
-        m = a.useId(),
-        [h, g] = a.useState(!l),
-        [p, x] = a.useState(l);
-    p !== l && (x(l), g(!l));
-    let v = a.useCallback(() => g((e) => !e), []),
-        b = h ? nz.ChevronSmallDownIcon : nB.ChevronSmallRightIcon,
-        j = null != n || l;
+    let { title: t, meta: n, superseded: l = !1, bodyClassName: r, beforeBody: s, children: u, ...c } = e,
+        d = a.useId(),
+        [f, m] = a.useState(!l),
+        [h, g] = a.useState(l);
+    h !== l && (g(l), m(!l));
+    let p = a.useCallback(() => m((e) => !e), []),
+        x = f ? nz.ChevronSmallDownIcon : nB.ChevronSmallRightIcon,
+        v = null != n || l;
     return (0, i.jsxs)(nW, {
-        ...f,
+        ...c,
         title: t,
-        trailing: j
+        trailing: v
             ? (0, i.jsxs)("span", {
                   className: nH.ZY,
-                  children: [
-                      n,
-                      l
-                          ? (0, i.jsx)(tl.D, {
-                                className: nH.L$,
-                                onClick: v,
-                                "aria-expanded": h,
-                                "aria-controls": m,
-                                "aria-label": h ? s : r,
-                                children: (0, i.jsx)(b, { size: "xs", color: "currentColor" }),
-                            })
-                          : null,
-                  ],
+                  children: [n, l ? (0, i.jsx)(x, { size: "xs", color: "currentColor", className: nH.vg }) : null],
               })
             : void 0,
-        headerClassName: h ? void 0 : nH.RG,
+        headerClassName: o()(l && nH.y6, !f && nH.RG),
+        headerButtonProps: l ? { onClick: p, "aria-expanded": f, "aria-controls": d } : void 0,
         "data-superseded": l ? "true" : void 0,
-        children: [c, (0, i.jsx)("div", { id: m, className: o()(nH.rf, u), hidden: !h, children: d })],
+        children: [s, (0, i.jsx)("div", { id: d, className: o()(nH.rf, r), hidden: !f, children: u })],
     });
 }
 var nY = n(883646);
@@ -2094,8 +2076,6 @@ function n1(e) {
         title: ev.intl.string(ex.default.RtzECX),
         meta: (0, i.jsx)(nV, { children: c }),
         superseded: s,
-        showLabel: ev.intl.string(ex.default.RKyN9q),
-        hideLabel: ev.intl.string(ex.default.xydHoj),
         className: nY.Nr,
         bodyClassName: nY.rf,
         beforeBody: r && !s ? (0, i.jsx)(nU.A, { role: "status", "aria-live": "polite", children: d }) : null,
@@ -6772,8 +6752,6 @@ function sS(e) {
         title: M,
         meta: P,
         superseded: k,
-        showLabel: ev.intl.string(ex.default.yD8EJS),
-        hideLabel: ev.intl.string(ex.default.nSPGNb),
         bodyClassName: sx.rf,
         "data-conjure-plan-card": !0,
         children: [
