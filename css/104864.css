@@ -15,6 +15,20 @@
     width: 16px
 }
 
+.spinner_6i1vAy {
+    height: 100%;
+    width: 100%
+}
+
+.ring_6i1vAy .spinner_6i1vAy>* {
+    height: 100%;
+    width: 100%
+}
+
+.ring_6i1vAy .spinnerArc_6i1vAy {
+    stroke: var(--icon-overlay-light)
+}
+
 .media_QsRXyC {
     background-color: var(--background-base-lowest);
     overflow: hidden;
@@ -43,4 +57,21 @@
     scale: 1.1
 }
 
-/*# sourceMappingURL=104864.c0220a27909dc254.css.map*/
+.uploadReveal_QsRXyC {
+    animation: clips-gallery-upload-reveal_QsRXyC .4s ease-out forwards;
+    inset: 0;
+    pointer-events: none;
+    position: absolute
+}
+
+@keyframes clips-gallery-upload-reveal_QsRXyC {
+    0% {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+/*# sourceMappingURL=104864.71cddfa3e1822299.css.map*/
