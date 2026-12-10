@@ -15,6 +15,8 @@ class c extends r.A {
         BILLING_USER_TRIAL_OFFER_ACKNOWLEDGED_SUCCESS: this.onOfferUpdated.bind(this),
         BILLING_REFERRAL_RESOLVE_SUCCESS: this.onOfferUpdated.bind(this),
         VIRTUAL_CURRENCY_REDEEM_SUCCESS: this.onVCRedeemed.bind(this),
+        BILLING_USER_OFFER_FETCH_SUCCESS: this.onUserOfferResponse.bind(this),
+        BILLING_USER_OFFER_TRIGGER_SUCCESS: this.onUserOfferResponse.bind(this),
     };
     stores = new Map()
         .set(a.default, this.onLocaleChanged.bind(this))
@@ -71,6 +73,16 @@ class c extends r.A {
     onVCRedeemed(e) {
         let { entitlements: t } = e;
         t.some((e) => e.type === i.z.FRACTIONAL_REDEMPTION) && (0, l.BE)(!1);
+    }
+    onUserOfferResponse(e) {
+        let { offerCreated: t } = e;
+        if (t) {
+            if (o.A.isFetchingActivePromotions) {
+                this.hasPendingSubscriptionRefetch = !0;
+                return;
+            }
+            (0, l.BE)(!1);
+        }
     }
 }
 let u = new c();

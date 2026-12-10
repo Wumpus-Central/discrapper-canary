@@ -4,8 +4,8 @@ var l = t(620632),
     u = t(826673),
     o = t(446935),
     _ = t(959165),
-    s = t(594061),
-    a = t(241572),
+    a = t(594061),
+    s = t(241572),
     f = t(129230),
     c = t(723702),
     d = t(856383),
@@ -37,7 +37,7 @@ t.d(
                     arguments.length > 2 && void 0 !== arguments[2]
                         ? arguments[2]
                         : { offerId: void 0, paymentGatewayOverride: void 0 },
-                a = arguments.length > 3 ? arguments[3] : void 0,
+                s = arguments.length > 3 ? arguments[3] : void 0,
                 c = arguments.length > 4 ? arguments[4] : void 0;
             if (r) {
                 n.h.dispatch({ type: "BILLING_USER_OFFER_FETCH_START" });
@@ -52,7 +52,7 @@ t.d(
                                     ? { payment_gateway: g, offer_id: r, allow_triggers: !0 }
                                     : { allow_triggers: !0 },
                             rejectWithError: !0,
-                            retries: null != a ? a.retries : void 0,
+                            retries: null != s ? s.retries : void 0,
                         }),
                         y = R.body.user_trial_offer ?? null,
                         F = R.body.user_discount_offer ?? null;
@@ -63,12 +63,13 @@ t.d(
                     return (
                         null == y &&
                             (0, u.k8)(i.M.NAGBAR_NOTICE_PREMIUM_TIER_TWO_TRIAL_ENDING) &&
-                            (0, s.xB)(i.M.NAGBAR_NOTICE_PREMIUM_TIER_TWO_TRIAL_ENDING),
+                            (0, a.xB)(i.M.NAGBAR_NOTICE_PREMIUM_TIER_TWO_TRIAL_ENDING),
                         n.h.dispatch({
                             type: "BILLING_USER_OFFER_FETCH_SUCCESS",
                             userTrialOffer: null == y ? null : _.A.createFromServer(y),
                             userDiscountOffer: null != F ? o.A.createFromServer(F) : null,
                             shouldTriggerOffer: R.body.should_trigger_offer ?? null,
+                            offerCreated: !0 === R.body.offer_created,
                         }),
                         !0
                     );
@@ -89,7 +90,7 @@ t.d(
             return e;
         },
         sq: function (e, r, t) {
-            if (!a.A.canTriggerUserOffer(e)) return;
+            if (!s.A.canTriggerUserOffer(e)) return;
             n.h.dispatch({ type: "BILLING_USER_OFFER_TRIGGER_ATTEMPT", triggerType: e });
             let i = t?.(),
                 u = {
@@ -97,7 +98,7 @@ t.d(
                     trigger_type: e,
                     trigger_location_stack: r,
                     trigger_metadata: JSON.stringify(i),
-                    trigger_uptime_app: a.A.getUptimeForTrigger(),
+                    trigger_uptime_app: s.A.getUptimeForTrigger(),
                 };
             l.Bo.post({ url: p.Rsh.USER_OFFER_TRIGGER, body: u, rejectWithError: !0 }).then((r) => {
                 let t = r.body,
@@ -110,6 +111,7 @@ t.d(
                     triggerSuccess: t.trigger_success,
                     userTrialOffer: null != l ? _.A.createFromServer(l) : null,
                     userDiscountOffer: null != i ? o.A.createFromServer(i) : null,
+                    offerCreated: !0 === t.offer_created,
                 });
             });
         },
