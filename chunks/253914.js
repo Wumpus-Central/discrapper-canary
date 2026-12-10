@@ -1,4 +1,4 @@
-l.d(e, { default: () => b });
+l.d(e, { default: () => M });
 var n,
     i = l(477900),
     a = l(582128),
@@ -91,7 +91,7 @@ function j(t) {
                                         null != s
                                             ? (0, i.jsx)(O.E, {
                                                   variant: "body-md/normal",
-                                                  color: "text-default",
+                                                  color: "text-subtle",
                                                   children: s,
                                               })
                                             : null,
@@ -107,8 +107,8 @@ function j(t) {
         }),
     });
 }
-var M = l(380832);
-function b(t) {
+var b = l(380832);
+function M(t) {
     let { code: e, result: l, transitionState: n, onClose: I } = t,
         A = (0, E.A)(e),
         {
@@ -272,7 +272,7 @@ function b(t) {
               transitionState: n,
               onClose: I,
               title: R,
-              graphic: { type: "image", src: M.A },
+              graphic: { type: "image", src: b.A },
               actions: P,
               children: null != p ? (0, i.jsx)(j, { rows: p }) : null,
           })
