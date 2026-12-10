@@ -11,5 +11,6 @@ e.exports = {
     N4: "coverImage_R1e_Nh",
     bl: "coverUpload_R1e_Nh",
     HF: "coverUploadLabel_R1e_Nh",
+    FG: "coverBusy_R1e_Nh",
     Fg: "fileInput_R1e_Nh",
 };

@@ -111,6 +111,10 @@
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
                     this.socket.send(JSON.stringify({ type: "publish_options", nonce: e }));
                 }
+                sendCaptureCover(e) {
+                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
+                    this.socket.send(JSON.stringify({ type: "capture_cover", nonce: e }));
+                }
                 sendPublish(e) {
                     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)

@@ -102,12 +102,21 @@
 }
 
 .coverUploadLabel_R1e_Nh {
+    gap: var(--space-4)
+}
+
+.coverBusy_R1e_Nh,
+.coverUploadLabel_R1e_Nh {
     align-items: center;
     display: flex;
-    gap: var(--space-4);
     inset: 0;
     justify-content: center;
     position: absolute
+}
+
+.coverBusy_R1e_Nh {
+    background: var(--background-scrim);
+    color: var(--icon-overlay-light)
 }
 
 .fileInput_R1e_Nh {
@@ -277,6 +286,10 @@
 
 .titleHidden_y6j2fV {
     visibility: hidden
+}
+
+.coverNotice_y6j2fV {
+    text-align: center
 }
 
 .cardWrapper_y6j2fV {
@@ -456,4 +469,4 @@
     }
 }
 
-/*# sourceMappingURL=e6daf638d0dceb7f.css.map*/
+/*# sourceMappingURL=e7b7631242a38d79.css.map*/

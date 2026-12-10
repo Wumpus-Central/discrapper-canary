@@ -101,6 +101,7 @@ let I = {
     collect_secrets: !0,
     collect_settings: !0,
     compaction: !0,
+    cover_capture: !0,
     debug_compaction_declined: !0,
     debug_compaction_report: !0,
     deploying: !0,

@@ -15,6 +15,11 @@ var r = n(73153),
     g = n(573083),
     E = n(855859),
     S = n(869018);
+let y = new Map();
+function m(e, t) {
+    let n = y.get(e);
+    null != n && (y.delete(e), clearTimeout(n.timeout), n.resolve(t));
+}
 n.d(
     t,
     {},
@@ -166,7 +171,27 @@ n.d(
                 s = new URLSearchParams({ ticket: n });
             return `${r}/agent/screenshots/${encodeURIComponent(t)}?${s}`;
         },
+        jb: function (e) {
+            let t = (0, a.KY)(e);
+            return null == t
+                ? Promise.resolve(null)
+                : (m(e, null),
+                  new Promise((n) => {
+                      let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+                          s = setTimeout(() => m(e, null), 45e3);
+                      y.set(e, { nonce: r, resolve: n, timeout: s });
+                      try {
+                          t.sendCaptureCover(r);
+                      } catch {
+                          m(e, null);
+                      }
+                  }));
+        },
         uk: {
+            cover_capture(e, t) {
+                let { projectId: n } = t;
+                y.get(n)?.nonce === e.nonce && m(n, e.ok ? (e.screenshot_id ?? null) : null);
+            },
             preview_app_published(e, t) {
                 let { projectId: n } = t,
                     r = u.Ay.getProject(n)?.preview_application_id;

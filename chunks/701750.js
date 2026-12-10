@@ -8,6 +8,7 @@ e.exports = {
     YC: "titles_y6j2fV",
     DD: "title_y6j2fV",
     pu: "titleHidden_y6j2fV",
+    UX: "coverNotice_y6j2fV",
     cW: "cardWrapper_y6j2fV",
     zW: "cardSpin_y6j2fV",
     Kk: "icon_y6j2fV",
