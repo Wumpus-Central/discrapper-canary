@@ -15790,13 +15790,14 @@ let gF = function (e) {
             E = null == i.emoji || null != h || null != x,
             j = ne.Ay.getNewMemberActionIconURL({ channelId: i.channelId, icon: i.icon }),
             f = null != m ? m.iconData : j,
-            N = null;
-        null != c && (0, gU.Rc)(c) ? E || (N = eb.intl.string(eb.t.wAkIZW)) : (N = eb.intl.string(eb.t.CbTEKP));
+            N = R.useId(),
+            p = null;
+        null != c && (0, gU.Rc)(c) ? E || (p = eb.intl.string(eb.t.wAkIZW)) : (p = eb.intl.string(eb.t.CbTEKP));
         let {
-                drag: p,
-                dragSourcePosition: I,
-                drop: b,
-                setIsDraggable: S,
+                drag: I,
+                dragSourcePosition: b,
+                drop: S,
+                setIsDraggable: _,
             } = (0, gg.A)({
                 type: "NEW_MEMBER_ACTION",
                 index: l,
@@ -15805,7 +15806,7 @@ let gF = function (e) {
                 onDragComplete: o,
                 onDragReset: d,
             }),
-            _ = R.useCallback(() => {
+            v = R.useCallback(() => {
                 if (null != t)
                     return (0, C.mM)(async () => {
                         let { default: e } = await Promise.all([n.e(266281), n.e(813949), n.e(354569)]).then(
@@ -15822,24 +15823,24 @@ let gF = function (e) {
                     });
             }, [t, i, l, s, r]);
         if (null == c || null == u) return null;
-        let v = (0, al.gU)(c) ?? tI.TextIcon;
+        let T = (0, al.gU)(c) ?? tI.TextIcon;
         return (0, A.jsxs)("div", {
             className: gw.L8,
             children: [
                 (0, A.jsxs)("div", {
                     className: q()(gw.kv, {
-                        [gw.A]: null != I && l < I,
-                        [gw.Ze]: null != I && l > I,
-                        [gw.e5]: null != N,
+                        [gw.A]: null != b && l < b,
+                        [gw.Ze]: null != b && l > b,
+                        [gw.e5]: null != p,
                     }),
                     ref: (e) => {
-                        p(b(e));
+                        I(S(e));
                     },
                     children: [
                         (0, A.jsx)("div", {
                             className: gw.cK,
-                            onMouseEnter: () => S(!0),
-                            onMouseLeave: () => S(!1),
+                            onMouseEnter: () => _(!0),
+                            onMouseLeave: () => _(!1),
                             children: (0, A.jsx)(aA.DragIcon, { size: "xs", color: "currentColor", className: gw.co }),
                         }),
                         null != f
@@ -15860,7 +15861,7 @@ let gF = function (e) {
                                       emojiId: i.emoji?.id,
                                       emojiName: i.emoji?.name,
                                       size: gf.g.MEDIUM,
-                                      defaultComponent: (0, A.jsx)(v, {}),
+                                      defaultComponent: (0, A.jsx)(T, {}),
                                   }),
                               }),
                         (0, A.jsxs)("div", {
@@ -15884,14 +15885,15 @@ let gF = function (e) {
                                 icon: rF.PencilIcon,
                                 size: "sm",
                                 variant: "primary",
-                                onClick: _,
+                                onClick: v,
                                 "aria-label": eb.intl.string(eb.t.bt75uw),
+                                "aria-describedby": null != p ? N : void 0,
                             }),
                         }),
                     ],
                 }),
-                null != N &&
-                    (0, A.jsx)(L.E, { variant: "body-xs/medium", color: "text-feedback-critical", children: N }),
+                null != p &&
+                    (0, A.jsx)(L.E, { id: N, variant: "body-xs/medium", color: "text-feedback-critical", children: p }),
             ],
         });
     },
@@ -16205,15 +16207,16 @@ let g$ = function (e) {
         let { guildId: t, resourceChannel: i, index: l, onDragComplete: s, onDragStart: r, onDragReset: a } = e,
             { title: o, channelId: d, description: c } = i,
             u = tO.A.getChannel(d),
-            m = null;
-        (null != u && (0, gU.Yt)(u)) || (m = eb.intl.string(eb.t.kTdL8X));
-        let g = null == c || 0 === c.length,
-            h = ne.Ay.getResourceChannelIconURL({ channelId: i.channelId, icon: i.icon }),
+            m = R.useId(),
+            g = null;
+        (null != u && (0, gU.Yt)(u)) || (g = eb.intl.string(eb.t.kTdL8X));
+        let h = null == c || 0 === c.length,
+            x = ne.Ay.getResourceChannelIconURL({ channelId: i.channelId, icon: i.icon }),
             {
-                drag: x,
-                dragSourcePosition: E,
-                drop: j,
-                setIsDraggable: f,
+                drag: E,
+                dragSourcePosition: j,
+                drop: f,
+                setIsDraggable: N,
             } = (0, gg.A)({
                 type: "RESOURCE_CHANNEL",
                 optionId: i.channelId,
@@ -16222,13 +16225,13 @@ let g$ = function (e) {
                 onDragComplete: s,
                 onDragReset: a,
             }),
-            N = R.useCallback(
+            p = R.useCallback(
                 (e) => {
                     (0, mF.z4)(i.channelId, e);
                 },
                 [i.channelId],
             ),
-            p = R.useCallback(
+            I = R.useCallback(
                 (e, n) => {
                     let l = ms.A.getSettings();
                     null != l &&
@@ -16239,7 +16242,7 @@ let g$ = function (e) {
                 },
                 [t, i],
             ),
-            I = R.useCallback(
+            b = R.useCallback(
                 () =>
                     (0, C.mM)(async () => {
                         let { default: e } = await Promise.all([n.e(266281), n.e(813949), n.e(936354)]).then(
@@ -16250,12 +16253,12 @@ let g$ = function (e) {
                                 ...n,
                                 guildId: t,
                                 resourceChannel: i,
-                                onSave: N,
+                                onSave: p,
                                 onDelete: () => (0, mF.XD)(i.channelId),
-                                onIconUpload: p,
+                                onIconUpload: I,
                             });
                     }),
-                [t, i, N, p],
+                [t, i, p, I],
             );
         return null == u
             ? null
@@ -16264,29 +16267,29 @@ let g$ = function (e) {
                   children: [
                       (0, A.jsxs)("div", {
                           className: q()(gw.Km, {
-                              [gw.A]: null != E && l < E,
-                              [gw.Ze]: null != E && l > E,
-                              [gw._t]: null != m,
+                              [gw.A]: null != j && l < j,
+                              [gw.Ze]: null != j && l > j,
+                              [gw._t]: null != g,
                           }),
                           ref: (e) => {
-                              x(j(e));
+                              E(f(e));
                           },
                           children: [
                               (0, A.jsx)("div", {
                                   className: gw.cK,
-                                  onMouseEnter: () => f(!0),
-                                  onMouseLeave: () => f(!1),
+                                  onMouseEnter: () => N(!0),
+                                  onMouseLeave: () => N(!1),
                                   children: (0, A.jsx)(aA.DragIcon, {
                                       size: "xs",
                                       color: "currentColor",
                                       className: gw.co,
                                   }),
                               }),
-                              null != h &&
+                              null != x &&
                                   (0, A.jsx)("div", {
                                       className: gw.P0,
                                       children: (0, A.jsx)("img", {
-                                          src: h,
+                                          src: x,
                                           className: gw.Kk,
                                           width: 32,
                                           height: 32,
@@ -16303,7 +16306,7 @@ let g$ = function (e) {
                                           color: "text-strong",
                                           children: o,
                                       }),
-                                      !g &&
+                                      !h &&
                                           (0, A.jsx)(L.E, {
                                               className: gw.ur,
                                               variant: "body-xs/medium",
@@ -16319,14 +16322,20 @@ let g$ = function (e) {
                                       icon: rF.PencilIcon,
                                       size: "sm",
                                       variant: "primary",
-                                      onClick: I,
+                                      onClick: b,
                                       "aria-label": eb.intl.string(eb.t.bt75uw),
+                                      "aria-describedby": null != g ? m : void 0,
                                   }),
                               }),
                           ],
                       }),
-                      null != m &&
-                          (0, A.jsx)(L.E, { variant: "body-xs/medium", color: "text-feedback-critical", children: m }),
+                      null != g &&
+                          (0, A.jsx)(L.E, {
+                              id: m,
+                              variant: "body-xs/medium",
+                              color: "text-feedback-critical",
+                              children: g,
+                          }),
                   ],
               });
     },
