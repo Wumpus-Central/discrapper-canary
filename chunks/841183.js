@@ -1,7 +1,7 @@
 var t = l(913563),
-    a = l(898985),
+    i = l(898985),
     r = l(469054),
-    i = l(792996),
+    a = l(792996),
     s = l(873909);
 l.d(
     n,
@@ -11,39 +11,52 @@ l.d(
             let l = null === e,
                 t = void 0 === e;
             return l || (t && null == n)
-                ? i.intl.string(i.t["3Xph0/"])
+                ? a.intl.string(a.t["3Xph0/"])
                 : t
-                  ? i.intl.string(i.t["16GpW/"])
+                  ? a.intl.string(a.t["16GpW/"])
                   : ((e.assetOrigin === r.E.ARCHIVED_ASSET ? e.originalAsset.description : e.description) ??
-                    i.intl.string(i.t.cqdtrR));
+                    a.intl.string(a.t.cqdtrR));
         },
         I9: function (e) {
-            if (null == e) return i.intl.string(i.t["3Xph0/"]);
-            let n = i.intl.string((0, t.A)(e.fontId)),
-                l = i.intl.string(a.J[e.effectId] ?? s.default.OpWJ3f),
+            if (null == e) return a.intl.string(a.t["3Xph0/"]);
+            let n = a.intl.string((0, t.A)(e.fontId)),
+                l = a.intl.string(i.J[e.effectId] ?? s.default.OpWJ3f),
                 r = e.colors.map((e) => `#${e.toString(16).padStart(6, "0")}`).join(", ");
-            return i.intl.formatToPlainString(i.t.Igwax6, { fontName: n, effectName: l, colors: r });
+            return a.intl.formatToPlainString(a.t.Igwax6, { fontName: n, effectName: l, colors: r });
         },
         ID: function (e, n) {
             let l = null === e,
                 t = void 0 === e;
-            return l || (t && null == n) ? i.intl.string(i.t["3Xph0/"]) : t ? i.intl.string(i.t.keN7ib) : e.description;
+            return l || (t && null == n) ? a.intl.string(a.t["3Xph0/"]) : t ? a.intl.string(a.t.keN7ib) : e.description;
+        },
+        aD: function (e) {
+            return a.intl.formatToPlainString(a.t["7Q/ajl"], { value: e });
         },
         hH: function (e) {
-            let { avatarDecorationPreview: n, productName: l, hasPendingSelection: t } = e;
-            return null == n
-                ? i.intl.string(i.t["3Xph0/"])
+            let {
+                avatarDecorationPreview: n,
+                productName: l,
+                hasPendingSelection: t,
+                isPreviewingMainProfileFallback: i = !1,
+            } = e;
+            return null == n || i
+                ? a.intl.string(a.t["3Xph0/"])
                 : null != l && "" !== l
                   ? l
-                  : i.intl.string(t ? i.t.SZPJG4 : i.t.K77yQe);
+                  : a.intl.string(t ? a.t.SZPJG4 : a.t.K77yQe);
         },
         ll: function (e) {
-            let { nameplatePreview: n, productName: l, hasPendingSelection: t } = e;
-            return null == n
-                ? i.intl.string(i.t["3Xph0/"])
+            let {
+                nameplatePreview: n,
+                productName: l,
+                hasPendingSelection: t,
+                isPreviewingMainProfileFallback: i = !1,
+            } = e;
+            return null == n || i
+                ? a.intl.string(a.t["3Xph0/"])
                 : null != l && "" !== l
                   ? l
-                  : i.intl.string(t ? i.t.mo1Huz : i.t.s9kNKK);
+                  : a.intl.string(t ? a.t.mo1Huz : a.t.s9kNKK);
         },
     },
 );

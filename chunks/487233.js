@@ -1,7 +1,7 @@
 var t = l(477900),
-    a = l(582128),
+    i = l(582128),
     r = l(855986),
-    i = l(919395),
+    a = l(919395),
     s = l(468450),
     u = l(696451),
     o = l(841183),
@@ -15,13 +15,15 @@ l.d(
     {},
     {
         A: function (e) {
-            let { user: n, guildId: l, disabled: h, errorMessageId: p } = e,
-                b = a.useRef(null),
+            let { user: n, guildId: l, disabled: p, errorMessageId: h } = e,
+                b = i.useRef(null),
                 {
                     pendingAvatar: m,
                     currentValueA11yLabel: A,
-                    currentProfileAvatarHash: I,
-                    hasMainProfileFallback: y,
+                    a11yHint: I,
+                    currentProfileAvatarHash: y,
+                    hasMainProfileFallback: C,
+                    imageDescription: k,
                 } = (function (e, n) {
                     let { pendingAvatar: l, currentProfileAvatarHash: t } = (0, r.cf)(
                             [c.A, u.Ay],
@@ -31,38 +33,44 @@ l.d(
                             }),
                             [n, e],
                         ),
-                        a = null != n,
-                        i = null != e.avatar;
+                        i = null != n,
+                        a = null != e.avatar,
+                        s = i && a,
+                        d = (null === l || (void 0 === l && null == t)) && s;
                     return {
                         pendingAvatar: l,
                         currentValueA11yLabel: (0, o.Fk)(l, t),
+                        a11yHint: d ? (0, o.aD)(f.intl.string(f.t["16GpW/"])) : void 0,
                         currentProfileAvatarHash: t,
-                        hasMainProfileFallback: a && i,
+                        hasMainProfileFallback: s,
+                        imageDescription: (0, g.$)(l, t, s),
                     };
                 })(n, l),
-                C = (0, i.z5)(m, I)
+                x = (0, a.z5)(m, y)
                     ? {
                           onClick: () => {
-                              ((0, s.rM)(null, I, (e) => (0, d.p)({ guildId: l ?? void 0, avatar: e })),
-                                  (0, i.WU)(y ? "reset" : "remove"));
+                              ((0, s.rM)(null, y, (e) => (0, d.p)({ guildId: l ?? void 0, avatar: e })),
+                                  (0, a.WU)(C ? "reset" : "remove"));
                           },
-                          type: y ? "reset" : "remove",
-                          accessibleLabel: f.intl.string(y ? f.t.Y0mxy1 : f.t.twB3fz),
+                          type: C ? "reset" : "remove",
+                          accessibleLabel: f.intl.string(C ? f.t.Y0mxy1 : f.t.twB3fz),
                       }
                     : void 0,
-                k = (0, v._)({ guildId: l, returnRef: b });
+                j = (0, v._)({ guildId: l, returnRef: b });
             return (0, t.jsx)(g.A, {
                 buttonRef: b,
                 userId: n.id,
                 guildId: l,
                 avatarChange: m,
                 currentValueA11yLabel: A,
+                a11yHint: I,
+                imageDescription: k,
                 variant: "square",
-                affordance: C,
-                onClick: k,
+                affordance: x,
+                onClick: j,
                 "aria-haspopup": "dialog",
-                disabled: h,
-                errorMessageId: p,
+                disabled: p,
+                errorMessageId: h,
             });
         },
     },

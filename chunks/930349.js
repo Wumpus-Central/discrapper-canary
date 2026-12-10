@@ -1,7 +1,7 @@
 var t = l(477900),
-    a = l(582128),
+    i = l(582128),
     r = l(503698),
-    i = l.n(r),
+    a = l.n(r),
     s = l(140735),
     u = l(866665),
     o = l(408278),
@@ -10,33 +10,33 @@ var t = l(477900),
     g = l(939249),
     v = l(245604),
     f = l(713517),
-    h = l(792996),
-    p = l(779447);
+    p = l(792996),
+    h = l(779447);
 function b() {
-    return (0, t.jsx)("div", { className: p.overlay });
+    return (0, t.jsx)("div", { className: h.overlay });
 }
 function m(e) {
     let {
             fieldA11yLabel: n,
             variant: l,
-            disabled: a = !1,
+            disabled: i = !1,
             isInteracting: r = !1,
             children: g,
             deleteButton: v,
             hasError: f = !1,
             ref: b,
         } = e,
-        m = v?.type === "remove" ? h.intl.string(h.t.N86XcP) : h.intl.string(h.t.wgIPss);
+        m = v?.type === "remove" ? p.intl.string(p.t.N86XcP) : p.intl.string(p.t.wgIPss);
     return (0, t.jsxs)("fieldset", {
         ref: b,
-        className: i()(p.tile, p[l], { [p.disabled]: a, [p.isInteracting]: r, [p.hasError]: f }),
+        className: a()(h.tile, h[l], { [h.disabled]: i, [h.isInteracting]: r, [h.hasError]: f }),
         children: [
             (0, t.jsx)(s.A, { tag: "legend", children: n }),
             g,
-            !a &&
+            !i &&
                 null != v &&
                 (0, t.jsx)("div", {
-                    className: i()(p.deleteButtonWrapper, { [p.resetButton]: "reset" === v.type }),
+                    className: a()(h.deleteButtonWrapper, { [h.resetButton]: "reset" === v.type }),
                     children: (0, t.jsx)(u.m, {
                         text: m,
                         ariaHidden: !0,
@@ -63,28 +63,30 @@ l.d(
                     fieldA11yLabel: r,
                     editButtonA11yLabel: u,
                     currentValueA11yLabel: o,
-                    renderPreview: d,
-                    showOverlayOnHover: c = !1,
-                    disabled: A = !1,
-                    buttonRef: I,
-                    affordance: y,
-                    errorMessageId: C,
-                    ...k
+                    a11yHint: d,
+                    renderPreview: c,
+                    showOverlayOnHover: A = !1,
+                    disabled: I = !1,
+                    buttonRef: y,
+                    affordance: C,
+                    errorMessageId: k,
+                    ...x
                 } = e,
-                x = "add" === y,
-                N = a.useRef(null),
-                { isHoveringOrFocusing: j } = (0, f.A)(N),
-                P = j && !A,
-                E = a.useRef(null),
-                w = I ?? E,
-                R = a.useId(),
-                S = null != C ? `${R} ${C}` : R,
-                D =
-                    null != y && "add" !== y
+                j = "add" === C,
+                N = i.useRef(null),
+                { isHoveringOrFocusing: P } = (0, f.A)(N),
+                E = P && !I,
+                S = i.useRef(null),
+                R = y ?? S,
+                w = i.useId(),
+                D = i.useId(),
+                L = [w, null != d ? D : void 0, k].filter((e) => null != e).join(" "),
+                G =
+                    null != C && "add" !== C
                         ? {
-                              ...y,
+                              ...C,
                               onClick: () => {
-                                  (y.onClick(), w.current?.focus());
+                                  (C.onClick(), R.current?.focus());
                               },
                           }
                         : void 0;
@@ -92,39 +94,40 @@ l.d(
                 ref: N,
                 fieldA11yLabel: r,
                 variant: n,
-                disabled: A,
-                isInteracting: P,
-                deleteButton: D,
-                hasError: null != C,
+                disabled: I,
+                isInteracting: E,
+                deleteButton: G,
+                hasError: null != k,
                 children: (0, t.jsxs)("div", {
-                    className: p.tileInner,
+                    className: h.tileInner,
                     children: [
-                        (0, t.jsx)(s.A, { id: R, children: h.intl.formatToPlainString(h.t.kzUdSh, { value: o }) }),
-                        (0, t.jsx)("div", { className: p.content, children: d(P) }),
+                        (0, t.jsx)(s.A, { id: w, children: p.intl.formatToPlainString(p.t.kzUdSh, { value: o }) }),
+                        null != d && (0, t.jsx)(s.A, { id: D, children: d }),
+                        (0, t.jsx)("div", { className: h.content, children: c(E) }),
                         (0, t.jsx)(g.D, {
-                            innerRef: w,
-                            className: p.tileButton,
+                            innerRef: R,
+                            className: h.tileButton,
                             "aria-label": u,
-                            onClick: A ? void 0 : l,
-                            "aria-disabled": A,
-                            "aria-invalid": null != C || void 0,
-                            "aria-describedby": S,
-                            "aria-errormessage": C,
-                            tabIndex: A ? -1 : 0,
-                            ...k,
+                            onClick: I ? void 0 : l,
+                            "aria-disabled": I,
+                            "aria-invalid": null != k || void 0,
+                            "aria-describedby": L,
+                            "aria-errormessage": k,
+                            tabIndex: I ? -1 : 0,
+                            ...x,
                         }),
-                        c && !A && (0, t.jsx)(b, {}),
-                        x &&
+                        A && !I && (0, t.jsx)(b, {}),
+                        j &&
                             (0, t.jsx)("div", {
-                                className: i()(p.iconContainer, {
-                                    [p.iconAlignCenter]: "square" === n || "full-height-bar" === n,
-                                    [p.iconAlignRight]: "bar" === n,
+                                className: a()(h.iconContainer, {
+                                    [h.iconAlignCenter]: "square" === n || "full-height-bar" === n,
+                                    [h.iconAlignRight]: "bar" === n,
                                 }),
                                 children: (0, t.jsx)(v.CirclePlusIcon, {
                                     size: "md",
-                                    className: p.overlayIcon,
-                                    colorClass: p.overlayIconPrimaryColor,
-                                    secondaryColorClass: p.overlayIconSecondaryColor,
+                                    className: h.overlayIcon,
+                                    colorClass: h.overlayIconPrimaryColor,
+                                    secondaryColorClass: h.overlayIconSecondaryColor,
                                 }),
                             }),
                     ],
