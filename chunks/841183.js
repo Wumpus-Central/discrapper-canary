@@ -37,5 +37,13 @@ l.d(
                   ? l
                   : i.intl.string(t ? i.t.SZPJG4 : i.t.K77yQe);
         },
+        ll: function (e) {
+            let { nameplatePreview: n, productName: l, hasPendingSelection: t } = e;
+            return null == n
+                ? i.intl.string(i.t["3Xph0/"])
+                : null != l && "" !== l
+                  ? l
+                  : i.intl.string(t ? i.t.mo1Huz : i.t.s9kNKK);
+        },
     },
 );
