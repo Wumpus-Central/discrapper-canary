@@ -614,13 +614,14 @@ function eS(e) {
         p = a.userStatus?.completedAt != null,
         f = (0, C.vv)(a),
         h = (0, C.I6)(a),
-        S = E !== u.X0.SELECT && !i && !o,
-        _ = null;
+        S = (0, C.Hi)(a),
+        _ = E !== u.X0.SELECT && !i && !o,
+        g = null;
     return (
         p
-            ? (_ = (0, s.jsx)(eh, { quest: a, sourceQuestContent: t }))
-            : h
-              ? (_ = (0, s.jsx)(el.A, {
+            ? (g = (0, s.jsx)(eh, { quest: a, sourceQuestContent: t }))
+            : h || S
+              ? (g = (0, s.jsx)(el.A, {
                     quest: a,
                     surface: ea.V3.QUEST_BAR_FOOTER,
                     size: "sm",
@@ -628,13 +629,13 @@ function eS(e) {
                     analyticsCtxSourceQuestContent: t,
                 }))
               : f
-                ? (_ = (0, s.jsx)(eC, { quest: a, sourceQuestContent: t, taskDetails: d }))
+                ? (g = (0, s.jsx)(eC, { quest: a, sourceQuestContent: t, taskDetails: d }))
                 : (0, er.vA)(a)
-                  ? (_ = (0, s.jsx)(ep, { quest: a }))
+                  ? (g = (0, s.jsx)(ep, { quest: a }))
                   : E === u.X0.CONSOLE && n
-                    ? (_ = (0, s.jsx)(eE, { quest: a, sourceQuestContent: t }))
-                    : S && (0, er.ui)(a)
-                      ? (_ = (0, s.jsx)(ef, {
+                    ? (g = (0, s.jsx)(eE, { quest: a, sourceQuestContent: t }))
+                    : _ && (0, er.ui)(a)
+                      ? (g = (0, s.jsx)(ef, {
                             quest: a,
                             sourceQuestContent: t,
                             taskDetails: d,
@@ -642,8 +643,8 @@ function eS(e) {
                             onGameSheetOpened: x,
                             onGameSheetClosed: m,
                         }))
-                      : S && (_ = (0, s.jsx)(em, { quest: a, sourceQuestContent: t })),
-        null == _ ? null : (0, s.jsx)("div", { className: ex.lO, children: _ })
+                      : _ && (g = (0, s.jsx)(em, { quest: a, sourceQuestContent: t })),
+        null == g ? null : (0, s.jsx)("div", { className: ex.lO, children: g })
     );
 }
 function e_(e) {
