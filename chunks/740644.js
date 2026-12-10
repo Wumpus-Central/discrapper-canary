@@ -28,7 +28,7 @@ i.d(
             }
             static getAppVersion() {
                 try {
-                    return "692003";
+                    return "692024";
                 } catch {
                     return "unknown";
                 }
