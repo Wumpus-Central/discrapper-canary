@@ -1,4 +1,4 @@
-i.exports = {
+o.exports = {
     MT: "surface_3ijjdb",
     Zt: "highlight_3ijjdb",
     aZ: "highlightLabelAnchor_3ijjdb",
@@ -8,15 +8,6 @@ i.exports = {
     Ux: "highlightLabelText_3ijjdb",
     Tl: "highlightLabelKind_3ijjdb",
     kh: "highlightLabelName_3ijjdb",
-    xL: "marker_3ijjdb",
     D0: "markerTargetBox_3ijjdb",
-    Nr: "card_3ijjdb",
-    MY: "cardHeader_3ijjdb",
-    ip: "cardDisc_3ijjdb",
-    Qc: "cardTarget_3ijjdb",
-    zI: "cardBody_3ijjdb",
-    aC: "cardComment_3ijjdb",
-    eB: "cardActions_3ijjdb",
-    nv: "cardConfirm_3ijjdb",
     Li: "portalRoot_3ijjdb",
 };

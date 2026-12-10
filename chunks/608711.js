@@ -9,5 +9,4 @@ t.exports = {
     Db: "incompleteNotice_ElNoP4",
     qB: "remixNotice_ElNoP4",
     jU: "incompleteNoticeClose_ElNoP4",
-    g0: "designFeedbackBanner_ElNoP4",
 };

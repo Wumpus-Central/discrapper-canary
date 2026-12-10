@@ -281,30 +281,6 @@
     transform: none
 }
 
-.marker_3ijjdb {
-    align-items: center;
-    background: var(--background-surface-highest);
-    border: none;
-    border-radius: var(--radius-round);
-    box-shadow: 0 0 0 2px var(--background-brand), var(--shadow-high);
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    padding: 0;
-    pointer-events: auto;
-    position: fixed;
-    z-index: 1005
-}
-
-.marker_3ijjdb:hover {
-    box-shadow: 0 0 0 3px var(--background-brand), var(--shadow-high)
-}
-
-.marker_3ijjdb:focus-visible {
-    outline: 2px solid var(--border-focus);
-    outline-offset: var(--space-4)
-}
-
 .markerTargetBox_3ijjdb {
     border-radius: 2px;
     outline: 2px solid var(--background-brand);
@@ -314,97 +290,8 @@
     z-index: 1004
 }
 
-.card_3ijjdb {
-    --custom-conjure-card-origin-x: 25px;
-    --custom-conjure-card-origin-y: 21px;
-    animation: conjureDesignCardReveal_3ijjdb .22s cubic-bezier(.2, .8, .2, 1) both;
-    background: var(--background-surface-highest);
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-high);
-    clip-path: circle(150% at var(--custom-conjure-card-origin-x) var(--custom-conjure-card-origin-y));
-    cursor: default;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    pointer-events: auto;
-    position: fixed;
-    width: 300px;
-    z-index: 1006
-}
-
-@keyframes conjureDesignCardReveal_3ijjdb {
-    0% {
-        clip-path: circle(14px at var(--custom-conjure-card-origin-x) var(--custom-conjure-card-origin-y))
-    }
-
-    to {
-        clip-path: circle(150% at var(--custom-conjure-card-origin-x) var(--custom-conjure-card-origin-y))
-    }
-}
-
-@media (prefers-reduced-motion:reduce) {
-    .card_3ijjdb {
-        animation: none
-    }
-}
-
-.cardHeader_3ijjdb {
-    background: var(--background-mod-normal);
-    border-bottom: 1px solid var(--border-muted);
-    gap: var(--space-8);
-    padding: var(--space-8) var(--space-12)
-}
-
-.cardDisc_3ijjdb,
-.cardHeader_3ijjdb {
-    align-items: center;
-    display: flex
-}
-
-.cardDisc_3ijjdb {
-    flex: 0 0 auto;
-    height: 24px;
-    justify-content: center;
-    width: 24px
-}
-
-.cardTarget_3ijjdb {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap
-}
-
-.cardBody_3ijjdb {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-    padding: var(--space-12)
-}
-
-.cardComment_3ijjdb {
-    max-height: 160px;
-    overflow-wrap: anywhere;
-    overflow-y: auto;
-    white-space: pre-wrap
-}
-
-.cardActions_3ijjdb {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
-    justify-content: flex-end
-}
-
-.cardConfirm_3ijjdb {
-    flex: 1 1 auto;
-    min-width: 0
-}
-
 .portalRoot_3ijjdb {
     display: contents
 }
 
-/*# sourceMappingURL=3837a932e8f08980.css.map*/
+/*# sourceMappingURL=e9f74cbfbd54c2db.css.map*/
