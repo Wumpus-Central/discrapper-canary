@@ -1,4 +1,4 @@
-(n.d(t, { A: () => eE }), n(321073));
+(n.d(t, { A: () => eA }), n(321073));
 var l,
     i = n(477900),
     r = n(582128),
@@ -125,39 +125,41 @@ let P = new R(I.h, {
         (l.delete(t), (T = l));
     },
 });
-var O = n(994500),
-    w = n(287809),
-    L = n(562153),
-    M = n(427262),
-    D = n(435558),
-    U = n.n(D),
-    V = n(111159),
-    W = n(952270),
-    F = n(320448),
-    B = n(964486),
-    G = n(624793),
-    K = n(682163),
-    H = n(465794),
-    z = n(796774),
-    q = n(71393),
-    Q = n(449054),
-    $ = n(927578),
-    Z = n(495867),
-    X = n(129230),
-    Y = n(652215),
-    J = n(682901),
-    ee = (((l = {}).HOVER = "hover"), (l.SEE_MORE_DETAILS = "see_more_details"), l);
-let et = new Set();
-function en(e, t) {
+var O = n(173660),
+    w = n(24898),
+    L = n(994500),
+    M = n(287809),
+    D = n(562153),
+    U = n(427262),
+    V = n(435558),
+    W = n.n(V),
+    F = n(111159),
+    B = n(952270),
+    G = n(320448),
+    K = n(964486),
+    H = n(624793),
+    z = n(682163),
+    q = n(465794),
+    Q = n(796774),
+    $ = n(71393),
+    Z = n(449054),
+    X = n(927578),
+    Y = n(495867),
+    J = n(129230),
+    ee = n(652215),
+    et = n(682901),
+    en = (((l = {}).HOVER = "hover"), (l.SEE_MORE_DETAILS = "see_more_details"), l);
+let el = new Set();
+function ei(e, t) {
     let { sound: n, startedAt: l } = t,
         i = `${e}:${n.soundId}:${l}`;
-    return !et.has(i) && (et.add(i), !0);
+    return !el.has(i) && (el.add(i), !0);
 }
-function el(e) {
+function er(e) {
     let { action: t, guildId: n, channelId: l, echo: i, sourceGuildState: r, analyticsLocations: s } = e;
-    if (!en(`${Y.HAw.SOUNDBOARD_ECHO_SOUND_DETAILS_VIEWED}:${t}`, i)) return;
+    if (!ei(`${ee.HAw.SOUNDBOARD_ECHO_SOUND_DETAILS_VIEWED}:${t}`, i)) return;
     let { sound: a } = i;
-    X.default.track(Y.HAw.SOUNDBOARD_ECHO_SOUND_DETAILS_VIEWED, {
+    J.default.track(ee.HAw.SOUNDBOARD_ECHO_SOUND_DETAILS_VIEWED, {
         action: t,
         voice_guild_id: n,
         channel_id: l,
@@ -167,16 +169,16 @@ function el(e) {
         location_stack: s,
     });
 }
-var ei = n(792996),
-    er = n(858981);
-function es(e) {
+var es = n(792996),
+    ea = n(858981);
+function eo(e) {
     let { icon: t, title: n, description: l } = e;
     return (0, i.jsxs)("div", {
-        className: er.wt,
+        className: ea.wt,
         children: [
             t,
             (0, i.jsxs)("div", {
-                className: er.FS,
+                className: ea.FS,
                 children: [
                     (0, i.jsx)(p.E, { variant: "body-sm/medium", children: n }),
                     (0, i.jsx)(p.E, { variant: "body-xs/medium", color: "text-muted", children: l }),
@@ -185,72 +187,72 @@ function es(e) {
         ],
     });
 }
-function ea(e) {
+function eu(e) {
     let { sourceGuildName: t, isExternal: n } = e,
         { analyticsLocations: l } = (0, y.Ay)(E.A.SOUNDBOARD_ECHO, E.A.PREMIUM_UPSELL);
     return (
-        (0, B.Ay)(() => {
+        (0, K.Ay)(() => {
             !(function (e) {
                 let { isExternal: t, analyticsLocations: n } = e;
-                X.default.track(Y.HAw.PREMIUM_UPSELL_VIEWED, {
-                    type: J.e.SOUNDBOARD_ECHO_SOUND_DETAILS_UPSELL,
+                J.default.track(ee.HAw.PREMIUM_UPSELL_VIEWED, {
+                    type: et.e.SOUNDBOARD_ECHO_SOUND_DETAILS_UPSELL,
                     is_external: t,
                     location_stack: n,
-                    sku_id: $.Ay.getSkuIdForPremiumType(J.PremiumTypes.TIER_2),
-                    voice_guild_id: Z.A.getGuildId() ?? null,
+                    sku_id: X.Ay.getSkuIdForPremiumType(et.PremiumTypes.TIER_2),
+                    voice_guild_id: Y.A.getGuildId() ?? null,
                 });
             })({ isExternal: n, analyticsLocations: l });
         }),
         (0, i.jsx)(y.f5, {
             value: l,
             children: (0, i.jsxs)("div", {
-                className: er.Kt,
+                className: ea.Kt,
                 children: [
                     (0, i.jsx)(p.E, {
                         variant: "body-xs/medium",
                         color: "text-muted",
-                        children: ei.intl.format(ei.t["/ZJIuo"], { guildName: t }),
+                        children: es.intl.format(es.t["/ZJIuo"], { guildName: t }),
                     }),
-                    (0, i.jsx)(H.A, {
+                    (0, i.jsx)(q.A, {
                         size: "sm",
                         fullWidth: !0,
-                        subscriptionTier: J.pe.TIER_2,
-                        buttonTextOverride: ei.intl.string(ei.t.pj0XBN),
+                        subscriptionTier: et.pe.TIER_2,
+                        buttonTextOverride: es.intl.string(es.t.pj0XBN),
                     }),
                 ],
             }),
         })
     );
 }
-function eo(e) {
+function ec(e) {
     let { sourceGuild: t } = e,
         n = r.useCallback(() => {
-            (0, Q.Z2)(t.id, {});
+            (0, Z.Z2)(t.id, {});
         }, [t.id]);
     return (0, i.jsxs)("div", {
-        className: er.Ae,
+        className: ea.Ae,
         children: [
             (0, i.jsx)(m.D, {
                 onClick: n,
-                className: er.vk,
-                children: (0, i.jsx)(p.E, { variant: "body-sm/medium", children: ei.intl.string(ei.t.BETi5Z) }),
+                className: ea.vk,
+                children: (0, i.jsx)(p.E, { variant: "body-sm/medium", children: es.intl.string(es.t.BETi5Z) }),
             }),
-            (0, i.jsx)(p.E, { variant: "body-xs/normal", color: "text-muted", children: ei.intl.string(ei.t.QzKwEQ) }),
+            (0, i.jsx)(p.E, { variant: "body-xs/normal", color: "text-muted", children: es.intl.string(es.t.QzKwEQ) }),
         ],
     });
 }
-function eu(e) {
+function ed(e) {
     let { guildId: t, channelId: n, sound: l, startedAt: s } = e,
         a = (function (e) {
             let { guildId: t, soundId: n } = e,
                 l = "0" === t,
-                i = (0, u.bG)([q.A], () => q.A.getGuild(t)),
+                i = (0, u.bG)([$.A], () => $.A.getGuild(t)),
                 [s, a] = r.useState(),
                 o = !l && null == i;
             return (
                 r.useEffect(() => {
                     o &&
-                        (0, z.nh)(n, t)
+                        (0, Q.nh)(n, t)
                             .catch(() => null)
                             .then(a);
                 }, [o, n, t]),
@@ -259,23 +261,23 @@ function eu(e) {
                         l
                             ? { state: "DEFAULT_SOUND" }
                             : null != i
-                              ? { state: "MEMBER", sourceGuild: G.GO.createFromGuildRecord(i) }
+                              ? { state: "MEMBER", sourceGuild: H.GO.createFromGuildRecord(i) }
                               : void 0 === s
                                 ? { state: "LOADING" }
                                 : null == s
                                   ? { state: "UNAVAILABLE" }
-                                  : { state: "DISCOVERABLE", sourceGuild: G.GO.createFromDiscoverableGuild(s) },
+                                  : { state: "DISCOVERABLE", sourceGuild: H.GO.createFromDiscoverableGuild(s) },
                     [l, i, s],
                 )
             );
         })(l),
-        o = (0, u.bG)([w.default], () => $.Ay.canUseSoundboardEverywhere(w.default.getCurrentUser())),
+        o = (0, u.bG)([M.default], () => X.Ay.canUseSoundboardEverywhere(M.default.getCurrentUser())),
         { analyticsLocations: c } = (0, y.Ay)();
     switch (
         (r.useEffect(() => {
             "LOADING" !== a.state &&
-                el({
-                    action: ee.SEE_MORE_DETAILS,
+                er({
+                    action: en.SEE_MORE_DETAILS,
                     guildId: t,
                     channelId: n,
                     echo: { sound: l, startedAt: s },
@@ -287,99 +289,99 @@ function eu(e) {
     ) {
         case "LOADING":
             return (0, i.jsxs)("div", {
-                className: er.wt,
-                children: [(0, i.jsx)("div", { className: er.EQ }), (0, i.jsx)("div", { className: er.jC })],
+                className: ea.wt,
+                children: [(0, i.jsx)("div", { className: ea.EQ }), (0, i.jsx)("div", { className: ea.jC })],
             });
         case "DEFAULT_SOUND":
-            return (0, i.jsx)(es, {
+            return (0, i.jsx)(eo, {
                 icon: (0, i.jsx)("div", {
-                    className: er.EQ,
-                    children: (0, i.jsx)(V.ClydeIcon, { size: "refresh_sm" }),
+                    className: ea.EQ,
+                    children: (0, i.jsx)(F.ClydeIcon, { size: "refresh_sm" }),
                 }),
-                title: ei.intl.string(ei.t.rWPrJC),
-                description: ei.intl.string(ei.t.ixMwGl),
+                title: es.intl.string(es.t.rWPrJC),
+                description: es.intl.string(es.t.ixMwGl),
             });
         case "UNAVAILABLE":
-            return (0, i.jsx)(es, {
+            return (0, i.jsx)(eo, {
                 icon: (0, i.jsx)("div", {
-                    className: er.EQ,
-                    children: (0, i.jsx)(W.EyeSlashIcon, { size: "refresh_sm" }),
+                    className: ea.EQ,
+                    children: (0, i.jsx)(B.EyeSlashIcon, { size: "refresh_sm" }),
                 }),
-                title: ei.intl.string(ei.t.T7AWtb),
-                description: ei.intl.string(ei.t.Z4UD3R),
+                title: es.intl.string(es.t.T7AWtb),
+                description: es.intl.string(es.t.Z4UD3R),
             });
         case "MEMBER":
             let { sourceGuild: d } = a;
             return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, i.jsx)(es, {
-                        icon: (0, i.jsx)(K.Ay, { size: K.Ay.Sizes.MEDIUM, guild: d, active: !0 }),
+                    (0, i.jsx)(eo, {
+                        icon: (0, i.jsx)(z.Ay, { size: z.Ay.Sizes.MEDIUM, guild: d, active: !0 }),
                         title: d.name,
-                        description: ei.intl.string(ei.t.l3QzyC),
+                        description: es.intl.string(es.t.l3QzyC),
                     }),
-                    !o && (0, i.jsx)(ea, { sourceGuildName: d.name, isExternal: d.id !== t }),
+                    !o && (0, i.jsx)(eu, { sourceGuildName: d.name, isExternal: d.id !== t }),
                 ],
             });
         case "DISCOVERABLE": {
             let { sourceGuild: e } = a;
             return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, i.jsx)(es, {
-                        icon: (0, i.jsx)(K.Ay, { size: K.Ay.Sizes.MEDIUM, guild: e, active: !0 }),
+                    (0, i.jsx)(eo, {
+                        icon: (0, i.jsx)(z.Ay, { size: z.Ay.Sizes.MEDIUM, guild: e, active: !0 }),
                         title: e.name,
-                        description: ei.intl.string(ei.t.s5No7R),
+                        description: es.intl.string(es.t.s5No7R),
                     }),
-                    (0, i.jsx)(eo, { sourceGuild: e }),
+                    (0, i.jsx)(ec, { sourceGuild: e }),
                 ],
             });
         }
     }
 }
-function ec(e) {
+function eh(e) {
     let { guildId: t, channelId: n, sound: l, playedByUserIds: s, startedAt: a } = e,
         { emojiId: o, emojiName: c, emojiAnimated: d, name: h } = l,
         f = (function (e) {
             let { playedByUserIds: t, guildId: n, channelId: l } = e,
                 i = t.size,
-                r = (0, u.yK)([w.default, O.A], () =>
-                    U()(Array.from(t))
-                        .reject((e) => O.A.isBlockedOrIgnored(e))
+                r = (0, u.yK)([M.default, L.A], () =>
+                    W()(Array.from(t))
+                        .reject((e) => L.A.isBlockedOrIgnored(e))
                         .take(3)
                         .map((e) => {
-                            let t = w.default.getUser(e);
-                            return L.Ay.getName(n, l, t);
+                            let t = M.default.getUser(e);
+                            return D.Ay.getName(n, l, t);
                         })
                         .value(),
                 ),
                 s = i - r.length;
             if (1 === r.length)
-                if (s > 0) return ei.intl.formatToPlainString(ei.t.EXaquk, { a: r[0], n: s });
-                else return ei.intl.formatToPlainString(ei.t["DU+Rd+"], { a: r[0] });
+                if (s > 0) return es.intl.formatToPlainString(es.t.EXaquk, { a: r[0], n: s });
+                else return es.intl.formatToPlainString(es.t["DU+Rd+"], { a: r[0] });
             if (2 === r.length)
-                if (s > 0) return ei.intl.formatToPlainString(ei.t.EO8JM8, { a: r[0], b: r[1], n: s });
-                else return ei.intl.formatToPlainString(ei.t.qr8Cg3, { a: r[0], b: r[1] });
+                if (s > 0) return es.intl.formatToPlainString(es.t.EO8JM8, { a: r[0], b: r[1], n: s });
+                else return es.intl.formatToPlainString(es.t.qr8Cg3, { a: r[0], b: r[1] });
             return 3 !== r.length
-                ? ei.intl.formatToPlainString(ei.t.P5JeeM, { n: s })
+                ? es.intl.formatToPlainString(es.t.P5JeeM, { n: s })
                 : s > 0
-                  ? ei.intl.formatToPlainString(ei.t["+z+JUw"], { a: r[0], b: r[1], c: r[2], n: s })
-                  : ei.intl.formatToPlainString(ei.t["3Zq6FM"], { a: r[0], b: r[1], c: r[2] });
+                  ? es.intl.formatToPlainString(es.t["+z+JUw"], { a: r[0], b: r[1], c: r[2], n: s })
+                  : es.intl.formatToPlainString(es.t["3Zq6FM"], { a: r[0], b: r[1], c: r[2] });
         })({ playedByUserIds: s, guildId: t, channelId: n }),
         [g, S] = r.useState(!1),
         E = r.useCallback((e) => e?.focus(), []),
         { analyticsLocations: A } = (0, y.Ay)();
     return (
-        (0, B.Ay)(() => {
-            el({ action: ee.HOVER, guildId: t, channelId: n, echo: { sound: l, startedAt: a }, analyticsLocations: A });
+        (0, K.Ay)(() => {
+            er({ action: en.HOVER, guildId: t, channelId: n, echo: { sound: l, startedAt: a }, analyticsLocations: A });
         }),
         (0, i.jsxs)("div", {
-            className: er.kL,
+            className: ea.kL,
             children: [
                 (0, i.jsx)("div", {
-                    className: er.r,
-                    children: (0, i.jsx)(es, {
+                    className: ea.r,
+                    children: (0, i.jsx)(eo, {
                         icon:
                             null != c || null != o
-                                ? (0, i.jsx)(x.A, { className: er.Zg, emojiId: o, emojiName: c, animated: d })
+                                ? (0, i.jsx)(x.A, { className: ea.Zg, emojiId: o, emojiName: c, animated: d })
                                 : null,
                         title: h,
                         description: f,
@@ -389,20 +391,20 @@ function ec(e) {
                     ? (0, i.jsx)("div", {
                           ref: E,
                           tabIndex: -1,
-                          className: er.bT,
-                          children: (0, i.jsx)(eu, { guildId: t, channelId: n, sound: l, startedAt: a }, l.soundId),
+                          className: ea.bT,
+                          children: (0, i.jsx)(ed, { guildId: t, channelId: n, sound: l, startedAt: a }, l.soundId),
                       })
                     : (0, i.jsx)("div", {
-                          className: er.x_,
+                          className: ea.x_,
                           children: (0, i.jsxs)(m.D, {
                               onClick: () => S(!0),
-                              className: er.vk,
+                              className: ea.vk,
                               children: [
                                   (0, i.jsx)(p.E, {
                                       variant: "body-sm/medium",
-                                      children: ei.intl.string(ei.t["UQT3/h"]),
+                                      children: es.intl.string(es.t["UQT3/h"]),
                                   }),
-                                  (0, i.jsx)(F.ChevronSmallRightIcon, { size: "xs", color: "currentColor" }),
+                                  (0, i.jsx)(G.ChevronSmallRightIcon, { size: "xs", color: "currentColor" }),
                               ],
                           }),
                       }),
@@ -410,11 +412,11 @@ function ec(e) {
         })
     );
 }
-var ed = n(559949),
-    eh = n(73392),
-    ef = n(889053);
-let em = [100, 200, 366, 513, 789, 1e3, 5e3, 1e4, 1e5, 1 / 0];
-function ep(e) {
+var ef = n(559949),
+    em = n(73392),
+    ep = n(889053);
+let eg = [100, 200, 366, 513, 789, 1e3, 5e3, 1e4, 1e5, 1 / 0];
+function ex(e) {
     let { guildId: t, channelId: n, echo: l } = e,
         { count: s, sound: u, startedAt: c } = l,
         [d, h] = r.useState(!1),
@@ -430,11 +432,11 @@ function ep(e) {
             config: o.config.stiff,
         });
     (r.useEffect(() => {
-        let e = em.findIndex((e) => s < e) - 1;
+        let e = eg.findIndex((e) => s < e) - 1;
         if (null != A.current && null != e && e > A.current) {
             let l, i;
             (null != S.current && clearTimeout(S.current),
-                m(em[e]),
+                m(eg[e]),
                 h(!0),
                 x(
                     ((l = Math.floor(200 * Math.random()) + -100),
@@ -450,9 +452,9 @@ function ep(e) {
                 (A.current = e),
                 (function (e) {
                     let { guildId: t, channelId: n, echo: l, combo: i, analyticsLocations: r } = e;
-                    if (!en(`${Y.HAw.SOUNDBOARD_ECHO_COMBO_VIEWED}:${i}`, l)) return;
+                    if (!ei(`${ee.HAw.SOUNDBOARD_ECHO_COMBO_VIEWED}:${i}`, l)) return;
                     let { sound: s } = l;
-                    X.default.track(Y.HAw.SOUNDBOARD_ECHO_COMBO_VIEWED, {
+                    J.default.track(ee.HAw.SOUNDBOARD_ECHO_COMBO_VIEWED, {
                         voice_guild_id: t,
                         channel_id: n,
                         sound_id: s.soundId,
@@ -460,7 +462,7 @@ function ep(e) {
                         combo: i,
                         location_stack: r,
                     });
-                })({ guildId: t, channelId: n, echo: { sound: u, startedAt: c }, combo: em[e], analyticsLocations: C }),
+                })({ guildId: t, channelId: n, echo: { sound: u, startedAt: c }, combo: eg[e], analyticsLocations: C }),
                 (S.current = setTimeout(() => {
                     h(!1);
                 }, 1500)));
@@ -473,34 +475,34 @@ function ep(e) {
             },
             [],
         ));
-    let { className: b } = (0, eh.p)(ed.x.PIXELIFY);
+    let { className: b } = (0, em.p)(ef.x.PIXELIFY);
     return I((e, t) =>
         t
             ? (0, i.jsx)(o.animated.div, {
-                  className: ef.G,
+                  className: ep.G,
                   style: { "--custom-echo-text-width": "600px", ...p, ...e },
                   children: (0, i.jsx)("div", {
-                      className: a()(ef._, b),
+                      className: a()(ep._, b),
                       children: (function (e) {
                           switch (e) {
                               case 100:
-                                  return ei.intl.string(ei.t["ZctfZ/"]);
+                                  return es.intl.string(es.t["ZctfZ/"]);
                               case 200:
-                                  return ei.intl.string(ei.t.LKiPeX);
+                                  return es.intl.string(es.t.LKiPeX);
                               case 366:
-                                  return ei.intl.string(ei.t.KiYrRC);
+                                  return es.intl.string(es.t.KiYrRC);
                               case 513:
-                                  return ei.intl.string(ei.t.Ec5lqb);
+                                  return es.intl.string(es.t.Ec5lqb);
                               case 789:
-                                  return ei.intl.string(ei.t["24Kzud"]);
+                                  return es.intl.string(es.t["24Kzud"]);
                               case 1e3:
-                                  return ei.intl.string(ei.t["5/WCf/"]);
+                                  return es.intl.string(es.t["5/WCf/"]);
                               case 5e3:
-                                  return ei.intl.string(ei.t["5ifydJ"]);
+                                  return es.intl.string(es.t["5ifydJ"]);
                               case 1e4:
-                                  return ei.intl.string(ei.t.N8tPFd);
+                                  return es.intl.string(es.t.N8tPFd);
                               case 1e5:
-                                  return ei.intl.string(ei.t["6hvboB"]);
+                                  return es.intl.string(es.t["6hvboB"]);
                               default:
                                   return "";
                           }
@@ -510,32 +512,32 @@ function ep(e) {
             : null,
     );
 }
-var eg = n(998812);
-function ex(e) {
+var eS = n(998812);
+function eE(e) {
     let { guildId: t, channelId: n, authorUser: l, mostRecentPlayedUser: s } = e,
         o = r.useMemo(() => l?.getAvatarURL(t, (0, c.FT)(c._3.SIZE_32)), [l, t]),
-        u = r.useMemo(() => L.Ay.getNickname(t, n, l) ?? M.Ay.getName(l), [l, t, n]),
+        u = r.useMemo(() => D.Ay.getNickname(t, n, l) ?? U.Ay.getName(l), [l, t, n]),
         h = r.useMemo(() => s?.getAvatarURL(t, (0, c.FT)(c._3.SIZE_32)), [s, t]),
-        f = r.useMemo(() => (null != s ? (L.Ay.getNickname(t, n, s) ?? M.Ay.getName(s)) : null), [s, t, n]);
+        f = r.useMemo(() => (null != s ? (D.Ay.getNickname(t, n, s) ?? U.Ay.getName(s)) : null), [s, t, n]);
     return (0, i.jsxs)("div", {
-        className: eg.yA,
+        className: eS.yA,
         children: [
             (0, i.jsx)("div", {
-                className: eg.R3,
-                children: (0, i.jsx)(d.eu, { className: eg.Du, src: o, size: c._3.SIZE_32, "aria-label": u }),
+                className: eS.R3,
+                children: (0, i.jsx)(d.eu, { className: eS.Du, src: o, size: c._3.SIZE_32, "aria-label": u }),
             }),
             null != s &&
                 (0, i.jsx)("div", {
-                    className: a()(eg.R3, eg.aR),
+                    className: a()(eS.R3, eS.aR),
                     children: (0, i.jsx)("div", {
-                        className: eg.HY,
-                        children: (0, i.jsx)(d.eu, { className: eg.mf, src: h, size: c._3.SIZE_32, "aria-label": f }),
+                        className: eS.HY,
+                        children: (0, i.jsx)(d.eu, { className: eS.mf, src: h, size: c._3.SIZE_32, "aria-label": f }),
                     }),
                 }),
         ],
     });
 }
-function eS(e) {
+function ey(e) {
     let {
             guildId: t,
             channelId: n,
@@ -543,64 +545,66 @@ function eS(e) {
             authorId: s,
             mostRecentPlayedByUserId: o,
             count: c,
-            disabled: d,
+            disabledState: d,
             playedByUserIds: g,
             startedAt: I,
             showDetails: b,
             onDetailsMouseEnter: v,
             onDetailsMouseLeave: N,
         } = e,
-        { authorUser: k, mostRecentPlayedUser: T } = (0, u.cf)([w.default, O.A], () => {
-            let e = O.A.isBlockedOrIgnored(o ?? void 0);
+        { authorUser: k, mostRecentPlayedUser: T } = (0, u.cf)([M.default, L.A], () => {
+            let e = L.A.isBlockedOrIgnored(o ?? void 0);
             return {
-                authorUser: w.default.getUser(s),
-                mostRecentPlayedUser: e || s === o ? null : w.default.getUser(o),
+                authorUser: M.default.getUser(s),
+                mostRecentPlayedUser: e || s === o ? null : M.default.getUser(o),
             };
         }),
         j = r.useRef(null),
-        { analyticsLocations: _ } = (0, y.Ay)(E.A.SOUNDBOARD_ECHO);
+        { analyticsLocations: _ } = (0, y.Ay)(E.A.SOUNDBOARD_ECHO),
+        R = null != d,
+        P = d?.isExpired ?? !1;
     r.useEffect(() => {
         null == t ||
             null == k ||
-            d ||
+            P ||
             (function (e) {
                 let { guildId: t, channelId: n, echo: l, analyticsLocations: i } = e;
-                if (!en(Y.HAw.SOUNDBOARD_ECHO_VIEWED, l)) return;
+                if (!ei(ee.HAw.SOUNDBOARD_ECHO_VIEWED, l)) return;
                 let { sound: r, authorId: s } = l;
-                X.default.track(Y.HAw.SOUNDBOARD_ECHO_VIEWED, {
+                J.default.track(ee.HAw.SOUNDBOARD_ECHO_VIEWED, {
                     voice_guild_id: t,
                     channel_id: n,
                     sound_id: r.soundId,
                     source_guild_id: r.guildId,
                     author_id: s,
-                    is_author: s === w.default.getCurrentUser()?.id,
+                    is_author: s === M.default.getCurrentUser()?.id,
                     location_stack: i,
                 });
             })({ guildId: t, channelId: n, echo: { sound: l, authorId: s, startedAt: I }, analyticsLocations: _ });
-    }, [_, s, k, n, d, t, l, I]);
-    let R = r.useCallback(() => {
+    }, [_, s, k, n, P, t, l, I]);
+    let O = r.useCallback(() => {
             v(l.soundId);
         }, [v, l.soundId]),
-        P = r.useCallback(() => {
+        w = r.useCallback(() => {
             (0, C.CZ)(l, n, _);
         }, [_, n, l]),
-        L = (0, u.bG)([A.A], () => A.A.isPlayingSound(l.soundId), [l]),
-        M = r.useRef(null),
-        D = r.useRef(null),
-        [U, V] = r.useState(0);
+        D = (0, u.bG)([A.A], () => A.A.isPlayingSound(l.soundId), [l]),
+        U = r.useRef(null),
+        V = r.useRef(null),
+        [W, F] = r.useState(0);
     if (
         (r.useLayoutEffect(() => {
-            let e = M.current;
+            let e = U.current;
             if (null == e) return;
             let t = e.offsetWidth;
-            (null == D.current && (D.current = t), V(D.current - t));
+            (null == V.current && (V.current = t), F(V.current - t));
         }, [c, k]),
         null == t || null == k)
     )
         return null;
-    let { emojiId: W, emojiName: F, emojiAnimated: B, name: G } = l;
+    let { emojiId: B, emojiName: G, emojiAnimated: K, name: H } = l;
     return (0, i.jsxs)("div", {
-        className: a()(eg.Iv, { [eg.E$]: d }),
+        className: a()(eS.Iv, { [eS.E$]: R }),
         style: { height: 36 },
         children: [
             (0, i.jsx)(h.Y, {
@@ -610,9 +614,9 @@ function eS(e) {
                     let { setPopoutRef: r } = e;
                     return (0, i.jsx)("div", {
                         ref: r,
-                        onMouseEnter: R,
+                        onMouseEnter: O,
                         onMouseLeave: N,
-                        children: (0, i.jsx)(ec, {
+                        children: (0, i.jsx)(eh, {
                             guildId: t,
                             channelId: n,
                             sound: l,
@@ -626,35 +630,36 @@ function eS(e) {
                 children: () =>
                     (0, i.jsx)("div", {
                         ref: j,
-                        onMouseEnter: R,
+                        onMouseEnter: O,
                         onMouseLeave: N,
-                        children: (0, i.jsx)(ex, { authorUser: k, mostRecentPlayedUser: T, guildId: t, channelId: n }),
+                        children: (0, i.jsx)(eE, { authorUser: k, mostRecentPlayedUser: T, guildId: t, channelId: n }),
                     }),
             }),
             (0, i.jsx)(f.m, {
-                text: d ? ei.intl.string(ei.t.VqNHoS) : null,
+                text: d?.reason ?? null,
                 children: (0, i.jsxs)(m.D, {
-                    innerRef: M,
-                    style: { marginInlineEnd: U },
-                    className: a()(eg.nG, { [eg.Tz]: L, [eg.Jx]: d }),
-                    onClick: d ? () => null : P,
-                    "aria-label": ei.intl.formatToPlainString(ei.t.VOmeSq, { name: G }),
+                    innerRef: U,
+                    style: { marginInlineEnd: W },
+                    className: a()(eS.nG, { [eS.Tz]: D, [eS.Jx]: R }),
+                    onClick: R ? void 0 : w,
+                    "aria-disabled": R,
+                    "aria-label": es.intl.formatToPlainString(es.t.VOmeSq, { name: H }),
                     children: [
-                        (null != F || null != W) &&
+                        (null != G || null != B) &&
                             (0, i.jsx)(x.A, {
                                 size: "reaction",
-                                className: eg.FA,
-                                emojiId: W,
-                                emojiName: F,
-                                animated: B,
+                                className: eS.FA,
+                                emojiId: B,
+                                emojiName: G,
+                                animated: K,
                             }),
-                        (0, i.jsx)(p.E, { variant: "body-md/medium", children: G }),
-                        (0, i.jsx)("div", { className: eg.SU }),
+                        (0, i.jsx)(p.E, { variant: "body-md/medium", children: H }),
+                        (0, i.jsx)("div", { className: eS.SU }),
                         (0, i.jsxs)(p.E, {
                             variant: "body-md/medium",
-                            className: eg.Zi,
+                            className: eS.Zi,
                             tabularNumbers: !0,
-                            children: ["x", (0, i.jsx)(S.A, { className: eg.Zi, value: c, digitWidth: 8 })],
+                            children: ["x", (0, i.jsx)(S.A, { className: eS.Zi, value: c, digitWidth: 8 })],
                         }),
                     ],
                 }),
@@ -662,32 +667,44 @@ function eS(e) {
         ],
     });
 }
-function eE(e) {
+function eA(e) {
     let { guildId: t, channelId: n } = e,
-        { activeEchoes: l, expiredEchoes: s } = (0, u.cf)([P], () => ({
+        { channel: l, isDeaf: s } = (0, u.cf)(
+            [b.A, w.Ay],
+            () => ({ channel: b.A.getChannel(n), isDeaf: w.Ay.isDeaf() }),
+            [n],
+        ),
+        { mute: a, suppress: c } = (0, O.A)(l),
+        d = null;
+    a
+        ? (d = es.intl.string(es.t["Ox4/zU"]))
+        : c
+          ? (d = es.intl.string(es.t["+YBKYI"]))
+          : s && (d = es.intl.string(es.t.X1lQli));
+    let { activeEchoes: h, expiredEchoes: f } = (0, u.cf)([P], () => ({
             activeEchoes: P.getActiveSoundboardEchoes(),
             expiredEchoes: P.getExpiredSoundboardEchoes(),
         })),
-        [a, c] = r.useState(new Map()),
-        [d, h] = r.useState(!1),
-        f = r.useCallback(() => {
-            (c(l), h(!0));
-        }, [l]),
-        m = r.useCallback(() => {
-            h(!1);
+        [m, p] = r.useState(new Map()),
+        [x, S] = r.useState(!1),
+        E = r.useCallback(() => {
+            (p(h), S(!0));
+        }, [h]),
+        y = r.useCallback(() => {
+            S(!1);
         }, []),
-        p = r.useMemo(() => {
-            if (!d) return Array.from(l.values()).slice(-3).reverse();
+        A = r.useMemo(() => {
+            if (!x) return Array.from(h.values()).slice(-3).reverse();
             let e = [];
-            for (let t of a.keys()) {
-                let n = l.get(t),
-                    i = s.get(t);
-                null != n ? e.push(n) : null != i && e.push({ ...i, disabled: !0 });
+            for (let t of m.keys()) {
+                let n = h.get(t),
+                    l = f.get(t);
+                null != n ? e.push(n) : null != l && e.push({ ...l, expired: !0 });
             }
             return e.slice(-3).reverse();
-        }, [a, l, s, d]),
-        x = r.useMemo(() => p.map((e, t) => ({ echo: e, y: 42 * t })), [p]),
-        S = (0, g.p)(x, {
+        }, [m, h, f, x]),
+        C = r.useMemo(() => A.map((e, t) => ({ echo: e, y: 42 * t })), [A]),
+        I = (0, g.p)(C, {
             keys: (e) => e.echo.sound.soundId,
             from: () => ({ opacity: 0 }),
             enter: (e) => {
@@ -704,40 +721,48 @@ function eE(e) {
             },
             config: o.config.gentle,
         }),
-        [E, y] = r.useState(null),
-        A = r.useRef(null);
-    (r.useEffect(() => () => clearTimeout(A.current), []),
-        null == E || p.some((e) => e.sound.soundId === E) || y(null));
-    let C = r.useCallback((e) => {
-            (clearTimeout(A.current), y(e));
+        [v, N] = r.useState(null),
+        k = r.useRef(null);
+    (r.useEffect(() => () => clearTimeout(k.current), []),
+        null == v || A.some((e) => e.sound.soundId === v) || N(null));
+    let T = r.useCallback((e) => {
+            (clearTimeout(k.current), N(e));
         }, []),
-        I = r.useCallback(() => {
-            (clearTimeout(A.current), (A.current = setTimeout(() => y(null), 200)));
+        j = r.useCallback(() => {
+            (clearTimeout(k.current), (k.current = setTimeout(() => N(null), 200)));
         }, []);
     return (0, i.jsx)("div", {
-        className: eg.ei,
-        style: { height: 42 * p.length },
-        onMouseEnter: f,
-        onMouseLeave: m,
-        children: S((e, l) =>
-            (0, i.jsxs)(i.Fragment, {
+        className: eS.ei,
+        style: { height: 42 * A.length },
+        onMouseEnter: E,
+        onMouseLeave: y,
+        children: I((e, l) => {
+            let {
+                echo: { expired: r, ...s },
+            } = l;
+            return (0, i.jsxs)(i.Fragment, {
                 children: [
                     (0, i.jsx)(o.animated.div, {
-                        className: eg.Ob,
+                        className: eS.Ob,
                         style: e,
-                        children: (0, i.jsx)(eS, {
+                        children: (0, i.jsx)(ey, {
                             guildId: t,
                             channelId: n,
-                            ...l.echo,
-                            disabled: l.echo.disabled ?? !1,
-                            onDetailsMouseEnter: C,
-                            onDetailsMouseLeave: I,
-                            showDetails: E === l.echo.sound.soundId,
+                            ...s,
+                            disabledState:
+                                !0 === r
+                                    ? { reason: es.intl.string(es.t.VqNHoS), isExpired: !0 }
+                                    : null != d
+                                      ? { reason: d, isExpired: !1 }
+                                      : null,
+                            onDetailsMouseEnter: T,
+                            onDetailsMouseLeave: j,
+                            showDetails: v === s.sound.soundId,
                         }),
                     }),
-                    (0, i.jsx)(ep, { guildId: t, channelId: n, echo: l.echo }),
+                    (0, i.jsx)(ex, { guildId: t, channelId: n, echo: s }),
                 ],
-            }),
-        ),
+            });
+        }),
     });
 }
