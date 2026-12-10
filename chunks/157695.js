@@ -27,10 +27,12 @@ function N() {
 function C(e, t) {
     (i = new Map(i)).set(e, t);
 }
-function O(e, t) {
+N();
+let O = [u.p.DESKTOP_ACCOUNT_PANEL_AREA, u.p.MOBILE_HOME_DOCK_AREA];
+function R(e, t) {
     ((S = new Set(S)), t ? S.add(e) : S.delete(e));
 }
-function R(e, t) {
+function y(e, t) {
     let n = u.p.QUEST_HOME_BANNER_DESKTOP,
         [i, ...r] = a.get(n) ?? [],
         s = i?.creative;
@@ -47,8 +49,7 @@ function R(e, t) {
         !0
     );
 }
-N();
-class y extends _.Ay.Store {
+class L extends _.Ay.Store {
     static displayName = "AdDeliveryStore";
     get lastFetchedQuestToDeliver() {
         return r;
@@ -84,7 +85,7 @@ class y extends _.Ay.Store {
         return S.has(e);
     }
 }
-let L = new y(E.h, {
+let b = new L(E.h, {
     LOGOUT: function () {
         N();
     },
@@ -145,6 +146,13 @@ let L = new y(E.h, {
         let { placement: t, responseTtlSeconds: n, fetchedAt: i, refetchOnFocus: r } = e;
         (a = new Map(a)).set(t, r ? I : [{ creative: null, fetchedAt: i, ttlMillis: (0, h.Ce)(n) }]);
     },
+    QUEST_PREVIEW_UPDATE: function (e) {
+        let t = !1,
+            n = new Map(a);
+        for (let e of O) n.delete(e) && (t = !0);
+        if (!t) return !1;
+        a = n;
+    },
     QUESTS_FETCH_QUEST_HOME_HERO_BEGIN: function (e) {
         let { placement: t } = e;
         ((T = !0), C(t, !0));
@@ -171,12 +179,12 @@ let L = new y(E.h, {
     },
     QUEST_SERIES_CLAIM_REWARD_BEGIN: function (e) {
         let { heroId: t } = e;
-        O(t, !0);
+        R(t, !0);
     },
     QUEST_SERIES_CLAIM_REWARD_SUCCESS: function (e) {
         let { heroId: t, entitlements: n } = e;
-        (O(t, !1),
-            R(
+        (R(t, !1),
+            y(
                 (e, n) => {
                     let { userStatus: i } = e;
                     return n.id === t && null != i;
@@ -189,14 +197,14 @@ let L = new y(E.h, {
     },
     QUEST_SERIES_CLAIM_REWARD_FAILURE: function (e) {
         let { heroId: t } = e;
-        O(t, !1);
+        R(t, !1);
     },
     QUESTS_USER_STATUS_UPDATE: function (e) {
         let { user_status: t } = e;
-        return R(
+        return y(
             (e) => e.id === t.quest_id,
             () => (0, A.tp)(t),
         );
     },
 });
-n.d(t, {}, { A: L });
+n.d(t, {}, { A: b });
