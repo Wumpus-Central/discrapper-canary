@@ -1635,8 +1635,13 @@ let lE = (0, i.UT)(lj, {
                     R.h.dispatch({
                         type: "GLOBAL_DISCOVERY_GAMES_ANNOUNCEMENTS_FETCH_SUCCESS",
                         announcements: a.announcements.map((e) => {
-                            let { game_id: t, message: l } = e;
-                            return { gameId: t, message: null == l ? null : (0, lb.pp)([l])[0] };
+                            let { game_id: t, guild_id: l, message: a } = e;
+                            return {
+                                gameId: t,
+                                guildId: l,
+                                channelId: a?.channel_id,
+                                message: null == a ? null : (0, lb.pp)([a])[0],
+                            };
                         }),
                     });
                 let s = new Set(

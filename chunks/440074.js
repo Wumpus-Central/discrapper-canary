@@ -700,7 +700,7 @@ function e6(e) {
         children: (0, l.jsx)(I.E, { variant: "body-sm/normal", children: t }),
     });
 }
-function e3(e) {
+function e5(e) {
     let { guildId: t } = e,
         n = (0, r.bG)([c.A], () => c.A.getGuild(t)?.features.has(eu.GuildFeatures.PREMIUM_TIER_3_OVERRIDE) === !0)
             ? { shouldShow: !0, text: k.intl.string(L.default.l9n4QZ) }
@@ -764,7 +764,7 @@ function e3(e) {
           })
         : null;
 }
-var e5 = n(652242);
+var e3 = n(652242);
 function e4(e) {
     let { guildId: t, powerup: n, badge: i } = e,
         [r, o] = s.useState(void 0);
@@ -777,7 +777,7 @@ function e4(e) {
         powerup: n,
         badge: i,
         children: [
-            (0, l.jsx)(e5.l, { className: B.Sl, powerup: n, isHovering: a }),
+            (0, l.jsx)(e3.l, { className: B.Sl, powerup: n, isHovering: a }),
             (0, l.jsx)(_.Ft, {
                 title: n.title,
                 textColor: u,
@@ -893,7 +893,7 @@ var ts = n(97808),
     ti = n(778712),
     tr = n(463930),
     to = n(730134),
-    ta = n(233824),
+    ta = n(611293),
     td = n(634850),
     tu = n(854627),
     tc = n(696451),
@@ -1516,7 +1516,7 @@ function tL(e) {
                               children: [
                                   R
                                       ? (0, l.jsxs)(l.Fragment, {
-                                            children: [(0, l.jsx)(tl, { guildId: N }), (0, l.jsx)(e3, { guildId: N })],
+                                            children: [(0, l.jsx)(tl, { guildId: N }), (0, l.jsx)(e5, { guildId: N })],
                                         })
                                       : (0, l.jsx)(tR, { guildId: N }),
                                   (0, l.jsx)(tG, { guildId: N }),

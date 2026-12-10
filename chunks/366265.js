@@ -4,7 +4,7 @@ var i = t(477900),
     a = t(834730),
     r = t(43990),
     o = t(367513),
-    c = t(233824),
+    c = t(611293),
     u = t(71393),
     d = t(576705),
     A = t(129230),
@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(233993),
     C = t(533233),
     x = t(652215),
-    f = t(682901),
-    p = t(792996),
+    p = t(682901),
+    f = t(792996),
     E = t(391203);
 function I() {
     return (0, i.jsxs)("svg", {
@@ -83,9 +83,9 @@ t.d(
                 (o.A.updateStageVideoLimitBoostUpsellDismissed(n.id, !0),
                     A.default.track(x.HAw.BOOSTING_UPSELL_CLICKED, {
                         guild_id: n.guild_id,
-                        type: f.e.VIDEO_STAGE_LIMIT,
+                        type: p.e.VIDEO_STAGE_LIMIT,
                         is_moderator: S,
-                        action: f.pd.DISMISS,
+                        action: p.pd.DISMISS,
                     }));
             }
             let y = { canModerate: S, audienceCount: j, channel: n, speakerCount: t },
@@ -98,7 +98,7 @@ t.d(
                 T &&
                     A.default.track(x.HAw.BOOSTING_UPSELL_VIEWED, {
                         guild_id: t.guild_id,
-                        type: f.e.VIDEO_STAGE_LIMIT,
+                        type: p.e.VIDEO_STAGE_LIMIT,
                         is_moderator: e,
                         listener_count: i + n,
                     });
@@ -114,12 +114,12 @@ t.d(
                                   (0, i.jsx)(a.E, {
                                       variant: "body-md/medium",
                                       color: "text-strong",
-                                      children: _ ? p.intl.string(p.t["T+zF9M"]) : p.intl.string(p.t["IZ+SVv"]),
+                                      children: _ ? f.intl.string(f.t["T+zF9M"]) : f.intl.string(f.t["IZ+SVv"]),
                                   }),
                                   (0, i.jsx)(a.E, {
                                       variant: "body-xs/medium",
                                       color: "text-default",
-                                      children: _ ? p.intl.string(p.t.Izgpmv) : p.intl.string(p.t["7FHbPG"]),
+                                      children: _ ? f.intl.string(f.t.Izgpmv) : f.intl.string(f.t["7FHbPG"]),
                                   }),
                               ],
                           }),
@@ -132,7 +132,7 @@ t.d(
                                                 onClick: b,
                                                 size: "sm",
                                                 variant: "secondary",
-                                                text: p.intl.string(p.t.L5eIZ2),
+                                                text: f.intl.string(f.t.L5eIZ2),
                                             }),
                                             (0, i.jsx)(r.$, {
                                                 variant: "expressive",
@@ -143,13 +143,13 @@ t.d(
                                                     }),
                                                         A.default.track(x.HAw.BOOSTING_UPSELL_CLICKED, {
                                                             guild_id: n.guild_id,
-                                                            type: f.e.VIDEO_STAGE_LIMIT,
+                                                            type: p.e.VIDEO_STAGE_LIMIT,
                                                             is_moderator: S,
-                                                            action: f.pd.BOOST,
+                                                            action: p.pd.BOOST,
                                                         }));
                                                 },
                                                 size: "sm",
-                                                text: p.intl.string(p.t.Uj0md3),
+                                                text: f.intl.string(f.t.Uj0md3),
                                             }),
                                         ],
                                     })
@@ -157,7 +157,7 @@ t.d(
                                         variant: "primary",
                                         onClick: b,
                                         size: "sm",
-                                        text: p.intl.string(p.t.WAI6xu),
+                                        text: f.intl.string(f.t.WAI6xu),
                                     }),
                           }),
                       ],
