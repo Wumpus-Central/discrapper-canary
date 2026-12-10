@@ -26432,6 +26432,7 @@
   "UoO0dk": "Invite friends to {orgName}",
   "kdLF2T": "Add friends",
   "NyR+6P": "{displayNoun, select, ALLIANCE {Add some friends so that you can invite them to this alliance!}CLAN {Add some friends so that you can invite them to this clan!}other {Add some friends so that you can invite them to this guild!}}",
+  "yvx1ml": "{displayNoun, select, ALLIANCE {Add some friends so that you can invite them to the {orgName} alliance. Upon joining, they will automatically get added to this server if not already a member.}CLAN {Add some friends so that you can invite them to the {orgName} clan. Upon joining, they will automatically get added to this server if not already a member.}other {Add some friends so that you can invite them to the {orgName} guild. Upon joining, they will automatically get added to this server if not already a member.}}",
   "3qrm/9": "No friends to invite yet",
   "xuM052": "{displayNoun, select, ALLIANCE {{orgName} alliance is full}CLAN {{orgName} clan is full}other {{orgName} guild is full}}",
   "txHfjn": "Upon accepting the invite, {username} will automatically join the guild's linked server if not already a member. Your invite expires in {days} days.",
