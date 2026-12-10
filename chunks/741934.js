@@ -1,6 +1,6 @@
 a.d(t, { A: () => R });
-var i = a(477900),
-    s = a(582128),
+var s = a(477900),
+    i = a(582128),
     n = a(503698),
     l = a.n(n),
     r = a(855986),
@@ -14,23 +14,23 @@ var i = a(477900),
     g = a(869006);
 function v(e) {
     let { widgetClipId: t, size: a } = e,
-        s = Math.round(((0, m.Ib)(t) ?? 0) * 100),
+        i = Math.round(((0, m.Ib)(t) ?? 0) * 100),
         n = (0, r.bG)([d.Ay], () => d.Ay.useReducedMotion),
-        u = 0 === s && !n;
-    return (0, i.jsx)("div", {
+        u = 0 === i && !n;
+    return (0, s.jsx)("div", {
         className: l()(g.ring, g[a]),
         role: "progressbar",
         "aria-label": h.intl.string(h.t.RFRuwZ),
-        "aria-valuenow": u ? void 0 : s,
+        "aria-valuenow": u ? void 0 : i,
         children: u
-            ? (0, i.jsx)(c.y, {
+            ? (0, s.jsx)(c.y, {
                   type: c.y.Type.SPINNING_CIRCLE_SIMPLE,
                   className: g.spinner,
                   itemClassName: g.spinnerArc,
                   "aria-hidden": !0,
               })
-            : (0, i.jsx)(p.a, {
-                  percent: s,
+            : (0, s.jsx)(p.a, {
+                  percent: i,
                   strokeSize: p.a.StrokeSizes.MEDIUM,
                   colorOverride: "var(--icon-overlay-light)",
               }),
@@ -38,62 +38,53 @@ function v(e) {
 }
 var y = a(579460);
 function R(e) {
-    let {
-            item: t,
-            ringSize: a,
-            isPlaying: n = !1,
-            isMuted: c = !0,
-            fit: p = "cover",
-            onEnded: m,
-            className: h,
-            modalKey: g,
-        } = e,
-        R = s.useRef(null),
-        b = "uploading" === t.status,
-        f = l()(y.Gt, { [y.ob]: b, [y.k6]: "contain" === p }),
+    let { item: t, ringSize: a, isPlaying: n = !1, isMuted: c = !0, onEnded: p, className: m, modalKey: h } = e,
+        g = i.useRef(null),
+        R = "uploading" === t.status,
+        b = l()(y.Gt, { [y.ob]: R }),
         I = (0, r.bG)([d.Ay], () => d.Ay.useReducedMotion),
-        [L, k] = s.useState(t),
-        [_, w] = s.useState(!1);
-    ((L.key !== t.key || L.status !== t.status) &&
-        (k(t), w(!I && L.key === t.key && "uploading" === L.status && "pending" === t.status)),
-        s.useEffect(() => {
-            let e = R.current;
+        [f, L] = i.useState(t),
+        [_, k] = i.useState(!1);
+    ((f.key !== t.key || f.status !== t.status) &&
+        (L(t), k(!I && f.key === t.key && "uploading" === f.status && "pending" === t.status)),
+        i.useEffect(() => {
+            let e = g.current;
             null != e && (e.muted = c);
         }, [c]));
-    let U = (0, u.LA)(g ?? ""),
-        A = n && (null == g || U);
+    let w = (0, u.LA)(h ?? ""),
+        U = n && (null == h || w);
     return (
-        s.useEffect(() => {
-            let e = R.current;
-            null != e && (A && e.paused ? e.play().catch(() => {}) : A || e.paused || e.pause());
-        }, [A, t.key]),
-        (0, i.jsxs)("div", {
-            className: l()(y.$_, h),
+        i.useEffect(() => {
+            let e = g.current;
+            null != e && (U && e.paused ? e.play().catch(() => {}) : U || e.paused || e.pause());
+        }, [U, t.key]),
+        (0, s.jsxs)("div", {
+            className: l()(y.$_, m),
             children: [
                 "saved" === t.status
                     ? null != t.videoURL
-                        ? (0, i.jsx)(o.A, {
-                              ref: R,
+                        ? (0, s.jsx)(o.A, {
+                              ref: g,
                               src: t.videoURL,
                               poster: t.thumbnailURL,
                               crossOrigin: "anonymous",
                               preload: "none",
                               muted: !0,
-                              loop: null == m,
-                              onEnded: m,
-                              className: f,
+                              loop: null == p,
+                              onEnded: p,
+                              className: b,
                           })
                         : null
-                    : (0, i.jsx)("img", { src: t.thumbnail, alt: "", className: f, loading: "lazy" }),
+                    : (0, s.jsx)("img", { src: t.thumbnail, alt: "", className: b, loading: "lazy" }),
                 _ &&
                     "pending" === t.status &&
-                    (0, i.jsx)("img", {
+                    (0, s.jsx)("img", {
                         src: t.thumbnail,
                         alt: "",
-                        className: l()(y.Gt, y.ob, y.JO, { [y.k6]: "contain" === p }),
-                        onAnimationEnd: () => w(!1),
+                        className: l()(y.Gt, y.ob, y.JO),
+                        onAnimationEnd: () => k(!1),
                     }),
-                b && (0, i.jsx)(v, { widgetClipId: t.key, size: a }),
+                R && (0, s.jsx)(v, { widgetClipId: t.key, size: a }),
             ],
         })
     );

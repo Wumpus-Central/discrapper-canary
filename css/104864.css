@@ -47,11 +47,6 @@
     object-fit: cover
 }
 
-.frameContain_QsRXyC {
-    -o-object-fit: contain;
-    object-fit: contain
-}
-
 .uploading_QsRXyC {
     filter: blur(12px);
     scale: 1.1
@@ -74,4 +69,4 @@
     }
 }
 
-/*# sourceMappingURL=104864.71cddfa3e1822299.css.map*/
+/*# sourceMappingURL=104864.a82077ad26113673.css.map*/

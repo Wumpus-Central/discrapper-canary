@@ -1,19 +1,19 @@
-var i = a(477900);
+var s = a(477900);
 a(582128);
-var s = a(503698),
-    n = a.n(s),
+var i = a(503698),
+    n = a.n(i),
     l = a(457404);
 a.d(
     t,
     {},
     {
         A: function (e) {
-            let { children: t, contentClassName: a } = e;
-            return (0, i.jsxs)("div", {
-                className: l.Lw,
+            let { children: t, className: a, contentClassName: i, placement: r = "bottom" } = e;
+            return (0, s.jsxs)("div", {
+                className: n()(l.Lw, { [l.Ik]: "top" === r }, a),
                 children: [
-                    (0, i.jsx)("div", { className: l.tB }),
-                    (0, i.jsx)("div", { className: n()(l.Qs, a), children: t }),
+                    (0, s.jsx)("div", { className: l.tB }),
+                    (0, s.jsx)("div", { className: n()(l.Qs, i), children: t }),
                 ],
             });
         },

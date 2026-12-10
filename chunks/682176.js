@@ -26,16 +26,9 @@ var n = i(477900),
     x = i(324973);
 let A = (0, p.qT)({
     createPromise: () =>
-        Promise.all([
-            i.e(985768),
-            i.e(936090),
-            i.e(146733),
-            i.e(398793),
-            i.e(56021),
-            i.e(791154),
-            i.e(384498),
-            i.e(271244),
-        ]).then(i.bind(i, 973513)),
+        Promise.all([i.e(985768), i.e(936090), i.e(398793), i.e(56021), i.e(791154), i.e(384498), i.e(271244)]).then(
+            i.bind(i, 973513),
+        ),
     webpackId: 973513,
     name: "DiscordVideoPlayer",
     renderLoader: () => (0, n.jsx)("div", { className: x.Lq }),

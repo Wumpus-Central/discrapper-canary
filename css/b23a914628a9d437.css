@@ -97,6 +97,75 @@
     transition: opacity .15s ease-out
 }
 
+.controls_-VCihl {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.time_-VCihl {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums
+}
+
+.volume_-VCihl {
+    flex-shrink: 0;
+    position: relative
+}
+
+.volume_-VCihl,
+.volumeSlider_-VCihl {
+    align-items: center;
+    display: flex
+}
+
+.volumeSlider_-VCihl {
+    background-color: var(--background-scrim);
+    border-radius: var(--radius-sm);
+    bottom: calc(100% + var(--space-8));
+    box-shadow: var(--shadow-high);
+    inset-inline-start: 50%;
+    opacity: 0;
+    padding: var(--space-8) var(--space-12);
+    pointer-events: none;
+    position: absolute;
+    transform: translate(-50%, 4px);
+    transition: opacity 50ms ease-in;
+    width: 88px
+}
+
+.full-motion .volumeSlider_-VCihl {
+    transition: opacity 50ms ease-in, transform 50ms ease-in
+}
+
+[dir=rtl] .volumeSlider_-VCihl {
+    transform: translate(50%, 4px)
+}
+
+.volumeSliderExpanded_-VCihl {
+    opacity: 1;
+    pointer-events: inherit;
+    transform: translate(-50%);
+    transition: opacity .15s ease-out
+}
+
+.full-motion .volumeSliderExpanded_-VCihl {
+    transition: opacity .15s ease-out, transform .15s ease-out
+}
+
+[dir=rtl] .volumeSliderExpanded_-VCihl {
+    transform: translate(50%)
+}
+
+.volumeSlider_-VCihl:after {
+    content: "";
+    height: var(--space-8);
+    inset-inline: 0;
+    position: absolute;
+    top: 100%
+}
+
 .clickable_wt0TKq {
     border-radius: var(--radius-sm);
     cursor: pointer
@@ -169,12 +238,12 @@
     position: absolute
 }
 
-.bottomRow_gjSLrr {
+.topRow_gjSLrr {
     gap: var(--space-8)
 }
 
-.bottomRow_gjSLrr,
-.titleSlot_gjSLrr {
+.titleSlot_gjSLrr,
+.topRow_gjSLrr {
     align-items: center;
     display: flex;
     min-width: 0
@@ -191,47 +260,40 @@
     min-width: 0
 }
 
-.bottomControls_gjSLrr,
-.previewGameIcon_gjSLrr {
+.previewGameIcon_gjSLrr,
+.topActions_gjSLrr {
     display: flex;
     flex-shrink: 0
 }
 
-.bottomControls_gjSLrr {
-    gap: var(--space-8);
-    margin-inline-start: auto;
-    opacity: 0;
-    transition: opacity 50ms ease-in
+.topActions_gjSLrr,
+.uploadControls_gjSLrr {
+    gap: var(--space-8)
 }
 
-.bareBottomControls_gjSLrr {
-    bottom: var(--custom-clips-gallery-preview-inset);
-    inset-inline-end: var(--custom-clips-gallery-preview-inset);
-    position: absolute
-}
-
-.topControls_gjSLrr {
-    opacity: 0;
-    transition: opacity 50ms ease-in
-}
-
-.topControls_gjSLrr,
 .uploadControls_gjSLrr {
     display: flex;
-    gap: var(--space-8);
     inset-inline-end: var(--custom-clips-gallery-preview-inset);
     position: absolute;
     top: var(--custom-clips-gallery-preview-inset)
 }
 
-.bottomControls_gjSLrr:focus-within,
-.previewFrame_gjSLrr:hover .bottomControls_gjSLrr,
-.previewFrame_gjSLrr:hover .topControls_gjSLrr,
-.topControls_gjSLrr:focus-within,
-.keyboard-mode .previewFrame_gjSLrr:focus-within .bottomControls_gjSLrr,
-.keyboard-mode .previewFrame_gjSLrr:focus-within .topControls_gjSLrr {
+.videoControlsOverlay_gjSLrr {
+    opacity: 0;
+    transition: opacity 50ms ease-in
+}
+
+.previewFrame_gjSLrr:not(:focus-within) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayVisible_gjSLrr),
+.previewFrame_gjSLrr:not(:focus-within) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayVisible_gjSLrr)>*,
+html:not(.keyboard-mode) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayVisible_gjSLrr),
+html:not(.keyboard-mode) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayVisible_gjSLrr)>* {
+    pointer-events: none
+}
+
+.videoControlsOverlayVisible_gjSLrr,
+.keyboard-mode .previewFrame_gjSLrr:focus-within .videoControlsOverlay_gjSLrr {
     opacity: 1;
     transition: opacity .15s ease-out
 }
 
-/*# sourceMappingURL=d48dc29c72091d48.css.map*/
+/*# sourceMappingURL=b23a914628a9d437.css.map*/
