@@ -21,8 +21,8 @@ var i = n(477900),
     N = n(927578),
     C = n(856383),
     O = n(87719),
-    R = n(77528),
-    y = n(678022),
+    R = n(92684),
+    y = n(77528),
     L = n(725807),
     b = n(774774),
     D = n(682901),
@@ -128,7 +128,7 @@ function x(e) {
 }
 function k(e) {
     let { onClose: t, analyticsLocationObject: n } = e,
-        r = (0, R.V)();
+        r = (0, y.V)();
     return (0, i.jsxs)("div", {
         className: M.ki,
         children: [
@@ -182,7 +182,7 @@ n.d(
                 } = e,
                 S = (0, u.bG)([p.Ay], () => p.Ay.useReducedMotion),
                 O = (0, I.Ay)(),
-                R = (0, N.EJ)(D.PremiumTypes.TIER_2, { useSpace: !1 });
+                y = (0, N.EJ)(D.PremiumTypes.TIER_2, { useSpace: !1 });
             switch (d) {
                 case D.e.AGGREGATE_PREMIUM_UPSELL_MODAL_FEATURE_EMOJI:
                     o()(null != a, "You must specify children for this upsell type");
@@ -230,13 +230,13 @@ n.d(
                                 planName: (0, N.Zw)(c),
                                 premiumMaxSize:
                                     c === D.pe.TIER_0
-                                        ? (0, y.wU)("PremiumOfferUpsell")
+                                        ? (0, R.g)("PremiumOfferUpsell")
                                             ? (0, N.EJ)(D.PremiumTypes.TIER_0, {
                                                   useSpace: !1,
                                                   isEclairUploadLimitRaised: !0,
                                               })
                                             : P.intl.string(P.t["C/Rhb9"])
-                                        : R,
+                                        : y,
                                 onClick: () => {
                                     ((0, g.pX)(v.BVt.APPLICATION_STORE), l?.());
                                 },
@@ -366,7 +366,7 @@ n.d(
             }
         },
         Vq: function (e) {
-            let t = (0, R.V)()?.subscriptionTrial,
+            let t = (0, y.V)()?.subscriptionTrial,
                 n = t?.skuId ?? D.pe.TIER_2;
             return (0, i.jsx)(f.E, {
                 variant: "body-xs/semibold",
