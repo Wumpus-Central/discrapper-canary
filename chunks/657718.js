@@ -42,6 +42,7 @@ function S(e) {
                 t,
                 o &&
                     (0, i.jsx)("div", {
+                        "aria-hidden": !n || void 0,
                         className: s()(I.spinnerWrapper, { [I.fadeIn]: n, [I.fadeOut]: !n }),
                         children: (0, i.jsx)(f.y, {
                             type: f.t.PULSING_ELLIPSIS,
