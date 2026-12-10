@@ -5,45 +5,50 @@ var i = t(477900),
     r = t(7807),
     o = t(263775),
     c = t(246356),
-    u = t(49999),
-    d = t(792996),
-    A = t(401191);
+    u = t(676279),
+    d = t(49999),
+    A = t(792996),
+    h = t(876708),
+    m = t(642313);
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { targetElementRef: n, openSoundboardPicker: t, shouldShowSoundboardPicker: h } = e,
-                [m, g] = (0, o.kn)([s.M.SOUNDBOARD_DESKTOP_NUX]),
-                C = l.useMemo(
+            let { targetElementRef: n, openSoundboardPicker: t, shouldShowSoundboardPicker: g } = e,
+                [C, x] = (0, o.kn)([s.M.SOUNDBOARD_DESKTOP_NUX]),
+                p = l.useMemo(
                     () => [
                         {
                             icon: r.SoundboardIcon,
-                            text: d.intl.string(d.t["6EJvHt"]),
+                            text: A.intl.string(A.t["6EJvHt"]),
                             onClick: () => {
-                                (t(), g(u.i.TAKE_ACTION));
+                                (t(), x(d.i.TAKE_ACTION));
                             },
                         },
                     ],
-                    [g, t],
+                    [x, t],
                 );
-            return (l.useEffect(() => {
-                h && m === s.M.SOUNDBOARD_DESKTOP_NUX && g(u.i.INDIRECT_ACTION);
-            }, [g, h, m]),
-            m !== s.M.SOUNDBOARD_DESKTOP_NUX)
-                ? null
-                : (0, i.jsx)(c.A, {
-                      children: (0, i.jsx)(a.A, {
-                          targetElementRef: n,
-                          graphic: { type: "image", src: A.A },
-                          title: d.intl.string(d.t.UaGc2V),
-                          body: d.intl.string(d.t.lyhz2x),
-                          position: "top",
-                          gradientColor: "pink",
-                          actions: C,
-                          onRequestClose: () => g(u.i.DISMISS),
-                      }),
-                  });
+            if (
+                (l.useEffect(() => {
+                    g && C === s.M.SOUNDBOARD_DESKTOP_NUX && x(d.i.INDIRECT_ACTION);
+                }, [x, g, C]),
+                C !== s.M.SOUNDBOARD_DESKTOP_NUX)
+            )
+                return null;
+            let f = (0, u.TM)() ? h.A : m.A;
+            return (0, i.jsx)(c.A, {
+                children: (0, i.jsx)(a.A, {
+                    targetElementRef: n,
+                    graphic: { type: "video", src: f, loop: !0, loopAt: 5 },
+                    title: A.intl.string(A.t.UaGc2V),
+                    body: A.intl.string(A.t.lyhz2x),
+                    position: "top",
+                    gradientColor: "pink",
+                    actions: p,
+                    onRequestClose: () => x(d.i.DISMISS),
+                }),
+            });
         },
     },
 );
