@@ -69,7 +69,7 @@ t.d(
                                     }
                                     for (let o of e.choices) {
                                         let e = s.choices.textByChoiceId[o.id];
-                                        o.allowText && n.includes(o.id) && "" === (e ?? "").trim()
+                                        o.textRequired && n.includes(o.id) && "" === (e ?? "").trim()
                                             ? t(i.u2.REQUIRED, { questionId: r, choiceId: o.id })
                                             : null != e &&
                                               null != o.textMaxLength &&
