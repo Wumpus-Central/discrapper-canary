@@ -1,5 +1,5 @@
-e.r(c);
-let r = JSON.parse(
-    '{"ryEPne":["ryEPne"],"p7a7oc":["p7a7oc"],"Z8GK4c":["Z8GK4c"],"BZm6pe":["BZm6pe"],"IEqWmf":["IEqWmf"],"DCUcOh":["DCUcOh"],"GU7kdp":["GU7kdp"],"zrDnxE":["zrDnxE"],"4Dgqx4":["4Dgqx4"],"qkpmj3":["qkpmj3"],"MZtqVC":["MZtqVC"],"pWVgH/":["pWVgH/"]}',
+o.r(e);
+let a = JSON.parse(
+    '{"ryEPne":["Your Nitro Basic upload limit is ",[1,"currentMaxSize"]],"p7a7oc":["Bigger files await"],"Z8GK4c":["Nitro Basic just unlocked ",[1,"maxSize"]," uploads. That\u2019s a whole lot of file."],"BZm6pe":[[1,"maxSize"]," uploads, live now"],"IEqWmf":["Your file upload limit just jumped to ",[1,"maxSize"],". That\u2019s a lot of file."],"DCUcOh":["Your plan lets you share files up to ",[1,"currentMaxSize"]],"GU7kdp":["Upgrade to Discord Nitro to share files up to ",[1,"maxSize"],", enough for videos like this one."],"zrDnxE":["Max file size is ",[1,"maxUploadStandard"]," (Beta). Upgrade to ",[8,"$b",["Discord Nitro"]]," for ",[1,"maxUploadPremium"]," file limit!"],"4Dgqx4":["The max file size is ",[1,"maxSize"]," (Beta). Upgrade to Discord Nitro to upload files up to ",[1,"premiumMaxSize"],"."],"qkpmj3":["Upgrade to Discord Nitro to upload files up to ",[1,"premiumMaxSize"],"."],"MZtqVC":["Upgrade to Discord Nitro to upload files up to ",[1,"premiumMaxSize"],". ",[8,"$link",["Learn More"],[[1,"onClick"]]]],"pWVgH/":["Max file size is ",[1,"maxSize"]," (Beta)."]}',
 );
-e.d(c, {}, { default: r });
+o.d(e, {}, { default: a });
