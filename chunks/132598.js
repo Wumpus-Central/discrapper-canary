@@ -210,14 +210,14 @@ function ee(e) {
                           (0, i.jsxs)("div", {
                               className: Q.wx,
                               children: [
-                                  (0, i.jsx)(Y.A, { className: Q.TK, children: P.intl.string(O.default.oHWnLy) }),
+                                  (0, i.jsx)(Y.A, { className: Q.TK, children: P.intl.string(O.default.QfMR3A) }),
                                   (0, i.jsx)(B.m, {
                                       text: P.intl.string(P.t.WAI6xu),
                                       children: (0, i.jsx)(F.D, {
                                           className: Q.r,
                                           onClick: l,
                                           role: "button",
-                                          "aria-label": P.intl.string(O.default.F3dWTe),
+                                          "aria-label": P.intl.string(O.default.p0TXL5),
                                           children: (0, i.jsx)(W.XSmallIcon, {
                                               size: "xs",
                                               color: "currentColor",
