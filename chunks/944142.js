@@ -1,15 +1,15 @@
 var r = n(855986),
-    s = n(73153);
-let i = new Map();
-class o extends r.Ay.Store {
+    l = n(73153);
+let s = new Map();
+class i extends r.Ay.Store {
     getLiveReload(e) {
-        return i.get(e) ?? null;
+        return s.get(e) ?? null;
     }
 }
-let l = new o(s.h, {
+let a = new i(l.h, {
     CONJURE_LIVE_RELOAD_SET: function (e) {
-        let { projectId: t, enabled: n, error: r, phase: s, step: o, background: l } = e;
-        i.set(t, { enabled: n, error: r, phase: s, step: o, ...(!0 === l ? { background: l } : {}) });
+        let { projectId: t, enabled: n, error: r, phase: l, step: i, background: a } = e;
+        s.set(t, { enabled: n, error: r, phase: l, step: i, ...(!0 === a ? { background: a } : {}) });
     },
 });
-n.d(t, {}, { A: l });
+n.d(t, {}, { A: a });

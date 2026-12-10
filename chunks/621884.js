@@ -1,6 +1,6 @@
 var n = i(477900),
-    a = i(582128),
-    r = i(598748),
+    r = i(582128),
+    a = i(598748),
     l = i(611599),
     u = i(382483),
     o = i(385113),
@@ -13,21 +13,21 @@ var n = i(477900),
     p = i(979892);
 let g = new l.Vy("ConjureWidgetCapture"),
     w = new Map();
-function A() {
+function b() {
     return new Promise((e) => requestAnimationFrame(() => e()));
 }
 function v(e) {
     let { applicationId: t, generateImageRef: i } = e,
-        r = a.useRef(null);
+        a = r.useRef(null);
     return (
-        a.useEffect(() => {
-            let e = r.current;
+        r.useEffect(() => {
+            let e = a.current;
             if (null == e) return;
             let t = !1;
             return (
                 (async function (e) {
-                    (await A(),
-                        await A(),
+                    (await b(),
+                        await b(),
                         await Promise.all(Array.from(e.querySelectorAll("img")).map((e) => e.decode().catch(() => {}))),
                         t || i(e));
                 })(e).catch(() => {}),
@@ -36,18 +36,18 @@ function v(e) {
                 }
             );
         }, [i]),
-        (0, n.jsx)("div", { ref: r, className: p.P, children: (0, n.jsx)(h.A, { applicationId: t }) })
+        (0, n.jsx)("div", { ref: a, className: p.P, children: (0, n.jsx)(h.A, { applicationId: t }) })
     );
 }
 function x(e, t, i) {
-    return new Promise((n, a) => {
-        let r = setTimeout(() => a(Error(i)), t);
+    return new Promise((n, r) => {
+        let a = setTimeout(() => r(Error(i)), t);
         e.then(
             (e) => {
-                (clearTimeout(r), n(e));
+                (clearTimeout(a), n(e));
             },
             (e) => {
-                (clearTimeout(r), a(e));
+                (clearTimeout(a), r(e));
             },
         );
     });
@@ -59,10 +59,10 @@ i.d(
         captureConjureProfileWidget: async function (e, t) {
             let i,
                 n,
-                a = w.get(e);
-            if (null == a) return { status: "unavailable" };
+                r = w.get(e);
+            if (null == r) return { status: "unavailable" };
             try {
-                [i, n] = await Promise.all([a(), x(t.resolveUploadUrl(), 12e3, "resolving the upload URL timed out")]);
+                [i, n] = await Promise.all([r(), x(t.resolveUploadUrl(), 12e3, "resolving the upload URL timed out")]);
             } catch (e) {
                 return (
                     g.warn("widget capture preparation failed", { err: e }),
@@ -72,8 +72,8 @@ i.d(
                     }
                 );
             }
-            let r = null == t.onAccepted ? { uploadToken: void 0 } : await t.onAccepted();
-            if (null == r) return { status: "unavailable" };
+            let a = null == t.onAccepted ? { uploadToken: void 0 } : await t.onAccepted();
+            if (null == a) return { status: "unavailable" };
             let l = Math.round(i.width),
                 u = Math.round(i.height),
                 o = {
@@ -90,7 +90,7 @@ i.d(
                     captureId: t.captureId,
                     meta: encodeURIComponent(JSON.stringify(o)),
                     build: t.build,
-                    uploadToken: r.uploadToken,
+                    uploadToken: a.uploadToken,
                 });
                 if (!e.ok) return { status: "failed", message: `the widget upload was refused (${e.status})` };
             } catch (e) {
@@ -106,11 +106,11 @@ i.d(
                     renderComponent: (e) => (null == t ? null : (0, n.jsx)(v, { ...e, applicationId: t })),
                     imageOptions: { scale: 2, dpr: 1 },
                 }),
-                l = a.useRef(i);
-            (a.useLayoutEffect(() => {
+                l = r.useRef(i);
+            (r.useLayoutEffect(() => {
                 l.current = i;
             }),
-                a.useEffect(() => {
+                r.useEffect(() => {
                     if (null == e || null == t) return;
                     let i = async () => {
                         let e = c.default.getCurrentUser();
@@ -127,20 +127,20 @@ i.d(
                         let n = o.A.getConfig(t)?.surfaces;
                         if (
                             !(0, f.yZ)({
-                                widgetTop: n?.[r.m.WIDGET_TOP] != null,
-                                widgetBottom: n?.[r.m.WIDGET_BOTTOM] != null,
-                                miniProfile: n?.[r.m.MINI_PROFILE] != null,
+                                widgetTop: n?.[a.m.WIDGET_TOP] != null,
+                                widgetBottom: n?.[a.m.WIDGET_BOTTOM] != null,
+                                miniProfile: n?.[a.m.MINI_PROFILE] != null,
                             }).hasAny
                         )
                             throw Error("the deployed preview app has no profile widget surfaces");
-                        let a = await x(
+                        let r = await x(
                                 l.current(),
                                 12e3 - (Date.now() - i),
                                 "rendering the widget took longer than the capture allows",
                             ),
-                            s = await createImageBitmap(a),
+                            s = await createImageBitmap(r),
                             h = { width: s.width / 2, height: s.height / 2 };
-                        return (s.close(), { blob: a, ...h });
+                        return (s.close(), { blob: r, ...h });
                     };
                     return (
                         w.set(e, i),

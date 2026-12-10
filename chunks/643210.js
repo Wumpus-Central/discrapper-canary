@@ -1,42 +1,42 @@
 var r = n(855986),
-    s = n(73153);
-let i = [],
-    o = [],
-    l = new Map(),
-    a = new Map();
-class c extends r.Ay.Store {
+    l = n(73153);
+let s = [],
+    i = [],
+    a = new Map(),
+    o = new Map();
+class d extends r.Ay.Store {
     getSessions(e) {
-        return l.get(e) ?? i;
+        return a.get(e) ?? s;
     }
     getTabs(e) {
-        return a.get(e) ?? o;
+        return o.get(e) ?? i;
     }
     getTab(e, t) {
         return this.getTabs(e).find((e) => e.session.id === t) ?? null;
     }
 }
-let d = new c(s.h, {
+let u = new d(l.h, {
     CONJURE_BROWSER_SESSIONS_SET: function (e) {
         var t;
         let { projectId: n, sessions: r } = e;
         if (
-            ((t = l.get(n) ?? i),
+            ((t = a.get(n) ?? s),
             t.length === r.length && t.every((e, t) => e.id === r[t].id && e.started_at === r[t].started_at))
         )
             return !1;
-        let s = [...r].sort((e, t) => e.started_at - t.started_at),
-            c = new Set(s.map((e) => e.id)),
-            d = (a.get(n) ?? o).filter((e) => !c.has(e.session.id)),
-            u = [
-                ...d
+        let l = [...r].sort((e, t) => e.started_at - t.started_at),
+            d = new Set(l.map((e) => e.id)),
+            u = (o.get(n) ?? i).filter((e) => !d.has(e.session.id)),
+            c = [
+                ...u
                     .filter((e) => !e.ended)
                     .map((e) => {
                         let { session: t } = e;
                         return { session: t, ended: !0 };
                     }),
-                ...d.filter((e) => e.ended),
+                ...u.filter((e) => e.ended),
             ].slice(0, 12);
-        return (l.set(n, r), a.set(n, [...s.map((e) => ({ session: e, ended: !1 })), ...u]), !0);
+        return (a.set(n, r), o.set(n, [...l.map((e) => ({ session: e, ended: !1 })), ...c]), !0);
     },
 });
-n.d(t, {}, { A: d });
+n.d(t, {}, { A: u });

@@ -677,8 +677,8 @@ var eX = n(554146),
     e8 = n(789645),
     e3 = n(826673),
     e6 = n(209932),
-    e7 = n(71393),
-    e9 = n(532624),
+    e9 = n(71393),
+    e7 = n(532624),
     e4 = n(723702),
     te = n(350535),
     tt = n(974504),
@@ -687,7 +687,7 @@ var eX = n(554146),
 function ti(e) {
     let { sound: t, className: n, isClosing: i } = e,
         r = (0, u.bG)([e6.A], () => e6.A.isFavoriteSound(t.soundId), [t.soundId]),
-        s = (0, u.bG)([e7.A], () => e7.A.getGuild(t.guildId), [t.guildId]),
+        s = (0, u.bG)([e9.A], () => e9.A.getGuild(t.guildId), [t.guildId]),
         a = (0, u.bG)([B.Ay], () => B.Ay.useReducedMotion, []),
         o = (0, u.bG)([q.A], () => q.A.isFocused()),
         c = null != t.emojiId || null != t.emojiName;
@@ -705,7 +705,7 @@ function ti(e) {
 }
 function tr(e) {
     let { className: t, onClose: r } = e,
-        a = (0, u.bG)([e9.Ay], () => e9.Ay.getKeybindForAction(eI.hCu.SOUNDBOARD_HOLD)),
+        a = (0, u.bG)([e7.Ay], () => e7.Ay.getKeybindForAction(eI.hCu.SOUNDBOARD_HOLD)),
         [o, c] = i.useState(() => (0, e3.k8)(eX.M.SOUNDBOARD_KEYBIND_TIP));
     if (null == a || !(0, e4.uF)() || o) return null;
     let d = () => {

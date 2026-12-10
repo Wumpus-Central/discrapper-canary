@@ -1,18 +1,18 @@
 n(321073);
 var r = n(41797);
-function s(e) {
+function l(e) {
     return e.spans.find((e) => null == e.parent) ?? null;
 }
-function i(e) {
+function s(e) {
     return e.spans.every((e) => null != e.end);
 }
-function o(e) {
-    return !e.live && !i(e);
-}
-function l(e) {
-    return { collapsed: p(e, (e) => e.depth > 0 && !e.children.some((e) => e.significant)), revealed: new Set() };
+function i(e) {
+    return !e.live && !s(e);
 }
 function a(e) {
+    return { collapsed: p(e, (e) => e.depth > 0 && !e.children.some((e) => e.significant)), revealed: new Set() };
+}
+function o(e) {
     return null == e
         ? ""
         : Object.entries(e)
@@ -22,35 +22,35 @@ function a(e) {
               })
               .join(" ");
 }
-function c(e) {
+function d(e) {
     return e.count > 1 ? e.totalMs : e.end - e.start;
 }
-function d(e, t) {
-    for (let n of (t(e), e.children)) d(n, t);
+function u(e, t) {
+    for (let n of (t(e), e.children)) u(n, t);
 }
-function u(e) {
+function c(e) {
     let t = e.name.search(/[.:]/),
         n = -1 === t ? e.name : e.name.slice(0, t),
         r = (-1 === t ? "" : e.name.slice(t + 1))
             .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
             .replace(/_/g, " ")
             .toLowerCase(),
-        s = e.attrs?.cmd ?? e.attrs?.model;
-    return { service: n, operation: "string" == typeof s && "" !== s ? `${r} \xb7 ${s}` : r };
+        l = e.attrs?.cmd ?? e.attrs?.model;
+    return { service: n, operation: "string" == typeof l && "" !== l ? `${r} \xb7 ${l}` : r };
 }
 function p(e, t) {
     let n = new Set();
     return (
         !(function e(r) {
-            for (let s of (r.children.length > 0 && t(r) && n.add(r.key), r.children)) e(s);
+            for (let l of (r.children.length > 0 && t(r) && n.add(r.key), r.children)) e(l);
         })(e),
         n
     );
 }
-function h(e) {
-    return `${e.name} ${a(e.attrs)}`;
-}
 function _(e) {
+    return `${e.name} ${o(e.attrs)}`;
+}
+function h(e) {
     let t = new Map();
     for (let n of e.spans) {
         let e = t.get(n.parent) ?? [];
@@ -63,17 +63,17 @@ function f(e, t) {
     return t.end ?? e.as_of;
 }
 function g(e, t, n, r) {
-    let s = t
+    let l = t
             .map((t) => [Math.max(t.start, n), Math.min(f(e, t), r)])
             .filter((e) => {
                 let [t, n] = e;
                 return n > t;
             })
             .sort((e, t) => e[0] - t[0]),
-        i = 0,
-        o = -1 / 0;
-    for (let [e, t] of s) t <= o || ((i += t - Math.max(e, o)), (o = t));
-    return i;
+        s = 0,
+        i = -1 / 0;
+    for (let [e, t] of l) t <= i || ((s += t - Math.max(e, i)), (i = t));
+    return s;
 }
 n.d(
     t,
@@ -83,7 +83,7 @@ n.d(
             let n = new Set(e.collapsed),
                 r = new Set(e.revealed);
             return (
-                d(t, (e) => {
+                u(t, (e) => {
                     (n.delete(e.key), r.add(e.key));
                 }),
                 { collapsed: n, revealed: r }
@@ -92,86 +92,86 @@ n.d(
         IE: function (e, t) {
             let n = null;
             return (
-                d(e, (e) => {
+                u(e, (e) => {
                     e.key === t && (n = e);
                 }),
                 n
             );
         },
-        JQ: i,
-        N5: u,
-        Sj: a,
+        JQ: s,
+        N5: c,
+        Sj: o,
         TK: function (e, t) {
-            let n = _(e);
-            function i(e) {
+            let n = h(e);
+            function s(e) {
                 return !n.has(e.id) && null != e.end && null == e.error;
             }
-            let o = s(e);
-            if (null == o) return null;
-            let l = (function s(o, l, a, c) {
-                    let d = o[0],
-                        p = Math.min(...o.map((e) => e.start)),
-                        _ = Math.max(...o.map((t) => f(e, t))),
-                        E = o.map((t) => f(e, t) - t.start),
-                        S = 1 === o.length ? (n.get(d.id) ?? []) : [],
-                        y = 1 === o.length && null != d.marker,
-                        m = y && null != e.ended_at && "end" === d.marker,
-                        T = null != e.ended_at && p >= e.ended_at,
-                        { service: O, operation: N } = u(d),
-                        b = t.categorize(d, O),
-                        C = {
-                            key: 1 === o.length ? `span-${d.id}` : `fold-${d.id}`,
-                            depth: l,
-                            span: d,
-                            count: o.length,
+            let i = l(e);
+            if (null == i) return null;
+            let a = (function l(i, a, o, d) {
+                    let u = i[0],
+                        p = Math.min(...i.map((e) => e.start)),
+                        h = Math.max(...i.map((t) => f(e, t))),
+                        E = i.map((t) => f(e, t) - t.start),
+                        m = 1 === i.length ? (n.get(u.id) ?? []) : [],
+                        T = 1 === i.length && null != u.marker,
+                        S = T && null != e.ended_at && "end" === u.marker,
+                        C = null != e.ended_at && p >= e.ended_at,
+                        { service: A, operation: R } = c(u),
+                        y = t.categorize(u, A),
+                        O = {
+                            key: 1 === i.length ? `span-${u.id}` : `fold-${u.id}`,
+                            depth: a,
+                            span: u,
+                            count: i.length,
                             start: p,
-                            end: _,
+                            end: h,
                             totalMs: E.reduce((e, t) => e + t, 0),
                             maxMs: Math.max(...E),
-                            selfMs: _ - p - g(e, S, p, _),
-                            running: null == d.end,
-                            failed: null != d.error,
-                            parallel: o.some((t) =>
-                                a.some((n) => {
-                                    var r, s, i;
+                            selfMs: h - p - g(e, m, p, h),
+                            running: null == u.end,
+                            failed: null != u.error,
+                            parallel: i.some((t) =>
+                                o.some((n) => {
+                                    var r, l, s;
                                     return (
-                                        !o.includes(n) &&
-                                        ((r = e), (s = t), (i = n), s.start < f(r, i) && i.start < f(r, s))
+                                        !i.includes(n) &&
+                                        ((r = e), (l = t), (s = n), l.start < f(r, s) && s.start < f(r, l))
                                     );
                                 }),
                             ),
-                            outlivedParent: _ > c && !T,
-                            service: O,
-                            operation: N,
-                            category: b,
-                            colorSlot: (0, r.bF)(t, b),
+                            outlivedParent: h > d && !C,
+                            service: A,
+                            operation: R,
+                            category: y,
+                            colorSlot: (0, r.bF)(t, y),
                             significant: !1,
-                            marker: y,
-                            endMark: m,
+                            marker: T,
+                            endMark: S,
                             children: [],
                             descendants: 0,
                         },
-                        A = new Map();
-                    for (let e of S) i(e) && A.set(h(e), (A.get(h(e)) ?? 0) + 1);
-                    let R = new Set(),
-                        k = C.marker ? 1 / 0 : _;
-                    for (let e of S) {
-                        let t = h(e);
-                        if (i(e) && (A.get(t) ?? 0) >= 4) {
-                            if (R.has(t)) continue;
-                            R.add(t);
-                            let e = S.filter((e) => i(e) && h(e) === t);
-                            C.children.push(s(e, l + 1, S, k));
-                        } else C.children.push(s([e], l + 1, S, k));
+                        N = new Map();
+                    for (let e of m) s(e) && N.set(_(e), (N.get(_(e)) ?? 0) + 1);
+                    let U = new Set(),
+                        w = O.marker ? 1 / 0 : h;
+                    for (let e of m) {
+                        let t = _(e);
+                        if (s(e) && (N.get(t) ?? 0) >= 4) {
+                            if (U.has(t)) continue;
+                            U.add(t);
+                            let e = m.filter((e) => s(e) && _(e) === t);
+                            O.children.push(l(e, a + 1, m, w));
+                        } else O.children.push(l([e], a + 1, m, w));
                     }
-                    return ((C.descendants = C.children.reduce((e, t) => e + t.count + t.descendants, 0)), C);
-                })([o], 0, [], 1 / 0),
-                a = 0.1 * (l.end - l.start);
+                    return ((O.descendants = O.children.reduce((e, t) => e + t.count + t.descendants, 0)), O);
+                })([i], 0, [], 1 / 0),
+                o = 0.1 * (a.end - a.start);
             return (
-                d(l, (e) => {
-                    e.significant = e.marker || c(e) >= a;
+                u(a, (e) => {
+                    e.significant = e.marker || d(e) >= o;
                 }),
-                l
+                a
             );
         },
         TN: function (e, t) {
@@ -186,40 +186,40 @@ n.d(
             );
         },
         W7: function (e) {
-            let t = _(e),
+            let t = h(e),
                 n = e.ended_at ?? 1 / 0;
             return new Map(
                 e.spans.map((r) => {
-                    let s = Math.min(r.start, n),
-                        i = Math.min(f(e, r), n);
-                    return [r.id, i - s - g(e, t.get(r.id) ?? [], s, i)];
+                    let l = Math.min(r.start, n),
+                        s = Math.min(f(e, r), n);
+                    return [r.id, s - l - g(e, t.get(r.id) ?? [], l, s)];
                 }),
             );
         },
         _0: function (e, t, n) {
-            let r = [...l(t).collapsed].filter((e) => !n.has(e));
+            let r = [...a(t).collapsed].filter((e) => !n.has(e));
             return 0 === r.length ? e : { ...e, collapsed: new Set([...e.collapsed, ...r]) };
         },
-        bM: s,
+        bM: l,
         dj: function (e) {
             return Math.max(1, ...e.spans.map((t) => f(e, t)));
         },
-        hB: l,
+        hB: a,
         lQ: function (e) {
-            return e.spans.some((e) => null != e.error) || s(e)?.attrs?.ok === !1 || o(e)
+            return e.spans.some((e) => null != e.error) || l(e)?.attrs?.ok === !1 || i(e)
                 ? "error"
-                : i(e)
+                : s(e)
                   ? "ok"
                   : "running";
         },
-        lp: o,
+        lp: i,
         nF: function (e) {
             let t = e / 6,
                 n = 10 ** Math.floor(Math.log10(t)),
                 r = [1, 2, 5, 10].map((e) => e * n).find((e) => e >= t) ?? t,
-                s = [];
-            for (let t = 0; t <= e; t += r) s.push(t);
-            return s;
+                l = [];
+            for (let t = 0; t <= e; t += r) l.push(t);
+            return l;
         },
         rQ: function (e) {
             return { collapsed: p(e, (e) => e.depth > 0), revealed: new Set() };
@@ -232,33 +232,33 @@ n.d(
             return (
                 !(function e(r) {
                     if ((n.push({ kind: "node", key: r.key, node: r }), t.collapsed.has(r.key))) return;
-                    let s = t.revealed.has(r.key),
-                        i = [];
-                    function o() {
-                        (1 === i.length
-                            ? e(i[0])
-                            : i.length > 1 &&
+                    let l = t.revealed.has(r.key),
+                        s = [];
+                    function i() {
+                        (1 === s.length
+                            ? e(s[0])
+                            : s.length > 1 &&
                               n.push({
                                   kind: "smaller",
-                                  key: `smaller-${i[0].key}`,
+                                  key: `smaller-${s[0].key}`,
                                   parentKey: r.key,
                                   depth: r.depth + 1,
-                                  count: i.reduce((e, t) => e + t.count, 0),
-                                  start: Math.min(...i.map((e) => e.start)),
-                                  end: Math.max(...i.map((e) => e.end)),
-                                  totalMs: i.reduce((e, t) => e + c(t), 0),
+                                  count: s.reduce((e, t) => e + t.count, 0),
+                                  start: Math.min(...s.map((e) => e.start)),
+                                  end: Math.max(...s.map((e) => e.end)),
+                                  totalMs: s.reduce((e, t) => e + d(t), 0),
                               }),
-                            (i = []));
+                            (s = []));
                     }
-                    for (let t of r.children) s || t.significant ? (o(), e(t)) : i.push(t);
-                    o();
+                    for (let t of r.children) l || t.significant ? (i(), e(t)) : s.push(t);
+                    i();
                 })(e),
                 n
             );
         },
         x7: function (e) {
             let t = new Set();
-            return (d(e, (e) => t.add(e.key)), t);
+            return (u(e, (e) => t.add(e.key)), t);
         },
     },
 );

@@ -4,8 +4,8 @@ var l = t(149468),
     u = t(851767),
     o = t(734057),
     _ = t(498642),
-    s = t(696451),
-    a = t(71393),
+    a = t(696451),
+    s = t(71393),
     f = t(24898),
     c = t(217366),
     d = t(994500),
@@ -24,14 +24,14 @@ t.d(
             let t = r.guild_id,
                 i = f.Ay.isVideoEnabled(),
                 { voice_state_count: n, video_stream_count: u, video_enabled: _ } = (0, l.JK)(t, e, i),
-                { custom_status_count: s } = (0, l.dL)(t, e);
+                { custom_status_count: a } = (0, l.dL)(t, e);
             return {
                 voice_state_count: n,
                 channel_type: r.type,
                 channel_bitrate: r.bitrate,
                 video_stream_count: u,
                 video_enabled: _,
-                custom_status_count: s,
+                custom_status_count: a,
             };
         },
         E4: function (e, r) {
@@ -39,7 +39,7 @@ t.d(
             let { userId: t, guildId: l } = e,
                 o = E.default.getUser(t),
                 _ = i.A.getUserAffinity(t),
-                a = null != l ? s.Ay.getMember(l, t) : null;
+                s = null != l ? a.Ay.getMember(l, t) : null;
             return {
                 relationship_type: d.A.getRelationshipType(t),
                 profile_layout: r,
@@ -47,7 +47,7 @@ t.d(
                 is_bot_profile: o?.bot,
                 user_status: (0, n.CD)(t),
                 profile_properties: (0, n.XH)({ user: o, userProfile: e._userProfile }),
-                guild_profile_properties: (0, n.XH)({ guildMember: a, guildMemberProfile: e._guildMemberProfile }),
+                guild_profile_properties: (0, n.XH)({ guildMember: s, guildMemberProfile: e._guildMemberProfile }),
                 num_mutual_guilds: u.A.getMutualGuilds(t)?.length,
                 num_mutual_friends: u.A.getMutualFriendsCount(t),
                 profile_badges:
@@ -82,14 +82,14 @@ t.d(
             if (null == e) return;
             let r = o.A.getChannel(e);
             if (null == r) return;
-            let t = a.A.getGuild(r.guild_id),
+            let t = s.A.getGuild(r.guild_id),
                 l = null == t && r.isDM() && E.default.getUser(r.recipients[0])?.bot === !0,
                 i = r.isPrivate() ? r.recipients.length : 0,
                 n = t?.features.has(g.GuildFeatures.VIP_REGIONS),
                 u = _.A.getMemberCount(r.guild_id),
-                s = c.Ay.getSnapshot(e, 10 * h.A.Millis.SECOND),
-                f = s.unread,
-                d = s.mentionCount;
+                a = c.Ay.getSnapshot(e, 10 * h.A.Millis.SECOND),
+                f = a.unread,
+                d = a.mentionCount;
             return {
                 channel_type: r.type,
                 is_app_dm: l,

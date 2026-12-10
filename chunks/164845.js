@@ -1,63 +1,63 @@
-a.d(e, { A: () => C });
-var r = a(477900),
-    n = a(582128),
-    l = a(503698),
-    s = a.n(l),
-    i = a(855986),
-    o = a(834730),
-    c = a(559106),
-    d = a(783977),
-    u = a(43990),
-    m = a(559647),
-    h = a(775602),
-    f = a(531685),
-    g = a(957071),
-    v = a(34595),
-    p = a(391712),
-    x = a(950189),
-    y = a(591138),
-    b = a(258576),
-    j = a(792996),
-    w = a(200160),
-    N = a(465410);
+r.d(e, { A: () => C });
+var a = r(477900),
+    n = r(582128),
+    s = r(503698),
+    l = r.n(s),
+    i = r(855986),
+    o = r(834730),
+    c = r(559106),
+    d = r(783977),
+    u = r(43990),
+    m = r(559647),
+    h = r(775602),
+    f = r(531685),
+    g = r(957071),
+    p = r(34595),
+    v = r(391712),
+    x = r(950189),
+    y = r(591138),
+    b = r(258576),
+    j = r(792996),
+    w = r(200160),
+    N = r(465410);
 function S(t) {
-    let { prompts: e, paused: a } = t,
-        { index: l, length: s } = (function (t, e) {
-            let [a, r] = n.useState(() =>
+    let { prompts: e, paused: r } = t,
+        { index: s, length: l } = (function (t, e) {
+            let [r, a] = n.useState(() =>
                     e ? { index: 0, length: t[0].length, phase: "holding" } : { index: 0, length: 0, phase: "typing" },
                 ),
-                [l, s] = n.useState(e);
-            e !== l && (s(e), e && r((e) => ({ ...e, length: t[e.index].length, phase: "holding" })));
-            let i = n.useRef(a.length);
+                [s, l] = n.useState(e);
+            e !== s && (l(e), e && a((e) => ({ ...e, length: t[e.index].length, phase: "holding" })));
+            let i = n.useRef(r.length);
             n.useLayoutEffect(() => {
-                i.current = a.length;
+                i.current = r.length;
             });
-            let { index: o, phase: c } = a;
+            let { index: o, phase: c } = r;
             return (
                 n.useEffect(() => {
                     if (e) return;
-                    let a = t[o].length;
+                    let r = t[o].length;
                     if ("holding" === c) {
-                        let t = window.setTimeout(() => r((t) => ({ ...t, phase: "deleting" })), 1400);
+                        let t = window.setTimeout(() => a((t) => ({ ...t, phase: "deleting" })), 1400);
                         return () => window.clearTimeout(t);
                     }
                     let n = "typing" === c,
-                        l = i.current,
-                        s = performance.now(),
-                        d = l,
+                        s = i.current,
+                        l = performance.now(),
+                        d = s,
                         u = 0,
                         m = 0;
                     return (
                         (u = requestAnimationFrame(function e(i) {
-                            let c = Math.floor((i - s) / (n ? 14 : 4)),
-                                h = n ? Math.min(a, l + c) : Math.max(0, l - c);
-                            (h !== d && ((d = h), r((t) => ({ ...t, length: h }))),
-                                n && h === a
-                                    ? r((t) => ({ ...t, length: h, phase: "holding" }))
+                            let c = Math.floor((i - l) / (n ? 14 : 4)),
+                                h = n ? Math.min(r, s + c) : Math.max(0, s - c);
+                            (h !== d && ((d = h), a((t) => ({ ...t, length: h }))),
+                                n && h === r
+                                    ? a((t) => ({ ...t, length: h, phase: "holding" }))
                                     : n || 0 !== h
                                       ? (u = requestAnimationFrame(e))
                                       : (m = window.setTimeout(
-                                            () => r({ index: (o + 1) % t.length, length: 0, phase: "typing" }),
+                                            () => a({ index: (o + 1) % t.length, length: 0, phase: "typing" }),
                                             250,
                                         )));
                         })),
@@ -66,34 +66,34 @@ function S(t) {
                         }
                     );
                 }, [t, e, o, c]),
-                a
+                r
             );
-        })(e, a);
-    return (0, r.jsx)(o.E, {
+        })(e, r);
+    return (0, a.jsx)(o.E, {
         variant: "body-md/normal",
         color: "text-muted",
         className: w.RC,
-        children: e[l].slice(0, s),
+        children: e[s].slice(0, l),
     });
 }
 function A(t) {
-    let { prompts: e, paused: a } = t,
-        l = (function (t, e) {
-            let [a, r] = n.useState(0);
+    let { prompts: e, paused: r } = t,
+        s = (function (t, e) {
+            let [r, a] = n.useState(0);
             return (
                 n.useEffect(() => {
                     if (e || t < 2) return;
-                    let a = window.setInterval(() => r((e) => (e + 1) % t), 2e3);
-                    return () => window.clearInterval(a);
+                    let r = window.setInterval(() => a((e) => (e + 1) % t), 2e3);
+                    return () => window.clearInterval(r);
                 }, [t, 2e3, e]),
-                a
+                r
             );
-        })(e.length, a);
-    return (0, r.jsx)(o.E, { variant: "body-md/normal", color: "text-muted", className: w.RC, children: e[l] });
+        })(e.length, r);
+    return (0, a.jsx)(o.E, { variant: "body-md/normal", color: "text-muted", className: w.RC, children: e[s] });
 }
 function I(t) {
     let { boxFocused: e } = t,
-        a = n.useMemo(
+        r = n.useMemo(
             () =>
                 (0, y.c)().map((t) => {
                     let { shortPrompt: e } = t;
@@ -101,20 +101,20 @@ function I(t) {
                 }),
             [],
         ),
-        l = (0, i.bG)([h.Ay], () => h.Ay.useReducedMotion),
-        s = (0, i.bG)([f.A], () => f.A.isFocused()),
-        o = e || !s;
-    return (0, r.jsx)("div", {
+        s = (0, i.bG)([h.Ay], () => h.Ay.useReducedMotion),
+        l = (0, i.bG)([f.A], () => f.A.isFocused()),
+        o = e || !l;
+    return (0, a.jsx)("div", {
         className: w.qf,
         "aria-hidden": !0,
-        children: l ? (0, r.jsx)(A, { prompts: a, paused: o }) : (0, r.jsx)(S, { prompts: a, paused: o }),
+        children: s ? (0, a.jsx)(A, { prompts: r, paused: o }) : (0, a.jsx)(S, { prompts: r, paused: o }),
     });
 }
 function C(t) {
     let {
             idea: e,
-            inputRef: a,
-            onIdeaChange: l,
+            inputRef: r,
+            onIdeaChange: s,
             onSubmit: i,
             submitting: h,
             submitDisabled: f,
@@ -129,87 +129,87 @@ function C(t) {
         T = n.useRef(null),
         O = n.useId(),
         _ = "" !== e,
-        { addFiles: H, pasteFiles: D, removeAttachment: z } = C;
+        { addFiles: D, pasteFiles: H, removeAttachment: z } = C;
     n.useLayoutEffect(() => {
-        let t = a.current;
+        let t = r.current;
         null != t &&
             (t.scrollHeight <= t.clientHeight && (t.style.height = "auto"), (t.style.height = `${t.scrollHeight}px`));
-    }, [e, a]);
+    }, [e, r]);
     let F = n.useCallback(
         (t) => {
             "Enter" !== t.key || t.shiftKey || t.nativeEvent.isComposing || (t.preventDefault(), f || i());
         },
         [f, i],
     );
-    return (0, r.jsxs)("div", {
+    return (0, a.jsxs)("div", {
         className: w.kL,
         children: [
-            (0, r.jsxs)("div", {
+            (0, a.jsxs)("div", {
                 ref: T,
-                className: s()(w.yk, { [w._m]: "serverHome" === P, [w.Sl]: null != y }),
+                className: l()(w.yk, { [w._m]: "serverHome" === P, [w.Sl]: null != y }),
                 children: [
-                    (0, r.jsxs)(o.E, {
+                    (0, a.jsxs)(o.E, {
                         variant: "body-md/normal",
                         color: "text-default",
                         className: w.Ox,
                         children: [
-                            (0, r.jsx)(c.vN, {
+                            (0, a.jsx)(c.vN, {
                                 ringTarget: T,
                                 ringClassName: w.Rg,
-                                children: (0, r.jsx)("textarea", {
-                                    ref: a,
-                                    className: s()(w.hF, N.yL),
+                                children: (0, a.jsx)("textarea", {
+                                    ref: r,
+                                    className: l()(w.hF, N.yL),
                                     rows: 3,
                                     value: e,
                                     "aria-label": j.intl.string(b.default.cwrS1O),
                                     "aria-invalid": null != y,
                                     "aria-describedby": null != y ? O : void 0,
-                                    onChange: (t) => l(t.currentTarget.value),
+                                    onChange: (t) => s(t.currentTarget.value),
                                     onKeyDown: F,
-                                    onPaste: (t) => D(t),
+                                    onPaste: (t) => H(t),
                                     onFocus: () => R(!0),
                                     onBlur: () => R(!1),
                                 }),
                             }),
-                            _ ? null : (0, r.jsx)(I, { boxFocused: k }),
+                            _ ? null : (0, a.jsx)(I, { boxFocused: k }),
                         ],
                     }),
                     C.attachments.length > 0
-                        ? (0, r.jsx)("div", {
+                        ? (0, a.jsx)("div", {
                               className: w.ZO,
                               children: C.attachments.map((t) => {
                                   let { draft: e } = t;
-                                  return (0, r.jsx)(v.Nl, { draft: e, onRemove: z }, e.localId);
+                                  return (0, a.jsx)(p.Nl, { draft: e, onRemove: z }, e.localId);
                               }),
                           })
                         : null,
-                    (0, r.jsxs)("div", {
+                    (0, a.jsxs)("div", {
                         className: w.KE,
                         children: [
-                            (0, r.jsx)(g.A, {
+                            (0, a.jsx)(g.A, {
                                 navId: "conjure-home-attach",
                                 disabled: h,
                                 buttonClassName: w.gb,
                                 iconClassName: w.Xv,
-                                onAddFiles: H,
+                                onAddFiles: D,
                                 onImport: E,
                             }),
-                            (0, r.jsxs)("div", {
+                            (0, a.jsxs)("div", {
                                 className: w.Rc,
                                 children: [
-                                    (0, r.jsx)(x.A, {
-                                        settings: S ?? p.A4,
-                                        tiers: p.lO,
-                                        choices: (0, p.Pu)(),
+                                    (0, a.jsx)(x.A, {
+                                        settings: S ?? v.A4,
+                                        tiers: v.lO,
+                                        choices: (0, v.Pu)(),
                                         disabled: h,
                                         onChange: A,
                                         className: w.gb,
-                                        icon: (0, r.jsx)(d.FiltersHorizontalIcon, {
+                                        icon: (0, a.jsx)(d.FiltersHorizontalIcon, {
                                             size: "refresh_sm",
                                             color: "currentColor",
                                         }),
                                     }),
-                                    (0, r.jsx)(u.$, {
+                                    (0, a.jsx)(u.$, {
                                         variant: "primary",
                                         size: "sm",
                                         icon: m.SendMessageIcon,
@@ -226,7 +226,7 @@ function C(t) {
                 ],
             }),
             null != y
-                ? (0, r.jsx)(o.E, {
+                ? (0, a.jsx)(o.E, {
                       id: O,
                       variant: "body-sm/normal",
                       color: "text-feedback-critical",

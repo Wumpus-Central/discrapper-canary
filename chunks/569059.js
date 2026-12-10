@@ -1,11 +1,11 @@
 var t = l(582128),
-    a = l(688810),
+    i = l(688810),
     r = l(468450),
-    i = l(339984);
+    a = l(339984);
 let s = [{ name: "gif, webp", extensions: ["gif", "webp"] }];
 function u(e) {
-    let { uploadType: n, guildId: l, isPremiumTryItOut: i = !1, returnRef: s, filters: u } = e,
-        { newestAnalyticsLocation: o } = (0, a.Ay)();
+    let { uploadType: n, guildId: l, isPremiumTryItOut: a = !1, returnRef: s, filters: u } = e,
+        { newestAnalyticsLocation: o } = (0, i.Ay)();
     return t.useCallback(
         () =>
             (0, r.XD)({
@@ -13,11 +13,11 @@ function u(e) {
                 analyticsSource: o,
                 filters: u,
                 guildId: l ?? void 0,
-                isTryItOut: i,
+                isTryItOut: a,
                 stackingBehavior: "stack",
                 returnRef: s,
             }),
-        [n, l, i, o, s, u],
+        [n, l, a, o, s, u],
     );
 }
 l.d(
@@ -25,11 +25,11 @@ l.d(
     {},
     {
         P: function (e) {
-            return u({ ...e, uploadType: i.HL.BANNER });
+            return u({ ...e, uploadType: a.HL.BANNER });
         },
         _: function (e) {
             let { isPremiumTryItOut: n, ...l } = e;
-            return u({ ...l, uploadType: i.HL.AVATAR, isPremiumTryItOut: n, filters: n ? s : void 0 });
+            return u({ ...l, uploadType: a.HL.AVATAR, isPremiumTryItOut: n, filters: n ? s : void 0 });
         },
     },
 );

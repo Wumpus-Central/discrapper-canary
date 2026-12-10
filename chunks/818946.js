@@ -27,8 +27,8 @@ var i = n(477900),
     v = n(428152),
     j = n(192308),
     O = n(682901),
-    D = n(652215),
-    P = n(67640),
+    P = n(652215),
+    D = n(67640),
     R = n(792996),
     L = n(60498),
     G = n(808532);
@@ -39,7 +39,7 @@ function U(e) {
         [o, u] = l.useState(!1),
         { id: A, currentPeriodEnd: E, planId: f } = t,
         p = l.useCallback(() => {
-            (N.default.track(D.HAw.GIFTED_SUBSCRIPTION_CANCEL_CLICKED, {
+            (N.default.track(P.HAw.GIFTED_SUBSCRIPTION_CANCEL_CLICKED, {
                 subscription_id: A,
                 gift_subscription_plan_id: f,
                 row_state: s.kind,
@@ -49,10 +49,10 @@ function U(e) {
                     title: R.intl.string(R.t.LZunzZ),
                     subtitle:
                         "pending" === s.kind || null == r
-                            ? R.intl.string(P.default["1T/Qjw"])
-                            : R.intl.formatToPlainString(P.default.VPktVS, { endDate: E, username: r }),
+                            ? R.intl.string(D.default["1T/Qjw"])
+                            : R.intl.formatToPlainString(D.default.VPktVS, { endDate: E, username: r }),
                     confirmText: R.intl.string(R.t["cY+Oob"]),
-                    cancelText: R.intl.string(P.default["3T+pGu"]),
+                    cancelText: R.intl.string(D.default["3T+pGu"]),
                     variant: "critical",
                     onConfirm: async () => {
                         try {
@@ -91,7 +91,7 @@ function U(e) {
                 }));
         }, [A, a]),
         _ = (function (e, t) {
-            if (e.status !== D.Dmq.ACTIVE) return !1;
+            if (e.status !== P.Dmq.ACTIVE) return !1;
             switch (t.kind) {
                 case "pending":
                     return !t.isCanceled;
@@ -135,20 +135,20 @@ function V(e) {
                     })(t);
             }, [t]),
             null != s ? r : null),
-        g = null != m ? R.intl.formatToPlainString(P.default.kVUGot, { username: m }) : null,
+        g = null != m ? R.intl.formatToPlainString(D.default.kVUGot, { username: m }) : null,
         h = [],
         p = null;
     switch (d.kind) {
         case "pending":
             ((h = [R.intl.formatToPlainString(R.t.nZBvUR, { hours: Math.max(0, (0, a.A)(d.expiresAt, new Date())) })]),
-                d.isCanceled && (p = R.intl.string(P.default.bWW0Gp)));
+                d.isCanceled && (p = R.intl.string(D.default.bWW0Gp)));
             break;
         case "active":
             h = [g, R.intl.formatToPlainString(L.default.MR4VnX, { renewalDate: d.renewsAt })];
             break;
         case "canceled":
         case "payment_failed":
-            ((h = [g]), (p = R.intl.string("canceled" === d.kind ? P.default.bWW0Gp : P.default.nZIlOV)));
+            ((h = [g]), (p = R.intl.string("canceled" === d.kind ? D.default.bWW0Gp : D.default.nZIlOV)));
     }
     let S = h.filter((e) => null != e);
     return (0, i.jsxs)("div", {
@@ -175,7 +175,7 @@ function V(e) {
                                     null == (o = (0, v.Tr)(n))
                                         ? R.intl.string(R.t.lG6a5x)
                                         : R.intl.formatToPlainString(
-                                              o.interval === O.WT.MONTH ? P.default.DLvbaf : P.default.eXhipA,
+                                              o.interval === O.WT.MONTH ? D.default.DLvbaf : D.default.eXhipA,
                                               { intervalCount: o.intervalCount },
                                           )),
                             }),
@@ -269,7 +269,7 @@ function k(e) {
                     (0, i.jsx)(E.E, {
                         variant: "body-lg/medium",
                         color: "text-strong",
-                        children: R.intl.string(P.default.HLHZSh),
+                        children: R.intl.string(D.default.HLHZSh),
                     }),
                     (0, i.jsx)("div", {
                         className: G.p_,

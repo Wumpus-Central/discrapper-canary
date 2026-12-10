@@ -1,7 +1,7 @@
 var t = l(477900),
-    a = l(582128),
+    i = l(582128),
     r = l(503698),
-    i = l.n(r),
+    a = l.n(r),
     s = l(719442),
     u = l(235599),
     o = l(855986),
@@ -10,8 +10,8 @@ var t = l(477900),
     g = l(15626),
     v = l(559106),
     f = l(452027),
-    h = l(281595),
-    p = l(355622),
+    p = l(281595),
+    h = l(355622),
     b = l(408018),
     m = l(186306),
     A = l(140177),
@@ -20,46 +20,46 @@ var t = l(477900),
     C = l(35277),
     k = l(339200),
     x = l(702483),
-    N = l(490682),
-    j = l(306749),
+    j = l(490682),
+    N = l(306749),
     P = l(375499),
     E = l(298737),
-    w = l(267102),
+    S = l(267102),
     R = l(413599),
-    S = l(253932),
+    w = l(253932),
     D = l(95701),
     L = l(652215),
-    M = l(551483),
+    G = l(551483),
     T = l(307731),
-    G = l(569622),
-    O = l(465410),
-    B = l(736541);
-let V = (0, D.createChannelRecord)({ id: "1", type: L.rbe.DM });
-function _(e) {
+    M = l(569622),
+    H = l(465410),
+    V = l(736541);
+let O = (0, D.createChannelRecord)({ id: "1", type: L.rbe.DM });
+function B(e) {
     let { editor: n, pickerIntention: l } = e,
         r = (0, o.bG)([R.A], () => R.A.theme),
-        i = a.useRef(null),
-        s = a.useCallback(
+        a = i.useRef(null),
+        s = i.useCallback(
             (e, l) => {
-                let { emoji: t, willClose: a } = e;
+                let { emoji: t, willClose: i } = e;
                 (null != t &&
                     (!(function (e, n) {
                         let l = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                             t = n.animated ? "a" : "",
-                            a = n.originalName ?? n.name ?? "",
+                            i = n.originalName ?? n.name ?? "",
                             r = `:${n.name}:`,
-                            i = null != n.id ? `<${t}:${a.replace(/:/g, "")}:${n.id}>` : null,
-                            s = k.VW.areStylesDisabled(e) || null == i ? r : i;
+                            a = null != n.id ? `<${t}:${i.replace(/:/g, "")}:${n.id}>` : null,
+                            s = k.VW.areStylesDisabled(e) || null == a ? r : a;
                         m.o.withSingleEntry(e, () => {
                             C.b.insertText(e, s + (l ? " " : ""));
                         });
-                    })(n, t, a),
+                    })(n, t, i),
                     k.VW.focus(n)),
-                    a && l());
+                    i && l());
             },
             [n],
         ),
-        u = a.useCallback(
+        u = i.useCallback(
             (e) => {
                 let { closePopout: n } = e;
                 return (0, t.jsx)(d.N, {
@@ -83,22 +83,22 @@ function _(e) {
             [s, l, r],
         );
     return (0, t.jsx)("div", {
-        className: G.S0,
+        className: M.S0,
         onMouseDown: (e) => e.preventDefault(),
         children: (0, t.jsx)(c.Y, {
-            targetElementRef: i,
+            targetElementRef: a,
             renderPopout: u,
             position: "top",
             animation: c.Y.Animation.NONE,
             align: "right",
             children: (e, n) => {
                 let { isShown: l } = n;
-                return (0, t.jsx)(P.A, { ...e, ref: i, active: l, tabIndex: 0, className: G.Z8 });
+                return (0, t.jsx)(P.A, { ...e, ref: a, active: l, tabIndex: 0, className: M.Z8 });
             },
         }),
     });
 }
-function z(e) {
+function _(e) {
     let {
             editor: n,
             placeholder: l,
@@ -108,19 +108,19 @@ function z(e) {
             pickerIntention: d,
             onChangeValue: c,
             onKeyDown: f,
-            onFocus: h,
-            onBlur: p,
+            onFocus: p,
+            onBlur: h,
             ariaLabelledByProp: b,
         } = e,
-        m = a.useContext(g._),
+        m = i.useContext(g._),
         I = m?.errorMessageId != null,
-        k = a.useRef(null),
-        j = a.useRef(null),
-        P = a.useCallback(() => n, [n]),
-        E = a.useCallback((e) => [...(0, N.A)(n, e, void 0), ...(0, x.A)(n, e)], [n]);
+        k = i.useRef(null),
+        N = i.useRef(null),
+        P = i.useCallback(() => n, [n]),
+        E = i.useCallback((e) => [...(0, j.A)(n, e, void 0), ...(0, x.A)(n, e)], [n]);
     return (
-        a.useEffect(() => {
-            let e = j.current;
+        i.useEffect(() => {
+            let e = N.current;
             if (null != e)
                 return (
                     e.ownerDocument.addEventListener("scroll", n, { capture: !0 }),
@@ -132,16 +132,16 @@ function z(e) {
         }, []),
         (0, t.jsxs)(t.Fragment, {
             children: [
-                (0, t.jsx)(y.A, { ref: k, getSlateEditor: P, containerRef: j }),
+                (0, t.jsx)(y.A, { ref: k, getSlateEditor: P, containerRef: N }),
                 (0, t.jsx)(v.vN, {
                     children: (0, t.jsxs)("div", {
-                        className: i()(G.I6, B["body-sm/normal"]),
+                        className: a()(M.I6, V["body-sm/normal"]),
                         "data-error": I || void 0,
                         "data-disabled": r || void 0,
                         children: [
                             (0, t.jsx)("div", {
-                                ref: j,
-                                className: i()(G.XG, O.yL),
+                                ref: N,
+                                className: a()(M.XG, H.yL),
                                 onMouseDown: (e) => {
                                     e.target === e.currentTarget &&
                                         (e.preventDefault(), C.b.resetSelectionToEditorEnd(n), u.rL.focus(n));
@@ -149,8 +149,8 @@ function z(e) {
                                 onScroll: () => k.current?.hide(),
                                 children: (0, t.jsx)(A.A, {
                                     id: m?.controlId,
-                                    containerClassName: G.RZ,
-                                    className: G.EN,
+                                    containerClassName: M.RZ,
+                                    className: M.EN,
                                     editor: n,
                                     placeholder: l,
                                     readOnly: r,
@@ -159,8 +159,8 @@ function z(e) {
                                     decorate: E,
                                     onChange: c,
                                     onKeyDown: f,
-                                    onFocus: h,
-                                    onBlur: p,
+                                    onFocus: p,
+                                    onBlur: h,
                                     "aria-labelledby": b ?? m?.labelId,
                                     "aria-describedby": m?.describedById,
                                     "aria-errormessage": m?.errorMessageId,
@@ -168,7 +168,7 @@ function z(e) {
                                     "aria-required": o || void 0,
                                 }),
                             }),
-                            !r && (0, t.jsx)(_, { editor: n, pickerIntention: d }),
+                            !r && (0, t.jsx)(B, { editor: n, pickerIntention: d }),
                         ],
                     }),
                 }),
@@ -185,7 +185,7 @@ l.d(
                     value: n,
                     placeholder: l,
                     minLength: r,
-                    maxLength: i,
+                    maxLength: a,
                     autoFocus: o = !1,
                     error: d,
                     emojiPickerIntention: c = T.EmojiIntention.CHAT,
@@ -197,24 +197,24 @@ l.d(
                     "aria-labelledby": k,
                     ...x
                 } = e,
-                N = (function (e) {
-                    let n = a.useContext(w.Ay),
-                        l = S.SI.useSetting(),
-                        [t] = a.useState(() => {
+                j = (function (e) {
+                    let n = i.useContext(S.Ay),
+                        l = w.SI.useSetting(),
+                        [t] = i.useState(() => {
                             let t = (0, s.ie)();
                             return (
                                 (t.children = (0, b.x7)(e)),
-                                (t.selection = { anchor: M.K, focus: M.K }),
-                                (0, j.a)({
+                                (t.selection = { anchor: G.K, focus: G.K }),
+                                (0, N.a)({
                                     editor: t,
-                                    chatInputType: p.oU.GENERIC_RICH_TEXTAREA,
-                                    channel: V,
+                                    chatInputType: h.oU.GENERIC_RICH_TEXTAREA,
+                                    channel: O,
                                     windowContext: n,
                                     previewMarkdown: l,
                                     updateState: (e, n, l) => {
-                                        let { value: t, selection: a } = l;
+                                        let { value: t, selection: i } = l;
                                         (void 0 !== t && (e.children = t),
-                                            null != a && (e.selection = a),
+                                            null != i && (e.selection = i),
                                             e.onChange());
                                     },
                                 }),
@@ -222,60 +222,60 @@ l.d(
                             );
                         });
                     return (
-                        a.useLayoutEffect(() => {
+                        i.useLayoutEffect(() => {
                             t.onChange();
                         }, [t]),
-                        a.useEffect(() => {
+                        i.useEffect(() => {
                             t.previewMarkdown !== l && ((t.previewMarkdown = l), t.onChange());
                         }, [t, l]),
                         t
                     );
                 })(n),
-                [P, E] = a.useState(n);
-            a.useImperativeHandle(
+                [P, E] = i.useState(n);
+            i.useImperativeHandle(
                 g,
                 () => ({
                     focus(e) {
-                        (C.b.resetSelectionToEditorEnd(N), u.rL.toDOMNode(N, N).focus(e));
+                        (C.b.resetSelectionToEditorEnd(j), u.rL.toDOMNode(j, j).focus(e));
                     },
                     blur() {
-                        u.rL.toDOMNode(N, N).blur();
+                        u.rL.toDOMNode(j, j).blur();
                     },
                 }),
-                [N],
+                [j],
             );
             let { fieldProps: R } = (0, f.n)(x),
                 { disabled: D, required: L } = R,
                 {
-                    setShouldValidate: G,
-                    errorMessage: O,
-                    hasError: B,
-                } = (0, h.Y)({ validateOn: "change", error: d, value: P, minLength: r, maxLength: i }),
-                _ = a.useRef(P);
-            _.current = P;
-            let F = a.useCallback(
+                    setShouldValidate: M,
+                    errorMessage: H,
+                    hasError: V,
+                } = (0, p.Y)({ validateOn: "change", error: d, value: P, minLength: r, maxLength: a }),
+                B = i.useRef(P);
+            B.current = P;
+            let z = i.useCallback(
                 (e) => {
                     let n = (0, I.WO)(e, { mode: "raw" });
-                    n !== _.current && (E(n), G(!0), v?.(n));
+                    n !== B.current && (E(n), M(!0), v?.(n));
                 },
-                [v, G],
+                [v, M],
             );
             return (
-                a.useEffect(() => {
-                    n !== _.current &&
-                        ((N.children = (0, b.x7)(n)), (N.selection = { anchor: M.K, focus: M.K }), N.onChange(), E(n));
-                }, [n, N]),
+                i.useEffect(() => {
+                    n !== B.current &&
+                        ((j.children = (0, b.x7)(n)), (j.selection = { anchor: G.K, focus: G.K }), j.onChange(), E(n));
+                }, [n, j]),
                 (0, t.jsx)(f.D, {
                     ...R,
-                    errorMessage: B ? O : void 0,
-                    children: (0, t.jsx)(z, {
-                        editor: N,
+                    errorMessage: V ? H : void 0,
+                    children: (0, t.jsx)(_, {
+                        editor: j,
                         placeholder: l,
                         readOnly: D,
                         autoFocus: o,
                         required: L,
                         pickerIntention: c,
-                        onChangeValue: F,
+                        onChangeValue: z,
                         onKeyDown: m,
                         onFocus: A,
                         onBlur: y,

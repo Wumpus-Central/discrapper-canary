@@ -1,9 +1,9 @@
 var r = n(975189),
-    s = n(303345);
-let i = new Map();
-function o(e) {
-    let t = i.get(e);
-    null != t && (i.delete(e), clearTimeout(t.timeout), t.reject(Error("Publishing schedule response unavailable")));
+    l = n(303345);
+let s = new Map();
+function i(e) {
+    let t = s.get(e);
+    null != t && (s.delete(e), clearTimeout(t.timeout), t.reject(Error("Publishing schedule response unavailable")));
 }
 n.d(
     t,
@@ -13,27 +13,27 @@ n.d(
             var n;
             return (
                 (n = { type: "set_publish_schedule", trigger: t, supports_errors: !0 }),
-                new Promise((t, s) => {
-                    if (i.has(e)) return void s(Error("Publishing schedule request already pending"));
-                    let l = setTimeout(() => o(e), 15e3);
-                    i.set(e, { resolve: t, reject: s, timeout: l });
+                new Promise((t, l) => {
+                    if (s.has(e)) return void l(Error("Publishing schedule request already pending"));
+                    let a = setTimeout(() => i(e), 15e3);
+                    s.set(e, { resolve: t, reject: l, timeout: a });
                     try {
                         let t = (0, r.KY)(e);
                         if (null == t) throw Error("Not connected");
                         t.sendPublishScheduleMessage(n);
                     } catch {
-                        o(e);
+                        i(e);
                     }
                 })
             );
         },
-        Fc: o,
+        Fc: i,
         Rd: {
             publish_schedule(e, t) {
                 let { schedule: n, error: r } = e,
-                    { projectId: o } = t,
-                    l = i.get(o);
-                null != l && (i.delete(o), clearTimeout(l.timeout), null != r ? l.reject(new s.A(r)) : l.resolve(n));
+                    { projectId: i } = t,
+                    a = s.get(i);
+                null != a && (s.delete(i), clearTimeout(a.timeout), null != r ? a.reject(new l.A(r)) : a.resolve(n));
             },
         },
     },

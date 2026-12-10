@@ -896,13 +896,13 @@ function eD(e) {
                 [e0, o],
             )),
             { handlePaste: o, handleGlobalPaste: u }),
-        e7 = i.useCallback(
+        e9 = i.useCallback(
             (e) => {
                 Y?.();
             },
             [Y],
         ),
-        e9 = i.useCallback(
+        e7 = i.useCallback(
             (e) => {
                 e !== ez.current ? eQ.current && k?.(null, (0, ec.WO)(e, { mode: "raw" }), e) : eQ.current && Y();
             },
@@ -1064,10 +1064,10 @@ function eD(e) {
                         spellCheck: en,
                         autoFocus: !eS,
                         canFocus: !A,
-                        onChange: e9,
+                        onChange: e7,
                         onFocus: _,
                         onBlur: R,
-                        onClick: e7,
+                        onClick: e9,
                         onPaste: e3,
                         onKeyDown: e5,
                         onKeyUp: e8,

@@ -1,11 +1,11 @@
-a.d(e, { z: () => u, H: () => m });
-var r = a(687966),
-    n = a(323384),
-    l = a(632015),
-    s = a(31300),
-    i = a(231483),
-    o = a(430392),
-    c = a(591138);
+r.d(e, { z: () => u, H: () => m });
+var a = r(687966),
+    n = r(323384),
+    s = r(632015),
+    l = r(31300),
+    i = r(231483),
+    o = r(430392),
+    c = r(591138);
 let d = {
         "server-calendar": "/assets/1d701ea289cc99e6.svg",
         "cowboy-chat-bot": "/assets/56e489e9c5907add.svg",
@@ -16,10 +16,10 @@ let d = {
         "kd-tracker": "/assets/05c0d07952b2d93f.svg",
     },
     u = {
-        games: r.GameControllerIcon,
+        games: a.GameControllerIcon,
         apps: n.AppsIcon,
-        profile_widget: l.WidgetsIcon,
-        overlay_widget: s.ScreenIcon,
+        profile_widget: s.WidgetsIcon,
+        overlay_widget: l.ScreenIcon,
         automod: i.ShieldIcon,
         chat_bot: o.RobotIcon,
     };

@@ -27,13 +27,13 @@ var i = n(477900),
     v = n(83617),
     j = n(615396),
     O = n(543767),
-    D = n(198317),
-    P = n(793574),
+    P = n(198317),
+    D = n(793574),
     R = n(166532),
     L = n(778705);
 function G(e) {
     let { dropdownProps: t, subscription: n, openInvoice: l } = e,
-        { analyticsLocations: s } = (0, _.Ay)(P.A.SUBSCRIPTION_DETAILS);
+        { analyticsLocations: s } = (0, _.Ay)(D.A.SUBSCRIPTION_DETAILS);
     return null == l
         ? (0, i.jsx)(x.Ay, { ...t, disabled: !0 })
         : (0, i.jsx)(x.Ay, {
@@ -66,7 +66,7 @@ function k(e) {
             subscription: t,
             onPaymentSourceAdded: s,
             highlightAddPaymentMethodButton: a,
-            analyticsLocation: P,
+            analyticsLocation: D,
             currentInvoicePreview: R,
             disabled: L = !1,
             openInvoice: k,
@@ -79,7 +79,7 @@ function k(e) {
             hasFetchedPaymentSources: H,
             hasFetchedSubscriptionPlans: Y,
             hasFetchError: W,
-        } = (0, D.A)(t, R),
+        } = (0, P.A)(t, R),
         { analyticsLocations: K } = (0, _.Ay)(),
         [q, Z] = l.useState(!1),
         [Q, J] = l.useState(null),
@@ -87,7 +87,7 @@ function k(e) {
     async function et(e, n, i) {
         (Z(!0), J(null));
         try {
-            (null == e ? await p.r6(t, n, i, K, P) : await p.uK(t, e, i, K, P), ee(n));
+            (null == e ? await p.r6(t, n, i, K, D) : await p.uK(t, e, i, K, D), ee(n));
         } catch (e) {
             J(e instanceof I.Ay ? e : new I.Ay(e));
         } finally {
@@ -104,7 +104,7 @@ function k(e) {
                     renewal: !0,
                     currency: null != e ? void 0 : l,
                     analyticsLocations: K,
-                    analyticsLocation: P,
+                    analyticsLocation: D,
                 }),
                 u = { amount: o.subtotal, currency: o.currency };
             R.currency !== o.currency || R.total !== o.total
@@ -161,7 +161,7 @@ function k(e) {
     }
     let el = () => {
             (0, c.mM)(
-                async () => (e) => (0, i.jsx)(S.default, { ...e, onAddPaymentSource: ei, analyticsLocation: P }),
+                async () => (e) => (0, i.jsx)(S.default, { ...e, onAddPaymentSource: ei, analyticsLocation: D }),
                 {
                     onCloseCallback: () => {
                         (0, f.ET)();

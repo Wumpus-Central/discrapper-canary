@@ -1,5 +1,5 @@
 var r = n(73153),
-    s = n(975189);
+    l = n(975189);
 n.d(
     t,
     {},
@@ -19,7 +19,7 @@ n.d(
             },
         },
         c: function (e, t) {
-            let n = (0, s.KY)(e);
+            let n = (0, l.KY)(e);
             try {
                 if (null == n) throw Error("Not connected");
                 return (n.sendLiveReload(t), !0);

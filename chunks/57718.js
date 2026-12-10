@@ -1,8 +1,8 @@
 var s,
     i = n(477900);
 n(582128);
-var o = n(503698),
-    r = n.n(o),
+var r = n(503698),
+    o = n.n(r),
     a = n(156150),
     l = n(646514),
     u = n(462887),
@@ -22,7 +22,7 @@ n.d(
                     className: e,
                     logotypeClassName: n,
                     gameTileSize: s = 24,
-                    quest: o,
+                    quest: r,
                     separatorSpacing: I = 2,
                     theme: f = A.NJ8.DARK,
                     withCosponsor: T = !0,
@@ -30,11 +30,11 @@ n.d(
                     logotypeStyle: L,
                     onLoadComplete: _,
                 } = t,
-                S = (0, u.M)(f) ? A.NJ8.DARK : A.NJ8.LIGHT,
-                y = (0, C.a5)(o.id, S),
-                N = T && null != o.config.cosponsorMetadata && null != y;
+                N = (0, u.M)(f) ? A.NJ8.DARK : A.NJ8.LIGHT,
+                S = (0, C.a5)(r.id, N),
+                y = T && null != r.config.cosponsorMetadata && null != S;
             return (0, i.jsxs)("div", {
-                className: r()(x.Iu, e),
+                className: o()(x.Iu, e),
                 children: [
                     O &&
                         (0, i.jsx)(E._M, {
@@ -44,7 +44,7 @@ n.d(
                                     ref: t,
                                     className: x._Y,
                                     alt: "",
-                                    src: (0, d.tW)(o, d.fY.GAME_TILE, S).url,
+                                    src: (0, d.tW)(r, d.fY.GAME_TILE, N).url,
                                     style: {
                                         borderRadius: (function (t) {
                                             switch (t) {
@@ -65,14 +65,14 @@ n.d(
                         children: (t) =>
                             (0, i.jsx)(a.animated.img, {
                                 ref: t,
-                                className: r()(x.lW, n, { [x.TO]: N }),
+                                className: o()(x.lW, n, { [x.TO]: y }),
                                 style: L,
-                                alt: o.config.messages.gameTitle,
-                                src: (0, d.tW)(o, d.fY.LOGO_TYPE, S).url,
+                                alt: r.config.messages.gameTitle,
+                                src: (0, d.tW)(r, d.fY.LOGO_TYPE, N).url,
                                 onLoad: _,
                             }),
                     }),
-                    N &&
+                    y &&
                         (0, i.jsxs)(i.Fragment, {
                             children: [
                                 (0, i.jsx)("div", {
@@ -88,10 +88,10 @@ n.d(
                                     children: (t) =>
                                         (0, i.jsx)(a.animated.img, {
                                             ref: t,
-                                            className: r()(x.lW, x.TO, n),
+                                            className: o()(x.lW, x.TO, n),
                                             style: L,
-                                            alt: o.config.cosponsorMetadata?.name ?? "",
-                                            src: y.url,
+                                            alt: r.config.cosponsorMetadata?.name ?? "",
+                                            src: S.url,
                                             onLoad: _,
                                         }),
                                 }),

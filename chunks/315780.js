@@ -1,20 +1,20 @@
 var r = n(855986),
-    s = n(73153);
-let i = [],
-    o = new Map();
-class l extends r.Ay.Store {
+    l = n(73153);
+let s = [],
+    i = new Map();
+class a extends r.Ay.Store {
     getActiveUserIds(e) {
-        return o.get(e) ?? i;
+        return i.get(e) ?? s;
     }
 }
-let a = new l(s.h, {
+let o = new a(l.h, {
     CONJURE_ACTIVE_USERS_SET: function (e) {
         let { projectId: t, userIds: n } = e;
-        o.set(t, n);
+        i.set(t, n);
     },
     CONJURE_CHAT_CONN_STATE: function (e) {
         let { projectId: t, connState: n } = e;
-        return "open" !== n && o.delete(t);
+        return "open" !== n && i.delete(t);
     },
 });
-n.d(t, {}, { A: a });
+n.d(t, {}, { A: o });

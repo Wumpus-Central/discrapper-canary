@@ -79,8 +79,8 @@ let j = (0, i.E2)(l.X.APPEARANCE_CUSTOM_THEMES_UPSELL, {
     },
 });
 var O = n(366010),
-    D = n(775602),
-    P = n(875317),
+    P = n(775602),
+    D = n(875317),
     R = n(97469),
     L = n(413599),
     G = n(253932),
@@ -90,15 +90,15 @@ let U = (0, i.zD)(l.X.APPEARANCE_DARK_SIDEBAR, {
     useSearchTerms: () => [u.intl.string(u.t.Ksh3ik)],
     useValue: function () {
         let e = (0, R.qo)();
-        return (0, s.bG)([L.A, D.Ay], () => {
+        return (0, s.bG)([L.A, P.Ay], () => {
             let t = L.A.theme,
-                n = D.Ay.useForcedColors;
+                n = P.Ay.useForcedColors;
             return e && (0, O.q)(t) && !n;
         });
     },
     usePredicate: function () {
         let e = null != G.eh.useSetting().customUserThemeSettings,
-            t = null != (0, P.Q)(),
+            t = null != (0, D.Q)(),
             n = (0, a.V)();
         return (0, s.bG)([L.A, r.A], () => {
             let i = L.A.theme,
@@ -107,9 +107,9 @@ let U = (0, i.zD)(l.X.APPEARANCE_DARK_SIDEBAR, {
         });
     },
     useDisabled: function () {
-        return (0, s.bG)([L.A, D.Ay], () => {
+        return (0, s.bG)([L.A, P.Ay], () => {
             let e = L.A.theme,
-                t = D.Ay.useForcedColors;
+                t = P.Ay.useForcedColors;
             return e !== M.NJ.LIGHT || t;
         });
     },

@@ -26,8 +26,8 @@ var i = n(477900),
     v = n(166403),
     j = n(473145),
     O = n(927578),
-    D = n(580630),
-    P = n(682502),
+    P = n(580630),
+    D = n(682502),
     R = n(816571),
     L = n(682901),
     G = n(818348),
@@ -75,7 +75,7 @@ function w(e) {
             transitionState: o,
             onBack: S,
             onNext: v,
-            onClose: P,
+            onClose: D,
         } = e,
         [R, G] = l.useState(!1),
         [V, w] = l.useState(null),
@@ -86,9 +86,9 @@ function w(e) {
                 return [[], !0];
             }
         }, [t]),
-        B = l.useRef(P);
+        B = l.useRef(D);
     (l.useEffect(() => {
-        B.current = P;
+        B.current = D;
     }),
         l.useEffect(() => {
             F && B.current();
@@ -121,7 +121,7 @@ function w(e) {
     if (null == K || null == X || null == z || null == Y)
         return (0, i.jsxs)(u.d, {
             transitionState: o,
-            onClose: P,
+            onClose: D,
             "aria-label": M.intl.string(M.t.CRwE7n),
             children: [
                 (0, i.jsx)(T.e0, { children: (0, i.jsx)(x.s3, { title: M.intl.string(M.t.CRwE7n) }) }),
@@ -151,7 +151,7 @@ function w(e) {
             (ee = M.intl.format(M.t.eb0xgS, { expirationDate: s.endsAt.toDate() })),
         (0, i.jsxs)(u.d, {
             transitionState: o,
-            onClose: P,
+            onClose: D,
             "aria-label": M.intl.string(M.t.CRwE7n),
             children: [
                 (0, i.jsx)(T.e0, { children: (0, i.jsx)(x.s3, { title: M.intl.string(M.t.CRwE7n) }) }),
@@ -171,7 +171,7 @@ function w(e) {
                                     (0, i.jsx)(b.Xd, { children: M.intl.string(M.t.iqhIp4) }),
                                     (0, i.jsx)(b.oR, {
                                         label: M.intl.format(M.t["Vg+LRr"], { subscriptionCount: 1 }),
-                                        value: (0, D.CE)((0, D.$g)(Q, t.currency), J, $),
+                                        value: (0, P.CE)((0, P.$g)(Q, t.currency), J, $),
                                         className: U.Au,
                                     }),
                                     null != W && W.length > 0
@@ -258,7 +258,7 @@ function k(e) {
 }
 function F(e) {
     let { step: t } = e;
-    throw new P.f({ message: `Unexpected step: ${t}`, extraSentryInformation: { step: t } });
+    throw new D.f({ message: `Unexpected step: ${t}`, extraSentryInformation: { step: t } });
 }
 n.d(
     t,

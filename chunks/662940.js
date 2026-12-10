@@ -1,7 +1,7 @@
 var s,
     i = n(412703),
-    o = n(927813),
-    r = n(792620),
+    r = n(927813),
+    o = n(792620),
     a = n(814793),
     l = n(79545),
     u = n(577090),
@@ -16,11 +16,11 @@ var s,
               s)
             : null;
 function d(t) {
-    return (0, r.GL)(t)
+    return (0, o.GL)(t)
         ? 4 * !!(0, a.ui)(t)
-        : (0, r.vv)(t)
+        : (0, o.vv)(t)
           ? 1
-          : (0, r.Ki)(t)
+          : (0, o.Ki)(t)
             ? t.config.features.includes(u.Li.CLOUD_GAMING_ACTIVITY)
                 ? 3
                 : 2
@@ -29,7 +29,7 @@ function d(t) {
 function E(t) {
     let e = new Date(t.startsAt).getTime(),
         n = Date.now();
-    return e <= n && n - e < 2 * o.A.Millis.DAY;
+    return e <= n && n - e < 2 * r.A.Millis.DAY;
 }
 n.d(
     e,
@@ -37,7 +37,7 @@ n.d(
     {
         Bq: E,
         C0: function (t) {
-            if ((0, r.Hi)(t)) return c.intl.string(c.t.bnuYkB);
+            if ((0, o.Hi)(t)) return c.intl.string(c.t.bnuYkB);
             switch (d(t)) {
                 case 0:
                     return c.intl.string(c.t.U7cCLU);
@@ -59,7 +59,7 @@ n.d(
                 case l.UA.INCOMPLETE:
                     if (null != n) return `${n.progress}/${n.target}`;
                     if (e.taskType === i.n.ACHIEVEMENT_IN_PLATFORM) return c.intl.string(c.t.bnuYkB);
-                    return (0, r.xm)(e);
+                    return (0, o.xm)(e);
                 case l.UA.COMPLETED:
                 case l.UA.CLAIMED:
                 case l.UA.EXPIRED:

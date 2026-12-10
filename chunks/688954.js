@@ -1,29 +1,29 @@
-(n(323874), n(14289), n(35956));
-var i = n(649121);
-n.d(
-    t,
+(e(323874), e(14289), e(35956));
+var n = e(649121);
+e.d(
+    a,
     {},
     {
-        h: async function (e, t) {
+        h: async function (t, a) {
             let {
-                query: n,
-                json: r,
+                query: e,
+                json: i,
                 headers: s,
-                ...l
+                ...c
             } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-            function a(e) {
-                let { ticket: i, baseUrl: a } = e,
-                    u = `${a}${t}?${new URLSearchParams({ ticket: i, ...n })}`;
-                return void 0 === r
-                    ? fetch(u, { ...l, headers: s })
-                    : fetch(u, {
-                          ...l,
+            function r(t) {
+                let { ticket: n, baseUrl: r } = t,
+                    h = `${r}${a}?${new URLSearchParams({ ticket: n, ...e })}`;
+                return void 0 === i
+                    ? fetch(h, { ...c, headers: s })
+                    : fetch(h, {
+                          ...c,
                           headers: { ...s, "content-type": "application/json" },
-                          body: JSON.stringify(r),
+                          body: JSON.stringify(i),
                       });
             }
-            let u = await a(await (0, i.BK)(e));
-            return 401 !== u.status ? u : ((0, i.yn)(e), a(await (0, i.BK)(e)));
+            let h = await r(await (0, n.BK)(t));
+            return 401 !== h.status ? h : ((0, n.yn)(t), r(await (0, n.BK)(t)));
         },
     },
 );

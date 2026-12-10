@@ -1,136 +1,136 @@
-n.d(t, { A: () => O });
+n.d(t, { A: () => A });
 var r = n(855986),
-    s = n(73153),
-    i = n(242779);
+    l = n(73153),
+    s = n(242779);
 (n(134528), n(947204));
-let o = { pending: !1, info: null, error: null, observedAt: null },
-    l = { phase: "idle" },
-    a = [],
-    c = new Map(),
+let i = { pending: !1, info: null, error: null, observedAt: null },
+    a = { phase: "idle" },
+    o = [],
     d = new Map(),
     u = new Map(),
+    c = new Map(),
     p = new Map(),
-    h = new Map(),
     _ = new Map(),
+    h = new Map(),
     f = new Map(),
     g = new Map(),
     E = new Map(),
-    S = new Map(),
-    y = new Map();
-class m extends r.Ay.Store {
+    m = new Map(),
+    T = new Map();
+class S extends r.Ay.Store {
     getStatus(e) {
-        return c.get(e) ?? null;
+        return d.get(e) ?? null;
     }
     getFetchState(e) {
-        return d.get(e) ?? "idle";
+        return u.get(e) ?? "idle";
     }
     getLastCompaction(e) {
         return g.get(e) ?? null;
     }
     getLastTurnUsage(e) {
-        return S.get(e) ?? null;
+        return m.get(e) ?? null;
     }
     getLastCompactionDecline(e) {
         return E.get(e) ?? null;
     }
     getForceCompactionState(e) {
-        return u.get(e) ?? "idle";
+        return c.get(e) ?? "idle";
     }
     getSandboxRestartState(e) {
         return p.get(e) ?? "idle";
     }
     getGitInfoState(e) {
-        return h.get(e) ?? o;
+        return _.get(e) ?? i;
     }
     getRestartAgentState(e) {
-        return _.get(e) ?? l;
+        return h.get(e) ?? a;
     }
     getInstancePollRequestedAt(e) {
         return f.get(e) ?? null;
     }
     getTimingTraces(e) {
-        return y.get(e) ?? a;
+        return T.get(e) ?? o;
     }
     getTimingTrace(e, t) {
-        return y.get(e)?.find((e) => e.id === t) ?? null;
+        return T.get(e)?.find((e) => e.id === t) ?? null;
     }
 }
-function T(e, t, n) {
-    let r = _.get(e);
+function C(e, t, n) {
+    let r = h.get(e);
     r?.phase === "restarting" &&
         null != t &&
         t !== r.instanceSince &&
-        _.set(e, { phase: "restarted", instanceSince: t, observedAt: n });
+        h.set(e, { phase: "restarted", instanceSince: t, observedAt: n });
 }
-let O = new m(s.h, {
+let A = new S(l.h, {
     LOGOUT: function () {
         if (
-            0 === c.size &&
             0 === d.size &&
             0 === u.size &&
+            0 === c.size &&
             0 === p.size &&
-            0 === h.size &&
             0 === _.size &&
+            0 === h.size &&
             0 === f.size &&
             0 === g.size &&
             0 === E.size &&
-            0 === S.size &&
-            0 === y.size
+            0 === m.size &&
+            0 === T.size
         )
             return !1;
-        (c.clear(),
-            d.clear(),
+        (d.clear(),
             u.clear(),
+            c.clear(),
             p.clear(),
-            h.clear(),
             _.clear(),
+            h.clear(),
             f.clear(),
             g.clear(),
             E.clear(),
-            S.clear(),
-            y.clear());
+            m.clear(),
+            T.clear());
     },
     CONJURE_DEBUG_STATUS_REQUESTED: function (e) {
         let { projectId: t } = e;
-        d.set(t, "loading");
+        u.set(t, "loading");
     },
     CONJURE_CHAT_CONN_STATE: function (e) {
         let { projectId: t, connState: n } = e;
         if ("open" === n) return !1;
-        let r = "pending" === u.get(t);
+        let r = "pending" === c.get(t);
         r &&
-            u.set(t, {
+            c.set(t, {
                 outcome: "failed",
                 reason: "Connection lost before the worker answered",
                 observedAt: new Date().toISOString(),
             });
-        let s = "pending" === p.get(t);
-        s &&
+        let l = "pending" === p.get(t);
+        l &&
             p.set(t, {
                 outcome: "failed",
                 reason: "Connection lost before the worker answered",
                 observedAt: new Date().toISOString(),
             });
-        let i = "loading" === d.get(t);
-        i && d.set(t, "failed");
-        let o = h.get(t),
-            l = o?.pending === !0;
-        (l && h.set(t, { ...o, pending: !1, error: "Connection lost before the worker answered" }), f.delete(t));
-        let a = _.get(t)?.phase === "pending";
+        let s = "loading" === u.get(t);
+        s && u.set(t, "failed");
+        let i = _.get(t),
+            a = i?.pending === !0;
+        (a && _.set(t, { ...i, pending: !1, error: "Connection lost before the worker answered" }), f.delete(t));
+        let o = h.get(t)?.phase === "pending";
         if (
-            (a &&
-                _.set(t, {
+            (o &&
+                h.set(t, {
                     phase: "failed",
                     reason: "Connection lost before the worker answered",
                     observedAt: new Date().toISOString(),
                 }),
-            !r && !s && !i && !l && !a)
+            !r && !l && !s && !a && !o)
         )
             return !1;
     },
     CONJURE_DEBUG_STATUS_SET: function (e) {
         let { projectId: t, status: n, failed: r } = e;
-        r || null == n ? d.set(t, "failed") : (c.set(t, n), d.set(t, "loaded"));
+        r || null == n ? u.set(t, "failed") : (d.set(t, n), u.set(t, "loaded"));
     },
     CONJURE_DEBUG_COMPACTION_REPORT: function (e) {
         g.set(e.projectId, {
@@ -153,10 +153,10 @@ let O = new m(s.h, {
     },
     CONJURE_DEBUG_FORCE_COMPACTION_REQUESTED: function (e) {
         let { projectId: t } = e;
-        u.set(t, "pending");
+        c.set(t, "pending");
     },
     CONJURE_DEBUG_FORCE_COMPACTION_RESULT: function (e) {
-        u.set(e.projectId, {
+        c.set(e.projectId, {
             outcome: e.outcome,
             reason: e.reason,
             ...(!0 === e.pendingTurn ? { pendingTurn: !0 } : {}),
@@ -168,23 +168,23 @@ let O = new m(s.h, {
         p.set(t, "pending");
     },
     CONJURE_SANDBOX_RESTART_RESULT: function (e) {
-        let { projectId: t, outcome: n, reason: r, observedAt: s } = e;
-        p.set(t, { outcome: n, reason: r, observedAt: s });
+        let { projectId: t, outcome: n, reason: r, observedAt: l } = e;
+        p.set(t, { outcome: n, reason: r, observedAt: l });
     },
     CONJURE_DEBUG_GIT_INFO_REQUESTED: function (e) {
         let { projectId: t } = e;
-        h.set(t, { ...(h.get(t) ?? o), pending: !0 });
+        _.set(t, { ...(_.get(t) ?? i), pending: !0 });
     },
     CONJURE_DEBUG_GIT_INFO_RESULT: function (e) {
-        let { projectId: t, info: n, error: r, instanceSince: s, observedAt: i } = e,
-            l = h.get(t) ?? o;
-        (h.set(
+        let { projectId: t, info: n, error: r, instanceSince: l, observedAt: s } = e,
+            a = _.get(t) ?? i;
+        (_.set(
             t,
             null != n
-                ? { pending: !1, info: n, error: null, observedAt: i }
-                : { ...l, pending: !1, error: r ?? "No answer", observedAt: i },
+                ? { pending: !1, info: n, error: null, observedAt: s }
+                : { ...a, pending: !1, error: r ?? "No answer", observedAt: s },
         ),
-            T(t, s, i));
+            C(t, l, s));
     },
     CONJURE_DEBUG_INSTANCE_POLL_REQUESTED: function (e) {
         let { projectId: t, requestedAt: n } = e;
@@ -192,29 +192,29 @@ let O = new m(s.h, {
     },
     CONJURE_DEBUG_INSTANCE_SEEN: function (e) {
         let { projectId: t, instanceSince: n, observedAt: r } = e;
-        (f.delete(t), T(t, n, r));
+        (f.delete(t), C(t, n, r));
     },
     CONJURE_RESTART_AGENT_REQUESTED: function (e) {
         let { projectId: t } = e;
-        _.set(t, { phase: "pending" });
+        h.set(t, { phase: "pending" });
     },
     CONJURE_RESTART_AGENT_RESULT: function (e) {
-        let { projectId: t, outcome: n, reason: r, instanceSince: s, observedAt: i } = e,
-            o = _.get(t)?.phase;
+        let { projectId: t, outcome: n, reason: r, instanceSince: l, observedAt: s } = e,
+            i = h.get(t)?.phase;
         if ("restarting" === n) {
-            if ("pending" !== o) return !1;
-            _.set(t, { phase: "restarting", instanceSince: s ?? null, startedAt: Date.parse(i) });
+            if ("pending" !== i) return !1;
+            h.set(t, { phase: "restarting", instanceSince: l ?? null, startedAt: Date.parse(s) });
         } else if ("timed_out" === n) {
-            if ("restarting" !== o) return !1;
-            _.set(t, { phase: "failed", reason: r ?? "No new agent instance answered in time", observedAt: i });
-        } else _.set(t, { phase: "failed", reason: r ?? "no reason given", observedAt: i });
+            if ("restarting" !== i) return !1;
+            h.set(t, { phase: "failed", reason: r ?? "No new agent instance answered in time", observedAt: s });
+        } else h.set(t, { phase: "failed", reason: r ?? "no reason given", observedAt: s });
     },
     CONJURE_DEBUG_TIMING_TRACE: function (e) {
         let { projectId: t, batch: n, live: r } = e,
-            s = y.get(t) ?? [],
-            i = s.find((e) => e.id === n.trace_id) ?? null,
-            o = s
-                .filter((e) => e !== i)
+            l = T.get(t) ?? [],
+            s = l.find((e) => e.id === n.trace_id) ?? null,
+            i = l
+                .filter((e) => e !== s)
                 .concat(
                     (function (e, t, n) {
                         let r = new Map((e?.spans ?? []).map((e) => [e.id, e]));
@@ -236,45 +236,45 @@ let O = new m(s.h, {
                                     };
                                 })(r.get(e.id), e),
                             );
-                        let s = null == e || t.at >= e.as_of,
-                            i = s ? t.name : e.name;
+                        let l = null == e || t.at >= e.as_of,
+                            s = l ? t.name : e.name;
                         return {
                             id: t.trace_id,
-                            name: i,
+                            name: s,
                             started_at: t.started_at,
-                            as_of: s ? t.at : e.as_of,
+                            as_of: l ? t.at : e.as_of,
                             started_by: t.started_by,
                             spans: [...r.values()]
                                 .sort((e, t) => e.id - t.id)
-                                .map((e) => (null == e.parent && e.name !== i ? { ...e, name: i } : e)),
+                                .map((e) => (null == e.parent && e.name !== s ? { ...e, name: s } : e)),
                             dropped: Math.max(e?.dropped ?? 0, t.dropped),
-                            live: s ? n : e.live,
+                            live: l ? n : e.live,
                             category_set: "agent",
                         };
-                    })(i, n, r),
+                    })(s, n, r),
                 )
                 .sort((e, t) => t.started_at + t.as_of - (e.started_at + e.as_of))
                 .slice(0, 100)
                 .sort((e, t) => e.started_at - t.started_at);
-        y.set(t, o);
+        T.set(t, i);
     },
     CONJURE_CHAT_USAGE_SET: function (e) {
         let { projectId: t, turn: n } = e;
-        if (0 === (0, i.aM)(n.total)) return !1;
-        S.set(t, n);
+        if (0 === (0, s.aM)(n.total)) return !1;
+        m.set(t, n);
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
         let { projectId: t } = e;
-        (c.delete(t),
-            d.delete(t),
+        (d.delete(t),
             u.delete(t),
+            c.delete(t),
             p.delete(t),
-            h.delete(t),
             _.delete(t),
+            h.delete(t),
             f.delete(t),
             g.delete(t),
             E.delete(t),
-            S.delete(t),
-            y.delete(t));
+            m.delete(t),
+            T.delete(t));
     },
 });

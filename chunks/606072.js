@@ -10,8 +10,8 @@ var n,
     u = l(153488),
     m = l(71393),
     x = l(115063),
-    h = l(652215);
-function f(e, t) {
+    f = l(652215);
+function h(e, t) {
     let { useTitle: l, useDisabled: n } = t;
     return (0, r.zD)("guild_space_sharing_modal_guild_activity_sharing_setting", {
         useTitle: l,
@@ -36,14 +36,14 @@ l.d(
     t,
     {},
     {
-        F6: f,
+        F6: h,
         T4: function (e) {
             i.useEffect(j, []);
             let t = d.tz.useSetting(),
                 l = !d.JG.useSetting().includes(e),
                 { hasFetchedConsents: n, hasPersonalizationConsent: a } = (0, s.cf)([u.A], () => ({
                     hasFetchedConsents: u.A.fetchedConsents,
-                    hasPersonalizationConsent: u.A.hasConsented(h.YAq.PERSONALIZATION),
+                    hasPersonalizationConsent: u.A.hasConsented(f.YAq.PERSONALIZATION),
                 })),
                 r = null,
                 o = !t || !l;
@@ -63,7 +63,7 @@ l.d(
                 i = [];
             return (
                 ("activity_sharing" === n || "all" === n) &&
-                    (i.push(o._), i.push(f(t, { useTitle: l, useDisabled: () => !d.tz.useSetting() }))),
+                    (i.push(o._), i.push(h(t, { useTitle: l, useDisabled: () => !d.tz.useSetting() }))),
                 ("personalization" === n || "all" === n) && i.push(c._),
                 i
             );

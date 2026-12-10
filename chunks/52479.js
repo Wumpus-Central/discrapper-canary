@@ -1,4 +1,4 @@
-s.exports = {
+e.exports = {
     zr: "root_sf7_MP",
     Nz: "picker_sf7_MP",
     Zp: "layout_sf7_MP",

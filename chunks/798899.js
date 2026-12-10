@@ -11,29 +11,29 @@ var i = n(477900),
     m = n(939249),
     f = n(320448),
     p = n(192308),
-    E = n(964486),
-    C = n(235986),
+    C = n(964486),
+    E = n(235986),
     y = n(129230),
     g = n(122760),
     h = n(859799),
     A = n(590202),
     S = n(652215),
     I = n(792996),
-    _ = n(299592);
-let v = "/assets/1929535a8397f7f0.png";
+    v = n(299592);
+let _ = "/assets/1929535a8397f7f0.png";
 function T(e) {
     let { questId: t, survey: n, transitionState: m, onClose: f, onSubmit: p } = e,
         g = (0, h.C5)(t),
         [A, T] = s.useState(0),
-        [w, q] = (0, o.z)(() => ({ from: { width: "0%" }, config: { duration: 2500 } }));
-    function N(e) {
+        [w, N] = (0, o.z)(() => ({ from: { width: "0%" }, config: { duration: 2500 } }));
+    function q(e) {
         (p(),
             T(1),
             null != g &&
                 y.default.track(S.HAw.QUEST_SURVEY_SUBMITTED, { ...x(g, n), choice: e.text, choice_id: e.key }));
     }
     return (
-        (0, E.Ay)(() => {
+        (0, C.Ay)(() => {
             null != g && y.default.track(S.HAw.QUEST_SURVEY_DISPLAYED, x(g, n));
         }),
         null == g && f(),
@@ -41,13 +41,13 @@ function T(e) {
             "data-migration-pending": !0,
             transitionState: m,
             size: a.rI.DYNAMIC,
-            className: _.CR,
+            className: v.CR,
             parentComponent: "QuestSurveyModal",
             children: (0, i.jsxs)(u.t, {
                 activeSlide: A,
                 width: 467,
                 onSlideReady: async function (e) {
-                    1 === e && (await q({ width: "100%" }), f());
+                    1 === e && (await N({ width: "100%" }), f());
                 },
                 children: [
                     (0, i.jsxs)(u.q, {
@@ -55,12 +55,12 @@ function T(e) {
                         children: [
                             (0, i.jsxs)(a.rQ, {
                                 "data-migration-pending": !0,
-                                direction: C.A.Direction.VERTICAL,
+                                direction: E.A.Direction.VERTICAL,
                                 separator: !1,
-                                className: _.Hc,
+                                className: v.Hc,
                                 children: [
-                                    (0, i.jsx)(a.s_, { "data-migration-pending": !0, className: _.PV, onClick: f }),
-                                    (0, i.jsx)("img", { src: v, alt: "", className: _.LY }),
+                                    (0, i.jsx)(a.s_, { "data-migration-pending": !0, className: v.PV, onClick: f }),
+                                    (0, i.jsx)("img", { src: _, alt: "", className: v.LY }),
                                     (0, i.jsx)(l.D, { variant: "heading-lg/semibold", children: n.title }),
                                     (0, i.jsx)(c.E, {
                                         variant: "body-md/normal",
@@ -72,8 +72,8 @@ function T(e) {
                             (0, i.jsx)(a.$m, {
                                 "data-migration-pending": !0,
                                 scrollbarGutter: !1,
-                                className: _.jE,
-                                children: n.choices.map((e) => (0, i.jsx)(b, { choice: e, onClick: N }, e.key)),
+                                className: v.jE,
+                                children: n.choices.map((e) => (0, i.jsx)(b, { choice: e, onClick: q }, e.key)),
                             }),
                         ],
                     }),
@@ -82,9 +82,9 @@ function T(e) {
                         children: [
                             (0, i.jsxs)(a.$m, {
                                 "data-migration-pending": !0,
-                                className: _.wD,
+                                className: v.wD,
                                 children: [
-                                    (0, i.jsx)("img", { src: v, alt: "", className: _.LY }),
+                                    (0, i.jsx)("img", { src: _, alt: "", className: v.LY }),
                                     (0, i.jsx)(l.D, {
                                         variant: "heading-lg/semibold",
                                         children: I.intl.string(I.t.KTjjrG),
@@ -99,14 +99,14 @@ function T(e) {
                             (0, i.jsx)(a.jl, {
                                 "data-migration-pending": !0,
                                 children: (0, i.jsxs)("div", {
-                                    className: _.cG,
+                                    className: v.cG,
                                     children: [
                                         (0, i.jsx)(d.$, {
                                             variant: "primary",
                                             text: I.intl.string(I.t.cpT0Cq),
                                             onClick: f,
                                         }),
-                                        (0, i.jsx)(r.animated.div, { className: _.ce, style: w }),
+                                        (0, i.jsx)(r.animated.div, { className: v.ce, style: w }),
                                     ],
                                 }),
                             }),
@@ -120,7 +120,7 @@ function T(e) {
 function b(e) {
     let { choice: t, onClick: n } = e;
     return (0, i.jsxs)(m.D, {
-        className: _.z5,
+        className: v.z5,
         onClick: () => n(t),
         children: [
             (0, i.jsx)(c.E, { variant: "body-sm/semibold", children: t.text }),

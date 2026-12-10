@@ -26,7 +26,7 @@ var i = n(477900),
     v = n(792996),
     j = n(583690);
 let O = [N.Dmq.PAST_DUE, N.Dmq.ACCOUNT_HOLD, N.Dmq.BILLING_RETRY],
-    D = (e) => {
+    P = (e) => {
         let { transitionState: t, onClose: n, subscription: s, analyticsLocations: r, analyticsLocation: a } = e,
             [o, u] = l.useState(!1),
             [c, g] = l.useState(!1);
@@ -92,9 +92,9 @@ n.d(
                 { analyticsLocations: S } = (0, f.Ay)(h.A.GUILD_BOOSTING_SUBSCRIPTION_HEADER);
             if (0 === (0, b.bx)(n.additionalPlans)) return null;
             let { status: _ } = n,
-                P = (0, b.$k)(n),
-                R = !P && n.isBoostOnly && O.includes(n.status);
-            if (P) t = j.v2;
+                D = (0, b.$k)(n),
+                R = !D && n.isBoostOnly && O.includes(n.status);
+            if (D) t = j.v2;
             else
                 switch (_) {
                     case N.Dmq.PAST_DUE:
@@ -119,7 +119,7 @@ n.d(
                             (0, i.jsxs)("div", {
                                 className: j.eC,
                                 children: [
-                                    (0, i.jsx)("div", { className: r()(j.Ab, { [j.aD]: P }) }),
+                                    (0, i.jsx)("div", { className: r()(j.Ab, { [j.aD]: D }) }),
                                     (0, i.jsx)("div", {
                                         children: (0, b.Uf)({
                                             subscription: n,
@@ -143,7 +143,7 @@ n.d(
                                                         O.includes(n.status) &&
                                                             (0, g.mM)(
                                                                 async () => (e) =>
-                                                                    (0, i.jsx)(D, {
+                                                                    (0, i.jsx)(P, {
                                                                         ...e,
                                                                         subscription: n,
                                                                         analyticsLocations: S,

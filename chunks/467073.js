@@ -1,26 +1,26 @@
-var n = i(855986),
-    l = i(229527),
-    a = i(870136),
-    s = i(857071),
-    d = i(406704),
-    r = i(696451),
-    u = i(834942),
-    o = i(576705),
-    c = i(707985),
-    m = i(652215);
-i.d(
+var i = n(855986),
+    l = n(229527),
+    a = n(870136),
+    s = n(857071),
+    r = n(406704),
+    d = n(696451),
+    u = n(834942),
+    o = n(576705),
+    c = n(707985),
+    m = n(652215);
+n.d(
     t,
     {},
     {
         A: function (e) {
             let t = e?.guild_id,
-                i = (0, n.bG)([u.A], () => null == t || u.A.canChatInGuild(t), [t]),
-                g = (0, n.bG)([s.A], () => null != t && s.A.isLurking(t), [t]),
-                I = (0, n.bG)([r.Ay], () => null != t && r.Ay.isCurrentUserGuest(t), [t]),
-                A = (0, n.bG)([o.A], () => i && o.A.can(m.xBc.ADD_REACTIONS, e), [i, e]),
-                f = (0, l.ix)(t),
+                n = (0, i.bG)([u.A], () => null == t || u.A.canChatInGuild(t), [t]),
+                g = (0, i.bG)([s.A], () => null != t && s.A.isLurking(t), [t]),
+                I = (0, i.bG)([d.Ay], () => null != t && d.Ay.isCurrentUserGuest(t), [t]),
+                f = (0, i.bG)([o.A], () => n && o.A.can(m.xBc.ADD_REACTIONS, e), [n, e]),
+                A = (0, l.ix)(t),
                 [, h] = (0, a.c)(t),
-                N = (0, d.Id)(e);
+                E = (0, r.Id)(e);
             return null == e
                 ? {
                       disableReactionReads: !0,
@@ -33,13 +33,13 @@ i.d(
                 : {
                       ...(0, c.A)({
                           channel: e,
-                          canChat: i,
+                          canChat: n,
                           renderReactions: !0,
-                          canAddNewReactions: A,
+                          canAddNewReactions: f,
                           isLurking: g,
                           communicationDisabled: h,
-                          isActiveChannelOrUnarchivableThread: N,
-                          isAutomodQuarantined: f,
+                          isActiveChannelOrUnarchivableThread: E,
+                          isAutomodQuarantined: A,
                       }),
                       isLurking: g,
                       isGuest: I,

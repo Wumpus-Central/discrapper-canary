@@ -1,7 +1,7 @@
 var s = n(477900),
     i = n(582128),
-    o = n(503698),
-    r = n.n(o),
+    r = n(503698),
+    o = n.n(r),
     a = n(323889),
     l = n(855986),
     u = n(404938),
@@ -17,30 +17,30 @@ var s = n(477900),
     O = n(192308),
     L = n(775602),
     _ = n(438457),
-    S = n(144779),
-    y = n(413599),
-    N = n(178540),
+    N = n(144779),
+    S = n(413599),
+    y = n(178540),
     g = n(506988),
     m = n(859799),
     D = n(760914),
     R = n(590202),
-    Q = n(971649),
-    P = n(574112),
+    P = n(971649),
+    Q = n(574112),
     h = n(792620),
     v = n(227168),
-    p = n(201805),
-    U = n(818348),
+    U = n(201805),
+    p = n(818348),
     M = n(792996),
     j = n(175276);
 function b(t) {
-    let { icon: e, text: n, errors: i = [], gameTile: o } = t,
+    let { icon: e, text: n, errors: i = [], gameTile: r } = t,
         a = i.length > 0,
         l = a ? I.ConnectionUnknownIcon : f.ConnectionFineIcon;
     return (0, s.jsxs)("div", {
         className: j.dJ,
         children: [
             (0, s.jsxs)("div", {
-                className: r()(j.w_, { [j.qu]: a }),
+                className: o()(j.w_, { [j.qu]: a }),
                 children: [
                     (0, s.jsxs)("div", {
                         className: j.d3,
@@ -52,11 +52,11 @@ function b(t) {
                     (0, s.jsxs)("div", {
                         className: j.d3,
                         children: [
-                            o,
+                            r,
                             (0, s.jsx)(l, {
                                 color: "currentColor",
                                 size: "sm",
-                                className: r()({ [j.kX]: !a, [j.z3]: a }),
+                                className: o()({ [j.kX]: !a, [j.z3]: a }),
                             }),
                         ],
                     }),
@@ -86,23 +86,23 @@ n.d(
     {},
     {
         default: function (t) {
-            let { quest: e, transitionState: n, onClose: o, sourceQuestContent: I, refreshOnOpen: f = !1 } = t,
-                T = (0, N.O)((t) => t.getErrorHints(e.id)),
+            let { quest: e, transitionState: n, onClose: r, sourceQuestContent: I, refreshOnOpen: f = !1 } = t,
+                T = (0, y.O)((t) => t.getErrorHints(e.id)),
                 O = (0, i.useRef)(!1),
                 v = (0, m.UX)(),
-                w = (0, Q.vU)()?.getId(),
+                w = (0, P.vU)()?.getId(),
                 q = (0, l.bG)([L.Ay], () => L.Ay.useReducedMotion),
-                k = (0, p.Xf)({ useReducedMotion: q, className: j.Zf }),
+                k = (0, U.Xf)({ useReducedMotion: q, className: j.Zf }),
                 W = T.filter((t) => ["xbox", "playstation"].includes(t.connected_account_type)),
                 X = (0, h.YL)(e),
-                z = (0, l.bG)([y.A], () => y.A.getState().theme),
-                B = (0, c.M)(z) ? U.NJ.DARK : U.NJ.LIGHT,
-                { startConsoleQuest: F, startingConsoleQuest: K } = (0, m.Wj)({
+                z = (0, l.bG)([S.A], () => S.A.getState().theme),
+                F = (0, c.M)(z) ? p.NJ.DARK : p.NJ.LIGHT,
+                { startConsoleQuest: B, startingConsoleQuest: V } = (0, m.Wj)({
                     questId: e.id,
                     beforeRequest: () => {
                         (k.startAnimation(),
                             (0, _.r)({
-                                type: S.F.CLICK_INTERNAL,
+                                type: N.F.CLICK_INTERNAL,
                                 adCreativeType: a.p.QUEST,
                                 adCreativeId: e.id,
                                 questContentCTA: R.Cy.DEFIBRILLATOR,
@@ -117,19 +117,19 @@ n.d(
                 });
             return (
                 (0, i.useEffect)(() => {
-                    f && !O.current && (F(), (O.current = !0));
-                }, [f, F]),
+                    f && !O.current && (B(), (O.current = !0));
+                }, [f, B]),
                 (0, s.jsx)(u.a, {
                     transitionState: n,
-                    onClose: o,
+                    onClose: r,
                     title: M.intl.string(M.t.W5lmKt),
                     subtitle: v.message,
                     actions: [
                         {
                             variant: "secondary",
                             onClick: () =>
-                                void (o(),
-                                (0, P.b6)(
+                                void (r(),
+                                (0, Q.b6)(
                                     { quest: e },
                                     {
                                         content: g.uF.CONNECTIONS_MODAL,
@@ -140,7 +140,7 @@ n.d(
                                 )),
                             text: M.intl.string(M.t["qiS+xj"]),
                         },
-                        { variant: "primary", onClick: () => o(), text: M.intl.string(M.t.cpT0Cq) },
+                        { variant: "primary", onClick: () => r(), text: M.intl.string(M.t.cpT0Cq) },
                     ],
                     children: (0, s.jsxs)(s.Fragment, {
                         children: [
@@ -153,8 +153,8 @@ n.d(
                                         children: M.intl.string(M.t["+/hZM/"]),
                                     }),
                                     (0, s.jsxs)(E.D, {
-                                        className: r()(j.Tm, { [j.r9]: K }),
-                                        onClick: F,
+                                        className: o()(j.Tm, { [j.r9]: V }),
+                                        onClick: B,
                                         children: [
                                             k.render(),
                                             (0, s.jsx)(d.E, {
@@ -198,7 +198,7 @@ n.d(
                                                   children: (0, s.jsx)("img", {
                                                       className: j.rC,
                                                       alt: e.config.messages.gameTitle,
-                                                      src: (0, D.tW)(e, D.fY.GAME_TILE, B).url,
+                                                      src: (0, D.tW)(e, D.fY.GAME_TILE, F).url,
                                                   }),
                                               })
                                             : null,

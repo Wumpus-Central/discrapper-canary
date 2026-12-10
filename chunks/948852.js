@@ -1,4 +1,4 @@
-e.exports = {
+r.exports = {
     Nr: "card_zECB2R",
     LO: "game_zECB2R",
     vk: "clickable_zECB2R",

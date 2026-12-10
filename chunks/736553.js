@@ -1,7 +1,7 @@
-(n(323874),
-    n(14289),
-    n(35956),
-    n.d(
+(s(323874),
+    s(14289),
+    s(35956),
+    s.d(
         t,
         {},
         {
@@ -11,42 +11,42 @@
                 open(e) {
                     let {
                         url: t,
-                        ticket: n,
-                        templateId: r,
-                        builder: s = !1,
-                        onEvent: i,
-                        onPong: o,
-                        onClose: l,
-                        onError: a,
+                        ticket: s,
+                        templateId: o,
+                        builder: i = !1,
+                        onEvent: n,
+                        onPong: r,
+                        onClose: c,
+                        onError: h,
                     } = e;
                     this.close();
-                    let c = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
-                        d = new URLSearchParams({
-                            ticket: n,
+                    let k = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
+                        a = new URLSearchParams({
+                            ticket: s,
                             debug: "on_demand",
-                            ...(null != r ? { template: r } : {}),
-                            builder: s ? "1" : "0",
+                            ...(null != o ? { template: o } : {}),
+                            builder: i ? "1" : "0",
                         }),
-                        u = new WebSocket(`${c}/agent/ws?${d}`);
-                    ((this.socket = u),
-                        u.addEventListener("message", (e) => {
+                        d = new WebSocket(`${k}/agent/ws?${a}`);
+                    ((this.socket = d),
+                        d.addEventListener("message", (e) => {
                             let t;
-                            if (this.socket === u) {
-                                if ("pong" === e.data) return void o?.();
+                            if (this.socket === d) {
+                                if ("pong" === e.data) return void r?.();
                                 try {
                                     t = JSON.parse(e.data);
                                 } catch (e) {
                                     console.error("[conjure] ws frame parse failed", e);
                                     return;
                                 }
-                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), i(t));
+                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), n(t));
                             }
                         }),
-                        u.addEventListener("error", (e) => {
-                            this.socket === u && a?.(e);
+                        d.addEventListener("error", (e) => {
+                            this.socket === d && h?.(e);
                         }),
-                        u.addEventListener("close", () => {
-                            this.socket === u && l?.();
+                        d.addEventListener("close", () => {
+                            this.socket === d && c?.();
                         }));
                 }
                 sendPublishScheduleMessage(e) {
@@ -59,13 +59,13 @@
                         throw Error("WebSocket not open");
                     this.socket.send(JSON.stringify(e));
                 }
-                sendUserMessage(e, t, n) {
+                sendUserMessage(e, t, s) {
                     let {
-                        templateId: r,
-                        remix: s,
-                        copy: i,
-                        clarificationAnswers: o,
-                        linkEmbeds: l,
+                        templateId: o,
+                        remix: i,
+                        copy: n,
+                        clarificationAnswers: r,
+                        linkEmbeds: c,
                     } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
                         throw Error("WebSocket not open");
@@ -74,19 +74,19 @@
                             type: "user_message",
                             content: e,
                             nonce: t,
-                            attachment_ids: n,
-                            template_id: r,
-                            remix: s,
-                            copy: i,
-                            clarification_answers: o,
-                            link_embeds: l,
+                            attachment_ids: s,
+                            template_id: o,
+                            remix: i,
+                            copy: n,
+                            clarification_answers: r,
+                            link_embeds: c,
                         }),
                     );
                 }
-                sendUpstreamTicketAck(e, t, n) {
+                sendUpstreamTicketAck(e, t, s) {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
                         throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "upstream_ticket_ack", id: e, ticket: t, error: n }));
+                    this.socket.send(JSON.stringify({ type: "upstream_ticket_ack", id: e, ticket: t, error: s }));
                 }
                 sendRetryRemix() {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
@@ -253,19 +253,19 @@
                         throw Error("WebSocket not open");
                     this.socket.send(JSON.stringify({ type: "restart_agent", clear_alarm: e }));
                 }
-                sendCaptureAck(e, t, n, r) {
+                sendCaptureAck(e, t, s, o) {
                     if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
                         try {
                             this.socket.send(
-                                JSON.stringify({ type: "capture_ack", id: e, status: t, code: n, message: r }),
+                                JSON.stringify({ type: "capture_ack", id: e, status: t, code: s, message: o }),
                             );
                         } catch {}
                 }
-                sendControlAck(e, t, n, r) {
+                sendControlAck(e, t, s, o) {
                     if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
                         try {
                             this.socket.send(
-                                JSON.stringify({ type: "control_ack", id: e, status: t, response: n, message: r }),
+                                JSON.stringify({ type: "control_ack", id: e, status: t, response: s, message: o }),
                             );
                         } catch {}
                 }

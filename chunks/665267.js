@@ -26,8 +26,8 @@ var i = n(477900),
     v = n(830543),
     j = n(652215),
     O = n(385803),
-    D = n(211824),
-    P = n(682901),
+    P = n(211824),
+    D = n(682901),
     R = n(792996),
     L = n(510081);
 function G() {
@@ -36,13 +36,13 @@ function G() {
 function M() {
     let e = x.R.useConfig({ location: "appearance_theme_trial_cta" }),
         t = (0, I.O)(),
-        n = (0, y.U9)(t, P.pe.TIER_2)
+        n = (0, y.U9)(t, D.pe.TIER_2)
             ? R.intl.formatToPlainString(R.t.bkQ4bH, { percent: t?.discount.amount })
             : R.intl.string(R.t.mr4K7D);
     return e
         ? (0, i.jsx)(A.P, { premiumModalAnalyticsLocation: { object: j.ZSU.BUTTON_CTA, objectType: j.btD.BUY } })
         : (0, i.jsx)(b.A, {
-              subscriptionTier: P.pe.TIER_2,
+              subscriptionTier: D.pe.TIER_2,
               defaultTextOverride: n,
               premiumModalAnalyticsLocation: { object: j.ZSU.BUTTON_CTA, objectType: j.btD.BUY },
               fullWidth: !0,
@@ -51,7 +51,7 @@ function M() {
 function U() {
     let e = x.R.useConfig({ location: "appearance_theme_trial_actions" }),
         t = (0, s.bG)([g.A], () => g.A.isPreview),
-        n = (0, _.V)()?.subscriptionTrial?.skuId === P.pe.TIER_2;
+        n = (0, _.V)()?.subscriptionTrial?.skuId === D.pe.TIER_2;
     return t
         ? e
             ? (0, i.jsx)("div", { className: L.gY, children: (0, i.jsx)(M, {}) })
@@ -75,10 +75,10 @@ function V(e) {
     return (l.useEffect(() => {
         c &&
             (C.default.track(j.HAw.PREMIUM_UPSELL_VIEWED, {
-                type: P.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
+                type: D.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
                 location_stack: A,
             }),
-            (0, S.sq)(j.U7l.PREMIUM_UPSELL_VIEWED, A, () => (0, T.uq)(P.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
+            (0, S.sq)(j.U7l.PREMIUM_UPSELL_VIEWED, A, () => (0, T.uq)(D.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
     }, [c, A]),
     c && r)
         ? (0, o.q)(n)
@@ -91,7 +91,7 @@ function V(e) {
 function w() {
     let e = x.R.useConfig({ location: "appearance_theme_trial_upsell" }),
         t = (0, s.bG)([g.A], () => g.A.isPreview),
-        n = (0, _.V)()?.subscriptionTrial?.skuId === P.pe.TIER_2;
+        n = (0, _.V)()?.subscriptionTrial?.skuId === D.pe.TIER_2;
     return t && n && !e
         ? (0, i.jsxs)("div", {
               children: [
@@ -105,13 +105,13 @@ function w() {
                       }),
                   }),
                   (0, i.jsx)("div", { className: L.BU }),
-                  (0, i.jsx)(N.Ay, { type: P.e.PREMIUM_CLIENT_THEME_SETTINGS_UPSELL, subscriptionTier: P.pe.TIER_2 }),
+                  (0, i.jsx)(N.Ay, { type: D.e.PREMIUM_CLIENT_THEME_SETTINGS_UPSELL, subscriptionTier: D.pe.TIER_2 }),
               ],
           })
         : null;
 }
 function k() {
-    return (0, p.R)() !== D.S9.LOCKED
+    return (0, p.R)() !== P.S9.LOCKED
         ? null
         : (0, i.jsx)(c.B, { padding: { top: 32 }, children: (0, i.jsx)(f.A, { type: E.v0.SETTINGS, isLocked: !0 }) });
 }
