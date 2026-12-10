@@ -231,18 +231,19 @@ var eb = l(663341),
     eC = l(823016),
     eN = l(233002);
 function eT(e) {
-    let { item: t, index: l, isSelected: i, onSelect: a, allowEditing: r } = e,
-        { registerDragHandleRef: c, manageFocusOnReorder: o } = (0, eC.r)(),
-        { trackUserProfileEditAction: u } = (0, K.NJ)(),
-        g = s.useRef(null),
-        m = s.useCallback(
+    let { item: t, index: l, isSelected: i, onSelect: a, allowEditing: r, canReorder: c } = e,
+        { registerDragHandleRef: o, manageFocusOnReorder: u } = (0, eC.r)(),
+        { trackUserProfileEditAction: g } = (0, K.NJ)(),
+        m = s.useRef(null),
+        x = s.useCallback(
             (e, t) => {
-                e !== t && ((0, V.N5)(e, t), u({ action: "CLIP_REORDERED", widgetEdited: R.x.CLIPS_GALLERY }));
+                e !== t && ((0, V.N5)(e, t), g({ action: "CLIP_REORDERED", widgetEdited: R.x.CLIPS_GALLERY }));
             },
-            [u],
+            [g],
         ),
-        x = r && ("saved" === t.status || "pending" === t.status),
-        f = (0, n.jsxs)(n.Fragment, {
+        f = r && ("saved" === t.status || "pending" === t.status),
+        h = f && c,
+        I = (0, n.jsxs)(n.Fragment, {
             children: [
                 (0, n.jsx)(d.D, {
                     className: em()(eN.Vs, { [eN.wH]: i }),
@@ -251,40 +252,46 @@ function eT(e) {
                     onClick: () => a(t.key),
                     children: (0, n.jsx)(eu.A, { item: t, ringSize: "sm", className: eN.nC }),
                 }),
-                x && (0, n.jsx)(ev.jV, { buttonRef: c(t.key), className: eN.BU }),
+                h && (0, n.jsx)(ev.jV, { buttonRef: o(t.key), className: eN.BU }),
             ],
         });
     return (0, n.jsx)("li", {
-        ref: g,
+        ref: m,
         className: eN.NI,
-        children: x
+        children: f
             ? (0, n.jsx)(ev.mG, {
                   index: l,
                   itemId: t.key,
                   listType: R.x.CLIPS_GALLERY,
                   itemType: "WIDGET_CLIP",
-                  itemPreviewProps: { item: t, getWidth: () => g.current?.offsetWidth },
+                  itemPreviewProps: { item: t, getWidth: () => m.current?.offsetWidth },
                   "aria-label": b.intl.formatToPlainString(b.t.P9nKjJ, { positionNumber: l + 1 }),
-                  onReorder: m,
-                  onEnd: () => o(t.key),
+                  onReorder: x,
+                  onEnd: () => u(t.key),
+                  canDrag: h,
                   className: eN.oE,
                   dropBeforeClassName: eN.A,
                   dropAfterClassName: eN.Ze,
                   draggingClassName: eN.Id,
-                  children: f,
+                  children: I,
               })
-            : f,
+            : I,
     });
 }
 function ew(e) {
     let { items: t, selectedKey: l, onSelect: i, onAddClip: a, allowEditing: s = !1 } = e,
         r = Math.max(0, 4 - t.length),
-        c = (0, n.jsxs)("ul", {
+        c = t.filter((e) => "uploading" !== e.status).length > 1,
+        o = (0, n.jsxs)("ul", {
             className: eN.Xm,
             style: { "--custom-clips-filmstrip-slots": 4 },
             children: [
                 t.map((e, t) =>
-                    (0, n.jsx)(eT, { item: e, index: t, isSelected: e.key === l, onSelect: i, allowEditing: s }, e.key),
+                    (0, n.jsx)(
+                        eT,
+                        { item: e, index: t, isSelected: e.key === l, onSelect: i, allowEditing: s, canReorder: c },
+                        e.key,
+                    ),
                 ),
                 null != a &&
                     Array.from({ length: r }, (e, t) =>
@@ -304,7 +311,7 @@ function ew(e) {
                     ),
             ],
         });
-    return s ? (0, n.jsx)(eC.B, { emptyListFallbackRef: null, children: c }) : c;
+    return s ? (0, n.jsx)(eC.B, { emptyListFallbackRef: null, children: o }) : o;
 }
 var eS = l(358618),
     ey = l(983851),
