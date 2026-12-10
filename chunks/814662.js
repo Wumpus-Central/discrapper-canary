@@ -35,5 +35,9 @@ n.d(
             let t = e?.pending_bot_permissions;
             return null == t || "0" === t ? null : t;
         },
+        sx: function (e, t) {
+            let n = i.TF(i.iu(e), i.iu(t ?? "0"));
+            return i.aI(n, i.BY) ? null : n.toString();
+        },
     },
 );
