@@ -639,8 +639,8 @@ let e6 = (0, a.throttle)(
     300,
     { leading: !1, trailing: !0 },
 );
-var e7 = n(307301),
-    e9 = n(371680),
+var e9 = n(307301),
+    e7 = n(371680),
     e4 = n(683522);
 let te = (0, q.xI)(M.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_BAR_GRAPHIC_PRIMARY_DIMENSIONS),
     tt = (0, q.xI)(M.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_BAR_GRAPHIC_SECONDARY_DIMENSIONS),
@@ -681,13 +681,13 @@ let te = (0, q.xI)(M.A.EXPRESSION_PICKER_CONSTANTS_EXPRESSION_PICKER_INSPECTOR_B
                     ? (0, l.jsx)(ec.A, { isInteracting: !0, size: te, sticker: r, disableAnimation: !0 })
                     : (0, l.jsx)("div", {
                           className: e4.P,
-                          children: (0, l.jsx)(e7.PlusSmallIcon, {
+                          children: (0, l.jsx)(e9.PlusSmallIcon, {
                               size: "md",
                               color: "currentColor",
                               className: e4.K,
                           }),
                       });
-        return (0, l.jsx)(e9.A, {
+        return (0, l.jsx)(e7.A, {
             graphicPrimary: o,
             graphicSecondary: s,
             titlePrimary: r.name,
@@ -778,7 +778,7 @@ let tc = i.memo(function (e) {
                                         (0, f.mM)(async () => {
                                             let { default: t } = await Promise.all([
                                                 n.e(860350),
-                                                n.e(142753),
+                                                n.e(301135),
                                                 n.e(207998),
                                                 n.e(699733),
                                                 n.e(689827),
@@ -800,7 +800,7 @@ let tc = i.memo(function (e) {
                                     !b && (0, l.jsx)("div", { className: tu.fw }),
                                     (0, l.jsx)("div", {
                                         className: tu.P0,
-                                        children: (0, l.jsx)(e7.PlusSmallIcon, {
+                                        children: (0, l.jsx)(e9.PlusSmallIcon, {
                                             size: "md",
                                             color: "currentColor",
                                             className: tu.Kk,
@@ -1564,7 +1564,7 @@ function t0(e) {
                                 (0, f.mM)(async () => {
                                     let { default: t } = await Promise.all([
                                         n.e(860350),
-                                        n.e(142753),
+                                        n.e(301135),
                                         n.e(207998),
                                         n.e(699733),
                                         n.e(689827),
@@ -1687,10 +1687,10 @@ var t2 = n(964404),
     t8 = n(203982),
     t3 = n(607180),
     t6 = n(49999),
-    t7 = n(732139),
-    t9 = n(307731),
+    t9 = n(732139),
+    t7 = n(307731),
     t4 = n(818625);
-let ne = 498 + t7.as.MEDIUM,
+let ne = 498 + t9.as.MEDIUM,
     nt = i.memo(function (e) {
         let { isActive: t, className: n, viewType: i, autoFocus: r = !1, "aria-controls": a, ...o } = e;
         return (0, l.jsx)(m.D, {
@@ -1806,7 +1806,7 @@ let ne = 498 + t7.as.MEDIUM,
             ea = M.gifs?.allowSending && !u.Fr && null != a,
             eo = M.stickers?.allowSending && null != O,
             eu = !M.expressionPicker?.onlyEmojis && (ea || eo),
-            ec = M.expressionPicker?.emojiIntention ?? t9.EmojiIntention.CHAT,
+            ec = M.expressionPicker?.emojiIntention ?? t7.EmojiIntention.CHAT,
             em = en && (0, I.z)(ec),
             ep = em && el,
             eg = eu && !ep,
@@ -1902,8 +1902,8 @@ let ne = 498 + t7.as.MEDIUM,
             ek = null != V ? V : "left" === U ? t4.sj : t4.Jg,
             eT = ea
                 ? (0, l.jsx)(nt, {
-                      id: t7.g9,
-                      "aria-controls": t7.ni,
+                      id: t9.g9,
+                      "aria-controls": t9.ni,
                       "aria-selected": $ === eh.kx.GIF,
                       isActive: $ === eh.kx.GIF,
                       viewType: eh.kx.GIF,
@@ -1922,8 +1922,8 @@ let ne = 498 + t7.as.MEDIUM,
                   })
                 : null,
             e_ = (0, l.jsx)(nt, {
-                id: t7.k1,
-                "aria-controls": t7.Do,
+                id: t9.k1,
+                "aria-controls": t9.Do,
                 "aria-selected": $ === eh.kx.EMOJI,
                 isActive: $ === eh.kx.EMOJI,
                 viewType: eh.kx.EMOJI,
@@ -1970,8 +1970,8 @@ let ne = 498 + t7.as.MEDIUM,
                                                                 et &&
                                                                     ev &&
                                                                     (0, l.jsx)(nt, {
-                                                                        id: t7.N6,
-                                                                        "aria-controls": t7.AA,
+                                                                        id: t9.N6,
+                                                                        "aria-controls": t9.AA,
                                                                         "aria-selected": $ === eh.kx.SOUNDBOARD,
                                                                         isActive: $ === eh.kx.SOUNDBOARD,
                                                                         viewType: eh.kx.SOUNDBOARD,
@@ -2016,7 +2016,7 @@ let ne = 498 + t7.as.MEDIUM,
                                                         persistSearch: !0,
                                                         channel: L,
                                                         containerWidth: q,
-                                                        emojiSize: null != q && q < ne ? t7.as.MEDIUM : t7.as.LARGE,
+                                                        emojiSize: null != q && q < ne ? t9.as.MEDIUM : t9.as.LARGE,
                                                         pickerIntention: ec,
                                                         showAddEmojiButton: null == L || null != L.guild_id,
                                                         closePopout: eS,
@@ -2074,7 +2074,7 @@ function nx(e, t) {
         (0, f.mM)(async () => {
             let { default: t } = await Promise.all([
                 n.e(860350),
-                n.e(142753),
+                n.e(301135),
                 n.e(207998),
                 n.e(699733),
                 n.e(689827),
@@ -2242,10 +2242,10 @@ let nX = (0, q.xI)(nv.A.space.PX_40),
     n8 = { ...n5, bottom: nJ },
     n3 = ":skeleton:",
     n6 = "gif-favorites";
-function n7(e, t) {
+function n9(e, t) {
     return `${e.id}:${(0, nW.se)(t)}`;
 }
-function n9(e) {
+function n7(e) {
     let { children: t } = e,
         n = i.useRef(null),
         [r, a] = i.useState({ start: !1, end: !1 }),
@@ -2528,7 +2528,7 @@ function le(e) {
                 if (null == n) return null;
                 if (n.isLoading) return `${n.id}${n3}${t}`;
                 let l = n.items[t];
-                return null == l ? null : n7(n, l);
+                return null == l ? null : n9(n, l);
             },
             [j],
         ),
@@ -2662,7 +2662,7 @@ function le(e) {
         Y = i.useCallback(
             (e, t) => {
                 for (let n of j) {
-                    let l = n.items.findIndex((t) => n7(n, t) === e);
+                    let l = n.items.findIndex((t) => n9(n, t) === e);
                     if (-1 !== l) return void B(n, n.items[l], l, t);
                 }
             },
@@ -2722,7 +2722,7 @@ function le(e) {
                 ? (0, l.jsx)("div", {
                       className: nZ.Ec,
                       "data-gif-category-strip": !0,
-                      children: (0, l.jsx)(n9, {
+                      children: (0, l.jsx)(n7, {
                           children: U.map((e) =>
                               (0, l.jsx)(
                                   n4,
@@ -2870,7 +2870,7 @@ class lu extends i.PureComponent {
             ? (0, l.jsx)(nj.Ay, {
                   ref: this.props.searchResultsRef,
                   channel: this.props.channel,
-                  pickerIntention: t9.EmojiIntention.CHAT,
+                  pickerIntention: t7.EmojiIntention.CHAT,
                   config: n,
                   primaryType: "gif",
                   analyticsLocation: this.props.analyticsLocation,
@@ -2890,9 +2890,9 @@ class lu extends i.PureComponent {
     }
     render() {
         return (0, l.jsxs)("div", {
-            id: t7.ni,
+            id: t9.ni,
             role: "tabpanel",
-            "aria-labelledby": t7.g9,
+            "aria-labelledby": t9.g9,
             className: ll.iE,
             onClick: ls,
             ref: this.props.forwardedRef,
@@ -3181,7 +3181,7 @@ let lD = i.memo(function (e) {
                                     !I && (0, l.jsx)("div", { className: lM.fw }),
                                     (0, l.jsx)("div", {
                                         className: lM.P0,
-                                        children: (0, l.jsx)(e7.PlusSmallIcon, {
+                                        children: (0, l.jsx)(e9.PlusSmallIcon, {
                                             size: "md",
                                             color: "currentColor",
                                             className: lM.Kk,
@@ -3824,12 +3824,12 @@ let l6 = function (e) {
         })
     );
 };
-function l7(e) {
+function l9(e) {
     let { isShowingSearchResults: t, ...n } = e,
         i = (0, nj.vm)();
     return (0, l.jsx)(tV, { ...n, activeDescendant: t ? i : void 0 });
 }
-var l9 = n(627167);
+var l7 = n(627167);
 let l4 = { getId: (e) => e.id, getName: (e) => e.name, getUsageKey: (e) => e.id },
     ie = new Set([Z.Z2.GUILD, Z.Z2.PACK, Z.Z2.FAVORITE, Z.Z2.RECENT]);
 var it = n(671644);
@@ -3868,7 +3868,7 @@ function im(e) {
         b = (0, d.bG)([lh.A], () => ((0, lp.P5)(I) ? lh.A.stickerFrecencyWithoutFetchingLatest.usageHistory : lp.Bi)),
         v = i.useMemo(
             () =>
-                I === l9.h.DEFAULT
+                I === l7.h.DEFAULT
                     ? C
                     : C.map((e) => {
                           var t;
@@ -3989,7 +3989,7 @@ function im(e) {
             children: [
                 (0, l.jsx)("div", {
                     className: it.wx,
-                    children: (0, l.jsx)(l7, {
+                    children: (0, l.jsx)(l9, {
                         ref: p,
                         onKeyDown: (e) => {
                             k ? M.current?.handleKeyDown(e) : eh(e);
@@ -4004,7 +4004,7 @@ function im(e) {
                     ? (0, l.jsx)(nj.Ay, {
                           ref: M,
                           channel: n,
-                          pickerIntention: t9.EmojiIntention.CHAT,
+                          pickerIntention: t7.EmojiIntention.CHAT,
                           config: a,
                           primaryType: "sticker",
                           analyticsLocation: c,
@@ -4207,7 +4207,7 @@ let iS = i.memo(function (e) {
             ep = V.gifs?.allowSending && !u.Fr && null != O,
             eg = V.stickers?.allowSending && null != L,
             ex = !V.expressionPicker?.onlyEmojis && (ep || eg),
-            eS = V.expressionPicker?.emojiIntention ?? t9.EmojiIntention.CHAT,
+            eS = V.expressionPicker?.emojiIntention ?? t7.EmojiIntention.CHAT,
             eE = ea && (0, I.z)(eS),
             ey = eE && eo,
             eA = (0, B.RQ)((e) => "" !== e.searchQuery);
@@ -4244,7 +4244,7 @@ let iS = i.memo(function (e) {
                     [],
                 ),
                 m),
-            eb = null != D.guild_id && eS !== t9.EmojiIntention.NO_CUSTOM_EMOJI,
+            eb = null != D.guild_id && eS !== t7.EmojiIntention.NO_CUSTOM_EMOJI,
             ev =
                 ee === eh.kx.EMOJI
                     ? { type: "emoji", showSortOptions: (0, nb.M)(eS, D.guild_id) }
@@ -4363,8 +4363,8 @@ let iS = i.memo(function (e) {
             eK = null != G ? G : "left" === F ? ix.sj : ix.Jg,
             eH = ep
                 ? (0, l.jsx)(iS, {
-                      id: t7.g9,
-                      "aria-controls": t7.ni,
+                      id: t9.g9,
+                      "aria-controls": t9.ni,
                       "aria-selected": ee === eh.kx.GIF,
                       isActive: ee === eh.kx.GIF,
                       viewType: eh.kx.GIF,
@@ -4387,8 +4387,8 @@ let iS = i.memo(function (e) {
                   })
                 : null,
             eq = (0, l.jsx)(iS, {
-                id: t7.k1,
-                "aria-controls": t7.Do,
+                id: t9.k1,
+                "aria-controls": t9.Do,
                 "aria-selected": ee === eh.kx.EMOJI,
                 isActive: ee === eh.kx.EMOJI,
                 viewType: eh.kx.EMOJI,
@@ -4444,8 +4444,8 @@ let iS = i.memo(function (e) {
                                                                 es &&
                                                                     eU &&
                                                                     (0, l.jsx)(iS, {
-                                                                        id: t7.N6,
-                                                                        "aria-controls": t7.AA,
+                                                                        id: t9.N6,
+                                                                        "aria-controls": t9.AA,
                                                                         "aria-selected": ee === eh.kx.SOUNDBOARD,
                                                                         isActive: ee === eh.kx.SOUNDBOARD,
                                                                         viewType: eh.kx.SOUNDBOARD,

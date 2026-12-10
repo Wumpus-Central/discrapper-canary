@@ -741,8 +741,8 @@ function e6(e) {
         ],
     });
 }
-var e7 = n(709372),
-    e9 = n(984680);
+var e9 = n(709372),
+    e7 = n(984680);
 let e4 = i.memo(function (e) {
     var t;
     let { channelId: n } = e,
@@ -750,7 +750,7 @@ let e4 = i.memo(function (e) {
     i.useEffect(() => {
         r.current?.focus();
     }, []);
-    let a = (0, e7.om)(n),
+    let a = (0, e9.om)(n),
         o = a?.phase === "recording",
         u = a?.phase === "recorded";
     i.useEffect(() => {
@@ -817,14 +817,14 @@ let e4 = i.memo(function (e) {
         k = y ? x : m,
         j = y && null == k;
     return (0, l.jsxs)("div", {
-        className: e9.M0,
+        className: e7.M0,
         role: "group",
         "aria-label": T.intl.string(T.t.lwy6aX),
         children: [
             null != k
                 ? (0, l.jsx)(e6, { playback: k, durationSecs: a.recordedDurationSecs ?? 0, animateWaveformEntrance: y })
                 : (0, l.jsxs)("div", {
-                      className: e9.Fg,
+                      className: e7.Fg,
                       children: [
                           o
                               ? (0, l.jsx)(Y.m, {
@@ -843,19 +843,19 @@ let e4 = i.memo(function (e) {
                               : null,
                           (0, l.jsx)(eZ, {
                               channelId: n,
-                              className: e9.ou,
+                              className: e7.ou,
                               recording: o,
                               reducedMotion: d,
                               collapsing: j,
                               onCollapseComplete: A,
                           }),
                           (0, l.jsxs)("div", {
-                              className: e9.RE,
+                              className: e7.RE,
                               children: [
-                                  (0, l.jsx)("div", { className: s()(e9.Zz, { [e9.Py]: !o }), "aria-hidden": !0 }),
+                                  (0, l.jsx)("div", { className: s()(e7.Zz, { [e7.Py]: !o }), "aria-hidden": !0 }),
                                   (0, l.jsx)(eF.E, {
                                       variant: "body-sm/normal",
-                                      className: s()(e9.O1, { [e9.w2]: h }),
+                                      className: s()(e7.O1, { [e7.w2]: h }),
                                       tabularNumbers: !0,
                                       children: (0, eH.rB)(v),
                                   }),
@@ -863,7 +863,7 @@ let e4 = i.memo(function (e) {
                           }),
                       ],
                   }),
-            (0, l.jsx)("div", { className: e9.yF, "aria-hidden": !0 }),
+            (0, l.jsx)("div", { className: e7.yF, "aria-hidden": !0 }),
             (0, l.jsx)(Y.m, {
                 text: T.intl.string(T.t.oyYWHE),
                 children: (0, l.jsx)("div", {
@@ -884,8 +884,8 @@ let e4 = i.memo(function (e) {
                     onKeyDown: b,
                     children: (0, l.jsx)(eK.A, {
                         ref: r,
-                        className: e9.jo,
-                        childClassName: s()(e9.Jp, { [e9.Tq]: !N }),
+                        className: e7.jo,
+                        childClassName: s()(e7.Jp, { [e7.Tq]: !N }),
                         onClick: N ? I : void 0,
                         disabled: !N,
                         noHover: !N,
@@ -894,7 +894,7 @@ let e4 = i.memo(function (e) {
                         children: (0, l.jsx)(eG.SendMessageIcon, {
                             size: "xs",
                             color: "currentColor",
-                            className: e9.AO,
+                            className: e7.AO,
                         }),
                     }),
                 }),
@@ -1366,7 +1366,7 @@ function t6(e) {
         }),
     });
 }
-function t7(e) {
+function t9(e) {
     let { bars: t } = e,
         n = t.stacked.map((e, t) => (0, l.jsx)("div", { children: e }, t)),
         r = t.floating.map((e, t) => (0, l.jsx)(i.Fragment, { children: e }, t));
@@ -1379,7 +1379,7 @@ function t7(e) {
               ],
           });
 }
-var t9 = n(12764),
+var t7 = n(12764),
     t4 = n(102077),
     ne = n(194640),
     nt = n(135261),
@@ -1486,9 +1486,9 @@ function nh(e, t, r, s, a) {
                                 n.e(508702),
                                 n.e(126437),
                                 n.e(481647),
+                                n.e(879315),
                                 n.e(749248),
                                 n.e(704434),
-                                n.e(879315),
                                 n.e(37085),
                                 n.e(890027),
                                 n.e(900361),
@@ -1885,7 +1885,7 @@ let nv = i.memo(function (e) {
             },
             [D, T.commands?.enabled, eJ],
         ),
-        { submitting: e8, submit: e6, handleSubmit: e9 } = nh(B, T, ey, eb, k.id),
+        { submitting: e8, submit: e6, handleSubmit: e7 } = nh(B, T, ey, eb, k.id),
         { autocompleteRef: tt, handleMaybeShowAutocomplete: tn, handleHideAutocomplete: tr } = nS(),
         ta = nf(e6, T, ey),
         to = nm(ey),
@@ -2046,10 +2046,10 @@ let nv = i.memo(function (e) {
             selectedAutocompleteInputError: tN,
         }),
         tG = 0 === r.trim().length,
-        tH = null != (0, e7.om)(k.id);
+        tH = null != (0, e9.om)(k.id);
     i.useEffect(
         () => () => {
-            let e = (0, e7.Mk)(k.id);
+            let e = (0, e9.Mk)(k.id);
             e?.phase === "recording" ? (0, eq.yx)(k.id) : e?.phase === "requesting" && (0, eq.eT)(k.id);
         },
         [k.id],
@@ -2066,11 +2066,11 @@ let nv = i.memo(function (e) {
         t5 =
             null != L
                 ? L()
-                : (0, l.jsx)(t9.A, {
+                : (0, l.jsx)(t7.A, {
                       type: T,
                       disabled: eB,
                       channel: k,
-                      handleSubmit: e9,
+                      handleSubmit: e7,
                       isEmpty: tG,
                       showAllButtons: !eL && !ew,
                       expressionButtonsHidden: ew,
@@ -2113,7 +2113,7 @@ let nv = i.memo(function (e) {
                             [e3.z3]: null != _,
                         }),
                         children: [
-                            tX || t0 ? null : (0, l.jsx)(t7, { bars: tF }),
+                            tX || t0 ? null : (0, l.jsx)(t9, { bars: tF }),
                             (0, l.jsxs)("div", {
                                 ref: eI,
                                 onScroll: tp,

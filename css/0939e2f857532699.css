@@ -1,3 +1,26 @@
+.surveyMarkdown_4J2bC7 strong {
+    font-weight: var(--font-weight-bold)
+}
+
+.surveyMarkdown_4J2bC7 em {
+    font-style: italic
+}
+
+.surveyMarkdown_4J2bC7 code {
+    background: var(--background-code);
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-code);
+    padding: 0 .2em;
+    white-space: pre-wrap
+}
+
+.surveyMarkdown_4J2bC7 .emoji {
+    height: 1.25em;
+    vertical-align: text-top;
+    width: 1.25em
+}
+
 .page_6VEs7c {
     gap: var(--space-24);
     max-width: 720px
@@ -425,4 +448,4 @@
     }
 }
 
-/*# sourceMappingURL=ecdb4ed642d51b25.css.map*/
+/*# sourceMappingURL=0939e2f857532699.css.map*/

@@ -7,7 +7,7 @@ var n = i(477900),
     l = i(834730),
     d = i(692768),
     c = i(948468),
-    u = i(832521);
+    u = i(362286);
 function h(e) {
     return o.bI.create({
         status: o.Ph.IN_PROGRESS,
@@ -54,6 +54,24 @@ let g = [
                         m(52, "Not using it enough"),
                         m(53, "Missing features I want"),
                         m(54, "Other (please explain more)", { allowText: !0, textMaxLength: { value: 80 } }),
+                    ],
+                },
+            },
+        }),
+    },
+    {
+        id: "formatted-text",
+        name: "Formatted text",
+        page: h({
+            text: "What was your **primary** reason for cancelling _today_? \uD83E\uDD14",
+            kind: {
+                oneofKind: "multiChoice",
+                multiChoice: {
+                    choices: [
+                        m(61, "Too expensive for what I use"),
+                        m(62, "I rarely used the perks"),
+                        m(63, "Missing features I want"),
+                        m(64, "Problems with billing"),
                     ],
                 },
             },
@@ -315,9 +333,9 @@ function S(e) {
         [m, p] = a.useState(() => (0, d.oC)(t.page)),
         [x, g] = a.useState([]),
         [S, k] = a.useState(v),
-        [j, w] = a.useState(null),
-        [N, C] = a.useState(0),
-        I = (function (e) {
+        [w, j] = a.useState(null),
+        [N, I] = a.useState(0),
+        C = (function (e) {
             function t(t, i) {
                 return o.Xd.create({ pageId: e.pageId, code: t, message: i });
             }
@@ -352,12 +370,12 @@ function S(e) {
                         errors: x,
                         onSubmit: function () {
                             let e = (0, c.o)(i, m);
-                            if ((g(e), e.length > 0)) return void w(null);
-                            let t = I.find((e) => {
+                            if ((g(e), e.length > 0)) return void j(null);
+                            let t = C.find((e) => {
                                 let { id: t } = e;
                                 return t === S;
                             });
-                            if (null == t) return void w({ kind: "accepted", sent: m });
+                            if (null == t) return void j({ kind: "accepted", sent: m });
                             let n = (function (e, t, i) {
                                 let { error: n } = i,
                                     a = n.code === o.u2.STALE;
@@ -368,7 +386,7 @@ function S(e) {
                                     errors: [n],
                                 });
                             })(i, m, t);
-                            (w({ kind: "rejected", sent: m, response: n }), h(n), p((0, d.oC)(n)), g(n.errors));
+                            (j({ kind: "rejected", sent: m, response: n }), h(n), p((0, d.oC)(n)), g(n.errors));
                         },
                     },
                     `${i.revision}-${N}`,
@@ -384,7 +402,7 @@ function S(e) {
                         selectionMode: "single",
                         options: [
                             { id: v, label: "None: the server accepts", value: v },
-                            ...I.map((e) => {
+                            ...C.map((e) => {
                                 let { id: t, name: i } = e;
                                 return { id: t, label: i, value: t };
                             }),
@@ -399,7 +417,7 @@ function S(e) {
                             variant: "secondary",
                             text: "Reset page",
                             onClick: function () {
-                                (h(t.page), p((0, d.oC)(t.page)), g([]), w(null), C((e) => e + 1));
+                                (h(t.page), p((0, d.oC)(t.page)), g([]), j(null), I((e) => e + 1));
                             },
                         }),
                     }),
@@ -410,7 +428,7 @@ function S(e) {
                                     variant: "body-sm/semibold",
                                     color: "text-strong",
                                     children:
-                                        j?.kind === "rejected"
+                                        w?.kind === "rejected"
                                             ? "Errors from the server"
                                             : "Errors from the client checks",
                                 }),
@@ -422,23 +440,23 @@ function S(e) {
                                 }),
                             ],
                         }),
-                    null != j &&
+                    null != w &&
                         (0, n.jsxs)(n.Fragment, {
                             children: [
                                 (0, n.jsx)(l.E, {
                                     variant: "body-sm/semibold",
                                     color: "text-strong",
                                     children:
-                                        "accepted" === j.kind ? "Sent SubmitRequest (accepted)" : "Sent SubmitRequest",
+                                        "accepted" === w.kind ? "Sent SubmitRequest (accepted)" : "Sent SubmitRequest",
                                 }),
                                 (0, n.jsx)("pre", {
                                     className: f.aY,
                                     "aria-label": "Sent SubmitRequest",
-                                    children: y(o.S3.toJson(j.sent, { useProtoFieldName: !0 })),
+                                    children: y(o.S3.toJson(w.sent, { useProtoFieldName: !0 })),
                                 }),
                             ],
                         }),
-                    j?.kind === "rejected" &&
+                    w?.kind === "rejected" &&
                         (0, n.jsxs)(n.Fragment, {
                             children: [
                                 (0, n.jsx)(l.E, {
@@ -449,7 +467,7 @@ function S(e) {
                                 (0, n.jsx)("pre", {
                                     className: f.aY,
                                     "aria-label": "Server response",
-                                    children: y(o.bI.toJson(j.response, { useProtoFieldName: !0 }).errors ?? []),
+                                    children: y(o.bI.toJson(w.response, { useProtoFieldName: !0 }).errors ?? []),
                                 }),
                             ],
                         }),

@@ -1,4 +1,4 @@
-t.d(n, { N: () => J, w: () => Y });
+t.d(n, { N: () => eh, w: () => ec });
 var i = t(477900),
     r = t(582128),
     a = t(906018),
@@ -53,8 +53,39 @@ function b(e, n) {
             return p.intl.string(g.default["6vETgO"]);
     }
 }
-var x = t(752356);
-function v(e) {
+var x = t(435558),
+    v = t.n(x),
+    T = t(826059),
+    $ = t(605275),
+    O = t(46054),
+    j = t(551965),
+    B = t(101278);
+let I = ["escape", "text", "emoji", "strong", "em", "u", "s", "inlineCode"],
+    _ = {
+        react: (e, n, t) =>
+            null == e.src || "" === e.src
+                ? (0, i.jsx)("span", { children: e.surrogate }, t.key)
+                : (0, i.jsx)("img", { className: "emoji", src: e.src, alt: e.surrogate, draggable: !1 }, t.key),
+    },
+    R = v().once(() =>
+        v().pick(
+            (0, j.A)([
+                $.Ay.POLL_RULES,
+                O.A.createReactRules({ ...O.A.defaultReactRuleOptions, enableEmojiClick: !1 }),
+                { emoji: _ },
+            ]),
+            I,
+        ),
+    ),
+    N = v().once(() => O.A.reactParserFor(R())),
+    L = v().once(() => O.A.astParserFor(R()));
+function W(e) {
+    let { text: n } = e,
+        t = r.useMemo(() => N()(n, !0), [n]);
+    return (0, i.jsx)("span", { dir: "auto", className: B.E, children: t });
+}
+var U = t(752356);
+function D(e) {
     let { question: n, hint: t, errors: r, page: a, labelId: s, errorId: l, children: d } = e,
         c = r.filter((e) => {
             let { rowId: n, choiceId: t } = e;
@@ -63,26 +94,26 @@ function v(e) {
     return (0, i.jsxs)("div", {
         id: y(n.id),
         role: "group",
-        className: x.b1,
+        className: U.b1,
         tabIndex: -1,
         "aria-labelledby": s,
         "aria-describedby": c.length > 0 ? l : void 0,
         "aria-invalid": r.length > 0 || void 0,
         children: [
             (0, i.jsxs)("div", {
-                className: x.q,
+                className: U.q,
                 children: [
                     (0, i.jsxs)(o.E, {
                         id: s,
                         variant: "body-md/semibold",
                         color: "text-strong",
-                        className: x.mD,
+                        className: U.mD,
                         children: [
-                            (0, i.jsx)("span", { dir: "auto", children: n.text }),
+                            (0, i.jsx)(W, { text: n.text }),
                             n.required &&
                                 (0, i.jsxs)(i.Fragment, {
                                     children: [
-                                        (0, i.jsx)("span", { className: x.Zy, "aria-hidden": !0, children: "*" }),
+                                        (0, i.jsx)("span", { className: U.Zy, "aria-hidden": !0, children: "*" }),
                                         (0, i.jsx)(k.A, { children: p.intl.string(g.default["9bYdRi"]) }),
                                     ],
                                 }),
@@ -104,25 +135,25 @@ function v(e) {
         ],
     });
 }
-function T(e, n, t) {
+function C(e, n, t) {
     let i = e.find((e) => {
         let { rowId: n, choiceId: i } = e;
         return (null != t.rowId && n === t.rowId) || (null != t.choiceId && 0 === n && i === t.choiceId);
     });
     return null != i ? b(i, n) : null;
 }
-function $(e) {
+function E(e) {
     let { name: n, label: t, checked: r, onChange: a } = e;
     return (0, i.jsxs)("label", {
-        className: x.rz,
+        className: U.rz,
         children: [
-            (0, i.jsx)("input", { className: x.ln, type: "radio", name: n, checked: r, onChange: a }),
-            (0, i.jsx)("span", { className: x.mr, children: (0, i.jsx)(u.T, { checked: r, disabled: !1 }) }),
+            (0, i.jsx)("input", { className: U.ln, type: "radio", name: n, checked: r, onChange: a }),
+            (0, i.jsx)("span", { className: U.mr, children: (0, i.jsx)(u.T, { checked: r, disabled: !1 }) }),
             (0, i.jsx)("span", { dir: "auto", children: t }),
         ],
     });
 }
-function O(e) {
+function F(e) {
     let n,
         { question: t, body: a, answer: o, onChange: s, errors: l, page: d, labelId: c, variant: u } = e,
         k = o?.choiceIds ?? [],
@@ -134,11 +165,11 @@ function O(e) {
         for (let t of e) null != y[t] && (n[t] = y[t]);
         return s({ questionId: t.id, choiceIds: e, textByChoiceId: n });
     }
-    function O(e, n) {
+    function x(e, n) {
         return (0, i.jsx)(
             "div",
             {
-                className: n ? x.WH : void 0,
+                className: n ? U.WH : void 0,
                 children: (0, i.jsx)(h.k, {
                     label: p.intl.formatToPlainString(g.default.Q2yZXD, { choice: e.text }),
                     hideLabel: n,
@@ -155,45 +186,53 @@ function O(e) {
                     },
                     maxLength: e.textMaxLength?.value,
                     showCharacterCount: null != e.textMaxLength,
-                    error: T(l, d, { choiceId: e.id }),
+                    error: C(l, d, { choiceId: e.id }),
                     dir: "auto",
                 }),
             },
             `${e.id}-text`,
         );
     }
-    let j =
+    let v =
         "dropdown" === u
             ? a.choices
                   .filter((e) => {
                       let { id: n, allowText: t } = e;
                       return t && k.includes(n);
                   })
-                  .map((e) => O(e, !1))
+                  .map((e) => x(e, !1))
             : null;
     if ("single" === u)
         n = (0, i.jsx)("div", {
             role: "radiogroup",
             "aria-labelledby": c,
-            className: x.me,
+            className: U.me,
             children: a.choices.map((e) => {
                 let n = k[0] === e.id;
                 return (0, i.jsxs)(
                     "div",
                     {
-                        className: x.we,
+                        className: U.we,
                         children: [
-                            (0, i.jsx)($, { name: w, label: e.text, checked: n, onChange: () => b([e.id]) }),
-                            e.allowText && n && O(e, !0),
+                            (0, i.jsx)(E, { name: w, label: e.text, checked: n, onChange: () => b([e.id]) }),
+                            e.allowText && n && x(e, !0),
                         ],
                     },
                     e.id,
                 );
             }),
         });
-    else if ("dropdown" === u)
+    else if ("dropdown" === u) {
+        var $;
+        let e;
         n = (0, i.jsx)(m.l, {
-            label: t.text,
+            label:
+                (($ = t.text),
+                (e = L()($, !0)),
+                (0, T.mm)(e, (e) => {
+                    "emoji" === e.type && "string" == typeof e.surrogate && (e.content = e.surrogate);
+                }),
+                (0, T.$)(e)),
             hideLabel: !0,
             selectionMode: "single",
             placeholder: p.intl.string(g.default["1vr4Lp"]),
@@ -201,17 +240,17 @@ function O(e) {
             value: k[0] ?? null,
             onSelectionChange: (e) => b(null != e ? [e] : []),
         });
-    else {
+    } else {
         let e = k.filter((e) => a.choices.find((n) => n.id === e)?.exclusive !== !0).length,
             t = null != a.maxSelected && e >= a.maxSelected.value;
         n = (0, i.jsx)("div", {
-            className: x.mM,
+            className: U.mM,
             children: a.choices.map((e) => {
                 let n = k.includes(e.id);
                 return (0, i.jsxs)(
                     "div",
                     {
-                        className: x.we,
+                        className: U.we,
                         children: [
                             (0, i.jsx)(f.S, {
                                 label: e.text,
@@ -237,7 +276,7 @@ function O(e) {
                                         })(a, k, e, n),
                                     ),
                             }),
-                            e.allowText && n && O(e, !0),
+                            e.allowText && n && x(e, !0),
                         ],
                     },
                     e.id,
@@ -245,7 +284,7 @@ function O(e) {
             }),
         });
     }
-    return (0, i.jsxs)(v, {
+    return (0, i.jsxs)(D, {
         ...e,
         hint:
             "multi" === u
@@ -264,16 +303,16 @@ function O(e) {
                               : null;
                   })(a)
                 : null,
-        children: [n, j],
+        children: [n, v],
     });
 }
-function j(e) {
+function P(e) {
     let { feature: n, level: t } = e;
     return null == t
         ? null
         : (0, i.jsxs)(i.Fragment, {
               children: [
-                  "" !== t.imageUrl && (0, i.jsx)("img", { className: x.SV, src: t.imageUrl, alt: t.imageAltText }),
+                  "" !== t.imageUrl && (0, i.jsx)("img", { className: U.SV, src: t.imageUrl, alt: t.imageAltText }),
                   (0, i.jsx)("span", {
                       dir: "auto",
                       children:
@@ -287,7 +326,7 @@ function j(e) {
               ],
           });
 }
-function B(e) {
+function S(e) {
     let { pageId: n, conjoint: t, answer: a, onChange: s } = e,
         { features: l, tasks: d, includeNoneOption: c } = t,
         [u, h] = r.useState(() => d.map(() => null)),
@@ -304,7 +343,7 @@ function B(e) {
         s(r.length === d.length ? { pageId: n, chosenConceptIndexes: r } : null);
     }
     return (0, i.jsxs)("div", {
-        className: x.Cz,
+        className: U.Cz,
         children: [
             "" !== t.text &&
                 (0, i.jsx)(o.E, {
@@ -313,7 +352,7 @@ function B(e) {
                     children: (0, i.jsx)("span", { dir: "auto", children: t.text }),
                 }),
             (0, i.jsx)("div", {
-                className: x.vB,
+                className: U.vB,
                 children: d.map((e, t) => {
                     let { concepts: r } = e,
                         a = `native-survey-conjoint-${n}-${t}`,
@@ -321,7 +360,7 @@ function B(e) {
                     return (0, i.jsxs)(
                         "div",
                         {
-                            className: x._W,
+                            className: U._W,
                             role: "radiogroup",
                             "aria-labelledby": s,
                             children: [
@@ -335,18 +374,18 @@ function B(e) {
                                     }),
                                 }),
                                 (0, i.jsx)("div", {
-                                    className: x.W,
+                                    className: U.W,
                                     children: r.map((e, n) => {
                                         var r;
                                         return (0, i.jsxs)(
                                             "div",
                                             {
-                                                className: x.N7,
+                                                className: U.N7,
                                                 children: [
                                                     ((r = e.label),
                                                     (0, i.jsx)("input", {
                                                         id: `${a}-${n}`,
-                                                        className: x.UU,
+                                                        className: U.UU,
                                                         type: "radio",
                                                         name: a,
                                                         checked: m[t] === n,
@@ -357,7 +396,7 @@ function B(e) {
                                                     })),
                                                     (0, i.jsxs)("label", {
                                                         htmlFor: `${a}-${n}`,
-                                                        className: x.RM,
+                                                        className: U.RM,
                                                         children: [
                                                             (0, i.jsx)(o.E, {
                                                                 variant: "body-md/semibold",
@@ -380,7 +419,7 @@ function B(e) {
                                                                                     children: n.label,
                                                                                 }),
                                                                             }),
-                                                                            (0, i.jsx)(j, {
+                                                                            (0, i.jsx)(P, {
                                                                                 feature: n,
                                                                                 level: e.levels[t],
                                                                             }),
@@ -399,11 +438,11 @@ function B(e) {
                                 }),
                                 c &&
                                     (0, i.jsxs)("div", {
-                                        className: `${x.Io} ${x.gI}`,
+                                        className: `${U.Io} ${U.gI}`,
                                         children: [
                                             (0, i.jsx)("input", {
                                                 id: `${a}-none`,
-                                                className: x.UU,
+                                                className: U.UU,
                                                 type: "radio",
                                                 name: a,
                                                 checked: -1 === m[t],
@@ -411,7 +450,7 @@ function B(e) {
                                             }),
                                             (0, i.jsx)("label", {
                                                 htmlFor: `${a}-none`,
-                                                className: x.W8,
+                                                className: U.W8,
                                                 children: (0, i.jsx)(o.E, {
                                                     variant: "body-md/medium",
                                                     color: "currentColor",
@@ -429,28 +468,28 @@ function B(e) {
         ],
     });
 }
-var I = t(503698),
-    _ = t.n(I);
-function R(e) {
+var K = t(503698),
+    q = t.n(K);
+function V(e) {
     let { name: n, label: t, checked: r, onChange: a } = e;
     return (0, i.jsxs)("label", {
-        className: x.wK,
+        className: U.wK,
         children: [
-            (0, i.jsx)("input", { className: x.aF, type: "radio", name: n, checked: r, onChange: a }),
+            (0, i.jsx)("input", { className: U.aF, type: "radio", name: n, checked: r, onChange: a }),
             (0, i.jsx)(u.T, { checked: r, disabled: !1 }),
             (0, i.jsx)(k.A, { children: t }),
         ],
     });
 }
-function N(e) {
+function G(e) {
     let { question: n, body: t, answer: r, onChange: a, errors: s, page: l } = e,
         d = r?.rows ?? [];
-    return (0, i.jsx)(v, {
+    return (0, i.jsx)(D, {
         ...e,
         children: (0, i.jsx)("div", {
-            className: x.wY,
+            className: U.wY,
             children: (0, i.jsxs)("table", {
-                className: x.tp,
+                className: U.tp,
                 children: [
                     (0, i.jsx)("thead", {
                         children: (0, i.jsxs)("tr", {
@@ -464,7 +503,7 @@ function N(e) {
                     }),
                     (0, i.jsx)("tbody", {
                         children: t.rows.map((e) => {
-                            let r = T(s, l, { rowId: e.id }),
+                            let r = C(s, l, { rowId: e.id }),
                                 c = `native-survey-matrix-${n.id}-row-${e.id}`,
                                 u = `${c}-error`,
                                 h = d.find((n) => {
@@ -474,7 +513,7 @@ function N(e) {
                             return (0, i.jsxs)(
                                 "tr",
                                 {
-                                    className: _()({ [x.Xu]: null != r }),
+                                    className: q()({ [U.Xu]: null != r }),
                                     role: "radiogroup",
                                     "aria-labelledby": c,
                                     "aria-describedby": null != r ? u : void 0,
@@ -497,7 +536,7 @@ function N(e) {
                                             (0, i.jsx)(
                                                 "td",
                                                 {
-                                                    children: (0, i.jsx)(R, {
+                                                    children: (0, i.jsx)(V, {
                                                         name: c,
                                                         checked: h === r.id,
                                                         label: p.intl.formatToPlainString(g.default.fwbD3G, {
@@ -538,15 +577,15 @@ function N(e) {
         }),
     });
 }
-let L = { mostItemId: 0, leastItemId: 0 };
-function W(e) {
+let Q = { mostItemId: 0, leastItemId: 0 };
+function A(e) {
     let { pageId: n, maxdiff: t, answer: r, onChange: s } = e,
         { sets: l, mostLabel: d, leastLabel: c, anchorQuestionText: h } = t,
-        m = l.map((e, n) => r?.picksPerSet[n] ?? L),
+        m = l.map((e, n) => r?.picksPerSet[n] ?? Q),
         f = r?.anchor ?? a.Pc.UNSPECIFIED,
         y = `native-survey-maxdiff-${n}-anchor`;
     return (0, i.jsxs)("div", {
-        className: x.Cz,
+        className: U.Cz,
         children: [
             "" !== t.text &&
                 (0, i.jsx)(o.E, {
@@ -555,7 +594,7 @@ function W(e) {
                     children: (0, i.jsx)("span", { dir: "auto", children: t.text }),
                 }),
             (0, i.jsxs)("div", {
-                className: x.vB,
+                className: U.vB,
                 children: [
                     l.map((e, t) => {
                         let { items: r } = e,
@@ -578,7 +617,7 @@ function W(e) {
                         return (0, i.jsxs)(
                             "section",
                             {
-                                className: x._W,
+                                className: U._W,
                                 "aria-labelledby": `${u}-heading`,
                                 children: [
                                     l.length > 1
@@ -590,9 +629,9 @@ function W(e) {
                                           })
                                         : (0, i.jsx)(k.A, { id: `${u}-heading`, children: y }),
                                     (0, i.jsx)("div", {
-                                        className: x.wY,
+                                        className: U.wY,
                                         children: (0, i.jsxs)("table", {
-                                            className: x.tp,
+                                            className: U.tp,
                                             children: [
                                                 (0, i.jsx)("thead", {
                                                     children: (0, i.jsxs)("tr", {
@@ -618,7 +657,7 @@ function W(e) {
                                                             {
                                                                 children: [
                                                                     (0, i.jsx)("td", {
-                                                                        children: (0, i.jsx)(R, {
+                                                                        children: (0, i.jsx)(V, {
                                                                             name: `${u}-most`,
                                                                             checked: a.mostItemId === e.id,
                                                                             label: p.intl.formatToPlainString(
@@ -634,7 +673,7 @@ function W(e) {
                                                                         children: e.text,
                                                                     }),
                                                                     (0, i.jsx)("td", {
-                                                                        children: (0, i.jsx)(R, {
+                                                                        children: (0, i.jsx)(V, {
                                                                             name: `${u}-least`,
                                                                             checked: a.leastItemId === e.id,
                                                                             label: p.intl.formatToPlainString(
@@ -660,7 +699,7 @@ function W(e) {
                     }),
                     "" !== h &&
                         (0, i.jsxs)("section", {
-                            className: x._W,
+                            className: U._W,
                             children: [
                                 (0, i.jsx)(o.E, {
                                     id: y,
@@ -669,7 +708,7 @@ function W(e) {
                                     children: (0, i.jsx)("span", { dir: "auto", children: h }),
                                 }),
                                 (0, i.jsx)("div", {
-                                    className: x.R$,
+                                    className: U.R$,
                                     children: (0, i.jsx)(u.z, {
                                         "aria-labelledby": y,
                                         value: f === a.Pc.UNSPECIFIED ? null : f,
@@ -688,24 +727,24 @@ function W(e) {
         ],
     });
 }
-var U = t(126600),
-    D = t(840508),
-    C = t(866665),
-    E = t(408278),
-    F = t(772838),
-    P = t(872351),
-    S = t(708988),
-    K = t(789645);
-function q(e, n, t) {
+var M = t(126600),
+    X = t(840508),
+    Z = t(866665),
+    z = t(408278),
+    Y = t(772838),
+    H = t(872351),
+    J = t(708988),
+    ee = t(789645);
+function en(e, n, t) {
     let i = e.filter((e) => e !== n.choiceId),
         r = null == t ? i.length : Math.min(t, i.length);
     return [...i.slice(0, r), n.choiceId, ...i.slice(r)];
 }
-function V(e) {
+function et(e) {
     let { icon: n, label: t, disabled: r, onClick: a } = e;
-    return (0, i.jsx)(C.m, {
+    return (0, i.jsx)(Z.m, {
         text: t,
-        children: (0, i.jsx)(E.K, {
+        children: (0, i.jsx)(z.K, {
             size: "sm",
             variant: "secondary",
             icon: n,
@@ -715,29 +754,29 @@ function V(e) {
         }),
     });
 }
-function G(e) {
+function ei(e) {
     let { drag: n, text: t, hintId: r } = e;
     return (0, i.jsx)("div", {
         ref: (e) => {
             n(e);
         },
-        className: x.b3,
+        className: U.b3,
         tabIndex: 0,
         role: "button",
         "aria-roledescription": p.intl.string(g.default.jruV65),
         "aria-label": p.intl.formatToPlainString(g.default["ZEO+L0"], { choice: t }),
         "aria-describedby": r,
-        children: (0, i.jsx)(F.DragIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
+        children: (0, i.jsx)(Y.DragIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
     });
 }
-function Q(e) {
+function er(e) {
     let { dragType: n, choice: t, index: r, count: a, full: s, hintId: l, onDrop: d, onMove: c, onRemove: u } = e,
-        [{ isDragging: h }, m, f] = (0, U.i)({
+        [{ isDragging: h }, m, f] = (0, M.i)({
             type: n,
             item: () => ({ choiceId: t.id, rankedIndex: r }),
             collect: (e) => ({ isDragging: e.isDragging() }),
         }),
-        [{ dropSide: k }, y] = (0, D.H)({
+        [{ dropSide: k }, y] = (0, X.H)({
             accept: n,
             canDrop: (e) => null != e.rankedIndex || !s,
             drop: (e) => d(e, r),
@@ -752,40 +791,40 @@ function Q(e) {
         ref: (e) => {
             (y(e), f(e));
         },
-        className: _()(x.IL, { [x.ho]: h, [x.ne]: "before" === k, [x.O3]: "after" === k }),
+        className: q()(U.IL, { [U.ho]: h, [U.ne]: "before" === k, [U.O3]: "after" === k }),
         children: [
-            (0, i.jsx)(G, { drag: m, text: t.text, hintId: l }),
+            (0, i.jsx)(ei, { drag: m, text: t.text, hintId: l }),
             (0, i.jsx)(o.E, {
                 variant: "body-md/semibold",
                 color: "text-strong",
-                className: x.mW,
+                className: U.mW,
                 "aria-hidden": !0,
                 children: r + 1,
             }),
-            (0, i.jsx)("span", { className: x.n4, dir: "auto", children: t.text }),
-            (0, i.jsx)(V, {
-                icon: P.ArrowSmallUpIcon,
+            (0, i.jsx)("span", { className: U.n4, dir: "auto", children: t.text }),
+            (0, i.jsx)(et, {
+                icon: H.ArrowSmallUpIcon,
                 label: p.intl.formatToPlainString(g.default.hTrL89, { choice: t.text }),
                 disabled: 0 === r,
                 onClick: () => c(r - 1),
             }),
-            (0, i.jsx)(V, {
-                icon: S.ArrowSmallDownIcon,
+            (0, i.jsx)(et, {
+                icon: J.ArrowSmallDownIcon,
                 label: p.intl.formatToPlainString(g.default.y6C60S, { choice: t.text }),
                 disabled: r === a - 1,
                 onClick: () => c(r + 1),
             }),
-            (0, i.jsx)(V, {
-                icon: K.XSmallIcon,
+            (0, i.jsx)(et, {
+                icon: ee.XSmallIcon,
                 label: p.intl.formatToPlainString(g.default["69lK34"], { choice: t.text }),
                 onClick: u,
             }),
         ],
     });
 }
-function X(e) {
+function ea(e) {
     let { dragType: n, choice: t, full: r, hintId: a, onAdd: o } = e,
-        [{ isDragging: s }, l, c] = (0, U.i)({
+        [{ isDragging: s }, l, c] = (0, M.i)({
             type: n,
             item: () => ({ choiceId: t.id, rankedIndex: null }),
             collect: (e) => ({ isDragging: e.isDragging() }),
@@ -794,10 +833,10 @@ function X(e) {
         ref: (e) => {
             c(e);
         },
-        className: _()(x.IL, { [x.ho]: s }),
+        className: q()(U.IL, { [U.ho]: s }),
         children: [
-            (0, i.jsx)(G, { drag: l, text: t.text, hintId: a }),
-            (0, i.jsx)("span", { className: x.n4, dir: "auto", children: t.text }),
+            (0, i.jsx)(ei, { drag: l, text: t.text, hintId: a }),
+            (0, i.jsx)("span", { className: U.n4, dir: "auto", children: t.text }),
             (0, i.jsx)(d.$, {
                 size: "sm",
                 variant: "primary",
@@ -809,7 +848,7 @@ function X(e) {
         ],
     });
 }
-function M(e) {
+function eo(e) {
     let { question: n, body: t, answer: r, onChange: a } = e,
         s = r?.rankedChoiceIds ?? [],
         l = t.rankTop?.value ?? t.choices.length,
@@ -824,11 +863,11 @@ function M(e) {
     function f(e) {
         return a(e.length > 0 ? { questionId: n.id, rankedChoiceIds: e } : null);
     }
-    let [y, w] = (0, D.H)({
+    let [y, w] = (0, X.H)({
             accept: h,
             canDrop: (e) => null != e.rankedIndex || !d,
             drop: (e, n) => {
-                n.didDrop() || f(q(s, e, null));
+                n.didDrop() || f(en(s, e, null));
             },
             collect: (e) => {
                 let n = e.getItem(),
@@ -836,29 +875,29 @@ function M(e) {
                 return { active: t && !d, refused: t && d && e.isOver() };
             },
         }),
-        [b, T] = (0, D.H)({
+        [b, x] = (0, X.H)({
             accept: h,
             canDrop: (e) => null != e.rankedIndex,
             drop: (e) => f(s.filter((n) => n !== e.choiceId)),
             collect: (e) => ({ active: e.getItem()?.rankedIndex != null }),
         }),
-        $ =
+        v =
             null != t.rankTop
                 ? p.intl.formatToPlainString(g.default.h9Bg0P, { count: l })
                 : p.intl.string(g.default["PmTEw/"]);
-    return (0, i.jsxs)(v, {
+    return (0, i.jsxs)(D, {
         ...e,
-        hint: $,
+        hint: v,
         children: [
             (0, i.jsx)(k.A, { id: m, children: p.intl.string(g.default.hARiEJ) }),
             (0, i.jsxs)("div", {
-                className: x.Tm,
+                className: U.Tm,
                 children: [
                     (0, i.jsxs)("div", {
                         ref: (e) => {
                             w(e);
                         },
-                        className: _()(x.QY, x.KQ, { [x.yz]: y.active, [x.eE]: y.refused }),
+                        className: q()(U.QY, U.KQ, { [U.yz]: y.active, [U.eE]: y.refused }),
                         children: [
                             (0, i.jsx)(o.E, {
                                 variant: "body-sm/semibold",
@@ -869,17 +908,17 @@ function M(e) {
                                 ? (0, i.jsx)(o.E, {
                                       variant: "body-sm/normal",
                                       color: "text-muted",
-                                      className: x.IF,
+                                      className: U.IF,
                                       children: p.intl.string(g.default["4VVMQ4"]),
                                   })
                                 : (0, i.jsx)("ol", {
-                                      className: x.HY,
+                                      className: U.HY,
                                       children: s.map((e, n) => {
                                           let t = c.get(e);
                                           return null == t
                                               ? null
                                               : (0, i.jsx)(
-                                                    Q,
+                                                    er,
                                                     {
                                                         dragType: h,
                                                         choice: t,
@@ -887,7 +926,7 @@ function M(e) {
                                                         count: s.length,
                                                         full: d,
                                                         hintId: m,
-                                                        onDrop: (e, n) => f(q(s, e, n)),
+                                                        onDrop: (e, n) => f(en(s, e, n)),
                                                         onMove: (e) =>
                                                             f(
                                                                 (function (e, n, t) {
@@ -914,9 +953,9 @@ function M(e) {
                     (u.length > 0 || b.active) &&
                         (0, i.jsxs)("div", {
                             ref: (e) => {
-                                T(e);
+                                x(e);
                             },
-                            className: _()(x.QY, x.KQ, { [x.yz]: b.active }),
+                            className: q()(U.QY, U.KQ, { [U.yz]: b.active }),
                             children: [
                                 (0, i.jsx)(o.E, {
                                     variant: "body-sm/semibold",
@@ -927,16 +966,16 @@ function M(e) {
                                     ? (0, i.jsx)(o.E, {
                                           variant: "body-sm/normal",
                                           color: "text-muted",
-                                          className: x.IF,
+                                          className: U.IF,
                                           children: p.intl.string(g.default.fD9jT0),
                                       })
                                     : null,
                                 u.length > 0 &&
                                     (0, i.jsx)("ul", {
-                                        className: x.HY,
+                                        className: U.HY,
                                         children: u.map((e) =>
                                             (0, i.jsx)(
-                                                X,
+                                                ea,
                                                 {
                                                     dragType: h,
                                                     choice: e,
@@ -955,22 +994,22 @@ function M(e) {
         ],
     });
 }
-function A(e) {
+function es(e) {
     let { question: n, body: t, answer: r, onChange: a, labelId: s } = e,
         l = [];
     for (let e = t.minValue; e <= t.maxValue; e++) l.push(e);
     let d = `native-survey-scale-${n.id}`,
         c = `${d}-min`,
         u = `${d}-max`;
-    return (0, i.jsx)(v, {
+    return (0, i.jsx)(D, {
         ...e,
         children: (0, i.jsx)("div", {
-            className: x.UD,
+            className: U.UD,
             children: (0, i.jsxs)("div", {
-                className: x.hs,
+                className: U.hs,
                 children: [
                     (0, i.jsx)("div", {
-                        className: x.up,
+                        className: U.up,
                         role: "radiogroup",
                         "aria-labelledby": s,
                         children: l.map((e, s) => {
@@ -984,11 +1023,11 @@ function A(e) {
                             return (0, i.jsxs)(
                                 "div",
                                 {
-                                    className: x.Io,
+                                    className: U.Io,
                                     children: [
                                         (0, i.jsx)("input", {
                                             id: m,
-                                            className: x.UU,
+                                            className: U.UU,
                                             type: "radio",
                                             name: d,
                                             value: e,
@@ -998,7 +1037,7 @@ function A(e) {
                                         }),
                                         (0, i.jsx)("label", {
                                             htmlFor: m,
-                                            className: x.W8,
+                                            className: U.W8,
                                             children: (0, i.jsx)(o.E, {
                                                 variant: "body-md/medium",
                                                 color: "currentColor",
@@ -1013,7 +1052,7 @@ function A(e) {
                     }),
                     ("" !== t.minLabel || "" !== t.maxLabel) &&
                         (0, i.jsxs)("div", {
-                            className: x.YK,
+                            className: U.YK,
                             children: [
                                 (0, i.jsx)(o.E, {
                                     id: c,
@@ -1035,8 +1074,8 @@ function A(e) {
     });
 }
 t(321073);
-var Z = t(103557);
-function z(e) {
+var el = t(103557);
+function ed(e) {
     let { question: n, body: t, answer: a, onChange: o, labelId: s } = e,
         l = a?.text ?? "",
         d = t.maxLength?.value,
@@ -1048,10 +1087,10 @@ function z(e) {
         r.useLayoutEffect(() => {
             c.current?.setAttribute("dir", "auto");
         }, [t.multiline]),
-        (0, i.jsx)(v, {
+        (0, i.jsx)(D, {
             ...e,
             children: t.multiline
-                ? (0, i.jsx)(Z.f, {
+                ? (0, i.jsx)(el.f, {
                       "aria-labelledby": s,
                       value: l,
                       onChange: u,
@@ -1072,11 +1111,11 @@ function z(e) {
         })
     );
 }
-function Y(e) {
+function ec(e) {
     let { progress: n } = e;
     return null == n || n.pageIndex + 1 >= n.estimatedPageCount;
 }
-function H(e) {
+function eu(e) {
     let { question: n, answer: t, onChange: r, errors: a, page: o } = e,
         s = { question: n, errors: a, page: o, labelId: `${y(n.id)}-label`, errorId: `${y(n.id)}-error` },
         l = t?.kind,
@@ -1091,7 +1130,7 @@ function H(e) {
                     : "dropdown" === d.oneofKind
                       ? d.dropdown
                       : d.multiChoice;
-            return (0, i.jsx)(O, {
+            return (0, i.jsx)(F, {
                 ...s,
                 variant: "singleChoice" === d.oneofKind ? "single" : "dropdown" === d.oneofKind ? "dropdown" : "multi",
                 body: e,
@@ -1100,42 +1139,42 @@ function H(e) {
             });
         }
         case "rank":
-            return (0, i.jsx)(M, {
+            return (0, i.jsx)(eo, {
                 ...s,
                 body: d.rank,
                 answer: l?.oneofKind === "ranked" ? l.ranked : void 0,
                 onChange: (e) => r(null != e ? { kind: { oneofKind: "ranked", ranked: e } } : null),
             });
         case "freeText":
-            return (0, i.jsx)(z, {
+            return (0, i.jsx)(ed, {
                 ...s,
                 body: d.freeText,
                 answer: l?.oneofKind === "text" ? l.text : void 0,
                 onChange: (e) => r(null != e ? { kind: { oneofKind: "text", text: e } } : null),
             });
         case "scale":
-            return (0, i.jsx)(A, {
+            return (0, i.jsx)(es, {
                 ...s,
                 body: d.scale,
                 answer: l?.oneofKind === "number" ? l.number : void 0,
                 onChange: (e) => r(null != e ? { kind: { oneofKind: "number", number: e } } : null),
             });
         case "matrix":
-            return (0, i.jsx)(N, {
+            return (0, i.jsx)(G, {
                 ...s,
                 body: d.matrix,
                 answer: l?.oneofKind === "matrix" ? l.matrix : void 0,
                 onChange: (e) => r(null != e ? { kind: { oneofKind: "matrix", matrix: e } } : null),
             });
         case "info":
-            return (0, i.jsx)(v, { ...s });
+            return (0, i.jsx)(D, { ...s });
         case void 0:
             return null;
     }
 }
-function J(e) {
+function eh(e) {
     let { page: n, request: t, onRequestChange: u, errors: h, onSubmit: m, submitting: f } = e,
-        { content: k, pageId: v, progress: T } = n;
+        { content: k, pageId: x, progress: v } = n;
     if (
         (r.useEffect(() => {
             if (0 === h.length) return;
@@ -1148,29 +1187,29 @@ function J(e) {
         n.status === a.Ph.COMPLETE || n.status === a.Ph.ENDED)
     )
         return (0, i.jsx)("div", {
-            className: x.MY,
+            className: U.MY,
             children: (0, i.jsx)(o.E, {
                 variant: "body-md/normal",
                 color: "text-default",
                 children: (0, i.jsx)("span", { dir: "auto", children: n.endMessage }),
             }),
         });
-    function $(e, n) {
+    function T(e, n) {
         u((0, c.$s)(t, e, n));
     }
-    let O = h.find((e) => {
+    let $ = h.find((e) => {
             let { questionId: n } = e;
             return 0 === n;
         }),
-        j = (0, c.uO)(t, v)?.kind,
-        I = (T?.pageIndex ?? 0) + 1,
-        _ = Math.max(T?.estimatedPageCount ?? 1, I),
-        R = p.intl.formatToPlainString(g.default.onSd4S, { current: I, total: _ });
+        O = (0, c.uO)(t, x)?.kind,
+        j = (v?.pageIndex ?? 0) + 1,
+        B = Math.max(v?.estimatedPageCount ?? 1, j),
+        I = p.intl.formatToPlainString(g.default.onSd4S, { current: j, total: B });
     return (0, i.jsxs)("div", {
-        className: x.MY,
+        className: U.MY,
         children: [
-            _ > 1 &&
-                (0, i.jsx)(s.z, { value: I, minValue: 0, maxValue: _, size: "sm", "aria-label": R, valueLabel: R }),
+            B > 1 &&
+                (0, i.jsx)(s.z, { value: j, minValue: 0, maxValue: B, size: "sm", "aria-label": I, valueLabel: I }),
             h.length > 0 &&
                 (0, i.jsx)("div", {
                     id: w,
@@ -1179,17 +1218,17 @@ function J(e) {
                         type: "critical",
                         role: "alert",
                         message:
-                            null != O
-                                ? "" !== O.message
-                                    ? O.message
-                                    : b(O, n)
+                            null != $
+                                ? "" !== $.message
+                                    ? $.message
+                                    : b($, n)
                                 : p.intl.formatToPlainString(g.default.HwqwCr, { count: h.length }),
                     }),
                 }),
             "questions" === k.oneofKind &&
                 k.questions.questions.map((e) =>
                     (0, i.jsx)(
-                        H,
+                        eu,
                         {
                             question: e,
                             answer: (0, c.uO)(t, e.id),
@@ -1198,35 +1237,35 @@ function J(e) {
                                 return t === e.id;
                             }),
                             page: n,
-                            onChange: (n) => $(e.id, n),
+                            onChange: (n) => T(e.id, n),
                         },
                         e.id,
                     ),
                 ),
             "conjoint" === k.oneofKind &&
                 (0, i.jsx)(
-                    B,
+                    S,
                     {
-                        pageId: v,
+                        pageId: x,
                         conjoint: k.conjoint,
-                        answer: j?.oneofKind === "conjoint" ? j.conjoint : void 0,
-                        onChange: (e) => $(v, null != e ? { kind: { oneofKind: "conjoint", conjoint: e } } : null),
+                        answer: O?.oneofKind === "conjoint" ? O.conjoint : void 0,
+                        onChange: (e) => T(x, null != e ? { kind: { oneofKind: "conjoint", conjoint: e } } : null),
                     },
-                    `${v}-${n.revision}`,
+                    `${x}-${n.revision}`,
                 ),
             "maxdiff" === k.oneofKind &&
-                (0, i.jsx)(W, {
-                    pageId: v,
+                (0, i.jsx)(A, {
+                    pageId: x,
                     maxdiff: k.maxdiff,
-                    answer: j?.oneofKind === "maxdiff" ? j.maxdiff : void 0,
-                    onChange: (e) => $(v, { kind: { oneofKind: "maxdiff", maxdiff: e } }),
+                    answer: O?.oneofKind === "maxdiff" ? O.maxdiff : void 0,
+                    onChange: (e) => T(x, { kind: { oneofKind: "maxdiff", maxdiff: e } }),
                 }),
             null != m &&
                 (0, i.jsx)("div", {
-                    className: x.qr,
+                    className: U.qr,
                     children: (0, i.jsx)(d.$, {
                         variant: "primary",
-                        text: p.intl.string(Y(n) ? g.default.GyKIes : g.default["LH/X6e"]),
+                        text: p.intl.string(ec(n) ? g.default.GyKIes : g.default["LH/X6e"]),
                         loading: f,
                         onClick: m,
                     }),

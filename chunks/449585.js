@@ -13,7 +13,7 @@ n.d(
                 [o.AH.BLOCK_MESSAGE]: (e, t) =>
                     new Promise((e) => {
                         (0, i.mM)(async () => {
-                            let { default: a } = await Promise.all([n.e(142753), n.e(268582), n.e(135023)]).then(
+                            let { default: a } = await Promise.all([n.e(301135), n.e(268582), n.e(135023)]).then(
                                 n.bind(n, 148210),
                             );
                             return (n) =>
@@ -80,7 +80,7 @@ n.d(
             (0, i.mM)(async () => {
                 let { default: a } = await Promise.all([
                     n.e(493888),
-                    n.e(142753),
+                    n.e(301135),
                     n.e(513221),
                     n.e(268582),
                     n.e(940258),
