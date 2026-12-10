@@ -47,14 +47,16 @@ function o(e) {
                 text: t,
                 variant: "critical" === _ ? "critical-primary" : _,
                 onClick: async () => {
-                    (S(void 0), m(!0));
-                    try {
-                        (await d?.(N), A.onClose());
-                    } catch (e) {
-                        throw (m(!1), S((e) => e ?? I), e);
+                    if (!p) {
+                        (S(void 0), m(!0));
+                        try {
+                            (await d?.(N), A.onClose());
+                        } catch {
+                            (m(!1), S((e) => e ?? I));
+                        }
                     }
                 },
-                disabled: p,
+                "aria-disabled": p,
                 loading: p,
             },
         ],
