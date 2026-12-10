@@ -37,33 +37,6 @@
     flex-shrink: 0
 }
 
-.row_mxLN3j {
-    align-items: center;
-    display: flex;
-    gap: var(--space-24);
-    min-width: 0;
-    width: 100%
-}
-
-.glyph_mxLN3j {
-    --custom-typing-indicator-emoji-size: 20px
-}
-
-.text_mxLN3j {
-    flex: 1 1 0;
-    min-width: 0
-}
-
-.text_mxLN3j strong {
-    color: var(--text-default);
-    display: inline-block;
-    max-width: 60%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    vertical-align: bottom;
-    white-space: nowrap
-}
-
 .preview_0RN3aF {
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
@@ -199,4 +172,4 @@
     width: calc(var(--space-80)*3)
 }
 
-/*# sourceMappingURL=78381662425138be.css.map*/
+/*# sourceMappingURL=eadcb8da96d33e8a.css.map*/
