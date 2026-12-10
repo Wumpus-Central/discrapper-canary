@@ -16,29 +16,29 @@ var E = l(611924),
     p = l(371794),
     x = l(857512),
     A = l(313217),
-    I = l(855986),
-    _ = l(598047),
-    m = l(828596),
-    O = l(918467),
-    b = l(927813),
-    L = l(945810);
-let S = { enabled: !1, maxJitterMs: 0 },
-    T = (0, L.mj)({
+    I = l(934584),
+    _ = l(855986),
+    m = l(598047),
+    O = l(828596),
+    b = l(918467),
+    L = l(927813),
+    S = l(945810);
+let T = { enabled: !1, maxJitterMs: 0 },
+    g = (0, S.mj)({
         name: "2026-11-shop-promotion-expiry-refetch",
         kind: "user",
-        defaultConfig: S,
+        defaultConfig: T,
         variations: {
-            0: S,
-            1: { enabled: !0, maxJitterMs: 30 * b.A.Millis.SECOND },
-            2: { enabled: !0, maxJitterMs: 45 * b.A.Millis.SECOND },
-            3: { enabled: !0, maxJitterMs: b.A.Millis.MINUTE },
+            0: T,
+            1: { enabled: !0, maxJitterMs: 30 * L.A.Millis.SECOND },
+            2: { enabled: !0, maxJitterMs: 45 * L.A.Millis.SECOND },
+            3: { enabled: !0, maxJitterMs: L.A.Millis.MINUTE },
         },
     });
-var g = l(669470),
-    v = l(652215);
-let F = 5 * b.A.Millis.SECOND;
-var M = l(107591),
-    N = l(502493),
+var v = l(669470),
+    F = l(652215);
+let M = 5 * L.A.Millis.SECOND;
+var N = l(502493),
     B = l(821816),
     P = l(806163),
     R = l(95362),
@@ -73,9 +73,9 @@ let K = function (e) {
         s.current?.scrollTo({ to: 0 });
     }, [t]),
     "loading" !== d && null == f)
-        ? (0, n.jsx)(P.rd, { to: v.BVt.COLLECTIBLES_SHOP })
+        ? (0, n.jsx)(P.rd, { to: F.BVt.COLLECTIBLES_SHOP })
         : f?.isOrbsExclusive === !0
-          ? (0, n.jsx)(P.rd, { to: v.BVt.COLLECTIBLES_SHOP_WITH_TAB(U.G2.ORBS) })
+          ? (0, n.jsx)(P.rd, { to: F.BVt.COLLECTIBLES_SHOP_WITH_TAB(U.G2.ORBS) })
           : (0, n.jsxs)(w.f5, {
                 value: h,
                 children: [
@@ -101,44 +101,44 @@ let ee = (e) => {
         { tab: s, collectionId: d } = e;
     (0, E.P)(h);
     let f = (0, u.A)(() => (0, o.A)()),
-        b = (0, Q.yB)("CollectiblesShop");
-    ((0, Q.gB)(b),
+        L = (0, Q.yB)("CollectiblesShop");
+    ((0, Q.gB)(L),
         (0, j.pE)(),
-        (0, M.X_)(),
-        (0, C.A)(v.FYj),
+        (0, I.X_)(),
+        (0, C.A)(F.FYj),
         (function () {
-            let e = (0, _.A)(),
-                { promotions: t, isFetchInFlight: l } = (0, I.cf)([O.A], () => ({
-                    promotions: O.A.getPromotionsForApplication(v.FYj),
-                    isFetchInFlight: "loading" === O.A.getFetchState(v.FYj),
+            let e = (0, m.A)(),
+                { promotions: t, isFetchInFlight: l } = (0, _.cf)([b.A], () => ({
+                    promotions: b.A.getPromotionsForApplication(F.FYj),
+                    isFetchInFlight: "loading" === b.A.getFetchState(F.FYj),
                 })),
                 n = r.useRef(new Set()),
                 s = r.useRef(void 0);
             r.useEffect(() => {
                 if (!e || l) return;
-                let r = (0, g.U2)(t, n.current),
+                let r = (0, v.U2)(t, n.current),
                     i = r?.endsAt?.getTime();
                 if (null == r || null == i) return;
-                let { enabled: o, maxJitterMs: c } = T.getConfig({
+                let { enabled: o, maxJitterMs: c } = g.getConfig({
                     location: "collectibles_shop_root_sequenced_offer_refetch",
                 });
                 if (!o) return;
                 let a = () => {
-                        (n.current.add(r.id), (0, m.rd)([v.FYj]));
+                        (n.current.add(r.id), (0, O.rd)([F.FYj]));
                     },
                     u = () => {
                         if (Date.now() < i) {
-                            s.current = setTimeout(u, Math.min(v.mnr, i - Date.now()));
+                            s.current = setTimeout(u, Math.min(F.mnr, i - Date.now()));
                             return;
                         }
-                        s.current = setTimeout(a, F + Math.floor(Math.random() * c));
+                        s.current = setTimeout(a, M + Math.floor(Math.random() * c));
                     };
                 return (u(), () => clearTimeout(s.current));
             }, [e, l, t]);
         })(),
         (t = (0, A.s)("collectibles_shop_root")),
-        (l = (0, $.bG)([O.A], () =>
-            t && "success" === O.A.getFetchState(v.FYj) ? O.A.getPromotionsForApplication(v.FYj) : null,
+        (l = (0, $.bG)([b.A], () =>
+            t && "success" === b.A.getFetchState(F.FYj) ? b.A.getPromotionsForApplication(F.FYj) : null,
         )),
         r.useEffect(() => {
             null != l && (0, z.X)();
@@ -147,23 +147,23 @@ let ee = (e) => {
             (0, p.rW)();
         }, []),
         r.useEffect(() => {
-            (0, a.I)(v.BVt.COLLECTIBLES_SHOP);
+            (0, a.I)(F.BVt.COLLECTIBLES_SHOP);
         }, []));
-    let L = r.useMemo(() => ({ sessionId: f }), [f]),
-        S = r.useRef(null),
+    let S = r.useMemo(() => ({ sessionId: f }), [f]),
+        T = r.useRef(null),
         P = (0, c.Rv)();
     return (0, n.jsx)(x.R9, {
-        newValue: L,
+        newValue: S,
         children: (0, n.jsx)("div", {
-            className: i()(Z.bx, { [Q.jP]: b }),
-            ref: S,
+            className: i()(Z.bx, { [Q.jP]: L }),
+            ref: T,
             inert: P,
             tabIndex: -1,
             children: (0, n.jsx)(N.Y, {
                 children:
                     null != d && "" !== d
                         ? (0, n.jsx)(K, { collectionId: d, sessionId: f })
-                        : (0, n.jsx)(B.default, { tab: s, sessionId: f, containerRef: S }),
+                        : (0, n.jsx)(B.default, { tab: s, sessionId: f, containerRef: T }),
             }),
         }),
     });
