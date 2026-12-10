@@ -1125,84 +1125,81 @@ function nM(e) {
     let { product: t, skuId: n, tab: i, channel: l } = e,
         { analyticsLocations: a } = (0, f.Ay)(),
         d = (0, u.bG)([O.default], () => O.default.getCurrentUser()),
-        c = l.isDM() || l.isGroupDM(),
-        m = (0, t3.s)("collectibles_shop_product_details_embed");
-    (0, tW.A)(m ? es.FYj : void 0);
-    let h = r.useRef(null),
-        { isHoveringOrFocusing: g } = (0, tF.A)(h),
-        p = r.useRef(null),
-        A = (0, t7.U)(t),
-        x = (0, tO.A)(p, A);
-    (0, t8.x)(g, t);
-    let { previewingVariantIndex: I, handleEntering: E, handleLeaving: v } = (0, n_.f)(t),
-        C = r.useRef(!1);
+        c = (0, t3.s)("collectibles_shop_product_details_embed");
+    (0, tW.A)(c ? es.FYj : void 0);
+    let m = r.useRef(null),
+        { isHoveringOrFocusing: h } = (0, tF.A)(m),
+        g = r.useRef(null),
+        p = (0, t7.U)(t),
+        A = (0, tO.A)(g, p);
+    (0, t8.x)(h, t);
+    let { previewingVariantIndex: x, handleEntering: I, handleLeaving: E } = (0, n_.f)(t),
+        v = r.useRef(!1);
     r.useEffect(() => {
-        if (C.current || !(0, ne.B1)(t)) return;
+        if (v.current || !(0, ne.B1)(t)) return;
         let e = t.variants.findIndex((e) => e.skuId === n);
-        (e > -1 && (0, t1.n)(t, e), (C.current = !0));
+        (e > -1 && (0, t1.n)(t, e), (v.current = !0));
     }, [t, n]);
-    let _ = (0, t1.Q)(t),
-        j = (0, ne.B1)(t) ? (t.variants[_] ?? t) : t,
-        N = j.skuId,
-        { isPurchased: y } = (0, t9.h)(j),
+    let C = (0, t1.Q)(t),
+        _ = (0, ne.B1)(t) ? (t.variants[C] ?? t) : t,
+        j = _.skuId,
+        { isPurchased: N, isPartiallyOwnedBundle: y } = (0, t9.h)(_),
         b = (0, u.bG)([t0.A], () => t0.A.hasPreviouslyFetched || null != t0.A.fetchError),
-        T = !c || b,
-        S = c && y,
-        k = (0, u.bG)([O.default], () => {
+        T = (0, u.bG)([O.default], () => {
             if (!l.isDM() || null == l.recipients) return;
             let e = O.default.getCurrentUser()?.id,
                 t = l.recipients.find((t) => t !== e) ?? l.recipients[0];
             return null != t ? (O.default.getUser(t) ?? void 0) : void 0;
         }),
-        R = (0, nC.X)(j),
-        M = (0, t4.f)({ product: t, analyticsLocations: a }),
-        L = (0, nn.G)({
-            skuId: N,
-            product: j,
-            productName: (0, nt.VG)(j),
+        S = (0, nC.X)(_),
+        k = (0, t4.f)({ product: t, analyticsLocations: a }),
+        R = (0, nn.G)({
+            skuId: j,
+            product: _,
+            productName: (0, nt.VG)(_),
             tab: i,
             source: "collectibles-shop-embed",
-            onTrackClick: M,
+            onTrackClick: k,
         }),
-        P = r.useCallback(
+        M = r.useCallback(
             (e) => {
-                (e.stopPropagation(), L());
+                (e.stopPropagation(), R());
             },
-            [L],
+            [R],
         ),
-        D = r.useCallback(() => {
-            (0, nr.B)({ skuId: N, tab: i, analyticsLocations: a });
-        }, [N, i, a]),
-        G = r.useMemo(() => ({ maxVariantsToShow: 4, onClick: D }), [D]),
-        U = r.useMemo(() => ({ productOverride: t, flattenProductVariants: !0 }), [t]),
-        w = null != d && tX.Ay.canUseShopDiscounts(d),
-        B = T && !S && !(0, t2.G0)(j),
-        H = (0, s.jsx)(eh.$, { variant: "secondary", onClick: D, text: z.intl.string(z.t.KLBTgF), fullWidth: !0 }),
-        V = B ? (0, s.jsx)(nR, { product: j, hasShopDiscount: w, analyticsLocations: a }) : null,
-        F = R
+        L = r.useCallback(() => {
+            (0, nr.B)({ skuId: j, tab: i, analyticsLocations: a });
+        }, [j, i, a]),
+        P = r.useMemo(() => ({ maxVariantsToShow: 4, onClick: L }), [L]),
+        D = r.useMemo(() => ({ productOverride: t, flattenProductVariants: !0 }), [t]),
+        G = null != d && tX.Ay.canUseShopDiscounts(d),
+        U = b && !N && !y && !(0, t2.G0)(_),
+        w = (0, s.jsx)(eh.$, { variant: "secondary", onClick: L, text: z.intl.string(z.t.KLBTgF), fullWidth: !0 }),
+        B = U ? (0, s.jsx)(nR, { product: _, hasShopDiscount: G, analyticsLocations: a }) : null,
+        H = S
             ? (0, s.jsx)(ns.A, {
                   primary: !0,
                   product: t,
-                  selectedVariantIndex: _,
-                  giftRecipient: k,
+                  selectedVariantIndex: C,
+                  giftRecipient: T,
                   giftingOrigin: nb.vQ.SHOP_PAGE,
               })
             : null;
     return (0, s.jsxs)("div", {
-        ref: h,
+        ref: m,
         className: nT.kL,
         children: [
-            c && (0, s.jsx)(nS, {}),
-            (0, s.jsx)(nk, { disableFetch: !(0, ne.Vx)(j) }),
+            (0, s.jsx)(nS, {}),
+            (0, s.jsx)(nk, { disableFetch: !(0, ne.Vx)(_) }),
             (0, s.jsxs)(nu.v3.Provider, {
-                value: U,
+                value: D,
                 children: [
                     (0, s.jsx)(ny.vf.Provider, {
-                        value: (0, ny.$c)(t.skuId) ? p : null,
+                        value: (0, ny.$c)(t.skuId) ? g : null,
                         children: (0, s.jsxs)(tU.s, {
-                            ref: x,
-                            onClick: D,
-                            "aria-label": (0, nt.s7)(j),
+                            ref: A,
+                            onClick: L,
+                            "aria-label": (0, nt.s7)(_),
                             className: nT.xX,
                             children: [
                                 t.type === tD.R.BUNDLE &&
@@ -1210,7 +1207,7 @@ function nM(e) {
                                     (0, s.jsx)("img", { className: nT.fB, src: t.previewAssets.bgStatic, alt: "" }),
                                 (0, s.jsx)("div", {
                                     className: nT.VH,
-                                    children: (0, s.jsx)(nd.A, { skuId: n, isCardHovered: g, overrideVariantIndex: I }),
+                                    children: (0, s.jsx)(nd.A, { skuId: n, isCardHovered: h, overrideVariantIndex: x }),
                                 }),
                                 (0, s.jsxs)("div", {
                                     className: nT.GJ,
@@ -1224,8 +1221,8 @@ function nM(e) {
                                                     ariaHidden: !0,
                                                     children: (0, s.jsx)(eM.D, {
                                                         "aria-label": z.intl.string(z.t.Ej3B3Y),
-                                                        onClick: P,
-                                                        className: o()(nT.VD, { [nT.Hk]: !g }),
+                                                        onClick: M,
+                                                        className: o()(nT.VD, { [nT.Hk]: !h }),
                                                         children: (0, s.jsx)(tY.A, {
                                                             size: "refresh_sm",
                                                             color: "currentColor",
@@ -1234,9 +1231,9 @@ function nM(e) {
                                                 }),
                                                 (0, s.jsx)(nh.R, {
                                                     product: t,
-                                                    selectedVariantIndex: _,
-                                                    isCardHovered: g,
-                                                    onTrackClick: M,
+                                                    selectedVariantIndex: C,
+                                                    isCardHovered: h,
+                                                    onTrackClick: k,
                                                 }),
                                             ],
                                         }),
@@ -1258,17 +1255,17 @@ function nM(e) {
                                             (0, s.jsx)(nc.A, { skuId: n }),
                                             (0, s.jsx)(nm.A, {
                                                 skuId: n,
-                                                isCollapsed: !g,
-                                                onVariantEnter: E,
-                                                onVariantExit: v,
-                                                overflowProps: G,
-                                                onTrackClick: M,
+                                                isCollapsed: !h,
+                                                onVariantEnter: I,
+                                                onVariantExit: E,
+                                                overflowProps: P,
+                                                onTrackClick: k,
                                             }),
                                         ],
                                     }),
                                 ],
                             }),
-                            (0, s.jsxs)(tB.e, { wrap: !1, fullWidth: !0, children: [H, V, F] }),
+                            (0, s.jsxs)(tB.e, { wrap: !1, fullWidth: !0, children: [w, B, H] }),
                         ],
                     }),
                 ],
