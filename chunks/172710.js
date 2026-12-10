@@ -16,6 +16,10 @@ function a(t, e, n) {
                 null != a && a.close();
             }));
 }
+function u(t, e) {
+    let n = o.A.isProtocolRegistered() ? l.RQ.PLAYER_OPEN(t, e) : l.RQ.WEB_OPEN(t, e);
+    window.open(n);
+}
 n.d(
     e,
     {},
@@ -24,9 +28,7 @@ n.d(
             let { sync_id: e, metadata: n } = t;
             if (null == e) return;
             let i = (0, l.NJ)(n?.type ?? l.M0.TRACK);
-            if (null == i) return;
-            let r = o.A.isProtocolRegistered() ? l.RQ.PLAYER_OPEN(i, e) : l.RQ.WEB_OPEN(i, e);
-            window.open(r);
+            null != i && u(i, e);
         },
         Pt: function () {
             window.open(l.RQ.PREMIUM_SITE);
@@ -40,6 +42,7 @@ n.d(
                 };
             });
         },
+        VA: u,
         mN: function (t, e, n) {
             a(t, e, (t) => {
                 let { artist_ids: e } = t;

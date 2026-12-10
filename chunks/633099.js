@@ -1,14 +1,13 @@
-e.exports = {
+r.exports = {
+    _c: "reveal_zRFFR0",
+    ol: "revealInner_zRFFR0",
     yp: "band_zRFFR0",
-    Fl: "bandCompact_zRFFR0",
     aF: "spotifyEmbed_zRFFR0",
     Ls: "spotifyEmbedPlaceholder_zRFFR0",
-    QD: "aggregate_zRFFR0",
-    rk: "songAggregate_zRFFR0",
-    _0: "detail_zRFFR0",
-    GW: "trend_zRFFR0",
-    $J: "trendUp_zRFFR0",
-    KW: "trendDown_zRFFR0",
-    WM: "facepile_zRFFR0",
-    ju: "overflow_zRFFR0",
+    o2: "spotifyFrame_zRFFR0",
+    Dq: "spotifyEmbedLoaded_zRFFR0",
+    I2: "placeholderArtwork_zRFFR0",
+    RC: "placeholderText_zRFFR0",
+    z9: "placeholderArtist_zRFFR0",
+    Il: "placeholderTitle_zRFFR0",
 };

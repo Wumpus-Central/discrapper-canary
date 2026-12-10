@@ -1,4 +1,4 @@
-_.exports = {
+r.exports = {
     nM: "row_riTqay",
     Bh: "rowCurrentUser_riTqay",
     lR: "rowCurrentUserDimmed_riTqay",
@@ -7,12 +7,13 @@ _.exports = {
     gt: "hiddenAvatar_riTqay",
     ie: "crown_riTqay",
     Dc: "member_riTqay",
-    Mx: "plays_riTqay",
-    dA: "playsCompact_riTqay",
-    Rh: "artists_riTqay",
-    W$: "artistStack_riTqay",
-    sG: "artistCell_riTqay",
-    v2: "artistImage_riTqay",
-    Ql: "artistFallback_riTqay",
-    ag: "artistOverflow_riTqay",
+    Pv: "tracks_riTqay",
+    YF: "trackStack_riTqay",
+    _c: "trackCell_riTqay",
+    cX: "trackButton_riTqay",
+    hM: "trackImage_riTqay",
+    y4: "trackPreviewArtwork_riTqay",
+    kb: "previewArtist_riTqay",
+    GZ: "spotifyAttribution_riTqay",
+    Ao: "trackFallback_riTqay",
 };

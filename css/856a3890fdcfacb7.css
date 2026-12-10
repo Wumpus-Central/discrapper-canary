@@ -7,18 +7,6 @@
     z-index: 1
 }
 
-.titleRow_xRlFwY {
-    align-items: center;
-    display: flex;
-    gap: var(--space-6);
-    min-width: 0
-}
-
-.icon_xRlFwY {
-    display: flex;
-    flex-shrink: 0
-}
-
 .body_bVqcFA {
     display: flex;
     flex: 1;
@@ -243,4 +231,4 @@
     }
 }
 
-/*# sourceMappingURL=1ead76ad14fcafc8.css.map*/
+/*# sourceMappingURL=856a3890fdcfacb7.css.map*/

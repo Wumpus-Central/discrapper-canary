@@ -1,4 +1,4 @@
-_.exports = {
+r.exports = {
     qV: "skeleton_TpI-B_",
     Dk: "carousel_TpI-B_",
     yI: "carouselCompact_TpI-B_",
@@ -8,8 +8,4 @@ _.exports = {
     Qq: "text_TpI-B_",
     DD: "title_TpI-B_",
     VA: "subtitle_TpI-B_",
-    yp: "band_TpI-B_",
-    Fl: "bandCompact_TpI-B_",
-    Pl: "headline_TpI-B_",
-    _0: "detail_TpI-B_",
 };

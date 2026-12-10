@@ -41,14 +41,8 @@ l.d(
                 data: n.useMemo(() => {
                     if (!d) return;
                     if (null == t || !u || null == l) return t;
-                    let e = t.top_listeners.filter((e) => e.user_id !== l),
-                        n = t.ranked_songs.map((e) => {
-                            let t = e.facepile_user_ids;
-                            return null != t && t.includes(l)
-                                ? { ...e, facepile_user_ids: t.filter((e) => e !== l) }
-                                : e;
-                        });
-                    return { ...t, top_listeners: e, ranked_songs: n };
+                    let e = t.top_listeners.filter((e) => e.user_id !== l);
+                    return { ...t, top_listeners: e };
                 }, [t, u, l, d]),
                 shouldHideCurrentUser: u,
             };

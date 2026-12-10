@@ -1,4 +1,4 @@
-l.d(t, { P: () => O });
+l.d(t, { P: () => P });
 var n = l(477900),
     i = l(582128),
     s = l(503698),
@@ -10,8 +10,8 @@ var n = l(477900),
     u = l(241326),
     m = l(331322),
     x = l(834730),
-    h = l(104510),
-    f = l(646514),
+    f = l(104510),
+    h = l(646514),
     g = l(43990),
     p = l(645619),
     j = l(915667),
@@ -67,11 +67,11 @@ var C = l(562073),
     E = l(77593),
     S = l(404938),
     k = l(192308),
-    w = l(220744),
-    T = l(338532),
+    T = l(51052),
+    w = l(338532),
     R = l(925440),
-    M = l(792996),
-    D = l(397462);
+    D = l(792996),
+    M = l(397462);
 function L(e) {
     let {
         title: t,
@@ -81,61 +81,61 @@ function L(e) {
         disabled: r = !1,
         dragHandleRef: m,
         canEdit: x = !1,
-        onEdit: h,
-        onRemove: f,
+        onEdit: f,
+        onRemove: h,
     } = e;
     return (0, n.jsxs)("div", {
-        className: a()(D.wx, { [D.kZ]: null != m }),
+        className: a()(M.wx, { [M.kZ]: null != m }),
         children: [
             (0, n.jsx)("div", {
                 ref: m,
-                className: D.T_,
+                className: M.T_,
                 "data-dnd-name": l,
                 children: (0, n.jsxs)("div", {
-                    className: D.i8,
+                    className: M.i8,
                     children: [
                         null != m &&
                             (0, n.jsx)("div", {
-                                className: D.BU,
+                                className: M.BU,
                                 children: (0, n.jsx)(v.jV, {
                                     iconSize: "xs",
-                                    "aria-label": M.intl.formatToPlainString(R.default.NV85DR, { widgetName: l }),
+                                    "aria-label": D.intl.formatToPlainString(R.default.NV85DR, { widgetName: l }),
                                 }),
                             }),
-                        null != i && (0, n.jsx)("div", { className: D.gr, children: i }),
+                        null != i && (0, n.jsx)("div", { className: M.gr, children: i }),
                         t,
                         s,
                     ],
                 }),
             }),
             (0, n.jsxs)("div", {
-                className: D.o1,
+                className: M.o1,
                 children: [
                     x &&
                         (0, n.jsx)(d.m, {
-                            text: M.intl.string(M.t.bt75uw),
+                            text: D.intl.string(D.t.bt75uw),
                             children: (0, n.jsx)(o.K, {
                                 variant: "icon-only",
                                 size: "sm",
                                 icon: c.PencilIcon,
-                                "aria-label": M.intl.string(M.t.bt75uw),
+                                "aria-label": D.intl.string(D.t.bt75uw),
                                 disabled: r,
-                                onClick: h,
+                                onClick: f,
                             }),
                         }),
-                    null != f &&
+                    null != h &&
                         (0, n.jsx)(d.m, {
-                            text: M.intl.string(M.t.Mm07Yc),
+                            text: D.intl.string(D.t.Mm07Yc),
                             children: (0, n.jsx)(o.K, {
                                 variant: "icon-only",
                                 size: "sm",
                                 icon: u.TrashIcon,
                                 "aria-label":
                                     "" === l
-                                        ? M.intl.string(M.t.Mm07Yc)
-                                        : M.intl.formatToPlainString(R.default.hmNYxk, { widgetName: l }),
+                                        ? D.intl.string(D.t.Mm07Yc)
+                                        : D.intl.formatToPlainString(R.default.hmNYxk, { widgetName: l }),
                                 disabled: r,
-                                onClick: f,
+                                onClick: h,
                             }),
                         }),
                 ],
@@ -143,34 +143,34 @@ function L(e) {
         ],
     });
 }
-function U(e) {
+function G(e) {
     let { title: t, titleIcon: l, accessory: i, trailing: s, actions: a } = e;
     return (0, n.jsxs)("div", {
-        className: D.wx,
+        className: M.wx,
         children: [
             (0, n.jsxs)("div", {
-                className: D.i8,
-                children: [null != l && (0, n.jsx)("div", { className: D.gr, children: l }), t, i],
+                className: M.i8,
+                children: [null != l && (0, n.jsx)("div", { className: M.gr, children: l }), t, i],
             }),
             (null != s || null != a) &&
                 (0, n.jsxs)("div", {
-                    className: D.Bo,
+                    className: M.Bo,
                     children: [
-                        null != s && (0, n.jsx)("div", { className: D.o5, children: s }),
-                        null != a && (0, n.jsx)("div", { className: D.o1, children: a }),
+                        null != s && (0, n.jsx)("div", { className: M.o5, children: s }),
+                        null != a && (0, n.jsx)("div", { className: M.o1, children: a }),
                     ],
                 }),
         ],
     });
 }
-function G() {
-    return ((0, T.R)(b.b_), null);
+function U() {
+    return ((0, w.R)(b.b_), null);
 }
-function P(e) {
+function O(e) {
     let { title: t, boostPrice: l, powerupSkuId: i, LockedPreview: s, guildId: a } = e,
         d = (0, r.bG)([p.A], () => (null != i ? p.A.getStateForGuild(a)?.allPowerups[i] : void 0), [a, i]);
     return (0, n.jsxs)(m.B, {
-        className: D.xt,
+        className: M.xt,
         align: "center",
         justify: "center",
         gap: 32,
@@ -180,7 +180,7 @@ function P(e) {
                 gap: 16,
                 children: [
                     (0, n.jsx)("div", {
-                        className: D.$x,
+                        className: M.$x,
                         children: null != s ? (0, n.jsx)(s, { alt: "", ariaHidden: !0 }) : (0, n.jsx)(I, {}),
                     }),
                     (0, n.jsxs)(m.B, {
@@ -190,7 +190,7 @@ function P(e) {
                             (0, n.jsx)(x.E, {
                                 variant: "body-md/semibold",
                                 color: "text-default",
-                                children: M.intl.formatToPlainString(R.default.G5zCGV, { widgetName: t }),
+                                children: D.intl.formatToPlainString(R.default.G5zCGV, { widgetName: t }),
                             }),
                             null != l &&
                                 l > 0 &&
@@ -200,14 +200,14 @@ function P(e) {
                                     justify: "center",
                                     gap: 4,
                                     children: [
-                                        (0, n.jsx)(h.BoostGemIcon, {
+                                        (0, n.jsx)(f.BoostGemIcon, {
                                             size: "sm",
-                                            color: f.A.unsafe_rawColors.GUILD_BOOSTING_PINK,
+                                            color: h.A.unsafe_rawColors.GUILD_BOOSTING_PINK,
                                         }),
                                         (0, n.jsx)(x.E, {
                                             variant: "body-sm/normal",
                                             color: "text-muted",
-                                            children: M.intl.format(R.default["8wD0Un"], { boostPrice: l }),
+                                            children: D.intl.format(R.default["8wD0Un"], { boostPrice: l }),
                                         }),
                                     ],
                                 }),
@@ -218,8 +218,8 @@ function P(e) {
             (0, n.jsx)(g.$, {
                 variant: "expressive",
                 size: "sm",
-                icon: h.BoostGemIcon,
-                text: M.intl.string(M.t["+7XY31"]),
+                icon: f.BoostGemIcon,
+                text: D.intl.string(D.t["+7XY31"]),
                 disabled: null == d,
                 loading: null != i && null == d,
                 onClick: function () {
@@ -229,7 +229,7 @@ function P(e) {
         ],
     });
 }
-function O(e) {
+function P(e) {
     let {
             guildId: t,
             widget: l,
@@ -242,12 +242,12 @@ function O(e) {
             lock: u,
             loadId: m,
             column: x,
-            order: h,
+            order: f,
         } = e,
-        f = w.m[l.type],
+        h = T.m[l.type],
         g = i.useRef(null),
         p = i.useCallback(() => {
-            f?.Edit != null &&
+            h?.Edit != null &&
                 null != d &&
                 null == u &&
                 ((0, b.Nv)(t, l.type, l.id),
@@ -269,14 +269,14 @@ function O(e) {
                                 }),
                             });
                     (0, k.mM)(() => Promise.resolve(s), { modalKey: "guild-space-widget-edit" });
-                })({ widget: l, Edit: f.Edit, onCommit: d }));
-        }, [l, f, d, u, t]);
-    if (null == f) return null;
-    let { View: j, Edit: v, HeaderAccessory: _, HeaderActions: N, Title: y, TitleIcon: A, ViewHeaderTrailing: I } = f,
-        T = "edit" === s,
+                })({ widget: l, Edit: h.Edit, onCommit: d }));
+        }, [l, h, d, u, t]);
+    if (null == h) return null;
+    let { View: j, Edit: v, HeaderAccessory: _, HeaderActions: N, Title: y, TitleIcon: A, ViewHeaderTrailing: I } = h,
+        w = "edit" === s,
         R = null != v && null != d && null == u,
-        M = null != _ ? (0, n.jsx)(_, { hydration: a, guildId: t }) : null,
-        O = null != A ? (0, n.jsx)(A, { hydration: a }) : null,
+        D = null != _ ? (0, n.jsx)(_, { hydration: a, guildId: t }) : null,
+        P = null != A ? (0, n.jsx)(A, { hydration: a }) : null,
         B = null == u && null != N ? (0, n.jsx)(N, { hydration: a, guildId: t, column: l.position.column }) : null,
         F = l.default_title ?? "",
         z =
@@ -285,25 +285,25 @@ function O(e) {
                 : (0, n.jsx)(C.q, { children: F });
     return (0, n.jsxs)("div", {
         ref: g,
-        className: D.kL,
+        className: M.kL,
         "data-guild-space-widget": "",
         children: [
-            T
+            w
                 ? (0, n.jsx)(L, {
                       title: z,
                       widgetName: F,
-                      titleIcon: O,
-                      accessory: M,
+                      titleIcon: P,
+                      accessory: D,
                       disabled: c,
                       dragHandleRef: o,
                       canEdit: R,
                       onEdit: p,
                       onRemove: r,
                   })
-                : (0, n.jsx)(U, {
+                : (0, n.jsx)(G, {
                       title: z,
-                      titleIcon: O,
-                      accessory: M,
+                      titleIcon: P,
+                      accessory: D,
                       trailing:
                           null != I && null == u
                               ? (0, n.jsx)(I, { widget: l, hydration: a, title: F, guildId: t })
@@ -311,22 +311,22 @@ function O(e) {
                       actions: B,
                   }),
             (0, n.jsx)("div", {
-                className: D.rf,
+                className: M.rf,
                 children: (0, n.jsxs)(E.m, {
                     guildId: t,
                     widget: l,
                     loadId: "view" === s ? m : void 0,
                     column: x,
-                    order: h,
+                    order: f,
                     elementRef: g,
                     children: [
-                        (0, n.jsx)(G, {}),
+                        (0, n.jsx)(U, {}),
                         null != u
-                            ? (0, n.jsx)(P, {
+                            ? (0, n.jsx)(O, {
                                   title: F,
                                   boostPrice: u.boostPrice,
                                   powerupSkuId: u.powerupSkuId,
-                                  LockedPreview: f.LockedPreview,
+                                  LockedPreview: h.LockedPreview,
                                   guildId: t,
                               })
                             : (0, n.jsx)(j, {
@@ -334,7 +334,7 @@ function O(e) {
                                   hydration: a,
                                   guildSpaceMode: s,
                                   guildId: t,
-                                  onEdit: T && R ? p : void 0,
+                                  onEdit: w && R ? p : void 0,
                                   disabled: c,
                               }),
                     ],
