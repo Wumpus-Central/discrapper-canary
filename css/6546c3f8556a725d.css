@@ -45,23 +45,21 @@
 
 .dragTarget_eFDzrU {
     cursor: grab;
-    height: 100%;
-    position: relative;
-    width: 100%
+    position: relative
 }
 
-.addTile_eFDzrU,
+.dragTarget_eFDzrU,
 .tile_eFDzrU {
-    border-radius: var(--radius-sm);
-    cursor: pointer;
     height: 100%;
     width: 100%
 }
 
 .tile_eFDzrU {
     border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
     box-shadow: 0 3px 12px 0 rgba(0, 0, 0, .16);
     box-sizing: border-box;
+    cursor: pointer;
     overflow: hidden
 }
 
@@ -135,19 +133,24 @@
     opacity: .15
 }
 
-.addTile_eFDzrU {
-    align-items: center;
-    border: 1px dashed var(--border-normal);
-    color: var(--icon-muted);
-    display: flex;
-    justify-content: center;
-    transition: color 50ms ease-in, border-color 50ms ease-in
+.entering_eFDzrU {
+    --custom-thumbnail-spring: cubic-bezier(0.52, 1.36, 0.2, 1)
 }
 
-.addTile_eFDzrU:hover {
-    border-color: var(--border-strong);
-    color: var(--icon-strong);
-    transition: color .15s ease-out, border-color .15s ease-out
+.entering_eFDzrU .slot_eFDzrU>* {
+    animation: clips-filmstrip-tile-in_eFDzrU .32s var(--custom-thumbnail-spring) both
 }
 
-/*# sourceMappingURL=affe7bfb85fd97b5.css.map*/
+@keyframes clips-filmstrip-tile-in_eFDzrU {
+    0% {
+        opacity: 0;
+        scale: .6
+    }
+
+    to {
+        opacity: 1;
+        scale: 1
+    }
+}
+
+/*# sourceMappingURL=6546c3f8556a725d.css.map*/
