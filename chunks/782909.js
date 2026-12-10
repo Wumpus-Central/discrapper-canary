@@ -16,8 +16,8 @@ e.d(
         A: function (n, l) {
             let e = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
                 p = l?.views ?? null,
-                d = "user" === n.install_scope,
-                f = null != l && (0, u.l)(l.publishState),
+                f = "user" === n.install_scope,
+                d = null != l && (0, u.l)(l.publishState),
                 h = p?.mounts.appChannels,
                 g = (0, a.cf)(
                     [i.A],
@@ -30,52 +30,65 @@ e.d(
                         ),
                     [h],
                 );
-            function v(n) {
-                return (0, r.$0)(n, {
-                    personal: d,
-                    live: f,
+            function m(n) {
+                let e = (0, r.$0)(n, {
+                    personal: f,
+                    live: d,
                     channelName: (n) => g[n],
                     buildAppChannels: l?.previewAppChannels,
                 });
+                return f ? e : (0, r.mT)(e, n);
             }
-            function m(n) {
-                return null == e ? n : { ...n, activity: e.activity, voiceChannel: d ? null : e.voiceChannel };
+            function v(n) {
+                return null == e ? n : { ...n, activity: e.activity, voiceChannel: f ? null : e.voiceChannel };
             }
-            let [C, w] = t.useState(() => (null == p ? null : v(p))),
-                [A, b] = t.useState(() => (null == C ? null : m(C)));
+            let [C, w] = t.useState(() => (null == p ? null : m(p))),
+                [A, b] = t.useState(() => (null == C ? null : v(C)));
             if (null == A && null != p) {
-                let n = v(p);
-                (w(n), b(m(n)));
+                let n = m(p);
+                (w(n), b(v(n)));
             }
             let S = p?.views,
-                y = t.useMemo(() => (null == A || null == S ? null : (0, r.RX)(A, S)), [A, S]),
-                T = t.useCallback((n) => b((l) => (null == l ? l : n(l))), []);
-            if (null == A || null == C || null == p || null == S || null == y) return null;
-            let P = (n) => null != n && y.missingViews.includes(n),
+                T = t.useMemo(() => (null == A || null == S ? null : (0, r.RX)(A, S)), [A, S]),
+                y = t.useCallback((n) => b((l) => (null == l ? l : n(l))), []);
+            if (null == A || null == C || null == p || null == S || null == T) return null;
+            let P = (n) => null != n && T.missingViews.includes(n),
                 k = (n) => [
                     ...(null != n && P(n)
                         ? [{ value: n, label: c.intl.formatToPlainString(s.default.qRfT8T, { view: n }), missing: !0 }]
                         : []),
                     ...S.map((n) => ({ value: n.id, label: n.name, missing: !1 })),
                 ],
-                E = y.channelErrors;
+                E = T.channelErrors,
+                q = new Set(p.viewsWithoutAppChannel ?? []),
+                L = C.appChannels.filter((n) => {
+                    let { existing: l } = n;
+                    return null == l;
+                }).length,
+                _ = A.appChannels.filter((n) => {
+                    let { existing: l } = n;
+                    return null == l;
+                }).length,
+                G = q.size > 0 ? 5 - L + _ : A.appChannels.length,
+                V = G >= 5 ? q : new Set(),
+                N = S.filter((n) => V.has(n.id) && !A.appChannels.some((l) => l.view === n.id));
             return {
                 views: S,
-                personal: d,
+                personal: f,
                 draft: A,
-                rows: (0, r.zw)(A, S, h ?? []),
-                setLaunchable: (n) => T((l) => ({ ...l, activity: n ? (0, r.k5)("activity", C, S) : null })),
+                rows: (0, r.zw)(A, S, h ?? [], V),
+                setLaunchable: (n) => y((l) => ({ ...l, activity: n ? (0, r.k5)("activity", C, S) : null })),
                 setPinnableInVoice: (n) =>
-                    T((l) => ({ ...l, voiceChannel: n && !d ? (0, r.k5)("voice_channel", C, S) : null })),
+                    y((l) => ({ ...l, voiceChannel: n && !f ? (0, r.k5)("voice_channel", C, S) : null })),
                 surfaceChoices: (n) => [{ value: null, label: c.intl.string(s.default.tkc5qm), missing: !1 }, ...k(n)],
                 channelChoices: (n) => k(n),
-                setActivity: (n) => T((l) => ({ ...l, activity: n })),
-                setVoiceChannel: (n) => T((l) => ({ ...l, voiceChannel: n })),
-                addAppChannel: () => T((n) => (0, r.fG)(n, S)),
-                removeAppChannel: (n) => T((l) => o(l, n, () => null)),
-                renameAppChannel: (n, l) => T((e) => o(e, n, (n) => ({ ...n, name: l }))),
-                setAppChannelView: (n, l) => T((e) => o(e, n, (n) => ({ ...n, view: l }))),
-                canAddAppChannel: !d && S.length > 0 && A.appChannels.length < 5,
+                setActivity: (n) => y((l) => ({ ...l, activity: n })),
+                setVoiceChannel: (n) => y((l) => ({ ...l, voiceChannel: n })),
+                addAppChannel: () => y((n) => (0, r.fG)(n, S)),
+                removeAppChannel: (n) => y((l) => o(l, n, () => null)),
+                renameAppChannel: (n, l) => y((e) => o(e, n, (n) => ({ ...n, name: l }))),
+                setAppChannelView: (n, l) => y((e) => o(e, n, (n) => ({ ...n, view: l }))),
+                canAddAppChannel: !f && S.length > 0 && G < 5,
                 hasExistingAppChannel: A.appChannels.some((n) => {
                     let { existing: l } = n;
                     return null != l;
@@ -96,20 +109,16 @@ e.d(
                     }
                 },
                 missingNotice:
-                    0 === y.missingViews.length
+                    0 === T.missingViews.length
                         ? null
                         : c.intl.formatToPlainString(s.default["4k/FdZ"], {
-                              views: y.missingViews.map((n) => S.find((l) => l.id === n)?.name ?? n).join(", "),
+                              views: T.missingViews.map((n) => S.find((l) => l.id === n)?.name ?? n).join(", "),
                           }),
-                unplacedNotice:
-                    0 === y.unplacedViews.length
-                        ? null
-                        : c.intl.formatToPlainString(s.default["9G0FW8"], {
-                              views: y.unplacedViews.map((n) => n.name).join(", "),
-                          }),
+                appChannelsLimitCaption:
+                    0 === N.length ? null : c.intl.formatToPlainString(s.default.ksmlIO, { used: 5, limit: 5 }),
                 isMissing: P,
-                blocked: y.blocked,
-                wire: (0, r.OT)(A, C, { live: f, placed: p.placed }),
+                blocked: T.blocked,
+                wire: (0, r.OT)(A, C, { live: d, placed: p.placed }),
             };
         },
         q: function (n, l) {

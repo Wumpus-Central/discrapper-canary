@@ -18027,11 +18027,38 @@ let gZ = {
         { group: "added", label: () => ev.intl.string(ex.default.X26fLM), color: "text-feedback-positive" },
         { group: "modified", label: () => ev.intl.string(ex.default.A7KWfD), color: "text-subtle" },
         { group: "removed", label: () => ev.intl.string(ex.default.XhxiEn), color: "text-feedback-critical" },
+        { group: "cant_add", label: () => ev.intl.string(ex.default.TK2mQq), color: "text-feedback-warning" },
     ];
 function gJ(e) {
     let { change: t } = e,
-        n = gZ[t.icon],
-        l = "modified" === t.group && "app_channel" === t.icon;
+        n = gZ[t.icon];
+    if ("cant_add" === t.group)
+        return (0, i.jsxs)("li", {
+            className: gY.ml,
+            children: [
+                (0, i.jsx)(n, { size: "refresh_sm", color: "currentColor", className: gY.aL, "aria-hidden": !0 }),
+                (0, i.jsx)("div", {
+                    className: gY.xZ,
+                    children: (0, i.jsx)(p.E, {
+                        variant: "body-md/medium",
+                        color: "text-subtle",
+                        lineClamp: 1,
+                        children: t.label,
+                    }),
+                }),
+                null != t.detail
+                    ? (0, i.jsx)("div", {
+                          className: gY.qn,
+                          children: (0, i.jsx)(p.E, {
+                              variant: "body-xs/normal",
+                              color: "text-subtle",
+                              children: t.detail,
+                          }),
+                      })
+                    : null,
+            ],
+        });
+    let l = "modified" === t.group && "app_channel" === t.icon;
     return (0, i.jsxs)("li", {
         className: gY.nM,
         children: [
@@ -18062,22 +18089,22 @@ function g0(e) {
     let { request: t, onClose: n } = e,
         { projectId: l, publishOptions: r } = t,
         s = (0, e0.Ay)(l, r),
-        { changes: u, pendingBotPermissions: o, viewPlacement: c } = (0, gH._k)(l),
-        f = u.length > 0,
-        m = f || (s?.state !== "up_to_date" && s?.state !== "auto_synced"),
-        h = a.useId(),
-        v = a.useRef(null);
+        { changes: u, pendingBotPermissions: o, viewPlacement: c, appChannelsLimitCaption: f } = (0, gH._k)(l),
+        m = u.length > 0,
+        h = u.some((e) => "cant_add" !== e.group) || (s?.state !== "up_to_date" && s?.state !== "auto_synced"),
+        v = a.useId(),
+        b = a.useRef(null);
     ((0, gW.A)(l),
         a.useEffect(() => {
-            v.current?.focus({ preventScroll: !0 });
+            b.current?.focus({ preventScroll: !0 });
         }, []));
-    let b = s?.status?.publishedAt,
-        j = null == b ? 0 / 0 : Date.parse(b);
+    let j = s?.status?.publishedAt,
+        y = null == j ? 0 / 0 : Date.parse(j);
     return (0, i.jsxs)("div", {
-        ref: v,
+        ref: b,
         className: gY.SW,
         role: "dialog",
-        "aria-labelledby": h,
+        "aria-labelledby": v,
         tabIndex: -1,
         children: [
             (0, i.jsxs)("div", {
@@ -18087,7 +18114,7 @@ function g0(e) {
                         className: gY.wx,
                         children: [
                             (0, i.jsx)(g.D, {
-                                id: h,
+                                id: v,
                                 variant: "heading-md/semibold",
                                 children: ev.intl.string(ex.default.XhR1Pu),
                             }),
@@ -18098,14 +18125,14 @@ function g0(e) {
                             }),
                         ],
                     }),
-                    f
+                    m
                         ? (0, i.jsx)("div", {
                               className: gY.TN,
                               children: gQ.map((e) => {
                                   let { group: t, label: n, color: l } = e,
                                       r = u.filter((e) => e.group === t);
                                   if (0 === r.length) return null;
-                                  let a = `${h}-${t}`;
+                                  let a = `${v}-${t}`;
                                   return (0, i.jsxs)(
                                       "section",
                                       {
@@ -18122,6 +18149,13 @@ function g0(e) {
                                                   className: gY.Ge,
                                                   children: r.map((e) => (0, i.jsx)(gJ, { change: e }, e.key)),
                                               }),
+                                              "cant_add" === t && null != f
+                                                  ? (0, i.jsx)(p.E, {
+                                                        variant: "body-xs/normal",
+                                                        color: "text-feedback-warning",
+                                                        children: f,
+                                                    })
+                                                  : null,
                                           ],
                                       },
                                       t,
@@ -18140,19 +18174,19 @@ function g0(e) {
                             (0, i.jsx)(p.E, {
                                 variant: "body-sm/normal",
                                 color: "text-strong",
-                                children: ev.intl.string(m ? ex.default["+0zXcl"] : ex.default.gzWSCE),
+                                children: ev.intl.string(h ? ex.default["+0zXcl"] : ex.default.gzWSCE),
                             }),
-                            Number.isNaN(j)
+                            Number.isNaN(y)
                                 ? null
                                 : (0, i.jsx)(p.E, {
                                       variant: "body-xs/normal",
                                       color: "text-subtle",
-                                      children: ev.intl.formatToPlainString(ex.default.NuKw7I, { time: (0, gK.jb)(j) }),
+                                      children: ev.intl.formatToPlainString(ex.default.NuKw7I, { time: (0, gK.jb)(y) }),
                                   }),
                         ],
                     }),
                     (0, i.jsx)(x.$, {
-                        variant: m ? "primary" : "secondary",
+                        variant: h ? "primary" : "secondary",
                         text: ev.intl.string(ex.default["120EFN"]),
                         disabled: null == s || s.disabled,
                         onClick: function () {
@@ -18226,7 +18260,7 @@ function g4(e) {
         d = (0, sP.A)(t.id, r, l),
         f = (function (e, t) {
             let { changes: n, listed: l } = (0, gH._k)(e);
-            return l && n.length > 0 ? "primary" : t;
+            return l && n.some((e) => "cant_add" !== e.group) ? "primary" : t;
         })(t.id, u),
         m = (0, gV.sB)(t.id),
         h = (0, gV.ZJ)(t.id),

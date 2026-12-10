@@ -1,4 +1,4 @@
-e.exports = {
+p.exports = {
     SW: "popout_d7pfz2",
     Qs: "content_d7pfz2",
     wx: "header_d7pfz2",
@@ -6,6 +6,7 @@ e.exports = {
     Os: "group_d7pfz2",
     Ge: "rows_d7pfz2",
     nM: "row_d7pfz2",
+    ml: "cantAddRow_d7pfz2 row_d7pfz2",
     aL: "rowIcon_d7pfz2",
     xZ: "rowLabel_d7pfz2",
     qn: "rowDetail_d7pfz2",

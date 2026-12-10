@@ -104,6 +104,12 @@
     padding: var(--space-12)
 }
 
+.cantAddRow_d7pfz2 {}
+
+.cantAddRow_d7pfz2 .rowIcon_d7pfz2 {
+    color: var(--icon-subtle)
+}
+
 .rowIcon_d7pfz2 {
     color: var(--icon-default);
     flex-shrink: 0
@@ -292,4 +298,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=6aabc96f6872a2d3.css.map*/
+/*# sourceMappingURL=467ba0b1ee558e7a.css.map*/
