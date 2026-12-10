@@ -1,13 +1,17 @@
-var n = l(926675),
-    i = l(735321);
-l.d(
-    t,
+var i = e(926675),
+    n = e(409067),
+    c = e(735321);
+e.d(
+    a,
     {},
     {
-        A: function (e, t) {
-            return (
-                !(null == e.applicationId || 0 === e.length || n.Z.has(e.applicationId)) &&
-                (null == t || !!(0, i.XX)(t))
+        A: function (s, a, e) {
+            return !(
+                null == s.applicationId ||
+                0 === s.length ||
+                i.Z.has(s.applicationId) ||
+                (null != a && !(0, c.XX)(a)) ||
+                (!e && (0, n.kD)(s))
             );
         },
     },

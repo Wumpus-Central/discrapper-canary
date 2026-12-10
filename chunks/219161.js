@@ -1,36 +1,37 @@
-var t = a(477900),
-    n = a(582128),
-    e = a(855986),
-    p = a(419490),
-    c = a(111994),
-    u = a(526452),
-    o = a(311043),
-    d = a(288366);
-a.d(
+var a = t(477900),
+    n = t(582128),
+    e = t(855986),
+    p = t(419490),
+    c = t(111994),
+    o = t(526452),
+    u = t(311043),
+    s = t(288366);
+t.d(
     i,
     {},
     {
         default: function (l) {
-            let { onPick: i, ...a } = l,
-                s = (0, e.cf)([p.Ay, o.A], () => {
+            let { onPick: i, ...t } = l,
+                d = (0, e.cf)([p.Ay, u.A], () => {
                     let l = {};
                     for (let i of Object.values(p.Ay.getClips()))
-                        null != i.applicationId && (l[i.applicationId] = o.A.getGame(i.applicationId) ?? null);
+                        null != i.applicationId && (l[i.applicationId] = u.A.getGame(i.applicationId) ?? null);
                     return l;
                 }),
-                r = n.useCallback(
-                    (l) => (0, d.A)(l, null != l.applicationId ? (s[l.applicationId] ?? null) : null),
-                    [s],
+                r = (0, e.bG)([p.Ay], () => p.Ay.getSettings().showPovClipsInGallery),
+                A = n.useCallback(
+                    (l) => (0, s.A)(l, null != l.applicationId ? (d[l.applicationId] ?? null) : null, r),
+                    [d, r],
                 );
-            return (0, t.jsx)(u.default, {
-                ...a,
+            return (0, a.jsx)(o.default, {
+                ...t,
                 initialMainLink: c.oH.ALL_CLIPS,
                 picker: {
                     onPick: (l) => {
-                        (i(l), a.onClose());
+                        (i(l), t.onClose());
                     },
                     action: c.qh.UPLOAD,
-                    filterClip: r,
+                    filterClip: A,
                     allowMultiSelect: !1,
                 },
             });
