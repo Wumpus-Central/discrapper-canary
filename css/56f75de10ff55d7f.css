@@ -260,19 +260,62 @@
     min-width: 0
 }
 
-.previewGameIcon_gjSLrr,
-.topActions_gjSLrr {
+.previewGameIcon_gjSLrr {
     display: flex;
+    flex-shrink: 0
+}
+
+.titleSlot_gjSLrr>* {
+    --custom-title-lag: 0ms;
+    transition: opacity 90ms cubic-bezier(.45, 0, .55, 1) calc(var(--custom-title-lag) + .11s)
+}
+
+.titleSlot_gjSLrr>:last-child:not(:only-child) {
+    --custom-title-lag: 40ms
+}
+
+.previewFrame_gjSLrr:not(:focus-within) .titleHidden_gjSLrr>*,
+html:not(.keyboard-mode) .titleHidden_gjSLrr>* {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 90ms cubic-bezier(.5, 1, .89, 1) var(--custom-title-lag)
+}
+
+.titleSlot_gjSLrr {
+    --custom-title-turn-spring: cubic-bezier(0.51, 1.58, 0.14, 0.96)
+}
+
+.full-motion .titleSlot_gjSLrr>* {
+    transition: transform .36s var(--custom-title-turn-spring) var(--custom-title-lag), opacity 90ms cubic-bezier(.45, 0, .55, 1) calc(var(--custom-title-lag) + .11s)
+}
+
+.full-motion .previewFrame_gjSLrr:not(:focus-within) .titleHidden_gjSLrr>*,
+.full-motion:not(.keyboard-mode) .titleHidden_gjSLrr>* {
+    transform: translateY(calc(var(--space-12)*-1));
+    transition: transform .36s var(--custom-title-turn-spring) var(--custom-title-lag), opacity 90ms cubic-bezier(.5, 1, .89, 1) var(--custom-title-lag)
+}
+
+.topBackdrop_gjSLrr {
+    transition: opacity .2s cubic-bezier(.37, 0, .63, 1)
+}
+
+.previewFrame_gjSLrr:not(:focus-within) .topBackdropHidden_gjSLrr,
+html:not(.keyboard-mode) .topBackdropHidden_gjSLrr {
+    opacity: 0;
+    transition: opacity .24s cubic-bezier(.37, 0, .63, 1)
+}
+
+.topActions_gjSLrr {
     flex-shrink: 0
 }
 
 .topActions_gjSLrr,
 .uploadControls_gjSLrr {
+    display: flex;
     gap: var(--space-8)
 }
 
 .uploadControls_gjSLrr {
-    display: flex;
     inset-inline-end: var(--custom-clips-gallery-preview-inset);
     position: absolute;
     top: var(--custom-clips-gallery-preview-inset)
@@ -296,4 +339,4 @@ html:not(.keyboard-mode) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayV
     transition: opacity .15s ease-out
 }
 
-/*# sourceMappingURL=b23a914628a9d437.css.map*/
+/*# sourceMappingURL=56f75de10ff55d7f.css.map*/

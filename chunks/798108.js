@@ -8,12 +8,12 @@ a.d(
     {},
     {
         A: function (e) {
-            let { children: t, className: a, contentClassName: i, placement: r = "bottom" } = e;
+            let { children: t, className: a, backdropClassName: i, contentClassName: r, placement: u = "bottom" } = e;
             return (0, s.jsxs)("div", {
-                className: n()(l.Lw, { [l.Ik]: "top" === r }, a),
+                className: n()(l.Lw, { [l.Ik]: "top" === u }, a),
                 children: [
-                    (0, s.jsx)("div", { className: l.tB }),
-                    (0, s.jsx)("div", { className: n()(l.Qs, i), children: t }),
+                    (0, s.jsx)("div", { className: n()(l.tB, i) }),
+                    (0, s.jsx)("div", { className: n()(l.Qs, r), children: t }),
                 ],
             });
         },
