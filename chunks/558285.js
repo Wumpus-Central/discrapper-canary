@@ -1,21 +1,21 @@
-var a = i(256905),
-    s = i(203982),
-    n = i(652215);
+var i = a(256905),
+    s = a(203982),
+    n = a(652215);
 let l = { width: 1920, height: 1080 };
-i.d(
+a.d(
     t,
     {},
     {
         A: async function (e) {
-            let { clips: t, startingIndex: i } = e;
+            let { clips: t, startingIndex: a } = e;
             if (0 === t.length) return;
             let r = t.length > 1,
                 u = await Promise.all(
                     t.map((e) =>
                         (async function (e, t) {
                             let {
-                                    key: i,
-                                    gameId: a,
+                                    key: a,
+                                    gameId: i,
                                     videoURL: r,
                                     thumbnailURL: u,
                                     title: d,
@@ -23,16 +23,16 @@ i.d(
                                     spritesheetVttURL: c,
                                     clipEventsTimeline: p,
                                 } = e,
-                                { width: h, height: m } = await (async function (e) {
+                                { width: m, height: h } = await (async function (e) {
                                     if (null == e) return l;
                                     try {
-                                        let { width: t, height: i } = await new Promise((t, i) => {
-                                            let a = new Image();
-                                            ((a.onload = () => t({ width: a.naturalWidth, height: a.naturalHeight })),
-                                                (a.onerror = () => i(Error("measureImage: the image failed to load"))),
-                                                (a.src = e));
+                                        let { width: t, height: a } = await new Promise((t, a) => {
+                                            let i = new Image();
+                                            ((i.onload = () => t({ width: i.naturalWidth, height: i.naturalHeight })),
+                                                (i.onerror = () => a(Error("measureImage: the image failed to load"))),
+                                                (i.src = e));
                                         });
-                                        return t > 0 && i > 0 ? { width: t, height: i } : l;
+                                        return t > 0 && a > 0 ? { width: t, height: a } : l;
                                     } catch {
                                         return l;
                                     }
@@ -42,16 +42,16 @@ i.d(
                                 url: r,
                                 proxyUrl: r,
                                 poster: u,
-                                width: h,
-                                height: m,
+                                width: m,
+                                height: h,
                                 alt: d,
                                 clip: {
-                                    id: i,
+                                    id: a,
                                     url: r,
-                                    width: h,
-                                    height: m,
+                                    width: m,
+                                    height: h,
                                     title: d,
-                                    application: { id: a },
+                                    application: { id: i },
                                     spritesheet_image_url: o,
                                     spritesheet_vtt_url: c,
                                     clip_events_timeline: p,
@@ -61,7 +61,7 @@ i.d(
                         })(e, r),
                     ),
                 );
-            (0, a.R)({ location: "user_profile_widget_clip", items: u, startingIndex: i, shouldHideMediaOptions: !0 });
+            (0, i.R)({ location: "user_profile_widget_clip", items: u, startingIndex: a, shouldHideMediaOptions: !0 });
         },
     },
 );

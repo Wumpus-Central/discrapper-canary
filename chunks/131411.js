@@ -1,15 +1,15 @@
-var l = t(855986),
-    i = t(46653),
-    n = t(735321),
-    r = t(667049);
-t.d(
-    a,
+var l = a(855986),
+    i = a(46653),
+    n = a(735321),
+    r = a(667049);
+a.d(
+    t,
     {},
     {
         A: function () {
             let e = (0, l.bG)([i.default], () => i.default.getId()),
-                a = (0, r.A)(e);
-            return (0, n.eH)(a);
+                t = (0, r.A)(e);
+            return (0, n.eH)(t);
         },
     },
 );

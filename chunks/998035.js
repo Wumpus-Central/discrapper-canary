@@ -17,8 +17,8 @@ var l = n(477900),
     _ = n(890497),
     E = n(398590),
     g = n(49229),
-    I = n(966327),
-    S = n(125423),
+    S = n(966327),
+    I = n(125423),
     A = n(674658),
     P = n(159522),
     x = n(769015),
@@ -68,7 +68,7 @@ function ei(e) {
             onClose: f,
         } = e,
         [C, y] = r.useState([]),
-        [S, A] = r.useState(!1),
+        [I, A] = r.useState(!1),
         { isLoading: P, potentialRecipients: x } = (function () {
             r.useEffect(() => {
                 (g.A.fetchRelationships(), (0, M.u)());
@@ -99,12 +99,12 @@ function ei(e) {
         N = L ? !s : null == t,
         w = 1 === C.length,
         U = C.length > 1 && null == a,
-        H = S || 0 === C.length || C.length > i || T.length !== C.length || (w ? null == t : !s) || U,
+        H = I || 0 === C.length || C.length > i || T.length !== C.length || (w ? null == t : !s) || U,
         F = x.map((e) => ({
             id: e.id,
             value: e.id,
             label: O.Ay.getUserTag(e),
-            leading: (0, l.jsx)(I.A, { user: e, size: m._3.SIZE_20 }),
+            leading: (0, l.jsx)(S.A, { user: e, size: m._3.SIZE_20 }),
             disabled: L && C.length >= i && !C.includes(e.id),
         })),
         ei = (0, Q.D)(d),
@@ -153,7 +153,7 @@ function ei(e) {
                                               hideLabel: !0,
                                               placeholder: en.intl.string(el.default.xdDO7f),
                                               loading: P || N,
-                                              disabled: N || S,
+                                              disabled: N || I,
                                               value: C,
                                               onSelectionChange: ec,
                                               options: F,
@@ -165,7 +165,7 @@ function ei(e) {
                                       label: en.intl.string(en.t.MJw05f),
                                       placeholder: en.intl.string(en.t.J019jZ),
                                       loading: P || N,
-                                      disabled: N || S,
+                                      disabled: N || I,
                                       value: C[0],
                                       onSelectionChange: (e) => ec(null != e ? [e] : []),
                                       options: F,
@@ -193,7 +193,7 @@ function ei(e) {
                         {
                             variant: "secondary",
                             text: en.intl.string(el.default["qTXpj/"]),
-                            disabled: ei || S,
+                            disabled: ei || I,
                             onClick: function () {
                                 (f(),
                                     (0, E.bz)(),
@@ -213,7 +213,7 @@ function ei(e) {
                             variant: "primary",
                             text: en.intl.string(en.t["+EgwQn"]),
                             disabled: H,
-                            loading: ei || S,
+                            loading: ei || I,
                             onClick: async function () {
                                 var e;
                                 let r;
@@ -293,7 +293,7 @@ function eo(e) {
             orbsBack: B,
         } = e,
         [G, K] = r.useState(h.e.Modes.DEFAULT),
-        Z = (0, S.t4)((e) => e.getIsRecurringGiftCheckout()),
+        Z = (0, I.t4)((e) => e.getIsRecurringGiftCheckout()),
         W = (0, c.bG)([N.A], () => N.A.enabled),
         Y = M || (null != v && null != b),
         z = g?.productLine === es.EZt.COLLECTIBLES,
@@ -416,7 +416,7 @@ function eo(e) {
                                           (0, l.jsxs)("div", {
                                               className: ec.jx,
                                               children: [
-                                                  (0, l.jsx)(I.A, { user: b, size: m._3.SIZE_24 }),
+                                                  (0, l.jsx)(S.A, { user: b, size: m._3.SIZE_24 }),
                                                   (0, l.jsx)(C.D, {
                                                       variant: "heading-lg/semibold",
                                                       children: O.Ay.getName(b),
@@ -505,8 +505,8 @@ function ep(e) {
         })),
         y = Array.from(f.keys()).sort((e, t) => b.A.compare(e, t)),
         E = (0, c.bG)([k.A], () => k.A.getFriendIDs()),
-        S = u().difference(E, y),
-        A = [...y, ...S],
+        I = u().difference(E, y),
+        A = [...y, ...I],
         P = (0, c.bG)([j.default], () => j.default.filter((e) => A.includes(e.id) && !e.bot), [A]);
     if (null == P || 0 === P.length) return null;
     let x = u().sortBy(P, (e) => A.indexOf(e.id));
@@ -529,7 +529,7 @@ function ep(e) {
                             id: e.id,
                             value: e,
                             label: `${O.Ay.getUserTag(e)}`,
-                            leading: (0, l.jsx)(I.A, { user: e, size: m._3.SIZE_20 }),
+                            leading: (0, l.jsx)(S.A, { user: e, size: m._3.SIZE_20 }),
                         })),
                     }),
                     (0, l.jsx)("div", {

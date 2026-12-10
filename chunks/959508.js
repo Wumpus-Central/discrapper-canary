@@ -1,48 +1,48 @@
 var l = t(855986),
-    u = t(73153),
-    a = t(811587),
-    i = t(505807);
-let r = { byProject: {} },
-    c = r;
-function s(e) {
-    if (null == c.byProject[e]) return !1;
-    let { [e]: n, ...t } = c.byProject;
-    return ((c = { byProject: t }), !0);
+    a = t(73153),
+    u = t(811587),
+    r = t(505807);
+let i = { byProject: {} },
+    s = i;
+function c(e) {
+    if (null == s.byProject[e]) return !1;
+    let { [e]: n, ...t } = s.byProject;
+    return ((s = { byProject: t }), !0);
 }
 class p extends l.Ay.PersistedStore {
     static displayName = "ConjurePendingViewPlacementStore";
     static persistKey = "ConjurePendingViewPlacement";
     initialize(e) {
-        c = e ?? r;
+        s = e ?? i;
     }
     getState() {
-        return c;
+        return s;
     }
     getPending(e) {
-        return c.byProject[e] ?? null;
+        return s.byProject[e] ?? null;
     }
 }
-let f = new p(u.h, {
+let f = new p(a.h, {
     CONJURE_PENDING_VIEW_PLACEMENT_SET: function (e) {
         let { projectId: n, placement: t } = e;
-        if (null == t) return s(n);
-        let l = c.byProject[n];
+        if (null == t) return c(n);
+        let l = s.byProject[n];
         return (
             (l?.activity !== t.activity || l.voiceChannel !== t.voiceChannel) &&
-            ((c = { byProject: { ...c.byProject, [n]: t } }), !0)
+            ((s = { byProject: { ...s.byProject, [n]: t } }), !0)
         );
     },
     CONJURE_PROJECT_PUBLISH_STATUS_UPDATE: function (e) {
         let { projectId: n, publishState: t, views: l } = e,
-            u = c.byProject[n];
-        if (null == u || null == l) return !1;
-        let r = (e) =>
+            a = s.byProject[n];
+        if (null == a || null == l) return !1;
+        let i = (e) =>
             null != e &&
             !l.views.some((n) => {
                 let { id: t } = n;
                 return t === e;
             });
-        return r(u.activity) || r(u.voiceChannel) ? s(n) : !!(0, a.l)(t) && !(0, i.T)(l, u) && s(n);
+        return i(a.activity) || i(a.voiceChannel) ? c(n) : !!(0, u.l)(t) && !(0, r.T)(l, a) && c(n);
     },
 });
 t.d(n, {}, { A: f });

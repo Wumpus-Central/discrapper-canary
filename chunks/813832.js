@@ -1,4 +1,4 @@
-l.d(t, { Y: () => I, S: () => f });
+l.d(t, { Y: () => h, S: () => f });
 var n = l(582128),
     i = l(855986),
     a = l(311043),
@@ -103,7 +103,7 @@ function f(e) {
     let u = n.useMemo(() => d.map((e) => ({ gameId: e })), [d]);
     return { gameIds: d, games: u, onAddGame: c };
 }
-function I(e, t) {
+function h(e, t) {
     let [l, a, s, c] = (0, i.yK)([d.A], () => [
             d.A.suggestedFetchAttempted,
             d.A.suggestedFetchError,

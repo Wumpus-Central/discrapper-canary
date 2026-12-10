@@ -15,15 +15,15 @@ l.d(
                     height: o,
                     color: a = n.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: c = "",
-                    ...h
+                    ...u
                 } = e,
-                d = (0, r.J)(t),
-                u = d?.width ?? l,
-                m = d?.height ?? o;
+                h = (0, r.J)(t),
+                d = h?.width ?? l,
+                m = h?.height ?? o;
             return (0, s.jsx)("svg", {
-                ...(0, i.A)(h),
+                ...(0, i.A)(u),
                 xmlns: "http://www.w3.org/2000/svg",
-                width: u,
+                width: d,
                 height: m,
                 fill: "none",
                 viewBox: "0 0 24 24",

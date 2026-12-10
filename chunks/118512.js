@@ -1,11 +1,11 @@
 var l = n(582128);
 let i = (0, n(196765).v)(() => ({ request: null, startingProjectIds: new Set(), openingProjectIds: new Set() }));
-function u(e, t, n) {
+function r(e, t, n) {
     let l = new Set(e);
     return (n ? l.add(t) : l.delete(t), l);
 }
 let a = new Map();
-function r() {
+function u() {
     i.setState({ request: null });
 }
 function s(e) {
@@ -19,14 +19,14 @@ n.d(
             i.setState({ request: e });
         },
         EC: s,
-        GC: r,
+        GC: u,
         Lm: function (e) {
             return i.getState().startingProjectIds.has(e);
         },
         Rr: function (e, t) {
             i.setState((n) => {
                 let { openingProjectIds: l } = n;
-                return { openingProjectIds: u(l, e, t) };
+                return { openingProjectIds: r(l, e, t) };
             });
         },
         ZJ: function (e) {
@@ -42,7 +42,7 @@ n.d(
                         a.set(e, (a.get(e) ?? 0) + 1),
                         () => {
                             let t = (a.get(e) ?? 1) - 1;
-                            t > 0 ? a.set(e, t) : (a.delete(e), s(e) && r());
+                            t > 0 ? a.set(e, t) : (a.delete(e), s(e) && u());
                         }
                     ),
                     [e],
@@ -56,7 +56,7 @@ n.d(
         zv: function (e, t) {
             i.setState((n) => {
                 let { startingProjectIds: l } = n;
-                return { startingProjectIds: u(l, e, t) };
+                return { startingProjectIds: r(l, e, t) };
             });
         },
     },

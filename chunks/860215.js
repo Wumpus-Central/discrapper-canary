@@ -22,8 +22,8 @@ var m = n(937427),
     _ = n(652215),
     E = n(818348);
 let g = new Set([y.C.COLLECTIBLES_CHECKOUT, y.C.SLAYER_STOREFRONT_CHECKOUT]);
-var I = n(169797),
-    S = n(792996);
+var S = n(169797),
+    I = n(792996);
 let A = r.createContext({ order: null, isOrderCreationEnabled: !1 });
 function P() {
     return r.useContext(A);
@@ -31,7 +31,7 @@ function P() {
 function x(e) {
     let { renderModalProps: t, children: n } = e,
         r = (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(i.rQ, {}), (0, l.jsx)(a.c, { children: n })] });
-    return null != t ? (0, l.jsx)(I.Jg, { ...t, children: r }) : r;
+    return null != t ? (0, l.jsx)(S.Jg, { ...t, children: r }) : r;
 }
 function v(e) {
     let {
@@ -40,7 +40,7 @@ function v(e) {
             applicationId: i,
             paymentGateway: a,
             checkoutFlow: y,
-            isGift: I,
+            isGift: S,
             onOrderCreated: P,
             renderModalProps: v,
             children: R,
@@ -65,12 +65,12 @@ function v(e) {
                 } = e,
                 o = f.useConfig({ location: "payment_modal" }).enabled,
                 y = i === E.kM.VIRTUAL_CURRENCY,
-                I = null != a && g.has(a),
-                S = (t = !!y || (!!I && !0 !== s && o)),
+                S = null != a && g.has(a),
+                I = (t = !!y || (!!S && !0 !== s && o)),
                 A = null != n ? n[0] : void 0,
                 [P, x] = (0, r.useState)(null),
                 [v, R] = (0, r.useState)(null),
-                [T, M] = (0, r.useState)(S),
+                [T, M] = (0, r.useState)(I),
                 b = (0, r.useRef)(!1),
                 L = (0, r.useCallback)(
                     async (e) => {
@@ -118,7 +118,7 @@ function v(e) {
                     isCreateOrderLoading: T,
                     createOrderError: v,
                     retryCreateOrder: k,
-                    shouldBlockOnOrderCreation: S,
+                    shouldBlockOnOrderCreation: I,
                     isOrderCreationEnabled: t,
                 }
             );
@@ -127,7 +127,7 @@ function v(e) {
             applicationId: i,
             paymentGateway: a,
             checkoutFlow: y,
-            isGift: I,
+            isGift: S,
             loadId: t,
             onOrderCreated: P,
         }),
@@ -142,7 +142,7 @@ function v(e) {
                     align: "start",
                     children: [
                         (0, l.jsx)(u.E, { variant: "body-md/normal", children: b.getUserFacingMessage() }),
-                        (0, l.jsx)(c.$, { text: S.intl.string(S.t["7NqTJn"]), onClick: L }),
+                        (0, l.jsx)(c.$, { text: I.intl.string(I.t["7NqTJn"]), onClick: L }),
                     ],
                 }),
             });

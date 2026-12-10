@@ -17,8 +17,8 @@ var l,
     _ = n(97352),
     E = n(67480),
     g = n(975571),
-    I = n(927578),
-    S = n(615396),
+    S = n(927578),
+    I = n(615396),
     A = n(573359),
     P = n(462887),
     x = n(659746);
@@ -185,7 +185,7 @@ function G(e) {
         })),
         { theme: Z } = (0, o.wR)(),
         W = (0, u.bG)([E.A], () => (null != m ? E.A.get(m.id) : null)),
-        Y = (0, S.b2)(R),
+        Y = (0, I.b2)(R),
         z = G === w.uH.META_QUEST_WEB_REDIRECT_CHECKOUT;
     function q(e) {
         return B
@@ -317,7 +317,7 @@ function G(e) {
         M)
     )
         return (0, r.jsx)(L.A, { type: $(), text: t, buttonText: n, hideClose: y || z, onClose: X, buttonLoading: Q });
-    let J = (0, I.z4)(l);
+    let J = (0, S.z4)(l);
     return (0, r.jsxs)("div", {
         className: F.EL,
         children: [
@@ -348,18 +348,18 @@ function K(e) {
         {
             quantity: E,
             checkoutSessionId: g,
-            isRecurringGiftCheckout: I,
+            isRecurringGiftCheckout: S,
         } = (0, f.t4)((e) => ({
             quantity: e.quantity,
             checkoutSessionId: e.contextMetadata.loadId,
             isRecurringGiftCheckout: e.getIsRecurringGiftCheckout(),
         })),
-        S = (0, u.bG)([y.A], () => y.A.isGiftCodeDeliveryReady(g), [g]);
+        I = (0, u.bG)([y.A], () => y.A.isGiftCodeDeliveryReady(g), [g]);
     return (0, r.jsx)(m.A, {
-        giftCode: I ? null : h,
+        giftCode: S ? null : h,
         giftCount: E,
         checkoutSessionId: g,
-        giftCodeDeliveryReady: S,
+        giftCodeDeliveryReady: I,
         shouldUsePostPurchaseRecipientDelivery: l,
         subscriptionPlan: p,
         onClose: n,

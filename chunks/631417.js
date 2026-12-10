@@ -1,4 +1,4 @@
-e.exports = {
+p.exports = {
     wx: "header_krOYhC",
     QF: "breadcrumb_krOYhC",
     Kk: "icon_krOYhC",

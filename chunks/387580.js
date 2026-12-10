@@ -1,77 +1,77 @@
-t.d(a, { A: () => N });
+a.d(t, { A: () => x });
 var l,
-    i = t(582128),
-    n = t(158390),
+    i = a(582128),
+    n = a(158390),
     r = (((l = {}).DRAFT = "draft"), (l.PUBLISHED = "published"), l),
-    s = t(855986),
-    c = t(620632),
-    d = t(382483),
-    o = t(385113),
-    u = t(945810),
-    p = t(633075),
-    A = t(116281),
-    m = t(667049),
-    f = t(71393),
-    E = t(287809),
-    g = t(499466),
-    I = t(610197),
-    L = t(316601);
+    s = a(855986),
+    c = a(620632),
+    d = a(382483),
+    o = a(385113),
+    u = a(945810),
+    A = a(633075),
+    p = a(116281),
+    m = a(667049),
+    f = a(71393),
+    g = a(287809),
+    E = a(499466),
+    I = a(610197),
+    L = a(316601);
 let _ = new n.A(3e4, 3e5);
-function N() {
-    let e, a;
-    ((e = (0, s.bG)([f.A, u.Bt], () => (0, g.d_)(f.A.getGuildsArray(), "useConjureServerWidgetOffers"))),
-        (a = (0, s.bG)([L.A], () => L.A.getFetchState())),
+function x() {
+    let e, t;
+    ((e = (0, s.bG)([f.A, u.Bt], () => (0, E.d_)(f.A.getGuildsArray(), "useConjureServerWidgetOffers"))),
+        (t = (0, s.bG)([L.A], () => L.A.getFetchState())),
         i.useEffect(() => {
-            ("success" === a && _.succeed(),
-                e && ("unattempted" === a ? (0, I.y)() : "error" !== a || _.pending || _.fail(() => (0, I.y)())));
-        }, [e, a]));
-    let t = (0, s.bG)([L.A], () => L.A.getProjects());
+            ("success" === t && _.succeed(),
+                e && ("unattempted" === t ? (0, I.y)() : "error" !== t || _.pending || _.fail(() => (0, I.y)())));
+        }, [e, t]));
+    let a = (0, s.bG)([L.A], () => L.A.getProjects());
     i.useEffect(() => {
         let e = !1;
         return (
-            !(async function (e, a) {
-                for (let t of e) {
-                    if (a()) return;
+            !(async function (e, t) {
+                for (let a of e) {
+                    if (t()) return;
                     try {
-                        await (0, d.un)(t);
+                        await (0, d.un)(a);
                     } catch (l) {
                         if (!(l instanceof c.oh) || 429 !== l.status) continue;
                         let e = l.retryAfter ?? 5;
-                        if ((await new Promise((a) => setTimeout(a, 1e3 * e)), a())) return;
+                        if ((await new Promise((t) => setTimeout(t, 1e3 * e)), t())) return;
                         try {
-                            await (0, d.un)(t);
+                            await (0, d.un)(a);
                         } catch {}
                     }
                 }
             })(
-                t.map((e) => e.application_id),
+                a.map((e) => e.application_id),
                 () => e,
             ),
             () => {
                 e = !0;
             }
         );
-    }, [t]);
-    let l = (0, s.bG)([E.default], () => E.default.getCurrentUser()),
+    }, [a]);
+    let l = (0, s.bG)([g.default], () => g.default.getCurrentUser()),
         n = (0, m.A)(l?.id),
-        N = (0, s.bG)([o.A], () => o.A.getAllConfigsByApplication()),
-        x = (0, s.bG)([f.A], () => f.A.getGuilds());
+        x = (0, s.bG)([o.A], () => o.A.getAllConfigsByApplication()),
+        N = (0, s.bG)([f.A], () => f.A.getGuilds());
     return i.useMemo(() => {
-        let e = new Set(n.filter((e) => e instanceof p.R).map((e) => e.applicationId)),
-            a = new Map();
-        for (let { application_id: l, guild_id: i } of t) {
-            let t = N[l]?.find((e) => {
-                let { status: a } = e;
-                return a === r.PUBLISHED;
+        let e = new Set(n.filter((e) => e instanceof A.R).map((e) => e.applicationId)),
+            t = new Map();
+        for (let { application_id: l, guild_id: i } of a) {
+            let a = x[l]?.find((e) => {
+                let { status: t } = e;
+                return t === r.PUBLISHED;
             });
-            !(null == i || null == x[i] || e.has(l)) &&
-                null != t &&
-                (0, A.q)(t) &&
-                a.set(i, [...(a.get(i) ?? []), new p.R({ applicationId: l })]);
+            !(null == i || null == N[i] || e.has(l)) &&
+                null != a &&
+                (0, p.q)(a) &&
+                t.set(i, [...(t.get(i) ?? []), new A.R({ applicationId: l })]);
         }
-        return Array.from(a, (e) => {
-            let [a, t] = e;
-            return { guildId: a, guildName: x[a]?.name ?? "", widgets: t };
+        return Array.from(t, (e) => {
+            let [t, a] = e;
+            return { guildId: t, guildName: N[t]?.name ?? "", widgets: a };
         });
-    }, [t, N, x, n]);
+    }, [a, x, N, n]);
 }

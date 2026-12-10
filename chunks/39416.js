@@ -1,4 +1,4 @@
-e.exports = {
+f.exports = {
     qe: "frameOutline_f4VuTX",
     Pw: "ink_f4VuTX",
     Ji: "canvas_f4VuTX",
