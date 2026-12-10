@@ -188,7 +188,7 @@ function J(e) {
             setExpressCheckoutStatus: eC,
             order: ef,
             expectedRevision: eE,
-            fetchAndStoreNewerOrder: eS,
+            fetchAndStoreOrder: eS,
             isOrderAwaitingSettlement: eg,
             setIsOrderSigning: eI,
             applyWalletBalance: ey,
@@ -216,7 +216,7 @@ function J(e) {
             setExpressCheckoutStatus: e.setExpressCheckoutStatus,
             order: e.order,
             expectedRevision: e.order?.revision,
-            fetchAndStoreNewerOrder: e.fetchAndStoreNewerOrder,
+            fetchAndStoreOrder: e.fetchAndStoreOrder,
             isOrderAwaitingSettlement: e.getIsOrderAwaitingSettlement(),
             setIsOrderSigning: e.setIsOrderSigning,
             applyWalletBalance: e.applyWalletBalance,
@@ -349,7 +349,7 @@ function J(e) {
     function tt(e, t) {
         return (async function (e, t, n, l) {
             let i;
-            e.getState().storeNewerOrderRevision(t);
+            e.getState().storeServerOrder(t);
             let r = (async function (e, t, n) {
                     let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : null;
                     for (let i = 0; ; i++) {
@@ -361,8 +361,7 @@ function J(e) {
                             !n() || null != z(e.getState(), t) || (null != l && Date.now() >= l))
                         )
                             return;
-                        let a = await (0, m.r$)(t.id);
-                        null != a && n() && e.getState().storeNewerOrderRevision(a);
+                        await e.getState().fetchAndStoreOrder(t.id);
                     }
                 })(e, t, l, n),
                 a = await (null != (i = z(e.getState(), t))
@@ -386,7 +385,7 @@ function J(e) {
                       }));
             return null == a && l()
                 ? (async function (e, t) {
-                      return (await e.getState().fetchAndStoreNewerOrder(t.id), z(e.getState(), t));
+                      return (await e.getState().fetchAndStoreOrder(t.id), z(e.getState(), t));
                   })(e, t)
                 : a;
         })(eT, e, (0, p.FU)(e), () => eQ.current && t());

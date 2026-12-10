@@ -691,7 +691,7 @@ function eQ(e) {
                                                         n.e(686367),
                                                         n.e(971508),
                                                         n.e(147662),
-                                                        n.e(316344),
+                                                        n.e(397451),
                                                         n.e(920913),
                                                         n.e(274501),
                                                         n.e(965152),
@@ -968,8 +968,8 @@ function e1(e) {
 }
 var e2 = n(34188),
     e8 = n(700623),
-    e3 = n(177953),
-    e9 = n(825484),
+    e9 = n(177953),
+    e3 = n(825484),
     e4 = n(683071),
     e7 = n(900797),
     e6 = n(847374),
@@ -1307,7 +1307,7 @@ function tb(e) {
         className: tI.I8,
         "aria-label": n > 0 ? et.intl.formatToPlainString(et.t["p/YmkR"], { count: n }) : et.intl.string(et.t.s1vQIL),
         children: [
-            (0, r.jsx)(e3.GroupIcon, { size: "xs", color: e_.A.colors.INTERACTIVE_TEXT_DEFAULT }),
+            (0, r.jsx)(e9.GroupIcon, { size: "xs", color: e_.A.colors.INTERACTIVE_TEXT_DEFAULT }),
             (0, r.jsx)(b.E, {
                 variant: "body-sm/semibold",
                 color: "interactive-text-default",
@@ -1343,7 +1343,7 @@ function tT(e) {
     }, [n, a, d, u]),
     (0, I.$B)(n) && (0, I.Z$)(n))
         ? null != a && null != d
-            ? (0, r.jsxs)(e9.e, {
+            ? (0, r.jsxs)(e3.e, {
                   fullWidth: !0,
                   children: [
                       (0, r.jsx)(tg, { context: t, application: n, sectionName: l, primaryEntryPointCommand: a }),
@@ -1527,13 +1527,13 @@ var tY = n(175070),
     t1 = n(168186),
     t2 = n(594061),
     t8 = n(661191),
-    t3 = n(630248),
-    t9 = n(355097);
+    t9 = n(630248),
+    t3 = n(355097);
 function t4(e, t) {
     o.useEffect(() => {
-        t2.bW.loadIfUncached(t9.oD.FRECENCY_AND_FAVORITES_SETTINGS);
+        t2.bW.loadIfUncached(t3.oD.FRECENCY_AND_FAVORITES_SETTINGS);
     }, []);
-    let n = (0, A.bG)([t3.A], () => t3.A.getApplicationFrecencyWithoutLoadingLatest()),
+    let n = (0, A.bG)([t9.A], () => t9.A.getApplicationFrecencyWithoutLoadingLatest()),
         l = o.useMemo(
             () =>
                 null == t || 0 === t.length
@@ -2215,8 +2215,8 @@ function n1(e) {
     }));
 var n2 = n(984516),
     n8 = n(935573),
-    n3 = n(651753),
-    n9 = n(485845),
+    n9 = n(651753),
+    n3 = n(485845),
     n4 = n(994369),
     n7 = n(240591),
     n6 = n(46477);
@@ -2271,8 +2271,8 @@ function n5(e, t) {
     ).slice(0, i);
 }
 function le(e, t) {
-    let n = t3.A.getScoreWithoutLoadingLatest(e.id);
-    return t3.A.getScoreWithoutLoadingLatest(t.id) - n;
+    let n = t9.A.getScoreWithoutLoadingLatest(e.id);
+    return t9.A.getScoreWithoutLoadingLatest(t.id) - n;
 }
 function lt(e, t) {
     let n = (0, I.lq)(e),
@@ -2729,13 +2729,13 @@ function lf(e) {
                 u = o.useRef(c);
             u.current = c;
             let { fetchState: m, totalPages: p } = (0, A.cf)(
-                    [n3.A],
+                    [n9.A],
                     () => ({
-                        fetchState: n3.A.getFetchState({
+                        fetchState: n9.A.getFetchState({
                             query: n,
                             guildId: r,
                             page: c,
-                            integrationType: n9.b.USER_INSTALL,
+                            integrationType: n3.b.USER_INSTALL,
                             minUserInstallCommandCount: 1,
                             excludeAppsWithCustomInstallUrl: !0,
                             excludeNonEmbeddedApps: a,
@@ -2743,11 +2743,11 @@ function lf(e) {
                             source: n4.V.APP_LAUNCHER,
                         }),
                         totalPages:
-                            n3.A.getSearchResults({
+                            n9.A.getSearchResults({
                                 query: n,
                                 guildId: r,
                                 page: c,
-                                integrationType: n9.b.USER_INSTALL,
+                                integrationType: n3.b.USER_INSTALL,
                                 minUserInstallCommandCount: 1,
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
@@ -2760,13 +2760,13 @@ function lf(e) {
                 h = o.useMemo(
                     () =>
                         Array.from(
-                            { length: m === n3.e.FETCHED || m === n3.e.ERROR ? c : c - 1 },
+                            { length: m === n9.e.FETCHED || m === n9.e.ERROR ? c : c - 1 },
                             (e, t) =>
-                                n3.A.getSearchResults({
+                                n9.A.getSearchResults({
                                     query: n,
                                     guildId: r,
                                     page: t + 1,
-                                    integrationType: n9.b.USER_INSTALL,
+                                    integrationType: n3.b.USER_INSTALL,
                                     minUserInstallCommandCount: 1,
                                     excludeAppsWithCustomInstallUrl: !0,
                                     excludeNonEmbeddedApps: a,
@@ -2778,7 +2778,7 @@ function lf(e) {
                 ),
                 f = o.useCallback(() => {
                     let e = h.length;
-                    m === n3.e.FETCHED &&
+                    m === n9.e.FETCHED &&
                         e === u.current &&
                         e > 0 &&
                         e < p &&
@@ -2794,7 +2794,7 @@ function lf(e) {
                             guildId: l,
                             options: {
                                 page: n,
-                                integrationType: n9.b.USER_INSTALL,
+                                integrationType: n3.b.USER_INSTALL,
                                 minUserInstallCommandCount: 1,
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
@@ -2816,9 +2816,9 @@ function lf(e) {
             );
         })({ query: n, context: t, fetches: !0, pageLimit: 5, entrypoint: l });
     o.useEffect(() => {
-        i && h === n3.e.FETCHED && x();
+        i && h === n9.e.FETCHED && x();
     }, [x, h, i]);
-    let N = null == h || h === n3.e.FETCHING,
+    let N = null == h || h === n9.e.FETCHING,
         E = o.useMemo(() => {
             let e = p.map((e) => ({ application: e, installOnDemand: !0 })),
                 t = new Set(

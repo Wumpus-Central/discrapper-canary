@@ -289,39 +289,39 @@ function x(e, t) {
 }
 var k = n(260273),
     F = n(219538),
-    B = n(158317),
-    V = n(26279);
-let H = { lastOrderUpdateRevision: 0 };
-var j = n(158032),
-    W = n(830382),
-    Y = n(708146),
-    K = n(558740),
-    $ = n(792996);
-let z = [P.__0.COMPLETED, P.__0.FAILED, P.__0.CANCELED],
-    X = {
+    B = n(811315),
+    V = n.n(B),
+    H = n(158317),
+    j = n(26279);
+let W = { lastOrderUpdateRevision: 0 };
+var Y = n(158032),
+    K = n(830382),
+    $ = n(708146),
+    z = n(558740),
+    X = n(792996);
+let q = [P.__0.COMPLETED, P.__0.FAILED, P.__0.CANCELED],
+    Q = {
         paymentAuthError: null,
         isAwaitingPaymentAuthentication: !1,
         awaitingPaymentId: null,
         paymentAuthWasCancelled: !1,
     };
-(V.u4.ORBS, V.u4.SPLIT_FIAT_ORBS);
-var q = n(155718),
-    Q = n(202613);
-function J(e) {
+(j.u4.ORBS, j.u4.SPLIT_FIAT_ORBS);
+var J = n(155718),
+    Z = n(202613);
+function ee(e) {
     return null == e ? null : e.taxInclusive ? e.total : e.total - e.tax;
 }
-function Z(e) {
+function et(e) {
     let { checkoutInvoicePreview: t, renewalInvoicePreview: n } = e,
-        i = J(t),
-        r = J(n);
+        i = ee(t),
+        r = ee(n);
     return 0 === i && null != r ? { subtotal: r, total: n?.total ?? null } : { subtotal: i, total: t?.total ?? null };
 }
-var ee = n(442467),
-    et = n(120700),
-    en = n(60498),
-    ei = n(705822),
-    er = n(811315),
-    ea = n.n(er),
+var en = n(442467),
+    ei = n(120700),
+    er = n(60498),
+    ea = n(705822),
     es = n(800471),
     el = n(600534),
     eo = n(113457),
@@ -453,48 +453,83 @@ function ef(e) {
                     e({ linkWalletEnabled: t });
                 },
             },
+            ...(function (e, t) {
+                let n = !1,
+                    i = !1,
+                    r = 0,
+                    a = new Map();
+                async function s(e) {
+                    let n = (r += 1),
+                        i = await (0, H.r$)(e),
+                        { order: s, storeServerOrder: l } = t();
+                    if (null == i || null == s || i.id !== s.id || i.revision < s.revision) return;
+                    let o = a.get(i.id);
+                    (i.revision === s.revision && null != o && o.revision === i.revision && n < o.fetchNumber) ||
+                        (null != i.checkout_context && a.set(i.id, { revision: i.revision, fetchNumber: n }), l(i));
+                }
+                return {
+                    ...W,
+                    handleOrderUpdate: (n) => {
+                        let { orderId: i, revision: r } = n,
+                            { order: a } = t();
+                        null != i &&
+                            null != r &&
+                            null != a &&
+                            a.id === i &&
+                            e((e) => (r > e.lastOrderUpdateRevision ? { lastOrderUpdateRevision: r } : e));
+                    },
+                    storeServerOrder: (e) => {
+                        let { order: n, setOrder: i, setOrderCheckoutContext: r } = t();
+                        null != n &&
+                            n.id === e.id &&
+                            (e.revision > n.revision
+                                ? i(e)
+                                : e.revision !== n.revision ||
+                                  null == e.checkout_context ||
+                                  V()(e.checkout_context, n.checkout_context) ||
+                                  r(e.checkout_context));
+                    },
+                    fetchAndStoreOrder: s,
+                    refreshCheckoutContext: async function e() {
+                        let { order: r } = t();
+                        if (null != r) {
+                            if (n) {
+                                i = !0;
+                                return;
+                            }
+                            n = !0;
+                            try {
+                                await s(r.id);
+                            } finally {
+                                n = !1;
+                            }
+                            i && ((i = !1), await e());
+                        }
+                    },
+                    getIsOrderLocked: () => {
+                        let { order: e, isOrderSyncing: n, isOrderSigning: i } = t();
+                        return null != e && (n || i);
+                    },
+                    getIsOrderSigningInProgress: () => {
+                        let { order: e } = t();
+                        return null != e && e.status === j.Re.SIGNING_IN_PROGRESS;
+                    },
+                    getIsOrderAwaitingSettlement: () => t().isOrderSigning && t().getIsOrderSigningInProgress(),
+                    getBlockingOrderConstraintReasonCode: () => {
+                        let { orderRecord: e, purchaseError: n } = t();
+                        if (null == e) return null;
+                        if (n instanceof H.FY) {
+                            let t = n.order;
+                            if (t.id === e.id && t.revision >= e.revision)
+                                return (0, o.GD)(t.status, t.unsatisfied_constraints ?? []);
+                        }
+                        return e.getBlockingConstraintReasonCode();
+                    },
+                    getMissingPreviewReasonCode: () => t().orderRecord?.getMissingPreviewReasonCode() ?? null,
+                };
+            })(e, i),
             ...{
-                ...H,
-                handleOrderUpdate: (t) => {
-                    let { orderId: n, revision: r } = t,
-                        { order: a } = i();
-                    null != n &&
-                        null != r &&
-                        null != a &&
-                        a.id === n &&
-                        e((e) => (r > e.lastOrderUpdateRevision ? { lastOrderUpdateRevision: r } : e));
-                },
-                storeNewerOrderRevision: (e) => {
-                    let { order: t, setOrder: n } = i();
-                    null != t && t.id === e.id && e.revision > t.revision && n(e);
-                },
-                fetchAndStoreNewerOrder: async (e) => {
-                    let t = await (0, B.r$)(e);
-                    null != t && i().storeNewerOrderRevision(t);
-                },
-                getIsOrderLocked: () => {
-                    let { order: e, isOrderSyncing: t, isOrderSigning: n } = i();
-                    return null != e && (t || n);
-                },
-                getIsOrderSigningInProgress: () => {
-                    let { order: e } = i();
-                    return null != e && e.status === V.Re.SIGNING_IN_PROGRESS;
-                },
-                getIsOrderAwaitingSettlement: () => i().isOrderSigning && i().getIsOrderSigningInProgress(),
-                getBlockingOrderConstraintReasonCode: () => {
-                    let { orderRecord: e, purchaseError: t } = i();
-                    if (null == e) return null;
-                    if (t instanceof B.FY) {
-                        let n = t.order;
-                        if (n.id === e.id && n.revision >= e.revision)
-                            return (0, o.GD)(n.status, n.unsatisfied_constraints ?? []);
-                    }
-                    return e.getBlockingConstraintReasonCode();
-                },
-                getMissingPreviewReasonCode: () => i().orderRecord?.getMissingPreviewReasonCode() ?? null,
-            },
-            ...{
-                ...X,
+                ...Q,
                 handlePaymentFailure: (t) => {
                     let { error: n, loadId: a } = t;
                     if (a !== i().contextMetadata.loadId) return;
@@ -512,10 +547,10 @@ function ef(e) {
                         s === r.tG.AUTHENTICATION_REQUIRED &&
                             (async function (e) {
                                 if (null == e) return;
-                                let t = K.w1.getPendingPaymentChallenge(),
-                                    { error: n } = await (0, K.ap)(e);
+                                let t = z.w1.getPendingPaymentChallenge(),
+                                    { error: n } = await (0, z.ap)(e);
                                 null != n &&
-                                    Y.r.report(
+                                    $.r.report(
                                         {
                                             site: "payment_authentication",
                                             extra: {
@@ -535,20 +570,20 @@ function ef(e) {
                 },
                 handlePaymentUpdate: (t) => {
                     let { payment: n } = t;
-                    if (i().isAwaitingPaymentAuthentication && n.id === i().awaitingPaymentId && z.includes(n.status)) {
+                    if (i().isAwaitingPaymentAuthentication && n.id === i().awaitingPaymentId && q.includes(n.status)) {
                         if (n.status === P.__0.FAILED) {
                             let t = n.metadata?.billing_error_code,
                                 i = t === r.tG.BILLING_INSUFFICIENT_FUNDS ? t : null;
                             e({
                                 isAwaitingPaymentAuthentication: !1,
                                 awaitingPaymentId: null,
-                                paymentAuthError: new r.Ay($.intl.string($.t.khEaRI), i),
+                                paymentAuthError: new r.Ay(X.intl.string(X.t.khEaRI), i),
                             });
                             return;
                         }
                         (e({ isAwaitingPaymentAuthentication: !1, awaitingPaymentId: null, paymentAuthError: null }),
-                            (0, j.ET)(),
-                            (0, W.T3)());
+                            (0, Y.ET)(),
+                            (0, K.T3)());
                     }
                 },
                 handlePaymentAuthenticationError: (t) => {
@@ -563,9 +598,9 @@ function ef(e) {
                         paymentAuthWasCancelled: !0,
                     });
                 },
-                resetPaymentAuthentication: () => e({ ...X }),
+                resetPaymentAuthentication: () => e({ ...Q }),
             },
-            ...(0, ei.e)(e, i),
+            ...(0, ea.e)(e, i),
             ...{
                 getPaymentOptionsDisplay: (e) => {
                     var t;
@@ -586,19 +621,19 @@ function ef(e) {
             {
                 getPaymentSourceNotices: () => {
                     let e = i().get("checkoutContext")?.payment_notices;
-                    return null == e ? E : e.filter((e) => e.subject_type === q.SV.PAYMENT_SOURCE);
+                    return null == e ? E : e.filter((e) => e.subject_type === J.SV.PAYMENT_SOURCE);
                 },
                 getDropdownPaymentSources: () => i().get("checkoutPaymentSources").filter(G),
                 getGiftCardWallet: () =>
                     i()
                         .get("checkoutPaymentSources")
-                        .find((e) => e.source instanceof Q.LQ) ?? null,
-                getWalletCoverageSubtotal: () => Z(i()).subtotal,
-                getWalletCoverageTotal: () => Z(i()).total,
+                        .find((e) => e.source instanceof Z.LQ) ?? null,
+                getWalletCoverageSubtotal: () => et(i()).subtotal,
+                getWalletCoverageTotal: () => et(i()).total,
                 getIsWalletCoverageLoading: () => {
                     let e = i();
                     return (
-                        0 === J(e.checkoutInvoicePreview) &&
+                        0 === ee(e.checkoutInvoicePreview) &&
                         (function (e) {
                             let {
                                 fetchRenewalInvoicePreviewRequest: t,
@@ -763,7 +798,7 @@ function ef(e) {
                         let t = i(e().selectedSkuId);
                         return null == t
                             ? null
-                            : ea()(t, n.premiumPlanOptions)
+                            : V()(t, n.premiumPlanOptions)
                               ? n.premiumPlanOptions
                               : ((n.premiumPlanOptions = t), t);
                     },
@@ -831,7 +866,7 @@ function ef(e) {
                             i = n();
                         if (null == t || null == i) return !1;
                         let { subscriptionPlanInvoiceItem: r } = (0, b.Sb)(t, i);
-                        return r?.discounts.some((e) => e.type === q.iS.QUANTITY_DISCOUNT) ?? !1;
+                        return r?.discounts.some((e) => e.type === J.iS.QUANTITY_DISCOUNT) ?? !1;
                     },
                     getHasQuantityDiscount: () => {
                         let { isGift: t, quantity: n, getInvoiceHasQuantityDiscount: i } = e();
@@ -889,7 +924,7 @@ function ef(e) {
                         o = s(),
                         d = a("primaryInvoicesError");
                     return (
-                        r === V.uH.DEV_STORYBOOK_CHECKOUT ||
+                        r === j.uH.DEV_STORYBOOK_CHECKOUT ||
                         null == n ||
                         !!o ||
                         null != d ||
@@ -927,7 +962,7 @@ function ef(e) {
                                 return !0;
                         }
                         if (
-                            ((r && !c) || a === et.C.INBOUND_PREMIUM_PROMOTION_CHECKOUT) &&
+                            ((r && !c) || a === ei.C.INBOUND_PREMIUM_PROMOTION_CHECKOUT) &&
                             (null == t || !t.canRedeemTrial())
                         )
                             return !0;
@@ -940,12 +975,12 @@ function ef(e) {
                         s = a("checkoutPaymentSources"),
                         l = null != r && s.some((e) => e.id === r && null != e.relocationCountry);
                     return null === r && t
-                        ? $.intl.string($.t.CpOiEO)
+                        ? X.intl.string(X.t.CpOiEO)
                         : l
-                          ? $.intl.string(en.default["7r4HPu"])
+                          ? X.intl.string(er.default["7r4HPu"])
                           : null != n
                             ? n
-                            : $.intl.string(en.default.BPzQj4);
+                            : X.intl.string(er.default.BPzQj4);
                 },
                 getCheckoutReviewButtonProps: (e) => {
                     let {
@@ -963,7 +998,7 @@ function ef(e) {
                         h = i().getBlockingOrderConstraintReasonCode(),
                         I = l?.text;
                     null == I &&
-                        (I = _ === P.VVm.SUBSCRIPTION ? $.intl.string($.t.YScQSF) : $.intl.string(en.default.BPzQj4));
+                        (I = _ === P.VVm.SUBSCRIPTION ? X.intl.string(X.t.YScQSF) : X.intl.string(er.default.BPzQj4));
                     let p = l?.variant,
                         m = u({ hasPaymentSources: a, tenantProvidedButtonText: I }),
                         g = {
@@ -978,7 +1013,7 @@ function ef(e) {
                     return null != h
                         ? {
                               ...g,
-                              tooltipText: (0, o.f$)(h, $.intl.string($.t["P/VP9v"])),
+                              tooltipText: (0, o.f$)(h, X.intl.string(X.t["P/VP9v"])),
                               disabled: !0,
                               onClick: void 0,
                               dataTestId: "submitButton",
@@ -986,7 +1021,7 @@ function ef(e) {
                         : r
                           ? {
                                 text: m,
-                                tooltipText: $.intl.string($.t.L7jbQV),
+                                tooltipText: X.intl.string(X.t.L7jbQV),
                                 type: "submit",
                                 dataTestId: "submitButton",
                                 loading: n,
@@ -996,7 +1031,7 @@ function ef(e) {
                           : c
                             ? {
                                   text: m,
-                                  tooltipText: $.intl.string($.t.cjA5tj),
+                                  tooltipText: X.intl.string(X.t.cjA5tj),
                                   variant: "active",
                                   type: "submit",
                                   dataTestId: "submitButton",
@@ -1005,7 +1040,7 @@ function ef(e) {
                             : t
                               ? {
                                     ...g,
-                                    ...(f ? { tooltipText: $.intl.string($.t.XdvBLS) } : {}),
+                                    ...(f ? { tooltipText: X.intl.string(X.t.XdvBLS) } : {}),
                                     disabled: !0,
                                     onClick: void 0,
                                     dataTestId: "submitButton",
@@ -1014,14 +1049,14 @@ function ef(e) {
                                 ? g
                                 : {
                                       ...g,
-                                      tooltipText: $.intl.string($.t.XdvBLS),
+                                      tooltipText: X.intl.string(X.t.XdvBLS),
                                       disabled: !0,
                                       onClick: void 0,
                                       dataTestId: "submitButton",
                                   };
                 },
             },
-            ...(0, ee.d)(e, i),
+            ...(0, en.d)(e, i),
             get: (e) => (null != A[e] ? A[e]() : null),
             contextMetadata: s,
             order: d,
@@ -1062,6 +1097,8 @@ function ef(e) {
                         }
                     );
                 }),
+            setOrderCheckoutContext: (t) =>
+                e((e) => (null != e.order ? { order: { ...e.order, checkout_context: t } } : {})),
             selectedSkuId: void 0,
             selectedPlanId: void 0,
             setSelectedSkuId: (t) =>
