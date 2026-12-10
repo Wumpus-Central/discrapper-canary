@@ -232,6 +232,11 @@
                         throw Error("WebSocket not open");
                     this.socket.send(JSON.stringify({ type: "builder_opened" }));
                 }
+                sendBuilderClosed() {
+                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
+                        throw Error("WebSocket not open");
+                    this.socket.send(JSON.stringify({ type: "builder_closed" }));
+                }
                 sendRestartSandbox() {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
                         throw Error("WebSocket not open");

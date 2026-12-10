@@ -1,6 +1,6 @@
 (n.d(t, {
-    Bn: () => eO,
-    Ay: () => eb,
+    Bn: () => eb,
+    Ay: () => eN,
     ensureConnection: () => ec,
     fu: () => eh,
     P6: () => eg,
@@ -32,9 +32,9 @@ var r = n(158390),
     m = n(463660),
     T = n(260498),
     O = n(51906),
-    N = n(233470),
-    b = n(962998),
-    C = n(991238),
+    b = n(233470),
+    C = n(962998),
+    N = n(991238),
     A = n(416473),
     R = n(525530),
     k = n(743082),
@@ -148,6 +148,7 @@ var D = n(649121),
     x = n(723702);
 let j = !1;
 (n(643210),
+    n(315780),
     n(209695),
     n(944142),
     n(782068),
@@ -187,6 +188,12 @@ function V(e, t, n) {
     for (let s of ((t.pendingSends = []), r)) (K(e, s), (0, d.Gu)(e, n));
 }
 let z = {
+        ...{
+            active_users(e, t) {
+                let { projectId: n } = t;
+                i.h.dispatch({ type: "CONJURE_ACTIVE_USERS_SET", projectId: n, userIds: e.user_ids });
+            },
+        },
         ...a.m,
         ...d.NW,
         ...h.eI,
@@ -195,8 +202,8 @@ let z = {
         ...g.jn,
         ...E.p,
         ...m.VY,
-        ...b.qy,
-        ...C.Wh,
+        ...C.qy,
+        ...N.Wh,
         ...A.Rd,
         ...R.ow,
         ...k.WO,
@@ -224,14 +231,14 @@ let z = {
                 (null != r &&
                     null != e.name &&
                     i.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: { ...r, name: e.name } }),
-                    (0, O.yO)((0, N._b)(n)));
+                    (0, O.yO)((0, b._b)(n)));
             },
             app_profile_updated(e, t) {
                 let { projectId: n } = t;
-                ((0, O.yO)((0, N._b)(n)), (0, O.yO)((0, N.U1)(n, void 0, (0, N.gg)())));
+                ((0, O.yO)((0, b._b)(n)), (0, O.yO)((0, b.U1)(n, void 0, (0, b.gg)())));
             },
         },
-        ...b.rS,
+        ...C.rS,
         ...{
             spend_limit(e, t) {
                 let { projectId: n } = t;
@@ -256,6 +263,7 @@ let z = {
         "preview_operation",
         "request_upstream_ticket",
         "host_approvals",
+        "active_users",
     ]),
     Z = new Set(["smart_context", "context_switch", "preview_add_bot_prompt"]);
 function ee(e, t, n) {
@@ -263,11 +271,11 @@ function ee(e, t, n) {
 }
 function et(e, t) {
     (t.heartbeat.stop(),
-    (0, b.Mz)(e, "Connection closed before the publish result arrived"),
+    (0, C.Mz)(e, "Connection closed before the publish result arrived"),
     (0, A.Fc)(e),
-    (0, C.yv)(e),
-    (0, b.BC)(e, "Connection closed before the draft arrived"),
-    (0, b.Nc)(e),
+    (0, N.yv)(e),
+    (0, C.BC)(e, "Connection closed before the draft arrived"),
+    (0, C.Nc)(e),
     (0, y.RP)(e),
     t.disposed)
         ? $(e, "closed")
@@ -284,7 +292,7 @@ function en(e) {
     if (null == n) {
         var s;
         let t = new P.u();
-        ((eE ??= setInterval(eT, 6e4)),
+        ((eE ??= setInterval(eO, 6e4)),
             (n = {
                 lastUsedAt: Date.now(),
                 ws: t,
@@ -308,6 +316,7 @@ function en(e) {
                 endedTurnIds: new Set(),
                 accessRefusedUserId: null,
                 builderAnnounced: !1,
+                builderClosedSupported: !1,
             }),
             G.set(e, n),
             (0, M.Sm)(e, n.ws),
@@ -328,6 +337,7 @@ function en(e) {
         (o.builderAnnounced = eS.has(e)),
         q.delete(e),
         (o.debugOnDemand = !1),
+        (o.builderClosedSupported = !1),
         (o.runningTurnId = void 0),
         o.endedTurnIds.clear(),
         (o.disposed = !1),
@@ -365,9 +375,10 @@ function en(e) {
                                         ((n.helloSeen = !0),
                                             (n.warmTemplateId = null),
                                             (n.debugOnDemand = !0 === r.debug_on_demand),
+                                            (n.builderClosedSupported = !0 === r.builder_closed),
                                             n.backoff.succeed(),
                                             !0 === r.heartbeat && n.heartbeat.start(),
-                                            eS.has(t) && em(n));
+                                            eS.has(t) ? em(n) : eT(n));
                                         return;
                                     case "preview_bot_ready":
                                         (i.h.dispatch({ type: "CONJURE_PREVIEW_BOT_READY", projectId: t }),
@@ -451,7 +462,7 @@ function en(e) {
                                     case "step": {
                                         !(function (e, t) {
                                             let { projectId: n } = t;
-                                            if (("error" === e.kind && (0, b.Nc)(n), "turn_result" === e.kind)) {
+                                            if (("error" === e.kind && (0, C.Nc)(n), "turn_result" === e.kind)) {
                                                 ((0, w.hV)(n, e),
                                                     "deployed" === e.result &&
                                                         i.h.dispatch({
@@ -504,12 +515,12 @@ function en(e) {
                     V(e, t, s instanceof Error ? s.message : "ws open failed"),
                     (t.pendingModelSettings = null),
                     (t.pendingTemplatePrep = null),
-                    (0, b.Mz)(e, "Connection failed before the publish result arrived"),
+                    (0, C.Mz)(e, "Connection failed before the publish result arrived"),
                     (0, A.Fc)(e),
-                    (0, C.yv)(e),
-                    (0, C.OB)(e, s),
-                    (0, b.BC)(e, "Connection failed before the draft arrived"),
-                    (0, b.Nc)(e),
+                    (0, N.yv)(e),
+                    (0, N.OB)(e, s),
+                    (0, C.BC)(e, "Connection failed before the draft arrived"),
+                    (0, C.Nc)(e),
                     (0, w.Hy)(e, {
                         location: "connection",
                         code: w.xf.WS_OPEN_FAILED,
@@ -546,11 +557,11 @@ function el(e) {
         ((n.disposed = !0),
         n.backoff.cancel(),
         n.heartbeat.stop(),
-        (0, b.Mz)(e, "Connection closed before the publish result arrived"),
+        (0, C.Mz)(e, "Connection closed before the publish result arrived"),
         (0, A.Fc)(e),
-        (0, C.yv)(e),
-        (0, b.BC)(e, "Connection closed before the draft arrived"),
-        (0, b.Nc)(e),
+        (0, N.yv)(e),
+        (0, C.BC)(e, "Connection closed before the draft arrived"),
+        (0, C.Nc)(e),
         n.ws.close(),
         G.delete(e),
         (0, M.ng)(e),
@@ -667,7 +678,7 @@ function ey(e) {
             let t = (eS.get(e) ?? 1) - 1;
             t > 0 ? eS.set(e, t) : eS.delete(e);
             let n = G.get(e);
-            null != n && (n.lastUsedAt = Date.now());
+            null != n && ((n.lastUsedAt = Date.now()), t <= 0 && eT(n));
         }
     );
 }
@@ -681,18 +692,28 @@ function em(e) {
         }
     }
 }
-function eT() {
+function eT(e) {
+    if (e.builderAnnounced && e.builderClosedSupported) {
+        e.builderAnnounced = !1;
+        try {
+            e.ws.sendBuilderClosed();
+        } catch (e) {
+            console.error("[conjure] builder closed send failed", e);
+        }
+    }
+}
+function eO() {
     let e = Date.now();
     for (let [t, n] of Array.from(G))
-        eS.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, b.JP)(t) || c.A.isThinking(t)
+        eS.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, C.JP)(t) || c.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && el(t);
     0 === G.size && null != eE && (clearInterval(eE), (eE = null));
 }
-function eO(e) {
+function eb(e) {
     el(e);
 }
-class eN extends s.Ay.Store {
+class eC extends s.Ay.Store {
     initialize() {
         this.waitFor(c.A, p.A, T.Ay, l.default);
     }
@@ -706,7 +727,7 @@ class eN extends s.Ay.Store {
         return ea(G.get(e), t);
     }
 }
-let eb = new eN(i.h, {
+let eN = new eC(i.h, {
     APP_STATE_UPDATE: function (e) {
         let { state: t } = e;
         return ("active" === t && er(), !1);
