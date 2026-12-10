@@ -231,7 +231,7 @@ class es extends r.PureComponent {
         null != a &&
             (i !== t.query
                 ? a.scrollTo({ to: 0 })
-                : n && r >= 0 && a.scrollToIndex({ section: 0, row: r, padding: 10 }));
+                : n && r >= 0 && a.scrollToIndex({ section: 0, row: r, padding: this.props.twoLineRows ? 14 : 10 }));
     }
     close() {
         (0, o.jD)();
@@ -1234,7 +1234,7 @@ class es extends r.PureComponent {
                 ref: this.scrollerRef,
                 sectionHeight: 0,
                 rowHeight: this.props.twoLineRows ? this.getTwoLineRowHeight : 34,
-                paddingBottom: this.props.twoLineRows ? 4 : 10,
+                paddingBottom: this.props.twoLineRows ? 14 : 10,
                 sections: [t.length],
                 className: q.XG,
                 renderRow: this.renderRow,
@@ -1249,7 +1249,7 @@ class es extends r.PureComponent {
     getRowId(e) {
         return `quick-switcher-${this._listId}-item-${e}`;
     }
-    getTwoLineRowHeight = (e, t) => (this.props.results[t]?.type !== N.rD.HEADER ? 52 : 0 === t ? 22 : 34);
+    getTwoLineRowHeight = (e, t) => (this.props.results[t]?.type !== N.rD.HEADER ? 50 : 0 === t ? 22 : 32);
     renderRow = (e) => {
         let { row: t } = e,
             n = this.props.results[t],

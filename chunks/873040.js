@@ -20,29 +20,30 @@ var r = n(503698),
     T = n(734057),
     S = n(458294),
     N = n(71393),
-    C = n(290863),
-    O = n(217366),
-    R = n(994500),
-    y = n(287809),
-    L = n(607567),
-    b = n(147036),
-    D = n(427262),
-    v = n(320264),
-    P = n(652215),
-    M = n(792996),
-    U = n(100440);
-function w(e) {
+    C = n(576705),
+    O = n(290863),
+    R = n(217366),
+    y = n(994500),
+    L = n(287809),
+    b = n(607567),
+    D = n(147036),
+    v = n(427262),
+    P = n(320264),
+    M = n(652215),
+    U = n(792996),
+    w = n(100440);
+function G(e) {
     let { Icon: t } = e;
     return (0, i.jsx)("div", {
-        className: U.Vq,
+        className: w.Vq,
         children: null != t ? (0, i.jsx)(t, { size: "sm", color: "currentColor" }) : null,
     });
 }
-function G(e) {
-    let { guild: t } = e;
-    return (0, i.jsx)(m.Ay, { tabIndex: -1, guild: t, size: m.Ay.Sizes.SMALL, className: U.$f, active: !0 });
-}
 function x(e) {
+    let { guild: t } = e;
+    return (0, i.jsx)(m.Ay, { tabIndex: -1, guild: t, size: m.Ay.Sizes.SMALL, className: w.$f, active: !0 });
+}
+function k(e) {
     let {
         icon: t,
         TitleIcon: n,
@@ -55,22 +56,22 @@ function x(e) {
         ariaLabel: A,
         ...f
     } = e;
-    return (0, i.jsx)(v.Q7, {
+    return (0, i.jsx)(P.Q7, {
         ...f,
-        className: a()(U.Ke, f.className),
+        className: a()(w.Ke, f.className),
         "aria-label": A,
         children: (0, i.jsxs)("div", {
-            className: U.nM,
+            className: w.nM,
             "aria-hidden": null != A || void 0,
             children: [
-                (0, i.jsx)("div", { className: U.Kk, children: t }),
+                (0, i.jsx)("div", { className: w.Kk, children: t }),
                 (0, i.jsxs)("div", {
-                    className: U.Qq,
+                    className: w.Qq,
                     children: [
                         (0, i.jsxs)("div", {
-                            className: a()(U.DD, { [U.Yy]: c || u > 0 }),
+                            className: a()(w.DD, { [w.Yy]: c || u > 0 }),
                             children: [
-                                null != n && (0, i.jsx)(n, { size: "xs", color: "currentColor", className: U.gr }),
+                                null != n && (0, i.jsx)(n, { size: "xs", color: "currentColor", className: w.gr }),
                                 (0, i.jsx)(o.E, {
                                     variant: "body-md/medium",
                                     color: "none",
@@ -90,7 +91,7 @@ function x(e) {
                 }),
                 (u > 0 || null != E) &&
                     (0, i.jsxs)("div", {
-                        className: U.ZY,
+                        className: w.ZY,
                         children: [
                             E,
                             u > 0 &&
@@ -104,120 +105,138 @@ function x(e) {
         }),
     });
 }
-function k(e) {
+function F(e) {
     let { channel: t, trackReadState: n, maxCallAvatars: r, ...a } = e,
-        { guild: l, parent: o } = (0, s.cf)(
-            [N.A, T.A],
-            () => ({ guild: N.A.getGuild(t.guild_id), parent: t.isThread() ? T.A.getChannel(t.parent_id) : null }),
+        {
+            guild: l,
+            parent: o,
+            category: d,
+        } = (0, s.cf)(
+            [N.A, T.A, C.A],
+            () => {
+                let e = T.A.getChannel(t.parent_id),
+                    n = t.isThread() ? T.A.getChannel(e?.parent_id) : e;
+                return {
+                    guild: N.A.getGuild(t.guild_id),
+                    parent: t.isThread() ? e : null,
+                    category: n?.isCategory() && !n.isObfuscated() && C.A.can(M.xBc.VIEW_CHANNEL, n) ? n : null,
+                };
+            },
             [t],
         ),
         {
-            unread: d,
-            mentions: c,
-            isMentionLowImportance: u,
+            unread: c,
+            mentions: u,
+            isMentionLowImportance: _,
         } = (0, s.cf)(
-            [O.Ay],
+            [R.Ay],
             () =>
                 n
                     ? {
-                          unread: O.Ay.hasUnread(t.id),
-                          mentions: O.Ay.getMentionCount(t.id),
-                          isMentionLowImportance: O.Ay.getIsMentionLowImportance(t.id),
+                          unread: R.Ay.hasUnread(t.id),
+                          mentions: R.Ay.getMentionCount(t.id),
+                          isMentionLowImportance: R.Ay.getIsMentionLowImportance(t.id),
                       }
                     : { unread: !1, mentions: 0, isMentionLowImportance: !1 },
             [t, n],
         ),
-        _ = (0, s.bG)([L.Ay], () => (null != r ? L.Ay.getVoiceStates(t.guild_id)[t.id] : void 0), [t, r]),
-        E = (0, f.gU)(t),
-        h = (0, A.m1)(t, y.default, R.A),
-        I = null != o ? (0, A.m1)(o, y.default, R.A) : null;
-    return (0, i.jsx)(x, {
+        E = (0, s.bG)([b.Ay], () => (null != r ? b.Ay.getVoiceStates(t.guild_id)[t.id] : void 0), [t, r]),
+        h = (0, f.gU)(t),
+        I = (0, A.m1)(t, L.default, y.A),
+        p = null != o ? (0, A.m1)(o, L.default, y.A) : null,
+        m = null != d ? (0, A.m1)(d, L.default, y.A).trim() : "",
+        S = null != l && "" !== m ? `${l.name} \xb7 ${m}` : l?.name,
+        O = null != p && null != S ? `${S} \u{203A} ${p}` : S,
+        v = [U.intl.formatToPlainString(U.t["Vw/da+"], { name: I, type: (0, D.Jg)(t), guild: l?.name }), m, p]
+            .filter((e) => null != e && "" !== e)
+            .join(", ");
+    return (0, i.jsx)(k, {
         ...a,
-        icon: null != l ? (0, i.jsx)(G, { guild: l }) : (0, i.jsx)(w, { Icon: E }),
-        TitleIcon: E,
-        title: h,
-        subtitle: null != I && null != l ? `${l.name} \u{203A} ${I}` : l?.name,
-        unread: d,
-        mentions: c,
-        isMentionLowImportance: u,
+        icon: null != l ? (0, i.jsx)(x, { guild: l }) : (0, i.jsx)(G, { Icon: h }),
+        TitleIcon: h,
+        title: I,
+        subtitle: O,
+        unread: c,
+        mentions: u,
+        isMentionLowImportance: _,
         trailing:
-            null != r && null != _ && _.length > 0
+            null != r && null != E && E.length > 0
                 ? (0, i.jsx)(g.A, {
                       guildId: t.guild_id,
-                      users: _.map((e) => {
+                      users: E.map((e) => {
                           let { user: t } = e;
                           return { user: t };
                       }),
                       max: r,
                   })
                 : void 0,
-        ariaLabel: M.intl.formatToPlainString(M.t["Vw/da+"], { name: h, type: (0, b.Jg)(t), guild: l?.name }),
-    });
-}
-function F(e) {
-    let { guild: t, ...n } = e,
-        r = (0, s.bG)([S.default], () => S.default.hasUnread(t.id), [t]);
-    return (0, i.jsx)(x, {
-        ...n,
-        icon: (0, i.jsx)(G, { guild: t }),
-        title: t.name,
-        subtitle: M.intl.string(M.t["5qyruI"]),
-        unread: r,
-        ariaLabel: M.intl.formatToPlainString(M.t.WVq3Lr, { name: t.name }),
+        ariaLabel: v,
     });
 }
 function B(e) {
+    let { guild: t, ...n } = e,
+        r = (0, s.bG)([S.default], () => S.default.hasUnread(t.id), [t]);
+    return (0, i.jsx)(k, {
+        ...n,
+        icon: (0, i.jsx)(x, { guild: t }),
+        title: t.name,
+        subtitle: U.intl.string(U.t["5qyruI"]),
+        unread: r,
+        ariaLabel: U.intl.formatToPlainString(U.t.WVq3Lr, { name: t.name }),
+    });
+}
+function V(e) {
     let { channel: t, ...n } = e,
         { mentions: r, isAnyoneOnline: a } = (0, s.cf)(
-            [O.Ay, C.A],
+            [R.Ay, O.A],
             () => {
-                let e = C.A.getState().statuses;
+                let e = O.A.getState().statuses;
                 return {
-                    mentions: O.Ay.getMentionCount(t.id),
-                    isAnyoneOnline: t.recipients?.some((t) => e[t] === P.clD.ONLINE) ?? !1,
+                    mentions: R.Ay.getMentionCount(t.id),
+                    isAnyoneOnline: t.recipients?.some((t) => e[t] === M.clD.ONLINE) ?? !1,
                 };
             },
             [t],
         ),
-        l = (0, A.m1)(t, y.default, R.A);
-    return (0, i.jsx)(x, {
+        l = (0, A.m1)(t, L.default, y.A);
+    return (0, i.jsx)(k, {
         ...n,
         icon: (0, i.jsx)(c.eu, {
             src: (0, E.Y)(t),
             size: u._3.SIZE_32,
-            status: a ? P.clD.ONLINE : null,
+            status: a ? M.clD.ONLINE : null,
             "aria-hidden": !0,
         }),
         title: l,
-        subtitle: M.intl.formatToPlainString(M.t.CxSA5N, { members: (t.recipients?.length ?? 0) + 1 }),
+        subtitle: U.intl.formatToPlainString(U.t.CxSA5N, { members: (t.recipients?.length ?? 0) + 1 }),
         mentions: r,
         ariaLabel:
             r > 0
-                ? M.intl.formatToPlainString(M.t.LYdVfN, { name: l, mentions: r })
-                : M.intl.formatToPlainString(M.t.lLSbno, { name: l }),
+                ? U.intl.formatToPlainString(U.t.LYdVfN, { name: l, mentions: r })
+                : U.intl.formatToPlainString(U.t.lLSbno, { name: l }),
     });
 }
-function V(e) {
+function H(e) {
     let { user: t, comparator: n, ...r } = e,
         {
             mentions: a,
             status: l,
             isMobile: o,
         } = (0, s.cf)(
-            [T.A, O.Ay, C.A],
+            [T.A, R.Ay, O.A],
             () => {
                 let e = T.A.getDMFromUserId(t.id);
                 return {
-                    mentions: null != e ? O.Ay.getMentionCount(e) : 0,
-                    status: C.A.getStatus(t.id),
-                    isMobile: C.A.isMobileOnline(t.id),
+                    mentions: null != e ? R.Ay.getMentionCount(e) : 0,
+                    status: O.A.getStatus(t.id),
+                    isMobile: O.A.isMobileOnline(t.id),
                 };
             },
             [t],
         ),
-        d = (0, v.M2)(t, n),
-        _ = D.Ay.getUserTag(t);
-    return (0, i.jsx)(x, {
+        d = (0, P.M2)(t, n),
+        _ = v.Ay.getUserTag(t);
+    return (0, i.jsx)(k, {
         ...r,
         icon: (0, i.jsx)(c.eu, {
             src: t.getAvatarURL(void 0, (0, u.FT)(u._3.SIZE_32)),
@@ -231,27 +250,27 @@ function V(e) {
         mentions: a,
         ariaLabel:
             a > 0
-                ? M.intl.formatToPlainString(M.t["6b9UrR"], { name: d, id: _, mentions: a })
-                : M.intl.formatToPlainString(M.t.GWYOAY, { name: d, id: _ }),
-    });
-}
-function H(e) {
-    let { game: t, ...n } = e;
-    return (0, i.jsx)(x, {
-        ...n,
-        icon: (0, i.jsx)(I.A, { game: t, iconClassName: U.Gt, withBackground: !0 }),
-        title: t.name,
-        subtitle: M.intl.string(M.t["9CHfCO"]),
-        trailing: (0, i.jsx)(p.A, { platforms: t.platformAvailability }),
+                ? U.intl.formatToPlainString(U.t["6b9UrR"], { name: d, id: _, mentions: a })
+                : U.intl.formatToPlainString(U.t.GWYOAY, { name: d, id: _ }),
     });
 }
 function j(e) {
-    let { application: t, ...n } = e;
-    return (0, i.jsx)(x, { ...n, icon: (0, i.jsx)(h.A, { tabIndex: -1, game: t, size: U.Gt }), title: t.name });
+    let { game: t, ...n } = e;
+    return (0, i.jsx)(k, {
+        ...n,
+        icon: (0, i.jsx)(I.A, { game: t, iconClassName: w.Gt, withBackground: !0 }),
+        title: t.name,
+        subtitle: U.intl.string(U.t["9CHfCO"]),
+        trailing: (0, i.jsx)(p.A, { platforms: t.platformAvailability }),
+    });
 }
 function W(e) {
+    let { application: t, ...n } = e;
+    return (0, i.jsx)(k, { ...n, icon: (0, i.jsx)(h.A, { tabIndex: -1, game: t, size: w.Gt }), title: t.name });
+}
+function Y(e) {
     let { display: t, ...n } = e;
-    return (0, i.jsx)(x, { ...n, icon: (0, i.jsx)(w, { Icon: t.Icon }), title: t.label });
+    return (0, i.jsx)(k, { ...n, icon: (0, i.jsx)(G, { Icon: t.Icon }), title: t.label });
 }
 n.d(
     t,
@@ -261,23 +280,23 @@ n.d(
             let { result: t, maxCallAvatars: n = 4, ...r } = e;
             switch (t.type) {
                 case _.rD.TEXT_CHANNEL:
-                    return (0, i.jsx)(k, { ...r, channel: t.record, trackReadState: !0 });
+                    return (0, i.jsx)(F, { ...r, channel: t.record, trackReadState: !0 });
                 case _.rD.VOICE_CHANNEL:
-                    return (0, i.jsx)(k, { ...r, channel: t.record, trackReadState: !1, maxCallAvatars: n });
+                    return (0, i.jsx)(F, { ...r, channel: t.record, trackReadState: !1, maxCallAvatars: n });
                 case _.rD.GUILD:
-                    return (0, i.jsx)(F, { ...r, guild: t.record });
+                    return (0, i.jsx)(B, { ...r, guild: t.record });
                 case _.rD.GROUP_DM:
-                    return (0, i.jsx)(B, { ...r, channel: t.record });
+                    return (0, i.jsx)(V, { ...r, channel: t.record });
                 case _.rD.USER:
-                    return (0, i.jsx)(V, { ...r, user: t.record, comparator: t.comparator });
+                    return (0, i.jsx)(H, { ...r, user: t.record, comparator: t.comparator });
                 case _.rD.GAME_PROFILE:
-                    return (0, i.jsx)(H, { ...r, game: t.record });
+                    return (0, i.jsx)(j, { ...r, game: t.record });
                 case _.rD.APPLICATION:
-                    return (0, i.jsx)(j, { ...r, application: t.record });
+                    return (0, i.jsx)(W, { ...r, application: t.record });
                 case _.rD.LINK:
-                    return (0, i.jsx)(W, { ...r, display: (0, v.Jv)(t.record) });
+                    return (0, i.jsx)(Y, { ...r, display: (0, P.Jv)(t.record) });
                 case _.rD.IN_APP_NAVIGATION:
-                    return (0, i.jsx)(W, { ...r, display: (0, v.TT)(t.record) });
+                    return (0, i.jsx)(Y, { ...r, display: (0, P.TT)(t.record) });
                 default:
                     return null;
             }
