@@ -10,17 +10,18 @@ var i = n(477900),
     m = n(71393),
     f = n(400041),
     h = n(974504),
-    g = n(377912),
-    E = n(753670),
-    p = n(792996),
-    I = n(492479);
-function A(e) {
+    g = n(803246),
+    E = n(377912),
+    p = n(753670),
+    I = n(792996),
+    A = n(492479);
+function y(e) {
     if ((0, u.Xw)(e) || !(0, u.FD)(e)) {
         let t = m.A.getGuild(e.guild_id);
         return null == t
             ? { title: null, graphic: null }
             : {
-                  title: p.intl.format(p.t.cZOkbs, { source: t.name }),
+                  title: I.intl.format(I.t.cZOkbs, { source: t.name }),
                   graphic: (0, i.jsx)(f.A, { guild: t, size: 32, shouldAnimate: !1 }),
               };
     }
@@ -28,40 +29,40 @@ function A(e) {
     return null == t
         ? { title: null, graphic: null }
         : {
-              title: p.intl.format(p.t.cZOkbs, { source: t.name }),
+              title: I.intl.format(I.t.cZOkbs, { source: t.name }),
               graphic: (0, i.jsx)(d.A, { size: 32, sticker: (0, u.Id)(t), disableAnimation: !0 }),
           };
 }
-let y = l.memo(function (e) {
+let x = l.memo(function (e) {
     let { stickersGrid: t, channel: n, currentUser: l, className: a } = e,
         u = r.bM.useStore((e) => e.inspectedExpressionPosition),
-        m = null == u.source ? null : (t[u.rowIndex]?.[u.columnIndex] ?? null),
-        { item: f, isClosing: p } = (0, g.A)(m),
-        y = f?.type === c.op.STICKER ? f.sticker : null,
-        x = (0, E.A)(y);
+        m = (0, g.I)(u) ? (t[u.rowIndex]?.[u.columnIndex] ?? null) : null,
+        { item: f, isClosing: I } = (0, E.A)(m),
+        x = f?.type === c.op.STICKER ? f.sticker : null,
+        _ = (0, p.A)(x);
     if (null == f) return null;
     if (f.type === c.op.CREATE_STICKER)
         return (0, i.jsx)(h.A, {
             className: a,
-            isClosing: p,
+            isClosing: I,
             graphicPrimary: (0, i.jsx)("div", {
-                className: I.P,
-                children: (0, i.jsx)(s.PlusSmallIcon, { size: "md", color: "currentColor", className: I.K }),
+                className: A.P,
+                children: (0, i.jsx)(s.PlusSmallIcon, { size: "md", color: "currentColor", className: A.K }),
             }),
             titlePrimary: f.name,
         });
-    if (null == y) return null;
-    let { graphic: _, title: j } = A(y),
-        C = (0, o.W$)(y, l, n) !== o.Ux.SENDABLE;
+    if (null == x) return null;
+    let { graphic: j, title: C } = y(x),
+        N = (0, o.W$)(x, l, n) !== o.Ux.SENDABLE;
     return (0, i.jsx)(h.A, {
         className: a,
-        isClosing: p,
-        graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: y, disableAnimation: !0 }),
-        graphicSecondary: _,
-        titlePrimary: y.name,
-        titleSecondary: j,
-        isLocked: C,
-        glowColors: x,
+        isClosing: I,
+        graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: x, disableAnimation: !0 }),
+        graphicSecondary: j,
+        titlePrimary: x.name,
+        titleSecondary: C,
+        isLocked: N,
+        glowColors: _,
     });
 });
-n.d(t, {}, { A: y, s: A });
+n.d(t, {}, { A: x, s: y });

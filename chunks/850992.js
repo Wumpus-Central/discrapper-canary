@@ -1,7 +1,8 @@
 var i = n(537812),
     r = n(882035),
-    a = n(121894);
-let s = Object.freeze({
+    a = n(121894),
+    s = n(60587);
+let l = Object.freeze({
     inspectedExpressionPosition: { rowIndex: 0, columnIndex: 0 },
     hasInteracted: !1,
     activeCategoryIndex: 0,
@@ -9,8 +10,8 @@ let s = Object.freeze({
     bottomPosition: null,
     analyticsId: null,
 });
-function l() {
-    let e = (0, r.h)()((0, i.eh)((e) => s));
+function o() {
+    let e = (0, r.h)()((0, i.eh)((e) => l));
     function t() {
         return e.getState();
     }
@@ -28,6 +29,11 @@ function l() {
                 }),
             );
         },
+        setInitialExpressionPosition: function () {
+            (0, a.r)(() =>
+                e.setState({ inspectedExpressionPosition: { rowIndex: 0, columnIndex: 0, source: s.t.INITIAL_FOCUS } }),
+            );
+        },
         setActiveCategoryIndex: function (t) {
             (0, a.r)(() => e.setState({ activeCategoryIndex: t }));
         },
@@ -35,7 +41,7 @@ function l() {
             (0, a.r)(() => e.setState({ searchPlaceholder: t }));
         },
         resetStoreState: function () {
-            (0, a.r)(() => e.setState(s));
+            (0, a.r)(() => e.setState(l));
         },
         setBottomPosition: function (t) {
             (0, a.r)(() => e.setState({ bottomPosition: t }));
@@ -48,8 +54,8 @@ function l() {
         },
     };
 }
-let o = l(),
-    d = l(),
-    c = l(),
-    u = l();
-n.d(t, {}, { LS: u, LW: c, Om: o, bM: d });
+let d = o(),
+    c = o(),
+    u = o(),
+    _ = o();
+n.d(t, {}, { LS: _, LW: u, Om: d, bM: c });

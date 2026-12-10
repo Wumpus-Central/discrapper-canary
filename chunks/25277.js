@@ -37,6 +37,19 @@ class i extends s.Component {
                 null != l && null != t && (e.preventDefault(), e.stopPropagation(), t(l, { shiftKey: e.shiftKey }));
         }
     };
+    focusFirst() {
+        let { getItemGrid: e, onFocus: t } = this.props;
+        if (null != this.state.focusedColumn) return !0;
+        let l = e();
+        return (
+            null != l?.[0]?.[0] &&
+            (this.setState({ focusedColumn: 0, focusedRow: 0 }, () => {
+                let e = this.calculateFocusedItem();
+                null != e && t?.(e);
+            }),
+            !0)
+        );
+    }
     focusNext(e) {
         let { getItemGrid: t, onFocus: l } = this.props,
             { focusedColumn: s, focusedRow: n } = this.state;

@@ -522,7 +522,8 @@ let e1 = i.memo(function (e) {
                         let { default: e } = await Promise.all([
                             n.e(796662),
                             n.e(25343),
-                            n.e(592e3),
+                            n.e(225307),
+                            n.e(683426),
                             n.e(524434),
                             n.e(933947),
                             n.e(769281),
