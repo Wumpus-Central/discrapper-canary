@@ -148,38 +148,39 @@ function R(e) {
             !(function (e) {
                 let {
                         giftCardWallet: t,
-                        isWalletBalanceLoaded: n,
-                        walletCoversSubtotal: l,
-                        isGiftCardCreditsChecked: a,
-                        subscriptionPaymentSourceId: s,
-                        handleGiftCardCreditsToggle: o,
-                        pendingGiftCardWalletSelection: c,
-                        setPendingGiftCardWalletSelection: d,
+                        isSplitPaymentMode: n,
+                        isWalletBalanceLoaded: l,
+                        walletCoversSubtotal: a,
+                        isGiftCardCreditsChecked: s,
+                        subscriptionPaymentSourceId: o,
+                        handleGiftCardCreditsToggle: c,
+                        pendingGiftCardWalletSelection: d,
+                        setPendingGiftCardWalletSelection: m,
                     } = e,
-                    m = (0, r.bG)([u.A], () => null != t && u.A.getIsFetching(t.id), [t]),
-                    p = i.useRef(!1);
+                    p = (0, r.bG)([u.A], () => null != t && u.A.getIsFetching(t.id), [t]),
+                    h = i.useRef(!1);
                 i.useEffect(() => {
-                    if (!c) {
-                        p.current = !1;
+                    if (!d) {
+                        h.current = !1;
                         return;
                     }
-                    if (null != t) {
-                        if (m) {
-                            p.current = !0;
-                            return;
-                        }
-                        if (n) {
-                            if ((null != s && s !== t.id) || a) return void d(!1);
-                            if (l) {
-                                (o(!0), d(!1));
-                                return;
-                            }
-                            p.current && d(!1);
-                        }
+                    if (null == t) return;
+                    if (p) {
+                        h.current = !0;
+                        return;
                     }
-                }, [c, t, m, n, l, a, s, o, d]);
+                    if (!l) return;
+                    let e = null == o || o === t.id;
+                    if (n || !e || s) return void m(!1);
+                    if (a) {
+                        (c(!0), m(!1));
+                        return;
+                    }
+                    h.current && m(!1);
+                }, [d, t, p, l, a, s, o, n, c, m]);
             })({
                 giftCardWallet: v,
+                isSplitPaymentMode: T,
                 isWalletBalanceLoaded: x,
                 walletCoversSubtotal: I,
                 isGiftCardCreditsChecked: P,

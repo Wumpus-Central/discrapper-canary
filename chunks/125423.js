@@ -617,11 +617,15 @@ function ef(e) {
                 },
                 getIsSplitPaymentMode: (e) => {
                     let { giftCardsEnabled: t } = e,
-                        n = i(),
-                        r =
-                            n.checkoutInvoicePreview?.applyWalletBalance ??
-                            n.order?.billing_facet?.apply_wallet_balance;
-                    return t && null != n.getGiftCardWallet() && null != r;
+                        n = i();
+                    return t && null != n.getGiftCardWallet() && n.getAppliesWalletBalanceSeparately();
+                },
+                getAppliesWalletBalanceSeparately: () => {
+                    let e = i();
+                    return (
+                        null !=
+                        (e.checkoutInvoicePreview?.applyWalletBalance ?? e.order?.billing_facet?.apply_wallet_balance)
+                    );
                 },
                 getEffectivePaymentSourceId: (e) => {
                     let { isSplitPaymentMode: t } = e,
