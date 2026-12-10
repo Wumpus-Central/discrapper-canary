@@ -204,6 +204,17 @@ n.d(
             return t === u.g$.BROWSER ? r()(e) : _[e];
         },
         _$: m,
+        c9: function (e) {
+            if (!Array.isArray(e)) return e;
+            let t = null;
+            for (let n = 0; n < e.length; n++) {
+                let i = e[n];
+                Array.isArray(i) &&
+                    i[0] === u.zY.KEYBOARD_MODIFIER_KEY &&
+                    (((t ??= e.slice())[n] = [...i]), (t[n][0] = u.zY.KEYBOARD_KEY));
+            }
+            return t ?? e;
+        },
         dI: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
                 i = R(e);

@@ -297,7 +297,7 @@ let Q = {},
                                 K({
                                     action: T.hCu.PUSH_TO_TALK,
                                     enabled: !0,
-                                    shortcut: t,
+                                    shortcut: (0, m.c9)(t),
                                     managed: !0,
                                     params: {},
                                     context: n,
@@ -305,7 +305,13 @@ let Q = {},
                             );
                         else {
                             if (null == t) return e || !1;
-                            z({ keybind: { ...i, shortcut: "string" == typeof t ? (0, m.OH)(t) : t, context: n } });
+                            z({
+                                keybind: {
+                                    ...i,
+                                    shortcut: (0, m.c9)("string" == typeof t ? (0, m.OH)(t) : t),
+                                    context: n,
+                                },
+                            });
                         }
                         return !0;
                     },
@@ -405,7 +411,14 @@ class ee extends l.Ay.DeviceSettingsStore {
             ),
     ];
     initialize(e) {
-        (__OVERLAY__ || this.waitFor(A.Ay, g.default), (v = e ?? {}));
+        __OVERLAY__ || this.waitFor(A.Ay, g.default);
+        let t = !1;
+        for (let [n, i] of Object.entries((v = e ?? {}))) {
+            if (!Array.isArray(i?.shortcut)) continue;
+            let e = (0, m.c9)(i.shortcut);
+            e !== i.shortcut && ((v[n] = { ...i, shortcut: e }), (t = !0));
+        }
+        return t;
     }
     getUserAgnosticState() {
         return v;
