@@ -98,6 +98,15 @@
     padding: 16px
 }
 
+.animatedPreview_cO774m {
+    background: var(--background-base-lowest);
+    box-sizing: border-box
+}
+
+.previewList_cO774m .questPreviewArtwork_cO774m {
+    inset-inline-end: var(--custom-quest-art-inset, 0)
+}
+
 .yamlBlock_cO774m {
     background-color: var(--background-surface-high);
     border-radius: 4px;
@@ -122,4 +131,71 @@
     width: 12px
 }
 
-/*# sourceMappingURL=059ceba95a01fd2e.css.map*/
+.preview_BBCFsr {
+    background: var(--background-base-lowest);
+    border-radius: calc(var(--radius-sm)*var(--custom-preview-scale, 1));
+    isolation: isolate;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.animation_BBCFsr {
+    inset: 0
+}
+
+.animation_BBCFsr,
+.row_BBCFsr {
+    position: absolute
+}
+
+.row_BBCFsr {
+    align-items: center;
+    box-sizing: border-box;
+    color: var(--text-muted);
+    display: flex;
+    gap: var(--space-8);
+    height: var(--custom-preview-height);
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    justify-content: space-between;
+    padding-inline: var(--space-8) var(--space-16);
+    pointer-events: none;
+    transform: scale(var(--custom-preview-scale, 1));
+    transform-origin: top left;
+    width: var(--custom-preview-width)
+}
+
+.row_BBCFsr:dir(rtl) {
+    transform-origin: top right
+}
+
+.label_BBCFsr {
+    align-items: center;
+    display: flex;
+    gap: var(--space-12);
+    min-width: 0;
+    position: relative;
+    z-index: 1
+}
+
+.icon_BBCFsr {
+    color: var(--icon-muted);
+    flex-shrink: 0;
+    height: var(--space-20);
+    width: var(--space-20)
+}
+
+.preview_BBCFsr:hover {
+    background: var(--interactive-background-hover)
+}
+
+.preview_BBCFsr:hover .row_BBCFsr {
+    color: var(--text-strong)
+}
+
+.preview_BBCFsr:hover .icon_BBCFsr {
+    color: var(--icon-strong)
+}
+
+/*# sourceMappingURL=b7a12926c8309457.css.map*/
