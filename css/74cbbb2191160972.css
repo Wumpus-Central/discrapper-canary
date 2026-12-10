@@ -24,10 +24,6 @@
     margin-top: var(--space-4)
 }
 
-.empty_kSeRZA {
-    padding-inline: calc(var(--space-32) + var(--space-4)) var(--space-8)
-}
-
 .searchEmpty_kSeRZA {
     padding: var(--space-8)
 }
@@ -80,8 +76,15 @@
     flex: 0 0 auto
 }
 
+.expand_55he1P {
+    inset-inline-end: var(--space-8);
+    position: absolute;
+    top: var(--space-8)
+}
+
 .heading_55he1P {
     padding: var(--space-20) var(--space-16) var(--space-4);
+    padding-inline-end: calc(var(--space-8) + var(--space-32) + var(--space-8));
     white-space: pre-line
 }
 
@@ -104,4 +107,4 @@
     padding-inline: var(--space-8) 0
 }
 
-/*# sourceMappingURL=5da81be5f2311015.css.map*/
+/*# sourceMappingURL=74cbbb2191160972.css.map*/

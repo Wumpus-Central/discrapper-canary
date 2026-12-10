@@ -99,6 +99,14 @@
     margin-top: var(--space-16)
 }
 
+.divider__xoAVS {
+    margin-block: var(--space-24)
+}
+
+.serverIcon__xoAVS {
+    flex: 0 0 auto
+}
+
 .showMore__xoAVS {
     color: var(--text-muted)
 }
@@ -108,4 +116,4 @@
     padding: 0 var(--space-8)
 }
 
-/*# sourceMappingURL=b4bf3dd04fe2734c.css.map*/
+/*# sourceMappingURL=725006aedf67694d.css.map*/

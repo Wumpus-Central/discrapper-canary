@@ -10,6 +10,8 @@ _.exports = {
     Xw: "navRowSelected__xoAVS",
     DW: "navIcon__xoAVS",
     uW: "section__xoAVS",
+    yF: "divider__xoAVS",
+    bQ: "serverIcon__xoAVS",
     jP: "showMore__xoAVS",
     WD: "listEmpty__xoAVS",
 };

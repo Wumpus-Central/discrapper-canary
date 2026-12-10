@@ -718,7 +718,7 @@ if (null == e8 || "0.0.0" !== e8.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 691745, Version Hash: d9dce39beec0f687756573eb76fa300233af7cca`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 691748, Version Hash: 3810ce5b644ffd2fafbb51f0547c9b6058593936`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "691745";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "691748";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3935,7 +3935,7 @@ function so() {
                           : t.pathname.startsWith(V.BVt.QUEST_HOME)
                             ? ((e = tR.intl.string(tR.t.JALI2K)), (_ = (0, D.jsx)(a6.QuestsIcon, { size: "sm" })))
                             : t.pathname.startsWith(V.BVt.CONJURE) &&
-                              ((e = tR.intl.string(sa.default.FVmAxT)),
+                              ((e = tR.intl.string(sa.default.uk6jhJ)),
                               (_ = (0, D.jsx)(a5.MagicWandIcon, { size: "sm" }))),
     null == e || "" === e)
         ? null
@@ -17059,7 +17059,7 @@ let pT = "isHideDevBanner",
                     className: t_()(pg.Wz, pg.mr),
                     children: [
                         (0, D.jsx)(pm, { className: pg.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "691745" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "691748" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
