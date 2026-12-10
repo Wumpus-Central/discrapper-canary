@@ -119,6 +119,7 @@ t.d(
                         l.animated.div,
                         {
                             ref: i === z ? R : null,
+                            inert: i !== z,
                             style: {
                                 position: "absolute",
                                 display: s,
