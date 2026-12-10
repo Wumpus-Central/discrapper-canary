@@ -2180,6 +2180,7 @@ var nF =
         (ea.CONNECTIONS_EMPTY_STATE = "Connections User Settings Empty State"),
         (ea.DEEP_LINK = "Deep Link"),
         (ea.RELINK_UPSELL = "Relink Upsell"),
+        (ea.REVOKED_CONNECTION_NOTICE = "Revoked Connection Notice"),
         (ea.NITRO_BASIC_UPSELL = "Nitro Basic Upsell"),
         (ea.INBOUND_PARTNER_PROMOTION_REDEMPTION_MODAL = "Inbound Partner Promotion Redemption Modal"),
         (ea.NOTIFICATION_CENTER = "Notification Center"),

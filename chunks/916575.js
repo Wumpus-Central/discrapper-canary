@@ -682,8 +682,8 @@ let e6 = new e3(e4.h, {
             e8[e] = { guild: e8[e]?.guild ?? null, fetchState: "failed", fetchedAt: e8[e]?.fetchedAt ?? null };
     },
 });
-var e9 = n(652215);
-let e5 = new Map();
+var e5 = n(652215);
+let e9 = new Map();
 var e7 = n(927813);
 let te = [];
 function tt(e) {
@@ -699,7 +699,7 @@ let tn = (0, m.UT)(e6, {
                 let t = e6.getStaleGuildIds(e),
                     n = new Set();
                 for (let t of e) {
-                    let e = e5.get(t);
+                    let e = e9.get(t);
                     null != e && n.add(e);
                 }
                 if (t.length > 0) {
@@ -707,7 +707,7 @@ let tn = (0, m.UT)(e6, {
                         e4.h.dispatch({ type: "DISCOVERABLE_GUILDS_FETCH_START", guildIds: e });
                         try {
                             let t = await e2.Bo.get({
-                                    url: e9.Rsh.GUILD_DISCOVERY,
+                                    url: e5.Rsh.GUILD_DISCOVERY,
                                     query: { guild_ids: e },
                                     oldFormErrors: !0,
                                     rejectWithError: !0,
@@ -718,9 +718,9 @@ let tn = (0, m.UT)(e6, {
                             throw (e4.h.dispatch({ type: "DISCOVERABLE_GUILDS_FETCH_FAILURE", guildIds: e }), t);
                         }
                     })(t).finally(() => {
-                        for (let n of t) e5.get(n) === e && e5.delete(n);
+                        for (let n of t) e9.get(n) === e && e9.delete(n);
                     });
-                    for (let n of t) e5.set(n, e);
+                    for (let n of t) e9.set(n, e);
                     n.add(e);
                 }
                 await Promise.all(n);
@@ -914,7 +914,7 @@ function tN() {
             null != e &&
                 (a(k.Ws.JoinServer),
                 i(),
-                e4.h.dispatch({ type: "INVITE_MODAL_OPEN", invite: e, code: e.code, context: e9.BRT.APP }));
+                e4.h.dispatch({ type: "INVITE_MODAL_OPEN", invite: e, code: e.code, context: e5.BRT.APP }));
         }, [e, a, i]);
     return null == e || null == e.guild
         ? t && n
@@ -1195,7 +1195,7 @@ function tX(e) {
         u = s.useCallback(async () => {
             (a(k.Ws.CommunityClicked, { communityGuildId: t.id }), i());
             try {
-                await eZ.Z2(t.id, {}, { joinSource: e9.Q4z.GAME_PROFILE_COMMUNITIES, loadId: o }, [
+                await eZ.Z2(t.id, {}, { joinSource: e5.Q4z.GAME_PROFILE_COMMUNITIES, loadId: o }, [
                     f.A.GAME_PROFILE_COMMUNITIES,
                 ]);
             } catch (e) {
@@ -1308,7 +1308,7 @@ function t6() {
         t = (e.genres ?? []).map(t0.du).join(", ");
     return (0, tu.uJ)(t) ? null : (0, r.jsx)(Y.E, { variant: "body-md/normal", color: "text-muted", children: t });
 }
-function t9(e) {
+function t5(e) {
     let { rank: t } = e;
     return (0, r.jsxs)("div", {
         className: t4.Qc,
@@ -1322,7 +1322,7 @@ function t9(e) {
         ],
     });
 }
-function t5() {
+function t9() {
     return (0, r.jsx)(t7, { className: t4._M, imageClassName: t4.xe });
 }
 function t7(e) {
@@ -1366,7 +1366,7 @@ let nt = function () {
             (0, r.jsxs)("div", {
                 className: t4.lu,
                 children: [
-                    null != e.l30Rank && (0, r.jsx)(t9, { rank: e.l30Rank }),
+                    null != e.l30Rank && (0, r.jsx)(t5, { rank: e.l30Rank }),
                     (0, r.jsxs)("div", {
                         className: t4.$,
                         children: [
@@ -1392,7 +1392,7 @@ var nn = n(638495),
     ni = n(439303),
     na = n(44724),
     nr = n(317560),
-    ns = n(869099),
+    ns = n(897723),
     no = n(151869),
     nc = n(761812);
 function nu(e) {
@@ -1552,17 +1552,17 @@ async function nV(e) {
     if ((null != t && ((n = t.guild?.id), (s = new Set(t.guild?.features))), null == n)) return;
     let o = eq.A.getGuild(n);
     if (o?.joinedAt == null)
-        if (null == s || s.has(e9.GuildFeatures.PREVIEW_ENABLED))
+        if (null == s || s.has(e5.GuildFeatures.PREVIEW_ENABLED))
             return void (await (0, eZ.Z2)(
                 n,
                 {},
-                { shouldNavigate: !0, channelId: l, messageId: i, joinSource: e9.Q4z.GAME_PROFILE_ANNOUNCEMENTS },
+                { shouldNavigate: !0, channelId: l, messageId: i, joinSource: e5.Q4z.GAME_PROFILE_ANNOUNCEMENTS },
                 a,
             ));
         else
             null != t &&
                 (await nP.Ay.acceptInvite({ inviteKey: t.code, context: { location: r }, skipOnboarding: !0 }));
-    (0, nD.pX)(e9.BVt.CHANNEL(n, l, i), { sourceLocationStack: a });
+    (0, nD.pX)(e5.BVt.CHANNEL(n, l, i), { sourceLocationStack: a });
 }
 var nG = n(46054),
     n_ = n(997141),
@@ -1608,7 +1608,7 @@ function nK(e) {
     return null == t.media
         ? null
         : (0, r.jsx)(nk.y, {
-              readyState: i ? e9.Rv1.READY : e9.Rv1.LOADING,
+              readyState: i ? e5.Rv1.READY : e5.Rv1.LOADING,
               aspectRatio: l,
               placeholder: t.media.placeholder,
               placeholderVersion: t.media.placeholderVersion,
@@ -2036,8 +2036,8 @@ function n6(e, t) {
             : null)
     );
 }
-var n9 = n(808380);
-let n5 = [n9.Y.DESKTOP, "mobile", n9.Y.XBOX, n9.Y.PLAYSTATION, n9.Y.NINTENDO, n9.Y.ROBLOX];
+var n5 = n(808380);
+let n9 = [n5.Y.DESKTOP, "mobile", n5.Y.XBOX, n5.Y.PLAYSTATION, n5.Y.NINTENDO, n5.Y.ROBLOX];
 var n7 = n(28863),
     le = n(975807),
     lt = n(194362);
@@ -2045,7 +2045,7 @@ function ln() {
     let { game: e, trackAction: t } = W(),
         n = s.useCallback(async () => {
             t(k.Ws.ClaimGame);
-            let e = await (0, lt.a)(e9.dSh.DEVELOPER_PORTAL_APPLICATIONS_GAME_IDENTITY);
+            let e = await (0, lt.a)(e5.dSh.DEVELOPER_PORTAL_APPLICATIONS_GAME_IDENTITY);
             (0, le.A)(e);
         }, [t]),
         l = s.useCallback((e) => (0, r.jsx)(n7.Anchor, { onClick: n, children: e }), [n]);
@@ -2180,28 +2180,28 @@ var lI = n(31300),
     lE = n(22363),
     ly = n(418524);
 let lA = {
-    [n9.Y.DESKTOP]: lI.ScreenIcon,
+    [n5.Y.DESKTOP]: lI.ScreenIcon,
     mobile: lb.MobilePhoneIcon,
-    [n9.Y.XBOX]: lN.XboxNeutralIcon,
-    [n9.Y.PLAYSTATION]: lE.PlaystationNeutralIcon,
-    [n9.Y.NINTENDO]: ly.NintendoSwitchNeutralIcon,
-    [n9.Y.ROBLOX]: lx.RobloxNeutralIcon,
+    [n5.Y.XBOX]: lN.XboxNeutralIcon,
+    [n5.Y.PLAYSTATION]: lE.PlaystationNeutralIcon,
+    [n5.Y.NINTENDO]: ly.NintendoSwitchNeutralIcon,
+    [n5.Y.ROBLOX]: lx.RobloxNeutralIcon,
 };
 function lC(e) {
     let { platform: t } = e,
         n = (function (e) {
             switch (e) {
-                case n9.Y.DESKTOP:
+                case n5.Y.DESKTOP:
                     return es.intl.string(es.t.KT6uCJ);
                 case "mobile":
                     return es.intl.string(es.t["0DvssQ"]);
-                case n9.Y.XBOX:
+                case n5.Y.XBOX:
                     return es.intl.string(es.t.DDWUJp);
-                case n9.Y.PLAYSTATION:
+                case n5.Y.PLAYSTATION:
                     return es.intl.string(es.t.fzMz2s);
-                case n9.Y.NINTENDO:
+                case n5.Y.NINTENDO:
                     return es.intl.string(es.t.AMW8je);
-                case n9.Y.ROBLOX:
+                case n5.Y.ROBLOX:
                     return es.intl.string(es.t.MPURhG);
             }
         })(t),
@@ -2231,9 +2231,9 @@ let lR = function () {
         o = e.firstReleaseDate,
         c = s.useMemo(() => {
             let t = new Set(e.platforms);
-            (t.has(n9.Y.MACOS) || t.has(n9.Y.LINUX)) && t.add(n9.Y.DESKTOP);
-            let n = t.has(n9.Y.IOS) || t.has(n9.Y.ANDROID);
-            return n5.filter((e) => ("mobile" === e ? n : t.has(e)));
+            (t.has(n5.Y.MACOS) || t.has(n5.Y.LINUX)) && t.add(n5.Y.DESKTOP);
+            let n = t.has(n5.Y.IOS) || t.has(n5.Y.ANDROID);
+            return n9.filter((e) => ("mobile" === e ? n : t.has(e)));
         }, [e.platforms]),
         u = s.useMemo(() => {
             let t = e.websites.filter((e) => {
@@ -2859,13 +2859,13 @@ function l6(e) {
             return "text-subtle";
     }
 }
-var l9 =
+var l5 =
         (((a = {})[(a.MIGHTY = 1)] = "MIGHTY"),
         (a[(a.STRONG = 2)] = "STRONG"),
         (a[(a.FAIR = 3)] = "FAIR"),
         (a[(a.WEAK = 4)] = "WEAK"),
         a),
-    l5 = n(778591);
+    l9 = n(778591);
 function l7(e) {
     let { rating: t, strokeColor: n } = e,
         l = 2 * Math.PI * 16,
@@ -3073,25 +3073,25 @@ function ir(e) {
     let { tier: t } = e,
         n = (function (e) {
             switch (e) {
-                case l9.MIGHTY:
+                case l5.MIGHTY:
                     return es.intl.string(es.t.aZej2g);
-                case l9.STRONG:
+                case l5.STRONG:
                     return es.intl.string(es.t.MLxnSg);
-                case l9.FAIR:
+                case l5.FAIR:
                     return es.intl.string(es.t["3f19KA"]);
-                case l9.WEAK:
+                case l5.WEAK:
                     return es.intl.string(es.t.jtVgSh);
             }
         })(t),
         l = (function (e) {
             switch (e) {
-                case l9.MIGHTY:
+                case l5.MIGHTY:
                     return "https://cdn.discordapp.com/assets/content/35c42952234dc88292af091e1f0a5eb2189dbe0e40253245f51637c4ff587173.png";
-                case l9.STRONG:
+                case l5.STRONG:
                     return "https://cdn.discordapp.com/assets/content/8d450a540daa7b1a93e760d85891273058b41ed329141c86dae484c23817e0bb.png";
-                case l9.FAIR:
+                case l5.FAIR:
                     return "https://cdn.discordapp.com/assets/content/9008eb4e7484a2c84cc11e8dff3831398fedd2de795ebf7c70436fd747bab475.png";
-                case l9.WEAK:
+                case l5.WEAK:
                     return "https://cdn.discordapp.com/assets/content/1538fd1d5a67d65aebc33a9b47ab87cafbd83433f31f064f8deba3f89104ac8f.png";
             }
         })(t);
@@ -3112,16 +3112,16 @@ function is(e) {
         { foregroundColor: l, backgroundColor: i } = (function (e) {
             let t = "";
             switch (e) {
-                case l9.MIGHTY:
+                case l5.MIGHTY:
                     t = "#fc430a";
                     break;
-                case l9.STRONG:
+                case l5.STRONG:
                     t = "#9e00b4";
                     break;
-                case l9.FAIR:
+                case l5.FAIR:
                     t = "#4aa1ce";
                     break;
-                case l9.WEAK:
+                case l5.WEAK:
                     t = "#80b06a";
             }
             return { foregroundColor: t, backgroundColor: "#2e2e2e" };
@@ -3149,7 +3149,7 @@ function is(e) {
 }
 let io = function () {
     let { game: e } = W(),
-        t = (0, l5.I)(e.id),
+        t = (0, l9.I)(e.id),
         n = e.opencriticUrl,
         {
             steamReview: l,
@@ -3536,10 +3536,10 @@ function iF(e) {
         i,
         a,
         r =
-            ((t = (0, l5.I)(e?.id)),
+            ((t = (0, l9.I)(e?.id)),
             (n = (function (e) {
                 if (null == e) return null;
-                let t = e.thirdPartySkus.find((e) => e.distributor === e9.d3x.XBOX_GAME_PASS && !(0, tu.uJ)(e.id));
+                let t = e.thirdPartySkus.find((e) => e.distributor === e5.d3x.XBOX_GAME_PASS && !(0, tu.uJ)(e.id));
                 return t?.id == null ? null : (0, iT.jA)(t.id);
             })(e)),
             (l = e?.id),
@@ -3633,10 +3633,10 @@ let iZ = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/,
     i8 = /[\p{M}\p{Default_Ignorable_Code_Point}]/gu,
     i3 = new Set(["subject", "body"]),
     i6 = /https?:\/\//i,
-    i9 = /\b(https?)(?::[/\\]+|[/\\]{2,})/gi,
-    i5 = String.raw`https?:\/\/[^\s<]+[^<.,:;"'\]\s]`,
-    i7 = RegExp(`^(${i5})`, "i"),
-    ae = RegExp(i5, "gi"),
+    i5 = /\b(https?)(?::[/\\]+|[/\\]{2,})/gi,
+    i9 = String.raw`https?:\/\/[^\s<]+[^<.,:;"'\]\s]`,
+    i7 = RegExp(`^(${i9})`, "i"),
+    ae = RegExp(i9, "gi"),
     at = /(?:^|[^a-z0-9.!#$%&'*+\/=?^_`{|}~-])([a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,})/gi,
     an = new Map(
         Object.entries({
@@ -3800,7 +3800,7 @@ function ag(e) {
     return ah((0, iJ.Fd)(e));
 }
 function ax(e) {
-    return e.replace(i9, "$1://");
+    return e.replace(i5, "$1://");
 }
 function af(e, t) {
     if (
@@ -4502,7 +4502,7 @@ let a1 = s.memo(function (e) {
             (0, r.jsxs)("div", {
                 className: aZ.h,
                 children: [
-                    (0, r.jsx)(t5, {}),
+                    (0, r.jsx)(t9, {}),
                     (0, r.jsxs)("div", { className: aZ.X, children: [(0, r.jsx)(iY, {}), (0, r.jsx)(aQ, {})] }),
                 ],
             }),
@@ -4534,8 +4534,8 @@ let a4 = s.memo(function (e) {
 var a8 = n(881698),
     a3 = n(928550),
     a6 = n(613412),
-    a9 = n(414499),
-    a5 = n(359549),
+    a5 = n(414499),
+    a9 = n(359549),
     a7 = n(139286),
     re = n(873516);
 function rt(e) {
@@ -4553,7 +4553,7 @@ function rt(e) {
         text: es.intl.string(es.t.JVwWva),
         position: "top",
         children: (0, r.jsx)(K.$, {
-            icon: a9.CloudIcon,
+            icon: a5.CloudIcon,
             text: es.intl.string(es.t["jaYS/h"]),
             variant: "overlay-secondary",
             onClick: a,
@@ -4564,7 +4564,7 @@ function rt(e) {
 function rn(e) {
     let { cloudPlayAppId: t, analyticsLocations: n } = e,
         { game: l } = W(),
-        i = (0, a5.rC)({ applicationId: t, sourceApplicationId: l.id, analyticsLocations: n });
+        i = (0, a9.rC)({ applicationId: t, sourceApplicationId: l.id, analyticsLocations: n });
     return null == i
         ? null
         : (0, r.jsx)("div", {

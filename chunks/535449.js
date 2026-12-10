@@ -300,7 +300,7 @@ function N() {
 }
 let L = "/assets/863cb535889630a2.svg";
 var U = l(50777),
-    w = l(869099);
+    w = l(897723);
 let D = {
     name: "Shop Card",
     id: "storefront-card",
