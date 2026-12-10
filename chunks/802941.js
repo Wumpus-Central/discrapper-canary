@@ -202,6 +202,7 @@ function D(t) {
                             W.length > 0 &&
                                 (0, i.jsx)("div", {
                                     className: x.sO,
+                                    role: "alert",
                                     children: W.map((t, e) =>
                                         (0, i.jsxs)(
                                             "div",

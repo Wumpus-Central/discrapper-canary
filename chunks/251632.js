@@ -503,7 +503,12 @@ l.d(
                                 ? ei.actionType.map((e) =>
                                       (0, t.jsx)(
                                           A.E,
-                                          { variant: "body-xs/normal", color: "text-feedback-critical", children: e },
+                                          {
+                                              variant: "body-xs/normal",
+                                              color: "text-feedback-critical",
+                                              role: "alert",
+                                              children: e,
+                                          },
                                           e,
                                       ),
                                   )

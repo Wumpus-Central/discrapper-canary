@@ -16900,6 +16900,7 @@ function ha() {
         errorMessage: i
             ? (0, A.jsx)("div", {
                   className: hs.Tt,
+                  role: "alert",
                   children: (0, A.jsx)("ul", {
                       className: hs.qr,
                       children: n.map((e, t) =>
@@ -18068,6 +18069,7 @@ function hX(e) {
                                                 ? (0, A.jsx)(L.E, {
                                                       variant: "body-sm/normal",
                                                       color: "text-feedback-warning",
+                                                      role: "alert",
                                                       children: eb.intl.string(eb.t.DhYsPL),
                                                   })
                                                 : null,
