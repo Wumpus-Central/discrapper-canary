@@ -21,7 +21,7 @@ t.d(
                 } = e,
                 g = l.useContext(c.vG),
                 [C, x] = l.useState(""),
-                [f, p] = l.useState(!1),
+                [p, f] = l.useState(!1),
                 E = (0, s.bG)([o.Ay], () => o.Ay.callHeaderHeight),
                 I = l.useRef(null),
                 j = l.useRef(0);
@@ -32,7 +32,7 @@ t.d(
                 l.useEffect(() => {
                     m ||
                         (x(String(j.current)),
-                        p(void 0 !== E && E < (I.current?.clientHeight ?? 300) + 24),
+                        f(void 0 !== E && E < (I.current?.clientHeight ?? 300) + 24),
                         (j.current += 1));
                 }, [E, I, m]));
             let { preventIdle: v, allowIdle: N } = (0, u.o)("popup");
@@ -53,7 +53,7 @@ t.d(
                                   onFocus: v,
                                   onBlur: N,
                                   onMouseLeave: N,
-                                  children: A({ hidden: f || g || t, onDismiss: d }),
+                                  children: A({ hidden: p || g || t, onDismiss: d }),
                               }),
                       }),
                   });

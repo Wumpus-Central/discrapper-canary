@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(939249),
     C = t(778712),
     x = t(463930),
-    f = t(834730),
-    p = t(143129),
+    p = t(834730),
+    f = t(143129),
     E = t(475825),
     I = t(442433),
     j = t(730134),
@@ -100,7 +100,7 @@ let K = l.memo(function (e) {
             h = (0, T.gn)(n.guild_id, A?.userId, A?.colorStrings ?? null),
             m = l.useMemo(() => ({ [r]: [s.user.id] }), [r, s.user.id]);
         (0, N.Eq)(m, "RequestToSpeakSidebar");
-        let p = s.rtsState === P.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
+        let f = s.rtsState === P.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
         function E(e) {
             null != r &&
                 (0, I.L3)(e, async () => {
@@ -168,7 +168,7 @@ let K = l.memo(function (e) {
                                             colorStrings: h,
                                             className: B.F8,
                                         }),
-                                        (0, i.jsx)(f.E, {
+                                        (0, i.jsx)(p.E, {
                                             variant: "body-xs/normal",
                                             color: "text-default",
                                             children: (0, M.g)(s),
@@ -178,27 +178,27 @@ let K = l.memo(function (e) {
                             ],
                         }),
                 }),
-                (0, i.jsx)(H, { channel: n, userId: s.user.id, awaitingUserAck: p }),
+                (0, i.jsx)(H, { channel: n, userId: s.user.id, awaitingUserAck: f }),
             ],
         });
     }),
     Y = l.memo(function (e) {
         let { channel: n, useVerboseLabel: t = !1 } = e,
             [l, s] = (0, L.X)(n.id);
-        return (0, i.jsx)(p.d, { label: V.intl.string(t ? U.default.HUcd3y : V.t.GYCh0W), checked: l, onChange: s });
+        return (0, i.jsx)(f.d, { label: V.intl.string(t ? U.default.HUcd3y : V.t.GYCh0W), checked: l, onChange: s });
     }),
     F = l.memo(function () {
         return (0, i.jsxs)("div", {
             className: B.y7,
             children: [
                 (0, i.jsx)(G.A, {}),
-                (0, i.jsx)(f.E, {
+                (0, i.jsx)(p.E, {
                     className: B.vo,
                     variant: "body-lg/semibold",
                     color: "text-strong",
                     children: V.intl.string(V.t["7R24mX"]),
                 }),
-                (0, i.jsx)(f.E, {
+                (0, i.jsx)(p.E, {
                     className: B.XG,
                     variant: "body-sm/normal",
                     color: "text-default",
@@ -259,7 +259,7 @@ t.d(
                             let { section: n } = e;
                             return 1 === n
                                 ? (0, i.jsx)(
-                                      f.E,
+                                      p.E,
                                       {
                                           className: B.Vu,
                                           variant: "body-xs/semibold",

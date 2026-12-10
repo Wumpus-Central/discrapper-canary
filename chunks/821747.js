@@ -23,9 +23,9 @@ t.d(
                     userId: g,
                     context: C,
                     currentWindow: x = window,
-                    location: f,
+                    location: p,
                 } = e,
-                { currentVolume: p, muted: E } = (0, a.cf)([u.Ay], () => ({
+                { currentVolume: f, muted: E } = (0, a.cf)([u.Ay], () => ({
                     currentVolume: u.Ay.getLocalVolume(g, C),
                     muted: u.Ay.isLocalMute(g, C),
                 }));
@@ -35,14 +35,14 @@ t.d(
                     iconClassName: s()(t, m.pd),
                     sliderClassName: l,
                     className: n,
-                    value: (0, d.M)(p),
+                    value: (0, d.M)(f),
                     muted: E,
                     maxValue: A.isPlatformEmbedded ? 200 : 100,
                     onValueChange: (e) => {
                         (e > 0 && E && r.default.toggleLocalMute(g, C), r.default.setLocalVolume(g, (0, d.w)(e), C));
                     },
                     onToggleMute: () => {
-                        (null != f && (0, o.XJ)(f, o.OP.VOLUME, E), r.default.toggleLocalMute(g, C));
+                        (null != p && (0, o.XJ)(p, o.OP.VOLUME, E), r.default.toggleLocalMute(g, C));
                     },
                 }),
             });

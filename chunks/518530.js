@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(58736),
     C = t(31717),
     x = t(203982),
-    f = t(43189),
-    p = t(652215),
+    p = t(43189),
+    f = t(652215),
     E = t(49999),
     I = t(792996),
     j = t(62502);
@@ -29,7 +29,7 @@ t.d(
                 (0, m.Dr)(s.M.CALL_CHAT_BUTTON_TEXT_IN_VOICE_COACH_MARK, { dismissAction: E.i.AUTO });
             }, []);
             let S = l.useCallback(() => {
-                    (o.A.updateChatOpen(n.id, !1), x._.safeDispatch(p.jej.FOCUS_CHAT_BUTTON));
+                    (o.A.updateChatOpen(n.id, !1), x._.safeDispatch(f.jej.FOCUS_CHAT_BUTTON));
                 }, [n.id]),
                 b = (0, i.jsx)(g.Ay.Icon, { icon: a.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: S });
             return (0, i.jsxs)(A.A, {
@@ -37,7 +37,7 @@ t.d(
                 maxWidth: v,
                 minWidth: N,
                 canFloat: _,
-                floatingLayer: f.Ay,
+                floatingLayer: p.Ay,
                 children: [
                     (0, i.jsx)(c.A, { channel: n, draftType: C.C.ChannelMessage }),
                     (0, i.jsxs)(g.Ay, {

@@ -22,9 +22,9 @@ function m(e) {
             redGlow: h,
             onMouseEnter: g,
             onMouseLeave: A,
-            "aria-label": v,
-            "aria-checked": x,
-            role: C,
+            "aria-label": C,
+            "aria-checked": v,
+            role: x,
             plated: E,
             ref: _,
         } = e,
@@ -34,7 +34,7 @@ function m(e) {
                 : u;
     return (0, i.jsxs)(s.$n, {
         "data-migration-pending": !0,
-        "aria-label": v,
+        "aria-label": C,
         buttonRef: _,
         look: s.$n.Looks.BLANK,
         size: s.$n.Sizes.NONE,
@@ -49,8 +49,8 @@ function m(e) {
         onMouseEnter: g,
         onMouseLeave: A,
         onContextMenu: n,
-        role: C,
-        "aria-checked": x,
+        role: x,
+        "aria-checked": v,
         focusProps: { offset: { left: -1, top: -1, right: 1, bottom: 1 } },
         children: [
             null != t ? (0, i.jsx)(c.Ay, { width: 20, height: 20, mask: c.Ay.Masks.PANEL_BUTTON, children: b }) : b,

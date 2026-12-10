@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(381844),
     C = t(532676),
     x = t(432017),
-    f = t(597798),
-    p = t(517461),
+    p = t(597798),
+    f = t(517461),
     E = t(478835),
     I = t(171576),
     j = t(793574),
@@ -67,8 +67,8 @@ var i = t(477900),
     eg = t(505543),
     eC = t(361619),
     ex = t(806931),
-    ef = t(792996),
-    ep = t(328375),
+    ep = t(792996),
+    ef = t(328375),
     eE = t(117816);
 function eI(e) {
     let { channel: n } = e,
@@ -79,10 +79,10 @@ function eI(e) {
         A = (0, em.Vv)(),
         h = (0, em.tp)(),
         m = l.useRef(null),
-        [g, C] = (0, p.V)("age-verification-stage-popover-dismissed", !1),
+        [g, C] = (0, f.V)("age-verification-stage-popover-dismissed", !1),
         x = l.useContext(Y.vG);
     if (s) return null;
-    let f = h && !g;
+    let p = h && !g;
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(z.l, {
@@ -94,12 +94,12 @@ function eI(e) {
                     return !l && i
                         ? null
                         : t
-                          ? ef.intl.string(ef.t.NzITVo)
+                          ? ep.intl.string(ep.t.NzITVo)
                           : e
-                            ? ef.intl.string(ef.t.GCimTk)
+                            ? ep.intl.string(ep.t.GCimTk)
                             : n
-                              ? ef.intl.string(ef.t.hLbG5N)
-                              : ef.intl.string(ef.t.e4WMvx);
+                              ? ep.intl.string(ep.t.hLbG5N)
+                              : ep.intl.string(ep.t.e4WMvx);
                 })(c, d, A, h, g),
                 iconComponent: A ? r.HandRequestDenyIcon : o.HandRequestSpeakIcon,
                 onClick: () => {
@@ -112,17 +112,17 @@ function eI(e) {
                 color: c ? "green" : void 0,
                 disabled: !d && !c,
             }),
-            f &&
+            p &&
                 (0, i.jsx)(a.A, {
                     targetElementRef: m,
                     graphic: { type: "image", src: eE.A },
                     gradientColor: "blue",
-                    title: ef.intl.string(ef.t.zvubnM),
+                    title: ep.intl.string(ep.t.zvubnM),
                     body: void 0,
                     shouldShow: !x,
                     actions: [
                         {
-                            text: ef.intl.string(ef.t.KXVgjt),
+                            text: ep.intl.string(ep.t.KXVgjt),
                             onClick: () => {
                                 (E.A.showAgeVerificationGetStartedModal({
                                     entryPoint: I.q1.STAGE_CHANNEL_AGE_VERIFICATION_PROMPT,
@@ -140,10 +140,10 @@ let ej = l.memo(function (e) {
     let { channel: n } = e,
         t = (0, s.bG)([Z.Ay], () => Z.Ay.getVoiceChannelId() === n.id, [n.id]);
     return (0, i.jsxs)("div", {
-        className: ep.kL,
+        className: ef.kL,
         children: [
             (0, i.jsxs)("div", {
-                className: ep.qi,
+                className: ef.qi,
                 children: [
                     (0, i.jsx)(eT, { channelId: n.id }),
                     t ? (0, i.jsx)(eI, { channel: n }) : null,
@@ -166,7 +166,7 @@ function ev(e) {
                 : (0, et.e7)(n, !1);
         },
         iconComponent: l ? c.MicrophoneDenyIcon : u.MicrophoneArrowRightIcon,
-        label: ef.intl.string(l ? ef.t.NzITVo : ef.t["8Joh+p"]),
+        label: ep.intl.string(l ? ep.t.NzITVo : ep.t["8Joh+p"]),
     });
 }
 function eN(e) {
@@ -179,7 +179,7 @@ function eN(e) {
         g = Q.default.getId(),
         [C] = (0, eC.A)(n),
         x = es.Ay.isModerator(g, n.id),
-        p = (0, ei.Ni)(n.id),
+        f = (0, ei.Ni)(n.id),
         E = r(c),
         { parentAnalyticsLocation: I } = (0, v.Ay)(),
         N = l.useRef(null);
@@ -188,7 +188,7 @@ function eN(e) {
             let { channel: n, appContext: t } = e;
             ((0, b.XJ)(j.A.VOICE_CONTROL_TRAY, b.OP.DISCONNECT), (0, ed.A)(n))
                 ? (0, en.j3)(n, t)
-                : f.default.disconnect();
+                : p.default.disconnect();
         })({ channel: n, appContext: a });
     }
     return (x || E) && null != o
@@ -200,7 +200,7 @@ function eN(e) {
                       children: (0, i.jsx)(A.W, {
                           "data-menu-migrated": !0,
                           navId: "exit-options",
-                          "aria-label": ef.intl.string(ef.t["3Uj+2p"]),
+                          "aria-label": ep.intl.string(ep.t["3Uj+2p"]),
                           onClose: l,
                           onSelect: t,
                           onInteraction: (0, y.s)("End Stage", I, { entrypoint: ex.GK.CARET }),
@@ -208,7 +208,7 @@ function eN(e) {
                               id: "end-stage",
                               color: "danger",
                               action: () => (0, en.$q)(n, a),
-                              label: ef.intl.string(ef.t["Fmx5y/"]),
+                              label: ep.intl.string(ep.t["Fmx5y/"]),
                               icon: m.CircleXIcon,
                               leadingAccessory: { type: "icon", icon: m.CircleXIcon },
                           }),
@@ -224,16 +224,16 @@ function eN(e) {
                       { isShown: l } = n;
                   return (0, i.jsx)(X.A, {
                       ref: N,
-                      label: ef.intl.string(ef.t.c6qKwr),
+                      label: ep.intl.string(ep.t.c6qKwr),
                       onClick: _,
                       onPopoutClick: t,
                       popoutOpen: l,
                   });
               },
           })
-        : (u && !p) || C
-          ? (0, i.jsx)(X.A, { label: ef.intl.string(ef.t.SMKyih), onClick: _ })
-          : (0, i.jsx)(X.A, { label: ef.intl.string(ef.t.c6qKwr), onClick: _ });
+        : (u && !f) || C
+          ? (0, i.jsx)(X.A, { label: ep.intl.string(ep.t.SMKyih), onClick: _ })
+          : (0, i.jsx)(X.A, { label: ep.intl.string(ep.t.c6qKwr), onClick: _ });
 }
 function e_(e) {
     let { channel: n } = e,
@@ -241,7 +241,7 @@ function e_(e) {
     return (0, i.jsx)(z.l, {
         isTrayButton: !0,
         iconComponent: g.GroupArrowDownIcon,
-        label: ef.intl.string(ef.t.ezLpY6),
+        label: ep.intl.string(ep.t.ezLpY6),
         onClick: function () {
             ((0, b.XJ)(t, b.OP.MOVE_TO_AUDIENCE), (0, et.Tf)(n));
         },
@@ -257,7 +257,7 @@ function eT(e) {
         ? (0, i.jsx)(z.l, {
               isTrayButton: !0,
               isActive: !l,
-              label: l ? ef.intl.string(ef.t.ScHlfl) : ef.intl.string(ef.t.zqxfrf),
+              label: l ? ep.intl.string(ep.t.ScHlfl) : ep.intl.string(ep.t.zqxfrf),
               iconComponent: l ? C.MusicSlashIcon : x.MusicIcon,
               color: l ? void 0 : "green",
               onClick: () => {
@@ -267,7 +267,7 @@ function eT(e) {
         : (0, i.jsx)(z.l, {
               isTrayButton: !0,
               isActive: r,
-              label: r ? ef.intl.string(ef.t.zqxfrf) : ef.intl.string(ef.t.ScHlfl),
+              label: r ? ep.intl.string(ep.t.zqxfrf) : ep.intl.string(ep.t.ScHlfl),
               iconComponent: r ? x.MusicIcon : C.MusicSlashIcon,
               color: r ? "green" : void 0,
               onClick: () => {
@@ -285,8 +285,8 @@ let eS = l.memo(function (e) {
         m = (0, V.A)(n),
         { limit: g, reachedLimit: C } = (0, U.A)(n),
         x = (0, s.bG)([ee.default], () => ee.default.getCurrentUser()),
-        f = (0, s.bG)([W.Ay], () => (0, R.A)(W.Ay)),
-        p = (0, s.bG)([Z.Ay], () => Z.Ay.getVoiceChannelId() === n.id, [n.id]),
+        p = (0, s.bG)([W.Ay], () => (0, R.A)(W.Ay)),
+        f = (0, s.bG)([Z.Ay], () => Z.Ay.getVoiceChannelId() === n.id, [n.id]),
         E = (0, s.bG)([N.A], () => N.A.getStreamParticipants(n.id)[0], [n.id]),
         I = (0, er.qT)(n.id),
         j = g > 0,
@@ -330,11 +330,11 @@ let eS = l.memo(function (e) {
         },
     });
     return (0, i.jsxs)("div", {
-        className: ep.iE,
+        className: ef.iE,
         children: [
-            p && !a
+            f && !a
                 ? (0, i.jsxs)("div", {
-                      className: ep.qi,
+                      className: ef.qi,
                       children: [
                           (0, i.jsx)(d.Y, {
                               targetElementRef: P,
@@ -379,22 +379,22 @@ let eS = l.memo(function (e) {
                   })
                 : null,
             (0, i.jsxs)("div", {
-                className: ep.qi,
+                className: ef.qi,
                 children: [
-                    p && !a && j
+                    f && !a && j
                         ? (0, i.jsx)(w.rP, {
                               channel: n,
                               currentUser: x,
                               exitFullScreen: () => null,
-                              canGoLive: f,
+                              canGoLive: p,
                               hasPermission: m,
                               disabled: b,
                           })
                         : null,
                     (0, i.jsx)(eT, { channelId: n.id }),
-                    p && (0, i.jsx)(eI, { channel: n }),
-                    p && c && a && (0, i.jsx)(ev, { channel: n }),
-                    p && !a && (0, i.jsx)(e_, { channel: n }),
+                    f && (0, i.jsx)(eI, { channel: n }),
+                    f && c && a && (0, i.jsx)(ev, { channel: n }),
+                    f && !a && (0, i.jsx)(e_, { channel: n }),
                     (0, i.jsx)(H.A, { channel: n }),
                 ],
             }),
@@ -405,9 +405,9 @@ let eS = l.memo(function (e) {
 function eb(e) {
     let { channel: n } = e;
     return (0, i.jsxs)("div", {
-        className: ep.iE,
+        className: ef.iE,
         children: [
-            (0, i.jsx)("div", { className: ep.qi, children: (0, i.jsx)(eT, { channelId: n.id }) }),
+            (0, i.jsx)("div", { className: ef.qi, children: (0, i.jsx)(eT, { channelId: n.id }) }),
             (0, i.jsx)(eN, { channel: n }),
         ],
     });
@@ -425,15 +425,15 @@ let ey = l.memo(function (e) {
         ? (0, i.jsx)(eb, { channel: n })
         : l || a
           ? (0, i.jsxs)("div", {
-                className: ep.My,
+                className: ef.My,
                 children: [
                     (0, i.jsxs)("div", {
-                        className: ep.Ac,
+                        className: ef.Ac,
                         children: [
                             d ? (0, i.jsx)(M.A, { channelId: n?.id }) : null,
-                            (0, i.jsx)("div", { className: ep.me }),
+                            (0, i.jsx)("div", { className: ef.me }),
                             d && r && !o ? (0, i.jsx)(P.A, { highlight: !0, channel: n }) : null,
-                            (0, i.jsx)("div", { className: ep.me }),
+                            (0, i.jsx)("div", { className: ef.me }),
                         ],
                     }),
                     (0, i.jsx)(eS, { channel: n }),

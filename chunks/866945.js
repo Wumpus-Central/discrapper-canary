@@ -9,26 +9,26 @@ if (221552 == n.j) var d = n(939249);
 if (221552 == n.j) var u = n(789645);
 var h = n(558001),
     C = n(835002),
-    E = n(792996),
+    A = n(792996),
     _ = n(323747);
 n.d(
     t,
     {},
     {
         e: function (e) {
-            let { label: t, labelHook: n, count: s, dismissNotice: A, className: g, noticeType: p } = e,
-                T = null != A;
+            let { label: t, labelHook: n, count: s, dismissNotice: E, className: p, noticeType: T } = e,
+                g = null != E;
             r.useEffect(() => {
-                (0, h.N)(p, C.YX.VIEWED);
-            }, [p]);
+                (0, h.N)(T, C.YX.VIEWED);
+            }, [T]);
             let m = r.useCallback(() => {
-                    null != A && (A(), (0, h.N)(p, C.YX.DISMISS));
-                }, [p, A]),
+                    null != E && (E(), (0, h.N)(T, C.YX.DISMISS));
+                }, [T, E]),
                 N = r.useCallback(() => {
-                    (n(), (0, h.N)(p, C.YX.LEARN_MORE));
-                }, [p, n]);
+                    (n(), (0, h.N)(T, C.YX.LEARN_MORE));
+                }, [T, n]);
             return (0, i.jsxs)("div", {
-                className: l()(_.I, g),
+                className: l()(_.I, p),
                 children: [
                     (0, i.jsx)(a.CircleInformationIcon, { size: "md" }),
                     (0, i.jsx)(o.E, {
@@ -36,15 +36,15 @@ n.d(
                         color: "interactive-text-active",
                         children:
                             null != s
-                                ? E.intl.format(t, {
+                                ? A.intl.format(t, {
                                       hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: N, children: e }, t),
                                       count: s,
                                   })
-                                : E.intl.format(t, {
+                                : A.intl.format(t, {
                                       hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: N, children: e }, t),
                                   }),
                     }),
-                    T && (0, i.jsx)(d.D, { className: _.b, onClick: m, children: (0, i.jsx)(u.XSmallIcon, {}) }),
+                    g && (0, i.jsx)(d.D, { className: _.b, onClick: m, children: (0, i.jsx)(u.XSmallIcon, {}) }),
                 ],
             });
         },

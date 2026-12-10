@@ -25,8 +25,8 @@ t.d(
                     [e],
                 ),
                 x = m && g,
-                f = x ? C : null == t,
-                p = l.useCallback(() => {
+                p = x ? C : null == t,
+                f = l.useCallback(() => {
                     x
                         ? (0, o.UV)(!C, e)
                         : null != t
@@ -36,8 +36,8 @@ t.d(
             return (0, i.jsx)(a.sL, {
                 id: "call-grid-view",
                 label: h.intl.string(h.t["3jrUBj"]),
-                checked: f,
-                action: p,
+                checked: p,
+                action: f,
             });
         },
     },

@@ -1,21 +1,21 @@
-var s = i(477900),
-    n = i(582128),
-    r = i(855986),
-    l = i(778712),
-    a = i(265872),
-    c = i(335180),
-    d = i(287809),
-    o = i(365958),
-    h = i(589022),
-    u = i(518477),
-    j = i(818348);
+var s = t(477900),
+    n = t(582128),
+    r = t(855986),
+    l = t(778712),
+    a = t(265872),
+    c = t(335180),
+    d = t(287809),
+    o = t(365958),
+    h = t(589022),
+    u = t(518477),
+    j = t(818348);
 let x = (0, l.FT)(l._3.SIZE_80),
     v = { onMouseDown: j.tE, onClick: j.tE, onKeyDown: j.tE, "aria-controls": void 0, "aria-expanded": !1 },
     m = { isShown: !1, position: void 0 };
 function f(e) {
     let {
-            children: t,
-            user: i,
+            children: i,
+            user: t,
             currentUser: r,
             guildId: l,
             channelId: d,
@@ -27,8 +27,8 @@ function f(e) {
             avatarUrl: N,
             preload: A,
             renderPopout: p,
-            onRequestOpen: S,
-            onRequestClose: w,
+            onRequestOpen: w,
+            onRequestClose: S,
             onClosePopout: y,
             shouldShow: b,
             shouldPreload: I = !0,
@@ -40,14 +40,14 @@ function f(e) {
             () =>
                 null != A
                     ? A()
-                    : (0, o.A)(i.id, N ?? i.getAvatarURL(l, x), {
+                    : (0, o.A)(t.id, N ?? t.getAvatarURL(l, x), {
                           type: "popout",
-                          withMutualGuilds: i.id !== r.id,
-                          withMutualFriends: !i.bot && i.id !== r.id,
+                          withMutualGuilds: t.id !== r.id,
+                          withMutualFriends: !t.bot && t.id !== r.id,
                           guildId: l,
                           channelId: d,
                       }),
-            [A, r, i, N, l, d],
+            [A, r, t, N, l, d],
         ),
         L = n.useCallback(
             (e) =>
@@ -55,7 +55,7 @@ function f(e) {
                     ? p(e, M.current)
                     : (0, s.jsx)(h.A, {
                           ...e,
-                          user: i,
+                          user: t,
                           currentUser: r,
                           guildId: l,
                           channelId: d,
@@ -69,7 +69,7 @@ function f(e) {
                               (e.closePopout(), y?.());
                           },
                       }),
-            [i, r, p, l, d, v, j, m, f, g, y],
+            [t, r, p, l, d, v, j, m, f, g, y],
         );
     return (0, s.jsx)(a.Y, {
         popoutKey: u.KM,
@@ -77,17 +77,17 @@ function f(e) {
         preload: I ? U : void 0,
         loadingComponent: (0, c.Zm)(),
         renderPopout: L,
-        onRequestOpen: S,
-        onRequestClose: w,
+        onRequestOpen: w,
+        onRequestClose: S,
         ignoreModalClicks: C,
         ...P,
-        children: t,
+        children: i,
     });
 }
 let g = n.memo(function (e) {
-    let { children: t, userId: i, user: n, ...l } = e,
+    let { children: i, userId: t, user: n, ...l } = e,
         a = (0, r.bG)([d.default], () => d.default.getCurrentUser()),
-        c = (0, r.bG)([d.default], () => n ?? d.default.getUser(i));
-    return null == c || null == a ? t(v, m) : (0, s.jsx)(f, { ...l, user: c, currentUser: a, children: t });
+        c = (0, r.bG)([d.default], () => n ?? d.default.getUser(t));
+    return null == c || null == a ? i(v, m) : (0, s.jsx)(f, { ...l, user: c, currentUser: a, children: i });
 });
-i.d(t, {}, { A: g, S: x });
+t.d(i, {}, { A: g, S: x });

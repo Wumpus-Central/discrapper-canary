@@ -3,10 +3,10 @@ var i = n(136722),
     a = n(76573),
     s = n(865116),
     r = n(121681),
-    d = n(7584);
+    u = n(7584);
 n(836602);
-var u = n(734057),
-    o = n(711014);
+var o = n(734057),
+    d = n(711014);
 n(287809);
 var c = n(690521),
     m = n(488926);
@@ -15,7 +15,7 @@ var g = n(652215),
     I = n(307731),
     f = n(887017),
     A = n(792996);
-let h = {
+let p = {
         [a.gm.UNSPECIFIED]: f.default["6Cdy4a"],
         [a.gm.YAPPING]: f.default.E5VRaj,
         [a.gm.VENTING]: f.default.xmxdPC,
@@ -30,7 +30,7 @@ let h = {
         [a.gm.THINKING]: f.default["/wXIQV"],
         [a.gm.SQUEAKING]: f.default.khnYc8,
     },
-    E = {
+    h = {
         [a.gm.UNSPECIFIED]: f.default.kh4K4F,
         [a.gm.YAPPING]: f.default.m9AeqG,
         [a.gm.VENTING]: f.default["SZ0/Qu"],
@@ -55,11 +55,11 @@ let h = {
         a.gm.DAYDREAMING,
         a.gm.MEOWING,
     ],
-    p = [a.gm.PURRING, a.gm.CHIRPING, a.gm.KEYSMASHING, a.gm.THINKING, a.gm.SQUEAKING],
-    S = [...N, ...p],
-    G = [a.pR.PULSE, a.pR.RING, a.pR.WAVE];
-function v(e) {
-    return e ? S : N;
+    E = [a.gm.PURRING, a.gm.CHIRPING, a.gm.KEYSMASHING, a.gm.THINKING, a.gm.SQUEAKING],
+    y = [...N, ...E],
+    C = [a.pR.PULSE, a.pR.RING, a.pR.WAVE];
+function S(e) {
+    return e ? y : N;
 }
 n.d(
     t,
@@ -72,17 +72,17 @@ n.d(
             return [...n].map((t) => e[t]);
         },
         Fv: function (e) {
-            return h[e] ?? h[a.gm.UNSPECIFIED];
+            return p[e] ?? p[a.gm.UNSPECIFIED];
         },
         H5: function () {
-            return G[Math.floor(Math.random() * G.length)];
+            return C[Math.floor(Math.random() * C.length)];
         },
         SB: function () {
             return [
-                ...d.Ay.getCategories().flatMap(
-                    (e) => d.Ay.getByCategory(e)?.map((e) => ({ name: e.surrogates })) ?? [],
+                ...u.Ay.getCategories().flatMap(
+                    (e) => u.Ay.getByCategory(e)?.map((e) => ({ name: e.surrogates })) ?? [],
                 ),
-                ...o.Ay.getFlattenedGuildIds().flatMap((e) =>
+                ...d.Ay.getFlattenedGuildIds().flatMap((e) =>
                     r.Ay.getUsableGuildEmoji(e)
                         .filter(
                             (e) =>
@@ -99,12 +99,12 @@ n.d(
                 ),
             ];
         },
-        Y7: v,
+        Y7: S,
         _w: function () {
             return (0, l.bG)([s.Ay], () => s.Ay.get("preview_own_typing_indicator"));
         },
         bX: function (e) {
-            let t = v(e);
+            let t = S(e);
             return t[Math.floor(Math.random() * t.length)];
         },
         uc: function (e) {
@@ -120,7 +120,7 @@ n.d(
             }
         },
         wS: function (e) {
-            return E[e] ?? E[a.gm.UNSPECIFIED];
+            return h[e] ?? h[a.gm.UNSPECIFIED];
         },
         z7: function (e, t, n, l) {
             if (
@@ -129,7 +129,7 @@ n.d(
                 !e.emojis.some((e) => null != e.id && l?.[e.id] == null)
             )
                 return e;
-            let a = (t.isThread() && null != t.parent_id ? u.A.getChannel(t.parent_id) : null) ?? t;
+            let a = (t.isThread() && null != t.parent_id ? o.A.getChannel(t.parent_id) : null) ?? t;
             return i.zy(m.cc({ user: n, context: a }), g.xBc.USE_EXTERNAL_EMOJIS) ? e : { ...e, emojis: [] };
         },
     },

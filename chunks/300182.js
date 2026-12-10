@@ -1,25 +1,25 @@
-var n = t(477900);
-t(582128);
-var r = t(866665),
-    a = t(408278),
-    i = t(597770),
-    o = t(792996);
-t.d(
-    l,
+var t = l(477900);
+l(582128);
+var r = l(866665),
+    i = l(408278),
+    a = l(597770),
+    o = l(792996);
+l.d(
+    n,
     {},
     {
         A: function (e) {
-            let { onGift: l, tooltipDelay: t = 250, tooltipAriaHidden: s = !1, tabIndex: c } = e;
-            return (0, n.jsx)(r.m, {
+            let { onGift: n, tooltipDelay: l = 250, tooltipAriaHidden: s = !1, tabIndex: c } = e;
+            return (0, t.jsx)(r.m, {
                 text: o.intl.string(o.t["JCFN/y"]),
-                delay: t,
+                delay: l,
                 ariaHidden: s,
-                children: (0, n.jsx)(a.K, {
+                children: (0, t.jsx)(i.K, {
                     "aria-label": o.intl.string(o.t["JCFN/y"]),
                     variant: "primary",
-                    icon: i.GiftIcon,
+                    icon: a.GiftIcon,
                     size: "md",
-                    onClick: l,
+                    onClick: n,
                     tabIndex: c,
                 }),
             });

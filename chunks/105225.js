@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(827343),
     C = t(597798),
     x = t(401843),
-    f = t(820284),
-    p = t(933958),
+    p = t(820284),
+    f = t(933958),
     E = t(967812),
     I = t(793574),
     j = t(688810),
@@ -67,8 +67,8 @@ var i = t(477900),
     eg = t(702904),
     eC = t(471993),
     ex = t(442353),
-    ef = t(652215),
-    ep = t(806931),
+    ep = t(652215),
+    ef = t(806931),
     eE = t(49999),
     eI = t(731854),
     ej = t(843395);
@@ -92,8 +92,8 @@ function eN(e) {
         g = (0, B.Us)(),
         C = (0, u.yK)([et.A], () => et.A.getAllActiveStreams()),
         x = C.find((e) => e.ownerId === t.id),
-        f = l.useRef(null),
         p = l.useRef(null),
+        f = l.useRef(null),
         E = n.getGuildId(),
         I = l.useCallback(() => {
             if ((s?.(), !a)) return (0, eg.A)();
@@ -121,7 +121,7 @@ function eN(e) {
                                 return (
                                     _(!0),
                                     (0, i.jsx)(K.b, {
-                                        buttonRef: f,
+                                        buttonRef: p,
                                         dismissed: !1,
                                         onDismiss: () => {
                                             (t(eE.i.USER_DISMISS), _(!1));
@@ -133,7 +133,7 @@ function eN(e) {
             })(),
             (0, i.jsx)(F.A, {
                 children: (0, i.jsx)(A.Y, {
-                    targetElementRef: p,
+                    targetElementRef: f,
                     renderPopout: (e) => {
                         let { closePopout: l } = e;
                         return (0, i.jsx)(z.A, {
@@ -156,7 +156,7 @@ function eN(e) {
                         let { ...t } = e,
                             { isShown: l } = n;
                         return (0, i.jsx)("div", {
-                            ref: p,
+                            ref: f,
                             children: (function (e, n) {
                                 let { onClick: t, ...l } = e ?? { onClick: void 0 },
                                     s = null != x;
@@ -177,7 +177,7 @@ function eN(e) {
                                     popoutOpen: n,
                                     shouldShowTooltip: !n,
                                     renderNUXHighlight: N,
-                                    buttonRef: f,
+                                    buttonRef: p,
                                     onClick: null != x ? b : T,
                                 });
                             })(t, l),
@@ -203,10 +203,10 @@ let eT = l.memo(function (e) {
         { parentAnalyticsLocation: r } = (0, j.Ay)(),
         o = (0, u.bG)([v.A], () => v.A.getSelectedParticipant(s.id)),
         { reducedMotion: d } = l.useContext(h.C),
-        [g, f] = l.useState(!1),
-        p = o?.id,
-        E = (0, u.bG)([et.A], () => (null != p ? et.A.getActiveStreamForStreamKey(p) : null), [p]),
-        I = o?.type === ep.lp.STREAM && null != E && E.ownerId !== n?.id,
+        [g, p] = l.useState(!1),
+        f = o?.id,
+        E = (0, u.bG)([et.A], () => (null != f ? et.A.getActiveStreamForStreamKey(f) : null), [f]),
+        I = o?.type === ef.lp.STREAM && null != E && E.ownerId !== n?.id,
         N = (0, u.yK)([et.A], () =>
             et.A.getAllActiveStreamsForChannel(s.id).filter((e) => {
                 let { ownerId: t } = e;
@@ -226,7 +226,7 @@ let eT = l.memo(function (e) {
         R = l.useRef(null),
         M = l.useCallback(
             () =>
-                o?.type === ep.lp.ACTIVITY && (null != o.frameId || o.applicationId === a?.applicationId)
+                o?.type === ef.lp.ACTIVITY && (null != o.frameId || o.applicationId === a?.applicationId)
                     ? "ACTIVITY"
                     : I || y
                       ? "STREAM"
@@ -242,13 +242,13 @@ let eT = l.memo(function (e) {
                 transform: g && !d.enabled ? "scale(0.7)" : "scale(1)",
                 config: { mass: 2, tension: g ? 600 : 1e3, friction: 45, precision: 0.01, clamp: g },
                 onRest: () => {
-                    (V(M()), f(!1));
+                    (V(M()), p(!1));
                 },
             },
             "animate-always",
         );
     l.useEffect(() => {
-        M() !== P && f(!0);
+        M() !== P && p(!0);
     }, [P, M]);
     let w = l.useCallback(() => {
         if (null != E) (0, x.vN)((0, D._z)(E));
@@ -262,7 +262,7 @@ let eT = l.memo(function (e) {
                 channel: s,
                 currentUser: n,
                 activeStreams: N,
-                handleGoLive: ef.FXj,
+                handleGoLive: ep.FXj,
                 hideSelfOptions: !0,
                 onClose: t,
                 onInteraction: eb("ManageStreamsMenu"),
@@ -281,7 +281,7 @@ let eT = l.memo(function (e) {
                     let c = { isTrayButton: !1, centerButton: !0, popoutOpen: e };
                     switch (P) {
                         case "ACTIVITY":
-                            if (null == o || null == n || o.type !== ep.lp.ACTIVITY) return;
+                            if (null == o || null == n || o.type !== ef.lp.ACTIVITY) return;
                             if (null != o.frameId)
                                 return (0, i.jsx)(Q.A, {
                                     ...c,
@@ -373,7 +373,7 @@ function eS(e) {
     });
 }
 function eb(e) {
-    return (0, b.s)(e, I.A.VOICE_CONTROL_TRAY, { entrypoint: ep.GK.CARET });
+    return (0, b.s)(e, I.A.VOICE_CONTROL_TRAY, { entrypoint: ef.GK.CARET });
 }
 t.d(
     n,
@@ -397,7 +397,7 @@ t.d(
                 G = (0, u.bG)([O.default], () => null != O.default.getAwaitingRemoteSessionInfo()),
                 k = null != L,
                 U = (0, u.bG)([es.Ay], () => (L?.channelId ?? es.Ay.getVoiceChannelId()) === n.id),
-                H = (0, u.bG)([p.Ay], () => p.Ay.getCurrentEmbeddedActivity()),
+                H = (0, u.bG)([f.Ay], () => f.Ay.getCurrentEmbeddedActivity()),
                 { reachedLimit: K, limit: F } = (0, eo.A)(n),
                 { analyticsLocations: q } = (0, j.Ay)(I.A.VOICE_CONTROL_TRAY),
                 J = (0, Y.Ay)(n),
@@ -407,8 +407,8 @@ t.d(
             return U
                 ? (0, i.jsx)(j.f5, {
                       value: q,
-                      children: (0, i.jsxs)(f.A, {
-                          section: ef.JJy.VOICE_CONTROL_TRAY,
+                      children: (0, i.jsxs)(p.A, {
+                          section: ep.JJy.VOICE_CONTROL_TRAY,
                           children: [
                               (0, i.jsx)("div", { className: ej.rt, children: (0, i.jsx)(V.A, { channelId: n.id }) }),
                               (0, i.jsxs)("div", {
@@ -455,7 +455,7 @@ t.d(
                                                           suppress: b,
                                                           popoutOpen: l,
                                                           awaitingRemote: G,
-                                                          onClick: () => (0, T.A)(D, b, ef.JJy.VOICE_CONTROL_TRAY),
+                                                          onClick: () => (0, T.A)(D, b, ep.JJy.VOICE_CONTROL_TRAY),
                                                       });
                                                   },
                                               }),

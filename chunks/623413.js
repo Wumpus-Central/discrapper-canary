@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(175203),
     C = t(426660),
     x = t(403362),
-    f = t(597886),
-    p = t(110618),
+    p = t(597886),
+    f = t(110618),
     E = t(743115),
     I = t(792996),
     j = t(853325);
@@ -30,7 +30,7 @@ t.d(
                         ? (0, h.Ze)(t.guild_id, () => c.default.selectVoiceChannel(t.id))
                         : c.default.selectVoiceChannel(t.id);
                 }, [t.id, t.guild_id, N]),
-                T = n.filter((e) => e.type === f.wY.VOICE),
+                T = n.filter((e) => e.type === p.wY.VOICE),
                 S = (0, A.Ay)(t),
                 b = 4 === T.length ? 2 : 3,
                 y = (0, s.yK)([u.A], () => T.map((e) => u.A.getParticipant(t.id, e.id)).filter(x.Vq), [t.id, T]);
@@ -66,7 +66,7 @@ t.d(
                             tag: "div",
                             color: "text-default",
                             variant: "heading-lg/medium",
-                            children: (0, p.DO)(t, T),
+                            children: (0, f.DO)(t, T),
                         }),
                     }),
                     (0, i.jsxs)("div", {

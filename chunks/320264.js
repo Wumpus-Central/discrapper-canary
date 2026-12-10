@@ -24,12 +24,12 @@ var i = n(477900),
     u = n(173936),
     h = n(99677),
     C = n(194261),
-    E = n(34188),
+    A = n(34188),
     _ = n(577473),
-    A = n(403581),
-    g = n(323384),
-    p = n(625903),
-    T = n(659421),
+    E = n(403581),
+    p = n(323384),
+    T = n(625903),
+    g = n(659421),
     m = n(329308),
     N = n(571694),
     f = n(47167),
@@ -45,8 +45,8 @@ let O = function (e) {
 };
 var x = n(769015),
     v = n(106191),
-    U = n(682163),
-    L = n(376943),
+    L = n(682163),
+    U = n(376943),
     R = n(636585),
     D = n(71393),
     y = n(994500),
@@ -104,7 +104,7 @@ class V extends r.Component {
         let { guild: e } = this.props;
         return (0, i.jsx)("div", {
             className: P._C,
-            children: (0, i.jsx)(U.Ay, { tabIndex: -1, guild: e, size: U.Ay.Sizes.MINI, className: P.$f }),
+            children: (0, i.jsx)(L.Ay, { tabIndex: -1, guild: e, size: L.Ay.Sizes.MINI, className: P.$f }),
         });
     }
     renderName() {
@@ -405,10 +405,10 @@ class z extends r.Component {
 }
 function Z(e) {
     if (null != e.inviteCode) return { label: M.intl.string(M.t.w6QG3F), Icon: d.MagicDoorIcon };
-    let t = (0, L.vu)(e.path);
+    let t = (0, U.vu)(e.path);
     return null == t || void 0 === t.messageId
         ? { label: M.intl.string(M.t.qbSCqj), Icon: u.LinkIcon }
-        : (0, L.r9)(t)
+        : (0, U.r9)(t)
           ? { label: M.intl.string(M.t["6Fd/j1"]), Icon: h.ChatArrowRightIcon }
           : { label: M.intl.string(M.t.jQRwp4), Icon: C.LockIcon };
 }
@@ -442,21 +442,21 @@ class W extends r.Component {
 function q(e) {
     switch (e.type) {
         case m.t1.SHOP:
-            return { label: M.intl.string(M.t.pWG4ze), Icon: E.ShopIcon };
+            return { label: M.intl.string(M.t.pWG4ze), Icon: A.ShopIcon };
         case m.t1.SHOP_ORBS_TAB:
-            return { label: M.intl.string(M.t.fG3RIg), Icon: E.ShopIcon };
+            return { label: M.intl.string(M.t.fG3RIg), Icon: A.ShopIcon };
         case m.t1.QUEST_ORBS:
             return { label: `${M.intl.string(M.t.ElYQFS)} ${M.intl.string(M.t.JALI2K)}`, Icon: _.QuestsIcon };
         case m.t1.NITRO_HOME:
-            return { label: M.intl.string(M.t.Ipxkog), Icon: A.NitroWheelIcon };
+            return { label: M.intl.string(M.t.Ipxkog), Icon: E.NitroWheelIcon };
         case m.t1.QUEST_HOME:
             return { label: M.intl.string(M.t.JALI2K), Icon: _.QuestsIcon };
         case m.t1.APPS_HOME:
-            return { label: M.intl.string(M.t.PHjkRE), Icon: g.AppsIcon };
+            return { label: M.intl.string(M.t.PHjkRE), Icon: p.AppsIcon };
         case m.t1.SETTINGS:
-            return { label: e.label ?? M.intl.string(M.t["3D5yo/"]), Icon: p.SettingsIcon };
+            return { label: e.label ?? M.intl.string(M.t["3D5yo/"]), Icon: T.SettingsIcon };
         case m.t1.PLAYGROUND:
-            return { label: e.label ?? `${e.collectionId} Playground`, Icon: e.IconComponent ?? T.PotionIcon };
+            return { label: e.label ?? `${e.collectionId} Playground`, Icon: e.IconComponent ?? g.PotionIcon };
         default:
             return { label: e.id, Icon: u.LinkIcon };
     }

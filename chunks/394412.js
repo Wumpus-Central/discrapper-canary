@@ -14,13 +14,13 @@ var l = t(855986),
     g = t(974930),
     C = t(47868),
     x = t(792996),
-    f = t(410476);
+    p = t(410476);
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { channelId: n, showDismiss: p = !0 } = e,
+            let { channelId: n, showDismiss: f = !0 } = e,
                 E = (0, l.bG)([c.A], () => c.A.getChannel(n), [n]),
                 I = (0, m.RO)(n),
                 j = null != (0, m.Qs)(n),
@@ -67,14 +67,14 @@ t.d(
                                             })
                                           : (0, d.uR)({ eventId: e.id });
                                   },
-                                  onDismiss: p
+                                  onDismiss: f
                                       ? () => {
                                             var n;
                                             return ((n = e.id), void (0, h.Nt)(n));
                                         }
                                       : void 0,
                                   userCount: _[e.id],
-                                  className: f.f,
+                                  className: p.f,
                               },
                               e.id,
                           ),

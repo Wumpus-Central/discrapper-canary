@@ -1,4 +1,4 @@
-a.exports = {
+e.exports = {
     kL: "container_aIIJLt",
     c1: "emailText_aIIJLt",
     td: "iconText_aIIJLt",

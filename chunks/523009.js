@@ -36,7 +36,7 @@ let h = i.memo(function (e) {
     return (0, l.jsx)(x, { redactionType: t.value, label: t.label });
 });
 var f = n(641685);
-function j(e) {
+function g(e) {
     let { title: t, value: n, onChange: i, options: a, isDisabled: d = !1 } = e;
     return (0, l.jsxs)("div", {
         className: f.ar,
@@ -64,10 +64,10 @@ function j(e) {
         ],
     });
 }
-function g(e) {
+function j(e) {
     let { tooltipText: t, ...n } = e;
-    return (0, l.jsx)(a.m, { text: t, asContainer: !0, children: (0, l.jsx)(j, { ...n }) });
+    return (0, l.jsx)(a.m, { text: t, asContainer: !0, children: (0, l.jsx)(g, { ...n }) });
 }
 function A(e) {
-    return "tooltipText" in e && null != e.tooltipText ? (0, l.jsx)(g, { ...e }) : (0, l.jsx)(j, { ...e });
+    return "tooltipText" in e && null != e.tooltipText ? (0, l.jsx)(j, { ...e }) : (0, l.jsx)(g, { ...e });
 }

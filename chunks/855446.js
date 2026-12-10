@@ -13,8 +13,8 @@ var i,
     g = t(849269),
     C = t(881343),
     x = t(697675),
-    f = t(652215),
-    p = t(792996),
+    p = t(652215),
+    f = t(792996),
     E = t(441386);
 let I = ["embedded_cover"],
     j = { tension: 800, friction: 24 };
@@ -63,7 +63,7 @@ function N(e) {
                             children: (0, l.jsx)(u.E, {
                                 variant: "body-sm/medium",
                                 color: "text-overlay-light",
-                                children: p.intl.string(p.t.VJlc0S),
+                                children: f.intl.string(f.t.VJlc0S),
                             }),
                         }),
                     });
@@ -75,7 +75,7 @@ function N(e) {
                             children: (0, l.jsx)(u.E, {
                                 variant: "body-sm/medium",
                                 color: "text-overlay-light",
-                                children: p.intl.string(p.t["wH/wDO"]),
+                                children: f.intl.string(f.t["wH/wDO"]),
                             }),
                         }),
                     });
@@ -98,7 +98,7 @@ function N(e) {
             children: (e) => {
                 let { value: n } = e;
                 return (0, l.jsx)(h.N, {
-                    theme: f.NJ8.DARK,
+                    theme: p.NJ8.DARK,
                     children: (e) =>
                         (0, l.jsx)(m.A, {
                             applicationId: t.application.id,

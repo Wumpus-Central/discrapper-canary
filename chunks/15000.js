@@ -14,10 +14,10 @@ var i = n(477900),
     h = n(80556),
     g = n(557722),
     A = n(413599),
-    v = n(870570),
-    x = n(446868),
-    C = n(503698),
-    E = n.n(C),
+    C = n(870570),
+    v = n(446868),
+    x = n(503698),
+    E = n.n(x),
     _ = n(607399),
     b = n(43990),
     y = n(331322),
@@ -37,7 +37,7 @@ class P extends l.PureComponent {
             children: e.map((e) =>
                 e === N.Fz7.CAPTCHA
                     ? (0, i.jsx)(I.A, { onVerify: l, theme: n }, t)
-                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: x.A.getButtonTitle(e) }, e),
+                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: v.A.getButtonTitle(e) }, e),
             ),
         });
     }
@@ -135,10 +135,10 @@ class P extends l.PureComponent {
 var k = n(87404),
     L = n(53516);
 function D() {
-    let { action: e, theme: t } = (0, a.cf)([v.A, A.A], () => ({ action: v.A.getAction(), theme: A.A.theme })),
-        C = x.A.getVerificationTypes(e),
+    let { action: e, theme: t } = (0, a.cf)([C.A, A.A], () => ({ action: C.A.getAction(), theme: A.A.theme })),
+        x = v.A.getVerificationTypes(e),
         [E, _] = l.useState(0),
-        b = (0, m.Ay)(C);
+        b = (0, m.Ay)(x);
     function y() {
         ((0, d.Cw)(),
             (0, o.mM)(
@@ -156,10 +156,10 @@ function D() {
             {
                 type: r.ImpressionTypes.MODAL,
                 name: r.ImpressionNames.USER_ACTION_REQUIRED,
-                properties: { verification_type: C[0], verification_types: C },
+                properties: { verification_type: x[0], verification_types: x },
             },
             {},
-            [C.toString()],
+            [x.toString()],
         ),
         l.useEffect(
             () => (
@@ -172,7 +172,7 @@ function D() {
         ),
         l.useEffect(() => {
             b?.[0] === N.Fz7.PHONE &&
-                C?.[0] === N.Fz7.EMAIL &&
+                x?.[0] === N.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
@@ -186,9 +186,9 @@ function D() {
                     },
                     { modalKey: k.Pr, Layer: h.Ay, onCloseCallback: y },
                 );
-        }, [C, b]),
+        }, [x, b]),
         (0, i.jsx)(P, {
-            types: C,
+            types: x,
             captchaKey: E,
             onCaptchaVerify: function (e) {
                 s.Bo.post({

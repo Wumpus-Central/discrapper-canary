@@ -1,11 +1,11 @@
-var n = r(582128),
-    i = r(136857),
-    a = r(708146),
-    o = r(158317),
-    l = r(125114),
-    s = r(392226),
-    u = r(26279),
-    c = r(792996);
+var r = n(582128),
+    i = n(136857),
+    a = n(708146),
+    l = n(158317),
+    o = n(125114),
+    s = n(392226),
+    u = n(26279),
+    c = n(792996);
 class d extends Error {
     name = "OrderSigningFailed";
     constructor(e) {
@@ -18,36 +18,36 @@ class f extends Error {
         super(`Unexpected order status: ${e}`);
     }
 }
-r.d(
+n.d(
     t,
     {},
     {
         f: function (e) {
-            let { order: t, errorSource: r, onSignFailure: p, onError: _ } = e,
-                [w, h] = (0, n.useState)(null),
-                m = (0, n.useCallback)(
+            let { order: t, errorSource: n, onSignFailure: p, onError: _ } = e,
+                [w, h] = (0, r.useState)(null),
+                m = (0, r.useCallback)(
                     (e) => {
                         (h(e), _?.(e));
                     },
                     [_],
                 ),
-                g = (0, n.useCallback)(
-                    (e, t, n) => {
-                        a.r.report({ site: "order_sign", tags: { flow: r }, extra: t }, e);
-                        let o = e instanceof i.Ay ? e : new i.Ay(e),
-                            l = null != n ? new i.Ay(n) : o;
-                        return (m(l), l);
+                g = (0, r.useCallback)(
+                    (e, t, r) => {
+                        a.r.report({ site: "order_sign", tags: { flow: n }, extra: t }, e);
+                        let l = e instanceof i.Ay ? e : new i.Ay(e),
+                            o = null != r ? new i.Ay(r) : l;
+                        return (m(o), o);
                     },
-                    [r, m],
+                    [n, m],
                 );
             return {
                 error: w,
-                signOrder: (0, n.useCallback)(
+                signOrder: (0, r.useCallback)(
                     async function () {
                         let {
                             expectedRevision: e,
-                            loadId: r,
-                            purchaseToken: n,
+                            loadId: n,
+                            purchaseToken: r,
                             gatewayCheckoutContext: a,
                             errorExtra: _,
                             onSigningDeferred: w,
@@ -55,20 +55,20 @@ r.d(
                         if (null == t) return (m(new i.Ay("Order not created yet")), { type: "failed" });
                         h(null);
                         try {
-                            let i = await (0, o.Ub)({
+                            let i = await (0, l.Ub)({
                                 orderId: t.id,
                                 expectedRevision: e,
-                                loadId: r,
-                                purchaseToken: n,
+                                loadId: n,
+                                purchaseToken: r,
                                 gatewayCheckoutContext: a,
                             });
                             if (i.status === u.Re.SIGNED) return { type: "signed", order: i };
                             if (i.status === u.Re.SIGNING_IN_PROGRESS) {
                                 let e = i.billing_facet,
-                                    r = null != e ? e.order_signing_deferral_context : null;
-                                if ((w?.(i), null != r))
+                                    n = null != e ? e.order_signing_deferral_context : null;
+                                if ((w?.(i), null != n))
                                     try {
-                                        await (0, l.yu)(r);
+                                        await (0, o.yu)(n);
                                     } catch (e) {
                                         return (
                                             g(e, { ..._, orderId: t.id }, c.intl.string(c.t.khEaRI)), { type: "failed" }
@@ -81,7 +81,7 @@ r.d(
                             if (null != i.error) throw new d(i.error.code);
                             throw new f(i.status);
                         } catch (e) {
-                            if (e instanceof o.FY) return (await p?.(e.order), m(e), { type: "failed" });
+                            if (e instanceof l.FY) return (await p?.(e.order), m(e), { type: "failed" });
                             return (g(e, { ..._, orderId: t.id }), { type: "failed" });
                         }
                     },

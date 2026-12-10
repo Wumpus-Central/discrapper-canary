@@ -1,24 +1,24 @@
-i.r(t);
-var s = i(477900);
-i(582128);
-var n = i(646514);
-if (221552 == i.j) var r = i(996682);
-if (221552 == i.j) var l = i(27989);
-i.d(
-    t,
+t.r(i);
+var s = t(477900);
+t(582128);
+var n = t(646514);
+if (221552 == t.j) var r = t(996682);
+if (221552 == t.j) var l = t(27989);
+t.d(
+    i,
     {},
     {
         InboxIcon: function (e) {
             let {
-                    size: t = "md",
-                    width: i,
+                    size: i = "md",
+                    width: t,
                     height: a,
                     color: c = n.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: d = "",
                     ...o
                 } = e,
-                h = (0, l.J)(t),
-                u = h?.width ?? i,
+                h = (0, l.J)(i),
+                u = h?.width ?? t,
                 j = h?.height ?? a;
             return (0, s.jsx)("svg", {
                 ...(0, r.A)(o),

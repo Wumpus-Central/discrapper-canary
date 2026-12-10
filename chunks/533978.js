@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(421773),
     C = t(600597),
     x = t(209932),
-    f = t(458976),
-    p = t(123741),
+    p = t(458976),
+    f = t(123741),
     E = t(258204),
     I = t(674168),
     j = t(406559),
@@ -50,41 +50,41 @@ t.d(
                 { mute: q, suppress: J } = (0, b.A)(n),
                 Q = (0, s.bG)([O.Ay], () => O.Ay.isDeaf()),
                 W = q || J || Q,
-                $ = (0, f.VE)({ isSoundboardButtonDisabled: W }),
+                $ = (0, p.VE)({ isSoundboardButtonDisabled: W }),
                 [Z, ee] = (0, m.DP)($),
                 { analyticsLocations: en } = (0, u.Ay)(),
                 et = (0, E.t)(X) && !W,
                 ei = (0, s.bG)([x.A], () => x.A.getPremiumSounds().length),
                 el = !W && ei > 0,
-                { placement: es } = p.fe.useConfig(
+                { placement: es } = f.fe.useConfig(
                     { location: "ActionBarSoundboardButton" },
                     { autoTrackExposure: !W },
                 ),
-                ea = (0, p.oI)(es, p.XQ.ACTION_BAR),
+                ea = (0, f.oI)(es, f.XQ.ACTION_BAR),
                 [er, eo] = (0, h.kn)(el && ea ? [a.M.DEFAULT_NITRO_SOUNDS_COACHMARK] : [], { bypassAutoDismiss: !0 }),
                 ec = er === a.M.DEFAULT_NITRO_SOUNDS_COACHMARK,
                 [eu, ed] = l.useState(!1),
                 { showQuickAccess: eA } = (0, C.j)("ActionBarSoundboardButton"),
-                eh = (0, p.oI)(es, p.XQ.QUICK_ACCESS_TAKEOVER),
+                eh = (0, f.oI)(es, f.XQ.QUICK_ACCESS_TAKEOVER),
                 em = el && eh && eA,
                 [eg, eC] = (0, h.kn)(em ? [a.M.DEFAULT_NITRO_SOUNDS_SUGGESTED_POPOVER] : [], { bypassAutoDismiss: !0 }),
                 ex = null != eg,
-                ef = ec || ex,
-                ep = l.useCallback(
+                ep = ec || ex,
+                ef = l.useCallback(
                     (e) =>
                         (0, i.jsxs)("span", {
                             className: k.P,
                             children: [
-                                ef &&
+                                ep &&
                                     (0, i.jsx)("span", {
                                         className: k.o,
                                         "data-testid": "nitro-glow",
                                         "aria-hidden": !0,
                                     }),
-                                (0, i.jsx)(_.A, { showDot: et || ef, children: (0, i.jsx)(K, { ...e }) }),
+                                (0, i.jsx)(_.A, { showDot: et || ep, children: (0, i.jsx)(K, { ...e }) }),
                             ],
                         }),
-                    [K, et, ef],
+                    [K, et, ep],
                 ),
                 [eE, eI] = l.useState(eA),
                 ej = l.useCallback(
@@ -209,7 +209,7 @@ t.d(
                                     themeable: U,
                                     label: eR(),
                                     "aria-label": et ? G.intl.string(G.t.D923q4) : eR(),
-                                    iconComponent: ep,
+                                    iconComponent: ef,
                                     disabled: W,
                                     onContextMenu: eD,
                                     onClick: eG,
@@ -236,7 +236,7 @@ t.d(
                                 onTryItOut: eP,
                             }),
                         eB &&
-                            !ef &&
+                            !ep &&
                             (0, i.jsx)(v.A, {
                                 targetElementRef: eU,
                                 openSoundboardPicker: eM,

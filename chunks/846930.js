@@ -1,8 +1,8 @@
-var s = i(477900);
-i(582128);
-var n = i(503698),
-    r = i.n(n),
-    l = i(196318);
+var s = t(477900);
+t(582128);
+var n = t(503698),
+    r = t.n(n),
+    l = t(196318);
 function a() {
     return (0, s.jsx)("div", { className: l.jH });
 }
@@ -10,21 +10,21 @@ function c() {
     return (0, s.jsx)("div", { className: l.L1 });
 }
 function d(e) {
-    let { width: t } = e;
+    let { width: i } = e;
     return (0, s.jsxs)("div", {
         className: l.Ix,
         children: [
             (0, s.jsx)("div", { className: l.p }),
-            (0, s.jsx)("div", { className: l.HA, style: { width: `${t}px` } }),
+            (0, s.jsx)("div", { className: l.HA, style: { width: `${i}px` } }),
         ],
     });
 }
 let o =
-    221552 == i.j
+    221552 == t.j
         ? function (e) {
-              let { withBannerPadding: t } = e;
+              let { withBannerPadding: i } = e;
               return (0, s.jsxs)("div", {
-                  className: r()(l.kL, { [l.o5]: t }),
+                  className: r()(l.kL, { [l.o5]: i }),
                   children: [
                       (0, s.jsx)(c, {}),
                       (0, s.jsx)(d, { width: 100 }),
@@ -45,4 +45,4 @@ let o =
               });
           }
         : null;
-i.d(t, {}, { A: o });
+t.d(i, {}, { A: o });

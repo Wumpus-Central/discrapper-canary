@@ -21,9 +21,9 @@ t.d(
                     onMouseLeave: g,
                     renderNUXHighlight: C,
                     buttonRef: x,
-                    ...f
+                    ...p
                 } = e,
-                p = h ? r.l : r.A;
+                f = h ? r.l : r.A;
             t = A
                 ? o.intl.string(o.t.GFr0GR)
                 : u
@@ -37,7 +37,7 @@ t.d(
                 v = A ? a.ScreenDenyIcon : E;
             return (
                 l.useEffect(() => () => j(), [u, j]),
-                (0, i.jsx)(p, {
+                (0, i.jsx)(f, {
                     buttonRef: x,
                     isTrayButton: !0,
                     label: t,
@@ -51,7 +51,7 @@ t.d(
                     onMouseLeave: (e) => {
                         (g?.(e), I.onMouseLeave());
                     },
-                    ...f,
+                    ...p,
                 })
             );
         },

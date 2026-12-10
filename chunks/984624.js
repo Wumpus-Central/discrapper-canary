@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(707592),
     C = t(496092),
     x = t(132860),
-    f = t(508654),
-    p = t(792996);
+    p = t(508654),
+    f = t(792996);
 t.d(
     n,
     {},
@@ -22,7 +22,7 @@ t.d(
         A: function (e) {
             let { channelId: n, onClick: t } = e,
                 E = (0, u.Us)(),
-                I = (0, f.Qs)(n),
+                I = (0, p.Qs)(n),
                 j = (0, s.bG)([m.A], () => m.A.getChannel(n), [n]),
                 { canManageGuildEvent: v } = (0, d.nr)(j),
                 N = v(I),
@@ -44,13 +44,13 @@ t.d(
                                   "data-menu-migrated": !0,
                                   navId: "exit-options",
                                   onSelect: () => {},
-                                  "aria-label": p.intl.string(p.t["K6/mk3"]),
+                                  "aria-label": f.intl.string(f.t["K6/mk3"]),
                                   onClose: n,
                                   children: (0, i.jsx)(o.Dr, {
                                       id: "end-voice-event",
                                       color: "danger",
                                       action: S,
-                                      label: p.intl.string(p.t.qaYzPA),
+                                      label: f.intl.string(f.t.qaYzPA),
                                       leadingAccessory: { type: "icon", icon: c.CircleXIcon },
                                       icon: c.CircleXIcon,
                                   }),
@@ -64,13 +64,13 @@ t.d(
                           let { onClick: n } = e;
                           return (0, i.jsx)(h.A, {
                               buttonRef: _,
-                              label: p.intl.string(p.t["6vrfgt"]),
+                              label: f.intl.string(f.t["6vrfgt"]),
                               onClick: T,
                               onPopoutClick: n,
                           });
                       },
                   })
-                : (0, i.jsx)(h.A, { label: p.intl.string(p.t["6vrfgt"]), onClick: t });
+                : (0, i.jsx)(h.A, { label: f.intl.string(f.t["6vrfgt"]), onClick: t });
         },
     },
 );

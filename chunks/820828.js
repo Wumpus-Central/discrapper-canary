@@ -1,4 +1,4 @@
-n.d(t, { YG: () => A, bd: () => C, zp: () => v, jB: () => x, Oc: () => E, Zs: () => g, Td: () => h, bg: () => p });
+n.d(t, { YG: () => A, bd: () => x, zp: () => C, jB: () => v, Oc: () => E, Zs: () => g, Td: () => h, bg: () => p });
 var i = n(582128),
     l = n(196765),
     r = n(621466),
@@ -35,14 +35,14 @@ function A() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
     m?.finish(e);
 }
-function v() {
+function C() {
     return null != m;
 }
-function x(e) {
+function v(e) {
     return (0, a.xl)() && e.types.includes(d) && s.getConfig({ location: "isClipDrag" }).enabled;
 }
-function C(e) {
-    if (!x(e)) return;
+function x(e) {
+    if (!v(e)) return;
     let t = e.getData(d);
     if (m?.clipId !== t) return;
     let n = o.Ay.getClipById(t);
@@ -55,7 +55,7 @@ function E(e) {
         p = l && !t && !0 !== e.pending,
         h = i.useRef(null),
         g = i.useRef(null),
-        v = i.useCallback(
+        C = i.useCallback(
             (t) => {
                 let n = (0, r.vq)(t.target, Element)
                         ? t.target.closest('button, a, [role="button"], [data-clips-progress], [data-clips-avatars]')
@@ -74,28 +74,28 @@ function E(e) {
                     c = (e) => {
                         null != e.dataTransfer && (e.dataTransfer.dropEffect = "none");
                     },
-                    v = (e) => {
-                        "Escape" === e.key && (e.preventDefault(), e.stopPropagation(), C());
+                    C = (e) => {
+                        "Escape" === e.key && (e.preventDefault(), e.stopPropagation(), x());
                     },
-                    x = () => C(),
-                    C = function () {
+                    v = () => x(),
+                    x = function () {
                         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                         (clearTimeout(E),
                             a(e),
                             s.removeEventListener("dragover", c, !0),
-                            s.removeEventListener("dragend", x, !0),
-                            s.removeEventListener("keydown", v, !0),
+                            s.removeEventListener("dragend", v, !0),
+                            s.removeEventListener("keydown", C, !0),
                             delete i.dataset.clipDragging,
                             (m = null),
                             f.setState({ phase: "idle" }),
                             (g.current = null));
                     };
-                ((m = { clipId: e.id, finish: C }),
+                ((m = { clipId: e.id, finish: x }),
                     f.setState({ phase: "starting" }),
-                    (g.current = C),
+                    (g.current = x),
                     s.addEventListener("dragover", c, !0),
-                    s.addEventListener("dragend", x, !0),
-                    s.addEventListener("keydown", v, !0));
+                    s.addEventListener("dragend", v, !0),
+                    s.addEventListener("keydown", C, !0));
                 let E = setTimeout(() => {
                     (f.setState({ phase: "dragging" }), (i.dataset.clipDragging = "true"));
                 }, 0);
@@ -109,15 +109,15 @@ function E(e) {
                 return (
                     (e.draggable = p),
                     e.classList.add(c.sP),
-                    e.addEventListener("dragstart", v),
+                    e.addEventListener("dragstart", C),
                     () => {
                         (g.current?.(),
                             (e.draggable = !1),
                             e.classList.remove(c.sP),
-                            e.removeEventListener("dragstart", v));
+                            e.removeEventListener("dragstart", C));
                     }
                 );
-        }, [l, p, v]),
+        }, [l, p, C]),
         h
     );
 }

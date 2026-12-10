@@ -1,5 +1,5 @@
-var i = a(256905),
-    s = a(203982),
+var s = a(256905),
+    i = a(203982),
     n = a(652215);
 let l = { width: 1920, height: 1080 };
 a.d(
@@ -15,7 +15,7 @@ a.d(
                         (async function (e, t) {
                             let {
                                     key: a,
-                                    gameId: i,
+                                    gameId: s,
                                     videoURL: r,
                                     thumbnailURL: u,
                                     title: d,
@@ -27,10 +27,10 @@ a.d(
                                     if (null == e) return l;
                                     try {
                                         let { width: t, height: a } = await new Promise((t, a) => {
-                                            let i = new Image();
-                                            ((i.onload = () => t({ width: i.naturalWidth, height: i.naturalHeight })),
-                                                (i.onerror = () => a(Error("measureImage: the image failed to load"))),
-                                                (i.src = e));
+                                            let s = new Image();
+                                            ((s.onload = () => t({ width: s.naturalWidth, height: s.naturalHeight })),
+                                                (s.onerror = () => a(Error("measureImage: the image failed to load"))),
+                                                (s.src = e));
                                         });
                                         return t > 0 && a > 0 ? { width: t, height: a } : l;
                                     } catch {
@@ -51,17 +51,17 @@ a.d(
                                     width: m,
                                     height: h,
                                     title: d,
-                                    application: { id: i },
+                                    application: { id: s },
                                     spritesheet_image_url: o,
                                     spritesheet_vtt_url: c,
                                     clip_events_timeline: p,
                                 },
-                                onEnded: t ? () => s._.dispatch(n.jej.MODAL_CAROUSEL_NEXT) : void 0,
+                                onEnded: t ? () => i._.dispatch(n.jej.MODAL_CAROUSEL_NEXT) : void 0,
                             };
                         })(e, r),
                     ),
                 );
-            (0, i.R)({ location: "user_profile_widget_clip", items: u, startingIndex: a, shouldHideMediaOptions: !0 });
+            (0, s.R)({ location: "user_profile_widget_clip", items: u, startingIndex: a, shouldHideMediaOptions: !0 });
         },
     },
 );

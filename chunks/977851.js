@@ -14,8 +14,8 @@ var i = t(477900),
     g = t(741961),
     C = t(234320),
     x = t(20465),
-    f = t(108460),
-    p = t(693409),
+    p = t(108460),
+    f = t(693409),
     E = t(652215),
     I = t(792996);
 function j(e) {
@@ -31,7 +31,7 @@ function j(e) {
 function v(e) {
     let { className: n, channelId: t } = e,
         { unreadCount: l, mentionCount: s, isTyping: a, voiceChannelIsSelected: r } = j(t);
-    return (0, i.jsx)(f.A, { className: n, unreadCount: l, mentionCount: s, isTyping: a, canBadge: r });
+    return (0, i.jsx)(p.A, { className: n, unreadCount: l, mentionCount: s, isTyping: a, canBadge: r });
 }
 t.d(
     n,
@@ -46,7 +46,7 @@ t.d(
                     onClick: h,
                     inPopout: m,
                     showRequestToSpeakSidebar: g,
-                    toggleRequestToSpeakSidebar: f,
+                    toggleRequestToSpeakSidebar: p,
                     ...N
                 } = e,
                 { parentAnalyticsLocation: _ } = (0, u.Ay)(),
@@ -74,8 +74,8 @@ t.d(
                     );
                 })(t),
                 D = l.useCallback(() => {
-                    ((0, A.XJ)(_, A.OP.CHAT, !b), h?.(), !b && g && f?.(), c.A.updateChatOpen(t, !b));
-                }, [t, b, h, g, f, _]),
+                    ((0, A.XJ)(_, A.OP.CHAT, !b), h?.(), !b && g && p?.(), c.A.updateChatOpen(t, !b));
+                }, [t, b, h, g, p, _]),
                 M = l.useCallback(
                     (e) => {
                         let { className: n } = e;
@@ -110,7 +110,7 @@ t.d(
             return (
                 R > 0 && U.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),
                 O > 0 && U.push(I.intl.string(I.t.x5zAGZ)),
-                (0, i.jsx)(p.A, {
+                (0, i.jsx)(f.A, {
                     buttonRef: S,
                     onClick: D,
                     label: n,

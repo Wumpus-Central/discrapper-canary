@@ -1,10 +1,10 @@
-var i = a(582128);
+var s = a(582128);
 a.d(
     t,
     {},
     {
         A: function (e) {
-            return i.useMemo(
+            return s.useMemo(
                 () =>
                     e.clips.map((e) => {
                         switch (e.status) {

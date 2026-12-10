@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(394412),
     C = t(859894),
     x = t(931991),
-    f = t(426660),
-    p = t(576705),
+    p = t(426660),
+    f = t(576705),
     E = t(233993),
     I = t(19844),
     j = t(505543),
@@ -65,7 +65,7 @@ t.d(
     {
         A: function (e) {
             let { channel: n, onContinueClick: t } = e,
-                s = (0, r.bG)([p.A], () => p.A.can(E.QY, n), [n]),
+                s = (0, r.bG)([f.A], () => f.A.can(E.QY, n), [n]),
                 o = n.guild_id,
                 { canCreateGuildEvent: c } = (0, x.nr)(n),
                 A = (0, j.A)(n.id),
@@ -74,7 +74,7 @@ t.d(
                 className: N.kL,
                 ref: h,
                 children: [
-                    (0, i.jsx)(f.A, { eventTargetRef: h }),
+                    (0, i.jsx)(p.A, { eventTargetRef: h }),
                     (0, i.jsxs)("div", {
                         className: N.Qs,
                         children: [

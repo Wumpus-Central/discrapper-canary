@@ -610,8 +610,8 @@ function e5(e) {
         ],
     });
 }
-var e4 = n(633965),
-    e7 = n(857071),
+var e7 = n(633965),
+    e4 = n(857071),
     e8 = n(851109),
     e9 = n(72314),
     te = n(543897),
@@ -1142,8 +1142,8 @@ var tJ = n(245604),
     t3 = n(728321),
     t6 = n(260509),
     t5 = n(531053),
-    t4 = n(819638),
-    t7 = n(260727);
+    t7 = n(819638),
+    t4 = n(260727);
 let t8 = { origin: { x: -16, y: 0 }, targetWidth: 48, targetHeight: 48, offset: { x: 0, y: 0 } };
 function t9(e) {
     (0, ty.L3)(e, async () => {
@@ -1161,7 +1161,7 @@ function nt(e) {
         a = (0, _.yK)([tn.A], () => tn.A.getGuildsArray()),
         s = (0, _.bG)([ek.default], () => ek.default.getCurrentUser()),
         l = r.useMemo(() => a.some((e) => (0, t6.bM)(e, s)), [a, s]),
-        o = (0, L.re)((e) => (0, L.fD)(e, t4.fc)),
+        o = (0, L.re)((e) => (0, L.fD)(e, t7.fc)),
         { analyticsLocations: d } = (0, O.Ay)(),
         c = a.length >= 100 && !(0, t1.Om)(s);
     function u(e) {
@@ -1175,7 +1175,7 @@ function nt(e) {
     }
     let E = { showPill: !1, id: "create-join-button", selected: o, onContextMenu: t9, icon: tJ.CirclePlusIcon };
     return (0, i.jsx)("div", {
-        className: t7.Uq,
+        className: t4.Uq,
         children: (0, i.jsxs)(t3.A, {
             tutorialId: l ? "create-more-servers" : "create-first-server",
             inlineSpecs: t8,
@@ -1566,8 +1566,8 @@ let n5 = r.memo(function (e) {
         onContextMenu: M,
     });
 });
-var n4 = n(113494),
-    n7 = n(947832),
+var n7 = n(113494),
+    n4 = n(947832),
     n8 = n(821124),
     n9 = n(212455);
 function ie(e) {
@@ -2875,11 +2875,11 @@ let iB = r.memo(function (e) {
                 null != n
                     ? n
                     : p
-                      ? (0, i.jsx)(n7.A, { count: I })
+                      ? (0, i.jsx)(n4.A, { count: I })
                       : m
                         ? (0, i.jsx)("div", {
                               className: iF.j,
-                              children: (0, i.jsx)(n4.PauseIcon, {
+                              children: (0, i.jsx)(n7.PauseIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   className: iF.v,
@@ -3136,10 +3136,10 @@ function i5(e, t, n) {
         bottomInset: 16,
     };
 }
-function i4(e) {
+function i7(e) {
     return e.startsWith(eV.BVt.GUILD_DISCOVERY) || e.startsWith(eV.BVt.GLOBAL_DISCOVERY);
 }
-class i7 {
+class i4 {
     guildsTree;
     setScrolling;
     setIsScrolledToBottom;
@@ -3155,7 +3155,7 @@ class i7 {
             (this.setIsScrolledToBottom = n),
             (this.onScroll = i),
             (this.sizes = r),
-            (0, e4.u9)(this.getVisibleGuildIds));
+            (0, e7.u9)(this.getVisibleGuildIds));
     }
     setResizeObserver = () => {
         let e = this.scrollerRef.current?.getScrollerNode();
@@ -3174,7 +3174,7 @@ class i7 {
         let n = this.scrollerRef.current;
         if (
             null == n ||
-            (null == e && i4(window.location.pathname)) ||
+            (null == e && i7(window.location.pathname)) ||
             e === eV.sFm.SERVER_DISCOVERY_BADGE ||
             e === eV.sFm.E3_SERVER_DISCOVERY_BADGE
         )
@@ -3309,7 +3309,7 @@ function re(e) {
             let e = ti.Ay.getGuildsTree();
             return [e, e.version];
         }),
-        y = (0, _.bG)([e7.A], () => e7.A.lurkingGuildIds()),
+        y = (0, _.bG)([e4.A], () => e4.A.lurkingGuildIds()),
         L = r.useMemo(() => (E ? [] : y), [y, E]),
         b = (0, _.bG)([R.A], () => R.A.isFullscreenInContext()),
         { isSorting: D, startSorting: v, stopSorting: P } = (0, ta.A)(),
@@ -3337,7 +3337,7 @@ function re(e) {
         et = +!!K + +!!$ + +(ee === e8.RK.SERVER_RAIL_TOP),
         en = r.useMemo(() => {
             let e = i5(W, Y, 0);
-            return new i7(
+            return new i4(
                 N,
                 H,
                 eV.tEg,
@@ -3366,7 +3366,7 @@ function re(e) {
             return (eN.default.addChangeListener(e), () => eN.default.removeChangeListener(e));
         }, []));
     let { analyticsLocations: ei } = (0, O.Ay)(C.A.GUILDS_LIST),
-        er = i4(Z),
+        er = i7(Z),
         ea = r.useRef(null),
         {
             shouldShow: el,

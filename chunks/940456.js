@@ -1,19 +1,19 @@
 i.d(t, {
     Wp: () => x,
     e_: () => j,
-    jL: () => R,
+    jL: () => N,
     z9: () => A,
     cq: () => I,
     tT: () => S,
     Jr: () => G,
     dk: () => C,
     hU: () => y,
-    hE: () => V,
+    hE: () => M,
     KH: () => v,
     pj: () => b,
-    QK: () => N,
-    Ce: () => M,
-    as: () => U,
+    QK: () => R,
+    Ce: () => U,
+    as: () => V,
     Kz: () => P,
 });
 var s = i(390544),
@@ -179,8 +179,8 @@ let T = [
             entitlementId: "6",
         },
     ];
-var h = i(24641);
-function _(e) {
+var _ = i(24641);
+function h(e) {
     return { id: e.id, name: e.name, countryCode: e.country_code, pingUrl: e.ping_url, enabled: e.enabled };
 }
 var p = i(628049),
@@ -259,7 +259,7 @@ function I(e) {
           Promise.resolve())
         : n.Bo.get({ url: f.Rsh.GAME_SERVERS(e), rejectWithError: !0, retries: 2, signal: i }).then((t) => {
               if (null != t.body) {
-                  let i = t.body.reduce((e, t) => ((e[t.id] = (0, h.A)(t)), e), {});
+                  let i = t.body.reduce((e, t) => ((e[t.id] = (0, _.A)(t)), e), {});
                   r.h.dispatch({ type: "GAME_SERVER_FETCH_INSTANCES_SUCCESS", guildId: e, instances: i });
               }
           });
@@ -292,10 +292,10 @@ function x(e, t) {
 function v() {
     r.h.dispatch({ type: "GAME_SERVER_REGION_PING_STATE_RESET" });
 }
-function N(e, t) {
+function R(e, t) {
     r.h.dispatch({ type: "GAME_SERVER_REGION_PING_STATE_UPDATE", pingUrl: e, state: t });
 }
-function R(e, t, i, s) {
+function N(e, t, i, s) {
     return n.Bo.post({
         url: f.Rsh.GUILD_POWERUP_TOGGLE(e, t),
         body: { game_server_name: i, game_server_region: s },
@@ -324,7 +324,7 @@ function G(e) {
         (e) => {
             r.h.dispatch({
                 type: "GAME_SERVER_FETCH_REGIONS_SUCCESS",
-                regions: e.body.map(_).sort((e, t) => e.name.localeCompare(t.name)),
+                regions: e.body.map(h).sort((e, t) => e.name.localeCompare(t.name)),
             });
         },
     );
@@ -334,7 +334,7 @@ function C() {
         (e) => {
             r.h.dispatch({
                 type: "GAME_SERVER_FETCH_REGIONS_SUCCESS",
-                regions: e.body.regions.map(_).sort((e, t) => e.name.localeCompare(t.name)),
+                regions: e.body.regions.map(h).sort((e, t) => e.name.localeCompare(t.name)),
                 creationDisabled: !0 === e.body.creation_disabled,
             });
         },
@@ -350,12 +350,12 @@ function y() {
         });
     });
 }
-function V(e) {
+function M(e) {
     let t = d.A.getGameServers().find((t) => t.subscription_id === e);
     null != t &&
         r.h.dispatch({ type: "GAME_SERVER_UPDATE", guildId: void 0, gameServer: { ...t, status: s.M.STARTING } });
 }
-function M(e, t) {
+function U(e, t) {
     let i = d.A.getGameServers().find((t) => t.subscription_id === e);
     return null == i
         ? Promise.resolve()
@@ -387,8 +387,8 @@ function P(e) {
             })
     );
 }
-function U(e, t) {
+function V(e, t) {
     return n.Bo.post({ url: f.Rsh.GAME_SERVER_WAKE(e, t), rejectWithError: !0 }).then((t) => {
-        r.h.dispatch({ type: "GAME_SERVER_UPDATE_INSTANCE_SUCCESS", guildId: e, instance: (0, h.A)(t.body) });
+        r.h.dispatch({ type: "GAME_SERVER_UPDATE_INSTANCE_SUCCESS", guildId: e, instance: (0, _.A)(t.body) });
     });
 }

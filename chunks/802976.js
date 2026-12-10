@@ -15,16 +15,15 @@ n.d(
                 h = (0, l.bG)([r.A], () => (null != d && null != n ? r.A.getMessage(d, n) : void 0), [d, n]),
                 g = i.useMemo(() => (0, u.Vi)(t), [t]),
                 { enableDistributedClips: A } = o.A.useConfig({ location: "useMultiSourceConfig" }),
-                v = (0, l.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
-                x = (0, l.yK)([r.A], () =>
-                    v
-                        .map((e) => r.A.getMessage(e.channelId, e.messageId))
+                C = (0, l.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
+                v = (0, l.yK)([r.A], () =>
+                    C.map((e) => r.A.getMessage(e.channelId, e.messageId))
                         .filter(a.Vq)
                         .sort((e, t) => e.id.localeCompare(t.id))
                         .slice(0, 3),
                 );
             return i.useMemo(() => {
-                if (0 !== v.length && A)
+                if (0 !== C.length && A)
                     return {
                         original: {
                             id: t.id,
@@ -37,9 +36,9 @@ n.d(
                             label: t.title,
                             owner: { avatarUrl: h?.author?.getAvatarURL(m, 48) ?? "", name: h?.author?.username ?? "" },
                         },
-                        subSources: v.flatMap((e) => {
+                        subSources: C.flatMap((e) => {
                             if (null == g) return [];
-                            let t = x.find((t) => t.id === e.messageId && t.channel_id === e.channelId);
+                            let t = v.find((t) => t.id === e.messageId && t.channel_id === e.channelId);
                             if (null == t) return [];
                             let n = t.attachments.find((t) => t.id === e.attachmentId);
                             return null == n
@@ -58,7 +57,7 @@ n.d(
                         }),
                         activeSourceId: t.id,
                     };
-            }, [v, t, m, x, h, g, A, f, p]);
+            }, [C, t, m, v, h, g, A, f, p]);
         },
     },
 );

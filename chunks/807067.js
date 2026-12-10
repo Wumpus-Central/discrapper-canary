@@ -14,8 +14,8 @@ var i = t(477900),
     g = t(834730),
     C = t(320448),
     x = t(793574),
-    f = t(688810),
-    p = t(735991),
+    p = t(688810),
+    f = t(735991),
     E = t(786115),
     I = t(975412),
     j = t(392054),
@@ -58,7 +58,7 @@ function U(e) {
             sectionName: "app_launcher_in_voice_banner",
             sectionPosition: g?.position,
             sectionOverallPosition: 0,
-            promotionalLabel: null != g ? (0, p.Ii)(g.application) : void 0,
+            promotionalLabel: null != g ? (0, f.Ii)(g.application) : void 0,
         });
     return null == g || null == h || m
         ? null
@@ -96,7 +96,7 @@ t.d(
                     onMouseEnter: r,
                     onMouseLeave: o,
                     onClick: c,
-                    className: p,
+                    className: f,
                     ref: E,
                 } = e,
                 { id: v, guild_id: N } = t;
@@ -107,7 +107,7 @@ t.d(
                     s || a();
                 }, [a, s]));
             let _ = (0, T.Us)(),
-                { analyticsLocations: b, newestAnalyticsLocation: G } = (0, f.Ay)(x.A.ACTIVITIES_MINI_SHELF),
+                { analyticsLocations: b, newestAnalyticsLocation: G } = (0, p.Ay)(x.A.ACTIVITIES_MINI_SHELF),
                 V = _ === M.BRT.POPOUT,
                 B = ((n = t.getGuildId()), (0, R.A)({ guildId: n }).slice(0, 5));
             l.useEffect(() => {
@@ -133,13 +133,13 @@ t.d(
                     },
                     [r, t],
                 );
-            return (0, i.jsx)(f.f5, {
+            return (0, i.jsx)(p.f5, {
                 value: b,
                 children: (0, i.jsx)(S.A, {
                     children: (0, i.jsxs)(d.l, {
                         ref: E,
                         "aria-labelledby": k,
-                        className: p,
+                        className: f,
                         children: [
                             (0, i.jsx)(A.F, {
                                 forceLevel: 2,

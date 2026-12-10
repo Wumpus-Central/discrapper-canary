@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(688810),
     C = t(975412),
     x = t(384059),
-    f = t(379848),
-    p = t(267102),
+    p = t(379848),
+    f = t(267102),
     E = t(421773),
     I = t(168754),
     j = t(376086),
@@ -44,7 +44,7 @@ t.d(
                     },
                     [P],
                 ),
-                B = (0, p.Us)() === v.BRT.POPOUT,
+                B = (0, f.Us)() === v.BRT.POPOUT,
                 { parentAnalyticsLocation: w, newestAnalyticsLocation: H } = (0, g.Ay)(),
                 K = l.useCallback(() => {
                     ((0, x.XJ)(w, x.OP.ACTIVITY),
@@ -57,7 +57,7 @@ t.d(
                 Y = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
                 F = l.useRef(!1),
                 z = l.useRef(null);
-            return (0, i.jsx)(f.Ay, {
+            return (0, i.jsx)(p.Ay, {
                 contentTypes: Y,
                 children: (e) => {
                     let { visibleContent: l, markAsDismissed: s } = e,
@@ -94,7 +94,7 @@ t.d(
                                     : (0, i.jsx)(i.Fragment, {});
                             },
                             children: () =>
-                                (0, i.jsx)(f.GY, {
+                                (0, i.jsx)(p.GY, {
                                     contentType: a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE,
                                     latestVersion: G,
                                     children: (e) => {

@@ -21,9 +21,9 @@ t.d(
                     onMouseEnter: g,
                     onMouseLeave: C,
                     onClick: x,
-                    ...f
+                    ...p
                 } = e,
-                { parentAnalyticsLocation: p } = (0, r.Ay)(),
+                { parentAnalyticsLocation: f } = (0, r.Ay)(),
                 E = n || t || A,
                 I = h ? u.l : u.A,
                 j = (0, o.A)(n, t, A, m),
@@ -32,7 +32,7 @@ t.d(
             return (
                 l.useEffect(() => () => N(), [N, E]),
                 (0, i.jsx)(I, {
-                    ...f,
+                    ...p,
                     iconComponent: T,
                     isTrayButton: !0,
                     caretColor: E ? "red" : "primaryDark",
@@ -46,7 +46,7 @@ t.d(
                         (C?.(e), v.onMouseLeave());
                     },
                     onClick: (e) => {
-                        (x?.(e), (0, c.XJ)(p, c.OP.MIC, n));
+                        (x?.(e), (0, c.XJ)(f, c.OP.MIC, n));
                     },
                 })
             );
