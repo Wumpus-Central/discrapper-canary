@@ -7,6 +7,13 @@
     overflow: hidden
 }
 
+[data-conjure-full-bleed-canvas] .previewDmChat_4PmgpV {
+    box-sizing: border-box;
+    flex: none;
+    height: 100%;
+    width: 100%
+}
+
 .previewDmEmpty_4PmgpV {
     align-items: center;
     display: flex;
@@ -500,6 +507,14 @@
     position: relative
 }
 
+.canvasFullBleed_ajKoHp:has([data-conjure-preview-full-bleed]) {
+    padding: 0
+}
+
+.full-motion .canvasFullBleed_ajKoHp {
+    transition: padding .24s cubic-bezier(.22, 1, .36, 1)
+}
+
 .canvasGround_ajKoHp {
     background: var(--custom-conjure-canvas-background)
 }
@@ -652,4 +667,4 @@
     display: none
 }
 
-/*# sourceMappingURL=ab623e2e1eacc851.css.map*/
+/*# sourceMappingURL=ba0869c69ecc284b.css.map*/

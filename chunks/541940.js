@@ -5,6 +5,7 @@ e.exports = {
     ez: "channelViewMainPanel_ajKoHp",
     zt: "chatSidebarOpen_ajKoHp",
     Ji: "canvas_ajKoHp",
+    g3: "canvasFullBleed_ajKoHp",
     qj: "canvasGround_ajKoHp",
     p0: "canvasGrid_ajKoHp",
     RB: "canvasGridRipple_ajKoHp",

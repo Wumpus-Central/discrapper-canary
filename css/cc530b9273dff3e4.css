@@ -61,4 +61,15 @@
     max-width: none
 }
 
-/*# sourceMappingURL=d6359ae4e1bf05b2.css.map*/
+[data-conjure-full-bleed-canvas] .frame_vwokdZ[data-conjure-preview-full-bleed] {
+    border-color: transparent;
+    border-radius: 0;
+    border-width: 0;
+    box-shadow: none
+}
+
+[data-conjure-full-bleed-canvas] .frame_vwokdZ[data-conjure-preview-phone] {
+    border-radius: var(--radius-xl)
+}
+
+/*# sourceMappingURL=cc530b9273dff3e4.css.map*/

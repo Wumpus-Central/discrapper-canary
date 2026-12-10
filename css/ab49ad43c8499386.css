@@ -39,6 +39,21 @@
     margin-inline-end: -1px
 }
 
+.barSolid_KUyZhJ {
+    background: var(--background-base-lower);
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+    height: auto;
+    overflow-x: auto;
+    padding: var(--space-8);
+    scrollbar-width: none
+}
+
+.iconGroup_KUyZhJ {
+    align-items: center;
+    display: flex;
+    gap: var(--space-4)
+}
+
 .popout_d7pfz2 {
     background: var(--background-base-low);
     border: 1px solid var(--border-subtle);
@@ -298,4 +313,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=467ba0b1ee558e7a.css.map*/
+/*# sourceMappingURL=ab49ad43c8499386.css.map*/
