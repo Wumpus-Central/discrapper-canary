@@ -32,7 +32,7 @@ let j = (0, n(945810).mj)({
     name: "2026-12-amp-up-your-profile-negative-test",
     kind: "user",
     defaultConfig: { dismissOnNavigation: !1 },
-    variations: { 2: { dismissOnNavigation: !0 } },
+    variations: { 1: { dismissOnNavigation: !0 } },
 });
 var k = n(873298),
     g = n(834730),
