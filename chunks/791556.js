@@ -19,7 +19,7 @@ s.d(
     {
         A: function (e) {
             let { user: l, className: s, onOpenProfile: i } = e,
-                { mutualFriends: j, mutualGuilds: A } = (0, o.A)(l),
+                { mutualFriends: j, mutualGuilds: A } = (0, o.Ay)(l),
                 N = null != j && j.length > 0,
                 U = null != A && A.length > 0,
                 b = N && U ? "body-xs/normal" : "body-sm/normal";

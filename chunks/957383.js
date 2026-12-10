@@ -4703,7 +4703,7 @@ function aj(e) {
     let { user: t, guildId: n, channelId: r, onClose: s } = e,
         { analyticsLocations: a } = (0, b.Ay)(),
         { context: o, trackUserProfileAction: d } = (0, J.NJ)(),
-        { mutualFriends: u, mutualFriendsCount: c } = (0, an.A)(t),
+        { mutualFriends: u, mutualFriendsCount: c } = (0, an.Ay)(t),
         g = (0, at.A)();
     return (
         l.useEffect(() => {
@@ -5434,7 +5434,7 @@ function ak(e) {
 function aP(e) {
     let { user: t, onClose: n } = e,
         { trackUserProfileAction: l } = (0, J.NJ)(),
-        { mutualGuilds: r, isFetching: s } = (0, an.A)(t);
+        { mutualGuilds: r, isFetching: s } = (0, an.Ay)(t);
     return (0, i.jsx)(sz, {
         className: av.XG,
         fade: !0,
@@ -9409,7 +9409,7 @@ function cN(e) {
         e2 = ea !== es || e1 || null != eJ.interactionType,
         e4 = (function (e) {
             let { user: t, currentUser: n } = e,
-                { mutualFriendsCount: i, mutualGuilds: l } = (0, an.A)(t),
+                { mutualFriendsCount: i, mutualGuilds: l } = (0, an.Ay)(t),
                 r = l?.length,
                 s = (0, cf.A)(t),
                 o = (0, a3.A)(t.id),
