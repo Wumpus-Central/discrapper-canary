@@ -51,5 +51,10 @@ function p(e, t) {
             case l.hE.COLLECTION_SEQUENCED_OFFER:
                 return { type: i.type, promotion: e, position: i.position };
         }
-    return i.type === l.hE.COLLECT_AND_CLAIM ? { type: i.type, promotion: e, collectionId: i.collectionId } : null;
+    let r = t?.orbsReward;
+    return i.type === l.hE.COLLECTION_SEQUENCED_OFFER && (0, u.xG)(e) && null != r && r > 0
+        ? { type: i.type, promotion: e, position: i.position }
+        : i.type === l.hE.COLLECT_AND_CLAIM
+          ? { type: i.type, promotion: e, collectionId: i.collectionId }
+          : null;
 }
