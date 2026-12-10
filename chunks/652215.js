@@ -1751,8 +1751,6 @@ let ny = Object.freeze({
         CONJURE_PROJECT_LIMIT: "/conjure/project-limit",
         CONJURE_PROJECT_WS_TICKET: (e) => `/conjure/projects/${e}/ws-ticket`,
         CONJURE_PROJECT_REMIX_TICKET: (e) => `/conjure/projects/${e}/remix-ticket`,
-        CONJURE_PROJECT_PUBLISH: (e) => `/conjure/projects/${e}/publish`,
-        CONJURE_PROJECT_PUBLISH_PREVIEW: (e) => `/conjure/projects/${e}/publish-preview`,
         CONJURE_PROJECT_PREVIEW_DM: (e) => `/conjure/projects/${e}/preview-dm`,
         CONJURE_APPLICATION_CHANNELS: (e) => `/conjure/applications/${e}/channels`,
         GUILD_SPACE_IMAGE_TEXT_WIDGET_IMAGE: (e, t, n, i) => `/guild-space/${e}/image-text-widget/${t}/${n}.${i}`,

@@ -1355,7 +1355,7 @@ var nG = n(194261),
     nK = n(342296),
     nW = n(696451),
     nJ = n(427262),
-    nZ = n(502472),
+    nZ = n(611555),
     nX = n(104299),
     nq = n(258576),
     n$ = n(83246);
@@ -1427,7 +1427,7 @@ function n2(e) {
 function n3(e) {
     let { project: t, guildId: n } = e,
         i = r.useRef(null),
-        { creator: l } = (0, nZ.yv)(t),
+        { creator: l } = (0, nZ.y)(t),
         a = l?.id,
         o = (0, u.bG)([nW.Ay], () => (null != n && null != a ? nW.Ay.getMember(n, a) : null), [n, a]),
         d = (0, nz.gn)(n ?? void 0, a, o?.colorStrings ?? null);

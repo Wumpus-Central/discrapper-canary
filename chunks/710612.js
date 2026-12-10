@@ -718,7 +718,7 @@ if (null == e8 || "0.0.0" !== e8.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 692508, Version Hash: 6e24068641d8700736448b8fdc59016c1a6c116b`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 692512, Version Hash: 58bd5ebabd81af194aa710b304065db79356c74e`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "692508";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "692512";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2853,7 +2853,7 @@ let rL = (0, ri.Fe)({
                 n.e(849071),
                 n.e(167410),
                 n.e(918221),
-                n.e(134488),
+                n.e(792392),
                 n.e(732962),
                 n.e(296066),
                 n.e(520797),
@@ -3324,7 +3324,7 @@ let rL = (0, ri.Fe)({
                 n.e(300857),
                 n.e(167867),
                 n.e(864905),
-                n.e(810514),
+                n.e(870482),
                 n.e(242761),
                 n.e(765643),
                 n.e(334893),
@@ -17091,7 +17091,7 @@ let pT = "isHideDevBanner",
                     className: t_()(pg.Wz, pg.mr),
                     children: [
                         (0, D.jsx)(pm, { className: pg.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "692508" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "692512" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -21197,7 +21197,7 @@ let SC = (0, t$.Fe)({
                 n.e(849071),
                 n.e(167410),
                 n.e(918221),
-                n.e(134488),
+                n.e(792392),
                 n.e(732962),
                 n.e(296066),
                 n.e(520797),
@@ -21662,7 +21662,7 @@ let SC = (0, t$.Fe)({
                 n.e(300857),
                 n.e(167867),
                 n.e(864905),
-                n.e(810514),
+                n.e(870482),
                 n.e(203379),
             ]).then(n.bind(n, 703465)),
         webpackId: 703465,

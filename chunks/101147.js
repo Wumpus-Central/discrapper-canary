@@ -16,15 +16,15 @@ var l = n(477900),
     p = n(115982),
     g = n(855986),
     j = n(778712),
-    b = n(730134),
-    _ = n(287809),
+    _ = n(730134),
+    b = n(287809),
     v = n(427262),
     y = n(258576),
     w = n(792996),
     S = n(59678);
 function N(e) {
     let { userId: t } = e,
-        n = (0, g.bG)([_.default], () => _.default.getUser(t), [t]),
+        n = (0, g.bG)([b.default], () => b.default.getUser(t), [t]),
         a = (0, v.tx)(n);
     if (null == n || null == a) return null;
     let r = w.intl.formatToPlainString(y.default["664n2O"], { name: a });
@@ -35,42 +35,42 @@ function N(e) {
             className: S.jz,
             role: "img",
             "aria-label": r,
-            children: (0, l.jsx)(b.A, { user: n, size: j._3.SIZE_16, "aria-hidden": !0 }),
+            children: (0, l.jsx)(_.A, { user: n, size: j._3.SIZE_16, "aria-hidden": !0 }),
         }),
     });
 }
 var C = n(60160),
     A = n(162052);
 function I(e) {
-    let { projectId: t, node: n, presentation: r = "row", active: f = !1 } = e,
-        [h, k] = a.useState(!1),
-        g = a.useId(),
-        j = a.useCallback(() => k((e) => !e), []),
-        b = (0, p.WQ)(n),
+    let { projectId: t, node: n, active: r = !1 } = e,
+        [f, h] = a.useState(!1),
+        k = a.useId(),
+        g = a.useCallback(() => h((e) => !e), []),
+        j = (0, p.WQ)(n),
         _ = n.detail,
-        v = "failed" === n.status ? "text-feedback-critical" : "detail" === r ? "text-muted" : "text-default",
-        I = "text-muted" === v,
-        E = f && I ? "none" : h && I ? "currentColor" : v,
-        $ = s()(S.iq, { [A.Hz]: f && I }),
-        T = "detail" === r ? "body-md/normal" : "body-sm/normal",
-        B = "detail" === r ? "body-sm/normal" : "body-xs/normal",
-        D = null != t ? n.screenshots : [],
-        W = null != t ? n.attachments : [];
-    if (0 === _.length && 0 === D.length && 0 === W.length)
+        b = "failed" === n.status ? "text-feedback-critical" : "text-muted",
+        v = "text-muted" === b,
+        I = r && v ? "none" : f && v ? "currentColor" : b,
+        E = s()(S.iq, { [A.Hz]: r && v }),
+        $ = "body-md/normal",
+        T = "body-sm/normal",
+        B = null != t ? n.screenshots : [],
+        D = null != t ? n.attachments : [];
+    if (0 === _.length && 0 === B.length && 0 === D.length)
         return (0, l.jsx)("li", {
             "data-step-kind": n.labelKey ?? "step",
             "data-conjure-entrance": !0,
             className: S.Dx,
             children: (0, l.jsx)(i.E, {
                 tag: "div",
-                variant: T,
-                color: E,
+                variant: $,
+                color: I,
                 selectable: !0,
-                className: $,
-                children: (0, l.jsx)(C.A, { text: b, variant: T, prose: !0 }),
+                className: E,
+                children: (0, l.jsx)(C.A, { text: j, variant: $, prose: !0 }),
             }),
         });
-    let z = h ? u.ChevronSmallDownIcon : o.ChevronSmallRightIcon;
+    let W = f ? u.ChevronSmallDownIcon : o.ChevronSmallRightIcon;
     return (0, l.jsxs)("li", {
         "data-step-kind": n.labelKey ?? "step",
         "data-conjure-entrance": !0,
@@ -79,30 +79,30 @@ function I(e) {
             (0, l.jsxs)(d.D, {
                 tag: "div",
                 className: S.kG,
-                "aria-expanded": h,
-                "aria-controls": g,
-                "aria-label": w.intl.formatToPlainString(y.default["KE1KI+"], { step: b }),
-                onClick: j,
+                "aria-expanded": f,
+                "aria-controls": k,
+                "aria-label": w.intl.formatToPlainString(y.default["KE1KI+"], { step: j }),
+                onClick: g,
                 children: [
                     (0, l.jsx)(i.E, {
                         tag: "span",
-                        variant: T,
-                        color: E,
-                        className: $,
-                        children: (0, l.jsx)(C.A, { text: b, variant: T, prose: !0 }),
+                        variant: $,
+                        color: I,
+                        className: E,
+                        children: (0, l.jsx)(C.A, { text: j, variant: $, prose: !0 }),
                     }),
-                    (0, l.jsx)(z, { size: "xs", color: "currentColor", className: S.Ue }),
+                    (0, l.jsx)(W, { size: "xs", color: "currentColor", className: S.Ue }),
                 ],
             }),
             (0, l.jsxs)("div", {
-                id: g,
-                hidden: !h,
+                id: k,
+                hidden: !f,
                 "data-conjure-entrance": !0,
                 className: S.yJ,
                 children: [
                     _.map((e, t) => {
                         let a = n.detailDrivenBy[t],
-                            r = n.detailError[t] ?? null;
+                            u = n.detailError[t] ?? null;
                         return (0, l.jsxs)(
                             "div",
                             {
@@ -110,21 +110,21 @@ function I(e) {
                                 children: [
                                     (0, l.jsx)(i.E, {
                                         tag: "div",
-                                        variant: B,
-                                        color: f && I ? "none" : "text-muted",
+                                        variant: T,
+                                        color: r && v ? "none" : "text-muted",
                                         selectable: !0,
-                                        className: s()({ [A.Hz]: f && I }),
-                                        children: (0, l.jsx)(C.A, { text: e, variant: B }),
+                                        className: s()({ [A.Hz]: r && v }),
+                                        children: (0, l.jsx)(C.A, { text: e, variant: T }),
                                     }),
                                     null != a ? (0, l.jsx)(N, { userId: a }) : null,
-                                    null != r
+                                    null != u
                                         ? (0, l.jsx)(c.m, {
-                                              text: r,
+                                              text: u,
                                               ariaHidden: !0,
                                               children: (0, l.jsx)("span", {
                                                   className: S.n9,
                                                   role: "img",
-                                                  "aria-label": r,
+                                                  "aria-label": u,
                                                   children: (0, l.jsx)(m.WarningIcon, {
                                                       size: "xs",
                                                       color: "currentColor",
@@ -137,13 +137,13 @@ function I(e) {
                             t,
                         );
                     }),
-                    null != t && D.length > 0
+                    null != t && B.length > 0
                         ? (0, l.jsx)("div", {
                               className: S.y8,
-                              children: D.map((e) => (0, l.jsx)(M, { projectId: t, screenshotId: e }, e)),
+                              children: B.map((e) => (0, l.jsx)(M, { projectId: t, screenshotId: e }, e)),
                           })
                         : null,
-                    null != t && W.length > 0 ? (0, l.jsx)(x.A, { projectId: t, attachments: W }) : null,
+                    null != t && D.length > 0 ? (0, l.jsx)(x.A, { projectId: t, attachments: D }) : null,
                 ],
             }),
         ],

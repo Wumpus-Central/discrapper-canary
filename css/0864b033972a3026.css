@@ -167,18 +167,6 @@
     width: auto
 }
 
-.inline_SLTiF2 {
-    display: contents
-}
-
-.dismissible_SLTiF2 {
-    align-items: center;
-    display: flex;
-    gap: var(--space-8);
-    width: -moz-fit-content;
-    width: fit-content
-}
-
 .body_wZFbOM {
     align-items: center;
     display: flex;
@@ -277,4 +265,4 @@
     flex-shrink: 0
 }
 
-/*# sourceMappingURL=60f775f36927910a.css.map*/
+/*# sourceMappingURL=0864b033972a3026.css.map*/

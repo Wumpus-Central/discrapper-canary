@@ -30,10 +30,10 @@ n.d(
                     closed: g = !1,
                     tier: j,
                 } = e,
-                b = (0, i.SY)(n),
-                _ = (0, r.Q7)(m.intl.string(c.default.uk6jhJ), j),
+                _ = (0, i.SY)(n),
+                b = (0, r.Q7)(m.intl.string(c.default.uk6jhJ), j),
                 v = x ? void 0 : k,
-                y = null != v ? (0, s.nY)(v) : null != b ? (0, i.WQ)(b) : (h ?? m.intl.string(c.default.t8skVB)),
+                y = null != v ? (0, s.nY)(v) : null != _ ? (0, i.WQ)(_) : (h ?? m.intl.string(c.default.t8skVB)),
                 w =
                     n.length > 1 ||
                     n.some((e) => e.detail.length > 0 || e.screenshots.length > 0 || e.attachments.length > 0);
@@ -41,8 +41,8 @@ n.d(
                 glyph: (0, l.jsx)(a.u, {
                     asset: (0, l.jsx)(d.A, { size: 32 }),
                     assetSize: 32,
-                    title: _.title,
-                    body: _.body,
+                    title: b.title,
+                    body: b.body,
                     position: "left",
                     children: (0, l.jsx)("span", { className: f.nC, children: (0, l.jsx)(d.A, {}) }),
                 }),
@@ -55,11 +55,7 @@ n.d(
                     ? (0, l.jsx)("ol", {
                           className: f.dO,
                           children: n.map((e) =>
-                              (0, l.jsx)(
-                                  o.A,
-                                  { projectId: t, node: e, presentation: "detail", active: x && e === b },
-                                  e.id,
-                              ),
+                              (0, l.jsx)(o.A, { projectId: t, node: e, active: x && e === _ }, e.id),
                           ),
                       })
                     : void 0,
