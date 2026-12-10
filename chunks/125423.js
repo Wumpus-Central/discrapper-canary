@@ -512,7 +512,7 @@ function ef(e) {
                         s === r.tG.AUTHENTICATION_REQUIRED &&
                             (async function (e) {
                                 if (null == e) return;
-                                let t = (0, K.fN)(),
+                                let t = K.w1.getPendingPaymentChallenge(),
                                     { error: n } = await (0, K.ap)(e);
                                 null != n &&
                                     Y.r.report(

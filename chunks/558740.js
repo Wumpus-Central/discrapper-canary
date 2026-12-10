@@ -1,4 +1,4 @@
-n.d(t, { ap: () => g, yx: () => f, fN: () => m, Cv: () => A, _Z: () => I, uK: () => h, PU: () => S, So: () => E });
+n.d(t, { w1: () => m, ap: () => g, yx: () => h, Cv: () => f, _Z: () => p, uK: () => I, PU: () => S, So: () => A });
 var i = n(832081),
     r = n(855986),
     a = n(620632);
@@ -14,6 +14,27 @@ new l.A("StripeUtils");
 let u = new Map(),
     _ = new Set();
 function E(e) {
+    let t = null != e ? s.KEYS_BY_MERCHANT_ACCOUNT_ID?.[e] : null;
+    if ("string" == typeof e && "" !== e && "string" != typeof t && !_.has(e)) {
+        _.add(e);
+        try {
+            d.A.captureMessage(
+                "Stripe publishable key missing for merchant account",
+                {
+                    tags: {
+                        app_context: "billing",
+                        billing_context: "stripe_publishable_key",
+                        payment_gateway_merchant_account_id: e,
+                        build_environment: window.GLOBAL_ENV.PROJECT_ENV,
+                    },
+                },
+                "warning",
+            );
+        } catch {}
+    }
+    return "string" == typeof t && "" !== t ? t : (c.Gg3.STRIPE.KEY ?? "");
+}
+function A(e) {
     let t, n;
     try {
         [t, n] = (function (e) {
@@ -36,28 +57,8 @@ function E(e) {
         r = new Date();
     return (i.setMonth(i.getMonth() - 1), i.setMonth(i.getMonth() + 1, 1), i > r);
 }
-function A(e) {
-    let t = (function (e) {
-            let t = null != e ? s.KEYS_BY_MERCHANT_ACCOUNT_ID?.[e] : null;
-            if ("string" == typeof e && "" !== e && "string" != typeof t && !_.has(e)) {
-                _.add(e);
-                try {
-                    d.A.captureMessage(
-                        "Stripe publishable key missing for merchant account",
-                        {
-                            tags: {
-                                app_context: "billing",
-                                billing_context: "stripe_publishable_key",
-                                payment_gateway_merchant_account_id: e,
-                                build_environment: window.GLOBAL_ENV.PROJECT_ENV,
-                            },
-                        },
-                        "warning",
-                    );
-                } catch {}
-            }
-            return "string" == typeof t && "" !== t ? t : (c.Gg3.STRIPE.KEY ?? "");
-        })(e),
+function f(e) {
+    let t = E(e),
         n = u.get(t);
     if (null != n) return n;
     let r = (0, i.loadStripe)(t),
@@ -70,7 +71,7 @@ function A(e) {
         })();
     return (u.set(t, a), a);
 }
-async function f(e) {
+async function h(e) {
     let {
         stripe_payment_intent_client_secret: t,
         stripe_payment_intent_payment_method_id: n,
@@ -78,7 +79,7 @@ async function f(e) {
     } = (await a.Bo.get({ url: c.Rsh.BILLING_STRIPE_PAYMENT_INTENTS(e), oldFormErrors: !0, rejectWithError: !0 })).body;
     return { clientSecret: t, paymentMethodId: n ?? null, merchantAccountId: i ?? null };
 }
-function h(e) {
+function I(e) {
     let { billing_details: t } = e,
         n = t.address ?? {},
         i = {
@@ -92,48 +93,56 @@ function h(e) {
         };
     return { token: e.id, billingAddressInfo: i };
 }
-function I(e) {
+function p(e) {
     let { name: t, line1: n, line2: i, city: r, state: a, postalCode: s, country: l } = e;
     return { name: t, address: { line1: n, line2: i, city: r, state: a, postal_code: s, country: l } };
 }
-let p = null;
-function m() {
-    return p;
-}
+let m = new (class {
+    pendingPaymentChallenge = null;
+    setPendingPaymentChallenge(e) {
+        this.pendingPaymentChallenge = e;
+    }
+    getPendingPaymentChallenge() {
+        return this.pendingPaymentChallenge;
+    }
+    isStripeInstanceLockedByAnotherPayment(e) {
+        return null != this.pendingPaymentChallenge && this.pendingPaymentChallenge.paymentId !== e;
+    }
+})();
 async function g(e) {
     try {
-        let { clientSecret: t, merchantAccountId: n } = await f(e),
-            i = await A(n);
-        if (null == i) return { error: "unable to load stripe" };
-        let { error: r, paymentIntent: a } = await i.retrievePaymentIntent(t);
-        if (null != r) return { error: r };
-        if (null == a) return { error: "payment intent does not exist" };
-        let s = {};
+        let { clientSecret: t, merchantAccountId: n } = await h(e),
+            r = m.isStripeInstanceLockedByAnotherPayment(e) ? await (0, i.loadStripe)(E(n)) : await f(n);
+        if (null == r) return { error: "unable to load stripe" };
+        let { error: a, paymentIntent: s } = await r.retrievePaymentIntent(t);
+        if (null != a) return { error: a };
+        if (null == s) return { error: "payment intent does not exist" };
+        let l = {};
         switch (
-            ("requires_payment_method" === a.status &&
-                null != a.last_payment_error &&
-                null != a.last_payment_error.payment_method &&
-                (s.payment_method = a.last_payment_error.payment_method.id),
-            a.status)
+            ("requires_payment_method" === s.status &&
+                null != s.last_payment_error &&
+                null != s.last_payment_error.payment_method &&
+                (l.payment_method = s.last_payment_error.payment_method.id),
+            s.status)
         ) {
             case "requires_payment_method":
             case "requires_confirmation":
             case "requires_action": {
                 let n = { paymentId: e, startedAt: Date.now() };
-                null == p && (p = n);
+                null == m.getPendingPaymentChallenge() && m.setPendingPaymentChallenge(n);
                 try {
-                    let { error: e } = await i.confirmCardPayment(t, s);
+                    let { error: e } = await r.confirmCardPayment(t, l);
                     if (null != e) return { error: e };
                     return {};
                 } finally {
-                    p === n && (p = null);
+                    m.getPendingPaymentChallenge() === n && m.setPendingPaymentChallenge(null);
                 }
             }
             case "succeeded":
             case "processing":
                 return {};
             default:
-                return { error: `Invalid Payment Intent status: ${a.status}` };
+                return { error: `Invalid Payment Intent status: ${s.status}` };
         }
     } catch (e) {
         return { error: e };
