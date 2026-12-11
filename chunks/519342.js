@@ -21,7 +21,7 @@ var i = n(477900),
     v = n(614881),
     N = n(480890),
     E = n(450149),
-    b = n(607407),
+    b = n(59127),
     S = n(776231),
     T = n(267102),
     _ = n(209932),
@@ -83,7 +83,7 @@ function el(e) {
                 className: en.J,
                 style: { aspectRatio: r },
                 children: [
-                    (0, i.jsx)(b.A, { stream: n, className: en.y6, noText: !0 }),
+                    (0, i.jsx)(b.A, { variant: "cover", stream: n, className: en.y6 }),
                     (0, i.jsx)("div", {
                         className: en.ae,
                         "aria-hidden": !0,

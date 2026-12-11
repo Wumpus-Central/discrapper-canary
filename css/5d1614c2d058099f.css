@@ -46,6 +46,10 @@
     opacity: 0
 }
 
+.tile_NemNeq:has([data-stream-preview-fallback]) .controlBackground_NemNeq {
+    opacity: 0
+}
+
 .controlUser_NemNeq {
     align-items: center;
     display: flex;
@@ -120,6 +124,10 @@
     transition: opacity .2s ease-in-out
 }
 
+.streamPreview_NemNeq:has([data-stream-preview-fallback]) {
+    opacity: 1
+}
+
 .liveIndicator_NemNeq {
     inset-inline-end: 12px;
     position: absolute;
@@ -138,16 +146,4 @@
     z-index: 10
 }
 
-.watchButton_NemNeq {
-    align-items: center;
-    background: var(--background-mod-strong);
-    border-radius: var(--radius-lg);
-    cursor: pointer;
-    display: flex;
-    flex-direction: row;
-    gap: 4px;
-    justify-content: flex-end;
-    padding: 8px 12px
-}
-
-/*# sourceMappingURL=a5bdd3de017b0ee2.css.map*/
+/*# sourceMappingURL=5d1614c2d058099f.css.map*/

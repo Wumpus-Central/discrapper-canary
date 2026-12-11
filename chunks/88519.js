@@ -1,104 +1,104 @@
-var l = t(477900),
-    i = t(582128),
-    s = t(855986),
-    r = t(265872),
-    o = t(866665),
-    a = t(939249),
-    c = t(399162),
-    u = t(834730),
-    d = t(138017),
-    x = t(715482),
-    g = t(793574),
-    p = t(253932),
-    h = t(246356),
-    A = t(46653),
-    f = t(495867),
-    C = t(977997),
-    j = t(129230),
-    m = t(419490),
-    y = t(221501),
-    I = t(887298),
-    _ = t(696016),
-    b = t(652215),
-    E = t(636107),
-    S = t(146587),
-    v = t(899189);
-let P = new WeakMap();
-function w() {
-    j.default.track(b.HAw.TOOLTIP_VIEWED, { type: "clips_in_use_chip" });
+var l = n(477900),
+    s = n(582128),
+    r = n(855986),
+    i = n(265872),
+    a = n(866665),
+    o = n(939249),
+    c = n(176781),
+    u = n(834730),
+    d = n(138017),
+    A = n(715482),
+    g = n(793574),
+    f = n(253932),
+    h = n(246356),
+    p = n(46653),
+    x = n(495867),
+    m = n(977997),
+    C = n(129230),
+    E = n(419490),
+    S = n(221501),
+    y = n(887298),
+    j = n(696016),
+    b = n(652215),
+    _ = n(636107),
+    v = n(146587),
+    I = n(899189);
+let T = new WeakMap();
+function N() {
+    C.default.track(b.HAw.TOOLTIP_VIEWED, { type: "clips_in_use_chip" });
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { channelId: n } = e,
-                t = i.useRef(null),
-                A = i.useRef(null),
-                C = p.Q$.useSetting(),
-                L = (0, s.bG)([m.Ay], () => m.Ay.getClipsWarningShown(n), [n]),
-                { isNoticeVisible: N, dismissNotice: R } = (function (e, n) {
-                    let t = (0, s.bG)([f.A], () => f.A.getRTCConnection()),
-                        l = null == t || P.get(t) !== e,
-                        [r, o] = i.useState(() => n && l),
-                        [a, c] = i.useState(n);
+            let { channelId: t } = e,
+                n = s.useRef(null),
+                p = s.useRef(null),
+                m = f.Q$.useSetting(),
+                R = (0, r.bG)([E.Ay], () => E.Ay.getClipsWarningShown(t), [t]),
+                { isNoticeVisible: L, dismissNotice: P } = (function (e, t) {
+                    let n = (0, r.bG)([x.A], () => x.A.getRTCConnection()),
+                        l = null == n || T.get(n) !== e,
+                        [i, a] = s.useState(() => t && l),
+                        [o, c] = s.useState(t);
                     return (
-                        n !== a && (c(n), n && l && o(!0)),
-                        i.useEffect(() => {
-                            if (!r) return;
-                            j.default.track(b.HAw.TOOLTIP_VIEWED, { type: "clips_in_use_chip_notice" });
-                            let n = f.A.getRTCConnection();
-                            null != n && P.set(n, e);
-                            let t = setTimeout(() => o(!1), _.Vi);
-                            return () => clearTimeout(t);
-                        }, [r, e]),
-                        { isNoticeVisible: r, dismissNotice: i.useCallback(() => o(!1), []) }
+                        t !== o && (c(t), t && l && a(!0)),
+                        s.useEffect(() => {
+                            if (!i) return;
+                            C.default.track(b.HAw.TOOLTIP_VIEWED, { type: "clips_in_use_chip_notice" });
+                            let t = x.A.getRTCConnection();
+                            null != t && T.set(t, e);
+                            let n = setTimeout(() => a(!1), j.Vi);
+                            return () => clearTimeout(n);
+                        }, [i, e]),
+                        { isNoticeVisible: i, dismissNotice: s.useCallback(() => a(!1), []) }
                     );
-                })(n, L),
-                T = S.intl.string(C ? E.default.Q0dnKS : E.default.PaU7x6),
-                k = S.intl.string(C ? E.default.j56Eyx : E.default["1PDyrY"]);
+                })(t, R),
+                k = v.intl.string(m ? _.default.Q0dnKS : _.default.PaU7x6),
+                M = v.intl.string(m ? _.default.j56Eyx : _.default["1PDyrY"]);
             return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (0, l.jsx)(r.Y, {
-                        targetElementRef: t,
+                    (0, l.jsx)(i.Y, {
+                        targetElementRef: n,
                         position: "bottom",
                         align: "right",
-                        animation: r.Y.Animation.NONE,
+                        animation: i.Y.Animation.NONE,
                         onRequestOpen: function () {
-                            (j.default.track(b.HAw.OPEN_POPOUT, {
+                            (C.default.track(b.HAw.OPEN_POPOUT, {
                                 type: "Clips In Call Voice Menu",
                                 location: g.A.CLIPS_EA_IN_CALL_CLIPS_CHIP,
                             }),
-                                R());
+                                P());
                         },
                         renderPopout: (e) => {
-                            let { closePopout: n } = e;
-                            return (0, l.jsx)(h.A, { children: (0, l.jsx)(I.A, { closePopout: n }) });
+                            let { closePopout: t } = e;
+                            return (0, l.jsx)(h.A, { children: (0, l.jsx)(y.A, { closePopout: t }) });
                         },
-                        children: (e, n) => {
-                            let { isShown: i } = n;
-                            return (0, l.jsx)(o.m, {
-                                text: S.intl.string(S.t.DJXW3G),
-                                shouldShow: !i && !N,
-                                onTooltipShow: w,
-                                children: (0, l.jsxs)(a.D, {
+                        children: (e, t) => {
+                            let { isShown: s } = t;
+                            return (0, l.jsx)(a.m, {
+                                text: v.intl.string(v.t.DJXW3G),
+                                shouldShow: !s && !L,
+                                onTooltipShow: N,
+                                children: (0, l.jsxs)(o.D, {
                                     ...e,
                                     onMouseEnter: () => {
-                                        (e.onMouseEnter?.(), R());
+                                        (e.onMouseEnter?.(), P());
                                     },
-                                    innerRef: t,
-                                    className: v.jw,
-                                    "aria-label": T,
+                                    innerRef: n,
+                                    className: I.jw,
+                                    "aria-label": k,
                                     "aria-haspopup": "menu",
                                     children: [
                                         (0, l.jsx)(c.ClipsIcon, { size: "xxs", color: "currentColor" }),
                                         (0, l.jsxs)(u.E, {
                                             variant: "body-xs/semibold",
                                             color: "none",
-                                            className: v.Pf,
+                                            className: I.Pf,
                                             children: [
-                                                S.intl.string(E.default.Q0dnKS),
-                                                !C &&
+                                                v.intl.string(_.default.Q0dnKS),
+                                                !m &&
                                                     (0, l.jsxs)(l.Fragment, {
                                                         children: [
                                                             " \xb7 ",
@@ -106,21 +106,21 @@ t.d(
                                                                 tag: "span",
                                                                 variant: "body-xs/semibold",
                                                                 color: "text-muted",
-                                                                children: S.intl.string(S.t.l4qZrp),
+                                                                children: v.intl.string(v.t.l4qZrp),
                                                             }),
                                                         ],
                                                     }),
                                             ],
                                         }),
                                         (0, l.jsx)("span", {
-                                            ref: A,
-                                            className: v.ai,
-                                            children: i
+                                            ref: p,
+                                            className: I.ai,
+                                            children: s
                                                 ? (0, l.jsx)(d.ChevronLargeUpIcon, {
                                                       size: "xxs",
                                                       color: "currentColor",
                                                   })
-                                                : (0, l.jsx)(x.ChevronLargeDownIcon, {
+                                                : (0, l.jsx)(A.ChevronLargeDownIcon, {
                                                       size: "xxs",
                                                       color: "currentColor",
                                                   }),
@@ -130,19 +130,19 @@ t.d(
                             });
                         },
                     }),
-                    (0, l.jsx)(y.A, { targetElementRef: A, shouldShow: N, text: k, onRequestClose: R }),
+                    (0, l.jsx)(S.A, { targetElementRef: p, shouldShow: L, text: M, onRequestClose: P }),
                 ],
             });
         },
         y: function (e) {
-            return (0, s.bG)(
-                [f.A, A.default, C.A, m.Ay],
+            return (0, r.bG)(
+                [x.A, p.default, m.A, E.Ay],
                 () => {
-                    if (null == e || f.A.getChannelId() !== e) return !1;
-                    let n = A.default.getId();
-                    return Object.values(C.A.getVoiceStatesForChannel(e)).some((e) => {
-                        let { userId: t } = e;
-                        return t !== n && m.Ay.isClipsEnabledForUser(t);
+                    if (null == e || x.A.getChannelId() !== e) return !1;
+                    let t = p.default.getId();
+                    return Object.values(m.A.getVoiceStatesForChannel(e)).some((e) => {
+                        let { userId: n } = e;
+                        return n !== t && E.Ay.isClipsEnabledForUser(n);
                     });
                 },
                 [e],

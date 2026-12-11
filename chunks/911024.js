@@ -673,7 +673,7 @@ function tL(e) {
 }
 var tM = n(419490),
     tk = n(475358),
-    tP = n(399162),
+    tP = n(176781),
     tV = n(572164);
 function tG(e) {
     let { trackView: t, trackClick: n } = tf(eD.KS.ClipsNotification, { notif_type: eD.KS.ClipsNotification });

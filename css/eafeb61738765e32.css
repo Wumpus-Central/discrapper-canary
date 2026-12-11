@@ -374,6 +374,14 @@
     display: block
 }
 
+.streamingPopoutImg_R0WNX5[data-stream-preview-fallback] {
+    padding-block: 0
+}
+
+.streamingPopoutImg_R0WNX5[data-stream-preview-fallback] img {
+    margin-inline: 0
+}
+
 .voiceChannelPopoutReactorHeader_R0WNX5 {
     display: flex;
     justify-content: space-between
@@ -489,4 +497,4 @@
     padding: 16px
 }
 
-/*# sourceMappingURL=2be8db711482aa94.css.map*/
+/*# sourceMappingURL=eafeb61738765e32.css.map*/

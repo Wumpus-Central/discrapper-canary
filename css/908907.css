@@ -5894,36 +5894,39 @@ html .tabBadge_u88IQl {
     width: 100%
 }
 
-.emptyPreviewContainer_hELJz2 {
-    align-items: center;
-    position: absolute;
-    top: 0;
-    inset-inline: 0;
-    bottom: 0;
+.inset_hELJz2 {
+    box-sizing: border-box;
+    contain: inline-size;
     display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-8);
+    justify-content: flex-start;
+    padding-block: var(--space-8)
+}
+
+.insetNoText_hELJz2 {
     justify-content: center
 }
 
-.emptyPreviewImage_hELJz2 {
-    background-position: 50%;
-    background-repeat: no-repeat;
-    height: 60%;
-    width: 80%
+.insetIllustration_hELJz2 {
+    align-self: stretch;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    margin-inline: var(--space-8)
 }
 
-.emptyPreviewText_hELJz2 {
+.insetText_hELJz2 {
     text-align: center
 }
 
-.images-light .emptyPreviewImage_hELJz2 {
-    background-image: url("/assets/bc689a4cf705a445.svg")
+.cover_hELJz2 {
+    overflow: hidden
 }
 
-.images-dark .emptyPreviewImage_hELJz2 {
-    background-image: url("/assets/6b1a461f35c05c7a.svg")
+.coverIllustration_hELJz2 {
+    display: block;
+    -o-object-fit: cover;
+    object-fit: cover
 }
 
 .pill_nFH31_ {
@@ -6266,4 +6269,4 @@ html .tabBadge_u88IQl {
     width: 100%
 }
 
-/*# sourceMappingURL=908907.e18229f72e8eed3c.css.map*/
+/*# sourceMappingURL=908907.4e829d4a170ef828.css.map*/

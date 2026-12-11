@@ -151,7 +151,7 @@ var i = {
     "./FullscreenEnterIcon.web.tsx": ["729475", []],
     "./TvIcon.web.tsx": ["748562", []],
     "./BoostTier3Icon.web.tsx": ["899784", [876401]],
-    "./ClipsIcon.web.tsx": ["399162", []],
+    "./ClipsIcon.web.tsx": ["176781", []],
     "./EmojiWearyFaceIcon.web.tsx": ["122451", [826640]],
     "./StickerRetryIcon.web.tsx": ["496869", [60870]],
     "./XXsmallIcon.web.tsx": ["342917", []],

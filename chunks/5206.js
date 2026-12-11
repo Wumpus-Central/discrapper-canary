@@ -284,7 +284,7 @@ let e$ = i.memo(function (e) {
         e3 = i.useCallback(() => ey.current?.focus(), []),
         e4 = (0, eC.n)(C);
     (0, eG.N_)(E, ek, C.id);
-    let { eventEmitter: e5, handleEditorSelectionChanged: e7 } = (0, eG.ml)(ey, c, d),
+    let { eventEmitter: e7, handleEditorSelectionChanged: e5 } = (0, eG.ml)(ey, c, d),
         e8 = i.useCallback(
             (e) => {
                 function t(e) {
@@ -394,7 +394,7 @@ let e$ = i.memo(function (e) {
         tg = (0, eG.NO)(ey),
         tp = (0, eG.Vu)(e6, E, ey),
         tA = (0, eG.C)({ editorRef: ey, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e8 });
-    (0, ev.R)(e5, C.guild_id, C.id);
+    (0, ev.R)(e7, C.guild_id, C.id);
     let [tf, tC] = i.useState(!1),
         tE = i.useCallback(() => {
             (th(), tC(!0));
@@ -426,7 +426,7 @@ let e$ = i.memo(function (e) {
             (null != Y && I.A.remove(C.id, Y, ex.C.ChannelMessage), eo(C.id, { heroUploadId: null }));
         }, [C.id, Y]);
     return (0, l.jsx)(ec.Sv, {
-        value: e5,
+        value: e7,
         children: (0, l.jsxs)(es.f5, {
             value: eh,
             children: [
@@ -518,7 +518,7 @@ let e$ = i.memo(function (e) {
                                                         onEnter: tr,
                                                         onSpace: to,
                                                         onMoveSelection: tc,
-                                                        onSelectionChanged: e7,
+                                                        onSelectionChanged: e5,
                                                         onMaybeShowAutocomplete: tt,
                                                         onHideAutocomplete: tn,
                                                         promptToUpload: N,
@@ -830,8 +830,8 @@ let e4 = (0, n(945810).mj)({
     defaultConfig: { announcementComposer: !1 },
     variations: { 1: { announcementComposer: !0 } },
 });
-var e5 = n(319365),
-    e7 = n(405651),
+var e7 = n(319365),
+    e5 = n(405651),
     e8 = n(151271),
     e6 = n(407278),
     e9 = n(81400),
@@ -1035,7 +1035,7 @@ var tv = n(885071),
     tj = n(39738),
     tT = n(513609),
     tN = n(892414),
-    tM = n(399162),
+    tM = n(176781),
     tR = n(636107),
     tD = n(273692);
 function tk() {
@@ -1165,7 +1165,7 @@ let t3 = i.memo(function (e) {
             ],
         });
     }),
-    t5 = i.memo(function (e) {
+    t7 = i.memo(function (e) {
         let t,
             { channelId: n } = e,
             s = (0, h.bG)([ti.default], () => ti.default.getId()),
@@ -1215,7 +1215,7 @@ let t3 = i.memo(function (e) {
             ],
         });
     });
-var t7 = n(208343),
+var t5 = n(208343),
     t8 = n(31408),
     t6 = n(810685),
     t9 = n(806621),
@@ -1972,7 +1972,7 @@ class nX extends i.PureComponent {
                                                 }),
                                             }),
                                             children: [
-                                                (0, l.jsxs)(e5.h1, {
+                                                (0, l.jsxs)(e7.h1, {
                                                     channelId: t.id,
                                                     children: [
                                                         (0, l.jsx)(nT.A.Provider, {
@@ -2003,7 +2003,7 @@ class nX extends i.PureComponent {
                                                                   onSubmit: nW,
                                                                   className: a()(nz.Zd, { [nz.Mf]: !b }),
                                                                   children: [
-                                                                      C && (0, l.jsx)(t5, { channelId: t.id }),
+                                                                      C && (0, l.jsx)(t7, { channelId: t.id }),
                                                                       t.isPrivate()
                                                                           ? (0, l.jsx)(nk.A, {
                                                                                 channel: t,
@@ -2034,7 +2034,7 @@ class nX extends i.PureComponent {
 }
 function nY(e) {
     let { channel: t } = e,
-        { conversationFocus: n } = (0, e5.D7)();
+        { conversationFocus: n } = (0, e7.D7)();
     return null != n ? null : (0, l.jsx)(S.Ay, { channel: t, isInTextChannel: !0 });
 }
 let nQ = i.memo(function (e) {
@@ -2052,7 +2052,7 @@ let nQ = i.memo(function (e) {
         x = (0, h.bG)([tZ.A], () => tZ.A.isEnabled()),
         I =
             ((t = a.id),
-            (i = (0, t7.A)(t8.uD.CHAT_INPUT)),
+            (i = (0, t5.A)(t8.uD.CHAT_INPUT)),
             (s = (0, h.bG)([tZ.A], () => tZ.A.isEnabled({ shakeLocation: t8.uD.CHAT_INPUT }))),
             (0, h.bG)([tY.A, tJ.Ay, ti.default], () =>
                 s && tY.A.isTyping(t, ti.default.getId())
@@ -2063,7 +2063,7 @@ let nQ = i.memo(function (e) {
         b = ((n = a.id), (0, h.bG)([ex.A], () => ex.A.getScheduledMessage(n))),
         v = (0, h.bG)([tJ.Ay, ti.default], () => tJ.Ay.getUserCombo(ti.default.getId(), a.id)),
         j = (0, S.rj)(a),
-        T = null != (0, e7.QG)(a.id),
+        T = null != (0, e5.QG)(a.id),
         N = (0, S.aW)(a),
         M = (0, e6.L)(a.id),
         R = j.length > 0 || T || a.rateLimitPerUser > 0 || null != v || null != N || M,

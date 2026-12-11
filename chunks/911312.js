@@ -15,5 +15,4 @@ e.exports = {
     Rh: "streamPreview_NemNeq",
     Ok: "liveIndicator_NemNeq",
     TP: "watchActionContainer_NemNeq",
-    kx: "watchButton_NemNeq",
 };

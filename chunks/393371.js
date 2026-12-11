@@ -4,7 +4,7 @@ var l = n(855986),
     a = n(684339),
     s = n(450149),
     r = n(652896),
-    o = n(607407),
+    o = n(59127),
     c = n(259264),
     d = n(616356),
     u = n(24898),
@@ -21,7 +21,7 @@ n.d(
                 f = (0, l.bG)([d.A], () => d.A.getActiveStreamForApplicationStream(t), [t]),
                 g = (0, l.bG)([h.A], () => h.A.getStreamId(t.ownerId, t.guildId, m.x.STREAM), [t]),
                 { previewUrl: x } = (0, s.A)(t.guildId, t.channelId, t.ownerId),
-                C = (0, i.jsx)(o.A, { stream: t, className: n, noText: !0 });
+                C = (0, i.jsx)(o.A, { variant: "cover", stream: t, className: n });
             return null != A &&
                 u.Ay.supports(m.O5.VIDEO) &&
                 null != g &&

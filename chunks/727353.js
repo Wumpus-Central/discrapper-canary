@@ -14,10 +14,10 @@ var e = n(503698),
     N = n(860447),
     j = n(329554),
     A = n(711589),
-    p = n(607407),
+    p = n(59127),
     E = n(652215),
-    I = n(146587),
-    v = n(417979);
+    v = n(146587),
+    I = n(417979);
 n.d(
     s,
     {},
@@ -32,30 +32,30 @@ n.d(
                     showHeader: x = !1,
                     wrapperClassName: h,
                 } = l,
-                { actionString: E, canWatch: g, channel: y } = (0, A.K)(s);
-            return null == y
+                { actionString: E, canWatch: y, channel: g } = (0, A.K)(s);
+            return null == g
                 ? null
                 : (0, a.jsxs)("div", {
-                      className: i()(v.yt, h),
+                      className: i()(I.yt, h),
                       children: [
                           x &&
                               (0, a.jsx)(N.A, {
                                   accessory: (0, a.jsx)(u.Ay, { size: u.ed.SMALL }),
-                                  children: I.intl.string(I.t["HV97U/"]),
+                                  children: v.intl.string(v.t["HV97U/"]),
                               }),
                           null != c
                               ? (0, a.jsxs)(d.D, {
                                     onClick: c,
-                                    className: v.GE,
+                                    className: I.GE,
                                     children: [
-                                        (0, a.jsx)(p.A, { className: v.oz, stream: s, noImage: !0 }),
-                                        g
+                                        (0, a.jsx)(p.A, { className: I.oz, stream: s }),
+                                        y
                                             ? (0, a.jsx)("div", {
-                                                  className: v.xD,
+                                                  className: I.xD,
                                                   children: (0, a.jsx)(r.E, {
                                                       variant: "body-sm/normal",
                                                       color: "none",
-                                                      className: v.ON,
+                                                      className: I.ON,
                                                       children: E,
                                                   }),
                                               })
@@ -63,16 +63,16 @@ n.d(
                                     ],
                                 })
                               : (0, a.jsxs)("div", {
-                                    className: v.GE,
+                                    className: I.GE,
                                     children: [
-                                        (0, a.jsx)(p.A, { className: v.oz, stream: s, noImage: !0 }),
-                                        g
+                                        (0, a.jsx)(p.A, { className: I.oz, stream: s }),
+                                        y
                                             ? (0, a.jsx)("div", {
-                                                  className: v.xD,
+                                                  className: I.xD,
                                                   children: (0, a.jsx)(r.E, {
                                                       variant: "body-sm/normal",
                                                       color: "none",
-                                                      className: v.ON,
+                                                      className: I.ON,
                                                       children: E,
                                                   }),
                                               })
@@ -80,14 +80,14 @@ n.d(
                                     ],
                                 }),
                           (0, a.jsx)("div", {
-                              className: v.JN,
+                              className: I.JN,
                               children:
                                   null != n
                                       ? (0, a.jsx)(j.A, {
                                             showHeader: !1,
                                             presenceActivity: n,
                                             userId: e.id,
-                                            channel: y,
+                                            channel: g,
                                             applicationStream: s,
                                             onAction: m,
                                         })
@@ -97,7 +97,7 @@ n.d(
                                             user: e,
                                             guildId: s.guildId,
                                             channelId: s.channelId,
-                                            className: v.lx,
+                                            className: I.lx,
                                             onAction: m,
                                         }),
                           }),
@@ -112,8 +112,8 @@ n.d(
                     user: u,
                     onWatchStream: N,
                     onAction: j,
-                    showHeader: g = !1,
-                    hideTip: y = !1,
+                    showHeader: y = !1,
+                    hideTip: g = !1,
                     className: _,
                 } = l,
                 { actionString: R, canWatch: b } = (0, A.K)(s),
@@ -130,15 +130,15 @@ n.d(
                 ),
                 M =
                     null != n && null != n.name
-                        ? I.intl.formatToPlainString(I.t["4CQq9Q"], { name: n.name })
-                        : I.intl.string(I.t["Jpkr/q"]),
+                        ? v.intl.formatToPlainString(v.t["4CQq9Q"], { name: n.name })
+                        : v.intl.string(v.t["Jpkr/q"]),
                 O = (0, a.jsxs)(a.Fragment, {
                     children: [
-                        g &&
+                        y &&
                             (0, a.jsxs)("div", {
-                                className: v.WG,
+                                className: I.WG,
                                 children: [
-                                    null != P && (0, a.jsx)(h.A, { game: P, className: v.lK }),
+                                    null != P && (0, a.jsx)(h.A, { game: P, className: I.lK }),
                                     (0, a.jsx)(r.E, {
                                         variant: "body-xs/semibold",
                                         color: "currentColor",
@@ -149,16 +149,16 @@ n.d(
                         null != N
                             ? (0, a.jsxs)(d.D, {
                                   onClick: N,
-                                  className: v.i1,
+                                  className: I.i1,
                                   children: [
-                                      (0, a.jsx)(p.A, { className: v.oz, stream: s }),
+                                      (0, a.jsx)(p.A, { className: I.oz, stream: s }),
                                       b
                                           ? (0, a.jsx)("div", {
-                                                className: v.xD,
+                                                className: I.xD,
                                                 children: (0, a.jsx)(r.E, {
                                                     variant: "body-sm/normal",
                                                     color: "none",
-                                                    className: v.ON,
+                                                    className: I.ON,
                                                     children: R,
                                                 }),
                                             })
@@ -166,16 +166,16 @@ n.d(
                                   ],
                               })
                             : (0, a.jsxs)("div", {
-                                  className: v.i1,
+                                  className: I.i1,
                                   children: [
-                                      (0, a.jsx)(p.A, { className: v.oz, stream: s }),
+                                      (0, a.jsx)(p.A, { className: I.oz, stream: s }),
                                       b
                                           ? (0, a.jsx)("div", {
-                                                className: v.xD,
+                                                className: I.xD,
                                                 children: (0, a.jsx)(r.E, {
                                                     variant: "body-sm/normal",
                                                     color: "none",
-                                                    className: v.ON,
+                                                    className: I.ON,
                                                     children: R,
                                                 }),
                                             })
@@ -183,7 +183,7 @@ n.d(
                                   ],
                               }),
                         (0, a.jsxs)("div", {
-                            className: v.rf,
+                            className: I.rf,
                             children: [
                                 null != n
                                     ? (0, a.jsx)(t.A, {
@@ -207,22 +207,22 @@ n.d(
                                           user: u,
                                           guildId: s.guildId,
                                           channelId: s.channelId,
-                                          className: v.lx,
+                                          className: I.lx,
                                           onAction: j,
                                       }),
-                                !y &&
+                                !g &&
                                     (0, a.jsx)(x.A, {
                                         type: x.A.Types.INLINE,
-                                        className: v.PP,
-                                        children: __OVERLAY__ ? I.intl.string(I.t.YRdw70) : I.intl.string(I.t.CCTgbF),
+                                        className: I.PP,
+                                        children: __OVERLAY__ ? v.intl.string(v.t.YRdw70) : v.intl.string(v.t.CCTgbF),
                                     }),
                             ],
                         }),
                     ],
                 });
             return (0, a.jsx)("div", {
-                className: v.yt,
-                children: (0, a.jsx)("div", { className: i()(v.Rh, _), children: O }),
+                className: I.yt,
+                children: (0, a.jsx)("div", { className: i()(I.Rh, _), children: O }),
             });
         },
     },

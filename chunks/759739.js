@@ -19889,7 +19889,7 @@ let _h = (0, h.E2)(f.X.REGISTERED_GAMES_CURRENT_GAME_SETTING, {
         usePredicate: nR.Pi,
         buildLayout: () => [_p],
     });
-var _T = n(399162),
+var _T = n(176781),
     _x = n(341923),
     _I = n(419490),
     __ = n(572164),

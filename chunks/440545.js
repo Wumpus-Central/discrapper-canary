@@ -19,7 +19,7 @@ var l = n(477900),
     E = n(753727),
     C = n(652896),
     j = n(638480),
-    I = n(607407),
+    I = n(59127),
     b = n(872363),
     S = n(174100),
     y = n(310685),
@@ -42,7 +42,7 @@ function U(e) {
     let { stream: t, isSmall: n, selected: i, isSelfStream: r } = e;
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            (0, l.jsx)(I.A, { className: a()(H.HL, H.gH), stream: t, noText: !0 }),
+            (0, l.jsx)(I.A, { variant: "cover", className: H.HL, imageClassName: H.gH, stream: t }),
             !i &&
                 (0, l.jsxs)("div", {
                     className: a()(H.Qs, H.JK, { [H.EX]: n }),
@@ -392,9 +392,10 @@ function eu(e) {
             className: a()(H.Qs, H.Rh, { [H.EX]: ec }),
             children: [
                 (0, l.jsx)(I.A, {
-                    noImage: !0,
-                    noText: !0,
-                    className: a()(H.HL, { [H.gH]: null == q }),
+                    variant: "cover",
+                    noImage: b < 340,
+                    className: H.HL,
+                    imageClassName: null == q ? H.gH : void 0,
                     stream: t.stream,
                 }),
                 n
@@ -404,7 +405,7 @@ function eu(e) {
                               (0, l.jsx)("div", {
                                   className: H.lO,
                                   children: (0, l.jsx)(o.$, {
-                                      variant: "secondary",
+                                      variant: "overlay-secondary",
                                       size: ec ? "sm" : "md",
                                       text: b < 175 ? F.intl.string(F.t.I6JG46) : F.intl.string(F.t["7Xq/nV"]),
                                   }),
@@ -415,7 +416,7 @@ function eu(e) {
                                         children: (0, l.jsx)(u.m, {
                                             text: F.intl.string(F.t.wCrzut),
                                             children: (0, l.jsx)(c.K, {
-                                                variant: "secondary",
+                                                variant: "overlay-secondary",
                                                 size: ec ? "sm" : "md",
                                                 icon: d.EyePlusIcon,
                                                 "aria-label": F.intl.string(F.t.wCrzut),
