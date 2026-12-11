@@ -1,7 +1,10 @@
 r.exports = {
     p$: "emptyState_gjSLrr",
     nV: "gallery_gjSLrr",
+    MF: "suggestedClipsCollapse_gjSLrr",
+    HH: "suggestedClipsClip_gjSLrr",
     $k: "suggestedClips_gjSLrr",
+    IT: "suggestedClipsCollapseExit_gjSLrr",
     aM: "previewFrame_gjSLrr",
     PP: "mediaClip_gjSLrr",
     VH: "preview_gjSLrr",

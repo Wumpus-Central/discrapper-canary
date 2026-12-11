@@ -188,8 +188,36 @@
     gap: var(--space-12)
 }
 
+.suggestedClipsCollapse_gjSLrr {
+    --custom-suggested-clips-exit-ease: cubic-bezier(0.2, 0, 0, 1);
+    display: grid;
+    grid-template-rows: 1fr
+}
+
+.suggestedClipsClip_gjSLrr {
+    min-height: 0
+}
+
 .suggestedClips_gjSLrr {
-    margin-top: var(--space-16)
+    padding-top: var(--space-16)
+}
+
+.emptyState_gjSLrr+.suggestedClipsCollapse_gjSLrr .suggestedClips_gjSLrr {
+    padding-top: 0
+}
+
+.suggestedClipsCollapseExit_gjSLrr {
+    grid-template-rows: 0fr;
+    margin-top: calc(var(--space-8)*-1);
+    opacity: 0
+}
+
+.suggestedClipsCollapseExit_gjSLrr .suggestedClipsClip_gjSLrr {
+    overflow: hidden
+}
+
+.full-motion .suggestedClipsCollapseExit_gjSLrr {
+    transition: grid-template-rows .2s var(--custom-suggested-clips-exit-ease), margin-top .2s var(--custom-suggested-clips-exit-ease), opacity .12s var(--custom-suggested-clips-exit-ease)
 }
 
 .previewFrame_gjSLrr {
@@ -409,4 +437,4 @@ html:not(.keyboard-mode) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayV
     transition: opacity .15s ease-out
 }
 
-/*# sourceMappingURL=ef7193c2307d0b32.css.map*/
+/*# sourceMappingURL=e63e279f58cd6655.css.map*/
