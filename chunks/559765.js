@@ -14,35 +14,36 @@ var r,
         (r.Timeout = "timeout"),
         (r.ReadStarted = "read-started"),
         r),
-    u = (((i = {}).Connect = "connect"), (i.Close = "close"), i),
-    c =
-        (((s = {})[(s.EventList = 0)] = "EventList"),
-        (s[(s.Ack = 1)] = "Ack"),
-        (s[(s.StreamDrawing = 2)] = "StreamDrawing"),
-        s);
-function d(e, t, n, r) {
+    u = (((i = {}).Connect = "connect"), (i.Close = "close"), i);
+let c = BigInt("0x8000000000000000");
+var d =
+    (((s = {})[(s.EventList = 0)] = "EventList"),
+    (s[(s.Ack = 1)] = "Ack"),
+    (s[(s.StreamDrawing = 2)] = "StreamDrawing"),
+    s);
+function h(e, t, n, r) {
     (e.setBigUint64(0, t), e.setBigUint64(8, n), e.setUint8(16, r));
 }
-function h(e) {
+function f(e) {
     return e.replace(/([?&]token=)[^&\s"'<>)]*/gi, "$1<redacted>");
 }
-function f(e) {
-    return "string" == typeof e ? h(e) : null;
-}
 function g(e) {
-    let t = null != e && "object" == typeof e ? e.stack : void 0;
-    return `Uncaught exception in worker ${f(String(e))}. Trace: ${f(String(t))}`;
+    return "string" == typeof e ? f(e) : null;
 }
-function p(e, t) {
+function p(e) {
+    let t = null != e && "object" == typeof e ? e.stack : void 0;
+    return `Uncaught exception in worker ${g(String(e))}. Trace: ${g(String(t))}`;
+}
+function m(e, t) {
     let n = null != e && "object" == typeof e ? e : {},
         r = "<invalid URL>";
     try {
         r = new URL(t).host;
     } catch {}
-    return JSON.stringify({ name: f(n.name), message: f(n.message), endpoint: r });
+    return JSON.stringify({ name: g(n.name), message: g(n.message), endpoint: r });
 }
 (n(323874), n(14289), n(35956));
-var m =
+var b =
     (((a = {}).Connect = "connect"),
     (a.Disconnect = "disconnect"),
     (a.Key = "key"),
@@ -58,19 +59,19 @@ var m =
     (a.Drop = "drop"),
     (a.Log = "log"),
     a);
-function b(e) {
-    postMessage([m.Log, e]);
+function y(e) {
+    postMessage([b.Log, e]);
 }
-let y = [2, 2, 4, 1, 1, 0, 0, 0, 2, 1, 1, 4, 4, 1, 1, 0, 0],
-    w = 1e3 / 120,
-    k = (1e3 / 120) * 4;
-function v(e, t) {
+let w = [2, 2, 4, 1, 1, 0, 0, 0, 2, 1, 1, 4, 4, 1, 1, 0, 0],
+    k = 1e3 / 120,
+    v = (1e3 / 120) * 4;
+function S(e, t) {
     let n = (e - t) & 65535;
     return n > 0 && n <= 32767;
 }
-class S {
+class U {
     context;
-    static packetTypes = [c.EventList, c.Ack];
+    static packetTypes = [d.EventList, d.Ack];
     hosting = !1;
     peerMap = new Map();
     drainedCallback = null;
@@ -85,7 +86,7 @@ class S {
         this.context.emit(e, ...n);
     }
     readFailure(e) {
-        b(h(`Failed to read ${e}, trace ${e.stack}`));
+        y(f(`Failed to read ${e}, trace ${e.stack}`));
     }
     receive(e, t) {
         if (t.byteLength < 21 || e.destination !== this.context.userId) return;
@@ -93,16 +94,16 @@ class S {
             r = e.type,
             i = t.getUint32(17);
         switch (r) {
-            case c.EventList:
+            case d.EventList:
                 this.handleEventPacket(n, i, t);
                 break;
-            case c.Ack: {
+            case d.Ack: {
                 let e = this.peerMap.get(i);
                 null != e && this.handleAckPacket(e, t);
                 break;
             }
             default:
-                b(`Unhandled packet type ${r}`);
+                y(`Unhandled packet type ${r}`);
         }
     }
     command(e, t) {
@@ -164,7 +165,7 @@ class S {
             },
             r = new DataView(n.writeBuffer);
         return (
-            d(r, t, this.context.userId, c.EventList),
+            h(r, t, this.context.userId, d.EventList),
             r.setUint32(17, e),
             r.setUint16(21, n.nextSeqNumber),
             this.peerMap.set(e, n),
@@ -182,80 +183,80 @@ class S {
         let a = !1;
         for (let l = 23; l < n.byteLength; r = (r + 1) & 65535) {
             let o = n.getUint8(l++);
-            if (v(r, i.processedSeqNumber)) {
+            if (S(r, i.processedSeqNumber)) {
                 switch (o) {
                     case 0:
                     case 1:
                         let u = n.getUint16(l);
-                        this.emit(m.Key, t, u, 0 === o);
+                        this.emit(b.Key, t, u, 0 === o);
                         break;
                     case 2: {
                         let e = n.getInt16(l),
                             r = n.getInt16(l + 2);
-                        this.emit(m.MouseMove, t, e, r);
+                        this.emit(b.MouseMove, t, e, r);
                         break;
                     }
                     case 8:
                         let c = n.getInt16(l);
-                        (b(`Received mouse wheel ${c}`), this.emit(m.MouseWheel, t, c));
+                        (y(`Received mouse wheel ${c}`), this.emit(b.MouseWheel, t, c));
                         break;
                     case 3:
                     case 4: {
                         let e = n.getUint8(l);
-                        this.emit(m.MouseButton, t, e, 3 === o);
+                        this.emit(b.MouseButton, t, e, 3 === o);
                         break;
                     }
                     case 9:
                     case 10: {
                         let e = n.getUint8(l);
-                        this.emit(m.ControllerButton, t, e, 9 === o);
+                        this.emit(b.ControllerButton, t, e, 9 === o);
                         break;
                     }
                     case 11:
                     case 12: {
                         let e = n.getInt16(l),
                             r = n.getInt16(l + 2);
-                        this.emit(m.ControllerStick, t, 11 === o, e, r);
+                        this.emit(b.ControllerStick, t, 11 === o, e, r);
                         break;
                     }
                     case 13:
                     case 14: {
                         let e = n.getUint8(l);
-                        this.emit(m.ControllerTrigger, t, 13 === o, e);
+                        this.emit(b.ControllerTrigger, t, 13 === o, e);
                         break;
                     }
                     case 15:
                     case 16:
-                        this.emit(m.ControllerPlug, t, 15 === o);
+                        this.emit(b.ControllerPlug, t, 15 === o);
                         break;
                     case 5:
                         if (!s || 0 !== r) {
-                            b(`Ignoring grab outside session start @ ${l}`);
+                            y(`Ignoring grab outside session start @ ${l}`);
                             break;
                         }
-                        this.emit(m.Grab, e, t);
+                        this.emit(b.Grab, e, t);
                         break;
                     case 6:
-                        this.emit(m.GrabAllow, t);
+                        this.emit(b.GrabAllow, t);
                         break;
                     case 7:
-                        (this.emit(m.Drop, t), (a = !0));
+                        (this.emit(b.Drop, t), (a = !0));
                         break;
                     default:
-                        b(`Unhandled event type ${o} @ ${l}`);
+                        y(`Unhandled event type ${o} @ ${l}`);
                         return;
                 }
                 i.processedSeqNumber = r;
             }
-            if (o > y.length) return void b(`Unhandled event type ${o} @ ${l}`);
-            l += y[o];
+            if (o > w.length) return void y(`Unhandled event type ${o} @ ${l}`);
+            l += w[o];
         }
         (this.maybeSendAck(e, i), a && this.forgetSession(t));
     }
     handleAckPacket(e, t) {
         if (!this.context.connected) return;
         let n = t.getUint16(21);
-        if (v(n, e.lastAckReceived)) {
+        if (S(n, e.lastAckReceived)) {
             e.lastAckReceived = n;
             let t = new DataView(e.writeBuffer),
                 r = e.queue[0].seqNumber,
@@ -310,17 +311,17 @@ class S {
         e.resendInterval < 0 &&
             ((e.resendInterval = setInterval(() => {
                 this.sendEvents(e);
-            }, w)),
+            }, k)),
             await this.sendEvents(e));
     }
     async maybeSendAck(e, t) {
         if (null == this.writer) return;
         let n = Date.now();
-        if (n - t.lastAckSentMs < k) return;
+        if (n - t.lastAckSentMs < v) return;
         t.lastAckSentMs = n;
         let r = new ArrayBuffer(23),
             i = new DataView(r);
-        (d(i, e, this.context.userId, c.Ack),
+        (h(i, e, this.context.userId, d.Ack),
             i.setUint32(17, t.sessionId),
             i.setUint16(21, t.processedSeqNumber),
             await this.writer.ready,
@@ -395,11 +396,11 @@ class S {
             }));
     }
 }
-var U = n(435558),
-    M = n(824120),
-    x = n.n(M);
-x()(1).shiftLeft(22).minus(1);
-let I = function (e) {
+var M = n(435558),
+    x = n(824120),
+    I = n.n(x);
+I()(1).shiftLeft(22).minus(1);
+let E = function (e) {
     if (null == e || !/^\d{17,19}$/.test(e)) return !1;
     try {
         var t;
@@ -408,20 +409,20 @@ let I = function (e) {
         return !1;
     }
 };
-var E =
+var B =
     (((l = {})[(l.Stroke = 0)] = "Stroke"),
     (l[(l.Cursor = 1)] = "Cursor"),
     (l[(l.Ping = 2)] = "Ping"),
     (l[(l.Stamp = 3)] = "Stamp"),
     (l[(l.StampGrowing = 4)] = "StampGrowing"),
     l);
-function B(e, t, n) {
+function q(e, t, n) {
     return "number" == typeof e && !!Number.isInteger(e) && e >= t && e <= n;
 }
-function q(e) {
+function C(e) {
     return "number" == typeof e && !!Number.isFinite(e) && e >= 0 && e <= 1;
 }
-function C(e) {
+function A(e) {
     if (e.length > 68) return null;
     let [t, ...n] = e.split(":");
     if ("guild" !== t || 3 !== n.length) return null;
@@ -434,7 +435,7 @@ function C(e) {
         return null;
     }
 }
-let A = new Set([
+let D = new Set([
     "kind",
     "streamKey",
     "strokeId",
@@ -450,24 +451,24 @@ let A = new Set([
     "stampElapsed",
     "emoji",
 ]);
-function D(e) {
+function P(e) {
     var t;
     if (
         null == e ||
         "object" != typeof e ||
         Array.isArray(e) ||
-        Object.keys(e).some((e) => !A.has(e)) ||
+        Object.keys(e).some((e) => !D.has(e)) ||
         !(
             "string" == typeof e.streamKey &&
-            null != C(e.streamKey) &&
+            null != A(e.streamKey) &&
             "string" == typeof e.strokeId &&
             /^[0-9a-f]{16}$/.test(e.strokeId) &&
-            B(e.sequence, 0, 0xffffffff)
+            q(e.sequence, 0, 0xffffffff)
         ) ||
-        !(q(e.x) && q(e.y) && B(e.width, 1, 65535) && B(e.height, 1, 65535)) ||
+        !(C(e.x) && C(e.y) && q(e.width, 1, 65535) && q(e.height, 1, 65535)) ||
         !(
             "boolean" == typeof e.end &&
-            B(e.kind, 0, 4) &&
+            q(e.kind, 0, 4) &&
             (void 0 === e.outlineWhite || "boolean" == typeof e.outlineWhite) &&
             1
         )
@@ -475,12 +476,12 @@ function D(e) {
         return !1;
     return (
         !!(
-            B(e.color, 0, 0xffffff) &&
+            q(e.color, 0, 0xffffff) &&
             (void 0 === e.emoji ||
                 (null != (t = e.emoji) &&
                     "object" == typeof t &&
                     (null != t.id
-                        ? "string" == typeof t.id && !!I(t.id) && "boolean" == typeof t.animated && null == t.unicode
+                        ? "string" == typeof t.id && !!E(t.id) && "boolean" == typeof t.animated && null == t.unicode
                         : "string" == typeof t.unicode &&
                           0 !== t.unicode.length &&
                           !(t.unicode.length > 64) &&
@@ -490,27 +491,27 @@ function D(e) {
         !!(
             (4 !== e.kind || null != e.stampElapsed) &&
             ((3 !== e.kind && 4 !== e.kind) || null != e.stampSize) &&
-            (void 0 === e.stampSize || B(e.stampSize, 16, 88)) &&
-            (void 0 === e.stampElapsed || B(e.stampElapsed, 0, 0xffffffff)) &&
+            (void 0 === e.stampSize || q(e.stampSize, 16, 88)) &&
+            (void 0 === e.stampElapsed || q(e.stampElapsed, 0, 0xffffffff)) &&
             1
         )
     );
 }
-let P = new TextEncoder(),
-    T = new TextDecoder("utf-8", { fatal: !0 });
-class z {
+let T = new TextEncoder(),
+    z = new TextDecoder("utf-8", { fatal: !0 });
+class L {
     context;
     constructor(e) {
         this.context = e;
     }
-    static packetTypes = [c.StreamDrawing];
+    static packetTypes = [d.StreamDrawing];
     receive(e, t) {
         let n = (function (e, t) {
             if (t.byteLength < 66 || t.byteLength > 264) return null;
             try {
-                if (e.type !== c.StreamDrawing) return null;
+                if (e.type !== d.StreamDrawing) return null;
                 let n = t.getUint8(17);
-                if (n > E.StampGrowing) return null;
+                if (n > B.StampGrowing) return null;
                 let r = t.getUint8(18);
                 if ((-32 & r) != 0) return null;
                 let i = (4 & r) != 0,
@@ -534,17 +535,17 @@ class z {
                     },
                     u = 66;
                 if (
-                    ((n === E.Stamp || n === E.StampGrowing) && (o.stampSize = t.getUint8(u++)),
-                    n === E.StampGrowing && ((o.stampElapsed = t.getUint32(u)), (u += 4)),
+                    ((n === B.Stamp || n === B.StampGrowing) && (o.stampSize = t.getUint8(u++)),
+                    n === B.StampGrowing && ((o.stampElapsed = t.getUint32(u)), (u += 4)),
                     i)
                 )
                     if (s) ((o.emoji = { id: t.getBigUint64(u).toString(), animated: a }), (u += 8));
                     else {
                         let e = t.getUint8(u++);
                         if (0 === e || e > 192 || u + e > t.byteLength) return null;
-                        ((o.emoji = { unicode: T.decode(new DataView(t.buffer, t.byteOffset + u, e)) }), (u += e));
+                        ((o.emoji = { unicode: z.decode(new DataView(t.buffer, t.byteOffset + u, e)) }), (u += e));
                     }
-                if (u !== t.byteLength || !D(o)) return null;
+                if (u !== t.byteLength || !P(o)) return null;
                 return { senderId: e.sender, point: o };
             } catch {
                 return null;
@@ -560,21 +561,21 @@ class z {
     command(e, t) {
         if ("sendStreamDrawing" !== e) return !1;
         let n = t[0];
-        if (!D(n) || null == this.context.writer || (this.context.writer.desiredSize ?? 0) <= 0) return !0;
+        if (!P(n) || null == this.context.writer || (this.context.writer.desiredSize ?? 0) <= 0) return !0;
         let r = (function (e, t) {
-            if (!D(t)) throw TypeError("Invalid stream drawing point");
-            let n = C(t.streamKey),
+            if (!P(t)) throw TypeError("Invalid stream drawing point");
+            let n = A(t.streamKey),
                 r = t.emoji,
-                i = null != r && "unicode" in r ? P.encode(r.unicode) : null;
-            if (null != i && (i.length > 192 || T.decode(i) !== r.unicode))
+                i = null != r && "unicode" in r ? T.encode(r.unicode) : null;
+            if (null != i && (i.length > 192 || z.decode(i) !== r.unicode))
                 throw TypeError("Invalid stream drawing emoji");
             let s = 66;
-            ((t.kind === E.Stamp || t.kind === E.StampGrowing) && s++,
-                t.kind === E.StampGrowing && (s += 4),
+            ((t.kind === B.Stamp || t.kind === B.StampGrowing) && s++,
+                t.kind === B.StampGrowing && (s += 4),
                 null != r && (s += null == i ? 8 : 1 + i.length));
             let a = new Uint8Array(s),
                 l = new DataView(a.buffer);
-            (d(l, BigInt(0), e, c.StreamDrawing), l.setUint8(17, t.kind));
+            (h(l, c, e, d.StreamDrawing), l.setUint8(17, t.kind));
             let o = 0;
             (t.end && (o |= 1),
                 t.outlineWhite && (o |= 2),
@@ -591,8 +592,8 @@ class z {
             for (let e = 0; e < 3; e++) l.setBigUint64(42 + 8 * e, n[e]);
             let u = 66;
             return (
-                (t.kind === E.Stamp || t.kind === E.StampGrowing) && l.setUint8(u++, t.stampSize),
-                t.kind === E.StampGrowing && (l.setUint32(u, t.stampElapsed), (u += 4)),
+                (t.kind === B.Stamp || t.kind === B.StampGrowing) && l.setUint8(u++, t.stampSize),
+                t.kind === B.StampGrowing && (l.setUint32(u, t.stampElapsed), (u += 4)),
                 null != r && ("id" in r ? l.setBigUint64(u, BigInt(r.id)) : (l.setUint8(u++, i.length), a.set(i, u))),
                 a
             );
@@ -600,8 +601,8 @@ class z {
         return (r.byteLength <= this.context.maxDatagramSize && this.send(this.context.writer, r), !0);
     }
 }
-let L = [S, z];
-class j {
+let j = [U, L];
+class $ {
     url;
     transport;
     writer = null;
@@ -630,7 +631,7 @@ class j {
                     return postMessage([e, ...n]);
                 },
             };
-        (L.forEach((e) => {
+        (j.forEach((e) => {
             let t = new e(i);
             (this.protocols.push(t),
                 e.packetTypes.forEach((e) => {
@@ -659,7 +660,7 @@ class j {
                 await this.transport.closed);
         } catch (n) {
             let t = e ? "WebTransport closed with error" : "WebTransport connection failed";
-            postMessage([o.Failure, `${t} ${p(n, this.url)}`, e ? void 0 : "failed to connect"]);
+            postMessage([o.Failure, `${t} ${m(n, this.url)}`, e ? void 0 : "failed to connect"]);
         } finally {
             this.disconnect();
         }
@@ -697,19 +698,19 @@ class j {
             this.transport.close());
     }
 }
-let $ = null;
+let W = null;
 onmessage = (e) => {
     let [t, ...n] = e.data;
     try {
         t === u.Connect
-            ? ($?.close(), ($ = new j(n[0], n[1], n[2])))
+            ? (W?.close(), (W = new $(n[0], n[1], n[2])))
             : t === u.Close
-              ? ($?.close(), ($ = null))
-              : $?.command(t, n);
+              ? (W?.close(), (W = null))
+              : W?.command(t, n);
     } catch (e) {
         t === u.Connect
-            ? (postMessage([o.Failure, `WebTransport connection failed ${p(e, n[0])}`, g(e)]),
+            ? (postMessage([o.Failure, `WebTransport connection failed ${m(e, n[0])}`, p(e)]),
               postMessage([o.Disconnect]))
-            : postMessage([o.Log, g(e)]);
+            : postMessage([o.Log, p(e)]);
     }
 };
