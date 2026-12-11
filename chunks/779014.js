@@ -103,7 +103,7 @@ let y = {
                 return;
             case l.lAJ.CHANNEL_NAME_CHANGE:
                 return (0, a.$)(
-                    o.intl.formatToParts(t.isForumPost() ? o.t["qa0e/n"] : o.t.XCPMEG, {
+                    o.intl.formatToParts(t.isForumPost() ? o.t["qa0e/n"] : t.isThread() ? o.t.yREUp4 : o.t.XCPMEG, {
                         username: N,
                         usernameOnClick: l.tEg,
                         channelName: e.content,

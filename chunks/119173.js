@@ -2462,64 +2462,64 @@ function nz(e) {
                 }
                 let r = (function (e, t) {
                     let {
-                        currentUserId: n,
-                        authorNick: l,
-                        actorNick: i,
-                        otherUser: r,
-                        otherUserNick: s,
-                        isCallActive: a,
+                        channel: n,
+                        currentUserId: l,
+                        authorNick: i,
+                        actorNick: r,
+                        otherUser: s,
+                        otherUserNick: a,
+                        isCallActive: o,
                     } = t;
-                    return e.type === nb.l.RECIPIENT_ADD && null != s
+                    return e.type === nb.l.RECIPIENT_ADD && null != a
                         ? {
                               type: "text",
                               text: eW.intl.formatToPlainString(eW.t.MMN2Jq, {
-                                  username: l,
+                                  username: i,
                                   usernameHook: g.identity,
-                                  otherUsername: s,
+                                  otherUsername: a,
                                   otherUsernameHook: g.identity,
                               }),
                           }
-                        : e.type === nb.l.RECIPIENT_REMOVE && null != s
+                        : e.type === nb.l.RECIPIENT_REMOVE && null != a
                           ? {
                                 type: "text",
                                 text:
-                                    e.author.id === r?.id
+                                    e.author.id === s?.id
                                         ? eW.intl.formatToPlainString(eW.t["5v2xa8"], {
-                                              username: l,
+                                              username: i,
                                               usernameHook: g.identity,
                                           })
                                         : eW.intl.formatToPlainString(eW.t.L2FyVq, {
-                                              username: l,
+                                              username: i,
                                               usernameHook: g.identity,
-                                              otherUsername: s,
+                                              otherUsername: a,
                                               otherUsernameHook: g.identity,
                                           }),
                             }
                           : e.type === nb.l.CALL
                             ? {
                                   type: "text",
-                                  text: a
+                                  text: o
                                       ? eW.intl.string(eW.t["NGg/fm"])
-                                      : null == e.call || e.call.participants.includes(n)
+                                      : null == e.call || e.call.participants.includes(l)
                                         ? eW.intl.string(eW.t.v05Xd6)
                                         : eW.intl.string(eW.t["2CnhoI"]),
-                                  color: a ? "text-feedback-positive" : void 0,
-                                  trailingIcon: a ? "call-active" : "call-ended",
+                                  color: o ? "text-feedback-positive" : void 0,
+                                  trailingIcon: o ? "call-active" : "call-ended",
                               }
                             : e.type === nb.l.CHANNEL_NAME_CHANGE
                               ? {
                                     type: "text",
-                                    text: eW.intl.formatToPlainString(eW.t.oItgEw, {
-                                        username: l,
-                                        usernameHook: g.identity,
-                                        channelName: e.content,
-                                    }),
+                                    text: eW.intl.formatToPlainString(
+                                        n.isForumPost() ? eW.t.SOQ4hJ : n.isThread() ? eW.t["8qFYH7"] : eW.t.oItgEw,
+                                        { username: i, usernameHook: g.identity, channelName: e.content },
+                                    ),
                                 }
                               : e.type === nb.l.CHANNEL_ICON_CHANGE
                                 ? {
                                       type: "text",
                                       text: eW.intl.formatToPlainString(eW.t.OEdU6X, {
-                                          username: l,
+                                          username: i,
                                           usernameHook: g.identity,
                                       }),
                                   }
@@ -2527,17 +2527,17 @@ function nz(e) {
                                   ? {
                                         type: "text",
                                         text: eW.intl.formatToPlainString(eW.t.vfkjqx, {
-                                            username: l,
+                                            username: i,
                                             usernameHook: g.identity,
                                         }),
                                     }
                                   : e.type === nb.l.USER_JOIN
                                     ? e.author.bot
-                                        ? { type: "text", text: nL.A.getSystemMessageAppAdded(l, i) }
+                                        ? { type: "text", text: nL.A.getSystemMessageAppAdded(i, r) }
                                         : {
                                               type: "text",
                                               text: eW.intl.formatToPlainString(nL.A.getSystemMessageUserJoin(e.id), {
-                                                  username: l,
+                                                  username: i,
                                                   usernameHook: g.identity,
                                               }),
                                           }
@@ -2548,7 +2548,7 @@ function nz(e) {
                                       ? {
                                             type: "text",
                                             text: eW.intl.formatToPlainString(eW.t["57St/7"], {
-                                                username: l,
+                                                username: i,
                                                 usernameHook: g.identity,
                                             }),
                                         }
@@ -2556,7 +2556,7 @@ function nz(e) {
                                         ? {
                                               type: "text",
                                               text: eW.intl.formatToPlainString(eW.t.SGaUAU, {
-                                                  actorName: l,
+                                                  actorName: i,
                                                   actorHook: g.identity,
                                                   threadName: e.content,
                                                   threadOnClick: g.identity,
@@ -2565,13 +2565,13 @@ function nz(e) {
                                         : e.type === nb.l.PREMIUM_REFERRAL
                                           ? {
                                                 type: "text",
-                                                text: eW.intl.formatToPlainString(eW.t.lieTqU, { username: l }),
+                                                text: eW.intl.formatToPlainString(eW.t.lieTqU, { username: i }),
                                             }
                                           : e.type === nb.l.STAGE_START
                                             ? {
                                                   type: "text",
                                                   text: eW.intl.formatToPlainString(eW.t.aZtRW8, {
-                                                      username: l,
+                                                      username: i,
                                                       usernameOnClick: g.identity,
                                                       topic: e.content,
                                                   }),
@@ -2580,7 +2580,7 @@ function nz(e) {
                                               ? {
                                                     type: "text",
                                                     text: eW.intl.formatToPlainString(eW.t.vMJhvG, {
-                                                        username: l,
+                                                        username: i,
                                                         usernameOnClick: g.identity,
                                                         topic: e.content,
                                                     }),
@@ -2589,7 +2589,7 @@ function nz(e) {
                                                 ? {
                                                       type: "text",
                                                       text: eW.intl.formatToPlainString(eW.t.V4uCm4, {
-                                                          username: l,
+                                                          username: i,
                                                           usernameOnClick: g.identity,
                                                       }),
                                                   }
@@ -2597,7 +2597,7 @@ function nz(e) {
                                                   ? {
                                                         type: "text",
                                                         text: eW.intl.formatToPlainString(eW.t.ro3RM0, {
-                                                            username: l,
+                                                            username: i,
                                                             usernameOnClick: g.identity,
                                                             topic: e.content,
                                                         }),

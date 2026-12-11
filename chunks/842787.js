@@ -2599,18 +2599,18 @@ function iD(e) {
     });
 }
 function iU(e) {
-    let { message: t, usernameHook: n, compact: i, isForumPost: l } = e,
-        a = (0, D.Ay)(t),
-        r = n(a),
-        o = (0, c.bG)([tY.A], () => tY.A.getChannel(t.channel_id)?.isGroupDM() ?? !1);
+    let { message: t, usernameHook: n, compact: i, isForumPost: l, isThread: a } = e,
+        r = (0, D.Ay)(t),
+        o = n(r),
+        d = (0, c.bG)([tY.A], () => tY.A.getChannel(t.channel_id)?.isGroupDM() ?? !1);
     return (0, s.jsx)(j.A, {
         compact: i,
         iconNode: (0, s.jsx)(iO.PencilIcon, { size: "xs", color: "currentColor" }),
         timestamp: t.timestamp,
-        children: o
+        children: d
             ? y.intl.format("" === t.content ? y.t.AI1ZZr : y.t.geP3rU, {
-                  username: a.nick,
-                  usernameHook: r,
+                  username: r.nick,
+                  usernameHook: o,
                   channelName: (0, s.jsx)(
                       k.E,
                       { tag: "span", variant: "body-md/medium", color: "text-strong", children: t.content },
@@ -2628,7 +2628,11 @@ function iU(e) {
                   ),
                   onEditGroup: () => (0, iy.U)(t.channel_id, E.A.GROUP_DM_SYSTEM_MESSAGE_NAME),
               })
-            : y.intl.format(l ? y.t.SOQ4hJ : y.t.oItgEw, { username: a.nick, usernameHook: r, channelName: t.content }),
+            : y.intl.format(l ? y.t.SOQ4hJ : a ? y.t["8qFYH7"] : y.t.oItgEw, {
+                  username: r.nick,
+                  usernameHook: o,
+                  channelName: t.content,
+              }),
     });
 }
 var iP = n(366605);
@@ -3654,7 +3658,13 @@ let l0 = Object.freeze({
                 { author: l } = t,
                 a = t.getChannelId(),
                 r = (0, N.P)({ user: l, channelId: a, guildId: i.guild_id, messageId: t.id });
-            return (0, s.jsx)(iU, { compact: n, message: t, usernameHook: r, isForumPost: i.isForumPost() });
+            return (0, s.jsx)(iU, {
+                compact: n,
+                message: t,
+                usernameHook: r,
+                isForumPost: i.isForumPost(),
+                isThread: i.isThread(),
+            });
         },
         [G.lAJ.CHANNEL_ICON_CHANGE]: function (e) {
             let { message: t, compact: n, channel: i } = e,

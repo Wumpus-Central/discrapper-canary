@@ -26844,6 +26844,8 @@
   "32QI5/": "$[{actorName}](actorHook) removed $[{targetName}](targetHook) from the thread.",
   "KBrM5t": "[{username}]({username}) removed [{otherUsername}]({otherUsername}) from the thread.",
   "uHmblj": "[{username}]({username}) left the thread",
+  "yREUp4": "[{username}]({username}) changed the thread name: **{channelName}**",
+  "8qFYH7": "$[{username}](usernameHook) changed the thread name: **{channelName}**",
   "u1Gxpu": "Grant Permission",
   "dNBlTw": "To access **your camera, you'll need to grant us permission**.",
   "qAS/Dx": "To access **your impressive files, you'll need to grant us permission**.",
