@@ -4,7 +4,7 @@ var l = n(477900),
     r = n.n(o),
     a = n(683071),
     u = n(725836),
-    s = n(855283),
+    s = n(176702),
     c = n(580133),
     d = n(169797),
     C = n(744615);
@@ -29,7 +29,7 @@ function E(e) {
 function _(e) {
     return null == e || "" === e;
 }
-function g(e) {
+function A(e) {
     let { children: t, showUpperNoticesAboveGlobalNotices: n = !1 } = e,
         { errorMessage: o, purchaseErrorMessage: r, richNotices: u } = (0, s.u)(),
         c = i.useRef(null);
@@ -52,7 +52,7 @@ function g(e) {
         }, [o, u, t, n])
     );
 }
-function A(e) {
+function g(e) {
     return i.useMemo(
         () =>
             null == e
@@ -67,21 +67,21 @@ function A(e) {
         [e],
     );
 }
-function y(e) {
+function S(e) {
     let { footerInlineNoticeProps: t } = e,
-        n = A(t);
+        n = g(t);
     return null == n ? null : (0, l.jsx)("div", { className: m.Uu, children: n });
 }
-function S(e) {
+function y(e) {
     let { upperInlineNoticeProps: t, shouldShowGlobalNotices: n, showUpperNoticesAboveGlobalNotices: o } = e,
-        r = A(t);
+        r = g(t);
     return i.useMemo(
         () =>
             null != r || n
                 ? n
                     ? null != r
-                        ? (0, l.jsx)(g, { showUpperNoticesAboveGlobalNotices: o, children: r })
-                        : (0, l.jsx)(g, {})
+                        ? (0, l.jsx)(A, { showUpperNoticesAboveGlobalNotices: o, children: r })
+                        : (0, l.jsx)(A, {})
                     : (0, l.jsx)("div", { className: m.dD, children: r })
                 : null,
         [n, r, o],
@@ -106,20 +106,20 @@ n.d(
                     isStepLoading: d,
                     paymentMethodContent: E,
                     invoiceSummaryContent: _,
-                    promotionalNoticeContent: g,
-                    tenantProvidesPromotionalNoticeContainer: A,
+                    promotionalNoticeContent: A,
+                    tenantProvidesPromotionalNoticeContainer: g,
                     legalContent: N,
-                    invoiceTotalDueLabel: k = p.intl.string(h.default.R0cZsM),
-                    invoiceTotalDueValue: I,
-                    shouldShowGlobalNotices: x,
-                    showUpperNoticesAboveGlobalNotices: O,
+                    invoiceTotalDueLabel: I = p.intl.string(h.default.R0cZsM),
+                    invoiceTotalDueValue: k,
+                    shouldShowGlobalNotices: O,
+                    showUpperNoticesAboveGlobalNotices: x,
                     footerInlineNoticeProps: v,
                     footerInlineNoticeContent: w,
                     headerBadgeConfig: j,
                     className: P,
                 } = e,
                 { setCheckoutFooterLineItemNode: F } = (0, u.ck)(),
-                b = i.useMemo(() => (null == g ? null : A ? g : (0, l.jsx)(T, { children: g })), [g, A]);
+                R = i.useMemo(() => (null == A ? null : g ? A : (0, l.jsx)(T, { children: A })), [A, g]);
             return d
                 ? (0, l.jsx)(f, { className: P, shouldShowUnifiedHeader: !0 })
                 : (0, l.jsxs)(l.Fragment, {
@@ -129,10 +129,10 @@ n.d(
                               children: [
                                   null != n
                                       ? n
-                                      : (0, l.jsx)(S, {
+                                      : (0, l.jsx)(y, {
                                             upperInlineNoticeProps: t,
-                                            shouldShowGlobalNotices: x,
-                                            showUpperNoticesAboveGlobalNotices: O,
+                                            shouldShowGlobalNotices: O,
+                                            showUpperNoticesAboveGlobalNotices: x,
                                         }),
                                   o,
                                   null != o && null != a && (0, l.jsx)("div", { className: m.ls }),
@@ -146,17 +146,17 @@ n.d(
                           (0, l.jsxs)(u.bx, {
                               children: [
                                   (0, l.jsx)("div", { ref: F }),
-                                  null != k && null != I && (0, l.jsx)(C.Qf, { className: m.NR, label: k, value: I }),
-                                  b,
+                                  null != I && null != k && (0, l.jsx)(C.Qf, { className: m.NR, label: I, value: k }),
+                                  R,
                                   N,
-                                  null != w ? w : (0, l.jsx)(y, { footerInlineNoticeProps: v }),
+                                  null != w ? w : (0, l.jsx)(S, { footerInlineNoticeProps: v }),
                               ],
                           }),
                       ],
                   });
         },
-        Wl: y,
+        Wl: S,
         iA: T,
-        zJ: S,
+        zJ: y,
     },
 );

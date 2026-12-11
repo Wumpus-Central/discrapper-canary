@@ -11,48 +11,48 @@ function c(e) {
 function u(e) {
     return e === i.j.ORDER_HYDRATION_DRIFT;
 }
-function _(e, t) {
-    switch (e) {
-        case i.j.SPENDING_LIMIT_REACHED:
-        case i.j.SPENDING_LIMIT_WILL_EXCEED:
-            return a.intl.string(a.t["73Islf"]);
-        case i.j.INSUFFICIENT_ORB_BALANCE:
-            return a.intl.string(a.t.keFvXM);
-        case i.j.SKU_ALREADY_OWNED:
-            return a.intl.string(a.t.m371Mx);
-        case i.j.BUNDLE_PARTIALLY_OWNED:
-            return a.intl.string(a.t.v9oC0p);
-        case i.j.FRACTIONAL_PREMIUM_ACTIVE_MOBILE_SUBSCRIPTION:
-            return a.intl.string(a.t.NbveHD);
-        case i.j.FRACTIONAL_PREMIUM_SUBSCRIPTION_GROUP_MEMBER:
-            return a.intl.formatToPlainString(s.default.Mssjzg, {
-                premiumGroupProductName: a.intl.string(s.default.aFBQ3d),
-            });
-        case i.j.EMAIL_VERIFICATION_REQUIRED:
-            return a.intl.string(a.t["0LgOKH"]);
-        default:
-            return t;
-    }
-}
 n.d(
     t,
     {},
     {
-        GD: function (e, t) {
+        VX: function (e, t) {
             if (!d.has(e)) return null;
             let n = null;
-            for (let { reason_code: e, actionable: i } of t)
-                if (!(i || u(e))) {
-                    if (c(e)) return e;
-                    null != n || o.has(e) || (n = e);
+            for (let e of t) {
+                let { reason_code: t, actionable: i } = e;
+                if (!(i || u(t))) {
+                    if (c(t)) return e;
+                    null != n || o.has(t) || (n = e);
                 }
+            }
             return n;
         },
-        O5: function (e) {
-            return _(e, a.intl.string(a.t.fqJZ11));
-        },
         bH: c,
-        f$: _,
+        f$: function (e) {
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : a.intl.string(a.t["5mlOCW"]),
+                n = "number" == typeof e ? null : e;
+            switch ("number" == typeof e ? e : e.reason_code) {
+                case i.j.SPENDING_LIMIT_REACHED:
+                case i.j.SPENDING_LIMIT_WILL_EXCEED:
+                    return a.intl.string(a.t["73Islf"]);
+                case i.j.INSUFFICIENT_ORB_BALANCE:
+                    return a.intl.string(a.t.keFvXM);
+                case i.j.SKU_ALREADY_OWNED:
+                    return a.intl.string(a.t.m371Mx);
+                case i.j.BUNDLE_PARTIALLY_OWNED:
+                    return a.intl.string(a.t.v9oC0p);
+                case i.j.FRACTIONAL_PREMIUM_ACTIVE_MOBILE_SUBSCRIPTION:
+                    return a.intl.string(a.t.NbveHD);
+                case i.j.FRACTIONAL_PREMIUM_SUBSCRIPTION_GROUP_MEMBER:
+                    return a.intl.formatToPlainString(s.default.Mssjzg, {
+                        premiumGroupProductName: a.intl.string(s.default.aFBQ3d),
+                    });
+                case i.j.EMAIL_VERIFICATION_REQUIRED:
+                    return a.intl.string(a.t["0LgOKH"]);
+                default:
+                    return null != n && null != n.message ? n.message : t;
+            }
+        },
         hR: u,
     },
 );

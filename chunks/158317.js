@@ -16,7 +16,6 @@ let E = new s.A("OrderActionCreators"),
 class f extends r.Ay {
     order;
     unsatisfiedConstraints;
-    purchaseRestriction;
     constructor(e) {
         let t = e.unsatisfied_constraints ?? [],
             n = t.some((e) => {
@@ -38,33 +37,31 @@ class f extends r.Ay {
         ),
             (this.order = e),
             (this.unsatisfiedConstraints = t),
-            (this.purchaseRestriction = n),
-            (this.message = this.getErrorMessage()));
+            (this.message = this.getUserFacingMessage()));
     }
-    getOrderConstraintErrorMessage() {
-        return null != this.order.error && 4001 === this.order.error.code ? this.order.error.message : null;
-    }
-    getErrorMessage() {
-        if (null != this.purchaseRestriction) return this.purchaseRestriction.message;
-        let e = this.getOrderConstraintErrorMessage();
-        return null != e ? e : u.intl.string(u.t["5mlOCW"]);
-    }
-    getOrbCheckoutErrorMessage(e) {
+    getUserFacingMessage() {
+        let { blockingReasonCode: e = null, fallbackMessage: t = u.intl.string(u.t["5mlOCW"]) } =
+            arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+        if (
+            this.unsatisfiedConstraints.some((e) => {
+                let { reason_code: t } = e;
+                return t === d.j.PURCHASE_RESTRICTED;
+            })
+        )
+            return u.intl.string(u.t.ngZimk);
         if (null != e) {
-            let t = this.unsatisfiedConstraints.find((t) => {
+            let n = this.unsatisfiedConstraints.find((t) => {
                 let { reason_code: n } = t;
                 return n === e;
             });
-            return (null != t ? t.message : null) ?? (0, l.O5)(e);
+            return (0, l.f$)(null != n ? n : e, t);
         }
-        let t = this.getOrderConstraintErrorMessage();
-        if (null != t) return t;
-        let n = this.unsatisfiedConstraints.find((e) => {
-                let { reason_code: t } = e;
-                return !(0, l.hR)(t);
-            }),
-            i = null != n ? n.reason_code : null;
-        if (null != i) return (0, l.O5)(i);
+        let n = this.unsatisfiedConstraints.find((e) => !(0, l.hR)(e.reason_code));
+        return null != n
+            ? (0, l.f$)(n, t)
+            : null != this.order.error && 4001 === this.order.error.code
+              ? this.order.error.message
+              : t;
     }
 }
 let h = new Set([

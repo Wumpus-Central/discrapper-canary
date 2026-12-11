@@ -232,8 +232,12 @@ class T extends s.A {
         let e = this.promotionsFacet?.applied_promotions ?? [];
         return e.find((e) => null != e.google_offer_id)?.google_offer_id ?? null;
     }
-    getBlockingConstraintReasonCode() {
-        return (0, o.GD)(this.status, this.unsatisfiedConstraints);
+    getBlockingConstraint() {
+        return (0, o.VX)(this.status, this.unsatisfiedConstraints);
+    }
+    getBlockingConstraintMessage(e) {
+        let t = this.getBlockingConstraint();
+        return null != t ? (0, o.f$)(t, e) : null;
     }
     getMissingPreviewReasonCode() {
         for (let { reason_code: e } of this.unsatisfiedConstraints) if (m.has(e)) return e;
@@ -516,15 +520,26 @@ function eh(e) {
                         return null != e && e.status === j.Re.SIGNING_IN_PROGRESS;
                     },
                     getIsOrderAwaitingSettlement: () => t().isOrderSigning && t().getIsOrderSigningInProgress(),
-                    getBlockingOrderConstraintReasonCode: () => {
+                    getBlockingOrderConstraint: () => {
                         let { orderRecord: e, purchaseError: n } = t();
                         if (null == e) return null;
                         if (n instanceof H.FY) {
                             let t = n.order;
                             if (t.id === e.id && t.revision >= e.revision)
-                                return (0, o.GD)(t.status, t.unsatisfied_constraints ?? []);
+                                return (0, o.VX)(
+                                    t.status,
+                                    null != t.unsatisfied_constraints ? t.unsatisfied_constraints : [],
+                                );
                         }
-                        return e.getBlockingConstraintReasonCode();
+                        return e.getBlockingConstraint();
+                    },
+                    getBlockingOrderConstraintReasonCode: () => {
+                        let e = t().getBlockingOrderConstraint();
+                        return null != e ? e.reason_code : null;
+                    },
+                    getBlockingOrderConstraintMessage: (e) => {
+                        let n = t().getBlockingOrderConstraint();
+                        return null != n ? (0, o.f$)(n, e) : null;
                     },
                     getMissingPreviewReasonCode: () => t().orderRecord?.getMissingPreviewReasonCode() ?? null,
                 };
@@ -991,47 +1006,41 @@ function eh(e) {
                             hasPaymentSources: a,
                             handlePaymentSourceAdd: s,
                             tenantProvidedReviewButtonProps: l,
-                            onReviewButtonClick: d,
-                            isApplicationDevShelfLoading: c,
+                            onReviewButtonClick: o,
+                            isApplicationDevShelfLoading: d,
                         } = e,
-                        { getCheckoutReviewButtonText: u, purchaseType: _, hasAcceptedTerms: E, get: A } = i(),
-                        f = !E && !A("isCheckoutDataLoading"),
-                        h = i().getBlockingOrderConstraintReasonCode(),
-                        I = l?.text;
-                    null == I &&
-                        (I = _ === P.VVm.SUBSCRIPTION ? X.intl.string(X.t.YScQSF) : X.intl.string(er.default.BPzQj4));
-                    let p = l?.variant,
-                        m = u({ hasPaymentSources: a, tenantProvidedButtonText: I }),
-                        g = {
-                            variant: p ?? "active",
+                        { getCheckoutReviewButtonText: c, purchaseType: u, hasAcceptedTerms: _, get: E } = i(),
+                        A = !_ && !E("isCheckoutDataLoading"),
+                        f = i().getBlockingOrderConstraintMessage(X.intl.string(X.t["P/VP9v"])),
+                        h = l?.text;
+                    null == h &&
+                        (h = u === P.VVm.SUBSCRIPTION ? X.intl.string(X.t.YScQSF) : X.intl.string(er.default.BPzQj4));
+                    let I = l?.variant,
+                        p = c({ hasPaymentSources: a, tenantProvidedButtonText: h }),
+                        m = {
+                            variant: I ?? "active",
                             dataTestId: "purchase",
-                            onClick: d,
+                            onClick: o,
                             disabled: t,
                             loading: n,
                             ...l,
-                            text: m,
+                            text: p,
                         };
-                    return null != h
-                        ? {
-                              ...g,
-                              tooltipText: (0, o.f$)(h, X.intl.string(X.t["P/VP9v"])),
-                              disabled: !0,
-                              onClick: void 0,
-                              dataTestId: "submitButton",
-                          }
+                    return null != f
+                        ? { ...m, tooltipText: f, disabled: !0, onClick: void 0, dataTestId: "submitButton" }
                         : r
                           ? {
-                                text: m,
+                                text: p,
                                 tooltipText: X.intl.string(X.t.L7jbQV),
                                 type: "submit",
                                 dataTestId: "submitButton",
                                 loading: n,
-                                ...(null != p ? { variant: p } : { variant: a ? "primary" : "active" }),
+                                ...(null != I ? { variant: I } : { variant: a ? "primary" : "active" }),
                                 ...(a ? { onClick: s } : { disabled: !0 }),
                             }
-                          : c
+                          : d
                             ? {
-                                  text: m,
+                                  text: p,
                                   tooltipText: X.intl.string(X.t.cjA5tj),
                                   variant: "active",
                                   type: "submit",
@@ -1040,16 +1049,16 @@ function eh(e) {
                               }
                             : t
                               ? {
-                                    ...g,
-                                    ...(f ? { tooltipText: X.intl.string(X.t.XdvBLS) } : {}),
+                                    ...m,
+                                    ...(A ? { tooltipText: X.intl.string(X.t.XdvBLS) } : {}),
                                     disabled: !0,
                                     onClick: void 0,
                                     dataTestId: "submitButton",
                                 }
-                              : E
-                                ? g
+                              : _
+                                ? m
                                 : {
-                                      ...g,
+                                      ...m,
                                       tooltipText: X.intl.string(X.t.XdvBLS),
                                       disabled: !0,
                                       onClick: void 0,

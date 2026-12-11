@@ -1,26 +1,20 @@
-(n.d(t, { u: () => m }), n(321073));
+(n.d(t, { u: () => d }), n(321073));
 var l = n(582128),
     i = n(136857),
     r = n(158317),
     a = n(901930),
     s = n(125423),
-    o = n(461200),
-    u = n(146587),
-    c = n(477900),
-    d = n(900730);
-function m() {
-    let e,
-        t,
-        { error: n, errorMessage: m } = (0, a.j)({}),
-        p =
-            ((e = (0, s.t4)((e) => e.getBlockingOrderConstraintReasonCode() ?? e.getMissingPreviewReasonCode())),
-            (t = (0, o.A)(e, u.intl.string(u.t["P/VP9v"]))),
-            l.useMemo(
-                () =>
-                    null == t ? null : { type: "critical", message: t, role: "alert", key: "order-constraint-notice" },
-                [t],
-            )),
-        h = (function () {
+    o = n(761496),
+    u = n(477900),
+    c = n(900730);
+function d() {
+    let { error: e, errorMessage: t } = (0, a.j)({}),
+        n = (0, o.S)(),
+        d = l.useMemo(
+            () => (null != n ? { type: "critical", message: n, role: "alert", key: "order-constraint-notice" } : null),
+            [n],
+        ),
+        m = (function () {
             let { paymentSourceId: e, checkoutPaymentSources: t } = (0, s.t4)((e) => ({
                     paymentSourceId: e.paymentSourceId,
                     checkoutPaymentSources: e.get("checkoutPaymentSources"),
@@ -42,7 +36,7 @@ function m() {
                     null == n
                         ? null
                         : {
-                              directContent: (0, c.jsx)(d.c, {
+                              directContent: (0, u.jsx)(c.c, {
                                   relocationCountry: n,
                                   relocationCurrencyCode: i,
                                   willForfeitGiftCardBalance: r,
@@ -53,21 +47,21 @@ function m() {
                 [n, i, r],
             );
         })(),
-        C = (0, s.t4)((e) => (null != e.orderRecord ? e.orderRecord.revision : null)),
-        f = n instanceof r.FY && null != C && n.order.revision < C ? "" : m;
+        p = (0, s.t4)((e) => (null != e.orderRecord ? e.orderRecord.revision : null)),
+        h = e instanceof r.FY && null != p && e.order.revision < p ? "" : t;
     return {
         errorMessage:
-            null != p &&
-            (n instanceof r.FY ||
-                (n instanceof i.Ay &&
-                    (n.code === i.tG.BILLING_SPENDING_LIMIT_REACHED ||
-                        n.code === i.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED)))
+            null != d &&
+            (e instanceof r.FY ||
+                (e instanceof i.Ay &&
+                    (e.code === i.tG.BILLING_SPENDING_LIMIT_REACHED ||
+                        e.code === i.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED)))
                 ? ""
-                : f,
-        purchaseErrorMessage: f,
+                : h,
+        purchaseErrorMessage: h,
         richNotices: l.useMemo(() => {
             let e = [];
-            return (null != p && e.push(p), null != h && e.push(h), e);
-        }, [p, h]),
+            return (null != d && e.push(d), null != m && e.push(m), e);
+        }, [d, m]),
     };
 }
