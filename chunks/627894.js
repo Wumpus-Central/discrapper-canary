@@ -424,8 +424,7 @@ async function e_(e) {
         isCandidate: N,
         session: C,
         decisionSignals: R,
-        onNativeSaveStart: y,
-        onCandidateSaved: P,
+        onCandidateSaved: y,
     } = e;
     if (b.Ay.getIsAtMaxSaveClipOperations())
         return void a.h.dispatch({ type: "CLIPS_SAVE_CLIP_NO_OP", clipMethod: t, reason: G.RC.MAX_CONCURRENT_SAVES });
@@ -434,178 +433,182 @@ async function e_(e) {
             a.h.dispatch({ type: "CLIPS_SAVE_CLIP_NO_OP", clipMethod: t, reason: G.RC.MODULE_NOT_LOADED }));
         return;
     }
-    let M = (0, v.T)(),
-        U = h.A.getCurrentUserActiveStream(),
-        w = null != U,
-        x = u.Ay.getVisibleGame()?.windowHandle != null,
-        k = g.Ay.hasClipsSource(),
-        F = M && w,
-        B = M && x && k;
-    if (!F && !B)
+    let P = (0, v.T)(),
+        M = h.A.getCurrentUserActiveStream(),
+        U = null != M,
+        w = u.Ay.getVisibleGame()?.windowHandle != null,
+        x = g.Ay.hasClipsSource(),
+        k = P && U,
+        F = P && w && x;
+    if (!k && !F)
         return void a.h.dispatch({
             type: "CLIPS_SAVE_CLIP_NO_OP",
             clipMethod: t,
             reason: G.RC.NO_ELIGIBLE_SOURCE,
-            sourceChecks: { clipsEnabled: M, hasActiveStream: w, hasVisibleGameWindow: x, hasClipsSource: k },
+            sourceChecks: { clipsEnabled: P, hasActiveStream: U, hasVisibleGameWindow: w, hasClipsSource: x },
         });
     if (g.Ay.isClipsRecordingReadySignalSupported() && !g.Ay.isClipsRecordingReady()) {
         (G.GU.warn("Save clip ignored: clips recorder not ready (still starting up or idle shut down)"),
             a.h.dispatch({ type: "CLIPS_SAVE_CLIP_NO_OP", clipMethod: t, reason: G.RC.RECORDING_NOT_READY }));
         return;
     }
-    let H = (() => {
-        if (null != U) return G.Fv.STREAMER;
-        if (B) return G.Fv.DECOUPLED;
+    let B = (() => {
+        if (null != M) return G.Fv.STREAMER;
+        if (F) return G.Fv.DECOUPLED;
         throw Error("No clip type available");
     })();
-    a.h.dispatch({ type: "CLIPS_SAVE_CLIP_START", clipType: H, clipMethod: t, signal: A?.signal });
-    let Y = "manual" === t ? (0, f.Ak)("clip_save", 0.5) : null,
-        K = performance.now(),
-        $ = setTimeout(() => {
+    a.h.dispatch({ type: "CLIPS_SAVE_CLIP_START", clipType: B, clipMethod: t, signal: A?.signal });
+    let H = "manual" === t ? (0, f.Ak)("clip_save", 0.5) : null,
+        Y = performance.now(),
+        K = setTimeout(() => {
             (G.GU.warn(`Clip save still pending after ${G.ut}ms \u{2014} native callback may have stalled`),
                 a.h.dispatch({ type: "CLIPS_SAVE_CLIP_TIMEOUT", clipMethod: t, elapsedMs: G.ut }));
         }, G.ut);
     try {
         let { clip: e, freeBytes: u } = await (async function (e) {
-            let t,
-                n,
-                {
-                    clipMethod: i,
-                    request: r,
-                    timeline: a,
-                    decision: l,
-                    isCandidate: o,
-                    clipsSessionId: d,
-                    decisionSignals: c,
-                    onNativeSaveStart: u,
-                } = e,
-                A = b.Ay.getSettings(),
-                f = (0, L.C5)(i),
-                m = f ? (0, L.xT)(A.storageLocation) : A.storageLocation,
-                T = (0, q.A)(i, G.nQ.CLIP, a, l, d),
-                N = null != T.syncTimestamp ? T.syncTimestamp - T.createdAt : void 0,
-                C = (0, j.p)(N);
-            T.isCandidate = o ?? !1;
-            let R = `${(0, _.A)(T.applicationName.substring(0, 20))}_${T.id}.mp4`,
-                y = s.A.fileManager.join(m, R),
-                D = g.Ay.getMediaEngine(),
-                v = JSON.stringify(T),
-                P = O.TX(T),
-                M =
-                    ((t = g.Ay.getNoiseCancellation()),
-                    (n = g.Ay.getSystemMicrophoneMode()),
+                let t,
+                    n,
                     {
-                        noise_cancellation: t,
-                        effective_noise_cancellation: (0, E.A)(t, n),
-                        noise_suppression: g.Ay.getNoiseSuppression(),
-                        bypass_system_input_processing: g.Ay.getBypassSystemInputProcessing(),
-                        system_microphone_mode: n ?? null,
-                        audio_bitrate: p.A.bitrate,
-                    }),
-                { startMs: U, endMs: w, trimStartMs: x, trimEndMs: k } = r;
-            try {
-                let e, t;
-                (null != s.A.fileManager.createDirectoryIfNotExists &&
-                    (await s.A.fileManager.createDirectoryIfNotExists(m, f)),
-                    u?.());
-                let {
-                    duration: n,
-                    clipStats: a,
-                    thumbnail: l,
-                    metadata: d,
-                } = await D.saveClipEx({
-                    filepath: y,
-                    metadata: v,
-                    thumbnailMs: x,
-                    startMs: U,
-                    endMs: w,
-                    trimStartMs: x,
-                    trimEndMs: k,
-                    userId: null != h.A.getCurrentUserActiveStream() ? I.default.getId() : void 0,
-                    freeSpaceRequiredBytes: "auto" === i ? 5 * G.cF : 0,
-                });
-                if (o && null != c && b.Ay.getEnableAutoclipping())
-                    try {
-                        e = (function (e, t, n, i, r) {
-                            let a = e.applicationId,
-                                s = 1e3 * Math.floor(t.startMs / 1e3),
-                                l = Math.floor((t.endMs - s) / 1e3) + 1,
-                                o = s + (l - 1) * 1e3,
-                                d = n.audioModelDataPerUser[I.default.getId()];
-                            function c() {
-                                let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [];
-                                return (0, V.lq)((0, V.Tv)(e, s, o), s, l).map((e) => e.value);
-                            }
-                            let u = (0, V.Q4)(a, n.gameEventData),
-                                _ = (0, W.pY)(n.gameEventData, s, o).filter((e) => Number.isFinite(e.timestamp_ms + r));
-                            return {
-                                game_events_supported: (0, V.GC)(a),
-                                created_at_ms: e.createdAt,
-                                window_start_ms: s + r,
-                                window_end_ms: o + r,
-                                trim_start_ms: Math.round(t.trimStartMs + r),
-                                trim_end_ms: Math.round(t.trimEndMs + r),
-                                in_game: u?.getInGameState?.(s, o) ?? [],
-                                game_event_ts_ms: _.map((e) => Math.round(e.timestamp_ms + r)),
-                                game_event_weight: _.map((e) => e.score ?? 0),
-                                game_event_name: _.map((e) => e.eventName ?? ""),
-                                ...i,
-                                laughter: c(d?.laughterData),
-                                shouting: c(d?.shoutingData),
-                                rms: c(d?.rmsData),
-                            };
-                        })(T, r, c, M, C);
-                    } catch (e) {
-                        G.GU.warn("Failed to build candidate clip analytics; emitting clip_saved without them:", e);
-                    }
-                let _ = O.u2(P, a, T, e);
-                if (null != d) t = JSON.parse(d);
-                else {
-                    if (((T.length = n), void 0 !== l)) T.thumbnail = l;
-                    else {
-                        let e = "";
+                        clipMethod: i,
+                        request: r,
+                        timeline: a,
+                        decision: l,
+                        isCandidate: o,
+                        clipsSessionId: d,
+                        decisionSignals: c,
+                    } = e,
+                    u = b.Ay.getSettings(),
+                    A = (0, L.C5)(i),
+                    f = A ? (0, L.xT)(u.storageLocation) : u.storageLocation,
+                    m = (0, q.A)(i, G.nQ.CLIP, a, l, d),
+                    T = null != m.syncTimestamp ? m.syncTimestamp - m.createdAt : void 0,
+                    N = (0, j.p)(T);
+                m.isCandidate = o ?? !1;
+                let C = `${(0, _.A)(m.applicationName.substring(0, 20))}_${m.id}.mp4`,
+                    R = s.A.fileManager.join(f, C),
+                    y = g.Ay.getMediaEngine(),
+                    D = JSON.stringify(m),
+                    v = O.TX(m),
+                    P =
+                        ((t = g.Ay.getNoiseCancellation()),
+                        (n = g.Ay.getSystemMicrophoneMode()),
+                        {
+                            noise_cancellation: t,
+                            effective_noise_cancellation: (0, E.A)(t, n),
+                            noise_suppression: g.Ay.getNoiseSuppression(),
+                            bypass_system_input_processing: g.Ay.getBypassSystemInputProcessing(),
+                            system_microphone_mode: n ?? null,
+                            audio_bitrate: p.A.bitrate,
+                        }),
+                    { startMs: M, endMs: U, trimStartMs: w, trimEndMs: x } = r;
+                try {
+                    let e, t;
+                    null != s.A.fileManager.createDirectoryIfNotExists &&
+                        (await s.A.fileManager.createDirectoryIfNotExists(f, A));
+                    let {
+                        duration: n,
+                        clipStats: a,
+                        thumbnail: l,
+                        metadata: d,
+                    } = await y.saveClipEx({
+                        filepath: R,
+                        metadata: D,
+                        thumbnailMs: w,
+                        startMs: M,
+                        endMs: U,
+                        trimStartMs: w,
+                        trimEndMs: x,
+                        userId: null != h.A.getCurrentUserActiveStream() ? I.default.getId() : void 0,
+                        freeSpaceRequiredBytes: "auto" === i ? 5 * G.cF : 0,
+                    });
+                    if (o && null != c && b.Ay.getEnableAutoclipping())
                         try {
-                            e = await (0, X.m)(s.A.clips.getClipProtocolURLFromPath(y), 0);
+                            e = (function (e, t, n, i, r) {
+                                let a = e.applicationId,
+                                    s = 1e3 * Math.floor(t.startMs / 1e3),
+                                    l = Math.floor((t.endMs - s) / 1e3) + 1,
+                                    o = s + (l - 1) * 1e3,
+                                    d = n.audioModelDataPerUser[I.default.getId()];
+                                function c() {
+                                    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [];
+                                    return (0, V.lq)((0, V.Tv)(e, s, o), s, l).map((e) => e.value);
+                                }
+                                let u = (0, V.Q4)(a, n.gameEventData),
+                                    _ = (0, W.pY)(n.gameEventData, s, o).filter((e) =>
+                                        Number.isFinite(e.timestamp_ms + r),
+                                    );
+                                return {
+                                    game_events_supported: (0, V.GC)(a),
+                                    created_at_ms: e.createdAt,
+                                    window_start_ms: s + r,
+                                    window_end_ms: o + r,
+                                    trim_start_ms: Math.round(t.trimStartMs + r),
+                                    trim_end_ms: Math.round(t.trimEndMs + r),
+                                    in_game: u?.getInGameState?.(s, o) ?? [],
+                                    game_event_ts_ms: _.map((e) => Math.round(e.timestamp_ms + r)),
+                                    game_event_weight: _.map((e) => e.score ?? 0),
+                                    game_event_name: _.map((e) => e.eventName ?? ""),
+                                    ...i,
+                                    laughter: c(d?.laughterData),
+                                    shouting: c(d?.shoutingData),
+                                    rms: c(d?.rmsData),
+                                };
+                            })(m, r, c, P, N);
                         } catch (e) {
-                            G.GU.warn("Failed to generate clip thumbnail:", e);
+                            G.GU.warn("Failed to build candidate clip analytics; emitting clip_saved without them:", e);
                         }
-                        ((T.thumbnail = e), await D.updateClipMetadata(y, JSON.stringify(T)));
+                    let u = O.u2(v, a, m, e);
+                    if (null != d) t = JSON.parse(d);
+                    else {
+                        if (((m.length = n), void 0 !== l)) m.thumbnail = l;
+                        else {
+                            let e = "";
+                            try {
+                                e = await (0, X.m)(s.A.clips.getClipProtocolURLFromPath(R), 0);
+                            } catch (e) {
+                                G.GU.warn("Failed to generate clip thumbnail:", e);
+                            }
+                            ((m.thumbnail = e), await y.updateClipMetadata(R, JSON.stringify(m)));
+                        }
+                        t = m;
                     }
-                    t = T;
+                    return (
+                        S.default.track(J.HAw.CLIP_SAVED, u),
+                        G.GU.info(
+                            `Clip save succeeded with ${n}ms and thumbnail ${t.thumbnail.length} bytes thumbnail.`,
+                        ),
+                        { clip: { ...t, filepath: R, sizeBytes: a.clipSizeBytes }, freeBytes: a.freeBytes }
+                    );
+                } catch (e) {
+                    if (!("errorMessage" in e))
+                        throw (S.default.track(J.HAw.CLIP_SAVE_FAILURE, { ...O.lc(), ...v }), e);
+                    if (
+                        e.errorAt !== G.RC.BUFFER_WARMING_UP &&
+                        e.errorAt !== G.RC.BRIDGE_SHUTDOWN &&
+                        e.errorAt !== G.RC.INSUFFICIENT_DISK_SPACE
+                    ) {
+                        let t = O.WR(v, e);
+                        S.default.track(J.HAw.CLIP_SAVE_FAILURE, t);
+                    }
+                    throw e;
                 }
-                return (
-                    S.default.track(J.HAw.CLIP_SAVED, _),
-                    G.GU.info(`Clip save succeeded with ${n}ms and thumbnail ${t.thumbnail.length} bytes thumbnail.`),
-                    { clip: { ...t, filepath: y, sizeBytes: a.clipSizeBytes }, freeBytes: a.freeBytes }
-                );
-            } catch (e) {
-                if (!("errorMessage" in e)) throw (S.default.track(J.HAw.CLIP_SAVE_FAILURE, { ...O.lc(), ...P }), e);
-                if (
-                    e.errorAt !== G.RC.BUFFER_WARMING_UP &&
-                    e.errorAt !== G.RC.BRIDGE_SHUTDOWN &&
-                    e.errorAt !== G.RC.INSUFFICIENT_DISK_SPACE
-                ) {
-                    let t = O.WR(P, e);
-                    S.default.track(J.HAw.CLIP_SAVE_FAILURE, t);
-                }
-                throw e;
-            }
-        })({
-            clipMethod: t,
-            request: n,
-            timeline: i,
-            decision: A,
-            isCandidate: N,
-            clipsSessionId: C?.id,
-            decisionSignals: R,
-            onNativeSaveStart: y,
-        });
+            })({
+                clipMethod: t,
+                request: n,
+                timeline: i,
+                decision: A,
+                isCandidate: N,
+                clipsSessionId: C?.id,
+                decisionSignals: R,
+            }),
+            f = performance.now();
         if (N && null != C && !C.isActive) {
             (a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: t }), eM(e, !0, "session_end"));
             return;
         }
-        (N && P?.(e),
+        (N && y?.(e),
             a.h.dispatch({ type: "CLIPS_SAVE_CLIP", clip: e, freeBytes: u, session: C }),
+            N && null != R && (await C?.scoreCandidateLive(e, R, n, f)),
             (0, L.C5)(t) &&
                 (await (async function (e) {
                     let { storageLocation: t } = b.Ay.getSettings(),
@@ -614,11 +617,12 @@ async function e_(e) {
                         );
                     for (let t of (0, L.SF)(n, G.CN, e))
                         try {
-                            await eM(t, !1);
+                            await eM(t, !1, void 0, "storage-budget");
                         } catch (e) {
                             G.GU.error("Failed to evict transient clip", e);
                         }
-                })(e.id)),
+                })(e.id),
+                C?.recordLiveStorage("budget-settled", e.id)),
             (async function (e) {
                 if (
                     !D.A.getConfig({ location: "maybeSendRemoteClipTrigger" }).enableDistributedClips ||
@@ -673,7 +677,7 @@ async function e_(e) {
                         : null;
         null != i
             ? (G.GU.warn(`Clip save no-op (${i}): ${n ?? i}`),
-              Y?.stop(),
+              H?.stop(),
               a.h.dispatch({
                   type: "CLIPS_SAVE_CLIP_NO_OP",
                   clipMethod: t,
@@ -682,13 +686,13 @@ async function e_(e) {
                   freeBytes: r.freeBytes,
               }))
             : (G.GU.error("Clip Failed to Save", r),
-              Y?.stop(),
+              H?.stop(),
               N || (0, f.Ak)("clip_error", 0.5),
               a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: t, errorAt: e, errorMessage: n }));
     } finally {
-        clearTimeout($);
+        clearTimeout(K);
     }
-    G.GU.info(`${b.Ay.getSettings().clipsLength / 1e3}s clip save took ${Math.round(performance.now() - K)}ms`);
+    G.GU.info(`${b.Ay.getSettings().clipsLength / 1e3}s clip save took ${Math.round(performance.now() - Y)}ms`);
 }
 async function eE(e) {
     let t, n;
@@ -837,7 +841,7 @@ async function eO(e) {
 }
 async function eR(e, t, n, i) {
     let r = e,
-        l = { isCandidate: !1, audioEvents: i },
+        l = { isCandidate: !1, audioEvents: i, max_n_participants: e.max_n_participants },
         { storageLocation: o } = b.Ay.getSettings();
     if ((0, L.rX)() && (0, L.Fk)(e.filepath, o))
         try {
@@ -907,11 +911,12 @@ async function eP(e) {
 }
 async function eM(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-        n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "user";
+        n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "user",
+        i = arguments.length > 3 ? arguments[3] : void 0;
     if (!(0, N.xl)() || s.A.clips?.deleteClip == null) return;
-    let { filepath: i, id: r } = e;
+    let { filepath: r, id: l } = e;
     (await eP(e))
-        ? (a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: r, filepath: i }),
+        ? (a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: l, filepath: r, ...(null == i ? {} : { source: i }) }),
           t &&
               S.default.track(J.HAw.CLIP_DELETED, {
                   ...O.lc(),
@@ -921,7 +926,7 @@ async function eM(e) {
                   clip_uuid: e.id,
                   reason: n,
               }))
-        : a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: r, filepath: i });
+        : a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: l, filepath: r, ...(null == i ? {} : { source: i }) });
 }
 let eU = Promise.resolve();
 async function ew() {

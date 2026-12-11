@@ -740,7 +740,7 @@ let r = {
             "VOICE_CHANNEL_SELECT",
             "RUNNING_GAMES_CHANGE",
         ],
-        inlineRequire: () => n(579762).A,
+        inlineRequire: () => n(776114).A,
     },
     ClipsSignalManager: {
         actions: [

@@ -1,4 +1,4 @@
-(n.d(t, { i: () => G, A: () => x }), n(321073));
+(n.d(t, { i: () => U, A: () => w }), n(321073));
 var i = n(284009),
     r = n.n(i),
     a = n(205693),
@@ -13,11 +13,10 @@ var i = n(284009),
     A = n(24898),
     f = n(495867),
     h = n(309010),
-    I = n(485296),
-    p = n(977997),
-    m = n(507868),
-    g = n(419490);
-class T {
+    I = n(977997),
+    p = n(507868),
+    m = n(419490);
+class g {
     timeline = [];
     timelineLength;
     clipNow;
@@ -53,128 +52,33 @@ class T {
         for (; this.timeline.length > 0 && this.timeline[0].timestamp < e;) this.timeline.shift();
     }
 }
-var S = n(732752),
-    N = n(572164),
-    C = n(395378);
-class O {
-    closed = [];
-    active = new Map();
-    update(e, t) {
-        for (let [n, i] of this.active)
-            !e.has(n) && ((i.endMs = t), this.active.delete(n), i.endMs > i.startMs && this.closed.push(i));
-        for (let n of e) this.active.has(n) || this.active.set(n, { userId: n, startMs: t });
-    }
-    pruneEndedBefore(e) {
-        0 === this.closed.length ||
-            (this.closed[0].endMs ?? 1 / 0) >= e ||
-            (this.closed = this.closed.filter((t) => (t.endMs ?? 1 / 0) >= e));
-    }
-    activeAt(e, t) {
-        let n = this.active.get(e);
-        return null != n && n.startMs <= t
-            ? n
-            : this.closed.find((n) => n.userId === e && n.startMs <= t && (n.endMs ?? 1 / 0) > t);
-    }
-    get intervals() {
-        return [...this.closed, ...this.active.values()];
-    }
+var T = n(732752),
+    S = n(572164),
+    N = n(395378),
+    C = n(839848),
+    O = n(627894),
+    R = n(31048),
+    y = n(997649),
+    L = n(520643),
+    b = n(335182),
+    D = n(598213),
+    v = n(799),
+    P = n(696016);
+function M() {
+    return Math.max(m.Ay.getSettings().clipsLength, 6e4);
 }
-class R {
-    reach = new O();
-    speaking = new O();
-    consent = new O();
-    remoteDepartedAtMs = new Map();
-    retainedFrom = new Set();
-    update(e, t, n, i) {
-        let r = new Set();
-        for (let t of e.states) t.userId !== e.localUserId && r.add(t.userId);
-        for (let e of r) this.remoteDepartedAtMs.set(e, null);
-        for (let [e, t] of this.remoteDepartedAtMs) null != t || r.has(e) || this.remoteDepartedAtMs.set(e, n);
-        let a = n - i;
-        for (let { fromMs: e } of this.retainedFrom) a = Math.min(a, e);
-        for (let [e, t] of this.remoteDepartedAtMs) null != t && t < a && this.remoteDepartedAtMs.delete(e);
-        let s = (function (e) {
-            let t = new Set();
-            if (e.voiceRecordingDisabled) return t;
-            for (let n of e.states) {
-                if (!n.selfMute && !n.mute && !n.selfDeaf && !n.deaf && !n.suppress) {
-                    if (n.userId === e.localUserId) {
-                        e.localMuted || e.localDeafened || !e.localHasInputDevice || t.add(n.userId);
-                        continue;
-                    }
-                    !e.localDeafened &&
-                        !e.isLocallyMuted(n.userId) &&
-                        e.allowsVoiceRecording(n.userId) &&
-                        t.add(n.userId);
-                }
-            }
-            return t;
-        })(e);
-        (this.reach.update(s, n),
-            this.speaking.update(new Set(Array.from(s).filter(t)), n),
-            this.consent.update(
-                new Set(Array.from(this.remoteDepartedAtMs.keys()).filter((t) => e.allowsVoiceRecording(t))),
-                n,
-            ),
-            this.reach.pruneEndedBefore(a),
-            this.speaking.pruneEndedBefore(a),
-            this.consent.pruneEndedBefore(a));
-    }
-    deactivate(e) {
-        for (let [t, n] of (this.reach.update(new Set(), e),
-        this.speaking.update(new Set(), e),
-        this.remoteDepartedAtMs))
-            null == n && this.remoteDepartedAtMs.set(t, e);
-    }
-    retainFrom(e) {
-        let t = { fromMs: e };
-        return (this.retainedFrom.add(t), () => this.retainedFrom.delete(t));
-    }
-    capture(e, t, n, i, r) {
-        let a = new Map();
-        for (let e of this.remoteDepartedAtMs.keys()) {
-            if (r?.(e) === !1) continue;
-            let n = this.consent.activeAt(e, t);
-            null != n && a.set(e, n.startMs);
-        }
-        function s(t) {
-            return t.flatMap((t) => {
-                let n = Math.max(t.startMs, e);
-                if (t.userId !== i) {
-                    let e = a.get(t.userId);
-                    if (null == e) return [];
-                    n = Math.max(n, e);
-                }
-                return n >= (t.endMs ?? 1 / 0) ? [] : [{ userId: t.userId, startMs: n, endMs: t.endMs }];
-            });
-        }
-        return { reach: s(this.reach.intervals), speaking: s(this.speaking.intervals), triggeredAtMs: n };
-    }
-}
-var y = n(627894),
-    L = n(31048),
-    b = n(997649),
-    D = n(520643),
-    v = n(335182),
-    P = n(598213),
-    M = n(799),
-    U = n(696016);
-function w() {
-    return Math.max(g.Ay.getSettings().clipsLength, 6e4);
-}
-class G extends l.A {
+class U extends l.A {
     participation;
     participationActive = !1;
-    pendingHistoryReleases = new Set();
     timeline;
     scheduledClips = [];
-    decisionSignals = (0, b.AS)();
+    decisionSignals = (0, y.AS)();
     sessionEndTimeout = new s.Ep();
     currentSessionGameKey = null;
     pendingSessionGameKey = null;
     sessionRestart = null;
     constructor() {
-        (super(), (this.timeline = new T(w(), L.l)));
+        (super(), (this.timeline = new g(M(), R.l)));
     }
     actions = {
         CLIPS_SIGNAL_CREATED: (e) => this.handleClipsSignalCreated(e.signal, e.timestamp),
@@ -183,49 +87,46 @@ class G extends l.A {
         GUILD_SOUNDBOARD_SOUND_PLAY_START: (e) => this.handleSoundboardPlayStart(e),
         GUILD_SOUNDBOARD_SOUND_PLAY_END: (e) => this.handleSoundboardPlayEnd(e),
         RUNNING_GAMES_CHANGE: () => {
-            this.handleRunningGamesChange().catch((e) => U.GU.error("decider: handleRunningGamesChange failed", e));
+            this.handleRunningGamesChange().catch((e) => P.GU.error("decider: handleRunningGamesChange failed", e));
         },
         VOICE_CHANNEL_SELECT: () => {
-            this.handleVoiceChannelSelect().catch((e) => U.GU.error("decider: handleVoiceChannelSelect failed", e));
+            this.handleVoiceChannelSelect().catch((e) => P.GU.error("decider: handleVoiceChannelSelect failed", e));
         },
         CLIPS_SETTINGS_UPDATE: () => this.handleSettingsUpdate(),
         CLIPS_SESSION_END_REQUESTED: () => {
-            this.restartActiveSession().catch((e) => U.GU.error("decider: restartActiveSession failed", e));
+            this.restartActiveSession().catch((e) => P.GU.error("decider: restartActiveSession failed", e));
         },
     };
     stores = new Map()
-        .set(p.A, () => this.updateParticipation())
+        .set(I.A, () => this.updateParticipation())
         .set(A.Ay, () => this.updateParticipation())
         .set(f.A, () => this.updateParticipation())
-        .set(I.A, () => this.updateParticipation())
-        .set(g.Ay, () => this.updateParticipation());
+        .set(m.Ay, () => this.updateParticipation());
     updateParticipation() {
         let e = f.A.getChannelId();
         if (
-            !(0, N.T)() ||
-            !g.Ay.getEnableAutoclipping() ||
+            !(0, S.T)() ||
+            !m.Ay.getEnableAutoclipping() ||
             null == e ||
             E.A.getChannel(e)?.isGuildStageVoice() === !0
         ) {
-            (this.participationActive && this.participation?.deactivate((0, L.l)()), (this.participationActive = !1));
+            (this.participationActive && this.participation.deactivate((0, R.l)()), (this.participationActive = !1));
             return;
         }
-        ((this.participationActive = !0), (this.participation ??= new R()));
-        let t = Object.values(p.A.getVoiceStatesForChannel(e));
+        ((this.participationActive = !0), (this.participation ??= new C.AU()));
+        let t = Object.values(I.A.getVoiceStatesForChannel(e));
         this.participation.update(
             {
                 states: t,
                 localUserId: _.default.getId(),
                 localMuted: A.Ay.isMute(),
                 localDeafened: A.Ay.isDeaf(),
-                localHasInputDevice: Object.values(A.Ay.getInputDevices()).some((e) => !e.disabled),
-                voiceRecordingDisabled: !1,
+                localHasInputDevice: (0, C.zS)(Object.values(A.Ay.getInputDevices())),
                 isLocallyMuted: (e) => A.Ay.isLocalMute(e),
-                allowsVoiceRecording: (e) => g.Ay.isVoiceRecordingAllowedForUser(e),
+                allowsVoiceRecording: (e) => m.Ay.isVoiceRecordingAllowedForUser(e),
             },
-            (e) => I.A.isSpeaking(e),
-            (0, L.l)(),
-            w(),
+            (0, R.l)(),
+            M(),
         );
     }
     handleClipsSignalCreated(e, t) {
@@ -240,33 +141,33 @@ class G extends l.A {
             t.data_points))
                 "laughter" === n.label
                     ? (e.laughterData.push({ timestamp_ms: n.timestamp_ms, value: n.confidence }),
-                      (0, b.Ll)(e.laughterData, 0.5) &&
+                      (0, y.Ll)(e.laughterData, 0.5) &&
                           this.process(
-                              { type: U.Gy.LAUGHTER, userId: t.user_id, confidence: n.confidence },
+                              { type: P.Gy.LAUGHTER, userId: t.user_id, confidence: n.confidence },
                               n.timestamp_ms,
                           ))
                     : "shouting" === n.label
                       ? (e.shoutingData.push({ timestamp_ms: n.timestamp_ms, value: n.confidence }),
-                        (0, b.Ll)(e.shoutingData, 0.35) &&
+                        (0, y.Ll)(e.shoutingData, 0.35) &&
                             this.process(
-                                { type: U.Gy.SHOUTING, userId: t.user_id, confidence: n.confidence },
+                                { type: P.Gy.SHOUTING, userId: t.user_id, confidence: n.confidence },
                                 n.timestamp_ms,
                             ))
                       : "rms" === n.label && e.rmsData.push({ timestamp_ms: n.timestamp_ms, value: n.confidence });
         }
     }
     handleSpeaking(e) {
-        (0, N.T)() &&
+        (0, S.T)() &&
             e.context === a.x.DEFAULT &&
-            this.process({ type: U.Gy.SPEAKING, speakingFlags: e.speakingFlags, userId: e.userId });
+            this.process({ type: P.Gy.SPEAKING, speakingFlags: e.speakingFlags, userId: e.userId });
     }
     handleSoundboardPlayStart(e) {
-        if (!(0, N.T)()) return;
+        if (!(0, S.T)()) return;
         let t = u.A.getSoundById(e.soundId);
         if (null == t) return;
         let n = d.A.getGuildEmojis(t.guildId)?.[t.emojiId ?? ""];
         this.process({
-            type: U.Gy.SOUNDBOARD,
+            type: P.Gy.SOUNDBOARD,
             playing: !0,
             soundboardId: e.soundId,
             emojiId: n?.id,
@@ -277,12 +178,12 @@ class G extends l.A {
         });
     }
     handleSoundboardPlayEnd(e) {
-        if (!(0, N.T)()) return;
+        if (!(0, S.T)()) return;
         let t = u.A.getSoundById(e.soundId);
         if (null == t) return;
         let n = d.A.getGuildEmojis(t.guildId)?.[t.emojiId ?? ""];
         this.process({
-            type: U.Gy.SOUNDBOARD,
+            type: P.Gy.SOUNDBOARD,
             playing: !1,
             soundboardId: e.soundId,
             emojiId: n?.id,
@@ -294,10 +195,10 @@ class G extends l.A {
     }
     isSignalEnabled(e) {
         switch (e) {
-            case U.Gy.DISTRIBUTED:
-                return g.Ay.getSettings().clipSignals.enableDistributedSignals;
-            case U.Gy.GAME_EVENT:
-                return g.Ay.getSettings().clipSignals.enableGameSignals;
+            case P.Gy.DISTRIBUTED:
+                return m.Ay.getSettings().clipSignals.enableDistributedSignals;
+            case P.Gy.GAME_EVENT:
+                return m.Ay.getSettings().clipSignals.enableGameSignals;
             default:
                 return !0;
         }
@@ -309,7 +210,7 @@ class G extends l.A {
     }
     calculateWindowedAutoclipRequest(e) {
         let t = e.endMs - e.startMs <= 3e4 ? (e.startMs + e.endMs + 3e4) / 2 : e.endMs,
-            n = Math.max(Math.min(t + 15e3, e.startMs + 6e4), t, (0, L.l)()),
+            n = Math.max(Math.min(t + 15e3, e.startMs + 6e4), t, (0, R.l)()),
             i = n - 6e4;
         return {
             startMs: Math.round(i),
@@ -323,7 +224,7 @@ class G extends l.A {
             { trimStartMs: i, trimEndMs: a } = e,
             s = new Map();
         for (let e of Object.values(this.decisionSignals.audioModelDataPerUser))
-            for (let i of (0, C.Tv)(e.rmsData, t, n)) {
+            for (let i of (0, N.Tv)(e.rmsData, t, n)) {
                 r()(i.timestamp_ms % 1e3 == 0, "bad rms data");
                 let e = s.get(i.timestamp_ms) ?? 0;
                 s.set(i.timestamp_ms, e + i.value);
@@ -337,7 +238,7 @@ class G extends l.A {
             }
             return i;
         }
-        let o = (0, b.pY)(this.decisionSignals.gameEventData, i, a);
+        let o = (0, y.pY)(this.decisionSignals.gameEventData, i, a);
         {
             let e = o.length > 0 ? Math.min(...o.map((e) => e.timestamp_ms)) : null,
                 t = i + 5e3;
@@ -354,62 +255,62 @@ class G extends l.A {
         );
     }
     process(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : (0, L.l)(),
-            n = (0, S.A)(e);
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : (0, R.l)(),
+            n = (0, T.A)(e);
         if (null != n)
             switch (((e = n), this.timeline.add({ signal: e, timestamp: t }), e.type)) {
-                case U.Gy.MANUAL:
-                case U.Gy.DISTRIBUTED:
-                    this.scheduleClip(e, t);
+                case P.Gy.MANUAL:
+                case P.Gy.DISTRIBUTED:
+                    this.scheduleClip(e);
                     break;
-                case U.Gy.SHOUTING:
-                case U.Gy.LAUGHTER:
-                case U.Gy.GAME_EVENT: {
+                case P.Gy.SHOUTING:
+                case P.Gy.LAUGHTER:
+                case P.Gy.GAME_EVENT: {
                     let n,
                         i = null;
-                    if (e.type === U.Gy.GAME_EVENT) {
+                    if (e.type === P.Gy.GAME_EVENT) {
                         if ((this.decisionSignals.gameEventData.push({ ...e, timestamp_ms: t }), 1 !== e.importance))
                             break;
                         n =
                             null != (i = e.clipWindow ?? null)
                                 ? this.calculateWindowedAutoclipRequest(i)
-                                : this.calculateAutoclipRequest(Math.max((0, L.l)(), t + 1e4));
-                    } else n = this.calculateAutoclipRequest((0, L.l)() + 1e4);
+                                : this.calculateAutoclipRequest(Math.max((0, R.l)(), t + 1e4));
+                    } else n = this.calculateAutoclipRequest((0, R.l)() + 1e4);
                     if (
                         this.scheduledClips.some(
                             (e) =>
-                                (e.signal.type === U.Gy.GAME_EVENT ||
-                                    e.signal.type === U.Gy.LAUGHTER ||
-                                    e.signal.type === U.Gy.SHOUTING) &&
+                                (e.signal.type === P.Gy.GAME_EVENT ||
+                                    e.signal.type === P.Gy.LAUGHTER ||
+                                    e.signal.type === P.Gy.SHOUTING) &&
                                 (null != i
                                     ? i.startMs >= e.request.trimStartMs && i.endMs <= e.request.trimEndMs
                                     : t >= e.request.trimStartMs && t <= e.request.trimEndMs),
                         )
                     ) {
-                        U.GU.info(
+                        P.GU.info(
                             `decider: suppressing ${e.type} clip \u{2014} already covered by an existing scheduled candidate's trimmed range`,
                         );
                         break;
                     }
-                    this.scheduleClip(e, t, n, !0, !0);
+                    this.scheduleClip(e, n, !0, !0);
                 }
             }
     }
     async finalizeActiveSession() {
-        for (let e of (this.unscheduleClip(), this.pendingHistoryReleases)) e();
-        let e = g.Ay.getActiveClipsSession(),
+        this.unscheduleClip();
+        let e = m.Ay.getActiveClipsSession(),
             t = this.decisionSignals;
-        ((this.decisionSignals = (0, b.AS)()), await e?.finalize(t));
+        ((this.decisionSignals = (0, y.AS)()), await e?.finalize(t));
     }
     async clear() {
-        (U.GU.info(
-            `decider: clear() called \u{2014} currentSessionGameKey=${this.currentSessionGameKey} currentSessionId=${g.Ay.getActiveClipsSession()?.id} pendingSessionGameKey=${this.pendingSessionGameKey} candidates=${g.Ay.getClipCandidates().length}`,
+        (P.GU.info(
+            `decider: clear() called \u{2014} currentSessionGameKey=${this.currentSessionGameKey} currentSessionId=${m.Ay.getActiveClipsSession()?.id} pendingSessionGameKey=${this.pendingSessionGameKey} candidates=${m.Ay.getClipCandidates().length}`,
         ),
             this.sessionEndTimeout.stop(),
             await this.finalizeActiveSession(),
             (this.currentSessionGameKey = null),
             (this.pendingSessionGameKey = null),
-            await (0, D.YV)(),
+            await (0, L.YV)(),
             this.timeline.clear());
     }
     unscheduleClip() {
@@ -419,70 +320,50 @@ class G extends l.A {
     canScheduleClipCandidate(e, t) {
         return (
             null != t &&
-            !!m.A.isGameAllowed(t.gameId) &&
+            !!p.A.isGameAllowed(t.gameId) &&
             c.Ay.getVisibleGame()?.isLauncher !== !0 &&
-            (null != h.Ay.getVoiceChannelId() || (e.type === U.Gy.GAME_EVENT && (0, C.GC)(t.gameId ?? void 0)))
+            (null != h.Ay.getVoiceChannelId() || (e.type === P.Gy.GAME_EVENT && (0, N.GC)(t.gameId ?? void 0)))
         );
     }
-    scheduleClip(e, t, n) {
-        let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
-            r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
-            a = g.Ay.getActiveClipsSession();
-        if (i && !this.canScheduleClipCandidate(e, a)) return;
-        let l = (0, L.l)(),
-            o = n?.endMs != null ? n.endMs : l,
-            d = n?.startMs != null ? n.startMs : o - Number(g.Ay.getSettings().clipsLength),
-            c = {
-                startMs: d,
-                endMs: o,
-                trimStartMs: n?.trimStartMs != null ? n.trimStartMs : d,
-                trimEndMs: n?.trimEndMs != null ? n.trimEndMs : o,
+    scheduleClip(e, t) {
+        let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
+            i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
+            r = m.Ay.getActiveClipsSession();
+        if (n && !this.canScheduleClipCandidate(e, r)) return;
+        let a = (0, R.l)(),
+            l = t?.endMs != null ? t.endMs : a,
+            o = t?.startMs != null ? t.startMs : l - Number(m.Ay.getSettings().clipsLength),
+            d = {
+                startMs: o,
+                endMs: l,
+                trimStartMs: t?.trimStartMs != null ? t.trimStartMs : o,
+                trimEndMs: t?.trimEndMs != null ? t.trimEndMs : l,
             };
-        U.GU.info(`decider: scheduleClip signal=${e.type}, request=${JSON.stringify(n)}`);
-        let u = { timeout: new s.Ep(), request: c, signal: e };
-        (this.scheduledClips.push(u),
-            u.timeout.start(o > l ? o - l : 0, async () => {
-                let n,
-                    s = i ? this.decisionSignals : void 0,
-                    l = null != s ? this.participation?.retainFrom(c.startMs) : null,
-                    o = () => {
-                        (l?.(), this.pendingHistoryReleases.delete(o));
-                    };
-                null != l && this.pendingHistoryReleases.add(o);
+        P.GU.info(`decider: scheduleClip signal=${e.type}, request=${JSON.stringify(t)}`);
+        let c = { timeout: new s.Ep(), request: d, signal: e };
+        (this.scheduledClips.push(c),
+            c.timeout.start(l > a ? l - a : 0, async () => {
+                let t = n ? this.decisionSignals : void 0;
                 try {
-                    let l = r ? this.adjustTrimForRms(c) : c;
-                    (U.GU.info(
-                        `decider: scheduled timeout fired \u{2014} saving clip (signal=${e.type}, finalRequest=${JSON.stringify(l)})`,
+                    let a = i ? this.adjustTrimForRms(d) : d,
+                        s = null != t ? this.participation?.capture(a.startMs, a.endMs) : void 0;
+                    (P.GU.info(
+                        `decider: scheduled timeout fired \u{2014} saving clip (signal=${e.type}, finalRequest=${JSON.stringify(a)})`,
                     ),
-                        await (0, y.yd)({
-                            clipMethod: e.type === U.Gy.MANUAL ? "manual" : "auto",
-                            request: l,
-                            timeline: [...this.timeline.read(l.startMs, l.endMs)],
-                            decision: { signal: e, timestamp: (0, L.l)() },
-                            isCandidate: i,
-                            session: a,
-                            decisionSignals: s,
-                            onNativeSaveStart:
-                                null != s
-                                    ? () => {
-                                          (this.updateParticipation(),
-                                              (n = this.participation?.capture(
-                                                  c.startMs,
-                                                  (0, L.l)(),
-                                                  t,
-                                                  _.default.getId(),
-                                                  (e) => g.Ay.isVoiceRecordingAllowedForUser(e),
-                                              )),
-                                              o());
-                                      }
-                                    : void 0,
+                        await (0, O.yd)({
+                            clipMethod: e.type === P.Gy.MANUAL ? "manual" : "auto",
+                            request: a,
+                            timeline: [...this.timeline.read(a.startMs, a.endMs)],
+                            decision: { signal: e, timestamp: (0, R.l)() },
+                            isCandidate: n,
+                            session: r,
+                            decisionSignals: t,
                             onCandidateSaved: (e) => {
-                                null != s && null != n && (s.participationByClipId[e.id] = n);
+                                null != s && (t.participationByClipId[e.id] = s);
                             },
                         }));
                 } finally {
-                    o();
-                    let e = this.scheduledClips.indexOf(u);
+                    let e = this.scheduledClips.indexOf(c);
                     -1 !== e && this.scheduledClips.splice(e, 1);
                 }
             }));
@@ -492,8 +373,8 @@ class G extends l.A {
         let e = c.Ay.getVisibleGame();
         if (null == e) return;
         this.currentSessionGameKey = (0, c.Es)(e);
-        let t = (0, D.mN)(e.id ?? null);
-        U.GU.info(
+        let t = (0, L.mN)(e.id ?? null);
+        P.GU.info(
             `decider: handleVoiceChannelSelect \u{2014} new gaming session id: ${t.id}, for game: ${this.currentSessionGameKey}`,
         );
     }
@@ -501,38 +382,38 @@ class G extends l.A {
         let e = c.Ay.getVisibleGame(),
             t = null != e ? (0, c.Es)(e) : null;
         if (
-            (U.GU.info(
-                `decider: handleRunningGamesChange visibleGame=${e?.name ?? "null"} newPrimaryKey=${t} currentSessionGameKey=${this.currentSessionGameKey} currentSessionId=${g.Ay.getActiveClipsSession()?.id} pendingSessionGameKey=${this.pendingSessionGameKey}`,
+            (P.GU.info(
+                `decider: handleRunningGamesChange visibleGame=${e?.name ?? "null"} newPrimaryKey=${t} currentSessionGameKey=${this.currentSessionGameKey} currentSessionId=${m.Ay.getActiveClipsSession()?.id} pendingSessionGameKey=${this.pendingSessionGameKey}`,
             ),
             null === this.currentSessionGameKey)
         ) {
             if (null != t) {
                 this.currentSessionGameKey = t;
-                let n = (0, D.mN)(e?.id ?? null);
-                U.GU.info(`decider: handleRunningGamesChange \u{2014} starting session for ${t} (id=${n.id})`);
-            } else U.GU.info(`decider: handleRunningGamesChange \u{2014} not starting session (newPrimaryKey=${t})`);
+                let n = (0, L.mN)(e?.id ?? null);
+                P.GU.info(`decider: handleRunningGamesChange \u{2014} starting session for ${t} (id=${n.id})`);
+            } else P.GU.info(`decider: handleRunningGamesChange \u{2014} not starting session (newPrimaryKey=${t})`);
             return;
         }
         if (t === this.currentSessionGameKey) {
-            (U.GU.info("decider: handleRunningGamesChange \u2014 same primary, cancelling pending end"),
+            (P.GU.info("decider: handleRunningGamesChange \u2014 same primary, cancelling pending end"),
                 this.sessionEndTimeout.stop(),
                 (this.pendingSessionGameKey = null));
             return;
         }
         if (null === t) {
-            (U.GU.info(
+            (P.GU.info(
                 "decider: handleRunningGamesChange \u2014 visible game became null, finalizing session immediately",
             ),
                 this.sessionEndTimeout.stop(),
                 await this.finalizeActiveSession(),
                 (this.currentSessionGameKey = null),
-                await (0, D.YV)(),
+                await (0, L.YV)(),
                 (this.pendingSessionGameKey = null));
             return;
         }
         this.pendingSessionGameKey === t
-            ? U.GU.info("decider: handleRunningGamesChange \u2014 already debouncing for this key")
-            : (U.GU.info(
+            ? P.GU.info("decider: handleRunningGamesChange \u2014 already debouncing for this key")
+            : (P.GU.info(
                   `decider: handleRunningGamesChange \u{2014} primary game changed from ${this.currentSessionGameKey} to ${t}, debouncing 30000ms`,
               ),
               (this.pendingSessionGameKey = t),
@@ -540,13 +421,13 @@ class G extends l.A {
                   try {
                       await this.rotateSession(t, e?.id ?? null);
                   } catch (e) {
-                      U.GU.error("decider: sessionEndTimeout failed", e);
+                      P.GU.error("decider: sessionEndTimeout failed", e);
                   }
               }));
     }
     async restartActiveSession() {
         if (null != this.sessionRestart) return this.sessionRestart;
-        let e = g.Ay.getActiveClipsSession();
+        let e = m.Ay.getActiveClipsSession();
         if (null != e) {
             this.sessionRestart = this.restartSession(e);
             try {
@@ -561,78 +442,78 @@ class G extends l.A {
         try {
             await this.finalizeActiveSession();
         } catch (e) {
-            U.GU.error("decider: restartActiveSession finalization failed", e);
+            P.GU.error("decider: restartActiveSession finalization failed", e);
         }
-        if (g.Ay.getActiveClipsSession() !== e || (await (0, D.YV)(), null != g.Ay.getActiveClipsSession())) return;
+        if (m.Ay.getActiveClipsSession() !== e || (await (0, L.YV)(), null != m.Ay.getActiveClipsSession())) return;
         let t = c.Ay.getVisibleGame();
         if (((this.currentSessionGameKey = null != t ? (0, c.Es)(t) : null), null == t)) return;
-        let n = (0, D.mN)(t.id ?? null);
-        U.GU.info(`decider: restartActiveSession \u{2014} started session ${n.id} for ${this.currentSessionGameKey}`);
+        let n = (0, L.mN)(t.id ?? null);
+        P.GU.info(`decider: restartActiveSession \u{2014} started session ${n.id} for ${this.currentSessionGameKey}`);
     }
     async rotateSession(e, t) {
         (await this.finalizeActiveSession(), (this.currentSessionGameKey = e));
-        let n = (0, D.mN)(t);
+        let n = (0, L.mN)(t);
         ((this.pendingSessionGameKey = null),
-            U.GU.info(
+            P.GU.info(
                 `decider: sessionEndTimeout fired after debounce \u{2014} finalizing previous session, started new session (newPrimaryKey=${e}, id=${n.id})`,
             ));
     }
     static async debugRerunRanking(e) {
-        U.GU.info(`DEBUG RERUN RANKING${null != e ? ` (${e})` : ""}`);
+        P.GU.info(`DEBUG RERUN RANKING${null != e ? ` (${e})` : ""}`);
         let t = o.A.clips.debugReadStashedClipDeciderData;
         if (null == t) return;
         let n = await t(e),
-            i = (0, C.Ly)(n.clipCandidates, n.decisionSignals, n.localUserId, n.gameId);
-        (U.GU.info("ranked clips:", i),
+            i = (0, N.Ly)(n.clipCandidates, n.decisionSignals, n.localUserId, n.gameId);
+        (P.GU.info("ranked clips:", i),
             i.selected.forEach((e, t) => {
-                U.GU.info(`Clip ${t + 1} score ${e.score}, ${o.A.fileManager.basename(e.clip.filepath)}`);
+                P.GU.info(`Clip ${t + 1} score ${e.score}, ${o.A.fileManager.basename(e.clip.filepath)}`);
             }));
     }
     static async debugRunAutoMontage(e) {
-        U.GU.info(`DEBUG RUN AUTO-MONTAGE${null != e ? ` (${e})` : ""}`);
+        P.GU.info(`DEBUG RUN AUTO-MONTAGE${null != e ? ` (${e})` : ""}`);
         let t = o.A.clips.debugReadStashedClipDeciderData,
             n = o.A.clips.renderMontageRecipe;
         if (null == t || null == n)
-            return void U.GU.warn("debugRunAutoMontage: stash read or render bridge unavailable on this host");
+            return void P.GU.warn("debugRunAutoMontage: stash read or render bridge unavailable on this host");
         let i = await t(e),
             r = {
                 clipCandidates: i.clipCandidates,
                 decisionSignals: i.decisionSignals,
                 localUserId: i.localUserId,
                 gameId: i.gameId,
-                fps: i.fps ?? P.yC.fps,
+                fps: i.fps ?? D.yC.fps,
             },
             a = performance.now(),
-            s = (0, v.$Q)(r),
+            s = (0, b.$Q)(r),
             l = performance.now() - a;
-        if (null == s) return void U.GU.info(`debugRunAutoMontage: no montage could be built (took ${l.toFixed(1)}ms)`);
-        U.GU.info(
+        if (null == s) return void P.GU.info(`debugRunAutoMontage: no montage could be built (took ${l.toFixed(1)}ms)`);
+        P.GU.info(
             `debugRunAutoMontage: montage built in ${l.toFixed(1)}ms \u{2014} type=${s.type} sections=${s.resolved.length} skipped=${s.skipped.length} durationMs=${s.durationMs}`,
         );
-        let d = await (0, M.y)(s, (e) => e.filepath),
+        let d = await (0, v.y)(s, (e) => e.filepath),
             c = o.A.fileManager.dirname(d.inputs[0].path),
             u = o.A.fileManager.join(c, `automontage_${s.type}_${Date.now()}.mp4`);
-        U.GU.info(`debugRunAutoMontage: rendering \u{2014} output=${u}`);
+        P.GU.info(`debugRunAutoMontage: rendering \u{2014} output=${u}`);
         let _ = performance.now();
         (await n(JSON.stringify(d), u, ""),
-            U.GU.info(`debugRunAutoMontage: video rendered in ${(performance.now() - _).toFixed(1)}ms \u{2014} ${u}`));
+            P.GU.info(`debugRunAutoMontage: video rendered in ${(performance.now() - _).toFixed(1)}ms \u{2014} ${u}`));
     }
     debugCreateRankableLaughterClip() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _.default.getId(),
             t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1e4,
-            n = (0, L.l)(),
+            n = (0, R.l)(),
             i = this.decisionSignals.audioModelDataPerUser[e];
         if (null != i) {
             for (let e of i.laughterData) e.timestamp_ms >= n - t && (e.value = 1);
             for (let e of i.rmsData) e.timestamp_ms >= n - t && (e.value = 0.9);
         } else
-            U.GU.warn(
+            P.GU.warn(
                 "debugCreateRankableLaughterClip: no ML audio samples for the local user yet \u2014 join a VC and wait a moment before invoking",
             );
-        this.process({ type: U.Gy.LAUGHTER, userId: e, confidence: 1 });
+        this.process({ type: P.Gy.LAUGHTER, userId: e, confidence: 1 });
     }
     handleSettingsUpdate() {
-        this.timeline.updateLength(w());
+        this.timeline.updateLength(M());
     }
 }
-let x = new G();
+let w = new U();
