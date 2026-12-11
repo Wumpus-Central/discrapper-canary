@@ -35,6 +35,7 @@ var i,
         (i[(i.ANNOUNCEMENT_MODAL_TWO_PANEL = 37)] = "ANNOUNCEMENT_MODAL_TWO_PANEL"),
         (i[(i.NITRO_HOME_SECTION_HEADER = 38)] = "NITRO_HOME_SECTION_HEADER"),
         (i[(i.ORBS_CONFIRMATION_MODAL = 39)] = "ORBS_CONFIRMATION_MODAL"),
+        (i[(i.SHOP_GIFT_ICON = 40)] = "SHOP_GIFT_ICON"),
         i);
 n.d(
     t,
@@ -76,6 +77,7 @@ n.d(
             37: "announcementModalTwoPanel",
             38: "nitroHomeSectionHeader",
             39: "orbsConfirmationModal",
+            40: "shopGiftIcon",
         },
         oW: r,
     },

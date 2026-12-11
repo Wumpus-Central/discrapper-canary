@@ -231,7 +231,7 @@ function U(e) {
         }),
     });
 }
-var G = n(270987),
+var G = n(576310),
     x = n(767589);
 function B(e, t) {
     return G.m.create({ contentIdentifier: e, properties: t });
@@ -1039,9 +1039,9 @@ let e2 = "playground-premium-tab-popover",
         },
     };
 var e3 = n(796878);
-let e7 = "playground-premium-tab-tooltip";
+let e6 = "playground-premium-tab-tooltip";
 n(321073);
-var e6 = n(896170),
+var e7 = n(896170),
     e8 = n(890497),
     e5 = n(620632);
 let e4 = [
@@ -1289,11 +1289,11 @@ let ta = {
                                         body: t.body,
                                         asset: k(t.assetUrl, u?.asset),
                                     }),
-                                    (l = B(e7, {
+                                    (l = B(e6, {
                                         oneofKind: "premiumTabTooltip",
                                         premiumTabTooltip: null != u ? { ...u, ...n } : n,
                                     })),
-                                    F(e7, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
+                                    F(e6, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
                                 ),
                                 (0, d.jsx)(eJ, { selected: !0, wrapNitroRow: (e) => (0, d.jsx)(e3.A, { children: e }) })
                             );
@@ -1877,7 +1877,7 @@ let ta = {
                     );
                 }, []);
                 let o = a.useMemo(() => e9(t), [t]),
-                    r = a.useCallback((e, n) => e9((0, e6.Ht)(t, n, { keys: ["name"] })), [t]);
+                    r = a.useCallback((e, n) => e9((0, e7.Ht)(t, n, { keys: ["name"] })), [t]);
                 return 0 === t.length
                     ? null
                     : (0, d.jsx)("div", {
