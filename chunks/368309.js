@@ -5,19 +5,16 @@ var l = n(477900),
     a = n(793574),
     o = n(688810),
     u = n(523527),
-    c = n(694080),
-    d = n(82498),
-    h = n(831318),
-    f = n(976860),
-    m = n(495867),
-    p = n(129230),
-    g = n(676279),
-    x = n(927578),
-    S = n(652215),
-    E = n(682901),
-    y = n(146587),
-    A = n(876708),
-    C = n(642313);
+    c = n(831318),
+    d = n(976860),
+    h = n(129230),
+    f = n(676279),
+    m = n(734091),
+    p = n(652215),
+    g = n(682901),
+    x = n(146587),
+    S = n(876708),
+    E = n(642313);
 n.d(
     t,
     {},
@@ -27,48 +24,40 @@ n.d(
                     onClose: t,
                     analyticsLocations: n,
                     showBetaBadge: r = !1,
-                    upsellType: I = E.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
-                    location: b,
-                    ...v
+                    upsellType: y = g.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
+                    location: A,
+                    ...C
                 } = e,
-                N = (0, g.TM)() ? A.A : C.A,
-                { analyticsLocations: k } = (0, o.Ay)(n, a.A.PREMIUM_UPSELL),
-                T = I === E.e.SOUND_PICKER_SOUND_CLICKED;
+                I = (0, f.TM)() ? S.A : E.A,
+                { analyticsLocations: b } = (0, o.Ay)(n, a.A.PREMIUM_UPSELL),
+                v = y === g.e.SOUND_PICKER_SOUND_CLICKED;
             (0, s.Ay)(() => {
-                (p.default.track(S.HAw.PREMIUM_UPSELL_VIEWED, {
-                    type: I,
-                    is_external: !0,
-                    ...(null != b ? { location: b } : { location_section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL }),
-                    location_stack: k,
-                    sku_id: x.Ay.getSkuIdForPremiumType(E.PremiumTypes.TIER_2),
-                    voice_guild_id: m.A.getGuildId() ?? null,
-                }),
-                    (0, c.sq)(S.U7l.PREMIUM_UPSELL_VIEWED, k, () => (0, d.uq)(I)));
+                (0, m.A)({ upsellType: y, location: A, analyticsLocations: b });
             });
-            let j = (0, i.useCallback)(() => {
-                (p.default.track(S.HAw.PREMIUM_PROMOTION_OPENED, {
-                    location_section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
-                    location_object: S.ZSU.NAVIGATION_LINK,
+            let N = (0, i.useCallback)(() => {
+                (h.default.track(p.HAw.PREMIUM_PROMOTION_OPENED, {
+                    location_section: p.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
+                    location_object: p.ZSU.NAVIGATION_LINK,
                 }),
                     (0, u.A)(),
                     t(),
-                    (0, f.pX)(S.BVt.APPLICATION_STORE));
+                    (0, d.pX)(p.BVt.APPLICATION_STORE));
             }, [t]);
             return (0, l.jsx)(o.f5, {
-                value: T ? n : k,
-                children: (0, l.jsx)(h.A, {
-                    title: y.intl.string(y.t.jGDYF0),
-                    subtitle: y.intl.string(y.t["grL/hg"]),
-                    graphic: { type: "video", src: N, loop: !0, loopAt: 5 },
+                value: v ? n : b,
+                children: (0, l.jsx)(c.A, {
+                    title: x.intl.string(x.t.jGDYF0),
+                    subtitle: x.intl.string(x.t["grL/hg"]),
+                    graphic: { type: "video", src: I, loop: !0, loopAt: 5 },
                     badgeType: r ? "beta" : null,
                     badgeVariant: r ? "primary" : void 0,
-                    premiumModalAnalyticsLocation: T
-                        ? { section: S.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL, object: S.ZSU.BUTTON_CTA }
+                    premiumModalAnalyticsLocation: v
+                        ? { section: p.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL, object: p.ZSU.BUTTON_CTA }
                         : void 0,
-                    secondaryCTA: y.intl.string(y.t.ZnqyZ2),
-                    onSecondaryClick: j,
+                    secondaryCTA: x.intl.string(x.t.ZnqyZ2),
+                    onSecondaryClick: N,
                     onClose: t,
-                    ...v,
+                    ...C,
                 }),
             });
         },
