@@ -1668,23 +1668,32 @@ class W extends N.A {
         this.conn.prepareSecureFramesEpoch?.(e, t, n);
     }
     executeSecureFramesTransition(e, t) {
-        if (
-            !(
-                -1 === this.lastExecutedTransitionId ||
-                -1 === this.lastPreparedTransitionId ||
-                (this.lastPreparedTransitionId >= this.lastExecutedTransitionId
-                    ? e > this.lastExecutedTransitionId && e <= this.lastPreparedTransitionId
-                    : e > this.lastExecutedTransitionId || e <= this.lastPreparedTransitionId)
-            )
-        ) {
-            let t = `Skipping invalid transition ${e} outside of range (${this.lastExecutedTransitionId}-${this.lastPreparedTransitionId}]`;
-            throw (this.logger.warn(t), Error(t));
+        let n = !1;
+        function i(e) {
+            n || ((n = !0), t?.(e));
         }
-        if (((this.lastExecutedTransitionId = e), !this.passSecureFramesExecuteCallback)) {
-            (this.conn.executeSecureFramesTransition?.(e), t?.("unreported"));
-            return;
+        try {
+            if (
+                !(
+                    -1 === this.lastExecutedTransitionId ||
+                    -1 === this.lastPreparedTransitionId ||
+                    (this.lastPreparedTransitionId >= this.lastExecutedTransitionId
+                        ? e > this.lastExecutedTransitionId && e <= this.lastPreparedTransitionId
+                        : e > this.lastExecutedTransitionId || e <= this.lastPreparedTransitionId)
+                )
+            ) {
+                let t = `Skipping invalid transition ${e} outside of range (${this.lastExecutedTransitionId}-${this.lastPreparedTransitionId}]`;
+                throw (this.logger.warn(t), Error(t));
+            }
+            if (((this.lastExecutedTransitionId = e), !this.passSecureFramesExecuteCallback)) {
+                (this.conn.executeSecureFramesTransition?.(e), i("unreported"));
+                return;
+            }
+            if (null == this.conn.executeSecureFramesTransition) return void i("ignored");
+            this.conn.executeSecureFramesTransition(e, (e) => i(e ? "applied" : "ignored"));
+        } catch (e) {
+            throw (i("ignored"), e);
         }
-        this.conn.executeSecureFramesTransition?.(e, (e) => t?.(e ? "applied" : "ignored"));
     }
     getMLSKeyPackage(e) {
         this.conn.getMLSKeyPackage?.(e);

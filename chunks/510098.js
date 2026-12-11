@@ -1958,14 +1958,17 @@ class eH extends p.A {
     executeSecureFramesTransition(e, t) {
         if (this.destroyed) return void t?.(!1);
         if (!this.secureFramesTransitions.has(e)) {
-            (this.logger.warn("[TAG] Transition ID " + e + " not found, ignoring."), t?.(!1));
+            (t?.(!1), this.logger.warn("[TAG] Transition ID " + e + " not found, ignoring."));
             return;
         }
         let n = this.secureFramesTransitions.get(e);
-        (this.secureFramesTransitions.delete(e),
-            n === this.dave.kDisabledVersion && this.mlsSession.Reset(),
-            this.setupKeyRatchetForUser(this.userId, n, ek.ENCRYPT, t),
-            this.onSecureFramesStateChanged());
+        if ((this.secureFramesTransitions.delete(e), n === this.dave.kDisabledVersion))
+            try {
+                this.mlsSession.Reset();
+            } catch (e) {
+                throw (t?.(!1), e);
+            }
+        (this.setupKeyRatchetForUser(this.userId, n, ek.ENCRYPT, t), this.onSecureFramesStateChanged());
     }
     getMLSKeyPackage(e) {
         e(this.mlsSession.GetMarshalledKeyPackage());

@@ -223,7 +223,7 @@ function D(e) {
                             })();
                             r.SetPassthroughMode(e);
                             try {
-                                (r.SetKeyRatchet(a), (l = null != a || e));
+                                (r.SetKeyRatchet(a), (l = !0));
                             } catch (e) {
                                 h.error("DAVE worker failed to set encryptor key ratchet", e);
                             }
