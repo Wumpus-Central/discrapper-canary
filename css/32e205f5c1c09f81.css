@@ -130,7 +130,7 @@
 .ink_f4VuTX {
     pointer-events: none;
     position: fixed;
-    z-index: 1003
+    z-index: 990
 }
 
 .ink_f4VuTX {
@@ -203,7 +203,7 @@
 
 .railDock_f4VuTX {
     position: fixed;
-    z-index: 1006
+    z-index: 995
 }
 
 .flyout_f4VuTX,
@@ -341,4 +341,4 @@
     width: var(--space-16)
 }
 
-/*# sourceMappingURL=06463437fa387ec1.css.map*/
+/*# sourceMappingURL=32e205f5c1c09f81.css.map*/

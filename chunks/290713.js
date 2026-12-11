@@ -1,4 +1,4 @@
-t.d(l, { A: () => Z });
+t.d(l, { A: () => W });
 var n = t(477900),
     a = t(582128),
     r = t(855986),
@@ -18,31 +18,31 @@ var n = t(477900),
     b = t(347941),
     j = t(225446),
     y = t(536593),
-    k = t(633636),
-    A = t(383668),
+    A = t(633636),
+    k = t(383668),
     w = t(442331),
     S = t(661095),
     C = t(743082),
     E = t(512976);
-function P(e) {
+function I(e) {
     let l = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     return e?.required === !0 && ("secret" !== e.type || !l);
 }
 var N = t(513425),
-    I = t(596556),
+    P = t(596556),
     T = t(258576),
-    M = t(146587),
-    _ = t(44252),
+    _ = t(146587),
+    M = t(44252),
     L = t(950902),
     O = t(331322),
     q = t(782973);
 t(321073);
 var $ = t(896170),
     U = t(273626),
-    z = t(787763),
-    D = t(760751);
-let F = ["label", "description"];
-function H(e) {
+    D = t(787763),
+    G = t(760751);
+let H = ["label", "description"];
+function z(e) {
     let l,
         t,
         i,
@@ -51,9 +51,9 @@ function H(e) {
             (a.useEffect(() => {
                 U.A.getDetectableGames();
             }, []),
-            (l = (0, r.bG)([D.A], () => D.A.games)),
-            (t = (0, r.bG)([z.Ay], () =>
-                z.Ay.getRunningGames()
+            (l = (0, r.bG)([G.A], () => G.A.games)),
+            (t = (0, r.bG)([D.Ay], () =>
+                D.Ay.getRunningGames()
                     .flatMap((e) => (null != e.id ? [e.id] : []))
                     .join(","),
             )),
@@ -81,7 +81,7 @@ function H(e) {
                     (l =
                         "" === m.trim()
                             ? c.filter((l) => e.has(l.value) || f.includes(l.value))
-                            : (0, $.Ht)([...c], m, { keys: F }).slice(0, 50)).map((e) => e.value),
+                            : (0, $.Ht)([...c], m, { keys: H }).slice(0, 50)).map((e) => e.value),
                 )),
                 (n = s
                     .filter((e) => !t.has(e))
@@ -97,17 +97,17 @@ function H(e) {
         value: [...s],
         options: v,
         maxOptionsVisible: o,
-        customMatchSorter: R,
+        customMatchSorter: F,
         onQueryChange: (e) => h(e.target.value),
         onSelectionChange: (e) => {
             (h(""), u(e));
         },
     });
 }
-function R(e) {
+function F(e) {
     return e;
 }
-function K(e) {
+function R(e) {
     let {
             def: l,
             heading: t,
@@ -132,13 +132,13 @@ function K(e) {
                 ? (0, n.jsx)(c.E, {
                       variant: "body-sm/normal",
                       color: "text-default",
-                      children: M.intl.string(T.default.cqWCNY),
+                      children: _.intl.string(T.default.cqWCNY),
                   })
                 : t,
-            (0, n.jsx)(H, {
+            (0, n.jsx)(z, {
                 label: l.label,
                 hideLabel: v || null != t,
-                placeholder: M.intl.string(T.default["74Afoq"]),
+                placeholder: _.intl.string(T.default["74Afoq"]),
                 value: m,
                 disabled: o,
                 "aria-invalid": s,
@@ -153,24 +153,24 @@ function K(e) {
                       variant: "body-xs/normal",
                       color: "text-feedback-critical",
                       role: "alert",
-                      children: M.intl.string(T.default["/++Pf+"]),
+                      children: _.intl.string(T.default["/++Pf+"]),
                   })
                 : null,
             (0, n.jsx)(u.S, {
-                label: M.intl.string(v ? T.default.dbuk9m : T.default["4I6yiG"]),
+                label: _.intl.string(v ? T.default.dbuk9m : T.default["4I6yiG"]),
                 checked: h,
                 disabled: o,
                 onChange: (e) => {
                     (f(!e), d([]));
                 },
             }),
-            v || null == r ? null : (0, n.jsx)(A.A, { text: r, variant: "body-xs/normal", color: "text-muted" }),
+            v || null == r ? null : (0, n.jsx)(k.A, { text: r, variant: "body-xs/normal", color: "text-muted" }),
         ],
     });
 }
-var G = t(183265);
-let W = { values: {}, secrets: {} };
-function Z(e) {
+var B = t(183265);
+let K = { values: {}, secrets: {} };
+function W(e) {
     let {
             projectId: l,
             scopeKeys: t,
@@ -183,23 +183,23 @@ function Z(e) {
             children: $,
         } = e,
         U = (0, r.bG)([w.A], () => w.A.getSettings(l)),
-        [z, D] = a.useState(W),
-        F = JSON.stringify(U?.values ?? null),
-        [H, R] = a.useState({ storedKey: F, settings: U });
-    if (H.storedKey !== F) {
-        R({ storedKey: F, settings: U });
-        let e = H.settings,
+        [D, G] = a.useState(K),
+        H = JSON.stringify(U?.values ?? null),
+        [z, F] = a.useState({ storedKey: H, settings: U });
+    if (z.storedKey !== H) {
+        F({ storedKey: H, settings: U });
+        let e = z.settings,
             l = null != e && null != U ? { ...e, schema: U.schema } : e,
-            t = Object.entries(z.values).filter((e) => {
+            t = Object.entries(D.values).filter((e) => {
                 let [t, n] = e;
                 return !(0, S.L8)(l, t, n);
             });
-        t.length !== Object.keys(z.values).length && D({ ...z, values: Object.fromEntries(t) });
+        t.length !== Object.keys(D.values).length && G({ ...D, values: Object.fromEntries(t) });
     }
-    let [Z, B] = a.useState({}),
-        [Q, J] = a.useState(!1),
+    let [W, Z] = a.useState({}),
+        [Q, V] = a.useState(!1),
         X = Q || O,
-        [V, ee] = a.useState(!1),
+        [Y, ee] = a.useState(!1),
         el = a.useRef(0),
         [et, en] = a.useState(!1),
         [ea, er] = a.useState(null),
@@ -213,7 +213,7 @@ function Z(e) {
             (e, l) => {
                 (ee(!1),
                     er((l) => (l === e ? null : l)),
-                    D((t) => {
+                    G((t) => {
                         if (!(0, S.OD)(U, e, l)) return { ...t, values: { ...t.values, [e]: l } };
                         let { [e]: n, ...a } = t.values;
                         return { ...t, values: a };
@@ -222,12 +222,12 @@ function Z(e) {
             [U],
         ),
         ef = a.useCallback((e, l) => {
-            (ee(!1), D((t) => ({ ...t, secrets: { ...t.secrets, [e]: l } })));
+            (ee(!1), G((t) => ({ ...t, secrets: { ...t.secrets, [e]: l } })));
         }, []),
         em = a.useMemo(() => U?.schema ?? [], [U]),
         eh = (0, L.Tj)(l, g);
     function ep(e) {
-        return z.values[e.key] ?? U?.values[e.key];
+        return D.values[e.key] ?? U?.values[e.key];
     }
     let ev = a.useMemo(
             () =>
@@ -239,49 +239,49 @@ function Z(e) {
         eb = (0, E.CK)(t).filter((e) => eg.some((l) => l.key === e) || ex.has(e)),
         ej = eb.length > 0,
         ey = null == U ? null : (0, E.Nx)(eb, U),
-        ek = a.useMemo(() => {
+        eA = a.useMemo(() => {
             let e = {};
-            for (let [l, t] of Object.entries(z.secrets)) "" !== t.trim() && (e[l] = t.trim());
-            return { ...(0, S.DG)(U, z.values), ...(0, S.mU)(em, e) };
-        }, [z, em, U]),
-        eA = ej && null != U ? (0, _.ue)(eb, U, { values: z.values, secrets: z.secrets }) : null,
-        ew = (0, _.eX)((eA ?? []).filter((e) => e.needed).map((e) => e.label));
+            for (let [l, t] of Object.entries(D.secrets)) "" !== t.trim() && (e[l] = t.trim());
+            return { ...(0, S.DG)(U, D.values), ...(0, S.mU)(em, e) };
+        }, [D, em, U]),
+        ek = ej && null != U ? (0, M.ue)(eb, U, { values: D.values, secrets: D.secrets }) : null,
+        ew = (0, M.eX)((ek ?? []).filter((e) => e.needed).map((e) => e.label));
     function eS(e) {
-        let l = ej ? (0, _.q9)(e, z.values[e.key]) : null;
+        let l = ej ? (0, M.q9)(e, D.values[e.key]) : null;
         if (null != l)
             return "min" === l.kind
-                ? M.intl.formatToPlainString(T.default.kDApFd, { min: l.min })
+                ? _.intl.formatToPlainString(T.default.kDApFd, { min: l.min })
                 : "max" === l.kind
-                  ? M.intl.formatToPlainString(T.default["5ft/Ii"], { max: l.max })
-                  : M.intl.string(T.default["0A2STI"]);
+                  ? _.intl.formatToPlainString(T.default["5ft/Ii"], { max: l.max })
+                  : _.intl.string(T.default["0A2STI"]);
     }
     let eC = (ey?.valueKeys ?? []).map((e) => eg.find((l) => l.key === e)).find((e) => null != e && null != eS(e)),
         eE = null == eC ? null : eC.key,
-        eP = null != eE,
+        eI = null != eE,
         eN = em.some((e) => "game" === e.type && !0 === eu[e.key]),
-        eI = (null != ek.values || null != ek.secrets || eP) && !eN,
+        eP = (null != eA.values || null != eA.secrets || eI) && !eN,
         eT = a.useCallback(async () => {
             if (eN) return !1;
             if (null != eE) return (en(!0), er(eE), document.getElementById(`${ei}-${eE}`)?.focus(), !1);
-            if (!eI || Q) return !0;
-            (J(!0), ee(!1));
+            if (!eP || Q) return !0;
+            (V(!0), ee(!1));
             let e = ++el.current,
                 t = "" !== ew;
             function n(e) {
                 (!(function (e, l) {
                     let { rebuildRequired: t, notifyAgent: n, incomplete: a = !1 } = l;
                     n || N.A.hasPendingSettingsRequest(e)
-                        ? a || (0, I.dv)(e, M.intl.string(T.default["08bsJL"]))
+                        ? a || (0, P.dv)(e, _.intl.string(T.default["08bsJL"]))
                         : t && (0, C.ss)(e);
                 })(l, { rebuildRequired: e, notifyAgent: v, incomplete: t }),
                     t
                         ? (0, i.P0)({
-                              text: M.intl.formatToPlainString(T.default["xfz7+k"], { items: ew }),
+                              text: _.intl.formatToPlainString(T.default["xfz7+k"], { items: ew }),
                               variant: "success",
                           })
                         : x?.());
             }
-            let a = (0, C.nU)(l, ek);
+            let a = (0, C.nU)(l, eA);
             try {
                 let l = await (0, y.W)(a, q ?? null);
                 if (!l.answered)
@@ -290,7 +290,7 @@ function Z(e) {
                             let { rebuildRequired: t } = l;
                             el.current === e &&
                                 (n(t),
-                                D((e) =>
+                                G((e) =>
                                     (function (e, l) {
                                         function t(e, l) {
                                             return Object.fromEntries(
@@ -301,13 +301,13 @@ function Z(e) {
                                             );
                                         }
                                         return { values: t(e.values, l.values), secrets: t(e.secrets, l.secrets) };
-                                    })(e, z),
+                                    })(e, D),
                                 ),
-                                B((e) =>
+                                Z((e) =>
                                     Object.fromEntries(
                                         Object.entries(e).filter((e) => {
                                             let [l] = e;
-                                            return !(l in z.secrets);
+                                            return !(l in D.secrets);
                                         }),
                                     ),
                                 ),
@@ -316,56 +316,56 @@ function Z(e) {
                         ee(!0),
                         !1
                     );
-                return (n(l.value.rebuildRequired), D(W), B({}), en(!1), !0);
+                return (n(l.value.rebuildRequired), G(K), Z({}), en(!1), !0);
             } catch {
                 return (ee(!0), !1);
             } finally {
-                J(!1);
+                V(!1);
             }
-        }, [eI, eE, z, ei, eN, v, x, l, q, Q, ew, ek]);
-    function eM(e) {
+        }, [eP, eE, D, ei, eN, v, x, l, q, Q, ew, eA]);
+    function e_(e) {
         let l = [
             e?.hint != null && "" !== e.hint ? e.hint : void 0,
-            e?.requires_rebuild === !0 ? M.intl.string(T.default["4kCM6H"]) : void 0,
+            e?.requires_rebuild === !0 ? _.intl.string(T.default["4kCM6H"]) : void 0,
             e?.type === "secret" && null != e.hosts && e.hosts.length > 0
-                ? M.intl.formatToPlainString(T.default.Ww9HFO, { hosts: e.hosts.join(", ") })
+                ? _.intl.formatToPlainString(T.default.Ww9HFO, { hosts: e.hosts.join(", ") })
                 : void 0,
         ].filter((e) => null != e);
         return 0 === l.length ? void 0 : l.join(" ");
     }
-    function e_(e) {
-        return !0 === e.requires_rebuild ? M.intl.string(T.default["4kCM6H"]) : void 0;
+    function eM(e) {
+        return !0 === e.requires_rebuild ? _.intl.string(T.default["4kCM6H"]) : void 0;
     }
     function eL(e) {
-        let l = (function (e) {
+        let t = (function (e) {
                 if (ej)
-                    return (0, n.jsx)(k.A, {
+                    return (0, n.jsx)(A.A, {
                         fieldId: `${ei}-${e.key}`,
                         label: e.label,
                         help: e.hint,
                         labelsInput: !1,
-                        optional: !P(e),
+                        optional: !I(e),
                     });
             })(e),
-            t = eM(e),
-            a = null == l ? t : e_(e),
-            r = e.key;
+            a = e_(e),
+            r = null == t ? a : eM(e),
+            i = e.key;
         if ("select" === e.type) {
-            let t = ep(e),
-                i = (e.options ?? []).map((e) => ({ id: e.value, label: e.label, value: e.value }));
+            let l = ep(e),
+                a = (e.options ?? []).map((e) => ({ id: e.value, label: e.label, value: e.value }));
             return (0, n.jsxs)(
                 "div",
                 {
-                    className: null == l ? G._6 : G.qs,
+                    className: null == t ? B._6 : B.qs,
                     children: [
-                        l,
+                        t,
                         !0 === e.multiple
                             ? (0, n.jsx)(s.l, {
                                   label: e.label,
-                                  hideLabel: null != l,
-                                  options: i,
-                                  value: Array.isArray(t) ? t : [],
-                                  onSelectionChange: (e) => ec(r, e),
+                                  hideLabel: null != t,
+                                  options: a,
+                                  value: Array.isArray(l) ? l : [],
+                                  onSelectionChange: (e) => ec(i, e),
                                   selectionMode: "multiple",
                                   wrapTags: !0,
                                   disabled: X,
@@ -373,35 +373,35 @@ function Z(e) {
                               })
                             : (0, n.jsx)(s.l, {
                                   label: e.label,
-                                  hideLabel: null != l,
-                                  options: i,
-                                  value: "string" == typeof t ? t : void 0,
-                                  onSelectionChange: (e) => ec(r, e),
+                                  hideLabel: null != t,
+                                  options: a,
+                                  value: "string" == typeof l ? l : void 0,
+                                  onSelectionChange: (e) => ec(i, e),
                                   selectionMode: "single",
                                   disabled: X,
                                   fullWidth: !0,
                               }),
-                        null != a ? (0, n.jsx)(A.A, { text: a, variant: "body-xs/normal", color: "text-muted" }) : null,
+                        null != r ? (0, n.jsx)(k.A, { text: r, variant: "body-xs/normal", color: "text-muted" }) : null,
                     ],
                 },
-                r,
+                i,
             );
         }
         return "checkbox" === e.type
             ? (0, n.jsxs)(
                   "div",
                   {
-                      className: G._6,
+                      className: B._6,
                       children: [
                           (0, n.jsx)(u.S, {
                               label: e.label,
                               checked: !0 === ep(e),
-                              onChange: (e) => ec(r, e),
+                              onChange: (e) => ec(i, e),
                               disabled: X,
                           }),
-                          null != t
-                              ? (0, n.jsx)(A.A, {
-                                    text: t,
+                          null != a
+                              ? (0, n.jsx)(k.A, {
+                                    text: a,
                                     variant: "body-xs/normal",
                                     color: "text-muted",
                                     shortLinks: ej,
@@ -409,15 +409,15 @@ function Z(e) {
                               : null,
                       ],
                   },
-                  r,
+                  i,
               )
             : "game" === e.type
               ? (0, n.jsx)(
-                    K,
+                    R,
                     {
                         def: e,
-                        heading: l,
-                        hint: a,
+                        heading: t,
+                        hint: r,
                         value: ep(e),
                         pickingEmpty: !0 === eu[e.key],
                         disabled: X,
@@ -428,45 +428,47 @@ function Z(e) {
                 )
               : "channel" === e.type || "role" === e.type || "user" === e.type
                 ? (0, n.jsx)(
-                      Y,
+                      J,
                       {
+                          projectId: l,
+                          isPreview: g,
                           guildId: eh,
                           def: e,
-                          heading: l,
-                          hint: a,
+                          heading: t,
+                          hint: r,
                           value: ep(e),
                           disabled: X,
-                          onChange: (e) => ec(r, e),
-                          fallback: eO(e, t),
+                          onChange: (e) => ec(i, e),
+                          fallback: eO(e, a),
                       },
-                      r,
+                      i,
                   )
-                : eO(e, t);
+                : eO(e, a);
     }
     function eO(e, l) {
         let t = e.key,
             a = ep(e);
         if (ej) {
             let l = `${ei}-${t}`,
-                r = P(e),
+                r = I(e),
                 i = null != e.hint && "" !== e.hint,
-                { markId: s, helpId: u } = (0, k.x)(l),
+                { markId: s, helpId: u } = (0, A.x)(l),
                 c = [r ? null : s, i ? u : null].filter((e) => null != e).join(" "),
                 f = {
                     id: l,
                     name: e.key,
                     required: r,
                     "aria-describedby": "" === c ? void 0 : c,
-                    helperText: e_(e),
+                    helperText: eM(e),
                     onChange: (e) => ec(t, e),
                     disabled: X,
                 };
             return (0, n.jsxs)(
                 "div",
                 {
-                    className: G.qs,
+                    className: B.qs,
                     children: [
-                        (0, n.jsx)(k.A, { fieldId: l, label: e.label, help: e.hint, optional: !r }),
+                        (0, n.jsx)(A.A, { fieldId: l, label: e.label, help: e.hint, optional: !r }),
                         !0 === e.multiline
                             ? (0, n.jsx)(o.f, {
                                   ...f,
@@ -496,7 +498,7 @@ function Z(e) {
                   {
                       label: e.label,
                       helperText: l,
-                      required: P(e),
+                      required: I(e),
                       value: "string" == typeof a ? a : "",
                       onChange: (e) => ec(t, e),
                       disabled: X,
@@ -509,13 +511,13 @@ function Z(e) {
             : (0, n.jsxs)(
                   "div",
                   {
-                      className: G._6,
+                      className: B._6,
                       children: [
                           (0, n.jsx)(d.k, {
                               label: e.label,
                               name: e.key,
                               autoComplete: "off",
-                              required: P(e),
+                              required: I(e),
                               value: Array.isArray(a) ? a.join(", ") : null == a ? "" : String(a),
                               onChange: (e) => ec(t, e),
                               disabled: X,
@@ -523,7 +525,7 @@ function Z(e) {
                               ...("number" === e.type ? { type: "number", min: e.min, max: e.max, step: e.step } : {}),
                           }),
                           null != l
-                              ? (0, n.jsx)(A.A, { text: l, variant: "body-xs/normal", color: "text-muted" })
+                              ? (0, n.jsx)(k.A, { text: l, variant: "body-xs/normal", color: "text-muted" })
                               : null,
                       ],
                   },
@@ -542,24 +544,24 @@ function Z(e) {
                     help: e.def?.hint,
                     hosts: e.def?.hosts,
                     stored: e.set,
-                    replacing: !0 === Z[e.name],
-                    onReplace: () => B((l) => ({ ...l, [e.name]: !0 })),
+                    replacing: !0 === W[e.name],
+                    onReplace: () => Z((l) => ({ ...l, [e.name]: !0 })),
                     required: e.def?.required === !0,
-                    value: z.secrets[e.name] ?? "",
+                    value: D.secrets[e.name] ?? "",
                     onChange: (l) => ef(e.name, l),
                     disabled: X,
                 },
                 e.name,
             );
-        let t = eM(e.def);
-        return e.set && !0 !== Z[e.name]
+        let t = e_(e.def);
+        return e.set && !0 !== W[e.name]
             ? (0, n.jsxs)(
                   "div",
                   {
-                      className: G.tx,
+                      className: B.tx,
                       children: [
                           (0, n.jsxs)("div", {
-                              className: G.DE,
+                              className: B.DE,
                               children: [
                                   (0, n.jsx)(c.E, { variant: "body-sm/medium", color: "text-default", children: l }),
                                   (0, n.jsx)(c.E, {
@@ -570,17 +572,17 @@ function Z(e) {
                                           "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
                                   }),
                                   null != t
-                                      ? (0, n.jsx)(A.A, { text: t, variant: "body-xs/normal", color: "text-muted" })
+                                      ? (0, n.jsx)(k.A, { text: t, variant: "body-xs/normal", color: "text-muted" })
                                       : null,
                               ],
                           }),
                           (0, n.jsx)(f.$, {
                               variant: "secondary",
                               size: "sm",
-                              text: M.intl.string(T.default.RsvBGf),
-                              "aria-label": M.intl.formatToPlainString(T.default.WjoM7z, { label: l }),
+                              text: _.intl.string(T.default.RsvBGf),
+                              "aria-label": _.intl.formatToPlainString(T.default.WjoM7z, { label: l }),
                               disabled: X,
-                              onClick: () => B((l) => ({ ...l, [e.name]: !0 })),
+                              onClick: () => Z((l) => ({ ...l, [e.name]: !0 })),
                           }),
                       ],
                   },
@@ -589,7 +591,7 @@ function Z(e) {
             : (0, n.jsxs)(
                   "div",
                   {
-                      className: G._6,
+                      className: B._6,
                       children: [
                           (0, n.jsx)(d.k, {
                               label: l,
@@ -599,14 +601,14 @@ function Z(e) {
                               placeholder: e.set
                                   ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
                                   : void 0,
-                              required: P(e.def, e.set),
-                              value: z.secrets[e.name] ?? "",
+                              required: I(e.def, e.set),
+                              value: D.secrets[e.name] ?? "",
                               onChange: (l) => ef(e.name, l),
                               disabled: X,
                               fullWidth: !0,
                           }),
                           null != t
-                              ? (0, n.jsx)(A.A, { text: t, variant: "body-xs/normal", color: "text-muted" })
+                              ? (0, n.jsx)(k.A, { text: t, variant: "body-xs/normal", color: "text-muted" })
                               : null,
                       ],
                   },
@@ -620,21 +622,21 @@ function Z(e) {
         return null == t ? null : eL(t);
     }
     let eU = eg.find((e) => e.key === ea),
-        ez = null == eU ? void 0 : eS(eU),
-        eD = null != eU && null != ez ? (0, _.hI)(eU.label, ez) : null == eA ? null : (0, _.xM)(eA),
-        eF = (0, n.jsxs)("div", {
-            className: ej ? G.kP : G.Ek,
+        eD = null == eU ? void 0 : eS(eU),
+        eG = null != eU && null != eD ? (0, M.hI)(eU.label, eD) : null == ek ? null : (0, M.xM)(ek),
+        eH = (0, n.jsxs)("div", {
+            className: ej ? B.kP : B.Ek,
             children: [
                 null != p && "" !== p
-                    ? (0, n.jsx)(A.A, { text: p, variant: "body-sm/normal", color: "text-default", shortLinks: ej })
+                    ? (0, n.jsx)(k.A, { text: p, variant: "body-sm/normal", color: "text-default", shortLinks: ej })
                     : null,
                 null == U
-                    ? (0, n.jsx)("div", { className: G.kZ, children: (0, n.jsx)(m.y, {}) })
+                    ? (0, n.jsx)("div", { className: B.kZ, children: (0, n.jsx)(m.y, {}) })
                     : 0 === eg.length && 0 === ev.length
                       ? (0, n.jsx)(c.E, {
                             variant: "body-sm/normal",
                             color: "text-muted",
-                            children: M.intl.string(T.default.lJJayk),
+                            children: _.intl.string(T.default.lJJayk),
                         })
                       : null,
                 null == ey
@@ -644,27 +646,27 @@ function Z(e) {
                             children: [
                                 ey.secretKeys.length > 0
                                     ? (0, n.jsx)(j.A, {
-                                          title: M.intl.string(T.default["xEfQj/"]),
+                                          title: _.intl.string(T.default["xEfQj/"]),
                                           children: ey.secretKeys.map(e$),
                                       })
                                     : null,
                                 ey.sectioned
                                     ? (0, n.jsxs)("section", {
-                                          className: G.$w,
+                                          className: B.$w,
                                           "aria-labelledby": es,
                                           children: [
                                               (0, n.jsxs)("div", {
-                                                  className: G.uT,
+                                                  className: B.uT,
                                                   children: [
                                                       (0, n.jsx)(h.D, {
                                                           variant: "heading-sm/semibold",
                                                           id: es,
-                                                          children: M.intl.string(T.default["I+6HlE"]),
+                                                          children: _.intl.string(T.default["I+6HlE"]),
                                                       }),
                                                       (0, n.jsx)(c.E, {
                                                           variant: "body-xs/normal",
                                                           color: "text-muted",
-                                                          children: M.intl.string(T.default.ZyFI3A),
+                                                          children: _.intl.string(T.default.ZyFI3A),
                                                       }),
                                                   ],
                                               }),
@@ -672,45 +674,45 @@ function Z(e) {
                                           ],
                                       })
                                     : ey.valueKeys.length > 0
-                                      ? (0, n.jsx)("div", { className: G.$w, children: ey.valueKeys.map(e$) })
+                                      ? (0, n.jsx)("div", { className: B.$w, children: ey.valueKeys.map(e$) })
                                       : null,
                             ],
                         })
                       : eg.map(eL),
             ],
         }),
-        eH = (0, n.jsxs)("div", {
-            className: G.Ek,
+        ez = (0, n.jsxs)("div", {
+            className: B.Ek,
             children: [
                 (0, n.jsx)(c.E, {
                     variant: "body-xs/normal",
                     color: "text-muted",
                     selectable: !0,
-                    children: M.intl.string(T.default.jgDBJZ),
+                    children: _.intl.string(T.default.jgDBJZ),
                 }),
                 ev.map(eq),
             ],
         });
     return (0, n.jsx)(n.Fragment, {
         children: $({
-            fields: eF,
-            secretFields: eH,
+            fields: eH,
+            secretFields: ez,
             loaded: null != U,
             valueCount: eg.length,
             secretCount: ev.length,
-            canSave: eI,
+            canSave: eP,
             invalid: eN,
             saving: Q,
             isScoped: ej,
-            progress: null == eA ? null : { filled: eA.filter((e) => e.filled).length, total: eA.length },
-            status: eD,
-            statusIsError: null != ez,
-            saveError: V ? M.intl.string(T.default["A5TC+K"]) : null,
+            progress: null == ek ? null : { filled: ek.filter((e) => e.filled).length, total: ek.length },
+            status: eG,
+            statusIsError: null != eD,
+            saveError: Y ? _.intl.string(T.default["A5TC+K"]) : null,
             submit: eT,
         }),
     });
 }
-function B(e) {
+function Z(e) {
     let {
             def: l,
             heading: t,
@@ -720,62 +722,75 @@ function B(e) {
             onChange: s,
             options: u,
             placeholder: o,
-            onQueryChange: d,
-            matchSorterOptions: c,
+            warning: d,
+            onQueryChange: f,
+            matchSorterOptions: m,
         } = e,
-        f = (0, L.TN)(r),
-        m = (0, L.Sj)(u, r, (e) => ({ id: e, value: e, label: e })),
-        h = {
+        h = (0, L.TN)(r),
+        v = (0, L.Sj)(u, r, (e) => ({ id: e, value: e, label: e })),
+        g = {
             label: l.label,
             hideLabel: null != t,
-            options: !0 === l.multiple ? (0, L.U5)(m, f) : m,
+            options: !0 === l.multiple ? (0, L.U5)(v, h) : v,
             placeholder: o,
-            onQueryChange: d,
-            matchSorterOptions: c,
+            onQueryChange: f,
+            matchSorterOptions: m,
             disabled: i,
             fullWidth: !0,
             clearable: !0,
         };
     return (0, n.jsxs)("div", {
-        className: null == t ? G._6 : G.qs,
+        className: null == t ? B._6 : B.qs,
         children: [
             t,
             !0 === l.multiple
                 ? (0, n.jsx)(p.Z, {
-                      ...h,
+                      ...g,
                       selectionMode: "multiple",
                       wrapTags: !0,
-                      value: f,
+                      value: h,
                       onSelectionChange: (e) => s(e ?? []),
                   })
-                : (0, n.jsx)(p.Z, { ...h, selectionMode: "single", value: f[0], onSelectionChange: (e) => s(e ?? "") }),
-            null != a ? (0, n.jsx)(A.A, { text: a, variant: "body-xs/normal", color: "text-muted" }) : null,
+                : (0, n.jsx)(p.Z, { ...g, selectionMode: "single", value: h[0], onSelectionChange: (e) => s(e ?? "") }),
+            null != d
+                ? (0, n.jsx)(c.E, { variant: "body-xs/normal", color: "text-feedback-warning", children: d })
+                : null,
+            null != a ? (0, n.jsx)(k.A, { text: a, variant: "body-xs/normal", color: "text-muted" }) : null,
         ],
     });
 }
 function Q(e) {
-    let { guildId: l, fallback: t, ...a } = e,
-        r = (0, v.A)(l, a.def.channel_filter);
-    return null == r ? t : (0, n.jsx)(B, { ...a, options: r, placeholder: M.intl.string(T.default.iZIF9m) });
+    let { projectId: l, isPreview: t, guildId: r, fallback: i, ...s } = e,
+        u = (0, v.A)(r, s.def.channel_filter),
+        o = a.useMemo(() => (0, L.TN)(s.value), [s.value]),
+        d = (0, L.Q_)(l, r, t, o);
+    return null == u
+        ? i
+        : (0, n.jsx)(Z, {
+              ...s,
+              options: u,
+              placeholder: _.intl.string(T.default.iZIF9m),
+              warning: d ? _.intl.string(T.default.BudgU2) : void 0,
+          });
 }
-function J(e) {
+function V(e) {
     let { guildId: l, ...t } = e;
-    return (0, n.jsx)(B, { ...t, options: (0, x.A)(l) });
+    return (0, n.jsx)(Z, { ...t, options: (0, x.A)(l) });
 }
 function X(e) {
     let { guildId: l, ...t } = e,
         { options: a, onQueryChange: r, matchSorterOptions: i } = (0, g.A)(l, (0, L.TN)(t.value));
-    return (0, n.jsx)(B, { ...t, options: a, onQueryChange: r, matchSorterOptions: i });
+    return (0, n.jsx)(Z, { ...t, options: a, onQueryChange: r, matchSorterOptions: i });
 }
-function Y(e) {
-    let { guildId: l, fallback: t, ...a } = e;
-    if (null == l) return t;
-    switch (a.def.type) {
+function J(e) {
+    let { projectId: l, isPreview: t, guildId: a, fallback: r, ...i } = e;
+    if (null == a) return r;
+    switch (i.def.type) {
         case "channel":
-            return (0, n.jsx)(Q, { ...a, guildId: l, fallback: t });
+            return (0, n.jsx)(Q, { ...i, projectId: l, isPreview: t, guildId: a, fallback: r });
         case "role":
-            return (0, n.jsx)(J, { ...a, guildId: l });
+            return (0, n.jsx)(V, { ...i, guildId: a });
         default:
-            return (0, n.jsx)(X, { ...a, guildId: l });
+            return (0, n.jsx)(X, { ...i, guildId: a });
     }
 }
