@@ -130,17 +130,22 @@ let b = {
         b.addRelationship({ userId: e, context: t, type: g.eA$.BLOCKED }, function () {
             s.O.announce((0, _.$)(S.OB.BLOCK_SUCCESS, e, n));
         }),
-    unblockUser: (e, t, n) =>
-        b.removeRelationship(e, t, function () {
-            s.O.announce((0, _.$)(S.OB.UNBLOCK_SUCCESS, e, n));
-        }),
-    removeRelationship: (e, t, n) =>
+    unblockUser: (e, t, n, i) =>
+        b.removeRelationship(
+            e,
+            t,
+            function () {
+                (s.O.announce((0, _.$)(S.OB.UNBLOCK_SUCCESS, e, n)), i?.onSuccess?.());
+            },
+            i?.onError,
+        ),
+    removeRelationship: (e, t, n, i) =>
         a.Bo.del({ url: g.Rsh.USER_RELATIONSHIP(e), context: t, oldFormErrors: !0, rejectWithError: (0, a.fT)() })
             .then(() => {
                 n?.();
             })
             .catch(() => {
-                s.O.announce(N.intl.string(N.t.n6Jo3E));
+                (s.O.announce(N.intl.string(N.t.n6Jo3E)), i?.());
             }),
     updateRelationship: (e, t) =>
         a.Bo.patch({ url: g.Rsh.USER_RELATIONSHIP(e), body: { nickname: t }, rejectWithError: (0, a.fT)() }),
