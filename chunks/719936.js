@@ -319,28 +319,30 @@ function ep(e) {
             error: k,
         } = R.useComponentState(n, I.size > 0 ? { type: c, selectedOptions: Array.from(I.values()) } : void 0),
         w = null != R.modal,
-        U = P === z.BB.LOADING;
+        U = P === z.BB.LOADING,
+        D = !0 === x || P === z.BB.DISABLED || M;
+    (D && g && v(!1),
+        s.useEffect(() => {
+            if (
+                O?.type === d.I5.USER_SELECT ||
+                O?.type === d.I5.ROLE_SELECT ||
+                O?.type === d.I5.MENTIONABLE_SELECT ||
+                O?.type === d.I5.CHANNEL_SELECT
+            ) {
+                let e = new Map(O.selectedOptions.map((e) => [e.value, e]));
+                (y(e), A(new Set(e.keys())));
+            }
+        }, [O]));
+    let F = s.useCallback(() => {
+        !D && _({ type: c, selectedOptions: Array.from(I.values()) }) && A(new Set(I.keys()));
+    }, [D, _, c, I]);
     s.useEffect(() => {
-        if (
-            O?.type === d.I5.USER_SELECT ||
-            O?.type === d.I5.ROLE_SELECT ||
-            O?.type === d.I5.MENTIONABLE_SELECT ||
-            O?.type === d.I5.CHANNEL_SELECT
-        ) {
-            let e = new Map(O.selectedOptions.map((e) => [e.value, e]));
-            (y(e), A(new Set(e.keys())));
-        }
-    }, [O]);
-    let D = s.useCallback(() => {
-        _({ type: c, selectedOptions: Array.from(I.values()) }) && A(new Set(I.keys()));
-    }, [_, c, I]);
-    s.useEffect(() => {
-        g || C || (I.size === N.size && Array.from(I.keys()).every((e) => N.has(e))) || D();
-    }, [g, C, N, I, D]);
-    let F = 0 === I.size || g,
-        B = {
+        g || C || (I.size === N.size && Array.from(I.keys()).every((e) => N.has(e))) || F();
+    }, [g, C, N, I, F]);
+    let B = 0 === I.size || g,
+        G = {
             isProcessing: U,
-            isDisabled: x || P === z.BB.DISABLED || M,
+            isDisabled: D,
             wrapperClassName: u()(ec.Lt, { [ec.zE]: w }),
             options: function (e) {
                 return new Promise((n) => {
@@ -348,7 +350,7 @@ function ep(e) {
                 });
             },
             filter: !1,
-            placeholder: F ? f : void 0,
+            placeholder: B ? f : void 0,
             onClose: () => {
                 (v(!1), o?.());
             },
@@ -374,12 +376,12 @@ function ep(e) {
                               {
                                   value: Array.from(I.values()),
                                   onChange: function (e) {
-                                      (g || j(!0), y(new Map(e.map((e) => [e.value, e]))));
+                                      D || (g || j(!0), y(new Map(e.map((e) => [e.value, e]))));
                                   },
                                   multi: !0,
-                                  inputClassNames: u()({ [ec.R]: !F }),
+                                  inputClassNames: u()({ [ec.R]: !B }),
                                   closeOnSelect: !1,
-                                  ...B,
+                                  ...G,
                                   "data-migration-pending": !0,
                               },
                               T,
@@ -389,10 +391,10 @@ function ep(e) {
                               {
                                   value: [...I.values()][0],
                                   onChange: function (e) {
-                                      return y(null != e ? new Map([[e.value, e]]) : new Map());
+                                      if (!D) return y(null != e ? new Map([[e.value, e]]) : new Map());
                                   },
                                   clearable: !0,
-                                  ...B,
+                                  ...G,
                                   "data-migration-pending": !0,
                               },
                               T,
