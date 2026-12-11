@@ -2,70 +2,80 @@ var l = e(620632),
     i = e(73153),
     _ = e(803306),
     u = e(382483),
+    a = e(385113),
     o = e(91242),
-    a = e(287809),
-    r = e(517244),
-    s = e(513845),
-    c = e(233470),
-    p = e(260498),
-    d = e(694233),
-    E = e(385081),
-    R = e(722701),
-    h = e(814662),
-    A = e(652215);
-async function I(n, t) {
-    let { guildId: e, alsoRemovePreviewBot: i, deleteChannels: _ } = t;
+    r = e(201718),
+    s = e(287809),
+    c = e(517244),
+    p = e(513845),
+    d = e(233470),
+    E = e(260498),
+    h = e(694233),
+    R = e(385081),
+    A = e(722701),
+    I = e(814662),
+    w = e(652215);
+async function f(t, n) {
+    let { guildId: e, alsoRemovePreviewBot: i, deleteChannels: _ } = n;
     try {
         return await l.Bo.post({
-            url: A.Rsh.CONJURE_PROJECT_UNPUBLISH(n),
+            url: w.Rsh.CONJURE_PROJECT_UNPUBLISH(t),
             body: { guild_id: e, also_remove_preview_bot: i, delete_channels: _ },
             rejectWithError: !1,
         });
     } finally {
-        (0, c.GO)(n);
+        (0, d.GO)(t);
     }
 }
-function w(n, t) {
-    return (0, h.Qq)(p.Ay.getIntegrationStatus(n)) ? { integrationInstalled: !0, botPermissionsChanged: !1 } : t;
+function g(t, n) {
+    return (0, I.Qq)(E.Ay.getIntegrationStatus(t)) ? { integrationInstalled: !0, botPermissionsChanged: !1 } : n;
 }
-async function f(n, t, e) {
-    (i.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_APPLICATION_STALE", applicationId: n }),
-        await Promise.all([(0, c.$N)(n), (0, u.un)(n, { force: !0 }).catch(() => {})]),
-        null !== e && v(n, t, e));
+async function P(t, n, e) {
+    (i.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_APPLICATION_STALE", applicationId: t }),
+        await Promise.all([(0, d.$N)(t), (0, u.un)(t, { force: !0 }).catch(() => {})]),
+        null !== e && v(t, n, e));
+    let l = s.default.getCurrentUser()?.id;
+    null != l &&
+        null != a.A.getConfig(t) &&
+        (async function (t) {
+            try {
+                await r.A.fetchUserApplicationIdentitiesWithProfiles(t);
+            } catch {}
+        })(l);
 }
-function v(n, t, e) {
-    t ? P(e) && (0, r.k)(n) : (0, s.R2)(n);
+function v(t, n, e) {
+    n ? C(e) && (0, c.k)(t) : (0, p.R2)(t);
 }
-function P(n) {
-    return n?.integrationInstalled === !0 && !n.botPermissionsChanged;
+function C(t) {
+    return t?.integrationInstalled === !0 && !t.botPermissionsChanged;
 }
 e.d(
-    t,
+    n,
     {},
     {
-        Is: function (n, t, e) {
-            (0, E.Hy)(n, {
+        Is: function (t, n, e) {
+            (0, R.Hy)(t, {
                 location: "publish",
-                code: E.xf.PUBLISH_FAILED,
+                code: R.xf.PUBLISH_FAILED,
                 message: `publish${e ? "-preview" : ""} failed`,
-                details: t,
+                details: n,
                 isPreview: e,
             });
         },
-        YI: I,
-        _b: function (n) {
-            return f(n, !0, null);
+        YI: f,
+        _b: function (t) {
+            return P(t, !0, null);
         },
-        qt: async function (n) {
-            let t = n.id,
-                e = "guild" === n.install_scope ? { alsoRemovePreviewBot: !1 } : {},
-                l = await I(t, e).catch(() => null);
+        qt: async function (t) {
+            let n = t.id,
+                e = "guild" === t.install_scope ? { alsoRemovePreviewBot: !1 } : {},
+                l = await f(n, e).catch(() => null);
             if (l?.ok !== !0) return !1;
-            let u = R.A.getPublishStatus(t);
+            let u = A.A.getPublishStatus(n);
             null != u &&
                 i.h.dispatch({
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
-                    projectId: t,
+                    projectId: n,
                     publishState: "not_live",
                     surface: u.surface,
                     previewAppChannels: u.previewAppChannels,
@@ -80,30 +90,30 @@ e.d(
                                   missingViews: [],
                               },
                 });
-            let o = a.default.getCurrentUser()?.id;
-            return (null != o && (0, _.eO)(o).catch(() => {}), !0);
+            let a = s.default.getCurrentUser()?.id;
+            return (null != a && (0, _.eO)(a).catch(() => {}), !0);
         },
-        tZ: async function (n, t) {
-            let { isPreview: e, install: l } = t,
-                i = p.Ay.getProject(n),
+        tZ: async function (t, n) {
+            let { isPreview: e, install: l } = n,
+                i = E.Ay.getProject(t),
                 _ = null == i ? null : e ? i.preview_application_id : i.application_id,
-                u = !e || o.A.getAllFrames().some((n) => n.applicationId === _),
+                u = !e || o.A.getAllFrames().some((t) => t.applicationId === _),
                 a = u && (!e || null != l),
-                r = w(n, l),
-                s = null != _ ? f(_, e, a ? r : null) : null,
+                r = g(t, l),
+                s = null != _ ? P(_, e, a ? r : null) : null,
                 {
-                    bot_permissions_changed: E,
-                    integration_installed: R,
-                    project: h,
-                } = (await (0, d.i)(n, () => (0, c.U1)(n))).body,
-                A = e ? h.preview_application_id : h.application_id;
+                    bot_permissions_changed: c,
+                    integration_installed: p,
+                    project: R,
+                } = (await (0, h.i)(t, () => (0, d.U1)(t))).body,
+                A = e ? R.preview_application_id : R.application_id;
             if (null != A) {
-                let t = w(n, { integrationInstalled: R, botPermissionsChanged: E });
-                if (A !== _ || null == s) await f(A, e, u ? t : null);
+                let n = g(t, { integrationInstalled: p, botPermissionsChanged: c });
+                if (A !== _ || null == s) await P(A, e, u ? n : null);
                 else {
                     await s;
-                    let n = e && !P(r) && P(t);
-                    u && (!a || n) && v(A, e, t);
+                    let t = e && !C(r) && C(n);
+                    u && (!a || t) && v(A, e, n);
                 }
             }
         },

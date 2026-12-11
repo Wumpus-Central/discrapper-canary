@@ -529,6 +529,7 @@
 .canvasGrid_ajKoHp {
     --custom-conjure-canvas-grid-tile: var(--space-40);
     background-image: radial-gradient(circle, var(--border-subtle) 1.5px, transparent 1.5px);
+    background-position: 0 var(--space-4);
     background-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
     container-type: size
 }
@@ -538,6 +539,8 @@
     inset: 0;
     -webkit-mask-image: radial-gradient(circle, var(--background-base-lower) 2.25px, transparent 3px);
     mask-image: radial-gradient(circle, var(--background-base-lower) 2.25px, transparent 3px);
+    -webkit-mask-position: 0 var(--space-4);
+    mask-position: 0 var(--space-4);
     -webkit-mask-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
     mask-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
     overflow: hidden;
@@ -667,4 +670,4 @@
     display: none
 }
 
-/*# sourceMappingURL=ba0869c69ecc284b.css.map*/
+/*# sourceMappingURL=ade7044dcfdf5517.css.map*/

@@ -16,8 +16,8 @@ e.d(
         A: function (n, l) {
             let e = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
                 p = l?.views ?? null,
-                f = "user" === n.install_scope,
-                d = null != l && (0, u.l)(l.publishState),
+                d = "user" === n.install_scope,
+                f = null != l && (0, u.l)(l.publishState),
                 h = p?.mounts.appChannels,
                 g = (0, a.cf)(
                     [i.A],
@@ -32,15 +32,15 @@ e.d(
                 );
             function m(n) {
                 let e = (0, r.$0)(n, {
-                    personal: f,
-                    live: d,
+                    personal: d,
+                    live: f,
                     channelName: (n) => g[n],
                     buildAppChannels: l?.previewAppChannels,
                 });
-                return f ? e : (0, r.mT)(e, n);
+                return d ? e : (0, r.mT)(e, n);
             }
             function v(n) {
-                return null == e ? n : { ...n, activity: e.activity, voiceChannel: f ? null : e.voiceChannel };
+                return null == e ? n : { ...n, activity: e.activity, voiceChannel: d ? null : e.voiceChannel };
             }
             let [C, w] = t.useState(() => (null == p ? null : m(p))),
                 [A, b] = t.useState(() => (null == C ? null : v(C)));
@@ -65,30 +65,31 @@ e.d(
                     let { existing: l } = n;
                     return null == l;
                 }).length,
-                _ = A.appChannels.filter((n) => {
+                V = A.appChannels.filter((n) => {
                     let { existing: l } = n;
                     return null == l;
                 }).length,
-                G = q.size > 0 ? 5 - L + _ : A.appChannels.length,
-                V = G >= 5 ? q : new Set(),
-                N = S.filter((n) => V.has(n.id) && !A.appChannels.some((l) => l.view === n.id));
+                _ = q.size > 0 ? 5 - L + V : A.appChannels.length,
+                G = _ >= 5 ? q : new Set(),
+                N = S.filter((n) => G.has(n.id) && !A.appChannels.some((l) => l.view === n.id));
             return {
                 views: S,
-                personal: f,
+                personal: d,
                 draft: A,
-                rows: (0, r.zw)(A, S, h ?? [], V),
+                rows: (0, r.zw)(A, S, h ?? [], G),
                 setLaunchable: (n) => y((l) => ({ ...l, activity: n ? (0, r.k5)("activity", C, S) : null })),
                 setPinnableInVoice: (n) =>
-                    y((l) => ({ ...l, voiceChannel: n && !f ? (0, r.k5)("voice_channel", C, S) : null })),
+                    y((l) => ({ ...l, voiceChannel: n && !d ? (0, r.k5)("voice_channel", C, S) : null })),
                 surfaceChoices: (n) => [{ value: null, label: c.intl.string(s.default.tkc5qm), missing: !1 }, ...k(n)],
                 channelChoices: (n) => k(n),
                 setActivity: (n) => y((l) => ({ ...l, activity: n })),
                 setVoiceChannel: (n) => y((l) => ({ ...l, voiceChannel: n })),
                 addAppChannel: () => y((n) => (0, r.fG)(n, S)),
+                addAppChannelForView: (n) => y((l) => (0, r.vI)(l, S, n)),
                 removeAppChannel: (n) => y((l) => o(l, n, () => null)),
                 renameAppChannel: (n, l) => y((e) => o(e, n, (n) => ({ ...n, name: l }))),
                 setAppChannelView: (n, l) => y((e) => o(e, n, (n) => ({ ...n, view: l }))),
-                canAddAppChannel: !f && S.length > 0 && G < 5,
+                canAddAppChannel: !d && S.length > 0 && _ < 5,
                 hasExistingAppChannel: A.appChannels.some((n) => {
                     let { existing: l } = n;
                     return null != l;
@@ -118,7 +119,7 @@ e.d(
                     0 === N.length ? null : c.intl.formatToPlainString(s.default.ksmlIO, { used: 5, limit: 5 }),
                 isMissing: P,
                 blocked: T.blocked,
-                wire: (0, r.OT)(A, C, { live: d, placed: p.placed }),
+                wire: (0, r.OT)(A, C, { live: f, placed: p.placed }),
             };
         },
         q: function (n, l) {

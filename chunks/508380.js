@@ -85,7 +85,6 @@ function y(e) {
                         (0, n.jsx)(u.E, {
                             variant: "lg" === m ? "body-sm/medium" : "body-xs/medium",
                             color: "text-default",
-                            className: v.__invalid_mobileWebCopy,
                             children: a,
                         }),
                         (0, n.jsx)(N, { questId: t, questContent: r, fullWidth: "lg" !== m }),
