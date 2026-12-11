@@ -8,6 +8,7 @@ class a extends i.A {
     appliedAt;
     deletedAt;
     expiresAt;
+    isGeneric;
     static createFromServer(e) {
         return new a({
             id: e.id,
@@ -17,6 +18,7 @@ class a extends i.A {
             appliedAt: null != e.applied_at ? new Date(e.applied_at) : null,
             deletedAt: null != e.deleted_at ? new Date(e.deleted_at) : null,
             expiresAt: null != e.expires_at ? new Date(e.expires_at) : null,
+            isGeneric: e.is_generic ?? !1,
         });
     }
     constructor(e) {
@@ -27,7 +29,8 @@ class a extends i.A {
             (this.userId = e.userId),
             (this.appliedAt = e.appliedAt ?? null),
             (this.deletedAt = e.deletedAt ?? null),
-            (this.expiresAt = e.expiresAt ?? null));
+            (this.expiresAt = e.expiresAt ?? null),
+            (this.isGeneric = e.isGeneric ?? !1));
     }
     hasExpired() {
         return null != this.expiresAt && Date.now() > this.expiresAt.getTime();

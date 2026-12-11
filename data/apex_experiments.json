@@ -5259,6 +5259,22 @@
     }
   },
   {
+    "kind": "user",
+    "name": "2026-11-generic-user-offers",
+    "defaultConfig": {
+      "enabled": true
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-11-gifting-post-purchase-modal",
     "kind": "user",
     "defaultConfig": {

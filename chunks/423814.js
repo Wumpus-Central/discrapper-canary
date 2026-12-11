@@ -1,21 +1,34 @@
-n.d(t, { O: () => l });
-var i = n(241572),
-    r = n(432779),
-    a = n(682901);
-function s(e, t) {
+n.d(t, { O: () => d });
+var i = n(164636),
+    r = n(241572),
+    a = n(742299),
+    s = n(432779),
+    l = n(682901);
+function o(e, t) {
     return null == t || null == e || t.has(e.discountId) ? e : null;
 }
-function l() {
-    let e, t, n, l, o, d, c, u;
-    return (
-        (e = i.A.canFractionalPremiumUserUseOffer()),
-        (t = (0, r.A)(a.TU, e)),
-        (n = (0, r.A)(a.KG, e)),
-        (l = (0, r.A)(a.lj, e)),
-        (o = (0, r.A)(a.HF, e)),
-        (d = (0, r.A)(a.V2, e)),
-        (c = (0, r.A)(a.UX, e)),
-        (u = (0, r.A)(a.RG, e)),
-        s(t, void 0) ?? s(n, void 0) ?? s(l, void 0) ?? s(o, void 0) ?? s(d, void 0) ?? s(c, void 0) ?? s(u, void 0)
-    );
+function d() {
+    return (function () {
+        let e = r.A.canFractionalPremiumUserUseOffer(),
+            t = (0, s.A)(l.TU, e),
+            n = (0, s.A)(l.KG, e),
+            d = (0, s.A)(l.lj, e),
+            c = (0, s.A)(l.HF, e),
+            u = (0, s.A)(l.V2, e),
+            _ = (0, s.A)(l.UX, e),
+            E = (0, s.A)(l.RG, e),
+            A = (0, i.bG)([r.A], () => r.A.getGenericUserDiscountOfferId(l.gD.PREMIUM_MONTH_TIER_2)),
+            f = (0, s.A)(A, e),
+            h =
+                o(t, void 0) ??
+                o(n, void 0) ??
+                o(d, void 0) ??
+                o(c, void 0) ??
+                o(u, void 0) ??
+                o(_, void 0) ??
+                o(E, void 0),
+            I = f ?? _ ?? E,
+            { enabled: p } = a.A.useConfig({ location: "usePremiumDiscountOfferCandidates" });
+        return p ? I : h;
+    })();
 }

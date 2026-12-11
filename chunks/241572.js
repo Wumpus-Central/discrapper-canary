@@ -190,6 +190,16 @@ class L extends a.Ay.PersistedStore {
         for (let t of e) if (null != T.userTrialOffers[t]) return t;
         return null;
     }
+    getGenericUserTrialOfferId() {
+        let e = Object.values(T.userTrialOffers).filter((e) => e.isGeneric && !e.hasExpired && !e.isRedeemed);
+        return r().minBy(e, (e) => e.expiresAt?.getTime() ?? 1 / 0)?.trialId ?? null;
+    }
+    getGenericUserDiscountOfferId(e) {
+        let t = Object.values(T.userDiscountOffers).filter(
+            (t) => t.isGeneric && !t.hasExpired() && !t.isApplied() && t.discount?.planIds?.includes(e) === !0,
+        );
+        return r().minBy(t, (e) => e.expiresAt?.getTime() ?? 1 / 0)?.discountId ?? null;
+    }
     isFetchingOffer() {
         return T.isFetching ?? !1;
     }

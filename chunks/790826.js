@@ -10,8 +10,9 @@ n.d(
     {
         k: function (e) {
             let t = (0, r.bG)([l.A], () => l.A.getUserTrialOffer(e)),
-                [n, d] = i.useState(t?.hasExpired ?? !1),
-                c =
+                [n, d] = i.useState(t?.hasExpired === !0 ? e : null),
+                c = null != e && n === e,
+                u =
                     !(0, r.bG)([s.default], () => (0, o.TW)(s.default.getCurrentUser())) ||
                     l.A.canFractionalPremiumUserUseOffer();
             return (
@@ -19,18 +20,18 @@ n.d(
                     if (null != t && t.hasAcknowledged) {
                         let e = new a.Ep();
                         return (
-                            !(function i() {
+                            !(function n() {
                                 if (null == t) return;
-                                let r = null != t.expiresAt ? t.expiresAt.getTime() - Date.now() : 0;
-                                e?.start(r, () => {
-                                    !n && t.hasExpired ? d(!0) : i();
+                                let i = null != t.expiresAt ? t.expiresAt.getTime() - Date.now() : 0;
+                                e?.start(i, () => {
+                                    !c && t.hasExpired ? d(t.trialId) : n();
                                 });
                             })(),
                             () => e.stop()
                         );
                     }
-                }, [n, t]),
-                !n && c ? t : null
+                }, [c, t]),
+                !c && u ? t : null
             );
         },
     },

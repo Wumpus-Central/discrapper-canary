@@ -10,6 +10,7 @@ class s extends i.A {
     referrer;
     subscriptionTrial;
     redeemedAt;
+    isGeneric;
     static createFromServer(e) {
         return new s({
             id: e.id,
@@ -20,6 +21,7 @@ class s extends i.A {
             referrer: e.referrer ?? null,
             subscriptionTrial: null != e.subscription_trial ? r.A.createFromServer(e.subscription_trial) : null,
             redeemedAt: null != e.redeemed_at ? new Date(e.redeemed_at) : null,
+            isGeneric: e.is_generic ?? !1,
         });
     }
     constructor(e) {
@@ -31,7 +33,8 @@ class s extends i.A {
             (this.referrerId = e.referrerId ?? null),
             (this.referrer = e.referrer ?? null),
             (this.subscriptionTrial = e.subscriptionTrial ?? null),
-            (this.redeemedAt = e.redeemedAt ?? null));
+            (this.redeemedAt = e.redeemedAt ?? null),
+            (this.isGeneric = e.isGeneric ?? !1));
     }
     get hasExpired() {
         return null != this.expiresAt && Date.now() > this.expiresAt.getTime();

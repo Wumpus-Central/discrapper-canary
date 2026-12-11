@@ -123,7 +123,7 @@ class h extends l.A {
                                       ? (this.message = o.intl.string(o.t.Zr0Z4K))
                                       : 429 === this.status
                                         ? (this.message = o.intl.string(o.t.sUWxgR))
-                                        : 0 === this.code
+                                        : 0 === this.code || (null != this.status && this.status >= 500)
                                           ? (this.message = o.intl.string(o.t["5mlOCW"]))
                                           : 400 === this.status &&
                                             null != this.fields.captcha_key &&
