@@ -377,7 +377,10 @@ function ea(e) {
     a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { showPovClipsInGallery: e } });
 }
 function es(e) {
-    a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: e });
+    let t = b.Ay.getSettings().autoDeleteEnabled;
+    (a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: e }),
+        e.autoDeleteEnabled !== t &&
+            S.default.track(Z.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), auto_delete_enabled: e.autoDeleteEnabled }));
 }
 async function el(e, t) {
     try {
@@ -778,7 +781,7 @@ function ep() {
                     let i = n.get(t.filepath);
                     if (null != i && !0 !== i.isFavorite && !1 === i.isPosted)
                         try {
-                            await eM(t, !1);
+                            await eM(t, !0, "auto_delete");
                         } catch (t) {
                             G.GU.error(`Failed to auto delete clip ${e.id}`, t);
                         }

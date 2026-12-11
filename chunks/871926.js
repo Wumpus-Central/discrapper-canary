@@ -4,18 +4,18 @@ n.d(
     t,
     {},
     {
-        A: function (e) {
-            let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-                n = arguments.length > 2 ? arguments[2] : void 0,
-                r = (0, i.useRef)(null);
+        A: function (e, t) {
+            let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
+                r = arguments.length > 3 ? arguments[3] : void 0,
+                a = (0, i.useRef)(null);
             (0, i.useEffect)(() => {
-                if (!t) {
-                    r.current = null;
+                if (!n || null == t) {
+                    a.current = null;
                     return;
                 }
-                (r.current?.promptType !== e || r.current.presentationKey !== n) &&
-                    ((r.current = { promptType: e, presentationKey: n }), (0, l.zk)(e));
-            }, [e, t, n]);
+                (a.current?.promptType !== e || a.current.presentationKey !== r) &&
+                    ((a.current = { promptType: e, presentationKey: r }), (0, l.zk)(e, t));
+            }, [e, t, n, r]);
         },
     },
 );

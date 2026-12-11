@@ -52,8 +52,8 @@ var O = n(29160),
     V = n(480890),
     H = n(826673),
     W = n(142617),
-    K = n(361158),
-    z = n(359527),
+    z = n(361158),
+    K = n(359527),
     Y = n(820828),
     q = n(601255),
     Q = n(562819),
@@ -117,8 +117,8 @@ var eb = n(234103),
     eV = n(737667),
     eH = n(470739),
     eW = n(289873),
-    eK = n(366056),
-    ez = n(477782),
+    ez = n(366056),
+    eK = n(477782),
     eY = n(320448),
     eq = n(834730),
     eQ = n(993401),
@@ -328,7 +328,7 @@ function ta(e) {
         })(n),
         r = (0, c.bG)([e1.A], () => e1.A.isFetching);
     return (0, i.jsx)(eJ, {
-        icon: r ? tr : eK.ExperimentalCheckpointIcon,
+        icon: r ? tr : ez.ExperimentalCheckpointIcon,
         label: e$.intl.string(ti.default["8hclXY"]),
         sublabel: (0, i.jsx)("span", { className: tl.$B, children: e$.intl.string(ti.default.BFc4lY) }),
         onClick: async function () {
@@ -345,7 +345,7 @@ function ta(e) {
                           onClose: n,
                           children: l.map((e) =>
                               (0, i.jsx)(
-                                  ez.Dr,
+                                  eK.Dr,
                                   {
                                       id: e.id,
                                       label: e$.intl.string(e.label),
@@ -466,8 +466,8 @@ let tB = l.memo(function (e) {
 var tV = n(696016),
     tH = n(753070),
     tW = n(636107),
-    tK = n(48127);
-function tz(e) {
+    tz = n(48127);
+function tK(e) {
     let { onOpenGallery: t, onOpenSettings: n, onClose: r, setPopoutRef: s } = e;
     (0, tR.A)();
     let o = (0, Y.Zs)(r),
@@ -502,28 +502,28 @@ function tz(e) {
         p && b.push(e$.intl.string(tW.default.XWkJoi)),
         (0, i.jsxs)("div", {
             ref: A,
-            className: a()(tK.SW, { [tK.cB]: o }),
+            className: a()(tz.SW, { [tz.cB]: o }),
             "aria-hidden": o || void 0,
             inert: o,
             role: "dialog",
             "aria-label": e$.intl.string(e$.t.z2jK6X),
             children: [
                 (0, i.jsxs)("div", {
-                    className: tK.wx,
+                    className: tz.wx,
                     children: [
                         (0, i.jsxs)("div", {
-                            className: tK.$,
+                            className: tz.$,
                             children: [
                                 (0, i.jsx)(th.D, {
                                     variant: "heading-sm/semibold",
                                     color: "text-strong",
                                     children: e$.intl.string(e$.t.z2jK6X),
                                 }),
-                                null != _ && (0, i.jsx)(tg.e, { className: tK.P, shortcut: _ }),
+                                null != _ && (0, i.jsx)(tg.e, { className: tz.P, shortcut: _ }),
                             ],
                         }),
                         (0, i.jsxs)("div", {
-                            className: tK.$s,
+                            className: tz.$s,
                             children: [
                                 (0, i.jsx)(tA.m, {
                                     text: e$.intl.string(e$.t["3D5yo/"]),
@@ -550,19 +550,19 @@ function tz(e) {
                     ],
                 }),
                 (0, i.jsxs)("div", {
-                    className: tK.ov,
+                    className: tz.ov,
                     children: [
                         b.map((e, t) =>
                             (0, i.jsxs)(
                                 l.Fragment,
                                 {
                                     children: [
-                                        t > 0 && (0, i.jsx)("span", { className: tK.LO, children: "\u2022" }),
+                                        t > 0 && (0, i.jsx)("span", { className: tz.LO, children: "\u2022" }),
                                         (0, i.jsx)(eq.E, {
                                             variant: "body-xs/normal",
                                             color: "text-muted",
                                             tag: "span",
-                                            className: tK.c5,
+                                            className: tz.c5,
                                             children: e,
                                         }),
                                     ],
@@ -575,7 +575,7 @@ function tz(e) {
                                 variant: "body-xs/semibold",
                                 color: h ? "text-strong" : "text-feedback-critical",
                                 tag: "span",
-                                className: tK.wS,
+                                className: tz.wS,
                                 children: h ? e$.intl.string(tW.default.lTwKmt) : e$.intl.string(tW.default.GNDqtf),
                             }),
                     ],
@@ -583,14 +583,14 @@ function tz(e) {
                 (0, i.jsx)(tv.c, {}),
                 v.length > 0
                     ? (0, i.jsxs)(tx.Ch, {
-                          className: tK.Vg,
+                          className: tz.Vg,
                           fade: !0,
                           disableFocusRingScope: !0,
                           children: [
                               v.map((e) => (0, i.jsx)(tB, { clip: e, isNew: f.includes(e.id), onClose: r }, e.id)),
                               x &&
                                   (0, i.jsx)("div", {
-                                      className: tK.qr,
+                                      className: tz.qr,
                                       children: (0, i.jsx)(t_.$, {
                                           onClick: () => t(),
                                           text: e$.intl.string(tW.default["55C2MH"]),
@@ -609,12 +609,12 @@ function tY(e) {
     let { keybindString: t } = e,
         n = (0, tN.E)();
     return (0, i.jsxs)("div", {
-        className: tK.p$,
+        className: tz.p$,
         children: [
             (0, i.jsx)(eq.E, {
                 variant: "body-md/medium",
                 color: "text-default",
-                className: tK.qO,
+                className: tz.qO,
                 children: e$.intl.string(tW.default.mjfghy),
             }),
             n
@@ -622,7 +622,7 @@ function tY(e) {
                   (0, i.jsx)(eq.E, {
                       variant: "body-sm/medium",
                       color: "text-muted",
-                      className: tK.CZ,
+                      className: tz.CZ,
                       children: e$.intl.format(tW.default.y4zC7j, {
                           protipHook: (e) =>
                               (0, i.jsx)(
@@ -678,7 +678,7 @@ function tq(e) {
               submenuTargetElementRef: n,
               submenuAlign: "bottom",
               shouldKeepSubmenuOpen: Y.zp,
-              renderSubmenu: (e) => (0, i.jsx)(tz, { ...e, onOpenGallery: o, onOpenSettings: u, onClose: t }),
+              renderSubmenu: (e) => (0, i.jsx)(tK, { ...e, onOpenGallery: o, onOpenSettings: u, onClose: t }),
           })
         : null;
 }
@@ -868,8 +868,8 @@ var nO = n(706482),
     nV = n(309954),
     nH = n(673125),
     nW = n(489422),
-    nK = n(769001);
-function nz(e) {
+    nz = n(769001);
+function nK(e) {
     let { popoutContainerRef: t, scrollerRef: n, shouldScrollIntoView: r, onCloseAccountPopout: s } = e;
     (0, nB.I)({ enabled: !0 });
     let { balance: o } = (0, nV.W)(),
@@ -961,7 +961,7 @@ function nz(e) {
             () =>
                 null != o
                     ? e$.intl.format(e$.t["8xDISf"], { balance: String(o) })
-                    : (0, i.jsx)(nU.n, { dotRadius: 3.5, themed: !0, className: nK.K }),
+                    : (0, i.jsx)(nU.n, { dotRadius: 3.5, themed: !0, className: nz.K }),
             [o],
         ),
         N = l.useMemo(
@@ -1026,7 +1026,7 @@ function nz(e) {
                                 }),
                             }),
                             (0, i.jsxs)("div", {
-                                className: a()(eX.ap, nK._),
+                                className: a()(eX.ap, nz._),
                                 children: [
                                     N,
                                     (0, i.jsx)(eY.ChevronSmallRightIcon, { size: "xs", color: "currentColor" }),
@@ -1525,7 +1525,7 @@ function ib(e) {
             children: ix.map((e) => {
                 let { duration: l, label: r } = e;
                 return (0, i.jsx)(
-                    ez.Dr,
+                    eK.Dr,
                     {
                         id: `${t}-${l}`,
                         label: r(),
@@ -1536,7 +1536,7 @@ function ib(e) {
                 );
             }),
         });
-    return (0, i.jsx)(ez.Dr, {
+    return (0, i.jsx)(eK.Dr, {
         id: t,
         keepItemStyles: !0,
         hasSubmenu: r,
@@ -1605,7 +1605,7 @@ function iN(e) {
                     children: ix.map((t) => {
                         let { duration: n, label: l } = t;
                         return (0, i.jsx)(
-                            ez.Dr,
+                            eK.Dr,
                             {
                                 id: `${e}-${n}`,
                                 label: l(),
@@ -1625,16 +1625,16 @@ function iN(e) {
             return (0, i.jsxs)(i.Fragment, {
                 children: [
                     s,
-                    (0, i.jsx)(ez.bX, {}, "menu-separator-statuses"),
+                    (0, i.jsx)(eK.bX, {}, "menu-separator-statuses"),
                     o,
                     u,
                     c,
                     n
                         ? (0, i.jsxs)(i.Fragment, {
                               children: [
-                                  (0, i.jsx)(ez.bX, {}, "menu-separator-statuses"),
+                                  (0, i.jsx)(eK.bX, {}, "menu-separator-statuses"),
                                   (0, i.jsx)(
-                                      ez.Dr,
+                                      eK.Dr,
                                       {
                                           id: "quiet-mode",
                                           "aria-label": "focus mode",
@@ -1683,7 +1683,7 @@ function iN(e) {
                         o = r.tokenStatus === n8.U.INVALID,
                         u = n ? null : `#${a.discriminator}`;
                     return (0, i.jsx)(
-                        ez.Dr,
+                        eK.Dr,
                         {
                             id: a.id,
                             focusedClassName: n9.in,
@@ -1760,8 +1760,8 @@ function iN(e) {
                 a.push(
                     (0, i.jsxs)(i.Fragment, {
                         children: [
-                            (0, i.jsx)(ez.bX, {}),
-                            (0, i.jsx)(ez.Dr, {
+                            (0, i.jsx)(eK.bX, {}),
+                            (0, i.jsx)(eK.Dr, {
                                 id: "manage-accounts",
                                 label: e$.intl.string(e$.t.WbFpq4),
                                 action: () => {
@@ -1822,13 +1822,13 @@ function iN(e) {
         }, 500);
         return () => clearTimeout(e);
     }, []);
-    let K = m?.widgets != null && m.widgets.length > 0,
-        z = l.useCallback(() => {
+    let z = m?.widgets != null && m.widgets.length > 0,
+        K = l.useCallback(() => {
             n();
         }, [n]),
         Y = l.useCallback(() => {
-            (j(), z());
-        }, [j, z]),
+            (j(), K());
+        }, [j, K]),
         q = (0, nL.Hy)({ location: "UserProfileAccountPopout" }),
         Q = (0, W.FX)("UserProfileAccountPopout"),
         $ = (0, t8.A)((e) => e.shouldScrollToOrbsMenuItem),
@@ -1930,7 +1930,7 @@ function iN(e) {
         eo = (0, i.jsx)(tq, { onClose: n, popoutContainerRef: C }),
         eu =
             q &&
-            (0, i.jsx)(nz, { popoutContainerRef: C, scrollerRef: D, shouldScrollIntoView: $, onCloseAccountPopout: n }),
+            (0, i.jsx)(nK, { popoutContainerRef: C, scrollerRef: D, shouldScrollIntoView: $, onCloseAccountPopout: n }),
         ec = (0, i.jsx)(eJ, {
             action: "PRESS_SWITCH_ACCOUNTS",
             icon: eS.UserCircleIcon,
@@ -2034,7 +2034,7 @@ function iN(e) {
                                                     onClose: n,
                                                 }),
                                             !X &&
-                                                K &&
+                                                z &&
                                                 (0, i.jsx)(nx.A, {
                                                     user: t,
                                                     widgets: m?.widgets,
@@ -2166,8 +2166,8 @@ var ij = n(201805),
     iV = n(495867),
     iH = n(967198),
     iW = n(485296),
-    iK = n(977997),
-    iz = n(486020),
+    iz = n(977997),
+    iK = n(486020),
     iY = n(203982),
     iq = n(536194),
     iQ = n(253400),
@@ -2766,8 +2766,8 @@ var lB = n(362823),
     lV = n(980923),
     lH = n(224324),
     lW = n(222176),
-    lK = n(973324);
-function lz(e) {
+    lz = n(973324);
+function lK(e) {
     let t,
         {
             selfMute: n,
@@ -2906,7 +2906,7 @@ function lz(e) {
             (0, i.jsx)(ie.A, {
                 targetElementRef: N,
                 shouldShow: y,
-                graphic: { type: "image", src: lK.A },
+                graphic: { type: "image", src: lz.A },
                 onRequestClose: () => {
                     lw.N(lB.v.MUTE_TUTORIAL);
                 },
@@ -2931,7 +2931,7 @@ function lJ(e) {
 }
 function l0(e) {
     let { targetElementRef: t } = e;
-    (0, lZ.A)("disk_full_popover");
+    (0, lZ.A)("disk_full_popover", "free_space");
     let n = (0, l$.j)(),
         [r, a] = l.useState(n);
     return (
@@ -2988,7 +2988,11 @@ function l5(e) {
             null == e ? (0, lX.h8)() : (0, lX.Uo)(e);
         }, [r, u]),
         l.useEffect(() => {
-            d && !m.current && ((m.current = !0), ls.h.dispatch({ type: "CLIPS_LARGE_LIBRARY_PROMPT_SHOWN" }));
+            d &&
+                !m.current &&
+                ((m.current = !0),
+                ls.h.dispatch({ type: "CLIPS_LARGE_LIBRARY_PROMPT_SHOWN" }),
+                (0, lX.zk)("large_library_popover", "library_size"));
         }, [d]),
         __OVERLAY__ || null == r)
     )
@@ -3252,7 +3256,7 @@ function rx(e) {
         }, [a]),
         A = eg.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rv.A)("1796989422025", !0);
+        let e = (0, rv.A)("1796989576844", !0);
         t =
             null != e
                 ? e$.intl.formatToPlainString(e$.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -3330,7 +3334,7 @@ function rS(e) {
         } = e,
         b = l.useRef(null),
         y = r ?? b,
-        T = (0, iz.F_)({ avatarDecoration: v, size: (0, Q.Te)(p._3.SIZE_32) }),
+        T = (0, iK.F_)({ avatarDecoration: v, size: (0, Q.Te)(p._3.SIZE_32) }),
         I = (0, eo.A)(),
         { updateOpenPopoutRef: S } =
             ((t = l.useRef(null)),
@@ -4578,7 +4582,7 @@ function rj(e) {
         className: r_.Uo,
         style: S,
         children: [
-            (0, i.jsx)(lz, {
+            (0, i.jsx)(lK, {
                 accountContainerRef: _,
                 selfMute: n,
                 serverMute: a,
@@ -4668,12 +4672,12 @@ function rO() {
         { selfDeaf: x, deaf: b } = (0, iL.A)(g),
         y = (0, c.bG)([L.A], () => ((0, D.kK)() ? L.A.getCurrentBuildOverride().overrides?.discord_web : null)),
         T = (0, c.bG)(
-            [iB.Ay, iK.A],
+            [iB.Ay, iz.A],
             () => {
                 var e;
                 return (
                     iB.Ay.getSpeakingWhileMuted() &&
-                    ((e = null != g ? iK.A.getVoiceStateForChannel(g.id) : null),
+                    ((e = null != g ? iz.A.getVoiceStateForChannel(g.id) : null),
                     !(v || e?.mute) && (!g?.isGuildStageVoice() || (0, U.eY)(e) === U.zF.ON_STAGE))
                 );
             },
@@ -4735,7 +4739,7 @@ function rO() {
         eC = (function (e) {
             let t = (0, W.Pr)(e),
                 n = (0, H.HX)(d.M.BUILD_A_BEAR_INTRO),
-                i = (0, K.xr)((e) => e.fullScreenLayers.some((e) => e.key === z.p)),
+                i = (0, z.xr)((e) => e.fullScreenLayers.some((e) => e.key === K.p)),
                 r = l.useRef(i),
                 [a, s] = l.useState(!1);
             return (

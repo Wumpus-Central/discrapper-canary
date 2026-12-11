@@ -402,7 +402,7 @@ let el = new (class extends Y {
         null == e || (0 !== P.Ay.getGameClipIds(e).length && (et.MZ.getState().isOpen || (0, et.w9)()));
     }
     handleClipsReminder(e) {
-        let t = (0, en.fk)();
+        let t = (0, en.fk)() ? "free_space" : null;
         if (((0, en.HQ)(), null == e || !P.Ay.canShowReminders())) return;
         let n = P.Ay.getLastClipsSession();
         if (null == n || !n.hasClips) return;
@@ -410,7 +410,7 @@ let el = new (class extends Y {
         n.clipIds.some((t) => {
             let n = P.Ay.getClipById(t);
             return null != n && n.applicationId === e && (!i || !(0, J.kD)(n));
-        }) && ((0, en.M8)(e, { showDiskSpaceNotice: t }), t && (0, en.RL)());
+        }) && ((0, en.M8)(e, { storageNoticeTrigger: t }), null != t && (0, en.RL)());
     }
     maybeOfferAutoclipsEaUpsell(e) {
         let { games: t, removed: n } = e;

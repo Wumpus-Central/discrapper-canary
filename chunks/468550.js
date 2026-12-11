@@ -7,7 +7,7 @@ let o = (0, r.v)(() => ({
     isOpen: !1,
     openedAt: null,
     applicationId: null,
-    showDiskSpaceNotice: !1,
+    storageNoticeTrigger: null,
     autoclipsBlockedForDiskSpace: !1,
     showDiskFullPopover: !1,
     largeLibraryPopover: null,
@@ -23,13 +23,13 @@ function u(e) {
     (e || (i = void 0), o.setState({ autoclipsBlockedForDiskSpace: e }));
 }
 function _() {
-    o.setState({ isOpen: !1, openedAt: null, applicationId: null, showDiskSpaceNotice: !1 });
+    o.setState({ isOpen: !1, openedAt: null, applicationId: null, storageNoticeTrigger: null });
 }
-function E(e) {
+function E(e, t) {
     a.default.track(l.HAw.CLIPS_STORAGE_PROMPT_ACTION, {
         ...(0, s.lc)(),
         prompt_type: e,
-        trigger: "free_space",
+        trigger: t,
         action: "dismiss",
     });
 }
@@ -49,15 +49,16 @@ n.d(
                 }));
         },
         I: function () {
-            let { isOpen: e, showDiskSpaceNotice: t } = o.getState();
-            (e && t && E("post_session_disk_space_notice"), _());
+            let { isOpen: e, storageNoticeTrigger: t } = o.getState();
+            (e && null != t && E("post_session_disk_space_notice", t), _());
         },
         Lg: function () {
-            (o.getState().showDiskFullPopover && E("disk_full_popover"), d());
+            (o.getState().showDiskFullPopover && E("disk_full_popover", "free_space"), d());
         },
         M8: function (e) {
-            let { showDiskSpaceNotice: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            o.setState({ isOpen: !0, openedAt: Date.now(), applicationId: e, showDiskSpaceNotice: t });
+            let { storageNoticeTrigger: t = null } =
+                arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            o.setState({ isOpen: !0, openedAt: Date.now(), applicationId: e, storageNoticeTrigger: t });
         },
         RJ: function (e, t) {
             (c() &&
@@ -103,12 +104,8 @@ n.d(
         },
         kF: _,
         sY: o,
-        zk: function (e) {
-            a.default.track(l.HAw.CLIPS_STORAGE_PROMPT_SHOWN, {
-                ...(0, s.lc)(),
-                prompt_type: e,
-                trigger: "free_space",
-            });
+        zk: function (e, t) {
+            a.default.track(l.HAw.CLIPS_STORAGE_PROMPT_SHOWN, { ...(0, s.lc)(), prompt_type: e, trigger: t });
         },
     },
 );
