@@ -168,8 +168,8 @@ async function Q(e) {
         i = (0, H.z0)(e);
     if (null == n || M.Do.has(n.type) || null == i || !G.Ay.canUseCustomCallSounds(t) || !(0, V.lI)()) return;
     await (0, F.E7)();
-    let r = "0" === i.guildId ? "0" : i.guildId,
-        a = B.A.getSound(r, i.soundId);
+    let r = i.soundId,
+        a = "0" === i.guildId ? B.A.getSoundById(r) : B.A.getSound(i.guildId, r);
     if (null != a) {
         var s;
         if (!Y(a, n) || !$(t, a, n, !0) || !z(n)) return null;

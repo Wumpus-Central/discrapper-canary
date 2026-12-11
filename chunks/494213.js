@@ -1,4 +1,4 @@
-(i.d(t, { A: () => Z }), i(321073));
+(i.d(t, { A: () => ee }), i(321073));
 var a = i(477900),
     l = i(582128),
     n = i(90947),
@@ -41,42 +41,43 @@ var C = i(80330),
     V = i(558285),
     D = i(608857),
     U = i(146587),
-    W = i(599672);
-function Y() {
-    return (0, a.jsx)(N.CirclePlayIcon, { size: "xs", color: "currentColor", className: W.r, "aria-hidden": !0 });
+    W = i(636107),
+    Y = i(599672);
+function H() {
+    return (0, a.jsx)(N.CirclePlayIcon, { size: "xs", color: "currentColor", className: Y.r, "aria-hidden": !0 });
 }
-function H(e) {
+function O(e) {
     let { title: t } = e;
     return null == t || "" === t.trim()
-        ? (0, a.jsx)("div", { className: W.yL, "aria-hidden": !0, children: (0, a.jsx)(Y, {}) })
+        ? (0, a.jsx)("div", { className: Y.yL, "aria-hidden": !0, children: (0, a.jsx)(H, {}) })
         : (0, a.jsx)(T.A, {
-              contentClassName: W.W_,
+              contentClassName: Y.W_,
               children: (0, a.jsxs)("div", {
-                  className: W.E4,
+                  className: Y.E4,
                   children: [
-                      (0, a.jsx)(Y, {}),
+                      (0, a.jsx)(H, {}),
                       (0, a.jsx)(S.E, {
                           variant: "body-xs/medium",
                           color: "text-overlay-light",
-                          className: W.rd,
+                          className: Y.rd,
                           children: (0, a.jsx)(R.A, { children: t }),
                       }),
                   ],
               }),
           });
 }
-function O(e) {
+function z(e) {
     let { item: t, isPlaying: i, onPlay: l, onHoverStart: n, onHoverEnd: s, className: r, children: c } = e;
     return (0, a.jsxs)(P.D, {
-        className: L()(W.Vs, r),
-        "aria-label": U.intl.string(U.t.CscLHM),
+        className: L()(Y.Vs, r),
+        "aria-label": U.intl.string(W.default.CscLHM),
         onClick: l,
         onMouseEnter: () => n(t.key),
         onMouseLeave: s,
-        children: [(0, a.jsx)(G.A, { item: t, ringSize: "sm", isPlaying: i, className: W.nC }), c],
+        children: [(0, a.jsx)(G.A, { item: t, ringSize: "sm", isPlaying: i, className: Y.nC }), c],
     });
 }
-function z(e) {
+function B(e) {
     let { items: t, onPlay: i, onHoverPlay: n } = e,
         [s, r] = l.useState(null),
         c = l.useRef(void 0);
@@ -109,31 +110,31 @@ function z(e) {
         x = 1 === f.length,
         h = g ? void 0 : m.title;
     return (0, a.jsxs)("div", {
-        className: L()(W.z7, { [W.J0]: g, [W.V2]: x }),
+        className: L()(Y.z7, { [Y.J0]: g, [Y.V2]: x }),
         children: [
-            (0, a.jsx)(O, {
+            (0, a.jsx)(z, {
                 item: m,
                 isPlaying: s === m.key,
                 onPlay: () => o(0),
                 onHoverStart: d,
                 onHoverEnd: u,
-                className: W.N4,
-                children: (0, a.jsx)(H, { title: h }),
+                className: Y.N4,
+                children: (0, a.jsx)(O, { title: h }),
             }),
             f.length > 0 &&
                 (0, a.jsx)("div", {
-                    className: W.t$,
+                    className: Y.t$,
                     children: f.map((e, t) =>
                         (0, a.jsx)(
-                            O,
+                            z,
                             {
                                 item: e,
                                 isPlaying: s === e.key,
                                 onPlay: () => o(t + 1),
                                 onHoverStart: d,
                                 onHoverEnd: u,
-                                className: W.ZL,
-                                children: (0, a.jsx)(H, { title: x ? e.title : void 0 }),
+                                className: Y.ZL,
+                                children: (0, a.jsx)(O, { title: x ? e.title : void 0 }),
                             },
                             e.key,
                         ),
@@ -142,14 +143,14 @@ function z(e) {
         ],
     });
 }
-var B = i(996988),
-    q = i(4431);
-function J(e) {
+var q = i(996988),
+    J = i(4431);
+function F(e) {
     let { items: t, onViewAll: i, className: n } = e,
         s = l.useId(),
         { trackUserProfileAction: c } = (0, h.NJ)(),
         { themeType: o } = (0, w.E)(),
-        d = o === B.d.SIDEBAR,
+        d = o === q.d.SIDEBAR,
         u = l.useRef(!1);
     function m() {
         (c({ action: "PRESS_CLIPS_WIDGET_PREVIEW", widgetType: r.x.CLIPS_GALLERY }), i());
@@ -167,19 +168,19 @@ function J(e) {
             variant: d ? "body-sm/medium" : "body-xs/medium",
             color: "text-strong",
             id: s,
-            children: U.intl.string(U.t.zY8Ghg),
+            children: U.intl.string(W.default.zY8Ghg),
         }),
-        x = (0, a.jsx)(z, { items: t, onPlay: p, onHoverPlay: f }),
+        x = (0, a.jsx)(B, { items: t, onPlay: p, onHoverPlay: f }),
         E = 1 === t.length,
         I = E ? t[0].title?.trim() : void 0;
     return (0, a.jsx)("section", {
         "aria-labelledby": s,
         children: (0, a.jsxs)(k.A.Overlay, {
-            className: L()(q.kL, E && q.oE, n),
+            className: L()(J.kL, E && J.oE, n),
             children: [
                 E
                     ? (0, a.jsxs)(P.D, {
-                          className: q.XL,
+                          className: J.XL,
                           "aria-label": U.intl.string(U.t.rUEjBe),
                           onClick: m,
                           children: [
@@ -189,13 +190,13 @@ function J(e) {
                                   (0, a.jsx)(S.E, {
                                       variant: "body-xs/normal",
                                       color: "interactive-text-default",
-                                      className: q.ID,
+                                      className: J.ID,
                                       children: (0, a.jsx)(R.A, { children: I }),
                                   }),
                           ],
                       })
                     : (0, a.jsxs)("div", {
-                          className: q.wx,
+                          className: J.wx,
                           children: [
                               g,
                               (0, a.jsx)(_.Q, {
@@ -211,9 +212,9 @@ function J(e) {
         }),
     });
 }
-var F = i(321108),
-    Q = i(580065);
-function K(e) {
+var Q = i(321108),
+    K = i(580065);
+function $(e) {
     var t;
     let i,
         { widgets: n = [], onClick: s, className: r } = e,
@@ -252,9 +253,9 @@ function K(e) {
             [n, o],
         ),
         { themeType: u } = (0, w.E)(),
-        m = u === B.d.SIDEBAR,
+        m = u === q.d.SIDEBAR,
         f = (0, l.useRef)(!1),
-        g = (0, F.A)(d),
+        g = (0, Q.A)(d),
         I = (0, l.useMemo)(
             () =>
                 g
@@ -272,9 +273,9 @@ function K(e) {
             onClick: () => {
                 (c({ action: "PRESS_GAME_WIDGET_BREADCRUMB" }), s());
             },
-            className: Q.QF,
+            className: K.QF,
             children: (0, a.jsxs)(k.A.Overlay, {
-                className: L()(Q.WH, r),
+                className: L()(K.WH, r),
                 children: [
                     (0, a.jsx)(S.E, {
                         variant: m ? "body-sm/medium" : "body-xs/medium",
@@ -282,10 +283,10 @@ function K(e) {
                         children: U.intl.string(U.t.JjiwFx),
                     }),
                     (0, a.jsx)("div", {
-                        className: Q.Pt,
+                        className: K.Pt,
                         children: I.map((e, t) =>
                             (0, a.jsx)(
-                                $,
+                                X,
                                 {
                                     iconUrl: e.image,
                                     name: e.name,
@@ -301,22 +302,22 @@ function K(e) {
         })
     );
 }
-function $(e) {
+function X(e) {
     let { iconUrl: t, name: i, displayCount: l, gameCount: n } = e;
     return (0, a.jsxs)("div", {
-        className: Q.Kk,
+        className: K.Kk,
         children: [
-            (0, a.jsx)("img", { className: L()({ [Q.um]: l }), src: t, alt: i }),
+            (0, a.jsx)("img", { className: L()({ [K.um]: l }), src: t, alt: i }),
             l &&
                 (0, a.jsx)("div", {
-                    className: Q.pp,
-                    children: (0, a.jsxs)(S.E, { variant: "body-xs/medium", className: Q.gq, children: ["+", n] }),
+                    className: K.pp,
+                    children: (0, a.jsxs)(S.E, { variant: "body-xs/medium", className: K.gq, children: ["+", n] }),
                 }),
         ],
     });
 }
-var X = i(518477);
-function Z(e) {
+var Z = i(518477);
+function ee(e) {
     let { user: t, widgets: i = [], ...y } = e,
         {
             openModal: L,
@@ -327,7 +328,7 @@ function Z(e) {
                 { analyticsLocations: i } = (0, o.Ay)(),
                 { trackUserProfileAction: a } = (0, h.NJ)(),
                 n = l.useCallback(() => {
-                    t?.({ tabSection: X.RP.WIDGETS });
+                    t?.({ tabSection: Z.RP.WIDGETS });
                 }, [t]),
                 s = l.useCallback(() => {
                     (a({ action: "PRESS_SHOW_MORE_WIDGETS", analyticsLocations: i }), n());
@@ -336,7 +337,7 @@ function Z(e) {
                 openModal: n,
                 onExpand: s,
                 openClipsGallery: l.useCallback(() => {
-                    t?.({ tabSection: X.RP.WIDGETS, scrollTarget: r.x.CLIPS_GALLERY });
+                    t?.({ tabSection: Z.RP.WIDGETS, scrollTarget: r.x.CLIPS_GALLERY });
                 }, [t]),
             };
         })({ user: t, widgets: i, ...y }),
@@ -403,7 +404,7 @@ function Z(e) {
                             ),
                         );
                     } else if (n instanceof j.Yy && !l)
-                        (t.push((0, a.jsx)(K, { widgets: i, onClick: L, ...e }, "collection-breadcrumb")), (l = !0));
+                        (t.push((0, a.jsx)($, { widgets: i, onClick: L, ...e }, "collection-breadcrumb")), (l = !0));
                     else if (n instanceof I.kM) {
                         if (!P) continue;
                         let i = n.clips
@@ -425,7 +426,7 @@ function Z(e) {
                             )
                             .filter(D.Kg);
                         if (0 === i.length) continue;
-                        t.push((0, a.jsx)(J, { items: i, onViewAll: A, ...e }, n.id ?? "clips-gallery-widget"));
+                        t.push((0, a.jsx)(F, { items: i, onViewAll: A, ...e }, n.id ?? "clips-gallery-widget"));
                     }
                 return t;
             },

@@ -202,8 +202,9 @@ let E = (0, g.A)(
                         l = (0, d.bG)([y.default], () => y.default.getCurrentUser()),
                         a = (0, j.GV)(),
                         s = (0, j.GV)();
-                    return null != t && C.Ay.canUseCustomCallSounds(l)
-                        ? (0, i.jsxs)(i.Fragment, {
+                    return null == t || !C.Ay.canUseCustomCallSounds(l) || (0, D.do)(l, e)
+                        ? null
+                        : (0, i.jsxs)(i.Fragment, {
                               children: [
                                   (0, i.jsx)(r.Dr, {
                                       id: a,
@@ -216,8 +217,7 @@ let E = (0, g.A)(
                                       action: () => (0, D.un)("0", e, n),
                                   }),
                               ],
-                          })
-                        : null;
+                          });
                 })(b, g),
                 T = (0, p.A)({ id: b.soundId, label: U.intl.string(U.t.HJikXp) });
             return (0, i.jsx)(o.W, {

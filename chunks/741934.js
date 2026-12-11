@@ -1,4 +1,4 @@
-i.d(t, { A: () => L });
+i.d(t, { A: () => R });
 var n = i(477900),
     a = i(582128),
     s = i(503698),
@@ -11,22 +11,23 @@ var n = i(477900),
     m = i(590251),
     p = i(219222),
     h = i(146587),
-    v = i(869006);
-function g(e) {
+    v = i(636107),
+    g = i(869006);
+function f(e) {
     let { widgetClipId: t, size: i } = e,
         a = Math.round(((0, p.Ib)(t) ?? 0) * 100),
         s = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
         d = 0 === a && !s;
     return (0, n.jsx)("div", {
-        className: l()(v.ring, v[i]),
+        className: l()(g.ring, g[i]),
         role: "progressbar",
-        "aria-label": h.intl.string(h.t.RFRuwZ),
+        "aria-label": h.intl.string(v.default.RFRuwZ),
         "aria-valuenow": d ? void 0 : a,
         children: d
             ? (0, n.jsx)(c.y, {
                   type: c.y.Type.SPINNING_CIRCLE_SIMPLE,
-                  className: v.spinner,
-                  itemClassName: v.spinnerArc,
+                  className: g.spinner,
+                  itemClassName: g.spinnerArc,
                   "aria-hidden": !0,
               })
             : (0, n.jsx)(m.a, {
@@ -36,8 +37,8 @@ function g(e) {
               }),
     });
 }
-var f = i(579460);
-function L(e) {
+var L = i(579460);
+function R(e) {
     let {
             item: t,
             ringSize: i,
@@ -48,16 +49,16 @@ function L(e) {
             className: h,
             modalKey: v,
         } = e,
-        L = a.useRef(null),
+        g = a.useRef(null),
         R = "uploading" === t.status,
-        y = l()(f.Gt, { [f.ob]: R }),
+        y = l()(L.Gt, { [L.ob]: R }),
         U = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
         [b, w] = a.useState(t),
         [k, A] = a.useState(!1);
     ((b.key !== t.key || b.status !== t.status) &&
         (w(t), A(!U && b.key === t.key && "uploading" === b.status && "pending" === t.status)),
         a.useEffect(() => {
-            let e = L.current;
+            let e = g.current;
             null != e && (e.muted = c);
         }, [c]));
     let I = (0, d.LA)(v ?? ""),
@@ -65,11 +66,11 @@ function L(e) {
         j = "uploading" === t.status ? void 0 : t.videoURL;
     return (
         a.useEffect(() => {
-            let e = L.current;
+            let e = g.current;
             null != e && (E && e.paused ? e.play().catch(() => {}) : E || e.paused || e.pause());
         }, [E, t.key, j]),
         a.useEffect(() => {
-            let e = L.current;
+            let e = g.current;
             if (null == p || null == e) return;
             let t = 0,
                 i = () => {
@@ -88,11 +89,11 @@ function L(e) {
             );
         }, [E, t.key, j, p]),
         (0, n.jsxs)("div", {
-            className: l()(f.$_, h),
+            className: l()(L.$_, h),
             children: [
                 "pending" === t.status && null != t.videoURL
                     ? (0, n.jsx)(u.A, {
-                          ref: L,
+                          ref: g,
                           src: t.videoURL,
                           poster: t.thumbnail,
                           muted: !0,
@@ -103,7 +104,7 @@ function L(e) {
                     : "saved" === t.status
                       ? null != t.videoURL
                           ? (0, n.jsx)(u.A, {
-                                ref: L,
+                                ref: g,
                                 src: t.videoURL,
                                 poster: t.thumbnailURL,
                                 crossOrigin: "anonymous",
@@ -120,10 +121,10 @@ function L(e) {
                     (0, n.jsx)("img", {
                         src: t.thumbnail,
                         alt: "",
-                        className: l()(f.Gt, f.ob, f.JO),
+                        className: l()(L.Gt, L.ob, L.JO),
                         onAnimationEnd: () => A(!1),
                     }),
-                R && (0, n.jsx)(g, { widgetClipId: t.key, size: i }),
+                R && (0, n.jsx)(f, { widgetClipId: t.key, size: i }),
             ],
         })
     );

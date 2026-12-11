@@ -56,7 +56,10 @@ n.d(
                 R = l.useCallback(
                     (e, n, l, i) => {
                         if ((0, h.LS)(e) && !I) return;
-                        if ((0, m.do)(k, e)) return void _();
+                        if ((0, m.do)(k, e)) {
+                            null == s && _();
+                            return;
+                        }
                         if (null != s && !E) return s(e, l);
                         let r = (0, m.Ir)(k, e, t, !1);
                         if (null != s && E && r) s(e, l);
@@ -77,7 +80,7 @@ n.d(
                     },
                     [A, k, t, C, j, T, s, E, I, _],
                 ),
-                O = l.useCallback(
+                P = l.useCallback(
                     (e, t) => {
                         switch (e.item.type) {
                             case f.uq.SOUND:
@@ -92,7 +95,7 @@ n.d(
                 analyticsLocations: b,
                 analyticsLocation: N,
                 currentUser: k,
-                handleSelectItem: O,
+                handleSelectItem: P,
                 openPremiumUpsellForSound: _,
             };
         },
