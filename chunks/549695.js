@@ -894,7 +894,7 @@ function ti(e) {
                                             case er.Cx.DEFAULTS:
                                                 return ej.intl.string(ej.t.Rtvk9X);
                                             case er.Cx.NITRO_PREMIUM:
-                                                return ej.intl.string(ew.default.Nws1CD);
+                                                return ej.intl.string(ew.default.zzXrvT);
                                             case er.Cx.SEARCH:
                                                 return ej.intl.string(ej.t["zkoeq/"]);
                                             case er.Cx.TOP_SOUNDS:

@@ -97,7 +97,7 @@ function eg(e) {
         case C.Cx.DEFAULTS:
             return em.intl.string(em.t.Rtvk9X);
         case C.Cx.NITRO_PREMIUM:
-            return em.intl.string(ep.default.Nws1CD);
+            return em.intl.string(ep.default.zzXrvT);
         case C.Cx.SEARCH:
             return em.intl.string(ef.default.bGjkAy);
     }

@@ -105,7 +105,7 @@ function F(e, t, n) {
                 V,
                 {
                     icon: m.NitroWheelIcon,
-                    "aria-label": P.intl.string(O.default.Nws1CD),
+                    "aria-label": P.intl.string(O.default.zzXrvT),
                     isNitroSoundsHighlighted: o,
                     onClick: t,
                     isSelected: i,
@@ -154,7 +154,7 @@ function W(e) {
                       case k.Cx.DEFAULTS:
                           return P.intl.string(P.t.Rtvk9X);
                       case k.Cx.NITRO_PREMIUM:
-                          return P.intl.string(O.default.Nws1CD);
+                          return P.intl.string(O.default.zzXrvT);
                       case k.Cx.TOP_SOUNDS:
                           return P.intl.formatToPlainString(P.t.GXs41w, { guildName: e.categoryInfo.guild.name });
                   }
