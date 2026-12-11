@@ -1,16 +1,22 @@
-var i = n(627363),
-    r = n(587895);
-let a = new Set(),
-    s = null;
-function l() {
-    s = null;
-    let e = [...a];
-    a.clear();
+var i = n(73153),
+    r = n(627363),
+    a = n(587895);
+let s = new Set(),
+    l = null;
+function o(e) {
+    return !a.A.isHydrated(e) && !a.A.isFetchingApplication(e) && !a.A.didFetchingApplicationFail(e);
+}
+function d() {
+    l = null;
+    let e = [...s].filter(o);
+    s.clear();
     for (let t = 0; t < e.length; t += 50)
         !(async function (e) {
             try {
-                await i.Ay.fetchApplications(e, !1);
-            } catch {}
+                await r.Ay.fetchApplications(e, !1);
+            } catch {
+                i.h.dispatch({ type: "APPLICATIONS_FETCH_FAIL", applicationIds: e, isTransient: !0 });
+            }
         })(e.slice(t, t + 50));
 }
 n.d(
@@ -18,11 +24,7 @@ n.d(
     {},
     {
         A: function (e) {
-            null == e ||
-                r.A.isHydrated(e) ||
-                r.A.isFetchingApplication(e) ||
-                r.A.didFetchingApplicationFail(e) ||
-                (a.add(e), (s ??= setTimeout(l, 0)));
+            null != e && o(e) && (s.add(e), (l ??= setTimeout(d, 0)));
         },
     },
 );
