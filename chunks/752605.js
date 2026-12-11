@@ -1,13 +1,13 @@
-n.d(t, { A: () => w });
+n.d(t, { A: () => P });
 var l = n(582128),
     i = n(71393),
     r = n(260498),
     a = n(426035),
     u = n(959508),
-    s = n(505807),
-    o = n(29790),
-    d = n(722701),
-    c = n(984782),
+    o = n(505807),
+    s = n(29790),
+    c = n(722701),
+    d = n(984782),
     p = n(381991),
     f = n(134431),
     v = n(738604),
@@ -19,26 +19,26 @@ var h = n(477900),
     y = n(192308);
 let A = "conjure-publish";
 function C(e, t) {
-    return !0 === t.busy || (0, v.t8)(e) || d.A.isProjectPublishing(e);
+    return !0 === t.busy || (0, v.t8)(e) || c.A.isProjectPublishing(e);
 }
-function w(e, t, w) {
+function P(e, t, P) {
     let _ = l.useContext(v.bI),
-        b = w ?? _;
+        w = P ?? _;
     return l.useCallback(
         (l) => {
             null == e ||
                 null == t ||
-                null == b ||
+                null == w ||
                 t.disabled ||
                 (async function (e, t, l) {
-                    let w = { projectId: e, publishOptions: l, entryPoint: t },
+                    let P = { projectId: e, publishOptions: l, entryPoint: t },
                         _ = C(e, l)
                             ? "not_listed"
                             : await (async function (e) {
                                   let { projectId: t } = e;
                                   if ((0, g.EC)(t)) return ((0, g.GC)(), "shown");
                                   if (m(t)) return "cancelled";
-                                  if (null == r.Ay.getProject(t) || !(0, f.SB)(d.A.getPublishStatus(t)))
+                                  if (null == r.Ay.getProject(t) || !(0, f.SB)(c.A.getPublishStatus(t)))
                                       return "not_listed";
                                   let n = (0, g.aC)(t);
                                   (0, g.Rr)(t, !0);
@@ -50,23 +50,23 @@ function w(e, t, w) {
                                   } finally {
                                       (0, g.Rr)(t, !1);
                                   }
-                              })(w);
+                              })(P);
                     if ("shown" !== _ && "cancelled" !== _) {
                         if (
                             (function (e, t) {
                                 let n = r.Ay.getProject(e);
                                 if (null == n || C(e, t)) return !1;
-                                let l = d.A.getPublishStatus(e),
+                                let l = c.A.getPublishStatus(e),
                                     p = (0, a.P8)(
                                         n,
                                         null == n.guild_id ? null : i.A.getGuild(n.guild_id),
                                         r.Ay.getIntegrationStatus(e),
                                     );
                                 return (
-                                    null != (0, c.a1)(n, l, p) ||
+                                    null != (0, d.a1)(n, l, p) ||
                                     (l?.safetyHold !== !0 &&
-                                        ((0, o.oH)(l?.views) ||
-                                            (0, s.T)(l?.views, u.A.getPending(e), {
+                                        ((0, s.oH)(l?.views) ||
+                                            (0, o.T)(l?.views, u.A.getPending(e), {
                                                 personal: "user" === n.install_scope,
                                             })))
                                 );
@@ -90,10 +90,10 @@ function w(e, t, w) {
                                         n.e(788064),
                                         n.e(459506),
                                         n.e(801342),
-                                        n.e(119956),
-                                        n.e(301323),
-                                    ]).then(n.bind(n, 837638));
-                                    return (n) => (0, h.jsx)(e, { ...n, ...w, savingRef: t });
+                                        n.e(425420),
+                                        n.e(986805),
+                                    ]).then(n.bind(n, 723220));
+                                    return (n) => (0, h.jsx)(e, { ...n, ...P, savingRef: t });
                                 },
                                 {
                                     modalKey: A,
@@ -112,8 +112,8 @@ function w(e, t, w) {
                             }
                         })(e, t, l);
                     }
-                })(e, l, b);
+                })(e, l, w);
         },
-        [e, t, b],
+        [e, t, w],
     );
 }
