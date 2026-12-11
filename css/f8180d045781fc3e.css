@@ -1,10 +1,30 @@
 .field_SP2x0M {
     color: var(--text-overlay-light);
+    margin-block: calc((var(--control-input-height-sm) - var(--control-input-height-md))/2);
     min-width: 0
 }
 
 .field_SP2x0M:has(input:focus) {
     --input-background-default: var(--background-surface-highest)
+}
+
+.field_SP2x0M input {
+    padding-inline-end: calc(var(--space-8) + 16px + var(--space-4))
+}
+
+.clearButton_SP2x0M {
+    color: var(--icon-subtle);
+    cursor: pointer;
+    display: flex;
+    inset-inline-end: var(--space-8);
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 1
+}
+
+.clearButton_SP2x0M:hover {
+    color: var(--icon-strong)
 }
 
 .titleRow_SP2x0M {
@@ -23,7 +43,7 @@
     gap: 1px
 }
 
-.editableRow_SP2x0M:hover {
+.field_SP2x0M:hover .editableRow_SP2x0M {
     text-decoration: underline
 }
 
@@ -395,4 +415,4 @@
     }
 }
 
-/*# sourceMappingURL=8e04def06857e398.css.map*/
+/*# sourceMappingURL=f8180d045781fc3e.css.map*/
