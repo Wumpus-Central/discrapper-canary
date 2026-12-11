@@ -7,7 +7,7 @@ var l = n(626551),
     o = n(611599),
     u = n(1145),
     c = n(98424),
-    d = n(980045),
+    d = n(768947),
     h = n(280164),
     f = n(927813),
     m = n(856383),
@@ -214,8 +214,8 @@ function T(e, t) {
                             let i,
                                 r = (0, d.py)(t);
                             if (null == r) return null;
-                            let s = c.m.getConfig({ location: "syntax_highlighting_editor" }),
-                                o = (0, c.j)(r, s),
+                            let s = c.mC.getConfig({ location: "syntax_highlighting_editor" }),
+                                o = (0, c.js)(r, s),
                                 u = (0, h.F0)(r, o),
                                 f = (0, h.Hv)(r, o);
                             if (null == f) return (l?.(r, u), null);
@@ -228,7 +228,7 @@ function T(e, t) {
                             }
                             if (R.has(p)) return null;
                             try {
-                                let t = (0, h.jL)(u, "editor", () =>
+                                let t = (0, c.jL)(u, "editor", () =>
                                     "v1" !== u || (0, d.VB)(e) ? f.highlightToSpans(e) : null,
                                 );
                                 if (null == t) return (_.set(p, null), null);
