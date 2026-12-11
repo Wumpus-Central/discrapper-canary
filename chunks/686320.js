@@ -1,18 +1,18 @@
-var c = t(95635),
+var c = t(663341),
     n = t(405433),
-    o = t(111994),
-    s = t(146587);
+    s = t(111994),
+    l = t(146587);
 t.d(
     i,
     {},
     {
         $: function (e) {
             switch (e) {
-                case o.qh.UPLOAD:
-                    return { label: s.intl.string(s.t.rI0i0a), icon: c.UploadIcon };
-                case o.qh.SHARE:
+                case s.qh.UPLOAD:
+                    return { label: l.intl.string(l.t.Ngilpj), icon: c.PlusLargeIcon };
+                case s.qh.SHARE:
                 case void 0:
-                    return { label: s.intl.string(s.t.RDE0Sc), icon: n.ShareIcon };
+                    return { label: l.intl.string(l.t.RDE0Sc), icon: n.ShareIcon };
             }
         },
     },
