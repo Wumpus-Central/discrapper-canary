@@ -457,7 +457,7 @@ let I = (0, c.Fe)({
             n.e(368530),
             n.e(275859),
             n.e(527687),
-            n.e(312071),
+            n.e(788725),
             n.e(697367),
             n.e(127659),
             n.e(42834),
@@ -504,7 +504,7 @@ n.d(
                 } = e,
                 { analyticsLocations: C } = (0, d.Ay)(o.A.NOTIFICATION_CENTER),
                 [O, R] = r.useState(!1),
-                [y, L] = [
+                [L, y] = [
                     (0, a.bG)([A.A], () => A.A.settings.inbox?.currentTab ?? s.Y2.UNREADS),
                     r.useCallback((e) => {
                         E.wc.updateAsync(
@@ -528,15 +528,15 @@ n.d(
                             E.Sb.INFREQUENT_USER_ACTION,
                         );
                     }, [])),
-                    { showTutorial: !t && y === s.Y2.UNREADS, setSeenTutorial: n }),
+                    { showTutorial: !t && L === s.Y2.UNREADS, setSeenTutorial: n }),
                 v = r.useCallback(() => {
                     (R(!1), O && u?.());
                 }, [u, O]),
                 P = r.useCallback(
                     (e) => {
-                        (R(!O), null != e && "number" == typeof e && L(e), O ? u?.() : c?.());
+                        (R(!O), null != e && "number" == typeof e && y(e), O ? u?.() : c?.());
                     },
-                    [u, c, O, L],
+                    [u, c, O, y],
                 );
             r.useEffect(
                 () => (
@@ -549,7 +549,7 @@ n.d(
             );
             let M = (0, a.bG)([_.A], () => _.A.hasOverdueReminder(), []);
             r.useEffect(() => {
-                (y === s.Y2.GAME_INVITES || y === s.Y2.FOR_YOU) && L(s.Y2.UNREADS);
+                (L === s.Y2.GAME_INVITES || L === s.Y2.FOR_YOU) && y(s.Y2.UNREADS);
             });
             let U = r.useCallback(
                 (e) => {
@@ -570,8 +570,8 @@ n.d(
                     renderPopout: function () {
                         return (0, i.jsx)(I, {
                             dialogClassName: N,
-                            tab: y,
-                            setTab: L,
+                            tab: L,
+                            setTab: y,
                             closePopout: v,
                             handleMentionsJump: U,
                             showTutorial: b,

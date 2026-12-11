@@ -1815,7 +1815,7 @@ let lu = (0, h.E2)(f.X.APPEARANCE_TYPING_INDICATOR, {
         useSubtitle: () =>
             V.intl.format(i5.default.k6c2yP, { helpCenterUrl: ev.A.getArticleURL(_.MVz.CUSTOM_TYPING_INDICATOR) }),
         usePersistentBadge: () => ({ badgeType: S.Xi.BETA }),
-        usePredicate: () => (0, n1.o)("TypingIndicatorCategory"),
+        usePredicate: () => (0, n1.GZ)("TypingIndicatorCategory"),
         buildLayout: () => [lu],
     }),
     ld = (0, h.t_)(f.X.APPEARANCE_PANEL, {

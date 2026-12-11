@@ -5136,18 +5136,6 @@
   },
   {
     "kind": "user",
-    "name": "2026-11-cti-desktop-viewer",
-    "defaultConfig": false,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": true
-    }
-  },
-  {
-    "kind": "user",
     "name": "2026-11-cti-new-presets",
     "defaultConfig": {
       "enabled": false
@@ -6236,7 +6224,8 @@
     "kind": "user",
     "name": "2026-12-custom-typing-indicator-desktop",
     "defaultConfig": {
-      "enabled": false
+      "canSet": false,
+      "canView": false
     },
     "variations": {
       "0": {
@@ -6244,7 +6233,12 @@
         "variant": 0
       },
       "1": {
-        "enabled": true
+        "canSet": true,
+        "canView": true
+      },
+      "2": {
+        "canSet": false,
+        "canView": true
       }
     }
   },
