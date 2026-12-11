@@ -1,7 +1,7 @@
 .mosaic_p87Rny {
     --custom-clips-mosaic-height: 96px;
     --custom-clips-mosaic-stack-width: 78px;
-    --custom-clips-mosaic-single-height: 52px;
+    --custom-clips-mosaic-single-height: 48px;
     display: flex;
     gap: var(--space-8);
     height: var(--custom-clips-mosaic-height)
@@ -19,7 +19,7 @@
 }
 
 .tile_p87Rny:after {
-    border: 1px solid var(--border-muted);
+    border: 1px solid var(--border-subtle);
     border-radius: inherit;
     content: "";
     inset: 0;
@@ -67,16 +67,16 @@
 }
 
 .tile_p87Rny .featureOverlayContent_p87Rny {
-    padding-bottom: var(--space-4);
-    padding-inline-end: var(--space-4);
+    padding-bottom: var(--space-6);
+    padding-inline-end: var(--space-6);
     padding-top: 0;
-    padding-inline-start: var(--space-8)
+    padding-inline-start: var(--space-6)
 }
 
 .featureFooter_p87Rny {
     align-items: center;
     display: flex;
-    gap: var(--space-8);
+    gap: var(--space-4);
     min-width: 0
 }
 
@@ -84,28 +84,23 @@
     min-width: 0
 }
 
-.playButton_p87Rny {
-    align-items: center;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    background: rgba(48, 48, 48, .4);
-    border-radius: 50%;
-    color: var(--text-overlay-light);
+.playGlyph_p87Rny {
+    color: var(--icon-overlay-light);
+    flex-shrink: 0
+}
+
+.cornerPlay_p87Rny {
+    align-items: flex-end;
+    background: linear-gradient(45deg, rgba(0, 0, 0, .7), transparent 50%);
     display: flex;
-    flex-shrink: 0;
-    height: 20px;
-    justify-content: center;
-    width: 20px
-}
-
-.featurePlayButton_p87Rny {
-    margin-inline-start: auto
-}
-
-.cornerPlayButton_p87Rny {
-    inset-block-end: var(--space-4);
-    inset-inline-end: var(--space-4);
+    inset: 0;
+    padding: var(--space-6);
+    pointer-events: none;
     position: absolute
+}
+
+.cornerPlay_p87Rny:dir(rtl) {
+    background: linear-gradient(-45deg, rgba(0, 0, 0, .7), transparent 50%)
 }
 
 .container_cNq9YB {
@@ -220,4 +215,4 @@
     color: var(--neutral-9)
 }
 
-/*# sourceMappingURL=330855.44101198db8f3279.css.map*/
+/*# sourceMappingURL=330855.55037858a6f24dee.css.map*/

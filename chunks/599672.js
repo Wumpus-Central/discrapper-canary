@@ -10,7 +10,6 @@ p.exports = {
     W_: "featureOverlayContent_p87Rny",
     E4: "featureFooter_p87Rny",
     rd: "featureTitle_p87Rny",
-    Rr: "playButton_p87Rny",
-    l9: "featurePlayButton_p87Rny",
-    Or: "cornerPlayButton_p87Rny",
+    r: "playGlyph_p87Rny",
+    yL: "cornerPlay_p87Rny",
 };
