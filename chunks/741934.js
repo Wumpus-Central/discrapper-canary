@@ -1,90 +1,118 @@
-a.d(t, { A: () => R });
-var s = a(477900),
-    i = a(582128),
+a.d(t, { A: () => f });
+var i = a(477900),
+    s = a(582128),
     n = a(503698),
-    l = a.n(n),
-    r = a(855986),
+    r = a.n(n),
+    l = a(855986),
     u = a(192308),
     d = a(775602),
     o = a(607470),
     c = a(289873),
-    p = a(590251),
-    m = a(219222),
+    m = a(590251),
+    p = a(219222),
     h = a(146587),
     g = a(869006);
 function v(e) {
     let { widgetClipId: t, size: a } = e,
-        i = Math.round(((0, m.Ib)(t) ?? 0) * 100),
-        n = (0, r.bG)([d.Ay], () => d.Ay.useReducedMotion),
-        u = 0 === i && !n;
-    return (0, s.jsx)("div", {
-        className: l()(g.ring, g[a]),
+        s = Math.round(((0, p.Ib)(t) ?? 0) * 100),
+        n = (0, l.bG)([d.Ay], () => d.Ay.useReducedMotion),
+        u = 0 === s && !n;
+    return (0, i.jsx)("div", {
+        className: r()(g.ring, g[a]),
         role: "progressbar",
         "aria-label": h.intl.string(h.t.RFRuwZ),
-        "aria-valuenow": u ? void 0 : i,
+        "aria-valuenow": u ? void 0 : s,
         children: u
-            ? (0, s.jsx)(c.y, {
+            ? (0, i.jsx)(c.y, {
                   type: c.y.Type.SPINNING_CIRCLE_SIMPLE,
                   className: g.spinner,
                   itemClassName: g.spinnerArc,
                   "aria-hidden": !0,
               })
-            : (0, s.jsx)(p.a, {
-                  percent: i,
-                  strokeSize: p.a.StrokeSizes.MEDIUM,
+            : (0, i.jsx)(m.a, {
+                  percent: s,
+                  strokeSize: m.a.StrokeSizes.MEDIUM,
                   colorOverride: "var(--icon-overlay-light)",
               }),
     });
 }
 var y = a(579460);
-function R(e) {
-    let { item: t, ringSize: a, isPlaying: n = !1, isMuted: c = !0, onEnded: p, className: m, modalKey: h } = e,
-        g = i.useRef(null),
-        R = "uploading" === t.status,
-        b = l()(y.Gt, { [y.ob]: R }),
-        I = (0, r.bG)([d.Ay], () => d.Ay.useReducedMotion),
-        [f, L] = i.useState(t),
-        [_, k] = i.useState(!1);
-    ((f.key !== t.key || f.status !== t.status) &&
-        (L(t), k(!I && f.key === t.key && "uploading" === f.status && "pending" === t.status)),
-        i.useEffect(() => {
-            let e = g.current;
+function f(e) {
+    let {
+            item: t,
+            ringSize: a,
+            isPlaying: n = !1,
+            isMuted: c = !0,
+            onEnded: m,
+            onProgress: p,
+            className: h,
+            modalKey: g,
+        } = e,
+        f = s.useRef(null),
+        b = "uploading" === t.status,
+        L = r()(y.Gt, { [y.ob]: b }),
+        R = (0, l.bG)([d.Ay], () => d.Ay.useReducedMotion),
+        [k, I] = s.useState(t),
+        [A, E] = s.useState(!1);
+    ((k.key !== t.key || k.status !== t.status) &&
+        (I(t), E(!R && k.key === t.key && "uploading" === k.status && "pending" === t.status)),
+        s.useEffect(() => {
+            let e = f.current;
             null != e && (e.muted = c);
         }, [c]));
-    let w = (0, u.LA)(h ?? ""),
-        U = n && (null == h || w);
+    let _ = (0, u.LA)(g ?? ""),
+        w = n && (null == g || _);
     return (
-        i.useEffect(() => {
-            let e = g.current;
-            null != e && (U && e.paused ? e.play().catch(() => {}) : U || e.paused || e.pause());
-        }, [U, t.key]),
-        (0, s.jsxs)("div", {
-            className: l()(y.$_, m),
+        s.useEffect(() => {
+            let e = f.current;
+            null != e && (w && e.paused ? e.play().catch(() => {}) : w || e.paused || e.pause());
+        }, [w, t.key]),
+        s.useEffect(() => {
+            let e = f.current;
+            if (null == p || null == e) return;
+            let t = 0,
+                a = () => {
+                    let { duration: t, currentTime: a } = e;
+                    Number.isFinite(t) && !(t <= 0) && p(Math.min(1, a / Math.max(t - 0.5, t / 2)));
+                },
+                i = () => {
+                    (a(), (t = requestAnimationFrame(i)));
+                };
+            return (
+                p(0),
+                w ? (t = requestAnimationFrame(i)) : (a(), e.addEventListener("seeked", a)),
+                () => {
+                    (cancelAnimationFrame(t), e.removeEventListener("seeked", a));
+                }
+            );
+        }, [w, t.key, p]),
+        (0, i.jsxs)("div", {
+            className: r()(y.$_, h),
             children: [
                 "saved" === t.status
                     ? null != t.videoURL
-                        ? (0, s.jsx)(o.A, {
-                              ref: g,
+                        ? (0, i.jsx)(o.A, {
+                              ref: f,
                               src: t.videoURL,
                               poster: t.thumbnailURL,
                               crossOrigin: "anonymous",
                               preload: "none",
                               muted: !0,
-                              loop: null == p,
-                              onEnded: p,
-                              className: b,
+                              loop: null == m,
+                              onEnded: m,
+                              className: L,
                           })
                         : null
-                    : (0, s.jsx)("img", { src: t.thumbnail, alt: "", className: b, loading: "lazy" }),
-                _ &&
+                    : (0, i.jsx)("img", { src: t.thumbnail, alt: "", className: L, loading: "lazy" }),
+                A &&
                     "pending" === t.status &&
-                    (0, s.jsx)("img", {
+                    (0, i.jsx)("img", {
                         src: t.thumbnail,
                         alt: "",
-                        className: l()(y.Gt, y.ob, y.JO),
-                        onAnimationEnd: () => k(!1),
+                        className: r()(y.Gt, y.ob, y.JO),
+                        onAnimationEnd: () => E(!1),
                     }),
-                R && (0, s.jsx)(v, { widgetClipId: t.key, size: a }),
+                b && (0, i.jsx)(v, { widgetClipId: t.key, size: a }),
             ],
         })
     );
