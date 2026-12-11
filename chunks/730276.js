@@ -6341,7 +6341,7 @@ function or(e) {
               children: [
                   (0, a.jsxs)(eS.D, {
                       className: null != n && "" !== n ? os.AO : os.Iq,
-                      "aria-label": eO.intl.string(eO.t.pJObYI),
+                      "aria-label": h,
                       onClick: d,
                       children: [
                           (0, a.jsx)(oi.A, { sticker: c, size: 24 }),
