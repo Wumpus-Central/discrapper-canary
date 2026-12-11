@@ -3,8 +3,8 @@ var r = n(477900),
     i = n(156150),
     l = n(323889),
     u = n(855986),
-    a = n(717421),
-    o = n(663417),
+    a = n(663417),
+    o = n(717421),
     c = n(858899),
     d = n(59520),
     f = n(157695),
@@ -197,23 +197,23 @@ n.d(
         },
         Xf: function (e) {
             let { useReducedMotion: t, className: n } = e,
-                [l, u] = (0, a.z)(() => ({})),
-                c = s.useRef(!1),
-                d = (0, i.animated)(o.RefreshIcon);
+                l = s.useMemo(() => (0, i.animated)(a.RefreshIcon), []),
+                [u, c] = (0, o.z)(() => ({})),
+                d = s.useRef(!1);
             return {
-                render: () => (0, r.jsx)(d, { className: n, style: t ? void 0 : l, color: "currentColor", size: "xs" }),
+                render: () => (0, r.jsx)(l, { className: n, style: t ? void 0 : u, color: "currentColor", size: "xs" }),
                 startAnimation: function (e) {
-                    ((c.current = !0),
-                        u({
+                    ((d.current = !0),
+                        c({
                             from: { rotate: "0deg" },
                             to: { rotate: "360deg" },
                             config: { tension: 750, mass: 5, friction: 100 },
-                            loop: () => e ?? c.current,
+                            loop: () => e ?? d.current,
                             immediate: t,
                         }));
                 },
                 stopAnimation: () => {
-                    c.current = !1;
+                    d.current = !1;
                 },
             };
         },
