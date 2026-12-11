@@ -54,7 +54,7 @@ function S() {
                                 this._frameService.redirect(
                                     ((t = f.Gg3.BRAINTREE.KEY.startsWith("production_")
                                         ? "https://www.paypal.com"
-                                        : "https://sandbox.paypal.com"),
+                                        : "https://www.sandbox.paypal.com"),
                                     `${t}/agreements/approve?nolegacy=1&ba_token=${n}`),
                                 );
                             })
