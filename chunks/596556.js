@@ -4,7 +4,7 @@
     ensureConnection: () => ed,
     fu: () => e_,
     P6: () => eg,
-    y5: () => eT,
+    y5: () => em,
     dv: () => eu,
     Wx: () => ec,
     r2: () => eh,
@@ -27,8 +27,8 @@ var r = n(158390),
     f = n(788493),
     g = n(821759),
     E = n(223347),
-    m = n(378749),
-    T = n(392739),
+    T = n(378749),
+    m = n(392739),
     C = n(463660),
     S = n(260498),
     y = n(51906),
@@ -89,9 +89,9 @@ class P {
     }
 }
 var I = n(736553),
-    D = n(382541);
+    J = n(382541);
 n(205816);
-let J = {
+let D = {
     app_build_request: !0,
     app_profile_updated: !0,
     assistant_delta: !0,
@@ -167,18 +167,18 @@ let G = new Map(),
 function $(e, t) {
     s.h.dispatch({ type: "CONJURE_CHAT_CONN_STATE", projectId: e, connState: t });
 }
-function K(e) {
+function F(e) {
     return `optimistic:${e}`;
 }
-let F = new Map();
+let K = new Map();
 function V(e, t) {
     let { content: n, nonce: r, attachments: l } = t;
-    (F.set(r, a.default.getCurrentUser()?.id),
+    (K.set(r, a.default.getCurrentUser()?.id),
         s.h.dispatch({
             type: "CONJURE_CHAT_MESSAGE_APPEND",
             projectId: e,
             content: n,
-            id: K(r),
+            id: F(r),
             userId: a.default.getCurrentUser()?.id,
             timestamp: new Date().toISOString(),
             attachments: l,
@@ -277,7 +277,7 @@ function et(e, t) {
     (0, O.yv)(e),
     (0, R.BC)(e, "Connection closed before the draft arrived"),
     (0, R.Nc)(e),
-    (0, T.RP)(e),
+    (0, m.RP)(e),
     t.disposed)
         ? $(e, "closed")
         : t.helloSeen
@@ -312,6 +312,7 @@ function en(e) {
                 accessRefusedUserId: null,
                 builderAnnounced: !1,
                 builderClosedSupported: !1,
+                turnReleaseSupported: !1,
             }),
             G.set(e, t),
             (0, M.Sm)(e, t.ws),
@@ -328,10 +329,11 @@ function en(e) {
     let l = t;
     ((l.pendingEvents = []),
         (l.helloSeen = !1),
-        (l.builderAnnounced = em.has(e)),
+        (l.builderAnnounced = eT.has(e)),
         Y.delete(e),
         (l.debugOnDemand = !1),
         (l.builderClosedSupported = !1),
+        (l.turnReleaseSupported = !1),
         (l.runningTurnId = void 0),
         l.endedTurnIds.clear(),
         (l.disposed = !1),
@@ -339,10 +341,10 @@ function en(e) {
         l.heartbeat.stop(),
         $(e, "connecting"),
         (async function (e, t) {
-            (t.ws.close(), t.helloSeen && (0, D.$Y)(e));
+            (t.ws.close(), t.helloSeen && (0, J.$Y)(e));
             let n = a.default.getCurrentUser()?.id ?? null;
             try {
-                let { ticket: n, baseUrl: r } = await (0, D.dv)(e);
+                let { ticket: n, baseUrl: r } = await (0, J.dv)(e);
                 if (t.disposed) return;
                 t.ws.open({
                     url: r,
@@ -368,13 +370,14 @@ function en(e) {
                                         ((n.helloSeen = !0),
                                             (n.debugOnDemand = !0 === r.debug_on_demand),
                                             (n.builderClosedSupported = !0 === r.builder_closed),
+                                            (n.turnReleaseSupported = !0 === r.turn_released),
                                             n.backoff.succeed(),
                                             !0 === r.heartbeat && n.heartbeat.start(),
-                                            em.has(t) ? eC(n) : eS(n));
+                                            eT.has(t) ? eC(n) : eS(n));
                                         return;
                                     case "preview_bot_ready":
                                         (s.h.dispatch({ type: "CONJURE_PREVIEW_BOT_READY", projectId: t }),
-                                            r.checked && (0, m.g)(t));
+                                            r.checked && (0, T.g)(t));
                                         return;
                                     case "history": {
                                         let l = (r.messages ?? []).slice();
@@ -386,6 +389,15 @@ function en(e) {
                                             degraded: !0 === r.degraded,
                                         }),
                                             void 0 !== r.active_turn_id && ee(t, n, r.active_turn_id),
+                                            n.turnReleaseSupported &&
+                                                null != r.active_turn_id &&
+                                                !0 !== r.active_turn_stopped &&
+                                                s.h.dispatch({
+                                                    type: "CONJURE_CHAT_TURN_FINISHING",
+                                                    projectId: t,
+                                                    turnId: r.active_turn_id,
+                                                    replayed: !0,
+                                                }),
                                             ef.delete(t));
                                         let i = n.pendingEvents;
                                         for (let r of ((n.pendingEvents = []), $(t, "open"), i)) e(t, n, r);
@@ -423,18 +435,18 @@ function en(e) {
                                     case "user_message":
                                         let i, a, o;
                                         ((a =
-                                            (i = null != r.nonce && F.has(r.nonce)) && null != r.nonce
-                                                ? F.get(r.nonce)
+                                            (i = null != r.nonce && K.has(r.nonce)) && null != r.nonce
+                                                ? K.get(r.nonce)
                                                 : void 0),
                                             (o = i && (null == a || null == r.user_id || a === r.user_id)) &&
                                                 null != r.nonce &&
-                                                F.delete(r.nonce),
+                                                K.delete(r.nonce),
                                             s.h.dispatch({
                                                 type: "CONJURE_CHAT_MESSAGE_APPEND",
                                                 projectId: t,
                                                 content: r.content,
                                                 id: r.id,
-                                                ...(o && null != r.nonce ? { optimisticId: K(r.nonce) } : {}),
+                                                ...(o && null != r.nonce ? { optimisticId: F(r.nonce) } : {}),
                                                 userId: r.user_id,
                                                 timestamp: r.ts,
                                                 attachments: r.attachments,
@@ -467,10 +479,22 @@ function en(e) {
                                                 return;
                                             }
                                             let r = Q[e.kind];
-                                            null != r ? r(e, t) : Object.hasOwn(J, e.kind) && (0, u.OA)(n, e);
+                                            null != r ? r(e, t) : Object.hasOwn(D, e.kind) && (0, u.OA)(n, e);
                                         })(r, l);
                                         let e = r.turn_id;
-                                        if (void 0 === n.runningTurnId || null == e) return;
+                                        if (
+                                            ("turn_result" === r.kind &&
+                                                "cancelled" !== r.result &&
+                                                null != e &&
+                                                n.turnReleaseSupported &&
+                                                s.h.dispatch({
+                                                    type: "CONJURE_CHAT_TURN_FINISHING",
+                                                    projectId: t,
+                                                    turnId: e,
+                                                }),
+                                            void 0 === n.runningTurnId || null == e)
+                                        )
+                                            return;
                                         "turn_result" === r.kind
                                             ? (n.endedTurnIds.add(e), e === n.runningTurnId && ee(t, n, null))
                                             : e === n.runningTurnId || n.endedTurnIds.has(e) || ee(t, n, e);
@@ -548,7 +572,7 @@ function ea(e) {
         (t = e),
         ef.delete(t),
         b.A.releasePreviewControl(e),
-        (0, T.RP)(e),
+        (0, m.RP)(e),
         Y.delete(e),
         $(e, "closed"),
         !0)
@@ -613,11 +637,11 @@ function ec(e, t, n) {
     let r = (0, i.m)();
     return (
         V(e, { content: t.trim(), nonce: r, attachments: null != n && n.length > 0 ? n : void 0 }),
-        { nonce: r, messageKey: K(r) }
+        { nonce: r, messageKey: F(r) }
     );
 }
 function ep(e, t) {
-    (F.delete(t), s.h.dispatch({ type: "CONJURE_CHAT_MESSAGE_CANCELLED", projectId: e, id: K(t), withdrawn: !0 }));
+    (K.delete(t), s.h.dispatch({ type: "CONJURE_CHAT_MESSAGE_CANCELLED", projectId: e, id: F(t), withdrawn: !0 }));
 }
 function e_(e) {
     let t = G.get(e);
@@ -644,15 +668,15 @@ function eg(e) {
     return null != n && "open" === B.get(e) && (ef.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
 let eE = null,
-    em = new Map();
-function eT(e) {
-    (em.set(e, (em.get(e) ?? 0) + 1), ed(e));
+    eT = new Map();
+function em(e) {
+    (eT.set(e, (eT.get(e) ?? 0) + 1), ed(e));
     let t = G.get(e);
     return (
         t?.helloSeen === !0 && eC(t),
         () => {
-            let t = (em.get(e) ?? 1) - 1;
-            t > 0 ? em.set(e, t) : em.delete(e);
+            let t = (eT.get(e) ?? 1) - 1;
+            t > 0 ? eT.set(e, t) : eT.delete(e);
             let n = G.get(e);
             null != n && ((n.lastUsedAt = Date.now()), t <= 0 && eS(n));
         }
@@ -681,7 +705,7 @@ function eS(e) {
 function ey() {
     let e = Date.now();
     for (let [t, n] of Array.from(G))
-        em.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, R.JP)(t) || d.A.isThinking(t)
+        eT.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, R.JP)(t) || d.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && ea(t);
     0 === G.size && null != eE && (clearInterval(eE), (eE = null));
@@ -736,6 +760,6 @@ let eO = new eR(s.h, {
     LOGOUT: function () {
         if (((0, k.j_)(), 0 === G.size)) return !1;
         for (let e of Array.from(G.keys())) ea(e);
-        (F.clear(), (0, k.j_)());
+        (K.clear(), (0, k.j_)());
     },
 });

@@ -99,6 +99,10 @@ n.d(
                 let { projectId: n } = t;
                 r.h.dispatch({ type: "CONJURE_TURN_NOTIFICATION", projectId: n, body: e.summary, nonce: e.nonce });
             },
+            turn_released(e, t) {
+                let { projectId: n } = t;
+                r.h.dispatch({ type: "CONJURE_CHAT_TURN_RELEASED", projectId: n, turnId: e.turn_id });
+            },
             provisional_todo(e, t) {
                 let { projectId: n } = t;
                 r.h.dispatch({ type: "CONJURE_CHAT_PROVISIONAL_TODO", projectId: n, turnId: e.turn_id, text: e.text });
