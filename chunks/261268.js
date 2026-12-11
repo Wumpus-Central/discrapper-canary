@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => ex, aW: () => ev, rj: () => eC }), n(321073));
+(n.d(t, { Ay: () => eT, aW: () => ex, rj: () => ej }), n(321073));
 var i = n(477900),
     l = n(582128),
     a = n(503698),
@@ -12,7 +12,7 @@ var i = n(477900),
     g = n(73153),
     I = n(129230),
     f = n(652215);
-let A = {
+let p = {
     dismissForApplicationId(e) {
         (g.h.dispatch({ type: "ACTIVITY_INVITE_EDUCATION_DISMISS", key: e, value: !0 }),
             I.default.track(f.HAw.CLOSE_TUTORIAL, {
@@ -22,17 +22,17 @@ let A = {
             }));
     },
 };
-var p = n(770178),
+var A = n(770178),
     h = n(55730),
     N = n(587895),
     E = n(834730),
     y = n(291747),
-    S = n(866665),
-    C = n(101392),
-    v = n(203982),
-    x = n(960850),
-    j = n(233531);
-function G(e) {
+    v = n(866665),
+    S = n(101392),
+    C = n(203982),
+    j = n(960850),
+    x = n(233531);
+function T(e) {
     let { isEnabled: t, rateLimitPerUser: n, isBypassSlowmode: a, slowmodeCooldownGuess: s } = e,
         [r, u] = l.useState(!1);
     if (
@@ -44,59 +44,61 @@ function G(e) {
                     }, 1e3));
             }
             return (
-                v._.subscribe(f.jej.EMPHASIZE_SLOWMODE_COOLDOWN, e),
+                C._.subscribe(f.jej.EMPHASIZE_SLOWMODE_COOLDOWN, e),
                 () => {
-                    v._.unsubscribe(f.jej.EMPHASIZE_SLOWMODE_COOLDOWN, e);
+                    C._.unsubscribe(f.jej.EMPHASIZE_SLOWMODE_COOLDOWN, e);
                 }
             );
         }, []),
         !t)
     )
         return null;
-    let o = (0, x.VI)(n),
-        d = (0, x.pS)(s, a),
+    let o = (0, j.VI)(n),
+        d = (0, j.pS)(s, a),
         c = (0, i.jsxs)(E.E, {
-            className: j.rk,
+            className: x.rk,
             variant: "body-xs/medium",
             color: r ? "text-feedback-critical" : "text-muted",
             tabularNumbers: !0,
-            children: [(0, i.jsx)(y.TimerIcon, { size: "xxs", color: "currentColor", className: j.Eq }), d],
+            children: [(0, i.jsx)(y.TimerIcon, { size: "xxs", color: "currentColor", className: x.Eq }), d],
         });
-    return (0, i.jsx)(S.m, { text: o, children: (0, i.jsx)("div", { className: j.ns, children: c }) });
+    return (0, i.jsx)(v.m, { text: o, children: (0, i.jsx)("div", { className: x.ns, children: c }) });
 }
-function T(e) {
+function G(e) {
     let { channel: t, isThreadCreation: n = !1 } = e,
-        l = (0, o.bG)([C.A], () => C.A.getSlowmodeCooldownGuess(t.id, n ? C.R.CreateThread : C.R.SendMessage)),
-        a = (0, x._i)(t),
+        l = (0, o.bG)([S.A], () => S.A.getSlowmodeCooldownGuess(t.id, n ? S.R.CreateThread : S.R.SendMessage)),
+        a = (0, j._i)(t),
         { rateLimitPerUser: s } = t;
-    return (0, i.jsx)(G, { isEnabled: s > 0, rateLimitPerUser: s, isBypassSlowmode: a, slowmodeCooldownGuess: l });
+    return (0, i.jsx)(T, { isEnabled: s > 0, rateLimitPerUser: s, isBypassSlowmode: a, slowmodeCooldownGuess: l });
 }
 var _ = n(870600),
     R = n(983391),
     b = n(623888),
+    U = n(405651),
     P = n(265872),
-    U = n(939249),
-    D = n(793574),
+    D = n(939249),
+    w = n(793574),
     O = n(688810),
     M = n(546942),
-    w = n(305866),
-    L = n(404778),
-    k = n(403581),
-    B = n(805251),
-    H = n(43990),
-    V = n(964486),
-    F = n(465794),
-    Y = n(780964),
-    W = n(766075),
-    K = n(287809),
-    z = n(927578),
-    q = n(149435),
-    Q = n(151634),
-    X = n(682901),
-    Z = n(887017),
-    J = n(146587),
-    $ = n(406259);
-function ee(e) {
+    L = n(192308),
+    k = n(305866),
+    B = n(404778),
+    F = n(403581),
+    H = n(805251),
+    V = n(43990),
+    Y = n(964486),
+    W = n(465794),
+    K = n(780964),
+    z = n(766075),
+    q = n(287809),
+    Q = n(927578),
+    X = n(149435),
+    Z = n(151634),
+    J = n(682901),
+    $ = n(887017),
+    ee = n(146587),
+    et = n(406259);
+function en(e) {
     let {
             channel: t,
             customTypingIndicator: { userId: n, config: a },
@@ -104,63 +106,89 @@ function ee(e) {
             closePopout: r,
         } = e,
         u = l.useId(),
-        { analyticsLocations: c } = (0, O.Ay)(),
-        m = (0, o.bG)([K.default], () => z.Ay.canUsePremiumProfileCustomization(K.default.getCurrentUser()));
-    function g() {
-        (r(), (0, W.openUserSettings)(Y.X.APPEARANCE_TYPING_INDICATOR_CATEGORY, { analyticsLocations: c }));
+        c = l.useRef(null),
+        { analyticsLocations: m } = (0, O.Ay)(),
+        g = (0, o.bG)([q.default], () => Q.Ay.canUsePremiumProfileCustomization(q.default.getCurrentUser()));
+    function p() {
+        (r(), (0, z.openUserSettings)(K.X.APPEARANCE_TYPING_INDICATOR_CATEGORY, { analyticsLocations: m }));
     }
     return (
-        (0, V.Ay)(() => {
+        (0, Y.Ay)(() => {
             I.default.track(f.HAw.TYPING_INDICATOR_STYLE_CLICKED, {
                 channel_id: t.id,
                 channel_type: t.type,
                 style_owner_user_id: n,
-                ...(0, q.S)(a),
+                ...(0, X.S)(a),
             });
         }),
-        (0, i.jsxs)(w.l, {
+        l.useEffect(() => {
+            let e = c.current;
+            if (null == e) return;
+            let t = (t) => {
+                    (0, L.ue)() || e.contains(t.target) || r();
+                },
+                n = e.ownerDocument,
+                i = { capture: !0, passive: !0 };
+            return (
+                n.addEventListener("wheel", t, i),
+                n.addEventListener("touchmove", t, i),
+                () => {
+                    (n.removeEventListener("wheel", t, i), n.removeEventListener("touchmove", t, i));
+                }
+            );
+        }, [r]),
+        (0, i.jsxs)(k.l, {
+            ref: c,
             "aria-labelledby": u,
-            className: $.SW,
+            className: et.SW,
             children: [
                 (0, i.jsx)("div", {
-                    className: $.VH,
-                    children: (0, i.jsx)(Q.A, { config: a, displayName: s, size: "lg" }),
+                    className: et.VH,
+                    children: (0, i.jsx)(Z.A, { config: a, displayName: s, size: "md" }),
                 }),
                 (0, i.jsxs)("div", {
-                    className: $.qr,
+                    className: et.qr,
                     children: [
-                        (0, i.jsx)(L.c, {}),
+                        (0, i.jsx)(B.c, {}),
                         (0, i.jsxs)("div", {
-                            className: $.$,
+                            className: et.$,
                             children: [
-                                (0, i.jsx)(k.NitroWheelIcon, { size: "xs", color: d.A.colors.ICON_DEFAULT }),
+                                (0, i.jsx)("span", {
+                                    className: et.EF,
+                                    children: (0, i.jsx)(F.NitroWheelIcon, {
+                                        size: "xs",
+                                        color: d.A.colors.ICON_DEFAULT,
+                                    }),
+                                }),
                                 (0, i.jsx)(E.E, {
                                     id: u,
-                                    variant: "body-md/medium",
+                                    variant: "body-sm/medium",
                                     color: "text-default",
-                                    lineClamp: 1,
-                                    className: $.DD,
-                                    children: J.intl.formatToPlainString(Z.default.sGIFh1, { username: s }),
+                                    className: et.DD,
+                                    children: ee.intl.formatToPlainString($.default.sGIFh1, { username: s }),
                                 }),
-                                (0, i.jsx)(B.E, { type: "beta", variant: "primary" }),
+                                (0, i.jsx)("span", {
+                                    className: et.EF,
+                                    children: (0, i.jsx)(H.E, { type: "beta", variant: "primary" }),
+                                }),
                             ],
                         }),
-                        m
-                            ? (0, i.jsx)(H.$, {
+                        g
+                            ? (0, i.jsx)(V.$, {
                                   variant: "secondary",
                                   size: "sm",
                                   fullWidth: !0,
                                   autoFocus: !0,
-                                  text: J.intl.string(Z.default.vuKNKu),
-                                  onClick: g,
+                                  text: ee.intl.string($.default.vuKNKu),
+                                  onClick: p,
                               })
-                            : (0, i.jsx)(F.A, {
+                            : (0, i.jsx)(W.A, {
                                   size: "sm",
                                   fullWidth: !0,
                                   autoFocus: !0,
-                                  subscriptionTier: X.pe.TIER_2,
-                                  defaultTextOverride: J.intl.string(J.t.hIVbiP),
-                                  onSubscribeModalClose: (e) => (e ? g() : r()),
+                                  subscriptionTier: J.pe.TIER_2,
+                                  defaultTextOverride: ee.intl.string(ee.t.hIVbiP),
+                                  onSubscribeModalClose: (e) => (e ? p() : r()),
                                   premiumModalAnalyticsLocation: {
                                       page: t.isPrivate() ? f.liQ.DM_CHANNEL : f.liQ.GUILD_CHANNEL,
                                       object: f.ZSU.PREMIUM_UPSELL_BUTTON,
@@ -172,15 +200,16 @@ function ee(e) {
         })
     );
 }
-function et(e) {
-    let { channel: t, customTypingIndicator: n, displayName: a, className: s, onPopoutShownChange: r, children: u } = e,
-        o = (0, M.o)("CustomTypingIndicatorViewerTrigger"),
-        { analyticsLocations: d } = (0, O.Ay)(D.A.CHAT_TYPING_INDICATOR),
-        c = l.useRef(null);
-    if (!o) return u;
-    let m = J.intl.formatToPlainString((0, R.wS)(n.config.typingSuggestion), { name: a });
+function ei(e) {
+    let { channel: t, customTypingIndicator: n, displayName: a, className: s, children: r } = e,
+        u = (0, M.o)("CustomTypingIndicatorViewerTrigger"),
+        { analyticsLocations: o } = (0, O.Ay)(w.A.CHAT_TYPING_INDICATOR),
+        d = l.useRef(null),
+        c = l.useId();
+    if ((l.useEffect(() => () => (0, U.jf)(c), [c]), !u)) return r;
+    let m = ee.intl.formatToPlainString((0, R.wS)(n.config.typingSuggestion), { name: a });
     return (0, i.jsx)(O.f5, {
-        value: d,
+        value: o,
         children: (0, i.jsx)(P.Y, {
             animation: P.Y.Animation.FADE,
             scrollBehavior: "close",
@@ -189,65 +218,65 @@ function et(e) {
             autoInvert: !0,
             nudgeAlignIntoViewport: !0,
             ignoreModalClicks: !0,
-            targetElementRef: c,
-            onRequestOpen: () => r(!0),
-            onRequestClose: () => r(!1),
+            targetElementRef: d,
+            onRequestOpen: () => (0, U.qE)({ ownerId: c, channelId: t.id, displayName: a, customTypingIndicator: n }),
+            onRequestClose: () => (0, U.jf)(c),
             renderPopout: (e) => {
                 let { closePopout: l } = e;
-                return (0, i.jsx)(ee, { channel: t, customTypingIndicator: n, displayName: a, closePopout: l });
+                return (0, i.jsx)(en, { channel: t, customTypingIndicator: n, displayName: a, closePopout: l });
             },
             children: (e) =>
-                (0, i.jsx)(U.D, {
+                (0, i.jsx)(D.D, {
                     ...e,
-                    innerRef: c,
+                    innerRef: d,
                     "aria-label": m,
                     "aria-haspopup": "dialog",
                     className: s,
-                    children: u,
+                    children: r,
                 }),
         }),
     });
 }
-var en = n(810181),
-    ei = n(608960),
-    el = n(741961);
-let ea = (0, n(945810).mj)({
+var el = n(810181),
+    ea = n(608960),
+    es = n(741961);
+let er = (0, n(945810).mj)({
     kind: "user",
     name: "2026-11-cti-desktop-viewer",
     defaultConfig: !1,
     variations: { 0: !1, 1: !0 },
 });
-var es = n(407278);
-let er = {};
-class eu extends o.Ay.PersistedStore {
+var eu = n(407278);
+let eo = {};
+class ed extends o.Ay.PersistedStore {
     static displayName = "ActivityInviteEducationStore";
     static persistKey = "ActivityInviteEducationExperimentStore";
     initialize(e) {
-        Object.assign(er, e);
+        Object.assign(eo, e);
     }
     getState() {
-        return er;
+        return eo;
     }
     shouldShowEducation(e) {
-        return !0 !== er[e];
+        return !0 !== eo[e];
     }
 }
-let eo = new eu(g.h, {
+let ec = new ed(g.h, {
     ACTIVITY_INVITE_EDUCATION_DISMISS: function (e) {
-        return ((er[e.key] = e.value), !0);
+        return ((eo[e.key] = e.value), !0);
     },
 });
-var ed = n(629016),
-    ec = n(576705),
-    em = n(994500),
-    eg = n(894768),
-    eI = n(531685),
-    ef = n(403362),
-    eA = n(562153),
-    ep = n(345870),
-    eh = n(24504);
-let eN = [];
-class eE extends l.PureComponent {
+var em = n(629016),
+    eg = n(576705),
+    eI = n(994500),
+    ef = n(894768),
+    ep = n(531685),
+    eA = n(403362),
+    eh = n(562153),
+    eN = n(345870),
+    eE = n(24504);
+let ey = [];
+class ev extends l.PureComponent {
     state = { fadeIn: !1 };
     timeout = null;
     componentDidMount() {
@@ -261,25 +290,25 @@ class eE extends l.PureComponent {
     logShownEventIfNeeded() {
         let e = this.props.activity.application_id;
         null != e &&
-            -1 === eN.indexOf(e) &&
+            -1 === ey.indexOf(e) &&
             (I.default.track(f.HAw.SHOW_TUTORIAL, { tutorial: "activity-invite-nux-inline", application_id: e }),
-            eN.push(e));
+            ey.push(e));
     }
     componentWillUnmount() {
         null !== this.timeout && clearTimeout(this.timeout);
     }
     handleDismissInviteEducation = () => {
         let { activity: e } = this.props;
-        null != e && null != e.application_id && A.dismissForApplicationId(e.application_id);
+        null != e && null != e.application_id && p.dismissForApplicationId(e.application_id);
     };
     render() {
         let { activity: e } = this.props;
         return (0, i.jsxs)("div", {
-            className: s()(eh.F4, { [eh.gV]: this.state.fadeIn }),
+            className: s()(eE.F4, { [eE.gV]: this.state.fadeIn }),
             children: [
-                (0, i.jsx)("div", { className: eh.GZ }),
+                (0, i.jsx)("div", { className: eE.GZ }),
                 (0, i.jsx)("span", {
-                    children: J.intl.format(J.t["i/MoCt"], {
+                    children: ee.intl.format(ee.t["i/MoCt"], {
                         game: e.name,
                         dismissOnClick: this.handleDismissInviteEducation,
                     }),
@@ -288,18 +317,18 @@ class eE extends l.PureComponent {
         });
     }
 }
-function ey() {
+function eS() {
     return (0, i.jsxs)("div", {
-        className: eh.r$,
+        className: eE.r$,
         "aria-hidden": !0,
         children: [
-            (0, i.jsx)("span", { className: eh.Om }),
-            (0, i.jsx)("span", { className: eh.Om }),
-            (0, i.jsx)("span", { className: eh.Om }),
+            (0, i.jsx)("span", { className: eE.Om }),
+            (0, i.jsx)("span", { className: eE.Om }),
+            (0, i.jsx)("span", { className: eE.Om }),
         ],
     });
 }
-function eS(e) {
+function eC(e) {
     let {
             activityInviteEducationActivity: t,
             isFocused: n,
@@ -313,109 +342,108 @@ function eS(e) {
             isInTextChannel: I = !1,
             shouldShowLegacyGameInviteCreationBanner: f = !1,
         } = e,
-        A = (0, ep.v)("TypingUsers"),
-        [h, N] = l.useState(null),
-        E = l.useMemo(() => (null != h ? [h.displayName] : a), [h, a]),
-        y = h?.customTypingIndicator ?? r,
-        S = y?.config ?? null,
-        C = I && !__OVERLAY__,
-        { rateLimitPerUser: v } = o,
-        x = l.useRef(null),
+        p = (0, eN.v)("TypingUsers"),
+        h = I && !__OVERLAY__ && !0 !== d,
+        N = (0, U.QG)(o.id),
+        E = h ? N : null,
+        y = l.useMemo(() => (null != E ? [E.displayName] : a), [E, a]),
+        v = E?.customTypingIndicator ?? r,
+        S = v?.config ?? null,
+        { rateLimitPerUser: C } = o,
         j = l.useRef(null),
-        [G, P] = l.useState(!1),
-        U = l.useCallback(() => {
-            if (null == x.current || null == j.current) return;
-            let e = x.current.getBoundingClientRect();
-            j.current.scrollWidth + 56 > e.width ? P(!0) : P(!1);
+        x = l.useRef(null),
+        [T, P] = l.useState(!1),
+        D = l.useCallback(() => {
+            if (null == j.current || null == x.current) return;
+            let e = j.current.getBoundingClientRect();
+            x.current.scrollWidth + 56 > e.width ? P(!0) : P(!1);
         }, []);
-    ((0, p.g)(x, U, [], { enabled: I }), (0, p.g)(j, U, [], { enabled: I }));
-    let D = (function (e, t) {
+    ((0, A.g)(j, D, [], { enabled: I }), (0, A.g)(x, D, [], { enabled: I }));
+    let w = (function (e, t) {
             let [n, i, l] = e;
             return 1 === e.length
                 ? null != t
-                    ? J.intl.format((0, R.wS)(t.typingSuggestion), { name: n })
-                    : J.intl.format(J.t.lJ9sZX, { a: n })
+                    ? ee.intl.format((0, R.wS)(t.typingSuggestion), { name: n })
+                    : ee.intl.format(ee.t.lJ9sZX, { a: n })
                 : 2 === e.length
-                  ? J.intl.format(J.t.rB0CUa, { a: n, b: i })
+                  ? ee.intl.format(ee.t.rB0CUa, { a: n, b: i })
                   : 3 === e.length
-                    ? J.intl.format(J.t.StKThj, { a: n, b: i, c: l })
+                    ? ee.intl.format(ee.t.StKThj, { a: n, b: i, c: l })
                     : e.length > 3
-                      ? J.intl.format(J.t.Q8lUnE, {})
+                      ? ee.intl.format(ee.t.Q8lUnE, {})
                       : "";
-        })(E, S),
-        O = 1 === E.length ? E[0] : null,
-        M = null == S && G && E.length > 0 && E.length <= 3 ? J.intl.format(J.t["qD/0qZ"], {}) : D,
-        w = E.length > 0 || v > 0 || f,
-        L = !w && null != t,
-        k = null;
-    if (w) {
+        })(y, S),
+        O = 1 === y.length ? y[0] : null,
+        M = null == S && T && y.length > 0 && y.length <= 3 ? ee.intl.format(ee.t["qD/0qZ"], {}) : w,
+        L = y.length > 0 || C > 0 || f,
+        k = !L && null != t,
+        B = null;
+    if (L) {
         let e = (0, i.jsxs)(i.Fragment, {
             children: [
-                E.length > 0 &&
+                y.length > 0 &&
                     !1 !== m &&
                     (null != S && (0, _.zM)(S.emojis)
-                        ? (0, i.jsx)(b.A, { config: S, className: eh.n6 })
-                        : A
-                          ? (0, i.jsx)(ey, {})
-                          : (0, i.jsx)(c.n, { className: eh.gO, dotRadius: 3.5, themed: !0 })),
-                (0, i.jsx)("span", { className: eh.Qq, "aria-hidden": !0, children: M }),
+                        ? (0, i.jsx)(b.A, { config: S, className: eE.n6 })
+                        : p
+                          ? (0, i.jsx)(eS, {})
+                          : (0, i.jsx)(c.n, { className: eE.gO, dotRadius: 3.5, themed: !0 })),
+                (0, i.jsx)("span", { className: eE.Qq, "aria-hidden": !0, children: M }),
             ],
         });
-        k = (0, i.jsxs)("div", {
-            className: s()(eh.IW, { "stop-animation": !n, [eh.Il]: I }, u),
+        B = (0, i.jsxs)("div", {
+            className: s()(eE.IW, { "stop-animation": !n, [eE.Il]: I }, u),
             "data-mtctest-ignore": "true",
             children: [
-                0 === E.length && f
-                    ? (0, i.jsx)(es.A, {})
+                0 === y.length && f
+                    ? (0, i.jsx)(eu.A, {})
                     : (0, i.jsxs)("div", {
-                          className: eh.y5,
-                          ref: x,
+                          className: eE.y5,
+                          ref: j,
                           children: [
-                              C && null != y && null != O
-                                  ? (0, i.jsx)(et, {
+                              h && null != v && null != O
+                                  ? (0, i.jsx)(ei, {
                                         channel: o,
-                                        customTypingIndicator: y,
+                                        customTypingIndicator: v,
                                         displayName: O,
-                                        className: eh.xC,
-                                        onPopoutShownChange: (e) =>
-                                            N(e ? { displayName: O, customTypingIndicator: y } : null),
+                                        className: eE.xC,
                                         children: e,
                                     })
                                   : e,
                               (0, i.jsx)("span", {
-                                  className: eh.Qq,
+                                  className: eE.Qq,
                                   style: { position: "absolute", visibility: "hidden" },
                                   "aria-hidden": !0,
-                                  ref: j,
-                                  children: D,
+                                  ref: x,
+                                  children: w,
                               }),
                           ],
                       }),
-                !1 !== g && (0, i.jsx)(T, { channel: o, isThreadCreation: d }),
+                !1 !== g && (0, i.jsx)(G, { channel: o, isThreadCreation: d }),
             ],
         });
-    } else L && null != t && (k = (0, i.jsx)(eE, { activity: t, isFocused: n }));
+    } else k && null != t && (B = (0, i.jsx)(ev, { activity: t, isFocused: n }));
     return (0, i.jsxs)(i.Fragment, {
-        children: [k, (0, i.jsx)("span", { className: eh.y4, "aria-live": "polite", "aria-atomic": !0, children: D })],
+        children: [B, (0, i.jsx)("span", { className: eE.y4, "aria-live": "polite", "aria-atomic": !0, children: w })],
     });
 }
-function eC(e) {
-    let t = (0, o.bG)([el.A], () => el.A.getTypingUsers(e.id)),
-        n = (0, o.bG)([K.default], () => K.default.getCurrentUser());
+function ej(e) {
+    let t = (0, o.bG)([es.A], () => es.A.getTypingUsers(e.id)),
+        n = (0, o.bG)([q.default], () => q.default.getCurrentUser());
     return (0, R._w)() && null != n
-        ? [eA.Ay.getName(e.guild_id, e.id, n)]
+        ? [eh.Ay.getName(e.guild_id, e.id, n)]
         : u()(t)
               .keys()
               .filter((e) => e !== n?.id)
-              .reject((e) => em.A.isBlockedOrIgnored(e))
-              .map((e) => K.default.getUser(e))
-              .filter(ef.Vq)
-              .map((t) => eA.Ay.getName(e.guild_id, e.id, t))
+              .reject((e) => eI.A.isBlockedOrIgnored(e))
+              .map((e) => q.default.getUser(e))
+              .filter(eA.Vq)
+              .map((t) => eh.Ay.getName(e.guild_id, e.id, t))
               .value();
 }
-function ev(e) {
-    let t = (0, o.bG)([eg.A], () => eg.A.findActivity((e) => null != e.application_id));
-    return (0, o.bG)([eo, N.A, em.A, ed.A, ec.A], () =>
+function ex(e) {
+    let t = (0, o.bG)([ef.A], () => ef.A.findActivity((e) => null != e.application_id));
+    return (0, o.bG)([ec, N.A, eI.A, em.A, eg.A], () =>
         (function (e) {
             let {
                     channel: t,
@@ -447,48 +475,48 @@ function ev(e) {
         })({
             channel: e,
             activity: t,
-            ActivityInviteEducationStore: eo,
+            ActivityInviteEducationStore: ec,
             ApplicationStore: N.A,
-            RelationshipStore: em.A,
-            GamePartyStore: ed.A,
-            PermissionStore: ec.A,
+            RelationshipStore: eI.A,
+            GamePartyStore: em.A,
+            PermissionStore: eg.A,
         }),
     )
         ? t
         : null;
 }
-function ex(e) {
+function eT(e) {
     let t,
         n,
         a,
         s,
         r,
         c,
-        { channel: g, isThreadCreation: A = !1, ...p } = e,
-        h = eC(g),
+        { channel: g, isThreadCreation: p = !1, ...A } = e,
+        h = ej(g),
         N =
-            ((t = ea.useConfig({ location: "TypingUsers" })),
+            ((t = er.useConfig({ location: "TypingUsers" })),
             (n = (0, R._w)()),
-            (a = (0, en.m)(g.id, 2)),
+            (a = (0, el.m)(g.id, 2)),
             (s = (function (e) {
                 let { isThreadCreation: t, isPreviewingOwnTypingIndicator: n, currentUserId: i, typingUserIds: l } = e;
                 return t ? null : n ? (i ?? null) : 1 === l.length ? l[0] : null;
             })({
-                isThreadCreation: A,
+                isThreadCreation: p,
                 isPreviewingOwnTypingIndicator: n,
-                currentUserId: (0, o.bG)([K.default], () => K.default.getCurrentUser()?.id),
+                currentUserId: (0, o.bG)([q.default], () => q.default.getCurrentUser()?.id),
                 typingUserIds: a,
             })),
             (c =
                 null !=
                 (r = (0, o.bG)(
-                    [el.A, K.default, ei.A],
+                    [es.A, q.default, ea.A],
                     () => {
                         if (null == s || !t) return null;
-                        let e = n ? K.default.getUser(s)?.typingIndicatorStyle : el.A.getCustomTypingIndicatorConfig(s);
+                        let e = n ? q.default.getUser(s)?.typingIndicatorStyle : es.A.getCustomTypingIndicatorConfig(s);
                         if (null == e) return null;
                         let i = g.getGuildId(),
-                            l = null != i ? ei.A.getGuildEmojis(i) : null;
+                            l = null != i ? ea.A.getGuildEmojis(i) : null;
                         return (0, R.z7)(e, g, s, l);
                     },
                     [s, t, n, g],
@@ -498,18 +526,18 @@ function ex(e) {
                 c && I.default.track(f.HAw.TYPING_INDICATOR_STYLE_SEEN, { channel_id: g.id, channel_type: g.type });
             }, [c, g.id, g.type]),
             l.useMemo(() => (null != s && null != r ? { userId: s, config: r } : null), [s, r])),
-        E = (0, es.L)(g.id),
+        E = (0, eu.L)(g.id),
         y = {
-            ...p,
+            ...A,
             baseTextColor: (0, m.r)(d.A.colors.INTERACTIVE_TEXT_DEFAULT).hex(),
             activeTextColor: (0, m.r)(d.A.colors.INTERACTIVE_TEXT_DEFAULT).hex(),
-            activityInviteEducationActivity: ev(g),
-            typingUsers: A ? [] : h,
+            activityInviteEducationActivity: ex(g),
+            typingUsers: p ? [] : h,
             customTypingIndicator: N,
-            isFocused: (0, o.bG)([eI.A], () => eI.A.isFocused()),
+            isFocused: (0, o.bG)([ep.A], () => ep.A.isFocused()),
             guildId: g.guild_id,
             channel: g,
-            isThreadCreation: A,
+            isThreadCreation: p,
         };
-    return (0, i.jsx)(eS, { ...y, shouldShowLegacyGameInviteCreationBanner: E });
+    return (0, i.jsx)(eC, { ...y, shouldShowLegacyGameInviteCreationBanner: E });
 }

@@ -10,7 +10,7 @@ var i = n(477900),
     m = n(295254);
 let g = {
     sm: { variant: "body-xs/normal", color: "text-subtle" },
-    lg: { variant: "body-lg/medium", color: "text-muted" },
+    md: { variant: "body-md/medium", color: "text-muted" },
 };
 n.d(
     t,

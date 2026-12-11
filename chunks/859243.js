@@ -9,4 +9,5 @@ t.exports = {
     qg: "rowText_tDIt7X",
     G9: "rowTitle_tDIt7X",
     cB: "rowControl_tDIt7X",
+    Vl: "descriptionAction_tDIt7X",
 };

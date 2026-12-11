@@ -213,87 +213,88 @@ let eJ = (e) => {
             emojiListRef: n,
             sectionDescriptors: i,
             intention: r,
-            channel: a,
-            fallbackGuildId: c,
-            showOnlyUnicode: u = !1,
-            pinnedPacks: m,
-            onViewEmojiPacks: f,
-            showEmojiPacksDiscovery: h,
-            onDismissEmojiPacksDiscovery: g,
+            bypassPremiumEmojiEntitlement: a = !1,
+            channel: c,
+            fallbackGuildId: u,
+            showOnlyUnicode: m = !1,
+            pinnedPacks: f,
+            onViewEmojiPacks: h,
+            showEmojiPacksDiscovery: g,
+            onDismissEmojiPacksDiscovery: E,
         } = e,
-        E = w.Om.useStore((e) => e.activeCategoryIndex),
-        I = (0, ey.cr)({ sectionDescriptors: i, emojiListRef: n }),
-        A = (0, p.p)(),
-        y = (0, B.ss)(r, a, { guildId: a?.guild_id ?? c }),
-        x = s.useMemo(() => (0, X.t)(u ? (0, B.CQ)() : y, m), [y, m, u]),
-        _ = s.useRef(null),
-        j = (0, d.bG)([ep.A], () => ep.A.isFocused()),
-        C = (0, d.bG)([el.Ay], () => el.Ay.useReducedMotion, []),
-        N = s.useMemo(
+        I = w.Om.useStore((e) => e.activeCategoryIndex),
+        A = (0, ey.cr)({ sectionDescriptors: i, emojiListRef: n }),
+        y = (0, p.p)(),
+        x = (0, B.ss)(r, c, { guildId: c?.guild_id ?? u, bypassPremiumEmojiEntitlement: a }),
+        _ = s.useMemo(() => (0, X.t)(m ? (0, B.CQ)() : x, f), [x, f, m]),
+        j = s.useRef(null),
+        C = (0, d.bG)([ep.A], () => ep.A.isFocused()),
+        N = (0, d.bG)([el.Ay], () => el.Ay.useReducedMotion, []),
+        S = s.useMemo(
             () =>
                 Y().memoize(
                     (e, t) => {
-                        let n = x[t];
+                        let n = _[t];
                         if (null != n)
                             return (0, l.jsx)(
                                 eK,
                                 {
-                                    activeIndex: E,
-                                    analyticsContext: A,
-                                    categories: x,
+                                    activeIndex: I,
+                                    analyticsContext: y,
+                                    categories: _,
                                     category: n,
                                     categoryIndex: t,
-                                    handleCategorySelect: I,
-                                    isWindowFocused: j,
-                                    useReducedMotion: C,
+                                    handleCategorySelect: A,
+                                    isWindowFocused: C,
+                                    useReducedMotion: N,
                                 },
                                 t,
                             );
                     },
                     (e, t) => t,
                 ),
-            [E, A, x, I, j, C],
+            [I, y, _, A, C, N],
         ),
-        S = s.useMemo(() => [8, 8, 0, 8], []),
-        v = null != f ? eF : 0,
-        b = s.useMemo(() => {
-            if (null != f)
+        v = s.useMemo(() => [8, 8, 0, 8], []),
+        b = null != h ? eF : 0,
+        R = s.useMemo(() => {
+            if (null != h)
                 return function () {
                     return (0, l.jsx)(
                         ef,
-                        { listItemId: eS, onClick: f, showDiscoveryDot: h, onDismissDiscovery: g },
+                        { listItemId: eS, onClick: h, showDiscoveryDot: g, onDismissDiscovery: E },
                         "view-emoji-packs",
                     );
                 };
-        }, [f, h, g]),
-        R = s.useCallback(
+        }, [h, g, E]),
+        O = s.useCallback(
             (e, t) => {
-                let n = x[t];
+                let n = _[t];
                 if (n.type === ex.s.RECENT) return eP;
                 if (n.type === ex.s.PACK) {
-                    let e = x[t - 1],
-                        n = x[t + 1];
+                    let e = _[t - 1],
+                        n = _[t + 1];
                     return eD + (Number(null != e && e.type !== ex.s.PACK) + Number(n?.type !== ex.s.PACK)) * eM;
                 }
                 if (n.type === ex.s.GUILD) {
-                    let e = x[t + 1];
+                    let e = _[t + 1];
                     return null != e && e.type !== ex.s.GUILD ? eU : eD;
                 }
                 return eG;
             },
-            [x],
+            [_],
         ),
         {
-            nonUnicodeCategoryCount: O,
-            firstUnicodeCategoryIndex: T,
-            firstUnicodeCategoryOffsetTop: k,
-            rowCountBySection: L,
+            nonUnicodeCategoryCount: T,
+            firstUnicodeCategoryIndex: k,
+            firstUnicodeCategoryOffsetTop: L,
+            rowCountBySection: P,
         } = s.useMemo(() => {
             let e = 0,
                 t = 0,
                 n = 0,
                 i = 0;
-            x.forEach((l) => {
+            _.forEach((l) => {
                 l.type === ex.s.GUILD || l.type === ex.s.PACK
                     ? ((t += 1), (n += 1))
                     : l.type === ex.s.UNICODE
@@ -301,83 +302,83 @@ let eJ = (e) => {
                       : ((e += 1), (t += 1));
             });
             let l = [e, n, i],
-                s = x.some((e) => e.type === ex.s.PACK) ? (x[0]?.type === ex.s.PACK ? 1 : 2) : 0,
-                r = v + eP + t * eD + eU + s * eM;
+                s = _.some((e) => e.type === ex.s.PACK) ? (_[0]?.type === ex.s.PACK ? 1 : 2) : 0,
+                r = b + eP + t * eD + eU + s * eM;
             return {
                 nonUnicodeCategoryCount: t,
                 firstUnicodeCategoryIndex: t,
                 firstUnicodeCategoryOffsetTop: r,
                 rowCountBySection: l,
             };
-        }, [x, v]),
-        [P, M] = s.useState(!0);
+        }, [_, b]),
+        [M, D] = s.useState(!0);
     s.useLayoutEffect(() => {
-        M(O >= 7);
-    }, [O]);
-    let D = s.useCallback(
+        D(T >= 7);
+    }, [T]);
+    let U = s.useCallback(
             (e) => {
-                let t = _.current?.getListDimensions();
-                null == t || (e + t.height - ew >= k ? M(!1) : M(!0));
+                let t = j.current?.getListDimensions();
+                null == t || (e + t.height - ew >= L ? D(!1) : D(!0));
             },
-            [k],
-        ),
-        U = s.useCallback(
-            (e) => {
-                (e(T), _.current?.scrollTo(k));
-            },
-            [k, T],
+            [L],
         ),
         G = s.useCallback(
+            (e) => {
+                (e(k), j.current?.scrollTo(L));
+            },
+            [L, k],
+        ),
+        F = s.useCallback(
             (e, t) => {
-                let n = x[e];
+                let n = _[e];
                 if (null == n) return 0;
-                let i = P ? ek : 0;
+                let i = M ? ek : 0;
                 if (n.type === ex.s.RECENT) return t ? 0 : eO;
                 if (n.type === ex.s.PACK) return t ? i : eb;
                 if (n.type === ex.s.GUILD) {
-                    let n = x[e + 1];
+                    let n = _[e + 1];
                     return null != n && n.type !== ex.s.GUILD ? (t ? ew + -2 * eL + eb + i : eb) : t ? i : eb;
                 }
                 return t ? eb + i : 2 * eb;
             },
-            [x, P],
+            [_, M],
         ),
-        F = s.useMemo(
+        K = s.useMemo(
             () =>
                 function (e, t) {
                     return (0, l.jsx)(s.Fragment, { children: t }, e);
                 },
             [],
         ),
-        K = P ? "shortcut" : "hiddenshortcut";
+        J = M ? "shortcut" : "hiddenshortcut";
     return (0, l.jsx)(eh.A, {
-        categoryListRef: _,
+        categoryListRef: j,
         expressionsListRef: n,
         className: t,
         store: w.Om,
-        categories: x,
-        listPadding: S,
-        onScroll: D,
-        renderCategoryListItem: N,
-        renderSection: F,
-        rowCount: x.length,
-        categoryHeight: R,
-        getScrollOffsetForIndex: G,
-        rowCountBySection: L,
+        categories: _,
+        listPadding: v,
+        onScroll: U,
+        renderCategoryListItem: S,
+        renderSection: K,
+        rowCount: _.length,
+        categoryHeight: O,
+        getScrollOffsetForIndex: F,
+        rowCountBySection: P,
         navId: "emoji-picker-categories",
         itemIdPrefix: eC,
-        renderListHeader: b,
-        listHeaderHeight: v,
+        renderListHeader: R,
+        listHeaderHeight: b,
         children: (e) =>
-            O >= 7 &&
+            T >= 7 &&
             (0, l.jsx)(
                 ee.D,
                 {
-                    "aria-hidden": !P,
+                    "aria-hidden": !M,
                     "aria-label": eu.intl.string(eu.t.dT0ctw),
-                    className: o()(em.KB, { [em.h_]: !P }),
-                    tabIndex: P ? 0 : -1,
-                    onClick: () => U(e),
+                    className: o()(em.KB, { [em.h_]: !M }),
+                    tabIndex: M ? 0 : -1,
+                    onClick: () => G(e),
                     children: (0, l.jsx)(en.ReactionIcon, {
                         size: "custom",
                         color: "currentColor",
@@ -385,7 +386,7 @@ let eJ = (e) => {
                         width: eR,
                     }),
                 },
-                K,
+                J,
             ),
     });
 };
@@ -1659,144 +1660,147 @@ let nr = c()(B.bo, 200),
                 categoryListClassName: ed,
                 showOnlyUnicode: em = !1,
                 showAddEmojiButton: ef,
-                ref: eh,
-                isViewingEmojiPacks: eg,
-                onViewEmojiPacksChange: eE,
+                bypassPremiumEmojiEntitlement: eh = !1,
+                ref: eg,
+                isViewingEmojiPacks: eE,
+                onViewEmojiPacksChange: ep,
             } = e,
-            { onFocus: ep, onKeyDown: eI, autoFocus: eA = !0, accessory: ej } = el,
-            eC = (0, d.bG)([K.A], () => (null != a ? K.A.getDefaultChannel(a) : null), [a]),
-            [eN, eS] = s.useState(null),
-            ev = s.useRef(""),
-            eb = (0, L.RQ)((e) => e.searchQuery),
-            eR = s.useRef(null),
+            { onFocus: eI, onKeyDown: eA, autoFocus: ej = !0, accessory: eC } = el,
+            eN = (0, d.bG)([K.A], () => (null != a ? K.A.getDefaultChannel(a) : null), [a]),
+            [eS, ev] = s.useState(null),
+            eb = s.useRef(""),
+            eR = (0, L.RQ)((e) => e.searchQuery),
             eO = s.useRef(null),
             eT = s.useRef(null),
-            ek = (0, v.H)("emoji_picker") && !em && (0, X.z)(i);
+            ek = s.useRef(null),
+            ew = (0, v.H)("emoji_picker") && !em && (0, X.z)(i);
         s.useEffect(() => {
-            ek && (0, b.Fp)();
-        }, [ek]);
-        let [ew, eL] = s.useState(!1),
-            eP = ek && (eg ?? ew),
-            eM = eE ?? eL,
-            eD = s.useCallback(() => eM(!0), [eM]),
-            [eU, eG] = (0, j.kn)(!ek || er || eP ? nu : nc),
-            eF = eU === m.M.DEFAULT_EMOJIS_PACKS_DISCOVERY_DOT,
-            eK = s.useCallback(
+            ew && (0, b.Fp)();
+        }, [ew]);
+        let [eL, eP] = s.useState(!1),
+            eM = ew && (eE ?? eL),
+            eD = ep ?? eP,
+            eU = s.useCallback(() => eD(!0), [eD]),
+            [eG, eF] = (0, j.kn)(!ew || er || eM ? nu : nc),
+            eK = eG === m.M.DEFAULT_EMOJIS_PACKS_DISCOVERY_DOT,
+            eV = s.useCallback(
                 (e) => {
-                    (e === ea.i.USER_DISMISS && eT.current?.focus(), eG(e));
+                    (e === ea.i.USER_DISMISS && ek.current?.focus(), eF(e));
                 },
-                [eG],
+                [eF],
             ),
-            eV = s.useCallback((e) => {
-                (eT.current?.focus(), (0, b.M5)(e));
+            e$ = s.useCallback((e) => {
+                (ek.current?.focus(), (0, b.M5)(e));
             }, []),
-            e$ = (0, O.A)(ek);
-        null == r && null != eC && (r = eC);
-        let eB = r?.getGuildId() ?? a ?? null,
-            [eW, ez] = s.useState(!1),
-            eZ = s.useRef(null),
-            eX = J.default.getCurrentUser(),
-            eq = (0, V.ki)(eX),
-            eY = eW && eq;
-        s.useImperativeHandle(eh, () => ({ onPickerOpen: tf }));
-        let { location: eQ } = (0, p.p)(),
-            { page: e0, section: e1, object: e2, openPopoutType: e3, popoutLocation: e5 } = ei,
-            e4 = s.useMemo(() => ({ ...eQ, section: e1 ?? e_.JJy.EMOJI_PICKER_POPOUT }), [eQ, e1]),
-            { analyticsLocations: e9 } = (0, _.Ay)(y.A.EMOJI_PICKER),
-            { diversitySurrogate: te } = (0, d.cf)([N.Ay], () => ({ diversitySurrogate: N.Ay.diversitySurrogate })),
-            tt = (0, B.sL)(eb, r, i, em),
-            tn = null == tt ? 0 : tt.locked.length + tt.unlocked.length,
-            ti = F.iM.useSetting(),
-            tl = s.useMemo(() => new Set(ti), [ti]),
-            ts = s.useCallback((e) => {
+            eB = (0, O.A)(ew);
+        null == r && null != eN && (r = eN);
+        let eW = r?.getGuildId() ?? a ?? null,
+            [ez, eZ] = s.useState(!1),
+            eX = s.useRef(null),
+            eq = J.default.getCurrentUser(),
+            eY = (0, V.ki)(eq),
+            eQ = ez && eY;
+        s.useImperativeHandle(eg, () => ({ onPickerOpen: th }));
+        let { location: e0 } = (0, p.p)(),
+            { page: e1, section: e2, object: e3, openPopoutType: e5, popoutLocation: e4 } = ei,
+            e9 = s.useMemo(() => ({ ...e0, section: e2 ?? e_.JJy.EMOJI_PICKER_POPOUT }), [e0, e2]),
+            { analyticsLocations: te } = (0, _.Ay)(y.A.EMOJI_PICKER),
+            { diversitySurrogate: tt } = (0, d.cf)([N.Ay], () => ({ diversitySurrogate: N.Ay.diversitySurrogate })),
+            tn = (0, B.sL)(eR, r, i, { showOnlyUnicode: em, bypassPremiumEmojiEntitlement: eh }),
+            ti = null == tn ? 0 : tn.locked.length + tn.unlocked.length,
+            tl = F.iM.useSetting(),
+            ts = s.useMemo(() => new Set(tl), [tl]),
+            tr = s.useCallback((e) => {
                 F.iM.updateSetting(Array.from(e));
             }, []),
-            tr = (0, M.oV)({
-                gridWrapperRef: eR,
+            to = (0, M.oV)({
+                gridWrapperRef: eO,
                 containerWidth: Y,
-                showingEmptyState: eP,
+                showingEmptyState: eM,
                 listPaddingLeft: nn,
                 listScrollbarWidth: 8,
             }),
             {
-                rowCountBySection: to,
-                sectionDescriptors: ta,
-                emojiGrid: tu,
-                columnCounts: td,
+                rowCountBySection: ta,
+                sectionDescriptors: tu,
+                emojiGrid: td,
+                columnCounts: tm,
             } = (0, ey.wu)({
-                gridWidth: tr,
-                fallbackGuildId: eB,
+                gridWidth: to,
+                fallbackGuildId: eW,
                 channel: r,
                 pickerIntention: i,
-                emojiSearchResults: tt,
-                collapsedSections: tl,
+                bypassPremiumEmojiEntitlement: eh,
+                emojiSearchResults: tn,
+                collapsedSections: ts,
                 emojiPaddingHorizontal: nt,
                 emojiSpriteSize: f,
-                pinnedPacks: e$,
+                pinnedPacks: eB,
                 showOnlyUnicode: em,
             }),
-            { newlyAddedEmojis: tm } = (0, z.A)(eB, i);
-        (0, W.y)({ intention: i, isBurstReaction: eW, analyticsObject: e2 });
-        let tf = s.useCallback(() => {
-                let e = tm.length > 0 ? tm[0].id : null;
-                ((0, k.uV)(eB, e), (0, W.A)({ intention: i, isBurstReaction: eW, analyticsObject: e2 }));
-            }, [tm, eB, i, eW, e2]),
-            th = s.useCallback(() => {
+            { newlyAddedEmojis: tf } = (0, z.A)(eW, i);
+        (0, W.y)({ intention: i, isBurstReaction: ez, analyticsObject: e3 });
+        let th = s.useCallback(() => {
+                let e = tf.length > 0 ? tf[0].id : null;
+                ((0, k.uV)(eW, e), (0, W.A)({ intention: i, isBurstReaction: ez, analyticsObject: e3 }));
+            }, [tf, eW, i, ez, e3]),
+            tg = s.useCallback(() => {
                 (c(),
                     Q?.(),
                     (0, G.A)({
                         subscriptionTier: tZ.pe.TIER_2,
-                        analyticsLocations: [...e9, y.A.EMOJI_PACKS],
-                        analyticsObject: { ...e4, object: e_.ZSU.EMOJI },
+                        analyticsLocations: [...te, y.A.EMOJI_PACKS],
+                        analyticsObject: { ...e9, object: e_.ZSU.EMOJI },
                     }));
-            }, [e4, e9, c, Q]),
-            tg = (0, ey.Mq)({
+            }, [e9, te, c, Q]),
+            tE = (0, ey.Mq)({
                 pickerIntention: i,
+                bypassPremiumEmojiEntitlement: eh,
                 selectedChannel: r,
-                fallbackGuildId: eB,
+                fallbackGuildId: eW,
                 closePopout: c,
                 onSelectEmoji: q,
                 setUpsellConfigs: (e) => {
-                    e?.type === ey.a2.PREMIUM && e.emojiDescriptor?.emoji?.type === S.i.PACK ? th() : eS(e);
+                    e?.type === ey.a2.PREMIUM && e.emojiDescriptor?.emoji?.type === S.i.PACK ? tg() : ev(e);
                 },
                 emojiSelectAnalytics: (e, t) => {
-                    "" !== eb
+                    "" !== eR
                         ? (0, B.Wf)({
                               emoji: e.emoji,
-                              location: { ...e4, object: e_.ZSU.EMOJI },
-                              searchQuery: eb,
+                              location: { ...e9, object: e_.ZSU.EMOJI },
+                              searchQuery: eR,
                               isLocked: null != t,
                               intention: i,
                               messageId: eo,
                           })
                         : (0, B._7)({
                               emoji: e.emoji,
-                              location: { ...e4, object: e2 ?? e_.ZSU.EMOJI, ...(null != e0 && { page: e0 }) },
+                              location: { ...e9, object: e3 ?? e_.ZSU.EMOJI, ...(null != e1 && { page: e1 }) },
                               pickerIntention: i,
                               category: e.category,
                               subCategory: e.subCategory,
                               position: e.columnIndex + 1,
                               newlyAddedHighlight:
-                                  e.subCategory === ex.tm.NEWLY_ADDED_EMOJI && T.A.isNewerThanLastSeen(eB, e.emoji.id),
-                              isBurstReaction: eW,
+                                  e.subCategory === ex.tm.NEWLY_ADDED_EMOJI && T.A.isNewerThanLastSeen(eW, e.emoji.id),
+                              isBurstReaction: ez,
                               messageId: eo,
                               lockedReason: t,
                               visibleRowIndex: e.visibleRowIndex,
                           });
                 },
                 trackEmojiFavorited: (e) => {
-                    (0, B.C5)({ emoji: e.emoji, location: { ...e4, object: e_.ZSU.EMOJI } });
+                    (0, B.C5)({ emoji: e.emoji, location: { ...e9, object: e_.ZSU.EMOJI } });
                 },
             }),
-            tE = s.useCallback(() => {
+            tp = s.useCallback(() => {
                 (c(), Q?.());
             }, [c, Q]),
             {
-                getItemProps: tp,
-                getRowProps: tI,
-                gridContainerProps: tA,
-                handleGridContainerKeyDown: ty,
-                isUsingKeyboardNavigation: tx,
+                getItemProps: tI,
+                getRowProps: tA,
+                gridContainerProps: ty,
+                handleGridContainerKeyDown: tx,
+                isUsingKeyboardNavigation: t_,
             } = (function (e) {
                 let {
                         analyticsLocation: t,
@@ -1888,14 +1892,14 @@ let nr = c()(B.bo, 200),
                 );
             })({
                 pickerIntention: i,
-                analyticsLocation: e4,
-                columnCounts: td,
+                analyticsLocation: e9,
+                columnCounts: tm,
                 onSelectEmoji: q,
-                onSelectPackEmoji: tg,
-                emojiGrid: tu,
-                emojiList: eO,
-                channelGuildId: eB,
-                isBurstReaction: eY,
+                onSelectPackEmoji: tE,
+                emojiGrid: td,
+                emojiList: eT,
+                channelGuildId: eW,
+                isBurstReaction: eQ,
             });
         (((e, t) => {
             let [n, i] = s.useState(null);
@@ -1905,71 +1909,71 @@ let nr = c()(B.bo, 200),
                 s.useEffect(() => {
                     i(w.Om.getState().activeCategoryIndex);
                 }, [e]));
-        })(Y, eO),
+        })(Y, eT),
             s.useLayoutEffect(() => {
-                eA && eT.current?.focus();
-            }, [Y, te, eT, eA]),
-            (t = s.useRef(eP)),
+                ej && ek.current?.focus();
+            }, [Y, tt, ek, ej]),
+            (t = s.useRef(eM)),
             s.useEffect(() => {
-                (eA && t.current && !eP && eT.current?.focus(), (t.current = eP));
-            }, [eA, eP, eT]),
+                (ej && t.current && !eM && ek.current?.focus(), (t.current = eM));
+            }, [ej, eM, ek]),
             s.useEffect(() => {
                 ee || (0, L.Ri)("");
             }, [ee]),
             s.useEffect(
                 () => (
                     H.default.track(e_.HAw.OPEN_POPOUT, {
-                        type: e3 ?? "Emoji Picker",
-                        guild_id: eB,
-                        location: e5,
+                        type: e5 ?? "Emoji Picker",
+                        guild_id: eW,
+                        location: e4,
                         ...(0, x.dI)(r),
                     }),
                     () => {
                         (nr.cancel(), no.cancel());
                     }
                 ),
-                [e3, eB, e5, r],
+                [e5, eW, e4, r],
             ),
-            (0, I.Ay)(() => ((0, B.V$)({ intention: i, location: e4 }), (ev.current = eb), w.Om.resetStoreState)),
+            (0, I.Ay)(() => ((0, B.V$)({ intention: i, location: e9 }), (eb.current = eR), w.Om.resetStoreState)),
             s.useEffect(() => () => (0, U.sF)(U._2.FAVORITE_EMOJI_TOOLTIP), []),
             s.useLayoutEffect(() => {
                 let { columnIndex: e, rowIndex: t } = w.Om.getState().inspectedExpressionPosition;
-                tu[t]?.[e] == null && 0 !== e && w.Om.setInspectedExpressionPosition(0, 0);
-            }, [tu]),
+                td[t]?.[e] == null && 0 !== e && w.Om.setInspectedExpressionPosition(0, 0);
+            }, [td]),
             s.useEffect(() => {
-                if (("" === ev.current && "" !== eb && (0, B.EG)(e4, i), "" !== eb && ev.current !== eb)) {
+                if (("" === eb.current && "" !== eR && (0, B.EG)(e9, i), "" !== eR && eb.current !== eR)) {
                     let e = w.Om.getAnalyticsId();
-                    0 === tn
-                        ? nr({ location: e4, searchQuery: eb, intention: i, loadId: e })
+                    0 === ti
+                        ? nr({ location: e9, searchQuery: eR, intention: i, loadId: e })
                         : no({
-                              totalResults: tn,
-                              numEmojiLocked: tt?.locked.length ?? 0,
-                              location: e4,
-                              searchQuery: eb,
+                              totalResults: ti,
+                              numEmojiLocked: tn?.locked.length ?? 0,
+                              location: e9,
+                              searchQuery: eR,
                               intention: i,
                               loadId: e,
                           });
                 }
-                ev.current = eb;
-            }, [eb, e4, tn, tt, i]));
-        let t_ = es ?? ($ ? "div" : h.l),
-            tj = null != tr;
-        function tC(e, t) {
-            tg(e, { ...t, isBurst: eY });
+                eb.current = eR;
+            }, [eR, e9, ti, tn, i]));
+        let tj = es ?? ($ ? "div" : h.l),
+            tC = null != to;
+        function tN(e, t) {
+            tE(e, { ...t, isBurst: eQ });
         }
-        eN?.type === ey.a2.PREMIUM
+        eS?.type === ey.a2.PREMIUM
             ? (n = (0, l.jsx)(ne.default, {
-                  onUpsellClicked: tE,
-                  emojiDescriptor: eN.emojiDescriptor,
+                  onUpsellClicked: tp,
+                  emojiDescriptor: eS.emojiDescriptor,
                   pickerIntention: i,
-                  analyticsLocation: e4,
-                  onClose: () => eS(null),
+                  analyticsLocation: e9,
+                  onClose: () => ev(null),
                   channel: r,
               }))
-            : eN?.type === ey.a2.ROLE_SUBSCRIPTION &&
-              (n = (0, l.jsx)(D.A, { onClose: () => eS(null), guildId: eN.guildId, emojiId: eN.emojiId }));
-        let tN = (0, A.A)((e, t, n) => {
-                tC(
+            : eS?.type === ey.a2.ROLE_SUBSCRIPTION &&
+              (n = (0, l.jsx)(D.A, { onClose: () => ev(null), guildId: eS.guildId, emojiId: eS.emojiId }));
+        let tS = (0, A.A)((e, t, n) => {
+                tN(
                     {
                         type: ey.bm.EMOJI,
                         emoji: e,
@@ -1984,42 +1988,42 @@ let nr = c()(B.bo, 200),
                     n,
                 );
             }),
-            tS = (0, l.jsx)(e7, {
+            tv = (0, l.jsx)(e7, {
                 channel: r,
                 pickerIntention: i,
-                emojiListRef: eO,
+                emojiListRef: eT,
                 onKeyDown: (e) => {
-                    (ty?.(e), eI?.(e));
+                    (tx?.(e), eA?.(e));
                 },
-                searchBarRef: eT,
-                onFocus: ep,
-                autoFocus: eA,
-                accessory: ej,
+                searchBarRef: ek,
+                onFocus: eI,
+                autoFocus: ej,
+                accessory: eC,
                 headerClassName: en,
-                diversitySurrogate: te,
-                isBurstReaction: eW,
+                diversitySurrogate: tt,
+                isBurstReaction: ez,
                 onBurstReactionToggle: function () {
-                    (ez(!eW), eT.current?.focus());
+                    (eZ(!ez), ek.current?.focus());
                 },
-                burstToggleRef: eZ,
+                burstToggleRef: eX,
                 renderHeader: ec,
                 showAddEmojiButton: ef,
                 closePopout: c,
             }),
-            tv = [];
-        N.Ay.hasFavoriteEmojis(eB) || tv.push(m.M.EMOJI_PICKER_FAVORITE_EMOJIS_TIP);
-        let tb = (0, l.jsxs)(s.Fragment, {
+            tb = [];
+        N.Ay.hasFavoriteEmojis(eW) || tb.push(m.M.EMOJI_PICKER_FAVORITE_EMOJIS_TIP);
+        let tR = (0, l.jsxs)(s.Fragment, {
                 children: [
-                    $ ? tS : null,
+                    $ ? tv : null,
                     (0, l.jsxs)("div", {
                         className: e6.uK,
-                        ref: eR,
+                        ref: eO,
                         children: [
                             (0, l.jsxs)("div", {
                                 children: [
                                     (0, l.jsx)(t9.A, { channel: r, closePopout: c }),
                                     (0, l.jsx)(C.Ay, {
-                                        contentTypes: tv,
+                                        contentTypes: tb,
                                         children: (e) => {
                                             let { visibleContent: t, markAsDismissed: n } = e;
                                             if (t === m.M.EMOJI_PICKER_FAVORITE_EMOJIS_TIP)
@@ -2033,75 +2037,76 @@ let nr = c()(B.bo, 200),
                                 : (0, l.jsx)("div", {
                                       className: e6.Iy,
                                       id: ex.lq,
-                                      ...tA,
-                                      children: tj
+                                      ...ty,
+                                      children: tC
                                           ? (0, l.jsx)(t6, {
-                                                collapsedSections: tl,
-                                                diversitySurrogate: te,
-                                                emojiGrid: tu,
-                                                emojiListRef: eO,
+                                                collapsedSections: ts,
+                                                diversitySurrogate: tt,
+                                                emojiGrid: td,
+                                                emojiListRef: eT,
                                                 emojiSize: f,
-                                                getEmojiItemProps: tp,
-                                                getEmojiRowProps: tI,
-                                                gridWidth: tr,
-                                                isUsingKeyboardNavigation: tx,
-                                                onEmojiSelect: tC,
-                                                onRemovePack: eV,
-                                                onViewEmojiPacks: ek ? eD : void 0,
-                                                showEmojiPacksDiscovery: eF,
-                                                onDismissEmojiPacksDiscovery: eK,
-                                                setUpsellConfigs: eS,
-                                                rowCount: tu.length,
-                                                rowCountBySection: to,
-                                                sectionDescriptors: ta,
-                                                setCollapsedSections: ts,
-                                                channelGuildId: eB,
+                                                getEmojiItemProps: tI,
+                                                getEmojiRowProps: tA,
+                                                gridWidth: to,
+                                                isUsingKeyboardNavigation: t_,
+                                                onEmojiSelect: tN,
+                                                onRemovePack: e$,
+                                                onViewEmojiPacks: ew ? eU : void 0,
+                                                showEmojiPacksDiscovery: eK,
+                                                onDismissEmojiPacksDiscovery: eV,
+                                                setUpsellConfigs: ev,
+                                                rowCount: td.length,
+                                                rowCountBySection: ta,
+                                                sectionDescriptors: tu,
+                                                setCollapsedSections: tr,
+                                                channelGuildId: eW,
                                                 messageId: eo,
-                                                isBurstReaction: eY,
+                                                isBurstReaction: eQ,
                                                 listHeaderClassName: eu,
                                             })
                                           : null,
                                   }),
                         ],
                     }),
-                    (0, l.jsx)(tc, { emojiGrid: tu, className: e6.qV, guildId: eB, pickerIntention: i, channel: r }),
+                    (0, l.jsx)(tc, { emojiGrid: td, className: e6.qV, guildId: eW, pickerIntention: i, channel: r }),
                     n,
                     i === e8.EmojiIntention.REACTION
-                        ? (0, l.jsx)(Z.A, { targetElementRef: eZ, shouldShow: eW && !eq, onDismiss: () => ez(!1) })
+                        ? (0, l.jsx)(Z.A, { targetElementRef: eX, shouldShow: ez && !eY, onDismiss: () => eZ(!1) })
                         : null,
                 ],
             }),
-            tR = (0, l.jsx)(E.A, {
-                ...e4,
-                children: (0, l.jsxs)(t_, {
+            tO = (0, l.jsx)(E.A, {
+                ...e9,
+                children: (0, l.jsxs)(tj, {
                     id: ex.Do,
-                    "aria-labelledby": $ && !eP ? ex.k1 : void 0,
-                    role: $ && !eP ? "tabpanel" : void 0,
-                    className: o()(e6.iE, { [e6.r6]: $, [e6.cB]: eY }),
+                    "aria-labelledby": $ && !eM ? ex.k1 : void 0,
+                    role: $ && !eM ? "tabpanel" : void 0,
+                    className: o()(e6.iE, { [e6.r6]: $, [e6.cB]: eQ }),
                     children: [
-                        $ || eP ? null : tS,
+                        $ || eM ? null : tv,
                         (0, l.jsx)("div", {
-                            className: o()(e6.Fb, et, { [e6.eW]: eP && !$ }),
+                            className: o()(e6.Fb, et, { [e6.eW]: eM && !$ }),
                             onScroll: ni,
-                            children: eP ? (0, l.jsx)(R.A, { onBack: () => eM?.(!1), onSelectEmoji: tN }) : tb,
+                            children: eM ? (0, l.jsx)(R.A, { onBack: () => eD?.(!1), onSelectEmoji: tS }) : tR,
                         }),
-                        er || eP
+                        er || eM
                             ? null
                             : (0, l.jsx)(eJ, {
                                   className: o()(e6.jv, ed),
-                                  emojiListRef: eO,
-                                  sectionDescriptors: ta,
+                                  emojiListRef: eT,
+                                  sectionDescriptors: tu,
                                   intention: i,
+                                  bypassPremiumEmojiEntitlement: eh,
                                   channel: r,
-                                  fallbackGuildId: eB,
+                                  fallbackGuildId: eW,
                                   showOnlyUnicode: em,
-                                  pinnedPacks: e$,
-                                  onViewEmojiPacks: ek ? eD : void 0,
-                                  showEmojiPacksDiscovery: eF,
-                                  onDismissEmojiPacksDiscovery: eG,
+                                  pinnedPacks: eB,
+                                  onViewEmojiPacks: ew ? eU : void 0,
+                                  showEmojiPacksDiscovery: eK,
+                                  onDismissEmojiPacksDiscovery: eF,
                               }),
                     ],
                 }),
             });
-        return (0, l.jsx)(_.f5, { value: e9, children: tR });
+        return (0, l.jsx)(_.f5, { value: te, children: tO });
     });

@@ -2044,7 +2044,7 @@ let nR = a()(N.bo, 200),
             { diversitySurrogate: t_ } = (0, d.cf)([L.Ay], () => ({ diversitySurrogate: L.Ay.diversitySurrogate })),
             tj = null != ey,
             tC = tj && "" !== eO,
-            tN = (0, N.sL)(tj ? "" : eO, e4, a, ep),
+            tN = (0, N.sL)(tj ? "" : eO, e4, a, { showOnlyUnicode: ep }),
             tS = l.useCallback(() => ew.current?.focus(), [ew]);
         (0, ei.A)(tC, tS);
         let tv = null == tN ? 0 : tN.locked.length + tN.unlocked.length,

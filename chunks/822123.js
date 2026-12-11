@@ -289,11 +289,13 @@ function U(e) {
                     ...v(r),
                 });
             },
-            sL: function (e, t, n, r) {
+            sL: function (e, t, n) {
+                let { showOnlyUnicode: r = !1, bypassPremiumEmojiEntitlement: a = !1 } =
+                    arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                 i.useEffect(() => {
                     E.bW.loadIfNecessary();
                 }, []);
-                let a = (0, O.Re)(n);
+                let l = (0, O.Re)(n);
                 return (0, s.bG)(
                     [o.Ay],
                     () => {
@@ -305,11 +307,12 @@ function U(e) {
                                   query: i,
                                   count: 0,
                                   intention: n,
-                                  includeExternalGuilds: a,
+                                  includeExternalGuilds: l,
                                   showOnlyUnicode: r,
+                                  bypassPremiumEmojiEntitlement: a,
                               });
                     },
-                    [e, t, n, a, r],
+                    [e, t, n, l, r, a],
                     s.My,
                 );
             },
