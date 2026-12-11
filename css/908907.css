@@ -5336,6 +5336,7 @@ img.messageBadge_k8jyN7 {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    margin-inline: auto;
     min-height: 100%
 }
 
@@ -6265,4 +6266,4 @@ html .tabBadge_u88IQl {
     width: 100%
 }
 
-/*# sourceMappingURL=908907.809875b76faa3dcd.css.map*/
+/*# sourceMappingURL=908907.e18229f72e8eed3c.css.map*/
