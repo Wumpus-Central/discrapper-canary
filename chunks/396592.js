@@ -1,3 +1,3 @@
-a.exports = JSON.parse(
-    '{"q1D42l":["L\xe5st"],"Qaxl2i":["Hudton"],"LzorWu":["Alfabetisk ordning"],"rt73eS":["Ofta anv\xe4nda"],"L7XfA6":["Senaste"],"+ARzoH":["Nyligen anv\xe4nda"],"prSmEH":["Inga resultat"],"BYt55g":["Ljud"]}',
+t.exports = JSON.parse(
+    '{"q1D42l":["L\xe5st"],"zkXn2B":["Byt till standardsortering f\xf6r att ordna om Favoriter"],"jRSNUe":["Du kan bara \xe4ndra ordningen p\xe5 emojier i Favoriter"],"4w8hVb":["V\xe4xla till standard"],"Qaxl2i":["Hudton"],"LzorWu":["Alfabetisk ordning"],"rt73eS":["Ofta anv\xe4nda"],"L7XfA6":["Senaste"],"+ARzoH":["Nyligen anv\xe4nda"],"PwbnCt":["Inga platser kvar"],"T/w5HF":["Emojiresultat"],"flJBig":["Emojier tillg\xe4ngliga med Nitro"],"uSmpaV":["GIF-resultat"],"prSmEH":["Inga resultat"],"5x+7Jv":["Hitta det perfekta uttrycket"],"bGjkAy":["S\xf6kresultat"],"ewW6pM":["Dekaler tillg\xe4ngliga med Nitro"],"u3qPjv":["Dekalresultat"],"BYt55g":["Ljud"],"eMPWlT":["Scrolla till dekalpaket"]}',
 );

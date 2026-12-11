@@ -1,3 +1,3 @@
-e.exports = JSON.parse(
-    '{"q1D42l":["Bloccato"],"Qaxl2i":["Carnagione"],"LzorWu":["Alfabetico"],"rt73eS":["Utilizzate di frequente"],"L7XfA6":["Pi\xf9 recenti"],"+ARzoH":["Usate di recente"],"prSmEH":["Nessun risultato"],"BYt55g":["Suoni"]}',
+i.exports = JSON.parse(
+    '{"q1D42l":["Non disponibile"],"zkXn2B":["Per riordinare i Preferiti, passa all\'ordine predefinito"],"jRSNUe":["Puoi riordinare le emoji solo nei Preferiti"],"4w8hVb":["Passa a predefinito"],"Qaxl2i":["Carnagione"],"LzorWu":["Alfabetico"],"rt73eS":["Utilizzate di frequente"],"L7XfA6":["Pi\xf9 recenti"],"+ARzoH":["Usate di recente"],"PwbnCt":["Nessuno slot rimasto"],"T/w5HF":["Emoji trovate"],"flJBig":["Emoji disponibile con Nitro"],"uSmpaV":["GIF trovate"],"prSmEH":["Nessun risultato"],"5x+7Jv":["Trova l\'espressione perfetta"],"bGjkAy":["Risultati di ricerca"],"ewW6pM":["Adesivi disponibili con Nitro"],"u3qPjv":["Adesivi trovati"],"BYt55g":["Suoni"],"eMPWlT":["Scorri fino ai pacchetti di adesivi"]}',
 );

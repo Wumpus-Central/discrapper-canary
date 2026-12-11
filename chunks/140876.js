@@ -1,3 +1,3 @@
-l.exports = JSON.parse(
-    '{"q1D42l":["Kilitli"],"Qaxl2i":["Ten rengi"],"LzorWu":["Alfabetik"],"rt73eS":["S\u0131k kullan\u0131lan"],"L7XfA6":["En Yeni"],"+ARzoH":["Son kullan\u0131lanlar"],"prSmEH":["Sonu\xe7 yok"],"BYt55g":["Sesler"]}',
+a.exports = JSON.parse(
+    '{"q1D42l":["Kilitli"],"zkXn2B":["Favorileri yeniden d\xfczenlemek i\xe7in Varsay\u0131lan s\u0131ralamaya ge\xe7"],"jRSNUe":["Yaln\u0131zca Favoriler\'deki emojileri yeniden s\u0131ralayabilirsin"],"4w8hVb":["Varsay\u0131lana ge\xe7"],"Qaxl2i":["Ten rengi"],"LzorWu":["Alfabetik"],"rt73eS":["S\u0131k kullan\u0131lan"],"L7XfA6":["En Yeni"],"+ARzoH":["Son kullan\u0131lanlar"],"PwbnCt":["Bo\u015F yuva kalmad\u0131"],"T/w5HF":["Emoji sonu\xe7lar\u0131"],"flJBig":["Emoji Nitro ile kullan\u0131labilir"],"uSmpaV":["GIF sonu\xe7lar\u0131"],"prSmEH":["Sonu\xe7 yok"],"5x+7Jv":["M\xfckemmel tepkiyi bul"],"bGjkAy":["Arama sonu\xe7lar\u0131"],"ewW6pM":["Nitro ile kullan\u0131labilen \xe7\u0131kartmalar"],"u3qPjv":["\xc7\u0131kartma sonu\xe7lar\u0131"],"BYt55g":["Sesler"],"eMPWlT":["\xc7\u0131kartma paketlerine kayd\u0131r"]}',
 );

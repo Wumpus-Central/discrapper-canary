@@ -1,3 +1,3 @@
 e.exports = JSON.parse(
-    '{"q1D42l":["Vergrendeld"],"Qaxl2i":["Huidskleur"],"LzorWu":["Alfabetisch"],"rt73eS":["Vaak gebruikt"],"L7XfA6":["Gloednieuw"],"+ARzoH":["Recent gebruikt"],"prSmEH":["Geen resultaten"],"BYt55g":["Geluiden"]}',
+    '{"q1D42l":["Vergrendeld"],"zkXn2B":["Schakel over naar de standaardsortering om favorieten opnieuw te ordenen"],"jRSNUe":["Je kunt emoji alleen opnieuw ordenen in favorieten"],"4w8hVb":["Overschakelen naar standaard"],"Qaxl2i":["Huidskleur"],"LzorWu":["Alfabetisch"],"rt73eS":["Vaak gebruikt"],"L7XfA6":["Gloednieuw"],"+ARzoH":["Recent gebruikt"],"PwbnCt":["Geen vakken meer beschikbaar"],"T/w5HF":["Emojiresultaten"],"flJBig":["Emoji beschikbaar met Nitro"],"uSmpaV":["GIF-resultaten"],"prSmEH":["Geen resultaten"],"5x+7Jv":["Zoek de perfecte uitdrukking"],"bGjkAy":["Zoekresultaten"],"ewW6pM":["Stickers beschikbaar met Nitro"],"u3qPjv":["Stickerresultaten"],"BYt55g":["Geluiden"],"eMPWlT":["Naar stickerpakketten scrollen"]}',
 );

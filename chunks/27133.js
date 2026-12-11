@@ -1,3 +1,3 @@
 e.exports = JSON.parse(
-    '{"q1D42l":["L\xe5st"],"Qaxl2i":["Hudfarve"],"LzorWu":["Alfabetisk"],"rt73eS":["Ofte brugt"],"L7XfA6":["Nyeste"],"+ARzoH":["Lukket for nyligt"],"prSmEH":["Ingen resultater"],"BYt55g":["Lyde"]}',
+    '{"q1D42l":["L\xe5st"],"zkXn2B":["Skift til standardsortering for at \xe6ndre r\xe6kkef\xf8lgen i Favoritter"],"jRSNUe":["Du kan kun \xe6ndre r\xe6kkef\xf8lgen af emojis i Favoritter"],"4w8hVb":["Skift til standard"],"Qaxl2i":["Hudfarve"],"LzorWu":["Alfabetisk"],"rt73eS":["Ofte brugt"],"L7XfA6":["Nyeste"],"+ARzoH":["Lukket for nyligt"],"PwbnCt":["Ingen pladser tilbage"],"T/w5HF":["Emoji-resultater"],"flJBig":["Emojis tilg\xe6ngelige med Nitro"],"uSmpaV":["GIF-resultater"],"prSmEH":["Ingen resultater"],"5x+7Jv":["Find det perfekte udtryk"],"bGjkAy":["S\xf8geresultater"],"ewW6pM":["Stickere tilg\xe6ngelige med Nitro"],"u3qPjv":["Sticker-resultater"],"BYt55g":["Lyde"],"eMPWlT":["Rul til sticker-pakker"]}',
 );

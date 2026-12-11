@@ -1,3 +1,3 @@
 e.exports = JSON.parse(
-    '{"q1D42l":["Gesperrt"],"Qaxl2i":["Hautfarbe"],"LzorWu":["Alphabetisch"],"rt73eS":["H\xe4ufig verwendet"],"L7XfA6":["Brandneu"],"+ARzoH":["K\xfcrzlich verwendet"],"prSmEH":["Keine Ergebnisse"],"BYt55g":["T\xf6ne"]}',
+    '{"q1D42l":["Gesperrt"],"zkXn2B":["Wechsle zur Standardsortierung, um Favoriten neu anzuordnen"],"jRSNUe":["Du kannst Emojis nur in den Favoriten neu anordnen"],"4w8hVb":["Zu Standard wechseln"],"Qaxl2i":["Hautfarbe"],"LzorWu":["Alphabetisch"],"rt73eS":["H\xe4ufig verwendet"],"L7XfA6":["Brandneu"],"+ARzoH":["K\xfcrzlich verwendet"],"PwbnCt":["Keine Pl\xe4tze mehr \xfcbrig"],"T/w5HF":["Emoji-Ergebnisse"],"flJBig":["Mit Nitro verf\xfcgbare Emojis"],"uSmpaV":["GIF-Ergebnisse"],"prSmEH":["Keine Ergebnisse"],"5x+7Jv":["Finde den perfekten Ausdruck"],"bGjkAy":["Suchergebnisse"],"ewW6pM":["Mit Nitro verf\xfcgbare Sticker"],"u3qPjv":["Stickerergebnisse"],"BYt55g":["T\xf6ne"],"eMPWlT":["Scrolle zu Sticker-Paketen"]}',
 );

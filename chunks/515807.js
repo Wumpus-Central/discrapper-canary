@@ -1,3 +1,3 @@
-e.exports = JSON.parse(
-    '{"q1D42l":["Bloqueado"],"Qaxl2i":["Tom de pele"],"LzorWu":["Alfab\xe9tico"],"rt73eS":["Utilizadas com frequ\xeancia"],"L7XfA6":["Mais novos"],"+ARzoH":["Usado recentemente"],"prSmEH":["Nenhum resultado"],"BYt55g":["Sons"]}',
+o.exports = JSON.parse(
+    '{"q1D42l":["Bloqueado"],"zkXn2B":["Para reorganizar os favoritos, mude para a ordena\xe7\xe3o padr\xe3o"],"jRSNUe":["Voc\xea s\xf3 pode reorganizar emojis nos favoritos"],"4w8hVb":["Mudar para o padr\xe3o"],"Qaxl2i":["Tom de pele"],"LzorWu":["Alfab\xe9tico"],"rt73eS":["Utilizadas com frequ\xeancia"],"L7XfA6":["Mais novos"],"+ARzoH":["Usado recentemente"],"PwbnCt":["Nenhum espa\xe7o dispon\xedvel"],"T/w5HF":["Resultados de emojis"],"flJBig":["Emoji dispon\xedvel com o Nitro"],"uSmpaV":["Resultados de GIFs"],"prSmEH":["Nenhum resultado"],"5x+7Jv":["Encontre a express\xe3o perfeita"],"bGjkAy":["Resultados de busca"],"ewW6pM":["Figurinhas dispon\xedveis com Nitro"],"u3qPjv":["Resultados de figurinhas"],"BYt55g":["Sons"],"eMPWlT":["Role at\xe9 os pacotes de figurinhas"]}',
 );

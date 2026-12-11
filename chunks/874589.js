@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"BuFOwE":["\u0110\u1ECBnh d\u1EA1ng"]}');
+h.exports = JSON.parse(
+    '{"BuFOwE":["\u0110\u1ECBnh d\u1EA1ng"],"KC3qmW":["Ch\xe8n d\u1EA5u th\u1EDDi gian"],"YdICLA":["Ch\u1EC9nh s\u1EEDa d\u1EA5u th\u1EDDi gian: ",[1,"date"]],"Z1+mZU":["M\u1EDF tr\xecnh ch\u1EC9nh s\u1EEDa d\u1EA5u th\u1EDDi gian"],"IamGW0":[[1,"zone"]," (UTC",[1,"offset"],") \xb7 M\u1ECDi ng\u01B0\u1EDDi s\u1EBD th\u1EA5y m\u1ED1c n\xe0y theo gi\u1EDD \u0111\u1ECBa ph\u01B0\u01A1ng c\u1EE7a ri\xeang h\u1ECD"],"y2BeR8":["Ch\u1EC9nh s\u1EEDa d\u1EA5u th\u1EDDi gian"],"h55fr3":["Kh\xf4ng th\u1EC3 hi\u1EC3u \u201C",[1,"query"],"\u201D. H\xe3y th\u1EED ng\xe0y kh\xe1c ho\u1EB7c m\u1EDF tr\xecnh ch\u1EC9nh s\u1EEDa d\u1EA5u th\u1EDDi gian."]}',
+);

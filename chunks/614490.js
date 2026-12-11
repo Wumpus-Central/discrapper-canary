@@ -1,3 +1,3 @@
-a.exports = JSON.parse(
-    '{"q1D42l":["Zablokowana"],"Qaxl2i":["Odcie\u0144 sk\xf3ry"],"LzorWu":["Alfabetycznie"],"rt73eS":["Cz\u0119sto u\u017Cywane"],"L7XfA6":["Najnowsze"],"+ARzoH":["Ostatnio u\u017Cywane"],"prSmEH":["Brak wynik\xf3w"],"BYt55g":["D\u017Awi\u0119ki"]}',
+i.exports = JSON.parse(
+    '{"q1D42l":["Zablokowana"],"zkXn2B":["Aby zmieni\u0107 kolejno\u015B\u0107 w Ulubionych, prze\u0142\u0105cz na sortowanie domy\u015Blne"],"jRSNUe":["Kolejno\u015B\u0107 emoji mo\u017Cesz zmienia\u0107 tylko w Ulubionych"],"4w8hVb":["Prze\u0142\u0105cz na domy\u015Blne"],"Qaxl2i":["Odcie\u0144 sk\xf3ry"],"LzorWu":["Alfabetycznie"],"rt73eS":["Cz\u0119sto u\u017Cywane"],"L7XfA6":["Najnowsze"],"+ARzoH":["Ostatnio u\u017Cywane"],"PwbnCt":["Brak wolnych miejsc"],"T/w5HF":["Wyniki dla emoji"],"flJBig":["Emoji dost\u0119pne z Nitro"],"uSmpaV":["Wyniki dla GIF-\xf3w"],"prSmEH":["Brak wynik\xf3w"],"5x+7Jv":["Znajd\u017A idealny spos\xf3b, by si\u0119 wyrazi\u0107"],"bGjkAy":["Wyniki wyszukiwania"],"ewW6pM":["Naklejki dost\u0119pne z Nitro"],"u3qPjv":["Wyniki dla naklejek"],"BYt55g":["D\u017Awi\u0119ki"],"eMPWlT":["Przewi\u0144 do pakiet\xf3w naklejek"]}',
 );
