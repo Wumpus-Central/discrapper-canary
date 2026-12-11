@@ -8,12 +8,12 @@
         BadgesCoachmarkRive: () => p.U,
         BoostGemLevelOneRive: () => D.t,
         BoostGemLevelThreeRive: () => v.z,
-        BoostGemLevelTwoRive: () => O.J,
-        BoostThisServerRive: () => L.D,
+        BoostGemLevelTwoRive: () => L.J,
+        BoostThisServerRive: () => O.D,
         CameraRive: () => N,
         CheckpointCardRive: () => j,
         CheckpointCharacterRive: () => G.W,
-        CheckpointFriendsRive: () => E.m,
+        CheckpointFriendsRive: () => J.m,
         CheckpointIntroRive: () => U,
         CheckpointKnickKnacksRive: () => z.U,
         CheckpointNumbersRive: () => K.j,
@@ -31,22 +31,21 @@
         NitroQuestOrbsMultiplierRive: () => nA.E,
         NitroRewardsMouseRive: () => nN.C,
         NitroWishlistingWumpusRive: () => nj,
-        OrbsIllustration_HandsRive: () => nX,
-        PerfTestRive: () => nT.Q,
-        PulseGradientRive: () => nU.M,
-        ScreenshareRive: () => n$,
-        ServerHubPerkRive: () => n0.f,
-        SettingsRive: () => n7,
-        SoundboardRive: () => et,
-        StickerRive: () => ed,
-        TabHoverGradientRive: () => ec.U,
-        TeenScreenTimeRive: () => es.w,
-        ThemeAwareNitroWishlistingWumpusRive: () => eu.u,
-        UnlockRive: () => eb.V,
-        VibingWumpusBackgroundRive: () => eg.R,
-        VibingWumpusRive: () => ef.Z,
-        WandAndSparklesRive: () => eI,
-        WaveformRive: () => eO,
+        PerfTestRive: () => nG.Q,
+        PulseGradientRive: () => nJ.M,
+        ScreenshareRive: () => nU,
+        ServerHubPerkRive: () => nz.f,
+        SettingsRive: () => n0,
+        SoundboardRive: () => n8,
+        StickerRive: () => et,
+        TabHoverGradientRive: () => ea.U,
+        TeenScreenTimeRive: () => eo.w,
+        ThemeAwareNitroWishlistingWumpusRive: () => ei.u,
+        UnlockRive: () => er.V,
+        VibingWumpusBackgroundRive: () => ed.R,
+        VibingWumpusRive: () => el.Z,
+        WandAndSparklesRive: () => eg,
+        WaveformRive: () => eI,
     }));
 var a = t(586036),
     o = t(477900),
@@ -85,8 +84,8 @@ let S = {
         "Shapes-ButtonDark 2_nested_comp_0": {},
     },
     m = { "Icon Apps": ["Instance"], "Shapes-ButtonDark 2_nested_comp_0": [] },
-    B = { "Icon Apps": ["State Machine 1"], "Shapes-ButtonDark 2_nested_comp_0": [] },
-    C = {
+    C = { "Icon Apps": ["State Machine 1"], "Shapes-ButtonDark 2_nested_comp_0": [] },
+    B = {
         "Icon Apps": function (n) {
             let { dataBinding: e, onDataBindingChange: t } = n,
                 { instance: a, reducedMotionEnabled: o, playIfNeeded: i } = (0, g.o)();
@@ -103,7 +102,7 @@ function I(n) {
         { status: s, buffer: u } = (0, d.CE)(f),
         b = (0, d.m2)(f),
         g = i.useCallback(() => {
-            let n = C[e];
+            let n = B[e];
             return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
         }, [e, a, r]);
     return s === d.BW.Loading
@@ -115,7 +114,7 @@ function I(n) {
               stateMachine: t,
               artboardProperties: S,
               artboardViewModelInstances: m,
-              artboardStateMachines: B,
+              artboardStateMachines: C,
               renderDataBinding: g,
               ...c,
           });
@@ -126,8 +125,8 @@ var h = t(65274),
     k = t(943654),
     D = t(54759),
     v = t(817943),
-    O = t(768179),
-    L = t(449349);
+    L = t(768179),
+    O = t(449349);
 let P =
         "https://cdn.discordapp.com/assets/content/68db361d2b44a8fb84b26d6a1bb67b206a4c22839ea414a95fdb8090859ceb15.riv",
     _ = { "Icon Camera": { reducedMotion: "boolean", fill: "color", on: "boolean" }, "Animation Main": {} },
@@ -672,10 +671,10 @@ function j(n) {
 }
 j.riveSrc = F;
 var G = t(516749),
-    E = t(360450);
-let J =
+    J = t(360450);
+let Q =
         "https://cdn.discordapp.com/assets/content/756c8e37a14fc267712502cc0892be86b2e98d9132fe075f9ba75fd9e9a0aa48.riv",
-    Q = {
+    E = {
         "Checkpoint Intro Desktop": {
             reducedMotion: "boolean",
             Subtitle: "string",
@@ -770,8 +769,8 @@ let J =
     };
 function U(n) {
     let { artboard: e = "Checkpoint Intro Desktop", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
-        { status: s, buffer: u } = (0, d.CE)(J),
-        b = (0, d.m2)(J),
+        { status: s, buffer: u } = (0, d.CE)(Q),
+        b = (0, d.m2)(Q),
         f = i.useCallback(() => {
             let n = T[e];
             return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
@@ -783,14 +782,14 @@ function U(n) {
               buffer: u,
               artboard: e,
               stateMachine: t,
-              artboardProperties: Q,
+              artboardProperties: E,
               artboardViewModelInstances: H,
               artboardStateMachines: X,
               renderDataBinding: f,
               ...c,
           });
 }
-U.riveSrc = J;
+U.riveSrc = Q;
 var z = t(206701),
     K = t(673247);
 let Z =
@@ -916,8 +915,8 @@ function nS(n) {
 nS.riveSrc = nu;
 let nm =
         "https://cdn.discordapp.com/assets/content/8e353d3c072ce1dabfe758985f12a0a7b2648fb0ea4d1451ce341be8ac045e8b.riv",
-    nB = { "Icon Gift": { reducedMotion: "boolean", fill: "color" } },
-    nC = { "Icon Gift": ["Instance"] },
+    nC = { "Icon Gift": { reducedMotion: "boolean", fill: "color" } },
+    nB = { "Icon Gift": ["Instance"] },
     nI = { "Icon Gift": ["State Machine 1"] },
     nh = {
         "Icon Gift": function (n) {
@@ -945,8 +944,8 @@ function np(n) {
               buffer: u,
               artboard: e,
               stateMachine: t,
-              artboardProperties: nB,
-              artboardViewModelInstances: nC,
+              artboardProperties: nC,
+              artboardViewModelInstances: nB,
               artboardStateMachines: nI,
               renderDataBinding: f,
               ...c,
@@ -957,11 +956,11 @@ var nk = t(470170),
     nD = t(970002);
 let nv =
         "https://cdn.discordapp.com/assets/content/b233c7200b1252c48d61fdecf9171fa0692336a9d7134111408bf02e5a07cbb0.riv",
-    nO = {
+    nL = {
         "Icon Microphone": { reducedMotion: "boolean", fill: "color", on: "boolean" },
         "Animation Main": { reducedMotion: "boolean", fill: "color", on: "boolean" },
     },
-    nL = { "Icon Microphone": ["Off", "On"], "Animation Main": ["Off", "On"] },
+    nO = { "Icon Microphone": ["Off", "On"], "Animation Main": ["Off", "On"] },
     nP = { "Icon Microphone": ["State Machine 1"], "Animation Main": [] },
     n_ = {
         "Icon Microphone": function (n) {
@@ -1000,8 +999,8 @@ function nw(n) {
               buffer: u,
               artboard: e,
               stateMachine: t,
-              artboardProperties: nO,
-              artboardViewModelInstances: nL,
+              artboardProperties: nL,
+              artboardViewModelInstances: nO,
               artboardStateMachines: nP,
               renderDataBinding: f,
               ...c,
@@ -1046,54 +1045,14 @@ function nj(n) {
           });
 }
 nj.riveSrc = nF;
-let nG =
-        "https://cdn.discordapp.com/assets/content/1f36d546a4ac8054dbd6ab0384a6aa4bf3c574c8b435c58e0e4e8d922a0a4cce.riv",
-    nE = { "Bounties Illo Hands": { reducedMotion: "boolean" }, "Orb shine": { reducedMotion: "boolean" } },
-    nJ = { "Bounties Illo Hands": ["Instance"], "Orb shine": ["Instance"] },
-    nQ = { "Bounties Illo Hands": ["State Machine 1"], "Orb shine": ["SM_Orb"] },
-    nH = {
-        "Bounties Illo Hands": function (n) {
-            let { dataBinding: e } = n,
-                { instance: t, reducedMotionEnabled: a, playIfNeeded: o } = (0, g.o)();
-            return ((0, M.Dr)("reducedMotion", t, e?.reducedMotion ?? a, void 0, o), null);
-        },
-        "Orb shine": function (n) {
-            let { dataBinding: e } = n,
-                { instance: t, reducedMotionEnabled: a, playIfNeeded: o } = (0, g.o)();
-            return ((0, M.Dr)("reducedMotion", t, e?.reducedMotion ?? a, void 0, o), null);
-        },
-    };
-function nX(n) {
-    let { artboard: e = "Bounties Illo Hands", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
-        { status: s, buffer: u } = (0, d.CE)(nG),
-        b = (0, d.m2)(nG),
-        f = i.useCallback(() => {
-            let n = nH[e];
-            return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
-        }, [e, a, r]);
-    return s === d.BW.Loading
-        ? null
-        : (0, o.jsx)(l.w, {
-              ...(b ? { key: "override" } : {}),
-              buffer: u,
-              artboard: e,
-              stateMachine: t,
-              artboardProperties: nE,
-              artboardViewModelInstances: nJ,
-              artboardStateMachines: nQ,
-              renderDataBinding: f,
-              ...c,
-          });
-}
-nX.riveSrc = nG;
-var nT = t(3265),
-    nU = t(893030);
-let nz =
+var nG = t(3265),
+    nJ = t(893030);
+let nQ =
         "https://cdn.discordapp.com/assets/content/81335b0dc82d36c4619b28807eff4e3a0970ec1254f30432306b1f0789ea720f.riv",
-    nK = { "Icon Screenshare": { reducedMotion: "boolean", fill: "color", on: "boolean" } },
-    nZ = { "Icon Screenshare": ["Off", "On"] },
-    nq = { "Icon Screenshare": ["State Machine 1"] },
-    nY = {
+    nE = { "Icon Screenshare": { reducedMotion: "boolean", fill: "color", on: "boolean" } },
+    nH = { "Icon Screenshare": ["Off", "On"] },
+    nX = { "Icon Screenshare": ["State Machine 1"] },
+    nT = {
         "Icon Screenshare": function (n) {
             let { dataBinding: e, onDataBindingChange: t } = n,
                 { instance: a, reducedMotionEnabled: o, playIfNeeded: i } = (0, g.o)();
@@ -1105,12 +1064,12 @@ let nz =
             );
         },
     };
-function n$(n) {
+function nU(n) {
     let { artboard: e = "Icon Screenshare", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
-        { status: s, buffer: u } = (0, d.CE)(nz),
-        b = (0, d.m2)(nz),
+        { status: s, buffer: u } = (0, d.CE)(nQ),
+        b = (0, d.m2)(nQ),
         f = i.useCallback(() => {
-            let n = nY[e];
+            let n = nT[e];
             return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
         }, [e, a, r]);
     return s === d.BW.Loading
@@ -1120,21 +1079,21 @@ function n$(n) {
               buffer: u,
               artboard: e,
               stateMachine: t,
-              artboardProperties: nK,
-              artboardViewModelInstances: nZ,
-              artboardStateMachines: nq,
+              artboardProperties: nE,
+              artboardViewModelInstances: nH,
+              artboardStateMachines: nX,
               renderDataBinding: f,
               ...c,
           });
 }
-n$.riveSrc = nz;
-var n0 = t(480749);
-let n1 =
+nU.riveSrc = nQ;
+var nz = t(480749);
+let nK =
         "https://cdn.discordapp.com/assets/content/fc07c76f16c51e32dd37d78bbc9f751da250e2c2b2411fcd56d9d42aea3a0594.riv",
-    n2 = { "Icon Settings": { reducedMotion: "boolean", fill: "color" } },
-    n6 = { "Icon Settings": ["Instance"] },
-    n3 = { "Icon Settings": ["State Machine 1"] },
-    n8 = {
+    nZ = { "Icon Settings": { reducedMotion: "boolean", fill: "color" } },
+    nq = { "Icon Settings": ["Instance"] },
+    nY = { "Icon Settings": ["State Machine 1"] },
+    n$ = {
         "Icon Settings": function (n) {
             let { dataBinding: e, onDataBindingChange: t } = n,
                 { instance: a, reducedMotionEnabled: o, playIfNeeded: i } = (0, g.o)();
@@ -1145,12 +1104,54 @@ let n1 =
             );
         },
     };
-function n7(n) {
+function n0(n) {
     let { artboard: e = "Icon Settings", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
+        { status: s, buffer: u } = (0, d.CE)(nK),
+        b = (0, d.m2)(nK),
+        f = i.useCallback(() => {
+            let n = n$[e];
+            return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
+        }, [e, a, r]);
+    return s === d.BW.Loading
+        ? null
+        : (0, o.jsx)(l.w, {
+              ...(b ? { key: "override" } : {}),
+              buffer: u,
+              artboard: e,
+              stateMachine: t,
+              artboardProperties: nZ,
+              artboardViewModelInstances: nq,
+              artboardStateMachines: nY,
+              renderDataBinding: f,
+              ...c,
+          });
+}
+n0.riveSrc = nK;
+let n1 =
+        "https://cdn.discordapp.com/assets/content/288f3e1773a2d5ecd66b085e33a1c3d56c16032e6f111012d891ac91c2080b7e.riv",
+    n2 = {
+        "Icon Soundboard": { reducedMotion: "boolean", fill: "color" },
+        Lottie_HoverOn_Soundboard_nested_comp_0: {},
+    },
+    n6 = { "Icon Soundboard": ["Instance"], Lottie_HoverOn_Soundboard_nested_comp_0: [] },
+    n3 = { "Icon Soundboard": ["State Machine 1"], Lottie_HoverOn_Soundboard_nested_comp_0: [] },
+    n7 = {
+        "Icon Soundboard": function (n) {
+            let { dataBinding: e, onDataBindingChange: t } = n,
+                { instance: a, reducedMotionEnabled: o, playIfNeeded: i } = (0, g.o)();
+            return (
+                (0, M.Dr)("reducedMotion", a, e?.reducedMotion ?? o, void 0, i),
+                (0, M.QJ)("fill", a, e?.fill, t?.fill, i),
+                null
+            );
+        },
+    };
+function n8(n) {
+    let { artboard: e = "Icon Soundboard", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
         { status: s, buffer: u } = (0, d.CE)(n1),
         b = (0, d.m2)(n1),
         f = i.useCallback(() => {
-            let n = n8[e];
+            let n = n7[e];
             return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
         }, [e, a, r]);
     return s === d.BW.Loading
@@ -1167,17 +1168,14 @@ function n7(n) {
               ...c,
           });
 }
-n7.riveSrc = n1;
+n8.riveSrc = n1;
 let n9 =
-        "https://cdn.discordapp.com/assets/content/288f3e1773a2d5ecd66b085e33a1c3d56c16032e6f111012d891ac91c2080b7e.riv",
-    n4 = {
-        "Icon Soundboard": { reducedMotion: "boolean", fill: "color" },
-        Lottie_HoverOn_Soundboard_nested_comp_0: {},
-    },
-    n5 = { "Icon Soundboard": ["Instance"], Lottie_HoverOn_Soundboard_nested_comp_0: [] },
-    en = { "Icon Soundboard": ["State Machine 1"], Lottie_HoverOn_Soundboard_nested_comp_0: [] },
+        "https://cdn.discordapp.com/assets/content/a216dbb295723b9f8ac54d1cd10511fac12a2fb99fa73c04a5e4f84c3adbe8ba.riv",
+    n5 = { "Icon Sticker": { reducedMotion: "boolean", fill: "color" }, Lottie_HoverOn_Sticker_nested_comp_0: {} },
+    n4 = { "Icon Sticker": ["Instance"], Lottie_HoverOn_Sticker_nested_comp_0: [] },
+    en = { "Icon Sticker": ["State Machine 1"], Lottie_HoverOn_Sticker_nested_comp_0: [] },
     ee = {
-        "Icon Soundboard": function (n) {
+        "Icon Sticker": function (n) {
             let { dataBinding: e, onDataBindingChange: t } = n,
                 { instance: a, reducedMotionEnabled: o, playIfNeeded: i } = (0, g.o)();
             return (
@@ -1188,7 +1186,7 @@ let n9 =
         },
     };
 function et(n) {
-    let { artboard: e = "Icon Soundboard", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
+    let { artboard: e = "Icon Sticker", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
         { status: s, buffer: u } = (0, d.CE)(n9),
         b = (0, d.m2)(n9),
         f = i.useCallback(() => {
@@ -1202,77 +1200,38 @@ function et(n) {
               buffer: u,
               artboard: e,
               stateMachine: t,
-              artboardProperties: n4,
-              artboardViewModelInstances: n5,
+              artboardProperties: n5,
+              artboardViewModelInstances: n4,
               artboardStateMachines: en,
               renderDataBinding: f,
               ...c,
           });
 }
 et.riveSrc = n9;
-let ea =
-        "https://cdn.discordapp.com/assets/content/a216dbb295723b9f8ac54d1cd10511fac12a2fb99fa73c04a5e4f84c3adbe8ba.riv",
-    eo = { "Icon Sticker": { reducedMotion: "boolean", fill: "color" }, Lottie_HoverOn_Sticker_nested_comp_0: {} },
-    ei = { "Icon Sticker": ["Instance"], Lottie_HoverOn_Sticker_nested_comp_0: [] },
-    er = { "Icon Sticker": ["State Machine 1"], Lottie_HoverOn_Sticker_nested_comp_0: [] },
-    el = {
-        "Icon Sticker": function (n) {
-            let { dataBinding: e, onDataBindingChange: t } = n,
-                { instance: a, reducedMotionEnabled: o, playIfNeeded: i } = (0, g.o)();
-            return (
-                (0, M.Dr)("reducedMotion", a, e?.reducedMotion ?? o, void 0, i),
-                (0, M.QJ)("fill", a, e?.fill, t?.fill, i),
-                null
-            );
-        },
-    };
-function ed(n) {
-    let { artboard: e = "Icon Sticker", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
-        { status: s, buffer: u } = (0, d.CE)(ea),
-        b = (0, d.m2)(ea),
-        f = i.useCallback(() => {
-            let n = el[e];
-            return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
-        }, [e, a, r]);
-    return s === d.BW.Loading
-        ? null
-        : (0, o.jsx)(l.w, {
-              ...(b ? { key: "override" } : {}),
-              buffer: u,
-              artboard: e,
-              stateMachine: t,
-              artboardProperties: eo,
-              artboardViewModelInstances: ei,
-              artboardStateMachines: er,
-              renderDataBinding: f,
-              ...c,
-          });
-}
-ed.riveSrc = ea;
-var ec = t(704007),
-    es = t(287172),
-    eu = t(580573),
-    eb = t(213695),
-    ef = t(372880),
-    eg = t(3200);
-let eM =
+var ea = t(704007),
+    eo = t(287172),
+    ei = t(580573),
+    er = t(213695),
+    el = t(372880),
+    ed = t(3200);
+let ec =
         "https://cdn.discordapp.com/assets/content/026e9c119f280f5edf3ba486ba20c26e21c5dac14dfedd0a238373298bf289f0.riv",
-    eS = { "Surprise Me": { fill: "color" } },
-    em = { "Surprise Me": [""] },
-    eB = { "Surprise Me": ["State Machine 1"] },
-    eC = {
+    es = { "Surprise Me": { fill: "color" } },
+    eu = { "Surprise Me": [""] },
+    eb = { "Surprise Me": ["State Machine 1"] },
+    ef = {
         "Surprise Me": function (n) {
             let { dataBinding: e, onDataBindingChange: t } = n,
                 { instance: a, playIfNeeded: o } = (0, g.o)();
             return ((0, M.QJ)("fill", a, e?.fill, t?.fill, o), null);
         },
     };
-function eI(n) {
+function eg(n) {
     let { artboard: e = "Surprise Me", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
-        { status: s, buffer: u } = (0, d.CE)(eM),
-        b = (0, d.m2)(eM),
+        { status: s, buffer: u } = (0, d.CE)(ec),
+        b = (0, d.m2)(ec),
         f = i.useCallback(() => {
-            let n = eC[e];
+            let n = ef[e];
             return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
         }, [e, a, r]);
     return s === d.BW.Loading
@@ -1282,23 +1241,23 @@ function eI(n) {
               buffer: u,
               artboard: e,
               stateMachine: t,
-              artboardProperties: eS,
-              artboardViewModelInstances: em,
-              artboardStateMachines: eB,
+              artboardProperties: es,
+              artboardViewModelInstances: eu,
+              artboardStateMachines: eb,
               renderDataBinding: f,
               ...c,
           });
 }
-eI.riveSrc = eM;
-let eh =
+eg.riveSrc = ec;
+let eM =
         "https://cdn.discordapp.com/assets/content/0f3523839791b44911dc38f385a0e19425660f7f8ab266f4a5f57078d7ded04b.riv",
-    ep = {
+    eS = {
         "Icon Waveform": { reducedMotion: "boolean", fill: "color", on: "boolean" },
         Lottie_HoverOnOff_NoiseSuppression_nested_comp_2: {},
     },
-    ek = { "Icon Waveform": ["Off", "On"], Lottie_HoverOnOff_NoiseSuppression_nested_comp_2: [] },
-    eD = { "Icon Waveform": ["State Machine 1"], Lottie_HoverOnOff_NoiseSuppression_nested_comp_2: [] },
-    ev = {
+    em = { "Icon Waveform": ["Off", "On"], Lottie_HoverOnOff_NoiseSuppression_nested_comp_2: [] },
+    eC = { "Icon Waveform": ["State Machine 1"], Lottie_HoverOnOff_NoiseSuppression_nested_comp_2: [] },
+    eB = {
         "Icon Waveform": function (n) {
             let { dataBinding: e, onDataBindingChange: t } = n,
                 { instance: a, reducedMotionEnabled: o, playIfNeeded: i } = (0, g.o)();
@@ -1310,12 +1269,12 @@ let eh =
             );
         },
     };
-function eO(n) {
+function eI(n) {
     let { artboard: e = "Icon Waveform", stateMachine: t, dataBinding: a, onDataBindingChange: r, ...c } = n,
-        { status: s, buffer: u } = (0, d.CE)(eh),
-        b = (0, d.m2)(eh),
+        { status: s, buffer: u } = (0, d.CE)(eM),
+        b = (0, d.m2)(eM),
         f = i.useCallback(() => {
-            let n = ev[e];
+            let n = eB[e];
             return null == n ? null : (0, o.jsx)(n, { dataBinding: a, onDataBindingChange: r });
         }, [e, a, r]);
     return s === d.BW.Loading
@@ -1325,11 +1284,11 @@ function eO(n) {
               buffer: u,
               artboard: e,
               stateMachine: t,
-              artboardProperties: ep,
-              artboardViewModelInstances: ek,
-              artboardStateMachines: eD,
+              artboardProperties: eS,
+              artboardViewModelInstances: em,
+              artboardStateMachines: eC,
               renderDataBinding: f,
               ...c,
           });
 }
-eO.riveSrc = eh;
+eI.riveSrc = eM;
