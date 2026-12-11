@@ -4,32 +4,6 @@ var r = i(393033),
     o = i(46653),
     a = i(40449),
     s = i(652215);
-async function u(e) {
-    let { method: t, classificationId: i, vendor: a } = e;
-    return (0, r.qn)()
-        ? await (async function (e) {
-              let { classificationId: t, method: i } = e,
-                  r = o.default.getSuspendedUserToken();
-              return (
-                  await n.Bo.post({
-                      url: s.Rsh.SAFETY_HUB_REQUEST_SUSPENDED_AGE_VERIFICATION,
-                      body: { token: r, from_classification_id: t, method: i },
-                      rejectWithError: !0,
-                      failImmediatelyWhenRateLimited: !0,
-                  })
-              ).body;
-          })({ classificationId: i, method: t })
-        : await (async function (e, t) {
-              return (
-                  await n.Bo.post({
-                      url: s.Rsh.VERIFY_AGE,
-                      body: { method: e, vendor: t },
-                      rejectWithError: !0,
-                      failImmediatelyWhenRateLimited: !0,
-                  })
-              ).body;
-          })(t, a);
-}
 i.d(
     t,
     {},
@@ -38,12 +12,39 @@ i.d(
             let {
                 api_url: t,
                 session_token: i,
-                consent_id: n,
-                interview_id: r,
-            } = (await u({ method: e, vendor: a.XM.INCODE })).incode_parameters ?? {};
-            return null == t || null == i || null == n || null == r
+                consent_id: d,
+                interview_id: u,
+            } = (
+                await (async function (e) {
+                    let { method: t, classificationId: i, vendor: a } = e;
+                    return (0, r.qn)()
+                        ? await (async function (e) {
+                              let { classificationId: t, method: i } = e,
+                                  r = o.default.getSuspendedUserToken();
+                              return (
+                                  await n.Bo.post({
+                                      url: s.Rsh.SAFETY_HUB_REQUEST_SUSPENDED_AGE_VERIFICATION,
+                                      body: { token: r, from_classification_id: t, method: i },
+                                      rejectWithError: !0,
+                                      failImmediatelyWhenRateLimited: !0,
+                                  })
+                              ).body;
+                          })({ classificationId: i, method: t })
+                        : await (async function (e, t) {
+                              return (
+                                  await n.Bo.post({
+                                      url: s.Rsh.VERIFY_AGE,
+                                      body: { method: e, vendor: t },
+                                      rejectWithError: !0,
+                                      failImmediatelyWhenRateLimited: !0,
+                                  })
+                              ).body;
+                          })(t, a);
+                })({ method: e, vendor: a.XM.INCODE })
+            ).incode_parameters ?? {};
+            return null == t || null == i || null == d || null == u
                 ? null
-                : { apiUrl: t, sessionToken: i, consentId: n, interviewId: r };
+                : { apiUrl: t, sessionToken: i, consentId: d, interviewId: u };
         },
         Zo: async function (e) {
             await n.Bo.post({ url: s.Rsh.REGISTER_INCODE_INTERVIEW, body: { interview_id: e }, rejectWithError: !0 });
@@ -82,6 +83,5 @@ i.d(
                       ).body;
                   })(e, t);
         },
-        uf: u,
     },
 );

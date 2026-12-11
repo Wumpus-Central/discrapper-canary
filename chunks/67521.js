@@ -29,11 +29,10 @@ _.d(
                             _.e(774542),
                             _.e(748582),
                             _.e(87109),
-                            _.e(404833),
                             _.e(107186),
                             _.e(252175),
-                            _.e(65436),
-                        ]).then(_.bind(_, 12247));
+                            _.e(125395),
+                        ]).then(_.bind(_, 877790));
                         return (A) =>
                             (0, E.jsx)(e, {
                                 entryPoint: T.q1.AUTOMATED_UNDERAGE_APPEALS,
