@@ -3,30 +3,30 @@ var r = n(477900),
     l = n(582128),
     o = n(517352),
     a = n(554146),
-    s = n(576310),
-    i = n(366010),
+    i = n(576310),
+    s = n(366010),
     c = n(212245),
     d = n(736653),
     u = n(793574),
     m = n(688810),
     N = n(826673),
-    _ = n(856383),
-    E = n(308588),
+    E = n(856383),
+    _ = n(308588),
     p = n(43990),
     h = n(28863),
     A = n(543862),
     M = n(129230),
-    f = n(637706),
-    T = n(498470),
+    T = n(637706),
+    f = n(498470),
     O = n(652215),
-    g = n(49999),
-    I = n(146587),
+    I = n(49999),
+    g = n(146587),
     x = n(696918),
     L = n(693369),
     b = n(503698),
     y = n.n(b),
-    v = n(815021),
-    D = n(935462),
+    D = n(815021),
+    v = n(935462),
     C = n(834730),
     j = n(315629),
     R = n(534514),
@@ -39,12 +39,12 @@ function w() {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
     return t.find((e) => "" !== e) ?? null;
 }
-function K(e) {
+function H(e) {
     let { src: t, posterUrl: n, className: o, videoAnalyticsChangeLogId: a } = e,
-        s = l.useRef(null),
-        i = l.useRef(0);
+        i = l.useRef(null),
+        s = l.useRef(0);
     function c() {
-        null != s.current && ((i.current += Date.now() - s.current), (s.current = null));
+        null != i.current && ((s.current += Date.now() - i.current), (i.current = null));
     }
     return (
         l.useEffect(() => {
@@ -53,7 +53,7 @@ function K(e) {
                     (c(),
                         M.default.track(O.HAw.CHANGE_LOG_VIDEO_PLAYED, {
                             change_log_id: a,
-                            seconds_played: Math.round(i.current / 1e3),
+                            seconds_played: Math.round(s.current / 1e3),
                         }),
                         M.default.track(O.HAw.CHANGE_LOG_VIDEO_UNMUTE, { change_log_id: a, seconds_unmuted: 0 }));
                 };
@@ -69,7 +69,7 @@ function K(e) {
             disablePictureInPicture: !0,
             tabIndex: -1,
             onPlay: function () {
-                ((s.current = Date.now()),
+                ((i.current = Date.now()),
                     null != a && M.default.track(O.HAw.CHANGE_LOG_VIDEO_INTERACTED, { change_log_id: a }));
             },
             onPause: c,
@@ -77,7 +77,7 @@ function K(e) {
         })
     );
 }
-function H(e) {
+function K(e) {
     let { asset: t, isLightTheme: n, className: l, videoAnalyticsChangeLogId: o } = e,
         a = (function (e, t, n) {
             if (null == e) return null;
@@ -86,8 +86,8 @@ function H(e) {
                 o = n ? (l ?? r) : (r ?? l);
             if (null == o) return null;
             let a = (0, G.r1)(o),
-                s = a && null != l && !(0, G.r1)(l) ? l : void 0;
-            return { url: o, isVideo: a, posterUrl: s };
+                i = a && null != l && !(0, G.r1)(l) ? l : void 0;
+            return { url: o, isVideo: a, posterUrl: i };
         })(
             t,
             !n,
@@ -96,7 +96,7 @@ function H(e) {
     return null == a
         ? null
         : a.isVideo
-          ? (0, r.jsx)(K, { className: l, src: a.url, posterUrl: a.posterUrl, videoAnalyticsChangeLogId: o })
+          ? (0, r.jsx)(H, { className: l, src: a.url, posterUrl: a.posterUrl, videoAnalyticsChangeLogId: o })
           : (0, r.jsx)("img", { alt: "", className: l, src: a.url });
 }
 function V(e) {
@@ -105,13 +105,13 @@ function V(e) {
             changeLogId: n,
             promotionId: l,
             analyticsLocations: o,
-            analyticsLocation: s,
-            onClose: i,
+            analyticsLocation: i,
+            onClose: s,
             getSecondsOpen: c,
         } = e,
         d = t?.buttonAction,
-        { icon: u, iconPosition: m } = (0, T.xh)({ buttonAction: d }),
-        N = t?.copy != null && "" !== t.copy ? t.copy : I.intl.string(I.t.YScQSF);
+        { icon: u, iconPosition: m } = (0, f.xh)({ buttonAction: d }),
+        N = t?.copy != null && "" !== t.copy ? t.copy : g.intl.string(g.t.YScQSF);
     return (0, r.jsx)(p.$, {
         variant: "expressive",
         size: "md",
@@ -119,26 +119,26 @@ function V(e) {
         onClick: async function () {
             M.default.track(O.HAw.CHANGE_LOG_CTA_CLICKED, {
                 change_log_id: n,
-                cta_type: (0, T.HF)(d),
+                cta_type: (0, f.HF)(d),
                 seconds_open: c(),
                 target: n,
             });
-            let e = (0, T.h3)({
+            let e = (0, f.h3)({
                 buttonAction: d,
                 deeplinkSection: t?.deeplinkSection,
                 applicationId: t?.navigableStorefrontApplicationId?.value,
                 shopCollectionId: t?.shopCollectionId?.value,
                 giftModalDestination: t?.giftModalDestination,
                 analyticsLocations: o,
-                analyticsLocation: s,
-                onClose: i,
+                analyticsLocation: i,
+                onClose: s,
             });
             try {
                 await (0, A.qr)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, l, {
-                    dismissAction: g.i.TAKE_ACTION,
+                    dismissAction: I.i.TAKE_ACTION,
                 });
             } catch (e) {
-                _.A.captureException(e);
+                E.A.captureException(e);
             } finally {
                 e();
             }
@@ -148,24 +148,24 @@ function V(e) {
         iconPosition: m,
     });
 }
-var z = n(415534);
-function W(e) {
+var W = n(415534);
+function z(e) {
     let { legalese: t, termsUrl: n, className: l } = e,
         o = "" !== t,
         a = "" !== n;
     if (!o && !a) return null;
-    let s = t;
+    let i = t;
     return (
         o && a
-            ? (s = I.intl.format(z.default.kAnw7l, { legalese: t, termsUrl: n }))
-            : a && (s = I.intl.format(z.default.BpyNeM, { termsUrl: n })),
-        (0, r.jsx)(C.E, { variant: "body-sm/normal", color: "text-subtle", className: l, children: s })
+            ? (i = g.intl.format(W.default.kAnw7l, { legalese: t, termsUrl: n }))
+            : a && (i = g.intl.format(W.default.BpyNeM, { termsUrl: n })),
+        (0, r.jsx)(C.E, { variant: "body-sm/normal", color: "text-subtle", className: l, children: i })
     );
 }
 var F = n(85042),
     $ = n(646514),
-    Y = n(403581),
-    B = n(802516),
+    B = n(403581),
+    Y = n(802516),
     q = n(687966),
     Q = n(318254),
     Z = n(34188),
@@ -178,10 +178,10 @@ var F = n(85042),
     el = n(500060),
     eo = n(7807),
     ea = n(175841);
-let es = {
+let ei = {
     [F.M8.UNSPECIFIED]: null,
-    [F.M8.NITRO_WHEEL]: Y.NitroWheelIcon,
-    [F.M8.XBOX]: B.XboxNeutralIcon,
+    [F.M8.NITRO_WHEEL]: B.NitroWheelIcon,
+    [F.M8.XBOX]: Y.XboxNeutralIcon,
     [F.M8.GAME_CONTROLLER]: q.GameControllerIcon,
     [F.M8.ORBS]: Q.OrbsIcon,
     [F.M8.SHOP]: Z.ShopIcon,
@@ -195,9 +195,9 @@ let es = {
     [F.M8.SOUNDBOARD]: eo.SoundboardIcon,
     [F.M8.SPARKLES]: ea.SparklesIcon,
 };
-function ei(e) {
+function es(e) {
     let { icon: t, className: n } = e,
-        l = es[t];
+        l = ei[t];
     return null == l
         ? null
         : (0, r.jsx)(l, { size: "md", color: $.A.colors.ICON_DEFAULT, className: n, "aria-hidden": !0 });
@@ -209,14 +209,14 @@ var ec = n(613412),
 function eN() {
     return em.A.getLayers().includes(O.zgK.COMPONENT_PLAYGROUND);
 }
-function e_(e) {
+function eE(e) {
     let {
             componentId: t,
             componentType: n,
             promotionId: r,
             promotionKey: o,
-            changeLogId: s,
-            scrollerRef: i,
+            changeLogId: i,
+            scrollerRef: s,
             innerScrollElementRef: c,
         } = e,
         d = l.useRef(null);
@@ -227,46 +227,46 @@ function e_(e) {
             properties: { component_id: t, component_type: n, promotion_id: r },
         }),
         l.useEffect(() => {
-            let e = i.current?.getScrollerNode();
+            let e = s.current?.getScrollerNode();
             if (null == e) return;
             let l = c?.current ?? null,
                 o = null != l ? [e, l] : [e],
                 a = !1;
-            function s() {
+            function i() {
                 !a &&
-                    i.current?.isScrolledToBottom() === !0 &&
+                    s.current?.isScrolledToBottom() === !0 &&
                     (null == l || l.scrollTop + l.clientHeight >= l.scrollHeight - 1) &&
                     ((a = !0),
                     M.default.track(O.HAw.PREMIUM_MARKETING_COMPONENT_BOTTOM_VIEWED, {
                         component_id: t,
                         component_type: n,
-                        visible_on_mount: (i.current?.isScrolledToTop() ?? !1) && (null == l || l.scrollTop <= 0),
+                        visible_on_mount: (s.current?.isScrolledToTop() ?? !1) && (null == l || l.scrollTop <= 0),
                         promotion_id: r,
                     }));
             }
-            let d = new ResizeObserver(s);
-            for (let e of o) (e.addEventListener("scroll", s, { passive: !0 }), d.observe(e));
+            let d = new ResizeObserver(i);
+            for (let e of o) (e.addEventListener("scroll", i, { passive: !0 }), d.observe(e));
             return (
-                s(),
+                i(),
                 () => {
-                    for (let e of o) e.removeEventListener("scroll", s);
+                    for (let e of o) e.removeEventListener("scroll", i);
                     d.disconnect();
                 }
             );
-        }, [t, n, r, i, c]),
+        }, [t, n, r, s, c]),
         l.useEffect(() => {
             let e = Date.now();
             if (((d.current = e), !eN()))
                 return (
                     (0, A.Vh)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, { snowflakeId: r }),
-                    M.default.track(O.HAw.CHANGE_LOG_OPENED, { change_log_id: s }),
+                    M.default.track(O.HAw.CHANGE_LOG_OPENED, { change_log_id: i }),
                     () => {
                         (M.default.track(O.HAw.CHANGE_LOG_CLOSED, {
-                            change_log_id: s,
+                            change_log_id: i,
                             seconds_open: Math.round((Date.now() - e) / 1e3),
                         }),
                             (0, A.qr)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, r, {
-                                dismissAction: g.i.DISMISS,
+                                dismissAction: I.i.DISMISS,
                             }),
                             ed.h.dispatch({
                                 type: "PREMIUM_MARKETING_ANNOUNCEMENT_MODAL_DISMISSED",
@@ -275,7 +275,7 @@ function e_(e) {
                             }));
                     }
                 );
-        }, [s, r, o]),
+        }, [i, r, o]),
         {
             getSecondsOpen: l.useCallback(() => {
                 let e = d.current;
@@ -284,16 +284,16 @@ function e_(e) {
         }
     );
 }
-var eE = n(551131);
-let ep = { 1: eE._p, 2: eE.dU, 3: eE.Z$ };
+var e_ = n(551131);
+let ep = { 1: e_._p, 2: e_.dU, 3: e_.Z$ };
 function eh(e) {
     let { card: t } = e;
     return (0, r.jsxs)("div", {
-        className: eE.nK,
+        className: e_.nK,
         children: [
-            (0, r.jsx)(ei, { icon: t.icon, className: eE.ci }),
+            (0, r.jsx)(es, { icon: t.icon, className: e_.ci }),
             (0, r.jsxs)("div", {
-                className: eE.MN,
+                className: e_.MN,
                 children: [
                     "" !== t.title
                         ? (0, r.jsx)(C.E, { variant: "body-sm/semibold", color: "text-strong", children: t.title })
@@ -309,99 +309,99 @@ function eA(e) {
             componentId: t,
             promotionId: n,
             promotion: a,
-            renderModalProps: s,
-            content: i,
+            renderModalProps: i,
+            content: s,
             analyticsLocations: c,
             analyticsLocation: d,
             isLightTheme: u,
         } = e,
-        { onClose: m, transitionState: N } = s,
-        _ = (0, S.GV)(),
-        E = l.useRef(null),
+        { onClose: m, transitionState: N } = i,
+        E = (0, S.GV)(),
+        _ = l.useRef(null),
         p = l.useRef(null),
         h = `AnnouncementModalVideoLed_${t}`,
-        { getSecondsOpen: A } = e_({
+        { getSecondsOpen: A } = eE({
             componentId: t,
             componentType: o.oW.ANNOUNCEMENT_MODAL_VIDEO_LED,
             promotionId: n,
             promotionKey: a?.promotionKey,
             changeLogId: h,
-            scrollerRef: E,
+            scrollerRef: _,
             innerScrollElementRef: p,
         }),
-        M = Math.min(i.perkCards.length, 3),
-        f =
+        M = Math.min(s.perkCards.length, 3),
+        T =
             M > 0
                 ? (0, r.jsx)("div", {
                       ref: p,
-                      className: y()(eE.f1, { [eE.eM]: i.perkCards.length > 3 }),
+                      className: y()(e_.f1, { [e_.eM]: s.perkCards.length > 3 }),
                       children: (0, r.jsx)("div", {
-                          className: y()(eE._q, ep[M]),
-                          children: i.perkCards.map((e, t) => (0, r.jsx)(eh, { card: e }, t)),
+                          className: y()(e_._q, ep[M]),
+                          children: s.perkCards.map((e, t) => (0, r.jsx)(eh, { card: e }, t)),
                       }),
                   })
                 : null;
-    return (0, r.jsx)(D.EO, {
+    return (0, r.jsx)(v.EO, {
         "data-migration-pending": !0,
-        className: eE.zr,
-        size: D.rI.DYNAMIC,
+        className: e_.zr,
+        size: v.rI.DYNAMIC,
         transitionState: N,
-        "aria-labelledby": _,
+        "aria-labelledby": E,
         parentComponent: "AnnouncementModalVideoLed",
         children: (0, r.jsxs)(j.h, {
             color: "nitro-pink",
             offsetBottom: 0.3,
-            className: eE.D7,
+            className: e_.D7,
             children: [
                 (0, r.jsx)("div", {
-                    className: eE.b,
-                    children: (0, r.jsx)(v.J, { variant: "overlay-secondary", onClick: m }),
+                    className: e_.b,
+                    children: (0, r.jsx)(D.J, { variant: "overlay-secondary", onClick: m }),
                 }),
-                (0, r.jsxs)(D.$m, {
+                (0, r.jsxs)(v.$m, {
                     "data-migration-pending": !0,
-                    className: eE.Qs,
+                    className: e_.Qs,
                     scrollbarType: "thin",
                     scrollbarGutter: !1,
-                    scrollerRef: E,
+                    scrollerRef: _,
                     children: [
                         (0, r.jsx)("div", {
-                            className: eE.ZK,
+                            className: e_.ZK,
                             "aria-hidden": !0,
-                            children: (0, r.jsx)(H, {
-                                asset: i.asset,
+                            children: (0, r.jsx)(K, {
+                                asset: s.asset,
                                 isLightTheme: u,
-                                className: eE.LO,
+                                className: e_.LO,
                                 videoAnalyticsChangeLogId: h,
                             }),
                         }),
                         (0, r.jsxs)("div", {
-                            className: eE.R_,
+                            className: e_.R_,
                             children: [
                                 (0, r.jsx)(R.D, {
                                     variant: "nitro-md",
                                     color: "text-strong",
-                                    id: _,
-                                    className: eE.G3,
-                                    children: i.title,
+                                    id: E,
+                                    className: e_.G3,
+                                    children: s.title,
                                 }),
-                                "" !== i.body
+                                "" !== s.body
                                     ? (0, r.jsx)(C.E, {
                                           variant: "body-md/medium",
                                           color: "text-subtle",
-                                          className: eE.G3,
-                                          children: i.body,
+                                          className: e_.G3,
+                                          children: s.body,
                                       })
                                     : null,
-                                f,
+                                T,
                             ],
                         }),
                     ],
                 }),
                 (0, r.jsxs)("div", {
-                    className: eE.KY,
+                    className: e_.KY,
                     children: [
                         (0, r.jsx)(V, {
-                            button: i.button,
+                            button: s.button,
                             changeLogId: h,
                             promotionId: n,
                             analyticsLocations: c,
@@ -409,7 +409,7 @@ function eA(e) {
                             onClose: m,
                             getSecondsOpen: A,
                         }),
-                        (0, r.jsx)(W, { legalese: i.legalese, termsUrl: i.termsUrl, className: eE.G3 }),
+                        (0, r.jsx)(z, { legalese: s.legalese, termsUrl: s.termsUrl, className: e_.G3 }),
                     ],
                 }),
             ],
@@ -418,30 +418,30 @@ function eA(e) {
 }
 (n(323874), n(14289), n(35956));
 var eM = n(805251),
-    ef = n(693942),
-    eT = n(14494),
+    eT = n(693942),
+    ef = n(14494),
     eO = n(383055),
-    eg = n(774774),
-    eI = n(209012);
+    eI = n(774774),
+    eg = n(209012);
 let ex = [];
 function eL(e) {
     let { tagText: t, className: n } = e;
     return (0, r.jsx)("div", {
-        className: y()(eI.Gr, n),
+        className: y()(eg.Gr, n),
         children: (0, r.jsx)(eM.E, { type: { text: t }, variant: "premium" }),
     });
 }
 function eb(e) {
-    let { header: t, subHeader: n, subHeaderExtra: l, imageSrc: o, tagText: a, wideStyle: s } = e;
+    let { header: t, subHeader: n, subHeaderExtra: l, imageSrc: o, tagText: a, wideStyle: i } = e;
     return (0, r.jsxs)("div", {
-        className: y()(eI.Vr, { [eI.tF]: s }),
+        className: y()(eg.Vr, { [eg.tF]: i }),
         children: [
-            null != a ? (0, r.jsx)(eL, { tagText: a, className: eI.bX }) : null,
-            (0, r.jsx)("img", { alt: "", className: y()(eI._n, { [eI.tF]: s }), src: o }),
+            null != a ? (0, r.jsx)(eL, { tagText: a, className: eg.bX }) : null,
+            (0, r.jsx)("img", { alt: "", className: y()(eg._n, { [eg.tF]: i }), src: o }),
             (0, r.jsxs)("div", {
-                className: y()(eI.Zz, { [eI.tF]: s }),
+                className: y()(eg.Zz, { [eg.tF]: i }),
                 children: [
-                    (0, r.jsx)(R.D, { variant: "heading-sm/semibold", className: eI.Hf, children: t }),
+                    (0, r.jsx)(R.D, { variant: "heading-sm/semibold", className: eg.Hf, children: t }),
                     (0, r.jsxs)(C.E, { variant: "body-md/medium", color: "text-subtle", children: [n, l?.()] }),
                 ],
             }),
@@ -452,68 +452,68 @@ function ey(e) {
     let {
             componentId: t,
             componentType: n = o.oW.ANNOUNCEMENT_MODAL_VARIANT_1,
-            promotionId: s,
-            promotion: i,
+            promotionId: i,
+            promotion: s,
             className: c,
             renderModalProps: d,
             heroArt: u,
             heroArtClassName: m,
             header: N,
-            headerClassName: E,
+            headerClassName: _,
             modalTopPill: p,
             subHeader: h,
-            subHeaderExtra: f,
-            featureCards: T,
+            subHeaderExtra: T,
+            featureCards: f,
             changeLogId: x,
             button: L,
             body: b,
             disclaimer: G,
             disclaimerExtra: w,
         } = e,
-        { onClose: K, transitionState: H } = d,
+        { onClose: H, transitionState: K } = d,
         V = (0, S.GV)(),
-        z = T.length % 2 == 0,
-        W = (0, P.bG)([k.Ay], () => k.Ay.useReducedMotion),
+        W = f.length % 2 == 0,
+        z = (0, P.bG)([k.Ay], () => k.Ay.useReducedMotion),
         [F, $] = l.useState(Date.now()),
-        [Y, B] = l.useState(0),
+        [B, Y] = l.useState(0),
         [q, Q] = l.useState(0),
         [Z, J] = l.useState(!1),
         [X, ee] = l.useState(!0),
         et = l.useRef(F),
-        en = l.useRef(Y),
+        en = l.useRef(B),
         er = l.useRef(q),
         el = l.useRef(Z),
         eo = l.useRef(X),
-        [ea, es] = l.useState(ex),
-        ei = l.useRef(!1),
-        { promotionKey: em } = null != i ? i : {};
+        [ea, ei] = l.useState(ex),
+        es = l.useRef(!1),
+        { promotionKey: em } = null != s ? s : {};
     (0, eu.A)({
         type: ec.ImpressionTypes.MODAL,
         name: ec.ImpressionNames.PREMIUM_MARKETING_COMPONENT,
-        properties: { component_id: t, component_type: n, promotion_id: s },
+        properties: { component_id: t, component_type: n, promotion_id: i },
     });
-    let e_ = l.useRef(null),
-        eE = l.useRef(!1);
+    let eE = l.useRef(null),
+        e_ = l.useRef(!1);
     function ep() {
         let e = Date.now(),
             t = e - et.current,
             n = en.current,
             r = er.current;
-        return (el.current && (B((n += t)), eo.current || Q((r += t))), $(e), [n, r]);
+        return (el.current && (Y((n += t)), eo.current || Q((r += t))), $(e), [n, r]);
     }
     return (
         l.useEffect(() => {
-            let e = e_.current?.getScrollerNode();
+            let e = eE.current?.getScrollerNode();
             if (null == e) return;
             function r() {
-                eE.current ||
-                    e_.current?.isScrolledToBottom() !== !0 ||
-                    ((eE.current = !0),
+                e_.current ||
+                    eE.current?.isScrolledToBottom() !== !0 ||
+                    ((e_.current = !0),
                     M.default.track(O.HAw.PREMIUM_MARKETING_COMPONENT_BOTTOM_VIEWED, {
                         component_id: t,
                         component_type: n,
-                        visible_on_mount: e_.current?.isScrolledToTop() ?? !1,
-                        promotion_id: s,
+                        visible_on_mount: eE.current?.isScrolledToTop() ?? !1,
+                        promotion_id: i,
                     }));
             }
             let l = new ResizeObserver(r);
@@ -525,9 +525,9 @@ function ey(e) {
                     (e.removeEventListener("scroll", r), l.disconnect());
                 }
             );
-        }, [t, n, s]),
+        }, [t, n, i]),
         l.useEffect(() => {
-            (!0 !== ei.current &&
+            (!0 !== es.current &&
                 (async function () {
                     try {
                         if ("video" !== u.type || null == u.subtitles) return;
@@ -539,12 +539,12 @@ function ey(e) {
                                 l = URL.createObjectURL(r);
                             return { ...e, src: l };
                         });
-                        es(await Promise.all(e));
+                        ei(await Promise.all(e));
                     } catch (e) {
-                        (_.A.captureException(e), es(ex));
+                        (E.A.captureException(e), ei(ex));
                     }
                 })(),
-                (ei.current = !0));
+                (es.current = !0));
         }, [u, ea]),
         l.useEffect(
             () => () => {
@@ -556,8 +556,8 @@ function ey(e) {
             [ea],
         ),
         l.useEffect(() => {
-            ((et.current = F), (en.current = Y), (er.current = q), (el.current = Z), (eo.current = X));
-        }, [F, Y, q, Z, X]),
+            ((et.current = F), (en.current = B), (er.current = q), (el.current = Z), (eo.current = X));
+        }, [F, B, q, Z, X]),
         l.useEffect(
             () => () => {
                 if ("video" === u.type || "embed" === u.type) {
@@ -576,7 +576,7 @@ function ey(e) {
         ),
         l.useEffect(() => {
             if (eN()) return;
-            (0, A.Vh)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, { snowflakeId: s });
+            (0, A.Vh)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, { snowflakeId: i });
             let e = Date.now();
             return (
                 M.default.track(O.HAw.CHANGE_LOG_OPENED, { change_log_id: x }),
@@ -585,44 +585,44 @@ function ey(e) {
                         change_log_id: x,
                         seconds_open: Math.round((Date.now() - e) / 1e3),
                     }),
-                        (0, A.qr)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, s, {
-                            dismissAction: g.i.DISMISS,
+                        (0, A.qr)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, i, {
+                            dismissAction: I.i.DISMISS,
                         }),
                         ed.h.dispatch({
                             type: "PREMIUM_MARKETING_ANNOUNCEMENT_MODAL_DISMISSED",
-                            promotionId: s,
+                            promotionId: i,
                             promotionKey: em,
                         }));
                 }
             );
-        }, [x, s, em]),
-        (0, r.jsx)(D.EO, {
+        }, [x, i, em]),
+        (0, r.jsx)(v.EO, {
             "data-migration-pending": !0,
-            className: y()(eI.zr, eI.kv, c),
-            transitionState: H,
+            className: y()(eg.zr, eg.kv, c),
+            transitionState: K,
             "aria-labelledby": V,
             parentComponent: "PremiumAnnouncementModalVariant1",
             children: (0, r.jsxs)(j.h, {
                 color: "nitro-pink",
-                className: eI.YV,
+                className: eg.YV,
                 children: [
                     (0, r.jsx)("div", {
-                        className: eI.cG,
-                        children: (0, r.jsx)(v.J, { "data-migration-pending": !0, onClick: async () => await K() }),
+                        className: eg.cG,
+                        children: (0, r.jsx)(D.J, { "data-migration-pending": !0, onClick: async () => await H() }),
                     }),
-                    (0, r.jsxs)(D.$m, {
+                    (0, r.jsxs)(v.$m, {
                         "data-migration-pending": !0,
-                        className: eI.Qs,
+                        className: eg.Qs,
                         scrollbarType: "auto",
                         overflow: "auto",
-                        scrollerRef: e_,
+                        scrollerRef: eE,
                         children: [
                             (function () {
                                 switch (u.type) {
                                     case "video":
                                         return (0, r.jsx)(U.A, {
-                                            className: y()(eI.Ki, m),
-                                            autoPlay: !W,
+                                            className: y()(eg.Ki, m),
+                                            autoPlay: !z,
                                             loop: !0,
                                             muted: !0,
                                             controls: !0,
@@ -648,7 +648,7 @@ function ey(e) {
                                             },
                                             disablePictureInPicture: !0,
                                             children: ea?.map((e) => {
-                                                let t = (0, I.getLanguages)().find((t) => t.code === e.locale);
+                                                let t = (0, g.getLanguages)().find((t) => t.code === e.locale);
                                                 return null == t
                                                     ? null
                                                     : (0, r.jsx)(
@@ -665,13 +665,13 @@ function ey(e) {
                                             }),
                                         });
                                     case "embed":
-                                        return (0, r.jsx)(eT.rr, {
-                                            className: y()(eI.Ki, m),
+                                        return (0, r.jsx)(ef.rr, {
+                                            className: y()(eg.Ki, m),
                                             allowFullScreen: !1,
                                             href: u.href,
                                             thumbnail: u.thumbnail,
                                             video: u.embed,
-                                            provider: ef.mt.YOUTUBE,
+                                            provider: eT.mt.YOUTUBE,
                                             maxWidth: u.embed.width,
                                             maxHeight: u.embed.height,
                                             renderVideoComponent: eO.$o,
@@ -684,44 +684,44 @@ function ey(e) {
                                             },
                                         });
                                     case "image":
-                                        return (0, r.jsx)("img", { alt: "", className: y()(eI.Ki, m), src: u.src });
+                                        return (0, r.jsx)("img", { alt: "", className: y()(eg.Ki, m), src: u.src });
                                     default:
                                         return null;
                                 }
                             })(),
                             null != p && "" !== p
-                                ? (0, r.jsx)(eg.e4, {
+                                ? (0, r.jsx)(eI.e4, {
                                       text: p,
-                                      colorOptions: eg.at.PREMIUM_TIER_2_WHITE_FILL,
-                                      className: eI.ON,
+                                      colorOptions: eI.at.PREMIUM_TIER_2_WHITE_FILL,
+                                      className: eg.ON,
                                   })
                                 : null,
                             (0, r.jsxs)("div", {
-                                className: eI.Z,
+                                className: eg.Z,
                                 children: [
-                                    (0, r.jsx)(R.D, { variant: "nitro-md", className: y()(eI.TK, E), children: N }),
+                                    (0, r.jsx)(R.D, { variant: "nitro-md", className: y()(eg.TK, _), children: N }),
                                     (0, r.jsxs)(C.E, {
                                         variant: "body-md/medium",
                                         color: "text-subtle",
-                                        className: eI.uI,
-                                        children: [h, f?.()],
+                                        className: eg.uI,
+                                        children: [h, T?.()],
                                     }),
                                 ],
                             }),
                             null != b &&
                                 "" !== b &&
-                                (0, r.jsx)(R.D, { variant: "heading-lg/semibold", className: eI.G3, children: b }),
-                            T.length > 0 &&
+                                (0, r.jsx)(R.D, { variant: "heading-lg/semibold", className: eg.G3, children: b }),
+                            f.length > 0 &&
                                 (0, r.jsx)("div", {
-                                    className: eI.IS,
-                                    children: T.map((e, t) =>
-                                        (0, r.jsx)(eb, { ...e, wideStyle: z }, `${e.header}_${t}`),
+                                    className: eg.IS,
+                                    children: f.map((e, t) =>
+                                        (0, r.jsx)(eb, { ...e, wideStyle: W }, `${e.header}_${t}`),
                                     ),
                                 }),
                         ],
                     }),
                     (0, r.jsxs)("div", {
-                        className: eI.xQ,
+                        className: eg.xQ,
                         children: [
                             L(),
                             null != G &&
@@ -729,7 +729,7 @@ function ey(e) {
                                 (0, r.jsxs)(C.E, {
                                     variant: "body-xs/medium",
                                     color: "text-subtle",
-                                    className: eI.ed,
+                                    className: eg.ed,
                                     children: [G, w?.()],
                                 }),
                         ],
@@ -739,19 +739,19 @@ function ey(e) {
         })
     );
 }
-var ev = n(802247);
-function eD(e) {
+var eD = n(802247);
+function ev(e) {
     let { card: t, isLightTheme: n } = e;
     return (0, r.jsxs)("div", {
-        className: ev.nK,
+        className: eD.nK,
         children: [
             (0, r.jsx)("div", {
-                className: ev.Mr,
+                className: eD.Mr,
                 "aria-hidden": !0,
-                children: (0, r.jsx)(H, { asset: t.asset, isLightTheme: n, className: ev.zF }),
+                children: (0, r.jsx)(K, { asset: t.asset, isLightTheme: n, className: eD.zF }),
             }),
             (0, r.jsxs)("div", {
-                className: ev.MN,
+                className: eD.MN,
                 children: [
                     "" !== t.title
                         ? (0, r.jsx)(C.E, {
@@ -772,82 +772,82 @@ function eC(e) {
             componentId: t,
             promotionId: n,
             promotion: a,
-            renderModalProps: s,
-            content: i,
+            renderModalProps: i,
+            content: s,
             analyticsLocations: c,
             analyticsLocation: d,
             isLightTheme: u,
         } = e,
-        { onClose: m, transitionState: N } = s,
-        _ = (0, S.GV)(),
-        E = l.useRef(null),
+        { onClose: m, transitionState: N } = i,
+        E = (0, S.GV)(),
+        _ = l.useRef(null),
         p = l.useRef(null),
         h = `AnnouncementModalTwoPanel_${t}`,
-        { getSecondsOpen: A } = e_({
+        { getSecondsOpen: A } = eE({
             componentId: t,
             componentType: o.oW.ANNOUNCEMENT_MODAL_TWO_PANEL,
             promotionId: n,
             promotionKey: a?.promotionKey,
             changeLogId: h,
-            scrollerRef: E,
+            scrollerRef: _,
             innerScrollElementRef: p,
         }),
-        M = "" !== i.perkTitle;
-    return (0, r.jsxs)(D.EO, {
+        M = "" !== s.perkTitle;
+    return (0, r.jsxs)(v.EO, {
         "data-migration-pending": !0,
-        className: ev.zr,
-        size: D.rI.DYNAMIC,
+        className: eD.zr,
+        size: v.rI.DYNAMIC,
         transitionState: N,
-        "aria-labelledby": _,
+        "aria-labelledby": E,
         parentComponent: "AnnouncementModalTwoPanel",
         children: [
-            (0, r.jsx)("div", { className: ev.b, children: (0, r.jsx)(v.J, { onClick: m }) }),
+            (0, r.jsx)("div", { className: eD.b, children: (0, r.jsx)(D.J, { onClick: m }) }),
             (0, r.jsxs)(j.h, {
                 color: "nitro-pink",
-                className: ev.D7,
+                className: eD.D7,
                 children: [
                     (0, r.jsxs)("div", {
-                        className: ev.J7,
+                        className: eD.J7,
                         children: [
                             (0, r.jsxs)("div", {
                                 ref: p,
-                                className: ev.QI,
+                                className: eD.QI,
                                 children: [
                                     (0, r.jsx)("div", {
-                                        className: ev.LY,
+                                        className: eD.LY,
                                         "aria-hidden": !0,
-                                        children: (0, r.jsx)(H, {
-                                            asset: i.asset,
+                                        children: (0, r.jsx)(K, {
+                                            asset: s.asset,
                                             isLightTheme: u,
-                                            className: ev.Dh,
+                                            className: eD.Dh,
                                             videoAnalyticsChangeLogId: h,
                                         }),
                                     }),
                                     (0, r.jsxs)("div", {
-                                        className: ev.Z,
+                                        className: eD.Z,
                                         children: [
                                             (0, r.jsx)(R.D, {
                                                 variant: "nitro-sm",
                                                 color: "text-strong",
-                                                id: _,
-                                                className: ev.Ck,
-                                                children: i.title,
+                                                id: E,
+                                                className: eD.Ck,
+                                                children: s.title,
                                             }),
                                             (0, r.jsxs)("div", {
-                                                className: ev.hn,
+                                                className: eD.hn,
                                                 children: [
-                                                    "" !== i.body
+                                                    "" !== s.body
                                                         ? (0, r.jsx)(C.E, {
                                                               variant: "body-md/normal",
                                                               color: "text-subtle",
-                                                              className: ev.Ck,
-                                                              children: i.body,
+                                                              className: eD.Ck,
+                                                              children: s.body,
                                                           })
                                                         : null,
-                                                    (0, r.jsx)(W, {
-                                                        legalese: i.legalese,
-                                                        termsUrl: i.termsUrl,
-                                                        className: ev.Ck,
+                                                    (0, r.jsx)(z, {
+                                                        legalese: s.legalese,
+                                                        termsUrl: s.termsUrl,
+                                                        className: eD.Ck,
                                                     }),
                                                 ],
                                             }),
@@ -856,9 +856,9 @@ function eC(e) {
                                 ],
                             }),
                             (0, r.jsx)("div", {
-                                className: ev.lO,
+                                className: eD.lO,
                                 children: (0, r.jsx)(V, {
-                                    button: i.button,
+                                    button: s.button,
                                     changeLogId: h,
                                     promotionId: n,
                                     analyticsLocations: c,
@@ -870,26 +870,26 @@ function eC(e) {
                         ],
                     }),
                     (0, r.jsxs)("div", {
-                        className: y()(ev.zM, { [ev.iM]: !M }),
+                        className: y()(eD.zM, { [eD.iM]: !M }),
                         children: [
                             M
                                 ? (0, r.jsx)(R.D, {
                                       variant: "heading-sm/semibold",
                                       color: "text-default",
-                                      className: ev.hY,
-                                      children: i.perkTitle,
+                                      className: eD.hY,
+                                      children: s.perkTitle,
                                   })
                                 : null,
-                            (0, r.jsx)(D.$m, {
+                            (0, r.jsx)(v.$m, {
                                 "data-migration-pending": !0,
-                                className: ev.rN,
+                                className: eD.rN,
                                 scrollbarType: "thin",
                                 scrollbarGutter: !1,
-                                scrollerRef: E,
+                                scrollerRef: _,
                                 children: (0, r.jsx)("div", {
-                                    className: ev._q,
-                                    children: i.perkCards.map((e, t) =>
-                                        (0, r.jsx)(eD, { card: e, isLightTheme: u }, t),
+                                    className: eD._q,
+                                    children: s.perkCards.map((e, t) =>
+                                        (0, r.jsx)(ev, { card: e, isLightTheme: u }, t),
                                     ),
                                 }),
                             }),
@@ -902,7 +902,7 @@ function eC(e) {
 }
 function ej(e) {
     let { promotionId: t, properties: n, isPreview: r } = e,
-        l = s.m.clone(n);
+        l = i.m.clone(n);
     if (
         !(0, L.lp)(l, [
             o.oW.ANNOUNCEMENT_MODAL_VARIANT_1,
@@ -922,78 +922,62 @@ function ej(e) {
     }
 }
 function eR(e) {
-    let { componentId: t, componentType: n, promotionId: l, promotion: s, renderModalProps: N, properties: b } = e,
+    let { componentId: t, componentType: n, promotionId: l, promotion: i, renderModalProps: N, properties: b } = e,
         { location: y } = (0, c.p)(),
-        { analyticsLocations: v } = (0, m.Ay)(u.A.PREMIUM_MARKETING_ANNOUNCEMENT_MODAL),
-        D = (0, d.Ay)(),
-        C = (0, i.q)(D);
+        { analyticsLocations: D } = (0, m.Ay)(u.A.PREMIUM_MARKETING_ANNOUNCEMENT_MODAL),
+        v = (0, d.Ay)(),
+        C = (0, s.q)(v);
     if ((0, L.lp)(b, o.oW.ANNOUNCEMENT_MODAL_TWO_PANEL))
         return (0, r.jsx)(eC, {
             componentId: t,
             promotionId: l,
-            promotion: s,
+            promotion: i,
             renderModalProps: N,
             content: b.properties.announcementModalTwoPanel,
-            analyticsLocations: v,
+            analyticsLocations: D,
             analyticsLocation: y,
             isLightTheme: C,
         });
     if ((0, L.lp)(b, o.oW.ANNOUNCEMENT_MODAL_VARIANT_1)) {
         let e = (function (e) {
-            let t,
-                {
-                    componentId: n,
-                    componentType: l,
-                    promotionId: o,
-                    promotion: s,
+            let {
+                    componentId: t,
+                    componentType: n,
+                    promotionId: l,
+                    promotion: o,
                     content: i,
-                    renderModalProps: c,
-                    analyticsLocations: d,
-                    analyticsLocation: u,
-                    isLightTheme: m,
+                    renderModalProps: s,
+                    analyticsLocations: c,
+                    analyticsLocation: d,
+                    isLightTheme: u,
                 } = e,
-                N = `AnnouncementModalVariant1_${n}`,
-                { onClose: L } = c,
-                b = i.button?.copy ?? I.intl.string(I.t.YScQSF),
-                y = i.button?.buttonAction;
-            switch (y) {
-                case E.dz.OPEN_MARKETING_PAGE:
-                    t = "jump_to_mkt_button";
-                    break;
-                case E.dz.OPEN_SOCIAL_LAYER_STOREFRONT:
-                    t = "jump_to_slayer_storefront_button";
-                    break;
-                case E.dz.OPEN_SHOP:
-                    t = "jump_to_shop_button";
-                    break;
-                case E.dz.OPEN_GIFT_MODAL:
-                    t = "gifting_button";
-                    break;
-                default:
-                    t = "get_nitro_button";
-            }
-            let v = (0, T.h3)({
+                m = `AnnouncementModalVariant1_${t}`,
+                { onClose: N } = s,
+                L = i.button?.copy ?? g.intl.string(g.t.YScQSF),
+                b = i.button?.buttonAction,
+                y = (0, f.HF)(b),
+                D = (0, f.h3)({
                     buttonAction: i.button?.buttonAction,
                     deeplinkSection: i.button?.deeplinkSection,
                     applicationId: i.button?.navigableStorefrontApplicationId?.value,
                     shopCollectionId: i.button?.shopCollectionId?.value,
                     giftModalDestination: i.button?.giftModalDestination,
-                    analyticsLocations: d,
-                    analyticsLocation: u,
-                    onClose: L,
+                    analyticsLocations: c,
+                    analyticsLocation: d,
+                    onClose: N,
                 }),
-                D = (0, f.C)(i.helpArticle, i.helpArticleId),
+                v = (0, T.C)(i.helpArticle, i.helpArticleId),
                 C =
-                    null != D
+                    null != v
                         ? () =>
                               (0, r.jsxs)(r.Fragment, {
                                   children: [
                                       "\xa0",
-                                      (0, r.jsx)(h.Anchor, { className: x.$T, href: D.url, children: D.linkText }),
+                                      (0, r.jsx)(h.Anchor, { className: x.$T, href: v.url, children: v.linkText }),
                                   ],
                               })
                         : void 0,
-                j = (0, f.C)(i.disclaimer?.disclaimerHelpArticle, ""),
+                j = (0, T.C)(i.disclaimer?.disclaimerHelpArticle, ""),
                 R =
                     null != j
                         ? () =>
@@ -1004,7 +988,7 @@ function eR(e) {
                                   ],
                               })
                         : void 0,
-                S = { type: "video", src: m ? i.heroArtVideoLinkLightTheme : i.videoLink };
+                S = { type: "video", src: u ? i.heroArtVideoLinkLightTheme : i.videoLink };
             return (
                 null != i.heroArtVideoSubtitles &&
                     (S.subtitles = i.heroArtVideoSubtitles.map((e) => ({
@@ -1013,13 +997,13 @@ function eR(e) {
                         isDefault: !1,
                     }))),
                 ("" !== i.heroArtImageLinkDarkTheme || "" !== i.heroArtImageLinkLightTheme) &&
-                    (S = { type: "image", src: m ? i.heroArtImageLinkLightTheme : i.heroArtImageLinkDarkTheme }),
+                    (S = { type: "image", src: u ? i.heroArtImageLinkLightTheme : i.heroArtImageLinkDarkTheme }),
                 {
-                    componentId: n,
-                    componentType: l,
-                    promotionId: o,
-                    promotion: s,
-                    renderModalProps: c,
+                    componentId: t,
+                    componentType: n,
+                    promotionId: l,
+                    promotion: o,
+                    renderModalProps: s,
                     header: i.header,
                     modalTopPill: i.modalTopPill,
                     subHeader: i.subheader,
@@ -1027,7 +1011,7 @@ function eR(e) {
                     body: i.body,
                     heroArt: S,
                     featureCards: i.featureCards.map((e) => {
-                        let t = (0, f.C)(e.helpArticle, ""),
+                        let t = (0, T.C)(e.helpArticle, ""),
                             n =
                                 null != t
                                     ? () =>
@@ -1046,40 +1030,42 @@ function eR(e) {
                             header: e.header,
                             subHeader: e.body,
                             subHeaderExtra: n,
-                            imageSrc: m ? e.imageLinkLightTheme : e.imageLink,
+                            imageSrc: u ? e.imageLinkLightTheme : e.imageLink,
                             tagText: "" !== e.pill ? e.pill : void 0,
                         };
                     }),
-                    changeLogId: N,
+                    changeLogId: m,
                     button: function () {
                         let e = Date.now(),
-                            { icon: n, iconPosition: l } = (0, T.xh)({ buttonAction: i.button?.buttonAction });
+                            { icon: t, iconPosition: n } = (0, f.xh)({ buttonAction: i.button?.buttonAction });
                         return (0, r.jsx)(p.$, {
                             variant: "expressive",
                             size: "md",
                             onClick: async function () {
                                 M.default.track(O.HAw.CHANGE_LOG_CTA_CLICKED, {
-                                    change_log_id: N,
-                                    cta_type: t,
+                                    change_log_id: m,
+                                    cta_type: y,
                                     seconds_open: Math.round((Date.now() - e) / 1e3),
-                                    target: N,
+                                    target: m,
                                 });
                                 try {
-                                    (y === E.dz.OPEN_MARKETING_PAGE ||
-                                        y === E.dz.OPEN_SOCIAL_LAYER_STOREFRONT ||
-                                        y === E.dz.OPEN_SHOP) &&
-                                        (await (0, A.qr)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, o, {
-                                            dismissAction: g.i.TAKE_ACTION,
+                                    (b === _.dz.OPEN_MARKETING_PAGE ||
+                                        b === _.dz.OPEN_SOCIAL_LAYER_STOREFRONT ||
+                                        b === _.dz.OPEN_SHOP ||
+                                        b === _.dz.OPEN_BADGE_DIRECTORY ||
+                                        b === _.dz.OPEN_EDIT_PROFILE) &&
+                                        (await (0, A.qr)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, l, {
+                                            dismissAction: I.i.TAKE_ACTION,
                                         }));
                                 } catch (e) {
-                                    _.A.captureException(e);
+                                    E.A.captureException(e);
                                 } finally {
-                                    v();
+                                    D();
                                 }
                             },
-                            text: b,
-                            icon: n,
-                            iconPosition: l,
+                            text: L,
+                            icon: t,
+                            iconPosition: n,
                         });
                     },
                     disclaimer: i.disclaimer?.disclaimerText !== "" ? i.disclaimer?.disclaimerText : void 0,
@@ -1090,10 +1076,10 @@ function eR(e) {
             componentId: t,
             componentType: n,
             promotionId: l,
-            promotion: s,
+            promotion: i,
             content: b.properties.announcementModalVariant1,
             renderModalProps: N,
-            analyticsLocations: v,
+            analyticsLocations: D,
             analyticsLocation: y,
             isLightTheme: C,
         });
@@ -1103,14 +1089,14 @@ function eR(e) {
         ? (0, r.jsx)(eA, {
               componentId: t,
               promotionId: l,
-              promotion: s,
+              promotion: i,
               renderModalProps: N,
               content: b.properties.announcementModalVideoLed,
-              analyticsLocations: v,
+              analyticsLocations: D,
               analyticsLocation: y,
               isLightTheme: C,
           })
-        : (_.A.captureMessage(
+        : (E.A.captureMessage(
               `Property type ${b.properties.oneofKind} is not supported to render ServerDriveAnnouncementModal`,
           ),
           null);

@@ -1,4 +1,4 @@
-n.d(l, { K: () => _ });
+n.d(l, { K: () => A });
 var a = n(477900);
 n(582128);
 var t = n(192308),
@@ -18,17 +18,17 @@ var c = n(608299),
     I = n(132319),
     C = n(589553),
     v = n(767637),
-    A = n(696016);
-function _(e, l) {
+    _ = n(696016);
+function A(e, l) {
     let {
-            channelId: _,
-            analyticsLocations: w,
-            messageReference: M,
+            channelId: A,
+            analyticsLocations: M,
+            messageReference: w,
             povTargetInformation: E,
             onShared: S,
             keepModalsOpen: T = !1,
         } = l,
-        y = r.A.getChannel(_);
+        y = r.A.getChannel(A);
     if (null != y) {
         let l = e.map((e) =>
                 (function (e, l) {
@@ -67,13 +67,13 @@ function _(e, l) {
                     d = e.map((e) => {
                         let i = a(e),
                             d = structuredClone(e),
-                            m = d.type === A.nQ.SCREENSHOT ? "image/jpeg" : "video/mp4",
-                            p = (0, C.A)(d, d.type === A.nQ.SCREENSHOT ? "jpeg" : "mp4"),
+                            m = d.type === _.nQ.SCREENSHOT ? "image/jpeg" : "video/mp4",
+                            p = (0, C.A)(d, d.type === _.nQ.SCREENSHOT ? "jpeg" : "mp4"),
                             v = new s.bK(
                                 {
                                     platform: h.x.WEB,
                                     file: new File([], p, { type: m }),
-                                    clip: d.type === A.nQ.SCREENSHOT ? void 0 : (0, I.J)(d),
+                                    clip: d.type === _.nQ.SCREENSHOT ? void 0 : (0, I.J)(d),
                                     origin: "unknown:clip_share",
                                 },
                                 l,
@@ -103,7 +103,7 @@ function _(e, l) {
                                         );
                                     } catch (e) {
                                         return (
-                                            A.GU.error(`Clip export failed for ${d.id}`, e),
+                                            _.GU.error(`Clip export failed for ${d.id}`, e),
                                             v.isCancelled() ||
                                                 f.A.getUpload(l, v.id, t) !== v ||
                                                 (c.A.remove(l, v.id, t), (0, u.UQ)()),
@@ -118,11 +118,11 @@ function _(e, l) {
                         );
                     });
                 return (c.A.setUploads({ uploads: [...i, ...d], channelId: l, draftType: t }), !0);
-            })(l, y.id, w, (e) => n.has(e))
+            })(l, y.id, M, (e) => n.has(e))
         )
             return Promise.resolve();
-        if (null != M) {
-            let e = d.A.getMessage(M.channel_id, M.message_id);
+        if (null != w) {
+            let e = d.A.getMessage(w.channel_id, w.message_id);
             null != e && (0, o.Yf)({ message: e, channel: y, shouldMention: !1, showMentionToggle: !1 });
         }
         (S?.(), T || t.s7());
@@ -193,11 +193,11 @@ function _(e, l) {
                     n.e(592028),
                     n.e(425906),
                     n.e(182408),
-                    n.e(958428),
                     n.e(317225),
                     n.e(398793),
                     n.e(124060),
                     n.e(146566),
+                    n.e(958428),
                     n.e(32661),
                     n.e(696123),
                     n.e(56021),
@@ -281,7 +281,7 @@ function _(e, l) {
                     n.e(895008),
                     n.e(633428),
                 ]).then(n.bind(n, 464319));
-                return (n) => (0, a.jsx)(l, { ...n, clips: e, analyticsLocations: w, onShared: S });
+                return (n) => (0, a.jsx)(l, { ...n, clips: e, analyticsLocations: M, onShared: S });
             },
             { stackingBehavior: "stack", modalKey: i.aU },
         );

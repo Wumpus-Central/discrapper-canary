@@ -19,6 +19,8 @@ var i,
         (i[(i.OPEN_GUILD_BOOST_CHECKOUT = 8)] = "OPEN_GUILD_BOOST_CHECKOUT"),
         (i[(i.OPEN_SHOP = 9)] = "OPEN_SHOP"),
         (i[(i.OPEN_GIFT_MODAL = 10)] = "OPEN_GIFT_MODAL"),
+        (i[(i.OPEN_BADGE_DIRECTORY = 11)] = "OPEN_BADGE_DIRECTORY"),
+        (i[(i.OPEN_EDIT_PROFILE = 12)] = "OPEN_EDIT_PROFILE"),
         i),
     _ =
         (((r = {})[(r.UNSPECIFIED = 0)] = "UNSPECIFIED"),

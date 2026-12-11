@@ -29,13 +29,9 @@ i.d(
             }
             (0, a.mM)(
                 async () => {
-                    let { default: a } = await Promise.all([
-                        i.e(55994),
-                        i.e(841567),
-                        i.e(958428),
-                        i.e(695067),
-                        i.e(442455),
-                    ]).then(i.bind(i, 66442));
+                    let { default: a } = await Promise.all([i.e(55994), i.e(841567), i.e(695067), i.e(442455)]).then(
+                        i.bind(i, 66442),
+                    );
                     return (i) =>
                         (0, e.jsx)(a, {
                             closeOrShowDiscardChangesAlert: u,
