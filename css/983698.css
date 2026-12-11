@@ -120,6 +120,10 @@
     width: 32px
 }
 
+.avatarTile_wMDXyg {
+    flex-shrink: 0
+}
+
 .fallbackTile_wMDXyg {
     align-items: center;
     background: var(--background-mod-normal);
@@ -217,4 +221,4 @@
     width: 16px
 }
 
-/*# sourceMappingURL=983698.ee8fc9eb8b0ede2f.css.map*/
+/*# sourceMappingURL=983698.7f060683404231d5.css.map*/
