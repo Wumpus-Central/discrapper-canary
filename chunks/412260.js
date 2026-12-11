@@ -40,8 +40,8 @@ let S = !1,
     C = null,
     O = null,
     R = T(),
-    y = null,
-    L = new Map(),
+    L = null,
+    y = new Map(),
     b = null,
     D = [],
     v = (0, _.L_)((e, t, i, r) => {
@@ -71,7 +71,7 @@ function w(e) {
 function G(e, t) {
     let n = u.default.getCurrentUser(),
         i = new Date();
-    return t(L.get(e) ?? [], i, (e) => null != n && e.isIncludedInRollout(n.id, i));
+    return t(y.get(e) ?? [], i, (e) => null != n && e.isIncludedInRollout(n.id, i));
 }
 let x = [],
     k = !1;
@@ -81,7 +81,7 @@ function F() {
     return e?.toISOString() ?? null;
 }
 function B() {
-    y = d.A.settings.userContent?.lastDismissedOutboundPromotionStartDate?.value ?? null;
+    L = d.A.settings.userContent?.lastDismissedOutboundPromotionStartDate?.value ?? null;
 }
 class V extends s.Ay.PersistedStore {
     static displayName = "PromotionsStore";
@@ -102,7 +102,7 @@ class V extends s.Ay.PersistedStore {
         return g.lastSeenOutboundPromotionStartDate;
     }
     get lastDismissedOutboundPromotionStartDate() {
-        return y;
+        return L;
     }
     get lastFetchedActivePromotions() {
         return C;
@@ -141,7 +141,7 @@ class V extends s.Ay.PersistedStore {
         if (!(0, f.Uy)(e)) return [];
         let t = a.bt[e],
             n = w(t);
-        return null != n ? n : (L.get(t) ?? []);
+        return null != n ? n : (y.get(t) ?? []);
     }
     get campaignOverrideId() {
         return u.default.getCurrentUser()?.isStaff() !== !0 ? null : (b?.promotionId ?? null);
@@ -163,9 +163,6 @@ class V extends s.Ay.PersistedStore {
         if (!(0, f.Uy)(e)) return [];
         let t = a.bt[e];
         return w(t) ?? G(t, I.A);
-    }
-    hasPromotion(e) {
-        return Object.values(R).some((t) => Object.values(t).some((t) => t.promotionKey === e));
     }
     getPromotionsByPartner(e) {
         return {
@@ -212,7 +209,7 @@ let H = new V(l.h, {
     ACTIVE_PROMOTIONS_FETCH_SUCCESS: function (e) {
         let { promotions: t, consumedInboundPromotionId: n } = e;
         ((R = T()),
-            (L = new Map()),
+            (y = new Map()),
             (U = null),
             t.forEach((e) => {
                 let t = c.A.createFromServer(e);
@@ -221,8 +218,8 @@ let H = new V(l.h, {
                         let n = A.A.createFromServer(e, t),
                             i = n.properties.properties.oneofKind;
                         if (null != i) {
-                            let e = L.get(i) ?? [];
-                            (e.push(n), L.set(i, e));
+                            let e = y.get(i) ?? [];
+                            (e.push(n), y.set(i, e));
                         }
                     }));
             }),
@@ -237,20 +234,20 @@ let H = new V(l.h, {
         ((S = !0), (O = t));
     },
     ACTIVE_PROMOTIONS_FETCH_FAIL: function () {
-        ((R = T()), (L = new Map()), (U = null), (S = !1), (N = !0));
+        ((R = T()), (y = new Map()), (U = null), (S = !1), (N = !0));
     },
     ACTIVE_PROMOTIONS_CLEAR: function () {
-        ((R = T()), (L = new Map()), (U = null), (S = !1), (N = !1), (C = Date.now()));
+        ((R = T()), (y = new Map()), (U = null), (S = !1), (N = !1), (C = Date.now()));
     },
     OUTBOUND_PROMOTION_NOTICE_DISMISS: function () {
         if (0 === Object.values(R[h.pt.THIRD_PARTY_OUTBOUND]).length) return !1;
         let e = F();
-        null != e && (y = e);
+        null != e && (L = e);
     },
     OUTBOUND_PROMOTIONS_SEEN: function () {
         if (0 === Object.values(R[h.pt.THIRD_PARTY_OUTBOUND]).length) return !1;
         let e = F();
-        null != e && ((y = e), (g.lastSeenOutboundPromotionStartDate = e));
+        null != e && ((L = e), (g.lastSeenOutboundPromotionStartDate = e));
     },
     CLAIMED_OUTBOUND_PROMOTION_CODES_FETCH_SUCCESS: function (e) {
         let { claimedOutboundPromotionCodes: t } = e;
@@ -278,7 +275,7 @@ let H = new V(l.h, {
             (N = !1),
             (C = null),
             (R = T()),
-            L.clear(),
+            y.clear(),
             (U = null),
             (x = []),
             (k = !1));

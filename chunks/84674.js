@@ -33,25 +33,18 @@ function h(e) {
 var C = n(418200),
     f = n(682901);
 function E(e) {
-    let { planSkuId: t, invoice: n } = e,
-        { isGift: o } = (0, C.Pv)(),
-        u = (0, a.t4)((e) => e.get("selectedPlanAttributes").isPremiumGroupPurchase),
-        c = (0, s.uF)(r.oW.PAYMENT_MODAL_BANNER);
+    let { planSkuId: t } = e,
+        { isGift: n } = (0, C.Pv)(),
+        o = (0, a.t4)((e) => e.get("selectedPlanAttributes").isPremiumGroupPurchase),
+        u = (0, s.uF)(r.oW.PAYMENT_MODAL_BANNER);
     return i.useMemo(() => {
-        if (
-            o ||
-            u ||
-            t !== f.pe.TIER_2 ||
-            null == c ||
-            (c.properties.contentIdentifier === f.iu && n?.orbsReward !== 1e4)
-        )
-            return null;
-        let { surface: e, id: i, promotionId: r, componentType: a } = c;
+        if (n || o || t !== f.pe.TIER_2 || null == u) return null;
+        let { surface: e, id: i, promotionId: r, componentType: a } = u;
         return (0, l.jsx)(h, {
             componentId: i,
             componentType: a,
             promotionId: r,
             promotionBannerMarketingComponentFields: e,
         });
-    }, [o, u, t, c, n?.orbsReward]);
+    }, [n, o, t, u]);
 }

@@ -95,24 +95,19 @@ function V(e) {
 var Y = n(60498);
 let K = i.memo(function (e) {
         let { giftSavingsPercent: t, isGiftingMultiPeriodPremium: n, discriminatedInvoicePreview: r } = e,
-            {
-                isGift: s,
-                checkoutInvoicePreview: o,
-                hasQuantityDiscount: u,
-            } = (0, C.t4)((e) => ({
+            { isGift: s, hasQuantityDiscount: o } = (0, C.t4)((e) => ({
                 isGift: e.isGift,
-                checkoutInvoicePreview: e.checkoutInvoicePreview,
                 hasQuantityDiscount: e.getHasQuantityDiscount(),
             })),
-            { discountOffer: d, currentInvoiceHasMatchingDiscountOffer: m } = (0, y.i)(),
-            { selectedPlanFromFluxStore: h } = (0, S.D)(),
-            { selectedGiftingPromotionRewards: f } = (0, p.Pv)(),
-            { daysCount: E, userTrialOffer: g } = (0, T.O8)(),
-            I = i.useMemo(() => {
-                if (null != r && r.type === a.u$.PREMIUM_WITH_TRIAL && null != g)
-                    return (0, l.jsx)(W, { text: _.intl.format(Y.default.IAsfR5, { daysCount: E }) });
-                if (null != d && m) {
-                    let e = d.discount,
+            { discountOffer: u, currentInvoiceHasMatchingDiscountOffer: d } = (0, y.i)(),
+            { selectedPlanFromFluxStore: m } = (0, S.D)(),
+            { selectedGiftingPromotionRewards: h } = (0, p.Pv)(),
+            { daysCount: f, userTrialOffer: E } = (0, T.O8)(),
+            g = i.useMemo(() => {
+                if (null != r && r.type === a.u$.PREMIUM_WITH_TRIAL && null != E)
+                    return (0, l.jsx)(W, { text: _.intl.format(Y.default.IAsfR5, { daysCount: f }) });
+                if (null != u && d) {
+                    let e = u.discount,
                         t = e.intervalCount;
                     if (e.intervalType === P.Ff.MONTH)
                         return (0, l.jsx)(W, {
@@ -121,23 +116,23 @@ let K = i.memo(function (e) {
                     if (e.intervalType === P.Ff.YEAR)
                         return (0, l.jsx)(W, { text: _.intl.format(Y.default["tUzT/U"], { percentOff: e.amount }) });
                 }
-                return s && f.length > 0
-                    ? (0, l.jsx)(V, { skuIds: f, text: _.intl.format(Y.default["XWo+Bp"], { count: f.length }) })
-                    : n && null != t && !u
+                return s && h.length > 0
+                    ? (0, l.jsx)(V, { skuIds: h, text: _.intl.format(Y.default["XWo+Bp"], { count: h.length }) })
+                    : n && null != t && !o
                       ? (0, l.jsx)(W, {
                             text:
-                                h.interval === P.WT.YEAR
+                                m.interval === P.WT.YEAR
                                     ? _.intl.format(Y.default["7sYIBL"], { savingsPercent: t })
                                     : _.intl.format(Y.default.uCXulJ, {
-                                          intervalCount: h.intervalCount,
+                                          intervalCount: m.intervalCount,
                                           savingsPercent: t,
                                       }),
                         })
                       : null;
-            }, [g, m, d, E, r, t, n, u, h.interval, h.intervalCount, s, f]),
-            A = (0, b.i)({ planSkuId: h.skuId, invoice: o }),
-            v = I ?? A ?? null;
-        return null == v ? null : (0, l.jsx)(c.iA, { children: v });
+            }, [E, d, u, f, r, t, n, o, m.interval, m.intervalCount, s, h]),
+            I = (0, b.i)({ planSkuId: m.skuId }),
+            A = g ?? I ?? null;
+        return null == A ? null : (0, l.jsx)(c.iA, { children: A });
     }),
     Z = i.memo(function (e) {
         let { planGroup: t, fractionalPremiumInfo: n, coreUpperInlineNoticeProps: r } = e,

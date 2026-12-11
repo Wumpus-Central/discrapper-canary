@@ -52,9 +52,6 @@ n.d(
             );
         },
         T1: c,
-        Wi: function (e) {
-            return (0, r.bG)([u.A], () => u.A.hasPromotion(e));
-        },
         y7: function () {
             let e = (0, r.bG)([u.A], () => u.A.lastFetchedActivePromotions),
                 t = (0, r.bG)([l.default], () => l.default.getCurrentUser()),

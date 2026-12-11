@@ -22,8 +22,8 @@ var i = n(477900),
     C = n(964404),
     O = n(806911),
     R = n(734057),
-    y = n(334463),
-    L = n(309010),
+    L = n(334463),
+    y = n(309010),
     b = n(531685),
     D = n(403362),
     v = n(652215),
@@ -41,7 +41,7 @@ let G = (0, a.Fe)({
                 n.e(638114),
                 n.e(964602),
                 n.e(983884),
-                n.e(168871),
+                n.e(878741),
                 n.e(891559),
                 n.e(864905),
                 n.e(816197),
@@ -118,14 +118,14 @@ class B extends r.PureComponent {
         this.setState({ selectedPIPWindowHeight: e });
     };
 }
-let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e) => {
+let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, y.Ay, L.A, A.A, C.Ay, h.A], (e) => {
     let t,
         { popoutWindowKey: n, popoutWindowHasTitleBar: i = !1, showConjureAppPictureInPictures: r = !1 } = e,
         a = N.A.getWindowOpen(v.MLl.CHANNEL_CALL_POPOUT),
         l = N.A.getWindowOpen(v.MLl.ACTIVITY_POPOUT),
         o = d.Ay.getCurrentEmbeddedActivity(),
         E = (0, u.H)(o?.location),
-        p = null != o && !(0, _.A)(E, R.A, L.Ay),
+        p = null != o && !(0, _.A)(E, R.A, y.Ay),
         m = d.Ay.getActivityPanelMode(),
         g = p && m === P.Gd.PANEL,
         T = null != o && null != E && A.A.getSelectedParticipant(E)?.type === M.lp.ACTIVITY,
@@ -142,19 +142,19 @@ let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e)
             ? null
             : G || !a || p || null != O
               ? null != o && g
-                  ? (y.A.pipActivityWindow ?? y.A.pipVideoWindow)
+                  ? (L.A.pipActivityWindow ?? L.A.pipVideoWindow)
                   : null != O && w
-                    ? (y.A.pipFrameWindow ?? y.A.pipVideoWindow ?? y.A.pipActivityWindow)
-                    : (y.A.pipVideoWindow ?? y.A.pipActivityWindow ?? y.A.pipFrameWindow)
+                    ? (L.A.pipFrameWindow ?? L.A.pipVideoWindow ?? L.A.pipActivityWindow)
+                    : (L.A.pipVideoWindow ?? L.A.pipActivityWindow ?? L.A.pipFrameWindow)
               : null;
-    let H = Array.from(y.A.pipWindows.values()),
-        j = y.A.pipWidth(M.R8.VIDEO),
+    let H = Array.from(L.A.pipWindows.values()),
+        j = L.A.pipWidth(M.R8.VIDEO),
         W = H.find((e) => e.component === v.o1q.VIDEO),
         Y = H.find((e) => e.component === v.o1q.ACTIVITY),
         K = [W, Y, H.find((e) => e.component === v.o1q.FRAME)].filter(D.Vq),
         $ = C.Ay.callChatSidebarWidth,
-        z = L.Ay.getVoiceChannelId(),
-        X = L.Ay.getChannelId() === z,
+        z = y.Ay.getVoiceChannelId(),
+        X = y.Ay.getChannelId() === z,
         q = null != z && A.A.getChatOpen(z),
         Q = g || T,
         Z = Q && null != o && (0, c.q)(o.applicationId),
@@ -165,7 +165,7 @@ let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e)
         pipWidth: j,
         maxX: B.width - (J && q ? $ : 0),
         maxY: B.height,
-        dockedRect: y.A.getDockedRect(t?.id ?? ""),
+        dockedRect: L.A.getDockedRect(t?.id ?? ""),
         getDockedRectPositionY: function (e) {
             return G && (0, S.q)({ withTitleBar: i, isFullScreen: k }) ? e - (0, f.LI)({ isPopoutWindow: G }) : e;
         },

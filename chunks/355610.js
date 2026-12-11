@@ -5005,76 +5005,74 @@ function r3(e) {
               }),
           }));
     let U = (h || C) ?? !1,
-        F = (0, ri.Wi)(eU.ZC),
-        B = U || F,
-        H = null == d && null == p,
-        W = (0, I.t4)((e) => e.getHasPreviousStepOutsideCheckout()),
-        Y = m.useCallback(() => {
-            H ? t(c.pn.SKU_SELECT) : W && n();
-        }, [H, W, t, n]),
-        K = C && null != S && r.includes(S) ? S : r[0],
-        Z = (0, n4.bG)([ew.A], () => ew.A.get(K)),
-        q = [{ planId: Z?.id, quantity: 1 }],
-        [z, $] = m.useState(U),
-        [Q, J] = (0, tE.YV)({
-            items: q,
+        F = null == d && null == p,
+        B = (0, I.t4)((e) => e.getHasPreviousStepOutsideCheckout()),
+        H = m.useCallback(() => {
+            F ? t(c.pn.SKU_SELECT) : B && n();
+        }, [F, B, t, n]),
+        W = C && null != S && r.includes(S) ? S : r[0],
+        Y = (0, n4.bG)([ew.A], () => ew.A.get(W)),
+        K = [{ planId: Y?.id, quantity: 1 }],
+        [Z, q] = m.useState(U),
+        [z, $] = (0, tE.YV)({
+            items: K,
             renewal: !1,
-            preventFetch: !B,
+            preventFetch: !U,
             applyEntitlements: !0,
             trialId: u,
             paymentSourceId: l.paymentSourceId,
             currency: l.currency,
         });
     (m.useEffect(() => {
-        U && $(Q?.subscriptionPeriodEnd == null);
-    }, [Q, U]),
+        U && q(z?.subscriptionPeriodEnd == null);
+    }, [z, U]),
         (0, r_.A)(
             "Payment Modal Plan Select Step",
-            z,
+            Z,
             5,
-            { proratedInvoicePreview: Q, proratedInvoiceError: J, isEligibleForOffer: U },
+            { proratedInvoicePreview: z, proratedInvoiceError: $, isEligibleForOffer: U },
             { tags: { app_context: "billing" } },
         ));
-    let X = J?.message ?? V.intl.string((0, rN.dU)(V.t.R0RpRX, r2.default.cS8bw3)),
-        ee = U && null == J,
-        et = U && null != J,
-        en = ee && null == i && Q?.subscriptionPeriodEnd == null;
-    (0, rb.W)({ priceOptions: l, trialId: u, discountInvoicePreview: Q });
-    let el = (0, r0.i)({ planSkuId: Z?.skuId, invoice: Q }),
-        { ref: er, onTransitionEnd: ea } = (0, rT.A)({ isExpanded: null != el, minHeightOverride: 0 }),
-        es = m.useMemo(
+    let Q = $?.message ?? V.intl.string((0, rN.dU)(V.t.R0RpRX, r2.default.cS8bw3)),
+        J = U && null == $,
+        X = U && null != $,
+        ee = J && null == i && z?.subscriptionPeriodEnd == null;
+    (0, rb.W)({ priceOptions: l, trialId: u, discountInvoicePreview: z });
+    let et = (0, r0.i)({ planSkuId: Y?.skuId }),
+        { ref: en, onTransitionEnd: el } = (0, rT.A)({ isExpanded: null != et, minHeightOverride: 0 }),
+        er = m.useMemo(
             () =>
-                P || Z?.skuId !== eU.pe.TIER_2 || E?.referrerId == null
-                    ? (0, s.jsx)("div", { ref: er, onTransitionEnd: ea, style: { overflow: "hidden" }, children: el })
+                P || Y?.skuId !== eU.pe.TIER_2 || E?.referrerId == null
+                    ? (0, s.jsx)("div", { ref: en, onTransitionEnd: el, style: { overflow: "hidden" }, children: et })
                     : (0, s.jsx)(rB, { className: r1.ZB }),
-            [el, P, Z?.skuId, E?.referrerId, er, ea],
+            [et, P, Y?.skuId, E?.referrerId, en, el],
         ),
-        eu = m.useMemo(
+        ea = m.useMemo(
             () => ({
                 planOptions: r,
                 selectedPlanId: A?.id,
                 planGroup: o,
-                subscriptionPeriodEnd: Q?.subscriptionPeriodEnd,
+                subscriptionPeriodEnd: z?.subscriptionPeriodEnd,
                 useCompactGiftComponents: O,
             }),
-            [r, A?.id, o, Q?.subscriptionPeriodEnd, O],
+            [r, A?.id, o, z?.subscriptionPeriodEnd, O],
         );
-    if (en) return (0, s.jsx)(T.Ed, { className: r1.QW });
+    if (ee) return (0, s.jsx)(T.Ed, { className: r1.QW });
     (eK()(null != v, "Step should be set"), eK()(r.length > 0, "Premium plan options should be set"));
-    let ec = P
-        ? (0, s.jsx)(rH.$p, { ...eu })
-        : (0, s.jsx)(rW.X, { ...eu, isInPlanSelectStep: !0, showPlanStatusSubText: !0 });
+    let es = P
+        ? (0, s.jsx)(rH.$p, { ...ea })
+        : (0, s.jsx)(rW.X, { ...ea, isInPlanSelectStep: !0, showPlanStatusSubText: !0 });
     return (0, s.jsxs)(s.Fragment, {
         children: [
             (0, s.jsx)(rX, { giftMessage: _ }),
             !(P && (0, ia.Ik)(x)) && (0, s.jsx)(rV.A, { isEligibleForTrial: h }),
             (0, s.jsxs)(eV.dZ, {
                 children: [
-                    !N && es,
+                    !N && er,
                     (0, s.jsx)(li.A, { className: r1.tg }),
-                    et ? (0, s.jsx)(e5.w, { type: "critical", message: X, role: "alert" }) : ec,
+                    X ? (0, s.jsx)(e5.w, { type: "critical", message: Q, role: "alert" }) : es,
                     !N &&
-                        ee &&
+                        J &&
                         (0, s.jsxs)(s.Fragment, {
                             children: [
                                 (0, s.jsx)("hr", { className: te()(r1.IM, r1.Go) }),
@@ -5093,10 +5091,10 @@ function r3(e) {
                     D,
                     (0, s.jsx)(ry, {
                         onStepChange: t,
-                        onBackClick: Y,
-                        showBackButton: H || (N && W),
+                        onBackClick: H,
+                        showBackButton: F || (N && B),
                         planOptions: r,
-                        shouldRenderUpdatedPaymentModal: ee,
+                        shouldRenderUpdatedPaymentModal: J,
                         isTrial: h,
                         useFullWidthActions: N,
                     }),
