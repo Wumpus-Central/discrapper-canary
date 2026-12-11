@@ -13,7 +13,6 @@ class s extends r.A {
     overlay;
     overlayWarn;
     overlayCompatibilityHook;
-    hook;
     supportsOutOfProcessOverlay;
     thirdPartySkus;
     themes;
@@ -31,7 +30,6 @@ class s extends r.A {
             (this.overlay = e.overlay || !1),
             (this.overlayWarn = e.overlayWarn || !1),
             (this.overlayCompatibilityHook = e.overlayCompatibilityHook || !1),
-            (this.hook = e.hook || !1),
             (this.supportsOutOfProcessOverlay = e.supportsOutOfProcessOverlay || !1),
             (this.thirdPartySkus = e.thirdPartySkus || []),
             (this.themes = e.themes || []),

@@ -28,7 +28,6 @@ n.d(
                 function l() {
                     null != i && a(e, r, i.getBoundingClientRect().bottom);
                 }
-                l();
                 let o = new ResizeObserver(l);
                 return (
                     o.observe(i),
