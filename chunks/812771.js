@@ -62,8 +62,8 @@ n.d(
                 } = e,
                 E = i.useRef(null),
                 j = i.useRef(null),
-                D = i.useRef(null),
-                N = (function (e) {
+                k = i.useRef(null),
+                D = (function (e) {
                     switch (e) {
                         case 0:
                             return "postSidebarWidth";
@@ -79,49 +79,57 @@ n.d(
                             return "stageAudienceSidebarWidth";
                     }
                 })(t),
-                k = x && (0, m.P)({ maxWidth: n, minWidth: A }),
+                N = x && (0, m.P)({ maxWidth: n, minWidth: A }),
                 y = (0, c.r)(u.A.modules.chat.RESIZE_HANDLE_WIDTH),
                 v = (0, p.f4)("ChannelChatResizableSidebar") && (1 === t || 0 === t),
                 P = h.A.useConfig({ location: "ChannelChatResizableSidebar" }),
                 W = !((0, f.A)() && P.sidebarEnabled) || P.appBarToggleEnabled,
-                w = i.useRef(Math.max(S.Ay[N] ?? A, A)),
-                z = i.useCallback(
+                w = Math.max(S.Ay[D] ?? A, A),
+                z = i.useRef(w),
+                T = i.useRef(w),
+                L = i.useCallback(
                     (e) => {
                         let t = (0, l.clamp)(e, A, n);
-                        ((w.current = t), null != E.current && (E.current.style.width = `${t}px`));
-                        let a = k || v ? t : t + y;
+                        ((z.current = t), null != E.current && (E.current.style.width = `${t}px`));
+                        let a = N || v ? t : t + y;
                         (null != j.current && (j.current.style.minWidth = `${a}px`),
-                            null != D.current && (D.current.style.width = `${a}px`));
+                            null != k.current && (k.current.style.width = `${a}px`));
                     },
-                    [A, n, k, v, y],
+                    [A, n, N, v, y],
                 ),
-                T = i.useCallback(() => {
-                    a?.(w.current, k);
-                }, [a, k]),
-                L = i.useCallback(() => {
-                    o.Ay.updatedUnsyncedSettings({ [N]: w.current });
-                }, [N]);
+                H = i.useCallback(
+                    (e) => {
+                        (L(e), (T.current = z.current));
+                    },
+                    [L],
+                ),
+                U = i.useCallback(() => {
+                    a?.(z.current, N);
+                }, [a, N]),
+                _ = i.useCallback(() => {
+                    o.Ay.updatedUnsyncedSettings({ [D]: z.current });
+                }, [D]);
             i.useLayoutEffect(() => {
-                (z(w.current), T());
-            }, [z, T]);
-            let H = b ?? i.Fragment;
+                (L(T.current), U());
+            }, [L, U]);
+            let I = b ?? i.Fragment;
             return (0, r.jsxs)(r.Fragment, {
                 children: [
-                    !k && (0, r.jsx)("div", { ref: j }),
-                    (0, r.jsx)(H, {
+                    !N && (0, r.jsx)("div", { ref: j }),
+                    (0, r.jsx)(I, {
                         children: (0, r.jsxs)("div", {
                             className: d()(C.PA, { [C.Nc]: v, [C.cg]: W }),
                             children: [
-                                (0, r.jsx)("div", { ref: D, className: d()(C.Uc, { [C.DU]: k, [C.iK]: !k }) }),
-                                !k &&
+                                (0, r.jsx)("div", { ref: k, className: d()(C.Uc, { [C.DU]: N, [C.iK]: !N }) }),
+                                !N &&
                                     (0, r.jsx)(R, {
                                         resizableNode: E,
-                                        onApply: z,
-                                        onEmit: T,
-                                        onEnd: L,
+                                        onApply: H,
+                                        onEmit: U,
+                                        onEnd: _,
                                         capturePointer: g,
                                     }),
-                                (0, r.jsx)("div", { ref: E, className: d()(C.kL, { [C.DU]: k }), children: s }),
+                                (0, r.jsx)("div", { ref: E, className: d()(C.kL, { [C.DU]: N }), children: s }),
                             ],
                         }),
                     }),
