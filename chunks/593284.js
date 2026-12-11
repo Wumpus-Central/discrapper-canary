@@ -1,116 +1,105 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    r = n(582128),
     a = n(435558),
-    r = n.n(a),
-    s = n(317097),
+    s = n.n(a),
+    l = n(317097),
     o = n(855986),
-    u = n(473193),
+    d = n(473193),
     c = n(95362),
-    d = n(545442),
-    m = n(265872),
-    A = n(442433),
-    p = n(110574),
-    h = n(964486),
-    f = n(775602),
-    g = n(793574),
-    x = n(688810),
-    I = n(282006),
-    v = n(485947),
+    u = n(545442),
+    _ = n(265872),
+    E = n(442433),
+    A = n(148480),
+    f = n(964486),
+    h = n(775602),
+    I = n(793574),
+    p = n(688810),
+    m = n(282006),
+    g = n(485947),
     T = n(386784),
     S = n(545868),
-    y = n(332173),
-    N = n(650620),
-    E = n(176201),
-    C = n(676608),
-    j = n(342296),
-    _ = n(260509),
+    N = n(332173),
+    C = n(650620),
+    O = n(176201),
+    R = n(676608),
+    y = n(342296),
+    L = n(260509),
     b = n(734057),
-    P = n(696451),
-    R = n(317525),
-    O = n(71393),
-    D = n(287809),
+    D = n(696451),
+    v = n(317525),
+    P = n(71393),
+    M = n(287809),
     U = n(427262),
-    L = n(146587),
-    M = n(165648),
-    G = n(778724);
-function w(e) {
-    let { member: t, guildId: a, channelId: r, role: s } = e,
-        u = i.useRef(null),
-        c = (0, o.bG)([O.A], () => O.A.getGuild(a)?.ownerId, [a]),
-        d = (0, o.bG)([D.default], () => D.default.getUser(t.userId), [t.userId]),
-        m = (0, o.bG)([b.A], () => b.A.getChannel(r), [r]);
-    return null == d || null == m
+    w = n(146587),
+    G = n(165648),
+    x = n(778724);
+function k(e) {
+    let { member: t, guildId: a, channelId: s, role: l } = e,
+        d = r.useRef(null),
+        c = (0, o.bG)([P.A], () => P.A.getGuild(a)?.ownerId, [a]),
+        u = (0, o.bG)([M.default], () => M.default.getUser(t.userId), [t.userId]),
+        _ = (0, o.bG)([b.A], () => b.A.getChannel(s), [s]);
+    return null == u || null == _
         ? null
-        : (0, l.jsx)(
-              j.A,
+        : (0, i.jsx)(
+              y.A,
               {
-                  targetElementRef: u,
+                  targetElementRef: d,
                   userId: t.userId,
                   guildId: a,
-                  channelId: r,
-                  roleId: s.id,
+                  channelId: s,
+                  roleId: l.id,
                   spacing: 14,
-                  children: (e, i) => {
-                      let { isShown: r } = i;
-                      return (0, l.jsx)(
-                          p.A,
+                  children: (e, r) => {
+                      let { isShown: s } = r;
+                      return (0, i.jsx)(
+                          A.A,
                           {
-                              ref: u,
-                              selected: r,
+                              ref: d,
+                              selected: s,
                               colorString: t.colorString,
                               colorStrings: t.colorStrings,
-                              colorRoleName: s.name,
-                              user: d,
+                              colorRoleName: l.name,
+                              user: u,
                               isOwner: t.userId === c,
                               nick: t.nick,
                               premiumSince: null == t.premiumSince ? null : new Date(t.premiumSince),
-                              channel: m,
+                              channel: _,
                               guildId: a,
                               onContextMenu: (e) => {
-                                  (0, A.L3)(e, async () => {
+                                  (0, E.L3)(e, async () => {
                                       let { default: e } = await Promise.all([
                                           n.e(323208),
                                           n.e(147119),
                                           n.e(876400),
                                           n.e(24312),
-                                          n.e(896691),
-                                          n.e(779367),
-                                          n.e(992956),
-                                          n.e(428643),
-                                          n.e(630290),
-                                          n.e(189423),
                                           n.e(622936),
                                           n.e(216947),
                                           n.e(463317),
                                           n.e(676081),
-                                          n.e(508702),
                                           n.e(723625),
                                           n.e(893190),
-                                          n.e(879315),
-                                          n.e(37085),
-                                          n.e(890027),
                                           n.e(713708),
                                           n.e(21921),
-                                          n.e(349460),
                                           n.e(123216),
                                           n.e(676418),
                                           n.e(592028),
                                           n.e(425906),
-                                          n.e(189673),
                                           n.e(166495),
                                           n.e(182408),
+                                          n.e(189673),
                                           n.e(571210),
-                                          n.e(936320),
                                           n.e(482861),
+                                          n.e(936320),
+                                          n.e(88342),
                                           n.e(797558),
                                           n.e(576432),
-                                          n.e(88342),
-                                          n.e(451162),
                                           n.e(538887),
-                                          n.e(229787),
+                                          n.e(451162),
                                           n.e(311802),
-                                          n.e(576665),
+                                          n.e(229787),
                                           n.e(698965),
+                                          n.e(576665),
                                           n.e(454625),
                                           n.e(235313),
                                           n.e(371133),
@@ -124,27 +113,27 @@ function w(e) {
                                           n.e(830221),
                                           n.e(245996),
                                           n.e(144472),
-                                          n.e(60086),
-                                          n.e(834552),
                                           n.e(700792),
-                                          n.e(856753),
+                                          n.e(60086),
                                           n.e(552172),
-                                          n.e(242204),
+                                          n.e(834552),
                                           n.e(993103),
+                                          n.e(856753),
                                           n.e(649520),
                                           n.e(529422),
                                           n.e(823427),
-                                          n.e(708757),
+                                          n.e(242204),
                                           n.e(175938),
                                           n.e(252229),
+                                          n.e(708757),
                                           n.e(493014),
                                           n.e(309291),
-                                          n.e(349644),
                                           n.e(495861),
-                                          n.e(854037),
                                           n.e(307059),
-                                          n.e(825486),
+                                          n.e(349644),
+                                          n.e(854037),
                                           n.e(522261),
+                                          n.e(825486),
                                           n.e(678195),
                                           n.e(885533),
                                           n.e(343116),
@@ -160,7 +149,7 @@ function w(e) {
                                           n.e(184841),
                                       ]).then(n.bind(n, 107632));
                                       return (t) =>
-                                          (0, l.jsx)(e, { ...t, user: d, guildId: a, channel: m, showMediaItems: !0 });
+                                          (0, i.jsx)(e, { ...t, user: u, guildId: a, channel: _, showMediaItems: !0 });
                                   });
                               },
                               ...e,
@@ -172,70 +161,70 @@ function w(e) {
               t.userId,
           );
 }
-function Y(e) {
-    let { popoutProps: t, roleId: n, guildId: a, channelId: s } = e,
-        d = i.useRef(null);
-    ((0, h.Ay)(() => {
-        t.setPopoutRef?.(d.current);
+function F(e) {
+    let { popoutProps: t, roleId: n, guildId: a, channelId: l } = e,
+        u = r.useRef(null);
+    ((0, f.Ay)(() => {
+        t.setPopoutRef?.(u.current);
     }),
-        (0, h.l0)(() => {
+        (0, f.l0)(() => {
             t.setPopoutRef?.(null);
         }));
-    let m = (0, T.A)(a),
-        A = (0, o.bG)(
-            [O.A],
+    let _ = (0, T.A)(a),
+        E = (0, o.bG)(
+            [P.A],
             () => {
-                let e = O.A.getGuild(a);
-                return null == e ? null : (0, _.af)(e);
+                let e = P.A.getGuild(a);
+                return null == e ? null : (0, L.af)(e);
             },
             [a],
         ),
-        p = (0, o.yK)(
-            [P.Ay, D.default],
+        A = (0, o.yK)(
+            [D.Ay, M.default],
             () => {
-                let e = P.Ay.getMembers(a),
-                    t = null == n || n === A ? e : e.filter((e) => e.roles.includes(n));
-                return r()(t)
-                    .filter((e) => null != D.default.getUser(e.userId))
-                    .sortBy((e) => e.nick ?? U.Ay.getName(D.default.getUser(e.userId)))
+                let e = D.Ay.getMembers(a),
+                    t = null == n || n === E ? e : e.filter((e) => e.roles.includes(n));
+                return s()(t)
+                    .filter((e) => null != M.default.getUser(e.userId))
+                    .sortBy((e) => e.nick ?? U.Ay.getName(M.default.getUser(e.userId)))
                     .value();
             },
-            [a, n, A],
+            [a, n, E],
         ),
-        f = (0, o.bG)(
-            [R.A],
+        h = (0, o.bG)(
+            [v.A],
             () => {
-                let e = n ?? A;
-                return null == e ? null : R.A.getRole(a, e);
+                let e = n ?? E;
+                return null == e ? null : v.A.getRole(a, e);
             },
-            [a, n, A],
+            [a, n, E],
         ),
-        g = null == n ? null : m?.[n],
-        x = i.useMemo(
+        I = null == n ? null : _?.[n],
+        p = r.useMemo(
             () =>
-                null != f
-                    ? p.map((e) => (0, l.jsx)(w, { member: e, guildId: a, channelId: s, role: f }, e.userId))
+                null != h
+                    ? A.map((e) => (0, i.jsx)(k, { member: e, guildId: a, channelId: l, role: h }, e.userId))
                     : [],
-            [s, a, f, p],
+            [l, a, h, A],
         );
-    return null == f
+    return null == h
         ? null
-        : (0, l.jsx)(u.C.Provider, {
+        : (0, i.jsx)(d.C.Provider, {
               value: void 0,
-              children: (0, l.jsx)("div", {
-                  className: M.qm,
-                  ref: d,
+              children: (0, i.jsx)("div", {
+                  className: G.qm,
+                  ref: u,
                   ...t,
-                  children: (0, l.jsxs)(c.Ip, {
-                      className: M.bY,
+                  children: (0, i.jsxs)(c.Ip, {
+                      className: G.bY,
                       children: [
-                          (0, l.jsx)(I.Y, { id: n, guildId: a, title: f.name, count: g, className: M.sd }),
-                          x,
-                          null == g || g <= x.length
+                          (0, i.jsx)(m.Y, { id: n, guildId: a, title: h.name, count: I, className: G.sd }),
+                          p,
+                          null == I || I <= p.length
                               ? null
-                              : (0, l.jsx)(v.A, {
-                                    className: M.sd,
-                                    children: L.intl.formatToPlainString(L.t["9oMmZC"], { count: g - x.length }),
+                              : (0, i.jsx)(g.A, {
+                                    className: G.sd,
+                                    children: w.intl.formatToPlainString(w.t["9oMmZC"], { count: I - p.length }),
                                 }),
                       ],
                   }),
@@ -247,54 +236,54 @@ n.d(
     {},
     {
         A: function (e) {
-            let { roleId: t, channelId: n, roleName: a, guildId: r, children: u, inlinePreview: c = !1 } = e,
-                { analyticsLocations: A } = (0, x.Ay)(g.A.ROLE_MENTION),
-                p = (0, N.A)(r, t),
-                h = (0, o.bG)([f.Ay], () => f.Ay.roleStyle),
-                I = (0, o.bG)([R.A], () => (null == r || null == t ? null : R.A.getRole(r, t))),
-                v = (0, C.jV)(r, I),
-                T = !c && null != I && !(0, E.Qv)(I),
-                j = T && "dot" === h,
-                _ = T && "username" === h,
-                b = v && null != I ? I.colorStrings : null,
-                P = i.useRef(null);
-            function O(e) {
-                return (0, l.jsxs)(y.A, {
-                    ref: P,
-                    className: M.Dz,
-                    color: _ ? I.color : null,
-                    roleColors: _ ? b : null,
+            let { roleId: t, channelId: n, roleName: a, guildId: s, children: d, inlinePreview: c = !1 } = e,
+                { analyticsLocations: E } = (0, p.Ay)(I.A.ROLE_MENTION),
+                A = (0, C.A)(s, t),
+                f = (0, o.bG)([h.Ay], () => h.Ay.roleStyle),
+                m = (0, o.bG)([v.A], () => (null == s || null == t ? null : v.A.getRole(s, t))),
+                g = (0, R.jV)(s, m),
+                T = !c && null != m && !(0, O.Qv)(m),
+                y = T && "dot" === f,
+                L = T && "username" === f,
+                b = g && null != m ? m.colorStrings : null,
+                D = r.useRef(null);
+            function P(e) {
+                return (0, i.jsxs)(N.A, {
+                    ref: D,
+                    className: G.Dz,
+                    color: L ? m.color : null,
+                    roleColors: L ? b : null,
                     ...e,
-                    onContextMenu: c ? void 0 : p,
+                    onContextMenu: c ? void 0 : A,
                     children: [
-                        j &&
-                            null != I.color &&
-                            (0, l.jsx)(d.W, {
-                                color: (0, s.Hl)(I.color),
+                        y &&
+                            null != m.color &&
+                            (0, i.jsx)(u.W, {
+                                color: (0, l.Hl)(m.color),
                                 colors: b,
-                                className: G.m,
+                                className: x.m,
                                 background: !1,
                                 tooltip: !1,
                             }),
-                        u,
+                        d,
                     ],
                 });
             }
-            return c || null == n || null == r || (null == t && "@everyone" !== a)
-                ? (0, l.jsx)(x.f5, { value: A, children: O() })
-                : (0, l.jsx)(x.f5, {
-                      value: A,
-                      children: (0, l.jsx)(m.Y, {
-                          targetElementRef: P,
+            return c || null == n || null == s || (null == t && "@everyone" !== a)
+                ? (0, i.jsx)(p.f5, { value: E, children: P() })
+                : (0, i.jsx)(p.f5, {
+                      value: E,
+                      children: (0, i.jsx)(_.Y, {
+                          targetElementRef: D,
                           preload: async () => {
-                              null != t && (await (0, S.a)(r, t));
+                              null != t && (await (0, S.a)(s, t));
                           },
-                          renderPopout: (e) => (0, l.jsx)(Y, { guildId: r, channelId: n, roleId: t, popoutProps: e }),
+                          renderPopout: (e) => (0, i.jsx)(F, { guildId: s, channelId: n, roleId: t, popoutProps: e }),
                           position: "right",
-                          children: O,
+                          children: P,
                       }),
                   });
         },
-        Y: Y,
+        Y: F,
     },
 );

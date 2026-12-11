@@ -624,14 +624,14 @@ var eO = n(837381),
     e7 = n(775602),
     e8 = n(566903),
     e4 = n(51183),
-    e2 = n(323073),
-    e5 = n(597306),
+    e5 = n(323073),
+    e2 = n(597306),
     e9 = n(80558),
     te = n(47167),
     tt = n(713654),
     tn = n(449582),
     tl = n(88686),
-    ti = n(214881),
+    ti = n(118555),
     ts = n(325158),
     tr = n(263577),
     ta = n(471107),
@@ -675,7 +675,7 @@ function tC(e) {
                 let e = tf.A.getChannel(t.voiceChannelId);
                 return null == e ||
                     tp.A.isInChannel(e.id) ||
-                    ((0, e5.r)() && (0, e2.UK)(e.id)) ||
+                    ((0, e2.r)() && (0, e5.UK)(e.id)) ||
                     (!e.isPrivate() && !tm.A.can(eh.xBc.CONNECT, e))
                     ? null
                     : e;
@@ -1266,8 +1266,8 @@ var t6 = n(214947),
     t7 = n(173936),
     t8 = n(95477),
     t4 = n(103557),
-    t2 = n(574332),
-    t5 = n(279208),
+    t5 = n(574332),
+    t2 = n(279208),
     t9 = n(237309),
     ne = n(957565),
     nt = n(499516);
@@ -1307,9 +1307,9 @@ function ni() {
                 onClick: async function () {
                     x(!0);
                     try {
-                        let e = await t2.Ay.createFriendInvite(null, eh.PE1.ADD_FRIENDS_POPOUT);
+                        let e = await t5.Ay.createFriendInvite(null, eh.PE1.ADD_FRIENDS_POPOUT);
                         (0, ne.C)(
-                            (0, t5.A)(e.code),
+                            (0, t2.A)(e.code),
                             () => (0, q.P0)({ text: em.intl.string(em.t.tBOSx4), variant: "success" }),
                             () =>
                                 (0, q.P0)({

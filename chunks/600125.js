@@ -93,14 +93,9 @@ function U(e) {
                             ((a = { ...p, object: M.ZSU.RADIO_ITEM, objectType: s }),
                                 (0, b.mM)(
                                     async () => {
-                                        let { default: e } = await Promise.all([
-                                            n.e(307318),
-                                            n.e(454048),
-                                            n.e(257709),
-                                            n.e(300699),
-                                            n.e(668867),
-                                            n.e(18630),
-                                        ]).then(n.bind(n, 826789));
+                                        let { default: e } = await Promise.all([n.e(668867), n.e(18630)]).then(
+                                            n.bind(n, 826789),
+                                        );
                                         return (t) => (0, i.jsx)(e, { ...t, analyticsSource: a });
                                     },
                                     { contextKey: t === M.BRT.POPOUT ? "popout" : w.SY },

@@ -1,0 +1,61 @@
+.categoryContainer_KG5liV {
+    background-color: var(--background-mod-subtle);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-16);
+    position: relative
+}
+
+.categoryHeader_KG5liV {
+    align-items: center
+}
+
+.categoryHeader_KG5liV,
+.statusRow_KG5liV {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-4)
+}
+
+.statusRow_KG5liV {
+    align-items: start
+}
+
+.statusTextContainer_KG5liV {
+    align-items: flex-start;
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center
+}
+
+.statusIcon_KG5liV {
+    flex-shrink: 0
+}
+
+.calloutBox_KG5liV {
+    align-items: center;
+    align-self: stretch;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    padding: var(--space-8)
+}
+
+.calloutBoxDanger_KG5liV {
+    background: var(--background-feedback-mod-critical);
+    border: 1px solid var(--border-feedback-critical)
+}
+
+.globalDisableToggle_KG5liV {
+    inset-inline-end: 16px;
+    position: absolute;
+    top: 16px
+}
+
+/*# sourceMappingURL=fa90c668583fd144.css.map*/

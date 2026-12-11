@@ -66,6 +66,14 @@ let c = {
         result: { status: "permission_denied" },
         answered: "denied; an agent may not read local clips",
     }),
+    [o.e$_.CREATE_LOCAL_CLIP]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not save a clip for the user",
+    }),
+    [o.e$_.END_LOCAL_CLIPS_SESSION]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not end a Clips session for the user",
+    }),
     [o.e$_.SELECT_VOICE_CHANNEL]: (e) => ({
         result: null,
         answered: "not joined; an agent may not move the user in or out of voice",

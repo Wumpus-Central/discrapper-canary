@@ -22,27 +22,27 @@ function l(e) {
     return BigInt.asUintN(64, e);
 }
 class u {
-    #e;
-    #t;
-    #r;
-    #n;
     #i;
     #a;
     #o;
     #s;
+    #l;
+    #u;
+    #c;
+    #d;
     constructor(e = 0) {
         this.reset(e);
     }
-    reset(e = this.#e) {
+    reset(e = this.#i) {
         return (
-            (this.#e = BigInt.asUintN(32, BigInt(e))),
-            (this.#t = l(this.#e + 0x9e3779b185ebca87n + 0xc2b2ae3d27d4eb4fn)),
-            (this.#r = l(this.#e + 0xc2b2ae3d27d4eb4fn)),
-            (this.#n = this.#e),
-            (this.#i = l(this.#e - 0x9e3779b185ebca87n)),
-            (this.#a = null),
-            (this.#o = 0),
-            (this.#s = 0),
+            (this.#i = BigInt.asUintN(32, BigInt(e))),
+            (this.#a = l(this.#i + 0x9e3779b185ebca87n + 0xc2b2ae3d27d4eb4fn)),
+            (this.#o = l(this.#i + 0xc2b2ae3d27d4eb4fn)),
+            (this.#s = this.#i),
+            (this.#l = l(this.#i - 0x9e3779b185ebca87n)),
+            (this.#u = null),
+            (this.#c = 0),
+            (this.#d = 0),
             this
         );
     }
@@ -52,68 +52,68 @@ class u {
             r = e.length,
             n = t + r;
         if (0 === r) return this;
-        if (((this.#o += r), 0 === this.#s && (this.#a = new Uint8Array(32)), this.#s + r < 32))
-            return (this.#a.set(e.subarray(0, r), this.#s), (this.#s += r), this);
-        if (this.#s > 0) {
+        if (((this.#c += r), 0 === this.#d && (this.#u = new Uint8Array(32)), this.#d + r < 32))
+            return (this.#u.set(e.subarray(0, r), this.#d), (this.#d += r), this);
+        if (this.#d > 0) {
             let r;
-            this.#a.set(e.subarray(0, 32 - this.#s), this.#s);
+            this.#u.set(e.subarray(0, 32 - this.#d), this.#d);
             let n = 0;
-            ((r = o(this.#a, n)),
-                (this.#t = l(0x9e3779b185ebca87n * s(l(this.#t + 0xc2b2ae3d27d4eb4fn * r), 31n))),
+            ((r = o(this.#u, n)),
+                (this.#a = l(0x9e3779b185ebca87n * s(l(this.#a + 0xc2b2ae3d27d4eb4fn * r), 31n))),
                 (n += 8),
                 (r = o(this.memory, n)),
-                (this.#r = l(0x9e3779b185ebca87n * s(l(this.#r + 0xc2b2ae3d27d4eb4fn * r), 31n))),
+                (this.#o = l(0x9e3779b185ebca87n * s(l(this.#o + 0xc2b2ae3d27d4eb4fn * r), 31n))),
                 (n += 8),
                 (r = o(this.memory, n)),
-                (this.#n = l(0x9e3779b185ebca87n * s(l(this.#n + 0xc2b2ae3d27d4eb4fn * r), 31n))),
+                (this.#s = l(0x9e3779b185ebca87n * s(l(this.#s + 0xc2b2ae3d27d4eb4fn * r), 31n))),
                 (n += 8),
                 (r = o(this.memory, n)),
-                (this.#i = l(0x9e3779b185ebca87n * s(l(this.#i + 0xc2b2ae3d27d4eb4fn * r), 31n))),
-                (t += 32 - this.#s),
-                (this.#s = 0));
+                (this.#l = l(0x9e3779b185ebca87n * s(l(this.#l + 0xc2b2ae3d27d4eb4fn * r), 31n))),
+                (t += 32 - this.#d),
+                (this.#d = 0));
         }
         if (t <= n - 32) {
             let r = n - 32;
             do {
                 let r;
                 ((r = o(e, t)),
-                    (this.#t = l(0x9e3779b185ebca87n * s(l(this.#t + 0xc2b2ae3d27d4eb4fn * r), 31n))),
+                    (this.#a = l(0x9e3779b185ebca87n * s(l(this.#a + 0xc2b2ae3d27d4eb4fn * r), 31n))),
                     (t += 8),
                     (r = o(e, t)),
-                    (this.#r = l(0x9e3779b185ebca87n * s(l(this.#r + 0xc2b2ae3d27d4eb4fn * r), 31n))),
+                    (this.#o = l(0x9e3779b185ebca87n * s(l(this.#o + 0xc2b2ae3d27d4eb4fn * r), 31n))),
                     (t += 8),
                     (r = o(e, t)),
-                    (this.#n = l(0x9e3779b185ebca87n * s(l(this.#n + 0xc2b2ae3d27d4eb4fn * r), 31n))),
+                    (this.#s = l(0x9e3779b185ebca87n * s(l(this.#s + 0xc2b2ae3d27d4eb4fn * r), 31n))),
                     (t += 8),
                     (r = o(e, t)),
-                    (this.#i = l(0x9e3779b185ebca87n * s(l(this.#i + 0xc2b2ae3d27d4eb4fn * r), 31n))),
+                    (this.#l = l(0x9e3779b185ebca87n * s(l(this.#l + 0xc2b2ae3d27d4eb4fn * r), 31n))),
                     (t += 8));
             } while (t <= r);
         }
-        return (t < n && (this.#a.set(e.subarray(t, n), this.#s), (this.#s = n - t)), this);
+        return (t < n && (this.#u.set(e.subarray(t, n), this.#d), (this.#d = n - t)), this);
     }
     digest() {
-        let e = this.#a,
-            t = this.#s,
+        let e = this.#u,
+            t = this.#d,
             r = 0,
             n = 0n,
             i = 0n,
             u = 0n;
         for (
-            this.#o >= 32
+            this.#c >= 32
                 ? ((n = l(
-                      (n = s(this.#t, 1n) + s(this.#r, 7n) + s(this.#n, 12n) + s(this.#i, 18n)) ^
-                          (0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * this.#t), 31n)),
+                      (n = s(this.#a, 1n) + s(this.#o, 7n) + s(this.#s, 12n) + s(this.#l, 18n)) ^
+                          (0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * this.#a), 31n)),
                   )),
                   (n = l(0x9e3779b185ebca87n * n + 0x85ebca77c2b2ae63n)),
-                  (n = l(n ^ (0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * this.#r), 31n)))),
+                  (n = l(n ^ (0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * this.#o), 31n)))),
                   (n = l(0x9e3779b185ebca87n * n + 0x85ebca77c2b2ae63n)),
-                  (n = l(n ^ (0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * this.#n), 31n)))),
+                  (n = l(n ^ (0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * this.#s), 31n)))),
                   (n = l(0x9e3779b185ebca87n * n + 0x85ebca77c2b2ae63n)),
-                  (n = l(n ^ (0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * this.#i), 31n)))),
+                  (n = l(n ^ (0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * this.#l), 31n)))),
                   (n = l(0x9e3779b185ebca87n * n + 0x85ebca77c2b2ae63n)))
-                : (n = l(this.#e + 0x27d4eb2f165667c5n)),
-                n += BigInt(this.#o);
+                : (n = l(this.#i + 0x27d4eb2f165667c5n)),
+                n += BigInt(this.#c);
             r <= t - 8;
         )
             ((u = l(0x9e3779b185ebca87n * s(l(0xc2b2ae3d27d4eb4fn * (u = o(e, r))), 31n))),

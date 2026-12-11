@@ -20,6 +20,7 @@ n.d(
             gameId;
             startedAt;
             id = crypto.randomUUID();
+            gameName = (0, A.e)().sourceName;
             status = "active";
             finalization = null;
             savedClipIds = [];

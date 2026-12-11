@@ -1,1 +1,19 @@
-i.exports = { qq: "emojiContainer_lTEMT6", _Y: "emojiContainerClickable_lTEMT6", gp: "emojiJumbo_lTEMT6" };
+r.d(
+    t,
+    {},
+    {
+        g: function (e) {
+            switch (e) {
+                case "top":
+                    return "bottom";
+                case "bottom":
+                default:
+                    return "top";
+                case "left":
+                    return "right";
+                case "right":
+                    return "left";
+            }
+        },
+    },
+);

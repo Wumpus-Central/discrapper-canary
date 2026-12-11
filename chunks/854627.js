@@ -1,10 +1,10 @@
-var r = n(582128),
-    a = n(855986),
-    i = n(778712),
-    l = n(562819),
-    u = n(215689),
+var i = n(582128),
+    r = n(855986),
+    a = n(778712),
+    s = n(562819),
+    l = n(377673),
     o = n(287809),
-    s = n(62199);
+    d = n(62199);
 n.d(
     t,
     {},
@@ -13,48 +13,48 @@ n.d(
             let {
                     userId: t,
                     guildId: n,
-                    size: A,
-                    showPending: d = !1,
-                    animateOnHover: c = !1,
-                    avatarOverride: v,
-                    avatarDecorationOverride: E,
+                    size: c,
+                    showPending: u = !1,
+                    animateOnHover: _ = !1,
+                    avatarOverride: E,
+                    avatarDecorationOverride: A,
                 } = e,
-                f = (0, a.bG)([o.default], () => o.default.getUser(t)),
+                f = (0, r.bG)([o.default], () => o.default.getUser(t)),
                 {
-                    avatarSrc: g,
-                    isAvatarAnimating: p,
-                    eventHandlers: R,
-                } = (0, s.A)({
+                    avatarSrc: h,
+                    isAvatarAnimating: I,
+                    eventHandlers: p,
+                } = (0, d.A)({
                     user: f,
                     guildId: n,
-                    size: (0, i.FT)(A),
-                    showPending: d,
-                    animateOnHover: c,
-                    avatarOverride: v,
+                    size: (0, a.FT)(c),
+                    showPending: u,
+                    animateOnHover: _,
+                    avatarOverride: E,
                 }),
                 {
                     avatarPlaceholderSrc: m,
-                    avatarDecorationSrc: T,
-                    eventHandlers: I,
-                } = (0, u.A)({
+                    avatarDecorationSrc: g,
+                    eventHandlers: T,
+                } = (0, l.A)({
                     user: f,
                     guildId: n,
-                    avatarDecorationOverride: E,
-                    size: (0, l.Te)(A),
-                    onlyAnimateOnHoverOrFocus: c,
+                    avatarDecorationOverride: A,
+                    size: (0, s.Te)(c),
+                    onlyAnimateOnHoverOrFocus: _,
                 });
             return {
                 avatarPlaceholderSrc: m,
-                avatarDecorationSrc: T,
-                avatarSrc: g,
-                isAnimating: p,
+                avatarDecorationSrc: g,
+                avatarSrc: h,
+                isAnimating: I,
                 eventHandlers: {
-                    onMouseEnter: r.useCallback(() => {
-                        (R.onMouseEnter(), I.onMouseEnter());
-                    }, [R, I]),
-                    onMouseLeave: r.useCallback(() => {
-                        (R.onMouseLeave(), I.onMouseLeave());
-                    }, [R, I]),
+                    onMouseEnter: i.useCallback(() => {
+                        (p.onMouseEnter(), T.onMouseEnter());
+                    }, [p, T]),
+                    onMouseLeave: i.useCallback(() => {
+                        (p.onMouseLeave(), T.onMouseLeave());
+                    }, [p, T]),
                 },
             };
         },

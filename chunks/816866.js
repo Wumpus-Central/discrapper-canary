@@ -1,98 +1,98 @@
-let l;
-(t(323874), t(14289), t(35956), t(321073));
-var o = t(582128);
-if (588245 != t.j) var n = t(462180);
-var a = t(882035),
-    s = t(121894),
-    i = t(506774),
-    c = t(858899),
-    u = t(87558);
-let f = "__DEBUG_PROFILE_EFFECTS_STORE",
-    p = {
+let i;
+(n(323874), n(14289), n(35956), n(321073));
+var r = n(582128),
+    a = n(462180),
+    s = n(882035),
+    l = n(121894),
+    o = n(506774),
+    d = n(858899),
+    c = n(87558);
+let u = "__DEBUG_PROFILE_EFFECTS_STORE",
+    _ = {
         profileEffects:
-            null == (l = i.w.get(f)) || "object" != typeof l || Array.isArray(l)
+            null == (i = o.w.get(u)) || "object" != typeof i || Array.isArray(i)
                 ? {}
                 : Object.fromEntries(
-                      Object.entries(l).map((e) => {
-                          let [r, t] = e;
-                          return [r, { ...t, effects: Array.isArray(t?.effects) ? t.effects : [] }];
+                      Object.entries(i).map((e) => {
+                          let [t, n] = e;
+                          return [t, { ...n, effects: Array.isArray(n?.effects) ? n.effects : [] }];
                       }),
                   ),
     },
-    v = (e) => {
+    E = (e) => {
         try {
-            i.w.set(f, e.profileEffects);
+            o.w.set(u, e.profileEffects);
         } catch (e) {
             (console.error(e),
-                (0, c.P0)({
+                (0, d.P0)({
                     text: "This file is too large to save into localstorage. You will be able to view but not persist these changes.",
                     variant: "critical",
                 }));
         }
     },
-    m = (0, a.h)((e) => ({
-        ...p,
-        upsertProfileEffect: (r) =>
-            (0, s.r)(() => {
+    A = (0, s.h)((e) => ({
+        ..._,
+        upsertProfileEffect: (t) =>
+            (0, l.r)(() => {
                 e((e) => {
-                    let t = { ...e };
-                    return ((t.profileEffects[r.skuId] = r), v(t), t);
+                    let n = { ...e };
+                    return ((n.profileEffects[t.skuId] = t), E(n), n);
                 });
             }),
-        deleteProfileEffect: (r) =>
-            (0, s.r)(() => {
+        deleteProfileEffect: (t) =>
+            (0, l.r)(() => {
                 e((e) => {
-                    let t = { ...e };
-                    return (delete t.profileEffects[r], v(t), t);
+                    let n = { ...e };
+                    return (delete n.profileEffects[t], E(n), n);
                 });
             }),
         clearAll: () =>
-            (0, s.r)(() => {
-                e(() => (i.w.remove(f), { profileEffects: {} }));
+            (0, l.r)(() => {
+                e(() => (o.w.remove(u), { profileEffects: {} }));
             }),
     }));
-t.d(
-    r,
+n.d(
+    t,
     {},
     {
         ZK: (e) => {
-            let r = m((r) => (null != e ? r.profileEffects[e] : null)),
-                t = o.useRef([]);
+            let t = A((t) => (null != e ? t.profileEffects[e] : null)),
+                n = r.useRef([]);
             return (
-                o.useEffect(
+                r.useEffect(
                     () => () => {
-                        (t.current.forEach((e) => {
+                        (n.current.forEach((e) => {
                             URL.revokeObjectURL(e);
                         }),
-                            (t.current = []));
+                            (n.current = []));
                     },
                     [],
                 ),
-                o.useMemo(() => {
-                    if (null == r) return null;
-                    let e = r.stillFrames,
-                        l = null != e ? { ...e } : {};
-                    for (let e in l) {
-                        let r = l[e];
-                        null != r &&
-                            (l[e] = {
-                                ...r,
+                r.useMemo(() => {
+                    if (null == t) return null;
+                    let e = t.stillFrames,
+                        i = null != e ? { ...e } : {};
+                    for (let e in i) {
+                        let t = i[e];
+                        null != t &&
+                            (i[e] = {
+                                ...t,
                                 src: (function (e) {
-                                    let r = (0, u.fB)(e);
-                                    return (t.current.push(r), r);
-                                })(r.base64),
+                                    let t = (0, c.fB)(e);
+                                    return (n.current.push(t), t);
+                                })(t.base64),
                             });
                     }
-                    return { ...r, stillFrames: l };
-                }, [r])
+                    return { ...t, stillFrames: i };
+                }, [t])
             );
         },
         pF: function () {
-            return m((e) => {
-                let { profileEffects: r } = e;
-                return Object.values(r);
-            }, n.x);
+            return A((e) => {
+                let { profileEffects: t } = e;
+                return Object.values(t);
+            }, a.x);
         },
-        wu: m,
+        wu: A,
     },
 );

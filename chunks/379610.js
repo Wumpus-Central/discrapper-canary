@@ -7,8 +7,7 @@ n.d(
         A: function (e) {
             (0, r.mM)(async () => {
                 let { default: t } = await Promise.all([
-                    n.e(589302),
-                    n.e(188941),
+                    n.e(342525),
                     n.e(197804),
                     n.e(807265),
                     n.e(797641),

@@ -323,7 +323,7 @@ var e0 = n(613412),
     e6 = n(727419),
     e8 = n(146587),
     e5 = n(330766);
-function e7(e) {
+function e4(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e,
         l = (0, e1.bG)([H.A, em.default], () => {
             let e = em.default.getCurrentUser(),
@@ -356,7 +356,7 @@ function e7(e) {
         })
     );
 }
-function e4(e) {
+function e7(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e;
     return (0, s.jsx)(eY.H, {
         targetElementRef: i,
@@ -508,7 +508,7 @@ let tl = l.memo(function (e) {
                 }
                 case o.M.GUILD_HEADER_ROLE_SUBSCRIPTION_UPSELL:
                     return (0, s.jsx)(ts, {
-                        renderPopout: (e) => (0, s.jsx)(e7, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
+                        renderPopout: (e) => (0, s.jsx)(e4, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
                         renderGuildHeaderDropdownButton: i,
                     });
                 case o.M.GUILD_DISCOVERY_LANDING_PAGE_SETTINGS_UPSELL:
@@ -523,7 +523,7 @@ let tl = l.memo(function (e) {
                     });
                 case o.M.SERVER_SUBSCRIPTION_TIER_TEMPLATE_UPSELL:
                     return (0, s.jsx)(ts, {
-                        renderPopout: (e) => (0, s.jsx)(e4, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
+                        renderPopout: (e) => (0, s.jsx)(e7, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
                         renderGuildHeaderDropdownButton: i,
                     });
                 default:
@@ -792,8 +792,8 @@ var tK = n(503698),
     t6 = n(110618),
     t8 = n(46653),
     t5 = n(309010),
-    t7 = n(312006),
-    t4 = n(403362),
+    t4 = n(312006),
+    t7 = n(403362),
     t2 = n(707592),
     t9 = n(698441),
     ne = n(935159),
@@ -1101,10 +1101,10 @@ function ng(e) {
         c =
             ((t = n.id),
             (0, r.bG)(
-                [t8.default, t5.Ay, t7.Ay],
+                [t8.default, t5.Ay, t4.Ay],
                 () => {
                     let e = t8.default.getId();
-                    return t5.Ay.getVoiceChannelId() === t ? t7.Ay.getPermissionsForUser(e, t) : null;
+                    return t5.Ay.getVoiceChannelId() === t ? t4.Ay.getPermissionsForUser(e, t) : null;
                 },
                 [t],
             )),
@@ -1121,7 +1121,7 @@ function ng(e) {
             A = e8.intl.string(e8.t.wBoE6L);
             break;
         default:
-            (0, t4.xb)(a);
+            (0, t7.xb)(a);
     }
     return null == o
         ? null
@@ -1205,7 +1205,7 @@ function nS(e) {
         onClick: function () {
             (0, E.mM)(async () => {
                 let { default: e } = await Promise.all([
-                    n.e(589302),
+                    n.e(342525),
                     n.e(197804),
                     n.e(807265),
                     n.e(797641),
@@ -1480,7 +1480,7 @@ let nZ = new nQ(m.h),
         { type: j.n5X.QUICKSWITCHER, store: nX.A, dismissibleContentType: o.M.CHANNEL_NOTICE_QUICKSWITCHER },
         { type: j.n5X.GAME_CLAIM, dismissibleContentType: o.M.GAME_CLAIM_COACHMARK },
     ],
-    nJ = n$.map((e) => e.store).filter(t4.Vq),
+    nJ = n$.map((e) => e.store).filter(t7.Vq),
     n0 = new Set([o.M.CHANNEL_NOTICE_PREMIUM_GUILD_SUBSCRIPTION, o.M.CHANNEL_NOTICE_GUILD_BANNER]);
 function n1(e) {
     e.stopPropagation();
@@ -1577,7 +1577,7 @@ let n8 = function (e) {
     return nL.P.isDisallowPopupsSet() ? null : (0, s.jsx)(n6, { guild: e.guild });
 };
 var n5 = n(883476);
-function n7(e) {
+function n4(e) {
     let { guild: t, setHasSubheader: n } = e,
         i = l.useRef(null);
     return (
@@ -1588,7 +1588,7 @@ function n7(e) {
         (0, s.jsx)("div", { className: n5.k, ref: i, children: (0, s.jsx)(n8, { guild: t }) })
     );
 }
-var n4 = n(66933),
+var n7 = n(66933),
     n2 = n(846930),
     n9 = n(168095);
 let ie = "server-settings",
@@ -1660,18 +1660,15 @@ class ii extends l.PureComponent {
             if ((0, $.ai)(t.id)) return void this.props.onFavoriteGuildContextMenu(e);
             (0, g.L3)(e, async () => {
                 let { default: e } = await Promise.all([
-                    n.e(203112),
+                    n.e(35316),
                     n.e(876364),
-                    n.e(107316),
-                    n.e(816027),
+                    n.e(102717),
                     n.e(562772),
                     n.e(602096),
                     n.e(24312),
                     n.e(361922),
-                    n.e(179028),
-                    n.e(307564),
-                    n.e(597622),
-                    n.e(471505),
+                    n.e(65764),
+                    n.e(874899),
                     n.e(493888),
                     n.e(150615),
                     n.e(295570),
@@ -1687,7 +1684,7 @@ class ii extends l.PureComponent {
                     n.e(578667),
                     n.e(71866),
                     n.e(891473),
-                    n.e(412117),
+                    n.e(101105),
                     n.e(263406),
                     n.e(1955),
                     n.e(341161),
@@ -1761,7 +1758,7 @@ class ii extends l.PureComponent {
                     n.e(528311),
                     n.e(411938),
                     n.e(653383),
-                    n.e(857052),
+                    n.e(195173),
                     n.e(9796),
                     n.e(952068),
                     n.e(768289),
@@ -1782,8 +1779,8 @@ class ii extends l.PureComponent {
                     n.e(684231),
                     n.e(570690),
                     n.e(886631),
-                    n.e(74336),
-                    n.e(978898),
+                    n.e(435860),
+                    n.e(426782),
                     n.e(406322),
                     n.e(942571),
                     n.e(464759),
@@ -1807,7 +1804,7 @@ class ii extends l.PureComponent {
                     n.e(102075),
                     n.e(828178),
                     n.e(45036),
-                    n.e(974119),
+                    n.e(480889),
                     n.e(434683),
                     n.e(65078),
                     n.e(505928),
@@ -1846,7 +1843,7 @@ class ii extends l.PureComponent {
                     n.e(849071),
                     n.e(385504),
                     n.e(331696),
-                    n.e(483754),
+                    n.e(782963),
                     n.e(547827),
                     n.e(806391),
                     n.e(880472),
@@ -1871,7 +1868,8 @@ class ii extends l.PureComponent {
                     n.e(45268),
                     n.e(291532),
                     n.e(3069),
-                    n.e(733199),
+                    n.e(164716),
+                    n.e(170282),
                     n.e(18420),
                     n.e(655327),
                     n.e(335532),
@@ -1887,7 +1885,7 @@ class ii extends l.PureComponent {
                     n.e(903758),
                     n.e(614866),
                     n.e(96922),
-                    n.e(769266),
+                    n.e(213704),
                     n.e(487873),
                     n.e(765626),
                     n.e(683302),
@@ -1952,7 +1950,6 @@ class ii extends l.PureComponent {
                     n.e(965152),
                     n.e(692990),
                     n.e(305834),
-                    n.e(723625),
                     n.e(393336),
                     n.e(745959),
                     n.e(858529),
@@ -1963,20 +1960,20 @@ class ii extends l.PureComponent {
                     n.e(719466),
                     n.e(298397),
                     n.e(27355),
+                    n.e(723625),
                     n.e(126437),
                     n.e(481647),
                     n.e(749248),
                     n.e(704434),
-                    n.e(776273),
-                    n.e(713708),
                     n.e(900361),
                     n.e(913823),
+                    n.e(776273),
+                    n.e(713708),
                     n.e(282833),
                     n.e(393766),
-                    n.e(21921),
                     n.e(811310),
                     n.e(391763),
-                    n.e(676418),
+                    n.e(21921),
                     n.e(838090),
                     n.e(844780),
                     n.e(763096),
@@ -1987,29 +1984,29 @@ class ii extends l.PureComponent {
                     n.e(45072),
                     n.e(942724),
                     n.e(139970),
+                    n.e(676418),
                     n.e(173764),
                     n.e(940258),
                     n.e(521930),
                     n.e(203930),
-                    n.e(166495),
                     n.e(890440),
                     n.e(308555),
                     n.e(885434),
                     n.e(599201),
                     n.e(41250),
                     n.e(508371),
-                    n.e(571210),
+                    n.e(166495),
                     n.e(344502),
                     n.e(554241),
                     n.e(836863),
                     n.e(179049),
                     n.e(132737),
+                    n.e(571210),
                     n.e(470068),
                     n.e(146070),
                     n.e(854622),
                     n.e(629482),
                     n.e(590365),
-                    n.e(88342),
                     n.e(37977),
                     n.e(600607),
                     n.e(136149),
@@ -2017,11 +2014,11 @@ class ii extends l.PureComponent {
                     n.e(88599),
                     n.e(203589),
                     n.e(147626),
+                    n.e(88342),
                     n.e(647177),
                     n.e(613867),
                     n.e(870663),
                     n.e(689393),
-                    n.e(311802),
                     n.e(727779),
                     n.e(668802),
                     n.e(412743),
@@ -2033,6 +2030,7 @@ class ii extends l.PureComponent {
                     n.e(294857),
                     n.e(15481),
                     n.e(952548),
+                    n.e(311802),
                     n.e(893917),
                     n.e(491793),
                     n.e(631358),
@@ -2068,7 +2066,7 @@ class ii extends l.PureComponent {
                     n.e(125964),
                     n.e(737021),
                     n.e(775951),
-                    n.e(254506),
+                    n.e(32125),
                     n.e(874342),
                     n.e(533015),
                     n.e(976516),
@@ -2104,34 +2102,34 @@ class ii extends l.PureComponent {
                     n.e(140667),
                     n.e(531741),
                     n.e(440142),
-                    n.e(939171),
                     n.e(465157),
                     n.e(660249),
+                    n.e(939171),
                     n.e(713567),
                     n.e(612287),
                     n.e(356664),
                     n.e(720064),
                     n.e(733416),
                     n.e(652212),
-                    n.e(144472),
                     n.e(305557),
                     n.e(321640),
                     n.e(938579),
                     n.e(582405),
                     n.e(36227),
                     n.e(144141),
+                    n.e(144472),
                     n.e(226863),
                     n.e(460773),
                     n.e(444567),
                     n.e(93907),
                     n.e(26001),
-                    n.e(229666),
                     n.e(92295),
                     n.e(208018),
                     n.e(589916),
                     n.e(695170),
                     n.e(309004),
                     n.e(159957),
+                    n.e(229666),
                     n.e(848625),
                     n.e(458273),
                     n.e(968763),
@@ -2139,7 +2137,6 @@ class ii extends l.PureComponent {
                     n.e(883952),
                     n.e(414591),
                     n.e(652111),
-                    n.e(495861),
                     n.e(506045),
                     n.e(215920),
                     n.e(147540),
@@ -2148,6 +2145,7 @@ class ii extends l.PureComponent {
                     n.e(182305),
                     n.e(728136),
                     n.e(411353),
+                    n.e(495861),
                     n.e(25572),
                     n.e(439089),
                     n.e(982730),
@@ -2165,20 +2163,20 @@ class ii extends l.PureComponent {
                     n.e(507775),
                     n.e(978046),
                     n.e(807476),
-                    n.e(343116),
                     n.e(745493),
+                    n.e(343116),
                     n.e(127659),
                     n.e(635864),
                     n.e(676821),
                     n.e(447864),
                     n.e(428235),
                     n.e(610943),
-                    n.e(637038),
                     n.e(794704),
                     n.e(636002),
                     n.e(396854),
                     n.e(710727),
                     n.e(966016),
+                    n.e(637038),
                     n.e(66580),
                     n.e(582486),
                     n.e(466147),
@@ -2215,7 +2213,6 @@ class ii extends l.PureComponent {
                     n.e(708364),
                     n.e(452823),
                     n.e(408268),
-                    n.e(647011),
                     n.e(205896),
                     n.e(269178),
                     n.e(331203),
@@ -2232,6 +2229,7 @@ class ii extends l.PureComponent {
                     n.e(787478),
                     n.e(781998),
                     n.e(639855),
+                    n.e(647011),
                     n.e(842935),
                     n.e(73091),
                     n.e(37786),
@@ -2526,7 +2524,7 @@ class ii extends l.PureComponent {
             children: [
                 null != e && this.renderGuildHeader(this.state.hasGuildSubheader),
                 null != e &&
-                    (0, s.jsx)(n7, { guild: e, setHasSubheader: (e) => this.setState({ hasGuildSubheader: e }) }),
+                    (0, s.jsx)(n4, { guild: e, setHasSubheader: (e) => this.setState({ hasGuildSubheader: e }) }),
                 this.renderChannelList(),
             ],
         });
@@ -2690,7 +2688,7 @@ function is(e) {
         ey = (0, r.bG)([ek.A], () => ek.A.desyncedVoiceStatesCount),
         eP = (0, eG.A)(R),
         eB = (0, $.ai)(R) ? null : eP;
-    n4.A.useConfig({ guildId: R, location: "guild_sidebar" });
+    n7.A.useConfig({ guildId: R, location: "guild_sidebar" });
     let eK = (0, et.C$)(R, "GuildSidebar"),
         eF = (0, r.bG)([H.A], () => H.A.getGuild(R)?.features.has(j.GuildFeatures.GAME_SERVERS) ?? !1, [R]),
         eW = eK && !eF && !1 === eB,
@@ -2731,7 +2729,7 @@ function is(e) {
         })(e0 ? null : R),
         [e3, e6] = (0, q.kn)(e0 ? [] : e$, { groupName: el.m.GUILD_HEADER_TOOLTIPS }),
         [e8, e5] = (0, ex.vB)(eK && !1 === eB && !(0, $.ai)(R) && !e0, el.m.GUILD_HEADER_TOOLTIPS),
-        [e7, e4] = (0, q.D8)(
+        [e4, e7] = (0, q.D8)(
             eQ && !e0 ? o.M.BOOST_TO_UNLOCK_COACHMARK : null,
             R,
             { cooldownDurationMs: eL.bW, numTimesToRecur: 5 },
@@ -2755,12 +2753,12 @@ function is(e) {
                       ? { contentType: e3, data: null, markAsDismissed: e6 }
                       : e8 === o.M.GAME_SERVER_NEW_GAMES_COACHMARK
                         ? { contentType: e8, data: null, markAsDismissed: e5 }
-                        : e7 === o.M.BOOST_TO_UNLOCK_COACHMARK && null != ez
-                          ? { contentType: e7, data: { featuredPowerup: ez }, markAsDismissed: e4 }
+                        : e4 === o.M.BOOST_TO_UNLOCK_COACHMARK && null != ez
+                          ? { contentType: e4, data: { featuredPowerup: ez }, markAsDismissed: e7 }
                           : e2 === o.M.EXPIRING_POWERUP_COACHMARK && null != eZ
                             ? { contentType: e2, data: { featuredExpiringPowerup: eZ }, markAsDismissed: e9 }
                             : null,
-            [e1.shouldShow, e1.marketingComponent, e1.markAsDismissed, e3, e8, e7, e2, ez, eZ, e6, e5, e4, e9],
+            [e1.shouldShow, e1.marketingComponent, e1.markAsDismissed, e3, e8, e4, e2, ez, eZ, e6, e5, e7, e9],
         );
     return (0, s.jsx)(ii, {
         guildId: R,

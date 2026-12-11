@@ -317,20 +317,16 @@ function eI(e, t, n) {
     (0, eA.mM)(
         async () => {
             let { default: s } = await Promise.all([
-                l.e(277162),
-                l.e(311913),
-                l.e(400052),
+                l.e(120239),
+                l.e(955410),
+                l.e(518264),
                 l.e(225084),
                 l.e(991625),
                 l.e(230029),
-                l.e(488926),
-                l.e(251400),
-                l.e(203112),
+                l.e(35316),
                 l.e(762831),
                 l.e(665509),
                 l.e(264236),
-                l.e(110116),
-                l.e(463095),
                 l.e(348471),
                 l.e(371482),
                 l.e(390213),
@@ -632,15 +628,15 @@ var eQ = l(83827),
     e3 = l(409626),
     e6 = l(692969),
     e4 = l(396583),
-    e9 = l(46653),
-    e8 = l(994500);
+    e8 = l(46653),
+    e9 = l(994500);
 function e5(e, t) {
     let l = t.user_id,
-        n = (0, M.bG)([e9.default], () => e9.default.getId() === l, [l]);
+        n = (0, M.bG)([e8.default], () => e8.default.getId() === l, [l]);
     return er(e, l, { showYouSuffix: n });
 }
 function e7(e) {
-    return (0, M.bG)([e8.A], () => (e8.A.isBlocked(e) ? "blocked" : e8.A.isIgnored(e) ? "ignored" : null), [e]);
+    return (0, M.bG)([e9.A], () => (e9.A.isBlocked(e) ? "blocked" : e9.A.isIgnored(e) ? "ignored" : null), [e]);
 }
 function te(e) {
     switch (e) {
@@ -1759,7 +1755,7 @@ function t3(e) {
 }
 var t6 = l(22231),
     t4 = l(445187);
-function t9(e) {
+function t8(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
             () => (0, a.H)({ width: d, height: o, intrinsicWidth: 288, intrinsicHeight: 192, style: u }),
@@ -1775,7 +1771,7 @@ function t9(e) {
         role: r ?? "img",
     });
 }
-var t8 = l(770178),
+var t9 = l(770178),
     t5 = l(104171),
     t7 = l(619019),
     le = l(165862),
@@ -1791,7 +1787,7 @@ var lr = l(948852),
 function lo(e) {
     let { guildId: t, applicationId: l, userIds: n, totalUsers: a, gameName: r } = e,
         d = s.useRef(null),
-        c = (0, M.yK)([e8.A], () => n.filter((e) => !e8.A.isBlockedOrIgnored(e)).slice(0, 5), [n]),
+        c = (0, M.yK)([e9.A], () => n.filter((e) => !e9.A.isBlockedOrIgnored(e)).slice(0, 5), [n]),
         u = (0, M.yK)([Y.default], () => c.map((e) => Y.default.getUser(e)).filter(em.Vq), [c]),
         m = (0, M.cf)(
             [es.Ay],
@@ -1936,7 +1932,7 @@ function lh(e) {
     let { guildId: t, requirement: l, onClick: n } = e;
     return (0, i.jsx)(T, {
         className: lf.p$,
-        illustration: t9,
+        illustration: t8,
         title: C.intl.string(J.default.ULK65a),
         body: C.intl.format(null != l ? J.default.JDAHQV : J.default.LeSGal, { memberCount: 3 }),
         action:
@@ -2007,10 +2003,10 @@ function lj(e) {
     let { guildId: t, memberIds: l, totalUsers: n, totalGames: s, isCompact: a } = e,
         r = a ? 2 : 4,
         d = (0, M.yK)(
-            [e8.A, Y.default],
+            [e9.A, Y.default],
             () =>
                 l
-                    .filter((e) => !e8.A.isBlockedOrIgnored(e))
+                    .filter((e) => !e9.A.isBlockedOrIgnored(e))
                     .map((e) => Y.default.getUser(e))
                     .filter(em.Vq)
                     .slice(0, r),
@@ -2070,7 +2066,7 @@ function lv(e) {
                         i = t < 480;
                     l((e) => (e.visibleCount === n && e.isCompact === i ? e : { visibleCount: n, isCompact: i }));
                 }, []);
-            return ((0, t8.g)(e, n, [], { fireOnMount: !0 }), { ref: e, ...t });
+            return ((0, t9.g)(e, n, [], { fireOnMount: !0 }), { ref: e, ...t });
         })(),
         { requirement: u } = (0, X.T4)(t),
         m = lu(l),
@@ -2339,11 +2335,8 @@ function lJ(e) {
                                     l.e(401317),
                                     l.e(790340),
                                     l.e(147119),
-                                    l.e(107316),
                                     l.e(425292),
                                     l.e(209994),
-                                    l.e(44141),
-                                    l.e(552653),
                                     l.e(311580),
                                     l.e(174554),
                                     l.e(116815),
@@ -2361,10 +2354,9 @@ function lJ(e) {
                                     l.e(357900),
                                     l.e(148729),
                                     l.e(650195),
-                                    l.e(589302),
                                     l.e(778082),
                                     l.e(67702),
-                                    l.e(218544),
+                                    l.e(504026),
                                     l.e(31544),
                                     l.e(547859),
                                     l.e(303350),
@@ -2372,22 +2364,13 @@ function lJ(e) {
                                     l.e(166336),
                                     l.e(901992),
                                     l.e(505187),
-                                    l.e(162182),
-                                    l.e(860640),
+                                    l.e(824780),
                                     l.e(681801),
-                                    l.e(85427),
-                                    l.e(66149),
-                                    l.e(996969),
-                                    l.e(281342),
-                                    l.e(967850),
                                     l.e(570385),
-                                    l.e(251400),
                                     l.e(164483),
                                     l.e(67909),
                                     l.e(916885),
-                                    l.e(272804),
-                                    l.e(291329),
-                                    l.e(449933),
+                                    l.e(826139),
                                     l.e(405714),
                                     l.e(191931),
                                     l.e(953032),
@@ -2398,54 +2381,17 @@ function lJ(e) {
                                     l.e(541292),
                                     l.e(799357),
                                     l.e(491899),
-                                    l.e(889880),
-                                    l.e(375724),
+                                    l.e(50466),
                                     l.e(999272),
-                                    l.e(677625),
-                                    l.e(289151),
+                                    l.e(701406),
+                                    l.e(685611),
                                     l.e(490514),
                                     l.e(962953),
-                                    l.e(550929),
-                                    l.e(358931),
-                                    l.e(880150),
-                                    l.e(302268),
-                                    l.e(64769),
-                                    l.e(86729),
-                                    l.e(971156),
-                                    l.e(60002),
-                                    l.e(260009),
-                                    l.e(249938),
-                                    l.e(213922),
-                                    l.e(501095),
-                                    l.e(977306),
-                                    l.e(847980),
-                                    l.e(957251),
-                                    l.e(306637),
-                                    l.e(678749),
-                                    l.e(163466),
-                                    l.e(234017),
-                                    l.e(933373),
-                                    l.e(201074),
-                                    l.e(879641),
-                                    l.e(390430),
-                                    l.e(110425),
-                                    l.e(990185),
-                                    l.e(266201),
-                                    l.e(752704),
-                                    l.e(56606),
-                                    l.e(629972),
-                                    l.e(40791),
-                                    l.e(358404),
-                                    l.e(315249),
-                                    l.e(428197),
-                                    l.e(168248),
-                                    l.e(490743),
-                                    l.e(533240),
+                                    l.e(190856),
                                     l.e(985768),
                                     l.e(734818),
                                     l.e(936090),
-                                    l.e(841136),
-                                    l.e(560338),
+                                    l.e(89100),
                                     l.e(853564),
                                     l.e(459086),
                                     l.e(720210),
@@ -2459,22 +2405,13 @@ function lJ(e) {
                                     l.e(225307),
                                     l.e(683426),
                                     l.e(524434),
-                                    l.e(992956),
-                                    l.e(896691),
                                     l.e(99965),
-                                    l.e(779367),
-                                    l.e(428643),
-                                    l.e(630290),
-                                    l.e(189423),
                                     l.e(706073),
                                     l.e(227512),
                                     l.e(933947),
-                                    l.e(769281),
-                                    l.e(303932),
-                                    l.e(759699),
+                                    l.e(866475),
+                                    l.e(56347),
                                     l.e(424199),
-                                    l.e(645499),
-                                    l.e(282300),
                                     l.e(342551),
                                     l.e(50136),
                                     l.e(125729),
@@ -2482,109 +2419,37 @@ function lJ(e) {
                                     l.e(888326),
                                     l.e(695765),
                                     l.e(361079),
-                                    l.e(188941),
-                                    l.e(543039),
                                     l.e(264236),
-                                    l.e(110116),
                                     l.e(481647),
-                                    l.e(266900),
-                                    l.e(253729),
-                                    l.e(234236),
-                                    l.e(620506),
-                                    l.e(948804),
-                                    l.e(314243),
-                                    l.e(879315),
-                                    l.e(776195),
                                     l.e(749248),
-                                    l.e(221825),
-                                    l.e(37085),
-                                    l.e(930758),
-                                    l.e(890027),
-                                    l.e(638221),
-                                    l.e(588940),
-                                    l.e(593600),
-                                    l.e(463095),
                                     l.e(900361),
-                                    l.e(707826),
-                                    l.e(809915),
-                                    l.e(511527),
-                                    l.e(190889),
-                                    l.e(599141),
-                                    l.e(763070),
-                                    l.e(927211),
-                                    l.e(82367),
-                                    l.e(87306),
-                                    l.e(757598),
-                                    l.e(361626),
-                                    l.e(646506),
-                                    l.e(445124),
-                                    l.e(76428),
-                                    l.e(445421),
-                                    l.e(783988),
                                     l.e(721690),
-                                    l.e(133179),
-                                    l.e(832823),
-                                    l.e(776750),
-                                    l.e(302008),
-                                    l.e(761935),
-                                    l.e(20658),
-                                    l.e(276863),
-                                    l.e(502018),
-                                    l.e(441432),
-                                    l.e(728633),
-                                    l.e(628439),
-                                    l.e(964320),
-                                    l.e(226475),
-                                    l.e(913376),
-                                    l.e(539620),
-                                    l.e(225990),
-                                    l.e(951811),
-                                    l.e(151016),
-                                    l.e(351588),
-                                    l.e(661852),
-                                    l.e(123353),
                                     l.e(832817),
                                     l.e(893928),
                                     l.e(480156),
                                     l.e(416143),
-                                    l.e(401590),
-                                    l.e(844695),
-                                    l.e(466354),
-                                    l.e(76705),
-                                    l.e(349460),
-                                    l.e(991991),
                                     l.e(594692),
-                                    l.e(593176),
+                                    l.e(844695),
                                     l.e(988077),
                                     l.e(232551),
-                                    l.e(123216),
                                     l.e(561216),
                                     l.e(692835),
                                     l.e(829177),
                                     l.e(844780),
-                                    l.e(592028),
                                     l.e(106943),
                                     l.e(11237),
-                                    l.e(425906),
-                                    l.e(494768),
                                     l.e(526595),
+                                    l.e(123216),
                                     l.e(45072),
-                                    l.e(858514),
+                                    l.e(592028),
+                                    l.e(425906),
                                     l.e(422891),
                                     l.e(182408),
-                                    l.e(486309),
-                                    l.e(344265),
-                                    l.e(332470),
-                                    l.e(672793),
-                                    l.e(177104),
                                     l.e(894747),
-                                    l.e(790244),
-                                    l.e(482861),
-                                    l.e(413875),
                                     l.e(121435),
                                     l.e(170653),
-                                    l.e(285593),
-                                    l.e(946165),
+                                    l.e(790244),
+                                    l.e(482861),
                                     l.e(317225),
                                     l.e(398793),
                                     l.e(592731),
@@ -2643,18 +2508,18 @@ function lJ(e) {
                                     l.e(488934),
                                     l.e(280371),
                                     l.e(455924),
-                                    l.e(41991),
                                     l.e(872648),
                                     l.e(409843),
                                     l.e(565065),
                                     l.e(888050),
                                     l.e(464242),
-                                    l.e(959669),
                                     l.e(225622),
                                     l.e(126780),
+                                    l.e(41991),
                                     l.e(88160),
                                     l.e(209518),
                                     l.e(851243),
+                                    l.e(959669),
                                     l.e(446693),
                                     l.e(952577),
                                     l.e(18832),
@@ -2675,8 +2540,8 @@ function lJ(e) {
                                     l.e(450048),
                                     l.e(708692),
                                     l.e(587244),
-                                    l.e(680986),
                                     l.e(90373),
+                                    l.e(680986),
                                     l.e(957506),
                                     l.e(539319),
                                     l.e(329004),
@@ -2803,10 +2668,10 @@ function l6(e) {
     });
 }
 var l4 = l(742452);
-function l9(e) {
+function l8(e) {
     return e.artist_external_id;
 }
-function l8(e) {
+function l9(e) {
     let { guildId: t, widgetId: l, isCompact: n, data: a } = e,
         [r, d] = l$(a.ranked_artists.length),
         o = lH({ guildId: t, widgetId: l, data: a });
@@ -2825,7 +2690,7 @@ function l8(e) {
                   label: lR(lC.TOP_ARTISTS),
                   items: a.ranked_artists,
                   isCompact: n,
-                  getItemKey: l9,
+                  getItemKey: l8,
                   renderItem: m,
                   onScrollEndChange: d,
               }),
@@ -2947,20 +2812,16 @@ function ni(e) {
                         (0, eA.mM)(
                             async () => {
                                 let { default: e } = await Promise.all([
-                                    l.e(277162),
-                                    l.e(311913),
-                                    l.e(400052),
+                                    l.e(120239),
+                                    l.e(955410),
+                                    l.e(518264),
                                     l.e(225084),
                                     l.e(991625),
                                     l.e(230029),
-                                    l.e(488926),
-                                    l.e(251400),
-                                    l.e(203112),
+                                    l.e(35316),
                                     l.e(13566),
                                     l.e(665509),
                                     l.e(264236),
-                                    l.e(110116),
-                                    l.e(463095),
                                     l.e(348471),
                                     l.e(371482),
                                     l.e(390213),
@@ -3073,7 +2934,7 @@ function nv(e) {
 }
 function nb(e) {
     let { guildId: t, user: l, identity: n, rank: s, listener: a, onClick: r } = e,
-        d = (0, M.bG)([e8.A], () => (e8.A.isBlocked(l.id) ? "blocked" : e8.A.isIgnored(l.id) ? "ignored" : null), [
+        d = (0, M.bG)([e9.A], () => (e9.A.isBlocked(l.id) ? "blocked" : e9.A.isIgnored(l.id) ? "ignored" : null), [
             l.id,
         ]),
         c = null != d;
@@ -3617,8 +3478,8 @@ var nJ = l(485845),
     n3 = l(991898),
     n6 = l(933958),
     n4 = l(627363),
-    n9 = l(712440),
-    n8 = l(733110),
+    n8 = l(712440),
+    n9 = l(733110),
     n5 = l(488926),
     n7 = l(487887);
 async function ie(e) {
@@ -3980,7 +3841,7 @@ let id = {
                     "edit" === r && null == n
                         ? (0, i.jsx)(D, {
                               minHeight: 273,
-                              graphic: (0, i.jsx)(t9, { alt: "", ariaHidden: !0, width: 200 }),
+                              graphic: (0, i.jsx)(t8, { alt: "", ariaHidden: !0, width: 200 }),
                               title: C.intl.string(J.default.v59XPT),
                               subtitle: C.intl.string(J.default.Bayri1),
                           })
@@ -4023,7 +3884,7 @@ let id = {
                         },
                         [t],
                     )),
-                    (0, t8.g)(n, a, [t], { fireOnMount: !0 }),
+                    (0, t9.g)(n, a, [t], { fireOnMount: !0 }),
                     s.useEffect(
                         () => () => {
                             lU.setState((e) => {
@@ -4131,7 +3992,7 @@ let id = {
                                     case lC.TOP_SONGS:
                                         return (0, i.jsx)(nB, { guildId: d, widgetId: o.id, isCompact: x, data: _ });
                                     case lC.TOP_ARTISTS:
-                                        return (0, i.jsx)(l8, { guildId: d, widgetId: o.id, isCompact: x, data: _ });
+                                        return (0, i.jsx)(l9, { guildId: d, widgetId: o.id, isCompact: x, data: _ });
                                     case lC.TOP_LISTENERS:
                                         return (0, i.jsx)(nC, {
                                             guildId: d,
@@ -4211,14 +4072,14 @@ let id = {
                 o = (0, M.bG)([n6.Ay], () => n6.Ay.isLaunchingActivity(), []),
                 { authResolved: c, isAuthorized: u } =
                     ((t = (0, M.bG)(
-                        [n8.A],
-                        () => n8.A.getFetchStateForApplication(n7.NW) === n8.FetchState.FETCHED,
+                        [n9.A],
+                        () => n9.A.getFetchStateForApplication(n7.NW) === n9.FetchState.FETCHED,
                         [],
                     )),
                     (l = (0, M.bG)(
-                        [n8.A, ed.A],
+                        [n9.A, ed.A],
                         () => {
-                            let e = n8.A.getNewestTokenForApplication(n7.NW);
+                            let e = n9.A.getNewestTokenForApplication(n7.NW);
                             if (null == e) return !1;
                             let t = ed.A.getApplication(n7.NW),
                                 l = t?.integrationTypesConfig?.[nJ.b.USER_INSTALL]?.oauth2InstallParams?.scopes;
@@ -4229,7 +4090,7 @@ let id = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n8.A.getFetchStateForApplication(n7.NW) === n8.FetchState.NOT_FETCHED && n9.A.fetch([n7.NW]),
+                        (n9.A.getFetchStateForApplication(n7.NW) === n9.FetchState.NOT_FETCHED && n8.A.fetch([n7.NW]),
                             null == ed.A.getApplication(n7.NW) && (0, n4.TA)(n7.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),

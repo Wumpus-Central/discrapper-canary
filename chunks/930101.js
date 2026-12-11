@@ -1,191 +1,191 @@
-var l = t(477900),
-    a = t(582128),
-    i = t(503698),
-    r = t.n(i),
-    s = t(115560),
-    o = t(683063),
-    c = t(939249),
-    d = t(265872),
-    u = t(565645),
-    m = t(149468),
-    h = t(189551),
-    p = t(129230),
-    x = t(767143),
-    g = t(188645),
-    j = t(516287),
-    f = t(652215),
-    A = t(307731),
-    y = t(682901),
-    I = t(146587),
-    k = t(17508);
-function C(e) {
-    let { emojiNode: n, isCustomEmoji: t, nonce: l } = e;
-    m.Ay.trackWithMetadata(f.HAw.EXPRESSION_TOOLTIP_VIEWED, {
-        type: y.e.EMOJI_IN_MESSAGE_HOVER,
-        expression_id: n.emojiId,
-        expression_name: n.name,
-        is_animated: n.animated,
-        is_custom: t,
-        nonce: l,
+var i = n(477900),
+    r = n(582128),
+    a = n(503698),
+    s = n.n(a),
+    l = n(115560),
+    o = n(683063),
+    d = n(939249),
+    c = n(265872),
+    u = n(565645),
+    _ = n(149468),
+    E = n(189551),
+    A = n(129230),
+    f = n(103048),
+    h = n(188645),
+    I = n(516287),
+    p = n(652215),
+    m = n(307731),
+    g = n(682901),
+    T = n(146587),
+    S = n(795127);
+function N(e) {
+    let { emojiNode: t, isCustomEmoji: n, nonce: i } = e;
+    _.Ay.trackWithMetadata(p.HAw.EXPRESSION_TOOLTIP_VIEWED, {
+        type: g.e.EMOJI_IN_MESSAGE_HOVER,
+        expression_id: t.emojiId,
+        expression_name: t.name,
+        is_animated: t.animated,
+        is_custom: n,
+        nonce: i,
     });
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         H: function (e) {
             let {
-                    node: n,
-                    tooltipPosition: t = g.Uk.position,
-                    enableClick: i = !0,
-                    focusable: s = !0,
-                    channelId: m,
-                    messageId: h,
+                    node: t,
+                    tooltipPosition: n = h.Uk.position,
+                    enableClick: a = !0,
+                    focusable: l = !0,
+                    channelId: _,
+                    messageId: E,
                 } = e,
-                p = a.useRef(null),
-                j = n.originalMatch?.[0],
-                [f, A] = a.useState(!1);
-            function y(e) {
-                return (0, l.jsx)(u.A, {
-                    emojiName: n.name,
-                    size: e ?? (n.jumboable ? "jumbo" : "default"),
-                    src: n.src,
-                    alt: j,
+                A = r.useRef(null),
+                I = t.originalMatch?.[0],
+                [p, m] = r.useState(!1);
+            function g(e) {
+                return (0, i.jsx)(u.A, {
+                    emojiName: t.name,
+                    size: e ?? (t.jumboable ? "jumbo" : "default"),
+                    src: t.src,
+                    alt: I,
                     animated: !1,
-                    channelId: m,
-                    messageId: h,
+                    channelId: _,
+                    messageId: E,
                 });
             }
-            function v(e) {
-                return (0, l.jsx)(o.u, {
-                    asset: y("jumbo"),
-                    title: n.name ?? "",
+            function C(e) {
+                return (0, i.jsx)(o.u, {
+                    asset: g("jumbo"),
+                    title: t.name ?? "",
                     titleLineClamp: 1,
-                    body: i ? I.intl.string(I.t["515vjG"]) : "",
+                    body: a ? T.intl.string(T.t["515vjG"]) : "",
                     ariaHidden: !0,
-                    ...g.Uk,
-                    position: t,
-                    shouldShow: !f,
+                    ...h.Uk,
+                    position: n,
+                    shouldShow: !p,
                     onTooltipShow: () => {
-                        i && C({ emojiNode: n, isCustomEmoji: !1 });
+                        a && N({ emojiNode: t, isCustomEmoji: !1 });
                     },
-                    children: (0, l.jsx)(c.D, {
+                    children: (0, i.jsx)(d.D, {
                         ...e,
-                        innerRef: p,
+                        innerRef: A,
                         tag: "span",
-                        tabIndex: s ? 0 : -1,
-                        onClick: (n) => {
-                            (A(!0), e?.onClick?.(n));
+                        tabIndex: l ? 0 : -1,
+                        onClick: (t) => {
+                            (m(!0), e?.onClick?.(t));
                         },
-                        className: r()(k.qq, { [k._Y]: i, [k.gp]: n.jumboable }),
-                        children: y(),
+                        className: s()(S.qq, { [S._Y]: a, [S.gp]: t.jumboable }),
+                        children: g(),
                     }),
                 });
             }
-            return i
-                ? (0, l.jsx)(d.Y, {
-                      animation: d.Y.Animation.TRANSLATE,
+            return a
+                ? (0, i.jsx)(c.Y, {
+                      animation: c.Y.Animation.TRANSLATE,
                       scrollBehavior: "close",
                       align: "center",
                       autoInvert: !0,
                       nudgeAlignIntoViewport: !0,
                       position: "right",
                       onRequestClose: () => {
-                          A(!1);
+                          m(!1);
                       },
-                      renderPopout: (e) => (0, l.jsx)(x.MV, { ...e, node: n }),
-                      targetElementRef: p,
-                      children: v,
+                      renderPopout: (e) => (0, i.jsx)(f.MV, { ...e, node: t }),
+                      targetElementRef: A,
+                      children: C,
                   })
-                : v();
+                : C();
         },
         X: (e) => {
             let {
-                    node: n,
-                    tooltipPosition: t = g.Uk.position,
-                    enableClick: i = !0,
-                    focusable: m = !0,
-                    channelId: y,
-                    messageId: v,
+                    node: t,
+                    tooltipPosition: n = h.Uk.position,
+                    enableClick: a = !0,
+                    focusable: _ = !0,
+                    channelId: g,
+                    messageId: C,
                 } = e,
-                E = (0, j.n)(),
-                [N, b] = a.useState(String(Date.now())),
-                [S, M] = a.useState(!1),
-                [_, T] = a.useState(!1),
-                w = a.useRef(null);
-            function L(e) {
-                return (0, l.jsx)(u.A, {
-                    emojiName: n.name,
-                    size: e ?? (n.jumboable ? "jumbo" : "default"),
-                    emojiId: n.emojiId,
-                    animated: n.animated,
-                    isInteracting: E,
-                    channelId: y,
-                    messageId: v,
+                O = (0, I.n)(),
+                [R, y] = r.useState(String(Date.now())),
+                [L, b] = r.useState(!1),
+                [D, v] = r.useState(!1),
+                P = r.useRef(null);
+            function M(e) {
+                return (0, i.jsx)(u.A, {
+                    emojiName: t.name,
+                    size: e ?? (t.jumboable ? "jumbo" : "default"),
+                    emojiId: t.emojiId,
+                    animated: t.animated,
+                    isInteracting: O,
+                    channelId: g,
+                    messageId: C,
                 });
             }
-            let O = (0, s.A)();
-            function P(e) {
-                return (0, l.jsx)(o.u, {
-                    asset: L("jumbo"),
-                    title: n.name,
+            let U = (0, l.A)();
+            function w(e) {
+                return (0, i.jsx)(o.u, {
+                    asset: M("jumbo"),
+                    title: t.name,
                     titleLineClamp: 1,
-                    body: i ? I.intl.string(I.t["515vjG"]) : "",
+                    body: a ? T.intl.string(T.t["515vjG"]) : "",
                     ariaHidden: !0,
-                    ...g.Uk,
-                    position: t,
-                    shouldShow: !_,
+                    ...h.Uk,
+                    position: n,
+                    shouldShow: !D,
                     onTooltipShow: () => {
-                        (M(!0),
-                            i &&
-                                (C({ emojiNode: n, isCustomEmoji: !0, nonce: O }),
-                                (0, h.K)(A.Vl.CustomEmojiTooltipShown)));
+                        (b(!0),
+                            a &&
+                                (N({ emojiNode: t, isCustomEmoji: !0, nonce: U }),
+                                (0, E.K)(m.Vl.CustomEmojiTooltipShown)));
                     },
-                    children: (0, l.jsx)(c.D, {
+                    children: (0, i.jsx)(d.D, {
                         ...e,
-                        innerRef: w,
+                        innerRef: P,
                         onMouseEnter: () => {
                             e?.onMouseEnter?.();
                         },
-                        onClick: i
-                            ? (n) => {
-                                  (M(!1), T(!0), e?.onClick?.(n));
+                        onClick: a
+                            ? (t) => {
+                                  (b(!1), v(!0), e?.onClick?.(t));
                               }
                             : void 0,
                         onMouseLeave: () => {
-                            S && (p.default.track(f.HAw.CLOSE_POPOUT, { nonce: O }), M(!1));
+                            L && (A.default.track(p.HAw.CLOSE_POPOUT, { nonce: U }), b(!1));
                         },
                         tag: "span",
-                        tabIndex: m ? 0 : -1,
-                        className: r()(k.qq, { [k._Y]: i, [k.gp]: n.jumboable }),
-                        children: L(),
+                        tabIndex: _ ? 0 : -1,
+                        className: s()(S.qq, { [S._Y]: a, [S.gp]: t.jumboable }),
+                        children: M(),
                     }),
                 });
             }
-            return i
-                ? (0, l.jsx)(d.Y, {
-                      animation: d.Y.Animation.FADE,
+            return a
+                ? (0, i.jsx)(c.Y, {
+                      animation: c.Y.Animation.FADE,
                       scrollBehavior: "close",
                       align: "center",
                       onRequestClose: () => {
-                          (p.default.track(f.HAw.CLOSE_POPOUT, { nonce: O }), M(!1), T(!1));
+                          (A.default.track(p.HAw.CLOSE_POPOUT, { nonce: U }), b(!1), v(!1));
                       },
                       autoInvert: !0,
                       nudgeAlignIntoViewport: !0,
                       position: "right",
                       renderPopout: function (e) {
-                          return (0, l.jsx)(x.iP, {
+                          return (0, i.jsx)(f.iP, {
                               ...e,
-                              node: n,
-                              refreshPositionKey: () => b(String(Date.now())),
-                              nonce: O,
+                              node: t,
+                              refreshPositionKey: () => y(String(Date.now())),
+                              nonce: U,
                           });
                       },
-                      positionKey: N,
-                      targetElementRef: w,
-                      children: P,
+                      positionKey: R,
+                      targetElementRef: P,
+                      children: w,
                   })
-                : P();
+                : w();
         },
     },
 );

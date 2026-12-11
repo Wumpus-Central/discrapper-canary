@@ -284,7 +284,7 @@ let e$ = i.memo(function (e) {
         e3 = i.useCallback(() => ey.current?.focus(), []),
         e4 = (0, eC.n)(C);
     (0, eG.N_)(E, ek, C.id);
-    let { eventEmitter: e7, handleEditorSelectionChanged: e5 } = (0, eG.ml)(ey, c, d),
+    let { eventEmitter: e5, handleEditorSelectionChanged: e7 } = (0, eG.ml)(ey, c, d),
         e8 = i.useCallback(
             (e) => {
                 function t(e) {
@@ -394,7 +394,7 @@ let e$ = i.memo(function (e) {
         tg = (0, eG.NO)(ey),
         tp = (0, eG.Vu)(e6, E, ey),
         tA = (0, eG.C)({ editorRef: ey, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e8 });
-    (0, ev.R)(e7, C.guild_id, C.id);
+    (0, ev.R)(e5, C.guild_id, C.id);
     let [tf, tC] = i.useState(!1),
         tE = i.useCallback(() => {
             (th(), tC(!0));
@@ -426,7 +426,7 @@ let e$ = i.memo(function (e) {
             (null != Y && I.A.remove(C.id, Y, ex.C.ChannelMessage), eo(C.id, { heroUploadId: null }));
         }, [C.id, Y]);
     return (0, l.jsx)(ec.Sv, {
-        value: e7,
+        value: e5,
         children: (0, l.jsxs)(es.f5, {
             value: eh,
             children: [
@@ -518,7 +518,7 @@ let e$ = i.memo(function (e) {
                                                         onEnter: tr,
                                                         onSpace: to,
                                                         onMoveSelection: tc,
-                                                        onSelectionChanged: e5,
+                                                        onSelectionChanged: e7,
                                                         onMaybeShowAutocomplete: tt,
                                                         onHideAutocomplete: tn,
                                                         promptToUpload: N,
@@ -830,8 +830,8 @@ let e4 = (0, n(945810).mj)({
     defaultConfig: { announcementComposer: !1 },
     variations: { 1: { announcementComposer: !0 } },
 });
-var e7 = n(319365),
-    e5 = n(151271),
+var e5 = n(319365),
+    e7 = n(151271),
     e8 = n(407278),
     e6 = n(81400),
     e9 = n(353182),
@@ -1034,7 +1034,7 @@ var t_ = n(885071),
     tv = n(39738),
     tj = n(513609),
     tT = n(892414),
-    tN = n(176781),
+    tN = n(399162),
     tM = n(636107),
     tR = n(273692);
 function tD() {
@@ -1214,8 +1214,8 @@ let t2 = i.memo(function (e) {
             ],
         });
     });
-var t7 = n(208343),
-    t5 = n(31408),
+var t5 = n(208343),
+    t7 = n(31408),
     t8 = n(810685),
     t6 = n(806621),
     t9 = n(596344);
@@ -1830,12 +1830,12 @@ class nJ extends i.PureComponent {
     };
     handleOpenExpressionPicker = (e) => {
         let { activeView: t } = e;
-        (0, e5.bf)(t, this.props.chatInputType, this.props.channel.id);
+        (0, e7.bf)(t, this.props.chatInputType, this.props.channel.id);
     };
     openEmojiPacks = (e) => {
         let { channel: t, chatInputType: n, announcementComposerEnabled: l } = this.props,
             i = t.type === eH.rbe.GUILD_ANNOUNCEMENT && l ? w.oU.CREATE_ANNOUNCEMENT_POST : n;
-        (0, e5.bf)(nH.kx.EMOJI, i, t.id, { showSelectedEmojiPackId: e });
+        (0, e7.bf)(nH.kx.EMOJI, i, t.id, { showSelectedEmojiPackId: e });
     };
     handleOpenAppLauncher = (e) => {
         let { applicationId: t } = e;
@@ -1971,7 +1971,7 @@ class nJ extends i.PureComponent {
                                                 }),
                                             }),
                                             children: [
-                                                (0, l.jsxs)(e7.h1, {
+                                                (0, l.jsxs)(e5.h1, {
                                                     channelId: t.id,
                                                     children: [
                                                         (0, l.jsx)(nj.A.Provider, {
@@ -2033,7 +2033,7 @@ class nJ extends i.PureComponent {
 }
 function nX(e) {
     let { channel: t } = e,
-        { conversationFocus: n } = (0, e7.D7)();
+        { conversationFocus: n } = (0, e5.D7)();
     return null != n ? null : (0, l.jsx)(S.Ay, { channel: t, isInTextChannel: !0 });
 }
 let nY = i.memo(function (e) {
@@ -2051,8 +2051,8 @@ let nY = i.memo(function (e) {
         x = (0, h.bG)([t$.A], () => t$.A.isEnabled()),
         I =
             ((t = a.id),
-            (i = (0, t7.A)(t5.uD.CHAT_INPUT)),
-            (s = (0, h.bG)([t$.A], () => t$.A.isEnabled({ shakeLocation: t5.uD.CHAT_INPUT }))),
+            (i = (0, t5.A)(t7.uD.CHAT_INPUT)),
+            (s = (0, h.bG)([t$.A], () => t$.A.isEnabled({ shakeLocation: t7.uD.CHAT_INPUT }))),
             (0, h.bG)([tX.A, tZ.Ay, tl.default], () =>
                 s && tX.A.isTyping(t, tl.default.getId())
                     ? tZ.Ay.getUserComboShakeIntensity(tl.default.getId(), t, i)

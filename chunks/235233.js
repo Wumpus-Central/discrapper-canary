@@ -1722,14 +1722,7 @@ var tC = s(192308);
 let tE = (e) => {
     let { analyticsLocation: t, onClose: i } = e;
     (0, tC.mM)(async () => {
-        let { default: e } = await Promise.all([
-            s.e(307318),
-            s.e(454048),
-            s.e(257709),
-            s.e(300699),
-            s.e(668867),
-            s.e(18630),
-        ]).then(s.bind(s, 826789));
+        let { default: e } = await Promise.all([s.e(668867), s.e(18630)]).then(s.bind(s, 826789));
         return (s) => (0, l.jsx)(e, { ...s, analyticsSource: t, onClose: () => (i?.(), s.onClose?.()) });
     });
 };

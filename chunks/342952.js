@@ -1,290 +1,281 @@
-var n = l(477900),
-    t = l(582128),
-    r = l(503698),
-    i = l.n(r),
-    s = l(435558),
-    d = l.n(s),
-    u = l(866665),
-    c = l(834730),
-    o = l(140735),
-    h = l(95362),
-    m = l(939249),
-    x = l(97808),
-    b = l(305866),
-    _ = l(265872),
-    j = l(442433),
-    f = l(538451),
-    I = l(562153),
-    g = l(427262),
-    p = l(778712),
-    S = l(146587),
-    E = l(661248);
-function v() {
-    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : p._3.SIZE_24;
+var i = n(477900),
+    r = n(582128),
+    a = n(503698),
+    s = n.n(a),
+    l = n(435558),
+    o = n.n(l),
+    d = n(866665),
+    c = n(834730),
+    u = n(140735),
+    _ = n(95362),
+    E = n(939249),
+    A = n(97808),
+    f = n(305866),
+    h = n(265872),
+    I = n(442433),
+    p = n(538451),
+    m = n(562153),
+    g = n(427262),
+    T = n(778712),
+    S = n(146587),
+    N = n(661248);
+function C() {
+    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : T._3.SIZE_24;
     switch (e) {
-        case p._3.SIZE_16:
-            return E.nc;
-        case p._3.SIZE_20:
-            return E.qV;
-        case p._3.SIZE_32:
-            return E.Hb;
-        case p._3.SIZE_24:
+        case T._3.SIZE_16:
+            return N.nc;
+        case T._3.SIZE_20:
+            return N.qV;
+        case T._3.SIZE_32:
+            return N.Hb;
+        case T._3.SIZE_24:
         default:
-            return E.q1;
+            return N.q1;
     }
 }
-function Z(e) {
+function O(e) {
     let {
-            users: a,
-            maxUsers: l,
-            guildId: t,
-            channelId: r,
-            size: s = p._3.SIZE_24,
+            users: t,
+            maxUsers: n,
+            guildId: r,
+            channelId: a,
+            size: l = T._3.SIZE_24,
             shouldShowOverflowCount: c,
-            disableUsernameTooltip: o,
+            disableUsernameTooltip: u,
         } = e,
-        h = v(s),
-        m = c ? l - 1 : Math.min(a.length, l),
-        b = m - 1,
-        _ = d()(a)
-            .take(m)
-            .map((e, a) => {
-                let l = I.Ay.getNickname(t, r, e) ?? g.Ay.getName(e),
-                    d = i()(E.my, h, a === b && !c && E.NE),
-                    m = (0, n.jsx)(x.eu, { src: e.getAvatarURL(t, (0, p.FT)(s)), size: s, "aria-hidden": !0 });
-                return (0, n.jsx)(
+        _ = C(l),
+        E = c ? n - 1 : Math.min(t.length, n),
+        f = E - 1,
+        h = o()(t)
+            .take(E)
+            .map((e, t) => {
+                let n = m.Ay.getNickname(r, a, e) ?? g.Ay.getName(e),
+                    o = s()(N.my, _, t === f && !c && N.NE),
+                    E = (0, i.jsx)(A.eu, { src: e.getAvatarURL(r, (0, T.FT)(l)), size: l, "aria-hidden": !0 });
+                return (0, i.jsx)(
                     "li",
                     {
-                        className: d,
-                        children: o
-                            ? (0, n.jsx)("span", { role: "img", "aria-label": l, children: m })
-                            : (0, n.jsx)(u.m, {
-                                  text: l,
+                        className: o,
+                        children: u
+                            ? (0, i.jsx)("span", { role: "img", "aria-label": n, children: E })
+                            : (0, i.jsx)(d.m, {
+                                  text: n,
                                   ariaHidden: !0,
-                                  children: (0, n.jsx)("span", { role: "img", "aria-label": l, children: m }),
+                                  children: (0, i.jsx)("span", { role: "img", "aria-label": n, children: E }),
                               }),
                     },
                     e.id,
                 );
             })
             .value();
-    return (0, n.jsx)("ul", { className: E.HD, children: _ });
+    return (0, i.jsx)("ul", { className: N.HD, children: h });
 }
-function N(e) {
-    let { count: a, textVariant: l, color: t = "interactive-text-default", size: r = p._3.SIZE_24, className: s } = e,
-        d = v(r),
-        u =
-            l ??
+function R(e) {
+    let { count: t, textVariant: n, color: r = "interactive-text-default", size: a = T._3.SIZE_24, className: l } = e,
+        o = C(a),
+        d =
+            n ??
             (function () {
-                let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : p._3.SIZE_24;
+                let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : T._3.SIZE_24;
                 switch (e) {
-                    case p._3.SIZE_16:
-                    case p._3.SIZE_20:
+                    case T._3.SIZE_16:
+                    case T._3.SIZE_20:
                         return "footnote/semibold";
-                    case p._3.SIZE_32:
+                    case T._3.SIZE_32:
                         return "body-sm/medium";
-                    case p._3.SIZE_24:
+                    case T._3.SIZE_24:
                     default:
                         return "body-xs/medium";
                 }
-            })(r);
-    return (0, n.jsxs)(c.E, {
-        variant: u,
-        color: t,
-        className: i()(E.ju, d, s),
+            })(a);
+    return (0, i.jsxs)(c.E, {
+        variant: d,
+        color: r,
+        className: s()(N.ju, o, l),
         children: [
-            (0, n.jsx)(o.A, { children: S.intl.formatToPlainString(S.t.RGr9tj, { count: a }) }),
-            (0, n.jsx)("span", { "aria-hidden": !0, children: a > 99 ? ">99" : `+${a}` }),
+            (0, i.jsx)(u.A, { children: S.intl.formatToPlainString(S.t.RGr9tj, { count: t }) }),
+            (0, i.jsx)("span", { "aria-hidden": !0, children: t > 99 ? ">99" : `+${t}` }),
         ],
     });
 }
 function y(e) {
     let {
-            users: a,
-            maxUsers: l,
-            guildId: t,
-            channelId: r,
-            size: i = p._3.SIZE_24,
-            overflowCountClassName: s,
-            overflowCountColor: d = "interactive-text-default",
-            hideOverflowCount: u = !1,
+            users: t,
+            maxUsers: n,
+            guildId: r,
+            channelId: a,
+            size: s = T._3.SIZE_24,
+            overflowCountClassName: l,
+            overflowCountColor: o = "interactive-text-default",
+            hideOverflowCount: d = !1,
         } = e,
-        c = a.length - l,
-        o = c > 0 && !u;
-    return a.length <= 0
+        c = t.length - n,
+        u = c > 0 && !d;
+    return t.length <= 0
         ? null
-        : (0, n.jsxs)(n.Fragment, {
+        : (0, i.jsxs)(i.Fragment, {
               children: [
-                  (0, n.jsx)(Z, {
-                      users: a,
-                      maxUsers: l,
-                      guildId: t,
-                      channelId: r,
-                      size: i,
-                      shouldShowOverflowCount: o,
+                  (0, i.jsx)(O, {
+                      users: t,
+                      maxUsers: n,
+                      guildId: r,
+                      channelId: a,
+                      size: s,
+                      shouldShowOverflowCount: u,
                       disableUsernameTooltip: !0,
                   }),
-                  o && (0, n.jsx)(N, { count: c + 1, color: d, size: i, className: s }),
+                  u && (0, i.jsx)(R, { count: c + 1, color: o, size: s, className: l }),
               ],
           });
 }
-l.d(
-    a,
+n.d(
+    t,
     {},
     {
         A: function (e) {
             let {
-                    ref: a,
-                    users: r,
-                    maxUsers: s,
-                    guildId: d,
-                    channelId: u,
+                    ref: t,
+                    users: a,
+                    maxUsers: l,
+                    guildId: o,
+                    channelId: d,
                     className: c,
-                    size: o = p._3.SIZE_24,
-                    overflowCountVariant: x,
+                    size: u = T._3.SIZE_24,
+                    overflowCountVariant: A,
                     overflowCountColor: g = "interactive-text-default",
-                    overflowCountClassName: v,
+                    overflowCountClassName: C,
                     popoutClassName: y,
-                    hideOverflowCount: C = !1,
-                    disableUsernameTooltip: k = !1,
-                    disableUserPopout: w = !1,
-                    onClickOverflow: R,
-                    onFocusOverflow: A,
-                    onUserClick: H,
-                    onUserListOpenChange: P,
-                    onUserPopoutRequestClose: z,
-                    "aria-label": T,
-                    "aria-labelledby": U,
-                    "aria-hidden": q,
+                    hideOverflowCount: L = !1,
+                    disableUsernameTooltip: b = !1,
+                    disableUserPopout: D = !1,
+                    onClickOverflow: v,
+                    onFocusOverflow: P,
+                    onUserClick: M,
+                    onUserListOpenChange: U,
+                    onUserPopoutRequestClose: w,
+                    "aria-label": G,
+                    "aria-labelledby": x,
+                    "aria-hidden": k,
                 } = e,
-                [D, F] = t.useState(!1),
-                M = t.useRef(null),
-                G = t.useRef(null),
-                L = r.length - s,
-                O = L + 1,
-                V = L > 0 && !C && !q,
-                X = t.useCallback(() => {
-                    ((G.current = null), F(!1), P?.(!1));
-                }, [P]),
-                Q = t.useCallback(
+                [F, B] = r.useState(!1),
+                V = r.useRef(null),
+                H = r.useRef(null),
+                j = a.length - l,
+                W = j + 1,
+                Y = j > 0 && !L && !k,
+                K = r.useCallback(() => {
+                    ((H.current = null), B(!1), U?.(!1));
+                }, [U]),
+                $ = r.useCallback(
                     (e) => {
-                        ((G.current = e ?? M.current), F(!0), P?.(!0));
+                        ((H.current = e ?? V.current), B(!0), U?.(!0));
                     },
-                    [P],
+                    [U],
                 );
-            return (t.useImperativeHandle(a, () => ({ openUserList: Q, closeUserList: X }), [Q, X]), r.length <= 0)
+            return (r.useImperativeHandle(t, () => ({ openUserList: $, closeUserList: K }), [$, K]), a.length <= 0)
                 ? null
-                : (0, n.jsxs)(n.Fragment, {
+                : (0, i.jsxs)(i.Fragment, {
                       children: [
-                          (0, n.jsxs)("div", {
+                          (0, i.jsxs)("div", {
                               role: "group",
-                              "aria-label": T,
-                              "aria-labelledby": U,
-                              className: i()(c, E.HD),
-                              "aria-hidden": q,
+                              "aria-label": G,
+                              "aria-labelledby": x,
+                              className: s()(c, N.HD),
+                              "aria-hidden": k,
                               children: [
-                                  (0, n.jsx)(Z, {
-                                      users: r,
-                                      maxUsers: s,
-                                      guildId: d,
-                                      channelId: u,
-                                      size: o,
-                                      shouldShowOverflowCount: V,
-                                      disableUsernameTooltip: k,
+                                  (0, i.jsx)(O, {
+                                      users: a,
+                                      maxUsers: l,
+                                      guildId: o,
+                                      channelId: d,
+                                      size: u,
+                                      shouldShowOverflowCount: Y,
+                                      disableUsernameTooltip: b,
                                   }),
-                                  V &&
-                                      (0, n.jsx)(m.D, {
-                                          innerRef: M,
-                                          className: E.x6,
-                                          onFocus: A,
+                                  Y &&
+                                      (0, i.jsx)(E.D, {
+                                          innerRef: V,
+                                          className: N.x6,
+                                          onFocus: P,
                                           onClick: (e) => {
-                                              (R?.(e), Q());
+                                              (v?.(e), $());
                                           },
-                                          "aria-expanded": D,
-                                          "aria-label": S.intl.formatToPlainString(S.t.R8Z8Qr, { count: O }),
-                                          children: (0, n.jsx)(N, {
-                                              count: O,
-                                              textVariant: x,
+                                          "aria-expanded": F,
+                                          "aria-label": S.intl.formatToPlainString(S.t.R8Z8Qr, { count: W }),
+                                          children: (0, i.jsx)(R, {
+                                              count: W,
+                                              textVariant: A,
                                               color: "interactive-text-default" === g ? "currentColor" : g,
-                                              size: o,
-                                              className: v,
+                                              size: u,
+                                              className: C,
                                           }),
                                       }),
                               ],
                           }),
-                          D &&
-                              (0, n.jsx)(_.Y, {
-                                  targetElementRef: G,
+                          F &&
+                              (0, i.jsx)(h.Y, {
+                                  targetElementRef: H,
                                   renderPopout: () =>
-                                      (0, n.jsx)(b.l, {
-                                          className: E.XM,
-                                          "aria-label": T,
-                                          "aria-labelledby": U,
-                                          children: (0, n.jsx)(h.Ip, {
-                                              className: i()(E.XG, y),
-                                              children: r.map((e) =>
-                                                  (0, n.jsx)(
-                                                      f.A,
+                                      (0, i.jsx)(f.l, {
+                                          className: N.XM,
+                                          "aria-label": G,
+                                          "aria-labelledby": x,
+                                          children: (0, i.jsx)(_.Ip, {
+                                              className: s()(N.XG, y),
+                                              children: a.map((e) =>
+                                                  (0, i.jsx)(
+                                                      p.A,
                                                       {
                                                           user: e,
-                                                          guildId: d,
-                                                          channelId: u,
-                                                          nick: I.Ay.getNickname(d, u, e),
-                                                          disablePopout: "function" == typeof w ? w(e.id) : w,
-                                                          onClick: H,
+                                                          guildId: o,
+                                                          channelId: d,
+                                                          nick: m.Ay.getNickname(o, d, e),
+                                                          disablePopout: "function" == typeof D ? D(e.id) : D,
+                                                          onClick: M,
                                                           onPopoutRequestClose: () => {
-                                                              z?.();
+                                                              w?.();
                                                           },
-                                                          onContextMenu: (a) =>
-                                                              (0, j.L3)(
-                                                                  a,
+                                                          onContextMenu: (t) =>
+                                                              (0, I.L3)(
+                                                                  t,
                                                                   async () => {
-                                                                      let { default: a } = await Promise.all([
-                                                                          l.e(107316),
-                                                                          l.e(790484),
-                                                                          l.e(463317),
-                                                                          l.e(723625),
-                                                                          l.e(893190),
-                                                                          l.e(253729),
-                                                                          l.e(234236),
-                                                                          l.e(776273),
-                                                                          l.e(638221),
-                                                                          l.e(190889),
-                                                                          l.e(82367),
-                                                                          l.e(61129),
-                                                                          l.e(76705),
-                                                                          l.e(189673),
-                                                                          l.e(332470),
-                                                                          l.e(936320),
-                                                                          l.e(482861),
-                                                                          l.e(797558),
-                                                                          l.e(576432),
-                                                                          l.e(451162),
-                                                                          l.e(229787),
-                                                                          l.e(576665),
-                                                                          l.e(715038),
-                                                                          l.e(624198),
-                                                                          l.e(60086),
-                                                                          l.e(834552),
-                                                                          l.e(856753),
-                                                                          l.e(242204),
-                                                                          l.e(708757),
-                                                                          l.e(349644),
-                                                                          l.e(854037),
-                                                                          l.e(172883),
-                                                                          l.e(825486),
-                                                                          l.e(169103),
-                                                                          l.e(532418),
-                                                                      ]).then(l.bind(l, 668569));
-                                                                      return (l) =>
-                                                                          (0, n.jsx)(a, {
-                                                                              ...l,
+                                                                      let { default: t } = await Promise.all([
+                                                                          n.e(790484),
+                                                                          n.e(463317),
+                                                                          n.e(723625),
+                                                                          n.e(893190),
+                                                                          n.e(776273),
+                                                                          n.e(189673),
+                                                                          n.e(482861),
+                                                                          n.e(936320),
+                                                                          n.e(797558),
+                                                                          n.e(576432),
+                                                                          n.e(451162),
+                                                                          n.e(229787),
+                                                                          n.e(576665),
+                                                                          n.e(715038),
+                                                                          n.e(624198),
+                                                                          n.e(60086),
+                                                                          n.e(834552),
+                                                                          n.e(856753),
+                                                                          n.e(242204),
+                                                                          n.e(708757),
+                                                                          n.e(349644),
+                                                                          n.e(854037),
+                                                                          n.e(172883),
+                                                                          n.e(169103),
+                                                                          n.e(825486),
+                                                                          n.e(532418),
+                                                                      ]).then(n.bind(n, 668569));
+                                                                      return (n) =>
+                                                                          (0, i.jsx)(t, {
+                                                                              ...n,
                                                                               user: e,
-                                                                              guildId: d,
-                                                                              channelId: u,
+                                                                              guildId: o,
+                                                                              channelId: d,
                                                                           });
                                                                   },
-                                                                  { onClose: () => X() },
+                                                                  { onClose: () => K() },
                                                               ),
                                                       },
                                                       e.id,
@@ -294,21 +285,21 @@ l.d(
                                       }),
                                   shouldShow: !0,
                                   position: "bottom",
-                                  onRequestClose: X,
+                                  onRequestClose: K,
                                   children: () => null,
                               }),
                       ],
                   });
         },
         I: function (e) {
-            let { className: a, "aria-label": l, "aria-labelledby": t, "aria-hidden": r, ...s } = e;
-            return (0, n.jsx)("div", {
+            let { className: t, "aria-label": n, "aria-labelledby": r, "aria-hidden": a, ...l } = e;
+            return (0, i.jsx)("div", {
                 role: "group",
-                className: i()(a, E.HD),
-                "aria-label": l,
-                "aria-labelledby": t,
-                "aria-hidden": r,
-                children: (0, n.jsx)(y, { ...s }),
+                className: s()(t, N.HD),
+                "aria-label": n,
+                "aria-labelledby": r,
+                "aria-hidden": a,
+                children: (0, i.jsx)(y, { ...l }),
             });
         },
     },

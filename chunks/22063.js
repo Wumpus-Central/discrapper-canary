@@ -54,12 +54,10 @@ function g(e) {
             }
             (0, r.mM)(async () => {
                 let { default: e } = await Promise.all([
-                    a.e(72338),
+                    a.e(562255),
                     a.e(776915),
                     a.e(595429),
                     a.e(370432),
-                    a.e(490028),
-                    a.e(783988),
                     a.e(170653),
                     a.e(143549),
                     a.e(154630),

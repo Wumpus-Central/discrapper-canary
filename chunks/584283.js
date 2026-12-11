@@ -67,8 +67,7 @@ function y(e) {
                                                 let { default: e } = await Promise.all([
                                                     n.e(249169),
                                                     n.e(329391),
-                                                    n.e(218544),
-                                                    n.e(130662),
+                                                    n.e(504026),
                                                     n.e(498552),
                                                     n.e(944801),
                                                     n.e(236946),

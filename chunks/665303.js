@@ -1,39 +1,33 @@
-var l = n(477900),
-    s = n(582128),
+var i = n(477900),
+    r = n(582128),
     a = n(442433),
-    i = n(152465),
-    r = n(734057);
+    s = n(152465),
+    l = n(734057);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { channelId: t, originalLink: o, messageId: c } = e,
-                u = (0, i.I)();
-            return s.useCallback(
+            let { channelId: t, originalLink: o, messageId: d } = e,
+                c = (0, s.I)();
+            return r.useCallback(
                 (e) => {
                     if (null == t) return;
-                    let s = r.A.getChannel(t);
+                    let r = l.A.getChannel(t);
                     return (0, a.L3)(e, async () => {
-                        let { default: e } = await Promise.all([
-                            n.e(638221),
-                            n.e(302008),
-                            n.e(951811),
-                            n.e(343266),
-                            n.e(359729),
-                        ]).then(n.bind(n, 223816));
+                        let { default: e } = await Promise.all([n.e(343266), n.e(359729)]).then(n.bind(n, 223816));
                         return (n) =>
-                            (0, l.jsx)(e, {
+                            (0, i.jsx)(e, {
                                 ...n,
-                                composerChannelId: u,
-                                channel: s,
+                                composerChannelId: c,
+                                channel: r,
                                 channelId: t,
                                 originalLink: o,
-                                messageId: c,
+                                messageId: d,
                             });
                     });
                 },
-                [t, o, c, u],
+                [t, o, d, c],
             );
         },
     },

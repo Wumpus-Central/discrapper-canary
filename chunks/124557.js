@@ -15,9 +15,9 @@ var a = n(477900),
     g = n(146587),
     m = n(49999);
 function I(t) {
-    let { userId: e, skuId: s, nuxGraphic: I, onNuxShow: P, location: T, onAddSuccess: v, onError: y } = t,
-        [E, O] = (0, u.kn)([r.M.WISHLIST_NUX_TOOLTIP_AND_MODAL], { bypassAutoDismiss: !0 }),
-        w = E === r.M.WISHLIST_NUX_TOOLTIP_AND_MODAL;
+    let { userId: e, skuId: s, nuxGraphic: I, onNuxShow: T, location: v, onAddSuccess: y, onError: E } = t,
+        [O, P] = (0, u.kn)([r.M.WISHLIST_NUX_TOOLTIP_AND_MODAL], { bypassAutoDismiss: !0 }),
+        w = O === r.M.WISHLIST_NUX_TOOLTIP_AND_MODAL;
     return {
         ...(function (t) {
             let {
@@ -32,53 +32,51 @@ function I(t) {
                 { analyticsLocations: m } = (0, o.Ay)((0, A.uJ)(a) ? [] : [a]),
                 I = (0, d.bG)([h.A], () => h.A.getFirstWishlistId(e)),
                 R = (0, f.rJ)(I, n),
-                [P, T] = i.useState(null),
-                [v, y] = i.useState(!1),
-                E = null !== P ? P : R;
+                [T, v] = i.useState(null),
+                [y, E] = i.useState(!1),
+                O = null !== T ? T : R;
             i.useEffect(() => {
-                (T(null), y(!1));
+                (v(null), E(!1));
             }, [n]);
-            let O = i.useCallback(async () => {
-                if (!v)
-                    if ((y(!0), E && null != I)) {
-                        T(!1);
+            let P = i.useCallback(async () => {
+                if (!y)
+                    if ((E(!0), O && null != I)) {
+                        v(!1);
                         try {
                             (await p.A.removeSkuFromWishlist(I, n, m), c.O.announce(g.intl.string(g.t.DSXOiP)), l?.());
                         } catch (t) {
                             s?.(t);
                         } finally {
-                            (T(null), y(!1));
+                            (v(null), E(!1));
                         }
                     } else {
-                        T(!0);
+                        v(!0);
                         try {
                             (await p.A.addSkuToWishlist(n, m), u || c.O.announce(g.intl.string(g.t["3T2jbf"])), r?.());
                         } catch (t) {
                             s?.(t);
                         } finally {
-                            (T(null), y(!1));
+                            (v(null), E(!1));
                         }
                     }
-            }, [v, E, I, n, m, r, l, s, u]);
-            return { isWishlisted: E, isBusy: v, handleToggle: O };
+            }, [y, O, I, n, m, r, l, s, u]);
+            return { isWishlisted: O, isBusy: y, handleToggle: P };
         })({
             userId: e,
             skuId: s,
-            location: T,
+            location: v,
             onAddSuccess: i.useCallback(() => {
                 (w &&
                     null != I &&
-                    (P?.(),
+                    (T?.(),
                     (0, l.mM)(async () => {
-                        let { default: t } = await Promise.all([n.e(454048), n.e(257709), n.e(864581)]).then(
-                            n.bind(n, 38884),
-                        );
+                        let { default: t } = await n.e(864581).then(n.bind(n, 38884));
                         return (e) => (0, a.jsx)(t, { ...e, graphic: I });
                     }),
-                    O(m.i.USER_DISMISS)),
-                    v?.());
-            }, [O, I, P, w, v]),
-            onError: y ?? R,
+                    P(m.i.USER_DISMISS)),
+                    y?.());
+            }, [P, I, T, w, y]),
+            onError: E ?? R,
         }),
         isFirstTimeWishlister: w,
     };

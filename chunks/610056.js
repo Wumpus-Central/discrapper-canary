@@ -59,8 +59,8 @@ var i = n(477900),
     X = n(287809),
     q = n(486020),
     Q = n(488926),
-    J = n(998218),
-    Z = n(123677),
+    Z = n(998218),
+    J = n(123677),
     ee = n(501592),
     et = n(652215),
     en = n(146587);
@@ -443,7 +443,7 @@ var eH = n(665260),
     eX = n(778712),
     eq = n(21200);
 let eQ = (0, eX.FT)(eX._3.SIZE_80);
-function eJ(e) {
+function eZ(e) {
     let { user: t, application: n, bot: a, accountScopes: s, showLogout: l, location: o, scopes: d } = e,
         c = (0, ez.i)(),
         u = q.Ay.getApplicationIconURL({ id: n.id, icon: n.icon }),
@@ -565,7 +565,7 @@ function eJ(e) {
         ],
     });
 }
-var eZ = n(321987),
+var eJ = n(321987),
     e0 = n(549088);
 function e1(e) {
     let { selectedGuildId: t, selectedChannelId: n, onChannelChange: a, error: s } = e,
@@ -612,188 +612,11 @@ var e2 = n(613057),
 let e6 = (0, F.Fe)({
     createPromise: () =>
         Promise.all([
-            n.e(521332),
-            n.e(44141),
-            n.e(86729),
-            n.e(896691),
-            n.e(447505),
-            n.e(971156),
-            n.e(260009),
-            n.e(779367),
-            n.e(552653),
-            n.e(85427),
-            n.e(66149),
-            n.e(996969),
-            n.e(281342),
-            n.e(967850),
-            n.e(545666),
-            n.e(291329),
-            n.e(64769),
-            n.e(506933),
-            n.e(992956),
-            n.e(880150),
-            n.e(490743),
-            n.e(428643),
-            n.e(251400),
-            n.e(630290),
-            n.e(107316),
-            n.e(60002),
-            n.e(189423),
-            n.e(415695),
-            n.e(188259),
-            n.e(715867),
-            n.e(249938),
-            n.e(213922),
-            n.e(476662),
-            n.e(253044),
-            n.e(311913),
-            n.e(799075),
-            n.e(501095),
-            n.e(977306),
-            n.e(589302),
-            n.e(847980),
-            n.e(957251),
-            n.e(306637),
-            n.e(678749),
-            n.e(327545),
-            n.e(163466),
-            n.e(234017),
-            n.e(933373),
-            n.e(206303),
-            n.e(201074),
-            n.e(879641),
-            n.e(390430),
-            n.e(110425),
-            n.e(990185),
-            n.e(266201),
-            n.e(752704),
-            n.e(56606),
-            n.e(520218),
-            n.e(738015),
-            n.e(629972),
-            n.e(307318),
-            n.e(40791),
-            n.e(358404),
-            n.e(315249),
-            n.e(428197),
-            n.e(303932),
-            n.e(759699),
-            n.e(474172),
-            n.e(363269),
-            n.e(645499),
-            n.e(282300),
-            n.e(454048),
-            n.e(257709),
-            n.e(508702),
-            n.e(188941),
+            n.e(747067),
+            n.e(759760),
+            n.e(568015),
             n.e(397270),
-            n.e(300699),
-            n.e(543039),
-            n.e(901555),
-            n.e(44561),
-            n.e(110116),
-            n.e(827708),
-            n.e(266900),
-            n.e(253729),
-            n.e(234236),
-            n.e(620506),
-            n.e(948804),
-            n.e(976759),
-            n.e(490028),
-            n.e(314243),
-            n.e(879315),
-            n.e(776195),
-            n.e(221825),
-            n.e(143613),
-            n.e(37085),
-            n.e(930758),
-            n.e(890027),
-            n.e(990189),
-            n.e(638221),
-            n.e(588940),
-            n.e(417286),
-            n.e(593600),
-            n.e(463095),
-            n.e(707826),
-            n.e(809915),
-            n.e(511527),
-            n.e(116670),
-            n.e(190889),
-            n.e(851130),
-            n.e(672727),
-            n.e(599141),
-            n.e(763070),
-            n.e(927211),
-            n.e(82367),
-            n.e(87306),
-            n.e(757598),
-            n.e(361626),
-            n.e(646506),
-            n.e(530943),
-            n.e(61129),
-            n.e(445124),
-            n.e(76428),
-            n.e(27773),
-            n.e(445421),
-            n.e(783988),
-            n.e(133179),
-            n.e(401827),
-            n.e(832823),
-            n.e(776750),
-            n.e(302008),
-            n.e(761935),
-            n.e(466322),
-            n.e(20658),
-            n.e(276863),
-            n.e(502018),
-            n.e(441432),
-            n.e(728633),
-            n.e(173547),
-            n.e(35403),
-            n.e(628439),
-            n.e(964320),
-            n.e(226475),
-            n.e(913376),
-            n.e(570506),
-            n.e(539620),
-            n.e(225990),
-            n.e(951811),
-            n.e(151016),
-            n.e(351588),
-            n.e(661852),
-            n.e(910006),
-            n.e(123353),
-            n.e(165595),
-            n.e(401590),
-            n.e(243710),
-            n.e(466354),
-            n.e(76705),
-            n.e(349460),
-            n.e(489218),
-            n.e(991991),
-            n.e(55348),
-            n.e(967288),
-            n.e(593176),
-            n.e(912875),
-            n.e(494768),
-            n.e(858514),
-            n.e(486309),
-            n.e(344265),
-            n.e(621624),
-            n.e(489949),
-            n.e(332470),
-            n.e(672793),
-            n.e(177104),
-            n.e(695881),
-            n.e(637721),
-            n.e(413875),
-            n.e(285593),
-            n.e(946165),
-            n.e(288004),
             n.e(780262),
-            n.e(661008),
-            n.e(231578),
-            n.e(288705),
             n.e(371133),
             n.e(678050),
             n.e(562168),
@@ -805,7 +628,7 @@ let e6 = (0, F.Fe)({
 });
 function e5() {
     let e = (0, l.zy)(),
-        t = r.useMemo(() => (0, Z._)(e.search), [e.search]);
+        t = r.useMemo(() => (0, J._)(e.search), [e.search]);
     (0, P.A)();
     let a = !e.search.includes("response_type"),
         [s, o] = r.useState(!1),
@@ -886,10 +709,10 @@ function e5() {
                               (0, i.jsx)(m.y, {}),
                           ],
                       })),
-            (0, i.jsx)(eZ.$, { removeChildWrapper: !0, children: (0, i.jsx)("div", { className: e3.ah, children: e }) })
+            (0, i.jsx)(eJ.$, { removeChildWrapper: !0, children: (0, i.jsx)("div", { className: e3.ah, children: e }) })
         );
     }
-    return (0, i.jsx)(eZ.$, {
+    return (0, i.jsx)(eJ.$, {
         removeChildWrapper: !0,
         children: (0, i.jsx)(e4, {
             transitionState: I.i.ENTERED,
@@ -931,7 +754,7 @@ function e4(e) {
                       ],
                   })
                 : null;
-    return (0, i.jsx)(eZ.f, {
+    return (0, i.jsx)(eJ.f, {
         ...e,
         onClose: () => Promise.resolve(e.onClose?.()),
         size: E,
@@ -1114,9 +937,9 @@ function te(e) {
             () => (null == eY ? null : ez?.integrationTypesConfig?.[eY]?.oauth2InstallParams),
             [ez?.integrationTypesConfig, eY],
         ),
-        { requestedScopes: eQ, accountScopes: eZ } = r.useMemo(() => {
+        { requestedScopes: eQ, accountScopes: eJ } = r.useMemo(() => {
             let e = e$ ? eq?.scopes : b,
-                t = (0, Z.e)(e ?? []),
+                t = (0, J.e)(e ?? []),
                 n = es.k$.filter((e) => t.includes(e));
             return { requestedScopes: t, accountScopes: n };
         }, [eq?.scopes, b, e$]),
@@ -1179,8 +1002,8 @@ function te(e) {
                         (q({ application: eI?.application, location: n.location, guild: eW, scopes: eQ, canceled: t }),
                             eo?.());
                     else if (null != n.location) {
-                        let e = J.A.toURLSafe(n.location)?.pathname;
-                        J.A.isDiscordUrl(n.location) && e === et.BVt.OAUTH2_AUTHORIZED
+                        let e = Z.A.toURLSafe(n.location)?.pathname;
+                        Z.A.isDiscordUrl(n.location) && e === et.BVt.OAUTH2_AUTHORIZED
                             ? (0, j.pX)(et.BVt.OAUTH2_AUTHORIZED, {
                                   state: { application: eI?.application, guild: eW },
                               })
@@ -1363,10 +1186,10 @@ function te(e) {
                             connectedAccount: ex,
                             applicationName: eI.application.name,
                         }),
-                    (0, i.jsx)(ey, { application: eI.application, accountScopes: eZ }),
+                    (0, i.jsx)(ey, { application: eI.application, accountScopes: eJ }),
                     (0, i.jsx)(eU, {
                         application: eI.application,
-                        accountScopes: eZ,
+                        accountScopes: eJ,
                         requestedScopes: eQ,
                         integrationType: eY,
                         errors: tp,
@@ -1433,11 +1256,11 @@ function te(e) {
         (tf &&
             null != eI &&
             null != eB &&
-            (c = (0, i.jsx)(eJ, {
+            (c = (0, i.jsx)(eZ, {
                 user: eB,
                 application: eI.application,
                 bot: eI.bot,
-                accountScopes: eZ,
+                accountScopes: eJ,
                 showLogout: B || !1,
                 location: ef,
                 scopes: eQ,
@@ -1480,8 +1303,8 @@ function te(e) {
 }
 function tt(e, t) {
     if (null == t.location || (null != e.callback && e.callback(t))) return;
-    let { host: n, pathname: r, searchParams: a } = J.A.toURLSafe(t.location) ?? {},
-        s = J.A.isDiscordHostname(n ?? null) || window.location.host === n;
+    let { host: n, pathname: r, searchParams: a } = Z.A.toURLSafe(t.location) ?? {},
+        s = Z.A.isDiscordHostname(n ?? null) || window.location.host === n;
     if (s && r === et.BVt.OAUTH2_AUTHORIZED)
         (0, O.qf)((e) => (0, i.jsx)(e0.dR, { guild: t.guild, application: t.application, ...e }));
     else if (s && r?.startsWith(et.BVt.OAUTH2_ERROR)) {
@@ -1490,7 +1313,7 @@ function tt(e, t) {
             let t = a?.get("error_description") ?? a?.get("error") ?? en.intl.string(en.t.mqn873);
             return (
                 Array.isArray(t) && (t = t[0]),
-                (0, i.jsx)(eZ.f, { ...e, children: (0, i.jsx)(e0.gz, { message: t, onClose: e.onClose }) })
+                (0, i.jsx)(eJ.f, { ...e, children: (0, i.jsx)(e0.gz, { message: t, onClose: e.onClose }) })
             );
         });
     } else window.open(t.location, "_blank")?.focus();
@@ -1502,11 +1325,11 @@ function ti(e, t) {
     (0, O.qf)((t) => (0, i.jsx)(e4, { ...t, ...e, callback: tt.bind(null, e) }), { onCloseCallback: t });
 }
 function tr(e) {
-    let { hostname: t = "", host: n, pathname: i, search: r } = J.A.toURLSafe(e) ?? {};
+    let { hostname: t = "", host: n, pathname: i, search: r } = Z.A.toURLSafe(e) ?? {};
     return null != i &&
         null != r &&
-        (J.A.isDiscordHostname(t) || n === window.location.host) &&
+        (Z.A.isDiscordHostname(t) || n === window.location.host) &&
         (i.startsWith(`/api${et.Rsh.OAUTH2_AUTHORIZE}`) || i.startsWith(et.BVt.OAUTH2_AUTHORIZE))
-        ? (0, Z._)(r)
+        ? (0, J._)(r)
         : null;
 }

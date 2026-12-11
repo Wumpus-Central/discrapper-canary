@@ -262,7 +262,7 @@ function K(e) {
             i = (0, I.iW)(z.url);
         if (t(z.code, i)) return (t) => !!e(t?.currentTarget, z.code, i, $) && (t?.preventDefault(), !0);
     }
-    let { host: X, hostname: q, pathname: Q, search: J, hash: Z } = V.A.toURLSafe(e) ?? {},
+    let { host: X, hostname: q, pathname: Q, search: Z, hash: J } = V.A.toURLSafe(e) ?? {},
         ee = V.A.isDiscordHostname(q ?? null) || V.A.isDiscordLocalhost(X ?? null, q ?? null);
     if (ee && (Q?.startsWith("/application-directory") || Q?.startsWith("/discovery/applications"))) {
         let e = Q.split("/"),
@@ -273,7 +273,7 @@ function K(e) {
         return (t) => {
             let i, s, l;
             if ((t?.preventDefault(), r)) {
-                let e = new URLSearchParams(J);
+                let e = new URLSearchParams(Z);
                 ((i = e.get("q") ?? void 0), (s = e.get("category_id") ?? void 0), (l = e.get("page") ?? void 0));
             } else a && (s = e[4]);
             return (
@@ -296,7 +296,7 @@ function K(e) {
     if (null != Q && ee && V.A.isAppRoute(Q)) {
         let e = { navigationReplace: !1, openChannel: !0 };
         return (
-            null != J && (e.search = J), null != Z && (e.hash = Z), (t) => (t?.preventDefault(), (0, C.A)(Q, e), !0)
+            null != Z && (e.search = Z), null != J && (e.hash = J), (t) => (t?.preventDefault(), (0, C.A)(Q, e), !0)
         );
     }
     if (ee && Q?.startsWith("/users/")) {
@@ -370,7 +370,7 @@ function K(e) {
             { parseSettingsUrl: t, trackParseSettingsUrl: i } = n(718446);
         return (n) => {
             n?.preventDefault();
-            let r = t({ path: Q, search: J });
+            let r = t({ path: Q, search: Z });
             return (
                 i(r, "link_click"), e(r.target, { analyticsLocations: a, path: r.path, searchParams: r.params }), !0
             );
@@ -387,7 +387,7 @@ function K(e) {
         );
     if (ee && Q?.startsWith("/playground")) {
         let { parsePlaygroundUrl: e } = n(682492),
-            { collection: t, story: i, controlOverrides: r } = e(Q, J);
+            { collection: t, story: i, controlOverrides: r } = e(Q, Z);
         return (e) => (
             e?.preventDefault(),
             Promise.all([n.e(60800), n.e(129263)])
@@ -402,13 +402,14 @@ function K(e) {
     if (ee && Q?.startsWith("/discovery/quests"))
         return (e) => (e?.preventDefault(), (0, R.m)({ fromContent: r.u.QUEST_BADGE }), !0);
     if (ee && Q?.startsWith("/quest-home"))
-        return (e) => (e?.preventDefault(), (0, y.pX)(j.BVt.QUEST_HOME, { search: J, hash: Z }), !0);
+        return (e) => (e?.preventDefault(), (0, y.pX)(j.BVt.QUEST_HOME, { search: Z, hash: J }), !0);
     if (ee && Q?.startsWith("/quest-bar-preview")) {
-        let e = new URLSearchParams(J ?? "").get("ad_creative_ids");
+        let e = new URLSearchParams(Z ?? "").get("ad_creative_ids");
         if (null != e)
             return (t) => (
                 t?.preventDefault(),
-                Promise.all([n.e(276863), n.e(601169)])
+                n
+                    .e(601169)
                     .then(n.bind(n, 638376))
                     .then((t) => {
                         let { openQuestBarPreview: n } = t;

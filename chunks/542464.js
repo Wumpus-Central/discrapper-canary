@@ -1,4 +1,4 @@
-i.d(t, { A: () => j });
+i.d(e, { A: () => j });
 var n = i(477900);
 i(582128);
 var l = i(825484),
@@ -10,8 +10,8 @@ var l = i(825484),
     o = i(533835),
     u = i(258576),
     p = i(146587);
-function j(e) {
-    let t,
+function j(t) {
+    let e,
         {
             applicationId: j,
             remixProject: k,
@@ -20,15 +20,15 @@ function j(e) {
             linkRemix: v,
             isLoading: y = !1,
             onClose: f,
-        } = e,
+        } = t,
         {
             ownerProject: b,
             copyProject: m,
             copyTicket: w,
-        } = ((t = (0, o.A)(k)),
+        } = ((e = (0, o.A)(k)),
         null != v
             ? { ownerProject: null, copyProject: v.project, copyTicket: v.ticket ?? void 0 }
-            : { ownerProject: x, copyProject: t ? k : null, copyTicket: void 0 });
+            : { ownerProject: x, copyProject: e ? k : null, copyTicket: void 0 });
     return y || null == b
         ? (0, n.jsxs)(l.e, {
               size: "md",
@@ -69,40 +69,18 @@ function j(e) {
                       variant: "secondary",
                       text: p.intl.string(p.t.RDE0Sc),
                       onClick: () => {
-                          var e;
+                          var t;
                           (f(),
-                              (e = b.id),
+                              (t = b.id),
                               (0, d.mM)(async () => {
-                                  let { default: t } = await Promise.all([
-                                      i.e(251400),
-                                      i.e(589302),
-                                      i.e(545666),
-                                      i.e(476662),
-                                      i.e(447505),
-                                      i.e(188259),
-                                      i.e(253044),
-                                      i.e(311913),
-                                      i.e(799075),
+                                  let { default: e } = await Promise.all([
                                       i.e(137881),
-                                      i.e(474172),
-                                      i.e(363269),
-                                      i.e(508702),
-                                      i.e(188941),
-                                      i.e(44561),
-                                      i.e(490028),
-                                      i.e(314243),
-                                      i.e(990189),
-                                      i.e(463095),
-                                      i.e(489218),
-                                      i.e(55348),
-                                      i.e(967288),
-                                      i.e(912875),
                                       i.e(155326),
                                       i.e(167867),
                                       i.e(921799),
                                       i.e(594617),
                                   ]).then(i.bind(i, 351392));
-                                  return (i) => (0, n.jsx)(t, { ...i, projectId: e });
+                                  return (i) => (0, n.jsx)(e, { ...i, projectId: t });
                               }));
                       },
                   }),

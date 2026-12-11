@@ -1,35 +1,35 @@
-n.d(t, { sv: () => I, eh: () => _, XD: () => T, sN: () => O, d3: () => b, rM: () => S });
-var r = n(477900);
+n.d(t, { sv: () => T, eh: () => S, XD: () => g, sN: () => C, d3: () => O, rM: () => N });
+var i = n(477900);
 n(582128);
-var a = n(317097),
-    i = n(192308),
-    l = n(23658),
-    u = n(724165),
+var r = n(317097),
+    a = n(192308),
+    s = n(16407),
+    l = n(724165),
     o = n(61310),
-    s = n(101058),
-    A = n(486020),
-    d = n(453771),
-    c = n(515718),
-    v = n(427262),
-    E = n(469054),
+    d = n(101058),
+    c = n(486020),
+    u = n(453771),
+    _ = n(515718),
+    E = n(427262),
+    A = n(469054),
     f = n(601298),
-    g = n(73153),
-    p = n(478644),
-    R = n(339984),
+    h = n(73153),
+    I = n(478644),
+    p = n(339984),
     m = n(146587);
-function T(e) {
+function g(e) {
     let {
             uploadType: t,
-            guildId: a,
-            analyticsSource: A,
-            filters: v,
-            isTryItOut: T = !1,
-            stackingBehavior: I,
-            returnRef: _,
+            guildId: r,
+            analyticsSource: c,
+            filters: E,
+            isTryItOut: g = !1,
+            stackingBehavior: T,
+            returnRef: S,
         } = e,
-        S = (0, o.Y)(t, a),
-        O = null;
-    (0, i.mM)(
+        N = (0, o.Y)(t, r),
+        C = null;
+    (0, a.mM)(
         async () => {
             let { default: e } = await Promise.all([
                 n.e(191601),
@@ -37,7 +37,6 @@ function T(e) {
                 n.e(1214),
                 n.e(475006),
                 n.e(863232),
-                n.e(901555),
                 n.e(844695),
                 n.e(50015),
                 n.e(631644),
@@ -52,98 +51,98 @@ function T(e) {
                 n.e(774836),
             ]).then(n.bind(n, 685663));
             return (n) =>
-                (0, r.jsx)(e, {
-                    filters: v,
-                    maxFileSizeBytes: p.j,
+                (0, i.jsx)(e, {
+                    filters: E,
+                    maxFileSizeBytes: I.j,
                     compressGIFsToFit: !0,
-                    imageSpecifications: t === R.HL.BANNER ? m.intl.string(m.t.IhzZlo) : void 0,
+                    imageSpecifications: t === p.HL.BANNER ? m.intl.string(m.t.IhzZlo) : void 0,
                     onFileSelected: (e) => {
-                        O = null != S ? u.A.fromBlob(S, e) : null;
+                        C = null != N ? l.A.fromBlob(N, e) : null;
                     },
                     onComplete: async (e) => {
-                        var n, r;
-                        let { assetOrigin: i, imageUri: o, staticImageUri: v, file: I, originalAsset: _ } = e;
-                        if (i !== E.E.ARCHIVED_ASSET) {
-                            let e = (0, c.EW)(o);
-                            if (e > p.j) {
-                                return void ((r = e),
-                                (0, l.openUploadError)({
+                        var n, i;
+                        let { assetOrigin: a, imageUri: o, staticImageUri: E, file: T, originalAsset: S } = e;
+                        if (a !== A.E.ARCHIVED_ASSET) {
+                            let e = (0, _.EW)(o);
+                            if (e > I.j) {
+                                return void ((i = e),
+                                (0, s.openUploadError)({
                                     title: m.intl.string(m.t["/tGlcj"]),
                                     help: m.intl.formatToPlainString(m.t.q0rsrZ, {
-                                        fileSize: (0, d.Hb)(r),
-                                        maxSize: (0, d.Hb)(p.j),
+                                        fileSize: (0, u.Hb)(i),
+                                        maxSize: (0, u.Hb)(I.j),
                                     }),
                                 }));
                             }
                         }
-                        null == O && null != S && (O = u.A.fromBlob(S, I));
-                        let b = (await O?.getOriginalMd5()) ?? null,
-                            D = I.name.replace(/\.[^/.]+$/, ""),
-                            M = { imageUri: o, staticImageUri: v, originalMd5: b };
+                        null == C && null != N && (C = l.A.fromBlob(N, T));
+                        let O = (await C?.getOriginalMd5()) ?? null,
+                            R = T.name.replace(/\.[^/.]+$/, ""),
+                            y = { imageUri: o, staticImageUri: E, originalMd5: O };
                         ((n = {
-                            ...(t === R.HL.AVATAR
+                            ...(t === p.HL.AVATAR
                                 ? {
                                       uploadType: t,
                                       pendingImage: (0, f.X)({
-                                          ...M,
-                                          assetOrigin: i,
-                                          description: (0, s.Rh)({ filename: D, assetOrigin: i }),
-                                          originalAsset: _,
+                                          ...y,
+                                          assetOrigin: a,
+                                          description: (0, d.Rh)({ filename: R, assetOrigin: a }),
+                                          originalAsset: S,
                                       }),
                                   }
                                 : {
                                       uploadType: t,
                                       pendingImage: (0, f.X)({
-                                          ...M,
-                                          assetOrigin: E.E.NEW_ASSET,
-                                          description: "" !== D ? D : m.intl.string(m.t.yiRnNO),
+                                          ...y,
+                                          assetOrigin: A.E.NEW_ASSET,
+                                          description: "" !== R ? R : m.intl.string(m.t.yiRnNO),
                                           originalAsset: void 0,
                                       }),
                                   }),
-                            file: I,
-                            guildId: a,
-                            analyticsSource: A,
-                            isTryItOut: T,
+                            file: T,
+                            guildId: r,
+                            analyticsSource: c,
+                            isTryItOut: g,
                         }),
-                            g.h.dispatch({ ...n, type: "PROFILE_CUSTOMIZATION_OPEN_PREVIEW_MODAL" }));
+                            h.h.dispatch({ ...n, type: "PROFILE_CUSTOMIZATION_OPEN_PREVIEW_MODAL" }));
                     },
                     uploadType: t,
                     showUpsellHeader: !0,
-                    returnRef: _,
+                    returnRef: S,
                     ...n,
                 });
         },
-        { stackingBehavior: I },
+        { stackingBehavior: T },
     );
 }
-function I(e, t, n) {
-    let r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
+function T(e, t, n) {
+    let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
     if (null != e) return e;
-    let { size: a = 80, canAnimate: i = !0 } = r,
-        l = null === e;
-    return l && null == t
-        ? A.Ay.getDefaultAvatarURL(n.id, n.discriminator)
-        : l || t?.avatar == null
-          ? n.getAvatarURL(void 0, a, i)
-          : n.getAvatarURL(t?.guildId, a, i);
+    let { size: r = 80, canAnimate: a = !0 } = i,
+        s = null === e;
+    return s && null == t
+        ? c.Ay.getDefaultAvatarURL(n.id, n.discriminator)
+        : s || t?.avatar == null
+          ? n.getAvatarURL(void 0, r, a)
+          : n.getAvatarURL(t?.guildId, r, a);
 }
-function _(e) {
-    let { pendingNickname: t, pendingGlobalName: n, user: r, guildMember: a } = e,
-        i = "" === t ? null : (t ?? a?.nick),
-        l = "" === n ? r.username : n;
-    return i ?? l ?? v.Ay.getName(r);
+function S(e) {
+    let { pendingNickname: t, pendingGlobalName: n, user: i, guildMember: r } = e,
+        a = "" === t ? null : (t ?? r?.nick),
+        s = "" === n ? i.username : n;
+    return a ?? s ?? E.Ay.getName(i);
 }
-function S(e, t, n) {
+function N(e, t, n) {
     n(e ?? (null != t ? null : void 0));
 }
-function O(e) {
-    return (null != e ? (0, a.OK)(e) : 1) > 0.25;
+function C(e) {
+    return (null != e ? (0, r.OK)(e) : 1) > 0.25;
 }
-function b(e) {
+function O(e) {
     return null == e
         ? e
         : e.replace(/[0-9.,]+ ?kb/gi, (e) => {
               let t = 1024 * parseInt(e, 10);
-              return isNaN(t) ? e : (0, d.Hb)(t);
+              return isNaN(t) ? e : (0, u.Hb)(t);
           });
 }

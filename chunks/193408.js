@@ -142,8 +142,8 @@ var z = n(499466),
     X = n(972013),
     q = n(751841),
     Q = n(233470),
-    J = n(260498),
-    Z = n(156150),
+    Z = n(260498),
+    J = n(156150),
     ee = n(717421);
 let et = { friction: 28, tension: 600 };
 function en(e) {
@@ -225,7 +225,7 @@ function ea(e) {
         };
     }, [E, t]),
     s)
-        ? (0, i.jsx)(Z.animated.div, {
+        ? (0, i.jsx)(J.animated.div, {
               style: {
                   opacity: u,
                   height: c.to([0, 1], [0, d]),
@@ -526,8 +526,8 @@ function eX() {
 }
 var eq = n(554146),
     eQ = n(263775),
-    eJ = n(185951),
-    eZ = n(533129),
+    eZ = n(185951),
+    eJ = n(533129),
     e0 = n(837057),
     e1 = n(488995),
     e2 = n(669609),
@@ -584,7 +584,7 @@ function e5(e) {
             );
         })(t, n),
         c = r.useCallback(() => {
-            ((0, eZ.WL)({ source: e1.st.GAMES_TAB_COACHMARK }),
+            ((0, eJ.WL)({ source: e1.st.GAMES_TAB_COACHMARK }),
                 (0, e0.transitionToGlobalDiscovery)({ tab: e1.GlobalDiscoveryTab.GAMES }),
                 a());
         }, [a]);
@@ -876,7 +876,7 @@ class tK extends r.PureComponent {
     state = {
         hovered: !1,
         animating: !0,
-        controller: new Z.Controller({ scale: 0, height: 0, opacity: 0, config: en }),
+        controller: new J.Controller({ scale: 0, height: 0, opacity: 0, config: en }),
     };
     componentWillEnter(e) {
         let { controller: t } = this.state;
@@ -926,37 +926,37 @@ class tK extends r.PureComponent {
                       n.e(216947),
                       n.e(463317),
                       n.e(926132),
-                      n.e(723625),
                       n.e(393336),
+                      n.e(723625),
                       n.e(893190),
                       n.e(146652),
                       n.e(776273),
                       n.e(713708),
                       n.e(391763),
-                      n.e(189673),
                       n.e(491001),
+                      n.e(189673),
                       n.e(571210),
+                      n.e(363709),
+                      n.e(88342),
                       n.e(797558),
                       n.e(576432),
-                      n.e(88342),
                       n.e(451162),
-                      n.e(363709),
-                      n.e(229787),
                       n.e(311802),
-                      n.e(576665),
+                      n.e(229787),
                       n.e(698965),
+                      n.e(576665),
                       n.e(235313),
-                      n.e(579245),
                       n.e(947502),
-                      n.e(245996),
+                      n.e(579245),
                       n.e(965789),
+                      n.e(245996),
                       n.e(700792),
                       n.e(552172),
+                      n.e(150773),
                       n.e(529422),
                       n.e(823427),
-                      n.e(150773),
-                      n.e(309291),
                       n.e(838056),
+                      n.e(309291),
                       n.e(307059),
                       n.e(508829),
                       n.e(935483),
@@ -1035,7 +1035,7 @@ class tK extends r.PureComponent {
                         : void 0,
                     ..._,
                 });
-        return (0, i.jsx)(Z.animated.div, {
+        return (0, i.jsx)(J.animated.div, {
             style: this.getAnimatedStyle(),
             children: (0, i.jsxs)(M.c, {
                 children: [
@@ -1135,8 +1135,8 @@ function tQ() {
         icon: tX.DownloadIcon,
     });
 }
-var tJ = n(245604),
-    tZ = n(630685),
+var tZ = n(245604),
+    tJ = n(630685),
     t0 = n(272613),
     t1 = n(398884),
     t2 = n(772366),
@@ -1154,7 +1154,7 @@ function t9(e) {
 }
 function ne(e) {
     let { onClick: t, ...n } = e,
-        r = (0, tZ.P)("guild_list_add_server");
+        r = (0, tJ.P)("guild_list_add_server");
     return (0, i.jsx)(G, { ...n, onClick: () => t(r), tooltip: j.intl.string(r ? j.t["5hrFyt"] : j.t.l5WIbf) });
 }
 function nt(e) {
@@ -1174,7 +1174,7 @@ function nt(e) {
               })
             : t0.A.openCreateGuildModal({ location: "Guild List", ...(e && { joinFirst: e }) });
     }
-    let E = { showPill: !1, id: "create-join-button", selected: o, onContextMenu: t9, icon: tJ.CirclePlusIcon };
+    let E = { showPill: !1, id: "create-join-button", selected: o, onContextMenu: t9, icon: tZ.CirclePlusIcon };
     return (0, i.jsx)("div", {
         className: t8.Uq,
         children: (0, i.jsxs)(t3.A, {
@@ -1239,7 +1239,7 @@ var nl = n(696292),
 let nE = function (e) {
     let { selected: t, onClick: n, questId: a, className: s, ref: l } = e,
         o = r.useCallback(() => {
-            (0, eZ.WL)({ source: e1.st.GUILDS_BAR_ICON });
+            (0, eJ.WL)({ source: e1.st.GUILDS_BAR_ICON });
             let e = void 0 !== a ? e1.GlobalDiscoveryTab.QUESTS : nd.A.getField("selectedTab");
             switch (e) {
                 case e1.GlobalDiscoveryTab.QUESTS:
@@ -1459,14 +1459,14 @@ var nz = n(778858),
     nX = n(945810),
     nq = n(404373),
     nQ = n(738601),
-    nJ = n(313537);
-let nZ = [...nQ.Nl, eR.Ay];
+    nZ = n(313537);
+let nJ = [...nQ.Nl, eR.Ay];
 function n0(e) {
     return (0, _.yK)(
-        [J.Ay, nX.Bt],
+        [Z.Ay, nX.Bt],
         () =>
             e.flatMap((e) => {
-                let t = (0, nJ.cR)(e);
+                let t = (0, nZ.cR)(e);
                 return 0 !== t.length && (0, z.cx)(e, "ConjureServerRailState") ? t.map((e) => e.id) : [];
             }),
         [e],
@@ -1474,16 +1474,16 @@ function n0(e) {
 }
 function n1(e) {
     return (0, _.cf)(
-        nZ,
+        nJ,
         () =>
             (function (e) {
                 let t = 0,
                     n = !1;
                 for (let i of e) {
-                    let e = J.Ay.getProject(i),
+                    let e = Z.Ay.getProject(i),
                         r = (0, nQ.AK)(i);
-                    n ||= "working" === r && null != e && J.Ay.isRailProject(e);
-                    let a = (0, nJ.fL)(e);
+                    n ||= "working" === r && null != e && Z.Ay.isRailProject(e);
+                    let a = (0, nZ.fL)(e);
                     null == a || eR.Ay.isMuted(a) || ("unread" === r && (t += Math.max(1, (0, nq.xp)(i))));
                 }
                 return { unreadCount: t, working: n };
@@ -1624,7 +1624,7 @@ function iI(e) {
                         children: (0, i.jsx)("div", {
                             className: s()(ih.MJ, ih.L0),
                             style: { margin: 0 },
-                            children: (0, i.jsx)(Z.animated.div, {
+                            children: (0, i.jsx)(J.animated.div, {
                                 className: ih.NG,
                                 style: e,
                                 children: (0, i.jsx)("div", {
@@ -1931,18 +1931,15 @@ let iG = { analyticsSource: { page: eV.liQ.GUILD_CHANNEL, section: eV.JJy.CHANNE
 function ix(e, t) {
     (0, ty.L3)(e, async () => {
         let { default: e } = await Promise.all([
-            n.e(203112),
+            n.e(35316),
             n.e(876364),
-            n.e(107316),
-            n.e(816027),
+            n.e(102717),
             n.e(562772),
             n.e(602096),
             n.e(24312),
             n.e(361922),
-            n.e(179028),
-            n.e(307564),
-            n.e(597622),
-            n.e(471505),
+            n.e(65764),
+            n.e(874899),
             n.e(493888),
             n.e(150615),
             n.e(295570),
@@ -1958,7 +1955,7 @@ function ix(e, t) {
             n.e(578667),
             n.e(71866),
             n.e(891473),
-            n.e(412117),
+            n.e(101105),
             n.e(263406),
             n.e(1955),
             n.e(341161),
@@ -2032,7 +2029,7 @@ function ix(e, t) {
             n.e(528311),
             n.e(411938),
             n.e(653383),
-            n.e(857052),
+            n.e(195173),
             n.e(9796),
             n.e(952068),
             n.e(768289),
@@ -2054,8 +2051,8 @@ function ix(e, t) {
             n.e(684231),
             n.e(570690),
             n.e(886631),
-            n.e(74336),
-            n.e(978898),
+            n.e(435860),
+            n.e(426782),
             n.e(406322),
             n.e(942571),
             n.e(464759),
@@ -2079,7 +2076,7 @@ function ix(e, t) {
             n.e(102075),
             n.e(828178),
             n.e(45036),
-            n.e(974119),
+            n.e(480889),
             n.e(434683),
             n.e(65078),
             n.e(505928),
@@ -2121,7 +2118,7 @@ function ix(e, t) {
             n.e(849071),
             n.e(385504),
             n.e(331696),
-            n.e(483754),
+            n.e(782963),
             n.e(547827),
             n.e(806391),
             n.e(880472),
@@ -2150,7 +2147,8 @@ function ix(e, t) {
             n.e(45268),
             n.e(291532),
             n.e(3069),
-            n.e(733199),
+            n.e(164716),
+            n.e(170282),
             n.e(18420),
             n.e(655327),
             n.e(335532),
@@ -2166,7 +2164,7 @@ function ix(e, t) {
             n.e(903758),
             n.e(614866),
             n.e(96922),
-            n.e(769266),
+            n.e(213704),
             n.e(487873),
             n.e(765626),
             n.e(683302),
@@ -2234,7 +2232,6 @@ function ix(e, t) {
             n.e(965152),
             n.e(692990),
             n.e(305834),
-            n.e(723625),
             n.e(393336),
             n.e(745959),
             n.e(858529),
@@ -2247,24 +2244,24 @@ function ix(e, t) {
             n.e(830228),
             n.e(27355),
             n.e(953665),
+            n.e(723625),
             n.e(406174),
             n.e(126437),
             n.e(481647),
             n.e(749248),
             n.e(704434),
-            n.e(776273),
-            n.e(713708),
             n.e(900361),
             n.e(913823),
+            n.e(776273),
+            n.e(713708),
             n.e(282833),
             n.e(393766),
-            n.e(21921),
             n.e(811310),
             n.e(391763),
+            n.e(21921),
             n.e(161275),
             n.e(761253),
             n.e(572963),
-            n.e(676418),
             n.e(838090),
             n.e(844780),
             n.e(763096),
@@ -2277,11 +2274,11 @@ function ix(e, t) {
             n.e(45072),
             n.e(942724),
             n.e(139970),
+            n.e(676418),
             n.e(173764),
             n.e(940258),
             n.e(521930),
             n.e(203930),
-            n.e(166495),
             n.e(890440),
             n.e(308555),
             n.e(885434),
@@ -2289,12 +2286,13 @@ function ix(e, t) {
             n.e(586127),
             n.e(41250),
             n.e(508371),
-            n.e(571210),
+            n.e(166495),
             n.e(344502),
             n.e(554241),
             n.e(836863),
             n.e(179049),
             n.e(132737),
+            n.e(571210),
             n.e(141049),
             n.e(606949),
             n.e(470068),
@@ -2303,7 +2301,6 @@ function ix(e, t) {
             n.e(854622),
             n.e(629482),
             n.e(590365),
-            n.e(88342),
             n.e(989088),
             n.e(37977),
             n.e(600607),
@@ -2313,11 +2310,11 @@ function ix(e, t) {
             n.e(177102),
             n.e(203589),
             n.e(147626),
+            n.e(88342),
             n.e(647177),
             n.e(613867),
             n.e(870663),
             n.e(689393),
-            n.e(311802),
             n.e(727779),
             n.e(668802),
             n.e(412743),
@@ -2329,6 +2326,7 @@ function ix(e, t) {
             n.e(294857),
             n.e(15481),
             n.e(952548),
+            n.e(311802),
             n.e(893917),
             n.e(491793),
             n.e(631358),
@@ -2370,7 +2368,7 @@ function ix(e, t) {
             n.e(125964),
             n.e(737021),
             n.e(775951),
-            n.e(254506),
+            n.e(32125),
             n.e(874342),
             n.e(533015),
             n.e(976516),
@@ -2397,12 +2395,12 @@ function ix(e, t) {
             n.e(797378),
             n.e(770182),
             n.e(506620),
-            n.e(480436),
             n.e(823300),
             n.e(987478),
             n.e(318939),
             n.e(903714),
             n.e(916758),
+            n.e(480436),
             n.e(556868),
             n.e(691133),
             n.e(726511),
@@ -2412,29 +2410,28 @@ function ix(e, t) {
             n.e(258398),
             n.e(531741),
             n.e(440142),
-            n.e(939171),
             n.e(929792),
             n.e(465157),
             n.e(660249),
+            n.e(939171),
             n.e(713567),
             n.e(612287),
             n.e(356664),
             n.e(720064),
             n.e(733416),
             n.e(652212),
-            n.e(144472),
             n.e(305557),
             n.e(321640),
             n.e(938579),
             n.e(582405),
             n.e(36227),
             n.e(144141),
+            n.e(144472),
             n.e(226863),
             n.e(460773),
             n.e(444567),
             n.e(93907),
             n.e(26001),
-            n.e(229666),
             n.e(92295),
             n.e(208018),
             n.e(589916),
@@ -2442,6 +2439,7 @@ function ix(e, t) {
             n.e(309004),
             n.e(159957),
             n.e(740524),
+            n.e(229666),
             n.e(848625),
             n.e(458273),
             n.e(968763),
@@ -2449,7 +2447,6 @@ function ix(e, t) {
             n.e(883952),
             n.e(414591),
             n.e(652111),
-            n.e(495861),
             n.e(506045),
             n.e(215920),
             n.e(658216),
@@ -2460,6 +2457,7 @@ function ix(e, t) {
             n.e(182305),
             n.e(728136),
             n.e(411353),
+            n.e(495861),
             n.e(25572),
             n.e(258709),
             n.e(439089),
@@ -2482,20 +2480,20 @@ function ix(e, t) {
             n.e(507775),
             n.e(978046),
             n.e(807476),
-            n.e(343116),
             n.e(745493),
+            n.e(343116),
             n.e(127659),
             n.e(635864),
             n.e(676821),
             n.e(447864),
             n.e(428235),
             n.e(610943),
-            n.e(637038),
             n.e(794704),
             n.e(636002),
             n.e(396854),
             n.e(710727),
             n.e(966016),
+            n.e(637038),
             n.e(66580),
             n.e(582486),
             n.e(760989),
@@ -2539,7 +2537,6 @@ function ix(e, t) {
             n.e(452823),
             n.e(280098),
             n.e(408268),
-            n.e(647011),
             n.e(205896),
             n.e(269178),
             n.e(331203),
@@ -2559,6 +2556,7 @@ function ix(e, t) {
             n.e(787478),
             n.e(781998),
             n.e(639855),
+            n.e(647011),
             n.e(842935),
             n.e(73091),
             n.e(37786),
@@ -2681,7 +2679,7 @@ let ik = r.memo(function (e) {
             },
             [v, o],
         ),
-        J = r.useCallback(
+        Z = r.useCallback(
             (e) => {
                 if (!Q(e)) {
                     if (null != o) return void (0, tP.pX)(o, { state: iG });
@@ -2763,7 +2761,7 @@ let ik = r.memo(function (e) {
             ? (0, i.jsx)(el.j, {
                   ariaLabel: eu,
                   name: d.name,
-                  onClick: J,
+                  onClick: Z,
                   onMouseEnter: ea,
                   onMouseLeave: es,
                   onMouseDown: ee,
@@ -2790,7 +2788,7 @@ let ik = r.memo(function (e) {
                       children: (0, i.jsx)(el.j, {
                           ariaLabel: eu,
                           name: d.name,
-                          onClick: J,
+                          onClick: Z,
                           onMouseEnter: ea,
                           onMouseLeave: es,
                           onMouseDown: ee,
@@ -2808,7 +2806,7 @@ let ik = r.memo(function (e) {
         eh = $ || Y ? eE : eA,
         eI = (0, i.jsx)(t5.g4, { children: (0, i.jsx)(iP.A, {}) }),
         ep = q
-            ? (0, i.jsx)(Z.animated.div, {
+            ? (0, i.jsx)(J.animated.div, {
                   ref: S
                       ? (e) => {
                             F(e);
@@ -2826,7 +2824,7 @@ let ik = r.memo(function (e) {
                       children: eh,
                   }),
               })
-            : (0, i.jsx)(Z.animated.div, {
+            : (0, i.jsx)(J.animated.div, {
                   style: { scale: null == R ? 1 : R },
                   className: s()(iw.rN, { [iw.p9]: N, [iw.oR]: $, [iw.wH]: $ || _ }),
                   "data-drop-hovering": $,
@@ -2945,8 +2943,8 @@ function iQ(e) {
               route: eV.BVt.GUILD_MEMBER_VERIFICATION(n),
           });
 }
-var iJ = n(943536);
-function iZ(e) {
+var iZ = n(943536);
+function iJ(e) {
     let { onActivate: t, children: n } = e,
         a = r.useRef(null),
         s = (0, _.bG)([n9.A], () => n9.A.hasJoinRequestCoackmark()),
@@ -2960,7 +2958,7 @@ function iZ(e) {
             s && s !== o && (t(), d.current?.ref?.current?.layerRef?.current?.updatePosition());
         }, [d, s, o, t]),
         (0, i.jsxs)("div", {
-            className: iJ.kL,
+            className: iZ.kL,
             children: [
                 (0, i.jsx)(iV.Y, {
                     ref: d,
@@ -2968,13 +2966,13 @@ function iZ(e) {
                     shouldShow: s,
                     renderPopout: () =>
                         (0, i.jsxs)("div", {
-                            className: iJ.jC,
+                            className: iZ.jC,
                             children: [
                                 (0, i.jsxs)("div", {
-                                    className: iJ.Bm,
+                                    className: iZ.Bm,
                                     children: [
                                         (0, i.jsxs)("div", {
-                                            className: iJ.q3,
+                                            className: iZ.q3,
                                             children: [
                                                 (0, i.jsx)(iH.D, {
                                                     variant: "heading-sm/medium",
@@ -2996,14 +2994,14 @@ function iZ(e) {
                                         }),
                                     ],
                                 }),
-                                (0, i.jsx)("div", { className: iJ.ed }),
+                                (0, i.jsx)("div", { className: iZ.ed }),
                             ],
                         }),
                     position: "right",
                     animationPosition: "right",
                     align: "top",
                     spacing: 16,
-                    children: (e) => (0, i.jsx)("div", { ...e, className: iJ.Ne, ref: a }),
+                    children: (e) => (0, i.jsx)("div", { ...e, className: iZ.Ne, ref: a }),
                 }),
                 n,
             ],
@@ -3036,7 +3034,7 @@ function i0(e) {
     }, [n, u, d, s]),
     0 === o.length)
         ? null
-        : (0, i.jsx)(iZ, {
+        : (0, i.jsx)(iJ, {
               onActivate: t,
               children: (0, i.jsx)(n3.A, {
                   folderNode: c,
@@ -3049,7 +3047,7 @@ function i0(e) {
                   },
                   folderButtonSize: "icon",
                   folderButtonContent: (0, i.jsx)("div", {
-                      className: iJ.rH,
+                      className: iZ.rH,
                       children: (0, i.jsx)(iW.HourglassIcon, { size: "sm", color: "currentColor" }),
                   }),
                   renderChildNode: function (e, t, n) {
@@ -3328,12 +3326,12 @@ function re(e) {
             ((n = (0, z.TW)("GuildsBar")),
             (a = (0, _.bG)([X.A], () => X.A.isPinned())),
             (l = (0, q.tb)((0, d.zy)().pathname)),
-            (o = (0, _.yK)([J.Ay], () => J.Ay.getUnloadedParticipatingProjectIds())),
+            (o = (0, _.yK)([Z.Ay], () => Z.Ay.getUnloadedParticipatingProjectIds())),
             r.useEffect(() => {
                 n && o.length > 0 && (0, Q.tF)(o);
             }, [n, o]),
             n && (l || a)),
-        { pathname: Z } = (0, d.zy)(),
+        { pathname: J } = (0, d.zy)(),
         { entrypoint: ee } = (0, e7.X8)({ location: "GuildsBar" }),
         et = +!!K + +!!$ + +(ee === e7.RK.SERVER_RAIL_TOP),
         en = r.useMemo(() => {
@@ -3367,14 +3365,14 @@ function re(e) {
             return (eN.default.addChangeListener(e), () => eN.default.removeChangeListener(e));
         }, []));
     let { analyticsLocations: ei } = (0, O.Ay)(C.A.GUILDS_LIST),
-        er = i4(Z),
+        er = i4(J),
         ea = r.useRef(null),
         {
             shouldShow: el,
             handleTakeAction: eo,
             handleClose: ed,
         } = (function (e) {
-            let t = (0, eJ.f)("GlobalDiscoveryGamesTabCoachmark"),
+            let t = (0, eZ.f)("GlobalDiscoveryGamesTabCoachmark"),
                 [n, i] = (0, eQ.kn)(e && t ? [eq.M.GLOBAL_DISCOVERY_GAMES_TAB_COACHMARK] : [], {
                     bypassAutoDismiss: !0,
                 }),

@@ -1,4 +1,4 @@
-r.d(t, { pM: () => T, GQ: () => g, yq: () => E, KU: () => _ });
+r.d(t, { pM: () => C, GQ: () => g, yq: () => E, KU: () => w });
 var n = r(959681);
 class i {
     constructor(e) {
@@ -292,8 +292,8 @@ var s = r(230240),
     c = r(922446),
     d = r(333007),
     f = r(582128),
-    p = r(937787);
-let h = (0, f.createContext)(!1),
+    h = r(937787);
+let p = (0, f.createContext)(!1),
     m = (0, f.createContext)(null);
 function g(e) {
     if ((0, f.useContext)(m)) return e.content;
@@ -330,14 +330,14 @@ let v =
                       i = (0, f.useRef)(n);
                   i.current = n;
                   let a = (0, f.useCallback)(() => (i.current ? r() : t()), [t, r]);
-                  return (0, p.useSyncExternalStore)(e, a);
+                  return (0, h.useSyncExternalStore)(e, a);
               },
     b = (0, f.createContext)(null);
-function w(e, t, r, i, a, o) {
+function _(e, t, r, i, a, o) {
     "string" == typeof e &&
         (e = (function (e) {
             return class extends n.Pt {
-                static #l = (this.type = e);
+                static #f = (this.type = e);
             };
         })(e));
     let s = (0, f.useCallback)(
@@ -360,55 +360,55 @@ function w(e, t, r, i, a, o) {
     }
     return f.createElement(e.type, { ref: s }, a);
 }
-function _(e, t) {
+function w(e, t) {
     let r = (e) => {
             let { node: r } = e;
             return t(r.props, r.props.ref, r);
         },
         n = (0, f.forwardRef)((n, i) => {
             let a = (0, f.useContext)(l.gY);
-            if (!(0, f.useContext)(h)) {
+            if (!(0, f.useContext)(p)) {
                 if (t.length >= 3) throw Error(t.name + " cannot be rendered outside a collection.");
                 return t(n, i);
             }
-            return w(e, n, i, "children" in n ? n.children : null, null, (e) =>
+            return _(e, n, i, "children" in n ? n.children : null, null, (e) =>
                 f.createElement(l.gY.Provider, { value: a }, f.createElement(r, { node: e })),
             );
         });
     return ((n.displayName = t.name), n);
 }
 function E(e, t) {
-    let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : C,
+    let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : x,
         n = (e) => {
             let { node: r } = e;
             return t(r.props, r.props.ref, r);
         },
         i = (0, f.forwardRef)((t, i) => {
             let a = r(t);
-            return w(e, t, i, null, a, (e) => f.createElement(n, { node: e })) ?? f.createElement(f.Fragment, null);
+            return _(e, t, i, null, a, (e) => f.createElement(n, { node: e })) ?? f.createElement(f.Fragment, null);
         });
     return ((i.displayName = t.name), i);
 }
-function C(e) {
+function x(e) {
     return (0, s.p)({ ...e, addIdAndValue: !0 });
 }
-let x = (0, f.createContext)(null);
-function T(e) {
-    let t = (0, f.useContext)(x),
+let T = (0, f.createContext)(null);
+function C(e) {
+    let t = (0, f.useContext)(T),
         r = (t?.dependencies || []).concat(e.dependencies),
         n = e.idScope ?? t?.idScope,
-        i = C({ ...e, idScope: n, dependencies: r });
+        i = x({ ...e, idScope: n, dependencies: r });
     return (
-        (0, f.useContext)(m) && (i = f.createElement(S, null, i)),
+        (0, f.useContext)(m) && (i = f.createElement(P, null, i)),
         (t = (0, f.useMemo)(() => ({ dependencies: r, idScope: n }), [n, ...r])),
-        f.createElement(x.Provider, { value: t }, i)
+        f.createElement(T.Provider, { value: t }, i)
     );
 }
-function S(e) {
+function P(e) {
     let { children: t } = e,
         r = (0, f.useContext)(m),
         n = (0, f.useMemo)(
-            () => f.createElement(m.Provider, { value: null }, f.createElement(h.Provider, { value: !0 }, t)),
+            () => f.createElement(m.Provider, { value: null }, f.createElement(p.Provider, { value: !0 }, t)),
             [t],
         );
     return (0, c.wR)() ? f.createElement(b.Provider, { value: r }, n) : (0, d.createPortal)(n, r);

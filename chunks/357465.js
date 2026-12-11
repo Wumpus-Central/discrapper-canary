@@ -77,20 +77,8 @@ class j extends a.Component {
                                     onClick: (e) => {
                                         ((0, f.mM)(async () => {
                                             let { default: e } = await Promise.all([
-                                                s.e(895909),
-                                                s.e(490743),
-                                                s.e(251400),
-                                                s.e(630290),
-                                                s.e(189423),
-                                                s.e(738098),
-                                                s.e(415695),
+                                                s.e(917147),
                                                 s.e(770105),
-                                                s.e(303932),
-                                                s.e(282300),
-                                                s.e(879315),
-                                                s.e(463095),
-                                                s.e(20658),
-                                                s.e(672793),
                                                 s.e(92064),
                                                 s.e(611990),
                                             ]).then(s.bind(s, 389109));

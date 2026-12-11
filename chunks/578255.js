@@ -6028,12 +6028,9 @@ function aI(e) {
                                     let e = (0, aM.lx)(),
                                         t = await (0, aM.mM)(
                                             async () => {
-                                                let { default: e } = await Promise.all([
-                                                    a.e(454048),
-                                                    a.e(257709),
-                                                    a.e(210034),
-                                                    a.e(90648),
-                                                ]).then(a.bind(a, 776779));
+                                                let { default: e } = await Promise.all([a.e(210034), a.e(90648)]).then(
+                                                    a.bind(a, 776779),
+                                                );
                                                 return (t) => (0, o.jsx)(e, { ...t });
                                             },
                                             {

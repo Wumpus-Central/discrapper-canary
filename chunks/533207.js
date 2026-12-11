@@ -1,30 +1,30 @@
-var r = i(477900);
-i(582128);
-var e = i(192308),
-    l = i(729937),
-    a = i(981616),
-    u = i(285933),
-    o = i(227005);
-i.d(
-    n,
+var i = n(477900);
+n(582128);
+var r = n(192308),
+    a = n(729937),
+    s = n(981616),
+    l = n(285933),
+    o = n(227005);
+n.d(
+    t,
     {},
     {
-        A: async function (t, n, c) {
-            let { hasSpotifyAccount: d, activity: s, user: f } = t;
-            if ((0, o.A)(d) && null != s && null != s.sync_id) {
-                await (0, a.dM)();
+        A: async function (e, t, d) {
+            let { hasSpotifyAccount: c, activity: u, user: _ } = e;
+            if ((0, o.A)(c) && null != u && null != u.sync_id) {
+                await (0, s.dM)();
                 try {
-                    await (0, a.G8)();
-                } catch (t) {
+                    await (0, s.G8)();
+                } catch (e) {
                     throw (
-                        (0, e.mM)(async () => {
-                            let { default: t } = await Promise.all([i.e(173547), i.e(503371)]).then(i.bind(i, 990726));
-                            return (n) => (0, r.jsx)(t, { ...n });
+                        (0, r.mM)(async () => {
+                            let { default: e } = await n.e(503371).then(n.bind(n, 990726));
+                            return (t) => (0, i.jsx)(e, { ...t });
                         }),
-                        t
+                        e
                     );
                 }
-                (l.OH(s, f.id), (0, u.A)(n, f, s, c));
+                (a.OH(u, _.id), (0, l.A)(t, _, u, d));
             }
         },
     },

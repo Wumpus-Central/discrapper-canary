@@ -22,9 +22,7 @@ n.d(
                 } = e;
                 (0, r.mM)(
                     async () => {
-                        let { Modal: e } = await Promise.all([n.e(454048), n.e(304823), n.e(223976)]).then(
-                            n.bind(n, 732955),
-                        );
+                        let { Modal: e } = await Promise.all([n.e(304823), n.e(223976)]).then(n.bind(n, 732955));
                         return function (n) {
                             let r = [];
                             return (

@@ -10,7 +10,7 @@ n.d(
             r.h.dispatch({ type: "ACTIVITY_SYNC", activity: e, userId: t });
         },
         ZH: function (e, t) {
-            n.e(61129)
+            Promise.resolve()
                 .then(n.bind(n, 981616))
                 .then((n) => {
                     let { getSpotifyMetadataFromActivity: i } = n;

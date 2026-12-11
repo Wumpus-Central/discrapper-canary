@@ -2,48 +2,48 @@ function n(e, t) {
     var n = e.length;
     for (e.push(t); 0 < n;) {
         var r = (n - 1) >>> 1,
-            a = e[r];
-        if (0 < o(a, t)) ((e[r] = t), (e[n] = a), (n = r));
+            i = e[r];
+        if (0 < a(i, t)) ((e[r] = t), (e[n] = i), (n = r));
         else break;
     }
 }
 function r(e) {
     return 0 === e.length ? null : e[0];
 }
-function a(e) {
+function i(e) {
     if (0 === e.length) return null;
     var t = e[0],
         n = e.pop();
     if (n !== t) {
         e[0] = n;
-        for (var r = 0, a = e.length, i = a >>> 1; r < i;) {
+        for (var r = 0, i = e.length, o = i >>> 1; r < o;) {
             var u = 2 * (r + 1) - 1,
-                l = e[u],
-                s = u + 1,
-                c = e[s];
-            if (0 > o(l, n))
-                s < a && 0 > o(c, l) ? ((e[r] = c), (e[s] = n), (r = s)) : ((e[r] = l), (e[u] = n), (r = u));
-            else if (s < a && 0 > o(c, n)) ((e[r] = c), (e[s] = n), (r = s));
+                s = e[u],
+                l = u + 1,
+                c = e[l];
+            if (0 > a(s, n))
+                l < i && 0 > a(c, s) ? ((e[r] = c), (e[l] = n), (r = l)) : ((e[r] = s), (e[u] = n), (r = u));
+            else if (l < i && 0 > a(c, n)) ((e[r] = c), (e[l] = n), (r = l));
             else break;
         }
     }
     return t;
 }
-function o(e, t) {
+function a(e, t) {
     var n = e.sortIndex - t.sortIndex;
     return 0 !== n ? n : e.id - t.id;
 }
 if (((t.unstable_now = void 0), "object" == typeof performance && "function" == typeof performance.now)) {
-    var i,
+    var o,
         u = performance;
     t.unstable_now = function () {
         return u.now();
     };
 } else {
-    var l = Date,
-        s = l.now();
+    var s = Date,
+        l = s.now();
     t.unstable_now = function () {
-        return l.now() - s;
+        return s.now() - l;
     };
 }
 var c = [],
@@ -51,92 +51,92 @@ var c = [],
     d = 1,
     h = null,
     p = 3,
-    y = !1,
     m = !1,
+    y = !1,
     v = !1,
     g = !1,
     b = "function" == typeof setTimeout ? setTimeout : null,
-    w = "function" == typeof clearTimeout ? clearTimeout : null,
-    _ = "u" > typeof setImmediate ? setImmediate : null;
+    _ = "function" == typeof clearTimeout ? clearTimeout : null,
+    w = "u" > typeof setImmediate ? setImmediate : null;
 function k(e) {
     for (var t = r(f); null !== t;) {
-        if (null === t.callback) a(f);
-        else if (t.startTime <= e) (a(f), (t.sortIndex = t.expirationTime), n(c, t));
+        if (null === t.callback) i(f);
+        else if (t.startTime <= e) (i(f), (t.sortIndex = t.expirationTime), n(c, t));
         else break;
         t = r(f);
     }
 }
 function x(e) {
-    if (((v = !1), k(e), !m))
-        if (null !== r(c)) ((m = !0), S || ((S = !0), i()));
+    if (((v = !1), k(e), !y))
+        if (null !== r(c)) ((y = !0), S || ((S = !0), o()));
         else {
             var t = r(f);
-            null !== t && P(x, t.startTime - e);
+            null !== t && j(x, t.startTime - e);
         }
 }
 var S = !1,
     O = -1,
     E = 5,
     T = -1;
-function C() {
+function A() {
     return !!g || !(t.unstable_now() - T < E);
 }
-function R() {
+function P() {
     if (((g = !1), S)) {
         var e = t.unstable_now();
         T = e;
         var n = !0;
         try {
             r: {
-                ((m = !1), v && ((v = !1), w(O), (O = -1)), (y = !0));
-                var o = p;
+                ((y = !1), v && ((v = !1), _(O), (O = -1)), (m = !0));
+                var a = p;
                 try {
-                    a: {
-                        for (k(e), h = r(c); null !== h && !(h.expirationTime > e && C());) {
+                    i: {
+                        for (k(e), h = r(c); null !== h && !(h.expirationTime > e && A());) {
                             var u = h.callback;
                             if ("function" == typeof u) {
                                 ((h.callback = null), (p = h.priorityLevel));
-                                var l = u(h.expirationTime <= e);
-                                if (((e = t.unstable_now()), "function" == typeof l)) {
-                                    ((h.callback = l), k(e), (n = !0));
-                                    break a;
+                                var s = u(h.expirationTime <= e);
+                                if (((e = t.unstable_now()), "function" == typeof s)) {
+                                    ((h.callback = s), k(e), (n = !0));
+                                    break i;
                                 }
-                                (h === r(c) && a(c), k(e));
-                            } else a(c);
+                                (h === r(c) && i(c), k(e));
+                            } else i(c);
                             h = r(c);
                         }
                         if (null !== h) n = !0;
                         else {
-                            var s = r(f);
-                            (null !== s && P(x, s.startTime - e), (n = !1));
+                            var l = r(f);
+                            (null !== l && j(x, l.startTime - e), (n = !1));
                         }
                     }
                     break r;
                 } finally {
-                    ((h = null), (p = o), (y = !1));
+                    ((h = null), (p = a), (m = !1));
                 }
             }
         } finally {
-            n ? i() : (S = !1);
+            n ? o() : (S = !1);
         }
     }
 }
-if ("function" == typeof _)
-    i = function () {
-        _(R);
+if ("function" == typeof w)
+    o = function () {
+        w(P);
     };
 else if ("u" > typeof MessageChannel) {
-    var A = new MessageChannel(),
-        M = A.port2;
-    ((A.port1.onmessage = R),
-        (i = function () {
-            M.postMessage(null);
+    var C = new MessageChannel(),
+        R = C.port2;
+    ((C.port1.onmessage = P),
+        (o = function () {
+            R.postMessage(null);
         }));
 } else
-    i = function () {
-        b(R, 0);
+    o = function () {
+        b(P, 0);
     };
-function P(e, n) {
+function j(e, n) {
     O = b(function () {
         e(t.unstable_now());
     }, n);
@@ -200,38 +200,38 @@ function P(e, n) {
             p = n;
         }
     }),
-    (t.unstable_scheduleCallback = function (e, a, o) {
+    (t.unstable_scheduleCallback = function (e, i, a) {
         var u = t.unstable_now();
         switch (
-            ((o = "object" == typeof o && null !== o && "number" == typeof (o = o.delay) && 0 < o ? u + o : u), e)
+            ((a = "object" == typeof a && null !== a && "number" == typeof (a = a.delay) && 0 < a ? u + a : u), e)
         ) {
             case 1:
-                var l = -1;
+                var s = -1;
                 break;
             case 2:
-                l = 250;
+                s = 250;
                 break;
             case 5:
-                l = 0x3fffffff;
+                s = 0x3fffffff;
                 break;
             case 4:
-                l = 1e4;
+                s = 1e4;
                 break;
             default:
-                l = 5e3;
+                s = 5e3;
         }
         return (
-            (l = o + l),
-            (e = { id: d++, callback: a, priorityLevel: e, startTime: o, expirationTime: l, sortIndex: -1 }),
-            o > u
-                ? ((e.sortIndex = o),
+            (s = a + s),
+            (e = { id: d++, callback: i, priorityLevel: e, startTime: a, expirationTime: s, sortIndex: -1 }),
+            a > u
+                ? ((e.sortIndex = a),
                   n(f, e),
-                  null === r(c) && e === r(f) && (v ? (w(O), (O = -1)) : (v = !0), P(x, o - u)))
-                : ((e.sortIndex = l), n(c, e), m || y || ((m = !0), S || ((S = !0), i()))),
+                  null === r(c) && e === r(f) && (v ? (_(O), (O = -1)) : (v = !0), j(x, a - u)))
+                : ((e.sortIndex = s), n(c, e), y || m || ((y = !0), S || ((S = !0), o()))),
             e
         );
     }),
-    (t.unstable_shouldYield = C),
+    (t.unstable_shouldYield = A),
     (t.unstable_wrapCallback = function (e) {
         var t = p;
         return function () {

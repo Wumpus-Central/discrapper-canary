@@ -1,0 +1,82 @@
+.blockedUsersContainer_CWLnwx {
+    display: flex;
+    flex-direction: row;
+    justify-content: center
+}
+
+.form_CWLnwx {
+    align-self: stretch
+}
+
+.formItem_CWLnwx {
+    width: 100%
+}
+
+.channelSelectionFormItem_CWLnwx,
+.formItem_CWLnwx {
+    margin-top: var(--space-24)
+}
+
+.buttonsContainer_CWLnwx {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%
+}
+
+.speakerHint_CWLnwx {
+    margin-top: var(--space-8)
+}
+
+.itemIcon_CWLnwx {
+    color: var(--interactive-text-default);
+    flex-shrink: 0
+}
+
+.channelName_CWLnwx {
+    color: var(--text-strong);
+    font-weight: var(--font-weight-bold)
+}
+
+.channelSelection_CWLnwx {
+    margin: var(--space-8) 0 var(--space-24)
+}
+
+.label_CWLnwx {
+    font-weight: var(--font-weight-semibold);
+    margin: var(--space-24) 0 var(--space-8);
+    text-transform: none
+}
+
+.warning_CWLnwx {
+    margin-bottom: var(--space-8)
+}
+
+.notificationToggle_CWLnwx {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: var(--space-8)
+}
+
+.tooltipIcon_CWLnwx {
+    color: var(--interactive-text-active);
+    margin-inline-start: var(--space-4)
+}
+
+.pill_CWLnwx {
+    background-color: var(--brand-500);
+    border-radius: var(--radius-xs);
+    color: var(--white);
+    display: flex;
+    font-weight: var(--font-weight-semibold);
+    margin-inline-start: var(--space-8);
+    padding: 2px 4px;
+    text-transform: uppercase
+}
+
+.ageVerificationNotice_CWLnwx {
+    margin-top: var(--space-16)
+}
+
+/*# sourceMappingURL=d068e50d2783ddf8.css.map*/

@@ -15,12 +15,9 @@ n.d(
                       let a = null;
                       (0, r.mM)(
                           async () => {
-                              let { default: e } = await Promise.all([
-                                  n.e(159244),
-                                  n.e(621624),
-                                  n.e(499941),
-                                  n.e(625460),
-                              ]).then(n.bind(n, 258655));
+                              let { default: e } = await Promise.all([n.e(159244), n.e(499941), n.e(625460)]).then(
+                                  n.bind(n, 258655),
+                              );
                               return (n) =>
                                   (0, i.jsx)(e, {
                                       ...n,

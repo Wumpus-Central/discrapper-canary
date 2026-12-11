@@ -766,7 +766,7 @@ function e1(e) {
     );
 }
 var e2 = n(140659);
-function e8(e) {
+function e3(e) {
     let {
             webhooks: t,
             selectableWebhookChannels: n,
@@ -876,7 +876,7 @@ function e8(e) {
         }),
     });
 }
-var e3 = n(710135);
+var e8 = n(710135);
 function e5(e) {
     let { application: t, guild: n, integration: i, ...s } = e,
         a = (0, w.iD)(n.id, t.id);
@@ -936,7 +936,7 @@ function e6(e) {
                 eg(d, u)
                     ? (0, l.jsx)(eR, { guild: t, applicationIntegration: n })
                     : (0, l.jsx)(E.Z, {
-                          className: e3.aM,
+                          className: e8.aM,
                           editable: !0,
                           children: (0, l.jsx)(I.E, {
                               color: "text-muted",
@@ -954,12 +954,12 @@ function e6(e) {
                 details: f,
                 isHeader: !0,
             }),
-            d?.description != null ? (0, l.jsx)(eo.A, { userBio: d.description, className: e3.ux }) : null,
+            d?.description != null ? (0, l.jsx)(eo.A, { userBio: d.description, className: e8.ux }) : null,
             h ? (0, l.jsx)(ea, { application: d, canNavigate: c, guildId: t.id, hasCommandsScope: eh(u) }) : null,
-            (0, l.jsx)(T.c, { className: e3.zN }),
+            (0, l.jsx)(T.c, { className: e8.zN }),
             null != d.bot
                 ? (0, l.jsxs)("div", {
-                      className: e3.uW,
+                      className: e8.uW,
                       children: [
                           (0, l.jsx)(W, {
                               icon: (0, l.jsx)(y.RobotIcon, { size: "xs", color: "currentColor" }),
@@ -970,14 +970,14 @@ function e6(e) {
                   })
                 : null,
             (0, l.jsxs)("div", {
-                className: e3.uW,
+                className: e8.uW,
                 children: [
                     (0, l.jsx)(W, {
                         icon: (0, l.jsx)(S.WebhookIcon, { size: "md", color: "currentColor" }),
                         title: X.intl.string(X.t["t9ZX/I"]),
                     }),
                     m.length > 0
-                        ? (0, l.jsx)(e8, {
+                        ? (0, l.jsx)(e3, {
                               webhooks: m,
                               editedWebhook: a,
                               selectableWebhookChannels: i,
@@ -985,7 +985,7 @@ function e6(e) {
                               canNavigate: c,
                           })
                         : (0, l.jsx)(E.Z, {
-                              className: e3.aM,
+                              className: e8.aM,
                               editable: !0,
                               children: (0, l.jsx)(I.E, {
                                   color: "text-muted",
@@ -995,9 +995,9 @@ function e6(e) {
                           }),
                 ],
             }),
-            (0, l.jsx)(T.c, { className: e3.zN }),
+            (0, l.jsx)(T.c, { className: e8.zN }),
             (0, l.jsxs)(g.A, {
-                className: e3.uW,
+                className: e8.uW,
                 justify: g.A.Justify.BETWEEN,
                 align: g.A.Align.CENTER,
                 children: [
@@ -1034,7 +1034,7 @@ var e4 = n(536637),
         (i[(i.FOURTEEN_DAYS = 14)] = "FOURTEEN_DAYS"),
         (i[(i.THIRTY_DAYS = 30)] = "THIRTY_DAYS"),
         i),
-    tn = n(125744),
+    tn = n(903363),
     ti = n(139033),
     tl = n(408278),
     ts = n(663417),
@@ -1530,7 +1530,7 @@ function tj(e) {
             }),
             (0, l.jsx)(T.c, { className: tf.zN }),
             i.length > 0
-                ? (0, l.jsx)(e8, {
+                ? (0, l.jsx)(e3, {
                       webhooks: i,
                       editedWebhook: s,
                       selectableWebhookChannels: a,
@@ -1812,8 +1812,8 @@ var tH = n(881636),
     t0 = n(417869),
     t1 = n(91871),
     t2 = n.n(t1),
-    t8 = n(381616),
-    t3 = n(488995),
+    t3 = n(381616),
+    t8 = n(488995),
     t5 = n(258576),
     t6 = n(638594);
 function t7(e) {
@@ -1943,9 +1943,9 @@ function t4(e) {
             );
         }, [G, Q]),
         ef = (0, o.bG)(
-            [t8.A],
+            [t3.A],
             () => {
-                if (null != _) return eb.find((e) => t8.A.canShowOverviewTooltip(_.id, e.integration.id));
+                if (null != _) return eb.find((e) => t3.A.canShowOverviewTooltip(_.id, e.integration.id));
             },
             [eb, _],
         ),
@@ -2055,7 +2055,7 @@ function t4(e) {
                         children: X.intl.format(X.t.snvKU3, {
                             handleGoToAppDirectory: function () {
                                 ((0, tZ.transitionToGlobalDiscovery)({
-                                    tab: t3.GlobalDiscoveryTab.APPS,
+                                    tab: t8.GlobalDiscoveryTab.APPS,
                                     newSessionState: {
                                         entrypoint: { name: tJ.sW.GUILD_INTEGRATION_SETTINGS },
                                         guildId: n,
@@ -2308,7 +2308,7 @@ function nt(e) {
                                   onClick: A,
                               }),
                           }),
-                          (0, l.jsx)(e8, {
+                          (0, l.jsx)(e3, {
                               webhooks: a,
                               editedWebhook: r,
                               selectableWebhookChannels: o,

@@ -568,8 +568,8 @@ var eJ = n(284009),
     e2 = n(9842),
     e3 = n(69282),
     e4 = n(976860),
-    e7 = n(253932),
-    e5 = n(734057),
+    e5 = n(253932),
+    e7 = n(734057),
     e8 = n(580745),
     e6 = n(521427),
     e9 = n(375901),
@@ -669,7 +669,7 @@ let tb = function (e, t, n) {
                     r = n.metaKey && !(n.altKey || n.ctrlKey || n.shiftKey),
                     o = n.shiftKey && !(n.altKey || n.ctrlKey || n.metaKey),
                     c = ef.A.getMessage(t, e),
-                    d = e5.A.getChannel(t);
+                    d = e7.A.getChannel(t);
                 if (null == c || null == d) return;
                 let u = eu.default.getId();
                 switch (n.key.toLowerCase()) {
@@ -691,7 +691,7 @@ let tb = function (e, t, n) {
                         (i || o) &&
                             (function (e) {
                                 let t = null == e.guild_id || tf.A.canChatInGuild(e.guild_id),
-                                    n = e7.jW.getSetting(),
+                                    n = e5.jW.getSetting(),
                                     { disableReactionCreates: l } = (0, tS.A)({
                                         channel: e,
                                         canChat: t,
@@ -723,7 +723,7 @@ let tb = function (e, t, n) {
                     case "t":
                         if (i && (0, tm.D1)(d, c)) (n.preventDefault(), (0, tg.Tv)(d, c, "Message Shortcut"));
                         else if (c.hasFlag(ei.pr7.HAS_THREAD)) {
-                            let e = e5.A.getChannel(el.default.castMessageIdAsChannelId(c.id));
+                            let e = e7.A.getChannel(el.default.castMessageIdAsChannelId(c.id));
                             null != e && (i || o) && (n.preventDefault(), (0, tg.JA)(e, o));
                         }
                         break;
@@ -772,8 +772,8 @@ var t_ = n(754459),
     t2 = n(649963),
     t3 = n(815807),
     t4 = n(429433),
-    t7 = n(738125),
-    t5 = n(85109),
+    t5 = n(738125),
+    t7 = n(85109),
     t8 = n(71393),
     t6 = n(129230),
     t9 = n(690521),
@@ -942,8 +942,8 @@ function ng(e) {
                 m = (0, tm.Id)(t),
                 g = (0, tm.s5)(t),
                 { firstMessage: p } = (0, u.bG)([tY.A], () => tY.A.getMessage(t.id), [t.id]),
-                A = e7.jW.useSetting(),
-                f = e7.Q_.useSetting(),
+                A = e5.jW.useSetting(),
+                f = e5.Q_.useSetting(),
                 C = (0, u.bG)([tf.A], () => null == t.guild_id || tf.A.canChatInGuild(t.guild_id), [t]),
                 {
                     canManageMessages: E,
@@ -993,9 +993,9 @@ function ng(e) {
                 U = (0, tc.m)(n),
                 G = (0, e6.kn)(n, t, "MessageHoverBar"),
                 w = n.hasFlag(ei.pr7.IS_GUILD_OFFICIAL),
-                { isMessageBookmark: F, isMessageReminder: H } = (0, u.cf)([t5.A], () => ({
-                    isMessageBookmark: t5.A.isMessageBookmarked(t.id, n.id),
-                    isMessageReminder: t5.A.isMessageReminder(t.id, n.id),
+                { isMessageBookmark: F, isMessageReminder: H } = (0, u.cf)([t7.A], () => ({
+                    isMessageBookmark: t7.A.isMessageBookmarked(t.id, n.id),
+                    isMessageReminder: t7.A.isMessageReminder(t.id, n.id),
                 })),
                 B = (0, tD.A)(a),
                 K = (0, u.bG)([j.Ay], () => j.Ay.keyboardModeEnabled);
@@ -1102,7 +1102,7 @@ function ng(e) {
                                             var e;
                                             return y
                                                 ? void (0, nl.x)({ channelId: t.id, messageId: n.id, displayToast: !0 })
-                                                : ((e = t7.r.MESSAGE_TOOLBAR),
+                                                : ((e = t5.r.MESSAGE_TOOLBAR),
                                                   void (0, nl.Y)({
                                                       channelId: t.id,
                                                       messageId: n.id,
@@ -1718,8 +1718,8 @@ function n$(e) {
         { onFocus: A, ...f } = (0, d.rm)(e.id ?? ""),
         { isFocused: C, handleFocus: E, handleBlur: x } = (0, tr.G8)(A),
         { popouts: I, selected: S, setPopout: y } = (0, t_.A)(n.id, nW.Fd),
-        b = e7.hD.useSetting(),
-        _ = e7.rs.useSetting(),
+        b = e5.hD.useSetting(),
+        _ = e5.rs.useSetting(),
         v = (0, u.bG)([e2.A], () => e2.A.getMessageByReference(p)),
         T = (0, e0.S)((n.editedTimestamp ?? n.timestamp).valueOf()),
         {
@@ -1838,8 +1838,8 @@ let nZ = r.memo(function (e) {
     eX()(i.type !== ei.lAJ.THREAD_STARTER_MESSAGE, "Message must not be a thread starter message");
     let I = ei.sl8.has(i.type) ? i.messageReference : void 0,
         { onFocus: S, ...y } = (0, d.rm)(e.id ?? ""),
-        b = e7.hD.useSetting(),
-        _ = e7.rs.useSetting(),
+        b = e5.hD.useSetting(),
+        _ = e5.rs.useSetting(),
         v = (0, u.bG)([e2.A], () => e2.A.getMessageByReference(I)),
         { popouts: T, selected: N, setPopout: M } = (0, t_.A)(i.id, nW.Fd),
         R = (0, tr.VL)(i, o, M),
@@ -1868,8 +1868,8 @@ let nZ = r.memo(function (e) {
         q = N || V || (z && U),
         $ = q || O,
         Z = (0, u.bG)(
-            [e5.A],
-            () => i.hasFlag(ei.pr7.HAS_THREAD) && e5.A.getChannel(el.default.castMessageIdAsChannelId(i.id)),
+            [e7.A],
+            () => i.hasFlag(ei.pr7.HAS_THREAD) && e7.A.getChannel(el.default.castMessageIdAsChannelId(i.id)),
         ),
         J = i.isFirstMessageInForumPost(o),
         X = (0, e0.S)((i.editedTimestamp ?? i.timestamp).valueOf()),
@@ -2154,8 +2154,8 @@ let n4 = r.memo(function (e) {
         ],
     });
 });
-var n7 = n(114212),
-    n5 = n(687966),
+var n5 = n(114212),
+    n7 = n(687966),
     n8 = n(696451),
     n6 = n(427262),
     n9 = n(447215);
@@ -2198,7 +2198,7 @@ let le = r.memo(function (e) {
             compact: i,
             unreadId: s,
             collapsedText: t,
-            icon: (0, a.jsx)(n5.GameControllerIcon, { size: "md", color: "currentColor", className: n2.Q6 }),
+            icon: (0, a.jsx)(n7.GameControllerIcon, { size: "md", color: "currentColor", className: n2.Q6 }),
         })
     );
 });
@@ -2220,9 +2220,9 @@ function ls(e) {
 }
 let la = (0, a.jsxs)(a.Fragment, {
     children: [
-        (0, a.jsx)(n7.A, { messages: 4, groupSpacing: 16, className: li.Xb }),
-        (0, a.jsx)(n7.A, { messages: 2, groupSpacing: 16, className: li.Xb }),
-        (0, a.jsx)(n7.A, { messages: 3, groupSpacing: 16, className: li.Xb }),
+        (0, a.jsx)(n5.A, { messages: 4, groupSpacing: 16, className: li.Xb }),
+        (0, a.jsx)(n5.A, { messages: 2, groupSpacing: 16, className: li.Xb }),
+        (0, a.jsx)(n5.A, { messages: 3, groupSpacing: 16, className: li.Xb }),
     ],
 });
 function lr(e) {
@@ -2814,7 +2814,7 @@ function lO(e) {
             size: lN._3.SIZE_32,
         }),
         { content: o } = (0, tv.A)(n, lP),
-        c = e7.PZ.useSetting(),
+        c = e5.PZ.useSetting(),
         d = r.useMemo(() => (0, en.mk)(n.timestamp, !0, c), [n.timestamp, c]);
     return (0, a.jsxs)("div", {
         className: lk.QS,
@@ -3114,13 +3114,13 @@ function l4(e) {
             className: l3.i,
             style: { height: i },
             children: n.map((n, l) =>
-                (0, a.jsx)(n7.A, { groupSpacing: s, compact: t, messages: n, attachmentSpecs: e[l] }, l),
+                (0, a.jsx)(n5.A, { groupSpacing: s, compact: t, messages: n, attachmentSpecs: e[l] }, l),
             ),
         });
     }, [t, n, l, i, s]);
 }
-var l7 = n(830178),
-    l5 = n(116903),
+var l5 = n(830178),
+    l7 = n(116903),
     l8 = n(621466),
     l6 = n(315710),
     l9 = n(951001),
@@ -4046,7 +4046,7 @@ function iD(e) {
 }
 var ik = n(495273),
     iL = n(885071),
-    iP = n(176781),
+    iP = n(399162),
     iO = n(314307),
     iU = n(463930),
     iG = n(442433),
@@ -4076,8 +4076,8 @@ function iV(e) {
                 n.e(715038),
                 n.e(624198),
                 n.e(144472),
-                n.e(242204),
                 n.e(823427),
+                n.e(242204),
                 n.e(343116),
                 n.e(70515),
                 n.e(666939),
@@ -4188,8 +4188,8 @@ function i4(e) {
         ],
     });
 }
-var i7 = n(289873),
-    i5 = n(682163),
+var i5 = n(289873),
+    i7 = n(682163),
     i8 = n(513461),
     i6 = n(654265),
     i9 = n(561446),
@@ -4207,7 +4207,7 @@ function st(e) {
                         (0, a.jsxs)("div", {
                             className: se.yB,
                             children: [
-                                (0, a.jsx)(i5.Ay, { guild: n, active: !0, size: i5.Ay.Sizes.SMOL, className: se.$f }),
+                                (0, a.jsx)(i7.Ay, { guild: n, active: !0, size: i7.Ay.Sizes.SMOL, className: se.$f }),
                                 (0, a.jsx)(eG.D, {
                                     variant: "heading-xs/semibold",
                                     color: "text-strong",
@@ -4266,7 +4266,7 @@ function sn(e) {
                       ],
                   })
                 : n
-                  ? (0, a.jsx)(i7.y, {})
+                  ? (0, a.jsx)(i5.y, {})
                   : null,
     });
 }
@@ -4695,8 +4695,8 @@ var sY = n(260498),
     s2 = n(733110),
     s3 = n(543465),
     s4 = n(308528),
-    s7 = n(928658),
-    s5 = n(978914),
+    s5 = n(928658),
+    s7 = n(978914),
     s8 = n(977347);
 function s6(e) {
     let { channel: t, user: n } = e,
@@ -4715,7 +4715,7 @@ function s6(e) {
                 a = !0 === (0, sQ.A)(n ? (s?.id ?? t) : null, n),
                 r = n ? !a : i,
                 o = (0, s8.D)(e.id, t),
-                { message: c, loaded: d, error: h } = (0, s5.I)(e, { enabled: r }),
+                { message: c, loaded: d, error: h } = (0, s7.I)(e, { enabled: r }),
                 m = o ?? (c?.author?.id === t ? c : null);
             return { message: m, isReportable: r, isLoaded: null != m || d || h };
         })(t, n.id, l),
@@ -4724,7 +4724,7 @@ function s6(e) {
         h = !ni.Fr && !d,
         m = r.useCallback(() => {
             null != i &&
-                (0, s7.b8)(i, () => {
+                (0, s5.b8)(i, () => {
                     s4.A.closePrivateChannel(t.id, h);
                 });
         }, [t.id, i, h]);
@@ -4878,7 +4878,7 @@ function ac(e) {
                   (0, a.jsx)(ai.A, {
                       guilds: d,
                       maxGuilds: 3,
-                      size: i ? i5.Ay.Sizes.SMOL : i5.Ay.Sizes.SMALLER,
+                      size: i ? i7.Ay.Sizes.SMOL : i7.Ay.Sizes.SMALLER,
                       hideOverflowCount: !0,
                   }),
                   (0, a.jsx)(ev.E, {
@@ -5270,8 +5270,8 @@ function az(e) {
 var aW = n(201001);
 function aq(e) {
     let { threadId: t } = e,
-        n = (0, aw.bG)([e5.A], () => e5.A.getChannel(t)),
-        l = (0, aw.bG)([e5.A], () => e5.A.getChannel(n?.parent_id)),
+        n = (0, aw.bG)([e7.A], () => e7.A.getChannel(t)),
+        l = (0, aw.bG)([e7.A], () => e7.A.getChannel(n?.parent_id)),
         i = r.useCallback(() => {
             null != n &&
                 null != l &&
@@ -5377,8 +5377,8 @@ let a2 = r.memo(function (e) {
 });
 var a3 = n(367790),
     a4 = n(30492),
-    a7 = n(226698),
-    a5 = n(374710),
+    a5 = n(226698),
+    a7 = n(374710),
     a8 = n(715757),
     a6 = n(390897),
     a9 = n(862482),
@@ -5495,8 +5495,8 @@ function rm(e) {
                     s = (0, u.bG)([tC.A], () => null != n && null != l && (0, rl.Kd)(n, l, [tC.A])),
                     { messageReference: r } = t,
                     o = (0, u.bG)([ef.A], () => (null != r ? ef.A.getMessage(r.channel_id, r.message_id) : null)),
-                    c = (0, u.bG)([e5.A], () => (null != o ? e5.A.getChannel(o.channel_id) : null)),
-                    d = (0, u.bG)([e5.A], () => e5.A.getChannel(i.id)?.isArchivedThread() ?? !1);
+                    c = (0, u.bG)([e7.A], () => (null != o ? e7.A.getChannel(o.channel_id) : null)),
+                    d = (0, u.bG)([e7.A], () => e7.A.getChannel(i.id)?.isArchivedThread() ?? !1);
                 if (!s) return null;
                 let h = null == o ? eO.intl.string(ra.default["0IZbwC"]) : eO.intl.string(ra.default.Uj6oD4),
                     m = null == o,
@@ -5564,11 +5564,11 @@ var rp = n(152007),
 function ry(e) {
     let { channel: t } = e,
         l = t.isArchivedThread(),
-        i = (0, a5.uW)(t),
+        i = (0, a7.uW)(t),
         [s, o] = r.useState(!1);
     function c() {
         (o(!0),
-            a7.A.resolveFlag(t.id).then(() => {
+            a5.A.resolveFlag(t.id).then(() => {
                 o(!1);
             }));
     }
@@ -5609,12 +5609,12 @@ function rb(e) {
         [p, A] = r.useState(3),
         [f, C] = r.useState(!n),
         [E, x] = (0, aU.A)(!1, 2e3),
-        I = (0, u.bG)([e5.A], () => e5.A.getChannel(t), [t]),
+        I = (0, u.bG)([e7.A], () => e7.A.getChannel(t), [t]),
         { firstMessage: S } = (0, rC.OA)(I),
         y = (0, u.bG)([rp.A], () => rp.A.hasJoined(t)),
         { disableReactionUpdates: _, disableReactionCreates: v, isLurking: j, isPendingMember: T } = (0, aZ.A)(I),
         N = (0, a8.W1)(I),
-        M = (0, u.bG)([e5.A], () => e5.A.getChannel(i)),
+        M = (0, u.bG)([e7.A], () => e7.A.getChannel(i)),
         R = (0, rf.Ck)(M),
         D = (0, u.bG)([aG.A], () => aG.A.shouldDisplayPrompt(t) && !0 === n, [t, n]),
         k = r.useCallback(
@@ -6273,8 +6273,8 @@ function r2(e) {
 }
 var r3 = n(383233),
     r4 = n(309010),
-    r7 = n(675171),
-    r5 = n(806621),
+    r5 = n(675171),
+    r7 = n(806621),
     r8 = n(636922),
     r6 = n(857740);
 let r9 = r.memo(function (e) {
@@ -6581,7 +6581,7 @@ function oA(e) {
                 a = r.useCallback(() => {
                     n.hasMoreAfter || eC._.dispatchToLastSubscribed(ei.jej.TEXTAREA_FOCUS);
                 }, [n.hasMoreAfter]),
-                o = (0, l5.Ay)({
+                o = (0, l7.Ay)({
                     id: e9.D,
                     preserveFocusPosition: !1,
                     setFocus: s,
@@ -6633,14 +6633,14 @@ function oA(e) {
             function N() {
                 return A.isInitialized() || o.ready;
             }
-            let M = (0, r5.r)(s),
+            let M = (0, r7.r)(s),
                 R = m.some((e) => e.type === ei.TZK.FORUM_POST_ACTION_BAR),
                 D = (0, _.cI)(s),
                 k = (0, u.bG)([l$.A], () => l$.A.shouldShowTopicsBar() && !I),
                 L = (0, rW.l)(s.id),
                 P = (0, rK.j)(s.id, rV.Rx),
                 O = (0, iu.E)(s.id),
-                U = (0, r7.A)(),
+                U = (0, r5.A)(),
                 G = (function (e, t) {
                     if (e.isDM() && null != t)
                         if (t.type === iI._j.STRANGER_DANGER)
@@ -6667,7 +6667,7 @@ function oA(e) {
                         : null,
                 K = (0, iL.A)(s.id),
                 V = (0, a8.W1)(s);
-            ((t = e7.Sf.useSetting()),
+            ((t = e5.Sf.useSetting()),
                 (n = (0, aw.bG)([j.Ay], () => j.Ay.useReducedMotion)),
                 r.useEffect(() => {
                     function e(e) {
@@ -7024,7 +7024,7 @@ function oA(e) {
             ((Q.ref.current = e), (em.current = t), (ep.current = t));
         }),
         eE = (0, u.bG)([U.A], () => U.A.gradientPreset),
-        ex = e7.eh.useSetting().customUserThemeSettings,
+        ex = e5.eh.useSetting().customUserThemeSettings,
         eI = (0, lZ.V)(),
         eS = (0, lz.Q)(),
         ey = null != eE || (null != ex && !eI) || null != eS,
@@ -7139,8 +7139,8 @@ let of = r.memo(function (e) {
             renderSpoilers: f,
             keyboardModeEnabled: C,
         } = (function () {
-            let e = e7.hH.useSetting(),
-                t = e7.gs.useSetting(),
+            let e = e5.hH.useSetting(),
+                t = e5.gs.useSetting(),
                 {
                     messageGroupSpacing: n,
                     fontSize: l,
@@ -7443,7 +7443,7 @@ let of = r.memo(function (e) {
         b = (0, l1.A)(f, d);
     return (0, a.jsx)(lq.Bs.Provider, {
         value: b,
-        children: (0, a.jsx)(l7.t, {
+        children: (0, a.jsx)(l5.t, {
             children: (0, a.jsx)(oA, {
                 ...c,
                 messageGroupSpacing: g,

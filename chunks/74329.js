@@ -34,13 +34,9 @@ n.d(
                     (m?.(),
                         null != e &&
                             (0, l.mM)(async () => {
-                                let { default: t } = await Promise.all([
-                                    n.e(545666),
-                                    n.e(508702),
-                                    n.e(44561),
-                                    n.e(617171),
-                                    n.e(336828),
-                                ]).then(n.bind(n, 956215));
+                                let { default: t } = await Promise.all([n.e(617171), n.e(336828)]).then(
+                                    n.bind(n, 956215),
+                                );
                                 return (n) =>
                                     (0, i.jsx)(t, {
                                         stream: e,

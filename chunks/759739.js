@@ -19857,7 +19857,7 @@ let _h = (0, h.E2)(f.X.REGISTERED_GAMES_CURRENT_GAME_SETTING, {
         usePredicate: nR.Pi,
         buildLayout: () => [_p],
     });
-var _T = n(176781),
+var _T = n(399162),
     _x = n(341923),
     _I = n(419490),
     __ = n(572164),
@@ -22575,7 +22575,7 @@ let CS = (0, h.Tf)(f.X.ACCOUNT_INFO_PHONE_SETTING, {
             ? (0, re.mM)(
                   async () => {
                       let { default: e } = await Promise.all([
-                          n.e(590275),
+                          n.e(619213),
                           n.e(766806),
                           n.e(989545),
                           n.e(757786),
@@ -23235,7 +23235,7 @@ function va() {
                 (0, re.mM)(
                     async () => {
                         let { default: e } = await Promise.all([
-                            n.e(590275),
+                            n.e(619213),
                             n.e(766806),
                             n.e(989545),
                             n.e(757786),

@@ -1,0 +1,18 @@
+.list_IVM4wD {
+    list-style: decimal outside;
+    padding-inline-start: 1em
+}
+
+.list_IVM4wD>li::marker {
+    color: var(--text-muted)
+}
+
+.list_IVM4wD>li:first-child {
+    margin-bottom: var(--space-8)
+}
+
+.recordContainer_IVM4wD {
+    margin-top: var(--space-8)
+}
+
+/*# sourceMappingURL=8faa160df1260239.css.map*/

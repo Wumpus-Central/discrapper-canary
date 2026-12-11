@@ -97,7 +97,7 @@ function x(e) {
                               : i.type === O.fg2.XBOX
                                 ? (0, a.mM)(async () => {
                                       let { default: t } = await Promise.all([
-                                          n.e(72338),
+                                          n.e(562255),
                                           n.e(648241),
                                           n.e(595429),
                                           n.e(370432),

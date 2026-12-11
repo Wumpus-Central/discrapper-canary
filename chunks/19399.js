@@ -26,8 +26,6 @@ n.d(
                             (e.onSubscriptionConfirmation?.(),
                                 (0, r.mM)(async () => {
                                     let { default: e } = await Promise.all([
-                                        n.e(454048),
-                                        n.e(257709),
                                         n.e(420912),
                                         n.e(896238),
                                         n.e(448549),

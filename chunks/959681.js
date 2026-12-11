@@ -56,13 +56,13 @@ class i extends n {
     }
 }
 class a extends n {
-    static #l = (this.type = "header");
+    static #f = (this.type = "header");
 }
 class o extends n {
-    static #l = (this.type = "loader");
+    static #f = (this.type = "loader");
 }
 class s extends i {
-    static #l = (this.type = "item");
+    static #f = (this.type = "item");
     filter(e, t, r) {
         if (r(this.textValue, this)) {
             let r = this.clone();
@@ -72,7 +72,7 @@ class s extends i {
     }
 }
 class l extends i {
-    static #l = (this.type = "section");
+    static #f = (this.type = "section");
     filter(e, t, r) {
         let n = super.filter(e, t, r);
         if (n && null !== n.lastChildKey) {

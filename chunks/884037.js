@@ -309,23 +309,9 @@ class ee extends n.PureComponent {
             ? this.props.onContextMenu(e, t)
             : (N.p5 || (0, T.q)("GIFPickerContextMenu")) &&
               (0, x.L3)(e, async () => {
-                  let { default: e } = await Promise.all([
-                      l.e(476662),
-                      l.e(447505),
-                      l.e(188259),
-                      l.e(253044),
-                      l.e(311913),
-                      l.e(799075),
-                      l.e(474172),
-                      l.e(363269),
-                      l.e(489218),
-                      l.e(55348),
-                      l.e(967288),
-                      l.e(912875),
-                      l.e(687142),
-                      l.e(973819),
-                      l.e(22282),
-                  ]).then(l.bind(l, 400017));
+                  let { default: e } = await Promise.all([l.e(687142), l.e(973819), l.e(22282)]).then(
+                      l.bind(l, 400017),
+                  );
                   return (l) => (0, s.jsx)(e, { ...l, gif: t });
               });
     };

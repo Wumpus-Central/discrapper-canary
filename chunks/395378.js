@@ -131,7 +131,7 @@ function p(e, t, n, i) {
         let { startMs: l, endMs: o } = I(i),
             { userIds: c, pLaughter: f, pShouting: S, rms: N, gridStartMs: O, chunkCount: R } = D(l, o),
             v = c.indexOf(n),
-            P = (0, a.p)(C, l, o),
+            P = (0, a.pY)(C, l, o),
             M = P.filter(b);
         null != O &&
             R > 0 &&

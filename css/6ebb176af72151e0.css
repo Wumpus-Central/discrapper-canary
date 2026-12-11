@@ -1,0 +1,145 @@
+.header_7dkpUR {
+    padding: 24px 16px 0
+}
+
+.channelPrompt_7dkpUR {
+    flex-grow: 0;
+    margin-bottom: 16px;
+    margin-top: 8px;
+    padding: 16px
+}
+
+.closeButton_7dkpUR {
+    inset-inline-end: 12px;
+    position: absolute;
+    top: 12px
+}
+
+.guildName_7dkpUR {
+    font-size: 14px;
+    line-height: 18px;
+    margin-top: 8px
+}
+
+.title_7dkpUR {
+    font-size: 24px;
+    font-weight: var(--font-weight-bold);
+    line-height: 30px
+}
+
+.subtitle_7dkpUR {
+    font-size: 16px;
+    line-height: 20px;
+    margin-top: 8px
+}
+
+.skipButton_7dkpUR {
+    color: var(--text-strong);
+    margin-inline-end: 16px
+}
+
+.container_cidbEB {
+    align-items: center;
+    background-color: var(--background-mod-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    margin-bottom: 8px;
+    padding: 0;
+    width: 100%
+}
+
+.container_cidbEB:hover {
+    background-color: var(--interactive-background-hover)
+}
+
+.keyboard-mode .container_cidbEB:focus {
+    background-color: var(--interactive-background-selected)
+}
+
+.container_cidbEB:active {
+    background-color: var(--interactive-background-active)
+}
+
+.icon_cidbEB {
+    filter: saturate(var(--saturation-factor, 1));
+    margin-block: var(--space-16) var(--space-16);
+    margin-inline: var(--space-16) var(--space-16)
+}
+
+.text_cidbEB {
+    font-weight: var(--font-weight-normal);
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.arrow_cidbEB {
+    margin-inline: auto 16px
+}
+
+.header_srE3KQ {
+    overflow: hidden;
+    padding: 24px 16px 0
+}
+
+.closeButton_srE3KQ {
+    inset-inline-end: 12px;
+    position: absolute;
+    top: 12px
+}
+
+.title_srE3KQ {
+    font-weight: var(--font-weight-bold)
+}
+
+.subtitle_srE3KQ,
+.title_srE3KQ {
+    text-align: center
+}
+
+.subtitle_srE3KQ {
+    margin-top: 8px
+}
+
+.optionsList_srE3KQ {
+    margin-top: 24px;
+    padding: 0 16px 8px
+}
+
+.backButton_srE3KQ {
+    color: var(--text-default);
+    height: 38px;
+    margin-inline-end: auto
+}
+
+.skip_srE3KQ {
+    margin-bottom: 16px;
+    margin-top: 18px;
+    text-align: center
+}
+
+.footer_srE3KQ {
+    height: 38px
+}
+
+.optionHeader_pldIE- {
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: 8px;
+    margin-top: 16px;
+    text-transform: none
+}
+
+.scroller_pldIE- {
+    height: 330px;
+    margin-block: 12px 0;
+    margin-inline-end: -8px;
+    margin-inline-start: -12px
+}
+
+.templatesList_pldIE- {
+    padding: 0 12px
+}
+
+/*# sourceMappingURL=6ebb176af72151e0.css.map*/

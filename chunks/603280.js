@@ -751,24 +751,24 @@ function e6() {
         ],
     });
 }
-var e9 = n(143129),
-    e8 = n(235986),
+var e8 = n(143129),
+    e9 = n(235986),
     te = n(653042);
 function tt(e) {
     let { description: t, icon: n, id: i, label: a, onChange: r, value: o } = e;
     return (0, l.jsxs)("div", {
         className: te.U,
         children: [
-            (0, l.jsxs)(e8.A, {
-                justify: e8.A.Justify.BETWEEN,
-                align: e8.A.Align.CENTER,
+            (0, l.jsxs)(e9.A, {
+                justify: e9.A.Justify.BETWEEN,
+                align: e9.A.Align.CENTER,
                 children: [
                     n,
-                    (0, l.jsx)(e8.A.Child, {
+                    (0, l.jsx)(e9.A.Child, {
                         grow: 1,
                         children: (0, l.jsx)(s.E, { variant: "body-md/semibold", children: a }),
                     }),
-                    null != r && null != o && (0, l.jsx)(e9.d, { id: i, checked: o, onChange: r }),
+                    null != r && null != o && (0, l.jsx)(e8.d, { id: i, checked: o, onChange: r }),
                 ],
             }),
             (0, l.jsx)(s.E, { variant: "body-xs/normal", color: "text-default", className: te.L, children: t }),
@@ -782,9 +782,9 @@ let ta = function (e) {
     let { className: t, icon: n, noticeText: i, buttonText: a, onClick: r, canSync: o } = e;
     return (0, l.jsx)(tl.Z, {
         className: p()(t, ti.N),
-        children: (0, l.jsxs)(e8.A, {
-            justify: e8.A.Justify.BETWEEN,
-            align: e8.A.Align.CENTER,
+        children: (0, l.jsxs)(e9.A, {
+            justify: e9.A.Justify.BETWEEN,
+            align: e9.A.Align.CENTER,
             children: [
                 (0, l.jsx)(n, { width: 20, height: 20, size: "custom", color: tn.A.unsafe_rawColors.YELLOW_300.css }),
                 (0, l.jsx)("div", {
@@ -973,9 +973,9 @@ function tc(e) {
                                         (0, y.mM)(async () => {
                                             let { default: e } = await Promise.all([
                                                 n.e(377476),
-                                                n.e(597622),
+                                                n.e(874899),
                                                 n.e(746309),
-                                                n.e(521332),
+                                                n.e(778799),
                                                 n.e(844780),
                                                 n.e(692513),
                                                 n.e(589916),
@@ -1099,7 +1099,7 @@ function tu(e) {
                                                     (0, y.mM)(async () => {
                                                         let { default: e } = await Promise.all([
                                                             n.e(377476),
-                                                            n.e(597622),
+                                                            n.e(874899),
                                                             n.e(746309),
                                                             n.e(844780),
                                                             n.e(692513),
@@ -1330,8 +1330,8 @@ var tR = n(371444),
     t3 = n(375499),
     t4 = n(770335),
     t6 = n(7584),
-    t9 = n(298737),
-    t8 = n(422844),
+    t8 = n(298737),
+    t9 = n(422844),
     ne = n(307301),
     nt = n(599119),
     nn = n(219504);
@@ -2022,7 +2022,7 @@ function nQ(e) {
         r = i.useCallback(
             (e) => {
                 let { closePopout: i } = e;
-                return (0, l.jsx)(t9.A, {
+                return (0, l.jsx)(t8.A, {
                     location: "channel_settings_name",
                     channel: n,
                     guildId: a,
@@ -2359,7 +2359,7 @@ class nY extends i.PureComponent {
             w =
                 e.type === eW.rbe.PRIVATE_THREAD && null != e.threadMetadata
                     ? (0, l.jsx)("div", {
-                          children: (0, l.jsx)(e9.d, {
+                          children: (0, l.jsx)(e8.d, {
                               label: eX.intl.string((0, t7.dU)(eX.t.s2rpNf, nF.default.dALxA1)),
                               description: eX.intl.string(eX.t.cSyXJk),
                               checked: e.threadMetadata.invitable,
@@ -2377,7 +2377,7 @@ class nY extends i.PureComponent {
                       onChange: this.handleChannelRestrictionChange,
                   })
                 : m
-                  ? (0, l.jsx)(e9.d, {
+                  ? (0, l.jsx)(e8.d, {
                         label: eX.intl.string(eX.t.TvUHTb),
                         description: eX.intl.string(eX.t.ddWXHa),
                         onChange: this.handleThreadSpoilerChange,
@@ -2394,7 +2394,7 @@ class nY extends i.PureComponent {
                     ? (0, l.jsxs)(tB.B, {
                           gap: 4,
                           children: [
-                              (0, l.jsx)(e9.d, {
+                              (0, l.jsx)(e8.d, {
                                   label: eX.intl.string(eX.t.Au2b7m),
                                   description: eX.intl.format(eX.t.tI7KNX, {
                                       documentationLink: eB.A.getArticleURL(eW.MVz.ANNOUNCEMENT_CHANNELS),
@@ -2422,7 +2422,7 @@ class nY extends i.PureComponent {
                       })
                     : null,
             D = this.props.showChannelSummariesSettings
-                ? (0, l.jsx)(e9.d, {
+                ? (0, l.jsx)(e8.d, {
                       label: eX.intl.string(eX.t.id3ozj),
                       description: eX.intl.format(eX.t.feJW1z, {
                           helpdeskArticle: eB.A.getArticleURL(eW.MVz.CONVERSATION_SUMMARIES),
@@ -2435,7 +2435,7 @@ class nY extends i.PureComponent {
                   })
                 : null,
             P = e.isMediaChannel()
-                ? (0, l.jsx)(e9.d, {
+                ? (0, l.jsx)(e8.d, {
                       label: eX.intl.string(eX.t.u8LZOt),
                       description: eX.intl.string(eX.t.J4wCc7),
                       checked: !e.hasFlag(nH.lx.HIDE_MEDIA_DOWNLOAD_OPTIONS),
@@ -2630,8 +2630,8 @@ class nY extends i.PureComponent {
                     : (0, eh.M)(i)
                       ? n(241306)
                       : n(16474)),
-            (0, l.jsx)(e8.A, {
-                justify: e8.A.Justify.CENTER,
+            (0, l.jsx)(e9.A, {
+                justify: e9.A.Justify.CENTER,
                 className: nO.o9,
                 children: (0, l.jsx)("img", { alt: "", width: 280, height: 165, src: t }),
             })
@@ -2658,7 +2658,7 @@ class nY extends i.PureComponent {
     renderEmojiPicker = (e) => {
         let { closePopout: t } = e,
             { channel: n } = this.props;
-        return (0, l.jsx)(t9.A, {
+        return (0, l.jsx)(t8.A, {
             location: "channel_settings_default_reaction",
             guildId: n?.guild_id,
             closePopout: t,
@@ -2832,7 +2832,7 @@ function nq() {
         x = (0, no.Z)(),
         A = (0, h.Ay)(t),
         f = nM.default.getId(),
-        C = (0, t8.p)(),
+        C = (0, t9.p)(),
         j = t?.id,
         b = (0, tQ.cI)(t, !1, !0),
         v = i.useCallback(

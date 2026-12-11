@@ -14,8 +14,8 @@
                 "not-basic": "Illegal input >= 0x80 (not a basic code point)",
                 "invalid-input": "Invalid input",
             },
-            p = Math.floor,
-            h = String.fromCharCode;
+            h = Math.floor,
+            p = String.fromCharCode;
         function m(e) {
             throw RangeError(f[e]);
         }
@@ -43,18 +43,18 @@
             return g(e, function (e) {
                 var t = "";
                 return (
-                    e > 65535 && ((e -= 65536), (t += h(((e >>> 10) & 1023) | 55296)), (e = 56320 | (1023 & e))),
-                    (t += h(e))
+                    e > 65535 && ((e -= 65536), (t += p(((e >>> 10) & 1023) | 55296)), (e = 56320 | (1023 & e))),
+                    (t += p(e))
                 );
             }).join("");
         }
-        function w(e, t) {
+        function _(e, t) {
             return e + 22 + 75 * (e < 26) - ((0 != t) << 5);
         }
-        function _(e, t, r) {
+        function w(e, t, r) {
             var n = 0;
-            for (e = r ? p(e / 700) : e >> 1, e += p(e / t); e > 455; n += 36) e = p(e / 35);
-            return p(n + (36 * e) / (e + 38));
+            for (e = r ? h(e / 700) : e >> 1, e += h(e / t); e > 455; n += 36) e = h(e / 35);
+            return h(n + (36 * e) / (e + 38));
         }
         function E(e) {
             var t,
@@ -69,16 +69,16 @@
                 c,
                 d,
                 f = [],
-                h = e.length,
+                p = e.length,
                 g = 0,
                 y = 128,
                 v = 72;
             for ((n = e.lastIndexOf("-")) < 0 && (n = 0), i = 0; i < n; ++i)
                 (e.charCodeAt(i) >= 128 && m("not-basic"), f.push(e.charCodeAt(i)));
-            for (a = n > 0 ? n + 1 : 0; a < h;) {
+            for (a = n > 0 ? n + 1 : 0; a < p;) {
                 for (
                     o = g, s = 1, l = 36;
-                    a >= h && m("invalid-input"),
+                    a >= p && m("invalid-input"),
                         ((u =
                             (t = e.charCodeAt(a++)) - 48 < 10
                                 ? t - 22
@@ -87,23 +87,23 @@
                                   : t - 97 < 26
                                     ? t - 97
                                     : 36) >= 36 ||
-                            u > p((0x7fffffff - g) / s)) &&
+                            u > h((0x7fffffff - g) / s)) &&
                             m("overflow"),
                         (g += u * s),
                         !(u < (c = l <= v ? 1 : l >= v + 26 ? 26 : l - v));
                     l += 36
                 ) {
-                    (s > p(0x7fffffff / (d = 36 - c)) && m("overflow"), (s *= d));
+                    (s > h(0x7fffffff / (d = 36 - c)) && m("overflow"), (s *= d));
                 }
-                ((v = _(g - o, (r = f.length + 1), 0 == o)),
-                    p(g / r) > 0x7fffffff - y && m("overflow"),
-                    (y += p(g / r)),
+                ((v = w(g - o, (r = f.length + 1), 0 == o)),
+                    h(g / r) > 0x7fffffff - y && m("overflow"),
+                    (y += h(g / r)),
                     (g %= r),
                     f.splice(g++, 0, y));
             }
             return b(f);
         }
-        function C(e) {
+        function x(e) {
             var t,
                 r,
                 n,
@@ -120,18 +120,18 @@
                 y,
                 b,
                 E = [];
-            for (f = (e = v(e)).length, t = 128, r = 0, a = 72, o = 0; o < f; ++o) (d = e[o]) < 128 && E.push(h(d));
+            for (f = (e = v(e)).length, t = 128, r = 0, a = 72, o = 0; o < f; ++o) (d = e[o]) < 128 && E.push(p(d));
             for (n = i = E.length, i && E.push("-"); n < f;) {
                 for (s = 0x7fffffff, o = 0; o < f; ++o) (d = e[o]) >= t && d < s && (s = d);
                 for (
-                    s - t > p((0x7fffffff - r) / (g = n + 1)) && m("overflow"), r += (s - t) * g, t = s, o = 0;
+                    s - t > h((0x7fffffff - r) / (g = n + 1)) && m("overflow"), r += (s - t) * g, t = s, o = 0;
                     o < f;
                     ++o
                 )
                     if (((d = e[o]) < t && ++r > 0x7fffffff && m("overflow"), d == t)) {
                         for (l = r, u = 36; !(l < (c = u <= a ? 1 : u >= a + 26 ? 26 : u - a)); u += 36)
-                            ((b = l - c), (y = 36 - c), E.push(h(w(c + (b % y), 0))), (l = p(b / y)));
-                        (E.push(h(w(l, 0))), (a = _(r, g, n == i)), (r = 0), ++n);
+                            ((b = l - c), (y = 36 - c), E.push(p(_(c + (b % y), 0))), (l = h(b / y)));
+                        (E.push(p(_(l, 0))), (a = w(r, g, n == i)), (r = 0), ++n);
                     }
                 (++r, ++t);
             }
@@ -142,10 +142,10 @@
                 version: "1.4.1",
                 ucs2: { decode: v, encode: b },
                 decode: E,
-                encode: C,
+                encode: x,
                 toASCII: function (e) {
                     return y(e, function (e) {
-                        return c.test(e) ? "xn--" + C(e) : e;
+                        return c.test(e) ? "xn--" + x(e) : e;
                     });
                 },
                 toUnicode: function (e) {

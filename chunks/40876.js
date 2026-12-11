@@ -54,6 +54,24 @@ let r = {
         inlineRequire: () => n(187548).A,
     },
     ConjureBackgroundFramesManager: { actions: ["FRAME_LAUNCH_START"], inlineRequire: () => n(124500).A },
+    ConjureLiveClipsManager: {
+        actions: [
+            "CLIPS_SESSION_START",
+            "CLIPS_SESSION_STOP",
+            "CLIPS_SIGNAL_CREATED",
+            "CLIPS_ML_DETECTION",
+            "SPEAKING",
+            "CLIPS_SAVE_CLIP",
+            "CLIPS_DELETE_CLIP",
+            "CLIPS_PROMOTE_CLIP_CANDIDATE",
+            "CLIPS_MONTAGE_RENDER_DONE",
+            "RTC_CONNECTION_FLAGS",
+            "CLIPS_SETTINGS_UPDATE",
+            "VOICE_CHANNEL_SELECT",
+            "LOGOUT",
+        ],
+        inlineRequire: () => n(813632).A,
+    },
     ConjureProjectReconnectManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(10341).A },
     ConjureProjectRemovalManager: { actions: ["CONJURE_PROJECT_UPDATE"], inlineRequire: () => n(316628).A },
     ConjureServerOverlayWidgetsManager: {
@@ -714,6 +732,7 @@ let r = {
         actions: [
             "CLIPS_SIGNAL_CREATED",
             "CLIPS_ML_DETECTION",
+            "CLIPS_SESSION_END_REQUESTED",
             "CLIPS_SETTINGS_UPDATE",
             "SPEAKING",
             "GUILD_SOUNDBOARD_SOUND_PLAY_START",
@@ -721,7 +740,7 @@ let r = {
             "VOICE_CHANNEL_SELECT",
             "RUNNING_GAMES_CHANGE",
         ],
-        inlineRequire: () => n(684486).A,
+        inlineRequire: () => n(579762).A,
     },
     ClipsSignalManager: {
         actions: [

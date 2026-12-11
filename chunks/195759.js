@@ -12,13 +12,7 @@ class c extends n.Component {
         let { onClose: t } = this.props;
         (t?.(),
             (0, l.mM)(async () => {
-                let { default: t } = await Promise.all([
-                    e.e(589302),
-                    e.e(213042),
-                    e.e(188941),
-                    e.e(319623),
-                    e.e(121007),
-                ]).then(e.bind(e, 110744));
+                let { default: t } = await Promise.all([e.e(213042), e.e(319623), e.e(121007)]).then(e.bind(e, 110744));
                 return (i) => (0, s.jsx)(t, { ...i });
             }));
     };
