@@ -9,9 +9,9 @@ var r = n(855986),
     c = n(766075),
     u = n(287809),
     _ = n(166403),
-    E = n(77528),
-    A = n(19399),
-    f = n(682901),
+    E = n(416226),
+    A = n(77528),
+    f = n(19399),
     h = n(652215);
 n.d(
     t,
@@ -35,8 +35,8 @@ n.d(
                 L = (0, r.bG)([u.default], () => u.default.getCurrentUser()),
                 b = (0, r.bG)([_.A], () => _.A.getPremiumTypeSubscription()),
                 { analyticsLocations: D } = (0, s.Ay)(),
-                v = (0, E.V)(),
-                P = !C && null != v && null != I && f.kb[v.trialId].skus.includes(I);
+                v = (0, A.V)(),
+                P = !C && null != v && null != I && (0, E.d)(v, I);
             return y({
                 onClick: function (e) {
                     if ((e.preventDefault(), null == L))
@@ -88,8 +88,8 @@ n.d(
                         confirmationFooter: N,
                     };
                     R && null != O
-                        ? (0, A.A)({ ...u, initialPlanId: O, shouldDisallowPlanSelection: !0 })
-                        : (0, A.A)(u);
+                        ? (0, f.A)({ ...u, initialPlanId: O, shouldDisallowPlanSelection: !0 })
+                        : (0, f.A)(u);
                 },
             });
         },
