@@ -495,7 +495,7 @@ var eD = l(82293),
     eO = l(403362),
     ek = l(939249),
     eU = l(693942),
-    ew = l(265705),
+    ew = l(14494),
     eM = l(451988),
     eG = l(408278),
     eV = l(921853),
@@ -719,8 +719,8 @@ var eq = l(619517),
     e0 = l(615300),
     e1 = l(456412),
     e8 = l(910915),
-    e7 = l(516521),
-    e4 = l(532197),
+    e4 = l(516521),
+    e7 = l(532197),
     e5 = l(837344);
 let e6 = { CENTER: e5.Hu, LEFT: e5.Vl };
 class e3 extends n.PureComponent {
@@ -748,7 +748,7 @@ class e3 extends n.PureComponent {
     render() {
         let { renderItem: e, items: t, vertical: l, paginationContainerClass: s, align: r } = this.props,
             o = l ? e5.XA : e5.BU;
-        return (0, i.jsx)(e7.Gt, {
+        return (0, i.jsx)(e4.Gt, {
             orientation: l ? "vertical" : "horizontal",
             className: a()(o, s, r),
             ref: this.handleSetScrollerRef,
@@ -775,7 +775,7 @@ class e2 extends n.PureComponent {
         return (0, i.jsx)(ek.D, {
             className: a()(e5.t1, e),
             onClick: this.handlePrevClick,
-            children: (0, i.jsx)(e4.A, { className: e5.UE, direction: e4.A.Directions.LEFT }),
+            children: (0, i.jsx)(e7.A, { className: e5.UE, direction: e7.A.Directions.LEFT }),
         });
     }
 }
@@ -790,7 +790,7 @@ class e9 extends n.PureComponent {
         return (0, i.jsx)(ek.D, {
             className: a()(e5.XS, e),
             onClick: this.handleNextClick,
-            children: (0, i.jsx)(e4.A, { className: e5.UE, direction: e4.A.Directions.RIGHT }),
+            children: (0, i.jsx)(e7.A, { className: e5.UE, direction: e7.A.Directions.RIGHT }),
         });
     }
 }
@@ -1606,8 +1606,8 @@ function t1(e) {
     });
 }
 var t8 = l(449054),
-    t7 = l(664343),
-    t4 = l(950305),
+    t4 = l(664343),
+    t7 = l(950305),
     t5 = l(573435),
     t6 = l(714991),
     t3 = l(776231),
@@ -1666,7 +1666,7 @@ function ll(e) {
                     (0, i.jsxs)("div", {
                         className: t9.Y_,
                         children: [
-                            (0, i.jsx)(t6.A, { className: t9.n2, guild: t, tooltipColor: t7.ST.Colors.PRIMARY }),
+                            (0, i.jsx)(t6.A, { className: t9.n2, guild: t, tooltipColor: t4.ST.Colors.PRIMARY }),
                             (0, i.jsx)(m.D, { variant: "heading-sm/semibold", className: t9.J5, children: t.name }),
                         ],
                     }),
@@ -1682,7 +1682,7 @@ function ll(e) {
                         children: (0, i.jsxs)("div", {
                             className: t9.FG,
                             children: [
-                                (0, i.jsx)(t4.UserIcon, { color: "currentColor", className: t9.NP, size: "xs" }),
+                                (0, i.jsx)(t7.UserIcon, { color: "currentColor", className: t9.NP, size: "xs" }),
                                 (0, i.jsx)(g.E, {
                                     variant: "body-xs/normal",
                                     color: "text-default",
@@ -2059,8 +2059,8 @@ var lU = l(607399),
     l0 = l(25451),
     l1 = l(928658),
     l8 = l(327891),
-    l7 = l(957565),
-    l4 = l(692848),
+    l4 = l(957565),
+    l7 = l(692848),
     l5 = l(108861);
 let l6 = "start_application_install",
     l3 = "launch_activity";
@@ -2099,7 +2099,7 @@ function l9(e) {
             (s = (0, l$.A)(n.useMemo(() => (0, ea.SU)(t), [t]))),
             (a = n.useCallback(() => {
                 let e = D.h.getField("guildId") ?? void 0;
-                (0, l4.o)({
+                (0, l7.o)({
                     applicationId: t.id,
                     customInstallUrl: t.custom_install_url,
                     installParams: t.install_params,
@@ -2122,7 +2122,7 @@ function l9(e) {
                         (k(O.HAw.APP_DIRECTORY_INSTALL_CLICKED, { application_id: t.id }),
                         (lU.Fr || lU.v1) && null == t.custom_install_url)
                     ) {
-                        let e = (0, l4.Z)({
+                        let e = (0, l7.Z)({
                             applicationId: t.id,
                             customInstallUrl: t.custom_install_url,
                             installParams: t.install_params,
@@ -2182,7 +2182,7 @@ let it = function (e) {
         u = n.useCallback(() => {
             var e;
             (k(O.HAw.APP_DIRECTORY_APPLICATION_LINK_COPIED, { application_id: s.id }),
-                (0, l7.C)(
+                (0, l4.C)(
                     ((e = s.id), `${location.protocol}//${location.host}${O.BVt.GLOBAL_DISCOVERY_APPS_PROFILE(e)}`),
                     () => (0, lw.P0)({ text: G.intl.string(G.t["L/PwZf"]), variant: "success" }),
                 ));
@@ -2277,7 +2277,7 @@ let it = function (e) {
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "normal", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "normal", variant: j }),
-                    l7.p5
+                    l4.p5
                         ? (0, i.jsx)(eG.K, {
                               variant: "secondary",
                               size: r,
@@ -2294,7 +2294,7 @@ let it = function (e) {
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "small", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "small", variant: j }),
-                    (0, i.jsx)(l2, { renderDropdown: (e) => p(l7.p5, e), size: r }),
+                    (0, i.jsx)(l2, { renderDropdown: (e) => p(l4.p5, e), size: r }),
                 ],
             }),
             (0, i.jsxs)("div", {
@@ -2302,7 +2302,7 @@ let it = function (e) {
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "icon", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "icon", variant: j }),
-                    (0, i.jsx)(l2, { renderDropdown: (e) => p(l7.p5, e), size: r }),
+                    (0, i.jsx)(l2, { renderDropdown: (e) => p(l4.p5, e), size: r }),
                 ],
             }),
         ],

@@ -133,7 +133,7 @@ var ec = t(310784),
     eu = t.n(ec),
     ed = t(775602),
     em = t(654107),
-    ex = t(265705),
+    ex = t(14494),
     eh = t(619517),
     eb = t(383055),
     ep = t(549100);
@@ -648,7 +648,7 @@ function eJ(e) {
         let l = setTimeout(e, Math.max(0, eQ.current - Date.now()));
         return () => clearTimeout(l);
     }, [ek, e0, e1, ed, A, c, d, Q, eh?.amount, Z]);
-    let e3 = s.useCallback(
+    let e4 = s.useCallback(
         (e) => {
             (ey(e), eK(ew.Jq.CAROUSEL_ITEM));
         },
@@ -657,7 +657,7 @@ function eJ(e) {
     s.useEffect(() => {
         null == c || w.A.isFetching(c) || (0, Y.Pp)(d, c);
     }, [d, c]);
-    let e4 = s.useCallback(() => {
+    let e3 = s.useCallback(() => {
             null != eu &&
                 (eK(ew.Jq.FORWARD_BUTTON),
                 (0, X.d)({
@@ -677,11 +677,11 @@ function eJ(e) {
         e2 = s.useCallback(() => {
             (eK(ew.Jq.VISIT_SHOP), (0, j.s7)(), null != l ? l() : (0, J.default)({ applicationId: d }));
         }, [d, eK, l]),
-        e5 = s.useCallback(() => {
+        e9 = s.useCallback(() => {
             (ec(!eo), eK(ew.Jq.MUTE_BUTTON));
         }, [eo, eK]),
-        e9 = eu?.tenantMetadata?.socialLayer;
-    if (null == eu || null == e9) return ea ? (0, n.jsx)(f.y, {}) : null;
+        e5 = eu?.tenantMetadata?.socialLayer;
+    if (null == eu || null == e5) return ea ? (0, n.jsx)(f.y, {}) : null;
     let e6 = es?.storefront,
         le = e6?.logoAssetId != null ? (0, B.YE)(e6.applicationId, e6.logoAssetId, 256) : null,
         ll = e6?.lightThemeLogoAssetId != null ? (0, B.YE)(e6.applicationId, e6.lightThemeLogoAssetId, 256) : null,
@@ -719,13 +719,13 @@ function eJ(e) {
                                 location: "social_layer_storefront_product_details_modal",
                             }),
                         (0, n.jsx)(ez, {
-                            onClick: e4,
+                            onClick: e3,
                             ariaLabel: ee.intl.string(ee.t.Ej3B3Y),
                             children: (0, n.jsx)(y.A, { size: "refresh_sm", color: "currentColor" }),
                         }),
                         eX &&
                             (0, n.jsx)(ez, {
-                                onClick: e5,
+                                onClick: e9,
                                 ariaLabel: eo ? ee.intl.string(ee.t.YqAjXy) : ee.intl.string(ee.t.w4m945),
                                 children: eo
                                     ? (0, n.jsx)(N.VoiceXIcon, { size: "refresh_sm", color: "currentColor" })
@@ -848,7 +848,7 @@ function eJ(e) {
                                                                   mediaItems: eO,
                                                                   labels: eS.map((e) => e.label),
                                                                   selectedIndex: eW,
-                                                                  onSelectIndex: e3,
+                                                                  onSelectIndex: e4,
                                                               }),
                                                           }),
                                                           (0, n.jsx)(e$, {
