@@ -492,7 +492,7 @@ class D {
             this.connection.off(p.Disconnect, this.disconnectHandler));
     }
 }
-var v = n(642460),
+var v = n(313762),
     P = n(719129),
     M = n(775456);
 class U {
@@ -774,12 +774,12 @@ function q() {
 function Q(e) {
     return V?.streamKey === e && (q(), z(), !0);
 }
-function J(e) {
+function Z(e) {
     let t = X(e),
         n = Q(e);
     return t || n;
 }
-function Z(e) {
+function J(e) {
     let t = j.delete(e),
         n = Q(e);
     return t || n;
@@ -856,7 +856,7 @@ let et = new ee(o.h, {
             B.inputHost.takeBackController();
         },
         STREAM_DELETE: function (e) {
-            return V?.streamKey === e.streamKey && e.reason === S.H2B.USER_REQUESTED ? Z(e.streamKey) : J(e.streamKey);
+            return V?.streamKey === e.streamKey && e.reason === S.H2B.USER_REQUESTED ? J(e.streamKey) : Z(e.streamKey);
         },
         STREAM_START: function (e) {
             let { streamType: t, guildId: n, channelId: i } = e,
@@ -864,18 +864,18 @@ let et = new ee(o.h, {
             return B?.streamKey === r && E.A.getStreamPid(r) !== B.inputHost.pid && X(r);
         },
         STREAM_STOP: function (e) {
-            return J(e.streamKey);
+            return Z(e.streamKey);
         },
         RTC_CONNECTION_FLAGS: function (e) {
             let { flags: t, userId: n, guildId: i, channelId: r } = e,
                 s = W(n, i, r);
-            (0, a.Lt)(t, S.Ajs.PASS_THE_CONTROLLER_HOST) ? j.add(s) : Z(s);
+            (0, a.Lt)(t, S.Ajs.PASS_THE_CONTROLLER_HOST) ? j.add(s) : J(s);
         },
         RTC_CONNECTION_CLIENT_DISCONNECT: function (e) {
             let { userId: t, guildId: n, channelId: i, context: r } = e;
             return (
                 r === l.x.DEFAULT &&
-                (null != B && t === H && B.inputHost.takeBackController("guest_disconnected"), Z(W(t, n, i)))
+                (null != B && t === H && B.inputHost.takeBackController("guest_disconnected"), J(W(t, n, i)))
             );
         },
         RTC_CONNECTION_STATE: function (e) {

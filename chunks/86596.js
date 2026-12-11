@@ -11,7 +11,7 @@ var r = n(284009),
 n(321073);
 var _ = n(499979),
     E = n(451988),
-    A = n(642460),
+    A = n(313762),
     f = n(507821);
 class h {
     _report;
@@ -826,8 +826,8 @@ class X extends A.A {
 }
 var q = n(834757),
     Q = n(254057),
-    J = n(723702),
-    Z = n(290863),
+    Z = n(723702),
+    J = n(290863),
     ee = n(55010);
 let et = {},
     en = {},
@@ -1018,13 +1018,13 @@ let e_ = new eu(
                       o = eo[t],
                       d = (0, H.Iy)(t);
                   if (null == o && null != n) {
-                      (null == ei[t] && (en[t] = null), null == en[t] && null == er[t] && (en[t] = (0, q.Ee)(d, Z.A)));
+                      (null == ei[t] && (en[t] = null), null == en[t] && null == er[t] && (en[t] = (0, q.Ee)(d, J.A)));
                       let e = new z({
                           streamRegion: s,
                           streamApplication: en[t],
                           streamSourceType: (function (e) {
                               if (null == e) return "unknown";
-                              if (J.isPlatformEmbedded || platform?.name === "Chrome") {
+                              if (Z.isPlatformEmbedded || platform?.name === "Chrome") {
                                   if (e.startsWith("web-contents-media-stream:")) return "tab";
                                   else if (e.startsWith("window:")) return "window";
                                   else if (e.startsWith("screen:")) return "screen";

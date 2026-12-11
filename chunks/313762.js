@@ -1,4 +1,4 @@
-(n.d(t, { C: () => nt, A: () => ns }), n(321073));
+(n.d(t, { C: () => ni, A: () => no }), n(321073));
 var i,
     r,
     a,
@@ -251,13 +251,13 @@ let Q = (0, B.mj)({
             4: { processPriority: q.E6.NORMAL, threadPriorityConfiguration: 3 },
         },
     }),
-    J = (0, B.mj)({
+    Z = (0, B.mj)({
         name: "2026-06-server-ladder",
         kind: "user",
         defaultConfig: { bitrate: 9e6, enabled: !1 },
         variations: { 1: { bitrate: 35e5, enabled: !0 } },
     }),
-    Z = (0, B.mj)({
+    J = (0, B.mj)({
         name: "2026-09-single-cpu-copy",
         kind: "user",
         defaultConfig: { enabled: !1 },
@@ -357,21 +357,97 @@ class ea {
             this.reported && ((this.aloneSince = void 0), (this.aloneWaitDuration = 0)));
     }
 }
-var es = (((r = {}).INIT = "init"), (r.EPOCH = "epoch"), (r.TRANSITION = "transition"), r);
-function el(e) {
+n(775443);
+let es = new Set();
+class el {
+    lastSeq = 0;
+    groups = [{ seq: 0, members: es }];
+    pendingExecutes = new Set();
+    installedSeq = 0;
+    keyHolders = es;
+    mlsReset() {
+        return (this.addGroup(++this.lastSeq, es), this.recomputeKeyHolders());
+    }
+    mlsMessageSubmitted() {
+        return { seq: ++this.lastSeq };
+    }
+    mlsMessageProcessed(e, t, n) {
+        return (this.addGroup(n.seq, new Set(t)), 0 === e && this.install(n.seq), this.recomputeKeyHolders());
+    }
+    executeSubmitted() {
+        let e = { seq: ++this.lastSeq };
+        return (this.pendingExecutes.add(e), e);
+    }
+    executeAnswered(e, t, n) {
+        return (
+            !!this.pendingExecutes.delete(n) &&
+            (0 !== e && "ignored" !== t && this.install(n.seq), this.recomputeKeyHolders())
+        );
+    }
+    transitionPrepareSubmitted() {
+        return { seq: ++this.lastSeq };
+    }
+    transitionPrepared(e, t) {
+        return 0 === e && (this.install(t.seq), this.recomputeKeyHolders());
+    }
+    reset() {
+        return (
+            this.addGroup(++this.lastSeq, es),
+            this.install(this.lastSeq),
+            this.pendingExecutes.clear(),
+            this.recomputeKeyHolders()
+        );
+    }
+    getInstalledUsers() {
+        return this.keyAt(this.installedSeq);
+    }
+    getKeyHolders() {
+        return this.keyHolders;
+    }
+    addGroup(e, t) {
+        if (e < this.groups[0].seq) return;
+        let n = this.groups.findIndex((t) => t.seq >= e);
+        -1 === n
+            ? this.groups.push({ seq: e, members: t })
+            : this.groups.splice(n, +(this.groups[n].seq === e), { seq: e, members: t });
+    }
+    install(e) {
+        ((this.installedSeq = Math.max(this.installedSeq, e)), this.prune());
+    }
+    keyAt(e) {
+        return this.groups.findLast((t) => t.seq <= e)?.members ?? es;
+    }
+    upcomingExecutes() {
+        return [...this.pendingExecutes].filter((e) => e.seq > this.installedSeq);
+    }
+    prune() {
+        let e = Math.min(this.installedSeq, ...this.upcomingExecutes().map((e) => e.seq)),
+            t = this.groups.findLast((t) => t.seq <= e)?.seq ?? 0;
+        this.groups = this.groups.filter((e) => e.seq >= t);
+    }
+    recomputeKeyHolders() {
+        let e = new Set(this.getInstalledUsers());
+        for (let t of this.upcomingExecutes()) this.keyAt(t.seq).forEach((t) => e.add(t));
+        this.keyAt(this.lastSeq).forEach((t) => e.add(t));
+        let t = this.keyHolders;
+        return !(e.size === t.size && [...e].every((e) => t.has(e))) && ((this.keyHolders = 0 === e.size ? es : e), !0);
+    }
+}
+var eo = (((r = {}).INIT = "init"), (r.EPOCH = "epoch"), (r.TRANSITION = "transition"), r);
+function ed(e) {
     return "number" == typeof e && Number.isInteger(e) && e >= 0 && e <= 65535 ? e : null;
 }
-function eo(e, t) {
+function ec(e, t) {
     return e.length < t + 2 ? null : (e[t] << 8) | e[t + 1];
 }
-function ed(e) {
+function eu(e) {
     return "object" != typeof e || null == e || Array.isArray(e) ? null : e;
 }
-function ec(e) {
-    let t = eo(e, 0);
+function e_(e) {
+    let t = ec(e, 0);
     return null == t ? null : { transitionId: t, message: e.slice(2) };
 }
-class eu {
+class eE {
     timestampProducer;
     mode = "none";
     modeSince = 0;
@@ -514,23 +590,23 @@ class eu {
                 ((s.lingerMaxDuration = a), (s.lingerMaxCause = r)));
     }
 }
-var e_ = n(714763),
-    eE = n(58663),
-    eA = n(340344),
-    ef = n(265813),
-    eh =
+var eA = n(714763),
+    ef = n(58663),
+    eh = n(340344),
+    eI = n(265813),
+    ep =
         (((a = {}).HEADPHONES = "headphones"),
         (a.SPEAKERS = "speakers"),
         (a.BLUETOOTH_UNKNOWN = "bluetooth_unknown"),
         (a.BUILTIN_AMBIGUOUS = "builtin_ambiguous"),
         (a.UNKNOWN = "unknown"),
         a),
-    eI = n(738566),
-    ep = n(46653),
-    em = n(24898),
-    eg = n(833473),
-    eT = n(829997);
-let eS = {
+    em = n(738566),
+    eg = n(46653),
+    eT = n(24898),
+    eS = n(833473),
+    eN = n(829997);
+let eC = {
         off_unsupported: "duration_off_unsupported_ms",
         off_experiment: "duration_off_experiment_ms",
         off_user: "duration_off_user_ms",
@@ -542,37 +618,37 @@ let eS = {
         failed_hrtf: "duration_failed_hrtf_ms",
         failed_mix_timeout: "duration_failed_mix_timeout_ms",
     },
-    eN = Object.values(eh),
-    eC = {
+    eO = Object.values(ep),
+    eR = {
         mixUs: "mix_us",
         positioningUs: "positioning_us",
         renderUs: "render_us",
         reflectionsSimUs: "reflections_sim_us",
     },
-    eO = ["mean", "p75", "p95", "p99", "max"];
-function eR() {
-    let e = eI.A.getConfig({ location: "SpatialAudioSessionStats" }, { autoTrackExposure: !1 }),
-        t = ep.default.getId(),
-        n = null != t ? eA.A.getAssignment("user", t, eI.A.definition.name) : void 0;
+    ey = ["mean", "p75", "p95", "p99", "max"];
+function eL() {
+    let e = em.A.getConfig({ location: "SpatialAudioSessionStats" }, { autoTrackExposure: !1 }),
+        t = eg.default.getId(),
+        n = null != t ? eh.A.getAssignment("user", t, em.A.definition.name) : void 0;
     return {
         enabled: e.enabled,
         positioningModel: e.positioningModel,
         variantId: null == n || n.useAsEligibility ? null : n.variantId,
     };
 }
-function ey() {
+function eb() {
     return {
-        status: eg.A.getSpatialAudioStatus(),
-        outputDeviceId: em.Ay.getOutputDeviceId(),
-        outputDevices: em.Ay.getOutputDevices(),
-        overrideSource: eg.A.getSpatialAudioOverrideSource(),
-        isSpatial: eg.A.getSpatialAudioOverrides().isSpatial,
-        userSetting: eg.A.getUserAgnosticState().enabled,
-        userEnabled: eg.A.isSpatialAudioEnabled(),
-        supported: em.Ay.supports(q.O5.SPATIAL_AUDIO),
+        status: eS.A.getSpatialAudioStatus(),
+        outputDeviceId: eT.Ay.getOutputDeviceId(),
+        outputDevices: eT.Ay.getOutputDevices(),
+        overrideSource: eS.A.getSpatialAudioOverrideSource(),
+        isSpatial: eS.A.getSpatialAudioOverrides().isSpatial,
+        userSetting: eS.A.getUserAgnosticState().enabled,
+        userEnabled: eS.A.isSpatialAudioEnabled(),
+        supported: eT.Ay.supports(q.O5.SPATIAL_AUDIO),
     };
 }
-function eL(e, t) {
+function eD(e, t) {
     return {
         ...e,
         state: (function (e, t) {
@@ -605,7 +681,7 @@ function eL(e, t) {
                 case "SPDIF":
                     return "speakers";
             }
-            if ((0, ef.A)(e.hardwareId)) return "bluetooth_unknown";
+            if ((0, eI.A)(e.hardwareId)) return "bluetooth_unknown";
             switch (e.macosTransportType) {
                 case "bluetooth":
                 case "bluetoothle":
@@ -621,16 +697,16 @@ function eL(e, t) {
         })(e.outputDevices[e.outputDeviceId]),
     };
 }
-class eb {
+class ev {
     timestampProducer;
-    experiment = eR();
-    current = eL(ey(), this.experiment.enabled);
+    experiment = eL();
+    current = eD(eb(), this.experiment.enabled);
     lastTimestamp;
     frozen = !1;
     durations = new Map();
-    lastOverrideSource = eT.u.NONE;
+    lastOverrideSource = eN.u.NONE;
     anyOverride = !1;
-    outputClassAtStart = eh.UNKNOWN;
+    outputClassAtStart = ep.UNKNOWN;
     numOutputClassChanges = 0;
     numStatusChanges = 0;
     numMonoTransitions = 0;
@@ -642,15 +718,15 @@ class eb {
         ((this.timestampProducer = e), (this.lastTimestamp = this.timestampProducer.now()), this.resetCounters());
     }
     start() {
-        (eg.A.addChangeListener(this.handleStoreChange),
-            em.Ay.addChangeListener(this.handleStoreChange),
-            eA.A.addChangeListener(this.refreshExperiment),
+        (eS.A.addChangeListener(this.handleStoreChange),
+            eT.Ay.addChangeListener(this.handleStoreChange),
+            eh.A.addChangeListener(this.refreshExperiment),
             this.resetNativeStats());
     }
     stop() {
-        (eg.A.removeChangeListener(this.handleStoreChange),
-            em.Ay.removeChangeListener(this.handleStoreChange),
-            eA.A.removeChangeListener(this.refreshExperiment));
+        (eS.A.removeChangeListener(this.handleStoreChange),
+            eT.Ay.removeChangeListener(this.handleStoreChange),
+            eh.A.removeChangeListener(this.refreshExperiment));
     }
     freeze() {
         (this.accrue(), (this.frozen = !0));
@@ -684,7 +760,7 @@ class eb {
                 user_setting: null == i ? "unset" : i ? "on" : "off",
                 num_user_toggles: this.numUserToggles,
                 spatial_supported: this.current.supported,
-                duration_connected_ms: Object.values(eS).reduce((e, t) => e + (this.durations.get(t) ?? 0), 0),
+                duration_connected_ms: Object.values(eC).reduce((e, t) => e + (this.durations.get(t) ?? 0), 0),
                 num_status_changes: this.numStatusChanges,
                 num_mono_transitions: this.numMonoTransitions,
                 first_failure_status: this.firstFailureStatus,
@@ -693,8 +769,8 @@ class eb {
                 output_device_is_default: this.current.outputDeviceId === q.dx,
                 max_remote_audio_sources: this.maxRemoteAudioSources,
             };
-        for (let e of Object.values(eS)) r[e] = this.durations.get(e) ?? 0;
-        for (let e of eN)
+        for (let e of Object.values(eC)) r[e] = this.durations.get(e) ?? 0;
+        for (let e of eO)
             for (let t of [`duration_output_${e}_ms`, `duration_active_output_${e}_ms`])
                 r[t] = this.durations.get(t) ?? 0;
         return r;
@@ -716,10 +792,10 @@ class eb {
                 mix_calls_over_10ms: e?.mixCallsOver10Ms ?? null,
                 mix_calls_over_100ms: e?.mixCallsOver100Ms ?? null,
             };
-            for (let n of Object.keys(eC)) {
-                let i = eC[n],
+            for (let n of Object.keys(eR)) {
+                let i = eR[n],
                     r = e?.[n];
-                for (let e of eO) t[`${i}_${e}`] = null != r ? Math.round(r[e]) : null;
+                for (let e of ey) t[`${i}_${e}`] = null != r ? Math.round(r[e]) : null;
             }
             return t;
         })(n ? i : null);
@@ -736,7 +812,7 @@ class eb {
             try {
                 return await Promise.race([
                     (async function () {
-                        return { stats: await em.Ay.getMediaEngine().getSpatialAudioStats(!0), answeredInTime: !0 };
+                        return { stats: await eT.Ay.getMediaEngine().getSpatialAudioStats(!0), answeredInTime: !0 };
                     })(),
                     t,
                 ]);
@@ -755,7 +831,7 @@ class eb {
     }
     resetCounters() {
         ((this.lastOverrideSource = this.current.overrideSource),
-            (this.anyOverride = this.current.overrideSource !== eT.u.NONE),
+            (this.anyOverride = this.current.overrideSource !== eN.u.NONE),
             (this.outputClassAtStart = this.current.outputClass),
             (this.numOutputClassChanges = 0),
             (this.numStatusChanges = 0),
@@ -774,13 +850,13 @@ class eb {
             t = Math.max(0, e - this.lastTimestamp);
         if (((this.lastTimestamp = e), this.frozen || 0 === t)) return;
         let { state: n, outputClass: i } = this.current;
-        (this.add(eS[n], t),
+        (this.add(eC[n], t),
             this.add(`duration_output_${i}_ms`, t),
             "active" === n && this.add(`duration_active_output_${i}_ms`, t));
     }
     handleStoreChange = () => {
         var e;
-        let t = ey();
+        let t = eb();
         ((e = this.current),
             (t.status !== e.status ||
                 t.outputDeviceId !== e.outputDeviceId ||
@@ -793,23 +869,23 @@ class eb {
                 this.update(t));
     };
     refreshExperiment = () => {
-        ((this.experiment = eR()), this.update(ey()));
+        ((this.experiment = eL()), this.update(eb()));
     };
     update(e) {
         this.accrue();
         let t = this.current,
-            n = eL(e, this.experiment.enabled);
+            n = eD(e, this.experiment.enabled);
         ((this.current = n),
             n.status !== t.status &&
                 (this.numStatusChanges++, n.status === q.D1.MONO_OUTPUT && this.numMonoTransitions++),
             null == this.firstFailureStatus && this.isFailure(n.state) && (this.firstFailureStatus = n.state),
             n.outputClass !== t.outputClass && this.numOutputClassChanges++,
             n.userSetting !== t.userSetting && this.numUserToggles++,
-            n.overrideSource !== eT.u.NONE && ((this.lastOverrideSource = n.overrideSource), (this.anyOverride = !0)));
+            n.overrideSource !== eN.u.NONE && ((this.lastOverrideSource = n.overrideSource), (this.anyOverride = !0)));
     }
 }
-var eD = n(967347),
-    ev =
+var eP = n(967347),
+    eM =
         (((s = {}).Fma = "fma"),
         (s.Aes = "aes"),
         (s.Sha = "sha"),
@@ -820,37 +896,37 @@ var eD = n(967347),
         (s.NeonDotprod = "neondotprod"),
         s);
 n(855986);
-let eP = "2026-03-surface-direct-renderer",
-    eM = (0, B.mj)({
+let eU = "2026-03-surface-direct-renderer",
+    ew = (0, B.mj)({
         kind: "user",
-        name: eP,
+        name: eU,
         defaultConfig: { enableSurfaceDirectRenderer: !1 },
         variations: { 1: { enableSurfaceDirectRenderer: !0 } },
     });
-var eU = n(446685),
-    ew = n(734057),
-    eG = n(71393),
-    ex = n(495867),
-    ek = n(412780),
-    eF = n(873985),
-    eB = n(287809),
-    eV = n(977997),
-    eH = n(129230),
-    ej = n(353835),
-    eW = n(209489),
-    eY = n(723702),
-    eK = n(927578),
-    e$ = n(856383),
-    ez = n(998218),
-    eX = n(77729),
-    eq = n(435558),
-    eQ = n.n(eq);
-let eJ = [];
-class eZ {
+var eG = n(446685),
+    ex = n(734057),
+    ek = n(71393),
+    eF = n(495867),
+    eB = n(412780),
+    eV = n(873985),
+    eH = n(287809),
+    ej = n(977997),
+    eW = n(129230),
+    eY = n(353835),
+    eK = n(209489),
+    e$ = n(723702),
+    ez = n(927578),
+    eX = n(856383),
+    eq = n(998218),
+    eQ = n(77729),
+    eZ = n(435558),
+    eJ = n.n(eZ);
+let e0 = [];
+class e1 {
     bytes = {};
     static create() {
-        let e = new eZ();
-        return (eJ.push(e), e.record);
+        let e = new e1();
+        return (e0.push(e), e.record);
     }
     record = (e) => {
         if (null != e) {
@@ -866,12 +942,12 @@ class eZ {
         }
     };
     getTotalBytes() {
-        return eQ().sum(Object.values(this.bytes));
+        return eJ().sum(Object.values(this.bytes));
     }
 }
-var e0 = n(507821),
-    e1 = n(652215);
-class e2 {
+var e2 = n(507821),
+    e3 = n(652215);
+class e6 {
     current = null;
     history = [];
     constructor(e, t) {
@@ -888,17 +964,17 @@ class e2 {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : (0, O.tB)(),
             t = this.getStateDurations(e);
         function n(e) {
-            return eQ().sumBy(t, (t) => (t.state === e ? t.durationMs : 0));
+            return eJ().sumBy(t, (t) => (t.state === e ? t.durationMs : 0));
         }
         return {
-            state_awaiting_endpoint_ms: n(e1.S7L.AWAITING_ENDPOINT),
-            state_authenticating_ms: n(e1.S7L.AUTHENTICATING),
-            state_connecting_ms: n(e1.S7L.CONNECTING),
-            state_disconnected_ms: n(e1.S7L.DISCONNECTED),
-            state_ice_checking_ms: n(e1.S7L.ICE_CHECKING),
-            state_no_route_ms: n(e1.S7L.NO_ROUTE),
-            state_rtc_connecting_ms: n(e1.S7L.RTC_CONNECTING),
-            state_rtc_disconnected_ms: n(e1.S7L.RTC_DISCONNECTED),
+            state_awaiting_endpoint_ms: n(e3.S7L.AWAITING_ENDPOINT),
+            state_authenticating_ms: n(e3.S7L.AUTHENTICATING),
+            state_connecting_ms: n(e3.S7L.CONNECTING),
+            state_disconnected_ms: n(e3.S7L.DISCONNECTED),
+            state_ice_checking_ms: n(e3.S7L.ICE_CHECKING),
+            state_no_route_ms: n(e3.S7L.NO_ROUTE),
+            state_rtc_connecting_ms: n(e3.S7L.RTC_CONNECTING),
+            state_rtc_disconnected_ms: n(e3.S7L.RTC_DISCONNECTED),
         };
     }
     getStateDurations(e) {
@@ -914,25 +990,25 @@ class e2 {
                 return n;
             })(this.history, (e, t) => ({ state: e.state, durationMs: t.startTime - e.startTime })),
             n = () => {
-                let t = eQ().last(this.history);
+                let t = eJ().last(this.history);
                 return { state: t.state, durationMs: e - t.startTime };
             };
         return (t.push(n()), t);
     }
 }
 (n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162), n(938796), n(508300));
-var e3 = n(284009),
-    e6 = n.n(e3);
-let e5 = (0, B.mj)({
+var e5 = n(284009),
+    e4 = n.n(e5);
+let e8 = (0, B.mj)({
     name: "2026-04-voice-gateway-protocol-version",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var e4 = n(111162),
-    e8 = n(927813);
-function e7() {}
-var e9 =
+var e7 = n(111162),
+    e9 = n(927813);
+function te() {}
+var tt =
     (((l = {})[(l.AUTHENTICATION_FAILED = 4004)] = "AUTHENTICATION_FAILED"),
     (l[(l.INVALID_SESSION = 4006)] = "INVALID_SESSION"),
     (l[(l.SERVER_NOT_FOUND = 4011)] = "SERVER_NOT_FOUND"),
@@ -945,10 +1021,10 @@ var e9 =
     (l[(l.DAVE_DOWNGRADE_REFUSED = 4804)] = "DAVE_DOWNGRADE_REFUSED"),
     (l[(l.DAVE_INVALID_MESSAGE = 4805)] = "DAVE_INVALID_MESSAGE"),
     l);
-let te = 20 * e8.A.Millis.SECOND,
-    tt = +e8.A.Millis.MINUTE,
-    tn = 5 * e8.A.Millis.SECOND;
-function ti(e) {
+let tn = 20 * e9.A.Millis.SECOND,
+    ti = +e9.A.Millis.MINUTE,
+    tr = 5 * e9.A.Millis.SECOND;
+function ta(e) {
     return e.map((e) => ({
         name: e.name,
         type: e.type,
@@ -959,7 +1035,7 @@ function ti(e) {
         decode: e.decode,
     }));
 }
-function tr(e) {
+function ts(e) {
     return e?.map((e) => ({
         type: e.type,
         rid: e.rid,
@@ -975,7 +1051,7 @@ function tr(e) {
                 : void 0,
     }));
 }
-function ta(e) {
+function tl(e) {
     return (
         e?.map((e) => {
             var t;
@@ -1007,7 +1083,7 @@ function ta(e) {
         }) ?? []
     );
 }
-var ts =
+var to =
     (((o = {}).Connecting = "connecting"),
     (o.Connect = "connect"),
     (o.Disconnect = "disconnect"),
@@ -1043,7 +1119,7 @@ var ts =
     (o.SendMessage = "send-message"),
     (o.WebTransportAck = "web-transport-ack"),
     o);
-class tl extends N.A {
+class td extends N.A {
     url;
     logger;
     backoff = new T.A(1e3, 5e3);
@@ -1095,11 +1171,11 @@ class tl extends N.A {
             (this.helloTimeout = setTimeout(() => {
                 let e = (0, O.tB)() - this.connectionStartTime;
                 this.handleClose(!1, 0, `The connection timed out after ${e} ms - did not receive OP_HELLO in time.`);
-            }, te)));
+            }, tn)));
         let e = (function (e) {
                 let { location: t, supportsSfuUpdate: n } = e;
-                return n && e5.getConfig({ location: t }).enabled ? 10 : 9;
-            })({ location: "RTCControlSocket", supportsSfuUpdate: em.Ay.supports(q.O5.UDP_ENDPOINT_UPDATE) }),
+                return n && e8.getConfig({ location: t }).enabled ? 10 : 9;
+            })({ location: "RTCControlSocket", supportsSfuUpdate: eT.Ay.supports(q.O5.UDP_ENDPOINT_UPDATE) }),
             t = (this.webSocket = new WebSocket(`${this.url}?v=${e}`));
         ((t.binaryType = "arraybuffer"),
             (t.onopen = () => {
@@ -1120,7 +1196,7 @@ class tl extends N.A {
                 if (
                     (this.emit("receive-message", i, a),
                     r && (this.lastRecvSeqNum = r),
-                    e4.default.isLoggingGatewayEvents)
+                    e7.default.isLoggingGatewayEvents)
                 )
                     if (a instanceof Uint8Array) {
                         let e = [...a].map((e) => e.toString(16).padStart(2, "0")).join("");
@@ -1147,7 +1223,7 @@ class tl extends N.A {
                             a.media_session_id && this.emit("media-session-id", a.media_session_id),
                             a.sdp ? this.emit("sdp", a.sdp) : a.mode && this.emit("encryption", a.mode, a.secret_key),
                             a.keyframe_interval && this.emit("keyframe-interval", a.keyframe_interval));
-                        let s = null == (n = ed(a)) ? null : el(n.dave_protocol_version);
+                        let s = null == (n = eu(a)) ? null : ed(n.dave_protocol_version);
                         if (null == s) {
                             this.disconnectForInvalidDaveMessage(`op ${i} dave_protocol_version`);
                             break;
@@ -1166,7 +1242,7 @@ class tl extends N.A {
                         this.handleHeartbeatAck(a);
                         break;
                     case 12:
-                        this.emit("video", a.user_id, a.audio_ssrc, a.video_ssrc, ta(a.streams));
+                        this.emit("video", a.user_id, a.audio_ssrc, a.video_ssrc, tl(a.streams));
                         break;
                     case 11:
                         this.emit("client-connect", a.user_ids);
@@ -1196,10 +1272,10 @@ class tl extends N.A {
                         break;
                     case 21: {
                         let e = (function (e) {
-                            let t = ed(e);
+                            let t = eu(e);
                             if (null == t) return null;
-                            let n = el(t.transition_id),
-                                i = el(t.protocol_version);
+                            let n = ed(t.transition_id),
+                                i = ed(t.protocol_version);
                             return null == n || null == i ? null : { transitionId: n, protocolVersion: i };
                         })(a);
                         if (null == e) {
@@ -1211,7 +1287,7 @@ class tl extends N.A {
                     }
                     case 22: {
                         let e,
-                            t = null == (e = ed(a)) ? null : el(e.transition_id);
+                            t = null == (e = eu(a)) ? null : ed(e.transition_id);
                         if (null == t) {
                             this.disconnectForInvalidDaveMessage(`op ${i}`);
                             break;
@@ -1221,11 +1297,11 @@ class tl extends N.A {
                     }
                     case 24: {
                         let e = (function (e) {
-                            let t = ed(e);
+                            let t = eu(e);
                             if (null == t) return null;
                             let { epoch: n } = t;
                             if ("number" != typeof n || !Number.isSafeInteger(n) || n < 0) return null;
-                            let i = el(t.protocol_version);
+                            let i = ed(t.protocol_version);
                             return null == i ? null : { epoch: String(n), protocolVersion: i };
                         })(a);
                         if (null == e) {
@@ -1242,7 +1318,7 @@ class tl extends N.A {
                         this.emit("mls-proposals", a);
                         break;
                     case 29: {
-                        let e = ec(a);
+                        let e = e_(a);
                         if (null == e) {
                             this.disconnectForInvalidDaveMessage(`op ${i}`);
                             break;
@@ -1251,7 +1327,7 @@ class tl extends N.A {
                         break;
                     }
                     case 30: {
-                        let e = ec(a);
+                        let e = e_(a);
                         if (null == e) {
                             this.disconnectForInvalidDaveMessage(`op ${i}`);
                             break;
@@ -1287,7 +1363,7 @@ class tl extends N.A {
             n = this.webSocket;
         if (null == n || n.readyState !== WebSocket.OPEN) return;
         let i = JSON.stringify({ op: e, d: t });
-        (e4.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
+        (e7.default.isLoggingGatewayEvents && this.logger.info(`<~ ${i}`), this.emit("send-message", e, t));
         try {
             n.send(i);
         } catch (e) {}
@@ -1308,7 +1384,7 @@ class tl extends N.A {
         null !== this.token &&
         null !== this.sessionId &&
         this.resumable &&
-        (null == this.lastHeartbeatAckTime || e - this.lastHeartbeatAckTime <= tt)
+        (null == this.lastHeartbeatAckTime || e - this.lastHeartbeatAckTime <= ti)
             ? (this.doResume(), (this.lastHeartbeatAckTime = e))
             : this.disconnect(!1, 4801, "Cannot resume connection.");
     }
@@ -1329,11 +1405,11 @@ class tl extends N.A {
     }
     handleHello(e) {
         if (((this.serverVersion = e.v ?? 3), this.serverVersion <= 3)) {
-            let t = eY.isPlatformEmbedded ? 0.25 : 0.1;
+            let t = e$.isPlatformEmbedded ? 0.25 : 0.1;
             this.heartbeatInterval = e.heartbeat_interval * t;
         } else
             ((this.heartbeatInterval = e.heartbeat_interval * this.heartbeatIntervalModifier),
-                eY.isPlatformEmbedded || (this.heartbeatInterval = Math.min(tn, this.heartbeatInterval ?? 0 / 0)));
+                e$.isPlatformEmbedded || (this.heartbeatInterval = Math.min(tr, this.heartbeatInterval ?? 0 / 0)));
         let t = (0, O.tB)() - this.connectionStartTime;
         (this.logger.info(
             `[HELLO] heartbeat interval: ${this.heartbeatInterval ?? "??"}, version: ${this.serverVersion}, took ${t} ms`,
@@ -1345,7 +1421,7 @@ class tl extends N.A {
         let t = (0, O.tB)() - this.connectionStartTime;
         (this.logger.info(`[READY] took ${t} ms`),
             this.serverVersion >= 6 && this.send(16, {}),
-            this.emit("ready", e.ip, e.port, e.modes, e.ssrc, ta(e.streams), e.experiments));
+            this.emit("ready", e.ip, e.port, e.modes, e.ssrc, tl(e.streams), e.experiments));
     }
     supportsSfuUpdate() {
         return this.serverVersion >= 10;
@@ -1387,7 +1463,7 @@ class tl extends N.A {
         (this.stopHeartbeater(), this.clearHelloTimeout());
         let t = this.webSocket;
         ((this.webSocket = null),
-            null != t && ((t.onopen = e7), (t.onmessage = e7), (t.onerror = e7), (t.onclose = e7), e?.(t)),
+            null != t && ((t.onopen = te), (t.onmessage = te), (t.onerror = te), (t.onclose = te), e?.(t)),
             this.backoff.cancel());
     }
     cleanupState() {
@@ -1406,7 +1482,7 @@ class tl extends N.A {
                 (i = 2 * !!(n = this.serverVersion >= 8)),
                 t.length < i + 1
                     ? null
-                    : { sequenceNumber: n ? eo(t, 0) : null, opcode: t[i], payload: t.subarray(i + 1) });
+                    : { sequenceNumber: n ? ec(t, 0) : null, opcode: t[i], payload: t.subarray(i + 1) });
         return null == r ? null : { op: r.opcode, seq: r.sequenceNumber, d: r.payload };
     }
     disconnectForInvalidDaveMessage(e) {
@@ -1435,7 +1511,7 @@ class tl extends N.A {
         this.logger.warn(`[HEARTBEAT ACK TIMEOUT] reconnecting in ${(e / 1e3).toFixed(2)} seconds.`);
     }
     startHeartbeater() {
-        (e6()(null != this.heartbeatInterval, "RTCControlSocket: Heartbeat interval should never null here."),
+        (e4()(null != this.heartbeatInterval, "RTCControlSocket: Heartbeat interval should never null here."),
             this.logger.info(`Starting heartbeat with interval: ${this.heartbeatInterval}`),
             null !== this.heartbeater && clearInterval(this.heartbeater),
             (this.heartbeatAck = !0),
@@ -1486,7 +1562,7 @@ class tl extends N.A {
                 token: a,
                 max_dave_protocol_version: s,
                 video: l,
-                streams: tr(o),
+                streams: ts(o),
             }));
     }
     expeditedHeartbeat(e) {
@@ -1536,7 +1612,7 @@ class tl extends N.A {
         (null == n
             ? (r = null)
             : "sdp" in n && null != n.sdp && "" !== n.sdp
-              ? ((r = n.sdp), (a = { ...n, codecs: ti(n.codecs), rtc_connection_id: t }))
+              ? ((r = n.sdp), (a = { ...n, codecs: ta(n.codecs), rtc_connection_id: t }))
               : "address" in n &&
                 null != n.address &&
                 "" !== n.address &&
@@ -1544,11 +1620,11 @@ class tl extends N.A {
                 null != n.mode &&
                 "" !== n.mode &&
                 ((r = { address: n.address, port: n.port, mode: n.mode }),
-                (a = { ...n, codecs: ti(n.codecs), rtc_connection_id: t, experiments: i })),
+                (a = { ...n, codecs: ta(n.codecs), rtc_connection_id: t, experiments: i })),
             this.send(1, { protocol: e, data: r, ...a }));
     }
     updateSession(e) {
-        this.send(14, { codecs: ti(e.codecs) });
+        this.send(14, { codecs: ta(e.codecs) });
     }
     speaking(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0,
@@ -1556,7 +1632,7 @@ class tl extends N.A {
         this.send(5, { speaking: this.serverVersion <= 3 ? !!e : e, delay: t, ssrc: n });
     }
     video(e, t, n, i) {
-        this.send(12, { audio_ssrc: e, video_ssrc: t, rtx_ssrc: n, streams: tr(i) });
+        this.send(12, { audio_ssrc: e, video_ssrc: t, rtx_ssrc: n, streams: ts(i) });
     }
     mediaSinkWants(e) {
         this.serverVersion >= 5 && this.send(15, e);
@@ -1593,21 +1669,21 @@ class tl extends N.A {
         this.send(34, {});
     }
 }
-var to = n(4511),
-    td = n(52133),
-    tc = n(676279),
-    tu = n(661191),
-    t_ = n(590087);
-let tE = { any: 100 },
-    tA = { any: 0 },
-    tf = 30 * e8.A.Millis.SECOND,
-    th = 120 * e8.A.Millis.SECOND,
-    tI = -1 !== (0, tc.EL)();
-var tp = (((d = {}).UserSSRCUpdate = "user-ssrc-update"), (d.Update = "update"), d);
-function tm(e) {
-    return (0, eY.HZ)() ? { ...tA } : { any: e };
+var tc = n(4511),
+    tu = n(52133),
+    t_ = n(676279),
+    tE = n(661191),
+    tA = n(590087);
+let tf = { any: 100 },
+    th = { any: 0 },
+    tI = 30 * e9.A.Millis.SECOND,
+    tp = 120 * e9.A.Millis.SECOND,
+    tm = -1 !== (0, t_.EL)();
+var tg = (((d = {}).UserSSRCUpdate = "user-ssrc-update"), (d.Update = "update"), d);
+function tT(e) {
+    return (0, e$.HZ)() ? { ...th } : { any: e };
 }
-class tg extends N.A {
+class tS extends N.A {
     userId;
     isStageChannel;
     supportsSeamless;
@@ -1621,7 +1697,7 @@ class tg extends N.A {
     offscreenUsers = {};
     offscreenDisabledUsers = {};
     streamPixelCounts = {};
-    latestWants = tm(100);
+    latestWants = tT(100);
     participants = new Set();
     selectedParticipantId = null;
     delayedCall;
@@ -1630,7 +1706,7 @@ class tg extends N.A {
     simulcastDebugOverrides = new Map();
     videoHealthManager = null;
     otherUsers = new Set();
-    constructor(e, t, n, i = new to.r()) {
+    constructor(e, t, n, i = new tc.r()) {
         (super(),
             (this.userId = e),
             (this.isStageChannel = t),
@@ -1638,7 +1714,7 @@ class tg extends N.A {
             (this.ladder = i),
             (this.delayedCall = new G.J_(100, this.update)),
             (this.offscreenTimeout = new G.Ep()),
-            t_.X.on(t_.N.IncomingVideoEnabledChanged, this.incomingVideoEnabledChanged));
+            tA.X.on(tA.N.IncomingVideoEnabledChanged, this.incomingVideoEnabledChanged));
     }
     getWantsLevel() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 0,
@@ -1655,15 +1731,15 @@ class tg extends N.A {
         return 1 === this.otherUsers.size;
     }
     updateCallUserIds(e) {
-        ((this.otherUsers = new Set(e)), this.otherUsers.delete(ep.default.getId()), this.update());
+        ((this.otherUsers = new Set(e)), this.otherUsers.delete(eg.default.getId()), this.update());
     }
     shouldReceiveFromUser(e) {
         let t = !(
             this.connection?.getLocalVideoDisabled(e) ||
             (this.userVideoDisabled(e) &&
-                this.videoHealthManager?.getCurrentVideoToggleState(e) !== e1.bb8.AUTO_PROBING)
+                this.videoHealthManager?.getCurrentVideoToggleState(e) !== e3.bb8.AUTO_PROBING)
         );
-        return t_.X.isIncomingVideoEnabled() && t;
+        return tA.X.isIncomingVideoEnabled() && t;
     }
     addLru = (e, t, n) => {
         if ((n.push(e), n.length <= 3)) return;
@@ -1680,7 +1756,7 @@ class tg extends N.A {
         if (!this.connection?.getActiveOutputSinkTrackingEnabled()) return;
         let e = Date.now(),
             t = [];
-        for (let [n, i] of tu.default.entries(this.streamIds))
+        for (let [n, i] of tE.default.entries(this.streamIds))
             null != i &&
                 (this.connection?.getHasActiveVideoOutputSink(i)
                     ? (delete this.offscreenUsers[n], delete this.offscreenDisabledUsers[n])
@@ -1704,11 +1780,11 @@ class tg extends N.A {
     };
     invertWants(e, t) {
         for (let n of Object.values(this.videoSsrcs)) {
-            if (!tI) {
+            if (!tm) {
                 for (let i of n) e[i.ssrc] = t;
                 continue;
             }
-            let i = eQ().minBy(n, (e) => e.quality);
+            let i = eJ().minBy(n, (e) => e.quality);
             for (let t of n) e[t.ssrc] = 100 * (t.ssrc === i?.ssrc);
         }
         for (let t of Object.values(this.audioSsrcs)) e[t] = 100;
@@ -1718,11 +1794,11 @@ class tg extends N.A {
         return function () {
             let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [],
                 n = e.getWantsLevel(),
-                i = tm(n),
+                i = tT(n),
                 r = i;
-            ((0, eY.HZ)() && (e.invertWants(i, n), tI && (r = { ...i })), e.updateOffscreenUsers());
-            let a = (0, eY.xl)() && e.isOneToOneCall() && !e.isStageChannel;
-            for (let [r, s] of tu.default.entries(e.videoSsrcs)) {
+            ((0, e$.HZ)() && (e.invertWants(i, n), tm && (r = { ...i })), e.updateOffscreenUsers());
+            let a = (0, e$.xl)() && e.isOneToOneCall() && !e.isStageChannel;
+            for (let [r, s] of tE.default.entries(e.videoSsrcs)) {
                 let l = [],
                     o = !1,
                     d = e.streamPixelCounts[e.streamIds[r]] ?? 0,
@@ -1751,13 +1827,13 @@ class tg extends N.A {
                 (e.supportsSeamless && o) || (l = [u]),
                 s))
                     l.includes(t.ssrc) || delete e.framesReceived[t.ssrc];
-                (t.includes(r) || (void 0 !== e.remoteVideoSsrcs[r] && !(0, td.A)(e.remoteVideoSsrcs[r], l))) &&
+                (t.includes(r) || (void 0 !== e.remoteVideoSsrcs[r] && !(0, tu.A)(e.remoteVideoSsrcs[r], l))) &&
                     ((e.remoteVideoSsrcs[r] = [...l]), e.emit("user-ssrc-update", r, e.audioSsrcs[r], l));
             }
-            let s = tI ? r : i;
+            let s = tm ? r : i;
             for (let [t, n] of Object.entries(e.audioSsrcs)) e.connection?.getLocalMute(t) && (s[n] = 0);
             return (
-                null == e.connection || eQ().isEqual(e.latestWants, s) || ((e.latestWants = s), e.emit("update", s)), s
+                null == e.connection || eJ().isEqual(e.latestWants, s) || ((e.latestWants = s), e.emit("update", s)), s
             );
         };
     })();
@@ -1822,8 +1898,8 @@ class tg extends N.A {
             (this.framesReceived = {}),
             (this.streamIds = {}),
             (this.streamPixelCounts = {}),
-            (this.latestWants = tm(100)),
-            t_.X.off(t_.N.IncomingVideoEnabledChanged, this.incomingVideoEnabledChanged));
+            (this.latestWants = tT(100)),
+            tA.X.off(tA.N.IncomingVideoEnabledChanged, this.incomingVideoEnabledChanged));
     }
     setSelectedParticipant(e) {
         if (e === this.selectedParticipantId) return this.latestWants;
@@ -1862,7 +1938,7 @@ class tg extends N.A {
         return e;
     }
     getOffscreenTimeoutMs() {
-        return this.isStageChannel ? th : tf;
+        return this.isStageChannel ? tp : tI;
     }
     getSimulcastOverrideQuality(e) {
         return this.simulcastDebugOverrides.has(e) ? this.simulcastDebugOverrides.get(e) : q.r8.NO_OVERRIDE;
@@ -1871,13 +1947,13 @@ class tg extends N.A {
         this.update();
     };
 }
-var tT = n(23845),
-    tS = n(687658);
-class tN {
+var tN = n(23845),
+    tC = n(687658);
+class tO {
     connection;
     pttQueueLatencyHistogram;
     constructor(e) {
-        ((this.connection = e), (this.pttQueueLatencyHistogram = new tS.d()));
+        ((this.connection = e), (this.pttQueueLatencyHistogram = new tC.d()));
     }
     start() {
         this.connection.on(C.yq.Stats, this.sampleStats);
@@ -1897,7 +1973,7 @@ class tN {
     }
     sampleStats = (e) => {
         null != e &&
-            eQ().forEach(e.rtp.outbound, (e) => {
+            eJ().forEach(e.rtp.outbound, (e) => {
                 if ("audio" === e.type)
                     for (let t of e.pttQueueLatencyMicrosSamples ?? []) {
                         let e = t / 1e3;
@@ -1906,15 +1982,15 @@ class tN {
             });
     };
 }
-var tC = n(637936),
-    tO = n(357758),
-    tR = n(912630),
-    ty = n(544180);
-function tL(e) {
+var tR = n(637936),
+    ty = n(357758),
+    tL = n(912630),
+    tb = n(544180);
+function tD(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
     return null != e ? Math.round(e) : t;
 }
-class tb {
+class tv {
     _networkStats;
     _lastSampleTimestamp;
     constructor() {
@@ -1923,10 +1999,10 @@ class tb {
     _initStats() {
         let e = { effectiveConnectionSpeedBuckets: {}, connectionTypeBuckets: {} };
         return (
-            Object.values(e1.wY_).forEach((t) => {
+            Object.values(e3.wY_).forEach((t) => {
                 e.connectionTypeBuckets[t] = 0;
             }),
-            Object.values(e1.NKC).forEach((t) => {
+            Object.values(e3.NKC).forEach((t) => {
                 e.effectiveConnectionSpeedBuckets[t] = 0;
             }),
             e
@@ -1935,41 +2011,41 @@ class tb {
     getStats() {
         let { _networkStats: e } = this;
         return {
-            duration_connection_type_wifi: tL(e.connectionTypeBuckets[e1.wY_.WIFI]),
-            duration_connection_type_cellular: tL(e.connectionTypeBuckets[e1.wY_.CELLULAR]),
-            duration_connection_type_ethernet: tL(e.connectionTypeBuckets[e1.wY_.ETHERNET]),
-            duration_connection_type_bluetooth: tL(e.connectionTypeBuckets[e1.wY_.BLUETOOTH]),
-            duration_connection_type_other: tL(e.connectionTypeBuckets[e1.wY_.OTHER]),
-            duration_connection_type_unknown: tL(e.connectionTypeBuckets[e1.wY_.UNKNOWN]),
-            duration_connection_type_none: tL(e.connectionTypeBuckets[e1.wY_.NONE]),
-            duration_effective_connection_speed_2g: tL(e.effectiveConnectionSpeedBuckets[e1.NKC.TWO_G]),
-            duration_effective_connection_speed_3g: tL(e.effectiveConnectionSpeedBuckets[e1.NKC.THREE_G]),
-            duration_effective_connection_speed_4g: tL(e.effectiveConnectionSpeedBuckets[e1.NKC.FOUR_G]),
-            duration_effective_connection_speed_5g: tL(e.effectiveConnectionSpeedBuckets[e1.NKC.FIVE_G]),
-            duration_effective_connection_speed_unknown: tL(e.effectiveConnectionSpeedBuckets[e1.NKC.UNKNOWN]),
+            duration_connection_type_wifi: tD(e.connectionTypeBuckets[e3.wY_.WIFI]),
+            duration_connection_type_cellular: tD(e.connectionTypeBuckets[e3.wY_.CELLULAR]),
+            duration_connection_type_ethernet: tD(e.connectionTypeBuckets[e3.wY_.ETHERNET]),
+            duration_connection_type_bluetooth: tD(e.connectionTypeBuckets[e3.wY_.BLUETOOTH]),
+            duration_connection_type_other: tD(e.connectionTypeBuckets[e3.wY_.OTHER]),
+            duration_connection_type_unknown: tD(e.connectionTypeBuckets[e3.wY_.UNKNOWN]),
+            duration_connection_type_none: tD(e.connectionTypeBuckets[e3.wY_.NONE]),
+            duration_effective_connection_speed_2g: tD(e.effectiveConnectionSpeedBuckets[e3.NKC.TWO_G]),
+            duration_effective_connection_speed_3g: tD(e.effectiveConnectionSpeedBuckets[e3.NKC.THREE_G]),
+            duration_effective_connection_speed_4g: tD(e.effectiveConnectionSpeedBuckets[e3.NKC.FOUR_G]),
+            duration_effective_connection_speed_5g: tD(e.effectiveConnectionSpeedBuckets[e3.NKC.FIVE_G]),
+            duration_effective_connection_speed_unknown: tD(e.effectiveConnectionSpeedBuckets[e3.NKC.UNKNOWN]),
         };
     }
     incrementNetworkStats(e) {
         let t = (e - this._lastSampleTimestamp) / 1e3,
-            n = ty.A.getEffectiveConnectionSpeed();
-        n === e1.NKC.SLOW_TWO_G && (n = e1.NKC.TWO_G);
-        let i = ty.A.getType();
-        (i === e1.wY_.WIMAX && (i = e1.wY_.WIFI),
+            n = tb.A.getEffectiveConnectionSpeed();
+        n === e3.NKC.SLOW_TWO_G && (n = e3.NKC.TWO_G);
+        let i = tb.A.getType();
+        (i === e3.wY_.WIMAX && (i = e3.wY_.WIFI),
             (this._networkStats.effectiveConnectionSpeedBuckets[n] += t),
             (this._networkStats.connectionTypeBuckets[i] += t),
             (this._lastSampleTimestamp = e));
     }
 }
-var tD = n(166929);
-function tv(e) {
+var tP = n(166929);
+function tM(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
     return null != e ? Math.round(e) : t;
 }
-var tP = (((c = {}).FpsUpdate = "fps-update"), c);
-class tM extends N.A {
+var tU = (((c = {}).FpsUpdate = "fps-update"), c);
+class tw extends N.A {
     connection;
     timestampProducer;
-    networkQuality = new tb();
+    networkQuality = new tv();
     paused;
     pausedCount = 0;
     zeroReceivers;
@@ -2025,7 +2101,7 @@ class tM extends N.A {
             (this.cameraOpportunityDuration = new O.w6(!1, t)),
             (this.cameraSendDuration = new O.w6(!1, t)),
             (this.videoBackgroundEnabledDuration = new O.w6(!1, t)),
-            (this.videoEntropy = new tS.d()));
+            (this.videoEntropy = new tC.d()));
     }
     addUserToStatsCollectionPausedSet(e) {
         this.statCollectionPausedUsers.add(e);
@@ -2037,11 +2113,11 @@ class tM extends N.A {
         ((this.streamStart = this.timestampProducer.now()), this.connection.on(C.yq.Stats, this.sampleStats));
     }
     setOutboundSsrc(e) {
-        null == this.outboundStats[e] && (this.outboundStats[e] = new tD.ET(this.timestampProducer));
+        null == this.outboundStats[e] && (this.outboundStats[e] = new tP.ET(this.timestampProducer));
     }
     getOrCreateInboundStats(e) {
         return (
-            null == this.inboundStats[e] && (this.inboundStats[e] = new tD.dg(this.timestampProducer)),
+            null == this.inboundStats[e] && (this.inboundStats[e] = new tP.dg(this.timestampProducer)),
             this.inboundStats[e]
         );
     }
@@ -2055,7 +2131,7 @@ class tM extends N.A {
             (this.outboundStats[parseInt(n)].continueAggregationFrom(i, t),
                 i.isVideoStopped && this.outboundStats[parseInt(n)].setVideoStopped(!0, i.videoStoppedReasons));
         }
-        for (let n of tu.default.keys(e.inboundStats)) {
+        for (let n of tE.default.keys(e.inboundStats)) {
             let i = e.inboundStats[n],
                 r = this.getOrCreateInboundStats(n);
             (r.continueAggregationFrom(i, t), i.isVideoStopped && r.setVideoStopped(!0, i.videoStoppedReasons));
@@ -2078,11 +2154,11 @@ class tM extends N.A {
         this.callUserIdsCount = e;
     }
     setInboundUser(e, t) {
-        this.getOrCreateInboundStats(e).setVideoStopped(0 === t, tD.iF.SenderStopped);
+        this.getOrCreateInboundStats(e).setVideoStopped(0 === t, tP.iF.SenderStopped);
     }
     setUserVideoDisabled(e, t) {
         let n = this.getOrCreateInboundStats(e);
-        (n.setVideoStopped(t, tD.iF.ClientSideDisableVideo),
+        (n.setVideoStopped(t, tP.iF.ClientSideDisableVideo),
             !t &&
                 n.statsWindow.length > 0 &&
                 0 === n.statsWindow[0].packets &&
@@ -2096,10 +2172,10 @@ class tM extends N.A {
     }
     pause() {
         (!this.paused.value && this.pausedCount++,
-            eQ().forEach(this.outboundStats, (e) => {
+            eJ().forEach(this.outboundStats, (e) => {
                 e.statsWindow = [];
             }),
-            eQ().forEach(this.inboundStats, (e) => {
+            eJ().forEach(this.inboundStats, (e) => {
                 e.statsWindow = [];
             }),
             this.updateSendState({ paused: !0 }));
@@ -2131,7 +2207,7 @@ class tM extends N.A {
             let n = new Map();
             for (let i of this.outboundStats[t].getCodecsUsed()) {
                 let r = i.toUpperCase();
-                (n.set(r, tv(this.outboundStats[t].codecBuckets[r])), e.set(parseInt(t), n));
+                (n.set(r, tM(this.outboundStats[t].codecBuckets[r])), e.set(parseInt(t), n));
             }
         }
         return e;
@@ -2142,7 +2218,7 @@ class tM extends N.A {
             let n = new Map();
             for (let i of this.inboundStats[t].getCodecsUsed()) {
                 let r = i.toUpperCase();
-                (n.set(r, tv(this.inboundStats[t].codecBuckets[r])), e.set(t, n));
+                (n.set(r, tM(this.inboundStats[t].codecBuckets[r])), e.set(t, n));
             }
         }
         return e;
@@ -2158,12 +2234,12 @@ class tM extends N.A {
             }
             return {
                 codec_asymmetric_session: n,
-                codec_h264_encode_duration_sec: i.get(tD.Wn.H264) ?? 0,
-                codec_h265_encode_duration_sec: i.get(tD.Wn.H265) ?? 0,
-                codec_vp8_encode_duration_sec: i.get(tD.Wn.VP8) ?? 0,
-                codec_vp9_encode_duration_sec: i.get(tD.Wn.VP9) ?? 0,
-                codec_av1_encode_duration_sec: i.get(tD.Wn.AV1) ?? 0,
-                codec_unknown_encode_duration_sec: i.get(tD.Wn.UNKNOWN) ?? 0,
+                codec_h264_encode_duration_sec: i.get(tP.Wn.H264) ?? 0,
+                codec_h265_encode_duration_sec: i.get(tP.Wn.H265) ?? 0,
+                codec_vp8_encode_duration_sec: i.get(tP.Wn.VP8) ?? 0,
+                codec_vp9_encode_duration_sec: i.get(tP.Wn.VP9) ?? 0,
+                codec_av1_encode_duration_sec: i.get(tP.Wn.AV1) ?? 0,
+                codec_unknown_encode_duration_sec: i.get(tP.Wn.UNKNOWN) ?? 0,
             };
         }
         {
@@ -2172,12 +2248,12 @@ class tM extends N.A {
                 e.has(t) && (i = e.get(t)),
                 {
                     codec_asymmetric_session: n,
-                    codec_h264_decode_duration_sec: i.get(tD.Wn.H264) ?? 0,
-                    codec_h265_decode_duration_sec: i.get(tD.Wn.H265) ?? 0,
-                    codec_vp8_decode_duration_sec: i.get(tD.Wn.VP8) ?? 0,
-                    codec_vp9_decode_duration_sec: i.get(tD.Wn.VP9) ?? 0,
-                    codec_av1_decode_duration_sec: i.get(tD.Wn.AV1) ?? 0,
-                    codec_unknown_decode_duration_sec: i.get(tD.Wn.UNKNOWN) ?? 0,
+                    codec_h264_decode_duration_sec: i.get(tP.Wn.H264) ?? 0,
+                    codec_h265_decode_duration_sec: i.get(tP.Wn.H265) ?? 0,
+                    codec_vp8_decode_duration_sec: i.get(tP.Wn.VP8) ?? 0,
+                    codec_vp9_decode_duration_sec: i.get(tP.Wn.VP9) ?? 0,
+                    codec_av1_decode_duration_sec: i.get(tP.Wn.AV1) ?? 0,
+                    codec_unknown_decode_duration_sec: i.get(tP.Wn.UNKNOWN) ?? 0,
                 }
             );
         }
@@ -2194,7 +2270,7 @@ class tM extends N.A {
     getOutboundStats() {
         let e = [];
         return (
-            eQ().forEach(this.outboundStats, (t, n) => {
+            eJ().forEach(this.outboundStats, (t, n) => {
                 let i,
                     r = this.connection?.getStreamParameters();
                 r.length > 1 &&
@@ -2210,7 +2286,7 @@ class tM extends N.A {
                     u = this.videoEntropy.getReport(s),
                     _ = t.aggregationDuration / 1e3,
                     E =
-                        (0, eY.HZ)() || (0, eY.un)() || (0, eY.m0)()
+                        (0, e$.HZ)() || (0, e$.un)() || (0, e$.m0)()
                             ? t.aggregatedProperties.framesCodec
                             : t.aggregatedProperties.screenshareFramesUnique;
                 e.push({
@@ -2234,20 +2310,20 @@ class tM extends N.A {
                     outbound_bandwidth_surplus_percentile50: c.count > 0 ? c.percentiles[50] : null,
                     outbound_bandwidth_surplus_percentile75: c.count > 0 ? c.percentiles[75] : null,
                     outbound_bandwidth_surplus_percentile99: c.count > 0 ? c.percentiles[99] : null,
-                    duration_encoder_nvidia_cuda: tv(t.encoderBuckets[tD.yo.NVIDIA_CUDA]),
-                    duration_encoder_nvidia_direct3d: tv(t.encoderBuckets[tD.yo.NVIDIA_DIRECT_3D]),
-                    duration_encoder_nvidia_vulkan: tv(t.encoderBuckets[tD.yo.NVIDIA_VULKAN]),
-                    duration_encoder_openh264: tv(t.encoderBuckets[tD.yo.OPENH264]),
-                    duration_encoder_videotoolbox: tv(t.encoderBuckets[tD.yo.VIDEOTOOLBOX]),
-                    duration_encoder_amd_direct3d: tv(t.encoderBuckets[tD.yo.AMD_DIRECT_3D]),
-                    duration_encoder_amd_vaapi: tv(t.encoderBuckets[tD.yo.AMD_VAAPI]),
-                    duration_encoder_intel: tv(t.encoderBuckets[tD.yo.INTEL]),
-                    duration_encoder_intel_direct3d: tv(t.encoderBuckets[tD.yo.INTEL_DIRECT_3D]),
-                    duration_encoder_intel_vaapi: tv(t.encoderBuckets[tD.yo.INTEL_VAAPI]),
-                    duration_encoder_vp8_libvpx: tv(t.encoderBuckets[tD.yo.VP8_LIBVPX]),
-                    duration_encoder_uncategorized: tv(t.encoderBuckets[tD.yo.UNCATEGORIZED]),
-                    duration_encoder_wmf_chrome: tv(t.encoderBuckets[tD.yo.WMF_CHROME]),
-                    duration_encoder_unknown: tv(t.encoderBuckets[tD.yo.UNKNOWN]),
+                    duration_encoder_nvidia_cuda: tM(t.encoderBuckets[tP.yo.NVIDIA_CUDA]),
+                    duration_encoder_nvidia_direct3d: tM(t.encoderBuckets[tP.yo.NVIDIA_DIRECT_3D]),
+                    duration_encoder_nvidia_vulkan: tM(t.encoderBuckets[tP.yo.NVIDIA_VULKAN]),
+                    duration_encoder_openh264: tM(t.encoderBuckets[tP.yo.OPENH264]),
+                    duration_encoder_videotoolbox: tM(t.encoderBuckets[tP.yo.VIDEOTOOLBOX]),
+                    duration_encoder_amd_direct3d: tM(t.encoderBuckets[tP.yo.AMD_DIRECT_3D]),
+                    duration_encoder_amd_vaapi: tM(t.encoderBuckets[tP.yo.AMD_VAAPI]),
+                    duration_encoder_intel: tM(t.encoderBuckets[tP.yo.INTEL]),
+                    duration_encoder_intel_direct3d: tM(t.encoderBuckets[tP.yo.INTEL_DIRECT_3D]),
+                    duration_encoder_intel_vaapi: tM(t.encoderBuckets[tP.yo.INTEL_VAAPI]),
+                    duration_encoder_vp8_libvpx: tM(t.encoderBuckets[tP.yo.VP8_LIBVPX]),
+                    duration_encoder_uncategorized: tM(t.encoderBuckets[tP.yo.UNCATEGORIZED]),
+                    duration_encoder_wmf_chrome: tM(t.encoderBuckets[tP.yo.WMF_CHROME]),
+                    duration_encoder_unknown: tM(t.encoderBuckets[tP.yo.UNKNOWN]),
                     quality: i,
                     average_encode_time_ms: t.averageEncodeTime,
                     average_encoder_vmaf_score: t.vmafScoreNum > 0 ? t.vmafScoreSum / t.vmafScoreNum : null,
@@ -2270,13 +2346,13 @@ class tM extends N.A {
                     frames_dropped_encoder_queue: t.framesDroppedEncoderQueue,
                     frames_dropped_congestion_window: t.framesDroppedCongestionWindow,
                     frames_dropped_encoder: t.framesDroppedEncoder,
-                    duration_hq_simulcast_stream_encoded: tv(this.hqSimulcastStreamEncoded.totalDurationSeconds()),
-                    duration_lq_simulcast_stream_encoded: tv(this.lqSimulcastStreamEncoded.totalDurationSeconds()),
-                    duration_both_simulcast_streams_encoded: tv(
+                    duration_hq_simulcast_stream_encoded: tM(this.hqSimulcastStreamEncoded.totalDurationSeconds()),
+                    duration_lq_simulcast_stream_encoded: tM(this.lqSimulcastStreamEncoded.totalDurationSeconds()),
+                    duration_both_simulcast_streams_encoded: tM(
                         this.bothSimulcastStreamsEncoded.totalDurationSeconds(),
                     ),
-                    duration_fps_bandwidth_limited: tv(this.bandwidthLimitedFramerate.totalDurationSeconds()),
-                    duration_resolution_bandwidth_limited: tv(this.bandwidthLimitedResolution.totalDurationSeconds()),
+                    duration_fps_bandwidth_limited: tM(this.bandwidthLimitedFramerate.totalDurationSeconds()),
+                    duration_resolution_bandwidth_limited: tM(this.bandwidthLimitedResolution.totalDurationSeconds()),
                     video_entropy_percentile1: u.count > 0 ? u.percentiles[1] : null,
                     video_entropy_percentile5: u.count > 0 ? u.percentiles[5] : null,
                     video_entropy_percentile10: u.count > 0 ? u.percentiles[10] : null,
@@ -2284,12 +2360,12 @@ class tM extends N.A {
                     video_entropy_percentile50: u.count > 0 ? u.percentiles[50] : null,
                     video_entropy_percentile75: u.count > 0 ? u.percentiles[75] : null,
                     video_entropy_percentile99: u.count > 0 ? u.percentiles[99] : null,
-                    duration_encoder_exynos: tv(t.encoderBuckets[tD.yo.EXYNOS]),
-                    duration_encoder_qualcomm: tv(t.encoderBuckets[tD.yo.QUALCOMM]),
-                    duration_encoder_mediatek: tv(t.encoderBuckets[tD.yo.MEDIATEK]),
-                    duration_encoder_wmf_sw: tv(t.encoderBuckets[tD.yo.WMF_SW]),
-                    duration_encoder_wmf_hw: tv(t.encoderBuckets[tD.yo.WMF_HW]),
-                    duration_encoder_wmf_direct3d: tv(t.encoderBuckets[tD.yo.WMF_DIRECT_3D]),
+                    duration_encoder_exynos: tM(t.encoderBuckets[tP.yo.EXYNOS]),
+                    duration_encoder_qualcomm: tM(t.encoderBuckets[tP.yo.QUALCOMM]),
+                    duration_encoder_mediatek: tM(t.encoderBuckets[tP.yo.MEDIATEK]),
+                    duration_encoder_wmf_sw: tM(t.encoderBuckets[tP.yo.WMF_SW]),
+                    duration_encoder_wmf_hw: tM(t.encoderBuckets[tP.yo.WMF_HW]),
+                    duration_encoder_wmf_direct3d: tM(t.encoderBuckets[tP.yo.WMF_DIRECT_3D]),
                 });
             }),
             e
@@ -2302,14 +2378,14 @@ class tM extends N.A {
         delete this.inboundStats[e];
     }
     getInboundParticipants() {
-        return tu.default.keys(this.inboundStats);
+        return tE.default.keys(this.inboundStats);
     }
     updateSendState(e) {
         (null != e.paused && (this.paused.value = e.paused),
             null != e.receivers && (this.zeroReceivers.value = 0 === e.receivers));
         let t = this.paused.value || this.zeroReceivers.value,
             n = this.videoStopped.value;
-        ((this.videoStopped.value = t), t !== n && eQ().forEach(this.outboundStats, (e) => (e.statsWindow = [])));
+        ((this.videoStopped.value = t), t !== n && eJ().forEach(this.outboundStats, (e) => (e.statsWindow = [])));
     }
     getStats(e) {
         if (null == e) return null;
@@ -2325,51 +2401,51 @@ class tM extends N.A {
             c = e.systemResources.getStats(),
             u = {
                 duration: Math.floor(n / 1e3),
-                duration_aggregation: tv(i),
-                duration_stopped_receiving: tv(e.videoStoppedDuration.asSeconds()),
-                duration_stream_under_8mbps: tv(e.bitrateBuckets[8e6]),
-                duration_stream_under_7mbps: tv(e.bitrateBuckets[7e6]),
-                duration_stream_under_6mbps: tv(e.bitrateBuckets[6e6]),
-                duration_stream_under_5mbps: tv(e.bitrateBuckets[5e6]),
-                duration_stream_under_4mbps: tv(e.bitrateBuckets[4e6]),
-                duration_stream_under_3mbps: tv(e.bitrateBuckets[3e6]),
-                duration_stream_under_2mbps: tv(e.bitrateBuckets[2e6]),
-                duration_stream_under_1_5mbps: tv(e.bitrateBuckets[15e5]),
-                duration_stream_under_1mbps: tv(e.bitrateBuckets[1e6]),
-                duration_stream_under_0_5mbps: tv(e.bitrateBuckets[5e5]),
-                duration_stream_at_0mbps: tv(e.bitrateBuckets[0]),
-                duration_fps_under_60: tv(e.fpsBuckets[60]),
-                duration_fps_under_55: tv(e.fpsBuckets[55]),
-                duration_fps_under_50: tv(e.fpsBuckets[50]),
-                duration_fps_under_45: tv(e.fpsBuckets[45]),
-                duration_fps_under_40: tv(e.fpsBuckets[40]),
-                duration_fps_under_35: tv(e.fpsBuckets[35]),
-                duration_fps_under_30: tv(e.fpsBuckets[30]),
-                duration_fps_under_25: tv(e.fpsBuckets[25]),
-                duration_fps_under_20: tv(e.fpsBuckets[20]),
-                duration_fps_under_15: tv(e.fpsBuckets[15]),
-                duration_fps_under_10: tv(e.fpsBuckets[10]),
-                duration_fps_under_5: tv(e.fpsBuckets[5]),
-                duration_fps_at_0: tv(e.fpsBuckets[0]),
+                duration_aggregation: tM(i),
+                duration_stopped_receiving: tM(e.videoStoppedDuration.asSeconds()),
+                duration_stream_under_8mbps: tM(e.bitrateBuckets[8e6]),
+                duration_stream_under_7mbps: tM(e.bitrateBuckets[7e6]),
+                duration_stream_under_6mbps: tM(e.bitrateBuckets[6e6]),
+                duration_stream_under_5mbps: tM(e.bitrateBuckets[5e6]),
+                duration_stream_under_4mbps: tM(e.bitrateBuckets[4e6]),
+                duration_stream_under_3mbps: tM(e.bitrateBuckets[3e6]),
+                duration_stream_under_2mbps: tM(e.bitrateBuckets[2e6]),
+                duration_stream_under_1_5mbps: tM(e.bitrateBuckets[15e5]),
+                duration_stream_under_1mbps: tM(e.bitrateBuckets[1e6]),
+                duration_stream_under_0_5mbps: tM(e.bitrateBuckets[5e5]),
+                duration_stream_at_0mbps: tM(e.bitrateBuckets[0]),
+                duration_fps_under_60: tM(e.fpsBuckets[60]),
+                duration_fps_under_55: tM(e.fpsBuckets[55]),
+                duration_fps_under_50: tM(e.fpsBuckets[50]),
+                duration_fps_under_45: tM(e.fpsBuckets[45]),
+                duration_fps_under_40: tM(e.fpsBuckets[40]),
+                duration_fps_under_35: tM(e.fpsBuckets[35]),
+                duration_fps_under_30: tM(e.fpsBuckets[30]),
+                duration_fps_under_25: tM(e.fpsBuckets[25]),
+                duration_fps_under_20: tM(e.fpsBuckets[20]),
+                duration_fps_under_15: tM(e.fpsBuckets[15]),
+                duration_fps_under_10: tM(e.fpsBuckets[10]),
+                duration_fps_under_5: tM(e.fpsBuckets[5]),
+                duration_fps_at_0: tM(e.fpsBuckets[0]),
                 avg_resolution: e.intervalTotal > 0 ? Math.round(e.resolutionTotal / e.intervalTotal) : 0,
                 avg_minor_resolution: e.intervalTotal > 0 ? Math.round(e.minorResolutionTotal / e.intervalTotal) : 0,
                 avg_major_resolution: e.intervalTotal > 0 ? Math.round(e.majorResolutionTotal / e.intervalTotal) : 0,
                 min_resolution_width: e.minWidth ?? null,
                 min_resolution_height: e.minHeight ?? null,
-                duration_resolution_under_720: tv(e.resolutionBuckets[720]),
-                duration_resolution_under_480: tv(e.resolutionBuckets[480]),
-                duration_resolution_under_360: tv(e.resolutionBuckets[360]),
+                duration_resolution_under_720: tM(e.resolutionBuckets[720]),
+                duration_resolution_under_480: tM(e.resolutionBuckets[480]),
+                duration_resolution_under_360: tM(e.resolutionBuckets[360]),
                 num_pauses: this.pausedCount,
-                duration_paused: tv(this.paused.totalDuration() / 1e3),
-                duration_zero_receivers: tv(this.zeroReceivers.totalDuration() / 1e3),
-                duration_video_stopped: tv(this.videoStopped.totalDuration() / 1e3),
-                duration_hq_simulcast_stream_watched: tv(this.hqSimulcastStreamWatched.totalDurationSeconds()),
-                duration_lq_simulcast_stream_watched: tv(this.lqSimulcastStreamWatched.totalDurationSeconds()),
-                duration_hq_simulcast_stream_eligible: tv(this.hqSimulcastStreamEligible.totalDurationSeconds()),
-                duration_lq_simulcast_stream_eligible: tv(this.lqSimulcastStreamEligible.totalDurationSeconds()),
+                duration_paused: tM(this.paused.totalDuration() / 1e3),
+                duration_zero_receivers: tM(this.zeroReceivers.totalDuration() / 1e3),
+                duration_video_stopped: tM(this.videoStopped.totalDuration() / 1e3),
+                duration_hq_simulcast_stream_watched: tM(this.hqSimulcastStreamWatched.totalDurationSeconds()),
+                duration_lq_simulcast_stream_watched: tM(this.lqSimulcastStreamWatched.totalDurationSeconds()),
+                duration_hq_simulcast_stream_eligible: tM(this.hqSimulcastStreamEligible.totalDurationSeconds()),
+                duration_lq_simulcast_stream_eligible: tM(this.lqSimulcastStreamEligible.totalDurationSeconds()),
                 num_quality_changes: this.simulcastQualityChanges,
-                duration_window_occluded: tv(this.windowOccluded.totalDurationSeconds()),
-                duration_incoming_video_stopped_for_occlusion: tv(this.videoStoppedForOcclusion.totalDurationSeconds()),
+                duration_window_occluded: tM(this.windowOccluded.totalDurationSeconds()),
+                duration_incoming_video_stopped_for_occlusion: tM(this.videoStoppedForOcclusion.totalDurationSeconds()),
                 num_window_occlusion_changes: this.numWindowOcclusionChanges,
                 fps_percentile1: a.percentiles[1],
                 fps_percentile5: a.percentiles[5],
@@ -2406,21 +2482,21 @@ class tM extends N.A {
                 local_want_percentile90: d.percentiles[90],
                 local_want_percentile95: d.percentiles[95],
                 average_local_want: d.mean,
-                duration_video_effect: tv(this.videoEffectDuration.totalDuration() / 1e3),
+                duration_video_effect: tM(this.videoEffectDuration.totalDuration() / 1e3),
                 cryptor_max_attempts: e.cryptorMaxAttempts,
-                duration_decoder_ffmpeg: tv(e.decoderBuckets[tD.eq.FFMPEG]),
-                duration_decoder_dav1d: tv(e.decoderBuckets[tD.eq.DAV1D]),
-                duration_decoder_vp8_libvpx: tv(e.decoderBuckets[tD.eq.VP8_LIBVPX]),
-                duration_decoder_electron: tv(e.decoderBuckets[tD.eq.ELECTRON]),
-                duration_decoder_videotoolbox: tv(e.decoderBuckets[tD.eq.VIDEOTOOLBOX]),
-                duration_decoder_uncategorized: tv(e.decoderBuckets[tD.eq.UNCATEGORIZED]),
-                duration_decoder_unknown: tv(e.decoderBuckets[tD.eq.UNKNOWN]),
-                duration_decoder_exynos: tv(e.decoderBuckets[tD.eq.EXYNOS]),
-                duration_decoder_webrtc: tv(e.decoderBuckets[tD.eq.WEBRTC]),
-                duration_decoder_qualcomm: tv(e.decoderBuckets[tD.eq.QUALCOMM]),
-                duration_decoder_mediatek: tv(e.decoderBuckets[tD.eq.MEDIATEK]),
-                duration_decoder_d3d11videodecoder: tv(e.decoderBuckets[tD.eq.D3D11VIDEODECODER]),
-                duration_decoder_android: tv(e.decoderBuckets[tD.eq.ANDROID]),
+                duration_decoder_ffmpeg: tM(e.decoderBuckets[tP.eq.FFMPEG]),
+                duration_decoder_dav1d: tM(e.decoderBuckets[tP.eq.DAV1D]),
+                duration_decoder_vp8_libvpx: tM(e.decoderBuckets[tP.eq.VP8_LIBVPX]),
+                duration_decoder_electron: tM(e.decoderBuckets[tP.eq.ELECTRON]),
+                duration_decoder_videotoolbox: tM(e.decoderBuckets[tP.eq.VIDEOTOOLBOX]),
+                duration_decoder_uncategorized: tM(e.decoderBuckets[tP.eq.UNCATEGORIZED]),
+                duration_decoder_unknown: tM(e.decoderBuckets[tP.eq.UNKNOWN]),
+                duration_decoder_exynos: tM(e.decoderBuckets[tP.eq.EXYNOS]),
+                duration_decoder_webrtc: tM(e.decoderBuckets[tP.eq.WEBRTC]),
+                duration_decoder_qualcomm: tM(e.decoderBuckets[tP.eq.QUALCOMM]),
+                duration_decoder_mediatek: tM(e.decoderBuckets[tP.eq.MEDIATEK]),
+                duration_decoder_d3d11videodecoder: tM(e.decoderBuckets[tP.eq.D3D11VIDEODECODER]),
+                duration_decoder_android: tM(e.decoderBuckets[tP.eq.ANDROID]),
                 ...c,
             },
             {
@@ -2463,7 +2539,7 @@ class tM extends N.A {
             } = e.aggregatedProperties,
             z = (k ?? 0) - (e.cryptorFailureBeforeSuccessCount ?? 0);
         return (
-            e instanceof tD.ET
+            e instanceof tP.ET
                 ? ((u.sender_freeze_count = D),
                   (u.sender_total_freezes_duration = P),
                   (u.sender_total_frames_duration = M),
@@ -2475,7 +2551,7 @@ class tM extends N.A {
                   (u.receiver_total_pauses_duration = v),
                   (u.total_decode_time_ms = U),
                   (u.frames_dropped_network = A),
-                  (0, eY.HZ)() || (u.frames_dropped_render = E)),
+                  (0, e$.HZ)() || (u.frames_dropped_render = E)),
             {
                 ...u,
                 avg_bitrate: i > 0 ? Math.round(((_ ?? 0) * 8) / i) : 0,
@@ -2515,7 +2591,7 @@ class tM extends N.A {
     }
     receivedStats(e, t, n) {
         let i = t.transport,
-            r = (0, eY.HZ)()
+            r = (0, e$.HZ)()
                 ? 1
                 : i.receiverReports?.some((e) => null == e.ssrc)
                   ? i.receiverReports.length
@@ -2534,8 +2610,8 @@ class tM extends N.A {
             (this.cameraSendDuration.value = this.connection.context === C.x.DEFAULT && null != t.camera && r > 0),
             this.cameraDuration.value && !l && this.cameraToggles++,
             (this.videoBackgroundEnabledDuration.value =
-                this.connection.context === C.x.DEFAULT && null != t.camera && tR.A.liveBackgroundEnabled));
-        let o = eQ().max(n.map((e) => e.quality)),
+                this.connection.context === C.x.DEFAULT && null != t.camera && tL.A.liveBackgroundEnabled));
+        let o = eJ().max(n.map((e) => e.quality)),
             d = t.rtp.outbound.filter((e) => "video" === e.type && e?.videoEntropy != null)[0],
             c = d?.videoEntropy;
         (t.rtp.outbound
@@ -2546,7 +2622,7 @@ class tM extends N.A {
                         E = this.outboundStats[_];
                     (null == E &&
                         (console.warn(`Unknown outbound video stream with SSRC: ${_}`),
-                        (E = new tD.ET(this.timestampProducer)),
+                        (E = new tP.ET(this.timestampProducer)),
                         (this.outboundStats[_] = E)),
                         null == E.timeToFirstFrame &&
                             (r.framesEncoded > 0 || (r.frameRateInput ?? 0) > 0) &&
@@ -2564,8 +2640,8 @@ class tM extends N.A {
                             (d = (u ?? 0) > 0));
                     }
                     let f = this.videoStopped.value || !d;
-                    if ((f !== E.isVideoStopped && E.setVideoStopped(f, tD.iF.SenderStopped), !f)) {
-                        let n = tD.tH.parseOutboundStats(r, e);
+                    if ((f !== E.isVideoStopped && E.setVideoStopped(f, tP.iF.SenderStopped), !f)) {
+                        let n = tP.tH.parseOutboundStats(r, e);
                         (this.connection.context === C.x.STREAM &&
                             ((s = t.screenshare),
                             (l = n.framesCodec),
@@ -2600,7 +2676,7 @@ class tM extends N.A {
                                 r.minResolutionHeight > 0 &&
                                 (null == E.minHeight || r.minResolutionHeight < E.minHeight) &&
                                 (E.minHeight = r.minResolutionHeight),
-                            E.encoderCodec !== tD.Wn.UNKNOWN && a.add(E.encoderCodec));
+                            E.encoderCodec !== tP.Wn.UNKNOWN && a.add(E.encoderCodec));
                         let o = A?.maxBitrate;
                         (E.appendTargetRates(
                             A?.maxFrameRate,
@@ -2623,15 +2699,15 @@ class tM extends N.A {
                 }
             }),
             this.paused.value ||
-                eQ().forEach(t.rtp.inbound, (t, n) => {
+                eJ().forEach(t.rtp.inbound, (t, n) => {
                     let r = t.find((e) => "video" === e.type);
                     if (null != r) {
                         let t = this.inboundStats[n];
                         null == t &&
                             (console.warn(`Unknown inbound video stream for user: ${n}`),
-                            (t = new tD.dg(this.timestampProducer)),
+                            (t = new tP.dg(this.timestampProducer)),
                             (this.inboundStats[n] = t));
-                        let a = tD.tH.parseInboundStats(r, e);
+                        let a = tP.tH.parseInboundStats(r, e);
                         (this.statCollectionPausedUsers.has(n) ||
                             (t.appendAndIncrementStats(a), t.appendTransportStats(i)),
                             null != r.minResolutionWidth &&
@@ -2643,7 +2719,7 @@ class tM extends N.A {
                                 (null == t.minHeight || r.minResolutionHeight < t.minHeight) &&
                                 (t.minHeight = r.minResolutionHeight),
                             a.packets > 0 && this.emit("fps-update", n, a.framesCodec, a.timestamp),
-                            t.decoderCodec !== tD.Wn.UNKNOWN && s.add(t.decoderCodec),
+                            t.decoderCodec !== tP.Wn.UNKNOWN && s.add(t.decoderCodec),
                             null == t.timeToFirstFrame &&
                                 r.framesDecoded > 0 &&
                                 (t.timeToFirstFrame = e - t.startTime));
@@ -2651,7 +2727,7 @@ class tM extends N.A {
                 }),
             0 !== a.size &&
                 0 !== s.size &&
-                ((0, tO._)(a, s) ? this.symmetricCodecUpdates++ : this.asymmetricCodecUpdates++));
+                ((0, ty._)(a, s) ? this.symmetricCodecUpdates++ : this.asymmetricCodecUpdates++));
     }
     sampleStats = (e) => {
         if (null == e) return;
@@ -2675,10 +2751,10 @@ class tM extends N.A {
         this.videoEffectDuration.value = t?.type === "video" && null != t.filter;
     }
 }
-var tU = n(935172);
-let tw = [1, 100, 1e3, 1e4],
-    tG = [100, 500, 1e3, 5e3];
-class tx {
+var tG = n(935172);
+let tx = [1, 100, 1e3, 1e4],
+    tk = [100, 500, 1e3, 5e3];
+class tF {
     userId;
     connection;
     timestampProducer;
@@ -2728,15 +2804,15 @@ class tx {
             this.speakingMinimumChunkCounts.clear(),
             (this.speechEventCount = 0),
             this.connected.start(),
-            this.connection.on(tU.y.Speaking, (e, t, n) => {
+            this.connection.on(tG.y.Speaking, (e, t, n) => {
                 this.userId === e ? this.onSpeaking(0 !== t) : this.onListening(0 !== t, e);
             }),
             this.onMuted(e),
             this.onDeafened(t),
-            this.connection.on(tU.y.Mute, (e) => {
+            this.connection.on(tG.y.Mute, (e) => {
                 this.onMuted(e);
             }),
-            this.connection.on(tU.y.Deafen, (e) => {
+            this.connection.on(tG.y.Deafen, (e) => {
                 this.onDeafened(e);
             }));
     }
@@ -2768,7 +2844,7 @@ class tx {
     computeSpeakingDurationMilestones(e, t, n) {
         if (null == e || null == t) return;
         let i = this.speaking.elapsed().asMilliseconds();
-        tw.filter((e) => !this.timesUntilSpeakingDurationMilestonesMs.has(e))
+        tx.filter((e) => !this.timesUntilSpeakingDurationMilestonesMs.has(e))
             .filter((e) => i >= e)
             .forEach((i) => {
                 this.timesUntilSpeakingDurationMilestonesMs.set(i, t - e + i - n);
@@ -2778,7 +2854,7 @@ class tx {
         let e = this.speaking.lastStartTime;
         if (null == e) return;
         let t = this.timestampProducer.now() - e;
-        tG.filter((e) => t >= e).forEach((e) => {
+        tk.filter((e) => t >= e).forEach((e) => {
             let n = this.speakingMinimumChunks.get(e) ?? 0;
             this.speakingMinimumChunks.set(e, n + t);
             let i = this.speakingMinimumChunkCounts.get(e) ?? 0;
@@ -2869,7 +2945,7 @@ class tx {
                 duration_spatial_ms: this.spatialAudio.totalDuration(),
                 duration_spatial_active_ms: this.spatialAudioActive.totalDuration(),
                 speech_event_count: this.speechEventCount,
-                ...tw
+                ...tx
                     .filter((e) => this.timesUntilSpeakingDurationMilestonesMs.has(e))
                     .reduce(
                         (e, t) => ({
@@ -2878,7 +2954,7 @@ class tx {
                         }),
                         {},
                     ),
-                ...tG
+                ...tk
                     .filter((e) => this.speakingMinimumChunks.has(e) || n >= e)
                     .reduce(
                         (e, t) => ({
@@ -2894,11 +2970,11 @@ class tx {
         );
     }
 }
-function tk(e) {
+function tB(e) {
     let t = {};
     for (let n in e) {
         let i = e[n];
-        if (i instanceof tS.d) {
+        if (i instanceof tC.d) {
             let e = [75, 95, 99],
                 r = i.getReport(e);
             ((t[n + "_mean"] = Math.round(r.mean)),
@@ -2915,7 +2991,7 @@ function tk(e) {
     }
     return t;
 }
-let tF = [
+let tV = [
         "packetsSent",
         "bytesSent",
         "packetsLost",
@@ -2926,8 +3002,8 @@ let tF = [
         "encryptAttempts",
         "encryptMissingKeyCount",
     ],
-    tB = ["packetsSent", "bytesSent"],
-    tV = [
+    tH = ["packetsSent", "bytesSent"],
+    tj = [
         "packetsReceived",
         "bytesReceived",
         "packetsLost",
@@ -2949,8 +3025,8 @@ let tF = [
         "decryptMissingKeyCount",
         "decryptInvalidNonceCount",
     ],
-    tH = ["packetsReceived", "bytesReceived"],
-    tj = [
+    tW = ["packetsReceived", "bytesReceived"],
+    tY = [
         "captureProcessingDelayMs",
         "captureProcessingFrameCount",
         "apmProcessTimeMs",
@@ -2961,42 +3037,42 @@ let tF = [
         "noiseCancellerProcessTime",
         "noiseCancellerFrames",
     ],
-    tW = ["audioReceiverDelayMs", "audioReceiverPacketCount"],
-    tY = ["transportDelayMs", "transportPacketCount"],
-    tK = ["opSilence", "opNormal", "opMerge", "opExpand", "opAccelerate", "opPreemptiveExpand", "opCNG"];
-function t$(e) {
+    tK = ["audioReceiverDelayMs", "audioReceiverPacketCount"],
+    t$ = ["transportDelayMs", "transportPacketCount"],
+    tz = ["opSilence", "opNormal", "opMerge", "opExpand", "opAccelerate", "opPreemptiveExpand", "opCNG"];
+function tX(e) {
     return Object.fromEntries(e.map((e) => [e, 0]));
 }
-function tz(e) {
-    return { baseline: t$(e), lastRaw: t$(e) };
+function tq(e) {
+    return { baseline: tX(e), lastRaw: tX(e) };
 }
-function tX(e) {
+function tQ(e) {
     return Object.fromEntries(e.map((e) => [e, { baseline: 0, lastRaw: 0 }]));
 }
-function tq(e) {
+function tZ(e) {
     return { baseline: e.lastRaw, lastRaw: e.lastRaw };
 }
-function tQ(e, t, n, i) {
-    (t.some((e) => i[e] < n.lastRaw[e]) && (n.baseline = t$(e)), (n.lastRaw = i));
+function tJ(e, t, n, i) {
+    (t.some((e) => i[e] < n.lastRaw[e]) && (n.baseline = tX(e)), (n.lastRaw = i));
     let r = {};
     for (let t of e) r[t] = i[t] - n.baseline[t];
     return r;
 }
-function tJ(e, t) {
+function t0(e, t) {
     return (t < e.lastRaw && (e.baseline = 0), (e.lastRaw = t), t - e.baseline);
 }
-function tZ(e, t) {
-    return null == t ? ((e.baseline = 0), (e.lastRaw = 0), t) : tJ(e, t);
+function t1(e, t) {
+    return null == t ? ((e.baseline = 0), (e.lastRaw = 0), t) : t0(e, t);
 }
-function t0(e, t, n, i) {
+function t2(e, t, n, i) {
     let r = {};
     for (let a of e) {
         let e = n[a];
-        r[a] = null == e ? i?.[a] : tJ(t[a], e);
+        r[a] = null == e ? i?.[a] : t0(t[a], e);
     }
     return r;
 }
-function t1(e) {
+function t3(e) {
     return {
         restartCount: null == e.restartCount ? void 0 : { accumulated: 0, lastValue: e.restartCount.lastValue },
         bufferViolations:
@@ -3004,8 +3080,8 @@ function t1(e) {
         sessionSampleRate: e.sessionSampleRate,
     };
 }
-var t2 = (((u = {}).InputDeviceSampleRateChanged = "input-device-sample-rate-changed"), u);
-class t3 extends N.A {
+var t6 = (((u = {}).InputDeviceSampleRateChanged = "input-device-sample-rate-changed"), u);
+class t5 extends N.A {
     connection;
     inboundStats;
     outboundStats;
@@ -3023,8 +3099,8 @@ class t3 extends N.A {
     constructor(e) {
         (super(),
             (this.connection = e),
-            (this.networkQuality = new tb()),
-            (this.systemResources = new tT.A()),
+            (this.networkQuality = new tv()),
+            (this.systemResources = new tN.A()),
             (this.inboundStats = {}),
             (this.outboundStats = {
                 packetsSent: 0,
@@ -3041,28 +3117,28 @@ class t3 extends N.A {
                 bytesTarget: 0,
                 previousTimestampMs: 0,
                 aggregationDurationMs: 0,
-                speakingAudioLevel: new tS.d(),
+                speakingAudioLevel: new tC.d(),
             }),
             (this.transportStats = {}),
             (this.periodicInboundStats = {}),
             (this.inputDeviceStats = {}),
             (this.outputDeviceStats = {}),
-            (this.outboundBaseline = tz(tF)),
-            (this.outboundLatencyBaseline = tX(tj)),
-            (this.transportBaseline = tX(["decryptionFailures", "routingFailures", ...tY])),
+            (this.outboundBaseline = tq(tV)),
+            (this.outboundLatencyBaseline = tQ(tY)),
+            (this.transportBaseline = tQ(["decryptionFailures", "routingFailures", ...t$])),
             (this.inboundBaselines = {}),
             (this.inboundLatencyBaselines = {}));
     }
     seedFrom(e) {
-        ((this.outboundBaseline = tq(e.outboundBaseline)),
-            (this.outboundLatencyBaseline = eQ().mapValues(e.outboundLatencyBaseline, (e) => tq(e))),
-            (this.transportBaseline = eQ().mapValues(e.transportBaseline, (e) => tq(e))),
-            (this.inboundBaselines = eQ().mapValues(e.inboundBaselines, (e) => tq(e))),
-            (this.inboundLatencyBaselines = eQ().mapValues(e.inboundLatencyBaselines, (e) =>
-                eQ().mapValues(e, (e) => tq(e)),
+        ((this.outboundBaseline = tZ(e.outboundBaseline)),
+            (this.outboundLatencyBaseline = eJ().mapValues(e.outboundLatencyBaseline, (e) => tZ(e))),
+            (this.transportBaseline = eJ().mapValues(e.transportBaseline, (e) => tZ(e))),
+            (this.inboundBaselines = eJ().mapValues(e.inboundBaselines, (e) => tZ(e))),
+            (this.inboundLatencyBaselines = eJ().mapValues(e.inboundLatencyBaselines, (e) =>
+                eJ().mapValues(e, (e) => tZ(e)),
             )),
-            (this.inputDeviceStats = t1(e.inputDeviceStats)),
-            (this.outputDeviceStats = t1(e.outputDeviceStats)));
+            (this.inputDeviceStats = t3(e.inputDeviceStats)),
+            (this.outputDeviceStats = t3(e.outputDeviceStats)));
     }
     start() {
         this.connection.on(C.yq.Stats, this.sampleStats);
@@ -3071,7 +3147,7 @@ class t3 extends N.A {
         this.connection.off(C.yq.Stats, this.sampleStats);
     }
     getPacketStats() {
-        let e = eQ().reduce(
+        let e = eJ().reduce(
             this.inboundStats,
             (e, t) => (
                 (e.packetsReceived += t.packetsReceived),
@@ -3101,7 +3177,7 @@ class t3 extends N.A {
         return { num_packets: this.outboundStats.packetsSent, num_packets_lost: this.outboundStats.packetsLost };
     }
     getBytesStats() {
-        let e = eQ().reduce(this.inboundStats, (e, t) => e + t.bytesReceived, 0),
+        let e = eJ().reduce(this.inboundStats, (e, t) => e + t.bytesReceived, 0),
             t = this.outboundStats.aggregationDurationMs / 1e3;
         return {
             bytes_sent: this.outboundStats.bytesSent,
@@ -3162,7 +3238,7 @@ class t3 extends N.A {
         let t = this.inboundStats[e];
         return null == t
             ? {}
-            : tk({
+            : tB({
                   audio_jitter_buffer:
                       t.bufferStats.audioJitterBufferHistogram.getSamples() > 0
                           ? t.bufferStats.audioJitterBufferHistogram
@@ -3184,7 +3260,7 @@ class t3 extends N.A {
         return this.systemResources.getStats();
     }
     getBufferStats() {
-        let e = eQ().reduce(
+        let e = eJ().reduce(
                 this.inboundStats,
                 (e, t) => {
                     let n = null;
@@ -3221,7 +3297,7 @@ class t3 extends N.A {
                     ? (i = e.audioJitterDelayHistogram)
                     : null != e.audioJitterDelay && (i = e.audioJitterDelay)),
             {
-                ...tk({
+                ...tB({
                     audio_jitter_buffer: t,
                     audio_jitter_target: n,
                     audio_jitter_delay: i,
@@ -3232,7 +3308,7 @@ class t3 extends N.A {
         );
     }
     getFrameOpStats() {
-        let e = eQ().reduce(
+        let e = eJ().reduce(
             this.inboundStats,
             (e, t) => (
                 null != t.frameOpStats.silent && (e.silent += t.frameOpStats.silent),
@@ -3266,7 +3342,7 @@ class t3 extends N.A {
         };
     }
     getE2EEStats() {
-        let e = eQ().reduce(
+        let e = eJ().reduce(
             this.inboundStats,
             (e, t) => (
                 (e.passthroughCount += t.passthroughCount ?? 0),
@@ -3381,12 +3457,12 @@ class t3 extends N.A {
         null != t && (t.disconnectedAtMs = performance.now());
     }
     getInboundParticipants() {
-        return tu.default.keys(this.inboundStats);
+        return tE.default.keys(this.inboundStats);
     }
     sampleAudioDevice = (e, t) => {
         void 0 !== e &&
-            (void 0 !== e.restartCount && (t.restartCount = t6(e.restartCount, t.restartCount)),
-            void 0 !== e.bufferViolations && (t.bufferViolations = t6(e.bufferViolations, t.bufferViolations)),
+            (void 0 !== e.restartCount && (t.restartCount = t4(e.restartCount, t.restartCount)),
+            void 0 !== e.bufferViolations && (t.bufferViolations = t4(e.bufferViolations, t.bufferViolations)),
             (e.bufferSize ?? 0) !== 0 && (t.bufferSize = e.bufferSize),
             (e.bufferOccupiedSizeMean ?? 0) !== 0 && (t.bufferOccupiedSizeMean = e.bufferOccupiedSizeMean),
             (e.timeToFirstCallbackMs ?? 0) !== 0 &&
@@ -3418,7 +3494,7 @@ class t3 extends N.A {
         if (null == e) return;
         (this.networkQuality.incrementNetworkStats((0, O.tB)()), this.systemResources.takeSample());
         let t = 0;
-        (eQ().forEach(e.rtp.outbound, (e) => {
+        (eJ().forEach(e.rtp.outbound, (e) => {
             if ("audio" === e.type) {
                 t = e.bitrateTarget ?? 0;
                 let n = {
@@ -3434,8 +3510,8 @@ class t3 extends N.A {
                 };
                 ((this.outboundStats = {
                     ...this.outboundStats,
-                    ...tQ(tF, tB, this.outboundBaseline, n),
-                    ...t0(tj, this.outboundLatencyBaseline, e, this.outboundStats),
+                    ...tJ(tV, tH, this.outboundBaseline, n),
+                    ...t2(tY, this.outboundLatencyBaseline, e, this.outboundStats),
                     encryptMaxAttempts: e.encryptMaxAttempts ?? 0,
                 }),
                     !0 == !!e.audioDetected &&
@@ -3444,17 +3520,17 @@ class t3 extends N.A {
             }
         }),
             (this.transportStats = {
-                decryptionFailures: tZ(this.transportBaseline.decryptionFailures, e.transport.decryptionFailures),
-                routingFailures: tZ(this.transportBaseline.routingFailures, e.transport.routingFailures),
-                ...t0(tY, this.transportBaseline, e.transport, this.transportStats),
+                decryptionFailures: t1(this.transportBaseline.decryptionFailures, e.transport.decryptionFailures),
+                routingFailures: t1(this.transportBaseline.routingFailures, e.transport.routingFailures),
+                ...t2(t$, this.transportBaseline, e.transport, this.transportStats),
             }),
             this.appendTargetRates(this.outboundStats, e.transport.availableOutgoingBitrate, t),
-            eQ().forEach(e.rtp.inbound, (e, t) => {
-                eQ().forEach(e, (e) => {
+            eJ().forEach(e.rtp.inbound, (e, t) => {
+                eJ().forEach(e, (e) => {
                     if ("audio" === e.type) {
                         let n = this.inboundStats[t],
-                            i = (this.inboundBaselines[t] ??= tz(tV)),
-                            r = (this.inboundLatencyBaselines[t] ??= tX(tW)),
+                            i = (this.inboundBaselines[t] ??= tq(tj)),
+                            r = (this.inboundLatencyBaselines[t] ??= tQ(tK)),
                             a = i.lastRaw,
                             s = {
                                 packetsReceived: e.packetsReceived,
@@ -3478,7 +3554,7 @@ class t3 extends N.A {
                                 decryptMissingKeyCount: e.decryptMissingKeyCount ?? 0,
                                 decryptInvalidNonceCount: e.decryptInvalidNonceCount ?? 0,
                             },
-                            l = tQ(tV, tH, i, s),
+                            l = tJ(tj, tW, i, s),
                             o = {
                                 silent: null == e.opSilence ? void 0 : l.opSilence,
                                 normal: null == e.opNormal ? void 0 : l.opNormal,
@@ -3488,14 +3564,14 @@ class t3 extends N.A {
                                 preemptiveExpanded: null == e.opPreemptiveExpand ? void 0 : l.opPreemptiveExpand,
                                 cng: null == e.opCNG ? void 0 : l.opCNG,
                             },
-                            d = t0(tW, r, e, n),
+                            d = t2(tK, r, e, n),
                             c = {
                                 audioJitterBuffer: e.audioJitterBuffer,
-                                audioJitterBufferHistogram: n?.bufferStats.audioJitterBufferHistogram ?? new tS.d(),
+                                audioJitterBufferHistogram: n?.bufferStats.audioJitterBufferHistogram ?? new tC.d(),
                                 audioJitterTarget: e.audioJitterTarget,
-                                audioJitterTargetHistogram: n?.bufferStats.audioJitterTargetHistogram ?? new tS.d(),
+                                audioJitterTargetHistogram: n?.bufferStats.audioJitterTargetHistogram ?? new tC.d(),
                                 audioJitterDelay: e.audioJitterDelay,
-                                audioJitterDelayHistogram: n?.bufferStats.audioJitterDelayHistogram ?? new tS.d(),
+                                audioJitterDelayHistogram: n?.bufferStats.audioJitterDelayHistogram ?? new tC.d(),
                                 relativeReceptionDelay: e.relativeReceptionDelay,
                                 relativePlayoutDelay: e.relativePlayoutDelay,
                             };
@@ -3504,7 +3580,7 @@ class t3 extends N.A {
                             c.audioJitterTargetHistogram.addSamples(e.audioJitterTargetSamples ?? []));
                         let u = null != n && s.packetsReceived < a.packetsReceived;
                         this.inboundStats[t] = {
-                            ...eQ().omit(l, tK),
+                            ...eJ().omit(l, tz),
                             ...d,
                             connectedAtMs: null == n || u ? performance.now() : n.connectedAtMs,
                             disconnectedAtMs: u ? void 0 : n?.disconnectedAtMs,
@@ -3537,33 +3613,33 @@ class t3 extends N.A {
                 this.sampleAudioDevice(e.audioDevice.output, this.outputDeviceStats)));
     };
 }
-function t6(e, t) {
+function t4(e, t) {
     let { accumulated: n, lastValue: i } = t ?? { accumulated: 0, lastValue: 0 };
     return { accumulated: i > e ? n + e : n + (e - i), lastValue: e };
 }
-var t5 = n(753070),
-    t4 = n(396574),
-    t8 = n(146587);
-let t7 = /^https/.test("https:") ? "wss:" : "ws:",
-    t9 = null;
-function ne() {
+var t8 = n(753070),
+    t7 = n(396574),
+    t9 = n(146587);
+let ne = /^https/.test("https:") ? "wss:" : "ws:",
+    nt = null;
+function nn() {
     return new T.A(1e3, 1e4);
 }
-function nt(e) {
+function ni(e) {
     return e;
 }
-function nn(e, t) {
+function nr(e, t) {
     return null != e && e.address === t.address && e.port === t.port;
 }
-let ni = 0,
-    nr = [];
-function na() {
+let na = 0,
+    ns = [];
+function nl() {
     let e = [],
         t = (0, O.tB)();
-    for (let n of nr) e.push({ ...n, t: t - n.t });
+    for (let n of ns) e.push({ ...n, t: t - n.t });
     return JSON.stringify(e);
 }
-class ns extends N.A {
+class no extends N.A {
     context;
     userId;
     sessionId;
@@ -3667,6 +3743,7 @@ class ns extends N.A {
     _mlsInitReceivedTime;
     _daveJoinTimer;
     _daveRecipientTracker;
+    _daveKeyHolderRoster = new el();
     _daveRecipientsActive = !1;
     _consecutiveMLSInvalidMessages = 0;
     _numNoiseCancellationChanges = 0;
@@ -3689,8 +3766,8 @@ class ns extends N.A {
         (super(),
             (this.context = r),
             this.recordEvent({ c: 0 }),
-            (this._fetchAsyncResourcesPromise = em.Ay.fetchAsyncResources().catch((e) => {
-                e$.A.captureException(e);
+            (this._fetchAsyncResourcesPromise = eT.Ay.fetchAsyncResources().catch((e) => {
+                eX.A.captureException(e);
             })),
             (this.userId = e),
             (this.sessionId = t),
@@ -3702,7 +3779,7 @@ class ns extends N.A {
             (this.streamChannelId = s),
             (this.parentMediaSessionId = l),
             (this.joinVoiceId = o),
-            (this._connectionSerial = ni++),
+            (this._connectionSerial = na++),
             (this.logger = new v.A(`RTCConnection(${this.trueServerId}, ${this.context})`)),
             this.logger.enableNativeLogger(!0),
             (this._endpoint = null),
@@ -3714,13 +3791,13 @@ class ns extends N.A {
             (this.rtcWorkerVersion = null),
             (this._createdTime = d ?? (0, O.tB)()),
             (this._daveJoinTimer = new ea(this._createdTime)),
-            (this._daveRecipientTracker = new eu()),
-            eV.A.addChangeListener(this._handleDaveVoiceStatesChange),
-            (this.state = e1.S7L.AWAITING_ENDPOINT),
-            (this.stateHistory = new e2(this.state, this._createdTime)),
+            (this._daveRecipientTracker = new eE()),
+            ej.A.addChangeListener(this._handleDaveVoiceStatesChange),
+            (this.state = e3.S7L.AWAITING_ENDPOINT),
+            (this.stateHistory = new e6(this.state, this._createdTime)),
             (this._socket = null),
-            (this._backoff = ne()),
-            (this._mlsFailureReconnectBackoff = ne()),
+            (this._backoff = nn()),
+            (this._mlsFailureReconnectBackoff = nn()),
             (this._destroyed = !1),
             (this._pings = []),
             (this._pingBadCount = 0),
@@ -3777,19 +3854,19 @@ class ns extends N.A {
             (this.reconnecting = !1),
             (this._lastSentSpeakingStatus = 0),
             (this._lastSentSSRC = void 0));
-        let c = em.Ay.supports(q.O5.FIRST_FRAME_CALLBACK) && em.Ay.supports(q.O5.REMOTE_USER_MULTI_STREAM);
+        let c = eT.Ay.supports(q.O5.FIRST_FRAME_CALLBACK) && eT.Ay.supports(q.O5.REMOTE_USER_MULTI_STREAM);
         switch (r) {
             case q.x.DEFAULT: {
-                let t = ew.A.getChannel(this.channelId)?.type === e1.rbe.GUILD_STAGE_VOICE;
-                ((this._localMediaSinkWantsManager = new tg(e, t, c)),
-                    this._localMediaSinkWantsManager.on(tp.Update, (e) => {
-                        this.state === e1.S7L.RTC_CONNECTED &&
+                let t = ex.A.getChannel(this.channelId)?.type === e3.rbe.GUILD_STAGE_VOICE;
+                ((this._localMediaSinkWantsManager = new tS(e, t, c)),
+                    this._localMediaSinkWantsManager.on(tg.Update, (e) => {
+                        this.state === e3.S7L.RTC_CONNECTED &&
                             null != this._socket &&
                             (this.logger.info(`Media sink wants: ${JSON.stringify(e)}`),
                             this._socket.mediaSinkWants(e),
                             this._connection?.setLocalVideoSinkWants(e));
                     }),
-                    this._localMediaSinkWantsManager.on(tp.UserSSRCUpdate, (e, t, n) => {
+                    this._localMediaSinkWantsManager.on(tg.UserSSRCUpdate, (e, t, n) => {
                         this._connection?.createUser(e, t, n);
                     }));
                 break;
@@ -3800,40 +3877,40 @@ class ns extends N.A {
                         this._connection?.createUser(e, t, n);
                     }),
                     this._goLiveQualityManager.on(x.RequestedStreamsUpdate, (e) => {
-                        this.state === e1.S7L.RTC_CONNECTED &&
+                        this.state === e3.S7L.RTC_CONNECTED &&
                             null != this._socket &&
                             (this.logger.info(`Go Live Media sink wants: ${JSON.stringify(e)}`),
                             this._socket.mediaSinkWants(e),
                             this._connection?.setLocalVideoSinkWants(e));
                     }));
         }
-        ((this._remoteVideoSinkWants = tE),
-            t_.X.on(t_.N.IncomingVideoEnabledChanged, this.incomingVideoEnabledChanged),
-            t_.X.on(t_.N.WindowVisibilityChanged, this.windowVisibilityChanged),
-            ek.Ay.shouldRecordNextConnection()
-                ? ((this._recordingEnabled = !0), (0, eE.A)(!1))
+        ((this._remoteVideoSinkWants = tf),
+            tA.X.on(tA.N.IncomingVideoEnabledChanged, this.incomingVideoEnabledChanged),
+            tA.X.on(tA.N.WindowVisibilityChanged, this.windowVisibilityChanged),
+            eB.Ay.shouldRecordNextConnection()
+                ? ((this._recordingEnabled = !0), (0, ef.A)(!1))
                 : (this._recordingEnabled = !1),
-            eW.A.addOnlineCallback(this._handleNetworkOnline),
-            eW.A.addOfflineCallback(this._handleNetworkOffline),
-            (0, eY.xl)() && (this.powerMonitorListener = eX.A.powerMonitor.on("resume", this._handlePowerResume)),
+            eK.A.addOnlineCallback(this._handleNetworkOnline),
+            eK.A.addOfflineCallback(this._handleNetworkOffline),
+            (0, e$.xl)() && (this.powerMonitorListener = eQ.A.powerMonitor.on("resume", this._handlePowerResume)),
             (this._supportedBandwidthEstimationExperiments = []),
             (this._bandwidthEstimationExperiment = null),
-            em.Ay.getMediaEngine().getSupportedBandwidthEstimationExperiments((e) => {
+            eT.Ay.getMediaEngine().getSupportedBandwidthEstimationExperiments((e) => {
                 this._supportedBandwidthEstimationExperiments = e;
             }));
     }
     recordEvent(e) {
-        for (nr.push({ ...e, t: (0, O.tB)(), n: this._connectionSerial }); nr.length > 50;) nr.shift();
+        for (ns.push({ ...e, t: (0, O.tB)(), n: this._connectionSerial }); ns.length > 50;) ns.shift();
     }
     get quality() {
         let e = this.getLastPing();
-        return this.state !== e1.S7L.RTC_CONNECTED || void 0 === e
-            ? e1.bFR.UNKNOWN
+        return this.state !== e3.S7L.RTC_CONNECTED || void 0 === e
+            ? e3.bFR.UNKNOWN
             : e > 500 || (null != this._outboundLossRate && this._outboundLossRate > 10)
-              ? e1.bFR.BAD
+              ? e3.bFR.BAD
               : e > 250 || (null != this._outboundLossRate && this._outboundLossRate > 5)
-                ? e1.bFR.AVERAGE
-                : e1.bFR.FINE;
+                ? e3.bFR.AVERAGE
+                : e3.bFR.FINE;
     }
     get endpoint() {
         return this._endpoint;
@@ -3841,10 +3918,10 @@ class ns extends N.A {
     set endpoint(e) {
         if ((this.recordEvent({ c: 6, e: null != e }), null == e)) ((this._endpoint = null), (this.hostname = null));
         else {
-            e = `${t7}//${e}`;
-            let { hostname: t, port: n } = ez.A.toURLSafe(e) ?? {},
+            e = `${ne}//${e}`;
+            let { hostname: t, port: n } = eq.A.toURLSafe(e) ?? {},
                 i = null != n ? parseInt(n) : 0 / 0;
-            (null != t && (80 === i || 443 === i) && (e = `${t7}//${t}`),
+            (null != t && (80 === i || 443 === i) && (e = `${ne}//${t}`),
                 (this._endpoint = e + "/"),
                 (this.hostname = t));
         }
@@ -3864,7 +3941,7 @@ class ns extends N.A {
                     R.h.dispatch({ type: "RTC_CONNECTION_UPDATE_ID", connection: this }))),
             null == this.endpoint)
         )
-            return void this.setState(e1.S7L.AWAITING_ENDPOINT);
+            return void this.setState(e3.S7L.AWAITING_ENDPOINT);
         let r = this._socket;
         (null != r && this._cleanupSocket(),
             null != this._nextChannelId &&
@@ -3872,40 +3949,40 @@ class ns extends N.A {
                 (this._nextChannelId = void 0),
                 (this._isStageChannel = null),
                 this._latchIsStageChannel()),
-            (r = this._socket = new tl(this.endpoint, this.context)).on(
-                ts.Connecting,
+            (r = this._socket = new td(this.endpoint, this.context)).on(
+                to.Connecting,
                 this._handleConnecting.bind(this, r),
             ),
-            r.on(ts.Connect, this._handleConnect.bind(this, r)),
-            r.on(ts.Disconnect, this._handleDisconnect.bind(this, r)),
-            r.on(ts.Resuming, this._handleResuming.bind(this, r)),
-            r.on(ts.Ready, this._handleReady.bind(this, r)),
-            r.on(ts.SelectProtocolAck, this._handleSelectProtocolAck.bind(this)),
-            r.on(ts.SfuUpdate, this._handleSfuUpdate.bind(this, r)),
-            r.on(ts.Speaking, this._handleSpeaking.bind(this, r)),
-            r.on(ts.Video, this._handleVideo.bind(this, r)),
-            r.on(ts.Ping, this._handleControlPing.bind(this)),
-            r.on(ts.ClientDisconnect, this._handleClientDisconnect.bind(this)),
-            r.on(ts.ClientConnect, this._handleClientConnect.bind(this)),
-            r.on(ts.Codecs, this._handleCodecs.bind(this)),
-            r.on(ts.MediaSessionId, this._handleMediaSessionId.bind(this)),
-            r.on(ts.MediaSinkWants, this._handleMediaSinkWants.bind(this)),
-            r.on(ts.VoiceBackendVersion, this._handleCodeVersion.bind(this)),
-            r.on(ts.KeyframeInterval, this._handleKeyframeInterval.bind(this)),
-            r.on(ts.Flags, this.handleFlags.bind(this)),
-            r.on(ts.Platform, this.handlePlatform.bind(this)),
-            r.on(ts.BandwidthEstimationExperiment, this._handleBandwidthEstimationExperiment.bind(this)),
-            r.on(ts.SecureFramesInit, this._handleSecureFramesInit.bind(this)),
-            r.on(ts.SecureFramesPrepareTransition, this._handleSecureFramesPrepareTransition.bind(this)),
-            r.on(ts.SecureFramesPrepareEpoch, this._handleSecureFramesPrepareEpoch.bind(this)),
-            r.on(ts.SecureFramesExecuteTransition, this._handleSecureFramesExecuteTransition.bind(this)),
-            r.on(ts.MLSExternalSenderPackage, this._handleMLSExternalSenderPackage.bind(this)),
-            r.on(ts.MLSProposals, this._handleMLSProposals.bind(this, r)),
-            r.on(ts.MLSPrepareCommitTransition, this._handleMLSPrepareCommitTransition.bind(this)),
-            r.on(ts.MLSWelcome, this._handleMLSWelcome.bind(this)),
-            r.on(ts.WebTransportAck, this._handlWebTransportAck.bind(this)),
-            r.on(ts.ReceiveMessage, this._recordMessageEvent.bind(this, 4)),
-            r.on(ts.SendMessage, this._recordMessageEvent.bind(this, 5)),
+            r.on(to.Connect, this._handleConnect.bind(this, r)),
+            r.on(to.Disconnect, this._handleDisconnect.bind(this, r)),
+            r.on(to.Resuming, this._handleResuming.bind(this, r)),
+            r.on(to.Ready, this._handleReady.bind(this, r)),
+            r.on(to.SelectProtocolAck, this._handleSelectProtocolAck.bind(this)),
+            r.on(to.SfuUpdate, this._handleSfuUpdate.bind(this, r)),
+            r.on(to.Speaking, this._handleSpeaking.bind(this, r)),
+            r.on(to.Video, this._handleVideo.bind(this, r)),
+            r.on(to.Ping, this._handleControlPing.bind(this)),
+            r.on(to.ClientDisconnect, this._handleClientDisconnect.bind(this)),
+            r.on(to.ClientConnect, this._handleClientConnect.bind(this)),
+            r.on(to.Codecs, this._handleCodecs.bind(this)),
+            r.on(to.MediaSessionId, this._handleMediaSessionId.bind(this)),
+            r.on(to.MediaSinkWants, this._handleMediaSinkWants.bind(this)),
+            r.on(to.VoiceBackendVersion, this._handleCodeVersion.bind(this)),
+            r.on(to.KeyframeInterval, this._handleKeyframeInterval.bind(this)),
+            r.on(to.Flags, this.handleFlags.bind(this)),
+            r.on(to.Platform, this.handlePlatform.bind(this)),
+            r.on(to.BandwidthEstimationExperiment, this._handleBandwidthEstimationExperiment.bind(this)),
+            r.on(to.SecureFramesInit, this._handleSecureFramesInit.bind(this)),
+            r.on(to.SecureFramesPrepareTransition, this._handleSecureFramesPrepareTransition.bind(this)),
+            r.on(to.SecureFramesPrepareEpoch, this._handleSecureFramesPrepareEpoch.bind(this)),
+            r.on(to.SecureFramesExecuteTransition, this._handleSecureFramesExecuteTransition.bind(this)),
+            r.on(to.MLSExternalSenderPackage, this._handleMLSExternalSenderPackage.bind(this)),
+            r.on(to.MLSProposals, this._handleMLSProposals.bind(this, r)),
+            r.on(to.MLSPrepareCommitTransition, this._handleMLSPrepareCommitTransition.bind(this)),
+            r.on(to.MLSWelcome, this._handleMLSWelcome.bind(this)),
+            r.on(to.WebTransportAck, this._handlWebTransportAck.bind(this)),
+            r.on(to.ReceiveMessage, this._recordMessageEvent.bind(this, 4)),
+            r.on(to.SendMessage, this._recordMessageEvent.bind(this, 5)),
             (this._connectStartTime = (0, O.tB)()),
             this._connectCount++,
             (this._connecting = !0),
@@ -3944,13 +4021,13 @@ class ns extends N.A {
     destroy() {
         if (
             (this.logger.info("Destroy RTCConnection"),
-            eV.A.removeChangeListener(this._handleDaveVoiceStatesChange),
-            eW.A.removeOnlineCallback(this._handleNetworkOnline),
-            eW.A.removeOfflineCallback(this._handleNetworkOffline),
-            (0, eY.xl)() && this.powerMonitorListener?.(),
+            ej.A.removeChangeListener(this._handleDaveVoiceStatesChange),
+            eK.A.removeOnlineCallback(this._handleNetworkOnline),
+            eK.A.removeOfflineCallback(this._handleNetworkOffline),
+            (0, e$.xl)() && this.powerMonitorListener?.(),
             this.recordEvent({ c: 1 }),
-            t_.X.off(t_.N.IncomingVideoEnabledChanged, this.incomingVideoEnabledChanged),
-            t_.X.off(t_.N.WindowVisibilityChanged, this.windowVisibilityChanged),
+            tA.X.off(tA.N.IncomingVideoEnabledChanged, this.incomingVideoEnabledChanged),
+            tA.X.off(tA.N.WindowVisibilityChanged, this.windowVisibilityChanged),
             this._cancelReconnect(),
             this._cleanupSocket(),
             this._voiceQuality?.stop(),
@@ -3979,7 +4056,7 @@ class ns extends N.A {
         (this.removeAllListeners(), (this._destroyed = !0));
     }
     shouldSendSpeaking(e, t) {
-        if ((0, eY.HZ)()) return !0;
+        if ((0, e$.HZ)()) return !0;
         let n = (0, S.Lt)(e, q.ME.PRIORITY),
             i = (0, S.Lt)(this._lastSentSpeakingStatus, q.ME.PRIORITY);
         return (
@@ -3992,7 +4069,7 @@ class ns extends N.A {
     sendSpeaking(e, t) {
         let n = this._socket;
         if (null == n || !this.shouldSendSpeaking(e, t)) return;
-        let i = em.Ay.getPacketDelay(this.context);
+        let i = eT.Ay.getPacketDelay(this.context);
         n.speaking(e, i, t);
     }
     sendVideo(e, t, n, i) {
@@ -4093,7 +4170,7 @@ class ns extends N.A {
             (this.state = e),
             this.stateHistory.update(this.state),
             this.emit(
-                e0.q.State,
+                e2.q.State,
                 e,
                 { hostname: this.hostname, channelId: this.trueChannelId, context: this.context },
                 t,
@@ -4139,8 +4216,8 @@ class ns extends N.A {
     }
     setVideoSize(e, t, n) {
         (null == t ||
-            (0, eY.m0)() ||
-            (0, eY.un)() ||
+            (0, e$.m0)() ||
+            (0, e$.un)() ||
             this._localMediaSinkWantsManager?.setVideoSize(e, t.width * t.height),
             this._goLiveQualityManager?.setVideoSize(e, t, n));
     }
@@ -4149,7 +4226,7 @@ class ns extends N.A {
     }
     setNextChannelId(e) {
         this.recordEvent({ c: 9 });
-        let t = ew.A.getChannel(this.channelId),
+        let t = ex.A.getChannel(this.channelId),
             n = t?.type;
         (this.logger.info(`Updating channel: ${e}(${n})`), (this._nextChannelId = e), this.channelIds.add(e));
     }
@@ -4177,25 +4254,25 @@ class ns extends N.A {
     }
     _chooseExperiments(e) {
         let t = [];
-        if ((0, eY.xl)() && this.context === q.x.DEFAULT) {
+        if ((0, e$.xl)() && this.context === q.x.DEFAULT) {
             let { skipSilentDelayEstimatorFfts: e } = (0, P.L)("capture_processing_delay_estimator");
             e && t.push("skip_silent_delay_estimator_ffts");
         }
         (this._recordingEnabled && t.push("connection_log"),
-            em.Ay.supports(q.O5.FIXED_KEYFRAME_INTERVAL) && t.push("fixed_keyframe_interval"));
+            eT.Ay.supports(q.O5.FIXED_KEYFRAME_INTERVAL) && t.push("fixed_keyframe_interval"));
         let { enabled: n, dontEmitVolumeOnlySpeakingEvents: i } = b.A.getConfig({ location: "_chooseExperiments" });
         if (
             (n && t.push("should_analyze_user_voice_volume"),
             i && t.push("dont_emit_volume_only_speaking_events"),
             ee.getConfig({ location: "_chooseExperiments" }).enabled && t.push("voice_quality_scoring"),
-            (0, eY.HZ)() &&
+            (0, e$.HZ)() &&
                 Y.getConfig({ location: "RTCConnection" }).enabled &&
                 t.push("browser_transceiver_padding_removal"),
-            (0, eY.HZ)() &&
+            (0, e$.HZ)() &&
                 this.context === q.x.STREAM &&
                 et.getConfig({ location: "RTCConnection" }).enabled &&
                 t.push("web_screen_share_audio"),
-            (0, eY.HZ)() && this.context === q.x.STREAM && this.isStreamSender())
+            (0, e$.HZ)() && this.context === q.x.STREAM && this.isStreamSender())
         ) {
             let {
                 degradationPreference: e,
@@ -4210,33 +4287,33 @@ class ns extends N.A {
                     (t.push("web_streaming_maintain_resolution"), i && t.push("web_streaming_cpu_fallback")),
                 n && t.push("web_streaming_motion_content_hint"));
         }
-        if ((0, eY.un)()) {
+        if ((0, e$.un)()) {
             let { mode: e } = D.getConfig({ location: "_chooseExperiments" });
             "standard" === e
                 ? t.push("ios_video_stabilization_standard")
                 : "low_latency" === e && t.push("ios_video_stabilization_low_latency");
         }
         if (
-            ((0, eY.m0)() &&
-                eM.getConfig({ location: "RTCConnection_media_engine_connect" }).enableSurfaceDirectRenderer &&
-                t.push(eP),
-            (0, eY.j9)())
+            ((0, e$.m0)() &&
+                ew.getConfig({ location: "RTCConnection_media_engine_connect" }).enableSurfaceDirectRenderer &&
+                t.push(eU),
+            (0, e$.j9)())
         ) {
             let { mode: e } = z.getConfig({ location: "_chooseExperiments" });
-            ("disable_all" === e || ("disable_nvidia" === e && em.Ay.getHasNvidiaGpu())) &&
+            ("disable_all" === e || ("disable_nvidia" === e && eT.Ay.getHasNvidiaGpu())) &&
                 t.push("disable_electron_decode");
         }
         this._selectedExperiments = t;
     }
     _handleConnecting(e) {
         if (null != this.endpoint) {
-            let e = ew.A.getChannel(this.channelId),
+            let e = ex.A.getChannel(this.channelId),
                 t = e?.type;
             this.logger.info(
                 `Connecting to RTC server ${this.endpoint}, rtc-connection-id: ${this.getRTCConnectionId()}, channel: ${this.channelId}(${t})`,
             );
         }
-        this.setState(e1.S7L.CONNECTING);
+        this.setState(e3.S7L.CONNECTING);
     }
     _handleConnect(e) {
         let t = this.token;
@@ -4249,11 +4326,11 @@ class ns extends N.A {
                     userId: this.userId,
                     sessionId: this.sessionId,
                     token: t,
-                    maxDaveProtocolVersion: em.Ay.getSupportedSecureFramesProtocolVersion(),
-                    video: em.Ay.supports(q.O5.VIDEO),
-                    streamParameters: em.Ay.getVideoStreamParameters(this.context),
+                    maxDaveProtocolVersion: eT.Ay.getSupportedSecureFramesProtocolVersion(),
+                    video: eT.Ay.supports(q.O5.VIDEO),
+                    streamParameters: eT.Ay.getVideoStreamParameters(this.context),
                 }),
-                    this.setState(e1.S7L.AUTHENTICATING));
+                    this.setState(e3.S7L.AUTHENTICATING));
             }));
     }
     _handleDisconnect(e, t, n, i) {
@@ -4261,7 +4338,7 @@ class ns extends N.A {
             t ||
                 !this._connecting ||
                 this._encountered_socket_failure ||
-                (eH.default.track(e1.HAw.VOICE_CONNECTION_SOCKET_FAILURE, {
+                (eW.default.track(e3.HAw.VOICE_CONNECTION_SOCKET_FAILURE, {
                     ...this._getAnalyticsProperties(),
                     hostname: this.hostname,
                     connect_count: this._connectCount,
@@ -4269,29 +4346,29 @@ class ns extends N.A {
                     reason: i,
                 }),
                 (this._encountered_socket_failure = !0)),
-            ex.A.getRemoteDisconnectVoiceChannelId() === this.channelId && this._connection?.wasRemoteDisconnected());
+            eF.A.getRemoteDisconnectVoiceChannelId() === this.channelId && this._connection?.wasRemoteDisconnected());
         let r = "Force Close" !== i;
         if (r) {
             let e =
-                n === e9.REPEATED_MLS_INVALID_MESSAGES ||
-                n === e9.DAVE_DOWNGRADE_REFUSED ||
-                n === e9.DAVE_INVALID_MESSAGE
+                n === tt.REPEATED_MLS_INVALID_MESSAGES ||
+                n === tt.DAVE_DOWNGRADE_REFUSED ||
+                n === tt.DAVE_INVALID_MESSAGE
                     ? this._scheduleMLSFailureReconnect()
                     : this._scheduleReconnect();
             this.logger.warn(`Disconnect was not clean! reason=${i}. Reconnecting in ${(e / 1e3).toFixed(2)} seconds.`);
         }
-        if (this.state !== e1.S7L.DISCONNECTED) {
+        if (this.state !== e3.S7L.DISCONNECTED) {
             let e = this._sfuEndpoint ?? this._sfuEndpointBeforeLoss;
             (this.context === q.x.DEFAULT && this._flushVideoStreamEndedEvents(i, { sfuMigration: !1, sfuEndpoint: e }),
                 this._flushVoiceStreamEndedEvents());
             let t = this.getMediaSessionId();
-            (em.Ay.getMediaEngine()
+            (eT.Ay.getMediaEngine()
                 .getCodecSurvey()
                 .then((e) => {
                     let n = JSON.parse(e);
                     if (null == n || null == n.available_video_encoders || null == n.available_video_decoders)
                         throw Error("codec survey is not available");
-                    eH.default.track(e1.HAw.VOICE_CODEC_DETECTED, {
+                    eW.default.track(e3.HAw.VOICE_CODEC_DETECTED, {
                         ...n,
                         rtc_connection_id: this.getRTCConnectionId(),
                         media_session_id: t,
@@ -4351,8 +4428,9 @@ class ns extends N.A {
             (this._secureFramesNextTransitionState = void 0),
             (this._secureFramesLastExecutedTransitionId = void 0),
             this._daveJoinTimer.socketLost(),
-            (this._daveRecipientTracker = new eu()),
+            (this._daveRecipientTracker = new eE()),
             (this._daveRecipientsActive = !1),
+            this._daveKeyHolderRoster.reset(),
             null != this._connection)
         ) {
             let e = this._connection;
@@ -4361,7 +4439,7 @@ class ns extends N.A {
         ((this.protocol = null),
             (this._readyData = null),
             (this._sfuEndpoint = null),
-            this.setState(e1.S7L.DISCONNECTED, { willReconnect: r }));
+            this.setState(e3.S7L.DISCONNECTED, { willReconnect: r }));
     }
     _flushVideoStreamEndedEvents(e, t) {
         let { sfuMigration: n, sfuEndpoint: i } = t,
@@ -4370,10 +4448,10 @@ class ns extends N.A {
         let a = this._sfuVideoEventsAtLoss;
         null == a && (r.stop(), (a = this._collectVideoStreamEndedEvents(r)));
         let s = this._getSfuFragmentAnalyticsProperties({ sfuMigration: n, sfuEndpoint: i });
-        for (let t of a.senders) eH.default.track(e1.HAw.VIDEO_STREAM_ENDED, { ...t, reason: e, ...s });
-        for (let t of (null != a.callEnded && eH.default.track(e1.HAw.VIDEO_CALL_ENDED, a.callEnded),
+        for (let t of a.senders) eW.default.track(e3.HAw.VIDEO_STREAM_ENDED, { ...t, reason: e, ...s });
+        for (let t of (null != a.callEnded && eW.default.track(e3.HAw.VIDEO_CALL_ENDED, a.callEnded),
         a.receivers.values()))
-            eH.default.track(e1.HAw.VIDEO_STREAM_ENDED, { ...t, reason: e, ...s });
+            eW.default.track(e3.HAw.VIDEO_STREAM_ENDED, { ...t, reason: e, ...s });
     }
     _flushFinalVideoStreamEndedEvents(e) {
         this._flushVideoStreamEndedEvents(e, {
@@ -4385,11 +4463,11 @@ class ns extends N.A {
         let t = { senders: [], receivers: new Map(), callEnded: null },
             n = {
                 ...this._getAnalyticsProperties(),
-                app_hardware_acceleration_enabled: ej.A.getAppHardwareAccelerationEnabled(),
+                app_hardware_acceleration_enabled: eY.A.getAppHardwareAccelerationEnabled(),
                 media_session_id: this.getMediaSessionId(),
-                guild_region: eF.A.getRegion(this.hostname),
+                guild_region: eV.A.getRegion(this.hostname),
                 hostname: this.hostname,
-                hardware_enabled: em.Ay.getHardwareEncoding(),
+                hardware_enabled: eT.Ay.getHardwareEncoding(),
             };
         if (this._sentVideo) {
             for (let i of e.getOutboundStats())
@@ -4429,7 +4507,7 @@ class ns extends N.A {
     }
     _flushVoiceStreamEndedEvents() {
         for (let e of this._sfuVoiceEventsAtLoss ?? this._collectVoiceStreamEndedEvents())
-            eH.default.track(e1.HAw.VOICE_STREAM_ENDED, e);
+            eW.default.track(e3.HAw.VOICE_STREAM_ENDED, e);
     }
     _collectVoiceStreamEndedEvents() {
         let e = this._voiceQuality;
@@ -4507,7 +4585,7 @@ class ns extends N.A {
         this._sfuSpatialNativeStatsAtLoss = null;
         let r = i ?? n.takeNativeStats();
         if ((null != i && n.dropNativeStats(), !n.shouldReport())) return;
-        let a = ew.A.getChannel(this.channelId),
+        let a = ex.A.getChannel(this.channelId),
             s = {
                 ...n.getStats(),
                 media_session_id: this.getMediaSessionId(),
@@ -4517,16 +4595,16 @@ class ns extends N.A {
                 guild_id: this.guildId,
                 channel_type: a?.type,
                 context: this.context,
-                spatial_audio_native_version: em.Ay.getMediaEngine().getSpatialAudioVersion(),
+                spatial_audio_native_version: eT.Ay.getMediaEngine().getSpatialAudioVersion(),
             },
             l = await r;
-        eH.default.track(e1.HAw.SPATIAL_AUDIO_SESSION_ENDED, { ...s, ...l });
+        eW.default.track(e3.HAw.SPATIAL_AUDIO_SESSION_ENDED, { ...s, ...l });
     }
     _trackVoiceDisconnect(e) {
         let { reason: t, reconnect: n, duration: i, sfuMigration: r, sfuEndpoint: a, sfuTrailingGapMs: s } = e,
-            l = eF.A.shouldIncludePreferredRegion() ? eF.A.getPreferredRegion() : null,
-            o = em.Ay.getSettings(),
-            d = ew.A.getChannel(this.channelId),
+            l = eV.A.shouldIncludePreferredRegion() ? eV.A.getPreferredRegion() : null,
+            o = eT.Ay.getSettings(),
+            d = ex.A.getChannel(this.channelId),
             c = X.A.getConnectionStats(this.getMediaEngineConnectionId())?.stats.rtp.outbound.find(
                 (e) => "audio" === e.type,
             )?.sampleRateMismatchPercent,
@@ -4562,7 +4640,7 @@ class ns extends N.A {
                 duration: i,
                 ...this._getSfuFragmentAnalyticsProperties({ sfuMigration: r, sfuEndpoint: a }),
                 sfu_trailing_gap_ms: s,
-                ...ex.A.getUserVoiceSettingsStats(em.Ay.getSettings(this.context)),
+                ...eF.A.getUserVoiceSettingsStats(eT.Ay.getSettings(this.context)),
                 ...this._voiceQuality?.getPacketStats(),
                 ...this._voiceQuality?.getBytesStats(),
                 ...this._voiceQuality?.getBufferStats(),
@@ -4587,7 +4665,7 @@ class ns extends N.A {
                 ping_bad_count: this._pingBadCount,
                 ping_timeout: this._pingTimeouts.length,
                 input_detected: this._inputDetected,
-                no_input_detected_notice: em.Ay.getNoInputDetectedNotice(),
+                no_input_detected_notice: eT.Ay.getNoInputDetectedNotice(),
                 audio_input_mode: o.mode,
                 automatic_audio_input_sensitivity_enabled: o.modeOptions.autoThreshold,
                 audio_input_sensitivity: o.modeOptions.threshold,
@@ -4604,21 +4682,21 @@ class ns extends N.A {
                 device_performance_class: (0, U.A)(),
                 num_fast_udp_reconnects: null != u ? u - this._fastUdpReconnectsAtFragmentStart : null,
                 parent_media_session_id: this.parentMediaSessionId,
-                audio_subsystem: em.Ay.getMediaEngine().getAudioSubsystem(),
-                audio_layer: em.Ay.getMediaEngine().getAudioLayer(),
+                audio_subsystem: eT.Ay.getMediaEngine().getAudioSubsystem(),
+                audio_layer: eT.Ay.getMediaEngine().getAudioLayer(),
                 automatic_audio_subsystem: o.automaticAudioSubsystem,
                 participant_type: this.getVoiceParticipantType(),
                 audio_capture_sample_rate_mismatch_percent: c,
-                krisp_sdk_version: em.Ay.getState().krispVersion,
+                krisp_sdk_version: eT.Ay.getState().krispVersion,
                 secure_frames_max_concurrent_transitions: this._secureFramesMaxConcurrentTransitions,
                 secure_frames_transition_prepare_count: this._secureFramesTransitionPrepareCount,
                 secure_frames_transition_execute_count: this._secureFramesTransitionExecuteCount,
                 vad_use_advanced_voice_activity: o.modeOptions.vadUseKrisp,
-                soundshare_experimental: em.Ay.getExperimentalSoundshare(),
+                soundshare_experimental: eT.Ay.getExperimentalSoundshare(),
                 join_voice_id: this.joinVoiceId,
                 bypass_system_input_processing: o.bypassSystemInputProcessing,
-                system_microphone_mode: em.Ay.getSystemMicrophoneMode(),
-                output_audio_route_type: eU.A.getCurrentRouteType(),
+                system_microphone_mode: eT.Ay.getSystemMicrophoneMode(),
+                output_audio_route_type: eG.A.getCurrentRouteType(),
                 ...this._sfuFragmentStatsAtLoss,
             },
             f = this._sfuBatteryAtLoss;
@@ -4626,11 +4704,11 @@ class ns extends N.A {
             (async () =>
                 (await (f ?? this._systemResources?.getBatteryLevelStats())) ?? { batteryUsageRounded: null })(),
             er.A.getKrispModel(),
-            em.Ay.getKrispEnableStats() ? em.Ay.getMediaEngine().getNoiseCancellationStats() : Promise.resolve(null),
+            eT.Ay.getKrispEnableStats() ? eT.Ay.getMediaEngine().getNoiseCancellationStats() : Promise.resolve(null),
         ]).then((e) => {
             let [{ batteryUsageRounded: t }, n, i] = e;
             (this.logger.log(`[VOICE_DISCONNECT] krisp_nc_model: ${n ?? "null"}`),
-                eH.default.track(e1.HAw.VOICE_DISCONNECT, {
+                eW.default.track(e3.HAw.VOICE_DISCONNECT, {
                     ...A,
                     battery_usage: t,
                     krisp_nc_model: n,
@@ -4701,16 +4779,16 @@ class ns extends N.A {
             (this._secureFramesTransitionExecuteCount = 0));
     }
     _startPerConnectionCollectors(e, t) {
-        ((this._voiceQuality = new t3(e)),
+        ((this._voiceQuality = new t5(e)),
             null != t && this._voiceQuality.seedFrom(t),
             this._voiceQuality.start(),
-            this._voiceQuality.on(t2.InputDeviceSampleRateChanged, (e) => {
+            this._voiceQuality.on(t6.InputDeviceSampleRateChanged, (e) => {
                 R.h.dispatch({ type: "AUDIO_INPUT_DEVICE_SAMPLE_RATE_CHANGED", sampleRate: e });
             }),
             this._systemResponsiveness?.stop(),
-            (this._systemResponsiveness = new tN(e)),
+            (this._systemResponsiveness = new tO(e)),
             this._systemResponsiveness.start(),
-            (this._systemResources = new tT.A()),
+            (this._systemResources = new tN.A()),
             this._systemResources.setLastBattery());
     }
     _getSfuFragmentDuration() {
@@ -4744,9 +4822,9 @@ class ns extends N.A {
         (this._connection?.fastUdpReconnect(), this._connection?.clearAllSpeaking());
     }
     async _setAvx512EntropyHistogramIfSupported(e) {
-        (await (t9 ??= (async function () {
-            let e = await (0, eD.w)();
-            return e?.cpu_features?.includes(ev.Avx512icl) === !0;
+        (await (nt ??= (async function () {
+            let e = await (0, eP.w)();
+            return e?.cpu_features?.includes(eM.Avx512icl) === !0;
         })())) &&
             this._connection === e &&
             e.setAvx512EntropyHistogram(H.getConfig({ location: "RTCConnection" }).enabled);
@@ -4766,18 +4844,18 @@ class ns extends N.A {
                 this.logger.info(
                     `READY did not include an SFU endpoint; waiting for sfu_update. supportsSfuUpdate=${e.supportsSfuUpdate()}`,
                 ),
-                this.setState(e1.S7L.AWAITING_ENDPOINT));
+                this.setState(e3.S7L.AWAITING_ENDPOINT));
             return;
         }
         this._connectMediaEngineWithEndpoint(o, l);
     }
     _connectMediaEngineWithEndpoint(e, t) {
         let { socket: n, ssrc: i, streamParameters: r } = t;
-        ((this._sfuEndpoint = e), (this.protocol = null), this.setState(e1.S7L.RTC_CONNECTING), (this.port = e.port));
+        ((this._sfuEndpoint = e), (this.protocol = null), this.setState(e3.S7L.RTC_CONNECTING), (this.port = e.port));
         let { processPriority: a, threadPriorityConfiguration: s } = Q.getConfig({ location: "media_engine_connect" }),
-            l = em.Ay.getMediaEngine(),
-            o = e_.A.getPersistentCodesEnabled(),
-            d = ep.default.getStaticAuthSessionId() ?? void 0,
+            l = eT.Ay.getMediaEngine(),
+            o = eA.A.getPersistentCodesEnabled(),
+            d = eg.default.getStaticAuthSessionId() ?? void 0,
             c = (0, O.tB)(),
             u = l.connect(this.context, this.userId, {
                 ssrc: i,
@@ -4786,31 +4864,31 @@ class ns extends N.A {
                 modes: e.modes,
                 experiments: this._selectedExperiments,
                 streamParameters: r,
-                videoSupported: em.Ay.supports(q.O5.VIDEO),
-                qosEnabled: em.Ay.getQoS(),
+                videoSupported: eT.Ay.supports(q.O5.VIDEO),
+                qosEnabled: eT.Ay.getQoS(),
                 signingKeyId: o ? d : void 0,
                 processPriority: a,
                 threadPriorityConfiguration: s,
                 ...this.getExtraConnectionOptions(),
             });
         ((this._mediaEngineConnectDuration = (0, O.tB)() - c),
-            (0, eY.HZ)() && !t4.PF && e$.A.captureMessage("Browser does not support Unified Plan"),
+            (0, e$.HZ)() && !t7.PF && eX.A.captureMessage("Browser does not support Unified Plan"),
             u.setUseElectronVideo(l.supports(q.O5.ELECTRON_VIDEO)),
             this.configureMediaConnection(u));
-        let _ = null != this.guildId ? eG.A.getGuild(this.guildId) : null,
-            E = _?.premiumTier === e1.TVA.TIER_1,
-            A = eK.Ay.canStreamQuality(eK.Ay.StreamQuality.MID, eB.default.getCurrentUser());
+        let _ = null != this.guildId ? ek.A.getGuild(this.guildId) : null,
+            E = _?.premiumTier === e3.TVA.TIER_1,
+            A = ez.Ay.canStreamQuality(ez.Ay.StreamQuality.MID, eH.default.getCurrentUser());
         if (
             (u.setCalcMaxBitrateFunc((e) => {
                 let { height: t, framerate: n, videoCodec: i } = e,
                     r = t > 0 && t <= 720,
                     a = n <= 30;
-                if (t === t5.on.RESOLUTION_1080 && n === t5.kn.FPS_30) {
-                    let e = (0, F.A)("RTCConnection", eB.default.getCurrentUser(), this.guildId);
+                if (t === t8.on.RESOLUTION_1080 && n === t8.kn.FPS_30) {
+                    let e = (0, F.A)("RTCConnection", eH.default.getCurrentUser(), this.guildId);
                     if (e?.maxBitrate != null) return e.maxBitrate;
                 }
                 if (E && !A && r && !a) {
-                    let { bitrate: e } = J.getConfig({ location: "RTCConnection" });
+                    let { bitrate: e } = Z.getConfig({ location: "RTCConnection" });
                     return e;
                 }
                 return "AV1" === i && ((0 === t && n < 10) || (r && a))
@@ -4819,28 +4897,28 @@ class ns extends N.A {
             }),
             this.context === q.x.STREAM && "streamer" === this.getVoiceParticipantType())
         ) {
-            let e = (0, F.A)("RTCConnection", eB.default.getCurrentUser(), this.guildId);
-            u.setFakeGoLiveEncodePixelCount(e?.maxResolution === t5.on.RESOLUTION_1080 ? 921600 : null);
+            let e = (0, F.A)("RTCConnection", eH.default.getCurrentUser(), this.guildId);
+            u.setFakeGoLiveEncodePixelCount(e?.maxResolution === t8.on.RESOLUTION_1080 ? 921600 : null);
         }
-        if (em.Ay.supports(q.O5.IMAGE_QUALITY_MEASUREMENT)) {
-            let { enabled: e } = Z.getConfig({ location: "RTCConnection" }),
+        if (eT.Ay.supports(q.O5.IMAGE_QUALITY_MEASUREMENT)) {
+            let { enabled: e } = J.getConfig({ location: "RTCConnection" }),
                 t = "imageQualityWebrtcPsnrDb:5000,imageQualityVmaf_v061:5000,hwdec";
             (e && (t += ",singleCpuCopy"),
                 u.setVideoQualityMeasurement(t),
                 u.setSingleCpuCopy(e),
                 this._setAvx512EntropyHistogramIfSupported(u));
         }
-        (u.setVideoEncoderExperiments(em.Ay.getVideoEncoderExperiments(this.context, this.getVoiceParticipantType())),
+        (u.setVideoEncoderExperiments(eT.Ay.getVideoEncoderExperiments(this.context, this.getVoiceParticipantType())),
             u.setVideoEncoderLatencyProfile(this._videoEncoderLatencyProfile),
             u.on(C.yq.Speaking, (e, t, n) => {
-                (this.userId === e && this.sendSpeaking(t, n), this.emit(e0.q.Speaking, nt(e), t));
+                (this.userId === e && this.sendSpeaking(t, n), this.emit(e2.q.Speaking, ni(e), t));
             }),
             u.on(C.yq.NativeMuteChanged, (e) => {
                 this.context === q.x.DEFAULT && L.A.nativeMuteChanged(e);
             }),
             u.on(C.yq.Video, (e, t, n, i, r, a) => {
                 (this._handleVideoStreamId({
-                    userId: nt(e),
+                    userId: ni(e),
                     streamId: t,
                     audioSsrc: n,
                     videoSsrc: i ?? 0,
@@ -4852,10 +4930,10 @@ class ns extends N.A {
                         a?.forEach((t) => {
                             100 === t.quality &&
                                 this.emit(
-                                    e0.q.VideoSourceQualityChanged,
+                                    e2.q.VideoSourceQualityChanged,
                                     this.guildId,
                                     this.channelId,
-                                    nt(e),
+                                    ni(e),
                                     t.maxResolution,
                                     t.maxFrameRate,
                                     this.context,
@@ -4865,9 +4943,9 @@ class ns extends N.A {
             u.on(C.yq.FirstFrame, (e, t, n) => {
                 (null != this._localMediaSinkWantsManager &&
                     (this._localMediaSinkWantsManager.setFirstFrameReceived(t),
-                    this.emit(e0.q.Video, this.guildId, this.channelId, nt(e), n, this.streamServerId)),
+                    this.emit(e2.q.Video, this.guildId, this.channelId, ni(e), n, this.streamServerId)),
                     null != this._goLiveQualityManager &&
-                        this.emit(e0.q.Video, this.guildId, this.channelId, nt(e), n, this.streamServerId));
+                        this.emit(e2.q.Video, this.guildId, this.channelId, ni(e), n, this.streamServerId));
             }),
             u.on(C.yq.Silence, (e) => {
                 ((this._inputCurrentlyDetected = !e), (this._inputDetected = this._inputDetected || !e));
@@ -4886,12 +4964,12 @@ class ns extends N.A {
                         3e5,
                     )),
                     (this._noiseCancellationError = 0),
-                    (this._voiceDuration = new tx(this.userId, u)),
+                    (this._voiceDuration = new tF(this.userId, u)),
                     this._voiceDuration.start(u.getSelfMute(), u.getSelfDeaf()),
                     this._spatialAudioSessionStats?.stop(),
                     (this._spatialAudioSessionStats = null),
                     this.context === q.x.DEFAULT &&
-                        ((this._spatialAudioSessionStats = new eb()),
+                        ((this._spatialAudioSessionStats = new ev()),
                         this._spatialAudioSessionStats.setRemoteAudioSourceCount(this._getRemoteAudioSourceCount()),
                         this._spatialAudioSessionStats.start()),
                     (this.protocol = t),
@@ -4902,7 +4980,7 @@ class ns extends N.A {
                             null == this._sfuEndpoint
                                 ? (this.logger.info("Clearing SFU endpoint before SELECT_PROTOCOL."),
                                   u.setUdpEndpoint(null))
-                                : nn(e, this._sfuEndpoint) ||
+                                : nr(e, this._sfuEndpoint) ||
                                   (this.logger.info(
                                       `Retargeting SFU endpoint to ${this._sfuEndpoint.address}:${this._sfuEndpoint.port}`,
                                   ),
@@ -4910,7 +4988,7 @@ class ns extends N.A {
                                       address: this._sfuEndpoint.address,
                                       port: this._sfuEndpoint.port,
                                   })),
-                            n.once(ts.Encryption, (e, t) => {
+                            n.once(to.Encryption, (e, t) => {
                                 u === this._connection && (u.setEncryption(e, t), (this._encryptionMode = e));
                             }),
                             (this._selectProtocolAckAt = null),
@@ -4919,7 +4997,7 @@ class ns extends N.A {
                         break;
                     case "webrtc":
                         (this.logger.info("Sending local SDP to RTC server."),
-                            n.once(ts.SDP, this._handleSDP.bind(this)),
+                            n.once(to.SDP, this._handleSDP.bind(this)),
                             (this._selectProtocolAckAt = null),
                             (this._selectProtocolSentAt = performance.now()),
                             n.selectProtocol(t, this.getRTCConnectionId(), i));
@@ -4931,8 +5009,8 @@ class ns extends N.A {
                 this._backoff.succeed();
             }),
             u.on(C.yq.VideoEncoderFallback, (e) => {
-                let t = ew.A.getChannel(this.channelId);
-                if (t?.type === e1.rbe.GUILD_STAGE_VOICE) {
+                let t = ex.A.getChannel(this.channelId);
+                if (t?.type === e3.rbe.GUILD_STAGE_VOICE) {
                     this._videoEncoderFallbackSuppressed ||
                         (this.logger.info("Suppressing video encoder fallback: stage channel"),
                         (this._videoEncoderFallbackSuppressed = !0));
@@ -4948,8 +5026,8 @@ class ns extends N.A {
                     n.updateSession({ codecs: e }));
             }),
             u.on(C.yq.VideoDecoderFallback, (e) => {
-                let t = ew.A.getChannel(this.channelId);
-                if (t?.type === e1.rbe.GUILD_STAGE_VOICE) {
+                let t = ex.A.getChannel(this.channelId);
+                if (t?.type === e3.rbe.GUILD_STAGE_VOICE) {
                     this._videoDecoderFallbackSuppressed ||
                         (this.logger.info("Suppressing video decoder fallback: stage channel"),
                         (this._videoDecoderFallbackSuppressed = !0));
@@ -4980,9 +5058,9 @@ class ns extends N.A {
             }),
             u.on(C.yq.Error, (e) => {
                 if (n !== this._socket) return;
-                let t = eF.A.shouldIncludePreferredRegion() ? eF.A.getPreferredRegion() : null;
+                let t = eV.A.shouldIncludePreferredRegion() ? eV.A.getPreferredRegion() : null;
                 (this.logger.error(`Error occurred while connecting to RTC server: ${e}`),
-                    eH.default.track(e1.HAw.VOICE_CONNECTION_FAILURE, {
+                    eW.default.track(e3.HAw.VOICE_CONNECTION_FAILURE, {
                         ...this._getAnalyticsProperties(),
                         hostname: this.hostname,
                         port: this.port,
@@ -4999,28 +5077,28 @@ class ns extends N.A {
                 let t = this.state;
                 switch (e) {
                     case q.$I.DISCONNECTED:
-                        this.setState(e1.S7L.RTC_DISCONNECTED);
+                        this.setState(e3.S7L.RTC_DISCONNECTED);
                         break;
                     case q.$I.CONNECTING:
-                        this.setState(e1.S7L.RTC_CONNECTING);
+                        this.setState(e3.S7L.RTC_CONNECTING);
                         break;
                     case q.$I.CONNECTED:
-                        this.setState(e1.S7L.RTC_CONNECTED);
+                        this.setState(e3.S7L.RTC_CONNECTED);
                         break;
                     case q.$I.NO_ROUTE:
-                        this.setState(e1.S7L.NO_ROUTE);
+                        this.setState(e3.S7L.NO_ROUTE);
                         break;
                     case q.$I.ICE_CHECKING:
-                        this.setState(e1.S7L.ICE_CHECKING);
+                        this.setState(e3.S7L.ICE_CHECKING);
                         break;
                     case q.$I.DTLS_CONNECTING:
-                        this.setState(e1.S7L.DTLS_CONNECTING);
+                        this.setState(e3.S7L.DTLS_CONNECTING);
                 }
-                (t === e1.S7L.RTC_CONNECTING && this.state === e1.S7L.RTC_DISCONNECTED
+                (t === e3.S7L.RTC_CONNECTING && this.state === e3.S7L.RTC_DISCONNECTED
                     ? this.reconnect()
-                    : this.state === e1.S7L.NO_ROUTE &&
+                    : this.state === e3.S7L.NO_ROUTE &&
                       (0 === this._backoff.fails && this._handleNoRoute(), this._scheduleReconnect()),
-                    this.state === e1.S7L.RTC_CONNECTED
+                    this.state === e3.S7L.RTC_CONNECTED
                         ? (this._localMediaSinkWantsManager?.setConnection(u),
                           this._goLiveQualityManager?.update(),
                           (this._connectCompletedTime = (0, O.tB)()),
@@ -5029,16 +5107,16 @@ class ns extends N.A {
                           (this._connecting = !1),
                           (this._encountered_socket_failure = !1),
                           this._trackVoiceConnectionSuccess(u))
-                        : t === e1.S7L.RTC_CONNECTED && this.stateHistory.reset(this.state));
+                        : t === e3.S7L.RTC_CONNECTED && this.stateHistory.reset(this.state));
             }),
             u.on(C.yq.SecureFramesUpdate, (e) => {
-                ((this._secureFramesState = e), this.emit(e0.q.SecureFramesUpdate));
+                ((this._secureFramesState = e), this.emit(e2.q.SecureFramesUpdate));
             }),
             u.on(C.yq.Ping, this._handlePing.bind(this)),
             u.on(C.yq.PingTimeout, this._handlePingTimeout.bind(this)),
             u.on(C.yq.OutboundLossRate, this._handleOutboundLossRate.bind(this)),
             u.on(C.yq.LocalVideoDisabled, this._handleLocalVideoDisabled.bind(this)),
-            u.on(C.yq.Stats, eZ.create()),
+            u.on(C.yq.Stats, e1.create()),
             u.on(C.yq.RemoteStreamsReady, this._handleRemoteStreamsReady.bind(this)),
             u.on(C.yq.UsersMerged, this.handleUsersMerged.bind(this)),
             u.on(C.yq.NoiseCancellationError, (e) => {
@@ -5046,6 +5124,7 @@ class ns extends N.A {
             }),
             u.on(C.yq.MLSFailure, this._handleMLSFailure.bind(this)),
             u.setRemoteVideoSinkWants(this._remoteVideoSinkWants),
+            this._daveKeyHolderRoster.reset(),
             (this._connection = u),
             (this._hasCodecs = !1),
             (this._mediaEngineConnectionId = u.mediaEngineConnectionId));
@@ -5066,7 +5145,7 @@ class ns extends N.A {
                 (this.port = null));
             let e = this._connection;
             null == e
-                ? this.setState(e1.S7L.AWAITING_ENDPOINT)
+                ? this.setState(e3.S7L.AWAITING_ENDPOINT)
                 : null == this.protocol
                   ? this.logger.info("Received sfu_update before media protocol was selected; endpoint clear cached.")
                   : "udp" !== this.protocol
@@ -5075,7 +5154,7 @@ class ns extends N.A {
             return;
         }
         let i = { address: n.ip, port: n.port, modes: n.modes, uniqueId: n.unique_id ?? void 0 };
-        if (nn(this._sfuEndpoint, i) && null != this._connection) {
+        if (nr(this._sfuEndpoint, i) && null != this._connection) {
             ((this._sfuEndpoint = i), (this.port = i.port));
             return;
         }
@@ -5129,21 +5208,21 @@ class ns extends N.A {
             this._spatialAudioSessionStats?.setRemoteAudioSourceCount(this._getRemoteAudioSourceCount()));
     }
     handleFlags(e, t) {
-        this.emit(e0.q.Flags, e, t);
+        this.emit(e2.q.Flags, e, t);
     }
     handlePlatform(e, t) {
-        this.emit(e0.q.Platform, e, t, this.channelId);
+        this.emit(e2.q.Platform, e, t, this.channelId);
     }
     handleUsersMerged(e) {
         this.emit(
-            e0.q.UsersMerged,
+            e2.q.UsersMerged,
             e.map((e) => e.id),
             this.context,
         );
     }
     getOrCreateVideoQuality() {
         if (null != this._connection && null == this._videoQuality) {
-            ((this._videoQuality = new tM(this._connection)),
+            ((this._videoQuality = new tw(this._connection)),
                 this._videoQuality.updateCallUserIdsCount(this._userIds.size),
                 this._videoQuality.start());
             let {
@@ -5152,23 +5231,23 @@ class ns extends N.A {
                 allowedPoorFpsRatio: n,
                 fpsThreshold: i,
                 backoffTimeSec: r,
-            } = tC.V.defaultConfig;
+            } = tR.V.defaultConfig;
             if (e) {
-                (null == this._videoHealthManager && (this._videoHealthManager = new tC.V(t, n, i, r)),
+                (null == this._videoHealthManager && (this._videoHealthManager = new tR.V(t, n, i, r)),
                     null != this._localMediaSinkWantsManager &&
                         (this._localMediaSinkWantsManager.videoHealthManager = this._videoHealthManager));
                 let e = (e, t, n) => {
                     this._localMediaSinkWantsManager?.shouldReceiveFromUser(e) &&
                         this._videoHealthManager?.updateFps(e, t, n);
                 };
-                this._videoQuality.on(tP.FpsUpdate, e);
+                this._videoQuality.on(tU.FpsUpdate, e);
             }
         }
         return this._videoQuality;
     }
     _handleVideoStreamId(e) {
         let { userId: t, streamId: n, videoSsrc: i, videoStreamParameters: r } = e;
-        (this.emit(e0.q.Video, this.guildId, this.channelId, t, n, this.streamServerId),
+        (this.emit(e2.q.Video, this.guildId, this.channelId, t, n, this.streamServerId),
             null != n &&
                 null == this.getOrCreateVideoQuality() &&
                 this.logger.error("_handleVideoStreamId: Unable to create videoQuality."),
@@ -5193,12 +5272,12 @@ class ns extends N.A {
         if (this.userId !== e) {
             let n = this.getOrCreateVideoQuality();
             if (null == n) return void this.logger.error("_handleLocalVideoDisabled: Unable to create videoQuality.");
-            n.setUserVideoDisabled(nt(e), t);
+            n.setUserVideoDisabled(ni(e), t);
         }
     }
     _handleRemoteStreamsReady(e) {
         let t = (0, O.tB)() - this._connectStartTime;
-        eH.default.track(e1.HAw.VOICE_CONNECTION_REMOTE_STREAMS_CREATED, {
+        eW.default.track(e3.HAw.VOICE_CONNECTION_REMOTE_STREAMS_CREATED, {
             ...this._getAnalyticsProperties(),
             number_of_users: e,
             duration_ms: t,
@@ -5206,7 +5285,7 @@ class ns extends N.A {
     }
     _handleVideo(e, t, n, i, r) {
         if (
-            !(!em.Ay.supports(q.O5.VIDEO) || this._shouldDropMediaEventForUser(t, "VIDEO")) &&
+            !(!eT.Ay.supports(q.O5.VIDEO) || this._shouldDropMediaEventForUser(t, "VIDEO")) &&
             null != this._connection &&
             this.userId !== t
         ) {
@@ -5236,7 +5315,7 @@ class ns extends N.A {
             r?.forEach((e) => {
                 100 === e.quality &&
                     this.emit(
-                        e0.q.VideoSourceQualityChanged,
+                        e2.q.VideoSourceQualityChanged,
                         this.guildId,
                         this.channelId,
                         t,
@@ -5248,12 +5327,12 @@ class ns extends N.A {
         }
     }
     _handleControlPing(e) {
-        em.Ay.supports(q.O5.NATIVE_PING) || this._handlePing(e);
+        eT.Ay.supports(q.O5.NATIVE_PING) || this._handlePing(e);
     }
     _handlePing(e) {
         if (void 0 !== e) {
             for (this._pings.push({ time: Date.now(), value: e }); this._pings.length >= 200;) this._pings.shift();
-            (e > 500 && this._pingBadCount++, this.emit(e0.q.Ping, this._pings, this.quality));
+            (e > 500 && this._pingBadCount++, this.emit(e2.q.Ping, this._pings, this.quality));
         }
     }
     _handlePingTimeout(e, t) {
@@ -5265,10 +5344,10 @@ class ns extends N.A {
             this._handlePing(t);
     }
     _handleOutboundLossRate(e) {
-        ((this._outboundLossRate = e), this.emit(e0.q.OutboundLossRate, e));
+        ((this._outboundLossRate = e), this.emit(e2.q.OutboundLossRate, e));
     }
     _getAnalyticsProperties() {
-        let e = ew.A.getChannel(this.channelId),
+        let e = ex.A.getChannel(this.channelId),
             t = e?.type;
         return {
             guild_id: this.guildId,
@@ -5285,7 +5364,7 @@ class ns extends N.A {
         (t.forEach((e) => {
             (this._userIds.add(e), this._connection?.createUser(e, 0));
         }),
-            this.emit(e0.q.ClientConnect, t),
+            this.emit(e2.q.ClientConnect, t),
             this._updateDaveRtcMembers(),
             this._videoQuality?.updateCallUserIdsCount(this._userIds.size),
             this._localMediaSinkWantsManager?.updateCallUserIds(this._userIds));
@@ -5297,7 +5376,7 @@ class ns extends N.A {
             let i = n.receivers.get(e);
             null != i &&
                 (n.receivers.delete(e),
-                eH.default.track(e1.HAw.VIDEO_STREAM_ENDED, {
+                eW.default.track(e3.HAw.VIDEO_STREAM_ENDED, {
                     ...i,
                     reason: "User disconnected",
                     ...this._getSfuFragmentAnalyticsProperties({
@@ -5312,16 +5391,16 @@ class ns extends N.A {
                 i = n?.num_frames ?? 0;
             null != n &&
                 i > 0 &&
-                (eH.default.track(e1.HAw.VIDEO_STREAM_ENDED, {
+                (eW.default.track(e3.HAw.VIDEO_STREAM_ENDED, {
                     ...this._getAnalyticsProperties(),
-                    app_hardware_acceleration_enabled: ej.A.getAppHardwareAccelerationEnabled(),
+                    app_hardware_acceleration_enabled: eY.A.getAppHardwareAccelerationEnabled(),
                     media_session_id: this.getMediaSessionId(),
                     sender_user_id: e,
                     reason: "User disconnected",
                     participant_type: "receiver",
-                    guild_region: eF.A.getRegion(this.hostname),
+                    guild_region: eV.A.getRegion(this.hostname),
                     hostname: this.hostname,
-                    hardware_enabled: em.Ay.getHardwareEncoding(),
+                    hardware_enabled: eT.Ay.getHardwareEncoding(),
                     ...n,
                     ...t.getNetworkStats(),
                     ...t.getCodecUsageStats("receiver", e),
@@ -5339,7 +5418,7 @@ class ns extends N.A {
         (null != r && r.destroyUser(e),
             this._localMediaSinkWantsManager?.destroyUser(e),
             this._userIds.delete(e),
-            this.emit(e0.q.ClientDisconnect, e),
+            this.emit(e2.q.ClientDisconnect, e),
             this._localMediaSinkWantsManager?.updateCallUserIds(this._userIds),
             this._videoQuality?.updateCallUserIdsCount(this._userIds.size),
             this._daveJoinTimer.clientDisconnected(this._userIds.size),
@@ -5355,11 +5434,11 @@ class ns extends N.A {
             : this.logger.warn("Cannot set codecs on connection with protocol:", this.protocol);
     }
     _trackVoiceConnectionSuccess(e) {
-        if (this._voiceConnectionSuccessTracked || this.state !== e1.S7L.RTC_CONNECTED || !this._hasCodecs) return;
+        if (this._voiceConnectionSuccessTracked || this.state !== e3.S7L.RTC_CONNECTED || !this._hasCodecs) return;
         this._voiceConnectionSuccessTracked = !0;
-        let t = eF.A.shouldIncludePreferredRegion() ? eF.A.getPreferredRegion() : null,
+        let t = eV.A.shouldIncludePreferredRegion() ? eV.A.getPreferredRegion() : null,
             n = 1 === this._connectCount,
-            i = em.Ay.getSettings(),
+            i = eT.Ay.getSettings(),
             r = this._getAnalyticsProperties(),
             a = (function (e) {
                 if (null != e && "" !== e) {
@@ -5367,7 +5446,7 @@ class ns extends N.A {
                     if (e.includes(".")) return "ipv4";
                 }
             })(e.transportInfo?.address);
-        eH.default.track(e1.HAw.VOICE_CONNECTION_SUCCESS, {
+        eW.default.track(e3.HAw.VOICE_CONNECTION_SUCCESS, {
             ...r,
             hostname: this.hostname,
             port: this.port,
@@ -5376,21 +5455,21 @@ class ns extends N.A {
             cloudflare_best_region: t,
             connect_time: (0, O.tB)() - (n ? this._createdTime : this._connectStartTime),
             connect_count: this._connectCount,
-            audio_subsystem: em.Ay.getMediaEngine().getAudioSubsystem(),
-            audio_layer: em.Ay.getMediaEngine().getAudioLayer(),
+            audio_subsystem: eT.Ay.getMediaEngine().getAudioSubsystem(),
+            audio_layer: eT.Ay.getMediaEngine().getAudioLayer(),
             automatic_audio_subsystem: i.automaticAudioSubsystem,
             media_session_id: this.getMediaSessionId(),
             participant_type: this.getVoiceParticipantType(),
             join_voice_id: this.joinVoiceId,
-            is_camera_enabled: em.Ay.getMediaEngine().getVideoInputDeviceId() !== q.qe && e.context === q.x.DEFAULT,
-            video_supported: em.Ay.supports(q.O5.VIDEO),
+            is_camera_enabled: eT.Ay.getMediaEngine().getVideoInputDeviceId() !== q.qe && e.context === q.x.DEFAULT,
+            video_supported: eT.Ay.supports(q.O5.VIDEO),
             ...this.stateHistory.getVoiceConnectionSuccessStats(),
         });
         let s = performance.now();
         function l(e, t) {
             return null == e || null == t ? null : e - t;
         }
-        eH.default.track(e1.HAw.VOICE_CONNECTION_TTC_COLLECTED, {
+        eW.default.track(e3.HAw.VOICE_CONNECTION_TTC_COLLECTED, {
             rtc_connection_id: r.rtc_connection_id,
             hostname: this.hostname,
             address_family: a,
@@ -5423,7 +5502,7 @@ class ns extends N.A {
             null != e && e.setAudioLatencyMeasurement(!0);
         }
         let t = M.A.getRawThermalState();
-        (eH.default.track(e1.HAw.MEDIA_SESSION_JOINED, {
+        (eW.default.track(e3.HAw.MEDIA_SESSION_JOINED, {
             ...this._getAnalyticsProperties(),
             media_session_id: this.getMediaSessionId(),
             parent_media_session_id: this.parentMediaSessionId,
@@ -5472,7 +5551,7 @@ class ns extends N.A {
         }
         this._secureFramesTransitionStates.delete(e);
         let r = this._daveJoinTimer.report(e);
-        eH.default.track(e1.HAw.SECURE_FRAMES_TRANSITION, {
+        eW.default.track(e3.HAw.SECURE_FRAMES_TRANSITION, {
             ...this._getAnalyticsProperties(),
             media_session_id: this.getMediaSessionId(),
             parent_media_session_id: this.parentMediaSessionId,
@@ -5535,13 +5614,14 @@ class ns extends N.A {
     _handleSecureFramesInit(e) {
         let t = (0, O.tB)();
         (this.recordEvent({ c: 11, v: e }),
-            this._ensureDaveProtocolVersionAllowed(es.INIT, e) &&
+            this._ensureDaveProtocolVersionAllowed(eo.INIT, e) &&
                 (e > 0
                     ? (this.logger.info(`DAVE protocol init with protocol version: ${e}`),
                       (this._mlsInitReceivedTime = t),
                       this._connection?.prepareSecureFramesEpoch("1", e, this.trueChannelId),
                       this._startDaveRecipientTracking(),
                       this._daveRecipientTracker.mlsInit(),
+                      this._daveKeyHolderRoster.mlsReset(),
                       this._sendMLSKeyPackage(),
                       this._storeSecureFrameNextTransitionData({
                           initReceivedTime: t,
@@ -5550,13 +5630,14 @@ class ns extends N.A {
                       }),
                       this._daveJoinTimer.start(this._userIds.size <= 1),
                       this.recordEvent({ c: 10 }))
-                    : this._connection?.prepareSecureFramesTransition(0, e, () => {
+                    : (this._daveKeyHolderRoster.reset(),
+                      this._connection?.prepareSecureFramesTransition(0, e, () => {
                           (this._startDaveRecipientTracking(), this._daveRecipientTracker.transitionPrepared(0, e));
                           let n = !1;
                           try {
                               this._connection?.executeSecureFramesTransition(0);
                           } catch (e) {
-                              ((n = !0), e$.A.captureException(e));
+                              ((n = !0), eX.A.captureException(e));
                           }
                           (this._storeSecureFrameTransitionData(0, {
                               initReceivedTime: t,
@@ -5566,33 +5647,35 @@ class ns extends N.A {
                           }),
                               this._trackSecureFrameTransition(0),
                               this._trackRemainingSecureFrameTransitions());
-                      })));
+                      }))));
     }
     _getSecureFramesGroupMembers(e) {
-        return e.memberIds?.map(nt) ?? this._secureFramesRosterMap.keys();
+        return e.memberIds?.map(ni) ?? this._secureFramesRosterMap.keys();
     }
-    _handleSecureFramesRosterChange(e, t) {
-        let n = [],
-            i = 0,
-            r = 0;
-        (Object.entries(e).forEach((e) => {
-            let [t, a] = e;
-            (n.push(nt(t)),
-                null == a || 0 === a.byteLength
-                    ? (r++, this._secureFramesRosterMap.delete(nt(t)))
-                    : (i++, this._secureFramesRosterMap.set(nt(t), a)));
+    _handleSecureFramesRosterChange(e, t, n) {
+        let i = e.changes,
+            r = [],
+            a = 0,
+            s = 0;
+        (Object.entries(i).forEach((e) => {
+            let [t, n] = e;
+            (r.push(ni(t)),
+                null == n || 0 === n.byteLength
+                    ? (s++, this._secureFramesRosterMap.delete(ni(t)))
+                    : (a++, this._secureFramesRosterMap.set(ni(t), n)));
         }),
             this._storeSecureFrameTransitionData(t, {
-                usersAdded: i,
-                usersRemoved: r,
+                usersAdded: a,
+                usersRemoved: s,
                 rosterSizeAfter: this._secureFramesRosterMap.size,
             }),
-            this.emit(e0.q.RosterMapUpdate, n));
+            this.emit(e2.q.RosterMapUpdate, r),
+            this._daveKeyHolderRoster.mlsMessageProcessed(t, this._getSecureFramesGroupMembers(e), n));
     }
     _latchIsStageChannel() {
         if (null == this._isStageChannel) {
-            let e = ew.A.getChannel(this._channelId);
-            null != e && (this._isStageChannel = e.type === e1.rbe.GUILD_STAGE_VOICE);
+            let e = ex.A.getChannel(this._channelId);
+            null != e && (this._isStageChannel = e.type === e3.rbe.GUILD_STAGE_VOICE);
         }
         return this._isStageChannel;
     }
@@ -5604,10 +5687,10 @@ class ns extends N.A {
             (i = e),
             (r = t),
             (a = l),
-            (null != (s = el(r)) && (0 !== s || ("init" === i && !0 === a))) ||
+            (null != (s = ed(r)) && (0 !== s || ("init" === i && !0 === a))) ||
                 (this.logger.error(`Refusing DAVE protocol downgrade to version ${t} at ${e}, disconnecting.`),
                 this.recordEvent({ c: 12, s: e }),
-                eH.default.track(e1.HAw.DAVE_DOWNGRADE_REFUSED, {
+                eW.default.track(e3.HAw.DAVE_DOWNGRADE_REFUSED, {
                     ...this._getAnalyticsProperties(),
                     media_session_id: this.getMediaSessionId(),
                     parent_media_session_id: this.parentMediaSessionId,
@@ -5615,7 +5698,7 @@ class ns extends N.A {
                     transition_id: n,
                     protocol_version: t,
                     channel_resolved: null != l,
-                    event_history: na(),
+                    event_history: nl(),
                     connection_serial: this._connectionSerial,
                 }),
                 this._socket?.disconnectForRefusedDaveDowngrade(e),
@@ -5626,25 +5709,28 @@ class ns extends N.A {
         (this.logger.info(`Preparing DAVE protocol transition: ${e}, protocol version: ${t}`),
             this._secureFramesTransitionPrepareCount++);
         let n = (0, O.tB)();
-        this._ensureDaveProtocolVersionAllowed(es.TRANSITION, t, e) &&
-            this._connection?.prepareSecureFramesTransition(e, t, () => {
-                (this._daveRecipientTracker.transitionPrepared(e, t),
-                    this._maybeSendSecureFramesTransitionReady(e),
-                    this._storeSecureFrameTransitionData(e, {
-                        protocolVersion: t,
-                        prepareReceivedTime: n,
-                        prepareFinishedTime: (0, O.tB)(),
-                    }));
-            });
+        if (!this._ensureDaveProtocolVersionAllowed(eo.TRANSITION, t, e)) return;
+        let i = this._daveKeyHolderRoster.transitionPrepareSubmitted();
+        this._connection?.prepareSecureFramesTransition(e, t, () => {
+            (this._daveRecipientTracker.transitionPrepared(e, t),
+                this._daveKeyHolderRoster.transitionPrepared(e, i),
+                this._maybeSendSecureFramesTransitionReady(e),
+                this._storeSecureFrameTransitionData(e, {
+                    protocolVersion: t,
+                    prepareReceivedTime: n,
+                    prepareFinishedTime: (0, O.tB)(),
+                }));
+        });
     }
     _handleSecureFramesPrepareEpoch(e, t) {
         this.logger.info(`Preparing DAVE protocol epoch: ${e}, protocol version: ${t}`);
         let n = e.toString();
-        this._ensureDaveProtocolVersionAllowed(es.EPOCH, t) &&
+        this._ensureDaveProtocolVersionAllowed(eo.EPOCH, t) &&
             (this._connection?.prepareSecureFramesEpoch(n, t, this.trueChannelId),
             "1" === n &&
                 (this._startDaveRecipientTracking(),
                 this._daveRecipientTracker.mlsInit(),
+                this._daveKeyHolderRoster.mlsReset(),
                 (this._mlsInitReceivedTime = (0, O.tB)()),
                 this._sendMLSKeyPackage(),
                 this.recordEvent({ c: 10 })));
@@ -5668,19 +5754,24 @@ class ns extends N.A {
     _handleSecureFramesExecuteTransition(e) {
         (this.logger.info(`Executing DAVE protocol transition: ${e}`), this._secureFramesTransitionExecuteCount++);
         let t = (0, O.tB)(),
-            n = !1;
+            n = this._connection,
+            i = this._daveKeyHolderRoster.executeSubmitted(),
+            r = !1;
         try {
-            this._connection?.executeSecureFramesTransition(e);
+            n?.executeSecureFramesTransition(e, (t) => {
+                this._daveKeyHolderRoster.executeAnswered(e, t, i);
+            });
         } catch (e) {
-            ((n = !0), e$.A.captureException(e));
+            ((r = !0), eX.A.captureException(e));
         }
-        ((this._secureFramesLastExecutedTransitionId = e),
-            this._daveJoinTimer.executed(e, n),
-            n || this._daveRecipientTracker.transitionExecuted(e),
+        (null == n && this._daveKeyHolderRoster.executeAnswered(e, "ignored", i),
+            (this._secureFramesLastExecutedTransitionId = e),
+            this._daveJoinTimer.executed(e, r),
+            r || this._daveRecipientTracker.transitionExecuted(e),
             this._storeSecureFrameTransitionData(e, {
                 executeReceivedTime: t,
                 executeFinishedTime: (0, O.tB)(),
-                executeError: n,
+                executeError: r,
             }),
             this._trackSecureFrameTransition(e));
     }
@@ -5710,67 +5801,59 @@ class ns extends N.A {
         this.logger.info(`Received MLS commit for transition ID ${e}`);
         let n = (0, O.tB)(),
             i = this._connection;
-        (null != i && this._daveRecipientTracker.mlsMessageSubmitted(e),
-            i?.prepareMLSCommitTransition(e, t, (r, a, s) => {
-                i === this._connection &&
-                    (this._storeSecureFrameTransitionData(e, {
-                        protocolVersion: a,
-                        commitReceivedTime: n,
-                        commitFinishedTime: (0, O.tB)(),
-                        commitSize: t.byteLength,
-                        commitError: !r,
-                    }),
-                    r
-                        ? (this._handleMLSSuccess(),
-                          this._handleSecureFramesRosterChange(s.changes, e),
-                          this._daveRecipientTracker.mlsMessageProcessed(
-                              e,
-                              !0,
-                              a,
-                              this._getSecureFramesGroupMembers(s),
-                          ),
-                          this._maybeSendSecureFramesTransitionReady(e),
-                          this._daveJoinTimer.joinSucceeded(e, 0 === e),
-                          this._maybeTrackPreparedTransition(e))
-                        : (this.logger.warn(`Failed to process MLS commit for transition ID ${e}`),
-                          this._daveRecipientTracker.mlsMessageProcessed(e, !1, a, []),
-                          (this._mlsSessionResetStartTime = (0, O.tB)()),
-                          this._flagMLSInvalidCommitWelcome(e) && this._handleSecureFramesInit(a)));
-            }));
+        null != i && this._daveRecipientTracker.mlsMessageSubmitted(e);
+        let r = this._daveKeyHolderRoster.mlsMessageSubmitted();
+        i?.prepareMLSCommitTransition(e, t, (a, s, l) => {
+            i === this._connection &&
+                (this._storeSecureFrameTransitionData(e, {
+                    protocolVersion: s,
+                    commitReceivedTime: n,
+                    commitFinishedTime: (0, O.tB)(),
+                    commitSize: t.byteLength,
+                    commitError: !a,
+                }),
+                a
+                    ? (this._handleMLSSuccess(),
+                      this._handleSecureFramesRosterChange(l, e, r),
+                      this._daveRecipientTracker.mlsMessageProcessed(e, !0, s, this._getSecureFramesGroupMembers(l)),
+                      this._maybeSendSecureFramesTransitionReady(e),
+                      this._daveJoinTimer.joinSucceeded(e, 0 === e),
+                      this._maybeTrackPreparedTransition(e))
+                    : (this.logger.warn(`Failed to process MLS commit for transition ID ${e}`),
+                      this._daveRecipientTracker.mlsMessageProcessed(e, !1, s, []),
+                      (this._mlsSessionResetStartTime = (0, O.tB)()),
+                      this._flagMLSInvalidCommitWelcome(e) && this._handleSecureFramesInit(s)));
+        });
     }
     _handleMLSWelcome(e, t) {
         this.logger.info(`Received MLS welcome for transition ID ${e}`);
         let n = (0, O.tB)(),
             i = this._connection;
-        (null != i && this._daveRecipientTracker.mlsMessageSubmitted(e),
-            i?.processMLSWelcome(e, t, (r, a, s) => {
-                i === this._connection &&
-                    (this._storeSecureFrameTransitionData(e, {
-                        protocolVersion: a,
-                        welcomeReceivedTime: n,
-                        welcomeFinishedTime: (0, O.tB)(),
-                        welcomeSize: t.byteLength,
-                        welcomeError: !r,
-                    }),
-                    r
-                        ? (this._handleMLSSuccess(),
-                          this._handleSecureFramesRosterChange(s.changes, e),
-                          this._daveRecipientTracker.mlsMessageProcessed(
-                              e,
-                              !0,
-                              a,
-                              this._getSecureFramesGroupMembers(s),
-                          ),
-                          this._maybeSendSecureFramesTransitionReady(e),
-                          this._daveJoinTimer.joinSucceeded(e, 0 === e),
-                          this._maybeTrackPreparedTransition(e))
-                        : (this._daveRecipientTracker.mlsMessageProcessed(e, !1, a, []),
-                          (this._mlsSessionResetStartTime = (0, O.tB)()),
-                          this._flagMLSInvalidCommitWelcome(e) && this._sendMLSKeyPackage()));
-            }));
+        null != i && this._daveRecipientTracker.mlsMessageSubmitted(e);
+        let r = this._daveKeyHolderRoster.mlsMessageSubmitted();
+        i?.processMLSWelcome(e, t, (a, s, l) => {
+            i === this._connection &&
+                (this._storeSecureFrameTransitionData(e, {
+                    protocolVersion: s,
+                    welcomeReceivedTime: n,
+                    welcomeFinishedTime: (0, O.tB)(),
+                    welcomeSize: t.byteLength,
+                    welcomeError: !a,
+                }),
+                a
+                    ? (this._handleMLSSuccess(),
+                      this._handleSecureFramesRosterChange(l, e, r),
+                      this._daveRecipientTracker.mlsMessageProcessed(e, !0, s, this._getSecureFramesGroupMembers(l)),
+                      this._maybeSendSecureFramesTransitionReady(e),
+                      this._daveJoinTimer.joinSucceeded(e, 0 === e),
+                      this._maybeTrackPreparedTransition(e))
+                    : (this._daveRecipientTracker.mlsMessageProcessed(e, !1, s, []),
+                      (this._mlsSessionResetStartTime = (0, O.tB)()),
+                      this._flagMLSInvalidCommitWelcome(e) && this._sendMLSKeyPackage()));
+        });
     }
     _getDaveVoiceStateUserIds() {
-        return [this.userId, ...Object.keys(eV.A.getVoiceStatesForChannel(this.channelId)).map(nt)];
+        return [this.userId, ...Object.keys(ej.A.getVoiceStatesForChannel(this.channelId)).map(ni)];
     }
     _handleDaveVoiceStatesChange = () => {
         this._daveRecipientsActive &&
@@ -5787,7 +5870,7 @@ class ns extends N.A {
     _trackDaveRecipientSummary() {
         let e = this._daveRecipientTracker.finish();
         null != e &&
-            eH.default.track(e1.HAw.DAVE_DECRYPT_GAP_SUMMARY, {
+            eW.default.track(e3.HAw.DAVE_DECRYPT_GAP_SUMMARY, {
                 ...this._getAnalyticsProperties(),
                 media_session_id: this.getMediaSessionId(),
                 parent_media_session_id: this.parentMediaSessionId,
@@ -5835,10 +5918,10 @@ class ns extends N.A {
                 countDuringReset: +(null != this._mlsSessionResetStartTime),
                 firstOccurrence: n,
                 timeSinceInit: null != this._mlsInitReceivedTime ? n - this._mlsInitReceivedTime : void 0,
-                eventLog: na(),
+                eventLog: nl(),
             }),
             e.includes("GetPersistedKeyPair")
-                ? y.A.show({ title: t8.intl.string(t8.t.fJUioH), body: t8.intl.string(t8.t.CQLWvo) })
+                ? y.A.show({ title: t9.intl.string(t9.t.fJUioH), body: t9.intl.string(t9.t.CQLWvo) })
                 : this._alertMLSFailureDebouced(e, t));
     }
     _trackMLSFailures(e) {
@@ -5856,7 +5939,7 @@ class ns extends N.A {
             timeSinceInit: u,
             eventLog: _,
         } of this._mlsFailures)
-            eH.default.track(e1.HAw.MLS_FAILURES, {
+            eW.default.track(e3.HAw.MLS_FAILURES, {
                 ...this._getAnalyticsProperties(),
                 media_session_id: r,
                 parent_media_session_id: this.parentMediaSessionId,
@@ -5877,7 +5960,7 @@ class ns extends N.A {
         this._mlsFailures = [];
     }
     _alertMLSFailure(e, t) {
-        let n = eB.default.getCurrentUser();
+        let n = eH.default.getCurrentUser();
         (n?.isStaff() || n?.isStaffPersonal()) &&
             y.A.show({
                 title: `MLS Error in ${e}`,
@@ -5886,7 +5969,7 @@ class ns extends N.A {
     }
     _alertMLSFailureDebouced = f()(this._alertMLSFailure, 100);
     _handlWebTransportAck(e, t) {
-        this.emit(e0.q.WebTransportAck, e, t);
+        this.emit(e2.q.WebTransportAck, e, t);
     }
     _handleNetworkOnline = () => {
         this.expeditedHeartbeat(5e3, "network detected online.");
@@ -5905,7 +5988,7 @@ class ns extends N.A {
             let e = this._voiceQuality.getPeriodicStats();
             if (this.shouldReportPeriodicStats(e))
                 for (let t of e)
-                    eH.default.track(e1.HAw.VOICE_QUALITY_PERIODIC_STATS, {
+                    eW.default.track(e3.HAw.VOICE_QUALITY_PERIODIC_STATS, {
                         ...this._getAnalyticsProperties(),
                         media_session_id: this.getMediaSessionId(),
                         sender_user_id: t.userId,
@@ -5945,25 +6028,25 @@ class ns extends N.A {
         return !1;
     }
     getAudioDeviceStates = () => {
-        let e = em.Ay.getInputDevices()[em.Ay.getInputDeviceId()],
-            t = em.Ay.getOutputDevices()[em.Ay.getOutputDeviceId()];
+        let e = eT.Ay.getInputDevices()[eT.Ay.getInputDeviceId()],
+            t = eT.Ay.getOutputDevices()[eT.Ay.getOutputDeviceId()];
         return {
             input_device: e?.name,
             input_device_hardware_id: (0, ei.A)(e?.hardwareId),
-            input_device_count: Object.keys(em.Ay.getInputDevices()).length,
+            input_device_count: Object.keys(eT.Ay.getInputDevices()).length,
             output_device: t?.name,
             output_device_hardware_id: (0, ei.A)(t?.hardwareId),
-            output_device_count: Object.keys(em.Ay.getOutputDevices()).length,
+            output_device_count: Object.keys(eT.Ay.getOutputDevices()).length,
         };
     };
     getVideoDeviceStates = () => ({
         camera_device: this.getVideoDeviceName(),
-        camera_device_count: Object.keys(em.Ay.getVideoDevices()).length,
+        camera_device_count: Object.keys(eT.Ay.getVideoDevices()).length,
     });
     _trackVoiceConnectionConnecting = () => {
-        let e = ew.A.getChannel(this.channelId),
+        let e = ex.A.getChannel(this.channelId),
             t = e?.type;
-        eH.default.track(e1.HAw.VOICE_CONNECTION_CONNECTING, {
+        eW.default.track(e3.HAw.VOICE_CONNECTION_CONNECTING, {
             ...this.getAudioDeviceStates(),
             ...this.getVideoDeviceStates(),
             guild_id: this.guildId,
@@ -5974,13 +6057,13 @@ class ns extends N.A {
             context: this.context,
             channel_type: t,
             participant_type: this.getVoiceParticipantType(),
-            is_muted: em.Ay.isMute(),
+            is_muted: eT.Ay.isMute(),
             join_voice_id: this.joinVoiceId,
             connection_serial: this._connectionSerial,
         });
     };
     shouldReport() {
-        let e = eB.default.getCurrentUser();
+        let e = eH.default.getCurrentUser();
         if (e?.isStaff() || e?.isStaffPersonal()) return !0;
         let { enabled: t } = $.getConfig({ location: "RTCConnection" });
         if (t) return !0;
@@ -5994,8 +6077,8 @@ class ns extends N.A {
         return !(e.length > 10) && this.shouldReport();
     }
     getVideoDeviceName() {
-        let e = em.Ay.getVideoDeviceId();
-        return em.Ay.getVideoDevices()[e]?.name;
+        let e = eT.Ay.getVideoDeviceId();
+        return eT.Ay.getVideoDevices()[e]?.name;
     }
     getInputDeviceSampleRate() {
         return this._voiceQuality?.getAudioDeviceStats().input_device_session_sample_rate ?? null;
