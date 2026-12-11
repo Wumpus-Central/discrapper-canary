@@ -318,7 +318,7 @@ function J() {
                     children: (0, r.jsx)(m.d, {
                         label: S.gO.clips_ignore_platform_requirement.label,
                         description:
-                            "Show Clips settings and the library on unsupported platforms. Nitro is still required. Capture and export remain unsupported. Persists across restarts.",
+                            "Show Clips settings and enable the storage location on unsupported platforms. Nitro is still required. Capture and export remain unsupported. Persists across restarts.",
                         checked: e,
                         onChange: (e) => _("clips_ignore_platform_requirement", e),
                     }),

@@ -20251,12 +20251,14 @@ let _8 = (0, h.zD)(f.X.CLIPS_AUTO_DELETE, {
                 : [V.intl.string(V.t.s4773E), V.intl.string(V.t.svjwGh)],
         Component: () => {
             let e = (0, I.bG)([_I.Ay], () => _I.Ay.getSettings().storageLocation),
-                t = !(0, __.E)() || !(0, rj.ri)(sK.Ay),
-                n = (0, _x.H)(),
-                i = x.useRef(!1);
+                t = (0, __.E)(),
+                n = (0, rj.W1)(),
+                i = !t || !n,
+                l = (0, _x.H)(),
+                s = x.useRef(!1);
             return (0, T.jsx)(s3.D, {
-                label: V.intl.string(n ? _N.default.DonDIR : V.t.s4773E),
-                description: V.intl.string(n ? _N.default.qiqPrh : V.t.svjwGh),
+                label: V.intl.string(l ? _N.default.DonDIR : V.t.s4773E),
+                description: V.intl.string(l ? _N.default.qiqPrh : V.t.svjwGh),
                 layout: "vertical",
                 children: (0, T.jsxs)(Z.B, {
                     direction: "horizontal",
@@ -20267,22 +20269,22 @@ let _8 = (0, h.zD)(f.X.CLIPS_AUTO_DELETE, {
                             fullWidth: !0,
                             value: e,
                             editable: !1,
-                            disabled: t,
+                            disabled: i,
                             "aria-label": V.intl.formatToPlainString(V.t.iMONTj, { storageLocation: e }),
                         }),
                         (0, T.jsx)(j.$, {
                             variant: "secondary",
-                            disabled: t,
+                            disabled: i,
                             onClick: async function () {
-                                if (!t && !i.current) {
-                                    i.current = !0;
+                                if (!i && !s.current && nO.A?.fileManager?.showOpenDialog != null) {
+                                    s.current = !0;
                                     try {
                                         let e = await nO.A.fileManager.showOpenDialog({
                                             properties: ["openDirectory", "createDirectory"],
                                         });
                                         e.length > 0 && _b.HU(e[0]);
                                     } finally {
-                                        i.current = !1;
+                                        s.current = !1;
                                     }
                                 }
                             },
