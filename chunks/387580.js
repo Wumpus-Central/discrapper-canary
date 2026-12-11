@@ -1,4 +1,4 @@
-a.d(t, { A: () => x });
+a.d(t, { A: () => _, N: () => x });
 var l,
     i = a(582128),
     n = a(158390),
@@ -11,15 +11,22 @@ var l,
     A = a(633075),
     p = a(116281),
     m = a(667049),
-    g = a(71393),
-    f = a(287809),
+    f = a(71393),
+    g = a(287809),
     E = a(499466),
     I = a(610197),
     L = a(316601);
 let N = new n.A(3e4, 3e5);
-function x() {
+function x(e) {
+    let t = e?.find((e) => {
+        let { status: t } = e;
+        return t === r.PUBLISHED;
+    });
+    return null != t && (0, p.q)(t);
+}
+function _() {
     let e, t;
-    ((e = (0, s.bG)([g.A, u.Bt], () => (0, E.d_)(g.A.getGuildsArray(), "useConjureServerWidgetOffers"))),
+    ((e = (0, s.bG)([f.A, u.Bt], () => (0, E.d_)(f.A.getGuildsArray(), "useConjureServerWidgetOffers"))),
         (t = (0, s.bG)([L.A], () => L.A.getFetchState())),
         i.useEffect(() => {
             ("success" === t && N.succeed(),
@@ -52,26 +59,20 @@ function x() {
             }
         );
     }, [a]);
-    let l = (0, s.bG)([f.default], () => f.default.getCurrentUser()),
+    let l = (0, s.bG)([g.default], () => g.default.getCurrentUser()),
         n = (0, m.A)(l?.id),
-        x = (0, s.bG)([o.A], () => o.A.getAllConfigsByApplication()),
-        _ = (0, s.bG)([g.A], () => g.A.getGuilds());
+        r = (0, s.bG)([o.A], () => o.A.getAllConfigsByApplication()),
+        p = (0, s.bG)([f.A], () => f.A.getGuilds());
     return i.useMemo(() => {
         let e = new Set(n.filter((e) => e instanceof A.R).map((e) => e.applicationId)),
             t = new Map();
-        for (let { application_id: l, guild_id: i } of a) {
-            let a = x[l]?.find((e) => {
-                let { status: t } = e;
-                return t === r.PUBLISHED;
-            });
-            !(null == i || null == _[i] || e.has(l)) &&
-                null != a &&
-                (0, p.q)(a) &&
+        for (let { application_id: l, guild_id: i } of a)
+            !(null == i || null == p[i] || e.has(l)) &&
+                x(r[l]) &&
                 t.set(i, [...(t.get(i) ?? []), new A.R({ applicationId: l })]);
-        }
         return Array.from(t, (e) => {
             let [t, a] = e;
-            return { guildId: t, guildName: _[t]?.name ?? "", widgets: a };
+            return { guildId: t, guildName: p[t]?.name ?? "", widgets: a };
         });
-    }, [a, x, _, n]);
+    }, [a, r, p, n]);
 }

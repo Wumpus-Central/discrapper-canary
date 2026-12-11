@@ -1,58 +1,78 @@
-n.d(e, { iD: () => A, h8: () => E, mV: () => y });
+n.d(e, { Gr: () => S, h8: () => v, zj: () => P, mV: () => E });
 var i = n(485845),
-    a = n(179771);
+    r = n(179771);
 n(270544);
-var r = n(384739),
-    c = n(633075),
-    o = n(958805),
+var a = n(384739),
+    o = n(633075),
+    c = n(851767),
+    l = n(958805),
     s = n(61881),
-    l = n(735321),
-    d = n(856383),
-    u = n(998218),
-    h = n(361504),
-    g = n(316601),
-    p = n(258576),
-    f = n(146587);
-let w = new Set();
-function y(t) {
-    return w.has(t);
+    u = n(735321),
+    d = n(287809),
+    h = n(856383),
+    f = n(998218),
+    g = n(361504),
+    p = n(316601),
+    w = n(258576),
+    y = n(146587);
+let A = new Set();
+function E(t) {
+    return A.has(t);
 }
-async function A(t) {
-    let e = new c.R({ applicationId: t });
+function P(t) {
+    return null != t && null == t.fetchError;
+}
+async function T(t) {
+    let e = new o.R({ applicationId: t });
     if (s.A.hasPendingChanges())
-        return !!(s.A.getPendingWidgets() ?? []).some((t) => t.getUniqueKey() === e.getUniqueKey()) || (0, l.Y5)(e);
+        return !!(s.A.getPendingWidgets() ?? []).some((t) => t.getUniqueKey() === e.getUniqueKey()) || (0, u.Y5)(e);
     {
-        let t = (0, l.BF)().filter((t) => t.getUniqueKey() !== e.getUniqueKey());
-        return !(0, l.eH)(t) && (await o.A.savePendingWidgets([e, ...t]), !0);
+        let t;
+        if (!(null != (t = d.default.getCurrentUser()?.id) && P(c.A.getUserProfile(t))))
+            throw Error("The profile has not loaded");
+        let n = (0, u.BF)().filter((t) => t.getUniqueKey() !== e.getUniqueKey());
+        return !(0, u.eH)(n) && (await l.A.savePendingWidgets([e, ...n]), !0);
     }
 }
-function E(t, e) {
-    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : g.A.getProject(t)?.id;
+function I(t) {
+    t({ text: y.intl.formatToPlainString(y.t.PnKwcR, { maxWidgets: 10 }), variant: "critical" });
+}
+async function S(t, e) {
+    let n = !1;
+    try {
+        n = await T(t);
+    } catch {
+        return (e({ text: y.intl.string(w.default.to9Sp4), variant: "critical" }), !1);
+    }
+    return (n || I(e), n);
+}
+function v(t, e) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : p.A.getProject(t)?.id;
     return null == n
         ? null
         : {
               clientId: t,
-              scopes: [a.F.IDENTIFY, a.F.APPLICATION_IDENTITIES_WRITE],
+              scopes: [r.F.IDENTIFY, r.F.APPLICATION_IDENTITIES_WRITE],
               responseType: "code",
               redirectUri: "https://127.0.0.1",
               integrationType: i.b.GUILD_INSTALL,
               callback: (i) => {
-                  let { location: a } = i,
-                      c = u.A.toURLSafe(a ?? "")?.searchParams.get("code");
+                  let { location: r } = i,
+                      o = f.A.toURLSafe(r ?? "")?.searchParams.get("code");
                   return (
-                      null != c &&
+                      null != o &&
                           (async function (t, e, n, i) {
-                              if (!w.has(e)) {
-                                  w.add(e);
+                              if (!A.has(e)) {
+                                  A.add(e);
                                   try {
                                       await (async function (t, e, n, i) {
-                                          let { onTurnedOn: a, showToast: c } = i,
-                                              o = !1;
+                                          let { onTurnedOn: r, showToast: o } = i,
+                                              c = !1;
                                           try {
                                               (await (async function (t, e) {
                                                   let n,
                                                       i = await fetch(
-                                                          `${((n = (0, h.d)()), null != n ? n : (0, h.b)() ? "http://localhost:8787" : window.GLOBAL_ENV.RELEASE_CHANNEL.startsWith("staging") ? "https://conjure.town" : "https://conjure.city")}/agent/widget-consent`,
+                                                          `${((n = (0, g.d)()), null != n ? n : (0, g.b)() ? "http://localhost:8787" : window.GLOBAL_ENV.RELEASE_CHANNEL.startsWith("staging") ? "https://conjure.town" : "https://conjure.city")}/agent/widget-consent`,
                                                           {
                                                               method: "POST",
                                                               headers: { "content-type": "application/json" },
@@ -61,28 +81,24 @@ function E(t, e) {
                                                       );
                                                   if (!i.ok) throw Error(`widget consent failed (${i.status})`);
                                               })(t, n),
-                                                  (o = await A(e)));
+                                                  (c = await T(e)));
                                           } catch {
-                                              c({ text: f.intl.string(p.default.to9Sp4), variant: "critical" });
+                                              o({ text: y.intl.string(w.default.to9Sp4), variant: "critical" });
                                               return;
                                           }
-                                          if (!o)
-                                              return void c({
-                                                  text: f.intl.formatToPlainString(f.t.PnKwcR, { maxWidgets: 10 }),
-                                                  variant: "critical",
-                                              });
+                                          if (!c) return void I(o);
                                           try {
-                                              a?.();
+                                              r?.();
                                           } catch (t) {
-                                              d.A.captureException(t);
+                                              h.A.captureException(t);
                                           }
-                                          await (0, r.i)(e);
+                                          await (0, a.i)(e);
                                       })(t, e, n, i);
                                   } finally {
-                                      w.delete(e);
+                                      A.delete(e);
                                   }
                               }
-                          })(n, t, c, e),
+                          })(n, t, o, e),
                       !0
                   );
               },

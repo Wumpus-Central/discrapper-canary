@@ -1,30 +1,42 @@
 var r = n(855986),
-    l = n(73153);
-let s = new Map(),
-    i = new Map(),
-    a = new Set();
-class o extends r.Ay.Store {
+    u = n(73153);
+let l = new Map(),
+    d = new Map(),
+    i = new Set(),
+    s = [],
+    a = s;
+class p extends r.Ay.Store {
     getFailure(e) {
-        return s.get(e);
+        return l.get(e);
     }
     getSetupStartedAt(e) {
-        return null === s.get(e) ? i.get(e) : void 0;
+        return null === l.get(e) ? d.get(e) : void 0;
     }
     isStarting(e) {
-        return a.has(e);
+        return i.has(e);
+    }
+    getOfferedCopyWidgetApplicationIds() {
+        return a;
     }
 }
-let d = new o(l.h, {
+let c = new p(u.h, {
     CONJURE_REMIX_STATE_SET: function (e) {
         let { projectId: t, pending: n, failed: r } = e,
-            l = a.delete(t);
+            u = i.delete(t);
         return n
-            ? (null == r && null !== s.get(t) && i.set(t, Date.now()), s.set(t, r), !0)
-            : (i.delete(t), s.delete(t) || l);
+            ? (null == r && null !== l.get(t) && d.set(t, Date.now()), l.set(t, r), !0)
+            : (d.delete(t), l.delete(t) || u);
     },
     CONJURE_REMIX_STARTING_SET: function (e) {
         let { projectId: t, starting: n } = e;
-        return n ? !a.has(t) && (a.add(t), !0) : a.delete(t);
+        return n ? !i.has(t) && (i.add(t), !0) : i.delete(t);
+    },
+    CONJURE_COPY_WIDGET_OFFER_SET: function (e) {
+        let { applicationId: t, offered: n } = e;
+        return a.includes(t) !== n && ((a = n ? [...a, t] : a.filter((e) => e !== t)), !0);
+    },
+    LOGOUT: function () {
+        return 0 !== a.length && ((a = s), !0);
     },
 });
-n.d(t, {}, { A: d });
+n.d(t, {}, { A: c });

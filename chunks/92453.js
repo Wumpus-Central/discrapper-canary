@@ -17592,7 +17592,6 @@ function gg(e) {
         },
     });
 }
-n(270544);
 var gp = n(663417),
     gx = n(31300),
     gv = n(646270),
@@ -17606,7 +17605,7 @@ var gp = n(663417),
     gI = n(65051),
     gS = n(51906),
     gN = n(851767),
-    gE = n(318176),
+    gE = n(555755),
     g_ = n(150981),
     gM = n(113494),
     gP = n(86147),
@@ -17870,18 +17869,16 @@ function gW(e) {
             (A = (0, c.bG)(
                 [gN.A],
                 () => {
+                    if (!k) return !1;
                     let e = gN.A.getUserProfile(v);
-                    return (
-                        !!k &&
-                        null != e &&
-                        null == e.fetchError &&
-                        !(e.widgets ?? []).some((e) => (0, sb.E)(e, C.application_id))
-                    );
+                    return null == e
+                        ? null
+                        : null == e.fetchError && !(e.widgets ?? []).some((e) => (0, sb.E)(e, C.application_id));
                 },
                 [k, v, C.application_id],
             )),
-            t ? (b && !k ? "publish_first" : p ? (A ? "add" : "open") : null) : null),
-        ec = a.useRef(!1),
+            t ? (b && !k ? "publish_first" : p && null != A ? (A ? "add" : "open") : null) : null),
+        ec = (0, gE.A)(C, () => gz({ type: "profile" }), { showToast: d.P0, turnOnServerWidget: g_.A }),
         ed = ee ? (0, gC.A)(z) : null,
         ef = eu.intl.string(es.default.B6hJQC),
         eh = null;
@@ -17906,32 +17903,9 @@ function gW(e) {
                   variant: "primary",
                   size: "sm",
                   text: ef,
-                  onClick: async function () {
-                      if (ec.current || (0, gE.mV)(C.application_id)) return;
-                      function e() {
-                          ec.current = !1;
-                      }
-                      function t() {
-                          gz({ type: "profile" });
-                      }
-                      if (((ec.current = !0), "guild" === C.install_scope))
-                          return void (0, g_.A)(C.application_id, t, C.id, e);
-                      let n = !1;
-                      try {
-                          n = await (0, gE.iD)(C.application_id);
-                      } catch {
-                          (0, d.P0)({ text: eu.intl.string(es.default.to9Sp4), variant: "critical" });
-                          return;
-                      } finally {
-                          e();
-                      }
-                      n
-                          ? t()
-                          : (0, d.P0)({
-                                text: eu.intl.formatToPlainString(eu.t.PnKwcR, { maxWidgets: 10 }),
-                                variant: "critical",
-                            });
-                  },
+                  loading: ec.adding,
+                  disabled: ec.disabled,
+                  onClick: ec.add,
               }))
             : "open" === eo
               ? (eh = (0, i.jsx)(x.$, {
