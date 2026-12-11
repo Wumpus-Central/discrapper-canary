@@ -29,8 +29,8 @@ let C = (0, n(600975).C)({
 });
 var O = n(12351),
     R = n(915089),
-    y = n(719067),
-    L = n(858760),
+    L = n(719067),
+    y = n(858760),
     b = n(734057),
     D = n(458294),
     v = n(71393),
@@ -315,7 +315,7 @@ class es extends r.PureComponent {
                         n.e(807003),
                         n.e(46083),
                         n.e(889957),
-                        n.e(5053),
+                        n.e(244289),
                         n.e(736663),
                         n.e(361243),
                         n.e(419121),
@@ -1163,7 +1163,7 @@ class es extends r.PureComponent {
                 onSelectIndex: o.wf,
                 onAltEnter: this.handleContextMenu,
                 onPick: (e, t) => {
-                    (t.metaKey || t.ctrlKey) && (0, L.Z6)("QuickSwitcher") ? (0, o.$U)(e) : this.selectResult(e);
+                    (t.metaKey || t.ctrlKey) && (0, y.Z6)("QuickSwitcher") ? (0, o.$U)(e) : this.selectResult(e);
                 },
             }));
     };
@@ -1391,7 +1391,7 @@ class es extends r.PureComponent {
                         onFocus: this.focusNode,
                         game: n.record,
                         inlineLabel: W.intl.string(W.t["9CHfCO"]),
-                        children: (0, i.jsx)(y.A, { platforms: n.record.platformAvailability }),
+                        children: (0, i.jsx)(L.A, { platforms: n.record.platformAvailability }),
                     },
                     `${n.type}-${n.record.id}`,
                 );
@@ -1467,7 +1467,7 @@ class es extends r.PureComponent {
 }
 function el(e) {
     let t = (0, _.cf)([d.A], () => d.A.getProps()),
-        n = (0, L.SU)("QuickSwitcherRows");
+        n = (0, y.SU)("QuickSwitcherRows");
     return (0, i.jsx)(es, { ...t, ...e, twoLineRows: n });
 }
 let eo = "QUICK_SWITCHER_MODAL_KEY";

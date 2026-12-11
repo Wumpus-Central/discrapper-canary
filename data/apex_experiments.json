@@ -6366,7 +6366,34 @@
     }
   },
   {
+    "name": "2026-12-otp-server-order-summary",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-phoenix-rollout-desktop",
+    "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      }
+    }
+  },
+  {
+    "name": "2026-12-profile-widget-read-state",
     "kind": "user",
     "defaultConfig": null,
     "variations": {

@@ -250,9 +250,9 @@ var S = n(566980),
     O = n(786300);
 n(205816);
 var R = n(462180);
-function y(e, t) {
+function L(e, t) {
     if ((0, R.x)(e, t)) return !0;
-    if (L(e) && L(t)) {
+    if (y(e) && y(t)) {
         let n = Object.keys(e);
         if (n.length !== Object.keys(t).length) return !1;
         for (let i of n) if (!Object.hasOwn(t, i) || !(0, R.x)(e[i], t[i])) return !1;
@@ -260,7 +260,7 @@ function y(e, t) {
     }
     return !1;
 }
-function L(e) {
+function y(e) {
     if ("object" != typeof e || null == e) return !1;
     let t = Object.getPrototypeOf(e);
     return t === Object.prototype || null === t;
@@ -335,7 +335,7 @@ var en = n(442467),
     e_ = n(860841);
 let [eE, eA] = (0, O.A)();
 function ef(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : y;
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L;
     return eA()(e, t);
 }
 function eh(e) {
@@ -381,6 +381,7 @@ function eh(e) {
                         return null == e ? null : null != e.store_country ? e.store_country.country : null;
                     },
                     checkoutPaymentOptions: () => i().order?.checkout_context?.payment_options ?? null,
+                    checkoutOrderSummary: () => i().order?.billing_facet?.invoice_preview?.order_summary ?? null,
                     checkoutSelectedPricingOption: () => {
                         let { pricingOption: e, orderRecord: t } = i();
                         return e ?? t?.billingFacetRecord?.pricingOption ?? null;
@@ -1192,5 +1193,5 @@ function eh(e) {
             readySlideId: null,
             setReadySlideId: (t) => e({ readySlideId: t ?? null }),
         };
-    }, y);
+    }, L);
 }

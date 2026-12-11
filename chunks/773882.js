@@ -1,7 +1,7 @@
 var l = n(477900),
     i = n(582128),
     r = n(166532),
-    a = n(984184),
+    a = n(463465),
     s = n(660505),
     o = n(69882),
     u = n(125423),
@@ -23,10 +23,10 @@ n.d(
                 m = n?.total === 0,
                 p = e.handleStepChange,
                 h = e.handlePaymentSourceAdd,
-                C = i.useCallback(() => {
+                f = i.useCallback(() => {
                     if (t) return void p(r.pn.GIFT_CUSTOMIZATION);
                 }, [p, t]),
-                f = i.useCallback(
+                C = i.useCallback(
                     () =>
                         d
                             ? (0, l.jsx)(o.Ed, { shouldShowUnifiedHeader: !0 })
@@ -45,11 +45,11 @@ n.d(
                         })({ isGift: t, isFree: m }),
                     [t, m],
                 ),
-                S = i.useMemo(
-                    () => ({ tenantProvidedReviewButtonProps: E, onBack: C, backButtonEligible: t }),
-                    [C, E, t],
+                g = i.useMemo(
+                    () => ({ tenantProvidedReviewButtonProps: E, onBack: f, backButtonEligible: t }),
+                    [f, E, t],
                 );
-            return (0, l.jsx)(s.Y, { ...e, renderStepBody: f, tenantCheckoutFooterProps: S });
+            return (0, l.jsx)(s.Y, { ...e, renderStepBody: C, tenantCheckoutFooterProps: g });
         },
     },
 );
