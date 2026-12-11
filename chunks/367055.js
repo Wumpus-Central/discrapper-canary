@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 693650, Version Hash: b15d188acf1234a789f88828803ec18453ba6679`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 693655, Version Hash: 9d8ab8d81f94ee1f26fa4b67be9fdaa994a0cdd1`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "693650";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "693655";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17036,53 +17036,54 @@ function p_() {
 function pE() {
     let e,
         t,
-        { pathname: n } = (0, tB.zy)(),
-        i = (0, ef.bG)([I7.A], () => I7.A.getHomeLink()),
-        [r, a] = (0, I5.A)((e) => {
+        n,
+        { pathname: i } = (0, tB.zy)(),
+        r = (0, ef.bG)([I7.A], () => I7.A.getHomeLink()),
+        [a, s] = (0, I5.A)((e) => {
             let { channelId: t, path: n } = e;
             return [t, n];
         }, rp.x),
-        s = (function (e, t, n) {
+        l = (function (e, t, n) {
             return null != e ? e : t === V.BVt.FRIENDS || pe.some((e) => t.startsWith(e)) ? t : n;
-        })(a, n, i),
-        l = (0, ef.bG)(
+        })(s, i, r),
+        o = (0, ef.bG)(
             [dZ.A],
             () => {
-                let e = (0, I9.qt)(s);
-                return null != e ? (dZ.A.get(e)?.premium ?? !1) : s.startsWith(V.BVt.APPLICATION_STORE);
+                let e = (0, I9.qt)(l);
+                return null != e ? (dZ.A.get(e)?.premium ?? !1) : l.startsWith(V.BVt.APPLICATION_STORE);
             },
-            [s],
+            [l],
         ),
-        o = !eL.l_.useSetting(),
-        { theme: d } = (0, ef.cf)([ey.A], () => ({ theme: ey.A.theme })),
-        c = (0, ef.bG)([Er.A], () => Er.A.hasLibraryApplication()),
-        u = (0, ef.bG)([I8.A], () => I8.A.getCurrentPath()),
-        _ = IH({ selected: l }),
-        E = (0, hY.Tp)(),
-        A = h$(),
-        f = (0, ef.bG)([fp.A], () => fp.A.getMarketingBySurface(fs.R.DESKTOP_SHOP_BUTTON)),
-        h = (0, f2.mB)(rJ.M.COLLECTIBLES_SHOP_ENTRY_MARKETING),
-        I = f?.type === fl.G.COACHMARK && h,
-        p = (0, ef.bG)([hn.A], () => hn.A.getReminderStateId()),
-        m = !I && (0, f2.Tc)() && A,
-        [g] = (0, rI.Cc)(I || !E || A ? null : rJ.M.REFERRAL_PROGRAM_POPOVER_V2, p ?? "", void 0, !0),
-        T = !(0, f2.mB)(rJ.M.REFERRAL_PROGRAM_INCENTIVE_POPOVER) && g === rJ.M.REFERRAL_PROGRAM_POPOVER_V2,
-        S = f9(),
-        N = ((e = eL.dm.useSetting()), (t = (0, he.A)()), !0 === e && !0 === t);
+        d = !eL.l_.useSetting(),
+        { theme: c } = (0, ef.cf)([ey.A], () => ({ theme: ey.A.theme })),
+        u = (0, ef.bG)([Er.A], () => Er.A.hasLibraryApplication()),
+        _ = (0, ef.bG)([I8.A], () => I8.A.getCurrentPath()),
+        E = IH({ selected: o }),
+        A = (0, hY.Tp)(),
+        f = h$(),
+        h = (0, ef.bG)([fp.A], () => fp.A.getMarketingBySurface(fs.R.DESKTOP_SHOP_BUTTON)),
+        I = (0, f2.mB)(rJ.M.COLLECTIBLES_SHOP_ENTRY_MARKETING),
+        p = h?.type === fl.G.COACHMARK && I,
+        m = (0, ef.bG)([hn.A], () => hn.A.getReminderStateId()),
+        g = !p && (0, f2.Tc)() && f,
+        [T] = (0, rI.Cc)(p || !A || f ? null : rJ.M.REFERRAL_PROGRAM_POPOVER_V2, m ?? "", void 0, !0),
+        S = !(0, f2.mB)(rJ.M.REFERRAL_PROGRAM_INCENTIVE_POPOVER) && T === rJ.M.REFERRAL_PROGRAM_POPOVER_V2,
+        N = f9(),
+        C = ((e = eL.dm.useSetting()), (t = (0, he.A)()), (n = (0, ht.X6)()), !0 === e && (!0 === t || n));
     return (0, D.jsx)(pu, {
-        theme: d,
-        showLibrary: o,
-        hasLibraryApplication: c,
-        storeLink: u,
-        homeLink: i,
-        selectionPath: s,
-        premiumTabSelected: l,
-        shouldShowNitroTab: _,
-        showReferralProgramPopover: T,
-        canShowReferralIncentivePopover: m,
-        shouldShowMessageRequestsRow: S,
-        shouldShowFamilyCenterRow: N,
-        selectedChannelId: r,
+        theme: c,
+        showLibrary: d,
+        hasLibraryApplication: u,
+        storeLink: _,
+        homeLink: r,
+        selectionPath: l,
+        premiumTabSelected: o,
+        shouldShowNitroTab: E,
+        showReferralProgramPopover: S,
+        canShowReferralIncentivePopover: g,
+        shouldShowMessageRequestsRow: N,
+        shouldShowFamilyCenterRow: C,
+        selectedChannelId: a,
     });
 }
 var pA = n(374710),
@@ -17134,7 +17135,7 @@ let pC = "isHideDevBanner",
                     className: t_()(pN.Wz, pN.mr),
                     children: [
                         (0, D.jsx)(pS, { className: pN.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "693650" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "693655" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
