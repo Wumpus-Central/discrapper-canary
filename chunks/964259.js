@@ -1,4 +1,4 @@
-a.d(l, { playgroundConfig: () => ox });
+a.d(l, { playgroundConfig: () => oj });
 var t = {};
 (a.r(t), a.d(t, { PhoenixToggleBurstAnimation: () => E }), a(323874), a(14289), a(35956));
 var o = a(477900),
@@ -6520,7 +6520,9 @@ function os(e) {
 }
 var od = a(995669);
 let ou = "_SPRING",
-    oc = Object.entries(ot)
+    oc = ["smooth", "soft", "snappy", "springy"],
+    op = ["faster", "fast", "moderate", "slow", "slower"],
+    ob = Object.entries(ot)
         .filter((e) => {
             let [l] = e;
             return l.endsWith(ou);
@@ -6528,11 +6530,22 @@ let ou = "_SPRING",
         .map((e) => {
             let [l, a] = e;
             return { name: l.slice(0, -ou.length).toLowerCase().replace(/_/g, "-"), constantName: l, config: a };
+        })
+        .sort((e, l) => {
+            let [a, t] = om(e.name),
+                [o, n] = om(l.name);
+            return a === o ? t - n : a - o;
         });
-function op(e) {
+function om(e) {
+    let [l, a] = e.split("-"),
+        t = oc.indexOf(l),
+        o = op.indexOf(a);
+    return -1 === t || -1 === o ? [-1, 0] : [t, o];
+}
+function oh(e) {
     return `${Number((100 * e).toFixed(3))}%`;
 }
-function ob(e, l, a) {
+function oy(e, l, a) {
     return e
         .map((e, t) => {
             let { timeMilliseconds: o, value: n } = e;
@@ -6540,7 +6553,7 @@ function ob(e, l, a) {
         })
         .join(" ");
 }
-function om(e) {
+function of(e) {
     let { name: l, exact: a, linear: t, trace: n, durationMilliseconds: i, endMilliseconds: s } = e,
         d = [...a, ...(t ?? []), ...(n ?? [])].map((e) => {
             let { value: l } = e;
@@ -6563,13 +6576,13 @@ function om(e) {
             (0, o.jsx)("path", { className: od.RH, d: `M${p(0)},${b(0)} H${p(s)}` }),
             (0, o.jsx)("path", { className: od.RH, d: `M${p(0)},${b(1)} H${p(s)}` }),
             (0, o.jsx)("path", { className: od.RH, d: `M${p(i)},${b(u)} V${b(c)}` }),
-            (0, o.jsx)("path", { className: r()(od.e8, od.e0), d: ob(a, p, b) }),
-            null != t && (0, o.jsx)("path", { className: r()(od.e8, od.sn), d: ob(t, p, b) }),
-            null != n && n.length > 1 && (0, o.jsx)("path", { className: r()(od.e8, od.JS), d: ob(n, p, b) }),
+            (0, o.jsx)("path", { className: r()(od.e8, od.e0), d: oy(a, p, b) }),
+            null != t && (0, o.jsx)("path", { className: r()(od.e8, od.sn), d: oy(t, p, b) }),
+            null != n && n.length > 1 && (0, o.jsx)("path", { className: r()(od.e8, od.JS), d: oy(n, p, b) }),
         ],
     });
 }
-function oh(e) {
+function ox(e) {
     let { swatchClassName: l, label: a } = e;
     return (0, o.jsx)("li", {
         children: (0, o.jsxs)(c.B, {
@@ -6583,7 +6596,7 @@ function oh(e) {
         }),
     });
 }
-function oy(e) {
+function ov(e) {
     let { label: l, value: a } = e;
     return (0, o.jsxs)(c.B, {
         gap: 4,
@@ -6594,7 +6607,7 @@ function oy(e) {
         ],
     });
 }
-function of(e) {
+function og(e) {
     let { token: l, runId: a } = e,
         { name: t, constantName: i, config: r } = l,
         s = n.useContext(u.C).reducedMotion.enabled,
@@ -6863,10 +6876,10 @@ function of(e) {
                 gap: 24,
                 wrap: !0,
                 children: [
-                    (0, o.jsx)(oy, { label: "Stops", value: String(b.stopCount) }),
-                    (0, o.jsx)(oy, { label: "Duration", value: `${E}ms` }),
-                    (0, o.jsx)(oy, { label: "linear() max error", value: op(b.maxError) }),
-                    (0, o.jsx)(oy, { label: "react-spring max gap", value: null == L ? "Not recorded" : op(L) }),
+                    (0, o.jsx)(ov, { label: "Stops", value: String(b.stopCount) }),
+                    (0, o.jsx)(ov, { label: "Duration", value: `${E}ms` }),
+                    (0, o.jsx)(ov, { label: "linear() max error", value: oh(b.maxError) }),
+                    (0, o.jsx)(ov, { label: "react-spring max gap", value: null == L ? "Not recorded" : oh(L) }),
                 ],
             }),
             null == h &&
@@ -6884,7 +6897,7 @@ function of(e) {
                         className: od.g$,
                         gap: 8,
                         children: [
-                            (0, o.jsx)(om, {
+                            (0, o.jsx)(of, {
                                 name: t,
                                 exact: D,
                                 linear: N,
@@ -6897,12 +6910,12 @@ function of(e) {
                                 className: od.o1,
                                 gap: 4,
                                 children: [
-                                    (0, o.jsx)(oh, { swatchClassName: od._M, label: "Exact spring" }),
-                                    (0, o.jsx)(oh, {
+                                    (0, o.jsx)(ox, { swatchClassName: od._M, label: "Exact spring" }),
+                                    (0, o.jsx)(ox, {
                                         swatchClassName: od.YF,
                                         label: "CSS linear(), as the browser evaluates it",
                                     }),
-                                    (0, o.jsx)(oh, {
+                                    (0, o.jsx)(ox, {
                                         swatchClassName: od.f7,
                                         label: "react-spring trace, drawn as it runs",
                                     }),
@@ -6963,7 +6976,7 @@ function of(e) {
         ],
     });
 }
-let ox = {
+let oj = {
     collections: [
         {
             id: "mana",
@@ -7728,21 +7741,26 @@ let ox = {
                             name: "Spring tokens",
                             id: "spring-motion-tokens",
                             component: function (e) {
-                                let { forceReducedMotion: l } = e,
-                                    [a, t] = n.useState(0),
-                                    i = n.useContext(u.C),
-                                    r = n.useMemo(
+                                let { springName: l, forceReducedMotion: a } = e,
+                                    [t, i] = n.useState(0),
+                                    r =
+                                        ob.find((e) => {
+                                            let { name: a } = e;
+                                            return a === l;
+                                        }) ?? ob[0],
+                                    s = n.useContext(u.C),
+                                    b = n.useMemo(
                                         () => ({
-                                            ...i,
+                                            ...s,
                                             reducedMotion: {
-                                                ...i.reducedMotion,
-                                                enabled: l || i.reducedMotion.enabled,
+                                                ...s.reducedMotion,
+                                                enabled: a || s.reducedMotion.enabled,
                                             },
                                         }),
-                                        [i, l],
+                                        [s, a],
                                     );
                                 return (0, o.jsx)(u.C.Provider, {
-                                    value: r,
+                                    value: b,
                                     children: (0, o.jsxs)(c.B, {
                                         gap: 16,
                                         children: [
@@ -7756,23 +7774,33 @@ let ox = {
                                                         text: "Replay",
                                                         variant: "secondary",
                                                         size: "sm",
-                                                        onClick: () => t((e) => e + 1),
+                                                        onClick: () => i((e) => e + 1),
                                                     }),
                                                     (0, o.jsx)(d.E, {
                                                         variant: "body-sm/normal",
                                                         color: "text-subtle",
-                                                        children: r.reducedMotion.enabled
+                                                        children: b.reducedMotion.enabled
                                                             ? "Reduced motion is on, so the boxes jump to the end and no react-spring trace is recorded."
                                                             : "Each run animates both boxes and records a new react-spring trace.",
                                                     }),
                                                 ],
                                             }),
-                                            oc.map((e) => (0, o.jsx)(of, { token: e, runId: a }, e.constantName)),
+                                            (0, o.jsx)(og, { token: r, runId: t }, r.constantName),
                                         ],
                                     }),
                                 });
                             },
                             controls: {
+                                springName: {
+                                    label: "Spring",
+                                    hint: "Design\u2019s primitives are grouped by bounce, from the fastest speed to the slowest.",
+                                    type: "select",
+                                    defaultValue: "subtle",
+                                    options: ob.map((e) => {
+                                        let { name: l } = e;
+                                        return { label: l, value: l };
+                                    }),
+                                },
                                 forceReducedMotion: {
                                     label: "Force reduced motion",
                                     hint: "Off follows your own reduced motion setting.",

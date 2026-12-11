@@ -23,8 +23,8 @@ let T = +f.A.Millis.HOUR,
     C = +f.A.Millis.DAY,
     O = r.w.get("lastNonRequiredUpdateShown", Date.now()),
     R = ["win", "osx"],
-    y = new o.A("AutoUpdateManager"),
-    L = c.N.LEGACY,
+    L = new o.A("AutoUpdateManager"),
+    y = c.N.LEGACY,
     b = "AutoUpdateManager";
 function D(e) {
     return A.default.getId() === e;
@@ -91,7 +91,7 @@ class v extends s.A {
                     let e = await (0, g.$)();
                     if ("started" === e || "busy" === e) return;
                 } catch (e) {
-                    y.warn("Phoenix switch request failed", e);
+                    L.warn("Phoenix switch request failed", e);
                 }
             this.restartToInstall();
         }
@@ -103,7 +103,7 @@ class v extends s.A {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : () => !0;
         (r.w.set("discord_update_restart_timestamp", Date.now().toString()),
             I.Ay.flushStorageData()
-                .catch((e) => y.warn("Failed to flush storage before update restart", e))
+                .catch((e) => L.warn("Failed to flush storage before update restart", e))
                 .finally(() => {
                     e() && I.Ay.send("QUIT_AND_INSTALL");
                 }));
@@ -113,7 +113,7 @@ class v extends s.A {
             let e = await (0, g.$)();
             if ("started" === e || "busy" === e) return !0;
         } catch (e) {
-            y.warn("Phoenix switch request failed", e);
+            L.warn("Phoenix switch request failed", e);
         }
         return ((this.phoenixSwitchFailed = !0), this.withdrawPhoenixSwitch(), !1);
     }
@@ -133,14 +133,14 @@ class v extends s.A {
         try {
             return (0, u.$)(e, b).forcedClient === c.N.PHOENIX && (0, m.oD)(b) === c.N.PHOENIX;
         } catch (e) {
-            return (y.warn("Unable to read the Phoenix rollout", e), !1);
+            return (L.warn("Unable to read the Phoenix rollout", e), !1);
         }
     }
     async isPhoenixRolloutForcingPhoenix() {
         try {
             if ((await I.Ay.isPhoenixInstalled()) !== !0) return !1;
         } catch (e) {
-            return (y.warn("Phoenix install check failed", e), !1);
+            return (L.warn("Phoenix install check failed", e), !1);
         }
         return (0, m.oD)(b) === c.N.PHOENIX;
     }
@@ -180,9 +180,9 @@ class v extends s.A {
             try {
                 this.canInstallPhoenix = await I.Ay.canInstallPhoenix();
             } catch (e) {
-                return (y.warn("Phoenix install check failed", e), !1);
+                return (L.warn("Phoenix install check failed", e), !1);
             }
-            y.log("Phoenix can be installed:", this.canInstallPhoenix);
+            L.log("Phoenix can be installed:", this.canInstallPhoenix);
         }
         return this.canInstallPhoenix;
     }
@@ -201,10 +201,10 @@ class v extends s.A {
         try {
             try {
                 let e = await I.Ay.updatePhoenix();
-                (y.log("Phoenix update:", e ?? "unsupported"),
+                (L.log("Phoenix update:", e ?? "unsupported"),
                     (n = "preempted" === e) || (this._phoenixRetryDelay = f.A.Millis.SECOND));
             } catch (e) {
-                y.warn("Phoenix update request failed", e);
+                L.warn("Phoenix update request failed", e);
             }
             await this.applyPhoenixRollout(t);
         } finally {
@@ -234,7 +234,7 @@ class v extends s.A {
             e = { userId: n, ...(0, u.$)(n, b) };
         } catch (e) {
             return (
-                y.warn("Unable to read the Phoenix rollout", e),
+                L.warn("Unable to read the Phoenix rollout", e),
                 this.withdrawPhoenixSwitchForPass(t),
                 this._pendingRollout
             );
@@ -249,7 +249,7 @@ class v extends s.A {
                 try {
                     a = await this.applyInstallRollout(e);
                 } catch (e) {
-                    y.warn("Unable to apply the Phoenix rollout", e);
+                    L.warn("Unable to apply the Phoenix rollout", e);
                 }
                 t === this._phoenixOfferEpoch &&
                     i === this._phoenixApplySequence &&
@@ -265,7 +265,7 @@ class v extends s.A {
         try {
             t = await I.Ay.isPhoenixInstalled();
         } catch (e) {
-            return (y.warn("Phoenix install check failed", e), !1);
+            return (L.warn("Phoenix install check failed", e), !1);
         }
         if (!0 !== t || !D(n)) return !1;
         !(function () {
@@ -278,7 +278,7 @@ class v extends s.A {
                 });
             (u.A.getConfig({ location: "rollout_applied" }),
                 n && u.A.getConfig({ location: "rollout_applied_single_account" }),
-                (t ?? c.N.LEGACY) === L &&
+                (t ?? c.N.LEGACY) === y &&
                     (u.A.getConfig({ location: "client_started" }),
                     n && u.A.getConfig({ location: "client_started_single_account" })));
         })();
@@ -295,9 +295,9 @@ class v extends s.A {
     async selectLauncherDistribution(e) {
         try {
             let t = await I.Ay.selectLauncherDistribution(e);
-            return (y.log(`Launcher selection (${e}):`, t ?? "unsupported"), "selected" === t || "unchanged" === t);
+            return (L.log(`Launcher selection (${e}):`, t ?? "unsupported"), "selected" === t || "unchanged" === t);
         } catch (e) {
-            return (y.warn("Launcher selection request failed", e), !1);
+            return (L.warn("Launcher selection request failed", e), !1);
         }
     }
     checkForUpdates = (() => {
@@ -332,7 +332,7 @@ class v extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "9d8ab8d81f94ee1f26fa4b67be9fdaa994a0cdd1" === e.body.hash)
+                    if (null == e.body || "f429e5116998553d60d556faa4903624c7dc00cb" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? N : C;
