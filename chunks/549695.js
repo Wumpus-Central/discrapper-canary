@@ -517,7 +517,7 @@ function eD(e) {
     }, [a, N]),
     i.useEffect(() => {
         if (f || d || !g || null != a) return;
-        let e = setInterval(() => v(1), 4e3);
+        let e = setInterval(() => v(1), 3e3);
         return () => clearInterval(e);
     }, [f, d, g, a, v]),
     f && null != a && (r(A), o(null)),
