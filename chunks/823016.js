@@ -17,9 +17,9 @@ l.d(
             let { children: t, emptyListFallbackRef: l } = e,
                 s = i.useRef(new Map()),
                 o = i.useRef(new Map()),
-                d = i.useRef([]),
-                c = i.useCallback(() => {
-                    d.current = Array.from(s.current.keys()).sort((e, t) => {
+                c = i.useRef([]),
+                d = i.useCallback(() => {
+                    c.current = Array.from(s.current.keys()).sort((e, t) => {
                         let l = s.current.get(e),
                             n = s.current.get(t);
                         if (null == l || null == n) return 0;
@@ -51,8 +51,8 @@ l.d(
                 x = i.useCallback(
                     (e) => {
                         if (!a.Ay.keyboardModeEnabled) return;
-                        c();
-                        let t = d.current,
+                        d();
+                        let t = c.current,
                             n = t.indexOf(e);
                         if (-1 === n) return;
                         let i = n + 1 < t.length ? n + 1 : n - 1;
@@ -67,7 +67,7 @@ l.d(
                                 l?.focus();
                             });
                     },
-                    [l, c],
+                    [l, d],
                 ),
                 f = i.useMemo(
                     () => ({

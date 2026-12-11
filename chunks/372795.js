@@ -48,14 +48,14 @@ n.d(
                 k = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1,
                 A = null == f ? 0 : Math.round(f * Math.min(k, 2)),
                 C = (0, a.KK)(t, n, { fps: o, onFrame: w, enabled: !d && y, width: A }),
-                S = (0, a.AV)(t, n),
-                I = r.useRef(S);
+                I = (0, a.AV)(t, n),
+                S = r.useRef(I);
             (r.useEffect(() => {
-                if (I.current === S) return;
-                ((I.current = S), (x.current = null), j(!1));
+                if (S.current === I) return;
+                ((S.current = I), (x.current = null), j(!1));
                 let e = p.current;
                 e?.getContext("2d")?.clearRect(0, 0, e.width, e.height);
-            }, [S]),
+            }, [I]),
                 r.useEffect(() => {
                     g?.(C, b);
                 }, [C, b, g]),

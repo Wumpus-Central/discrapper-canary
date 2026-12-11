@@ -5,12 +5,12 @@ var n = l(582128),
     s = l(454908),
     r = l(958805),
     o = l(61881),
-    d = l(435558),
-    c = l(196765),
+    c = l(435558),
+    d = l(196765),
     u = l(540185),
     m = l(282435);
-let g = (0, d.sampleSize)(m.sx, m.sx.length),
-    x = (0, c.v)((e, t) => ({
+let g = (0, c.sampleSize)(m.sx, m.sx.length),
+    x = (0, d.v)((e, t) => ({
         stack: [],
         wishlistStack: [],
         gameIds: {},
@@ -83,13 +83,13 @@ function f(e) {
         }, [r, t, e, o]);
     })(e);
     let o = n.useMemo(() => r[e] ?? [], [r, e]),
-        d = n.useCallback(
+        c = n.useCallback(
             (l) => {
                 t(l, e);
             },
             [t, e],
         ),
-        c = (0, i.yK)([a.A], () => o.map((e) => a.A.isFetching(e)));
+        d = (0, i.yK)([a.A], () => o.map((e) => a.A.isFetching(e)));
     n.useEffect(() => {
         let t = o.filter((e) => {
             let t = a.A.didFetchingFail(e),
@@ -99,25 +99,25 @@ function f(e) {
             return t || l || (n && !i);
         });
         t.length > 0 && l(t, e);
-    }, [o, e, l, c]);
+    }, [o, e, l, d]);
     let u = n.useMemo(() => o.map((e) => ({ gameId: e })), [o]);
-    return { gameIds: o, games: u, onAddGame: d };
+    return { gameIds: o, games: u, onAddGame: c };
 }
 function h(e, t) {
-    let [l, a, s, d] = (0, i.yK)([o.A], () => [
+    let [l, a, s, c] = (0, i.yK)([o.A], () => [
             o.A.suggestedFetchAttempted,
             o.A.suggestedFetchError,
             o.A.suggestedGameIds,
             o.A.suggestedFetchIsLoading,
         ]),
-        { onLoad: c } = x();
+        { onLoad: d } = x();
     n.useEffect(() => {
         !l && e && r.A.fetchSuggestedGames();
     }, [l, e]);
-    let u = l && !d;
+    let u = l && !c;
     n.useEffect(() => {
         if (!u) return;
         let e = t.map((e) => e.games).flat();
-        a || c(s.suggestedGamesIds ?? [], s.suggestedWishlistGamesIds ?? [], e);
+        a || d(s.suggestedGamesIds ?? [], s.suggestedWishlistGamesIds ?? [], e);
     }, [u]);
 }

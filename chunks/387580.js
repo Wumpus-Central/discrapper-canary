@@ -11,19 +11,19 @@ var l,
     A = a(633075),
     p = a(116281),
     m = a(667049),
-    f = a(71393),
-    g = a(287809),
+    g = a(71393),
+    f = a(287809),
     E = a(499466),
     I = a(610197),
     L = a(316601);
-let _ = new n.A(3e4, 3e5);
+let N = new n.A(3e4, 3e5);
 function x() {
     let e, t;
-    ((e = (0, s.bG)([f.A, u.Bt], () => (0, E.d_)(f.A.getGuildsArray(), "useConjureServerWidgetOffers"))),
+    ((e = (0, s.bG)([g.A, u.Bt], () => (0, E.d_)(g.A.getGuildsArray(), "useConjureServerWidgetOffers"))),
         (t = (0, s.bG)([L.A], () => L.A.getFetchState())),
         i.useEffect(() => {
-            ("success" === t && _.succeed(),
-                e && ("unattempted" === t ? (0, I.y)() : "error" !== t || _.pending || _.fail(() => (0, I.y)())));
+            ("success" === t && N.succeed(),
+                e && ("unattempted" === t ? (0, I.y)() : "error" !== t || N.pending || N.fail(() => (0, I.y)())));
         }, [e, t]));
     let a = (0, s.bG)([L.A], () => L.A.getProjects());
     i.useEffect(() => {
@@ -52,10 +52,10 @@ function x() {
             }
         );
     }, [a]);
-    let l = (0, s.bG)([g.default], () => g.default.getCurrentUser()),
+    let l = (0, s.bG)([f.default], () => f.default.getCurrentUser()),
         n = (0, m.A)(l?.id),
         x = (0, s.bG)([o.A], () => o.A.getAllConfigsByApplication()),
-        N = (0, s.bG)([f.A], () => f.A.getGuilds());
+        _ = (0, s.bG)([g.A], () => g.A.getGuilds());
     return i.useMemo(() => {
         let e = new Set(n.filter((e) => e instanceof A.R).map((e) => e.applicationId)),
             t = new Map();
@@ -64,14 +64,14 @@ function x() {
                 let { status: t } = e;
                 return t === r.PUBLISHED;
             });
-            !(null == i || null == N[i] || e.has(l)) &&
+            !(null == i || null == _[i] || e.has(l)) &&
                 null != a &&
                 (0, p.q)(a) &&
                 t.set(i, [...(t.get(i) ?? []), new A.R({ applicationId: l })]);
         }
         return Array.from(t, (e) => {
             let [t, a] = e;
-            return { guildId: t, guildName: N[t]?.name ?? "", widgets: a };
+            return { guildId: t, guildName: _[t]?.name ?? "", widgets: a };
         });
-    }, [a, x, N, n]);
+    }, [a, x, _, n]);
 }

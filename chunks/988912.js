@@ -15,7 +15,7 @@ function c(t) {
     let { gameOrganization: i } = t;
     u(i);
 }
-class I extends n.Ay.Store {
+class g extends n.Ay.Store {
     static displayName = "GameOrganizationStore";
     getGameOrganization(t) {
         return d[t];
@@ -30,7 +30,7 @@ class I extends n.Ay.Store {
         return null == t ? null : (l[t] ?? null);
     }
 }
-let g = new I(a.h, {
+let I = new g(a.h, {
     GAME_ORGANIZATION_FETCH_START: function (t) {
         let { guildId: i } = t;
         o[i] = !0;
@@ -64,4 +64,4 @@ let g = new I(a.h, {
         return null != e && (_(e), !0);
     },
 });
-e.d(i, {}, { A: g });
+e.d(i, {}, { A: I });

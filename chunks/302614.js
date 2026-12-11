@@ -9,8 +9,8 @@ var i = n(477900),
     d = n(52133),
     h = n(684013),
     m = n(869146),
-    p = n(373954),
-    f = n(723702),
+    f = n(373954),
+    p = n(723702),
     g = n(41984),
     A = n(127242),
     v = n(545807),
@@ -78,7 +78,7 @@ let C = r.createContext(
             { trailing: !0, maxWait: 1e3 },
         );
         updateZones() {
-            if (!f.isPlatformEmbedded) return;
+            if (!p.isPlatformEmbedded) return;
             let e = m.A.getWindow(E.f);
             null != e &&
                 h.A.setClickZones(
@@ -113,8 +113,8 @@ n.d(
             let { observe: t = !0, expireAfterMs: n, className: l, style: a, children: o } = e,
                 u = r.useContext(C),
                 d = (0, c.bG)([A.A], () => A.A.hasRenderDebugMode(g.x7.ClickZones)),
-                h = (0, c.bG)([p.default], () => p.default.disableClickableRegions),
-                [{ refHandler: m, setObserve: f }] = r.useState(() => {
+                h = (0, c.bG)([f.default], () => f.default.disableClickableRegions),
+                [{ refHandler: m, setObserve: p }] = r.useState(() => {
                     let e = null;
                     return {
                         setObserve(t, n) {
@@ -127,8 +127,8 @@ n.d(
                 });
             return (
                 r.useLayoutEffect(() => {
-                    f(t && !h, n);
-                }, [t, n, f, h]),
+                    p(t && !h, n);
+                }, [t, n, p, h]),
                 (0, i.jsx)("div", {
                     ref: m,
                     style: a,

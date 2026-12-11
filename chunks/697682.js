@@ -15,8 +15,8 @@ let d = function (e) {
 };
 var h = n(543699),
     m = n(527212),
-    p = n(991988),
-    f = n(917445);
+    f = n(991988),
+    p = n(917445);
 let g = (0, n(945810).mj)({
     name: "2026-09-video-background-profile-fetch",
     kind: "user",
@@ -42,7 +42,7 @@ let y = function (e) {
         x = g.useConfig({ location: "VideoBackground" }).enabled,
         T = (0, m.Ay)(c ?? "", y),
         _ = (0, h.tM)(T?.themeColors?.[0]) ?? A.NJ8.DARK,
-        { profileThemeStyle: R, profileThemeClassName: k } = (0, p.A)({
+        { profileThemeStyle: R, profileThemeClassName: k } = (0, f.A)({
             theme: _,
             themeType: v.d.VIDEO_TILE_BACKGROUND,
             primaryColor: T?.themeColors?.[0] ?? null,
@@ -51,7 +51,7 @@ let y = function (e) {
         P = T?.themeColors?.[0] != null && T?.themeColors?.[1] != null;
     if (
         (r.useEffect(() => {
-            null != c && x && (0, f.A)(c, void 0, { guildId: y });
+            null != c && x && (0, p.A)(c, void 0, { guildId: y });
         }, [x, c, y]),
         null == n)
     )

@@ -16,17 +16,17 @@ n.d(
     {},
     {
         e: function (e) {
-            let { label: t, labelHook: n, count: s, dismissNotice: E, className: p, noticeType: T } = e,
-                g = null != E;
+            let { label: t, labelHook: n, count: s, dismissNotice: E, className: p, noticeType: g } = e,
+                T = null != E;
             r.useEffect(() => {
-                (0, h.N)(T, C.YX.VIEWED);
-            }, [T]);
+                (0, h.N)(g, C.YX.VIEWED);
+            }, [g]);
             let m = r.useCallback(() => {
-                    null != E && (E(), (0, h.N)(T, C.YX.DISMISS));
-                }, [T, E]),
+                    null != E && (E(), (0, h.N)(g, C.YX.DISMISS));
+                }, [g, E]),
                 N = r.useCallback(() => {
-                    (n(), (0, h.N)(T, C.YX.LEARN_MORE));
-                }, [T, n]);
+                    (n(), (0, h.N)(g, C.YX.LEARN_MORE));
+                }, [g, n]);
             return (0, i.jsxs)("div", {
                 className: l()(_.I, p),
                 children: [
@@ -44,7 +44,7 @@ n.d(
                                       hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: N, children: e }, t),
                                   }),
                     }),
-                    g && (0, i.jsx)(d.D, { className: _.b, onClick: m, children: (0, i.jsx)(u.XSmallIcon, {}) }),
+                    T && (0, i.jsx)(d.D, { className: _.b, onClick: m, children: (0, i.jsx)(u.XSmallIcon, {}) }),
                 ],
             });
         },

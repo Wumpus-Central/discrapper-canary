@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(97808),
     h = n(778712),
     m = n(939249),
-    p = n(717421),
-    f = n(684013),
+    f = n(717421),
+    p = n(684013),
     g = n(789645),
     A = n(616566);
 let v = (e) => {
@@ -40,8 +40,8 @@ let T = r.memo(function (e) {
         n,
         {
             maxBodyLines: l,
-            expand: p = !1,
-            onNotificationShow: f,
+            expand: f = !1,
+            onNotificationShow: p,
             onDismissClick: g,
             onConfirmClick: A,
             onCancelClick: E,
@@ -62,11 +62,11 @@ let T = r.memo(function (e) {
             unreadAccessory: G,
         } = e,
         [W, V] = r.useState(!1),
-        F = p || W || j === S.yFH.FOCUSED,
+        F = f || W || j === S.yFH.FOCUSED,
         q = (0, o.bG)([I.A, y.A], () => I.A.isInputLocked(y.A.getTargetPID()));
     r.useEffect(() => {
-        f?.();
-    }, [f]);
+        p?.();
+    }, [p]);
     let H = r.useCallback(
             (e) => {
                 (e.stopPropagation(), g?.(e));
@@ -247,14 +247,14 @@ function P(e) {
         }, [c, u]),
         y = r.useCallback(
             (e) => {
-                (f.A.updateNotificationStatus(u), d?.(e, u));
+                (p.A.updateNotificationStatus(u), d?.(e, u));
             },
             [u, d],
         ),
         { clickSpring: I, handleMouseClick: S } = (function () {
             let [e, t] = r.useState(!1),
                 [n, i] = r.useState(!1),
-                l = (0, p.z)({
+                l = (0, f.z)({
                     scale: e ? 0.975 : 1,
                     config: k,
                     onRest: () => {

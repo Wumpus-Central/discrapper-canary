@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(401843),
     h = n(71689),
     m = n(338771),
-    p = n(208603),
-    f = n(174100),
+    f = n(208603),
+    p = n(174100),
     g = n(310685),
     A = n(929921),
     v = n(734057),
@@ -53,7 +53,7 @@ function U(e) {
             [v.A, E.A, I.A],
             () => {
                 let e = v.A.getChannel(H);
-                return (0, f.HB)(e, E.A.getGuild(e?.guild_id), I.A.getRTCConnection());
+                return (0, p.HB)(e, E.A.getGuild(e?.guild_id), I.A.getRTCConnection());
             },
             [H],
         ),
@@ -67,8 +67,8 @@ function U(e) {
             let { preset: a, resolution: o, fps: u, soundshareEnabled: d } = (0, l.cf)([A.A], () => A.A.getState()),
                 h = (0, l.bG)([y.Ay], () => y.Ay.getGoLiveSource()),
                 m = (0, l.bG)([P.default], () => P.default.getCurrentUser()),
-                p = (0, l.bG)([E.A], () => E.A.getGuild(e?.guildId)?.premiumTier),
-                { location: f } = (0, x.p)(),
+                f = (0, l.bG)([E.A], () => E.A.getGuild(e?.guildId)?.premiumTier),
+                { location: p } = (0, x.p)(),
                 g = (0, l.bG)([k.Ay, v.A], () => v.A.getChannel(k.Ay.getVoiceChannelId())),
                 I = r.useCallback(
                     (e, r, l, s) => {
@@ -90,7 +90,7 @@ function U(e) {
                             }
                         } else {
                             var a;
-                            ((a = { ...f, object: M.ZSU.RADIO_ITEM, objectType: s }),
+                            ((a = { ...p, object: M.ZSU.RADIO_ITEM, objectType: s }),
                                 (0, b.mM)(
                                     async () => {
                                         let { default: e } = await Promise.all([
@@ -107,20 +107,20 @@ function U(e) {
                                 ));
                         }
                     },
-                    [t, f, d, h],
+                    [t, p, d, h],
                 );
             if (null == e) return null;
             let C = a === O.jQ.PRESET_DOCUMENTS ? O.kn.FPS_30 : u,
                 S = (0, _.A)("useStreamSettingsItems", m, e.guildId),
                 j = o === S?.maxResolution && u === S?.maxFPS;
             function L(e) {
-                return j ? ((0, R.A)(e, m, p, g) ?? o) : o;
+                return j ? ((0, R.A)(e, m, f, g) ?? o) : o;
             }
             let U = L(u),
                 z = O.ce.map((e) => {
                     let { value: t, label: n, subtext: r } = e,
                         l = L(t),
-                        a = (0, T.A)(O.jQ.PRESET_CUSTOM, l, t, m, p, g);
+                        a = (0, T.A)(O.jQ.PRESET_CUSTOM, l, t, m, f, g);
                     return (0, i.jsx)(
                         s.iD,
                         {
@@ -138,7 +138,7 @@ function U(e) {
                 }),
                 G = O.Jk.map((e) => {
                     let { value: t, label: n, subtext: r } = e,
-                        l = (0, T.A)(O.jQ.PRESET_CUSTOM, t, C, m, p, g);
+                        l = (0, T.A)(O.jQ.PRESET_CUSTOM, t, C, m, f, g);
                     return (0, i.jsx)(
                         s.iD,
                         {
@@ -164,7 +164,7 @@ function U(e) {
         ee = (0, S.A)(t, V, j.FX),
         et = null != F && J && (!F.startsWith("screen") || Z),
         en = (0, l.bG)([y.Ay], () => y.Ay.getUseSystemScreensharePicker() && (0, C.j9)()),
-        ei = (0, p.A)(t),
+        ei = (0, f.A)(t),
         er = r.useCallback(() => {
             F?.startsWith("prepicked:")
                 ? y.Ay.getMediaEngine().eachConnection((e) => {
@@ -227,7 +227,7 @@ function U(e) {
                       leadingAccessory: { type: "icon", icon: a.ScreenArrowIcon },
                       action: er,
                   }),
-        ep = (0, i.jsx)(s.Dr, {
+        ef = (0, i.jsx)(s.Dr, {
             id: "stop-streaming",
             color: "danger",
             label: N.intl.string(N.t.S5anIc),
@@ -235,7 +235,7 @@ function U(e) {
             leadingAccessory: { type: "icon", icon: o.ScreenXIcon },
             action: () => (0, m.A)(t),
         }),
-        ef =
+        ep =
             null != ei
                 ? (0, i.jsx)(s.Dr, {
                       id: "pass-controller",
@@ -246,6 +246,6 @@ function U(e) {
                   })
                 : null;
     return W
-        ? (0, i.jsxs)(i.Fragment, { children: [ep, em, ec, ed, eh, ef] })
-        : (0, i.jsxs)(i.Fragment, { children: [ec, z ? ee : null, ed, eh, em, ep, ef] });
+        ? (0, i.jsxs)(i.Fragment, { children: [ef, em, ec, ed, eh, ep] })
+        : (0, i.jsxs)(i.Fragment, { children: [ec, z ? ee : null, ed, eh, em, ef, ep] });
 }

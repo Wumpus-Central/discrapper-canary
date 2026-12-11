@@ -1,13 +1,13 @@
-var r,
-    n = t(998218);
-t(652215);
-var i = (((r = {}).YOUTUBE = "YouTube"), (r.TIKTOK = "TikTok"), (r.TWITCH = "Twitch"), r);
+var n,
+    r = l(998218);
+l(652215);
+var i = (((n = {}).YOUTUBE = "YouTube"), (n.TIKTOK = "TikTok"), (n.TWITCH = "Twitch"), n);
 let s = {
     YouTube: {
         params: { autoplay: "1", auto_play: "1", pageType: "2" },
         dynamicParams: (e) => {
-            let { autoMute: l } = e;
-            return { mute: l ? "1" : void 0 };
+            let { autoMute: t } = e;
+            return { mute: t ? "1" : void 0 };
         },
     },
     TikTok: { params: { utm_source: "discord.gg" } },
@@ -25,31 +25,31 @@ let s = {
         },
         params: { autoplay: "true" },
         dynamicParams: (e) => {
-            let { autoMute: l } = e;
-            return { muted: l ? "true" : void 0 };
+            let { autoMute: t } = e;
+            return { muted: t ? "true" : void 0 };
         },
     },
 };
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
         PE: "allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts",
         mt: i,
-        x7: function (e, l, t) {
-            let r = s[l],
-                i = n.A.toURLSafe(e ?? "");
+        x7: function (e, t, l) {
+            let n = s[t],
+                i = r.A.toURLSafe(e ?? "");
             if (null === i) return "";
-            if (null == r) return i.toString();
-            if (null != r.stripParams) for (let e of r.stripParams) i.searchParams.delete(e);
-            if (null != r.params) for (let e in r.params) i.searchParams.set(e, r.params[e]);
-            if (null != r.appendParams)
-                for (let e in r.appendParams) for (let l of r.appendParams[e]) i.searchParams.append(e, l);
-            if (null != r.dynamicParams) {
-                let e = r.dynamicParams(t);
-                for (let l in e) {
-                    let t = e[l];
-                    null != t && i.searchParams.set(l, t);
+            if (null == n) return i.toString();
+            if (null != n.stripParams) for (let e of n.stripParams) i.searchParams.delete(e);
+            if (null != n.params) for (let e in n.params) i.searchParams.set(e, n.params[e]);
+            if (null != n.appendParams)
+                for (let e in n.appendParams) for (let t of n.appendParams[e]) i.searchParams.append(e, t);
+            if (null != n.dynamicParams) {
+                let e = n.dynamicParams(l);
+                for (let t in e) {
+                    let l = e[t];
+                    null != l && i.searchParams.set(t, l);
                 }
             }
             return i.toString();

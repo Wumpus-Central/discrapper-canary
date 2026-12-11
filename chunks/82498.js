@@ -2,8 +2,8 @@ var l = t(149468),
     i = t(812020),
     n = t(741534),
     u = t(851767),
-    o = t(734057),
-    _ = t(498642),
+    _ = t(734057),
+    o = t(498642),
     a = t(696451),
     s = t(71393),
     f = t(24898),
@@ -19,34 +19,34 @@ t.d(
     {
         By: function (e) {
             if (null == e) return;
-            let r = o.A.getChannel(e);
+            let r = _.A.getChannel(e);
             if (null == r) return;
             let t = r.guild_id,
                 i = f.Ay.isVideoEnabled(),
-                { voice_state_count: n, video_stream_count: u, video_enabled: _ } = (0, l.JK)(t, e, i),
+                { voice_state_count: n, video_stream_count: u, video_enabled: o } = (0, l.JK)(t, e, i),
                 { custom_status_count: a } = (0, l.dL)(t, e);
             return {
                 voice_state_count: n,
                 channel_type: r.type,
                 channel_bitrate: r.bitrate,
                 video_stream_count: u,
-                video_enabled: _,
+                video_enabled: o,
                 custom_status_count: a,
             };
         },
         E4: function (e, r) {
             if (null == e) return;
             let { userId: t, guildId: l } = e,
-                o = E.default.getUser(t),
-                _ = i.A.getUserAffinity(t),
+                _ = E.default.getUser(t),
+                o = i.A.getUserAffinity(t),
                 s = null != l ? a.Ay.getMember(l, t) : null;
             return {
                 relationship_type: d.A.getRelationshipType(t),
                 profile_layout: r,
                 is_guild_profile: null != l,
-                is_bot_profile: o?.bot,
+                is_bot_profile: _?.bot,
                 user_status: (0, n.CD)(t),
-                profile_properties: (0, n.XH)({ user: o, userProfile: e._userProfile }),
+                profile_properties: (0, n.XH)({ user: _, userProfile: e._userProfile }),
                 guild_profile_properties: (0, n.XH)({ guildMember: s, guildMemberProfile: e._guildMemberProfile }),
                 num_mutual_guilds: u.A.getMutualGuilds(t)?.length,
                 num_mutual_friends: u.A.getMutualFriendsCount(t),
@@ -58,10 +58,10 @@ t.d(
                             return r;
                         })
                         .filter((e) => "string" == typeof e) ?? [],
-                communication_probability: _?.communicationProbability,
-                communication_rank: _?.communicationRank,
+                communication_probability: o?.communicationProbability,
+                communication_rank: o?.communicationRank,
                 related_since: d.A.getSince(t),
-                avatar_decoration_sku_id: o?.avatarDecoration?.skuId,
+                avatar_decoration_sku_id: _?.avatarDecoration?.skuId,
                 profile_effect_sku_id: e.profileEffect?.skuId,
                 profile_frame_sku_id: e.profileFrame?.skuId,
             };
@@ -73,20 +73,20 @@ t.d(
             return {
                 duration: t,
                 max_viewers: r.getMaxViewers(),
-                channel_type: o.A.getChannel(r.channelId)?.type,
+                channel_type: _.A.getChannel(r.channelId)?.type,
                 avg_resolution: l,
                 share_application_name: r.analyticsContext.streamApplication?.name,
             };
         },
         Yc: function (e) {
             if (null == e) return;
-            let r = o.A.getChannel(e);
+            let r = _.A.getChannel(e);
             if (null == r) return;
             let t = s.A.getGuild(r.guild_id),
                 l = null == t && r.isDM() && E.default.getUser(r.recipients[0])?.bot === !0,
                 i = r.isPrivate() ? r.recipients.length : 0,
                 n = t?.features.has(g.GuildFeatures.VIP_REGIONS),
-                u = _.A.getMemberCount(r.guild_id),
+                u = o.A.getMemberCount(r.guild_id),
                 a = c.Ay.getSnapshot(e, 10 * h.A.Millis.SECOND),
                 f = a.unread,
                 d = a.mentionCount;

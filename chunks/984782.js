@@ -10,8 +10,8 @@ let i = [
         [l.q7.AUTOMOD, u.default.Q9ruoM],
         [l.q7.OVERLAY, u.default.KR5R34],
     ],
-    s = { screen_capture: u.default["8/7kE7"], connect_user_to_voice: u.default.uvDWXa },
-    c = new Set([
+    c = { screen_capture: u.default["8/7kE7"], connect_user_to_voice: u.default.uvDWXa },
+    s = new Set([
         l.q7.APP_CHANNEL,
         ...i.map((e) => {
             let [n] = e;
@@ -20,7 +20,7 @@ let i = [
     ]);
 function p(e) {
     let n = new Set(e.supported_surfaces ?? []);
-    return (e.preview_supported_surfaces ?? []).filter((e) => c.has(e) && !n.has(e));
+    return (e.preview_supported_surfaces ?? []).filter((e) => s.has(e) && !n.has(e));
 }
 let f = new Set(["app_channel", l.q7.ACTIVITY, l.q7.VOICE_CHANNEL]);
 t.d(
@@ -30,16 +30,16 @@ t.d(
         DO: p,
         Dy: function (e, n, t) {
             var a;
-            let s,
-                c = [...new Set([...(e.preview_supported_surfaces ?? []), ...(e.supported_surfaces ?? [])])],
+            let c,
+                s = [...new Set([...(e.preview_supported_surfaces ?? []), ...(e.supported_surfaces ?? [])])],
                 f = "adds_surfaces" === t ? p(e) : [],
                 h = "adds_surfaces" === t ? (n?.newAppChannels ?? []) : [],
                 o = "user" === e.install_scope,
                 d = o ? l.q7.ACTIVITY : l.q7.APP_CHANNEL,
-                v = n?.previewAppChannels ?? [],
-                C =
-                    v.length > 0
-                        ? v.map((e) => {
+                C = n?.previewAppChannels ?? [],
+                v =
+                    C.length > 0
+                        ? C.map((e) => {
                               let n = o ? f.includes(d) : h.includes(e);
                               return {
                                   key: `channel:${e}`,
@@ -49,7 +49,7 @@ t.d(
                                   creates: !o && ("first_publish" === t || n),
                               };
                           })
-                        : c.includes(l.q7.APP_CHANNEL)
+                        : s.includes(l.q7.APP_CHANNEL)
                           ? [
                                 {
                                     key: "channel",
@@ -60,9 +60,9 @@ t.d(
                                 },
                             ]
                           : [],
-                w = ((a = C.length > 0 && o ? c.filter((e) => e !== l.q7.ACTIVITY) : c),
+                m = ((a = v.length > 0 && o ? s.filter((e) => e !== l.q7.ACTIVITY) : s),
                 (0 ===
-                    (s = i.filter((e) => {
+                    (c = i.filter((e) => {
                         let [n] = e;
                         return a.includes(n);
                     })).length && a.includes(l.q7.APPLICATION_COMMANDS)
@@ -70,7 +70,7 @@ t.d(
                           let [n] = e;
                           return n === l.q7.BOT;
                       })
-                    : s
+                    : c
                 ).map((e) => {
                     let [n, t] = e;
                     return { surface: n, label: r.intl.string(t) };
@@ -78,7 +78,7 @@ t.d(
                     let { surface: n, label: t } = e;
                     return { key: `surface:${n}`, icon: n, label: t, isNew: f.includes(n), creates: !1 };
                 });
-            return [...C, ...w];
+            return [...v, ...m];
         },
         Ig: function (e) {
             return e.filter((e) => !f.has(e.icon));
@@ -93,6 +93,6 @@ t.d(
                       : null
                   : "first_publish";
         },
-        sP: s,
+        sP: c,
     },
 );

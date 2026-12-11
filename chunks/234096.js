@@ -283,7 +283,7 @@ function k(e) {
                             t.ms < l &&
                                 ((a = t.ms),
                                 (i.reported_end = `+${E(l)}ms. The browser reports this request as ending at the page's load.`),
-                                (i.drawn_until = I(t)));
+                                (i.drawn_until = S(t)));
                         }
                         return {
                             parent: t,
@@ -303,7 +303,7 @@ function k(e) {
                     })(e, x);
             })(t, i);
     }
-    let S = (function (e, t) {
+    let I = (function (e, t) {
         let n = e.steps.find((e) => e.step === r.aY.IFRAME_CREATED);
         if (null == n) return null;
         let l = e.steps.find((e) => e.step === r.aY.READY),
@@ -318,13 +318,13 @@ function k(e) {
             ((s = a.C.UNATTRIBUTED), (u = "The browser recorded no request for the document, so this also holds it."));
         else {
             let t = C(e, o);
-            ((d = t.ms), (f = I(t)));
+            ((d = t.ms), (f = S(t)));
         }
         if (i <= d) return null;
         let m = { starts: f };
         return (null != u && (m[c] = u), { parent: t, name: "app.page", start: d, end: i, category: s, details: m });
     })(e, k);
-    (null != S && b(S),
+    (null != I && b(I),
         null != e.firstContentfulPaintMs && b(A("first_contentful_paint", "moment", e.firstContentfulPaintMs, k)));
     let _ = {
         id: `frame-launch:${e.launchId}`,
@@ -355,14 +355,14 @@ function C(e, t) {
     let n = t.startMs + t.durationMs;
     if (d(t)) return { ms: n, source: "response_end" };
     let l = null;
-    if ((null != e.frame && (l = (0, i.YK)(e.frame)), null != l && S(t, l))) return { ms: l, source: "page_report" };
+    if ((null != e.frame && (l = (0, i.YK)(e.frame)), null != l && I(t, l))) return { ms: l, source: "page_report" };
     let r = e.shimConnectedMs;
-    return null != r && S(t, r) ? { ms: r, source: "shim_connected" } : { ms: n, source: "request_end" };
+    return null != r && I(t, r) ? { ms: r, source: "shim_connected" } : { ms: n, source: "request_end" };
 }
-function S(e, t) {
+function I(e, t) {
     return t > e.startMs && t <= e.startMs + e.durationMs;
 }
-function I(e) {
+function S(e) {
     return `+${E(e.ms)}ms, ${x[e.source]}`;
 }
 function N(e, t) {

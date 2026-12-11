@@ -8,15 +8,15 @@ var l = n(858899),
     o = n(477900),
     d = n(404938),
     c = n(771871),
-    f = n(192308);
-function p(e) {
+    p = n(192308);
+function f(e) {
     let { options: t, onDone: n, transitionState: l, onClose: r } = e,
-        [s, f] = i.useState(t.selected_destination_id),
-        p = u.intl.string(a.default.lJrOGW);
+        [s, p] = i.useState(t.selected_destination_id),
+        f = u.intl.string(a.default.lJrOGW);
     return (0, o.jsx)(d.a, {
         transitionState: l,
         onClose: r,
-        title: p,
+        title: f,
         size: "sm",
         actions: [
             { text: u.intl.string(a.default.y83r6D), variant: "secondary", onClick: r },
@@ -29,13 +29,13 @@ function p(e) {
             },
         ],
         children: (0, o.jsx)(c.z, {
-            label: p,
+            label: f,
             options: t.destinations.map((e) => {
                 let { id: t, label: n } = e;
                 return { name: n, value: t };
             }),
             value: s,
-            onChange: f,
+            onChange: p,
         }),
     });
 }
@@ -94,14 +94,14 @@ function h(e) {
 let y = {
     showPublishBlocked: s.A,
     showSafetyHold: function (e) {
-        ((0, v.$N)(e), (0, f.qf)((t) => (0, o.jsx)(h, { ...t, projectId: e })));
+        ((0, v.$N)(e), (0, p.qf)((t) => (0, o.jsx)(h, { ...t, projectId: e })));
     },
     promptPublishDestination: function (e) {
         return new Promise((t) => {
             let n = null;
-            (0, f.qf)(
+            (0, p.qf)(
                 (t) =>
-                    (0, o.jsx)(p, {
+                    (0, o.jsx)(f, {
                         ...t,
                         options: e,
                         onDone: (e) => {

@@ -5,8 +5,8 @@ var i = l(503698),
     s = l(939249),
     r = l(789645),
     o = l(534514),
-    d = l(915089),
-    c = l(146587),
+    c = l(915089),
+    d = l(146587),
     u = l(772168);
 l.d(
     t,
@@ -20,7 +20,7 @@ l.d(
                     headingVariant: m = "body-xs/medium",
                     compactHeader: g = !1,
                 } = e,
-                x = (0, d.GV)();
+                x = (0, c.GV)();
             return (0, n.jsxs)("aside", {
                 className: a()(u.kL, i),
                 "aria-labelledby": x,
@@ -30,7 +30,7 @@ l.d(
                         children: [
                             (0, n.jsx)(s.D, {
                                 className: u.r,
-                                "aria-label": c.intl.string(c.t["pUR+3g"]),
+                                "aria-label": d.intl.string(d.t["pUR+3g"]),
                                 onClick: t,
                                 children: (0, n.jsx)(r.XSmallIcon, { size: "sm", color: "currentColor" }),
                             }),
@@ -38,7 +38,7 @@ l.d(
                                 id: x,
                                 variant: m,
                                 color: "text-subtle",
-                                children: c.intl.string(c.t.zMUr6Z),
+                                children: d.intl.string(d.t.zMUr6Z),
                             }),
                         ],
                     }),

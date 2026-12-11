@@ -10,8 +10,8 @@ var i = n(665260),
     d = n(71393),
     h = n(495867),
     m = n(174100),
-    p = n(86596),
-    f = n(129230),
+    f = n(86596),
+    p = n(129230),
     g = n(289208),
     A = n(652215);
 class v {
@@ -28,7 +28,7 @@ class v {
             guild_id: t,
             channel_id: n,
             sender_user_id: i,
-            media_session_id: p.A.getRTCConnection(e)?.getMediaSessionId(),
+            media_session_id: f.A.getRTCConnection(e)?.getMediaSessionId(),
             parent_media_session_id: h.A.getMediaSessionId(),
         };
     }
@@ -49,7 +49,7 @@ class v {
     flush() {
         this.flushed ||
             ((this.flushed = !0),
-            f.default.track(A.HAw.STREAM_DRAWING_EXITED, {
+            p.default.track(A.HAw.STREAM_DRAWING_EXITED, {
                 ...this.context,
                 duration_seconds: Math.floor((performance.now() - this.startedAt) / 1e3),
                 num_lines: this.numLines,

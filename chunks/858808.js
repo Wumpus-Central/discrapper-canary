@@ -5,8 +5,8 @@ var i = l(765178),
     s = l(408278),
     r = l(241326),
     o = l(183555),
-    d = l(735321),
-    c = l(146587);
+    c = l(735321),
+    d = l(146587);
 l.d(
     t,
     {},
@@ -14,7 +14,7 @@ l.d(
         A: function (e) {
             let { game: t, widgetType: l, className: u, onRemove: m } = e,
                 { trackUserProfileEditAction: g } = (0, o.NJ)(),
-                x = c.intl.string(c.t.HUvyDc);
+                x = d.intl.string(d.t.HUvyDc);
             return (0, n.jsx)("div", {
                 className: u,
                 children: (0, n.jsx)(a.m, {
@@ -26,8 +26,8 @@ l.d(
                         size: "sm",
                         variant: "overlay-secondary",
                         onClick: function () {
-                            ((0, d.ef)(l, t.gameId),
-                                i.O.announce(c.intl.string(c.t["08HmMj"])),
+                            ((0, c.ef)(l, t.gameId),
+                                i.O.announce(d.intl.string(d.t["08HmMj"])),
                                 g({ action: "GAME_REMOVED", gameId: t.gameId, widgetEdited: l }),
                                 m?.());
                         },

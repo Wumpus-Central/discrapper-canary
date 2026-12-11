@@ -1,18 +1,18 @@
-var i = t(855986),
-    l = t(73153),
-    a = t(381941);
-let o = {};
-class r extends i.Ay.Store {
+var i = n(855986),
+    r = n(73153),
+    a = n(381941);
+let s = {};
+class l extends i.Ay.Store {
     static displayName = "SendMessageOptionsStore";
     getOptions(e) {
-        return o[e];
+        return s[e];
     }
 }
-let s = new r(l.h, {
+let o = new l(r.h, {
     MESSAGE_CREATE: function (e) {
-        let { message: n, sendMessageOptions: t } = e;
-        (null != t && (o[n.id] = { ...t, location: t.location ?? a.Hx.OTHER }),
-            null != n.nonce && n.nonce !== n.id && n.nonce in o && delete o[n.nonce]);
+        let { message: t, sendMessageOptions: n } = e;
+        (null != n && (s[t.id] = { ...n, location: n.location ?? a.Hx.OTHER }),
+            null != t.nonce && t.nonce !== t.id && t.nonce in s && delete s[t.nonce]);
     },
 });
-t.d(n, {}, { A: s });
+n.d(t, {}, { A: o });
