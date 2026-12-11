@@ -8831,7 +8831,7 @@ let gM = (0, h.zZ)(f.X.REDEEM_GIFT_CATEGORY, {
         buildLayout: () => [gV],
     });
 var gk = n(659758),
-    gF = n(781988),
+    gF = n(218143),
     gB = n(517352),
     gX = n(831259),
     gz = n(462887),

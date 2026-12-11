@@ -32,7 +32,10 @@ function E(e) {
         case r.M.COLLECTIBLES_SHOP_GAME_SERVER_HOSTING_BANNER:
         case r.M.CONTEXTUAL_REFERRAL_USER_DM_SIDEBAR_EMBED:
             return 0;
+        case r.M.NITRO_HIGH_INTENT_NUDGE_TAB_CUE:
+            return 1;
         default:
             return ((0, a.dr)(e, { andFail: !1 }), 0);
     }
 }
+n(682901);

@@ -39,6 +39,7 @@ let m = performance.now(),
             [p.U7.USER_PROFILE_ACTION]: 0,
             [p.U7.VIDEO_STREAM_ENDED]: 0,
         },
+        availableNudge: null,
     },
     T = g;
 function S(e) {
@@ -51,6 +52,7 @@ function N() {
         (T.userDiscountOffers = {}),
         (T.userOffersLastFetchedAtDate = void 0),
         (T.isFetching = !1),
+        (T.availableNudge = null),
         e &&
             ((T.shouldTriggerOffer = !1),
             (T.cooldownExpirationTimestamps = {
@@ -81,7 +83,10 @@ function O(e) {
 function R() {
     return (
         null != h.A.getPremiumTypeSubscription() &&
-        ((T.userDiscountOffers = r().pick(T.userDiscountOffers, I.i_)), (T.userTrialOffers = {}), !0)
+        ((T.userDiscountOffers = r().pick(T.userDiscountOffers, I.i_)),
+        (T.userTrialOffers = {}),
+        (T.availableNudge = null),
+        !0)
     );
 }
 function y() {
@@ -90,7 +95,7 @@ function y() {
     let t = o.A.getAllRelevantReferralTrialOffers().filter((t) => t.userId === e);
     if (t.length > 0) {
         let e = t[0];
-        return ((T.userTrialOffers[e.trialId] = e), !0);
+        return ((T.userTrialOffers[e.trialId] = e), (T.availableNudge = null), !0);
     }
     return !1;
 }
@@ -137,6 +142,7 @@ class L extends a.Ay.PersistedStore {
                     },
                 };
         },
+        (e) => (null != e ? { ...e, availableNudge: null } : e),
     ];
     initialize(e) {
         ((T =
@@ -166,6 +172,7 @@ class L extends a.Ay.PersistedStore {
                               return [t, O(n)];
                           }),
                       ),
+                      availableNudge: null,
                   }
                 : g),
             this.waitFor(A.A, o.A, h.A, E.default),
@@ -230,6 +237,9 @@ class L extends a.Ay.PersistedStore {
                       this.shouldShowDiscountOfferReminder(t),
               );
     }
+    getAvailableNudge() {
+        return (0, f.TW)(E.default.getCurrentUser()) ? null : T.availableNudge;
+    }
     getAcknowledgedOffers(e) {
         let t = E.default.getCurrentUser();
         return (0, f.TW)(t) && !this.canFractionalPremiumUserUseOffer()
@@ -288,7 +298,7 @@ let b = new L(s.h, {
             (T.userOffersLastFetchedAtDate = Date.now()));
     },
     BILLING_USER_OFFER_FETCH_SUCCESS: function (e) {
-        let { userTrialOffer: t, userDiscountOffer: n, shouldTriggerOffer: i } = e;
+        let { userTrialOffer: t, userDiscountOffer: n, shouldTriggerOffer: i, availableNudge: r } = e;
         (null == t && null == n && N(!i),
             null != t
                 ? ((T.userTrialOffers[t.trialId] = t), (T.userDiscountOffers = {}))
@@ -296,7 +306,8 @@ let b = new L(s.h, {
             (T.userOffersLastFetchedAtDate = Date.now()),
             (T.isFetching = !1),
             (T.lastFetchSuccessful = !0),
-            (T.shouldTriggerOffer = i ?? !1));
+            (T.shouldTriggerOffer = i ?? !1),
+            (T.availableNudge = r ?? null));
     },
     BILLING_USER_OFFER_ACKNOWLEDGED_SUCCESS: function (e) {
         let { userTrialOffer: t, userDiscount: n, userDiscountOffer: i } = e;
@@ -326,9 +337,15 @@ let b = new L(s.h, {
         let { triggerType: t, retryAfter: n, triggerSuccess: i, userTrialOffer: r, userDiscountOffer: a } = e;
         (S(t, n),
             null != r
-                ? ((T.userTrialOffers[r.trialId] = r), (T.userDiscountOffers = {}), (T.shouldTriggerOffer = !1))
+                ? ((T.userTrialOffers[r.trialId] = r),
+                  (T.userDiscountOffers = {}),
+                  (T.shouldTriggerOffer = !1),
+                  (T.availableNudge = null))
                 : null != a
-                  ? ((T.userDiscountOffers[a.discountId] = a), (T.userTrialOffers = {}), (T.shouldTriggerOffer = !1))
+                  ? ((T.userDiscountOffers[a.discountId] = a),
+                    (T.userTrialOffers = {}),
+                    (T.shouldTriggerOffer = !1),
+                    (T.availableNudge = null))
                   : !0 === i && (T.shouldTriggerOffer = !1),
             (T.userOffersLastFetchedAtDate = Date.now()),
             (T.isFetching = !1),

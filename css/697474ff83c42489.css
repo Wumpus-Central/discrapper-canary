@@ -287,6 +287,10 @@
     margin-top: 164px
 }
 
+.planCardsContainer_0fgkqL {
+    scroll-margin-top: calc(var(--custom-channel-header-height) + var(--space-12))
+}
+
 .bottomOfPageVisibilitySensor_0fgkqL {
     bottom: 0;
     height: 300px;
@@ -313,4 +317,4 @@
     transform: rotate(180deg)
 }
 
-/*# sourceMappingURL=be7cd1058f3b41ed.css.map*/
+/*# sourceMappingURL=697474ff83c42489.css.map*/

@@ -1,151 +1,229 @@
-var n = s(477900),
-    a = s(582128),
+var a = s(477900),
+    n = s(582128),
     i = s(935462),
+    l = s(192308),
     r = s(331322),
-    l = s(123292),
-    c = s(43990),
-    o = s(534514),
-    d = s(834730),
-    u = s(95477),
-    m = s(143129),
-    g = s(778858),
-    x = s(356343),
-    h = s(235986),
-    f = s(915089),
-    p = s(287809),
-    j = s(695184),
+    c = s(123292),
+    o = s(43990),
+    d = s(534514),
+    u = s(834730),
+    m = s(95477),
+    g = s(143129),
+    x = s(778858),
+    h = s(356343),
+    f = s(235986),
+    p = s(915089),
+    j = s(287809),
+    b = s(695184),
     v = s(943457),
-    b = s(652215),
-    y = s(146587),
-    A = s(753240);
-function N(e) {
+    y = s(652215),
+    A = s(339984),
+    N = s(146587),
+    k = s(753240);
+function C(e) {
     let {
             guildTemplate: t,
-            onClose: s,
-            onBack: N,
-            onHubGuildInfoSet: k,
-            onGuildCreated: E,
-            isSlideReady: C,
-            hasFooter: _ = !0,
-            isCommunity: S = !1,
+            onClose: C,
+            onBack: E,
+            onHubGuildInfoSet: _,
+            onGuildCreated: D,
+            isSlideReady: S,
+            hasFooter: G = !0,
+            isCommunity: L = !1,
         } = e,
-        [D, G] = a.useState(j.A.getGuildNameSuggestion()),
-        [w, L] = a.useState(null),
-        [R, T] = a.useState(!1),
-        [F, I] = a.useState(null),
-        U = !!p.default.getCurrentUser()?.isStaff(),
-        [Q, V] = a.useState(U),
-        q = (0, f.GV)(),
-        B = a.useRef(null);
-    a.useEffect(() => {
-        C && B.current?.focus();
-    }, [C]);
-    let W = a.useCallback(
+        [w, U] = n.useState(b.A.getGuildNameSuggestion()),
+        [I, R] = n.useState(null),
+        [T, F] = n.useState(!1),
+        [Q, V] = n.useState(null),
+        q = !!j.default.getCurrentUser()?.isStaff(),
+        [B, H] = n.useState(q),
+        W = (0, p.GV)(),
+        X = n.useRef(null);
+    n.useEffect(() => {
+        S && X.current?.focus();
+    }, [S]);
+    let z = n.useCallback((e, t) => {
+            (0, l.mM)(async () => {
+                let { default: n } = await Promise.all([
+                    s.e(506933),
+                    s.e(196063),
+                    s.e(392028),
+                    s.e(124054),
+                    s.e(831854),
+                    s.e(655327),
+                    s.e(67702),
+                    s.e(307318),
+                    s.e(1214),
+                    s.e(424199),
+                    s.e(454048),
+                    s.e(257709),
+                    s.e(863232),
+                    s.e(300699),
+                    s.e(543039),
+                    s.e(901555),
+                    s.e(110116),
+                    s.e(827708),
+                    s.e(266900),
+                    s.e(948804),
+                    s.e(314243),
+                    s.e(588940),
+                    s.e(417286),
+                    s.e(116670),
+                    s.e(721690),
+                    s.e(832817),
+                    s.e(893928),
+                    s.e(480156),
+                    s.e(165595),
+                    s.e(416143),
+                    s.e(844695),
+                    s.e(594692),
+                    s.e(161275),
+                    s.e(761253),
+                    s.e(988077),
+                    s.e(232551),
+                    s.e(561216),
+                    s.e(692835),
+                    s.e(829177),
+                    s.e(858164),
+                    s.e(106943),
+                    s.e(11237),
+                    s.e(526595),
+                    s.e(977547),
+                    s.e(422891),
+                    s.e(894747),
+                    s.e(790244),
+                    s.e(444376),
+                    s.e(924862),
+                    s.e(507406),
+                    s.e(50342),
+                    s.e(660953),
+                    s.e(836681),
+                    s.e(779149),
+                    s.e(455524),
+                    s.e(90017),
+                    s.e(324633),
+                    s.e(574571),
+                    s.e(777124),
+                ]).then(s.bind(s, 142630));
+                return (s) =>
+                    (0, a.jsx)(n, {
+                        uploadType: A.HL.GUILD_ICON,
+                        imageUri: e,
+                        file: t,
+                        onCrop: (e) => {
+                            let { imageUri: t } = e;
+                            return R(t);
+                        },
+                        ...s,
+                    });
+            });
+        }, []),
+        M = n.useCallback(
             async (e) => {
                 if ((e.preventDefault(), null != t)) {
-                    (T(!0), I(null));
+                    (F(!0), V(null));
                     try {
-                        if (null != k) k(D, w);
+                        if (null != _) _(w, I);
                         else {
-                            let e = await v.A.createGuildFromTemplate(D, w, t, S, Q);
-                            (g.A.transitionToGuildSync(e.id), E?.(e.id));
+                            let e = await v.A.createGuildFromTemplate(w, I, t, L, B);
+                            (x.A.transitionToGuildSync(e.id), D?.(e.id));
                         }
                     } catch (e) {
-                        I(e);
+                        V(e);
                     }
-                    T(!1);
+                    F(!1);
                 }
             },
-            [t, k, D, w, S, Q, E],
+            [t, _, w, I, L, B, D],
         ),
-        X = (0, n.jsxs)(r.B, {
+        O = (0, a.jsxs)(r.B, {
             fullWidth: !0,
             align: "center",
             justify: "space-between",
             direction: "horizontal",
             children: [
-                (0, n.jsx)(l.Q, { size: "sm", variant: "secondary", text: y.intl.string(y.t["13/7kX"]), onClick: N }),
-                (0, n.jsx)(c.$, {
+                (0, a.jsx)(c.Q, { size: "sm", variant: "secondary", text: N.intl.string(N.t["13/7kX"]), onClick: E }),
+                (0, a.jsx)(o.$, {
                     variant: "primary",
-                    text: null != k ? y.intl.string(y.t.PDTjLN) : y.intl.string(y.t.CumH4u),
-                    onClick: W,
-                    disabled: 0 === D.length,
-                    loading: R,
+                    text: null != _ ? N.intl.string(N.t.PDTjLN) : N.intl.string(N.t.CumH4u),
+                    onClick: M,
+                    disabled: 0 === w.length,
+                    loading: T,
                 }),
             ],
         });
     return {
-        content: (0, n.jsxs)(n.Fragment, {
+        content: (0, a.jsxs)(a.Fragment, {
             children: [
-                (0, n.jsxs)(i.rQ, {
+                (0, a.jsxs)(i.rQ, {
                     "data-migration-pending": !0,
-                    direction: h.A.Direction.VERTICAL,
-                    className: A.wx,
+                    direction: f.A.Direction.VERTICAL,
+                    className: k.wx,
                     separator: !1,
                     children: [
-                        (0, n.jsx)(o.D, {
-                            className: A.DD,
+                        (0, a.jsx)(d.D, {
+                            className: k.DD,
                             variant: "heading-xl/semibold",
-                            children: y.intl.string(y.t["2H6Nij"]),
+                            children: N.intl.string(N.t["2H6Nij"]),
                         }),
-                        (0, n.jsx)(d.E, {
-                            className: A.VA,
+                        (0, a.jsx)(u.E, {
+                            className: k.VA,
                             color: "text-default",
                             variant: "body-md/normal",
-                            children: y.intl.string(y.t.AAfVqR),
+                            children: N.intl.string(N.t.AAfVqR),
                         }),
-                        null != s && (0, n.jsx)(i.s_, { "data-migration-pending": !0, className: A.b, onClick: s }),
+                        null != C && (0, a.jsx)(i.s_, { "data-migration-pending": !0, className: k.b, onClick: C }),
                     ],
                 }),
-                (0, n.jsxs)(i.$m, {
+                (0, a.jsxs)(i.$m, {
                     "data-migration-pending": !0,
-                    className: A.iW,
+                    className: k.iW,
                     children: [
-                        (0, n.jsx)("div", { className: A.T3, children: (0, n.jsx)(x.A, { icon: w, onChange: L }) }),
-                        (0, n.jsx)("form", {
-                            onSubmit: W,
-                            children: (0, n.jsxs)(r.B, {
+                        (0, a.jsx)("div", { className: k.T3, children: (0, a.jsx)(h.A, { icon: I, onChange: z }) }),
+                        (0, a.jsx)("form", {
+                            onSubmit: M,
+                            children: (0, a.jsxs)(r.B, {
                                 gap: 16,
                                 children: [
-                                    (0, n.jsx)(u.k, {
-                                        label: y.intl.string(y.t.dBih7e),
+                                    (0, a.jsx)(m.k, {
+                                        label: N.intl.string(N.t.dBih7e),
                                         required: !0,
-                                        error: F?.getFirstFieldErrorMessage("name"),
-                                        value: D,
+                                        error: Q?.getFirstFieldErrorMessage("name"),
+                                        value: w,
                                         maxLength: 100,
-                                        onChange: G,
-                                        inputRef: B,
-                                        id: q,
+                                        onChange: U,
+                                        inputRef: X,
+                                        id: W,
                                     }),
-                                    U &&
-                                        (0, n.jsx)(m.d, {
+                                    q &&
+                                        (0, a.jsx)(g.d, {
                                             label: "Staff Only",
-                                            description: y.intl.string(y.t.edQ5va),
-                                            checked: Q,
-                                            onChange: (e) => V(e),
+                                            description: N.intl.string(N.t.edQ5va),
+                                            checked: B,
+                                            onChange: (e) => H(e),
                                         }),
-                                    (0, n.jsx)(d.E, {
-                                        className: A.I4,
+                                    (0, a.jsx)(u.E, {
+                                        className: k.I4,
                                         variant: "body-xs/normal",
                                         color: "text-muted",
-                                        children: y.intl.format(y.t["2bprXx"], { guidelinesURL: b.X7G.GUIDELINES }),
+                                        children: N.intl.format(N.t["2bprXx"], { guidelinesURL: y.X7G.GUIDELINES }),
                                     }),
                                 ],
                             }),
                         }),
-                        null == F || F.hasFieldErrors()
+                        null == Q || Q.hasFieldErrors()
                             ? null
-                            : (0, n.jsx)(d.E, {
+                            : (0, a.jsx)(u.E, {
                                   variant: "body-xs/normal",
                                   color: "text-feedback-critical",
-                                  children: F.message,
+                                  children: Q.message,
                               }),
                     ],
                 }),
-                _ && (0, n.jsx)(i.jl, { "data-migration-pending": !0, children: X }),
+                G && (0, a.jsx)(i.jl, { "data-migration-pending": !0, children: O }),
             ],
         }),
-        footer: X,
+        footer: O,
     };
 }
 s.d(
@@ -153,9 +231,9 @@ s.d(
     {},
     {
         A: function (e) {
-            let { content: t } = N(e);
+            let { content: t } = C(e);
             return t;
         },
-        D: N,
+        D: C,
     },
 );
