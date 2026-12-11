@@ -21,7 +21,7 @@ var l = n(477900),
     C = n(424170),
     I = n(274652),
     b = n(31717),
-    v = n(914905),
+    v = n(65250),
     N = n(650583),
     k = n(146587),
     T = n(40974);
@@ -41,10 +41,10 @@ function j(e) {
         R = i.useCallback(() => {
             u(!0);
         }, []),
-        P = i.useCallback(() => {
+        O = i.useCallback(() => {
             u(!1);
         }, []),
-        O = i.useCallback(
+        P = i.useCallback(
             (e, l) => {
                 if (p.length > 0 && !j([e.name])) return _();
                 let i = { id: n.name, file: e, platform: I.x.WEB, origin: l };
@@ -56,24 +56,24 @@ function j(e) {
             (e) => {
                 u(!1);
                 let t = e.dataTransfer?.files[0];
-                null != t && O(t, "drag_drop");
+                null != t && P(t, "drag_drop");
             },
-            [O],
+            [P],
         );
     return (i.useEffect(() => {
         let e = f.current;
         return (
             null == c &&
                 (e?.addEventListener("dragover", R, !1),
-                e?.addEventListener("dragleave", P, !1),
+                e?.addEventListener("dragleave", O, !1),
                 e?.addEventListener("drop", w, !1)),
             () => {
                 (e?.removeEventListener("dragover", R, !1),
-                    e?.removeEventListener("dragleave", P, !1),
+                    e?.removeEventListener("dragleave", O, !1),
                     e?.removeEventListener("drop", w, !1));
             }
         );
-    }, [c, R, P, w]),
+    }, [c, R, O, w]),
     null != c)
         ? (0, l.jsx)(v.A, {
               channelId: t,
@@ -122,7 +122,7 @@ function j(e) {
                                   ref: a,
                                   onChange: function (e) {
                                       let n = e.currentTarget?.files?.[0];
-                                      null != t && null != n && (O(n, "file_picker"), (e.currentTarget.value = ""));
+                                      null != t && null != n && (P(n, "file_picker"), (e.currentTarget.value = ""));
                                   },
                                   multiple: !1,
                                   filters: p.length > 0 ? [{ name: "", extensions: p }] : void 0,
@@ -138,8 +138,8 @@ function j(e) {
 }
 var _ = n(652215),
     R = n(714731),
-    P = n(969490);
-let O = [];
+    O = n(969490);
+let P = [];
 function w(e) {
     let { channelId: t, type: n, ignoreUploadId: r, smallAttachments: E = !1 } = e,
         y = (0, u.bG)([f.Ay], () => f.Ay.keyboardModeEnabled),
@@ -151,7 +151,7 @@ function w(e) {
             commandOptionStates: N,
         } = (0, u.cf)([p.A], () => {
             let e = p.A.getActiveCommand(t);
-            if (null == e) return { isApplicationCommand: !1, commandOptions: O, commandOptionStates: null };
+            if (null == e) return { isApplicationCommand: !1, commandOptions: P, commandOptionStates: null };
             let n = p.A.getOptionStates(t);
             return { isApplicationCommand: !0, commandOptions: e.options, commandOptionStates: n };
         }),
@@ -199,7 +199,7 @@ function w(e) {
                       return (0, l.jsx)("ul", {
                           ref: i,
                           ...r,
-                          className: s()(R.I, P.KK),
+                          className: s()(R.I, O.KK),
                           children: I
                               ? k.map((e) => (0, l.jsx)(j, { channelId: t, keyboardModeEnabled: y, option: e }, e.name))
                               : U.map((e) =>

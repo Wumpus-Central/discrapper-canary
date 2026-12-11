@@ -72,7 +72,11 @@ let g = new m(s.h, {
                         spoilered: null != a && a !== e.spoiler ? a : void 0,
                         has_alt_text: null != r && r !== e.description ? r.trim().length > 0 : void 0,
                     };
-                    ((null != t.spoilered || null != t.has_alt_text) && c.default.track(_.HAw.MEDIA_DRAFT_EDITED, t),
+                    ((null != t.spoilered || null != t.has_alt_text) &&
+                        c.default.track(_.HAw.MEDIA_DRAFT_EDITED, {
+                            ...t,
+                            mime_type: "" === e.mimeType ? void 0 : e.mimeType,
+                        }),
                         null != i && (e.filename = i),
                         null != a && (e.spoiler = a),
                         null != r && (e.description = r),
