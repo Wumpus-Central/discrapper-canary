@@ -126,17 +126,15 @@ n.d(
             let r = I(new g.Yy({ ...i, games: l }));
             o.A.setPendingWidgets(r);
         },
-        WX: function (e, t, n) {
-            let i = A(),
-                l = i?.clips.find((t) => t.id === e);
-            if (null == i || l?.status !== "uploading") return !1;
-            let s = new d.kM({
-                id: i.id,
-                clips: i.clips.map((e) =>
-                    e === l ? { ...l, status: "pending", uploadFilename: t, previewVideoURL: n } : e,
-                ),
+        WX: function (e, t) {
+            let n = A(),
+                i = n?.clips.find((t) => t.id === e);
+            if (null == n || i?.status !== "uploading") return !1;
+            let l = new d.kM({
+                id: n.id,
+                clips: n.clips.map((e) => (e === i ? { ...i, status: "pending", uploadFilename: t } : e)),
             });
-            return (o.A.setPendingWidgets(I(s)), !0);
+            return (o.A.setPendingWidgets(I(l)), !0);
         },
         XX: function (e) {
             return !(0, s.K)(e.contentClassification) && !i.Z.has(e.id);

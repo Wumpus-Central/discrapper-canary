@@ -1,13 +1,10 @@
-var n = i(582128);
-function a(e) {
-    return "saved" === e.status && null != e.videoURL;
-}
-i.d(
+var i = a(582128);
+a.d(
     t,
     {},
     {
-        Ay: function (e) {
-            return n.useMemo(
+        A: function (e) {
+            return i.useMemo(
                 () =>
                     e.clips.map((e) => {
                         switch (e.status) {
@@ -29,7 +26,6 @@ i.d(
                                     key: e.id,
                                     gameId: e.gameId,
                                     thumbnail: e.thumbnail,
-                                    videoURL: e.previewVideoURL,
                                     title: e.title,
                                 };
                             case "uploading":
@@ -39,20 +35,8 @@ i.d(
                 [e.clips],
             );
         },
-        Kg: a,
-        s: function (e) {
-            return a(e)
-                ? e
-                : "pending" !== e.status || null == e.videoURL
-                  ? null
-                  : {
-                        status: "saved",
-                        key: e.key,
-                        gameId: e.gameId,
-                        videoURL: e.videoURL,
-                        thumbnailURL: e.thumbnail,
-                        title: e.title,
-                    };
+        K: function (e) {
+            return "saved" === e.status && null != e.videoURL;
         },
     },
 );
