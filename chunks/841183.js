@@ -58,5 +58,18 @@ l.d(
                   ? l
                   : a.intl.string(t ? a.t.mo1Huz : a.t.s9kNKK);
         },
+        op: function (e) {
+            let {
+                profileEffectPreview: n,
+                productName: l,
+                hasPendingSelection: t,
+                isPreviewingMainProfileFallback: i = !1,
+            } = e;
+            return null == n || i
+                ? a.intl.string(a.t["3Xph0/"])
+                : null != l && "" !== l
+                  ? l
+                  : a.intl.string(t ? a.t["1M4m8w"] : a.t["+Du7ua"]);
+        },
     },
 );
