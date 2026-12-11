@@ -75,7 +75,9 @@ n.d(
         },
         L4: function (e, t) {
             let n = I(e);
-            if (null != n) return g(n, t)?.metadataSealed;
+            if (null == n) return;
+            let i = g(n, t);
+            if (null != i && (null == t || i.questId === t || i.adCreativeId === t)) return i.metadataSealed;
         },
         Oh: function (e) {
             return null != e && e.fetchedAt + e.ttlMillis >= Date.now();
