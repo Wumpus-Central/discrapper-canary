@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 693287, Version Hash: 0cc2644f54f1ecf49f1066934ee75c70f6121825`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 693288, Version Hash: 00ed90a552540aba8b68294d3828cd0676bb22fc`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "693287";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "693288";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17136,7 +17136,7 @@ let pO = "isHideDevBanner",
                     className: t_()(pC.Wz, pC.mr),
                     children: [
                         (0, D.jsx)(pN, { className: pC.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "693287" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "693288" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -51487,15 +51487,16 @@ class FI extends nE.A {
         if (null == e) return;
         let t = 0 === Math.floor(500 * Math.random());
         (e.forEach((e) => {
+            let n = e.distribution ?? "app";
             if ("analytics" === e.type) {
-                let n = e.name;
-                n === V.HAw.UPDATER_METRICS_DOWNLOAD ||
-                n === V.HAw.UPDATER_METRICS_INSTALL ||
-                n === V.HAw.UPDATER_METRICS_COMBINED ||
-                n === V.HAw.UPDATER_METRICS_TRANSITION_STATUS
-                    ? t && K.default.track(e.name, e.data)
+                let i = e.name;
+                i === V.HAw.UPDATER_METRICS_DOWNLOAD ||
+                i === V.HAw.UPDATER_METRICS_INSTALL ||
+                i === V.HAw.UPDATER_METRICS_COMBINED ||
+                i === V.HAw.UPDATER_METRICS_TRANSITION_STATUS
+                    ? t && K.default.track(e.name, { ...e.data, distribution: n })
                     : console.warn(`Unknown updater analytic event ${e.name}`);
-            } else this._tracker.trackEvent(e);
+            } else "app" === n && this._tracker.trackEvent(e);
         }),
             this._tracker.submissionReady() &&
                 (K.default.track(V.HAw.APP_MODULES_UPDATED, this._tracker.getStats()), this._tracker.reset()));
