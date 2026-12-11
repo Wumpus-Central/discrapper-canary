@@ -511,16 +511,39 @@
     border-top: 3px dotted var(--icon-feedback-positive)
 }
 
-.track_oN4GaH {
-    background-color: var(--background-mod-subtle);
-    border-radius: var(--radius-sm);
+.lane_oN4GaH {
+    --custom-spring-motion-travel: calc((100% - var(--space-24))/(1 + var(--custom-spring-motion-undershoot) + var(--custom-spring-motion-overshoot)));
+    --custom-spring-motion-start: calc(var(--custom-spring-motion-travel)*var(--custom-spring-motion-undershoot));
+    direction: ltr;
     height: var(--space-24);
     position: relative
 }
 
-.slider_oN4GaH {
+.slider_oN4GaH,
+.track_oN4GaH {
     height: 100%;
-    width: calc(100% - var(--space-24))
+    inset-inline-start: var(--custom-spring-motion-start);
+    position: absolute;
+    top: 0
+}
+
+.track_oN4GaH {
+    background-color: var(--background-mod-subtle);
+    border-radius: var(--radius-sm);
+    width: calc(var(--custom-spring-motion-travel) + var(--space-24))
+}
+
+.target_oN4GaH {
+    background-color: var(--border-strong);
+    bottom: calc(var(--space-4)*-1);
+    inset-inline-start: calc(var(--custom-spring-motion-start) + var(--custom-spring-motion-travel) + var(--space-24));
+    position: absolute;
+    top: calc(var(--space-4)*-1);
+    width: 2px
+}
+
+.slider_oN4GaH {
+    width: var(--custom-spring-motion-travel)
 }
 
 .box_oN4GaH {
@@ -530,4 +553,4 @@
     width: var(--space-24)
 }
 
-/*# sourceMappingURL=260920.e30c2a0e9db7a821.css.map*/
+/*# sourceMappingURL=260920.27fe52ddee2cd0dd.css.map*/

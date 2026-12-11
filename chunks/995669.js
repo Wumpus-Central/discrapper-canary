@@ -1,4 +1,4 @@
-o.exports = {
+a.exports = {
     Sh: "token_oN4GaH",
     QI: "plot_oN4GaH",
     g$: "plotPanel_oN4GaH",
@@ -13,7 +13,9 @@ o.exports = {
     _M: "exactSwatch_oN4GaH",
     YF: "linearSwatch_oN4GaH",
     f7: "reactSpringSwatch_oN4GaH",
-    u4: "track_oN4GaH",
+    hz: "lane_oN4GaH",
     aw: "slider_oN4GaH",
+    u4: "track_oN4GaH",
+    aC: "target_oN4GaH",
     aP: "box_oN4GaH",
 };
