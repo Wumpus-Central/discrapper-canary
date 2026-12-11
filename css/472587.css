@@ -154,43 +154,6 @@
     text-decoration: underline
 }
 
-.icon_lcFNR_ {
-    background-color: currentColor;
-    display: block;
-    flex-shrink: 0;
-    -webkit-mask-position: center;
-    mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-size: contain;
-    mask-size: contain
-}
-
-.xs_lcFNR_ {
-    height: 16px;
-    width: 16px
-}
-
-.sm_lcFNR_ {
-    height: 18px;
-    width: 18px
-}
-
-.md_lcFNR_ {
-    height: 24px;
-    width: 24px
-}
-
-.browser_lcFNR_ {
-    -webkit-mask-image: url("/assets/d611327c9e96f6f3.png");
-    mask-image: url("/assets/d611327c9e96f6f3.png")
-}
-
-.computer_lcFNR_ {
-    -webkit-mask-image: url("/assets/c0729e6ef23a1c28.png");
-    mask-image: url("/assets/c0729e6ef23a1c28.png")
-}
-
 .root_buf7nK {
     border-start-end-radius: 8px;
     border-start-start-radius: 8px;
@@ -221,4 +184,4 @@
     width: 16px
 }
 
-/*# sourceMappingURL=983698.7f060683404231d5.css.map*/
+/*# sourceMappingURL=472587.afaed60563ab11e0.css.map*/
