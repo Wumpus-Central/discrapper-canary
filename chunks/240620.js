@@ -1,4 +1,4 @@
-n.d(l, { K: () => M });
+n.d(l, { K: () => _ });
 var a = n(477900);
 n(582128);
 var t = n(192308),
@@ -13,24 +13,23 @@ var c = n(608299),
     h = n(274652),
     m = n(31717),
     f = n(522602),
-    p = n(341923),
-    g = n(538724),
-    I = n(627894),
-    C = n(132319),
-    v = n(589553),
-    A = n(767637),
-    _ = n(696016);
-function M(e, l) {
+    p = n(538724),
+    g = n(627894),
+    I = n(132319),
+    C = n(589553),
+    v = n(767637),
+    A = n(696016);
+function _(e, l) {
     let {
-            channelId: M,
+            channelId: _,
             analyticsLocations: w,
-            messageReference: E,
-            povTargetInformation: S,
-            onShared: T,
-            keepModalsOpen: y = !1,
+            messageReference: M,
+            povTargetInformation: E,
+            onShared: S,
+            keepModalsOpen: T = !1,
         } = l,
-        D = r.A.getChannel(M);
-    if (null != D) {
+        y = r.A.getChannel(_);
+    if (null != y) {
         let l = e.map((e) =>
                 (function (e, l) {
                     if (null == l || null == e.syncTimestamp) return e;
@@ -52,7 +51,7 @@ function M(e, l) {
                               },
                           }
                         : e;
-                })(e, S),
+                })(e, E),
             ),
             n = new Set(l.filter((l, n) => l !== e[n]));
         if (
@@ -62,53 +61,52 @@ function M(e, l) {
                     i = f.A.getUploads(l, t);
                 if (i.length + e.length > 10) return ((0, u.UQ)(), !1);
                 if (0 === e.length) return !1;
-                let o = (0, g.D)(e.map((e) => e.id));
-                if (null == o) return ((0, A.A)(), !1);
+                let o = (0, p.D)(e.map((e) => e.id));
+                if (null == o) return ((0, v.A)(), !1);
                 let r = e.length,
-                    d = (0, p.s)(),
-                    M = e.map((e) => {
+                    d = e.map((e) => {
                         let i = a(e),
-                            m = structuredClone(e),
-                            p = m.type === _.nQ.SCREENSHOT ? "image/jpeg" : "video/mp4",
-                            g = (0, v.A)(m, m.type === _.nQ.SCREENSHOT ? "jpeg" : "mp4"),
-                            A = new s.bK(
+                            d = structuredClone(e),
+                            m = d.type === A.nQ.SCREENSHOT ? "image/jpeg" : "video/mp4",
+                            p = (0, C.A)(d, d.type === A.nQ.SCREENSHOT ? "jpeg" : "mp4"),
+                            v = new s.bK(
                                 {
                                     platform: h.x.WEB,
-                                    file: new File([], g, { type: p }),
-                                    clip: m.type === _.nQ.SCREENSHOT ? void 0 : (0, C.J)(m),
+                                    file: new File([], p, { type: m }),
+                                    clip: d.type === A.nQ.SCREENSHOT ? void 0 : (0, I.J)(d),
                                     origin: "unknown:clip_share",
                                 },
                                 l,
                             );
                         return (
-                            (A.isPreparing = !0),
-                            (A.preparation = {
+                            (v.isPreparing = !0),
+                            (v.preparation = {
                                 claimed: !1,
                                 ready: (async function () {
                                     try {
-                                        let e = await (0, I.VO)(m, {
+                                        let e = await (0, g.VO)(d, {
                                             analyticsLocations: n,
-                                            watermark: d,
+                                            watermark: !1,
                                             isTemporaryEdit: i,
                                         });
-                                        if (A.isCancelled()) return !1;
-                                        let a = f.A.getUpload(l, A.id, t) === A;
-                                        if ((!a && A.preparation?.claimed !== !0) || A.item.platform !== h.x.WEB)
+                                        if (v.isCancelled()) return !1;
+                                        let a = f.A.getUpload(l, v.id, t) === v;
+                                        if ((!a && v.preparation?.claimed !== !0) || v.item.platform !== h.x.WEB)
                                             return !1;
                                         return (
-                                            (A.item.file = new File([e], g, { type: p })),
-                                            (A.currentSize = e.size),
-                                            (A.preCompressionSize = e.size),
-                                            (A.isPreparing = !1),
-                                            a && (c.A.update(l, A.id, t, {}), A.upload()),
+                                            (v.item.file = new File([e], p, { type: m })),
+                                            (v.currentSize = e.size),
+                                            (v.preCompressionSize = e.size),
+                                            (v.isPreparing = !1),
+                                            a && (c.A.update(l, v.id, t, {}), v.upload()),
                                             !0
                                         );
                                     } catch (e) {
                                         return (
-                                            _.GU.error(`Clip export failed for ${m.id}`, e),
-                                            A.isCancelled() ||
-                                                f.A.getUpload(l, A.id, t) !== A ||
-                                                (c.A.remove(l, A.id, t), (0, u.UQ)()),
+                                            A.GU.error(`Clip export failed for ${d.id}`, e),
+                                            v.isCancelled() ||
+                                                f.A.getUpload(l, v.id, t) !== v ||
+                                                (c.A.remove(l, v.id, t), (0, u.UQ)()),
                                             !1
                                         );
                                     } finally {
@@ -116,18 +114,18 @@ function M(e, l) {
                                     }
                                 })(),
                             }),
-                            A
+                            v
                         );
                     });
-                return (c.A.setUploads({ uploads: [...i, ...M], channelId: l, draftType: t }), !0);
-            })(l, D.id, w, (e) => n.has(e))
+                return (c.A.setUploads({ uploads: [...i, ...d], channelId: l, draftType: t }), !0);
+            })(l, y.id, w, (e) => n.has(e))
         )
             return Promise.resolve();
-        if (null != E) {
-            let e = d.A.getMessage(E.channel_id, E.message_id);
-            null != e && (0, o.Yf)({ message: e, channel: D, shouldMention: !1, showMentionToggle: !1 });
+        if (null != M) {
+            let e = d.A.getMessage(M.channel_id, M.message_id);
+            null != e && (0, o.Yf)({ message: e, channel: y, shouldMention: !1, showMentionToggle: !1 });
         }
-        (T?.(), y || t.s7());
+        (S?.(), T || t.s7());
     } else
         (0, t.mM)(
             async () => {
@@ -283,7 +281,7 @@ function M(e, l) {
                     n.e(895008),
                     n.e(633428),
                 ]).then(n.bind(n, 464319));
-                return (n) => (0, a.jsx)(l, { ...n, clips: e, analyticsLocations: w, onShared: T });
+                return (n) => (0, a.jsx)(l, { ...n, clips: e, analyticsLocations: w, onShared: S });
             },
             { stackingBehavior: "stack", modalKey: i.aU },
         );
