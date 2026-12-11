@@ -10,6 +10,7 @@ let i = {
         "report_to_mod_message",
         "stage_channel",
         "user",
+        "voice_call",
         "widget",
     ]),
     REPORT_TO_MOD: new Set(["report_to_mod_message"]),
