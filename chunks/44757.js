@@ -179,8 +179,13 @@ l.d(
         },
         RL: o,
         cM: p,
-        dS: function (n, e) {
-            return (e[p(n.parent_id, e)] ?? []).filter((e) => a(e.channel.type, n.type));
+        ts: function (n, e) {
+            return n.isCategory()
+                ? e._categories.filter((n) => {
+                      let { channel: e } = n;
+                      return "null" !== e.id;
+                  })
+                : (e[p(n.parent_id, e)] ?? []).filter((e) => a(e.channel.type, n.type));
         },
         vX: function (n, e, l, r) {
             if (n.isCategory()) {

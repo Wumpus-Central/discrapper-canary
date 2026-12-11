@@ -4,8 +4,8 @@ t(582128);
 var i = t(477782),
     a = t(855986),
     d = t(47167),
-    r = t(5180),
-    s = t(769765),
+    s = t(5180),
+    r = t(769765),
     u = t(71393),
     o = t(576705),
     c = t(994500),
@@ -22,15 +22,15 @@ let x = [];
 function j(l) {
     return "null" === l.id ? null : l;
 }
-function _(l, e) {
+function D(l, e) {
     return (
         l.length === e.length &&
         l.every((l, t) => l.id === e[t].id && l.label === e[t].label && l.disabled === e[t].disabled)
     );
 }
-var D = t(466152);
+var _ = t(466152);
 function I(l, e) {
-    (0, D.A)(l.guildId, l.channel, e.targetParentId, e.updates);
+    (0, _.A)(l.guildId, l.channel, e.targetParentId, e.updates);
 }
 function L(l) {
     let e = (function (l) {
@@ -39,11 +39,11 @@ function L(l) {
                 listGuildId: t,
                 categories: n,
                 listChannel: i,
-                isBlocked: D,
+                isBlocked: _,
                 guild: I,
             } = (function (l) {
                 let e = (0, a.bG)([g.A], () => g.A.getGuildId()),
-                    t = (0, r.ai)(e),
+                    t = (0, s.ai)(e),
                     n = t ? e : l.getGuildId(),
                     {
                         categories: i,
@@ -51,9 +51,9 @@ function L(l) {
                         isBlocked: c,
                         guild: h,
                     } = (0, a.cf)(
-                        [s.A, u.A, o.A, b.Ay],
+                        [r.A, u.A, o.A, b.Ay],
                         () => ({
-                            categories: s.A.getCategories(n),
+                            categories: r.A.getCategories(n),
                             listChannel: (0, v.A)(n, l.id) ?? l,
                             isBlocked: null != (0, m.A)(l, n),
                             guild: u.A.getGuild(n),
@@ -64,15 +64,10 @@ function L(l) {
             })(l),
             L = i.isCategory(),
             M = (0, f.cM)(i.parent_id, n),
-            P = i.isCategory()
-                ? n._categories.filter((l) => {
-                      let { channel: e } = l;
-                      return "null" !== e.id;
-                  })
-                : (0, f.dS)(i, n),
+            P = (0, f.ts)(i, n),
             k = P.length > 1 ? { first: P[0], last: P[P.length - 1] } : null,
-            y = (0, a.bG)(
-                [s.A, u.A, o.A, h.default, c.A],
+            X = (0, a.bG)(
+                [r.A, u.A, o.A, h.default, c.A],
                 () =>
                     L
                         ? x
@@ -91,22 +86,22 @@ function L(l) {
                                   };
                               }),
                 [n, L, M, e, I],
-                _,
+                D,
             );
-        if (__OVERLAY__ || (!e && i.isThread()) || null == t || D || (!y.some((l) => !l.disabled) && null == k))
+        if (__OVERLAY__ || (!e && i.isThread()) || null == t || _ || (!X.some((l) => !l.disabled) && null == k))
             return null;
-        let C = L || "null" === M;
+        let y = L || "null" === M;
         return {
             label: p.intl.string(p.t.A95Fzm),
             guildId: t,
             channel: i,
             isFavorites: e,
-            destinations: y,
+            destinations: X,
             placements:
                 null != k
                     ? {
-                          firstLabel: p.intl.string(C ? p.t.IMqgs9 : p.t.Q9TKt6),
-                          lastLabel: p.intl.string(C ? p.t["8fQe3x"] : p.t["/Pkxmw"]),
+                          firstLabel: p.intl.string(y ? p.t.IMqgs9 : p.t.Q9TKt6),
+                          lastLabel: p.intl.string(y ? p.t["8fQe3x"] : p.t["/Pkxmw"]),
                           isFirst: k.first.channel.id === i.id,
                           isLast: k.last.channel.id === i.id,
                       }
@@ -121,7 +116,7 @@ function L(l) {
     })(l);
     if (null == e) return null;
     let t = e.destinations.find((l) => "null" === l.id),
-        D = e.destinations.filter((l) => "null" !== l.id),
+        _ = e.destinations.filter((l) => "null" !== l.id),
         L = e.destinations.some((l) => !l.disabled),
         { placements: M } = e;
     return (0, n.jsxs)(i.Dr, {
@@ -130,7 +125,7 @@ function L(l) {
         children: [
             (0, n.jsx)(i.rX, {
                 children:
-                    L && D.length > 0
+                    L && _.length > 0
                         ? (0, n.jsxs)(i.Dr, {
                               id: "move-to-category",
                               label: p.intl.string(p.t.RZY2fr),
@@ -146,7 +141,7 @@ function L(l) {
                                         })
                                       : null,
                                   (0, n.jsx)(i.rX, {
-                                      children: D.map((l) =>
+                                      children: _.map((l) =>
                                           (0, n.jsx)(
                                               i.Dr,
                                               {
