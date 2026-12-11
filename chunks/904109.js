@@ -64,10 +64,10 @@ function I() {
     return (0, n.jsx)("div", { className: _.kL, children: N.map((e, t) => (0, n.jsx)(A, { rank: t + 1, row: e }, t)) });
 }
 var C = l(562073),
-    E = l(77593),
-    S = l(404938),
+    S = l(77593),
+    E = l(404938),
     k = l(192308),
-    T = l(51052),
+    T = l(6486),
     w = l(338532),
     R = l(925440),
     D = l(146587),
@@ -254,7 +254,7 @@ function O(e) {
                 (function (e) {
                     let { widget: t, Edit: l, onCommit: i } = e,
                         s = (e) =>
-                            (0, n.jsx)(S.a, {
+                            (0, n.jsx)(E.a, {
                                 title: t.default_title ?? void 0,
                                 actions: [],
                                 ...e,
@@ -312,7 +312,7 @@ function O(e) {
                   }),
             (0, n.jsx)("div", {
                 className: M.rf,
-                children: (0, n.jsxs)(E.m, {
+                children: (0, n.jsxs)(S.m, {
                     guildId: t,
                     widget: l,
                     loadId: "view" === s ? m : void 0,
