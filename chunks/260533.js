@@ -86,6 +86,7 @@ n.d(
                               analyticsLocations: S,
                               sounds: R,
                               onUpsellOpen: I.Ru,
+                              inNitroLockedSection: !0,
                           }),
                       ],
                   });

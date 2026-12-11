@@ -23,9 +23,16 @@ var i = n(477900),
     O = n(146587),
     R = n(948611);
 function y(e) {
-    let { sound: t, disabled: n, setIsChildTooltipShowing: a, previewSound: l, analyticsLocations: o } = e,
-        { emojiId: A, emojiName: f } = t,
-        { text: h, icon: I } = (function (e) {
+    let {
+            sound: t,
+            disabled: n,
+            inNitroLockedSection: a,
+            setIsChildTooltipShowing: l,
+            previewSound: o,
+            analyticsLocations: A,
+        } = e,
+        { emojiId: f, emojiName: h } = t,
+        { text: I, icon: p } = (function (e) {
             switch (e) {
                 case T.p.FAVORITE:
                     return {
@@ -41,38 +48,38 @@ function y(e) {
                     return { text: null, icon: null };
             }
         })(t.type),
-        p = r.useCallback(() => {
-            a(!0);
-        }, [a]),
         m = r.useCallback(() => {
-            a(!1);
-        }, [a]),
-        g = (0, i.jsx)("div", {
-            onMouseEnter: p,
-            onMouseLeave: m,
-            children: (0, i.jsx)(N.PI, { sound: t, previewSound: l, analyticsLocations: o }),
-        }),
+            l(!0);
+        }, [l]),
+        g = r.useCallback(() => {
+            l(!1);
+        }, [l]),
         S = (0, i.jsx)("div", {
-            onMouseEnter: null != I ? p : void 0,
-            onMouseLeave: null != I ? m : void 0,
+            onMouseEnter: m,
+            onMouseLeave: g,
+            children: (0, i.jsx)(N.PI, { sound: t, previewSound: o, analyticsLocations: A }),
+        }),
+        C = (0, i.jsx)("div", {
+            onMouseEnter: null != p ? m : void 0,
+            onMouseLeave: null != p ? g : void 0,
             children: (0, i.jsx)(u.m, {
-                text: h,
+                text: I,
                 position: "top",
-                children: (0, i.jsx)("div", { className: R.Wo, children: I }),
+                children: (0, i.jsx)("div", { className: R.Wo, children: p }),
             }),
         });
-    return n
+    return n && !a
         ? (0, i.jsxs)(i.Fragment, {
               children: [
                   (0, i.jsx)("div", { className: R.LQ }),
                   (0, i.jsx)(_.LockIcon, {
                       size: "refresh_sm",
                       color: "currentColor",
-                      className: s()(R.C4, R.hz, R.B3, { [R.hn]: null != A || null != f }),
+                      className: s()(R.C4, R.hz, R.B3, { [R.hn]: null != f || null != h }),
                   }),
                   (0, i.jsx)("div", {
                       className: R.d7,
-                      children: (0, i.jsxs)("div", { className: R.O5, children: [g, S] }),
+                      children: (0, i.jsxs)("div", { className: R.O5, children: [S, C] }),
                   }),
               ],
           })
@@ -82,7 +89,17 @@ function y(e) {
                   (0, i.jsx)("div", { className: R.LQ }),
                   (0, i.jsxs)("div", {
                       className: R.O5,
-                      children: [g, (0, i.jsx)(E.PlayIcon, { size: "xs", color: "currentColor", className: R.C4 }), S],
+                      children: [
+                          S,
+                          n
+                              ? (0, i.jsx)(_.LockIcon, {
+                                    size: "xs",
+                                    color: "currentColor",
+                                    className: s()(R.C4, R.hz),
+                                })
+                              : (0, i.jsx)(E.PlayIcon, { size: "xs", color: "currentColor", className: R.C4 }),
+                          C,
+                      ],
                   }),
               ],
           });
@@ -101,68 +118,70 @@ n.d(
                     onMouseEnter: _,
                     openUpsellForSound: E,
                     analyticsLocations: T,
-                    ref: N,
+                    inNitroLockedSection: N = !1,
+                    ref: L,
                 } = e,
-                { emojiId: L, emojiName: b } = t,
-                D = (0, m._9)(t),
-                v = (0, o.bG)([p.default], () => p.default.getCurrentUser()),
+                { emojiId: b, emojiName: D } = t,
+                v = (0, m._9)(t),
+                P = (0, o.bG)([p.default], () => p.default.getCurrentUser()),
                 {
-                    playSoundboardSound: P,
-                    previewSound: M,
-                    isPlayingSound: U,
+                    playSoundboardSound: M,
+                    previewSound: U,
+                    isPlayingSound: w,
                 } = (0, S.A)(
                     t,
                     n?.id ?? null,
                     I.dG.getSetting()?.volume ?? 100,
                     n?.isVocal() ? C.a.VOICE : C.a.DEFAULT,
                 ),
-                w = r.useRef(null),
-                G = `sound-${t.soundId}`,
-                x = (0, l.rm)(G),
-                k = r.useMemo(() => ({ ...x, id: G, role: "button" }), [x, G]),
-                F = null != L || null != b,
-                B = !(0, g.Ir)(v, t, n, !1),
-                [V, H] = r.useState(!1),
-                j = r.useCallback(
+                G = r.useRef(null),
+                x = `sound-${t.soundId}`,
+                k = (0, l.rm)(x),
+                F = r.useMemo(() => ({ ...k, id: x, role: "button" }), [k, x]),
+                B = null != b || null != D,
+                V = !(0, g.Ir)(P, t, n, !1),
+                [H, j] = r.useState(!1),
+                W = r.useCallback(
                     (e) => {
-                        B ? E?.(e) : P(T);
+                        V ? E?.(e) : M(T);
                     },
-                    [B, E, P, T],
+                    [V, E, M, T],
                 );
             return (0, i.jsx)("li", {
-                ref: N,
+                ref: L,
                 className: s()(R.H, a),
                 onMouseEnter: _,
                 children: (0, i.jsx)(u.m, {
-                    text: D,
+                    text: v,
                     position: "top",
-                    shouldShow: !V,
+                    shouldShow: !H,
                     delay: 500,
                     children: (0, i.jsxs)(A.s, {
-                        buttonProps: k,
-                        "aria-label": O.intl.formatToPlainString(O.t.tuMUJ2, { emojiName: b, soundName: D }),
-                        className: s()(R.aG, R.CS, { [R.he]: U, [R.wT]: c, [R.fx]: !c }, d),
-                        onClick: j,
+                        buttonProps: F,
+                        "aria-label": O.intl.formatToPlainString(O.t.tuMUJ2, { emojiName: D, soundName: v }),
+                        className: s()(R.aG, R.CS, { [R.he]: w, [R.wT]: c, [R.fx]: !c }, d),
+                        onClick: W,
                         children: [
                             (0, i.jsxs)("div", {
-                                className: s()(R.KM, { [R.hn]: F }),
+                                className: s()(R.KM, { [R.hn]: B }),
                                 "aria-hidden": !0,
-                                ref: w,
+                                ref: G,
                                 children: [
-                                    F && (0, i.jsx)(h.A, { emojiId: L, emojiName: b, className: R.Zg }),
+                                    B && (0, i.jsx)(h.A, { emojiId: b, emojiName: D, className: R.Zg }),
                                     (0, i.jsx)(f.E, {
                                         variant: "body-xs/medium",
                                         color: c ? "text-default" : "text-muted",
-                                        className: s()(R.TW, { [R.hn]: F }),
-                                        children: D,
+                                        className: s()(R.TW, { [R.hn]: B }),
+                                        children: v,
                                     }),
                                 ],
                             }),
                             (0, i.jsx)(y, {
                                 sound: t,
-                                disabled: B,
-                                setIsChildTooltipShowing: H,
-                                previewSound: M,
+                                disabled: V,
+                                inNitroLockedSection: N,
+                                setIsChildTooltipShowing: j,
+                                previewSound: U,
                                 analyticsLocations: T,
                             }),
                         ],

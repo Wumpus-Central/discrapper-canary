@@ -5,7 +5,8 @@ e.exports = {
     aL: "rowIcon_g-OkTl",
     xZ: "rowLabel_g-OkTl",
     qn: "rowDetail_g-OkTl",
-    _V: "rowBadge_g-OkTl",
+    mA: "rowEnd_g-OkTl",
     Ji: "rowKind_g-OkTl",
+    mr: "rowPrivate_g-OkTl",
     W0: "settings_g-OkTl",
 };

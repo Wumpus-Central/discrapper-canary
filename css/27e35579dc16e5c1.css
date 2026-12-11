@@ -223,18 +223,24 @@
     text-align: end
 }
 
-.rowBadge_g-OkTl,
+.rowEnd_g-OkTl,
 .rowKind_g-OkTl {
     flex-shrink: 0
 }
 
-.rowBadge_g-OkTl {
-    display: flex;
+.rowEnd_g-OkTl {
+    align-items: center;
+    gap: var(--space-12);
     margin-inline-start: auto
 }
 
+.rowEnd_g-OkTl,
+.rowPrivate_g-OkTl,
 .settings_g-OkTl {
-    display: flex;
+    display: flex
+}
+
+.settings_g-OkTl {
     flex-direction: column;
     gap: var(--space-16);
     min-width: 0
@@ -469,4 +475,4 @@
     }
 }
 
-/*# sourceMappingURL=e7b7631242a38d79.css.map*/
+/*# sourceMappingURL=27e35579dc16e5c1.css.map*/

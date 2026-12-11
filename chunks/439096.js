@@ -11,11 +11,18 @@ n.d(
     {},
     {
         A: function (e) {
-            let { channel: t, isInteractive: n, analyticsLocations: c, sounds: u, onUpsellOpen: _ } = e,
-                E = (0, s.GV)(),
-                A = (0, a.A)(E);
+            let {
+                    channel: t,
+                    isInteractive: n,
+                    analyticsLocations: c,
+                    sounds: u,
+                    onUpsellOpen: _,
+                    inNitroLockedSection: E = !1,
+                } = e,
+                A = (0, s.GV)(),
+                f = (0, a.A)(A);
             return (0, i.jsx)(r.hD, {
-                navigator: A,
+                navigator: f,
                 children: (0, i.jsx)(r.PR, {
                     children: (e) => {
                         let { ref: r, ...a } = e;
@@ -31,6 +38,7 @@ n.d(
                                         interactive: n,
                                         analyticsLocations: [...c, e.analyticsLocationSection],
                                         sound: e,
+                                        inNitroLockedSection: E,
                                         openUpsellForSound: () => {
                                             (_?.(), (0, l.p)(c));
                                         },

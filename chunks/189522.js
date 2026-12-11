@@ -9,9 +9,9 @@ var n = t(477900),
     o = t(289873),
     d = t(761508),
     m = t(234103),
-    f = t(534514),
+    p = t(534514),
     h = t(20742),
-    p = t(43990),
+    f = t(43990),
     v = t(596556),
     g = t(536593);
 let j = new Set();
@@ -42,7 +42,7 @@ var P = t(331322),
     L = t(843313);
 function O(e) {
     let { linkedApps: l, onOpenSettings: t, removals: i, onUndoRemove: a, disabled: s } = e,
-        { callers: r, targets: u, projects: o, names: d, saved: m, setBuild: f, remove: h } = l;
+        { callers: r, targets: u, projects: o, names: d, saved: m, setBuild: p, remove: h } = l;
     return (0, n.jsx)("div", {
         className: L.Mf,
         children: (0, n.jsxs)(P.B, {
@@ -72,7 +72,7 @@ function O(e) {
                                           name: d[e.project_id],
                                           removing: i.has(e.project_id),
                                           disabled: s,
-                                          onBuildChange: (l) => f(e.project_id, l),
+                                          onBuildChange: (l) => p(e.project_id, l),
                                           onRemove: () => h(e.project_id),
                                           onUndoRemove: () => a(e.project_id),
                                       },
@@ -137,7 +137,7 @@ function W(e) {
             disabled: o,
             onBuildChange: d,
             onRemove: m,
-            onUndoRemove: f,
+            onUndoRemove: p,
         } = e,
         h = i.useRef(null),
         v = w.intl.formatToPlainString(C.default.bzMlmh, { name: t.caller }),
@@ -160,12 +160,12 @@ function W(e) {
                         }),
                     }),
                     u
-                        ? (0, n.jsx)(p.$, {
+                        ? (0, n.jsx)(f.$, {
                               size: "sm",
                               variant: "secondary",
                               text: w.intl.string(w.t.KyUKhT),
                               disabled: o,
-                              onClick: f,
+                              onClick: p,
                           })
                         : (0, n.jsx)(E.Y, {
                               targetElementRef: h,
@@ -294,7 +294,7 @@ function U(e) {
                         }),
                     }),
                     d
-                        ? (0, n.jsx)(p.$, {
+                        ? (0, n.jsx)(f.$, {
                               size: "sm",
                               variant: "secondary",
                               text: w.intl.formatToPlainString(C.default.DfBXSF, { target: t.target }),
@@ -406,9 +406,9 @@ var es = t(616334),
     ed = t(103557),
     em = t(946274);
 t(951178);
-var ef = t(535466),
+var ep = t(535466),
     eh = t(154600);
-function ep(e) {
+function ef(e) {
     let { iconURL: l, disabled: t, onChange: a, onError: r } = e,
         u = i.useRef(null),
         c = null == l;
@@ -442,8 +442,8 @@ function ep(e) {
                 ref: u,
                 className: eh.Fg,
                 multiple: !1,
-                filters: [{ name: w.intl.string(w.t["Sp2NF+"]), extensions: ef.En }],
-                maxFileSizeBytes: ef.Q0,
+                filters: [{ name: w.intl.string(w.t["Sp2NF+"]), extensions: ep.En }],
+                maxFileSizeBytes: ep.Q0,
                 onChange: (e) => {
                     (r(null), a(e));
                 },
@@ -474,9 +474,9 @@ function eg(e) {
             onNameChange: o,
             description: d,
             onDescriptionChange: m,
-            disabled: f = !1,
+            disabled: p = !1,
         } = e,
-        [h, p] = i.useState(null),
+        [h, f] = i.useState(null),
         { rowRef: v, fieldRef: g } =
             ((l = i.useRef(null)),
             (t = i.useRef(null)),
@@ -499,7 +499,7 @@ function eg(e) {
                         ref: v,
                         className: eh.S7,
                         children: [
-                            (0, n.jsx)(ep, { iconURL: a, disabled: f, onChange: s, onError: p }),
+                            (0, n.jsx)(ef, { iconURL: a, disabled: p, onChange: s, onError: f }),
                             (0, n.jsx)("div", {
                                 ref: g,
                                 className: eh.yD,
@@ -509,7 +509,7 @@ function eg(e) {
                                     onChange: o,
                                     error: u,
                                     maxLength: 128,
-                                    disabled: f,
+                                    disabled: p,
                                     fullWidth: !0,
                                 }),
                             }),
@@ -531,7 +531,7 @@ function eg(e) {
                 value: d,
                 onChange: m,
                 maxLength: 400,
-                disabled: f,
+                disabled: p,
             }),
         ],
     });
@@ -684,7 +684,7 @@ function eD(e) {
         role: "group",
         "aria-labelledby": a,
         className: eW.uW,
-        children: [(0, n.jsx)(f.D, { id: a, variant: "body-sm/medium", color: "text-subtle", children: l }), t],
+        children: [(0, n.jsx)(p.D, { id: a, variant: "body-sm/medium", color: "text-subtle", children: l }), t],
     });
 }
 function eU(e) {
@@ -695,8 +695,8 @@ function eU(e) {
         c,
         o,
         d,
-        { project: m, rows: f } = e,
-        { viewRows: h, includes: p } =
+        { project: m, rows: p } = e,
+        { viewRows: h, includes: f } =
             ((l = m?.id),
             (t = (0, r.bG)([ew.A], () => (null != l ? ew.A.getPublishStatus(l) : null), [l])),
             (a = t?.views ?? null),
@@ -722,7 +722,11 @@ function eU(e) {
                         channelName: (e) => c[e],
                         buildAppChannels: t.previewAppChannels,
                     });
-                    return (0, eP.zw)(e, a.views, a.mounts.appChannels).map((e) => ({ ...e, createsChannel: !1 }));
+                    return (0, eP.zw)(e, a.views, a.mounts.appChannels).map((e) => ({
+                        ...e,
+                        createsChannel: !1,
+                        appChannels: e.appChannels.map((e) => ({ ...e, creates: !1 })),
+                    }));
                 }, [m, t, a, c]))),
             {
                 viewRows: o ?? [],
@@ -732,13 +736,13 @@ function eU(e) {
                     return d ? (0, eO.Ig)(e) : e;
                 }, [m, t, d]),
             }),
-        v = h.length > 0 || p.length > 0;
-    return v || null != f
+        v = h.length > 0 || f.length > 0;
+    return v || null != p
         ? (0, n.jsxs)(eD, {
               label: w.intl.string(C.default.UnSVli),
               children: [
-                  (0, n.jsx)(eF, { viewRows: h, includes: p }),
-                  null != f ? (0, n.jsx)("div", { className: s()(eW.Ge, v && eW.$p), children: f }) : null,
+                  (0, n.jsx)(eF, { viewRows: h, includes: f }),
+                  null != p ? (0, n.jsx)("div", { className: s()(eW.Ge, v && eW.$p), children: p }) : null,
               ],
           })
         : null;
@@ -881,9 +885,9 @@ function e1(e) {
                     liveReload: o,
                     name: d,
                     nameError: m,
-                    nameChanged: f,
+                    nameChanged: p,
                     sharingMode: h,
-                    sharingOptions: p,
+                    sharingOptions: f,
                     canChangeSharing: v,
                     supportsVisibility: g,
                     saving: j,
@@ -907,9 +911,9 @@ function e1(e) {
                     let c = null != l && null != t && t !== l.enabled,
                         o = r || l?.error != null,
                         [d, m] = i.useState(0),
-                        f = l?.error != null,
-                        [h, p] = i.useState(f);
-                    h !== f && (p(f), !f || a || r || m((e) => e + 1));
+                        p = l?.error != null,
+                        [h, f] = i.useState(p);
+                    h !== p && (f(p), !p || a || r || m((e) => e + 1));
                     let [v, g] = i.useState(null),
                         j = i.useCallback((e) => {
                             (n(e), u(!1));
@@ -958,12 +962,12 @@ function e1(e) {
                                       activity: void 0 === u.activity ? d.activity : u.activity,
                                       voiceChannel: a || void 0 === u.voiceChannel ? d.voiceChannel : u.voiceChannel,
                                   },
-                        f = null != m && null != d && (m.activity !== d.activity || m.voiceChannel !== d.voiceChannel),
+                        p = null != m && null != d && (m.activity !== d.activity || m.voiceChannel !== d.voiceChannel),
                         h = m?.activity ?? null,
-                        p = m?.voiceChannel ?? null,
+                        f = m?.voiceChannel ?? null,
                         v = i.useCallback(() => {
-                            f && ((0, eN.O)(e, { activity: h, voiceChannel: p }), c(e_));
-                        }, [f, e, h, p]);
+                            p && ((0, eN.O)(e, { activity: h, voiceChannel: f }), c(e_));
+                        }, [p, e, h, f]);
                     if (null == s || 0 === s.views.length || null == o || null == m || null == d)
                         return { placement: null, hasEdit: !1, submit: v };
                     let { views: g } = s,
@@ -978,18 +982,18 @@ function e1(e) {
                             setPinnableInVoice: (e) =>
                                 j("voiceChannel", e && !a ? (0, eP.k5)("voice_channel", o, g) : null),
                         },
-                        hasEdit: f,
+                        hasEdit: p,
                         submit: v,
                     };
                 })(e),
                 B = (0, r.bG)([y.Ay], () => y.Ay.getProject(e), [e]),
                 z = i.useMemo(
                     () =>
-                        p.map((e) => {
+                        f.map((e) => {
                             let { value: l, label: t } = e;
                             return { id: l, value: l, label: t };
                         }),
-                    [p],
+                    [f],
                 ),
                 G = g && !R,
                 L = G || null != T.checked,
@@ -1075,7 +1079,7 @@ function e1(e) {
                 fields: O,
                 canSave: x || (!t && (T.hasEdit || M.hasEdit)),
                 saving: j || T.saving,
-                nameChanged: f,
+                nameChanged: p,
                 saveErrors: D,
                 submit: $,
             };
@@ -1085,9 +1089,9 @@ function e1(e) {
                 [a, s] = i.useState(A),
                 [u, c] = i.useState(k),
                 [o, d] = i.useState(N),
-                [m, f] = i.useState(!1),
-                [h, p] = i.useState(!1);
-            t !== e && (n(e), s(A), c(k), d(N), f(!1), p(!1));
+                [m, p] = i.useState(!1),
+                [h, f] = i.useState(!1);
+            t !== e && (n(e), s(A), c(k), d(N), p(!1), f(!1));
             let v = (0, r.bG)([y.Ay], () => y.Ay.getProject(e)?.guild_id ?? null, [e]);
             i.useEffect(() => {
                 l && null != v && "unattempted" === y.Ay.getGuildProjectsFetchState(v) && (0, x.EY)(v);
@@ -1170,28 +1174,28 @@ function e1(e) {
                 ),
                 _ = i.useCallback(
                     async (l, t) => {
-                        (f(!1), p(!1));
+                        (p(!1), f(!1));
                         try {
                             await (0, S.Ol)(e, l, { build: t });
                         } catch {
-                            return (g.current === e && f(!0), !1);
+                            return (g.current === e && p(!0), !1);
                         }
                         return (
                             g.current !== e ||
-                            (p(!0), s((e) => e.map((e) => (e.project_id === l ? { ...e, build: t } : e))), !0)
+                            (f(!0), s((e) => e.map((e) => (e.project_id === l ? { ...e, build: t } : e))), !0)
                         );
                     },
                     [e],
                 ),
                 I = i.useCallback(
                     async (l) => {
-                        (f(!1), p(!1));
+                        (p(!1), f(!1));
                         try {
                             await (0, S.pc)(e, l);
                         } catch {
-                            return (g.current === e && f(!0), !1);
+                            return (g.current === e && p(!0), !1);
                         }
-                        return g.current !== e || (p(!0), s((e) => e.filter((e) => e.project_id !== l)), !0);
+                        return g.current !== e || (f(!0), s((e) => e.filter((e) => e.project_id !== l)), !0);
                     },
                     [e],
                 );
@@ -1215,13 +1219,13 @@ function e1(e) {
                 [a, s] = i.useState(j),
                 [r, u] = i.useState(!1),
                 [c, o] = i.useState({}),
-                { callers: d, setBuild: m, remove: f } = e,
+                { callers: d, setBuild: m, remove: p } = e,
                 h = d.flatMap((e) => {
                     let { project_id: l, build: n } = e,
                         i = t[l];
                     return a.has(l) || null == i || i === n ? [] : [{ id: l, build: i }];
                 }),
-                p = d
+                f = d
                     .filter((e) => {
                         let { project_id: l } = e;
                         return a.has(l);
@@ -1230,13 +1234,13 @@ function e1(e) {
                         let { project_id: l } = e;
                         return l;
                     }),
-                v = l && (h.length > 0 || p.length > 0),
+                v = l && (h.length > 0 || f.length > 0),
                 x = Object.fromEntries([
                     ...h.map((e) => {
                         let { id: l, build: t } = e;
                         return [l, t];
                     }),
-                    ...p.map((e) => [e, "remove"]),
+                    ...f.map((e) => [e, "remove"]),
                 ]),
                 y = Object.entries(c).some((e) => {
                     let [l, t] = e;
@@ -1292,7 +1296,7 @@ function e1(e) {
                             l.map((l) => {
                                 let [t, n] = l;
                                 return (async function (l, t) {
-                                    let n = "remove" === t ? f(l) : m(l, t),
+                                    let n = "remove" === t ? p(l) : m(l, t),
                                         i = await (0, g.W)(n);
                                     return i.answered
                                         ? (i.value && e(l, t), i.value)
@@ -1375,17 +1379,17 @@ function e1(e) {
                         };
                     });
                 }, [t, n, c, o]),
-                [m, f] = i.useState(null),
-                [h, p] = i.useState(!1),
+                [m, p] = i.useState(null),
+                [h, f] = i.useState(!1),
                 v = i.useCallback(
                     async (l, t) => {
-                        (f(l), p(!1));
+                        (p(l), f(!1));
                         try {
                             await (0, x.tp)(e, t ? { allow: l } : { deny: l });
                         } catch {
-                            p(!0);
+                            f(!0);
                         } finally {
-                            f(null);
+                            p(null);
                         }
                     },
                     [e],
@@ -1394,7 +1398,7 @@ function e1(e) {
                 ? { settings: d, serverName: s, canChange: u, changing: m, failed: h, setAllowed: v }
                 : null;
         })(l),
-        ef = (function (e, l) {
+        ep = (function (e, l) {
             let t = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                 [n, a] = i.useState({}),
                 [s, r] = i.useState(!1),
@@ -1412,7 +1416,7 @@ function e1(e) {
                     [n, l],
                 ),
                 m = l?.settings,
-                f = i.useCallback(
+                p = i.useCallback(
                     (e, l) => {
                         let t = m?.find((l) => l.permission === e)?.allowed;
                         (a((n) => {
@@ -1435,11 +1439,11 @@ function e1(e) {
                                   }),
                                   changing: s || t ? (d[0]?.permission ?? "saving") : l.changing,
                                   failed: u || l.failed,
-                                  setAllowed: f,
+                                  setAllowed: p,
                               },
-                    [d, n, u, t, l, s, f],
+                    [d, n, u, t, l, s, p],
                 ),
-                p = i.useCallback(async () => {
+                f = i.useCallback(async () => {
                     if (0 === d.length) return !0;
                     let l = (e) =>
                         d
@@ -1465,10 +1469,10 @@ function e1(e) {
                         r(!1);
                     }
                 }, [d, n, e]);
-            return { view: h, hasEdits: d.length > 0, saving: s, submit: p };
+            return { view: h, hasEdits: d.length > 0, saving: s, submit: f };
         })(l, em, U),
-        eh = ef.view,
-        [ep, ev] = i.useState(null);
+        eh = ep.view,
+        [ef, ev] = i.useState(null);
     return (0, n.jsx)(et.A, {
         projectId: l,
         scopeKeys: E,
@@ -1486,13 +1490,13 @@ function e1(e) {
                 e.loaded && e.valueCount > 0 && t.push("app"),
                 e.secretCount > 0 && t.push("secrets"),
                 (eo.callers.length > 0 || eo.targets.length > 0) && t.push("linked"));
-            let i = [ep, a].find((e) => null != e && t.includes(e)) ?? t[0],
+            let i = [ef, a].find((e) => null != e && t.includes(e)) ?? t[0],
                 r = e.isScoped,
-                v = U || (W && ec.saving) || e.saving || ef.saving || ed.saving,
+                v = U || (W && ec.saving) || e.saving || ep.saving || ed.saving,
                 g = {
                     appCanSave: e.canSave,
                     projectCanSave: !r && W && ec.canSave,
-                    permissionsCanSave: !r && ef.hasEdits,
+                    permissionsCanSave: !r && ep.hasEdits,
                     linkedCanSave: !r && ed.hasEdits,
                 },
                 j = (function (e) {
@@ -1599,7 +1603,7 @@ function e1(e) {
                                 appInvalid: e.invalid,
                                 submitApp: e.submit,
                                 submitProject: r || !W ? null : ec.submit,
-                                submitPermissions: r ? null : ef.submit,
+                                submitPermissions: r ? null : ep.submit,
                                 submitLinked: r ? null : ed.submit,
                             });
                         } catch (e) {
@@ -1629,7 +1633,7 @@ function e1(e) {
                                             (0, n.jsxs)("div", {
                                                 className: eH.DD,
                                                 children: [
-                                                    (0, n.jsx)(f.D, {
+                                                    (0, n.jsx)(p.D, {
                                                         variant: "heading-lg/medium",
                                                         color: "text-strong",
                                                         children: A,
@@ -1685,14 +1689,14 @@ function e1(e) {
                                             (0, n.jsxs)("div", {
                                                 className: r ? eH.o1 : eH.Xu,
                                                 children: [
-                                                    (0, n.jsx)(p.$, {
+                                                    (0, n.jsx)(f.$, {
                                                         text: w.intl.string(r ? w.t["ETE/oC"] : w.t.cpT0Cq),
                                                         variant: "secondary",
                                                         onClick: z,
                                                         disabled: v,
                                                         fullWidth: !r,
                                                     }),
-                                                    (0, n.jsx)(p.$, {
+                                                    (0, n.jsx)(f.$, {
                                                         text: w.intl.string(r ? C.default.A7dQd9 : w.t["R3BPH+"]),
                                                         variant: "primary",
                                                         type: "submit",

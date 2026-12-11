@@ -1,0 +1,19 @@
+.row_aRc7Se {
+    align-items: center;
+    background-color: var(--background-surface-highest);
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--space-6);
+    max-width: 100%;
+    padding: var(--space-6)
+}
+
+.emojiRow_aRc7Se {
+    display: flex;
+    flex: 0 0 auto;
+    gap: var(--space-4)
+}
+
+/*# sourceMappingURL=7d6ddb88cdca26c8.css.map*/
