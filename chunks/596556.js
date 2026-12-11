@@ -29,8 +29,8 @@ var r = n(158390),
     E = n(223347),
     T = n(378749),
     m = n(392739),
-    C = n(463660),
-    S = n(260498),
+    S = n(463660),
+    C = n(260498),
     y = n(51906),
     A = n(233470),
     R = n(962998),
@@ -202,7 +202,7 @@ let W = {
         ...f.U,
         ...g.jn,
         ...E.p,
-        ...C.VY,
+        ...S.VY,
         ...R.qy,
         ...O.Wh,
         ...N.Rd,
@@ -224,11 +224,11 @@ let W = {
         },
         ...u.Un,
         ..._.d5,
-        ...C.uk,
+        ...S.uk,
         ...{
             project_named(e, t) {
                 let { projectId: n } = t,
-                    r = S.Ay.getProject(n);
+                    r = C.Ay.getProject(n);
                 (null != r &&
                     null != e.name &&
                     s.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: { ...r, name: e.name } }),
@@ -373,7 +373,7 @@ function en(e) {
                                             (n.turnReleaseSupported = !0 === r.turn_released),
                                             n.backoff.succeed(),
                                             !0 === r.heartbeat && n.heartbeat.start(),
-                                            eT.has(t) ? eC(n) : eS(n));
+                                            eT.has(t) ? eS(n) : eC(n));
                                         return;
                                     case "preview_bot_ready":
                                         (s.h.dispatch({ type: "CONJURE_PREVIEW_BOT_READY", projectId: t }),
@@ -453,34 +453,35 @@ function en(e) {
                                             }));
                                         return;
                                     case "step": {
-                                        !(function (e, t) {
-                                            let { projectId: n } = t;
-                                            if (("error" === e.kind && (0, R.Nc)(n), "turn_result" === e.kind)) {
-                                                ((0, v.hV)(n, e),
+                                        !(function (e, t, n) {
+                                            let { projectId: r } = t;
+                                            if (("error" === e.kind && (0, R.Nc)(r), "turn_result" === e.kind)) {
+                                                ((0, v.hV)(r, e),
                                                     "deployed" === e.result &&
                                                         s.h.dispatch({
                                                             type: "CONJURE_CHAT_TURN_PATCH",
-                                                            projectId: n,
+                                                            projectId: r,
                                                             turnId: e.turn_id,
                                                             patch: { kind: "plan_implemented" },
                                                         }),
                                                     s.h.dispatch({
                                                         type: "CONJURE_CHAT_TURN_FINISHED",
-                                                        projectId: n,
+                                                        projectId: r,
                                                         turnId: e.turn_id,
                                                         summary: e.summary,
+                                                        awaitsRelease: n && "cancelled" !== e.result,
                                                     }),
-                                                    q.delete(n) &&
+                                                    q.delete(r) &&
                                                         "cancelled" === e.result &&
                                                         s.h.dispatch({
                                                             type: "CONJURE_CHAT_INTERRUPTED",
-                                                            projectId: n,
+                                                            projectId: r,
                                                         }));
                                                 return;
                                             }
-                                            let r = Q[e.kind];
-                                            null != r ? r(e, t) : Object.hasOwn(D, e.kind) && (0, u.OA)(n, e);
-                                        })(r, l);
+                                            let l = Q[e.kind];
+                                            null != l ? l(e, t) : Object.hasOwn(D, e.kind) && (0, u.OA)(r, e);
+                                        })(r, l, n.turnReleaseSupported);
                                         let e = r.turn_id;
                                         if (
                                             ("turn_result" === r.kind &&
@@ -673,16 +674,16 @@ function em(e) {
     (eT.set(e, (eT.get(e) ?? 0) + 1), ed(e));
     let t = G.get(e);
     return (
-        t?.helloSeen === !0 && eC(t),
+        t?.helloSeen === !0 && eS(t),
         () => {
             let t = (eT.get(e) ?? 1) - 1;
             t > 0 ? eT.set(e, t) : eT.delete(e);
             let n = G.get(e);
-            null != n && ((n.lastUsedAt = Date.now()), t <= 0 && eS(n));
+            null != n && ((n.lastUsedAt = Date.now()), t <= 0 && eC(n));
         }
     );
 }
-function eC(e) {
+function eS(e) {
     if (!e.builderAnnounced) {
         e.builderAnnounced = !0;
         try {
@@ -692,7 +693,7 @@ function eC(e) {
         }
     }
 }
-function eS(e) {
+function eC(e) {
     if (e.builderAnnounced && e.builderClosedSupported) {
         e.builderAnnounced = !1;
         try {
@@ -715,7 +716,7 @@ function eA(e) {
 }
 class eR extends l.Ay.Store {
     initialize() {
-        this.waitFor(d.A, p.A, S.Ay, a.default);
+        this.waitFor(d.A, p.A, C.Ay, a.default);
     }
     getConnState(e) {
         return B.get(e) ?? "connecting";
@@ -752,7 +753,7 @@ let eO = new eR(s.h, {
             r = new Set(t.map((e) => e.id)),
             l = !1;
         for (let [e, t] of Array.from(G.entries())) {
-            let s = S.Ay.getProject(e);
+            let s = C.Ay.getProject(e);
             (eo(t, n) ? null != s && s.owner_user_id !== n && r.has(e) : null == s) && ea(e) && (l = !0);
         }
         if (!l) return !1;

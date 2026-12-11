@@ -367,6 +367,18 @@
     white-space: pre-wrap
 }
 
+.actions_7LDgP1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12)
+}
+
+.preview_zDe0nB {
+    max-width: 240px;
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
 .statusRow_o2jgDU {
     align-items: center;
     display: flex;
@@ -1052,4 +1064,4 @@
     }
 }
 
-/*# sourceMappingURL=320940fbb666a5b1.css.map*/
+/*# sourceMappingURL=3f72f439baf9cbea.css.map*/
