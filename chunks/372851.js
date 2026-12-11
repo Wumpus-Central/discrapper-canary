@@ -270,10 +270,10 @@ let e5 = {
         NO_CHARACTER: { availability: e3.u.NO_CHARACTER },
         COMPACT_ASSETS: { compactAssets: !0 },
     },
-    e6 = (0, n(196765).v)(() => ({ isNoCharacter: !1, isCompactAssets: !1 }));
-var e8 = n(858899);
+    e8 = (0, n(196765).v)(() => ({ isNoCharacter: !1, isCompactAssets: !1 }));
+var e6 = n(858899);
 function e7(e, t) {
-    (0, e8.P0)({ text: e, variant: "success" === t ? "success" : "critical" });
+    (0, e6.P0)({ text: e, variant: "success" === t ? "success" : "critical" });
 }
 var e4 = n(718912);
 function e9(e, t, n) {
@@ -282,7 +282,7 @@ function e9(e, t, n) {
         label: t,
         action: () => {
             let e = (function () {
-                let { isNoCharacter: e, isCompactAssets: t } = e6.getState();
+                let { isNoCharacter: e, isCompactAssets: t } = e8.getState();
                 return { ...(e ? e5.NO_CHARACTER : {}), ...(t ? e5.COMPACT_ASSETS : {}) };
             })();
             return (0, e1.D)("qa_menu", { ...e, ...n });
@@ -692,8 +692,8 @@ var tq = n(971217),
     t2 = n(789645),
     t3 = n(775602),
     t5 = n(832248),
-    t6 = n(462887),
-    t8 = n(736653),
+    t8 = n(462887),
+    t6 = n(736653),
     t7 = n(439174),
     t4 = n(270060),
     t9 = n(105909),
@@ -763,7 +763,7 @@ function na() {
         t = (0, t5.A)((e) => e.shouldRenderTenureLevelUp),
         n = (function () {
             let e = nt(),
-                t = (0, t6.M)((0, t8.Ay)());
+                t = (0, t8.M)((0, t6.Ay)());
             if (null == e) return null;
             let n = nn[e],
                 i = ni[e],
@@ -1064,8 +1064,8 @@ var nZ = n(628284),
     n2 = n(129230),
     n3 = n(429707),
     n5 = n(274303),
-    n6 = n(994125),
-    n8 = n(347853),
+    n8 = n(994125),
+    n6 = n(347853),
     n7 = n(573879),
     n4 = n(559117),
     n9 = n(43105),
@@ -1671,8 +1671,8 @@ function iI(e) {
         j = (function (e) {
             let t = (0, c.bG)([eD.default], () => eD.default.getCurrentUser()),
                 n = (0, c.bG)([nY.A], () => nY.A.hidePersonalInformation),
-                l = (0, c.bG)([n0.A], () => (0, t6.M)(n0.A.theme)),
-                { multiAccountUsers: r } = (0, n6.K)(),
+                l = (0, c.bG)([n0.A], () => (0, t8.M)(n0.A.theme)),
+                { multiAccountUsers: r } = (0, n8.K)(),
                 a = r.map((r) => {
                     let a = new n1.A(r),
                         s = a.id === t?.id,
@@ -1738,7 +1738,7 @@ function iI(e) {
                                 });
                             },
                             action: () => {
-                                if ((e?.(), o)) (0, n8.A)();
+                                if ((e?.(), o)) (0, n6.A)();
                                 else {
                                     var n;
                                     (n = a.id) !== t?.id &&
@@ -1761,7 +1761,7 @@ function iI(e) {
                                 id: "manage-accounts",
                                 label: eQ.intl.string(eQ.t.WbFpq4),
                                 action: () => {
-                                    (e?.(), (0, n8.A)());
+                                    (e?.(), (0, n6.A)());
                                 },
                             }),
                         ],
@@ -1932,7 +1932,7 @@ function iI(e) {
             icon: eS.UserCircleIcon,
             label: eQ.intl.string(eQ.t.oMNyYN),
             onClick: () => {
-                (n(), (0, n8.A)());
+                (n(), (0, n6.A)());
             },
             renderSubmenu: (e) => {
                 let { closePopout: t } = e;
@@ -2263,8 +2263,8 @@ function i2(e) {
 }
 var i3 = n(379848),
     i5 = n(626584),
-    i6 = n(757036),
-    i8 = n(531685),
+    i8 = n(757036),
+    i6 = n(531685),
     i7 = n(259065),
     i4 = n(873909),
     i9 = n(78294);
@@ -2273,8 +2273,8 @@ function lt(e) {
     let { markAsDismissed: t, targetElementRef: n, children: r } = e,
         { analyticsLocations: a } = (0, P.Ay)(),
         s = (0, l.useRef)(null),
-        o = (0, c.bG)([i8.A], () => i8.A.isFocused()),
-        u = (0, i6.L)(ne.PremiumTypes.TIER_2),
+        o = (0, c.bG)([i6.A], () => i6.A.isFocused()),
+        u = (0, i8.L)(ne.PremiumTypes.TIER_2),
         d = (0, l.useCallback)(() => {
             t(ic.i.TAKE_ACTION);
             let e = eD.default.getCurrentUser();
@@ -3005,8 +3005,8 @@ function l3(e) {
     });
 }
 var l5 = n(22363),
-    l6 = n(802516),
-    l8 = n(573648),
+    l8 = n(802516),
+    l6 = n(573648),
     l7 = n(128232),
     l4 = n(277657),
     l9 = n(690364),
@@ -3033,14 +3033,14 @@ function ri(e) {
             }
             return [
                 {
-                    text: l8.A.get(ei.fg2.PLAYSTATION).name,
+                    text: l6.A.get(ei.fg2.PLAYSTATION).name,
                     icon: l5.PlaystationNeutralIcon,
                     variant: "secondary",
                     onClick: () => e(ei.fg2.PLAYSTATION),
                 },
                 {
-                    text: l8.A.get(ei.fg2.XBOX).name,
-                    icon: l6.XboxNeutralIcon,
+                    text: l6.A.get(ei.fg2.XBOX).name,
+                    icon: l8.XboxNeutralIcon,
                     variant: "secondary",
                     onClick: () => e(ei.fg2.XBOX),
                 },
@@ -3218,7 +3218,7 @@ function rC(e) {
         }, [a]),
         A = eh.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rA.A)("1796947165562", !0);
+        let e = (0, rA.A)("1796947302329", !0);
         t =
             null != e
                 ? eQ.intl.formatToPlainString(eQ.t.wve4kg, { webBuildOverride: r.id, builtAt: e })

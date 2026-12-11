@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(775602),
     h = n(654107),
     m = n(495867),
-    p = n(994500),
-    f = n(287809),
+    f = n(994500),
+    p = n(287809),
     g = n(174100),
     A = n(972347),
     v = n(626584),
@@ -246,13 +246,13 @@ class M {
                 growth: c,
                 size: r,
             },
-            p = (0, _.W)(t.emoji, !this.getReducedMotion(), 88) ?? n;
-        (null != p &&
+            f = (0, _.W)(t.emoji, !this.getReducedMotion(), 88) ?? n;
+        (null != f &&
             ((m.image = this.canvas.ownerDocument.createElement("img")),
             (m.image.onload = () => {
                 ((m.layer = null), this.wake());
             }),
-            (m.image.src = p)),
+            (m.image.src = f)),
             this.stamps.set(s, m),
             this.wake());
     }
@@ -382,7 +382,7 @@ class M {
                 h = d / 16,
                 m = r.image?.complete && r.image.naturalWidth > 0 ? r.image : (r.fallbackImage ?? r.image);
             if (null != r.point.emoji && (!m?.complete || 0 === m.naturalWidth)) continue;
-            let p = (null == m || m === r.image) && this.canAnimateEmoji(r.point, r.image);
+            let f = (null == m || m === r.image) && this.canAnimateEmoji(r.point, r.image);
             if (((e.globalAlpha = a), null != r.growth)) {
                 let t = (function (e, t, n, i) {
                     if (i || n <= 16) return { x: 0, y: 0, rotation: 0 };
@@ -396,14 +396,14 @@ class M {
                         rotation: (Math.PI / 60) * Math.sin(l + (t / 1e3) * Math.PI * 20) * s,
                     };
                 })(r.point.strokeId, r.growth.elapsed + s - r.growth.receivedAt, d, this.getReducedMotion());
-                p
+                f
                     ? this.drawAvatar(e, r.point, m, { x: u + t.x, y: c + t.y, scale: h, rotation: t.rotation })
                     : (e.save(),
                       e.translate(u + t.x, c + t.y),
                       0 !== t.rotation && e.rotate(t.rotation),
                       this.drawAvatar(e, r.point, m, { x: 0, y: 0, scale: h, animate: !1 }),
                       e.restore());
-            } else if (p) this.drawAvatar(e, r.point, m, { x: u, y: c, scale: h, opacity: a });
+            } else if (f) this.drawAvatar(e, r.point, m, { x: u, y: c, scale: h, opacity: a });
             else {
                 let t = Math.ceil(d / 24),
                     n = d + 2 * t,
@@ -546,19 +546,19 @@ class M {
             h = Math.min(n.rect.width, Math.ceil(Math.max(...a.map((e) => e.x)) + 4)),
             m = Math.min(n.rect.height, Math.ceil(Math.max(...a.map((e) => e.y)) + 4));
         if (h <= c || m <= d) return;
-        let p = Math.min(r, 512 / (h - c), 512 / (m - d)),
-            f = Math.ceil((h - c) * p),
-            g = Math.ceil((m - d) * p);
-        ((this.maskCanvas.width = f), (this.maskCanvas.height = g));
+        let f = Math.min(r, 512 / (h - c), 512 / (m - d)),
+            p = Math.ceil((h - c) * f),
+            g = Math.ceil((m - d) * f);
+        ((this.maskCanvas.width = p), (this.maskCanvas.height = g));
         let A = this.maskCanvas.getContext("2d", { willReadFrequently: !0 });
         if (null == A) return;
-        (A.setTransform(p, 0, 0, p, -c * p, -d * p),
+        (A.setTransform(f, 0, 0, f, -c * f, -d * f),
             (A.fillStyle = "#000000"),
             A.fillRect(c, d, h - c, m - d),
             (A.globalCompositeOperation = "lighten"),
             (A.lineCap = "round"),
             (A.lineJoin = "round"),
-            (A.lineWidth = Math.max(8, 4 / p)));
+            (A.lineWidth = Math.max(8, 4 / f)));
         let v = (e) => {
             let t = Math.round(255 * Math.max(0, Math.min(1, (e - i) / 600)));
             return `rgb(${t}, ${t}, ${t})`;
@@ -586,7 +586,7 @@ class M {
                     ? ((A.fillStyle = v(n.expiresAt)), A.arc(n.x, n.y, A.lineWidth / 2, 0, 2 * Math.PI), A.fill())
                     : A.stroke());
         }
-        let E = A.getImageData(0, 0, f, g);
+        let E = A.getImageData(0, 0, p, g);
         for (let e = 0; e < E.data.length; e += 4)
             ((E.data[e + 3] = E.data[e]), (E.data[e] = E.data[e + 1] = E.data[e + 2] = 255));
         (A.putImageData(E, 0, 0),
@@ -595,7 +595,7 @@ class M {
             e.rect(c, d, h - c, m - d),
             e.clip(),
             (e.globalCompositeOperation = "destination-in"),
-            e.drawImage(this.maskCanvas, c, d, f / p, g / p),
+            e.drawImage(this.maskCanvas, c, d, p / f, g / f),
             e.restore());
     }
     destroy() {
@@ -664,9 +664,9 @@ function B(e) {
         Q = r.useRef(null),
         ee = r.useRef(n),
         et = r.useRef(null),
-        { rtc: en, user: ei } = (0, o.cf)([m.A, f.default], () => ({
+        { rtc: en, user: ei } = (0, o.cf)([m.A, p.default], () => ({
             rtc: m.A.isConnected() ? m.A.getRTCConnection() : null,
-            user: f.default.getCurrentUser(),
+            user: p.default.getCurrentUser(),
         })),
         er = ei?.id,
         el = (0, o.bG)([O.A], () => O.A.getSelectedTool()),
@@ -700,12 +700,12 @@ function B(e) {
                 a = null,
                 o = new Set(),
                 c = () => {
-                    for (let e of o) p.A.isBlockedOrIgnored(e.toString()) && (s?.removeSender(e), o.delete(e));
+                    for (let e of o) f.A.isBlockedOrIgnored(e.toString()) && (s?.removeSender(e), o.delete(e));
                 },
                 h = (e, n) => {
-                    if (null == s || n.streamKey !== t || !(0, g.EG)(t) || p.A.isBlockedOrIgnored(e.toString())) return;
+                    if (null == s || n.streamKey !== t || !(0, g.EG)(t) || f.A.isBlockedOrIgnored(e.toString())) return;
                     o.add(e);
-                    let i = f.default.getUser(e.toString());
+                    let i = p.default.getUser(e.toString());
                     switch (n.kind) {
                         case C.bS.Stamp:
                         case C.bS.StampGrowing:
@@ -731,7 +731,7 @@ function B(e) {
                     }
                 },
                 m = () => {
-                    (p.A.removeChangeListener(c),
+                    (f.A.removeChangeListener(c),
                         a?.off(S, h),
                         s?.destroy(),
                         (s = null),
@@ -749,7 +749,7 @@ function B(e) {
                                 (K.current = s),
                                 (a = e),
                                 (X.current = e),
-                                p.A.addChangeListener(c),
+                                f.A.addChangeListener(c),
                                 e.on(S, h));
                         },
                         onDisconnect: (e) => {
@@ -820,21 +820,21 @@ function B(e) {
         r.useEffect(() => {
             A || eu !== t || null != X.current || (O.A.getActiveStreamKey() === eu && b.current?.retry());
         }, [eu, A, t, en, er, l]));
-    let ep = r.useCallback((e) => {
+    let ef = r.useCallback((e) => {
             X.current?.sendPoint(e) === !0 && O.A.getSession(e.streamKey)?.recordPoint(e);
         }, []),
-        ef = r.useCallback(() => {
+        ep = r.useCallback(() => {
             (null != W.current && (W.current.hidden = !0), null != er && K.current?.hideLocalCursor(BigInt(er)));
             let e = Q.current;
             null == e ||
                 e.point.end ||
-                ((e.point = { ...e.point, sequence: e.point.sequence + 1, end: !0 }), ep(e.point));
-        }, [ep, er]);
+                ((e.point = { ...e.point, sequence: e.point.sequence + 1, end: !0 }), ef(e.point));
+        }, [ef, er]);
     function eg(e, i) {
         let r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
         if (((_.current = { x: e, y: i }), !ec || null == n || null == er || null != $.current)) return;
         let l = K.current?.normalize(e, i);
-        null == l && ef();
+        null == l && ep();
         let s = Q.current,
             a = performance.now(),
             o = {
@@ -872,7 +872,7 @@ function B(e) {
         ) {
             if (!r && null != s && !s.point.end && (a - s.sentAt < 40 || (s.point.x === l.x && s.point.y === l.y)))
                 return;
-            ((Q.current = { point: o, sentAt: a }), ep(o));
+            ((Q.current = { point: o, sentAt: a }), ef(o));
         }
     }
     (r.useLayoutEffect(() => {
@@ -895,22 +895,22 @@ function B(e) {
             ((Z.current = null),
                 null != et.current && (et.current.window.clearInterval(et.current.id), (et.current = null)),
                 (Y.current = null),
-                null != i && ep({ ...i.point, sequence: i.point.sequence + 1, end: !0 }),
+                null != i && ef({ ...i.point, sequence: i.point.sequence + 1, end: !0 }),
                 null != n &&
                     (e
-                        ? ep({
+                        ? ef({
                               ...n.point,
                               sequence: n.point.sequence + 1,
                               kind: C.bS.Stamp,
                               stampSize: k(t ?? performance.now() - n.startedAt),
                               stampElapsed: void 0,
                           })
-                        : n.growing && ep({ ...n.point, sequence: n.point.sequence + 1, end: !0 })));
+                        : n.growing && ef({ ...n.point, sequence: n.point.sequence + 1, end: !0 })));
             let l = i?.pointerId ?? r?.pointerId ?? n?.pointerId,
                 s = B.current;
             null != l && s?.hasPointerCapture(l) && s.releasePointerCapture(l);
         },
-        [ep],
+        [ef],
     );
     function ev(e, t) {
         let n = Y.current;
@@ -968,7 +968,7 @@ function B(e) {
                             : (0, T.cW)(t, { tool: l.tool }));
                 },
                 l = () => {
-                    ((_.current = null), eA(!1, void 0), ef());
+                    ((_.current = null), eA(!1, void 0), ep());
                 },
                 s = (e) => {
                     let t = $.current;
@@ -992,10 +992,10 @@ function B(e) {
                         e.removeEventListener("keydown", n, !0),
                         e.removeEventListener("keyup", n, !0),
                         eA(!1, void 0),
-                        ef());
+                        ep());
                 }
             );
-        }, [ec, eA, ef, t]),
+        }, [ec, eA, ep, t]),
         r.useEffect(() => {
             let e = B.current;
             if (!ec || null == e) return;
@@ -1006,6 +1006,7 @@ function B(e) {
             for (let i of n) e.addEventListener(i, t);
             return () => {
                 for (let i of n) e.removeEventListener(i, t);
+                e.ownerDocument.activeElement === e && e.blur();
             };
         }, [ec]),
         (0, i.jsxs)("div", {
@@ -1015,16 +1016,16 @@ function B(e) {
                 (0, i.jsx)("canvas", {
                     ref: B,
                     hidden: !v,
-                    "aria-hidden": !0,
+                    "aria-hidden": !ec,
+                    "aria-label": q.intl.string(F.default.SdXXOA),
+                    tabIndex: -1,
                     className: s()(P.Ji, { [P.pW]: ec, [P.Lw]: A }),
                     onPointerDown: (e) => {
                         if (
                             !ec ||
                             0 !== e.button ||
-                            null != Y.current ||
-                            null != Z.current ||
-                            null != $.current ||
-                            null == n
+                            (e.currentTarget.focus({ preventScroll: !0 }),
+                            null != Y.current || null != Z.current || null != $.current || null == n)
                         )
                             return;
                         (e.preventDefault(), e.stopPropagation());
@@ -1040,7 +1041,7 @@ function B(e) {
                                     let l = K.current?.normalize(e, i);
                                     null != l &&
                                         J.current.accept(BigInt(er), r) &&
-                                        ep({
+                                        ef({
                                             streamKey: t,
                                             strokeId: r,
                                             sequence: 0,
@@ -1101,7 +1102,7 @@ function B(e) {
                                                 stampElapsed: n,
                                             }),
                                             (e.sentAt = t),
-                                            ep(e.point));
+                                            ef(e.point));
                                     }, 60),
                                 }),
                                 eg(e.clientX, e.clientY));
@@ -1120,7 +1121,7 @@ function B(e) {
                         };
                         (e.currentTarget.setPointerCapture(e.pointerId),
                             (Y.current = { point: l, pointerId: e.pointerId }),
-                            ep(l));
+                            ef(l));
                         let s = e.currentTarget.ownerDocument.defaultView;
                         (null != s &&
                             (et.current = {
@@ -1128,7 +1129,7 @@ function B(e) {
                                 id: s.setInterval(() => {
                                     let e = Y.current;
                                     null != e &&
-                                        ((e.point = { ...e.point, sequence: e.point.sequence + 1 }), ep(e.point));
+                                        ((e.point = { ...e.point, sequence: e.point.sequence + 1 }), ef(e.point));
                                 }, C.Lr),
                             }),
                             eg(e.clientX, e.clientY));
@@ -1137,7 +1138,7 @@ function B(e) {
                         eg(e.clientX, e.clientY);
                     },
                     onPointerLeave: () => {
-                        ((_.current = null), ef());
+                        ((_.current = null), ep());
                     },
                     onPointerMove: (e) => {
                         if (
