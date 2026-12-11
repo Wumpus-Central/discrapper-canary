@@ -1,4 +1,4 @@
-p.exports = {
+r.exports = {
     SW: "popout_d7pfz2",
     Qs: "content_d7pfz2",
     wx: "header_d7pfz2",
@@ -11,6 +11,11 @@ p.exports = {
     xZ: "rowLabel_d7pfz2",
     qn: "rowDetail_d7pfz2",
     Ep: "removedChannelLabel_d7pfz2",
+    QW: "summaryRows_d7pfz2",
+    lW: "summaryRow_d7pfz2",
+    lL: "summaryBullet_d7pfz2",
+    g5: "summaryText_d7pfz2",
+    rD: "summaryLoading_d7pfz2",
     qr: "footer_d7pfz2",
     Ub: "pending_d7pfz2",
 };

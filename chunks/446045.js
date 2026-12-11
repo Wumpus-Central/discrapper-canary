@@ -18099,26 +18099,33 @@ function g8(e) {
         s = (0, e5.Ay)(l, r),
         {
             changes: u,
-            pendingBotPermissions: o,
-            viewPlacement: c,
-            appChannelsLimitCaption: f,
-            removedAppChannelIds: m,
+            summaryItems: o,
+            summaryLoading: c,
+            pendingBotPermissions: f,
+            viewPlacement: m,
+            appChannelsLimitCaption: h,
+            removedAppChannelIds: v,
         } = (0, g0._k)(l),
-        h = u.length > 0,
-        v = u.some((e) => "cant_add" !== e.group) || (s?.state !== "up_to_date" && s?.state !== "auto_synced"),
-        b = a.useId(),
-        j = a.useRef(null);
+        b = o.length > 0 || c,
+        j = u.length > 0,
+        y =
+            o.length > 0 ||
+            u.some((e) => "cant_add" !== e.group) ||
+            (s?.state !== "up_to_date" && s?.state !== "auto_synced"),
+        w = a.useId(),
+        k = `${w}-summary`,
+        A = a.useRef(null);
     ((0, gJ.A)(l),
         a.useEffect(() => {
-            j.current?.focus({ preventScroll: !0 });
+            A.current?.focus({ preventScroll: !0 });
         }, []));
-    let y = s?.status?.publishedAt,
-        w = null == y ? 0 / 0 : Date.parse(y);
+    let C = s?.status?.publishedAt,
+        I = null == C ? 0 / 0 : Date.parse(C);
     return (0, i.jsxs)("div", {
-        ref: j,
+        ref: A,
         className: g3.SW,
         role: "dialog",
-        "aria-labelledby": b,
+        "aria-labelledby": w,
         tabIndex: -1,
         children: [
             (0, i.jsxs)("div", {
@@ -18128,7 +18135,7 @@ function g8(e) {
                         className: g3.wx,
                         children: [
                             (0, i.jsx)(g.D, {
-                                id: b,
+                                id: w,
                                 variant: "heading-md/semibold",
                                 children: eu.intl.string(es.default.XhR1Pu),
                             }),
@@ -18139,42 +18146,95 @@ function g8(e) {
                             }),
                         ],
                     }),
-                    h
-                        ? (0, i.jsx)("div", {
+                    b || j
+                        ? (0, i.jsxs)("div", {
                               className: g3.TN,
-                              children: g5.map((e) => {
-                                  let { group: t, label: n, color: l } = e,
-                                      r = u.filter((e) => e.group === t);
-                                  if (0 === r.length) return null;
-                                  let a = `${b}-${t}`;
-                                  return (0, i.jsxs)(
-                                      "section",
-                                      {
-                                          className: g3.Os,
-                                          "aria-labelledby": a,
-                                          children: [
-                                              (0, i.jsx)(p.E, {
-                                                  id: a,
-                                                  variant: "body-sm/medium",
-                                                  color: l,
-                                                  children: n(),
-                                              }),
-                                              (0, i.jsx)("ul", {
-                                                  className: g3.Ge,
-                                                  children: r.map((e) => (0, i.jsx)(g7, { change: e }, e.key)),
-                                              }),
-                                              "cant_add" === t && null != f
-                                                  ? (0, i.jsx)(p.E, {
-                                                        variant: "body-xs/normal",
-                                                        color: "text-feedback-warning",
-                                                        children: f,
-                                                    })
-                                                  : null,
-                                          ],
-                                      },
-                                      t,
-                                  );
-                              }),
+                              children: [
+                                  b
+                                      ? (0, i.jsxs)("section", {
+                                            className: g3.Os,
+                                            "aria-labelledby": k,
+                                            children: [
+                                                (0, i.jsx)(p.E, {
+                                                    id: k,
+                                                    variant: "body-sm/medium",
+                                                    color: "text-subtle",
+                                                    children: eu.intl.string(es.default.wwaNfN),
+                                                }),
+                                                o.length > 0
+                                                    ? (0, i.jsx)("ul", {
+                                                          className: g3.QW,
+                                                          children: o.map((e, t) =>
+                                                              (0, i.jsxs)(
+                                                                  "li",
+                                                                  {
+                                                                      className: g3.lW,
+                                                                      children: [
+                                                                          (0, i.jsx)("span", {
+                                                                              className: g3.lL,
+                                                                              "aria-hidden": !0,
+                                                                          }),
+                                                                          (0, i.jsx)("div", {
+                                                                              className: g3.g5,
+                                                                              children: (0, i.jsx)(p.E, {
+                                                                                  variant: "body-md/normal",
+                                                                                  color: "text-default",
+                                                                                  children: e,
+                                                                              }),
+                                                                          }),
+                                                                      ],
+                                                                  },
+                                                                  t,
+                                                              ),
+                                                          ),
+                                                      })
+                                                    : (0, i.jsx)("div", {
+                                                          className: g3.rD,
+                                                          role: "status",
+                                                          "aria-live": "polite",
+                                                          children: (0, i.jsx)(p.E, {
+                                                              variant: "body-sm/normal",
+                                                              color: "text-subtle",
+                                                              children: eu.intl.string(es.default.aXnW9Z),
+                                                          }),
+                                                      }),
+                                            ],
+                                        })
+                                      : null,
+                                  g5.map((e) => {
+                                      let { group: t, label: n, color: l } = e,
+                                          r = u.filter((e) => e.group === t);
+                                      if (0 === r.length) return null;
+                                      let a = `${w}-${t}`;
+                                      return (0, i.jsxs)(
+                                          "section",
+                                          {
+                                              className: g3.Os,
+                                              "aria-labelledby": a,
+                                              children: [
+                                                  (0, i.jsx)(p.E, {
+                                                      id: a,
+                                                      variant: "body-sm/medium",
+                                                      color: l,
+                                                      children: n(),
+                                                  }),
+                                                  (0, i.jsx)("ul", {
+                                                      className: g3.Ge,
+                                                      children: r.map((e) => (0, i.jsx)(g7, { change: e }, e.key)),
+                                                  }),
+                                                  "cant_add" === t && null != h
+                                                      ? (0, i.jsx)(p.E, {
+                                                            variant: "body-xs/normal",
+                                                            color: "text-feedback-warning",
+                                                            children: h,
+                                                        })
+                                                      : null,
+                                              ],
+                                          },
+                                          t,
+                                      );
+                                  }),
+                              ],
                           })
                         : null,
                 ],
@@ -18188,19 +18248,19 @@ function g8(e) {
                             (0, i.jsx)(p.E, {
                                 variant: "body-sm/normal",
                                 color: "text-strong",
-                                children: eu.intl.string(v ? es.default["+0zXcl"] : es.default.gzWSCE),
+                                children: eu.intl.string(y ? es.default["+0zXcl"] : es.default.gzWSCE),
                             }),
-                            Number.isNaN(w)
+                            Number.isNaN(I)
                                 ? null
                                 : (0, i.jsx)(p.E, {
                                       variant: "body-xs/normal",
                                       color: "text-subtle",
-                                      children: eu.intl.formatToPlainString(es.default.NuKw7I, { time: (0, gQ.jb)(w) }),
+                                      children: eu.intl.formatToPlainString(es.default.NuKw7I, { time: (0, gQ.jb)(I) }),
                                   }),
                         ],
                     }),
                     (0, i.jsx)(x.$, {
-                        variant: v ? "primary" : "secondary",
+                        variant: y ? "primary" : "secondary",
                         text: eu.intl.string(es.default["120EFN"]),
                         disabled: null == s || s.disabled,
                         onClick: function () {
@@ -18239,7 +18299,7 @@ function g8(e) {
                                     } finally {
                                         (0, g1.zv)(r, !1);
                                     }
-                                })(t, o, c, m));
+                                })(t, f, m, v));
                         },
                     }),
                 ],

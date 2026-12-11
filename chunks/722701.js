@@ -39,7 +39,8 @@ class h extends i.Ay.Store {
 }
 let I = [],
     p = [],
-    m = new h(a.h, {
+    m = [],
+    g = new h(a.h, {
         LOGOUT: function () {
             if (
                 0 === o.size &&
@@ -72,41 +73,45 @@ let I = [],
                     previewDevicePermissions: E = I,
                     publishedRevision: A = null,
                     publishedAt: h = null,
-                    publishing: m = !1,
-                    patchNotesSent: g,
-                    newUiUnpublished: T = !1,
-                    safetyHold: S = !1,
-                    views: N = null,
+                    publishing: g = !1,
+                    patchNotesSent: T,
+                    newUiUnpublished: S = !1,
+                    safetyHold: N = !1,
+                    views: C = null,
+                    pendingChangesSummary: O = m,
+                    pendingChangesSummaryLoading: R = !1,
                 } = e,
-                C = !m && c.delete(n),
-                O = !m && u.delete(n),
-                R = o.get(n),
-                y = (m || (null != R && R.publishedRevision !== A)) && _.delete(n),
-                L =
-                    null == g ||
-                    ((t = R?.patchNotesSent ?? f),
-                    t.length === g.length &&
+                y = !g && c.delete(n),
+                L = !g && u.delete(n),
+                b = o.get(n),
+                D = (g || (null != b && b.publishedRevision !== A)) && _.delete(n),
+                v =
+                    null == T ||
+                    ((t = b?.patchNotesSent ?? f),
+                    t.length === T.length &&
                         t.every(
-                            (e, t) => e.publishedRevision === g[t].publishedRevision && e.messageId === g[t].messageId,
+                            (e, t) => e.publishedRevision === T[t].publishedRevision && e.messageId === T[t].messageId,
                         ))
-                        ? (R?.patchNotesSent ?? f)
-                        : g;
+                        ? (b?.patchNotesSent ?? f)
+                        : T;
             if (
-                !C &&
-                !O &&
                 !y &&
-                R?.publishState === i &&
-                R.surface === a &&
-                (0, r.v)(R.previewAppChannels, s) &&
-                (0, r.v)(R.newAppChannels ?? p, d) &&
-                (0, r.v)(R.previewDevicePermissions ?? I, E) &&
-                R.publishedRevision === A &&
-                R.publishedAt === h &&
-                R.publishing === m &&
-                R.patchNotesSent === L &&
-                R.newUiUnpublished === T &&
-                (R.safetyHold ?? !1) === S &&
-                (0, l.t)(R.views ?? null, N)
+                !L &&
+                !D &&
+                b?.publishState === i &&
+                b.surface === a &&
+                (0, r.v)(b.previewAppChannels, s) &&
+                (0, r.v)(b.newAppChannels ?? p, d) &&
+                (0, r.v)(b.previewDevicePermissions ?? I, E) &&
+                b.publishedRevision === A &&
+                b.publishedAt === h &&
+                b.publishing === g &&
+                b.patchNotesSent === v &&
+                b.newUiUnpublished === S &&
+                (b.safetyHold ?? !1) === N &&
+                (0, l.t)(b.views ?? null, C) &&
+                (0, r.v)(b.pendingChangesSummary ?? m, O) &&
+                (b.pendingChangesSummaryLoading ?? !1) === R
             )
                 return !1;
             o.set(n, {
@@ -117,11 +122,13 @@ let I = [],
                 previewDevicePermissions: E,
                 publishedRevision: A,
                 publishedAt: h,
-                publishing: m,
-                patchNotesSent: L,
-                newUiUnpublished: T,
-                safetyHold: S,
-                views: N,
+                publishing: g,
+                patchNotesSent: v,
+                newUiUnpublished: S,
+                safetyHold: N,
+                views: C,
+                pendingChangesSummary: O,
+                pendingChangesSummaryLoading: R,
             });
         },
         CONJURE_PROJECT_PUBLISH_START: function (e) {
@@ -175,4 +182,4 @@ let I = [],
             (o.delete(t), d.delete(t), c.delete(t), u.delete(t), _.delete(t), E.delete(t), A.delete(t));
         },
     });
-n.d(t, {}, { A: m });
+n.d(t, {}, { A: g });

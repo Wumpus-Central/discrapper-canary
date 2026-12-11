@@ -30,15 +30,15 @@ function T(e, t) {
     let n = m.get(e);
     null != n && (m.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
-let S = new Map();
-function C(e, t) {
-    let n = S.get(e);
-    null != n && (S.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+let C = new Map();
+function S(e, t) {
+    let n = C.get(e);
+    null != n && (C.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 let A = new Set(_.n),
-    R = new Set(["activity", "automod", "widget", "bot"]);
-function y(e) {
-    return null != e && R.has(e) ? e : null;
+    y = new Set(["activity", "automod", "widget", "bot"]);
+function R(e) {
+    return null != e && y.has(e) ? e : null;
 }
 let O = new Map();
 function N(e, t) {
@@ -53,23 +53,23 @@ n.d(
             return new Promise((t, n) => {
                 let r = (0, s.KY)(e);
                 if (null == r) return void n(Error("Not connected"));
-                C(e, "Superseded by a newer draft request");
+                S(e, "Superseded by a newer draft request");
                 let l = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
                     i = setTimeout(() => {
-                        C(e, "Draft timed out");
+                        S(e, "Draft timed out");
                     }, 45e3);
-                S.set(e, { resolve: t, reject: n, timeout: i, nonce: l });
+                C.set(e, { resolve: t, reject: n, timeout: i, nonce: l });
                 try {
                     r.sendDraftPatchNotes(l);
                 } catch (t) {
-                    (S.delete(e), clearTimeout(i), n(t instanceof Error ? t : Error("draft send failed")));
+                    (C.delete(e), clearTimeout(i), n(t instanceof Error ? t : Error("draft send failed")));
                 }
             });
         },
         $N: function (e) {
             p.A.getSafetyRecheck(e)?.status === "cleared" && g(e, null);
         },
-        BC: C,
+        BC: S,
         BG: function (e, t, n) {
             r.h.dispatch({ type: "CONJURE_PROJECT_PATCH_NOTES_SENT", projectId: e, sent: t });
             try {
@@ -219,7 +219,7 @@ n.d(
                         turnId: e.turn_id,
                         patch: {
                             publishCta: {
-                                surface: y(e.publish_cta.surface),
+                                surface: R(e.publish_cta.surface),
                                 reason: "new_ui" === e.publish_cta.reason ? "new_ui" : "first_publish",
                             },
                         },
@@ -231,7 +231,7 @@ n.d(
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
                     projectId: n,
                     publishState: e.publish_state,
-                    surface: y(e.surface),
+                    surface: R(e.surface),
                     previewAppChannels: Array.isArray(e.preview_app_channels)
                         ? e.preview_app_channels.filter((e) => "string" == typeof e)
                         : [],
@@ -265,6 +265,10 @@ n.d(
                     safetyHold: !0 === e.safety_hold,
                     voiceChannelPin: (0, u.O_)(e.voice_channel_pin),
                     views: (0, d.s)(e),
+                    pendingChangesSummary: Array.isArray(e.pending_changes_summary)
+                        ? e.pending_changes_summary.filter((e) => "string" == typeof e)
+                        : [],
+                    pendingChangesSummaryLoading: !0 === e.pending_changes_summary_loading,
                 });
             },
             publish_result(e, t) {
@@ -290,8 +294,8 @@ n.d(
             },
             patch_notes_draft(e, t) {
                 let { projectId: n } = t,
-                    r = S.get(n);
-                null != r && r.nonce === e.nonce && (S.delete(n), clearTimeout(r.timeout), r.resolve(e));
+                    r = C.get(n);
+                null != r && r.nonce === e.nonce && (C.delete(n), clearTimeout(r.timeout), r.resolve(e));
             },
         },
         xQ: function (e) {

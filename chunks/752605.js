@@ -10,20 +10,21 @@ var l = n(582128),
     d = n(984782),
     p = n(381991),
     f = n(134431),
-    v = n(738604),
-    g = n(118512);
-function m(e) {
-    return (0, g.Lm)(e) || (0, v.zZ)(e);
+    v = n(962998),
+    g = n(738604),
+    m = n(118512);
+function h(e) {
+    return (0, m.Lm)(e) || (0, g.zZ)(e);
 }
-var h = n(477900),
-    y = n(192308);
+var y = n(477900),
+    C = n(192308);
 let A = "conjure-publish";
-function C(e, t) {
-    return !0 === t.busy || (0, v.t8)(e) || c.A.isProjectPublishing(e);
+function _(e, t) {
+    return !0 === t.busy || (0, g.t8)(e) || c.A.isProjectPublishing(e);
 }
 function P(e, t, P) {
-    let _ = l.useContext(v.bI),
-        w = P ?? _;
+    let b = l.useContext(g.bI),
+        w = P ?? b;
     return l.useCallback(
         (l) => {
             null == e ||
@@ -32,30 +33,34 @@ function P(e, t, P) {
                 t.disabled ||
                 (async function (e, t, l) {
                     let P = { projectId: e, publishOptions: l, entryPoint: t },
-                        _ = C(e, l)
+                        b = _(e, l)
                             ? "not_listed"
                             : await (async function (e) {
                                   let { projectId: t } = e;
-                                  if ((0, g.EC)(t)) return ((0, g.GC)(), "shown");
-                                  if (m(t)) return "cancelled";
-                                  if (null == r.Ay.getProject(t) || !(0, f.SB)(c.A.getPublishStatus(t)))
-                                      return "not_listed";
-                                  let n = (0, g.aC)(t);
-                                  (0, g.Rr)(t, !0);
+                                  if ((0, m.EC)(t)) return ((0, m.GC)(), "shown");
+                                  if (h(t)) return "cancelled";
+                                  let n = r.Ay.getProject(t),
+                                      l = c.A.getPublishStatus(t);
+                                  if (null == n || !(0, f.SB)(l)) return "not_listed";
+                                  l?.publishState === "live_outdated" &&
+                                      (l.pendingChangesSummary?.length ?? 0) === 0 &&
+                                      (0, v.dx)(t);
+                                  let i = (0, m.aC)(t);
+                                  (0, m.Rr)(t, !0);
                                   try {
-                                      if ((await (0, f.ms)(t), m(t))) return "cancelled";
-                                      let l = (0, g.aC)(t);
-                                      if (n && !l) return "cancelled";
-                                      return (l || (0, p.A)(t), (0, g.B0)(e), "shown");
+                                      if ((await (0, f.ms)(t), h(t))) return "cancelled";
+                                      let n = (0, m.aC)(t);
+                                      if (i && !n) return "cancelled";
+                                      return (n || (0, p.A)(t), (0, m.B0)(e), "shown");
                                   } finally {
-                                      (0, g.Rr)(t, !1);
+                                      (0, m.Rr)(t, !1);
                                   }
                               })(P);
-                    if ("shown" !== _ && "cancelled" !== _) {
+                    if ("shown" !== b && "cancelled" !== b) {
                         if (
                             (function (e, t) {
                                 let n = r.Ay.getProject(e);
-                                if (null == n || C(e, t)) return !1;
+                                if (null == n || _(e, t)) return !1;
                                 let l = c.A.getPublishStatus(e),
                                     p = (0, a.P8)(
                                         n,
@@ -73,9 +78,9 @@ function P(e, t, P) {
                             })(e, l)
                         ) {
                             let e, t;
-                            return void ((e = (0, y.lx)()),
+                            return void ((e = (0, C.lx)()),
                             (t = { current: !1 }),
-                            (0, y.mM)(
+                            (0, C.mM)(
                                 async () => {
                                     let { default: e } = await Promise.all([
                                         n.e(483754),
@@ -93,20 +98,20 @@ function P(e, t, P) {
                                         n.e(425420),
                                         n.e(986805),
                                     ]).then(n.bind(n, 723220));
-                                    return (n) => (0, h.jsx)(e, { ...n, ...P, savingRef: t });
+                                    return (n) => (0, y.jsx)(e, { ...n, ...P, savingRef: t });
                                 },
                                 {
                                     modalKey: A,
                                     contextKey: e,
                                     onCloseRequest: () => {
-                                        t.current || (0, y.Oo)(A, e);
+                                        t.current || (0, C.Oo)(A, e);
                                     },
                                 },
                             ));
                         }
                         !(async function (e, t, n) {
                             try {
-                                await (0, v.FZ)(e, t, n);
+                                await (0, g.FZ)(e, t, n);
                             } catch (t) {
                                 console.error("[conjure] publish action failed", e, t);
                             }
