@@ -1102,6 +1102,10 @@
     padding-inline: var(--custom-message-margin-left-content-cozy) var(--custom-message-margin-horizontal)
 }
 
+.body_Sl-zBZ {
+    padding: var(--space-12) var(--space-16)
+}
+
 .body_NLtuwI {
     align-items: center;
     display: flex;
@@ -1305,4 +1309,4 @@
     pointer-events: none
 }
 
-/*# sourceMappingURL=15d563c146b8832c.css.map*/
+/*# sourceMappingURL=6a18bd224a0de716.css.map*/
