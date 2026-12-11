@@ -1,76 +1,71 @@
 var r = s(855986),
-    a = s(73153),
-    i = s(921242);
-let n = new Map(),
-    l = !1,
-    c = 0;
+    n = s(73153),
+    a = s(921242);
+let i = new Map(),
+    c = !1,
+    l = 0;
 function u(e) {
-    let t = n.get(e) ?? {
+    let t = i.get(e) ?? {
         searchSubmissionId: 0,
         queryText: null,
         showBlockedResults: !1,
         showNoResultsAlt: !1,
         searchResultsQueryString: null,
         searchResultsQuery: null,
-        searchResultsQueryId: null,
         searchResultsOffset: null,
-        searchMode: i.z,
+        searchMode: a.z,
     };
-    return (n.set(e, t), t);
+    return (i.set(e, t), t);
 }
-function d(e, t) {
-    let s = n.get(e);
+function _(e, t) {
+    let s = i.get(e);
     return null == s ? null : t(s);
 }
-class h extends r.Ay.Store {
+class o extends r.Ay.Store {
     static displayName = "SearchQueryStore";
     getQueryText(e) {
-        return d(e, (e) => e.queryText);
+        return _(e, (e) => e.queryText);
     }
     shouldShowBlockedResults(e) {
-        return d(e, (e) => e.showBlockedResults) ?? !1;
+        return _(e, (e) => e.showBlockedResults) ?? !1;
     }
     shouldShowNoResultsAlt(e) {
-        return d(e, (e) => e.showNoResultsAlt) ?? !1;
+        return _(e, (e) => e.showNoResultsAlt) ?? !1;
     }
     getSearchSubmissionId(e) {
-        return d(e, (e) => e.searchSubmissionId) ?? 0;
+        return _(e, (e) => e.searchSubmissionId) ?? 0;
     }
     getSearchResultsQueryString(e) {
-        return d(e, (e) => e.searchResultsQueryString);
+        return _(e, (e) => e.searchResultsQueryString);
     }
     getSearchResultsQuery(e) {
-        return d(e, (e) => e.searchResultsQuery);
-    }
-    getSearchResultsQueryId(e) {
-        return d(e, (e) => e.searchResultsQueryId) ?? null;
+        return _(e, (e) => e.searchResultsQuery);
     }
     getSearchMode(e) {
-        return d(e, (e) => e.searchMode);
+        return _(e, (e) => e.searchMode);
     }
     getSearchResultsOffset(e) {
-        return d(e, (e) => e.searchResultsOffset);
+        return _(e, (e) => e.searchResultsOffset);
     }
     getIsSearchTokensInitialized() {
-        return l;
+        return c;
     }
     getSearchStateIds() {
-        return Array.from(n.keys());
+        return Array.from(i.keys());
     }
 }
-let o = new h(a.h, {
+let d = new o(n.h, {
     SEARCH_RESULTS_QUERY_UPDATE: function (e) {
-        let { id: t, queryString: s, query: r, queryId: a, offset: i, isNewSearch: n } = e,
-            l = u(t);
-        (!0 === n && (l.searchSubmissionId = ++c),
-            (l.searchResultsQueryString = s),
-            (l.searchResultsQuery = r),
-            (l.searchResultsQueryId = a),
-            (l.searchResultsOffset = i ?? 0));
+        let { id: t, queryString: s, query: r, offset: n, isNewSearch: a } = e,
+            i = u(t);
+        (!0 === a && (i.searchSubmissionId = ++l),
+            (i.searchResultsQueryString = s),
+            (i.searchResultsQuery = r),
+            (i.searchResultsOffset = n ?? 0));
     },
     SEARCH_QUERY_TEXT_CLEAR: function (e) {
         let { id: t } = e;
-        return n.delete(t);
+        return i.delete(t);
     },
     SEARCH_ENSURE_SEARCH_STATE: function (e) {
         let { id: t } = e;
@@ -93,7 +88,7 @@ let o = new h(a.h, {
         u(t).searchMode = s;
     },
     SEARCH_TOKENS_REFRESHED: function () {
-        l = !0;
+        c = !0;
     },
 });
-s.d(t, {}, { A: o });
+s.d(t, {}, { A: d });
