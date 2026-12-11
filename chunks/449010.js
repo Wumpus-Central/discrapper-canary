@@ -18,7 +18,7 @@
     r8: () => eg,
     qY: () => eN,
     CV: () => ee,
-    vD: () => Z,
+    vD: () => J,
     zh: () => eP,
     qV: () => eM,
     sB: () => eU,
@@ -266,8 +266,8 @@ var H = n(122760),
     q = n(146587);
 n(887947);
 let Q = new p.A("QuestActionCreators"),
-    J = new Set([j.uF.QUEST_BAR, j.uF.QUEST_BAR_V2, j.uF.QUEST_BAR_MOBILE]);
-async function Z(e) {
+    Z = new Set([j.uF.QUEST_BAR, j.uF.QUEST_BAR_V2, j.uF.QUEST_BAR_MOBILE]);
+async function J(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     try {
         let n = (
@@ -466,7 +466,7 @@ async function ed(e, t) {
         let u = await l.Bo.post({ url: M.Rsh.QUESTS_DISMISS_CONTENT(e, t), body: d, rejectWithError: !1 });
         ((c = !0),
             o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_SUCCESS", dismissedQuestUserStatus: (0, B.tp)(u.body) }),
-            J.has(t) && (0, T.hs)(s.w.QUEST_DISMISSED, { quest_id: e }));
+            Z.has(t) && (0, T.hs)(s.w.QUEST_DISMISSED, { quest_id: e }));
     } catch (r) {
         let i = new d.A(r);
         if ((o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_FAILURE", error: i, questId: e }), !c && null != n))
@@ -508,7 +508,7 @@ async function eE(e) {
 }
 async function eA(e) {
     try {
-        o.h.dispatch({ type: "QUESTS_DOCK_RESET_SOFT_DISMISSAL" });
+        o.h.dispatch({ type: "QUESTS_DOCK_RESET_SOFT_DISMISSAL", creativeId: e });
         let t = await l.Bo.del({ url: M.Rsh.QUESTS_PREVIEW_DISMISSIBILITY(e), body: {}, rejectWithError: !1 });
         o.h.dispatch({ type: "QUESTS_PREVIEW_UPDATE_SUCCESS", previewQuestUserStatus: (0, B.tp)(t.body) });
     } catch (t) {
