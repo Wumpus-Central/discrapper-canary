@@ -1,83 +1,83 @@
-(l.d(t, { rr: () => ew, Ay: () => eI }), l(321073));
-var n = l(477900),
-    r = l(582128),
-    i = l(503698),
-    s = l.n(i),
-    a = l(317097),
-    o = l(251843),
-    d = l(939249),
-    u = l(789645),
-    h = l(775602),
-    c = l(567243),
-    m = l(652215);
-function p(e) {
+(n.d(t, { rr: () => eb, Ay: () => eA }), n(321073));
+var l = n(477900),
+    r = n(582128),
+    i = n(503698),
+    s = n.n(i),
+    a = n(317097),
+    o = n(251843),
+    d = n(939249),
+    u = n(789645),
+    h = n(775602),
+    c = n(567243),
+    p = n(652215);
+function m(e) {
     return "music.apple.com" === e;
 }
-var g = l(855986),
-    y = l(462887),
-    f = l(413599);
+var g = n(855986),
+    y = n(462887),
+    f = n(413599);
 let x = Object.freeze({
-    EMBED: (e, t, l) => `https://embed.music.apple.com/${e}?theme=${t}&i=${null != l ? encodeURIComponent(l) : ""}`,
+    EMBED: (e, t, n) => `https://embed.music.apple.com/${e}?theme=${t}&i=${null != n ? encodeURIComponent(n) : ""}`,
 });
-var w = l(411517);
+var w = n(411517);
 function v(e) {
     let {
             className: t,
-            embed: { url: l },
+            embed: { url: n },
         } = e,
         r = (0, g.bG)([f.A], () => (0, y.M)(f.A.theme));
-    if (null == l) return null;
+    if (null == n) return null;
     let i = null,
         a = null,
         o = null;
     try {
-        let e = c.qg(l, !0);
+        let e = c.qg(n, !0);
         ((i = e.host), (a = e.pathname), (o = e.query.i ?? null), Array.isArray(o) && (o = o[0]));
     } catch (e) {
         return null;
     }
-    if (!p(i) || null == a) return null;
+    if (!m(i) || null == a) return null;
     let d = /^\/([a-z]{2}(?:-[a-z]{2})?)\//.test(a) ? 2 : 1,
         u = a.split("/"),
         h = u[d]?.toLowerCase();
     null != o && (h = "song");
-    let m = 450;
+    let p = 450;
     return (
-        "song" === h ? (m = 175) : "music-video" === h && (m = 371),
+        "song" === h ? (p = 175) : "music-video" === h && (p = 371),
         (a = a.substr(1)),
-        (0, n.jsx)("iframe", {
+        (0, l.jsx)("iframe", {
             className: s()(w.li, t),
             src: x.EMBED(a, r ? "dark" : "light", o),
-            style: { maxWidth: 660, minWidth: 300, width: "100%", height: m },
+            style: { maxWidth: 660, minWidth: 300, width: "100%", height: p },
             frameBorder: 0,
             sandbox: "allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation",
             allow: "encrypted-media *; fullscreen *; clipboard-write",
         })
     );
 }
-var b = l(338717),
-    I = l(643612),
-    A = l(373570),
-    S = l(731068);
-let C = RegExp("^music\\.amazon\\.(?:com|co\\.uk|de|co\\.jp|es|fr|it|com\\.au|in|ca|com\\.mx|com\\.br)");
+var b = n(338717),
+    I = n(643612),
+    C = n(373570),
+    A = n(731068);
+let S = RegExp("^music\\.amazon\\.(?:com|co\\.uk|de|co\\.jp|es|fr|it|com\\.au|in|ca|com\\.mx|com\\.br)");
 function j(e) {
     let t = null,
-        l = null,
-        n = null;
+        n = null,
+        l = null;
     try {
-        ((t = (n = c.qg(e, !0)).host), (l = n.pathname));
+        ((t = (l = c.qg(e, !0)).host), (n = l.pathname));
     } catch (e) {
         return null;
     }
-    return null != n && C.test(t ?? "") && null != l ? n : null;
+    return null != l && S.test(t ?? "") && null != n ? l : null;
 }
-function N(e) {
+function P(e) {
     let {
         className: t,
-        embed: { url: l, thumbnail: r },
+        embed: { url: n, thumbnail: r },
     } = e;
-    if (null == l || null == r) return null;
-    let i = j(l);
+    if (null == n || null == r) return null;
+    let i = j(n);
     if (null == i) return null;
     let a = i.query.iframe_url;
     if (null == a || Array.isArray(a) || null == j(a)) return null;
@@ -86,7 +86,7 @@ function N(e) {
         h = d;
     return (
         (o > 500 || d > 400) && (o > d ? ((u = 500), (h = (500 * d) / o)) : ((u = (400 * o) / d), (h = 400))),
-        (0, n.jsx)("iframe", {
+        (0, l.jsx)("iframe", {
             className: s()(w.FS, t),
             src: a,
             style: { width: u, height: h },
@@ -96,18 +96,58 @@ function N(e) {
         })
     );
 }
-var P = l(892414),
-    E = l(445386);
-(l(323874), l(14289), l(35956));
-let L = "https://www.youtube.com";
+var N = n(892414),
+    E = n(445386);
+(n(323874), n(14289), n(35956));
+let L = "https://www.tiktok.com";
 class T {
     iframe;
     origin;
     onPlaybackChange;
     state = { playing: !1, ended: !1 };
+    constructor(e, t, n) {
+        ((this.iframe = e), (this.origin = t), (this.onPlaybackChange = n));
+    }
+    pause = () => {
+        this.iframe.contentWindow?.postMessage({ type: "pause", "x-tiktok-player": !0 }, this.origin);
+    };
+    get paused() {
+        return !this.state.playing;
+    }
+    get ended() {
+        return this.state.ended;
+    }
+    receive = (e) => {
+        if (e.origin !== L || e.origin !== this.origin || e.source !== this.iframe.contentWindow) return;
+        let t = e.data;
+        if (
+            null == t ||
+            "object" != typeof t ||
+            !0 !== t["x-tiktok-player"] ||
+            "onStateChange" !== t.type ||
+            ![-1, 0, 1, 2].includes(t.value)
+        )
+            return;
+        let n = { playing: 1 === t.value, ended: 0 === t.value },
+            l = n.playing !== this.state.playing || n.ended !== this.state.ended;
+        ((this.state = n), l && this.onPlaybackChange(n.playing));
+    };
+    handleLoad = () => void 0;
+    connect() {
+        return (
+            window.addEventListener("message", this.receive), () => window.removeEventListener("message", this.receive)
+        );
+    }
+}
+let k = "https://www.youtube.com";
+class M {
+    iframe;
+    origin;
+    onPlaybackChange;
+    state = { playing: !1, ended: !1 };
     retry;
-    constructor(e, t, l) {
-        ((this.iframe = e), (this.origin = t), (this.onPlaybackChange = l));
+    constructor(e, t, n) {
+        ((this.iframe = e), (this.origin = t), (this.onPlaybackChange = n));
     }
     command(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
@@ -131,7 +171,7 @@ class T {
     }
     receive = (e) => {
         let t;
-        if (e.origin !== L || e.origin !== this.origin || e.source !== this.iframe.contentWindow) return;
+        if (e.origin !== k || e.origin !== this.origin || e.source !== this.iframe.contentWindow) return;
         try {
             t = "string" == typeof e.data ? JSON.parse(e.data) : e.data;
         } catch {
@@ -146,10 +186,10 @@ class T {
             "initialDelivery" !== t.event && "infoDelivery" !== t.event && "onStateChange" !== t.event)
         )
             return;
-        let l = "onStateChange" !== t.event && null != t.info && "object" == typeof t.info ? t.info : {},
-            n = "onStateChange" === t.event ? t.info : l.playerState;
-        if (![1, 2, 0, 5, -1].includes(n)) return;
-        let r = { playing: 1 === n, ended: 0 === n },
+        let n = "onStateChange" !== t.event && null != t.info && "object" == typeof t.info ? t.info : {},
+            l = "onStateChange" === t.event ? t.info : n.playerState;
+        if (![1, 2, 0, 5, -1].includes(l)) return;
+        let r = { playing: 1 === l, ended: 0 === l },
             i = r.playing !== this.state.playing || r.ended !== this.state.ended;
         ((this.state = r), i && this.onPlaybackChange(r.playing));
     };
@@ -166,38 +206,50 @@ class T {
         );
     }
 }
-let M = [
+let R = [
     {
         getOrigin: function (e) {
             try {
                 let t = new URL(e ?? "");
-                return t.origin === L && t.pathname.startsWith("/embed/") ? t.origin : null;
+                return t.origin === k && t.pathname.startsWith("/embed/") ? t.origin : null;
             } catch {
                 return null;
             }
         },
         formatSrc: function (e, t) {
-            let l = new URL(e);
-            return (l.searchParams.set("enablejsapi", "1"), l.searchParams.set("origin", t), l.toString());
+            let n = new URL(e);
+            return (n.searchParams.set("enablejsapi", "1"), n.searchParams.set("origin", t), n.toString());
         },
-        createConnection: (e, t, l) => new T(e, t, l),
+        createConnection: (e, t, n) => new M(e, t, n),
+    },
+    {
+        getOrigin: function (e) {
+            try {
+                let t = new URL(e ?? "");
+                return t.origin === L && /^\/player\/v1\/\d+\/?$/.test(t.pathname) ? t.origin : null;
+            } catch {
+                return null;
+            }
+        },
+        formatSrc: (e) => e,
+        createConnection: (e, t, n) => new T(e, t, n),
     },
 ];
-function R(e) {
-    return M.find((t) => null != t.getOrigin(e));
-}
 function W(e) {
-    return null != R(e);
+    return R.find((t) => null != t.getOrigin(e));
 }
-class k {
+function U(e) {
+    return null != W(e);
+}
+class V {
     connection;
     constructor(e) {
         this.connection = e;
     }
-    static create(e, t, l) {
-        let n = R(t),
-            r = n?.getOrigin(t);
-        return null == n || null == r ? null : new k(n.createConnection(e, r, l));
+    static create(e, t, n) {
+        let l = W(t),
+            r = l?.getOrigin(t);
+        return null == l || null == r ? null : new V(l.createConnection(e, r, n));
     }
     pause = () => this.connection.pause();
     get paused() {
@@ -209,14 +261,14 @@ class k {
     handleLoad = () => this.connection.handleLoad();
     connect = () => this.connection.connect();
 }
-l(508300);
-var U = l(607470);
-l(739034);
-var V = l(146587);
-function H(e) {
+n(508300);
+var H = n(607470);
+n(739034);
+var O = n(146587);
+function _(e) {
     let {
             poster: t,
-            src: l,
+            src: n,
             width: i,
             height: s,
             naturalWidth: a,
@@ -226,9 +278,9 @@ function H(e) {
             alt: h,
             responsive: c,
         } = e,
-        m = r.useRef(null);
+        p = r.useRef(null);
     return (r.useEffect(() => {
-        let { current: e } = m;
+        let { current: e } = p;
         d
             ? e?.play()?.catch((e) => {
                   if (!(e instanceof DOMException) || "NotAllowedError" !== e.name) throw e;
@@ -236,11 +288,11 @@ function H(e) {
             : e?.pause();
     }, [d]),
     (a <= 6016 && o <= 3384) || (a <= 3384 && o <= 6016))
-        ? (0, n.jsx)(U.A, {
-              ref: m,
+        ? (0, l.jsx)(H.A, {
+              ref: p,
               className: u,
               poster: t,
-              src: l,
+              src: n,
               width: i,
               height: s,
               responsive: c,
@@ -251,12 +303,12 @@ function H(e) {
               preload: "none",
               "aria-label": h,
           })
-        : (0, n.jsx)("img", { alt: "", src: t, width: i, height: s });
+        : (0, l.jsx)("img", { alt: "", src: t, width: i, height: s });
 }
-function O(e) {
+function D(e) {
     let {
         src: t,
-        poster: l,
+        poster: n,
         naturalWidth: r,
         naturalHeight: i,
         responsive: s,
@@ -264,16 +316,16 @@ function O(e) {
         className: o,
         playable: d = !0,
         renderImageComponent: u,
-        alt: h = V.intl.string(V.t.I5gL2H),
+        alt: h = O.intl.string(O.t.I5gL2H),
         sourceMetadata: c,
-        ...m
+        ...p
     } = e;
-    return (0, n.jsx)(I.G.Consumer, {
+    return (0, l.jsx)(I.G.Consumer, {
         children: (e) =>
             u({
-                ...m,
+                ...p,
                 alt: h,
-                src: l,
+                src: n,
                 containerClassName: o,
                 autoPlay: a,
                 animated: d,
@@ -283,11 +335,11 @@ function O(e) {
                 tabIndex: d ? 0 : -1,
                 dataSafeSrc: t,
                 children(e) {
-                    let { src: l, size: a, animating: u, alt: h } = e;
-                    return (0, n.jsx)(H, {
+                    let { src: n, size: a, animating: u, alt: h } = e;
+                    return (0, l.jsx)(_, {
                         alt: h,
                         className: o,
-                        poster: l,
+                        poster: n,
                         src: t,
                         width: a.width,
                         height: a.height,
@@ -302,35 +354,35 @@ function O(e) {
             }),
     });
 }
-var _ = l(153440),
-    D = l(875149),
-    $ = l(315674),
-    F = l(269849),
-    K = l(383055),
-    G = l(349878),
-    z = l(114212),
-    q = l(343552),
-    Y = l(302031);
-function B(e) {
+var $ = n(153440),
+    K = n(875149),
+    F = n(315674),
+    G = n(269849),
+    z = n(383055),
+    q = n(349878),
+    Y = n(114212),
+    B = n(343552),
+    J = n(302031);
+function Q(e) {
     return null != e && "open.spotify.com" === e;
 }
-var J = l(628137),
-    Q = l(272984);
-function X(e) {
+var X = n(628137),
+    Z = n(272984);
+function ee(e) {
     let {
         className: t,
-        embed: { url: l },
+        embed: { url: n },
     } = e;
-    if (null == l) return null;
+    if (null == n) return null;
     let r = null,
         i = null;
     try {
-        let e = c.qg(l.replace(/intl-[^/]+\//, ""), !0);
+        let e = c.qg(n.replace(/intl-[^/]+\//, ""), !0);
         ((r = e.host), (i = e.pathname));
     } catch (e) {
         return null;
     }
-    if (!B(r) || null == i) return null;
+    if (!Q(r) || null == i) return null;
     let a = i.split("/"),
         o = null != a[1] ? a[1].toLowerCase() : null,
         d = s()(w.IL, t);
@@ -339,26 +391,26 @@ function X(e) {
             t = a[4];
         return "playlist" !== e || null == t
             ? null
-            : (0, n.jsx)(J.A, { className: d, resourceType: Q.M0.PLAYLIST, resourceId: t });
+            : (0, l.jsx)(X.A, { className: d, resourceType: Z.M0.PLAYLIST, resourceId: t });
     }
-    let u = (0, Q.NJ)(o),
+    let u = (0, Z.NJ)(o),
         h = a[2];
-    return null == u || null == h ? null : (0, n.jsx)(J.A, { className: d, resourceType: u, resourceId: h });
+    return null == u || null == h ? null : (0, l.jsx)(X.A, { className: d, resourceType: u, resourceId: h });
 }
-var Z = l(734057),
-    ee = l(644447),
-    et = l(129230),
-    el = l(5377),
-    en = l(659674),
-    er = l(515718),
-    ei = l(998218),
-    es = l(912051),
-    ea = l(693942);
-function eo(e) {
-    let { allowFullScreen: t, ref: l, ...r } = e,
-        i = t ? `${ea.PE} allow-fullscreen` : ea.PE;
-    return (0, n.jsx)("iframe", {
-        ref: l,
+var et = n(734057),
+    en = n(644447),
+    el = n(129230),
+    er = n(5377),
+    ei = n(659674),
+    es = n(515718),
+    ea = n(998218),
+    eo = n(912051),
+    ed = n(693942);
+function eu(e) {
+    let { allowFullScreen: t, ref: n, ...r } = e,
+        i = t ? `${ed.PE} allow-fullscreen` : ed.PE;
+    return (0, l.jsx)("iframe", {
+        ref: n,
         className: w.Qu,
         allow: t ? "autoplay; fullscreen" : "autoplay",
         frameBorder: 0,
@@ -368,71 +420,86 @@ function eo(e) {
         ...r,
     });
 }
-function ed(e) {
-    var t, l;
-    let i,
-        s,
+function eh(e) {
+    var t, n, i;
+    let s,
         a,
         o,
         d,
-        { provider: u, src: h, autoMute: c, ...m } = e,
-        p = r.useRef(null);
-    ((t = u === ea.mt.TIKTOK),
-        (i = r.useCallback(
-            (e) => {
-                e.data["x-tiktok-player"] &&
-                    "https://www.tiktok.com" === e.origin &&
-                    "onPlayerReady" === e.data.type &&
-                    (c && p.current?.contentWindow?.postMessage({ type: "mute", "x-tiktok-player": !0 }, e.origin),
-                    p.current?.contentWindow?.postMessage({ type: "play", "x-tiktok-player": !0 }, e.origin));
-            },
-            [c, p],
-        )),
-        r.useEffect(() => {
-            if (t) return (window.addEventListener("message", i), () => window.removeEventListener("message", i));
-        }, [t, i]));
-    let g = null != r.useContext(P.zR) && W(h),
-        y = (0, ea.x7)(h, u, { autoMute: c }),
-        f = g ? ((l = window.location.origin), R(y)?.formatSrc(y, l) ?? y) : y,
+        u,
+        h,
+        c,
+        { provider: p, src: m, autoMute: g, ...y } = e,
+        f = r.useRef(null),
         x =
-            ((s = r.useRef(null)),
-            (a = r.useCallback(() => s.current?.handleLoad(), [])),
-            (o = r.useCallback(() => s.current?.pause(), [])),
-            (d = (0, P.b5)(o, !1, g)),
+            ((t = p === ed.mt.TIKTOK),
+            (s = r.useRef(!1)),
+            (a = r.useCallback(() => {
+                s.current = !0;
+            }, [])),
+            (o = r.useCallback(
+                (e) => {
+                    "https://www.tiktok.com" === e.origin &&
+                        e.source === f.current?.contentWindow &&
+                        null != e.data &&
+                        "object" == typeof e.data &&
+                        !0 === e.data["x-tiktok-player"] &&
+                        "onPlayerReady" === e.data.type &&
+                        (g && f.current?.contentWindow?.postMessage({ type: "mute", "x-tiktok-player": !0 }, e.origin),
+                        s.current ||
+                            f.current?.contentWindow?.postMessage({ type: "play", "x-tiktok-player": !0 }, e.origin));
+                },
+                [g, f],
+            )),
             r.useEffect(() => {
-                let e = p.current;
-                if (!g || null == e || null == d) return;
-                let t = k.create(e, f, (e) => {
-                    null != t && d.playback(t, e);
+                if (t) return (window.addEventListener("message", o), () => window.removeEventListener("message", o));
+            }, [t, o]),
+            a),
+        w = null != r.useContext(N.zR) && U(m),
+        v = (0, ed.x7)(m, p, { autoMute: g }),
+        b = w ? ((n = window.location.origin), W(v)?.formatSrc(v, n) ?? v) : v,
+        I =
+            ((i = p === ed.mt.TIKTOK ? x : void 0),
+            (d = r.useRef(null)),
+            (u = r.useCallback(() => d.current?.handleLoad(), [])),
+            (h = r.useCallback(() => {
+                (i?.(), d.current?.pause());
+            }, [i])),
+            (c = (0, N.b5)(h, !1, w)),
+            r.useEffect(() => {
+                let e = f.current;
+                if (!w || null == e || null == c) return;
+                let t = V.create(e, b, (e) => {
+                    null != t && c.playback(t, e);
                 });
                 if (null == t) return;
-                s.current = t;
-                let l = t.connect();
+                d.current = t;
+                let n = t.connect();
                 return () => {
-                    (l(), (s.current = null));
+                    (n(), (d.current = null));
                 };
-            }, [p, g, f, d]),
-            a),
-        w = r.useId();
-    return (0, n.jsx)(eo, {
-        ref: p,
-        id: w,
-        src: f,
-        ...m,
-        onLoad: g
+            }, [f, w, b, c]),
+            u),
+        C = r.useId();
+    return (0, l.jsx)(eu, {
+        ref: f,
+        id: C,
+        src: b,
+        ...y,
+        onLoad: w
             ? (e) => {
-                  (m.onLoad?.(e), x());
+                  (y.onLoad?.(e), I());
               }
-            : m.onLoad,
+            : y.onLoad,
     });
 }
-var eu = l(183129);
-let eh = ["sessionshare.sp-int.playstation.com", "session-share.playstation.com"],
-    ec = ["PlayStation"];
-function em(e) {
+var ec = n(183129);
+let ep = ["sessionshare.sp-int.playstation.com", "session-share.playstation.com"],
+    em = ["PlayStation"];
+function eg(e) {
     let t = e.embed.url,
-        l = e.embed.provider?.name;
-    if (null == t || null == l) return null;
+        n = e.embed.provider?.name;
+    if (null == t || null == n) return null;
     let r = null;
     try {
         r = c.qg(t, !0);
@@ -440,41 +507,41 @@ function em(e) {
         return null;
     }
     let i = (function (e, t) {
-        let { host: l, pathname: n } = t,
+        let { host: n, pathname: l } = t,
             r = [];
-        if ((null != n && (r = n.split("/")), "PlayStation" === e)) {
+        if ((null != l && (r = l.split("/")), "PlayStation" === e)) {
             let e;
-            if (null == l || !eh.includes(l) || 2 !== r.length) return null;
+            if (null == n || !ep.includes(n) || 2 !== r.length) return null;
             let t = r[1];
             return {
-                embedUrl: ((e = V.intl.currentLocale), `https://${l}/embed/${t}?locale=${e}`),
+                embedUrl: ((e = O.intl.currentLocale), `https://${n}/embed/${t}?locale=${e}`),
                 style: { width: 400, height: 300, borderRadius: 6 },
             };
         }
         return null;
-    })(l, r);
+    })(n, r);
     return null == i
         ? null
-        : (0, n.jsx)("iframe", {
+        : (0, l.jsx)("iframe", {
               src: i.embedUrl,
-              className: s()(eu.u, e.className),
+              className: s()(ec.u, e.className),
               style: i.style,
               sandbox:
                   "allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts",
           });
 }
-var ep = l(692051),
-    eg = l(838541),
-    ey = l(768570),
-    ef = l(165648);
-function ex(e) {
-    let t = ei.A.toURLSafe(e);
+var ey = n(692051),
+    ef = n(838541),
+    ex = n(768570),
+    ew = n(165648);
+function ev(e) {
+    let t = ea.A.toURLSafe(e);
     return null == t ? e : (t.searchParams.set("format", "png"), t.toString());
 }
-function ew(e) {
+function eb(e) {
     let {
             className: t,
-            iframeWrapperClassName: l,
+            iframeWrapperClassName: n,
             maxWidth: i,
             maxHeight: a,
             thumbnail: o,
@@ -482,8 +549,8 @@ function ew(e) {
             provider: u,
             allowFullScreen: h = !0,
             responsive: c = !1,
-            renderImageComponent: m,
-            renderVideoComponent: p,
+            renderImageComponent: p,
+            renderVideoComponent: m,
             renderLinkComponent: g,
             playable: y = !0,
             autoPlay: f = !1,
@@ -491,46 +558,46 @@ function ew(e) {
             volume: v,
             onPlay: b,
             onPause: I,
-            onEnded: A,
-            onControlsHide: S,
-            onControlsShow: C,
+            onEnded: C,
+            onControlsHide: A,
+            onControlsShow: S,
             onVolumeChange: j,
-            onMute: N,
+            onMute: P,
             disableClickToUnmute: E,
             href: L,
             placeholder: T,
-            placeholderVersion: M,
-            sourceMetadata: R,
+            placeholderVersion: k,
+            sourceMetadata: M,
         } = e,
-        [k, U] = r.useState(f),
+        [R, W] = r.useState(f),
         V = r.useRef(null);
-    (0, P.vL)(V);
-    let H = r.useContext(P.oH),
-        O = null != r.useContext(P.zR) && W(d?.url),
+    (0, N.vL)(V);
+    let H = r.useContext(N.oH),
+        O = null != r.useContext(N.zR) && U(d?.url),
         _ = null != d && null == d.proxyURL,
-        { start: F } = (0, $.A)(() => U(!1), _ && !O);
-    function K(e) {
-        (e.preventDefault(), e.stopPropagation(), b?.(!1), U(!0), F());
+        { start: D } = (0, F.A)(() => W(!1), _ && !O);
+    function $(e) {
+        (e.preventDefault(), e.stopPropagation(), b?.(!1), W(!0), D());
     }
     let { width: G, height: z } = o;
     null != d && ((G = d.width), (z = d.height));
-    let q = (0, er.Uj)({ width: G, height: z, maxWidth: i, maxHeight: a });
+    let q = (0, es.Uj)({ width: G, height: z, maxWidth: i, maxHeight: a });
     ((G = Math.max(q.width, 150)), (z = Math.max(q.height, 144)));
-    let Y = (0, ee.E)(o);
+    let Y = (0, en.E)(o);
     if (null != d && null != d.proxyURL)
-        return (0, n.jsx)("div", {
+        return (0, l.jsx)("div", {
             ref: V,
             className: s()(w.pu, t, { [w.yx]: H }),
-            children: p({
+            children: m({
                 poster: Y,
                 src: d.proxyURL,
                 placeholder: T,
-                placeholderVersion: M,
+                placeholderVersion: k,
                 width: G,
                 height: z,
                 responsive: c,
                 autoPlay: f,
-                onEnded: A,
+                onEnded: C,
                 naturalWidth: d.width,
                 naturalHeight: d.height,
                 onVolumeChange: j,
@@ -539,32 +606,32 @@ function ew(e) {
                 volume: v,
                 onPlay: b,
                 onPause: I,
-                onMute: N,
-                onControlsHide: S,
-                onControlsShow: C,
+                onMute: P,
+                onControlsHide: A,
+                onControlsShow: S,
                 disableClickToUnmute: E,
-                sourceMetadata: R,
+                sourceMetadata: M,
             }),
         });
-    if (k && null != d) {
+    if (R && null != d) {
         let e,
             r = !0 === x || ("function" == typeof x && x()),
             o = { width: G, height: z },
-            m = { width: G, height: z };
+            p = { width: G, height: z };
         if (c) {
             let t = 0 !== G ? z / G : 1;
             ((o = { maxWidth: i, maxHeight: a, width: void 0, height: void 0 }),
-                (m = { paddingBottom: `${100 * t}%`, maxWidth: G }),
+                (p = { paddingBottom: `${100 * t}%`, maxWidth: G }),
                 (e = { position: "absolute", top: 0, left: 0, maxWidth: G, maxHeight: z }));
         }
-        return (0, n.jsx)("div", {
+        return (0, l.jsx)("div", {
             ref: V,
             className: s()(t, { [w.yx]: H }),
             style: H ? void 0 : o,
-            children: (0, n.jsx)("div", {
-                className: s()(w.pu, l, { [w.yx]: H }),
-                style: H ? void 0 : m,
-                children: (0, n.jsx)(ed, {
+            children: (0, l.jsx)("div", {
+                className: s()(w.pu, n, { [w.yx]: H }),
+                style: H ? void 0 : p,
+                children: (0, l.jsx)(eh, {
                     provider: u,
                     src: d.url,
                     style: H ? void 0 : e,
@@ -576,12 +643,12 @@ function ew(e) {
             }),
         });
     }
-    return (0, n.jsxs)("div", {
+    return (0, l.jsxs)("div", {
         ref: V,
         className: s()(w.pu, t),
         style: c ? { maxWidth: G } : { width: G, height: z },
         children: [
-            m({
+            p({
                 src: Y,
                 width: G,
                 height: z,
@@ -591,22 +658,22 @@ function ew(e) {
                 containerClassName: w.tW,
                 imageClassName: w.jq,
                 placeholder: T,
-                placeholderVersion: M,
-                onClick: y && null != d ? K : null,
-                sourceMetadata: R,
+                placeholderVersion: k,
+                onClick: y && null != d ? $ : null,
+                sourceMetadata: M,
                 analyticsSource: "EmbedVideo",
             }),
-            (0, n.jsx)("div", {
+            (0, l.jsx)("div", {
                 className: w._W,
-                children: (0, n.jsx)("div", {
+                children: (0, l.jsx)("div", {
                     className: w.Fo,
                     children: y
-                        ? (0, n.jsx)(D.A, {
-                              onPlay: null != d ? K : null,
+                        ? (0, l.jsx)(K.A, {
+                              onPlay: null != d ? $ : null,
                               externalURL: L,
                               renderLinkComponent: g,
-                              messageId: R?.message?.id,
-                              channelId: R?.message?.channel_id,
+                              messageId: M?.message?.id,
+                              channelId: M?.message?.channel_id,
                           })
                         : null,
                 }),
@@ -614,10 +681,10 @@ function ew(e) {
         ],
     });
 }
-function ev(e) {
+function eI(e) {
     let {
         className: t,
-        href: l,
+        href: n,
         autoPlay: r,
         maxWidth: i,
         maxHeight: a,
@@ -626,18 +693,18 @@ function ev(e) {
         renderImageComponent: u,
         responsive: h,
         alt: c,
-        disableAltTextDisplay: m = !1,
-        playable: p = !0,
+        disableAltTextDisplay: p = !1,
+        playable: m = !0,
         hiddenSpoilers: g,
         placeholder: y,
         placeholderVersion: f,
         sourceMetadata: x,
     } = e;
-    return (0, n.jsx)(O, {
+    return (0, l.jsx)(D, {
         className: s()(w.pu, t),
-        original: l,
-        poster: (0, ee.E)(o),
-        src: (0, ee.E)(d),
+        original: n,
+        poster: (0, en.E)(o),
+        src: (0, en.E)(d),
         alt: c,
         width: o.width,
         height: o.height,
@@ -647,41 +714,41 @@ function ev(e) {
         maxHeight: a,
         responsive: h,
         autoPlay: r,
-        playable: p,
+        playable: m,
         renderImageComponent: u,
         hiddenSpoilers: g,
-        disableAltTextDisplay: m,
+        disableAltTextDisplay: p,
         placeholder: y,
         placeholderVersion: f,
         sourceMetadata: x,
     });
 }
-function eb(e) {
+function eC(e) {
     let {
             images: t,
-            message: l,
+            message: n,
             autoPlayGif: i,
             hiddenSpoiler: s,
             isVisible: a,
             sourceMetadata: o,
             renderImageComponent: d,
         } = e,
-        { disableAnimations: u } = r.useContext(ep.Y),
+        { disableAnimations: u } = r.useContext(ey.Y),
         { srcToOnClickOverride: h, srcToHandlePreloadImage: c } = r.useMemo(
             () =>
-                (0, F.o)(
-                    t.map((e) => ({ ...(0, S.oU)(e, o, "IMAGE"), original: e.url, srcIsAnimated: e.srcIsAnimated })),
+                (0, G.o)(
+                    t.map((e) => ({ ...(0, A.oU)(e, o, "IMAGE"), original: e.url, srcIsAnimated: e.srcIsAnimated })),
                     {},
                     "Embed",
                 ),
             [t, o],
         ),
-        p = r.useMemo(
+        m = r.useMemo(
             () =>
                 t.map((e, t) => {
-                    let r = (0, ee.E)(e);
+                    let r = (0, en.E)(e);
                     return {
-                        message: l,
+                        message: n,
                         item: {
                             uniqueId: `${e.url}--${t}`,
                             originalItem: e,
@@ -696,14 +763,14 @@ function eb(e) {
                         handlePreloadImage: c[r],
                         getObscureReason: () => null,
                         renderImageComponent: (t) =>
-                            (0, n.jsx)(n.Fragment, {
+                            (0, l.jsx)(l.Fragment, {
                                 children: d({
                                     ...t,
                                     src: r,
                                     original: e.url,
                                     alt:
                                         null == e.description || "" === e.description
-                                            ? V.intl.string(V.t.X4IxWL)
+                                            ? O.intl.string(O.t.X4IxWL)
                                             : e.description,
                                     disableAltTextDisplay: null == e.description || "" === e.description,
                                     mosaicStyleAlt: !0,
@@ -716,22 +783,22 @@ function eb(e) {
                                     analyticsSource: "Embed",
                                 }),
                             }),
-                        renderVideoComponent: m.tEg,
-                        renderAudioComponent: m.tEg,
-                        renderPlaintextFilePreview: m.tEg,
-                        renderGenericFileComponent: m.tEg,
-                        gifFavoriteButton: (0, q.bu)(e.url, e),
+                        renderVideoComponent: p.tEg,
+                        renderAudioComponent: p.tEg,
+                        renderPlaintextFilePreview: p.tEg,
+                        renderGenericFileComponent: p.tEg,
+                        gifFavoriteButton: (0, B.bu)(e.url, e),
                         canRemoveItem: !1,
                         canEditItem: !1,
-                        onRemoveItem: m.tEg,
-                        onEditItem: m.tEg,
+                        onRemoveItem: p.tEg,
+                        onEditItem: p.tEg,
                     };
                 }),
-            [t, l, i, u, s, a, h, c, o, d],
+            [t, n, i, u, s, a, h, c, o, d],
         );
-    return (0, n.jsx)("div", { className: w.W$, children: (0, n.jsx)(G.A, { hideClipMessageNotice: !0, items: p }) });
+    return (0, l.jsx)("div", { className: w.W$, children: (0, l.jsx)(q.A, { hideClipMessageNotice: !0, items: m }) });
 }
-class eI extends r.PureComponent {
+class eA extends r.PureComponent {
     static defaultProps = {
         hideMedia: !1,
         allowFullScreen: !0,
@@ -746,27 +813,27 @@ class eI extends r.PureComponent {
             message: this.props.message,
             identifier: { type: "embed", embedIndex: this.props.embedIndex },
         },
-        ...(0, en.ds)(this.props.embed),
+        ...(0, ei.ds)(this.props.embed),
     };
     renderProvider() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
             {
                 embed: { provider: t },
-                renderLinkComponent: l,
+                renderLinkComponent: n,
                 message: r,
             } = this.props;
         return null == t
             ? null
             : this.shouldShowStaticPlaceholder
-              ? (0, n.jsx)("div", {
+              ? (0, l.jsx)("div", {
                     className: s()(w.zC, w.aK),
                     children: this.renderContentPlaceholder({ width: 80, height: 18 }),
                 })
-              : (0, n.jsx)("div", {
+              : (0, l.jsx)("div", {
                     className: s()(w.zC, w.aK),
                     children:
                         null != t.url
-                            ? l({
+                            ? n({
                                   className: w.Cj,
                                   href: t.url,
                                   tabIndex: e ? 0 : -1,
@@ -776,39 +843,39 @@ class eI extends r.PureComponent {
                                   messageId: r?.id,
                                   channelId: r?.channel_id,
                               })
-                            : (0, n.jsx)("span", { children: t.name }),
+                            : (0, l.jsx)("span", { children: t.name }),
                 });
     }
     renderAuthor() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
             {
                 embed: { author: t },
-                renderLinkComponent: l,
+                renderLinkComponent: n,
                 message: r,
                 autoPlayGif: i,
             } = this.props;
         return null == t
             ? null
             : this.shouldShowStaticPlaceholder
-              ? (0, n.jsx)("div", {
+              ? (0, l.jsx)("div", {
                     className: s()(w.rN, w.aK),
                     children: this.renderContentPlaceholder({ width: 150, height: 18 }),
                 })
-              : (0, n.jsx)(ep.Y.Consumer, {
+              : (0, l.jsx)(ey.Y.Consumer, {
                     children: (a) => {
                         let { disableAnimations: o } = a;
-                        return (0, n.jsxs)("div", {
+                        return (0, l.jsxs)("div", {
                             className: s()(w.rN, w.aK),
                             children: [
                                 null != t.iconProxyURL
-                                    ? (0, n.jsx)("img", {
+                                    ? (0, l.jsx)("img", {
                                           alt: "",
                                           className: w.SG,
-                                          src: i && !o ? t.iconProxyURL : ex(t.iconProxyURL),
+                                          src: i && !o ? t.iconProxyURL : ev(t.iconProxyURL),
                                       })
                                     : null,
                                 null != t.url
-                                    ? l({
+                                    ? n({
                                           className: w.av,
                                           href: t.url,
                                           tabIndex: e ? 0 : -1,
@@ -818,32 +885,32 @@ class eI extends r.PureComponent {
                                           messageId: r?.id,
                                           channelId: r?.channel_id,
                                       })
-                                    : (0, n.jsx)("span", { className: w.QQ, children: t.name }),
+                                    : (0, l.jsx)("span", { className: w.QQ, children: t.name }),
                             ],
                         });
                     },
                 });
     }
     renderContentPlaceholder(e) {
-        let { width: t, height: l } = e;
-        return (0, n.jsx)(z.F, { className: w.Jl, width: t, height: l, opacity: 0.3 });
+        let { width: t, height: n } = e;
+        return (0, l.jsx)(Y.F, { className: w.Jl, width: t, height: n, opacity: 0.3 });
     }
     renderTitle() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
-            { embed: t, renderLinkComponent: l, renderTitle: r, message: i } = this.props,
+            { embed: t, renderLinkComponent: n, renderTitle: r, message: i } = this.props,
             { rawTitle: a, url: o } = t;
         return null == a
             ? null
             : this.shouldShowStaticPlaceholder
-              ? (0, n.jsx)("div", {
+              ? (0, l.jsx)("div", {
                     className: s()(w.gt, w.aK),
                     children: this.renderContentPlaceholder({ width: 400, height: 30 }),
                 })
-              : (0, n.jsx)("div", {
+              : (0, l.jsx)("div", {
                     className: s()(w.gt, w.aK),
                     children:
                         null != o
-                            ? l({
+                            ? n({
                                   className: w.kv,
                                   href: o,
                                   tabIndex: e ? 0 : -1,
@@ -858,21 +925,21 @@ class eI extends r.PureComponent {
     }
     renderDescription() {
         let { embed: e, renderDescription: t } = this.props,
-            { rawDescription: l } = e;
-        return null == l
+            { rawDescription: n } = e;
+        return null == n
             ? null
-            : (0, n.jsx)("div", {
+            : (0, l.jsx)("div", {
                   className: s()(w.cD, w.aK),
                   children: this.shouldShowStaticPlaceholder
                       ? this.renderContentPlaceholder({ width: 400, height: 50 })
-                      : t(e, l, !1),
+                      : t(e, n, !1),
               });
     }
     renderThumbnail() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
             {
                 embed: { thumbnail: t },
-                maxThumbnailWidth: l,
+                maxThumbnailWidth: n,
                 maxThumbnailHeight: r,
                 renderImageComponent: i,
                 autoPlayGif: s,
@@ -880,16 +947,16 @@ class eI extends r.PureComponent {
             { sourceMetadata: a } = this.state;
         return null == t
             ? null
-            : (0, n.jsx)(ep.Y.Consumer, {
-                  children: (n) => {
-                      let { disableAnimations: o } = n;
+            : (0, l.jsx)(ey.Y.Consumer, {
+                  children: (l) => {
+                      let { disableAnimations: o } = l;
                       return i({
                           containerClassName: w.ad,
-                          src: (0, ee.E)(t),
+                          src: (0, en.E)(t),
                           original: t.url,
                           width: t.width,
                           height: t.height,
-                          maxWidth: l,
+                          maxWidth: n,
                           maxHeight: r,
                           shouldLink: e,
                           autoPlay: s && !o,
@@ -897,7 +964,7 @@ class eI extends r.PureComponent {
                           placeholder: t.placeholder,
                           placeholderVersion: t.placeholderVersion,
                           alt:
-                              null == t.description || "" === t.description ? V.intl.string(V.t.X4IxWL) : t.description,
+                              null == t.description || "" === t.description ? O.intl.string(O.t.X4IxWL) : t.description,
                           disableAltTextDisplay: null == t.description || "" === t.description,
                           mosaicStyleAlt: !0,
                           sourceMetadata: a,
@@ -910,31 +977,31 @@ class eI extends r.PureComponent {
         let { embed: e } = this.props,
             { fields: t } = e;
         if (null == t || 0 === t.length) return null;
-        let l = [],
+        let n = [],
             r = null;
-        for (let { rawName: n, rawValue: i, inline: s } of t)
-            (s || null == r || (l.push(r), (r = null)),
+        for (let { rawName: l, rawValue: i, inline: s } of t)
+            (s || null == r || (n.push(r), (r = null)),
                 null == r && (r = []),
-                r.push([this.props.renderTitle(e, n), this.props.renderDescription(e, i, !0)]),
-                (3 !== r.length && s) || (l.push(r), (r = null)));
+                r.push([this.props.renderTitle(e, l), this.props.renderDescription(e, i, !0)]),
+                (3 !== r.length && s) || (n.push(r), (r = null)));
         return (
-            null != r && l.push(r),
-            (0, n.jsx)("div", {
+            null != r && n.push(r),
+            (0, l.jsx)("div", {
                 className: w.j0,
-                children: l.map((e, t) => {
-                    let { length: l } = e;
+                children: n.map((e, t) => {
+                    let { length: n } = e;
                     return e.map((e, r) => {
                         let i,
                             s,
                             [a, o] = e;
-                        return (0, n.jsxs)(
+                        return (0, l.jsxs)(
                             "div",
                             {
                                 className: w.Me,
-                                style: { gridColumn: ((s = r * (i = 12 / l)), `${s + 1} / ${s + i + 1}`) },
+                                style: { gridColumn: ((s = r * (i = 12 / n)), `${s + 1} / ${s + i + 1}`) },
                                 children: [
-                                    (0, n.jsx)("div", { className: w.$L, children: a }),
-                                    (0, n.jsx)("div", { className: w.VN, children: o }),
+                                    (0, l.jsx)("div", { className: w.$L, children: a }),
+                                    (0, l.jsx)("div", { className: w.VN, children: o }),
                                 ],
                             },
                             `${t}-${r}`,
@@ -947,12 +1014,12 @@ class eI extends r.PureComponent {
     renderImages() {
         let { hiddenSpoiler: e = !1, isVisible: t = !0 } =
                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-            { embed: l, message: r, renderImageComponent: i, autoPlayGif: s } = this.props,
+            { embed: n, message: r, renderImageComponent: i, autoPlayGif: s } = this.props,
             { sourceMetadata: a } = this.state,
-            { images: o } = l;
+            { images: o } = n;
         return null == o || null == r
             ? null
-            : (0, n.jsx)(eb, {
+            : (0, l.jsx)(eC, {
                   images: o,
                   message: r,
                   autoPlayGif: s,
@@ -963,8 +1030,8 @@ class eI extends r.PureComponent {
               });
     }
     handleImageHover() {
-        let e = Z.A.getChannel(this.props.message?.channel_id);
-        et.default.track(m.HAw.IMAGE_HOVERED, {
+        let e = et.A.getChannel(this.props.message?.channel_id);
+        el.default.track(p.HAw.IMAGE_HOVERED, {
             guild_id: e?.guild_id,
             channel_id: e?.id,
             image_recommendations_shown: !1,
@@ -974,45 +1041,45 @@ class eI extends r.PureComponent {
         let {
                 hiddenSpoiler: e = !1,
                 isVisible: t = !0,
-                image: l,
-                alt: r = V.intl.string(V.t.X4IxWL),
+                image: n,
+                alt: r = O.intl.string(O.t.X4IxWL),
             } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
             { renderImageComponent: i, className: a, autoPlayGif: o } = this.props,
             { maxMediaWidth: d, maxMediaHeight: u, sourceMetadata: h } = this.state;
-        if (null == l) return null;
-        let c = (0, A.yt)(null != l.url && "" !== l.url ? l.url : (0, ee.E)(l), l.srcIsAnimated),
-            m = {
+        if (null == n) return null;
+        let c = (0, C.yt)(null != n.url && "" !== n.url ? n.url : (0, en.E)(n), n.srcIsAnimated),
+            p = {
                 containerClassName: s()(a, w.W$, w.Lw),
-                src: (0, ee.E)(l),
-                alt: null == l.description || "" === l.description ? r : l.description,
+                src: (0, en.E)(n),
+                alt: null == n.description || "" === n.description ? r : n.description,
                 responsive: !0,
                 limitResponsiveWidth: !0,
-                width: l.width,
-                height: l.height,
+                width: n.width,
+                height: n.height,
                 maxWidth: d,
                 maxHeight: u,
-                original: l.url,
+                original: n.url,
                 shouldLink: t,
-                disableAltTextDisplay: null == l.description || "" === l.description,
+                disableAltTextDisplay: null == n.description || "" === n.description,
                 hiddenSpoilers: e,
-                placeholder: l.placeholder,
-                placeholderVersion: l.placeholderVersion,
-                srcIsAnimated: l.srcIsAnimated,
+                placeholder: n.placeholder,
+                placeholderVersion: n.placeholderVersion,
+                srcIsAnimated: n.srcIsAnimated,
                 mosaicStyleAlt: !0,
             },
-            p = l.url.split(".").pop()?.split("?")[0] ?? "";
+            m = n.url.split(".").pop()?.split("?")[0] ?? "";
         return (
-            "jpg" === p && (p = "jpeg"),
-            (0, n.jsx)(I.G.Consumer, {
+            "jpg" === m && (m = "jpeg"),
+            (0, l.jsx)(I.G.Consumer, {
                 children: (t) =>
-                    (0, n.jsx)(
-                        ep.Y.Consumer,
+                    (0, l.jsx)(
+                        ey.Y.Consumer,
                         {
-                            children: (l) => {
-                                let { disableAnimations: n } = l;
+                            children: (n) => {
+                                let { disableAnimations: l } = n;
                                 return i({
-                                    ...m,
-                                    autoPlay: o && !n && !e,
+                                    ...p,
+                                    autoPlay: o && !l && !e,
                                     renderAccessory: c ? t : null,
                                     onMouseEnter: () => this.handleImageHover(),
                                     sourceMetadata: h,
@@ -1020,7 +1087,7 @@ class eI extends r.PureComponent {
                                 });
                             },
                         },
-                        l.url,
+                        n.url,
                     ),
             })
         );
@@ -1029,7 +1096,7 @@ class eI extends r.PureComponent {
         let {
                 gifv: e = !1,
                 isVisible: t = !0,
-                hiddenSpoiler: l = !1,
+                hiddenSpoiler: n = !1,
             } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
             {
                 embed: { url: r, thumbnail: i, video: s, provider: a },
@@ -1038,29 +1105,29 @@ class eI extends r.PureComponent {
                 renderLinkComponent: u,
                 allowFullScreen: h,
                 autoPlayGif: c,
-                obscureReason: m,
+                obscureReason: p,
             } = this.props,
-            { maxMediaWidth: p, maxMediaHeight: g, sourceMetadata: y } = this.state;
+            { maxMediaWidth: m, maxMediaHeight: g, sourceMetadata: y } = this.state;
         if (null == r || null == i) return null;
         if (e)
             return null == s
                 ? null
-                : (0, n.jsx)(ep.Y.Consumer, {
+                : (0, l.jsx)(ey.Y.Consumer, {
                       children: (e) => {
                           let { disableAnimations: a } = e;
-                          return (0, n.jsx)(ev, {
+                          return (0, l.jsx)(eI, {
                               className: w.W$,
                               href: r,
                               thumbnail: i,
                               video: s,
-                              maxWidth: p,
+                              maxWidth: m,
                               maxHeight: g,
                               responsive: !0,
-                              autoPlay: !l && c && !a && t,
+                              autoPlay: !n && c && !a && t,
                               renderImageComponent: d,
                               playable: t,
-                              hiddenSpoilers: l,
-                              disableAltTextDisplay: null != m,
+                              hiddenSpoilers: n,
+                              disableAltTextDisplay: null != p,
                               placeholder: s.placeholder,
                               placeholderVersion: s.placeholderVersion,
                               sourceMetadata: y,
@@ -1073,14 +1140,14 @@ class eI extends r.PureComponent {
             x = () => {
                 this.setState({ videoControlsShown: !1 });
             },
-            v = (0, n.jsx)(ew, {
+            v = (0, l.jsx)(eb, {
                 className: w.W$,
                 href: r,
                 allowFullScreen: h,
                 thumbnail: i,
                 video: s,
-                provider: (0, en.QY)(a?.name, s?.url),
-                maxWidth: p,
+                provider: (0, ei.QY)(a?.name, s?.url),
+                maxWidth: m,
                 maxHeight: g,
                 responsive: !0,
                 renderImageComponent: d,
@@ -1088,98 +1155,98 @@ class eI extends r.PureComponent {
                 renderLinkComponent: u,
                 onControlsShow: f,
                 onControlsHide: x,
-                playable: t && !l,
+                playable: t && !n,
                 placeholder: s?.placeholder,
                 placeholderVersion: s?.placeholderVersion,
                 sourceMetadata: y,
             }),
             b = this.props.message?.id,
             I = this.props.message?.channel_id,
-            A = s?.proxyURL == null && W(s?.url);
-        if (null == s || (!A && null == s.proxyURL) || null == b || null == I) return v;
-        let S = (0, er.Uj)({ width: s.width, height: s.height, maxWidth: p, maxHeight: g });
-        return (0, n.jsx)(E.A, {
+            C = s?.proxyURL == null && U(s?.url);
+        if (null == s || (!C && null == s.proxyURL) || null == b || null == I) return v;
+        let A = (0, es.Uj)({ width: s.width, height: s.height, maxWidth: m, maxHeight: g });
+        return (0, l.jsx)(E.A, {
             id: `embed:${b}:${r}`,
-            kind: A ? "iframe" : void 0,
+            kind: C ? "iframe" : void 0,
             messageId: b,
             channelId: I,
             source: { kind: "embed", key: r },
             onContextMenu: this.props.onMediaContextMenu,
-            disabled: !t || l,
-            width: S.width,
-            height: S.height,
+            disabled: !t || n,
+            width: A.width,
+            height: A.height,
             children: v,
         });
     }
     renderFooter() {
         let { autoPlayGif: e } = this.props,
-            { footer: t, timestamp: l } = this.props.embed;
+            { footer: t, timestamp: n } = this.props.embed;
         return null != t
-            ? (0, n.jsx)(ep.Y.Consumer, {
+            ? (0, l.jsx)(ey.Y.Consumer, {
                   children: (r) => {
                       let { disableAnimations: i } = r;
-                      return (0, n.jsxs)("div", {
+                      return (0, l.jsxs)("div", {
                           className: s()(w.te, w.aK),
                           children: [
                               null != t.iconProxyURL && "" !== t.iconProxyURL
-                                  ? (0, n.jsx)("img", {
+                                  ? (0, l.jsx)("img", {
                                         alt: "",
                                         className: w.mG,
-                                        src: e && !i ? t.iconProxyURL : ex(t.iconProxyURL),
+                                        src: e && !i ? t.iconProxyURL : ev(t.iconProxyURL),
                                     })
                                   : null,
-                              (0, n.jsxs)("span", {
+                              (0, l.jsxs)("span", {
                                   className: w.oy,
                                   children: [
                                       t.text,
-                                      null != t.text && null != l
-                                          ? (0, n.jsx)("span", { className: w.i8, children: "\u2022" })
+                                      null != t.text && null != n
+                                          ? (0, l.jsx)("span", { className: w.i8, children: "\u2022" })
                                           : null,
-                                      null != l ? (0, el.mk)(l) : null,
+                                      null != n ? (0, er.mk)(n) : null,
                                   ],
                               }),
                           ],
                       });
                   },
               })
-            : null != l
-              ? (0, n.jsx)("div", {
+            : null != n
+              ? (0, l.jsx)("div", {
                     className: s()(w.te, w.aK),
-                    children: (0, n.jsx)("span", { className: w.oy, children: (0, el.mk)(l) }),
+                    children: (0, l.jsx)("span", { className: w.oy, children: (0, er.mk)(n) }),
                 })
               : void 0;
     }
     renderStaticPlaceholderMedia() {
         let { className: e, embed: t } = this.props,
-            { maxMediaWidth: l, maxMediaHeight: r } = this.state,
+            { maxMediaWidth: n, maxMediaHeight: r } = this.state,
             i = t.image ?? t.video;
         if (null == i) return null;
-        let { width: s, height: a } = (0, er.Uj)({ width: i.width, height: i.height, maxWidth: l, maxHeight: r });
-        return (0, n.jsx)(o._, {
+        let { width: s, height: a } = (0, es.Uj)({ width: i.width, height: i.height, maxWidth: n, maxHeight: r });
+        return (0, l.jsx)(o._, {
             className: e,
-            readyState: m.Rv1.READY,
+            readyState: p.Rv1.READY,
             src: "",
             width: s,
             height: a,
-            maxWidth: l,
+            maxWidth: n,
             maxHeight: r,
-            mediaLayoutType: eg.d.STATIC,
+            mediaLayoutType: ef.d.STATIC,
             useFullWidth: !1,
             zoomable: !1,
         });
     }
     renderAudio(e) {
-        let { audio: t, hiddenSpoiler: l, isVisible: r } = e,
-            i = (0, n.jsx)(P.nK.Consumer, {
+        let { audio: t, hiddenSpoiler: n, isVisible: r } = e,
+            i = (0, l.jsx)(N.nK.Consumer, {
                 children: (e) =>
-                    (0, n.jsx)(_.Ay, {
+                    (0, l.jsx)($.Ay, {
                         width: e?.width,
                         src: t.proxyURL,
-                        type: _.Ay.Types.AUDIO,
+                        type: $.Ay.Types.AUDIO,
                         mimeType: null != t.contentType ? [t.contentType] : void 0,
                         autoPlay: !1,
-                        playable: r && !l,
-                        renderLinkComponent: K.bU,
+                        playable: r && !n,
+                        renderLinkComponent: z.bU,
                     }),
             }),
             s = this.props.message?.id,
@@ -1187,54 +1254,54 @@ class eI extends r.PureComponent {
             o = this.props.embed.url;
         return null == s || null == a || null == o
             ? i
-            : (0, n.jsx)(E.A, {
+            : (0, l.jsx)(E.A, {
                   id: `embed-audio:${s}:${o}`,
                   messageId: s,
                   channelId: a,
                   source: { kind: "embed", key: o },
                   onContextMenu: this.props.onMediaContextMenu,
-                  disabled: !r || l,
+                  disabled: !r || n,
                   children: i,
               });
     }
     renderMedia() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
             { embed: t } = this.props,
-            { isVisible: l } = this.state;
+            { isVisible: n } = this.state;
         if (this.shouldShowStaticPlaceholder) return this.renderStaticPlaceholderMedia();
         switch (t.type) {
-            case m.Auw.GIFV:
-                return this.renderVideo({ gifv: !0, hiddenSpoiler: e, isVisible: l });
-            case m.Auw.AUDIO:
-                if (null != t.audio) return this.renderAudio({ audio: t.audio, hiddenSpoiler: e, isVisible: l });
-                return this.renderImage({ hiddenSpoiler: e, isVisible: l, image: t.image, alt: t.rawTitle });
-            case m.Auw.VIDEO:
+            case p.Auw.GIFV:
+                return this.renderVideo({ gifv: !0, hiddenSpoiler: e, isVisible: n });
+            case p.Auw.AUDIO:
+                if (null != t.audio) return this.renderAudio({ audio: t.audio, hiddenSpoiler: e, isVisible: n });
+                return this.renderImage({ hiddenSpoiler: e, isVisible: n, image: t.image, alt: t.rawTitle });
+            case p.Auw.VIDEO:
             default:
-                if (null != t.video) return this.renderVideo({ gifv: !1, hiddenSpoiler: e, isVisible: l });
-                if (null != t.images) return this.renderImages({ hiddenSpoiler: e, isVisible: l });
-                return this.renderImage({ hiddenSpoiler: e, isVisible: l, image: t.image, alt: t.rawTitle });
+                if (null != t.video) return this.renderVideo({ gifv: !1, hiddenSpoiler: e, isVisible: n });
+                if (null != t.images) return this.renderImages({ hiddenSpoiler: e, isVisible: n });
+                return this.renderImage({ hiddenSpoiler: e, isVisible: n, image: t.image, alt: t.rawTitle });
         }
     }
     renderAll() {
         let e,
-            { embed: t, hideMedia: l } = this.props,
-            { isVisible: n } = this.state,
-            r = this.renderProvider(n),
-            i = this.renderAuthor(n),
-            s = this.renderTitle(n),
-            a = ey.Mg.has(t.type) ? null : this.renderDescription(),
+            { embed: t, hideMedia: n } = this.props,
+            { isVisible: l } = this.state,
+            r = this.renderProvider(l),
+            i = this.renderAuthor(l),
+            s = this.renderTitle(l),
+            a = ex.Mg.has(t.type) ? null : this.renderDescription(),
             o = this.renderFields();
-        l || (e = this.renderMedia(!n));
+        n || (e = this.renderMedia(!l));
         let d = this.renderFooter(),
             u = null == e;
         return (
-            (t.type === m.Auw.RICH || t.type === m.Auw.AUDIO) && (u = null == t.video),
+            (t.type === p.Auw.RICH || t.type === p.Auw.AUDIO) && (u = null == t.video),
             {
                 provider: r,
                 author: i,
                 title: s,
                 description: a,
-                thumbnail: !l && u ? this.renderThumbnail(n) : null,
+                thumbnail: !n && u ? this.renderThumbnail(l) : null,
                 fields: o,
                 media: e,
                 footer: d,
@@ -1249,18 +1316,18 @@ class eI extends r.PureComponent {
     };
     getMaxWidth(e) {
         let {
-                embed: { image: t, images: l, video: n, type: r, thumbnail: i },
+                embed: { image: t, images: n, video: l, type: r, thumbnail: i },
             } = this.props,
             { maxMediaWidth: s, maxMediaHeight: a } = this.state,
-            o = t ?? n;
+            o = t ?? l;
         if (null == o) return;
-        let { width: d } = (0, er.Uj)({ width: o.width, height: o.height, maxWidth: s, maxHeight: a });
-        if (!e && (r === m.Auw.VIDEO || d >= 300)) return d + 32;
-        if (r === m.Auw.RICH && void 0 !== l) return 520;
-        if (r === m.Auw.GIFV) {
-            let { width: e } = (0, er.Uj)({
-                width: n?.width ?? i?.width ?? 0,
-                height: n?.height ?? i?.height ?? 0,
+        let { width: d } = (0, es.Uj)({ width: o.width, height: o.height, maxWidth: s, maxHeight: a });
+        if (!e && (r === p.Auw.VIDEO || d >= 300)) return d + 32;
+        if (r === p.Auw.RICH && void 0 !== n) return 520;
+        if (r === p.Auw.GIFV) {
+            let { width: e } = (0, es.Uj)({
+                width: l?.width ?? i?.width ?? 0,
+                height: l?.height ?? i?.height ?? 0,
                 maxWidth: s,
                 maxHeight: a,
             });
@@ -1273,27 +1340,27 @@ class eI extends r.PureComponent {
     }
     isInline() {
         let { hideMedia: e, embed: t } = this.props;
-        return !e && (0, en.NV)(t);
+        return !e && (0, ei.NV)(t);
     }
     renderSuppressButton(e) {
-        return (0, n.jsx)(d.D, {
+        return (0, l.jsx)(d.D, {
             focusProps: { offset: { bottom: 4 } },
             className: w.PP,
             onClick: e,
-            "aria-label": V.intl.string(V.t.GT3fNz),
-            children: (0, n.jsx)(u.XSmallIcon, { size: "xs", color: "currentColor" }),
+            "aria-label": O.intl.string(O.t.GT3fNz),
+            children: (0, l.jsx)(u.XSmallIcon, { size: "xs", color: "currentColor" }),
         });
     }
     renderInlineMediaEmbed = (() => {
         var e = this;
         return function () {
             let t = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
-                { obscureReason: l, className: r } = e.props,
+                { obscureReason: n, className: r } = e.props,
                 i = e.getMaxWidth(!0);
-            return (0, n.jsx)("div", {
+            return (0, l.jsx)("div", {
                 "aria-hidden": t,
                 className: s()(w.JY, r, {
-                    [w.gT]: l === b.Oc.SPOILER,
+                    [w.gT]: n === b.Oc.SPOILER,
                     [w.We]: e.shouldObscure,
                     [w.dK]: t,
                     [w.qU]: e.usesJustifiedAutoStyle(),
@@ -1306,17 +1373,17 @@ class eI extends r.PureComponent {
     usesJustifiedAutoStyle() {
         let { embed: e } = this.props;
         return (
-            e.type === m.Auw.IMAGE ||
-            e.type === m.Auw.VIDEO ||
-            e.type === m.Auw.GIFV ||
-            ((e.type === m.Auw.RICH || e.type === m.Auw.ARTICLE) && (null != e.video || null != e.image))
+            e.type === p.Auw.IMAGE ||
+            e.type === p.Auw.VIDEO ||
+            e.type === p.Auw.GIFV ||
+            ((e.type === p.Auw.RICH || e.type === p.Auw.ARTICLE) && (null != e.video || null != e.image))
         );
     }
     renderEmbedContent = (() => {
         var e = this;
         return function () {
             let t = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
-                { className: l, onSuppressEmbed: r, obscureReason: i } = e.props,
+                { className: n, onSuppressEmbed: r, obscureReason: i } = e.props,
                 {
                     provider: a,
                     author: o,
@@ -1324,11 +1391,11 @@ class eI extends r.PureComponent {
                     description: u,
                     fields: h,
                     thumbnail: c,
-                    media: m,
-                    footer: p,
+                    media: p,
+                    footer: m,
                 } = e.renderAll();
-            return (0, n.jsx)("article", {
-                className: s()(l, w.vO, ef.PT, {
+            return (0, l.jsx)("article", {
+                className: s()(n, w.vO, ew.PT, {
                     [w.dK]: t,
                     [w.o4]: i === b.Oc.SPOILER,
                     [w.q$]: e.shouldObscure,
@@ -1336,11 +1403,11 @@ class eI extends r.PureComponent {
                 }),
                 "aria-hidden": t,
                 style: { borderLeftColor: e.getEmbedColor(t), maxWidth: e.getMaxWidth(!1) },
-                children: (0, n.jsx)("div", {
+                children: (0, l.jsx)("div", {
                     className: w.UT,
-                    children: (0, n.jsxs)("div", {
+                    children: (0, l.jsxs)("div", {
                         className: s()({ [w.Vg]: !0, [w.$H]: null != c }),
-                        children: [null != r ? e.renderSuppressButton(r) : null, a, o, d, u, h, m, c, p],
+                        children: [null != r ? e.renderSuppressButton(r) : null, a, o, d, u, h, p, c, m],
                     }),
                 }),
             });
@@ -1352,28 +1419,28 @@ class eI extends r.PureComponent {
     }
     getSpoilerStyles(e) {
         let {
-                embed: { image: t, images: l, video: n, type: r, rawDescription: i },
+                embed: { image: t, images: n, video: l, type: r, rawDescription: i },
             } = this.props,
             { maxMediaWidth: s, maxMediaHeight: a } = this.state;
         if (!this.usesJustifiedAutoStyle()) return { justifySelf: "start", alignSelf: "start" };
         let o = e ? void 0 : this.getMaxWidth(!1);
-        if (void 0 === o && void 0 === l && r !== m.Auw.RICH) {
-            let e = t ?? n;
+        if (void 0 === o && void 0 === n && r !== p.Auw.RICH) {
+            let e = t ?? l;
             if (void 0 !== e) {
-                let { minWidth: t, minHeight: l } = this.getMinSize() ?? {},
-                    { width: n } = (0, er.Uj)({
+                let { minWidth: t, minHeight: n } = this.getMinSize() ?? {},
+                    { width: l } = (0, es.Uj)({
                         width: e.width,
                         height: e.height,
                         maxWidth: s,
                         maxHeight: a,
                         minWidth: t,
-                        minHeight: l,
+                        minHeight: n,
                     });
-                o = n;
+                o = l;
             }
         }
         let d = 150 / (h.Ay.fontScale / 100),
-            u = null != i ? (0, es.W)(i) : 0,
+            u = null != i ? (0, eo.W)(i) : 0,
             c = (i?.split("\n").length ?? 0) >= 5;
         return { maxWidth: void 0 === o || u >= d || c ? "max-content" : o, justifySelf: "auto" };
     }
@@ -1386,40 +1453,40 @@ class eI extends r.PureComponent {
         return this.shouldObscure && e;
     }
     render() {
-        let { embed: e, obscureReason: t, className: l } = this.props;
-        return null != e.provider && ec.includes(e.provider.name)
-            ? (0, n.jsx)(em, { embed: e, className: l })
+        let { embed: e, obscureReason: t, className: n } = this.props;
+        return null != e.provider && em.includes(e.provider.name)
+            ? (0, l.jsx)(eg, { embed: e, className: n })
             : (function (e) {
-                    if (null == e.url || e.provider?.name !== "Spotify" || e.type !== m.Auw.LINK) return !1;
+                    if (null == e.url || e.provider?.name !== "Spotify" || e.type !== p.Auw.LINK) return !1;
                     try {
                         let t = c.qg(e.url, !0).host;
-                        return B(t);
+                        return Q(t);
                     } catch (e) {
                         return !1;
                     }
                 })(e)
-              ? (0, n.jsx)(X, { embed: e, className: l })
-              : e.provider?.name === "Amazon Music" && e.type === m.Auw.RICH
-                ? (0, n.jsx)(N, { embed: e, className: l })
+              ? (0, l.jsx)(ee, { embed: e, className: n })
+              : e.provider?.name === "Amazon Music" && e.type === p.Auw.RICH
+                ? (0, l.jsx)(P, { embed: e, className: n })
                 : (function (e) {
                         if (
                             null == e.url ||
                             e.provider?.name !== "Apple Music" ||
-                            (e.type !== m.Auw.ARTICLE && e.type !== m.Auw.LINK)
+                            (e.type !== p.Auw.ARTICLE && e.type !== p.Auw.LINK)
                         )
                             return !1;
                         try {
                             let t = c.qg(e.url, !0).host;
-                            return p(t);
+                            return m(t);
                         } catch (e) {
                             return !1;
                         }
                     })(e)
-                  ? (0, n.jsx)(v, { embed: e, className: l })
+                  ? (0, l.jsx)(v, { embed: e, className: n })
                   : this.isInline()
                     ? null != t
-                        ? (0, n.jsx)(Y.Ay, {
-                              type: Y.Ay.Types.ATTACHMENT,
+                        ? (0, l.jsx)(J.Ay, {
+                              type: J.Ay.Types.ATTACHMENT,
                               reason: t,
                               onReveal: this.onReveal,
                               onToggleObscurity: this.onToggleObscurity,
@@ -1432,8 +1499,8 @@ class eI extends r.PureComponent {
                           })
                         : this.renderInlineMediaEmbed()
                     : null != t
-                      ? (0, n.jsx)(Y.Ay, {
-                            type: Y.Ay.Types.EMBED,
+                      ? (0, l.jsx)(J.Ay, {
+                            type: J.Ay.Types.EMBED,
                             onReveal: this.onReveal,
                             onToggleObscurity: this.onToggleObscurity,
                             reason: t,
