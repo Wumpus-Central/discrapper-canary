@@ -9,9 +9,18 @@
 
 .titleRow_SP2x0M {
     align-items: center;
+    gap: var(--space-4)
+}
+
+.titleRow_SP2x0M,
+.titleStack_SP2x0M {
     display: flex;
-    gap: var(--space-4);
     min-width: 0
+}
+
+.titleStack_SP2x0M {
+    flex-direction: column;
+    gap: 1px
 }
 
 .editableRow_SP2x0M:hover {
@@ -29,6 +38,11 @@
 
 .placeholder_SP2x0M {
     font-style: italic
+}
+
+.subtext_SP2x0M {
+    min-width: 0;
+    opacity: .7
 }
 
 .filmstrip_eFDzrU {
@@ -153,4 +167,4 @@
     }
 }
 
-/*# sourceMappingURL=6546c3f8556a725d.css.map*/
+/*# sourceMappingURL=de66a3c3da648a1c.css.map*/
