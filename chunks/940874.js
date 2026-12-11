@@ -210,6 +210,16 @@ n.d(
                         patch: { serverChange: e.server_change },
                     });
             },
+            discord_access_request(e, t) {
+                let { projectId: n } = t;
+                null != e.discord_access_request &&
+                    r.h.dispatch({
+                        type: "CONJURE_CHAT_TURN_PATCH",
+                        projectId: n,
+                        turnId: e.turn_id,
+                        patch: { discordAccessRequest: e.discord_access_request },
+                    });
+            },
             publish_schedule_proposal(e, t) {
                 let { projectId: n } = t;
                 null != e.publish_schedule_proposal &&

@@ -105,6 +105,7 @@ let J = {
     cover_capture: !0,
     debug_compaction_declined: !0,
     debug_compaction_report: !0,
+    discord_access_request: !0,
     deploying: !0,
     error: !0,
     force_compaction_result: !0,
@@ -143,8 +144,8 @@ let J = {
 };
 var k = n(649121),
     M = n(975189),
-    L = n(77729),
-    H = n(209489),
+    H = n(77729),
+    L = n(209489),
     j = n(723702);
 let x = !1;
 (n(643210),
@@ -323,8 +324,8 @@ function en(e) {
             (l = er),
             !x &&
                 ((x = !0),
-                (0, j.xl)() && L.A.powerMonitor.on("resume", l),
-                H.A.addOnlineCallback(l),
+                (0, j.xl)() && H.A.powerMonitor.on("resume", l),
+                L.A.addOnlineCallback(l),
                 "u" > typeof document &&
                     document.addEventListener("visibilitychange", () => {
                         "visible" === document.visibilityState && l();

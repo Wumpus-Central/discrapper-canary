@@ -1434,27 +1434,36 @@ let e5 = new e6(_.h, {
         MESSAGE_CREATE: function (e) {
             let t,
                 n,
-                { channelId: r, message: a, isPushNotification: s } = e,
-                l = eP.get(r),
-                o = l.hasUnread(),
-                d = null != l.lastMessageId && l.lastMessageId >= a.id;
-            l.lastMessageId = a.id;
-            let c = ee.default.getCurrentUser(),
-                u = W.A.getBasicChannel(r);
-            if (null != a.author && null != c && a.author.id === c.id && !en.MRS.SELF_MENTIONABLE_SYSTEM.has(a.type))
+                { channelId: r, message: a, optimistic: s, isPushNotification: l } = e,
+                o = ee.default.getCurrentUser();
+            if (
+                s &&
+                a.state === en.cmJ.SENDING &&
+                a.type === en.lAJ.CHAT_INPUT_COMMAND &&
+                a.author?.bot === !0 &&
+                null != o &&
+                a.interaction?.user.id === o.id
+            )
+                return !1;
+            let d = eP.get(r),
+                c = d.hasUnread(),
+                u = null != d.lastMessageId && d.lastMessageId >= a.id;
+            d.lastMessageId = a.id;
+            let _ = W.A.getBasicChannel(r);
+            if (null != a.author && null != o && a.author.id === o.id && !en.MRS.SELF_MENTIONABLE_SYSTEM.has(a.type))
                 return (
-                    null != l.outgoingAck && l.clearOutgoingAck(), eJ({ channelId: r, messageId: a.id, manual: !1 })
+                    null != d.outgoingAck && d.clearOutgoingAck(), eJ({ channelId: r, messageId: a.id, manual: !1 })
                 );
-            let _ = (0, T.Y)();
-            if (_?.isReady() === !0) {
-                let e = _.getCurrentRoute();
-                f.A.getChatOpen(l.channelId)
-                    ? (t = l.channelId)
+            let E = (0, T.Y)();
+            if (E?.isReady() === !0) {
+                let e = E.getCurrentRoute();
+                f.A.getChatOpen(d.channelId)
+                    ? (t = d.channelId)
                     : e?.name === "channel"
                       ? (t = e.params.channelId)
                       : e?.name === "guilds" && (t = e.params?.channelId);
-            } else null == _ && ((t = J.Ay.getChannelId()), (n = j.Ay.getCurrentSidebarChannelId(t)));
-            let E =
+            } else null == E && ((t = J.Ay.getChannelId()), (n = j.Ay.getCurrentSidebarChannelId(t)));
+            let h =
                 t === r ||
                 n === r ||
                 (function (e, t) {
@@ -1464,16 +1473,16 @@ let e5 = new e6(_.h, {
                     return !1;
                 })(r, (e) => et.A.isFocused(e)) ||
                 em.isAnyWindowFocused(r);
-            if (E && ev(l) && !s) {
-                let e = eb(!0, l.channelId) ? en.JJy.OVERLAY : en.JJy.CHANNEL;
-                return l.ack({
+            if (h && ev(d) && !l) {
+                let e = eb(!0, d.channelId) ? en.JJy.OVERLAY : en.JJy.CHANNEL;
+                return d.ack({
                     messageId: a.id,
                     trackAnalytics: !0,
                     location: { section: e, object: en.ZSU.ACK_INCOMING_MESSAGE, objectType: en.btD.ACK_AUTOMATIC },
                 });
             }
-            if (eb(E && null != i && i.isInstanceLocked(), r))
-                return l.ack({
+            if (eb(h && null != i && i.isInstanceLocked(), r))
+                return d.ack({
                     messageId: a.id,
                     trackAnalytics: !0,
                     location: {
@@ -1483,13 +1492,13 @@ let e5 = new e6(_.h, {
                     },
                 });
             if (
-                (null == l.oldestUnreadMessageId || l.oldestUnreadMessageIdStale
-                    ? (l.oldestUnreadMessageId = a.id)
-                    : o || (0, D.i$)() === r || (l.oldestUnreadMessageId = a.id),
-                !d && l.unreadCount++,
+                (null == d.oldestUnreadMessageId || d.oldestUnreadMessageIdStale
+                    ? (d.oldestUnreadMessageId = a.id)
+                    : c || (0, D.i$)() === r || (d.oldestUnreadMessageId = a.id),
+                !u && d.unreadCount++,
                 !(
                     Q.A.isBlockedOrIgnoredForMessage(a) ||
-                    (a.type === en.lAJ.RECIPIENT_REMOVE && u?.type === en.rbe.GROUP_DM)
+                    (a.type === en.lAJ.RECIPIENT_REMOVE && _?.type === en.rbe.GROUP_DM)
                 ))
             ) {
                 let { shouldMention: e, isMentionLowImportance: t } = (function (e, t, n) {
@@ -1518,8 +1527,8 @@ let e5 = new e6(_.h, {
                             return { shouldMention: !0, isMentionLowImportance: !0 };
                     }
                     return { shouldMention: !1, isMentionLowImportance: !1 };
-                })(a, c, l);
-                e && ((l.isMentionLowImportance = t), l.mentionCount++);
+                })(a, o, d);
+                e && ((d.isMentionLowImportance = t), d.mentionCount++);
             }
         },
         MESSAGE_DELETE: ej,

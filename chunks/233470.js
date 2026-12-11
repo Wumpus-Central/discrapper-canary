@@ -1,7 +1,7 @@
 (n.d(t, {
     Ni: () => G,
     A5: () => e_,
-    rj: () => eN,
+    rj: () => eC,
     gA: () => ec,
     iR: () => eu,
     gg: () => V,
@@ -11,7 +11,8 @@
     $N: () => eA,
     b8: () => et,
     U1: () => ea,
-    qQ: () => eS,
+    r: () => eS,
+    qQ: () => eN,
     GG: () => J,
     su: () => Q,
     a3: () => H,
@@ -21,12 +22,12 @@
     kY: () => eT,
     tf: () => ei,
     hy: () => F,
-    GO: () => eO,
+    GO: () => eR,
     _b: () => ef,
     xo: () => eI,
-    dm: () => eR,
+    dm: () => ey,
     CG: () => er,
-    tp: () => eC,
+    tp: () => eO,
     CW: () => eh,
 }),
     n(938796),
@@ -364,7 +365,7 @@ async function eh(e, t) {
 async function eI(e, t) {
     await eh(e, { guild_id: t, preview_guild_id: t });
     let n = es.get(e);
-    (null != n && (n.applied = el(e)), eO(e));
+    (null != n && (n.applied = el(e)), eR(e));
 }
 async function ep(e) {
     try {
@@ -399,17 +400,21 @@ async function eT(e) {
     (ed(e, n), null != t && t !== n.project.preview_application_id && R(t));
 }
 async function eS(e) {
+    let { body: t } = await l.Bo.put({ url: `${P.Rsh.CONJURE_PROJECT(e)}/discord-mcp-access`, rejectWithError: !0 });
+    ed(e, t);
+}
+async function eN(e) {
     let { body: t } = await l.Bo.put({ url: `${P.Rsh.CONJURE_PROJECT(e)}/collaborator-install`, rejectWithError: !0 });
     ed(e, t);
 }
-function eN(e, t) {
+function eC(e, t) {
     let n = b.Ay.getProject(e),
         i = n?.guild_id == null ? null : A.A.getGuild(n.guild_id);
-    if (null == n || null == i) return eC(e, { allow: t });
+    if (null == n || null == i) return eO(e, { allow: t });
     let r = (0, v.sD)(n, i, t);
-    return null == r ? Promise.reject(Error("The user can allow none of these permissions")) : eC(e, { allow: r });
+    return null == r ? Promise.reject(Error("The user can allow none of these permissions")) : eO(e, { allow: r });
 }
-async function eC(e, t) {
+async function eO(e, t) {
     let n = a.iu(b.Ay.getIntegrationStatus(e)?.approved_bot_permissions ?? "0"),
         i = a.iu(t.allow ?? "0"),
         r = a.iu(t.deny ?? "0");
@@ -423,7 +428,7 @@ async function eC(e, t) {
     let { body: o } = await ea(e);
     return o;
 }
-function eO(e) {
+function eR(e) {
     let t = b.Ay.getProject(e);
     null != t &&
         (ea(e).catch((t) => U.warn("project refresh failed", { projectId: e, err: t })),
@@ -431,6 +436,6 @@ function eO(e) {
             U.warn("bot server list refresh failed", { projectId: e, err: t }),
         ));
 }
-function eR(e, t) {
+function ey(e, t) {
     c.h.dispatch({ type: "CONJURE_PROJECT_SELECT", guildId: e, projectId: t });
 }
