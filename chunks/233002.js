@@ -15,5 +15,7 @@ e.exports = {
     Ze: "dropIndicatorAfter_eFDzrU",
     A: "dropIndicatorBefore_eFDzrU",
     Id: "isDragging_eFDzrU",
+    n_: "tileAction_eFDzrU",
+    Gf: "tileActionSelected_eFDzrU",
     Hu: "entering_eFDzrU",
 };

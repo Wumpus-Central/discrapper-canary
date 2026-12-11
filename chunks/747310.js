@@ -718,7 +718,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 692875, Version Hash: 5b40d08d32ddff87cc19fbe29bc10e66c13fd000`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 692876, Version Hash: 244e9992b67a207fa6fe5b7ea226e6aec277b328`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -790,7 +790,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "692875";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "692876";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -4947,7 +4947,7 @@ let sp = (0, ri.Fe)({
                 n.e(647999),
                 n.e(465574),
                 n.e(679700),
-                n.e(705653),
+                n.e(765114),
                 n.e(195316),
                 n.e(220803),
                 n.e(654624),
@@ -17147,7 +17147,7 @@ let pO = "isHideDevBanner",
                     className: t_()(pC.Wz, pC.mr),
                     children: [
                         (0, D.jsx)(pN, { className: pC.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "692875" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "692876" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -18378,20 +18378,21 @@ var m7 = n(315710),
     g_ = n(521588),
     gE = n(975412),
     gA = n(134294),
-    gf = n(571694),
-    gh = n(713654),
-    gI = n(294176),
-    gp = n(468007),
-    gm = n(148052),
-    gg = n(466906),
-    gT = n(706252);
-function gS(e) {
+    gf = n(42003),
+    gh = n(750323),
+    gI = n(571694),
+    gp = n(713654),
+    gm = n(294176),
+    gg = n(468007),
+    gT = n(148052),
+    gS = n(466906);
+function gN(e) {
     let { channel: t, sessionId: n } = e,
-        { name: i } = (0, gI.r)(n),
+        { name: i } = (0, gm.r)(n),
         r = (0, ef.bG)([e1.A], () => e1.A.getGuild(t.guild_id), [t.guild_id]),
         a = (0, _f.Ay)(t),
-        s = tR.intl.string(gm.default["4nIedb"]),
-        l = (null != r ? (0, gh.gU)(t, r) : null) ?? _s.VoiceNormalIcon,
+        s = tR.intl.string(gT.default["4nIedb"]),
+        l = (null != r ? (0, gp.gU)(t, r) : null) ?? _s.VoiceNormalIcon,
         o = (0, ef.bG)(
             [eV.default],
             () =>
@@ -18399,23 +18400,23 @@ function gS(e) {
                     ? null
                     : t.isDM()
                       ? eV.default.getUser(t.getRecipientId())?.getAvatarURL(void 0, 64)
-                      : (0, gf.Y)(t, 64),
+                      : (0, gI.Y)(t, 64),
             [t, r],
         );
     return (0, D.jsxs)("div", {
-        className: gg.nM,
+        className: gS.nM,
         children: [
             null != r
-                ? (0, D.jsx)(st.Ay, { guild: r, size: st.Ay.Sizes.MEDIUM, active: !0, className: gg.Vs })
+                ? (0, D.jsx)(st.Ay, { guild: r, size: st.Ay.Sizes.MEDIUM, active: !0, className: gS.Vs })
                 : null != o
-                  ? (0, D.jsx)(_r.eu, { src: o, size: _a._3.SIZE_32, "aria-hidden": !0, className: gg.SU })
+                  ? (0, D.jsx)(_r.eu, { src: o, size: _a._3.SIZE_32, "aria-hidden": !0, className: gS.SU })
                   : (0, D.jsx)("div", {
-                        className: gg.ld,
+                        className: gS.ld,
                         "aria-hidden": !0,
                         children: em.createElement(l, { size: "sm", color: ah.A.colors.ICON_STRONG }),
                     }),
             (0, D.jsxs)("div", {
-                className: gg.Qq,
+                className: gS.Qq,
                 children: [
                     (0, D.jsx)(eI.vN, {
                         children: (0, D.jsxs)(lU.N_, {
@@ -18424,14 +18425,14 @@ function gS(e) {
                                 ((0, s_.KV)(t.id, "voice_panel") && e.preventDefault(),
                                     gs.A.channelListScrollTo(t.guild_id ?? V.ME, t.id));
                             },
-                            className: gg.DD,
+                            className: gS.DD,
                             children: [
                                 em.createElement(l, { size: "xs", color: ah.A.colors.ICON_STRONG }),
                                 (0, D.jsx)(r1.E, {
                                     variant: "body-md/medium",
                                     color: "text-strong",
                                     lineClamp: 1,
-                                    className: gg.HA,
+                                    className: gS.HA,
                                     children: a,
                                 }),
                             ],
@@ -18441,7 +18442,7 @@ function gS(e) {
                         variant: "body-xs/medium",
                         color: "text-feedback-positive",
                         lineClamp: 1,
-                        children: tR.intl.formatToPlainString(gm.default.TeD6sn, { deviceName: i }),
+                        children: tR.intl.formatToPlainString(gT.default.TeD6sn, { deviceName: i }),
                     }),
                 ],
             }),
@@ -18451,21 +18452,15 @@ function gS(e) {
                 children: (0, D.jsx)(Aa.K, {
                     variant: "active",
                     size: "sm",
-                    icon: gN,
+                    icon: (0, eH.xl)() ? gf.ExperimentalScreenTransferIcon : gh.ExperimentalBrowserTransferIcon,
                     "aria-label": s,
                     onClick: () => {
-                        (0, gp.A)(t);
+                        (0, gg.A)(t);
                     },
                 }),
             }),
         ],
     });
-}
-function gN(e) {
-    let { size: t, className: n, style: i } = e,
-        r = (0, eH.xl)() ? gT.computer : gT.browser,
-        a = "xs" === t || "sm" === t ? gT[t] : gT.md;
-    return (0, D.jsx)("span", { "aria-hidden": !0, className: t_()(gT.icon, a, r, n), style: i });
 }
 var gC = n(782600),
     gO = n(28499),
@@ -19661,7 +19656,7 @@ function T5() {
                           variant: "body-sm/medium",
                           color: "text-strong",
                           className: t_()(g8.kL, g8.go),
-                          children: (0, D.jsx)(gS, { channel: s, sessionId: i }),
+                          children: (0, D.jsx)(gN, { channel: s, sessionId: i }),
                       })
                     : null != s
                       ? (0, D.jsxs)(D.Fragment, {
@@ -48174,7 +48169,7 @@ let G4 = (0, t$.Fe)({
             n.e(421778),
             n.e(465574),
             n.e(679700),
-            n.e(705653),
+            n.e(765114),
             n.e(195316),
             n.e(220803),
             n.e(606212),
