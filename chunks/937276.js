@@ -1558,6 +1558,7 @@ function n9(e) {
         { owner: a, isSettled: d } = (0, nU.A)(n, !0);
     return (0, s.jsxs)("div", {
         className: o()(n5.Nr, { [n5.Oo]: r }),
+        "data-conjure-project-id": t.conjureProjectId,
         children: [
             (0, s.jsx)(n0, { application: t, className: n5.Iv }),
             (0, s.jsx)(nF.A, { projectId: t.conjureProjectId, size: "sm", onCover: r, className: n5._A }),
