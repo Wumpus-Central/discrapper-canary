@@ -15,15 +15,13 @@ function i(e) {
         return null == t ? [] : (n.add((0, a.A)(t)), [r(t, e.id)]);
     });
 }
-function c(e, n) {
-    let t = new Set([
-            e.activity,
-            e.voice_channel,
-            ...e.app_channels.map((e) => {
+function s(e, n) {
+    let t = new Set(
+            e.app_channels.map((e) => {
                 let { view: n } = e;
                 return n;
             }),
-        ]),
+        ),
         l = (n.newViewChannels ?? []).filter((e) => {
             let { view: n } = e;
             return !t.has(n);
@@ -41,7 +39,7 @@ function c(e, n) {
               ].slice(0, 5),
           };
 }
-function s(e, n) {
+function c(e, n) {
     if (e.length <= n) return e;
     let t = n > 0 && e.charCodeAt(n - 1) >= 55296 && 56319 >= e.charCodeAt(n - 1) ? n - 1 : n;
     return e.slice(0, t);
@@ -64,7 +62,7 @@ function p(e, n, t) {
                           if (!t.has((0, a.A)(e))) return e;
                           for (let n = 2; ; n++) {
                               let l = ` ${n}`,
-                                  u = s(e, Math.max(1, 100 - l.length)).trimEnd(),
+                                  u = c(e, Math.max(1, 100 - l.length)).trimEnd(),
                                   r = `${u}${l}`;
                               if (!t.has((0, a.A)(r))) return r;
                           }
@@ -74,7 +72,7 @@ function p(e, n, t) {
                               if (null != n) return n;
                               let t = (0, a.A)(e.name.trim()),
                                   l = (0, a.A)(e.id);
-                              return s("" !== t ? t : "" !== l ? l : "app", 100);
+                              return c("" !== t ? t : "" !== l ? l : "app", 100);
                           })(l),
                           e.appChannels,
                       ),
@@ -140,7 +138,7 @@ t.d(
     {
         $0: function (e, n) {
             var t;
-            let { personal: l, live: u, channelName: c = () => void 0, buildAppChannels: s = [] } = n,
+            let { personal: l, live: u, channelName: s = () => void 0, buildAppChannels: c = [] } = n,
                 [p] = e.views,
                 f =
                     e.placed || u || null == p
@@ -150,7 +148,7 @@ t.d(
                               voiceChannel: t.voiceChannel,
                               appChannels: t.appChannels.slice(0, 5).map((e) => {
                                   let { id: n, name: t, view: l } = e,
-                                      a = c(n) ?? t;
+                                      a = s(n) ?? t;
                                   return { ...r(a, l), existing: { currentName: a, recordedName: t } };
                               }),
                           })
@@ -182,12 +180,12 @@ t.d(
                                 }),
                             ),
                             i = new Set(e.appChannels.map((e) => (0, a.A)(h(e)))),
-                            c = t.flatMap((e) => {
+                            s = t.flatMap((e) => {
                                 let n = (0, a.A)(e);
                                 return "" === n || i.has(n) ? [] : (i.add(n), [r(e, u.has(e) ? e : l.id)]);
                             });
-                        return { ...e, appChannels: [...e.appChannels, ...c].slice(0, 5) };
-                    })(f, e.views, s)
+                        return { ...e, appChannels: [...e.appChannels, ...s].slice(0, 5) };
+                    })(f, e.views, c)
                   : f;
         },
         F7: function (e, n) {
@@ -197,8 +195,8 @@ t.d(
         OT: function (e, n, t) {
             let { live: a, placed: u, mounted: r } = t,
                 i = o(e, r),
-                c = i.app_channels.some((e) => e.private);
-            return a && !u && !c && (0, l.isEqual)(i, o(n)) ? null : i;
+                s = i.app_channels.some((e) => e.private);
+            return a && !u && !s && (0, l.isEqual)(i, o(n)) ? null : i;
         },
         RX: function (e, n) {
             let t = new Set(
@@ -243,9 +241,9 @@ t.d(
         db: function (e) {
             if (null == e || !e.placed) return null;
             let n = d(e);
-            if (null != n) return c(n.wire, e);
+            if (null != n) return s(n.wire, e);
             let { activity: t, voiceChannel: l, appChannels: a } = e.mounts;
-            return c(
+            return s(
                 {
                     activity: t,
                     voice_channel: l,
@@ -278,7 +276,12 @@ t.d(
                 : ((t.find((n) => n.suggestedSurfaces.includes(e)) ?? t[0])?.id ?? null);
         },
         mT: function (e, n) {
-            let t = f(e),
+            let t = new Set(
+                    e.appChannels.map((e) => {
+                        let { view: n } = e;
+                        return n;
+                    }),
+                ),
                 l = (n.newViewChannels ?? []).filter((e) => {
                     let { view: n } = e;
                     return !t.has(n);
@@ -304,24 +307,24 @@ t.d(
             let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : new Set(),
                 u = f(e);
             function r(n, r, i) {
-                let c = e.appChannels
+                let s = e.appChannels
                         .filter((e) => e.view === n)
                         .map((e) => ({
                             key: e.key,
                             name: e.existing?.currentName ?? (0, a.A)(e.name),
                             creates: v(e, t),
                         })),
-                    s = {
+                    c = {
                         view: n,
                         name: r,
                         missing: i,
-                        channels: c.map((e) => e.name),
-                        createsChannel: c.some((e) => e.creates),
-                        appChannels: c,
+                        channels: s.map((e) => e.name),
+                        createsChannel: s.some((e) => e.creates),
+                        appChannels: s,
                     };
                 return (
-                    !i && (l.has(n) && 0 === c.length ? (s.status = "cant_add") : u.has(n) || (s.status = "unplaced")),
-                    s
+                    !i && (l.has(n) && 0 === s.length ? (c.status = "cant_add") : u.has(n) || (c.status = "unplaced")),
+                    c
                 );
             }
             let i = new Set(
@@ -330,13 +333,13 @@ t.d(
                         return n;
                     }),
                 ),
-                c = [...f(e)].filter((e) => !i.has(e));
+                s = [...f(e)].filter((e) => !i.has(e));
             return [
                 ...n.map((e) => {
                     let { id: n, name: t } = e;
                     return r(n, t, !1);
                 }),
-                ...c.map((e) => r(e, e, !0)),
+                ...s.map((e) => r(e, e, !0)),
             ];
         },
     },

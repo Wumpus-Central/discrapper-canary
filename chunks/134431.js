@@ -59,10 +59,10 @@ function x(e, t, n) {
           }
         : null;
 }
-function H(e, t) {
+function T(e, t) {
     return { key: `modified:${e}`, group: "modified", icon: e, label: t, detail: null };
 }
-function T(e) {
+function H(e) {
     return null != e && !0 !== e.safetyHold && (0, _.l)(e.publishState);
 }
 function O(e) {
@@ -91,7 +91,7 @@ n.d(
     t,
     {},
     {
-        SB: T,
+        SB: H,
         _k: function (e) {
             let {
                     project: t,
@@ -221,7 +221,7 @@ n.d(
                                               ? null == i || null == r
                                                   ? []
                                                   : (r.coverImage ?? null) !== (i.coverImage ?? null)
-                                                    ? [H("cover", a)]
+                                                    ? [T("cover", a)]
                                                     : []
                                               : n === l
                                                 ? []
@@ -235,7 +235,7 @@ n.d(
                                                             detail: null,
                                                         },
                                                     ]
-                                                  : [H("cover", a)];
+                                                  : [T("cover", a)];
                                       })(e);
                                   return [
                                       ...c,
@@ -245,15 +245,15 @@ n.d(
                                           if (null == n || null == l || !(0, m._7)(t)) return [];
                                           let i = [];
                                           return (
-                                              n.name !== t.name && i.push(H("name", S.intl.string(j.default.knevPu))),
+                                              n.name !== t.name && i.push(T("name", S.intl.string(j.default.knevPu))),
                                               null != l.icon &&
                                                   l.icon !== n.icon &&
-                                                  i.push(H("icon", S.intl.string(j.default.H14A8i))),
+                                                  i.push(T("icon", S.intl.string(j.default.H14A8i))),
                                               Array.from((l.description ?? "").trim())
                                                   .slice(0, 400)
                                                   .join("")
                                                   .trim() !== (n.description ?? "") &&
-                                                  i.push(H("description", S.intl.string(j.default.ynaGa1))),
+                                                  i.push(T("description", S.intl.string(j.default.ynaGa1))),
                                               i
                                           );
                                       })(e),
@@ -347,17 +347,14 @@ n.d(
                                 i = null == e ? null : x(e, t, n);
                             if (null == i || t?.views == null) return l;
                             let r = e?.install_scope === "user",
-                                a =
-                                    l ??
-                                    (0, C.aO)(
-                                        (0, C.$0)(t.views, {
-                                            personal: r,
-                                            live: !0,
-                                            buildAppChannels: t.previewAppChannels,
-                                        }),
-                                    ),
-                                { activity: u = a.activity, voiceChannel: s = a.voice_channel } = i;
-                            return { ...a, activity: u, voice_channel: s };
+                                a = (0, C.$0)(t.views, {
+                                    personal: r,
+                                    live: !0,
+                                    buildAppChannels: t.previewAppChannels,
+                                }),
+                                u = l ?? (0, C.aO)(r ? a : (0, C.mT)(a, t.views)),
+                                { activity: s = u.activity, voiceChannel: o = u.voice_channel } = i;
+                            return { ...u, activity: s, voice_channel: o };
                         })(t, n, z),
                     [t, n, z],
                 ),
@@ -367,7 +364,7 @@ n.d(
                         let { project: t, liveApplication: n, previewApplication: l } = e;
                         return !(0, m._7)(t) || (null != n && null != l);
                     })({ project: t, status: n, liveApplication: v, previewApplication: A, pendingBotPermissions: _ }),
-                D = null != t && T(n);
+                D = null != t && H(n);
             return (
                 l.useEffect(() => {
                     null != e && D && !W && B(e);
