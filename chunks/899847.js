@@ -61,6 +61,7 @@ n.d(
                         totalSpendCurrency: r?.total_spend?.currency ?? null,
                         spendingLimit: n.spending_limit ?? null,
                         monthlyPurchases: n.monthly_purchases ?? null,
+                        subscriptionPurchasesAllowed: n.subscription_purchases_allowed ?? null,
                         invoices: r?.invoices ?? [],
                         gifts: r?.gifts ?? [],
                     };
@@ -139,6 +140,7 @@ n.d(
                         totalSpendCurrency: s?.total_spend?.currency ?? null,
                         spendingLimit: r.spending_limit ?? null,
                         monthlyPurchases: r.monthly_purchases ?? null,
+                        subscriptionPurchasesAllowed: r.subscription_purchases_allowed ?? null,
                         invoices: s?.invoices ?? [],
                         gifts: s?.gifts ?? [],
                     };

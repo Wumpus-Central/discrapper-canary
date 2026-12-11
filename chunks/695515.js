@@ -10,11 +10,11 @@ let c = null,
     u = null,
     _ = {},
     E = !1,
-    A = w(),
-    f = G(),
+    A = G(),
+    f = x(),
     h = null,
     I = null,
-    p = U(),
+    p = w(),
     m = !1,
     g = !1,
     T = !1,
@@ -26,18 +26,19 @@ let c = null,
     y = null,
     L = null,
     b = null,
-    D = {},
+    D = null,
     v = {},
-    P = null,
-    M = {};
-function U() {
+    P = {},
+    M = null,
+    U = {};
+function w() {
     return window?.location?.pathname === d.he.FAMILY_CENTER_MY_FAMILY
         ? d.u9.REQUESTS
         : window?.location?.pathname === d.he.FAMILY_CENTER_SETTINGS
           ? d.u9.SETTINGS
           : d.u9.ACTIVITY;
 }
-function w() {
+function G() {
     let e = new Map();
     return (
         e.set(d.NV.USER_ADD, new Map()),
@@ -51,7 +52,7 @@ function w() {
         e
     );
 }
-function G() {
+function x() {
     return {
         [d.NV.USER_ADD]: 0,
         [d.NV.GUILD_ADD]: 0,
@@ -63,35 +64,36 @@ function G() {
         [d.NV.GIFTS]: 0,
     };
 }
-function x() {
+function k() {
     ((c = null),
         (u = null),
-        (A = w()),
-        (f = G()),
+        (A = G()),
+        (f = x()),
         (C = []),
         (O = []),
         (R = null),
         (y = null),
         (L = null),
         (b = null),
-        (D = {}),
-        (v = {}));
+        (D = null),
+        (v = {}),
+        (P = {}));
 }
-function k() {
+function F() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [],
         t = (arguments.length > 1 && arguments[1], null != c ? _[c] : void 0);
     return (
         (_ = e.length > 0 ? e.reduce((e, t) => ({ ...e, [t.user_id]: t }), {}) : {}),
         (E = !0),
-        null != t && _[t.user_id]?.link_status !== d.Ef.ACTIVE && x(),
+        null != t && _[t.user_id]?.link_status !== d.Ef.ACTIVE && k(),
         _
     );
 }
-function F(e) {
+function B(e) {
     void 0 !== e && (f = e);
 }
-function B(e, t) {
-    let n = t ? A : w();
+function V(e, t) {
+    let n = t ? A : G();
     return (
         e.forEach((e) => {
             let t = e.display_type,
@@ -101,8 +103,8 @@ function B(e, t) {
         (A = n)
     );
 }
-function V(e) {
-    M = e.reduce(
+function H(e) {
+    U = e.reduce(
         (e, t) => ({
             ...e,
             [t.id]: {
@@ -110,11 +112,11 @@ function V(e) {
                 approximateMemberCount: t.approximate_member_count ?? 0,
             },
         }),
-        M,
+        U,
     );
 }
-function H(e) {
-    D = e.reduce((e, t) => {
+function j(e) {
+    v = e.reduce((e, t) => {
         if (null != t.invoice_items && t.invoice_items.length > 0) {
             let n = t.invoice_items[0],
                 i = n.sku_id,
@@ -125,20 +127,20 @@ function H(e) {
         return e;
     }, {});
 }
-function j(e) {
-    v = e.reduce((e, t) => ((e[t.entitlement_id] = t), e), {});
-}
-function W() {
-    ((g = !0), (T = !1));
+function W(e) {
+    P = e.reduce((e, t) => ((e[t.entitlement_id] = t), e), {});
 }
 function Y() {
+    ((g = !0), (T = !1));
+}
+function K() {
     if (!g) return !1;
     ((g = !1), (T = !0));
 }
-function K() {
+function $() {
     g = !1;
 }
-function $(e) {
+function z(e) {
     let { linkedUsers: t, familyCenterTeenActivity: n, ageGroup: i } = e,
         {
             actions: r,
@@ -152,38 +154,40 @@ function $(e) {
             totalSpendCurrency: f,
             spendingLimit: h,
             monthlyPurchases: I,
-            invoices: p,
-            gifts: N,
+            subscriptionPurchasesAllowed: p,
+            invoices: N,
+            gifts: v,
         } = n;
     ((c = o),
         (u = d),
-        B(r),
-        F(s),
-        V(a),
-        k(t),
-        null != p && H(p),
+        V(r),
+        B(s),
+        H(a),
+        F(t),
         null != N && j(N),
+        null != v && W(v),
         (C = _),
         (O = E),
         (R = A),
         (y = f),
         (L = h ?? null),
         (b = I ?? null),
-        (P = i ?? null),
+        (D = p ?? null),
+        (M = i ?? null),
         (g = !1),
         (T = !1),
         (S = l.default.fromTimestamp(Date.now())),
         (m = !0));
 }
-function z(e) {
-    let { linkedUsers: t } = e;
-    k(t);
-}
 function X(e) {
     let { linkedUsers: t } = e;
-    k(t);
+    F(t);
 }
 function q(e) {
+    let { linkedUsers: t } = e;
+    F(t);
+}
+function Q(e) {
     let { familyCenterTeenActivity: t } = e;
     if (void 0 === t) return !1;
     let {
@@ -200,14 +204,15 @@ function q(e) {
         gifts: f,
         spendingLimit: h,
         monthlyPurchases: I,
+        subscriptionPurchasesAllowed: p,
     } = t;
     ((c = a),
         (u = s),
-        B(n),
-        F(i),
-        V(r),
-        null != A && H(A),
-        null != f && j(f),
+        V(n),
+        B(i),
+        H(r),
+        null != A && j(A),
+        null != f && W(f),
         (C = o),
         (O = d),
         (g = !1),
@@ -215,30 +220,31 @@ function q(e) {
         (R = _),
         (y = E),
         (L = h ?? null),
-        (b = I ?? null));
-}
-function Q(e) {
-    let { familyCenterTeenActivity: t } = e,
-        { actions: n, guilds: i } = t;
-    (B(n, !0), V(i));
+        (b = I ?? null),
+        (D = p ?? null));
 }
 function J(e) {
-    let { linkedUsers: t } = e;
-    k(t);
+    let { familyCenterTeenActivity: t } = e,
+        { actions: n, guilds: i } = t;
+    (V(n, !0), H(i));
 }
 function Z(e) {
     let { linkedUsers: t } = e;
-    k(t, !0);
+    F(t);
 }
 function ee(e) {
+    let { linkedUsers: t } = e;
+    F(t, !0);
+}
+function et(e) {
     let { linkCode: t, expiresAt: n } = e;
     ((h = t), (I = n));
 }
-function et(e) {
+function en(e) {
     let { tab: t } = e;
     p = t;
 }
-function en(e) {
+function ei(e) {
     let { user: t } = e;
     if (void 0 === t.linked_users) return !1;
     let n = a.default.getUsers();
@@ -247,76 +253,76 @@ function en(e) {
         return void 0 === n[t];
     }) && t.linked_users.length > Object.keys(_).length
         ? o.Ay.fetchLinkedUsers()
-        : k(t.linked_users);
-}
-function ei(e) {
-    let { linkedUsers: t } = e;
-    if (null == t) return !1;
-    k(t.map((e) => ({ ...e, teen_requires_parental_consent: _[e.user_id]?.teen_requires_parental_consent ?? !1 })));
+        : F(t.linked_users);
 }
 function er(e) {
+    let { linkedUsers: t } = e;
+    if (null == t) return !1;
+    F(t.map((e) => ({ ...e, teen_requires_parental_consent: _[e.user_id]?.teen_requires_parental_consent ?? !1 })));
+}
+function ea(e) {
     let { countryCode: t } = e;
     null != t && (N = (0, i.XF)(t) ?? null);
 }
-function ea() {
-    (x(),
+function es() {
+    (k(),
         (_ = {}),
         (h = null),
         (I = null),
-        (M = {}),
+        (U = {}),
         (g = !1),
         (T = !1),
         (S = null),
-        (p = U()),
+        (p = w()),
         (E = !1),
-        (P = null),
+        (M = null),
         (m = !1));
 }
-class es extends r.A {
+class el extends r.A {
     static displayName = "FamilyCenterStore";
     static LATEST_SNAPSHOT_VERSION = 3;
     constructor() {
         super({
-            CONNECTION_OPEN: ei,
-            CURRENT_USER_UPDATE: en,
+            CONNECTION_OPEN: er,
+            CURRENT_USER_UPDATE: ei,
             CACHE_LOADED_LAZY: () => this.loadCache(),
-            FAMILY_CENTER_INITIAL_LOAD: $,
-            FAMILY_CENTER_FETCH_START: W,
-            FAMILY_CENTER_INITIAL_LOAD_FAILURE: Y,
-            FAMILY_CENTER_LINKED_USERS_FETCH_SUCCESS: z,
-            FAMILY_CENTER_TEEN_ACTIVITY_FETCH_SUCCESS: q,
-            FAMILY_CENTER_TEEN_ACTIVITY_FETCH_FAILURE: K,
-            FAMILY_CENTER_TEEN_ACTIVITY_MORE_FETCH_SUCCESS: Q,
-            FAMILY_CENTER_REQUEST_LINK_SUCCESS: X,
-            FAMILY_CENTER_REQUEST_LINK_UPDATE_SUCCESS: J,
-            FAMILY_CENTER_REQUEST_LINK_REMOVE_SUCCESS: Z,
-            FAMILY_CENTER_LINK_CODE_FETCH_SUCCESS: ee,
-            FAMILY_CENTER_HANDLE_TAB_SELECT: et,
-            SET_LOCATION_METADATA: er,
-            LOGOUT: ea,
+            FAMILY_CENTER_INITIAL_LOAD: z,
+            FAMILY_CENTER_FETCH_START: Y,
+            FAMILY_CENTER_INITIAL_LOAD_FAILURE: K,
+            FAMILY_CENTER_LINKED_USERS_FETCH_SUCCESS: X,
+            FAMILY_CENTER_TEEN_ACTIVITY_FETCH_SUCCESS: Q,
+            FAMILY_CENTER_TEEN_ACTIVITY_FETCH_FAILURE: $,
+            FAMILY_CENTER_TEEN_ACTIVITY_MORE_FETCH_SUCCESS: J,
+            FAMILY_CENTER_REQUEST_LINK_SUCCESS: q,
+            FAMILY_CENTER_REQUEST_LINK_UPDATE_SUCCESS: Z,
+            FAMILY_CENTER_REQUEST_LINK_REMOVE_SUCCESS: ee,
+            FAMILY_CENTER_LINK_CODE_FETCH_SUCCESS: et,
+            FAMILY_CENTER_HANDLE_TAB_SELECT: en,
+            SET_LOCATION_METADATA: ea,
+            LOGOUT: es,
         });
     }
     initialize() {
         this.waitFor(a.default);
     }
     loadCache() {
-        let e = this.readSnapshot(es.LATEST_SNAPSHOT_VERSION);
+        let e = this.readSnapshot(el.LATEST_SNAPSHOT_VERSION);
         null != e &&
-            (k(e.linkedUsers),
-            V(e.guilds),
-            B(e.teenActivity),
+            (F(e.linkedUsers),
+            H(e.guilds),
+            V(e.teenActivity),
             (f = e.teenActivityTotals.reduce((e, t) => {
                 let [n, i] = t.split(":"),
                     r = (function (e) {
                         for (let t of Object.values(d.NV)) if (t.toString() === e) return t;
                     })(n);
                 return void 0 === r ? e : { ...e, [r]: parseInt(i, 10) };
-            }, G())));
+            }, x())));
     }
     takeSnapshot() {
         let e;
         return {
-            version: es.LATEST_SNAPSHOT_VERSION,
+            version: el.LATEST_SNAPSHOT_VERSION,
             data: {
                 linkedUsers: Object.values(_),
                 teenActivityTotals: Object.entries(f).map((e) => {
@@ -329,7 +335,7 @@ class es extends r.A {
                         e.push(...Array.from(t.values()));
                     }),
                     e),
-                guilds: Object.values(M),
+                guilds: Object.values(U),
             },
         };
     }
@@ -360,7 +366,7 @@ class es extends r.A {
         return I;
     }
     getGuild(e) {
-        return M[e];
+        return U[e];
     }
     getSelectedTab() {
         return p;
@@ -399,7 +405,7 @@ class es extends r.A {
         let e = null,
             t = 0,
             n = !1;
-        for (let i of Object.values(v))
+        for (let i of Object.values(P))
             if (null != i.price) {
                 if (null != e && i.price.currency !== e) return null;
                 ((e = i.price.currency), (t += i.price.amount), (n = !0));
@@ -412,14 +418,17 @@ class es extends r.A {
     getMonthlyPurchases() {
         return b;
     }
-    getPurchaseInfo(e) {
-        return D[e];
+    getSubscriptionPurchasesAllowed() {
+        return D ?? void 0;
     }
-    getGiftInfo(e) {
+    getPurchaseInfo(e) {
         return v[e];
     }
+    getGiftInfo(e) {
+        return P[e];
+    }
     getAgeGroup() {
-        return P;
+        return M;
     }
     canRefetch() {
         return null === S || l.default.age(S) > d.fD;
@@ -429,5 +438,5 @@ class es extends r.A {
         return e?.restrictedSchedule?.isInRestrictedHours() ?? !1;
     }
 }
-let el = new es();
-n.d(t, {}, { A: el });
+let eo = new el();
+n.d(t, {}, { A: eo });
