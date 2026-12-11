@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => X, zN: () => x, Ww: () => k, U: () => G }), n(321073));
+(n.d(t, { Ay: () => q, zN: () => k, Ww: () => F, U: () => x }), n(321073));
 var i,
     r = n(620632),
     a = n(73153),
@@ -17,7 +17,10 @@ var f = n(115560),
     I = n(113267),
     p = n(182025),
     m = n(418644);
-function g(e) {
+(n(323874), n(14289), n(35956));
+var g = n(807880),
+    T = n(194139);
+function S(e) {
     try {
         let t = new URL(e, location.href);
         return t.origin + t.pathname;
@@ -25,16 +28,12 @@ function g(e) {
         return null;
     }
 }
-function T(e, t) {
-    return e <= 0 || t < e ? 0 : S(t - e);
-}
-function S(e) {
+function N(e) {
     return Math.round(10 * e) / 10;
 }
-(n(323874), n(14289), n(35956));
-var N = n(700224);
-let C = new Set([p.xo.CACHED, p.xo.SKIPPED, p.xo.PREFETCHED, p.xo.IN_FLIGHT]),
-    O = {
+var C = n(700224);
+let O = new Set([p.xo.CACHED, p.xo.SKIPPED, p.xo.PREFETCHED, p.xo.IN_FLIGHT]),
+    R = {
         [p.Vj.SETTLED]: p.nW.READY,
         [p.Vj.CAPPED]: p.nW.READY,
         [p.Vj.FAILED]: p.nW.FAILED,
@@ -44,7 +43,7 @@ let C = new Set([p.xo.CACHED, p.xo.SKIPPED, p.xo.PREFETCHED, p.xo.IN_FLIGHT]),
         [p.Vj.REUSED]: p.nW.REUSED,
         [p.Vj.ABANDONED]: p.nW.ABANDONED,
     };
-var R = (((i = {}).STARTED = "started"), (i.LAUNCHED = "launched"), (i.CLOSED = "closed"), i);
+var L = (((i = {}).STARTED = "started"), (i.LAUNCHED = "launched"), (i.CLOSED = "closed"), i);
 class y {
     launchId = (0, f.A)();
     frameId;
@@ -85,7 +84,7 @@ class y {
         return this.steps.some((t) => t.step === e);
     }
     span(e, t) {
-        if ("closed" === this.currentPhase) return t(N.U);
+        if ("closed" === this.currentPhase) return t(C.U);
         let n = this.startSpan(e);
         return this.runSpan(n, t);
     }
@@ -210,7 +209,7 @@ class y {
         let n,
             i,
             { applicationId: r, surface: a, trigger: s, detailCollected: l, traceGrant: o } = this.options;
-        n = null != this.readyAt ? p.nW.READY : O[e.type];
+        n = null != this.readyAt ? p.nW.READY : R[e.type];
         let d = null;
         e.type === p.Vj.FAILED &&
             (d = (function (e) {
@@ -280,39 +279,40 @@ class y {
     }
     buildStepRecord(e) {
         let t = null;
-        null != e.end && (t = L(e.end - e.start));
+        null != e.end && (t = b(e.end - e.start));
         let n = [];
         for (let { kind: t, entry: i } of e.claims)
             null != i &&
                 n.push(
                     (function (e, t, n) {
-                        let i = (t.serverTiming ?? []).map((e) => {
-                            let { name: t, duration: n, description: i } = e;
-                            return { name: t, duration: n, description: i };
-                        });
-                        return {
-                            kind: e,
-                            path: (function (e) {
-                                try {
-                                    return new URL(e, location.href).pathname;
-                                } catch {
-                                    return "";
-                                }
-                            })(t.name),
-                            startMs: S(t.startTime - n),
-                            durationMs: S(t.duration),
-                            phases: {
-                                dns: T(t.domainLookupStart, t.domainLookupEnd),
-                                connect: T(t.connectStart, t.connectEnd),
-                                tls: T(t.secureConnectionStart, t.connectEnd),
-                                request: T(t.requestStart, t.responseStart),
-                                ttfb: T(t.startTime, t.responseStart),
-                                download: T(t.responseStart, t.responseEnd),
-                            },
-                            transferSize: t.transferSize,
-                            protocol: t.nextHopProtocol,
-                            serverTiming: i,
-                        };
+                        let i = (0, g.O)(t),
+                            r = [];
+                        return (
+                            i ||
+                                null == t.serverTiming ||
+                                (r = t.serverTiming.map((e) => {
+                                    let { name: t, duration: n, description: i } = e;
+                                    return { name: t, duration: n, description: i };
+                                })),
+                            {
+                                kind: e,
+                                path: (function (e) {
+                                    try {
+                                        return new URL(e, location.href).pathname;
+                                    } catch {
+                                        return "";
+                                    }
+                                })(t.name),
+                                fromBrowserCache: i,
+                                startMs: N(t.startTime - n),
+                                durationMs: N(t.duration),
+                                phases: (0, T.K)(t),
+                                connectionReused: (0, T.D)(t, i),
+                                transferSize: t.transferSize,
+                                protocol: t.nextHopProtocol,
+                                serverTiming: r,
+                            }
+                        );
                     })(t, i, this.startTime),
                 );
         return {
@@ -329,7 +329,7 @@ class y {
     }
     endStep(e, t) {
         "closed" !== this.currentPhase &&
-            ((e.end = performance.now()), (e.status ??= t), C.has(e.status) && this.releaseStepClaims(e));
+            ((e.end = performance.now()), (e.status ??= t), O.has(e.status) && this.releaseStepClaims(e));
     }
     claim(e, t, n) {
         let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : e.start,
@@ -340,18 +340,18 @@ class y {
         (clearTimeout(this.timer), (this.timer = setTimeout(() => this.finish({ type: t }), e)));
     }
     relative(e) {
-        return null == e ? null : L(e - this.startTime);
+        return null == e ? null : b(e - this.startTime);
     }
 }
-function L(e) {
+function b(e) {
     return Math.round(10 * e) / 10;
 }
-var b = n(430593),
-    D = n(400421);
-let v = [];
-var P = n(652215);
-let M = new Map(),
-    U = new (class {
+var D = n(430593),
+    v = n(400421);
+let P = [];
+var M = n(652215);
+let U = new Map(),
+    w = new (class {
         claimsByKey = new Map();
         observer = null;
         addClaim(e) {
@@ -410,16 +410,16 @@ let M = new Map(),
             }
         }
     })(),
-    w = new Set([p.cu.SIDEBAR_MOUSEDOWN, p.cu.NAVIGATION]);
-function G(e, t, n, i) {
-    let a = M.get(t);
+    G = new Set([p.cu.SIDEBAR_MOUSEDOWN, p.cu.NAVIGATION]);
+function x(e, t, n, i) {
+    let a = U.get(t);
     switch (a?.phase) {
         case void 0:
-        case R.CLOSED:
+        case L.CLOSED:
             break;
-        case R.STARTED:
+        case L.STARTED:
             return a;
-        case R.LAUNCHED:
+        case L.LAUNCHED:
             a.finish({ type: p.Vj.SUPERSEDED });
     }
     let s = new y({
@@ -427,44 +427,44 @@ function G(e, t, n, i) {
         applicationId: n,
         surface: i,
         trigger: e,
-        detailCollected: (0, D.K4)() || null != b.A.getGrant(),
-        requestFrameReport: F,
-        traceGrant: null != b.A.getGrant(),
+        detailCollected: (0, v.K4)() || null != D.A.getGrant(),
+        requestFrameReport: B,
+        traceGrant: null != D.A.getGrant(),
         resources: (function (e) {
             let t = [],
-                n = g((0, l.SR)(e));
+                n = S((0, l.SR)(e));
             null != n && t.push({ kind: p.tP.PROXY_TICKET, key: n });
             let i = (0, l.ah)(e);
             if (null != i) {
-                let e = g(i);
+                let e = S(i);
                 null != e && t.push({ kind: p.tP.PREWARM, key: e });
             }
             let a = [],
                 s = (0, u.pl)(e);
             if (null != s) {
-                let e = g(s);
+                let e = S(s);
                 null != e && a.push({ kind: p.tP.CSP, key: e });
             }
             let o = [],
-                d = g((0, r.TP)() + P.Rsh.APPLICATION_PUBLIC(e));
+                d = S((0, r.TP)() + M.Rsh.APPLICATION_PUBLIC(e));
             return (
                 null != d && o.push({ kind: p.tP.APPLICATION, key: d }),
                 { [p.aY.PROXY_TICKET]: t, [p.aY.CSP]: a, [p.aY.APPLICATION]: o }
             );
         })(n),
-        resourceMatcher: U,
-        onClose: B,
+        resourceMatcher: w,
+        onClose: V,
     });
-    return (M.set(t, s), s);
-}
-function x(e) {
-    return M.get(e) ?? null;
+    return (U.set(t, s), s);
 }
 function k(e) {
-    let t = E.A.getFrameByIframeId(e);
-    return null == t ? null : x(t.id);
+    return U.get(e) ?? null;
 }
-function F(e, t) {
+function F(e) {
+    let t = E.A.getFrameByIframeId(e);
+    return null == t ? null : k(t.id);
+}
+function B(e, t) {
     a.h.dispatch({
         type: "FRAME_LAUNCH_REPORT_REQUEST",
         launchId: e.launchId,
@@ -473,8 +473,8 @@ function F(e, t) {
         iframeId: t,
     });
 }
-function B(e, t) {
-    (M.get(e.frameId) === e && M.delete(e.frameId),
+function V(e, t) {
+    (U.get(e.frameId) === e && U.delete(e.frameId),
         a.h.dispatch({ type: "FRAME_LAUNCH_TIMING_CLOSED", record: t }),
         t.detailCollected &&
             (function (e, t) {
@@ -495,22 +495,22 @@ function B(e, t) {
                             : (performance.mark(e, { startTime: a }), i.marks.push(e));
                     }
                 } catch {}
-                for (v.push(i); v.length > 20;) {
-                    let e = v.shift();
+                for (P.push(i); P.length > 20;) {
+                    let e = P.shift();
                     for (let t of e.measures) performance.clearMeasures(t);
                     for (let t of e.marks) performance.clearMarks(t);
                 }
             })(t, e.startTime));
 }
-function V(e, t) {
-    let n = M.get(e);
+function H(e, t) {
+    let n = U.get(e);
     return null != n && n.isLaunch(t) ? n : null;
 }
-function H(e) {
+function j(e) {
     let { frameId: t, applicationId: n, launchRequestId: i } = e,
-        r = M.get(t);
+        r = U.get(t);
     null == r ||
-        r.phase !== R.STARTED ||
+        r.phase !== L.STARTED ||
         (r.markLaunchStarted(i),
         r.hasStep(p.aY.APPLICATION) ||
             r.span(p.aY.APPLICATION, (e) => {
@@ -521,50 +521,50 @@ function H(e) {
                       (i = n),
                       new Promise((e) => {
                           c.A.addConditionalChangeListener(
-                              () => t.phase !== R.CLOSED && (!c.A.isHydrated(i) || (e(), !1)),
+                              () => t.phase !== L.CLOSED && (!c.A.isHydrated(i) || (e(), !1)),
                               !1,
                           );
                       }));
             }));
 }
-function j(e) {
-    let { frameId: t, launchRequestId: n } = e;
-    V(t, n)?.markDispatched();
-}
 function W(e) {
-    let { frameId: t, launchRequestId: n, error: i } = e;
-    V(t, n)?.finish({ type: p.Vj.FAILED, error: i });
+    let { frameId: t, launchRequestId: n } = e;
+    H(t, n)?.markDispatched();
 }
 function Y(e) {
+    let { frameId: t, launchRequestId: n, error: i } = e;
+    H(t, n)?.finish({ type: p.Vj.FAILED, error: i });
+}
+function K(e) {
     let { frameId: t } = e;
-    M.get(t)?.finish({ type: p.Vj.STOPPED });
+    U.get(t)?.finish({ type: p.Vj.STOPPED });
 }
-function K() {
-    for (let e of M.values()) e.drop();
-    M.clear();
+function $() {
+    for (let e of U.values()) e.drop();
+    U.clear();
 }
-function $(e) {
+function z(e) {
     let { channelId: t } = e,
         n = null;
-    for (let e of (null != t && (n = (0, A.A)(t)), [...M.values()])) {
+    for (let e of (null != t && (n = (0, A.A)(t)), [...U.values()])) {
         let t = null != n && e.frameId === n.frameId,
-            i = e.phase === R.STARTED;
-        !t && i && w.has(e.trigger) && e.finish({ type: p.Vj.ABANDONED });
+            i = e.phase === L.STARTED;
+        !t && i && G.has(e.trigger) && e.finish({ type: p.Vj.ABANDONED });
     }
     if (null == n || null != E.A.getFrame(n.frameId)) return;
     let i = (0, _.JK)().location.state;
     if ((0, o.rm)() || i?.appChannelClosed === !0 || (0, d.z)(n.frameId)) return;
     let { frameId: r, applicationId: a, surface: s } = n;
-    G(p.cu.NAVIGATION, r, a, s);
+    x(p.cu.NAVIGATION, r, a, s);
 }
-class z extends s.A {
+class X extends s.A {
     actions = {
-        FRAME_LAUNCH_START: H,
-        FRAME_LAUNCH: j,
-        FRAME_LAUNCH_FAIL: W,
-        FRAME_STOP: Y,
-        LOGOUT: K,
-        CHANNEL_SELECT: $,
+        FRAME_LAUNCH_START: j,
+        FRAME_LAUNCH: W,
+        FRAME_LAUNCH_FAIL: Y,
+        FRAME_STOP: K,
+        LOGOUT: $,
+        CHANNEL_SELECT: z,
     };
 }
-let X = new z();
+let q = new X();
