@@ -1,5 +1,5 @@
 .page_08xPzs {
-    background: var(--background-base-lower);
+    background: var(--background-gradient-chat, var(--background-base-lower));
     box-sizing: border-box;
     flex-direction: column;
     height: 100%;
@@ -92,4 +92,4 @@
     text-align: center
 }
 
-/*# sourceMappingURL=725fd0eb36550b42.css.map*/
+/*# sourceMappingURL=efb8e139f5cccdb8.css.map*/
