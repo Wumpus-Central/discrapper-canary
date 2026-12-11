@@ -25,7 +25,8 @@ class p extends r.A {
         let { added: t, removed: n } = e;
         if (0 === t.length && 0 === n.length) return;
         let r = ++this.exitSequence;
-        (t.length > 0 && (0, h.ik)({ type: "game_launched" }), n.length > 0 && (0, A.ov)());
+        (t.length > 0 && (0, h.ik)({ type: "game_launched" }),
+            n.length > 0 && c.A.hasConsented(I.YAq.PERSONALIZATION) && (0, A.ov)());
         let { campaign: p, wasShown: m } = h.M6.getState();
         if (null != p) {
             if (null == p.marketingComponent || m || 0 === n.length) return;

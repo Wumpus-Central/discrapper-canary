@@ -12,7 +12,7 @@ var i = n(517352),
     A = n(203528),
     f = n(927813),
     h = n(832163);
-let I = 5 * f.A.Millis.MINUTE,
+let I = f.A.Millis.HOUR,
     p = null;
 function m(e) {
     return (
