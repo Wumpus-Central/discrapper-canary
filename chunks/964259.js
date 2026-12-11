@@ -1,24 +1,24 @@
-a.d(l, { playgroundConfig: () => oe });
+a.d(l, { playgroundConfig: () => ox });
 var t = {};
-(a.r(t), a.d(t, { PhoenixToggleBurstAnimation: () => A }), a(323874), a(14289), a(35956));
+(a.r(t), a.d(t, { PhoenixToggleBurstAnimation: () => E }), a(323874), a(14289), a(35956));
 var o = a(477900),
     n = a(582128),
     i = a(503698),
-    s = a.n(i),
-    r = a(621466),
+    r = a.n(i),
+    s = a(621466),
     d = a(834730),
     u = a(844222),
     c = a(331322),
-    b = a(43990),
-    p = a(646514);
+    p = a(43990),
+    b = a(646514);
 (a(134528), a(947204));
 var m = a(941861);
 function h(e) {
     var l;
     let a,
         t,
-        { asset: o, width: n, height: i, aspectRatio: s, measured: r } = e,
-        d = null != r && r.width > 0 && r.height > 0 ? { ratio: r.width / r.height, ...r } : void 0,
+        { asset: o, width: n, height: i, aspectRatio: r, measured: s } = e,
+        d = null != s && s.width > 0 && s.height > 0 ? { ratio: s.width / s.height, ...s } : void 0,
         u = "number" == typeof n ? n : void 0;
     if (null != n && null != i)
         return {
@@ -29,23 +29,23 @@ function h(e) {
     let c =
             (Number.isFinite(
                 (t =
-                    (a = "string" == typeof (l = s) ? l.split("/").map(Number) : [l ?? 0 / 0]).length <= 2
+                    (a = "string" == typeof (l = r) ? l.split("/").map(Number) : [l ?? 0 / 0]).length <= 2
                         ? a[0] / (a[1] ?? 1)
                         : 0 / 0),
             ) && t > 0
                 ? t
                 : void 0) ?? o.width / o.height,
-        b = { width: "100%", aspectRatio: c };
+        p = { width: "100%", aspectRatio: c };
     return (
-        null != n ? (b = { width: n, aspectRatio: c }) : null != i && (b = { height: i, aspectRatio: c }),
-        { style: b, predicted: { ratio: c, width: u ?? ("number" == typeof i ? i * c : void 0) }, measured: d }
+        null != n ? (p = { width: n, aspectRatio: c }) : null != i && (p = { height: i, aspectRatio: c }),
+        { style: p, predicted: { ratio: c, width: u ?? ("number" == typeof i ? i * c : void 0) }, measured: d }
     );
 }
 function y(e, l, a) {
     let t = l.width / l.height / e;
     return ("crop" === a ? t < 1 : t >= 1) ? 1 : t;
 }
-let v = {
+let f = {
     center: { x: 0.5, y: 0.5 },
     top: { x: 0.5, y: 0 },
     bottom: { x: 0.5, y: 1 },
@@ -56,7 +56,7 @@ let v = {
     "bottom-left": { x: 0, y: 1 },
     "bottom-right": { x: 1, y: 1 },
 };
-function f(e, l, a) {
+function x(e, l, a) {
     return {
         left: a(e.left, l.width),
         top: a(e.top, l.height),
@@ -64,14 +64,14 @@ function f(e, l, a) {
         bottom: a(e.bottom, l.height),
     };
 }
-function x(e, l) {
+function v(e, l) {
     function a(e) {
         return l ? `${e}%` : e;
     }
     return { left: a(e.left), top: a(e.top), width: a(e.right - e.left), height: a(e.bottom - e.top) };
 }
 let g = [480, 720, 1080, 1440];
-function V(e, l) {
+function j(e, l) {
     switch (l) {
         case "webm":
             return e.webmUrl;
@@ -81,29 +81,29 @@ function V(e, l) {
             return e.hevcUrl;
     }
 }
-let j = { renderer: "poster" },
+let V = { renderer: "poster" },
     C = { webm: "video/webm", mp4: "video/mp4", hevc: 'video/mp4; codecs="hvc1"' };
 function S(e, l) {
-    let a = l.filter((l) => null != V(e, l));
+    let a = l.filter((l) => null != j(e, l));
     return a.length > 0 ? { renderer: "video", formats: a } : null;
 }
 function w(e) {
     return (e.webpSizes?.length ?? 0) > 0 ? { renderer: "image", formats: ["webp"] } : null;
 }
 var k = a(963158);
-function I(e) {
-    var l, a, t, i, r, d, c;
-    let b,
+function M(e) {
+    var l, a, t, i, s, d, c;
+    let p,
         {
-            asset: p,
-            width: I,
-            height: T,
-            aspectRatio: A,
-            fit: M = "crop",
-            anchor: D = p.anchor ?? "center",
-            padColor: E = p.padColor ?? "transparent",
-            autoPlay: L = !0,
-            loop: N = !0,
+            asset: b,
+            width: M,
+            height: I,
+            aspectRatio: E,
+            fit: T = "crop",
+            anchor: A = b.anchor ?? "center",
+            padColor: D = b.padColor ?? "transparent",
+            autoPlay: N = !0,
+            loop: L = !0,
             paused: R = !1,
             pauseWhenOffscreen: B = !0,
             onEnded: P,
@@ -114,8 +114,8 @@ function I(e) {
             "aria-hidden": F,
         } = e,
         [q, H] = n.useState(null),
-        U = n.useRef(null),
-        _ = n.useContext(u.C).reducedMotion.enabled,
+        _ = n.useRef(null),
+        U = n.useContext(u.C).reducedMotion.enabled,
         W = (0, m.Cz)(B ? q : null),
         [X, Z] = n.useState(null),
         [Y, K] = n.useState(null),
@@ -127,10 +127,10 @@ function I(e) {
                     switch (l) {
                         case "chromium":
                         case "firefox":
-                            return S(e, ["webm"]) ?? j;
+                            return S(e, ["webm"]) ?? V;
                         case "safari":
                         case "ios":
-                            return S(e, ["hevc"]) ?? w(e) ?? j;
+                            return S(e, ["hevc"]) ?? w(e) ?? V;
                         case "android":
                             var t;
                             return (
@@ -139,72 +139,72 @@ function I(e) {
                                       (t.maskedVideoSizes?.length ?? 0) > 0 ? { renderer: "masked-video" } : null)
                                     : null) ??
                                 w(e) ??
-                                j
+                                V
                             );
                     }
                 switch (l) {
                     case "ios":
-                        return S(e, ["mp4"]) ?? j;
+                        return S(e, ["mp4"]) ?? V;
                     case "chromium":
                     case "firefox":
                     case "safari":
                     case "android":
-                        return S(e, ["webm", "mp4"]) ?? j;
+                        return S(e, ["webm", "mp4"]) ?? V;
                 }
             })(
-                p,
+                b,
                 (e = navigator.userAgent).includes("Firefox/")
                     ? "firefox"
                     : e.includes("AppleWebKit/") && !/Chrom(?:e|ium)\//.test(e)
                       ? "safari"
                       : "chromium",
             );
-        }, [p]),
-        J = L && !R && W,
+        }, [b]),
+        J = N && !R && W,
         [ee, el] = n.useState(void 0),
         ea = {
-            asset: p,
-            width: I,
-            height: T,
-            aspectRatio: A,
-            fit: M,
+            asset: b,
+            width: M,
+            height: I,
+            aspectRatio: E,
+            fit: T,
             pixelRatio: window.devicePixelRatio,
             measured: ee,
         },
         et = (function (e) {
             var l, a, t, o, n, i;
-            let s,
-                r,
+            let r,
+                s,
                 d,
                 u,
                 c,
-                b,
-                { asset: p, fit: m, anchor: g, padColor: V, pixelRatio: j } = e,
+                p,
+                { asset: b, fit: m, anchor: g, padColor: j, pixelRatio: V } = e,
                 { style: C, predicted: S, measured: w } = h(e),
                 k = w?.ratio ?? S.ratio,
-                I = w?.width ?? S.width,
-                T =
+                M = w?.width ?? S.width,
+                I =
                     null == k
                         ? void 0
                         : ((l = (function (e, l, a, t) {
                               let o = y(e, l, a),
                                   n = (o * e * l.height) / l.width,
-                                  { x: i, y: s } = v[t],
-                                  r = (1 - o) * i,
-                                  d = (1 - n) * s;
-                              return { left: r, top: d, right: r + o, bottom: d + n };
-                          })(k, p, m, g)),
+                                  { x: i, y: r } = f[t],
+                                  s = (1 - o) * i,
+                                  d = (1 - n) * r;
+                              return { left: s, top: d, right: s + o, bottom: d + n };
+                          })(k, b, m, g)),
                           (a = w),
                           (t = m),
-                          (o = j),
-                          (s = null == a),
-                          (d = f(l, (r = a ?? { width: 100, height: 100 }), (e, l) => e * l)),
+                          (o = V),
+                          (r = null == a),
+                          (d = x(l, (s = a ?? { width: 100, height: 100 }), (e, l) => e * l)),
                           {
-                              mediaRect: x(
+                              mediaRect: v(
                                   (u =
-                                      s || "pad" !== t
+                                      r || "pad" !== t
                                           ? d
-                                          : f(d, r, (e, l) => {
+                                          : x(d, s, (e, l) => {
                                                 var a, t, n;
                                                 return (
                                                     (a = e),
@@ -216,40 +216,40 @@ function I(e) {
                                                           : Math.round(a * n) / n
                                                 );
                                             })),
-                                  s,
+                                  r,
                               ),
                               padRects: ((n = u),
-                              (i = r),
+                              (i = s),
                               (c = Math.max(n.top, 0)),
-                              (b = Math.min(n.bottom, i.height)),
+                              (p = Math.min(n.bottom, i.height)),
                               [
                                   { left: 0, top: 0, right: i.width, bottom: c },
-                                  { left: 0, top: b, right: i.width, bottom: i.height },
-                                  { left: 0, top: c, right: Math.max(n.left, 0), bottom: b },
-                                  { left: Math.min(n.right, i.width), top: c, right: i.width, bottom: b },
-                              ].filter((e) => e.right - e.left > 1e-6 && e.bottom - e.top > 1e-6)).map((e) => x(e, s)),
+                                  { left: 0, top: p, right: i.width, bottom: i.height },
+                                  { left: 0, top: c, right: Math.max(n.left, 0), bottom: p },
+                                  { left: Math.min(n.right, i.width), top: c, right: i.width, bottom: p },
+                              ].filter((e) => e.right - e.left > 1e-6 && e.bottom - e.top > 1e-6)).map((e) => v(e, r)),
                           }),
-                { x: A, y: M } = v[g];
+                { x: E, y: T } = f[g];
             return {
                 boxStyle: C,
                 objectFitStyle: {
                     objectFit: "crop" === m ? "cover" : "contain",
-                    objectPosition: `${100 * A}% ${100 * M}%`,
+                    objectPosition: `${100 * E}% ${100 * T}%`,
                 },
-                mediaRect: T?.mediaRect,
-                padRects: "pad" === m && "transparent" !== V && null != T ? T.padRects : [],
-                mediaPixelWidth: null == I || null == k ? void 0 : I * y(k, p, m),
+                mediaRect: I?.mediaRect,
+                padRects: "pad" === m && "transparent" !== j && null != I ? I.padRects : [],
+                mediaPixelWidth: null == M || null == k ? void 0 : M * y(k, b, m),
             };
-        })({ ...ea, anchor: D, padColor: E }),
+        })({ ...ea, anchor: A, padColor: D }),
         eo = (function (e) {
             let { asset: l, fit: a, pixelRatio: t, canMeasure: o = !0, usePlainPoster: n = !1 } = e,
-                { predicted: i, measured: s } = h(e),
-                r = { url: l.posterUrl, isProxy: !1 };
-            if (n) return r;
-            if (null == s && o) return { url: void 0, isProxy: !1 };
-            let d = s?.ratio ?? i.ratio,
-                u = s?.width ?? i.width;
-            if (null == d || null == u) return r;
+                { predicted: i, measured: r } = h(e),
+                s = { url: l.posterUrl, isProxy: !1 };
+            if (n) return s;
+            if (null == r && o) return { url: void 0, isProxy: !1 };
+            let d = r?.ratio ?? i.ratio,
+                u = r?.width ?? i.width;
+            if (null == d || null == u) return s;
             let c = (function (e, l) {
                 let a = g.find((e) => e >= l);
                 if (null == a || a >= e.width) return;
@@ -258,8 +258,8 @@ function I(e) {
                 let o = new URLSearchParams({ width: String(a), height: String(t) });
                 return `${e.posterUrl}${e.posterUrl.includes("?") ? "&" : "?"}${o}`;
             })(l, u * y(d, l, a) * t);
-            return null == c ? r : { url: c, isProxy: !0 };
-        })({ ...ea, canMeasure: "u" > typeof ResizeObserver, usePlainPoster: Y === p });
+            return null == c ? s : { url: c, isProxy: !0 };
+        })({ ...ea, canMeasure: "u" > typeof ResizeObserver, usePlainPoster: Y === b });
     ((l = q),
         (a = el),
         n.useEffect(() => {
@@ -275,16 +275,16 @@ function I(e) {
             className: k.$_,
             style:
                 ((t = et),
-                "pad" !== M || null == t.mediaRect ? t.objectFitStyle : { ...t.mediaRect, objectFit: "cover" }),
+                "pad" !== T || null == t.mediaRect ? t.objectFitStyle : { ...t.mediaRect, objectFit: "cover" }),
         },
         ei = !0 === eo.isProxy,
-        es =
+        er =
             ((i = Q.renderer),
-            (r = _ || X === p),
+            (s = U || X === b),
             (d = J),
-            r || "poster" === i || ("image" === i && !d) ? "poster" : i);
+            s || "poster" === i || ("image" === i && !d) ? "poster" : i);
     n.useEffect(() => {
-        let e = U.current;
+        let e = _.current;
         null != e &&
             (J
                 ? (async function (e) {
@@ -293,50 +293,50 @@ function I(e) {
                       } catch {}
                   })(e)
                 : e.pause());
-    }, [J, es]);
-    let er = n.useCallback(() => {
-            (Z(p), O?.());
-        }, [p, O]),
+    }, [J, er]);
+    let es = n.useCallback(() => {
+            (Z(b), O?.());
+        }, [b, O]),
         ed = n.useCallback(() => {
-            ei ? K(p) : O?.();
-        }, [p, ei, O, K]);
-    if ("video" === es && "video" === Q.renderer)
-        b = (0, o.jsx)("video", {
-            ref: U,
+            ei ? K(b) : O?.();
+        }, [b, ei, O, K]);
+    if ("video" === er && "video" === Q.renderer)
+        p = (0, o.jsx)("video", {
+            ref: _,
             ...en,
             poster: eo.url,
             muted: !0,
             playsInline: !0,
-            loop: N,
+            loop: L,
             preload: "auto",
             disablePictureInPicture: !0,
             onLoadedData: z,
             onEnded: P,
-            onError: er,
+            onError: es,
             children: Q.formats.map((e, l) =>
                 (0, o.jsx)(
                     "source",
-                    { src: V(p, e), type: C[e], onError: l === Q.formats.length - 1 ? er : void 0 },
+                    { src: j(b, e), type: C[e], onError: l === Q.formats.length - 1 ? es : void 0 },
                     e,
                 ),
             ),
         });
     else {
-        let e = p.webpSizes ?? [],
+        let e = b.webpSizes ?? [],
             l =
-                "image" === es
+                "image" === er
                     ? {
                           src: e.at(-1)?.url,
                           srcSet: e.map((e) => `${e.url} ${e.width}w`).join(", "),
                           sizes: null == (c = et.mediaPixelWidth) ? "100vw" : `${Math.ceil(c)}px`,
-                          onError: er,
+                          onError: es,
                       }
                     : { src: eo.url, onError: ed };
-        b = (0, o.jsx)("img", { ...en, ...l, alt: "", draggable: !1, onLoad: z });
+        p = (0, o.jsx)("img", { ...en, ...l, alt: "", draggable: !1, onLoad: z });
     }
     return (0, o.jsxs)("div", {
         ref: H,
-        className: s()(k.kL, $),
+        className: r()(k.kL, $),
         style: et.boxStyle,
         role: !0 === F ? void 0 : "img",
         "aria-label": G,
@@ -349,16 +349,16 @@ function I(e) {
                     {
                         role: "presentation",
                         className: k.eV,
-                        style: { ...e, backgroundColor: "string" == typeof (l = E) ? l : l.css },
+                        style: { ...e, backgroundColor: "string" == typeof (l = D) ? l : l.css },
                     },
                     `${e.left},${e.top}`,
                 );
             }),
-            b,
+            p,
         ],
     });
 }
-let T = {
+let I = {
     name: "PhoenixToggleBurst",
     width: 2800,
     height: 2800,
@@ -410,36 +410,36 @@ let T = {
         },
     ],
 };
-function A(e) {
-    return (0, o.jsx)(I, { ...e, asset: T });
+function E(e) {
+    return (0, o.jsx)(M, { ...e, asset: I });
 }
-A.asset = T;
-var M = a(406117);
-let D = "token",
-    E = "asset-default",
-    L = Object.values(t);
-function N(e) {
+E.asset = I;
+var T = a(406117);
+let A = "token",
+    D = "asset-default",
+    N = Object.values(t);
+function L(e) {
     let { Animation: l, ...a } = e,
         { fit: t, autoPlay: i, loop: m, paused: h, pauseWhenOffscreen: y } = a,
-        { asset: v } = l,
-        f = a.anchor === E ? void 0 : a.anchor,
-        x = (function (e) {
-            if (e !== E) return e === D ? p.A.colors.BACKGROUND_BASE_LOW : e;
+        { asset: f } = l,
+        x = a.anchor === D ? void 0 : a.anchor,
+        v = (function (e) {
+            if (e !== D) return e === A ? b.A.colors.BACKGROUND_BASE_LOW : e;
         })(a.padColor),
         g = n.useRef(null),
-        [V, j] = n.useState(0),
+        [j, V] = n.useState(0),
         [C, S] = n.useState("");
     n.useEffect(() => {
         function e() {
             S(
                 (function (e, l) {
                     let a = e?.firstElementChild;
-                    if (!(0, r.vq)(a, HTMLElement)) return "Nothing rendered";
+                    if (!(0, s.vq)(a, HTMLElement)) return "Nothing rendered";
                     let { width: t, height: o } = a.getBoundingClientRect(),
                         n = `box ${Math.round(t)}\xd7${Math.round(o)} px`,
                         i = a.querySelector("video"),
-                        s = a.querySelector("img"),
-                        d = i?.currentSrc ?? (null == s ? "" : "" === s.currentSrc ? s.src : s.currentSrc);
+                        r = a.querySelector("img"),
+                        d = i?.currentSrc ?? (null == r ? "" : "" === r.currentSrc ? r.src : r.currentSrc);
                     if ("" === d) return `Loading \xb7 ${n}`;
                     let u = [
                         ["WebM video", l.webmUrl],
@@ -451,13 +451,13 @@ function N(e) {
                         return null != l && new URL(l, window.location.href).href === d;
                     });
                     return `Showing ${u?.[0] ?? "poster"} \xb7 ${n}`;
-                })(g.current, v),
+                })(g.current, f),
             );
         }
         e();
         let l = window.setInterval(e, R);
         return () => window.clearInterval(l);
-    }, [v]);
+    }, [f]);
     let w = n.useContext(u.C),
         k = n.useMemo(
             () => ({
@@ -466,7 +466,7 @@ function N(e) {
             }),
             [w, a.forceReducedMotion],
         ),
-        I = {
+        M = {
             width: P(a.width),
             height: P(a.height),
             aspectRatio: (function (e) {
@@ -483,11 +483,11 @@ function N(e) {
                 gap: 8,
                 align: "center",
                 children: [
-                    (0, o.jsx)(b.$, {
+                    (0, o.jsx)(p.$, {
                         text: "Restart",
                         variant: "secondary",
                         size: "sm",
-                        onClick: () => j((e) => e + 1),
+                        onClick: () => V((e) => e + 1),
                     }),
                     (0, o.jsx)(d.E, {
                         variant: "body-sm/normal",
@@ -498,25 +498,25 @@ function N(e) {
             }),
             (0, o.jsx)("div", {
                 ref: g,
-                className: s()(M.dw, { [M.WY]: a.checkerboard }),
+                className: r()(T.dw, { [T.WY]: a.checkerboard }),
                 style: { width: `${a.stageWidth}%`, height: P(a.stageHeight) },
                 children: (0, o.jsx)(u.C.Provider, {
                     value: k,
                     children: (0, o.jsx)(
                         l,
                         {
-                            ...I,
+                            ...M,
                             fit: t,
-                            anchor: f,
-                            padColor: x,
+                            anchor: x,
+                            padColor: v,
                             autoPlay: i,
                             loop: m,
                             paused: h,
                             pauseWhenOffscreen: y,
-                            className: a.showBoxEdge ? M.H : void 0,
-                            "aria-label": `${v.name} animation`,
+                            className: a.showBoxEdge ? T.H : void 0,
+                            "aria-label": `${f.name} animation`,
                         },
-                        V,
+                        j,
                     ),
                 }),
             }),
@@ -529,7 +529,7 @@ let R = 250,
         name: "Animated Asset",
         id: "animated-asset",
         component: function (e) {
-            let l = L.find((l) => l.asset.name === e.assetName) ?? L[0];
+            let l = N.find((l) => l.asset.name === e.assetName) ?? N[0];
             return null == l
                 ? (0, o.jsx)(d.E, {
                       variant: "body-sm/normal",
@@ -537,15 +537,15 @@ let R = 250,
                       children:
                           "No animated assets yet. They show up here once the asset pipeline has generated their components.",
                   })
-                : (0, o.jsx)(N, { ...e, Animation: l });
+                : (0, o.jsx)(L, { ...e, Animation: l });
         },
         controls: {
             assetName: {
                 label: "Asset",
                 hint: "The generated component for each asset in the manifest.",
                 type: "select",
-                defaultValue: L[0]?.asset.name ?? "",
-                options: L.map((e) => {
+                defaultValue: N[0]?.asset.name ?? "",
+                options: N.map((e) => {
                     let { asset: l } = e;
                     return { label: l.name, value: l.name };
                 }),
@@ -581,9 +581,9 @@ let R = 250,
                 label: "Anchor",
                 type: "select",
                 hint: "Asset default uses the asset's meta.json, or center.",
-                defaultValue: E,
+                defaultValue: D,
                 options: [
-                    { label: "Asset default", value: E },
+                    { label: "Asset default", value: D },
                     ...[
                         "center",
                         "top",
@@ -601,13 +601,13 @@ let R = 250,
                 label: "Pad colour",
                 type: "select",
                 hint: "Asset default uses the asset's meta.json, or transparent.",
-                defaultValue: E,
+                defaultValue: D,
                 options: [
-                    { label: "Asset default", value: E },
+                    { label: "Asset default", value: D },
                     { label: "Transparent", value: "transparent" },
                     { label: "Opaque #RRGGBB", value: "#5865f2" },
                     { label: "Translucent #RRGGBBAA", value: "#5865f280" },
-                    { label: "Token: background base low", value: D },
+                    { label: "Token: background base low", value: A },
                 ],
                 isVisible: (e) => "pad" === e.fit,
             },
@@ -647,9 +647,9 @@ let q = {
     component: function (e) {
         let { size: l = F._3.SIZE_48, status: a, isVR: t = !1, isMobile: n = !1 } = e,
             { user: i } = (0, z.cf)([O.default], () => ({ user: O.default.getCurrentUser() })),
-            s = Number(l.split("_")[1]);
+            r = Number(l.split("_")[1]);
         return (0, o.jsx)($.eu, {
-            src: i?.getAvatarURL(void 0, s),
+            src: i?.getAvatarURL(void 0, r),
             size: l,
             "aria-label": "Sample User",
             status: a,
@@ -677,8 +677,8 @@ let q = {
     },
 };
 var H = a(812993),
-    U = a(782603),
-    _ = a(27232),
+    _ = a(782603),
+    U = a(27232),
     W = a(933832),
     X = a(194261),
     Z = a(403581),
@@ -691,8 +691,8 @@ let K = Object.keys(H.EG),
         { label: "Square", value: "SQUARE" },
     ],
     J = {
-        bell: U.BellIcon,
-        star: _.StarIcon,
+        bell: _.BellIcon,
+        star: U.StarIcon,
         checkmark: W.CheckmarkLargeIcon,
         lock: X.LockIcon,
         nitro: Z.NitroWheelIcon,
@@ -743,7 +743,7 @@ let el = {
     eo = [1, 42, 999, 1500];
 var en = a(237528),
     ei = a(289049);
-let es = {
+let er = {
         name: "Chip",
         id: "chip",
         component: en.v,
@@ -769,7 +769,7 @@ let es = {
             },
         },
     },
-    er = [
+    es = [
         {
             lightness: "Light",
             variants: ["blurpleLight", "greenLight", "orangeLight", "yellowLight", "redLight", "grayLight"],
@@ -780,8 +780,8 @@ let es = {
 var ed = a(993077),
     eu = a(235986),
     ec = a(244367),
-    eb = a(742158),
-    ep = a(503994);
+    ep = a(742158),
+    eb = a(503994);
 ed.Z.Types;
 function em(e) {
     let l,
@@ -790,12 +790,12 @@ function em(e) {
             type: t = ed.Z.Types.DANGER,
             imageData: n,
             button: i,
-            className: r,
+            className: s,
             iconClassName: d,
             title: u,
             body: c,
-            style: b,
-            align: p = eu.A.Align.START,
+            style: p,
+            align: b = eu.A.Align.START,
         } = e,
         m = eu.A.Direction.HORIZONTAL;
     if (null != n) {
@@ -803,7 +803,7 @@ function em(e) {
         ((l = (0, o.jsx)(eu.A.Child, {
             grow: 0,
             shrink: 0,
-            children: (0, o.jsx)("img", { alt: "", className: s()(ep.Kk, d), ...a }),
+            children: (0, o.jsx)("img", { alt: "", className: r()(eb.Kk, d), ...a }),
         })),
             "right" === e && (m = eu.A.Direction.HORIZONTAL_REVERSE));
     } else null != i && (a = i);
@@ -811,26 +811,26 @@ function em(e) {
     return (
         t === ed.Z.Types.PRIMARY && (h = !1),
         (0, o.jsx)(ed.Z, {
-            className: s()(ep.RJ, r),
+            className: r()(eb.RJ, s),
             type: t,
-            style: b,
+            style: p,
             children: (0, o.jsxs)(eu.A, {
                 direction: m,
-                align: p,
+                align: b,
                 children: [
                     l,
                     (0, o.jsxs)(eu.A.Child, {
                         children: [
                             null != u && "" !== u
-                                ? (0, o.jsx)(eb.z, {
+                                ? (0, o.jsx)(ep.z, {
                                       "data-migration-pending": !0,
-                                      className: s()(ep.$G, { [ep.vV]: h }),
+                                      className: r()(eb.$G, { [eb.vV]: h }),
                                       children: u,
                                   })
                                 : null,
                             (0, o.jsx)(ec.a, {
                                 "data-migration-pending": !0,
-                                className: s()(ep.Vz, { [ep.vV]: h }),
+                                className: r()(eb.Vz, { [eb.vV]: h }),
                                 children: c,
                             }),
                             a,
@@ -850,7 +850,7 @@ let eh = {
             name: "FormNotice",
             component: function (e) {
                 let { type: l, title: a, body: t, hasButton: n } = e,
-                    i = n ? (0, o.jsx)(b.$, { text: "Action" }) : void 0;
+                    i = n ? (0, o.jsx)(p.$, { text: "Action" }) : void 0;
                 return (0, o.jsx)(em, { "data-migration-pending": !0, type: l, title: a, body: t, button: i });
             },
             controls: {
@@ -894,7 +894,7 @@ let eh = {
                                         style: { minWidth: "60px", fontSize: "12px", color: "#666" },
                                         children: [e, ":"],
                                     }),
-                                    (0, o.jsx)(eb.z, {
+                                    (0, o.jsx)(ep.z, {
                                         "data-migration-pending": !0,
                                         tag: e,
                                         disabled: a,
@@ -920,12 +920,12 @@ let eh = {
     ],
 };
 var ey = a(22231),
-    ev = a(366605),
-    ef = a(624479),
-    ex = a(625903),
+    ef = a(366605),
+    ex = a(624479),
+    ev = a(625903),
     eg = a(509434),
-    eV = a(241326),
-    ej = a(265872),
+    ej = a(241326),
+    eV = a(265872),
     eC = a(165862),
     eS = a(477782),
     ew = a(630271);
@@ -941,29 +941,29 @@ let ek = {
                         hideScroller: a,
                         showGroups: t,
                         showCheckboxItems: i,
-                        showRadioItems: s,
-                        showSwitchItems: r,
+                        showRadioItems: r,
+                        showSwitchItems: s,
                         showSubmenus: d,
                         showIcons: u,
                         showShortcuts: c,
-                        showSubtext: p,
+                        showSubtext: b,
                         showDisabledItems: m,
                         showColoredItems: h,
                         showLoading: y,
-                        showTrailingIndicator: v,
-                        dangerItemColor: f,
+                        showTrailingIndicator: f,
+                        dangerItemColor: x,
                     } = e,
-                    [x, g] = n.useState(!0),
-                    [V, j] = n.useState(!1),
+                    [v, g] = n.useState(!0),
+                    [j, V] = n.useState(!1),
                     [C, S] = n.useState("text"),
                     [w, k] = n.useState("cozy"),
-                    [I, T] = n.useState(!0),
-                    A = n.useRef(null);
+                    [M, I] = n.useState(!0),
+                    E = n.useRef(null);
                 return (0, o.jsxs)("div", {
                     className: ew.k,
                     children: [
-                        !I && (0, o.jsx)(b.$, { text: "Open Menu", onClick: () => T(!0) }),
-                        (0, o.jsx)(ej.Y, {
+                        !M && (0, o.jsx)(p.$, { text: "Open Menu", onClick: () => I(!0) }),
+                        (0, o.jsx)(eV.Y, {
                             renderPopout: (e) => {
                                 let { closePopout: n } = e;
                                 return (0, o.jsxs)(eC.W, {
@@ -986,9 +986,9 @@ let ek = {
                                         (0, o.jsx)(eS.Dr, {
                                             id: "pin",
                                             label: "Pin Message",
-                                            icon: u ? ev.PinIcon : void 0,
-                                            leadingAccessory: u ? { type: "icon", icon: ev.PinIcon } : void 0,
-                                            subtext: p ? "Pin this message to the channel" : void 0,
+                                            icon: u ? ef.PinIcon : void 0,
+                                            leadingAccessory: u ? { type: "icon", icon: ef.PinIcon } : void 0,
+                                            subtext: b ? "Pin this message to the channel" : void 0,
                                             badge: "beta",
                                             loading: y,
                                             action: () => {},
@@ -996,8 +996,8 @@ let ek = {
                                         (0, o.jsx)(eS.Dr, {
                                             id: "copy",
                                             label: "Copy Message Link",
-                                            icon: u ? ef.CopyIcon : void 0,
-                                            leadingAccessory: u ? { type: "icon", icon: ef.CopyIcon } : void 0,
+                                            icon: u ? ex.CopyIcon : void 0,
+                                            leadingAccessory: u ? { type: "icon", icon: ex.CopyIcon } : void 0,
                                             badge: "new",
                                             action: () => {},
                                         }),
@@ -1005,8 +1005,8 @@ let ek = {
                                             (0, o.jsx)(eS.Dr, {
                                                 id: "disabled",
                                                 label: "Disabled Item",
-                                                icon: u ? ex.SettingsIcon : void 0,
-                                                leadingAccessory: u ? { type: "icon", icon: ex.SettingsIcon } : void 0,
+                                                icon: u ? ev.SettingsIcon : void 0,
+                                                leadingAccessory: u ? { type: "icon", icon: ev.SettingsIcon } : void 0,
                                                 disabled: !0,
                                                 action: () => {},
                                             }),
@@ -1018,7 +1018,7 @@ let ek = {
                                                         id: "brand-item",
                                                         label: "Brand Item",
                                                         color: "brand",
-                                                        trailingIndicator: v
+                                                        trailingIndicator: f
                                                             ? { type: "icon", icon: eg.LinkExternalSmallIcon }
                                                             : void 0,
                                                         action: () => {},
@@ -1027,9 +1027,9 @@ let ek = {
                                                         id: "premium-item",
                                                         label: "Premium Item",
                                                         color: "premium",
-                                                        icon: u ? ex.SettingsIcon : void 0,
+                                                        icon: u ? ev.SettingsIcon : void 0,
                                                         leadingAccessory: u
-                                                            ? { type: "icon", icon: ex.SettingsIcon }
+                                                            ? { type: "icon", icon: ev.SettingsIcon }
                                                             : void 0,
                                                         action: () => {},
                                                     }),
@@ -1037,9 +1037,9 @@ let ek = {
                                                         id: "success-item",
                                                         label: "Success Item",
                                                         color: "success",
-                                                        icon: u ? ex.SettingsIcon : void 0,
+                                                        icon: u ? ev.SettingsIcon : void 0,
                                                         leadingAccessory: u
-                                                            ? { type: "icon", icon: ex.SettingsIcon }
+                                                            ? { type: "icon", icon: ev.SettingsIcon }
                                                             : void 0,
                                                         action: () => {},
                                                     }),
@@ -1052,7 +1052,7 @@ let ek = {
                                                     (0, o.jsxs)(eS.Dr, {
                                                         id: "submenu",
                                                         label: "More Options",
-                                                        icon: u ? ex.SettingsIcon : void 0,
+                                                        icon: u ? ev.SettingsIcon : void 0,
                                                         children: [
                                                             (0, o.jsx)(eS.Dr, {
                                                                 id: "submenu-1",
@@ -1080,30 +1080,30 @@ let ek = {
                                                     (0, o.jsx)(eS.sL, {
                                                         id: "notifications",
                                                         label: "Enable Notifications Enable Notifications Enable Notifications",
-                                                        checked: x,
-                                                        action: () => g(!x),
+                                                        checked: v,
+                                                        action: () => g(!v),
                                                     }),
                                                     (0, o.jsx)(eS.sL, {
                                                         id: "mute",
                                                         label: "Mute Channel",
-                                                        checked: V,
-                                                        action: () => j(!V),
+                                                        checked: j,
+                                                        action: () => V(!j),
                                                     }),
                                                 ],
                                             }),
-                                        r &&
+                                        s &&
                                             (0, o.jsxs)(o.Fragment, {
                                                 children: [
                                                     (0, o.jsx)(eS.bX, {}),
                                                     (0, o.jsx)(eS.fP, {
                                                         id: "switch-notifications",
                                                         label: "Push Notifications",
-                                                        checked: x,
-                                                        action: () => g(!x),
+                                                        checked: v,
+                                                        action: () => g(!v),
                                                     }),
                                                 ],
                                             }),
-                                        s &&
+                                        r &&
                                             (0, o.jsxs)(o.Fragment, {
                                                 children: [
                                                     (0, o.jsx)(eS.bX, {}),
@@ -1178,8 +1178,8 @@ let ek = {
                                         (0, o.jsx)(eS.Dr, {
                                             id: "delete",
                                             label: "Delete Message",
-                                            color: f,
-                                            icon: u ? eV.TrashIcon : void 0,
+                                            color: x,
+                                            icon: u ? ej.TrashIcon : void 0,
                                             action: () => {},
                                         }),
                                     ],
@@ -1188,11 +1188,11 @@ let ek = {
                             position: "bottom",
                             align: "center",
                             shouldShow: !0,
-                            targetElementRef: A,
-                            onRequestClose: () => T(!1),
+                            targetElementRef: E,
+                            onRequestClose: () => I(!1),
                             children: () =>
                                 (0, o.jsx)("div", {
-                                    ref: A,
+                                    ref: E,
                                     style: { width: 1, height: 1, opacity: 0, pointerEvents: "none" },
                                 }),
                         }),
@@ -1239,18 +1239,18 @@ let ek = {
         },
     ],
 };
-var eI = a(417098),
-    eT = a(652215);
-let eA = Object.keys(eI.Hv);
-function eM(e) {
+var eM = a(417098),
+    eI = a(652215);
+let eE = Object.keys(eM.Hv);
+function eT(e) {
     return e
         .toLowerCase()
         .split("_")
         .map((e) => e.charAt(0).toUpperCase() + e.slice(1))
         .join(" ");
 }
-let eD = eT.kqX.LAUNCH_GAME_FAILURE,
-    eE = {
+let eA = eI.kqX.LAUNCH_GAME_FAILURE,
+    eD = {
         name: "Notice",
         id: "notice",
         component: function (e) {
@@ -1260,28 +1260,28 @@ let eD = eT.kqX.LAUNCH_GAME_FAILURE,
                     actions: t,
                     actionLabel: n,
                     minorButtons: i,
-                    dismissible: s,
-                    customBackground: r,
+                    dismissible: r,
+                    customBackground: s,
                     customText: d,
                 } = e,
                 u = "CUSTOM" === a,
                 c = {};
             return (
-                u && null != r && "" !== r && (c.backgroundColor = r),
+                u && null != s && "" !== s && (c.backgroundColor = s),
                 u && null != d && "" !== d && (c.color = d),
-                (0, o.jsxs)(eI.$T, {
-                    color: eI.Hv[a],
+                (0, o.jsxs)(eM.$T, {
+                    color: eM.Hv[a],
                     style: Object.keys(c).length > 0 ? c : null,
                     children: [
                         l,
                         "cta" === t || "ctaWithSecondary" === t
-                            ? (0, o.jsx)(eI.Z_, { noticeType: eD, minor: i, children: n })
+                            ? (0, o.jsx)(eM.Z_, { noticeType: eA, minor: i, children: n })
                             : null,
-                        "ctaWithSecondary" === t ? (0, o.jsx)(eI.zr, { minor: i, children: "Maybe later" }) : null,
+                        "ctaWithSecondary" === t ? (0, o.jsx)(eM.zr, { minor: i, children: "Maybe later" }) : null,
                         "link" === t
-                            ? (0, o.jsx)(eI.eC, { noticeType: eD, href: "https://support.discord.com", children: n })
+                            ? (0, o.jsx)(eM.eC, { noticeType: eA, href: "https://support.discord.com", children: n })
                             : null,
-                        s ? (0, o.jsx)(eI.PM, { noticeType: eD, onClick: () => {} }) : null,
+                        r ? (0, o.jsx)(eM.PM, { noticeType: eA, onClick: () => {} }) : null,
                     ],
                 })
             );
@@ -1291,7 +1291,7 @@ let eD = eT.kqX.LAUNCH_GAME_FAILURE,
                 label: "Color",
                 type: "select",
                 defaultValue: "BRAND",
-                options: eA.map((e) => ({ label: eM(e), value: e })),
+                options: eE.map((e) => ({ label: eT(e), value: e })),
             },
             message: {
                 label: "Message",
@@ -1316,8 +1316,8 @@ let eD = eT.kqX.LAUNCH_GAME_FAILURE,
             customText: { label: "Text color (Custom color only)", type: "color", defaultValue: void 0 },
         },
     };
-var eL = a(205513);
-let eN = {
+var eN = a(205513);
+let eL = {
     title: "Slider",
     stories: [
         {
@@ -1330,14 +1330,14 @@ let eN = {
                         initialValue: t,
                         markerCount: n,
                         stickToMarkers: i,
-                        disabled: s,
-                        equidistant: r,
+                        disabled: r,
+                        equidistant: s,
                         label: d,
                         description: u,
                     } = e,
                     c = n > 0 ? Array.from({ length: n }, (e, t) => Math.floor(l + (t / (n - 1)) * (a - l))) : void 0;
                 return (0, o.jsx)(
-                    eL.G,
+                    eN.G,
                     {
                         label: d,
                         description: u,
@@ -1347,8 +1347,8 @@ let eN = {
                         initialValue: t,
                         markers: c,
                         stickToMarkers: i,
-                        disabled: s,
-                        equidistant: r,
+                        disabled: r,
+                        equidistant: s,
                     },
                     n,
                 );
@@ -1446,14 +1446,14 @@ let eF = {
             name: "TabBar",
             component: function (e) {
                 let { look: l, type: a, tabCount: t } = e,
-                    [i, s] = n.useState("tab1"),
-                    r = Array.from({ length: t }, (e, l) => ({ id: `tab${l + 1}`, name: `Tab ${l + 1}` }));
+                    [i, r] = n.useState("tab1"),
+                    s = Array.from({ length: t }, (e, l) => ({ id: `tab${l + 1}`, name: `Tab ${l + 1}` }));
                 return (0, o.jsx)(eG.V, {
                     type: a,
                     look: l,
                     selectedItem: i,
-                    onItemSelect: s,
-                    children: r.map((e) => (0, o.jsx)(eG.V.Item, { id: e.id, children: e.name }, e.id)),
+                    onItemSelect: r,
+                    children: s.map((e) => (0, o.jsx)(eG.V.Item, { id: e.id, children: e.name }, e.id)),
                 });
             },
             controls: {
@@ -1484,7 +1484,7 @@ let eF = {
 };
 var eq = a(444550),
     eH = a(843282);
-let eU = [
+let e_ = [
         { value: "red", label: "Red" },
         { value: "green", label: "Green" },
         { value: "blue", label: "Blue" },
@@ -1494,7 +1494,7 @@ let eU = [
         { value: "pink", label: "Pink" },
         { value: "brown", label: "Brown" },
     ],
-    e_ = {
+    eU = {
         id: "select",
         name: "Select",
         component: function (e) {
@@ -1503,25 +1503,25 @@ let eU = [
                     description: a,
                     isDisabled: t,
                     isProcessing: i,
-                    placeholder: s,
-                    maxVisibleItems: r,
+                    placeholder: r,
+                    maxVisibleItems: s,
                     clearable: d,
                     closeOnSelect: u,
                     popoutPosition: c,
-                    variant: b,
+                    variant: p,
                 } = e,
-                [p, m] = n.useState("blue");
+                [b, m] = n.useState("blue");
             return (0, o.jsx)(eH.Te, {
-                variant: b,
+                variant: p,
                 label: l,
                 description: a,
-                value: p,
+                value: b,
                 onChange: m,
-                options: eU,
-                placeholder: s,
+                options: e_,
+                placeholder: r,
                 isDisabled: t,
                 isProcessing: i,
-                maxVisibleItems: r,
+                maxVisibleItems: s,
                 clearable: d,
                 closeOnSelect: u,
                 popoutPosition: c,
@@ -1569,26 +1569,26 @@ let eU = [
                     isDisabled: a,
                     isProcessing: t,
                     clearable: i,
-                    closeOnSelect: s,
-                    clearQueryOnSelect: r,
+                    closeOnSelect: r,
+                    clearQueryOnSelect: s,
                     filter: d,
                     ...u
                 } = e,
-                [b, p] = n.useState("blue"),
+                [p, b] = n.useState("blue"),
                 [m, h] = n.useState(["blue"]);
             return (0, o.jsxs)(c.B, {
                 gap: 24,
                 children: [
                     (0, o.jsx)(eq.p, {
                         ...u,
-                        value: b,
-                        onChange: p,
-                        options: eU,
+                        value: p,
+                        onChange: b,
+                        options: e_,
                         placeholder: l,
                         isDisabled: a,
                         isProcessing: t,
                         clearable: i,
-                        clearQueryOnSelect: r,
+                        clearQueryOnSelect: s,
                         filter: d,
                     }),
                     (0, o.jsx)(eq.p, {
@@ -1596,20 +1596,20 @@ let eU = [
                         multi: !0,
                         value: m,
                         onChange: h,
-                        options: eU,
+                        options: e_,
                         placeholder: l,
                         isDisabled: a,
                         isProcessing: t,
                         clearable: i,
-                        closeOnSelect: s,
-                        clearQueryOnSelect: r,
+                        closeOnSelect: r,
+                        clearQueryOnSelect: s,
                         filter: d,
                     }),
                 ],
             });
         },
         controls: {
-            ...e_.controls,
+            ...eU.controls,
             placeholder: { type: "text", label: "Placeholder", defaultValue: "Search for a color" },
             isDisabled: { type: "boolean", label: "Disabled", defaultValue: !1 },
             isProcessing: { type: "boolean", label: "Processing", defaultValue: !1 },
@@ -1637,8 +1637,8 @@ let eK = [
         name: "Void",
         deprecationNotice: "Void is deprecated. Use Mana instead.",
         groups: [
-            { title: "Select", stories: [e_, eW] },
-            eN,
+            { title: "Select", stories: [eU, eW] },
+            eL,
             eF,
             { title: "Avatar", stories: [q] },
             {
@@ -1668,7 +1668,7 @@ let eK = [
                                                     children: [
                                                         eo.map((e) => (0, o.jsx)(H.hV, { count: e, shape: l }, e)),
                                                         (0, o.jsx)(H.fk, {
-                                                            icon: U.BellIcon,
+                                                            icon: _.BellIcon,
                                                             shape: l,
                                                             "aria-label": "bell",
                                                         }),
@@ -1687,14 +1687,14 @@ let eK = [
             {
                 title: "Chip",
                 stories: [
-                    es,
+                    er,
                     {
                         name: "All Variants",
                         id: "chip-all-variants",
                         component: function () {
                             return (0, o.jsx)("div", {
                                 className: ei.lx,
-                                children: er.map((e) => {
+                                children: es.map((e) => {
                                     let { lightness: l, variants: a } = e;
                                     return (0, o.jsxs)(
                                         "div",
@@ -1721,7 +1721,7 @@ let eK = [
             {
                 title: "Notice",
                 stories: [
-                    eE,
+                    eD,
                     {
                         name: "All Colors",
                         id: "notice-colors",
@@ -1729,8 +1729,8 @@ let eK = [
                             let { message: l } = e;
                             return (0, o.jsx)(c.B, {
                                 gap: 8,
-                                children: eA.map((e) =>
-                                    (0, o.jsx)(eI.$T, { color: eI.Hv[e], children: `${eM(e)}: ${l}` }, e),
+                                children: eE.map((e) =>
+                                    (0, o.jsx)(eM.$T, { color: eM.Hv[e], children: `${eT(e)}: ${l}` }, e),
                                 ),
                             });
                         },
@@ -1749,7 +1749,7 @@ let eK = [
                         component: function (e) {
                             let { disabled: l, placeholder: a } = e,
                                 [t, i] = n.useState(void 0),
-                                [s, r] = n.useState(void 0),
+                                [r, s] = n.useState(void 0),
                                 [d, u] = n.useState(void 0);
                             return (0, o.jsxs)(c.B, {
                                 gap: 8,
@@ -1769,7 +1769,7 @@ let eK = [
                                         placeholder: a,
                                         isDisabled: l,
                                     }),
-                                    (0, o.jsx)(eZ.J, { onSelect: r, value: s, disabled: l }),
+                                    (0, o.jsx)(eZ.J, { onSelect: s, value: r, disabled: l }),
                                     (0, o.jsx)(eY.c, { onChange: u, value: d, disabled: l }),
                                 ],
                             });
@@ -1799,14 +1799,14 @@ var eJ = a(825860),
 let e7 = {
         none: void 0,
         CircleCheckIcon: a(628284).CircleCheckIcon,
-        StarIcon: _.StarIcon,
+        StarIcon: U.StarIcon,
         FireIcon: eJ.FireIcon,
         SparklesIcon: e0.SparklesIcon,
         ClockIcon: e1.ClockIcon,
     },
     e9 = {
         none: void 0,
-        StarIcon: _.StarIcon,
+        StarIcon: U.StarIcon,
         FireIcon: eJ.FireIcon,
         SparklesIcon: e0.SparklesIcon,
         ClockIcon: e1.ClockIcon,
@@ -1939,11 +1939,11 @@ var ll = a(408278),
     lo = a(831544),
     ln = a(83107),
     li = a(123292),
-    ls = a(825484),
-    lr = a(657718);
+    lr = a(825484),
+    ls = a(657718);
 function ld(e) {
     let { pressed: l, ...a } = e;
-    return (0, o.jsx)(lr.S, {
+    return (0, o.jsx)(ls.S, {
         ...a,
         "data-mana-component": "toggle-button",
         role: "button",
@@ -1957,7 +1957,7 @@ let lu = {
         {
             name: "Button",
             id: "button",
-            component: b.$,
+            component: p.$,
             docs: "https://design.discord.tools/components/web/buttons/button",
             controls: {
                 text: { label: "Text", type: "text", defaultValue: "Click me" },
@@ -2032,8 +2032,8 @@ let lu = {
             name: "ToggleButton",
             component: function (e) {
                 let { disabled: l, size: a, text: t } = e,
-                    [i, s] = n.useState(!1);
-                return (0, o.jsx)(ld, { text: t, size: a, disabled: l, pressed: i, onClick: () => s(!i) });
+                    [i, r] = n.useState(!1);
+                return (0, o.jsx)(ld, { text: t, size: a, disabled: l, pressed: i, onClick: () => r(!i) });
             },
             controls: {
                 text: { type: "text", label: "Text", defaultValue: "Toggle me" },
@@ -2112,11 +2112,11 @@ let lu = {
             id: "button-group",
             docs: "https://design.discord.tools/components/web/buttons/button-group",
             component: function (e) {
-                return (0, o.jsxs)(ls.e, {
+                return (0, o.jsxs)(lr.e, {
                     ...e,
                     children: [
-                        (0, o.jsx)(b.$, { variant: "secondary", text: "Cancel" }),
-                        (0, o.jsx)(b.$, { variant: "primary", text: "Submit" }),
+                        (0, o.jsx)(p.$, { variant: "secondary", text: "Cancel" }),
+                        (0, o.jsx)(p.$, { variant: "primary", text: "Submit" }),
                     ],
                 });
             },
@@ -2145,8 +2145,8 @@ let lu = {
     ],
 };
 var lc = a(148149),
-    lb = a(771871),
-    lp = a(143129);
+    lp = a(771871),
+    lb = a(143129);
 function lm() {
     return (0, o.jsxs)(c.B, {
         gap: 16,
@@ -2156,7 +2156,7 @@ function lm() {
             (0, o.jsx)(eX.k, { label: "Email", type: "email", placeholder: "jane@example.com" }),
             (0, o.jsx)(c.B, {
                 direction: "horizontal",
-                children: (0, o.jsx)(b.$, { text: "Save Changes", variant: "secondary", size: "sm" }),
+                children: (0, o.jsx)(p.$, { text: "Save Changes", variant: "secondary", size: "sm" }),
             }),
         ],
     });
@@ -2166,7 +2166,7 @@ function lh() {
     return (0, o.jsx)(c.B, {
         gap: 16,
         padding: { top: 16 },
-        children: (0, o.jsx)(lb.z, {
+        children: (0, o.jsx)(lp.z, {
             label: "Notify me about",
             value: e,
             onChange: l,
@@ -2185,13 +2185,13 @@ function ly() {
         gap: 16,
         padding: { top: 16 },
         children: [
-            (0, o.jsx)(lp.d, {
+            (0, o.jsx)(lb.d, {
                 label: "Allow direct messages",
                 description: "Members of this server can send you direct messages.",
                 checked: e,
                 onChange: l,
             }),
-            (0, o.jsx)(lp.d, {
+            (0, o.jsx)(lb.d, {
                 label: "Share activity status",
                 description: "Show other members what you're playing.",
                 checked: a,
@@ -2200,30 +2200,30 @@ function ly() {
         ],
     });
 }
-let lv = [
+let lf = [
         { id: "account", label: "Account", icon: la.ClydeIcon, panel: () => (0, o.jsx)(lm, {}) },
         { id: "notifications", label: "Notifications", count: 10, panel: () => (0, o.jsx)(lh, {}) },
         { id: "privacy", label: "Privacy", panel: () => (0, o.jsx)(ly, {}) },
     ],
-    lf = {
+    lx = {
         title: "Tabs",
         stories: [
             {
                 name: "Tabs",
                 id: "tabs",
                 component: function (e) {
-                    let { variant: l, showCounts: a, disabled: t, keyboardActivation: i, panelAnimation: s } = e,
-                        [r, d] = n.useState("account"),
-                        u = a ? lv : lv.map((e) => ({ ...e, count: void 0 }));
+                    let { variant: l, showCounts: a, disabled: t, keyboardActivation: i, panelAnimation: r } = e,
+                        [s, d] = n.useState("account"),
+                        u = a ? lf : lf.map((e) => ({ ...e, count: void 0 }));
                     return (0, o.jsx)(lc.t, {
                         "aria-label": "User settings",
                         items: u,
-                        selectedId: r,
+                        selectedId: s,
                         onChange: d,
                         variant: l,
                         disabled: t,
                         keyboardActivation: i,
-                        panelAnimation: s,
+                        panelAnimation: r,
                     });
                 },
                 controls: {
@@ -2260,10 +2260,10 @@ let lv = [
             },
         ],
     };
-var lx = a(70254),
+var lv = a(70254),
     lg = a(840140),
-    lV = a(184705),
-    lj = a(720341),
+    lj = a(184705),
+    lV = a(720341),
     lC = a(683071);
 let lS = (0, a(400845).Ay)({
     kind: "user",
@@ -2282,27 +2282,27 @@ let lk = {
             name: "Calendar",
             component: function (e) {
                 let { disabled: l, readOnly: a, showMinMax: t } = e,
-                    [i, s] = n.useState((0, lx.Ec)((0, lx.Xj)())),
-                    r = n.useCallback((e) => {
-                        s(e);
+                    [i, r] = n.useState((0, lv.Ec)((0, lv.Xj)())),
+                    s = n.useCallback((e) => {
+                        r(e);
                     }, []),
                     u = n.useCallback(() => {
-                        s(null);
+                        r(null);
                     }, []),
-                    p = n.useCallback(() => {
-                        s((0, lx.Ec)((0, lx.Xj)()));
+                    b = n.useCallback(() => {
+                        r((0, lv.Ec)((0, lv.Xj)()));
                     }, []),
                     m = n.useCallback(() => {
-                        s((0, lg._U)("2024-12-25"));
+                        r((0, lg._U)("2024-12-25"));
                     }, []);
                 return lw("CalendarStory")
                     ? (0, o.jsxs)(c.B, {
                           direction: "vertical",
                           gap: "md",
                           children: [
-                              (0, o.jsx)(lj.V, {
+                              (0, o.jsx)(lV.V, {
                                   value: i,
-                                  onChange: r,
+                                  onChange: s,
                                   disabled: l,
                                   readOnly: a,
                                   minValue: t ? (0, lg._U)("2024-01-01") : void 0,
@@ -2313,28 +2313,28 @@ let lk = {
                                   variant: "body-sm/normal",
                                   children: [
                                       "Selected date: ",
-                                      null != i ? (0, lV.default)(i.toDate((0, lx.Xj)()), "MMMM d, yyyy") : "None",
+                                      null != i ? (0, lj.default)(i.toDate((0, lv.Xj)()), "MMMM d, yyyy") : "None",
                                   ],
                               }),
                               (0, o.jsxs)(c.B, {
                                   direction: "horizontal",
                                   gap: "sm",
                                   children: [
-                                      (0, o.jsx)(b.$, {
+                                      (0, o.jsx)(p.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Clear",
                                           onClick: u,
                                           disabled: l || a,
                                       }),
-                                      (0, o.jsx)(b.$, {
+                                      (0, o.jsx)(p.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Set Today",
-                                          onClick: p,
+                                          onClick: b,
                                           disabled: l || a,
                                       }),
-                                      (0, o.jsx)(b.$, {
+                                      (0, o.jsx)(p.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Set Dec 25",
@@ -2360,18 +2360,18 @@ let lk = {
         },
     ],
 };
-var lI = a(885574),
-    lT = a(150934);
-let lA = {
+var lM = a(885574),
+    lI = a(150934);
+let lE = {
     title: "Checkbox",
     stories: [
         {
             id: "checkbox",
             name: "Checkbox",
             component: function (e) {
-                let { label: l, description: a, disabled: t, labelType: i, showIcons: s } = e,
-                    [r, u] = n.useState(!1),
-                    p = n.useCallback(() => {
+                let { label: l, description: a, disabled: t, labelType: i, showIcons: r } = e,
+                    [s, u] = n.useState(!1),
+                    b = n.useCallback(() => {
                         u(!0);
                     }, []),
                     m = n.useCallback(() => {
@@ -2384,39 +2384,39 @@ let lA = {
                     direction: "vertical",
                     gap: "md",
                     children: [
-                        (0, o.jsx)(lT.S, {
-                            checked: r,
+                        (0, o.jsx)(lI.S, {
+                            checked: s,
                             onChange: (e) => u(e),
                             disabled: t,
                             label: l,
                             description: null != a || "" === a ? a : void 0,
                             value: "checkbox-value",
                             labelType: i,
-                            leadingIcon: s ? lI.CircleInformationIcon : void 0,
+                            leadingIcon: r ? lM.CircleInformationIcon : void 0,
                         }),
                         (0, o.jsxs)(d.E, {
                             variant: "body-sm/normal",
-                            children: ["Current state: ", r ? "Checked" : "Unchecked"],
+                            children: ["Current state: ", s ? "Checked" : "Unchecked"],
                         }),
                         (0, o.jsxs)(c.B, {
                             direction: "horizontal",
                             gap: "sm",
                             children: [
-                                (0, o.jsx)(b.$, {
+                                (0, o.jsx)(p.$, {
                                     variant: "secondary",
                                     size: "sm",
                                     text: "Check",
-                                    onClick: p,
+                                    onClick: b,
                                     disabled: t,
                                 }),
-                                (0, o.jsx)(b.$, {
+                                (0, o.jsx)(p.$, {
                                     variant: "secondary",
                                     size: "sm",
                                     text: "Uncheck",
                                     onClick: m,
                                     disabled: t,
                                 }),
-                                (0, o.jsx)(b.$, {
+                                (0, o.jsx)(p.$, {
                                     variant: "primary",
                                     size: "sm",
                                     text: "Toggle",
@@ -2446,8 +2446,8 @@ let lA = {
         },
     ],
 };
-var lM = a(167417);
-let lD = {
+var lT = a(167417);
+let lA = {
     title: "CheckboxGroup",
     stories: [
         {
@@ -2459,96 +2459,96 @@ let lD = {
                         optionCount: a,
                         label: t,
                         optionLabel: i,
-                        description: s,
-                        showIcons: r,
+                        description: r,
+                        showIcons: s,
                         withMixedDisabledOptions: u,
                     } = e,
-                    [p, m] = n.useState(["option1"]),
+                    [b, m] = n.useState(["option1"]),
                     h = n.useMemo(
                         () =>
                             [
                                 {
                                     label: null != i ? `${i} 1` : "Option 1",
                                     value: "option1",
-                                    description: null == s || "" === s ? void 0 : s,
-                                    leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                    description: null == r || "" === r ? void 0 : r,
+                                    leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                     disabled: !u && void 0,
                                 },
                                 {
                                     label: null != i ? `${i} 2` : "Option 2",
                                     value: "option2",
-                                    description: null == s || "" === s ? void 0 : s,
-                                    leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                    description: null == r || "" === r ? void 0 : r,
+                                    leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                     disabled: !!u || void 0,
                                 },
                                 {
                                     label: null != i ? `${i} 3` : "Option 3",
                                     value: "option3",
-                                    description: null == s || "" === s ? void 0 : s,
-                                    leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                    description: null == r || "" === r ? void 0 : r,
+                                    leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                     disabled: !u && void 0,
                                 },
                                 {
                                     label: null != i ? `${i} 4` : "Option 4",
                                     value: "option4",
-                                    description: null == s || "" === s ? void 0 : s,
-                                    leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                    description: null == r || "" === r ? void 0 : r,
+                                    leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                     disabled: !!u || void 0,
                                 },
                                 {
                                     label: null != i ? `${i} 5` : "Option 5",
                                     value: "option5",
-                                    description: null == s || "" === s ? void 0 : s,
-                                    leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                    description: null == r || "" === r ? void 0 : r,
+                                    leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                     disabled: !u && void 0,
                                 },
                             ].slice(0, Math.max(1, Math.min(5, a))),
-                        [a, i, s, r, u],
+                        [a, i, r, s, u],
                     ),
                     y = n.useCallback((e) => {
                         m(e);
                     }, []),
-                    v = n.useCallback(() => {
+                    f = n.useCallback(() => {
                         m(h.map((e) => e.value));
                     }, [h]),
-                    f = n.useCallback(() => {
+                    x = n.useCallback(() => {
                         m([]);
                     }, []),
-                    x = n.useCallback(() => {
+                    v = n.useCallback(() => {
                         h.length > 0 && m([h[0].value]);
                     }, [h]);
                 return (0, o.jsxs)(c.B, {
                     direction: "vertical",
                     gap: "md",
                     children: [
-                        (0, o.jsx)(lM.$, { selectedValues: p, label: t, onChange: y, options: h, disabled: l }),
+                        (0, o.jsx)(lT.$, { selectedValues: b, label: t, onChange: y, options: h, disabled: l }),
                         (0, o.jsxs)(d.E, {
                             variant: "body-sm/normal",
-                            children: ["Current selection: ", p.length > 0 ? p.join(", ") : "None"],
+                            children: ["Current selection: ", b.length > 0 ? b.join(", ") : "None"],
                         }),
                         (0, o.jsxs)(c.B, {
                             direction: "horizontal",
                             gap: "sm",
                             children: [
-                                (0, o.jsx)(b.$, {
+                                (0, o.jsx)(p.$, {
                                     variant: "secondary",
                                     size: "sm",
                                     text: "Select All",
-                                    onClick: v,
+                                    onClick: f,
                                     disabled: l || 0 === h.length,
                                 }),
-                                (0, o.jsx)(b.$, {
+                                (0, o.jsx)(p.$, {
                                     variant: "secondary",
                                     size: "sm",
                                     text: "Select First",
-                                    onClick: x,
+                                    onClick: v,
                                     disabled: l || 0 === h.length,
                                 }),
-                                (0, o.jsx)(b.$, {
+                                (0, o.jsx)(p.$, {
                                     variant: "primary",
                                     size: "sm",
                                     text: "Clear All",
-                                    onClick: f,
+                                    onClick: x,
                                     disabled: l,
                                 }),
                             ],
@@ -2579,9 +2579,9 @@ let lD = {
         },
     ],
 };
-var lE = a(311409),
-    lL = a(349494),
-    lN = a(6781);
+var lD = a(311409),
+    lN = a(349494),
+    lL = a(6781);
 let lR = [
         { label: "3 days", value: "3-days", ms: 2592e5 },
         { label: "1 day", value: "1-day", ms: 864e5 },
@@ -2608,32 +2608,32 @@ function lO(e) {
         size: t,
         variant: n,
         showDays: i = !1,
-        showSeconds: s = !1,
-        showIcon: r = !0,
+        showSeconds: r = !1,
+        showIcon: s = !0,
         onEnd: d,
     } = e;
     return "days-left" === a
-        ? (0, o.jsx)(lE.G, { endsAt: l, appearance: "days-left", size: t, variant: n, showIcon: r, onEnd: d })
-        : (0, o.jsx)(lE.G, {
+        ? (0, o.jsx)(lD.G, { endsAt: l, appearance: "days-left", size: t, variant: n, showIcon: s, onEnd: d })
+        : (0, o.jsx)(lD.G, {
               endsAt: l,
               appearance: "timer",
               size: t,
               variant: n,
               showDays: i,
-              showSeconds: s,
-              showIcon: r,
+              showSeconds: r,
+              showIcon: s,
               onEnd: d,
           });
 }
 function l$(e) {
     let { endTime: l, ...a } = e,
-        t = (0, lL.A8)(
+        t = (0, lN.A8)(
             lR.find((e) => {
                 let { value: a } = e;
                 return a === l;
             })?.ms ?? 864e5,
         ),
-        [i, s] = n.useState([]);
+        [i, r] = n.useState([]);
     return (0, o.jsxs)(c.B, {
         gap: 8,
         children: [
@@ -2643,7 +2643,7 @@ function l$(e) {
                 children: (0, o.jsx)(lO, {
                     endsAt: t,
                     onEnd: function () {
-                        s((e) => [...e, new Date().toLocaleTimeString()]);
+                        r((e) => [...e, new Date().toLocaleTimeString()]);
                     },
                     ...a,
                 }),
@@ -2661,7 +2661,7 @@ function lG(e) {
     return (0, o.jsx)(d.E, {
         variant: "body-xs/normal",
         color: a ? "none" : "text-muted",
-        className: a ? lN.P : void 0,
+        className: a ? lL.P : void 0,
         children: l,
     });
 }
@@ -2706,16 +2706,16 @@ let lH = {
             id: "date-picker",
             name: "DatePicker",
             component: function (e) {
-                let { label: l, description: a, errorMessage: t, disabled: i, required: s, showMinMax: r } = e,
-                    [d, u] = n.useState((0, lx.Ec)((0, lx.Xj)())),
-                    p = n.useCallback((e) => {
+                let { label: l, description: a, errorMessage: t, disabled: i, required: r, showMinMax: s } = e,
+                    [d, u] = n.useState((0, lv.Ec)((0, lv.Xj)())),
+                    b = n.useCallback((e) => {
                         u(e);
                     }, []),
                     m = n.useCallback(() => {
                         u(null);
                     }, []),
                     h = n.useCallback(() => {
-                        u((0, lx.Ec)((0, lx.Xj)()));
+                        u((0, lv.Ec)((0, lv.Xj)()));
                     }, []),
                     y = n.useCallback(() => {
                         u((0, lg._U)("2024-12-25"));
@@ -2729,33 +2729,33 @@ let lH = {
                                   label: l,
                                   description: "" !== a ? a : void 0,
                                   value: d,
-                                  onChange: p,
+                                  onChange: b,
                                   disabled: i,
-                                  required: s,
-                                  minValue: r ? (0, lg._U)("2024-01-01") : void 0,
-                                  maxValue: r ? (0, lg._U)("2024-12-31") : void 0,
+                                  required: r,
+                                  minValue: s ? (0, lg._U)("2024-01-01") : void 0,
+                                  maxValue: s ? (0, lg._U)("2024-12-31") : void 0,
                                   errorMessage: "" !== t ? t : void 0,
-                                  helperText: null != d ? (0, lV.default)(d.toDate((0, lx.Xj)()), "MMMM d, yyyy") : "",
+                                  helperText: null != d ? (0, lj.default)(d.toDate((0, lv.Xj)()), "MMMM d, yyyy") : "",
                               }),
                               (0, o.jsxs)(c.B, {
                                   direction: "horizontal",
                                   gap: "sm",
                                   children: [
-                                      (0, o.jsx)(b.$, {
+                                      (0, o.jsx)(p.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Clear",
                                           onClick: m,
                                           disabled: i,
                                       }),
-                                      (0, o.jsx)(b.$, {
+                                      (0, o.jsx)(p.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Set Today",
                                           onClick: h,
                                           disabled: i,
                                       }),
-                                      (0, o.jsx)(b.$, {
+                                      (0, o.jsx)(p.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Set Dec 25",
@@ -2784,8 +2784,8 @@ let lH = {
         },
     ],
 };
-var lU = a(912295),
-    l_ = a(393570),
+var l_ = a(912295),
+    lU = a(393570),
     lW = a(755357),
     lX = a(10083),
     lZ = a(51340),
@@ -2807,32 +2807,32 @@ function l7(e) {
             onChange: a,
             minValue: t,
             maxValue: i,
-            isDisabled: r = !1,
+            isDisabled: s = !1,
             isReadOnly: u = !1,
             visibleMonths: c = 1,
-            className: b,
-            "aria-label": p,
+            className: p,
+            "aria-label": b,
         } = e,
         { i18n: m, locale: h } = (0, l2.G9)(),
         y = l?.start ?? null,
-        [v, f] = n.useState(y);
+        [f, x] = n.useState(y);
     return (
         n.useEffect(() => {
-            f(y);
+            x(y);
         }, [y]),
         (0, o.jsx)(l4._e, {
             value: l,
-            focusedValue: v,
-            onFocusChange: f,
+            focusedValue: f,
+            onFocusChange: x,
             onChange: a,
             minValue: t,
             maxValue: i,
-            isDisabled: r,
+            isDisabled: s,
             isReadOnly: u,
             visibleDuration: { months: c },
-            "aria-label": p,
+            "aria-label": b,
             "data-mana-component": "range-calendar",
-            className: s()(l6.BJ, c > 1 && l6.Q7, b),
+            className: r()(l6.BJ, c > 1 && l6.Q7, p),
             children: (e) =>
                 (0, o.jsxs)(o.Fragment, {
                     children: [
@@ -2895,26 +2895,26 @@ function ae(e) {
             minValue: t,
             maxValue: n,
             placeholderValue: i,
-            startName: r,
+            startName: s,
             endName: d,
             fullWidth: u = !1,
             granularity: c = "day",
-            ...b
+            ...p
         } = e,
-        { i18n: p } = (0, l2.G9)(),
-        { fieldProps: m } = (0, lJ.n)(b),
-        { disabled: h, errorMessage: y, required: v = !1 } = m,
-        f = { hasError: null != y && "" !== y },
+        { i18n: b } = (0, l2.G9)(),
+        { fieldProps: m } = (0, lJ.n)(p),
+        { disabled: h, errorMessage: y, required: f = !1 } = m,
+        x = { hasError: null != y && "" !== y },
         {
-            refs: x,
+            refs: v,
             floatingStyles: g,
-            isOpen: V,
-            setIsOpen: j,
+            isOpen: j,
+            setIsOpen: V,
             context: C,
             getFloatingProps: S,
             getReferenceProps: w,
         } = (0, lK.u)({ matchReferenceWidth: !1, placement: "bottom-start" }),
-        { isMounted: k, styles: I } = (0, lQ.DL)(C, {
+        { isMounted: k, styles: M } = (0, lQ.DL)(C, {
             common: (e) => {
                 let { side: l } = e;
                 return { transformOrigin: `${"top" === l ? "bottom" : "top"} center` };
@@ -2922,32 +2922,32 @@ function ae(e) {
             initial: { opacity: 0.5, transform: "scaleY(0.96)" },
             duration: 100,
         }),
-        T = (e) => {
-            (a(e), e?.start != null && e?.end != null && j(!1));
+        I = (e) => {
+            (a(e), e?.start != null && e?.end != null && V(!1));
         };
     return (0, o.jsx)(lJ.D, {
         ...m,
         children: (e) =>
             (0, o.jsx)(l1.F, {
                 className: u ? l9.e2 : "minute" === c ? l9.oU : l9.qX,
-                validation: f,
-                ref: x.setReference,
+                validation: x,
+                ref: v.setReference,
                 ...w(),
-                children: (0, o.jsxs)(l_.Ur, {
+                children: (0, o.jsxs)(lU.Ur, {
                     id: e.controlId,
                     "aria-labelledby": e.labelId,
                     "aria-describedby": e.describedById,
                     "aria-invalid": null != e.errorMessageId,
                     "aria-errormessage": e.errorMessageId,
                     value: l,
-                    onChange: T,
+                    onChange: I,
                     isDisabled: h,
-                    isRequired: v,
+                    isRequired: f,
                     minValue: t,
                     maxValue: n,
                     placeholderValue: i,
                     granularity: c,
-                    startName: r,
+                    startName: s,
                     endName: d,
                     "data-mana-component": "date-range-picker",
                     className: l9.Nz,
@@ -2960,7 +2960,7 @@ function ae(e) {
                                     children: (e) =>
                                         (0, o.jsx)(lX.Eu, {
                                             segment: e,
-                                            className: s()(l9.mX, e.isPlaceholder && l9.qf),
+                                            className: r()(l9.mX, e.isPlaceholder && l9.qf),
                                         }),
                                 }),
                                 (0, o.jsx)("span", { className: l9.me, "aria-hidden": "true", children: "\u2192" }),
@@ -2969,34 +2969,34 @@ function ae(e) {
                                     children: (e) =>
                                         (0, o.jsx)(lX.Eu, {
                                             segment: e,
-                                            className: s()(l9.mX, e.isPlaceholder && l9.qf),
+                                            className: r()(l9.mX, e.isPlaceholder && l9.qf),
                                         }),
                                 }),
                                 (0, o.jsx)(lZ.$, {
                                     className: l9.B7,
-                                    onClick: () => j(!V),
-                                    "aria-label": p.DATE_INPUT_OPEN_CALENDAR_LABEL,
+                                    onClick: () => V(!j),
+                                    "aria-label": b.DATE_INPUT_OPEN_CALENDAR_LABEL,
                                     children: (0, o.jsx)(l0.CalendarIcon, { size: "sm", color: "currentColor" }),
                                 }),
                             ],
                         }),
-                        V &&
+                        j &&
                             k &&
                             (0, o.jsx)("div", {
                                 ...S(),
-                                ref: x.setFloating,
+                                ref: v.setFloating,
                                 style: g,
                                 className: l9.oO,
-                                children: (0, o.jsx)(lU.n1, {
+                                children: (0, o.jsx)(l_.n1, {
                                     contain: !0,
                                     restoreFocus: !0,
                                     children: (0, o.jsx)(lY.lG, {
-                                        "aria-label": p.DATE_INPUT_OPEN_CALENDAR_LABEL,
-                                        style: I,
+                                        "aria-label": b.DATE_INPUT_OPEN_CALENDAR_LABEL,
+                                        style: M,
                                         className: l9.r3,
                                         children: (0, o.jsx)(l7, {
                                             value: l,
-                                            onChange: T,
+                                            onChange: I,
                                             minValue: t,
                                             maxValue: n,
                                             isDisabled: h,
@@ -3017,24 +3017,24 @@ let al = {
             id: "date-range-picker",
             name: "DateRangePicker",
             component: function (e) {
-                let { label: l, errorMessage: a, description: t, disabled: i, required: s, showMinMax: r } = e,
+                let { label: l, errorMessage: a, description: t, disabled: i, required: r, showMinMax: s } = e,
                     [d, u] = n.useState({
-                        start: (0, lx.Ec)((0, lx.Xj)()),
-                        end: (0, lx.Ec)((0, lx.Xj)()).add({ days: 7 }),
+                        start: (0, lv.Ec)((0, lv.Xj)()),
+                        end: (0, lv.Ec)((0, lv.Xj)()).add({ days: 7 }),
                     }),
-                    p = n.useCallback((e) => {
+                    b = n.useCallback((e) => {
                         u(e);
                     }, []),
                     m = n.useCallback(() => {
                         u(null);
                     }, []),
                     h = n.useCallback(() => {
-                        let e = (0, lx.Ec)((0, lx.Xj)());
+                        let e = (0, lv.Ec)((0, lv.Xj)());
                         u({ start: e, end: e.add({ days: 7 }) });
                     }, []),
-                    y = (0, lx.Ec)((0, lx.Xj)()),
-                    v = r ? y.subtract({ weeks: 1 }) : void 0,
-                    f = r ? y.add({ weeks: 2 }) : void 0;
+                    y = (0, lv.Ec)((0, lv.Xj)()),
+                    f = s ? y.subtract({ weeks: 1 }) : void 0,
+                    x = s ? y.add({ weeks: 2 }) : void 0;
                 return lw("DateRangePickerStory")
                     ? (0, o.jsxs)(c.B, {
                           direction: "vertical",
@@ -3044,16 +3044,16 @@ let al = {
                                   label: l,
                                   description: "" !== t ? t : void 0,
                                   value: d,
-                                  onChange: p,
+                                  onChange: b,
                                   disabled: i,
-                                  required: s,
+                                  required: r,
                                   errorMessage: "" !== a ? a : void 0,
-                                  minValue: v,
-                                  maxValue: f,
+                                  minValue: f,
+                                  maxValue: x,
                                   helperText: (function () {
                                       if (null == d) return "";
-                                      let e = (0, lV.default)(d.start.toDate((0, lx.Xj)()), "MMMM d, yyyy"),
-                                          l = (0, lV.default)(d.end.toDate((0, lx.Xj)()), "MMMM d, yyyy");
+                                      let e = (0, lj.default)(d.start.toDate((0, lv.Xj)()), "MMMM d, yyyy"),
+                                          l = (0, lj.default)(d.end.toDate((0, lv.Xj)()), "MMMM d, yyyy");
                                       return `${e} \u{2013} ${l}`;
                                   })(),
                               }),
@@ -3061,14 +3061,14 @@ let al = {
                                   direction: "horizontal",
                                   gap: "sm",
                                   children: [
-                                      (0, o.jsx)(b.$, {
+                                      (0, o.jsx)(p.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "Clear",
                                           onClick: m,
                                           disabled: i,
                                       }),
-                                      (0, o.jsx)(b.$, {
+                                      (0, o.jsx)(p.$, {
                                           variant: "secondary",
                                           size: "sm",
                                           text: "This Week",
@@ -3102,12 +3102,12 @@ var aa = a(270003),
     ao = a(79800),
     an = a(109802),
     ai = a(885105);
-let as = [
+let ar = [
         { label: "Aardvark", value: "aardvark", id: "aardvark" },
         { label: "Cat", value: "cat", id: "cat" },
         { label: "Dog", value: "dog", id: "dog" },
     ],
-    ar = [1752220, 3066993, 3447003, 0x9b59b6, 0xe91e63, 0xf1c40f, 0xe67e22, 0xe74c3c];
+    as = [1752220, 3066993, 3447003, 0x9b59b6, 0xe91e63, 0xf1c40f, 0xe67e22, 0xe74c3c];
 function ad(e) {
     let { title: l, children: a, auxiliaryContentPosition: t } = e;
     return (0, o.jsx)(lJ.D, {
@@ -3130,7 +3130,7 @@ function au(e) {
                 title: "Button",
                 auxiliaryContentPosition: l,
                 children: (0, o.jsx)("div", {
-                    children: (0, o.jsx)(b.$, { text: "Remove", variant: "critical-primary", disabled: !0 }),
+                    children: (0, o.jsx)(p.$, { text: "Remove", variant: "critical-primary", disabled: !0 }),
                 }),
             }),
             (0, o.jsx)(ad, {
@@ -3143,7 +3143,7 @@ function au(e) {
             (0, o.jsx)(ad, {
                 title: "Switch",
                 auxiliaryContentPosition: l,
-                children: (0, o.jsx)(lp.d, {
+                children: (0, o.jsx)(lb.d, {
                     label: "Allow direct messages",
                     disabled: !0,
                     checked: !1,
@@ -3153,7 +3153,7 @@ function au(e) {
             (0, o.jsx)(ad, {
                 title: "Checkbox",
                 auxiliaryContentPosition: l,
-                children: (0, o.jsx)(lT.S, {
+                children: (0, o.jsx)(lI.S, {
                     label: "Accept terms",
                     disabled: !0,
                     checked: !1,
@@ -3179,7 +3179,7 @@ function au(e) {
                 children: (0, o.jsx)(at.l, {
                     label: "Animal",
                     hideLabel: !0,
-                    options: as,
+                    options: ar,
                     selectionMode: "single",
                     onSelectionChange: () => {},
                     disabled: !0,
@@ -3199,10 +3199,10 @@ function au(e) {
                 title: "ColorPicker",
                 auxiliaryContentPosition: l,
                 children: (0, o.jsx)(ao._S, {
-                    defaultColor: ar[0],
+                    defaultColor: as[0],
                     customColor: null,
-                    colors: ar,
-                    value: ar[0],
+                    colors: as,
+                    value: as[0],
                     disabled: !0,
                     onChange: () => {},
                     renderDefaultButton: (e) => (0, o.jsx)(ao.Jg, { ...e }),
@@ -3325,29 +3325,29 @@ let ac = {
         },
     ],
 };
-var ab = a(520923),
-    ap = a(318254),
+var ap = a(520923),
+    ab = a(318254),
     am = a(780338),
     ah = a(340975);
 function ay(e) {
     return "status" === e.variant;
 }
-function av(e) {
+function af(e) {
     return "promotion" === e.variant;
 }
-function af(e) {
+function ax(e) {
     return ay(e) && "connected" === e.type;
 }
-function ax(e) {
+function av(e) {
     return "" !== e.primaryAction;
 }
 function ag(e) {
-    return av(e) && !0 === e.countdown;
-}
-function aV(e) {
-    return ag(e) && "timer" === e.countdownAppearance;
+    return af(e) && !0 === e.countdown;
 }
 function aj(e) {
+    return ag(e) && "timer" === e.countdownAppearance;
+}
+function aV(e) {
     let { config: l } = e,
         a = null != (0, ah.XP)(),
         t = (0, ah.dR)();
@@ -3366,13 +3366,13 @@ function aj(e) {
                             ? "Design preview: showing in the app"
                             : "Design preview: show this banner across the app",
                     }),
-                    (0, o.jsx)(b.$, {
+                    (0, o.jsx)(p.$, {
                         text: a ? "Update in app" : "Enable in app",
                         variant: "primary",
                         size: "sm",
                         onClick: () => (0, ah.nh)(l),
                     }),
-                    a ? (0, o.jsx)(b.$, { text: "Disable", variant: "secondary", size: "sm", onClick: ah.aL }) : null,
+                    a ? (0, o.jsx)(p.$, { text: "Disable", variant: "secondary", size: "sm", onClick: ah.aL }) : null,
                 ],
             }),
             (0, o.jsxs)(c.B, {
@@ -3385,7 +3385,7 @@ function aj(e) {
                         color: "text-subtle",
                         children: "Closes the playground, then plays in the app:",
                     }),
-                    (0, o.jsx)(b.$, {
+                    (0, o.jsx)(p.$, {
                         text: "Replay in app",
                         variant: "secondary",
                         size: "sm",
@@ -3393,7 +3393,7 @@ function aj(e) {
                         onClick: () => (0, ah.nb)(l),
                     }),
                     a
-                        ? (0, o.jsx)(b.$, {
+                        ? (0, o.jsx)(p.$, {
                               text: "Hide in app",
                               variant: "secondary",
                               size: "sm",
@@ -3442,9 +3442,9 @@ let aS = {
             leadingAccessory: (0, o.jsx)(e1.ClockIcon, { size: "sm", color: "currentColor" }),
         },
     ];
-function aI() {
-    let e = (0, lL.A8)(),
-        l = (0, lL.A8)(lL.s8);
+function aM() {
+    let e = (0, lN.A8)(),
+        l = (0, lN.A8)(lN.s8);
     return (0, o.jsxs)(c.B, {
         gap: 12,
         children: [
@@ -3457,14 +3457,14 @@ function aI() {
                         gap: 8,
                         children: [
                             (0, o.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: a }),
-                            (0, o.jsx)(ab.q, {
+                            (0, o.jsx)(ap.q, {
                                 variant: "promotion",
                                 type: "expressive",
-                                leadingAccessory: n ?? (0, o.jsx)(ap.OrbsIcon, { size: "sm", color: "currentColor" }),
+                                leadingAccessory: n ?? (0, o.jsx)(ab.OrbsIcon, { size: "sm", color: "currentColor" }),
                                 countdown: t(e),
                                 ...aS,
                             }),
-                            (0, o.jsx)(ab.q, {
+                            (0, o.jsx)(ap.q, {
                                 variant: "promotion",
                                 type: "nitro",
                                 leadingAccessory:
@@ -3488,11 +3488,11 @@ function aI() {
                     [ak[0], ak[2]].map((e) => {
                         let { label: a, render: t } = e;
                         return (0, o.jsx)(
-                            ab.q,
+                            ap.q,
                             {
                                 variant: "promotion",
                                 type: "expressive",
-                                leadingAccessory: (0, o.jsx)(ap.OrbsIcon, { size: "sm", color: "currentColor" }),
+                                leadingAccessory: (0, o.jsx)(ab.OrbsIcon, { size: "sm", color: "currentColor" }),
                                 countdown: t(l),
                                 ...aS,
                             },
@@ -3504,28 +3504,28 @@ function aI() {
         ],
     });
 }
-let aT = [
+let aI = [
         { label: "Critical", value: "critical" },
         { label: "Warning", value: "warning" },
         { label: "Info", value: "info" },
         { label: "Connected", value: "connected" },
     ],
-    aA = [
+    aE = [
         { label: "Expressive", value: "expressive" },
         { label: "Nitro", value: "nitro" },
     ],
-    aM = [
+    aT = [
         { label: "None", value: "none" },
         { label: "Icon", value: "icon" },
         { label: "Image (16:9)", value: "image" },
         { label: "Wide image", value: "wide-image" },
     ],
-    aD = [
+    aA = [
         { label: "Voice", value: "voice" },
         { label: "Video", value: "video" },
         { label: "Stage", value: "stage" },
     ],
-    aE = {
+    aD = {
         variant: {
             label: "Variant",
             type: "select",
@@ -3539,8 +3539,8 @@ let aT = [
             label: "Type",
             type: "select",
             defaultValue: "warning",
-            options: [...aT, ...aA],
-            getOptions: (e) => (av(e) ? aA : aT),
+            options: [...aI, ...aE],
+            getOptions: (e) => (af(e) ? aE : aI),
         },
         title: { label: "Title", hint: "Optional bold lead-in.", type: "text", defaultValue: "" },
         message: {
@@ -3559,9 +3559,9 @@ let aT = [
             label: "Leading graphic",
             type: "select",
             defaultValue: "none",
-            options: [...aM, ...aD],
-            getOptions: (e) => (af(e) ? aD : aM),
-            isVisible: (e) => av(e) || "info" === e.type || af(e),
+            options: [...aT, ...aA],
+            getOptions: (e) => (ax(e) ? aA : aT),
+            isVisible: (e) => af(e) || "info" === e.type || ax(e),
         },
         dismissible: {
             label: "Dismissible",
@@ -3571,15 +3571,15 @@ let aT = [
             isVisible: (e) => ay(e) && "critical" === e.type,
         },
         primaryAction: { label: "Primary button", hint: "Leave empty for no buttons.", type: "text", defaultValue: "" },
-        primaryActionIcon: { label: "Primary button icon", type: "boolean", defaultValue: !1, isVisible: ax },
-        secondaryAction: { label: "Secondary button", type: "text", defaultValue: "", isVisible: ax },
-        actionLoading: { label: "Primary button loading", type: "boolean", defaultValue: !1, isVisible: ax },
+        primaryActionIcon: { label: "Primary button icon", type: "boolean", defaultValue: !1, isVisible: av },
+        secondaryAction: { label: "Secondary button", type: "text", defaultValue: "", isVisible: av },
+        actionLoading: { label: "Primary button loading", type: "boolean", defaultValue: !1, isVisible: av },
         countdown: {
             label: "Countdown",
             hint: "A time-limited offer timer.",
             type: "boolean",
             defaultValue: !1,
-            isVisible: av,
+            isVisible: af,
         },
         countdownAppearance: {
             label: "Countdown style",
@@ -3596,12 +3596,12 @@ let aT = [
             hint: "Splits days out of the hours.",
             type: "boolean",
             defaultValue: !1,
-            isVisible: aV,
+            isVisible: aj,
         },
-        countdownShowSeconds: { label: "Countdown seconds", type: "boolean", defaultValue: !1, isVisible: aV },
+        countdownShowSeconds: { label: "Countdown seconds", type: "boolean", defaultValue: !1, isVisible: aj },
     };
-var aL = a(329921),
-    aN = a(821609),
+var aN = a(329921),
+    aL = a(821609),
     aR = a(35481);
 let aB = ["primary", "notification", "neutral", "active"],
     aP = ["xs", "sm", "md", "lg"];
@@ -3620,7 +3620,7 @@ function az() {
                             aP.map((l) =>
                                 (0, o.jsx)(
                                     "span",
-                                    { className: aR.Hn, children: (0, o.jsx)(aL.N, { variant: e, size: l }) },
+                                    { className: aR.Hn, children: (0, o.jsx)(aN.N, { variant: e, size: l }) },
                                     l,
                                 ),
                             ),
@@ -3640,7 +3640,7 @@ let aO = {
             id: "indicator-dot",
             component: function (e) {
                 let { variant: l, size: a, cutout: t, ariaLabel: n } = e;
-                return (0, o.jsx)(aL.N, {
+                return (0, o.jsx)(aN.N, {
                     variant: l,
                     size: a,
                     cutout: "none" === t ? void 0 : t,
@@ -3691,11 +3691,11 @@ let aO = {
                     className: aR.XP,
                     children: [G.NJ.LIGHT, G.NJ.DARK].map((e) =>
                         (0, o.jsx)(
-                            aN.N,
+                            aL.N,
                             {
                                 theme: e,
                                 children: (e) =>
-                                    (0, o.jsx)("div", { className: s()(e, aR.MT), children: (0, o.jsx)(az, {}) }),
+                                    (0, o.jsx)("div", { className: r()(e, aR.MT), children: (0, o.jsx)(az, {}) }),
                             },
                             e,
                         ),
@@ -3739,14 +3739,14 @@ let aG = {
 var aF = a(935063),
     aq = a(307301),
     aH = a(683438),
-    aU = a(103557),
-    a_ = a(404778),
+    a_ = a(103557),
+    aU = a(404778),
     aW = a(34011),
     aX = a(193885),
     aZ = a(584454);
 let aY = [
         { id: "strength", label: "Strength", icon: aF.AtIcon },
-        { id: "wisdom", label: "Wisdom", icon: { type: "role", color: p.A.unsafe_rawColors.BRAND_500.css } },
+        { id: "wisdom", label: "Wisdom", icon: { type: "role", color: b.A.unsafe_rawColors.BRAND_500.css } },
         { id: "charisma", label: "Charisma" },
         { id: "intelligence", label: "Intelligence" },
         { id: "dexterity", label: "Dexterity" },
@@ -3759,13 +3759,13 @@ let aY = [
                 name: "TextInput",
                 component: function (e) {
                     let { leading: l, trailing: a, ...t } = e,
-                        [i, s] = n.useState(""),
-                        [r, d] = n.useState(aY),
+                        [i, r] = n.useState(""),
+                        [s, d] = n.useState(aY),
                         u = n.useCallback(
                             (e) => {
-                                d(r.filter((l) => !e.has(l.id)));
+                                d(s.filter((l) => !e.has(l.id)));
                             },
-                            [r],
+                            [s],
                         );
                     return (0, o.jsxs)(c.B, {
                         gap: 16,
@@ -3773,11 +3773,11 @@ let aY = [
                             (0, o.jsx)(eX.k, {
                                 ...t,
                                 value: i,
-                                onChange: s,
+                                onChange: r,
                                 leading: (function (e) {
                                     switch (e) {
                                         case "tags":
-                                            return { type: "tags", label: "Tags", items: r, onRemove: u };
+                                            return { type: "tags", label: "Tags", items: s, onRemove: u };
                                         case "icon":
                                             return { icon: aF.AtIcon, onClick: G.tE, "aria-label": "At" };
                                         case "text":
@@ -3793,7 +3793,7 @@ let aY = [
                                 maxLength: 500,
                             }),
                             "tags" === l
-                                ? (0, o.jsx)(b.$, {
+                                ? (0, o.jsx)(p.$, {
                                       text: "Reset Tags",
                                       size: "sm",
                                       variant: "secondary",
@@ -3881,7 +3881,7 @@ let aY = [
                 id: "text-area",
                 component: function (e) {
                     let [l, a] = n.useState("");
-                    return (0, o.jsx)(aU.f, { ...e, value: l, onChange: a });
+                    return (0, o.jsx)(a_.f, { ...e, value: l, onChange: a });
                 },
                 controls: {
                     label: { label: "Label", type: "text", defaultValue: "Example Label" },
@@ -3902,11 +3902,11 @@ let aY = [
                 name: "EditableText",
                 id: "editable-text",
                 component: function (e) {
-                    let { error: l, layout: a, maxRows: t, multiline: i, showAccessory: s, size: r, ...u } = e,
-                        [p, m] = n.useState("Name"),
+                    let { error: l, layout: a, maxRows: t, multiline: i, showAccessory: r, size: s, ...u } = e,
+                        [b, m] = n.useState("Name"),
                         [h, y] = n.useState(null),
-                        [v, f] = n.useState(0),
-                        x = (0, o.jsx)(aW.w, {
+                        [f, x] = n.useState(0),
+                        v = (0, o.jsx)(aW.w, {
                             ...u,
                             label: "Editable text",
                             error: "" === l ? void 0 : l,
@@ -3914,15 +3914,15 @@ let aY = [
                             multiline: i,
                             onChange: m,
                             onCommit: y,
-                            size: "content" === r ? void 0 : r,
-                            trailing: s
+                            size: "content" === s ? void 0 : s,
+                            trailing: r
                                 ? {
                                       icon: aX.PaintbrushThinIcon,
                                       "aria-label": "Example accessory",
-                                      onClick: () => f((e) => e + 1),
+                                      onClick: () => x((e) => e + 1),
                                   }
                                 : void 0,
-                            value: p,
+                            value: b,
                         }),
                         g = (0, o.jsx)(d.E, { variant: "body-sm/normal", children: "Neighbor" });
                     return (0, o.jsxs)(c.B, {
@@ -3939,25 +3939,25 @@ let aY = [
                                 wrap: !0,
                                 gap: 8,
                                 children: [
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
                                         text: "Short text",
                                         size: "sm",
                                         variant: "secondary",
                                         onClick: () => m("Name"),
                                     }),
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
                                         text: "Long text",
                                         size: "sm",
                                         variant: "secondary",
                                         onClick: () => m("W".repeat(32)),
                                     }),
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
                                         text: "Empty text",
                                         size: "sm",
                                         variant: "secondary",
                                         onClick: () => m(""),
                                     }),
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
                                         text: "Multiple lines",
                                         size: "sm",
                                         variant: "secondary",
@@ -3967,19 +3967,19 @@ let aY = [
                                 ],
                             }),
                             "block" === a
-                                ? (0, o.jsxs)("div", { children: [x, g] })
+                                ? (0, o.jsxs)("div", { children: [v, g] })
                                 : (0, o.jsxs)(c.B, {
                                       direction: "row" === a ? "horizontal" : "vertical",
                                       align: "row" === a ? "start" : "stretch",
-                                      children: [x, g],
+                                      children: [v, g],
                                   }),
                             (0, o.jsx)(d.E, {
                                 variant: "body-sm/normal",
                                 role: "status",
                                 children: null == h ? "No commits" : `Last committed value: ${JSON.stringify(h)}`,
                             }),
-                            s
-                                ? (0, o.jsxs)(d.E, { variant: "body-sm/normal", children: ["Accessory clicks: ", v] })
+                            r
+                                ? (0, o.jsxs)(d.E, { variant: "body-sm/normal", children: ["Accessory clicks: ", f] })
                                 : null,
                         ],
                     });
@@ -4061,12 +4061,12 @@ let aY = [
                             description: t,
                             required: n,
                             error: i,
-                            disabled: s,
-                            placeholder: r,
+                            disabled: r,
+                            placeholder: s,
                             value: d = "",
                             readOnly: u,
-                            helperText: b,
-                            successMessage: p,
+                            helperText: p,
+                            successMessage: b,
                             showCharacterCount: m,
                         } = e,
                         h = {
@@ -4076,12 +4076,12 @@ let aY = [
                             required: n,
                             value: d,
                             error: i,
-                            disabled: s,
-                            placeholder: r,
+                            disabled: r,
+                            placeholder: s,
                             readOnly: u,
-                            helperText: b,
+                            helperText: p,
                             showCharacterCount: m,
-                            successMessage: p,
+                            successMessage: b,
                         };
                     return (0, o.jsxs)(c.B, {
                         gap: 24,
@@ -4108,22 +4108,22 @@ let aY = [
                                     }),
                                 ],
                             }),
-                            (0, o.jsx)(a_.c, {}),
+                            (0, o.jsx)(aU.c, {}),
                             (0, o.jsxs)(aa.n, {
                                 label: "Search Bar",
                                 children: [
-                                    (0, o.jsx)(aH.I, { query: d, onChange: G.tE, disabled: s, placeholder: r }),
+                                    (0, o.jsx)(aH.I, { query: d, onChange: G.tE, disabled: r, placeholder: s }),
                                     (0, o.jsx)(aH.I, {
                                         query: d,
                                         onChange: G.tE,
                                         size: "sm",
-                                        disabled: s,
-                                        placeholder: r,
+                                        disabled: r,
+                                        placeholder: s,
                                     }),
                                 ],
                             }),
-                            (0, o.jsx)(a_.c, {}),
-                            (0, o.jsx)(aa.n, { label: "Text Area", children: (0, o.jsx)(aU.f, { ...h }) }),
+                            (0, o.jsx)(aU.c, {}),
+                            (0, o.jsx)(aa.n, { label: "Text Area", children: (0, o.jsx)(a_.f, { ...h }) }),
                         ],
                     });
                 },
@@ -4168,16 +4168,16 @@ function tl() {
 function ta(e) {
     let { setIsSafetyAccepted: l, setIsHelmetSelected: a } = e,
         [t, i] = n.useState([]),
-        s = [
+        r = [
             { label: "I am wearing a helmet", value: "helmet" },
             { label: "I know where to find my personal flotation device", value: "pfd" },
             { label: "I completed the safety training", value: "training" },
         ];
     return (
         n.useEffect(() => {
-            (l(t.length === s.length), a(t.includes("helmet")));
-        }, [t, s.length, l, a]),
-        (0, o.jsx)(lM.$, { label: "Safety checklist", options: s, selectedValues: t, onChange: i })
+            (l(t.length === r.length), a(t.includes("helmet")));
+        }, [t, r.length, l, a]),
+        (0, o.jsx)(lT.$, { label: "Safety checklist", options: r, selectedValues: t, onChange: i })
     );
 }
 function tt(e) {
@@ -4197,54 +4197,54 @@ function to(e) {
             failOnNext: a,
             failOnComplete: t,
             onCompleteAlert: i,
-            onNextAlert: s,
-            customErrorNotice: r,
+            onNextAlert: r,
+            customErrorNotice: s,
             errorNoticeType: d,
             ...u
         } = e,
-        [c, b] = n.useState("intro"),
-        [p, m] = n.useState(!1),
+        [c, p] = n.useState("intro"),
+        [b, m] = n.useState(!1),
         [h, y] = n.useState(!1),
-        [v, f] = n.useState(!1),
-        [x, g] = n.useState(null),
-        V = n.useCallback(async () => {
+        [f, x] = n.useState(!1),
+        [v, g] = n.useState(null),
+        j = n.useCallback(async () => {
             if (
                 (g(null),
                 l > 0 && (await new Promise((e) => setTimeout(e, 1e3 * l))),
-                s && alert("onNext callback fired"),
+                r && alert("onNext callback fired"),
                 a)
             ) {
-                if ("" !== r.trim())
-                    return (g({ message: r, type: d, role: "critical" === d ? "alert" : "status" }), !1);
+                if ("" !== s.trim())
+                    return (g({ message: s, type: d, role: "critical" === d ? "alert" : "status" }), !1);
                 throw Error("onNext failed");
             }
             return !0;
-        }, [l, a, s, r, d]),
-        j = n.useCallback(async () => {
+        }, [l, a, r, s, d]),
+        V = n.useCallback(async () => {
             if (
                 (g(null),
                 l > 0 && (await new Promise((e) => setTimeout(e, 1e3 * l))),
                 i && alert("onComplete callback fired"),
                 t)
             ) {
-                if ("" !== r.trim())
+                if ("" !== s.trim())
                     throw (
-                        g({ message: r, type: d, role: "critical" === d ? "alert" : "status" }), Error("Custom error")
+                        g({ message: s, type: d, role: "critical" === d ? "alert" : "status" }), Error("Custom error")
                     );
                 throw Error("onComplete failed");
             }
-        }, [l, t, i, r, d]),
+        }, [l, t, i, s, d]),
         C = [
             {
                 stepKey: "intro",
                 modalProps: {
                     title: "Verify radness",
                     subtitle: "To verify your radness, we need to ask you a few deep and personal questions.",
-                    notice: x ?? void 0,
+                    notice: v ?? void 0,
                 },
                 body: (0, o.jsx)(tl, {}),
                 nextButtonProps: { text: "Verify" },
-                onNext: V,
+                onNext: j,
             },
             {
                 stepKey: "safety",
@@ -4253,9 +4253,9 @@ function to(e) {
                     subtitle:
                         "Before we get started verifying your radness, we need to make sure you're safe and sound.",
                     notice:
-                        null != x
-                            ? x
-                            : v
+                        null != v
+                            ? v
+                            : f
                               ? {
                                     message: "Great job, helmets are important for protecting your brain!",
                                     type: "warning",
@@ -4263,16 +4263,16 @@ function to(e) {
                                 }
                               : void 0,
                 },
-                body: (0, o.jsx)(ta, { setIsSafetyAccepted: m, setIsHelmetSelected: f }),
-                nextEnabled: p,
-                onNext: V,
+                body: (0, o.jsx)(ta, { setIsSafetyAccepted: m, setIsHelmetSelected: x }),
+                nextEnabled: b,
+                onNext: j,
             },
             {
                 stepKey: "passcode",
                 modalProps: {
                     title: "Enter passcode",
                     subtitle: "Enter your passcode to complete the radness verification process.",
-                    notice: x ?? void 0,
+                    notice: v ?? void 0,
                 },
                 body: (0, o.jsx)(tt, { setIsPasscodeValid: y }),
                 nextButtonProps: { text: "Verify passcode" },
@@ -4280,7 +4280,7 @@ function to(e) {
             },
         ],
         S = C.slice(1).map((e) => e.stepKey);
-    return (0, o.jsx)(a5.t, { steps: C, currentStepKey: c, numberedSteps: S, onStepChange: b, onComplete: j, ...u });
+    return (0, o.jsx)(a5.t, { steps: C, currentStepKey: c, numberedSteps: S, onStepChange: p, onComplete: V, ...u });
 }
 let tn = {
     title: "Modal",
@@ -4300,7 +4300,7 @@ let tn = {
                             variant: "body-md/normal",
                             children: "Click the button below to open the modal",
                         }),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Open Modal",
                             onClick: () =>
@@ -4398,10 +4398,10 @@ let tn = {
             name: "ConfirmModal [Alpha]",
             id: "confirm-modal",
             component: function (e) {
-                let { cancelText: l, confirmDelay: a, confirmError: t, subtitle: i, formatSubtitle: s, ...r } = e,
+                let { cancelText: l, confirmDelay: a, confirmError: t, subtitle: i, formatSubtitle: r, ...s } = e,
                     u = n.useMemo(
                         () =>
-                            s
+                            r
                                 ? (function (e) {
                                       let l,
                                           a = [],
@@ -4415,7 +4415,7 @@ let tn = {
                                       return (t < e.length && a.push(e.substring(t)), a.length > 0 ? a : e);
                                   })(i)
                                 : i,
-                        [i, s],
+                        [i, r],
                     );
                 return (0, o.jsxs)(c.B, {
                     gap: 16,
@@ -4425,12 +4425,12 @@ let tn = {
                             variant: "body-md/normal",
                             children: "Click the button below to open the confirm modal",
                         }),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Open Confirm Modal",
                             onClick: () =>
                                 (0, a9.A)({
-                                    ...r,
+                                    ...s,
                                     subtitle: u,
                                     cancelText: "" === l ? void 0 : l,
                                     onConfirm: async (e) => {
@@ -4478,8 +4478,8 @@ let tn = {
             docs: "https://design.discord.tools/components/web/modals/expressive-modal",
             component: function (e) {
                 let { graphic: l, subtitleIcon: t, ...i } = e,
-                    s = t ? { text: i.subtitle ?? "Default subtitle", leadingIcon: a1.TextIcon } : i.subtitle,
-                    r = n.useMemo(() => {
+                    r = t ? { text: i.subtitle ?? "Default subtitle", leadingIcon: a1.TextIcon } : i.subtitle,
+                    s = n.useMemo(() => {
                         switch (l) {
                             case 0:
                                 return { type: "image", src: te };
@@ -4518,7 +4518,7 @@ let tn = {
                             variant: "body-md/normal",
                             children: "Click the button below to open the expressive modal",
                         }),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Open ExpressiveModal",
                             onClick: () =>
@@ -4528,8 +4528,8 @@ let tn = {
                                             ...e,
                                             ...i,
                                             title: i.title,
-                                            subtitle: s,
-                                            graphic: r,
+                                            subtitle: r,
+                                            graphic: s,
                                             actions: [
                                                 { variant: "secondary", text: "Cancel", onClick: e.onClose },
                                                 { variant: "primary", text: "Submit", onClick: e.onClose },
@@ -4609,7 +4609,7 @@ let tn = {
                             children:
                                 "This example demonstrates the DynamicGraphic component rendering a React component inside the modal header.",
                         }),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Open Dynamic Graphic Modal",
                             onClick: () =>
@@ -4688,7 +4688,7 @@ let tn = {
                             variant: "body-md/normal",
                             children: "Click the button below to open the layer modal",
                         }),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Open Layer Modal",
                             onClick: () =>
@@ -4720,8 +4720,8 @@ let tn = {
                     failOnComplete: t,
                     onCompleteAlert: n,
                     onNextAlert: i,
-                    customErrorNotice: s,
-                    errorNoticeType: r,
+                    customErrorNotice: r,
+                    errorNoticeType: s,
                 } = e;
                 return (0, o.jsxs)(c.B, {
                     gap: 16,
@@ -4731,7 +4731,7 @@ let tn = {
                             variant: "body-md/normal",
                             children: "Click the button below to open the multi-step modal",
                         }),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Open MultiStepModal",
                             onClick: () =>
@@ -4743,8 +4743,8 @@ let tn = {
                                         failOnComplete: t,
                                         onCompleteAlert: n,
                                         onNextAlert: i,
-                                        customErrorNotice: s,
-                                        errorNoticeType: r,
+                                        customErrorNotice: r,
+                                        errorNoticeType: s,
                                     }),
                                 ),
                         }),
@@ -4784,7 +4784,7 @@ let tn = {
                             variant: "body-md/normal",
                             children: "Click the button below to open the base modal",
                         }),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Open BaseModal",
                             onClick: () =>
@@ -4890,13 +4890,13 @@ let tn = {
     ],
 };
 var ti = a(249686),
-    ts = a.n(ti),
-    tr = a(43105),
+    tr = a.n(ti),
+    ts = a(43105),
     td = a(206248),
     tu = a(164433),
     tc = a(195118),
-    tb = a(31188),
-    tp = a(916845),
+    tp = a(31188),
+    tb = a(916845),
     tm = a(627330),
     th = a(489387);
 function ty(e) {
@@ -4905,10 +4905,10 @@ function ty(e) {
             caretConfig: a = { align: "center" },
             size: t = "md",
             onStepChange: i,
-            onRequestClose: r,
+            onRequestClose: s,
             popoverRef: u,
             shouldShow: c,
-            position: p,
+            position: b,
             ...m
         } = e,
         [h, y] = n.useState(0);
@@ -4918,32 +4918,32 @@ function ty(e) {
         n.useEffect(() => {
             i?.(h);
         }, [h, i]));
-    let v = l[h],
-        f = h + 1 === l.length,
-        x = n.useCallback(() => {
-            (v?.onCta?.(), f ? r?.() : y((e) => e + 1));
-        }, [v, f, r]),
+    let f = l[h],
+        x = h + 1 === l.length,
+        v = n.useCallback(() => {
+            (f?.onCta?.(), x ? s?.() : y((e) => e + 1));
+        }, [f, x, s]),
         g = n.useCallback(() => {
-            r?.();
-        }, [r]),
-        V = n.useCallback(() => {
-            r?.();
-        }, [r]);
-    if (!c || null == v) return null;
-    let j = {
-            text: v.action?.text ?? (f ? a$.intl.string(a$.t.i4jeWR) : a$.intl.string(a$.t.PDTjLN)),
-            variant: v.action?.variant ?? "primary",
-            onClick: x,
-            ...v.action,
+            s?.();
+        }, [s]),
+        j = n.useCallback(() => {
+            s?.();
+        }, [s]);
+    if (!c || null == f) return null;
+    let V = {
+            text: f.action?.text ?? (x ? a$.intl.string(a$.t.i4jeWR) : a$.intl.string(a$.t.PDTjLN)),
+            variant: f.action?.variant ?? "primary",
+            onClick: v,
+            ...f.action,
         },
         C = {
             targetElementRef: m.targetElementRef,
             hasVideo: m.hasVideo,
             scrollBehavior: m.scrollBehavior,
-            position: p,
+            position: b,
             shouldShow: c,
             onRequestClose: g,
-            gradientColor: v.gradientColor,
+            gradientColor: f.gradientColor,
             caretConfig: a,
             ...("edge" === m.alignmentStrategy
                 ? { alignmentStrategy: "edge", align: m.align }
@@ -4954,13 +4954,13 @@ function ty(e) {
         children: (0, o.jsxs)("div", {
             ref: u,
             children: [
-                (0, o.jsx)(tp.q, { onClick: V, variant: null != v.gradientColor ? "color-mix" : void 0 }),
-                null != v.graphic &&
+                (0, o.jsx)(tb.q, { onClick: j, variant: null != f.gradientColor ? "color-mix" : void 0 }),
+                null != f.graphic &&
                     (0, o.jsx)("div", {
-                        className: s()(th.graphic, { [th[`graphic--${t}`]]: null != t }),
-                        children: (0, o.jsx)(tu.v, { ...(0, tc.ss)(v.graphic, t) }),
+                        className: r()(th.graphic, { [th[`graphic--${t}`]]: null != t }),
+                        children: (0, o.jsx)(tu.v, { ...(0, tc.ss)(f.graphic, t) }),
                     }),
-                (0, o.jsx)(tm.D, { title: v.title, body: v.body, badge: v.badge, textLink: v.textLink }),
+                (0, o.jsx)(tm.D, { title: f.title, body: f.body, badge: f.badge, textLink: f.textLink }),
                 (0, o.jsx)("div", {
                     className: th.actionBar,
                     children: (0, o.jsxs)("div", {
@@ -4974,17 +4974,17 @@ function ty(e) {
                                     totalSteps: l.length,
                                 }),
                             }),
-                            (0, o.jsx)(b.$, { size: "sm", ...j }),
+                            (0, o.jsx)(p.$, { size: "sm", ...V }),
                         ],
                     }),
                 }),
-                (0, o.jsx)(tb.F, {}),
+                (0, o.jsx)(tp.F, {}),
             ],
         }),
     });
 }
-var tv = a(217838);
-let tf = {
+var tf = a(217838);
+let tx = {
     title: "Popover",
     stories: [
         {
@@ -4997,27 +4997,27 @@ let tf = {
                         showActions: a,
                         showTextLink: t,
                         caretAlign: i,
-                        alignmentStrategy: s,
-                        align: r,
+                        alignmentStrategy: r,
+                        align: s,
                         size: d,
                         position: u,
                         ...c
                     } = e,
-                    [p, m] = n.useState(!1),
+                    [b, m] = n.useState(!1),
                     h = n.useRef(null);
                 return (0, o.jsxs)("div", {
                     style: { display: "flex", justifyContent: "center", alignItems: "center", minHeight: "400px" },
                     children: [
                         (0, o.jsx)(
-                            tr.A,
+                            ts.A,
                             {
                                 ...c,
                                 position: u,
                                 size: d,
-                                align: r,
-                                alignmentStrategy: s,
+                                align: s,
+                                alignmentStrategy: r,
                                 targetElementRef: h,
-                                shouldShow: p,
+                                shouldShow: b,
                                 onRequestClose: () => m(!1),
                                 graphic: l
                                     ? {
@@ -5025,7 +5025,7 @@ let tf = {
                                           src:
                                               "sm" === d
                                                   ? "https://cdn.discordapp.com/assets/content/7c8ee05f499cdf960d0b69208667276e8ca276aa2edcee6141d55e237d1ed5d2.svg"
-                                                  : tv.A,
+                                                  : tf.A,
                                       }
                                     : void 0,
                                 caretConfig: { align: i },
@@ -5036,11 +5036,11 @@ let tf = {
                             },
                             u,
                         ),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Toggle Popover",
                             buttonRef: h,
-                            onClick: () => m(!p),
+                            onClick: () => m(!b),
                         }),
                     ],
                 });
@@ -5137,7 +5137,7 @@ let tf = {
             docs: "https://design.discord.tools/components/web/popover",
             component: function (e) {
                 let { showActions: l, previewUrl: a, assetUrl: t, ...i } = e,
-                    [s, r] = n.useState(!1),
+                    [r, s] = n.useState(!1),
                     d = n.useRef(null);
                 return (0, o.jsxs)("div", {
                     children: [
@@ -5146,22 +5146,22 @@ let tf = {
                             {
                                 ...i,
                                 targetElementRef: d,
-                                shouldShow: s,
-                                onRequestClose: () => r(!1),
+                                shouldShow: r,
+                                onRequestClose: () => s(!1),
                                 title: "Video Popover Demo",
                                 body: "Click the video to view it in the media viewer!",
                                 assetUrl: t,
-                                previewUrl: ts()(a) ? void 0 : a,
+                                previewUrl: tr()(a) ? void 0 : a,
                                 badge: "new",
-                                action: l ? { text: "Learn More", onClick: () => r(!1) } : void 0,
+                                action: l ? { text: "Learn More", onClick: () => s(!1) } : void 0,
                             },
                             i.position,
                         ),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Show Video Popover",
                             buttonRef: d,
-                            onClick: () => r(!s),
+                            onClick: () => s(!r),
                         }),
                     ],
                 });
@@ -5183,12 +5183,12 @@ let tf = {
             component: function (e) {
                 let { showExpressive: l, ...a } = e,
                     [t, i] = n.useState(!1),
-                    s = n.useRef(null),
-                    r = [
+                    r = n.useRef(null),
+                    s = [
                         {
                             title: "Welcome to the Feature!",
                             body: "This is the first step of our multi-step introduction.",
-                            asset: (0, o.jsx)("img", { src: tv.A, alt: "Step 1" }),
+                            asset: (0, o.jsx)("img", { src: tf.A, alt: "Step 1" }),
                             badge: "new",
                             action: { text: "Next" },
                             gradientColor: "blue",
@@ -5206,7 +5206,7 @@ let tf = {
                         {
                             title: "Get Started!",
                             body: "You're all set to begin using this awesome feature.",
-                            asset: (0, o.jsx)("img", { src: tv.A, alt: "Step 3" }),
+                            asset: (0, o.jsx)("img", { src: tf.A, alt: "Step 3" }),
                             action: { text: "Get Started", variant: l ? "expressive" : void 0 },
                             gradientColor: "nitro-pink",
                             textLink: { text: "Learn More", link: "https://discord.com", external: !0 },
@@ -5218,19 +5218,19 @@ let tf = {
                             ty,
                             {
                                 ...a,
-                                targetElementRef: s,
+                                targetElementRef: r,
                                 shouldShow: t,
                                 onRequestClose: () => i(!1),
-                                steps: r,
+                                steps: s,
                                 caretConfig: { align: "center" },
                                 onStepChange: () => {},
                             },
                             a.position,
                         ),
-                        (0, o.jsx)(b.$, {
+                        (0, o.jsx)(p.$, {
                             variant: "primary",
                             text: "Show Multi-Step",
-                            buttonRef: s,
+                            buttonRef: r,
                             onClick: () => i(!t),
                         }),
                     ],
@@ -5251,7 +5251,7 @@ let tf = {
         },
     ],
 };
-var tx = a(911608);
+var tv = a(911608);
 let tg = {
         title: "ProgressBar",
         stories: [
@@ -5259,12 +5259,12 @@ let tg = {
                 name: "ProgressBar",
                 id: "progress-bar",
                 component: function (e) {
-                    let { value: l, isIndeterminate: a, size: t, animate: n, valueLabel: i, ariaLabel: s } = e,
-                        r = "" !== i ? i : void 0,
-                        d = "" !== s ? s : "Progress";
+                    let { value: l, isIndeterminate: a, size: t, animate: n, valueLabel: i, ariaLabel: r } = e,
+                        s = "" !== i ? i : void 0,
+                        d = "" !== r ? r : "Progress";
                     return a
-                        ? (0, o.jsx)(tx.z, { isIndeterminate: !0, size: t, animate: n, valueLabel: r, "aria-label": d })
-                        : (0, o.jsx)(tx.z, { value: l, size: t, animate: n, valueLabel: r, "aria-label": d });
+                        ? (0, o.jsx)(tv.z, { isIndeterminate: !0, size: t, animate: n, valueLabel: s, "aria-label": d })
+                        : (0, o.jsx)(tv.z, { value: l, size: t, animate: n, valueLabel: s, "aria-label": d });
                 },
                 controls: {
                     value: { label: "Value", type: "slider", defaultValue: 50, minValue: 0, maxValue: 100 },
@@ -5287,7 +5287,7 @@ let tg = {
             },
         ],
     },
-    tV = {
+    tj = {
         title: "RadioGroup",
         stories: [
             {
@@ -5299,96 +5299,96 @@ let tg = {
                             optionCount: a,
                             label: t,
                             optionLabel: i,
-                            description: s,
-                            showIcons: r,
+                            description: r,
+                            showIcons: s,
                             withMixedDisabledOptions: u,
                         } = e,
-                        [p, m] = n.useState("option1"),
+                        [b, m] = n.useState("option1"),
                         h = n.useMemo(
                             () =>
                                 [
                                     {
                                         name: null != i ? `${i} 1` : "Option 1",
                                         value: "option1",
-                                        desc: null == s || "" === s ? void 0 : s,
-                                        leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                        desc: null == r || "" === r ? void 0 : r,
+                                        leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                         disabled: !u && void 0,
                                     },
                                     {
                                         name: null != i ? `${i} 2` : "Option 2",
                                         value: "option2",
-                                        desc: null == s || "" === s ? void 0 : s,
-                                        leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                        desc: null == r || "" === r ? void 0 : r,
+                                        leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                         disabled: !!u || void 0,
                                     },
                                     {
                                         name: null != i ? `${i} 3` : "Option 3",
                                         value: "option3",
-                                        desc: null == s || "" === s ? void 0 : s,
-                                        leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                        desc: null == r || "" === r ? void 0 : r,
+                                        leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                         disabled: !u && void 0,
                                     },
                                     {
                                         name: null != i ? `${i} 4` : "Option 4",
                                         value: "option4",
-                                        desc: null == s || "" === s ? void 0 : s,
-                                        leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                        desc: null == r || "" === r ? void 0 : r,
+                                        leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                         disabled: !!u || void 0,
                                     },
                                     {
                                         name: null != i ? `${i} 5` : "Option 5",
                                         value: "option5",
-                                        desc: null == s || "" === s ? void 0 : s,
-                                        leadingIcon: r ? lI.CircleInformationIcon : void 0,
+                                        desc: null == r || "" === r ? void 0 : r,
+                                        leadingIcon: s ? lM.CircleInformationIcon : void 0,
                                         disabled: !u && void 0,
                                     },
                                 ].slice(0, Math.max(1, Math.min(5, a))),
-                            [a, i, s, r, u],
+                            [a, i, r, s, u],
                         ),
                         y = n.useCallback((e) => {
                             m(e);
                         }, []),
-                        v = n.useCallback(() => {
+                        f = n.useCallback(() => {
                             h.length > 0 && m(h[0].value);
                         }, [h]),
-                        f = n.useCallback(() => {
+                        x = n.useCallback(() => {
                             h.length > 0 && m(h[h.length - 1].value);
                         }, [h]),
-                        x = n.useCallback(() => {
+                        v = n.useCallback(() => {
                             m(void 0);
                         }, []);
                     return (0, o.jsxs)(c.B, {
                         direction: "vertical",
                         gap: "md",
                         children: [
-                            (0, o.jsx)(lb.z, { value: p, label: t, onChange: y, options: h, disabled: l }),
+                            (0, o.jsx)(lp.z, { value: b, label: t, onChange: y, options: h, disabled: l }),
                             (0, o.jsxs)(d.E, {
                                 variant: "body-sm/normal",
-                                children: ["Current selection: ", "string" == typeof p && "" !== p ? p : "None"],
+                                children: ["Current selection: ", "string" == typeof b && "" !== b ? b : "None"],
                             }),
                             (0, o.jsxs)(c.B, {
                                 direction: "horizontal",
                                 gap: "sm",
                                 children: [
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
                                         variant: "secondary",
                                         size: "sm",
                                         text: "Select First",
-                                        onClick: v,
-                                        disabled: l || 0 === h.length,
-                                    }),
-                                    (0, o.jsx)(b.$, {
-                                        variant: "secondary",
-                                        size: "sm",
-                                        text: "Select Last",
                                         onClick: f,
                                         disabled: l || 0 === h.length,
                                     }),
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
+                                        variant: "secondary",
+                                        size: "sm",
+                                        text: "Select Last",
+                                        onClick: x,
+                                        disabled: l || 0 === h.length,
+                                    }),
+                                    (0, o.jsx)(p.$, {
                                         variant: "primary",
                                         size: "sm",
                                         text: "Clear",
-                                        onClick: x,
+                                        onClick: v,
                                         disabled: l,
                                     }),
                                 ],
@@ -5419,7 +5419,7 @@ let tg = {
             },
         ],
     },
-    tj = {
+    tV = {
         title: "RangeCalendar",
         stories: [
             {
@@ -5427,22 +5427,22 @@ let tg = {
                 name: "RangeCalendar",
                 component: function (e) {
                     let { disabled: l, readOnly: a, showMinMax: t } = e,
-                        [i, s] = n.useState({
-                            start: (0, lx.Ec)((0, lx.Xj)()),
-                            end: (0, lx.Ec)((0, lx.Xj)()).add({ days: 7 }),
+                        [i, r] = n.useState({
+                            start: (0, lv.Ec)((0, lv.Xj)()),
+                            end: (0, lv.Ec)((0, lv.Xj)()).add({ days: 7 }),
                         }),
-                        r = n.useCallback((e) => {
-                            s(e);
+                        s = n.useCallback((e) => {
+                            r(e);
                         }, []),
                         u = n.useCallback(() => {
-                            s(null);
+                            r(null);
                         }, []),
-                        p = n.useCallback(() => {
-                            let e = (0, lx.Ec)((0, lx.Xj)());
-                            s({ start: e, end: e.add({ days: 7 }) });
+                        b = n.useCallback(() => {
+                            let e = (0, lv.Ec)((0, lv.Xj)());
+                            r({ start: e, end: e.add({ days: 7 }) });
                         }, []),
                         m = n.useCallback(() => {
-                            s({ start: (0, lg._U)("2024-12-01"), end: (0, lg._U)("2024-12-31") });
+                            r({ start: (0, lg._U)("2024-12-01"), end: (0, lg._U)("2024-12-31") });
                         }, []);
                     if (!lw("RangeCalendarStory"))
                         return (0, o.jsx)(lC.w, {
@@ -5452,7 +5452,7 @@ let tg = {
                             role: "none",
                         });
                     function h(e) {
-                        return null == e ? "None" : (0, lV.default)(e.toDate((0, lx.Xj)()), "MMMM d, yyyy");
+                        return null == e ? "None" : (0, lj.default)(e.toDate((0, lv.Xj)()), "MMMM d, yyyy");
                     }
                     return (0, o.jsxs)(c.B, {
                         direction: "vertical",
@@ -5460,7 +5460,7 @@ let tg = {
                         children: [
                             (0, o.jsx)(l7, {
                                 value: i,
-                                onChange: r,
+                                onChange: s,
                                 isDisabled: l,
                                 isReadOnly: a,
                                 minValue: t ? (0, lg._U)("2024-01-01") : void 0,
@@ -5478,21 +5478,21 @@ let tg = {
                                 direction: "horizontal",
                                 gap: "sm",
                                 children: [
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
                                         variant: "secondary",
                                         size: "sm",
                                         text: "Clear",
                                         onClick: u,
                                         disabled: l || a,
                                     }),
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
                                         variant: "secondary",
                                         size: "sm",
                                         text: "This Week",
-                                        onClick: p,
+                                        onClick: b,
                                         disabled: l || a,
                                     }),
-                                    (0, o.jsx)(b.$, {
+                                    (0, o.jsx)(p.$, {
                                         variant: "secondary",
                                         size: "sm",
                                         text: "December",
@@ -5525,10 +5525,10 @@ let tw = Object.entries(tC)
     })
     .sort((e, l) => e.name.localeCompare(l.name));
 var tk = a(941030),
-    tI = a(715022),
-    tT = a(873200),
-    tA = a(379649);
-let tM = [
+    tM = a(715022),
+    tI = a(873200),
+    tE = a(379649);
+let tT = [
         { label: "Aardvark", value: "aardvark", id: "aardvark", description: "This is an aardvark" },
         { label: "Cat", value: "cat", id: "cat", description: "This is a cat" },
         { label: "Dog", value: "dog", id: "dog" },
@@ -5536,7 +5536,7 @@ let tM = [
         { label: "Panda", value: "panda", id: "panda" },
         { label: "Snake", value: "snake", id: "snake", disabled: !0 },
     ],
-    tD = [
+    tA = [
         {
             label: "Aardvark",
             value: "aardvark",
@@ -5547,11 +5547,11 @@ let tM = [
         },
         { label: "Cat", value: "cat", id: "cat", leading: a1.TextIcon, trailing: "20m", description: "This is a cat" },
         { label: "Dog", value: "dog", id: "dog", leading: a1.TextIcon },
-        { label: "Kangaroo", value: "kangaroo", id: "kangaroo", leading: { type: "image", src: tA } },
-        { label: "Panda", value: "panda", id: "panda", leading: { type: "avatar", src: tA } },
+        { label: "Kangaroo", value: "kangaroo", id: "kangaroo", leading: { type: "image", src: tE } },
+        { label: "Panda", value: "panda", id: "panda", leading: { type: "avatar", src: tE } },
         { label: "Snake", value: "snake", id: "snake", leading: a1.TextIcon, disabled: !0 },
     ],
-    tE = [
+    tD = [
         {
             label: "Domesticated",
             options: [
@@ -5569,20 +5569,20 @@ let tM = [
             ],
         },
     ],
-    tL = {
+    tN = {
         title: "Select",
         stories: [
             {
                 id: "select",
                 name: "Select",
                 component: function (e) {
-                    let { selectionMode: l, withLeadingAndTrailing: a, withGroups: t, withLongLabels: i, ...s } = e,
-                        [r, d] = n.useState(void 0),
+                    let { selectionMode: l, withLeadingAndTrailing: a, withGroups: t, withLongLabels: i, ...r } = e,
+                        [s, d] = n.useState(void 0),
                         [u, c] = n.useState([]),
-                        b = tR(a, s.asyncOptions, t, i);
+                        p = tR(a, r.asyncOptions, t, i);
                     return "single" === l
-                        ? (0, o.jsx)(at.l, { ...s, selectionMode: l, options: b, onSelectionChange: d, value: r })
-                        : (0, o.jsx)(at.l, { ...s, selectionMode: l, options: b, onSelectionChange: c, value: u });
+                        ? (0, o.jsx)(at.l, { ...r, selectionMode: l, options: p, onSelectionChange: d, value: s })
+                        : (0, o.jsx)(at.l, { ...r, selectionMode: l, options: p, onSelectionChange: c, value: u });
                 },
                 controls: {
                     selectionMode: {
@@ -5634,13 +5634,13 @@ let tM = [
                 id: "searchable-select",
                 name: "SearchableSelect",
                 component: function (e) {
-                    let { selectionMode: l, withLeadingAndTrailing: a, asyncOptions: t, withGroups: i, ...s } = e,
-                        [r, d] = n.useState(void 0),
+                    let { selectionMode: l, withLeadingAndTrailing: a, asyncOptions: t, withGroups: i, ...r } = e,
+                        [s, d] = n.useState(void 0),
                         [u, c] = n.useState([]),
-                        b = tR(a, t, i);
+                        p = tR(a, t, i);
                     return "single" === l
-                        ? (0, o.jsx)(a4.Z, { ...s, selectionMode: l, onSelectionChange: d, value: r, options: b })
-                        : (0, o.jsx)(a4.Z, { ...s, selectionMode: l, onSelectionChange: c, value: u, options: b });
+                        ? (0, o.jsx)(a4.Z, { ...r, selectionMode: l, onSelectionChange: d, value: s, options: p })
+                        : (0, o.jsx)(a4.Z, { ...r, selectionMode: l, onSelectionChange: c, value: u, options: p });
                 },
                 controls: {
                     selectionMode: {
@@ -5689,38 +5689,38 @@ let tM = [
                             label: a,
                             hideLabel: t,
                             description: i,
-                            helperText: s,
-                            errorMessage: r,
+                            helperText: r,
+                            errorMessage: s,
                             successMessage: d,
                             wrapTags: u,
                             withLeadingAndTrailing: c,
-                            withGroups: b,
-                            placeholder: p,
+                            withGroups: p,
+                            placeholder: b,
                             ...m
                         } = e,
                         { required: h, disabled: y } = m,
-                        v = tR(c, m.asyncOptions, b),
-                        [f, x] = n.useState(null);
-                    return (0, o.jsxs)(tT.iS, {
+                        f = tR(c, m.asyncOptions, p),
+                        [x, v] = n.useState(null);
+                    return (0, o.jsxs)(tI.iS, {
                         selectionMode: l,
-                        onSelectionChange: x,
-                        options: v,
-                        value: f,
+                        onSelectionChange: v,
+                        options: f,
+                        value: x,
                         ...m,
                         children: [
-                            (0, o.jsx)(tT.a3, {
+                            (0, o.jsx)(tI.a3, {
                                 label: a,
                                 hideLabel: t,
-                                placeholder: p,
+                                placeholder: b,
                                 required: h,
                                 disabled: y,
                                 description: i,
-                                helperText: s,
-                                errorMessage: r,
+                                helperText: r,
+                                errorMessage: s,
                                 successMessage: d,
                                 wrapTags: u,
                             }),
-                            (0, o.jsx)(tT.X2, {}),
+                            (0, o.jsx)(tI.X2, {}),
                         ],
                     });
                 },
@@ -5770,18 +5770,18 @@ let tM = [
                             required: a,
                             shouldFocusWrap: t,
                             withLeadingAndTrailing: i,
-                            withGroups: s,
+                            withGroups: r,
                         } = e,
-                        [r, d] = n.useState(null),
-                        { flatOptions: u, groups: c } = n.useMemo(() => (0, tI.yG)(tE), []);
+                        [s, d] = n.useState(null),
+                        { flatOptions: u, groups: c } = n.useMemo(() => (0, tM.yG)(tD), []);
                     return (0, o.jsx)(tk.q, {
                         selectionMode: l,
                         required: a,
                         shouldFocusWrap: t,
-                        items: s ? u : i ? tD : tM,
-                        groups: s ? c : void 0,
+                        items: r ? u : i ? tA : tT,
+                        groups: r ? c : void 0,
                         onSelectionChange: d,
-                        selectedItems: r,
+                        selectedItems: s,
                     });
                 },
                 controls: {
@@ -5806,7 +5806,7 @@ let tM = [
             },
         ],
     };
-function tN(e) {
+function tL(e) {
     return {
         ...e,
         label: `${e.label} \u{2014} a very long option label for testing marquee scrolling speed and overflow in the Select playground`,
@@ -5817,13 +5817,13 @@ function tR(e, l, a, t) {
     return n.useMemo(() => {
         let n = t
                 ? a
-                    ? tE.map((e) => ({ ...e, options: e.options.map(tN) }))
-                    : (e ? tD : tM).map(tN)
+                    ? tD.map((e) => ({ ...e, options: e.options.map(tL) }))
+                    : (e ? tA : tT).map(tL)
                 : a
-                  ? tE
+                  ? tD
                   : e
-                    ? tD
-                    : tM,
+                    ? tA
+                    : tT,
             i = `${a ?? !1}-${e ?? !1}-${t ?? !1}`;
         return l
             ? (e) => {
@@ -5846,9 +5846,9 @@ let tP = [0.5, 0.75, 1, 1.25, 1.5, 2],
                 id: "slider",
                 name: "Slider",
                 component: function (e) {
-                    let { label: l, description: a, disabled: t, step: i, hideTooltip: s } = e,
-                        [r, u] = n.useState(50),
-                        [b, p] = n.useState(50);
+                    let { label: l, description: a, disabled: t, step: i, hideTooltip: r } = e,
+                        [s, u] = n.useState(50),
+                        [p, b] = n.useState(50);
                     return (0, o.jsxs)(c.B, {
                         gap: 8,
                         children: [
@@ -5857,16 +5857,16 @@ let tP = [0.5, 0.75, 1, 1.25, 1.5, 2],
                                 description: a,
                                 disabled: t,
                                 step: i,
-                                hideTooltip: s,
-                                value: r,
+                                hideTooltip: r,
+                                value: s,
                                 onChange: u,
-                                onChangeEnd: p,
+                                onChangeEnd: b,
                                 formatValue: (e) => `${e}%`,
                             }),
                             (0, o.jsxs)(d.E, {
                                 variant: "body-sm/normal",
                                 color: "text-muted",
-                                children: ["Saved on release: ", b, "%"],
+                                children: ["Saved on release: ", p, "%"],
                             }),
                         ],
                     });
@@ -5884,7 +5884,7 @@ let tP = [0.5, 0.75, 1, 1.25, 1.5, 2],
                 name: "With marks",
                 component: function (e) {
                     let { label: l, disabled: a, snapToMarks: t } = e,
-                        [i, s] = n.useState(1);
+                        [i, r] = n.useState(1);
                     return (0, o.jsx)(tB.A, {
                         label: l,
                         disabled: a,
@@ -5895,7 +5895,7 @@ let tP = [0.5, 0.75, 1, 1.25, 1.5, 2],
                         maxValue: 2,
                         step: 0.05,
                         value: i,
-                        onChange: s,
+                        onChange: r,
                         formatValue: (e) => `${e}x`,
                     });
                 },
@@ -5914,13 +5914,13 @@ let tP = [0.5, 0.75, 1, 1.25, 1.5, 2],
                 id: "switch",
                 name: "Switch",
                 component: function (e) {
-                    let { disabled: l, hasIcon: a, label: t, description: i, required: s, errorMessage: r } = e,
+                    let { disabled: l, hasIcon: a, label: t, description: i, required: r, errorMessage: s } = e,
                         [d, u] = n.useState(!1);
-                    return (0, o.jsx)(lp.d, {
+                    return (0, o.jsx)(lb.d, {
                         label: t,
                         description: i,
-                        required: s,
-                        errorMessage: r,
+                        required: r,
+                        errorMessage: s,
                         hasIcon: a,
                         onChange: u,
                         disabled: l,
@@ -5963,39 +5963,39 @@ let tF = [
                 id: "tag-group",
                 component: function (e) {
                     let { disabled: l, removeable: a, layout: t, size: i } = e,
-                        s = (0, z.bG)([O.default], () => O.default.getCurrentUser()),
-                        r = n.useMemo(
+                        r = (0, z.bG)([O.default], () => O.default.getCurrentUser()),
+                        s = n.useMemo(
                             () => [
                                 { id: "strength", label: "Strength", icon: t$.TextWarningIcon },
                                 { id: "dexterity", label: "Dexterity", icon: { type: "role", color: "#ff44aa" } },
                                 {
                                     id: "wisdom",
                                     label: "Wisdom",
-                                    icon: { type: "avatar", src: s?.getAvatarURL(void 0, 16) ?? "" },
+                                    icon: { type: "avatar", src: r?.getAvatarURL(void 0, 16) ?? "" },
                                 },
                                 { id: "charisma", label: "Charisma" },
                             ],
-                            [s],
+                            [r],
                         ),
-                        [d, u] = n.useState(r),
-                        p = n.useCallback(
+                        [d, u] = n.useState(s),
+                        b = n.useCallback(
                             (e) => {
                                 u(d.filter((l) => !e.has(l.id)));
                             },
                             [d],
                         ),
                         m = n.useCallback(() => {
-                            u(r);
-                        }, [r]),
+                            u(s);
+                        }, [s]),
                         h = (0, o.jsx)(tG.C, {
                             label: "Character attributes",
                             disabled: l,
                             layout: t,
                             size: i,
                             items: d,
-                            onRemove: a ? p : void 0,
+                            onRemove: a ? b : void 0,
                         }),
-                        y = a && (0, o.jsx)(b.$, { disabled: d.length === r.length, text: "Reset", onClick: m });
+                        y = a && (0, o.jsx)(p.$, { disabled: d.length === s.length, text: "Reset", onClick: m });
                     return "inline" === t
                         ? (0, o.jsxs)(c.B, {
                               gap: 24,
@@ -6042,10 +6042,10 @@ let tF = [
                 id: "tag-group-filter",
                 component: function (e) {
                     let { disabled: l, disallowEmptySelection: a, selectionMode: t, size: i } = e,
-                        [s, r] = n.useState(() => new Set(["strength"])),
+                        [r, s] = n.useState(() => new Set(["strength"])),
                         d = n.useMemo(() => new Set(["charisma"]), []),
                         u = n.useCallback((e) => {
-                            "all" !== e && r(new Set(e));
+                            "all" !== e && s(new Set(e));
                         }, []);
                     return (0, o.jsx)(c.B, {
                         gap: 24,
@@ -6055,7 +6055,7 @@ let tF = [
                             disabled: l,
                             items: tF,
                             selectionMode: t,
-                            selectedKeys: s,
+                            selectedKeys: r,
                             onSelectionChange: u,
                             disabledKeys: d,
                             disallowEmptySelection: a,
@@ -6090,8 +6090,8 @@ let tF = [
             },
         ],
     };
-var tU = a(95362),
-    t_ = a(206471),
+var t_ = a(95362),
+    tU = a(206471),
     tW = a(404544);
 let tX = {
     name: "Text",
@@ -6102,7 +6102,7 @@ let tX = {
             label: "Variant",
             type: "select",
             defaultValue: "body-sm/normal",
-            options: Object.values(t_.O).map((e) => ({ label: e, value: e })),
+            options: Object.values(tU.O).map((e) => ({ label: e, value: e })),
         },
         color: {
             label: "Color",
@@ -6182,26 +6182,26 @@ let t6 = {
                         position: a,
                         align: t,
                         caretAlign: i,
-                        customOffset: s,
-                        delay: r,
+                        customOffset: r,
+                        delay: s,
                         spacing: d,
                         ariaHidden: u,
                         ...c
                     } = e,
-                    p = n.useMemo(() => {
+                    b = n.useMemo(() => {
                         if ("center" !== i && null != i)
-                            return "custom" === i ? { align: i, customOffset: s } : { align: i };
-                    }, [i, s]);
+                            return "custom" === i ? { align: i, customOffset: r } : { align: i };
+                    }, [i, r]);
                 return (0, o.jsx)(t3.m, {
                     text: l,
                     position: a,
                     align: t,
-                    delay: r,
+                    delay: s,
                     spacing: d,
-                    caretConfig: p,
+                    caretConfig: b,
                     ariaHidden: u,
                     ...c,
-                    children: (0, o.jsx)(b.$, { variant: "primary", text: "Hover me" }),
+                    children: (0, o.jsx)(p.$, { variant: "primary", text: "Hover me" }),
                 });
             },
             controls: {
@@ -6257,35 +6257,35 @@ let t6 = {
                         body: a,
                         showAsset: t,
                         assetSize: i,
-                        padding: s,
-                        position: r,
+                        padding: r,
+                        position: s,
                         align: d,
                         caretAlign: u,
                         customOffset: c,
-                        delay: p,
+                        delay: b,
                         spacing: m,
                         forceOpen: h,
                         ...y
                     } = e,
-                    v = n.useMemo(() => {
+                    f = n.useMemo(() => {
                         if ("center" !== u && null != u)
                             return "custom" === u ? { align: u, customOffset: c } : { align: u };
                     }, [u, c]),
-                    f = n.useMemo(() => (t ? { type: "image", src: t8.A, aspectRatio: "1/1" } : void 0), [t]);
+                    x = n.useMemo(() => (t ? { type: "image", src: t8.A, aspectRatio: "1/1" } : void 0), [t]);
                 return (0, o.jsx)(t5.u, {
                     title: l,
                     body: a,
-                    position: r,
+                    position: s,
                     align: d,
-                    padding: s,
-                    delay: p,
+                    padding: r,
+                    delay: b,
                     spacing: m,
-                    caretConfig: v,
-                    asset: f,
+                    caretConfig: f,
+                    asset: x,
                     assetSize: i,
                     forceOpen: h,
                     ...y,
-                    children: (0, o.jsx)(b.$, { variant: "primary", text: "Hover me (rich)" }),
+                    children: (0, o.jsx)(p.$, { variant: "primary", text: "Hover me (rich)" }),
                 });
             },
             controls: {
@@ -6359,6 +6359,611 @@ let t6 = {
 var t7 = a(508382),
     t9 = a(393743);
 let oe = {
+    title: "FloatingLayer",
+    stories: [
+        {
+            name: "FloatingLayer",
+            id: "popover-layer",
+            component: function (e) {
+                let {
+                        placement: l,
+                        spacing: a,
+                        autoFlip: t,
+                        autoShift: i,
+                        strategy: r,
+                        portal: s,
+                        blockPointerEvents: u,
+                    } = e,
+                    [c, b] = n.useState(!1);
+                return (0, o.jsx)(t7.Ow, {
+                    open: c,
+                    onOpenChange: b,
+                    placement: l,
+                    spacing: a,
+                    autoFlip: t,
+                    autoShift: i,
+                    strategy: r,
+                    portal: s,
+                    blockPointerEvents: u,
+                    renderLayer: () =>
+                        (0, o.jsx)("div", {
+                            className: t9.q,
+                            children: (0, o.jsx)(d.E, { variant: "body-sm/medium", children: "FloatingLayer Content" }),
+                        }),
+                    children: (e) => {
+                        let { ref: l, props: a } = e;
+                        return (0, o.jsx)(p.$, {
+                            variant: "primary",
+                            text: "Target Element",
+                            onClick: () => b(!c),
+                            ...a,
+                            buttonRef: l,
+                        });
+                    },
+                });
+            },
+            controls: {
+                placement: {
+                    label: "Placement",
+                    type: "select",
+                    defaultValue: "bottom",
+                    options: [
+                        { label: "Top", value: "top" },
+                        { label: "Top Start", value: "top-start" },
+                        { label: "Top End", value: "top-end" },
+                        { label: "Bottom", value: "bottom" },
+                        { label: "Bottom Start", value: "bottom-start" },
+                        { label: "Bottom End", value: "bottom-end" },
+                        { label: "Left", value: "left" },
+                        { label: "Left Start", value: "left-start" },
+                        { label: "Left End", value: "left-end" },
+                        { label: "Right", value: "right" },
+                        { label: "Right Start", value: "right-start" },
+                        { label: "Right End", value: "right-end" },
+                    ],
+                },
+                spacing: { label: "Spacing (px)", type: "number", defaultValue: 8 },
+                autoFlip: { label: "Auto Flip", type: "boolean", defaultValue: !0 },
+                autoShift: { label: "Auto Shift", type: "boolean", defaultValue: !0 },
+                strategy: {
+                    label: "Strategy",
+                    type: "select",
+                    defaultValue: "fixed",
+                    options: [
+                        { label: "Fixed", value: "fixed" },
+                        { label: "Absolute", value: "absolute" },
+                    ],
+                },
+                portal: { label: "Portal", type: "boolean", defaultValue: !0 },
+                blockPointerEvents: { label: "Block Pointer Events", type: "boolean", defaultValue: !1 },
+            },
+        },
+    ],
+};
+var ol = a(156150),
+    oa = a(717421),
+    ot = a(721613);
+(a(393431), a(532706), a(42231), a(232424), a(949626), a(767709), a(65162));
+let oo = 0.001475,
+    on = 1 + 1e-9;
+!1;
+function oi(e, l) {
+    if (!Number.isFinite(l) || l <= 0)
+        throw Error(`Spring ${e} must be a finite positive number; received ${String(l)}`);
+}
+function or(e, l) {
+    if (!Number.isFinite(l)) throw Error(`Spring ${e} must be finite; received ${String(l)}`);
+}
+function os(e) {
+    let l,
+        a,
+        t,
+        o,
+        n,
+        { mass: i, stiffness: r, damping: s, initialVelocity: d = 0 } = e;
+    (oi("mass", i), oi("stiffness", r), oi("damping", s), or("initialVelocity", d));
+    let u = r / i,
+        c = s / (2 * i);
+    (oi("derived angular frequency", u), oi("derived decay", c));
+    let p = u - c ** 2;
+    if ((or("derived damping discriminant", p), p > 0)) {
+        let e = Math.sqrt(p);
+        ((t = c),
+            (o = 1 / e),
+            (l = (l) => Math.exp(-c * l) * Math.cos(e * l)),
+            (a = (l) => {
+                var a;
+                return Math.exp(-c * l) * l * (0 == (a = e * l) ? 1 : Math.sin(a) / a);
+            }),
+            (n = (l, a) => Math.hypot(l, a / e)));
+    } else {
+        let e = Math.sqrt(-p);
+        ((t = u / (c + e)),
+            (o = e > 0 ? 1 / (2 * e) : 1 / 0),
+            (l = (l) => (Math.exp(-t * l) * (1 + Math.exp(-2 * e * l))) / 2),
+            (a = (l) => {
+                var a;
+                return Math.exp(-t * l) * l * (0 == (a = 2 * e * l) ? 1 : -Math.expm1(-a) / a);
+            }),
+            (n = () => 1 / 0));
+    }
+    function b(e, l) {
+        let a = Math.abs(e),
+            i = Math.abs(l),
+            r = n(e, l),
+            s = (e) => Math.exp(-t * e) * (a + i * Math.min(e, o)),
+            d = Number.isFinite(r) ? (e) => Math.min(s(e), Math.exp(-t * e) * r) : s,
+            u = 0 === i ? 0 : Math.max(0, 1 / t - a / i),
+            c = Math.min(s(Math.min(u, o, 10)), r);
+        return (or("derived bound maximum", c), { evaluate: d, peakTime: u, maximum: c });
+    }
+    oi("derived slow decay rate", t);
+    let m = c - d,
+        h = u - c * d,
+        y = u - 2 * c * d,
+        f = -(c * u - 2 * c ** 2 * d + u * d),
+        x = b(1, m),
+        v = b(d, h),
+        g = b(y, f);
+    return (
+        or("derived acceleration bound", g.maximum),
+        {
+            position: (e) => 1 - (l(e) + m * a(e)),
+            velocity: (e) => d * l(e) + h * a(e),
+            acceleration: (e) => y * l(e) + f * a(e),
+            positionErrorBound: x,
+            velocityBound: v,
+            boundPeakTime: Math.max(x.peakTime, v.peakTime),
+            maxAbsoluteAcceleration: g.maximum,
+        }
+    );
+}
+var od = a(995669);
+let ou = "_SPRING",
+    oc = Object.entries(ot)
+        .filter((e) => {
+            let [l] = e;
+            return l.endsWith(ou);
+        })
+        .map((e) => {
+            let [l, a] = e;
+            return { name: l.slice(0, -ou.length).toLowerCase().replace(/_/g, "-"), constantName: l, config: a };
+        });
+function op(e) {
+    return `${Number((100 * e).toFixed(3))}%`;
+}
+function ob(e, l, a) {
+    return e
+        .map((e, t) => {
+            let { timeMilliseconds: o, value: n } = e;
+            return `${0 === t ? "M" : "L"}${l(o)},${a(n)}`;
+        })
+        .join(" ");
+}
+function om(e) {
+    let { name: l, exact: a, linear: t, trace: n, durationMilliseconds: i, endMilliseconds: s } = e,
+        d = [...a, ...(t ?? []), ...(n ?? [])].map((e) => {
+            let { value: l } = e;
+            return l;
+        }),
+        u = Math.min(0, ...d),
+        c = Math.max(1, ...d);
+    function p(e) {
+        return 8 + (e / s) * 304;
+    }
+    function b(e) {
+        return 152 - ((e - u) / (c - u)) * 144;
+    }
+    return (0, o.jsxs)("svg", {
+        className: od.QI,
+        viewBox: "0 0 320 160",
+        role: "img",
+        "aria-label": `Progress over time for the ${l} spring, from 0 to ${s} milliseconds`,
+        children: [
+            (0, o.jsx)("path", { className: od.RH, d: `M${p(0)},${b(0)} H${p(s)}` }),
+            (0, o.jsx)("path", { className: od.RH, d: `M${p(0)},${b(1)} H${p(s)}` }),
+            (0, o.jsx)("path", { className: od.RH, d: `M${p(i)},${b(u)} V${b(c)}` }),
+            (0, o.jsx)("path", { className: r()(od.e8, od.e0), d: ob(a, p, b) }),
+            null != t && (0, o.jsx)("path", { className: r()(od.e8, od.sn), d: ob(t, p, b) }),
+            null != n && n.length > 1 && (0, o.jsx)("path", { className: r()(od.e8, od.JS), d: ob(n, p, b) }),
+        ],
+    });
+}
+function oh(e) {
+    let { swatchClassName: l, label: a } = e;
+    return (0, o.jsx)("li", {
+        children: (0, o.jsxs)(c.B, {
+            direction: "horizontal",
+            gap: 8,
+            align: "center",
+            children: [
+                (0, o.jsx)("span", { className: r()(od.nf, l), "aria-hidden": !0 }),
+                (0, o.jsx)(d.E, { variant: "body-xs/normal", children: a }),
+            ],
+        }),
+    });
+}
+function oy(e) {
+    let { label: l, value: a } = e;
+    return (0, o.jsxs)(c.B, {
+        gap: 4,
+        fullWidth: !1,
+        children: [
+            (0, o.jsx)(d.E, { variant: "body-xs/normal", color: "text-subtle", children: l }),
+            (0, o.jsx)(d.E, { variant: "body-sm/semibold", children: a }),
+        ],
+    });
+}
+function of(e) {
+    let { token: l, runId: a } = e,
+        { name: t, constantName: i, config: r } = l,
+        s = n.useContext(u.C).reducedMotion.enabled,
+        p = n.useMemo(
+            () => ({
+                mass: r.mass,
+                stiffness: r.stiffness,
+                damping: r.damping,
+                ...(null == r.velocity ? {} : { initialVelocity: r.velocity }),
+            }),
+            [r],
+        ),
+        b = n.useMemo(
+            () =>
+                (function (e) {
+                    let l = os(e),
+                        a = (function (e) {
+                            let l = (l) =>
+                                5e-4 >= e.positionErrorBound.evaluate(l) && 0.01 >= e.velocityBound.evaluate(l);
+                            if (!l(10)) throw Error("Spring does not settle within the 10000ms duration cap");
+                            let a = Math.min(e.boundPeakTime, 10),
+                                t = 10;
+                            for (let e = 0; e < 64; e += 1) {
+                                let e = (a + t) / 2;
+                                l(e) ? (t = e) : (a = e);
+                            }
+                            return Math.min(1e4, Math.max(1, Math.ceil(1e3 * t)));
+                        })(l),
+                        t = a / 1e3,
+                        {
+                            sampleCount: o,
+                            positionDecimals: n,
+                            sampleResidual: i,
+                        } = (function (e, l) {
+                            for (let a = 3; a <= 6; a += 1) {
+                                let t = 10 ** a,
+                                    o = (l * (e / t) ** 2) / 8;
+                                if (o <= 2e-5) return { sampleCount: t, positionDecimals: a - 2, sampleResidual: o };
+                            }
+                            throw Error(
+                                "Spring curvature needs a finer grid than 10^6 samples to stay within the 0.00002 sampling residual budget",
+                            );
+                        })(t, l.maxAbsoluteAcceleration),
+                        r = (function (e, l, a) {
+                            let t = new Float64Array(l + 1);
+                            for (let o = 0; o <= l; o += 1) {
+                                let n = (o / l) * a,
+                                    i = e.position(n);
+                                if (!Number.isFinite(i))
+                                    throw Error(`Spring position is not finite at ${n}s; received ${String(i)}`);
+                                let r = Math.abs(i - 1),
+                                    s = e.positionErrorBound.evaluate(n) * on + Number.EPSILON;
+                                if (r > s)
+                                    throw Error(`Spring displacement ${r} at ${n}s exceeds its analytic bound ${s}`);
+                                let d = Math.abs(e.acceleration(n)),
+                                    u = e.maxAbsoluteAcceleration * on + Number.EPSILON;
+                                if (d > u)
+                                    throw Error(`Spring acceleration ${d} at ${n}s exceeds its analytic bound ${u}`);
+                                t[o] = i;
+                            }
+                            if (0 !== t[0]) throw Error(`Spring must start at exactly 0; received ${String(t[0])}`);
+                            let o = Math.abs(t[l] - 1);
+                            if (o > 5e-4)
+                                throw Error(`Spring ends ${o} away from 1, over the 0.0005 endpoint snapping budget`);
+                            return t;
+                        })(l, o, t),
+                        s = (function (e, l) {
+                            let a = (function (e, l) {
+                                    let a = e.length - 1,
+                                        t = new Uint8Array(e.length);
+                                    ((t[0] = 1), (t[a] = 1));
+                                    for (let o = 1; o < a; o += 1) {
+                                        let a = e[o - 1],
+                                            n = e[o],
+                                            i = e[o + 1],
+                                            r = n > a && n >= i,
+                                            s = n < a && n <= i;
+                                        (r || s) && Math.abs(n - 1) > l && (t[o] = 1);
+                                    }
+                                    return t;
+                                })(e, l),
+                                t = [];
+                            for (let e = 0; e < a.length; e += 1) 1 === a[e] && t.push(e);
+                            for (let o = 0; o + 1 < t.length; o += 1)
+                                !(function (e, l, a, t, o) {
+                                    let n = [[a, t]];
+                                    for (; n.length > 0;) {
+                                        let a = n.pop();
+                                        if (null == a) break;
+                                        let [t, i] = a;
+                                        if (i - t < 2) continue;
+                                        let r = e[t],
+                                            s = (e[i] - r) / (i - t),
+                                            d = -1,
+                                            u = o;
+                                        for (let l = t + 1; l < i; l += 1) {
+                                            let a = Math.abs(e[l] - (r + s * (l - t)));
+                                            a > u && ((u = a), (d = l));
+                                        }
+                                        -1 !== d && ((l[d] = 1), n.push([t, d], [d, i]));
+                                    }
+                                })(e, a, t[o], t[o + 1], l);
+                            let o = [];
+                            for (let e = 0; e < a.length; e += 1) 1 === a[e] && o.push(e);
+                            return o;
+                        })(r, oo),
+                        d = oo + i + Math.abs(r[o] - 1) + 5e-6;
+                    if (d > 0.002) throw Error(`Spring approximation error bound ${d} exceeds the 0.002 budget`);
+                    if (s.length < 2 || 0 !== s[0] || s[s.length - 1] !== o)
+                        throw Error("Spring simplification dropped an endpoint stop");
+                    if (s.length > 1e3)
+                        throw Error(`Spring requires ${String(s.length)} CSS linear() stops; cap is 1000`);
+                    let u = s.map((e, l) =>
+                            0 === l
+                                ? 0
+                                : l === s.length - 1
+                                  ? 1
+                                  : (function (e) {
+                                        if (!Number.isFinite(e))
+                                            throw Error("Spring produced a non-finite CSS linear() stop");
+                                        let l = Number(e.toFixed(5));
+                                        return Object.is(l, -0) ? 0 : l;
+                                    })(r[e]),
+                        ),
+                        c = s.map((e, l) =>
+                            0 === l
+                                ? "0"
+                                : l === s.length - 1
+                                  ? "1"
+                                  : `${String(u[l])} ${String(Number((e / 10 ** n).toFixed(n)))}%`,
+                        );
+                    return {
+                        easing: `linear(${c.join(", ")})`,
+                        durationMilliseconds: a,
+                        stops: s.map((e, l) => ({ value: u[l], position: e / o })),
+                        stopCount: s.length,
+                        maxError: (function (e, l, a) {
+                            let t = 0;
+                            for (let o = 0; o + 1 < l.length; o += 1) {
+                                let n = l[o],
+                                    i = l[o + 1],
+                                    r = (a[o + 1] - a[o]) / (i - n);
+                                for (let l = n; l <= i; l += 1) {
+                                    let i = a[o] + r * (l - n);
+                                    t = Math.max(t, Math.abs(e[l] - i));
+                                }
+                            }
+                            return t;
+                        })(r, s, u),
+                    };
+                })(p),
+            [p],
+        ),
+        m = n.useMemo(() => os(p).position, [p]),
+        h = n.useMemo(() => {
+            let e, l, a, o;
+            return (
+                (l = (e = getComputedStyle(document.documentElement)).getPropertyValue(`--motion-spring-${t}`).trim()),
+                (o = Number.parseFloat((a = e.getPropertyValue(`--motion-spring-${t}-duration`).trim()))),
+                "" !== l && a.endsWith("ms") && Number.isFinite(o) ? { easing: l, durationMilliseconds: o } : null
+            );
+        }, [t]),
+        y = n.useId(),
+        f = n.useId(),
+        x = n.useRef(null),
+        v = n.useRef(null),
+        g = n.useRef([]),
+        [j, V] = n.useState(null),
+        [C, S] = n.useState(s);
+    C !== s && (S(s), V(null));
+    let w = n.useRef(s),
+        k = n.useRef(null);
+    n.useLayoutEffect(() => {
+        k.current?.stop();
+    }, [a]);
+    let [{ progress: M }] = (0, oa.z)(
+        {
+            from: { progress: 0 },
+            to: { progress: 1 },
+            reset: !0,
+            config: r,
+            onStart: {
+                progress: () => {
+                    w.current || ((g.current = [{ timeMilliseconds: 0, value: 0 }]), V(g.current));
+                },
+            },
+            onChange: {
+                progress: (e, l) => {
+                    if (w.current) return;
+                    let [a] = l.animation.values;
+                    ((g.current = [...g.current, { timeMilliseconds: a?.elapsedTime ?? 0, value: e }]), V(g.current));
+                },
+            },
+        },
+        "respect-motion-settings",
+        [a],
+    );
+    (n.useEffect(() => {
+        let e = x.current;
+        if (null == e || null == h) return;
+        let l = e.animate([{ transform: "translateX(0%)" }, { transform: "translateX(100%)" }], {
+            duration: w.current ? 0 : h.durationMilliseconds,
+            easing: h.easing,
+            fill: "forwards",
+        });
+        return ((v.current = l), () => l.cancel());
+    }, [a, h]),
+        n.useEffect(() => {
+            w.current !== s && ((w.current = s), s && (v.current?.finish(), M.finish()), (g.current = []));
+        }, [s, M]),
+        n.useLayoutEffect(() => {
+            k.current = M;
+        }, [M]));
+    let I = s ? null : j,
+        E = h?.durationMilliseconds ?? b.durationMilliseconds,
+        T = Math.max(E, I?.[I.length - 1]?.timeMilliseconds ?? 0),
+        A = n.useMemo(() => Array.from({ length: 241 }, (e, l) => (l / 240) * T), [T]),
+        D = n.useMemo(() => A.map((e) => ({ timeMilliseconds: e, value: m(e / 1e3) })), [A, m]),
+        N = n.useMemo(
+            () =>
+                null == h
+                    ? null
+                    : (function (e, l) {
+                          let { easing: a, durationMilliseconds: t } = e,
+                              o = new KeyframeEffect(null, null, { duration: t, easing: a, fill: "both" }),
+                              n = new Animation(o, document.timeline);
+                          try {
+                              return l.map(
+                                  (e) => (
+                                      (n.currentTime = e),
+                                      { timeMilliseconds: e, value: o.getComputedTiming().progress ?? 1 }
+                                  ),
+                              );
+                          } finally {
+                              n.cancel();
+                          }
+                      })(h, A),
+            [h, A],
+        ),
+        L =
+            null == I
+                ? null
+                : Math.max(
+                      ...I.map((e) => {
+                          let { timeMilliseconds: l, value: a } = e;
+                          return Math.abs(a - m(l / 1e3));
+                      }),
+                  );
+    return (0, o.jsxs)(c.B, {
+        className: od.Sh,
+        gap: 12,
+        children: [
+            (0, o.jsxs)(c.B, {
+                gap: 4,
+                children: [
+                    (0, o.jsx)(Y.D, { variant: "heading-md/semibold", children: t }),
+                    (0, o.jsx)(d.E, {
+                        variant: "body-xs/normal",
+                        color: "text-subtle",
+                        children: `${i}: mass ${r.mass}, stiffness ${r.stiffness}, damping ${r.damping}`,
+                    }),
+                ],
+            }),
+            (0, o.jsxs)(c.B, {
+                direction: "horizontal",
+                gap: 24,
+                wrap: !0,
+                children: [
+                    (0, o.jsx)(oy, { label: "Stops", value: String(b.stopCount) }),
+                    (0, o.jsx)(oy, { label: "Duration", value: `${E}ms` }),
+                    (0, o.jsx)(oy, { label: "linear() max error", value: op(b.maxError) }),
+                    (0, o.jsx)(oy, { label: "react-spring max gap", value: null == L ? "Not recorded" : op(L) }),
+                ],
+            }),
+            null == h &&
+                (0, o.jsx)(d.E, {
+                    variant: "body-sm/normal",
+                    color: "text-feedback-critical",
+                    children: `The stylesheet has no --motion-spring-${t} value, so the linear() curve and CSS box are missing.`,
+                }),
+            (0, o.jsxs)(c.B, {
+                direction: "horizontal",
+                gap: 24,
+                wrap: !0,
+                children: [
+                    (0, o.jsxs)(c.B, {
+                        className: od.g$,
+                        gap: 8,
+                        children: [
+                            (0, o.jsx)(om, {
+                                name: t,
+                                exact: D,
+                                linear: N,
+                                trace: I,
+                                durationMilliseconds: E,
+                                endMilliseconds: T,
+                            }),
+                            (0, o.jsxs)(c.B, {
+                                as: "ul",
+                                className: od.o1,
+                                gap: 4,
+                                children: [
+                                    (0, o.jsx)(oh, { swatchClassName: od._M, label: "Exact spring" }),
+                                    (0, o.jsx)(oh, {
+                                        swatchClassName: od.YF,
+                                        label: "CSS linear(), as the browser evaluates it",
+                                    }),
+                                    (0, o.jsx)(oh, {
+                                        swatchClassName: od.f7,
+                                        label: "react-spring trace, drawn as it runs",
+                                    }),
+                                ],
+                            }),
+                        ],
+                    }),
+                    (0, o.jsxs)(c.B, {
+                        className: od.qY,
+                        gap: 12,
+                        children: [
+                            (0, o.jsxs)(c.B, {
+                                gap: 4,
+                                children: [
+                                    (0, o.jsx)(d.E, {
+                                        id: y,
+                                        variant: "body-xs/normal",
+                                        color: "text-subtle",
+                                        children: "CSS linear()",
+                                    }),
+                                    (0, o.jsx)("div", {
+                                        className: od.u4,
+                                        children: (0, o.jsx)("div", {
+                                            ref: x,
+                                            className: od.aw,
+                                            role: "img",
+                                            "aria-labelledby": y,
+                                            children: (0, o.jsx)("div", { className: od.aP }),
+                                        }),
+                                    }),
+                                ],
+                            }),
+                            (0, o.jsxs)(c.B, {
+                                gap: 4,
+                                children: [
+                                    (0, o.jsx)(d.E, {
+                                        id: f,
+                                        variant: "body-xs/normal",
+                                        color: "text-subtle",
+                                        children: "react-spring",
+                                    }),
+                                    (0, o.jsx)("div", {
+                                        className: od.u4,
+                                        children: (0, o.jsx)(ol.animated.div, {
+                                            className: od.aw,
+                                            role: "img",
+                                            "aria-labelledby": f,
+                                            style: { transform: M.to((e) => `translateX(${100 * e}%)`) },
+                                            children: (0, o.jsx)("div", { className: od.aP }),
+                                        }),
+                                    }),
+                                ],
+                            }),
+                        ],
+                    }),
+                ],
+            }),
+        ],
+    });
+}
+let ox = {
     collections: [
         {
             id: "mana",
@@ -6372,9 +6977,9 @@ let oe = {
                             name: "Typography Scales",
                             id: "text-scales",
                             component: function (e) {
-                                return (0, o.jsx)(tU.Ar, {
+                                return (0, o.jsx)(t_.Ar, {
                                     className: tW.H,
-                                    children: Object.values(t_.O).map((l) =>
+                                    children: Object.values(tU.O).map((l) =>
                                         (0, o.jsxs)(
                                             ed.Z,
                                             {
@@ -6416,7 +7021,7 @@ let oe = {
                                         (0, o.jsxs)(t4.Group, {
                                             "aria-label": "Response actions",
                                             children: [
-                                                (0, o.jsx)(b.$, { variant: "secondary", text: "Reply" }),
+                                                (0, o.jsx)(p.$, { variant: "secondary", text: "Reply" }),
                                                 (0, o.jsx)(t3.m, {
                                                     text: "More options",
                                                     children: (0, o.jsx)(ll.K, {
@@ -6441,7 +7046,7 @@ let oe = {
                                                         onClick: () => l((e) => !e),
                                                     }),
                                                 }),
-                                                (0, o.jsx)(lT.S, {
+                                                (0, o.jsx)(lI.S, {
                                                     label: "Include attachments",
                                                     checked: a,
                                                     onChange: t,
@@ -6456,12 +7061,12 @@ let oe = {
                     ],
                 },
                 lk,
+                lE,
                 lA,
-                lD,
                 lH,
                 al,
-                tV,
                 tj,
+                tV,
                 tO,
                 tn,
                 {
@@ -6476,11 +7081,11 @@ let oe = {
                                         text: a,
                                         withLink: t,
                                         hidden: i,
-                                        title: s,
-                                        dismissable: r,
+                                        title: r,
+                                        dismissable: s,
                                         ctaText: d,
                                         ctaLoading: u,
-                                        role: p,
+                                        role: b,
                                     } = e,
                                     [m, h] = n.useState(!1),
                                     y = t
@@ -6491,7 +7096,7 @@ let oe = {
                                 return m
                                     ? (0, o.jsx)(c.B, {
                                           direction: "horizontal",
-                                          children: (0, o.jsx)(b.$, {
+                                          children: (0, o.jsx)(p.$, {
                                               text: "Reset dismissed notice",
                                               variant: "secondary",
                                               size: "sm",
@@ -6502,10 +7107,10 @@ let oe = {
                                           type: l,
                                           hidden: i,
                                           message: y,
-                                          title: "" === s ? void 0 : s,
-                                          onDismiss: r ? () => h(!0) : void 0,
+                                          title: "" === r ? void 0 : r,
+                                          onDismiss: s ? () => h(!0) : void 0,
                                           action: "" === d ? void 0 : { text: d, onClick: () => {}, loading: u },
-                                          role: p,
+                                          role: b,
                                       });
                             },
                             controls: aG,
@@ -6521,9 +7126,9 @@ let oe = {
                             component: function (e) {
                                 let { actionLoading: l, ...a } = e,
                                     [t, i] = n.useState(!1),
-                                    [s, r] = n.useState(0),
+                                    [r, s] = n.useState(0),
                                     u = n.useRef(null),
-                                    p = !t && (0, lL.S0)(a),
+                                    b = !t && (0, lN.S0)(a),
                                     m = (0, z.bG)([O.default], () => (0, ah.iM)(O.default.getCurrentUser()));
                                 return (0, o.jsxs)(c.B, {
                                     gap: 16,
@@ -6534,24 +7139,24 @@ let oe = {
                                             children:
                                                 "Work in progress: GlobalBanner isn't ready for product code yet.",
                                         }),
-                                        m ? (0, o.jsx)(aj, { config: a }) : null,
+                                        m ? (0, o.jsx)(aV, { config: a }) : null,
                                         (0, o.jsxs)(c.B, {
                                             direction: "horizontal",
                                             gap: 8,
                                             children: [
-                                                (0, o.jsx)(b.$, {
+                                                (0, o.jsx)(p.$, {
                                                     text: t ? "Show banner" : "Replay enter",
                                                     variant: "secondary",
                                                     size: "sm",
                                                     onClick: () => {
-                                                        (i(!1), r((e) => e + 1));
+                                                        (i(!1), s((e) => e + 1));
                                                     },
                                                 }),
-                                                (0, o.jsx)(b.$, {
+                                                (0, o.jsx)(p.$, {
                                                     text: "Hide",
                                                     variant: "secondary",
                                                     size: "sm",
-                                                    disabled: !p,
+                                                    disabled: !b,
                                                     onClick: () => u.current?.dismiss(),
                                                 }),
                                             ],
@@ -6559,14 +7164,14 @@ let oe = {
                                         t
                                             ? null
                                             : (0, o.jsx)(
-                                                  lL.CF,
+                                                  lN.CF,
                                                   { ref: u, config: a, actionLoading: l, onDismiss: () => i(!0) },
-                                                  s,
+                                                  r,
                                               ),
                                     ],
                                 });
                             },
-                            controls: aE,
+                            controls: aD,
                         },
                         {
                             name: "Every type, with countdowns",
@@ -6588,7 +7193,7 @@ let oe = {
                                                     children:
                                                         "Every type with a title, as in the Figma R2 frames, and a link",
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "critical",
                                                     title: "Someone signed in to your account from a new device,",
@@ -6597,7 +7202,7 @@ let oe = {
                                                     secondaryAction: { text: "Review Devices", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "warning",
                                                     title: "Discord will be down for maintenance tonight",
@@ -6605,7 +7210,7 @@ let oe = {
                                                     link: { text: "Discord Status", href: "https://discordstatus.com" },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "info",
                                                     leadingAccessory: (0, o.jsx)(am.BellSlashIcon, {
@@ -6618,7 +7223,7 @@ let oe = {
                                                     primaryAction: { text: "Turn On Notifications", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "connected",
                                                     leadingAccessory: "voice",
@@ -6628,7 +7233,7 @@ let oe = {
                                                     secondaryAction: { text: "Stay on Phone", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "promotion",
                                                     type: "nitro",
                                                     leadingAccessory: (0, o.jsx)(Z.NitroWheelIcon, {
@@ -6642,10 +7247,10 @@ let oe = {
                                                     secondaryAction: { text: "Explore Perks", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "promotion",
                                                     type: "expressive",
-                                                    leadingAccessory: (0, o.jsx)(ap.OrbsIcon, {
+                                                    leadingAccessory: (0, o.jsx)(ab.OrbsIcon, {
                                                         size: "sm",
                                                         color: "currentColor",
                                                     }),
@@ -6662,7 +7267,7 @@ let oe = {
                                             gap: 12,
                                             children: [
                                                 (0, o.jsx)(aC, { children: "Status banners" }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "critical",
                                                     message:
@@ -6670,21 +7275,21 @@ let oe = {
                                                     primaryAction: { text: "Update Payment", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "critical",
                                                     message:
                                                         "Verify your email address to keep sending messages and joining servers on Discord.",
                                                     primaryAction: { text: "Verify Email", onClick: () => {} },
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "warning",
                                                     title: "Your version of macOS is no longer supported,",
                                                     message: "so update it to keep getting Discord updates.",
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "info",
                                                     title: "Streamer Mode is on,",
@@ -6693,7 +7298,7 @@ let oe = {
                                                     primaryAction: { text: "Turn Off", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "connected",
                                                     leadingAccessory: "voice",
@@ -6702,7 +7307,7 @@ let oe = {
                                                     primaryAction: { text: "Unmute Mic", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "connected",
                                                     leadingAccessory: "video",
@@ -6711,7 +7316,7 @@ let oe = {
                                                     primaryAction: { text: "Turn On Camera", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "status",
                                                     type: "connected",
                                                     leadingAccessory: "stage",
@@ -6727,10 +7332,10 @@ let oe = {
                                             gap: 12,
                                             children: [
                                                 (0, o.jsx)(aC, { children: "Promotions" }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "promotion",
                                                     type: "expressive",
-                                                    leadingAccessory: (0, o.jsx)(ap.OrbsIcon, {
+                                                    leadingAccessory: (0, o.jsx)(ab.OrbsIcon, {
                                                         size: "sm",
                                                         color: "currentColor",
                                                     }),
@@ -6740,7 +7345,7 @@ let oe = {
                                                     primaryAction: { text: "Find Quests", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "promotion",
                                                     type: "nitro",
                                                     message:
@@ -6748,25 +7353,25 @@ let oe = {
                                                     primaryAction: { text: "Send Nitro", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "promotion",
                                                     type: "expressive",
-                                                    leadingAccessory: (0, o.jsx)(lL.vy, {}),
+                                                    leadingAccessory: (0, o.jsx)(lN.vy, {}),
                                                     message:
                                                         "Get Discord on your phone and computer to keep up with your friends wherever you are.",
                                                     primaryAction: { text: "Get the App", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "promotion",
                                                     type: "expressive",
-                                                    leadingAccessory: (0, o.jsx)(lL.lv, {}),
+                                                    leadingAccessory: (0, o.jsx)(lN.lv, {}),
                                                     message:
                                                         "New avatar decorations and profile effects just landed in the Shop, including a Wumpus set.",
                                                     primaryAction: { text: "Visit the Shop", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "promotion",
                                                     type: "nitro",
                                                     leadingAccessory: (0, o.jsx)(Z.NitroWheelIcon, {
@@ -6779,7 +7384,7 @@ let oe = {
                                                     secondaryAction: { text: "Compare Plans", onClick: () => {} },
                                                     onDismiss: () => {},
                                                 }),
-                                                (0, o.jsx)(ab.q, {
+                                                (0, o.jsx)(ap.q, {
                                                     variant: "promotion",
                                                     type: "nitro",
                                                     title: "Come back to Nitro",
@@ -6790,7 +7395,7 @@ let oe = {
                                                 }),
                                             ],
                                         }),
-                                        (0, o.jsx)(aI, {}),
+                                        (0, o.jsx)(aM, {}),
                                     ],
                                 });
                             },
@@ -6823,7 +7428,7 @@ let oe = {
                             name: "Appearances, sizes, and colors",
                             id: "countdown-variants",
                             component: function () {
-                                let e = (0, lL.A8)(2763e5);
+                                let e = (0, lN.A8)(2763e5);
                                 return (0, o.jsxs)(c.B, {
                                     gap: 24,
                                     children: [
@@ -6833,7 +7438,7 @@ let oe = {
                                             children: "Work in progress: Countdown isn't ready for product code yet.",
                                         }),
                                         (0, o.jsx)("div", {
-                                            className: lN.t,
+                                            className: lL.t,
                                             children: (0, o.jsx)(c.B, {
                                                 gap: 16,
                                                 children: lB.flatMap((l) =>
@@ -6942,9 +7547,9 @@ let oe = {
                     ],
                 },
                 aK,
-                tL,
+                tN,
                 tz,
-                tf,
+                tx,
                 tg,
                 {
                     title: "Toast",
@@ -6961,20 +7566,20 @@ let oe = {
                                         (0, o.jsx)(tZ.y, {
                                             text: l,
                                             variant: "default",
-                                            icon: lI.CircleInformationIcon,
+                                            icon: lM.CircleInformationIcon,
                                         }),
                                         (0, o.jsx)(tZ.y, {
                                             text: l,
                                             variant: "default",
-                                            icon: lI.CircleInformationIcon,
-                                            iconColor: p.A.colors.ICON_BRAND,
-                                            secondaryIconColor: p.A.colors.ICON_DEFAULT,
+                                            icon: lM.CircleInformationIcon,
+                                            iconColor: b.A.colors.ICON_BRAND,
+                                            secondaryIconColor: b.A.colors.ICON_DEFAULT,
                                         }),
                                         (0, o.jsx)(tZ.y, {
                                             text: l,
                                             variant: "default",
-                                            icon: _.StarIcon,
-                                            iconColor: p.A.colors.ICON_BRAND,
+                                            icon: U.StarIcon,
+                                            iconColor: b.A.colors.ICON_BRAND,
                                         }),
                                         (0, o.jsx)(tZ.y, { text: l, variant: "success" }),
                                         (0, o.jsx)(tZ.y, { text: l, variant: "critical" }),
@@ -7040,98 +7645,10 @@ let oe = {
                     ],
                 },
                 t6,
-                lf,
+                lx,
                 tH,
                 ac,
-                {
-                    title: "FloatingLayer",
-                    stories: [
-                        {
-                            name: "FloatingLayer",
-                            id: "popover-layer",
-                            component: function (e) {
-                                let {
-                                        placement: l,
-                                        spacing: a,
-                                        autoFlip: t,
-                                        autoShift: i,
-                                        strategy: s,
-                                        portal: r,
-                                        blockPointerEvents: u,
-                                    } = e,
-                                    [c, p] = n.useState(!1);
-                                return (0, o.jsx)(t7.Ow, {
-                                    open: c,
-                                    onOpenChange: p,
-                                    placement: l,
-                                    spacing: a,
-                                    autoFlip: t,
-                                    autoShift: i,
-                                    strategy: s,
-                                    portal: r,
-                                    blockPointerEvents: u,
-                                    renderLayer: () =>
-                                        (0, o.jsx)("div", {
-                                            className: t9.q,
-                                            children: (0, o.jsx)(d.E, {
-                                                variant: "body-sm/medium",
-                                                children: "FloatingLayer Content",
-                                            }),
-                                        }),
-                                    children: (e) => {
-                                        let { ref: l, props: a } = e;
-                                        return (0, o.jsx)(b.$, {
-                                            variant: "primary",
-                                            text: "Target Element",
-                                            onClick: () => p(!c),
-                                            ...a,
-                                            buttonRef: l,
-                                        });
-                                    },
-                                });
-                            },
-                            controls: {
-                                placement: {
-                                    label: "Placement",
-                                    type: "select",
-                                    defaultValue: "bottom",
-                                    options: [
-                                        { label: "Top", value: "top" },
-                                        { label: "Top Start", value: "top-start" },
-                                        { label: "Top End", value: "top-end" },
-                                        { label: "Bottom", value: "bottom" },
-                                        { label: "Bottom Start", value: "bottom-start" },
-                                        { label: "Bottom End", value: "bottom-end" },
-                                        { label: "Left", value: "left" },
-                                        { label: "Left Start", value: "left-start" },
-                                        { label: "Left End", value: "left-end" },
-                                        { label: "Right", value: "right" },
-                                        { label: "Right Start", value: "right-start" },
-                                        { label: "Right End", value: "right-end" },
-                                    ],
-                                },
-                                spacing: { label: "Spacing (px)", type: "number", defaultValue: 8 },
-                                autoFlip: { label: "Auto Flip", type: "boolean", defaultValue: !0 },
-                                autoShift: { label: "Auto Shift", type: "boolean", defaultValue: !0 },
-                                strategy: {
-                                    label: "Strategy",
-                                    type: "select",
-                                    defaultValue: "fixed",
-                                    options: [
-                                        { label: "Fixed", value: "fixed" },
-                                        { label: "Absolute", value: "absolute" },
-                                    ],
-                                },
-                                portal: { label: "Portal", type: "boolean", defaultValue: !0 },
-                                blockPointerEvents: {
-                                    label: "Block Pointer Events",
-                                    type: "boolean",
-                                    defaultValue: !1,
-                                },
-                            },
-                        },
-                    ],
-                },
+                oe,
                 {
                     title: "Rive Animations",
                     stories: [
@@ -7142,24 +7659,24 @@ let oe = {
                                 let [e, l] = n.useState(!0),
                                     a = n.useContext(u.C),
                                     [t, i] = n.useState(0),
-                                    s = n.useMemo(
+                                    r = n.useMemo(
                                         () => ({ ...a, reducedMotion: { ...a.reducedMotion, enabled: e } }),
                                         [a, e],
                                     );
                                 return (0, o.jsxs)(u.C.Provider, {
-                                    value: s,
+                                    value: r,
                                     children: [
                                         (0, o.jsx)("div", {
                                             className: tS.QT,
                                             children: (0, o.jsxs)(c.B, {
                                                 gap: 8,
                                                 children: [
-                                                    (0, o.jsx)(lp.d, {
+                                                    (0, o.jsx)(lb.d, {
                                                         onChange: () => l((e) => !e),
                                                         label: "Force reduced motion",
                                                         checked: e,
                                                     }),
-                                                    (0, o.jsx)(b.$, {
+                                                    (0, o.jsx)(p.$, {
                                                         onClick: () => i((e) => e + 1),
                                                         text: "Reset animations",
                                                     }),
@@ -7204,6 +7721,68 @@ let oe = {
                     ],
                 },
                 { title: "Animated Asset", stories: [B] },
+                {
+                    title: "Motion",
+                    stories: [
+                        {
+                            name: "Spring tokens",
+                            id: "spring-motion-tokens",
+                            component: function (e) {
+                                let { forceReducedMotion: l } = e,
+                                    [a, t] = n.useState(0),
+                                    i = n.useContext(u.C),
+                                    r = n.useMemo(
+                                        () => ({
+                                            ...i,
+                                            reducedMotion: {
+                                                ...i.reducedMotion,
+                                                enabled: l || i.reducedMotion.enabled,
+                                            },
+                                        }),
+                                        [i, l],
+                                    );
+                                return (0, o.jsx)(u.C.Provider, {
+                                    value: r,
+                                    children: (0, o.jsxs)(c.B, {
+                                        gap: 16,
+                                        children: [
+                                            (0, o.jsxs)(c.B, {
+                                                direction: "horizontal",
+                                                gap: 8,
+                                                align: "center",
+                                                wrap: !0,
+                                                children: [
+                                                    (0, o.jsx)(p.$, {
+                                                        text: "Replay",
+                                                        variant: "secondary",
+                                                        size: "sm",
+                                                        onClick: () => t((e) => e + 1),
+                                                    }),
+                                                    (0, o.jsx)(d.E, {
+                                                        variant: "body-sm/normal",
+                                                        color: "text-subtle",
+                                                        children: r.reducedMotion.enabled
+                                                            ? "Reduced motion is on, so the boxes jump to the end and no react-spring trace is recorded."
+                                                            : "Each run animates both boxes and records a new react-spring trace.",
+                                                    }),
+                                                ],
+                                            }),
+                                            oc.map((e) => (0, o.jsx)(of, { token: e, runId: a }, e.constantName)),
+                                        ],
+                                    }),
+                                });
+                            },
+                            controls: {
+                                forceReducedMotion: {
+                                    label: "Force reduced motion",
+                                    hint: "Off follows your own reduced motion setting.",
+                                    type: "boolean",
+                                    defaultValue: !1,
+                                },
+                            },
+                        },
+                    ],
+                },
             ],
         },
         eQ,

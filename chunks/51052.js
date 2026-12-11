@@ -129,8 +129,8 @@ var M = l(855986),
     L = l(95362),
     G = l(939249),
     U = l(663417),
-    O = l(140735),
-    P = l(97808),
+    P = l(140735),
+    O = l(97808),
     B = l(778712),
     F = l(463930),
     z = l(478016),
@@ -410,8 +410,8 @@ function eM(e) {
 var eL = l(428678),
     eG = l(952270),
     eU = l(607470),
-    eO = l(100663),
-    eP = l(676279);
+    eP = l(100663),
+    eO = l(676279);
 function eB(e) {
     let t = Math.floor(Math.max(e, 0) / ep.A.Seconds.MINUTE);
     return { hours: Math.floor(t / ep.A.Minutes.HOUR), minutes: t % ep.A.Minutes.HOUR };
@@ -683,7 +683,7 @@ function ti(e) {
         g = l.user_id,
         p = s.useCallback(() => {
             (u?.("row"),
-                (0, eO.openUserProfileModal)({
+                (0, eP.openUserProfileModal)({
                     userId: g,
                     guildId: t,
                     tabSection: tl.RP.ACTIVITY,
@@ -737,7 +737,7 @@ function ts(e) {
                                         "aria-hidden": !0,
                                     }),
                       })
-                    : (0, i.jsx)(P.eu, {
+                    : (0, i.jsx)(O.eu, {
                           size: B._3.SIZE_32,
                           src: n.user?.getAvatarURL(t, (0, B.FT)(B._3.SIZE_32)) ?? void 0,
                           className: tn.my,
@@ -779,7 +779,7 @@ function ts(e) {
               className: j()(tn.D_, tn.FB),
               onClick: () => {
                   (a(),
-                      (0, eO.openUserProfileModal)({
+                      (0, eP.openUserProfileModal)({
                           userId: u.id,
                           guildId: t,
                           tabSection: tl.RP.ACTIVITY,
@@ -803,7 +803,7 @@ function ta(e) {
             return (0, i.jsxs)("div", {
                 className: tn.mH,
                 children: [
-                    (0, i.jsx)(O.A, { children: l }),
+                    (0, i.jsx)(P.A, { children: l }),
                     (0, i.jsx)(_.E, {
                         variant: "body-sm/semibold",
                         color: "text-muted",
@@ -1015,7 +1015,7 @@ function tb(e) {
 }
 function t_() {
     let e = (0, M.bG)([et.Ay], () => et.Ay.useReducedMotion),
-        t = (0, eP.TM)();
+        t = (0, eO.TM)();
     return (0, i.jsx)("div", {
         className: eW.Tp,
         "aria-hidden": !0,
@@ -1084,7 +1084,7 @@ function tN(e) {
                                                         "aria-hidden": !0,
                                                     }),
                                       })
-                                    : (0, i.jsx)(P.eu, {
+                                    : (0, i.jsx)(O.eu, {
                                           size: v,
                                           className: eW.my,
                                           src: x.user?.getAvatarURL(t, (0, B.FT)(v)) ?? void 0,
@@ -1160,7 +1160,7 @@ function tN(e) {
                 null != A
                     ? () => {
                           (u?.(),
-                              (0, eO.openUserProfileModal)({
+                              (0, eP.openUserProfileModal)({
                                   userId: A.id,
                                   guildId: t,
                                   tabSection: tl.RP.ACTIVITY,
@@ -1216,8 +1216,8 @@ function tI(e) {
             );
         })(E),
         U = null == u && null != c,
-        O = !A && null != u && null != T,
-        P = y.length > 0 ? y : m,
+        P = !A && null != u && null != T,
+        O = y.length > 0 ? y : m,
         { metricMeasureRef: B, metricWidth: F } = (function () {
             let [e, t] = s.useState(null),
                 [l, n] = s.useState(null);
@@ -1237,7 +1237,7 @@ function tI(e) {
             ref: B,
             className: tA.V$,
             "aria-hidden": !0,
-            children: P.map((e) => (0, i.jsx)(td, { entry: e, stat: d }, e.user_id)),
+            children: O.map((e) => (0, i.jsx)(td, { entry: e, stat: d }, e.user_id)),
         });
     !(function (e) {
         let {
@@ -1300,7 +1300,7 @@ function tI(e) {
                         stat: d,
                         games: g,
                         isCurrentUser: l,
-                        shouldDimForCurrentUser: l && O,
+                        shouldDimForCurrentUser: l && P,
                         rowRef: l ? k : void 0,
                         onClick: H,
                         metricWidth: F ?? void 0,
@@ -1308,7 +1308,7 @@ function tI(e) {
                     `${e.rank}-${e.user_id}`,
                 );
             },
-            [O, u, g, t, d, k, H, F],
+            [P, u, g, t, d, k, H, F],
         );
     return p
         ? (0, i.jsx)("div", {
@@ -1369,8 +1369,8 @@ function tI(e) {
                                     y.map($),
                                 ],
                             }),
-                            O || (U && !D) ? (0, i.jsx)(Z, { position: "top" !== T || U ? "bottom" : "top" }) : null,
-                            O &&
+                            P || (U && !D) ? (0, i.jsx)(Z, { position: "top" !== T || U ? "bottom" : "top" }) : null,
+                            P &&
                                 (0, i.jsx)(Q, {
                                     position: T,
                                     children: (0, i.jsx)(G.D, {
@@ -1458,7 +1458,7 @@ function tE(e) {
                           (0, i.jsxs)("div", {
                               className: tA.nk,
                               children: [
-                                  (0, i.jsx)(O.A, { children: C.intl.string(J.default["oHdW+u"]) }),
+                                  (0, i.jsx)(P.A, { children: C.intl.string(J.default["oHdW+u"]) }),
                                   (0, i.jsx)(_.E, {
                                       variant: "body-sm/semibold",
                                       color: "text-muted",
@@ -1467,7 +1467,7 @@ function tE(e) {
                                   }),
                               ],
                           }),
-                          (0, i.jsx)(P.eu, {
+                          (0, i.jsx)(O.eu, {
                               size: B._3.SIZE_32,
                               src: h.getAvatarURL(t, (0, B.FT)(B._3.SIZE_32)) ?? void 0,
                               className: tA.SA,
@@ -1543,8 +1543,8 @@ var tS = l(665260),
     tL = l(313627);
 let tG = ty.ogj.SUPPRESS_GAMING_LEADERBOARD_NOTIFICATIONS;
 var tU = l(234103),
-    tO = l(20742),
-    tP = l(253932),
+    tP = l(20742),
+    tO = l(253932),
     tB = l(515746);
 function tF(e) {
     let { data: t } = e,
@@ -1573,7 +1573,7 @@ function tF(e) {
                 )
             );
         })(t.week_start_ts),
-        d = tP.PZ.useSetting(),
+        d = tO.PZ.useSetting(),
         o = 2 > (0, V.m_)(a, new Date()) ? (0, V.mk)(a, !1, d).toLowerCase() : (0, V.i$)(a, "L LT", d).toLowerCase(),
         c = n
             ? C.intl.format(J.default.kG9XmM, { endedAt: o, nextStatName: (0, ej.K)(t.next_stat).name })
@@ -1707,7 +1707,7 @@ function t$(e) {
                                       (0, i.jsx)(tF, { data: s }),
                                   ],
                               }),
-                              (0, i.jsx)(tO.s_, {}),
+                              (0, i.jsx)(tP.s_, {}),
                           ],
                       }),
                       (0, i.jsx)("div", {
@@ -1726,7 +1726,7 @@ var tK = l(452027),
     tQ = l(405810),
     tX = l(488428),
     tJ = l(776231);
-let t0 = (0, eP.cy)();
+let t0 = (0, eO.cy)();
 function t1(e, t, l) {
     let n = l.startsWith("a_"),
         i = n ? (t0 ? "webp" : "gif") : t0 ? "webp" : "jpg",
@@ -1827,7 +1827,7 @@ function lo(e) {
                                             guildId: t,
                                             "aria-hidden": !0,
                                         }),
-                                    action: () => (0, eO.openUserProfileModal)({ userId: e.id, guildId: t }),
+                                    action: () => (0, eP.openUserProfileModal)({ userId: e.id, guildId: t }),
                                 },
                                 e.id,
                             ),
@@ -1991,7 +1991,7 @@ function lp(e) {
         children: (0, i.jsx)("span", {
             role: "img",
             "aria-label": n,
-            children: (0, i.jsx)(P.eu, {
+            children: (0, i.jsx)(O.eu, {
                 src: l.getAvatarURL(t, (0, B.FT)(B._3.SIZE_24)),
                 size: B._3.SIZE_24,
                 "aria-hidden": !0,
@@ -2241,13 +2241,13 @@ function lM(e) {
 var lL = l(196765);
 let lG = { view: "top_songs", isCompact: !1, selectedTrackId: null },
     lU = (0, lL.v)(() => ({ byWidgetId: {} }));
-function lO(e, t) {
+function lP(e, t) {
     lU.setState((l) => {
         let n = l.byWidgetId[e] ?? lG;
         return { byWidgetId: { ...l.byWidgetId, [e]: { ...n, ...t } } };
     });
 }
-function lP(e) {
+function lO(e) {
     return lU((t) => t.byWidgetId[e]?.view ?? lG.view);
 }
 function lB(e) {
@@ -2268,13 +2268,13 @@ function lz(e) {
 }
 function lH(e) {
     let { guildId: t, widgetId: l, data: n } = e,
-        i = lP(l),
+        i = lO(l),
         a = lB(l);
     return s.useCallback((e) => lz({ guildId: t, data: n, view: i, isCompact: a, location: e }), [t, n, i, a]);
 }
 function lW(e) {
     let { guildId: t, widgetId: l, data: n, length: i, isAtEnd: a, disabled: r = !1 } = e,
-        d = lP(l),
+        d = lO(l),
         o = lB(l),
         c = null != n ? lT(n, d) : null,
         u = lw(o),
@@ -2730,7 +2730,7 @@ function nl(e) {
                                 }),
                             ],
                         }),
-                    (0, i.jsx)(P.eu, {
+                    (0, i.jsx)(O.eu, {
                         size: B._3.SIZE_32,
                         src: n?.getAvatarURL(t, (0, B.FT)(B._3.SIZE_32)) ?? void 0,
                         "aria-hidden": !0,
@@ -2941,10 +2941,10 @@ function nb(e) {
     return (0, i.jsxs)(G.D, {
         className: nj.D_,
         onClick: () => {
-            (r(), (0, eO.openUserProfileModal)({ userId: l.id, guildId: t }));
+            (r(), (0, eP.openUserProfileModal)({ userId: l.id, guildId: t }));
         },
         children: [
-            null != s && (0, i.jsx)(O.A, { children: C.intl.formatToPlainString(J.default.I4JiAQ, { rank: s }) }),
+            null != s && (0, i.jsx)(P.A, { children: C.intl.formatToPlainString(J.default.I4JiAQ, { rank: s }) }),
             (0, i.jsxs)("span", {
                 className: nj.R3,
                 children: [
@@ -2964,7 +2964,7 @@ function nb(e) {
                                             "aria-hidden": !0,
                                         }),
                           })
-                        : (0, i.jsx)(P.eu, {
+                        : (0, i.jsx)(O.eu, {
                               size: B._3.SIZE_32,
                               src: l.getAvatarURL(t, (0, B.FT)(B._3.SIZE_32)) ?? void 0,
                               "aria-hidden": !0,
@@ -3304,7 +3304,12 @@ function nG(e) {
             from: { rows: 0 },
             enter: { rows: 1 },
             leave: { rows: 0 },
-            config: { mass: nw.k.mass, tension: nw.k.stiffness, friction: nw.k.damping, clamp: !0 },
+            config: {
+                mass: nw.SUBTLE_SPRING.mass,
+                tension: nw.SUBTLE_SPRING.stiffness,
+                friction: nw.SUBTLE_SPRING.damping,
+                clamp: !0,
+            },
         },
         "respect-motion-settings",
     )((e, l) => {
@@ -3324,7 +3329,7 @@ function nG(e) {
     });
 }
 var nU = l(450078);
-function nO(e) {
+function nP(e) {
     let { song: t, isSelected: l, onSelect: n, itemProps: a, cardRef: r, onForwardClick: d } = e,
         o = null != t.cover_art_hash ? l0.RQ.IMAGE(t.cover_art_hash) : null,
         c = s.useMemo(
@@ -3378,7 +3383,7 @@ function nO(e) {
         ],
     });
 }
-function nP(e) {
+function nO(e) {
     return e.track_external_id;
 }
 function nB(e) {
@@ -3405,14 +3410,14 @@ function nB(e) {
                 let t;
                 (u("song"),
                     (t = lU.getState().byWidgetId[l]?.selectedTrackId ?? null),
-                    lO(l, { selectedTrackId: t === e ? null : e }));
+                    lP(l, { selectedTrackId: t === e ? null : e }));
             },
             [l, u],
         ),
         x = s.useCallback(() => u("forward"), [u]),
         f = s.useCallback(
             (e, t, l) =>
-                (0, i.jsx)(nO, {
+                (0, i.jsx)(nP, {
                     song: e,
                     isSelected: e.track_external_id === d,
                     onSelect: m,
@@ -3432,7 +3437,7 @@ function nB(e) {
                 label: lR(lC.TOP_SONGS),
                 items: a.ranked_songs,
                 isCompact: n,
-                getItemKey: nP,
+                getItemKey: nO,
                 renderItem: f,
                 onScrollEndChange: c,
             }),
@@ -3444,7 +3449,7 @@ var nF = l(691885),
     nz = l(109765);
 function nH(e) {
     let { widgetId: t, onSelect: l } = e,
-        n = lP(t),
+        n = lO(t),
         a = s.useMemo(() => lE.map((e) => ({ id: e, label: lR(e), value: e })), []);
     return (0, i.jsx)("div", {
         className: nz.L,
@@ -3880,7 +3885,7 @@ let id = {
                     (a = s.useCallback(
                         (e) => {
                             let { width: l } = e.contentRect;
-                            lO(t, { isCompact: l < 480 });
+                            lP(t, { isCompact: l < 480 });
                         },
                         [t],
                     )),
@@ -3897,7 +3902,7 @@ let id = {
                     ),
                     n),
                 x = lB(o.id),
-                f = lP(o.id),
+                f = lO(o.id),
                 g = lF(o.id),
                 { isContributing: p, isSpotifyConnected: j, hasFetchedConsents: v } = (0, nW.MX)(d),
                 b = c?.status === "success" ? c.data : void 0,
@@ -3908,7 +3913,7 @@ let id = {
                 C = lH({ guildId: d, widgetId: o.id, data: _ }),
                 E = (function (e) {
                     let { guildId: t, widgetId: l, data: n, enabled: i } = e,
-                        a = lP(l),
+                        a = lO(l),
                         r = lB(l);
                     return tz({
                         onHoverEnd: s.useCallback(
@@ -4019,14 +4024,14 @@ let id = {
         ViewHeaderTrailing: function (e) {
             let { widget: t, hydration: l, guildId: n, title: s } = e,
                 a = lB(t.id),
-                r = lP(t.id),
+                r = lO(t.id),
                 { data: d } = (0, nW.qL)(n, l?.status === "success" ? l.data : void 0);
             function o(e, l) {
                 if (e !== r) {
                     var i;
                     (lz({ guildId: n, data: d, view: e, isCompact: a, location: l }),
                         (i = t.id),
-                        (lU.getState().byWidgetId[i] ?? lG).view !== e && lO(i, { view: e, selectedTrackId: null }));
+                        (lU.getState().byWidgetId[i] ?? lG).view !== e && lP(i, { view: e, selectedTrackId: null }));
                 }
             }
             return l?.status === "success" && lS(l.data)
