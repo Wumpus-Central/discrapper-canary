@@ -332,30 +332,8 @@
     padding: 0
 }
 
-.premiumIcon_J_nCoJ {
-    margin-inline-end: 4px
-}
-
-.modalDescription_J_nCoJ {
-    margin: 0 20px 24px
-}
-
-.discoverMorePerks_J_nCoJ {
-    margin-inline-start: -34px
-}
-
 .modalContent_J_nCoJ {
     display: flex
-}
-
-.goToShopButton_J_nCoJ {
-    background: var(--custom-premium-colors-premium-gradient-tier-2-tri-color);
-    background-clip: padding-box
-}
-
-.newBadge_J_nCoJ {
-    align-items: center;
-    margin-inline-start: 4px
 }
 
 .spinner_J_nCoJ {
@@ -363,15 +341,4 @@
     margin: 8px
 }
 
-.nitroUpsellContainer_J_nCoJ {
-    align-items: center;
-    display: flex;
-    flex-direction: row;
-    margin-inline-end: auto
-}
-
-.nitroWheel_J_nCoJ {
-    margin-inline-end: 6px
-}
-
-/*# sourceMappingURL=225084.de505ff6cc7ea2fd.css.map*/
+/*# sourceMappingURL=225084.e5ccb38a864fb218.css.map*/
