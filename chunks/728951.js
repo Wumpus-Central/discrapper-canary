@@ -17514,12 +17514,7 @@ function hl() {
         ],
     });
 }
-var hi =
-        (((n = {}).DEFAULT = "default"),
-        (n.ORB_TAB = "orb_tab"),
-        (n.FRAMES = "frames"),
-        (n.FRAMES_PINNED = "frames_pinned"),
-        n),
+var hi = (((n = {}).DEFAULT = "default"), (n.ORB_TAB = "orb_tab"), n),
     hs = a(295811);
 function hr() {
     let e = (0, d.bG)([hs.A], () => hs.A.getShopHomeConfigOverride()),
