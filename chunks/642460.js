@@ -712,6 +712,9 @@ class eb {
                 max_audible_sources: e?.maxAudibleSources ?? null,
                 max_pinned_sources: e?.maxPinnedSources ?? null,
                 positioning_model_effective: e?.positioningModel ?? null,
+                mix_call_us_max: e?.mixCallUsMax ?? null,
+                mix_calls_over_10ms: e?.mixCallsOver10Ms ?? null,
+                mix_calls_over_100ms: e?.mixCallsOver100Ms ?? null,
             };
             for (let n of Object.keys(eC)) {
                 let i = eC[n],
