@@ -15,29 +15,29 @@ var i = n(477900),
     g = n(557722),
     A = n(413599),
     C = n(870570),
-    v = n(446868),
-    x = n(503698),
-    E = n.n(x),
+    E = n(446868),
+    v = n(503698),
+    x = n.n(v),
     _ = n(607399),
     b = n(43990),
     y = n(331322),
     T = n(534514),
-    S = n(834730),
-    I = n(241003),
-    j = n(975571),
-    N = n(652215),
+    I = n(834730),
+    S = n(241003),
+    N = n(975571),
+    j = n(652215),
     R = n(146587),
     O = n(690807);
-let M = j.A.getArticleURL(N.MVz.VERIFICATION_FAQ);
+let M = N.A.getArticleURL(j.MVz.VERIFICATION_FAQ);
 class P extends l.PureComponent {
-    static defaultProps = { types: [N.Fz7.CAPTCHA], onCaptchaVerify: N.tEg, onLogout: N.tEg };
+    static defaultProps = { types: [j.Fz7.CAPTCHA], onCaptchaVerify: j.tEg, onLogout: j.tEg };
     renderFields() {
         let { types: e, captchaKey: t, theme: n, onCaptchaVerify: l } = this.props;
         return (0, i.jsx)(i.Fragment, {
             children: e.map((e) =>
-                e === N.Fz7.CAPTCHA
-                    ? (0, i.jsx)(I.A, { onVerify: l, theme: n }, t)
-                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: v.A.getButtonTitle(e) }, e),
+                e === j.Fz7.CAPTCHA
+                    ? (0, i.jsx)(S.A, { onVerify: l, theme: n }, t)
+                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: E.A.getButtonTitle(e) }, e),
             ),
         });
     }
@@ -52,7 +52,7 @@ class P extends l.PureComponent {
                 (0, i.jsxs)(y.B, {
                     gap: 16,
                     fullWidth: !1,
-                    className: E()(O.kL, { [O.Fr]: _.Fr }),
+                    className: x()(O.kL, { [O.Fr]: _.Fr }),
                     align: "center",
                     direction: "vertical",
                     justify: "center",
@@ -75,7 +75,7 @@ class P extends l.PureComponent {
                                             variant: "heading-xl/medium",
                                             children: R.intl.string(R.t.Iz0kDg),
                                         }),
-                                        (0, i.jsx)(S.E, {
+                                        (0, i.jsx)(I.E, {
                                             variant: "body-md/normal",
                                             children: R.intl.format(R.t["0rqMV5"], { helpCenterURL: M }),
                                         }),
@@ -98,7 +98,7 @@ class P extends l.PureComponent {
                     direction: "vertical",
                     justify: "center",
                     children: [
-                        (0, i.jsx)(S.E, {
+                        (0, i.jsx)(I.E, {
                             variant: "body-sm/normal",
                             className: O.qr,
                             children: R.intl.string(R.t.qqYun3),
@@ -109,13 +109,13 @@ class P extends l.PureComponent {
                             direction: "horizontal",
                             justify: "center",
                             children: [
-                                (0, i.jsx)(S.E, {
+                                (0, i.jsx)(I.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
-                                    children: R.intl.format(R.t.WL51ZR, { supportURL: j.A.getSubmitRequestURL() }),
+                                    children: R.intl.format(R.t.WL51ZR, { supportURL: N.A.getSubmitRequestURL() }),
                                 }),
-                                (0, i.jsx)("div", { className: E()(O.qr, O.mf), children: "\u2022" }),
-                                (0, i.jsx)(S.E, {
+                                (0, i.jsx)("div", { className: x()(O.qr, O.mf), children: "\u2022" }),
+                                (0, i.jsx)(I.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
                                     children: R.intl.format(R.t.Hv7ztc, { logoutOnClick: this.props.onLogout }),
@@ -136,9 +136,9 @@ var k = n(87404),
     L = n(53516);
 function D() {
     let { action: e, theme: t } = (0, a.cf)([C.A, A.A], () => ({ action: C.A.getAction(), theme: A.A.theme })),
-        x = v.A.getVerificationTypes(e),
-        [E, _] = l.useState(0),
-        b = (0, m.Ay)(x);
+        v = E.A.getVerificationTypes(e),
+        [x, _] = l.useState(0),
+        b = (0, m.Ay)(v);
     function y() {
         ((0, d.Cw)(),
             (0, o.mM)(
@@ -156,10 +156,10 @@ function D() {
             {
                 type: r.ImpressionTypes.MODAL,
                 name: r.ImpressionNames.USER_ACTION_REQUIRED,
-                properties: { verification_type: x[0], verification_types: x },
+                properties: { verification_type: v[0], verification_types: v },
             },
             {},
-            [x.toString()],
+            [v.toString()],
         ),
         l.useEffect(
             () => (
@@ -171,8 +171,8 @@ function D() {
             [],
         ),
         l.useEffect(() => {
-            b?.[0] === N.Fz7.PHONE &&
-                x?.[0] === N.Fz7.EMAIL &&
+            b?.[0] === j.Fz7.PHONE &&
+                v?.[0] === j.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
@@ -186,13 +186,13 @@ function D() {
                     },
                     { modalKey: k.Pr, Layer: h.Ay, onCloseCallback: y },
                 );
-        }, [x, b]),
+        }, [v, b]),
         (0, i.jsx)(P, {
-            types: x,
-            captchaKey: E,
+            types: v,
+            captchaKey: x,
             onCaptchaVerify: function (e) {
                 s.Bo.post({
-                    url: N.Rsh.CAPTCHA,
+                    url: j.Rsh.CAPTCHA,
                     body: { captcha_key: e },
                     oldFormErrors: !0,
                     rejectWithError: !0,
@@ -202,7 +202,7 @@ function D() {
             },
             theme: t,
             onClick: (e) => {
-                e === N.Fz7.EMAIL_OR_PHONE || e === N.Fz7.EMAIL || e === N.Fz7.REVERIFY_EMAIL
+                e === j.Fz7.EMAIL_OR_PHONE || e === j.Fz7.EMAIL || e === j.Fz7.REVERIFY_EMAIL
                     ? y()
                     : (0, o.mM)(
                           async () => {

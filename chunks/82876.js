@@ -16,13 +16,13 @@ n(181658);
 var g = n(499785),
     A = n(652215);
 let C = a.createContext(null);
-function v() {
+function E() {
     let e = a.useContext(C);
     if (null == e) throw Error("useSafetyFlowTask must be used within a SafetyFlowTaskContext Provider");
     return e;
 }
-var x = n(713040),
-    E = n(146587),
+var v = n(713040),
+    x = n(146587),
     _ =
         (((i = {})[(i.REFRESH_APP = -1)] = "REFRESH_APP"),
         (i[(i.EMAIL_VERIFICATION = 3)] = "EMAIL_VERIFICATION"),
@@ -41,16 +41,16 @@ let b = {
     },
     y = new Set(Object.values(b)),
     T = new Set([10]),
-    S = new Set([11]);
-(E.intl.string(x.default["Qm6K/s"]),
-    E.intl.string(x.default["dSkE/A"]),
-    E.intl.string(x.default.dMMSA0),
-    E.intl.string(x.default.Z87TFb));
-var I = (((l = {}).Empty = "empty"), (l.VerificationCode = "verification_code"), l),
-    j = n(192308),
-    N = n(830215);
+    I = new Set([11]);
+(x.intl.string(v.default["Qm6K/s"]),
+    x.intl.string(v.default["dSkE/A"]),
+    x.intl.string(v.default.dMMSA0),
+    x.intl.string(v.default.Z87TFb));
+var S = (((l = {}).Empty = "empty"), (l.VerificationCode = "verification_code"), l),
+    N = n(192308),
+    j = n(830215);
 function R(e) {
-    ((0, j.s7)(), N.A.logout(e));
+    ((0, N.s7)(), j.A.logout(e));
 }
 var O = n(855986),
     M = n(155718),
@@ -115,7 +115,7 @@ function el() {
         variant: "body-md/normal",
         color: "text-subtle",
         className: ei.Q,
-        children: E.intl.format(x.default.ifObbX, {
+        children: x.intl.format(v.default.ifObbX, {
             handleAgeVerifyHook: () =>
                 P.A.showAgeVerificationGetStartedModal({ entryPoint: k.q1.PARENTAL_CONSENT_LOCKOUT }),
         }),
@@ -131,12 +131,12 @@ var er = n(191627),
     ed = n(486020),
     em = n(923531);
 let ef = () => ({
-    seconds: E.intl.string(x.default.M4NOO3),
-    minutes: x.default["9nem85"],
-    hours: x.default.sJjWRY,
-    yesterday: E.intl.string(x.default["7SxW32"]),
-    days: x.default.tVHevX,
-    date: x.default.q6jzya,
+    seconds: x.intl.string(v.default.M4NOO3),
+    minutes: v.default["9nem85"],
+    hours: v.default.sJjWRY,
+    yesterday: x.intl.string(v.default["7SxW32"]),
+    days: v.default.tVHevX,
+    date: v.default.q6jzya,
 });
 var ep = n(564382),
     eh = n(838131);
@@ -156,7 +156,7 @@ function eg(e) {
         h = f?.username ?? n.parent_username,
         g = h !== p,
         A = f?.avatar ?? n.parent_avatar,
-        { isConnected: C, isResolved: v } = (function (e) {
+        { isConnected: C, isResolved: E } = (function (e) {
             let t = (0, O.bG)([X.A], () => X.A.getLinkedUsers()[e]?.link_status),
                 [n, i] = a.useState(() =>
                     t === er.Ef.ACTIVE ? "connected" : null == t || t === er.Ef.PENDING ? null : "declined",
@@ -203,18 +203,18 @@ function eg(e) {
                     (0, r.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: _ }),
                 ],
             }),
-            v
+            E
                 ? (0, r.jsx)(d.E, {
                       variant: "body-sm/normal",
                       color: "text-muted",
-                      children: E.intl.string(C ? x.default.YQP5dE : x.default["2HvOvh"]),
+                      children: x.intl.string(C ? v.default.YQP5dE : v.default["2HvOvh"]),
                   })
                 : (0, r.jsxs)("div", {
                       className: eh.o1,
                       children: [
                           !i &&
                               (0, r.jsx)(eo.D, {
-                                  "aria-label": E.intl.formatToPlainString(ep.default.jc1Ip7, {
+                                  "aria-label": x.intl.formatToPlainString(ep.default.jc1Ip7, {
                                       name: n.parent_username,
                                   }),
                                   className: U()(eh.hP, eh.xG),
@@ -227,7 +227,7 @@ function eg(e) {
                                         }),
                               }),
                           (0, r.jsx)(eo.D, {
-                              "aria-label": E.intl.formatToPlainString(ep.default["4GtllP"], {
+                              "aria-label": x.intl.formatToPlainString(ep.default["4GtllP"], {
                                   name: n.parent_username,
                               }),
                               className: U()(eh.hP, eh.rr),
@@ -288,22 +288,22 @@ function eA(e) {
                     },
                     [m, h, u],
                 ),
-                [C, v] = a.useState(t),
-                [x, E] = a.useState(t),
+                [C, E] = a.useState(t),
+                [v, x] = a.useState(t),
                 [_, b] = a.useState(n);
             return (
                 n && !_
                     ? (b(!0),
-                      E(t),
-                      v((e) => {
+                      x(t),
+                      E((e) => {
                           let n = new Map();
                           for (let t of e) f.has(t.parent_id) && n.set(t.parent_id, t);
                           for (let e of t) n.set(e.parent_id, e);
                           return Array.from(n.values());
                       }))
-                    : t !== x &&
-                      (E(t),
-                      v((e) => {
+                    : t !== v &&
+                      (x(t),
+                      E((e) => {
                           let n = new Map(e.map((e) => [e.parent_id, e]));
                           for (let e of t) n.set(e.parent_id, e);
                           return Array.from(n.values());
@@ -323,7 +323,7 @@ function eA(e) {
             pendingRequests: t,
             linkedUsersProcessed: n,
             onActionError: () => {
-                (0, K.P0)({ text: E.intl.string(ep.default.Wu8BK2), variant: "critical" });
+                (0, K.P0)({ text: x.intl.string(ep.default.Wu8BK2), variant: "critical" });
             },
         });
     return 0 === i.length
@@ -348,35 +348,35 @@ function eA(e) {
           });
 }
 var eC = n(818348),
-    ev = n(703687);
-let ex = "https://support.discord.com/hc/articles/14155060633623";
-var eE = n(846330);
+    eE = n(703687);
+let ev = "https://support.discord.com/hc/articles/14155060633623";
+var ex = n(846330);
 let e_ = {
         refresh_app: (e) => {
             let { onSubmit: t, disabled: n } = e,
                 i = a.useCallback(async () => {
-                    (await t({ type: I.Empty }), window.location.reload());
+                    (await t({ type: S.Empty }), window.location.reload());
                 }, [t]);
             return (0, r.jsxs)("div", {
-                className: eE.kL,
+                className: ex.kL,
                 children: [
                     (0, r.jsx)(c.D, {
                         variant: "heading-lg/semibold",
-                        className: eE.DD,
-                        children: E.intl.string(x.default.v52itt),
+                        className: ex.DD,
+                        children: x.intl.string(v.default.v52itt),
                     }),
                     (0, r.jsx)(d.E, {
                         variant: "body-md/normal",
                         color: "text-muted",
-                        className: eE.h_,
-                        children: E.intl.string(x.default["5am8D3"]),
+                        className: ex.h_,
+                        children: x.intl.string(v.default["5am8D3"]),
                     }),
                     (0, r.jsx)(u.B, {
                         direction: "horizontal",
                         justify: "end",
                         children: (0, r.jsx)(m.$, {
                             variant: "primary",
-                            text: E.intl.string(x.default["GDsHl+"]),
+                            text: x.intl.string(v.default["GDsHl+"]),
                             onClick: i,
                             disabled: n,
                         }),
@@ -397,9 +397,9 @@ let e_ = {
                             n?.ageVerificationStatus === M.Tk.UNVERIFIED
                                 ? P.A.showAgeVerificationGetStartedModal({
                                       entryPoint: k.q1.SAFETY_FLOWS,
-                                      onClose: () => t({ type: I.Empty }),
+                                      onClose: () => t({ type: S.Empty }),
                                   })
-                                : t({ type: I.Empty });
+                                : t({ type: S.Empty });
                         },
                     },
                 ],
@@ -438,7 +438,7 @@ let e_ = {
                 }, [l]),
                 A = (0, et.VT)(),
                 C = (0, et.Du)(),
-                v = (0, O.bG)([X.A], () => X.A.getLinkedUsers()),
+                E = (0, O.bG)([X.A], () => X.A.getLinkedUsers()),
                 _ = (0, O.bG)([X.A], () => X.A.getAreLinkedUsersProcessed()),
                 b =
                     ((t = g.pending_requests),
@@ -461,17 +461,17 @@ let e_ = {
                         }
                         return l;
                     }, [_, n, i, t])),
-                y = _ ? Object.values(v).some((e) => null != e) : g.pending_requests.length > 0,
+                y = _ ? Object.values(E).some((e) => null != e) : g.pending_requests.length > 0,
                 T = _ ? A : g.pending_requests.length,
-                S = (0, O.bG)([X.A], () => X.A.getLinkCode()),
-                j = (0, O.bG)([X.A], () => X.A.getLinkCodeExpiresAt()),
-                N = S ?? g.link_code,
-                M = j ?? Date.parse(g.link_code_expires_at),
+                I = (0, O.bG)([X.A], () => X.A.getLinkCode()),
+                N = (0, O.bG)([X.A], () => X.A.getLinkCodeExpiresAt()),
+                j = I ?? g.link_code,
+                M = N ?? Date.parse(g.link_code_expires_at),
                 P = a.useCallback(async () => {
                     try {
-                        await o({ type: I.Empty });
+                        await o({ type: S.Empty });
                     } catch {
-                        (0, K.P0)({ text: E.intl.string(x.default["+QRSxc"]), variant: "critical" });
+                        (0, K.P0)({ text: x.intl.string(v.default["+QRSxc"]), variant: "critical" });
                     }
                 }, [o]),
                 [k, w] = a.useState(y);
@@ -483,27 +483,27 @@ let e_ = {
             (0, ee.A)(F);
             let B = !k || U,
                 V = B
-                    ? E.intl.format(x.default["6GaRTu"], { link: ex })
-                    : E.intl.format(x.default["Ke+kz5"], { pendingCount: T, link: ex });
+                    ? x.intl.format(v.default["6GaRTu"], { link: ev })
+                    : x.intl.format(v.default["Ke+kz5"], { pendingCount: T, link: ev });
             return (0, r.jsxs)(Y.d, {
                 transitionState: p,
                 onClose: eC.tE,
                 dismissable: !1,
                 size: "md",
-                "aria-label": E.intl.string(x.default.dMMSA0),
+                "aria-label": x.intl.string(v.default.dMMSA0),
                 children: [
                     U &&
                         (0, r.jsx)("div", {
-                            className: ev.g,
+                            className: eE.g,
                             children: (0, r.jsx)(m.$, {
                                 variant: "secondary",
                                 size: "sm",
                                 icon: q.ChevronSmallLeftIcon,
-                                text: E.intl.string(x.default.CLAQas),
+                                text: x.intl.string(v.default.CLAQas),
                                 onClick: () => G(!1),
                             }),
                         }),
-                    (0, r.jsx)(Q.rQ, { alignCenter: !0, title: E.intl.string(x.default.dMMSA0), subtitle: V }),
+                    (0, r.jsx)(Q.rQ, { alignCenter: !0, title: x.intl.string(v.default.dMMSA0), subtitle: V }),
                     (0, r.jsxs)(D.c, {
                         children: [
                             B &&
@@ -511,7 +511,7 @@ let e_ = {
                                     direction: "vertical",
                                     align: "center",
                                     gap: 16,
-                                    children: (0, r.jsx)(en.r, { linkCode: N, expiresAt: M, onRefresh: h }),
+                                    children: (0, r.jsx)(en.r, { linkCode: j, expiresAt: M, onRefresh: h }),
                                 }),
                             (0, r.jsx)("div", {
                                 hidden: B,
@@ -525,14 +525,14 @@ let e_ = {
                             k && !U
                                 ? [
                                       {
-                                          text: E.intl.string(x.default["RD76/V"]),
+                                          text: x.intl.string(v.default["RD76/V"]),
                                           variant: "secondary",
                                           onClick: function () {
                                               G(!0);
                                           },
                                       },
                                       {
-                                          text: E.intl.string(x.default.OaHZUf),
+                                          text: x.intl.string(v.default.OaHZUf),
                                           variant: "primary",
                                           onClick: P,
                                           disabled: !C || c,
@@ -544,8 +544,8 @@ let e_ = {
                     (0, r.jsx)(d.E, {
                         variant: "body-md/normal",
                         color: "text-subtle",
-                        className: ev.r,
-                        children: E.intl.format(x.default["0DHxym"], {
+                        className: eE.r,
+                        children: x.intl.format(v.default["0DHxym"], {
                             handleLogOut: () => R("safety_flows_parental_consent_connection"),
                         }),
                     }),
@@ -562,11 +562,11 @@ let e_ = {
                     );
                 }, []);
             return (0, r.jsx)(W, {
-                title: E.intl.string(x.default.Z87TFb),
+                title: x.intl.string(v.default.Z87TFb),
                 variant: "app_store_lockdown",
                 actions: [
                     {
-                        text: E.intl.string(x.default["6FXIU6"]),
+                        text: x.intl.string(v.default["6FXIU6"]),
                         variant: "primary",
                         icon: z.LinkExternalSmallIcon,
                         iconPosition: "end",
@@ -580,18 +580,18 @@ let e_ = {
                         (0, r.jsx)(d.E, {
                             variant: "body-md/normal",
                             color: "text-subtle",
-                            children: E.intl.string(x.default["1YhkP1"]),
+                            children: x.intl.string(v.default["1YhkP1"]),
                         }),
                         (0, r.jsxs)(u.B, {
                             children: [
                                 (0, r.jsx)(c.D, {
                                     variant: "body-md/normal",
-                                    children: E.intl.string(x.default.z1L5Wt),
+                                    children: x.intl.string(v.default.z1L5Wt),
                                 }),
                                 (0, r.jsx)(d.E, {
                                     variant: "body-md/normal",
                                     color: "text-subtle",
-                                    children: E.intl.string(x.default.BaI6L4),
+                                    children: x.intl.string(v.default.BaI6L4),
                                 }),
                             ],
                         }),
@@ -602,7 +602,7 @@ let e_ = {
     },
     eb = (e) => {
         let { onSubmit: t, disabled: n, transitionState: i } = e,
-            { task: l } = v(),
+            { task: l } = E(),
             a = e_[l.ui_component.component.type];
         return null == a
             ? null
@@ -618,18 +618,18 @@ let e_ = {
     };
 var ey = n(754302),
     eT = n(700265);
-let eS = {
-        [_.EMAIL_VERIFICATION]: E.intl.string(x.default.HC4IiR),
-        [_.REFRESH_APP]: E.intl.string(x.default.SzfxQ3),
-        [_.AGE_VERIFICATION]: E.intl.string(x.default["dSkE/A"]),
-        [_.PARENTAL_CONSENT_CONNECTION]: E.intl.string(x.default.dMMSA0),
-        [_.APP_STORE_PARENTAL_REVOCATION]: E.intl.string(x.default.Z87TFb),
+let eI = {
+        [_.EMAIL_VERIFICATION]: x.intl.string(v.default.HC4IiR),
+        [_.REFRESH_APP]: x.intl.string(v.default.SzfxQ3),
+        [_.AGE_VERIFICATION]: x.intl.string(v.default["dSkE/A"]),
+        [_.PARENTAL_CONSENT_CONNECTION]: x.intl.string(v.default.dMMSA0),
+        [_.APP_STORE_PARENTAL_REVOCATION]: x.intl.string(v.default.Z87TFb),
     },
-    eI = function () {
-        let { task: e } = v(),
+    eS = function () {
+        let { task: e } = E(),
             t = e.flow_context.tasks,
             n = t.findIndex((t) => t.task_type === e.task_type),
-            i = !S.has(e.task_type);
+            i = !I.has(e.task_type);
         return (0, r.jsxs)(u.B, {
             direction: "vertical",
             justify: "space-between",
@@ -643,7 +643,7 @@ let eS = {
                         (0, r.jsx)(c.D, {
                             variant: "display-md",
                             className: eT.D,
-                            children: E.intl.string(x.default["/OpRAP"]),
+                            children: x.intl.string(v.default["/OpRAP"]),
                         }),
                         i &&
                             (0, r.jsx)(u.B, {
@@ -654,7 +654,7 @@ let eS = {
                                     (0, r.jsx)(
                                         ey.B,
                                         {
-                                            title: eS[e.task_type] ?? "",
+                                            title: eI[e.task_type] ?? "",
                                             listType: "numbered",
                                             index: t,
                                             color: t === n ? "text-strong" : t < n ? "feedback-positive" : "text-muted",
@@ -669,13 +669,13 @@ let eS = {
                 (0, r.jsx)(d.E, {
                     variant: "body-md/normal",
                     color: "text-subtle",
-                    children: E.intl.format(x.default["0DHxym"], { handleLogOut: () => R("safety_flows_sidebar") }),
+                    children: x.intl.format(v.default["0DHxym"], { handleLogOut: () => R("safety_flows_sidebar") }),
                 }),
             ],
         });
     };
-var ej = n(450165);
-let eN = n(843020);
+var eN = n(450165);
+let ej = n(843020);
 function eR(e) {
     let { task: t, handleSubmit: n, disabled: i, transitionState: l } = e,
         [s, o] = a.useState(t),
@@ -686,17 +686,17 @@ function eR(e) {
     let c = T.has(s.task_type);
     return (0, r.jsxs)(C.Provider, {
         value: u,
-        children: [!c && (0, r.jsx)(eI, {}), (0, r.jsx)(eb, { onSubmit: n, disabled: i, transitionState: l })],
+        children: [!c && (0, r.jsx)(eS, {}), (0, r.jsx)(eb, { onSubmit: n, disabled: i, transitionState: l })],
     });
 }
 let eO = function (e) {
     let { transitionState: t, onClose: n } = e,
         [i, l] = a.useState(null),
-        [C, v] = a.useState(!0),
-        [S, I] = a.useState(null),
-        [j, N] = a.useState(!1),
+        [C, E] = a.useState(!0),
+        [I, S] = a.useState(null),
+        [N, j] = a.useState(!1),
         O = a.useCallback(async () => {
-            (v(!0), I(null));
+            (E(!0), S(null));
             try {
                 let e = await (async function () {
                     let e = await g.A.get({
@@ -717,15 +717,15 @@ let eO = function (e) {
                           flow_context: { tasks: [], flow_id: e.flow_context.flow_id },
                       });
             } catch {
-                I(E.intl.string(x.default["/f++3g"]));
+                S(x.intl.string(v.default["/f++3g"]));
             } finally {
-                v(!1);
+                E(!1);
             }
         }, [n]),
         M = a.useCallback(
             async (e) => {
                 if (null !== i) {
-                    N(!0);
+                    j(!0);
                     try {
                         let t = { task_id: i.task_id, flow_id: i.flow_context.flow_id, data: e };
                         (await (async function (e) {
@@ -741,9 +741,9 @@ let eO = function (e) {
                             O());
                     } catch (e) {
                         if (T.has(i.task_type)) throw e;
-                        I(E.intl.string(x.default["+QRSxc"]));
+                        S(x.intl.string(v.default["+QRSxc"]));
                     } finally {
-                        N(!1);
+                        j(!1);
                     }
                 }
             },
@@ -752,30 +752,30 @@ let eO = function (e) {
     (0, f.Ay)(() => {
         O();
     });
-    let P = null != i && null === S && T.has(i.task_type);
+    let P = null != i && null === I && T.has(i.task_type);
     return (0, r.jsxs)("div", {
-        className: ej.Tp,
+        className: eN.Tp,
         children: [
-            (0, r.jsx)("img", { className: ej.xX, src: eN, alt: "" }),
+            (0, r.jsx)("img", { className: eN.xX, src: ej, alt: "" }),
             P && null != i
-                ? (0, r.jsx)(eR, { task: i, handleSubmit: M, disabled: j, transitionState: t ?? s.ip.ENTERED })
+                ? (0, r.jsx)(eR, { task: i, handleSubmit: M, disabled: N, transitionState: t ?? s.ip.ENTERED })
                 : (0, r.jsx)("div", {
-                      className: ej.nA,
+                      className: eN.nA,
                       children: C
                           ? (0, r.jsx)(o.y, { type: o.y.Type.SPINNING_CIRCLE })
                           : (0, r.jsx)("div", {
-                                className: ej.kL,
+                                className: eN.kL,
                                 children: (0, r.jsxs)(u.B, {
                                     direction: "horizontal",
                                     justify: "start",
-                                    className: ej.rf,
+                                    className: eN.rf,
                                     children: [
-                                        null !== S &&
+                                        null !== I &&
                                             (0, r.jsxs)(u.B, {
                                                 direction: "vertical",
                                                 justify: "space-between",
                                                 align: "center",
-                                                className: ej.Nj,
+                                                className: eN.Nj,
                                                 padding: 16,
                                                 children: [
                                                     (0, r.jsxs)(u.B, {
@@ -784,12 +784,12 @@ let eO = function (e) {
                                                         children: [
                                                             (0, r.jsx)(c.D, {
                                                                 variant: "heading-xl/semibold",
-                                                                children: E.intl.string(E.t.c6kn6F),
+                                                                children: x.intl.string(x.t.c6kn6F),
                                                             }),
                                                             (0, r.jsx)(d.E, {
                                                                 variant: "body-md/normal",
                                                                 color: "text-muted",
-                                                                children: E.intl.string(E.t.ZUEGFn),
+                                                                children: x.intl.string(x.t.ZUEGFn),
                                                             }),
                                                         ],
                                                     }),
@@ -801,14 +801,14 @@ let eO = function (e) {
                                                             (0, r.jsx)(m.$, {
                                                                 fullWidth: !0,
                                                                 variant: "secondary",
-                                                                text: E.intl.string(E.t["2jxGer"]),
+                                                                text: x.intl.string(x.t["2jxGer"]),
                                                                 onClick: () => {
                                                                     R("safety_flows_modal");
                                                                 },
                                                             }),
                                                             (0, r.jsx)(m.$, {
                                                                 fullWidth: !0,
-                                                                text: E.intl.string(E.t["7NqTJn"]),
+                                                                text: x.intl.string(x.t["7NqTJn"]),
                                                                 onClick: () => {
                                                                     O();
                                                                 },
@@ -817,9 +817,9 @@ let eO = function (e) {
                                                     }),
                                                 ],
                                             }),
-                                        null === S &&
+                                        null === I &&
                                             null != i &&
-                                            (0, r.jsx)(eR, { task: i, handleSubmit: M, disabled: j }),
+                                            (0, r.jsx)(eR, { task: i, handleSubmit: M, disabled: N }),
                                     ],
                                 }),
                             }),

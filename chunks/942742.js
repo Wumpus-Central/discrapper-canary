@@ -11,8 +11,8 @@ var l = a(477900),
     A = a(834730),
     p = a(793574),
     m = a(688810),
-    g = a(660298),
-    f = a(587895),
+    f = a(660298),
+    g = a(587895),
     E = a(429913),
     I = a(403362);
 let L = {
@@ -54,7 +54,7 @@ let _ = {
         placeholder: (e) => ({ variant: "application-widget", applicationId: e.applicationId }),
         getAriaLabel: (e) =>
             x.intl.formatToPlainString(x.t.KfGahB, {
-                applicationName: f.A.getApplication(e.applicationId)?.name ?? "",
+                applicationName: g.A.getApplication(e.applicationId)?.name ?? "",
             }),
     },
     [s.x.CLIPS_GALLERY]: {
@@ -106,9 +106,9 @@ function U(e) {
     let { applicationId: t, size: a = "default" } = e,
         { trackUserProfileAction: n } = (0, D.NJ)(),
         r = (0, E.h)(t),
-        { hasAlreadyLinked: s, canStartAuthorization: c, startAuthorization: d, fetched: o } = (0, g.RD)(r),
+        { hasAlreadyLinked: s, canStartAuthorization: c, startAuthorization: d, fetched: o } = (0, f.RD)(r),
         { analyticsLocations: u } = (0, m.Ay)(p.A.USER_PROFILE_APPLICATION_WIDGET),
-        f = i.useCallback(() => {
+        g = i.useCallback(() => {
             c &&
                 (n({ action: "PRESS_APPLICATION_WIDGET_PLACEHOLDER_CONNECT", applicationId: t }),
                 d({ analyticsLocations: u }));
@@ -126,7 +126,7 @@ function U(e) {
                           ? s
                               ? x.intl.format(x.t.wiyuG9, { applicationName: r.name })
                               : c
-                                ? x.intl.format(x.t.RNWFOQ, { onConnect: f })
+                                ? x.intl.format(x.t.RNWFOQ, { onConnect: g })
                                 : x.intl.string(x.t["9TX4UT"])
                           : (0, l.jsx)("div", { className: O.bg }),
                   }),
@@ -195,13 +195,13 @@ function Y(e) {
 }
 var J = a(518477),
     $ = a(866680);
-let Z = { [s.x.APPLICATION]: { icon: (e) => f.A.getApplication(e.applicationId)?.getIconURL(16) } };
+let Z = { [s.x.APPLICATION]: { icon: (e) => g.A.getApplication(e.applicationId)?.getIconURL(16) } };
 function ee(e) {
     let {
             widget: t,
             onAddWidget: a,
             listItemProps: n,
-            size: f = "default",
+            size: g = "default",
             compact: L = !1,
             loading: P = !1,
             trackUserProfileEditAction: T,
@@ -209,11 +209,11 @@ function ee(e) {
             onSelect: C,
         } = e,
         { icon: G } = Z[t.type] ?? {},
-        S = "small" === f,
+        S = "small" === g,
         D = t.type === s.x.APPLICATION,
         O = D ? t.applicationId : void 0,
         k = (0, E.h)(O),
-        { hasAlreadyLinked: W, canStartAuthorization: F, startAuthorization: B } = (0, g.RD)(k),
+        { hasAlreadyLinked: W, canStartAuthorization: F, startAuthorization: B } = (0, f.RD)(k),
         V = null == C && D && !W && F,
         { analyticsLocations: M } = (0, m.Ay)(p.A.USER_PROFILE_APPLICATION_WIDGET),
         K = i.useCallback(() => {
@@ -268,7 +268,7 @@ function ee(e) {
                                     gameIds: e.applicationIds,
                                 });
                             case "application-widget":
-                                return (0, l.jsx)(w, { applicationId: e.applicationId, size: f });
+                                return (0, l.jsx)(w, { applicationId: e.applicationId, size: g });
                             case "clips-gallery":
                                 return (0, l.jsx)(Q, { className: $.l4, gridClassName: $.Qs });
                             default:
@@ -304,9 +304,9 @@ function ee(e) {
                 let e = h(t);
                 switch (e.variant) {
                     case "application-widget":
-                        return (0, l.jsx)(U, { applicationId: e.applicationId, size: f });
+                        return (0, l.jsx)(U, { applicationId: e.applicationId, size: g });
                     case "clips-gallery":
-                        return (0, l.jsx)(Y, { size: f });
+                        return (0, l.jsx)(Y, { size: g });
                     default:
                         return null;
                 }

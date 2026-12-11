@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => ex, aW: () => ev, rj: () => eS }), n(321073));
+(n.d(t, { Ay: () => ex, aW: () => ev, rj: () => eC }), n(321073));
 var i = n(477900),
     l = n(582128),
     a = n(503698),
@@ -27,8 +27,8 @@ var p = n(770178),
     N = n(587895),
     E = n(834730),
     y = n(291747),
-    C = n(866665),
-    S = n(101392),
+    S = n(866665),
+    C = n(101392),
     v = n(203982),
     x = n(960850),
     j = n(233531);
@@ -62,11 +62,11 @@ function G(e) {
             tabularNumbers: !0,
             children: [(0, i.jsx)(y.TimerIcon, { size: "xxs", color: "currentColor", className: j.Eq }), d],
         });
-    return (0, i.jsx)(C.m, { text: o, children: (0, i.jsx)("div", { className: j.ns, children: c }) });
+    return (0, i.jsx)(S.m, { text: o, children: (0, i.jsx)("div", { className: j.ns, children: c }) });
 }
 function T(e) {
     let { channel: t, isThreadCreation: n = !1 } = e,
-        l = (0, o.bG)([S.A], () => S.A.getSlowmodeCooldownGuess(t.id, n ? S.R.CreateThread : S.R.SendMessage)),
+        l = (0, o.bG)([C.A], () => C.A.getSlowmodeCooldownGuess(t.id, n ? C.R.CreateThread : C.R.SendMessage)),
         a = (0, x._i)(t),
         { rateLimitPerUser: s } = t;
     return (0, i.jsx)(G, { isEnabled: s > 0, rateLimitPerUser: s, isBypassSlowmode: a, slowmodeCooldownGuess: l });
@@ -299,7 +299,7 @@ function ey() {
         ],
     });
 }
-function eC(e) {
+function eS(e) {
     let {
             activityInviteEducationActivity: t,
             isFocused: n,
@@ -317,8 +317,8 @@ function eC(e) {
         [h, N] = l.useState(null),
         E = l.useMemo(() => (null != h ? [h.displayName] : a), [h, a]),
         y = h?.customTypingIndicator ?? r,
-        C = y?.config ?? null,
-        S = I && !__OVERLAY__,
+        S = y?.config ?? null,
+        C = I && !__OVERLAY__,
         { rateLimitPerUser: v } = o,
         x = l.useRef(null),
         j = l.useRef(null),
@@ -342,9 +342,9 @@ function eC(e) {
                     : e.length > 3
                       ? J.intl.format(J.t.Q8lUnE, {})
                       : "";
-        })(E, C),
+        })(E, S),
         O = 1 === E.length ? E[0] : null,
-        M = null == C && G && E.length > 0 && E.length <= 3 ? J.intl.format(J.t["qD/0qZ"], {}) : D,
+        M = null == S && G && E.length > 0 && E.length <= 3 ? J.intl.format(J.t["qD/0qZ"], {}) : D,
         w = E.length > 0 || v > 0 || f,
         L = !w && null != t,
         k = null;
@@ -353,8 +353,8 @@ function eC(e) {
             children: [
                 E.length > 0 &&
                     !1 !== m &&
-                    (null != C && (0, _.zM)(C.emojis)
-                        ? (0, i.jsx)(b.A, { config: C, className: eh.n6 })
+                    (null != S && (0, _.zM)(S.emojis)
+                        ? (0, i.jsx)(b.A, { config: S, className: eh.n6 })
                         : A
                           ? (0, i.jsx)(ey, {})
                           : (0, i.jsx)(c.n, { className: eh.gO, dotRadius: 3.5, themed: !0 })),
@@ -371,7 +371,7 @@ function eC(e) {
                           className: eh.y5,
                           ref: x,
                           children: [
-                              S && null != y && null != O
+                              C && null != y && null != O
                                   ? (0, i.jsx)(et, {
                                         channel: o,
                                         customTypingIndicator: y,
@@ -399,7 +399,7 @@ function eC(e) {
         children: [k, (0, i.jsx)("span", { className: eh.y4, "aria-live": "polite", "aria-atomic": !0, children: D })],
     });
 }
-function eS(e) {
+function eC(e) {
     let t = (0, o.bG)([el.A], () => el.A.getTypingUsers(e.id)),
         n = (0, o.bG)([K.default], () => K.default.getCurrentUser());
     return (0, R._w)() && null != n
@@ -465,7 +465,7 @@ function ex(e) {
         r,
         c,
         { channel: g, isThreadCreation: A = !1, ...p } = e,
-        h = eS(g),
+        h = eC(g),
         N =
             ((t = ea.useConfig({ location: "TypingUsers" })),
             (n = (0, R._w)()),
@@ -511,5 +511,5 @@ function ex(e) {
             channel: g,
             isThreadCreation: A,
         };
-    return (0, i.jsx)(eC, { ...y, shouldShowLegacyGameInviteCreationBanner: E });
+    return (0, i.jsx)(eS, { ...y, shouldShowLegacyGameInviteCreationBanner: E });
 }

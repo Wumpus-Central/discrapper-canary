@@ -81,14 +81,14 @@ n.d(
                 { isTruncated: A, ExpandableTextContainer: x } = (0, _.e)(),
                 E = (n?.description?.trim().length ?? 0) > 0,
                 [C, R] = l.useState(1),
-                M = (0, m.A)("(max-width: 1439px)"),
-                { selectedTab: L, isPhantomPreview: P } = (0, j.k)(),
-                O = L === N.B.GUILD_PRODUCTS_PREVIEW ? b.intl.string(b.t["LvXy/H"]) : b.intl.string(b.t.XyqKh8),
+                L = (0, m.A)("(max-width: 1439px)"),
+                { selectedTab: M, isPhantomPreview: P } = (0, j.k)(),
+                O = M === N.B.GUILD_PRODUCTS_PREVIEW ? b.intl.string(b.t["LvXy/H"]) : b.intl.string(b.t.XyqKh8),
                 D = E
                     ? (0, i.jsxs)(i.Fragment, {
                           children: [
                               (0, i.jsx)(x, {
-                                  lineClamp: M || 2 === C ? 2 : 3,
+                                  lineClamp: L || 2 === C ? 2 : 3,
                                   children: (0, i.jsx)(d.E, {
                                       variant: "body-sm/normal",
                                       color: "text-default",

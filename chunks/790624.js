@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     AS: "item_hNQR4j",
     dM: "unreadPill_hNQR4j",
     nM: "row_hNQR4j",

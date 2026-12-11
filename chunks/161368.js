@@ -12,8 +12,8 @@ var r = n(855986),
     h = n(535229),
     g = n(526162),
     m = n(603880),
-    f = n(793943),
-    x = n(915089),
+    x = n(793943),
+    f = n(915089),
     v = n(506988),
     A = n(830543),
     y = n(332560),
@@ -36,7 +36,7 @@ function P(e) {
         D = w === C.S9.HIDDEN,
         B = w === C.S9.LOCKED,
         O = "settings" === t,
-        L = (0, x.GV)(),
+        L = (0, f.GV)(),
         { ref: F, ...G } = (0, i._u)({ orientation: "horizontal", labelledBy: L });
     return ((0, y.UF)(v.uF.APP_ICON_SETTINGS, y.rl.APP_ICON_PICKER, !D), D)
         ? null
@@ -75,7 +75,7 @@ function P(e) {
                           isSelected: R,
                           onSelect: function () {
                               B
-                                  ? ((0, h.C)(d.aS.HEXAGON), O && ((0, f.nf)(f.HP.APP_ICON), (0, A.default)()))
+                                  ? ((0, h.C)(d.aS.HEXAGON), O && ((0, x.nf)(x.HP.APP_ICON), (0, A.default)()))
                                   : (async function () {
                                         !1 ===
                                             (await (async function () {

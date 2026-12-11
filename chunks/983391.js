@@ -57,8 +57,8 @@ let p = {
     ],
     E = [a.gm.PURRING, a.gm.CHIRPING, a.gm.KEYSMASHING, a.gm.THINKING, a.gm.SQUEAKING],
     y = [...N, ...E],
-    C = [a.pR.PULSE, a.pR.RING, a.pR.WAVE];
-function S(e) {
+    S = [a.pR.PULSE, a.pR.RING, a.pR.WAVE];
+function C(e) {
     return e ? y : N;
 }
 n.d(
@@ -75,7 +75,7 @@ n.d(
             return p[e] ?? p[a.gm.UNSPECIFIED];
         },
         H5: function () {
-            return C[Math.floor(Math.random() * C.length)];
+            return S[Math.floor(Math.random() * S.length)];
         },
         SB: function () {
             return [
@@ -99,12 +99,12 @@ n.d(
                 ),
             ];
         },
-        Y7: S,
+        Y7: C,
         _w: function () {
             return (0, l.bG)([s.Ay], () => s.Ay.get("preview_own_typing_indicator"));
         },
         bX: function (e) {
-            let t = S(e);
+            let t = C(e);
             return t[Math.floor(Math.random() * t.length)];
         },
         uc: function (e) {

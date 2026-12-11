@@ -23,9 +23,9 @@ function m(e) {
             onMouseEnter: g,
             onMouseLeave: A,
             "aria-label": C,
-            "aria-checked": v,
-            role: x,
-            plated: E,
+            "aria-checked": E,
+            role: v,
+            plated: x,
             ref: _,
         } = e,
         b =
@@ -41,7 +41,7 @@ function m(e) {
         disabled: o,
         innerClassName: f,
         wrapperClassName: r()(d.x6, p),
-        className: r()(d.x6, p, { [d.Xr]: h, [d.r9]: o, [d.Sn]: !o, [d.ZQ]: E, [d.OH]: h && E }),
+        className: r()(d.x6, p, { [d.Xr]: h, [d.r9]: o, [d.Sn]: !o, [d.ZQ]: x, [d.OH]: h && x }),
         onClick: (e) => {
             null != l && l(e);
         },
@@ -49,8 +49,8 @@ function m(e) {
         onMouseEnter: g,
         onMouseLeave: A,
         onContextMenu: n,
-        role: x,
-        "aria-checked": v,
+        role: v,
+        "aria-checked": E,
         focusProps: { offset: { left: -1, top: -1, right: 1, bottom: 1 } },
         children: [
             null != t ? (0, i.jsx)(c.Ay, { width: 20, height: 20, mask: c.Ay.Masks.PANEL_BUTTON, children: b }) : b,

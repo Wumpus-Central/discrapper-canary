@@ -11,8 +11,8 @@ n.d(
             let n = Date.parse(e);
             if (Number.isNaN(n)) return null;
             let r = new Date(n),
-                i = `${l(r.getHours(), 2)}:${l(r.getMinutes(), 2)}:${l(r.getSeconds(), 2)}`;
-            return "millis" === t ? `${i}.${l(r.getMilliseconds(), 3)}` : i;
+                a = `${l(r.getHours(), 2)}:${l(r.getMinutes(), 2)}:${l(r.getSeconds(), 2)}`;
+            return "millis" === t ? `${a}.${l(r.getMilliseconds(), 3)}` : a;
         },
     },
 );

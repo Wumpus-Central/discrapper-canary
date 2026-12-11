@@ -10,8 +10,8 @@ var l = n(477900),
     h = n(653523),
     g = n(350972),
     m = n(677056),
-    f = n(236814),
-    x = n(652215),
+    x = n(236814),
+    f = n(652215),
     v = n(146587),
     A = n(997328);
 function y(e) {
@@ -26,7 +26,7 @@ function y(e) {
             locked: j = !1,
             disabled: S = !1,
         } = e,
-        [N, E] = r.useState((0, f.gG)(t).name),
+        [N, E] = r.useState((0, x.gG)(t).name),
         b = t === g.Ic.PIRATE;
     return (0, l.jsx)(c.m, {
         text: N,
@@ -52,7 +52,7 @@ function y(e) {
                     "aria-disabled": S,
                     tabIndex: y ?? (m ? 0 : -1),
                     className: s()(A.Ni, { [A.wH]: m }, n),
-                    onClick: m ? x.tEg : () => a?.(t),
+                    onClick: m ? f.tEg : () => a?.(t),
                     children: p,
                 }),
                 m && (0, l.jsx)(h.H$, {}),
@@ -71,7 +71,7 @@ n.d(
     {
         A: function (e) {
             let {
-                    size: t = f.N8.SIZE_60,
+                    size: t = x.N8.SIZE_60,
                     icon: n,
                     isSelected: i,
                     disabled: s,

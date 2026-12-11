@@ -1,7 +1,7 @@
 var l = n(582128),
     r = n(886540),
-    i = n(258576),
-    a = n(146587);
+    a = n(258576),
+    i = n(146587);
 let s = new Set();
 function u(e, t) {
     return { cardId: e, status: "pending" === t ? null : t };
@@ -24,7 +24,7 @@ n.d(
                         c ||
                         (function (e) {
                             let t = e.content.trim();
-                            return t === a.intl.string(i.default.UGqnoV) || t === a.intl.string(i.default.sMQt5O);
+                            return t === i.intl.string(a.default.UGqnoV) || t === i.intl.string(a.default.sMQt5O);
                         })(d);
                     continue;
                 }

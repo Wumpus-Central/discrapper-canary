@@ -1,10 +1,10 @@
-e.d(
-    l,
+l.d(
+    e,
     {},
     {
-        Z: function (n, l) {
-            let e = l.trim().toLocaleLowerCase();
-            return "" === e ? n : n.filter((n) => n.name.toLocaleLowerCase().includes(e));
+        Z: function (n, e) {
+            let l = e.trim().toLocaleLowerCase();
+            return "" === l ? n : n.filter((n) => n.name.toLocaleLowerCase().includes(l));
         },
     },
 );

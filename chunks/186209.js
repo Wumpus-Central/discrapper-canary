@@ -1,53 +1,53 @@
-var a = r(477900),
-    n = r(582128),
-    s = r(43990),
-    l = r(646514),
-    i = r(834730),
-    o = r(917267),
-    c = r(258576),
-    d = r(146587),
-    u = r(958539);
+var r = a(477900),
+    n = a(582128),
+    l = a(43990),
+    s = a(646514),
+    i = a(834730),
+    o = a(917267),
+    c = a(258576),
+    d = a(146587),
+    u = a(958539);
 let m = n.memo(function (t) {
-        let { inspiration: e, onCopyPrompt: r } = t,
+        let { inspiration: e, onCopyPrompt: a } = t,
             n = o.z[e.category];
-        return (0, a.jsxs)("li", {
+        return (0, r.jsxs)("li", {
             className: u.Nr,
             children: [
-                (0, a.jsxs)("div", {
+                (0, r.jsxs)("div", {
                     className: u.xn,
                     children: [
-                        (0, a.jsx)("img", { className: u.q_, src: e.image, alt: "" }),
-                        null != r
-                            ? (0, a.jsx)("div", {
+                        (0, r.jsx)("img", { className: u.q_, src: e.image, alt: "" }),
+                        null != a
+                            ? (0, r.jsx)("div", {
                                   className: u.o1,
-                                  children: (0, a.jsx)(s.$, {
+                                  children: (0, r.jsx)(l.$, {
                                       variant: "primary",
                                       size: "sm",
                                       text: d.intl.string(c.default["6CQjTy"]),
-                                      onClick: () => r(e.fullPrompt),
+                                      onClick: () => a(e.fullPrompt),
                                   }),
                               })
                             : null,
                     ],
                 }),
-                (0, a.jsxs)("div", {
+                (0, r.jsxs)("div", {
                     className: u.Qs,
                     children: [
-                        (0, a.jsx)("div", {
+                        (0, r.jsx)("div", {
                             className: u.Kk,
                             "aria-hidden": !0,
-                            children: (0, a.jsx)(n, { size: "sm", color: l.A.colors.ICON_STRONG }),
+                            children: (0, r.jsx)(n, { size: "sm", color: s.A.colors.ICON_STRONG }),
                         }),
-                        (0, a.jsxs)("div", {
+                        (0, r.jsxs)("div", {
                             className: u.rf,
                             children: [
-                                (0, a.jsx)(i.E, {
+                                (0, r.jsx)(i.E, {
                                     variant: "body-sm/medium",
                                     color: "text-default",
                                     lineClamp: 1,
                                     children: e.name,
                                 }),
-                                (0, a.jsx)(i.E, {
+                                (0, r.jsx)(i.E, {
                                     variant: "body-xs/normal",
                                     color: "text-subtle",
                                     lineClamp: 2,
@@ -61,10 +61,10 @@ let m = n.memo(function (t) {
         });
     }),
     h = n.memo(function (t) {
-        let { inspirations: e, onCopyPrompt: r } = t;
-        return (0, a.jsx)("ul", {
+        let { inspirations: e, onCopyPrompt: a } = t;
+        return (0, r.jsx)("ul", {
             className: u.Vg,
-            children: e.map((t) => (0, a.jsx)(m, { inspiration: t, onCopyPrompt: r }, t.id)),
+            children: e.map((t) => (0, r.jsx)(m, { inspiration: t, onCopyPrompt: a }, t.id)),
         });
     });
-r.d(e, {}, { A: h });
+a.d(e, {}, { A: h });

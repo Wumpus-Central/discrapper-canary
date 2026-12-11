@@ -3,8 +3,8 @@ var r = n(477900),
     l = n(582128),
     a = n(834730),
     i = n(289873),
-    o = n(285796),
-    s = n(666476),
+    s = n(285796),
+    o = n(666476),
     u = n(287111),
     c = n(922329),
     d = n(466280),
@@ -31,7 +31,7 @@ function h(e, t, n, r) {
                         },
                     };
                 case "fits": {
-                    let l = s.XB.has(t) ? URL.createObjectURL(e) : void 0;
+                    let l = o.XB.has(t) ? URL.createObjectURL(e) : void 0;
                     return { draft: { ...n, status: "uploading", previewUrl: l }, upload: () => r(e) };
                 }
             }
@@ -46,14 +46,14 @@ n.d(
             let { projectId: t, surface: n, onUploadFile: r } = e,
                 a = (0, u.G)(t, n),
                 i = l.useCallback((e) => h(t, n, e, r), [t, n, r]),
-                o = (0, d.sm)(i),
-                s = l.useCallback((e) => (0, u.XR)(t, n, e), [t, n]),
+                s = (0, d.sm)(i),
+                o = l.useCallback((e) => (0, u.XR)(t, n, e), [t, n]),
                 c = l.useCallback(() => (0, u.lc)(t, n), [t, n]);
             return {
                 drafts: a,
                 addFiles: i,
-                pasteFiles: o,
-                removeDraft: s,
+                pasteFiles: s,
+                removeDraft: o,
                 settled: a.every((e) => "ready" === e.status),
                 takeRefs: c,
             };
@@ -80,7 +80,7 @@ n.d(
                         className: p.o1,
                         onClick: () => n(t.localId),
                         "aria-label": m.intl.string(f.default.Slam9g),
-                        children: (0, r.jsx)(o.CircleXIcon, { size: "xs", color: "currentColor" }),
+                        children: (0, r.jsx)(s.CircleXIcon, { size: "xs", color: "currentColor" }),
                     }),
                 ],
             });

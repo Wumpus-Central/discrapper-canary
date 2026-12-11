@@ -1,1 +1,1 @@
-a.exports = { i: "wrapper_xGgKlk", q: "shine_xGgKlk" };
+e.exports = { i: "wrapper_xGgKlk", q: "shine_xGgKlk" };

@@ -16,7 +16,7 @@ var r = n(73153),
     E = n(855859),
     m = n(869018);
 let T = new Map();
-function S(e, t) {
+function C(e, t) {
     let n = T.get(e);
     null != n && (T.delete(e), clearTimeout(n.timeout), n.resolve(t));
 }
@@ -175,22 +175,22 @@ n.d(
             let t = (0, o.KY)(e);
             return null == t
                 ? Promise.resolve(null)
-                : (S(e, null),
+                : (C(e, null),
                   new Promise((n) => {
                       let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                          l = setTimeout(() => S(e, null), 45e3);
+                          l = setTimeout(() => C(e, null), 45e3);
                       T.set(e, { nonce: r, resolve: n, timeout: l });
                       try {
                           t.sendCaptureCover(r);
                       } catch {
-                          S(e, null);
+                          C(e, null);
                       }
                   }));
         },
         uk: {
             cover_capture(e, t) {
                 let { projectId: n } = t;
-                T.get(n)?.nonce === e.nonce && S(n, e.ok ? (e.screenshot_id ?? null) : null);
+                T.get(n)?.nonce === e.nonce && C(n, e.ok ? (e.screenshot_id ?? null) : null);
             },
             preview_app_published(e, t) {
                 let { projectId: n } = t,

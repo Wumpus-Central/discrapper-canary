@@ -1,13 +1,13 @@
-n.d(t, { Ft: () => o, R9: () => s, XV: () => c, th: () => u, sm: () => d });
+n.d(t, { Ft: () => s, R9: () => o, XV: () => c, th: () => u, sm: () => d });
 var r = n(582128),
     l = n(666476);
 (n(323874), n(14289), n(35956));
 var a = n(258576),
     i = n(146587);
-function o(e) {
+function s(e) {
     return "" === e.type ? "application/octet-stream" : e.type;
 }
-function s(e, t) {
+function o(e, t) {
     return (0, l.Oq)(e.size, t)
         ? "fits"
         : "image/png" === t && e.size <= l.km && "u" > typeof Worker && "u" > typeof OffscreenCanvas

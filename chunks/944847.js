@@ -1,1 +1,1 @@
-e.exports = {};
+d.exports = {};

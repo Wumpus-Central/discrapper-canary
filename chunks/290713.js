@@ -107,7 +107,7 @@ function H(e) {
 function R(e) {
     return e;
 }
-function G(e) {
+function K(e) {
     let {
             def: l,
             heading: t,
@@ -168,7 +168,7 @@ function G(e) {
         ],
     });
 }
-var K = t(183265);
+var G = t(183265);
 let W = { values: {}, secrets: {} };
 function Z(e) {
     let {
@@ -356,7 +356,7 @@ function Z(e) {
             return (0, n.jsxs)(
                 "div",
                 {
-                    className: null == l ? K._6 : K.qs,
+                    className: null == l ? G._6 : G.qs,
                     children: [
                         l,
                         !0 === e.multiple
@@ -391,7 +391,7 @@ function Z(e) {
             ? (0, n.jsxs)(
                   "div",
                   {
-                      className: K._6,
+                      className: G._6,
                       children: [
                           (0, n.jsx)(u.S, {
                               label: e.label,
@@ -413,7 +413,7 @@ function Z(e) {
               )
             : "game" === e.type
               ? (0, n.jsx)(
-                    G,
+                    K,
                     {
                         def: e,
                         heading: l,
@@ -464,7 +464,7 @@ function Z(e) {
             return (0, n.jsxs)(
                 "div",
                 {
-                    className: K.qs,
+                    className: G.qs,
                     children: [
                         (0, n.jsx)(k.A, { fieldId: l, label: e.label, help: e.hint, optional: !r }),
                         !0 === e.multiline
@@ -509,7 +509,7 @@ function Z(e) {
             : (0, n.jsxs)(
                   "div",
                   {
-                      className: K._6,
+                      className: G._6,
                       children: [
                           (0, n.jsx)(d.k, {
                               label: e.label,
@@ -556,10 +556,10 @@ function Z(e) {
             ? (0, n.jsxs)(
                   "div",
                   {
-                      className: K.tx,
+                      className: G.tx,
                       children: [
                           (0, n.jsxs)("div", {
-                              className: K.DE,
+                              className: G.DE,
                               children: [
                                   (0, n.jsx)(c.E, { variant: "body-sm/medium", color: "text-default", children: l }),
                                   (0, n.jsx)(c.E, {
@@ -589,7 +589,7 @@ function Z(e) {
             : (0, n.jsxs)(
                   "div",
                   {
-                      className: K._6,
+                      className: G._6,
                       children: [
                           (0, n.jsx)(d.k, {
                               label: l,
@@ -623,13 +623,13 @@ function Z(e) {
         ez = null == eU ? void 0 : eS(eU),
         eD = null != eU && null != ez ? (0, _.hI)(eU.label, ez) : null == eA ? null : (0, _.xM)(eA),
         eF = (0, n.jsxs)("div", {
-            className: ej ? K.kP : K.Ek,
+            className: ej ? G.kP : G.Ek,
             children: [
                 null != p && "" !== p
                     ? (0, n.jsx)(A.A, { text: p, variant: "body-sm/normal", color: "text-default", shortLinks: ej })
                     : null,
                 null == U
-                    ? (0, n.jsx)("div", { className: K.kZ, children: (0, n.jsx)(m.y, {}) })
+                    ? (0, n.jsx)("div", { className: G.kZ, children: (0, n.jsx)(m.y, {}) })
                     : 0 === eg.length && 0 === ev.length
                       ? (0, n.jsx)(c.E, {
                             variant: "body-sm/normal",
@@ -650,11 +650,11 @@ function Z(e) {
                                     : null,
                                 ey.sectioned
                                     ? (0, n.jsxs)("section", {
-                                          className: K.$w,
+                                          className: G.$w,
                                           "aria-labelledby": es,
                                           children: [
                                               (0, n.jsxs)("div", {
-                                                  className: K.uT,
+                                                  className: G.uT,
                                                   children: [
                                                       (0, n.jsx)(h.D, {
                                                           variant: "heading-sm/semibold",
@@ -672,7 +672,7 @@ function Z(e) {
                                           ],
                                       })
                                     : ey.valueKeys.length > 0
-                                      ? (0, n.jsx)("div", { className: K.$w, children: ey.valueKeys.map(e$) })
+                                      ? (0, n.jsx)("div", { className: G.$w, children: ey.valueKeys.map(e$) })
                                       : null,
                             ],
                         })
@@ -680,7 +680,7 @@ function Z(e) {
             ],
         }),
         eH = (0, n.jsxs)("div", {
-            className: K.Ek,
+            className: G.Ek,
             children: [
                 (0, n.jsx)(c.E, {
                     variant: "body-xs/normal",
@@ -737,7 +737,7 @@ function B(e) {
             clearable: !0,
         };
     return (0, n.jsxs)("div", {
-        className: null == t ? K._6 : K.qs,
+        className: null == t ? G._6 : G.qs,
         children: [
             t,
             !0 === l.multiple

@@ -1,4 +1,4 @@
-n.d(t, { A: () => A });
+n.d(t, { A: () => y });
 var r = n(855986),
     l = n(73153),
     s = n(242779);
@@ -17,7 +17,7 @@ let i = { pending: !1, info: null, error: null, observedAt: null },
     E = new Map(),
     m = new Map(),
     T = new Map();
-class S extends r.Ay.Store {
+class C extends r.Ay.Store {
     getStatus(e) {
         return d.get(e) ?? null;
     }
@@ -55,14 +55,14 @@ class S extends r.Ay.Store {
         return T.get(e)?.find((e) => e.id === t) ?? null;
     }
 }
-function C(e, t, n) {
+function S(e, t, n) {
     let r = h.get(e);
     r?.phase === "restarting" &&
         null != t &&
         t !== r.instanceSince &&
         h.set(e, { phase: "restarted", instanceSince: t, observedAt: n });
 }
-let A = new S(l.h, {
+let y = new C(l.h, {
     LOGOUT: function () {
         if (
             0 === d.size &&
@@ -184,7 +184,7 @@ let A = new S(l.h, {
                 ? { pending: !1, info: n, error: null, observedAt: s }
                 : { ...a, pending: !1, error: r ?? "No answer", observedAt: s },
         ),
-            C(t, l, s));
+            S(t, l, s));
     },
     CONJURE_DEBUG_INSTANCE_POLL_REQUESTED: function (e) {
         let { projectId: t, requestedAt: n } = e;
@@ -192,7 +192,7 @@ let A = new S(l.h, {
     },
     CONJURE_DEBUG_INSTANCE_SEEN: function (e) {
         let { projectId: t, instanceSince: n, observedAt: r } = e;
-        (f.delete(t), C(t, n, r));
+        (f.delete(t), S(t, n, r));
     },
     CONJURE_RESTART_AGENT_REQUESTED: function (e) {
         let { projectId: t } = e;

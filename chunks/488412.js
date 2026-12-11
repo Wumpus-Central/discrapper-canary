@@ -1,17 +1,17 @@
 n(321073);
 var l = n(697361),
     r = n(667931),
-    i = n(691401);
-function a(e) {
+    a = n(691401);
+function i(e) {
     var t;
-    return (t = (0, i.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
+    return (t = (0, a.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
 }
 function s(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "span";
     return `${e} ${t}${1 === e ? "" : "s"}`;
 }
 function u(e) {
-    return a(e.count > 1 ? e.totalMs : e.end - e.start);
+    return i(e.count > 1 ? e.totalMs : e.end - e.start);
 }
 let o = ["Arguments", "Result", "Usage", "Details"];
 function c(e, t) {
@@ -25,7 +25,7 @@ n.d(
     {},
     {
         $Q: function (e) {
-            return 0 === e ? "0" : a(e);
+            return 0 === e ? "0" : i(e);
         },
         LK: function (e) {
             let t = (0, r.bM)(e)?.end;
@@ -42,7 +42,7 @@ n.d(
                 .join(" \xb7 ");
         },
         UK: d,
-        Zy: a,
+        Zy: i,
         _y: function (e) {
             if (e < 1e3) return String(e);
             if (e >= 1e6) return `${(e / 1e6).toFixed(1)}M`;
@@ -50,21 +50,21 @@ n.d(
             return `${t < 10 ? t.toFixed(1) : Math.round(t)}k`;
         },
         n2: function (e) {
-            return e.marker ? `at ${a(e.start)}` : u(e);
+            return e.marker ? `at ${i(e.start)}` : u(e);
         },
         oX: function (e) {
             return s(e.count, "smaller span");
         },
         qL: function (e) {
-            let t = [c("Start", `+${a(e.start)}`)];
+            let t = [c("Start", `+${i(e.start)}`)];
             (e.marker || t.push(c("Duration", u(e))),
                 e.count > 1
                     ? t.push(
                           c("Calls", String(e.count)),
-                          c("Longest call", a(e.maxMs)),
-                          c("Spread over", a(e.end - e.start)),
+                          c("Longest call", i(e.maxMs)),
+                          c("Spread over", i(e.end - e.start)),
                       )
-                    : e.children.length > 0 && t.push(c("Self time", a(e.selfMs))));
+                    : e.children.length > 0 && t.push(c("Self time", i(e.selfMs))));
             let n = e.span.waits_on;
             null != n && t.push(c("Waited on", `${n.span_name} in ${n.trace_name}`));
             let l = [
@@ -76,18 +76,18 @@ n.d(
                 null != e.span.error && t.push(c("Error", e.span.error)));
             let r = new Map();
             for (let [t, n] of Object.entries({ ...e.span.attrs, ...(1 === e.count ? e.span.details : null) })) {
-                var i, s;
+                var a, s;
                 let l =
-                        ((i = e),
+                        ((a = e),
                         "args" === (s = t) || s.startsWith("arg ")
                             ? "Arguments"
                             : "result" === s || "result_chars" === s
                               ? "Result"
-                              : "model" === i.service
+                              : "model" === a.service
                                 ? "Usage"
                                 : "Details"),
-                    a = "cost_usd" === t ? d(Number(n)) : String(n);
-                r.set(l, [...(r.get(l) ?? []), c(t.replace(/_/g, " "), a)]);
+                    i = "cost_usd" === t ? d(Number(n)) : String(n);
+                r.set(l, [...(r.get(l) ?? []), c(t.replace(/_/g, " "), i)]);
             }
             return [
                 { title: null, rows: t },
@@ -99,7 +99,7 @@ n.d(
         },
         qO: function (e, t) {
             let n = e.categories.find((e) => e.category === t)?.ms ?? 0;
-            return 0 === n || 0 === e.busyMs ? null : `${Math.round((n / e.busyMs) * 100)}% \xb7 ${a(n)}`;
+            return 0 === n || 0 === e.busyMs ? null : `${Math.round((n / e.busyMs) * 100)}% \xb7 ${i(n)}`;
         },
         xo: s,
     },

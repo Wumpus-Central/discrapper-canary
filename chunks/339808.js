@@ -1,4 +1,4 @@
-n.d(t, { i: () => L, A: () => P });
+n.d(t, { i: () => M, A: () => P });
 var i = n(477900),
     l = n(582128),
     s = n(503698),
@@ -56,7 +56,7 @@ function S() {
 }
 var k = n(818348),
     R = n(402805);
-function M(e) {
+function L(e) {
     let {
         showEditProduct: t,
         showUnpublishProduct: n,
@@ -141,7 +141,7 @@ function M(e) {
         }),
     });
 }
-function L(e) {
+function M(e) {
     let {
             product: t,
             guildId: n,
@@ -170,7 +170,7 @@ function L(e) {
             spacing: -8,
             animation: m.Y.Animation.FADE,
             renderPopout: (e) =>
-                (0, i.jsx)(M, {
+                (0, i.jsx)(L, {
                     ...e,
                     guildId: n,
                     productId: t.id,
@@ -228,7 +228,7 @@ function P(e) {
         onContextMenu: function (e) {
             (0, I.L3)(e, () =>
                 Promise.resolve((e) =>
-                    (0, i.jsx)(M, {
+                    (0, i.jsx)(L, {
                         ...e,
                         closePopout: I.Z_,
                         guildId: n,
@@ -288,7 +288,7 @@ function P(e) {
                         ],
                     }),
                     !c &&
-                        (0, i.jsx)(L, {
+                        (0, i.jsx)(M, {
                             product: t,
                             guildId: n,
                             showEditProduct: !0,

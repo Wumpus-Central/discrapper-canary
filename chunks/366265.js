@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    a = t(834730),
-    r = t(43990),
+    r = t(834730),
+    a = t(43990),
     o = t(367513),
     c = t(611293),
     u = t(71393),
@@ -111,12 +111,12 @@ t.d(
                           (0, i.jsxs)("div", {
                               className: E.Qq,
                               children: [
-                                  (0, i.jsx)(a.E, {
+                                  (0, i.jsx)(r.E, {
                                       variant: "body-md/medium",
                                       color: "text-strong",
                                       children: _ ? p.intl.string(p.t["T+zF9M"]) : p.intl.string(p.t["IZ+SVv"]),
                                   }),
-                                  (0, i.jsx)(a.E, {
+                                  (0, i.jsx)(r.E, {
                                       variant: "body-xs/medium",
                                       color: "text-default",
                                       children: _ ? p.intl.string(p.t.Izgpmv) : p.intl.string(p.t["7FHbPG"]),
@@ -128,13 +128,13 @@ t.d(
                               children: _
                                   ? (0, i.jsxs)(i.Fragment, {
                                         children: [
-                                            (0, i.jsx)(r.$, {
+                                            (0, i.jsx)(a.$, {
                                                 onClick: b,
                                                 size: "sm",
                                                 variant: "secondary",
                                                 text: p.intl.string(p.t.L5eIZ2),
                                             }),
-                                            (0, i.jsx)(r.$, {
+                                            (0, i.jsx)(a.$, {
                                                 variant: "expressive",
                                                 onClick: function () {
                                                     ((0, c.K4)({
@@ -153,7 +153,7 @@ t.d(
                                             }),
                                         ],
                                     })
-                                  : (0, i.jsx)(r.$, {
+                                  : (0, i.jsx)(a.$, {
                                         variant: "primary",
                                         onClick: b,
                                         size: "sm",

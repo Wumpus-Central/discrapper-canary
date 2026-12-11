@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(416696),
-    a = t(797394),
-    r = t(693409),
+    r = t(797394),
+    a = t(693409),
     o = t(146587);
 t.d(
     n,
@@ -23,7 +23,7 @@ t.d(
                     buttonRef: x,
                     ...f
                 } = e,
-                p = h ? r.l : r.A;
+                p = h ? a.l : a.A;
             t = A
                 ? o.intl.string(o.t.GFr0GR)
                 : u
@@ -34,7 +34,7 @@ t.d(
                     ? o.intl.string(o.t.fjBNo1)
                     : o.intl.string(o.t.uQn9B8);
             let { Component: E, events: I, play: j } = (0, s.c)(u ? "disable" : "enable"),
-                v = A ? a.ScreenDenyIcon : E;
+                v = A ? r.ScreenDenyIcon : E;
             return (
                 l.useEffect(() => () => j(), [u, j]),
                 (0, i.jsx)(p, {

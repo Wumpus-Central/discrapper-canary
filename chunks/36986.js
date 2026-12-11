@@ -37,11 +37,11 @@ let r = {
     remix: "setup",
     repo: "setup",
 };
-function i(e, t) {
+function a(e, t) {
     let n = e.attrs?.[t];
     return "number" == typeof n ? n : 0;
 }
-function a(e) {
+function i(e) {
     let t = { calls: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, costUsd: 0 };
     for (let n of e.spans)
         "model" ===
@@ -50,11 +50,11 @@ function a(e) {
                 return -1 === t ? e.name : e.name.slice(0, t);
             })(n) &&
             ((t.calls += 1),
-            (t.input += i(n, "in")),
-            (t.output += i(n, "out")),
-            (t.cacheRead += i(n, "cache_read")),
-            (t.cacheWrite += i(n, "cache_write")),
-            (t.costUsd += i(n, "cost_usd")));
+            (t.input += a(n, "in")),
+            (t.output += a(n, "out")),
+            (t.cacheRead += a(n, "cache_read")),
+            (t.cacheWrite += a(n, "cache_write")),
+            (t.costUsd += a(n, "cost_usd")));
     return t;
 }
 n.d(
@@ -76,7 +76,7 @@ n.d(
             categorize: (e, t) => r[t] ?? "other",
             summary: function (e) {
                 let t = (function (e) {
-                    let t = e.map(a);
+                    let t = e.map(i);
                     function n(e) {
                         return t.reduce((t, n) => t + e(n), 0);
                     }

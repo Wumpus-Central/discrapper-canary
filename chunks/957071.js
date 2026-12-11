@@ -2,8 +2,8 @@ var r = n(477900),
     l = n(582128),
     a = n(477262),
     i = n(432017),
-    o = n(81369),
-    s = n(265872),
+    s = n(81369),
+    o = n(265872),
     u = n(165862),
     c = n(477782),
     d = n(717400),
@@ -11,7 +11,7 @@ var r = n(477900),
     m = n(663341),
     p = n(258576),
     h = n(146587);
-let g = [
+let x = [
     {
         id: "add-images-videos",
         label: p.default["51+9lc"],
@@ -24,7 +24,7 @@ let g = [
         icon: i.MusicIcon,
         accept: "audio/*,.mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.flac,.weba,.webm,.aif,.aiff,.mid,.midi",
     },
-    { id: "add-other-files", label: p.default.aotDee, icon: o.FileUpIcon, accept: "" },
+    { id: "add-other-files", label: p.default.aotDee, icon: s.FileUpIcon, accept: "" },
 ];
 n.d(
     t,
@@ -36,22 +36,22 @@ n.d(
                     disabled: n,
                     buttonClassName: a,
                     iconClassName: i,
-                    onAddFiles: o,
-                    onImport: x,
+                    onAddFiles: s,
+                    onImport: g,
                     onSendToOtherProjects: v,
                 } = e,
                 b = l.useRef(null),
                 y = l.useRef(null),
-                w = h.intl.string(h.t.d56gCa),
-                j = l.useCallback((e) => {
+                j = h.intl.string(h.t.d56gCa),
+                w = l.useCallback((e) => {
                     let t = b.current;
                     null != t && ((t.accept = e), t.click());
                 }, []),
                 C = l.useCallback(
                     (e) => {
-                        (o(Array.from(e.currentTarget.files ?? [])), (e.currentTarget.value = ""));
+                        (s(Array.from(e.currentTarget.files ?? [])), (e.currentTarget.value = ""));
                     },
-                    [o],
+                    [s],
                 );
             return (0, r.jsxs)(r.Fragment, {
                 children: [
@@ -64,22 +64,22 @@ n.d(
                         tabIndex: -1,
                         "aria-hidden": !0,
                     }),
-                    (0, r.jsx)(s.Y, {
+                    (0, r.jsx)(o.Y, {
                         targetElementRef: y,
                         position: "top",
                         align: "left",
-                        animation: s.Y.Animation.NONE,
+                        animation: o.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: n } = e;
                             return (0, r.jsx)(u.W, {
                                 "data-menu-migrated": !0,
                                 navId: t,
-                                "aria-label": w,
+                                "aria-label": j,
                                 onClose: n,
                                 onSelect: n,
                                 children: (0, r.jsxs)(c.rX, {
                                     children: [
-                                        g.map((e) =>
+                                        x.map((e) =>
                                             (0, r.jsx)(
                                                 c.Dr,
                                                 {
@@ -87,18 +87,18 @@ n.d(
                                                     label: h.intl.string(e.label),
                                                     iconLeft: e.icon,
                                                     leadingAccessory: { type: "icon", icon: e.icon },
-                                                    action: () => j(e.accept),
+                                                    action: () => w(e.accept),
                                                 },
                                                 e.id,
                                             ),
                                         ),
-                                        null != x
+                                        null != g
                                             ? (0, r.jsx)(c.Dr, {
                                                   id: "import-project",
                                                   label: h.intl.string(p.default["p/k5i7"]),
                                                   iconLeft: d.BrowserPlusIcon,
                                                   leadingAccessory: { type: "icon", icon: d.BrowserPlusIcon },
-                                                  action: x,
+                                                  action: g,
                                               })
                                             : null,
                                         null != v
@@ -122,7 +122,7 @@ n.d(
                                 type: "button",
                                 className: a,
                                 disabled: n,
-                                "aria-label": w,
+                                "aria-label": j,
                                 "aria-haspopup": "menu",
                                 "aria-expanded": l,
                                 children: (0, r.jsx)(m.PlusLargeIcon, {

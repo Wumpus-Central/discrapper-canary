@@ -2,7 +2,7 @@
 var e = n(649121),
     r = n(688954);
 async function o(t, a, n, e) {
-    let o = await (0, r.h)(t, s(), {
+    let o = await (0, r.h)(t, c(), {
         method: "POST",
         query: { name: n },
         headers: { "content-type": "" !== e ? e : "application/octet-stream" },
@@ -13,33 +13,33 @@ async function o(t, a, n, e) {
     return await o.json();
 }
 class i extends (221552 == n.j ? Error : null) {}
-async function c(t, a) {
+async function s(t, a) {
     let { download: n = !1 } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         { ticket: r, baseUrl: o } = await (0, e.BK)(t),
         i = new URLSearchParams({ ticket: r });
-    return (n && i.set("download", "1"), `${o}${s(a)}?${i}`);
+    return (n && i.set("download", "1"), `${o}${c(a)}?${i}`);
 }
-function s(t) {
+function c(t) {
     return null == t ? "/agent/attachments" : `/agent/attachments/${encodeURIComponent(t)}`;
 }
 n.d(
     a,
     {},
     {
-        PK: c,
+        PK: s,
         Vm: async function (t, a) {
-            let n = await (0, r.h)(t, s(a), { method: "DELETE", keepalive: !0 });
+            let n = await (0, r.h)(t, c(a), { method: "DELETE", keepalive: !0 });
             if (!n.ok) throw Error(`attachment cleanup failed (${n.status})`);
         },
         Y7: async function (t) {
-            let a = await (0, r.h)(t, s());
+            let a = await (0, r.h)(t, c());
             if (!a.ok) throw Error(`attachment list failed (${a.status})`);
             return (await a.json()).attachments;
         },
         bI: i,
         c9: o,
         gm: async function (t, a) {
-            let n = await (0, r.h)(t, s("from-url"), { method: "POST", json: { url: a } }),
+            let n = await (0, r.h)(t, c("from-url"), { method: "POST", json: { url: a } }),
                 e = await n.json().catch(() => null);
             if (!n.ok || null == e || !("id" in e))
                 throw Error(null != e && "error" in e && "string" == typeof e.error ? e.error : "");
@@ -47,7 +47,7 @@ n.d(
         },
         n6: async function (t, a, n) {
             async function r() {
-                return fetch(await c(t, a), { method: "HEAD", cache: n });
+                return fetch(await s(t, a), { method: "HEAD", cache: n });
             }
             let o = await r();
             if ((401 === o.status && ((0, e.yn)(t), (o = await r())), 404 === o.status)) return !1;

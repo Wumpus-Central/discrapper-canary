@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(855986),
     s = t(165862),
-    a = t(477782),
-    r = t(587895),
+    r = t(477782),
+    a = t(587895),
     o = t(46486),
     c = t(992766),
     u = t(267102),
@@ -33,7 +33,7 @@ t.d(
                 D = (0, l.bG)([A.A], () => A.A.getGuild(T.guild_id), [T.guild_id]),
                 M = (0, l.bG)([h.A], () => h.A.getSelectedParticipant(O)),
                 P = M?.type === v.lp.STREAM ? M.stream : null,
-                L = (0, l.bG)([r.A], () => (M?.type === v.lp.ACTIVITY ? r.A.getApplication(M.applicationId) : void 0)),
+                L = (0, l.bG)([a.A], () => (M?.type === v.lp.ACTIVITY ? a.A.getApplication(M.applicationId) : void 0)),
                 G = (0, C.A)(O),
                 k = (0, I.A)(O),
                 U = (0, f.A)(T, D, P?.ownerId, L?.id),
@@ -55,8 +55,8 @@ t.d(
                 navId: "more-settings-context",
                 "aria-label": _.intl.string(_.t.FTLzdR),
                 children: [
-                    (0, i.jsx)(a.rX, { children: R !== N.rbe.GUILD_STAGE_VOICE ? U : null }),
-                    (0, i.jsxs)(a.rX, {
+                    (0, i.jsx)(r.rX, { children: R !== N.rbe.GUILD_STAGE_VOICE ? U : null }),
+                    (0, i.jsxs)(r.rX, {
                         children: [
                             R === N.rbe.GUILD_STAGE_VOICE ? w : null,
                             R === N.rbe.GUILD_STAGE_VOICE ? H : null,
@@ -66,9 +66,9 @@ t.d(
                             R === N.rbe.GUILD_STAGE_VOICE || R === N.rbe.GUILD_VOICE ? k : null,
                         ],
                     }),
-                    (0, i.jsx)(a.rX, { children: X }),
-                    (0, i.jsxs)(a.rX, { children: [B, !T.isManaged() && T.isPrivate() ? q : null] }),
-                    (0, i.jsxs)(a.rX, { children: [null != P ? K : null, F, null != L ? Y : null] }),
+                    (0, i.jsx)(r.rX, { children: X }),
+                    (0, i.jsxs)(r.rX, { children: [B, !T.isManaged() && T.isPrivate() ? q : null] }),
+                    (0, i.jsxs)(r.rX, { children: [null != P ? K : null, F, null != L ? Y : null] }),
                 ],
             });
         },
