@@ -35,7 +35,6 @@ let S = performance.now(),
         userDiscountOffers: {},
         userDiscounts: void 0,
         isFetching: !1,
-        lastFetchSuccessful: !1,
         shouldTriggerOffer: !1,
         cooldownExpirationTimestamps: {
             [T.U7.CHANNEL_OPENED]: 0,
@@ -68,10 +67,10 @@ function R() {
                 [T.U7.VIDEO_STREAM_ENDED]: 0,
             })));
 }
-function y() {
+function L() {
     return !0;
 }
-function L(e) {
+function y(e) {
     var t;
     return e instanceof A.A
         ? e
@@ -128,7 +127,7 @@ class v extends a.Ay.PersistedStore {
                     userDiscountOffers: Object.fromEntries(
                         Object.entries(e.userDiscountOffers).map((e) => {
                             let [t, n] = e;
-                            return [t, L(n)];
+                            return [t, y(n)];
                         }),
                     ),
                 };
@@ -148,6 +147,9 @@ class v extends a.Ay.PersistedStore {
                 };
         },
         (e) => (null != e ? { ...e, availableNudge: null } : e),
+        (e) => {
+            if (null != e) return (Object.hasOwn(e, "lastFetchSuccessful") && delete e.lastFetchSuccessful, e);
+        },
     ];
     initialize(e) {
         ((C =
@@ -174,14 +176,14 @@ class v extends a.Ay.PersistedStore {
                       userDiscountOffers: Object.fromEntries(
                           Object.entries(e.userDiscountOffers ?? {}).map((e) => {
                               let [t, n] = e;
-                              return [t, L(n)];
+                              return [t, y(n)];
                           }),
                       ),
                       availableNudge: null,
                   }
                 : N),
             this.waitFor(o.Bt, I.A, d.A, m.A, h.default),
-            this.syncWith([h.default, o.Bt], y),
+            this.syncWith([h.default, o.Bt], L),
             this.syncWith([m.A], b),
             this.syncWith([d.A], D));
     }
@@ -295,9 +297,6 @@ class v extends a.Ay.PersistedStore {
     forceReset() {
         R();
     }
-    lastFetchSuccessful() {
-        return C.lastFetchSuccessful;
-    }
     canTriggerUserOffer(e) {
         return C.shouldTriggerOffer && C.cooldownExpirationTimestamps[e] < Date.now();
     }
@@ -322,7 +321,6 @@ let P = new v(s.h, {
                 : null != n && ((C.userDiscountOffers[n.discountId] = n), (C.userTrialOffers = {})),
             (C.userOffersLastFetchedAtDate = Date.now()),
             (C.isFetching = !1),
-            (C.lastFetchSuccessful = !0),
             (C.shouldTriggerOffer = i ?? !1),
             (C.availableNudge = r ?? null));
     },
@@ -337,7 +335,7 @@ let P = new v(s.h, {
             (C.userOffersLastFetchedAtDate = Date.now()));
     },
     BILLING_USER_OFFER_FETCH_FAIL: function () {
-        (R(), (C.userOffersLastFetchedAtDate = Date.now()), (C.isFetching = !1), (C.lastFetchSuccessful = !1));
+        (R(), (C.userOffersLastFetchedAtDate = Date.now()), (C.isFetching = !1));
     },
     BILLING_USER_OFFER_REDEEMED: function (e) {
         let { offerId: t } = e,
@@ -365,8 +363,7 @@ let P = new v(s.h, {
                     (C.availableNudge = null))
                   : !0 === i && (C.shouldTriggerOffer = !1),
             (C.userOffersLastFetchedAtDate = Date.now()),
-            (C.isFetching = !1),
-            (C.lastFetchSuccessful = !0));
+            (C.isFetching = !1));
     },
     LOGOUT: function () {
         R();
