@@ -1,6 +1,6 @@
 (l.r(t), l.d(t, { default: () => Q }));
-var n = l(477900),
-    s = l(582128),
+var s = l(477900),
+    n = l(582128),
     i = l(855986),
     r = l(976860),
     a = l(696451),
@@ -24,15 +24,15 @@ var n = l(477900),
     k = l(233470);
 l(591138);
 var E = l(260498),
-    P = l(313537),
-    G = l(615890),
+    G = l(313537),
+    P = l(615890),
     S = l(186209),
     D = l(164845),
     I = l(683438),
     M = l(575662),
     R = l(218866),
     $ = l(602991),
-    F = l(364639),
+    F = l(480228),
     U = l(655819),
     _ = l(258576),
     w = l(146587),
@@ -42,33 +42,33 @@ function Y(e) {
 }
 function q(e) {
     let { title: t, projects: l, guildId: i } = e,
-        [r, a] = s.useState(""),
+        [r, a] = n.useState(""),
         c = l.length > 5,
-        d = s.useMemo(() => (c ? (0, R.Z)(l, r) : l), [c, l, r]),
+        d = n.useMemo(() => (c ? (0, R.Z)(l, r) : l), [c, l, r]),
         {
             visibleProjects: o,
             collapsible: u,
             expanded: j,
             setExpanded: h,
         } = (function (e) {
-            let [t, l] = s.useState(!1),
-                n = e.length > 5;
-            return { visibleProjects: n && !t ? e.slice(0, 5) : e, collapsible: n, expanded: t, setExpanded: l };
+            let [t, l] = n.useState(!1),
+                s = e.length > 5;
+            return { visibleProjects: s && !t ? e.slice(0, 5) : e, collapsible: s, expanded: t, setExpanded: l };
         })(d),
-        m = s.useCallback((e) => (0, n.jsx)($.S, { project: e, guildId: i }), [i]),
-        f = s.useCallback((e, t) => (0, $.V)(e, t, i), [i]);
+        m = n.useCallback((e) => (0, s.jsx)($.S, { project: e, guildId: i }), [i]),
+        f = n.useCallback((e, t) => (0, $.V)(e, t, i), [i]);
     return 0 === l.length
         ? null
-        : (0, n.jsx)(U.A, {
+        : (0, s.jsx)(U.A, {
               title: t,
               count: l.length,
-              children: (0, n.jsxs)("div", {
+              children: (0, s.jsxs)("div", {
                   className: J.Nr,
                   children: [
                       c
-                          ? (0, n.jsx)("div", {
+                          ? (0, s.jsx)("div", {
                                 className: J.$P,
-                                children: (0, n.jsx)(I.I, {
+                                children: (0, s.jsx)(I.I, {
                                     query: r,
                                     onChange: a,
                                     onClear: () => a(""),
@@ -79,20 +79,20 @@ function q(e) {
                             })
                           : null,
                       d.length > 0
-                          ? (0, n.jsx)(F.A, {
+                          ? (0, s.jsx)(F.A, {
                                 projects: o,
                                 onSelect: Y,
                                 renderProjectActions: m,
                                 onProjectContextMenu: f,
-                                ownerPlacement: "trailing",
+                                wide: !0,
                             })
-                          : (0, n.jsx)(x.E, {
+                          : (0, s.jsx)(x.E, {
                                 variant: "body-sm/normal",
                                 color: "text-subtle",
                                 className: J.kc,
                                 children: w.intl.string(_.default.X37fkR),
                             }),
-                      u ? (0, n.jsx)(M.$, { expanded: j, onClick: () => h((e) => !e) }) : null,
+                      u ? (0, s.jsx)(M.$, { expanded: j, onClick: () => h((e) => !e) }) : null,
                   ],
               }),
           });
@@ -104,21 +104,21 @@ var z = l(917267),
     W = l(584723);
 function X(e) {
     let { guildId: t, failed: l } = e;
-    return (0, n.jsxs)("div", {
+    return (0, s.jsxs)("div", {
         className: W.co,
         children: [
-            (0, n.jsx)("div", {
+            (0, s.jsx)("div", {
                 role: "status",
                 children: l
-                    ? (0, n.jsx)(x.E, {
+                    ? (0, s.jsx)(x.E, {
                           variant: "body-sm/normal",
                           color: "text-muted",
                           children: w.intl.string(_.default.DJAPMO),
                       })
-                    : (0, n.jsx)(j.y, {}),
+                    : (0, s.jsx)(j.y, {}),
             }),
             l
-                ? (0, n.jsx)(h.$, {
+                ? (0, s.jsx)(h.$, {
                       variant: "secondary",
                       size: "sm",
                       text: w.intl.string(_.default["WFJ/vb"]),
@@ -136,56 +136,56 @@ function B(e) {
             participating: a,
             shared: d,
             fetchState: o,
-        } = ((t = (0, G.U)(() => (0, P.cR)(l).filter((e) => E.Ay.isRailProject(e)), [l])),
+        } = ((t = (0, P.U)(() => (0, G.cR)(l).filter((e) => E.Ay.isRailProject(e)), [l])),
         {
             participating: t,
-            shared: (0, G.U)(() => (0, P.cR)(l).filter((e) => !E.Ay.isRailProject(e)), [l]),
+            shared: (0, P.U)(() => (0, G.cR)(l).filter((e) => !E.Ay.isRailProject(e)), [l]),
             fetchState: (0, i.bG)([E.Ay], () => E.Ay.getGuildProjectsFetchState(l), [l]),
         }),
         j = a.length > 0 || d.length > 0,
         k = (0, N.A)(),
-        I = s.useMemo(() => (0, z.H)().slice(0, 6), []),
+        I = n.useMemo(() => (0, z.H)().slice(0, 6), []),
         { canCreate: M, busy: R, promptBoxProps: $, importInput: F, addDroppedFiles: J, copyPrompt: Y } = (0, L.A)(l),
-        B = s.useRef(null),
-        H = s.useCallback(
+        B = n.useRef(null),
+        H = n.useCallback(
             (e) => {
                 (Y(e, { preventScroll: !0 }),
                     B.current?.scrollTo({ top: 0, behavior: b.Ay.useReducedMotion ? "auto" : "smooth" }));
             },
             [Y],
         );
-    return (0, n.jsx)("div", {
+    return (0, s.jsx)("div", {
         className: u()(W.MY, T.T),
-        children: (0, n.jsxs)("main", {
+        children: (0, s.jsxs)("main", {
             className: W.iW,
             children: [
                 R || !M
                     ? null
-                    : (0, n.jsx)(p.A, {
+                    : (0, s.jsx)(p.A, {
                           title: w.intl.string(_.default.gy7byi),
                           description: w.intl.string(_.default["dkv/WO"]),
                           icons: O.ir,
                           onDrop: J,
                       }),
-                (0, n.jsx)(m.Ip, {
+                (0, s.jsx)(m.Ip, {
                     ref: B,
                     className: W.XG,
-                    children: (0, n.jsxs)("div", {
+                    children: (0, s.jsxs)("div", {
                         className: W.Qs,
                         children: [
-                            (0, n.jsx)(f.h, { color: "blue", className: W.D7, "aria-hidden": !0 }),
-                            (0, n.jsx)("div", {
+                            (0, s.jsx)(f.h, { color: "blue", className: W.D7, "aria-hidden": !0 }),
+                            (0, s.jsx)("div", {
                                 className: W.fi,
-                                children: (0, n.jsxs)(g.F, {
-                                    component: (0, n.jsxs)("div", {
+                                children: (0, s.jsxs)(g.F, {
+                                    component: (0, s.jsxs)("div", {
                                         className: W.wx,
                                         children: [
-                                            (0, n.jsxs)(v.D, {
+                                            (0, s.jsxs)(v.D, {
                                                 variant: "nitro-md",
                                                 color: "text-muted",
                                                 children: [
                                                     w.intl.string(_.default["t5Ls6/"]),
-                                                    (0, n.jsx)(x.E, {
+                                                    (0, s.jsx)(x.E, {
                                                         tag: "span",
                                                         variant: "nitro-md",
                                                         color: "text-default",
@@ -195,7 +195,7 @@ function B(e) {
                                                     }),
                                                 ],
                                             }),
-                                            (0, n.jsx)(x.E, {
+                                            (0, s.jsx)(x.E, {
                                                 variant: "body-md/normal",
                                                 color: "text-strong",
                                                 className: W.h_,
@@ -205,12 +205,12 @@ function B(e) {
                                     }),
                                     children: [
                                         M
-                                            ? (0, n.jsxs)("div", {
+                                            ? (0, s.jsxs)("div", {
                                                   className: W.DA,
                                                   children: [
-                                                      (0, n.jsx)(D.A, { ...$, variant: "serverHome" }),
+                                                      (0, s.jsx)(D.A, { ...$, variant: "serverHome" }),
                                                       F,
-                                                      (0, n.jsx)(x.E, {
+                                                      (0, s.jsx)(x.E, {
                                                           variant: "footnote/normal",
                                                           color: "text-muted",
                                                           className: W.C5,
@@ -218,16 +218,16 @@ function B(e) {
                                                       }),
                                                   ],
                                               })
-                                            : (0, n.jsxs)("div", {
+                                            : (0, s.jsxs)("div", {
                                                   className: u()(W.DA, W.C5),
                                                   children: [
-                                                      (0, n.jsx)(x.E, {
+                                                      (0, s.jsx)(x.E, {
                                                           variant: "body-md/normal",
                                                           color: "text-default",
                                                           children: w.intl.string(_.default["+aodaP"]),
                                                       }),
-                                                      (0, n.jsx)("div", {
-                                                          children: (0, n.jsx)(h.$, {
+                                                      (0, s.jsx)("div", {
+                                                          children: (0, s.jsx)(h.$, {
                                                               variant: "primary",
                                                               text: w.intl.string(_.default.q5uYqG),
                                                               onClick: y.o,
@@ -236,16 +236,16 @@ function B(e) {
                                                   ],
                                               }),
                                         null != k
-                                            ? (0, n.jsx)(U.A, {
+                                            ? (0, s.jsx)(U.A, {
                                                   title: w.intl.string(_.default.CQoo1j),
-                                                  action: (0, n.jsx)(C.D, { noteId: k.id }),
-                                                  children: (0, n.jsx)(C.x, { note: k }, k.id),
+                                                  action: (0, s.jsx)(C.D, { noteId: k.id }),
+                                                  children: (0, s.jsx)(C.x, { note: k }, k.id),
                                               })
                                             : null,
                                         j
-                                            ? (0, n.jsxs)(n.Fragment, {
+                                            ? (0, s.jsxs)(s.Fragment, {
                                                   children: [
-                                                      (0, n.jsx)(
+                                                      (0, s.jsx)(
                                                           q,
                                                           {
                                                               title: w.intl.string(_.default.edgGBJ),
@@ -254,7 +254,7 @@ function B(e) {
                                                           },
                                                           `${l}-participating`,
                                                       ),
-                                                      (0, n.jsx)(
+                                                      (0, s.jsx)(
                                                           q,
                                                           {
                                                               title: w.intl.string(_.default["0A2hXa"]),
@@ -266,12 +266,12 @@ function B(e) {
                                                   ],
                                               })
                                             : "success" !== o
-                                              ? (0, n.jsx)(X, { guildId: l, failed: "error" === o })
+                                              ? (0, s.jsx)(X, { guildId: l, failed: "error" === o })
                                               : null,
-                                        j || "success" !== o ? (0, n.jsx)(A.c, { className: W.yF }) : null,
-                                        (0, n.jsx)(U.A, {
+                                        j || "success" !== o ? (0, s.jsx)(A.c, { className: W.yF }) : null,
+                                        (0, s.jsx)(U.A, {
                                             title: w.intl.string(_.default.sJEboV),
-                                            children: (0, n.jsx)(S.A, {
+                                            children: (0, s.jsx)(S.A, {
                                                 inspirations: I,
                                                 onCopyPrompt: M ? H : void 0,
                                             }),
@@ -300,15 +300,15 @@ function Q(e) {
         ),
         x = l ?? null;
     return (
-        s.useEffect(() => {
+        n.useEffect(() => {
             (0, k.EY)(t);
         }, [t, o, u]),
-        s.useEffect(() => {
+        n.useEffect(() => {
             (0, k.dm)(t, null);
         }, [t, x]),
-        s.useEffect(() => {
-            null != x && (0, r.bG)({ pathname: (0, P.z$)(x), state: { conjureEntryPoint: "deep_link" } });
+        n.useEffect(() => {
+            null != x && (0, r.bG)({ pathname: (0, G.z$)(x), state: { conjureEntryPoint: "deep_link" } });
         }, [x]),
-        (0, n.jsx)(B, { guildId: t })
+        (0, s.jsx)(B, { guildId: t })
     );
 }

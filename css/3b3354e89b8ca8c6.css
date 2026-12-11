@@ -111,9 +111,13 @@
     color: var(--text-muted)
 }
 
+.showMore__xoAVS .navIcon__xoAVS {
+    width: var(--space-40)
+}
+
 .listEmpty__xoAVS {
     margin-top: var(--space-20);
     padding: 0 var(--space-8)
 }
 
-/*# sourceMappingURL=725006aedf67694d.css.map*/
+/*# sourceMappingURL=3b3354e89b8ca8c6.css.map*/

@@ -1,4 +1,4 @@
-n.d(t, { Is: () => T, IS: () => w, Ay: () => y, Lj: () => p, KA: () => v });
+n.d(t, { Is: () => w, IS: () => v, Ay: () => p, Lj: () => A, KA: () => y });
 var r = n(232922),
     i = n(611599),
     u = n(195880),
@@ -6,15 +6,16 @@ var r = n(232922),
     a = n(337232),
     s = n(418811),
     o = n(722701),
-    d = n(624048),
+    d = n(811587),
+    m = n(624048),
     c = n(258576),
-    m = n(146587);
-let f = new i.Vy("startConjureScopeMigration"),
-    h = { added: c.default.YXmrDJ, removed: c.default.OYaecm, moved: c.default.EmQX8f },
-    g = { added: c.default.QxOTur, removed: c.default.vmlwZE, moved: c.default.Ot15Gc };
-function T(e) {
+    f = n(146587);
+let h = new i.Vy("startConjureScopeMigration"),
+    g = { added: c.default.YXmrDJ, removed: c.default.OYaecm, moved: c.default.EmQX8f },
+    T = { added: c.default.QxOTur, removed: c.default.vmlwZE, moved: c.default.Ot15Gc };
+function w(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
-        n = m.intl.string(h[e]),
+        n = f.intl.string(g[e]),
         r = t.trim();
     return "" === r
         ? n
@@ -22,10 +23,10 @@ function T(e) {
 
 ${r}`;
 }
-function w() {
-    return 64e3 - Math.max(...Object.values(h).map((e) => m.intl.string(e).length)) - 2;
+function v() {
+    return 64e3 - Math.max(...Object.values(g).map((e) => f.intl.string(e).length)) - 2;
 }
-async function v(e, t) {
+async function y(e, t) {
     let n = (0, u.m)();
     try {
         return (
@@ -37,20 +38,13 @@ async function v(e, t) {
             !0
         );
     } catch (t) {
-        return (f.warn("scope migration message failed", { projectId: e, err: t }), !1);
+        return (h.warn("scope migration message failed", { projectId: e, err: t }), !1);
     }
 }
-function p(e, t) {
-    let n,
-        r = (
-            null != (n = o.A.getPublishStatus(e.id)?.publishState)
-                ? "nothing_built" !== n
-                : (e.preview_supported_surfaces?.length ?? 0) > 0 || (e.supported_surfaces?.length ?? 0) > 0
-        )
-            ? T(t)
-            : m.intl.string(g[t]);
-    (0, d.E8)(e.id, v(e.id, r));
+function A(e, t) {
+    let n = (0, d.uy)(e, o.A.getPublishStatus(e.id)?.publishState) ? w(t) : f.intl.string(T[t]);
+    (0, m.E8)(e.id, y(e.id, n));
 }
-function y(e, t) {
-    ((0, s.A)(e), p(e, t));
+function p(e, t) {
+    ((0, s.A)(e), A(e, t));
 }

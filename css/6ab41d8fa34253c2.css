@@ -1,6 +1,6 @@
 .sections_kSeRZA {
     --custom-conjure-project-row-padding-block: calc(var(--space-4) + 1px);
-    --custom-conjure-project-row-radius: var(--radius-md);
+    --custom-conjure-project-row-radius: var(--radius-sm);
     --custom-conjure-project-row-hover-background: var(--background-mod-muted);
     display: flex;
     flex-direction: column;
@@ -16,7 +16,7 @@
     align-items: center;
     display: flex;
     height: var(--space-20);
-    justify-content: center;
+    justify-content: flex-start;
     width: var(--space-20)
 }
 
@@ -107,4 +107,4 @@
     padding-inline: var(--space-8) 0
 }
 
-/*# sourceMappingURL=74cbbb2191160972.css.map*/
+/*# sourceMappingURL=6ab41d8fa34253c2.css.map*/

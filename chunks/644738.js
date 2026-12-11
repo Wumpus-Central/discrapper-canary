@@ -10,27 +10,27 @@ var l = t(477900),
     u = t.n(d),
     j = t(855986),
     p = t(534514),
-    m = t(866665),
-    x = t(408278),
-    h = t(788120),
+    x = t(866665),
+    h = t(408278),
+    m = t(788120),
     g = t(81369),
     f = t(95362),
     b = t(683438),
-    A = t(939249),
-    C = t(499373),
+    C = t(939249),
+    A = t(499373),
     v = t(834730),
     P = t(95635),
-    y = t(258576),
-    k = t(146587);
+    k = t(258576),
+    y = t(146587);
 function I(e) {
     let { importing: n, disabled: t = !1, icon: r = P.UploadIcon, onClick: s } = e,
-        i = k.intl.string(y.default.tx8Azx);
-    return (0, l.jsx)(m.m, {
+        i = y.intl.string(k.default.tx8Azx);
+    return (0, l.jsx)(x.m, {
         text: i,
         position: "bottom",
         asContainer: !0,
         ariaHidden: !0,
-        children: (0, l.jsx)(x.K, {
+        children: (0, l.jsx)(h.K, {
             icon: r,
             variant: "icon-only",
             size: "sm",
@@ -53,7 +53,7 @@ function S() {
             (0, l.jsx)(v.E, {
                 variant: "body-sm/normal",
                 color: "text-muted",
-                children: k.intl.string(y.default["j3/Aai"]),
+                children: y.intl.string(k.default["j3/Aai"]),
             }),
         ],
     });
@@ -66,15 +66,15 @@ t(321073);
 var D = t(711014),
     W = t(615890),
     F = t(243065),
-    O = t(860770),
-    K = t(218866),
+    K = t(860770),
+    O = t(218866),
     X = t(313537),
     Z = t(404778),
     q = t(682163),
     H = t(976860),
     T = t(71393),
     V = t(287809),
-    $ = t(364639),
+    $ = t(480228),
     J = t(539606),
     L = t(814019),
     Q = t(141513),
@@ -101,30 +101,29 @@ function Y(e) {
                 (0, H.pX)(u ? (0, c.Oj)(n, e.id) : (0, c.hU)(e.id), { state: { conjureEntryPoint: "project_list" } }),
             [u, n],
         ),
-        m = r.useCallback((e) => a(e, n), [a, n]),
-        x = r.useCallback((e, t) => o(e, t, n), [o, n]),
-        h = R(t, i);
+        x = r.useCallback((e) => a(e, n), [a, n]),
+        h = r.useCallback((e, t) => o(e, t, n), [o, n]),
+        m = R(t, i);
     function g(e) {
         return (0, l.jsx)($.A, {
             projects: e,
             selectedProjectId: i,
             onSelect: p,
-            renderProjectActions: m,
-            onProjectContextMenu: x,
-            ownerPlacement: "trailing",
-            ownerAvatarOnly: !0,
+            renderProjectActions: x,
+            onProjectContextMenu: h,
+            wide: !0,
         });
     }
     return (0, l.jsx)(L.A, {
         groupKey: n,
-        title: d?.name ?? k.intl.string(y.default["6bhivN"]),
+        title: d?.name ?? y.intl.string(k.default["6bhivN"]),
         icon:
             null != d
                 ? (0, l.jsx)(q.Ay, { guild: d, size: q.Ay.Sizes.MINI, active: !0, className: B.bQ, "aria-hidden": !0 })
                 : void 0,
         projects: t,
         forceExpanded: s,
-        peek: null != h ? g(h) : void 0,
+        peek: null != m ? g(m) : void 0,
         className: B.uW,
         children: g(t),
     });
@@ -137,20 +136,20 @@ function ee(e) {
         u = R(i, s.selectedProjectId),
         p = "" !== t.trim();
     if (0 === i.length && 0 === a.length) return (0, l.jsx)(Q.A, { hasProjects: c, searchEmptyClassName: B.WD });
-    function m(e) {
-        return (0, l.jsx)($.A, { projects: e, ...s, hideOwner: d, ownerPlacement: "trailing", ownerAvatarOnly: !0 });
+    function x(e) {
+        return (0, l.jsx)($.A, { projects: e, ...s, hideOwner: d, wide: !0 });
     }
     return (0, l.jsxs)(l.Fragment, {
         children: [
             i.length > 0
                 ? (0, l.jsx)(L.A, {
                       groupKey: J.y,
-                      title: k.intl.string(y.default.FVmAxT),
+                      title: y.intl.string(k.default.FVmAxT),
                       projects: i,
                       forceExpanded: p,
-                      peek: null != u ? m(u) : void 0,
+                      peek: null != u ? x(u) : void 0,
                       className: B.uW,
-                      children: m(i),
+                      children: x(i),
                   })
                 : null,
             i.length > 0 && a.length > 0 ? (0, l.jsx)(Z.c, { className: B.yF }) : null,
@@ -180,7 +179,7 @@ function el(e) {
         [c, o] = r.useState(""),
         d = (0, et.A)("sidebar"),
         P =
-            ((n = (0, W.U)(O._)),
+            ((n = (0, W.U)(K._)),
             (t = (0, j.yK)([D.Ay], () => D.Ay.getFlattenedGuildIds())),
             r.useMemo(
                 () =>
@@ -189,8 +188,8 @@ function el(e) {
                             r = [];
                         for (let n of e) (null == (0, X.fL)(n) ? l : r).push(n);
                         return {
-                            projects: (0, K.Z)(l, t),
-                            servers: (0, F.u)((0, K.Z)(r, t), n, null).servers,
+                            projects: (0, O.Z)(l, t),
+                            servers: (0, F.u)((0, O.Z)(r, t), n, null).servers,
                             hasProjects: e.length > 0,
                         };
                     })(n, t, c),
@@ -218,9 +217,9 @@ function el(e) {
         T = r.useCallback((e) => a(e, "create"), [a]),
         V = (0, en.A)(T),
         $ = (0, j.bG)([E.A], () => E.A.isPinned()),
-        J = k.intl.string(y.default["DE7U+m"]),
+        J = y.intl.string(k.default["DE7U+m"]),
         L = null == s,
-        Q = k.intl.string(y.default.uk6jhJ);
+        Q = y.intl.string(k.default.uk6jhJ);
     return (0, l.jsxs)("nav", {
         className: B.pz,
         "aria-label": Q,
@@ -242,13 +241,13 @@ function el(e) {
                         children: [
                             $
                                 ? null
-                                : (0, l.jsx)(m.m, {
+                                : (0, l.jsx)(x.m, {
                                       text: J,
                                       position: "bottom",
                                       asContainer: !0,
                                       ariaHidden: !0,
-                                      children: (0, l.jsx)(x.K, {
-                                          icon: h.PinUprightIcon,
+                                      children: (0, l.jsx)(h.K, {
+                                          icon: m.PinUprightIcon,
                                           variant: "icon-only",
                                           size: "sm",
                                           "aria-label": J,
@@ -278,23 +277,23 @@ function el(e) {
                             onChange: o,
                             onClear: () => o(""),
                             size: "sm",
-                            placeholder: k.intl.string(y.default["2y8sUh"]),
-                            "aria-label": k.intl.string(y.default.u0kEN9),
+                            placeholder: y.intl.string(k.default["2y8sUh"]),
+                            "aria-label": y.intl.string(k.default.u0kEN9),
                         }),
                     }),
-                    (0, l.jsxs)(A.D, {
+                    (0, l.jsxs)(C.D, {
                         className: u()(B.ap, B.UO, { [B.Xw]: L }),
                         "aria-current": L ? "page" : void 0,
                         onClick: H,
                         children: [
                             (0, l.jsx)("span", {
                                 className: B.DW,
-                                children: (0, l.jsx)(C.PlusMediumIcon, { size: "md", color: "currentColor" }),
+                                children: (0, l.jsx)(A.PlusMediumIcon, { size: "md", color: "currentColor" }),
                             }),
                             (0, l.jsx)(v.E, {
                                 variant: "body-md/medium",
                                 color: "none",
-                                children: k.intl.string(y.default["34+ZcS"]),
+                                children: y.intl.string(k.default["34+ZcS"]),
                             }),
                         ],
                     }),

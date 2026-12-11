@@ -1,0 +1,128 @@
+.container_reDhww {
+    position: relative
+}
+
+.spine_reDhww {
+    color: var(--spine-default);
+    top: 8px
+}
+
+.spine_reDhww,
+.spineBorder_reDhww {
+    inset-inline-start: 22px;
+    position: absolute
+}
+
+.spineBorder_reDhww {
+    background: var(--spine-default);
+    border-radius: 2px;
+    bottom: 24px;
+    top: 10px;
+    width: 2px
+}
+
+.spineWithGuildIcon_reDhww {
+    inset-inline-start: 32px
+}
+
+.spineBorderWithGuildIcon_reDhww {
+    inset-inline-start: 32px
+}
+
+.spine_reDhww,
+.spineBorder_reDhww {
+    inset-inline-start: var(--channels-spine-offset-left);
+    top: 0
+}
+
+.invertedSpine_reDhww {
+    top: var(--channels-spine-inverted-offset-top)
+}
+
+.row_eI9JXH .unread_eI9JXH {
+    inset-inline-start: 1px
+}
+
+.spinner_eI9JXH {
+    height: var(--space-16);
+    width: var(--space-16)
+}
+
+.spinnerPath_eI9JXH {
+    stroke: var(--icon-strong)
+}
+
+.textShimmer_0PRZrk {
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(90deg, var(--text-subtle) 0, var(--text-subtle) 40%, var(--text-default) 50%, var(--text-subtle) 60%, var(--text-subtle) 100%);
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+    color: transparent
+}
+
+.full-motion .textShimmer_0PRZrk {
+    animation: conjure-text-shimmer_0PRZrk 2s linear infinite
+}
+
+@keyframes conjure-text-shimmer_0PRZrk {
+    0% {
+        background-position: 100% 0
+    }
+
+    to {
+        background-position: 0 0
+    }
+}
+
+.chatMessageSurface_0PRZrk {
+    background: var(--background-mod-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md)
+}
+
+.dynamicGraphicContainer_UMQi0z {
+    border-radius: var(--radius-sm);
+    height: 100%
+}
+
+.dynamicGraphicForegroundImage_UMQi0z {
+    height: 100%
+}
+
+.wrapper_xGgKlk {
+    isolation: isolate;
+    overflow: hidden;
+    position: relative
+}
+
+.shine_xGgKlk {
+    background-image: linear-gradient(90deg, hsla(0, 0%, 100%, 0) 25%, hsla(0, 0%, 100%, .7) 50%, hsla(0, 0%, 100%, 0) 75%);
+    height: var(--custom-shine-dimensions);
+    inset-inline-end: calc(100% + var(--custom-shine-rotated-dimensions-delta));
+    opacity: .2;
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    transform-origin: 50%;
+    width: var(--custom-shine-dimensions);
+    z-index: 3
+}
+
+.overflowHidden_aWH1op {
+    overflow: hidden
+}
+
+.gradient_aWH1op {
+    background-image: linear-gradient(90deg, #394aff, #e901d9);
+    border-radius: var(--radius-sm);
+    bottom: 1px;
+    inset-inline: 0;
+    opacity: .16;
+    pointer-events: none;
+    position: absolute;
+    top: 1px
+}
+
+/*# sourceMappingURL=0d9a764fa245dd8b.css.map*/
