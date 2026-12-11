@@ -23419,7 +23419,7 @@ var vP = n(738188),
     vR = n(987197),
     vL = n(822585),
     vG = n(840387),
-    vM = n(17924),
+    vM = n(861949),
     vU = n(564382);
 let vV = (0, h.E2)(f.X.FAMILY_CENTER_SETTING, {
         Component: vM.p,
