@@ -10,8 +10,7 @@ p.exports = {
     aL: "rowIcon_d7pfz2",
     xZ: "rowLabel_d7pfz2",
     qn: "rowDetail_d7pfz2",
-    fE: "movedChannelLabel_d7pfz2",
-    yb: "movedChannelDetail_d7pfz2",
+    Ep: "removedChannelLabel_d7pfz2",
     qr: "footer_d7pfz2",
     Ub: "pending_d7pfz2",
 };

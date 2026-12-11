@@ -21,17 +21,17 @@
                     } = e;
                     this.close();
                     let k = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
-                        a = new URLSearchParams({
+                        d = new URLSearchParams({
                             ticket: s,
                             debug: "on_demand",
                             ...(null != o ? { template: o } : {}),
                             builder: i ? "1" : "0",
                         }),
-                        d = new WebSocket(`${k}/agent/ws?${a}`);
-                    ((this.socket = d),
-                        d.addEventListener("message", (e) => {
+                        a = new WebSocket(`${k}/agent/ws?${d}`);
+                    ((this.socket = a),
+                        a.addEventListener("message", (e) => {
                             let t;
-                            if (this.socket === d) {
+                            if (this.socket === a) {
                                 if ("pong" === e.data) return void r?.();
                                 try {
                                     t = JSON.parse(e.data);
@@ -42,11 +42,11 @@
                                 ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), n(t));
                             }
                         }),
-                        d.addEventListener("error", (e) => {
-                            this.socket === d && h?.(e);
+                        a.addEventListener("error", (e) => {
+                            this.socket === a && h?.(e);
                         }),
-                        d.addEventListener("close", () => {
-                            this.socket === d && c?.();
+                        a.addEventListener("close", () => {
+                            this.socket === a && c?.();
                         }));
                 }
                 sendPublishScheduleMessage(e) {
@@ -125,6 +125,9 @@
                             destination_id: e,
                             ...(!0 === t.appChannelsPrivate ? { app_channels_private: !0 } : {}),
                             ...(null != t.viewMounts ? { view_mounts: t.viewMounts } : {}),
+                            ...(null != t.removedAppChannelIds && t.removedAppChannelIds.length > 0
+                                ? { removed_app_channel_ids: t.removedAppChannelIds }
+                                : {}),
                         }),
                     );
                 }

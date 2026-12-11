@@ -138,13 +138,7 @@
     flex-shrink: 0
 }
 
-.movedChannelLabel_d7pfz2 {
-    flex-shrink: 0;
-    max-width: 50%;
-    min-width: 0
-}
-
-.movedChannelDetail_d7pfz2 {
+.removedChannelLabel_d7pfz2 {
     min-width: 0;
     overflow-wrap: anywhere
 }
@@ -313,4 +307,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=ab49ad43c8499386.css.map*/
+/*# sourceMappingURL=a002df15844591a9.css.map*/

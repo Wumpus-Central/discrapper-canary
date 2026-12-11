@@ -1,119 +1,122 @@
 n(321073);
 var l = n(582128),
-    i = n(855986),
-    r = n(587895),
-    a = n(317525),
-    u = n(71393),
-    s = n(576705),
-    o = n(233470),
-    d = n(260498),
-    c = n(951178),
-    f = n(426035),
-    p = n(959508);
+    i = n(435558),
+    r = n(855986),
+    a = n(587895),
+    u = n(47167),
+    s = n(734057),
+    o = n(317525),
+    d = n(71393),
+    c = n(576705),
+    p = n(994500),
+    f = n(287809),
+    v = n(233470),
+    g = n(260498),
+    m = n(951178),
+    h = n(426035),
+    y = n(959508);
 n(647193);
-var v = n(505807),
-    g = n(29790),
-    m = n(722701),
-    h = n(811587),
-    y = n(814662),
-    A = n(984782),
-    w = n(258576),
-    C = n(146587);
-let _ = new Set([c.q7.APP_CHANNEL, c.q7.VOICE_CHANNEL, c.q7.ACTIVITY]),
-    b = new Set([c.q7.BOT, c.q7.AUTOMOD, c.q7.OVERLAY]),
-    P = new Set([c.q7.ACTIVITY, c.q7.VOICE_CHANNEL]);
-function I(e, t) {
-    let n = e.includes(c.q7.APP_CHANNEL)
+var A = n(505807),
+    C = n(29790),
+    w = n(722701),
+    _ = n(811587),
+    b = n(814662),
+    P = n(984782),
+    I = n(652215),
+    j = n(258576),
+    S = n(146587);
+let k = new Set([m.q7.APP_CHANNEL, m.q7.VOICE_CHANNEL, m.q7.ACTIVITY]),
+    q = new Set([m.q7.BOT, m.q7.AUTOMOD, m.q7.OVERLAY]),
+    E = new Set([m.q7.ACTIVITY, m.q7.VOICE_CHANNEL]);
+function N(e, t) {
+    let n = e.includes(m.q7.APP_CHANNEL)
             ? [
                   {
-                      key: `${t}:surface:${c.q7.APP_CHANNEL}`,
+                      key: `${t}:surface:${m.q7.APP_CHANNEL}`,
                       group: t,
                       icon: "app_channel",
-                      label: C.intl.string(w.default.xI4N6Q),
+                      label: S.intl.string(j.default.xI4N6Q),
                       detail: null,
                   },
               ]
             : [],
-        l = A.N.filter((t) => {
+        l = P.N.filter((t) => {
             let [n] = t;
             return e.includes(n);
         }).map((e) => {
             let [n, l] = e;
-            return { key: `${t}:surface:${n}`, group: t, icon: n, label: C.intl.string(l), detail: null };
+            return { key: `${t}:surface:${n}`, group: t, icon: n, label: S.intl.string(l), detail: null };
         });
     return [...n, ...l];
 }
-function j(e, t, n) {
-    return { key: `${e}:channel:${t.id}`, group: e, icon: "app_channel", label: t.name, detail: n };
-}
-function S(e, t, n) {
+function x(e, t, n) {
     let l = t?.views,
         i = "user" === e.install_scope;
-    return null != l && null != n && (0, v.T)(l, n, { personal: i })
+    return null != l && null != n && (0, A.T)(l, n, { personal: i })
         ? {
               ...(n.activity !== l.mounts.activity ? { activity: n.activity } : {}),
               ...(!i && n.voiceChannel !== l.mounts.voiceChannel ? { voiceChannel: n.voiceChannel } : {}),
           }
         : null;
 }
-function k(e, t) {
+function H(e, t) {
     return { key: `modified:${e}`, group: "modified", icon: e, label: t, detail: null };
 }
-function q(e) {
-    return null != e && !0 !== e.safetyHold && (0, h.l)(e.publishState);
+function T(e) {
+    return null != e && !0 !== e.safetyHold && (0, _.l)(e.publishState);
 }
-function E(e) {
-    return null != e && r.A.isHydrated(e) ? (r.A.getApplication(e) ?? null) : null;
+function O(e) {
+    return null != e && a.A.isHydrated(e) ? (a.A.getApplication(e) ?? null) : null;
 }
-let N = new Map();
-function x(e) {
-    if (null == e || r.A.isHydrated(e)) return Promise.resolve();
-    let t = N.get(e);
+let L = new Map();
+function R(e) {
+    if (null == e || a.A.isHydrated(e)) return Promise.resolve();
+    let t = L.get(e);
     if (null != t) return t;
     let n = (async function (e) {
         try {
-            await (0, o.$N)(e);
+            await (0, v.$N)(e);
         } catch {
         } finally {
-            N.delete(e);
+            L.delete(e);
         }
     })(e);
-    return (N.set(e, n), n);
+    return (L.set(e, n), n);
 }
-async function T(e) {
-    let t = d.Ay.getProject(e);
-    null != t && (0, c._7)(t) && (await Promise.all([x(t.application_id), x(t.preview_application_id)]));
+async function B(e) {
+    let t = g.Ay.getProject(e);
+    null != t && (0, m._7)(t) && (await Promise.all([R(t.application_id), R(t.preview_application_id)]));
 }
 n.d(
     t,
     {},
     {
-        SB: q,
+        SB: T,
         _k: function (e) {
             let {
                     project: t,
                     status: n,
-                    liveApplication: o,
-                    previewApplication: v,
-                    pendingBotPermissions: h,
-                    liveCoverImage: N,
-                    previewCoverImage: x,
-                    removedBotPermissions: H,
-                } = (0, i.cf)(
-                    [d.Ay, m.A, r.A, u.A, a.A, s.A],
+                    liveApplication: v,
+                    previewApplication: A,
+                    pendingBotPermissions: _,
+                    liveCoverImage: L,
+                    previewCoverImage: R,
+                    removedBotPermissions: $,
+                } = (0, r.cf)(
+                    [g.Ay, w.A, a.A, d.A, o.A, c.A],
                     () =>
                         (function (e) {
-                            let t = null == e ? null : d.Ay.getProject(e);
+                            let t = null == e ? null : g.Ay.getProject(e);
                             if (null == t) return null;
-                            let n = d.Ay.getIntegrationStatus(t.id);
+                            let n = g.Ay.getIntegrationStatus(t.id);
                             return {
                                 project: t,
-                                status: m.A.getPublishStatus(t.id),
-                                liveApplication: E(t.application_id),
-                                previewApplication: E(t.preview_application_id),
+                                status: w.A.getPublishStatus(t.id),
+                                liveApplication: O(t.application_id),
+                                previewApplication: O(t.preview_application_id),
                                 pendingBotPermissions:
                                     "guild" === t.install_scope
-                                        ? (0, f.P8)(t, null == t.guild_id ? null : u.A.getGuild(t.guild_id), n)
+                                        ? (0, h.P8)(t, null == t.guild_id ? null : d.A.getGuild(t.guild_id), n)
                                         : null,
                                 liveCoverImage: n?.cover_image,
                                 previewCoverImage: n?.preview_cover_image,
@@ -132,8 +135,39 @@ n.d(
                         },
                     [e],
                 ),
-                O = (0, i.bG)([p.A], () => (null == e ? null : p.A.getPending(e)), [e]),
-                L = l.useMemo(
+                z = (0, r.bG)([y.A], () => (null == e ? null : y.A.getPending(e)), [e]),
+                G = (0, r.bG)(
+                    [s.A, c.A, f.default, p.A],
+                    () => {
+                        var e, t, l, i;
+                        return (
+                            (e = s.A),
+                            (t = c.A),
+                            (l = f.default),
+                            (i = p.A),
+                            Object.fromEntries(
+                                ((0, C.I8)(n?.views)?.dropped.appChannels ?? []).flatMap((n) => {
+                                    let { id: r } = n,
+                                        a = e.getChannel(r);
+                                    return null == a
+                                        ? []
+                                        : [
+                                              [
+                                                  r,
+                                                  {
+                                                      name: (0, u.m1)(a, l, i),
+                                                      deletable: t.can(I.xBc.MANAGE_CHANNELS, a),
+                                                  },
+                                              ],
+                                          ];
+                                }),
+                            )
+                        );
+                    },
+                    [n],
+                    i.isEqual,
+                ),
+                M = l.useMemo(
                     () =>
                         null == t
                             ? []
@@ -142,38 +176,38 @@ n.d(
                                       n,
                                       l,
                                       { project: i, status: r, pendingBotPermissions: a, removedBotPermissions: u } = e,
-                                      s = S(i, r, e.pendingPlacement),
+                                      s = x(i, r, e.pendingPlacement),
                                       o = r?.newAppChannels ?? [],
-                                      d = C.intl.string(w.default.xI4N6Q),
-                                      f = o.map((e) => ({
+                                      d = S.intl.string(j.default.xI4N6Q),
+                                      c = o.map((e) => ({
                                           key: `added:channel:${e}`,
                                           group: "added",
                                           icon: "app_channel",
                                           label: e,
                                           detail: d,
                                       })),
-                                      p = I(
-                                          ((t = (0, A.DO)(i)), r?.views == null ? t : t.filter((e) => !_.has(e))),
+                                      p = N(
+                                          ((t = (0, P.DO)(i)), r?.views == null ? t : t.filter((e) => !k.has(e))),
                                           "added",
-                                      ).filter((e) => 0 === f.length || "app_channel" !== e.icon),
-                                      v = C.intl.string(w.default.wf2TdZ),
-                                      m = (null == a ? [] : (0, y.PR)(a)).map((e) => ({
+                                      ).filter((e) => 0 === c.length || "app_channel" !== e.icon),
+                                      f = S.intl.string(j.default.wf2TdZ),
+                                      v = (null == a ? [] : (0, b.PR)(a)).map((e) => ({
                                           key: `modified:permission:${e}`,
                                           group: "modified",
                                           icon: "permission",
                                           label: e,
-                                          detail: v,
+                                          detail: f,
                                       })),
-                                      h = C.intl.string(w.default.TRWWIX),
-                                      q = null == u ? null : (0, y.sx)(u, a),
-                                      E = (null == q ? [] : (0, y.PR)(q)).map((e) => ({
+                                      g = S.intl.string(j.default.TRWWIX),
+                                      h = null == u ? null : (0, b.sx)(u, a),
+                                      y = (null == h ? [] : (0, b.PR)(h)).map((e) => ({
                                           key: `modified:permission-removed:${e}`,
                                           group: "modified",
                                           icon: "permission",
                                           label: e,
-                                          detail: h,
+                                          detail: g,
                                       })),
-                                      N = (function (e) {
+                                      A = (function (e) {
                                           let {
                                               project: t,
                                               liveCoverImage: n,
@@ -181,13 +215,13 @@ n.d(
                                               liveApplication: i,
                                               previewApplication: r,
                                           } = e;
-                                          if (!(0, c._7)(t)) return [];
-                                          let a = C.intl.string(w.default.cNoEi9);
+                                          if (!(0, m._7)(t)) return [];
+                                          let a = S.intl.string(j.default.cNoEi9);
                                           return void 0 === n || void 0 === l
                                               ? null == i || null == r
                                                   ? []
                                                   : (r.coverImage ?? null) !== (i.coverImage ?? null)
-                                                    ? [k("cover", a)]
+                                                    ? [H("cover", a)]
                                                     : []
                                               : n === l
                                                 ? []
@@ -201,82 +235,81 @@ n.d(
                                                             detail: null,
                                                         },
                                                     ]
-                                                  : [k("cover", a)];
+                                                  : [H("cover", a)];
                                       })(e);
                                   return [
-                                      ...f,
+                                      ...c,
                                       ...p,
                                       ...(function (e) {
                                           let { project: t, liveApplication: n, previewApplication: l } = e;
-                                          if (null == n || null == l || !(0, c._7)(t)) return [];
+                                          if (null == n || null == l || !(0, m._7)(t)) return [];
                                           let i = [];
                                           return (
-                                              n.name !== t.name && i.push(k("name", C.intl.string(w.default.knevPu))),
+                                              n.name !== t.name && i.push(H("name", S.intl.string(j.default.knevPu))),
                                               null != l.icon &&
                                                   l.icon !== n.icon &&
-                                                  i.push(k("icon", C.intl.string(w.default.H14A8i))),
+                                                  i.push(H("icon", S.intl.string(j.default.H14A8i))),
                                               Array.from((l.description ?? "").trim())
                                                   .slice(0, 400)
                                                   .join("")
                                                   .trim() !== (n.description ?? "") &&
-                                                  i.push(k("description", C.intl.string(w.default.ynaGa1))),
+                                                  i.push(H("description", S.intl.string(j.default.ynaGa1))),
                                               i
                                           );
                                       })(e),
-                                      ...N.filter((e) => "modified" === e.group),
-                                      ...m,
-                                      ...E,
+                                      ...A.filter((e) => "modified" === e.group),
+                                      ...v,
+                                      ...y,
                                       ...(null == (n = r?.views?.mounts) || null == s
                                           ? []
                                           : [
-                                                [c.q7.ACTIVITY, n.activity, s.activity],
-                                                [c.q7.VOICE_CHANNEL, n.voiceChannel, s.voiceChannel],
+                                                [m.q7.ACTIVITY, n.activity, s.activity],
+                                                [m.q7.VOICE_CHANNEL, n.voiceChannel, s.voiceChannel],
                                             ].flatMap((e) => {
                                                 let [t, n, l] = e;
                                                 return void 0 === l
                                                     ? []
-                                                    : I([t], null == n ? "added" : null == l ? "removed" : "modified");
+                                                    : N([t], null == n ? "added" : null == l ? "removed" : "modified");
                                             })),
                                       ...(function (e, t, n) {
-                                          let l = (0, g.I8)(e?.views);
+                                          let l = (0, C.I8)(e?.views)?.dropped;
                                           if (null == l) return [];
-                                          let { moved: i, dropped: r } = l,
-                                              a = [
-                                                  ...(null != r.activity && n?.activity === void 0
-                                                      ? [c.q7.ACTIVITY]
-                                                      : []),
-                                                  ...(null != r.voiceChannel && n?.voiceChannel === void 0
-                                                      ? [c.q7.VOICE_CHANNEL]
-                                                      : []),
-                                              ];
-                                          return [
-                                              ...i.map((t) => {
-                                                  let n;
-                                                  return j(
-                                                      "modified",
-                                                      t,
-                                                      C.intl.formatToPlainString(w.default["5/4D6h"], {
-                                                          view:
-                                                              ((n = t.view),
-                                                              e?.views?.views.find((e) => e.id === n)?.name ?? n),
-                                                      }),
-                                                  );
-                                              }),
-                                              ...r.appChannels.map((e) => j("removed", e, t)),
-                                              ...I(a, "removed"),
+                                          let i = [
+                                              ...(null != l.activity && n?.activity === void 0 ? [m.q7.ACTIVITY] : []),
+                                              ...(null != l.voiceChannel && n?.voiceChannel === void 0
+                                                  ? [m.q7.VOICE_CHANNEL]
+                                                  : []),
                                           ];
-                                      })(r, d, s),
-                                      ...I(
+                                          return [
+                                              ...l.appChannels.map((e) =>
+                                                  (function (e, t) {
+                                                      let { id: n, name: l } = e;
+                                                      return {
+                                                          key: `removed:channel:${n}`,
+                                                          group: "removed",
+                                                          icon: "app_channel",
+                                                          label: S.intl.formatToPlainString(
+                                                              t?.deletable === !0 ? j.default.KinYZh : j.default.kHmH4q,
+                                                              { channel: t?.name ?? l },
+                                                          ),
+                                                          detail: null,
+                                                      };
+                                                  })(e, t?.[e.id]),
+                                              ),
+                                              ...N(i, "removed"),
+                                          ];
+                                      })(r, e.removedAppChannels, s),
+                                      ...N(
                                           ((l = i.preview_supported_surfaces),
-                                          r?.publishState === "live_outdated" && null != l && (0, c._7)(i)
+                                          r?.publishState === "live_outdated" && null != l && (0, m._7)(i)
                                               ? (i.supported_surfaces ?? []).filter(
                                                     (e) =>
-                                                        (b.has(e) || (null == r.views && P.has(e))) && !l.includes(e),
+                                                        (q.has(e) || (null == r.views && E.has(e))) && !l.includes(e),
                                                 )
                                               : []),
                                           "removed",
                                       ),
-                                      ...N.filter((e) => "removed" === e.group),
+                                      ...A.filter((e) => "removed" === e.group),
                                       ...(r?.views?.viewsWithoutAppChannel ?? []).map((e) => ({
                                           key: `cant-add-app-channel:${e}`,
                                           group: "cant_add",
@@ -288,27 +321,36 @@ n.d(
                               })({
                                   project: t,
                                   status: n,
-                                  liveApplication: o,
-                                  previewApplication: v,
-                                  pendingBotPermissions: h,
-                                  liveCoverImage: N,
-                                  previewCoverImage: x,
-                                  removedBotPermissions: H,
-                                  pendingPlacement: O,
+                                  liveApplication: v,
+                                  previewApplication: A,
+                                  pendingBotPermissions: _,
+                                  liveCoverImage: L,
+                                  previewCoverImage: R,
+                                  removedBotPermissions: $,
+                                  pendingPlacement: z,
+                                  removedAppChannels: G,
                               }),
-                    [t, n, o, v, h, N, x, H, O],
+                    [t, n, v, A, _, L, R, $, z, G],
                 ),
-                R = l.useMemo(
+                V = l.useMemo(
+                    () =>
+                        (0, C.I8)(n?.views)?.dropped.appChannels.map((e) => {
+                            let { id: t } = e;
+                            return t;
+                        }) ?? [],
+                    [n],
+                ),
+                Y = l.useMemo(
                     () =>
                         (function (e, t, n) {
-                            let l = (0, g.db)(t?.views),
-                                i = null == e ? null : S(e, t, n);
+                            let l = (0, C.db)(t?.views),
+                                i = null == e ? null : x(e, t, n);
                             if (null == i || t?.views == null) return l;
                             let r = e?.install_scope === "user",
                                 a =
                                     l ??
-                                    (0, g.aO)(
-                                        (0, g.$0)(t.views, {
+                                    (0, C.aO)(
+                                        (0, C.$0)(t.views, {
                                             personal: r,
                                             live: !0,
                                             buildAppChannels: t.previewAppChannels,
@@ -316,32 +358,33 @@ n.d(
                                     ),
                                 { activity: u = a.activity, voiceChannel: s = a.voice_channel } = i;
                             return { ...a, activity: u, voice_channel: s };
-                        })(t, n, O),
-                    [t, n, O],
+                        })(t, n, z),
+                    [t, n, z],
                 ),
-                $ =
+                W =
                     null != t &&
                     (function (e) {
                         let { project: t, liveApplication: n, previewApplication: l } = e;
-                        return !(0, c._7)(t) || (null != n && null != l);
-                    })({ project: t, status: n, liveApplication: o, previewApplication: v, pendingBotPermissions: h }),
-                z = null != t && q(n);
+                        return !(0, m._7)(t) || (null != n && null != l);
+                    })({ project: t, status: n, liveApplication: v, previewApplication: A, pendingBotPermissions: _ }),
+                D = null != t && T(n);
             return (
                 l.useEffect(() => {
-                    null != e && z && !$ && T(e);
-                }, [e, z, $]),
+                    null != e && D && !W && B(e);
+                }, [e, D, W]),
                 {
-                    changes: L,
-                    listed: z,
-                    pendingBotPermissions: h,
-                    viewPlacement: R,
+                    changes: M,
+                    listed: D,
+                    pendingBotPermissions: _,
+                    viewPlacement: Y,
                     appChannelsLimitCaption:
                         0 === (n?.views?.viewsWithoutAppChannel ?? []).length
                             ? null
-                            : C.intl.formatToPlainString(w.default.ksmlIO, { used: 5, limit: 5 }),
+                            : S.intl.formatToPlainString(j.default.ksmlIO, { used: 5, limit: 5 }),
+                    removedAppChannelIds: V,
                 }
             );
         },
-        ms: T,
+        ms: B,
     },
 );

@@ -18095,23 +18095,23 @@ function g4(e) {
                     : null,
             ],
         });
-    let l = "modified" === t.group && "app_channel" === t.icon;
+    let l = "removed" === t.group && "app_channel" === t.icon;
     return (0, i.jsxs)("li", {
         className: g1.nM,
         children: [
             (0, i.jsx)(n, { size: "refresh_sm", color: "currentColor", className: g1.aL, "aria-hidden": !0 }),
             (0, i.jsx)("div", {
-                className: l ? g1.fE : g1.xZ,
+                className: l ? g1.Ep : g1.xZ,
                 children: (0, i.jsx)(p.E, {
                     variant: "body-md/medium",
                     color: "text-default",
-                    lineClamp: 1,
+                    lineClamp: l ? void 0 : 1,
                     children: t.label,
                 }),
             }),
             null != t.detail
                 ? (0, i.jsx)("div", {
-                      className: l ? g1.yb : g1.qn,
+                      className: g1.qn,
                       children: (0, i.jsx)(p.E, {
                           variant: "body-xs/normal",
                           color: "text-subtle",
@@ -18126,22 +18126,28 @@ function g5(e) {
     let { request: t, onClose: n } = e,
         { projectId: l, publishOptions: r } = t,
         s = (0, e5.Ay)(l, r),
-        { changes: u, pendingBotPermissions: o, viewPlacement: c, appChannelsLimitCaption: f } = (0, gQ._k)(l),
-        m = u.length > 0,
-        h = u.some((e) => "cant_add" !== e.group) || (s?.state !== "up_to_date" && s?.state !== "auto_synced"),
-        v = a.useId(),
-        b = a.useRef(null);
+        {
+            changes: u,
+            pendingBotPermissions: o,
+            viewPlacement: c,
+            appChannelsLimitCaption: f,
+            removedAppChannelIds: m,
+        } = (0, gQ._k)(l),
+        h = u.length > 0,
+        v = u.some((e) => "cant_add" !== e.group) || (s?.state !== "up_to_date" && s?.state !== "auto_synced"),
+        b = a.useId(),
+        j = a.useRef(null);
     ((0, gZ.A)(l),
         a.useEffect(() => {
-            b.current?.focus({ preventScroll: !0 });
+            j.current?.focus({ preventScroll: !0 });
         }, []));
-    let j = s?.status?.publishedAt,
-        y = null == j ? 0 / 0 : Date.parse(j);
+    let y = s?.status?.publishedAt,
+        w = null == y ? 0 / 0 : Date.parse(y);
     return (0, i.jsxs)("div", {
-        ref: b,
+        ref: j,
         className: g1.SW,
         role: "dialog",
-        "aria-labelledby": v,
+        "aria-labelledby": b,
         tabIndex: -1,
         children: [
             (0, i.jsxs)("div", {
@@ -18151,7 +18157,7 @@ function g5(e) {
                         className: g1.wx,
                         children: [
                             (0, i.jsx)(g.D, {
-                                id: v,
+                                id: b,
                                 variant: "heading-md/semibold",
                                 children: eu.intl.string(es.default.XhR1Pu),
                             }),
@@ -18162,14 +18168,14 @@ function g5(e) {
                             }),
                         ],
                     }),
-                    m
+                    h
                         ? (0, i.jsx)("div", {
                               className: g1.TN,
                               children: g3.map((e) => {
                                   let { group: t, label: n, color: l } = e,
                                       r = u.filter((e) => e.group === t);
                                   if (0 === r.length) return null;
-                                  let a = `${v}-${t}`;
+                                  let a = `${b}-${t}`;
                                   return (0, i.jsxs)(
                                       "section",
                                       {
@@ -18211,32 +18217,32 @@ function g5(e) {
                             (0, i.jsx)(p.E, {
                                 variant: "body-sm/normal",
                                 color: "text-strong",
-                                children: eu.intl.string(h ? es.default["+0zXcl"] : es.default.gzWSCE),
+                                children: eu.intl.string(v ? es.default["+0zXcl"] : es.default.gzWSCE),
                             }),
-                            Number.isNaN(y)
+                            Number.isNaN(w)
                                 ? null
                                 : (0, i.jsx)(p.E, {
                                       variant: "body-xs/normal",
                                       color: "text-subtle",
-                                      children: eu.intl.formatToPlainString(es.default.NuKw7I, { time: (0, gY.jb)(y) }),
+                                      children: eu.intl.formatToPlainString(es.default.NuKw7I, { time: (0, gY.jb)(w) }),
                                   }),
                         ],
                     }),
                     (0, i.jsx)(x.$, {
-                        variant: h ? "primary" : "secondary",
+                        variant: v ? "primary" : "secondary",
                         text: eu.intl.string(es.default["120EFN"]),
                         disabled: null == s || s.disabled,
                         onClick: function () {
                             (n(),
-                                (async function (e, t, n) {
-                                    let { projectId: l, publishOptions: r, entryPoint: i } = e;
-                                    (0, gJ.zv)(l, !0);
+                                (async function (e, t, n, l) {
+                                    let { projectId: r, publishOptions: i, entryPoint: a } = e;
+                                    (0, gJ.zv)(r, !0);
                                     try {
                                         if (null != t)
                                             try {
                                                 let e;
                                                 await Promise.race([
-                                                    (0, tM.rj)(l, t),
+                                                    (0, tM.rj)(r, t),
                                                     new Promise((t, n) => {
                                                         e = setTimeout(
                                                             () => n(Error("Timed out allowing bot permissions")),
@@ -18251,13 +18257,18 @@ function g5(e) {
                                                 });
                                                 return;
                                             }
-                                        await (0, e5.FZ)(l, i, r, null == n ? void 0 : { viewMounts: n });
+                                        await (0, e5.FZ)(
+                                            r,
+                                            a,
+                                            i,
+                                            null == n ? void 0 : { viewMounts: n, removedAppChannelIds: l },
+                                        );
                                     } catch (e) {
-                                        console.error("[conjure] publish action failed", l, e);
+                                        console.error("[conjure] publish action failed", r, e);
                                     } finally {
-                                        (0, gJ.zv)(l, !1);
+                                        (0, gJ.zv)(r, !1);
                                     }
-                                })(t, o, c));
+                                })(t, o, c, m));
                         },
                     }),
                 ],

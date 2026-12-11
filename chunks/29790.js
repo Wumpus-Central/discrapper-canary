@@ -106,26 +106,26 @@ function o(e) {
 function d(e) {
     if (null == e || !e.placed || 0 === e.missingViews.length) return null;
     let n = new Set(e.missingViews),
-        t = e.views[0]?.id ?? null,
-        { activity: l, voiceChannel: a, appChannels: u } = e.mounts,
-        r = (e) => null != e && n.has(e),
-        i = u.filter((e) => n.has(e.view));
-    if (!r(l) && !r(a) && 0 === i.length) return null;
-    let c = u.flatMap((e) => (n.has(e.view) ? (null == t ? [] : [{ ...e, view: t }]) : [e]));
-    return {
-        wire: {
-            activity: r(l) ? null : l,
-            voice_channel: r(a) ? null : a,
-            app_channels: c.map((e) => {
-                let { name: n, view: t } = e;
-                return { name: n, view: t };
-            }),
-        },
-        moved: null == t ? [] : i.map((e) => ({ ...e, view: t })),
-        dropped: { activity: r(l) ? l : null, voiceChannel: r(a) ? a : null, appChannels: null == t ? i : [] },
-    };
+        { activity: t, voiceChannel: l, appChannels: a } = e.mounts,
+        u = (e) => null != e && n.has(e),
+        r = a.filter((e) => n.has(e.view));
+    return u(t) || u(l) || 0 !== r.length
+        ? {
+              wire: {
+                  activity: u(t) ? null : t,
+                  voice_channel: u(l) ? null : l,
+                  app_channels: a
+                      .filter((e) => !n.has(e.view))
+                      .map((e) => {
+                          let { name: n, view: t } = e;
+                          return { name: n, view: t };
+                      }),
+              },
+              dropped: { activity: u(t) ? t : null, voiceChannel: u(l) ? l : null, appChannels: r },
+          }
+        : null;
 }
-function v(e, n) {
+function C(e, n) {
     return !n.some((n) => n.name === (0, a.A)(h(e)));
 }
 t.d(
@@ -185,7 +185,7 @@ t.d(
                   : f;
         },
         F7: function (e, n) {
-            return e.appChannels.filter((e) => v(e, n)).length;
+            return e.appChannels.filter((e) => C(e, n)).length;
         },
         I8: d,
         OT: function (e, n, t) {
@@ -298,7 +298,7 @@ t.d(
                         name: r,
                         missing: i,
                         channels: c.map((e) => e.existing?.currentName ?? (0, a.A)(e.name)),
-                        createsChannel: c.some((e) => v(e, t)),
+                        createsChannel: c.some((e) => C(e, t)),
                     };
                 return (
                     !i && (l.has(n) && 0 === c.length ? (s.status = "cant_add") : u.has(n) || (s.status = "unplaced")),
