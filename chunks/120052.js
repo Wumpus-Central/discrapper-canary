@@ -5,7 +5,8 @@ e.exports = {
     a$: "categoryPill_X9_kMu",
     Yl: "categoryIcon_X9_kMu category_X9_kMu",
     wH: "selected_X9_kMu",
-    xi: "categoryIconIcon_X9_kMu",
     ks: "categoryIconWithExpressiveGradient_X9_kMu",
-    cN: "categoryIconGradient_X9_kMu",
+    xi: "categoryIconIcon_X9_kMu",
+    sU: "expressiveGradientGlow_X9_kMu",
+    Qh: "newDot_X9_kMu",
 };

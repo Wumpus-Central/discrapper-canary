@@ -12,46 +12,47 @@ var i = n(477900),
     A = n(895220),
     f = n(453997),
     h = n(439096),
-    I = n(980504),
-    p = n(792996),
-    m = n(130496),
-    g = n(575055);
+    I = n(232212),
+    p = n(980504),
+    m = n(792996),
+    g = n(130496),
+    T = n(575055);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { channel: t, isInteractive: n, analyticsLocations: T, onViewClick: S } = e,
-                N = (0, E.GV)(),
-                C = (0, A.A)(I._T),
-                O = r.useMemo(
+            let { channel: t, isInteractive: n, analyticsLocations: S, onViewClick: N } = e,
+                C = (0, E.GV)(),
+                O = (0, A.A)(p._T),
+                R = r.useMemo(
                     () =>
-                        C.slice(0, 3).map((e) => ({
+                        O.slice(0, 3).map((e) => ({
                             ...e,
                             type: f.p.DEFAULT,
                             analyticsLocationSection: _.A.SOUNDBOARD_NITRO_SOUNDS_SECTION,
                         })),
-                    [C],
+                    [O],
                 );
-            return 0 === O.length
+            return 0 === R.length
                 ? null
                 : (0, i.jsxs)("section", {
-                      className: g.Ww,
-                      "aria-labelledby": N,
+                      className: T.Ww,
+                      "aria-labelledby": C,
                       children: [
                           (0, i.jsxs)("div", {
-                              className: g.N1,
+                              className: T.N1,
                               children: [
                                   (0, i.jsxs)("div", {
-                                      className: g.TK,
+                                      className: T.TK,
                                       children: [
                                           (0, i.jsx)(a.NitroWheelIcon, { size: "xs", color: s.A.colors.ICON_DEFAULT }),
                                           (0, i.jsx)(l.E, {
-                                              id: N,
+                                              id: C,
                                               variant: "body-sm/medium",
                                               color: "text-default",
-                                              children: p.intl.formatToPlainString(m.default.sScunQ, {
-                                                  count: C.length,
+                                              children: m.intl.formatToPlainString(g.default.sScunQ, {
+                                                  count: O.length,
                                               }),
                                           }),
                                           (0, i.jsx)(o.E, { type: "beta", variant: "primary" }),
@@ -64,8 +65,8 @@ n.d(
                                       fullWidth: !1,
                                       children: [
                                           (0, i.jsx)(c.Q, {
-                                              text: p.intl.string(p.t["HO/oXl"]),
-                                              onClick: S,
+                                              text: m.intl.string(m.t["HO/oXl"]),
+                                              onClick: N,
                                               size: "sm",
                                               variant: "primary",
                                               textVariant: "body-sm/medium",
@@ -79,7 +80,13 @@ n.d(
                                   }),
                               ],
                           }),
-                          (0, i.jsx)(h.A, { channel: t, isInteractive: n, analyticsLocations: T, sounds: O }),
+                          (0, i.jsx)(h.A, {
+                              channel: t,
+                              isInteractive: n,
+                              analyticsLocations: S,
+                              sounds: R,
+                              onUpsellOpen: I.Ru,
+                          }),
                       ],
                   });
         },

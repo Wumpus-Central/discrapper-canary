@@ -1,28 +1,27 @@
-n.d(t, { J: () => E, A: () => I });
+n.d(t, { J: () => g, A: () => I });
 var i = n(477900),
     l = n(582128),
     s = n(503698),
     r = n.n(s),
     o = n(837381),
     a = n(962125),
-    c = n(151271),
-    u = n(116903),
-    d = n(602034),
-    m = n(855986),
-    f = n(775602);
-function h(e) {
-    let t = document.activeElement?.getAttribute(d.eM);
-    return null == t ? null : e((0, d.HP)(t));
+    c = n(116903),
+    u = n(602034),
+    d = n(855986),
+    m = n(775602);
+function f(e) {
+    let t = document.activeElement?.getAttribute(u.eM);
+    return null == t ? null : e((0, u.HP)(t));
 }
-function g(e, t, n) {
+function h(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 8,
         l = arguments.length > 4 ? arguments[4] : void 0,
         s = l ?? ++n.current;
     if (s !== n.current) return;
-    let r = document.querySelector((0, d.Mz)((0, d.t$)(e, t)));
-    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => g(e, t, n, i - 1, s));
+    let r = document.querySelector((0, u.Mz)((0, u.t$)(e, t)));
+    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => h(e, t, n, i - 1, s));
 }
-function E(e) {
+function g(e) {
     return {
         itemIdForIndex: (t) => `${e}${t}`,
         parseIndex: (t) => {
@@ -34,6 +33,7 @@ function E(e) {
         },
     };
 }
+var E = n(100894);
 n(652215);
 var p = n(14753);
 let I = function (e) {
@@ -41,7 +41,7 @@ let I = function (e) {
             categoryListRef: t,
             expressionsListRef: n,
             categories: s,
-            store: d,
+            store: u,
             children: I,
             renderListHeader: A,
             listHeaderHeight: y,
@@ -58,9 +58,9 @@ let I = function (e) {
             navId: T,
             itemIdPrefix: k,
         } = e,
-        w = d.useStore((e) => e.activeCategoryIndex),
+        w = u.useStore((e) => e.activeCategoryIndex),
         L = null != T && null != k,
-        { itemIdForIndex: P, parseIndex: M } = l.useMemo(() => E(k ?? "expression-category-"), [k]),
+        { itemIdForIndex: P, parseIndex: M } = l.useMemo(() => g(k ?? "expression-category-"), [k]),
         D = (function (e) {
             let {
                     navId: t,
@@ -70,12 +70,12 @@ let I = function (e) {
                     rowCount: r,
                     activeIndex: o,
                     getScrollOffsetForIndex: a,
-                    enabled: c = !0,
+                    enabled: u = !0,
                 } = e,
-                d = (0, m.bG)([f.Ay], () => f.Ay.keyboardModeEnabled),
+                g = (0, d.bG)([m.Ay], () => m.Ay.keyboardModeEnabled),
                 E = l.useRef(null),
                 p = l.useRef(0),
-                I = c && d;
+                I = u && g;
             l.useEffect(
                 () => () => {
                     p.current += 1;
@@ -93,7 +93,7 @@ let I = function (e) {
                     (e, n) => {
                         let l = s(n);
                         if (null != l) {
-                            let e = h(s) ?? E.current;
+                            let e = f(s) ?? E.current;
                             (A(l, null == e || l >= e), (E.current = l));
                         } else E.current = null;
                         let r = document.querySelector(e);
@@ -101,13 +101,13 @@ let I = function (e) {
                             ((p.current += 1), r.focus());
                             return;
                         }
-                        null != l && g(t, i(l), p);
+                        null != l && h(t, i(l), p);
                     },
                     [i, t, s, A],
                 ),
                 x = l.useCallback(
                     (e, n) => {
-                        (A(e, n), (E.current = e), g(t, i(e), p));
+                        (A(e, n), (E.current = e), h(t, i(e), p));
                     },
                     [i, t, A],
                 ),
@@ -133,14 +133,14 @@ let I = function (e) {
                     [n],
                 ),
                 C = l.useCallback(() => {
-                    let e = h(s) ?? E.current;
+                    let e = f(s) ?? E.current;
                     null == e || e >= r - 1 || x(e + 1, !0);
                 }, [x, s, r]),
                 N = l.useCallback(() => {
-                    let e = h(s) ?? E.current;
+                    let e = f(s) ?? E.current;
                     null == e || e <= 0 || x(e - 1, !1);
                 }, [x, s]),
-                S = (0, u.Ay)({
+                S = (0, c.Ay)({
                     id: t,
                     isEnabled: I,
                     setFocus: y,
@@ -152,7 +152,7 @@ let I = function (e) {
                 v = S.setFocus;
             return (
                 l.useEffect(() => {
-                    if (!c || o < 0 || o >= r) return;
+                    if (!u || o < 0 || o >= r) return;
                     let e = n.current?.getScrollerNode();
                     if (null != e && e.contains(document.activeElement)) return;
                     let t = 0,
@@ -164,7 +164,7 @@ let I = function (e) {
                     return () => {
                         (cancelAnimationFrame(l), cancelAnimationFrame(t));
                     };
-                }, [o, n, c, i, v, r]),
+                }, [o, n, u, i, v, r]),
                 S
             );
         })({
@@ -193,14 +193,7 @@ let I = function (e) {
                 })));
         }, [t, n, i]);
     })({ activeIndex: w, categoryListRef: t, getScrollOffsetForIndex: C });
-    let U = l.useCallback(
-            (e) => {
-                let { searchQuery: t } = c.RQ.getState();
-                (d.setActiveCategoryIndex(e),
-                    "" !== t ? (0, c.Ri)("") : n.current?.scrollToSectionTop(e, { offset: N?.(e) }));
-            },
-            [n, d, N],
-        ),
+    let U = (0, E.A)({ expressionsListRef: n, store: u, getScrollOffsetForCategory: N }),
         G = l.useCallback((e) => b(s[e], e, () => U(e), w === e), [w, s, U, b]),
         F = l.useMemo(() => ("function" == typeof S ? (e) => S(s[e], e) : S), [s, S]),
         K = (0, i.jsx)(a.A, {

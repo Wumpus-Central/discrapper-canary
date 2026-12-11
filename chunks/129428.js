@@ -264,12 +264,19 @@ function ew(e) {
         h = f && d,
         I = (0, n.jsxs)(n.Fragment, {
             children: [
-                (0, n.jsx)(o.D, {
+                (0, n.jsxs)(o.D, {
                     className: k()(eN.Vs, { [eN.wH]: i }),
                     "aria-pressed": i,
                     "aria-label": b.intl.formatToPlainString(b.t.zrtAwA, { clipNumber: l + 1 }),
                     onClick: () => a(t.key),
-                    children: (0, n.jsx)(eg.A, { item: t, ringSize: "sm", className: eN.nC }),
+                    children: [
+                        (0, n.jsx)(eg.A, { item: t, ringSize: "sm", className: eN.nC }),
+                        (0, n.jsx)("svg", {
+                            className: eN.hN,
+                            "aria-hidden": !0,
+                            children: (0, n.jsx)("rect", { className: eN.nI }),
+                        }),
+                    ],
                 }),
                 h && (0, n.jsx)(ev.jV, { buttonRef: c(t.key), className: eN.BU }),
             ],

@@ -154,7 +154,7 @@ var i = {
     "./ClipsIcon.web.tsx": ["176781", []],
     "./EmojiWearyFaceIcon.web.tsx": ["122451", [826640]],
     "./StickerRetryIcon.web.tsx": ["496869", [60870]],
-    "./XXsmallIcon.web.tsx": ["342917", [340070]],
+    "./XXsmallIcon.web.tsx": ["342917", []],
     "./AppleBrandLightIcon.web.tsx": ["612933", [672870]],
     "./ArrowSmallRightIcon.web.tsx": ["935286", []],
     "./ExperimentalMicrophoneSparkleMutedIcon.web.tsx": ["178233", [531490]],

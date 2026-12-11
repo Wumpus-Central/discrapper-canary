@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => e1 }));
+(n.r(t), n.d(t, { default: () => e2 }));
 var l,
     i = n(477900),
     s = n(582128),
@@ -263,17 +263,16 @@ function eo() {
                                                         n.e(66149),
                                                         n.e(281342),
                                                         n.e(967850),
+                                                        n.e(164483),
                                                         n.e(67909),
                                                         n.e(916885),
                                                         n.e(272804),
+                                                        n.e(307318),
                                                         n.e(545666),
                                                         n.e(291329),
-                                                        n.e(594147),
-                                                        n.e(307318),
-                                                        n.e(929316),
+                                                        n.e(449933),
                                                         n.e(405714),
-                                                        n.e(360732),
-                                                        n.e(254929),
+                                                        n.e(191931),
                                                         n.e(953032),
                                                         n.e(192985),
                                                         n.e(523753),
@@ -1010,7 +1009,7 @@ function e0(e) {
     r.w.set(eH, e);
 }
 let e9 = null;
-function e2(e) {
+function e1(e) {
     let { resizableNode: t, onResize: n, onResizeEnd: l } = e,
         s = (0, m.A)({
             minDimension: 320,
@@ -1023,7 +1022,7 @@ function e2(e) {
         });
     return (0, i.jsx)("div", { onMouseDown: s, className: e$.Di, "aria-hidden": !0 });
 }
-function e1() {
+function e2() {
     let e = (0, x.fy)().metadata,
         t = (0, f.h)(e?.applicationId),
         n = s.useRef(!1),
@@ -1066,7 +1065,7 @@ function e1() {
         className: e$.nE,
         style: { width: E },
         children: [
-            (0, i.jsx)(e2, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
+            (0, i.jsx)(e1, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
             (0, i.jsx)(c.F, {
                 component: v,
                 children: (0, i.jsx)("div", {

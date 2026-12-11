@@ -1,3 +1,32 @@
+.soundAddButton_J7VcHX {
+    background: initial;
+    border: 1px dashed var(--border-subtle);
+    color: var(--text-muted);
+    cursor: pointer
+}
+
+.soundAddButton_J7VcHX:hover {
+    border-color: var(--border-normal);
+    color: var(--text-default)
+}
+
+.soundAddButton_J7VcHX.focused_J7VcHX {
+    border-color: var(--border-strong);
+    color: var(--text-default)
+}
+
+.soundAddButton_J7VcHX svg {
+    margin-inline-end: 3px
+}
+
+.disabled_J7VcHX {
+    pointer-events: none
+}
+
+.soundAddButtonWrapper_J7VcHX {
+    background: var(--background-base-lower)
+}
+
 .wishlistButton_-SUGNi {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -153,4 +182,4 @@
     justify-content: center
 }
 
-/*# sourceMappingURL=929316.d6b48b64236fab55.css.map*/
+/*# sourceMappingURL=449933.46a79c192ca05dd7.css.map*/
