@@ -165,13 +165,14 @@
     text-align: end
 }
 
-.rowBadge_kC-5jq,
 .rowKind_kC-5jq {
     flex-shrink: 0
 }
 
+.rowAction_kC-5jq,
 .rowBadge_kC-5jq {
     display: flex;
+    flex-shrink: 0;
     margin-inline-start: auto
 }
 
@@ -319,4 +320,4 @@
     padding-block: var(--space-16)
 }
 
-/*# sourceMappingURL=fc46399638022118.css.map*/
+/*# sourceMappingURL=af4c0319cbdac7d0.css.map*/

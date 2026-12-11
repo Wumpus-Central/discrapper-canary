@@ -19018,7 +19018,7 @@ function pa(e) {
             }
         }, [s, O?.status, q]);
     (0, eL.z)(F, t1);
-    let t2 = null == s || eg ? void 0 : () => (0, tG.A)(s.id, { guildId: k, isPreview: !0 }),
+    let t2 = null == s || eg ? void 0 : () => (0, tG.A)(s.id, { guildId: k, isPreview: !0, onOpenChat: $ }),
         t3 = ep.modes.includes("widget") && "available" === ep.profileState ? eE : null,
         t4 = null == s ? null : (0, i.jsx)(pt, { project: s, button: tX }),
         t5 = eu.intl.string(es.default.FzfmQ8),
