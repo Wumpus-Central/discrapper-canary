@@ -88,6 +88,7 @@ let u = new l.A("ProductCatalog.tsx"),
             r.bb.APP_ICONS,
             r.bb.PREMIUM_COLLECTIBLES,
             r.bb.PREMIUM_TENURE_BADGE,
+            r.bb.CUSTOM_TYPING_INDICATOR,
         ]),
     },
     E = new Set([r.bb.BOOST_DISCOUNT, r.bb.FREE_BOOSTS, r.bb.PREMIUM_TENURE_BADGE]);
