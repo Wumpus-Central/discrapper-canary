@@ -15,9 +15,9 @@ var l,
     h = s(298072),
     f = s(682301),
     _ = s(841702),
-    A = s(466459);
+    C = s(466459);
 (s(321073), s(134528), s(947204));
-var C = s(334279);
+var A = s(334279);
 function k(e) {
     return { currentSkuId: e, history: [], hasSwapped: !1 };
 }
@@ -27,7 +27,7 @@ function O(e, t) {
             let { nextSkuId: s, leftSkuId: l } = t,
                 i = e.history.filter((e) => e !== s && e !== l);
             return (
-                C.I.ALL.has(l) || i.push(l), { currentSkuId: s, history: i.slice(-20), hasSwapped: !0, tile: t.tile }
+                A.I.ALL.has(l) || i.push(l), { currentSkuId: s, history: i.slice(-20), hasSwapped: !0, tile: t.tile }
             );
         }
         case "GO_BACK": {
@@ -51,8 +51,8 @@ function m(e) {
     return t.at(-1) ?? null;
 }
 var R = s(623373),
-    T = s(599062),
-    y = s(777671);
+    y = s(599062),
+    T = s(777671);
 let g = (0, s(945810).mj)({
     name: "2026-11-shop-pdp-similar-items",
     kind: "user",
@@ -61,12 +61,12 @@ let g = (0, s(945810).mj)({
 });
 var v = s(517461),
     M = (((l = {}).LOADING = "loading"), (l.SUCCESS = "success"), (l.ERROR = "error"), (l.STOPPED = "stopped"), l),
-    L =
+    w =
         (((i = {}).SIMILAR_ITEMS = "similar_items"),
         (i.COLLECTION_FALLBACK = "collection_fallback"),
         (i.LAST_VIEWED = "last_viewed"),
         i),
-    w = s(821925),
+    L = s(821925),
     P = s(295586),
     x = s(993408),
     b = s(986630),
@@ -77,7 +77,7 @@ function F(e, t, s, l) {
             let i = (function (e, t, s) {
                 let { skuId: l, product: i } = e,
                     r = i.skus.find((e) => e.id === l);
-                if (null == r || !r.isAvailable() || C.I.ALL.has(l) || l === N.Dp.ORB_PROFILE_BADGE) return null;
+                if (null == r || !r.isAvailable() || A.I.ALL.has(l) || l === N.Dp.ORB_PROFILE_BADGE) return null;
                 let n = b.A.fromStorefrontProductRecord(i, { flattenVariantSkuId: l });
                 if (
                     null == n ||
@@ -87,7 +87,7 @@ function F(e, t, s, l) {
                         null == (0, R.CW)({ product: n, hasShopDiscount: s }))
                 )
                     return null;
-                let { isPurchased: a, isPartiallyOwnedBundle: u } = (0, A.o)(t, n);
+                let { isPurchased: a, isPartiallyOwnedBundle: u } = (0, C.o)(t, n);
                 return { skuId: l, sku: r, product: n, isOwned: a || u };
             })(e, s, l);
             return null != i ? [{ productId: e.product.id, item: i }] : [];
@@ -108,54 +108,54 @@ var D = s(158390),
     V = s(350172),
     B = s(103348),
     q = s(773669),
-    W = s(927813);
-let $ = 30 * W.A.Millis.MINUTE,
-    z = {};
-function K() {
-    z = {};
+    $ = s(927813);
+let z = 30 * $.A.Millis.MINUTE,
+    K = {};
+function W() {
+    K = {};
 }
 class Y extends a.Ay.Store {
     static displayName = "ShopSimilarItemsStore";
     initialize() {
-        this.syncWith([q.default], K);
+        this.syncWith([q.default], W);
     }
     getFetchState(e) {
-        return z[e]?.state;
+        return K[e]?.state;
     }
     getResult(e) {
-        let t = z[e];
+        let t = K[e];
         return t?.state === M.SUCCESS ? t.result : void 0;
     }
     isFallback(e) {
-        let t = z[e];
+        let t = K[e];
         return t?.state === M.SUCCESS && t.isFallback;
     }
     shouldFetch(e) {
-        let t = z[e];
+        let t = K[e];
         return (
             null == t ||
             t.state === M.ERROR ||
-            (t.state === M.SUCCESS && (t.isFallback || Date.now() - t.fetchedAt >= $))
+            (t.state === M.SUCCESS && (t.isFallback || Date.now() - t.fetchedAt >= z))
         );
     }
 }
-let Q = new Y(U.h, {
+let Z = new Y(U.h, {
     SHOP_SIMILAR_ITEMS_FETCH_START: function (e) {
         let { seedSkuId: t } = e;
-        z = { ...z, [t]: { state: M.LOADING } };
+        K = { ...K, [t]: { state: M.LOADING } };
     },
     SHOP_SIMILAR_ITEMS_FETCH_SUCCESS: function (e) {
         let { seedSkuId: t, result: s, isFallback: l = !1 } = e;
-        z = { ...z, [t]: { state: M.SUCCESS, fetchedAt: Date.now(), result: s, isFallback: l } };
+        K = { ...K, [t]: { state: M.SUCCESS, fetchedAt: Date.now(), result: s, isFallback: l } };
     },
     SHOP_SIMILAR_ITEMS_FETCH_FAILURE: function (e) {
         let { seedSkuId: t, isFinal: s = !1 } = e;
-        z = { ...z, [t]: { state: s ? M.STOPPED : M.ERROR } };
+        K = { ...K, [t]: { state: s ? M.STOPPED : M.ERROR } };
     },
-    LOGOUT: K,
+    LOGOUT: W,
 });
-var Z = s(652215);
-let J = new D.A(2 * W.A.Millis.SECOND, 5 * W.A.Millis.MINUTE),
+var Q = s(652215);
+let J = new D.A(2 * $.A.Millis.SECOND, 5 * $.A.Millis.MINUTE),
     X = 0,
     ee = 0;
 async function et(e, t, s) {
@@ -168,7 +168,7 @@ async function et(e, t, s) {
         try {
             let t = await j.Bo.get({
                 url: "/storefront/similar-items",
-                query: { seed_sku_ids: [e], application_ids: [Z.FYj], limit: 24, hydrate: !0, locale: i },
+                query: { seed_sku_ids: [e], application_ids: [Q.FYj], limit: 24, hydrate: !0, locale: i },
                 rejectWithError: !0,
             });
             if (r()) return;
@@ -193,7 +193,7 @@ async function et(e, t, s) {
                 return void U.h.dispatch({ type: "SHOP_SIMILAR_ITEMS_FETCH_FAILURE", seedSkuId: e, isFinal: !0 });
             let s = null != t.status && (0, j.RU)(t.status),
                 l = t.retryAfter ?? (s ? 5 : null),
-                i = null != l ? l * W.A.Millis.SECOND : void 0;
+                i = null != l ? l * $.A.Millis.SECOND : void 0;
             X = Date.now() + J.fail(void 0, i);
         }
     let n =
@@ -242,20 +242,20 @@ var el = s(503698),
     eh = s(139286),
     ef = s(146423),
     e_ = s(460442),
-    eA = s(129230),
-    eC = s(966619),
+    eC = s(129230),
+    eA = s(966619),
     ek = s(918838),
     eO = s(536572),
     em = s(140877),
     eR = s(561769),
-    eT = s(699976),
-    ey = s(146587),
+    ey = s(699976),
+    eT = s(146587),
     eg = s(498654);
 let ev = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
     eM = (e) => {
         let { trayId: t, isOpen: s, onToggle: l, skuId: i, productSkuIds: a } = e,
             { analyticsLocations: u } = (0, eE.Ay)(),
-            d = (0, eC.R)({ skuId: i, productSkuIds: a, analyticsLocations: u }),
+            d = (0, eA.R)({ skuId: i, productSkuIds: a, analyticsLocations: u }),
             o = n.useCallback(() => {
                 (d(s ? N.sH.CLOSE_RECOMMENDATION_TRAY : N.sH.OPEN_RECOMMENDATION_TRAY), l());
             }, [d, s, l]);
@@ -281,15 +281,15 @@ let ev = Array.from({ length: 6 }, (e, t) => `skeleton-${t}`),
                     variant: "body-sm/medium",
                     color: "text-strong",
                     className: eg.BJ,
-                    children: ey.intl.string(s ? ey.t["0PiW99"] : ey.t["69Y8jQ"]),
+                    children: eT.intl.string(eT.t.wry2Bo),
                 }),
             ],
         });
     };
-function eL(e, t) {
-    return e.isViewed ? L.LAST_VIEWED : t ? L.COLLECTION_FALLBACK : L.SIMILAR_ITEMS;
+function ew(e, t) {
+    return e.isViewed ? w.LAST_VIEWED : t ? w.COLLECTION_FALLBACK : w.SIMILAR_ITEMS;
 }
-let ew = n.memo(function (e) {
+let eL = n.memo(function (e) {
         let {
                 item: t,
                 isFallback: s,
@@ -303,7 +303,7 @@ let ew = n.memo(function (e) {
             c = n.useMemo(() => ({ productOverride: t.product }), [t.product]),
             S = n.useId(),
             I = (0, eI.A)(() => (0, er.A)()),
-            p = eL(t, s),
+            p = ew(t, s),
             E = n.useMemo(
                 () => ({
                     sku_id: t.skuId,
@@ -331,10 +331,10 @@ let ew = n.memo(function (e) {
                 onImpression: h,
                 tracksAgainAfterHidden: !1,
             }),
-            A = n.useCallback(() => {
-                (_(), eA.default.track(Z.HAw.SHOP_PDP_RECOMMENDED_ITEM_CLICKED, E), o(t, { cardId: I }));
+            C = n.useCallback(() => {
+                (_(), eC.default.track(Q.HAw.SHOP_PDP_RECOMMENDED_ITEM_CLICKED, E), o(t, { cardId: I }));
             }, [_, E, t, I, o]),
-            [C, k] = n.useState(!1),
+            [A, k] = n.useState(!1),
             O = n.useCallback(
                 (e) => {
                     (k(e),
@@ -351,15 +351,15 @@ let ew = n.memo(function (e) {
             children: (0, r.jsxs)(ef.A, {
                 sku: t.sku,
                 user: d,
-                spec: eT.Z.SIZE_133,
+                spec: ey.Z.SIZE_133,
                 cardStyle: ei()(eg.Nr, t.isOwned && !t.isViewed && eg.Q$),
-                skuPreviewStyle: t.isOwned && !C ? eg.uB : void 0,
-                "aria-label": t.isViewed ? ey.intl.formatToPlainString(ey.t.TTApvp, { productName: m }) : m,
+                skuPreviewStyle: t.isOwned && !A ? eg.uB : void 0,
+                "aria-label": t.isViewed ? eT.intl.formatToPlainString(eT.t.u2FU0s, { productName: m }) : m,
                 "aria-describedby": t.isViewed ? void 0 : S,
-                onClick: A,
+                onClick: C,
                 onHoverOrFocusChange: O,
                 children: [
-                    t.isOwned && (0, r.jsx)(e_.gS, { isHoveringOrFocusing: C }),
+                    t.isOwned && (0, r.jsx)(e_.gS, { isHoveringOrFocusing: A }),
                     (0, r.jsx)("div", {
                         className: eg._0,
                         children: (0, r.jsx)("div", {
@@ -376,7 +376,7 @@ let ew = n.memo(function (e) {
                                           (0, r.jsx)(ec.E, {
                                               variant: "body-xs/semibold",
                                               color: "text-strong",
-                                              children: ey.intl.string(ey.t.RJ8Bfx),
+                                              children: eT.intl.string(eT.t["5/kSa8"]),
                                           }),
                                       ],
                                   })
@@ -410,7 +410,7 @@ let ew = n.memo(function (e) {
                 id: t,
                 className: eg.OG,
                 "data-open": i,
-                "aria-label": ey.intl.string(ey.t.IsYU9r),
+                "aria-label": eT.intl.string(eT.t.IsYU9r),
                 "aria-busy": S,
                 "aria-hidden": !i,
                 inert: !i,
@@ -433,7 +433,7 @@ let ew = n.memo(function (e) {
                               )
                             : o.map((e, t) =>
                                   (0, r.jsx)(
-                                      ew,
+                                      eL,
                                       {
                                           item: e,
                                           isFallback: c,
@@ -444,7 +444,7 @@ let ew = n.memo(function (e) {
                                           user: h,
                                           onSelect: l,
                                       },
-                                      `${u}:${e.skuId}:${eL(e, c)}`,
+                                      `${u}:${e.skuId}:${ew(e, c)}`,
                                   ),
                               ),
                     }),
@@ -491,11 +491,11 @@ let ew = n.memo(function (e) {
                                 result: o,
                                 isFallback: c,
                             } = (0, a.cf)(
-                                [Q],
+                                [Z],
                                 () => ({
-                                    fetchState: Q.getFetchState(t),
-                                    result: Q.getResult(t),
-                                    isFallback: Q.isFallback(t),
+                                    fetchState: Z.getFetchState(t),
+                                    result: Z.getResult(t),
+                                    isFallback: Z.isFallback(t),
                                 }),
                                 [t],
                             ),
@@ -503,7 +503,7 @@ let ew = n.memo(function (e) {
                             p = i && !r,
                             h = "" !== u ? u : null;
                         (n.useEffect(() => {
-                            p && (!Q.shouldFetch(t) || (Q.isFallback(t) && Date.now() < X) || et(t, h, Date.now() < X));
+                            p && (!Z.shouldFetch(t) || (Z.isFallback(t) && Date.now() < X) || et(t, h, Date.now() < X));
                         }, [p, t, h, S]),
                             n.useEffect(() => {
                                 if (p && d === M.ERROR) {
@@ -518,10 +518,10 @@ let ew = n.memo(function (e) {
                                 }
                             }, [p, d, t, h]));
                         let { viewedStorefrontProduct: f, viewedFetchState: _ } = (0, a.cf)(
-                                [w.A],
+                                [L.A],
                                 () => ({
-                                    viewedStorefrontProduct: w.A.getProductsForSku(l)?.[0],
-                                    viewedFetchState: w.A.getFetchStateForSku(l),
+                                    viewedStorefrontProduct: L.A.getProductsForSku(l)?.[0],
+                                    viewedFetchState: L.A.getFetchStateForSku(l),
                                 }),
                                 [l],
                             ),
@@ -535,7 +535,7 @@ let ew = n.memo(function (e) {
                                       : M.LOADING;
                             }),
                             m = (0, a.bG)([I.default], () => null != (0, x.xM)(I.default.getCurrentUser())),
-                            T = (function (e) {
+                            y = (function (e) {
                                 let { isPdpLoading: t, fetchState: s, purchasesState: l } = e;
                                 return t
                                     ? M.LOADING
@@ -547,13 +547,13 @@ let ew = n.memo(function (e) {
                                           ? M.SUCCESS
                                           : M.LOADING;
                             })({ isPdpLoading: r, fetchState: d, purchasesState: O }),
-                            y = null != l && null == f && "loading" === _,
-                            g = T === M.SUCCESS && y ? M.LOADING : T,
+                            T = null != l && null == f && "loading" === _,
+                            g = y === M.SUCCESS && T ? M.LOADING : y,
                             v = n.useMemo(
                                 () =>
                                     null != l && null != f
                                         ? (function (e, t) {
-                                              if (C.I.ALL.has(t)) return null;
+                                              if (A.I.ALL.has(t)) return null;
                                               let s = e.skus.find((e) => e.id === t),
                                                   l = b.A.fromStorefrontProductRecord(e, { flattenVariantSkuId: t });
                                               return null != s && null != l
@@ -563,7 +563,7 @@ let ew = n.memo(function (e) {
                                         : null,
                                 [l, f],
                             ),
-                            L = n.useMemo(
+                            w = n.useMemo(
                                 () =>
                                     g === M.SUCCESS && null != o
                                         ? (function (e, t, s, l, i) {
@@ -573,7 +573,7 @@ let ew = n.memo(function (e) {
                                               let n = F(e, new Set([...t, ...r]), s, l)
                                                       .slice(0, 5)
                                                       .map((e) => ({ ...e, isViewed: !1 })),
-                                                  { isPurchased: a, isPartiallyOwnedBundle: u } = (0, A.o)(
+                                                  { isPurchased: a, isPartiallyOwnedBundle: u } = (0, C.o)(
                                                       s,
                                                       i.product,
                                                   );
@@ -582,7 +582,7 @@ let ew = n.memo(function (e) {
                                         : es,
                                 [g, o, s, k, m, v],
                             );
-                        return { status: g, items: L, isFallback: c };
+                        return { status: g, items: w, isFallback: c };
                     })({
                         seedSkuId: t,
                         excludedSkuIds: s,
@@ -617,7 +617,7 @@ let ew = n.memo(function (e) {
                     ),
                 [l, S],
             );
-        return (0, r.jsx)(y.default, {
+        return (0, r.jsx)(T.default, {
             ...i,
             leftPanelFooter: _.isVisible
                 ? (0, r.jsx)(eM, { trayId: k, isOpen: _.isOpen, onToggle: _.onToggle, skuId: S, productSkuIds: f })
@@ -641,12 +641,12 @@ let eN = {
                 flattenVariants: s = !1,
                 transitionState: l,
                 onClose: i,
-                returnRef: C,
+                returnRef: A,
                 analyticsLocations: g,
                 analyticsSource: v,
                 tab: M,
-                giftRecipient: L,
-                giftingOrigin: w,
+                giftRecipient: w,
+                giftingOrigin: L,
                 initialVariantSkuId: P,
             } = e,
             x = (0, o.A)("shop_include_unpublished"),
@@ -664,16 +664,16 @@ let eN = {
                 includeUnpublished: x,
                 flattenVariants: !D && s,
             }),
-            { hasPreviouslyFetched: q, fetchPurchasesError: W } = (0, _.b5)(),
-            $ = q || null != W;
-        ((0, c.A)(Z.FYj), (0, S.pE)());
-        let z = (0, a.cf)([E.A], () => (null != G ? (0, A.o)(E.A, G) : eF), [G]),
-            K = G?.isCategoryReward === !0 && !z.isPurchased,
+            { hasPreviouslyFetched: q, fetchPurchasesError: $ } = (0, _.b5)(),
+            z = q || null != $;
+        ((0, c.A)(Q.FYj), (0, S.pE)());
+        let K = (0, a.cf)([E.A], () => (null != G ? (0, C.o)(E.A, G) : eF), [G]),
+            W = G?.isCategoryReward === !0 && !K.isPurchased,
             Y = (0, a.bG)([I.default], () => I.default.getCurrentUser()?.id),
-            Q = null != L && L.id !== Y;
+            Z = null != w && w.id !== Y;
         n.useEffect(() => {
-            "ready" === V && $ && K && i();
-        }, [V, $, K, i]);
+            "ready" === V && z && W && i();
+        }, [V, z, W, i]);
         let [J, X] = n.useState(null);
         if (null != G && (0, R.B1)(G) && J?.skuId !== F) {
             let e = D ? F : (P ?? t),
@@ -686,7 +686,7 @@ let eN = {
                 null != J && J.variantIndex > -1 && (0, h.n)(J.product, J.variantIndex);
             }, [J]));
         let et = null != G && (0, R.B1)(G) && (J?.skuId !== F || !J.isApplied),
-            es = "ready" === V && $ && !K && !et,
+            es = "ready" === V && z && !W && !et,
             el = n.useMemo(
                 () => (es && null != G && null != H ? { skuId: F, product: G, category: H, tile: j } : null),
                 [es, F, G, H, j],
@@ -709,32 +709,32 @@ let eN = {
             let e = {
                 transitionState: l,
                 onClose: i,
-                returnRef: C,
+                returnRef: A,
                 product: en.product,
                 category: en.category,
                 analyticsLocations: g,
                 analyticsSource: v,
                 tab: M,
-                giftRecipient: L,
-                giftingOrigin: w,
+                giftRecipient: w,
+                giftingOrigin: L,
                 isSwapping: en.skuId !== F,
             };
-            return Q
-                ? (0, r.jsx)(y.default, { ...e })
+            return Z
+                ? (0, r.jsx)(T.default, { ...e })
                 : (0, r.jsx)(p.R9, {
                       newValue: null != en.tile ? { ...eN, cardId: en.tile.cardId } : {},
                       children: (0, r.jsx)(ex, { ...e, seedSkuId: F, viewedSkuId: U, onNavigate: N }),
                   });
         }
         return (0, r.jsx)(u.EO, {
-            returnRef: C,
+            returnRef: A,
             transitionState: l,
             size: u.rI.DYNAMIC,
             parentComponent: "CollectiblesShopStandaloneProductDetailsModal",
             children: (0, r.jsx)(u.$m, {
                 children:
                     "error" === V
-                        ? (0, r.jsx)(T.h, { onRetry: B, errorOrigin: T.A.GIFT_MODAL })
+                        ? (0, r.jsx)(y.h, { onRetry: B, errorOrigin: y.A.GIFT_MODAL })
                         : (0, r.jsx)("div", {
                               className: eb.g,
                               children: (0, r.jsx)(d.y, { type: d.t.SPINNING_CIRCLE }),
