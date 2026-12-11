@@ -318,7 +318,7 @@ var L = n(534514),
     F = n(365199),
     z = n(627363),
     B = n(587895),
-    H = n(928658);
+    H = n(897411);
 function K(e, t, n) {
     n?.conjureProjectId != null ? (0, H.r3)({ application: n, entrypoint: "user_profile_widget" }) : (0, H.GJ)(e, t);
 }
