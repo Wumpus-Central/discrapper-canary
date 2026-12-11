@@ -1,10 +1,10 @@
 (n.d(t, {
     Bn: () => eA,
-    Ay: () => eO,
+    Ay: () => eN,
     ensureConnection: () => ed,
     fu: () => e_,
     P6: () => eg,
-    y5: () => em,
+    y5: () => eT,
     dv: () => eu,
     Wx: () => ec,
     r2: () => eh,
@@ -27,10 +27,10 @@ var r = n(158390),
     f = n(788493),
     g = n(821759),
     E = n(223347),
-    T = n(378749),
-    m = n(392739),
-    S = n(463660),
-    C = n(260498),
+    m = n(378749),
+    T = n(392739),
+    C = n(463660),
+    S = n(260498),
     y = n(51906),
     A = n(233470),
     R = n(962998),
@@ -202,7 +202,7 @@ let W = {
         ...f.U,
         ...g.jn,
         ...E.p,
-        ...S.VY,
+        ...C.VY,
         ...R.qy,
         ...O.Wh,
         ...N.Rd,
@@ -224,11 +224,11 @@ let W = {
         },
         ...u.Un,
         ..._.d5,
-        ...S.uk,
+        ...C.uk,
         ...{
             project_named(e, t) {
                 let { projectId: n } = t,
-                    r = C.Ay.getProject(n);
+                    r = S.Ay.getProject(n);
                 (null != r &&
                     null != e.name &&
                     s.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: { ...r, name: e.name } }),
@@ -277,7 +277,7 @@ function et(e, t) {
     (0, O.yv)(e),
     (0, R.BC)(e, "Connection closed before the draft arrived"),
     (0, R.Nc)(e),
-    (0, m.RP)(e),
+    (0, T.RP)(e),
     t.disposed)
         ? $(e, "closed")
         : t.helloSeen
@@ -313,6 +313,7 @@ function en(e) {
                 builderAnnounced: !1,
                 builderClosedSupported: !1,
                 turnReleaseSupported: !1,
+                builderClosedSent: !1,
             }),
             G.set(e, t),
             (0, M.Sm)(e, t.ws),
@@ -329,11 +330,12 @@ function en(e) {
     let l = t;
     ((l.pendingEvents = []),
         (l.helloSeen = !1),
-        (l.builderAnnounced = eT.has(e)),
+        (l.builderAnnounced = em.has(e)),
         Y.delete(e),
         (l.debugOnDemand = !1),
         (l.builderClosedSupported = !1),
         (l.turnReleaseSupported = !1),
+        (l.builderClosedSent = !1),
         (l.runningTurnId = void 0),
         l.endedTurnIds.clear(),
         (l.disposed = !1),
@@ -373,11 +375,12 @@ function en(e) {
                                             (n.turnReleaseSupported = !0 === r.turn_released),
                                             n.backoff.succeed(),
                                             !0 === r.heartbeat && n.heartbeat.start(),
-                                            eT.has(t) ? eS(n) : eC(n));
+                                            em.has(t) ? eC(n) : eS(n));
                                         return;
                                     case "preview_bot_ready":
+                                        if (n.builderClosedSent && !em.has(t)) return;
                                         (s.h.dispatch({ type: "CONJURE_PREVIEW_BOT_READY", projectId: t }),
-                                            r.checked && (0, T.g)(t));
+                                            r.checked && (0, m.g)(t));
                                         return;
                                     case "history": {
                                         let l = (r.messages ?? []).slice();
@@ -573,7 +576,7 @@ function ea(e) {
         (t = e),
         ef.delete(t),
         b.A.releasePreviewControl(e),
-        (0, m.RP)(e),
+        (0, T.RP)(e),
         Y.delete(e),
         $(e, "closed"),
         !0)
@@ -669,23 +672,25 @@ function eg(e) {
     return null != n && "open" === B.get(e) && (ef.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
 let eE = null,
-    eT = new Map();
-function em(e) {
-    (eT.set(e, (eT.get(e) ?? 0) + 1), ed(e));
+    em = new Map();
+function eT(e) {
+    (em.set(e, (em.get(e) ?? 0) + 1), ed(e));
     let t = G.get(e);
     return (
-        t?.helloSeen === !0 && eS(t),
+        t?.helloSeen === !0 && eC(t),
         () => {
-            let t = (eT.get(e) ?? 1) - 1;
-            t > 0 ? eT.set(e, t) : eT.delete(e);
-            let n = G.get(e);
-            null != n && ((n.lastUsedAt = Date.now()), t <= 0 && eC(n));
+            let t = G.get(e),
+                n = (em.get(e) ?? 1) - 1;
+            (n > 0
+                ? em.set(e, n)
+                : (em.delete(e), (null == t || t.builderClosedSupported) && Y.delete(e) && eO.emitChange()),
+                null != t && ((t.lastUsedAt = Date.now()), n <= 0 && eS(t)));
         }
     );
 }
-function eS(e) {
+function eC(e) {
     if (!e.builderAnnounced) {
-        e.builderAnnounced = !0;
+        ((e.builderAnnounced = !0), (e.builderClosedSent = !1));
         try {
             e.ws.sendBuilderOpened();
         } catch (e) {
@@ -693,9 +698,9 @@ function eS(e) {
         }
     }
 }
-function eC(e) {
+function eS(e) {
     if (e.builderAnnounced && e.builderClosedSupported) {
-        e.builderAnnounced = !1;
+        ((e.builderAnnounced = !1), (e.builderClosedSent = !0));
         try {
             e.ws.sendBuilderClosed();
         } catch (e) {
@@ -706,7 +711,7 @@ function eC(e) {
 function ey() {
     let e = Date.now();
     for (let [t, n] of Array.from(G))
-        eT.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, R.JP)(t) || d.A.isThinking(t)
+        em.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, R.JP)(t) || d.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && ea(t);
     0 === G.size && null != eE && (clearInterval(eE), (eE = null));
@@ -716,7 +721,7 @@ function eA(e) {
 }
 class eR extends l.Ay.Store {
     initialize() {
-        this.waitFor(d.A, p.A, C.Ay, a.default);
+        this.waitFor(d.A, p.A, S.Ay, a.default);
     }
     getConnState(e) {
         return B.get(e) ?? "connecting";
@@ -729,38 +734,39 @@ class eR extends l.Ay.Store {
     }
 }
 let eO = new eR(s.h, {
-    APP_STATE_UPDATE: function (e) {
-        let { state: t } = e;
-        return ("active" === t && er(), !1);
-    },
-    CONJURE_CHAT_CONN_STATE: function (e) {
-        let { projectId: t, connState: n } = e;
-        if (B.get(t) === n) return !1;
-        (B.set(t, n), ("closed" === n || "failed" === n) && q.delete(t));
-    },
-    CONJURE_PREVIEW_BOT_READY: function (e) {
-        let { projectId: t } = e;
-        if (Y.has(t)) return !1;
-        Y.add(t);
-    },
-    CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
-        let { projectId: t } = e;
-        if (!ea(t)) return !1;
-    },
-    CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
-        let { projects: t } = e,
-            n = a.default.getCurrentUser()?.id,
-            r = new Set(t.map((e) => e.id)),
-            l = !1;
-        for (let [e, t] of Array.from(G.entries())) {
-            let s = C.Ay.getProject(e);
-            (eo(t, n) ? null != s && s.owner_user_id !== n && r.has(e) : null == s) && ea(e) && (l = !0);
-        }
-        if (!l) return !1;
-    },
-    LOGOUT: function () {
-        if (((0, k.j_)(), 0 === G.size)) return !1;
-        for (let e of Array.from(G.keys())) ea(e);
-        (K.clear(), (0, k.j_)());
-    },
-});
+        APP_STATE_UPDATE: function (e) {
+            let { state: t } = e;
+            return ("active" === t && er(), !1);
+        },
+        CONJURE_CHAT_CONN_STATE: function (e) {
+            let { projectId: t, connState: n } = e;
+            if (B.get(t) === n) return !1;
+            (B.set(t, n), ("closed" === n || "failed" === n) && q.delete(t));
+        },
+        CONJURE_PREVIEW_BOT_READY: function (e) {
+            let { projectId: t } = e;
+            if (Y.has(t)) return !1;
+            Y.add(t);
+        },
+        CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
+            let { projectId: t } = e;
+            if (!ea(t)) return !1;
+        },
+        CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
+            let { projects: t } = e,
+                n = a.default.getCurrentUser()?.id,
+                r = new Set(t.map((e) => e.id)),
+                l = !1;
+            for (let [e, t] of Array.from(G.entries())) {
+                let s = S.Ay.getProject(e);
+                (eo(t, n) ? null != s && s.owner_user_id !== n && r.has(e) : null == s) && ea(e) && (l = !0);
+            }
+            if (!l) return !1;
+        },
+        LOGOUT: function () {
+            if (((0, k.j_)(), 0 === G.size)) return !1;
+            for (let e of Array.from(G.keys())) ea(e);
+            (K.clear(), (0, k.j_)());
+        },
+    }),
+    eN = eO;

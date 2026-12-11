@@ -528,12 +528,14 @@ function eB(e) {
                                               row: e,
                                               privateChoice: d,
                                               onAddAppChannel:
-                                                  null != t &&
-                                                  !t.personal &&
-                                                  t.canAddAppChannel &&
-                                                  "unplaced" === e.status
-                                                      ? () => t.addAppChannelForView(e.view)
-                                                      : void 0,
+                                                  null == t ||
+                                                  t.personal ||
+                                                  !t.canAddAppChannel ||
+                                                  e.missing ||
+                                                  0 !== e.appChannels.length ||
+                                                  "cant_add" === e.status
+                                                      ? void 0
+                                                      : () => t.addAppChannelForView(e.view),
                                               disabled: n.saving,
                                           },
                                           `view:${e.view}`,
