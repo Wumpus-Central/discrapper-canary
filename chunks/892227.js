@@ -1,16 +1,16 @@
 n.r(t);
 var r = n(84776),
-    a = n(805195),
-    o = n(618027);
+    i = n(805195),
+    a = n(618027);
 n.d(
     t,
     {},
     {
         default: function (e, t) {
-            (0, o.A)(2, arguments);
-            var n = (0, a.default)(e),
-                i = (0, a.default)(t);
-            return Math.round((n.getTime() - (0, r.A)(n) - (i.getTime() - (0, r.A)(i))) / 864e5);
+            (0, a.A)(2, arguments);
+            var n = (0, i.default)(e),
+                o = (0, i.default)(t);
+            return Math.round((n.getTime() - (0, r.A)(n) - (o.getTime() - (0, r.A)(o))) / 864e5);
         },
     },
 );

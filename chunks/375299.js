@@ -11,11 +11,11 @@ var l = n(477900),
     m = n(158317),
     p = n(125114),
     h = n(313125),
-    C = n(418200),
-    f = n(158032),
+    f = n(418200),
+    C = n(158032),
     E = n(389605),
-    S = n(927578),
-    g = n(652215),
+    g = n(927578),
+    S = n(652215),
     I = n(682901),
     y = n(166532),
     A = n(566980),
@@ -124,7 +124,7 @@ function Q(e) {
                 m = (0, w.W)(c, L.U.MAIN) && d === k.$.LOADING,
                 p = l ?? !1,
                 h = r ?? !1,
-                C = (0, G.t4)((e) =>
+                f = (0, G.t4)((e) =>
                     e.getCheckoutReviewButtonProps({
                         tenantProvidedReviewButtonProps: s,
                         isReviewButtonDisabled: h,
@@ -138,9 +138,9 @@ function Q(e) {
                 );
             return (
                 i.useEffect(() => {
-                    u(C.text);
-                }, [C.text, u]),
-                C
+                    u(f.text);
+                }, [f.text, u]),
+                f
             );
         })({
             onReviewButtonClick: l,
@@ -185,11 +185,11 @@ function J(e) {
             setAppliedUserDiscounts: em,
             setUpdatedSubscription: ep,
             isExpressCheckoutEnabledForFooter: eh,
-            setExpressCheckoutStatus: eC,
-            order: ef,
+            setExpressCheckoutStatus: ef,
+            order: eC,
             expectedRevision: eE,
-            fetchAndStoreOrder: eS,
-            isOrderAwaitingSettlement: eg,
+            fetchAndStoreOrder: eg,
+            isOrderAwaitingSettlement: eS,
             setIsOrderSigning: eI,
             applyWalletBalance: ey,
             handleBillingErrorForPurchaseTokenAuth: eA,
@@ -237,7 +237,7 @@ function J(e) {
             soundEffect: ek,
             giftRecipient: ew,
             selectedGiftingPromotionRewards: eD,
-        } = (0, C.Pv)(),
+        } = (0, f.Pv)(),
         eU = (0, P.Mq)(eN),
         eG = (0, N.lo)(ew),
         eF = {};
@@ -268,7 +268,7 @@ function J(e) {
     );
     let { hasEntitlements: e0 } = (0, x.X)(eB, eR),
         e2 = null;
-    eu === g.VVm.ONE_TIME &&
+    eu === S.VVm.ONE_TIME &&
         (a()(null != X, "SKU must be selected for one-time purchases"),
         (e2 = ej[X] ?? null),
         a()(null != e2, "SKU must exist and be fetched."));
@@ -278,7 +278,7 @@ function J(e) {
                 eq(!0),
                 (0, s.ET)(),
                 es(null),
-                T.default.track(g.HAw.PAYMENT_FLOW_COMPLETED, {
+                T.default.track(S.HAw.PAYMENT_FLOW_COMPLETED, {
                     ...n,
                     subtotal: ee?.subtotal,
                     tax: ee?.tax,
@@ -295,7 +295,7 @@ function J(e) {
             (e) => {
                 (ei(A.h.FAIL),
                     es(e),
-                    T.default.track(g.HAw.PAYMENT_FLOW_FAILED, {
+                    T.default.track(S.HAw.PAYMENT_FLOW_FAILED, {
                         ...n,
                         payment_error_code: e?.code,
                         payment_source_id: eW?.id,
@@ -312,12 +312,12 @@ function J(e) {
         e4 = i.useCallback(() => es(null), [es]),
         e7 = i.useCallback(
             async (e) => {
-                null != ef && e.revision > ef.revision && (await eS(e.id));
+                null != eC && e.revision > eC.revision && (await eg(e.id));
             },
-            [ef, eS],
+            [eC, eg],
         ),
         { signOrder: e6, reportError: e5 } = (0, h.f)({
-            order: ef,
+            order: eC,
             errorSource: "checkout_sign_order",
             onSignFailure: e7,
             onError: (e) => {
@@ -407,7 +407,7 @@ function J(e) {
         }
     }
     async function tl(e) {
-        if (null != ef) {
+        if (null != eC) {
             if (eJ.current || (0, p.z1)(eT.getState().order)) return;
             eJ.current = !0;
             try {
@@ -477,7 +477,7 @@ function J(e) {
                 subscriptionPlan: m,
                 planGroup: p,
                 trialId: h,
-                priceOptions: C,
+                priceOptions: f,
                 paymentSource: y,
                 openInvoiceId: A,
                 premiumSubscription: v,
@@ -498,7 +498,7 @@ function J(e) {
                 let e, n, i, w;
                 if ((t(), r)) return;
                 let D = !0 === k ? R?.paymentLegs : null;
-                if (T === g.VVm.ONE_TIME)
+                if (T === S.VVm.ONE_TIME)
                     (a()(null != _, "SKU must exist and be fetched."),
                         a()(null != R, "invoicePreview must exist."),
                         (e = await (0, o.XU)(_.applicationId, _.id, {
@@ -520,17 +520,17 @@ function J(e) {
                         (a()(null != O, "Missing renewalInvoicePreview"),
                             (t = { amount: O.subtotal, currency: O.currency }));
                     else {
-                        let e = (0, S.l6)(C, R.checkoutContext?.available_plans);
-                        if (((t = (0, S.$Q)((0, S.y8)(m.id, !1, !1, e))), null != v)) {
-                            let e = C.currency ?? R.currency,
-                                n = (0, S.Pg)(v, m.id, 1, new Set(p));
-                            ((n = (0, S.qn)(n)), (t = (0, S.UC)(n, e.toLowerCase(), C.paymentSourceId)));
+                        let e = (0, g.l6)(f, R.checkoutContext?.available_plans);
+                        if (((t = (0, g.$Q)((0, g.y8)(m.id, !1, !1, e))), null != v)) {
+                            let e = f.currency ?? R.currency,
+                                n = (0, g.Pg)(v, m.id, 1, new Set(p));
+                            ((n = (0, g.qn)(n)), (t = (0, g.UC)(n, e.toLowerCase(), f.paymentSourceId)));
                         }
                     }
                     if (null != L)
-                        e = await (0, f.B1)({
+                        e = await (0, C.B1)({
                             planId: L,
-                            currency: C.currency ?? R.currency,
+                            currency: f.currency ?? R.currency,
                             paymentSource: y,
                             loadId: N,
                             giftInfoOptions: j,
@@ -552,21 +552,21 @@ function J(e) {
                             applyWalletBalance: k,
                             expectedPaymentLegs: D,
                         });
-                    } else if (null != y && null != v && v.status === g.Dmq.PAST_DUE && null != A) {
-                        let l = C.currency ?? R.currency;
-                        e = g.AD1.has(y.type)
+                    } else if (null != y && null != v && v.status === S.Dmq.PAST_DUE && null != A) {
+                        let l = f.currency ?? R.currency;
+                        e = S.AD1.has(y.type)
                             ? await (0, c.LD)(v, A, y, l, N)
                             : await (0, c.nV)(v, { paymentSource: y, currency: l }, n, t, d, u, N);
                     } else if (null != v) {
-                        let l = (0, S.Pg)(v, m.id, 1, new Set(p)),
-                            i = { paymentSource: y, currency: C.currency ?? R.currency };
-                        (v.status === g.Dmq.PAUSED && (i.status = g.Dmq.ACTIVE),
+                        let l = (0, g.Pg)(v, m.id, 1, new Set(p)),
+                            i = { paymentSource: y, currency: f.currency ?? R.currency };
+                        (v.status === S.Dmq.PAUSED && (i.status = S.Dmq.ACTIVE),
                             v.isPausedAllowsResumeButNotUpdates || (i.items = l),
                             (e = await (0, c.nV)(v, i, n, t, d, u, N)));
                     } else
-                        e = await (0, f.B1)({
+                        e = await (0, C.B1)({
                             planId: m.id,
-                            currency: C.currency ?? R.currency,
+                            currency: f.currency ?? R.currency,
                             paymentSource: y,
                             trialId: h,
                             metadata: x,
@@ -622,12 +622,12 @@ function J(e) {
             applyWalletBalance: ey ?? ee?.applyWalletBalance,
         });
     }
-    let ti = null != ev || (eu === g.VVm.ONE_TIME && !eR),
+    let ti = null != ev || (eu === S.VVm.ONE_TIME && !eR),
         tr = w && !ti;
     i.useLayoutEffect(() => {
-        eh && null != r && eC(q.i.UNAVAILABLE);
-    }, [eh, r, eC]);
-    let ta = !0 === U || (0, p.z1)(ef),
+        eh && null != r && ef(q.i.UNAVAILABLE);
+    }, [eh, r, ef]);
+    let ta = !0 === U || (0, p.z1)(eC),
         ts =
             eh && null == r
                 ? (0, l.jsx)(R.E1, {
@@ -638,7 +638,7 @@ function J(e) {
                       setIsSubmitting: eq,
                   })
                 : null;
-    return eg
+    return eS
         ? null
         : (0, l.jsx)(Q, {
               renderFooter: function (e) {

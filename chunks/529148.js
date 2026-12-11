@@ -270,8 +270,8 @@ function j(e) {
         q = 0;
     1 !== w && (q |= d.REDUCE_SATURATION_ENABLED);
     let Q = (0, L.C)(),
-        J = (0, m.qK)("RootThemeContextProvider"),
-        Z = (0, m.k5)("RootThemeContextProvider"),
+        Z = (0, m.qK)("RootThemeContextProvider"),
+        J = (0, m.k5)("RootThemeContextProvider"),
         ee = (0, m.lV)("RootThemeContextProvider"),
         et = T.useConfig({ location: "RootThemeContextProvider" }).enabled,
         en = (0, N.SU)("RootThemeContextProvider"),
@@ -392,13 +392,13 @@ function j(e) {
         enabledExperiments: a.useMemo(() => {
             let e = [];
             return (
-                J && e.push("refresh-fast-follow-avatars"),
-                Z && e.push("refresh-fast-follow-guild-bg"),
+                Z && e.push("refresh-fast-follow-avatars"),
+                J && e.push("refresh-fast-follow-guild-bg"),
                 ee && e.push("refresh-fast-follow-distinct-borders"),
                 et && e.push("rive-web-perf"),
                 e
             );
-        }, [J, Z, ee, et]),
+        }, [Z, J, ee, et]),
         focused: b,
         mainWindowVisible: D,
         locale: _,
@@ -429,8 +429,8 @@ function j(e) {
                 highContrastMode: z,
                 isPopoutWindow: s,
                 rootClassName: l()(er, {
-                    "refresh-fast-follow-avatars": J,
-                    "refresh-fast-follow-guild-bg": Z,
+                    "refresh-fast-follow-avatars": Z,
+                    "refresh-fast-follow-guild-bg": J,
                     "refresh-fast-follow-distinct-borders": ee,
                 }),
                 children: i,

@@ -1,4 +1,5 @@
 !(function (e, t) {
+    "use strict";
     function r(e, t) {
         var r = Object.keys(e);
         if (Object.getOwnPropertySymbols) {
@@ -122,11 +123,11 @@
         c,
         d,
         f,
-        p,
-        h = { exports: {} };
-    h.exports = (function () {
-        if (p) return f;
-        p = 1;
+        h,
+        p = { exports: {} };
+    p.exports = (function () {
+        if (h) return f;
+        h = 1;
         var e = d ? c : ((d = 1), (c = "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED"));
         function t() {}
         function r() {}
@@ -171,7 +172,7 @@
             })
         );
     })()();
-    var m = (u = h.exports) && u.__esModule && Object.prototype.hasOwnProperty.call(u, "default") ? u.default : u,
+    var m = (u = p.exports) && u.__esModule && Object.prototype.hasOwnProperty.call(u, "default") ? u.default : u,
         g = function (e, r, n) {
             var i = !!n,
                 a = t.useRef(n);
@@ -213,7 +214,7 @@
             return null !== e && "object" === i(e);
         },
         b = "[object Object]",
-        w = function e(t, r) {
+        _ = function e(t, r) {
             if (!v(t) || !v(r)) return t === r;
             var n = Array.isArray(t);
             if (n !== Array.isArray(r)) return !1;
@@ -233,10 +234,10 @@
                 })
             );
         },
-        _ = function (e, t, r) {
+        w = function (e, t, r) {
             return v(e)
                 ? Object.keys(e).reduce(function (i, o) {
-                      var s = !v(t) || !w(e[o], t[o]);
+                      var s = !v(t) || !_(e[o], t[o]);
                       return r.includes(o)
                           ? (s &&
                                 console.warn(
@@ -251,7 +252,7 @@
         },
         E =
             "Invalid prop `stripe` supplied to `Elements`. We recommend using the `loadStripe` utility from `@stripe/stripe-js`. See https://stripe.com/docs/stripe-js/react#elements-props-stripe for details.",
-        C = function (e) {
+        x = function (e) {
             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : E;
             if (
                 null === e ||
@@ -264,19 +265,19 @@
                 return e;
             throw Error(t);
         },
-        x = function (e) {
+        T = function (e) {
             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : E;
             if (v(e) && "function" == typeof e.then)
                 return {
                     tag: "async",
                     stripePromise: Promise.resolve(e).then(function (e) {
-                        return C(e, t);
+                        return x(e, t);
                     }),
                 };
-            var r = C(e, t);
+            var r = x(e, t);
             return null === r ? { tag: "empty" } : { tag: "sync", stripe: r };
         },
-        T = function (e) {
+        C = function (e) {
             e &&
                 e._registerWrapper &&
                 e.registerAppInfo &&
@@ -287,9 +288,9 @@
                     url: "https://stripe.com/docs/stripe-js/react",
                 }));
         },
-        S = t.createContext(null);
-    S.displayName = "ElementsContext";
-    var P = function (e, t) {
+        P = t.createContext(null);
+    P.displayName = "ElementsContext";
+    var S = function (e, t) {
             if (!e)
                 throw Error(
                     "Could not find Elements context; You need to wrap the part of your app that ".concat(
@@ -299,13 +300,13 @@
                 );
             return e;
         },
-        M = function (e) {
+        k = function (e) {
             var r = e.stripe,
                 n = e.options,
                 i = e.children,
                 a = t.useMemo(
                     function () {
-                        return x(r);
+                        return T(r);
                     },
                     [r],
                 ),
@@ -357,7 +358,7 @@
                 t.useEffect(
                     function () {
                         if (l.elements) {
-                            var e = _(n, d, ["clientSecret", "fonts"]);
+                            var e = w(n, d, ["clientSecret", "fonts"]);
                             e && l.elements.update(e);
                         }
                     },
@@ -365,21 +366,21 @@
                 ),
                 t.useEffect(
                     function () {
-                        T(l.stripe);
+                        C(l.stripe);
                     },
                     [l.stripe],
                 ),
-                t.createElement(S.Provider, { value: l }, i)
+                t.createElement(P.Provider, { value: l }, i)
             );
         };
-    M.propTypes = { stripe: m.any, options: m.object };
-    var k = function (e) {
-            return P(t.useContext(S), e);
+    k.propTypes = { stripe: m.any, options: m.object };
+    var A = function (e) {
+            return S(t.useContext(P), e);
         },
-        A = function (e) {
-            return (0, e.children)(k("mounts <ElementsConsumer>"));
+        M = function (e) {
+            return (0, e.children)(A("mounts <ElementsConsumer>"));
         };
-    A.propTypes = { children: m.func.isRequired };
+    M.propTypes = { children: m.func.isRequired };
     var R = ["on", "session"],
         O = t.createContext(null);
     O.displayName = "CheckoutSdkContext";
@@ -395,19 +396,19 @@
         },
         D = t.createContext(null);
     D.displayName = "CheckoutContext";
-    var N = function (e, t) {
+    var L = function (e, t) {
             if (!e) return null;
             (e.on, e.session);
             var r = o(e, R);
             return t ? Object.assign(t, r) : Object.assign(e.session(), r);
         },
-        L = function (e) {
+        N = function (e) {
             var r = e.stripe,
                 n = e.options,
                 i = e.children,
                 a = t.useMemo(
                     function () {
-                        return x(
+                        return T(
                             r,
                             "Invalid prop `stripe` supplied to `CheckoutProvider`. We recommend using the `loadStripe` utility from `@stripe/stripe-js`. See https://stripe.com/docs/stripe-js/react#elements-props-stripe for details.",
                         );
@@ -425,12 +426,12 @@
                 ),
                 d = c[0],
                 f = c[1],
-                p = function (e, t) {
+                h = function (e, t) {
                     f(function (r) {
                         return r.stripe && r.checkoutSdk ? r : { stripe: e, checkoutSdk: t };
                     });
                 },
-                h = t.useRef(!1);
+                p = t.useRef(!1);
             t.useEffect(
                 function () {
                     var e = !0;
@@ -438,18 +439,18 @@
                         "async" !== a.tag || d.stripe
                             ? "sync" === a.tag &&
                               a.stripe &&
-                              !h.current &&
-                              ((h.current = !0),
+                              !p.current &&
+                              ((p.current = !0),
                               a.stripe.initCheckout(n).then(function (e) {
-                                  e && (p(a.stripe, e), e.on("change", u));
+                                  e && (h(a.stripe, e), e.on("change", u));
                               }))
                             : a.stripePromise.then(function (t) {
                                   t &&
                                       e &&
-                                      !h.current &&
-                                      ((h.current = !0),
+                                      !p.current &&
+                                      ((p.current = !0),
                                       t.initCheckout(n).then(function (e) {
-                                          e && (p(t, e), e.on("change", u));
+                                          e && (h(t, e), e.on("change", u));
                                       }));
                               }),
                         function () {
@@ -479,7 +480,7 @@
                             t,
                             r = null == g || null == (e = g.elementsOptions) ? void 0 : e.appearance,
                             i = null == n || null == (t = n.elementsOptions) ? void 0 : t.appearance,
-                            a = !w(i, r),
+                            a = !_(i, r),
                             o = !v && d.checkoutSdk;
                         i && (a || o) && d.checkoutSdk.changeAppearance(i);
                     }
@@ -488,13 +489,13 @@
             ),
                 t.useEffect(
                     function () {
-                        T(d.stripe);
+                        C(d.stripe);
                     },
                     [d.stripe],
                 ));
             var b = t.useMemo(
                 function () {
-                    return N(d.checkoutSdk, l);
+                    return L(d.checkoutSdk, l);
                 },
                 [d.checkoutSdk, l],
             );
@@ -502,13 +503,13 @@
                 ? t.createElement(O.Provider, { value: d }, t.createElement(D.Provider, { value: b }, i))
                 : null;
         };
-    L.propTypes = {
+    N.propTypes = {
         stripe: m.any,
         options: m.shape({ fetchClientSecret: m.func.isRequired, elementsOptions: m.object }).isRequired,
     };
     var F = function (e) {
             var r = t.useContext(O),
-                n = t.useContext(S);
+                n = t.useContext(P);
             if (r && n)
                 throw Error(
                     "You cannot wrap the part of your app that ".concat(
@@ -516,10 +517,10 @@
                         " in both <CheckoutProvider> and <Elements> providers.",
                     ),
                 );
-            return r ? I(r, e) : P(n, e);
+            return r ? I(r, e) : S(n, e);
         },
         j = ["mode"],
-        B = function (e, r) {
+        V = function (e, r) {
             var n = "".concat(e.charAt(0).toUpperCase() + e.slice(1), "Element"),
                 i = r
                     ? function (e) {
@@ -536,23 +537,23 @@
                               c = void 0 === u ? {} : u,
                               d = r.onBlur,
                               f = r.onFocus,
-                              p = r.onReady,
-                              h = r.onChange,
+                              h = r.onReady,
+                              p = r.onChange,
                               m = r.onEscape,
                               v = r.onClick,
                               b = r.onLoadError,
-                              w = r.onLoaderStart,
+                              _ = r.onLoaderStart,
                               E = r.onNetworksChange,
-                              C = r.onConfirm,
-                              x = r.onCancel,
-                              T = r.onShippingAddressChange,
-                              S = r.onShippingRateChange,
-                              P = F("mounts <".concat(n, ">")),
-                              M = "elements" in P ? P.elements : null,
-                              k = "checkoutSdk" in P ? P.checkoutSdk : null,
-                              A = s(t.useState(null), 2),
-                              R = A[0],
-                              O = A[1],
+                              x = r.onConfirm,
+                              T = r.onCancel,
+                              C = r.onShippingAddressChange,
+                              P = r.onShippingRateChange,
+                              S = F("mounts <".concat(n, ">")),
+                              k = "elements" in S ? S.elements : null,
+                              A = "checkoutSdk" in S ? S.checkoutSdk : null,
+                              M = s(t.useState(null), 2),
+                              R = M[0],
+                              O = M[1],
                               I = t.useRef(null),
                               D = t.useRef(null);
                           (g(R, "blur", d),
@@ -560,37 +561,37 @@
                               g(R, "escape", m),
                               g(R, "click", v),
                               g(R, "loaderror", b),
-                              g(R, "loaderstart", w),
+                              g(R, "loaderstart", _),
                               g(R, "networkschange", E),
-                              g(R, "confirm", C),
-                              g(R, "cancel", x),
-                              g(R, "shippingaddresschange", T),
-                              g(R, "shippingratechange", S),
-                              g(R, "change", h),
-                              p &&
+                              g(R, "confirm", x),
+                              g(R, "cancel", T),
+                              g(R, "shippingaddresschange", C),
+                              g(R, "shippingratechange", P),
+                              g(R, "change", p),
+                              h &&
                                   (i =
                                       "expressCheckout" === e
-                                          ? p
+                                          ? h
                                           : function () {
-                                                p(R);
+                                                h(R);
                                             }),
                               g(R, "ready", i),
                               t.useLayoutEffect(
                                   function () {
-                                      if (null === I.current && null !== D.current && (M || k)) {
+                                      if (null === I.current && null !== D.current && (k || A)) {
                                           var t = null;
-                                          if (k)
+                                          if (A)
                                               switch (e) {
                                                   case "payment":
-                                                      t = k.createPaymentElement(c);
+                                                      t = A.createPaymentElement(c);
                                                       break;
                                                   case "address":
                                                       if ("mode" in c) {
                                                           var r = c.mode,
                                                               i = o(c, j);
-                                                          if ("shipping" === r) t = k.createShippingAddressElement(i);
+                                                          if ("shipping" === r) t = A.createShippingAddressElement(i);
                                                           else if ("billing" === r)
-                                                              t = k.createBillingAddressElement(i);
+                                                              t = A.createBillingAddressElement(i);
                                                           else
                                                               throw Error(
                                                                   "Invalid options.mode. mode must be 'billing' or 'shipping'.",
@@ -601,10 +602,10 @@
                                                           );
                                                       break;
                                                   case "expressCheckout":
-                                                      t = k.createExpressCheckoutElement(c);
+                                                      t = A.createExpressCheckoutElement(c);
                                                       break;
                                                   case "currencySelector":
-                                                      t = k.createCurrencySelectorElement();
+                                                      t = A.createCurrencySelectorElement();
                                                       break;
                                                   default:
                                                       throw Error(
@@ -614,22 +615,22 @@
                                                           ),
                                                       );
                                               }
-                                          else M && (t = M.create(e, c));
+                                          else k && (t = k.create(e, c));
                                           ((I.current = t), O(t), t && t.mount(D.current));
                                       }
                                   },
-                                  [M, k, c],
+                                  [k, A, c],
                               ));
-                          var N = y(c);
+                          var L = y(c);
                           return (
                               t.useEffect(
                                   function () {
                                       if (I.current) {
-                                          var e = _(c, N, ["paymentRequest"]);
+                                          var e = w(c, L, ["paymentRequest"]);
                                           e && "update" in I.current && I.current.update(e);
                                       }
                                   },
-                                  [c, N],
+                                  [c, L],
                               ),
                               t.useLayoutEffect(function () {
                                   return function () {
@@ -666,24 +667,24 @@
                 i
             );
         },
-        $ = "u" < typeof window,
+        B = "u" < typeof window,
         U = t.createContext(null);
     U.displayName = "EmbeddedCheckoutProviderContext";
-    var W = function () {
+    var $ = function () {
             var e = t.useContext(U);
             if (!e) throw Error("<EmbeddedCheckout> must be used within <EmbeddedCheckoutProvider>");
             return e;
         },
-        V = $
+        W = B
             ? function (e) {
                   var r = e.id,
                       n = e.className;
-                  return (W(), t.createElement("div", { id: r, className: n }));
+                  return ($(), t.createElement("div", { id: r, className: n }));
               }
             : function (e) {
                   var r = e.id,
                       n = e.className,
-                      i = W().embeddedCheckout,
+                      i = $().embeddedCheckout,
                       a = t.useRef(!1),
                       o = t.useRef(null);
                   return (
@@ -704,46 +705,46 @@
                       t.createElement("div", { ref: o, id: r, className: n })
                   );
               },
-        H = B("auBankAccount", $),
-        z = B("card", $),
-        K = B("cardNumber", $),
-        Y = B("cardExpiry", $),
-        G = B("cardCvc", $),
-        q = B("fpxBank", $),
-        X = B("iban", $),
-        J = B("idealBank", $),
-        Z = B("p24Bank", $),
-        Q = B("epsBank", $),
-        ee = B("payment", $),
-        et = B("expressCheckout", $),
-        er = B("currencySelector", $),
-        en = B("paymentRequestButton", $),
-        ei = B("linkAuthentication", $),
-        ea = B("address", $),
-        eo = B("shippingAddress", $),
-        es = B("paymentMethodMessaging", $),
-        el = B("affirmMessage", $),
-        eu = B("afterpayClearpayMessage", $);
+        H = V("auBankAccount", B),
+        z = V("card", B),
+        K = V("cardNumber", B),
+        G = V("cardExpiry", B),
+        Y = V("cardCvc", B),
+        q = V("fpxBank", B),
+        X = V("iban", B),
+        J = V("idealBank", B),
+        Z = V("p24Bank", B),
+        Q = V("epsBank", B),
+        ee = V("payment", B),
+        et = V("expressCheckout", B),
+        er = V("currencySelector", B),
+        en = V("paymentRequestButton", B),
+        ei = V("linkAuthentication", B),
+        ea = V("address", B),
+        eo = V("shippingAddress", B),
+        es = V("paymentMethodMessaging", B),
+        el = V("affirmMessage", B),
+        eu = V("afterpayClearpayMessage", B);
     ((e.AddressElement = ea),
         (e.AffirmMessageElement = el),
         (e.AfterpayClearpayMessageElement = eu),
         (e.AuBankAccountElement = H),
-        (e.CardCvcElement = G),
+        (e.CardCvcElement = Y),
         (e.CardElement = z),
-        (e.CardExpiryElement = Y),
+        (e.CardExpiryElement = G),
         (e.CardNumberElement = K),
-        (e.CheckoutProvider = L),
+        (e.CheckoutProvider = N),
         (e.CurrencySelectorElement = er),
-        (e.Elements = M),
-        (e.ElementsConsumer = A),
-        (e.EmbeddedCheckout = V),
+        (e.Elements = k),
+        (e.ElementsConsumer = M),
+        (e.EmbeddedCheckout = W),
         (e.EmbeddedCheckoutProvider = function (e) {
             var r = e.stripe,
                 n = e.options,
                 i = e.children,
                 a = t.useMemo(
                     function () {
-                        return x(
+                        return T(
                             r,
                             "Invalid prop `stripe` supplied to `EmbeddedCheckoutProvider`. We recommend using the `loadStripe` utility from `@stripe/stripe-js`. See https://stripe.com/docs/stripe-js/react#elements-props-stripe for details.",
                         );
@@ -790,7 +791,7 @@
                 ),
                 t.useEffect(
                     function () {
-                        T(l);
+                        C(l);
                     },
                     [l],
                 ));
@@ -805,11 +806,11 @@
                 },
                 [f, r],
             );
-            var p = y(n);
+            var h = y(n);
             return (
                 t.useEffect(
                     function () {
-                        if (null != p) {
+                        if (null != h) {
                             if (null == n)
                                 return void console.warn(
                                     "Unsupported prop change on EmbeddedCheckoutProvider: You cannot unset options after setting them.",
@@ -819,34 +820,34 @@
                                 console.warn(
                                     "Invalid props passed to EmbeddedCheckoutProvider: You must provide one of either `options.fetchClientSecret` or `options.clientSecret`.",
                                 ),
-                                null != p.clientSecret &&
-                                    n.clientSecret !== p.clientSecret &&
+                                null != h.clientSecret &&
+                                    n.clientSecret !== h.clientSecret &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change the client secret after setting it. Unmount and create a new instance of EmbeddedCheckoutProvider instead.",
                                     ),
-                                null != p.fetchClientSecret &&
-                                    n.fetchClientSecret !== p.fetchClientSecret &&
+                                null != h.fetchClientSecret &&
+                                    n.fetchClientSecret !== h.fetchClientSecret &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change fetchClientSecret after setting it. Unmount and create a new instance of EmbeddedCheckoutProvider instead.",
                                     ),
-                                null != p.onComplete &&
-                                    n.onComplete !== p.onComplete &&
+                                null != h.onComplete &&
+                                    n.onComplete !== h.onComplete &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change the onComplete option after setting it.",
                                     ),
-                                null != p.onShippingDetailsChange &&
-                                    n.onShippingDetailsChange !== p.onShippingDetailsChange &&
+                                null != h.onShippingDetailsChange &&
+                                    n.onShippingDetailsChange !== h.onShippingDetailsChange &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change the onShippingDetailsChange option after setting it.",
                                     ),
-                                null != p.onLineItemsChange &&
-                                    n.onLineItemsChange !== p.onLineItemsChange &&
+                                null != h.onLineItemsChange &&
+                                    n.onLineItemsChange !== h.onLineItemsChange &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change the onLineItemsChange option after setting it.",
                                     ));
                         }
                     },
-                    [p, n],
+                    [h, n],
                 ),
                 t.createElement(U.Provider, { value: c }, i)
             );
@@ -872,7 +873,7 @@
             return e;
         }),
         (e.useElements = function () {
-            return k("calls useElements()").elements;
+            return A("calls useElements()").elements;
         }),
         (e.useStripe = function () {
             return F("calls useStripe()").stripe;

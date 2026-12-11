@@ -1,6 +1,6 @@
 var r,
-    a = n(530330),
-    o = (r = /[^.]+$/.exec((a && a.keys && a.keys.IE_PROTO) || "")) ? "Symbol(src)_1." + r : "";
+    i = n(530330),
+    a = (r = /[^.]+$/.exec((i && i.keys && i.keys.IE_PROTO) || "")) ? "Symbol(src)_1." + r : "";
 e.exports = function (e) {
-    return !!o && o in e;
+    return !!a && a in e;
 };

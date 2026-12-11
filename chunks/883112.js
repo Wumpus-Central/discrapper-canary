@@ -1,32 +1,32 @@
-var s = r(582128),
-    d = r(536637),
-    n = r.n(d),
-    a = r(927813),
-    o = r(379418);
-let c = [
-        [2 * a.A.Seconds.MINUTE, a.A.Seconds.SECOND],
-        [5 * a.A.Seconds.MINUTE, a.A.Seconds.MINUTE],
-        [45 * a.A.Seconds.MINUTE, 2 * a.A.Seconds.MINUTE],
-        [21 * a.A.Seconds.HOUR, 5 * a.A.Seconds.MINUTE],
+var i = n(582128),
+    r = n(536637),
+    a = n.n(r),
+    s = n(927813),
+    l = n(379418);
+let o = [
+        [2 * s.A.Seconds.MINUTE, s.A.Seconds.SECOND],
+        [5 * s.A.Seconds.MINUTE, s.A.Seconds.MINUTE],
+        [45 * s.A.Seconds.MINUTE, 2 * s.A.Seconds.MINUTE],
+        [21 * s.A.Seconds.HOUR, 5 * s.A.Seconds.MINUTE],
     ],
-    f = 2 * a.A.Seconds.HOUR;
-r.d(
+    d = 2 * s.A.Seconds.HOUR;
+n.d(
     t,
     {},
     {
         A: function (e) {
-            let [t, r] = s.useState(null);
-            return (s.useEffect(() => {
+            let [t, n] = i.useState(null);
+            return (i.useEffect(() => {
                 if ("R" !== e.format) return;
                 let t = setInterval(
                     () => {
-                        r({ parsed: e.parsed, formatted: o.kx.R(e.parsed) });
+                        n({ parsed: e.parsed, formatted: l.kx.R(e.parsed) });
                     },
                     (function (e) {
-                        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : n()(),
-                            r = Math.abs(e.diff(t));
-                        for (let [e, t] of c) if (r < 1e3 * e) return 1e3 * t;
-                        return 1e3 * f;
+                        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : a()(),
+                            n = Math.abs(e.diff(t));
+                        for (let [e, t] of o) if (n < 1e3 * e) return 1e3 * t;
+                        return 1e3 * d;
                     })(e.parsed),
                 );
                 return () => clearInterval(t);
@@ -34,7 +34,7 @@ r.d(
             "R" === e.format)
                 ? null != t && t.parsed === e.parsed
                     ? t.formatted
-                    : o.kx.R(e.parsed)
+                    : l.kx.R(e.parsed)
                 : e.formatted;
         },
     },

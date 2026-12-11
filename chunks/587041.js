@@ -1,1 +1,1 @@
-e.exports = { Pq: "fileMention_CTNGhK", Td: "fileMentionClickable_CTNGhK", xn: "thumbnail_CTNGhK" };
+t.exports = { Pq: "fileMention_CTNGhK", Td: "fileMentionClickable_CTNGhK", xn: "thumbnail_CTNGhK" };

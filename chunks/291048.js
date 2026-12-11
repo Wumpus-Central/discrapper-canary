@@ -10,7 +10,7 @@ var r = function (e, t) {
                 return t.date({ width: "full" });
         }
     },
-    a = function (e, t) {
+    i = function (e, t) {
         switch (e) {
             case "p":
                 return t.time({ width: "short" });
@@ -27,14 +27,14 @@ n.d(
     {},
     {
         A: {
-            p: a,
+            p: i,
             P: function (e, t) {
                 var n,
-                    o = e.match(/(P+)(p+)?/) || [],
-                    i = o[1],
-                    u = o[2];
+                    a = e.match(/(P+)(p+)?/) || [],
+                    o = a[1],
+                    u = a[2];
                 if (!u) return r(e, t);
-                switch (i) {
+                switch (o) {
                     case "P":
                         n = t.dateTime({ width: "short" });
                         break;
@@ -47,7 +47,7 @@ n.d(
                     default:
                         n = t.dateTime({ width: "full" });
                 }
-                return n.replace("{{date}}", r(i, t)).replace("{{time}}", a(u, t));
+                return n.replace("{{date}}", r(o, t)).replace("{{time}}", i(u, t));
             },
         },
     },

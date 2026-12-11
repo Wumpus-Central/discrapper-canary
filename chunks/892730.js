@@ -46,7 +46,7 @@ r.d(
         $: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { labelable: r, isLink: u, global: c, events: d = c, propNames: f } = t,
-                p = {};
+                h = {};
             for (let t in e)
                 Object.prototype.hasOwnProperty.call(e, t) &&
                     (n.has(t) ||
@@ -56,8 +56,8 @@ r.d(
                         (d && (s.has(t) || (t.endsWith("Capture") && s.has(t.slice(0, -7))))) ||
                         f?.has(t) ||
                         l.test(t)) &&
-                    (p[t] = e[t]);
-            return p;
+                    (h[t] = e[t]);
+            return h;
         },
     },
 );

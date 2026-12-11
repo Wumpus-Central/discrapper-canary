@@ -29,8 +29,8 @@ var l = n(477900),
     _ = n(593284),
     R = n(967144);
 n(209932);
-var P = n(342296),
-    O = n(734057),
+var O = n(342296),
+    P = n(734057),
     w = n(317525),
     L = n(994500),
     D = n(351906),
@@ -104,7 +104,7 @@ function $(e) {
             position: "top",
             "aria-label": F.Ay.getUserTag(s, { decoration: "never" }),
             asContainer: !0,
-            children: (0, l.jsx)(P.A, {
+            children: (0, l.jsx)(O.A, {
                 targetElementRef: d,
                 user: s,
                 guildId: n,
@@ -158,7 +158,7 @@ function Z(e) {
 }
 function X(e) {
     let { id: t } = e,
-        n = (0, o.bG)([O.A], () => O.A.getChannel(t)),
+        n = (0, o.bG)([P.A], () => P.A.getChannel(t)),
         i = (0, k.A)({ channelId: t }),
         r = B.intl.string(B.t.zLZPmk).toLowerCase(),
         s = "text",

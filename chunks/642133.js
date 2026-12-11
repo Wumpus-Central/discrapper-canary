@@ -1,55 +1,55 @@
 var i = n(855986),
-    l = n(73153);
-let s = {},
-    r = {};
-class a extends i.Ay.Store {
+    r = n(73153);
+let a = {},
+    s = {};
+class l extends i.Ay.Store {
     static displayName = "GuildRoleMemberCountStore";
     getRoleMemberCount(e) {
-        return null != e ? s[e] : null;
+        return null != e ? a[e] : null;
     }
     shouldFetch(e) {
         if (null == e) return !1;
-        let t = r[e];
+        let t = s[e];
         return null == t || Date.now() - t > 12e4;
     }
 }
-let o = new a(l.h, {
+let o = new l(r.h, {
     GUILD_ROLE_MEMBER_COUNT_FETCH_SUCCESS: function (e) {
         let { guildId: t, roleMemberCount: n } = e;
-        ((s[t] = n), (r[t] = Date.now()));
+        ((a[t] = n), (s[t] = Date.now()));
     },
     GUILD_ROLE_MEMBER_COUNT_UPDATE: function (e) {
         let { guildId: t, roleId: n, count: i } = e,
-            l = s[t];
-        if (null == l) return !1;
-        l[n] = i;
+            r = a[t];
+        if (null == r) return !1;
+        r[n] = i;
     },
     GUILD_ROLE_MEMBER_BULK_ADD: function (e) {
         let { guildId: t, roleId: n, added: i } = e,
-            l = s[t];
-        if (null == l || null == l[n]) return !1;
-        let r = Object.keys(i).length;
-        l[n] += r;
+            r = a[t];
+        if (null == r || null == r[n]) return !1;
+        let s = Object.keys(i).length;
+        r[n] += s;
     },
     GUILD_ROLE_MEMBER_ADD: function (e) {
         let { guildId: t, roleId: n } = e,
-            i = s[t];
+            i = a[t];
         if (null == i || null == i[n]) return !1;
         i[n] = i[n] + 1;
     },
     GUILD_ROLE_MEMBER_REMOVE: function (e) {
         let { guildId: t, roleId: n } = e,
-            i = s[t];
+            i = a[t];
         if (null == i || null == i[n]) return !1;
         i[n] = Math.max(i[n] - 1, 0);
     },
     GUILD_ROLE_CREATE: function (e) {
         let { guildId: t, role: n } = e;
-        (null == s[t] && (s[t] = {}), (s[t][n.id] = 0));
+        (null == a[t] && (a[t] = {}), (a[t][n.id] = 0));
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        (delete s[t.id], delete r[t.id]);
+        (delete a[t.id], delete s[t.id]);
     },
 });
 n.d(t, {}, { A: o });

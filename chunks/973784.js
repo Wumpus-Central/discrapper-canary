@@ -13,9 +13,9 @@ e.exports = function (e, t, r, n) {
             c,
             d,
             f,
-            p = e[l].replace(a, "%20"),
-            h = p.indexOf(r);
-        (h >= 0 ? ((u = p.substr(0, h)), (c = p.substr(h + 1))) : ((u = p), (c = "")),
+            h = e[l].replace(a, "%20"),
+            p = h.indexOf(r);
+        (p >= 0 ? ((u = h.substr(0, p)), (c = h.substr(p + 1))) : ((u = h), (c = "")),
         (d = decodeURIComponent(u)),
         (f = decodeURIComponent(c)),
         Object.prototype.hasOwnProperty.call(i, d))

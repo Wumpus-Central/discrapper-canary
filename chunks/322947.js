@@ -1787,8 +1787,8 @@ var z = n(477900),
     X = n(582128),
     q = n(503698),
     Q = n.n(q),
-    J = n(229209);
-let Z = new c.Vy("DirectVideo");
+    Z = n(229209);
+let J = new c.Vy("DirectVideo");
 function ee(e) {
     return (function (e, t) {
         let {
@@ -1837,14 +1837,14 @@ function ee(e) {
                             }
                         }),
                         n.addEventListener("canplaythrough", function () {
-                            (Z.info(
+                            (J.info(
                                 `handleReady for ${E.current.streamId}, have onReady callback = ${null != E.current.onReady}`,
                             ),
                                 E.current.onReady?.());
                         }),
-                        Z.info(`create video element for ${E.current.streamId}, readyState=${n.readyState}`),
+                        J.info(`create video element for ${E.current.streamId}, readyState=${n.readyState}`),
                         n.readyState > 3 &&
-                            Z.error(`video element for ${E.current.streamId} was ready before attached`),
+                            J.error(`video element for ${E.current.streamId} was ready before attached`),
                         e.appendChild(n),
                         t.disconnect(),
                         t.observe(n),
@@ -1860,8 +1860,8 @@ function ee(e) {
                 if (null != e)
                     if (i) null != e.srcObject && (e.srcObject = null);
                     else {
-                        Z.info(`attaching srcObject for ${n}`);
-                        let t = (0, J.nz)(n);
+                        J.info(`attaching srcObject for ${n}`);
+                        let t = (0, Z.nz)(n);
                         return (
                             (e.srcObject = t.stream),
                             () => {
@@ -1880,7 +1880,7 @@ function et(e) {
         ? (0, z.jsx)("div", { className: "media-engine-video", style: { width: i, height: r } })
         : (0, z.jsx)(ee, { streamId: n, style: { width: i, height: r } });
 }
-(Z.enableNativeLogger(!0),
+(J.enableNativeLogger(!0),
     (ee.onContainerResized = (e, t, n) => {}),
     (et.defaultProps = { disabled: !1, width: 320, height: 180 }));
 var en = n(264572).hp;

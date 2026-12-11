@@ -1,11 +1,11 @@
-let l = RegExp("^dev://playground/([-\\w._0-9]+)(/([-\\w._0-9]+))?(\\?[^\\s]*)?$", "i");
-t.d(
-    n,
+let i = RegExp("^dev://playground/([-\\w._0-9]+)(/([-\\w._0-9]+))?(\\?[^\\s]*)?$", "i");
+n.d(
+    t,
     {},
     {
-        S: l,
+        S: i,
         i: function (e) {
-            return l.test(e);
+            return i.test(e);
         },
     },
 );

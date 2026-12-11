@@ -64,21 +64,21 @@ var n =
                                 }
                             );
                         }
-                        var p = e.outputRange;
-                        d("outputRange", p);
-                        var h = e.inputRange;
-                        (d("inputRange", h),
+                        var h = e.outputRange;
+                        d("outputRange", h);
+                        var p = e.inputRange;
+                        (d("inputRange", p),
                             (function (e) {
                                 o(e.length >= 2, "inputRange must have at least 2 elements");
                                 for (var t = 1; t < e.length; ++t)
                                     o(e[t] >= e[t - 1], "inputRange must be monotonically increasing " + e);
-                            })(h),
+                            })(p),
                             o(
-                                h.length === p.length,
+                                p.length === h.length,
                                 "inputRange (" +
-                                    h.length +
-                                    ") and outputRange (" +
                                     p.length +
+                                    ") and outputRange (" +
+                                    h.length +
                                     ") must have the same length",
                             ));
                         var m = e.easing || s,
@@ -96,7 +96,7 @@ var n =
                                 var t = (function (e, t) {
                                     for (var r = 1; r < t.length - 1 && !(t[r] >= e); ++r);
                                     return r - 1;
-                                })(e, h);
+                                })(e, p);
                                 return (function (e, t, r, n, i, a, o, s) {
                                     var l = e;
                                     if (l < t)
@@ -115,7 +115,7 @@ var n =
                                             (l = a(l)),
                                             -1 / 0 === n ? (l = -l) : 1 / 0 === i ? (l += n) : (l = l * (i - n) + n),
                                             l);
-                                })(e, h[t], h[t + 1], p[t], p[t + 1], m, g, y);
+                                })(e, p[t], p[t + 1], h[t], h[t + 1], m, g, y);
                             }
                         );
                     },

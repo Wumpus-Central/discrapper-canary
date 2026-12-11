@@ -13,15 +13,15 @@ var i = r(675106),
     f = function (e) {
         return !!e && e[d] === e;
     },
-    p = function (e, t) {
+    h = function (e, t) {
         return i.defineHidden(e, d, t);
     },
-    h = function (e) {
+    p = function (e) {
         return e && e[d] && e[d].getPayload();
     },
     m = (function () {
         function e() {
-            ((this.payload = void 0), p(this, this));
+            ((this.payload = void 0), h(this, this));
         }
         return (
             (e.prototype.getPayload = function () {
@@ -154,7 +154,7 @@ var i = r(675106),
             (r._addToPayload = function (e) {
                 var t = this;
                 i.getFluidConfig(e) && v.current && v.current.dependencies.add(e);
-                var r = h(e);
+                var r = p(e);
                 r &&
                     i.each(r, function (e) {
                         return t.add(e);
@@ -163,7 +163,7 @@ var i = r(675106),
             t
         );
     })(m),
-    w = (function (e) {
+    _ = (function (e) {
         function t(t, r) {
             var n;
             return (
@@ -204,7 +204,7 @@ var i = r(675106),
             t
         );
     })(b),
-    _ = (function (e) {
+    w = (function (e) {
         function t(t) {
             var r;
             return (((r = e.call(this, null) || this).update = t), (r.dirty = !1), r);
@@ -239,7 +239,7 @@ var i = r(675106),
             var a = u.useRef(null),
                 o = !i.is.fun(e) || (e.prototype && e.prototype.isReactComponent),
                 l = i.useForceUpdate(),
-                d = new _(function () {
+                d = new w(function () {
                     var e = a.current;
                     (!o || e) && !1 === (!!e && t.applyAnimatedValues(e, d.getValue(!0))) && l();
                 }),
@@ -272,14 +272,14 @@ var i = r(675106),
             );
         });
     },
-    C = Symbol.for("AnimatedComponent"),
-    x = function (e) {
+    x = Symbol.for("AnimatedComponent"),
+    T = function (e) {
         return i.is.str(e) ? e : e && i.is.str(e.displayName) ? e.displayName : (i.is.fun(e) && e.name) || null;
     };
 ((t.Animated = m),
-    (t.AnimatedArray = w),
+    (t.AnimatedArray = _),
     (t.AnimatedObject = b),
-    (t.AnimatedProps = _),
+    (t.AnimatedProps = w),
     (t.AnimatedString = y),
     (t.AnimatedValue = g),
     (t.createHost = function (e, t) {
@@ -309,14 +309,14 @@ var i = r(675106),
                         : s,
             },
             u = function (e) {
-                var t = x(e) || "Anonymous";
+                var t = T(e) || "Anonymous";
                 return (
-                    ((e = i.is.str(e) ? E(e, l) : e[C] || (e[C] = E(e, l))).displayName = "Animated(" + t + ")"), e
+                    ((e = i.is.str(e) ? E(e, l) : e[x] || (e[x] = E(e, l))).displayName = "Animated(" + t + ")"), e
                 );
             };
         return (
             i.each(e, function (e, t) {
-                (i.is.str(t) || (t = x(e)), (u[t] = u(e)));
+                (i.is.str(t) || (t = T(e)), (u[t] = u(e)));
             }),
             { animated: u }
         );
@@ -324,6 +324,6 @@ var i = r(675106),
     (t.getAnimated = function (e) {
         return e && e[d];
     }),
-    (t.getPayload = h),
+    (t.getPayload = p),
     (t.isAnimated = f),
-    (t.setAnimated = p));
+    (t.setAnimated = h));

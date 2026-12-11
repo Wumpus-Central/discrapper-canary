@@ -1,54 +1,54 @@
-var n = i(855986),
-    l = i(616356),
-    s = i(46653),
-    a = i(734057),
-    r = i(279250),
-    c = i(652215),
-    d = i(146587);
-i.d(
+var i = n(855986),
+    r = n(616356),
+    a = n(46653),
+    s = n(734057),
+    l = n(279250),
+    o = n(652215),
+    d = n(146587);
+n.d(
     t,
     {},
     {
         K: function (e) {
             let t = e?.channelId,
-                i = (0, n.bG)([a.A], () => a.A.getChannel(t), [t]),
-                [o, u] = (0, r.zP)(i),
-                { activeStream: h, isOwnStream: m } = (0, n.cf)(
-                    [l.A, s.default],
+                n = (0, i.bG)([s.A], () => s.A.getChannel(t), [t]),
+                [c, u] = (0, l.zP)(n),
+                { activeStream: _, isOwnStream: E } = (0, i.cf)(
+                    [r.A, a.default],
                     () => ({
-                        activeStream: l.A.getActiveStreamForApplicationStream(e),
-                        isOwnStream: null != e && e.ownerId === s.default.getId(),
+                        activeStream: r.A.getActiveStreamForApplicationStream(e),
+                        isOwnStream: null != e && e.ownerId === a.default.getId(),
                     }),
                     [e],
                 ),
-                A = null != h && h.state !== c.XYD.ENDED;
+                A = null != _ && _.state !== o.XYD.ENDED;
             return {
-                ...(function (e, t, i) {
-                    let n =
-                        null != i
+                ...(function (e, t, n) {
+                    let i =
+                        null != n
                             ? (function (e) {
                                   switch (e) {
-                                      case r.OT.REMOTE_MODE:
+                                      case l.OT.REMOTE_MODE:
                                           return d.intl.string(d.t["1i3tSY"]);
-                                      case r.OT.CHANNEL_FULL:
+                                      case l.OT.CHANNEL_FULL:
                                           return d.intl.string(d.t.elyVbv);
-                                      case r.OT.NO_PERMISSION:
+                                      case l.OT.NO_PERMISSION:
                                           return d.intl.string(d.t.pgUTZC);
-                                      case r.OT.AGE_RESTRICTED:
+                                      case l.OT.AGE_RESTRICTED:
                                           return d.intl.string(d.t.b5FqhF);
                                   }
-                              })(i)
+                              })(n)
                             : null;
                     if (e || t) {
                         let t = e ? d.intl.string(d.t.XvBdeT) : d.intl.string(d.t["JH1SJ+"]);
-                        return { actionString: t, actionAriaLabel: null != n ? `${t}: ${n}` : `${t}` };
+                        return { actionString: t, actionAriaLabel: null != i ? `${t}: ${i}` : `${t}` };
                     }
-                    let l = d.intl.string(d.t["7Xq/nV"]);
-                    return { actionString: n ?? l, actionAriaLabel: `${l}: ${n ?? d.intl.string(d.t["9C444m"])}` };
-                })(m, A, u),
-                canWatch: o,
+                    let r = d.intl.string(d.t["7Xq/nV"]);
+                    return { actionString: i ?? r, actionAriaLabel: `${r}: ${i ?? d.intl.string(d.t["9C444m"])}` };
+                })(E, A, u),
+                canWatch: c,
                 isWatching: A,
-                channel: i,
+                channel: n,
             };
         },
     },

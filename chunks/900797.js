@@ -1,36 +1,36 @@
-h.r(t);
-var i = h(477900);
-h(582128);
-var a = h(646514),
-    l = h(996682),
-    e = h(27989);
-h.d(
+n.r(t);
+var i = n(477900);
+n(582128);
+var r = n(646514),
+    a = n(996682),
+    s = n(27989);
+n.d(
     t,
     {},
     {
-        ChevronSmallUpIcon: function (s) {
+        ChevronSmallUpIcon: function (e) {
             let {
                     size: t = "md",
-                    width: h,
-                    height: r,
-                    color: n = a.A.colors.INTERACTIVE_ICON_DEFAULT,
-                    colorClass: c = "",
-                    ...o
-                } = s,
-                p = (0, e.J)(t),
-                d = p?.width ?? h,
-                w = p?.height ?? r;
+                    width: n,
+                    height: l,
+                    color: o = r.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    colorClass: d = "",
+                    ...c
+                } = e,
+                u = (0, s.J)(t),
+                _ = u?.width ?? n,
+                E = u?.height ?? l;
             return (0, i.jsx)("svg", {
-                ...(0, l.A)(o),
+                ...(0, a.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",
-                width: d,
-                height: w,
+                width: _,
+                height: E,
                 fill: "none",
                 viewBox: "0 0 24 24",
                 children: (0, i.jsx)("path", {
-                    fill: "string" == typeof n ? n : n.css,
+                    fill: "string" == typeof o ? o : o.css,
                     d: "M5.3 14.7a1 1 0 0 0 1.4 0L12 9.42l5.3 5.3a1 1 0 0 0 1.4-1.42l-6-6a1 1 0 0 0-1.4 0l-6 6a1 1 0 0 0 0 1.42Z",
-                    className: c,
+                    className: d,
                 }),
             });
         },

@@ -11,12 +11,12 @@ var e = t(477900),
     A = t(378570),
     x = t(345942),
     g = t(129095),
-    C = t(576705),
-    m = t(531648),
+    m = t(576705),
+    C = t(531648),
     j = t(10862),
     p = t(818348),
-    v = t(146587),
-    N = t(260155);
+    N = t(146587),
+    v = t(260155);
 t.d(
     l,
     {},
@@ -24,24 +24,24 @@ t.d(
         A: function (i) {
             let { channel: l, guild: t, onAction: n, onClose: _ } = i,
                 f = (0, h.Ay)(l),
-                y = (0, a.bG)([C.A], () => l.isPrivate() || C.A.can(p.xB.CONNECT, l));
+                y = (0, a.bG)([m.A], () => l.isPrivate() || m.A.can(p.xB.CONNECT, l));
             return (0, e.jsxs)("div", {
                 children: [
                     (0, e.jsxs)(d.E, {
                         tag: "div",
                         variant: "heading-xs/semibold",
                         color: "text-default",
-                        className: N.CT,
+                        className: v.CT,
                         children: [
                             (0, e.jsx)(j.A, {
                                 channel: l,
                                 size: "xxs",
                                 color: r.A.colors.TEXT_DEFAULT,
-                                className: N.Ow,
+                                className: v.Ow,
                             }),
                             y
                                 ? (0, e.jsx)(o.D, {
-                                      className: s()(N.sd, N.mG),
+                                      className: s()(v.sd, v.mG),
                                       onClick: (i) => {
                                           (i.stopPropagation(),
                                               l.isGuildStageVoice()
@@ -58,13 +58,13 @@ t.d(
                     }),
                     null == t
                         ? null
-                        : (0, e.jsx)(m.A, {
+                        : (0, e.jsx)(C.A, {
                               variant: "body-xs/normal",
-                              text: v.intl.formatToPlainString(v.t["hq/Qze"], { guildName: t.name }),
+                              text: N.intl.formatToPlainString(N.t["hq/Qze"], { guildName: t.name }),
                               onClick: (i) => {
                                   (i.stopPropagation(), (0, x.u)(t.id), n?.({ action: "OPEN_VOICE_GUILD" }), _?.());
                               },
-                              className: N.J5,
+                              className: v.J5,
                           }),
                 ],
             });

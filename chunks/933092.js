@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     jT: "modalContainer_6t5fy-",
     zT: "editorContent_6t5fy-",
     Ap: "displayVideo_6t5fy-",

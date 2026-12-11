@@ -11,32 +11,32 @@ var r = n(855986),
     m = n(146587),
     p = n(634090),
     h = n(626768),
-    C = n(464896),
-    f = (((l = {})[(l.SHOP_PAGE = 0)] = "SHOP_PAGE"), (l[(l.GIFT_MODAL = 1)] = "GIFT_MODAL"), l);
+    f = n(464896),
+    C = (((l = {})[(l.SHOP_PAGE = 0)] = "SHOP_PAGE"), (l[(l.GIFT_MODAL = 1)] = "GIFT_MODAL"), l);
 n.d(
     t,
     {},
     {
-        A: f,
+        A: C,
         h: function (e) {
             let { onRetry: t, errorOrigin: n, errorMessage: l } = e,
-                f = (0, c.Ay)(),
+                C = (0, c.Ay)(),
                 E = (0, r.bG)([d.default], () => {
                     let e = d.default.getCurrentUser();
                     return e?.isStaff() || e?.isStaffPersonal();
                 }),
-                S = 1 === n ? p.tV : p.Df,
-                g = 1 === n ? m.intl.string(m.t["+2QBZX"]) : m.intl.string(m.t.LuhKs2);
+                g = 1 === n ? p.tV : p.Df,
+                S = 1 === n ? m.intl.string(m.t["+2QBZX"]) : m.intl.string(m.t.LuhKs2);
             return (0, i.jsxs)("div", {
-                className: S,
+                className: g,
                 children: [
-                    (0, i.jsx)("img", { className: p.__invalid_loadIssueImg, src: (0, a.M)(f) ? h : C, alt: "" }),
+                    (0, i.jsx)("img", { className: p.__invalid_loadIssueImg, src: (0, a.M)(C) ? h : f, alt: "" }),
                     (0, i.jsx)(s.D, {
                         className: p.st,
                         variant: "heading-xl/semibold",
                         children: m.intl.string(m.t.i5SQ74),
                     }),
-                    (0, i.jsx)(o.E, { className: p.h_, variant: "body-md/normal", children: g }),
+                    (0, i.jsx)(o.E, { className: p.h_, variant: "body-md/normal", children: S }),
                     E &&
                         null != l &&
                         (0, i.jsx)(o.E, { variant: "body-md/normal", children: "staff-only debug: " + l }),

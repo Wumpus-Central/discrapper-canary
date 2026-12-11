@@ -118,7 +118,7 @@ function q(e) {
     let t = p.find((e) => e.id === m);
     if (null == t || (0, E.Pp)(t, e)) return !1;
     let n = Q(t, e);
-    if (null != n) return J(n);
+    if (null != n) return Z(n);
     if ((k(), t.pinned)) {
         let t = p.find((t) => (0, E.Pp)(t, e));
         if (null != t) {
@@ -143,7 +143,7 @@ function Q(e, t) {
     }
     return null;
 }
-function J(e) {
+function Z(e) {
     let t = p.find((e) => e.id === m);
     if (!R || null == t) return !1;
     let n = t.index + e,
@@ -151,7 +151,7 @@ function J(e) {
     if (null == i) return !1;
     (k(), (p = p.map((e) => (e.id === m ? V(e, i, e.entries, n) : e))));
 }
-function Z() {
+function J() {
     let e;
     if (!O) {
         O = !0;
@@ -176,7 +176,7 @@ function Z() {
 }
 function ee(e) {
     let t = (0, A.Z6)(e);
-    return t !== R && ((R = t) && C && Z(), !0);
+    return t !== R && ((R = t) && C && J(), !0);
 }
 function et() {
     let e = p.length - I();
@@ -407,8 +407,8 @@ let ed = new eo(r.h, {
         let { key: t, scrollTop: n } = e;
         return (D.delete(t), D.set(t, n), D.size > 200 && D.delete(D.keys().next().value), !1);
     },
-    CHANNEL_TABS_BACK: w(() => J(-1)),
-    CHANNEL_TABS_FORWARD: w(() => J(1)),
+    CHANNEL_TABS_BACK: w(() => Z(-1)),
+    CHANNEL_TABS_FORWARD: w(() => Z(1)),
     CHANNEL_TABS_NAVIGATE_ROUTE: w(function (e) {
         var t;
         let n,
@@ -420,7 +420,7 @@ let ed = new eo(r.h, {
             o = p.find((e) => e.id === m);
         if (null == o || "route" !== o.kind) return q(l);
         let d = Q(o, l);
-        if (null != d) return J(d);
+        if (null != d) return Z(d);
         if (
             !(
                 s ||
@@ -447,7 +447,7 @@ let ed = new eo(r.h, {
         C = !0;
         let e = o.default.getId(),
             t = e !== er;
-        return (t && es(e), !!ee("ChannelTabsStore.handleConnectionOpen") || (R && Z()) || t);
+        return (t && es(e), !!ee("ChannelTabsStore.handleConnectionOpen") || (R && J()) || t);
     },
     THREAD_DELETE: en,
     LOGOUT: function (e) {

@@ -1,28 +1,28 @@
-function r(e) {
-    return e.valueOf ? e.valueOf() : Object.prototype.valueOf.call(e);
+function r(t) {
+    return t.valueOf ? t.valueOf() : Object.prototype.valueOf.call(t);
 }
 n.d(
-    t,
+    e,
     {},
     {
-        A: function e(t, n) {
-            if (t === n) return !0;
-            if (null == t || null == n) return !1;
-            if (Array.isArray(t))
+        A: function t(e, n) {
+            if (e === n) return !0;
+            if (null == e || null == n) return !1;
+            if (Array.isArray(e))
                 return (
                     Array.isArray(n) &&
-                    t.length === n.length &&
-                    t.every(function (t, r) {
-                        return e(t, n[r]);
+                    e.length === n.length &&
+                    e.every(function (e, r) {
+                        return t(e, n[r]);
                     })
                 );
-            if ("object" == typeof t || "object" == typeof n) {
-                var i = r(t),
-                    a = r(n);
-                return i !== t || a !== n
-                    ? e(i, a)
-                    : Object.keys(Object.assign({}, t, n)).every(function (r) {
-                          return e(t[r], n[r]);
+            if ("object" == typeof e || "object" == typeof n) {
+                var i = r(e),
+                    o = r(n);
+                return i !== e || o !== n
+                    ? t(i, o)
+                    : Object.keys(Object.assign({}, e, n)).every(function (r) {
+                          return t(e[r], n[r]);
                       });
             }
             return !1;

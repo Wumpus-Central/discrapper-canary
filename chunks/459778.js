@@ -1,53 +1,53 @@
-(t.d(e, { Ay: () => m, oS: () => _, T_: () => h, TC: () => A }), t(321073));
-var l,
-    u = t(582128),
-    a = t(284009),
-    i = t.n(a),
-    r = (((l = {})[(l.GAME_DISABLED = 1)] = "GAME_DISABLED"), l),
-    o = t(665260),
-    c = t(501592),
-    s = t(311043),
-    d = t(980822),
-    f = t(129230),
-    p = t(652215);
-function A(n) {
-    return o.Lt(n.gameFlags, r.GAME_DISABLED);
+(n.d(t, { Ay: () => p, oS: () => I, T_: () => h, TC: () => A }), n(321073));
+var i,
+    r = n(582128),
+    a = n(284009),
+    s = n.n(a),
+    l = (((i = {})[(i.GAME_DISABLED = 1)] = "GAME_DISABLED"), i),
+    o = n(665260),
+    d = n(501592),
+    c = n(311043),
+    u = n(980822),
+    _ = n(129230),
+    E = n(652215);
+function A(e) {
+    return o.Lt(e.gameFlags, l.GAME_DISABLED);
 }
-function g(n) {
-    if (null == n) return ["no match"];
-    let e = [];
-    return (A(n) && e.push("profile disabled"), (0, c.K)(n.contentClassification) && e.push("nsfw"), e);
+function f(e) {
+    if (null == e) return ["no match"];
+    let t = [];
+    return (A(e) && t.push("profile disabled"), (0, d.K)(e.contentClassification) && t.push("nsfw"), t);
 }
-function h(n) {
-    return 0 === g(n).length;
+function h(e) {
+    return 0 === f(e).length;
 }
-function _(n) {
-    return h(s.A.getGame(n));
+function I(e) {
+    return h(c.A.getGame(e));
 }
-let m = function (n) {
-    let { applicationId: e = "", gameId: t, source: l, trackEntryPointImpression: a = !0 } = n,
-        r = u.useRef(!1),
-        { gameId: o, gameRecord: c, isLoading: s } = (0, d.A)({ applicationId: e, gameId: t }),
-        h = null != c && !A(c);
+let p = function (e) {
+    let { applicationId: t = "", gameId: n, source: i, trackEntryPointImpression: a = !0 } = e,
+        l = r.useRef(!1),
+        { gameId: o, gameRecord: d, isLoading: c } = (0, u.A)({ applicationId: t, gameId: n }),
+        h = null != d && !A(d);
     return (
-        u.useEffect(() => {
-            r.current ||
+        r.useEffect(() => {
+            l.current ||
                 !a ||
-                s ||
-                null == c ||
-                (i()(null != l, "Cannot track a Game Profile Entry Point Impressions without a source."),
-                (function (n, e) {
-                    let t = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
-                        l = arguments.length > 3 ? arguments[3] : void 0;
-                    f.default.track(p.HAw.GAME_PROFILE_ENTRY_POINT_AVAILABLE, {
-                        game_profile_available: n,
-                        application_id: e,
-                        rejection_reason: t,
-                        source: l,
+                c ||
+                null == d ||
+                (s()(null != i, "Cannot track a Game Profile Entry Point Impressions without a source."),
+                (function (e, t) {
+                    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
+                        i = arguments.length > 3 ? arguments[3] : void 0;
+                    _.default.track(E.HAw.GAME_PROFILE_ENTRY_POINT_AVAILABLE, {
+                        game_profile_available: e,
+                        application_id: t,
+                        rejection_reason: n,
+                        source: i,
                     });
-                })(h, c.id, g(c), l),
-                (r.current = !0));
-        }, [c, h, s, l, a]),
+                })(h, d.id, f(d), i),
+                (l.current = !0));
+        }, [d, h, c, i, a]),
         { shouldOpenGameProfile: h, gameId: o }
     );
 };

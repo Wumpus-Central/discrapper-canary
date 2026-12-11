@@ -1,12 +1,12 @@
-var a = r(477900);
-r(582128);
-var c = r(310592);
-r.d(
-    p,
+var i = n(477900);
+n(582128);
+var r = n(310592);
+n.d(
+    t,
     {},
     {
-        A: function (s) {
-            return (0, a.jsx)(c.j, { ...s });
+        A: function (e) {
+            return (0, i.jsx)(r.j, { ...e });
         },
     },
 );

@@ -8,10 +8,10 @@ var n = r(980807),
     c = r(582128),
     d = r(736570),
     f = r(599291),
-    p = r(802649);
-let h = (0, c.createContext)({}),
+    h = r(802649);
+let p = (0, c.createContext)({}),
     m = (0, s.U7)(function (e, t) {
-        [e, t] = (0, n.JT)(e, t, h);
+        [e, t] = (0, n.JT)(e, t, p);
         let r = e,
             { isPending: s } = r,
             { buttonProps: m, isPressed: y } = (0, o.s)(e, t);
@@ -22,50 +22,50 @@ let h = (0, c.createContext)({}),
             }
             return e;
         })(m, s);
-        let { focusProps: v, isFocused: b, isFocusVisible: w } = (0, d.o)(e),
-            { hoverProps: _, isHovered: E } = (0, f.M)({ ...e, isDisabled: e.isDisabled || s }),
-            C = {
+        let { focusProps: v, isFocused: b, isFocusVisible: _ } = (0, d.o)(e),
+            { hoverProps: w, isHovered: E } = (0, f.M)({ ...e, isDisabled: e.isDisabled || s }),
+            x = {
                 isHovered: E,
                 isPressed: (r.isPressed || y) && !s,
                 isFocused: b,
-                isFocusVisible: w,
+                isFocusVisible: _,
                 isDisabled: e.isDisabled || !1,
                 isPending: s ?? !1,
             },
-            x = (0, n.Sl)({ ...e, values: C, defaultClassName: "react-aria-Button" }),
-            T = (0, p.Bi)(m.id),
-            S = (0, p.Bi)(),
-            P = m["aria-labelledby"];
-        s && (P ? (P = `${P} ${S}`) : m["aria-label"] && (P = `${T} ${S}`));
-        let M = (0, c.useRef)(s);
+            T = (0, n.Sl)({ ...e, values: x, defaultClassName: "react-aria-Button" }),
+            C = (0, h.Bi)(m.id),
+            P = (0, h.Bi)(),
+            S = m["aria-labelledby"];
+        s && (S ? (S = `${S} ${P}`) : m["aria-label"] && (S = `${C} ${P}`));
+        let k = (0, c.useRef)(s);
         (0, c.useEffect)(() => {
-            let e = { "aria-labelledby": P || T };
-            (!M.current && b && s ? (0, a.iP)(e, "assertive") : M.current && b && !s && (0, a.iP)(e, "assertive"),
-                (M.current = s));
-        }, [s, b, P, T]);
-        let k = (0, l.$)(e, { global: !0 });
+            let e = { "aria-labelledby": S || C };
+            (!k.current && b && s ? (0, a.iP)(e, "assertive") : k.current && b && !s && (0, a.iP)(e, "assertive"),
+                (k.current = s));
+        }, [s, b, S, C]);
+        let A = (0, l.$)(e, { global: !0 });
         return (
-            delete k.onClick,
+            delete A.onClick,
             c.createElement(
                 n.tT.button,
                 {
-                    ...(0, u.v)(k, x, m, v, _),
+                    ...(0, u.v)(A, T, m, v, w),
                     type: "submit" === m.type && s ? "button" : m.type,
-                    id: T,
+                    id: C,
                     ref: t,
-                    "aria-labelledby": P,
+                    "aria-labelledby": S,
                     slot: e.slot || void 0,
                     "aria-disabled": s ? "true" : m["aria-disabled"],
                     "data-disabled": e.isDisabled || void 0,
-                    "data-pressed": C.isPressed || void 0,
+                    "data-pressed": x.isPressed || void 0,
                     "data-hovered": E || void 0,
                     "data-focused": b || void 0,
                     "data-pending": s || void 0,
-                    "data-focus-visible": w || void 0,
+                    "data-focus-visible": _ || void 0,
                 },
-                c.createElement(i.K.Provider, { value: { id: S } }, x.children),
+                c.createElement(i.K.Provider, { value: { id: P } }, T.children),
             )
         );
     }),
     g = /Focus|Blur|Hover|Pointer(Enter|Leave|Over|Out)|Mouse(Enter|Leave|Over|Out)/;
-r.d(t, {}, { $: m, k: h });
+r.d(t, {}, { $: m, k: p });

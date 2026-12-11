@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     Wk: "categoryContainer_KG5liV",
     Km: "categoryHeader_KG5liV",
     jf: "statusRow_KG5liV",

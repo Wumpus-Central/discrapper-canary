@@ -25,23 +25,23 @@ n.d(
                 })),
                 p = (0, s.S3)(),
                 h = (0, a.s2)(),
-                C = i.useMemo(() => {
+                f = i.useMemo(() => {
                     if (null == r) return null;
                     let e = d.find((e) => e.id === r);
                     return null == e ? null : (e.relocationCountry ?? null);
                 }, [d, r]),
-                f = i.useMemo(
+                C = i.useMemo(
                     () =>
                         (0, u.u)({
                             step: h ?? void 0,
                             skuId: n ?? (null != p ? p.id : null),
                             storeCountryFromCheckoutContext: m,
-                            relocationCountry: C,
+                            relocationCountry: f,
                             ...t,
                         }),
-                    [h, p, n, m, C, t],
+                    [h, p, n, m, f, t],
                 );
-            return (0, l.jsx)(c.s3, { ...f });
+            return (0, l.jsx)(c.s3, { ...C });
         },
         l: function () {
             let { setCheckoutHeaderElementNode: e } = (0, r.ck)();

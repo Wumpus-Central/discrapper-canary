@@ -1,8 +1,8 @@
 var r = n(503628),
-    a = n(380744),
-    o = n(257943),
-    i = n(105712),
-    u = a("iterator");
+    i = n(380744),
+    a = n(257943),
+    o = n(105712),
+    u = i("iterator");
 e.exports = !r(function () {
     var e = new URL("b?a=1&b=2&c=3", "https://a"),
         t = e.searchParams,
@@ -15,8 +15,8 @@ e.exports = !r(function () {
         }),
         n.delete("a", 2),
         n.delete("b", void 0),
-        (i && (!e.toJSON || !n.has("a", 1) || n.has("a", 2) || !n.has("a", void 0) || n.has("b"))) ||
-            (!t.size && (i || !o)) ||
+        (o && (!e.toJSON || !n.has("a", 1) || n.has("a", 2) || !n.has("a", void 0) || n.has("b"))) ||
+            (!t.size && (o || !a)) ||
             !t.sort ||
             "https://a/c%20d?a=1&c=3" !== e.href ||
             "3" !== t.get("c") ||

@@ -1,4 +1,4 @@
-r.exports = {
+e.exports = {
     UX: "upsell_DnqwZl",
     D_: "identity_DnqwZl",
     FI: "connection_DnqwZl",

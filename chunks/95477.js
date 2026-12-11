@@ -183,11 +183,11 @@ n.d(
             let [X, q] = r.useState(!1),
                 Q = "password" === c;
             X && (t || !G || !Q) && q(!1);
-            let J = G && Q,
-                Z = J && X ? "text" : c,
+            let Z = G && Q,
+                J = Z && X ? "text" : c,
                 ee = null,
                 et = !z && ("boolean" == typeof w ? w && null != f && "" !== f : w.show);
-            J
+            Z
                 ? (ee = (0, i.jsx)(P, { inputSize: C, isRevealed: X, disabled: t, onClick: () => q((e) => !e) }))
                 : et
                   ? (ee = (0, i.jsx)(D, {
@@ -235,7 +235,7 @@ n.d(
                                 readOnly: z,
                                 required: F.required,
                                 "aria-required": F.required,
-                                type: Z,
+                                type: J,
                                 placeholder: u,
                                 maxLength: A,
                                 minLength: I,

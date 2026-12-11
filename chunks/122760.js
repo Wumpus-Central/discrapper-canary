@@ -76,10 +76,10 @@ function Q(e) {
         n = t.items[0].tenantMetadata?.questRewards.reward;
     return n?.tag !== v.l.REWARD_CODE ? null : n.rewardCode;
 }
-function J(e) {
+function Z(e) {
     null != T.get(e) && (T = new Map(T)).delete(e);
 }
-function Z(e) {
+function J(e) {
     let t = new Set(_);
     (t.delete(e), (_ = t));
 }
@@ -349,7 +349,7 @@ let es = new ea(M.h, {
         },
         QUESTS_SEND_HEARTBEAT_SUCCESS: function (e) {
             let { questId: t, streamKey: n, userStatus: i } = e;
-            (p.add(t), X(t, { userStatus: i }), null != n && J(n));
+            (p.add(t), X(t, { userStatus: i }), null != n && Z(n));
         },
         QUESTS_SEND_HEARTBEAT_FAILURE: function (e) {
             let { questId: t, streamKey: n } = e;
@@ -364,7 +364,7 @@ let es = new ea(M.h, {
         },
         QUESTS_ENROLL_SUCCESS: function (e) {
             let { enrolledQuestUserStatus: t } = e;
-            (X(t.questId, { userStatus: t }), Z(t.questId));
+            (X(t.questId, { userStatus: t }), J(t.questId));
         },
         QUESTS_IN_PLATFORM_CHECK_SUCCESS: (e) => {
             let { userStatus: t } = e;
@@ -372,7 +372,7 @@ let es = new ea(M.h, {
         },
         QUESTS_ENROLL_FAILURE: function (e) {
             let { questId: t } = e;
-            Z(t);
+            J(t);
         },
         QUESTS_FETCH_REWARD_CODE_BEGIN: function (e) {
             let { questId: t } = e,
@@ -480,11 +480,11 @@ let es = new ea(M.h, {
         },
         STREAM_CLOSE: function (e) {
             let { streamKey: t } = e;
-            J(t);
+            Z(t);
         },
         QUESTS_DISMISS_PROGRESS_TRACKING_FAILURE_NOTICE: function (e) {
             let { streamKey: t } = e;
-            J(t);
+            Z(t);
         },
         QUESTS_PREVIEW_UPDATE_SUCCESS: function (e) {
             let { previewQuestUserStatus: t } = e;

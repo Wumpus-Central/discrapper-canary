@@ -1,6 +1,6 @@
 var r = n(102136);
 e.exports = function (e, t) {
     var n = r(this, e),
-        a = n.size;
-    return (n.set(e, t), (this.size += +(n.size != a)), this);
+        i = n.size;
+    return (n.set(e, t), (this.size += +(n.size != i)), this);
 };

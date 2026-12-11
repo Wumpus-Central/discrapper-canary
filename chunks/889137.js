@@ -59,8 +59,8 @@ let n = Symbol.for("@ts-pattern/matcher"),
 function d(e) {
     return Object.assign(e, {
         optional: () => f(e),
-        and: (t) => p(e, t),
-        or: (t) => h(e, t),
+        and: (t) => h(e, t),
+        or: (t) => p(e, t),
         select: (t) => (void 0 === t ? g(e) : g(t, e)),
     });
 }
@@ -81,7 +81,7 @@ function f(e) {
         }),
     });
 }
-function p(...e) {
+function h(...e) {
     return d({
         [n]: () => ({
             match: (t) => {
@@ -96,7 +96,7 @@ function p(...e) {
         }),
     });
 }
-function h(...e) {
+function p(...e) {
     return d({
         [n]: () => ({
             match: (t) => {
@@ -143,98 +143,98 @@ function v(e) {
 function b(e) {
     return "bigint" == typeof e;
 }
-let w = d(
+let _ = d(
         m(function (e) {
             return !0;
         }),
     ),
-    _ = (e) =>
+    w = (e) =>
         Object.assign(d(e), {
             startsWith: (t) =>
-                _(
-                    p(
+                w(
+                    h(
                         e,
                         m((e) => v(e) && e.startsWith(t)),
                     ),
                 ),
             endsWith: (t) =>
-                _(
-                    p(
+                w(
+                    h(
                         e,
                         m((e) => v(e) && e.endsWith(t)),
                     ),
                 ),
             minLength: (t) =>
-                _(
-                    p(
+                w(
+                    h(
                         e,
                         m((e) => v(e) && e.length >= t),
                     ),
                 ),
             maxLength: (t) =>
-                _(
-                    p(
+                w(
+                    h(
                         e,
                         m((e) => v(e) && e.length <= t),
                     ),
                 ),
             includes: (t) =>
-                _(
-                    p(
+                w(
+                    h(
                         e,
                         m((e) => v(e) && e.includes(t)),
                     ),
                 ),
             regex: (t) =>
-                _(
-                    p(
+                w(
+                    h(
                         e,
                         m((e) => v(e) && !!e.match(t)),
                     ),
                 ),
         }),
-    E = _(m(v)),
-    C = (e, t) => m((r) => y(r) && e <= r && t >= r),
-    x = (e) => m((t) => y(t) && t < e),
-    T = (e) => m((t) => y(t) && t > e),
-    S = (e) => m((t) => y(t) && t <= e),
-    P = (e) => m((t) => y(t) && t >= e),
-    M = () => m((e) => y(e) && Number.isInteger(e)),
-    k = () => m((e) => y(e) && Number.isFinite(e)),
-    A = () => m((e) => y(e) && e > 0),
+    E = w(m(v)),
+    x = (e, t) => m((r) => y(r) && e <= r && t >= r),
+    T = (e) => m((t) => y(t) && t < e),
+    C = (e) => m((t) => y(t) && t > e),
+    P = (e) => m((t) => y(t) && t <= e),
+    S = (e) => m((t) => y(t) && t >= e),
+    k = () => m((e) => y(e) && Number.isInteger(e)),
+    A = () => m((e) => y(e) && Number.isFinite(e)),
+    M = () => m((e) => y(e) && e > 0),
     R = () => m((e) => y(e) && e < 0),
     O = (e) =>
         Object.assign(d(e), {
-            between: (t, r) => O(p(e, C(t, r))),
-            lt: (t) => O(p(e, x(t))),
-            gt: (t) => O(p(e, T(t))),
-            lte: (t) => O(p(e, S(t))),
-            gte: (t) => O(p(e, P(t))),
-            int: () => O(p(e, M())),
-            finite: () => O(p(e, k())),
-            positive: () => O(p(e, A())),
-            negative: () => O(p(e, R())),
+            between: (t, r) => O(h(e, x(t, r))),
+            lt: (t) => O(h(e, T(t))),
+            gt: (t) => O(h(e, C(t))),
+            lte: (t) => O(h(e, P(t))),
+            gte: (t) => O(h(e, S(t))),
+            int: () => O(h(e, k())),
+            finite: () => O(h(e, A())),
+            positive: () => O(h(e, M())),
+            negative: () => O(h(e, R())),
         }),
     I = O(m(y)),
     D = (e, t) => m((r) => b(r) && e <= r && t >= r),
-    N = (e) => m((t) => b(t) && t < e),
-    L = (e) => m((t) => b(t) && t > e),
+    L = (e) => m((t) => b(t) && t < e),
+    N = (e) => m((t) => b(t) && t > e),
     F = (e) => m((t) => b(t) && t <= e),
     j = (e) => m((t) => b(t) && t >= e),
-    B = () => m((e) => b(e) && e > 0),
-    $ = () => m((e) => b(e) && e < 0),
+    V = () => m((e) => b(e) && e > 0),
+    B = () => m((e) => b(e) && e < 0),
     U = (e) =>
         Object.assign(d(e), {
-            between: (t, r) => U(p(e, D(t, r))),
-            lt: (t) => U(p(e, N(t))),
-            gt: (t) => U(p(e, L(t))),
-            lte: (t) => U(p(e, F(t))),
-            gte: (t) => U(p(e, j(t))),
-            positive: () => U(p(e, B())),
-            negative: () => U(p(e, $())),
+            between: (t, r) => U(h(e, D(t, r))),
+            lt: (t) => U(h(e, L(t))),
+            gt: (t) => U(h(e, N(t))),
+            lte: (t) => U(h(e, F(t))),
+            gte: (t) => U(h(e, j(t))),
+            positive: () => U(h(e, V())),
+            negative: () => U(h(e, B())),
         }),
-    W = U(m(b)),
-    V = d(
+    $ = U(m(b)),
+    W = d(
         m(function (e) {
             return "boolean" == typeof e;
         }),
@@ -250,7 +250,7 @@ let w = d(
         }),
     ),
     K = { matched: !1, value: void 0 };
-class Y {
+class G {
     constructor(e, t) {
         ((this.input = void 0), (this.state = void 0), (this.input = e), (this.state = t));
     }
@@ -271,12 +271,12 @@ class Y {
                 n.some((e) => l(e, this.input, s)) && (!t || t(this.input))
                     ? { matched: !0, value: r(i ? (a in o ? o[a] : o) : this.input, this.input) }
                     : K;
-        return new Y(this.input, u);
+        return new G(this.input, u);
     }
     when(e, t) {
         if (this.state.matched) return this;
         let r = !!e(this.input);
-        return new Y(this.input, r ? { matched: !0, value: t(this.input, this.input) } : K);
+        return new G(this.input, r ? { matched: !0, value: t(this.input, this.input) } : K);
     }
     otherwise(e) {
         return this.state.matched ? this.state.value : e(this.input);
@@ -396,8 +396,8 @@ r.d(
                     }),
                 });
             },
-            intersection: p,
-            union: h,
+            intersection: h,
+            union: p,
             not: function (e) {
                 return d({
                     [n]: () => ({
@@ -409,28 +409,28 @@ r.d(
             },
             when: m,
             select: g,
-            any: w,
-            _: w,
+            any: _,
+            _: _,
             string: E,
-            between: C,
-            lt: x,
-            gt: T,
-            lte: S,
-            gte: P,
-            int: M,
-            finite: k,
-            positive: A,
+            between: x,
+            lt: T,
+            gt: C,
+            lte: P,
+            gte: S,
+            int: k,
+            finite: A,
+            positive: M,
             negative: R,
             number: I,
             betweenBigInt: D,
-            ltBigInt: N,
-            gtBigInt: L,
+            ltBigInt: L,
+            gtBigInt: N,
             lteBigInt: F,
             gteBigInt: j,
-            positiveBigInt: B,
-            negativeBigInt: $,
-            bigint: W,
-            boolean: V,
+            positiveBigInt: V,
+            negativeBigInt: B,
+            bigint: $,
+            boolean: W,
             symbol: H,
             nullish: z,
             instanceOf: function (e) {
@@ -457,7 +457,7 @@ r.d(
             },
         },
         YW: function (e) {
-            return new Y(e, K);
+            return new G(e, K);
         },
     },
 );

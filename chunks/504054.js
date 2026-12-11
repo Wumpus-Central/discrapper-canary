@@ -1,4 +1,4 @@
-n.d(t, { gG: () => j, j_: () => k, ZL: () => y, EG: () => b, HJ: () => w, AV: () => A, KK: () => S });
+n.d(t, { gG: () => j, j_: () => k, ZL: () => y, EG: () => b, HJ: () => w, AV: () => A, KK: () => C });
 var l = n(582128),
     r = n(158390),
     a = n(73153),
@@ -86,7 +86,7 @@ function f(e, t) {
         let a = {
             projectId: e,
             sessionId: t,
-            startedAt: g(e, t),
+            startedAt: p(e, t),
             subscribers: new Set(),
             socket: null,
             socketKey: null,
@@ -113,10 +113,10 @@ function m(e, t) {
 function h(e, t) {
     if (e.controlState !== t) for (let n of ((e.controlState = t), e.controlListeners)) n(t);
 }
-function g(e, t) {
+function p(e, t) {
     return i.A.getSessions(e).find((e) => e.id === t)?.started_at ?? null;
 }
-function p(e) {
+function g(e) {
     (e.backoff.cancel(),
         e.socket?.close(),
         (e.socket = null),
@@ -125,7 +125,7 @@ function p(e) {
 }
 function x(e) {
     if (0 === e.subscribers.size || null == e.startedAt || c.has(e.projectId)) {
-        (p(e), m(e, "connecting"));
+        (g(e), m(e, "connecting"));
         return;
     }
     let t = [...e.subscribers],
@@ -134,7 +134,7 @@ function x(e) {
         r = e.control ? "control" : "view",
         a = `${r}:${n}:${l}`;
     if (e.socketKey === a && (null != e.socket || e.backoff.pending)) return;
-    (p(e), (e.socketKey = a));
+    (g(e), (e.socketKey = a));
     let i = new o({
         projectId: e.projectId,
         sessionId: e.sessionId,
@@ -155,9 +155,9 @@ function x(e) {
         },
         onClosed: (t) => {
             if (e.socket !== i) return;
-            if ((p(e), 4403 === t))
+            if ((g(e), 4403 === t))
                 return void (function (e) {
-                    for (let t of (c.add(e), d.values())) t.projectId === e && (p(t), v(t), m(t, "connecting"));
+                    for (let t of (c.add(e), d.values())) t.projectId === e && (g(t), v(t), m(t, "connecting"));
                 })(e.projectId);
             let n = 4409 === t && e.control;
             (n && ((e.control = !1), e.backoff.succeed(), h(e, "denied")),
@@ -216,7 +216,7 @@ function A(e, t) {
         n
     );
 }
-function S(e, t, n) {
+function C(e, t, n) {
     let { fps: r, onFrame: a, enabled: i = !0, width: s = 0 } = n,
         u = l.useCallback(
             (n) => {
@@ -249,9 +249,9 @@ function S(e, t, n) {
 }
 (i.A.addChangeListener(function () {
     for (let e of d.values()) {
-        let t = g(e.projectId, e.sessionId);
+        let t = p(e.projectId, e.sessionId);
         if (t !== e.startedAt) {
-            if (((e.startedAt = t), p(e), null == t)) {
+            if (((e.startedAt = t), g(e), null == t)) {
                 v(e);
                 continue;
             }

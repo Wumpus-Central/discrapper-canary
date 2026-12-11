@@ -18,10 +18,10 @@ t.d(
         A: function (e) {
             let { onComplete: n, onCheckItOutClick: t, markAsDismissed: A, coachmarkConfig: b, children: p } = e,
                 h = (0, d.T)(b?.asset),
-                { enabled: I } = C.J.useConfig({ location: "GiftPromotionPopout" }),
-                T = (0, a.bG)([f.A], () => f.A.getGiftPromotion()),
-                k = (0, u.dA)(T?.endDate),
-                N = null != k,
+                { enabled: k } = C.J.useConfig({ location: "GiftPromotionPopout" }),
+                I = (0, a.bG)([f.A], () => f.A.getGiftPromotion()),
+                T = (0, u.dA)(I?.endDate),
+                N = null != T,
                 j = (0, c.Ay)(N),
                 x = l.useRef(null);
             l.useEffect(() => {
@@ -47,8 +47,8 @@ t.d(
                         body: b?.body ?? "",
                         assetUrl: h ?? "",
                         badge:
-                            I && null != k
-                                ? { type: { text: k.toUpperCase() }, variant: "primary", icon: s.ClockIcon }
+                            k && null != T
+                                ? { type: { text: T.toUpperCase() }, variant: "primary", icon: s.ClockIcon }
                                 : void 0,
                         action: _,
                         caretConfig: { align: "center" },

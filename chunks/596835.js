@@ -1,5 +1,5 @@
-r.r(
-    (e.exports = {
+o.r(
+    (r.exports = {
         qrCodeOverlay: "qrCodeOverlay_d4-PpI",
         "size-40": "size-40_d4-PpI",
         "size-60": "size-60_d4-PpI",

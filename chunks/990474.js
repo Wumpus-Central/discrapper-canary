@@ -1,116 +1,116 @@
-var l = t(477900),
-    a = t(582128),
-    i = t(855986),
-    r = t(314116),
-    s = t(866665),
-    o = t(43990),
-    c = t(721768),
-    d = t(842209),
-    u = t(392054),
-    m = t(332173),
-    h = t(406704),
-    p = t(253932),
-    x = t(734057),
-    g = t(31717),
-    j = t(576705),
-    f = t(309010),
-    A = t(203982),
-    y = t(652215),
-    I = t(73510);
-t(827669);
-var k = t(146587);
-function C(e, n, t, l, a) {
+var i = n(477900),
+    r = n(582128),
+    a = n(855986),
+    s = n(314116),
+    l = n(866665),
+    o = n(43990),
+    d = n(721768),
+    c = n(842209),
+    u = n(392054),
+    _ = n(332173),
+    E = n(406704),
+    A = n(253932),
+    f = n(734057),
+    h = n(31717),
+    I = n(576705),
+    p = n(309010),
+    m = n(203982),
+    g = n(652215),
+    T = n(73510);
+n(827669);
+var S = n(146587);
+function N(e, t, n, i, r) {
     null != e &&
-        ("" !== g.A.getDraft(e, g.C.ChannelMessage)
-            ? (0, r.A)({
-                  title: k.intl.string(k.t.pe26Cj),
-                  subtitle: k.intl.string(k.t["+awCIy"]),
-                  confirmText: k.intl.string(k.t.VkKicb),
-                  onConfirm: () => i(),
+        ("" !== h.A.getDraft(e, h.C.ChannelMessage)
+            ? (0, s.A)({
+                  title: S.intl.string(S.t.pe26Cj),
+                  subtitle: S.intl.string(S.t["+awCIy"]),
+                  confirmText: S.intl.string(S.t.VkKicb),
+                  onConfirm: () => a(),
                   onCloseCallback: () => {
-                      A._.dispatch(y.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: e });
+                      m._.dispatch(g.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: e });
                   },
               })
-            : i());
-    function i() {
+            : a());
+    function a() {
         if (null == e) return;
-        let i = x.A.getChannel(e);
-        if (null == i) return;
-        let { command: r, application: s } = d.EW({ channel: i, type: "channel" }, t, a);
-        if (null != r && r.untranslatedName === n) {
-            A._.dispatch(y.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: e });
-            let n =
-                null != s
+        let a = f.A.getChannel(e);
+        if (null == a) return;
+        let { command: s, application: l } = c.EW({ channel: a, type: "channel" }, n, r);
+        if (null != s && s.untranslatedName === t) {
+            m._.dispatch(g.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: e });
+            let t =
+                null != l
                     ? {
                           type: u.Hf.APPLICATION,
-                          id: s.id,
-                          icon: s.icon,
-                          name: s?.bot?.username ?? s.name,
-                          application: s,
+                          id: l.id,
+                          icon: l.icon,
+                          name: l?.bot?.username ?? l.name,
+                          application: l,
                       }
                     : null;
-            (c.Gf({ channelId: e, command: null, section: null }),
-                c.Gf({ channelId: e, command: r, section: n, location: l }));
+            (d.Gf({ channelId: e, command: null, section: null }),
+                d.Gf({ channelId: e, command: s, section: t, location: i }));
         }
     }
 }
-function v(e) {
-    let { node: n, stateKey: t, children: r } = e,
-        s = (0, i.bG)([x.A, f.Ay], () => x.A.getChannel(n.channelId ?? f.Ay.getChannelId()), [n.channelId]),
-        { hasSendMessagePerm: o, hasUseAppCommandsPerm: c } = (0, i.cf)([j.A], () => ({
-            hasSendMessagePerm: j.A.can(y.xBc.SEND_MESSAGES, s),
-            hasUseAppCommandsPerm: j.A.can(y.xBc.USE_APPLICATION_COMMANDS, s),
+function C(e) {
+    let { node: t, stateKey: n, children: s } = e,
+        l = (0, a.bG)([f.A, p.Ay], () => f.A.getChannel(t.channelId ?? p.Ay.getChannelId()), [t.channelId]),
+        { hasSendMessagePerm: o, hasUseAppCommandsPerm: d } = (0, a.cf)([I.A], () => ({
+            hasSendMessagePerm: I.A.can(g.xBc.SEND_MESSAGES, l),
+            hasUseAppCommandsPerm: I.A.can(g.xBc.USE_APPLICATION_COMMANDS, l),
         })),
-        g = void 0 !== s ? { type: "channel", channel: s } : { type: "contextless" },
-        { command: A } = d.D3(g, n.commandKey ?? ""),
-        k = p.D_.useSetting(),
-        v = a.useMemo(() => {
-            if (null == A || null == s || A.untranslatedName !== n.commandName || k) return !1;
-            let e = s.isPrivate();
-            if ((0, h.UJ)(s) || (!e && !o)) return !1;
-            let t = A?.applicationId === I.Ik.BUILT_IN;
-            return !!e || !!t || !!c;
-        }, [s, A, o, c, n.commandName, k]),
-        E = a.useCallback(
+        h = void 0 !== l ? { type: "channel", channel: l } : { type: "contextless" },
+        { command: m } = c.D3(h, t.commandKey ?? ""),
+        S = A.D_.useSetting(),
+        C = r.useMemo(() => {
+            if (null == m || null == l || m.untranslatedName !== t.commandName || S) return !1;
+            let e = l.isPrivate();
+            if ((0, E.UJ)(l) || (!e && !o)) return !1;
+            let n = m?.applicationId === T.Ik.BUILT_IN;
+            return !!e || !!n || !!d;
+        }, [l, m, o, d, t.commandName, S]),
+        O = r.useCallback(
             (e) => {
                 (e?.stopPropagation(),
-                    null != s &&
-                        null != n.commandName &&
-                        null != n.commandKey &&
-                        C(s.id, n.commandName, n.commandKey, u.Oh.MENTION));
+                    null != l &&
+                        null != t.commandName &&
+                        null != t.commandKey &&
+                        N(l.id, t.commandName, t.commandKey, u.Oh.MENTION));
             },
-            [s, n.commandKey, n.commandName],
+            [l, t.commandKey, t.commandName],
         );
-    return v
-        ? (0, l.jsxs)(m.A, { role: "link", onClick: E, children: ["/", r] }, t)
-        : (0, l.jsxs)("span", { children: ["/", r] });
+    return C
+        ? (0, i.jsxs)(_.A, { role: "link", onClick: O, children: ["/", s] }, n)
+        : (0, i.jsxs)("span", { children: ["/", s] });
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         Ay: function (e) {
-            return { react: (e, n, t) => (0, l.jsx)(v, { node: e, stateKey: t.key, children: n(e.content, t) }) };
+            return { react: (e, t, n) => (0, i.jsx)(C, { node: e, stateKey: n.key, children: t(e.content, n) }) };
         },
-        Ml: C,
+        Ml: N,
         Oh: function (e) {
-            let { command: n, onClick: t } = e,
-                a = (0, i.bG)([f.Ay], () => f.Ay.getChannelId());
-            return (0, l.jsx)(s.m, {
-                text: n.displayDescription,
+            let { command: t, onClick: n } = e,
+                r = (0, a.bG)([p.Ay], () => p.Ay.getChannelId());
+            return (0, i.jsx)(l.m, {
+                text: t.displayDescription,
                 position: "top",
-                children: (0, l.jsx)(o.$, {
+                children: (0, i.jsx)(o.$, {
                     size: "sm",
                     variant: "secondary",
                     onClick: function (e) {
                         (e?.stopPropagation(),
-                            C(a, n.untranslatedName, n.id, u.Oh.POPULAR_COMMANDS, n.applicationId),
-                            t?.(n.id));
+                            N(r, t.untranslatedName, t.id, u.Oh.POPULAR_COMMANDS, t.applicationId),
+                            n?.(t.id));
                     },
-                    text: `/${n.displayName}`,
+                    text: `/${t.displayName}`,
                 }),
             });
         },
-        gn: v,
+        gn: C,
     },
 );

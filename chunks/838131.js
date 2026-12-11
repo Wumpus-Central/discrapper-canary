@@ -1,4 +1,4 @@
-e.exports = {
+r.exports = {
     Nr: "card_7GJfGX",
     nM: "row_7GJfGX",
     R3: "avatarWrapper_7GJfGX",

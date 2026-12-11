@@ -1,1 +1,1 @@
-t.exports = { hI: "localizedName_ykCVnh", Jt: "flag_ykCVnh", Eb: "flagImage_ykCVnh" };
+r.exports = { hI: "localizedName_ykCVnh", Jt: "flag_ykCVnh", Eb: "flagImage_ykCVnh" };

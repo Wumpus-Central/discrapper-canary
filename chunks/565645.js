@@ -1,123 +1,123 @@
 var i = n(477900),
-    s = n(582128),
-    r = n(503698),
-    a = n.n(r),
+    r = n(582128),
+    a = n(503698),
+    s = n.n(a),
     l = n(855986),
     o = n(724442),
-    u = n(692051),
+    d = n(692051),
     c = n(39738),
-    d = n(498924),
-    m = n(776231),
-    h = n(830178),
-    p = n(253932),
+    u = n(498924),
+    _ = n(776231),
+    E = n(830178),
+    A = n(253932),
     f = n(373954),
-    g = n(486020),
-    C = n(690521),
-    y = n(218394),
-    b = n(732139);
+    h = n(486020),
+    I = n(690521),
+    p = n(218394),
+    m = n(732139);
 n(627403);
-let v = __OVERLAY__ ? () => (0, l.bG)([f.default], () => f.default.isInstanceFocused()) : y.j;
-function x(e) {
+let g = __OVERLAY__ ? () => (0, l.bG)([f.default], () => f.default.isInstanceFocused()) : p.j;
+function T(e) {
     let {
             src: t,
             alt: n,
-            className: r,
+            className: a,
             emojiId: l,
-            emojiName: u,
-            channelId: h,
+            emojiName: d,
+            channelId: E,
             messageId: f,
-            animated: y,
-            size: x = "default",
-            isInteracting: A = !1,
-            shouldAnimate: S,
-            onMouseEnter: j,
-            onMouseLeave: N,
-            canSelect: E = !0,
-            autoplay: R,
-            registerInnerRef: w,
-            registerAnimatedElementRef: V,
-            surrogate: k,
-            ...F
+            animated: p,
+            size: T = "default",
+            isInteracting: S = !1,
+            shouldAnimate: N,
+            onMouseEnter: C,
+            onMouseLeave: O,
+            canSelect: R = !0,
+            autoplay: y,
+            registerInnerRef: L,
+            registerAnimatedElementRef: b,
+            surrogate: D,
+            ...v
         } = e,
-        [M, B] = s.useState(!1),
-        [U, _] = s.useState(void 0),
-        I = s.useRef(void 0),
-        { triggerAnimation: z, untriggerAnimation: L } = s.useContext(d.w),
-        P = p.Sf.useSetting(),
-        T = v(),
-        W = null == R ? P : R,
-        D = b.Ec[x],
-        G = s.useRef(null),
-        O = s.useMemo(() => {
+        [P, M] = r.useState(!1),
+        [U, w] = r.useState(void 0),
+        G = r.useRef(void 0),
+        { triggerAnimation: x, untriggerAnimation: k } = r.useContext(u.w),
+        F = A.Sf.useSetting(),
+        B = g(),
+        V = null == y ? F : y,
+        H = m.Ec[T],
+        j = r.useRef(null),
+        W = r.useMemo(() => {
             if (null != t) return t;
             if (null != l) {
-                let e = !0 === S && W;
-                return g.Ay.getEmojiURL({ id: l, animated: T && !0 === y && (e || M || !0 === A), size: D });
+                let e = !0 === N && V;
+                return h.Ay.getEmojiURL({ id: l, animated: B && !0 === p && (e || P || !0 === S), size: H });
             }
-            if (null != u) return C.Ay.getURL(u);
+            if (null != d) return I.Ay.getURL(d);
             throw Error("Unknown Src for Emoji");
-        }, [y, W, l, u, D, T, M, A, S, t]),
-        Y = s.useCallback(() => {
-            null != O &&
-                ((0, m.sM)(O),
-                (I.current = (0, m.yt)(O, (e) => {
-                    e || _(Date.now());
+        }, [p, V, l, d, H, B, P, S, N, t]),
+        Y = r.useCallback(() => {
+            null != W &&
+                ((0, _.sM)(W),
+                (G.current = (0, _.yt)(W, (e) => {
+                    e || w(Date.now());
                 })));
-        }, [O]),
-        H = s.useCallback(
+        }, [W]),
+        K = r.useCallback(
             (e) => {
-                (y && B(!0), null == l && z(u), j?.(e));
+                (p && M(!0), null == l && x(d), C?.(e));
             },
-            [y, u, j, z, l],
+            [p, d, C, x, l],
         ),
-        q = s.useCallback(
+        $ = r.useCallback(
             (e) => {
-                (y && B(!1), null == l && L(u), N?.(e));
+                (p && M(!1), null == l && k(d), O?.(e));
             },
-            [y, l, u, N, L],
+            [p, l, d, O, k],
         ),
-        $ = s.useMemo(() => {
-            let e = null != l && "" !== l ? { "data-id": l } : { "data-name": u };
+        z = r.useMemo(() => {
+            let e = null != l && "" !== l ? { "data-id": l } : { "data-name": d };
             return {
-                ...F,
-                className: a()("emoji", r, { jumboable: "jumbo" === x }),
+                ...v,
+                className: s()("emoji", a, { jumboable: "jumbo" === T }),
                 onError: Y,
-                onMouseEnter: H,
-                onMouseLeave: q,
+                onMouseEnter: K,
+                onMouseLeave: $,
                 "data-type": "emoji",
                 ...e,
             };
-        }, [r, l, u, H, q, Y, F, x]);
-    s.useEffect(() => () => I.current?.(), []);
-    let J = s.useCallback(
+        }, [a, l, d, K, $, Y, v, T]);
+    r.useEffect(() => () => G.current?.(), []);
+    let X = r.useCallback(
             (e) => {
-                ((G.current = e), w?.(e), V?.(e));
+                ((j.current = e), L?.(e), b?.(e));
             },
-            [w, V],
+            [L, b],
         ),
-        K = (0, o.A)(G);
-    return null == O || "" === O
-        ? (0, i.jsx)("span", { ...$, ref: J, className: a()("emoji", "emoji-text"), children: k ?? u })
+        q = (0, o.A)(j);
+    return null == W || "" === W
+        ? (0, i.jsx)("span", { ...z, ref: X, className: s()("emoji", "emoji-text"), children: D ?? d })
         : (0, i.jsxs)(i.Fragment, {
               children: [
                   (0, i.jsx)(c.q, {
-                      channelId: h,
+                      channelId: E,
                       messageId: f,
-                      emojiName: u,
-                      disable: !1 === W || !1 === P,
-                      emojiRef: K,
+                      emojiName: d,
+                      disable: !1 === V || !1 === F,
+                      emojiRef: q,
                   }),
-                  E
-                      ? (0, i.jsx)("img", { ...$, ref: J, src: O, alt: n ?? u ?? void 0, draggable: !1 }, U)
+                  R
+                      ? (0, i.jsx)("img", { ...z, ref: X, src: W, alt: n ?? d ?? void 0, draggable: !1 }, U)
                       : (0, i.jsx)(
                             "div",
                             {
-                                ...$,
-                                ref: J,
+                                ...z,
+                                ref: X,
                                 role: "img",
-                                "aria-label": n ?? u ?? void 0,
+                                "aria-label": n ?? d ?? void 0,
                                 style: {
-                                    backgroundImage: `url(${O})`,
+                                    backgroundImage: `url(${W})`,
                                     backgroundSize: "contain",
                                     backgroundRepeat: "no-repeat",
                                     backgroundPosition: "center center",
@@ -128,11 +128,11 @@ function x(e) {
               ],
           });
 }
-function A(e) {
-    let { useThoughtfullyAnimated: t } = s.useContext(h.W),
-        { animate: n, registerRef: r } = t(),
-        { disableAnimations: a } = s.useContext(u.Y);
-    return (0, i.jsx)(x, { ...e, registerAnimatedElementRef: r, shouldAnimate: n && !a });
+function S(e) {
+    let { useThoughtfullyAnimated: t } = r.useContext(E.W),
+        { animate: n, registerRef: a } = t(),
+        { disableAnimations: s } = r.useContext(d.Y);
+    return (0, i.jsx)(T, { ...e, registerAnimatedElementRef: a, shouldAnimate: n && !s });
 }
 n.d(
     t,
@@ -142,8 +142,8 @@ n.d(
             return null == e.emojiId && null == e.emojiName && null == e.src
                 ? null
                 : e.animated && void 0 === e.shouldAnimate
-                  ? (0, i.jsx)(A, { ...e })
-                  : (0, i.jsx)(x, { ...e });
+                  ? (0, i.jsx)(S, { ...e })
+                  : (0, i.jsx)(T, { ...e });
         },
     },
 );

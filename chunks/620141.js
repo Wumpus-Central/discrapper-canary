@@ -1,13 +1,13 @@
-s(582128);
-var l = s(164636),
-    n = s(3137);
-s.d(
+n(582128);
+var i = n(164636),
+    r = n(3137);
+n.d(
     t,
     {},
     {
         A: function (e) {
-            let { children: t, confettiLocation: s } = e;
-            return (0, l.bG)([n.A], () => n.A.isEnabled({ confettiLocation: s })) ? t : null;
+            let { children: t, confettiLocation: n } = e;
+            return (0, i.bG)([r.A], () => r.A.isEnabled({ confettiLocation: n })) ? t : null;
         },
     },
 );

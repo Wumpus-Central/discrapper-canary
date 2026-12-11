@@ -1,30 +1,30 @@
-var r = n(544180),
-    u = n(449010),
-    l = n(122760),
-    i = n(405670),
-    o = n(561844),
-    a = n(500180),
-    s = n(977416),
-    d = n(792620),
-    c = n(652215);
-function f(e, t) {
-    (0, s.Ic)(e) || e.userStatus?.enrolledAt == null || e.userStatus?.completedAt != null || (0, u.uI)(e.id, t);
+var i = n(544180),
+    r = n(449010),
+    a = n(122760),
+    s = n(405670),
+    l = n(561844),
+    o = n(500180),
+    d = n(977416),
+    c = n(792620),
+    u = n(652215);
+function _(e, t) {
+    (0, d.Ic)(e) || e.userStatus?.enrolledAt == null || e.userStatus?.completedAt != null || (0, r.uI)(e.id, t);
 }
 n(146587);
-function A(e, t) {
+function E(e, t) {
     return e <= 0 || t <= 0 ? 0 : e >= t ? 1 : Math.min(1, Math.round((e / t) * 100) / 100);
 }
-function E(e) {
+function A(e) {
     return `VIDEO-QUEST-${e}`;
 }
 n.d(
     t,
-    { WM: () => a.WM },
+    { WM: () => o.WM },
     {
         J$: function (e) {
-            return !!(0, d.vv)(e) && (0, n(192308).kB)(E(e.id));
+            return !!(0, c.vv)(e) && (0, n(192308).kB)(A(e.id));
         },
-        cZ: E,
+        cZ: A,
         di: function (e) {
             return Number.isFinite(e) && e > 0;
         },
@@ -36,33 +36,33 @@ n.d(
             return e >= t - 1 ? Math.max(e, t) : e;
         },
         vm: function (e) {
-            let { questId: t, sourceQuestContent: n, videoSessionId: u } = e,
-                a = i.Ay.getState().getVideoProgress(t);
-            if (null == a) return;
-            let s = l.A.getQuest(t);
-            null != s &&
-                s.userStatus?.enrolledAt != null &&
-                s.userStatus?.completedAt == null &&
-                f(s, a.maxTimestampSec);
-            let d = A(a.maxTimestampSec, a.duration);
-            ((0, o.av)({
+            let { questId: t, sourceQuestContent: n, videoSessionId: r } = e,
+                o = s.Ay.getState().getVideoProgress(t);
+            if (null == o) return;
+            let d = a.A.getQuest(t);
+            null != d &&
+                d.userStatus?.enrolledAt != null &&
+                d.userStatus?.completedAt == null &&
+                _(d, o.maxTimestampSec);
+            let c = E(o.maxTimestampSec, o.duration);
+            ((0, l.av)({
                 questId: t,
-                event: c.HAw.QUEST_VIDEO_PROGRESSED,
-                properties: { progress: d, video_timestamp_seconds: a.maxTimestampSec, video_session_id: u },
+                event: u.HAw.QUEST_VIDEO_PROGRESSED,
+                properties: { progress: c, video_timestamp_seconds: o.maxTimestampSec, video_session_id: r },
                 sourceQuestContent: n,
             }),
-                (0, o.av)({
+                (0, l.av)({
                     questId: t,
-                    event: c.HAw.QUEST_VIDEO_MODAL_CLOSED,
+                    event: u.HAw.QUEST_VIDEO_MODAL_CLOSED,
                     properties: {
-                        video_progress: d,
-                        video_session_id: u,
-                        network_connection_speed: r.A.getEffectiveConnectionSpeed(),
+                        video_progress: c,
+                        video_session_id: r,
+                        network_connection_speed: i.A.getEffectiveConnectionSpeed(),
                     },
                     sourceQuestContent: n,
                 }));
         },
-        zh: A,
-        zv: f,
+        zh: E,
+        zv: _,
     },
 );

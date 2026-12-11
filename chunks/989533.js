@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     Gt: "gameIcon_-BipLp",
     VA: "withBackground_-BipLp",
     Xc: "intersectionContainer_-BipLp",

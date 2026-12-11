@@ -12,12 +12,12 @@ var e = t(477900),
     A = t(977997),
     x = t(802880),
     g = t(503698),
-    C = t.n(g),
-    m = t(939249),
+    m = t.n(g),
+    C = t(939249),
     j = t(793574),
     p = t(688810),
-    v = t(325158),
-    N = t(623671),
+    N = t(325158),
+    v = t(623671),
     _ = t(365185),
     f = t(915089),
     y = t(172710),
@@ -30,8 +30,8 @@ var e = t(477900),
     T = t(351638),
     P = t(531648),
     w = t(753713),
-    L = t(866665),
-    D = t(835723),
+    D = t(866665),
+    L = t(835723),
     M = t(55730),
     G = t(353411),
     U = t(879945),
@@ -55,7 +55,7 @@ function z(i) {
     return s === R.d.MODAL_V2
         ? (0, e.jsxs)(e.Fragment, {
               children: [
-                  (0, e.jsx)(L.m, {
+                  (0, e.jsx)(D.m, {
                       text: o.tooltip,
                       children: (0, e.jsx)(k.FD, {
                           text: o.label ?? B.intl.string(B.t.eU3inB),
@@ -64,7 +64,7 @@ function z(i) {
                           loading: o.loading,
                       }),
                   }),
-                  (0, e.jsx)(L.m, {
+                  (0, e.jsx)(D.m, {
                       text: a.tooltip,
                       children: (0, e.jsx)(k.FD, {
                           text: a.label ?? B.intl.string(B.t.rRffNz),
@@ -79,7 +79,7 @@ function z(i) {
               children: [
                   (0, e.jsx)("div", {
                       className: H.FS,
-                      children: (0, e.jsx)(L.m, {
+                      children: (0, e.jsx)(D.m, {
                           text: a.tooltip,
                           children: (0, e.jsx)(k.FD, {
                               icon: () => (0, e.jsx)(U.A, {}),
@@ -92,7 +92,7 @@ function z(i) {
                       }),
                   }),
                   (0, e.jsx)(k.q3, {
-                      icon: D.UserPlayIcon,
+                      icon: L.UserPlayIcon,
                       tooltipText: o.tooltip ?? B.intl.string(B.t.eU3inB),
                       "aria-label": o.label ?? B.intl.string(B.t.eU3inB),
                       disabled: o.disabled,
@@ -112,9 +112,9 @@ function Y(i) {
         A = (0, _.A)({ activity: a, user: t }),
         x = (0, b.A)(a),
         g = null != x.text && "" !== x.text,
-        { largeImage: L } = (0, v.XN)(a, void 0, "user_profile_spotify"),
-        { analyticsLocations: D } = (0, p.Ay)(j.A.USER_PROFILE_LIVE_ACTIVITY_CARD),
-        M = (0, I.A)({ display: "live", user: t, activity: a, entry: A, analyticsLocations: D }),
+        { largeImage: D } = (0, N.XN)(a, void 0, "user_profile_spotify"),
+        { analyticsLocations: L } = (0, p.Ay)(j.A.USER_PROFILE_LIVE_ACTIVITY_CARD),
+        M = (0, I.A)({ display: "live", user: t, activity: a, entry: A, analyticsLocations: L }),
         G = (0, E.A)({ userId: t.id, onAction: M });
     if (!(0, d.A)(a)) return null;
     function U() {
@@ -123,10 +123,10 @@ function Y(i) {
             : (0, e.jsx)("div", { className: H.o1, children: (0, e.jsx)(z, { user: t, activity: a, onAction: M }) });
     }
     return (0, e.jsx)(p.f5, {
-        value: D,
+        value: L,
         children: (0, e.jsxs)(V.A, {
             ref: G,
-            className: C()(H.Nr, o),
+            className: m()(H.Nr, o),
             onAction: M,
             onClose: r,
             "aria-labelledby": g ? `${u} ${c}` : c,
@@ -141,9 +141,9 @@ function Y(i) {
                     children: (0, e.jsxs)("div", {
                         className: H.Qs,
                         children: [
-                            (0, e.jsx)(N.d, {
-                                image: L,
-                                size: h === R.d.MODAL_V2 ? N.w.SIZE_100 : N.w.SIZE_60,
+                            (0, e.jsx)(v.d, {
+                                image: D,
+                                size: h === R.d.MODAL_V2 ? v.w.SIZE_100 : v.w.SIZE_60,
                                 className: H.mM,
                                 onClick: (i) => {
                                     (i.stopPropagation(), M({ action: "OPEN_SPOTIFY_ALBUM" }), (0, y.QX)(a, t.id));
@@ -173,8 +173,8 @@ function Y(i) {
                                                                 n.Fragment,
                                                                 {
                                                                     children: [
-                                                                        (0, e.jsx)(m.D, {
-                                                                            className: C()(H.sd, H.mG),
+                                                                        (0, e.jsx)(C.D, {
+                                                                            className: m()(H.sd, H.mG),
                                                                             onClick: (i) => {
                                                                                 (i.stopPropagation(),
                                                                                     M({
@@ -212,8 +212,8 @@ function Y(i) {
     });
 }
 function $(i) {
-    let { user: l, currentUser: t, activity: n, className: g, onClose: C } = i,
-        { voiceGuild: m, voiceChannel: j } = (0, a.cf)([h.A, A.A, u.A], () => {
+    let { user: l, currentUser: t, activity: n, className: g, onClose: m } = i,
+        { voiceGuild: C, voiceChannel: j } = (0, a.cf)([h.A, A.A, u.A], () => {
             let i = (0, o.A)(n);
             if (!i && n.type !== s.$.HANG_STATUS) return {};
             let t = i
@@ -233,15 +233,15 @@ function $(i) {
     return n?.type === s.$.CUSTOM_STATUS || n?.type === s.$.HANG_STATUS
         ? null
         : (0, d.A)(n)
-          ? (0, e.jsx)(Y, { user: l, currentUser: t, activity: n, className: g, onClose: C })
+          ? (0, e.jsx)(Y, { user: l, currentUser: t, activity: n, className: g, onClose: m })
           : (0, e.jsx)(x.A, {
                 user: l,
                 currentUser: t,
                 activity: n,
                 application: p,
-                voiceGuild: m,
+                voiceGuild: C,
                 voiceChannel: j,
                 className: g,
-                onClose: C,
+                onClose: m,
             });
 }

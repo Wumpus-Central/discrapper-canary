@@ -16,9 +16,9 @@ var n =
     c = r(779288),
     d = r(841532),
     f = r(872511),
-    p = r(933786);
+    h = r(933786);
 r(150433);
-var h = r(452767),
+var p = r(452767),
     m = r(527851),
     g = r(222574),
     y = function (e, t, r) {
@@ -31,7 +31,7 @@ var h = r(452767),
                     c = l.y;
                 void 0 !== u && void 0 !== c && ((i[o] = u), (a[o] = c));
             }
-            return w([r(e.x, i), r(e.y, a)], { stopTogether: !1 });
+            return _([r(e.x, i), r(e.y, a)], { stopTogether: !1 });
         }
         return null;
     },
@@ -40,7 +40,7 @@ var h = r(452767),
             y(t, r, e) || {
                 start: function (e) {
                     (t.stopTracking(),
-                        r.toValue instanceof a ? t.track(new f(t, r.toValue, h, r, e)) : t.animate(new h(r), e));
+                        r.toValue instanceof a ? t.track(new f(t, r.toValue, p, r, e)) : t.animate(new p(r), e));
                 },
                 stop: function () {
                     t.stopAnimation();
@@ -67,7 +67,7 @@ var h = r(452767),
             },
         };
     },
-    w = function (e, t) {
+    _ = function (e, t) {
         var r = 0,
             n = {},
             i = !(t && !1 === t.stopTogether),
@@ -96,7 +96,7 @@ var h = r(452767),
             };
         return a;
     },
-    _ = function (e) {
+    w = function (e) {
         return v(new o(0), { toValue: 0, delay: e, duration: 0 });
     };
 e.exports = {
@@ -141,13 +141,13 @@ e.exports = {
         for (var t = arguments.length, r = Array(t > 1 ? t - 1 : 0), n = 1; n < t; n++) r[n - 1] = arguments[n];
         return new d(e, r);
     },
-    delay: _,
+    delay: w,
     sequence: b,
-    parallel: w,
+    parallel: _,
     stagger: function (e, t) {
-        return w(
+        return _(
             t.map(function (t, r) {
-                return b([_(e * r), t]);
+                return b([w(e * r), t]);
             }),
         );
     },
@@ -174,7 +174,7 @@ e.exports = {
                 t && t.listener && t.listener.apply(null, n));
         };
     },
-    isAnimated: p,
+    isAnimated: h,
     createAnimatedComponent: r(626919),
     inject: {
         ApplyAnimatedValues: r(848822).inject,

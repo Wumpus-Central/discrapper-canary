@@ -1,11 +1,11 @@
-var t = p(144276);
-p.d(
-    s,
+var n = r(144276);
+r.d(
+    t,
     {},
     {
-        K: function (e, s, p) {
-            let { labelProps: c, inputProps: i, isSelected: r, ...d } = (0, t.e)(e, s, p);
-            return { labelProps: c, inputProps: { ...i, role: "switch", checked: r }, isSelected: r, ...d };
+        K: function (e, t, r) {
+            let { labelProps: i, inputProps: a, isSelected: o, ...s } = (0, n.e)(e, t, r);
+            return { labelProps: i, inputProps: { ...a, role: "switch", checked: o }, isSelected: o, ...s };
         },
     },
 );

@@ -1,9 +1,9 @@
 var r = n(301837),
-    a = n(397933),
-    o = n(937524),
-    i = n(615072),
+    i = n(397933),
+    a = n(937524),
+    o = n(615072),
     u = n(88496);
-function l(e) {
+function s(e) {
     var t = -1,
         n = null == e ? 0 : e.length;
     for (this.clear(); ++t < n;) {
@@ -11,9 +11,9 @@ function l(e) {
         this.set(r[0], r[1]);
     }
 }
-((l.prototype.clear = r),
-    (l.prototype.delete = a),
-    (l.prototype.get = o),
-    (l.prototype.has = i),
-    (l.prototype.set = u),
-    (e.exports = l));
+((s.prototype.clear = r),
+    (s.prototype.delete = i),
+    (s.prototype.get = a),
+    (s.prototype.has = o),
+    (s.prototype.set = u),
+    (e.exports = s));

@@ -1,1 +1,1 @@
-e.exports = { Q: "text_iPdE83" };
+r.exports = { Q: "text_iPdE83" };

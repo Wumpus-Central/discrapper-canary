@@ -40,12 +40,12 @@ function l(e, t) {
                         : o(f.left) && o(f.right) && ((f.red = !0), (f.left.red = !1), (f.right.red = !1)),
                     o(f) && o(d))
                 ) {
-                    var p = c.right === u;
-                    f === d.get_child(a) ? c.set_child(p, s(u, !a)) : c.set_child(p, l(u, !a));
+                    var h = c.right === u;
+                    f === d.get_child(a) ? c.set_child(h, s(u, !a)) : c.set_child(h, l(u, !a));
                 }
-                var h = this._comparator(f.data, e);
-                if (0 === h) break;
-                ((a = n), (n = h < 0), null !== u && (c = u), (u = d), (d = f), (f = f.get_child(n)));
+                var p = this._comparator(f.data, e);
+                if (0 === p) break;
+                ((a = n), (n = p < 0), null !== u && (c = u), (u = d), (d = f), (f = f.get_child(n)));
             }
             this._root = r.right;
         }
@@ -62,17 +62,17 @@ function l(e, t) {
             var f = this._comparator(e, r.data);
             if (((c = f > 0), 0 === f && (u = r), !o(r) && !o(r.get_child(c)))) {
                 if (o(r.get_child(!c))) {
-                    var p = s(r, c);
-                    (n.set_child(d, p), (n = p));
+                    var h = s(r, c);
+                    (n.set_child(d, h), (n = h));
                 } else if (!o(r.get_child(!c))) {
-                    var h = n.get_child(!d);
-                    if (null !== h)
-                        if (o(h.get_child(!d)) || o(h.get_child(d))) {
+                    var p = n.get_child(!d);
+                    if (null !== p)
+                        if (o(p.get_child(!d)) || o(p.get_child(d))) {
                             var m = a.right === n;
-                            o(h.get_child(d)) ? a.set_child(m, l(n, d)) : o(h.get_child(!d)) && a.set_child(m, s(n, d));
+                            o(p.get_child(d)) ? a.set_child(m, l(n, d)) : o(p.get_child(!d)) && a.set_child(m, s(n, d));
                             var g = a.get_child(m);
                             ((g.red = !0), (r.red = !0), (g.left.red = !1), (g.right.red = !1));
-                        } else ((n.red = !1), (h.red = !0), (r.red = !0));
+                        } else ((n.red = !1), (p.red = !0), (r.red = !0));
                 }
             }
         }

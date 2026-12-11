@@ -1,161 +1,161 @@
-var r = t(477900),
-    l = t(582128),
-    s = t(503698),
-    u = t.n(s),
-    c = t(172218),
-    a = t(109112),
-    i = t(832604),
-    f = t(997013),
-    o = t(744700),
-    d = t(682163),
-    A = t(776231),
-    L = t(327891),
-    M = t(486020),
-    E = t(854456),
-    p = t(682901),
-    m = t(146587),
-    S = t(989533);
-let v = { XXSMALL: S.W6, XSMALL: S.s, SMALL: S.EX, MEDIUM: S.Y, MEDIUM_LARGE: S.rZ, LARGE: S.as, XLARGE: S.AQ };
-function I(e) {
+var i = n(477900),
+    r = n(582128),
+    a = n(503698),
+    s = n.n(a),
+    l = n(172218),
+    o = n(109112),
+    d = n(832604),
+    c = n(997013),
+    u = n(744700),
+    _ = n(682163),
+    E = n(776231),
+    A = n(327891),
+    f = n(486020),
+    h = n(854456),
+    I = n(682901),
+    p = n(146587),
+    m = n(989533);
+let g = { XXSMALL: m.W6, XSMALL: m.s, SMALL: m.EX, MEDIUM: m.Y, MEDIUM_LARGE: m.rZ, LARGE: m.as, XLARGE: m.AQ };
+function T(e) {
     switch (e) {
-        case v.XXSMALL:
+        case g.XXSMALL:
             return 16;
-        case v.XSMALL:
+        case g.XSMALL:
             return 24;
-        case v.SMALL:
+        case g.SMALL:
             return 30;
-        case v.MEDIUM:
+        case g.MEDIUM:
             return 40;
-        case v.MEDIUM_LARGE:
+        case g.MEDIUM_LARGE:
             return 48;
-        case v.LARGE:
+        case g.LARGE:
             return 60;
         default:
             return 80;
     }
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let n,
+            let t,
                 {
-                    game: s,
-                    guild: g,
-                    skuId: G,
-                    pid: h,
-                    className: R,
-                    guildClassName: x,
-                    size: b = v.MEDIUM,
-                    allowUnknownGameIcon: y = !0,
-                    unknownGameIconFallback: U,
-                    withBackground: X = !1,
-                    ref: k,
+                    game: a,
+                    guild: S,
+                    skuId: N,
+                    pid: C,
+                    className: O,
+                    guildClassName: R,
+                    size: y = g.MEDIUM,
+                    allowUnknownGameIcon: L = !0,
+                    unknownGameIconFallback: b,
+                    withBackground: D = !1,
+                    ref: v,
                 } = e,
-                D = (0, E.A)(X),
-                [C, j] = l.useState(null),
-                [w, z] = l.useState(!1),
-                N = l.useCallback((e) => {
-                    z(e);
+                P = (0, h.A)(D),
+                [M, U] = r.useState(null),
+                [w, G] = r.useState(!1),
+                x = r.useCallback((e) => {
+                    G(e);
                 }, []),
-                _ = l.useRef(null);
-            l.useEffect(() => {
-                null != _.current && w && (cancelIdleCallback(_.current), (_.current = null));
+                k = r.useRef(null);
+            r.useEffect(() => {
+                null != k.current && w && (cancelIdleCallback(k.current), (k.current = null));
             }, [w]);
-            let T = (0, c.K)(N);
+            let F = (0, l.K)(x);
             if (
-                (null != G &&
-                    (n = (function (e) {
+                (null != N &&
+                    (t = (function (e) {
                         if (null == e) return null;
                         switch (e) {
-                            case p.pe.GUILD:
-                                return t(664419);
-                            case p.pe.TIER_0:
-                                return t(31427);
-                            case p.pe.TIER_1:
-                                return t(831180);
-                            case p.pe.TIER_2:
-                            case p.pe.LEGACY:
-                                return t(252254);
+                            case I.pe.GUILD:
+                                return n(664419);
+                            case I.pe.TIER_0:
+                                return n(31427);
+                            case I.pe.TIER_1:
+                                return n(831180);
+                            case I.pe.TIER_2:
+                            case I.pe.LEGACY:
+                                return n(252254);
                             default:
                                 return null;
                         }
-                    })(G)),
-                null != s &&
-                    null == n &&
-                    (s instanceof L.Ay || s instanceof f.A
-                        ? (n = s.getIconURL(I(b)))
-                        : null != s.icon && (n = (0, o.A)(s.id, s.icon, { size: I(b) }))),
-                (n = (0, i.A)(h, n)),
-                l.useEffect(() => {
-                    if (null == n || "" === n) return;
-                    if ((0, M.V0)(n) || (0, A.LE)(n)) return void j(n);
+                    })(N)),
+                null != a &&
+                    null == t &&
+                    (a instanceof A.Ay || a instanceof c.A
+                        ? (t = a.getIconURL(T(y)))
+                        : null != a.icon && (t = (0, u.A)(a.id, a.icon, { size: T(y) }))),
+                (t = (0, d.A)(C, t)),
+                r.useEffect(() => {
+                    if (null == t || "" === t) return;
+                    if ((0, f.V0)(t) || (0, E.LE)(t)) return void U(t);
                     function e() {
-                        if (null != n && "" !== n)
-                            return (0, A.yt)(n, (e, t) => {
-                                j(n);
+                        if (null != t && "" !== t)
+                            return (0, E.yt)(t, (e, n) => {
+                                U(t);
                             });
                     }
                     if (w) return e();
-                    let t = requestIdleCallback(() => {
-                        ((_.current = null), e());
+                    let n = requestIdleCallback(() => {
+                        ((k.current = null), e());
                     });
                     return (
-                        (_.current = t),
+                        (k.current = n),
                         () => {
-                            null != _.current && (cancelIdleCallback(_.current), (_.current = null));
+                            null != k.current && (cancelIdleCallback(k.current), (k.current = null));
                         }
                     );
-                }, [n, w]),
-                void 0 === n && null != g)
+                }, [t, w]),
+                void 0 === t && null != S)
             ) {
                 let e = (function (e) {
                     switch (e) {
-                        case v.XSMALL:
-                            return d.Ay.Sizes.SMALLER;
-                        case v.SMALL:
-                            return d.Ay.Sizes.SMALL;
-                        case v.LARGE:
-                            return d.Ay.Sizes.LARGE;
+                        case g.XSMALL:
+                            return _.Ay.Sizes.SMALLER;
+                        case g.SMALL:
+                            return _.Ay.Sizes.SMALL;
+                        case g.LARGE:
+                            return _.Ay.Sizes.LARGE;
                         default:
-                        case v.MEDIUM:
-                            return d.Ay.Sizes.MEDIUM;
+                        case g.MEDIUM:
+                            return _.Ay.Sizes.MEDIUM;
                     }
-                })(b);
-                return (0, r.jsx)(d.Ay, { className: u()(S.Gt, x, R), guild: g, size: e });
+                })(y);
+                return (0, i.jsx)(_.Ay, { className: s()(m.Gt, R, O), guild: S, size: e });
             }
-            if (null == n || "" === n)
-                return y
-                    ? (U ??
-                          (0, r.jsx)(a.UnknownGameIcon, {
+            if (null == t || "" === t)
+                return L
+                    ? (b ??
+                          (0, i.jsx)(o.UnknownGameIcon, {
                               size: "md",
                               color: "currentColor",
-                              className: u()(S.Gt, b, R),
+                              className: s()(m.Gt, y, O),
                           }))
                     : null;
-            let V = s?.name,
-                Y =
-                    null != V && "" !== V
-                        ? m.intl.formatToPlainString(m.t.tiKyYg, { applicationName: V })
-                        : m.intl.string(m.t["2B/phM"]),
-                q = (0, M.V0)(n),
-                K = (0, A.LE)(n),
-                P = C === n || q || K;
-            return (0, r.jsxs)(r.Fragment, {
+            let B = a?.name,
+                V =
+                    null != B && "" !== B
+                        ? p.intl.formatToPlainString(p.t.tiKyYg, { applicationName: B })
+                        : p.intl.string(p.t["2B/phM"]),
+                H = (0, f.V0)(t),
+                j = (0, E.LE)(t),
+                W = M === t || H || j;
+            return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    P ? null : (0, r.jsx)("div", { className: u()(S.qD, b, R) }),
-                    (0, r.jsx)("img", {
-                        ref: k,
-                        alt: Y,
-                        src: n,
-                        className: u()(S.Gt, b, R, { [S.VA]: X }),
-                        style: P ? D : { ...D, display: "none" },
+                    W ? null : (0, i.jsx)("div", { className: s()(m.qD, y, O) }),
+                    (0, i.jsx)("img", {
+                        ref: v,
+                        alt: V,
+                        src: t,
+                        className: s()(m.Gt, y, O, { [m.VA]: D }),
+                        style: W ? P : { ...P, display: "none" },
                     }),
-                    (0, r.jsx)("div", { className: S.Xc, children: (0, r.jsx)("div", { ref: T, className: S.Pr }) }),
+                    (0, i.jsx)("div", { className: m.Xc, children: (0, i.jsx)("div", { ref: F, className: m.Pr }) }),
                 ],
             });
         },
-        M: v,
+        M: g,
     },
 );

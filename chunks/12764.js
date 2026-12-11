@@ -69,8 +69,8 @@ var N = n(931664),
     j = n(203982),
     _ = n(709372),
     R = n(841817),
-    P = n(652215),
-    O = n(522602),
+    O = n(652215),
+    P = n(522602),
     w = n(287809),
     L = n(927578),
     D = n(462180),
@@ -171,7 +171,7 @@ let el = i.memo(function (e) {
                     (u(!1), (g.current = 0));
                 }, 2e3)));
         }, []);
-    (0, et.Vo)({ event: P.jej.FAVORITE_GIF, handler: x });
+    (0, et.Vo)({ event: O.jej.FAVORITE_GIF, handler: x });
     let S = i.useCallback(() => {
             (0, W.r$)(K.kx.GIF, n, r.id);
         }, [n, r.id]),
@@ -324,10 +324,10 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
                 ((n = x.id),
                 (h = p),
                 (f = E),
-                (0, s.bG)([N.A, O.A], () => {
+                (0, s.bG)([N.A, P.A], () => {
                     let e = N.A.getStickerPreview(n, h.drafts.type),
                         t = null != e && e.length > 0;
-                    return 0 === O.A.getUploads(n, h.drafts.type).length && f && !t;
+                    return 0 === P.A.getUploads(n, h.drafts.type).length && f && !t;
                 })),
             { activeCommand: W, activeCommandOption: B } = (0, s.cf)([u.A], () => ({
                 activeCommand: u.A.getActiveCommand(x.id),
@@ -353,9 +353,9 @@ let eu = { click: { name: "click", start: 0, duration: 66 }, hover: { name: "hov
             i.useEffect(() => {
                 if (Y && !m)
                     return (
-                        j._.subscribe(P.jej.RECORD_VOICE_MESSAGE, e),
+                        j._.subscribe(O.jej.RECORD_VOICE_MESSAGE, e),
                         () => {
-                            j._.unsubscribe(P.jej.RECORD_VOICE_MESSAGE, e);
+                            j._.unsubscribe(O.jej.RECORD_VOICE_MESSAGE, e);
                         }
                     );
                 function e() {

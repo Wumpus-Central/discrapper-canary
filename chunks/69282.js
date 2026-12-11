@@ -1,38 +1,38 @@
-var l = n(582128),
-    i = n(855986),
+var i = n(582128),
+    r = n(855986),
     a = n(376304),
-    r = n(317525),
-    s = n(71393);
+    s = n(317525),
+    l = n(71393);
 function o(e, t) {
     if (null == e) return;
     let n = (0, a.sE)(e, t);
     if (null != n) return { src: n.customIconSrc, name: e.name, roleId: e.id, size: t, unicodeEmoji: n.unicodeEmoji };
 }
-function u(e) {
-    let { guildId: t, roleId: n, role: l, guild: i } = e,
-        o = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : s.A,
-        u = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : r.A,
-        c = i ?? o.getGuild(t),
-        d = l ?? (null != t && null != n ? u.getRole(t, n) : void 0);
-    if (null != c && null != d && (0, a.fm)(c, d)) return d;
+function d(e) {
+    let { guildId: t, roleId: n, role: i, guild: r } = e,
+        o = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.A,
+        d = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : s.A,
+        c = r ?? o.getGuild(t),
+        u = i ?? (null != t && null != n ? d.getRole(t, n) : void 0);
+    if (null != c && null != u && (0, a.fm)(c, u)) return u;
 }
 n.d(
     t,
     {},
     {
         Ib: function (e, t) {
-            let n = (0, i.bG)([s.A, r.A], () => u({ guildId: e, role: t }, s.A, r.A), [e, t]);
-            return l.useMemo(() => o(n), [n]);
+            let n = (0, r.bG)([l.A, s.A], () => d({ guildId: e, role: t }, l.A, s.A), [e, t]);
+            return i.useMemo(() => o(n), [n]);
         },
         Xx: function (e) {
-            let { guildId: t, roleId: n, size: a = 20, role: c, guild: d } = e,
-                m = (0, i.bG)([s.A, r.A], () => u({ guildId: t, roleId: n, role: c, guild: d }, s.A, r.A), [
+            let { guildId: t, roleId: n, size: a = 20, role: c, guild: u } = e,
+                _ = (0, r.bG)([l.A, s.A], () => d({ guildId: t, roleId: n, role: c, guild: u }, l.A, s.A), [
                     t,
                     n,
                     c,
-                    d,
+                    u,
                 ]);
-            return l.useMemo(() => o(m, a), [m, a]);
+            return i.useMemo(() => o(_, a), [_, a]);
         },
         ox: o,
     },

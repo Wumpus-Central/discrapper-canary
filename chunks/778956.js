@@ -1,5 +1,5 @@
-r.r(
-    (o.exports = {
+t.r(
+    (e.exports = {
         textButton: "textButton_nJgowo",
         text: "text_nJgowo",
         primary: "primary_nJgowo",

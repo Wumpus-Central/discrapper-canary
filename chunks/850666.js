@@ -1,39 +1,39 @@
 var r = n(20624),
-    a = n(419965),
-    o = n(9556);
-e.exports = function (e, t, n, i, u, l) {
-    var s = 1 & n,
+    i = n(419965),
+    a = n(9556);
+e.exports = function (e, t, n, o, u, s) {
+    var l = 1 & n,
         c = e.length,
         f = t.length;
-    if (c != f && !(s && f > c)) return !1;
-    var d = l.get(e),
-        h = l.get(t);
+    if (c != f && !(l && f > c)) return !1;
+    var d = s.get(e),
+        h = s.get(t);
     if (d && h) return d == t && h == e;
     var p = -1,
-        y = !0,
-        m = 2 & n ? new r() : void 0;
-    for (l.set(e, t), l.set(t, e); ++p < c;) {
+        m = !0,
+        y = 2 & n ? new r() : void 0;
+    for (s.set(e, t), s.set(t, e); ++p < c;) {
         var v = e[p],
             g = t[p];
-        if (i) var b = s ? i(g, v, p, t, e, l) : i(v, g, p, e, t, l);
+        if (o) var b = l ? o(g, v, p, t, e, s) : o(v, g, p, e, t, s);
         if (void 0 !== b) {
             if (b) continue;
-            y = !1;
+            m = !1;
             break;
         }
-        if (m) {
+        if (y) {
             if (
-                !a(t, function (e, t) {
-                    if (!o(m, t) && (v === e || u(v, e, n, i, l))) return m.push(t);
+                !i(t, function (e, t) {
+                    if (!a(y, t) && (v === e || u(v, e, n, o, s))) return y.push(t);
                 })
             ) {
-                y = !1;
+                m = !1;
                 break;
             }
-        } else if (!(v === g || u(v, g, n, i, l))) {
-            y = !1;
+        } else if (!(v === g || u(v, g, n, o, s))) {
+            m = !1;
             break;
         }
     }
-    return (l.delete(e), l.delete(t), y);
+    return (s.delete(e), s.delete(t), m);
 };

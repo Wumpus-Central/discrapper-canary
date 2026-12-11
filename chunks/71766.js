@@ -10,11 +10,11 @@ var l = n(477900),
     m = n(125423),
     p = n(682163),
     h = n(511484),
-    C = n(563020),
-    f = n(813267),
+    f = n(563020),
+    C = n(813267),
     E = n(71393),
-    S = n(967198),
-    g = n(67480),
+    g = n(967198),
+    S = n(67480),
     I = n(486020),
     y = n(927578),
     A = n(580630),
@@ -30,7 +30,7 @@ var l = n(477900),
     O = n(885234);
 function L(e) {
     let { subscriptionPlan: t, storeListing: n } = e,
-        i = (0, r.bG)([g.A], () => g.A.get(t.skuId), [t.skuId]),
+        i = (0, r.bG)([S.A], () => S.A.get(t.skuId), [t.skuId]),
         a = (0, y.ys)(t.id) ? (0, y.m6)(t.id) : void 0;
     return (0, y.z4)(t.id) ? (0, l.jsx)(d.a6, {}) : (0, l.jsx)(d.WH, { sku: i, premiumType: a, storeListing: n });
 }
@@ -85,10 +85,10 @@ n.d(
                             quantity: o,
                             invoicePlanId: u,
                         } = e,
-                        { subscriptionPlanInvoiceItem: c } = (0, C.Sb)(n, u ?? i.id);
+                        { subscriptionPlanInvoiceItem: c } = (0, f.Sb)(n, u ?? i.id);
                     if (r)
                         return null != c
-                            ? (0, C.Tp)(c, i)
+                            ? (0, f.Tp)(c, i)
                             : b.intl.formatToPlainString(R.default["8bPDtb"], { premiumGroupProductName: (0, T.DP)() });
                     if (M(t)) {
                         let e = (0, P.iK)(i);
@@ -160,16 +160,16 @@ n.d(
                 } = (function (e) {
                     let { skuId: t } = e;
                     return (0, r.cf)(
-                        [s.A, g.A, E.A, S.A],
+                        [s.A, S.A, E.A, g.A],
                         () => {
-                            let e = g.A.get(t);
+                            let e = S.A.get(t);
                             if (null == e) return {};
                             let n = e.productLine;
                             if (n === x.EZt.PREMIUM) return {};
                             let l = s.A.getApplication(e.applicationId);
                             if (null == l) return {};
                             if (n === x.EZt.GUILD_ROLE) {
-                                let e = S.A.getGuildId(),
+                                let e = g.A.getGuildId(),
                                     t = E.A.getGuild(e);
                                 return null != t ? { header: t.name, guildForIcon: t } : {};
                             }
@@ -199,22 +199,22 @@ n.d(
                                     quantity: u,
                                     invoicePlanId: c,
                                 } = e,
-                                { subscriptionPlanInvoiceItem: d } = (0, C.Sb)(l, c ?? n.id),
+                                { subscriptionPlanInvoiceItem: d } = (0, f.Sb)(l, c ?? n.id),
                                 m = M(t),
                                 p = t === o.u$.PREMIUM_WITH_TRIAL,
                                 E = (m ? d?.amount : d?.subscriptionPlanPrice) ?? 0,
-                                S = (0, A.$g)(E, l.currency),
-                                g = (0, A.CE)(S, n.interval, n.intervalCount),
+                                g = (0, A.$g)(E, l.currency),
+                                S = (0, A.CE)(g, n.interval, n.intervalCount),
                                 I = null,
                                 v = null,
                                 x = !1,
-                                _ = g,
+                                _ = S,
                                 T = s?.discountOffer;
                             if (p)
-                                ((I = (0, f.O7)(n, { amount: E, currency: l.currency })),
+                                ((I = (0, C.O7)(n, { amount: E, currency: l.currency })),
                                     (_ = (0, P.ib)(l.currency, { includeNowSuffix: !0 })));
                             else if (m)
-                                if (((_ = S), (0, P.uH)(n))) {
+                                if (((_ = g), (0, P.uH)(n))) {
                                     let e = (0, y.VA)({ subscriptionPlan: n, isGift: m, priceOptions: i });
                                     ((I = null != e ? (0, A.$g)(e * u, l.currency) : null), (x = !0));
                                 } else {
@@ -223,14 +223,14 @@ n.d(
                                 }
                             else if (!r && (0, y.xq)(n.id) && null != T) {
                                 let e = (0, h.pg)(l, n.id);
-                                if ((0, C.Ro)(l, T.discount.id) && null != e) {
+                                if ((0, f.Ro)(l, T.discount.id) && null != e) {
                                     let t = (0, A.$g)(E - e, l.currency);
                                     ((_ = b.intl.format(b.t.hXcaLT, { price: t })),
-                                        (v = S),
+                                        (v = g),
                                         (I = (0, h.hm)(T)
-                                            ? b.intl.format(b.t.VZ8Tvh, { regularPrice: S })
+                                            ? b.intl.format(b.t.VZ8Tvh, { regularPrice: g })
                                             : b.intl.format(N.default.JsSin7, {
-                                                  priceRate: g,
+                                                  priceRate: S,
                                                   intervalCount: T.discount.intervalCount,
                                               })));
                                 }

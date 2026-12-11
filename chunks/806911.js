@@ -47,8 +47,8 @@ var i = n(477900),
     X = n(129230),
     q = n(562153),
     Q = n(427262),
-    J = n(987697),
-    Z = n(712577),
+    Z = n(987697),
+    J = n(712577),
     ee = n(566331),
     et = n(768088),
     en = n(256195),
@@ -238,7 +238,7 @@ class ec extends r.PureComponent {
                     ? (c = o)
                     : (0, el.Ay)(n)
                       ? (c = (0, i.jsx)(
-                            J.A,
+                            Z.A,
                             {
                                 streamKey: n.id,
                                 paused: this.streamerPaused,
@@ -256,7 +256,7 @@ class ec extends r.PureComponent {
                             n.id,
                         ))
                       : n?.type === el.lp.USER &&
-                        (c = (0, i.jsx)(Z.A, {
+                        (c = (0, i.jsx)(J.A, {
                             paused: this.streamerPaused,
                             streamId: t,
                             component: W.Ay.getVideoComponent(),

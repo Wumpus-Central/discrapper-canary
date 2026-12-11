@@ -67,10 +67,10 @@ function N(e) {
         ),
         q = r.useMemo(() => X.map((e) => e.value), [X]),
         Q = U && q.length > 1;
-    function J(e) {
+    function Z(e) {
         return null != e && Q ? S(q, e) : e;
     }
-    function Z(e) {
+    function J(e) {
         return Math.min(Math.max(((e - y) / (L - y)) * 100, 0), 100);
     }
     let ee = (0, l.J)();
@@ -78,8 +78,8 @@ function N(e) {
         return null != P ? P(e) : ee.format(e);
     }
     let en = (0, A.S)({
-            value: J(O),
-            defaultValue: J(R),
+            value: Z(O),
+            defaultValue: Z(R),
             minValue: Q ? 0 : y,
             maxValue: Q ? q.length - 1 : L,
             step: Q ? 1 : b,
@@ -130,7 +130,7 @@ function N(e) {
         })({ state: en, trackRef: H, inputRef: Y, sortedMarks: q, minValue: y, maxValue: L, disabled: a }),
         ec = ((t = en.getThumbValue(0)), Q ? q[t] : t),
         eu = et(ec),
-        e_ = `${Z(ec)}%`,
+        e_ = `${J(ec)}%`,
         eE = eo && z,
         eA = !a && (eE || el || K);
     function ef(e) {
@@ -165,7 +165,7 @@ function N(e) {
                             {
                                 "aria-hidden": !0,
                                 className: s()(g.Gy, g.zt, { [g.Jh]: e.value === w }),
-                                style: { insetInlineStart: `${Z(e.value)}%` },
+                                style: { insetInlineStart: `${J(e.value)}%` },
                                 children: [
                                     (0, i.jsx)("div", { className: g.nj, children: t }),
                                     null != t ? (0, i.jsx)("div", { className: g.gf }) : null,

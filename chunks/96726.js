@@ -6,9 +6,9 @@ var t = (function () {
     }
     return t;
 })();
-e.exports = function (e, n, r, a) {
-    var o = a + r;
+e.exports = function (e, n, r, i) {
+    var a = i + r;
     e ^= -1;
-    for (var i = a; i < o; i++) e = (e >>> 8) ^ t[(e ^ n[i]) & 255];
+    for (var o = i; o < a; o++) e = (e >>> 8) ^ t[(e ^ n[o]) & 255];
     return -1 ^ e;
 };

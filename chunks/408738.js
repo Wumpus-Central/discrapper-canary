@@ -1,4 +1,4 @@
-c.exports = {
+i.exports = {
     x6: "button_25jwsA elevated_25jwsA",
     p8: "buttonTitle_25jwsA",
     Nr: "card_25jwsA elevated_25jwsA",

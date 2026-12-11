@@ -1,4 +1,4 @@
-e.exports = {
+n.exports = {
     GU: "blockedUsersContainer_CWLnwx",
     Zd: "form_CWLnwx",
     kz: "formItem_CWLnwx",

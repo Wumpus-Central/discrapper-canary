@@ -14,24 +14,24 @@ var l = n(477900),
     f = n(652215),
     E = n(818348),
     _ = n(400400);
-let g = { type: "tabs" },
-    A = i.memo(function (e) {
+let A = { type: "tabs" },
+    g = i.memo(function (e) {
         let {
                 paymentMethodOrder: t,
                 wallets: n = [],
-                layout: a = g,
+                layout: a = A,
                 customPaymentMethodIdsToSourceTypes: d,
                 analyticsContext: C,
                 options: h,
                 onChange: p,
                 step: _,
-                ...A
+                ...g
             } = e,
-            y = (0, r.bG)([s.default], () => {
+            S = (0, r.bG)([s.default], () => {
                 let e = s.default.getCurrentUser();
                 return null != e ? e.email : null;
             }),
-            S = (0, r.bG)([s.default], () => {
+            y = (0, r.bG)([s.default], () => {
                 let e = s.default.getCurrentUser();
                 return null != e ? e.globalName : null;
             }),
@@ -63,22 +63,22 @@ let g = { type: "tabs" },
                 }),
                 [n],
             ),
-            k = i.useMemo(
-                () => ({ billingDetails: { ...(null != y && { email: y }), ...(null != S && { name: S }) } }),
-                [y, S],
-            ),
             I = i.useMemo(
+                () => ({ billingDetails: { ...(null != S && { email: S }), ...(null != y && { name: y }) } }),
+                [S, y],
+            ),
+            k = i.useMemo(
                 () => ({
                     id: "stripe-payment-element",
-                    options: { layout: a, wallets: N, defaultValues: k, paymentMethodOrder: t, ...h },
+                    options: { layout: a, wallets: N, defaultValues: I, paymentMethodOrder: t, ...h },
                     onChange: T,
-                    ...A,
+                    ...g,
                 }),
-                [a, N, k, h, A, T, t],
+                [a, N, I, h, g, T, t],
             );
-        return (0, l.jsx)(o.PaymentElement, { ...I });
+        return (0, l.jsx)(o.PaymentElement, { ...k });
     });
-function y(e) {
+function S(e) {
     let { children: t } = e,
         n = (0, a.S)(),
         { elementsAppearance: i } = (0, p.E)(),
@@ -89,7 +89,7 @@ function y(e) {
         children: t,
     });
 }
-function S(e) {
+function y(e) {
     return null != e && null != e && (!(0, d.uJ)(e.line1) || !(0, d.uJ)(e.city));
 }
 let T = i.memo(function (e) {
@@ -105,7 +105,7 @@ let T = i.memo(function (e) {
         p = null != c && c.length > 0 ? c[0] : (0, d.uJ)(a.country) ? "" : a.country,
         m = i.useMemo(() => {
             let { name: e, address: t } = (0, C._Z)({ ...a, country: p });
-            return null != t && S(t)
+            return null != t && y(t)
                 ? {
                       ...(null != e && "" !== e && { name: e }),
                       address: Object.fromEntries(
@@ -132,7 +132,7 @@ let T = i.memo(function (e) {
             [m, f, t, s, u],
         );
     return n
-        ? (0, l.jsxs)(y, {
+        ? (0, l.jsxs)(S, {
               children: [
                   (0, l.jsx)("div", {
                       className: _.R,
@@ -143,4 +143,4 @@ let T = i.memo(function (e) {
           })
         : E;
 });
-n.d(t, {}, { KS: T, Wf: A, ZB: S });
+n.d(t, {}, { KS: T, Wf: g, ZB: y });

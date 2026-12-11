@@ -52,19 +52,19 @@ let g = function () {
 };
 var p = n(589022),
     A = n(734057),
-    x = n(287809),
-    f = n(943667);
+    f = n(287809),
+    x = n(943667);
 function I(e, t) {
     if ((0, a.MZ)(t)) return (0, i.jsx)(g, {});
-    if ((0, f.A)(t)) {
+    if ((0, x.A)(t)) {
         let n = (t?.author?.username ?? "").split(" ").slice(0, -1).join(" "),
             { guild_id: l } = t.messageReference;
         if (null != l) return (0, i.jsx)(r.default, { setPopoutRef: e.setPopoutRef, guildId: l, name: n });
     }
     if (null != t.interaction && "SENDING" === t.state) return (0, i.jsx)(i.Fragment, {});
-    let n = null != t.webhookId ? t.author : (x.default.getUser(t.author.id) ?? t.author);
+    let n = null != t.webhookId ? t.author : (f.default.getUser(t.author.id) ?? t.author);
     s()(null != n, "renderUserGuildPopout: user should never be null");
-    let l = x.default.getCurrentUser();
+    let l = f.default.getCurrentUser();
     s()(null != l, "renderUserGuildPopout: currentUser should never be null");
     let o = A.A.getChannel(t.channel_id);
     return (

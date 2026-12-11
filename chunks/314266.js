@@ -1,40 +1,40 @@
-let r;
+let n;
 function i(e) {
     return Intl.getCanonicalLocales(e);
 }
-n.d(t, { Y: () => U });
-var a = n(162929);
+r.d(t, { Y: () => W });
+var a = r(162929);
 new a.W(10);
-let s = new a.W(0);
-function o(e, t) {
-    let n = t && t.cache ? t.cache : f,
-        r = t && t.serializer ? t.serializer : l;
+let o = new a.W(0);
+function s(e, t) {
+    let r = t && t.cache ? t.cache : f,
+        n = t && t.serializer ? t.serializer : c;
     return (
         t && t.strategy
             ? t.strategy
             : function (e, t) {
-                  var n, r;
-                  let i = 1 === e.length ? u : d;
-                  return ((n = t.cache.create()), (r = t.serializer), i.bind(this, e, n, r));
+                  var r, n;
+                  let i = 1 === e.length ? l : u;
+                  return ((r = t.cache.create()), (n = t.serializer), i.bind(this, e, r, n));
               }
-    )(e, { cache: n, serializer: r });
+    )(e, { cache: r, serializer: n });
 }
-function u(e, t, n, r) {
-    let i = null == r || "number" == typeof r || "boolean" == typeof r ? r : n(r),
+function l(e, t, r, n) {
+    let i = null == n || "number" == typeof n || "boolean" == typeof n ? n : r(n),
         a = t.get(i);
-    return (void 0 === a && ((a = e.call(this, r)), t.set(i, a)), a);
+    return (void 0 === a && ((a = e.call(this, n)), t.set(i, a)), a);
 }
-function d(e, t, n) {
-    let r = Array.prototype.slice.call(arguments, 3),
-        i = n(r),
+function u(e, t, r) {
+    let n = Array.prototype.slice.call(arguments, 3),
+        i = r(n),
         a = t.get(i);
-    return (void 0 === a && ((a = e.apply(this, r)), t.set(i, a)), a);
+    return (void 0 === a && ((a = e.apply(this, n)), t.set(i, a)), a);
 }
 new a.W(-0);
-let l = function () {
+let c = function () {
     return JSON.stringify(arguments);
 };
-class c {
+class d {
     cache;
     constructor() {
         this.cache = Object.create(null);
@@ -48,65 +48,65 @@ class c {
 }
 let f = {
         create: function () {
-            return new c();
+            return new d();
         },
     },
     h = {
         variadic: function (e, t) {
-            var n, r;
-            return ((n = t.cache.create()), (r = t.serializer), d.bind(this, e, n, r));
+            var r, n;
+            return ((r = t.cache.create()), (n = t.serializer), u.bind(this, e, r, n));
         },
         monadic: function (e, t) {
-            var n, r;
-            return ((n = t.cache.create()), (r = t.serializer), u.bind(this, e, n, r));
+            var r, n;
+            return ((r = t.cache.create()), (n = t.serializer), l.bind(this, e, r, n));
         },
     };
-function p(e, t, n = Error) {
-    if (!e) throw new n(t);
+function p(e, t, r = Error) {
+    if (!e) throw new r(t);
 }
-let _ = o((...e) => new Intl.NumberFormat(...e), { strategy: h.variadic });
-(o((...e) => new Intl.PluralRules(...e), { strategy: h.variadic }),
-    o((...e) => new Intl.Locale(...e), { strategy: h.variadic }));
-let m = o((...e) => new Intl.ListFormat(...e), { strategy: h.variadic });
+let m = s((...e) => new Intl.NumberFormat(...e), { strategy: h.variadic });
+(s((...e) => new Intl.PluralRules(...e), { strategy: h.variadic }),
+    s((...e) => new Intl.Locale(...e), { strategy: h.variadic }));
+let g = s((...e) => new Intl.ListFormat(...e), { strategy: h.variadic });
 function y(e) {
     if (null == e) throw TypeError("undefined/null cannot be converted to object");
     return Object(e);
 }
-function g(e) {
+function v(e) {
     return "function" == typeof e;
 }
-function v(e, t, n, r, i) {
+function b(e, t, r, n, i) {
     if ("object" != typeof e) throw TypeError("Options must be an object");
     let a = e[t];
     if (void 0 !== a) {
-        if ("boolean" !== n && "string" !== n) throw TypeError("invalid type");
+        if ("boolean" !== r && "string" !== r) throw TypeError("invalid type");
         if (
-            ("boolean" === n && (a = !!a),
-            "string" === n &&
+            ("boolean" === r && (a = !!a),
+            "string" === r &&
                 (a = (function (e) {
                     if ("symbol" == typeof e) throw TypeError("Cannot convert a Symbol value to a string");
                     return String(e);
                 })(a)),
-            void 0 !== r && !r.filter((e) => e == a).length)
+            void 0 !== n && !n.filter((e) => e == a).length)
         )
-            throw RangeError(`${a} is not within ${r.join(", ")}`);
+            throw RangeError(`${a} is not within ${n.join(", ")}`);
         return a;
     }
     return i;
 }
-let b = new WeakMap();
+let _ = new WeakMap();
 function w(e, t) {
-    let n = b.get(e);
-    n || ((n = new Set(e)), b.set(e, n));
-    let r = t;
+    let r = _.get(e);
+    r || ((r = new Set(e)), _.set(e, r));
+    let n = t;
     for (;;) {
-        if (n.has(r)) return r;
-        let e = r.lastIndexOf("-");
+        if (r.has(n)) return n;
+        let e = n.lastIndexOf("-");
         if (!~e) return;
-        (e >= 2 && "-" === r[e - 2] && (e -= 2), (r = r.slice(0, e)));
+        (e >= 2 && "-" === n[e - 2] && (e -= 2), (n = n.slice(0, e)));
     }
 }
-let V = {
+let E = {
         "written-new": [
             { paradigmLocales: { _locales: "en en_GB es es_419 pt_BR pt_PT" } },
             { $enUS: { _value: "AS+CA+GU+MH+MP+PH+PR+UM+US+VI" } },
@@ -489,7 +489,7 @@ let V = {
             { "*-*-*": { _desired: "*-*-*", _distance: "4" } },
         ],
     },
-    T = {
+    x = {
         "001": [
             "001",
             "001-status-grouping",
@@ -1650,60 +1650,60 @@ let V = {
             "ZW",
         ],
     },
-    k = /-u(?:-[0-9a-z]{2,8})+/gi;
-function A(e, t, n = Error) {
-    if (!e) throw new n(t);
+    T = /-u(?:-[0-9a-z]{2,8})+/gi;
+function C(e, t, r = Error) {
+    if (!e) throw new r(t);
 }
-function E(e, t, n) {
-    let [r, i, a] = t.split("-"),
-        s = !0;
+function P(e, t, r) {
+    let [n, i, a] = t.split("-"),
+        o = !0;
     if (a && "$" === a[0]) {
         let t = "!" !== a[1],
-            r = (t ? n[a.slice(1)] : n[a.slice(2)]).map((e) => T[e] || [e]).reduce((e, t) => [...e, ...t], []);
-        s &&= r.indexOf(e.region || "") > -1 == t;
-    } else s &&= !e.region || "*" === a || a === e.region;
-    return ((s &&= !e.script || "*" === i || i === e.script), (s &&= !e.language || "*" === r || r === e.language));
+            n = (t ? r[a.slice(1)] : r[a.slice(2)]).map((e) => x[e] || [e]).reduce((e, t) => [...e, ...t], []);
+        o &&= n.indexOf(e.region || "") > -1 == t;
+    } else o &&= !e.region || "*" === a || a === e.region;
+    return ((o &&= !e.script || "*" === i || i === e.script), (o &&= !e.language || "*" === n || n === e.language));
 }
-function P(e) {
+function S(e) {
     return [e.language, e.script, e.region].filter(Boolean).join("-");
 }
-function x(e, t, n) {
-    for (let r of n.matches) {
-        let i = E(e, r.desired, n.matchVariables) && E(t, r.supported, n.matchVariables);
-        if ((r.oneway || i || (i = E(e, r.supported, n.matchVariables) && E(t, r.desired, n.matchVariables)), i)) {
-            let i = 10 * r.distance;
-            if (n.paradigmLocales.indexOf(P(e)) > -1 != n.paradigmLocales.indexOf(P(t)) > -1) return i - 1;
+function k(e, t, r) {
+    for (let n of r.matches) {
+        let i = P(e, n.desired, r.matchVariables) && P(t, n.supported, r.matchVariables);
+        if ((n.oneway || i || (i = P(e, n.supported, r.matchVariables) && P(t, n.desired, r.matchVariables)), i)) {
+            let i = 10 * n.distance;
+            if (r.paradigmLocales.indexOf(S(e)) > -1 != r.paradigmLocales.indexOf(S(t)) > -1) return i - 1;
             return i;
         }
     }
     throw Error("No matching distance found");
 }
-let S = o(
+let A = s(
         function (e, t) {
-            let n = new Intl.Locale(e).maximize(),
+            let r = new Intl.Locale(e).maximize(),
                 i = new Intl.Locale(t).maximize(),
-                a = { language: n.language, script: n.script || "", region: n.region || "" },
-                s = { language: i.language, script: i.script || "", region: i.region || "" },
-                o = 0,
-                u = (function () {
-                    if (!r) {
-                        let e = V["written-new"]["0"]?.paradigmLocales?._locales.split(" "),
-                            t = V["written-new"].slice(1, 5);
-                        r = {
-                            matches: V["written-new"].slice(5).map((e) => {
+                a = { language: r.language, script: r.script || "", region: r.region || "" },
+                o = { language: i.language, script: i.script || "", region: i.region || "" },
+                s = 0,
+                l = (function () {
+                    if (!n) {
+                        let e = E["written-new"]["0"]?.paradigmLocales?._locales.split(" "),
+                            t = E["written-new"].slice(1, 5);
+                        n = {
+                            matches: E["written-new"].slice(5).map((e) => {
                                 let t = Object.keys(e)[0],
-                                    n = e[t];
+                                    r = e[t];
                                 return {
                                     supported: t,
-                                    desired: n._desired,
-                                    distance: +n._distance,
-                                    oneway: "true" === n.oneway,
+                                    desired: r._desired,
+                                    distance: +r._distance,
+                                    oneway: "true" === r.oneway,
                                 };
                             }, {}),
                             matchVariables: t.reduce((e, t) => {
-                                let n = Object.keys(t)[0],
-                                    r = t[n];
-                                return ((e[n.slice(1)] = r._value.split("+")), e);
+                                let r = Object.keys(t)[0],
+                                    n = t[r];
+                                return ((e[r.slice(1)] = n._value.split("+")), e);
                             }, {}),
                             paradigmLocales: [
                                 ...e,
@@ -1711,32 +1711,32 @@ let S = o(
                             ],
                         };
                     }
-                    return r;
+                    return n;
                 })();
             return (
-                a.language !== s.language &&
-                    (o += x(
-                        { language: n.language, script: "", region: "" },
+                a.language !== o.language &&
+                    (s += k(
+                        { language: r.language, script: "", region: "" },
                         { language: i.language, script: "", region: "" },
-                        u,
+                        l,
                     )),
-                a.script !== s.script &&
-                    (o += x(
-                        { language: n.language, script: a.script, region: "" },
-                        { language: i.language, script: s.script, region: "" },
-                        u,
+                a.script !== o.script &&
+                    (s += k(
+                        { language: r.language, script: a.script, region: "" },
+                        { language: i.language, script: o.script, region: "" },
+                        l,
                     )),
-                a.region !== s.region && (o += x(a, s, u)),
-                o
+                a.region !== o.region && (s += k(a, o, l)),
+                s
             );
         },
         { serializer: (e) => `${e[0]}|${e[1]}` },
     ),
-    O = new WeakMap();
+    M = new WeakMap();
 function R(e) {
     return Intl.getCanonicalLocales(e)[0];
 }
-let M = [
+let O = [
         "years",
         "months",
         "weeks",
@@ -1748,7 +1748,7 @@ let M = [
         "microseconds",
         "nanoseconds",
     ],
-    F = [
+    I = [
         {
             valueField: "years",
             styleSlot: "years",
@@ -1814,81 +1814,81 @@ let M = [
             numberFormatUnit: "nanosecond",
         },
     ],
-    C = new WeakMap();
-function D(e) {
-    let t = C.get(e);
-    return (t || ((t = Object.create(null)), C.set(e, t)), t);
+    D = new WeakMap();
+function L(e) {
+    let t = D.get(e);
+    return (t || ((t = Object.create(null)), D.set(e, t)), t);
 }
-function z(e, t) {
-    let n = [],
-        r = !1,
+function N(e, t) {
+    let r = [],
+        n = !1,
         i = !1,
-        a = D(e),
-        s = a.dataLocale,
-        o = U.localeData[s];
-    if (!o) throw TypeError("Invalid locale");
-    let u = a.numberingSystem,
-        d = o.digitalFormat[u];
-    for (let e = 0; e < F.length && !r; e++) {
-        let s = F[e],
-            o = t[s.valueField],
-            u = a[s.styleSlot],
-            l = a[s.displaySlot],
-            { unit: c, numberFormatUnit: f } = s,
+        a = L(e),
+        o = a.dataLocale,
+        s = W.localeData[o];
+    if (!s) throw TypeError("Invalid locale");
+    let l = a.numberingSystem,
+        u = s.digitalFormat[l];
+    for (let e = 0; e < I.length && !n; e++) {
+        let o = I[e],
+            s = t[o.valueField],
+            l = a[o.styleSlot],
+            c = a[o.displaySlot],
+            { unit: d, numberFormatUnit: f } = o,
             h = Object.create(null);
-        ("seconds" === c || "milliseconds" === c || "microseconds" === c) &&
-            "numeric" === ("seconds" === c ? a.milliseconds : "milliseconds" === c ? a.microseconds : a.nanoseconds) &&
-            ("seconds" === c
-                ? (o += t.milliseconds / 1e3 + t.microseconds / 1e6 + t.nanoseconds / 1e9)
-                : "milliseconds" === c
-                  ? (o += t.microseconds / 1e3 + t.nanoseconds / 1e6)
-                  : (o += t.nanoseconds / 1e3),
+        ("seconds" === d || "milliseconds" === d || "microseconds" === d) &&
+            "numeric" === ("seconds" === d ? a.milliseconds : "milliseconds" === d ? a.microseconds : a.nanoseconds) &&
+            ("seconds" === d
+                ? (s += t.milliseconds / 1e3 + t.microseconds / 1e6 + t.nanoseconds / 1e9)
+                : "milliseconds" === d
+                  ? (s += t.microseconds / 1e3 + t.nanoseconds / 1e6)
+                  : (s += t.nanoseconds / 1e3),
             void 0 === a.fractionalDigits
                 ? ((h.maximumFractionDigits = 9), (h.minimumFractionDigits = 0))
                 : ((h.maximumFractionDigits = a.fractionalDigits), (h.minimumFractionDigits = a.fractionalDigits)),
             (h.roundingMode = "trunc"),
-            (r = !0));
-        if (0 !== o || "auto" !== l) {
+            (n = !0));
+        if (0 !== s || "auto" !== c) {
             let e;
             ((h.numberingSystem = a.numberingSystem),
-                "2-digit" === u && (h.minimumIntegerDigits = 2),
-                "2-digit" !== u && "numeric" !== u && ((h.style = "unit"), (h.unit = f), (h.unitDisplay = u)));
-            let t = _(a.locale, h);
-            (i ? (e = n[n.length - 1]).push({ type: "literal", value: d }) : (e = []),
-                t.formatToParts(o).forEach(({ type: t, value: n }) => {
-                    e.push({ type: t, value: n, unit: f });
+                "2-digit" === l && (h.minimumIntegerDigits = 2),
+                "2-digit" !== l && "numeric" !== l && ((h.style = "unit"), (h.unit = f), (h.unitDisplay = l)));
+            let t = m(a.locale, h);
+            (i ? (e = r[r.length - 1]).push({ type: "literal", value: u }) : (e = []),
+                t.formatToParts(s).forEach(({ type: t, value: r }) => {
+                    e.push({ type: t, value: r, unit: f });
                 }),
-                i || (("2-digit" === u || "numeric" === u) && (i = !0), n.push(e)));
+                i || (("2-digit" === l || "numeric" === l) && (i = !0), r.push(e)));
         } else i = !1;
     }
-    let l = Object.create(null);
-    l.type = "unit";
-    let c = a.style;
-    ("digital" === c && (c = "short"), (l.style = c));
-    let f = m(a.locale, l),
+    let c = Object.create(null);
+    c.type = "unit";
+    let d = a.style;
+    ("digital" === d && (d = "short"), (c.style = d));
+    let f = g(a.locale, c),
         h = [];
-    for (let e of n) {
+    for (let e of r) {
         let t = "";
-        for (let { value: n } of e) t += n;
+        for (let { value: r } of e) t += r;
         h.push(t);
     }
     let y = f.formatToParts(h),
-        g = 0,
-        v = n.length,
-        b = [];
+        v = 0,
+        b = r.length,
+        _ = [];
     for (let { type: e, value: t } of y)
         if ("element" === e) {
-            for (let e of (p(g < v, "Index out of bounds"), n[g])) b.push(e);
-            g++;
-        } else (p("literal" === e, "Type must be literal"), b.push({ type: "literal", value: t }));
-    return b;
+            for (let e of (p(v < b, "Index out of bounds"), r[v])) _.push(e);
+            v++;
+        } else (p("literal" === e, "Type must be literal"), _.push({ type: "literal", value: t }));
+    return _;
 }
-function I(e) {
+function F(e) {
     let t = (function e(t) {
         if ("number" == typeof t) return new a.W(t);
         if ("bigint" == typeof t) return new a.W(t.toString());
         if ((p("symbol" != typeof t, "Symbol is not supported", TypeError), void 0 === t)) return new a.W(0 / 0);
-        if (null === t || 0 === t) return s;
+        if (null === t || 0 === t) return o;
         if (!0 === t) return new a.W(1);
         if ("string" == typeof t)
             try {
@@ -1897,37 +1897,37 @@ function I(e) {
                 return new a.W(0 / 0);
             }
         p("object" == typeof t, "object expected", TypeError);
-        let n = (function (e, t) {
+        let r = (function (e, t) {
             if ("object" == typeof e && null != e) {
-                let n,
-                    r = Symbol.toPrimitive in e ? e[Symbol.toPrimitive] : void 0;
-                if (void 0 !== r) {
+                let r,
+                    n = Symbol.toPrimitive in e ? e[Symbol.toPrimitive] : void 0;
+                if (void 0 !== n) {
                     void 0 === t
-                        ? (n = "default")
+                        ? (r = "default")
                         : "string" === t
-                          ? (n = "string")
-                          : (p("number" === t, 'preferredType must be "string" or "number"'), (n = "number"));
-                    let i = r.call(e, n);
+                          ? (r = "string")
+                          : (p("number" === t, 'preferredType must be "string" or "number"'), (r = "number"));
+                    let i = n.call(e, r);
                     if ("object" != typeof i) return i;
                     throw TypeError("Cannot convert exotic object to primitive.");
                 }
-                for (let n of (void 0 === t && (t = "number"),
+                for (let r of (void 0 === t && (t = "number"),
                 "string" === t ? ["toString", "valueOf"] : ["valueOf", "toString"])) {
-                    let t = e[n];
-                    if (g(t)) {
-                        let n = t.call(e);
-                        if ("object" != typeof n) return n;
+                    let t = e[r];
+                    if (v(t)) {
+                        let r = t.call(e);
+                        if ("object" != typeof r) return r;
                     }
                 }
                 throw TypeError("Cannot convert object to primitive value");
             }
             return e;
         })(t, "number");
-        return (p("object" != typeof n, "object expected", TypeError), e(n));
+        return (p("object" != typeof r, "object expected", TypeError), e(r));
     })(e);
     return (p(t.isInteger(), `${e} is not an integer`), t.toNumber());
 }
-function L(e) {
+function j(e) {
     if ("object" != typeof e) {
         if ("string" == typeof e) throw RangeError("Invalid duration format");
         throw TypeError("Invalid duration");
@@ -1945,16 +1945,16 @@ function L(e) {
         nanoseconds: 0,
     };
     if (
-        (void 0 !== e.days && (t.days = I(e.days)),
-        void 0 !== e.hours && (t.hours = I(e.hours)),
-        void 0 !== e.microseconds && (t.microseconds = I(e.microseconds)),
-        void 0 !== e.milliseconds && (t.milliseconds = I(e.milliseconds)),
-        void 0 !== e.minutes && (t.minutes = I(e.minutes)),
-        void 0 !== e.months && (t.months = I(e.months)),
-        void 0 !== e.nanoseconds && (t.nanoseconds = I(e.nanoseconds)),
-        void 0 !== e.seconds && (t.seconds = I(e.seconds)),
-        void 0 !== e.weeks && (t.weeks = I(e.weeks)),
-        void 0 !== e.years && (t.years = I(e.years)),
+        (void 0 !== e.days && (t.days = F(e.days)),
+        void 0 !== e.hours && (t.hours = F(e.hours)),
+        void 0 !== e.microseconds && (t.microseconds = F(e.microseconds)),
+        void 0 !== e.milliseconds && (t.milliseconds = F(e.milliseconds)),
+        void 0 !== e.minutes && (t.minutes = F(e.minutes)),
+        void 0 !== e.months && (t.months = F(e.months)),
+        void 0 !== e.nanoseconds && (t.nanoseconds = F(e.nanoseconds)),
+        void 0 !== e.seconds && (t.seconds = F(e.seconds)),
+        void 0 !== e.weeks && (t.weeks = F(e.weeks)),
+        void 0 !== e.years && (t.years = F(e.years)),
         void 0 === e.years &&
             void 0 === e.months &&
             void 0 === e.weeks &&
@@ -1970,15 +1970,15 @@ function L(e) {
     if (
         !(function (e) {
             let t = (function (e) {
-                for (let t of M) {
+                for (let t of O) {
                     if (e[t] < 0) return -1;
                     if (e[t] > 0) return 1;
                 }
                 return 0;
             })(e);
-            for (let n of M) {
-                let r = e[n];
-                if ((p(isFinite(Number(r)), `${n} is not finite`), (r < 0 && t > 0) || (r > 0 && t < 0))) return !1;
+            for (let r of O) {
+                let n = e[r];
+                if ((p(isFinite(Number(n)), `${r} is not finite`), (n < 0 && t > 0) || (n > 0 && t < 0))) return !1;
             }
             return !0;
         })(t)
@@ -1986,7 +1986,7 @@ function L(e) {
         throw RangeError("Invalid duration format");
     return t;
 }
-let j = [
+let V = [
         "adlm",
         "ahom",
         "arab",
@@ -2853,7 +2853,7 @@ let j = [
         "zh-Latn": { nu: ["latn"] },
         zu: { nu: ["latn"] },
     },
-    N = [
+    U = [
         "locale",
         "style",
         "years",
@@ -2879,7 +2879,7 @@ let j = [
         "numberingSystem",
         "fractionalDigits",
     ],
-    G = [
+    $ = [
         {
             styleSlot: "years",
             displaySlot: "yearsDisplay",
@@ -2951,43 +2951,43 @@ let j = [
             digitalDefault: "numeric",
         },
     ];
-class U {
+class W {
     constructor(e, t) {
-        if (!(this && this instanceof U ? this.constructor : void 0))
+        if (!(this && this instanceof W ? this.constructor : void 0))
             throw TypeError("Intl.DurationFormat must be called with 'new'");
-        let n = i(e),
-            r = Object.create(null),
+        let r = i(e),
+            n = Object.create(null),
             a = void 0 === t ? Object.create(null) : y(t),
-            s = v(a, "localeMatcher", "string", ["best fit", "lookup"], "best fit"),
-            o = v(a, "numberingSystem", "string", void 0, void 0);
-        if (void 0 !== o && 0 > j.indexOf(o)) throw RangeError(`Invalid numberingSystems: ${o}`);
-        ((r.nu = o), (r.localeMatcher = s));
-        let { localeData: u, availableLocales: d } = U,
-            l = (function (e, t, n, r, i, a) {
-                let s, o;
-                if ("lookup" === n.localeMatcher)
-                    s = (function (e, t, n) {
-                        let r = { locale: "" };
-                        for (let n of t) {
-                            let t = n.replace(k, ""),
+            o = b(a, "localeMatcher", "string", ["best fit", "lookup"], "best fit"),
+            s = b(a, "numberingSystem", "string", void 0, void 0);
+        if (void 0 !== s && 0 > V.indexOf(s)) throw RangeError(`Invalid numberingSystems: ${s}`);
+        ((n.nu = s), (n.localeMatcher = o));
+        let { localeData: l, availableLocales: u } = W,
+            c = (function (e, t, r, n, i, a) {
+                let o, s;
+                if ("lookup" === r.localeMatcher)
+                    o = (function (e, t, r) {
+                        let n = { locale: "" };
+                        for (let r of t) {
+                            let t = r.replace(T, ""),
                                 i = w(e, t);
-                            if (i) return ((r.locale = i), n !== t && (r.extension = n.slice(t.length, n.length)), r);
+                            if (i) return ((n.locale = i), r !== t && (n.extension = r.slice(t.length, r.length)), n);
                         }
-                        return ((r.locale = n()), r);
+                        return ((n.locale = r()), n);
                     })(Array.from(e), t, a);
                 else {
-                    var u;
-                    let n, r, i, o, d;
-                    ((u = Array.from(e)),
+                    var l;
+                    let r, n, i, s, u;
+                    ((l = Array.from(e)),
                         (i = []),
-                        (o = t.reduce((e, t) => {
-                            let n = t.replace(k, "");
-                            return (i.push(n), (e[n] = t), e);
+                        (s = t.reduce((e, t) => {
+                            let r = t.replace(T, "");
+                            return (i.push(r), (e[r] = t), e);
                         }, {})),
-                        (d = (function (e, t, n = 838) {
-                            let r = 1 / 0,
+                        (u = (function (e, t, r = 838) {
+                            let n = 1 / 0,
                                 i = { matchedDesiredLocale: "", distances: {} },
-                                a = O.get(t);
+                                a = M.get(t);
                             a ||
                                 ((a = t.map((e) => {
                                     try {
@@ -2996,55 +2996,55 @@ class U {
                                         return e;
                                     }
                                 })),
-                                O.set(t, a));
-                            let s = new Set(a);
+                                M.set(t, a));
+                            let o = new Set(a);
                             for (let t = 0; t < e.length; t++) {
-                                let n = e[t];
-                                if (s.has(n)) {
+                                let r = e[t];
+                                if (o.has(r)) {
                                     let e = 0 + 40 * t;
                                     if (
-                                        ((i.distances[n] = { [n]: e }),
-                                        e < r &&
-                                            ((r = e), (i.matchedDesiredLocale = n), (i.matchedSupportedLocale = n)),
+                                        ((i.distances[r] = { [r]: e }),
+                                        e < n &&
+                                            ((n = e), (i.matchedDesiredLocale = r), (i.matchedSupportedLocale = r)),
                                         0 === t)
                                     )
                                         return i;
                                 }
                             }
                             for (let t = 0; t < e.length; t++) {
-                                let n = e[t];
+                                let r = e[t];
                                 try {
-                                    let e = new Intl.Locale(n).maximize().toString();
-                                    if (e !== n) {
+                                    let e = new Intl.Locale(r).maximize().toString();
+                                    if (e !== r) {
                                         let a = (function (e) {
                                             let t = [],
-                                                n = e;
-                                            for (; n;) {
-                                                t.push(n);
-                                                let e = n.lastIndexOf("-");
+                                                r = e;
+                                            for (; r;) {
+                                                t.push(r);
+                                                let e = r.lastIndexOf("-");
                                                 if (-1 === e) break;
-                                                n = n.substring(0, e);
+                                                r = r.substring(0, e);
                                             }
                                             return t;
                                         })(e);
-                                        for (let o = 0; o < a.length; o++) {
-                                            let u = a[o];
-                                            if (u !== n && s.has(u)) {
+                                        for (let s = 0; s < a.length; s++) {
+                                            let l = a[s];
+                                            if (l !== r && o.has(l)) {
                                                 let a;
                                                 try {
                                                     a =
-                                                        new Intl.Locale(u).maximize().toString() === e
+                                                        new Intl.Locale(l).maximize().toString() === e
                                                             ? 0 + 40 * t
-                                                            : 10 * o + 40 * t;
+                                                            : 10 * s + 40 * t;
                                                 } catch {
-                                                    a = 10 * o + 40 * t;
+                                                    a = 10 * s + 40 * t;
                                                 }
-                                                (i.distances[n] || (i.distances[n] = {}),
-                                                    (i.distances[n][u] = a),
-                                                    a < r &&
-                                                        ((r = a),
-                                                        (i.matchedDesiredLocale = n),
-                                                        (i.matchedSupportedLocale = u)));
+                                                (i.distances[r] || (i.distances[r] = {}),
+                                                    (i.distances[r][l] = a),
+                                                    a < n &&
+                                                        ((n = a),
+                                                        (i.matchedDesiredLocale = r),
+                                                        (i.matchedSupportedLocale = l)));
                                                 break;
                                             }
                                         }
@@ -3052,145 +3052,145 @@ class U {
                                 } catch {}
                             }
                             return (
-                                (i.matchedSupportedLocale && 0 === r) ||
-                                    (e.forEach((e, n) => {
+                                (i.matchedSupportedLocale && 0 === n) ||
+                                    (e.forEach((e, r) => {
                                         (i.distances[e] || (i.distances[e] = {}),
-                                            a.forEach((a, s) => {
-                                                let o = t[s],
-                                                    u = S(e, a) + 0 + 40 * n;
-                                                ((i.distances[e][o] = u),
-                                                    u < r &&
-                                                        ((r = u),
+                                            a.forEach((a, o) => {
+                                                let s = t[o],
+                                                    l = A(e, a) + 0 + 40 * r;
+                                                ((i.distances[e][s] = l),
+                                                    l < n &&
+                                                        ((n = l),
                                                         (i.matchedDesiredLocale = e),
-                                                        (i.matchedSupportedLocale = o)));
+                                                        (i.matchedSupportedLocale = s)));
                                             }));
                                     }),
-                                    r >= n && ((i.matchedDesiredLocale = void 0), (i.matchedSupportedLocale = void 0))),
+                                    n >= r && ((i.matchedDesiredLocale = void 0), (i.matchedSupportedLocale = void 0))),
                                 i
                             );
-                        })(i, u)).matchedSupportedLocale &&
-                            d.matchedDesiredLocale &&
-                            ((n = d.matchedSupportedLocale),
-                            (r = o[d.matchedDesiredLocale].slice(d.matchedDesiredLocale.length) || void 0)),
-                        (s = n ? { locale: n, extension: r } : { locale: a() }));
+                        })(i, l)).matchedSupportedLocale &&
+                            u.matchedDesiredLocale &&
+                            ((r = u.matchedSupportedLocale),
+                            (n = s[u.matchedDesiredLocale].slice(u.matchedDesiredLocale.length) || void 0)),
+                        (o = r ? { locale: r, extension: n } : { locale: a() }));
                 }
-                null == s && (s = { locale: a(), extension: "" });
-                let d = s.locale,
-                    l = i[d],
-                    c = { locale: "en", dataLocale: d };
-                o = s.extension
+                null == o && (o = { locale: a(), extension: "" });
+                let u = o.locale,
+                    c = i[u],
+                    d = { locale: "en", dataLocale: u };
+                s = o.extension
                     ? (function (e) {
                           let t;
-                          (A(e === e.toLowerCase(), "Expected extension to be lowercase"),
-                              A("-u-" === e.slice(0, 3), "Expected extension to be a Unicode locale extension"));
-                          let n = [],
-                              r = [],
+                          (C(e === e.toLowerCase(), "Expected extension to be lowercase"),
+                              C("-u-" === e.slice(0, 3), "Expected extension to be a Unicode locale extension"));
+                          let r = [],
+                              n = [],
                               i = e.length,
                               a = 3;
                           for (; a < i;) {
-                              let s,
-                                  o = e.indexOf("-", a);
-                              s = -1 === o ? i - a : o - a;
-                              let u = e.slice(a, a + s);
-                              (A(s >= 2, "Expected a subtag to have at least 2 characters"),
-                                  void 0 === t && 2 != s
-                                      ? -1 === n.indexOf(u) && n.push(u)
-                                      : 2 === s
-                                        ? ((t = { key: u, value: "" }),
-                                          void 0 === r.find((e) => e.key === t?.key) && r.push(t))
+                              let o,
+                                  s = e.indexOf("-", a);
+                              o = -1 === s ? i - a : s - a;
+                              let l = e.slice(a, a + o);
+                              (C(o >= 2, "Expected a subtag to have at least 2 characters"),
+                                  void 0 === t && 2 != o
+                                      ? -1 === r.indexOf(l) && r.push(l)
+                                      : 2 === o
+                                        ? ((t = { key: l, value: "" }),
+                                          void 0 === n.find((e) => e.key === t?.key) && n.push(t))
                                         : t?.value === ""
-                                          ? (t.value = u)
-                                          : (A(void 0 !== t, "Expected keyword to be defined"), (t.value += "-" + u)),
-                                  (a += s + 1));
+                                          ? (t.value = l)
+                                          : (C(void 0 !== t, "Expected keyword to be defined"), (t.value += "-" + l)),
+                                  (a += o + 1));
                           }
-                          return { attributes: n, keywords: r };
-                      })(s.extension).keywords
+                          return { attributes: r, keywords: n };
+                      })(o.extension).keywords
                     : [];
                 let f = [];
-                for (let e of r) {
+                for (let e of n) {
                     let t,
-                        r = l?.[e] ?? [];
-                    A(Array.isArray(r), `keyLocaleData for ${e} must be an array`);
-                    let i = r[0];
-                    A(void 0 === i || "string" == typeof i, "value must be a string or undefined");
-                    let a = o.find((t) => t.key === e);
+                        n = c?.[e] ?? [];
+                    C(Array.isArray(n), `keyLocaleData for ${e} must be an array`);
+                    let i = n[0];
+                    C(void 0 === i || "string" == typeof i, "value must be a string or undefined");
+                    let a = s.find((t) => t.key === e);
                     if (a) {
-                        let n = a.value;
-                        "" !== n
-                            ? r.indexOf(n) > -1 && (t = { key: e, value: (i = n) })
-                            : r.indexOf("true") > -1 && (t = { key: e, value: (i = "true") });
+                        let r = a.value;
+                        "" !== r
+                            ? n.indexOf(r) > -1 && (t = { key: e, value: (i = r) })
+                            : n.indexOf("true") > -1 && (t = { key: e, value: (i = "true") });
                     }
-                    let s = n[e];
-                    (A(null == s || "string" == typeof s, "optionsValue must be a string or undefined"),
-                        "string" == typeof s &&
+                    let o = r[e];
+                    (C(null == o || "string" == typeof o, "optionsValue must be a string or undefined"),
+                        "string" == typeof o &&
                             "" ===
-                                (s = (function (e, t) {
-                                    let n = t.toLowerCase();
-                                    return (A(void 0 !== e, "ukey must be defined"), n);
-                                })(e.toLowerCase(), s)) &&
-                            (s = "true"),
-                        s !== i && r.indexOf(s) > -1 && ((i = s), (t = void 0)),
+                                (o = (function (e, t) {
+                                    let r = t.toLowerCase();
+                                    return (C(void 0 !== e, "ukey must be defined"), r);
+                                })(e.toLowerCase(), o)) &&
+                            (o = "true"),
+                        o !== i && n.indexOf(o) > -1 && ((i = o), (t = void 0)),
                         t && f.push(t),
-                        (c[e] = i));
+                        (d[e] = i));
                 }
                 return (
                     f.length > 0 &&
-                        (d = (function (e, t, n) {
-                            A(-1 === e.indexOf("-u-"), "Expected locale to not have a Unicode locale extension");
-                            let r = "-u";
-                            for (let e of t) r += `-${e}`;
-                            for (let e of n) {
-                                let { key: t, value: n } = e;
-                                ((r += `-${t}`), "" !== n && (r += `-${n}`));
+                        (u = (function (e, t, r) {
+                            C(-1 === e.indexOf("-u-"), "Expected locale to not have a Unicode locale extension");
+                            let n = "-u";
+                            for (let e of t) n += `-${e}`;
+                            for (let e of r) {
+                                let { key: t, value: r } = e;
+                                ((n += `-${t}`), "" !== r && (n += `-${r}`));
                             }
-                            if ("-u" === r) return R(e);
+                            if ("-u" === n) return R(e);
                             let i = e.indexOf("-x-");
-                            return R(-1 === i ? e + r : e.slice(0, i) + r + e.slice(i));
-                        })(d, [], f)),
-                    (c.locale = d),
-                    c
+                            return R(-1 === i ? e + n : e.slice(0, i) + n + e.slice(i));
+                        })(u, [], f)),
+                    (d.locale = u),
+                    d
                 );
-            })(d, n, r, ["nu"], u, U.getDefaultLocale),
-            c = l.locale,
-            f = D(this);
-        ((f.initializedDurationFormat = !0), (f.locale = c), (f.numberingSystem = l.nu));
-        let h = v(a, "style", "string", ["long", "short", "narrow", "digital"], "short");
-        ((f.style = h), (f.dataLocale = l.dataLocale));
+            })(u, r, n, ["nu"], l, W.getDefaultLocale),
+            d = c.locale,
+            f = L(this);
+        ((f.initializedDurationFormat = !0), (f.locale = d), (f.numberingSystem = c.nu));
+        let h = b(a, "style", "string", ["long", "short", "narrow", "digital"], "short");
+        ((f.style = h), (f.dataLocale = c.dataLocale));
         let p = "";
-        (G.forEach((e) => {
-            let { styleSlot: t, displaySlot: n, unit: r, values: i, digitalDefault: s } = e,
-                o = (function (e, t, n, r, i, a) {
-                    let s = v(t, e, "string", r, void 0),
-                        o = "always";
-                    void 0 === s &&
-                        ("digital" === n
-                            ? ("hours" !== e && "minutes" !== e && "seconds" !== e && (o = "auto"), (s = i))
-                            : ((o = "auto"), (s = "numeric" === a || "2-digit" === a ? "numeric" : n)));
-                    let u = v(t, `${e}Display`, "string", ["always", "auto"], o);
+        ($.forEach((e) => {
+            let { styleSlot: t, displaySlot: r, unit: n, values: i, digitalDefault: o } = e,
+                s = (function (e, t, r, n, i, a) {
+                    let o = b(t, e, "string", n, void 0),
+                        s = "always";
+                    void 0 === o &&
+                        ("digital" === r
+                            ? ("hours" !== e && "minutes" !== e && "seconds" !== e && (s = "auto"), (o = i))
+                            : ((s = "auto"), (o = "numeric" === a || "2-digit" === a ? "numeric" : r)));
+                    let l = b(t, `${e}Display`, "string", ["always", "auto"], s);
                     if ("numeric" === a || "2-digit" === a) {
-                        if ("numeric" !== s && "2-digit" !== s)
+                        if ("numeric" !== o && "2-digit" !== o)
                             throw RangeError("Can't mix numeric and non-numeric styles");
                         if (
-                            (("minutes" === e || "seconds" === e) && (s = "2-digit"),
-                            "numeric" === s &&
-                                "always" === u &&
+                            (("minutes" === e || "seconds" === e) && (o = "2-digit"),
+                            "numeric" === o &&
+                                "always" === l &&
                                 ("milliseconds" === e || "microseconds" === e || "nanoseconds" === e))
                         )
                             throw RangeError(
                                 "Can't display milliseconds, microseconds, or nanoseconds in numeric format",
                             );
                     }
-                    return { style: s, display: u };
-                })(r, a, h, i, s, p);
-            ((f[t] = o.style),
-                (f[n] = o.display),
-                ("hours" === r || "minutes" === r || "seconds" === r || "milliseconds" === r || "microseconds" === r) &&
-                    (p = o.style));
+                    return { style: o, display: l };
+                })(n, a, h, i, o, p);
+            ((f[t] = s.style),
+                (f[r] = s.display),
+                ("hours" === n || "minutes" === n || "seconds" === n || "milliseconds" === n || "microseconds" === n) &&
+                    (p = s.style));
         }),
-            (f.fractionalDigits = (function (e, t, n) {
-                var r = e[t];
-                if (void 0 === r) return n;
-                let i = Number(r);
+            (f.fractionalDigits = (function (e, t, r) {
+                var n = e[t];
+                if (void 0 === n) return r;
+                let i = Number(n);
                 if (isNaN(i) || i < 0 || i > 9) throw RangeError(`${i} is outside of range [0, 9]`);
                 return Math.floor(i);
             })(a, "fractionalDigits", void 0)));
@@ -3199,60 +3199,60 @@ class U {
         if (
             "object" != typeof this ||
             !(function (e, t) {
-                if (!g(e)) return !1;
+                if (!v(e)) return !1;
                 if ("object" != typeof t) return !1;
-                let n = e.prototype;
-                if ("object" != typeof n)
+                let r = e.prototype;
+                if ("object" != typeof r)
                     throw TypeError("OrdinaryHasInstance called on an object with an invalid prototype property.");
-                return Object.prototype.isPrototypeOf.call(n, t);
-            })(U, this)
+                return Object.prototype.isPrototypeOf.call(r, t);
+            })(W, this)
         )
             throw TypeError("Method Intl.DurationFormat.prototype.resolvedOptions called on incompatible receiver");
-        let e = D(this),
+        let e = L(this),
             t = {};
-        for (let n of N) {
-            let r = e[n];
-            ("fractionalDigits" === n ? void 0 !== r && (r = Number(r)) : p(void 0 !== r, `Missing internal slot ${n}`),
-                (t[n] = r));
+        for (let r of U) {
+            let n = e[r];
+            ("fractionalDigits" === r ? void 0 !== n && (n = Number(n)) : p(void 0 !== n, `Missing internal slot ${r}`),
+                (t[r] = n));
         }
         return t;
     }
     formatToParts(e) {
-        if (void 0 === D(this).initializedDurationFormat) throw TypeError("Error uninitialized locale");
-        let t = z(this, L(e)),
-            n = [];
-        for (let { type: e, unit: r, value: i } of t) {
+        if (void 0 === L(this).initializedDurationFormat) throw TypeError("Error uninitialized locale");
+        let t = N(this, j(e)),
+            r = [];
+        for (let { type: e, unit: n, value: i } of t) {
             let t = { type: e, value: i };
-            (r && (t.unit = r), n.push(t));
+            (n && (t.unit = n), r.push(t));
         }
-        return n;
+        return r;
     }
     format(e) {
-        if (void 0 === D(this).initializedDurationFormat) throw TypeError("Error uninitialized locale");
-        let t = z(this, L(e)),
-            n = "";
-        for (let { value: e } of t) n += e;
-        return n;
+        if (void 0 === L(this).initializedDurationFormat) throw TypeError("Error uninitialized locale");
+        let t = N(this, j(e)),
+            r = "";
+        for (let { value: e } of t) r += e;
+        return r;
     }
     static supportedLocalesOf(e, t) {
-        return (function (e, t, n) {
-            void 0 !== n && v((n = y(n)), "localeMatcher", "string", ["lookup", "best fit"], "best fit");
-            var r = Array.from(e);
+        return (function (e, t, r) {
+            void 0 !== r && b((r = y(r)), "localeMatcher", "string", ["lookup", "best fit"], "best fit");
+            var n = Array.from(e);
             let i = [];
             for (let e of t) {
-                let t = w(r, e.replace(k, ""));
+                let t = w(n, e.replace(T, ""));
                 t && i.push(t);
             }
             return i;
-        })(U.availableLocales, i(e), t);
+        })(W.availableLocales, i(e), t);
     }
     static __defaultLocale = "en";
     static availableLocales = new Set();
     static localeData = Object.keys(B).reduce((e, t) => {
-        U.availableLocales.add(t);
-        let n = B[t].nu;
-        return ((e[t] = { nu: n, digitalFormat: B[t].separator || n.reduce((e, t) => ((e[t] = ":"), e), {}) }), e);
+        W.availableLocales.add(t);
+        let r = B[t].nu;
+        return ((e[t] = { nu: r, digitalFormat: B[t].separator || r.reduce((e, t) => ((e[t] = ":"), e), {}) }), e);
     }, {});
-    static getDefaultLocale = () => U.__defaultLocale;
+    static getDefaultLocale = () => W.__defaultLocale;
     static polyfilled = !0;
 }

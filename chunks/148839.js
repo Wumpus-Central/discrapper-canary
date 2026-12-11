@@ -1,17 +1,17 @@
-var n = t(582128);
-t.d(
-    e,
+var i = n(582128);
+n.d(
+    t,
     {},
     {
-        A: function (r) {
-            let e = n.useRef(r);
+        A: function (e) {
+            let t = i.useRef(e);
             return (
-                n.useInsertionEffect(() => {
-                    e.current = r;
+                i.useInsertionEffect(() => {
+                    t.current = e;
                 }),
-                n.useCallback(function () {
-                    for (var r = arguments.length, t = Array(r), n = 0; n < r; n++) t[n] = arguments[n];
-                    return e.current(...t);
+                i.useCallback(function () {
+                    for (var e = arguments.length, n = Array(e), i = 0; i < e; i++) n[i] = arguments[i];
+                    return t.current(...n);
                 }, [])
             );
         },

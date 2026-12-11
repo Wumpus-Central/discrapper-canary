@@ -1,7 +1,7 @@
 var r = n(477900),
     o = n(582128),
-    a = n(234103),
-    l = n(866665),
+    l = n(234103),
+    a = n(866665),
     i = n(408278),
     s = n(972213),
     d = n(95362),
@@ -20,11 +20,11 @@ n.d(
                 C = (0, c.YY)(t).data,
                 h = C?.conjureProjectId != null ? C : null,
                 { creator: L, isSettled: E } = (0, u.A)(h, n, !0),
-                I = (0, m.A)(t, j),
-                H = "ready" === I.type && I.canRemix ? I.project : null,
-                k = o.useMemo(() => ({ project: H, ticket: j }), [H, j]),
-                R = g.intl.string(g.t.cpT0Cq);
-            return (0, r.jsx)(a.d, {
+                A = (0, m.A)(t, j),
+                I = "ready" === A.type && A.canRemix ? A.project : null,
+                H = o.useMemo(() => ({ project: I, ticket: j }), [I, j]),
+                b = g.intl.string(g.t.cpT0Cq);
+            return (0, r.jsx)(l.d, {
                 transitionState: f,
                 onClose: x,
                 size: "sm",
@@ -34,13 +34,13 @@ n.d(
                     children: [
                         (0, r.jsx)("div", {
                             className: p.V,
-                            children: (0, r.jsx)(l.m, {
-                                text: R,
+                            children: (0, r.jsx)(a.m, {
+                                text: b,
                                 children: (0, r.jsx)(i.K, {
                                     icon: s.XLargeIcon,
                                     size: "sm",
                                     variant: "overlay-secondary",
-                                    "aria-label": R,
+                                    "aria-label": b,
                                     onClick: x,
                                 }),
                             }),
@@ -55,7 +55,7 @@ n.d(
                                       editProject: null,
                                       showFooter: !(E && null == L),
                                       guildId: n,
-                                      linkRemix: k,
+                                      linkRemix: H,
                                       inModal: !0,
                                       onClose: x,
                                   }),

@@ -455,7 +455,7 @@ function Q(e) {
         return _.id;
     })(e);
 }
-let J = {
+let Z = {
         [v.he.GIROPAY]: {
             confirmationType: "stripe_redirect_confirmation",
             constructStripeConfirmPaymentHandler: (e) => {
@@ -515,7 +515,7 @@ let J = {
             },
         },
     },
-    Z = {
+    J = {
         [v.he.SEPA_DEBIT]: {
             confirmationType: "stripe_direct_confirmation",
             constructStripeConfirmPaymentHandler: (e) => {
@@ -553,9 +553,9 @@ class et extends ee {
     constructor(e, t) {
         var n;
         if (null == e) throw y("payment_confirmation", "Payment source cannot be null on a redirect.");
-        if ((super(e, t), (n = this.paymentSourceType), N.CmT.has(n) && n in J))
-            this.handlerRegistry = J[this.paymentSourceType];
-        else if (this.paymentSourceType in Z) this.handlerRegistry = Z[this.paymentSourceType];
+        if ((super(e, t), (n = this.paymentSourceType), N.CmT.has(n) && n in Z))
+            this.handlerRegistry = Z[this.paymentSourceType];
+        else if (this.paymentSourceType in J) this.handlerRegistry = J[this.paymentSourceType];
         else
             throw y(
                 "payment_confirmation",

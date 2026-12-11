@@ -19,7 +19,7 @@ r.d(
                 c = (0, a.o)((r = i.A) && r.__esModule ? r.default : r, "@react-aria/grid"),
                 d = t.selectionManager.rawSelection,
                 f = (0, s.useRef)(d),
-                p = (0, s.useCallback)(() => {
+                h = (0, s.useCallback)(() => {
                     if (!t.selectionManager.isFocused || d === f.current) {
                         f.current = d;
                         return;
@@ -63,9 +63,9 @@ r.d(
                     c,
                 ]);
             (0, o.w)(() => {
-                if (t.selectionManager.isFocused) p();
+                if (t.selectionManager.isFocused) h();
                 else {
-                    let e = requestAnimationFrame(p);
+                    let e = requestAnimationFrame(h);
                     return () => cancelAnimationFrame(e);
                 }
             }, [d, t.selectionManager.isFocused]);

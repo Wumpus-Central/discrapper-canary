@@ -8,7 +8,7 @@ n.d(t, {
     FB: () => et,
     TG: () => e1,
     pd: () => tr,
-    i_: () => eL,
+    i_: () => ey,
     XE: () => e4,
     ON: () => eF,
     Ff: () => Z,
@@ -56,7 +56,7 @@ n.d(t, {
     bi: () => ec,
     Hp: () => eo,
     fY: () => ed,
-    lj: () => ey,
+    lj: () => eL,
     HF: () => eb,
     TU: () => eg,
     k4: () => es,
@@ -127,8 +127,8 @@ var i,
     C,
     O,
     R = n(536001),
-    L = n(334279),
-    y = n(652215);
+    y = n(334279),
+    L = n(652215);
 n(307731);
 var b = n(146587),
     D = (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"), (i[(i.FRIEND_ANNIVERSARY = 1)] = "FRIEND_ANNIVERSARY"), i),
@@ -403,8 +403,8 @@ let J = Object.freeze({ 3: b.t["t9uG/o"], 1: b.t.FSOz78, 2: b.t.lG6a5x }),
     eC = "1552063020560154694",
     eO = "1204867673024888832",
     eR = "1565485890367913984",
-    eL = [eS, eN, eC, eO, eR],
-    ey = "1215346678383509504",
+    ey = [eS, eN, eC, eO, eR],
+    eL = "1215346678383509504",
     eb = "1215366184820539392",
     eD = "1488790996522238054",
     ev = "1223319122125783040",
@@ -560,14 +560,14 @@ let ej = Object.freeze({
     ez = 0x3200000,
     eX = 0x6400000,
     eq = 262144e3,
-    eQ = { [y.TVA.NONE]: 5, [y.TVA.TIER_1]: 10, [y.TVA.TIER_2]: 15, [y.TVA.TIER_3]: 30 },
+    eQ = { [L.TVA.NONE]: 5, [L.TVA.TIER_1]: 10, [L.TVA.TIER_2]: 15, [L.TVA.TIER_3]: 30 },
     eZ = {
-        [y.TVA.NONE]: eQ[y.TVA.NONE],
-        [y.TVA.TIER_1]: eQ[y.TVA.NONE] + eQ[y.TVA.TIER_1],
-        [y.TVA.TIER_2]: eQ[y.TVA.NONE] + eQ[y.TVA.TIER_1] + eQ[y.TVA.TIER_2],
-        [y.TVA.TIER_3]: eQ[y.TVA.NONE] + eQ[y.TVA.TIER_1] + eQ[y.TVA.TIER_2] + eQ[y.TVA.TIER_3],
+        [L.TVA.NONE]: eQ[L.TVA.NONE],
+        [L.TVA.TIER_1]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1],
+        [L.TVA.TIER_2]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1] + eQ[L.TVA.TIER_2],
+        [L.TVA.TIER_3]: eQ[L.TVA.NONE] + eQ[L.TVA.TIER_1] + eQ[L.TVA.TIER_2] + eQ[L.TVA.TIER_3],
     },
-    eJ = { [y.TVA.NONE]: 8, [y.TVA.TIER_1]: 24, [y.TVA.TIER_2]: 36, [y.TVA.TIER_3]: 48 };
+    eJ = { [L.TVA.NONE]: 8, [L.TVA.TIER_1]: 24, [L.TVA.TIER_2]: 36, [L.TVA.TIER_3]: 48 };
 var e0 =
     (((E = {})[(E.EMOJI = 1)] = "EMOJI"),
     (E[(E.AUDIO = 2)] = "AUDIO"),
@@ -582,38 +582,38 @@ var e0 =
     (E[(E.SOUNDBOARD = 13)] = "SOUNDBOARD"),
     E);
 let e1 = Object.freeze({
-        [y.TVA.NONE]: {
+        [L.TVA.NONE]: {
             features: [],
             limits: {
                 emoji: 50,
                 bitrate: 96e3,
-                fileSize: y.TbF,
+                fileSize: L.TbF,
                 screenShareQualityFramerate: 30,
                 screenShareQualityResolution: "720p",
-                soundboardSounds: eJ[y.TVA.NONE],
-                stickers: eZ[y.TVA.NONE],
+                soundboardSounds: eJ[L.TVA.NONE],
+                stickers: eZ[L.TVA.NONE],
                 stageVideoUsers: 50,
             },
         },
-        [y.TVA.TIER_1]: {
-            features: [y.GuildFeatures.INVITE_SPLASH, y.GuildFeatures.ANIMATED_ICON],
+        [L.TVA.TIER_1]: {
+            features: [L.GuildFeatures.INVITE_SPLASH, L.GuildFeatures.ANIMATED_ICON],
             limits: {
                 emoji: 100,
                 bitrate: 128e3,
-                fileSize: y.TbF,
+                fileSize: L.TbF,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "720p",
-                soundboardSounds: eJ[y.TVA.TIER_1],
-                stickers: eZ[y.TVA.TIER_1],
+                soundboardSounds: eJ[L.TVA.TIER_1],
+                stickers: eZ[L.TVA.TIER_1],
                 stageVideoUsers: 50,
             },
         },
-        [y.TVA.TIER_2]: {
+        [L.TVA.TIER_2]: {
             features: [
-                y.GuildFeatures.INVITE_SPLASH,
-                y.GuildFeatures.ANIMATED_ICON,
-                y.GuildFeatures.BANNER,
-                y.GuildFeatures.ROLE_ICONS,
+                L.GuildFeatures.INVITE_SPLASH,
+                L.GuildFeatures.ANIMATED_ICON,
+                L.GuildFeatures.BANNER,
+                L.GuildFeatures.ROLE_ICONS,
             ],
             limits: {
                 emoji: 150,
@@ -621,19 +621,19 @@ let e1 = Object.freeze({
                 fileSize: 0x3200000,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "1080p",
-                soundboardSounds: eJ[y.TVA.TIER_2],
-                stickers: eZ[y.TVA.TIER_2],
+                soundboardSounds: eJ[L.TVA.TIER_2],
+                stickers: eZ[L.TVA.TIER_2],
                 stageVideoUsers: 150,
             },
         },
-        [y.TVA.TIER_3]: {
+        [L.TVA.TIER_3]: {
             features: [
-                y.GuildFeatures.INVITE_SPLASH,
-                y.GuildFeatures.ANIMATED_ICON,
-                y.GuildFeatures.BANNER,
-                y.GuildFeatures.ANIMATED_BANNER,
-                y.GuildFeatures.VANITY_URL,
-                y.GuildFeatures.ROLE_ICONS,
+                L.GuildFeatures.INVITE_SPLASH,
+                L.GuildFeatures.ANIMATED_ICON,
+                L.GuildFeatures.BANNER,
+                L.GuildFeatures.ANIMATED_BANNER,
+                L.GuildFeatures.VANITY_URL,
+                L.GuildFeatures.ROLE_ICONS,
             ],
             limits: {
                 emoji: 250,
@@ -641,8 +641,8 @@ let e1 = Object.freeze({
                 fileSize: 0x6400000,
                 screenShareQualityFramerate: 60,
                 screenShareQualityResolution: "1080p",
-                soundboardSounds: eJ[y.TVA.TIER_3],
-                stickers: eZ[y.TVA.TIER_3],
+                soundboardSounds: eJ[L.TVA.TIER_3],
+                stickers: eZ[L.TVA.TIER_3],
                 stageVideoUsers: 300,
             },
         },
@@ -827,7 +827,7 @@ var t_ =
         C),
     tE = (((O = {})[(O.HOUR = 1)] = "HOUR"), (O[(O.DAY = 2)] = "DAY"), O);
 let tA = {
-    [L.j.PREMIUM_TIER_2_1_HOUR]: [1, 1],
-    [L.j.PREMIUM_TIER_2_1_DAY]: [2, 1],
-    [L.j.PREMIUM_TIER_2_3_DAY]: [2, 3],
+    [y.j.PREMIUM_TIER_2_1_HOUR]: [1, 1],
+    [y.j.PREMIUM_TIER_2_1_DAY]: [2, 1],
+    [y.j.PREMIUM_TIER_2_3_DAY]: [2, 3],
 };

@@ -1,5 +1,6 @@
 var n = r(72290);
 !(function (e) {
+    "use strict";
     if (!e.setImmediate) {
         var t,
             r,
@@ -15,7 +16,7 @@ var n = r(72290);
             "[object process]" === {}.toString.call(e.process)
                 ? (o = function (e) {
                       n.nextTick(function () {
-                          p(e);
+                          h(e);
                       });
                   })
                 : (function () {
@@ -37,7 +38,7 @@ var n = r(72290);
                         r.source === e &&
                             "string" == typeof r.data &&
                             0 === r.data.indexOf(t) &&
-                            p(+r.data.slice(t.length));
+                            h(+r.data.slice(t.length));
                     }),
                     e.addEventListener ? e.addEventListener("message", r, !1) : e.attachEvent("onmessage", r),
                     (o = function (r) {
@@ -45,7 +46,7 @@ var n = r(72290);
                     }))
                   : e.MessageChannel
                     ? (((i = new MessageChannel()).port1.onmessage = function (e) {
-                          p(e.data);
+                          h(e.data);
                       }),
                       (o = function (e) {
                           i.port2.postMessage(e);
@@ -55,12 +56,12 @@ var n = r(72290);
                         (o = function (e) {
                             var t = c.createElement("script");
                             ((t.onreadystatechange = function () {
-                                (p(e), (t.onreadystatechange = null), a.removeChild(t), (t = null));
+                                (h(e), (t.onreadystatechange = null), a.removeChild(t), (t = null));
                             }),
                                 a.appendChild(t));
                         }))
                       : (o = function (e) {
-                            setTimeout(p, 0, e);
+                            setTimeout(h, 0, e);
                         }),
             (d.setImmediate = function (e) {
                 "function" != typeof e && (e = Function("" + e));
@@ -73,8 +74,8 @@ var n = r(72290);
     function f(e) {
         delete l[e];
     }
-    function p(e) {
-        if (u) setTimeout(p, 0, e);
+    function h(e) {
+        if (u) setTimeout(h, 0, e);
         else {
             var t = l[e];
             if (t) {

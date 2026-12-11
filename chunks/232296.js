@@ -14,8 +14,8 @@ var l = n(164636),
     g = n(579970),
     p = n(500770),
     A = n(571654),
-    x = n(339808),
-    f = n(731423);
+    f = n(339808),
+    x = n(731423);
 function I(e) {
     let {
             guildProductListing: t,
@@ -37,7 +37,7 @@ function I(e) {
         M = (0, m.BB)(S),
         { shouldHideGuildPurchaseEntryPoints: P } = (0, o.MH)(I),
         O = (0, A.X)(t),
-        D = (0, f.A)({ guildId: I, guildProductListingId: t.id, sourceAnalyticsLocations: E });
+        D = (0, x.A)({ guildId: I, guildProductListingId: t.id, sourceAnalyticsLocations: E });
     if (null == S || P) return null;
     function G() {
         var e;
@@ -55,7 +55,7 @@ function I(e) {
             })
         );
     }
-    let U = (0, i.jsx)(x.i, {
+    let U = (0, i.jsx)(f.i, {
         product: t,
         guildId: I,
         showEditProduct: M,

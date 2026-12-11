@@ -1,9 +1,9 @@
 var r = n(149110),
-    a = n(582128),
-    o = n(333007),
-    i = "u" > typeof document ? a.useLayoutEffect : function () {};
+    i = n(582128),
+    a = n(333007),
+    o = "u" > typeof document ? i.useLayoutEffect : function () {};
 function u(e, t) {
-    let n, r, a;
+    let n, r, i;
     if (e === t) return !0;
     if (typeof e != typeof t) return !1;
     if ("function" == typeof e && e.toString() === t.toString()) return !0;
@@ -13,27 +13,27 @@ function u(e, t) {
             for (r = n; 0 != r--;) if (!u(e[r], t[r])) return !1;
             return !0;
         }
-        if ((n = (a = Object.keys(e)).length) !== Object.keys(t).length) return !1;
-        for (r = n; 0 != r--;) if (!{}.hasOwnProperty.call(t, a[r])) return !1;
+        if ((n = (i = Object.keys(e)).length) !== Object.keys(t).length) return !1;
+        for (r = n; 0 != r--;) if (!{}.hasOwnProperty.call(t, i[r])) return !1;
         for (r = n; 0 != r--;) {
-            let n = a[r];
+            let n = i[r];
             if (("_owner" !== n || !e.$$typeof) && !u(e[n], t[n])) return !1;
         }
         return !0;
     }
     return e != e && t != t;
 }
-function l(e) {
+function s(e) {
     return "u" < typeof window ? 1 : (e.ownerDocument.defaultView || window).devicePixelRatio || 1;
 }
-function s(e, t) {
-    let n = l(e);
+function l(e, t) {
+    let n = s(e);
     return Math.round(t * n) / n;
 }
 function c(e) {
-    let t = a.useRef(e);
+    let t = i.useRef(e);
     return (
-        i(() => {
+        o(() => {
             t.current = e;
         }),
         t
@@ -58,81 +58,81 @@ n.d(
                     middleware: f = [],
                     platform: d,
                     elements: { reference: h, floating: p } = {},
-                    transform: y = !0,
-                    whileElementsMounted: m,
+                    transform: m = !0,
+                    whileElementsMounted: y,
                     open: v,
                 } = e,
-                [g, b] = a.useState({ x: 0, y: 0, strategy: n, placement: t, middlewareData: {}, isPositioned: !1 }),
-                [w, _] = a.useState(f);
-            u(w, f) || _(f);
-            let [k, x] = a.useState(null),
-                [S, O] = a.useState(null),
-                E = a.useCallback((e) => {
-                    e !== A.current && ((A.current = e), x(e));
+                [g, b] = i.useState({ x: 0, y: 0, strategy: n, placement: t, middlewareData: {}, isPositioned: !1 }),
+                [_, w] = i.useState(f);
+            u(_, f) || w(f);
+            let [k, x] = i.useState(null),
+                [S, O] = i.useState(null),
+                E = i.useCallback((e) => {
+                    e !== C.current && ((C.current = e), x(e));
                 }, []),
-                T = a.useCallback((e) => {
-                    e !== M.current && ((M.current = e), O(e));
+                T = i.useCallback((e) => {
+                    e !== R.current && ((R.current = e), O(e));
                 }, []),
-                C = h || k,
-                R = p || S,
-                A = a.useRef(null),
-                M = a.useRef(null),
-                P = a.useRef(g),
-                D = null != m,
-                j = c(m),
-                N = c(d),
-                L = c(v),
-                z = a.useCallback(() => {
-                    if (!A.current || !M.current) return;
-                    let e = { placement: t, strategy: n, middleware: w };
-                    (N.current && (e.platform = N.current),
-                        (0, r.rD)(A.current, M.current, e).then((e) => {
-                            let t = { ...e, isPositioned: !1 !== L.current };
-                            U.current &&
-                                !u(P.current, t) &&
-                                ((P.current = t),
-                                o.flushSync(() => {
+                A = h || k,
+                P = p || S,
+                C = i.useRef(null),
+                R = i.useRef(null),
+                j = i.useRef(g),
+                D = null != y,
+                M = c(y),
+                z = c(d),
+                N = c(v),
+                L = i.useCallback(() => {
+                    if (!C.current || !R.current) return;
+                    let e = { placement: t, strategy: n, middleware: _ };
+                    (z.current && (e.platform = z.current),
+                        (0, r.rD)(C.current, R.current, e).then((e) => {
+                            let t = { ...e, isPositioned: !1 !== N.current };
+                            I.current &&
+                                !u(j.current, t) &&
+                                ((j.current = t),
+                                a.flushSync(() => {
                                     b(t);
                                 }));
                         }));
-                }, [w, t, n, N, L]);
-            i(() => {
+                }, [_, t, n, z, N]);
+            o(() => {
                 !1 === v &&
-                    P.current.isPositioned &&
-                    ((P.current.isPositioned = !1), b((e) => ({ ...e, isPositioned: !1 })));
+                    j.current.isPositioned &&
+                    ((j.current.isPositioned = !1), b((e) => ({ ...e, isPositioned: !1 })));
             }, [v]);
-            let U = a.useRef(!1);
-            (i(
+            let I = i.useRef(!1);
+            (o(
                 () => (
-                    (U.current = !0),
+                    (I.current = !0),
                     () => {
-                        U.current = !1;
+                        I.current = !1;
                     }
                 ),
                 [],
             ),
-                i(() => {
-                    if ((C && (A.current = C), R && (M.current = R), C && R)) {
-                        if (j.current) return j.current(C, R, z);
-                        z();
+                o(() => {
+                    if ((A && (C.current = A), P && (R.current = P), A && P)) {
+                        if (M.current) return M.current(A, P, L);
+                        L();
                     }
-                }, [C, R, z, j, D]));
-            let I = a.useMemo(() => ({ reference: A, floating: M, setReference: E, setFloating: T }), [E, T]),
-                Y = a.useMemo(() => ({ reference: C, floating: R }), [C, R]),
-                F = a.useMemo(() => {
+                }, [A, P, L, M, D]));
+            let U = i.useMemo(() => ({ reference: C, floating: R, setReference: E, setFloating: T }), [E, T]),
+                F = i.useMemo(() => ({ reference: A, floating: P }), [A, P]),
+                Y = i.useMemo(() => {
                     let e = { position: n, left: 0, top: 0 };
-                    if (!Y.floating) return e;
-                    let t = s(Y.floating, g.x),
-                        r = s(Y.floating, g.y);
-                    return y
+                    if (!F.floating) return e;
+                    let t = l(F.floating, g.x),
+                        r = l(F.floating, g.y);
+                    return m
                         ? {
                               ...e,
                               transform: "translate(" + t + "px, " + r + "px)",
-                              ...(l(Y.floating) >= 1.5 && { willChange: "transform" }),
+                              ...(s(F.floating) >= 1.5 && { willChange: "transform" }),
                           }
                         : { position: n, left: t, top: r };
-                }, [n, y, Y.floating, g.x, g.y]);
-            return a.useMemo(() => ({ ...g, update: z, refs: I, elements: Y, floatingStyles: F }), [g, z, I, Y, F]);
+                }, [n, m, F.floating, g.x, g.y]);
+            return i.useMemo(() => ({ ...g, update: L, refs: U, elements: F, floatingStyles: Y }), [g, L, U, F, Y]);
         },
     },
 );

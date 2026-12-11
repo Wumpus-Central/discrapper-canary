@@ -502,7 +502,7 @@ n.d(
                 } = e,
                 { analyticsLocations: C } = (0, d.Ay)(o.A.NOTIFICATION_CENTER),
                 [O, R] = r.useState(!1),
-                [L, y] = [
+                [y, L] = [
                     (0, a.bG)([A.A], () => A.A.settings.inbox?.currentTab ?? s.Y2.UNREADS),
                     r.useCallback((e) => {
                         E.wc.updateAsync(
@@ -526,15 +526,15 @@ n.d(
                             E.Sb.INFREQUENT_USER_ACTION,
                         );
                     }, [])),
-                    { showTutorial: !t && L === s.Y2.UNREADS, setSeenTutorial: n }),
+                    { showTutorial: !t && y === s.Y2.UNREADS, setSeenTutorial: n }),
                 v = r.useCallback(() => {
                     (R(!1), O && u?.());
                 }, [u, O]),
                 P = r.useCallback(
                     (e) => {
-                        (R(!O), null != e && "number" == typeof e && y(e), O ? u?.() : c?.());
+                        (R(!O), null != e && "number" == typeof e && L(e), O ? u?.() : c?.());
                     },
-                    [u, c, O, y],
+                    [u, c, O, L],
                 );
             r.useEffect(
                 () => (
@@ -547,7 +547,7 @@ n.d(
             );
             let M = (0, a.bG)([_.A], () => _.A.hasOverdueReminder(), []);
             r.useEffect(() => {
-                (L === s.Y2.GAME_INVITES || L === s.Y2.FOR_YOU) && y(s.Y2.UNREADS);
+                (y === s.Y2.GAME_INVITES || y === s.Y2.FOR_YOU) && L(s.Y2.UNREADS);
             });
             let U = r.useCallback(
                 (e) => {
@@ -568,8 +568,8 @@ n.d(
                     renderPopout: function () {
                         return (0, i.jsx)(I, {
                             dialogClassName: N,
-                            tab: L,
-                            setTab: y,
+                            tab: y,
+                            setTab: L,
                             closePopout: v,
                             handleMentionsJump: U,
                             showTutorial: b,

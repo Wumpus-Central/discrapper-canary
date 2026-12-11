@@ -427,7 +427,7 @@ class Q extends R.EventEmitter {
         );
     }
 }
-var J =
+var Z =
     (((r = {}).Stream = "stream"),
     (r.Video = "video"),
     (r.Mute = "mute"),
@@ -438,7 +438,7 @@ var J =
     (r.VideoPermission = "video-permission"),
     (r.AddVideoTrack = "add-video-track"),
     r);
-class Z extends p.A {
+class J extends p.A {
     audio;
     video = new Q();
     desktop = null;
@@ -769,18 +769,18 @@ class e_ extends S.A {
     audioContext;
     constructor(e) {
         (super(e.context, e.userId),
-            (this.input = new Z(e.audioContext)),
+            (this.input = new J(e.audioContext)),
             e.audioContext.addEventListener("statechange", this.handleAudioContextStateChange),
             (this.audioContext = e.audioContext),
-            this.input.on(J.AudioPermission, this.handleAudioPermission),
-            this.input.on(J.VideoPermission, this.handleVideoPermission),
-            this.input.on(J.Video, this.handleVideo),
-            this.input.on(J.Mute, (e) => this.emit(W.y.Mute, e)),
-            this.input.on(J.Stream, this.handleStream),
-            this.input.on(J.DesktopSourceEnd, this.handleDesktopSourceEnd),
-            this.input.on(J.Speaking, this.handleInputSpeaking),
-            this.input.on(J.AddVideoTrack, this.handleAddVideoTrack),
-            this.input.on(J.Video, this.handleAddVideoTrack),
+            this.input.on(Z.AudioPermission, this.handleAudioPermission),
+            this.input.on(Z.VideoPermission, this.handleVideoPermission),
+            this.input.on(Z.Video, this.handleVideo),
+            this.input.on(Z.Mute, (e) => this.emit(W.y.Mute, e)),
+            this.input.on(Z.Stream, this.handleStream),
+            this.input.on(Z.DesktopSourceEnd, this.handleDesktopSourceEnd),
+            this.input.on(Z.Speaking, this.handleInputSpeaking),
+            this.input.on(Z.AddVideoTrack, this.handleAddVideoTrack),
+            this.input.on(Z.Video, this.handleAddVideoTrack),
             this.on("newListener", this.handleNewListener),
             this.initializeStreamParameters(e.streamParameters));
     }
@@ -2108,10 +2108,10 @@ function eq(e) {
     return null != e && e > 0 ? e : 720;
 }
 let eQ = A().name?.toLowerCase().includes("firefox");
-function eJ(e, t) {
+function eZ(e, t) {
     (e.sender.replaceTrack(t), (e.direction = null != t ? "sendrecv" : "recvonly"));
 }
-class eZ extends e_ {
+class eJ extends e_ {
     pc;
     sdp = null;
     negotiating = !1;
@@ -2229,14 +2229,14 @@ class eZ extends e_ {
     }
     setStream(e) {
         let t = "closed" === this.iceConnectionState;
-        if (null != e && !t && (eJ(this.audioTransceiver, e.getAudioTracks()[0]), this.videoSupported)) {
+        if (null != e && !t && (eZ(this.audioTransceiver, e.getAudioTracks()[0]), this.videoSupported)) {
             let t = e.getVideoTracks()[0],
                 n = this.context === b.x.STREAM;
             (n &&
                 null != t &&
                 this.experimentFlags.has(b.fd.WEB_STREAMING_MOTION_CONTENT_HINT) &&
                 (t.contentHint = "motion"),
-                eJ(this.videoTransceiver, t),
+                eZ(this.videoTransceiver, t),
                 n &&
                     null != t &&
                     (t !== this.streamVideoTrack &&
@@ -2761,7 +2761,7 @@ class eZ extends e_ {
         (this.input.reset(),
             this.setConnectionState(b.$I.CONNECTED),
             this.on(W.y.Stats, this.handleStats),
-            this.input.on(J.VoiceActivity, this.handleVoiceActivity));
+            this.input.on(Z.VoiceActivity, this.handleVoiceActivity));
     }
     async handleNegotiationNeeded() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
@@ -2915,7 +2915,7 @@ class e1 extends e_ {
                 (this.input.reset(),
                     this.setConnectionState(b.$I.CONNECTED),
                     this.on(W.y.Stats, this.handleStats),
-                    this.input.on(J.VoiceActivity, this.handleVoiceActivity));
+                    this.input.on(Z.VoiceActivity, this.handleVoiceActivity));
             }),
             n.on("connecting", () => this.setConnectionState(b.$I.DTLS_CONNECTING)),
             n.on("checking", () => this.setConnectionState(b.$I.ICE_CHECKING)),
@@ -3361,7 +3361,7 @@ class tr extends p.A {
                 }),
                 (r = `${null != A().name && "" !== A().name ? A().name : "unknown"} ${null != A().version && "" !== A().version ? A().version : "unknown"}`),
                 (a = new T.Vy(`Connection(${i.context})`)),
-                ec.PF ? (a.info(`Using Unified Plan (${r})`), new eZ(i)) : (a.info(`Using Plan B (${r})`), new e1(i)));
+                ec.PF ? (a.info(`Using Unified Plan (${r})`), new eJ(i)) : (a.info(`Using Plan B (${r})`), new e1(i)));
         return (
             (E.streamUserId = c),
             E.setOutputVolume(this.outputVolume),

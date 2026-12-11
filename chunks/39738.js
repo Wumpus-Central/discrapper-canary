@@ -1,18 +1,18 @@
-n.d(t, { X: () => I, q: () => L });
+n.d(t, { X: () => G, q: () => k });
 var i = n(477900),
-    s = n(582128),
-    r = n(855986),
-    a = n(775602),
+    r = n(582128),
+    a = n(855986),
+    s = n(775602),
     l = n(7584),
     o = n(267102),
-    u = n(596344),
+    d = n(596344),
     c = n(520535),
-    d = n(552122);
-let m = (0, n(196765).v)(() => ({ hasFiredFromMessage: new Set() }));
-var h = n(498924),
-    p = n(776310),
+    u = n(552122);
+let _ = (0, n(196765).v)(() => ({ hasFiredFromMessage: new Set() }));
+var E = n(498924),
+    A = n(776310),
     f = n(21161);
-function g(e) {
+function h(e) {
     let t = [];
     return (
         e.forEach((e) => {
@@ -27,9 +27,9 @@ function g(e) {
     );
 }
 n(321073);
-var C = n(652215);
-let y = 1e3 / 60,
-    b = {
+var I = n(652215);
+let p = 1e3 / 60,
+    m = {
         velocity: { type: "static-random", minValue: { x: 8, y: 0 }, maxValue: { x: 50, y: 0 } },
         rotation: {
             type: "linear-random",
@@ -42,49 +42,49 @@ let y = 1e3 / 60,
         dragCoefficient: { type: "static", value: 0.8 },
         opacity: { type: "static-random", minValue: 0.7, maxValue: 0.5 },
     },
-    v = ["#FFFFFF"],
-    x = [n(426560), ...g(["snowflake"])];
-function A(e) {
+    g = ["#FFFFFF"],
+    T = [n(426560), ...h(["snowflake"])];
+function S(e) {
     let { children: t } = e,
-        [n, r] = s.useState(!1),
-        a = (0, o.Us)(),
-        [l, u] = s.useState(null),
-        { confettiCanvas: c } = s.useContext(f.x),
-        d = (0, p.f9)(c, l),
-        m = s.useMemo(() => ({ triggerAnimation: () => r(!0), untriggerAnimation: () => r(!1) }), []),
-        g = s.useCallback(() => {
+        [n, a] = r.useState(!1),
+        s = (0, o.Us)(),
+        [l, d] = r.useState(null),
+        { confettiCanvas: c } = r.useContext(f.x),
+        u = (0, A.f9)(c, l),
+        _ = r.useMemo(() => ({ triggerAnimation: () => a(!0), untriggerAnimation: () => a(!1) }), []),
+        h = r.useCallback(() => {
             let e = c?.getCanvas();
             if (null == e) return;
             let t = e.getBoundingClientRect();
-            d.createConfetti({
-                ...b,
+            u.createConfetti({
+                ...m,
                 position: {
                     type: "static-random",
                     minValue: { x: -t.width / 2, y: -24 },
                     maxValue: { x: t.width, y: -24 },
                 },
             });
-        }, [d, c]);
-    return (s.useEffect(() => {
-        let e = n ? setInterval(g, y) : null;
+        }, [u, c]);
+    return (r.useEffect(() => {
+        let e = n ? setInterval(h, p) : null;
         return () => clearInterval(e);
-    }, [n, g]),
-    a === C.BRT.OVERLAY)
+    }, [n, h]),
+    s === I.BRT.OVERLAY)
         ? t
-        : (0, i.jsxs)(h.w.Provider, {
-              value: m,
-              children: [t, (0, i.jsx)(p.K_, { ref: u, colors: v, sprites: x, spriteWidth: 24, spriteHeight: 24 })],
+        : (0, i.jsxs)(E.w.Provider, {
+              value: _,
+              children: [t, (0, i.jsx)(A.K_, { ref: d, colors: g, sprites: T, spriteWidth: 24, spriteHeight: 24 })],
           });
 }
-var S = n(544048),
-    j = n(513609),
-    N = n(77183),
-    E = n(757959);
-let R = [],
-    w = new Set(["jack_o_lantern", "nose"]),
-    V = { jack_o_lantern: { sprites: g(["chocolate_bar", "lollipop", "candy"]) }, nose: { sprites: g(["foot"]) } },
-    k = { enter: { BEG: 0, END: 22 }, confetti: { BEG: 23, END: 119 }, exit: { BEG: 164, END: 200 } };
-function F() {
+var N = n(544048),
+    C = n(513609),
+    O = n(77183),
+    R = n(757959);
+let y = [],
+    L = new Set(["jack_o_lantern", "nose"]),
+    b = { jack_o_lantern: { sprites: h(["chocolate_bar", "lollipop", "candy"]) }, nose: { sprites: h(["foot"]) } },
+    D = { enter: { BEG: 0, END: 22 }, confetti: { BEG: 23, END: 119 }, exit: { BEG: 164, END: 200 } };
+function v() {
     return n
         .e(698150)
         .then(n.t.bind(n, 633343, 19))
@@ -93,19 +93,19 @@ function F() {
             return t;
         });
 }
-let M = function (e) {
+let P = function (e) {
     let { sprites: t, ref: n } = e,
-        [r, a] = s.useState(null),
-        { confettiCanvas: l } = s.useContext(f.x),
-        o = (0, p.f9)(l, r);
+        [a, s] = r.useState(null),
+        { confettiCanvas: l } = r.useContext(f.x),
+        o = (0, A.f9)(l, a);
     return (
-        s.useImperativeHandle(
+        r.useImperativeHandle(
             n,
             () => ({
                 fireConfetti: (e, t) => {
                     o.createMultipleConfetti(
                         {
-                            ...N.Mw,
+                            ...O.Mw,
                             position: { type: "static", value: { x: e, y: t } },
                             velocity: {
                                 type: "static-random",
@@ -121,13 +121,13 @@ let M = function (e) {
             }),
             [o],
         ),
-        (0, i.jsx)(p.K_, { ref: a, colors: R, sprites: t, spriteWidth: 48, spriteHeight: 48 })
+        (0, i.jsx)(A.K_, { ref: s, colors: y, sprites: t, spriteWidth: 48, spriteHeight: 48 })
     );
 };
-function B(e) {
+function M(e) {
     let { children: t } = e,
-        n = s.useRef({}),
-        [r, a] = s.useState(null),
+        n = r.useRef({}),
+        [a, s] = r.useState(null),
         l = (function (e) {
             if (null == e) return "enter";
             switch (e) {
@@ -138,54 +138,54 @@ function B(e) {
                 case "exit":
                     return "enter";
             }
-        })(r),
-        u = s.useRef(null),
-        [c, d] = s.useState(!1),
-        m = s.useRef("jack_o_lantern"),
-        p = (0, o.Us)(),
-        f = s.useCallback(
+        })(a),
+        d = r.useRef(null),
+        [c, u] = r.useState(!1),
+        _ = r.useRef("jack_o_lantern"),
+        A = (0, o.Us)(),
+        f = r.useCallback(
             (e) => {
                 if (!c) {
                     let t = (function (e) {
                         if (null == e) return null;
-                        for (let t of w) if (null != e.match(RegExp(`:${t}(_tone[1-9])?`))) return t;
+                        for (let t of L) if (null != e.match(RegExp(`:${t}(_tone[1-9])?`))) return t;
                         return null;
                     })(e);
-                    null != t && ((m.current = t), d(!0), a(null));
+                    null != t && ((_.current = t), u(!0), s(null));
                 }
             },
             [c],
         ),
-        g = s.useMemo(() => ({ triggerAnimation: f, untriggerAnimation: () => {} }), [f]),
-        y = s.useCallback((e) => {
-            a(e);
+        h = r.useMemo(() => ({ triggerAnimation: f, untriggerAnimation: () => {} }), [f]),
+        p = r.useCallback((e) => {
+            s(e);
         }, []),
-        b = s.useCallback((e) => {
-            "exit" === e && d(!1);
+        m = r.useCallback((e) => {
+            "exit" === e && u(!1);
         }, []),
-        v = s.useCallback((e) => {
-            u.current = e;
+        g = r.useCallback((e) => {
+            d.current = e;
         }, []);
-    return (s.useEffect(() => {
-        if ("confetti" === r) {
-            if (null == u.current) return;
-            let e = u.current.getBoundingClientRect(),
+    return (r.useEffect(() => {
+        if ("confetti" === a) {
+            if (null == d.current) return;
+            let e = d.current.getBoundingClientRect(),
                 t = e.left - 11,
                 i = e.top + 125,
-                s = n.current[m.current];
-            s?.fireConfetti(t, i);
+                r = n.current[_.current];
+            r?.fireConfetti(t, i);
         }
-    }, [r]),
-    p !== C.BRT.APP)
+    }, [a]),
+    A !== I.BRT.APP)
         ? t
-        : (0, i.jsxs)(h.w.Provider, {
-              value: g,
+        : (0, i.jsxs)(E.w.Provider, {
+              value: h,
               children: [
                   t,
-                  Object.keys(V).map((e) => {
-                      let t = V[e];
+                  Object.keys(b).map((e) => {
+                      let t = b[e];
                       return (0, i.jsx)(
-                          M,
+                          P,
                           {
                               ref: (t) => {
                                   null != t ? (n.current[e] = t) : delete n.current[e];
@@ -196,17 +196,17 @@ function B(e) {
                       );
                   }),
                   c
-                      ? (0, i.jsx)(j.Ay, {
+                      ? (0, i.jsx)(C.Ay, {
                             children: (0, i.jsx)("div", {
-                                className: E.k,
-                                children: (0, i.jsx)(S.t, {
-                                    animationRef: v,
-                                    className: E.I,
+                                className: R.k,
+                                children: (0, i.jsx)(N.t, {
+                                    animationRef: g,
+                                    className: R.I,
                                     nextScene: l,
-                                    sceneSegments: k,
-                                    onScenePlay: y,
-                                    onSceneComplete: b,
-                                    importData: F,
+                                    sceneSegments: D,
+                                    onScenePlay: p,
+                                    onSceneComplete: m,
+                                    importData: v,
                                     pauseWhileUnfocused: !1,
                                 }),
                             }),
@@ -229,47 +229,47 @@ function U(e) {
     }
     return !1;
 }
-function _(e) {
+function w(e) {
     let { children: t } = e,
-        { triggerAnimation: n, untriggerAnimation: r } = s.useContext(h.w),
-        a = (0, o.Us)(),
-        l = s.useMemo(
+        { triggerAnimation: n, untriggerAnimation: a } = r.useContext(E.w),
+        s = (0, o.Us)(),
+        l = r.useMemo(
             () => ({
                 triggerAnimation: (e) => {
-                    a !== C.BRT.OVERLAY && U(e) && n(e);
+                    s !== I.BRT.OVERLAY && U(e) && n(e);
                 },
                 untriggerAnimation: (e) => {
-                    a !== C.BRT.OVERLAY && U(e) && r(e);
+                    s !== I.BRT.OVERLAY && U(e) && a(e);
                 },
             }),
-            [a, n, r],
+            [s, n, a],
         );
-    return (0, i.jsx)(h.w.Provider, { value: l, children: t });
+    return (0, i.jsx)(E.w.Provider, { value: l, children: t });
 }
-function I(e) {
+function G(e) {
     let { children: t } = e,
-        n = d.A.useIsEligible(),
-        r = s.useCallback((e, t) => {
+        n = u.A.useIsEligible(),
+        a = r.useCallback((e, t) => {
             switch (t) {
                 case c.n.THROW_EMOJI:
-                    return (0, i.jsx)(B, { children: e });
+                    return (0, i.jsx)(M, { children: e });
                 case c.n.SNOW:
-                    return (0, i.jsx)(A, { children: e });
+                    return (0, i.jsx)(S, { children: e });
             }
         }, []);
-    return n && null != c.A.emojiAnimationType ? r((0, i.jsx)(_, { children: t }), c.A.emojiAnimationType) : t;
+    return n && null != c.A.emojiAnimationType ? a((0, i.jsx)(w, { children: t }), c.A.emojiAnimationType) : t;
 }
-function z(e) {
-    let { emojiRef: t, channelId: n, messageId: i, emojiName: a } = e,
-        l = (0, r.bG)([u.A], () => u.A.getMessage(n, i)),
-        { triggerAnimation: o } = s.useContext(h.w);
+function x(e) {
+    let { emojiRef: t, channelId: n, messageId: i, emojiName: s } = e,
+        l = (0, a.bG)([d.A], () => d.A.getMessage(n, i)),
+        { triggerAnimation: o } = r.useContext(E.w);
     return (
-        s.useEffect(() => {
+        r.useEffect(() => {
             if (
                 !c.A.triggerEmojiAnimationFromSentMessage ||
-                l?.state !== C.cmJ.SENT ||
+                l?.state !== I.cmJ.SENT ||
                 (function (e) {
-                    let { hasFiredFromMessage: t } = m.getState();
+                    let { hasFiredFromMessage: t } = _.getState();
                     return t.has(e);
                 })(i)
             )
@@ -277,21 +277,21 @@ function z(e) {
             let { top: e, bottom: n } = t.getBoundingClientRect();
             e >= 0 &&
                 n <= window.innerHeight &&
-                (o(a),
+                (o(s),
                 (function (e) {
-                    let { hasFiredFromMessage: t } = m.getState();
-                    (t.add(e), m.setState({ hasFiredFromMessage: t }));
+                    let { hasFiredFromMessage: t } = _.getState();
+                    (t.add(e), _.setState({ hasFiredFromMessage: t }));
                 })(i));
-        }, [a, t, l?.state, i, o]),
+        }, [s, t, l?.state, i, o]),
         null
     );
 }
-function L(e) {
-    let { channelId: t, messageId: n, emojiName: s, disable: l, emojiRef: u } = e,
-        c = (0, r.bG)([a.Ay], () => a.Ay.useReducedMotion),
-        m = d.A.useIsEligible(),
-        h = (0, o.Us)();
-    return l || h === C.BRT.OVERLAY || !m || null == n || null == t || c || null == u || !U(s)
+function k(e) {
+    let { channelId: t, messageId: n, emojiName: r, disable: l, emojiRef: d } = e,
+        c = (0, a.bG)([s.Ay], () => s.Ay.useReducedMotion),
+        _ = u.A.useIsEligible(),
+        E = (0, o.Us)();
+    return l || E === I.BRT.OVERLAY || !_ || null == n || null == t || c || null == d || !U(r)
         ? null
-        : (0, i.jsx)(z, { emojiRef: u, channelId: t, messageId: n, emojiName: s });
+        : (0, i.jsx)(x, { emojiRef: d, channelId: t, messageId: n, emojiName: r });
 }

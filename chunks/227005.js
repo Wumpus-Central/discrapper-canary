@@ -1,11 +1,11 @@
-var r = i(522978),
-    e = i(652215);
-i.d(
-    n,
+var i = n(522978),
+    r = n(652215);
+n.d(
+    t,
     {},
     {
-        A: function (t) {
-            return !!t || ((0, r.A)({ platformType: e.fg2.SPOTIFY, location: "Spotify Button" }), !1);
+        A: function (e) {
+            return !!e || ((0, i.A)({ platformType: r.fg2.SPOTIFY, location: "Spotify Button" }), !1);
         },
     },
 );

@@ -1,46 +1,46 @@
 var r = s(954687),
-    n = s(409037),
-    a = s(768570),
-    i = s(652215);
-class c extends n.c {
+    a = s(409037),
+    i = s(768570),
+    n = s(652215);
+class l extends a.c {
     createRequestPayload(e) {
-        let { searchQuery: t, searchTabs: s, getLimit: r, pagination: n, trackExactTotalHits: i } = e,
-            { include_nsfw: c, channel_id: l, search_session_id: u, search_query_id: _, ...o } = t,
-            d = {
-                include_nsfw: c,
-                channel_ids: l,
+        let { searchQuery: t, searchTabs: s, getLimit: r, pagination: a, trackExactTotalHits: n } = e,
+            { include_nsfw: l, channel_id: c, search_session_id: u, search_query_id: d, ...h } = t,
+            o = {
+                include_nsfw: l,
+                channel_ids: c,
                 tabs: {},
-                track_exact_total_hits: i,
+                track_exact_total_hits: n,
                 search_session_id: u,
-                search_query_id: _,
+                search_query_id: d,
             };
         return (
             s.forEach((e) => {
                 let t = r(e),
-                    s = a.B7[e],
-                    i = null != s ? a.su[s] : {};
-                d.tabs[e] = { ...a.us, ...i, ...o, ...n, limit: t };
+                    s = i.B7[e],
+                    n = null != s ? i.su[s] : {};
+                o.tabs[e] = { ...i.us, ...n, ...h, ...a, limit: t };
             }),
-            d
+            o
         );
     }
     createWithPayload(e) {
-        let { searchContext: t, searchQuery: s, searchTabs: n, getLimit: a, pagination: c, trackExactTotalHits: l } = e,
+        let { searchContext: t, searchQuery: s, searchTabs: a, getLimit: i, pagination: l, trackExactTotalHits: c } = e,
             u = this.createRequestPayload({
                 searchQuery: s,
-                searchTabs: n,
-                getLimit: a,
-                pagination: c,
-                trackExactTotalHits: l,
+                searchTabs: a,
+                getLimit: i,
+                pagination: l,
+                trackExactTotalHits: c,
             });
         switch (t.type) {
-            case i.I4_.GUILD:
-            case i.I4_.GUILD_CHANNEL:
-            case i.I4_.THREAD:
+            case n.I4_.GUILD:
+            case n.I4_.GUILD_CHANNEL:
+            case n.I4_.THREAD:
                 return new r.DX(t.guildId, t.type, s, u);
-            case i.I4_.CHANNEL:
+            case n.I4_.CHANNEL:
                 return new r.DX(t.channelId, t.type, s, u);
-            case i.I4_.DMS:
+            case n.I4_.DMS:
                 return new r.DX(t.type, t.type, s, u);
             default:
                 throw Error(`[SearchFetchManager] Unsupported search context type: ${t.type}`);
@@ -51,22 +51,22 @@ class c extends n.c {
             id: t,
             searchContext: s,
             searchQuery: r,
-            searchTabs: n,
-            getLimit: a,
-            pagination: i,
-            trackExactTotalHits: c,
+            searchTabs: a,
+            getLimit: i,
+            pagination: n,
+            trackExactTotalHits: l,
         } = e;
         this.cancel(t);
-        let l = this.createWithPayload({
+        let c = this.createWithPayload({
             searchContext: s,
             searchQuery: r,
-            searchTabs: n,
-            getLimit: a,
-            pagination: i,
-            trackExactTotalHits: c,
+            searchTabs: a,
+            getLimit: i,
+            pagination: n,
+            trackExactTotalHits: l,
         });
-        return (this.set(t, l), l);
+        return (this.set(t, c), c);
     }
 }
-let l = new c();
-s.d(t, {}, { A: l });
+let c = new l();
+s.d(t, {}, { A: c });

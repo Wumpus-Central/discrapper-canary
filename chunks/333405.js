@@ -17,8 +17,8 @@ let a = r(882630),
     c = u.isObject,
     d = u.mixin,
     f = u.hasOwn,
-    p = r(531679),
-    h = r(427879);
+    h = r(531679),
+    p = r(427879);
 function m() {}
 e.exports = function (e, r) {
     return "function" == typeof r
@@ -134,10 +134,10 @@ function b(e) {
             : (n[decodeURIComponent(t.slice(0, r))] = decodeURIComponent(t.slice(r + 1)));
     return n;
 }
-function w(e) {
+function _(e) {
     return /[/+]json($|[^-\w])/i.test(e);
 }
-function _(e) {
+function w(e) {
     ((this.req = e),
         (this.xhr = this.req.xhr),
         (this.text =
@@ -181,7 +181,7 @@ function E(e, t) {
                 t = null,
                 n = null;
             try {
-                n = new _(r);
+                n = new w(r);
             } catch (e) {
                 return (
                     ((t = Error("Parser is unable to parse the response")).parse = !0),
@@ -217,22 +217,22 @@ function E(e, t) {
     }),
     (g.serialize = { "application/x-www-form-urlencoded": s.stringify, "application/json": o }),
     (g.parse = { "application/x-www-form-urlencoded": b, "application/json": JSON.parse }),
-    d(_.prototype, p.prototype),
-    (_.prototype._parseBody = function (e) {
+    d(w.prototype, h.prototype),
+    (w.prototype._parseBody = function (e) {
         let t = g.parse[this.type];
         return this.req._parser
             ? this.req._parser(this, e)
-            : (!t && w(this.type) && (t = g.parse["application/json"]),
+            : (!t && _(this.type) && (t = g.parse["application/json"]),
               t && e && (e.length > 0 || e instanceof Object) ? t(e) : null);
     }),
-    (_.prototype.toError = function () {
+    (w.prototype.toError = function () {
         let e = this.req,
             t = e.method,
             r = e.url,
             n = Error(`cannot ${t} ${r} (${this.status})`);
         return ((n.status = this.status), (n.method = t), (n.url = r), n);
     }),
-    (g.Response = _),
+    (g.Response = w),
     a(E.prototype),
     d(E.prototype, l.prototype),
     (E.prototype.type = function (e) {
@@ -364,7 +364,7 @@ function E(e, t) {
         ) {
             let e = this._header["content-type"],
                 t = this._serializer || g.serialize[e ? e.split(";")[0] : ""];
-            (!t && w(e) && (t = g.serialize["application/json"]), t && (r = t(r)));
+            (!t && _(e) && (t = g.serialize["application/json"]), t && (r = t(r)));
         }
         for (let e in this.header)
             null !== this.header[e] && f(this.header, e) && t.setRequestHeader(e, this.header[e]);
@@ -372,19 +372,19 @@ function E(e, t) {
             this.emit("request", this),
             t.send(void 0 === r ? null : r));
     }),
-    (g.agent = () => new h()));
-for (var C = 0, x = ["GET", "POST", "OPTIONS", "PATCH", "PUT", "DELETE"]; C < x.length; C++) {
-    let e = x[C];
-    h.prototype[e.toLowerCase()] = function (t, r) {
+    (g.agent = () => new p()));
+for (var x = 0, T = ["GET", "POST", "OPTIONS", "PATCH", "PUT", "DELETE"]; x < T.length; x++) {
+    let e = T[x];
+    p.prototype[e.toLowerCase()] = function (t, r) {
         let n = new g.Request(e, t);
         return (this._setDefaults(n), r && n.end(r), n);
     };
 }
-function T(e, t, r) {
+function C(e, t, r) {
     let n = g("DELETE", e);
     return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);
 }
-((h.prototype.del = h.prototype.delete),
+((p.prototype.del = p.prototype.delete),
     (g.get = (e, t, r) => {
         let n = g("GET", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.query(t), r && n.end(r), n);
@@ -397,8 +397,8 @@ function T(e, t, r) {
         let n = g("OPTIONS", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);
     }),
-    (g.del = T),
-    (g.delete = T),
+    (g.del = C),
+    (g.delete = C),
     (g.patch = (e, t, r) => {
         let n = g("PATCH", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);

@@ -13,17 +13,17 @@ var l = n(477900),
     m = n(49999),
     I = n(652215),
     A = n(146587),
-    f = n(971656);
+    E = n(971656);
 n.d(
     t,
     {},
     {
         y: function (e) {
             let { markAsDismissed: t, className: n } = e,
-                { analyticsLocations: E } = (0, u.Ay)(),
+                { analyticsLocations: f } = (0, u.Ay)(),
                 { openGiftModal: N } = (0, c.$)({
                     giftRecipient: null,
-                    analyticsLocations: E,
+                    analyticsLocations: f,
                     analyticsLocation: I.ThZ.SEASONAL_GIFTING_REMINDER_NAGBAR,
                     analyticsObject: { page: I.liQ.PREMUIM_UPSELL_GIFTING_PROMOTION },
                     location: "gift-promotion-reminder-nagbar",
@@ -51,7 +51,7 @@ n.d(
                             width: 20,
                             height: 20,
                             color: "currentColor",
-                            className: f.ez,
+                            className: E.ez,
                         }),
                         T.body,
                         null != g &&
@@ -59,7 +59,7 @@ n.d(
                                 children: [
                                     "\xa0",
                                     (0, l.jsx)(s.Anchor, {
-                                        className: f.tJ,
+                                        className: E.tJ,
                                         href: g.url,
                                         onClick: y,
                                         children: g.linkText,

@@ -11,8 +11,8 @@ var i = n(r(901012)),
     c = r(675106),
     d = n(r(269274)),
     f = /^--/,
-    p = {},
-    h = {
+    h = {},
+    p = {
         animationIterationCount: !0,
         borderImageOutset: !0,
         borderImageSlice: !0,
@@ -56,21 +56,21 @@ var i = n(r(901012)),
         strokeWidth: !0,
     },
     m = ["Webkit", "Ms", "Moz", "O"];
-h = Object.keys(h).reduce(function (e, t) {
+p = Object.keys(p).reduce(function (e, t) {
     return (
         m.forEach(function (r) {
             return (e[r + t.charAt(0).toUpperCase() + t.substring(1)] = e[t]);
         }),
         e
     );
-}, h);
+}, p);
 var g = /^(matrix|translate|scale|rotate|skew)/,
     y = /^(translate)/,
     v = /^(rotate|skew)/,
     b = function (e, t) {
         return c.is.num(e) && 0 !== e ? e + t : e;
     },
-    w = function e(t, r) {
+    _ = function e(t, r) {
         return c.is.arr(t)
             ? t.every(function (t) {
                   return e(t, r);
@@ -79,7 +79,7 @@ var g = /^(matrix|translate|scale|rotate|skew)/,
               ? t === r
               : parseFloat(t) === r;
     },
-    _ = (function (e) {
+    w = (function (e) {
         function t(t) {
             var r = t.x,
                 n = t.y,
@@ -99,7 +99,7 @@ var g = /^(matrix|translate|scale|rotate|skew)/,
                                     })
                                     .join(",") +
                                 ")",
-                            w(e, 0),
+                            _(e, 0),
                         ];
                     })),
                 c.each(o, function (e, t) {
@@ -119,7 +119,7 @@ var g = /^(matrix|translate|scale|rotate|skew)/,
                                               n = e[1],
                                               i = e[2],
                                               a = e[3];
-                                          return ["rotate3d(" + t + "," + n + "," + i + "," + b(a, r) + ")", w(a, 0)];
+                                          return ["rotate3d(" + t + "," + n + "," + i + "," + b(a, r) + ")", _(a, 0)];
                                       }
                                     : function (e) {
                                           return [
@@ -131,7 +131,7 @@ var g = /^(matrix|translate|scale|rotate|skew)/,
                                                       })
                                                       .join(",") +
                                                   ")",
-                                              w(e, +!!t.startsWith("scale")),
+                                              _(e, +!!t.startsWith("scale")),
                                           ];
                                       },
                             ));
@@ -211,7 +211,7 @@ a.Globals.assign({
     createStringInterpolator: s.createStringInterpolator,
     batchedUpdates: o.unstable_batchedUpdates,
 });
-var C = u.createHost(
+var x = u.createHost(
     [
         "a",
         "abbr",
@@ -360,8 +360,8 @@ var C = u.createHost(
                 d = Object.keys(l).map(function (t) {
                     return r || e.hasAttribute(t)
                         ? t
-                        : p[t] ||
-                              (p[t] = t.replace(/([A-Z])/g, function (e) {
+                        : h[t] ||
+                              (h[t] = t.replace(/([A-Z])/g, function (e) {
                                   return "-" + e.toLowerCase();
                               }));
                 });
@@ -374,7 +374,7 @@ var C = u.createHost(
                                 ((r = t),
                                 null == (i = n[t]) || "boolean" == typeof i || "" === i
                                     ? ""
-                                    : "number" != typeof i || 0 === i || f.test(r) || (h.hasOwnProperty(r) && h[r])
+                                    : "number" != typeof i || 0 === i || f.test(r) || (p.hasOwnProperty(r) && p[r])
                                       ? ("" + i).trim()
                                       : i + "px");
                         "float" === t ? (t = "cssFloat") : f.test(t) ? e.style.setProperty(t, l) : (e.style[t] = l);
@@ -387,7 +387,7 @@ var C = u.createHost(
             });
         },
         createAnimatedStyle: function (e) {
-            return new _(e);
+            return new w(e);
         },
         getComponentProps: function (e) {
             return (e.scrollTop, e.scrollLeft, i(e, ["scrollTop", "scrollLeft"]));
@@ -403,5 +403,5 @@ var C = u.createHost(
             },
         });
 }),
-    (t.a = C),
-    (t.animated = C));
+    (t.a = x),
+    (t.animated = x));

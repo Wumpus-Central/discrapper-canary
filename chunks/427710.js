@@ -1,16 +1,16 @@
-n.d(t, { default: () => s });
+n.d(t, { default: () => l });
 var r = n(632903),
-    a = n(385987),
-    o = {
-        date: (0, a.A)({
+    i = n(385987),
+    a = {
+        date: (0, i.A)({
             formats: { full: "EEEE, MMMM do, y", long: "MMMM do, y", medium: "MMM d, y", short: "MM/dd/yyyy" },
             defaultWidth: "full",
         }),
-        time: (0, a.A)({
+        time: (0, i.A)({
             formats: { full: "h:mm:ss a zzzz", long: "h:mm:ss a z", medium: "h:mm:ss a", short: "h:mm a" },
             defaultWidth: "full",
         }),
-        dateTime: (0, a.A)({
+        dateTime: (0, i.A)({
             formats: {
                 full: "{{date}} 'at' {{time}}",
                 long: "{{date}} 'at' {{time}}",
@@ -20,15 +20,15 @@ var r = n(632903),
             defaultWidth: "full",
         }),
     },
-    i = n(247320),
+    o = n(247320),
     u = n(416616),
-    l = n(899024);
-let s = {
+    s = n(899024);
+let l = {
     code: "en-US",
     formatDistance: r.A,
-    formatLong: o,
-    formatRelative: i.A,
+    formatLong: a,
+    formatRelative: o.A,
     localize: u.A,
-    match: l.A,
+    match: s.A,
     options: { weekStartsOn: 0, firstWeekContainsDate: 1 },
 };

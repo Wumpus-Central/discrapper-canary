@@ -1,41 +1,41 @@
-var n = s(582128),
-    l = s(508425),
-    a = s(559949),
-    r = s(430571),
-    o = s(873909),
-    c = s(146587);
-let i = {
-        [l.z.SOLID]: o.default.OpWJ3f,
-        [l.z.GRADIENT]: o.default["i9e/u1"],
-        [l.z.NEON]: o.default.x68b1F,
-        [l.z.TOON]: o.default.otpeeM,
-        [l.z.POP]: o.default.cjQOKb,
-        [l.z.GUMMY]: o.default.x9Gtie,
-        [l.z.PRISM]: o.default["/M7psm"],
+var i = n(582128),
+    r = n(508425),
+    a = n(559949),
+    s = n(430571),
+    l = n(873909),
+    o = n(146587);
+let d = {
+        [r.z.SOLID]: l.default.OpWJ3f,
+        [r.z.GRADIENT]: l.default["i9e/u1"],
+        [r.z.NEON]: l.default.x68b1F,
+        [r.z.TOON]: l.default.otpeeM,
+        [r.z.POP]: l.default.cjQOKb,
+        [r.z.GUMMY]: l.default.x9Gtie,
+        [r.z.PRISM]: l.default["/M7psm"],
     },
-    u = {
-        [l.z.SOLID]: 3,
-        [l.z.GRADIENT]: 2.5,
-        [l.z.GLOW]: 2.5,
-        [l.z.PRISM]: 2.5,
-        [l.z.NEON]: 3,
-        [l.z.TOON]: 3,
-        [l.z.POP]: 3,
-        [l.z.GUMMY]: 3,
+    c = {
+        [r.z.SOLID]: 3,
+        [r.z.GRADIENT]: 2.5,
+        [r.z.GLOW]: 2.5,
+        [r.z.PRISM]: 2.5,
+        [r.z.NEON]: 3,
+        [r.z.TOON]: 3,
+        [r.z.POP]: 3,
+        [r.z.GUMMY]: 3,
     };
-s.d(
+n.d(
     t,
     {},
     {
-        J: i,
+        J: d,
         _: function (e) {
-            let t = (0, r.A)()[e];
-            return n.useMemo(
+            let t = (0, s.A)()[e];
+            return i.useMemo(
                 () => ({
-                    name: c.intl.string(i[e] ?? o.default.OpWJ3f),
+                    name: o.intl.string(d[e] ?? l.default.OpWJ3f),
                     defaultColors: t,
                     previewStyles: { fontId: a.x.DEFAULT, effectId: e, colors: t },
-                    minContrastRatio: u[e] ?? 3,
+                    minContrastRatio: c[e] ?? 3,
                 }),
                 [e, t],
             );

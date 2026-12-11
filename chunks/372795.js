@@ -20,9 +20,9 @@ n.d(
                     drawWidth: f,
                     className: m,
                     "aria-label": h,
-                    onStateChange: g,
+                    onStateChange: p,
                 } = e,
-                p = r.useRef(null),
+                g = r.useRef(null),
                 x = r.useRef(null),
                 v = r.useRef(null),
                 [b, j] = r.useState(!1),
@@ -31,7 +31,7 @@ n.d(
                     async (e) => {
                         let l = await createImageBitmap(new Blob([e.jpeg], { type: "image/jpeg" }));
                         try {
-                            let r = p.current,
+                            let r = g.current,
                                 a = r?.getContext("2d");
                             if (null == r || null == a || !(0, i.j_)(t, n, e)) return;
                             ((r.width !== l.width || r.height !== l.height) &&
@@ -47,20 +47,20 @@ n.d(
                 ),
                 k = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1,
                 A = null == f ? 0 : Math.round(f * Math.min(k, 2)),
-                S = (0, i.KK)(t, n, { fps: o, onFrame: w, enabled: !d && y, width: A }),
-                C = (0, i.AV)(t, n),
-                I = r.useRef(C);
+                C = (0, i.KK)(t, n, { fps: o, onFrame: w, enabled: !d && y, width: A }),
+                S = (0, i.AV)(t, n),
+                I = r.useRef(S);
             (r.useEffect(() => {
-                if (I.current === C) return;
-                ((I.current = C), (x.current = null), j(!1));
-                let e = p.current;
+                if (I.current === S) return;
+                ((I.current = S), (x.current = null), j(!1));
+                let e = g.current;
                 e?.getContext("2d")?.clearRect(0, 0, e.width, e.height);
-            }, [C]),
+            }, [S]),
                 r.useEffect(() => {
-                    g?.(S, b);
-                }, [S, b, g]),
+                    p?.(C, b);
+                }, [C, b, p]),
                 r.useEffect(() => {
-                    c && p.current?.focus();
+                    c && g.current?.focus();
                 }, [c]));
             let N = r.useRef(new Map());
             function E(e) {
@@ -121,7 +121,7 @@ n.d(
                 };
             }
             return (0, l.jsx)("canvas", {
-                ref: p,
+                ref: g,
                 className: m,
                 role: c ? "application" : "img",
                 "aria-label": h,

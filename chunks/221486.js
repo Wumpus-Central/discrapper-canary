@@ -1,8 +1,8 @@
 var i = n(477900);
 n(582128);
 var s = n(855986),
-    a = n(192308),
-    l = n(787763),
+    l = n(192308),
+    a = n(787763),
     r = n(474834),
     o = n(760751),
     u = n(723702);
@@ -13,7 +13,7 @@ n.d(
         X: function (t, e) {
             (0, u.uF)()
                 ? (0, r.A)(t.pid)
-                : (0, a.mM)(async () => {
+                : (0, l.mM)(async () => {
                       let { default: t } = await Promise.all([
                           n.e(249169),
                           n.e(329391),
@@ -40,9 +40,9 @@ n.d(
         i: function (t) {
             let e = (0, s.bG)([o.A], () => (null != t ? o.A.getGameByApplication(t)?.id : void 0), [t]);
             return (0, s.bG)(
-                [l.Ay, o.A],
+                [a.Ay, o.A],
                 () => {
-                    let n = l.Ay.getVisibleRunningGames();
+                    let n = a.Ay.getVisibleRunningGames();
                     function i(n) {
                         return null != t && null != n && (n === t.id || (null != e && n === e));
                     }

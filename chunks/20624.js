@@ -1,9 +1,9 @@
 var r = n(472822),
-    a = n(769729),
-    o = n(461778);
-function i(e) {
+    i = n(769729),
+    a = n(461778);
+function o(e) {
     var t = -1,
         n = null == e ? 0 : e.length;
     for (this.__data__ = new r(); ++t < n;) this.add(e[t]);
 }
-((i.prototype.add = i.prototype.push = a), (i.prototype.has = o), (e.exports = i));
+((o.prototype.add = o.prototype.push = i), (o.prototype.has = a), (e.exports = o));

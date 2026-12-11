@@ -1,4 +1,4 @@
-r.exports = {
+e.exports = {
     qV: "skeleton_TpI-B_",
     Dk: "carousel_TpI-B_",
     yI: "carouselCompact_TpI-B_",

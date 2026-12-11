@@ -13,21 +13,21 @@ var n = "u" > typeof Uint8Array && "u" > typeof Uint16Array && "u" > typeof Int3
         return e.length === t ? e : e.subarray ? e.subarray(0, t) : ((e.length = t), e);
     }));
 var r = {
-        arraySet: function (e, t, n, r, a) {
-            if (t.subarray && e.subarray) return void e.set(t.subarray(n, n + r), a);
-            for (var o = 0; o < r; o++) e[a + o] = t[n + o];
+        arraySet: function (e, t, n, r, i) {
+            if (t.subarray && e.subarray) return void e.set(t.subarray(n, n + r), i);
+            for (var a = 0; a < r; a++) e[i + a] = t[n + a];
         },
         flattenChunks: function (e) {
-            var t, n, r, a, o, i;
+            var t, n, r, i, a, o;
             for (t = 0, r = 0, n = e.length; t < n; t++) r += e[t].length;
-            for (i = new Uint8Array(r), a = 0, t = 0, n = e.length; t < n; t++)
-                ((o = e[t]), i.set(o, a), (a += o.length));
-            return i;
+            for (o = new Uint8Array(r), i = 0, t = 0, n = e.length; t < n; t++)
+                ((a = e[t]), o.set(a, i), (i += a.length));
+            return o;
         },
     },
-    a = {
-        arraySet: function (e, t, n, r, a) {
-            for (var o = 0; o < r; o++) e[a + o] = t[n + o];
+    i = {
+        arraySet: function (e, t, n, r, i) {
+            for (var a = 0; a < r; a++) e[i + a] = t[n + a];
         },
         flattenChunks: function (e) {
             return [].concat.apply([], e);
@@ -36,6 +36,6 @@ var r = {
 ((t.setTyped = function (e) {
     e
         ? ((t.Buf8 = Uint8Array), (t.Buf16 = Uint16Array), (t.Buf32 = Int32Array), t.assign(t, r))
-        : ((t.Buf8 = Array), (t.Buf16 = Array), (t.Buf32 = Array), t.assign(t, a));
+        : ((t.Buf8 = Array), (t.Buf16 = Array), (t.Buf32 = Array), t.assign(t, i));
 }),
     t.setTyped(n));

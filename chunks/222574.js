@@ -108,13 +108,13 @@ e.exports = (function (e) {
                             d = this._tension * (this._toValue - r) - this._friction * n;
                         r = e + (0.001 * c) / 2;
                         var f = (n = t + (0.001 * d) / 2),
-                            p = this._tension * (this._toValue - r) - this._friction * n;
+                            h = this._tension * (this._toValue - r) - this._friction * n;
                         r = e + (0.001 * f) / 2;
-                        var h = (n = t + (0.001 * p) / 2),
+                        var p = (n = t + (0.001 * h) / 2),
                             m = this._tension * (this._toValue - r) - this._friction * n;
-                        ((r = e + (0.001 * f) / 2), (n = t + (0.001 * p) / 2));
-                        var g = (u + 2 * (d + p) + m) / 6;
-                        ((e += ((l + 2 * (c + f) + h) / 6) * 0.001), (t += 0.001 * g));
+                        ((r = e + (0.001 * f) / 2), (n = t + (0.001 * h) / 2));
+                        var g = (u + 2 * (d + h) + m) / 6;
+                        ((e += ((l + 2 * (c + f) + p) / 6) * 0.001), (t += 0.001 * g));
                     }
                     if (
                         ((this._lastTime = i),

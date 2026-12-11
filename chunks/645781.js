@@ -1,4 +1,4 @@
-p.exports = {
+t.exports = {
     wx: "header_7dkpUR",
     Q6: "channelPrompt_7dkpUR",
     b: "closeButton_7dkpUR",

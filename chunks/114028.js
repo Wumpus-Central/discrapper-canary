@@ -27,8 +27,8 @@ var l = n(477900),
     j = n(652215),
     _ = n(698279),
     R = n(682901),
-    P = n(146587),
-    O = n(130496),
+    O = n(146587),
+    P = n(130496),
     w = n(120052);
 let L = [8, 8, 8, 8],
     D = "soundboard_guild_",
@@ -68,7 +68,7 @@ function V(e) {
         isSelected: n,
         listItemProps: r,
         onClick: i,
-        "aria-label": a && null != o ? `${o}, ${P.intl.string(P.t.y2b7CA)}` : o,
+        "aria-label": a && null != o ? `${o}, ${O.intl.string(O.t.y2b7CA)}` : o,
         children: [
             a ? (0, l.jsx)("span", { className: w.sU, "aria-hidden": !0 }) : null,
             (0, l.jsx)(t, { className: w.xi, color: "currentColor" }),
@@ -105,7 +105,7 @@ function F(e, t, n) {
                 V,
                 {
                     icon: m.NitroWheelIcon,
-                    "aria-label": P.intl.string(O.default.zzXrvT),
+                    "aria-label": O.intl.string(P.default.zzXrvT),
                     isNitroSoundsHighlighted: o,
                     onClick: t,
                     isSelected: i,
@@ -133,7 +133,7 @@ function W(e) {
     return t.categoryInfo.type === k.Cx.GUILD
         ? (0, l.jsx)(C.Q, {
               guild: t.categoryInfo.guild,
-              subtitle: o > 0 ? P.intl.formatToPlainString(P.t.uXsbSw, { count: o }) : void 0,
+              subtitle: o > 0 ? O.intl.formatToPlainString(O.t.uXsbSw, { count: o }) : void 0,
               children: F(t, i, {
                   isSelected: r,
                   listItemProps: c,
@@ -146,17 +146,17 @@ function W(e) {
               text: (function (e) {
                   switch (e.categoryInfo.type) {
                       case k.Cx.FAVORITES:
-                          return P.intl.string(P.t.k8fFjp);
+                          return O.intl.string(O.t.k8fFjp);
                       case k.Cx.FREQUENTLY_USED:
-                          return P.intl.string(P.t["+cGVV6"]);
+                          return O.intl.string(O.t["+cGVV6"]);
                       case k.Cx.GUILD:
                           return e.categoryInfo.guild.name;
                       case k.Cx.DEFAULTS:
-                          return P.intl.string(P.t.Rtvk9X);
+                          return O.intl.string(O.t.Rtvk9X);
                       case k.Cx.NITRO_PREMIUM:
-                          return P.intl.string(O.default.zzXrvT);
+                          return O.intl.string(P.default.zzXrvT);
                       case k.Cx.TOP_SOUNDS:
-                          return P.intl.formatToPlainString(P.t.GXs41w, { guildName: e.categoryInfo.guild.name });
+                          return O.intl.formatToPlainString(O.t.GXs41w, { guildName: e.categoryInfo.guild.name });
                   }
               })(t),
               position: "right",
@@ -218,7 +218,7 @@ n.d(
                 let t = requestAnimationFrame(() => e());
                 return () => cancelAnimationFrame(t);
             }, [p]);
-            let P = i.useCallback(
+            let O = i.useCallback(
                 (e, t, n, i) => {
                     let r = a && B(e.categoryInfo, E, c);
                     return (0, l.jsx)(W, {
@@ -252,7 +252,7 @@ n.d(
                 store: y.LW,
                 categories: r,
                 listPadding: u,
-                renderCategoryListItem: P,
+                renderCategoryListItem: O,
                 getScrollOffsetForCategory: C,
                 rowCount: r.length,
                 categoryHeight: 40,

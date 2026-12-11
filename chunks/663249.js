@@ -1,224 +1,224 @@
 (n.d(t, { O: () => et, A: () => eo }), n(938796));
-var l,
-    i = n(477900),
+var i,
+    r = n(477900),
     a = n(582128),
-    r = n(503698),
-    s = n.n(r),
+    s = n(503698),
+    l = n.n(s),
     o = n(284009),
-    u = n.n(o),
+    d = n.n(o),
     c = n(570138),
-    d = n(350835),
-    m = n(665260),
-    A = n(3026),
-    p = n(462887),
-    h = n(534514),
-    f = n(28863),
-    g = n(707554),
-    x = n(834730),
-    I = n(866665),
-    v = n(939249),
+    u = n(350835),
+    _ = n(665260),
+    E = n(3026),
+    A = n(462887),
+    f = n(534514),
+    h = n(28863),
+    I = n(707554),
+    p = n(834730),
+    m = n(866665),
+    g = n(939249),
     T = n(320448),
     S = n(983851),
-    y = n(492684),
-    N = n(736653),
-    E = n(573648),
-    C = n(47167),
-    j = n(235986),
-    _ = n(573435),
+    N = n(492684),
+    C = n(736653),
+    O = n(573648),
+    R = n(47167),
+    y = n(235986),
+    L = n(573435),
     b = n(769015),
-    P = n(409626),
-    R = n(692969),
-    O = n(682163),
-    D = n(804630),
+    D = n(409626),
+    v = n(692969),
+    P = n(682163),
+    M = n(804630),
     U = n(764359),
-    L = n(763758),
-    M = n(82149),
-    G = n(190915),
-    w = n(287743),
-    Y = n(994500),
-    k = n(287809),
+    w = n(763758),
+    G = n(82149),
+    x = n(190915),
+    k = n(287743),
+    F = n(994500),
+    B = n(287809),
     V = n(913659),
-    F = n(486020),
-    $ = n(821589),
-    H = n(682261),
-    B = n(672979),
-    J = n(90644),
-    W = n(61330),
+    H = n(486020),
+    j = n(821589),
+    W = n(682261),
+    Y = n(672979),
+    K = n(90644),
+    $ = n(61330),
     z = n(960076),
-    Z = n(855511),
-    X = n(146587),
+    X = n(855511),
+    q = n(146587),
     Q = n(432166),
-    q = n(487887),
-    K = n(652215),
+    Z = n(487887),
+    J = n(652215),
     ee = n(408313),
     et =
-        (((l = {}).ACTIVITY_FEED = "ActivityFeed"),
-        (l.STREAM_PREVIEW = "StreamPreview"),
-        (l.VOICE_CHANNEL = "VoiceChannel"),
-        l);
+        (((i = {}).ACTIVITY_FEED = "ActivityFeed"),
+        (i.STREAM_PREVIEW = "StreamPreview"),
+        (i.VOICE_CHANNEL = "VoiceChannel"),
+        i);
 let en = { StreamPreview: [108, 60], VoiceChannel: [108, 60], ActivityFeed: [900, 500] },
-    el = (0, y.A)(
+    ei = (0, N.A)(
         class extends a.PureComponent {
             render() {
-                return (0, i.jsx)("div", { className: ee.timestamp, children: this.props.message });
+                return (0, r.jsx)("div", { className: ee.timestamp, children: this.props.message });
             }
         },
     );
-function ei(e) {
+function er(e) {
     let { activity: t } = e,
-        n = (0, N.Ay)(),
-        l = (function (e) {
+        n = (0, C.Ay)(),
+        i = (function (e) {
             let { activity: t } = e,
                 n = null;
             return (
-                (0, J.A)(t) && (n = K.fg2.SPOTIFY),
+                (0, K.A)(t) && (n = J.fg2.SPOTIFY),
                 null != t.platform &&
                     [c.y.PLAYSTATION_4, c.y.PLAYSTATION_5].includes(t.platform) &&
-                    (n = K.fg2.PLAYSTATION),
+                    (n = J.fg2.PLAYSTATION),
                 n
             );
         })({ activity: t });
-    if (null == l) return null;
-    let a = E.A.get(l);
-    return (0, i.jsx)("img", {
+    if (null == i) return null;
+    let a = O.A.get(i);
+    return (0, r.jsx)("img", {
         alt: "",
-        src: (0, p.q)(n) ? a.icon.lightSVG : a.icon.darkSVG,
+        src: (0, A.q)(n) ? a.icon.lightSVG : a.icon.darkSVG,
         className: ee.platformIcon,
     });
 }
 function ea(e) {
     let { provider: t } = e,
-        n = (0, N.Ay)();
-    return (0, i.jsx)("img", {
+        n = (0, C.Ay)();
+    return (0, r.jsx)("img", {
         alt: "",
-        src: (0, p.q)(n) ? t.icon.lightSVG : t.icon.darkSVG,
+        src: (0, A.q)(n) ? t.icon.lightSVG : t.icon.darkSVG,
         className: ee.headerPlatformIcon,
     });
 }
-class er extends a.PureComponent {
+class es extends a.PureComponent {
     static Types = et;
     get activity() {
         let { activity: e, activityGuild: t } = this.props;
         return null != t &&
-            e?.type !== d.$.PLAYING &&
-            e?.type !== d.$.WATCHING &&
-            e?.type !== d.$.LISTENING &&
-            e?.type !== d.$.HANG_STATUS
-            ? { type: d.$.PLAYING, name: X.intl.string(X.t.eXan7B) }
+            e?.type !== u.$.PLAYING &&
+            e?.type !== u.$.WATCHING &&
+            e?.type !== u.$.LISTENING &&
+            e?.type !== u.$.HANG_STATUS
+            ? { type: u.$.PLAYING, name: q.intl.string(q.t.eXan7B) }
             : e;
     }
     getTypeClass(e, t) {
-        return (0, $.t)(ee, e, this.props.type, t);
+        return (0, j.t)(ee, e, this.props.type, t);
     }
     isStreamerOnTypeActivityFeed() {
         return (0, z.A)(this.activity) && "ActivityFeed" === this.props.type;
     }
     renderHeader(e) {
         let t,
-            { hideHeader: n, activityGuild: l, showChannelDetails: a, renderHeaderAccessory: r } = this.props,
-            s = this.activity;
-        if (n || null == s) return null;
-        let { name: o } = s;
-        switch (s.type) {
-            case d.$.STREAMING:
-                t = X.intl.formatToPlainString(X.t.Dzgz4u, {
-                    platform: [K.fg2.TWITCH, K.fg2.YOUTUBE].includes(o.toLowerCase()) ? o : E.A.get(K.fg2.TWITCH).name,
+            { hideHeader: n, activityGuild: i, showChannelDetails: a, renderHeaderAccessory: s } = this.props,
+            l = this.activity;
+        if (n || null == l) return null;
+        let { name: o } = l;
+        switch (l.type) {
+            case u.$.STREAMING:
+                t = q.intl.formatToPlainString(q.t.Dzgz4u, {
+                    platform: [J.fg2.TWITCH, J.fg2.YOUTUBE].includes(o.toLowerCase()) ? o : O.A.get(J.fg2.TWITCH).name,
                 });
                 break;
-            case d.$.LISTENING:
-                t = X.intl.formatToPlainString(X.t["5sYPnr"], { name: o });
+            case u.$.LISTENING:
+                t = q.intl.formatToPlainString(q.t["5sYPnr"], { name: o });
                 break;
-            case d.$.WATCHING:
-                t = X.intl.formatToPlainString(X.t.Ge29Zy, { name: o });
+            case u.$.WATCHING:
+                t = q.intl.formatToPlainString(q.t.Ge29Zy, { name: o });
                 break;
-            case d.$.PLAYING:
+            case u.$.PLAYING:
                 t = (function (e) {
-                    let t = (0, Z.A)(e) ?? "";
+                    let t = (0, X.A)(e) ?? "";
                     switch (t) {
                         case c.y.PLAYSTATION_4:
                         case c.y.PLAYSTATION_5:
-                            return X.intl.formatToPlainString(X.t.A17aM8, { platform: t.toUpperCase() });
+                            return q.intl.formatToPlainString(q.t.A17aM8, { platform: t.toUpperCase() });
                         case c.y.XBOX:
                         case c.y.SAMSUNG:
-                            return X.intl.formatToPlainString(X.t.A17aM8, { platform: E.A.get(t).name });
+                            return q.intl.formatToPlainString(q.t.A17aM8, { platform: O.A.get(t).name });
                         default:
-                            return X.intl.string(X.t["2TbM/G"]);
+                            return q.intl.string(q.t["2TbM/G"]);
                     }
-                })(s);
+                })(l);
                 break;
-            case d.$.COMPETING:
-                t = X.intl.formatToPlainString(X.t.SQCo6D, { name: o });
+            case u.$.COMPETING:
+                t = q.intl.formatToPlainString(q.t.SQCo6D, { name: o });
         }
-        let u = (0, w.A)(s.session_id);
-        if (null != u) {
-            let e = (0, G.A)(u, s);
-            switch (s.type) {
-                case d.$.PLAYING:
-                    t = X.intl.formatToPlainString(X.t.A17aM8, { platform: e });
+        let d = (0, k.A)(l.session_id);
+        if (null != d) {
+            let e = (0, x.A)(d, l);
+            switch (l.type) {
+                case u.$.PLAYING:
+                    t = q.intl.formatToPlainString(q.t.A17aM8, { platform: e });
                     break;
-                case d.$.WATCHING:
-                    t = X.intl.formatToPlainString(X.t.ENbTKQ, { platform: e });
+                case u.$.WATCHING:
+                    t = q.intl.formatToPlainString(q.t.ENbTKQ, { platform: e });
                     break;
-                case d.$.LISTENING:
-                    t = X.intl.formatToPlainString(X.t.EcHzWI, { platform: e });
+                case u.$.LISTENING:
+                    t = q.intl.formatToPlainString(q.t.EcHzWI, { platform: e });
                     break;
-                case d.$.COMPETING:
-                    t = X.intl.formatToPlainString(X.t.ikpHeS, { platform: e });
+                case u.$.COMPETING:
+                    t = q.intl.formatToPlainString(q.t.ikpHeS, { platform: e });
                     break;
-                case d.$.STREAMING:
-                    t = X.intl.formatToPlainString(X.t.Dzgz4u, { platform: e });
+                case u.$.STREAMING:
+                    t = q.intl.formatToPlainString(q.t.Dzgz4u, { platform: e });
             }
         }
         return (
-            null != l &&
-                (t = (0, m.Lt)(s?.flags ?? 0, K.jUm.EMBEDDED)
-                    ? s.type === d.$.WATCHING
-                        ? X.intl.formatToPlainString(X.t["M/L8ot"], { guildName: l.name })
-                        : X.intl.formatToPlainString(X.t["4chKQu"], { guildName: l.name })
-                    : X.intl.formatToPlainString(X.t.sddlGK, { server: l.name })),
-            (0, i.jsxs)("div", {
+            null != i &&
+                (t = (0, _.Lt)(l?.flags ?? 0, J.jUm.EMBEDDED)
+                    ? l.type === u.$.WATCHING
+                        ? q.intl.formatToPlainString(q.t["M/L8ot"], { guildName: i.name })
+                        : q.intl.formatToPlainString(q.t["4chKQu"], { guildName: i.name })
+                    : q.intl.formatToPlainString(q.t.sddlGK, { server: i.name })),
+            (0, r.jsxs)("div", {
                 className: ee.headerContainer,
                 children: [
-                    (0, i.jsxs)(h.D, {
+                    (0, r.jsxs)(f.D, {
                         className: e ? ee.headerTextEmptyBody : ee.headerTextNormal,
                         variant: a ? "body-xs/semibold" : "body-sm/medium",
                         children: [
-                            (0, i.jsx)(A.A, { children: t }),
-                            null != u && null == l && (0, i.jsx)(ea, { provider: u }),
+                            (0, r.jsx)(E.A, { children: t }),
+                            null != d && null == i && (0, r.jsx)(ea, { provider: d }),
                         ],
                     }),
-                    r?.(),
+                    s?.(),
                 ],
             })
         );
     }
     renderXboxImage() {
-        return (0, i.jsx)("div", {
+        return (0, r.jsx)("div", {
             className: ee.assets,
-            children: (0, i.jsx)("img", {
+            children: (0, r.jsx)("img", {
                 alt: "",
-                src: E.A.get(K.fg2.XBOX).icon.customPNG,
-                className: s()(this.getTypeClass("assetsLargeImage", "Xbox")),
+                src: O.A.get(J.fg2.XBOX).icon.customPNG,
+                className: l()(this.getTypeClass("assetsLargeImage", "Xbox")),
             }),
         });
     }
     renderImage(e) {
         let t,
             n,
-            { type: l } = this.props,
-            { assets: a, application_id: r } = e;
+            { type: i } = this.props,
+            { assets: a, application_id: s } = e;
         if (null == a || (null == a.large_image && null == a.small_image)) return null;
-        (0, z.A)(e) && (t = en[l]);
-        let o = (0, J.A)(e),
-            u =
+        (0, z.A)(e) && (t = en[i]);
+        let o = (0, K.A)(e),
+            d =
                 null != a.large_image
-                    ? (0, i.jsx)("img", {
+                    ? (0, r.jsx)("img", {
                           alt: a.large_text ?? "",
-                          src: (0, V.uD)(r, a.large_image, t ?? [q.iu.LARGE, q.iu.LARGE]),
-                          className: s()(
+                          src: (0, V.uD)(s, a.large_image, t ?? [Z.iu.LARGE, Z.iu.LARGE]),
+                          className: l()(
                               this.getTypeClass(
                                   "assetsLargeImage",
-                                  this.isStreamerOnTypeActivityFeed() ? K.fg2.TWITCH : "",
+                                  this.isStreamerOnTypeActivityFeed() ? J.fg2.TWITCH : "",
                               ),
                               {
                                   [this.getTypeClass("assetsLargeMask") ?? ""]: null != a.small_image,
@@ -227,16 +227,16 @@ class er extends a.PureComponent {
                           ),
                       })
                     : null;
-        if (o) u = (0, i.jsx)(f.Anchor, { onClick: this.handleOpenSpotifyAlbum, children: u });
-        else if ((0, M.Cy)(e)) {
-            let t = (0, M.UW)(e);
+        if (o) d = (0, r.jsx)(h.Anchor, { onClick: this.handleOpenSpotifyAlbum, children: d });
+        else if ((0, G.Cy)(e)) {
+            let t = (0, G.UW)(e);
             if (null == t) return null;
-            u = (0, i.jsx)(_.Ay, {
-                mask: _.Ay.Masks.SQUIRCLE,
-                width: q.iu.SMALL,
-                height: q.iu.SMALL,
-                children: (0, i.jsx)("img", {
-                    src: F.Ay.getGuildIconURL({ id: t.guildId, icon: a.small_image, size: q.iu.SMALL }) ?? void 0,
+            d = (0, r.jsx)(L.Ay, {
+                mask: L.Ay.Masks.SQUIRCLE,
+                width: Z.iu.SMALL,
+                height: Z.iu.SMALL,
+                children: (0, r.jsx)("img", {
+                    src: H.Ay.getGuildIconURL({ id: t.guildId, icon: a.small_image, size: Z.iu.SMALL }) ?? void 0,
                     className: ee.assetsLargeImageVoiceChannel,
                     alt: "",
                 }),
@@ -245,137 +245,137 @@ class er extends a.PureComponent {
         return (this.isStreamerOnTypeActivityFeed() &&
             null != e.url &&
             "" !== e.url &&
-            (u = (0, i.jsxs)("div", {
+            (d = (0, r.jsxs)("div", {
                 className: ee.twitchImageContainer,
                 children: [
-                    (0, i.jsxs)("div", {
+                    (0, r.jsxs)("div", {
                         className: ee.twitchImageOverlay,
                         children: [
-                            (0, i.jsx)(g.H, { className: ee.streamName, children: e.name }),
-                            (0, i.jsx)(x.E, {
+                            (0, r.jsx)(I.H, { className: ee.streamName, children: e.name }),
+                            (0, r.jsx)(p.E, {
                                 variant: "body-xs/semibold",
                                 color: "none",
                                 className: ee.streamGame,
-                                children: X.intl.format(X.t.gmCZRY, { game: e.details }),
+                                children: q.intl.format(q.t.gmCZRY, { game: e.details }),
                             }),
                         ],
                     }),
-                    (0, i.jsx)(f.Anchor, { className: ee.twitchBackgroundImage, href: e.url, children: u }),
+                    (0, r.jsx)(h.Anchor, { className: ee.twitchBackgroundImage, href: e.url, children: d }),
                 ],
             })),
-        (0, M.Cy)(e) ||
+        (0, G.Cy)(e) ||
             null == a.small_image ||
-            (n = (0, i.jsx)(I.m, {
+            (n = (0, r.jsx)(m.m, {
                 text: "" !== a.small_text ? a.small_text : null,
                 position: "top",
-                children: (0, i.jsx)("img", {
+                children: (0, r.jsx)("img", {
                     alt: a.small_text ?? "",
-                    src: (0, V.uD)(r, a.small_image, [q.iu.SMALL, q.iu.SMALL]),
-                    className: this.getTypeClass("assetsSmallImage", null == u ? "WithoutLargeImage" : void 0),
+                    src: (0, V.uD)(s, a.small_image, [Z.iu.SMALL, Z.iu.SMALL]),
+                    className: this.getTypeClass("assetsSmallImage", null == d ? "WithoutLargeImage" : void 0),
                 }),
             })),
-        null == u)
-            ? (0, i.jsx)("div", { className: ee.assets, children: n })
-            : (0, i.jsxs)("div", {
+        null == d)
+            ? (0, r.jsx)("div", { className: ee.assets, children: n })
+            : (0, r.jsxs)("div", {
                   className: ee.assets,
                   children: [
-                      (0, i.jsx)(I.m, {
+                      (0, r.jsx)(m.m, {
                           text: null != a.large_text ? a.large_text : null,
                           position: "top",
-                          children: u,
+                          children: d,
                       }),
                       n,
                   ],
               });
     }
     renderGameImage(e) {
-        let { user: t, type: n, application: l, activityGuild: a } = this.props;
-        return null != e.assets || (0, H.A)(e) || e.type !== d.$.PLAYING || "ActivityFeed" === n || t.bot
+        let { user: t, type: n, application: i, activityGuild: a } = this.props;
+        return null != e.assets || (0, W.A)(e) || e.type !== u.$.PLAYING || "ActivityFeed" === n || t.bot
             ? null
-            : null == l && null != a
-              ? (0, i.jsx)("div", { className: s()(ee.gameIcon, ee.screenshareIcon) })
-              : (0, i.jsx)(b.A, { className: ee.gameIcon, game: l });
+            : null == i && null != a
+              ? (0, r.jsx)("div", { className: l()(ee.gameIcon, ee.screenshareIcon) })
+              : (0, r.jsx)(b.A, { className: ee.gameIcon, game: i });
     }
     renderName(e) {
-        let { user: t, application: n, hideName: l } = this.props;
-        if (l) return null;
-        let { details: a, type: r } = e;
-        if (r === d.$.CUSTOM_STATUS) return null;
-        let o = (0, B.A)(e),
-            u = e.name,
-            c = u;
+        let { user: t, application: n, hideName: i } = this.props;
+        if (i) return null;
+        let { details: a, type: s } = e;
+        if (s === u.$.CUSTOM_STATUS) return null;
+        let o = (0, Y.A)(e),
+            d = e.name,
+            c = d;
         return (o && null != n
-            ? (c = (0, i.jsx)("span", { className: ee.activityName, children: c }))
+            ? (c = (0, r.jsx)("span", { className: ee.activityName, children: c }))
             : !o &&
-              ((u = a),
+              ((d = a),
               (c = a),
-              (0, J.A)(e) && null != e.sync_id && null != a
-                  ? (c = (0, i.jsx)(f.Anchor, {
+              (0, K.A)(e) && null != e.sync_id && null != a
+                  ? (c = (0, r.jsx)(h.Anchor, {
                         className: ee.bodyLink,
                         onClick: this.handleOpenSpotifyTrack,
                         children: a,
                     }))
-                  : (0, M.Cy)(e) && (c = e.name)),
+                  : (0, G.Cy)(e) && (c = e.name)),
         null == c)
             ? null
-            : (0, i.jsx)(x.E, {
-                  title: u,
+            : (0, r.jsx)(p.E, {
+                  title: d,
                   variant: "body-sm/semibold",
-                  className: s()((0, $.t)(ee, "name", t.bot ? "wrap" : "normal")),
+                  className: l()((0, j.t)(ee, "name", t.bot ? "wrap" : "normal")),
                   children: c,
               });
     }
     renderDetails(e) {
         let t,
-            { details: n, state: l } = e,
+            { details: n, state: i } = e,
             a = n,
-            r = n;
-        if (e.type === d.$.CUSTOM_STATUS) a = l;
-        else if (!(0, B.A)(e))
-            if (((a = l), (r = l), (0, J.A)(e) && null != l)) {
+            s = n;
+        if (e.type === u.$.CUSTOM_STATUS) a = i;
+        else if (!(0, Y.A)(e))
+            if (((a = i), (s = i), (0, K.A)(e) && null != i)) {
                 let t = (t, n) =>
-                    (0, i.jsx)(
-                        L.A,
+                    (0, r.jsx)(
+                        w.A,
                         {
-                            artists: l,
+                            artists: i,
                             linkClassName: ee.bodyLink,
                             canOpen: null != e.sync_id,
                             onOpenSpotifyArtist: this.handleOpenSpotifyArtist,
                         },
                         n,
                     );
-                a = X.intl.format(X.t.uU9le8, { artists: r, artistsHook: t });
-            } else (0, M.Cy)(e) && (a = e.assets?.small_text);
+                a = q.intl.format(q.t.uU9le8, { artists: s, artistsHook: t });
+            } else (0, G.Cy)(e) && (a = e.assets?.small_text);
         return null == a || "" === a
             ? null
-            : ((0, z.A)(e) && (a = X.intl.formatToPlainString(X.t.gmCZRY, { game: a })), null != t)
-              ? (0, i.jsx)(v.D, { onClick: t, title: r ?? void 0, className: ee.clickableDetails, children: a })
-              : (0, i.jsx)("div", {
-                    title: r ?? void 0,
-                    className: (0, z.A)(e) || (0, J.A)(e) ? ee.detailsWrap : ee.details,
+            : ((0, z.A)(e) && (a = q.intl.formatToPlainString(q.t.gmCZRY, { game: a })), null != t)
+              ? (0, r.jsx)(g.D, { onClick: t, title: s ?? void 0, className: ee.clickableDetails, children: a })
+              : (0, r.jsx)("div", {
+                    title: s ?? void 0,
+                    className: (0, z.A)(e) || (0, K.A)(e) ? ee.detailsWrap : ee.details,
                     children: a,
                 });
     }
     renderChannelDetails(e) {
-        let { activityGuild: t, showChannelDetails: n, channel: l } = this.props;
+        let { activityGuild: t, showChannelDetails: n, channel: i } = this.props;
         return n && null != t
-            ? null == l
-                ? (0, i.jsx)("div", {
-                      className: (0, z.A)(e) || (0, J.A)(e) ? ee.detailsWrap : ee.details,
-                      children: X.intl.format(X.t["hq/Qze"], { guildName: t.name }),
+            ? null == i
+                ? (0, r.jsx)("div", {
+                      className: (0, z.A)(e) || (0, K.A)(e) ? ee.detailsWrap : ee.details,
+                      children: q.intl.format(q.t["hq/Qze"], { guildName: t.name }),
                   })
-                : (0, i.jsxs)("div", {
-                      className: s()((0, z.A)(e) || (0, J.A)(e) ? ee.detailsWrap : ee.details, ee.guildDetails),
+                : (0, r.jsxs)("div", {
+                      className: l()((0, z.A)(e) || (0, K.A)(e) ? ee.detailsWrap : ee.details, ee.guildDetails),
                       children: [
-                          (0, i.jsx)(O.Ay, { guild: t, size: O.Ay.Sizes.SMOL, className: ee.guildIcon }),
-                          (0, i.jsx)(T.ChevronSmallRightIcon, { size: "xxs", color: "currentColor" }),
-                          (0, i.jsxs)("div", {
+                          (0, r.jsx)(P.Ay, { guild: t, size: P.Ay.Sizes.SMOL, className: ee.guildIcon }),
+                          (0, r.jsx)(T.ChevronSmallRightIcon, { size: "xxs", color: "currentColor" }),
+                          (0, r.jsxs)("div", {
                               className: ee.voiceChannelInfo,
                               children: [
-                                  (0, i.jsx)(S.VoiceNormalIcon, { size: "xxs", color: "currentColor" }),
-                                  (0, i.jsx)(x.E, {
+                                  (0, r.jsx)(S.VoiceNormalIcon, { size: "xxs", color: "currentColor" }),
+                                  (0, r.jsx)(p.E, {
                                       variant: "body-xs/normal",
-                                      children: (0, C.m1)(l, k.default, Y.A),
+                                      children: (0, R.m1)(i, B.default, F.A),
                                   }),
                               ],
                           }),
@@ -385,13 +385,13 @@ class er extends a.PureComponent {
     }
     renderTimePlayed(e) {
         let { activityGuild: t } = this.props;
-        if (!(0, B.A)(e) || (0, J.A)(e)) return null;
+        if (!(0, Y.A)(e) || (0, K.A)(e)) return null;
         let { timestamps: n } = e;
         return null == n
             ? null
-            : (0, H.A)(e)
-              ? (0, i.jsx)(el, { timestamps: n })
-              : (0, i.jsx)(U.Ay, {
+            : (0, W.A)(e)
+              ? (0, r.jsx)(ei, { timestamps: n })
+              : (0, r.jsx)(U.Ay, {
                     start: n.start,
                     location: U.Ay.Locations.USER_ACTIVITY,
                     className: ee.playTime,
@@ -399,40 +399,40 @@ class er extends a.PureComponent {
                 });
     }
     renderTimeBar(e) {
-        if (!(0, J.A)(e)) return null;
+        if (!(0, K.A)(e)) return null;
         let { timestamps: t } = e;
         if (null == t) return null;
-        let { start: n, end: l } = t;
-        return null == n || null == l
+        let { start: n, end: i } = t;
+        return null == n || null == i
             ? null
-            : (0, i.jsx)(Q.A, {
+            : (0, r.jsx)(Q.A, {
                   start: n,
-                  end: l,
+                  end: i,
                   className: this.getTypeClass("timeBar"),
                   themed: "VoiceChannel" === this.props.type,
               });
     }
     renderState(e, t) {
         let n,
-            { state: l, party: a, assets: r } = e,
-            s = l,
-            o = l;
-        if (!(0, B.A)(e) && ((s = r?.large_text), (o = r?.large_text), (0, J.A)(e) && null != s)) {
+            { state: i, party: a, assets: s } = e,
+            l = i,
+            o = i;
+        if (!(0, Y.A)(e) && ((l = s?.large_text), (o = s?.large_text), (0, K.A)(e) && null != l)) {
             let t = (t, n) =>
                 null != e.sync_id && null != o
-                    ? (0, i.jsx)(
-                          f.Anchor,
+                    ? (0, r.jsx)(
+                          h.Anchor,
                           { className: ee.bodyLink, onClick: this.handleOpenSpotifyAlbum, children: o },
                           n,
                       )
                     : o;
-            s = X.intl.format(X.t.vOLBEy, { album: o, albumHook: t });
+            l = q.intl.format(q.t.vOLBEy, { album: o, albumHook: t });
         }
-        return (null != s && "" !== s && e.type !== d.$.CUSTOM_STATUS) || (0, M.Cy)(e)
-            ? (a?.size == null && [q.I4].includes(e.application_id ?? "")
-                  ? (n = X.intl.formatToPlainString(X.t["u//9By"], { count: "0", max: t?.getMaxParticipants() ?? 0 }))
-                  : (0, M.Cy)(e) && a?.size != null
-                    ? (n = X.intl.formatToPlainString(X.t["JC/3xw"], {
+        return (null != l && "" !== l && e.type !== u.$.CUSTOM_STATUS) || (0, G.Cy)(e)
+            ? (a?.size == null && [Z.I4].includes(e.application_id ?? "")
+                  ? (n = q.intl.formatToPlainString(q.t["u//9By"], { count: "0", max: t?.getMaxParticipants() ?? 0 }))
+                  : (0, G.Cy)(e) && a?.size != null
+                    ? (n = q.intl.formatToPlainString(q.t["JC/3xw"], {
                           numSpeakers: a.size[0],
                           numListeners: a.size[1] - a.size[0],
                       }))
@@ -440,13 +440,13 @@ class er extends a.PureComponent {
                       a.size.length >= 2 &&
                       (n =
                           0 === a.size[1]
-                              ? X.intl.formatToPlainString(X.t.IM4J4e, { count: a.size[0] })
-                              : X.intl.formatToPlainString(X.t["u//9By"], { count: a.size[0], max: a.size[1] })),
-              (0, i.jsxs)("div", {
+                              ? q.intl.formatToPlainString(q.t.IM4J4e, { count: a.size[0] })
+                              : q.intl.formatToPlainString(q.t["u//9By"], { count: a.size[0], max: a.size[1] })),
+              (0, r.jsxs)("div", {
                   className: ee.state,
                   children: [
-                      (0, i.jsx)("span", { title: o, children: s }),
-                      null != n ? (0, i.jsxs)("span", { children: [" ", n] }) : null,
+                      (0, r.jsx)("span", { title: o, children: l }),
+                      null != n ? (0, r.jsxs)("span", { children: [" ", n] }) : null,
                   ],
               }))
             : null;
@@ -456,97 +456,97 @@ class er extends a.PureComponent {
             {
                 type: t,
                 renderActions: n,
-                className: l,
+                className: i,
                 application: a,
-                onClose: r,
+                onClose: s,
                 onOpenGameProfileModal: o,
             } = this.props,
-            u = this.activity;
-        if (null == u || u.type === d.$.CUSTOM_STATUS) return null;
+            d = this.activity;
+        if (null == d || d.type === u.$.CUSTOM_STATUS) return null;
         let c = "ActivityFeed" === t,
-            m = "StreamPreview" === t,
-            A = !1;
-        if ((0, W.A)(u)) ((e = this.renderXboxImage()), (A = !0));
+            _ = "StreamPreview" === t,
+            E = !1;
+        if ((0, $.A)(d)) ((e = this.renderXboxImage()), (E = !0));
         else {
-            let t = (0, D.Gf)(this.props.user.id, u ?? void 0);
-            (t.isSpotify || (e = (0, i.jsx)(D.Tf, { resolvedActivity: t })),
-                null == e && (A = null != (e = this.renderGameImage(u))));
+            let t = (0, M.Gf)(this.props.user.id, d ?? void 0);
+            (t.isSpotify || (e = (0, r.jsx)(M.Tf, { resolvedActivity: t })),
+                null == e && (E = null != (e = this.renderGameImage(d))));
         }
-        let p = this.renderName(u),
-            h = this.renderDetails(u),
-            f = this.renderState(u, a),
-            g = this.renderTimePlayed(u),
-            x = this.renderChannelDetails(u),
-            I = null != n ? n() : null,
-            T = this.renderTimeBar(u),
-            S = ![e, p, h, f, g, T, I].some((e) => null != e);
-        return (0, i.jsxs)("div", {
-            className: s()(this.getTypeClass("activity"), l),
+        let A = this.renderName(d),
+            f = this.renderDetails(d),
+            h = this.renderState(d, a),
+            I = this.renderTimePlayed(d),
+            p = this.renderChannelDetails(d),
+            m = null != n ? n() : null,
+            T = this.renderTimeBar(d),
+            S = ![e, A, f, h, I, T, m].some((e) => null != e);
+        return (0, r.jsxs)("div", {
+            className: l()(this.getTypeClass("activity"), i),
             children: [
                 this.renderHeader(S),
-                (0, i.jsx)("div", {
-                    className: A ? ee.bodyAlignCenter : ee.bodyNormal,
-                    children: (0, i.jsxs)("div", {
+                (0, r.jsx)("div", {
+                    className: E ? ee.bodyAlignCenter : ee.bodyNormal,
+                    children: (0, r.jsxs)("div", {
                         className: ee.activityDetails,
                         children: [
                             e,
                             this.isStreamerOnTypeActivityFeed()
                                 ? null
-                                : (0, i.jsxs)(j.A.Child, {
-                                      className: s()(
-                                          (0, $.t)(
+                                : (0, r.jsxs)(y.A.Child, {
+                                      className: l()(
+                                          (0, j.t)(
                                               ee,
                                               "content",
-                                              A ? "GameImage" : null != e ? "Images" : "NoImages",
+                                              E ? "GameImage" : null != e ? "Images" : "NoImages",
                                               t,
                                           ),
                                       ),
                                       children: [
-                                          (0, i.jsxs)(v.D, {
-                                              className: s()(null != o && ee.openGameProfile),
+                                          (0, r.jsxs)(g.D, {
+                                              className: l()(null != o && ee.openGameProfile),
                                               onClick:
                                                   null != o
                                                       ? (e) => {
-                                                            (o(e), r?.());
+                                                            (o(e), s?.());
                                                         }
                                                       : void 0,
-                                              children: [p, h, f, g],
+                                              children: [A, f, h, I],
                                           }),
-                                          x,
-                                          m ? null : T,
-                                          c ? I : null,
+                                          p,
+                                          _ ? null : T,
+                                          c ? m : null,
                                       ],
                                   }),
                         ],
                     }),
                 }),
-                m ? I : null,
-                (0, i.jsx)(ei, { activity: u }),
+                _ ? m : null,
+                (0, r.jsx)(er, { activity: d }),
             ],
         });
     }
     handleOpenSpotifyTrack = () => {
         let { activity: e, onOpenSpotifyTrack: t } = this.props;
-        (u()(null != e, "Spotify activity was null"), t?.(e));
+        (d()(null != e, "Spotify activity was null"), t?.(e));
     };
     handleOpenSpotifyArtist = (e) => {
-        let { activity: t, onOpenSpotifyArtist: n, user: l } = this.props;
-        (u()(null != t, "Spotify activity was null"), n?.(t, l.id, e));
+        let { activity: t, onOpenSpotifyArtist: n, user: i } = this.props;
+        (d()(null != t, "Spotify activity was null"), n?.(t, i.id, e));
     };
     handleOpenSpotifyAlbum = () => {
         let { activity: e, onOpenSpotifyAlbum: t, user: n } = this.props;
-        (u()(null != e, "Spotify activity was null"), t?.(e, n.id));
+        (d()(null != e, "Spotify activity was null"), t?.(e, n.id));
     };
 }
-function es(e) {
-    let t = (0, R.A)({
+function el(e) {
+    let t = (0, v.A)({
         location: "UserActivity",
         applicationId: e.application?.id ?? e.activity?.application_id,
-        source: P.GameProfileSources.UserProfile,
+        source: D.GameProfileSources.UserProfile,
         sourceUserId: e.user.id,
         trackEntryPointImpression: !0,
     });
-    return (0, i.jsx)(er, { ...e, onOpenGameProfileModal: t });
+    return (0, r.jsx)(es, { ...e, onOpenGameProfileModal: t });
 }
-es.Types = et;
-let eo = es;
+el.Types = et;
+let eo = el;

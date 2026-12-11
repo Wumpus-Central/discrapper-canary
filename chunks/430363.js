@@ -1,4 +1,4 @@
-let l = (0, n(945810).mj)({
+let i = (0, n(945810).mj)({
     name: "2026-01-voice-dares-v0",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -9,7 +9,7 @@ n.d(
     {},
     {
         Uk: function (e) {
-            return l.useConfig({ location: e }).enabled;
+            return i.useConfig({ location: e }).enabled;
         },
     },
 );

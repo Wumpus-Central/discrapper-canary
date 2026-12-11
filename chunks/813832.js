@@ -4,12 +4,12 @@ var n = l(582128),
     a = l(311043),
     s = l(454908),
     r = l(958805),
-    o = l(61881),
-    c = l(435558),
+    c = l(61881),
+    o = l(435558),
     d = l(196765),
     u = l(540185),
     m = l(282435);
-let g = (0, c.sampleSize)(m.sx, m.sx.length),
+let g = (0, o.sampleSize)(m.sx, m.sx.length),
     x = (0, d.v)((e, t) => ({
         stack: [],
         wishlistStack: [],
@@ -71,7 +71,7 @@ function f(e) {
         let { remove: t, peekedGameIds: l } = x(),
             r = n.useMemo(() => l[e] ?? [], [l, e]);
         (0, s.x)(r);
-        let o = (0, i.yK)([a.A], () => r.map((e) => a.A.isFetching(e)));
+        let c = (0, i.yK)([a.A], () => r.map((e) => a.A.isFetching(e)));
         n.useEffect(() => {
             for (let l of r) {
                 let n = a.A.didFetchingFail(l),
@@ -80,18 +80,18 @@ function f(e) {
                     r = null != a.A.getCoverImageUrl(l);
                 (n || i || (s && !r)) && t(l, e);
             }
-        }, [r, t, e, o]);
+        }, [r, t, e, c]);
     })(e);
-    let o = n.useMemo(() => r[e] ?? [], [r, e]),
-        c = n.useCallback(
+    let c = n.useMemo(() => r[e] ?? [], [r, e]),
+        o = n.useCallback(
             (l) => {
                 t(l, e);
             },
             [t, e],
         ),
-        d = (0, i.yK)([a.A], () => o.map((e) => a.A.isFetching(e)));
+        d = (0, i.yK)([a.A], () => c.map((e) => a.A.isFetching(e)));
     n.useEffect(() => {
-        let t = o.filter((e) => {
+        let t = c.filter((e) => {
             let t = a.A.didFetchingFail(e),
                 l = a.A.hasNoData(e),
                 n = !!a.A.getGame(e),
@@ -99,22 +99,22 @@ function f(e) {
             return t || l || (n && !i);
         });
         t.length > 0 && l(t, e);
-    }, [o, e, l, d]);
-    let u = n.useMemo(() => o.map((e) => ({ gameId: e })), [o]);
-    return { gameIds: o, games: u, onAddGame: c };
+    }, [c, e, l, d]);
+    let u = n.useMemo(() => c.map((e) => ({ gameId: e })), [c]);
+    return { gameIds: c, games: u, onAddGame: o };
 }
 function h(e, t) {
-    let [l, a, s, c] = (0, i.yK)([o.A], () => [
-            o.A.suggestedFetchAttempted,
-            o.A.suggestedFetchError,
-            o.A.suggestedGameIds,
-            o.A.suggestedFetchIsLoading,
+    let [l, a, s, o] = (0, i.yK)([c.A], () => [
+            c.A.suggestedFetchAttempted,
+            c.A.suggestedFetchError,
+            c.A.suggestedGameIds,
+            c.A.suggestedFetchIsLoading,
         ]),
         { onLoad: d } = x();
     n.useEffect(() => {
         !l && e && r.A.fetchSuggestedGames();
     }, [l, e]);
-    let u = l && !c;
+    let u = l && !o;
     n.useEffect(() => {
         if (!u) return;
         let e = t.map((e) => e.games).flat();

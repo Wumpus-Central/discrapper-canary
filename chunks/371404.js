@@ -25,8 +25,8 @@ e.exports = function (e, i, a, o) {
                               for (var c = l, d = 0; d < 4; ++d) {
                                   var f = n(c, e, a);
                                   if (0 === f) break;
-                                  var p = r(c, e, a) - t;
-                                  c -= p / f;
+                                  var h = r(c, e, a) - t;
+                                  c -= h / f;
                               }
                               return c;
                           }

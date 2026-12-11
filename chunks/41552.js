@@ -1,7 +1,7 @@
 e.exports = function (e, t, n, r) {
-    for (var a = -1, o = null == e ? 0 : e.length; ++a < o;) {
-        var i = e[a];
-        t(r, i, n(i), e);
+    for (var i = -1, a = null == e ? 0 : e.length; ++i < a;) {
+        var o = e[i];
+        t(r, o, n(o), e);
     }
     return r;
 };

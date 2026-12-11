@@ -46,9 +46,9 @@ var n,
     ((a = l || (l = {}))[(a.number = 0)] = "number"),
     (a[(a.dateTime = 1)] = "dateTime"));
 var f = /[ \xA0\u1680\u2000-\u200A\u202F\u205F\u3000]/,
-    p =
+    h =
         /(?:[Eec]{1,6}|G{1,5}|[Qq]{1,5}|(?:[yYur]+|U{1,5})|[ML]{1,5}|d{1,2}|D{1,3}|F{1}|[abB]{1,5}|[hkHK]{1,2}|w{1,2}|W{1}|m{1,2}|s{1,2}|[zZOvVxX]{1,4})(?=([^']*'[^']*')*[^']*$)/g,
-    h = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i,
+    p = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i,
     m = /^\.(?:(0+)(\*)?|(#+)|(0+)(#+))$/g,
     g = /^(@+)?(\+|#+)?[rs]?$/g,
     y = /(\*)(0+)|(#+)(0+)|(0+)/g,
@@ -75,7 +75,7 @@ function b(e) {
         t
     );
 }
-function w(e) {
+function _(e) {
     switch (e) {
         case "sign-auto":
             return { signDisplay: "auto" };
@@ -99,8 +99,8 @@ function w(e) {
             return { signDisplay: "never" };
     }
 }
-function _(e) {
-    var t = w(e);
+function w(e) {
+    var t = _(e);
     return t || {};
 }
 var E = {
@@ -379,16 +379,16 @@ var E = {
         "te-IN": ["hB", "h", "H"],
         "zu-ZA": ["H", "hB", "hb", "h"],
     },
-    C = new RegExp("^".concat(f.source, "*")),
-    x = new RegExp("".concat(f.source, "*$"));
-function T(e, t) {
+    x = new RegExp("^".concat(f.source, "*")),
+    T = new RegExp("".concat(f.source, "*$"));
+function C(e, t) {
     return { start: e, end: t };
 }
-var S = !!String.prototype.startsWith && "_a".startsWith("a", 1),
-    P = !!String.fromCodePoint,
-    M = !!Object.fromEntries,
-    k = !!String.prototype.codePointAt,
-    A = !!String.prototype.trimStart,
+var P = !!String.prototype.startsWith && "_a".startsWith("a", 1),
+    S = !!String.fromCodePoint,
+    k = !!Object.fromEntries,
+    A = !!String.prototype.codePointAt,
+    M = !!String.prototype.trimStart,
     R = !!String.prototype.trimEnd,
     O = Number.isSafeInteger
         ? Number.isSafeInteger
@@ -397,18 +397,18 @@ var S = !!String.prototype.startsWith && "_a".startsWith("a", 1),
           },
     I = !0;
 try {
-    I = (null == (u = $("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu").exec("a")) ? void 0 : u[0]) === "a";
+    I = (null == (u = B("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu").exec("a")) ? void 0 : u[0]) === "a";
 } catch (e) {
     I = !1;
 }
-var D = S
+var D = P
         ? function (e, t, r) {
               return e.startsWith(t, r);
           }
         : function (e, t, r) {
               return e.slice(r, r + t.length) === t;
           },
-    N = P
+    L = S
         ? String.fromCodePoint
         : function () {
               for (var e, t = [], r = 0; r < arguments.length; r++) t[r] = arguments[r];
@@ -421,7 +421,7 @@ var D = S
               }
               return n;
           },
-    L = M
+    N = k
         ? Object.fromEntries
         : function (e) {
               for (var t = {}, r = 0; r < e.length; r++) {
@@ -432,7 +432,7 @@ var D = S
               }
               return t;
           },
-    F = k
+    F = A
         ? function (e, t) {
               return e.codePointAt(t);
           }
@@ -446,25 +446,25 @@ var D = S
                       : ((i - 55296) << 10) + (r - 56320) + 65536;
               }
           },
-    j = A
+    j = M
         ? function (e) {
               return e.trimStart();
           }
         : function (e) {
-              return e.replace(C, "");
+              return e.replace(x, "");
           },
-    B = R
+    V = R
         ? function (e) {
               return e.trimEnd();
           }
         : function (e) {
-              return e.replace(x, "");
+              return e.replace(T, "");
           };
-function $(e, t) {
+function B(e, t) {
     return new RegExp(e, t);
 }
 if (I) {
-    var U = $("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu");
+    var U = B("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu");
     c = function (e, t) {
         var r;
         return ((U.lastIndex = t), null != (r = U.exec(e)[1]) ? r : "");
@@ -729,9 +729,9 @@ if (I) {
                 break;
             (r.push(i), (t += i >= 65536 ? 2 : 1));
         }
-        return N.apply(void 0, r);
+        return L.apply(void 0, r);
     };
-var W = (function () {
+var $ = (function () {
     function e(e, t) {
         (void 0 === t && (t = {}),
             (this.message = e),
@@ -756,9 +756,9 @@ var W = (function () {
                 } else if (125 === i && e > 0) break;
                 else if (35 === i && ("plural" === t || "selectordinal" === t)) {
                     var l = this.clonePosition();
-                    (this.bump(), n.push({ type: s.pound, location: T(l, this.clonePosition()) }));
+                    (this.bump(), n.push({ type: s.pound, location: C(l, this.clonePosition()) }));
                 } else if (60 !== i || this.ignoreTag || 47 !== this.peek())
-                    if (60 === i && !this.ignoreTag && V(this.peek() || 0)) {
+                    if (60 === i && !this.ignoreTag && W(this.peek() || 0)) {
                         var a = this.parseTag(e, t);
                         if (a.err) return a;
                         n.push(a.val);
@@ -767,7 +767,7 @@ var W = (function () {
                         if (a.err) return a;
                         n.push(a.val);
                     }
-                else if (!r) return this.error(o.UNMATCHED_CLOSING_TAG, T(this.clonePosition(), this.clonePosition()));
+                else if (!r) return this.error(o.UNMATCHED_CLOSING_TAG, C(this.clonePosition(), this.clonePosition()));
                 else break;
             }
             return { val: n, err: null };
@@ -778,22 +778,22 @@ var W = (function () {
             var n = this.parseTagName();
             if ((this.bumpSpace(), this.bumpIf("/>")))
                 return {
-                    val: { type: s.literal, value: "<".concat(n, "/>"), location: T(r, this.clonePosition()) },
+                    val: { type: s.literal, value: "<".concat(n, "/>"), location: C(r, this.clonePosition()) },
                     err: null,
                 };
-            if (!this.bumpIf(">")) return this.error(o.INVALID_TAG, T(r, this.clonePosition()));
+            if (!this.bumpIf(">")) return this.error(o.INVALID_TAG, C(r, this.clonePosition()));
             var i = this.parseMessage(e + 1, t, !0);
             if (i.err) return i;
             var a = i.val,
                 l = this.clonePosition();
-            if (!this.bumpIf("</")) return this.error(o.UNCLOSED_TAG, T(r, this.clonePosition()));
-            if (this.isEOF() || !V(this.char())) return this.error(o.INVALID_TAG, T(l, this.clonePosition()));
+            if (!this.bumpIf("</")) return this.error(o.UNCLOSED_TAG, C(r, this.clonePosition()));
+            if (this.isEOF() || !W(this.char())) return this.error(o.INVALID_TAG, C(l, this.clonePosition()));
             var u = this.clonePosition();
             return n !== this.parseTagName()
-                ? this.error(o.UNMATCHED_CLOSING_TAG, T(u, this.clonePosition()))
+                ? this.error(o.UNMATCHED_CLOSING_TAG, C(u, this.clonePosition()))
                 : (this.bumpSpace(), this.bumpIf(">"))
-                  ? { val: { type: s.tag, value: n, children: a, location: T(r, this.clonePosition()) }, err: null }
-                  : this.error(o.INVALID_TAG, T(l, this.clonePosition()));
+                  ? { val: { type: s.tag, value: n, children: a, location: C(r, this.clonePosition()) }, err: null }
+                  : this.error(o.INVALID_TAG, C(l, this.clonePosition()));
         }),
         (e.prototype.parseTagName = function () {
             var e,
@@ -843,12 +843,12 @@ var W = (function () {
                 }
                 break;
             }
-            var l = T(r, this.clonePosition());
+            var l = C(r, this.clonePosition());
             return { val: { type: s.literal, value: n, location: l }, err: null };
         }),
         (e.prototype.tryParseLeftAngleBracket = function () {
             var e;
-            return this.isEOF() || 60 !== this.char() || (!this.ignoreTag && (V((e = this.peek() || 0)) || 47 === e))
+            return this.isEOF() || 60 !== this.char() || (!this.ignoreTag && (W((e = this.peek() || 0)) || 47 === e))
                 ? null
                 : (this.bump(), "<");
         }),
@@ -881,7 +881,7 @@ var W = (function () {
                 else t.push(r);
                 this.bump();
             }
-            return N.apply(void 0, t);
+            return L.apply(void 0, t);
         }),
         (e.prototype.tryParseUnquoted = function (e, t) {
             if (this.isEOF()) return null;
@@ -891,29 +891,29 @@ var W = (function () {
                 (35 === r && ("plural" === t || "selectordinal" === t)) ||
                 (125 === r && e > 0)
                 ? null
-                : (this.bump(), N(r));
+                : (this.bump(), L(r));
         }),
         (e.prototype.parseArgument = function (e, t) {
             var r = this.clonePosition();
             if ((this.bump(), this.bumpSpace(), this.isEOF()))
-                return this.error(o.EXPECT_ARGUMENT_CLOSING_BRACE, T(r, this.clonePosition()));
-            if (125 === this.char()) return (this.bump(), this.error(o.EMPTY_ARGUMENT, T(r, this.clonePosition())));
+                return this.error(o.EXPECT_ARGUMENT_CLOSING_BRACE, C(r, this.clonePosition()));
+            if (125 === this.char()) return (this.bump(), this.error(o.EMPTY_ARGUMENT, C(r, this.clonePosition())));
             var n = this.parseIdentifierIfPossible().value;
-            if (!n) return this.error(o.MALFORMED_ARGUMENT, T(r, this.clonePosition()));
+            if (!n) return this.error(o.MALFORMED_ARGUMENT, C(r, this.clonePosition()));
             if ((this.bumpSpace(), this.isEOF()))
-                return this.error(o.EXPECT_ARGUMENT_CLOSING_BRACE, T(r, this.clonePosition()));
+                return this.error(o.EXPECT_ARGUMENT_CLOSING_BRACE, C(r, this.clonePosition()));
             switch (this.char()) {
                 case 125:
                     return (
                         this.bump(),
-                        { val: { type: s.argument, value: n, location: T(r, this.clonePosition()) }, err: null }
+                        { val: { type: s.argument, value: n, location: C(r, this.clonePosition()) }, err: null }
                     );
                 case 44:
                     if ((this.bump(), this.bumpSpace(), this.isEOF()))
-                        return this.error(o.EXPECT_ARGUMENT_CLOSING_BRACE, T(r, this.clonePosition()));
+                        return this.error(o.EXPECT_ARGUMENT_CLOSING_BRACE, C(r, this.clonePosition()));
                     return this.parseArgumentOptions(e, t, n, r);
                 default:
-                    return this.error(o.MALFORMED_ARGUMENT, T(r, this.clonePosition()));
+                    return this.error(o.MALFORMED_ARGUMENT, C(r, this.clonePosition()));
             }
         }),
         (e.prototype.parseIdentifierIfPossible = function () {
@@ -921,7 +921,7 @@ var W = (function () {
                 t = this.offset(),
                 r = c(this.message, t),
                 n = t + r.length;
-            return (this.bumpTo(n), { value: r, location: T(e, this.clonePosition()) });
+            return (this.bumpTo(n), { value: r, location: C(e, this.clonePosition()) });
         }),
         (e.prototype.parseArgumentOptions = function (e, t, r, n) {
             var i,
@@ -930,7 +930,7 @@ var W = (function () {
                 c = this.clonePosition();
             switch (u) {
                 case "":
-                    return this.error(o.EXPECT_ARGUMENT_TYPE, T(a, c));
+                    return this.error(o.EXPECT_ARGUMENT_TYPE, C(a, c));
                 case "number":
                 case "date":
                 case "time":
@@ -938,17 +938,17 @@ var W = (function () {
                     var f = null;
                     if (this.bumpIf(",")) {
                         this.bumpSpace();
-                        var h = this.clonePosition(),
+                        var p = this.clonePosition(),
                             m = this.parseSimpleArgStyleIfPossible();
                         if (m.err) return m;
-                        var g = B(m.val);
+                        var g = V(m.val);
                         if (0 === g.length)
-                            return this.error(o.EXPECT_ARGUMENT_STYLE, T(this.clonePosition(), this.clonePosition()));
-                        f = { style: g, styleLocation: T(h, this.clonePosition()) };
+                            return this.error(o.EXPECT_ARGUMENT_STYLE, C(this.clonePosition(), this.clonePosition()));
+                        f = { style: g, styleLocation: C(p, this.clonePosition()) };
                     }
                     var y = this.tryParseArgumentClose(n);
                     if (y.err) return y;
-                    var v = T(n, this.clonePosition());
+                    var v = C(n, this.clonePosition());
                     if (f && D(null == f ? void 0 : f.style, "::", 0)) {
                         var b = j(f.style.slice(2));
                         if ("number" === u) {
@@ -957,10 +957,10 @@ var W = (function () {
                             return { val: { type: s.number, value: r, location: v, style: m.val }, err: null };
                         }
                         if (0 === b.length) return this.error(o.EXPECT_DATE_TIME_SKELETON, v);
-                        var w,
-                            _ = b;
+                        var _,
+                            w = b;
                         this.locale &&
-                            (_ = (function (e, t) {
+                            (w = (function (e, t) {
                                 for (var r = "", n = 0; n < e.length; n++) {
                                     var i = e.charAt(n);
                                     if ("j" === i) {
@@ -1003,18 +1003,18 @@ var W = (function () {
                             })(b, this.locale));
                         var g = {
                             type: l.dateTime,
-                            pattern: _,
+                            pattern: w,
                             location: f.styleLocation,
                             parsedOptions: this.shouldParseSkeletons
-                                ? ((w = {}),
-                                  _.replace(p, function (e) {
+                                ? ((_ = {}),
+                                  w.replace(h, function (e) {
                                       var t = e.length;
                                       switch (e[0]) {
                                           case "G":
-                                              w.era = 4 === t ? "long" : 5 === t ? "narrow" : "short";
+                                              _.era = 4 === t ? "long" : 5 === t ? "narrow" : "short";
                                               break;
                                           case "y":
-                                              w.year = 2 === t ? "2-digit" : "numeric";
+                                              _.year = 2 === t ? "2-digit" : "numeric";
                                               break;
                                           case "Y":
                                           case "u":
@@ -1028,13 +1028,13 @@ var W = (function () {
                                               throw RangeError("`q/Q` (quarter) patterns are not supported");
                                           case "M":
                                           case "L":
-                                              w.month = ["numeric", "2-digit", "short", "long", "narrow"][t - 1];
+                                              _.month = ["numeric", "2-digit", "short", "long", "narrow"][t - 1];
                                               break;
                                           case "w":
                                           case "W":
                                               throw RangeError("`w/W` (week) patterns are not supported");
                                           case "d":
-                                              w.day = ["numeric", "2-digit"][t - 1];
+                                              _.day = ["numeric", "2-digit"][t - 1];
                                               break;
                                           case "D":
                                           case "F":
@@ -1043,20 +1043,20 @@ var W = (function () {
                                                   "`D/F/g` (day) patterns are not supported, use `d` instead",
                                               );
                                           case "E":
-                                              w.weekday = 4 === t ? "long" : 5 === t ? "narrow" : "short";
+                                              _.weekday = 4 === t ? "long" : 5 === t ? "narrow" : "short";
                                               break;
                                           case "e":
                                               if (t < 4)
                                                   throw RangeError("`e..eee` (weekday) patterns are not supported");
-                                              w.weekday = ["short", "long", "narrow", "short"][t - 4];
+                                              _.weekday = ["short", "long", "narrow", "short"][t - 4];
                                               break;
                                           case "c":
                                               if (t < 4)
                                                   throw RangeError("`c..ccc` (weekday) patterns are not supported");
-                                              w.weekday = ["short", "long", "narrow", "short"][t - 4];
+                                              _.weekday = ["short", "long", "narrow", "short"][t - 4];
                                               break;
                                           case "a":
-                                              w.hour12 = !0;
+                                              _.hour12 = !0;
                                               break;
                                           case "b":
                                           case "B":
@@ -1064,16 +1064,16 @@ var W = (function () {
                                                   "`b/B` (period) patterns are not supported, use `a` instead",
                                               );
                                           case "h":
-                                              ((w.hourCycle = "h12"), (w.hour = ["numeric", "2-digit"][t - 1]));
+                                              ((_.hourCycle = "h12"), (_.hour = ["numeric", "2-digit"][t - 1]));
                                               break;
                                           case "H":
-                                              ((w.hourCycle = "h23"), (w.hour = ["numeric", "2-digit"][t - 1]));
+                                              ((_.hourCycle = "h23"), (_.hour = ["numeric", "2-digit"][t - 1]));
                                               break;
                                           case "K":
-                                              ((w.hourCycle = "h11"), (w.hour = ["numeric", "2-digit"][t - 1]));
+                                              ((_.hourCycle = "h11"), (_.hour = ["numeric", "2-digit"][t - 1]));
                                               break;
                                           case "k":
-                                              ((w.hourCycle = "h24"), (w.hour = ["numeric", "2-digit"][t - 1]));
+                                              ((_.hourCycle = "h24"), (_.hour = ["numeric", "2-digit"][t - 1]));
                                               break;
                                           case "j":
                                           case "J":
@@ -1082,10 +1082,10 @@ var W = (function () {
                                                   "`j/J/C` (hour) patterns are not supported, use `h/H/K/k` instead",
                                               );
                                           case "m":
-                                              w.minute = ["numeric", "2-digit"][t - 1];
+                                              _.minute = ["numeric", "2-digit"][t - 1];
                                               break;
                                           case "s":
-                                              w.second = ["numeric", "2-digit"][t - 1];
+                                              _.second = ["numeric", "2-digit"][t - 1];
                                               break;
                                           case "S":
                                           case "A":
@@ -1093,7 +1093,7 @@ var W = (function () {
                                                   "`S/A` (second) patterns are not supported, use `s` instead",
                                               );
                                           case "z":
-                                              w.timeZoneName = t < 4 ? "short" : "long";
+                                              _.timeZoneName = t < 4 ? "short" : "long";
                                               break;
                                           case "Z":
                                           case "O":
@@ -1107,7 +1107,7 @@ var W = (function () {
                                       }
                                       return "";
                                   }),
-                                  w)
+                                  _)
                                 : {},
                         };
                         return {
@@ -1127,17 +1127,17 @@ var W = (function () {
                 case "plural":
                 case "selectordinal":
                 case "select":
-                    var C = this.clonePosition();
+                    var x = this.clonePosition();
                     if ((this.bumpSpace(), !this.bumpIf(",")))
-                        return this.error(o.EXPECT_SELECT_ARGUMENT_OPTIONS, T(C, (0, d.Cl)({}, C)));
+                        return this.error(o.EXPECT_SELECT_ARGUMENT_OPTIONS, C(x, (0, d.Cl)({}, x)));
                     this.bumpSpace();
-                    var x = this.parseIdentifierIfPossible(),
-                        S = 0;
-                    if ("select" !== u && "offset" === x.value) {
+                    var T = this.parseIdentifierIfPossible(),
+                        P = 0;
+                    if ("select" !== u && "offset" === T.value) {
                         if (!this.bumpIf(":"))
                             return this.error(
                                 o.EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE,
-                                T(this.clonePosition(), this.clonePosition()),
+                                C(this.clonePosition(), this.clonePosition()),
                             );
                         this.bumpSpace();
                         var m = this.tryParseDecimalInteger(
@@ -1145,33 +1145,33 @@ var W = (function () {
                             o.INVALID_PLURAL_ARGUMENT_OFFSET_VALUE,
                         );
                         if (m.err) return m;
-                        (this.bumpSpace(), (x = this.parseIdentifierIfPossible()), (S = m.val));
+                        (this.bumpSpace(), (T = this.parseIdentifierIfPossible()), (P = m.val));
                     }
-                    var P = this.tryParsePluralOrSelectOptions(e, u, t, x);
-                    if (P.err) return P;
+                    var S = this.tryParsePluralOrSelectOptions(e, u, t, T);
+                    if (S.err) return S;
                     var y = this.tryParseArgumentClose(n);
                     if (y.err) return y;
-                    var M = T(n, this.clonePosition());
+                    var k = C(n, this.clonePosition());
                     if ("select" === u)
-                        return { val: { type: s.select, value: r, options: L(P.val), location: M }, err: null };
+                        return { val: { type: s.select, value: r, options: N(S.val), location: k }, err: null };
                     return {
                         val: {
                             type: s.plural,
                             value: r,
-                            options: L(P.val),
-                            offset: S,
+                            options: N(S.val),
+                            offset: P,
                             pluralType: "plural" === u ? "cardinal" : "ordinal",
-                            location: M,
+                            location: k,
                         },
                         err: null,
                     };
                 default:
-                    return this.error(o.INVALID_ARGUMENT_TYPE, T(a, c));
+                    return this.error(o.INVALID_ARGUMENT_TYPE, C(a, c));
             }
         }),
         (e.prototype.tryParseArgumentClose = function (e) {
             return this.isEOF() || 125 !== this.char()
-                ? this.error(o.EXPECT_ARGUMENT_CLOSING_BRACE, T(e, this.clonePosition()))
+                ? this.error(o.EXPECT_ARGUMENT_CLOSING_BRACE, C(e, this.clonePosition()))
                 : (this.bump(), { val: !0, err: null });
         }),
         (e.prototype.parseSimpleArgStyleIfPossible = function () {
@@ -1181,7 +1181,7 @@ var W = (function () {
                         this.bump();
                         var r = this.clonePosition();
                         if (!this.bumpUntil("'"))
-                            return this.error(o.UNCLOSED_QUOTE_IN_ARGUMENT_STYLE, T(r, this.clonePosition()));
+                            return this.error(o.UNCLOSED_QUOTE_IN_ARGUMENT_STYLE, C(r, this.clonePosition()));
                         this.bump();
                         break;
                     case 123:
@@ -1202,7 +1202,7 @@ var W = (function () {
                 r = (function (e) {
                     if (0 === e.length) throw Error("Number skeleton cannot be empty");
                     for (
-                        var t = e.split(h).filter(function (e) {
+                        var t = e.split(p).filter(function (e) {
                                 return e.length > 0;
                             }),
                             r = [],
@@ -1265,7 +1265,7 @@ var W = (function () {
                                           t = (0, d.Cl)(
                                               (0, d.Cl)((0, d.Cl)({}, t), { notation: "scientific" }),
                                               n.options.reduce(function (e, t) {
-                                                  return (0, d.Cl)((0, d.Cl)({}, e), _(t));
+                                                  return (0, d.Cl)((0, d.Cl)({}, e), w(t));
                                               }, {}),
                                           );
                                           continue;
@@ -1273,7 +1273,7 @@ var W = (function () {
                                           t = (0, d.Cl)(
                                               (0, d.Cl)((0, d.Cl)({}, t), { notation: "engineering" }),
                                               n.options.reduce(function (e, t) {
-                                                  return (0, d.Cl)((0, d.Cl)({}, e), _(t));
+                                                  return (0, d.Cl)((0, d.Cl)({}, e), w(t));
                                               }, {}),
                                           );
                                           continue;
@@ -1364,7 +1364,7 @@ var W = (function () {
                                       t = (0, d.Cl)((0, d.Cl)({}, t), b(n.stem));
                                       continue;
                                   }
-                                  var a = w(n.stem);
+                                  var a = _(n.stem);
                                   a && (t = (0, d.Cl)((0, d.Cl)({}, t), a));
                                   var o = (function (e) {
                                       var t;
@@ -1405,7 +1405,7 @@ var W = (function () {
                             o.INVALID_PLURAL_ARGUMENT_SELECTOR,
                         );
                         if (f.err) return f;
-                        ((c = T(d, this.clonePosition())), (u = this.message.slice(d.offset, this.offset())));
+                        ((c = C(d, this.clonePosition())), (u = this.message.slice(d.offset, this.offset())));
                     } else break;
                 }
                 if (l.has(u))
@@ -1414,19 +1414,19 @@ var W = (function () {
                         c,
                     );
                 ("other" === u && (a = !0), this.bumpSpace());
-                var p = this.clonePosition();
+                var h = this.clonePosition();
                 if (!this.bumpIf("{"))
                     return this.error(
                         "select" === t
                             ? o.EXPECT_SELECT_ARGUMENT_SELECTOR_FRAGMENT
                             : o.EXPECT_PLURAL_ARGUMENT_SELECTOR_FRAGMENT,
-                        T(this.clonePosition(), this.clonePosition()),
+                        C(this.clonePosition(), this.clonePosition()),
                     );
-                var h = this.parseMessage(e + 1, t, r);
-                if (h.err) return h;
-                var m = this.tryParseArgumentClose(p);
+                var p = this.parseMessage(e + 1, t, r);
+                if (p.err) return p;
+                var m = this.tryParseArgumentClose(h);
                 if (m.err) return m;
-                (s.push([u, { value: h.val, location: T(p, this.clonePosition()) }]),
+                (s.push([u, { value: p.val, location: C(h, this.clonePosition()) }]),
                     l.add(u),
                     this.bumpSpace(),
                     (u = (i = this.parseIdentifierIfPossible()).value),
@@ -1435,10 +1435,10 @@ var W = (function () {
             return 0 === s.length
                 ? this.error(
                       "select" === t ? o.EXPECT_SELECT_ARGUMENT_SELECTOR : o.EXPECT_PLURAL_ARGUMENT_SELECTOR,
-                      T(this.clonePosition(), this.clonePosition()),
+                      C(this.clonePosition(), this.clonePosition()),
                   )
                 : this.requiresOtherClause && !a
-                  ? this.error(o.MISSING_OTHER_CLAUSE, T(this.clonePosition(), this.clonePosition()))
+                  ? this.error(o.MISSING_OTHER_CLAUSE, C(this.clonePosition(), this.clonePosition()))
                   : { val: s, err: null };
         }),
         (e.prototype.tryParseDecimalInteger = function (e, t) {
@@ -1450,7 +1450,7 @@ var W = (function () {
                 if (o >= 48 && o <= 57) ((i = !0), (a = 10 * a + (o - 48)), this.bump());
                 else break;
             }
-            var s = T(n, this.clonePosition());
+            var s = C(n, this.clonePosition());
             return i ? (O((a *= r)) ? { val: a, err: null } : this.error(t, s)) : this.error(e, s);
         }),
         (e.prototype.offset = function () {
@@ -1519,7 +1519,7 @@ var W = (function () {
         e
     );
 })();
-function V(e) {
+function W(e) {
     return (e >= 97 && e <= 122) || (e >= 65 && e <= 90);
 }
 function H(e) {
@@ -1527,7 +1527,7 @@ function H(e) {
 }
 function z(e, t) {
     void 0 === t && (t = {});
-    var r = new W(e, (t = (0, d.Cl)({ shouldParseSkeletons: !0, requiresOtherClause: !0 }, t))).parse();
+    var r = new $(e, (t = (0, d.Cl)({ shouldParseSkeletons: !0, requiresOtherClause: !0 }, t))).parse();
     if (r.err) {
         var n = SyntaxError(o[r.err.kind]);
         throw ((n.location = r.err.location), (n.originalMessage = r.err.message), n);

@@ -1,17 +1,17 @@
 var r = n(548178),
-    a = n(667349),
-    o = n(473951);
+    i = n(667349),
+    a = n(473951);
 e.exports = function (e) {
-    return function (t, n, i) {
+    return function (t, n, o) {
         var u = Object(t);
-        if (!a(t)) {
-            var l = r(n, 3);
-            ((t = o(t)),
+        if (!i(t)) {
+            var s = r(n, 3);
+            ((t = a(t)),
                 (n = function (e) {
-                    return l(u[e], e, u);
+                    return s(u[e], e, u);
                 }));
         }
-        var s = e(t, n, i);
-        return s > -1 ? u[l ? t[s] : s] : void 0;
+        var l = e(t, n, o);
+        return l > -1 ? u[s ? t[l] : l] : void 0;
     };
 };

@@ -30,15 +30,15 @@ function h(e) {
         text: a.body,
     });
 }
-var C = n(418200),
-    f = n(682901);
+var f = n(418200),
+    C = n(682901);
 function E(e) {
     let { planSkuId: t } = e,
-        { isGift: n } = (0, C.Pv)(),
+        { isGift: n } = (0, f.Pv)(),
         o = (0, a.t4)((e) => e.get("selectedPlanAttributes").isPremiumGroupPurchase),
         u = (0, s.uF)(r.oW.PAYMENT_MODAL_BANNER);
     return i.useMemo(() => {
-        if (n || o || t !== f.pe.TIER_2 || null == u) return null;
+        if (n || o || t !== C.pe.TIER_2 || null == u) return null;
         let { surface: e, id: i, promotionId: r, componentType: a } = u;
         return (0, l.jsx)(h, {
             componentId: i,

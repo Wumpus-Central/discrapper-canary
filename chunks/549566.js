@@ -6,7 +6,7 @@ let n = r(74509),
     l = [new i(">=0.0.0-0")],
     u = [new i(">=0.0.0")],
     c = (e, t, r) => {
-        let n, i, c, p, h, m, g;
+        let n, i, c, h, p, m, g;
         if (e === t) return !0;
         if (1 === e.length && e[0].semver === a)
             if (1 === t.length && t[0].semver === a) return !0;
@@ -47,7 +47,7 @@ let n = r(74509),
                         (b = !1),
                     ">" === e.operator || ">=" === e.operator)
                 ) {
-                    if ((p = d(n, e, r)) === e && p !== n) return !1;
+                    if ((h = d(n, e, r)) === e && h !== n) return !1;
                 } else if (">=" === n.operator && !o(n.semver, String(e), r)) return !1;
             }
             if (i) {
@@ -61,7 +61,7 @@ let n = r(74509),
                         (v = !1),
                     "<" === e.operator || "<=" === e.operator)
                 ) {
-                    if ((h = f(i, e, r)) === e && h !== i) return !1;
+                    if ((p = f(i, e, r)) === e && p !== i) return !1;
                 } else if ("<=" === i.operator && !o(i.semver, String(e), r)) return !1;
             }
             if (!e.operator && (i || n) && 0 !== c) return !1;

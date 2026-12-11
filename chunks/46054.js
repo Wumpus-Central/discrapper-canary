@@ -1,63 +1,63 @@
-var t = r(435558),
-    o = r.n(t),
-    l = r(826059),
-    a = r(862316),
-    i = r(605275),
-    u = r(551965);
-let c = null,
-    s = l.aV,
-    A = (e) => s(e.link?.react != null ? e : { ...e, link: { ...e.link, react: (e, n, r) => n(e.content, r) } });
-c = r(937767).A;
-let d = ["url", "autolink", "link", "mailto", "tel"];
-function y(e, n) {
-    let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-        t = {};
+var i = n(435558),
+    r = n.n(i),
+    a = n(826059),
+    s = n(862316),
+    l = n(605275),
+    o = n(551965);
+let d = null,
+    c = a.aV,
+    u = (e) => c(e.link?.react != null ? e : { ...e, link: { ...e.link, react: (e, t, n) => t(e.content, n) } });
+d = n(937767).A;
+let _ = ["url", "autolink", "link", "mailto", "tel"];
+function E(e, t) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+        i = {};
     return (
-        null != e.mention && null != c && (t = { mention: !0 === r.shouldStopPropagation ? (0, a.xS)(c) : c }),
-        (0, u.A)([e, ...n, t])
+        null != e.mention && null != d && (i = { mention: !0 === n.shouldStopPropagation ? (0, s.xS)(d) : d }),
+        (0, o.A)([e, ...t, i])
     );
 }
-let h = { enableBuildOverrides: !1, enableEmojiClick: !0 },
-    p = o().once(() => y(i.Ay.RULES, [(0, a.Ay)({ enableBuildOverrides: !0 })])),
-    f = o().once(() => (0, u.A)([p(), (0, a.r3)()])),
-    g = o().once(() => o().omit(y(i.Ay.RULES, [(0, a.Ay)(h)]), "paragraph", "newline"));
-function E() {
+let A = { enableBuildOverrides: !1, enableEmojiClick: !0 },
+    f = r().once(() => E(l.Ay.RULES, [(0, s.Ay)({ enableBuildOverrides: !0 })])),
+    h = r().once(() => (0, o.A)([f(), (0, s.r3)()])),
+    I = r().once(() => r().omit(E(l.Ay.RULES, [(0, s.Ay)(A)]), "paragraph", "newline"));
+function p() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-    return (0, a.Ay)({
-        ...h,
+    return (0, s.Ay)({
+        ...A,
         emojiTooltipPosition: "bottom",
         shouldCloseDefaultModals: !0,
         shouldStopPropagation: !0,
         ...e,
     });
 }
-let S = o().once(() =>
-        y(i.Ay.CHANNEL_TOPIC_RULES, [E(), (0, a.r3)(), { codeBlock: { react: i.Ay.RULES.text.react } }], {
+let m = r().once(() =>
+        E(l.Ay.CHANNEL_TOPIC_RULES, [p(), (0, s.r3)(), { codeBlock: { react: l.Ay.RULES.text.react } }], {
             shouldStopPropagation: !0,
         }),
     ),
-    T = o().once(() =>
-        y(
-            i.Ay.CHANNEL_TOPIC_RULES,
-            [E({ emojiFocusable: !1 }), (0, a.r3)(), { codeBlock: { react: i.Ay.RULES.text.react } }],
+    g = r().once(() =>
+        E(
+            l.Ay.CHANNEL_TOPIC_RULES,
+            [p({ emojiFocusable: !1 }), (0, s.r3)(), { codeBlock: { react: l.Ay.RULES.text.react } }],
             { shouldStopPropagation: !0 },
         ),
     ),
-    v = o().once(() => y(i.Ay.VOICE_CHANNEL_STATUS_RULES, [(0, a.Ay)({ ...h, enableEmojiClick: !1 })])),
-    L = o().once(() => y(i.Ay.EMBED_TITLE_RULES, [(0, a.Ay)(h)])),
-    m = o().once(() => o().omit(y(i.Ay.EMBED_TITLE_RULES, [(0, a.Ay)(h)]), d, "channelOrMessageUrl", "mediaPostLink")),
-    R = o().once(() => y(i.Ay.INLINE_REPLY_RULES, [(0, a.Ay)(h)])),
-    I = o().once(() => y(i.Ay.GUILD_VERIFICATION_FORM_RULES, [(0, a.Ay)(h)])),
-    k = o().once(() => {
-        let e = { ...h, shouldStopPropagation: !0 };
-        return y(i.Ay.GUILD_EVENT_RULES, [(0, a.Ay)(e)], e);
+    T = r().once(() => E(l.Ay.VOICE_CHANNEL_STATUS_RULES, [(0, s.Ay)({ ...A, enableEmojiClick: !1 })])),
+    S = r().once(() => E(l.Ay.EMBED_TITLE_RULES, [(0, s.Ay)(A)])),
+    N = r().once(() => r().omit(E(l.Ay.EMBED_TITLE_RULES, [(0, s.Ay)(A)]), _, "channelOrMessageUrl", "mediaPostLink")),
+    C = r().once(() => E(l.Ay.INLINE_REPLY_RULES, [(0, s.Ay)(A)])),
+    O = r().once(() => E(l.Ay.GUILD_VERIFICATION_FORM_RULES, [(0, s.Ay)(A)])),
+    R = r().once(() => {
+        let e = { ...A, shouldStopPropagation: !0 };
+        return E(l.Ay.GUILD_EVENT_RULES, [(0, s.Ay)(e)], e);
     }),
-    _ = o().once(() => o().omit(k(), "subtext")),
-    U = o().once(() => (0, u.A)([i.Ay.POLL_RULES, (0, a.Ay)(h)])),
-    C = o().once(() => y(i.Ay.AUTO_MODERATION_SYSTEM_MESSAGE_RULES, [(0, a.Ay)(h)])),
-    b = o().once(() =>
-        o().omit(
-            y(i.Ay.RULES, [(0, a.Ay)(h)]),
+    y = r().once(() => r().omit(R(), "subtext")),
+    L = r().once(() => (0, o.A)([l.Ay.POLL_RULES, (0, s.Ay)(A)])),
+    b = r().once(() => E(l.Ay.AUTO_MODERATION_SYSTEM_MESSAGE_RULES, [(0, s.Ay)(A)])),
+    D = r().once(() =>
+        r().omit(
+            E(l.Ay.RULES, [(0, s.Ay)(A)]),
             "paragraph",
             "newline",
             "strong",
@@ -67,121 +67,121 @@ let S = o().once(() =>
             "list",
             "heading",
             "subtext",
-            ...d,
+            ..._,
         ),
     ),
-    M = { text: i.Ay.RULES.text },
-    x = o().once(() => A(p())),
-    N = o().once(() => A(f())),
-    P = o().once(() => A(S())),
-    w = o().once(() => A(T())),
-    j = o().once(() => A(v())),
-    G = o().once(() => A(L())),
-    O = o().once(() => A(m())),
-    X = o().once(() => A(R())),
-    B = o().once(() => A(I())),
-    D = o().once(() => A(k())),
-    F = o().once(() => A(C())),
-    V = o().once(() => A(g())),
-    H = o().once(() => A(U())),
-    W = o().once(() => l.X(p())),
-    Y = o().once(() => l.X(S())),
-    $ = o().once(() => l.X(L())),
-    q = o().once(() => l.X(m())),
-    z = o().once(() => l.X(R())),
-    J = o().once(() => l.X(C())),
-    K = o().once(() => l.X(U())),
-    Q = {
-        combineAndInjectMentionRule: y,
-        createReactRules: a.Ay,
-        defaultReactRuleOptions: h,
+    v = { text: l.Ay.RULES.text },
+    P = r().once(() => u(f())),
+    M = r().once(() => u(h())),
+    U = r().once(() => u(m())),
+    w = r().once(() => u(g())),
+    G = r().once(() => u(T())),
+    x = r().once(() => u(S())),
+    k = r().once(() => u(N())),
+    F = r().once(() => u(C())),
+    B = r().once(() => u(O())),
+    V = r().once(() => u(R())),
+    H = r().once(() => u(b())),
+    j = r().once(() => u(I())),
+    W = r().once(() => u(L())),
+    Y = r().once(() => a.X(f())),
+    K = r().once(() => a.X(m())),
+    $ = r().once(() => a.X(S())),
+    z = r().once(() => a.X(N())),
+    X = r().once(() => a.X(C())),
+    q = r().once(() => a.X(b())),
+    Q = r().once(() => a.X(L())),
+    Z = {
+        combineAndInjectMentionRule: E,
+        createReactRules: s.Ay,
+        defaultReactRuleOptions: A,
         get defaultRules() {
-            return p();
+            return f();
         },
         get topicRules() {
-            return S();
+            return m();
         },
         get guildEventRules() {
-            return k();
+            return R();
         },
         get guildEventLocationRules() {
-            return _();
+            return y();
         },
         get notifCenterV2MessagePreviewRules() {
-            return b();
+            return D();
         },
-        lockscreenWidgetMessageRules: M,
-        astParserFor: l.X,
-        reactParserFor: A,
+        lockscreenWidgetMessageRules: v,
+        astParserFor: a.X,
+        reactParserFor: u,
         parse: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return x()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return P()(...t);
         },
-        parseRichEmbedText: (e, n, r, t) => N()(e, n, { allowGameMentions: !0, ...r }, t),
-        parseTopic: (e, n, r, t) => P()(e, n, { allowLinks: !0, allowGameMentions: !0, ...r }, t),
-        parseTruncatedTopic: (e, n, r, t) => w()(e, n, { allowLinks: !0, allowGameMentions: !0, ...r }, t),
+        parseRichEmbedText: (e, t, n, i) => M()(e, t, { allowGameMentions: !0, ...n }, i),
+        parseTopic: (e, t, n, i) => U()(e, t, { allowLinks: !0, allowGameMentions: !0, ...n }, i),
+        parseTruncatedTopic: (e, t, n, i) => w()(e, t, { allowLinks: !0, allowGameMentions: !0, ...n }, i),
         parseVoiceChannelStatus: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return j()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return G()(...t);
         },
         parseEmbedTitle: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return G()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return x()(...t);
         },
         parseEmbedTitleWithoutLinks: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return O()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return k()(...t);
         },
         parseInlineReply: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return X()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return F()(...t);
         },
         parseGuildVerificationFormRule: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return B()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return B()(...t);
         },
         parseGuildEventDescription: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return D()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return V()(...t);
         },
         parseAutoModerationSystemMessage: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return F()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return H()(...t);
         },
         parseForumPostGuidelines: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return V()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return j()(...t);
         },
-        parsePoll: function (e, n, r) {
-            return H()(e, n, r);
+        parsePoll: function (e, t, n) {
+            return W()(e, t, n);
         },
         parseToAST: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return W()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return Y()(...t);
         },
         parseTopicToAST: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return Y()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return K()(...t);
         },
         parseEmbedTitleToAST: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return $()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return $()(...t);
         },
         parseEmbedTitleWithoutLinksToAST: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return q()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return z()(...t);
         },
         parseInlineReplyToAST: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return z()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return X()(...t);
         },
         parseAutoModerationSystemMessageToAST: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return J()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return q()(...t);
         },
         parsePollToAST: function () {
-            for (var e = arguments.length, n = Array(e), r = 0; r < e; r++) n[r] = arguments[r];
-            return K()(...n);
+            for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+            return Q()(...t);
         },
     };
-r.d(n, {}, { A: Q });
+n.d(t, {}, { A: Z });

@@ -12,7 +12,7 @@ class o extends i.Ay.Store {
         return r;
     }
 }
-let c = new o(l.h, {
+let u = new o(l.h, {
     NATIVE_APP_MODAL_OPENING: function (e) {
         let { code: t } = e;
         ((a[t] = s.fAW.OPENING), null === r && (r = s.fAW.OPENING));
@@ -26,4 +26,4 @@ let c = new o(l.h, {
         ((a[t] = s.fAW.OPEN_FAIL), (null === r || r === s.fAW.OPENING) && (r = s.fAW.OPEN_FAIL));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

@@ -1,76 +1,76 @@
-(t(323874), t(14289), t(35956), t(508300), t(393431), t(532706), t(42231), t(232424), t(949626), t(767709), t(65162));
-var l,
-    o = t(115943),
-    n = t.n(o),
-    a = (((l = {}).THUMBNAIL = "Thumbnail"), (l.STATIC = "Static"), (l.REDUCED_MOTION = "Reduced Motion"), l);
-function s(e) {
+(n(323874), n(14289), n(35956), n(508300), n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162));
+var i,
+    r = n(115943),
+    a = n.n(r),
+    s = (((i = {}).THUMBNAIL = "Thumbnail"), (i.STATIC = "Static"), (i.REDUCED_MOTION = "Reduced Motion"), i);
+function l(e) {
     if (null == e) return "";
-    let r = e.split("/").pop() ?? e;
-    return r.endsWith(".png.png") ? r.replace(/\.png\.png$/, ".png") : r;
+    let t = e.split("/").pop() ?? e;
+    return t.endsWith(".png.png") ? t.replace(/\.png\.png$/, ".png") : t;
 }
-t.d(
-    r,
+n.d(
+    t,
     {},
     {
-        Ay: async function (e, r, t) {
-            var l;
+        Ay: async function (e, t, n) {
+            var i;
             return {
                 src: e,
                 base64: e,
                 loop: !1,
                 loopDelay: 0,
                 duration: Math.round(
-                    ((l = await r.arrayBuffer()), n().decode(l)).frames.reduce((e, r) => e + r.delay, 0),
+                    ((i = await t.arrayBuffer()), a().decode(i)).frames.reduce((e, t) => e + t.delay, 0),
                 ),
                 start: 0,
                 position: { x: 0, y: 0 },
-                zIndex: 100 + t,
+                zIndex: 100 + n,
                 height: 880,
                 width: 450,
-                name: r.name,
+                name: t.name,
             };
         },
-        GT: function (e, r) {
-            return { name: r.name, src: URL.createObjectURL(r), base64: e };
+        GT: function (e, t) {
+            return { name: t.name, src: URL.createObjectURL(t), base64: e };
         },
-        Mz: function (e, r) {
+        Mz: function (e, t) {
             if (null == e) return;
-            let t = new FileReader();
-            ((t.onload = (e) => {
-                null == e.target || ("string" == typeof e.target.result && r?.(e.target.result));
+            let n = new FileReader();
+            ((n.onload = (e) => {
+                null == e.target || ("string" == typeof e.target.result && t?.(e.target.result));
             }),
-                t.readAsDataURL(e));
+                n.readAsDataURL(e));
         },
-        XG: s,
+        XG: l,
         fB: function (e) {
-            let r = (function (e) {
-                let [r, t] = e.split(","),
-                    l = atob(t),
-                    o = r.split(";")[0],
-                    n = new Uint8Array(l.length);
-                for (let e = 0; e < l.length; e++) n[e] = l.charCodeAt(e);
-                return new Blob([n], { type: o });
+            let t = (function (e) {
+                let [t, n] = e.split(","),
+                    i = atob(n),
+                    r = t.split(";")[0],
+                    a = new Uint8Array(i.length);
+                for (let e = 0; e < i.length; e++) a[e] = i.charCodeAt(e);
+                return new Blob([a], { type: r });
             })(e);
-            return URL.createObjectURL(r);
+            return URL.createObjectURL(t);
         },
-        qH: a,
+        qH: s,
         rs: function (e) {
             return (
                 "PASTE THIS INTO THE DROP JSON:\n\n[\n" +
                 e
                     .map((e) => {
-                        let r = s(e.name),
-                            t = e.randomizedSources?.map((e) => s(e.filename ?? e.src));
+                        let t = l(e.name),
+                            n = e.randomizedSources?.map((e) => l(e.filename ?? e.src));
                         return JSON.stringify(
                             {
-                                path: r,
+                                path: t,
                                 loop: e.loop,
                                 start: e.start,
                                 duration: e.duration,
                                 loop_delay: e.loopDelay,
                                 z_index: e.zIndex,
-                                ...(null != t && t.length > 0
-                                    ? { randomized_paths: t.includes(r) ? t : [r, ...t] }
+                                ...(null != n && n.length > 0
+                                    ? { randomized_paths: n.includes(t) ? n : [t, ...n] }
                                     : {}),
                             },
                             null,

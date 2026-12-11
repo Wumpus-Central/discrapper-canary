@@ -9,13 +9,13 @@ n.d(
                     "formatting" === (null != n && n.context ? String(n.context) : "standalone") &&
                     e.formattingValues
                 ) {
-                    var a = e.defaultFormattingWidth || e.defaultWidth,
-                        o = null != n && n.width ? String(n.width) : a;
-                    r = e.formattingValues[o] || e.formattingValues[a];
+                    var i = e.defaultFormattingWidth || e.defaultWidth,
+                        a = null != n && n.width ? String(n.width) : i;
+                    r = e.formattingValues[a] || e.formattingValues[i];
                 } else {
-                    var i = e.defaultWidth,
+                    var o = e.defaultWidth,
                         u = null != n && n.width ? String(n.width) : e.defaultWidth;
-                    r = e.values[u] || e.values[i];
+                    r = e.values[u] || e.values[o];
                 }
                 return r[e.argumentCallback ? e.argumentCallback(t) : t];
             };

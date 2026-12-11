@@ -31,8 +31,8 @@ function j(e) {
 }
 var _ = n(826745),
     R = n(442433),
-    P = n(721768),
-    O = n(555424),
+    O = n(721768),
+    P = n(555424),
     w = n(723702),
     L = n(677134),
     D = n(652215),
@@ -47,7 +47,7 @@ class V extends i.PureComponent {
             this._ref?.setSelection(e.length, e.length);
         }),
             null != m.A.getActiveCommand(this.props.channel.id) &&
-                P.Gf({ channelId: this.props.channel.id, command: null, section: null }));
+                O.Gf({ channelId: this.props.channel.id, command: null, section: null }));
     }
     componentDidUpdate(e, t) {
         this.state.nextSelection !== t.nextSelection &&
@@ -64,7 +64,7 @@ class V extends i.PureComponent {
         for (; n > 0 && !U.test(t[n - 1]);) n--;
         let i = e.selectionEnd;
         for (; i < t.length && !U.test(t[i]);) i++;
-        let r = (0, O.h3)(t.slice(n, l), t.slice(n, i));
+        let r = (0, P.h3)(t.slice(n, l), t.slice(n, i));
         return { word: r.word, fullWord: r.fullWord, isAtStart: 0 === n && !r.didTrimPrefix };
     }
     focus = () => {
@@ -365,8 +365,8 @@ function ej(e) {
 }
 var e_ = n(870748),
     eR = n(855986),
-    eP = n(31717);
-let eO = (e) => {
+    eO = n(31717);
+let eP = (e) => {
     let t,
         { channelId: n, element: r, attributes: a, children: o } = e,
         u = (0, $.f7)(),
@@ -380,7 +380,7 @@ let eO = (e) => {
             }),
             [n, r.optionName],
         ),
-        g = (0, eR.bG)([S.A], () => S.A.getUpload(n, r.optionName, eP.C.SlashCommand), [n, r.optionName]),
+        g = (0, eR.bG)([S.A], () => S.A.getUpload(n, r.optionName, eO.C.SlashCommand), [n, r.optionName]),
         x = s()(H.S0, H.xP, { [H.t$]: c && u, [H.$2]: (!c || !u) && p }),
         E = i.useCallback(() => {
             eh.VW.isVoid(d, r) || ed.b.selectCommandOption(d, r.optionName, !0);
@@ -478,7 +478,7 @@ function eM(e) {
             onResize: j,
             onFocus: _,
             onBlur: R,
-            onKeyDown: P,
+            onKeyDown: O,
             onKeyUp: w,
             onTab: L,
             onEnter: U,
@@ -493,7 +493,7 @@ function eM(e) {
             disableAutoFocus: eS,
             disableEnterToSubmit: ek,
             allowNewLines: eR,
-            "aria-owns": eP,
+            "aria-owns": eO,
             "aria-expanded": eM,
             "aria-haspopup": eU,
             "aria-activedescendant": eV,
@@ -654,7 +654,7 @@ function eM(e) {
                     if (eC.ug.test(e)) break;
                     ((o += e), u++);
                 }
-                let d = (0, O.h3)(s, o);
+                let d = (0, P.h3)(s, o);
                 return {
                     word: d.word,
                     fullWord: d.fullWord,
@@ -865,7 +865,7 @@ function eM(e) {
             editor: e0,
             channel: g,
             disableEnterToSubmit: ek,
-            onKeyDown: P,
+            onKeyDown: O,
             onKeyUp: w,
             onTab: L,
             onEnter: U,
@@ -981,7 +981,7 @@ function eM(e) {
                             }
                             return (0, l.jsx)("div", { className: H.uB, ...i, ...c, children: r });
                         case "applicationCommandOption":
-                            return (0, l.jsx)(eO, { attributes: i, channelId: n, element: s, children: r });
+                            return (0, l.jsx)(eP, { attributes: i, channelId: n, element: s, children: r });
                         default:
                             return null;
                     }
@@ -1074,7 +1074,7 @@ function eM(e) {
                         decorate: tt,
                         renderExtraElement: tn,
                         renderExtraLeaf: tl,
-                        "aria-owns": eP,
+                        "aria-owns": eO,
                         "aria-haspopup": eU,
                         "aria-expanded": eM,
                         "aria-activedescendant": eV,

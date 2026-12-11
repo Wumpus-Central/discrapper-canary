@@ -4,8 +4,8 @@ var i = n(855986),
     s = n(857071),
     r = n(406704),
     u = n(696451),
-    o = n(834942),
-    d = n(576705),
+    d = n(834942),
+    o = n(576705),
     c = n(707985),
     m = n(652215);
 n.d(
@@ -14,12 +14,12 @@ n.d(
     {
         A: function (e) {
             let t = e?.guild_id,
-                n = (0, i.bG)([o.A], () => null == t || o.A.canChatInGuild(t), [t]),
+                n = (0, i.bG)([d.A], () => null == t || d.A.canChatInGuild(t), [t]),
                 g = (0, i.bG)([s.A], () => null != t && s.A.isLurking(t), [t]),
                 I = (0, i.bG)([u.Ay], () => null != t && u.Ay.isCurrentUserGuest(t), [t]),
-                f = (0, i.bG)([d.A], () => n && d.A.can(m.xBc.ADD_REACTIONS, e), [n, e]),
-                A = (0, l.ix)(t),
-                [, p] = (0, a.c)(t),
+                f = (0, i.bG)([o.A], () => n && o.A.can(m.xBc.ADD_REACTIONS, e), [n, e]),
+                p = (0, l.ix)(t),
+                [, A] = (0, a.c)(t),
                 h = (0, r.Id)(e);
             return null == e
                 ? {
@@ -37,9 +37,9 @@ n.d(
                           renderReactions: !0,
                           canAddNewReactions: f,
                           isLurking: g,
-                          communicationDisabled: p,
+                          communicationDisabled: A,
                           isActiveChannelOrUnarchivableThread: h,
-                          isAutomodQuarantined: A,
+                          isAutomodQuarantined: p,
                       }),
                       isLurking: g,
                       isGuest: I,

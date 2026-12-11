@@ -17,14 +17,14 @@ function p(t) {
     let { className: e, disabled: n, size: p, variant: f, location: A, forceDarkTheme: g, ref: m } = t,
         I = d.pe.TIER_2,
         R = o.intl.string(o.t.lG6a5x),
-        P = (0, i.bG)([u.default], () => u.default.getId());
+        T = (0, i.bG)([u.default], () => u.default.getId());
     (0, c.pE)();
     let {
-        isWishlisted: T,
-        isBusy: v,
-        isFirstTimeWishlister: y,
-        handleToggle: E,
-    } = (0, s.c)({ userId: P, location: A, skuId: I, nuxGraphic: h, onNuxShow: l.D });
+        isWishlisted: v,
+        isBusy: y,
+        isFirstTimeWishlister: E,
+        handleToggle: O,
+    } = (0, s.c)({ userId: T, location: A, skuId: I, nuxGraphic: h, onNuxShow: l.D });
     return (0, a.jsx)("div", {
         ref: m,
         className: g ? "theme-dark" : void 0,
@@ -35,10 +35,10 @@ function p(t) {
             disabled: n,
             size: p,
             variant: f,
-            isWishlisted: T,
-            isBusy: v,
-            isFirstTimeWishlister: y,
-            onClick: E,
+            isWishlisted: v,
+            isBusy: y,
+            isFirstTimeWishlister: E,
+            onClick: O,
             tooltipConfig: { add: o.intl.string(o.t.cjmnm6) },
         }),
     });

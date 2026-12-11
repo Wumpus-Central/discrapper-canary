@@ -29,23 +29,23 @@ r.d(
         M: function (e) {
             let { onHoverStart: t, onHoverChange: r, onHoverEnd: l, isDisabled: u } = e,
                 [d, f] = (0, o.useState)(!1),
-                p = (0, o.useRef)({
+                h = (0, o.useRef)({
                     isHovered: !1,
                     ignoreEmulatedMouseEvents: !1,
                     pointerType: "",
                     target: null,
                 }).current;
             (0, o.useEffect)(c, []);
-            let { addGlobalListener: h, removeAllGlobalListeners: m } = (0, a.A)(),
+            let { addGlobalListener: p, removeAllGlobalListeners: m } = (0, a.A)(),
                 { hoverProps: g, triggerHoverEnd: y } = (0, o.useMemo)(() => {
                     let e = (e, t) => {
-                            let n = p.target;
-                            ((p.pointerType = ""),
-                                (p.target = null),
+                            let n = h.target;
+                            ((h.pointerType = ""),
+                                (h.target = null),
                                 "touch" !== t &&
-                                    p.isHovered &&
+                                    h.isHovered &&
                                     n &&
-                                    ((p.isHovered = !1),
+                                    ((h.isHovered = !1),
                                     m(),
                                     l && l({ type: "hoverend", target: n, pointerType: t }),
                                     r && r(!1),
@@ -58,23 +58,23 @@ r.d(
                                 (s && "mouse" === a.pointerType) ||
                                     ((a, o) => {
                                         if (
-                                            ((p.pointerType = o),
+                                            ((h.pointerType = o),
                                             u ||
                                                 "touch" === o ||
-                                                p.isHovered ||
+                                                h.isHovered ||
                                                 !(0, n.sD)(a.currentTarget, (0, n.wt)(a)))
                                         )
                                             return;
-                                        p.isHovered = !0;
+                                        h.isHovered = !0;
                                         let s = a.currentTarget;
-                                        ((p.target = s),
-                                            h(
+                                        ((h.target = s),
+                                            p(
                                                 (0, i.TW)((0, n.wt)(a)),
                                                 "pointerover",
                                                 (t) => {
-                                                    p.isHovered &&
-                                                        p.target &&
-                                                        !(0, n.sD)(p.target, (0, n.wt)(t)) &&
+                                                    h.isHovered &&
+                                                        h.target &&
+                                                        !(0, n.sD)(h.target, (0, n.wt)(t)) &&
                                                         e(t, t.pointerType);
                                                 },
                                                 { capture: !0 },
@@ -89,10 +89,10 @@ r.d(
                             })),
                         { hoverProps: a, triggerHoverEnd: e }
                     );
-                }, [t, r, l, u, p, h, m]);
+                }, [t, r, l, u, h, p, m]);
             return (
                 (0, o.useEffect)(() => {
-                    u && y({ currentTarget: p.target }, p.pointerType);
+                    u && y({ currentTarget: h.target }, h.pointerType);
                 }, [u]),
                 { hoverProps: g, isHovered: d }
             );

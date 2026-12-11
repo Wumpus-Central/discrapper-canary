@@ -22,8 +22,8 @@ n.d(
                     style: g,
                     containerRef: p,
                     headingRef: A,
-                    profileEffect: x,
-                    profileFrame: f,
+                    profileEffect: f,
+                    profileFrame: x,
                     children: I,
                 } = e,
                 E = (0, o.GV)();
@@ -45,8 +45,8 @@ n.d(
                             (0, i.jsx)(a.F, { children: I }),
                         ],
                     }),
-                    x,
                     f,
+                    x,
                 ],
             });
         },

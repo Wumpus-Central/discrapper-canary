@@ -9,13 +9,13 @@ var n = r(51340),
     c = r(959681),
     d = r(523816),
     f = r(652664),
-    p = r(582128);
-let h = (0, p.createContext)(null);
+    h = r(582128);
+let p = (0, h.createContext)(null);
 (0, s.KU)(c.OJ, function (e, t, r) {
-    let n = (0, p.useContext)(h),
+    let n = (0, h.useContext)(p),
         { isLoading: a, onLoadMore: o, scrollOffset: s, ...c } = e,
-        m = (0, p.useRef)(null),
-        g = (0, p.useMemo)(
+        m = (0, h.useRef)(null),
+        g = (0, h.useMemo)(
             () => ({ onLoadMore: o, collection: n?.collection, sentinelRef: m, scrollOffset: s }),
             [o, s, n?.collection],
         );
@@ -27,13 +27,13 @@ let h = (0, p.createContext)(null);
         defaultClassName: "react-aria-ListBoxLoadingIndicator",
         values: void 0,
     });
-    return p.createElement(
-        p.Fragment,
+    return h.createElement(
+        h.Fragment,
         null,
-        p.createElement(
+        h.createElement(
             "div",
             { style: { position: "relative", width: 0, height: 0 }, inert: (0, u.Y)(!0) },
-            p.createElement("div", {
+            h.createElement("div", {
                 "data-testid": "loadMoreSentinel",
                 ref: m,
                 style: { position: "absolute", height: 1, width: 1 },
@@ -41,10 +41,10 @@ let h = (0, p.createContext)(null);
         ),
         a &&
             y.children &&
-            p.createElement(
-                p.Fragment,
+            h.createElement(
+                h.Fragment,
                 null,
-                p.createElement(
+                h.createElement(
                     i.tT.div,
                     { ...(0, f.v)((0, l.$)(e, { global: !0 }), { tabIndex: -1 }), ...y, role: "option", ref: t },
                     y.children,
@@ -57,22 +57,22 @@ var m = r(387308),
     y = r(3112),
     v = r(301153);
 let b = new WeakMap();
-function w(e, t) {
+function _(e, t) {
     var r;
     let { id: n } = b.get(e) ?? {};
     if (!n) throw Error("Unknown list");
     return `${n}-${"string" == typeof (r = t) ? r.replace(/\s*/g, "") : "" + r}`;
 }
-var _ = r(72779),
+var w = r(72779),
     E = r(279117),
-    C = r(38652),
-    x = r(802649),
-    T = r(275837),
-    S = r(605327),
-    P = r(168538),
-    M = r(795094),
-    k = r(371716),
-    A = r(677654);
+    x = r(38652),
+    T = r(802649),
+    C = r(275837),
+    P = r(605327),
+    S = r(168538),
+    k = r(795094),
+    A = r(371716),
+    M = r(677654);
 let R = new WeakMap();
 var O = {};
 O = {
@@ -182,19 +182,19 @@ O = {
 };
 var I = r(23619),
     D = r(994965),
-    N = r(685485),
-    L = r(494112),
+    L = r(685485),
+    N = r(494112),
     F = r(518206),
     j = r(912295),
-    B = r(809297),
-    $ = r(547993),
+    V = r(809297),
+    B = r(547993),
     U = r(478793),
-    W = r(681212),
-    V = r(272275),
+    $ = r(681212),
+    W = r(272275),
     H = r(62998);
 let z = { ltr: "ArrowRight", rtl: "ArrowLeft" },
     K = { ltr: "ArrowLeft", rtl: "ArrowRight" };
-function Y(e, t, r, n, i, a, o, s) {
+function G(e, t, r, n, i, a, o, s) {
     if (!("expandedKeys" in t) || (!s && a !== o)) return !1;
     if (e.key === z[i] && t.selectionManager.focusedKey === r.key && n && !t.expandedKeys.has(r.key))
         return (t.toggleKey(r.key), e.stopPropagation(), !0);
@@ -205,7 +205,7 @@ function Y(e, t, r, n, i, a, o, s) {
     }
     return !1;
 }
-function G(e) {
+function Y(e) {
     let t = null,
         r = null;
     do (r = e.lastChild()) && (t = r);
@@ -218,46 +218,46 @@ var q = r(376541),
     Z = r(736570),
     Q = r(599291),
     ee = r(808529);
-let et = (0, p.createContext)(null),
-    er = (0, p.createContext)(null),
-    en = (0, p.forwardRef)(function (e, t) {
+let et = (0, h.createContext)(null),
+    er = (0, h.createContext)(null),
+    en = (0, h.forwardRef)(function (e, t) {
         return (
             ([e, t] = (0, i.JT)(e, t, et)),
-            p.createElement(
-                h.Provider,
+            h.createElement(
+                p.Provider,
                 { value: null },
-                p.createElement(s.GQ, { content: e.children }, (r) =>
-                    p.createElement(ei, { props: e, forwardedRef: t, collection: r }),
+                h.createElement(s.GQ, { content: e.children }, (r) =>
+                    h.createElement(ei, { props: e, forwardedRef: t, collection: r }),
                 ),
             )
         );
     });
 function ei(e) {
     let { props: t, forwardedRef: r, collection: n } = e,
-        a = (0, p.useRef)(null),
+        a = (0, h.useRef)(null),
         { id: s, ...u } = t;
     [u, a] = (0, i.JT)(u, a, m.Co);
     let { filter: c, shouldUseVirtualFocus: d, ...g } = u,
-        [y, w] = (0, i._E)(!t["aria-label"] && !t["aria-labelledby"]),
+        [y, _] = (0, i._E)(!t["aria-label"] && !t["aria-labelledby"]),
         O = (0, J.p)({ ...g, children: void 0, collection: n }),
         I = (0, J.Z)(O, c),
         D = (0, l.$)(u, { global: !0 }),
-        N = Object.fromEntries(
+        L = Object.fromEntries(
             Object.entries(D).map((e) => {
                 let [t, r] = e;
                 return [t, "id" === t ? r : void 0];
             }),
         ),
         {
-            gridProps: L,
+            gridProps: N,
             labelProps: F,
             descriptionProps: j,
-            errorMessageProps: B,
+            errorMessageProps: V,
         } = (function (e, t, r) {
-            let { direction: n } = (0, A.Y)(),
+            let { direction: n } = (0, M.Y)(),
                 i =
                     e.keyboardDelegate ||
-                    new (0, S.n)({
+                    new (0, P.n)({
                         collection: t.collection,
                         ref: r,
                         orientation: "horizontal",
@@ -270,7 +270,7 @@ function ei(e) {
                     fieldProps: o,
                     descriptionProps: s,
                     errorMessageProps: u,
-                } = (0, M.M)({ ...e, labelElementType: "span" }),
+                } = (0, k.M)({ ...e, labelElementType: "span" }),
                 { gridProps: c } = (function (e, t, r) {
                     let {
                         isVirtualized: n,
@@ -281,7 +281,7 @@ function ei(e) {
                         linkBehavior: u = "action",
                         keyboardNavigationBehavior: c = "arrow",
                         escapeKeyBehavior: d = "clearSelection",
-                        shouldSelectOnPressUp: h,
+                        shouldSelectOnPressUp: p,
                     } = e;
                     e["aria-label"] ||
                         e["aria-labelledby"] ||
@@ -296,12 +296,12 @@ function ei(e) {
                                     layoutDelegate: o,
                                     orientation: s,
                                 } = e,
-                                l = (0, P.Q)({ usage: "search", sensitivity: "base" }),
+                                l = (0, S.Q)({ usage: "search", sensitivity: "base" }),
                                 u = t.disabledBehavior,
-                                c = (0, p.useMemo)(
+                                c = (0, h.useMemo)(
                                     () =>
                                         a ||
-                                        new (0, S.n)({
+                                        new (0, P.n)({
                                             collection: r,
                                             disabledKeys: n,
                                             disabledBehavior: u,
@@ -312,7 +312,7 @@ function ei(e) {
                                         }),
                                     [a, o, r, n, i, l, u, s],
                                 ),
-                                { collectionProps: d } = (0, T.y)({
+                                { collectionProps: d } = (0, C.y)({
                                     ...e,
                                     ref: i,
                                     selectionManager: t,
@@ -335,19 +335,19 @@ function ei(e) {
                             escapeKeyBehavior: d,
                             UNSTABLE_focusOnEntry: e.UNSTABLE_focusOnEntry,
                         }),
-                        g = (0, x.Bi)(e.id);
+                        g = (0, T.Bi)(e.id);
                     b.set(t, {
                         id: g,
                         onAction: o,
                         linkBehavior: u,
                         keyboardNavigationBehavior: c,
-                        shouldSelectOnPressUp: h,
+                        shouldSelectOnPressUp: p,
                     });
-                    let y = (0, C.m)({ selectionManager: t.selectionManager, hasItemActions: !!o }),
+                    let y = (0, x.m)({ selectionManager: t.selectionManager, hasItemActions: !!o }),
                         v = (0, E.$)(r, { isDisabled: 0 !== t.collection.size }),
-                        w = (0, l.$)(e, { labelable: !0 }),
-                        M = (0, f.v)(
-                            w,
+                        _ = (0, l.$)(e, { labelable: !0 }),
+                        k = (0, f.v)(
+                            _,
                             {
                                 role: "grid",
                                 id: g,
@@ -358,9 +358,9 @@ function ei(e) {
                             y,
                         );
                     return (
-                        n && ((M["aria-rowcount"] = t.collection.size), (M["aria-colcount"] = 1)),
-                        (0, _.H)({}, t),
-                        { gridProps: M }
+                        n && ((k["aria-rowcount"] = t.collection.size), (k["aria-colcount"] = 1)),
+                        (0, w.H)({}, t),
+                        { gridProps: k }
                     );
                 })(
                     {
@@ -374,12 +374,12 @@ function ei(e) {
                     t,
                     r,
                 ),
-                [d, h] = (0, p.useState)(!1),
-                { focusWithinProps: m } = (0, k.R)({ onFocusWithinChange: h }),
+                [d, p] = (0, h.useState)(!1),
+                { focusWithinProps: m } = (0, A.R)({ onFocusWithinChange: p }),
                 g = (0, l.$)(e),
-                y = (0, p.useRef)(t.collection.size);
+                y = (0, h.useRef)(t.collection.size);
             return (
-                (0, p.useEffect)(() => {
+                (0, h.useEffect)(() => {
                     (r.current && y.current > 0 && 0 === t.collection.size && d && r.current.focus(),
                         (y.current = t.collection.size));
                 }, [t.collection.size, d, r]),
@@ -398,8 +398,8 @@ function ei(e) {
                     errorMessageProps: u,
                 }
             );
-        })({ ...g, ...N, label: w }, I, a);
-    return p.createElement(
+        })({ ...g, ...L, label: _ }, I, a);
+    return h.createElement(
         i.tT.div,
         {
             render: t.render,
@@ -410,53 +410,53 @@ function ei(e) {
             className: t.className ?? "react-aria-TagGroup",
             style: t.style,
         },
-        p.createElement(
+        h.createElement(
             i.Kq,
             {
                 values: [
                     [o.I, { ...F, elementType: "span", ref: y }],
-                    [er, { ...L, ref: a }],
-                    [h, I],
-                    [v.h, { slots: { description: j, errorMessage: B } }],
+                    [er, { ...N, ref: a }],
+                    [p, I],
+                    [v.h, { slots: { description: j, errorMessage: V } }],
                 ],
             },
             t.children,
         ),
     );
 }
-let ea = (0, p.forwardRef)(function (e, t) {
-    return (0, p.useContext)(h) ? p.createElement(eo, { props: e, forwardedRef: t }) : p.createElement(s.pM, e);
+let ea = (0, h.forwardRef)(function (e, t) {
+    return (0, h.useContext)(p) ? h.createElement(eo, { props: e, forwardedRef: t }) : h.createElement(s.pM, e);
 });
 function eo(e) {
     let { props: t, forwardedRef: r } = e,
-        n = (0, p.useContext)(h),
-        { CollectionRoot: o } = (0, p.useContext)(a.zL),
+        n = (0, h.useContext)(p),
+        { CollectionRoot: o } = (0, h.useContext)(a.zL),
         [s, u] = (0, i.JT)({}, r, er),
         { focusProps: c, isFocused: d, isFocusVisible: m } = (0, Z.o)(),
         g = { isEmpty: 0 === n.collection.size, isFocused: d, isFocusVisible: m, state: n },
         v = (0, i.Sl)({ ...t, children: void 0, defaultClassName: "react-aria-TagList", values: g }),
         b = (0, a.l2)(n.selectionManager.focusedKey),
-        w = (0, l.$)(t, { global: !0 });
-    return p.createElement(
+        _ = (0, l.$)(t, { global: !0 });
+    return h.createElement(
         i.tT.div,
         {
-            ...(0, f.v)(w, v, s, c),
+            ...(0, f.v)(_, v, s, c),
             ref: u,
             "data-empty": 0 === n.collection.size || void 0,
             "data-focused": d || void 0,
             "data-focus-visible": m || void 0,
         },
-        p.createElement(
+        h.createElement(
             y.D,
             null,
             0 === n.collection.size && t.renderEmptyState
                 ? t.renderEmptyState(g)
-                : p.createElement(o, { collection: n.collection, persistedKeys: b }),
+                : h.createElement(o, { collection: n.collection, persistedKeys: b }),
         ),
     );
 }
 let es = (0, s.KU)(c._B, (e, t, r) => {
-    let o = (0, p.useContext)(h),
+    let o = (0, h.useContext)(p),
         s = (0, ee.U)(t),
         { focusProps: u, isFocusVisible: c } = (0, Z.o)({ within: !1 }),
         {
@@ -468,7 +468,7 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
             var n;
             let { item: i } = e,
                 a = (0, X.o)((n = O) && n.__esModule ? n.default : n, "@react-aria/tag"),
-                o = (0, x.Bi)(),
+                o = (0, T.Bi)(),
                 { onRemove: s } = R.get(t) || {},
                 {
                     rowProps: u,
@@ -476,37 +476,37 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                     ...d
                 } = (function (e, t, r) {
                     let { node: n, isVirtualized: i, focusMode: a = "row", allowsArrowNavigation: o } = e,
-                        { direction: s } = (0, A.Y)(),
+                        { direction: s } = (0, M.Y)(),
                         {
                             onAction: l,
                             linkBehavior: u,
                             keyboardNavigationBehavior: c,
                             shouldSelectOnPressUp: d,
                         } = b.get(t),
-                        h = (0, x.X1)(),
-                        m = (0, p.useRef)(null),
+                        p = (0, T.X1)(),
+                        m = (0, h.useRef)(null),
                         g = () => {
                             if (null !== r.current) {
                                 if ("child" === a) {
-                                    if ((0, F.ae)(r.current) && r.current !== (0, F.bq)((0, B.TW)(r.current))) return;
+                                    if ((0, F.ae)(r.current) && r.current !== (0, F.bq)((0, V.TW)(r.current))) return;
                                     let e = (0, j.N$)(r.current, { tabbable: !0 }).firstChild();
                                     if (e) {
-                                        ((0, L.l)(e), (0, W.o)(e, { containingElement: (0, $.m)(e) }));
+                                        ((0, N.l)(e), (0, $.o)(e, { containingElement: (0, B.m)(e) }));
                                         return;
                                     }
                                 }
                                 ((null == m.current || n.key === m.current) && (0, F.ae)(r.current)) ||
-                                    (0, L.l)(r.current);
+                                    (0, N.l)(r.current);
                             }
                         },
                         y = {},
                         v = e.hasChildItems,
-                        _ = t.selectionManager.isLink(n.key);
+                        w = t.selectionManager.isLink(n.key);
                     if (null != n && "expandedKeys" in t) {
                         let e = t.collection.getChildren?.(n.key);
                         ((v = v || [...(e ?? [])].length > 1),
                             null == l &&
-                                !_ &&
+                                !w &&
                                 "none" === t.selectionManager.selectionMode &&
                                 v &&
                                 (l = () => t.toggleKey(n.key)));
@@ -535,7 +535,7 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                             "aria-setsize": i,
                         };
                     }
-                    let { itemProps: E, ...C } = (0, V.p)({
+                    let { itemProps: E, ...x } = (0, W.p)({
                             selectionManager: t.selectionManager,
                             key: n.key,
                             ref: r,
@@ -543,22 +543,22 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                             shouldSelectOnPressUp: e.shouldSelectOnPressUp || d,
                             onAction:
                                 l || n.props?.onAction
-                                    ? (0, N.c)(n.props?.onAction, l ? () => l(n.key) : void 0)
+                                    ? (0, L.c)(n.props?.onAction, l ? () => l(n.key) : void 0)
                                     : void 0,
                             focus: g,
                             linkBehavior: u,
                         }),
-                        T = (0, H.HI)(n.props),
-                        S = C.hasAction ? T : {},
-                        P = (0, f.v)(E, S, {
+                        C = (0, H.HI)(n.props),
+                        P = x.hasAction ? C : {},
+                        S = (0, f.v)(E, P, {
                             role: "row",
                             onKeyDownCapture:
                                 "arrow" === c || o
                                     ? (e) => {
-                                          let i = (0, F.bq)((0, B.TW)(r.current));
+                                          let i = (0, F.bq)((0, V.TW)(r.current));
                                           if (!(0, F.sD)(e.currentTarget, (0, F.wt)(e)) || !r.current || !i) return;
                                           let a = (0, j.N$)(r.current);
-                                          if (((a.currentNode = i), !Y(e, t, n, v, s, i, r.current, o)))
+                                          if (((a.currentNode = i), !G(e, t, n, v, s, i, r.current, o)))
                                               switch (e.key) {
                                                   case "ArrowLeft":
                                                       if ("arrow" === c) {
@@ -566,24 +566,24 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                                                           if (t)
                                                               (e.preventDefault(),
                                                                   e.stopPropagation(),
-                                                                  (0, L.l)(t),
-                                                                  (0, W.o)(t, {
-                                                                      containingElement: (0, $.m)(r.current),
+                                                                  (0, N.l)(t),
+                                                                  (0, $.o)(t, {
+                                                                      containingElement: (0, B.m)(r.current),
                                                                   }));
                                                           else if (
                                                               (e.preventDefault(), e.stopPropagation(), "rtl" === s)
                                                           )
-                                                              ((0, L.l)(r.current),
-                                                                  (0, W.o)(r.current, {
-                                                                      containingElement: (0, $.m)(r.current),
+                                                              ((0, N.l)(r.current),
+                                                                  (0, $.o)(r.current, {
+                                                                      containingElement: (0, B.m)(r.current),
                                                                   }));
                                                           else {
                                                               a.currentNode = r.current;
-                                                              let e = G(a);
+                                                              let e = Y(a);
                                                               e &&
-                                                                  ((0, L.l)(e),
-                                                                  (0, W.o)(e, {
-                                                                      containingElement: (0, $.m)(r.current),
+                                                                  ((0, N.l)(e),
+                                                                  (0, $.o)(e, {
+                                                                      containingElement: (0, B.m)(r.current),
                                                                   }));
                                                           }
                                                       }
@@ -594,24 +594,24 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                                                           if (t)
                                                               (e.preventDefault(),
                                                                   e.stopPropagation(),
-                                                                  (0, L.l)(t),
-                                                                  (0, W.o)(t, {
-                                                                      containingElement: (0, $.m)(r.current),
+                                                                  (0, N.l)(t),
+                                                                  (0, $.o)(t, {
+                                                                      containingElement: (0, B.m)(r.current),
                                                                   }));
                                                           else if (
                                                               (e.preventDefault(), e.stopPropagation(), "ltr" === s)
                                                           )
-                                                              ((0, L.l)(r.current),
-                                                                  (0, W.o)(r.current, {
-                                                                      containingElement: (0, $.m)(r.current),
+                                                              ((0, N.l)(r.current),
+                                                                  (0, $.o)(r.current, {
+                                                                      containingElement: (0, B.m)(r.current),
                                                                   }));
                                                           else {
                                                               a.currentNode = r.current;
-                                                              let e = G(a);
+                                                              let e = Y(a);
                                                               e &&
-                                                                  ((0, L.l)(e),
-                                                                  (0, W.o)(e, {
-                                                                      containingElement: (0, $.m)(r.current),
+                                                                  ((0, N.l)(e),
+                                                                  (0, $.o)(e, {
+                                                                      containingElement: (0, B.m)(r.current),
                                                                   }));
                                                           }
                                                       }
@@ -635,7 +635,7 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                                 }
                                 ("child" === a && e.relatedTarget && (0, F.sD)(r.current, e.relatedTarget)) ||
                                     requestAnimationFrame(() => {
-                                        "child" === a && (0, F.bq)((0, B.TW)(r.current)) === r.current && g();
+                                        "child" === a && (0, F.bq)((0, V.TW)(r.current)) === r.current && g();
                                     });
                             },
                             "aria-label": n["aria-label"] || n.textValue || void 0,
@@ -643,19 +643,19 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                                 ? t.selectionManager.isSelected(n.key)
                                 : void 0,
                             "aria-disabled": t.selectionManager.isDisabled(n.key) || void 0,
-                            "aria-labelledby": h && (n["aria-label"] || n.textValue) ? `${w(t, n.key)} ${h}` : void 0,
-                            id: w(t, n.key),
+                            "aria-labelledby": p && (n["aria-label"] || n.textValue) ? `${_(t, n.key)} ${p}` : void 0,
+                            id: _(t, n.key),
                         });
-                    "child" === a && o && "tab" === c && (P.tabIndex = -1);
-                    let M = P.onKeyDown;
+                    "child" === a && o && "tab" === c && (S.tabIndex = -1);
+                    let k = S.onKeyDown;
                     if (
-                        ((P.onKeyDown = (e) => {
+                        ((S.onKeyDown = (e) => {
                             (((e) => {
-                                let i = (0, F.bq)((0, B.TW)(r.current));
+                                let i = (0, F.bq)((0, V.TW)(r.current));
                                 if ((0, F.sD)(e.currentTarget, (0, F.wt)(e)) && r.current && i) {
                                     if ("tab" === c) {
                                         if ((0, F.wt)(e) !== r.current && "Tab" !== e.key) return e.stopPropagation();
-                                        if (Y(e, t, n, v, s, i, r.current, o)) return;
+                                        if (G(e, t, n, v, s, i, r.current, o)) return;
                                     }
                                     if ("Tab" === e.key && "tab" === c) {
                                         let t = (0, j.N$)(r.current, { tabbable: !0 });
@@ -664,26 +664,26 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                                     }
                                 }
                             })(e),
-                                e.isPropagationStopped() || M?.(e));
+                                e.isPropagationStopped() || k?.(e));
                         }),
                         i)
                     ) {
                         let { collection: e } = t,
                             r = [...e];
-                        P["aria-rowindex"] = r.find((e) => "section" === e.type)
+                        S["aria-rowindex"] = r.find((e) => "section" === e.type)
                             ? [...e.getKeys()]
                                   .filter((t) => e.getItem(t)?.type !== "section")
                                   .findIndex((e) => e === n.key) + 1
                             : n.index + 1;
                     }
                     return {
-                        rowProps: { ...(0, f.v)(P, y) },
+                        rowProps: { ...(0, f.v)(S, y) },
                         gridCellProps: { role: "gridcell", "aria-colindex": 1 },
-                        descriptionProps: { id: h },
-                        ...C,
+                        descriptionProps: { id: p },
+                        ...x,
                     };
                 })({ node: i }, t, r),
-                { descriptionProps: h, ...m } = d,
+                { descriptionProps: p, ...m } = d,
                 g = t.disabledKeys.has(i.key) || i.props.isDisabled,
                 { keyboardProps: y } = (0, q.d)({
                     isDisabled: g,
@@ -703,15 +703,15 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                 }),
                 v = (0, U.lb)();
             "virtual" === v && "u" > typeof window && "ontouchstart" in window && (v = "pointer");
-            let _ = s && ("keyboard" === v || "virtual" === v) ? a.format("removeDescription") : "",
-                E = (0, I.I)(_),
-                C = i.key === t.selectionManager.focusedKey,
-                T = null != t.selectionManager.focusedKey,
-                S = -1;
-            g || (!C && T) || (S = 0);
-            let P = (0, l.$)(i.props),
-                M = (0, H.HI)(i.props),
-                { focusableProps: k } = (0, D.Wc)({ ...i.props, isDisabled: g }, r);
+            let w = s && ("keyboard" === v || "virtual" === v) ? a.format("removeDescription") : "",
+                E = (0, I.I)(w),
+                x = i.key === t.selectionManager.focusedKey,
+                C = null != t.selectionManager.focusedKey,
+                P = -1;
+            g || (!x && C) || (P = 0);
+            let S = (0, l.$)(i.props),
+                k = (0, H.HI)(i.props),
+                { focusableProps: A } = (0, D.Wc)({ ...i.props, isDisabled: g }, r);
             return {
                 removeButtonProps: {
                     "aria-label": a.format("removeButtonLabel"),
@@ -720,8 +720,8 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                     id: o,
                     onPress: () => (s ? s(new Set([i.key])) : null),
                 },
-                rowProps: (0, f.v)(k, u, P, M, {
-                    tabIndex: S,
+                rowProps: (0, f.v)(A, u, S, k, {
+                    tabIndex: P,
                     ...(s ? y : {}),
                     "aria-describedby": E["aria-describedby"],
                 }),
@@ -733,13 +733,13 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                 allowsRemoving: !!s,
             };
         })({ item: r }, o, s),
-        { hoverProps: _, isHovered: E } = (0, Q.M)({
+        { hoverProps: w, isHovered: E } = (0, Q.M)({
             isDisabled: !v.allowsSelection && !v.hasAction,
             onHoverStart: r.props.onHoverStart,
             onHoverChange: r.props.onHoverChange,
             onHoverEnd: r.props.onHoverEnd,
         }),
-        C = (0, i.Sl)({
+        x = (0, i.Sl)({
             ...e,
             id: void 0,
             children: r.rendered,
@@ -752,18 +752,18 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                 selectionBehavior: o.selectionManager.selectionBehavior,
             },
         });
-    (0, p.useEffect)(() => {
+    (0, h.useEffect)(() => {
         r.textValue;
     }, [r.textValue]);
-    let T = (0, l.$)(e, { global: !0 });
+    let C = (0, l.$)(e, { global: !0 });
     return (
-        delete T.id,
-        delete T.onClick,
-        p.createElement(
+        delete C.id,
+        delete C.onClick,
+        h.createElement(
             i.tT.div,
             {
                 ref: s,
-                ...(0, f.v)(T, C, d, u, _),
+                ...(0, f.v)(C, x, d, u, w),
                 "data-selected": v.isSelected || void 0,
                 "data-disabled": v.isDisabled || void 0,
                 "data-hovered": E || void 0,
@@ -774,10 +774,10 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                 "data-selection-mode":
                     "none" === o.selectionManager.selectionMode ? void 0 : o.selectionManager.selectionMode,
             },
-            p.createElement(
+            h.createElement(
                 "div",
                 { ...m, style: { display: "contents" } },
-                p.createElement(
+                h.createElement(
                     i.Kq,
                     {
                         values: [
@@ -786,7 +786,7 @@ let es = (0, s.KU)(c._B, (e, t, r) => {
                             [g.r, { isSelected: v.isSelected }],
                         ],
                     },
-                    C.children,
+                    x.children,
                 ),
             ),
         )

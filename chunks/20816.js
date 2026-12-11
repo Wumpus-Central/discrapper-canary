@@ -71,8 +71,8 @@ function s() {
             c.fn.apply(c.context, l);
         } else {
             var f,
-                p = c.length;
-            for (u = 0; u < p; u++)
+                h = c.length;
+            for (u = 0; u < h; u++)
                 switch ((c[u].once && this.removeListener(e, c[u].fn, void 0, !0), d)) {
                     case 1:
                         c[u].fn.call(c[u].context);

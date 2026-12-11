@@ -1,7 +1,7 @@
 var i = n(582128),
     s = n(390544),
-    a = n(855986),
-    l = n(363487),
+    l = n(855986),
+    a = n(363487),
     r = n(129230),
     o = n(475669),
     u = n(652215);
@@ -30,8 +30,8 @@ n.d(
                 productId: n,
                 productName: i,
                 skuId: s,
-                planName: a,
-                planCost: l,
+                planName: l,
+                planCost: a,
                 previousPlanCost: o,
                 region: c,
                 type: d,
@@ -41,8 +41,8 @@ n.d(
                 product_id: n,
                 product_name: i,
                 sku_id: s,
-                plan_name: a,
-                plan_cost: l,
+                plan_name: l,
+                plan_cost: a,
                 previous_plan_cost: o,
                 region: c,
                 type: d,
@@ -80,21 +80,21 @@ n.d(
             });
         },
         tR: function (t) {
-            let e = (0, l.A)(t),
-                n = (0, a.bG)([o.A], () => o.A.getStateForGuild(t)),
+            let e = (0, a.A)(t),
+                n = (0, l.bG)([o.A], () => o.A.getStateForGuild(t)),
                 c = i.useRef(!1);
             i.useEffect(() => {
                 if (n?.instances == null) return;
                 let i = Object.values(n.instances).length,
-                    a = Object.values(n.instances).filter((t) => t.status === s.M.ONLINE).length;
+                    l = Object.values(n.instances).filter((t) => t.status === s.M.ONLINE).length;
                 c.current ||
                     ((c.current = !0),
                     r.default.track(u.HAw.IMPRESSION_GAME_SERVERS_TAB_VIEWED, {
                         guild_id: t,
                         is_admin: e,
                         num_game_servers: i,
-                        num_game_servers_online: a,
-                        num_game_servers_offline: i - a,
+                        num_game_servers_online: l,
+                        num_game_servers_offline: i - l,
                     }));
             }, [t, e, n?.instances]);
         },

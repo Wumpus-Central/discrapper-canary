@@ -8,12 +8,12 @@ var o = n(684013),
     d = n(636401),
     u = n(90924),
     h = n(673953),
-    g = n(484697),
-    p = n(613057),
-    A = n(652215),
-    E = n(392164);
-let f = ["207646673902501888"];
-function C(e) {
+    A = n(484697),
+    E = n(613057),
+    g = n(652215),
+    p = n(392164);
+let C = ["207646673902501888"];
+function _(e) {
     return null != e && !!r.default.isOverlayOOPEnabledForPid(e) && s.A.isReady(e);
 }
 n.d(
@@ -35,32 +35,32 @@ n.d(
         },
         d5: function (e) {
             return null == e
-                ? { lock: A.FXj, context: A.BRT.APP }
-                : C(e)
+                ? { lock: g.FXj, context: g.BRT.APP }
+                : _(e)
                   ? (o.A.setInputLocked(!1, e),
                     {
                         lock() {
                             o.A.setInputLocked(!0, e);
                         },
-                        context: A.BRT.POPOUT,
+                        context: g.BRT.POPOUT,
                     })
                   : (c.Ay.focus(null, !0),
                     {
                         lock() {
                             c.Ay.setForegroundProcess(e);
                         },
-                        context: A.BRT.APP,
+                        context: g.BRT.APP,
                     });
         },
         j7: async (e, t, n) => {
             if (((0, u.sq)(e, t), (null == n || "" === n) && (0, u.IR)(t)))
-                return ((e.authorization.scopes = new Set([p.LQ, p.kw])), Promise.resolve());
+                return ((e.authorization.scopes = new Set([E.LQ, E.kw])), Promise.resolve());
             if (null == n || "" === n)
-                return Promise.reject(new d.A({ closeCode: A.YI$.INVALID_CLIENTID }, "No Client ID Specified"));
-            let o = c.Ay.releaseChannel !== A.BIo.CANARY && !f.includes(n) && e.transport !== p.z4.POST_MESSAGE;
+                return Promise.reject(new d.A({ closeCode: g.YI$.INVALID_CLIENTID }, "No Client ID Specified"));
+            let o = c.Ay.releaseChannel !== g.BIo.CANARY && !C.includes(n) && e.transport !== E.z4.POST_MESSAGE;
             return (await (0, u.e2)(n, o, e.abortController.signal), (0, u.uM)(e, n, t));
         },
-        kS: C,
+        kS: _,
         l6: () =>
             (0, u.BB)((e) => {
                 let t = [];
@@ -76,8 +76,8 @@ n.d(
                 );
             }),
         yf: function (e) {
-            let t = (0, g.fl)(e),
-                n = l.A.getWindow(E.f);
+            let t = (0, A.fl)(e),
+                n = l.A.getWindow(p.f);
             return null != t && null != n && (0, h.JH)(t) === n;
         },
     },

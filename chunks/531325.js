@@ -184,8 +184,8 @@ e.exports = (function () {
                     c,
                     d,
                     f,
-                    p,
                     h,
+                    p,
                     m,
                     g,
                     y,
@@ -196,13 +196,13 @@ e.exports = (function () {
                             ((l = t[0] >> 3), (u[(s = e(l, t[1] >> 3, t[2] >> 3))] = (u[s] || 0) + 1));
                         }),
                         u),
-                    w = 0;
+                    _ = 0;
                 b.forEach(function () {
-                    w++;
+                    _++;
                 });
-                var _ =
-                        ((p = 1e6),
-                        (h = 0),
+                var w =
+                        ((h = 1e6),
+                        (p = 0),
                         (m = 1e6),
                         (g = 0),
                         (y = 1e6),
@@ -211,15 +211,15 @@ e.exports = (function () {
                             ((c = e[0] >> 3),
                                 (d = e[1] >> 3),
                                 (f = e[2] >> 3),
-                                c < p ? (p = c) : c > h && (h = c),
+                                c < h ? (h = c) : c > p && (p = c),
                                 d < m ? (m = d) : d > g && (g = d),
                                 f < y ? (y = f) : f > v && (v = f));
                         }),
-                        new n(p, h, m, g, y, v, b)),
+                        new n(h, p, m, g, y, v, b)),
                     E = new r(function (e, r) {
                         return t.naturalOrder(e.count(), r.count());
                     });
-                function C(r, n) {
+                function x(r, n) {
                     for (var i, a = 1, o = 0; o < 1e3;) {
                         if (!(i = r.pop()).count()) {
                             (r.push(i), o++);
@@ -237,29 +237,29 @@ e.exports = (function () {
                                         c,
                                         d,
                                         f = 0,
-                                        p = [],
-                                        h = [];
+                                        h = [],
+                                        p = [];
                                     if (s == i)
                                         for (l = n.r1; l <= n.r2; l++) {
                                             for (d = 0, u = n.g1; u <= n.g2; u++)
                                                 for (c = n.b1; c <= n.b2; c++) d += r[e(l, u, c)] || 0;
-                                            ((f += d), (p[l] = f));
+                                            ((f += d), (h[l] = f));
                                         }
                                     else if (s == a)
                                         for (l = n.g1; l <= n.g2; l++) {
                                             for (d = 0, u = n.r1; u <= n.r2; u++)
                                                 for (c = n.b1; c <= n.b2; c++) d += r[e(u, l, c)] || 0;
-                                            ((f += d), (p[l] = f));
+                                            ((f += d), (h[l] = f));
                                         }
                                     else
                                         for (l = n.b1; l <= n.b2; l++) {
                                             for (d = 0, u = n.r1; u <= n.r2; u++)
                                                 for (c = n.g1; c <= n.g2; c++) d += r[e(u, c, l)] || 0;
-                                            ((f += d), (p[l] = f));
+                                            ((f += d), (h[l] = f));
                                         }
                                     return (
-                                        p.forEach(function (e, t) {
-                                            h[t] = f - e;
+                                        h.forEach(function (e, t) {
+                                            p[t] = f - e;
                                         }),
                                         (function (e) {
                                             var t,
@@ -271,7 +271,7 @@ e.exports = (function () {
                                                 u = e + "2",
                                                 c = 0;
                                             for (l = n[s]; l <= n[u]; l++)
-                                                if (p[l] > f / 2) {
+                                                if (h[l] > f / 2) {
                                                     for (
                                                         i = n.copy(),
                                                             a = n.copy(),
@@ -279,10 +279,10 @@ e.exports = (function () {
                                                                 (t = l - n[s]) <= (r = n[u] - l)
                                                                     ? Math.min(n[u] - 1, ~~(l + r / 2))
                                                                     : Math.max(n[s], ~~(l - 1 - t / 2));
-                                                        !p[o];
+                                                        !h[o];
                                                     )
                                                         o++;
-                                                    for (c = h[o]; !c && p[o - 1];) c = h[--o];
+                                                    for (c = p[o]; !c && h[o - 1];) c = p[--o];
                                                     return ((i[u] = o), (a[s] = i[u] + 1), [i, a]);
                                                 }
                                         })(s == i ? "r" : s == a ? "g" : "b")
@@ -294,17 +294,17 @@ e.exports = (function () {
                         if (!l || (r.push(l), u && (r.push(u), a++), a >= n || o++ > 1e3)) return;
                     }
                 }
-                (E.push(_), C(E, 0.75 * o));
+                (E.push(w), x(E, 0.75 * o));
                 for (
-                    var x = new r(function (e, r) {
+                    var T = new r(function (e, r) {
                         return t.naturalOrder(e.count() * e.volume(), r.count() * r.volume());
                     });
                     E.size();
                 )
-                    x.push(E.pop());
-                C(x, o - x.size());
-                for (var T = new i(); x.size();) T.push(x.pop());
-                return T;
+                    T.push(E.pop());
+                x(T, o - T.size());
+                for (var C = new i(); T.size();) C.push(T.pop());
+                return C;
             },
         }
     );

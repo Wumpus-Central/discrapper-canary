@@ -1,8 +1,8 @@
 var i = n(477900);
 n(582128);
 var s = n(192308),
-    a = n(287809),
-    l = n(166403),
+    l = n(287809),
+    a = n(166403),
     r = n(203982),
     o = n(927578),
     u = n(598653),
@@ -13,11 +13,11 @@ n.d(
     {},
     {
         h: function (t) {
-            let { processedCode: e, channelContext: E, customGiftMessage: _, giftInfo: C } = t,
-                f = !1,
+            let { processedCode: e, channelContext: E, customGiftMessage: _, giftInfo: f } = t,
+                C = !1,
                 g = null,
-                T = a.default.getCurrentUser(),
-                p = (0, o.CC)(T?.premiumType, c.PremiumTypes.TIER_0);
+                p = l.default.getCurrentUser(),
+                m = (0, o.CC)(p?.premiumType, c.PremiumTypes.TIER_0);
             (0, s.mM)(
                 async () => {
                     let { default: t } = await Promise.all([
@@ -40,22 +40,22 @@ n.d(
                             code: e,
                             channelContext: E,
                             customGiftMessage: _,
-                            emojiName: C?.emoji?.name,
-                            soundId: C?.sound?.id,
+                            emojiName: f?.emoji?.name,
+                            soundId: f?.sound?.id,
                             onComplete: (t, e) => {
                                 ((g = t),
                                     e &&
-                                        ((f = e),
-                                        t.isSubscription && null == l.A.getPremiumSubscription(!1) && (0, u.o)(!0)));
+                                        ((C = e),
+                                        t.isSubscription && null == a.A.getPremiumSubscription(!1) && (0, u.o)(!0)));
                             },
                             ...n,
                         });
                 },
                 {
                     onCloseCallback: () => {
-                        f &&
+                        C &&
                             null != g &&
-                            !p &&
+                            !m &&
                             g.isSubscription &&
                             g?.subscriptionPlan?.premiumSubscriptionType === c.PremiumTypes.TIER_2 &&
                             r._.dispatch(d.jej.PREMIUM_SUBSCRIPTION_CREATED);

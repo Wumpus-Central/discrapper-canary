@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     kL: "container_x3HD6i",
     uC: "guildSidebar_x3HD6i",
     yl: "modal_x3HD6i",

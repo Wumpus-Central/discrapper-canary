@@ -1,27 +1,27 @@
-var l = t(477900);
-t(582128);
-var a = t(503698),
-    i = t.n(a),
-    r = t(682163),
-    s = t(936755),
-    o = t(978110);
-t.d(
-    n,
+var i = n(477900);
+n(582128);
+var r = n(503698),
+    a = n.n(r),
+    s = n(682163),
+    l = n(936755),
+    o = n(978110);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { guild: n, children: t } = e,
-                a =
-                    null != n
-                        ? (0, l.jsx)(r.Ay, {
-                              guild: n,
-                              size: r.Ay.Sizes.MEDIUM,
-                              className: i()(o.Kk, null == n.icon ? o.HO : o.FP),
+            let { guild: t, children: n } = e,
+                r =
+                    null != t
+                        ? (0, i.jsx)(s.Ay, {
+                              guild: t,
+                              size: s.Ay.Sizes.MEDIUM,
+                              className: a()(o.Kk, null == t.icon ? o.HO : o.FP),
                               active: !0,
                           })
                         : null;
-            return (0, l.jsxs)("span", {
-                children: [(0, l.jsx)(s.A, { children: a }), (0, l.jsx)("span", { className: o.UU, children: t })],
+            return (0, i.jsxs)("span", {
+                children: [(0, i.jsx)(l.A, { children: r }), (0, i.jsx)("span", { className: o.UU, children: n })],
             });
         },
     },

@@ -1,10 +1,11 @@
 e = r.nmd(e);
 var n = (function () {
+    "use strict";
     var e = u(0x20000000000000),
         t = "0123456789abcdefghijklmnopqrstuvwxyz",
         r = "function" == typeof BigInt;
     function i(e, t, r, n) {
-        return void 0 === e ? i[0] : void 0 !== t && (10 != +t || r) ? j(e, t, r, n) : V(e);
+        return void 0 === e ? i[0] : void 0 !== t && (10 != +t || r) ? j(e, t, r, n) : W(e);
     }
     function a(e, t) {
         ((this.value = e), (this.sign = t), (this.isSmall = !1));
@@ -28,7 +29,7 @@ var n = (function () {
     function c(t) {
         d(t);
         var r = t.length;
-        if (r < 4 && 0 > S(t, e))
+        if (r < 4 && 0 > P(t, e))
             switch (r) {
                 case 0:
                     return 0;
@@ -49,10 +50,10 @@ var n = (function () {
         for (var t = Array(e), r = -1; ++r < e;) t[r] = 0;
         return t;
     }
-    function p(e) {
+    function h(e) {
         return e > 0 ? Math.floor(e) : Math.ceil(e);
     }
-    function h(e, t) {
+    function p(e, t) {
         var r,
             n,
             i = e.length,
@@ -64,7 +65,7 @@ var n = (function () {
         return (s > 0 && o.push(s), o);
     }
     function m(e, t) {
-        return e.length >= t.length ? h(e, t) : h(t, e);
+        return e.length >= t.length ? p(e, t) : p(t, e);
     }
     function g(e, t) {
         var r,
@@ -118,7 +119,7 @@ var n = (function () {
         }
         return (d(l), l);
     }
-    function w(e, t) {
+    function _(e, t) {
         var r,
             n,
             i = e.length,
@@ -128,14 +129,14 @@ var n = (function () {
         for (; o > 0;) ((a[n++] = o % 1e7), (o = Math.floor(o / 1e7)));
         return a;
     }
-    function _(e, t) {
+    function w(e, t) {
         for (var r = []; t-- > 0;) r.push(0);
         return r.concat(e);
     }
     function E(e, t, r) {
-        return e < 1e7 ? new a(w(t, e), r) : new a(b(t, u(e)), r);
+        return e < 1e7 ? new a(_(t, e), r) : new a(b(t, u(e)), r);
     }
-    function C(e) {
+    function x(e) {
         var t,
             r,
             n,
@@ -150,41 +151,41 @@ var n = (function () {
         }
         return (d(o), o);
     }
-    function x(e, t) {
+    function T(e, t) {
         var r,
             n,
             i,
             a,
             o = e.length,
             s = f(o);
-        for (i = 0, r = o - 1; r >= 0; --r) ((n = p((a = 1e7 * i + e[r]) / t)), (i = a - n * t), (s[r] = 0 | n));
+        for (i = 0, r = o - 1; r >= 0; --r) ((n = h((a = 1e7 * i + e[r]) / t)), (i = a - n * t), (s[r] = 0 | n));
         return [s, 0 | i];
     }
-    function T(e, t) {
+    function C(e, t) {
         var n,
             l,
-            h = V(t);
-        if (r) return [new s(e.value / h.value), new s(e.value % h.value)];
+            p = W(t);
+        if (r) return [new s(e.value / p.value), new s(e.value % p.value)];
         var m = e.value,
-            g = h.value;
+            g = p.value;
         if (0 === g) throw Error("Cannot divide by zero");
-        if (e.isSmall) return h.isSmall ? [new o(p(m / g)), new o(m % g)] : [i[0], e];
-        if (h.isSmall) {
+        if (e.isSmall) return p.isSmall ? [new o(h(m / g)), new o(m % g)] : [i[0], e];
+        if (p.isSmall) {
             if (1 === g) return [e, i[0]];
             if (-1 == g) return [e.negate(), i[0]];
             var v = Math.abs(g);
             if (v < 1e7) {
-                n = c((l = x(m, v))[0]);
+                n = c((l = T(m, v))[0]);
                 var b = l[1];
                 return (e.sign && (b = -b), "number" == typeof n)
-                    ? (e.sign !== h.sign && (n = -n), [new o(n), new o(b)])
-                    : [new a(n, e.sign !== h.sign), new o(b)];
+                    ? (e.sign !== p.sign && (n = -n), [new o(n), new o(b)])
+                    : [new a(n, e.sign !== p.sign), new o(b)];
             }
             g = u(v);
         }
-        var _ = S(m, g);
-        if (-1 === _) return [i[0], e];
-        if (0 === _) return [i[e.sign === h.sign ? 1 : -1], i[0]];
+        var w = P(m, g);
+        if (-1 === w) return [i[0], e];
+        if (0 === w) return [i[e.sign === p.sign ? 1 : -1], i[0]];
         n = (l =
             m.length + g.length <= 200
                 ? (function (e, t) {
@@ -197,15 +198,15 @@ var n = (function () {
                           l,
                           u = e.length,
                           d = t.length,
-                          p = f(t.length),
-                          h = t[d - 1],
-                          m = Math.ceil(1e7 / (2 * h)),
-                          g = w(e, m),
-                          y = w(t, m);
-                      for (g.length <= u && g.push(0), y.push(0), h = y[d - 1], n = u - d; n >= 0; n--) {
+                          h = f(t.length),
+                          p = t[d - 1],
+                          m = Math.ceil(1e7 / (2 * p)),
+                          g = _(e, m),
+                          y = _(t, m);
+                      for (g.length <= u && g.push(0), y.push(0), p = y[d - 1], n = u - d; n >= 0; n--) {
                           for (
                               r = 1e7 - 1,
-                                  g[n + d] !== h && (r = Math.floor((1e7 * g[n + d] + g[n + d - 1]) / h)),
+                                  g[n + d] !== p && (r = Math.floor((1e7 * g[n + d] + g[n + d - 1]) / p)),
                                   i = 0,
                                   a = 0,
                                   s = y.length,
@@ -225,13 +226,13 @@ var n = (function () {
                                       : ((g[n + o] = i), (i = 1));
                               a += i;
                           }
-                          p[n] = r;
+                          h[n] = r;
                       }
-                      return ((g = x(g, m)[0]), [c(p), c(g)]);
+                      return ((g = T(g, m)[0]), [c(h), c(g)]);
                   })(m, g)
                 : (function (e, t) {
                       for (var r, n, i, a, o, s = e.length, l = t.length, u = [], f = []; s;) {
-                          if ((f.unshift(e[--s]), d(f), 0 > S(f, t))) {
+                          if ((f.unshift(e[--s]), d(f), 0 > P(f, t))) {
                               u.push(0);
                               continue;
                           }
@@ -241,28 +242,28 @@ var n = (function () {
                               n > l && (i = (i + 1) * 1e7),
                               (r = Math.ceil(i / a)));
                           do {
-                              if (0 >= S((o = w(t, r)), f)) break;
+                              if (0 >= P((o = _(t, r)), f)) break;
                               r--;
                           } while (r);
                           (u.push(r), (f = y(f, o)));
                       }
                       return (u.reverse(), [c(u), c(f)]);
                   })(m, g))[0];
-        var E = e.sign !== h.sign,
-            C = l[1],
-            T = e.sign;
+        var E = e.sign !== p.sign,
+            x = l[1],
+            C = e.sign;
         return (
             "number" == typeof n ? (E && (n = -n), (n = new o(n))) : (n = new a(n, E)),
-            "number" == typeof C ? (T && (C = -C), (C = new o(C))) : (C = new a(C, T)),
-            [n, C]
+            "number" == typeof x ? (C && (x = -x), (x = new o(x))) : (x = new a(x, C)),
+            [n, x]
         );
     }
-    function S(e, t) {
+    function P(e, t) {
         if (e.length !== t.length) return e.length > t.length ? 1 : -1;
         for (var r = e.length - 1; r >= 0; r--) if (e[r] !== t[r]) return e[r] > t[r] ? 1 : -1;
         return 0;
     }
-    function P(e) {
+    function S(e) {
         var t = e.abs();
         return (
             !t.isUnit() &&
@@ -270,7 +271,7 @@ var n = (function () {
                 (!(t.isEven() || t.isDivisibleBy(3) || t.isDivisibleBy(5)) && (!!t.lesser(49) || void 0)))
         );
     }
-    function M(e, t) {
+    function k(e, t) {
         for (var r, i, a, o = e.prev(), s = o, l = 0; s.isEven();) ((s = s.divide(2)), l++);
         t: for (i = 0; i < t.length; i++)
             if (!e.lesser(t[i]) && !((a = n(t[i]).modPow(s, e)).isUnit() || a.equals(o))) {
@@ -283,7 +284,7 @@ var n = (function () {
         (o.prototype = Object.create(i.prototype)),
         (s.prototype = Object.create(i.prototype)),
         (a.prototype.add = function (e) {
-            var t = V(e);
+            var t = W(e);
             if (this.sign !== t.sign) return this.subtract(t.negate());
             var r = this.value,
                 n = t.value;
@@ -291,7 +292,7 @@ var n = (function () {
         }),
         (a.prototype.plus = a.prototype.add),
         (o.prototype.add = function (e) {
-            var t = V(e),
+            var t = W(e),
                 r = this.value;
             if (r < 0 !== t.sign) return this.subtract(t.negate());
             var n = t.value;
@@ -303,26 +304,26 @@ var n = (function () {
         }),
         (o.prototype.plus = o.prototype.add),
         (s.prototype.add = function (e) {
-            return new s(this.value + V(e).value);
+            return new s(this.value + W(e).value);
         }),
         (s.prototype.plus = s.prototype.add),
         (a.prototype.subtract = function (e) {
             var t,
                 r,
-                n = V(e);
+                n = W(e);
             if (this.sign !== n.sign) return this.add(n.negate());
             var i = this.value,
                 s = n.value;
             return n.isSmall
                 ? v(i, Math.abs(s), this.sign)
                 : ((t = this.sign),
-                  (S(i, s) >= 0 ? (r = y(i, s)) : ((r = y(s, i)), (t = !t)), "number" == typeof (r = c(r)))
+                  (P(i, s) >= 0 ? (r = y(i, s)) : ((r = y(s, i)), (t = !t)), "number" == typeof (r = c(r)))
                       ? (t && (r = -r), new o(r))
                       : new a(r, t));
         }),
         (a.prototype.minus = a.prototype.subtract),
         (o.prototype.subtract = function (e) {
-            var t = V(e),
+            var t = W(e),
                 r = this.value;
             if (r < 0 !== t.sign) return this.add(t.negate());
             var n = t.value;
@@ -330,7 +331,7 @@ var n = (function () {
         }),
         (o.prototype.minus = o.prototype.subtract),
         (s.prototype.subtract = function (e) {
-            return new s(this.value - V(e).value);
+            return new s(this.value - W(e).value);
         }),
         (s.prototype.minus = s.prototype.subtract),
         (a.prototype.negate = function () {
@@ -357,7 +358,7 @@ var n = (function () {
             var t,
                 r,
                 n,
-                o = V(e),
+                o = W(e),
                 s = this.value,
                 l = o.value,
                 c = this.sign !== o.sign;
@@ -365,7 +366,7 @@ var n = (function () {
                 if (0 === l) return i[0];
                 if (1 === l) return this;
                 if (-1 === l) return this.negate();
-                if ((n = Math.abs(l)) < 1e7) return new a(w(s, n), c);
+                if ((n = Math.abs(l)) < 1e7) return new a(_(s, n), c);
                 l = u(n);
             }
             return -0.012 * (t = s.length) - 0.012 * (r = l.length) + 15e-6 * t * r > 0
@@ -381,7 +382,7 @@ var n = (function () {
                               l = e(a, s),
                               u = e(i, o),
                               c = e(m(a, i), m(s, o)),
-                              f = m(m(l, _(y(y(c, l), u), n)), _(u, 2 * n));
+                              f = m(m(l, w(y(y(c, l), u), n)), w(u, 2 * n));
                           return (d(f), f);
                       })(s, l),
                       c,
@@ -404,49 +405,49 @@ var n = (function () {
                     : E(Math.abs(e.value), this.value, this.sign !== e.sign);
         }),
         (o.prototype.multiply = function (e) {
-            return V(e)._multiplyBySmall(this);
+            return W(e)._multiplyBySmall(this);
         }),
         (o.prototype.times = o.prototype.multiply),
         (s.prototype.multiply = function (e) {
-            return new s(this.value * V(e).value);
+            return new s(this.value * W(e).value);
         }),
         (s.prototype.times = s.prototype.multiply),
         (a.prototype.square = function () {
-            return new a(C(this.value), !1);
+            return new a(x(this.value), !1);
         }),
         (o.prototype.square = function () {
             var e = this.value * this.value;
-            return l(e) ? new o(e) : new a(C(u(Math.abs(this.value))), !1);
+            return l(e) ? new o(e) : new a(x(u(Math.abs(this.value))), !1);
         }),
         (s.prototype.square = function (e) {
             return new s(this.value * this.value);
         }),
         (a.prototype.divmod = function (e) {
-            var t = T(this, e);
+            var t = C(this, e);
             return { quotient: t[0], remainder: t[1] };
         }),
         (s.prototype.divmod = o.prototype.divmod = a.prototype.divmod),
         (a.prototype.divide = function (e) {
-            return T(this, e)[0];
+            return C(this, e)[0];
         }),
         (s.prototype.over = s.prototype.divide =
             function (e) {
-                return new s(this.value / V(e).value);
+                return new s(this.value / W(e).value);
             }),
         (o.prototype.over = o.prototype.divide = a.prototype.over = a.prototype.divide),
         (a.prototype.mod = function (e) {
-            return T(this, e)[1];
+            return C(this, e)[1];
         }),
         (s.prototype.mod = s.prototype.remainder =
             function (e) {
-                return new s(this.value % V(e).value);
+                return new s(this.value % W(e).value);
             }),
         (o.prototype.remainder = o.prototype.mod = a.prototype.remainder = a.prototype.mod),
         (a.prototype.pow = function (e) {
             var t,
                 r,
                 n,
-                a = V(e),
+                a = W(e),
                 s = this.value,
                 u = a.value;
             if (0 === u) return i[1];
@@ -455,13 +456,13 @@ var n = (function () {
             if (-1 === s) return a.isEven() ? i[1] : i[-1];
             if (a.sign) return i[0];
             if (!a.isSmall) throw Error("The exponent " + a.toString() + " is too large.");
-            if (this.isSmall && l((t = Math.pow(s, u)))) return new o(p(t));
+            if (this.isSmall && l((t = Math.pow(s, u)))) return new o(h(t));
             for (r = this, n = i[1]; !0 & u && ((n = n.times(r)), --u), 0 !== u;) ((u /= 2), (r = r.square()));
             return n;
         }),
         (o.prototype.pow = a.prototype.pow),
         (s.prototype.pow = function (e) {
-            var t = V(e),
+            var t = W(e),
                 r = this.value,
                 n = t.value,
                 a = BigInt(0),
@@ -477,7 +478,7 @@ var n = (function () {
             return c;
         }),
         (a.prototype.modPow = function (e, t) {
-            if (((e = V(e)), (t = V(t)).isZero())) throw Error("Cannot take modPow with modulus 0");
+            if (((e = W(e)), (t = W(t)).isZero())) throw Error("Cannot take modPow with modulus 0");
             var r = i[1],
                 n = this.mod(t);
             for (e.isNegative() && ((e = e.multiply(i[-1])), (n = n.modInv(t))); e.isPositive();) {
@@ -488,26 +489,26 @@ var n = (function () {
         }),
         (s.prototype.modPow = o.prototype.modPow = a.prototype.modPow),
         (a.prototype.compareAbs = function (e) {
-            var t = V(e),
+            var t = W(e),
                 r = this.value,
                 n = t.value;
-            return t.isSmall ? 1 : S(r, n);
+            return t.isSmall ? 1 : P(r, n);
         }),
         (o.prototype.compareAbs = function (e) {
-            var t = V(e),
+            var t = W(e),
                 r = Math.abs(this.value),
                 n = t.value;
             return t.isSmall ? (r === (n = Math.abs(n)) ? 0 : r > n ? 1 : -1) : -1;
         }),
         (s.prototype.compareAbs = function (e) {
             var t = this.value,
-                r = V(e).value;
+                r = W(e).value;
             return (t = t >= 0 ? t : -t) === (r = r >= 0 ? r : -r) ? 0 : t > r ? 1 : -1;
         }),
         (a.prototype.compare = function (e) {
             if (1 / 0 === e) return -1;
             if (-1 / 0 === e) return 1;
-            var t = V(e),
+            var t = W(e),
                 r = this.value,
                 n = t.value;
             return this.sign !== t.sign
@@ -518,13 +519,13 @@ var n = (function () {
                   ? this.sign
                       ? -1
                       : 1
-                  : S(r, n) * (this.sign ? -1 : 1);
+                  : P(r, n) * (this.sign ? -1 : 1);
         }),
         (a.prototype.compareTo = a.prototype.compare),
         (o.prototype.compare = function (e) {
             if (1 / 0 === e) return -1;
             if (-1 / 0 === e) return 1;
-            var t = V(e),
+            var t = W(e),
                 r = this.value,
                 n = t.value;
             return t.isSmall ? (r == n ? 0 : r > n ? 1 : -1) : r < 0 !== t.sign ? (r < 0 ? -1 : 1) : r < 0 ? 1 : -1;
@@ -534,7 +535,7 @@ var n = (function () {
             if (1 / 0 === e) return -1;
             if (-1 / 0 === e) return 1;
             var t = this.value,
-                r = V(e).value;
+                r = W(e).value;
             return t === r ? 0 : t > r ? 1 : -1;
         }),
         (s.prototype.compareTo = s.prototype.compare),
@@ -643,35 +644,35 @@ var n = (function () {
             return this.value === BigInt(0);
         }),
         (a.prototype.isDivisibleBy = function (e) {
-            var t = V(e);
+            var t = W(e);
             return !t.isZero() && (!!t.isUnit() || (0 === t.compareAbs(2) ? this.isEven() : this.mod(t).isZero()));
         }),
         (s.prototype.isDivisibleBy = o.prototype.isDivisibleBy = a.prototype.isDivisibleBy),
         (a.prototype.isPrime = function (e) {
-            var t = P(this);
+            var t = S(this);
             if (void 0 !== t) return t;
             var r = this.abs(),
                 i = r.bitLength();
-            if (i <= 64) return M(r, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]);
+            if (i <= 64) return k(r, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]);
             for (
                 var a = Math.log(2) * i.toJSNumber(), o = Math.ceil(!0 === e ? 2 * Math.pow(a, 2) : a), s = [], l = 0;
                 l < o;
                 l++
             )
                 s.push(n(l + 2));
-            return M(r, s);
+            return k(r, s);
         }),
         (s.prototype.isPrime = o.prototype.isPrime = a.prototype.isPrime),
         (a.prototype.isProbablePrime = function (e, t) {
-            var r = P(this);
+            var r = S(this);
             if (void 0 !== r) return r;
             for (var i = this.abs(), a = void 0 === e ? 5 : e, o = [], s = 0; s < a; s++)
                 o.push(n.randBetween(2, i.minus(2), t));
-            return M(i, o);
+            return k(i, o);
         }),
         (s.prototype.isProbablePrime = o.prototype.isProbablePrime = a.prototype.isProbablePrime),
         (a.prototype.modInv = function (e) {
-            for (var t, r, i, a = n.zero, o = n.one, s = V(e), l = this.abs(); !l.isZero();)
+            for (var t, r, i, a = n.zero, o = n.one, s = W(e), l = this.abs(); !l.isZero();)
                 ((t = s.divide(l)),
                     (r = a),
                     (i = s),
@@ -705,14 +706,14 @@ var n = (function () {
         (s.prototype.prev = function () {
             return new s(this.value - BigInt(1));
         }));
-    for (var k = [1]; 2 * k[k.length - 1] <= 1e7;) k.push(2 * k[k.length - 1]);
-    var A = k.length,
-        R = k[A - 1];
+    for (var A = [1]; 2 * A[A.length - 1] <= 1e7;) A.push(2 * A[A.length - 1]);
+    var M = A.length,
+        R = A[M - 1];
     function O(e) {
         return 1e7 >= Math.abs(e);
     }
     function I(e, t, r) {
-        t = V(t);
+        t = W(t);
         for (
             var i = e.isNegative(),
                 a = t.isNegative(),
@@ -725,37 +726,37 @@ var n = (function () {
                 f = [];
             !o.isZero() || !s.isZero();
         )
-            ((l = (c = T(o, R))[1].toJSNumber()),
+            ((l = (c = C(o, R))[1].toJSNumber()),
                 i && (l = R - 1 - l),
-                (u = (d = T(s, R))[1].toJSNumber()),
+                (u = (d = C(s, R))[1].toJSNumber()),
                 a && (u = R - 1 - u),
                 (o = c[0]),
                 (s = d[0]),
                 f.push(r(l, u)));
-        for (var p = 0 !== r(+!!i, +!!a) ? n(-1) : n(0), h = f.length - 1; h >= 0; h -= 1)
-            p = p.multiply(R).add(n(f[h]));
-        return p;
+        for (var h = 0 !== r(+!!i, +!!a) ? n(-1) : n(0), p = f.length - 1; p >= 0; p -= 1)
+            h = h.multiply(R).add(n(f[p]));
+        return h;
     }
     ((a.prototype.shiftLeft = function (e) {
-        var t = V(e).toJSNumber();
+        var t = W(e).toJSNumber();
         if (!O(t)) throw Error(String(t) + " is too large for shifting.");
         if (t < 0) return this.shiftRight(-t);
         var r = this;
         if (r.isZero()) return r;
-        for (; t >= A;) ((r = r.multiply(R)), (t -= A - 1));
-        return r.multiply(k[t]);
+        for (; t >= M;) ((r = r.multiply(R)), (t -= M - 1));
+        return r.multiply(A[t]);
     }),
         (s.prototype.shiftLeft = o.prototype.shiftLeft = a.prototype.shiftLeft),
         (a.prototype.shiftRight = function (e) {
             var t,
-                r = V(e).toJSNumber();
+                r = W(e).toJSNumber();
             if (!O(r)) throw Error(String(r) + " is too large for shifting.");
             if (r < 0) return this.shiftLeft(-r);
-            for (var n = this; r >= A;) {
+            for (var n = this; r >= M;) {
                 if (n.isZero() || (n.isNegative() && n.isUnit())) return n;
-                ((n = (t = T(n, R))[1].isNegative() ? t[0].prev() : t[0]), (r -= A - 1));
+                ((n = (t = C(n, R))[1].isNegative() ? t[0].prev() : t[0]), (r -= M - 1));
             }
-            return (t = T(n, k[r]))[1].isNegative() ? t[0].prev() : t[0];
+            return (t = C(n, A[r]))[1].isNegative() ? t[0].prev() : t[0];
         }),
         (s.prototype.shiftRight = o.prototype.shiftRight = a.prototype.shiftRight),
         (a.prototype.not = function () {
@@ -790,18 +791,18 @@ var n = (function () {
                       : (t[0] + 1e7 * t[1]) | 0x40004000;
         return r & -r;
     }
-    function N(e, t) {
-        return ((e = V(e)), (t = V(t)), e.greater(t) ? e : t);
-    }
     function L(e, t) {
-        return ((e = V(e)), (t = V(t)), e.lesser(t) ? e : t);
+        return ((e = W(e)), (t = W(t)), e.greater(t) ? e : t);
+    }
+    function N(e, t) {
+        return ((e = W(e)), (t = W(t)), e.lesser(t) ? e : t);
     }
     function F(e, t) {
-        if (((e = V(e).abs()), (t = V(t).abs()), e.equals(t))) return e;
+        if (((e = W(e).abs()), (t = W(t).abs()), e.equals(t))) return e;
         if (e.isZero()) return t;
         if (t.isZero()) return e;
         for (var r, n, a = i[1]; e.isEven() && t.isEven();)
-            ((r = L(D(e), D(t))), (e = e.divide(r)), (t = t.divide(r)), (a = a.multiply(r)));
+            ((r = N(D(e), D(t))), (e = e.divide(r)), (t = t.divide(r)), (a = a.multiply(r)));
         for (; e.isEven();) e = e.divide(D(e));
         do {
             for (; t.isEven();) t = t.divide(D(t));
@@ -841,29 +842,29 @@ var n = (function () {
                 throw Error(u + " is not a valid digit in base " + r + ".");
             }
         }
-        r = V(r);
+        r = W(r);
         var c = [],
             d = "-" === e[0];
         for (a = +!!d; a < e.length; a++) {
             var u = e[a];
-            if (u in l) c.push(V(l[u]));
+            if (u in l) c.push(W(l[u]));
             else if ("<" === u) {
                 var f = a;
                 do a++;
                 while (">" !== e[a] && a < e.length);
-                c.push(V(e.slice(f + 1, a)));
+                c.push(W(e.slice(f + 1, a)));
             } else throw Error(u + " is not a valid character");
         }
-        return B(c, r, d);
+        return V(c, r, d);
     };
-    function B(e, t, r) {
+    function V(e, t, r) {
         var n,
             a = i[0],
             o = i[1];
         for (n = e.length - 1; n >= 0; n--) ((a = a.add(e[n].times(o))), (o = o.times(t)));
         return r ? a.negate() : a;
     }
-    function $(e, t) {
+    function B(e, t) {
         if ((t = n(t)).isZero()) {
             if (e.isZero()) return { value: [0], isNegative: !1 };
             throw Error("Cannot convert nonzero numbers to base 0.");
@@ -894,7 +895,7 @@ var n = (function () {
         return (o.push(s.toJSNumber()), { value: o.reverse(), isNegative: i });
     }
     function U(e, r, n) {
-        var i = $(e, r);
+        var i = B(e, r);
         return (
             (i.isNegative ? "-" : "") +
             i.value
@@ -905,10 +906,10 @@ var n = (function () {
                 .join("")
         );
     }
-    function W(e) {
+    function $(e) {
         if (l(+e)) {
             var t = +e;
-            if (t === p(t)) return r ? new s(BigInt(t)) : new o(t);
+            if (t === h(t)) return r ? new s(BigInt(t)) : new o(t);
             throw Error("Invalid integer: " + e);
         }
         var n = "-" === e[0];
@@ -917,7 +918,7 @@ var n = (function () {
         if (i.length > 2) throw Error("Invalid integer: " + i.join("e"));
         if (2 === i.length) {
             var u = i[1];
-            if (("+" === u[0] && (u = u.slice(1)), (u *= 1) !== p(u) || !l(u)))
+            if (("+" === u[0] && (u = u.slice(1)), (u *= 1) !== h(u) || !l(u)))
                 throw Error("Invalid integer: " + u + " is not a valid exponent.");
             var c = i[0],
                 f = c.indexOf(".");
@@ -927,28 +928,28 @@ var n = (function () {
         }
         if (!/^([0-9][0-9]*)$/.test(e)) throw Error("Invalid integer: " + e);
         if (r) return new s(BigInt(n ? "-" + e : e));
-        for (var h = [], m = e.length, g = m - 7; m > 0;) (h.push(+e.slice(g, m)), (g -= 7) < 0 && (g = 0), (m -= 7));
-        return (d(h), new a(h, n));
+        for (var p = [], m = e.length, g = m - 7; m > 0;) (p.push(+e.slice(g, m)), (g -= 7) < 0 && (g = 0), (m -= 7));
+        return (d(p), new a(p, n));
     }
-    function V(e) {
+    function W(e) {
         if ("number" == typeof e) {
             if (r) return new s(BigInt(e));
             if (l(e)) {
-                if (e !== p(e)) throw Error(e + " is not an integer.");
+                if (e !== h(e)) throw Error(e + " is not an integer.");
                 return new o(e);
             }
-            return W(e.toString());
+            return $(e.toString());
         }
-        return "string" == typeof e ? W(e) : "bigint" == typeof e ? new s(e) : e;
+        return "string" == typeof e ? $(e) : "bigint" == typeof e ? new s(e) : e;
     }
     ((a.prototype.toArray = function (e) {
-        return $(this, e);
+        return B(this, e);
     }),
         (o.prototype.toArray = function (e) {
-            return $(this, e);
+            return B(this, e);
         }),
         (s.prototype.toArray = function (e) {
-            return $(this, e);
+            return B(this, e);
         }),
         (a.prototype.toString = function (e, t) {
             if ((void 0 === e && (e = 10), 10 !== e)) return U(this, e, t);
@@ -978,35 +979,35 @@ var n = (function () {
             function () {
                 return parseInt(this.toString(), 10);
             }));
-    for (var H = 0; H < 1e3; H++) ((i[H] = V(H)), H > 0 && (i[-H] = V(-H)));
+    for (var H = 0; H < 1e3; H++) ((i[H] = W(H)), H > 0 && (i[-H] = W(-H)));
     return (
         (i.one = i[1]),
         (i.zero = i[0]),
         (i.minusOne = i[-1]),
-        (i.max = N),
-        (i.min = L),
+        (i.max = L),
+        (i.min = N),
         (i.gcd = F),
         (i.lcm = function (e, t) {
-            return ((e = V(e).abs()), (t = V(t).abs()), e.divide(F(e, t)).multiply(t));
+            return ((e = W(e).abs()), (t = W(t).abs()), e.divide(F(e, t)).multiply(t));
         }),
         (i.isInstance = function (e) {
             return e instanceof a || e instanceof o || e instanceof s;
         }),
         (i.randBetween = function (e, t, r) {
-            e = V(e);
+            e = W(e);
             var n = r || Math.random,
-                a = L(e, (t = V(t))),
-                o = N(e, t).subtract(a).add(1);
+                a = N(e, (t = W(t))),
+                o = L(e, t).subtract(a).add(1);
             if (o.isSmall) return a.add(Math.floor(n() * o));
-            for (var s = $(o, 1e7).value, l = [], u = !0, c = 0; c < s.length; c++) {
+            for (var s = B(o, 1e7).value, l = [], u = !0, c = 0; c < s.length; c++) {
                 var d = u ? s[c] : 1e7,
-                    f = p(n() * d);
+                    f = h(n() * d);
                 (l.push(f), f < d && (u = !1));
             }
             return a.add(i.fromArray(l, 1e7, !1));
         }),
         (i.fromArray = function (e, t, r) {
-            return B(e.map(V), V(t || 10), r);
+            return V(e.map(W), W(t || 10), r);
         }),
         i
     );

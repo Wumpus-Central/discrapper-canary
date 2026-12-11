@@ -1,7 +1,7 @@
 var i = n(477900),
-    s = n(582128),
-    r = n(121894);
-class a {
+    r = n(582128),
+    a = n(121894);
+class s {
     registeredNodes = new Map();
     visibleComponents = new Set();
     animatingComponents = new Set();
@@ -10,7 +10,7 @@ class a {
         if (e) return;
         this.observer = new window.IntersectionObserver(
             (e) => {
-                (0, r.r)(() => {
+                (0, a.r)(() => {
                     e.forEach((e) => {
                         let t = this.registeredNodes.get(e.target);
                         null == t ||
@@ -84,8 +84,8 @@ class a {
         (this.observer?.disconnect(), this.registeredNodes.clear(), this.visibleComponents.clear());
     }
 }
-let l = s.createContext({
-    manager: new a(!0),
+let l = r.createContext({
+    manager: new s(!0),
     useThoughtfullyAnimated: () => ({ animate: !0, registerRef: () => {} }),
 });
 n.d(
@@ -95,16 +95,16 @@ n.d(
         W: l,
         t: function (e) {
             let { children: t } = e,
-                [n] = s.useState(() => {
-                    let e = new a();
+                [n] = r.useState(() => {
+                    let e = new s();
                     return {
                         manager: e,
                         useThoughtfullyAnimated() {
-                            let t = s.useRef(null),
-                                [n, i] = s.useState(!1);
+                            let t = r.useRef(null),
+                                [n, i] = r.useState(!1);
                             return {
                                 animate: n,
-                                registerRef: s.useCallback((n) => {
+                                registerRef: r.useCallback((n) => {
                                     (null != t.current && e.unregisterNode(t.current),
                                         (t.current = n),
                                         null != t.current && e.registerNode(t.current, i));
@@ -114,7 +114,7 @@ n.d(
                     };
                 });
             return (
-                s.useEffect(() => () => n.manager.cleanUp(), [n.manager]),
+                r.useEffect(() => () => n.manager.cleanUp(), [n.manager]),
                 (0, i.jsx)(l.Provider, { value: n, children: t })
             );
         },

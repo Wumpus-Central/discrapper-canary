@@ -77,10 +77,10 @@ function u(e, r) {
         arguments.length >= 3 && (n.depth = arguments[2]),
         arguments.length >= 4 && (n.colors = arguments[3]),
         g(r) ? (n.showHidden = r) : r && t._extend(n, r),
-        w(n.showHidden) && (n.showHidden = !1),
-        w(n.depth) && (n.depth = 2),
-        w(n.colors) && (n.colors = !1),
-        w(n.customInspect) && (n.customInspect = !0),
+        _(n.showHidden) && (n.showHidden = !1),
+        _(n.depth) && (n.depth = 2),
+        _(n.colors) && (n.colors = !1),
+        _(n.customInspect) && (n.customInspect = !0),
         n.colors && (n.stylize = c),
         f(n, e, n.depth)
     );
@@ -96,7 +96,7 @@ function f(e, r, n) {
     if (
         e.customInspect &&
         r &&
-        T(r.inspect) &&
+        C(r.inspect) &&
         r.inspect !== t.inspect &&
         !(r.constructor && r.constructor.prototype === r)
     ) {
@@ -110,7 +110,7 @@ function f(e, r, n) {
         return (b(c) || (c = f(e, c, n)), c);
     }
     var d = (function (e, t) {
-        if (w(t)) return e.stylize("undefined", "undefined");
+        if (_(t)) return e.stylize("undefined", "undefined");
         if (b(t)) {
             var r = "'" + JSON.stringify(t).replace(/^"|"$/g, "").replace(/'/g, "\\'").replace(/\\"/g, '"') + "'";
             return e.stylize(r, "string");
@@ -125,7 +125,7 @@ function f(e, r, n) {
     })(e, r);
     if (d) return d;
     var E = Object.keys(r),
-        S =
+        P =
             ((l = {}),
             E.forEach(function (e, t) {
                 l[e] = !0;
@@ -133,52 +133,52 @@ function f(e, r, n) {
             l);
     if (
         (e.showHidden && (E = Object.getOwnPropertyNames(r)),
-        x(r) && (E.indexOf("message") >= 0 || E.indexOf("description") >= 0))
+        T(r) && (E.indexOf("message") >= 0 || E.indexOf("description") >= 0))
     )
-        return p(r);
+        return h(r);
     if (0 === E.length) {
-        if (T(r)) {
-            var P = r.name ? ": " + r.name : "";
-            return e.stylize("[Function" + P + "]", "special");
+        if (C(r)) {
+            var S = r.name ? ": " + r.name : "";
+            return e.stylize("[Function" + S + "]", "special");
         }
-        if (_(r)) return e.stylize(RegExp.prototype.toString.call(r), "regexp");
-        if (C(r)) return e.stylize(Date.prototype.toString.call(r), "date");
-        if (x(r)) return p(r);
+        if (w(r)) return e.stylize(RegExp.prototype.toString.call(r), "regexp");
+        if (x(r)) return e.stylize(Date.prototype.toString.call(r), "date");
+        if (T(r)) return h(r);
     }
-    var M = "",
-        A = !1,
+    var k = "",
+        M = !1,
         R = ["{", "}"];
     if (
-        (m(r) && ((A = !0), (R = ["[", "]"])),
-        T(r) && (M = " [Function" + (r.name ? ": " + r.name : "") + "]"),
-        _(r) && (M = " " + RegExp.prototype.toString.call(r)),
-        C(r) && (M = " " + Date.prototype.toUTCString.call(r)),
-        x(r) && (M = " " + p(r)),
-        0 === E.length && (!A || 0 == r.length))
+        (m(r) && ((M = !0), (R = ["[", "]"])),
+        C(r) && (k = " [Function" + (r.name ? ": " + r.name : "") + "]"),
+        w(r) && (k = " " + RegExp.prototype.toString.call(r)),
+        x(r) && (k = " " + Date.prototype.toUTCString.call(r)),
+        T(r) && (k = " " + h(r)),
+        0 === E.length && (!M || 0 == r.length))
     )
-        return R[0] + M + R[1];
+        return R[0] + k + R[1];
     if (n < 0)
-        if (_(r)) return e.stylize(RegExp.prototype.toString.call(r), "regexp");
+        if (w(r)) return e.stylize(RegExp.prototype.toString.call(r), "regexp");
         else return e.stylize("[Object]", "special");
     return (
         e.seen.push(r),
-        (u = A
+        (u = M
             ? (function (e, t, r, n, i) {
                   for (var a = [], o = 0, s = t.length; o < s; ++o)
-                      k(t, String(o)) ? a.push(h(e, t, r, n, String(o), !0)) : a.push("");
+                      A(t, String(o)) ? a.push(p(e, t, r, n, String(o), !0)) : a.push("");
                   return (
                       i.forEach(function (i) {
-                          i.match(/^\d+$/) || a.push(h(e, t, r, n, i, !0));
+                          i.match(/^\d+$/) || a.push(p(e, t, r, n, i, !0));
                       }),
                       a
                   );
-              })(e, r, n, S, E)
+              })(e, r, n, P, E)
             : E.map(function (t) {
-                  return h(e, r, n, S, t, A);
+                  return p(e, r, n, P, t, M);
               })),
         e.seen.pop(),
         (i = u),
-        (a = M),
+        (a = k),
         (o = R),
         (s = 0),
         i.reduce(function (e, t) {
@@ -188,16 +188,16 @@ function f(e, r, n) {
             : o[0] + a + " " + i.join(", ") + " " + o[1]
     );
 }
-function p(e) {
+function h(e) {
     return "[" + Error.prototype.toString.call(e) + "]";
 }
-function h(e, t, r, n, i, a) {
+function p(e, t, r, n, i, a) {
     var o, s, l;
     if (
         ((l = Object.getOwnPropertyDescriptor(t, i) || { value: t[i] }).get
             ? (s = l.set ? e.stylize("[Getter/Setter]", "special") : e.stylize("[Getter]", "special"))
             : l.set && (s = e.stylize("[Setter]", "special")),
-        k(n, i) || (o = "[" + i + "]"),
+        A(n, i) || (o = "[" + i + "]"),
         !s &&
             (0 > e.seen.indexOf(l.value)
                 ? (s = y(r) ? f(e, l.value, null) : f(e, l.value, r - 1)).indexOf("\n") > -1 &&
@@ -217,7 +217,7 @@ function h(e, t, r, n, i, a) {
                             })
                             .join("\n"))
                 : (s = e.stylize("[Circular]", "special"))),
-        w(o))
+        _(o))
     ) {
         if (a && i.match(/^\d+$/)) return s;
         (o = JSON.stringify("" + i)).match(/^"([a-zA-Z_][a-zA-Z_0-9]*)"$/)
@@ -245,28 +245,28 @@ function v(e) {
 function b(e) {
     return "string" == typeof e;
 }
-function w(e) {
+function _(e) {
     return void 0 === e;
 }
-function _(e) {
-    return E(e) && "[object RegExp]" === S(e);
+function w(e) {
+    return E(e) && "[object RegExp]" === P(e);
 }
 function E(e) {
     return "object" == typeof e && null !== e;
 }
-function C(e) {
-    return E(e) && "[object Date]" === S(e);
-}
 function x(e) {
-    return E(e) && ("[object Error]" === S(e) || e instanceof Error);
+    return E(e) && "[object Date]" === P(e);
 }
 function T(e) {
+    return E(e) && ("[object Error]" === P(e) || e instanceof Error);
+}
+function C(e) {
     return "function" == typeof e;
 }
-function S(e) {
+function P(e) {
     return Object.prototype.toString.call(e);
 }
-function P(e) {
+function S(e) {
     return e < 10 ? "0" + e.toString(10) : e.toString(10);
 }
 ((t.debuglog = function (e) {
@@ -318,15 +318,15 @@ function P(e) {
     (t.isSymbol = function (e) {
         return "symbol" == typeof e;
     }),
-    (t.isUndefined = w),
-    (t.isRegExp = _),
-    (t.types.isRegExp = _),
+    (t.isUndefined = _),
+    (t.isRegExp = w),
+    (t.types.isRegExp = w),
     (t.isObject = E),
-    (t.isDate = C),
-    (t.types.isDate = C),
-    (t.isError = x),
-    (t.types.isNativeError = x),
-    (t.isFunction = T),
+    (t.isDate = x),
+    (t.types.isDate = x),
+    (t.isError = T),
+    (t.types.isNativeError = T),
+    (t.isFunction = C),
     (t.isPrimitive = function (e) {
         return (
             null === e ||
@@ -338,16 +338,16 @@ function P(e) {
         );
     }),
     (t.isBuffer = r(308505)));
-var M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-function k(e, t) {
+var k = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function A(e, t) {
     return Object.prototype.hasOwnProperty.call(e, t);
 }
 ((t.log = function () {
     var e, r;
     console.log(
         "%s - %s",
-        ((r = [P((e = new Date()).getHours()), P(e.getMinutes()), P(e.getSeconds())].join(":")),
-        [e.getDate(), M[e.getMonth()], r].join(" ")),
+        ((r = [S((e = new Date()).getHours()), S(e.getMinutes()), S(e.getSeconds())].join(":")),
+        [e.getDate(), k[e.getMonth()], r].join(" ")),
         t.format.apply(t, arguments),
     );
 }),
@@ -357,7 +357,7 @@ function k(e, t) {
         for (var r = Object.keys(t), n = r.length; n--;) e[r[n]] = t[r[n]];
         return e;
     }));
-var A = "u" > typeof Symbol ? Symbol("util.promisify.custom") : void 0;
+var M = "u" > typeof Symbol ? Symbol("util.promisify.custom") : void 0;
 function R(e, t) {
     if (!e) {
         var r = Error("Promise was rejected with a falsy value");
@@ -367,10 +367,10 @@ function R(e, t) {
 }
 ((t.promisify = function (e) {
     if ("function" != typeof e) throw TypeError('The "original" argument must be of type Function');
-    if (A && e[A]) {
-        var t = e[A];
+    if (M && e[M]) {
+        var t = e[M];
         if ("function" != typeof t) throw TypeError('The "util.promisify.custom" argument must be of type Function');
-        return (Object.defineProperty(t, A, { value: t, enumerable: !1, writable: !1, configurable: !0 }), t);
+        return (Object.defineProperty(t, M, { value: t, enumerable: !1, writable: !1, configurable: !0 }), t);
     }
     function t() {
         for (
@@ -397,11 +397,11 @@ function R(e, t) {
     }
     return (
         Object.setPrototypeOf(t, Object.getPrototypeOf(e)),
-        A && Object.defineProperty(t, A, { value: t, enumerable: !1, writable: !1, configurable: !0 }),
+        M && Object.defineProperty(t, M, { value: t, enumerable: !1, writable: !1, configurable: !0 }),
         Object.defineProperties(t, i(e))
     );
 }),
-    (t.promisify.custom = A),
+    (t.promisify.custom = M),
     (t.callbackify = function (e) {
         if ("function" != typeof e) throw TypeError('The "original" argument must be of type Function');
         function t() {

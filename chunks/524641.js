@@ -26,8 +26,8 @@ function o(e) {
         locales: c,
         values: d,
         dataFormatters: f,
-        formatConfig: p,
-        currentPluralValue: h,
+        formatConfig: h,
+        currentPluralValue: p,
         keyPrefix: m,
     } = e;
     if (1 === u.length && "string" == typeof u[0]) return void r.pushLiteralText(u[0]);
@@ -39,8 +39,8 @@ function o(e) {
         }
         let y = g[0];
         if (y === i.FormatJsNodeType.Pound) {
-            if ("number" == typeof h) {
-                let e = f.formatNumber(h);
+            if ("number" == typeof p) {
+                let e = f.formatNumber(p);
                 r.pushLiteralText(e);
             }
             continue;
@@ -54,21 +54,21 @@ function o(e) {
                 break;
             case i.FormatJsNodeType.Date: {
                 let e = g[2],
-                    t = e in p.date ? p.date[e] : null != e ? (0, n.parseDateTimeSkeleton)(e) : void 0;
+                    t = e in h.date ? h.date[e] : null != e ? (0, n.parseDateTimeSkeleton)(e) : void 0;
                 r.pushLiteralText(f.formatDate(b, t));
                 break;
             }
             case i.FormatJsNodeType.Time: {
                 let e = g[2],
-                    t = e in p.time ? p.time[e] : null != e ? (0, n.parseDateTimeSkeleton)(e) : void 0;
+                    t = e in h.time ? h.time[e] : null != e ? (0, n.parseDateTimeSkeleton)(e) : void 0;
                 r.pushLiteralText(f.formatTime(b, t));
                 break;
             }
             case i.FormatJsNodeType.Number: {
                 let e = g[2],
                     i =
-                        e in p.number
-                            ? p.number[e]
+                        e in h.number
+                            ? h.number[e]
                             : null != e
                               ? (0, n.parseNumberSkeleton)((0, n.parseNumberSkeletonFromString)(e))
                               : void 0,
@@ -84,9 +84,9 @@ function o(e) {
                         nodes: t,
                         locales: c,
                         dataFormatters: f,
-                        formatConfig: p,
+                        formatConfig: h,
                         values: d,
-                        currentPluralValue: h,
+                        currentPluralValue: p,
                         keyPrefix: `${m}.${e}`,
                     }),
                     a =
@@ -96,9 +96,9 @@ function o(e) {
                                   nodes: n,
                                   locales: c,
                                   dataFormatters: f,
-                                  formatConfig: p,
+                                  formatConfig: h,
                                   values: d,
-                                  currentPluralValue: h,
+                                  currentPluralValue: p,
                                   keyPrefix: `${m}.${e}-control`,
                               })
                             : [];
@@ -122,7 +122,7 @@ function o(e) {
                     nodes: n,
                     locales: c,
                     dataFormatters: f,
-                    formatConfig: p,
+                    formatConfig: h,
                     values: d,
                     keyPrefix: `${m}.${e}`,
                 });
@@ -148,7 +148,7 @@ function o(e) {
                     nodes: a,
                     locales: c,
                     dataFormatters: f,
-                    formatConfig: p,
+                    formatConfig: h,
                     values: d,
                     currentPluralValue: b - (null != n ? n : 0),
                     keyPrefix: `${m}.${e}`,

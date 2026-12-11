@@ -1,88 +1,88 @@
 var i,
-    n = E(855986),
-    C = E(73153),
-    I =
+    r = n(855986),
+    a = n(73153),
+    s =
         (((i = {}).NOT_FETCHED = "NOT_FETCHED"),
         (i.FETCHING = "FETCHING"),
         (i.SUCCESS = "SUCCESS"),
         (i.FAILURE = "FAILURE"),
         i);
-let _ = [],
-    T = {},
-    c = {},
-    o = "NOT_FETCHED",
-    r = [],
-    A = "NOT_FETCHED",
-    F = [];
-function a(t) {
-    if (0 !== Object.keys(t).length) {
-        for (let [e, E] of Object.entries(t)) {
-            let t = new Set(E.map((t) => t.config_id)),
-                i = T[e]?.filter((e) => !t.has(e.config_id)) ?? [];
-            T[e] = [...i, ...E];
+let l = [],
+    o = {},
+    d = {},
+    c = "NOT_FETCHED",
+    u = [],
+    _ = "NOT_FETCHED",
+    E = [];
+function A(e) {
+    if (0 !== Object.keys(e).length) {
+        for (let [t, n] of Object.entries(e)) {
+            let e = new Set(n.map((e) => e.config_id)),
+                i = o[t]?.filter((t) => !e.has(t.config_id)) ?? [];
+            o[t] = [...i, ...n];
         }
-        ((T = { ...T }), (c = { ...c, ...Object.fromEntries(Object.keys(t).map((t) => [t, "SUCCESS"])) }));
+        ((o = { ...o }), (d = { ...d, ...Object.fromEntries(Object.keys(e).map((e) => [e, "SUCCESS"])) }));
     }
 }
-function p() {
-    ((T = {}), (c = {}), (o = "NOT_FETCHED"), (r = []), (A = "NOT_FETCHED"), (F = []));
+function f() {
+    ((o = {}), (d = {}), (c = "NOT_FETCHED"), (u = []), (_ = "NOT_FETCHED"), (E = []));
 }
-class s extends n.Ay.Store {
+class h extends r.Ay.Store {
     static displayName = "ApplicationWidgetConfigStore";
-    getConfig(t) {
-        return T[t]?.[0] ?? void 0;
+    getConfig(e) {
+        return o[e]?.[0] ?? void 0;
     }
-    getConfigs(t) {
-        return T[t] ?? _;
+    getConfigs(e) {
+        return o[e] ?? l;
     }
-    getFetchState(t) {
-        return c[t] ?? "NOT_FETCHED";
+    getFetchState(e) {
+        return d[e] ?? "NOT_FETCHED";
     }
     getFeaturedFetchState() {
-        return o;
+        return c;
     }
     getDeveloperFetchState() {
-        return A;
+        return _;
     }
     getAllConfigsByApplication() {
-        return T;
+        return o;
     }
     getFeaturedApplicationIds() {
-        return r;
+        return u;
     }
     getDeveloperApplicationIds() {
-        return F;
+        return E;
     }
 }
-let O = new s(C.h, {
-    LOGOUT: p,
-    APPLICATION_WIDGET_CONFIG_DEBUG_RESET: p,
-    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_START: function (t) {
-        o = "FETCHING";
+let I = new h(a.h, {
+    LOGOUT: f,
+    APPLICATION_WIDGET_CONFIG_DEBUG_RESET: f,
+    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_START: function (e) {
+        c = "FETCHING";
     },
-    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: function (t) {
-        ((o = "SUCCESS"), (r = Object.keys(t.configs)), a(t.configs));
+    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: function (e) {
+        ((c = "SUCCESS"), (u = Object.keys(e.configs)), A(e.configs));
     },
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_FAILURE: function () {
-        o = "FAILURE";
+        c = "FAILURE";
     },
     APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_START: function () {
-        A = "FETCHING";
+        _ = "FETCHING";
     },
-    APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: function (t) {
-        ((A = "SUCCESS"), (F = Object.keys(t.configs)), a(t.configs));
+    APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: function (e) {
+        ((_ = "SUCCESS"), (E = Object.keys(e.configs)), A(e.configs));
     },
     APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_FAILURE: function () {
-        A = "FAILURE";
+        _ = "FAILURE";
     },
-    APPLICATION_WIDGET_CONFIG_FETCH_START: function (t) {
-        c = { ...c, [t.applicationId]: "FETCHING" };
+    APPLICATION_WIDGET_CONFIG_FETCH_START: function (e) {
+        d = { ...d, [e.applicationId]: "FETCHING" };
     },
-    APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS: function (t) {
-        a({ [t.applicationId]: t.configs });
+    APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS: function (e) {
+        A({ [e.applicationId]: e.configs });
     },
-    APPLICATION_WIDGET_CONFIG_FETCH_FAILURE: function (t) {
-        c = { ...c, [t.applicationId]: "FAILURE" };
+    APPLICATION_WIDGET_CONFIG_FETCH_FAILURE: function (e) {
+        d = { ...d, [e.applicationId]: "FAILURE" };
     },
 });
-E.d(e, {}, { A: O, e: I });
+n.d(t, {}, { A: I, e: s });

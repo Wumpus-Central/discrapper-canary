@@ -1,34 +1,34 @@
-var i = t(477900);
-t(582128);
-var c = t(284009),
-    l = t.n(c),
-    s = t(477782),
-    o = t(473935),
-    d = t(253932),
-    a = t(957565);
-t.d(
-    e,
+var i = n(477900);
+n(582128);
+var r = n(284009),
+    a = n.n(r),
+    s = n(477782),
+    l = n(473935),
+    o = n(253932),
+    d = n(957565);
+n.d(
+    t,
     {},
     {
-        A: function (n) {
-            let { id: e, label: t, onSuccess: c, shiftId: h, showIconFirst: r, showWithoutDeveloperMode: u } = n,
-                p = d.Q_.useSetting();
-            if (__OVERLAY__ || !(u || p) || !a.p5 || null == e) return null;
-            let v = `devmode-copy-id-${e}`;
+        A: function (e) {
+            let { id: t, label: n, onSuccess: r, shiftId: c, showIconFirst: u, showWithoutDeveloperMode: _ } = e,
+                E = o.Q_.useSetting();
+            if (__OVERLAY__ || !(_ || E) || !d.p5 || null == t) return null;
+            let A = `devmode-copy-id-${t}`;
             return (0, i.jsx)(
                 s.Dr,
                 {
-                    id: v,
-                    label: t,
-                    action: function (n) {
-                        let t = null != h && n.shiftKey ? h : e;
-                        (l()(null != t, "cannot copy null text"), (0, a.C)(t, c));
+                    id: A,
+                    label: n,
+                    action: function (e) {
+                        let n = null != c && e.shiftKey ? c : t;
+                        (a()(null != n, "cannot copy null text"), (0, d.C)(n, r));
                     },
-                    icon: r ? void 0 : o.IdIcon,
-                    iconLeft: r ? o.IdIcon : void 0,
-                    leadingAccessory: { type: "icon", icon: o.IdIcon },
+                    icon: u ? void 0 : l.IdIcon,
+                    iconLeft: u ? l.IdIcon : void 0,
+                    leadingAccessory: { type: "icon", icon: l.IdIcon },
                 },
-                v,
+                A,
             );
         },
     },

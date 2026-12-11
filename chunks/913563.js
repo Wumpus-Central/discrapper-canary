@@ -1,27 +1,27 @@
-var E = e(559949),
-    u = e(873909),
-    l = e(464066);
-let x = {
-    [E.x.DEFAULT]: u.default.ZEL6mz,
-    [E.x.CHERRY_BOMB]: u.default.rN7cuX,
-    [E.x.CHICLE]: u.default.CbHHnL,
-    [E.x.MUSEO_MODERNO]: u.default.iEcEKO,
-    [E.x.NEO_CASTEL]: u.default.DL7jLZ,
-    [E.x.PIXELIFY]: u.default.jq4aRp,
-    [E.x.SINISTRE]: u.default.jV9DN4,
-    [E.x.ZILLA_SLAB]: u.default.KMR8rT,
-    [E.x.PLAYPEN_SANS]: u.default.RP8HFf,
-    [E.x.ORBITRON]: u.default.pwbAIk,
-    [E.x.NEW_ROCKER]: u.default["Llo/Ia"],
-    [E.x.KALAM]: u.default.t9Les4,
-    [E.x.HEXAGON]: l.default.ALTlzk,
+var i = n(559949),
+    r = n(873909),
+    a = n(464066);
+let s = {
+    [i.x.DEFAULT]: r.default.ZEL6mz,
+    [i.x.CHERRY_BOMB]: r.default.rN7cuX,
+    [i.x.CHICLE]: r.default.CbHHnL,
+    [i.x.MUSEO_MODERNO]: r.default.iEcEKO,
+    [i.x.NEO_CASTEL]: r.default.DL7jLZ,
+    [i.x.PIXELIFY]: r.default.jq4aRp,
+    [i.x.SINISTRE]: r.default.jV9DN4,
+    [i.x.ZILLA_SLAB]: r.default.KMR8rT,
+    [i.x.PLAYPEN_SANS]: r.default.RP8HFf,
+    [i.x.ORBITRON]: r.default.pwbAIk,
+    [i.x.NEW_ROCKER]: r.default["Llo/Ia"],
+    [i.x.KALAM]: r.default.t9Les4,
+    [i.x.HEXAGON]: a.default.ALTlzk,
 };
-e.d(
-    a,
+n.d(
+    t,
     {},
     {
-        A: function (t) {
-            return x[t] ?? u.default.ZEL6mz;
+        A: function (e) {
+            return s[e] ?? r.default.ZEL6mz;
         },
     },
 );

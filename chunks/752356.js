@@ -1,4 +1,4 @@
-c.exports = {
+s.exports = {
     MY: "page_6VEs7c",
     b1: "question_6VEs7c",
     q: "questionHeader_6VEs7c",

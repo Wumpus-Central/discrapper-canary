@@ -1,96 +1,96 @@
-var i = l(811315),
-    a = l.n(i),
-    o = l(73153),
-    r = l(685073),
-    d = l(696451),
-    t = l(287809),
-    p = l(851767);
-l.d(
-    e,
+var i = n(811315),
+    r = n.n(i),
+    a = n(73153),
+    s = n(685073),
+    l = n(696451),
+    o = n(287809),
+    d = n(851767);
+n.d(
+    t,
     {},
     {
-        p: function (n) {
-            let { guildId: e, ...l } = n,
-                i = t.default.getCurrentUser();
+        p: function (e) {
+            let { guildId: t, ...n } = e,
+                i = o.default.getCurrentUser();
             if (null == i) return;
-            let u = p.A.getUserProfile(i.id),
-                m = null == e ? u : p.A.getGuildMemberProfile(i.id, e),
-                s = null != e ? d.Ay.getMember(e, i.id) : null,
-                c = {};
+            let c = d.A.getUserProfile(i.id),
+                u = null == t ? c : d.A.getGuildMemberProfile(i.id, t),
+                _ = null != t ? l.Ay.getMember(t, i.id) : null,
+                E = {};
             if (
-                ("globalName" in l &&
-                    (l.globalName === i.globalName || ("" === l.globalName && null === i.globalName)
-                        ? (c.pendingGlobalName = void 0)
-                        : (c.pendingGlobalName = l.globalName)),
-                "nickname" in l &&
-                    (l.nickname === s?.nick || ("" === l.nickname && s?.nick === null)
-                        ? (c.pendingNickname = void 0)
-                        : (c.pendingNickname = l.nickname)),
-                "displayNameStyles" in l)
+                ("globalName" in n &&
+                    (n.globalName === i.globalName || ("" === n.globalName && null === i.globalName)
+                        ? (E.pendingGlobalName = void 0)
+                        : (E.pendingGlobalName = n.globalName)),
+                "nickname" in n &&
+                    (n.nickname === _?.nick || ("" === n.nickname && _?.nick === null)
+                        ? (E.pendingNickname = void 0)
+                        : (E.pendingNickname = n.nickname)),
+                "displayNameStyles" in n)
             ) {
-                let n = l.displayNameStyles,
-                    o = null != e ? s?.displayNameStyles : i.displayNameStyles;
-                a()(n ?? null, o ?? null) ? (c.pendingDisplayNameStyles = void 0) : (c.pendingDisplayNameStyles = n);
+                let e = n.displayNameStyles,
+                    a = null != t ? _?.displayNameStyles : i.displayNameStyles;
+                r()(e ?? null, a ?? null) ? (E.pendingDisplayNameStyles = void 0) : (E.pendingDisplayNameStyles = e);
             }
-            if ("customTypingIndicatorStyle" in l) {
-                let n = l.customTypingIndicatorStyle;
-                a()(n ?? null, i.typingIndicatorStyle ?? null)
-                    ? (c.pendingCustomTypingIndicatorStyle = void 0)
-                    : (c.pendingCustomTypingIndicatorStyle = n);
+            if ("customTypingIndicatorStyle" in n) {
+                let e = n.customTypingIndicatorStyle;
+                r()(e ?? null, i.typingIndicatorStyle ?? null)
+                    ? (E.pendingCustomTypingIndicatorStyle = void 0)
+                    : (E.pendingCustomTypingIndicatorStyle = e);
             }
             if (
-                ("pronouns" in l &&
-                    (l.pronouns === m?.pronouns ? (c.pendingPronouns = void 0) : (c.pendingPronouns = l.pronouns)),
-                "avatar" in l &&
-                    ((null != e && l.avatar?.imageUri === s?.avatar) || (null == e && l.avatar?.imageUri === i.avatar)
-                        ? (c.pendingAvatar = void 0)
-                        : (c.pendingAvatar = l.avatar)),
-                "avatarDecoration" in l &&
-                    ((null != e && l.avatarDecoration?.skuId === s?.avatarDecoration?.skuId) ||
-                    (null == e && l.avatarDecoration?.skuId === i.avatarDecoration?.skuId)
-                        ? (c.pendingAvatarDecoration = void 0)
-                        : (c.pendingAvatarDecoration = l.avatarDecoration)),
-                "nameplate" in l &&
-                    ((null != e && l.nameplate?.skuId === s?.collectibles?.nameplate?.skuId) ||
-                    (null == e && l.nameplate?.skuId === i.collectibles?.nameplate?.skuId)
-                        ? (c.pendingNameplate = void 0)
-                        : (c.pendingNameplate = l.nameplate)),
-                "profileEffect" in l &&
-                    (l.profileEffect?.skuId === m?.profileEffect?.skuId
-                        ? (c.pendingProfileEffect = void 0)
-                        : (c.pendingProfileEffect = l.profileEffect)),
-                "profileFrame" in l &&
-                    (l.profileFrame?.skuId === m?.profileFrame?.skuId
-                        ? (c.pendingProfileFrame = void 0)
-                        : (c.pendingProfileFrame = l.profileFrame)),
-                "banner" in l &&
-                    ((l.banner?.imageUri ?? null) === (null != e ? (m?.banner ?? null) : (i.banner ?? null))
-                        ? (c.pendingBanner = void 0)
-                        : (c.pendingBanner = l.banner)),
-                "accentColor" in l)
+                ("pronouns" in n &&
+                    (n.pronouns === u?.pronouns ? (E.pendingPronouns = void 0) : (E.pendingPronouns = n.pronouns)),
+                "avatar" in n &&
+                    ((null != t && n.avatar?.imageUri === _?.avatar) || (null == t && n.avatar?.imageUri === i.avatar)
+                        ? (E.pendingAvatar = void 0)
+                        : (E.pendingAvatar = n.avatar)),
+                "avatarDecoration" in n &&
+                    ((null != t && n.avatarDecoration?.skuId === _?.avatarDecoration?.skuId) ||
+                    (null == t && n.avatarDecoration?.skuId === i.avatarDecoration?.skuId)
+                        ? (E.pendingAvatarDecoration = void 0)
+                        : (E.pendingAvatarDecoration = n.avatarDecoration)),
+                "nameplate" in n &&
+                    ((null != t && n.nameplate?.skuId === _?.collectibles?.nameplate?.skuId) ||
+                    (null == t && n.nameplate?.skuId === i.collectibles?.nameplate?.skuId)
+                        ? (E.pendingNameplate = void 0)
+                        : (E.pendingNameplate = n.nameplate)),
+                "profileEffect" in n &&
+                    (n.profileEffect?.skuId === u?.profileEffect?.skuId
+                        ? (E.pendingProfileEffect = void 0)
+                        : (E.pendingProfileEffect = n.profileEffect)),
+                "profileFrame" in n &&
+                    (n.profileFrame?.skuId === u?.profileFrame?.skuId
+                        ? (E.pendingProfileFrame = void 0)
+                        : (E.pendingProfileFrame = n.profileFrame)),
+                "banner" in n &&
+                    ((n.banner?.imageUri ?? null) === (null != t ? (u?.banner ?? null) : (i.banner ?? null))
+                        ? (E.pendingBanner = void 0)
+                        : (E.pendingBanner = n.banner)),
+                "accentColor" in n)
             ) {
-                let n = l.accentColor ?? null;
-                n === (m?.accentColor ?? null) ? (c.pendingAccentColor = void 0) : (c.pendingAccentColor = n);
+                let e = n.accentColor ?? null;
+                e === (u?.accentColor ?? null) ? (E.pendingAccentColor = void 0) : (E.pendingAccentColor = e);
             }
-            if ("themeColors" in l) {
-                let n =
-                        null != e && null != l.themeColors && null == l.themeColors[0] && null == l.themeColors[1]
+            if ("themeColors" in n) {
+                let e =
+                        null != t && null != n.themeColors && null == n.themeColors[0] && null == n.themeColors[1]
                             ? null
-                            : (l.themeColors ?? null),
-                    i = m?.themeColors ?? null;
-                a()(n, i) ? (c.pendingThemeColors = void 0) : (c.pendingThemeColors = l.themeColors);
+                            : (n.themeColors ?? null),
+                    i = u?.themeColors ?? null;
+                r()(e, i) ? (E.pendingThemeColors = void 0) : (E.pendingThemeColors = n.themeColors);
             }
             if (
-                ("bio" in l && (l.bio === m?.bio ? (c.pendingBio = void 0) : (c.pendingBio = l.bio)),
-                "primaryGuildId" in l)
+                ("bio" in n && (n.bio === u?.bio ? (E.pendingBio = void 0) : (E.pendingBio = n.bio)),
+                "primaryGuildId" in n)
             ) {
-                let n = (0, r.Zo)(i.primaryGuild).guildId ?? null;
-                l.primaryGuildId === n
-                    ? (c.pendingPrimaryGuildId = void 0)
-                    : (c.pendingPrimaryGuildId = l.primaryGuildId);
+                let e = (0, s.Zo)(i.primaryGuild).guildId ?? null;
+                n.primaryGuildId === e
+                    ? (E.pendingPrimaryGuildId = void 0)
+                    : (E.pendingPrimaryGuildId = n.primaryGuildId);
             }
-            ("legacyUsernameDisabled" in l && (c.pendingLegacyUsernameDisabled = l.legacyUsernameDisabled),
-                o.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_PENDING_CHANGES", guildId: e, ...c }));
+            ("legacyUsernameDisabled" in n && (E.pendingLegacyUsernameDisabled = n.legacyUsernameDisabled),
+                a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_PENDING_CHANGES", guildId: t, ...E }));
         },
     },
 );

@@ -32,9 +32,9 @@ function d(e) {
         { enabled: b } = s.useConfig({ location: A }),
         { enabled: p } = c.useConfig({ location: A }),
         h = (0, a.tA)({ isGift: !0, giftRecipient: n }),
-        I = b && null != n,
-        T = p && null == n,
-        k = h && null != n;
+        k = b && null != n,
+        I = p && null == n,
+        T = h && null != n;
     return {
         openGiftModal: i.useCallback(() => {
             null != m
@@ -47,7 +47,7 @@ function d(e) {
                       analyticsObject: f ?? o,
                       giftMessage: g,
                   })
-                : k
+                : T
                   ? (0, r.A)({
                         giftRecipient: n,
                         analyticsLocations: t,
@@ -62,8 +62,8 @@ function d(e) {
                         analyticsObject: d ?? o,
                         giftMessage: g,
                     });
-        }, [k, n, t, C, o, d, f, g, m]),
-        shouldShowWishlistModal: k,
-        shouldShowGiftSelectionModal: I || T,
+        }, [T, n, t, C, o, d, f, g, m]),
+        shouldShowWishlistModal: T,
+        shouldShowGiftSelectionModal: k || I,
     };
 }

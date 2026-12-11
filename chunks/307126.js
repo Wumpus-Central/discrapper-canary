@@ -1,4 +1,4 @@
-r.exports = {
+e.exports = {
     fX: "userTooltip_lXrdH_",
     my: "avatar_lXrdH_",
     D2: "discriminator_lXrdH_",

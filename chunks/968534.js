@@ -140,7 +140,7 @@ function f(e) {
         t
     );
 }
-function p(e) {
+function h(e) {
     switch (e) {
         case "sign-auto":
             return { signDisplay: "auto" };
@@ -164,8 +164,8 @@ function p(e) {
             return { signDisplay: "never" };
     }
 }
-function h(e) {
-    var t = p(e);
+function p(e) {
+    var t = h(e);
     return t || {};
 }
 function m(e) {
@@ -206,7 +206,7 @@ function m(e) {
                 t = (0, a.Cl)(
                     (0, a.Cl)((0, a.Cl)({}, t), { notation: "scientific" }),
                     n.options.reduce(function (e, t) {
-                        return (0, a.Cl)((0, a.Cl)({}, e), h(t));
+                        return (0, a.Cl)((0, a.Cl)({}, e), p(t));
                     }, {}),
                 );
                 continue;
@@ -214,7 +214,7 @@ function m(e) {
                 t = (0, a.Cl)(
                     (0, a.Cl)((0, a.Cl)({}, t), { notation: "engineering" }),
                     n.options.reduce(function (e, t) {
-                        return (0, a.Cl)((0, a.Cl)({}, e), h(t));
+                        return (0, a.Cl)((0, a.Cl)({}, e), p(t));
                     }, {}),
                 );
                 continue;
@@ -295,7 +295,7 @@ function m(e) {
             t = (0, a.Cl)((0, a.Cl)({}, t), f(n.stem));
             continue;
         }
-        var o = p(n.stem);
+        var o = h(n.stem);
         o && (t = (0, a.Cl)((0, a.Cl)({}, t), o));
         var s = (function (e) {
             var t;

@@ -20,9 +20,9 @@ e.exports = function (e, t, n, i, a, o) {
             f === l.action &&
             ((c = r(135926)), ("keypress" === f && !n.metaKey && !n.ctrlKey) || c(t, l.modifiers))
         ) {
-            var p = !i && l.combo === a,
-                h = i && l.seq === i && l.level === o;
-            ((p || h) && this.callbacks[e].splice(s, 1), d.push(l));
+            var h = !i && l.combo === a,
+                p = i && l.seq === i && l.level === o;
+            ((h || p) && this.callbacks[e].splice(s, 1), d.push(l));
         }
     return d;
 };

@@ -1,8 +1,8 @@
-var l = n(582128),
-    s = n(855986),
+var i = n(582128),
+    r = n(855986),
     a = n(253932),
-    i = n(403362),
-    r = n(382483),
+    s = n(403362),
+    l = n(382483),
     o = n(385113);
 n.d(
     t,
@@ -10,26 +10,26 @@ n.d(
     {
         A: function (e) {
             let t = a.Q_.useSetting(),
-                n = (0, s.bG)([o.A], () => o.A.getFeaturedFetchState()),
-                c = (0, s.bG)([o.A], () => o.A.getDeveloperFetchState()),
-                u = (0, s.yK)([o.A], () => e.filter((e) => o.A.getFetchState(e) === o.e.NOT_FETCHED)),
-                d = (0, s.yK)([o.A], () => e.map((e) => o.A.getConfig(e)).filter(i.Vq));
+                n = (0, r.bG)([o.A], () => o.A.getFeaturedFetchState()),
+                d = (0, r.bG)([o.A], () => o.A.getDeveloperFetchState()),
+                c = (0, r.yK)([o.A], () => e.filter((e) => o.A.getFetchState(e) === o.e.NOT_FETCHED)),
+                u = (0, r.yK)([o.A], () => e.map((e) => o.A.getConfig(e)).filter(s.Vq));
             return (
-                l.useEffect(() => {
-                    (0, r.Wq)().catch(() => {});
+                i.useEffect(() => {
+                    (0, l.Wq)().catch(() => {});
                 }, []),
-                l.useEffect(() => {
-                    t && (0, r.i$)().catch(() => {});
+                i.useEffect(() => {
+                    t && (0, l.i$)().catch(() => {});
                 }, [t]),
-                l.useEffect(() => {
+                i.useEffect(() => {
                     if (
                         n !== o.e.NOT_FETCHED &&
                         n !== o.e.FETCHING &&
-                        (!t || (c !== o.e.NOT_FETCHED && c !== o.e.FETCHING))
+                        (!t || (d !== o.e.NOT_FETCHED && d !== o.e.FETCHING))
                     )
-                        for (let e of u) (0, r.un)(e).catch(() => {});
-                }, [c, n, u, t]),
-                d
+                        for (let e of c) (0, l.un)(e).catch(() => {});
+                }, [d, n, c, t]),
+                u
             );
         },
     },

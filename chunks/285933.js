@@ -1,19 +1,19 @@
-var r = i(129230),
-    e = i(981616),
-    l = i(272984),
-    a = i(652215);
-let u = [l.Qp.USER_ACTIVITY_SYNC, l.Qp.EMBED_SYNC];
-i.d(
-    n,
+var i = n(129230),
+    r = n(981616),
+    a = n(272984),
+    s = n(652215);
+let l = [a.Qp.USER_ACTIVITY_SYNC, a.Qp.EMBED_SYNC];
+n.d(
+    t,
     {},
     {
-        A: function (t, n, i, l) {
-            r.default.track(a.HAw.SPOTIFY_BUTTON_CLICKED, {
-                type: t,
-                source: l,
-                is_premium: (0, e.mD)(),
-                party_id: u.includes(t) && i?.party != null ? i.party.id : null,
-                other_user_id: n.id,
+        A: function (e, t, n, a) {
+            i.default.track(s.HAw.SPOTIFY_BUTTON_CLICKED, {
+                type: e,
+                source: a,
+                is_premium: (0, r.mD)(),
+                party_id: l.includes(e) && n?.party != null ? n.party.id : null,
+                other_user_id: t.id,
             });
         },
     },

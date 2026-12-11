@@ -1,7 +1,7 @@
-var l = n(855986),
-    i = n(73153),
+var i = n(855986),
+    r = n(73153),
     a = n(46653);
-class r extends l.Ay.Store {
+class s extends i.Ay.Store {
     static displayName = "VoiceDareTrackingStore";
     initialize() {
         this.waitFor(a.default);
@@ -22,5 +22,5 @@ class r extends l.Ay.Store {
         return null;
     }
 }
-let s = new r(i.h, {});
-n.d(t, {}, { A: s });
+let l = new s(r.h, {});
+n.d(t, {}, { A: l });

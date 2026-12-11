@@ -18,8 +18,8 @@ function o(e, o, l, u) {
                     var d,
                         f = Object.keys(n);
                     for (d = 0; d < f.length; d++) {
-                        var p = f[d];
-                        e(n[p], p, d, o, n, u, c);
+                        var h = f[d];
+                        e(n[h], h, d, o, n, u, c);
                     }
                 }
                 o.pop();
@@ -52,10 +52,10 @@ function l(e, t) {
 function u(e, o, u, d) {
     void 0 === d && (d = a());
     var f,
-        p =
+        h =
             (function e(i, a, o, u, c, d, f) {
                 if (((d += 1), "object" == typeof i && null !== i)) {
-                    for (p = 0; p < u.length; p++) if (u[p] === i) return void s(r, i, a, c);
+                    for (h = 0; h < u.length; h++) if (u[h] === i) return void s(r, i, a, c);
                     try {
                         if ("function" == typeof i.toJSON) return;
                     } catch (e) {
@@ -66,29 +66,29 @@ function u(e, o, u, d) {
                         (void 0 !== f.edgesLimit && o + 1 > f.edgesLimit)
                     )
                         return void s(t, i, a, c);
-                    if ((u.push(i), Array.isArray(i))) for (p = 0; p < i.length; p++) e(i[p], p, p, u, i, d, f);
+                    if ((u.push(i), Array.isArray(i))) for (h = 0; h < i.length; h++) e(i[h], h, h, u, i, d, f);
                     else {
-                        var p,
-                            h = {},
+                        var h,
+                            p = {},
                             m = Object.keys(i).sort(l);
-                        for (p = 0; p < m.length; p++) {
-                            var g = m[p];
-                            (e(i[g], g, p, u, i, d, f), (h[g] = i[g]));
+                        for (h = 0; h < m.length; h++) {
+                            var g = m[h];
+                            (e(i[g], g, h, u, i, d, f), (p[g] = i[g]));
                         }
-                        if (void 0 === c) return h;
-                        (n.push([c, a, i]), (c[a] = h));
+                        if (void 0 === c) return p;
+                        (n.push([c, a, i]), (c[a] = p));
                     }
                     u.pop();
                 }
             })(e, "", 0, [], void 0, 0, d) || e;
     try {
-        f = 0 === i.length ? JSON.stringify(p, o, u) : JSON.stringify(p, c(o), u);
+        f = 0 === i.length ? JSON.stringify(h, o, u) : JSON.stringify(h, c(o), u);
     } catch (e) {
         return JSON.stringify("[unable to serialize, circular reference is too complex to analyze]");
     } finally {
         for (; 0 !== n.length;) {
-            var h = n.pop();
-            4 === h.length ? Object.defineProperty(h[0], h[1], h[3]) : (h[0][h[1]] = h[2]);
+            var p = n.pop();
+            4 === p.length ? Object.defineProperty(p[0], p[1], p[3]) : (p[0][p[1]] = p[2]);
         }
     }
     return f;

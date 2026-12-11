@@ -1,4 +1,4 @@
-e.exports = {
+p.exports = {
     rV: "getXboxApp_LGWSzq",
     bF: "getXboxAppBody_LGWSzq",
     n5: "getXboxAppHeading_LGWSzq",

@@ -1,5 +1,5 @@
 let i;
-(n.d(t, { Ay: () => eZ, Es: () => eM, hw: () => eF, Xr: () => eB, Zh: () => ey, xU: () => ej }), n(321073), n(667532));
+(n.d(t, { Ay: () => eJ, Es: () => eM, hw: () => eF, Xr: () => eB, Zh: () => ey, xU: () => ej }), n(321073), n(667532));
 var r = n(435558),
     a = n.n(r),
     s = n(536637),
@@ -102,8 +102,8 @@ let W = new f.A("RunningGameStore"),
     X = !0,
     q = { "input-service": { state: "unknown" }, "tool-service": { state: "unknown" } },
     Q = new Set(),
-    J = [],
     Z = [],
+    J = [],
     ee = [],
     et = null,
     en = [],
@@ -305,7 +305,7 @@ function ej(e, t, n, i) {
 function eW() {
     let e = !1;
     return (
-        (J = a()
+        (Z = a()
             .values(D.A.libraryApplications)
             .reduce((t, n) => {
                 let i = b.A.getDetectableGame(n.id);
@@ -326,7 +326,7 @@ function eW() {
 }
 function eY() {
     if (!__OVERLAY__ && x.isPlatformEmbedded) {
-        let e = [...J, ...a().values(eu.gameOverrides)];
+        let e = [...Z, ...a().values(eu.gameOverrides)];
         O.Ay.setGameCandidateOverrides(e);
     }
 }
@@ -404,7 +404,7 @@ function e$(e) {
         }),
         eu.gamesSeen.sort((e, t) => t.lastFocused - e.lastFocused),
         eH(),
-        w.A.setRecentGames(ez().map((e) => ej(e, eJ, b.A, D.A))));
+        w.A.setRecentGames(ez().map((e) => ej(e, eZ, b.A, D.A))));
 }
 function ez() {
     let e = a().values(eu.gameOverrides);
@@ -475,7 +475,7 @@ if (K) {
             (null != eA && eA(),
             (eA = (0, d.O)(
                 () => {
-                    ((eA = null), n(), (e = b.A.games), (t = F.A.nonGames), eJ.emitChange());
+                    ((eA = null), n(), (e = b.A.games), (t = F.A.nonGames), eZ.emitChange());
                 },
                 { timeout: 2e3 },
             )),
@@ -604,7 +604,7 @@ class eQ extends c.Ay.Store {
         return K;
     }
     getCandidateGames() {
-        return Z.filter((e) => e.hidden || null == e.id).filter((e) => void 0 === eu.gameOverrides[eM(e)]);
+        return J.filter((e) => e.hidden || null == e.id).filter((e) => void 0 === eu.gameOverrides[eM(e)]);
     }
     isGamesSeenLoaded() {
         return 0 === $.length;
@@ -669,13 +669,13 @@ class eQ extends c.Ay.Store {
         return q[e]?.state === "running";
     }
 }
-let eJ = new eQ(_.h, {
+let eZ = new eQ(_.h, {
         RUNNING_GAMES_CHANGE: function (e) {
             e$(ee);
         },
         RUNNING_NON_GAMES_CHANGE: function () {},
         CANDIDATE_GAMES_CHANGE: function (e) {
-            Z = e.games;
+            J = e.games;
         },
         PERMISSION_CLEAR_PTT_ADMIN_WARNING: function () {
             X = !1;
@@ -697,7 +697,7 @@ let eJ = new eQ(_.h, {
                 i = ee.find((e) => e.pid === n);
             if (i?.processGame != null) return !1;
             if (null == i) {
-                let e = Z.find((e) => e.pid === n);
+                let e = J.find((e) => e.pid === n);
                 if (null == e) return;
                 (((i = { ...e }).hidden = !1), ee.push(i), (ec[(t = eM(i))] = !0));
             } else ((t = eM(i)), i.hidden && (ec[t] = !0), (i.hidden = !1));
@@ -826,4 +826,4 @@ let eJ = new eQ(_.h, {
             return (ea.setCanonicalGameIds(t), ev());
         },
     }),
-    eZ = eJ;
+    eJ = eZ;

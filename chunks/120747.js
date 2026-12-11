@@ -1,37 +1,37 @@
-var i = l(477900);
-l(582128);
-var a = l(855986),
-    u = l(477782),
-    r = l(414798),
-    s = l(734057),
-    e = l(576705),
-    c = l(203982),
-    p = l(652215),
-    d = l(146587);
-function h(n, t, l) {
-    (c._.dispatchToLastSubscribed(p.jej.INSERT_TEXT, { plainText: n, rawText: t }), null != l && r.A.startTyping(l));
+var i = n(477900);
+n(582128);
+var r = n(855986),
+    a = n(477782),
+    s = n(414798),
+    l = n(734057),
+    o = n(576705),
+    d = n(203982),
+    c = n(652215),
+    u = n(146587);
+function _(e, t, n) {
+    (d._.dispatchToLastSubscribed(c.jej.INSERT_TEXT, { plainText: e, rawText: t }), null != n && s.A.startTyping(n));
 }
-l.d(
+n.d(
     t,
     {},
     {
-        A: function (n) {
-            let { targetChannelId: t, label: l, mention: r } = n;
-            return (0, a.bG)(
-                [s.A, e.A],
+        A: function (e) {
+            let { targetChannelId: t, label: n, mention: s } = e;
+            return (0, r.bG)(
+                [l.A, o.A],
                 () => {
-                    let n = null != t ? s.A.getChannel(t) : null;
-                    return null != t && null != n && (n.isPrivate() || e.A.can(p.xBc.SEND_MESSAGES, n));
+                    let e = null != t ? l.A.getChannel(t) : null;
+                    return null != t && null != e && (e.isPrivate() || o.A.can(c.xBc.SEND_MESSAGES, e));
                 },
                 [t],
-            ) && null != r
-                ? (0, i.jsx)(u.Dr, {
+            ) && null != s
+                ? (0, i.jsx)(a.Dr, {
                       id: "mention",
-                      label: l ?? d.intl.string(d.t.P8tvKG),
-                      action: () => h(r.display, r.raw, t),
+                      label: n ?? u.intl.string(u.t.P8tvKG),
+                      action: () => _(s.display, s.raw, t),
                   })
                 : null;
         },
-        G: h,
+        G: _,
     },
 );

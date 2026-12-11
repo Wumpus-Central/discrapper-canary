@@ -1,4 +1,4 @@
-n.d(t, { A: () => Z });
+n.d(t, { A: () => J });
 var i = n(515029),
     r = n.n(i),
     a = n(226782),
@@ -414,7 +414,7 @@ function Q(e) {
         })(t)
     );
 }
-class J extends d.A {
+class Z extends d.A {
     actions = {
         LOAD_MESSAGES_SUCCESS: H,
         LOAD_FORUM_POSTS: Y,
@@ -432,4 +432,4 @@ class J extends d.A {
         CHANNEL_RTC_UPDATE_CHAT_OPEN: q,
     };
 }
-let Z = new J();
+let J = new Z();

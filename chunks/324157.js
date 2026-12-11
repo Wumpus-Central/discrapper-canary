@@ -68,13 +68,13 @@ n.d(
                     (n = o?.current ?? 0),
                     (a = (0, i.x)(u.rewardStates, t, n)),
                     { title: a?.title ?? u.title, description: a?.description ?? u.description }),
-                C = { locale: p, endsAt: s.endsAt, redemptionEndsAt: s.redemptionEndsAt, helpCenterId: d },
-                f = null != o ? r.intl.formatToPlainString(r.t.lyXyiY, { current: o.current, target: o.target }) : null,
+                f = { locale: p, endsAt: s.endsAt, redemptionEndsAt: s.redemptionEndsAt, helpCenterId: d },
+                C = null != o ? r.intl.formatToPlainString(r.t.lyXyiY, { current: o.current, target: o.target }) : null,
                 E = null != m && m > 0 ? r.intl.formatToPlainString(r.t.w4GEvw, { days: m }) : null;
             return {
-                title: c(h.title, C),
-                description: ((l = h.description), null != l && "" !== l ? c(l, C) : null),
-                progressText: f,
+                title: c(h.title, f),
+                description: ((l = h.description), null != l && "" !== l ? c(l, f) : null),
+                progressText: C,
                 timeLeftText: E,
             };
         },

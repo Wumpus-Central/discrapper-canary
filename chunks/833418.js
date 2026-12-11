@@ -22,8 +22,8 @@ t.default = class {
                 e.debug(() => {
                     console.log(`Extracting timezone: '${u}' into: ${f} for: ${t.start}`);
                 });
-                let p = t.start.get("timezoneOffset");
-                !(null !== p && f != p && (t.start.isCertain("timezoneOffset") || u != l[1])) &&
+                let h = t.start.get("timezoneOffset");
+                !(null !== h && f != h && (t.start.isCertain("timezoneOffset") || u != l[1])) &&
                     (!t.start.isOnlyDate() || u == l[1]) &&
                     ((t.text += l[0]),
                     t.start.isCertain("timezoneOffset") || t.start.assign("timezoneOffset", f),

@@ -1,5 +1,5 @@
 var r = n(981737),
-    a = {
+    i = {
         ordinalNumber: function (e, t) {
             var n = Number(e),
                 r = n % 100;
@@ -128,4 +128,4 @@ var r = n(981737),
             defaultFormattingWidth: "wide",
         }),
     };
-n.d(t, {}, { A: a });
+n.d(t, {}, { A: i });

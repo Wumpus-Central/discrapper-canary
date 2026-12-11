@@ -249,13 +249,13 @@ let $ = (0, _.c$)(
         (e) => l._t.create({ value: e }),
     ),
     Q = [],
-    J = (0, _.c$)(
+    Z = (0, _.c$)(
         "privacy",
         "messageRequestRestrictedGuildIds",
         (e) => e ?? Q,
         (e) => e,
     ),
-    Z = (0, _.c$)(
+    J = (0, _.c$)(
         "privacy",
         "defaultMessageRequestRestricted",
         (e) => e?.value,
@@ -714,13 +714,13 @@ let eX = (0, _.c6)({
         (e) => e?.value ?? !1,
         (e) => l._t.create({ value: e }),
     ),
-    eJ = (0, _.c$)(
+    eZ = (0, _.c$)(
         "privacy",
         "allowGameFriendDmsInDiscord",
         (e) => e?.value ?? !0,
         (e) => l._t.create({ value: e }),
     ),
-    eZ = (0, _.c$)(
+    eJ = (0, _.c$)(
         "privacy",
         "slayerSdkReceiveDmsInGame",
         (e) => e ?? s.fL.SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET,
@@ -872,7 +872,7 @@ n.d(
         Sf: eH,
         Sy: Y,
         T3: D,
-        TA: eZ,
+        TA: eJ,
         UM: q,
         Vd: e3,
         Vv: e2,
@@ -880,13 +880,13 @@ n.d(
         X6: ev,
         XZ: ef,
         Xi: te,
-        YX: Z,
+        YX: J,
         Yh: eu,
         Yt: tt,
         Zd: ti,
-        Zk: eJ,
+        Zk: eZ,
         Zp: O,
-        Zr: J,
+        Zr: Z,
         Zt: et,
         _3: F,
         _6: eL,

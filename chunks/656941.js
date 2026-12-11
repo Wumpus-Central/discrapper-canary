@@ -14,15 +14,15 @@ var u = n(456060),
     g = n(471993),
     p = n(616356),
     A = n(495867),
-    x = n(762644),
-    f = n(768349),
+    f = n(762644),
+    x = n(768349),
     I = n(902435),
     E = n(146587);
 function v(e) {
     let { currentUserId: t, message: n, channel: s, analyticsLocations: o } = e,
         d = (0, l.bG)([p.A], () => p.A.getCurrentUserActiveStream()),
         c = (0, l.bG)([A.A], () => A.A.getChannelId()),
-        v = (0, x.A)(n.id),
+        v = (0, f.A)(n.id),
         { analyticsLocations: C } = (0, a.Ay)(o, r.A.REQUEST_TO_STREAM_INVITE_EMBED),
         _ = E.intl.string(I.default["5+172e"]),
         j = !1;
@@ -50,7 +50,7 @@ function v(e) {
                       ],
             trackingConfig: {
                 id: "0",
-                linkType: f.J.REQUEST_TO_STREAM,
+                linkType: x.J.REQUEST_TO_STREAM,
                 guildId: s.guild_id,
                 channelId: s.id,
                 messageId: n.id,
@@ -76,10 +76,10 @@ let b = function (e) {
                   : void 0,
         { data: p } = (0, o.YY)(n.application?.id),
         A = p ?? g,
-        x = (0, l.bG)([j.default], () => j.default.getId()),
-        { enabled: f } = c.A.useConfig({ guildId: t.guild_id, location: "MessageActivityInvite" });
-    return n.activity?.type === N.xL.STREAM_REQUEST && null == A && f
-        ? (0, i.jsx)(v, { channel: t, message: n, analyticsLocations: h, currentUserId: x })
+        f = (0, l.bG)([j.default], () => j.default.getId()),
+        { enabled: x } = c.A.useConfig({ guildId: t.guild_id, location: "MessageActivityInvite" });
+    return n.activity?.type === N.xL.STREAM_REQUEST && null == A && x
+        ? (0, i.jsx)(v, { channel: t, message: n, analyticsLocations: h, currentUserId: f })
         : null == A
           ? null
           : (0, i.jsx)(d.c, {

@@ -39,8 +39,8 @@ var l = n(477900),
     j = n(834730),
     _ = n(47167),
     R = n(713654),
-    P = n(598104),
-    O = n(145497),
+    O = n(598104),
+    P = n(145497),
     w = n(71393),
     L = n(994500),
     D = n(287809),
@@ -70,14 +70,14 @@ function G(e) {
                           n = w.A.getGuild(e.getGuildId());
                       if (null != n)
                           return {
-                              icon: (0, l.jsx)(O.Ay, { guild: n, iconSize: 32, className: F.sm }),
+                              icon: (0, l.jsx)(P.Ay, { guild: n, iconSize: 32, className: F.sm }),
                               primary: n.name,
                               secondary: (0, _.m1)(t, D.default, L.A),
                           };
                       let i = (e.recipients ?? []).map((e) => D.default.getUser(e)).filter(Boolean);
                       if (e.type === U.rbe.GROUP_DM)
                           return {
-                              icon: (0, l.jsx)(P.A, {
+                              icon: (0, l.jsx)(O.A, {
                                   channel: e,
                                   size: I._3.SIZE_32,
                                   className: F.sm,

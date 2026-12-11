@@ -1,415 +1,415 @@
-t.d(n, { r3: () => el, Ay: () => eh, xS: () => ed });
-var l = t(477900),
-    a = t(582128),
-    i = t(503698),
-    r = t.n(i),
-    s = t(478676),
-    o = t(939249),
-    c = t(933832),
-    d = t(624479),
-    u = t(140735),
-    m = t(9578),
-    h = t(304072),
-    p = t(854442),
-    x = t(121681),
-    g = t(232042),
-    j = t(906754),
-    f = t(332173),
-    A = t(37632),
-    y = t(534890),
-    I = t(146587),
-    k = t(879386);
-let C = function () {
-    return (0, l.jsx)(y.ChatIcon, {
+n.d(t, { r3: () => ei, Ay: () => eE, xS: () => ec });
+var i = n(477900),
+    r = n(582128),
+    a = n(503698),
+    s = n.n(a),
+    l = n(478676),
+    o = n(939249),
+    d = n(933832),
+    c = n(624479),
+    u = n(140735),
+    _ = n(9578),
+    E = n(304072),
+    A = n(854442),
+    f = n(121681),
+    h = n(232042),
+    I = n(906754),
+    p = n(332173),
+    m = n(37632),
+    g = n(534890),
+    T = n(146587),
+    S = n(879386);
+let N = function () {
+    return (0, i.jsx)(g.ChatIcon, {
         size: "md",
         color: "currentColor",
-        className: k.K,
-        "aria-label": I.intl.string(I.t.BAB0yK),
+        className: S.K,
+        "aria-label": T.intl.string(T.t.BAB0yK),
     });
 };
-var v = t(632760),
-    E = t(930101),
-    N = t(302031),
-    b = t(441136),
-    S = t(71393),
-    M = t(957565),
-    _ = t(143145),
-    T = t(392605),
-    w = t(678473),
-    L = t(192308),
-    O = t(588975),
-    P = t(442433),
-    D = t(975807),
-    R = t(235393),
-    U = t(679164),
-    G = t(652215),
-    H = t(24686),
-    $ = t(924809),
-    B = t(556300),
-    V = t(990474);
-t(938796);
-var z = t(380610),
-    K = t(355435),
-    F = t(780788),
-    Z = t(333421),
-    q = t(100392),
-    X = t(950980),
-    W = t(836156);
-let Y = a.lazy(async () => ({
+var C = n(632760),
+    O = n(930101),
+    R = n(302031),
+    y = n(441136),
+    L = n(71393),
+    b = n(957565),
+    D = n(143145),
+    v = n(392605),
+    P = n(678473),
+    M = n(192308),
+    U = n(588975),
+    w = n(442433),
+    G = n(975807),
+    x = n(235393),
+    k = n(679164),
+    F = n(652215),
+    B = n(24686),
+    V = n(924809),
+    H = n(556300),
+    j = n(990474);
+n(938796);
+var W = n(380610),
+    Y = n(355435),
+    K = n(780788),
+    $ = n(333421),
+    z = n(100392),
+    X = n(950980),
+    q = n(836156);
+let Q = r.lazy(async () => ({
         default: (
-            await Promise.all([t.e(503634), t.e(761764), t.e(60800), t.e(218126), t.e(467696)]).then(t.bind(t, 881267))
+            await Promise.all([n.e(503634), n.e(761764), n.e(60800), n.e(218126), n.e(467696)]).then(n.bind(n, 881267))
         ).PlaygroundEmbed,
     })),
-    J = a.lazy(async () => ({
-        default: (await Promise.all([t.e(378100), t.e(561065), t.e(886456), t.e(278078)]).then(t.bind(t, 909261)))
+    Z = r.lazy(async () => ({
+        default: (await Promise.all([n.e(378100), n.e(561065), n.e(886456), n.e(278078)]).then(n.bind(n, 909261)))
             .DevToolsLinkEmbed,
     })),
-    Q = RegExp("^" + F.st.source, F.st.flags);
-var ee = t(454908),
-    en = t(654255);
-function et(e) {
-    let { gameId: n, authorId: t } = e;
-    return ((0, ee.I)(n), (0, l.jsx)(en.A, { gameId: n, authorId: t }));
+    J = RegExp("^" + K.st.source, K.st.flags);
+var ee = n(454908),
+    et = n(654255);
+function en(e) {
+    let { gameId: t, authorId: n } = e;
+    return ((0, ee.I)(t), (0, i.jsx)(et.A, { gameId: t, authorId: n }));
 }
-function el() {
-    return { gameMention: { react: (e, n, t) => (0, l.jsx)(et, { gameId: e.gameId, authorId: t.authorId }, t.key) } };
+function ei() {
+    return { gameMention: { react: (e, t, n) => (0, i.jsx)(en, { gameId: e.gameId, authorId: n.authorId }, n.key) } };
 }
-var ea = t(665911),
-    ei = t(279538),
-    er = t(165648),
-    es = t(969490);
+var er = n(665911),
+    ea = n(279538),
+    es = n(165648),
+    el = n(969490);
 let eo = { display: "inline" };
-function ec(e) {
+function ed(e) {
     return e.stopPropagation();
 }
-function ed(e) {
+function ec(e) {
     return {
         ...e,
-        react: (n, t, a) => (0, l.jsx)("span", { style: eo, onClick: ec, children: e.react(n, t, a) }, a.key),
+        react: (t, n, r) => (0, i.jsx)("span", { style: eo, onClick: ed, children: e.react(t, n, r) }, r.key),
     };
 }
 function eu(e) {
-    let { text: n } = e,
-        [t, a] = (0, h.A)(!1, 2e3);
-    return (0, l.jsx)(o.D, {
+    let { text: t } = e,
+        [n, r] = (0, E.A)(!1, 2e3);
+    return (0, i.jsx)(o.D, {
         onClick: function () {
-            (0, M.C)(
-                n,
-                () => a(!0),
-                () => a(!1),
+            (0, b.C)(
+                t,
+                () => r(!0),
+                () => r(!1),
             );
         },
-        children: t
-            ? (0, l.jsx)(c.CheckmarkLargeIcon, { size: "xs", color: "currentColor" })
-            : (0, l.jsx)(d.CopyIcon, { size: "xs", color: "currentColor" }),
+        children: n
+            ? (0, i.jsx)(d.CheckmarkLargeIcon, { size: "xs", color: "currentColor" })
+            : (0, i.jsx)(c.CopyIcon, { size: "xs", color: "currentColor" }),
     });
 }
-let em = {
+let e_ = {
     blockQuote: {
-        react: (e, n, t) =>
-            (0, l.jsxs)(
+        react: (e, t, n) =>
+            (0, i.jsxs)(
                 "div",
                 {
-                    className: er.h,
+                    className: es.h,
                     children: [
-                        (0, l.jsx)("div", { className: er.r }),
-                        (0, l.jsx)("blockquote", { children: n(e.content, t) }),
+                        (0, i.jsx)("div", { className: es.r }),
+                        (0, i.jsx)("blockquote", { children: t(e.content, n) }),
                     ],
                 },
-                t.key,
+                n.key,
             ),
     },
-    s: { react: (e, n, t) => (0, l.jsx)("s", { children: n(e.content, t) }, t.key) },
-    highlight: { react: (e, n, t) => (0, l.jsx)("span", { className: "highlight", children: e.content }, t.key) },
-    paragraph: { react: (e, n, t) => (0, l.jsx)("p", { children: n(e.content, t) }, t.key) },
+    s: { react: (e, t, n) => (0, i.jsx)("s", { children: t(e.content, n) }, n.key) },
+    highlight: { react: (e, t, n) => (0, i.jsx)("span", { className: "highlight", children: e.content }, n.key) },
+    paragraph: { react: (e, t, n) => (0, i.jsx)("p", { children: t(e.content, n) }, n.key) },
     inlineCode: {
-        react: (e, n, t) => (0, l.jsx)("code", { className: "inline", children: (0, _.tj)(e, n, t) }, t.key),
+        react: (e, t, n) => (0, i.jsx)("code", { className: "inline", children: (0, D.tj)(e, t, n) }, n.key),
     },
     codeBlock: {
-        react: (e, n, t) =>
-            (0, p.Dm)(
+        react: (e, t, n) =>
+            (0, A.Dm)(
                 e.content,
-                (0, l.jsx)(
+                (0, i.jsx)(
                     "pre",
                     {
-                        children: (0, l.jsxs)("div", {
-                            className: er.Hy,
+                        children: (0, i.jsxs)("div", {
+                            className: es.Hy,
                             children: [
-                                M.p5
-                                    ? (0, l.jsx)("div", {
-                                          className: er.lB,
-                                          children: (0, l.jsx)(eu, { text: e.content }),
+                                b.p5
+                                    ? (0, i.jsx)("div", {
+                                          className: es.lB,
+                                          children: (0, i.jsx)(eu, { text: e.content }),
                                       })
                                     : null,
-                                (0, l.jsx)(b.E, {
+                                (0, i.jsx)(y.E, {
                                     code: e.content,
                                     lang: e.lang,
-                                    className: r()(es.kw, "hljs"),
-                                    highlightedClassName: ei.H,
+                                    className: s()(el.kw, "hljs"),
+                                    highlightedClassName: ea.H,
                                 }),
                             ],
                         }),
                     },
-                    t.key,
+                    n.key,
                 ),
-                { key: t.key, channelId: t.channelId, messageId: t.messageId },
+                { key: n.key, channelId: n.channelId, messageId: n.messageId },
             ),
     },
     text: {
-        react: (e, n, t) =>
+        react: (e, t, n) =>
             "string" == typeof e.content
-                ? (0, l.jsx)("span", { children: e.content }, t.key)
-                : (0, l.jsx)("span", { children: n(e.content, t) }, t.key),
+                ? (0, i.jsx)("span", { children: e.content }, n.key)
+                : (0, i.jsx)("span", { children: t(e.content, n) }, n.key),
     },
     spoiler: {
-        react: (e, n, t) =>
-            (0, l.jsx)(
-                N.Ay,
+        react: (e, t, n) =>
+            (0, i.jsx)(
+                R.Ay,
                 {
-                    type: N.Ay.Types.TEXT,
-                    inline: t.formatInline,
-                    renderTextElement: (e, n) =>
-                        null == e || e.type !== m.A || n ? e : a.cloneElement(e, { tabIndex: -1 }),
-                    children: () => n(e.content, t),
+                    type: R.Ay.Types.TEXT,
+                    inline: n.formatInline,
+                    renderTextElement: (e, t) =>
+                        null == e || e.type !== _.A || t ? e : r.cloneElement(e, { tabIndex: -1 }),
+                    children: () => t(e.content, n),
                 },
-                t.key,
+                n.key,
             ),
     },
     soundboard: {
-        react: (e, n, t) =>
-            (0, l.jsx)(v.Ay, {
+        react: (e, t, n) =>
+            (0, i.jsx)(C.Ay, {
                 channelId: e.channelId,
                 messageId: e.messageId,
                 soundId: e.soundId,
                 jumbo: e.jumboable,
-                messageSounds: t.soundboardSounds,
+                messageSounds: n.soundboardSounds,
             }),
     },
     staticRouteLink: {
-        react: (e, n, t) =>
-            (0, _.dq)(e.id)
-                ? (0, l.jsxs)(
-                      f.A,
+        react: (e, t, n) =>
+            (0, D.dq)(e.id)
+                ? (0, i.jsxs)(
+                      p.A,
                       {
                           role: "link",
                           onClick: function () {
-                              (0, T.i)(e.guildId, e.id, e.itemId);
+                              (0, v.i)(e.guildId, e.id, e.itemId);
                           },
                           className: "channelMention",
                           iconType: e.id,
                           children: [
-                              n(e.mainContent, t),
-                              null != e.itemContent ? (0, l.jsx)(A.A, {}) : null,
-                              null != e.itemContent ? n(e.itemContent, t) : null,
+                              t(e.mainContent, n),
+                              null != e.itemContent ? (0, i.jsx)(m.A, {}) : null,
+                              null != e.itemContent ? t(e.itemContent, n) : null,
                           ],
                       },
-                      t.key,
+                      n.key,
                   )
                 : null,
     },
-    timestamp: { react: (e, n, t) => (0, l.jsx)(w.A, { node: e }, t.key) },
+    timestamp: { react: (e, t, n) => (0, i.jsx)(P.A, { node: e }, n.key) },
     list: {
-        react: (e, n, t) => {
-            let a = e.ordered ? "ol" : "ul",
-                i = null == e.start ? void 0 : (e.start + (e.items.length - 1)).toString().length;
-            return (0, s.reactElement)(a, `${t.key}`, {
+        react: (e, t, n) => {
+            let r = e.ordered ? "ol" : "ul",
+                a = null == e.start ? void 0 : (e.start + (e.items.length - 1)).toString().length;
+            return (0, l.reactElement)(r, `${n.key}`, {
                 start: e.start,
-                className: t.formatInline ? er.tZ : null,
-                style: { "--totalCharacters": i, "--olCounterStart": null == e.start ? void 0 : e.start - 1 },
-                children: e.items.map((e, a) => {
-                    let i = (0, s.reactElement)("span", `${t.key}-${a}-innerSpan`, { children: n(e, t) });
-                    return (0, s.reactElement)("li", `${t.key}-${a}` + a, {
-                        children: [i, (0, l.jsx)(u.A, { children: "," }, "screen-reader-pause")],
+                className: n.formatInline ? es.tZ : null,
+                style: { "--totalCharacters": a, "--olCounterStart": null == e.start ? void 0 : e.start - 1 },
+                children: e.items.map((e, r) => {
+                    let a = (0, l.reactElement)("span", `${n.key}-${r}-innerSpan`, { children: t(e, n) });
+                    return (0, l.reactElement)("li", `${n.key}-${r}` + r, {
+                        children: [a, (0, i.jsx)(u.A, { children: "," }, "screen-reader-pause")],
                     });
                 }),
             });
         },
     },
     heading: {
-        react: (e, n, t) => {
-            let a = (0, s.reactElement)("span", `${t.key}-innerSpan`, { children: n(e.content, t) });
-            return (0, s.reactElement)("h" + e.level, t?.key != null ? `${t.key}` : null, {
-                children: [a, (0, l.jsx)(u.A, { children: "," }, "screen-reader-pause")],
-                className: t.formatInline ? er.tZ : null,
+        react: (e, t, n) => {
+            let r = (0, l.reactElement)("span", `${n.key}-innerSpan`, { children: t(e.content, n) });
+            return (0, l.reactElement)("h" + e.level, n?.key != null ? `${n.key}` : null, {
+                children: [r, (0, i.jsx)(u.A, { children: "," }, "screen-reader-pause")],
+                className: n.formatInline ? es.tZ : null,
             });
         },
     },
     guild: {
-        react: (e, n, t) => {
-            let a = S.A.getGuild(e.guildId);
-            return (0, l.jsx)(j.A, { guild: a, children: (0, _.tj)(e, n, t) }, t.key);
+        react: (e, t, n) => {
+            let r = L.A.getGuild(e.guildId);
+            return (0, i.jsx)(I.A, { guild: r, children: (0, D.tj)(e, t, n) }, n.key);
         },
     },
-    channel: { react: (e, n, t) => (0, l.jsx)(g.A, { iconType: e.iconType, children: (0, _.tj)(e, n, t) }, t.key) },
-    message: { react: (e, n, t) => (0, l.jsx)(C, {}, t.key) },
+    channel: { react: (e, t, n) => (0, i.jsx)(h.A, { iconType: e.iconType, children: (0, D.tj)(e, t, n) }, n.key) },
+    message: { react: (e, t, n) => (0, i.jsx)(N, {}, n.key) },
     subtext: {
-        react: (e, n, t) => {
-            let l = (0, s.reactElement)("span", `${t.key}-innerSpan`, { children: n(e.content, t) });
-            return (0, s.reactElement)("small", t?.key != null ? `${t.key}` : null, {
-                children: l,
-                className: t.formatInline ? er.tZ : null,
+        react: (e, t, n) => {
+            let i = (0, l.reactElement)("span", `${n.key}-innerSpan`, { children: t(e.content, n) });
+            return (0, l.reactElement)("small", n?.key != null ? `${n.key}` : null, {
+                children: i,
+                className: n.formatInline ? es.tZ : null,
             });
         },
     },
     silentPrefix: {
-        react: (e, n, t) =>
+        react: (e, t, n) =>
             "string" == typeof e.content
-                ? (0, l.jsx)("span", { children: e.content }, t.key)
-                : (0, l.jsx)("span", { children: n(e.content, t) }, t.key),
+                ? (0, i.jsx)("span", { children: e.content }, n.key)
+                : (0, i.jsx)("span", { children: t(e.content, n) }, n.key),
     },
 };
-function eh(e) {
-    let { shouldStopPropagation: n } = e;
-    function i(e) {
-        return !0 === n ? ed(e) : e;
+function eE(e) {
+    let { shouldStopPropagation: t } = e;
+    function a(e) {
+        return !0 === t ? ec(e) : e;
     }
     return {
-        ...em,
-        link: (0, ea.A)(e),
+        ...e_,
+        link: (0, er.A)(e),
         devLink: {
-            match: (e, n) => (n.allowLinks && n.allowDevLinks ? Q.exec(e) : null),
-            parse: (e, n) => ({ target: e, type: "devLink" }),
-            react: (e, n, t) => {
-                let i = e.target[0];
-                return (0, z.h4)(i)
-                    ? (0, l.jsxs)(
-                          a.Fragment,
-                          { children: [(0, l.jsx)("span", { children: i }), (0, l.jsx)(K.default, { url: i }, i)] },
-                          t.key,
+            match: (e, t) => (t.allowLinks && t.allowDevLinks ? J.exec(e) : null),
+            parse: (e, t) => ({ target: e, type: "devLink" }),
+            react: (e, t, n) => {
+                let a = e.target[0];
+                return (0, W.h4)(a)
+                    ? (0, i.jsxs)(
+                          r.Fragment,
+                          { children: [(0, i.jsx)("span", { children: a }), (0, i.jsx)(Y.default, { url: a }, a)] },
+                          n.key,
                       )
-                    : (0, q.W0)(i)
-                      ? (0, l.jsxs)(
-                            a.Fragment,
+                    : (0, z.W0)(a)
+                      ? (0, i.jsxs)(
+                            r.Fragment,
                             {
                                 children: [
-                                    (0, l.jsx)("span", { children: i }),
-                                    (0, l.jsx)(X.ExperimentEmbed, { url: i }),
+                                    (0, i.jsx)("span", { children: a }),
+                                    (0, i.jsx)(X.ExperimentEmbed, { url: a }),
                                 ],
                             },
-                            t.key,
+                            n.key,
                         )
-                      : (0, W.i)(i)
-                        ? (0, l.jsx)(
-                              a.Fragment,
+                      : (0, q.i)(a)
+                        ? (0, i.jsx)(
+                              r.Fragment,
                               {
-                                  children: (0, l.jsxs)(a.Suspense, {
+                                  children: (0, i.jsxs)(r.Suspense, {
                                       fallback: null,
-                                      children: [(0, l.jsx)("span", { children: i }), (0, l.jsx)(Y, { url: i })],
+                                      children: [(0, i.jsx)("span", { children: a }), (0, i.jsx)(Q, { url: a })],
                                   }),
                               },
-                              t.key,
+                              n.key,
                           )
-                        : (0, Z.my)(i)
-                          ? (0, l.jsx)(
-                                a.Fragment,
+                        : (0, $.my)(a)
+                          ? (0, i.jsx)(
+                                r.Fragment,
                                 {
-                                    children: (0, l.jsxs)(a.Suspense, {
+                                    children: (0, i.jsxs)(r.Suspense, {
                                         fallback: null,
-                                        children: [(0, l.jsx)("span", { children: i }), (0, l.jsx)(J, { url: i })],
+                                        children: [(0, i.jsx)("span", { children: a }), (0, i.jsx)(Z, { url: a })],
                                     }),
                                 },
-                                t.key,
+                                n.key,
                             )
-                          : (0, l.jsx)("span", { children: i }, t.key);
+                          : (0, i.jsx)("span", { children: a }, n.key);
             },
             order: 6,
         },
-        emoji: i(
+        emoji: a(
             (function (e) {
-                let { emojiTooltipPosition: n = "top", enableEmojiClick: t = !0, emojiFocusable: a = !0 } = e;
+                let { emojiTooltipPosition: t = "top", enableEmojiClick: n = !0, emojiFocusable: r = !0 } = e;
                 return {
-                    react(e, i, r) {
-                        let { key: s, channelId: o, messageId: c } = r;
+                    react(e, a, s) {
+                        let { key: l, channelId: o, messageId: d } = s;
                         return e.src
-                            ? (0, l.jsx)(
-                                  E.H,
+                            ? (0, i.jsx)(
+                                  O.H,
                                   {
                                       node: e,
-                                      tooltipPosition: n,
-                                      enableClick: t,
-                                      focusable: a,
+                                      tooltipPosition: t,
+                                      enableClick: n,
+                                      focusable: r,
                                       channelId: o,
-                                      messageId: c,
+                                      messageId: d,
                                   },
-                                  s,
+                                  l,
                               )
-                            : (0, l.jsx)("span", { children: e.surrogate }, s);
+                            : (0, i.jsx)("span", { children: e.surrogate }, l);
                     },
                 };
             })(e),
         ),
-        customEmoji: i(
+        customEmoji: a(
             (function (e) {
-                let { emojiTooltipPosition: n = "top", enableEmojiClick: t = !0, emojiFocusable: a = !0 } = e;
+                let { emojiTooltipPosition: t = "top", enableEmojiClick: n = !0, emojiFocusable: r = !0 } = e;
                 return {
-                    react(e, i, r) {
-                        let { key: s, guildId: o, channelId: c, messageId: d } = r,
-                            u = x.Ay.getDisambiguatedEmojiContext(o).getById(e.emojiId);
+                    react(e, a, s) {
+                        let { key: l, guildId: o, channelId: d, messageId: c } = s,
+                            u = f.Ay.getDisambiguatedEmojiContext(o).getById(e.emojiId);
                         if (null != u) {
-                            let n = u.require_colons;
-                            e = { ...e, name: n ? `:${u.name}:` : u.name };
+                            let t = u.require_colons;
+                            e = { ...e, name: t ? `:${u.name}:` : u.name };
                         }
-                        return (0, l.jsx)(
-                            E.X,
-                            { node: e, tooltipPosition: n, enableClick: t, focusable: a, channelId: c, messageId: d },
-                            s,
+                        return (0, i.jsx)(
+                            O.X,
+                            { node: e, tooltipPosition: t, enableClick: n, focusable: r, channelId: d, messageId: c },
+                            l,
                         );
                     },
                 };
             })(e),
         ),
-        channelMention: (0, B.A)(e),
-        commandMention: (0, V.Ay)(e),
+        channelMention: (0, H.A)(e),
+        commandMention: (0, j.Ay)(e),
         attachmentLink: {
-            react(n, a, i) {
-                let s = i.noStyleAndInteraction
+            react(t, r, a) {
+                let l = a.noStyleAndInteraction
                         ? void 0
-                        : async (t) => {
-                              let l = await U.AN(n.attachmentUrl);
-                              (e.shouldStopPropagation && t?.stopPropagation(),
-                                  R.A.trackLinkClicked(l),
-                                  e.shouldCloseDefaultModals && (0, L.s7)(),
-                                  (0, D.A)(l));
+                        : async (n) => {
+                              let i = await k.AN(t.attachmentUrl);
+                              (e.shouldStopPropagation && n?.stopPropagation(),
+                                  x.A.trackLinkClicked(i),
+                                  e.shouldCloseDefaultModals && (0, M.s7)(),
+                                  (0, G.A)(i));
                           },
-                    o = i.noStyleAndInteraction
-                        ? G.tEg
+                    o = a.noStyleAndInteraction
+                        ? F.tEg
                         : (e) => {
-                              (0, P.L3)(e, async () => {
-                                  let { default: e } = await t.e(762529).then(t.bind(t, 740024));
-                                  return (t) =>
-                                      (0, l.jsx)(e, {
-                                          ...t,
-                                          attachmentUrl: n.attachmentUrl,
-                                          attachmentName: n.attachmentName,
+                              (0, w.L3)(e, async () => {
+                                  let { default: e } = await n.e(762529).then(n.bind(n, 740024));
+                                  return (n) =>
+                                      (0, i.jsx)(e, {
+                                          ...n,
+                                          attachmentUrl: t.attachmentUrl,
+                                          attachmentName: t.attachmentName,
                                       });
                               });
                           };
-                return (0, l.jsxs)(
-                    f.A,
+                return (0, i.jsxs)(
+                    p.A,
                     {
                         role: "link",
-                        href: n.attachmentUrl,
-                        onClick: s,
+                        href: t.attachmentUrl,
+                        onClick: l,
                         onContextMenu: o,
                         className: "attachmentLink",
                         children: [
-                            (0, l.jsx)(O.AttachmentIcon, {
+                            (0, i.jsx)(U.AttachmentIcon, {
                                 size: "xs",
-                                className: r()($.Kk, H.K),
+                                className: s()(V.Kk, B.K),
                                 color: "currentColor",
                             }),
-                            (0, _.tj)(n, a, i),
+                            (0, D.tj)(t, r, a),
                         ],
                     },
-                    i.key,
+                    a.key,
                 );
             },
         },
-        soundboard: i(em.soundboard),
+        soundboard: a(e_.soundboard),
         gameMention: {
-            react(e, n, t) {
-                let { gameId: a } = e;
-                return (0, l.jsx)(en.A, { gameId: a, authorId: t.authorId }, t.key);
+            react(e, t, n) {
+                let { gameId: r } = e;
+                return (0, i.jsx)(et.A, { gameId: r, authorId: n.authorId }, n.key);
             },
         },
     };

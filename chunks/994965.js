@@ -26,13 +26,13 @@ let c = u.createContext(null);
                         let { ref: r, ...n } = t;
                         return n;
                     })(t),
-                    p = e.isDisabled ? {} : f,
-                    h = (0, u.useRef)(e.autoFocus);
+                    h = e.isDisabled ? {} : f,
+                    p = (0, u.useRef)(e.autoFocus);
                 (0, u.useEffect)(() => {
-                    (h.current && t.current && (0, n.l)(t.current), (h.current = !1));
+                    (p.current && t.current && (0, n.l)(t.current), (p.current = !1));
                 }, [t]);
                 let m = e.excludeFromTabOrder ? -1 : 0;
-                return (e.isDisabled && (m = void 0), { focusableProps: (0, i.v)({ ...d, tabIndex: m }, p) });
+                return (e.isDisabled && (m = void 0), { focusableProps: (0, i.v)({ ...d, tabIndex: m }, h) });
             },
             gY: c,
         },

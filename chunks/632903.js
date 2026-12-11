@@ -21,15 +21,15 @@ n.d(
     {},
     {
         A: function (e, t, n) {
-            var a,
-                o = r[e];
+            var i,
+                a = r[e];
             if (
-                ((a = "string" == typeof o ? o : 1 === t ? o.one : o.other.replace("{{count}}", t.toString())),
+                ((i = "string" == typeof a ? a : 1 === t ? a.one : a.other.replace("{{count}}", t.toString())),
                 null != n && n.addSuffix)
             )
-                if (n.comparison && n.comparison > 0) return "in " + a;
-                else return a + " ago";
-            return a;
+                if (n.comparison && n.comparison > 0) return "in " + i;
+                else return i + " ago";
+            return i;
         },
     },
 );

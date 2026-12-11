@@ -25,8 +25,8 @@ n.d(
             }, [d, e]);
             let f = (0, r.bG)([i.Ay, a.default], () => i.Ay.isAccessRefused(e, a.default.getCurrentUser()?.id), [e]),
                 [m, h] = l.useState(!1),
-                g = f || (m && null == t);
-            return (g !== m && h(g), { project: t, settled: null != t || n, accessRefused: g });
+                p = f || (m && null == t);
+            return (p !== m && h(p), { project: t, settled: null != t || n, accessRefused: p });
         },
     },
 );

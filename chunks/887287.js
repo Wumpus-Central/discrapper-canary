@@ -282,8 +282,8 @@ let q = new X(
           },
 );
 var Q = n(321090),
-    J = n(127242),
-    Z = n(499979),
+    Z = n(127242),
+    J = n(499979),
     ee = n(394072),
     et = n(644434);
 let en = new s.A("OverlayV3Store"),
@@ -383,7 +383,7 @@ async function eC() {
             let e,
                 t = g.A.isModuleLoaded,
                 n = g.A.getNativeModule();
-            if (t && null != n) return (await (0, Z.yy)(1e3), n);
+            if (t && null != n) return (await (0, J.yy)(1e3), n);
             if (t && null == n) throw Error("Native module loaded but not found in store");
             let i = new Promise((e) => {
                 setTimeout(() => {
@@ -421,7 +421,7 @@ function eO(e) {
 class eR extends i.Ay.Store {
     static displayName = "Overlay-V3-Store";
     initialize() {
-        this.waitFor(o.default, d.A, L, q, Q.A, J.A, g.A, A.A, l.Ay);
+        this.waitFor(o.default, d.A, L, q, Q.A, Z.A, g.A, A.A, l.Ay);
     }
     isOverlayV3EnabledForPID(e) {
         return ei.has(e);

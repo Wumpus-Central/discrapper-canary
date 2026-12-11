@@ -1,4 +1,4 @@
-o.exports = {
+e.exports = {
     gH: "emojiSection_Gl3WZ2",
     Gl: "customEmojiLabel_Gl3WZ2",
     Os: "emojiPopout_Gl3WZ2",

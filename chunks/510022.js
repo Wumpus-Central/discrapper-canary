@@ -12,7 +12,7 @@ n.d(
             let { sku: t, application: u, analyticsLocations: c, entitlement: d, contextKey: m } = e,
                 p = m ?? (0, i.lx)(),
                 h = !1;
-            function C(e) {
+            function f(e) {
                 h = e.shouldIgnoreCloseRequest;
             }
             (0, i.mM)(
@@ -32,7 +32,7 @@ n.d(
                             application: u,
                             analyticsLocations: c,
                             entitlement: d,
-                            onSetIgnoreCloseRequest: C,
+                            onSetIgnoreCloseRequest: f,
                         });
                 },
                 {

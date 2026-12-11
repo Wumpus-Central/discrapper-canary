@@ -100,10 +100,10 @@ class s extends n.AbstractParserWithWordBoundaryChecking {
                 ? ((l = 0), 12 == a && (a = 0))
                 : ("\u4E0B" == f || "\u664F" == f || "\u665A" == f) && ((l = 1), 12 != a && (a += 12));
         } else if (t[5]) {
-            var p = t[5][0];
-            "\u4E0A" == p || "\u671D" == p || "\u65E9" == p || "\u51CC" == p
+            var h = t[5][0];
+            "\u4E0A" == h || "\u671D" == h || "\u65E9" == h || "\u51CC" == h
                 ? ((l = 0), 12 == a && (a = 0))
-                : ("\u4E0B" == p || "\u664F" == p || "\u665A" == p) && ((l = 1), 12 != a && (a += 12));
+                : ("\u4E0B" == h || "\u664F" == h || "\u665A" == h) && ((l = 1), 12 != a && (a += 12));
         }
         (r.start.assign("hour", a),
             r.start.assign("minute", s),
@@ -112,11 +112,11 @@ class s extends n.AbstractParserWithWordBoundaryChecking {
                 : a < 12
                   ? r.start.imply("meridiem", 0)
                   : r.start.imply("meridiem", 1));
-        let h = o.exec(e.text.substring(r.index + r.text.length));
-        if (!h) return r.text.match(/^\d+$/) ? null : r;
+        let p = o.exec(e.text.substring(r.index + r.text.length));
+        if (!p) return r.text.match(/^\d+$/) ? null : r;
         let m = new Date(n.getTime());
-        if (((r.end = e.createParsingComponents()), h[1])) {
-            let t = h[1];
+        if (((r.end = e.createParsingComponents()), p[1])) {
+            let t = p[1];
             ("\u660E" == t || "\u807D" == t
                 ? e.refDate.getHours() > 1 && m.setDate(m.getDate() + 1)
                 : "\u6628" == t || "\u5C0B" == t || "\u7434" == t
@@ -131,8 +131,8 @@ class s extends n.AbstractParserWithWordBoundaryChecking {
                 r.end.assign("day", m.getDate()),
                 r.end.assign("month", m.getMonth() + 1),
                 r.end.assign("year", m.getFullYear()));
-        } else if (h[4]) {
-            let e = h[4];
+        } else if (p[4]) {
+            let e = p[4];
             ("\u660E" == e || "\u807D" == e
                 ? m.setDate(m.getDate() + 1)
                 : "\u6628" == e || "\u5C0B" == e || "\u7434" == e
@@ -151,26 +151,26 @@ class s extends n.AbstractParserWithWordBoundaryChecking {
             (r.end.imply("day", m.getDate()),
                 r.end.imply("month", m.getMonth() + 1),
                 r.end.imply("year", m.getFullYear()));
-        if (((a = 0), (s = 0), (l = -1), h[8])) {
-            let e = parseInt(h[8]);
-            if ((isNaN(e) && (e = (0, i.zhStringToNumber)(h[8])), e >= 60)) return null;
+        if (((a = 0), (s = 0), (l = -1), p[8])) {
+            let e = parseInt(p[8]);
+            if ((isNaN(e) && (e = (0, i.zhStringToNumber)(p[8])), e >= 60)) return null;
             r.end.assign("second", e);
         }
         if (
-            (isNaN((a = parseInt(h[6]))) && (a = (0, i.zhStringToNumber)(h[6])),
-            h[7]
-                ? "\u534A" == h[7]
+            (isNaN((a = parseInt(p[6]))) && (a = (0, i.zhStringToNumber)(p[6])),
+            p[7]
+                ? "\u534A" == p[7]
                     ? (s = 30)
-                    : "\u6B63" == h[7] || "\u6574" == h[7]
+                    : "\u6B63" == p[7] || "\u6574" == p[7]
                       ? (s = 0)
-                      : isNaN((s = parseInt(h[7]))) && (s = (0, i.zhStringToNumber)(h[7]))
+                      : isNaN((s = parseInt(p[7]))) && (s = (0, i.zhStringToNumber)(p[7]))
                 : a > 100 && ((s = a % 100), (a = Math.floor(a / 100))),
             s >= 60 || a > 24)
         )
             return null;
-        if ((a >= 12 && (l = 1), h[9])) {
+        if ((a >= 12 && (l = 1), p[9])) {
             if (a > 12) return null;
-            var c = h[9][0].toLowerCase();
+            var c = p[9][0].toLowerCase();
             ("a" == c && ((l = 0), 12 == a && (a = 0)),
                 "p" == c && ((l = 1), 12 != a && (a += 12)),
                 r.start.isCertain("meridiem") ||
@@ -178,24 +178,24 @@ class s extends n.AbstractParserWithWordBoundaryChecking {
                         ? (r.start.imply("meridiem", 0), 12 == r.start.get("hour") && r.start.assign("hour", 0))
                         : (r.start.imply("meridiem", 1),
                           12 != r.start.get("hour") && r.start.assign("hour", r.start.get("hour") + 12))));
-        } else if (h[2]) {
-            var d = h[2][0];
+        } else if (p[2]) {
+            var d = p[2][0];
             "\u671D" == d || "\u65E9" == d
                 ? ((l = 0), 12 == a && (a = 0))
                 : "\u665A" == d && ((l = 1), 12 != a && (a += 12));
-        } else if (h[3]) {
-            var f = h[3][0];
+        } else if (p[3]) {
+            var f = p[3][0];
             "\u4E0A" == f || "\u671D" == f || "\u65E9" == f || "\u51CC" == f
                 ? ((l = 0), 12 == a && (a = 0))
                 : ("\u4E0B" == f || "\u664F" == f || "\u665A" == f) && ((l = 1), 12 != a && (a += 12));
-        } else if (h[5]) {
-            var p = h[5][0];
-            "\u4E0A" == p || "\u671D" == p || "\u65E9" == p || "\u51CC" == p
+        } else if (p[5]) {
+            var h = p[5][0];
+            "\u4E0A" == h || "\u671D" == h || "\u65E9" == h || "\u51CC" == h
                 ? ((l = 0), 12 == a && (a = 0))
-                : ("\u4E0B" == p || "\u664F" == p || "\u665A" == p) && ((l = 1), 12 != a && (a += 12));
+                : ("\u4E0B" == h || "\u664F" == h || "\u665A" == h) && ((l = 1), 12 != a && (a += 12));
         }
         return (
-            (r.text = r.text + h[0]),
+            (r.text = r.text + p[0]),
             r.end.assign("hour", a),
             r.end.assign("minute", s),
             l >= 0

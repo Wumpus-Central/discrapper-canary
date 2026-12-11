@@ -1,10 +1,10 @@
 var r = n(437791),
-    a = n(272454),
-    o = n(548178),
-    i = n(915437),
+    i = n(272454),
+    a = n(548178),
+    o = n(915437),
     u = n(377482);
 e.exports = function (e, t, n) {
-    var l = u(e) ? r : i,
-        s = arguments.length < 3;
-    return l(e, o(t, 4), n, s, a);
+    var s = u(e) ? r : o,
+        l = arguments.length < 3;
+    return s(e, a(t, 4), n, l, i);
 };

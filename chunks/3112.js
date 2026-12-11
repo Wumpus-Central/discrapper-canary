@@ -5,7 +5,7 @@ var n = r(980807),
     s = r(808529);
 let l = (0, a.createContext)(null),
     u = (0, a.forwardRef)(function (e, t) {
-        let { name: r, isVisible: u = !0, children: c, className: d, style: f, render: p, ...h } = e,
+        let { name: r, isVisible: u = !0, children: c, className: d, style: f, render: h, ...p } = e,
             [m, g] = (0, a.useState)(u ? "visible" : "hidden"),
             y = (0, a.useContext)(l);
         if (!y) throw Error("<SharedElement> must be rendered inside a <SharedElementTransition>");
@@ -67,13 +67,13 @@ let l = (0, a.createContext)(null),
             children: c,
             className: d,
             style: f,
-            render: p,
+            render: h,
             values: { isEntering: "entering" === m, isExiting: "exiting" === m },
         });
         return "hidden" === m
             ? null
             : a.createElement(n.tT.div, {
-                  ...h,
+                  ...p,
                   ...v,
                   ref: t,
                   "data-entering": "entering" === m || void 0,

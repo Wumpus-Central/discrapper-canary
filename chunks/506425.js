@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     kL: "container_83l3AO",
     DD: "title_83l3AO",
     VA: "subtitle_83l3AO",

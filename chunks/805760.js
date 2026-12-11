@@ -1,6 +1,6 @@
 var r = n(223333),
-    a = Object.prototype.hasOwnProperty;
+    i = Object.prototype.hasOwnProperty;
 e.exports = function (e) {
     var t = this.__data__;
-    return r ? void 0 !== t[e] : a.call(t, e);
+    return r ? void 0 !== t[e] : i.call(t, e);
 };

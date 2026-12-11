@@ -26,12 +26,12 @@ var d = function (e, t) {
     f = function (e, t) {
         return "string" == typeof e ? (0, o.yJ)(e, null, null, t) : e;
     },
-    p = function (e) {
+    h = function (e) {
         return e;
     },
-    h = a.forwardRef;
-void 0 === h && (h = p);
-var m = h(function (e, t) {
+    p = a.forwardRef;
+void 0 === p && (p = h);
+var m = p(function (e, t) {
         var r = e.innerRef,
             n = e.navigate,
             i = e.onClick,
@@ -54,9 +54,9 @@ var m = h(function (e, t) {
                         (e.preventDefault(), n());
                 },
             });
-        return (p !== h ? (c.ref = t || r) : (c.ref = r), a.createElement("a", c));
+        return (h !== p ? (c.ref = t || r) : (c.ref = r), a.createElement("a", c));
     }),
-    g = h(function (e, t) {
+    g = p(function (e, t) {
         var r = e.component,
             i = void 0 === r ? m : r,
             c = e.replace,
@@ -76,7 +76,7 @@ var m = h(function (e, t) {
                         (c || n ? r.replace : r.push)(t);
                     },
                 });
-            return (p !== h ? (m.ref = t || y) : (m.innerRef = y), a.createElement(i, m));
+            return (h !== p ? (m.ref = t || y) : (m.innerRef = y), a.createElement(i, m));
         });
     }),
     y = function (e) {
@@ -89,17 +89,17 @@ var m = h(function (e, t) {
             i = void 0 === r ? "page" : r,
             o = e.activeClassName,
             c = void 0 === o ? "active" : o,
-            p = e.activeStyle,
-            h = e.className,
+            h = e.activeStyle,
+            p = e.className,
             m = e.exact,
             b = e.isActive,
-            w = e.location,
-            _ = e.sensitive,
+            _ = e.location,
+            w = e.sensitive,
             E = e.strict,
-            C = e.style,
-            x = e.to,
-            T = e.innerRef,
-            S = (0, l.A)(e, [
+            x = e.style,
+            T = e.to,
+            C = e.innerRef,
+            P = (0, l.A)(e, [
                 "aria-current",
                 "activeClassName",
                 "activeStyle",
@@ -115,26 +115,26 @@ var m = h(function (e, t) {
             ]);
         return a.createElement(n.XZ.Consumer, null, function (e) {
             e || (0, u.A)(!1);
-            var r = w || e.location,
-                o = f(d(x, r), r),
+            var r = _ || e.location,
+                o = f(d(T, r), r),
                 l = o.pathname,
-                P = l && l.replace(/([.+*?=^!:${}()[\]|/\\])/g, "\\$1"),
-                M = P ? (0, n.B6)(r.pathname, { path: P, exact: m, sensitive: _, strict: E }) : null,
-                k = !!(b ? b(M, r) : M),
-                A = "function" == typeof h ? h(k) : h,
-                R = "function" == typeof C ? C(k) : C;
-            k &&
-                ((A = (function () {
+                S = l && l.replace(/([.+*?=^!:${}()[\]|/\\])/g, "\\$1"),
+                k = S ? (0, n.B6)(r.pathname, { path: S, exact: m, sensitive: w, strict: E }) : null,
+                A = !!(b ? b(k, r) : k),
+                M = "function" == typeof p ? p(A) : p,
+                R = "function" == typeof x ? x(A) : x;
+            A &&
+                ((M = (function () {
                     for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
                     return t
                         .filter(function (e) {
                             return e;
                         })
                         .join(" ");
-                })(A, c)),
-                (R = (0, s.A)({}, R, p)));
-            var O = (0, s.A)({ "aria-current": (k && i) || null, className: A, style: R, to: o }, S);
-            return (y !== v ? (O.ref = t || T) : (O.innerRef = T), a.createElement(g, O));
+                })(M, c)),
+                (R = (0, s.A)({}, R, h)));
+            var O = (0, s.A)({ "aria-current": (A && i) || null, className: M, style: R, to: o }, P);
+            return (y !== v ? (O.ref = t || C) : (O.innerRef = C), a.createElement(g, O));
         });
     }),
     r.d(t, {}, { Kd: c, N_: g }));

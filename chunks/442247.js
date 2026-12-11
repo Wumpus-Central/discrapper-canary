@@ -1,41 +1,41 @@
-var l = n(855986),
-    s = n(52133),
+var i = n(855986),
+    r = n(52133),
     a = n(49491),
-    i = n(311043),
-    r = n(243264),
+    s = n(311043),
+    l = n(243264),
     o = n(287809);
-function c(e) {
-    let { gameId: t, user: n, game: l, autocompleteGame: s } = e;
-    if (null != l) {
-        if ((0, a.b)(l, n?.nsfwAllowed)) return;
-        return { gameId: t, gameName: l.name, gameIcon: l.media?.icon };
+function d(e) {
+    let { gameId: t, user: n, game: i, autocompleteGame: r } = e;
+    if (null != i) {
+        if ((0, a.b)(i, n?.nsfwAllowed)) return;
+        return { gameId: t, gameName: i.name, gameIcon: i.media?.icon };
     }
-    if (null != s) return { gameId: t, gameName: s.name, gameIcon: s.icon };
+    if (null != r) return { gameId: t, gameName: r.name, gameIcon: r.icon };
 }
 n.d(
     t,
     {},
     {
         K: function (e) {
-            return (0, l.bG)(
-                [i.A, r.A, o.default],
+            return (0, i.bG)(
+                [s.A, l.A, o.default],
                 () =>
-                    c({
+                    d({
                         gameId: e,
                         user: o.default.getCurrentUser(),
-                        game: i.A.getGame(e),
-                        autocompleteGame: r.A.getGameById(e),
+                        game: s.A.getGame(e),
+                        autocompleteGame: l.A.getGameById(e),
                     }),
                 [e],
-                s.A,
+                r.A,
             );
         },
         v: function (e) {
-            return c({
+            return d({
                 gameId: e,
                 user: o.default.getCurrentUser(),
-                game: i.A.getGame(e),
-                autocompleteGame: r.A.getGameById(e),
+                game: s.A.getGame(e),
+                autocompleteGame: l.A.getGameById(e),
             });
         },
     },

@@ -60,8 +60,8 @@ var i = n(613412),
     X = n(969151),
     q = n(817636),
     Q = n(782091),
-    J = n(536467),
-    Z = n(392054),
+    Z = n(536467),
+    J = n(392054),
     ee = n(5867),
     et = n(108959),
     en = n(400115),
@@ -137,7 +137,7 @@ async function e_(e) {
             launchParams: { customId: M, referrerId: y, renderInFramePool: ed },
             focusedActivityLayout: (function (e) {
                 let { commandOrigin: t, embeddedActivityConfig: n } = e;
-                return t === Z.iw.APP_DMS_ENTRY_POINT_COMMAND_BUTTON || n?.default_focused_layout === J.V.NO_CHAT
+                return t === J.iw.APP_DMS_ENTRY_POINT_COMMAND_BUTTON || n?.default_focused_layout === Z.V.NO_CHAT
                     ? ee.E8.NO_CHAT
                     : ee.E8.RESIZABLE;
             })({ commandOrigin: E, embeddedActivityConfig: (e_ ?? ef)?.embeddedActivityConfig }),

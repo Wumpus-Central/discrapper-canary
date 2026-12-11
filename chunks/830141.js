@@ -1,4 +1,4 @@
-o.exports = {
+e.exports = {
     CR: "modalRoot_C-o8GY",
     N1: "headerContainer_C-o8GY",
     sB: "ratingBody_C-o8GY",

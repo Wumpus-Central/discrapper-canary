@@ -1,9 +1,9 @@
 var r = n(437791),
-    a = n(623997),
-    o = n(199846),
-    i = RegExp("['\u2019]", "g");
+    i = n(623997),
+    a = n(199846),
+    o = RegExp("['\u2019]", "g");
 e.exports = function (e) {
     return function (t) {
-        return r(o(a(t).replace(i, "")), e, "");
+        return r(a(i(t).replace(o, "")), e, "");
     };
 };

@@ -1,18 +1,18 @@
 var r = n(557939),
-    a = n(410323),
-    o = n(514575),
-    i = n(581390),
+    i = n(410323),
+    a = n(514575),
+    o = n(581390),
     u = n(412405),
-    l = n(342579),
-    s = n(633228),
+    s = n(342579),
+    l = n(633228),
     c = Array,
-    f = a(l("Array", "sort"));
+    f = i(s("Array", "sort"));
 (r(
     { target: "Array", proto: !0 },
     {
         toSorted: function (e) {
-            return (void 0 !== e && o(e), f(u(c, i(this)), e));
+            return (void 0 !== e && a(e), f(u(c, o(this)), e));
         },
     },
 ),
-    s("toSorted"));
+    l("toSorted"));

@@ -13,8 +13,8 @@ var i = n(477900),
     g = n(530005),
     p = n(890856),
     A = n(534514),
-    x = n(696986),
-    f = n(834730),
+    f = n(696986),
+    x = n(834730),
     I = n(442433),
     E = n(884345),
     v = n(580630),
@@ -34,7 +34,7 @@ function b(e) {
         className: y.q,
         style: { backgroundColor: n },
         children: [
-            (0, i.jsx)(f.E, {
+            (0, i.jsx)(x.E, {
                 variant: "body-sm/normal",
                 color: "text-overlay-light",
                 className: y.__invalid_badgeText,
@@ -68,8 +68,8 @@ function L(e) {
         onUnpublishProduct: g,
         onDeleteProduct: p,
         onCopyLink: A,
-        onTestDownload: x,
-        onReportProduct: f,
+        onTestDownload: f,
+        onReportProduct: x,
         closePopout: I,
         onSelect: E,
     } = e;
@@ -106,7 +106,7 @@ function L(e) {
                                 label: N.intl.string(N.t.aXoI6U),
                                 icon: u.DownloadIcon,
                                 leadingAccessory: { type: "icon", icon: u.DownloadIcon },
-                                action: x,
+                                action: f,
                             }),
                     ],
                 }),
@@ -134,7 +134,7 @@ function L(e) {
                             id: "guild-product-report",
                             label: N.intl.string(N.t["6yUzvG"]),
                             color: "danger",
-                            action: f,
+                            action: x,
                         }),
                 }),
             ],
@@ -154,8 +154,8 @@ function M(e) {
             onEditProduct: u,
             onUnpublishProduct: p,
             onDeleteProduct: A,
-            onCopyProductLink: x,
-            onTestDownload: f,
+            onCopyProductLink: f,
+            onTestDownload: x,
             onReportProduct: I,
         } = e,
         E = l.useRef(null);
@@ -183,8 +183,8 @@ function M(e) {
                     onEditProduct: u,
                     onUnpublishProduct: p,
                     onDeleteProduct: A,
-                    onCopyLink: x,
-                    onTestDownload: f,
+                    onCopyLink: f,
+                    onTestDownload: x,
                     onReportProduct: I,
                 }),
             children: (e, n) => {
@@ -264,16 +264,16 @@ function P(e) {
                                 className: R.tZ,
                                 children: t.name,
                             }),
-                            (0, i.jsx)(x.h, { size: 8 }),
+                            (0, i.jsx)(f.h, { size: 8 }),
                             (0, i.jsxs)("div", {
                                 className: R.MS,
                                 children: [
-                                    (0, i.jsx)(f.E, { variant: "body-md/normal", color: "text-default", children: m }),
+                                    (0, i.jsx)(x.E, { variant: "body-md/normal", color: "text-default", children: m }),
                                     null != h
                                         ? (0, i.jsxs)(i.Fragment, {
                                               children: [
                                                   (0, i.jsx)("div", { className: R.zk }),
-                                                  (0, i.jsx)(f.E, {
+                                                  (0, i.jsx)(x.E, {
                                                       variant: "body-md/normal",
                                                       color: "text-default",
                                                       children: h,
@@ -283,7 +283,7 @@ function P(e) {
                                         : null,
                                 ],
                             }),
-                            (0, i.jsx)(x.h, { size: 16 }),
+                            (0, i.jsx)(f.h, { size: 16 }),
                             t.published ? (0, i.jsx)(T, {}) : (0, i.jsx)(S, {}),
                         ],
                     }),

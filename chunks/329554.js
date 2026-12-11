@@ -1,69 +1,69 @@
-var l = n(477900);
+var i = n(477900);
 n(582128);
-var i = n(855986),
+var r = n(855986),
     a = n(939249),
-    r = n(534514),
-    s = n(834730),
+    s = n(534514),
+    l = n(834730),
     o = n(302959),
-    u = n(765379),
+    d = n(765379),
     c = n(961272),
-    d = n(506326),
-    m = n(409626),
-    A = n(692969),
-    p = n(301252),
-    h = n(287809),
-    f = n(860447),
-    g = n(804630),
-    x = n(742782);
-function I(e) {
-    let { resolvedActivity: t, presenceActivity: n, showHeader: i = !0 } = e,
-        o = (0, A.A)({
+    u = n(506326),
+    _ = n(409626),
+    E = n(692969),
+    A = n(301252),
+    f = n(287809),
+    h = n(860447),
+    I = n(804630),
+    p = n(742782);
+function m(e) {
+    let { resolvedActivity: t, presenceActivity: n, showHeader: r = !0 } = e,
+        o = (0, E.A)({
             location: "UserActivityRow",
             applicationId: t.applicationId,
-            source: m.GameProfileSources.UserProfile,
+            source: _.GameProfileSources.UserProfile,
             sourceUserId: t.userId,
             trackEntryPointImpression: !0,
         }),
-        c = null != n && !(0, u.A)(n) && null != n.party,
-        h = null != t.state && t.state.length > 0 && !c;
-    return (0, l.jsxs)("div", {
-        className: x.ec,
+        c = null != n && !(0, d.A)(n) && null != n.party,
+        f = null != t.state && t.state.length > 0 && !c;
+    return (0, i.jsxs)("div", {
+        className: p.ec,
         children: [
-            i ? (0, l.jsx)(f.A, { children: (0, g._Q)(t.type) }) : null,
-            (0, l.jsxs)("div", {
-                className: x.Wh,
+            r ? (0, i.jsx)(h.A, { children: (0, I._Q)(t.type) }) : null,
+            (0, i.jsxs)("div", {
+                className: p.Wh,
                 children: [
                     null != o
-                        ? (0, l.jsx)(a.D, {
-                              className: x.XA,
+                        ? (0, i.jsx)(a.D, {
+                              className: p.XA,
                               onClick: o,
                               "aria-label": t.name,
-                              children: (0, l.jsx)(g.Tf, { resolvedActivity: t }),
+                              children: (0, i.jsx)(I.Tf, { resolvedActivity: t }),
                           })
-                        : (0, l.jsx)(g.Tf, { resolvedActivity: t }),
-                    (0, l.jsx)("div", {
-                        className: x.wt,
-                        children: (0, l.jsxs)(a.D, {
-                            className: null != o ? x.wv : void 0,
+                        : (0, i.jsx)(I.Tf, { resolvedActivity: t }),
+                    (0, i.jsx)("div", {
+                        className: p.wt,
+                        children: (0, i.jsxs)(a.D, {
+                            className: null != o ? p.wv : void 0,
                             onClick: o,
                             children: [
-                                (0, l.jsx)(r.D, {
+                                (0, i.jsx)(s.D, {
                                     variant: "heading-xs/medium",
                                     color: "text-strong",
-                                    className: x.DD,
+                                    className: p.DD,
                                     lineClamp: 1,
                                     children: t.name,
                                 }),
                                 null != t.details
-                                    ? (0, l.jsx)(s.E, {
+                                    ? (0, i.jsx)(l.E, {
                                           variant: "body-xs/normal",
                                           color: "text-muted",
                                           lineClamp: 1,
                                           children: t.details,
                                       })
                                     : null,
-                                h
-                                    ? (0, l.jsx)(s.E, {
+                                f
+                                    ? (0, i.jsx)(l.E, {
                                           variant: "body-xs/normal",
                                           color: "text-muted",
                                           lineClamp: 1,
@@ -71,12 +71,12 @@ function I(e) {
                                       })
                                     : null,
                                 null != n
-                                    ? (0, l.jsxs)(d.mG, {
-                                          location: d.N5.VOICE_USER_POPOUT,
+                                    ? (0, i.jsxs)(u.mG, {
+                                          location: u.N5.VOICE_USER_POPOUT,
                                           children: [
-                                              (0, l.jsx)(p.QA, { activity: n }),
-                                              (0, l.jsx)(p.cy, { activity: n }),
-                                              (0, l.jsx)(p.Rq, { activity: n }),
+                                              (0, i.jsx)(A.QA, { activity: n }),
+                                              (0, i.jsx)(A.cy, { activity: n }),
+                                              (0, i.jsx)(A.Rq, { activity: n }),
                                           ],
                                       })
                                     : null,
@@ -97,30 +97,30 @@ n.d(
                     channel: t,
                     presenceActivity: n,
                     userId: a,
-                    embeddedApp: r,
-                    applicationStream: s,
-                    onAction: u,
-                    showHeader: d = !0,
-                    buttonVariant: m = "primary",
+                    embeddedApp: s,
+                    applicationStream: l,
+                    onAction: d,
+                    showHeader: u = !0,
+                    buttonVariant: _ = "primary",
                 } = e,
-                A = (0, i.bG)([h.default], () => (null != a ? h.default.getUser(a) : null), [a]);
-            if (null == A) return null;
-            let p = (0, g.Gf)(A.id, n, r);
-            return (0, l.jsxs)("div", {
+                E = (0, r.bG)([f.default], () => (null != a ? f.default.getUser(a) : null), [a]);
+            if (null == E) return null;
+            let A = (0, I.Gf)(E.id, n, s);
+            return (0, i.jsxs)("div", {
                 children: [
-                    p.isSpotify
-                        ? (0, l.jsx)(g.vP, { resolvedActivity: p, showHeader: d })
-                        : (0, l.jsx)(I, { resolvedActivity: p, presenceActivity: n, showHeader: d }),
-                    (0, l.jsx)(c.A, {
-                        type: null != s ? o.M.STREAM_PREVIEW : o.M.VOICE_CHANNEL,
+                    A.isSpotify
+                        ? (0, i.jsx)(I.vP, { resolvedActivity: A, showHeader: u })
+                        : (0, i.jsx)(m, { resolvedActivity: A, presenceActivity: n, showHeader: u }),
+                    (0, i.jsx)(c.A, {
+                        type: null != l ? o.M.STREAM_PREVIEW : o.M.VOICE_CHANNEL,
                         activity: n,
-                        embeddedActivity: r?.embeddedActivity,
-                        applicationStream: s,
-                        user: A,
+                        embeddedActivity: s?.embeddedActivity,
+                        applicationStream: l,
+                        user: E,
                         guildId: t?.guild_id,
                         channelId: t?.id,
-                        buttonVariant: m,
-                        onAction: u,
+                        buttonVariant: _,
+                        onAction: d,
                     }),
                 ],
             });

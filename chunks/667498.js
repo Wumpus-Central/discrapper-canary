@@ -175,7 +175,7 @@ var v = {
     I = function (e) {
         return Array.isArray(e) ? e.join("") : e;
     },
-    P = function (e, t) {
+    k = function (e, t) {
         return Array.isArray(e)
             ? e.reduce(
                   function (e, r) {
@@ -194,12 +194,12 @@ var v = {
               )
             : { default: e };
     },
-    k = function (e, t) {
+    A = function (e, t) {
         var r;
         return f({}, e, (((r = {})[t] = void 0), r));
     },
-    A = [v.NOSCRIPT, v.SCRIPT, v.STYLE],
-    N = function (e, t) {
+    N = [v.NOSCRIPT, v.SCRIPT, v.STYLE],
+    P = function (e, t) {
         return (
             void 0 === t && (t = !0),
             !1 === t
@@ -218,7 +218,7 @@ var v = {
             return t ? t + " " + n : n;
         }, "");
     },
-    R = function (e, t) {
+    L = function (e, t) {
         return (
             void 0 === t && (t = {}),
             Object.keys(e).reduce(function (t, r) {
@@ -226,7 +226,7 @@ var v = {
             }, t)
         );
     },
-    L = function (e, t) {
+    R = function (e, t) {
         return t.map(function (t, r) {
             var i,
                 o = (((i = { key: r })["data-rh"] = !0), i);
@@ -250,7 +250,7 @@ var v = {
                         return (
                             (i = t.titleAttributes),
                             ((r = { key: (e = t.title) })["data-rh"] = !0),
-                            (o = R(i, r)),
+                            (o = L(i, r)),
                             [n.createElement(v.TITLE, o, e)]
                         );
                     },
@@ -262,8 +262,8 @@ var v = {
                             (o = j(i)),
                             (a = I(n)),
                             o
-                                ? "<" + e + ' data-rh="true" ' + o + ">" + N(a, r) + "</" + e + ">"
-                                : "<" + e + ' data-rh="true">' + N(a, r) + "</" + e + ">"
+                                ? "<" + e + ' data-rh="true" ' + o + ">" + P(a, r) + "</" + e + ">"
+                                : "<" + e + ' data-rh="true">' + P(a, r) + "</" + e + ">"
                         );
                     },
                 };
@@ -271,7 +271,7 @@ var v = {
             case "htmlAttributes":
                 return {
                     toComponent: function () {
-                        return R(t);
+                        return L(t);
                     },
                     toString: function () {
                         return j(t);
@@ -280,7 +280,7 @@ var v = {
             default:
                 return {
                     toComponent: function () {
-                        return L(e, t);
+                        return R(e, t);
                     },
                     toString: function () {
                         return t.reduce(function (t, n) {
@@ -289,18 +289,18 @@ var v = {
                                         return "innerHTML" !== e && "cssText" !== e;
                                     })
                                     .reduce(function (e, t) {
-                                        var i = void 0 === n[t] ? t : t + '="' + N(n[t], r) + '"';
+                                        var i = void 0 === n[t] ? t : t + '="' + P(n[t], r) + '"';
                                         return e ? e + " " + i : i;
                                     }, ""),
                                 o = n.innerHTML || n.cssText || "",
-                                a = -1 === A.indexOf(e);
+                                a = -1 === N.indexOf(e);
                             return t + "<" + e + ' data-rh="true" ' + i + (a ? "/>" : ">" + o + "</" + e + ">");
                         }, "");
                     },
                 };
         }
     },
-    V = function (e) {
+    _ = function (e) {
         var t = e.baseTag,
             r = e.bodyAttributes,
             n = e.encode,
@@ -329,13 +329,13 @@ var v = {
                     ((p = e.linkTags),
                     (h = e.scriptTags),
                     (g = e.encode),
-                    (E = P(e.metaTags, b)),
-                    (O = P(p, y)),
-                    (T = P(h, m)),
+                    (E = k(e.metaTags, b)),
+                    (O = k(p, y)),
+                    (T = k(h, m)),
                     {
                         priorityMethods: {
                             toComponent: function () {
-                                return [].concat(L(v.META, E.priority), L(v.LINK, O.priority), L(v.SCRIPT, T.priority));
+                                return [].concat(R(v.META, E.priority), R(v.LINK, O.priority), R(v.SCRIPT, T.priority));
                             },
                             toString: function () {
                                 return (
@@ -366,8 +366,8 @@ var v = {
             title: M(v.TITLE, { title: void 0 === s ? "" : s, titleAttributes: u }, n),
         };
     },
-    _ = [],
-    U = function (e, t) {
+    U = [],
+    V = function (e, t) {
         var r = this;
         (void 0 === t && (t = "u" > typeof document),
             (this.instances = []),
@@ -377,21 +377,21 @@ var v = {
                 },
                 helmetInstances: {
                     get: function () {
-                        return r.canUseDOM ? _ : r.instances;
+                        return r.canUseDOM ? U : r.instances;
                     },
                     add: function (e) {
-                        (r.canUseDOM ? _ : r.instances).push(e);
+                        (r.canUseDOM ? U : r.instances).push(e);
                     },
                     remove: function (e) {
-                        var t = (r.canUseDOM ? _ : r.instances).indexOf(e);
-                        (r.canUseDOM ? _ : r.instances).splice(t, 1);
+                        var t = (r.canUseDOM ? U : r.instances).indexOf(e);
+                        (r.canUseDOM ? U : r.instances).splice(t, 1);
                     },
                 },
             }),
             (this.context = e),
             (this.canUseDOM = t),
             t ||
-                (e.helmet = V({
+                (e.helmet = _({
                     baseTag: [],
                     bodyAttributes: {},
                     encodeSpecialCharacters: !0,
@@ -406,15 +406,15 @@ var v = {
                 })));
     },
     H = n.createContext({}),
-    F = o().shape({
+    B = o().shape({
         setHelmet: o().func,
         helmetInstances: o().shape({ get: o().func, add: o().func, remove: o().func }),
     }),
-    B = "u" > typeof document,
-    q = (function (e) {
+    F = "u" > typeof document,
+    W = (function (e) {
         function t(r) {
             var n;
-            return (((n = e.call(this, r) || this).helmetData = new U(n.props.context, t.canUseDOM)), n);
+            return (((n = e.call(this, r) || this).helmetData = new V(n.props.context, t.canUseDOM)), n);
         }
         return (
             p(t, e),
@@ -424,11 +424,11 @@ var v = {
             t
         );
     })(n.Component);
-((q.canUseDOM = B),
-    (q.propTypes = { context: o().shape({ helmet: o().shape() }), children: o().node.isRequired }),
-    (q.defaultProps = { context: {} }),
-    (q.displayName = "HelmetProvider"));
-var W = function (e, t) {
+((W.canUseDOM = F),
+    (W.propTypes = { context: o().shape({ helmet: o().shape() }), children: o().node.isRequired }),
+    (W.defaultProps = { context: {} }),
+    (W.displayName = "HelmetProvider"));
+var Y = function (e, t) {
         var r,
             n = document.head || document.querySelector(v.HEAD),
             i = n.querySelectorAll(e + "[data-rh]"),
@@ -464,7 +464,7 @@ var W = function (e, t) {
             { oldTags: o, newTags: a }
         );
     },
-    Y = function (e, t) {
+    q = function (e, t) {
         var r = document.getElementsByTagName(e)[0];
         if (r) {
             for (
@@ -488,7 +488,7 @@ var W = function (e, t) {
                 : r.getAttribute("data-rh") !== a.join(",") && r.setAttribute("data-rh", a.join(","));
         }
     },
-    K = function (e, t) {
+    G = function (e, t) {
         var r = e.baseTag,
             n = e.htmlAttributes,
             i = e.linkTags,
@@ -499,17 +499,17 @@ var W = function (e, t) {
             l = e.styleTags,
             c = e.title,
             d = e.titleAttributes;
-        (Y(v.BODY, e.bodyAttributes),
-            Y(v.HTML, n),
+        (q(v.BODY, e.bodyAttributes),
+            q(v.HTML, n),
             void 0 !== c && document.title !== c && (document.title = I(c)),
-            Y(v.TITLE, d));
+            q(v.TITLE, d));
         var f = {
-                baseTag: W(v.BASE, r),
-                linkTags: W(v.LINK, i),
-                metaTags: W(v.META, o),
-                noscriptTags: W(v.NOSCRIPT, a),
-                scriptTags: W(v.SCRIPT, u),
-                styleTags: W(v.STYLE, l),
+                baseTag: Y(v.BASE, r),
+                linkTags: Y(v.LINK, i),
+                metaTags: Y(v.META, o),
+                noscriptTags: Y(v.NOSCRIPT, a),
+                scriptTags: Y(v.SCRIPT, u),
+                styleTags: Y(v.STYLE, l),
             },
             p = {},
             h = {};
@@ -522,7 +522,7 @@ var W = function (e, t) {
             t && t(),
             s(e, p, h));
     },
-    G = null,
+    K = null,
     z = (function (e) {
         function t() {
             for (var t, r = arguments.length, n = Array(r), i = 0; i < r; i++) n[i] = arguments[i];
@@ -582,16 +582,16 @@ var W = function (e, t) {
                         titleAttributes: C("titleAttributes", t),
                         prioritizeSeoTags: D(t, "prioritizeSeoTags"),
                     };
-                (q.canUseDOM
-                    ? (G && cancelAnimationFrame(G),
+                (W.canUseDOM
+                    ? (K && cancelAnimationFrame(K),
                       o.defer
-                          ? (G = requestAnimationFrame(function () {
-                                K(o, function () {
-                                    G = null;
+                          ? (K = requestAnimationFrame(function () {
+                                G(o, function () {
+                                    K = null;
                                 });
                             }))
-                          : (K(o), (G = null)))
-                    : V && (i = V(o)),
+                          : (G(o), (K = null)))
+                    : _ && (i = _(o)),
                     n(i));
             }),
             (r.init = function () {
@@ -604,7 +604,7 @@ var W = function (e, t) {
             t
         );
     })(n.Component);
-((z.propTypes = { context: F.isRequired }), (z.displayName = "HelmetDispatcher"));
+((z.propTypes = { context: B.isRequired }), (z.displayName = "HelmetDispatcher"));
 var X = ["children"],
     $ = ["children"],
     J = (function (e) {
@@ -615,7 +615,7 @@ var X = ["children"],
         var r = t.prototype;
         return (
             (r.shouldComponentUpdate = function (e) {
-                return !s()(k(this.props, "helmetData"), k(e, "helmetData"));
+                return !s()(A(this.props, "helmetData"), A(e, "helmetData"));
             }),
             (r.mapNestedChildrenToProps = function (e, t) {
                 if (!t) return null;
@@ -756,7 +756,7 @@ var X = ["children"],
                     o = r.helmetData;
                 return (
                     t && (i = this.mapChildrenToProps(t, i)),
-                    !o || o instanceof U || (o = new U(o.context, o.instances)),
+                    !o || o instanceof V || (o = new V(o.context, o.instances)),
                     o
                         ? n.createElement(z, f({}, i, { context: o.value, helmetData: void 0 }))
                         : n.createElement(H.Consumer, null, function (e) {
@@ -789,4 +789,4 @@ var X = ["children"],
 }),
     (J.defaultProps = { defer: !0, encodeSpecialCharacters: !0, prioritizeSeoTags: !1 }),
     (J.displayName = "Helmet"),
-    r.d(t, {}, { mg: J, vd: q }));
+    r.d(t, {}, { mg: J, vd: W }));

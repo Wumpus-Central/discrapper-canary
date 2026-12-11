@@ -1,5 +1,5 @@
-var i = n(582128),
-    l = n(688810),
+var l = n(582128),
+    i = n(688810),
     r = n(74847),
     a = n(240620);
 n.d(
@@ -7,22 +7,22 @@ n.d(
     {},
     {
         A: function (e) {
-            let { analyticsLocations: t } = (0, l.Ay)();
+            let { analyticsLocations: t } = (0, i.Ay)();
             return {
-                onShareClick: i.useCallback(
+                onShareClick: l.useCallback(
                     async (n) => {
                         let {
-                            clips: i,
-                            onShareComplete: l,
+                            clips: l,
+                            onShareComplete: i,
                             messageReference: s,
                             povTargetInformation: o,
                             onShared: u,
                             keepModalsOpen: c,
                         } = n;
-                        if (0 === i.length) return;
+                        if (0 === l.length) return;
                         let d = (0, r.t)(e);
                         try {
-                            await (0, a.K)(i, {
+                            await (0, a.K)(l, {
                                 channelId: d ? e : void 0,
                                 analyticsLocations: t,
                                 messageReference: s,
@@ -32,7 +32,7 @@ n.d(
                             });
                         } catch (e) {
                         } finally {
-                            l?.();
+                            i?.();
                         }
                     },
                     [e, t],

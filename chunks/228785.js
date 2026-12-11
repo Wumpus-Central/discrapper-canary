@@ -76,7 +76,7 @@ let c = function (e, t) {
         }
         return String.fromCodePoint(...t);
     },
-    p = function (e) {
+    h = function (e) {
         let t = [],
             r = (e = u(e)).length,
             n = 128,
@@ -84,13 +84,13 @@ let c = function (e, t) {
             l = 72;
         for (let r of e) r < 128 && t.push(o(r));
         let f = t.length,
-            p = f;
-        for (f && t.push("-"); p < r;) {
+            h = f;
+        for (f && t.push("-"); h < r;) {
             let r = 0x7fffffff;
             for (let t of e) t >= n && t < r && (r = t);
-            let u = p + 1;
-            for (let h of (r - n > a((0x7fffffff - i) / u) && s("overflow"), (i += (r - n) * u), (n = r), e))
-                if ((h < n && ++i > 0x7fffffff && s("overflow"), h == n)) {
+            let u = h + 1;
+            for (let p of (r - n > a((0x7fffffff - i) / u) && s("overflow"), (i += (r - n) * u), (n = r), e))
+                if ((p < n && ++i > 0x7fffffff && s("overflow"), p == n)) {
                     let e = i;
                     for (let r = 36; ; r += 36) {
                         let n = r <= l ? 1 : r >= l + 26 ? 26 : r - l;
@@ -99,7 +99,7 @@ let c = function (e, t) {
                             s = 36 - n;
                         (t.push(o(c(n + (i % s), 0))), (e = a(i / s)));
                     }
-                    (t.push(o(c(e, 0))), (l = d(i, u, p == f)), (i = 0), ++p);
+                    (t.push(o(c(e, 0))), (l = d(i, u, h == f)), (i = 0), ++h);
                 }
             (++i, ++n);
         }
@@ -109,10 +109,10 @@ e.exports = {
     version: "2.1.0",
     ucs2: { decode: u, encode: (e) => String.fromCodePoint(...e) },
     decode: f,
-    encode: p,
+    encode: h,
     toASCII: function (e) {
         return l(e, function (e) {
-            return r.test(e) ? "xn--" + p(e) : e;
+            return r.test(e) ? "xn--" + h(e) : e;
         });
     },
     toUnicode: function (e) {

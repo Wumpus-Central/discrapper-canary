@@ -1,13 +1,13 @@
 var r = n(498059),
-    a = n(732350),
-    o = Object.prototype.propertyIsEnumerable,
-    i = Object.getOwnPropertySymbols;
-e.exports = i
+    i = n(732350),
+    a = Object.prototype.propertyIsEnumerable,
+    o = Object.getOwnPropertySymbols;
+e.exports = o
     ? function (e) {
           return null == e
               ? []
-              : r(i((e = Object(e))), function (t) {
-                    return o.call(e, t);
+              : r(o((e = Object(e))), function (t) {
+                    return a.call(e, t);
                 });
       }
-    : a;
+    : i;

@@ -1,105 +1,105 @@
-var r,
-    e = i(991690),
-    l = i(366430),
-    a = i(723702),
-    u = i(170148),
-    o = i(454292),
-    c = i(550151),
-    d = i(206589),
-    s = i(125017),
-    f = i(55730),
-    p = i(287613),
-    y = i(874546),
-    A = i(702631),
-    _ = i(652215),
-    S = (((r = {}).CAN_JOIN = "can_join"), (r.CANNOT_JOIN = "cannot_join"), (r.JOINED = "joined"), r);
-i.d(
-    n,
+var i,
+    r = n(991690),
+    a = n(366430),
+    s = n(723702),
+    l = n(170148),
+    o = n(454292),
+    d = n(550151),
+    c = n(206589),
+    u = n(125017),
+    _ = n(55730),
+    E = n(287613),
+    A = n(874546),
+    f = n(702631),
+    h = n(652215),
+    I = (((i = {}).CAN_JOIN = "can_join"), (i.CANNOT_JOIN = "cannot_join"), (i.JOINED = "joined"), i);
+n.d(
+    t,
     {},
     {
-        A: function (t) {
-            let n,
-                i,
+        A: function (e) {
+            let t,
+                n,
                 {
-                    user: r,
-                    activity: S,
-                    application: C,
-                    channelId: I,
+                    user: i,
+                    activity: I,
+                    application: p,
+                    channelId: m,
                     currentUser: g,
                     isContentGated: T,
-                    isEmbedded: m,
+                    isEmbedded: S,
                     ChannelStore: N,
-                    GuildStore: h,
-                    GuildMemberCountStore: E,
-                    RelationshipStore: P,
-                    SelectedChannelStore: U,
-                    VoiceStateStore: D,
-                    PermissionStore: Y,
-                    LocalActivityStore: O,
-                    SelfPresenceStore: j,
-                    EmbeddedActivitiesStore: v,
-                } = t;
+                    GuildStore: C,
+                    GuildMemberCountStore: O,
+                    RelationshipStore: R,
+                    SelectedChannelStore: y,
+                    VoiceStateStore: L,
+                    PermissionStore: b,
+                    LocalActivityStore: D,
+                    SelfPresenceStore: v,
+                    EmbeddedActivitiesStore: P,
+                } = e;
             if (
-                (!m && null != (n = (0, o.A)(O, j, S?.application_id)) && (0, d.w)(n, S)) ||
-                (m && null != (i = v.getCurrentEmbeddedActivity()) && i.applicationId === S?.application_id)
+                (!S && null != (t = (0, o.A)(D, v, I?.application_id)) && (0, c.w)(t, I)) ||
+                (S && null != (n = P.getCurrentEmbeddedActivity()) && n.applicationId === I?.application_id)
             )
                 return "joined";
             if (
-                null == r ||
-                (m &&
-                    null != C &&
-                    (0, l.It)(C).has(e.U.VOICE_CHANNEL) &&
-                    !(0, l.U4)(C) &&
-                    !(function (t, n, i, r, e) {
-                        let l = r.getVoiceStateForUser(t)?.channelId;
-                        if (null == l) return !1;
-                        let a = i.getChannel(l);
+                null == i ||
+                (S &&
+                    null != p &&
+                    (0, a.It)(p).has(r.U.VOICE_CHANNEL) &&
+                    !(0, a.U4)(p) &&
+                    !(function (e, t, n, i, r) {
+                        let a = i.getVoiceStateForUser(e)?.channelId;
+                        if (null == a) return !1;
+                        let s = n.getChannel(a);
                         return (
-                            null == a ||
-                            (a.type === _.rbe.GUILD_VOICE && a.application_id === n.id && e.can(_.xBc.CONNECT, a))
+                            null == s ||
+                            (s.type === h.rbe.GUILD_VOICE && s.application_id === t.id && r.can(h.xBc.CONNECT, s))
                         );
-                    })(r.id, C, N, D, Y))
+                    })(i.id, p, N, L, b))
             )
                 return "cannot_join";
-            if (m && null != I && !(0, l.VS)(C))
-                return (0, c.Ay)({
-                    userId: r.id,
-                    activity: S,
-                    channelId: I,
+            if (S && null != m && !(0, a.VS)(p))
+                return (0, d.Ay)({
+                    userId: i.id,
+                    activity: I,
+                    channelId: m,
                     currentUser: g,
-                    application: C,
+                    application: p,
                     isContentGated: T,
-                    isActivitiesEnabledForCurrentPlatform: (0, u.A)(),
+                    isActivitiesEnabledForCurrentPlatform: (0, l.A)(),
                     ChannelStore: N,
-                    VoiceStateStore: D,
-                    PermissionStore: Y,
-                    GuildStore: h,
-                }) === c.Gy.CAN_JOIN
+                    VoiceStateStore: L,
+                    PermissionStore: b,
+                    GuildStore: C,
+                }) === d.Gy.CAN_JOIN
                     ? "can_join"
                     : "cannot_join";
             if (
-                (m && null == I && !(0, f.A)(S, _.jUm.CONTEXTLESS) && !(0, l.VS)(C)) ||
-                (!m && (!(0, y.Ay)(S) || !(0, a.Ls)()))
+                (S && null == m && !(0, _.A)(I, h.jUm.CONTEXTLESS) && !(0, a.VS)(p)) ||
+                (!S && (!(0, A.Ay)(I) || !(0, s.Ls)()))
             )
                 return "cannot_join";
-            let b = (0, s._)(S);
-            if (!(0, p.A)(b) || (0, A.U)(b)) return "cannot_join";
-            if ((0, f.A)(S, _.jUm.PARTY_PRIVACY_FRIENDS) && P.isFriend(r.id)) return "can_join";
-            if ((0, f.A)(S, _.jUm.PARTY_PRIVACY_VOICE_CHANNEL)) {
-                let t = N.getChannel(U.getVoiceChannelId());
-                if (null == t || !D.isInChannel(t.id, r.id)) return "cannot_join";
-                switch (t.type) {
-                    case _.rbe.DM:
-                    case _.rbe.GROUP_DM:
+            let M = (0, u._)(I);
+            if (!(0, E.A)(M) || (0, f.U)(M)) return "cannot_join";
+            if ((0, _.A)(I, h.jUm.PARTY_PRIVACY_FRIENDS) && R.isFriend(i.id)) return "can_join";
+            if ((0, _.A)(I, h.jUm.PARTY_PRIVACY_VOICE_CHANNEL)) {
+                let e = N.getChannel(y.getVoiceChannelId());
+                if (null == e || !L.isInChannel(e.id, i.id)) return "cannot_join";
+                switch (e.type) {
+                    case h.rbe.DM:
+                    case h.rbe.GROUP_DM:
                         return "can_join";
                 }
-                let n = h.getGuild(t.getGuildId());
-                if (null == n || n.features.has(_.GuildFeatures.COMMUNITY)) return "cannot_join";
-                let i = E.getMemberCount(n.id);
-                if (null != i && i < 100) return "can_join";
+                let t = C.getGuild(e.getGuildId());
+                if (null == t || t.features.has(h.GuildFeatures.COMMUNITY)) return "cannot_join";
+                let n = O.getMemberCount(t.id);
+                if (null != n && n < 100) return "can_join";
             }
             return "cannot_join";
         },
-        o: S,
+        o: I,
     },
 );

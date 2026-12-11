@@ -28,9 +28,9 @@ n.d(
                     let e = u.A.getSubscriptionGroupListingsForGuildFetchState(t);
                     (f || e === u.e.NOT_FETCHED) && (E(!1), a.WA(t, { includeSoftDeleted: d, countryCode: C }));
                 }, [p, t, d, C, h, f]),
-                g = m === u.e.FETCHED && !f,
-                A = i.useMemo(() => ({ listingsLoaded: g, fetchGroupListingsForGuild: _ }), [g, _]);
-            return (0, l.jsx)(s.Provider, { value: A, children: n });
+                A = m === u.e.FETCHED && !f,
+                g = i.useMemo(() => ({ listingsLoaded: A, fetchGroupListingsForGuild: _ }), [A, _]);
+            return (0, l.jsx)(s.Provider, { value: g, children: n });
         },
         X: function (e) {
             let t = i.useContext(s);

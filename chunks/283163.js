@@ -1,1 +1,1 @@
-e.exports = a.p + "8260f720df5e3e06.wasm";
+e.exports = r.p + "8260f720df5e3e06.wasm";

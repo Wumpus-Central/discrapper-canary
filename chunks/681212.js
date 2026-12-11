@@ -18,51 +18,51 @@ function o(e, t) {
         c = window.getComputedStyle(t),
         d = window.getComputedStyle(e),
         f = document.scrollingElement || document.documentElement,
-        p = e === f,
-        h = e === f ? 0 : u.top,
+        h = e === f,
+        p = e === f ? 0 : u.top,
         m = e === f ? e.clientHeight : u.bottom,
         g = e === f ? 0 : u.left,
         y = e === f ? e.clientWidth : u.right,
         v = parseFloat(c.scrollMarginTop) || 0,
         b = parseFloat(c.scrollMarginBottom) || 0,
-        w = parseFloat(c.scrollMarginLeft) || 0,
-        _ = parseFloat(c.scrollMarginRight) || 0,
+        _ = parseFloat(c.scrollMarginLeft) || 0,
+        w = parseFloat(c.scrollMarginRight) || 0,
         E = parseFloat(d.scrollPaddingTop) || 0,
-        C = parseFloat(d.scrollPaddingBottom) || 0,
-        x = parseFloat(d.scrollPaddingLeft) || 0,
-        T = parseFloat(d.scrollPaddingRight) || 0,
-        S = parseFloat(d.borderTopWidth) || 0,
-        P = parseFloat(d.borderBottomWidth) || 0,
-        M = parseFloat(d.borderLeftWidth) || 0,
-        k = parseFloat(d.borderRightWidth) || 0,
-        A = l.top - v,
+        x = parseFloat(d.scrollPaddingBottom) || 0,
+        T = parseFloat(d.scrollPaddingLeft) || 0,
+        C = parseFloat(d.scrollPaddingRight) || 0,
+        P = parseFloat(d.borderTopWidth) || 0,
+        S = parseFloat(d.borderBottomWidth) || 0,
+        k = parseFloat(d.borderLeftWidth) || 0,
+        A = parseFloat(d.borderRightWidth) || 0,
+        M = l.top - v,
         R = l.bottom + b,
-        O = l.left - w,
-        I = l.right + _,
-        D = e === f ? 0 : M + k,
-        N = e === f ? 0 : S + P,
-        L = e === f ? 0 : e.offsetWidth - e.clientWidth - D,
-        F = e === f ? 0 : e.offsetHeight - e.clientHeight - N,
-        j = h + (p ? 0 : S) + E,
-        B = m - (p ? 0 : P) - C - F,
-        $ = g + (p ? 0 : M) + x,
-        U = y - (p ? 0 : k) - T;
-    ((0, a.un)() && (0, a.Tc)()) || "ltr" === d.direction ? (U -= L) : "rtl" === d.direction && ($ += L);
-    let W = A < j || R > B,
-        V = O < $ || I > U;
-    if (W && "start" === n) o += A - j;
-    else if (W && "center" === n) o += (A + R) / 2 - (j + B) / 2;
-    else if (W && "end" === n) o += R - B;
-    else if (W && "nearest" === n) {
-        let e = A - j,
-            t = R - B;
+        O = l.left - _,
+        I = l.right + w,
+        D = e === f ? 0 : k + A,
+        L = e === f ? 0 : P + S,
+        N = e === f ? 0 : e.offsetWidth - e.clientWidth - D,
+        F = e === f ? 0 : e.offsetHeight - e.clientHeight - L,
+        j = p + (h ? 0 : P) + E,
+        V = m - (h ? 0 : S) - x - F,
+        B = g + (h ? 0 : k) + T,
+        U = y - (h ? 0 : A) - C;
+    ((0, a.un)() && (0, a.Tc)()) || "ltr" === d.direction ? (U -= N) : "rtl" === d.direction && (B += N);
+    let $ = M < j || R > V,
+        W = O < B || I > U;
+    if ($ && "start" === n) o += M - j;
+    else if ($ && "center" === n) o += (M + R) / 2 - (j + V) / 2;
+    else if ($ && "end" === n) o += R - V;
+    else if ($ && "nearest" === n) {
+        let e = M - j,
+            t = R - V;
         o += Math.abs(e) <= Math.abs(t) ? e : t;
     }
-    if (V && "start" === i) s += O - $;
-    else if (V && "center" === i) s += (O + I) / 2 - ($ + U) / 2;
-    else if (V && "end" === i) s += I - U;
-    else if (V && "nearest" === i) {
-        let e = O - $,
+    if (W && "start" === i) s += O - B;
+    else if (W && "center" === i) s += (O + I) / 2 - (B + U) / 2;
+    else if (W && "end" === i) s += I - U;
+    else if (W && "nearest" === i) {
+        let e = O - B,
             t = I - U;
         s += Math.abs(e) <= Math.abs(t) ? e : t;
     }

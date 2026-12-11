@@ -1,35 +1,35 @@
-var l = n(477900);
+var i = n(477900);
 n(582128);
-var i = n(350835),
+var r = n(350835),
     a = n(855986),
-    r = n(55730),
-    s = n(663249),
+    s = n(55730),
+    l = n(663249),
     o = n(961272),
-    u = n(587895),
+    d = n(587895),
     c = n(172710),
-    d = n(616356),
-    m = n(734057),
-    A = n(71393),
-    p = n(977997),
-    h = n(821589),
-    f = n(652215),
-    g = n(349789);
-function x(e) {
-    let { type: t, source: n, activity: i, applicationStream: a, user: r, guildId: s, channelId: u, onAction: c } = e;
-    return (0, l.jsx)(o.A, {
-        className: (0, h.t)(g, "actions", t),
+    u = n(616356),
+    _ = n(734057),
+    E = n(71393),
+    A = n(977997),
+    f = n(821589),
+    h = n(652215),
+    I = n(349789);
+function p(e) {
+    let { type: t, source: n, activity: r, applicationStream: a, user: s, guildId: l, channelId: d, onAction: c } = e;
+    return (0, i.jsx)(o.A, {
+        className: (0, f.t)(I, "actions", t),
         type: t,
         source: n,
-        activity: i,
+        activity: r,
         applicationStream: a,
-        user: r,
-        guildId: s,
+        user: s,
+        guildId: l,
         buttonVariant: "primary",
-        channelId: u,
+        channelId: d,
         onAction: c,
     });
 }
-let I = s.A.Types;
+let m = l.A.Types;
 n.d(
     t,
     {},
@@ -39,46 +39,46 @@ n.d(
                     activity: t,
                     user: n,
                     useStoreStream: o = !0,
-                    showActions: h = !0,
-                    hideHeader: g = !1,
-                    showChannelDetails: I = !1,
-                    ...v
+                    showActions: f = !0,
+                    hideHeader: I = !1,
+                    showChannelDetails: m = !1,
+                    ...g
                 } = e,
-                T = (0, a.bG)([p.A, m.A], () => m.A.getChannel(p.A.getVoiceStateForUser(n.id)?.channelId)),
-                S = (0, a.bG)([d.A], () => (o ? d.A.getAnyStreamForUser(n.id) : null)),
-                y = (0, a.bG)([A.A, p.A, m.A], () =>
-                    (0, r.A)(t, f.jUm.EMBEDDED)
-                        ? A.A.getGuild(
-                              m.A.getChannel(p.A.getVoiceStateForSession(n.id, t?.session_id)?.channelId)?.getGuildId(),
+                T = (0, a.bG)([A.A, _.A], () => _.A.getChannel(A.A.getVoiceStateForUser(n.id)?.channelId)),
+                S = (0, a.bG)([u.A], () => (o ? u.A.getAnyStreamForUser(n.id) : null)),
+                N = (0, a.bG)([E.A, A.A, _.A], () =>
+                    (0, s.A)(t, h.jUm.EMBEDDED)
+                        ? E.A.getGuild(
+                              _.A.getChannel(A.A.getVoiceStateForSession(n.id, t?.session_id)?.channelId)?.getGuildId(),
                           )
                         : null,
                 ),
-                N = (0, a.bG)([A.A], () => (null != S ? A.A.getGuild(S.guildId) : null)),
-                E = (0, a.bG)([u.A], () => {
+                C = (0, a.bG)([E.A], () => (null != S ? E.A.getGuild(S.guildId) : null)),
+                O = (0, a.bG)([d.A], () => {
                     if (null != t)
-                        if (null != t.application_id) return u.A.getApplication(t.application_id);
-                        else return u.A.getApplicationByName(t.name);
+                        if (null != t.application_id) return d.A.getApplication(t.application_id);
+                        else return d.A.getApplicationByName(t.name);
                     return null;
                 });
-            return t?.type === i.$.HANG_STATUS
+            return t?.type === r.$.HANG_STATUS
                 ? null
-                : (0, l.jsx)(s.A, {
-                      ...v,
+                : (0, i.jsx)(l.A, {
+                      ...g,
                       activity: t,
                       user: n,
-                      application: E,
-                      hideHeader: g,
-                      activityGuild: y ?? N,
-                      showChannelDetails: I,
-                      channel: I ? T : void 0,
-                      renderActions: h
-                          ? () => (0, l.jsx)(x, { ...v, applicationStream: S, activity: t, user: n })
+                      application: O,
+                      hideHeader: I,
+                      activityGuild: N ?? C,
+                      showChannelDetails: m,
+                      channel: m ? T : void 0,
+                      renderActions: f
+                          ? () => (0, i.jsx)(p, { ...g, applicationStream: S, activity: t, user: n })
                           : null,
                       onOpenSpotifyTrack: c.Mp,
                       onOpenSpotifyArtist: c.mN,
                       onOpenSpotifyAlbum: c.QX,
                   });
         },
-        M: I,
+        M: m,
     },
 );

@@ -1,140 +1,140 @@
-(a(323874), a(14289), a(35956), a(323889));
-var i = a(620632),
-    d = a(73153),
-    r = a(181658),
-    _ = a(157695);
-a(314329);
-var n = a(196979);
-a(107195);
-var s = a(881615),
-    l = a(903063),
-    c = a(626584);
-a(544180);
-var o = a(927813),
-    E = a(265704),
-    S = a(122760),
-    u = a(506988),
-    h = a(479442),
-    p = a(881609),
-    T = a(710969),
-    A = a(577090),
-    y = a(652215);
-let C = 15 * o.A.Millis.SECOND,
-    f = new c.A("BountyActionCreators");
-a.d(
+(n(323874), n(14289), n(35956), n(323889));
+var i = n(620632),
+    r = n(73153),
+    a = n(181658),
+    s = n(157695);
+n(314329);
+var l = n(196979);
+n(107195);
+var o = n(881615),
+    d = n(903063),
+    c = n(626584);
+n(544180);
+var u = n(927813),
+    _ = n(265704),
+    E = n(122760),
+    A = n(506988),
+    f = n(479442),
+    h = n(881609),
+    I = n(710969),
+    p = n(577090),
+    m = n(652215);
+let g = 15 * u.A.Millis.SECOND,
+    T = new c.A("BountyActionCreators");
+n.d(
     t,
     {},
     {
         Hq: async function (e, t) {
-            if (!E.A.isClaimingBountyReward(e)) {
-                d.h.dispatch({ type: "BOUNTIES_CLAIM_REWARD_BEGIN", bountyId: e });
+            if (!_.A.isClaimingBountyReward(e)) {
+                r.h.dispatch({ type: "BOUNTIES_CLAIM_REWARD_BEGIN", bountyId: e });
                 try {
-                    let a = await (0, l.Ht)(),
-                        r = (0, s.sN)(),
-                        _ = (0, T.L4)(t, e),
-                        n = (0, T.Gp)(t, void 0, e);
+                    let n = await (0, d.Ht)(),
+                        a = (0, o.sN)(),
+                        s = (0, I.L4)(t, e),
+                        l = (0, I.Gp)(t, void 0, e);
                     (await i.Bo.post({
-                        url: y.Rsh.QUESTS_CREATIVES_CLAIM_REWARD(e),
+                        url: m.Rsh.QUESTS_CREATIVES_CLAIM_REWARD(e),
                         body: {
-                            decision_metadata_sealed: null != _ ? _ : null,
-                            traffic_metadata_sealed: null != n ? n : null,
-                            client_ad_session_id: r.uuid,
-                            client_heartbeat_session_id: a?.uuid,
+                            decision_metadata_sealed: null != s ? s : null,
+                            traffic_metadata_sealed: null != l ? l : null,
+                            client_ad_session_id: a.uuid,
+                            client_heartbeat_session_id: n?.uuid,
                         },
                         rejectWithError: !1,
                     }),
-                        d.h.dispatch({ type: "BOUNTIES_CLAIM_REWARD_SUCCESS", bountyId: e }));
-                } catch (a) {
-                    let t = new r.A(a);
-                    throw (d.h.dispatch({ type: "BOUNTIES_CLAIM_REWARD_FAILURE", bountyId: e, error: t }), t);
+                        r.h.dispatch({ type: "BOUNTIES_CLAIM_REWARD_SUCCESS", bountyId: e }));
+                } catch (n) {
+                    let t = new a.A(n);
+                    throw (r.h.dispatch({ type: "BOUNTIES_CLAIM_REWARD_FAILURE", bountyId: e, error: t }), t);
                 }
             }
         },
         Xo: async function (e, t) {
-            let a,
-                { adCreativeId: _, adCreativeType: n } = e;
-            if (!(0, T.vy)(t) || S.A.isDismissingContent(_)) return;
-            d.h.dispatch({ type: "AD_CONTENT_DISMISS_BEGIN", adCreativeType: n, adCreativeId: _ });
-            let s = !1;
+            let n,
+                { adCreativeId: s, adCreativeType: l } = e;
+            if (!(0, I.vy)(t) || E.A.isDismissingContent(s)) return;
+            r.h.dispatch({ type: "AD_CONTENT_DISMISS_BEGIN", adCreativeType: l, adCreativeId: s });
+            let o = !1;
             try {
-                let e = (0, T.L4)(t, _),
-                    r = (0, T.Gp)(t, void 0, _),
-                    l = (0, T.HN)(t),
+                let e = (0, I.L4)(t, s),
+                    a = (0, I.Gp)(t, void 0, s),
+                    d = (0, I.HN)(t),
                     c = {
                         decision_metadata_sealed: null != e ? e : null,
-                        traffic_metadata_sealed: null != r ? r : null,
-                        placement: null != l ? l : null,
-                        ad_creative_type: n,
+                        traffic_metadata_sealed: null != a ? a : null,
+                        placement: null != d ? d : null,
+                        ad_creative_type: l,
                     };
-                a = { decisionData: {}, metadataSealed: null, trafficMetadataSealed: null };
+                n = { decisionData: {}, metadataSealed: null, trafficMetadataSealed: null };
                 try {
-                    let e = (0, T.Kc)(_, t);
-                    ((a.decisionData = { ...e }),
-                        e !== A.K3 &&
-                            ((a.metadataSealed = c.decision_metadata_sealed),
-                            (a.trafficMetadataSealed = c.traffic_metadata_sealed)));
+                    let e = (0, I.Kc)(s, t);
+                    ((n.decisionData = { ...e }),
+                        e !== p.K3 &&
+                            ((n.metadataSealed = c.decision_metadata_sealed),
+                            (n.trafficMetadataSealed = c.traffic_metadata_sealed)));
                 } catch {}
-                (await i.Bo.post({ url: y.Rsh.QUESTS_CREATIVES_DISMISS(_), body: c, rejectWithError: !1 }),
-                    (s = !0),
-                    d.h.dispatch({ type: "AD_CONTENT_DISMISS_SUCCESS", adCreativeId: _ }));
+                (await i.Bo.post({ url: m.Rsh.QUESTS_CREATIVES_DISMISS(s), body: c, rejectWithError: !1 }),
+                    (o = !0),
+                    r.h.dispatch({ type: "AD_CONTENT_DISMISS_SUCCESS", adCreativeId: s }));
             } catch (i) {
-                let e = new r.A(i);
-                if ((d.h.dispatch({ type: "AD_CONTENT_DISMISS_FAILURE", adCreativeId: _, error: e }), !s && null != a))
+                let e = new a.A(i);
+                if ((r.h.dispatch({ type: "AD_CONTENT_DISMISS_FAILURE", adCreativeId: s, error: e }), !o && null != n))
                     try {
-                        (0, p.j)(_, n, t, a)(e);
+                        (0, h.j)(s, l, t, n)(e);
                     } catch {
                         try {
-                            f.error("Failed to dismiss ad content", e, { ad_content_id: _, content_id: t });
+                            T.error("Failed to dismiss ad content", e, { ad_content_id: s, content_id: t });
                         } catch {}
                     }
             }
         },
         hh: async function (e, t) {
-            let a = Date.now() + C;
-            for (; _.A.isFetchingAdToDeliverByPlacement(t) && Date.now() < a;)
+            let n = Date.now() + g;
+            for (; s.A.isFetchingAdToDeliverByPlacement(t) && Date.now() < n;)
                 await new Promise((e) => {
                     let i = !1,
-                        d = setTimeout(() => {
+                        r = setTimeout(() => {
                             ((i = !0), e());
-                        }, a - Date.now());
-                    _.A.addConditionalChangeListener(
-                        () => !i && (!!_.A.isFetchingAdToDeliverByPlacement(t) || (clearTimeout(d), e(), !1)),
+                        }, n - Date.now());
+                    s.A.addConditionalChangeListener(
+                        () => !i && (!!s.A.isFetchingAdToDeliverByPlacement(t) || (clearTimeout(r), e(), !1)),
                     );
                 });
-            if (t === u.p9.DESKTOP_ACCOUNT_PANEL_AREA && !h.w.getConfig({ location: A.rE.BOUNTY_PREVIEW_LINK }).enabled)
+            if (t === A.p9.DESKTOP_ACCOUNT_PANEL_AREA && !f.w.getConfig({ location: p.rE.BOUNTY_PREVIEW_LINK }).enabled)
                 return null;
-            let s = Date.now();
-            d.h.dispatch({ type: "QUESTS_FETCH_QUEST_TO_DELIVER_BEGIN", placement: t });
+            let o = Date.now();
+            r.h.dispatch({ type: "QUESTS_FETCH_QUEST_TO_DELIVER_BEGIN", placement: t });
             try {
-                let a = new URLSearchParams([
+                let n = new URLSearchParams([
                         ["ad_creative_ids", e],
                         ["placement", String(t)],
                     ]),
-                    _ = await i.Bo.get({
-                        url: `${y.Rsh.QUESTS_CREATIVE_PREVIEW}?${a.toString()}`,
+                    s = await i.Bo.get({
+                        url: `${m.Rsh.QUESTS_CREATIVE_PREVIEW}?${n.toString()}`,
                         rejectWithError: !1,
                     }),
-                    l = _.body,
-                    c = l.decisions?.[0] ?? null,
-                    o = c?.creative ?? null,
-                    E = (0, n.Y)(o);
-                if (null == E)
+                    d = s.body,
+                    c = d.decisions?.[0] ?? null,
+                    u = c?.creative ?? null,
+                    _ = (0, l.Y)(u);
+                if (null == _)
                     return (
-                        f.error("Creative preview returned no renderable creative", {
+                        T.error("Creative preview returned no renderable creative", {
                             adCreativeId: e,
-                            creativeType: o?.creative_type,
+                            creativeType: u?.creative_type,
                         }),
-                        d.h.dispatch({
+                        r.h.dispatch({
                             type: "QUESTS_FETCH_QUEST_TO_DELIVER_FAILURE",
                             placement: t,
-                            error: new r.A({ status: _.status, body: _.body }),
+                            error: new a.A({ status: s.status, body: s.body }),
                         }),
                         null
                     );
                 return (
-                    d.h.dispatch({
+                    r.h.dispatch({
                         type: "QUESTS_FETCH_QUEST_TO_DELIVER_SUCCESS",
-                        creative: E,
+                        creative: _,
                         adDecisionData: {
                             ad_id: c?.ad_identifiers?.ad_id,
                             adset_id: c?.ad_identifiers?.adset_id,
@@ -142,7 +142,7 @@ a.d(
                             campaign_id: c?.ad_identifiers?.campaign_id,
                             creative_id: c?.ad_identifiers?.creative_id,
                             creative_type: c?.ad_identifiers?.creative_type,
-                            decision_id: l.request_id,
+                            decision_id: d.request_id,
                             is_targeted: c?.ad_identifiers != null,
                         },
                         adContext: c?.ad_context,
@@ -151,18 +151,18 @@ a.d(
                         provenanceMetadataSealed: c?.provenance_metadata_sealed,
                         responseTtlSeconds: 300,
                         placement: t,
-                        fetchedAt: s,
+                        fetchedAt: o,
                     }),
-                    E
+                    _
                 );
-            } catch (a) {
+            } catch (n) {
                 return (
-                    f.error("Failed to fetch dock creative preview for adCreativeId", {
-                        error: a,
+                    T.error("Failed to fetch dock creative preview for adCreativeId", {
+                        error: n,
                         adCreativeId: e,
-                        status: a?.status,
+                        status: n?.status,
                     }),
-                    d.h.dispatch({ type: "QUESTS_FETCH_QUEST_TO_DELIVER_FAILURE", placement: t, error: new r.A(a) }),
+                    r.h.dispatch({ type: "QUESTS_FETCH_QUEST_TO_DELIVER_FAILURE", placement: t, error: new a.A(n) }),
                     null
                 );
             }

@@ -1,30 +1,30 @@
-var l = n(582128),
-    i = n(855986),
+var i = n(582128),
+    r = n(855986),
     a = n(49491),
-    r = n(311043),
-    s = n(454908),
+    s = n(311043),
+    l = n(454908),
     o = n(287809),
-    u = n(240248),
+    d = n(240248),
     c = n(827669),
-    d = n(146587);
+    u = n(146587);
 n.d(
     t,
     {},
     {
         G: function (e) {
-            let t = l.useMemo(() => (0, c.EZ)(e ?? ""), [e]);
+            let t = i.useMemo(() => (0, c.EZ)(e ?? ""), [e]);
             return (
-                (0, s.x)(t),
-                (0, i.bG)(
-                    [r.A, o.default],
+                (0, l.x)(t),
+                (0, r.bG)(
+                    [s.A, o.default],
                     () => {
-                        if ((0, u.uJ)(e) || 0 === t.length) return e;
+                        if ((0, d.uJ)(e) || 0 === t.length) return e;
                         let n = o.default.getCurrentUser()?.nsfwAllowed;
                         return e.replace(c.Dx, (e, t) => {
-                            let l = r.A.getGame(t);
-                            return (0, a.b)(l, n)
-                                ? d.intl.string(d.t["11pdXZ"])
-                                : (l?.name ?? d.intl.string(d.t["11pdXZ"]));
+                            let i = s.A.getGame(t);
+                            return (0, a.b)(i, n)
+                                ? u.intl.string(u.t["11pdXZ"])
+                                : (i?.name ?? u.intl.string(u.t["11pdXZ"]));
                         });
                     },
                     [e, t],

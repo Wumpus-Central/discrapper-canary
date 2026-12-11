@@ -230,7 +230,7 @@ function Q(e) {
     let { applicationId: t, channelId: n } = e;
     M.delete(P(n, t));
 }
-class J extends r.Ay.PersistedStore {
+class Z extends r.Ay.PersistedStore {
     static displayName = "EmbeddedActivitiesStore";
     static persistKey = "EmbeddedActivities";
     initialize(e) {
@@ -382,7 +382,7 @@ class J extends r.Ay.PersistedStore {
         return W;
     }
 }
-let Z = new J(a.h, {
+let J = new Z(a.h, {
     ACTIVITY_LAYOUT_MODE_UPDATE: function (e) {
         let { applicationId: t, layoutMode: n } = e;
         B.set(t, n);
@@ -392,7 +392,7 @@ let Z = new J(a.h, {
         (D.clear(), b.clear(), v.clear(), t.forEach((e) => X(e)));
         let n = o.default.getId();
         for (let e of Array.from(L.values()))
-            Z.getEmbeddedActivitiesForLocationIncludingHidden(e.location).some(
+            J.getEmbeddedActivitiesForLocationIncludingHidden(e.location).some(
                 (t) => t.applicationId === e.applicationId && t.launchId === e.launchId && t.userIds.has(n),
             ) || q(e);
     },
@@ -544,4 +544,4 @@ let Z = new J(a.h, {
         t === N.MLl.ACTIVITY_POPOUT && (H = S.Gd.PIP);
     },
 });
-n.d(t, {}, { Am: O, Ay: Z });
+n.d(t, {}, { Am: O, Ay: J });

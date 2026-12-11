@@ -12,7 +12,7 @@ r.d(
             let { onMoveStart: t, onMove: r, onMoveEnd: u } = e,
                 c = (0, l.useRef)({ didMove: !1, lastPosition: null, id: null }),
                 { addGlobalListener: d, removeGlobalListener: f } = (0, s.A)(),
-                p = (0, l.useCallback)(
+                h = (0, l.useCallback)(
                     (e, n, i, a) => {
                         (0 !== i || 0 !== a) &&
                             (c.current.didMove ||
@@ -38,7 +38,7 @@ r.d(
                     },
                     [t, r, c],
                 ),
-                h = (0, o.J)(p),
+                p = (0, o.J)(h),
                 m = (0, l.useCallback)(
                     (e, t) => {
                         ((0, n.E)(),
@@ -65,7 +65,7 @@ r.d(
                         let r = (e) => {
                                 if (e.pointerId === c.current.id) {
                                     let t = e.pointerType || "mouse";
-                                    (h(
+                                    (p(
                                         e,
                                         t,
                                         e.pageX - (c.current.lastPosition?.pageX ?? 0),
@@ -97,7 +97,7 @@ r.d(
                         };
                     }
                     let r = (e, r, n) => {
-                        (t(), h(e, "keyboard", r, n), g(e, "keyboard"));
+                        (t(), p(e, "keyboard", r, n), g(e, "keyboard"));
                     };
                     return (
                         (e.onKeyDown = (e) => {

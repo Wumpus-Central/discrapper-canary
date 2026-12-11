@@ -1,80 +1,80 @@
-var A = I(855986),
-    n = I(451988),
-    i = I(73153),
-    l = I(491009),
-    r = I(894768),
-    a = I(652215);
-let L = {},
-    u = {};
-function c(t, e, I) {
-    null != u[t] && u[t].stop();
-    let A = new n.Ep();
-    (A.start(I, () => i.h.dispatch({ type: "ACTIVITY_LAUNCH_FAIL", applicationId: t, activityType: e })), (u[t] = A));
+var i = n(855986),
+    r = n(451988),
+    a = n(73153),
+    s = n(491009),
+    l = n(894768),
+    o = n(652215);
+let d = {},
+    c = {};
+function u(e, t, n) {
+    null != c[e] && c[e].stop();
+    let i = new r.Ep();
+    (i.start(n, () => a.h.dispatch({ type: "ACTIVITY_LAUNCH_FAIL", applicationId: e, activityType: t })), (c[e] = i));
 }
-function p(t, e, I) {
-    let { applicationId: A, remotePartyId: n } = I;
-    if (t === a.eAD.COMPLETE) {
-        (delete L[A]?.[e], null != u[A] && (u[A].stop(), delete u[A]));
+function _(e, t, n) {
+    let { applicationId: i, remotePartyId: r } = n;
+    if (e === o.eAD.COMPLETE) {
+        (delete d[i]?.[t], null != c[i] && (c[i].stop(), delete c[i]));
         return;
     }
-    let i = L[A] ?? {};
-    ((i[e] = { state: t, remotePartyId: n }),
-        (L[A] = i),
-        __OVERLAY__ || t !== a.eAD.FAILED ? t === a.eAD.LOADING && c(A, e, null != n ? 15e3 : 12e4) : c(A, e, 12e4));
+    let a = d[i] ?? {};
+    ((a[t] = { state: e, remotePartyId: r }),
+        (d[i] = a),
+        __OVERLAY__ || e !== o.eAD.FAILED ? e === o.eAD.LOADING && u(i, t, null != r ? 15e3 : 12e4) : u(i, t, 12e4));
 }
-function O(t) {
-    return ("ACTIVITY_JOIN" !== t.type || null == t.parentApplicationId) && p(a.eAD.COMPLETE, a.xL.JOIN, t);
+function E(e) {
+    return ("ACTIVITY_JOIN" !== e.type || null == e.parentApplicationId) && _(o.eAD.COMPLETE, o.xL.JOIN, e);
 }
-function T() {
-    let t = Object.entries(L)
-            .map((t) => {
-                let [e, I] = t;
-                return { applicationId: e, remotePartyId: I[a.xL.JOIN]?.remotePartyId };
+function A() {
+    let e = Object.entries(d)
+            .map((e) => {
+                let [t, n] = e;
+                return { applicationId: t, remotePartyId: n[o.xL.JOIN]?.remotePartyId };
             })
-            .filter((t) => {
-                let { remotePartyId: e } = t;
-                return null != e;
+            .filter((e) => {
+                let { remotePartyId: t } = e;
+                return null != t;
             }),
-        e = !1;
+        t = !1;
     return (
-        t.forEach((t) => {
-            let { applicationId: I, remotePartyId: A } = t,
-                n = l.A.getApplicationActivity(I),
-                i = r.A.getApplicationActivity(I);
-            (n?.party?.id === A || i?.party?.id === A) &&
-                (p(a.eAD.COMPLETE, a.xL.JOIN, { applicationId: I, remotePartyId: A }), (e = !0));
+        e.forEach((e) => {
+            let { applicationId: n, remotePartyId: i } = e,
+                r = s.A.getApplicationActivity(n),
+                a = l.A.getApplicationActivity(n);
+            (r?.party?.id === i || a?.party?.id === i) &&
+                (_(o.eAD.COMPLETE, o.xL.JOIN, { applicationId: n, remotePartyId: i }), (t = !0));
         }),
-        e
+        t
     );
 }
-class E extends A.Ay.Store {
+class f extends i.Ay.Store {
     static displayName = "ActivityLauncherStore";
     initialize() {
-        this.syncWith([l.A, r.A], T);
+        this.syncWith([s.A, l.A], A);
     }
-    getState(t, e) {
-        let I = L[t];
-        return I?.[e]?.state;
+    getState(e, t) {
+        let n = d[e];
+        return n?.[t]?.state;
     }
     getStates() {
-        return L;
+        return d;
     }
 }
-let _ = new E(i.h, {
-    OVERLAY_INITIALIZE: function (t) {
-        let { activityLauncherStates: e } = t;
-        L = { ...e };
+let h = new f(a.h, {
+    OVERLAY_INITIALIZE: function (e) {
+        let { activityLauncherStates: t } = e;
+        d = { ...t };
     },
-    ACTIVITY_JOIN_LOADING: (t) => p(a.eAD.LOADING, a.xL.JOIN, t),
-    ACTIVITY_JOIN_NAVIGATION_COMPLETE: (t) => p(a.eAD.COMPLETE, a.xL.JOIN, t),
-    ACTIVITY_JOIN_FAILED: (t) => p(a.eAD.FAILED, a.xL.JOIN, t),
-    ACTIVITY_JOIN: O,
-    EMBEDDED_ACTIVITY_CLOSE: O,
-    ACTIVITY_LAUNCH_FAIL: function (t) {
-        let { applicationId: e, activityType: I } = t,
-            A = L[e];
-        if (null == A) return !1;
-        delete A[I];
+    ACTIVITY_JOIN_LOADING: (e) => _(o.eAD.LOADING, o.xL.JOIN, e),
+    ACTIVITY_JOIN_NAVIGATION_COMPLETE: (e) => _(o.eAD.COMPLETE, o.xL.JOIN, e),
+    ACTIVITY_JOIN_FAILED: (e) => _(o.eAD.FAILED, o.xL.JOIN, e),
+    ACTIVITY_JOIN: E,
+    EMBEDDED_ACTIVITY_CLOSE: E,
+    ACTIVITY_LAUNCH_FAIL: function (e) {
+        let { applicationId: t, activityType: n } = e,
+            i = d[t];
+        if (null == i) return !1;
+        delete i[n];
     },
 });
-I.d(e, {}, { A: _ });
+n.d(t, {}, { A: h });

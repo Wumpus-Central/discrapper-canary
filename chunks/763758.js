@@ -1,11 +1,11 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    r = n(582128),
     a = n(28863);
-class r extends i.PureComponent {
+class s extends r.PureComponent {
     render() {
         let { text: e, lastItem: t, className: n } = this.props;
-        return (0, l.jsxs)("span", {
-            children: [(0, l.jsx)(a.Anchor, { className: n, onClick: this.handleClick, children: e }), t ? "" : ", "],
+        return (0, i.jsxs)("span", {
+            children: [(0, i.jsx)(a.Anchor, { className: n, onClick: this.handleClick, children: e }), t ? "" : ", "],
         });
     }
     handleClick = () => {
@@ -13,14 +13,14 @@ class r extends i.PureComponent {
         e?.(t);
     };
 }
-class s extends i.PureComponent {
+class l extends r.PureComponent {
     render() {
         let e = this.props.artists.split("; ");
         if (!this.props.canOpen) return e.join(", ");
         let t = e.length - 1;
         return e.map((e, n) =>
-            (0, l.jsx)(
-                r,
+            (0, i.jsx)(
+                s,
                 {
                     text: e,
                     index: n,
@@ -37,4 +37,4 @@ class s extends i.PureComponent {
         t?.(e);
     };
 }
-n.d(t, {}, { A: s });
+n.d(t, {}, { A: l });

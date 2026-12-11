@@ -13,8 +13,8 @@ var l = n(503698),
     g = n(915089),
     p = n(50398),
     A = n(724609),
-    x = n(411342),
-    f = n(146587),
+    f = n(411342),
+    x = n(146587),
     I = n(442182);
 function E(e) {
     let { hidePurchaseToUnlockBadge: t, showDraftBadge: n, className: l, children: o } = e;
@@ -36,7 +36,7 @@ function E(e) {
                             variant: "body-sm/normal",
                             color: "text-overlay-light",
                             className: I.__invalid_unlockText,
-                            children: f.intl.string(f.t.YmIiSe),
+                            children: x.intl.string(x.t.YmIiSe),
                         }),
                     ],
                 }),
@@ -51,7 +51,7 @@ function v(e) {
                 (0, i.jsx)(a.E, {
                     variant: n,
                     color: null != t ? "text-link" : "interactive-text-hover",
-                    children: f.intl.string(f.t["5fmYjW"]),
+                    children: x.intl.string(x.t["5fmYjW"]),
                 }),
                 (0, i.jsx)(o.ArrowSmallRightIcon, { size: "xs", color: "currentColor", className: I.D6 }),
             ],
@@ -127,7 +127,7 @@ n.d(
                                             : (0, i.jsxs)(i.Fragment, {
                                                   children: [
                                                       (0, i.jsx)(m.h, { size: 16 }),
-                                                      (0, i.jsx)(x.A, { role: o }),
+                                                      (0, i.jsx)(f.A, { role: o }),
                                                   ],
                                               }),
                                     ],
@@ -142,7 +142,7 @@ n.d(
                                     variant: "body-md/medium",
                                     color: "interactive-text-active",
                                     className: I.__invalid_productPrice,
-                                    children: r ?? f.intl.string(f.t["4uLhAp"]),
+                                    children: r ?? x.intl.string(x.t["4uLhAp"]),
                                 }),
                                 (0, i.jsx)(a.E, {
                                     variant: "footnote/normal",
@@ -167,7 +167,7 @@ n.d(
                       style: { width: S, height: k },
                       children: (0, i.jsx)(h.s, {
                           tag: "article",
-                          "aria-label": f.intl.formatToPlainString(f.t["e+TmJa"], { productName: n }),
+                          "aria-label": x.intl.formatToPlainString(x.t["e+TmJa"], { productName: n }),
                           className: s()(I.Um, y ? I.sG : I.Wi, I.GA),
                           onClick: j,
                           children: O,

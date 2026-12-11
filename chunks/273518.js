@@ -1,7 +1,7 @@
 n.r(t);
 var r = n(618027);
-function a(e) {
-    return (a =
+function i(e) {
+    return (i =
         "function" == typeof Symbol && "symbol" == typeof Symbol.iterator
             ? function (e) {
                   return typeof e;
@@ -19,7 +19,7 @@ n.d(
         default: function (e) {
             return (
                 (0, r.A)(1, arguments),
-                e instanceof Date || ("object" === a(e) && "[object Date]" === Object.prototype.toString.call(e))
+                e instanceof Date || ("object" === i(e) && "[object Date]" === Object.prototype.toString.call(e))
             );
         },
     },

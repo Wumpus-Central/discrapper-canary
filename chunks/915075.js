@@ -86,14 +86,14 @@ function O(e) {
     let X = !U && (O || !0 === t.retained),
         q = (0, h.HC)(k, window.innerWidth, window.innerHeight),
         Q = y ? { ...q, minWidth: Math.min(q.maxWidth, 200 * k) } : q,
-        J = (0, h.ce)(w.size, Q),
-        Z = Math.max(48, t.layout?.height ?? 48),
+        Z = (0, h.ce)(w.size, Q),
+        J = Math.max(48, t.layout?.height ?? 48),
         ee = r.useMemo(
             () =>
                 X && !M.active
-                    ? { width: null != V && V > 0 ? V : J, height: null != H && H > 0 ? H : P ? Z : J / k }
+                    ? { width: null != V && V > 0 ? V : Z, height: null != H && H > 0 ? H : P ? J : Z / k }
                     : null,
-            [X, M.active, V, H, J, P, Z, k],
+            [X, M.active, V, H, Z, P, J, k],
         ),
         et = r.useRef(!1);
     function en(e, t) {
@@ -119,9 +119,9 @@ function O(e) {
                     floating: X,
                     frozen: M.frozen,
                     position: x,
-                    width: J,
+                    width: Z,
                     aspectRatio: P ? void 0 : k,
-                    fixedHeight: P ? Z : void 0,
+                    fixedHeight: P ? J : void 0,
                     sizeBounds: Q,
                     mountRef: B,
                 }),

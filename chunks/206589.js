@@ -1,9 +1,9 @@
-i.d(
-    n,
+n.d(
+    t,
     {},
     {
-        w: function (t, n) {
-            return n?.party?.id != null && t?.party?.id != null && t.party.id === n.party.id;
+        w: function (e, t) {
+            return t?.party?.id != null && e?.party?.id != null && e.party.id === t.party.id;
         },
     },
 );

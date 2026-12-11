@@ -1,4 +1,4 @@
-p.exports = {
+e.exports = {
     Io: "pill_nFH31_",
     qS: "badge_nFH31_",
     as: "large_nFH31_",

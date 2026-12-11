@@ -13,8 +13,8 @@ var i = n(477900),
     g = n(354287),
     p = n(112150),
     A = n(616356),
-    x = n(495867),
-    f = n(486020),
+    f = n(495867),
+    x = n(486020),
     I = n(723702),
     E = n(485045),
     v = n(762644),
@@ -25,10 +25,10 @@ var i = n(477900),
 function y(e) {
     let { currentUserId: t, message: l, application: s, channel: a, analyticsLocations: o, onView: y } = e,
         { staticBannerSrc: b, videoBannerSrc: T, bannerAspectRatio: S } = (0, p.f)(s),
-        k = f.Ay.getApplicationIconURL({ id: s.id, icon: s.icon }),
+        k = x.Ay.getApplicationIconURL({ id: s.id, icon: s.icon }),
         R = (0, C.i)(s),
         L = (0, r.bG)([A.A], () => A.A.getCurrentUserActiveStream()),
-        M = (0, r.bG)([x.A], () => x.A.getChannelId()),
+        M = (0, r.bG)([f.A], () => f.A.getChannelId()),
         P = (0, v.A)(l.id),
         O = (0, i.jsx)(i.Fragment, { children: (0, c.uk)(l, a, t) }),
         { analyticsLocations: D } = (0, m.Ay)(o, u.A.REQUEST_TO_STREAM_INVITE_EMBED),
@@ -120,12 +120,12 @@ var b = n(666176),
     H = n(574660),
     V = n(409626),
     F = n(692969),
-    Y = n(928550),
-    z = n(913659),
+    z = n(928550),
+    Y = n(913659),
     K = n(659051),
     W = n(359549),
-    J = n(835517),
-    Z = n(73153),
+    Z = n(835517),
+    J = n(73153),
     X = n(635377);
 let q = new (n.n(X)())({ max: 500 });
 class $ extends r.Ay.Store {
@@ -135,7 +135,7 @@ class $ extends r.Ay.Store {
         return q.get(t);
     }
 }
-let Q = new $(Z.h, {
+let Q = new $(J.h, {
     SET_MESSAGE_ACTIVITY_INVITE_COVER_IMAGE_URL: function (e) {
         let { messageId: t, coverImageURL: n } = e;
         if (q.get(t) === n) return !1;
@@ -199,8 +199,8 @@ function eo(e) {
             launchableAppId: m,
             tryWithGdnAction: p,
             staticBannerSrc: A,
-            hideBanner: x = !1,
-            onClickContent: f,
+            hideBanner: f = !1,
+            onClickContent: x,
             iconSrc: I,
             onView: E,
             presenceActivity: v,
@@ -263,19 +263,19 @@ function eo(e) {
             appEmbedState: _.f.DEAD,
         };
     return 0 === y.length
-        ? (0, i.jsx)(ea, { applicationName: s, iconSrc: I, viewAction: f, trackingConfig: k })
+        ? (0, i.jsx)(ea, { applicationName: s, iconSrc: I, viewAction: x, trackingConfig: k })
         : (0, i.jsx)(h.h, {
               header: d,
               title: s,
               staticBannerSrc: A,
-              hideBanner: x,
-              onClickBanner: f,
+              hideBanner: f,
+              onClickBanner: x,
               bannerAspectRatio: h.u.ACTIVITY,
               iconSrc: I ?? void 0,
               info: S,
               actions: y,
               primaryActionFirst: !0,
-              onClickContent: f,
+              onClickContent: x,
               trackingConfig: k,
           });
 }
@@ -292,7 +292,7 @@ function ec(e) {
             hideParty: h,
             hideBanner: p,
             message: A,
-            onView: x,
+            onView: f,
             partyStatusElement: I,
             presenceActivity: E,
         } = e,
@@ -301,8 +301,8 @@ function ec(e) {
             let { bot: n } = t;
             return {
                 iconSrc:
-                    (e.activity?.icon_override != null ? (0, z.uD)(t.id, e.activity?.icon_override) : null) ??
-                    f.Ay.getApplicationIconURL({ id: t.id, icon: t.icon, bot: n }),
+                    (e.activity?.icon_override != null ? (0, Y.uD)(t.id, e.activity?.icon_override) : null) ??
+                    x.Ay.getApplicationIconURL({ id: t.id, icon: t.icon, bot: n }),
                 name: e.activity?.name_override ?? t.name,
             };
         })(A, o),
@@ -316,10 +316,10 @@ function ec(e) {
                                 let { messageId: t, presenceActivity: n, application: i } = e,
                                     l = Q.getCoverImageURL({ messageId: t });
                                 if (null === l) return { cachedImageURL: null, imageURL: null };
-                                let s = 600 * (0, J.A)(),
+                                let s = 600 * (0, Z.A)(),
                                     r =
                                         (n?.assets?.invite_cover_image != null
-                                            ? (0, z.uD)(n.application_id, n.assets.invite_cover_image, s)
+                                            ? (0, Y.uD)(n.application_id, n.assets.invite_cover_image, s)
                                             : null) ??
                                         l ??
                                         i.getCoverImageURL(s) ??
@@ -333,7 +333,7 @@ function ec(e) {
                         s !== a &&
                             (function (e) {
                                 let { messageId: t, coverImageURL: n } = e;
-                                Z.h.dispatch({
+                                J.h.dispatch({
                                     type: "SET_MESSAGE_ACTIVITY_INVITE_COVER_IMAGE_URL",
                                     messageId: t,
                                     coverImageURL: n,
@@ -346,7 +346,7 @@ function ec(e) {
         { openGameProfileModal: y, launchableAppId: b } =
             ((t = o.id),
             (n = A.author.id),
-            (s = (0, Y.dB)(t)),
+            (s = (0, z.dB)(t)),
             {
                 openGameProfileModal: (0, F.A)({
                     location: "Rich Presence Activity Invite Embed",
@@ -387,7 +387,7 @@ function ec(e) {
               hideBanner: p,
               onClickContent: R,
               iconSrc: C,
-              onView: x,
+              onView: f,
               presenceActivity: E,
               analyticsLocations: a,
           })
@@ -404,7 +404,7 @@ function ec(e) {
               hideBanner: p,
               onClickContent: R,
               iconSrc: C,
-              onView: x,
+              onView: f,
               presenceActivity: E,
               currentUserPresenceActivity: m,
               hideParty: h,
@@ -451,7 +451,7 @@ var eh = n(432017),
     ep = n(353411);
 n(487887);
 var eA = n(206589);
-function ex(e) {
+function ef(e) {
     var t;
     let {
             application: n,
@@ -465,24 +465,24 @@ function ex(e) {
             onView: p,
             guildId: A,
         } = e,
-        x = (0, eA.w)(u, o),
-        f = (0, ep.Gq)(o, s.author, "Invite Embed"),
+        f = (0, eA.w)(u, o),
+        x = (0, ep.Gq)(o, s.author, "Invite Embed"),
         I = l.useMemo(() => {
             let e = [];
             return (
-                x ||
+                f ||
                     e.push({
-                        label: f.label ?? N.intl.string(N.t.VJlc0S),
+                        label: x.label ?? N.intl.string(N.t.VJlc0S),
                         trackingArea: g.kY.SYNC,
                         onClick: () => {
-                            f.onClick();
+                            x.onClick();
                         },
-                        disabled: f.disabled,
-                        disabledReason: f.disabled ? f.tooltip : void 0,
+                        disabled: x.disabled,
+                        disabledReason: x.disabled ? x.tooltip : void 0,
                     }),
                 e
             );
-        }, [x, f]),
+        }, [f, x]),
         E =
             null != o && null != o.details && null != o.state
                 ? N.intl.formatToPlainString(N.t.JCvHtx, { track: o.details, artist: o.state })
@@ -529,7 +529,7 @@ function ex(e) {
             ((t = n.id),
             (null == o || null == o.assets || null == o.assets.large_image
                 ? null
-                : (0, z.uD)(t, o.assets.large_image, [160, 160])) ?? void 0),
+                : (0, Y.uD)(t, o.assets.large_image, [160, 160])) ?? void 0),
         info: j,
         actions: I,
         onClickContent: m,
@@ -544,7 +544,7 @@ function ex(e) {
         },
     });
 }
-function ef(e) {
+function ex(e) {
     let {
             application: t,
             currentUserPresenceActivity: n,
@@ -562,7 +562,7 @@ function ef(e) {
         }, [d]);
     return m
         ? (0, i.jsx)(em, { application: t, message: r, header: h, onClickContent: g, onView: a, guildId: u })
-        : (0, i.jsx)(ex, {
+        : (0, i.jsx)(ef, {
               application: t,
               message: r,
               header: h,
@@ -646,7 +646,7 @@ function eC(e) {
         p = (0, r.bG)([k.A, L.A], () => (0, P.A)(k.A, L.A, m.id), [m.id]),
         A = ev({ presenceActivity: g, channel: l, activityActionType: a.activity?.type });
     return (0, eI.pH)(g?.party?.id) || m.id === b.HT.id
-        ? (0, i.jsx)(ef, {
+        ? (0, i.jsx)(ex, {
               application: m,
               currentUserPresenceActivity: p,
               hideParty: d,

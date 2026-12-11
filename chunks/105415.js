@@ -69,7 +69,7 @@ function _(e) {
         T = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         j = (0, i.bG)([d.default], () => d.default.getCurrentUser()),
         _ = f.Ay.isPremium(j, b.PremiumTypes.TIER_2),
-        [R, P, O, w] = (0, i.yK)([m.A], () => [
+        [R, O, P, w] = (0, i.yK)([m.A], () => [
             m.A.getSounds(),
             m.A.getFavorites(),
             m.A.getFrequentlyUsedSoundIds(),
@@ -102,8 +102,8 @@ function _(e) {
                 ...[...D, "0"].flatMap((e) => (R.get(e) ?? I.pD).map((e) => e.soundId)),
                 ...n.map((e) => e.soundId),
             ]);
-            return O.filter((t) => !P.has(t) && e.has(t)).slice(0, 3);
-        }, [O, P, R, D, n]),
+            return P.filter((t) => !O.has(t) && e.has(t)).slice(0, 3);
+        }, [P, O, R, D, n]),
         B = (0, i.bG)([c.Ay, a.A, o.A], () => {
             let e = c.Ay.getVoiceChannelId(),
                 t = null != e ? a.A.getChannel(e) : null;
@@ -174,7 +174,7 @@ function _(e) {
                   sections: i,
                   guildIds: D,
                   allSounds: R,
-                  potentialSoundIdsForSection: Array.from(P),
+                  potentialSoundIdsForSection: Array.from(O),
                   sectionType: p.Cx.FAVORITES,
                   sortSoundsFn: C.XP,
                   additionalSounds: n,
@@ -236,9 +236,9 @@ function _(e) {
                   categories: i,
                   availableSounds: Array.from(R.values()).flat(),
                   isFetching: w,
-                  soundCounts: { favoriteSoundCount: P.size, unlockedCustomSoundCount: e, lockedCustomSoundCount: l },
+                  soundCounts: { favoriteSoundCount: O.size, unlockedCustomSoundCount: e, lockedCustomSoundCount: l },
               });
-    }, [D, R, P, !0, V, F, t, U, M, T, w, _, L, W, B, K, n]);
+    }, [D, R, O, !0, V, F, t, U, M, T, w, _, L, W, B, K, n]);
 }
 function R(e, t, n) {
     return l.useMemo(

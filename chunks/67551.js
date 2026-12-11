@@ -33,15 +33,15 @@ let o = a(function () {
         return n(/AppleWebKit/i) && (u() || !f());
     });
 a(function () {
-    return d() && !f() && !h();
+    return d() && !f() && !p();
 });
 let f = a(function () {
         return n(/Chrome|CriOS|CrMo/i);
     }),
-    p = a(function () {
+    h = a(function () {
         return n(/Android/i);
     }),
-    h = a(function () {
+    p = a(function () {
         return n(/(Firefox|FxiOS)/i);
     });
-r.d(t, {}, { H8: f, Tc: d, bh: l, cX: o, gm: h, lg: c, m0: p, un: u });
+r.d(t, {}, { H8: f, Tc: d, bh: l, cX: o, gm: p, lg: c, m0: h, un: u });

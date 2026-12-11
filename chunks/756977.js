@@ -1,20 +1,20 @@
-var l = n(855986),
-    i = n(309010),
+var i = n(855986),
+    r = n(309010),
     a = n(628279),
-    r = n(902435),
-    s = n(146587);
+    s = n(902435),
+    l = n(146587);
 n.d(
     t,
     {},
     {
         A: function (e, t) {
-            let n = (0, l.bG)([a.A], () => a.A.isRequestOnCooldown(e)),
-                o = (0, l.bG)([i.Ay], () => i.Ay.getVoiceChannelId() === t, [t]);
+            let n = (0, i.bG)([a.A], () => a.A.isRequestOnCooldown(e)),
+                o = (0, i.bG)([r.Ay], () => r.Ay.getVoiceChannelId() === t, [t]);
             return n
-                ? [!0, s.intl.string(r.default.mVFTUg)]
+                ? [!0, l.intl.string(s.default.mVFTUg)]
                 : o
-                  ? [!1, s.intl.string(r.default.qRXats)]
-                  : [!0, s.intl.string(r.default.qRXats)];
+                  ? [!1, l.intl.string(s.default.qRXats)]
+                  : [!0, l.intl.string(s.default.qRXats)];
         },
     },
 );

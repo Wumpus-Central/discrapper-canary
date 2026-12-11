@@ -8,13 +8,13 @@ let n = r(864886),
     c = r(738018),
     d = r(569671);
 e.exports = (e, t, r, f) => {
-    let p, h, m, g, y;
+    let h, p, m, g, y;
     switch (((e = new n(e, f)), (t = new o(t, f)), r)) {
         case ">":
-            ((p = l), (h = c), (m = u), (g = ">"), (y = ">="));
+            ((h = l), (p = c), (m = u), (g = ">"), (y = ">="));
             break;
         case "<":
-            ((p = u), (h = d), (m = l), (g = "<"), (y = "<="));
+            ((h = u), (p = d), (m = l), (g = "<"), (y = "<="));
             break;
         default:
             throw TypeError('Must provide a hilo val of "<" or ">"');
@@ -29,11 +29,11 @@ e.exports = (e, t, r, f) => {
                 (e.semver === a && (e = new i(">=0.0.0")),
                     (o = o || e),
                     (s = s || e),
-                    p(e.semver, o.semver, f) ? (o = e) : m(e.semver, s.semver, f) && (s = e));
+                    h(e.semver, o.semver, f) ? (o = e) : m(e.semver, s.semver, f) && (s = e));
             }),
             o.operator === g ||
                 o.operator === y ||
-                ((!s.operator || s.operator === g) && h(e, s.semver)) ||
+                ((!s.operator || s.operator === g) && p(e, s.semver)) ||
                 (s.operator === y && m(e, s.semver)))
         )
             return !1;

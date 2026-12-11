@@ -1,9 +1,9 @@
 var r = n(424478),
-    a = n(566205),
-    o = Object.prototype.hasOwnProperty;
+    i = n(566205),
+    a = Object.prototype.hasOwnProperty;
 e.exports = function (e) {
-    if (!r(e)) return a(e);
+    if (!r(e)) return i(e);
     var t = [];
-    for (var n in Object(e)) o.call(e, n) && "constructor" != n && t.push(n);
+    for (var n in Object(e)) a.call(e, n) && "constructor" != n && t.push(n);
     return t;
 };

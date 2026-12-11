@@ -1,92 +1,92 @@
-(n.d(t, { bg: () => I, FW: () => S, RH: () => C }), n(134528), n(947204));
-var r,
-    u = (((r = {}).AD_ATTRIBUTION_KIT = "aak"), r),
-    l = n(626584),
-    i = n(692184),
-    o = n(929482),
-    a = n(620632),
-    s = n(856383),
-    d = n(652215);
-let c = { [u.AD_ATTRIBUTION_KIT]: { viewThroughSpec: { kind: u.AD_ATTRIBUTION_KIT } } },
-    f = new l.A("IosAttribution"),
-    A = new Map();
-function E(e, t) {
-    return A.get(e) === t;
+(n.d(t, { bg: () => m, FW: () => p, RH: () => I }), n(134528), n(947204));
+var i,
+    r = (((i = {}).AD_ATTRIBUTION_KIT = "aak"), i),
+    a = n(626584),
+    s = n(692184),
+    l = n(929482),
+    o = n(620632),
+    d = n(856383),
+    c = n(652215);
+let u = { [r.AD_ATTRIBUTION_KIT]: { viewThroughSpec: { kind: r.AD_ATTRIBUTION_KIT } } },
+    _ = new a.A("IosAttribution"),
+    E = new Map();
+function A(e, t) {
+    return E.get(e) === t;
 }
-function _(e, t) {
-    E(e, t) && A.delete(e);
+function f(e, t) {
+    A(e, t) && E.delete(e);
 }
-function T(e) {
-    null != e && (0, o.bg)(e).catch(() => {});
+function h(e) {
+    null != e && (0, l.bg)(e).catch(() => {});
 }
-function C(e) {
-    let { impressionId: t, metadataSealed: n, framework: r } = e,
-        u = { framework: r, token: null, signAbort: new AbortController(), registration: Promise.resolve() };
-    (A.set(t, u),
-        (u.registration = (async function (e) {
-            let { impressionId: t, metadataSealed: n, framework: r, impression: u } = e,
-                l = c[r]?.viewThroughSpec;
-            if (null == l) {
-                (f.warn(`No strategy for ${r}; impression ${t} is unattributed`),
-                    (0, i.$8)(i.vI.NO_FRAMEWORK, r),
-                    _(t, u));
+function I(e) {
+    let { impressionId: t, metadataSealed: n, framework: i } = e,
+        r = { framework: i, token: null, signAbort: new AbortController(), registration: Promise.resolve() };
+    (E.set(t, r),
+        (r.registration = (async function (e) {
+            let { impressionId: t, metadataSealed: n, framework: i, impression: r } = e,
+                a = u[i]?.viewThroughSpec;
+            if (null == a) {
+                (_.warn(`No strategy for ${i}; impression ${t} is unattributed`),
+                    (0, s.$8)(s.vI.NO_FRAMEWORK, i),
+                    f(t, r));
                 return;
             }
-            let C = await (async function (e) {
-                let { metadataSealed: t, impressionId: n, specs: r, signal: u } = e;
+            let I = await (async function (e) {
+                let { metadataSealed: t, impressionId: n, specs: i, signal: r } = e;
                 try {
                     return (
                         (
-                            await a.Bo.post({
-                                url: d.Rsh.ADS_IOS_ATTRIBUTION_SIGN_PAYLOAD,
-                                body: { metadata_sealed: t, impression_id: n, specs: r },
+                            await o.Bo.post({
+                                url: c.Rsh.ADS_IOS_ATTRIBUTION_SIGN_PAYLOAD,
+                                body: { metadata_sealed: t, impression_id: n, specs: i },
                                 failImmediatelyWhenRateLimited: !0,
                                 rejectWithError: !0,
                                 timeout: 5e3,
-                                signal: u,
+                                signal: r,
                             })
                         ).body.payloads ?? null
                     );
                 } catch (e) {
-                    return (s.A.captureException(e, { tags: { app_context: "ios_attribution" } }), null);
+                    return (d.A.captureException(e, { tags: { app_context: "ios_attribution" } }), null);
                 }
-            })({ metadataSealed: n, impressionId: t, specs: [l], signal: u.signAbort.signal });
-            if (!E(t, u)) return;
-            let S = null != C ? (C.at(0)?.payload ?? null) : null;
-            if (null == S) {
-                ((0, i.$8)(i.vI.SIGN_FAILED, r, t), A.delete(t));
+            })({ metadataSealed: n, impressionId: t, specs: [a], signal: r.signAbort.signal });
+            if (!A(t, r)) return;
+            let p = null != I ? (I.at(0)?.payload ?? null) : null;
+            if (null == p) {
+                ((0, s.$8)(s.vI.SIGN_FAILED, i, t), E.delete(t));
                 return;
             }
-            let I = await (0, o.EO)(t, r, JSON.stringify(S));
-            if (!E(t, u)) return void T(I);
-            if (null == I) {
-                ((0, i.$8)(i.vI.NO_TOKEN, r, t), A.delete(t));
+            let m = await (0, l.EO)(t, i, JSON.stringify(p));
+            if (!A(t, r)) return void h(m);
+            if (null == m) {
+                ((0, s.$8)(s.vI.NO_TOKEN, i, t), E.delete(t));
                 return;
             }
-            ((0, i.$8)(i.vI.REGISTERED, r, t), (u.token = I));
-        })({ impressionId: t, metadataSealed: n, framework: r, impression: u }).catch(() => {
-            _(t, u);
+            ((0, s.$8)(s.vI.REGISTERED, i, t), (r.token = m));
+        })({ impressionId: t, metadataSealed: n, framework: i, impression: r }).catch(() => {
+            f(t, r);
         })));
 }
-async function S(e) {
+async function p(e) {
     let { impressionId: t } = e,
-        n = (0, o.BU)();
-    if (null == n || null == c[n]) return;
-    let r = await (async function (e) {
-        let t = A.get(e);
+        n = (0, l.BU)();
+    if (null == n || null == u[n]) return;
+    let i = await (async function (e) {
+        let t = E.get(e);
         return null == t
-            ? (f.warn(`No tracked impression for ${e} at click time; store sheet will be unattributed`),
-              (0, i.y9)(i.s5.NO_IMPRESSION, (0, o.BU)(), e),
+            ? (_.warn(`No tracked impression for ${e} at click time; store sheet will be unattributed`),
+              (0, s.y9)(s.s5.NO_IMPRESSION, (0, l.BU)(), e),
               null)
-            : (null == t.token && (await t.registration), E(e, t) && null != t.token)
-              ? ((0, i.y9)(i.s5.ATTRIBUTED, t.framework, e), t.token)
-              : (f.warn(`Impression ${e} not registered natively in time; store sheet will be unattributed`),
-                (0, i.y9)(i.s5.NOT_READY, t.framework, e),
+            : (null == t.token && (await t.registration), A(e, t) && null != t.token)
+              ? ((0, s.y9)(s.s5.ATTRIBUTED, t.framework, e), t.token)
+              : (_.warn(`Impression ${e} not registered natively in time; store sheet will be unattributed`),
+                (0, s.y9)(s.s5.NOT_READY, t.framework, e),
                 null);
     })(t);
-    return null != r ? { impressionToken: r } : void 0;
+    return null != i ? { impressionToken: i } : void 0;
 }
-function I(e) {
-    let t = A.get(e);
-    null != t && (A.delete(e), t.signAbort.abort(), T(t.token));
+function m(e) {
+    let t = E.get(e);
+    null != t && (E.delete(e), t.signAbort.abort(), h(t.token));
 }

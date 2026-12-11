@@ -1,4 +1,4 @@
-i.exports = {
+o.exports = {
     kL: "container_Omjw91",
     Gt: "gameIcon_Omjw91",
     r$: "dots_Omjw91",

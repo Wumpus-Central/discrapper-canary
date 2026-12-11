@@ -520,13 +520,13 @@ function k(e) {
         e3 = a.useCallback((e, t) => {
             H((l) => ({ ...l, speakerVolumes: { ...l.speakerVolumes, [e]: (0, c.pX)(t) } }));
         }, []),
-        e6 = a.useCallback((e, t) => {
+        e9 = a.useCallback((e, t) => {
             H((l) => {
                 let n = l.mutedSpeakerIds.filter((t) => t !== e);
                 return { ...l, mutedSpeakerIds: t ? [...n, e] : n };
             });
         }, []),
-        e9 = a.useCallback((e) => {
+        e6 = a.useCallback((e) => {
             H((t) => ({ ...t, applicationVolume: (0, c.pX)(e) }));
         }, []),
         e2 = a.useCallback((e) => {
@@ -590,10 +590,10 @@ function k(e) {
                 mutedSpeakerIds: et,
                 setSpeakerVolume: e3,
                 speakerVolumeSupported: O,
-                setSpeakerMuted: e6,
+                setSpeakerMuted: e9,
                 speakerMuteSupported: _,
                 applicationVolume: el,
-                setApplicationVolume: e9,
+                setApplicationVolume: e6,
                 soundboardVolume: en,
                 setSoundboardVolume: e2,
                 getEditedClip: e$,
@@ -647,10 +647,10 @@ function k(e) {
                 et,
                 e3,
                 O,
-                e6,
+                e9,
                 _,
                 el,
-                e9,
+                e6,
                 en,
                 e2,
                 e$,

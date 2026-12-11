@@ -20,19 +20,19 @@ let g = c().omit(m.Ay.RULES, ["codeBlock", "heading"]),
         },
     },
     A = h.A.combineAndInjectMentionRule(g, [h.A.createReactRules(h.A.defaultReactRuleOptions), { header: p }]),
-    x = h.A.reactParserFor(A);
-var f = n(199014),
+    f = h.A.reactParserFor(A);
+var x = n(199014),
     I = n(165648);
 function E(e) {
     let { color: t, className: n, variant: s, text: d, lineClamp: c } = e,
         u = (0, a.$)(),
         m = l.useMemo(
             () =>
-                null == d ? null : x(d, !0, { allowHeading: null == c, allowList: null == c, initialHeaderLevel: u }),
+                null == d ? null : f(d, !0, { allowHeading: null == c, allowList: null == c, initialHeaderLevel: u }),
             [d, c, u],
         );
     return (0, i.jsx)(o.E, {
-        className: r()(n, I.PT, { [f.E]: null != c && c > 1, [f.D]: 1 === c }),
+        className: r()(n, I.PT, { [x.E]: null != c && c > 1, [x.D]: 1 === c }),
         color: t,
         variant: s,
         lineClamp: c,

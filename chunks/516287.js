@@ -1,13 +1,13 @@
-var n = r(582128);
-let s = n.createContext(!1),
-    c = s.Provider;
-r.d(
-    e,
+var i = n(582128);
+let r = i.createContext(!1),
+    a = r.Provider;
+n.d(
+    t,
     {},
     {
         n: function () {
-            return n.useContext(s);
+            return i.useContext(r);
         },
-        x: c,
+        x: a,
     },
 );

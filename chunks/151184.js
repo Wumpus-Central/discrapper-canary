@@ -1,6 +1,6 @@
 n.d(t, { k: () => d });
-var r = n(477900),
-    a = n(582128),
+var a = n(477900),
+    r = n(582128),
     i = n(241326),
     l = n(866665),
     s = n(408278),
@@ -10,20 +10,20 @@ var r = n(477900),
 function d(e) {
     let { onBeforeDelete: t, onAfterDelete: d, variant: m = "overlay-secondary" } = e,
         p = (0, o.Y_)(),
-        f = a.useCallback(
+        f = r.useCallback(
             (e) => {
                 (e.stopPropagation(),
                     e.preventDefault(),
                     (function (e) {
-                        let { clips: t, onBeforeDelete: a, onAfterDelete: i } = e;
+                        let { clips: t, onBeforeDelete: r, onAfterDelete: i } = e;
                         (0, u.mM)(
                             async () => {
                                 let { default: e } = await n.e(913367).then(n.bind(n, 223818));
                                 return (n) =>
-                                    (0, r.jsx)(e, {
+                                    (0, a.jsx)(e, {
                                         clips: t,
                                         ...n,
-                                        onBeforeDelete: a,
+                                        onBeforeDelete: r,
                                         onAfterDelete: async () => {
                                             (await n.onClose(), i?.());
                                         },
@@ -35,10 +35,10 @@ function d(e) {
             },
             [p, d, t],
         );
-    return (0, r.jsx)(l.m, {
+    return (0, a.jsx)(l.m, {
         text: c.intl.string(c.t.oyYWHE),
         position: "top",
-        children: (0, r.jsx)(s.K, {
+        children: (0, a.jsx)(s.K, {
             onClick: f,
             icon: i.TrashIcon,
             "aria-label": c.intl.string(c.t.oyYWHE),

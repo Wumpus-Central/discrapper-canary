@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     pI: "podium_i8iX4X",
     HC: "columnFirst_i8iX4X",
     th: "columnSecond_i8iX4X",

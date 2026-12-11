@@ -19,7 +19,7 @@ var n =
     (t.parseDate = function (e, r, n) {
         return t.casual.parseDate(e, r, n);
     }),
-    (t.createCasualConfiguration = _),
+    (t.createCasualConfiguration = w),
     (t.createConfiguration = E));
 let i = n(r(536295)),
     a = n(r(56390)),
@@ -30,8 +30,8 @@ let i = n(r(536295)),
     c = n(r(618323)),
     d = r(550550),
     f = n(r(318833)),
-    p = n(r(49336)),
-    h = n(r(976246)),
+    h = n(r(49336)),
+    p = n(r(976246)),
     m = n(r(555451)),
     g = r(329454);
 Object.defineProperty(t, "Chrono", {
@@ -73,15 +73,15 @@ let v = r(115004);
         },
     }));
 let b = n(r(629929)),
-    w = n(r(885909));
-function _() {
+    _ = n(r(885909));
+function w() {
     let e = E(!1);
     return (
         e.parsers.unshift(new f.default()),
-        e.parsers.unshift(new p.default()),
+        e.parsers.unshift(new h.default()),
         e.parsers.unshift(new o.default()),
         e.parsers.unshift(new m.default()),
-        e.parsers.unshift(new w.default()),
+        e.parsers.unshift(new _.default()),
         e
     );
 }
@@ -92,7 +92,7 @@ function E(e = !0) {
                 new b.default(!0),
                 new i.default(),
                 new a.default(),
-                new h.default(),
+                new p.default(),
                 new s.default(e),
                 new l.default(),
             ],
@@ -101,4 +101,4 @@ function E(e = !0) {
         e,
     );
 }
-((t.casual = new g.Chrono(_())), (t.strict = new g.Chrono(E(!0))));
+((t.casual = new g.Chrono(w())), (t.strict = new g.Chrono(E(!0))));

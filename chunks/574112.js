@@ -1,14 +1,14 @@
 (n.d(t, {
-    IG: () => w,
-    $J: () => L,
-    W1: () => N,
-    _Q: () => k,
-    se: () => G,
-    v0: () => P,
-    b6: () => Q,
-    pu: () => U,
-    Ps: () => q,
-    bg: () => b,
+    IG: () => v,
+    $J: () => b,
+    W1: () => L,
+    _Q: () => G,
+    se: () => k,
+    v0: () => D,
+    b6: () => x,
+    pu: () => w,
+    Ps: () => F,
+    bg: () => y,
     UR: () => R,
 }),
     n(321073),
@@ -17,240 +17,240 @@
     n(35956),
     n(134528),
     n(947204));
-var r = n(115560),
-    u = n(323889),
-    l = n(412703),
-    i = n(73153),
-    o = n(975807),
-    a = n(438457),
-    s = n(144779),
-    d = n(7588),
-    c = n(249612),
-    f = n(522978),
-    A = n(780964),
-    E = n(203982),
-    _ = n(723702),
-    T = n(914313),
-    C = n(561844),
-    S = n(590202),
-    I = n(506988);
-function p(e, t, n) {
+var i = n(115560),
+    r = n(323889),
+    a = n(412703),
+    s = n(73153),
+    l = n(975807),
+    o = n(438457),
+    d = n(144779),
+    c = n(7588),
+    u = n(249612),
+    _ = n(522978),
+    E = n(780964),
+    A = n(203982),
+    f = n(723702),
+    h = n(914313),
+    I = n(561844),
+    p = n(590202),
+    m = n(506988);
+function g(e, t, n) {
     switch (e) {
-        case C.Dq.MAIN_CTA:
-            (0, a.r)({
-                type: s.F.CLICK_EXTERNAL_ADVERTISER_CTA,
-                questContentCTA: S.Cy.GAME_STORE_OPEN_GAME_LINK,
+        case I.Dq.MAIN_CTA:
+            (0, o.r)({
+                type: d.F.CLICK_EXTERNAL_ADVERTISER_CTA,
+                questContentCTA: p.Cy.GAME_STORE_OPEN_GAME_LINK,
                 ...n,
                 ...t,
             });
             break;
-        case C.Dq.RATING_STAT:
-            (0, a.r)({
-                type: s.F.CLICK_EXTERNAL_ADVERTISER_CTA,
-                questContentCTA: S.Cy.GAME_STORE_OPEN_REVIEWS,
+        case I.Dq.RATING_STAT:
+            (0, o.r)({
+                type: d.F.CLICK_EXTERNAL_ADVERTISER_CTA,
+                questContentCTA: p.Cy.GAME_STORE_OPEN_REVIEWS,
                 ...n,
                 ...t,
             });
             break;
-        case C.Dq.SEE_MORE:
-            (0, a.r)({ type: s.F.CLICK_INTERNAL, questContentCTA: S.Cy.EXPAND, ...n, ...t });
+        case I.Dq.SEE_MORE:
+            (0, o.r)({ type: d.F.CLICK_INTERNAL, questContentCTA: p.Cy.EXPAND, ...n, ...t });
     }
 }
-var m = n(651892),
-    O = n(792620),
-    g = n(577090),
-    h = n(652215),
-    v = n(146587);
+var T = n(651892),
+    S = n(792620),
+    N = n(577090),
+    C = n(652215),
+    O = n(146587);
 function R(e) {
-    let t = (0, O.t)({ quest: e }) || (0, O.fE)({ quest: e }) || (0, O.I6)(e),
-        n = (0, O.uD)(e),
-        r = [];
-    return (t && r.push(g.fO.DESKTOP), n && r.push(g.fO.CONSOLE), r);
+    let t = (0, S.t)({ quest: e }) || (0, S.fE)({ quest: e }) || (0, S.I6)(e),
+        n = (0, S.uD)(e),
+        i = [];
+    return (t && i.push(N.fO.DESKTOP), n && i.push(N.fO.CONSOLE), i);
 }
-function b(e) {
+function y(e) {
     let t = Object.keys(e.config.taskConfigV2.tasks),
         n = [];
     for (let e of t)
         switch (e) {
-            case l.n.PLAY_ON_XBOX:
-                n.push(h.fg2.XBOX);
+            case a.n.PLAY_ON_XBOX:
+                n.push(C.fg2.XBOX);
                 break;
-            case l.n.PLAY_ON_PLAYSTATION:
-                n.push(h.fg2.PLAYSTATION);
+            case a.n.PLAY_ON_PLAYSTATION:
+                n.push(C.fg2.PLAYSTATION);
         }
     return n;
 }
-function N(e) {
-    let t = (0, O.vv)(e),
-        n = (0, O.vl)(e),
-        r = (0, O.Hi)(e);
-    return t || n || r;
-}
 function L(e) {
-    return "xbox" === e.connected_account_type ? h.fg2.XBOX : h.fg2.PLAYSTATION;
+    let t = (0, S.vv)(e),
+        n = (0, S.vl)(e),
+        i = (0, S.Hi)(e);
+    return t || n || i;
 }
-function P(e, t) {
-    let { platformType: n, quest: r } = e;
-    ((0, a.r)({
-        type: s.F.CLICK_INTERNAL,
-        adCreativeType: u.p.QUEST,
-        adCreativeId: r.id,
+function b(e) {
+    return "xbox" === e.connected_account_type ? C.fg2.XBOX : C.fg2.PLAYSTATION;
+}
+function D(e, t) {
+    let { platformType: n, quest: i } = e;
+    ((0, o.r)({
+        type: d.F.CLICK_INTERNAL,
+        adCreativeType: r.p.QUEST,
+        adCreativeId: i.id,
         questContentCTA: t.ctaContent,
         surfaceId: t.content,
         sourceQuestContent: t.sourceQuestContent,
         impressionId: t.impressionId,
     }),
-        (0, f.A)({ platformType: n, location: t.ctaContent }));
+        (0, _.A)({ platformType: n, location: t.ctaContent }));
 }
-function w(e) {
-    return L(e) === h.fg2.XBOX ? v.t["mytEv+"] : v.t.iDiwby;
+function v(e) {
+    return b(e) === C.fg2.XBOX ? O.t["mytEv+"] : O.t.iDiwby;
 }
-function y(e) {
-    if (((0, _.un)() || "ios" === (0, _.R0)()) && e.ios?.iosAppId != null) {
+function P(e) {
+    if (((0, f.un)() || "ios" === (0, f.R0)()) && e.ios?.iosAppId != null) {
         let t = e.ios.iosAppId.startsWith("id") ? e.ios.iosAppId : `id${e.ios.iosAppId}`;
         return `https://apps.apple.com/app/${t}`;
     }
-    return ((0, _.m0)() || "android" === (0, _.R0)()) && e.android?.androidAppId != null
+    return ((0, f.m0)() || "android" === (0, f.R0)()) && e.android?.androidAppId != null
         ? `https://play.google.com/store/apps/details?id=${e.android.androidAppId}`
         : null;
 }
 function M(e) {
-    if ((0, _.m0)() && e.android?.androidAppId != null)
+    if ((0, f.m0)() && e.android?.androidAppId != null)
         return {
             url: `https://play.google.com/d?id=${e.android.androidAppId}`,
             os: "android",
             storeAppId: e.android.androidAppId,
             appId: null,
         };
-    if ((0, _.un)() && e.ios?.iosAppId != null) {
+    if ((0, f.un)() && e.ios?.iosAppId != null) {
         let t = e.ios.iosAppId.startsWith("id") ? e.ios.iosAppId.slice(2) : e.ios.iosAppId;
         return { url: `https://apps.apple.com/app/id${t}`, os: "ios", storeAppId: t, appId: parseInt(t, 10) };
     }
     return null;
 }
-function D(e) {
+function U(e) {
     let {
         link: t,
         directLink: n,
-        inlineStoreParams: r,
-        trackOverlayEvent: u,
-        trackOverlaySurfaceClick: l,
-        appStoreOverlayCarouselScrollContext: i,
-        getIosAttribution: a,
-        allowExternalOpen: s = !0,
+        inlineStoreParams: i,
+        trackOverlayEvent: r,
+        trackOverlaySurfaceClick: a,
+        appStoreOverlayCarouselScrollContext: s,
+        getIosAttribution: o,
+        allowExternalOpen: d = !0,
     } = e;
-    return (T.OO.getConfig({ location: "quest_open_game_link" }).enabled, s && (0, o.A)(t), Promise.resolve(!1));
+    return (h.OO.getConfig({ location: "quest_open_game_link" }).enabled, d && (0, l.A)(t), Promise.resolve(!1));
 }
-function U(e, t) {
+function w(e, t) {
     let n,
-        l,
-        i,
-        o = (0, m.Jx)(e.config),
-        f = null == (n = e.config.ctaConfig) ? null : y({ url: (0, m.Jx)(e.config), android: n.android, ios: n.ios });
-    (null != f && (o = f),
+        a,
+        s,
+        l = (0, T.Jx)(e.config),
+        _ = null == (n = e.config.ctaConfig) ? null : P({ url: (0, T.Jx)(e.config), android: n.android, ios: n.ios });
+    (null != _ && (l = _),
         (function (e) {
             try {
                 return new URL(e).searchParams.has("dclid");
             } catch {
                 return !1;
             }
-        })(o) &&
-            (o = (function (e, t) {
+        })(l) &&
+            (l = (function (e, t) {
                 try {
                     let n = new URL(e);
                     return (n.searchParams.set("dclid", t), n.toString());
                 } catch {
                     return e;
                 }
-            })(o, (i = (0, r.A)()))));
-    let { impressionId: A } = t,
-        _ = null != A ? (0, d.vV)(e.config.ctaConfig?.ios?.iosAppId != null, t.sourceQuestContent, e.id) : null;
-    (E._.dispatch(h.jej.QUEST_GAME_LINK_OPENED),
-        D({
-            link: o,
-            directLink: f,
+            })(l, (s = (0, i.A)()))));
+    let { impressionId: E } = t,
+        f = null != E ? (0, c.vV)(e.config.ctaConfig?.ios?.iosAppId != null, t.sourceQuestContent, e.id) : null;
+    (A._.dispatch(C.jej.QUEST_GAME_LINK_OPENED),
+        U({
+            link: l,
+            directLink: _,
             inlineStoreParams:
-                null == (l = e.config.ctaConfig)
+                null == (a = e.config.ctaConfig)
                     ? null
-                    : M({ url: (0, m.Jx)(e.config), android: l.android, ios: l.ios }),
-            trackOverlayEvent: (n, r, u, l, i) =>
-                (0, C.eA)({
+                    : M({ url: (0, T.Jx)(e.config), android: a.android, ios: a.ios }),
+            trackOverlayEvent: (n, i, r, a, s) =>
+                (0, I.eA)({
                     quest: e,
                     trackingCtx: t,
-                    inlineStoreAppId: r,
-                    overlayVariant: u,
+                    inlineStoreAppId: i,
+                    overlayVariant: r,
                     event: n,
-                    timeSpentMs: l,
-                    overlaySurface: i,
+                    timeSpentMs: a,
+                    overlaySurface: s,
                 }),
             trackOverlaySurfaceClick: (n) =>
                 (function (e) {
-                    let { questId: t, trackingCtx: n, overlaySurface: r } = e;
-                    p(
-                        r,
+                    let { questId: t, trackingCtx: n, overlaySurface: i } = e;
+                    g(
+                        i,
                         {
-                            surfaceId: I.uF.CUSTOM_APP_STORE_OVERLAY,
+                            surfaceId: m.uF.CUSTOM_APP_STORE_OVERLAY,
                             sourceQuestContent: n.sourceQuestContent,
                             questContentPosition: n.position,
                             impressionId: n.impressionId,
                         },
-                        { adCreativeType: u.p.QUEST, adCreativeId: t },
+                        { adCreativeType: r.p.QUEST, adCreativeId: t },
                     );
                 })({ questId: e.id, trackingCtx: t, overlaySurface: n }),
             appStoreOverlayCarouselScrollContext: { questId: e.id },
-            getIosAttribution: null != _ && null != A ? () => (0, c.FW)({ impressionId: A }) : void 0,
+            getIosAttribution: null != f && null != E ? () => (0, u.FW)({ impressionId: E }) : void 0,
         }).then((n) => {
             "custom" === n
-                ? (0, a.r)({
-                      type: s.F.CLICK_INTERNAL,
-                      ...(t.adCreative ?? { adCreativeType: u.p.QUEST, adCreativeId: e.id }),
-                      questContentCTA: S.Cy.OPEN_CUSTOM_APP_STORE,
+                ? (0, o.r)({
+                      type: d.F.CLICK_INTERNAL,
+                      ...(t.adCreative ?? { adCreativeType: r.p.QUEST, adCreativeId: e.id }),
+                      questContentCTA: p.Cy.OPEN_CUSTOM_APP_STORE,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
                       questContentPosition: t.position,
                       impressionId: t.impressionId,
-                      clickId: i,
+                      clickId: s,
                   })
-                : (0, a.r)({
-                      type: s.F.CLICK_EXTERNAL_ADVERTISER_CTA,
-                      ...(t.adCreative ?? { adCreativeType: u.p.QUEST, adCreativeId: e.id, quest: e }),
+                : (0, o.r)({
+                      type: d.F.CLICK_EXTERNAL_ADVERTISER_CTA,
+                      ...(t.adCreative ?? { adCreativeType: r.p.QUEST, adCreativeId: e.id, quest: e }),
                       questContentCTA: t.ctaContent,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
                       questContentPosition: t.position,
                       impressionId: t.impressionId,
-                      clickId: i,
+                      clickId: s,
                   });
         }));
 }
-function k(e, t) {
-    let { adContentId: n, adCreativeType: r, cta: u } = e;
+function G(e, t) {
+    let { adContentId: n, adCreativeType: i, cta: r } = e;
     return (function (e, t, n) {
-        let { adContentId: r, adCreativeType: u, cta: l } = e,
-            { preferExternalAppStore: i } = n,
-            f = l.url,
-            A = y(l);
-        (null != A && (f = A), E._.dispatch(h.jej.QUEST_GAME_LINK_OPENED));
-        let { impressionId: _ } = t,
-            T = null != _ ? (0, d.vV)(l.ios?.iosAppId != null, t.sourceQuestContent, r) : null,
-            m = M(l),
-            O = null != T && null != _ ? () => (0, c.FW)({ impressionId: _ }) : void 0;
-        function g(e) {
+        let { adContentId: i, adCreativeType: r, cta: a } = e,
+            { preferExternalAppStore: s } = n,
+            _ = a.url,
+            E = P(a);
+        (null != E && (_ = E), A._.dispatch(C.jej.QUEST_GAME_LINK_OPENED));
+        let { impressionId: f } = t,
+            h = null != f ? (0, c.vV)(a.ios?.iosAppId != null, t.sourceQuestContent, i) : null,
+            T = M(a),
+            S = null != h && null != f ? () => (0, u.FW)({ impressionId: f }) : void 0;
+        function N(e) {
             "custom" === e
-                ? (0, a.r)({
-                      type: s.F.CLICK_INTERNAL,
-                      adCreativeType: u,
-                      adCreativeId: r,
-                      questContentCTA: S.Cy.OPEN_CUSTOM_APP_STORE,
+                ? (0, o.r)({
+                      type: d.F.CLICK_INTERNAL,
+                      adCreativeType: r,
+                      adCreativeId: i,
+                      questContentCTA: p.Cy.OPEN_CUSTOM_APP_STORE,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
                       questContentPosition: t.position,
                       impressionId: t.impressionId,
                   })
-                : (0, a.r)({
-                      type: s.F.CLICK_EXTERNAL_ADVERTISER_CTA,
-                      adCreativeType: u,
-                      adCreativeId: r,
+                : (0, o.r)({
+                      type: d.F.CLICK_EXTERNAL_ADVERTISER_CTA,
+                      adCreativeType: r,
+                      adCreativeId: i,
                       questContentCTA: t.ctaContent,
                       surfaceId: t.content,
                       sourceQuestContent: t.sourceQuestContent,
@@ -258,48 +258,48 @@ function k(e, t) {
                       impressionId: t.impressionId,
                   });
         }
-        return i && null == O
-            ? ((0, o.A)(f), g(!1), Promise.resolve(!1))
-            : D({
-                  link: f,
-                  directLink: A,
-                  inlineStoreParams: m,
-                  trackOverlayEvent: (e, n, l, i, o) =>
-                      (0, C.YE)({
-                          adContentId: r,
-                          adCreativeType: u,
+        return s && null == S
+            ? ((0, l.A)(_), N(!1), Promise.resolve(!1))
+            : U({
+                  link: _,
+                  directLink: E,
+                  inlineStoreParams: T,
+                  trackOverlayEvent: (e, n, a, s, l) =>
+                      (0, I.YE)({
+                          adContentId: i,
+                          adCreativeType: r,
                           trackingCtx: t,
                           inlineStoreAppId: n,
-                          overlayVariant: l,
+                          overlayVariant: a,
                           event: e,
-                          timeSpentMs: i,
-                          overlaySurface: o,
+                          timeSpentMs: s,
+                          overlaySurface: l,
                       }),
                   trackOverlaySurfaceClick: (e) =>
                       (function (e) {
-                          let { adContentId: t, adCreativeType: n, trackingCtx: r, overlaySurface: u } = e;
-                          p(
-                              u,
+                          let { adContentId: t, adCreativeType: n, trackingCtx: i, overlaySurface: r } = e;
+                          g(
+                              r,
                               {
-                                  surfaceId: I.uF.CUSTOM_APP_STORE_OVERLAY,
-                                  sourceQuestContent: r.sourceQuestContent,
-                                  questContentPosition: r.position,
-                                  impressionId: r.impressionId,
+                                  surfaceId: m.uF.CUSTOM_APP_STORE_OVERLAY,
+                                  sourceQuestContent: i.sourceQuestContent,
+                                  questContentPosition: i.position,
+                                  impressionId: i.impressionId,
                               },
                               { adCreativeType: n, adCreativeId: t },
                           );
-                      })({ adContentId: r, adCreativeType: u, trackingCtx: t, overlaySurface: e }),
-                  appStoreOverlayCarouselScrollContext: { adContentId: r },
-                  getIosAttribution: O,
-              }).then((e) => (g(e), e));
-    })({ adContentId: n, adCreativeType: r, cta: u }, t, { preferExternalAppStore: !1 });
+                      })({ adContentId: i, adCreativeType: r, trackingCtx: t, overlaySurface: e }),
+                  appStoreOverlayCarouselScrollContext: { adContentId: i },
+                  getIosAttribution: S,
+              }).then((e) => (N(e), e));
+    })({ adContentId: n, adCreativeType: i, cta: r }, t, { preferExternalAppStore: !1 });
 }
-function Q(e, t) {
-    let { quest: r } = e;
-    ((0, a.r)({
-        type: s.F.CLICK_INTERNAL,
-        adCreativeType: u.p.QUEST,
-        adCreativeId: r.id,
+function x(e, t) {
+    let { quest: i } = e;
+    ((0, o.r)({
+        type: d.F.CLICK_INTERNAL,
+        adCreativeType: r.p.QUEST,
+        adCreativeId: i.id,
         questContentCTA: t.ctaContent,
         surfaceId: t.content,
         sourceQuestContent: t.sourceQuestContent,
@@ -309,15 +309,15 @@ function Q(e, t) {
         (function () {
             {
                 let { openUserSettings: e } = n(766075);
-                e(A.X.CONNECTIONS_CATEGORY);
+                e(E.X.CONNECTIONS_CATEGORY);
             }
         })());
 }
-function G(e, t) {
+function k(e, t) {
     let { quest: n } = e;
-    (0, a.r)({
-        type: s.F.CLICK_INTERNAL,
-        adCreativeType: u.p.QUEST,
+    (0, o.r)({
+        type: d.F.CLICK_INTERNAL,
+        adCreativeType: r.p.QUEST,
         adCreativeId: n.id,
         questContentCTA: t.ctaContent,
         surfaceId: t.content,
@@ -326,22 +326,22 @@ function G(e, t) {
         questContentPosition: t.position,
         questContentRowIndex: t.rowIndex,
     });
-    let r = b(n);
-    if (1 === r.length) return (0, f.A)({ platformType: r.at(0) });
-    i.h.dispatch({
+    let i = y(n);
+    if (1 === i.length) return (0, _.A)({ platformType: i.at(0) });
+    s.h.dispatch({
         type: "CONNECTIONS_GRID_MODAL_SHOW",
-        onComplete: (e) => (0, f.A)({ platformType: e }),
-        includedPlatformTypes: new Set(r),
+        onComplete: (e) => (0, _.A)({ platformType: e }),
+        includedPlatformTypes: new Set(i),
         includeApplicationConnections: !1,
     });
 }
-function q(e, t, n) {
-    let { quest: r } = e;
+function F(e, t, n) {
+    let { quest: i } = e;
     return (
-        (0, a.r)({
-            type: s.F.CLICK_INTERNAL,
-            adCreativeType: u.p.QUEST,
-            adCreativeId: r.id,
+        (0, o.r)({
+            type: d.F.CLICK_INTERNAL,
+            adCreativeType: r.p.QUEST,
+            adCreativeId: i.id,
             questContentCTA: t.ctaContent,
             surfaceId: t.content,
             sourceQuestContent: t.sourceQuestContent,
@@ -349,6 +349,6 @@ function q(e, t, n) {
             questContentPosition: t.position,
             questContentRowIndex: t.rowIndex,
         }),
-        (0, f.A)({ platformType: n })
+        (0, _.A)({ platformType: n })
     );
 }

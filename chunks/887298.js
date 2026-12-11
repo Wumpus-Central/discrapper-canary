@@ -1,49 +1,49 @@
-var l = t(477900),
-    i = t(165862),
-    s = t(477782),
-    r = t(625903),
-    o = t(793574),
-    a = t(253932),
-    c = t(780964),
-    u = t(766075),
-    d = t(734066),
-    x = t(627894),
-    g = t(636107),
-    p = t(146587);
-t.d(
-    n,
+var l = n(477900),
+    s = n(165862),
+    r = n(477782),
+    i = n(625903),
+    a = n(793574),
+    o = n(253932),
+    c = n(780964),
+    u = n(766075),
+    d = n(734066),
+    A = n(627894),
+    g = n(636107),
+    f = n(146587);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { closePopout: n } = e,
-                t = a.Q$.useSetting(),
+            let { closePopout: t } = e,
+                n = o.Q$.useSetting(),
                 h = (0, d.sw)();
-            return (0, l.jsxs)(i.W, {
+            return (0, l.jsxs)(s.W, {
                 navId: "clips-in-call-voice",
-                "aria-label": p.intl.string(g.default["IxZyA+"]),
-                onClose: n,
+                "aria-label": f.intl.string(g.default["IxZyA+"]),
+                onClose: t,
                 onSelect: void 0,
                 children: [
-                    (0, l.jsx)(s.rX, {
-                        children: (0, l.jsx)(s.fP, {
+                    (0, l.jsx)(r.rX, {
+                        children: (0, l.jsx)(r.fP, {
                             id: "clips-in-call-voice-recording",
-                            label: p.intl.string(g.default["IxZyA+"]),
-                            subtext: p.intl.string(g.default.GjNXmw),
-                            checked: t,
+                            label: f.intl.string(g.default["IxZyA+"]),
+                            subtext: f.intl.string(g.default.GjNXmw),
+                            checked: n,
                             action: (e) =>
-                                (0, x.eQ)({
+                                (0, A.eQ)({
                                     allowVoiceRecording: e,
-                                    analyticsLocation: o.A.CLIPS_EA_IN_CALL_CLIPS_CHIP,
+                                    analyticsLocation: a.A.CLIPS_EA_IN_CALL_CLIPS_CHIP,
                                 }),
                         }),
                     }),
                     h &&
-                        (0, l.jsx)(s.rX, {
-                            children: (0, l.jsx)(s.Dr, {
+                        (0, l.jsx)(r.rX, {
+                            children: (0, l.jsx)(r.Dr, {
                                 id: "clips-in-call-settings",
-                                label: p.intl.string(p.t.J1hsY2),
-                                iconLeft: r.SettingsIcon,
-                                leadingAccessory: { type: "icon", icon: r.SettingsIcon },
+                                label: f.intl.string(f.t.J1hsY2),
+                                iconLeft: i.SettingsIcon,
+                                leadingAccessory: { type: "icon", icon: i.SettingsIcon },
                                 action: () => (0, u.openUserSettings)(c.X.CLIPS_PANEL),
                             }),
                         }),

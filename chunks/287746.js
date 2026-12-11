@@ -1,4 +1,4 @@
-t.d(l, { A: () => J });
+t.d(l, { A: () => K });
 var e = t(477900),
     n = t(582128),
     s = t(503698),
@@ -12,12 +12,12 @@ var e = t(477900),
     A = t(688810),
     x = t(47167),
     g = t(71393),
-    C = t(575731),
-    m = t(92240),
+    m = t(575731),
+    C = t(92240),
     j = t(257367),
     p = t(939496),
-    v = t(584904),
-    N = t(351638),
+    N = t(584904),
+    v = t(351638),
     _ = t(316770),
     f = t(435558),
     y = t(3026),
@@ -105,8 +105,8 @@ function P(i) {
     });
 }
 var w = t(939249),
-    L = t(22231),
-    D = t(532622),
+    D = t(22231),
+    L = t(532622),
     M = t(271683),
     G = t(882840),
     U = t(208971),
@@ -122,7 +122,7 @@ function Y(i) {
         { themeType: o } = (0, p.E)(),
         { analyticsLocations: d } = (0, A.Ay)(),
         r = (0, F.b)(l),
-        c = (0, D.Ay)(l, !0),
+        c = (0, L.Ay)(l, !0),
         u = (0, U.G)((0, G.l)(l)),
         h = n.useMemo(
             () => (null == u || "" === u ? null : k.A.parseVoiceChannelStatus(u, !0, { channelId: l.id })),
@@ -152,7 +152,7 @@ function Y(i) {
                       color: "text-subtle",
                       className: Q.Qq,
                   }),
-                  (0, e.jsx)(L.PencilIcon, {
+                  (0, e.jsx)(D.PencilIcon, {
                       color: "currentColor",
                       size: "xxs",
                       className: a()(Q.rD, null != h ? Q.R : void 0),
@@ -167,11 +167,11 @@ function Y(i) {
 var $ = t(70963),
     Z = t(285909),
     q = t(260155);
-function J(i) {
+function K(i) {
     let { user: l, currentUser: t, voiceChannel: s, className: f, onClose: y } = i,
         { themeType: I } = (0, p.E)(),
         { analyticsLocations: E } = (0, A.Ay)(h.A.USER_PROFILE_VOICE_ACTIVITY_CARD),
-        b = (0, m.A)({
+        b = (0, C.A)({
             display: "voice",
             activity: { type: "VOICE" },
             voiceChannelId: s.id,
@@ -180,10 +180,10 @@ function J(i) {
         }),
         O = (0, j.A)({ userId: l.id, onAction: b }),
         V = (0, o.bG)([g.A], () => g.A.getGuild(s.guild_id)),
-        T = (0, C.A)(s),
+        T = (0, m.A)(s),
         w = (0, x.Ay)(s),
-        L = n.useId();
-    function D() {
+        D = n.useId();
+    function L() {
         return (0, e.jsx)("div", {
             className: q.o1,
             children: (0, e.jsx)($.Ay, { channel: s, onAction: b, onClose: y }),
@@ -197,14 +197,14 @@ function J(i) {
               : z.intl.string(z.t.msxteM);
     return (0, e.jsx)(A.f5, {
         value: E,
-        children: (0, e.jsxs)(v.A, {
+        children: (0, e.jsxs)(N.A, {
             ref: O,
             className: a()(q.Nr, f),
             onAction: b,
             onClose: y,
-            "aria-labelledby": L,
+            "aria-labelledby": D,
             children: [
-                (0, e.jsx)(N.A, {
+                (0, e.jsx)(v.A, {
                     text: M,
                     tags: (function () {
                         if (l.id !== t.id) return null;
@@ -216,7 +216,7 @@ function J(i) {
                     })(),
                     contextMenu: (0, e.jsx)(Z.A, { display: "voice", user: l, onClose: y }),
                 }),
-                (0, e.jsx)(c.A, { children: (0, e.jsx)(u.H, { id: L, children: `${M}, ${w}` }) }),
+                (0, e.jsx)(c.A, { children: (0, e.jsx)(u.H, { id: D, children: `${M}, ${w}` }) }),
                 (0, e.jsx)("div", {
                     className: q.rf,
                     children: (0, e.jsxs)("div", {
@@ -228,13 +228,13 @@ function J(i) {
                                 children: [
                                     (0, e.jsx)(_.A, { channel: s, guild: V, onAction: b, onClose: y }),
                                     s.isGuildVoice() && (0, e.jsx)(Y, { voiceChannel: s, onAction: b, onClose: y }),
-                                    I === S.d.MODAL_V2 && D(),
+                                    I === S.d.MODAL_V2 && L(),
                                 ],
                             }),
                         ],
                     }),
                 }),
-                I !== S.d.MODAL_V2 && D(),
+                I !== S.d.MODAL_V2 && L(),
             ],
         }),
     });

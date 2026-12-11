@@ -4,15 +4,15 @@ var i = n(477900),
     s = n(506774),
     r = n(834730),
     u = n(434831),
-    o = n(47167),
-    d = n(976860),
+    d = n(47167),
+    o = n(976860),
     c = n(734057),
     m = n(652215),
     g = n(657371),
     I = n(146587),
     f = n(720722);
-let A = "legacyGameInviteChannelChatBannerDismissed",
-    p = new Set([
+let p = "legacyGameInviteChannelChatBannerDismissed",
+    A = new Set([
         "1433122113031639161",
         "1433122091707924543",
         "1433122057616490537",
@@ -21,11 +21,11 @@ let A = "legacyGameInviteChannelChatBannerDismissed",
     ]),
     h = "1526555294518349946",
     N = (0, l.v)(() => ({
-        dismissedChannelIds: s.w.get(A) ?? [],
+        dismissedChannelIds: s.w.get(p) ?? [],
         dismissChannel: (e) => {
             N.setState((t) => {
                 let n = [...t.dismissedChannelIds, e];
-                return (s.w.set(A, n), { dismissedChannelIds: n });
+                return (s.w.set(p, n), { dismissedChannelIds: n });
             });
         },
     }));
@@ -35,7 +35,7 @@ n.d(
     {
         A: function () {
             let e = (0, a.bG)([c.A], () => c.A.getChannel(h)),
-                t = (0, o.Ay)(e);
+                t = (0, d.Ay)(e);
             function n() {
                 N.getState().dismissChannel(h);
             }
@@ -50,7 +50,7 @@ n.d(
                               (0, i.jsx)(u.ExperimentalLfgIcon, { size: "xs", color: "currentColor" }),
                           channelName: t,
                           onChannelClick: () => {
-                              ((0, d.pX)(m.BVt.CHANNEL(e.guild_id, e.id)), n());
+                              ((0, o.pX)(m.BVt.CHANNEL(e.guild_id, e.id)), n());
                           },
                           onDismissClick: () => n(),
                       }),
@@ -59,7 +59,7 @@ n.d(
         L: function (e) {
             let { dismissedChannelIds: t } = N(),
                 n = t?.includes(h);
-            return null != (0, a.bG)([c.A], () => c.A.getChannel(h)) && p.has(e) && !n;
+            return null != (0, a.bG)([c.A], () => c.A.getChannel(h)) && A.has(e) && !n;
         },
     },
 );

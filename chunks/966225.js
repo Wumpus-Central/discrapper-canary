@@ -146,7 +146,7 @@ function I(e) {
         ? null
         : l.createElement(y.Provider, { value: c }, l.createElement(m.Provider, { children: r, value: E }));
 }
-function P(e) {
+function k(e) {
     let { children: t, location: r } = e;
     return (function (e, t) {
         let r;
@@ -321,10 +321,10 @@ function P(e) {
     );
 }
 c.startTransition;
-var k =
-    (((i = k || {})[(i.pending = 0)] = "pending"), (i[(i.success = 1)] = "success"), (i[(i.error = 2)] = "error"), i);
+var A =
+    (((i = A || {})[(i.pending = 0)] = "pending"), (i[(i.success = 1)] = "success"), (i[(i.error = 2)] = "error"), i);
 (new Promise(() => {}), l.Component);
-var A = r(806163);
+var N = r(806163);
 try {
     window.__reactRouterVersion = "6";
 } catch (e) {}
@@ -340,22 +340,22 @@ try {
     ((a = u || (u = {})).UseFetcher = "useFetcher"),
     (a.UseFetchers = "useFetchers"),
     (a.UseScrollRestoration = "useScrollRestoration"));
-let N =
+let P =
     "u" > typeof window && void 0 !== window.document && void 0 !== window.document.createElement
         ? l.useLayoutEffect
         : () => {};
 function j(e) {
     let { children: t } = e,
-        r = (0, A.W6)(),
+        r = (0, N.W6)(),
         [n, i] = l.useState(() => ({ location: r.location, action: r.action }));
     return (
-        N(() => {
+        P(() => {
             r.listen((e, t) => i({ location: e, action: t }));
         }, [r]),
         l.createElement(
             I,
             { navigationType: n.action, location: n.location, navigator: r },
-            l.createElement(P, null, l.createElement(D, { path: "*", element: t })),
+            l.createElement(k, null, l.createElement(D, { path: "*", element: t })),
         )
     );
 }

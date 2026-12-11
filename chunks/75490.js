@@ -19,24 +19,24 @@ r.d(
                 c = (0, a.useRef)(!1),
                 [, d] = (0, a.useState)(!1),
                 f = (0, a.useRef)(null),
-                p = (0, a.useRef)(null),
-                [, h] = (0, a.useState)(null),
+                h = (0, a.useRef)(null),
+                [, p] = (0, a.useState)(null),
                 m = (0, a.useMemo)(() => o(e.selectedKeys), [e.selectedKeys]),
                 g = (0, a.useMemo)(() => o(e.defaultSelectedKeys, new (0, n.L)()), [e.defaultSelectedKeys]),
                 [y, v] = (0, i.P)(m, g, e.onSelectionChange),
                 b = (0, a.useMemo)(() => (e.disabledKeys ? new Set(e.disabledKeys) : new Set()), [e.disabledKeys]),
-                [w, _] = (0, a.useState)(l);
-            "replace" === l && "toggle" === w && "object" == typeof y && 0 === y.size && _("replace");
+                [_, w] = (0, a.useState)(l);
+            "replace" === l && "toggle" === _ && "object" == typeof y && 0 === y.size && w("replace");
             let E = (0, a.useRef)(l);
             return (
                 (0, a.useEffect)(() => {
-                    l !== E.current && (_(l), (E.current = l));
+                    l !== E.current && (w(l), (E.current = l));
                 }, [l]),
                 {
                     selectionMode: t,
                     disallowEmptySelection: r,
-                    selectionBehavior: w,
-                    setSelectionBehavior: _,
+                    selectionBehavior: _,
+                    setSelectionBehavior: w,
                     get isFocused() {
                         return c.current;
                     },
@@ -47,11 +47,11 @@ r.d(
                         return f.current;
                     },
                     get childFocusStrategy() {
-                        return p.current;
+                        return h.current;
                     },
                     setFocusedKey(e) {
                         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "first";
-                        ((f.current = e), (p.current = t), h(e));
+                        ((f.current = e), (h.current = t), p(e));
                     },
                     selectedKeys: y,
                     setSelectedKeys(e) {

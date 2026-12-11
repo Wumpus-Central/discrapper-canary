@@ -1,28 +1,28 @@
-var a = c(582128),
-    n = c(451988);
-c.d(
-    u,
+var i = n(582128),
+    r = n(451988);
+n.d(
+    t,
     {},
     {
-        A: function (e, u) {
-            let [c, s] = a.useState(!1),
-                t = a.useRef(new n.J_(u, () => s(!1))),
-                r = a.useRef(new n.J_(e, () => s(!0))),
-                l = a.useCallback(() => {
-                    (t.current.cancel(), r.current.cancel());
+        A: function (e, t) {
+            let [n, a] = i.useState(!1),
+                s = i.useRef(new r.J_(t, () => a(!1))),
+                l = i.useRef(new r.J_(e, () => a(!0))),
+                o = i.useCallback(() => {
+                    (s.current.cancel(), l.current.cancel());
                 }, []);
-            a.useEffect(() => l, [l]);
-            let d = a.useCallback(() => {
-                (l(), t.current.delay());
-            }, [l]);
+            i.useEffect(() => o, [o]);
+            let d = i.useCallback(() => {
+                (o(), s.current.delay());
+            }, [o]);
             return {
-                isHovered: c,
-                setIsHovered: s,
-                onMouseEnter: a.useCallback(() => {
-                    (l(), r.current.delay());
-                }, [l]),
+                isHovered: n,
+                setIsHovered: a,
+                onMouseEnter: i.useCallback(() => {
+                    (o(), l.current.delay());
+                }, [o]),
                 onMouseLeave: d,
-                cancelTimers: l,
+                cancelTimers: o,
             };
         },
     },

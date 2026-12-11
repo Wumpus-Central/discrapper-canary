@@ -1,3 +1,3 @@
-var l,
-    s = (((l = {}).TEXT = "text"), (l.NUMBER = "number"), (l.IMAGE = "image"), (l.DURATION = "duration"), l);
-n.d(t, {}, { P: s });
+var i,
+    r = (((i = {}).TEXT = "text"), (i.NUMBER = "number"), (i.IMAGE = "image"), (i.DURATION = "duration"), i);
+n.d(t, {}, { P: r });

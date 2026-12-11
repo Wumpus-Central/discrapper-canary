@@ -100,8 +100,8 @@ function Q(e, t) {
             (0, X.xb)(e);
     }
 }
-var J = n(400845);
-let Z = (0, J.Ay)({
+var Z = n(400845);
+let J = (0, Z.Ay)({
         kind: "user",
         name: "2025-11-global-frame-pool-lock",
         defaultConfig: { enabled: !1 },
@@ -175,7 +175,7 @@ let el = [
         { name: "small_NC", maxSampleRate: 16e3, filename: "krisp-nc-o-lite-v1.kef" },
         { name: "full_NC", maxSampleRate: 96e3, filename: "krisp-nc-o-med-v7-fp16.kef" },
     ],
-    eo = (0, J.Ay)({
+    eo = (0, Z.Ay)({
         kind: "user",
         name: "2025-10-low-latency-rate-control",
         defaultConfig: { enabled: !1 },
@@ -194,7 +194,7 @@ let ec = (0, Y.mj)({
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }),
-    eu = (0, J.Ay)({
+    eu = (0, Z.Ay)({
         kind: "user",
         name: "2026-07-nvenc-reconstructed-frames",
         defaultConfig: { enabled: !1 },
@@ -287,7 +287,7 @@ var ev = n(967347),
     eX = n(146587);
 let eq = new I.A("MediaEngineStore"),
     eQ = "MediaEngineStore",
-    eJ = {
+    eZ = {
         useAGC2: !0,
         enableAnalog: !1,
         enableDigital: !0,
@@ -298,7 +298,7 @@ let eq = new I.A("MediaEngineStore"),
         max_output_noise_level_dbfs: -50,
         fixed_gain_db: 0,
     },
-    eZ = { left: 1, right: 1 },
+    eJ = { left: 1, right: 1 },
     e0 = 5 * ew.A.Millis.SECOND,
     e1 = 2 * ew.A.Millis.SECOND,
     e2 = 30 * ew.A.Millis.SECOND,
@@ -445,8 +445,8 @@ let tH = new Set(),
     tX = !1,
     tq = !0,
     tQ = !1,
-    tJ = !1,
     tZ = !1,
+    tJ = !1,
     t0 = !1,
     t1 = {};
 function t2(e) {
@@ -562,7 +562,7 @@ function t7() {
                         hdrCaptureMode: n,
                         enableGlobalFramePoolLock: (function (e) {
                             let { location: t, disable: n = !1 } = e;
-                            return n ? Z.definition.defaultConfig : Z.getConfig({ location: t });
+                            return n ? J.definition.defaultConfig : J.getConfig({ location: t });
                         })({ location: "updateVideo" }).enabled,
                         useGraphicsCaptureDirtyRegions: l,
                         videoHookAllowDx12: o,
@@ -665,7 +665,7 @@ function nn(e, t) {
         P.h.dispatch({ type: "MEDIA_ENGINE_VIDEO_FILTER_ERROR", code: e, target: n ? "live" : "preview" }));
 }
 function ni(e) {
-    return { enabled: e, ...(e ? eJ : { useAGC2: !1 }) };
+    return { enabled: e, ...(e ? eZ : { useAGC2: !1 }) };
 }
 function nr(e, t) {
     e.setAutomaticGainControl(ni(t));
@@ -1312,7 +1312,7 @@ class nG extends L.Ay.Store {
                 if (!e9.supports(ez.O5.VAAPI) || window.DiscordNative?.processUtils?.getSystemInfo == null) return;
                 let e = await window.DiscordNative.processUtils.getSystemInfo();
                 (e.electronGPUInfo?.gpuDevice ?? []).some((e) => 4098 === e.vendorId) &&
-                    ((tZ = !0), (tJ = e9.supports(ez.O5.GAMESCOPE_CAPTURE)));
+                    ((tJ = !0), (tZ = e9.supports(ez.O5.GAMESCOPE_CAPTURE)));
             })(),
             l.reset(),
             (0, ev.w)().then((e) => {
@@ -1629,7 +1629,7 @@ class nG extends L.Ay.Store {
     getLocalPan(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : ez.x.DEFAULT,
             n = t6(t).localPans[e];
-        return null != n ? n : eZ;
+        return null != n ? n : eJ;
     }
     getLocalVolume(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : ez.x.DEFAULT,
@@ -1832,7 +1832,7 @@ class nG extends L.Ay.Store {
         return e9.supports(ez.O5.NATIVE_SCREENSHARE_PICKER);
     }
     getUseVaapiEncoder() {
-        return tZ;
+        return tJ;
     }
     getVideoEncoderExperiments(e, t) {
         let n = ["unk"];
@@ -1853,7 +1853,7 @@ class nG extends L.Ay.Store {
         return (n.push("linux-vulkan"), n.join(","));
     }
     getUseGamescopeCapture() {
-        return tJ;
+        return tZ;
     }
     getSpeakingWhileMuted() {
         return tS;

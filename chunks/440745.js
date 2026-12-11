@@ -15,28 +15,28 @@
         var n,
             i,
             d,
-            p,
             h,
+            p,
             m,
             g,
             y,
             v,
             b,
-            w,
             _,
+            w,
             E,
-            C,
             x,
             T,
-            S,
+            C,
             P,
-            M,
+            S,
             k,
+            A,
             R =
                 ((i = { r: 0, g: 0, b: 0 }),
                 (d = 1),
-                (p = null),
                 (h = null),
+                (p = null),
                 (m = null),
                 (g = !1),
                 (y = !1),
@@ -45,78 +45,78 @@
                         e = e.replace(a, "").replace(o, "").toLowerCase();
                         var t,
                             r = !1;
-                        if (A[e]) ((e = A[e]), (r = !0));
+                        if (M[e]) ((e = M[e]), (r = !0));
                         else if ("transparent" == e) return { r: 0, g: 0, b: 0, a: 0, format: "name" };
-                        return (t = B.rgb.exec(e))
+                        return (t = V.rgb.exec(e))
                             ? { r: t[1], g: t[2], b: t[3] }
-                            : (t = B.rgba.exec(e))
+                            : (t = V.rgba.exec(e))
                               ? { r: t[1], g: t[2], b: t[3], a: t[4] }
-                              : (t = B.hsl.exec(e))
+                              : (t = V.hsl.exec(e))
                                 ? { h: t[1], s: t[2], l: t[3] }
-                                : (t = B.hsla.exec(e))
+                                : (t = V.hsla.exec(e))
                                   ? { h: t[1], s: t[2], l: t[3], a: t[4] }
-                                  : (t = B.hsv.exec(e))
+                                  : (t = V.hsv.exec(e))
                                     ? { h: t[1], s: t[2], v: t[3] }
-                                    : (t = B.hsva.exec(e))
+                                    : (t = V.hsva.exec(e))
                                       ? { h: t[1], s: t[2], v: t[3], a: t[4] }
-                                      : (t = B.hex8.exec(e))
+                                      : (t = V.hex8.exec(e))
                                         ? {
-                                              r: N(t[1]),
-                                              g: N(t[2]),
-                                              b: N(t[3]),
-                                              a: N(t[4]) / 255,
+                                              r: L(t[1]),
+                                              g: L(t[2]),
+                                              b: L(t[3]),
+                                              a: L(t[4]) / 255,
                                               format: r ? "name" : "hex8",
                                           }
-                                        : (t = B.hex6.exec(e))
-                                          ? { r: N(t[1]), g: N(t[2]), b: N(t[3]), format: r ? "name" : "hex" }
-                                          : (t = B.hex4.exec(e))
+                                        : (t = V.hex6.exec(e))
+                                          ? { r: L(t[1]), g: L(t[2]), b: L(t[3]), format: r ? "name" : "hex" }
+                                          : (t = V.hex4.exec(e))
                                             ? {
-                                                  r: N(t[1] + "" + t[1]),
-                                                  g: N(t[2] + "" + t[2]),
-                                                  b: N(t[3] + "" + t[3]),
-                                                  a: N(t[4] + "" + t[4]) / 255,
+                                                  r: L(t[1] + "" + t[1]),
+                                                  g: L(t[2] + "" + t[2]),
+                                                  b: L(t[3] + "" + t[3]),
+                                                  a: L(t[4] + "" + t[4]) / 255,
                                                   format: r ? "name" : "hex8",
                                               }
-                                            : !!(t = B.hex3.exec(e)) && {
-                                                  r: N(t[1] + "" + t[1]),
-                                                  g: N(t[2] + "" + t[2]),
-                                                  b: N(t[3] + "" + t[3]),
+                                            : !!(t = V.hex3.exec(e)) && {
+                                                  r: L(t[1] + "" + t[1]),
+                                                  g: L(t[2] + "" + t[2]),
+                                                  b: L(t[3] + "" + t[3]),
                                                   format: r ? "name" : "hex",
                                               };
                     })(n)),
                 "object" == typeof n &&
-                    ($(n.r) && $(n.g) && $(n.b)
+                    (B(n.r) && B(n.g) && B(n.b)
                         ? ((v = n.r),
                           (b = n.g),
-                          (w = n.b),
-                          (i = { r: 255 * I(v, 255), g: 255 * I(b, 255), b: 255 * I(w, 255) }),
+                          (_ = n.b),
+                          (i = { r: 255 * I(v, 255), g: 255 * I(b, 255), b: 255 * I(_, 255) }),
                           (g = !0),
                           (y = "%" === String(n.r).substr(-1) ? "prgb" : "rgb"))
-                        : $(n.h) && $(n.s) && $(n.v)
-                          ? ((p = F(n.s)),
-                            (h = F(n.v)),
-                            (_ = n.h),
-                            (E = p),
-                            (C = h),
-                            (_ = 6 * I(_, 360)),
+                        : B(n.h) && B(n.s) && B(n.v)
+                          ? ((h = F(n.s)),
+                            (p = F(n.v)),
+                            (w = n.h),
+                            (E = h),
+                            (x = p),
+                            (w = 6 * I(w, 360)),
                             (E = I(E, 100)),
-                            (C = I(C, 100)),
-                            (x = t.floor(_)),
-                            (T = _ - x),
-                            (S = C * (1 - E)),
-                            (P = C * (1 - T * E)),
-                            (M = C * (1 - (1 - T) * E)),
+                            (x = I(x, 100)),
+                            (T = t.floor(w)),
+                            (C = w - T),
+                            (P = x * (1 - E)),
+                            (S = x * (1 - C * E)),
+                            (k = x * (1 - (1 - C) * E)),
                             (i = {
-                                r: 255 * [C, P, S, S, M, C][(k = x % 6)],
-                                g: 255 * [M, C, C, P, S, S][k],
-                                b: 255 * [S, S, M, C, C, P][k],
+                                r: 255 * [x, S, P, P, k, x][(A = T % 6)],
+                                g: 255 * [k, x, x, S, P, P][A],
+                                b: 255 * [P, P, k, x, x, S][A],
                             }),
                             (g = !0),
                             (y = "hsv"))
-                          : $(n.h) &&
-                            $(n.s) &&
-                            $(n.l) &&
-                            ((p = F(n.s)),
+                          : B(n.h) &&
+                            B(n.s) &&
+                            B(n.l) &&
+                            ((h = F(n.s)),
                             (m = F(n.l)),
                             (i = (function (e, t, r) {
                                 var n, i, a;
@@ -136,7 +136,7 @@
                                     ((n = o(l, s, e + 1 / 3)), (i = o(l, s, e)), (a = o(l, s, e - 1 / 3)));
                                 }
                                 return { r: 255 * n, g: 255 * i, b: 255 * a };
-                            })(n.h, p, m)),
+                            })(n.h, h, m)),
                             (g = !0),
                             (y = "hsl")),
                     n.hasOwnProperty("a") && (d = n.a)),
@@ -163,7 +163,7 @@
             (this._ok = R.ok),
             (this._tc_id = s++));
     }
-    function p(e, t, r) {
+    function h(e, t, r) {
         e = I(e, 255);
         var n,
             i,
@@ -187,7 +187,7 @@
         }
         return { h: n, s: i, l: s };
     }
-    function h(e, t, r) {
+    function p(e, t, r) {
         e = I(e, 255);
         var n,
             i = c(e, (t = I(t, 255)), (r = I(r, 255))),
@@ -210,7 +210,7 @@
         return { h: n, s: 0 === i ? 0 : o / i, v: i };
     }
     function m(e, t, r, n) {
-        var i = [L(l(e).toString(16)), L(l(t).toString(16)), L(l(r).toString(16))];
+        var i = [N(l(e).toString(16)), N(l(t).toString(16)), N(l(r).toString(16))];
         return n &&
             i[0].charAt(0) == i[0].charAt(1) &&
             i[1].charAt(0) == i[1].charAt(1) &&
@@ -219,7 +219,7 @@
             : i.join("");
     }
     function g(e, t, r, n) {
-        return [L(j(n)), L(l(e).toString(16)), L(l(t).toString(16)), L(l(r).toString(16))].join("");
+        return [N(j(n)), N(l(e).toString(16)), N(l(t).toString(16)), N(l(r).toString(16))].join("");
     }
     function y(e, t) {
         t = 0 === t ? 0 : t || 10;
@@ -234,12 +234,12 @@
     function b(e) {
         return f(e).desaturate(100);
     }
-    function w(e, t) {
+    function _(e, t) {
         t = 0 === t ? 0 : t || 10;
         var r = f(e).toHsl();
         return ((r.l += t / 100), (r.l = D(r.l)), f(r));
     }
-    function _(e, t) {
+    function w(e, t) {
         t = 0 === t ? 0 : t || 10;
         var r = f(e).toRgb();
         return (
@@ -254,21 +254,21 @@
         var r = f(e).toHsl();
         return ((r.l -= t / 100), (r.l = D(r.l)), f(r));
     }
-    function C(e, t) {
+    function x(e, t) {
         var r = f(e).toHsl(),
             n = (r.h + t) % 360;
         return ((r.h = n < 0 ? 360 + n : n), f(r));
     }
-    function x(e) {
+    function T(e) {
         var t = f(e).toHsl();
         return ((t.h = (t.h + 180) % 360), f(t));
     }
-    function T(e) {
+    function C(e) {
         var t = f(e).toHsl(),
             r = t.h;
         return [f(e), f({ h: (r + 120) % 360, s: t.s, l: t.l }), f({ h: (r + 240) % 360, s: t.s, l: t.l })];
     }
-    function S(e) {
+    function P(e) {
         var t = f(e).toHsl(),
             r = t.h;
         return [
@@ -278,12 +278,12 @@
             f({ h: (r + 270) % 360, s: t.s, l: t.l }),
         ];
     }
-    function P(e) {
+    function S(e) {
         var t = f(e).toHsl(),
             r = t.h;
         return [f(e), f({ h: (r + 72) % 360, s: t.s, l: t.l }), f({ h: (r + 216) % 360, s: t.s, l: t.l })];
     }
-    function M(e, t, r) {
+    function k(e, t, r) {
         ((t = t || 6), (r = r || 30));
         var n = f(e).toHsl(),
             i = 360 / r,
@@ -291,7 +291,7 @@
         for (n.h = (n.h - ((i * t) >> 1) + 720) % 360; --t;) ((n.h = (n.h + i) % 360), a.push(f(n)));
         return a;
     }
-    function k(e, t) {
+    function A(e, t) {
         t = t || 6;
         for (var r = f(e).toHsv(), n = r.h, i = r.s, a = r.v, o = [], s = 1 / t; t--;)
             (o.push(f({ h: n, s: i, v: a })), (a = (a + s) % 1));
@@ -340,11 +340,11 @@
             return ((this._a = O(e)), (this._roundA = l(100 * this._a) / 100), this);
         },
         toHsv: function () {
-            var e = h(this._r, this._g, this._b);
+            var e = p(this._r, this._g, this._b);
             return { h: 360 * e.h, s: e.s, v: e.v, a: this._a };
         },
         toHsvString: function () {
-            var e = h(this._r, this._g, this._b),
+            var e = p(this._r, this._g, this._b),
                 t = l(360 * e.h),
                 r = l(100 * e.s),
                 n = l(100 * e.v);
@@ -353,11 +353,11 @@
                 : "hsva(" + t + ", " + r + "%, " + n + "%, " + this._roundA + ")";
         },
         toHsl: function () {
-            var e = p(this._r, this._g, this._b);
+            var e = h(this._r, this._g, this._b);
             return { h: 360 * e.h, s: e.s, l: e.l, a: this._a };
         },
         toHslString: function () {
-            var e = p(this._r, this._g, this._b),
+            var e = h(this._r, this._g, this._b),
                 t = l(360 * e.h),
                 r = l(100 * e.s),
                 n = l(100 * e.l);
@@ -379,7 +379,7 @@
                 (n = this._b),
                 (i = this._a),
                 (a = e),
-                (o = [L(l(t).toString(16)), L(l(r).toString(16)), L(l(n).toString(16)), L(j(i))]),
+                (o = [N(l(t).toString(16)), N(l(r).toString(16)), N(l(n).toString(16)), N(j(i))]),
                 a &&
                 o[0].charAt(0) == o[0].charAt(1) &&
                 o[1].charAt(0) == o[1].charAt(1) &&
@@ -470,10 +470,10 @@
             return ((this._r = r._r), (this._g = r._g), (this._b = r._b), this.setAlpha(r._a), this);
         },
         lighten: function () {
-            return this._applyModification(w, arguments);
+            return this._applyModification(_, arguments);
         },
         brighten: function () {
-            return this._applyModification(_, arguments);
+            return this._applyModification(w, arguments);
         },
         darken: function () {
             return this._applyModification(E, arguments);
@@ -488,28 +488,28 @@
             return this._applyModification(b, arguments);
         },
         spin: function () {
-            return this._applyModification(C, arguments);
+            return this._applyModification(x, arguments);
         },
         _applyCombination: function (e, t) {
             return e.apply(null, [this].concat([].slice.call(t)));
         },
         analogous: function () {
-            return this._applyCombination(M, arguments);
-        },
-        complement: function () {
-            return this._applyCombination(x, arguments);
-        },
-        monochromatic: function () {
             return this._applyCombination(k, arguments);
         },
-        splitcomplement: function () {
-            return this._applyCombination(P, arguments);
-        },
-        triad: function () {
+        complement: function () {
             return this._applyCombination(T, arguments);
         },
-        tetrad: function () {
+        monochromatic: function () {
+            return this._applyCombination(A, arguments);
+        },
+        splitcomplement: function () {
             return this._applyCombination(S, arguments);
+        },
+        triad: function () {
+            return this._applyCombination(C, arguments);
+        },
+        tetrad: function () {
+            return this._applyCombination(P, arguments);
         },
     }),
         (f.fromRatio = function (e, t) {
@@ -585,7 +585,7 @@
                 ? s
                 : ((r.includeFallbackColors = !1), f.mostReadable(e, ["#fff", "#000"], r));
         }));
-    var A = (f.names = {
+    var M = (f.names = {
             aliceblue: "f0f8ff",
             antiquewhite: "faebd7",
             aqua: "0ff",
@@ -740,7 +740,7 @@
             var t = {};
             for (var r in e) e.hasOwnProperty(r) && (t[e[r]] = r);
             return t;
-        })(A));
+        })(M));
     function O(e) {
         return ((isNaN((e = parseFloat(e))) || e < 0 || e > 1) && (e = 1), e);
     }
@@ -756,10 +756,10 @@
     function D(e) {
         return u(1, c(0, e));
     }
-    function N(e) {
+    function L(e) {
         return parseInt(e, 16);
     }
-    function L(e) {
+    function N(e) {
         return 1 == e.length ? "0" + e : "" + e;
     }
     function F(e) {
@@ -768,7 +768,7 @@
     function j(e) {
         return t.round(255 * parseFloat(e)).toString(16);
     }
-    var B =
+    var V =
         ((n =
             "[\\s|\\(]+(" +
             (r = "(?:[-\\+]?\\d*\\.\\d+%?)|(?:[-\\+]?\\d+%?)") +
@@ -791,8 +791,8 @@
             hex4: /^#?([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
             hex8: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/,
         });
-    function $(e) {
-        return !!B.CSS_UNIT.exec(e);
+    function B(e) {
+        return !!V.CSS_UNIT.exec(e);
     }
     e.exports
         ? (e.exports = f)

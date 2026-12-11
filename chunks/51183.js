@@ -1,44 +1,44 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    r = n(582128),
     a = n(503698),
-    r = n.n(a),
-    s = n(866665),
+    s = n.n(a),
+    l = n(866665),
     o = n(565645),
-    u = n(7584),
+    d = n(7584),
     c = n(253932),
-    d = n(673375);
+    u = n(673375);
 n(851883);
-var m = n(607013);
+var _ = n(607013);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { emoji: t, className: n, animate: a = !0, hideTooltip: A = !1, tooltipDelay: p = 150 } = e,
-                h = c.Sf.useSetting(),
-                f = i.useRef(null),
-                g = null != t.id ? `:${t.name}:` : u.Ay.translateSurrogatesToInlineEmoji(t.name);
-            if (null == t.id && d.V.has(t.name))
-                return (0, l.jsx)("span", { className: r()(m.Zg, n), children: t.name });
-            let x = {
-                className: r()(m.Zg, n),
+            let { emoji: t, className: n, animate: a = !0, hideTooltip: E = !1, tooltipDelay: A = 150 } = e,
+                f = c.Sf.useSetting(),
+                h = r.useRef(null),
+                I = null != t.id ? `:${t.name}:` : d.Ay.translateSurrogatesToInlineEmoji(t.name);
+            if (null == t.id && u.V.has(t.name))
+                return (0, i.jsx)("span", { className: s()(_.Zg, n), children: t.name });
+            let p = {
+                className: s()(_.Zg, n),
                 emojiId: t.id,
                 emojiName: t.name,
-                alt: g,
+                alt: I,
                 autoplay: !0,
-                animated: !!(t.animated && h && a),
+                animated: !!(t.animated && f && a),
                 registerInnerRef: (e) => {
-                    f.current = e;
+                    h.current = e;
                 },
             };
-            return A
-                ? (0, l.jsx)(o.A, { ...x })
-                : (0, l.jsx)(s.m, {
-                      targetElementRef: f,
-                      text: g,
-                      delay: p,
+            return E
+                ? (0, i.jsx)(o.A, { ...p })
+                : (0, i.jsx)(l.m, {
+                      targetElementRef: h,
+                      text: I,
+                      delay: A,
                       ariaHidden: !0,
-                      children: (0, l.jsx)(o.A, { ...x }),
+                      children: (0, i.jsx)(o.A, { ...p }),
                   });
         },
     },

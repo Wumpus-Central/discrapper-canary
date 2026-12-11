@@ -1,17 +1,17 @@
-var l = n(73153),
-    i = n(820672);
+var i = n(73153),
+    r = n(820672);
 n.d(
     t,
     {},
     {
         p: function (e) {
-            (l.h.dispatch({ type: "STREAM_REQUEST_COOLDOWN_START", userId: e }),
+            (i.h.dispatch({ type: "STREAM_REQUEST_COOLDOWN_START", userId: e }),
                 setTimeout(() => {
-                    l.h.dispatch({ type: "STREAM_REQUEST_COOLDOWN_END", userId: e });
-                }, i.e));
+                    i.h.dispatch({ type: "STREAM_REQUEST_COOLDOWN_END", userId: e });
+                }, r.e));
         },
         q: function (e) {
-            l.h.dispatch({ type: "STREAM_REQUEST_REMINDER_DISMISS", messageId: e });
+            i.h.dispatch({ type: "STREAM_REQUEST_REMINDER_DISMISS", messageId: e });
         },
     },
 );

@@ -1,51 +1,51 @@
-var e = n(350835),
-    a = n(599026),
-    i = n(440594),
-    o = n(541806),
-    r = n(765379),
-    s = n(90644),
-    u = n(189117),
+var i = n(350835),
+    r = n(599026),
+    a = n(440594),
+    s = n(541806),
+    l = n(765379),
+    o = n(90644),
+    d = n(189117),
     c = n(82149),
-    p = n(146587);
+    u = n(146587);
 n.d(
-    l,
+    t,
     {},
     {
-        A: function (t) {
-            let l = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-                n = t?.name === "" ? null : t?.name,
-                d = t?.details === "" ? null : t?.details,
-                A = t?.state === "" ? null : t?.state,
-                m = t?.type === e.$.STREAMING ? (d ?? n) : n;
+        A: function (e) {
+            let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+                n = e?.name === "" ? null : e?.name,
+                _ = e?.details === "" ? null : e?.details,
+                E = e?.state === "" ? null : e?.state,
+                A = e?.type === i.$.STREAMING ? (_ ?? n) : n;
             if (
-                (t?.status_display_type === a.A.NAME && null != n
-                    ? (m = n)
-                    : t?.status_display_type === a.A.STATE && null != A
-                      ? (m = A)
-                      : t?.status_display_type === a.A.DETAILS && null != d && (m = d),
-                (0, r.A)(t) || (0, u.$_)(t))
+                (e?.status_display_type === r.A.NAME && null != n
+                    ? (A = n)
+                    : e?.status_display_type === r.A.STATE && null != E
+                      ? (A = E)
+                      : e?.status_display_type === r.A.DETAILS && null != _ && (A = _),
+                (0, l.A)(e) || (0, d.$_)(e))
             ) {
-                let t = (0, i.A)(n);
-                return { text: t, tooltip: t };
+                let e = (0, a.A)(n);
+                return { text: e, tooltip: e };
             }
-            if (t?.type === e.$.PLAYING && null != m)
-                return { text: m, tooltip: p.intl.formatToPlainString(p.t.lFApmz, { game: m }) };
-            if ((0, s.A)(t) && l && null != A) {
-                let t = A.split("; ")?.join(", ");
-                return { text: t, tooltip: p.intl.formatToPlainString(p.t.Vnuxue, { name: t }) };
+            if (e?.type === i.$.PLAYING && null != A)
+                return { text: A, tooltip: u.intl.formatToPlainString(u.t.lFApmz, { game: A }) };
+            if ((0, o.A)(e) && t && null != E) {
+                let e = E.split("; ")?.join(", ");
+                return { text: e, tooltip: u.intl.formatToPlainString(u.t.Vnuxue, { name: e }) };
             }
-            return (0, c.Cy)(t) && null != n
-                ? { text: n, tooltip: p.intl.formatToPlainString(p.t.pW3Ip3, { name: n }) }
-                : t?.type === e.$.LISTENING && null != m
-                  ? { text: m, tooltip: p.intl.formatToPlainString(p.t.Vnuxue, { name: m }) }
-                  : (0, o.A)(t) && l && null != d
-                    ? { text: d, tooltip: p.intl.formatToPlainString(p.t.pW3Ip3, { name: d }) }
-                    : t?.type === e.$.WATCHING && null != m
-                      ? { text: m, tooltip: p.intl.formatToPlainString(p.t.pW3Ip3, { name: m }) }
-                      : t?.type === e.$.COMPETING && null != m
-                        ? { text: m, tooltip: p.intl.formatToPlainString(p.t.QQ2wVE, { name: m }) }
-                        : t?.type === e.$.STREAMING && null != m
-                          ? { text: m, tooltip: p.intl.formatToPlainString(p.t["0wJXSh"], { name: m }) }
+            return (0, c.Cy)(e) && null != n
+                ? { text: n, tooltip: u.intl.formatToPlainString(u.t.pW3Ip3, { name: n }) }
+                : e?.type === i.$.LISTENING && null != A
+                  ? { text: A, tooltip: u.intl.formatToPlainString(u.t.Vnuxue, { name: A }) }
+                  : (0, s.A)(e) && t && null != _
+                    ? { text: _, tooltip: u.intl.formatToPlainString(u.t.pW3Ip3, { name: _ }) }
+                    : e?.type === i.$.WATCHING && null != A
+                      ? { text: A, tooltip: u.intl.formatToPlainString(u.t.pW3Ip3, { name: A }) }
+                      : e?.type === i.$.COMPETING && null != A
+                        ? { text: A, tooltip: u.intl.formatToPlainString(u.t.QQ2wVE, { name: A }) }
+                        : e?.type === i.$.STREAMING && null != A
+                          ? { text: A, tooltip: u.intl.formatToPlainString(u.t["0wJXSh"], { name: A }) }
                           : {};
         },
     },

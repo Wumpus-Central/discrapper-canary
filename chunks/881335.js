@@ -1,14 +1,14 @@
-var r = i(729937),
-    e = i(981616),
-    l = i(285933),
-    a = i(227005);
-i.d(
-    n,
+var i = n(729937),
+    r = n(981616),
+    a = n(285933),
+    s = n(227005);
+n.d(
+    t,
     {},
     {
-        A: async function (t, n, i) {
-            let { hasSpotifyAccount: u, activity: o, user: c } = t;
-            (0, a.A)(u) && null != o && null != o.sync_id && (await (0, e.dM)(), r.ZH(o, c.id), (0, l.A)(n, c, o, i));
+        A: async function (e, t, n) {
+            let { hasSpotifyAccount: l, activity: o, user: d } = e;
+            (0, s.A)(l) && null != o && null != o.sync_id && (await (0, r.dM)(), i.ZH(o, d.id), (0, a.A)(t, d, o, n));
         },
     },
 );

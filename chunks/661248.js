@@ -1,4 +1,4 @@
-p.exports = {
+e.exports = {
     XM: "popoutWrapper_NbMTpy",
     XG: "scroller_NbMTpy",
     HD: "avatars_NbMTpy",

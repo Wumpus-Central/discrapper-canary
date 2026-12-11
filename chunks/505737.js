@@ -119,7 +119,7 @@ e.exports = {
                 else if (d) a[o] = d;
                 else {
                     var f = l && n[o];
-                    if (f) for (var p in f) a[p] = "";
+                    if (f) for (var h in f) a[h] = "";
                     else a[o] = "";
                 }
             }

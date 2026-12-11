@@ -1,11 +1,11 @@
 var i = n(582128),
     r = n(115560);
-function a(e, t) {
+function o(e, t) {
     var n = e.x,
         i = e.y;
     return n > t.x && n < t.x + t.width && i > t.y && i < t.y + t.height;
 }
-function o(e, t, n, i) {
+function a(e, t, n, i) {
     var r = Math.abs(t);
     return 0.5 * e * i * n * r * r * (t > 0 ? -1 : 1);
 }
@@ -30,8 +30,8 @@ var u = (function () {
                 var n = e.wind * t,
                     i = -e.gravity * t;
                 return {
-                    x: n + o(this.dragCoefficient.x, this.velocity.x, this.airResistanceArea.x, e.density),
-                    y: i + o(this.dragCoefficient.y, this.velocity.y, this.airResistanceArea.y, e.density),
+                    x: n + a(this.dragCoefficient.x, this.velocity.x, this.airResistanceArea.x, e.density),
+                    y: i + a(this.dragCoefficient.y, this.velocity.y, this.airResistanceArea.y, e.density),
                 };
             }),
             (e.prototype.update = function (e) {
@@ -40,10 +40,10 @@ var u = (function () {
                 (this.rotation.update(n), this.dragCoefficient.update(n));
                 var i = this.getNewForces(e, n),
                     r = i.x,
-                    a = i.y;
+                    o = i.y;
                 (this.velocity.update(n),
                     (this.velocity.x += r),
-                    (this.velocity.y += a),
+                    (this.velocity.y += o),
                     this.position.update(n),
                     (this.position.x += this.velocity.x * n),
                     (this.position.y += this.velocity.y * n),
@@ -56,9 +56,9 @@ var u = (function () {
                 var n = t / 100,
                     i = this.velocity.previewUpdate(n),
                     r = this.getNewForces(e, n),
-                    a = r.x,
-                    o = r.y;
-                ((i.x += a), (i.y += o));
+                    o = r.x,
+                    a = r.y;
+                ((i.x += o), (i.y += a));
                 var u = this.position.previewUpdate(n);
                 return ((u.x += i.x * n), (u.y += i.y * n), u);
             }),
@@ -122,8 +122,8 @@ var u = (function () {
         airResistanceArea: { type: "static", value: 0.001 },
         opacity: { type: "static", value: 1 },
     },
-    l = function (e, t) {
-        return (l =
+    c = function (e, t) {
+        return (c =
             Object.setPrototypeOf ||
             ({ __proto__: [] } instanceof Array &&
                 function (e, t) {
@@ -133,16 +133,16 @@ var u = (function () {
                 for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n]);
             })(e, t);
     };
-function c(e, t) {
+function l(e, t) {
     if ("function" != typeof t && null !== t)
         throw TypeError("Class extends value " + String(t) + " is not a constructor or null");
     function n() {
         this.constructor = e;
     }
-    (l(e, t), (e.prototype = null === t ? Object.create(t) : ((n.prototype = t.prototype), new n())));
+    (c(e, t), (e.prototype = null === t ? Object.create(t) : ((n.prototype = t.prototype), new n())));
 }
-var d = function () {
-        return (d =
+var f = function () {
+        return (f =
             Object.assign ||
             function (e) {
                 for (var t, n = 1, i = arguments.length; n < i; n++)
@@ -150,10 +150,10 @@ var d = function () {
                 return e;
             }).apply(this, arguments);
     },
-    f = function (e) {
+    d = function (e) {
         this.value = e;
     },
-    h = (function () {
+    p = (function () {
         function e(e, t, n) {
             ((this._x = e), (this._y = n ? e : t));
         }
@@ -187,19 +187,19 @@ var d = function () {
             e
         );
     })(),
-    p = (function (e) {
+    h = (function (e) {
         function t(t, n, i, r) {
-            var a = e.call(this, t, n, r) || this;
-            return ((a._z = r ? t : i), a);
+            var o = e.call(this, t, n, r) || this;
+            return ((o._z = r ? t : i), o);
         }
         return (
-            c(t, e),
+            l(t, e),
             (t.prototype.update = function (t) {
                 (e.prototype.update.call(this, t), this._z.update(t));
             }),
             (t.prototype.previewUpdate = function (t) {
                 var n = e.prototype.previewUpdate.call(this, t);
-                return d(d({}, n), { z: this._z.previewUpdate(t) });
+                return f(f({}, n), { z: this._z.previewUpdate(t) });
             }),
             Object.defineProperty(t.prototype, "z", {
                 get: function () {
@@ -213,27 +213,27 @@ var d = function () {
             }),
             t
         );
-    })(h),
-    y = (function (e) {
+    })(p),
+    v = (function (e) {
         function t() {
             return (null !== e && e.apply(this, arguments)) || this;
         }
         return (
-            c(t, e),
+            l(t, e),
             (t.prototype.update = function () {}),
             (t.prototype.previewUpdate = function () {
                 return this.value;
             }),
             t
         );
-    })(f),
-    v = (function (e) {
+    })(d),
+    y = (function (e) {
         function t(t, n) {
             var i = e.call(this, t) || this;
             return ((i.addValue = n), i);
         }
         return (
-            c(t, e),
+            l(t, e),
             (t.prototype.update = function (e) {
                 this.value = this.previewUpdate(e);
             }),
@@ -242,19 +242,19 @@ var d = function () {
             }),
             t
         );
-    })(f),
+    })(d),
     m = (function (e) {
-        function t(t, n, i, r, a, o) {
+        function t(t, n, i, r, o, a) {
             var u = e.call(this, t) || this;
             ((u.min = n), (u.max = i), (u.duration = r));
             var s = (u.value / (u.max - u.min)) * u.duration,
-                l = isNaN(s) ? 0 : s;
+                c = isNaN(s) ? 0 : s;
             return (
-                (u.timePassed = l < 0 ? u.duration - l : l), (u.directionMultiplier = a), (u.easingFunction = o), u
+                (u.timePassed = c < 0 ? u.duration - c : c), (u.directionMultiplier = o), (u.easingFunction = a), u
             );
         }
         return (
-            c(t, e),
+            l(t, e),
             (t.prototype.update = function (e) {
                 var t = this.doUpdate(e),
                     n = t[0],
@@ -270,77 +270,77 @@ var d = function () {
                     n = this.timePassed + e * this.directionMultiplier,
                     i = Math.min(Math.max(n, 0), this.duration),
                     r = n < 0 || n > this.duration ? -1 * this.directionMultiplier : this.directionMultiplier,
-                    a = this.easingFunction(i, this.min, t, this.duration);
-                return [isNaN(a) ? 0 : a, i, r];
+                    o = this.easingFunction(i, this.min, t, this.duration);
+                return [isNaN(o) ? 0 : o, i, r];
             }),
             t
         );
-    })(f);
-function w(e, t) {
+    })(d);
+function g(e, t) {
     return e === t ? e : Math.random() * (t - e + 1) + e;
 }
-function x(e) {
-    var t = Math.floor(w(0, e.length - 1));
+function w(e) {
+    var t = Math.floor(g(0, e.length - 1));
     return [e[t], t];
 }
-function g(e, t) {
-    return x([e, t])[0];
+function x(e, t) {
+    return w([e, t])[0];
 }
 function b(e) {
     return "number" == typeof e ? { x: e, y: e } : e;
 }
-function R(e) {
+function C(e) {
     return "number" == typeof e ? { x: e, y: e, z: e } : e;
 }
-function C(e) {
+function R(e) {
     return (function (e) {
         switch (e.type) {
             case "static":
                 var t = b(e.value);
-                return new h(new y(t.x), new y(t.y), e.uniformVectorValues);
+                return new p(new v(t.x), new v(t.y), e.uniformVectorValues);
             case "static-random":
                 var n = b(e.minValue),
                     i = b(e.maxValue);
-                return new h(new y(w(n.x, i.x)), new y(w(n.y, i.y)), e.uniformVectorValues);
+                return new p(new v(g(n.x, i.x)), new v(g(n.y, i.y)), e.uniformVectorValues);
             case "linear":
                 t = b(e.value);
                 var r = b(e.addValue);
-                return new h(new v(t.x, r.x), new v(t.y, r.y), e.uniformVectorValues);
+                return new p(new y(t.x, r.x), new y(t.y, r.y), e.uniformVectorValues);
             case "linear-random":
                 ((n = b(e.minValue)), (i = b(e.maxValue)));
-                var a = b(e.minAddValue),
-                    o = b(e.maxAddValue);
-                return new h(new v(w(n.x, i.x), w(a.x, o.x)), new v(w(n.y, i.y), w(a.x, o.x)), e.uniformVectorValues);
+                var o = b(e.minAddValue),
+                    a = b(e.maxAddValue);
+                return new p(new y(g(n.x, i.x), g(o.x, a.x)), new y(g(n.y, i.y), g(o.x, a.x)), e.uniformVectorValues);
             case "oscillating":
                 t = b(e.value);
                 var u = b(e.start),
                     s = b(e.final),
-                    l = b(e.duration),
-                    c = b(e.direction);
-                return new h(
-                    new m(t.x, u.x, s.x, l.x, c.x, e.easingFunction),
-                    new m(t.y, u.y, s.y, l.x, c.y, e.easingFunction),
+                    c = b(e.duration),
+                    l = b(e.direction);
+                return new p(
+                    new m(t.x, u.x, s.x, c.x, l.x, e.easingFunction),
+                    new m(t.y, u.y, s.y, c.x, l.y, e.easingFunction),
                     e.uniformVectorValues,
                 );
             case "oscillating-random":
                 ((n = b(e.minValue)), (i = b(e.maxValue)));
-                var d = b(e.minStart),
-                    f = b(e.maxStart),
-                    p = b(e.minFinal),
-                    R = b(e.maxFinal),
-                    C = b(e.minDuration),
-                    V = b(e.maxDuration),
-                    z = b(e.minDirection),
-                    k = b(e.maxDirection);
-                return new h(
-                    new m(w(n.x, i.x), w(d.x, f.x), w(p.x, R.x), w(C.x, V.x), g(z.x, k.x), x(e.easingFunctions)[0]),
-                    new m(w(n.y, i.y), w(d.y, f.y), w(p.y, R.y), w(C.y, V.y), g(z.y, k.y), x(e.easingFunctions)[0]),
+                var f = b(e.minStart),
+                    d = b(e.maxStart),
+                    h = b(e.minFinal),
+                    C = b(e.maxFinal),
+                    R = b(e.minDuration),
+                    _ = b(e.maxDuration),
+                    L = b(e.minDirection),
+                    V = b(e.maxDirection);
+                return new p(
+                    new m(g(n.x, i.x), g(f.x, d.x), g(h.x, C.x), g(R.x, _.x), x(L.x, V.x), w(e.easingFunctions)[0]),
+                    new m(g(n.y, i.y), g(f.y, d.y), g(h.y, C.y), g(R.y, _.y), x(L.y, V.y), w(e.easingFunctions)[0]),
                     e.uniformVectorValues,
                 );
         }
-    })(d(d({}, e), { valueType: "Vector2" }));
+    })(f(f({}, e), { valueType: "Vector2" }));
 }
-function V() {
+function _() {
     var e = i.useRef(!1),
         t = i.useRef({}),
         n = i.useCallback(function (e) {
@@ -375,20 +375,20 @@ function V() {
         )
     );
 }
-var z = i.forwardRef(function (e, t) {
-        var o = e.className,
-            l = e.environment,
-            c = e.onClick,
-            f = e.onMouseDown,
-            h = e.onMouseMove,
+var L = i.forwardRef(function (e, t) {
+        var a = e.className,
+            c = e.environment,
+            l = e.onClick,
+            d = e.onMouseDown,
+            p = e.onMouseMove,
             b = e.onMouseUp,
-            z = e.onBeforeRender,
-            k = e.onAfterRender,
-            F = e.requestAnimationFrame,
-            A = void 0 === F ? window.requestAnimationFrame : F,
-            P = e.cancelAnimationFrame,
-            _ = void 0 === P ? window.cancelAnimationFrame : P,
-            M = (function (e, t) {
+            L = e.onBeforeRender,
+            V = e.onAfterRender,
+            z = e.requestAnimationFrame,
+            O = void 0 === z ? window.requestAnimationFrame : z,
+            k = e.cancelAnimationFrame,
+            E = void 0 === k ? window.cancelAnimationFrame : k,
+            F = (function (e, t) {
                 var n = {};
                 for (var i in e) Object.prototype.hasOwnProperty.call(e, i) && 0 > t.indexOf(i) && (n[i] = e[i]);
                 if (null != e && "function" == typeof Object.getOwnPropertySymbols) {
@@ -411,66 +411,66 @@ var z = i.forwardRef(function (e, t) {
                 "requestAnimationFrame",
                 "cancelAnimationFrame",
             ]),
-            O = i.useRef(null),
-            D = V(),
-            E = D.isReady,
-            U = D.addReadyListener,
-            L = D.removeReadyListener,
-            H = D.setIsReady,
-            S = i.useRef(new Map()),
-            j = i.useRef(null),
+            P = i.useRef(null),
+            A = _(),
+            M = A.isReady,
+            j = A.addReadyListener,
+            D = A.removeReadyListener,
+            U = A.setIsReady,
+            N = i.useRef(new Map()),
+            S = i.useRef(null),
+            H = i.useRef(0),
             I = i.useRef(0),
-            N = i.useRef(0),
-            W = i.useCallback(
+            T = i.useCallback(
                 function () {
-                    var e = O.current;
+                    var e = P.current;
                     if (null != e) {
                         var t = e.getContext("2d");
                         if (null != t) {
                             (t.clearRect(0, 0, e.width, e.height),
-                                null == z || z(t),
-                                S.current.forEach(function (n, i) {
+                                null == L || L(t),
+                                N.current.forEach(function (n, i) {
                                     var r = n.confetti,
-                                        a = n.spriteCanvas;
-                                    (r.update(l), r.draw(a, t), r.shouldDestroy(e, l) && S.current.delete(i));
+                                        o = n.spriteCanvas;
+                                    (r.update(c), r.draw(o, t), r.shouldDestroy(e, c) && N.current.delete(i));
                                 }),
-                                null == k || k(t),
-                                S.current.size > 0
-                                    ? (j.current = A(W))
-                                    : (t.clearRect(0, 0, e.width, e.height), (j.current = null)));
+                                null == V || V(t),
+                                N.current.size > 0
+                                    ? (S.current = O(T))
+                                    : (t.clearRect(0, 0, e.width, e.height), (S.current = null)));
                             var n = Date.now();
-                            (0 !== I.current && (N.current = 1e3 / (n - I.current)), (I.current = n));
+                            (0 !== H.current && (I.current = 1e3 / (n - H.current)), (H.current = n));
                         }
                     }
                 },
-                [l, k, z, A],
+                [c, V, L, O],
             );
         i.useEffect(
             function () {
-                null != j.current && (_(j.current), (j.current = A(W)));
+                null != S.current && (E(S.current), (S.current = O(T)));
             },
-            [_, W, A],
+            [E, T, O],
         );
-        var T = i.useCallback(
+        var W = i.useCallback(
                 function (e, t) {
-                    (S.current.set(e.id, { confetti: e, spriteCanvas: t }), null == j.current && W());
+                    (N.current.set(e.id, { confetti: e, spriteCanvas: t }), null == S.current && T());
                 },
-                [W],
+                [T],
             ),
             B = i.useCallback(
-                function (e, t, n, i, a) {
-                    var o,
-                        l,
+                function (e, t, n, i, o) {
+                    var a,
                         c,
-                        f,
-                        h,
+                        l,
+                        d,
+                        p,
                         b,
-                        V,
-                        z,
-                        k =
-                            ((o = null != (z = e.id) ? z : (0, r.A)()),
-                            (l = d(d({ id: o }, s), e)),
-                            (f = (c = (function (e, t) {
+                        _,
+                        L,
+                        V =
+                            ((a = null != (L = e.id) ? L : (0, r.A)()),
+                            (c = f(f({ id: a }, s), e)),
+                            (d = (l = (function (e, t) {
                                 if (null != e) {
                                     var n = t.sprites.findIndex(function (t) {
                                         return "string" == typeof e
@@ -479,9 +479,9 @@ var z = i.forwardRef(function (e, t) {
                                     });
                                     if (-1 !== n) return [e, n];
                                 }
-                                return x(t.sprites);
+                                return w(t.sprites);
                             })(i, n))[0]),
-                            (h = c[1]),
+                            (p = l[1]),
                             (b = (function (e, t, n) {
                                 if (!("string" == typeof e || e.colorize)) return 0;
                                 var i =
@@ -490,111 +490,111 @@ var z = i.forwardRef(function (e, t) {
                                               return e === t;
                                           })
                                         : -1;
-                                return -1 !== i ? i : Math.floor(w(0, n.colors.length - 1));
-                            })(null != i ? i : f, a, n)),
+                                return -1 !== i ? i : Math.floor(g(0, n.colors.length - 1));
+                            })(null != i ? i : d, o, n)),
                             new u({
-                                id: o,
-                                position: C(l.position),
-                                velocity: C(l.velocity),
+                                id: a,
+                                position: R(c.position),
+                                velocity: R(c.velocity),
                                 rotation:
-                                    ((V = l.rotation),
+                                    ((_ = c.rotation),
                                     (function (e) {
                                         switch (e.type) {
                                             case "static":
-                                                var t = R(e.value);
-                                                return new p(new y(t.x), new y(t.y), new y(t.z), e.uniformVectorValues);
+                                                var t = C(e.value);
+                                                return new h(new v(t.x), new v(t.y), new v(t.z), e.uniformVectorValues);
                                             case "static-random":
-                                                var n = R(e.minValue),
-                                                    i = R(e.maxValue);
-                                                return new p(
-                                                    new y(w(n.x, i.x)),
-                                                    new y(w(n.y, i.y)),
-                                                    new y(w(n.z, i.z)),
+                                                var n = C(e.minValue),
+                                                    i = C(e.maxValue);
+                                                return new h(
+                                                    new v(g(n.x, i.x)),
+                                                    new v(g(n.y, i.y)),
+                                                    new v(g(n.z, i.z)),
                                                     e.uniformVectorValues,
                                                 );
                                             case "linear":
-                                                t = R(e.value);
-                                                var r = R(e.addValue);
-                                                return new p(
-                                                    new v(t.x, r.x),
-                                                    new v(t.y, r.y),
-                                                    new v(t.z, r.z),
+                                                t = C(e.value);
+                                                var r = C(e.addValue);
+                                                return new h(
+                                                    new y(t.x, r.x),
+                                                    new y(t.y, r.y),
+                                                    new y(t.z, r.z),
                                                     e.uniformVectorValues,
                                                 );
                                             case "linear-random":
-                                                ((n = R(e.minValue)), (i = R(e.maxValue)));
-                                                var a = R(e.minAddValue),
-                                                    o = R(e.maxAddValue);
-                                                return new p(
-                                                    new v(w(n.x, i.x), w(a.x, o.x)),
-                                                    new v(w(n.y, i.y), w(a.y, o.y)),
-                                                    new v(w(n.z, i.z), w(a.z, o.z)),
+                                                ((n = C(e.minValue)), (i = C(e.maxValue)));
+                                                var o = C(e.minAddValue),
+                                                    a = C(e.maxAddValue);
+                                                return new h(
+                                                    new y(g(n.x, i.x), g(o.x, a.x)),
+                                                    new y(g(n.y, i.y), g(o.y, a.y)),
+                                                    new y(g(n.z, i.z), g(o.z, a.z)),
                                                     e.uniformVectorValues,
                                                 );
                                             case "oscillating":
-                                                t = R(e.value);
-                                                var u = R(e.start),
-                                                    s = R(e.final),
-                                                    l = R(e.duration),
-                                                    c = R(e.direction);
-                                                return new p(
-                                                    new m(t.x, u.x, s.x, l.x, c.x, e.easingFunction),
-                                                    new m(t.y, u.y, s.y, l.z, c.y, e.easingFunction),
-                                                    new m(t.z, u.z, s.z, l.z, c.z, e.easingFunction),
+                                                t = C(e.value);
+                                                var u = C(e.start),
+                                                    s = C(e.final),
+                                                    c = C(e.duration),
+                                                    l = C(e.direction);
+                                                return new h(
+                                                    new m(t.x, u.x, s.x, c.x, l.x, e.easingFunction),
+                                                    new m(t.y, u.y, s.y, c.z, l.y, e.easingFunction),
+                                                    new m(t.z, u.z, s.z, c.z, l.z, e.easingFunction),
                                                     e.uniformVectorValues,
                                                 );
                                             case "oscillating-random":
-                                                ((n = R(e.minValue)), (i = R(e.maxValue)));
-                                                var d = R(e.minStart),
-                                                    f = R(e.maxStart),
-                                                    h = R(e.minFinal),
-                                                    b = R(e.maxFinal),
-                                                    C = R(e.minDuration),
-                                                    V = R(e.maxDuration),
-                                                    z = R(e.minDirection),
-                                                    k = R(e.maxDirection);
-                                                return new p(
+                                                ((n = C(e.minValue)), (i = C(e.maxValue)));
+                                                var f = C(e.minStart),
+                                                    d = C(e.maxStart),
+                                                    p = C(e.minFinal),
+                                                    b = C(e.maxFinal),
+                                                    R = C(e.minDuration),
+                                                    _ = C(e.maxDuration),
+                                                    L = C(e.minDirection),
+                                                    V = C(e.maxDirection);
+                                                return new h(
                                                     new m(
-                                                        w(n.x, i.x),
-                                                        w(d.x, f.x),
-                                                        w(h.x, b.x),
-                                                        w(C.x, V.x),
-                                                        g(z.x, k.x),
-                                                        x(e.easingFunctions)[0],
+                                                        g(n.x, i.x),
+                                                        g(f.x, d.x),
+                                                        g(p.x, b.x),
+                                                        g(R.x, _.x),
+                                                        x(L.x, V.x),
+                                                        w(e.easingFunctions)[0],
                                                     ),
                                                     new m(
-                                                        w(n.y, i.y),
-                                                        w(d.y, f.y),
-                                                        w(h.y, b.y),
-                                                        w(C.y, V.y),
-                                                        g(z.y, k.y),
-                                                        x(e.easingFunctions)[0],
+                                                        g(n.y, i.y),
+                                                        g(f.y, d.y),
+                                                        g(p.y, b.y),
+                                                        g(R.y, _.y),
+                                                        x(L.y, V.y),
+                                                        w(e.easingFunctions)[0],
                                                     ),
                                                     new m(
-                                                        w(n.z, i.z),
-                                                        w(d.z, f.z),
-                                                        w(h.z, b.z),
-                                                        w(C.z, V.z),
-                                                        g(z.z, k.z),
-                                                        x(e.easingFunctions)[0],
+                                                        g(n.z, i.z),
+                                                        g(f.z, d.z),
+                                                        g(p.z, b.z),
+                                                        g(R.z, _.z),
+                                                        x(L.z, V.z),
+                                                        w(e.easingFunctions)[0],
                                                     ),
                                                     e.uniformVectorValues,
                                                 );
                                         }
-                                    })(d(d({}, V), { valueType: "Vector3" }))),
-                                dragCoefficient: C(l.dragCoefficient),
-                                size: C(l.size),
+                                    })(f(f({}, _), { valueType: "Vector3" }))),
+                                dragCoefficient: R(c.dragCoefficient),
+                                size: R(c.size),
                                 opacity: (function (e) {
-                                    var t = d(d({}, e), { valueType: "number" });
+                                    var t = f(f({}, e), { valueType: "number" });
                                     switch (t.type) {
                                         case "static":
-                                            return new y(t.value);
+                                            return new v(t.value);
                                         case "static-random":
-                                            return new y(w(t.minValue, t.maxValue));
+                                            return new v(g(t.minValue, t.maxValue));
                                         case "linear":
-                                            return new v(t.value, t.addValue);
+                                            return new y(t.value, t.addValue);
                                         case "linear-random":
-                                            return new v(w(t.minValue, t.maxValue), w(t.minAddValue, t.maxAddValue));
+                                            return new y(g(t.minValue, t.maxValue), g(t.minAddValue, t.maxAddValue));
                                         case "oscillating":
                                             return new m(
                                                 t.value,
@@ -606,115 +606,115 @@ var z = i.forwardRef(function (e, t) {
                                             );
                                         case "oscillating-random":
                                             return new m(
-                                                w(t.minValue, t.maxValue),
-                                                w(t.minStart, t.maxStart),
-                                                w(t.minFinal, t.maxFinal),
-                                                w(t.minDuration, t.maxDuration),
-                                                g(t.minDirection, t.maxDirection),
-                                                x(t.easingFunctions)[0],
+                                                g(t.minValue, t.maxValue),
+                                                g(t.minStart, t.maxStart),
+                                                g(t.minFinal, t.maxFinal),
+                                                g(t.minDuration, t.maxDuration),
+                                                x(t.minDirection, t.maxDirection),
+                                                w(t.easingFunctions)[0],
                                             );
                                     }
-                                })(l.opacity),
-                                airResistanceArea: C(l.airResistanceArea),
+                                })(c.opacity),
+                                airResistanceArea: R(c.airResistanceArea),
                                 spriteX: b * n.spriteWidth + 2 * b,
-                                spriteY: h * n.spriteHeight + 2 * h,
+                                spriteY: p * n.spriteHeight + 2 * p,
                                 spriteWidth: n.spriteWidth,
                                 spriteHeight: n.spriteHeight,
                             }));
-                    return (T(k, t), k);
+                    return (W(V, t), V);
                 },
-                [T],
+                [W],
             ),
             X = i.useCallback(function (e) {
-                S.current.delete(e);
+                N.current.delete(e);
             }, []),
             Y = i.useCallback(function () {
-                return S.current.clear();
+                return N.current.clear();
             }, []),
             q = i.useCallback(function () {
-                return O.current;
+                return P.current;
             }, []);
         i.useImperativeHandle(
             t,
             function () {
                 return {
                     createConfetti: B,
-                    addConfetti: T,
+                    addConfetti: W,
                     deleteConfetti: X,
                     clearConfetti: Y,
                     getCanvas: q,
-                    addReadyListener: U,
-                    removeReadyListener: L,
-                    isReady: E,
+                    addReadyListener: j,
+                    removeReadyListener: D,
+                    isReady: M,
                 };
             },
-            [B, T, X, Y, q, U, L, E],
+            [B, W, X, Y, q, j, D, M],
         );
-        var G = i.useCallback(
+        var K = i.useCallback(
                 function (e, t) {
                     var n,
                         i,
                         r = t.clickHandler,
-                        o = t.mouseHandler;
-                    if (null != r || null != o) {
-                        var u = null == (n = O.current) ? void 0 : n.getBoundingClientRect();
+                        a = t.mouseHandler;
+                    if (null != r || null != a) {
+                        var u = null == (n = P.current) ? void 0 : n.getBoundingClientRect();
                         if (null != u) {
                             var s = (function (e, t) {
                                 if (null == t) throw Error("element should not be null");
                                 var n = t.getBoundingClientRect();
                                 return { x: e.clientX - n.left, y: e.clientY - n.top };
-                            })(e, O.current);
-                            if (a(s, { x: u.left, y: u.top, width: u.width, height: u.height })) {
-                                if (null != o) return o(e);
+                            })(e, P.current);
+                            if (o(s, { x: u.left, y: u.top, width: u.width, height: u.height })) {
+                                if (null != a) return a(e);
                                 if (null != r) {
-                                    var c = (-1e3 / N.current) * 2,
-                                        d = (function (e, t) {
+                                    var l = (-1e3 / I.current) * 2,
+                                        f = (function (e, t) {
                                             for (var n = 0, i = Array.from(e.values()); n < i.length; n++) {
                                                 var r = i[n];
                                                 if (null != r && t(r)) return r;
                                             }
                                             return null;
-                                        })(S.current, function (e) {
+                                        })(N.current, function (e) {
                                             var t = e.confetti,
-                                                n = t.previewPositionUpdate(l, c);
-                                            return a(s, {
+                                                n = t.previewPositionUpdate(c, l);
+                                            return o(s, {
                                                 x: n.x - t.width / 2,
                                                 y: n.y - t.height / 2,
                                                 width: t.width,
                                                 height: t.height,
                                             });
                                         });
-                                    r(e, null != (i = null == d ? void 0 : d.confetti) ? i : null);
+                                    r(e, null != (i = null == f ? void 0 : f.confetti) ? i : null);
                                 }
                             }
                         }
                     }
                 },
-                [l],
+                [c],
             ),
-            K = i.useCallback(
+            G = i.useCallback(
                 function (e) {
-                    return G(e, { clickHandler: c });
+                    return K(e, { clickHandler: l });
                 },
-                [G, c],
+                [K, l],
             ),
             J = i.useCallback(
                 function (e) {
-                    return G(e, { clickHandler: f });
+                    return K(e, { clickHandler: d });
                 },
-                [G, f],
+                [K, d],
             ),
             Q = i.useCallback(
                 function (e) {
-                    return G(e, { mouseHandler: h });
+                    return K(e, { mouseHandler: p });
                 },
-                [G, h],
+                [K, p],
             ),
             Z = i.useCallback(
                 function (e) {
-                    return G(e, { mouseHandler: b });
+                    return K(e, { mouseHandler: b });
                 },
-                [G, b],
+                [K, b],
             );
         return (
             i.useEffect(
@@ -723,23 +723,23 @@ var z = i.forwardRef(function (e, t) {
                         null != n && window.addEventListener(e, t);
                     };
                     return (
-                        e("click", K, c),
-                        e("mousedown", J, f),
-                        e("mousemove", Q, h),
+                        e("click", G, l),
+                        e("mousedown", J, d),
+                        e("mousemove", Q, p),
                         e("mouseup", Z, b),
                         function () {
-                            (window.removeEventListener("click", K),
+                            (window.removeEventListener("click", G),
                                 window.removeEventListener("mousedown", J),
                                 window.removeEventListener("mousemove", Q),
                                 window.removeEventListener("mouseup", Q));
                         }
                     );
                 },
-                [K, J, Q, Z, c, f, h, b],
+                [G, J, Q, Z, l, d, p, b],
             ),
             i.useEffect(
                 function () {
-                    var e = O.current,
+                    var e = P.current,
                         t = new ResizeObserver(function () {
                             (!(function (e) {
                                 if (null != e) {
@@ -748,8 +748,8 @@ var z = i.forwardRef(function (e, t) {
                                         r = t.height;
                                     ((e.width = i * n.g.devicePixelRatio), (e.height = r * n.g.devicePixelRatio));
                                 }
-                            })(O.current),
-                                H(!0));
+                            })(P.current),
+                                U(!0));
                         });
                     return (
                         null != e && t.observe(e),
@@ -758,86 +758,86 @@ var z = i.forwardRef(function (e, t) {
                         }
                     );
                 },
-                [H],
+                [U],
             ),
-            i.createElement("canvas", d({}, M, { className: o, ref: O }))
+            i.createElement("canvas", f({}, F, { className: a, ref: P }))
         );
     }),
-    k = { display: "none", position: "absolute", width: 0, height: 0, left: "-100%" },
-    F = i.forwardRef(function (e, t) {
+    V = { display: "none", position: "absolute", width: 0, height: 0, left: "-100%" },
+    z = i.forwardRef(function (e, t) {
         var n = e.className,
             r = e.visible,
-            a = e.sprites,
-            o = e.colors,
+            o = e.sprites,
+            a = e.colors,
             u = e.spriteWidth,
             s = e.spriteHeight,
-            l = i.useRef(null),
-            c = i.useRef([]),
-            d = V(),
-            f = d.isReady,
-            h = d.addReadyListener,
-            p = d.removeReadyListener,
-            y = d.setIsReady;
+            c = i.useRef(null),
+            l = i.useRef([]),
+            f = _(),
+            d = f.isReady,
+            p = f.addReadyListener,
+            h = f.removeReadyListener,
+            v = f.setIsReady;
         i.useImperativeHandle(
             t,
             function () {
                 return {
                     getCanvas: function () {
-                        return l.current;
+                        return c.current;
                     },
                     getCreateData: function () {
-                        return { sprites: c.current, colors: o, spriteWidth: u, spriteHeight: s };
+                        return { sprites: l.current, colors: a, spriteWidth: u, spriteHeight: s };
                     },
-                    addReadyListener: h,
-                    removeReadyListener: p,
-                    isReady: f,
+                    addReadyListener: p,
+                    removeReadyListener: h,
+                    isReady: d,
                 };
             },
-            [h, o, f, p, s, u],
+            [p, a, d, h, s, u],
         );
-        var v = i.useCallback(
+        var y = i.useCallback(
                 function () {
-                    var e = l.current,
+                    var e = c.current,
                         t = null == e ? void 0 : e.getContext("2d", { willReadFrequently: !0 });
                     null != t &&
                         null != e &&
                         (t.clearRect(0, 0, e.width, e.height),
-                        c.current.forEach(function (e, n) {
+                        l.current.forEach(function (e, n) {
                             var i = function (i, r) {
-                                var a = u * r + 2 * r,
-                                    o = s * n + 2 * n;
-                                if ((t.drawImage(e.image, a, o, u, s), null != i)) {
+                                var o = u * r + 2 * r,
+                                    a = s * n + 2 * n;
+                                if ((t.drawImage(e.image, o, a, u, s), null != i)) {
                                     for (
-                                        var l,
-                                            c,
-                                            d = t.getImageData(a, o, u, s),
-                                            f =
-                                                ("#" === (l = i)[0] && (l = l.slice(1)),
+                                        var c,
+                                            l,
+                                            f = t.getImageData(o, a, u, s),
+                                            d =
+                                                ("#" === (c = i)[0] && (c = c.slice(1)),
                                                 {
-                                                    r: ((c = parseInt(l, 16)) >> 16) & 255,
-                                                    g: (c >> 8) & 255,
-                                                    b: 255 & c,
+                                                    r: ((l = parseInt(c, 16)) >> 16) & 255,
+                                                    g: (l >> 8) & 255,
+                                                    b: 255 & l,
                                                 }),
-                                            h = 0;
-                                        h < d.data.length;
-                                        h += 4
+                                            p = 0;
+                                        p < f.data.length;
+                                        p += 4
                                     )
-                                        ((d.data[h] = f.r), (d.data[h + 1] = f.g), (d.data[h + 2] = f.b));
-                                    t.putImageData(d, a, o);
+                                        ((f.data[p] = d.r), (f.data[p + 1] = d.g), (f.data[p + 2] = d.b));
+                                    t.putImageData(f, o, a);
                                 }
                             };
                             e.colorize
-                                ? o.forEach(function (e, t) {
+                                ? a.forEach(function (e, t) {
                                       return i(e, t);
                                   })
                                 : i(null, 0);
                         }));
                 },
-                [o, s, u],
+                [a, s, u],
             ),
             m = i.useCallback(
                 function () {
-                    var e = a.map(function (e) {
+                    var e = o.map(function (e) {
                         var t = new Image(),
                             n = "string" == typeof e ? e : e.src,
                             i = "string" == typeof e || e.colorize;
@@ -852,14 +852,14 @@ var z = i.forwardRef(function (e, t) {
                             return e.loadPromise;
                         }),
                     ).then(function () {
-                        c.current = e.map(function (e) {
+                        l.current = e.map(function (e) {
                             return { colorize: e.colorize, image: e.image, src: e.src };
                         });
                     });
                 },
-                [a],
+                [o],
             ),
-            w = i.useCallback(
+            g = i.useCallback(
                 function () {
                     var e, t, n, i;
                     return (
@@ -871,8 +871,8 @@ var z = i.forwardRef(function (e, t) {
                                 var n,
                                     i,
                                     r,
-                                    a,
-                                    o = {
+                                    o,
+                                    a = {
                                         label: 0,
                                         sent: function () {
                                             if (1 & r[0]) throw r[1];
@@ -882,75 +882,75 @@ var z = i.forwardRef(function (e, t) {
                                         ops: [],
                                     };
                                 return (
-                                    (a = { next: u(0), throw: u(1), return: u(2) }),
+                                    (o = { next: u(0), throw: u(1), return: u(2) }),
                                     "function" == typeof Symbol &&
-                                        (a[Symbol.iterator] = function () {
+                                        (o[Symbol.iterator] = function () {
                                             return this;
                                         }),
-                                    a
+                                    o
                                 );
                                 function u(u) {
                                     return function (s) {
-                                        var l = [u, s];
+                                        var c = [u, s];
                                         if (n) throw TypeError("Generator is already executing.");
-                                        for (; a && ((a = 0), l[0] && (o = 0)), o;)
+                                        for (; o && ((o = 0), c[0] && (a = 0)), a;)
                                             try {
                                                 if (
                                                     ((n = 1),
                                                     i &&
                                                         (r =
-                                                            2 & l[0]
+                                                            2 & c[0]
                                                                 ? i.return
-                                                                : l[0]
+                                                                : c[0]
                                                                   ? i.throw || ((r = i.return) && r.call(i), 0)
                                                                   : i.next) &&
-                                                        !(r = r.call(i, l[1])).done)
+                                                        !(r = r.call(i, c[1])).done)
                                                 )
                                                     return r;
-                                                switch (((i = 0), r && (l = [2 & l[0], r.value]), l[0])) {
+                                                switch (((i = 0), r && (c = [2 & c[0], r.value]), c[0])) {
                                                     case 0:
                                                     case 1:
-                                                        r = l;
+                                                        r = c;
                                                         break;
                                                     case 4:
-                                                        return (o.label++, { value: l[1], done: !1 });
+                                                        return (a.label++, { value: c[1], done: !1 });
                                                     case 5:
-                                                        (o.label++, (i = l[1]), (l = [0]));
+                                                        (a.label++, (i = c[1]), (c = [0]));
                                                         continue;
                                                     case 7:
-                                                        ((l = o.ops.pop()), o.trys.pop());
+                                                        ((c = a.ops.pop()), a.trys.pop());
                                                         continue;
                                                     default:
                                                         if (
-                                                            !(r = (r = o.trys).length > 0 && r[r.length - 1]) &&
-                                                            (6 === l[0] || 2 === l[0])
+                                                            !(r = (r = a.trys).length > 0 && r[r.length - 1]) &&
+                                                            (6 === c[0] || 2 === c[0])
                                                         ) {
-                                                            o = 0;
+                                                            a = 0;
                                                             continue;
                                                         }
-                                                        if (3 === l[0] && (!r || (l[1] > r[0] && l[1] < r[3]))) {
-                                                            o.label = l[1];
+                                                        if (3 === c[0] && (!r || (c[1] > r[0] && c[1] < r[3]))) {
+                                                            a.label = c[1];
                                                             break;
                                                         }
-                                                        if (6 === l[0] && o.label < r[1]) {
-                                                            ((o.label = r[1]), (r = l));
+                                                        if (6 === c[0] && a.label < r[1]) {
+                                                            ((a.label = r[1]), (r = c));
                                                             break;
                                                         }
-                                                        if (r && o.label < r[2]) {
-                                                            ((o.label = r[2]), o.ops.push(l));
+                                                        if (r && a.label < r[2]) {
+                                                            ((a.label = r[2]), a.ops.push(c));
                                                             break;
                                                         }
-                                                        (r[2] && o.ops.pop(), o.trys.pop());
+                                                        (r[2] && a.ops.pop(), a.trys.pop());
                                                         continue;
                                                 }
-                                                l = t.call(e, o);
+                                                c = t.call(e, a);
                                             } catch (e) {
-                                                ((l = [6, e]), (i = 0));
+                                                ((c = [6, e]), (i = 0));
                                             } finally {
                                                 n = r = 0;
                                             }
-                                        if (5 & l[0]) throw l[1];
-                                        return { value: l[0] ? l[1] : void 0, done: !0 };
+                                        if (5 & c[0]) throw c[1];
+                                        return { value: c[0] ? c[1] : void 0, done: !0 };
                                     };
                                 }
                             })(this, function (e) {
@@ -958,23 +958,23 @@ var z = i.forwardRef(function (e, t) {
                                     case 0:
                                         return [4, m()];
                                     case 1:
-                                        return (e.sent(), v(), y(!0), [2]);
+                                        return (e.sent(), y(), v(!0), [2]);
                                 }
                             });
                         }),
-                        new (n || (n = Promise))(function (r, a) {
-                            function o(e) {
+                        new (n || (n = Promise))(function (r, o) {
+                            function a(e) {
                                 try {
                                     s(i.next(e));
                                 } catch (e) {
-                                    a(e);
+                                    o(e);
                                 }
                             }
                             function u(e) {
                                 try {
                                     s(i.throw(e));
                                 } catch (e) {
-                                    a(e);
+                                    o(e);
                                 }
                             }
                             function s(e) {
@@ -986,37 +986,37 @@ var z = i.forwardRef(function (e, t) {
                                           : new n(function (e) {
                                                 e(t);
                                             })
-                                      ).then(o, u);
+                                      ).then(a, u);
                             }
                             s((i = i.apply(e, t || [])).next());
                         })
                     );
                 },
-                [m, v, y],
+                [m, y, v],
             );
         return (
             i.useEffect(
                 function () {
-                    w();
+                    g();
                 },
-                [w],
+                [g],
             ),
             i.useEffect(
                 function () {
-                    null != l.current &&
-                        ((l.current.width = (u + 2) * Math.max(o.length, 1)), (l.current.height = (s + 2) * a.length));
+                    null != c.current &&
+                        ((c.current.width = (u + 2) * Math.max(a.length, 1)), (c.current.height = (s + 2) * o.length));
                 },
-                [o.length, s, u, a.length],
+                [a.length, s, u, o.length],
             ),
-            i.createElement("canvas", { ref: l, className: n, style: void 0 !== r && r ? void 0 : k })
+            i.createElement("canvas", { ref: c, className: n, style: void 0 !== r && r ? void 0 : V })
         );
     });
 n.d(
     t,
     {},
     {
-        Fk: z,
-        K_: F,
+        Fk: L,
+        K_: z,
         OH: function (e) {
             var t = void 0 === e ? {} : e,
                 n = t.gravity,
@@ -1032,12 +1032,12 @@ n.d(
         f9: function (e, t) {
             var n,
                 r,
-                a = i.useState(null != (n = null == t ? void 0 : t.isReady) && n),
-                o = a[0],
-                u = a[1],
+                o = i.useState(null != (n = null == t ? void 0 : t.isReady) && n),
+                a = o[0],
+                u = o[1],
                 s = i.useState(null != (r = null == e ? void 0 : e.isReady) && r),
-                l = s[0],
-                c = s[1];
+                c = s[0],
+                l = s[1];
             (i.useEffect(
                 function () {
                     var e = null == t ? void 0 : t.addReadyListener(u);
@@ -1049,49 +1049,49 @@ n.d(
             ),
                 i.useEffect(
                     function () {
-                        var t = null == e ? void 0 : e.addReadyListener(c);
+                        var t = null == e ? void 0 : e.addReadyListener(l);
                         return function () {
                             null != t && (null == e || e.removeReadyListener(t));
                         };
                     },
                     [e],
                 ));
-            var d = i.useCallback(
+            var f = i.useCallback(
                     function (n, i) {
                         var r = void 0 === i ? {} : i,
-                            a = r.sprite,
-                            o = r.color,
+                            o = r.sprite,
+                            a = r.color,
                             u = null == t ? void 0 : t.getCreateData(),
                             s = null == t ? void 0 : t.getCanvas();
                         if (null != s && null != u && 0 !== u.sprites.length)
-                            return null == e ? void 0 : e.createConfetti(n, s, u, a, o);
+                            return null == e ? void 0 : e.createConfetti(n, s, u, o, a);
                     },
                     [e, t],
                 ),
-                f = i.useCallback(
+                d = i.useCallback(
                     function (e, t, n) {
                         for (var i = [], r = 0; r < t; r++) {
-                            var a = d(e, n);
-                            a && i.push(a);
+                            var o = f(e, n);
+                            o && i.push(o);
                         }
                         return i;
                     },
-                    [d],
+                    [f],
                 ),
-                h = i.useCallback(
+                p = i.useCallback(
                     function (n) {
                         var i = null == t ? void 0 : t.getCanvas();
                         null != i && (null == e || e.addConfetti(n, i));
                     },
                     [e, t],
                 ),
-                p = i.useCallback(
+                h = i.useCallback(
                     function (t) {
                         null == e || e.deleteConfetti(t);
                     },
                     [e],
                 ),
-                y = i.useCallback(
+                v = i.useCallback(
                     function () {
                         return null == e ? void 0 : e.clearConfetti();
                     },
@@ -1100,15 +1100,15 @@ n.d(
             return i.useMemo(
                 function () {
                     return {
-                        createConfetti: d,
-                        createMultipleConfetti: f,
-                        addConfetti: h,
-                        clearConfetti: y,
-                        deleteConfetti: p,
-                        isReady: null != t && null != e && l && o,
+                        createConfetti: f,
+                        createMultipleConfetti: d,
+                        addConfetti: p,
+                        clearConfetti: v,
+                        deleteConfetti: h,
+                        isReady: null != t && null != e && c && a,
                     };
                 },
-                [h, y, e, d, f, p, l, o, t],
+                [p, v, e, f, d, h, c, a, t],
             );
         },
     },

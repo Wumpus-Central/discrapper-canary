@@ -1,1 +1,1 @@
-s.exports = { Q: "effect__46Eyj" };
+e.exports = { Q: "effect__46Eyj" };

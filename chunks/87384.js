@@ -1,8 +1,8 @@
 e.exports = function (e) {
     return function (t, n, r) {
-        for (var a = -1, o = Object(t), i = r(t), u = i.length; u--;) {
-            var l = i[e ? u : ++a];
-            if (!1 === n(o[l], l, o)) break;
+        for (var i = -1, a = Object(t), o = r(t), u = o.length; u--;) {
+            var s = o[e ? u : ++i];
+            if (!1 === n(a[s], s, a)) break;
         }
         return t;
     };

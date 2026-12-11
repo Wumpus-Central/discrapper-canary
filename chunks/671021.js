@@ -54,13 +54,13 @@ let l = r(167385),
     c = s(r(641140)),
     d = o(r(681743)),
     f = r(628403),
-    p = RegExp(
+    h = RegExp(
         "(jetzt|heute|morgen|\xfcbermorgen|uebermorgen|gestern|vorgestern|letzte\\s*nacht)(?:\\s*(morgen|vormittag|mittags?|nachmittag|abend|nacht|mitternacht))?(?=\\W|$)",
         "i",
     );
-class h extends l.AbstractParserWithWordBoundaryChecking {
+class p extends l.AbstractParserWithWordBoundaryChecking {
     innerPattern(e) {
-        return p;
+        return h;
     }
     innerExtract(e, t) {
         let r = e.reference.getDateWithAdjustedTimezone(),
@@ -104,4 +104,4 @@ class h extends l.AbstractParserWithWordBoundaryChecking {
         return (i && (a = c.default.extractTimeComponents(a, i)), a);
     }
 }
-t.default = h;
+t.default = p;

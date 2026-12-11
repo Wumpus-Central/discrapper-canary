@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => eO, aI: () => ed, Sz: () => eh });
+n.d(t, { Ay: () => eP, aI: () => ed, Sz: () => eh });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -61,7 +61,7 @@ function j(e) {
 }
 var _ = n(696451),
     R = n(807094);
-function P(e) {
+function O(e) {
     let { name: t, className: n, state: i, isInline: r, onClick: a } = e,
         o = null;
     i?.isActive && !r
@@ -77,12 +77,12 @@ function P(e) {
     });
     return null == a ? u : (0, l.jsx)(c.D, { className: R.vk, onClick: () => a(t), children: u });
 }
-var O = n(664929);
+var P = n(664929);
 n(827669);
 var w = n(146587),
     L = n(633331);
 function D(e, t, n) {
-    return (0, l.jsx)(P, { className: L.uK, name: e.displayName, state: t, onClick: n }, e.name);
+    return (0, l.jsx)(O, { className: L.uK, name: e.displayName, state: t, onClick: n }, e.name);
 }
 function M(e) {
     let { command: t, optionStates: n, onOptionClick: r } = e,
@@ -154,7 +154,7 @@ function U(e) {
         m = i.useMemo(() => n?.options?.find((e) => e.name === r), [r, n]),
         p = null != r ? c?.[r] : null;
     t = null != p && p.lastValidationResult?.success === !1 ? (p.lastValidationResult.error ?? "") : null;
-    let g = u && null != h ? (0, O.Rg)(h) : null,
+    let g = u && null != h ? (0, P.Rg)(h) : null,
         x = (0, y.bG)([_.Ay], () => {
             if (null != a.guild_id && h?.botId != null) return _.Ay.getMember(a.guild_id, h.botId)?.nick;
         });
@@ -579,7 +579,7 @@ function eR(e) {
         r = i.useMemo(() => ({ id: t }), [t]);
     return (0, l.jsx)(ef.Provider, { value: r, children: n });
 }
-class eP extends i.PureComponent {
+class eO extends i.PureComponent {
     static Generic = ep;
     static Loading = eg;
     static Title = ex;
@@ -609,4 +609,4 @@ class eP extends i.PureComponent {
             : null;
     }
 }
-let eO = eP;
+let eP = eO;

@@ -1,28 +1,28 @@
-var n = s(582128),
-    l = s(508425),
-    a = s(602853),
-    r = s(646514),
-    o = s(750656);
-s.d(
+var i = n(582128),
+    r = n(508425),
+    a = n(602853),
+    s = n(646514),
+    l = n(750656);
+n.d(
     t,
     {},
     {
         A: function () {
-            let e = (0, a.r)(r.A.colors.TEXT_DEFAULT).int();
-            return n.useMemo(
+            let e = (0, a.r)(s.A.colors.TEXT_DEFAULT).int();
+            return i.useMemo(
                 () => ({
-                    [l.z.SOLID]: [e],
-                    [l.z.GRADIENT]: [...o.Wf["0"].colors],
-                    [l.z.GLOW]: [...o.Wf["0"].colors],
-                    [l.z.GUMMY]: [...o.lU["0"]],
-                    [l.z.PRISM]: [...o.NU["0"]],
-                    [l.z.TOON]: [0xf42098],
-                    [l.z.NEON]: [6888941],
-                    [l.z.POP]: [1036166],
-                    [l.z.TEST_1]: [e],
-                    [l.z.TEST_2]: [e],
-                    [l.z.TEST_3]: [e],
-                    [l.z.TEST_4]: [e],
+                    [r.z.SOLID]: [e],
+                    [r.z.GRADIENT]: [...l.Wf["0"].colors],
+                    [r.z.GLOW]: [...l.Wf["0"].colors],
+                    [r.z.GUMMY]: [...l.lU["0"]],
+                    [r.z.PRISM]: [...l.NU["0"]],
+                    [r.z.TOON]: [0xf42098],
+                    [r.z.NEON]: [6888941],
+                    [r.z.POP]: [1036166],
+                    [r.z.TEST_1]: [e],
+                    [r.z.TEST_2]: [e],
+                    [r.z.TEST_3]: [e],
+                    [r.z.TEST_4]: [e],
                 }),
                 [e],
             );

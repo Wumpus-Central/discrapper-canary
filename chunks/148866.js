@@ -77,7 +77,7 @@ n.d(
                     },
                     [A, k, t, C, j, T, s, E, I, _],
                 ),
-                P = l.useCallback(
+                O = l.useCallback(
                     (e, t) => {
                         switch (e.item.type) {
                             case f.uq.SOUND:
@@ -92,7 +92,7 @@ n.d(
                 analyticsLocations: b,
                 analyticsLocation: N,
                 currentUser: k,
-                handleSelectItem: P,
+                handleSelectItem: O,
                 openPremiumUpsellForSound: _,
             };
         },

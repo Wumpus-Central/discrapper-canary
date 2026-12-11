@@ -1,6 +1,6 @@
-var r = n(477900);
+var a = n(477900);
 n(582128);
-var a = n(772838),
+var r = n(772838),
     i = n(775602),
     l = n(510163);
 n.d(
@@ -8,27 +8,27 @@ n.d(
     {},
     {
         L: function () {
-            return (0, r.jsxs)(r.Fragment, {
+            return (0, a.jsxs)(a.Fragment, {
                 children: [
-                    (0, r.jsx)("div", { className: l.n_, "aria-hidden": !0 }),
-                    (0, r.jsx)("div", {
+                    (0, a.jsx)("div", { className: l.n_, "aria-hidden": !0 }),
+                    (0, a.jsx)("div", {
                         className: l.p$,
                         "aria-hidden": !0,
-                        children: (0, r.jsx)(a.DragIcon, { size: "xs", color: "currentColor", className: l.OD }),
+                        children: (0, a.jsx)(r.DragIcon, { size: "xs", color: "currentColor", className: l.OD }),
                     }),
                 ],
             });
         },
         v: function (e, t) {
             let n = e.ownerDocument,
-                r = n.defaultView;
-            if (null == r || null == t.dataTransfer) return () => {};
-            let a = i.Ay.useReducedMotion,
+                a = n.defaultView;
+            if (null == a || null == t.dataTransfer) return () => {};
+            let r = i.Ay.useReducedMotion,
                 s = e.getBoundingClientRect(),
                 o = t.clientX - s.left,
                 u = t.clientY - s.top,
                 c = n.createElement("div");
-            ((c.className = a ? `${l.VH} ${l.VN}` : l.VH),
+            ((c.className = r ? `${l.VH} ${l.VN}` : l.VH),
                 c.setAttribute("aria-hidden", "true"),
                 c.setAttribute("inert", ""),
                 Object.assign(c.style, {
@@ -54,8 +54,8 @@ n.d(
                     transform: "none",
                     animation: "none",
                     transition: "none",
-                    opacity: r.getComputedStyle(e).opacity,
-                    direction: r.getComputedStyle(e).direction,
+                    opacity: a.getComputedStyle(e).opacity,
+                    direction: a.getComputedStyle(e).direction,
                 }),
                 d.appendChild(m),
                 c.appendChild(d));
@@ -64,8 +64,8 @@ n.d(
             let f = t.clientX,
                 v = t.clientY,
                 h = f,
-                g = 0,
                 x = 0,
+                g = 0,
                 y = 0,
                 b = 0;
             function C(e) {
@@ -75,21 +75,21 @@ n.d(
                 n.addEventListener("dragover", C, !0),
                 n.addEventListener("drag", C, !0),
                 !(function e() {
-                    (a ||
-                        (f !== h && ((x = Math.max(-10, Math.min(10, (f - h) * 2))), (g = performance.now())),
+                    (r ||
+                        (f !== h && ((g = Math.max(-10, Math.min(10, (f - h) * 2))), (x = performance.now())),
                         (h = f),
-                        performance.now() - g > 80 && (x = 0),
-                        (y += (x - y) * 0.18)),
+                        performance.now() - x > 80 && (g = 0),
+                        (y += (g - y) * 0.18)),
                         (c.style.transform = `translate3d(${f - o}px, ${v - u}px, 0) rotate(${y}deg)`),
-                        (b = r.requestAnimationFrame(e)));
+                        (b = a.requestAnimationFrame(e)));
                 })(),
                 function () {
                     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                     (n.removeEventListener("dragover", C, !0),
                         n.removeEventListener("drag", C, !0),
-                        r.cancelAnimationFrame(b),
+                        a.cancelAnimationFrame(b),
                         p.remove(),
-                        e && !a ? (c.classList.add(l.yU), r.setTimeout(() => c.remove(), 150)) : c.remove());
+                        e && !r ? (c.classList.add(l.yU), a.setTimeout(() => c.remove(), 150)) : c.remove());
                 }
             );
         },

@@ -1,7 +1,7 @@
 var i,
     s = n(855986),
-    a = n(73153),
-    l =
+    l = n(73153),
+    a =
         (((i = {})[(i.NOT_FETCHED = 0)] = "NOT_FETCHED"),
         (i[(i.FETCHING = 1)] = "FETCHING"),
         (i[(i.FETCHED = 2)] = "FETCHED"),
@@ -21,7 +21,7 @@ class u extends s.Ay.Store {
         return r;
     }
 }
-let c = new u(a.h, {
+let c = new u(l.h, {
     CONNECTION_OPEN: function () {
         ((r = {}), (o = {}));
     },
@@ -41,4 +41,4 @@ let c = new u(a.h, {
         t.isSwitchingAccount || ((r = {}), (o = {}));
     },
 });
-n.d(e, {}, { A: c, e: l });
+n.d(e, {}, { A: c, e: a });

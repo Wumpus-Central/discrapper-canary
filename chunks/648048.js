@@ -1,1 +1,1 @@
-t.exports = { IN: "hotspotsSection_tbgIGV" };
+r.exports = { IN: "hotspotsSection_tbgIGV" };

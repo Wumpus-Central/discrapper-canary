@@ -1,4 +1,4 @@
-function l(e) {
+function i(e) {
     if (0 === e) return 0;
     let t = Math.floor(Math.log10(e));
     for (; 10 ** t > e;) t--;
@@ -17,40 +17,40 @@ n.d(
                     return n;
                 })(e),
                 n = new Intl.NumberFormat(e, { notation: "compact", compactDisplay: "short" }),
-                s = new Map();
+                r = new Map();
             return {
                 format(e) {
                     var a;
-                    let i, r;
+                    let s, l;
                     if (0 === e || !Number.isFinite(e)) return n.format(e);
-                    let o = l(Math.abs(e)),
-                        c =
+                    let o = i(Math.abs(e)),
+                        d =
                             o >= 0
                                 ? (function (e) {
-                                      let l = s.get(e);
-                                      if (void 0 === l) {
+                                      let i = r.get(e);
+                                      if (void 0 === i) {
                                           let a = 10 ** e,
-                                              i = (function (e, t) {
+                                              s = (function (e, t) {
                                                   let n = "";
-                                                  for (let l of e)
-                                                      "integer" === l.type || "fraction" === l.type
+                                                  for (let i of e)
+                                                      "integer" === i.type || "fraction" === i.type
                                                           ? (n += (function (e, t) {
                                                                 let n = "";
-                                                                for (let l of e) n += t.get(l) ?? l;
+                                                                for (let i of e) n += t.get(i) ?? i;
                                                                 return n;
-                                                            })(l.value, t))
-                                                          : "decimal" === l.type && (n += ".");
+                                                            })(i.value, t))
+                                                          : "decimal" === i.type && (n += ".");
                                                   return Number(n);
                                               })(n.formatToParts(a), t);
-                                          ((l = i > 0 ? a / i : 1), s.set(e, l));
+                                          ((i = s > 0 ? a / s : 1), r.set(e, i));
                                       }
-                                      return l;
+                                      return i;
                                   })(o)
                                 : 1,
-                        u =
-                            ((i = Math.max(Math.min(l(Math.abs((a = e / c))) - 1, 0), -15)),
-                            (Math.floor(a * (r = 10 ** -i)) / r) * c);
-                    return n.format(Number.isFinite(u) ? u : e);
+                        c =
+                            ((s = Math.max(Math.min(i(Math.abs((a = e / d))) - 1, 0), -15)),
+                            (Math.floor(a * (l = 10 ** -s)) / l) * d);
+                    return n.format(Number.isFinite(c) ? c : e);
                 },
             };
         },

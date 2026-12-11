@@ -3,7 +3,7 @@ var n = l(477900),
     a = l(775602),
     s = l(818348);
 let r = i.createContext(null),
-    o = {
+    c = {
         registerItemRef: () => s.tE,
         registerDragHandleRef: () => s.tE,
         manageFocusOnReorder: s.tE,
@@ -16,10 +16,10 @@ l.d(
         B: function (e) {
             let { children: t, emptyListFallbackRef: l } = e,
                 s = i.useRef(new Map()),
-                o = i.useRef(new Map()),
-                c = i.useRef([]),
+                c = i.useRef(new Map()),
+                o = i.useRef([]),
                 d = i.useCallback(() => {
-                    c.current = Array.from(s.current.keys()).sort((e, t) => {
+                    o.current = Array.from(s.current.keys()).sort((e, t) => {
                         let l = s.current.get(e),
                             n = s.current.get(t);
                         if (null == l || null == n) return 0;
@@ -31,7 +31,7 @@ l.d(
                 }, []),
                 u = i.useCallback(
                     (e) => (t) => {
-                        null != t ? o.current.set(e, t) : o.current.delete(e);
+                        null != t ? c.current.set(e, t) : c.current.delete(e);
                     },
                     [],
                 ),
@@ -44,7 +44,7 @@ l.d(
                 g = i.useCallback((e) => {
                     a.Ay.keyboardModeEnabled &&
                         requestAnimationFrame(() => {
-                            let t = o.current.get(e);
+                            let t = c.current.get(e);
                             t?.focus();
                         });
                 }, []),
@@ -52,7 +52,7 @@ l.d(
                     (e) => {
                         if (!a.Ay.keyboardModeEnabled) return;
                         d();
-                        let t = c.current,
+                        let t = o.current,
                             n = t.indexOf(e);
                         if (-1 === n) return;
                         let i = n + 1 < t.length ? n + 1 : n - 1;
@@ -81,7 +81,7 @@ l.d(
             return (0, n.jsx)(r.Provider, { value: f, children: t });
         },
         r: function () {
-            return i.useContext(r) ?? o;
+            return i.useContext(r) ?? c;
         },
     },
 );

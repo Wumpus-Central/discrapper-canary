@@ -17,37 +17,37 @@ function h(e) {
         iconSize: i,
         customGraphic: m,
         gradientColor: h = "green",
-        tooltip: C,
-        text: f,
+        tooltip: f,
+        text: C,
         trailing: E,
-        ...S
+        ...g
     } = e;
-    function g() {
+    function S() {
         return (0, l.jsx)(c.A, {
             className: r()(p.Xx, t),
             gradientColor: h,
             ...(null != m ? { customGraphic: m } : { Icon: n, iconSize: i }),
-            ...S,
+            ...g,
             children: (0, l.jsxs)("div", {
                 className: p.Yu,
                 children: [
                     (0, l.jsx)(s.E, {
                         variant: "body-xs/semibold",
                         color: "currentColor",
-                        children: "string" == typeof f ? (0, d.U)(f) : f,
+                        children: "string" == typeof C ? (0, d.U)(C) : C,
                     }),
                     (0, l.jsx)("div", { className: p.HF, children: E }),
                 ],
             }),
         });
     }
-    return null != C && "object" == typeof C
-        ? (0, l.jsx)(o.u, { assetSize: 48, asContainer: !0, element: "div", ...C, children: g() })
-        : null != C && "string" == typeof C
-          ? (0, l.jsx)(u.m, { text: C, asContainer: !0, tag: "div", children: g() })
-          : g();
+    return null != f && "object" == typeof f
+        ? (0, l.jsx)(o.u, { assetSize: 48, asContainer: !0, element: "div", ...f, children: S() })
+        : null != f && "string" == typeof f
+          ? (0, l.jsx)(u.m, { text: f, asContainer: !0, tag: "div", children: S() })
+          : S();
 }
-function C(e) {
+function f(e) {
     let { trailingText: t, ...n } = e;
     return (0, l.jsx)(h, {
         trailing:
@@ -71,7 +71,7 @@ n.d(
                 r = (0, m.dA)(n);
             return null != n && null == r
                 ? null
-                : (0, l.jsx)(C, { text: t, trailingText: null != r ? r : void 0, ...i });
+                : (0, l.jsx)(f, { text: t, trailingText: null != r ? r : void 0, ...i });
         },
     },
 );

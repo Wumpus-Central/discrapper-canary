@@ -1,14 +1,14 @@
 var r = n(472822);
-function a(e, t) {
+function i(e, t) {
     if ("function" != typeof e || (null != t && "function" != typeof t)) throw TypeError("Expected a function");
     var n = function () {
         var r = arguments,
-            a = t ? t.apply(this, r) : r[0],
-            o = n.cache;
-        if (o.has(a)) return o.get(a);
-        var i = e.apply(this, r);
-        return ((n.cache = o.set(a, i) || o), i);
+            i = t ? t.apply(this, r) : r[0],
+            a = n.cache;
+        if (a.has(i)) return a.get(i);
+        var o = e.apply(this, r);
+        return ((n.cache = a.set(i, o) || a), o);
     };
-    return ((n.cache = new (a.Cache || r)()), n);
+    return ((n.cache = new (i.Cache || r)()), n);
 }
-((a.Cache = r), (e.exports = a));
+((i.Cache = r), (e.exports = i));

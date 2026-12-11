@@ -1,34 +1,34 @@
-var l = n(477900),
-    i = n(866665),
+var i = n(477900),
+    r = n(866665),
     a = n(43990),
-    r = n(729829),
-    s = n(756977),
+    s = n(729829),
+    l = n(756977),
     o = n(902435),
-    u = n(146587);
+    d = n(146587);
 n.d(
     t,
     {},
     {
         B: function (e) {
-            let { userId: t, channel: n, onAction: c, variant: d = "primary" } = e,
-                m = (0, r.u)(t, n),
-                [A, p] = (0, s.A)(t, n.id);
-            return null == m
+            let { userId: t, channel: n, onAction: c, variant: u = "primary" } = e,
+                _ = (0, s.u)(t, n),
+                [E, A] = (0, l.A)(t, n.id);
+            return null == _
                 ? null
-                : (0, l.jsx)(i.m, {
+                : (0, i.jsx)(r.m, {
                       position: "top",
-                      text: p,
-                      shouldShow: A,
+                      text: A,
+                      shouldShow: E,
                       asContainer: !0,
-                      children: (0, l.jsx)(a.$, {
-                          text: u.intl.string(o.default.DKHhec),
-                          variant: d,
+                      children: (0, i.jsx)(a.$, {
+                          text: d.intl.string(o.default.DKHhec),
+                          variant: u,
                           size: "sm",
                           onClick: () => {
-                              (m.handleRequestToStream({ analyticsLocation: "request to stream button" }), c?.());
+                              (_.handleRequestToStream({ analyticsLocation: "request to stream button" }), c?.());
                           },
                           fullWidth: !0,
-                          disabled: A,
+                          disabled: E,
                       }),
                   });
         },

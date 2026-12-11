@@ -66,18 +66,18 @@ let l = n(r(629929)),
     c = n(r(261053)),
     d = n(r(589807)),
     f = n(r(422163)),
-    p = n(r(353484)),
-    h = n(r(2167)),
+    h = n(r(353484)),
+    p = n(r(2167)),
     m = n(r(365118)),
     g = n(r(842205));
 function y(e = !0) {
     let t = v(!1, e);
-    return (t.parsers.push(new h.default()), t.parsers.push(new m.default()), t);
+    return (t.parsers.push(new p.default()), t.parsers.push(new m.default()), t);
 }
 function v(e = !0, t = !0) {
     return (0, i.includeCommonConfiguration)(
         {
-            parsers: [new l.default(t), new u.default(), new c.default(), new p.default(), new g.default()],
+            parsers: [new l.default(t), new u.default(), new c.default(), new h.default(), new g.default()],
             refiners: [new d.default(), new f.default()],
         },
         e,

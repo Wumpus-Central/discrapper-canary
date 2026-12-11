@@ -1,9 +1,9 @@
 e = n.nmd(e);
 var r = n(27650),
-    a = t && !t.nodeType && t,
-    o = a && e && !e.nodeType && e,
-    i = o && o.exports === a ? r.Buffer : void 0,
-    u = i ? i.allocUnsafe : void 0;
+    i = t && !t.nodeType && t,
+    a = i && e && !e.nodeType && e,
+    o = a && a.exports === i ? r.Buffer : void 0,
+    u = o ? o.allocUnsafe : void 0;
 e.exports = function (e, t) {
     if (t) return e.slice();
     var n = e.length,

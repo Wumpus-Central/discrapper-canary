@@ -1,4 +1,4 @@
-t.d(e, { A: () => m });
+t.d(e, { A: () => h });
 var i = t(477900),
     l = t(855986),
     a = t(477782),
@@ -13,9 +13,9 @@ var i = t(477900),
     k = t(994500),
     p = t(309010),
     f = t(146587);
-function m(n) {
-    let { user: e, context: m } = n,
-        h = (0, l.bG)([b.default], () => b.default.getId() === e.id),
+function h(n) {
+    let { user: e, context: h } = n,
+        m = (0, l.bG)([b.default], () => b.default.getId() === e.id),
         C = (0, l.bG)([k.A], () => k.A.isBlocked(e.id)),
         v = (0, l.bG)([p.Ay, A.A], () => p.Ay.getVoiceChannelId() === A.A.getDMFromUserId(e.id)),
         { runVoiceCallAction: y } = (function (n) {
@@ -38,7 +38,7 @@ function m(n) {
                 }, [A, b]);
             return { startCall: b, runVoiceCallAction: k };
         })({ userId: e.id });
-    return h || m === o.BRT.POPOUT || v || e.bot || e.isProvisional
+    return m || h === o.BRT.POPOUT || v || e.bot || e.isProvisional
         ? null
         : (0, i.jsx)(a.Dr, { id: "call", label: f.intl.string(f.t["ZeP+kK"]), action: y, disabled: C });
 }

@@ -1,36 +1,36 @@
-s.r(c);
-var h = s(477900);
-s(582128);
-var t = s(646514),
-    i = s(996682),
-    r = s(27989);
-s.d(
-    c,
+n.r(t);
+var i = n(477900);
+n(582128);
+var r = n(646514),
+    a = n(996682),
+    s = n(27989);
+n.d(
+    t,
     {},
     {
-        GroupIcon: function (a) {
+        GroupIcon: function (e) {
             let {
-                    size: c = "md",
-                    width: s,
-                    height: e,
-                    color: n = t.A.colors.INTERACTIVE_ICON_DEFAULT,
-                    colorClass: o = "",
-                    ...p
-                } = a,
-                d = (0, r.J)(c),
-                l = d?.width ?? s,
-                w = d?.height ?? e;
-            return (0, h.jsx)("svg", {
-                ...(0, i.A)(p),
+                    size: t = "md",
+                    width: n,
+                    height: l,
+                    color: o = r.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    colorClass: d = "",
+                    ...c
+                } = e,
+                u = (0, s.J)(t),
+                _ = u?.width ?? n,
+                E = u?.height ?? l;
+            return (0, i.jsx)("svg", {
+                ...(0, a.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",
-                width: l,
-                height: w,
+                width: _,
+                height: E,
                 fill: "none",
                 viewBox: "0 0 24 24",
-                children: (0, h.jsx)("path", {
-                    fill: "string" == typeof n ? n : n.css,
+                children: (0, i.jsx)("path", {
+                    fill: "string" == typeof o ? o : o.css,
                     d: "M14.5 8a3 3 0 1 0-2.7-4.3c-.2.4.06.86.44 1.12a5 5 0 0 1 2.14 3.08c.01.06.06.1.12.1ZM18.44 17.27c.15.43.54.73 1 .73h1.06c.83 0 1.5-.67 1.5-1.5a7.5 7.5 0 0 0-6.5-7.43c-.55-.08-.99.38-1.1.92-.06.3-.15.6-.26.87-.23.58-.05 1.3.47 1.63a9.53 9.53 0 0 1 3.83 4.78ZM12.5 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 20.5a7.5 7.5 0 0 1 15 0c0 .83-.67 1.5-1.5 1.5a.2.2 0 0 1-.2-.16c-.2-.96-.56-1.87-.88-2.54-.1-.23-.42-.15-.42.1v2.1a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-2.1c0-.25-.31-.33-.42-.1-.32.67-.67 1.58-.88 2.54a.2.2 0 0 1-.2.16A1.5 1.5 0 0 1 2 20.5Z",
-                    className: o,
+                    className: d,
                 }),
             });
         },

@@ -1,34 +1,34 @@
-var r = t(731738),
-    l = t(945810),
-    i = t(913379);
-let u = (0, l.mj)({
+var i = n(731738),
+    r = n(945810),
+    a = n(913379);
+let s = (0, r.mj)({
     name: "2026-12-syntax-highlighting-2",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
-        jL: function (e, n, t) {
-            let l,
-                u = [`engine:${e}`, `surface:${n}`],
-                o = performance.now();
+        jL: function (e, t, n) {
+            let r,
+                s = [`engine:${e}`, `surface:${t}`],
+                l = performance.now();
             try {
-                return (l = t());
+                return (r = n());
             } finally {
-                (i.A.distribution(
-                    { name: r.K.SYNTAX_HIGHLIGHTING_DURATION, tags: u },
-                    Math.round((performance.now() - o) * 1e3),
+                (a.A.distribution(
+                    { name: i.K.SYNTAX_HIGHLIGHTING_DURATION, tags: s },
+                    Math.round((performance.now() - l) * 1e3),
                 ),
-                    null == l && i.A.increment({ name: r.K.SYNTAX_HIGHLIGHTING_PLAINTEXT, tags: u }));
+                    null == r && a.A.increment({ name: i.K.SYNTAX_HIGHLIGHTING_PLAINTEXT, tags: s }));
             }
         },
-        js: function (e, n) {
-            let { enabled: t } = n;
-            return t && null != e && "" !== e && "ansi" !== e;
+        js: function (e, t) {
+            let { enabled: n } = t;
+            return n && null != e && "" !== e && "ansi" !== e;
         },
-        mC: u,
+        mC: s,
     },
 );

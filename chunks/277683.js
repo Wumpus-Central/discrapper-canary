@@ -223,7 +223,7 @@ function T(e, t) {
                                 g = _.get(p);
                             if (null === g) return null;
                             if (null != g && g.length === n) {
-                                for (let e of O.get(p) ?? []) l?.(e, u);
+                                for (let e of P.get(p) ?? []) l?.(e, u);
                                 return g;
                             }
                             if (R.has(p)) return null;
@@ -233,12 +233,12 @@ function T(e, t) {
                                 );
                                 if (null == t) return (_.set(p, null), null);
                                 if (((i = t.spans), null != l && t.missingInjections.length > 0)) {
-                                    let e = O.get(p);
+                                    let e = P.get(p);
                                     for (let n of (null == e &&
-                                        P(p) &&
+                                        O(p) &&
                                         ((e = t.missingInjections),
                                         !(async function (e, t, n) {
-                                            (O.set(e, t), await (0, h.jr)(t, n), O.delete(e));
+                                            (P.set(e, t), await (0, h.jr)(t, n), P.delete(e));
                                         })(p, e, u)),
                                     e ?? []))
                                         l(n, u);
@@ -313,8 +313,8 @@ function T(e, t) {
 let j = { max: 250, maxAge: +f.A.Millis.MINUTE, updateAgeOnGet: !0 },
     _ = new (r())(j),
     R = new (r())(j),
-    P = (0, u.Gn)(),
-    O = new Map();
+    O = (0, u.Gn)(),
+    P = new Map();
 (0, h.cP)(() => {
     _.reset();
 });

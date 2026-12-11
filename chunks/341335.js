@@ -1,24 +1,24 @@
-var r = i(427262),
-    e = i(272984),
-    l = i(146587);
-i.d(
-    n,
+var i = n(427262),
+    r = n(272984),
+    a = n(146587);
+n.d(
+    t,
     {},
     {
-        A: function (t, n, i) {
-            switch (n) {
-                case e.Qp.USER_ACTIVITY_PLAY:
-                    if (t.isCurrentUser) return l.intl.string(l.t.ZpDeUC);
-                    if (t.playingSameTrack) return l.intl.string(l.t.TYSymS);
-                    if (t.notPlayable) return l.intl.formatToPlainString(l.t.SqJBnN, { name: e.HD });
+        A: function (e, t, n) {
+            switch (t) {
+                case r.Qp.USER_ACTIVITY_PLAY:
+                    if (e.isCurrentUser) return a.intl.string(a.t.ZpDeUC);
+                    if (e.playingSameTrack) return a.intl.string(a.t.TYSymS);
+                    if (e.notPlayable) return a.intl.formatToPlainString(a.t.SqJBnN, { name: r.HD });
                     return;
-                case e.Qp.USER_ACTIVITY_SYNC:
-                    if (t.isCurrentUser) return l.intl.string(l.t["AOU/CR"]);
-                    if (t.syncingWithUser || t.syncingWithParty) return l.intl.string(l.t.m8CScv);
-                    if (t.notPlayable) return l.intl.formatToPlainString(l.t.SqJBnN, { name: e.HD });
-                    return l.intl.formatToPlainString(l.t.CT9xYI, { name: i ?? r.Ay.getName(t.user) });
-                case e.Qp.EMBED_SYNC:
-                    if (t.notPlayable) return l.intl.formatToPlainString(l.t.SqJBnN, { name: e.HD });
+                case r.Qp.USER_ACTIVITY_SYNC:
+                    if (e.isCurrentUser) return a.intl.string(a.t["AOU/CR"]);
+                    if (e.syncingWithUser || e.syncingWithParty) return a.intl.string(a.t.m8CScv);
+                    if (e.notPlayable) return a.intl.formatToPlainString(a.t.SqJBnN, { name: r.HD });
+                    return a.intl.formatToPlainString(a.t.CT9xYI, { name: n ?? i.Ay.getName(e.user) });
+                case r.Qp.EMBED_SYNC:
+                    if (e.notPlayable) return a.intl.formatToPlainString(a.t.SqJBnN, { name: r.HD });
                     return;
                 default:
                     return;

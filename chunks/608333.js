@@ -1,5 +1,5 @@
-var i = n(343032),
-    l = n(7807),
+var l = n(343032),
+    i = n(7807),
     r = n(713608),
     a = n(847696),
     s = n(532470),
@@ -15,11 +15,11 @@ let p = { ...(0, a.pv)(), ...(0, s.PC)(), ...(0, o.mk)(), ...(0, u.IR)() },
 function A(e, t, n) {
     switch (t) {
         case d.Gy.LAUGHTER:
-            return i.SuperReactionIcon;
+            return l.SuperReactionIcon;
         case d.Gy.SHOUTING:
             return c.A;
         case d.Gy.SOUNDBOARD:
-            return l.SoundboardIcon;
+            return i.SoundboardIcon;
         case d.Gy.GAME_EVENT: {
             let t = null != e && null != n ? p[e]?.[n] : void 0;
             return void 0 === t ? r.ModerationIcon : t;

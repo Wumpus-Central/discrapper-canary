@@ -10,11 +10,11 @@ var l = n(477900),
     m = n(602787),
     p = n(242874),
     h = n(573359),
-    C = n(163074),
-    f = n(742655),
+    f = n(163074),
+    C = n(742655),
     E = n(372089),
-    S = n(892349),
-    g = n(35587),
+    g = n(892349),
+    S = n(35587),
     I = n(635676),
     y = n(683166),
     A = n(45938),
@@ -33,7 +33,7 @@ function L(e) {
         {
             selectedSkuId: n,
             selectedPlanId: c,
-            purchaseState: g,
+            purchaseState: S,
             quantity: L,
         } = (0, d.t4)((e) => ({
             selectedSkuId: e.selectedSkuId,
@@ -46,11 +46,11 @@ function L(e) {
         G = (0, u.S3)(),
         F = (0, o.s2)(),
         { isGift: B, selectedGiftStyle: H, giftRecipient: W } = (0, P.Pv)(),
-        V = (0, S.p)("PremiumUnifiedCheckoutCustomHeader"),
-        { enabled: Y } = C.A.useConfig({ location: "PremiumUnifiedCheckoutCustomHeader" }),
+        V = (0, g.p)("PremiumUnifiedCheckoutCustomHeader"),
+        { enabled: Y } = f.A.useConfig({ location: "PremiumUnifiedCheckoutCustomHeader" }),
         K = G?.productLine === _.EZt.COLLECTIBLES,
         Z = G?.productLine === _.EZt.SOCIAL_LAYER_GAME_ITEM,
-        q = F === x.pn.CONFIRM && Y && (0, f.MW)({ isGift: B, giftRecipient: W, selectedPlanId: c }),
+        q = F === x.pn.CONFIRM && Y && (0, C.MW)({ isGift: B, giftRecipient: W, selectedPlanId: c }),
         z = (0, E.J)({ location: "PremiumUnifiedCheckoutCustomHeader", trackExposure: !1 }),
         $ = F === x.pn.CONFIRM && z,
         Q = B && (0, A.Ik)(W) && F === x.pn.CONFIRM && null != H && !K && !Z,
@@ -104,7 +104,7 @@ function L(e) {
                             n in T.WN
                                 ? (0, l.jsx)(y.A, {
                                       currentStep: F ?? void 0,
-                                      purchaseState: g,
+                                      purchaseState: S,
                                       premiumType: T.WN[n],
                                       onClose: ee,
                                       showTrialBadge: D,
@@ -119,7 +119,7 @@ function L(e) {
                                 : (0, l.jsx)(s.rQ, { title: b.intl.string(b.t.q9EGps) })),
             e
         );
-    }, [H, ee, g, n, F, D, U, L, c, q, $, Q, V, X, B, W, k, M, w]);
+    }, [H, ee, S, n, F, D, U, L, c, q, $, Q, V, X, B, W, k, M, w]);
 }
 function M(e) {
     let { premiumDiscountPercent: t, isPremiumDiscountAppliedToCheckoutInvoice: n } = (0, d.t4)((e) => ({
@@ -128,7 +128,7 @@ function M(e) {
             selectedPlanId: e.selectedPlanId,
         })),
         { isPremiumGroupPurchase: l, isEligibleForTrial: r, isEligibleForDiscount: a } = (0, m.i)(),
-        s = (0, g.Sq)();
+        s = (0, S.Sq)();
     return i.useMemo(() => {
         let i, o;
         return (l

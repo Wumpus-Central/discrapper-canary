@@ -8,50 +8,50 @@ var n,
     c = r(741623),
     d = r(913789),
     f = r(603763),
-    p = r(949893),
-    h = r(783277),
+    h = r(949893),
+    p = r(783277),
     m = r(658471),
     g = r(327709),
     y = r(682587),
     v = r(138478),
     b = Function,
-    w = function (e) {
+    _ = function (e) {
         try {
             return b('"use strict"; return (' + e + ").constructor;")();
         } catch (e) {}
     },
-    _ = r(267768),
+    w = r(267768),
     E = r(969001),
-    C = function () {
+    x = function () {
         throw new c();
     },
-    x = _
+    T = w
         ? (function () {
               try {
-                  return (arguments.callee, C);
+                  return (arguments.callee, x);
               } catch (e) {
                   try {
-                      return _(arguments, "callee").get;
+                      return w(arguments, "callee").get;
                   } catch (e) {
-                      return C;
+                      return x;
                   }
               }
           })()
-        : C,
-    T = r(912877)(),
-    S = r(428495),
-    P = r(755311),
-    M = r(521033),
-    k = r(343920),
-    A = r(357522),
+        : x,
+    C = r(912877)(),
+    P = r(428495),
+    S = r(755311),
+    k = r(521033),
+    A = r(343920),
+    M = r(357522),
     R = {},
-    O = "u" > typeof Uint8Array && S ? S(Uint8Array) : n,
+    O = "u" > typeof Uint8Array && P ? P(Uint8Array) : n,
     I = {
         __proto__: null,
         "%AggregateError%": "u" < typeof AggregateError ? n : AggregateError,
         "%Array%": Array,
         "%ArrayBuffer%": "u" < typeof ArrayBuffer ? n : ArrayBuffer,
-        "%ArrayIteratorPrototype%": T && S ? S([][Symbol.iterator]()) : n,
+        "%ArrayIteratorPrototype%": C && P ? P([][Symbol.iterator]()) : n,
         "%AsyncFromSyncIteratorPrototype%": n,
         "%AsyncFunction%": R,
         "%AsyncGenerator%": R,
@@ -82,14 +82,14 @@ var n,
         "%Int32Array%": "u" < typeof Int32Array ? n : Int32Array,
         "%isFinite%": isFinite,
         "%isNaN%": isNaN,
-        "%IteratorPrototype%": T && S ? S(S([][Symbol.iterator]())) : n,
+        "%IteratorPrototype%": C && P ? P(P([][Symbol.iterator]())) : n,
         "%JSON%": "object" == typeof JSON ? JSON : n,
         "%Map%": "u" < typeof Map ? n : Map,
-        "%MapIteratorPrototype%": "u" > typeof Map && T && S ? S(new Map()[Symbol.iterator]()) : n,
+        "%MapIteratorPrototype%": "u" > typeof Map && C && P ? P(new Map()[Symbol.iterator]()) : n,
         "%Math%": Math,
         "%Number%": Number,
         "%Object%": i,
-        "%Object.getOwnPropertyDescriptor%": _,
+        "%Object.getOwnPropertyDescriptor%": w,
         "%parseFloat%": parseFloat,
         "%parseInt%": parseInt,
         "%Promise%": "u" < typeof Promise ? n : Promise,
@@ -99,13 +99,13 @@ var n,
         "%Reflect%": "u" < typeof Reflect ? n : Reflect,
         "%RegExp%": RegExp,
         "%Set%": "u" < typeof Set ? n : Set,
-        "%SetIteratorPrototype%": "u" > typeof Set && T && S ? S(new Set()[Symbol.iterator]()) : n,
+        "%SetIteratorPrototype%": "u" > typeof Set && C && P ? P(new Set()[Symbol.iterator]()) : n,
         "%SharedArrayBuffer%": "u" < typeof SharedArrayBuffer ? n : SharedArrayBuffer,
         "%String%": String,
-        "%StringIteratorPrototype%": T && S ? S(""[Symbol.iterator]()) : n,
-        "%Symbol%": T ? Symbol : n,
+        "%StringIteratorPrototype%": C && P ? P(""[Symbol.iterator]()) : n,
+        "%Symbol%": C ? Symbol : n,
         "%SyntaxError%": u,
-        "%ThrowTypeError%": x,
+        "%ThrowTypeError%": T,
         "%TypedArray%": O,
         "%TypeError%": c,
         "%Uint8Array%": "u" < typeof Uint8Array ? n : Uint8Array,
@@ -116,41 +116,41 @@ var n,
         "%WeakMap%": "u" < typeof WeakMap ? n : WeakMap,
         "%WeakRef%": "u" < typeof WeakRef ? n : WeakRef,
         "%WeakSet%": "u" < typeof WeakSet ? n : WeakSet,
-        "%Function.prototype.call%": A,
-        "%Function.prototype.apply%": k,
+        "%Function.prototype.call%": M,
+        "%Function.prototype.apply%": A,
         "%Object.defineProperty%": E,
-        "%Object.getPrototypeOf%": P,
+        "%Object.getPrototypeOf%": S,
         "%Math.abs%": f,
-        "%Math.floor%": p,
-        "%Math.max%": h,
+        "%Math.floor%": h,
+        "%Math.max%": p,
         "%Math.min%": m,
         "%Math.pow%": g,
         "%Math.round%": y,
         "%Math.sign%": v,
-        "%Reflect.getPrototypeOf%": M,
+        "%Reflect.getPrototypeOf%": k,
     };
-if (S)
+if (P)
     try {
         null.error;
     } catch (e) {
-        var D = S(S(e));
+        var D = P(P(e));
         I["%Error.prototype%"] = D;
     }
-var N = function e(t) {
+var L = function e(t) {
         var r;
-        if ("%AsyncFunction%" === t) r = w("async function () {}");
-        else if ("%GeneratorFunction%" === t) r = w("function* () {}");
-        else if ("%AsyncGeneratorFunction%" === t) r = w("async function* () {}");
+        if ("%AsyncFunction%" === t) r = _("async function () {}");
+        else if ("%GeneratorFunction%" === t) r = _("function* () {}");
+        else if ("%AsyncGeneratorFunction%" === t) r = _("async function* () {}");
         else if ("%AsyncGenerator%" === t) {
             var n = e("%AsyncGeneratorFunction%");
             n && (r = n.prototype);
         } else if ("%AsyncIteratorPrototype%" === t) {
             var i = e("%AsyncGenerator%");
-            i && S && (r = S(i.prototype));
+            i && P && (r = P(i.prototype));
         }
         return ((I[t] = r), r);
     },
-    L = {
+    N = {
         __proto__: null,
         "%ArrayBufferPrototype%": ["ArrayBuffer", "prototype"],
         "%ArrayPrototype%": ["Array", "prototype"],
@@ -206,16 +206,16 @@ var N = function e(t) {
     },
     F = r(94867),
     j = r(353841),
-    B = F.call(A, Array.prototype.concat),
-    $ = F.call(k, Array.prototype.splice),
-    U = F.call(A, String.prototype.replace),
-    W = F.call(A, String.prototype.slice),
-    V = F.call(A, RegExp.prototype.exec),
+    V = F.call(M, Array.prototype.concat),
+    B = F.call(A, Array.prototype.splice),
+    U = F.call(M, String.prototype.replace),
+    $ = F.call(M, String.prototype.slice),
+    W = F.call(M, RegExp.prototype.exec),
     H = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,
     z = /\\(\\)?/g,
     K = function (e) {
-        var t = W(e, 0, 1),
-            r = W(e, -1);
+        var t = $(e, 0, 1),
+            r = $(e, -1);
         if ("%" === t && "%" !== r) throw new u("invalid intrinsic syntax, expected closing `%`");
         if ("%" === r && "%" !== t) throw new u("invalid intrinsic syntax, expected opening `%`");
         var n = [];
@@ -226,12 +226,12 @@ var N = function e(t) {
             n
         );
     },
-    Y = function (e, t) {
+    G = function (e, t) {
         var r,
             n = e;
-        if ((j(L, n) && (n = "%" + (r = L[n])[0] + "%"), j(I, n))) {
+        if ((j(N, n) && (n = "%" + (r = N[n])[0] + "%"), j(I, n))) {
             var i = I[n];
-            if ((i === R && (i = N(n)), void 0 === i && !t))
+            if ((i === R && (i = L(n)), void 0 === i && !t))
                 throw new c("intrinsic " + e + " exists, but is not available. Please file an issue!");
             return { alias: r, name: n, value: i };
         }
@@ -240,32 +240,32 @@ var N = function e(t) {
 e.exports = function (e, t) {
     if ("string" != typeof e || 0 === e.length) throw new c("intrinsic name must be a non-empty string");
     if (arguments.length > 1 && "boolean" != typeof t) throw new c('"allowMissing" argument must be a boolean');
-    if (null === V(/^%?[^%]*%?$/, e))
+    if (null === W(/^%?[^%]*%?$/, e))
         throw new u("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
     var r = K(e),
         n = r.length > 0 ? r[0] : "",
-        i = Y("%" + n + "%", t),
+        i = G("%" + n + "%", t),
         a = i.name,
         o = i.value,
         s = !1,
         l = i.alias;
-    l && ((n = l[0]), $(r, B([0, 1], l)));
+    l && ((n = l[0]), B(r, V([0, 1], l)));
     for (var d = 1, f = !0; d < r.length; d += 1) {
-        var p = r[d],
-            h = W(p, 0, 1),
-            m = W(p, -1);
-        if (('"' === h || "'" === h || "`" === h || '"' === m || "'" === m || "`" === m) && h !== m)
+        var h = r[d],
+            p = $(h, 0, 1),
+            m = $(h, -1);
+        if (('"' === p || "'" === p || "`" === p || '"' === m || "'" === m || "`" === m) && p !== m)
             throw new u("property names with quotes must have matching quotes");
-        if ((("constructor" !== p && f) || (s = !0), (n += "." + p), j(I, (a = "%" + n + "%")))) o = I[a];
+        if ((("constructor" !== h && f) || (s = !0), (n += "." + h), j(I, (a = "%" + n + "%")))) o = I[a];
         else if (null != o) {
-            if (!(p in o)) {
+            if (!(h in o)) {
                 if (!t) throw new c("base intrinsic for " + e + " exists, but the property is not available.");
                 return;
             }
-            if (_ && d + 1 >= r.length) {
-                var g = _(o, p);
-                o = (f = !!g) && "get" in g && !("originalValue" in g.get) ? g.get : o[p];
-            } else ((f = j(o, p)), (o = o[p]));
+            if (w && d + 1 >= r.length) {
+                var g = w(o, h);
+                o = (f = !!g) && "get" in g && !("originalValue" in g.get) ? g.get : o[h];
+            } else ((f = j(o, h)), (o = o[h]));
             f && !s && (I[a] = o);
         }
     }

@@ -49,21 +49,21 @@ e.exports = class e {
         return this.range;
     }
     parseRange(e) {
-        let t = ((this.options.includePrerelease && h) | (this.options.loose && m)) + ":" + e,
+        let t = ((this.options.includePrerelease && p) | (this.options.loose && m)) + ":" + e,
             r = i.get(t);
         if (r) return r;
         let n = this.options.loose,
             a = n ? u[c.HYPHENRANGELOOSE] : u[c.HYPHENRANGE];
-        (s("hyphen replace", (e = e.replace(a, k(this.options.includePrerelease)))),
+        (s("hyphen replace", (e = e.replace(a, A(this.options.includePrerelease)))),
             s("comparator trim", (e = e.replace(u[c.COMPARATORTRIM], d))),
             s("tilde trim", (e = e.replace(u[c.TILDETRIM], f))),
-            s("caret trim", (e = e.replace(u[c.CARETTRIM], p))));
+            s("caret trim", (e = e.replace(u[c.CARETTRIM], h))));
         let l = e
             .split(" ")
             .map((e) => b(e, this.options))
             .join(" ")
             .split(/\s+/)
-            .map((e) => M(e, this.options));
+            .map((e) => k(e, this.options));
         (n && (l = l.filter((e) => (s("loose invalid filter", e, this.options), !!e.match(u[c.COMPARATORLOOSE])))),
             s("range list", l));
         let y = new Map();
@@ -89,7 +89,7 @@ e.exports = class e {
             } catch (e) {
                 return !1;
             }
-        for (let t = 0; t < this.set.length; t++) if (A(this.set[t], e, this.options)) return !0;
+        for (let t = 0; t < this.set.length; t++) if (M(this.set[t], e, this.options)) return !0;
         return !1;
     }
 };
@@ -98,8 +98,8 @@ let i = new (r(678884))(),
     o = r(46666),
     s = r(692714),
     l = r(864886),
-    { safeRe: u, t: c, comparatorTrimReplace: d, tildeTrimReplace: f, caretTrimReplace: p } = r(64672),
-    { FLAG_INCLUDE_PRERELEASE: h, FLAG_LOOSE: m } = r(376780),
+    { safeRe: u, t: c, comparatorTrimReplace: d, tildeTrimReplace: f, caretTrimReplace: h } = r(64672),
+    { FLAG_INCLUDE_PRERELEASE: p, FLAG_LOOSE: m } = r(376780),
     g = (e) => "<0.0.0-0" === e.value,
     y = (e) => "" === e.value,
     v = (e, t) => {
@@ -111,14 +111,14 @@ let i = new (r(678884))(),
     },
     b = (e, t) => (
         s("comp", e, t),
-        s("caret", (e = C(e, t))),
-        s("tildes", (e = _(e, t))),
-        s("xrange", (e = T(e, t))),
-        s("stars", (e = P(e, t))),
+        s("caret", (e = x(e, t))),
+        s("tildes", (e = w(e, t))),
+        s("xrange", (e = C(e, t))),
+        s("stars", (e = S(e, t))),
         e
     ),
-    w = (e) => !e || "x" === e.toLowerCase() || "*" === e,
-    _ = (e, t) =>
+    _ = (e) => !e || "x" === e.toLowerCase() || "*" === e,
+    w = (e, t) =>
         e
             .trim()
             .split(/\s+/)
@@ -130,11 +130,11 @@ let i = new (r(678884))(),
             let o;
             return (
                 s("tilde", e, t, r, n, i, a),
-                w(r)
+                _(r)
                     ? (o = "")
-                    : w(n)
+                    : _(n)
                       ? (o = `>=${r}.0.0 <${+r + 1}.0.0-0`)
-                      : w(i)
+                      : _(i)
                         ? (o = `>=${r}.${n}.0 <${r}.${+n + 1}.0-0`)
                         : a
                           ? (s("replaceTilde pr", a), (o = `>=${r}.${n}.${i}-${a} <${r}.${+n + 1}.0-0`))
@@ -144,13 +144,13 @@ let i = new (r(678884))(),
             );
         });
     },
-    C = (e, t) =>
+    x = (e, t) =>
         e
             .trim()
             .split(/\s+/)
-            .map((e) => x(e, t))
+            .map((e) => T(e, t))
             .join(" "),
-    x = (e, t) => {
+    T = (e, t) => {
         s("caret", e, t);
         let r = t.loose ? u[c.CARETLOOSE] : u[c.CARET],
             n = t.includePrerelease ? "-0" : "";
@@ -158,11 +158,11 @@ let i = new (r(678884))(),
             let l;
             return (
                 s("caret", e, t, r, i, a, o),
-                w(r)
+                _(r)
                     ? (l = "")
-                    : w(i)
+                    : _(i)
                       ? (l = `>=${r}.0.0${n} <${+r + 1}.0.0-0`)
-                      : w(a)
+                      : _(a)
                         ? (l =
                               "0" === r
                                   ? `>=${r}.${i}.0${n} <${r}.${+i + 1}.0-0`
@@ -187,21 +187,21 @@ let i = new (r(678884))(),
             );
         });
     },
-    T = (e, t) => (
+    C = (e, t) => (
         s("replaceXRanges", e, t),
         e
             .split(/\s+/)
-            .map((e) => S(e, t))
+            .map((e) => P(e, t))
             .join(" ")
     ),
-    S = (e, t) => {
+    P = (e, t) => {
         e = e.trim();
         let r = t.loose ? u[c.XRANGELOOSE] : u[c.XRANGE];
         return e.replace(r, (r, n, i, a, o, l) => {
             s("xRange", e, r, n, i, a, o, l);
-            let u = w(i),
-                c = u || w(a),
-                d = c || w(o);
+            let u = _(i),
+                c = u || _(a),
+                d = c || _(o);
             return (
                 "=" === n && d && (n = ""),
                 (l = t.includePrerelease ? "-0" : ""),
@@ -223,23 +223,23 @@ let i = new (r(678884))(),
             );
         });
     },
-    P = (e, t) => (s("replaceStars", e, t), e.trim().replace(u[c.STAR], "")),
-    M = (e, t) => (s("replaceGTE0", e, t), e.trim().replace(u[t.includePrerelease ? c.GTE0PRE : c.GTE0], "")),
-    k = (e) => (t, r, n, i, a, o, s, l, u, c, d, f) => (
-        (r = w(n)
+    S = (e, t) => (s("replaceStars", e, t), e.trim().replace(u[c.STAR], "")),
+    k = (e, t) => (s("replaceGTE0", e, t), e.trim().replace(u[t.includePrerelease ? c.GTE0PRE : c.GTE0], "")),
+    A = (e) => (t, r, n, i, a, o, s, l, u, c, d, f) => (
+        (r = _(n)
             ? ""
-            : w(i)
+            : _(i)
               ? `>=${n}.0.0${e ? "-0" : ""}`
-              : w(a)
+              : _(a)
                 ? `>=${n}.${i}.0${e ? "-0" : ""}`
                 : o
                   ? `>=${r}`
                   : `>=${r}${e ? "-0" : ""}`),
-        (l = w(u)
+        (l = _(u)
             ? ""
-            : w(c)
+            : _(c)
               ? `<${+u + 1}.0.0-0`
-              : w(d)
+              : _(d)
                 ? `<${u}.${+c + 1}.0-0`
                 : f
                   ? `<=${u}.${c}.${d}-${f}`
@@ -248,7 +248,7 @@ let i = new (r(678884))(),
                     : `<=${l}`),
         `${r} ${l}`.trim()
     ),
-    A = (e, t, r) => {
+    M = (e, t, r) => {
         for (let r = 0; r < e.length; r++) if (!e[r].test(t)) return !1;
         if (t.prerelease.length && !r.includePrerelease) {
             for (let r = 0; r < e.length; r++)

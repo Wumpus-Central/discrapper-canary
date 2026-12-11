@@ -1,19 +1,19 @@
-var a = t(60465),
-    p = t(459778);
-t.d(
-    o,
+var i = n(60465),
+    r = n(459778);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { onOpened: o } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                t = (0, p.Ay)(e),
-                { gameId: i } = t;
-            return t.shouldOpenGameProfile && null != i
-                ? (p) => {
-                      (p?.stopPropagation(),
-                          p?.preventDefault(),
-                          a.default.openGameProfileModal({ ...e, gameId: i, gameProfileModalChecks: t }),
-                          o?.(i));
+            let { onOpened: t } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                n = (0, r.Ay)(e),
+                { gameId: a } = n;
+            return n.shouldOpenGameProfile && null != a
+                ? (r) => {
+                      (r?.stopPropagation(),
+                          r?.preventDefault(),
+                          i.default.openGameProfileModal({ ...e, gameId: a, gameProfileModalChecks: n }),
+                          t?.(a));
                   }
                 : void 0;
         },

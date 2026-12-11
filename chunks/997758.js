@@ -1,6 +1,6 @@
 n.r(t);
 let { createLoader: i } = n(989324),
-    l = i(
+    r = i(
         {
             bg: () => n.e(946215).then(n.t.bind(n, 974362, 19)),
             cs: () => n.e(765584).then(n.t.bind(n, 870291, 19)),
@@ -36,6 +36,6 @@ let { createLoader: i } = n(989324),
         },
         "en-US",
     ),
-    { makeMessagesProxy: r } = n(989324),
-    a = r(l);
-n.d(t, {}, { default: a, messagesLoader: l });
+    { makeMessagesProxy: a } = n(989324),
+    s = a(r);
+n.d(t, {}, { default: s, messagesLoader: r });

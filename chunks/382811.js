@@ -1,91 +1,91 @@
 var r = n(549412),
-    a = !0,
-    o = !0;
+    i = !0,
+    a = !0;
 try {
     String.fromCharCode.apply(null, [0]);
 } catch (e) {
-    a = !1;
+    i = !1;
 }
 try {
     String.fromCharCode.apply(null, new Uint8Array(1));
 } catch (e) {
-    o = !1;
+    a = !1;
 }
-for (var i = new r.Buf8(256), u = 0; u < 256; u++)
-    i[u] = u >= 252 ? 6 : u >= 248 ? 5 : u >= 240 ? 4 : u >= 224 ? 3 : u >= 192 ? 2 : 1;
-function l(e, t) {
-    if (t < 65534 && ((e.subarray && o) || (!e.subarray && a)))
+for (var o = new r.Buf8(256), u = 0; u < 256; u++)
+    o[u] = u >= 252 ? 6 : u >= 248 ? 5 : u >= 240 ? 4 : u >= 224 ? 3 : u >= 192 ? 2 : 1;
+function s(e, t) {
+    if (t < 65534 && ((e.subarray && a) || (!e.subarray && i)))
         return String.fromCharCode.apply(null, r.shrinkBuf(e, t));
-    for (var n = "", i = 0; i < t; i++) n += String.fromCharCode(e[i]);
+    for (var n = "", o = 0; o < t; o++) n += String.fromCharCode(e[o]);
     return n;
 }
-((i[254] = i[254] = 1),
+((o[254] = o[254] = 1),
     (t.string2buf = function (e) {
         var t,
             n,
+            i,
             a,
             o,
-            i,
             u = e.length,
-            l = 0;
-        for (o = 0; o < u; o++)
-            ((64512 & (n = e.charCodeAt(o))) == 55296 &&
-                o + 1 < u &&
-                (64512 & (a = e.charCodeAt(o + 1))) == 56320 &&
-                ((n = 65536 + ((n - 55296) << 10) + (a - 56320)), o++),
-                (l += n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4));
-        for (t = new r.Buf8(l), i = 0, o = 0; i < l; o++)
-            ((64512 & (n = e.charCodeAt(o))) == 55296 &&
-                o + 1 < u &&
-                (64512 & (a = e.charCodeAt(o + 1))) == 56320 &&
-                ((n = 65536 + ((n - 55296) << 10) + (a - 56320)), o++),
+            s = 0;
+        for (a = 0; a < u; a++)
+            ((64512 & (n = e.charCodeAt(a))) == 55296 &&
+                a + 1 < u &&
+                (64512 & (i = e.charCodeAt(a + 1))) == 56320 &&
+                ((n = 65536 + ((n - 55296) << 10) + (i - 56320)), a++),
+                (s += n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4));
+        for (t = new r.Buf8(s), o = 0, a = 0; o < s; a++)
+            ((64512 & (n = e.charCodeAt(a))) == 55296 &&
+                a + 1 < u &&
+                (64512 & (i = e.charCodeAt(a + 1))) == 56320 &&
+                ((n = 65536 + ((n - 55296) << 10) + (i - 56320)), a++),
                 n < 128
-                    ? (t[i++] = n)
+                    ? (t[o++] = n)
                     : (n < 2048
-                          ? (t[i++] = 192 | (n >>> 6))
+                          ? (t[o++] = 192 | (n >>> 6))
                           : (n < 65536
-                                ? (t[i++] = 224 | (n >>> 12))
-                                : ((t[i++] = 240 | (n >>> 18)), (t[i++] = 128 | ((n >>> 12) & 63))),
-                            (t[i++] = 128 | ((n >>> 6) & 63))),
-                      (t[i++] = 128 | (63 & n))));
+                                ? (t[o++] = 224 | (n >>> 12))
+                                : ((t[o++] = 240 | (n >>> 18)), (t[o++] = 128 | ((n >>> 12) & 63))),
+                            (t[o++] = 128 | ((n >>> 6) & 63))),
+                      (t[o++] = 128 | (63 & n))));
         return t;
     }),
     (t.buf2binstring = function (e) {
-        return l(e, e.length);
+        return s(e, e.length);
     }),
     (t.binstring2buf = function (e) {
-        for (var t = new r.Buf8(e.length), n = 0, a = t.length; n < a; n++) t[n] = e.charCodeAt(n);
+        for (var t = new r.Buf8(e.length), n = 0, i = t.length; n < i; n++) t[n] = e.charCodeAt(n);
         return t;
     }),
     (t.buf2string = function (e, t) {
         var n,
             r,
+            i,
             a,
-            o,
             u = t || e.length,
-            s = Array(2 * u);
+            l = Array(2 * u);
         for (r = 0, n = 0; n < u;) {
-            if ((a = e[n++]) < 128) {
-                s[r++] = a;
+            if ((i = e[n++]) < 128) {
+                l[r++] = i;
                 continue;
             }
-            if ((o = i[a]) > 4) {
-                ((s[r++] = 65533), (n += o - 1));
+            if ((a = o[i]) > 4) {
+                ((l[r++] = 65533), (n += a - 1));
                 continue;
             }
-            for (a &= 2 === o ? 31 : 3 === o ? 15 : 7; o > 1 && n < u;) ((a = (a << 6) | (63 & e[n++])), o--);
-            if (o > 1) {
-                s[r++] = 65533;
+            for (i &= 2 === a ? 31 : 3 === a ? 15 : 7; a > 1 && n < u;) ((i = (i << 6) | (63 & e[n++])), a--);
+            if (a > 1) {
+                l[r++] = 65533;
                 continue;
             }
-            a < 65536
-                ? (s[r++] = a)
-                : ((a -= 65536), (s[r++] = 55296 | ((a >> 10) & 1023)), (s[r++] = 56320 | (1023 & a)));
+            i < 65536
+                ? (l[r++] = i)
+                : ((i -= 65536), (l[r++] = 55296 | ((i >> 10) & 1023)), (l[r++] = 56320 | (1023 & i)));
         }
-        return l(s, r);
+        return s(l, r);
     }),
     (t.utf8border = function (e, t) {
         var n;
         for ((t = t || e.length) > e.length && (t = e.length), n = t - 1; n >= 0 && (192 & e[n]) == 128;) n--;
-        return n < 0 || 0 === n ? t : n + i[e[n]] > t ? n : t;
+        return n < 0 || 0 === n ? t : n + o[e[n]] > t ? n : t;
     }));

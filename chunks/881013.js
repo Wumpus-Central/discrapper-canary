@@ -1,4 +1,4 @@
-_.exports = {
+e.exports = {
     ur: "spoilerContent_0_7_Rr",
     R: "hidden_0_7_Rr",
     yo: "hovered_0_7_Rr",

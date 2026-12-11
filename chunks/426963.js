@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     hQ: "contentContainer_NUIl5Z",
     GF: "orbsContainer_NUIl5Z",
     nH: "centerOrb_NUIl5Z",

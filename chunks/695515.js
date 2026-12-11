@@ -223,12 +223,12 @@ function Q(e) {
         (b = I ?? null),
         (D = p ?? null));
 }
-function J(e) {
+function Z(e) {
     let { familyCenterTeenActivity: t } = e,
         { actions: n, guilds: i } = t;
     (V(n, !0), H(i));
 }
-function Z(e) {
+function J(e) {
     let { linkedUsers: t } = e;
     F(t);
 }
@@ -292,9 +292,9 @@ class el extends r.A {
             FAMILY_CENTER_LINKED_USERS_FETCH_SUCCESS: X,
             FAMILY_CENTER_TEEN_ACTIVITY_FETCH_SUCCESS: Q,
             FAMILY_CENTER_TEEN_ACTIVITY_FETCH_FAILURE: $,
-            FAMILY_CENTER_TEEN_ACTIVITY_MORE_FETCH_SUCCESS: J,
+            FAMILY_CENTER_TEEN_ACTIVITY_MORE_FETCH_SUCCESS: Z,
             FAMILY_CENTER_REQUEST_LINK_SUCCESS: q,
-            FAMILY_CENTER_REQUEST_LINK_UPDATE_SUCCESS: Z,
+            FAMILY_CENTER_REQUEST_LINK_UPDATE_SUCCESS: J,
             FAMILY_CENTER_REQUEST_LINK_REMOVE_SUCCESS: ee,
             FAMILY_CENTER_LINK_CODE_FETCH_SUCCESS: et,
             FAMILY_CENTER_HANDLE_TAB_SELECT: en,

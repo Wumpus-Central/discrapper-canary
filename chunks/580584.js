@@ -64,9 +64,9 @@ function l(e) {
             () => ({ suppressTextValueWarning: e.suppressTextValueWarning }),
             [e.suppressTextValueWarning],
         ),
-        p = (0, o.G)(e, d, f),
-        h = (0, s.useMemo)(() => new (0, a.Y)(p, l, { layoutDelegate: r }), [p, l, r]);
-    return (c(p, h), { collection: p, disabledKeys: u, selectionManager: h });
+        h = (0, o.G)(e, d, f),
+        p = (0, s.useMemo)(() => new (0, a.Y)(h, l, { layoutDelegate: r }), [h, l, r]);
+    return (c(h, p), { collection: h, disabledKeys: u, selectionManager: p });
 }
 function u(e, t) {
     let r = (0, s.useMemo)(() => (t ? e.collection.filter(t) : e.collection), [e.collection, t]),

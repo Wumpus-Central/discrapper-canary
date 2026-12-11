@@ -315,8 +315,8 @@ let Q = {
             makeErrorContextKey: (e) => `${e.mediaSessionId}`,
         },
     },
-    J = new a.A("AVErrorManager");
-function Z(e, t) {
+    Z = new a.A("AVErrorManager");
+function J(e, t) {
     let n = new Set();
     for (let i of e) t.has(i) || n.add(i);
     return n;
@@ -369,21 +369,21 @@ class ee extends r.A {
         }
         let a = M.A.getActiveErrors();
         if (!(a instanceof Map))
-            return void J.error(`existingErrors is not a Map: ${a} type: ${Object.prototype.toString.call(a)}`);
+            return void Z.error(`existingErrors is not a Map: ${a} type: ${Object.prototype.toString.call(a)}`);
         if (0 === r.size && 0 === a.size) return;
         let c = new Set(r.keys()),
             u = new Set(a.keys());
         if (c.size > u.size)
-            for (let e of Z(c, u)) {
+            for (let e of J(c, u)) {
                 let t = r.get(e);
                 null != t && (0, d.QW)(t);
             }
         if (u.size > c.size)
-            for (let e of Z(u, c)) {
+            for (let e of J(u, c)) {
                 let t = a.get(e);
                 if (null != t) {
                     let { type: e, ...n } = t;
-                    J.info(`Error resolved: ${e} ${JSON.stringify(n)}`);
+                    Z.info(`Error resolved: ${e} ${JSON.stringify(n)}`);
                 }
             }
         i.h.dispatch({ type: "ACTIVE_AV_ERRORS_CHANGED", activeErrors: r });
@@ -418,7 +418,7 @@ class ee extends r.A {
                     X = null != o ? C.A.getRTCConnection(o) : null,
                     q = null != o ? X : S.A.getRTCConnection(),
                     Q = null != o ? X?.analyticsContext?.streamApplication : null,
-                    { resolution: J, fps: Z } = m.A.getState(),
+                    { resolution: Z, fps: J } = m.A.getState(),
                     { gameName: ee, gameId: et, exe: en, distributor: ei } = (0, A.wH)(Q),
                     er = r.isErrorOutbound,
                     ea = c ?? b.x.DEFAULT,
@@ -479,13 +479,13 @@ class ee extends r.A {
                                 fps:
                                     (er ? (D(ea)?.frameRateEncode ?? null) : (v(ea, es)?.frameRateDecode ?? null)) ??
                                     null,
-                                target_fps: ea === b.x.STREAM && er ? Z : null,
+                                target_fps: ea === b.x.STREAM && er ? J : null,
                                 sender_user_id: z?.ownerId ?? null,
                                 stream_region: X?.getRegion() ?? null,
                                 stream_source_type: er ? (X?.analyticsContext?.streamSourceType ?? null) : null,
                                 num_stream_viewers: X?.analyticsContext?.numViewers ?? null,
-                                video_input_resolution_height: er ? (J ?? null) : null,
-                                video_input_frame_rate: er ? (Z ?? null) : null,
+                                video_input_resolution_height: er ? (Z ?? null) : null,
+                                video_input_frame_rate: er ? (J ?? null) : null,
                                 screenshare_capture_method: (function (e) {
                                     let t = h.A.getConnectionStats(e),
                                         n = h.A.getLastConnectionStats(e);

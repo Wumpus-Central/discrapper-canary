@@ -46,9 +46,9 @@ var d = r(518206);
 function f(e) {
     let t,
         r,
-        { shortcuts: s, allowRepeats: f = !1, allowComposing: p = !1 } = e;
+        { shortcuts: s, allowRepeats: f = !1, allowComposing: h = !1 } = e;
     if (s) {
-        let h = (function (e) {
+        let p = (function (e) {
                 let t = new Map();
                 for (let [r, n] of Object.entries(e)) {
                     let e = (function (e) {
@@ -125,9 +125,9 @@ function f(e) {
             m = i((e) => {
                 !(0, d.sD)(e.currentTarget, (0, d.wt)(e)) ||
                 (e.nativeEvent?.repeat && !f) ||
-                (e.nativeEvent?.isComposing && !p)
+                (e.nativeEvent?.isComposing && !h)
                     ? e.continuePropagation()
-                    : h(e);
+                    : p(e);
             }),
             g = i((e) => {
                 (!(0, d.sD)(e.currentTarget, (0, d.wt)(e)) ||

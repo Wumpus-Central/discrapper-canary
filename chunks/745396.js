@@ -1,4 +1,4 @@
-var l = n(582128);
+var i = n(582128);
 n.d(
     t,
     {},
@@ -9,7 +9,7 @@ n.d(
                 "string" == typeof e ||
                 "number" == typeof e ||
                 "boolean" == typeof e ||
-                l.isValidElement(e)
+                i.isValidElement(e)
             );
         },
     },

@@ -1,5 +1,5 @@
-var r = n(477900),
-    a = n(582128),
+var a = n(477900),
+    r = n(582128),
     i = n(43990),
     l = n(975571),
     s = n(627894),
@@ -12,17 +12,17 @@ n.d(
     {
         A: function (e) {
             let { onEnableClips: t } = e,
-                n = a.useCallback(() => {
+                n = r.useCallback(() => {
                     window.open(l.A.getArticleURL(o.MVz.CLIPS), "_blank", "noopener,noreferrer");
                 }, []),
-                d = a.useCallback(() => {
+                d = r.useCallback(() => {
                     null != t ? t() : s.yO({ clipsEnabled: !0, trackAnalytics: !0 });
                 }, [t]);
-            return (0, r.jsxs)("div", {
+            return (0, a.jsxs)("div", {
                 className: c.o,
                 children: [
-                    (0, r.jsx)(i.$, { onClick: n, text: u.intl.string(u.t.hvVgAZ), variant: "secondary", size: "sm" }),
-                    (0, r.jsx)(i.$, { onClick: d, text: u.intl.string(u.t.h8rgrK), variant: "primary", size: "sm" }),
+                    (0, a.jsx)(i.$, { onClick: n, text: u.intl.string(u.t.hvVgAZ), variant: "secondary", size: "sm" }),
+                    (0, a.jsx)(i.$, { onClick: d, text: u.intl.string(u.t.h8rgrK), variant: "primary", size: "sm" }),
                 ],
             });
         },

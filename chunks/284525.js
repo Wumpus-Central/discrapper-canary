@@ -1,8 +1,8 @@
-var l = n(477900);
+var i = n(477900);
 n(582128);
-var i = n(866665),
+var r = n(866665),
     a = n(43990),
-    r = n(513772);
+    s = n(513772);
 n.d(
     t,
     {},
@@ -11,30 +11,30 @@ n.d(
             let {
                     activity: t,
                     embeddedActivity: n,
-                    user: s,
+                    user: l,
                     onAction: o,
-                    location: u,
+                    location: d,
                     variant: c = "secondary",
-                    size: d = "sm",
-                    ...m
+                    size: u = "sm",
+                    ..._
                 } = e,
-                A = (0, r.l)({ activity: t ?? void 0, embeddedActivity: n, user: s, onGameJoin: o, location: u });
-            if (null == A) return null;
-            let { isJoining: p, handleJoinRequest: h, buttonCTA: f, tooltip: g, isEnabled: x } = A;
-            return (0, l.jsx)(
-                i.m,
+                E = (0, s.l)({ activity: t ?? void 0, embeddedActivity: n, user: l, onGameJoin: o, location: d });
+            if (null == E) return null;
+            let { isJoining: A, handleJoinRequest: f, buttonCTA: h, tooltip: I, isEnabled: p } = E;
+            return (0, i.jsx)(
+                r.m,
                 {
-                    text: g,
-                    asContainer: !x,
-                    children: (0, l.jsx)(a.$, {
+                    text: I,
+                    asContainer: !p,
+                    children: (0, i.jsx)(a.$, {
                         variant: c,
-                        size: d,
-                        text: f,
-                        onClick: h,
-                        disabled: !x,
-                        loading: p,
+                        size: u,
+                        text: h,
+                        onClick: f,
+                        disabled: !p,
+                        loading: A,
                         fullWidth: !0,
-                        ...m,
+                        ..._,
                     }),
                 },
                 "join",

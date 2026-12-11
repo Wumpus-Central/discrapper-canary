@@ -1,13 +1,13 @@
 var i = n(477900);
 n(582128);
 var s = n(192308),
-    a = n(71393);
+    l = n(71393);
 n.d(
     e,
     {},
     {
         A: function (t) {
-            let { onCloseCallback: e, analyticsLocations: l, ...r } = t;
+            let { onCloseCallback: e, analyticsLocations: a, ...r } = t;
             (0, s.mM)(
                 async () => {
                     let { default: t } = await Promise.all([
@@ -23,8 +23,8 @@ n.d(
                         (0, i.jsx)(t, {
                             ...e,
                             ...r,
-                            analyticsLocations: l,
-                            guildCount: a.A.getGuildCount(),
+                            analyticsLocations: a,
+                            guildCount: l.A.getGuildCount(),
                             "aria-labelledby": "nitro-guild-cap-upsell",
                         });
                 },

@@ -22,7 +22,7 @@ n.d(
                 v = (0, i.bG)([c.A], () => (null != n ? c.A.getGuild(n) : null)),
                 x = (0, i.bG)([f.Ay], () => (null != n ? f.Ay.getMember(n, t) : null)),
                 b = (0, s.An)(m.default.extractTimestamp(t), E),
-                y = (0, s.An)(x?.joinedAt, E);
+                S = (0, s.An)(x?.joinedAt, E);
             return null == v || null == x
                 ? (0, l.jsx)(r.E, { variant: "body-sm/normal", className: A, children: b })
                 : (0, l.jsxs)("div", {
@@ -54,7 +54,7 @@ n.d(
                                       delay: g,
                                       children: (0, l.jsx)(o.Ay, { guild: v, size: o.Ay.Sizes.SMOL, className: h.$f }),
                                   }),
-                                  (0, l.jsx)(r.E, { variant: "body-sm/normal", className: A, children: y }),
+                                  (0, l.jsx)(r.E, { variant: "body-sm/normal", className: A, children: S }),
                               ],
                           }),
                       ],

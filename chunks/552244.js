@@ -1,4 +1,4 @@
-e.exports = {
+o.exports = {
     XM: "popoutWrapper_Xa_Vtp",
     XG: "scroller_Xa_Vtp",
     Mj: "viewers_Xa_Vtp",

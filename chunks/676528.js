@@ -1,22 +1,22 @@
 var r = n(860511),
-    a = n(65978),
-    o = n(647055),
-    i = function (e) {
-        return a.slice(0, e.length) === e;
+    i = n(65978),
+    a = n(647055),
+    o = function (e) {
+        return i.slice(0, e.length) === e;
     };
-e.exports = i("Bun/")
+e.exports = o("Bun/")
     ? "BUN"
-    : i("Cloudflare-Workers")
+    : o("Cloudflare-Workers")
       ? "CLOUDFLARE"
-      : i("Deno/")
+      : o("Deno/")
         ? "DENO"
-        : i("Node.js/")
+        : o("Node.js/")
           ? "NODE"
           : r.Bun && "string" == typeof Bun.version
             ? "BUN"
             : r.Deno && "object" == typeof Deno.version
               ? "DENO"
-              : "process" === o(r.process)
+              : "process" === a(r.process)
                 ? "NODE"
                 : r.window && r.document
                   ? "BROWSER"

@@ -1,12 +1,12 @@
-var l = n(435558),
-    s = n(855986),
+var i = n(435558),
+    r = n(855986),
     a = n(73153),
-    i = n(385113);
-let r = new Map();
+    s = n(385113);
+let l = new Map();
 function o(e) {
     let t = !1;
     return (
-        Object.entries((0, l.groupBy)(e, (e) => e.application_id))
+        Object.entries((0, i.groupBy)(e, (e) => e.application_id))
             .map((e) => {
                 let [t, n] = e;
                 return [
@@ -15,7 +15,7 @@ function o(e) {
                         .flatMap((e) => e.resolved_assets ?? [])
                         .filter((e) => {
                             let n;
-                            return null == (n = r.get(t)?.[e.key]) || new Date(e.updated_at) > new Date(n.updated_at);
+                            return null == (n = l.get(t)?.[e.key]) || new Date(e.updated_at) > new Date(n.updated_at);
                         }),
                 ];
             })
@@ -24,32 +24,32 @@ function o(e) {
                 return n.length > 0;
             })
             .forEach((e) => {
-                let [n, l] = e;
-                return ((t = !0), r.set(n, { ...r.get(n), ...Object.fromEntries(l.map((e) => [e.key, e])) }));
+                let [n, i] = e;
+                return ((t = !0), l.set(n, { ...l.get(n), ...Object.fromEntries(i.map((e) => [e.key, e])) }));
             }),
         t
     );
 }
-function c(e) {
+function d(e) {
     return o(Object.values(e.configs).flat());
 }
-class u extends s.Ay.Store {
+class c extends r.Ay.Store {
     static displayName = "ApplicationAssetsV2Store";
     initialize() {
-        (this.waitFor(i.A), o(Object.values(i.A.getAllConfigsByApplication()).flat()));
+        (this.waitFor(s.A), o(Object.values(s.A.getAllConfigsByApplication()).flat()));
     }
     getAssets(e) {
-        return r.get(e);
+        return l.get(e);
     }
 }
-let d = new u(a.h, {
+let u = new c(a.h, {
     LOGOUT: function () {
-        r.clear();
+        l.clear();
     },
     APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS: function (e) {
         return o(e.configs);
     },
-    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: c,
-    APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: c,
+    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: d,
+    APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: d,
 });
-n.d(t, {}, { A: d });
+n.d(t, {}, { A: u });

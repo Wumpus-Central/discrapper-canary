@@ -144,8 +144,8 @@ function y(e) {
         }, [m, V, L]),
         q = null != X,
         [Q] = a.useState(M),
-        J = (P?.[L ?? ""] ?? []).length > 0,
-        Z = null != U || null != Q || J,
+        Z = (P?.[L ?? ""] ?? []).length > 0,
+        J = null != U || null != Q || Z,
         ee = a.useRef(null),
         et = a.useRef(!1),
         { rive: en, RiveComponent: ei } = (0, l.useRive)(
@@ -155,7 +155,7 @@ function y(e) {
                 autoplay: S,
                 stateMachines: null != B ? [B] : q ? X : $,
                 artboard: L,
-                autoBind: !!q || !!Z || void 0,
+                autoBind: !!q || !!J || void 0,
                 enableAutoSleep: m,
                 useOffscreenRenderer: !0,
                 layout: new l.Layout({
@@ -228,7 +228,7 @@ function y(e) {
         }),
         [en],
     );
-    let er = Z && (q || null != B || null != $) ? en : null,
+    let er = J && (q || null != B || null != $) ? en : null,
         ea = (0, l.useViewModel)(er),
         es = (0, l.useViewModelInstance)(ea, null != Q ? { name: Q, rive: er } : { useDefault: !0, rive: er }),
         el =

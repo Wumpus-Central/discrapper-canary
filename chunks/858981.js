@@ -1,4 +1,4 @@
-o.exports = {
+t.exports = {
     kL: "container_bwNRJo",
     r: "soundContainer_bwNRJo",
     Zg: "emoji_bwNRJo",

@@ -1,6 +1,6 @@
 (r.r(t),
     r.d(t, {
-        assign: () => h,
+        assign: () => p,
         batchedUpdates: () => f,
         colorNames: () => u,
         createStringInterpolator: () => n,
@@ -9,7 +9,7 @@
         requestAnimationFrame: () => d,
         skipAnimation: () => c,
         to: () => i,
-        willAdvance: () => p,
+        willAdvance: () => h,
     }));
 var n,
     i,
@@ -30,8 +30,8 @@ var n,
     f = function (e) {
         return e();
     },
-    p = o.lQ,
-    h = function (e) {
+    h = o.lQ,
+    p = function (e) {
         var t;
         return (
             (i = (t = Object.assign(
@@ -44,7 +44,7 @@ var n,
                     createStringInterpolator: n,
                     requestAnimationFrame: d,
                     batchedUpdates: f,
-                    willAdvance: p,
+                    willAdvance: h,
                 },
                 (function (e) {
                     var t = {};
@@ -59,7 +59,7 @@ var n,
             (n = t.createStringInterpolator),
             (d = t.requestAnimationFrame),
             (f = t.batchedUpdates),
-            (p = t.willAdvance),
+            (h = t.willAdvance),
             t
         );
     };

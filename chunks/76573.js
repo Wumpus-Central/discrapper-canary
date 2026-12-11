@@ -1541,12 +1541,12 @@ var j =
         (A[(A.AGE_ASSURANCE_GROUP_25_34 = 8)] = "AGE_ASSURANCE_GROUP_25_34"),
         (A[(A.AGE_ASSURANCE_GROUP_35_UP = 9)] = "AGE_ASSURANCE_GROUP_35_UP"),
         A),
-    J =
+    Z =
         (((f = {})[(f.USER_LINK_TYPE_UNSPECIFIED = 0)] = "USER_LINK_TYPE_UNSPECIFIED"),
         (f[(f.PARENT = 1)] = "PARENT"),
         (f[(f.CHILD = 2)] = "CHILD"),
         f),
-    Z =
+    J =
         (((h = {})[(h.USER_LINK_STATUS_UNSPECIFIED = 0)] = "USER_LINK_STATUS_UNSPECIFIED"),
         (h[(h.PENDING = 1)] = "PENDING"),
         (h[(h.ACTIVE = 2)] = "ACTIVE"),
@@ -3005,8 +3005,8 @@ class eH extends O.G {
     constructor() {
         super("discord_protos.users.v1.LinkedUser", [
             { no: 1, name: "user_id", kind: "scalar", T: 6 },
-            { no: 2, name: "link_type", kind: "enum", T: () => ["discord_protos.users.v1.UserLinkType", J] },
-            { no: 3, name: "link_status", kind: "enum", T: () => ["discord_protos.users.v1.UserLinkStatus", Z] },
+            { no: 2, name: "link_type", kind: "enum", T: () => ["discord_protos.users.v1.UserLinkType", Z] },
+            { no: 3, name: "link_status", kind: "enum", T: () => ["discord_protos.users.v1.UserLinkStatus", J] },
             { no: 4, name: "requestor_id", kind: "scalar", T: 6 },
             { no: 5, name: "created_at", kind: "message", T: () => y.D },
             { no: 6, name: "updated_at", kind: "message", T: () => y.D },
@@ -3236,7 +3236,7 @@ class eq extends O.G {
     }
 }
 let eQ = new eq();
-class eJ extends O.G {
+class eZ extends O.G {
     constructor() {
         super("discord_protos.users.v1.GuildShardingConfig", [
             { no: 1, name: "shards", kind: "scalar", repeat: 1, T: 5 },
@@ -3278,8 +3278,8 @@ class eJ extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-new eJ();
-class eZ extends O.G {
+new eZ();
+class eJ extends O.G {
     constructor() {
         super("discord_protos.users.v1.QuestMetadata", [{ no: 1, name: "quests_completed", kind: "scalar", T: 13 }]);
     }
@@ -3313,7 +3313,7 @@ class eZ extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e0 = new eZ();
+let e0 = new eJ();
 class e1 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PremiumState", [

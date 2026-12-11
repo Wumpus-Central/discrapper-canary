@@ -48,8 +48,8 @@ let k = +C.A.Millis.DAY,
     X = {},
     q = {},
     Q = {},
-    J = 0,
-    Z = !1,
+    Z = 0,
+    J = !1,
     ee = !1,
     et = !1,
     en = null,
@@ -157,7 +157,7 @@ function eL() {
 }
 function eb(e) {
     let t, n, r, a, d;
-    if ((W.length > 0 && ((V = W), (W = []), (Y = [])), J++, null != e)) ((ea = e.newUnread), (es = e.newRead));
+    if ((W.length > 0 && ((V = W), (W = []), (Y = [])), Z++, null != e)) ((ea = e.newUnread), (es = e.newRead));
     else {
         let [e, t] = eD(V);
         ((ea = e), (es = t));
@@ -332,7 +332,7 @@ class ek extends r.Ay.PersistedStore {
         return null != ep && eN(ep) ? eI : R.lo;
     }
     getVersion() {
-        return J;
+        return Z;
     }
     getDehydratedItems() {
         return V;
@@ -452,8 +452,8 @@ let eF = new ek(a.h, {
             (H = null),
             (q = {}),
             (Q = {}),
-            (J = 0),
-            (Z = !1),
+            (Z = 0),
+            (J = !1),
             (ee = !1),
             (et = !1),
             (ea = []),
@@ -607,10 +607,10 @@ let eF = new ek(a.h, {
                 }),
             }));
         let [u, _] = eD(W);
-        if (((Y = ev(u)), !et || 0 === J || l))
-            ((J = 0), !eE && eC(u, W) ? ((ee = !0), (Z = !0)) : (ee = !1), eb({ newUnread: u, newRead: _ }));
+        if (((Y = ev(u)), !et || 0 === Z || l))
+            ((Z = 0), !eE && eC(u, W) ? ((ee = !0), (J = !0)) : (ee = !1), eb({ newUnread: u, newRead: _ }));
         else {
-            J > 0 && (ei = null);
+            Z > 0 && (ei = null);
             let e = Y.length > 3;
             (o || (ee = e), e && ((0, v.kx)([...u, ..._], 0, 15, z), u.length + _.length === 0 && (eA = !0)));
         }
@@ -704,7 +704,7 @@ let eF = new ek(a.h, {
         (eb(), (ee = !1));
     },
     ICYMI_TAB_OPENED: function () {
-        ((et = !0), (j = Date.now()), Z && ((Z = !1), (ee = !1)), er < 5 && er++);
+        ((et = !0), (j = Date.now()), J && ((J = !1), (ee = !1)), er < 5 && er++);
     },
     ICYMI_FEEDBACK_GIVEN: function () {
         er = 6;

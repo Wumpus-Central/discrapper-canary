@@ -1,48 +1,48 @@
-var r = t(582128),
-    l = t(635377),
-    s = t.n(l),
-    u = t(306044);
-let c = new (s())({ max: 1e3 });
-t.d(
-    n,
+var i = n(582128),
+    r = n(635377),
+    a = n.n(r),
+    s = n(306044);
+let l = new (a())({ max: 1e3 });
+n.d(
+    t,
     {},
     {
-        A: function (e, n) {
-            let [t, l] = r.useState();
+        A: function (e, t) {
+            let [n, r] = i.useState();
             return (
-                r.useEffect(() => {
-                    if (null == e || null != n) return void l(void 0);
-                    let t = c.get(e);
-                    if (null != t) return void l(t);
-                    let r = !1;
+                i.useEffect(() => {
+                    if (null == e || null != t) return void r(void 0);
+                    let n = l.get(e);
+                    if (null != n) return void r(n);
+                    let i = !1;
                     return (
-                        (0, u.A)()
-                            .then((n) => {
-                                null == n ||
-                                    r ||
-                                    n.identifyGame(e, (n, t) => {
-                                        if (r) return;
+                        (0, s.A)()
+                            .then((t) => {
+                                null == t ||
+                                    i ||
+                                    t.identifyGame(e, (t, n) => {
+                                        if (i) return;
                                         if (
-                                            0 !== n ||
-                                            null == t.icon ||
-                                            "" === t.icon ||
-                                            null == t.name ||
-                                            "" === t.name
+                                            0 !== t ||
+                                            null == n.icon ||
+                                            "" === n.icon ||
+                                            null == n.name ||
+                                            "" === n.name
                                         )
-                                            return void l(void 0);
-                                        let s = `data:image/png;base64,${t.icon}`;
-                                        (c.set(e, s), l(s));
+                                            return void r(void 0);
+                                        let a = `data:image/png;base64,${n.icon}`;
+                                        (l.set(e, a), r(a));
                                     });
                             })
                             .catch(() => {
-                                r || l(void 0);
+                                i || r(void 0);
                             }),
                         () => {
-                            r = !0;
+                            i = !0;
                         }
                     );
-                }, [e, n]),
-                n ?? t
+                }, [e, t]),
+                t ?? n
             );
         },
     },

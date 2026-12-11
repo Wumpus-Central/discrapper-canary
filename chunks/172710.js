@@ -1,55 +1,55 @@
 var i = n(723702),
-    o = n(210528),
-    r = n(981616),
-    l = n(272984);
-function a(t, e, n) {
-    let a;
-    ((0, i.xl)() || (a = window.open("", "_blank")),
-        (0, r.getSpotifyMetadataFromActivity)(t, e)
-            .then((t) => n(t))
-            .then((t) => {
-                let { resourceType: e, resourceId: n } = t,
-                    i = o.A.isProtocolRegistered() ? l.RQ.PLAYER_OPEN(e, n) : l.RQ.WEB_OPEN(e, n);
-                null != a ? (a.location.href = i) : window.open(i);
+    r = n(210528),
+    a = n(981616),
+    s = n(272984);
+function l(e, t, n) {
+    let l;
+    ((0, i.xl)() || (l = window.open("", "_blank")),
+        (0, a.getSpotifyMetadataFromActivity)(e, t)
+            .then((e) => n(e))
+            .then((e) => {
+                let { resourceType: t, resourceId: n } = e,
+                    i = r.A.isProtocolRegistered() ? s.RQ.PLAYER_OPEN(t, n) : s.RQ.WEB_OPEN(t, n);
+                null != l ? (l.location.href = i) : window.open(i);
             })
             .catch(() => {
-                null != a && a.close();
+                null != l && l.close();
             }));
 }
-function u(t, e) {
-    let n = o.A.isProtocolRegistered() ? l.RQ.PLAYER_OPEN(t, e) : l.RQ.WEB_OPEN(t, e);
+function o(e, t) {
+    let n = r.A.isProtocolRegistered() ? s.RQ.PLAYER_OPEN(e, t) : s.RQ.WEB_OPEN(e, t);
     window.open(n);
 }
 n.d(
-    e,
+    t,
     {},
     {
-        Mp: function (t) {
-            let { sync_id: e, metadata: n } = t;
-            if (null == e) return;
-            let i = (0, l.NJ)(n?.type ?? l.M0.TRACK);
-            null != i && u(i, e);
+        Mp: function (e) {
+            let { sync_id: t, metadata: n } = e;
+            if (null == t) return;
+            let i = (0, s.NJ)(n?.type ?? s.M0.TRACK);
+            null != i && o(i, t);
         },
         Pt: function () {
-            window.open(l.RQ.PREMIUM_SITE);
+            window.open(s.RQ.PREMIUM_SITE);
         },
-        QX: function (t, e) {
-            a(t, e, (e) => {
-                let { album_id: n } = e;
+        QX: function (e, t) {
+            l(e, t, (t) => {
+                let { album_id: n } = t;
                 return {
-                    resourceType: (0, l.NJ)(t.metadata?.type) === l.M0.EPISODE ? l.M0.SHOW : l.M0.ALBUM,
+                    resourceType: (0, s.NJ)(e.metadata?.type) === s.M0.EPISODE ? s.M0.SHOW : s.M0.ALBUM,
                     resourceId: n,
                 };
             });
         },
-        VA: u,
-        mN: function (t, e, n) {
-            a(t, e, (t) => {
-                let { artist_ids: e } = t;
-                if (null == e) throw Error("no artist ids in metadata");
-                let i = e[n];
+        VA: o,
+        mN: function (e, t, n) {
+            l(e, t, (e) => {
+                let { artist_ids: t } = e;
+                if (null == t) throw Error("no artist ids in metadata");
+                let i = t[n];
                 if (null == i) throw Error("invalid artist index");
-                return { resourceType: l.M0.ARTIST, resourceId: i };
+                return { resourceType: s.M0.ARTIST, resourceId: i };
             });
         },
     },

@@ -1,11 +1,11 @@
-var u = t(582128),
-    c = t(129230);
-t.d(
-    s,
+var i = n(582128),
+    r = n(129230);
+n.d(
+    t,
     {},
     {
         p: function () {
-            return u.useContext(c.Ig);
+            return i.useContext(r.Ig);
         },
     },
 );

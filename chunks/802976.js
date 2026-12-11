@@ -1,5 +1,5 @@
-var i = n(582128),
-    l = n(855986),
+var l = n(582128),
+    i = n(855986),
     r = n(596344),
     a = n(403362),
     s = n(419490),
@@ -12,17 +12,17 @@ n.d(
     {
         A: function (e) {
             let { attachment: t, messageId: n, channelId: d, guildId: m, width: f, height: p } = e,
-                h = (0, l.bG)([r.A], () => (null != d && null != n ? r.A.getMessage(d, n) : void 0), [d, n]),
-                g = i.useMemo(() => (0, u.Vi)(t), [t]),
+                h = (0, i.bG)([r.A], () => (null != d && null != n ? r.A.getMessage(d, n) : void 0), [d, n]),
+                g = l.useMemo(() => (0, u.Vi)(t), [t]),
                 { enableDistributedClips: A } = o.A.useConfig({ location: "useMultiSourceConfig" }),
-                C = (0, l.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
-                E = (0, l.yK)([r.A], () =>
+                C = (0, i.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
+                x = (0, i.yK)([r.A], () =>
                     C.map((e) => r.A.getMessage(e.channelId, e.messageId))
                         .filter(a.Vq)
                         .sort((e, t) => e.id.localeCompare(t.id))
                         .slice(0, 3),
                 );
-            return i.useMemo(() => {
+            return l.useMemo(() => {
                 if (0 !== C.length && A)
                     return {
                         original: {
@@ -38,7 +38,7 @@ n.d(
                         },
                         subSources: C.flatMap((e) => {
                             if (null == g) return [];
-                            let t = E.find((t) => t.id === e.messageId && t.channel_id === e.channelId);
+                            let t = x.find((t) => t.id === e.messageId && t.channel_id === e.channelId);
                             if (null == t) return [];
                             let n = t.attachments.find((t) => t.id === e.attachmentId);
                             return null == n
@@ -57,7 +57,7 @@ n.d(
                         }),
                         activeSourceId: t.id,
                     };
-            }, [C, t, m, E, h, g, A, f, p]);
+            }, [C, t, m, x, h, g, A, f, p]);
         },
     },
 );

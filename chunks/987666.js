@@ -19,12 +19,12 @@ n.d(
                     overrideRenewalDate: m,
                     fractionalPremiumInfo: p,
                     isInvoiceBilledImmediately: h = !0,
-                    unifiedLegalType: C,
-                    discountOffer: f,
+                    unifiedLegalType: f,
+                    discountOffer: C,
                     subscriptionTrial: E,
                 } = e,
-                { immediateDelivery: S } = (0, s.U)(),
-                { checkoutReviewButtonLabel: g, isExpressCheckoutVisibleInFooter: I } = (0, u.t4)((e) => ({
+                { immediateDelivery: g } = (0, s.U)(),
+                { checkoutReviewButtonLabel: S, isExpressCheckoutVisibleInFooter: I } = (0, u.t4)((e) => ({
                     checkoutReviewButtonLabel: e.checkoutReviewButtonLabel,
                     isExpressCheckoutVisibleInFooter:
                         e.getExpressCheckoutVisibilityState().isExpressCheckoutVisibleInFooter,
@@ -40,11 +40,11 @@ n.d(
                     fractionalPremiumInfo: p,
                 }),
                 { renewalPrice: P, multiPeriodDiscountAttributes: x } = (0, i.QM)(A, t, {
-                    discountOffer: f,
+                    discountOffer: C,
                     subscriptionTrial: E,
                 }),
                 _ = {
-                    purchaseButtonText: g,
+                    purchaseButtonText: S,
                     totalDue: h ? y.total : 0,
                     renewalPrice: P,
                     multiPeriodDiscountAttributes: x,
@@ -54,9 +54,9 @@ n.d(
                     startDate: v,
                 };
             return (0, l.jsx)(o._P, {
-                variant: { type: C, ..._ },
+                variant: { type: f, ..._ },
                 paymentSourceType: n,
-                immediateDelivery: S,
+                immediateDelivery: g,
                 isExpressCheckout: I,
             });
         },

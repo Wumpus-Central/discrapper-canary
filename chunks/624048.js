@@ -8,9 +8,9 @@ var l = n(886540),
 let s = "conjureMoveSettling",
     o = new Map(),
     d = new Set(),
-    c = new Set();
-function m() {
-    for (let e of [...c]) e();
+    m = new Set();
+function c() {
+    for (let e of [...m]) e();
 }
 function f() {
     return i.w.get(s) ?? {};
@@ -33,9 +33,9 @@ function w(e) {
 }
 function v(e, t) {
     o.get(e) === t &&
-        (w(t), o.delete(e), d.add(e), g(e, t) && h(e, null), 0 === o.size && u.A.removeChangeListener(q), m());
+        (w(t), o.delete(e), d.add(e), g(e, t) && h(e, null), 0 === o.size && u.A.removeChangeListener(q), c());
 }
-function p(e, t) {
+function y(e, t) {
     o.get(e) !== t ||
         t.finishing ||
         ((t.finishing = !0),
@@ -48,20 +48,20 @@ function p(e, t) {
             v(e, t);
         })(e, t));
 }
-function y(e, t) {
+function A(e, t) {
     (t.timers.forEach(clearTimeout),
-        (t.timers = [setTimeout(() => p(e, t), Math.max(0, t.movedAt + 3e5 - Date.now()))]),
+        (t.timers = [setTimeout(() => y(e, t), Math.max(0, t.movedAt + 3e5 - Date.now()))]),
         null != t.turnStartBy &&
             t.timers.push(
                 setTimeout(
                     () => {
-                        t.turnSeen || p(e, t);
+                        t.turnSeen || y(e, t);
                     },
                     Math.max(0, t.turnStartBy - Date.now()),
                 ),
             ));
 }
-function A(e) {
+function p(e) {
     return "assistant" !== e.role || (0, l.B5)(e)
         ? null
         : null != e.turn_id
@@ -78,7 +78,7 @@ function S(e, t) {
             (function (e, t) {
                 let n = u.A.getMessages(e);
                 for (let e = n.length - 1; e >= 0; e--) {
-                    let r = A(n[e]);
+                    let r = p(n[e]);
                     if (null != r) {
                         if (t.ids.has(r)) return !1;
                         if (!t.unnamed) return !0;
@@ -114,8 +114,8 @@ function S(e, t) {
         (t.quietMs = n),
         (t.quietTimer = setTimeout(() => {
             ((t.quietTimer = null), !t.earlierTurn)
-                ? p(e, t)
-                : ((t.earlierTurn = !1), (t.earlierTurns = null), (t.turnStartBy = Date.now() + 3e4), y(e, t));
+                ? y(e, t)
+                : ((t.earlierTurn = !1), (t.earlierTurns = null), (t.turnStartBy = Date.now() + 3e4), A(e, t));
         }, n)));
 }
 function q() {
@@ -139,10 +139,10 @@ function M(e, t, n, r) {
         quietMs: 0,
         replaced: i,
     };
-    return (0 === o.size && u.A.addChangeListener(q), o.set(e, l), d.delete(e), y(e, l), m(), l);
+    return (0 === o.size && u.A.addChangeListener(q), o.set(e, l), d.delete(e), A(e, l), c(), l);
 }
 function b(e) {
-    return (c.add(e), () => c.delete(e));
+    return (m.add(e), () => m.delete(e));
 }
 for (let [e, t] of Object.entries(f())) {
     if (o.has(e) || d.has(e)) continue;
@@ -151,7 +151,7 @@ for (let [e, t] of Object.entries(f())) {
         continue;
     }
     let n = M(e, t.movedAt, !0 === t.moved, t.owner);
-    ((n.watching = !0), n.moved && (n.turnStartBy = Date.now() + 3e4), y(e, n), S(e, n));
+    ((n.watching = !0), n.moved && (n.turnStartBy = Date.now() + 3e4), A(e, n), S(e, n));
 }
 n.d(
     t,
@@ -167,11 +167,11 @@ n.d(
                           let t = u.A.getMessages(e),
                               n = new Set();
                           for (let e of t) {
-                              let t = A(e);
+                              let t = p(e);
                               null != t && n.add(t);
                           }
                           let r = (0, l.Ji)(t);
-                          return { ids: n, unnamed: null == r || null == A(r) };
+                          return { ids: n, unnamed: null == r || null == p(r) };
                       })(e)
                     : null,
                 a = !1;
@@ -189,8 +189,8 @@ n.d(
                 a ? n.earlierTurn || (n.turnStartBy = Date.now() + 3e4) : (n.turnStartBy = Date.now()),
                 o.get(e) === n)
             ) {
-                if (!a) return void p(e, n);
-                (y(e, n), S(e, n));
+                if (!a) return void y(e, n);
+                (A(e, n), S(e, n));
             }
         },
         MX: function (e) {
@@ -200,10 +200,10 @@ n.d(
             let n = t.replaced,
                 r = g(e, t);
             if (null == n) {
-                (o.delete(e), r && h(e, null), 0 === o.size && u.A.removeChangeListener(q), m());
+                (o.delete(e), r && h(e, null), 0 === o.size && u.A.removeChangeListener(q), c());
                 return;
             }
-            (o.set(e, n), r && T(e, n), n.finishing) ? v(e, n) : (y(e, n), S(e, n));
+            (o.set(e, n), r && T(e, n), n.finishing) ? v(e, n) : (A(e, n), S(e, n));
         },
         ss: function (e) {
             return r.useSyncExternalStore(b, () =>

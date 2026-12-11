@@ -1,12 +1,12 @@
-var c = a(646514),
-    o = a(602853);
-a.d(
-    s,
+var i = n(646514),
+    r = n(602853);
+n.d(
+    t,
     {},
     {
-        A: function (r) {
-            let s = (0, o.r)(c.A.unsafe_rawColors.NEUTRAL_36);
-            return r ? { "--custom-game-icon-background": s.hex() } : void 0;
+        A: function (e) {
+            let t = (0, r.r)(i.A.unsafe_rawColors.NEUTRAL_36);
+            return e ? { "--custom-game-icon-background": t.hex() } : void 0;
         },
     },
 );

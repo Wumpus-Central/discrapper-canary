@@ -1,32 +1,32 @@
-var l = n(477900);
+var i = n(477900);
 n(582128);
-var i = n(503698),
-    a = n.n(i),
-    r = n(350835),
-    s = n(855986),
+var r = n(503698),
+    a = n.n(r),
+    s = n(350835),
+    l = n(855986),
     o = n(866665),
-    u = n(939249),
+    d = n(939249),
     c = n(534514),
-    d = n(672979),
-    m = n(90644),
-    A = n(432166),
-    p = n(587895),
-    h = n(769015),
-    f = n(202163),
-    g = n(172710),
-    x = n(763758),
-    I = n(913659),
-    v = n(486020),
+    u = n(672979),
+    _ = n(90644),
+    E = n(432166),
+    A = n(587895),
+    f = n(769015),
+    h = n(202163),
+    I = n(172710),
+    p = n(763758),
+    m = n(913659),
+    g = n(486020),
     T = n(860447),
     S = n(146587),
-    y = n(742782);
-function N(e) {
+    N = n(742782);
+function C(e) {
     return (
         {
-            [r.$.PLAYING]: S.intl.string(S.t.J4MQFX),
-            [r.$.COMPETING]: S.intl.string(S.t.J4MQFX),
-            [r.$.WATCHING]: S.intl.string(S.t.xeqvTg),
-            [r.$.LISTENING]: S.intl.string(S.t.ep6av7),
+            [s.$.PLAYING]: S.intl.string(S.t.J4MQFX),
+            [s.$.COMPETING]: S.intl.string(S.t.J4MQFX),
+            [s.$.WATCHING]: S.intl.string(S.t.xeqvTg),
+            [s.$.LISTENING]: S.intl.string(S.t.ep6av7),
         }[e] ?? S.intl.string(S.t["1+boPi"])
     );
 }
@@ -35,12 +35,12 @@ n.d(
     {},
     {
         Gf: function (e, t, n) {
-            let l;
-            return null != t && (0, m.A)(t)
+            let i;
+            return null != t && (0, _.A)(t)
                 ? {
                       isSpotify: !0,
                       name: t.details ?? t.name ?? "",
-                      type: r.$.LISTENING,
+                      type: s.$.LISTENING,
                       assets: t.assets ?? void 0,
                       applicationId: t.application_id,
                       state: t.state ?? void 0,
@@ -50,16 +50,16 @@ n.d(
                       userId: e,
                   }
                 : null != n
-                  ? ((l = t?.type === r.$.WATCHING ? r.$.WATCHING : r.$.PLAYING),
+                  ? ((i = t?.type === s.$.WATCHING ? s.$.WATCHING : s.$.PLAYING),
                     {
                         isSpotify: !1,
                         isEmbedded: !0,
                         isGame: !1,
                         name: n.application.name,
-                        type: l,
+                        type: i,
                         applicationId: n.application.id,
                         embeddedIconUrl:
-                            v.Ay.getApplicationIconURL({ id: n.application.id, icon: n.application.icon }) ?? void 0,
+                            g.Ay.getApplicationIconURL({ id: n.application.id, icon: n.application.icon }) ?? void 0,
                         embeddedApplicationName: n.application.name,
                         assets: t?.assets ?? void 0,
                         details: t?.details ?? void 0,
@@ -70,9 +70,9 @@ n.d(
                   : {
                         isSpotify: !1,
                         isEmbedded: !1,
-                        isGame: (0, d.A)(t),
+                        isGame: (0, u.A)(t),
                         name: t?.name ?? "",
-                        type: t?.type ?? r.$.PLAYING,
+                        type: t?.type ?? s.$.PLAYING,
                         applicationId: t?.application_id,
                         embeddedIconUrl: void 0,
                         embeddedApplicationName: void 0,
@@ -85,107 +85,107 @@ n.d(
         },
         Tf: function (e) {
             let { resolvedActivity: t } = e,
-                n = (0, s.bG)([p.A], () => (null != t.applicationId ? p.A.getApplication(t.applicationId) : null), [
+                n = (0, l.bG)([A.A], () => (null != t.applicationId ? A.A.getApplication(t.applicationId) : null), [
                     t.applicationId,
                 ]),
-                { gameRecord: i } = (0, f.Ay)(t.applicationId),
-                { assets: a, isGame: r, isEmbedded: u } = t;
+                { gameRecord: r } = (0, h.Ay)(t.applicationId),
+                { assets: a, isGame: s, isEmbedded: d } = t;
             if (null == a || (null == a.large_image && null == a.small_image))
-                return u && null != t.embeddedIconUrl
-                    ? (0, l.jsx)(o.m, {
+                return d && null != t.embeddedIconUrl
+                    ? (0, i.jsx)(o.m, {
                           text: t.embeddedApplicationName,
                           position: "top",
                           asContainer: !0,
-                          children: (0, l.jsx)("img", {
+                          children: (0, i.jsx)("img", {
                               alt: t.embeddedApplicationName,
                               src: t.embeddedIconUrl,
-                              className: y.Sl,
+                              className: N.Sl,
                           }),
                       })
-                    : r
-                      ? (0, l.jsx)(h.A, { game: i ?? n, className: y.Sl })
+                    : s
+                      ? (0, i.jsx)(f.A, { game: r ?? n, className: N.Sl })
                       : null;
             let c = a.large_image ?? a.small_image;
             return null != c
-                ? (0, l.jsx)("img", {
+                ? (0, i.jsx)("img", {
                       alt: a.large_text ?? "",
-                      src: (0, I.uD)(t.applicationId, c, [128, 128]),
-                      className: y.Sl,
+                      src: (0, m.uD)(t.applicationId, c, [128, 128]),
+                      className: N.Sl,
                   })
                 : null;
         },
-        _Q: N,
+        _Q: C,
         vP: function (e) {
             let { resolvedActivity: t, showHeader: n = !0 } = e,
                 {
-                    assets: i,
-                    applicationId: r,
-                    name: s,
-                    state: d,
-                    syncId: m,
-                    timestamps: p,
-                    userId: h,
-                    rawActivity: f,
+                    assets: r,
+                    applicationId: s,
+                    name: l,
+                    state: u,
+                    syncId: _,
+                    timestamps: A,
+                    userId: f,
+                    rawActivity: h,
                 } = t,
-                v = i?.large_image ?? i?.small_image;
-            return (0, l.jsxs)("div", {
-                className: y.ec,
+                g = r?.large_image ?? r?.small_image;
+            return (0, i.jsxs)("div", {
+                className: N.ec,
                 children: [
-                    n ? (0, l.jsx)(T.A, { children: N(t.type) }) : null,
-                    (0, l.jsxs)("div", {
-                        className: y.Wh,
+                    n ? (0, i.jsx)(T.A, { children: C(t.type) }) : null,
+                    (0, i.jsxs)("div", {
+                        className: N.Wh,
                         children: [
-                            null != v
-                                ? (0, l.jsx)(o.m, {
-                                      text: i?.large_text ?? null,
+                            null != g
+                                ? (0, i.jsx)(o.m, {
+                                      text: r?.large_text ?? null,
                                       position: "top",
-                                      children: (0, l.jsx)(u.D, {
-                                          onClick: () => (0, g.QX)(f, h),
-                                          className: y.nf,
-                                          children: (0, l.jsx)("img", {
-                                              alt: i?.large_text ?? "",
-                                              src: (0, I.uD)(r, v, [128, 128]),
-                                              className: y.Sl,
+                                      children: (0, i.jsx)(d.D, {
+                                          onClick: () => (0, I.QX)(h, f),
+                                          className: N.nf,
+                                          children: (0, i.jsx)("img", {
+                                              alt: r?.large_text ?? "",
+                                              src: (0, m.uD)(s, g, [128, 128]),
+                                              className: N.Sl,
                                           }),
                                       }),
                                   })
                                 : null,
-                            (0, l.jsxs)("div", {
-                                className: y.wt,
+                            (0, i.jsxs)("div", {
+                                className: N.wt,
                                 children: [
-                                    null != s &&
-                                        s.length > 0 &&
-                                        (0, l.jsx)(c.D, {
+                                    null != l &&
+                                        l.length > 0 &&
+                                        (0, i.jsx)(c.D, {
                                             variant: "heading-xs/medium",
                                             color: "text-strong",
                                             lineClamp: 1,
                                             children:
-                                                null != m
-                                                    ? (0, l.jsx)(u.D, {
-                                                          onClick: () => (0, g.Mp)(f),
-                                                          className: y.nf,
-                                                          children: s,
+                                                null != _
+                                                    ? (0, i.jsx)(d.D, {
+                                                          onClick: () => (0, I.Mp)(h),
+                                                          className: N.nf,
+                                                          children: l,
                                                       })
-                                                    : s,
+                                                    : l,
                                         }),
-                                    null != d &&
-                                        d.length > 0 &&
-                                        (0, l.jsx)("div", {
-                                            className: a()(y.QJ, y.p9, y.Mo),
-                                            children: (0, l.jsx)(x.A, {
-                                                artists: d,
-                                                canOpen: null != m,
-                                                linkClassName: y.QJ,
-                                                onOpenSpotifyArtist: (e) => (0, g.mN)(f, h, e),
+                                    null != u &&
+                                        u.length > 0 &&
+                                        (0, i.jsx)("div", {
+                                            className: a()(N.QJ, N.p9, N.Mo),
+                                            children: (0, i.jsx)(p.A, {
+                                                artists: u,
+                                                canOpen: null != _,
+                                                linkClassName: N.QJ,
+                                                onOpenSpotifyArtist: (e) => (0, I.mN)(h, f, e),
                                             }),
                                         }),
                                 ],
                             }),
                         ],
                     }),
-                    p?.start != null &&
-                        p?.end != null &&
-                        (0, l.jsx)(A.A, { start: p.start, end: p.end, className: y.Jq, themed: !0, singleLine: !0 }),
+                    A?.start != null &&
+                        A?.end != null &&
+                        (0, i.jsx)(E.A, { start: A.start, end: A.end, className: N.Jq, themed: !0, singleLine: !0 }),
                 ],
             });
         },

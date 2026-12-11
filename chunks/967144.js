@@ -1,22 +1,22 @@
-var l = n(676608);
+var i = n(676608);
 n.d(
     t,
     {},
     {
         X_: function (e, t, n) {
-            let i = (0, l.jV)(e, t),
-                r = null != n && null != n.primaryColor && null != n.secondaryColor;
-            return i && r ? n : null;
+            let r = (0, i.jV)(e, t),
+                a = null != n && null != n.primaryColor && null != n.secondaryColor;
+            return r && a ? n : null;
         },
         gn: function (e, t, n) {
-            let i = (0, l.Ay)(e, t),
-                r = null != n && null != n.primaryColor && null != n.secondaryColor;
-            return i && r ? n : null;
+            let r = (0, i.Ay)(e, t),
+                a = null != n && null != n.primaryColor && null != n.secondaryColor;
+            return r && a ? n : null;
         },
         hH: function (e, t, n) {
-            let i = (0, l.aF)(e, t),
-                r = null != n && null != n.primaryColor && null != n.secondaryColor;
-            return i && r ? n : null;
+            let r = (0, i.aF)(e, t),
+                a = null != n && null != n.primaryColor && null != n.secondaryColor;
+            return r && a ? n : null;
         },
     },
 );

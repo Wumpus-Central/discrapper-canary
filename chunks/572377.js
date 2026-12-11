@@ -23,16 +23,16 @@ var n = r(672722),
                     })),
                     o.splice(~t ? t : o.length, 0, e));
             },
-            p = function () {
+            h = function () {
                 if (!t)
                     try {
-                        (g(), e(p));
+                        (g(), e(h));
                     } catch (e) {
                         console.error(e);
                     }
             },
-            h = function () {
-                t && ((t = !1), 0 == a && ((a = n.now()), e(p)));
+            p = function () {
+                t && ((t = !1), 0 == a && ((a = n.now()), e(h)));
             },
             m = [];
         this.setTimeout = function (e, t) {
@@ -47,7 +47,7 @@ var n = r(672722),
                     return e.time > r;
                 }),
                 o = { time: r, handler: e, cancel: i };
-            return (m.splice(a, 0, o), h(), o);
+            return (m.splice(a, 0, o), p(), o);
         };
         var g = (this.advance = function () {
             var e = n.now();
@@ -89,10 +89,10 @@ var n = r(672722),
             }
         });
         ((this.start = function (e) {
-            l > e.priority ? u.add(e) : (f(e), h());
+            l > e.priority ? u.add(e) : (f(e), p());
         }),
             (this.onFrame = function (e) {
-                (c.add(e), h());
+                (c.add(e), p());
             }),
             (this.onWrite = function (e) {
                 r ? e(a) : d.add(e);

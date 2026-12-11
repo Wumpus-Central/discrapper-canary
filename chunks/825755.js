@@ -10,11 +10,11 @@ let a = "",
     m = "",
     p = "",
     h = "",
-    C = "",
     f = "",
+    C = "",
     E = "",
-    S = "",
-    g = !1,
+    g = "",
+    S = !1,
     I = null,
     y = null,
     A = null,
@@ -29,11 +29,11 @@ function P() {
         (m = ""),
         (p = ""),
         (h = ""),
-        (C = ""),
         (f = ""),
+        (C = ""),
         (E = ""),
-        (S = ""),
-        (g = !1),
+        (g = ""),
+        (S = !1),
         (I = null),
         (y = null),
         (A = null),
@@ -83,10 +83,10 @@ class b extends l.Ay.Store {
         return u;
     }
     getBillingAddressInfo() {
-        return { name: m, email: p, country: d, line1: h, line2: C, city: f, postalCode: E, state: S };
+        return { name: m, email: p, country: d, line1: h, line2: f, city: C, postalCode: E, state: g };
     }
     get isBillingAddressInfoValid() {
-        return g;
+        return S;
     }
     get error() {
         return I;
@@ -103,12 +103,12 @@ let N = new b(i.h, {
             (d = t.country),
             (m = t.name),
             (h = t.line1),
-            (C = t.line2),
-            (f = t.city),
+            (f = t.line2),
+            (C = t.city),
             (E = t.postalCode),
-            (S = t.state),
+            (g = t.state),
             (p = t.email),
-            (g = n));
+            (S = n));
     },
     BRAINTREE_TOKENIZE_PAYPAL_START: function () {
         ((a = ""), (s = null));
@@ -120,12 +120,12 @@ let N = new b(i.h, {
             (m = l.name),
             (d = l.country),
             (h = l.line1),
-            (C = l.line2),
-            (f = l.city),
+            (f = l.line2),
+            (C = l.city),
             (E = l.postalCode),
-            (S = l.state),
+            (g = l.state),
             (p = l.email),
-            (g = d.length > 0));
+            (S = d.length > 0));
     },
     BRAINTREE_TOKENIZE_VENMO_START: function () {
         ((o = ""), (s = null));

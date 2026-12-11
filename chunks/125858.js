@@ -1,21 +1,21 @@
 n.d(t, { b: () => o });
-var l = n(477900),
-    i = n(582128),
-    r = n(62617);
-let a =
+var i = n(477900),
+    r = n(582128),
+    a = n(62617);
+let s =
         "https://cdn.discordapp.com/assets/content/e3ff12ce9ff6af64661e245a86c558e608cffbcb918af93a1114fe79804d7861.png",
-    s = `${a} 1x, https://cdn.discordapp.com/assets/content/8f5f221111fa3615d69d879043b508468a28555a8f79f1d8c2c72c02d341f6cd.png 2x, https://cdn.discordapp.com/assets/content/7932e36c4b8669c5e63659892d67e50374cd334d7d34026d428db30055172f4a.png 3x`;
+    l = `${s} 1x, https://cdn.discordapp.com/assets/content/8f5f221111fa3615d69d879043b508468a28555a8f79f1d8c2c72c02d341f6cd.png 2x, https://cdn.discordapp.com/assets/content/7932e36c4b8669c5e63659892d67e50374cd334d7d34026d428db30055172f4a.png 3x`;
 function o(e) {
-    let { alt: t, ariaLabel: n, ariaHidden: o, role: d, width: u, height: c, className: _, style: f } = e,
-        E = i.useMemo(
-            () => (0, r.H)({ width: u, height: c, intrinsicWidth: 24, intrinsicHeight: 24, style: f }),
-            [u, c, f],
+    let { alt: t, ariaLabel: n, ariaHidden: o, role: d, width: c, height: u, className: _, style: E } = e,
+        A = r.useMemo(
+            () => (0, a.H)({ width: c, height: u, intrinsicWidth: 24, intrinsicHeight: 24, style: E }),
+            [c, u, E],
         );
-    return (0, l.jsx)("img", {
-        style: E,
-        src: a,
-        srcSet: s,
-        className: (0, r.Z)(_),
+    return (0, i.jsx)("img", {
+        style: A,
+        src: s,
+        srcSet: l,
+        className: (0, a.Z)(_),
         alt: t,
         "aria-label": n,
         "aria-hidden": o,

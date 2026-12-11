@@ -66,7 +66,7 @@ var u = (function () {
             r = null == (t = null == e ? void 0 : e.ownerDocument) ? void 0 : t.defaultView;
         return !!(r && e instanceof r.Element);
     },
-    p = function (e) {
+    h = function (e) {
         switch (e.tagName) {
             case "INPUT":
                 if ("image" !== e.type) break;
@@ -81,15 +81,15 @@ var u = (function () {
         }
         return !1;
     },
-    h = "u" > typeof window ? window : {},
+    p = "u" > typeof window ? window : {},
     m = new WeakMap(),
     g = /auto|scroll/,
     y = /^tb|vertical/,
-    v = /msie|trident/i.test(h.navigator && h.navigator.userAgent),
+    v = /msie|trident/i.test(p.navigator && p.navigator.userAgent),
     b = function (e) {
         return parseFloat(e || "0");
     },
-    w = function (e, t, r) {
+    _ = function (e, t, r) {
         return (
             void 0 === e && (e = 0),
             void 0 === t && (t = 0),
@@ -97,15 +97,15 @@ var u = (function () {
             Object.freeze({ inlineSize: (r ? t : e) || 0, blockSize: (r ? e : t) || 0 })
         );
     },
-    _ = Object.freeze({
-        devicePixelContentBoxSize: w(),
-        borderBoxSize: w(),
-        contentBoxSize: w(),
+    w = Object.freeze({
+        devicePixelContentBoxSize: _(),
+        borderBoxSize: _(),
+        contentBoxSize: _(),
         contentRect: new u(0, 0, 0, 0),
     }),
     E = function (e, t) {
         if ((void 0 === t && (t = !1), m.has(e) && !t)) return m.get(e);
-        if (d(e)) return (m.set(e, _), _);
+        if (d(e)) return (m.set(e, w), w);
         var r = getComputedStyle(e),
             n = c(e) && e.ownerSVGElement && e.getBBox(),
             i = !v && "border-box" === r.boxSizing,
@@ -114,31 +114,31 @@ var u = (function () {
             s = !n && g.test(r.overflowX || ""),
             l = n ? 0 : b(r.paddingTop),
             f = n ? 0 : b(r.paddingRight),
-            p = n ? 0 : b(r.paddingBottom),
-            h = n ? 0 : b(r.paddingLeft),
+            h = n ? 0 : b(r.paddingBottom),
+            p = n ? 0 : b(r.paddingLeft),
             E = n ? 0 : b(r.borderTopWidth),
-            C = n ? 0 : b(r.borderRightWidth),
-            x = n ? 0 : b(r.borderBottomWidth),
-            T = n ? 0 : b(r.borderLeftWidth),
-            S = h + f,
-            P = l + p,
-            M = T + C,
-            k = E + x,
-            A = s ? e.offsetHeight - k - e.clientHeight : 0,
-            R = o ? e.offsetWidth - M - e.clientWidth : 0,
-            O = n ? n.width : b(r.width) - (i ? S + M : 0) - R,
-            I = n ? n.height : b(r.height) - (i ? P + k : 0) - A,
-            D = O + S + R + M,
-            N = I + P + A + k,
-            L = Object.freeze({
-                devicePixelContentBoxSize: w(Math.round(O * devicePixelRatio), Math.round(I * devicePixelRatio), a),
-                borderBoxSize: w(D, N, a),
-                contentBoxSize: w(O, I, a),
-                contentRect: new u(h, l, O, I),
+            x = n ? 0 : b(r.borderRightWidth),
+            T = n ? 0 : b(r.borderBottomWidth),
+            C = n ? 0 : b(r.borderLeftWidth),
+            P = p + f,
+            S = l + h,
+            k = C + x,
+            A = E + T,
+            M = s ? e.offsetHeight - A - e.clientHeight : 0,
+            R = o ? e.offsetWidth - k - e.clientWidth : 0,
+            O = n ? n.width : b(r.width) - (i ? P + k : 0) - R,
+            I = n ? n.height : b(r.height) - (i ? S + A : 0) - M,
+            D = O + P + R + k,
+            L = I + S + M + A,
+            N = Object.freeze({
+                devicePixelContentBoxSize: _(Math.round(O * devicePixelRatio), Math.round(I * devicePixelRatio), a),
+                borderBoxSize: _(D, L, a),
+                contentBoxSize: _(O, I, a),
+                contentRect: new u(p, l, O, I),
             });
-        return (m.set(e, L), L);
+        return (m.set(e, N), N);
     },
-    C = function (e, t, r) {
+    x = function (e, t, r) {
         var n = E(e, r),
             a = n.borderBoxSize,
             o = n.contentBoxSize,
@@ -152,7 +152,7 @@ var u = (function () {
                 return o;
         }
     },
-    x = function (e) {
+    T = function (e) {
         var t = E(e);
         ((this.target = e),
             (this.contentRect = t.contentRect),
@@ -160,21 +160,21 @@ var u = (function () {
             (this.contentBoxSize = [t.contentBoxSize]),
             (this.devicePixelContentBoxSize = [t.devicePixelContentBoxSize]));
     },
-    T = function (e) {
+    C = function (e) {
         if (d(e)) return 1 / 0;
         for (var t = 0, r = e.parentNode; r;) ((t += 1), (r = r.parentNode));
         return t;
     },
-    S = function () {
+    P = function () {
         var e = 1 / 0,
             t = [];
         o.forEach(function (r) {
             if (0 !== r.activeTargets.length) {
                 var n = [];
                 (r.activeTargets.forEach(function (t) {
-                    var r = new x(t.target),
-                        i = T(t.target);
-                    (n.push(r), (t.lastReportedSize = C(t.target, t.observedBox)), i < e && (e = i));
+                    var r = new T(t.target),
+                        i = C(t.target);
+                    (n.push(r), (t.lastReportedSize = x(t.target, t.observedBox)), i < e && (e = i));
                 }),
                     t.push(function () {
                         r.callback.call(r.observer, n, r.observer);
@@ -185,24 +185,24 @@ var u = (function () {
         for (var r = 0; r < t.length; r++) (0, t[r])();
         return e;
     },
-    P = function (e) {
+    S = function (e) {
         o.forEach(function (t) {
             (t.activeTargets.splice(0, t.activeTargets.length),
                 t.skippedTargets.splice(0, t.skippedTargets.length),
                 t.observationTargets.forEach(function (r) {
-                    r.isActive() && (T(r.target) > e ? t.activeTargets.push(r) : t.skippedTargets.push(r));
+                    r.isActive() && (C(r.target) > e ? t.activeTargets.push(r) : t.skippedTargets.push(r));
                 }));
         });
     },
-    M = function () {
+    k = function () {
         var e = 0;
         for (
-            P(0);
+            S(0);
             o.some(function (e) {
                 return e.activeTargets.length > 0;
             });
         )
-            P((e = S()));
+            S((e = P()));
         return (
             o.some(function (e) {
                 return e.skippedTargets.length > 0;
@@ -210,13 +210,13 @@ var u = (function () {
             e > 0
         );
     },
-    k = [],
-    A = function (e) {
+    A = [],
+    M = function (e) {
         if (!a) {
             var t = 0,
                 r = document.createTextNode("");
             (new MutationObserver(function () {
-                return k.splice(0).forEach(function (e) {
+                return A.splice(0).forEach(function (e) {
                     return e();
                 });
             }).observe(r, { characterData: !0 }),
@@ -224,10 +224,10 @@ var u = (function () {
                     r.textContent = "" + (t ? t-- : t++);
                 }));
         }
-        (k.push(e), a());
+        (A.push(e), a());
     },
     R = function (e) {
-        A(function () {
+        M(function () {
             requestAnimationFrame(e);
         });
     },
@@ -249,10 +249,10 @@ var u = (function () {
         "blur",
         "focus",
     ],
-    N = function (e) {
+    L = function (e) {
         return (void 0 === e && (e = 0), Date.now() + e);
     },
-    L = !1,
+    N = !1,
     F = new ((function () {
         function e() {
             var e = this;
@@ -264,15 +264,15 @@ var u = (function () {
         return (
             (e.prototype.run = function (e) {
                 var t = this;
-                if ((void 0 === e && (e = 250), !L)) {
-                    L = !0;
-                    var r = N(e);
+                if ((void 0 === e && (e = 250), !N)) {
+                    N = !0;
+                    var r = L(e);
                     R(function () {
                         var n = !1;
                         try {
-                            n = M();
+                            n = k();
                         } finally {
-                            if (((L = !1), (e = r - N()), !O)) return;
+                            if (((N = !1), (e = r - L()), !O)) return;
                             n ? t.run(1e3) : e > 0 ? t.run(e) : t.start();
                         }
                     });
@@ -286,7 +286,7 @@ var u = (function () {
                     t = function () {
                         return e.observer && e.observer.observe(document.body, I);
                     };
-                document.body ? t() : h.addEventListener("DOMContentLoaded", t);
+                document.body ? t() : p.addEventListener("DOMContentLoaded", t);
             }),
             (e.prototype.start = function () {
                 var e = this;
@@ -295,7 +295,7 @@ var u = (function () {
                     (this.observer = new MutationObserver(this.listener)),
                     this.observe(),
                     D.forEach(function (t) {
-                        return h.addEventListener(t, e.listener, !0);
+                        return p.addEventListener(t, e.listener, !0);
                     }));
             }),
             (e.prototype.stop = function () {
@@ -303,7 +303,7 @@ var u = (function () {
                 this.stopped ||
                     (this.observer && this.observer.disconnect(),
                     D.forEach(function (t) {
-                        return h.removeEventListener(t, e.listener, !0);
+                        return p.removeEventListener(t, e.listener, !0);
                     }),
                     (this.stopped = !0));
             }),
@@ -313,7 +313,7 @@ var u = (function () {
     j = function (e) {
         (!O && e > 0 && F.start(), (O += e) || F.stop());
     },
-    B = (function () {
+    V = (function () {
         function e(e, t) {
             ((this.target = e),
                 (this.observedBox = t || i.CONTENT_BOX),
@@ -322,10 +322,10 @@ var u = (function () {
         return (
             (e.prototype.isActive = function () {
                 var e,
-                    t = C(this.target, this.observedBox, !0);
+                    t = x(this.target, this.observedBox, !0);
                 return (
                     c((e = this.target)) ||
-                        p(e) ||
+                        h(e) ||
                         "inline" !== getComputedStyle(e).display ||
                         (this.lastReportedSize = t),
                     this.lastReportedSize.inlineSize !== t.inlineSize || this.lastReportedSize.blockSize !== t.blockSize
@@ -334,7 +334,7 @@ var u = (function () {
             e
         );
     })(),
-    $ = function (e, t) {
+    B = function (e, t) {
         ((this.activeTargets = []),
             (this.skippedTargets = []),
             (this.observationTargets = []),
@@ -342,26 +342,26 @@ var u = (function () {
             (this.callback = t));
     },
     U = new WeakMap(),
-    W = function (e, t) {
+    $ = function (e, t) {
         for (var r = 0; r < e.length; r += 1) if (e[r].target === t) return r;
         return -1;
     },
-    V = (function () {
+    W = (function () {
         function e() {}
         return (
             (e.connect = function (e, t) {
-                var r = new $(e, t);
+                var r = new B(e, t);
                 U.set(e, r);
             }),
             (e.observe = function (e, t, r) {
                 var n = U.get(e),
                     i = 0 === n.observationTargets.length;
-                0 > W(n.observationTargets, t) &&
-                    (i && o.push(n), n.observationTargets.push(new B(t, r && r.box)), j(1), F.schedule());
+                0 > $(n.observationTargets, t) &&
+                    (i && o.push(n), n.observationTargets.push(new V(t, r && r.box)), j(1), F.schedule());
             }),
             (e.unobserve = function (e, t) {
                 var r = U.get(e),
-                    n = W(r.observationTargets, t),
+                    n = $(r.observationTargets, t),
                     i = 1 === r.observationTargets.length;
                 n >= 0 && (i && o.splice(o.indexOf(r), 1), r.observationTargets.splice(n, 1), j(-1));
             }),
@@ -384,7 +384,7 @@ var u = (function () {
                 throw TypeError(
                     "Failed to construct 'ResizeObserver': The callback provided as parameter 1 is not a function.",
                 );
-            V.connect(this, e);
+            W.connect(this, e);
         }
         return (
             (e.prototype.observe = function (e, t) {
@@ -396,7 +396,7 @@ var u = (function () {
                     throw TypeError(
                         "Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element",
                     );
-                V.observe(this, e, t);
+                W.observe(this, e, t);
             }),
             (e.prototype.unobserve = function (e) {
                 if (0 == arguments.length)
@@ -407,10 +407,10 @@ var u = (function () {
                     throw TypeError(
                         "Failed to execute 'unobserve' on 'ResizeObserver': parameter 1 is not of type 'Element",
                     );
-                V.unobserve(this, e);
+                W.unobserve(this, e);
             }),
             (e.prototype.disconnect = function () {
-                V.disconnect(this);
+                W.disconnect(this);
             }),
             (e.toString = function () {
                 return "function ResizeObserver () { [polyfill code] }";

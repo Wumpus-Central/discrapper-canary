@@ -13,7 +13,7 @@ var t = l(477900),
     y = l(97587),
     g = l(652215),
     A = l(146587);
-function I(n, e) {
+function _(n, e) {
     u.A.batchChannelUpdate(n, e).catch((n) => {
         let e = new a.LG(n).getAnyErrorMessage() ?? A.intl.string(A.t.iufib1);
         (0, r.P0)({ text: e, variant: "critical" });
@@ -29,15 +29,15 @@ l.d(
             let a = p.A.getGuild(n);
             if (null == a) return;
             let A = (e.parent_id ?? null) !== (r ?? null),
-                _ = null != r ? o.A.getChannel(r) : null;
-            if (A && (!(0, y.JL)(_) || !(0, y.Ay)(_, a))) return;
+                I = null != r ? o.A.getChannel(r) : null;
+            if (A && (!(0, y.JL)(I) || !(0, y.Ay)(I, a))) return;
             let C = u.filter((n) => {
                 let { id: e } = n,
                     l = o.A.getChannel(e);
                 return null != l && (0, y.Ay)((0, y.Fd)(l), a);
             });
             if (0 === C.length) return;
-            let G = A ? _ : null,
+            let G = A ? I : null,
                 v = C.find((n) => n.id === e.id);
             null != v &&
             null != G &&
@@ -56,12 +56,12 @@ l.d(
                               channel: e,
                               category: G,
                               onConfirm: () => {
-                                  ((v.lock_permissions = !0), I(n, C));
+                                  ((v.lock_permissions = !0), _(n, C));
                               },
-                              onCancel: () => I(n, C),
+                              onCancel: () => _(n, C),
                           });
                   })
-                : I(n, C);
+                : _(n, C);
         },
     },
 );

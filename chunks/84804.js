@@ -1,8 +1,8 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    r = n(582128),
     a = n(451988),
-    r = n(265872);
-function s(e) {
+    s = n(265872);
+function l(e) {
     e.stopPropagation();
 }
 n.d(
@@ -11,43 +11,43 @@ n.d(
     {
         A: function (e) {
             let { renderPopout: t, children: n, childWrapperClassName: o } = e,
-                u = i.useRef(null),
-                [c, d] = i.useState(!1),
-                m = i.useRef(
+                d = r.useRef(null),
+                [c, u] = r.useState(!1),
+                _ = r.useRef(
                     new a.J_(50, () => {
-                        d(!0);
+                        u(!0);
                     }),
                 ),
-                A = i.useRef(
+                E = r.useRef(
                     new a.J_(175, () => {
-                        d(!1);
+                        u(!1);
                     }),
                 );
-            i.useEffect(() => {
-                let e = m.current,
-                    t = A.current;
+            r.useEffect(() => {
+                let e = _.current,
+                    t = E.current;
                 return () => {
                     (e.cancel(), t.cancel());
                 };
             }, []);
-            let p = i.useCallback(() => {
-                    (A.current.cancel(), m.current.delay());
+            let A = r.useCallback(() => {
+                    (E.current.cancel(), _.current.delay());
                 }, []),
-                h = i.useCallback(() => {
-                    (m.current.cancel(), A.current.delay());
+                f = r.useCallback(() => {
+                    (_.current.cancel(), E.current.delay());
                 }, []),
-                f = i.useCallback(() => {
-                    (m.current.cancel(), d(!1));
+                h = r.useCallback(() => {
+                    (_.current.cancel(), u(!1));
                 }, []);
-            return (0, l.jsx)(r.Y, {
-                targetElementRef: u,
-                animation: r.Y.Animation.TRANSLATE,
+            return (0, i.jsx)(s.Y, {
+                targetElementRef: d,
+                animation: s.Y.Animation.TRANSLATE,
                 shouldShow: c,
-                onRequestClose: f,
+                onRequestClose: h,
                 renderPopout: () =>
-                    (0, l.jsx)("div", { onMouseEnter: p, onMouseLeave: h, onClick: s, onKeyPress: s, children: t() }),
+                    (0, i.jsx)("div", { onMouseEnter: A, onMouseLeave: f, onClick: l, onKeyPress: l, children: t() }),
                 children: () =>
-                    (0, l.jsx)("div", { className: o, ref: u, onMouseEnter: p, onMouseLeave: h, children: n }),
+                    (0, i.jsx)("div", { className: o, ref: d, onMouseEnter: A, onMouseLeave: f, children: n }),
             });
         },
     },

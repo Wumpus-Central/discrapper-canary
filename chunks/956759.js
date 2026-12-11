@@ -1,12 +1,12 @@
 var r = n(413053),
-    a = n(839614),
-    o = n(548178);
+    i = n(839614),
+    a = n(548178);
 e.exports = function (e, t) {
     var n = {};
     return (
-        (t = o(t, 3)),
-        a(e, function (e, a, o) {
-            r(n, a, t(e, a, o));
+        (t = a(t, 3)),
+        i(e, function (e, i, a) {
+            r(n, i, t(e, i, a));
         }),
         n
     );

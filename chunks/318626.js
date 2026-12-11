@@ -61,7 +61,7 @@ e.exports = {
     YQ: "timestampInline_2i8Bfm",
     CC: "alt_2i8Bfm",
     ET: "timestampVisibleOnHover_2i8Bfm",
-    IW: "usernameColorOnName_2i8Bfm " + m(601645).WY,
+    IW: "usernameColorOnName_2i8Bfm " + i(601645).WY,
     TK: "headerText_2i8Bfm",
     yF: "hasRoleIcon_2i8Bfm",
     hB: "hasBadges_2i8Bfm",

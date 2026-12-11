@@ -1,5 +1,5 @@
 var r = n(303527),
-    a = {
+    i = {
         ordinalNumber: (0, n(722023).A)({
             matchPattern: /^(\d+)(th|st|nd|rd)?/i,
             parsePattern: /\d+/i,
@@ -74,4 +74,4 @@ var r = n(303527),
             defaultParseWidth: "any",
         }),
     };
-n.d(t, {}, { A: a });
+n.d(t, {}, { A: i });

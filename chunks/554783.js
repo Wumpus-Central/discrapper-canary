@@ -1,18 +1,18 @@
-e.d(t, { A: () => B });
+e.d(t, { A: () => k });
 var o = e(477900),
     i = e(582128),
     s = e(503698),
     l = e.n(s),
     n = e(855986),
     a = e(646514),
-    u = e(462887),
-    c = e(306471),
+    c = e(462887),
+    u = e(306471),
     d = e(478016),
     E = e(565787),
-    _ = e(332837),
-    f = e(834730),
-    C = e(664343),
-    h = e(682697),
+    f = e(332837),
+    _ = e(834730),
+    h = e(664343),
+    C = e(682697),
     I = e(939249),
     p = e(140735),
     A = e(404374),
@@ -21,12 +21,12 @@ var o = e(477900),
     N = e(413599),
     R = e(696451),
     T = e(287809),
-    D = e(816166),
-    x = e(953727);
-function b(r) {
+    x = e(816166),
+    D = e(953727);
+function w(r) {
     let { width: t = 10, height: e = 10, color: i = "currentColor", ...s } = r;
     return (0, o.jsxs)("svg", {
-        ...(0, x.A)(s),
+        ...(0, D.A)(s),
         width: t,
         height: e,
         viewBox: "0 0 17 22",
@@ -93,10 +93,10 @@ function b(r) {
     });
 }
 var L = e(473145),
-    w = e(426983),
+    b = e(426983),
     v = e(176128),
     O = e(146587);
-function M(r, t) {
+function j(r, t) {
     let e =
             t === v.qo.PUBLIC
                 ? O.intl.string(O.t.op2cJ6)
@@ -105,59 +105,59 @@ function M(r, t) {
                   : O.intl.string(O.t.TME4LJ),
         o = t === v.qo.PUBLIC ? O.intl.string(O.t.SiZQ0N) : O.intl.string(O.t.K7iRig);
     switch (r) {
-        case w._.STAFF:
+        case b._.STAFF:
             return {
                 tooltipTitle: O.intl.string(O.t.lMrv96),
                 tooltipSubtitle: O.intl.string(O.t.lMrv96),
                 tooltipDescription: O.intl.string(O.t.lMrv96),
             };
-        case w._.VERIFIED:
+        case b._.VERIFIED:
             return { tooltipTitle: o, tooltipSubtitle: O.intl.string(O.t.iCehw9), tooltipDescription: e };
-        case w._.PARTNERED:
+        case b._.PARTNERED:
             return { tooltipTitle: o, tooltipSubtitle: O.intl.string(O.t.hfYfEE), tooltipDescription: e };
-        case w._.VERIFIED_AND_PARTNERED:
+        case b._.VERIFIED_AND_PARTNERED:
             return { tooltipTitle: o, tooltipSubtitle: O.intl.string(O.t["TX+iFC"]), tooltipDescription: e };
-        case w._.COMMUNITY:
+        case b._.COMMUNITY:
             return { tooltipTitle: O.intl.string(O.t.K7iRig), tooltipDescription: e };
-        case w._.DISCOVERABLE:
+        case b._.DISCOVERABLE:
             return { tooltipTitle: O.intl.string(O.t.SiZQ0N), tooltipDescription: O.intl.string(O.t.op2cJ6) };
         default:
             return { tooltipTitle: O.intl.string(O.t["iZRkC/"]) };
     }
 }
-var j = e(652215),
+var M = e(652215),
     S = e(818357);
 let V = {
-    [w._.STAFF]: {
-        IconComponent: c.StaffBadgeIcon,
+    [b._.STAFF]: {
+        IconComponent: u.StaffBadgeIcon,
         foregroundDarkColor: a.A.unsafe_rawColors.WHITE.css,
         foregroundLightColor: a.A.unsafe_rawColors.WHITE.css,
         backgroundDarkColor: a.A.unsafe_rawColors.GREEN_360.css,
         backgroundLightColor: a.A.unsafe_rawColors.GREEN_360.css,
     },
-    [w._.VERIFIED_AND_PARTNERED]: {
+    [b._.VERIFIED_AND_PARTNERED]: {
         IconComponent: d.CheckmarkSmallIcon,
         foregroundDarkColor: a.A.unsafe_rawColors.WHITE.css,
         foregroundLightColor: a.A.unsafe_rawColors.WHITE.css,
         backgroundDarkColor: a.A.unsafe_rawColors.GREEN_360.css,
         backgroundLightColor: a.A.unsafe_rawColors.GREEN_360.css,
     },
-    [w._.VERIFIED]: {
+    [b._.VERIFIED]: {
         IconComponent: d.CheckmarkSmallIcon,
         foregroundDarkColor: a.A.unsafe_rawColors.WHITE.css,
         foregroundLightColor: a.A.unsafe_rawColors.WHITE.css,
         backgroundDarkColor: a.A.unsafe_rawColors.GREEN_360.css,
         backgroundLightColor: a.A.unsafe_rawColors.GREEN_360.css,
     },
-    [w._.PARTNERED]: {
-        IconComponent: (0, E.k)(D.A),
+    [b._.PARTNERED]: {
+        IconComponent: (0, E.k)(x.A),
         foregroundDarkColor: a.A.unsafe_rawColors.WHITE.css,
         foregroundLightColor: a.A.unsafe_rawColors.WHITE.css,
         backgroundDarkColor: a.A.unsafe_rawColors.BRAND_500.css,
         backgroundLightColor: a.A.unsafe_rawColors.BRAND_500.css,
     },
-    [w._.COMMUNITY]: {
-        IconComponent: _.HomeIcon,
+    [b._.COMMUNITY]: {
+        IconComponent: f.HomeIcon,
         foregroundDarkColor: a.A.unsafe_rawColors.PRIMARY_500.css,
         foregroundLightColor: a.A.unsafe_rawColors.WHITE.css,
         backgroundDarkColor: a.A.unsafe_rawColors.WHITE.css,
@@ -166,8 +166,8 @@ let V = {
         premiumForegroundColor: a.A.unsafe_rawColors.WHITE.css,
         sizeAdjustment: 2,
     },
-    [w._.DISCOVERABLE]: {},
-    [w._.NONE]: {},
+    [b._.DISCOVERABLE]: {},
+    [b._.NONE]: {},
 };
 function F(r) {
     let { guildTraits: t } = r;
@@ -177,8 +177,8 @@ function F(r) {
             (0, o.jsxs)("div", {
                 className: l()(S.f, S.N5),
                 children: [
-                    (0, o.jsx)(b, { width: 18, height: 18, className: S.F8 }),
-                    (0, o.jsx)(f.E, {
+                    (0, o.jsx)(w, { width: 18, height: 18, className: S.F8 }),
+                    (0, o.jsx)(_.E, {
                         variant: "body-xs/semibold",
                         color: "text-overlay-light",
                         children: L.gb(t.premiumTier),
@@ -187,7 +187,7 @@ function F(r) {
             }),
             (0, o.jsx)("div", {
                 className: S.f,
-                children: (0, o.jsx)(f.E, {
+                children: (0, o.jsx)(_.E, {
                     variant: "body-xs/semibold",
                     color: "text-overlay-light",
                     children: O.intl.format(O.t["dR/SVH"], { count: t.premiumSubscriberCount }),
@@ -196,37 +196,37 @@ function F(r) {
         ],
     });
 }
-function k(r) {
+function B(r) {
     let { badgeType: t, guildTraits: e } = r,
-        { tooltipTitle: i, tooltipSubtitle: s, tooltipDescription: l } = M(t, e.visibility);
+        { tooltipTitle: i, tooltipSubtitle: s, tooltipDescription: l } = j(t, e.visibility);
     return (0, o.jsxs)(o.Fragment, {
         children: [
             (0, o.jsxs)("div", {
                 className: S.Rf,
                 children: [
-                    (0, o.jsx)(f.E, { color: "interactive-text-active", variant: "body-xs/semibold", children: i }),
-                    null != s ? (0, o.jsx)(f.E, { color: "text-muted", variant: "body-xs/medium", children: s }) : null,
-                    null != l ? (0, o.jsx)(f.E, { color: "text-muted", variant: "body-xs/medium", children: l }) : null,
+                    (0, o.jsx)(_.E, { color: "interactive-text-active", variant: "body-xs/semibold", children: i }),
+                    null != s ? (0, o.jsx)(_.E, { color: "text-muted", variant: "body-xs/medium", children: s }) : null,
+                    null != l ? (0, o.jsx)(_.E, { color: "text-muted", variant: "body-xs/medium", children: l }) : null,
                 ],
             }),
             e.premium ? (0, o.jsx)(F, { guildTraits: e }) : null,
         ],
     });
 }
-function B(r) {
+function k(r) {
     let t,
         e,
         {
             guild: s,
-            tooltipColor: c = C.ST.Colors.BRAND,
+            tooltipColor: u = h.ST.Colors.BRAND,
             tooltipPosition: d,
             className: E,
-            flowerStarClassName: _,
-            iconClassName: f,
+            flowerStarClassName: f,
+            iconClassName: _,
             badgeStrokeColor: A,
-            badgeColor: D,
-            disableBoostClick: x,
-            "aria-label": b,
+            badgeColor: x,
+            disableBoostClick: D,
+            "aria-label": w,
             ...L
         } = r,
         O = L.size ?? 18,
@@ -234,61 +234,61 @@ function B(r) {
             let r = T.default.getCurrentUser();
             return R.Ay.isMember(s?.id, r?.id);
         }),
-        B = (0, n.bG)([N.A], () => N.A.theme),
-        P = i.useId(),
-        y = (0, v.Jp)(s),
-        G = (0, w.K)(y),
-        U = y.premium && F && !x;
-    if (G === w._.NONE) return null;
-    let Y = G === w._.DISCOVERABLE,
+        k = (0, n.bG)([N.A], () => N.A.theme),
+        y = i.useId(),
+        P = (0, v.Jp)(s),
+        G = (0, b.K)(P),
+        U = P.premium && F && !D;
+    if (G === b._.NONE) return null;
+    let Y = G === b._.DISCOVERABLE,
         {
             IconComponent: H,
             backgroundDarkColor: J,
-            backgroundLightColor: W,
-            foregroundDarkColor: Z,
+            backgroundLightColor: Z,
+            foregroundDarkColor: W,
             foregroundLightColor: K,
             premiumBackgroundColor: z,
             premiumForegroundColor: q,
             sizeAdjustment: Q,
         } = V[G];
     if (null == H && !Y) return null;
-    y.premium && ((t = q), (e = z));
-    let X = (0, u.M)(B) ? Z : K,
-        $ = (0, u.M)(B) ? J : W;
+    P.premium && ((t = q), (e = z));
+    let X = (0, c.M)(k) ? W : K,
+        $ = (0, c.M)(k) ? J : Z;
     ((t = t ?? X), (e = e ?? $));
     let rr = Math.floor(0.75 * O) - (Q ?? 0),
-        { tooltipTitle: rt, tooltipSubtitle: re } = M(G, y.visibility),
-        ro = b ?? (null != re ? re : rt),
-        ri = (0, o.jsx)(k, { badgeType: G, guildTraits: y }),
+        { tooltipTitle: rt, tooltipSubtitle: re } = j(G, P.visibility),
+        ro = w ?? (null != re ? re : rt),
+        ri = (0, o.jsx)(B, { badgeType: G, guildTraits: P }),
         rs =
             null == H
-                ? (0, o.jsx)(h.ExperimentalWebBadgeIcon, {
+                ? (0, o.jsx)(C.ExperimentalWebBadgeIcon, {
                       size: "custom",
                       width: O,
                       height: O,
-                      className: l()(E, f),
+                      className: l()(E, _),
                       color: a.A.colors.BADGE_INVERTED_BACKGROUND,
                       secondaryColor: a.A.colors.BADGE_INVERTED_TEXT,
                   })
                 : (0, o.jsx)(g.A, {
                       className: E,
-                      flowerStarClassName: _,
+                      flowerStarClassName: f,
                       allowFullSizedIcon: !0,
-                      color: e ?? D,
+                      color: e ?? x,
                       stroke: A,
                       size: O,
                       children: (0, o.jsx)(H, {
                           size: "custom",
                           width: rr,
                           height: rr,
-                          className: f,
+                          className: _,
                           color: t ?? "currentColor",
                       }),
                   });
     return (0, o.jsxs)(o.Fragment, {
         children: [
-            (0, o.jsx)(C.ST, {
-                color: c,
+            (0, o.jsx)(h.ST, {
+                color: u,
                 position: d,
                 "aria-label": !1,
                 text: ri,
@@ -298,7 +298,7 @@ function B(r) {
                         ? (0, o.jsx)(I.D, {
                               ...r,
                               "aria-label": ro,
-                              "aria-describedby": P,
+                              "aria-describedby": y,
                               onClick: (t) => {
                                   (r.onClick?.(),
                                       U &&
@@ -306,7 +306,7 @@ function B(r) {
                                           t.preventDefault(),
                                           (0, m.K4)({
                                               guildId: s.id,
-                                              location: { section: j.JJy.GUILD_HEADER, object: j.ZSU.BOOST_GEM_ICON },
+                                              location: { section: M.JJy.GUILD_HEADER, object: M.ZSU.BOOST_GEM_ICON },
                                           })));
                               },
                               tabIndex: 0,
@@ -316,12 +316,12 @@ function B(r) {
                               ...r,
                               role: "img",
                               "aria-label": ro,
-                              "aria-describedby": P,
+                              "aria-describedby": y,
                               tabIndex: -1,
                               children: rs,
                           }),
             }),
-            (0, o.jsx)(p.A, { id: P, children: ri }),
+            (0, o.jsx)(p.A, { id: y, children: ri }),
         ],
     });
 }

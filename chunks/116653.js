@@ -1,4 +1,4 @@
-n.d(t, { O: () => A, c: () => x });
+n.d(t, { O: () => A, c: () => f });
 var i,
     l = n(477900),
     s = n(582128),
@@ -58,9 +58,9 @@ function A(e) {
         { data: r } = (0, u.YY)(t, { opportunistic: !0 });
     return null == r
         ? null
-        : (0, l.jsx)(x, { contentClassification: r?.contentClassification, channel: n, variant: i, children: s(r) });
+        : (0, l.jsx)(f, { contentClassification: r?.contentClassification, channel: n, variant: i, children: s(r) });
 }
-function x(e) {
+function f(e) {
     let t,
         { contentClassification: n, channel: i, variant: s, children: u } = e,
         m =

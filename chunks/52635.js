@@ -22,8 +22,8 @@ n.d(
                     isGift: o,
                     checkoutLegalType: p = c.I0.GiftGameShop,
                 } = e,
-                { immediateDelivery: C } = (0, u.U)(),
-                f = (function (e) {
+                { immediateDelivery: f } = (0, u.U)(),
+                C = (function (e) {
                     let {
                             skuId: t,
                             purchaseButtonText: n,
@@ -35,22 +35,22 @@ n.d(
                         })),
                         u = (0, r.bG)([m.A], () => m.A.get(t), [t]),
                         p = u?.productLine,
-                        C = u?.applicationId,
-                        f = (0, r.bG)(
+                        f = u?.applicationId,
+                        C = (0, r.bG)(
                             [s.A],
-                            () => (p === h.EZt.SOCIAL_LAYER_GAME_ITEM ? s.A.getApplication(C) : null),
-                            [C, p],
+                            () => (p === h.EZt.SOCIAL_LAYER_GAME_ITEM ? s.A.getApplication(f) : null),
+                            [f, p],
                         ),
-                        { fetched: E, hasAlreadyLinked: S } = (0, a.RD)(f);
+                        { fetched: E, hasAlreadyLinked: g } = (0, a.RD)(C);
                     return {
                         type: l,
                         purchaseButtonText: n ?? o,
-                        applicationName: f?.name,
-                        applicationId: C,
-                        shouldAppendDisclaimer: i || (E && S),
+                        applicationName: C?.name,
+                        applicationId: f,
+                        shouldAppendDisclaimer: i || (E && g),
                     };
                 })({ skuId: t, purchaseButtonText: i, isGift: o, checkoutLegalType: p });
-            return (0, l.jsx)(c._P, { variant: f, paymentSourceType: n, immediateDelivery: C });
+            return (0, l.jsx)(c._P, { variant: C, paymentSourceType: n, immediateDelivery: f });
         },
         T3: function (e) {
             let { paymentSourceType: t } = e,

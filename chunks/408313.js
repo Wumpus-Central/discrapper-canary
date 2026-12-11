@@ -1,4 +1,4 @@
-var m = {
+var r = {
     ellipsis: "ellipsis_ZbIvmP",
     headerContainer: "headerContainer_ZbIvmP",
     headerText: "headerText_ZbIvmP",
@@ -78,4 +78,4 @@ var m = {
     activityDetails: "activityDetails_ZbIvmP",
     activityStreamPreview: "activityStreamPreview_ZbIvmP",
 };
-t.r((e.exports = m));
+t.r((e.exports = r));

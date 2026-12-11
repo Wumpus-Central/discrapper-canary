@@ -1,10 +1,10 @@
-var r = i(487887);
-i.d(
-    n,
+var i = n(487887);
+n.d(
+    t,
     {},
     {
-        A: function (t) {
-            if (null != t && null != t.url && r.yz.test(t.url)) return t.url;
+        A: function (e) {
+            if (null != e && null != e.url && i.yz.test(e.url)) return e.url;
         },
     },
 );

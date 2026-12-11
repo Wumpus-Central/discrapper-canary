@@ -1,103 +1,103 @@
-var i = E(158390),
-    n = E(51906),
-    C = E(620632),
-    I = E(73153),
-    _ = E(927813),
-    T = E(856383),
-    c = E(385113),
-    o = E(652215);
-let r = new n.Zy(),
-    A = new i.A(_.A.Millis.SECOND, _.A.Millis.MINUTE, !0);
-async function F() {
-    I.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_START" });
+var i = n(158390),
+    r = n(51906),
+    a = n(620632),
+    s = n(73153),
+    l = n(927813),
+    o = n(856383),
+    d = n(385113),
+    c = n(652215);
+let u = new r.Zy(),
+    _ = new i.A(l.A.Millis.SECOND, l.A.Millis.MINUTE, !0);
+async function E() {
+    s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_START" });
     try {
-        let t = await C.Bo.get({ url: o.Rsh.WIDGET_CONFIGS_FEATURED, rejectWithError: !0 });
-        (I.h.dispatch({
+        let e = await a.Bo.get({ url: c.Rsh.WIDGET_CONFIGS_FEATURED, rejectWithError: !0 });
+        (s.h.dispatch({
             type: "APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS",
-            applications: t.body.applications,
-            configs: t.body.configs,
+            applications: e.body.applications,
+            configs: e.body.configs,
         }),
-            A.succeed());
-    } catch (t) {
+            _.succeed());
+    } catch (e) {
         throw (
-            I.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_FAILURE" }),
-            A.pending ||
-                A.fail(() => {
-                    r.one(void 0, F).catch(() => {});
+            s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_FAILURE" }),
+            _.pending ||
+                _.fail(() => {
+                    u.one(void 0, E).catch(() => {});
                 }),
-            T.A.captureException(t),
-            t
+            o.A.captureException(e),
+            e
         );
     }
 }
-async function a() {
-    I.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_START" });
+async function A() {
+    s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_START" });
     try {
-        let t = await C.Bo.get({ url: o.Rsh.WIDGET_CONFIGS_DEVELOPER, rejectWithError: !0 });
-        I.h.dispatch({
+        let e = await a.Bo.get({ url: c.Rsh.WIDGET_CONFIGS_DEVELOPER, rejectWithError: !0 });
+        s.h.dispatch({
             type: "APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS",
-            applications: t.body.applications,
-            configs: t.body.configs,
+            applications: e.body.applications,
+            configs: e.body.configs,
         });
-    } catch (t) {
-        throw (I.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_FAILURE" }), T.A.captureException(t), t);
+    } catch (e) {
+        throw (s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_FAILURE" }), o.A.captureException(e), e);
     }
 }
-I.h.subscribe("LOGOUT", () => A.succeed());
-let p = new n.Zy(),
-    s = new n.Zy();
-E.d(
-    e,
+s.h.subscribe("LOGOUT", () => _.succeed());
+let f = new r.Zy(),
+    h = new r.Zy();
+n.d(
+    t,
     {},
     {
         Wq: function () {
-            let { force: t = !1 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            if (t) A.succeed();
-            else if (c.A.getFeaturedFetchState() === c.e.SUCCESS || A.pending) return Promise.resolve();
-            return r.one(void 0, F, { force: t });
+            let { force: e = !1 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            if (e) _.succeed();
+            else if (d.A.getFeaturedFetchState() === d.e.SUCCESS || _.pending) return Promise.resolve();
+            return u.one(void 0, E, { force: e });
         },
         i$: function () {
-            let { force: t = !1 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            return t || c.A.getDeveloperFetchState() !== c.e.SUCCESS
-                ? p.one(void 0, a, { force: t })
+            let { force: e = !1 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            return e || d.A.getDeveloperFetchState() !== d.e.SUCCESS
+                ? f.one(void 0, A, { force: e })
                 : Promise.resolve();
         },
-        un: function (t) {
-            let { force: e = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                E = c.A.getFetchState(t);
-            return e || E !== c.e.SUCCESS
-                ? s.one(
-                      t,
+        un: function (e) {
+            let { force: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                n = d.A.getFetchState(e);
+            return t || n !== d.e.SUCCESS
+                ? h.one(
+                      e,
                       () =>
-                          (async function (t) {
-                              I.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FETCH_START", applicationId: t });
+                          (async function (e) {
+                              s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FETCH_START", applicationId: e });
                               try {
-                                  let e = (
-                                      await C.Bo.get({ url: o.Rsh.APPLICATION_WIDGET_CONFIGS(t), rejectWithError: !0 })
+                                  let t = (
+                                      await a.Bo.get({ url: c.Rsh.APPLICATION_WIDGET_CONFIGS(e), rejectWithError: !0 })
                                   ).body;
-                                  I.h.dispatch({
+                                  s.h.dispatch({
                                       type: "APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS",
-                                      applicationId: t,
-                                      applications: (function (t) {
-                                          let e = new Map();
-                                          for (let E of t)
-                                              null != E.application && e.set(E.application.id, E.application);
-                                          return Array.from(e.values());
-                                      })(e),
-                                      configs: e,
+                                      applicationId: e,
+                                      applications: (function (e) {
+                                          let t = new Map();
+                                          for (let n of e)
+                                              null != n.application && t.set(n.application.id, n.application);
+                                          return Array.from(t.values());
+                                      })(t),
+                                      configs: t,
                                   });
-                              } catch (e) {
+                              } catch (t) {
                                   throw (
-                                      I.h.dispatch({
+                                      s.h.dispatch({
                                           type: "APPLICATION_WIDGET_CONFIG_FETCH_FAILURE",
-                                          applicationId: t,
+                                          applicationId: e,
                                       }),
-                                      T.A.captureException(e),
-                                      e
+                                      o.A.captureException(t),
+                                      t
                                   );
                               }
-                          })(t),
-                      { force: e },
+                          })(e),
+                      { force: t },
                   )
                 : Promise.resolve();
         },

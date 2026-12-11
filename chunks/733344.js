@@ -1,12 +1,12 @@
 var r = n(683402),
-    a = n(549412),
-    o = n(382811),
-    i = n(163173),
+    i = n(549412),
+    a = n(382811),
+    o = n(163173),
     u = n(267795),
-    l = Object.prototype.toString;
-function s(e) {
-    if (!(this instanceof s)) return new s(e);
-    this.options = a.assign(
+    s = Object.prototype.toString;
+function l(e) {
+    if (!(this instanceof l)) return new l(e);
+    this.options = i.assign(
         { level: -1, method: 8, chunkSize: 16384, windowBits: 15, memLevel: 8, strategy: 0, to: "" },
         e || {},
     );
@@ -22,68 +22,68 @@ function s(e) {
         (this.strm = new u()),
         (this.strm.avail_out = 0));
     var c = r.deflateInit2(this.strm, n.level, n.method, n.windowBits, n.memLevel, n.strategy);
-    if (0 !== c) throw Error(i[c]);
+    if (0 !== c) throw Error(o[c]);
     if ((n.header && r.deflateSetHeader(this.strm, n.header), n.dictionary)) {
         if (
             ((t =
                 "string" == typeof n.dictionary
-                    ? o.string2buf(n.dictionary)
-                    : "[object ArrayBuffer]" === l.call(n.dictionary)
+                    ? a.string2buf(n.dictionary)
+                    : "[object ArrayBuffer]" === s.call(n.dictionary)
                       ? new Uint8Array(n.dictionary)
                       : n.dictionary),
             0 !== (c = r.deflateSetDictionary(this.strm, t)))
         )
-            throw Error(i[c]);
+            throw Error(o[c]);
         this._dict_set = !0;
     }
 }
 function c(e, t) {
-    var n = new s(t);
-    if ((n.push(e, !0), n.err)) throw n.msg || i[n.err];
+    var n = new l(t);
+    if ((n.push(e, !0), n.err)) throw n.msg || o[n.err];
     return n.result;
 }
-((s.prototype.push = function (e, t) {
+((l.prototype.push = function (e, t) {
     var n,
-        i,
+        o,
         u = this.strm,
-        s = this.options.chunkSize;
+        l = this.options.chunkSize;
     if (this.ended) return !1;
-    ((i = t === ~~t ? t : 4 * (!0 === t)),
+    ((o = t === ~~t ? t : 4 * (!0 === t)),
         "string" == typeof e
-            ? (u.input = o.string2buf(e))
-            : "[object ArrayBuffer]" === l.call(e)
+            ? (u.input = a.string2buf(e))
+            : "[object ArrayBuffer]" === s.call(e)
               ? (u.input = new Uint8Array(e))
               : (u.input = e),
         (u.next_in = 0),
         (u.avail_in = u.input.length));
     do {
         if (
-            (0 === u.avail_out && ((u.output = new a.Buf8(s)), (u.next_out = 0), (u.avail_out = s)),
-            1 !== (n = r.deflate(u, i)) && 0 !== n)
+            (0 === u.avail_out && ((u.output = new i.Buf8(l)), (u.next_out = 0), (u.avail_out = l)),
+            1 !== (n = r.deflate(u, o)) && 0 !== n)
         )
             return (this.onEnd(n), (this.ended = !0), !1);
-        (0 === u.avail_out || (0 === u.avail_in && (4 === i || 2 === i))) &&
+        (0 === u.avail_out || (0 === u.avail_in && (4 === o || 2 === o))) &&
             ("string" === this.options.to
-                ? this.onData(o.buf2binstring(a.shrinkBuf(u.output, u.next_out)))
-                : this.onData(a.shrinkBuf(u.output, u.next_out)));
+                ? this.onData(a.buf2binstring(i.shrinkBuf(u.output, u.next_out)))
+                : this.onData(i.shrinkBuf(u.output, u.next_out)));
     } while ((u.avail_in > 0 || 0 === u.avail_out) && 1 !== n);
-    return 4 === i
+    return 4 === o
         ? ((n = r.deflateEnd(this.strm)), this.onEnd(n), (this.ended = !0), 0 === n)
-        : (2 === i && (this.onEnd(0), (u.avail_out = 0)), !0);
+        : (2 === o && (this.onEnd(0), (u.avail_out = 0)), !0);
 }),
-    (s.prototype.onData = function (e) {
+    (l.prototype.onData = function (e) {
         this.chunks.push(e);
     }),
-    (s.prototype.onEnd = function (e) {
+    (l.prototype.onEnd = function (e) {
         (0 === e &&
             ("string" === this.options.to
                 ? (this.result = this.chunks.join(""))
-                : (this.result = a.flattenChunks(this.chunks))),
+                : (this.result = i.flattenChunks(this.chunks))),
             (this.chunks = []),
             (this.err = e),
             (this.msg = this.strm.msg));
     }),
-    (t.Deflate = s),
+    (t.Deflate = l),
     (t.deflate = c),
     (t.deflateRaw = function (e, t) {
         return (((t = t || {}).raw = !0), c(e, t));

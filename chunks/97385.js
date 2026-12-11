@@ -1,4 +1,4 @@
-o.exports = {
+r.exports = {
     VD: "stackedIconsContainer_WJj4ku",
     hU: "frontIcon_WJj4ku",
     j2: "backIcon_WJj4ku",

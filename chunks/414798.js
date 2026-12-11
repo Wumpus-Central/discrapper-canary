@@ -1,14 +1,14 @@
-var h = t(73153);
-t.d(
-    s,
+var i = n(73153);
+n.d(
+    t,
     {},
     {
         A: {
-            startTyping(p) {
-                h.h.dispatch({ type: "TYPING_START_LOCAL", channelId: p });
+            startTyping(e) {
+                i.h.dispatch({ type: "TYPING_START_LOCAL", channelId: e });
             },
-            stopTyping(p) {
-                h.h.dispatch({ type: "TYPING_STOP_LOCAL", channelId: p });
+            stopTyping(e) {
+                i.h.dispatch({ type: "TYPING_STOP_LOCAL", channelId: e });
             },
         },
     },

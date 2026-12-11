@@ -2,8 +2,8 @@ n.r(e);
 var i = n(477900);
 n(582128);
 var s = n(646514),
-    a = n(996682),
-    l = n(27989);
+    l = n(996682),
+    a = n(27989);
 n.d(
     e,
     {},
@@ -17,11 +17,11 @@ n.d(
                     colorClass: u = "",
                     ...c
                 } = t,
-                d = (0, l.J)(e),
+                d = (0, a.J)(e),
                 E = d?.width ?? n,
                 _ = d?.height ?? r;
             return (0, i.jsxs)("svg", {
-                ...(0, a.A)(c),
+                ...(0, l.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",
                 width: E,
                 height: _,

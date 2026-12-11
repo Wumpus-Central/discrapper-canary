@@ -2,20 +2,20 @@ n.d(t, {
     RK: () => X,
     ll: () => V,
     rD: () => en,
-    UU: () => K,
+    UU: () => Q,
     jD: () => ee,
     ER: () => et,
     cY: () => G,
-    BN: () => Q,
+    BN: () => K,
     Ej: () => J,
 });
 let r = ["top", "right", "bottom", "left"],
-    a = r.reduce((e, t) => e.concat(t, t + "-start", t + "-end"), []),
-    o = Math.min,
-    i = Math.max,
+    i = r.reduce((e, t) => e.concat(t, t + "-start", t + "-end"), []),
+    a = Math.min,
+    o = Math.max,
     u = Math.round,
-    l = Math.floor,
-    s = (e) => ({ x: e, y: e }),
+    s = Math.floor,
+    l = (e) => ({ x: e, y: e }),
     c = { left: "right", right: "left", bottom: "top", top: "bottom" },
     f = { start: "end", end: "start" };
 function d(e, t) {
@@ -27,10 +27,10 @@ function h(e) {
 function p(e) {
     return e.split("-")[1];
 }
-function y(e) {
+function m(e) {
     return "x" === e ? "y" : "x";
 }
-function m(e) {
+function y(e) {
     return "y" === e ? "height" : "width";
 }
 let v = new Set(["top", "bottom"]);
@@ -40,15 +40,15 @@ function g(e) {
 function b(e, t, n) {
     void 0 === n && (n = !1);
     let r = p(e),
-        a = y(g(e)),
-        o = m(a),
-        i = "x" === a ? (r === (n ? "end" : "start") ? "right" : "left") : "start" === r ? "bottom" : "top";
-    return (t.reference[o] > t.floating[o] && (i = O(i)), [i, O(i)]);
+        i = m(g(e)),
+        a = y(i),
+        o = "x" === i ? (r === (n ? "end" : "start") ? "right" : "left") : "start" === r ? "bottom" : "top";
+    return (t.reference[a] > t.floating[a] && (o = O(o)), [o, O(o)]);
 }
-function w(e) {
+function _(e) {
     return e.replace(/start|end/g, (e) => f[e]);
 }
-let _ = ["left", "right"],
+let w = ["left", "right"],
     k = ["right", "left"],
     x = ["top", "bottom"],
     S = ["bottom", "top"];
@@ -56,35 +56,35 @@ function O(e) {
     return e.replace(/left|right|bottom|top/g, (e) => c[e]);
 }
 function E(e) {
-    let { x: t, y: n, width: r, height: a } = e;
-    return { width: r, height: a, top: n, left: t, right: t + r, bottom: n + a, x: t, y: n };
+    let { x: t, y: n, width: r, height: i } = e;
+    return { width: r, height: i, top: n, left: t, right: t + r, bottom: n + i, x: t, y: n };
 }
 function T(e, t, n) {
     let r,
-        { reference: a, floating: o } = e,
-        i = g(t),
-        u = y(g(t)),
-        l = m(u),
-        s = h(t),
-        c = "y" === i,
-        f = a.x + a.width / 2 - o.width / 2,
-        d = a.y + a.height / 2 - o.height / 2,
-        v = a[l] / 2 - o[l] / 2;
-    switch (s) {
+        { reference: i, floating: a } = e,
+        o = g(t),
+        u = m(g(t)),
+        s = y(u),
+        l = h(t),
+        c = "y" === o,
+        f = i.x + i.width / 2 - a.width / 2,
+        d = i.y + i.height / 2 - a.height / 2,
+        v = i[s] / 2 - a[s] / 2;
+    switch (l) {
         case "top":
-            r = { x: f, y: a.y - o.height };
+            r = { x: f, y: i.y - a.height };
             break;
         case "bottom":
-            r = { x: f, y: a.y + a.height };
+            r = { x: f, y: i.y + i.height };
             break;
         case "right":
-            r = { x: a.x + a.width, y: d };
+            r = { x: i.x + i.width, y: d };
             break;
         case "left":
-            r = { x: a.x - o.width, y: d };
+            r = { x: i.x - a.width, y: d };
             break;
         default:
-            r = { x: a.x, y: a.y };
+            r = { x: i.x, y: i.y };
     }
     switch (p(t)) {
         case "start":
@@ -95,317 +95,317 @@ function T(e, t, n) {
     }
     return r;
 }
-async function C(e, t) {
+async function A(e, t) {
     var n, r;
     void 0 === t && (t = {});
-    let { x: a, y: o, platform: i, rects: u, elements: l, strategy: s } = e,
+    let { x: i, y: a, platform: o, rects: u, elements: s, strategy: l } = e,
         {
             boundary: c = "clippingAncestors",
             rootBoundary: f = "viewport",
             elementContext: h = "floating",
             altBoundary: p = !1,
-            padding: y = 0,
+            padding: m = 0,
         } = d(t, e),
-        m =
-            "number" != typeof (r = y)
+        y =
+            "number" != typeof (r = m)
                 ? { top: 0, right: 0, bottom: 0, left: 0, ...r }
                 : { top: r, right: r, bottom: r, left: r },
-        v = l[p ? ("floating" === h ? "reference" : "floating") : h],
+        v = s[p ? ("floating" === h ? "reference" : "floating") : h],
         g = E(
-            await i.getClippingRect({
+            await o.getClippingRect({
                 element:
-                    null == (n = await (null == i.isElement ? void 0 : i.isElement(v))) || n
+                    null == (n = await (null == o.isElement ? void 0 : o.isElement(v))) || n
                         ? v
                         : v.contextElement ||
-                          (await (null == i.getDocumentElement ? void 0 : i.getDocumentElement(l.floating))),
+                          (await (null == o.getDocumentElement ? void 0 : o.getDocumentElement(s.floating))),
                 boundary: c,
                 rootBoundary: f,
-                strategy: s,
+                strategy: l,
             }),
         ),
-        b = "floating" === h ? { x: a, y: o, width: u.floating.width, height: u.floating.height } : u.reference,
-        w = await (null == i.getOffsetParent ? void 0 : i.getOffsetParent(l.floating)),
-        _ = ((await (null == i.isElement ? void 0 : i.isElement(w))) &&
-            (await (null == i.getScale ? void 0 : i.getScale(w)))) || { x: 1, y: 1 },
+        b = "floating" === h ? { x: i, y: a, width: u.floating.width, height: u.floating.height } : u.reference,
+        _ = await (null == o.getOffsetParent ? void 0 : o.getOffsetParent(s.floating)),
+        w = ((await (null == o.isElement ? void 0 : o.isElement(_))) &&
+            (await (null == o.getScale ? void 0 : o.getScale(_)))) || { x: 1, y: 1 },
         k = E(
-            i.convertOffsetParentRelativeRectToViewportRelativeRect
-                ? await i.convertOffsetParentRelativeRectToViewportRelativeRect({
-                      elements: l,
+            o.convertOffsetParentRelativeRectToViewportRelativeRect
+                ? await o.convertOffsetParentRelativeRectToViewportRelativeRect({
+                      elements: s,
                       rect: b,
-                      offsetParent: w,
-                      strategy: s,
+                      offsetParent: _,
+                      strategy: l,
                   })
                 : b,
         );
     return {
-        top: (g.top - k.top + m.top) / _.y,
-        bottom: (k.bottom - g.bottom + m.bottom) / _.y,
-        left: (g.left - k.left + m.left) / _.x,
-        right: (k.right - g.right + m.right) / _.x,
+        top: (g.top - k.top + y.top) / w.y,
+        bottom: (k.bottom - g.bottom + y.bottom) / w.y,
+        left: (g.left - k.left + y.left) / w.x,
+        right: (k.right - g.right + y.right) / w.x,
     };
 }
-function R(e, t) {
+function P(e, t) {
     return { top: e.top - t.height, right: e.right - t.width, bottom: e.bottom - t.height, left: e.left - t.width };
 }
-function A(e) {
+function C(e) {
     return r.some((t) => e[t] >= 0);
 }
-let M = new Set(["left", "top"]);
-var P = n(84157);
+let R = new Set(["left", "top"]);
+var j = n(84157);
 function D(e) {
-    let t = (0, P.L9)(e),
+    let t = (0, j.L9)(e),
         n = parseFloat(t.width) || 0,
         r = parseFloat(t.height) || 0,
-        a = (0, P.sb)(e),
-        o = a ? e.offsetWidth : n,
-        i = a ? e.offsetHeight : r,
-        l = u(n) !== o || u(r) !== i;
-    return (l && ((n = o), (r = i)), { width: n, height: r, $: l });
+        i = (0, j.sb)(e),
+        a = i ? e.offsetWidth : n,
+        o = i ? e.offsetHeight : r,
+        s = u(n) !== a || u(r) !== o;
+    return (s && ((n = a), (r = o)), { width: n, height: r, $: s });
 }
-function j(e) {
-    return (0, P.vq)(e) ? e : e.contextElement;
+function M(e) {
+    return (0, j.vq)(e) ? e : e.contextElement;
 }
-function N(e) {
-    let t = j(e);
-    if (!(0, P.sb)(t)) return s(1);
-    let n = t.getBoundingClientRect(),
-        { width: r, height: a, $: o } = D(t),
-        i = (o ? u(n.width) : n.width) / r,
-        l = (o ? u(n.height) : n.height) / a;
-    return ((i && Number.isFinite(i)) || (i = 1), (l && Number.isFinite(l)) || (l = 1), { x: i, y: l });
-}
-let L = s(0);
 function z(e) {
-    let t = (0, P.zk)(e);
-    return (0, P.Tc)() && t.visualViewport ? { x: t.visualViewport.offsetLeft, y: t.visualViewport.offsetTop } : L;
+    let t = M(e);
+    if (!(0, j.sb)(t)) return l(1);
+    let n = t.getBoundingClientRect(),
+        { width: r, height: i, $: a } = D(t),
+        o = (a ? u(n.width) : n.width) / r,
+        s = (a ? u(n.height) : n.height) / i;
+    return ((o && Number.isFinite(o)) || (o = 1), (s && Number.isFinite(s)) || (s = 1), { x: o, y: s });
 }
-function U(e, t, n, r) {
-    var a;
+let N = l(0);
+function L(e) {
+    let t = (0, j.zk)(e);
+    return (0, j.Tc)() && t.visualViewport ? { x: t.visualViewport.offsetLeft, y: t.visualViewport.offsetTop } : N;
+}
+function I(e, t, n, r) {
+    var i;
     (void 0 === t && (t = !1), void 0 === n && (n = !1));
-    let o = e.getBoundingClientRect(),
-        i = j(e),
-        u = s(1);
-    t && (r ? (0, P.vq)(r) && (u = N(r)) : (u = N(e)));
-    let l = (void 0 === (a = n) && (a = !1), r && (!a || r === (0, P.zk)(i)) && a) ? z(i) : s(0),
-        c = (o.left + l.x) / u.x,
-        f = (o.top + l.y) / u.y,
-        d = o.width / u.x,
-        h = o.height / u.y;
-    if (i) {
-        let e = (0, P.zk)(i),
-            t = r && (0, P.vq)(r) ? (0, P.zk)(r) : r,
+    let a = e.getBoundingClientRect(),
+        o = M(e),
+        u = l(1);
+    t && (r ? (0, j.vq)(r) && (u = z(r)) : (u = z(e)));
+    let s = (void 0 === (i = n) && (i = !1), r && (!i || r === (0, j.zk)(o)) && i) ? L(o) : l(0),
+        c = (a.left + s.x) / u.x,
+        f = (a.top + s.y) / u.y,
+        d = a.width / u.x,
+        h = a.height / u.y;
+    if (o) {
+        let e = (0, j.zk)(o),
+            t = r && (0, j.vq)(r) ? (0, j.zk)(r) : r,
             n = e,
-            a = (0, P._m)(n);
-        for (; a && r && t !== n;) {
-            let e = N(a),
-                t = a.getBoundingClientRect(),
-                r = (0, P.L9)(a),
-                o = t.left + (a.clientLeft + parseFloat(r.paddingLeft)) * e.x,
-                i = t.top + (a.clientTop + parseFloat(r.paddingTop)) * e.y;
+            i = (0, j._m)(n);
+        for (; i && r && t !== n;) {
+            let e = z(i),
+                t = i.getBoundingClientRect(),
+                r = (0, j.L9)(i),
+                a = t.left + (i.clientLeft + parseFloat(r.paddingLeft)) * e.x,
+                o = t.top + (i.clientTop + parseFloat(r.paddingTop)) * e.y;
             ((c *= e.x),
                 (f *= e.y),
                 (d *= e.x),
                 (h *= e.y),
-                (c += o),
-                (f += i),
-                (n = (0, P.zk)(a)),
-                (a = (0, P._m)(n)));
+                (c += a),
+                (f += o),
+                (n = (0, j.zk)(i)),
+                (i = (0, j._m)(n)));
         }
     }
     return E({ width: d, height: h, x: c, y: f });
 }
-function I(e, t) {
-    let n = (0, P.CP)(e).scrollLeft;
-    return t ? t.left + n : U((0, P.ep)(e)).left + n;
+function U(e, t) {
+    let n = (0, j.CP)(e).scrollLeft;
+    return t ? t.left + n : I((0, j.ep)(e)).left + n;
 }
-function Y(e, t) {
+function F(e, t) {
     let n = e.getBoundingClientRect();
-    return { x: n.left + t.scrollLeft - I(e, n), y: n.top + t.scrollTop };
+    return { x: n.left + t.scrollLeft - U(e, n), y: n.top + t.scrollTop };
 }
-let F = new Set(["absolute", "fixed"]);
-function W(e, t, n) {
+let Y = new Set(["absolute", "fixed"]);
+function $(e, t, n) {
     var r;
-    let a;
+    let i;
     if ("viewport" === t)
-        a = (function (e, t) {
-            let n = (0, P.zk)(e),
-                r = (0, P.ep)(e),
-                a = n.visualViewport,
-                o = r.clientWidth,
-                i = r.clientHeight,
+        i = (function (e, t) {
+            let n = (0, j.zk)(e),
+                r = (0, j.ep)(e),
+                i = n.visualViewport,
+                a = r.clientWidth,
+                o = r.clientHeight,
                 u = 0,
-                l = 0;
-            if (a) {
-                ((o = a.width), (i = a.height));
-                let e = (0, P.Tc)();
-                (!e || (e && "fixed" === t)) && ((u = a.offsetLeft), (l = a.offsetTop));
+                s = 0;
+            if (i) {
+                ((a = i.width), (o = i.height));
+                let e = (0, j.Tc)();
+                (!e || (e && "fixed" === t)) && ((u = i.offsetLeft), (s = i.offsetTop));
             }
-            let s = I(r);
-            if (s <= 0) {
+            let l = U(r);
+            if (l <= 0) {
                 let e = r.ownerDocument,
                     t = e.body,
                     n = getComputedStyle(t),
-                    a = ("CSS1Compat" === e.compatMode && parseFloat(n.marginLeft) + parseFloat(n.marginRight)) || 0,
-                    i = Math.abs(r.clientWidth - t.clientWidth - a);
-                i <= 25 && (o -= i);
-            } else s <= 25 && (o += s);
-            return { width: o, height: i, x: u, y: l };
+                    i = ("CSS1Compat" === e.compatMode && parseFloat(n.marginLeft) + parseFloat(n.marginRight)) || 0,
+                    o = Math.abs(r.clientWidth - t.clientWidth - i);
+                o <= 25 && (a -= o);
+            } else l <= 25 && (a += l);
+            return { width: a, height: o, x: u, y: s };
         })(e, n);
     else if ("document" === t) {
-        let t, n, o, u, l, s, c;
-        ((r = (0, P.ep)(e)),
-            (t = (0, P.ep)(r)),
-            (n = (0, P.CP)(r)),
-            (o = r.ownerDocument.body),
-            (u = i(t.scrollWidth, t.clientWidth, o.scrollWidth, o.clientWidth)),
-            (l = i(t.scrollHeight, t.clientHeight, o.scrollHeight, o.clientHeight)),
-            (s = -n.scrollLeft + I(r)),
+        let t, n, a, u, s, l, c;
+        ((r = (0, j.ep)(e)),
+            (t = (0, j.ep)(r)),
+            (n = (0, j.CP)(r)),
+            (a = r.ownerDocument.body),
+            (u = o(t.scrollWidth, t.clientWidth, a.scrollWidth, a.clientWidth)),
+            (s = o(t.scrollHeight, t.clientHeight, a.scrollHeight, a.clientHeight)),
+            (l = -n.scrollLeft + U(r)),
             (c = -n.scrollTop),
-            "rtl" === (0, P.L9)(o).direction && (s += i(t.clientWidth, o.clientWidth) - u),
-            (a = { width: u, height: l, x: s, y: c }));
-    } else if ((0, P.vq)(t)) {
-        let e, r, o, i, u, l;
-        ((r = (e = U(t, !0, "fixed" === n)).top + t.clientTop),
-            (o = e.left + t.clientLeft),
-            (i = (0, P.sb)(t) ? N(t) : s(1)),
-            (u = t.clientWidth * i.x),
-            (l = t.clientHeight * i.y),
-            (a = { width: u, height: l, x: o * i.x, y: r * i.y }));
+            "rtl" === (0, j.L9)(a).direction && (l += o(t.clientWidth, a.clientWidth) - u),
+            (i = { width: u, height: s, x: l, y: c }));
+    } else if ((0, j.vq)(t)) {
+        let e, r, a, o, u, s;
+        ((r = (e = I(t, !0, "fixed" === n)).top + t.clientTop),
+            (a = e.left + t.clientLeft),
+            (o = (0, j.sb)(t) ? z(t) : l(1)),
+            (u = t.clientWidth * o.x),
+            (s = t.clientHeight * o.y),
+            (i = { width: u, height: s, x: a * o.x, y: r * o.y }));
     } else {
-        let n = z(e);
-        a = { x: t.x - n.x, y: t.y - n.y, width: t.width, height: t.height };
+        let n = L(e);
+        i = { x: t.x - n.x, y: t.y - n.y, width: t.width, height: t.height };
     }
-    return E(a);
+    return E(i);
 }
-function B(e) {
-    return "static" === (0, P.L9)(e).position;
+function Z(e) {
+    return "static" === (0, j.L9)(e).position;
 }
-function H(e, t) {
-    if (!(0, P.sb)(e) || "fixed" === (0, P.L9)(e).position) return null;
+function W(e, t) {
+    if (!(0, j.sb)(e) || "fixed" === (0, j.L9)(e).position) return null;
     if (t) return t(e);
     let n = e.offsetParent;
-    return ((0, P.ep)(e) === n && (n = n.ownerDocument.body), n);
+    return ((0, j.ep)(e) === n && (n = n.ownerDocument.body), n);
 }
-function Z(e, t) {
-    let n = (0, P.zk)(e);
-    if ((0, P.Tf)(e)) return n;
-    if (!(0, P.sb)(e)) {
-        let t = (0, P.$4)(e);
-        for (; t && !(0, P.eu)(t);) {
-            if ((0, P.vq)(t) && !B(t)) return t;
-            t = (0, P.$4)(t);
+function B(e, t) {
+    let n = (0, j.zk)(e);
+    if ((0, j.Tf)(e)) return n;
+    if (!(0, j.sb)(e)) {
+        let t = (0, j.$4)(e);
+        for (; t && !(0, j.eu)(t);) {
+            if ((0, j.vq)(t) && !Z(t)) return t;
+            t = (0, j.$4)(t);
         }
         return n;
     }
-    let r = H(e, t);
-    for (; r && (0, P.Lv)(r) && B(r);) r = H(r, t);
-    return r && (0, P.eu)(r) && B(r) && !(0, P.sQ)(r) ? n : r || (0, P.gJ)(e) || n;
+    let r = W(e, t);
+    for (; r && (0, j.Lv)(r) && Z(r);) r = W(r, t);
+    return r && (0, j.eu)(r) && Z(r) && !(0, j.sQ)(r) ? n : r || (0, j.gJ)(e) || n;
 }
-let q = {
+let H = {
     convertOffsetParentRelativeRectToViewportRelativeRect: function (e) {
-        let { elements: t, rect: n, offsetParent: r, strategy: a } = e,
-            o = "fixed" === a,
-            i = (0, P.ep)(r),
-            u = !!t && (0, P.Tf)(t.floating);
-        if (r === i || (u && o)) return n;
-        let l = { scrollLeft: 0, scrollTop: 0 },
-            c = s(1),
-            f = s(0),
-            d = (0, P.sb)(r);
-        if ((d || (!d && !o)) && (("body" !== (0, P.mq)(r) || (0, P.ZU)(i)) && (l = (0, P.CP)(r)), (0, P.sb)(r))) {
-            let e = U(r);
-            ((c = N(r)), (f.x = e.x + r.clientLeft), (f.y = e.y + r.clientTop));
+        let { elements: t, rect: n, offsetParent: r, strategy: i } = e,
+            a = "fixed" === i,
+            o = (0, j.ep)(r),
+            u = !!t && (0, j.Tf)(t.floating);
+        if (r === o || (u && a)) return n;
+        let s = { scrollLeft: 0, scrollTop: 0 },
+            c = l(1),
+            f = l(0),
+            d = (0, j.sb)(r);
+        if ((d || (!d && !a)) && (("body" !== (0, j.mq)(r) || (0, j.ZU)(o)) && (s = (0, j.CP)(r)), (0, j.sb)(r))) {
+            let e = I(r);
+            ((c = z(r)), (f.x = e.x + r.clientLeft), (f.y = e.y + r.clientTop));
         }
-        let h = !i || d || o ? s(0) : Y(i, l);
+        let h = !o || d || a ? l(0) : F(o, s);
         return {
             width: n.width * c.x,
             height: n.height * c.y,
-            x: n.x * c.x - l.scrollLeft * c.x + f.x + h.x,
-            y: n.y * c.y - l.scrollTop * c.y + f.y + h.y,
+            x: n.x * c.x - s.scrollLeft * c.x + f.x + h.x,
+            y: n.y * c.y - s.scrollTop * c.y + f.y + h.y,
         };
     },
-    getDocumentElement: P.ep,
+    getDocumentElement: j.ep,
     getClippingRect: function (e) {
-        let { element: t, boundary: n, rootBoundary: r, strategy: a } = e,
+        let { element: t, boundary: n, rootBoundary: r, strategy: i } = e,
             u = [
                 ...("clippingAncestors" === n
-                    ? (0, P.Tf)(t)
+                    ? (0, j.Tf)(t)
                         ? []
                         : (function (e, t) {
                               let n = t.get(e);
                               if (n) return n;
-                              let r = (0, P.v9)(e, [], !1).filter((e) => (0, P.vq)(e) && "body" !== (0, P.mq)(e)),
-                                  a = null,
-                                  o = "fixed" === (0, P.L9)(e).position,
-                                  i = o ? (0, P.$4)(e) : e;
-                              for (; (0, P.vq)(i) && !(0, P.eu)(i);) {
-                                  let t = (0, P.L9)(i),
-                                      n = (0, P.sQ)(i);
-                                  (n || "fixed" !== t.position || (a = null),
+                              let r = (0, j.v9)(e, [], !1).filter((e) => (0, j.vq)(e) && "body" !== (0, j.mq)(e)),
+                                  i = null,
+                                  a = "fixed" === (0, j.L9)(e).position,
+                                  o = a ? (0, j.$4)(e) : e;
+                              for (; (0, j.vq)(o) && !(0, j.eu)(o);) {
+                                  let t = (0, j.L9)(o),
+                                      n = (0, j.sQ)(o);
+                                  (n || "fixed" !== t.position || (i = null),
                                       (
-                                          o
-                                              ? !n && !a
-                                              : (!n && "static" === t.position && !!a && F.has(a.position)) ||
-                                                ((0, P.ZU)(i) &&
+                                          a
+                                              ? !n && !i
+                                              : (!n && "static" === t.position && !!i && Y.has(i.position)) ||
+                                                ((0, j.ZU)(o) &&
                                                     !n &&
                                                     (function e(t, n) {
-                                                        let r = (0, P.$4)(t);
+                                                        let r = (0, j.$4)(t);
                                                         return (
-                                                            !(r === n || !(0, P.vq)(r) || (0, P.eu)(r)) &&
-                                                            ("fixed" === (0, P.L9)(r).position || e(r, n))
+                                                            !(r === n || !(0, j.vq)(r) || (0, j.eu)(r)) &&
+                                                            ("fixed" === (0, j.L9)(r).position || e(r, n))
                                                         );
-                                                    })(e, i))
+                                                    })(e, o))
                                       )
-                                          ? (r = r.filter((e) => e !== i))
-                                          : (a = t),
-                                      (i = (0, P.$4)(i)));
+                                          ? (r = r.filter((e) => e !== o))
+                                          : (i = t),
+                                      (o = (0, j.$4)(o)));
                               }
                               return (t.set(e, r), r);
                           })(t, this._c)
                     : [].concat(n)),
                 r,
             ],
-            l = u[0],
-            s = u.reduce(
+            s = u[0],
+            l = u.reduce(
                 (e, n) => {
-                    let r = W(t, n, a);
+                    let r = $(t, n, i);
                     return (
-                        (e.top = i(r.top, e.top)),
-                        (e.right = o(r.right, e.right)),
-                        (e.bottom = o(r.bottom, e.bottom)),
-                        (e.left = i(r.left, e.left)),
+                        (e.top = o(r.top, e.top)),
+                        (e.right = a(r.right, e.right)),
+                        (e.bottom = a(r.bottom, e.bottom)),
+                        (e.left = o(r.left, e.left)),
                         e
                     );
                 },
-                W(t, l, a),
+                $(t, s, i),
             );
-        return { width: s.right - s.left, height: s.bottom - s.top, x: s.left, y: s.top };
+        return { width: l.right - l.left, height: l.bottom - l.top, x: l.left, y: l.top };
     },
-    getOffsetParent: Z,
+    getOffsetParent: B,
     getElementRects: async function (e) {
-        let t = this.getOffsetParent || Z,
+        let t = this.getOffsetParent || B,
             n = this.getDimensions,
             r = await n(e.floating);
         return {
             reference: (function (e, t, n) {
-                let r = (0, P.sb)(t),
-                    a = (0, P.ep)(t),
-                    o = "fixed" === n,
-                    i = U(e, !0, o, t),
+                let r = (0, j.sb)(t),
+                    i = (0, j.ep)(t),
+                    a = "fixed" === n,
+                    o = I(e, !0, a, t),
                     u = { scrollLeft: 0, scrollTop: 0 },
-                    l = s(0);
-                if (r || (!r && !o))
-                    if ((("body" !== (0, P.mq)(t) || (0, P.ZU)(a)) && (u = (0, P.CP)(t)), r)) {
-                        let e = U(t, !0, o, t);
-                        ((l.x = e.x + t.clientLeft), (l.y = e.y + t.clientTop));
-                    } else a && (l.x = I(a));
-                o && !r && a && (l.x = I(a));
-                let c = !a || r || o ? s(0) : Y(a, u);
+                    s = l(0);
+                if (r || (!r && !a))
+                    if ((("body" !== (0, j.mq)(t) || (0, j.ZU)(i)) && (u = (0, j.CP)(t)), r)) {
+                        let e = I(t, !0, a, t);
+                        ((s.x = e.x + t.clientLeft), (s.y = e.y + t.clientTop));
+                    } else i && (s.x = U(i));
+                a && !r && i && (s.x = U(i));
+                let c = !i || r || a ? l(0) : F(i, u);
                 return {
-                    x: i.left + u.scrollLeft - l.x - c.x,
-                    y: i.top + u.scrollTop - l.y - c.y,
-                    width: i.width,
-                    height: i.height,
+                    x: o.left + u.scrollLeft - s.x - c.x,
+                    y: o.top + u.scrollTop - s.y - c.y,
+                    width: o.width,
+                    height: o.height,
                 };
             })(e.reference, await t(e.floating), e.strategy),
             floating: { x: 0, y: 0, width: r.width, height: r.height },
@@ -418,73 +418,73 @@ let q = {
         let { width: t, height: n } = D(e);
         return { width: t, height: n };
     },
-    getScale: N,
-    isElement: P.vq,
+    getScale: z,
+    isElement: j.vq,
     isRTL: function (e) {
-        return "rtl" === (0, P.L9)(e).direction;
+        return "rtl" === (0, j.L9)(e).direction;
     },
 };
-function $(e, t) {
+function q(e, t) {
     return e.x === t.x && e.y === t.y && e.width === t.width && e.height === t.height;
 }
 function V(e, t, n, r) {
-    let a;
+    let i;
     void 0 === r && (r = {});
     let {
             ancestorScroll: u = !0,
-            ancestorResize: s = !0,
+            ancestorResize: l = !0,
             elementResize: c = "function" == typeof ResizeObserver,
             layoutShift: f = "function" == typeof IntersectionObserver,
             animationFrame: d = !1,
         } = r,
-        h = j(e),
-        p = u || s ? [...(h ? (0, P.v9)(h) : []), ...(0, P.v9)(t)] : [];
+        h = M(e),
+        p = u || l ? [...(h ? (0, j.v9)(h) : []), ...(0, j.v9)(t)] : [];
     p.forEach((e) => {
-        (u && e.addEventListener("scroll", n, { passive: !0 }), s && e.addEventListener("resize", n));
+        (u && e.addEventListener("scroll", n, { passive: !0 }), l && e.addEventListener("resize", n));
     });
-    let y =
+    let m =
             h && f
                 ? (function (e, t) {
                       let n,
                           r = null,
-                          a = (0, P.ep)(e);
+                          i = (0, j.ep)(e);
                       function u() {
                           var e;
                           (clearTimeout(n), null == (e = r) || e.disconnect(), (r = null));
                       }
                       return (
-                          !(function s(c, f) {
+                          !(function l(c, f) {
                               (void 0 === c && (c = !1), void 0 === f && (f = 1), u());
                               let d = e.getBoundingClientRect(),
-                                  { left: h, top: p, width: y, height: m } = d;
-                              if ((c || t(), !y || !m)) return;
+                                  { left: h, top: p, width: m, height: y } = d;
+                              if ((c || t(), !m || !y)) return;
                               let v = {
                                       rootMargin:
-                                          -l(p) +
+                                          -s(p) +
                                           "px " +
-                                          -l(a.clientWidth - (h + y)) +
+                                          -s(i.clientWidth - (h + m)) +
                                           "px " +
-                                          -l(a.clientHeight - (p + m)) +
+                                          -s(i.clientHeight - (p + y)) +
                                           "px " +
-                                          -l(h) +
+                                          -s(h) +
                                           "px",
-                                      threshold: i(0, o(1, f)) || 1,
+                                      threshold: o(0, a(1, f)) || 1,
                                   },
                                   g = !0;
                               function b(t) {
                                   let r = t[0].intersectionRatio;
                                   if (r !== f) {
-                                      if (!g) return s();
+                                      if (!g) return l();
                                       r
-                                          ? s(!1, r)
+                                          ? l(!1, r)
                                           : (n = setTimeout(() => {
-                                                s(!1, 1e-7);
+                                                l(!1, 1e-7);
                                             }, 1e3));
                                   }
-                                  (1 !== r || $(d, e.getBoundingClientRect()) || s(), (g = !1));
+                                  (1 !== r || q(d, e.getBoundingClientRect()) || l(), (g = !1));
                               }
                               try {
-                                  r = new IntersectionObserver(b, { ...v, root: a.ownerDocument });
+                                  r = new IntersectionObserver(b, { ...v, root: i.ownerDocument });
                               } catch (e) {
                                   r = new IntersectionObserver(b, v);
                               }
@@ -494,7 +494,7 @@ function V(e, t, n, r) {
                       );
                   })(h, n)
                 : null,
-        m = -1,
+        y = -1,
         v = null;
     c &&
         ((v = new ResizeObserver((e) => {
@@ -503,8 +503,8 @@ function V(e, t, n, r) {
                 r.target === h &&
                 v &&
                 (v.unobserve(t),
-                cancelAnimationFrame(m),
-                (m = requestAnimationFrame(() => {
+                cancelAnimationFrame(y),
+                (y = requestAnimationFrame(() => {
                     var e;
                     null == (e = v) || e.observe(t);
                 }))),
@@ -512,23 +512,23 @@ function V(e, t, n, r) {
         })),
         h && !d && v.observe(h),
         v.observe(t));
-    let g = d ? U(e) : null;
+    let g = d ? I(e) : null;
     return (
         d &&
             (function t() {
-                let r = U(e);
-                (g && !$(g, r) && n(), (g = r), (a = requestAnimationFrame(t)));
+                let r = I(e);
+                (g && !q(g, r) && n(), (g = r), (i = requestAnimationFrame(t)));
             })(),
         n(),
         () => {
             var e;
             (p.forEach((e) => {
-                (u && e.removeEventListener("scroll", n), s && e.removeEventListener("resize", n));
+                (u && e.removeEventListener("scroll", n), l && e.removeEventListener("resize", n));
             }),
-                null == y || y(),
+                null == m || m(),
                 null == (e = v) || e.disconnect(),
                 (v = null),
-                d && cancelAnimationFrame(a));
+                d && cancelAnimationFrame(i));
         }
     );
 }
@@ -540,19 +540,19 @@ let G = function (e) {
                 options: e,
                 async fn(t) {
                     var n, r;
-                    let { x: a, y: o, placement: i, middlewareData: u } = t,
-                        l = await (async function (e, t) {
-                            let { placement: n, platform: r, elements: a } = e,
-                                o = await (null == r.isRTL ? void 0 : r.isRTL(a.floating)),
-                                i = h(n),
+                    let { x: i, y: a, placement: o, middlewareData: u } = t,
+                        s = await (async function (e, t) {
+                            let { placement: n, platform: r, elements: i } = e,
+                                a = await (null == r.isRTL ? void 0 : r.isRTL(i.floating)),
+                                o = h(n),
                                 u = p(n),
-                                l = "y" === g(n),
-                                s = M.has(i) ? -1 : 1,
-                                c = o && l ? -1 : 1,
+                                s = "y" === g(n),
+                                l = R.has(o) ? -1 : 1,
+                                c = a && s ? -1 : 1,
                                 f = d(t, e),
                                 {
-                                    mainAxis: y,
-                                    crossAxis: m,
+                                    mainAxis: m,
+                                    crossAxis: y,
                                     alignmentAxis: v,
                                 } = "number" == typeof f
                                     ? { mainAxis: f, crossAxis: 0, alignmentAxis: null }
@@ -562,15 +562,15 @@ let G = function (e) {
                                           alignmentAxis: f.alignmentAxis,
                                       };
                             return (
-                                u && "number" == typeof v && (m = "end" === u ? -1 * v : v),
-                                l ? { x: m * c, y: y * s } : { x: y * s, y: m * c }
+                                u && "number" == typeof v && (y = "end" === u ? -1 * v : v),
+                                s ? { x: y * c, y: m * l } : { x: m * l, y: y * c }
                             );
                         })(t, e);
-                    return i === (null == (n = u.offset) ? void 0 : n.placement) &&
+                    return o === (null == (n = u.offset) ? void 0 : n.placement) &&
                         null != (r = u.arrow) &&
                         r.alignmentOffset
                         ? {}
-                        : { x: a + l.x, y: o + l.y, data: { ...l, placement: i } };
+                        : { x: i + s.x, y: a + s.y, data: { ...s, placement: o } };
                 },
             }
         );
@@ -582,93 +582,48 @@ let G = function (e) {
                 name: "autoPlacement",
                 options: e,
                 async fn(t) {
-                    var n, r, o, i;
-                    let { rects: u, middlewareData: l, placement: s, platform: c, elements: f } = t,
+                    var n, r, a, o;
+                    let { rects: u, middlewareData: s, placement: l, platform: c, elements: f } = t,
                         {
-                            crossAxis: y = !1,
-                            alignment: m,
-                            allowedPlacements: v = a,
+                            crossAxis: m = !1,
+                            alignment: y,
+                            allowedPlacements: v = i,
                             autoAlignment: g = !0,
-                            ..._
+                            ...w
                         } = d(e, t),
                         k =
-                            void 0 !== m || v === a
-                                ? ((i = m || null)
-                                      ? [...v.filter((e) => p(e) === i), ...v.filter((e) => p(e) !== i)]
+                            void 0 !== y || v === i
+                                ? ((o = y || null)
+                                      ? [...v.filter((e) => p(e) === o), ...v.filter((e) => p(e) !== o)]
                                       : v.filter((e) => h(e) === e)
-                                  ).filter((e) => !i || p(e) === i || (!!g && w(e) !== e))
+                                  ).filter((e) => !o || p(e) === o || (!!g && _(e) !== e))
                                 : v,
-                        x = await C(t, _),
-                        S = (null == (n = l.autoPlacement) ? void 0 : n.index) || 0,
+                        x = await A(t, w),
+                        S = (null == (n = s.autoPlacement) ? void 0 : n.index) || 0,
                         O = k[S];
                     if (null == O) return {};
                     let E = b(O, u, await (null == c.isRTL ? void 0 : c.isRTL(f.floating)));
-                    if (s !== O) return { reset: { placement: k[0] } };
+                    if (l !== O) return { reset: { placement: k[0] } };
                     let T = [x[h(O)], x[E[0]], x[E[1]]],
-                        R = [
-                            ...((null == (r = l.autoPlacement) ? void 0 : r.overflows) || []),
+                        P = [
+                            ...((null == (r = s.autoPlacement) ? void 0 : r.overflows) || []),
                             { placement: O, overflows: T },
                         ],
-                        A = k[S + 1];
-                    if (A) return { data: { index: S + 1, overflows: R }, reset: { placement: A } };
-                    let M = R.map((e) => {
+                        C = k[S + 1];
+                    if (C) return { data: { index: S + 1, overflows: P }, reset: { placement: C } };
+                    let R = P.map((e) => {
                             let t = p(e.placement);
                             return [
                                 e.placement,
-                                t && y ? e.overflows.slice(0, 2).reduce((e, t) => e + t, 0) : e.overflows[0],
+                                t && m ? e.overflows.slice(0, 2).reduce((e, t) => e + t, 0) : e.overflows[0],
                                 e.overflows,
                             ];
                         }).sort((e, t) => e[1] - t[1]),
-                        P =
-                            (null == (o = M.filter((e) => e[2].slice(0, p(e[0]) ? 2 : 3).every((e) => e <= 0))[0])
+                        j =
+                            (null == (a = R.filter((e) => e[2].slice(0, p(e[0]) ? 2 : 3).every((e) => e <= 0))[0])
                                 ? void 0
-                                : o[0]) || M[0][0];
-                    return P !== s ? { data: { index: S + 1, overflows: R }, reset: { placement: P } } : {};
-                },
-            }
-        );
-    },
-    Q = function (e) {
-        return (
-            void 0 === e && (e = {}),
-            {
-                name: "shift",
-                options: e,
-                async fn(t) {
-                    let { x: n, y: r, placement: a } = t,
-                        {
-                            mainAxis: u = !0,
-                            crossAxis: l = !1,
-                            limiter: s = {
-                                fn: (e) => {
-                                    let { x: t, y: n } = e;
-                                    return { x: t, y: n };
-                                },
-                            },
-                            ...c
-                        } = d(e, t),
-                        f = { x: n, y: r },
-                        p = await C(t, c),
-                        m = g(h(a)),
-                        v = y(m),
-                        b = f[v],
-                        w = f[m];
-                    if (u) {
-                        let e = "y" === v ? "top" : "left",
-                            t = "y" === v ? "bottom" : "right",
-                            n = b + p[e],
-                            r = b - p[t];
-                        b = i(n, o(b, r));
-                    }
-                    if (l) {
-                        let e = "y" === m ? "top" : "left",
-                            t = "y" === m ? "bottom" : "right",
-                            n = w + p[e],
-                            r = w - p[t];
-                        w = i(n, o(w, r));
-                    }
-                    let _ = s.fn({ ...t, [v]: b, [m]: w });
-                    return { ..._, data: { x: _.x - n, y: _.y - r, enabled: { [v]: u, [m]: l } } };
+                                : a[0]) || R[0][0];
+                    return j !== l ? { data: { index: S + 1, overflows: P }, reset: { placement: j } } : {};
                 },
             }
         );
@@ -677,91 +632,136 @@ let G = function (e) {
         return (
             void 0 === e && (e = {}),
             {
+                name: "shift",
+                options: e,
+                async fn(t) {
+                    let { x: n, y: r, placement: i } = t,
+                        {
+                            mainAxis: u = !0,
+                            crossAxis: s = !1,
+                            limiter: l = {
+                                fn: (e) => {
+                                    let { x: t, y: n } = e;
+                                    return { x: t, y: n };
+                                },
+                            },
+                            ...c
+                        } = d(e, t),
+                        f = { x: n, y: r },
+                        p = await A(t, c),
+                        y = g(h(i)),
+                        v = m(y),
+                        b = f[v],
+                        _ = f[y];
+                    if (u) {
+                        let e = "y" === v ? "top" : "left",
+                            t = "y" === v ? "bottom" : "right",
+                            n = b + p[e],
+                            r = b - p[t];
+                        b = o(n, a(b, r));
+                    }
+                    if (s) {
+                        let e = "y" === y ? "top" : "left",
+                            t = "y" === y ? "bottom" : "right",
+                            n = _ + p[e],
+                            r = _ - p[t];
+                        _ = o(n, a(_, r));
+                    }
+                    let w = l.fn({ ...t, [v]: b, [y]: _ });
+                    return { ...w, data: { x: w.x - n, y: w.y - r, enabled: { [v]: u, [y]: s } } };
+                },
+            }
+        );
+    },
+    Q = function (e) {
+        return (
+            void 0 === e && (e = {}),
+            {
                 name: "flip",
                 options: e,
                 async fn(t) {
-                    var n, r, a, o, i;
+                    var n, r, i, a, o;
                     let u,
-                        l,
                         s,
+                        l,
                         {
                             placement: c,
                             middlewareData: f,
-                            rects: y,
-                            initialPlacement: m,
+                            rects: m,
+                            initialPlacement: y,
                             platform: v,
                             elements: E,
                         } = t,
                         {
                             mainAxis: T = !0,
-                            crossAxis: R = !0,
-                            fallbackPlacements: A,
-                            fallbackStrategy: M = "bestFit",
-                            fallbackAxisSideDirection: P = "none",
+                            crossAxis: P = !0,
+                            fallbackPlacements: C,
+                            fallbackStrategy: R = "bestFit",
+                            fallbackAxisSideDirection: j = "none",
                             flipAlignment: D = !0,
-                            ...j
+                            ...M
                         } = d(e, t);
                     if (null != (n = f.arrow) && n.alignmentOffset) return {};
-                    let N = h(c),
-                        L = g(m),
-                        z = h(m) === m,
-                        U = await (null == v.isRTL ? void 0 : v.isRTL(E.floating)),
-                        I = A || (z || !D ? [O(m)] : ((u = O(m)), [w(m), u, w(u)])),
-                        Y = "none" !== P;
-                    !A &&
-                        Y &&
-                        I.push(
-                            ...((l = p(m)),
-                            (s = (function (e, t, n) {
+                    let z = h(c),
+                        N = g(y),
+                        L = h(y) === y,
+                        I = await (null == v.isRTL ? void 0 : v.isRTL(E.floating)),
+                        U = C || (L || !D ? [O(y)] : ((u = O(y)), [_(y), u, _(u)])),
+                        F = "none" !== j;
+                    !C &&
+                        F &&
+                        U.push(
+                            ...((s = p(y)),
+                            (l = (function (e, t, n) {
                                 switch (e) {
                                     case "top":
                                     case "bottom":
-                                        if (n) return t ? k : _;
-                                        return t ? _ : k;
+                                        if (n) return t ? k : w;
+                                        return t ? w : k;
                                     case "left":
                                     case "right":
                                         return t ? x : S;
                                     default:
                                         return [];
                                 }
-                            })(h(m), "start" === P, U)),
-                            l && ((s = s.map((e) => e + "-" + l)), D && (s = s.concat(s.map(w)))),
-                            s),
+                            })(h(y), "start" === j, I)),
+                            s && ((l = l.map((e) => e + "-" + s)), D && (l = l.concat(l.map(_)))),
+                            l),
                         );
-                    let F = [m, ...I],
-                        W = await C(t, j),
-                        B = [],
-                        H = (null == (r = f.flip) ? void 0 : r.overflows) || [];
-                    if ((T && B.push(W[N]), R)) {
-                        let e = b(c, y, U);
-                        B.push(W[e[0]], W[e[1]]);
+                    let Y = [y, ...U],
+                        $ = await A(t, M),
+                        Z = [],
+                        W = (null == (r = f.flip) ? void 0 : r.overflows) || [];
+                    if ((T && Z.push($[z]), P)) {
+                        let e = b(c, m, I);
+                        Z.push($[e[0]], $[e[1]]);
                     }
-                    if (((H = [...H, { placement: c, overflows: B }]), !B.every((e) => e <= 0))) {
-                        let e = ((null == (a = f.flip) ? void 0 : a.index) || 0) + 1,
-                            t = F[e];
+                    if (((W = [...W, { placement: c, overflows: Z }]), !Z.every((e) => e <= 0))) {
+                        let e = ((null == (i = f.flip) ? void 0 : i.index) || 0) + 1,
+                            t = Y[e];
                         if (
                             t &&
-                            ("alignment" !== R ||
-                                L === g(t) ||
-                                H.every((e) => g(e.placement) !== L || e.overflows[0] > 0))
+                            ("alignment" !== P ||
+                                N === g(t) ||
+                                W.every((e) => g(e.placement) !== N || e.overflows[0] > 0))
                         )
-                            return { data: { index: e, overflows: H }, reset: { placement: t } };
+                            return { data: { index: e, overflows: W }, reset: { placement: t } };
                         let n =
                             null ==
-                            (o = H.filter((e) => e.overflows[0] <= 0).sort(
+                            (a = W.filter((e) => e.overflows[0] <= 0).sort(
                                 (e, t) => e.overflows[1] - t.overflows[1],
                             )[0])
                                 ? void 0
-                                : o.placement;
+                                : a.placement;
                         if (!n)
-                            switch (M) {
+                            switch (R) {
                                 case "bestFit": {
                                     let e =
                                         null ==
-                                        (i = H.filter((e) => {
-                                            if (Y) {
+                                        (o = W.filter((e) => {
+                                            if (F) {
                                                 let t = g(e.placement);
-                                                return t === L || "y" === t;
+                                                return t === N || "y" === t;
                                             }
                                             return !0;
                                         })
@@ -771,12 +771,12 @@ let G = function (e) {
                                             ])
                                             .sort((e, t) => e[1] - t[1])[0])
                                             ? void 0
-                                            : i[0];
+                                            : o[0];
                                     e && (n = e);
                                     break;
                                 }
                                 case "initialPlacement":
-                                    n = m;
+                                    n = y;
                             }
                         if (c !== n) return { reset: { placement: n } };
                     }
@@ -793,45 +793,45 @@ let G = function (e) {
                 options: e,
                 async fn(t) {
                     var n, r;
-                    let a,
+                    let i,
                         u,
-                        { placement: l, rects: s, platform: c, elements: f } = t,
-                        { apply: y = () => {}, ...m } = d(e, t),
-                        v = await C(t, m),
-                        b = h(l),
-                        w = p(l),
-                        _ = "y" === g(l),
-                        { width: k, height: x } = s.floating;
+                        { placement: s, rects: l, platform: c, elements: f } = t,
+                        { apply: m = () => {}, ...y } = d(e, t),
+                        v = await A(t, y),
+                        b = h(s),
+                        _ = p(s),
+                        w = "y" === g(s),
+                        { width: k, height: x } = l.floating;
                     "top" === b || "bottom" === b
-                        ? ((a = b),
+                        ? ((i = b),
                           (u =
-                              w === ((await (null == c.isRTL ? void 0 : c.isRTL(f.floating))) ? "start" : "end")
+                              _ === ((await (null == c.isRTL ? void 0 : c.isRTL(f.floating))) ? "start" : "end")
                                   ? "left"
                                   : "right"))
-                        : ((u = b), (a = "end" === w ? "top" : "bottom"));
+                        : ((u = b), (i = "end" === _ ? "top" : "bottom"));
                     let S = x - v.top - v.bottom,
                         O = k - v.left - v.right,
-                        E = o(x - v[a], S),
-                        T = o(k - v[u], O),
-                        R = !t.middlewareData.shift,
-                        A = E,
-                        M = T;
+                        E = a(x - v[i], S),
+                        T = a(k - v[u], O),
+                        P = !t.middlewareData.shift,
+                        C = E,
+                        R = T;
                     if (
-                        (null != (n = t.middlewareData.shift) && n.enabled.x && (M = O),
-                        null != (r = t.middlewareData.shift) && r.enabled.y && (A = S),
-                        R && !w)
+                        (null != (n = t.middlewareData.shift) && n.enabled.x && (R = O),
+                        null != (r = t.middlewareData.shift) && r.enabled.y && (C = S),
+                        P && !_)
                     ) {
-                        let e = i(v.left, 0),
-                            t = i(v.right, 0),
-                            n = i(v.top, 0),
-                            r = i(v.bottom, 0);
-                        _
-                            ? (M = k - 2 * (0 !== e || 0 !== t ? e + t : i(v.left, v.right)))
-                            : (A = x - 2 * (0 !== n || 0 !== r ? n + r : i(v.top, v.bottom)));
+                        let e = o(v.left, 0),
+                            t = o(v.right, 0),
+                            n = o(v.top, 0),
+                            r = o(v.bottom, 0);
+                        w
+                            ? (R = k - 2 * (0 !== e || 0 !== t ? e + t : o(v.left, v.right)))
+                            : (C = x - 2 * (0 !== n || 0 !== r ? n + r : o(v.top, v.bottom)));
                     }
-                    await y({ ...t, availableWidth: M, availableHeight: A });
-                    let P = await c.getDimensions(f.floating);
-                    return k !== P.width || x !== P.height ? { reset: { rects: !0 } } : {};
+                    await m({ ...t, availableWidth: R, availableHeight: C });
+                    let j = await c.getDimensions(f.floating);
+                    return k !== j.width || x !== j.height ? { reset: { rects: !0 } } : {};
                 },
             }
         );
@@ -844,15 +844,15 @@ let G = function (e) {
                 options: e,
                 async fn(t) {
                     let { rects: n } = t,
-                        { strategy: r = "referenceHidden", ...a } = d(e, t);
+                        { strategy: r = "referenceHidden", ...i } = d(e, t);
                     switch (r) {
                         case "referenceHidden": {
-                            let e = R(await C(t, { ...a, elementContext: "reference" }), n.reference);
-                            return { data: { referenceHiddenOffsets: e, referenceHidden: A(e) } };
+                            let e = P(await A(t, { ...i, elementContext: "reference" }), n.reference);
+                            return { data: { referenceHiddenOffsets: e, referenceHidden: C(e) } };
                         }
                         case "escaped": {
-                            let e = R(await C(t, { ...a, altBoundary: !0 }), n.floating);
-                            return { data: { escapedOffsets: e, escaped: A(e) } };
+                            let e = P(await A(t, { ...i, altBoundary: !0 }), n.floating);
+                            return { data: { escapedOffsets: e, escaped: C(e) } };
                         }
                         default:
                             return {};
@@ -867,89 +867,89 @@ let G = function (e) {
             {
                 options: e,
                 fn(t) {
-                    let { x: n, y: r, placement: a, rects: o, middlewareData: i } = t,
-                        { offset: u = 0, mainAxis: l = !0, crossAxis: s = !0 } = d(e, t),
+                    let { x: n, y: r, placement: i, rects: a, middlewareData: o } = t,
+                        { offset: u = 0, mainAxis: s = !0, crossAxis: l = !0 } = d(e, t),
                         c = { x: n, y: r },
-                        f = g(a),
-                        p = y(f),
-                        m = c[p],
+                        f = g(i),
+                        p = m(f),
+                        y = c[p],
                         v = c[f],
                         b = d(u, t),
-                        w = "number" == typeof b ? { mainAxis: b, crossAxis: 0 } : { mainAxis: 0, crossAxis: 0, ...b };
-                    if (l) {
-                        let e = "y" === p ? "height" : "width",
-                            t = o.reference[p] - o.floating[e] + w.mainAxis,
-                            n = o.reference[p] + o.reference[e] - w.mainAxis;
-                        m < t ? (m = t) : m > n && (m = n);
-                    }
+                        _ = "number" == typeof b ? { mainAxis: b, crossAxis: 0 } : { mainAxis: 0, crossAxis: 0, ...b };
                     if (s) {
-                        var _, k;
+                        let e = "y" === p ? "height" : "width",
+                            t = a.reference[p] - a.floating[e] + _.mainAxis,
+                            n = a.reference[p] + a.reference[e] - _.mainAxis;
+                        y < t ? (y = t) : y > n && (y = n);
+                    }
+                    if (l) {
+                        var w, k;
                         let e = "y" === p ? "width" : "height",
-                            t = M.has(h(a)),
+                            t = R.has(h(i)),
                             n =
-                                o.reference[f] -
-                                o.floating[e] +
-                                ((t && (null == (_ = i.offset) ? void 0 : _[f])) || 0) +
-                                (t ? 0 : w.crossAxis),
+                                a.reference[f] -
+                                a.floating[e] +
+                                ((t && (null == (w = o.offset) ? void 0 : w[f])) || 0) +
+                                (t ? 0 : _.crossAxis),
                             r =
-                                o.reference[f] +
-                                o.reference[e] +
-                                (t ? 0 : (null == (k = i.offset) ? void 0 : k[f]) || 0) -
-                                (t ? w.crossAxis : 0);
+                                a.reference[f] +
+                                a.reference[e] +
+                                (t ? 0 : (null == (k = o.offset) ? void 0 : k[f]) || 0) -
+                                (t ? _.crossAxis : 0);
                         v < n ? (v = n) : v > r && (v = r);
                     }
-                    return { [p]: m, [f]: v };
+                    return { [p]: y, [f]: v };
                 },
             }
         );
     },
     en = (e, t, n) => {
         let r = new Map(),
-            a = { platform: q, ...n },
-            o = { ...a.platform, _c: r };
+            i = { platform: H, ...n },
+            a = { ...i.platform, _c: r };
         return (async (e, t, n) => {
-            let { placement: r = "bottom", strategy: a = "absolute", middleware: o = [], platform: i } = n,
-                u = o.filter(Boolean),
-                l = await (null == i.isRTL ? void 0 : i.isRTL(t)),
-                s = await i.getElementRects({ reference: e, floating: t, strategy: a }),
-                { x: c, y: f } = T(s, r, l),
+            let { placement: r = "bottom", strategy: i = "absolute", middleware: a = [], platform: o } = n,
+                u = a.filter(Boolean),
+                s = await (null == o.isRTL ? void 0 : o.isRTL(t)),
+                l = await o.getElementRects({ reference: e, floating: t, strategy: i }),
+                { x: c, y: f } = T(l, r, s),
                 d = r,
                 h = {},
                 p = 0;
             for (let n = 0; n < u.length; n++) {
-                let { name: o, fn: y } = u[n],
+                let { name: a, fn: m } = u[n],
                     {
-                        x: m,
+                        x: y,
                         y: v,
                         data: g,
                         reset: b,
-                    } = await y({
+                    } = await m({
                         x: c,
                         y: f,
                         initialPlacement: r,
                         placement: d,
-                        strategy: a,
+                        strategy: i,
                         middlewareData: h,
-                        rects: s,
-                        platform: i,
+                        rects: l,
+                        platform: o,
                         elements: { reference: e, floating: t },
                     });
-                ((c = null != m ? m : c),
+                ((c = null != y ? y : c),
                     (f = null != v ? v : f),
-                    (h = { ...h, [o]: { ...h[o], ...g } }),
+                    (h = { ...h, [a]: { ...h[a], ...g } }),
                     b &&
                         p <= 50 &&
                         (p++,
                         "object" == typeof b &&
                             (b.placement && (d = b.placement),
                             b.rects &&
-                                (s =
+                                (l =
                                     !0 === b.rects
-                                        ? await i.getElementRects({ reference: e, floating: t, strategy: a })
+                                        ? await o.getElementRects({ reference: e, floating: t, strategy: i })
                                         : b.rects),
-                            ({ x: c, y: f } = T(s, d, l))),
+                            ({ x: c, y: f } = T(l, d, s))),
                         (n = -1)));
             }
-            return { x: c, y: f, placement: d, strategy: a, middlewareData: h };
-        })(e, t, { ...a, platform: o });
+            return { x: c, y: f, placement: d, strategy: i, middlewareData: h };
+        })(e, t, { ...i, platform: a });
     };

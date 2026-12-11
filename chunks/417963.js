@@ -17,7 +17,7 @@ t.useSyncExternalStoreWithSelector = function (e, t, r, n, i) {
         var f = { hasValue: !1, value: null };
         d.current = f;
     } else f = d.current;
-    var p = o(
+    var h = o(
         e,
         (d = u(
             function () {
@@ -55,11 +55,11 @@ t.useSyncExternalStoreWithSelector = function (e, t, r, n, i) {
     return (
         l(
             function () {
-                ((f.hasValue = !0), (f.value = p));
+                ((f.hasValue = !0), (f.value = h));
             },
-            [p],
+            [h],
         ),
-        c(p),
-        p
+        c(h),
+        h
     );
 };

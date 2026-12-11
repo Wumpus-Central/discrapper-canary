@@ -1,26 +1,26 @@
-l.d(t, { A: () => u });
-var n = l(477900),
-    r = l(582128),
-    i = l(826059),
-    s = l(9578),
-    a = l(380610),
-    d = l(355435),
-    o = l(889558);
+n.d(t, { A: () => u });
+var i = n(477900),
+    r = n(582128),
+    a = n(826059),
+    s = n(9578),
+    l = n(380610),
+    o = n(355435),
+    d = n(889558);
 function c(e) {
-    return null != e.target && (0, o.m)(e.target, null != e.title && "" !== e.title ? e.title : (0, i.$)(e.content));
+    return null != e.target && (0, d.m)(e.target, null != e.title && "" !== e.title ? e.title : (0, a.$)(e.content));
 }
 function u(e) {
     return {
-        react(t, l, u) {
-            if (e.enableBuildOverrides && (0, a.vS)(t.target))
-                return (0, n.jsx)(r.Fragment, { children: (0, n.jsx)(d.default, { url: t.target }, t.target) }, u.key);
-            let m = l(t.content, u),
-                h = "string" == typeof t.title && 0 !== t.title.length ? t.title : (0, i.$)(t.content),
-                g = e?.mustConfirmExternalLink
+        react(t, n, u) {
+            if (e.enableBuildOverrides && (0, l.vS)(t.target))
+                return (0, i.jsx)(r.Fragment, { children: (0, i.jsx)(o.default, { url: t.target }, t.target) }, u.key);
+            let _ = n(t.content, u),
+                E = "string" == typeof t.title && 0 !== t.title.length ? t.title : (0, a.$)(t.content),
+                A = e?.mustConfirmExternalLink
                     ? (e) => (
                           e?.stopPropagation(),
                           e?.preventDefault(),
-                          (0, o.h)({
+                          (0, d.h)({
                               href: t.target,
                               shouldConfirm: !0,
                               messageId: u.messageId,
@@ -33,23 +33,23 @@ function u(e) {
                 let e = `
 
 (${t.target})`;
-                (h.length + e.length > 1024 && ((e = "..." + e), (h = (h = h.substr(0, 1024 - e.length)).trimEnd())),
-                    (h += e));
+                (E.length + e.length > 1024 && ((e = "..." + e), (E = (E = E.substr(0, 1024 - e.length)).trimEnd())),
+                    (E += e));
             }
             return u.noStyleAndInteraction
-                ? (0, n.jsx)("span", { title: h, children: m }, u.key)
-                : (0, n.jsx)(
+                ? (0, i.jsx)("span", { title: E, children: _ }, u.key)
+                : (0, i.jsx)(
                       s.A,
                       {
-                          title: h,
+                          title: E,
                           href: t.target,
                           trusted: function () {
                               return c(t);
                           },
-                          onClick: g,
+                          onClick: A,
                           messageId: u.messageId,
                           channelId: u.channelId,
-                          children: m,
+                          children: _,
                       },
                       u.key,
                   );

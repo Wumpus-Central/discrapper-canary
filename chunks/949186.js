@@ -1,10 +1,10 @@
 var r = n(410323),
-    a = Error,
-    o = r("".replace),
-    i = String(new a("zxcasd").stack),
+    i = Error,
+    a = r("".replace),
+    o = String(new i("zxcasd").stack),
     u = /\n\s*at [^:]*:[^\n]*/,
-    l = u.test(i);
+    s = u.test(o);
 e.exports = function (e, t) {
-    if (l && "string" == typeof e && !a.prepareStackTrace) for (; t--;) e = o(e, u, "");
+    if (s && "string" == typeof e && !i.prepareStackTrace) for (; t--;) e = a(e, u, "");
     return e;
 };

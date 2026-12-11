@@ -67,10 +67,10 @@ function R() {
                 [T.U7.VIDEO_STREAM_ENDED]: 0,
             })));
 }
-function L() {
+function y() {
     return !0;
 }
-function y(e) {
+function L(e) {
     var t;
     return e instanceof A.A
         ? e
@@ -127,7 +127,7 @@ class v extends a.Ay.PersistedStore {
                     userDiscountOffers: Object.fromEntries(
                         Object.entries(e.userDiscountOffers).map((e) => {
                             let [t, n] = e;
-                            return [t, y(n)];
+                            return [t, L(n)];
                         }),
                     ),
                 };
@@ -176,14 +176,14 @@ class v extends a.Ay.PersistedStore {
                       userDiscountOffers: Object.fromEntries(
                           Object.entries(e.userDiscountOffers ?? {}).map((e) => {
                               let [t, n] = e;
-                              return [t, y(n)];
+                              return [t, L(n)];
                           }),
                       ),
                       availableNudge: null,
                   }
                 : N),
             this.waitFor(o.Bt, I.A, d.A, m.A, h.default),
-            this.syncWith([h.default, o.Bt], L),
+            this.syncWith([h.default, o.Bt], y),
             this.syncWith([m.A], b),
             this.syncWith([d.A], D));
     }

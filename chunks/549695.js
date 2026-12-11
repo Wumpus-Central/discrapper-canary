@@ -29,8 +29,8 @@ var m = n(613412),
     j = n(139286),
     _ = n(520117),
     R = n(915089),
-    P = n(724511),
-    O = n(850992),
+    O = n(724511),
+    P = n(850992),
     w = n(887695),
     L = n(435558),
     D = n(962125),
@@ -224,8 +224,8 @@ function K(e) {
             listPadding: j,
             gridNavigatorId: _,
             gridNotice: R,
-            renderListHeader: P,
-            listHeaderHeight: O,
+            renderListHeader: O,
+            listHeaderHeight: P,
             renderHeader: L,
             renderUpsell: D,
             expressionsListRef: M,
@@ -295,7 +295,7 @@ function K(e) {
             V.current?.focus();
         }, []));
     let ea = i.useCallback(() => V.current?.focus(), []),
-        eo = P?.({ focusSearchBar: ea }),
+        eo = O?.({ focusSearchBar: ea }),
         eu = (0, l.jsxs)(l.Fragment, {
             children: [
                 (0, l.jsx)(B.A, {
@@ -346,7 +346,7 @@ function K(e) {
                                             sectionFooterHeight: v,
                                             renderUpsell: D,
                                             listHeader: eo,
-                                            listHeaderHeight: O,
+                                            listHeaderHeight: P,
                                             onScroll: u,
                                         })
                                       : null,
@@ -459,8 +459,8 @@ let eR = i.memo(function (e) {
                   }),
               });
     }),
-    eP = "ArrowLeft",
-    eO = "ArrowRight";
+    eO = "ArrowLeft",
+    eP = "ArrowRight";
 var ew = n(130496),
     eL = n(768755);
 function eD(e) {
@@ -531,8 +531,8 @@ function eD(e) {
               className: s()(eL.Dk, { [eL.$j]: 1 === a, [eL.FC]: -1 === a }),
               onKeyDown: function (e) {
                   g &&
-                      (e.key === eP || e.key === eO) &&
-                      (e.preventDefault(), e.stopPropagation(), v(e.key === (m ? eO : eP) ? -1 : 1));
+                      (e.key === eO || e.key === eP) &&
+                      (e.preventDefault(), e.stopPropagation(), v(e.key === (m ? eP : eO) ? -1 : 1));
               },
               children: [
                   (0, l.jsx)("div", {
@@ -752,7 +752,7 @@ function e3(e) {
                 null != t.emojiId || null != t.emojiName
                     ? (0, l.jsx)(ev.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: e8.Zg })
                     : (0, l.jsx)(eH.ImageIcon, { size: "md", color: "currentColor", className: e8.Zg }),
-            graphicSecondary: null != a ? (0, l.jsx)(P.A, { guild: a, shouldAnimate: !o && u }) : null,
+            graphicSecondary: null != a ? (0, l.jsx)(O.A, { guild: a, shouldAnimate: !o && u }) : null,
             titlePrimary: (0, el._9)(t),
             titleSecondary: a?.name,
             isFavorite: s,
@@ -848,7 +848,7 @@ function ti(e) {
                                                 className: tn.nr,
                                             });
                                         case er.Cx.GUILD:
-                                            return (0, l.jsx)(P.A, { guild: t.guild, height: 16, width: 16 });
+                                            return (0, l.jsx)(O.A, { guild: t.guild, height: 16, width: 16 });
                                         case er.Cx.DEFAULTS:
                                             return (0, l.jsx)(S.ClydeIcon, {
                                                 size: "custom",
@@ -958,7 +958,7 @@ function to(e) {
             opensAtNitroSoundsSection: T = !1,
             canShowNitroSoundsCarousel: _ = !1,
         } = e,
-        { analyticsLocations: P } = (0, c.Ay)(u.A.PREMIUM_UPSELL),
+        { analyticsLocations: O } = (0, c.Ay)(u.A.PREMIUM_UPSELL),
         [w, L] = i.useState(null),
         D = (0, R.GV)(),
         U = !I && null == h,
@@ -1011,15 +1011,15 @@ function to(e) {
         ek = eN.size > 0,
         [eT, e_] = i.useState([]),
         eR = i.useMemo(() => (W ? eT : eT.filter((e) => !(0, el.LS)(e))), [eT, W]),
-        eP = (0, eu.Ip)(eC, eR, ep),
-        eO = (0, d.RQ)((e) => e.isNitroLockedSectionVisible),
-        ew = i.useMemo(() => eP.filter((e) => e.items.length > 0), [eP]),
+        eO = (0, eu.Ip)(eC, eR, ep),
+        eP = (0, d.RQ)((e) => e.isNitroLockedSectionVisible),
+        ew = i.useMemo(() => eO.filter((e) => e.items.length > 0), [eO]),
         eL = ew.findIndex((e) => {
             let { categoryInfo: t } = e;
             return t.type === er.Cx.NITRO_PREMIUM;
         }),
         [eD, eM] = i.useState(T);
-    eD && !eA && "" === ep && (eM(!1), eL >= 0 && O.LW.setActiveCategoryIndex(eL));
+    eD && !eA && "" === ep && (eM(!1), eL >= 0 && P.LW.setActiveCategoryIndex(eL));
     let eU = i.useMemo(
             () => ew.findLastIndex((e) => !!(0, M.Em)(e.categoryInfo) && e.categoryInfo.isNitroLocked),
             [ew],
@@ -1037,7 +1037,7 @@ function to(e) {
             [ez],
         ),
         eZ = i.useRef(null),
-        eX = (0, H.A)({ expressionsListRef: eZ, store: O.LW, getScrollOffsetForCategory: ta }),
+        eX = (0, H.A)({ expressionsListRef: eZ, store: P.LW, getScrollOffsetForCategory: ta }),
         eY = i.useCallback(() => {
             let e = eC.filter((e) => {
                     let { items: t } = e;
@@ -1243,20 +1243,20 @@ function to(e) {
         }, []);
     i.useEffect(() => {
         eK &&
-            eO &&
+            eP &&
             en.default.track(e5.HAw.PREMIUM_UPSELL_VIEWED, {
                 type: tt.e.SOUNDBOARD_PICKER_FLOATING_UPSELL,
                 location: G,
-                location_stack: P,
+                location_stack: O,
                 sku_id: M.Ay.getSkuIdForPremiumType(tt.PremiumTypes.TIER_2),
                 voice_guild_id: J.A.getGuildId() ?? null,
             });
-    }, [G, P, eK, eO]);
+    }, [G, O, eK, eP]);
     let tS = i.useCallback(
             () =>
                 eK
                     ? (0, l.jsx)(Q.d, {
-                          showUpsell: eO,
+                          showUpsell: eP,
                           text: tl(),
                           button: tx(),
                           buttonAnalyticsObject: { section: e5.JJy.SOUND_PICKER_FLOATING_UPSELL },
@@ -1268,7 +1268,7 @@ function to(e) {
                           }),
                       })
                     : null,
-            [tl, tx, eK, eO],
+            [tl, tx, eK, eP],
         ),
         tE = i.useCallback(
             (e) =>
@@ -1304,7 +1304,7 @@ function to(e) {
                                 type: tt.e.SOUND_PICKER_SOUND_CLICKED,
                                 is_external: !0,
                                 location: { ...G, object: e5.ZSU.SOUNDBOARD_SOUND },
-                                location_stack: P,
+                                location_stack: O,
                                 sku_id: M.Ay.getSkuIdForPremiumType(tt.PremiumTypes.TIER_2),
                                 voice_guild_id: J.A.getGuildId(),
                             },
@@ -1316,7 +1316,7 @@ function to(e) {
                       categories: ew,
                       collapsedCategories: ez,
                       containerWidth: a,
-                      store: O.LW,
+                      store: P.LW,
                       onSelectItem: et,
                       onSearchExpressions: tf,
                       hasSearchResults: eR.length > 0,
@@ -1368,7 +1368,7 @@ function tc(e) {
         } = e,
         { fetching: j, maybeFetchData: _ } = (0, f.A)(),
         { analyticsLocations: R } = (0, c.Ay)(u.A.SOUNDBOARD_POPOUT),
-        P = A ? void 0 : { height: 520 };
+        O = A ? void 0 : { height: 520 };
     return (
         i.useEffect(() => {
             _();
@@ -1379,7 +1379,7 @@ function tc(e) {
         (0, l.jsx)(c.f5, {
             value: R,
             children: (0, l.jsxs)(a.l, {
-                style: P,
+                style: O,
                 className: s()(tu.Nz, { [tu.Bg]: j, [tu.yV]: A }),
                 children: [
                     N && null != t && n?.id != null ? (0, l.jsx)(h.A, { guildId: t, channelId: n.id }) : null,

@@ -1,35 +1,35 @@
 var r = n(79011),
-    a = n(629638),
-    o = n(327073),
-    i = n(735700),
+    i = n(629638),
+    a = n(327073),
+    o = n(735700),
     u = n(528674),
-    l = n(484847),
-    s = n(273590),
+    s = n(484847),
+    l = n(273590),
     c = "[object Map]",
     f = "[object Promise]",
     d = "[object Set]",
     h = "[object WeakMap]",
     p = "[object DataView]",
-    y = s(r),
-    m = s(a),
-    v = s(o),
-    g = s(i),
-    b = s(u),
-    w = l;
-(((r && w(new r(new ArrayBuffer(1))) != p) ||
-    (a && w(new a()) != c) ||
-    (o && w(o.resolve()) != f) ||
-    (i && w(new i()) != d) ||
-    (u && w(new u()) != h)) &&
-    (w = function (e) {
-        var t = l(e),
+    m = l(r),
+    y = l(i),
+    v = l(a),
+    g = l(o),
+    b = l(u),
+    _ = s;
+(((r && _(new r(new ArrayBuffer(1))) != p) ||
+    (i && _(new i()) != c) ||
+    (a && _(a.resolve()) != f) ||
+    (o && _(new o()) != d) ||
+    (u && _(new u()) != h)) &&
+    (_ = function (e) {
+        var t = s(e),
             n = "[object Object]" == t ? e.constructor : void 0,
-            r = n ? s(n) : "";
+            r = n ? l(n) : "";
         if (r)
             switch (r) {
-                case y:
-                    return p;
                 case m:
+                    return p;
+                case y:
                     return c;
                 case v:
                     return f;
@@ -40,4 +40,4 @@ var r = n(79011),
             }
         return t;
     }),
-    (e.exports = w));
+    (e.exports = _));

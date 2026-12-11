@@ -1,10 +1,10 @@
 var r = n(219439),
-    a = n(473951);
+    i = n(473951);
 e.exports = function (e) {
-    for (var t = a(e), n = t.length; n--;) {
-        var o = t[n],
-            i = e[o];
-        t[n] = [o, i, r(i)];
+    for (var t = i(e), n = t.length; n--;) {
+        var a = t[n],
+            o = e[a];
+        t[n] = [a, o, r(o)];
     }
     return t;
 };

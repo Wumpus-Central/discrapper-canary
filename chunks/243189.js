@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     Vs: "tile_wDp5Lr",
     iH: "tileFrame_wDp5Lr",
     om: "tileFrameGrid_wDp5Lr",

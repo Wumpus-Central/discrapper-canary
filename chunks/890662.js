@@ -255,8 +255,8 @@ let B = BigInt(0),
     X = BigInt(0x80000000),
     q = BigInt(0x100000000),
     Q = BigInt(0x10000000000),
-    J = BigInt(0x1000000000000),
-    Z = BigInt("72057594037927936"),
+    Z = BigInt(0x1000000000000),
+    J = BigInt("72057594037927936"),
     ee = BigInt("18446744073709551615"),
     et = BigInt("18446744073709551616"),
     en = BigInt("340282366920938463463374607431768211455"),
@@ -514,11 +514,11 @@ let el = new (class {
                                         : r < z
                                           ? 5
                                           : 4
-                                    : r < J
+                                    : r < Z
                                       ? r < Q
                                           ? 3
                                           : 2
-                                      : +(r < Z));
+                                      : +(r < J));
                         (this._expand(a + 6),
                             a < 256
                                 ? ((this._u[this._i] = 110),
@@ -1882,8 +1882,8 @@ class eQ extends e$.EventEmitter {
         this.send(eq.REMOTE_COMMAND, { target_session_id: e, payload: t });
     }
 }
-var eJ = n(33282),
-    eZ = n(751124),
+var eZ = n(33282),
+    eJ = n(751124),
     e0 = n(852015),
     e1 = n(144367),
     e2 = n(428420),
@@ -2199,7 +2199,7 @@ class tA extends eQ {
         var e, t, n;
         let i, r;
         if (!this.willReconnect()) return void tr.verbose("Skipping _connect because willReconnect is false");
-        if (eJ.j()) return void tr.info("Skipping _connect because socket is paused");
+        if (eZ.j()) return void tr.info("Skipping _connect because socket is paused");
         ((this.connectionState = D.A.CONNECTING), (this.nextReconnectIsImmediate = !1));
         let a = this.compressionHandler.getAlgorithm(),
             s = ta.getName(),
@@ -2262,7 +2262,7 @@ class tA extends eQ {
                             (_ = o.state.clientState));
                     }
                 }
-                (null == t && ((t = (0, eZ.A)(n)).binaryType = "arraybuffer"),
+                (null == t && ((t = (0, eJ.A)(n)).binaryType = "arraybuffer"),
                     i(t),
                     d && r(c, _),
                     null != u && u.forEach(a),

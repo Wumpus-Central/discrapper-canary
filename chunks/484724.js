@@ -12,8 +12,8 @@ var i = n(477900),
     g = n(696451),
     p = n(71393),
     A = n(287809),
-    x = n(285059),
-    f = n(698441),
+    f = n(285059),
+    x = n(698441),
     I = n(496092),
     E = n(955817),
     v = n(444092),
@@ -35,9 +35,9 @@ n.d(
                     channel: R,
                     isMember: L,
                 } = (0, s.cf)(
-                    [f.Ay, p.A, h.A, g.Ay, A.default],
+                    [x.Ay, p.A, h.A, g.Ay, A.default],
                     () => {
-                        let e = f.Ay.getGuildScheduledEvent(N) ?? void 0,
+                        let e = x.Ay.getGuildScheduledEvent(N) ?? void 0,
                             t = p.A.getGuild(n),
                             i = h.A.getChannel(e?.channel_id);
                         return {
@@ -65,8 +65,8 @@ n.d(
                             }
                         );
                     }
-                    (x.A.getGuildEventUserCountsForEmbed(n, N, null != y ? [y] : []),
-                        x.A.getGuildEventsForCurrentUser(n));
+                    (f.A.getGuildEventUserCountsForEmbed(n, N, null != y ? [y] : []),
+                        f.A.getGuildEventsForCurrentUser(n));
                 }
             }, [N, n, S?.id, b, y]),
             b)

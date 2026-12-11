@@ -47,23 +47,23 @@ var n = r(589841),
         var d = -1,
             f = t.charset;
         if (t.charsetSentinel)
-            for (p = 0; p < c.length; ++p)
-                0 === c[p].indexOf("utf8=") &&
-                    ("utf8=%E2%9C%93" === c[p] ? (f = "utf-8") : "utf8=%26%2310003%3B" === c[p] && (f = "iso-8859-1"),
-                    (d = p),
-                    (p = c.length));
-        for (p = 0; p < c.length; ++p)
-            if (p !== d) {
-                var p,
-                    h,
+            for (h = 0; h < c.length; ++h)
+                0 === c[h].indexOf("utf8=") &&
+                    ("utf8=%E2%9C%93" === c[h] ? (f = "utf-8") : "utf8=%26%2310003%3B" === c[h] && (f = "iso-8859-1"),
+                    (d = h),
+                    (h = c.length));
+        for (h = 0; h < c.length; ++h)
+            if (h !== d) {
+                var h,
+                    p,
                     m,
-                    g = c[p],
+                    g = c[h],
                     y = g.indexOf("]="),
                     v = -1 === y ? g.indexOf("=") : y + 1;
                 (-1 === v
-                    ? ((h = t.decoder(g, o.decoder, f, "key")), (m = t.strictNullHandling ? null : ""))
-                    : ((h = t.decoder(g.slice(0, v), o.decoder, f, "key")),
-                      (m = n.maybeMap(s(g.slice(v + 1), t, a(r[h]) ? r[h].length : 0), function (e) {
+                    ? ((p = t.decoder(g, o.decoder, f, "key")), (m = t.strictNullHandling ? null : ""))
+                    : ((p = t.decoder(g.slice(0, v), o.decoder, f, "key")),
+                      (m = n.maybeMap(s(g.slice(v + 1), t, a(r[p]) ? r[p].length : 0), function (e) {
                           return t.decoder(e, o.decoder, f, "value");
                       }))),
                     m &&
@@ -73,10 +73,10 @@ var n = r(589841),
                             return String.fromCharCode(parseInt(t, 10));
                         })),
                     g.indexOf("[]=") > -1 && (m = a(m) ? [m] : m));
-                var b = i.call(r, h);
+                var b = i.call(r, p);
                 b && "combine" === t.duplicates
-                    ? (r[h] = n.combine(r[h], m))
-                    : (b && "last" !== t.duplicates) || (r[h] = m);
+                    ? (r[p] = n.combine(r[p], m))
+                    : (b && "last" !== t.duplicates) || (r[p] = m);
             }
         return r;
     },
@@ -94,12 +94,12 @@ var n = r(589841),
             else {
                 c = r.plainObjects ? { __proto__: null } : {};
                 var f = "[" === d.charAt(0) && "]" === d.charAt(d.length - 1) ? d.slice(1, -1) : d,
-                    p = r.decodeDotInKeys ? f.replace(/%2E/g, ".") : f,
-                    h = parseInt(p, 10);
-                r.parseArrays || "" !== p
-                    ? !isNaN(h) && d !== p && String(h) === p && h >= 0 && r.parseArrays && h <= r.arrayLimit
-                        ? ((c = [])[h] = l)
-                        : "__proto__" !== p && (c[p] = l)
+                    h = r.decodeDotInKeys ? f.replace(/%2E/g, ".") : f,
+                    p = parseInt(h, 10);
+                r.parseArrays || "" !== h
+                    ? !isNaN(p) && d !== h && String(p) === h && p >= 0 && r.parseArrays && p <= r.arrayLimit
+                        ? ((c = [])[p] = l)
+                        : "__proto__" !== h && (c[h] = l)
                     : (c = { 0: l });
             }
             l = c;

@@ -13,8 +13,8 @@ var i,
     g = n(43990),
     p = n(775602),
     A = n(823545),
-    x = n(354287),
-    f = n(878369),
+    f = n(354287),
+    x = n(878369),
     I = n(838541),
     E = n(201281),
     v = (((i = {})[(i.BOT = 0)] = "BOT"), (i[(i.ACTIVITY = 1)] = "ACTIVITY"), i);
@@ -45,11 +45,11 @@ n.d(
                 onClickContent: S,
                 onClickBanner: k,
             } = e;
-            T = (0, f.Q)(T);
+            T = (0, x.Q)(T);
             let { primaryColor: R, secondaryColor: L } = (0, A.A)(N ?? c),
                 M = `linear-gradient(45deg, ${R}, ${L})`,
                 P = (0, d.bG)([p.Ay], () => p.Ay.useReducedMotion),
-                O = (0, x.DC)(T),
+                O = (0, f.DC)(T),
                 D = null != c && !_,
                 G = null != v && !1 === P && !_,
                 U = D || G,
@@ -64,10 +64,10 @@ n.d(
                     if (null != S)
                         return (e) => {
                             (S(e),
-                                (0, x.gx)({
+                                (0, f.gx)({
                                     applicationId: T.id,
                                     linkType: T.linkType,
-                                    area: x.kY.CONTENT,
+                                    area: f.kY.CONTENT,
                                     referrerId: T.referrerId,
                                     customId: T.activityCustomId,
                                     isDeadEnd: T.isDeadEnd,
@@ -76,14 +76,14 @@ n.d(
                                 }));
                         };
                 }, [S, T]),
-                Y = s.useMemo(() => {
+                z = s.useMemo(() => {
                     if (null != k)
                         return (e) => {
                             (k(e),
-                                (0, x.gx)({
+                                (0, f.gx)({
                                     applicationId: T.id,
                                     linkType: T.linkType,
-                                    area: x.kY.BANNER,
+                                    area: f.kY.BANNER,
                                     referrerId: T.referrerId,
                                     customId: T.activityCustomId,
                                     isDeadEnd: T.isDeadEnd,
@@ -99,7 +99,7 @@ n.d(
                 children: [
                     U &&
                         (0, l.jsxs)(C, {
-                            onClick: Y,
+                            onClick: z,
                             className: a()(E.cy, w, { [E.wk]: G }),
                             children: [
                                 G &&
@@ -175,7 +175,7 @@ n.d(
                                                         isDeadEnd: c,
                                                         iconButton: p,
                                                         buttonRef: A,
-                                                        variant: f,
+                                                        variant: x,
                                                     } = e,
                                                     I = 0 === t;
                                                 return p
@@ -193,7 +193,7 @@ n.d(
                                                                   buttonRef: A,
                                                                   onClick: (e) => {
                                                                       (s(e),
-                                                                          (0, x.gx)({
+                                                                          (0, f.gx)({
                                                                               applicationId: T.id,
                                                                               linkType: T.linkType,
                                                                               area: d,
@@ -215,7 +215,7 @@ n.d(
                                                               children: [
                                                                   (0, l.jsx)(g.$, {
                                                                       variant:
-                                                                          f ??
+                                                                          x ??
                                                                           (I ? "overlay-primary" : "overlay-secondary"),
                                                                       disabled: r || null != a,
                                                                       loading: o,
@@ -224,7 +224,7 @@ n.d(
                                                                       buttonRef: A,
                                                                       onClick: (e) => {
                                                                           (s(e),
-                                                                              (0, x.gx)({
+                                                                              (0, f.gx)({
                                                                                   applicationId: T.id,
                                                                                   linkType: T.linkType,
                                                                                   area: d,

@@ -1,7 +1,7 @@
-var l,
-    o =
-        (((l = {}).PROFILE_EFFECT = "profile_effect"),
-        (l.AVATAR_DECORATION = "avatar_decoration"),
-        (l.PROFILE_FRAME = "profile_frame"),
-        l);
-t.d(r, {}, { J: o });
+var i,
+    r =
+        (((i = {}).PROFILE_EFFECT = "profile_effect"),
+        (i.AVATAR_DECORATION = "avatar_decoration"),
+        (i.PROFILE_FRAME = "profile_frame"),
+        i);
+n.d(t, {}, { J: r });

@@ -1,16 +1,16 @@
 var r = n(145126),
-    a = n(121083),
-    o = n(193471),
-    i = n(325198),
+    i = n(121083),
+    a = n(193471),
+    o = n(325198),
     u = n(975162),
-    l = n(819010);
-function s(e) {
+    s = n(819010);
+function l(e) {
     var t = (this.__data__ = new r(e));
     this.size = t.size;
 }
-((s.prototype.clear = a),
-    (s.prototype.delete = o),
-    (s.prototype.get = i),
-    (s.prototype.has = u),
-    (s.prototype.set = l),
-    (e.exports = s));
+((l.prototype.clear = i),
+    (l.prototype.delete = a),
+    (l.prototype.get = o),
+    (l.prototype.has = u),
+    (l.prototype.set = s),
+    (e.exports = l));

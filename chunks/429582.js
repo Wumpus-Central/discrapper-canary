@@ -73,11 +73,11 @@ let j = null,
     X = `[${z}]`.repeat(4),
     q = ["x", "y", "width", "height", "top-left", "top-right", "bottom-right", "bottom-left"],
     Q = ["color", "image", "size", "position", "repeat", ...q];
-function J(e, t) {
+function Z(e, t) {
     let n = `var(--native-frame-view-hole-${e})`;
     return `radial-gradient(circle at ${t}, transparent calc(${n} - 1px), #000 ${n})`;
 }
-function Z(e, t, n) {
+function J(e, t, n) {
     return `calc(var(--native-frame-view-hole-${e}) + var(--native-frame-view-hole-${t}) - var(--native-frame-view-hole-${n}))`;
 }
 let ee = `
@@ -99,10 +99,10 @@ ${Q.map((e) => `@property --native-frame-view-hole-${e} { syntax: '*'; inherits:
   background-position: var(--native-frame-view-hole-position);
   background-repeat: var(--native-frame-view-hole-repeat);
   mask-image:
-    ${J("top-left", "100% 100%")},
-    ${J("top-right", "0 100%")},
-    ${J("bottom-right", "0 0")},
-    ${J("bottom-left", "100% 0")},
+    ${Z("top-left", "100% 100%")},
+    ${Z("top-right", "0 100%")},
+    ${Z("bottom-right", "0 0")},
+    ${Z("bottom-left", "100% 0")},
     linear-gradient(#000, #000),
     linear-gradient(#000, #000);
   mask-size:
@@ -114,9 +114,9 @@ ${Q.map((e) => `@property --native-frame-view-hole-${e} { syntax: '*'; inherits:
     var(--native-frame-view-hole-width) var(--native-frame-view-hole-height);
   mask-position:
     var(--native-frame-view-hole-x) var(--native-frame-view-hole-y),
-    ${Z("x", "width", "top-right")} var(--native-frame-view-hole-y),
-    ${Z("x", "width", "bottom-right")} ${Z("y", "height", "bottom-right")},
-    var(--native-frame-view-hole-x) ${Z("y", "height", "bottom-left")},
+    ${J("x", "width", "top-right")} var(--native-frame-view-hole-y),
+    ${J("x", "width", "bottom-right")} ${J("y", "height", "bottom-right")},
+    var(--native-frame-view-hole-x) ${J("y", "height", "bottom-left")},
     0 0,
     var(--native-frame-view-hole-x) var(--native-frame-view-hole-y);
   mask-repeat: no-repeat;
@@ -793,7 +793,7 @@ function eQ() {
     }
     return o;
 }
-function eJ(e) {
+function eZ(e) {
     if (null != ev) {
         let t = 200,
             n = !1;
@@ -870,7 +870,7 @@ function eJ(e) {
         e.some((e) => "attributes" === e.type) && ez();
     }
 }
-function eZ() {
+function eJ() {
     if (null == M) return;
     let e = new Set();
     for (let t of l.values()) for (let n = t.iframe; null != n; n = n.parentElement) e.add(n);
@@ -1305,7 +1305,7 @@ n.d(
                     eM === t && (eM = null),
                     eU === t && (eU = null),
                     M?.visibility?.unobserve(e),
-                    eZ(),
+                    eJ(),
                     f?.abort(),
                     m.abort(),
                     j === t && ((j = null), document.hasFocus() || (0, a.XC)(window, !1)),
@@ -1364,7 +1364,7 @@ n.d(
                         r = { capture: !0, passive: !0, signal: t };
                     for (let n of ((M = {
                         controller: e,
-                        mutations: new MutationObserver(eJ),
+                        mutations: new MutationObserver(eZ),
                         ancestors: "u" > typeof ResizeObserver ? new ResizeObserver(eK) : null,
                         containers: "u" > typeof ResizeObserver ? new ResizeObserver(ez) : null,
                         visibility:
@@ -1458,7 +1458,7 @@ n.d(
                     );
                 })(),
                 M?.visibility?.observe(e),
-                eZ(),
+                eJ(),
                 c.create(t, n).then(
                     (e) => {
                         l.get(t) === I &&

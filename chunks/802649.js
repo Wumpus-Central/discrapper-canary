@@ -15,8 +15,8 @@ function c(e) {
         c = (0, o.useRef)(null),
         d = (0, a.Cc)(t),
         f = (0, o.useRef)(null),
-        p = u.get(f);
-    if ((n && p !== d && (null != p && n.unregister(f), n.register(f, d, f), u.set(f, d)), s)) {
+        h = u.get(f);
+    if ((n && h !== d && (null != h && n.unregister(f), n.register(f, d, f), u.set(f, d)), s)) {
         let e = l.get(d);
         e && !e.includes(c) ? e.push(c) : l.set(d, [c]);
     }

@@ -59,8 +59,8 @@ var T = n(612200),
     X = n(576705),
     q = n(994500),
     Q = n(967198),
-    J = n(287809),
-    Z = n(129230),
+    Z = n(287809),
+    J = n(129230),
     ee = n(927813),
     et = n(4274),
     en = n(499785),
@@ -105,7 +105,7 @@ function ef(e, t) {
     let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [];
     j.A.addConditionalChangeListener(() => {
         let r = j.A.getChannel(e),
-            a = J.default.getCurrentUser();
+            a = Z.default.getCurrentUser();
         return (
             null == r ||
             null == a ||
@@ -189,7 +189,7 @@ function ef(e, t) {
                                                             commandOrigin: C.iw.CHAT,
                                                         })));
                                             };
-                                        !_ && (0, b.V)(t, [K.A, J.default, Y.Ay]) ? (0, L.Ze)(t, l) : l();
+                                        !_ && (0, b.V)(t, [K.A, Z.default, Y.Ay]) ? (0, L.Ze)(t, l) : l();
                                     });
                                 })
                               : (0, m.AX)(h) &&
@@ -242,7 +242,7 @@ function eI(e, t) {
         stream_key: o,
         number_of_users_in_channel: d,
     } = e;
-    Z.default.track(es.HAw.INVITE_EMBED_ACTIONED, {
+    J.default.track(es.HAw.INVITE_EMBED_ACTIONED, {
         action: i,
         invite_code: n.code,
         invite_type: n.type?.toString(),
@@ -256,7 +256,7 @@ function eI(e, t) {
     });
 }
 function ep(e, t, n) {
-    Z.default.track(es.HAw.INVITE_SERVER_CLICKED, { guild_id: e, action: t, location_stack: n ?? null });
+    J.default.track(es.HAw.INVITE_SERVER_CLICKED, { guild_id: e, action: t, location_stack: n ?? null });
 }
 let em = {
     resolveInvite: function e(t, n, i) {
@@ -406,7 +406,7 @@ let em = {
         }
         let { invite_instance_id: S, ...C } = c,
             R = ((t = s), { ...C, invite_guild_scheduled_event_id: t }),
-            y = J.default.getCurrentUser();
+            y = Z.default.getCurrentUser();
         return y?.hasFlag(es.nhx.QUARANTINED)
             ? ((0, x.default)(), Promise.reject(new eE()))
             : (h.h.dispatch({ type: "INVITE_ACCEPT", code: o }),
@@ -538,7 +538,7 @@ let em = {
                 didRegister: a?.didRegister === !0 ? "true" : void 0,
                 iosFallbackLink: `https://discord.com/api/download/mobile?invite_code=${d}`,
             })),
-                Z.default.track(es.HAw.DEEP_LINK_CLICKED, {
+                J.default.track(es.HAw.DEEP_LINK_CLICKED, {
                     fingerprint: (0, _.v)(n),
                     attempt_id: t,
                     source: eu,

@@ -1,36 +1,36 @@
-var l = n(582128),
-    i = n(855986),
+var i = n(582128),
+    r = n(855986),
     a = n(401843),
-    r = n(384200),
-    s = n(734057),
+    s = n(384200),
+    l = n(734057),
     o = n(576705),
-    u = n(309010),
+    d = n(309010),
     c = n(818348);
 n.d(
     t,
     {},
     {
         A: function (e, t, n) {
-            let d = null == t || null == n,
-                m = (0, i.bG)([s.A], () => s.A.getChannel(t)),
-                A = (0, i.bG)([o.A], () => null != m && o.A.canBasicChannel(c.hV.CONNECT, m)),
-                p = (0, i.bG)([u.Ay], () => u.Ay.getVoiceChannelId() === t),
+            let u = null == t || null == n,
+                _ = (0, r.bG)([l.A], () => l.A.getChannel(t)),
+                E = (0, r.bG)([o.A], () => null != _ && o.A.canBasicChannel(c.hV.CONNECT, _)),
+                A = (0, r.bG)([d.Ay], () => d.Ay.getVoiceChannelId() === t),
                 {
-                    shouldFetchPreview: h,
-                    previewUrl: f,
-                    isLoading: g,
-                } = (0, i.cf)([r.A], () => ({
-                    shouldFetchPreview: !d && r.A.shouldFetchPreview(e, t, n),
-                    previewUrl: d ? null : r.A.getPreviewURL(e, t, n),
-                    isLoading: !d && r.A.getIsPreviewLoading(e, t, n),
+                    shouldFetchPreview: f,
+                    previewUrl: h,
+                    isLoading: I,
+                } = (0, r.cf)([s.A], () => ({
+                    shouldFetchPreview: !u && s.A.shouldFetchPreview(e, t, n),
+                    previewUrl: u ? null : s.A.getPreviewURL(e, t, n),
+                    isLoading: !u && s.A.getIsPreviewLoading(e, t, n),
                 })),
-                x = A || p;
-            return (l.useEffect(() => {
-                h && !d && x && (0, a.Tp)(e, t, n);
-            }, [h, t, e, n, d, x]),
-            d || !x)
+                p = E || A;
+            return (i.useEffect(() => {
+                f && !u && p && (0, a.Tp)(e, t, n);
+            }, [f, t, e, n, u, p]),
+            u || !p)
                 ? { previewUrl: void 0, isLoading: !1 }
-                : { previewUrl: f, isLoading: g };
+                : { previewUrl: h, isLoading: I };
         },
     },
 );

@@ -13,8 +13,8 @@ var l = n(477900),
     m = n(637706),
     I = n(788883),
     A = n(635995),
-    f = n(652215),
-    E = n(49999),
+    E = n(652215),
+    f = n(49999),
     N = n(146587);
 n.d(
     t,
@@ -36,8 +36,8 @@ n.d(
                     [T],
                 ),
                 S = o.useCallback(() => {
-                    (p.default.track(f.HAw.APP_NOTICE_CLOSED, { notice_type: f.kqX.PREMIUM_MARKETING_NAGBAR }),
-                        g(E.i.USER_DISMISS));
+                    (p.default.track(E.HAw.APP_NOTICE_CLOSED, { notice_type: E.kqX.PREMIUM_MARKETING_NAGBAR }),
+                        g(f.i.USER_DISMISS));
                 }, [g]),
                 y = o.useRef(null);
             if (
@@ -58,29 +58,29 @@ n.d(
                     shopCollectionId: t.shopCollectionId?.value,
                     giftModalDestination: t.giftModalDestination,
                     onClose: () => {
-                        g(E.i.TAKE_ACTION);
+                        g(f.i.TAKE_ACTION);
                     },
                 }),
                 R = (0, m.C)(t.helpArticle, ""),
-                { icon: M, iconPosition: C } = (0, b.xh)({ buttonAction: t.ctaAction }),
-                h = e.getFormatVariableValues(N.intl.currentLocale),
-                P = (0, _.d)(t.body, h);
-            if (!P.ok) return null;
-            let v = (0, _.n)(t.ctaLabel, h);
+                { icon: P, iconPosition: M } = (0, b.xh)({ buttonAction: t.ctaAction }),
+                C = e.getFormatVariableValues(N.intl.currentLocale),
+                h = (0, _.d)(t.body, C);
+            if (!h.ok) return null;
+            let v = (0, _.n)(t.ctaLabel, C);
             if (!v.ok) return null;
             let D = (0, l.jsxs)(A.T0, {
                     onClick: S,
                     children: [
                         (0, l.jsxs)(A.In, {
                             children: [
-                                P.content,
+                                h.content,
                                 null != R &&
                                     (0, l.jsxs)(l.Fragment, {
                                         children: [
                                             "\xa0",
                                             (0, l.jsx)(i.Anchor, {
                                                 href: R.url,
-                                                onClick: () => (0, u.Ux)(f.kqX.PREMIUM_MARKETING_NAGBAR, R.url),
+                                                onClick: () => (0, u.Ux)(E.kqX.PREMIUM_MARKETING_NAGBAR, R.url),
                                                 children: R.linkText,
                                             }),
                                         ],
@@ -91,13 +91,13 @@ n.d(
                             (0, l.jsx)(A.fY, {
                                 text: v.content,
                                 onClick: function () {
-                                    (p.default.track(f.HAw.APP_NOTICE_PRIMARY_CTA_OPENED, {
-                                        notice_type: f.kqX.PREMIUM_MARKETING_NAGBAR,
+                                    (p.default.track(E.HAw.APP_NOTICE_PRIMARY_CTA_OPENED, {
+                                        notice_type: E.kqX.PREMIUM_MARKETING_NAGBAR,
                                     }),
                                         O());
                                 },
-                                icon: M,
-                                iconPosition: C,
+                                icon: P,
+                                iconPosition: M,
                             }),
                     ],
                 }),
@@ -114,14 +114,14 @@ n.d(
                         dismissibleContent: r.M.PREMIUM_MARKETING_MOMENT_NAGBAR_UPSELL,
                     }),
                     (0, l.jsx)(u.qg, {
-                        noticeType: f.kqX.PREMIUM_MARKETING_NAGBAR,
+                        noticeType: E.kqX.PREMIUM_MARKETING_NAGBAR,
                         variant: "promotion",
                         type: "nitro",
-                        message: P.content,
+                        message: h.content,
                         link: L,
                         primaryAction:
-                            "" !== v.content ? { text: v.content, icon: M ?? d.NitroWheelIcon, onClick: O } : void 0,
-                        onDismiss: () => g(E.i.USER_DISMISS),
+                            "" !== v.content ? { text: v.content, icon: P ?? d.NitroWheelIcon, onClick: O } : void 0,
+                        onDismiss: () => g(f.i.USER_DISMISS),
                         legacy: D,
                     }),
                 ],

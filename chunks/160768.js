@@ -1,20 +1,20 @@
-var r = i(272984),
-    e = i(146587);
-i.d(
-    n,
+var i = n(272984),
+    r = n(146587);
+n.d(
+    t,
     {},
     {
-        A: function (t, n) {
-            switch (n) {
-                case r.Qp.USER_ACTIVITY_PLAY:
-                    return t.hasSpotifyAccount
-                        ? e.intl.formatToPlainString(e.t.LEgD7t, { platform: r.HD })
-                        : e.intl.formatToPlainString(e.t.XWSHTb, { platform: r.HD });
-                case r.Qp.EMBED_SYNC:
-                    if (!t.hasSpotifyAccount) return e.intl.formatToPlainString(e.t.XWSHTb, { platform: r.HD });
-                    if (t.syncingWithUser || t.syncingWithParty) return e.intl.string(e.t.KC26NR);
-                    return e.intl.string(e.t.VJlc0S);
-                case r.Qp.USER_ACTIVITY_SYNC:
+        A: function (e, t) {
+            switch (t) {
+                case i.Qp.USER_ACTIVITY_PLAY:
+                    return e.hasSpotifyAccount
+                        ? r.intl.formatToPlainString(r.t.LEgD7t, { platform: i.HD })
+                        : r.intl.formatToPlainString(r.t.XWSHTb, { platform: i.HD });
+                case i.Qp.EMBED_SYNC:
+                    if (!e.hasSpotifyAccount) return r.intl.formatToPlainString(r.t.XWSHTb, { platform: i.HD });
+                    if (e.syncingWithUser || e.syncingWithParty) return r.intl.string(r.t.KC26NR);
+                    return r.intl.string(r.t.VJlc0S);
+                case i.Qp.USER_ACTIVITY_SYNC:
                 default:
                     return;
             }

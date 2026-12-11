@@ -1,6 +1,6 @@
 var r = n(762479),
-    a = 0;
+    i = 0;
 e.exports = function (e) {
-    var t = ++a;
+    var t = ++i;
     return r(e) + t;
 };

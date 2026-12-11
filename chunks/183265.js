@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     Ek: "settingsForm_mpFQHm",
     kP: "setupForm_mpFQHm",
     $w: "setupFields_mpFQHm",

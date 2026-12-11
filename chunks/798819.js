@@ -1,12 +1,12 @@
-var t = {
+var r = {
     menu: "menu_M3qk4j",
     scroller: "scroller_M3qk4j",
     scrollerWithScrollbar: "scrollerWithScrollbar_M3qk4j",
     fixed: "fixed_M3qk4j",
     flexible: "flexible_M3qk4j",
-    item: "item_M3qk4j " + r(736541)["body-sm/medium"],
+    item: "item_M3qk4j " + t(736541)["body-sm/medium"],
     nonInteractive: "nonInteractive_M3qk4j",
-    customItem: "customItem_M3qk4j " + r(736541)["body-sm/medium"],
+    customItem: "customItem_M3qk4j " + t(736541)["body-sm/medium"],
     labelContainer: "labelContainer_M3qk4j",
     label: "label_M3qk4j",
     switchItem: "switchItem_M3qk4j",
@@ -48,4 +48,4 @@ var t = {
     loader: "loader_M3qk4j",
     radioIcon: "radioIcon_M3qk4j",
 };
-r.r((e.exports = t));
+t.r((e.exports = r));

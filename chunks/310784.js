@@ -1,4 +1,5 @@
 e.exports = (function () {
+    "use strict";
     for (
         var e = function (e, t, n) {
                 return (void 0 === t && (t = 0), void 0 === n && (n = 1), e < t ? t : e > n ? n : e);
@@ -9,13 +10,13 @@ e.exports = (function () {
         n < r.length;
         n += 1
     ) {
-        var a = r[n];
-        t["[object " + a + "]"] = a.toLowerCase();
+        var i = r[n];
+        t["[object " + i + "]"] = i.toLowerCase();
     }
-    var o = function (e) {
+    var a = function (e) {
             return t[Object.prototype.toString.call(e)] || "object";
         },
-        i = Math.PI,
+        o = Math.PI,
         u = {
             clip_rgb: function (t) {
                 ((t._clipped = !1), (t._unclipped = t.slice(0)));
@@ -26,11 +27,11 @@ e.exports = (function () {
                 return t;
             },
             limit: e,
-            type: o,
+            type: a,
             unpack: function (e, t) {
                 return (void 0 === t && (t = null), e.length >= 3)
                     ? Array.prototype.slice.call(e)
-                    : "object" == o(e[0]) && t
+                    : "object" == a(e[0]) && t
                       ? t
                             .split("")
                             .filter(function (t) {
@@ -44,36 +45,36 @@ e.exports = (function () {
             last: function (e) {
                 if (e.length < 2) return null;
                 var t = e.length - 1;
-                return "string" == o(e[t]) ? e[t].toLowerCase() : null;
+                return "string" == a(e[t]) ? e[t].toLowerCase() : null;
             },
-            TWOPI: 2 * i,
-            PITHIRD: i / 3,
-            DEG2RAD: i / 180,
-            RAD2DEG: 180 / i,
+            TWOPI: 2 * o,
+            PITHIRD: o / 3,
+            DEG2RAD: o / 180,
+            RAD2DEG: 180 / o,
         },
-        l = { format: {}, autodetect: [] },
-        s = u.last,
+        s = { format: {}, autodetect: [] },
+        l = u.last,
         c = u.clip_rgb,
         f = u.type,
         d = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             if ("object" === f(e[0]) && e[0].constructor && e[0].constructor === this.constructor) return e[0];
-            var n = s(e),
+            var n = l(e),
                 r = !1;
             if (!n) {
                 ((r = !0),
-                    l.sorted ||
-                        ((l.autodetect = l.autodetect.sort(function (e, t) {
+                    s.sorted ||
+                        ((s.autodetect = s.autodetect.sort(function (e, t) {
                             return t.p - e.p;
                         })),
-                        (l.sorted = !0)));
-                for (var a = 0, o = l.autodetect; a < o.length; a += 1) {
-                    var i = o[a];
-                    if ((n = i.test.apply(i, e))) break;
+                        (s.sorted = !0)));
+                for (var i = 0, a = s.autodetect; i < a.length; i += 1) {
+                    var o = a[i];
+                    if ((n = o.test.apply(o, e))) break;
                 }
             }
-            if (l.format[n]) {
-                var u = l.format[n].apply(null, r ? e : e.slice(0, -1));
+            if (s.format[n]) {
+                var u = s.format[n].apply(null, r ? e : e.slice(0, -1));
                 this._rgb = c(u);
             } else throw Error("unknown format: " + e);
             3 === this._rgb.length && this._rgb.push(1);
@@ -87,19 +88,19 @@ e.exports = (function () {
     };
     ((h.Color = d), (h.version = "2.4.2"));
     var p = u.unpack,
-        y = Math.max,
-        m = u.unpack,
+        m = Math.max,
+        y = u.unpack,
         v = u.unpack,
         g = u.type,
         b = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = p(e, "rgb"),
                 r = n[0],
-                a = n[1],
-                o = n[2],
-                i = 1 - y((r /= 255), y((a /= 255), (o /= 255))),
-                u = i < 1 ? 1 / (1 - i) : 0;
-            return [(1 - r - i) * u, (1 - a - i) * u, (1 - o - i) * u, i];
+                i = n[1],
+                a = n[2],
+                o = 1 - m((r /= 255), m((i /= 255), (a /= 255))),
+                u = o < 1 ? 1 / (1 - o) : 0;
+            return [(1 - r - o) * u, (1 - i - o) * u, (1 - a - o) * u, o];
         };
     ((d.prototype.cmyk = function () {
         return b(this._rgb);
@@ -108,60 +109,60 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["cmyk"])))();
         }),
-        (l.format.cmyk = function () {
+        (s.format.cmyk = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-            var n = (e = m(e, "cmyk"))[0],
+            var n = (e = y(e, "cmyk"))[0],
                 r = e[1],
-                a = e[2],
-                o = e[3],
-                i = e.length > 4 ? e[4] : 1;
-            return 1 === o
-                ? [0, 0, 0, i]
+                i = e[2],
+                a = e[3],
+                o = e.length > 4 ? e[4] : 1;
+            return 1 === a
+                ? [0, 0, 0, o]
                 : [
-                      n >= 1 ? 0 : 255 * (1 - n) * (1 - o),
-                      r >= 1 ? 0 : 255 * (1 - r) * (1 - o),
-                      a >= 1 ? 0 : 255 * (1 - a) * (1 - o),
-                      i,
+                      n >= 1 ? 0 : 255 * (1 - n) * (1 - a),
+                      r >= 1 ? 0 : 255 * (1 - r) * (1 - a),
+                      i >= 1 ? 0 : 255 * (1 - i) * (1 - a),
+                      o,
                   ];
         }),
-        l.autodetect.push({
+        s.autodetect.push({
             p: 2,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
                 if ("array" === g((e = v(e, "cmyk"))) && 4 === e.length) return "cmyk";
             },
         }));
-    var w = u.unpack,
-        _ = u.last,
+    var _ = u.unpack,
+        w = u.last,
         k = function (e) {
             return Math.round(100 * e) / 100;
         },
         x = u.unpack,
         S = function () {
             for (var e, t, n = [], r = arguments.length; r--;) n[r] = arguments[r];
-            var a = (n = x(n, "rgba"))[0],
-                o = n[1],
-                i = n[2],
-                u = Math.min((a /= 255), (o /= 255), (i /= 255)),
-                l = Math.max(a, o, i),
-                s = (l + u) / 2;
-            return (l === u ? ((e = 0), (t = 0 / 0)) : (e = s < 0.5 ? (l - u) / (l + u) : (l - u) / (2 - l - u)),
-            a == l
-                ? (t = (o - i) / (l - u))
-                : o == l
-                  ? (t = 2 + (i - a) / (l - u))
-                  : i == l && (t = 4 + (a - o) / (l - u)),
+            var i = (n = x(n, "rgba"))[0],
+                a = n[1],
+                o = n[2],
+                u = Math.min((i /= 255), (a /= 255), (o /= 255)),
+                s = Math.max(i, a, o),
+                l = (s + u) / 2;
+            return (s === u ? ((e = 0), (t = 0 / 0)) : (e = l < 0.5 ? (s - u) / (s + u) : (s - u) / (2 - s - u)),
+            i == s
+                ? (t = (a - o) / (s - u))
+                : a == s
+                  ? (t = 2 + (o - i) / (s - u))
+                  : o == s && (t = 4 + (i - a) / (s - u)),
             (t *= 60) < 0 && (t += 360),
             n.length > 3 && void 0 !== n[3])
-                ? [t, e, s, n[3]]
-                : [t, e, s];
+                ? [t, e, l, n[3]]
+                : [t, e, l];
         },
         O = u.unpack,
         E = u.last,
         T = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-            var n = w(e, "hsla"),
-                r = _(e) || "lsa";
+            var n = _(e, "hsla"),
+                r = w(e) || "lsa";
             return (
                 (n[0] = k(n[0] || 0)),
                 (n[1] = k(100 * n[1]) + "%"),
@@ -172,112 +173,112 @@ e.exports = (function () {
                 r + "(" + n.join(",") + ")"
             );
         },
-        C = Math.round,
-        R = u.unpack,
         A = Math.round,
-        M = function () {
-            for (var e, t, n, r, a = [], o = arguments.length; o--;) a[o] = arguments[o];
-            var i = (a = R(a, "hsl"))[0],
-                u = a[1],
-                l = a[2];
-            if (0 === u) t = n = r = 255 * l;
+        P = u.unpack,
+        C = Math.round,
+        R = function () {
+            for (var e, t, n, r, i = [], a = arguments.length; a--;) i[a] = arguments[a];
+            var o = (i = P(i, "hsl"))[0],
+                u = i[1],
+                s = i[2];
+            if (0 === u) t = n = r = 255 * s;
             else {
-                var s = [0, 0, 0],
+                var l = [0, 0, 0],
                     c = [0, 0, 0],
-                    f = l < 0.5 ? l * (1 + u) : l + u - l * u,
-                    d = 2 * l - f,
-                    h = i / 360;
-                ((s[0] = h + 1 / 3), (s[1] = h), (s[2] = h - 1 / 3));
+                    f = s < 0.5 ? s * (1 + u) : s + u - s * u,
+                    d = 2 * s - f,
+                    h = o / 360;
+                ((l[0] = h + 1 / 3), (l[1] = h), (l[2] = h - 1 / 3));
                 for (var p = 0; p < 3; p++)
-                    (s[p] < 0 && (s[p] += 1),
-                        s[p] > 1 && (s[p] -= 1),
-                        6 * s[p] < 1
-                            ? (c[p] = d + (f - d) * 6 * s[p])
-                            : 2 * s[p] < 1
+                    (l[p] < 0 && (l[p] += 1),
+                        l[p] > 1 && (l[p] -= 1),
+                        6 * l[p] < 1
+                            ? (c[p] = d + (f - d) * 6 * l[p])
+                            : 2 * l[p] < 1
                               ? (c[p] = f)
-                              : 3 * s[p] < 2
-                                ? (c[p] = d + (f - d) * (2 / 3 - s[p]) * 6)
+                              : 3 * l[p] < 2
+                                ? (c[p] = d + (f - d) * (2 / 3 - l[p]) * 6)
                                 : (c[p] = d));
-                ((t = (e = [A(255 * c[0]), A(255 * c[1]), A(255 * c[2])])[0]), (n = e[1]), (r = e[2]));
+                ((t = (e = [C(255 * c[0]), C(255 * c[1]), C(255 * c[2])])[0]), (n = e[1]), (r = e[2]));
             }
-            return a.length > 3 ? [t, n, r, a[3]] : [t, n, r, 1];
+            return i.length > 3 ? [t, n, r, i[3]] : [t, n, r, 1];
         },
-        P = /^rgb\(\s*(-?\d+),\s*(-?\d+)\s*,\s*(-?\d+)\s*\)$/,
+        j = /^rgb\(\s*(-?\d+),\s*(-?\d+)\s*,\s*(-?\d+)\s*\)$/,
         D = /^rgba\(\s*(-?\d+),\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*([01]|[01]?\.\d+)\)$/,
-        j = /^rgb\(\s*(-?\d+(?:\.\d+)?)%,\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*\)$/,
-        N = /^rgba\(\s*(-?\d+(?:\.\d+)?)%,\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*,\s*([01]|[01]?\.\d+)\)$/,
-        L = /^hsl\(\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*\)$/,
-        z = /^hsla\(\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*,\s*([01]|[01]?\.\d+)\)$/,
-        U = Math.round,
-        I = function (e) {
-            if (((e = e.toLowerCase().trim()), l.format.named))
+        M = /^rgb\(\s*(-?\d+(?:\.\d+)?)%,\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*\)$/,
+        z = /^rgba\(\s*(-?\d+(?:\.\d+)?)%,\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*,\s*([01]|[01]?\.\d+)\)$/,
+        N = /^hsl\(\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*\)$/,
+        L = /^hsla\(\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*,\s*([01]|[01]?\.\d+)\)$/,
+        I = Math.round,
+        U = function (e) {
+            if (((e = e.toLowerCase().trim()), s.format.named))
                 try {
-                    return l.format.named(e);
+                    return s.format.named(e);
                 } catch (e) {}
-            if ((t = e.match(P))) {
+            if ((t = e.match(j))) {
                 for (var t, n = t.slice(1, 4), r = 0; r < 3; r++) n[r] = +n[r];
                 return ((n[3] = 1), n);
             }
             if ((t = e.match(D))) {
-                for (var a = t.slice(1, 5), o = 0; o < 4; o++) a[o] = +a[o];
-                return a;
+                for (var i = t.slice(1, 5), a = 0; a < 4; a++) i[a] = +i[a];
+                return i;
             }
-            if ((t = e.match(j))) {
-                for (var i = t.slice(1, 4), u = 0; u < 3; u++) i[u] = U(2.55 * i[u]);
-                return ((i[3] = 1), i);
-            }
-            if ((t = e.match(N))) {
-                for (var s = t.slice(1, 5), c = 0; c < 3; c++) s[c] = U(2.55 * s[c]);
-                return ((s[3] = +s[3]), s);
-            }
-            if ((t = e.match(L))) {
-                var f = t.slice(1, 4);
-                ((f[1] *= 0.01), (f[2] *= 0.01));
-                var d = M(f);
-                return ((d[3] = 1), d);
+            if ((t = e.match(M))) {
+                for (var o = t.slice(1, 4), u = 0; u < 3; u++) o[u] = I(2.55 * o[u]);
+                return ((o[3] = 1), o);
             }
             if ((t = e.match(z))) {
+                for (var l = t.slice(1, 5), c = 0; c < 3; c++) l[c] = I(2.55 * l[c]);
+                return ((l[3] = +l[3]), l);
+            }
+            if ((t = e.match(N))) {
+                var f = t.slice(1, 4);
+                ((f[1] *= 0.01), (f[2] *= 0.01));
+                var d = R(f);
+                return ((d[3] = 1), d);
+            }
+            if ((t = e.match(L))) {
                 var h = t.slice(1, 4);
                 ((h[1] *= 0.01), (h[2] *= 0.01));
-                var p = M(h);
+                var p = R(h);
                 return ((p[3] = +t[4]), p);
             }
         };
-    I.test = function (e) {
-        return P.test(e) || D.test(e) || j.test(e) || N.test(e) || L.test(e) || z.test(e);
+    U.test = function (e) {
+        return j.test(e) || D.test(e) || M.test(e) || z.test(e) || N.test(e) || L.test(e);
     };
-    var Y = u.type,
-        F = function () {
+    var F = u.type,
+        Y = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = O(e, "rgba"),
                 r = E(e) || "rgb";
             return "hsl" == r.substr(0, 3)
                 ? T(S(n), r)
-                : ((n[0] = C(n[0])),
-                  (n[1] = C(n[1])),
-                  (n[2] = C(n[2])),
+                : ((n[0] = A(n[0])),
+                  (n[1] = A(n[1])),
+                  (n[2] = A(n[2])),
                   ("rgba" === r || (n.length > 3 && n[3] < 1)) && ((n[3] = n.length > 3 ? n[3] : 1), (r = "rgba")),
                   r + "(" + n.slice(0, "rgb" === r ? 3 : 4).join(",") + ")");
         };
     ((d.prototype.css = function (e) {
-        return F(this._rgb, e);
+        return Y(this._rgb, e);
     }),
         (h.css = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["css"])))();
         }),
-        (l.format.css = I),
-        l.autodetect.push({
+        (s.format.css = U),
+        s.autodetect.push({
             p: 5,
             test: function (e) {
                 for (var t = [], n = arguments.length - 1; n-- > 0;) t[n] = arguments[n + 1];
-                if (!t.length && "string" === Y(e) && I.test(e)) return "css";
+                if (!t.length && "string" === F(e) && U.test(e)) return "css";
             },
         }));
-    var W = u.unpack;
-    ((l.format.gl = function () {
+    var $ = u.unpack;
+    ((s.format.gl = function () {
         for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-        var n = W(e, "rgba");
+        var n = $(e, "rgba");
         return ((n[0] *= 255), (n[1] *= 255), (n[2] *= 255), n);
     }),
         (h.gl = function () {
@@ -288,28 +289,28 @@ e.exports = (function () {
             var e = this._rgb;
             return [e[0] / 255, e[1] / 255, e[2] / 255, e[3]];
         }));
-    var B = u.unpack,
+    var Z = u.unpack,
+        W = u.unpack,
+        B = Math.floor,
         H = u.unpack,
-        Z = Math.floor,
-        q = u.unpack,
-        $ = u.type,
+        q = u.type,
         V = function () {
             for (var e, t = [], n = arguments.length; n--;) t[n] = arguments[n];
-            var r = B(t, "rgb"),
-                a = r[0],
-                o = r[1],
-                i = r[2],
-                u = Math.min(a, o, i),
-                l = Math.max(a, o, i),
-                s = l - u;
+            var r = Z(t, "rgb"),
+                i = r[0],
+                a = r[1],
+                o = r[2],
+                u = Math.min(i, a, o),
+                s = Math.max(i, a, o),
+                l = s - u;
             return (
-                0 === s
+                0 === l
                     ? (e = 0 / 0)
-                    : (a === l && (e = (o - i) / s),
-                      o === l && (e = 2 + (i - a) / s),
-                      i === l && (e = 4 + (a - o) / s),
+                    : (i === s && (e = (a - o) / l),
+                      a === s && (e = 2 + (o - i) / l),
+                      o === s && (e = 4 + (i - a) / l),
                       (e *= 60) < 0 && (e += 360)),
-                [e, (100 * s) / 255, (u / (255 - s)) * 100]
+                [e, (100 * l) / 255, (u / (255 - l)) * 100]
             );
         };
     ((d.prototype.hcg = function () {
@@ -319,73 +320,73 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["hcg"])))();
         }),
-        (l.format.hcg = function () {
-            for (var e, t, n, r, a, o, i, u, l, s = [], c = arguments.length; c--;) s[c] = arguments[c];
-            var f = (s = H(s, "hcg"))[0],
-                d = s[1],
-                h = s[2];
+        (s.format.hcg = function () {
+            for (var e, t, n, r, i, a, o, u, s, l = [], c = arguments.length; c--;) l[c] = arguments[c];
+            var f = (l = W(l, "hcg"))[0],
+                d = l[1],
+                h = l[2];
             h *= 255;
             var p = 255 * d;
-            if (0 === d) i = u = l = h;
+            if (0 === d) o = u = s = h;
             else {
                 (360 === f && (f = 0), f > 360 && (f -= 360), f < 0 && (f += 360));
-                var y = Z((f /= 60)),
-                    m = f - y,
+                var m = B((f /= 60)),
+                    y = f - m,
                     v = h * (1 - d),
-                    g = v + p * (1 - m),
-                    b = v + p * m,
-                    w = v + p;
-                switch (y) {
+                    g = v + p * (1 - y),
+                    b = v + p * y,
+                    _ = v + p;
+                switch (m) {
                     case 0:
-                        ((i = (e = [w, b, v])[0]), (u = e[1]), (l = e[2]));
+                        ((o = (e = [_, b, v])[0]), (u = e[1]), (s = e[2]));
                         break;
                     case 1:
-                        ((i = (t = [g, w, v])[0]), (u = t[1]), (l = t[2]));
+                        ((o = (t = [g, _, v])[0]), (u = t[1]), (s = t[2]));
                         break;
                     case 2:
-                        ((i = (n = [v, w, b])[0]), (u = n[1]), (l = n[2]));
+                        ((o = (n = [v, _, b])[0]), (u = n[1]), (s = n[2]));
                         break;
                     case 3:
-                        ((i = (r = [v, g, w])[0]), (u = r[1]), (l = r[2]));
+                        ((o = (r = [v, g, _])[0]), (u = r[1]), (s = r[2]));
                         break;
                     case 4:
-                        ((i = (a = [b, v, w])[0]), (u = a[1]), (l = a[2]));
+                        ((o = (i = [b, v, _])[0]), (u = i[1]), (s = i[2]));
                         break;
                     case 5:
-                        ((i = (o = [w, v, g])[0]), (u = o[1]), (l = o[2]));
+                        ((o = (a = [_, v, g])[0]), (u = a[1]), (s = a[2]));
                 }
             }
-            return [i, u, l, s.length > 3 ? s[3] : 1];
+            return [o, u, s, l.length > 3 ? l[3] : 1];
         }),
-        l.autodetect.push({
+        s.autodetect.push({
             p: 1,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-                if ("array" === $((e = q(e, "hcg"))) && 3 === e.length) return "hcg";
+                if ("array" === q((e = H(e, "hcg"))) && 3 === e.length) return "hcg";
             },
         }));
     var G = u.unpack,
         X = u.last,
-        Q = Math.round,
-        K = function () {
+        K = Math.round,
+        Q = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = G(e, "rgba"),
                 r = n[0],
-                a = n[1],
-                o = n[2],
-                i = n[3],
+                i = n[1],
+                a = n[2],
+                o = n[3],
                 u = X(e) || "auto";
-            (void 0 === i && (i = 1), "auto" === u && (u = i < 1 ? "rgba" : "rgb"), (r = Q(r)));
-            var l = "000000" + ((r << 16) | ((a = Q(a)) << 8) | (o = Q(o))).toString(16);
-            l = l.substr(l.length - 6);
-            var s = "0" + Q(255 * i).toString(16);
-            switch (((s = s.substr(s.length - 2)), u.toLowerCase())) {
+            (void 0 === o && (o = 1), "auto" === u && (u = o < 1 ? "rgba" : "rgb"), (r = K(r)));
+            var s = "000000" + ((r << 16) | ((i = K(i)) << 8) | (a = K(a))).toString(16);
+            s = s.substr(s.length - 6);
+            var l = "0" + K(255 * o).toString(16);
+            switch (((l = l.substr(l.length - 2)), u.toLowerCase())) {
                 case "rgba":
-                    return "#" + l + s;
-                case "argb":
                     return "#" + s + l;
+                case "argb":
+                    return "#" + l + s;
                 default:
-                    return "#" + l;
+                    return "#" + s;
             }
         },
         J = /^#?([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/,
@@ -408,14 +409,14 @@ e.exports = (function () {
         },
         en = u.type;
     ((d.prototype.hex = function (e) {
-        return K(this._rgb, e);
+        return Q(this._rgb, e);
     }),
         (h.hex = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["hex"])))();
         }),
-        (l.format.hex = et),
-        l.autodetect.push({
+        (s.format.hex = et),
+        s.autodetect.push({
             p: 4,
             test: function (e) {
                 for (var t = [], n = arguments.length - 1; n-- > 0;) t[n] = arguments[n + 1];
@@ -423,71 +424,71 @@ e.exports = (function () {
             },
         }));
     var er = u.unpack,
-        ea = u.TWOPI,
-        eo = Math.min,
-        ei = Math.sqrt,
+        ei = u.TWOPI,
+        ea = Math.min,
+        eo = Math.sqrt,
         eu = Math.acos,
-        el = u.unpack,
-        es = u.limit,
+        es = u.unpack,
+        el = u.limit,
         ec = u.TWOPI,
         ef = u.PITHIRD,
         ed = Math.cos,
         eh = u.unpack,
         ep = u.type,
-        ey = function () {
+        em = function () {
             for (var e, t = [], n = arguments.length; n--;) t[n] = arguments[n];
             var r = er(t, "rgb"),
-                a = r[0],
-                o = r[1],
-                i = r[2],
-                u = eo((a /= 255), (o /= 255), (i /= 255)),
-                l = (a + o + i) / 3,
-                s = l > 0 ? 1 - u / l : 0;
+                i = r[0],
+                a = r[1],
+                o = r[2],
+                u = ea((i /= 255), (a /= 255), (o /= 255)),
+                s = (i + a + o) / 3,
+                l = s > 0 ? 1 - u / s : 0;
             return (
-                0 === s
+                0 === l
                     ? (e = 0 / 0)
-                    : ((e = eu((e = (a - o + (a - i)) / 2 / ei((a - o) * (a - o) + (a - i) * (o - i))))),
-                      i > o && (e = ea - e),
-                      (e /= ea)),
-                [360 * e, s, l]
+                    : ((e = eu((e = (i - a + (i - o)) / 2 / eo((i - a) * (i - a) + (i - o) * (a - o))))),
+                      o > a && (e = ei - e),
+                      (e /= ei)),
+                [360 * e, l, s]
             );
         };
     ((d.prototype.hsi = function () {
-        return ey(this._rgb);
+        return em(this._rgb);
     }),
         (h.hsi = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["hsi"])))();
         }),
-        (l.format.hsi = function () {
-            for (var e, t, n, r = [], a = arguments.length; a--;) r[a] = arguments[a];
-            var o = (r = el(r, "hsi"))[0],
-                i = r[1],
+        (s.format.hsi = function () {
+            for (var e, t, n, r = [], i = arguments.length; i--;) r[i] = arguments[i];
+            var a = (r = es(r, "hsi"))[0],
+                o = r[1],
                 u = r[2];
             return (
+                isNaN(a) && (a = 0),
                 isNaN(o) && (o = 0),
-                isNaN(i) && (i = 0),
-                o > 360 && (o -= 360),
-                o < 0 && (o += 360),
-                (o /= 360) < 1 / 3
-                    ? (t = 1 - ((n = (1 - i) / 3) + (e = (1 + (i * ed(ec * o)) / ed(ef - ec * o)) / 3)))
-                    : o < 2 / 3
-                      ? ((o -= 1 / 3),
-                        (n = 1 - ((e = (1 - i) / 3) + (t = (1 + (i * ed(ec * o)) / ed(ef - ec * o)) / 3))))
-                      : ((o -= 2 / 3),
-                        (e = 1 - ((t = (1 - i) / 3) + (n = (1 + (i * ed(ec * o)) / ed(ef - ec * o)) / 3)))),
-                (e = es(u * e * 3)),
-                [255 * e, 255 * (t = es(u * t * 3)), 255 * (n = es(u * n * 3)), r.length > 3 ? r[3] : 1]
+                a > 360 && (a -= 360),
+                a < 0 && (a += 360),
+                (a /= 360) < 1 / 3
+                    ? (t = 1 - ((n = (1 - o) / 3) + (e = (1 + (o * ed(ec * a)) / ed(ef - ec * a)) / 3)))
+                    : a < 2 / 3
+                      ? ((a -= 1 / 3),
+                        (n = 1 - ((e = (1 - o) / 3) + (t = (1 + (o * ed(ec * a)) / ed(ef - ec * a)) / 3))))
+                      : ((a -= 2 / 3),
+                        (e = 1 - ((t = (1 - o) / 3) + (n = (1 + (o * ed(ec * a)) / ed(ef - ec * a)) / 3)))),
+                (e = el(u * e * 3)),
+                [255 * e, 255 * (t = el(u * t * 3)), 255 * (n = el(u * n * 3)), r.length > 3 ? r[3] : 1]
             );
         }),
-        l.autodetect.push({
+        s.autodetect.push({
             p: 2,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
                 if ("array" === ep((e = eh(e, "hsi"))) && 3 === e.length) return "hsi";
             },
         }));
-    var em = u.unpack,
+    var ey = u.unpack,
         ev = u.type;
     ((d.prototype.hsl = function () {
         return S(this._rgb);
@@ -496,38 +497,38 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["hsl"])))();
         }),
-        (l.format.hsl = M),
-        l.autodetect.push({
+        (s.format.hsl = R),
+        s.autodetect.push({
             p: 2,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-                if ("array" === ev((e = em(e, "hsl"))) && 3 === e.length) return "hsl";
+                if ("array" === ev((e = ey(e, "hsl"))) && 3 === e.length) return "hsl";
             },
         }));
     var eg = u.unpack,
         eb = Math.min,
-        ew = Math.max,
-        e_ = u.unpack,
+        e_ = Math.max,
+        ew = u.unpack,
         ek = Math.floor,
         ex = u.unpack,
         eS = u.type,
         eO = function () {
             for (var e, t, n = [], r = arguments.length; r--;) n[r] = arguments[r];
-            var a = (n = eg(n, "rgb"))[0],
-                o = n[1],
-                i = n[2],
-                u = eb(a, o, i),
-                l = ew(a, o, i),
-                s = l - u;
+            var i = (n = eg(n, "rgb"))[0],
+                a = n[1],
+                o = n[2],
+                u = eb(i, a, o),
+                s = e_(i, a, o),
+                l = s - u;
             return (
-                0 === l
+                0 === s
                     ? ((e = 0 / 0), (t = 0))
-                    : ((t = s / l),
-                      a === l && (e = (o - i) / s),
-                      o === l && (e = 2 + (i - a) / s),
-                      i === l && (e = 4 + (a - o) / s),
+                    : ((t = l / s),
+                      i === s && (e = (a - o) / l),
+                      a === s && (e = 2 + (o - i) / l),
+                      o === s && (e = 4 + (i - a) / l),
                       (e *= 60) < 0 && (e += 360)),
-                [e, t, l / 255]
+                [e, t, s / 255]
             );
         };
     ((d.prototype.hsv = function () {
@@ -537,42 +538,42 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["hsv"])))();
         }),
-        (l.format.hsv = function () {
-            for (var e, t, n, r, a, o, i, u, l, s = [], c = arguments.length; c--;) s[c] = arguments[c];
-            var f = (s = e_(s, "hsv"))[0],
-                d = s[1],
-                h = s[2];
-            if (((h *= 255), 0 === d)) i = u = l = h;
+        (s.format.hsv = function () {
+            for (var e, t, n, r, i, a, o, u, s, l = [], c = arguments.length; c--;) l[c] = arguments[c];
+            var f = (l = ew(l, "hsv"))[0],
+                d = l[1],
+                h = l[2];
+            if (((h *= 255), 0 === d)) o = u = s = h;
             else {
                 (360 === f && (f = 0), f > 360 && (f -= 360), f < 0 && (f += 360));
                 var p = ek((f /= 60)),
-                    y = f - p,
-                    m = h * (1 - d),
-                    v = h * (1 - d * y),
-                    g = h * (1 - d * (1 - y));
+                    m = f - p,
+                    y = h * (1 - d),
+                    v = h * (1 - d * m),
+                    g = h * (1 - d * (1 - m));
                 switch (p) {
                     case 0:
-                        ((i = (e = [h, g, m])[0]), (u = e[1]), (l = e[2]));
+                        ((o = (e = [h, g, y])[0]), (u = e[1]), (s = e[2]));
                         break;
                     case 1:
-                        ((i = (t = [v, h, m])[0]), (u = t[1]), (l = t[2]));
+                        ((o = (t = [v, h, y])[0]), (u = t[1]), (s = t[2]));
                         break;
                     case 2:
-                        ((i = (n = [m, h, g])[0]), (u = n[1]), (l = n[2]));
+                        ((o = (n = [y, h, g])[0]), (u = n[1]), (s = n[2]));
                         break;
                     case 3:
-                        ((i = (r = [m, v, h])[0]), (u = r[1]), (l = r[2]));
+                        ((o = (r = [y, v, h])[0]), (u = r[1]), (s = r[2]));
                         break;
                     case 4:
-                        ((i = (a = [g, m, h])[0]), (u = a[1]), (l = a[2]));
+                        ((o = (i = [g, y, h])[0]), (u = i[1]), (s = i[2]));
                         break;
                     case 5:
-                        ((i = (o = [h, m, v])[0]), (u = o[1]), (l = o[2]));
+                        ((o = (a = [h, y, v])[0]), (u = a[1]), (s = a[2]));
                 }
             }
-            return [i, u, l, s.length > 3 ? s[3] : 1];
+            return [o, u, s, l.length > 3 ? l[3] : 1];
         }),
-        l.autodetect.push({
+        s.autodetect.push({
             p: 2,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
@@ -581,98 +582,98 @@ e.exports = (function () {
         }));
     var eE = 18,
         eT = 0.95047,
-        eC = 1,
-        eR = 1.08883,
-        eA = 0.137931034,
-        eM = 0.206896552,
-        eP = 0.12841855,
+        eA = 1,
+        eP = 1.08883,
+        eC = 0.137931034,
+        eR = 0.206896552,
+        ej = 0.12841855,
         eD = 0.008856452,
-        ej = u.unpack,
-        eN = Math.pow,
+        eM = u.unpack,
+        ez = Math.pow,
+        eN = function (e) {
+            return (e /= 255) <= 0.04045 ? e / 12.92 : ez((e + 0.055) / 1.055, 2.4);
+        },
         eL = function (e) {
-            return (e /= 255) <= 0.04045 ? e / 12.92 : eN((e + 0.055) / 1.055, 2.4);
+            return e > eD ? ez(e, 1 / 3) : e / ej + eC;
         },
-        ez = function (e) {
-            return e > eD ? eN(e, 1 / 3) : e / eP + eA;
-        },
-        eU = function () {
-            for (var e, t, n, r = [], a = arguments.length; a--;) r[a] = arguments[a];
-            var o = ej(r, "rgb"),
-                i =
-                    ((e = o[0]),
-                    (t = o[1]),
-                    (n = o[2]),
+        eI = function () {
+            for (var e, t, n, r = [], i = arguments.length; i--;) r[i] = arguments[i];
+            var a = eM(r, "rgb"),
+                o =
+                    ((e = a[0]),
+                    (t = a[1]),
+                    (n = a[2]),
                     [
-                        ez((0.4124564 * (e = eL(e)) + 0.3575761 * (t = eL(t)) + 0.1804375 * (n = eL(n))) / eT),
-                        ez((0.2126729 * e + 0.7151522 * t + 0.072175 * n) / eC),
-                        ez((0.0193339 * e + 0.119192 * t + 0.9503041 * n) / eR),
+                        eL((0.4124564 * (e = eN(e)) + 0.3575761 * (t = eN(t)) + 0.1804375 * (n = eN(n))) / eT),
+                        eL((0.2126729 * e + 0.7151522 * t + 0.072175 * n) / eA),
+                        eL((0.0193339 * e + 0.119192 * t + 0.9503041 * n) / eP),
                     ]),
-                u = i[0],
-                l = i[1],
-                s = i[2],
-                c = 116 * l - 16;
-            return [c < 0 ? 0 : c, 500 * (u - l), 200 * (l - s)];
+                u = o[0],
+                s = o[1],
+                l = o[2],
+                c = 116 * s - 16;
+            return [c < 0 ? 0 : c, 500 * (u - s), 200 * (s - l)];
         },
-        eI = u.unpack,
-        eY = Math.pow,
-        eF = function (e) {
-            return 255 * (e <= 0.00304 ? 12.92 * e : 1.055 * eY(e, 1 / 2.4) - 0.055);
+        eU = u.unpack,
+        eF = Math.pow,
+        eY = function (e) {
+            return 255 * (e <= 0.00304 ? 12.92 * e : 1.055 * eF(e, 1 / 2.4) - 0.055);
         },
-        eW = function (e) {
-            return e > eM ? e * e * e : eP * (e - eA);
+        e$ = function (e) {
+            return e > eR ? e * e * e : ej * (e - eC);
         },
-        eB = function () {
-            for (var e, t, n, r, a = [], o = arguments.length; o--;) a[o] = arguments[o];
-            var i = (a = eI(a, "lab"))[0],
-                u = a[1],
-                l = a[2];
+        eZ = function () {
+            for (var e, t, n, r, i = [], a = arguments.length; a--;) i[a] = arguments[a];
+            var o = (i = eU(i, "lab"))[0],
+                u = i[1],
+                s = i[2];
             return (
-                (t = (i + 16) / 116),
+                (t = (o + 16) / 116),
                 (e = isNaN(u) ? t : t + u / 500),
-                (n = isNaN(l) ? t : t - l / 200),
-                (t = eC * eW(t)),
-                (r = eF(3.2404542 * (e = eT * eW(e)) - 1.5371385 * t - 0.4985314 * (n = eR * eW(n)))),
+                (n = isNaN(s) ? t : t - s / 200),
+                (t = eA * e$(t)),
+                (r = eY(3.2404542 * (e = eT * e$(e)) - 1.5371385 * t - 0.4985314 * (n = eP * e$(n)))),
                 [
                     r,
-                    eF(-0.969266 * e + 1.8760108 * t + 0.041556 * n),
-                    eF(0.0556434 * e - 0.2040259 * t + 1.0572252 * n),
-                    a.length > 3 ? a[3] : 1,
+                    eY(-0.969266 * e + 1.8760108 * t + 0.041556 * n),
+                    eY(0.0556434 * e - 0.2040259 * t + 1.0572252 * n),
+                    i.length > 3 ? i[3] : 1,
                 ]
             );
         },
-        eH = u.unpack,
-        eZ = u.type;
+        eW = u.unpack,
+        eB = u.type;
     ((d.prototype.lab = function () {
-        return eU(this._rgb);
+        return eI(this._rgb);
     }),
         (h.lab = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["lab"])))();
         }),
-        (l.format.lab = eB),
-        l.autodetect.push({
+        (s.format.lab = eZ),
+        s.autodetect.push({
             p: 2,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-                if ("array" === eZ((e = eH(e, "lab"))) && 3 === e.length) return "lab";
+                if ("array" === eB((e = eW(e, "lab"))) && 3 === e.length) return "lab";
             },
         }));
-    var eq = u.unpack,
-        e$ = u.RAD2DEG,
+    var eH = u.unpack,
+        eq = u.RAD2DEG,
         eV = Math.sqrt,
         eG = Math.atan2,
         eX = Math.round,
-        eQ = function () {
+        eK = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-            var n = eq(e, "lab"),
+            var n = eH(e, "lab"),
                 r = n[0],
-                a = n[1],
-                o = n[2],
-                i = eV(a * a + o * o),
-                u = (eG(o, a) * e$ + 360) % 360;
-            return (0 === eX(1e4 * i) && (u = 0 / 0), [r, i, u]);
+                i = n[1],
+                a = n[2],
+                o = eV(i * i + a * a),
+                u = (eG(a, i) * eq + 360) % 360;
+            return (0 === eX(1e4 * o) && (u = 0 / 0), [r, o, u]);
         },
-        eK = u.unpack,
+        eQ = u.unpack,
         eJ = u.unpack,
         e0 = u.DEG2RAD,
         e1 = Math.sin,
@@ -681,15 +682,15 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = eJ(e, "lch"),
                 r = n[0],
-                a = n[1],
-                o = n[2];
-            return (isNaN(o) && (o = 0), [r, e2((o *= e0)) * a, e1(o) * a]);
+                i = n[1],
+                a = n[2];
+            return (isNaN(a) && (a = 0), [r, e2((a *= e0)) * i, e1(a) * i]);
         },
         e5 = u.unpack,
         e4 = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = e3((e = e5(e, "lch"))[0], e[1], e[2]),
-                r = eB(n[0], n[1], n[2]);
+                r = eZ(n[0], n[1], n[2]);
             return [r[0], r[1], r[2], e.length > 3 ? e[3] : 1];
         },
         e6 = u.unpack,
@@ -697,9 +698,9 @@ e.exports = (function () {
         e9 = u.type,
         e7 = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-            var n = eK(e, "rgb"),
-                r = eU(n[0], n[1], n[2]);
-            return eQ(r[0], r[1], r[2]);
+            var n = eQ(e, "rgb"),
+                r = eI(n[0], n[1], n[2]);
+            return eK(r[0], r[1], r[2]);
         };
     ((d.prototype.lch = function () {
         return e7(this._rgb);
@@ -715,14 +716,14 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["hcl"])))();
         }),
-        (l.format.lch = e4),
-        (l.format.hcl = function () {
+        (s.format.lch = e4),
+        (s.format.hcl = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = e6(e, "hcl").reverse();
             return e4.apply(void 0, n);
         }),
         ["lch", "hcl"].forEach(function (e) {
-            return l.autodetect.push({
+            return s.autodetect.push({
                 p: 2,
                 test: function () {
                     for (var t = [], n = arguments.length; n--;) t[n] = arguments[n];
@@ -889,17 +890,17 @@ e.exports = (function () {
         },
         tt = u.type;
     ((d.prototype.name = function () {
-        for (var e = K(this._rgb, "rgb"), t = 0, n = Object.keys(te); t < n.length; t += 1) {
+        for (var e = Q(this._rgb, "rgb"), t = 0, n = Object.keys(te); t < n.length; t += 1) {
             var r = n[t];
             if (te[r] === e) return r.toLowerCase();
         }
         return e;
     }),
-        (l.format.named = function (e) {
+        (s.format.named = function (e) {
             if (te[(e = e.toLowerCase())]) return et(te[e]);
             throw Error("unknown color name: " + e);
         }),
-        l.autodetect.push({
+        s.autodetect.push({
             p: 5,
             test: function (e) {
                 for (var t = [], n = arguments.length - 1; n-- > 0;) t[n] = arguments[n + 1];
@@ -908,41 +909,41 @@ e.exports = (function () {
         }));
     var tn = u.unpack,
         tr = u.type,
-        ta = u.type,
-        to = function () {
+        ti = u.type,
+        ta = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = tn(e, "rgb");
             return (n[0] << 16) + (n[1] << 8) + n[2];
         };
     ((d.prototype.num = function () {
-        return to(this._rgb);
+        return ta(this._rgb);
     }),
         (h.num = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["num"])))();
         }),
-        (l.format.num = function (e) {
+        (s.format.num = function (e) {
             if ("number" == tr(e) && e >= 0 && e <= 0xffffff) return [e >> 16, (e >> 8) & 255, 255 & e, 1];
             throw Error("unknown num color: " + e);
         }),
-        l.autodetect.push({
+        s.autodetect.push({
             p: 5,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-                if (1 === e.length && "number" === ta(e[0]) && e[0] >= 0 && e[0] <= 0xffffff) return "num";
+                if (1 === e.length && "number" === ti(e[0]) && e[0] >= 0 && e[0] <= 0xffffff) return "num";
             },
         }));
-    var ti = u.unpack,
+    var to = u.unpack,
         tu = u.type,
-        tl = Math.round;
+        ts = Math.round;
     ((d.prototype.rgb = function (e) {
-        return (void 0 === e && (e = !0), !1 === e) ? this._rgb.slice(0, 3) : this._rgb.slice(0, 3).map(tl);
+        return (void 0 === e && (e = !0), !1 === e) ? this._rgb.slice(0, 3) : this._rgb.slice(0, 3).map(ts);
     }),
         (d.prototype.rgba = function (e) {
             return (
                 void 0 === e && (e = !0),
                 this._rgb.slice(0, 4).map(function (t, n) {
-                    return n < 3 ? (!1 === e ? t : tl(t)) : t;
+                    return n < 3 ? (!1 === e ? t : ts(t)) : t;
                 })
             );
         }),
@@ -950,41 +951,41 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["rgb"])))();
         }),
-        (l.format.rgb = function () {
+        (s.format.rgb = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-            var n = ti(e, "rgba");
+            var n = to(e, "rgba");
             return (void 0 === n[3] && (n[3] = 1), n);
         }),
-        l.autodetect.push({
+        s.autodetect.push({
             p: 3,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
                 if (
-                    "array" === tu((e = ti(e, "rgba"))) &&
+                    "array" === tu((e = to(e, "rgba"))) &&
                     (3 === e.length || (4 === e.length && "number" == tu(e[3]) && e[3] >= 0 && e[3] <= 1))
                 )
                     return "rgb";
             },
         }));
-    var ts = Math.log,
+    var tl = Math.log,
         tc = function (e) {
             var t,
                 n,
                 r,
-                a = e / 100;
+                i = e / 100;
             return (
-                a < 66
+                i < 66
                     ? ((t = 255),
                       (n =
-                          a < 6
+                          i < 6
                               ? 0
-                              : -155.25485562709179 - 0.44596950469579133 * (n = a - 2) + 104.49216199393888 * ts(n)),
+                              : -155.25485562709179 - 0.44596950469579133 * (n = i - 2) + 104.49216199393888 * tl(n)),
                       (r =
-                          a < 20
+                          i < 20
                               ? 0
-                              : -254.76935184120902 + 0.8274096064007395 * (r = a - 10) + 115.67994401066147 * ts(r)))
-                    : ((t = 351.97690566805693 + 0.114206453784165 * (t = a - 55) - 40.25366309332127 * ts(t)),
-                      (n = 325.4494125711974 + 0.07943456536662342 * (n = a - 50) - 28.0852963507957 * ts(n)),
+                              : -254.76935184120902 + 0.8274096064007395 * (r = i - 10) + 115.67994401066147 * tl(r)))
+                    : ((t = 351.97690566805693 + 0.114206453784165 * (t = i - 55) - 40.25366309332127 * tl(t)),
+                      (n = 325.4494125711974 + 0.07943456536662342 * (n = i - 50) - 28.0852963507957 * tl(n)),
                       (r = 255)),
                 [t, n, r, 1]
             );
@@ -993,9 +994,9 @@ e.exports = (function () {
         td = Math.round,
         th = function () {
             for (var e, t = [], n = arguments.length; n--;) t[n] = arguments[n];
-            for (var r = tf(t, "rgb"), a = r[0], o = r[2], i = 1e3, u = 4e4; u - i > 0.4;) {
-                var l = tc((e = (u + i) * 0.5));
-                l[2] / l[0] >= o / a ? (u = e) : (i = e);
+            for (var r = tf(t, "rgb"), i = r[0], a = r[2], o = 1e3, u = 4e4; u - o > 0.4;) {
+                var s = tc((e = (u + o) * 0.5));
+                s[2] / s[0] >= a / i ? (u = e) : (o = e);
             }
             return td(e);
         };
@@ -1012,24 +1013,24 @@ e.exports = (function () {
                     for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
                     return new (Function.prototype.bind.apply(d, [null].concat(e, ["temp"])))();
                 }),
-        (l.format.temp = l.format.kelvin = l.format.temperature = tc));
+        (s.format.temp = s.format.kelvin = s.format.temperature = tc));
     var tp = u.unpack,
-        ty = Math.cbrt,
-        tm = Math.pow,
+        tm = Math.cbrt,
+        ty = Math.pow,
         tv = Math.sign,
         tg = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = tp(e, "rgb"),
                 r = n[0],
-                a = n[1],
-                o = n[2],
-                i = [tb(r / 255), tb(a / 255), tb(o / 255)],
-                u = i[0],
-                l = i[1],
-                s = i[2],
-                c = ty(0.4122214708 * u + 0.5363325363 * l + 0.0514459929 * s),
-                f = ty(0.2119034982 * u + 0.6806995451 * l + 0.1073969566 * s),
-                d = ty(0.0883024619 * u + 0.2817188376 * l + 0.6299787005 * s);
+                i = n[1],
+                a = n[2],
+                o = [tb(r / 255), tb(i / 255), tb(a / 255)],
+                u = o[0],
+                s = o[1],
+                l = o[2],
+                c = tm(0.4122214708 * u + 0.5363325363 * s + 0.0514459929 * l),
+                f = tm(0.2119034982 * u + 0.6806995451 * s + 0.1073969566 * l),
+                d = tm(0.0883024619 * u + 0.2817188376 * s + 0.6299787005 * l);
             return [
                 0.2104542553 * c + 0.793617785 * f - 0.0040720468 * d,
                 1.9779984951 * c - 2.428592205 * f + 0.4505937099 * d,
@@ -1038,29 +1039,29 @@ e.exports = (function () {
         };
     function tb(e) {
         var t = Math.abs(e);
-        return t < 0.04045 ? e / 12.92 : (tv(e) || 1) * tm((t + 0.055) / 1.055, 2.4);
+        return t < 0.04045 ? e / 12.92 : (tv(e) || 1) * ty((t + 0.055) / 1.055, 2.4);
     }
-    var tw = u.unpack,
-        t_ = Math.pow,
+    var t_ = u.unpack,
+        tw = Math.pow,
         tk = Math.sign,
         tx = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-            var n = (e = tw(e, "lab"))[0],
+            var n = (e = t_(e, "lab"))[0],
                 r = e[1],
-                a = e[2],
-                o = t_(n + 0.3963377774 * r + 0.2158037573 * a, 3),
-                i = t_(n - 0.1055613458 * r - 0.0638541728 * a, 3),
-                u = t_(n - 0.0894841775 * r - 1.291485548 * a, 3);
+                i = e[2],
+                a = tw(n + 0.3963377774 * r + 0.2158037573 * i, 3),
+                o = tw(n - 0.1055613458 * r - 0.0638541728 * i, 3),
+                u = tw(n - 0.0894841775 * r - 1.291485548 * i, 3);
             return [
-                255 * tS(4.0767416621 * o - 3.3077115913 * i + 0.2309699292 * u),
-                255 * tS(-1.2684380046 * o + 2.6097574011 * i - 0.3413193965 * u),
-                255 * tS(-0.0041960863 * o - 0.7034186147 * i + 1.707614701 * u),
+                255 * tS(4.0767416621 * a - 3.3077115913 * o + 0.2309699292 * u),
+                255 * tS(-1.2684380046 * a + 2.6097574011 * o - 0.3413193965 * u),
+                255 * tS(-0.0041960863 * a - 0.7034186147 * o + 1.707614701 * u),
                 e.length > 3 ? e[3] : 1,
             ];
         };
     function tS(e) {
         var t = Math.abs(e);
-        return t > 0.0031308 ? (tk(e) || 1) * (1.055 * t_(t, 1 / 2.4) - 0.055) : 12.92 * e;
+        return t > 0.0031308 ? (tk(e) || 1) * (1.055 * tw(t, 1 / 2.4) - 0.055) : 12.92 * e;
     }
     var tO = u.unpack,
         tE = u.type;
@@ -1071,8 +1072,8 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["oklab"])))();
         }),
-        (l.format.oklab = tx),
-        l.autodetect.push({
+        (s.format.oklab = tx),
+        s.autodetect.push({
             p: 3,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
@@ -1080,38 +1081,38 @@ e.exports = (function () {
             },
         }));
     var tT = u.unpack,
-        tC = u.unpack,
-        tR = u.unpack,
-        tA = u.type,
-        tM = function () {
+        tA = u.unpack,
+        tP = u.unpack,
+        tC = u.type,
+        tR = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = tT(e, "rgb"),
                 r = tg(n[0], n[1], n[2]);
-            return eQ(r[0], r[1], r[2]);
+            return eK(r[0], r[1], r[2]);
         };
     ((d.prototype.oklch = function () {
-        return tM(this._rgb);
+        return tR(this._rgb);
     }),
         (h.oklch = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["oklch"])))();
         }),
-        (l.format.oklch = function () {
+        (s.format.oklch = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-            var n = e3((e = tC(e, "lch"))[0], e[1], e[2]),
+            var n = e3((e = tA(e, "lch"))[0], e[1], e[2]),
                 r = tx(n[0], n[1], n[2]);
             return [r[0], r[1], r[2], e.length > 3 ? e[3] : 1];
         }),
-        l.autodetect.push({
+        s.autodetect.push({
             p: 3,
             test: function () {
                 for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
-                if ("array" === tA((e = tR(e, "oklch"))) && 3 === e.length) return "oklch";
+                if ("array" === tC((e = tP(e, "oklch"))) && 3 === e.length) return "oklch";
             },
         }));
-    var tP = u.type;
+    var tj = u.type;
     ((d.prototype.alpha = function (e, t) {
-        return (void 0 === t && (t = !1), void 0 !== e && "number" === tP(e))
+        return (void 0 === t && (t = !1), void 0 !== e && "number" === tj(e))
             ? t
                 ? ((this._rgb[3] = e), this)
                 : new d([this._rgb[0], this._rgb[1], this._rgb[2], e], "rgb")
@@ -1134,55 +1135,55 @@ e.exports = (function () {
             var t = e.split("."),
                 n = t[0],
                 r = t[1],
-                a = this[n]();
-            if (!r) return a;
-            var o = n.indexOf(r) - 2 * ("ok" === n.substr(0, 2));
-            if (o > -1) return a[o];
+                i = this[n]();
+            if (!r) return i;
+            var a = n.indexOf(r) - 2 * ("ok" === n.substr(0, 2));
+            if (a > -1) return i[a];
             throw Error("unknown channel " + r + " in mode " + n);
         }));
     var tD = u.type,
-        tj = Math.pow;
+        tM = Math.pow;
     d.prototype.luminance = function (e) {
         if (void 0 !== e && "number" === tD(e)) {
             if (0 === e) return new d([0, 0, 0, this._rgb[3]], "rgb");
             if (1 === e) return new d([255, 255, 255, this._rgb[3]], "rgb");
             var t = this.luminance(),
                 n = 20,
-                r = function (t, a) {
-                    var o = t.interpolate(a, 0.5, "rgb"),
-                        i = o.luminance();
-                    return !(1e-7 > Math.abs(e - i)) && n-- ? (i > e ? r(t, o) : r(o, a)) : o;
+                r = function (t, i) {
+                    var a = t.interpolate(i, 0.5, "rgb"),
+                        o = a.luminance();
+                    return !(1e-7 > Math.abs(e - o)) && n-- ? (o > e ? r(t, a) : r(a, i)) : a;
                 },
-                a = (t > e ? r(new d([0, 0, 0]), this) : r(this, new d([255, 255, 255]))).rgb();
-            return new d(a.concat([this._rgb[3]]));
+                i = (t > e ? r(new d([0, 0, 0]), this) : r(this, new d([255, 255, 255]))).rgb();
+            return new d(i.concat([this._rgb[3]]));
         }
-        return tN.apply(void 0, this._rgb.slice(0, 3));
+        return tz.apply(void 0, this._rgb.slice(0, 3));
     };
-    var tN = function (e, t, n) {
-            return ((e = tL(e)), 0.2126 * e + 0.7152 * (t = tL(t)) + 0.0722 * (n = tL(n)));
+    var tz = function (e, t, n) {
+            return ((e = tN(e)), 0.2126 * e + 0.7152 * (t = tN(t)) + 0.0722 * (n = tN(n)));
         },
-        tL = function (e) {
-            return (e /= 255) <= 0.03928 ? e / 12.92 : tj((e + 0.055) / 1.055, 2.4);
+        tN = function (e) {
+            return (e /= 255) <= 0.03928 ? e / 12.92 : tM((e + 0.055) / 1.055, 2.4);
         },
-        tz = {},
-        tU = u.type,
-        tI = function (e, t, n) {
+        tL = {},
+        tI = u.type,
+        tU = function (e, t, n) {
             void 0 === n && (n = 0.5);
-            for (var r = [], a = arguments.length - 3; a-- > 0;) r[a] = arguments[a + 3];
-            var o = r[0] || "lrgb";
-            if ((tz[o] || r.length || (o = Object.keys(tz)[0]), !tz[o]))
-                throw Error("interpolation mode " + o + " is not defined");
+            for (var r = [], i = arguments.length - 3; i-- > 0;) r[i] = arguments[i + 3];
+            var a = r[0] || "lrgb";
+            if ((tL[a] || r.length || (a = Object.keys(tL)[0]), !tL[a]))
+                throw Error("interpolation mode " + a + " is not defined");
             return (
-                "object" !== tU(e) && (e = new d(e)),
-                "object" !== tU(t) && (t = new d(t)),
-                tz[o](e, t, n).alpha(e.alpha() + n * (t.alpha() - e.alpha()))
+                "object" !== tI(e) && (e = new d(e)),
+                "object" !== tI(t) && (t = new d(t)),
+                tL[a](e, t, n).alpha(e.alpha() + n * (t.alpha() - e.alpha()))
             );
         };
     ((d.prototype.mix = d.prototype.interpolate =
         function (e, t) {
             void 0 === t && (t = 0.5);
             for (var n = [], r = arguments.length - 2; r-- > 0;) n[r] = arguments[r + 2];
-            return tI.apply(void 0, [this, e, t].concat(n));
+            return tU.apply(void 0, [this, e, t].concat(n));
         }),
         (d.prototype.premultiply = function (e) {
             void 0 === e && (e = !1);
@@ -1200,140 +1201,140 @@ e.exports = (function () {
         (d.prototype.desaturate = function (e) {
             return (void 0 === e && (e = 1), this.saturate(-e));
         }));
-    var tY = u.type;
+    var tF = u.type;
     ((d.prototype.set = function (e, t, n) {
         void 0 === n && (n = !1);
         var r = e.split("."),
-            a = r[0],
-            o = r[1],
-            i = this[a]();
-        if (!o) return i;
-        var u = a.indexOf(o) - 2 * ("ok" === a.substr(0, 2));
+            i = r[0],
+            a = r[1],
+            o = this[i]();
+        if (!a) return o;
+        var u = i.indexOf(a) - 2 * ("ok" === i.substr(0, 2));
         if (u > -1) {
-            if ("string" == tY(t))
+            if ("string" == tF(t))
                 switch (t.charAt(0)) {
                     case "+":
                     case "-":
-                        i[u] += +t;
+                        o[u] += +t;
                         break;
                     case "*":
-                        i[u] *= t.substr(1);
+                        o[u] *= t.substr(1);
                         break;
                     case "/":
-                        i[u] /= t.substr(1);
+                        o[u] /= t.substr(1);
                         break;
                     default:
-                        i[u] = +t;
+                        o[u] = +t;
                 }
-            else if ("number" === tY(t)) i[u] = t;
+            else if ("number" === tF(t)) o[u] = t;
             else throw Error("unsupported value for Color.set");
-            var l = new d(i, a);
-            return n ? ((this._rgb = l._rgb), this) : l;
+            var s = new d(o, i);
+            return n ? ((this._rgb = s._rgb), this) : s;
         }
-        throw Error("unknown channel " + o + " in mode " + a);
+        throw Error("unknown channel " + a + " in mode " + i);
     }),
-        (tz.rgb = function (e, t, n) {
+        (tL.rgb = function (e, t, n) {
             var r = e._rgb,
-                a = t._rgb;
-            return new d(r[0] + n * (a[0] - r[0]), r[1] + n * (a[1] - r[1]), r[2] + n * (a[2] - r[2]), "rgb");
+                i = t._rgb;
+            return new d(r[0] + n * (i[0] - r[0]), r[1] + n * (i[1] - r[1]), r[2] + n * (i[2] - r[2]), "rgb");
         }));
-    var tF = Math.sqrt,
-        tW = Math.pow;
-    ((tz.lrgb = function (e, t, n) {
+    var tY = Math.sqrt,
+        t$ = Math.pow;
+    ((tL.lrgb = function (e, t, n) {
         var r = e._rgb,
-            a = r[0],
-            o = r[1],
-            i = r[2],
+            i = r[0],
+            a = r[1],
+            o = r[2],
             u = t._rgb,
-            l = u[0],
-            s = u[1],
+            s = u[0],
+            l = u[1],
             c = u[2];
         return new d(
-            tF(tW(a, 2) * (1 - n) + tW(l, 2) * n),
-            tF(tW(o, 2) * (1 - n) + tW(s, 2) * n),
-            tF(tW(i, 2) * (1 - n) + tW(c, 2) * n),
+            tY(t$(i, 2) * (1 - n) + t$(s, 2) * n),
+            tY(t$(a, 2) * (1 - n) + t$(l, 2) * n),
+            tY(t$(o, 2) * (1 - n) + t$(c, 2) * n),
             "rgb",
         );
     }),
-        (tz.lab = function (e, t, n) {
+        (tL.lab = function (e, t, n) {
             var r = e.lab(),
-                a = t.lab();
-            return new d(r[0] + n * (a[0] - r[0]), r[1] + n * (a[1] - r[1]), r[2] + n * (a[2] - r[2]), "lab");
+                i = t.lab();
+            return new d(r[0] + n * (i[0] - r[0]), r[1] + n * (i[1] - r[1]), r[2] + n * (i[2] - r[2]), "lab");
         }));
-    var tB = function (e, t, n, r) {
-            var a, o, i, u, l, s, c, f, h, p, y, m, v, g;
+    var tZ = function (e, t, n, r) {
+            var i, a, o, u, s, l, c, f, h, p, m, y, v, g;
             return (
                 "hsl" === r
-                    ? ((i = e.hsl()), (u = t.hsl()))
+                    ? ((o = e.hsl()), (u = t.hsl()))
                     : "hsv" === r
-                      ? ((i = e.hsv()), (u = t.hsv()))
+                      ? ((o = e.hsv()), (u = t.hsv()))
                       : "hcg" === r
-                        ? ((i = e.hcg()), (u = t.hcg()))
+                        ? ((o = e.hcg()), (u = t.hcg()))
                         : "hsi" === r
-                          ? ((i = e.hsi()), (u = t.hsi()))
+                          ? ((o = e.hsi()), (u = t.hsi()))
                           : "lch" === r || "hcl" === r
-                            ? ((r = "hcl"), (i = e.hcl()), (u = t.hcl()))
-                            : "oklch" === r && ((i = e.oklch().reverse()), (u = t.oklch().reverse())),
+                            ? ((r = "hcl"), (o = e.hcl()), (u = t.hcl()))
+                            : "oklch" === r && ((o = e.oklch().reverse()), (u = t.oklch().reverse())),
                 ("h" === r.substr(0, 1) || "oklch" === r) &&
-                    ((l = (a = i)[0]), (c = a[1]), (h = a[2]), (s = (o = u)[0]), (f = o[1]), (p = o[2])),
-                isNaN(l) || isNaN(s)
-                    ? isNaN(l)
-                        ? isNaN(s)
-                            ? (m = 0 / 0)
-                            : ((m = s), (1 == h || 0 == h) && "hsv" != r && (y = f))
-                        : ((m = l), (1 == p || 0 == p) && "hsv" != r && (y = c))
-                    : ((g = s > l && s - l > 180 ? s - (l + 360) : s < l && l - s > 180 ? s + 360 - l : s - l),
-                      (m = l + n * g)),
-                void 0 === y && (y = c + n * (f - c)),
+                    ((s = (i = o)[0]), (c = i[1]), (h = i[2]), (l = (a = u)[0]), (f = a[1]), (p = a[2])),
+                isNaN(s) || isNaN(l)
+                    ? isNaN(s)
+                        ? isNaN(l)
+                            ? (y = 0 / 0)
+                            : ((y = l), (1 == h || 0 == h) && "hsv" != r && (m = f))
+                        : ((y = s), (1 == p || 0 == p) && "hsv" != r && (m = c))
+                    : ((g = l > s && l - s > 180 ? l - (s + 360) : l < s && s - l > 180 ? l + 360 - s : l - s),
+                      (y = s + n * g)),
+                void 0 === m && (m = c + n * (f - c)),
                 (v = h + n * (p - h)),
-                "oklch" === r ? new d([v, y, m], r) : new d([m, y, v], r)
+                "oklch" === r ? new d([v, m, y], r) : new d([y, m, v], r)
             );
         },
-        tH = function (e, t, n) {
-            return tB(e, t, n, "lch");
+        tW = function (e, t, n) {
+            return tZ(e, t, n, "lch");
         };
-    ((tz.lch = tH),
-        (tz.hcl = tH),
-        (tz.num = function (e, t, n) {
+    ((tL.lch = tW),
+        (tL.hcl = tW),
+        (tL.num = function (e, t, n) {
             var r = e.num();
             return new d(r + n * (t.num() - r), "num");
         }),
-        (tz.hcg = function (e, t, n) {
-            return tB(e, t, n, "hcg");
+        (tL.hcg = function (e, t, n) {
+            return tZ(e, t, n, "hcg");
         }),
-        (tz.hsi = function (e, t, n) {
-            return tB(e, t, n, "hsi");
+        (tL.hsi = function (e, t, n) {
+            return tZ(e, t, n, "hsi");
         }),
-        (tz.hsl = function (e, t, n) {
-            return tB(e, t, n, "hsl");
+        (tL.hsl = function (e, t, n) {
+            return tZ(e, t, n, "hsl");
         }),
-        (tz.hsv = function (e, t, n) {
-            return tB(e, t, n, "hsv");
+        (tL.hsv = function (e, t, n) {
+            return tZ(e, t, n, "hsv");
         }),
-        (tz.oklab = function (e, t, n) {
+        (tL.oklab = function (e, t, n) {
             var r = e.oklab(),
-                a = t.oklab();
-            return new d(r[0] + n * (a[0] - r[0]), r[1] + n * (a[1] - r[1]), r[2] + n * (a[2] - r[2]), "oklab");
+                i = t.oklab();
+            return new d(r[0] + n * (i[0] - r[0]), r[1] + n * (i[1] - r[1]), r[2] + n * (i[2] - r[2]), "oklab");
         }),
-        (tz.oklch = function (e, t, n) {
-            return tB(e, t, n, "oklch");
+        (tL.oklch = function (e, t, n) {
+            return tZ(e, t, n, "oklch");
         }));
-    var tZ = u.clip_rgb,
-        tq = Math.pow,
-        t$ = Math.sqrt,
+    var tB = u.clip_rgb,
+        tH = Math.pow,
+        tq = Math.sqrt,
         tV = Math.PI,
         tG = Math.cos,
         tX = Math.sin,
-        tQ = Math.atan2,
-        tK = function (e, t) {
-            for (var n = e.length, r = [0, 0, 0, 0], a = 0; a < e.length; a++) {
-                var o = e[a],
-                    i = t[a] / n,
-                    u = o._rgb;
-                ((r[0] += tq(u[0], 2) * i), (r[1] += tq(u[1], 2) * i), (r[2] += tq(u[2], 2) * i), (r[3] += u[3] * i));
+        tK = Math.atan2,
+        tQ = function (e, t) {
+            for (var n = e.length, r = [0, 0, 0, 0], i = 0; i < e.length; i++) {
+                var a = e[i],
+                    o = t[i] / n,
+                    u = a._rgb;
+                ((r[0] += tH(u[0], 2) * o), (r[1] += tH(u[1], 2) * o), (r[2] += tH(u[2], 2) * o), (r[3] += u[3] * o));
             }
             return (
-                (r[0] = t$(r[0])), (r[1] = t$(r[1])), (r[2] = t$(r[2])), r[3] > 0.9999999 && (r[3] = 1), new d(tZ(r))
+                (r[0] = tq(r[0])), (r[1] = tq(r[1])), (r[2] = tq(r[2])), r[3] > 0.9999999 && (r[3] = 1), new d(tB(r))
             );
         },
         tJ = u.type,
@@ -1342,18 +1343,18 @@ e.exports = (function () {
             var t = "rgb",
                 n = h("#ccc"),
                 r = 0,
-                a = [0, 1],
-                o = [],
-                i = [0, 0],
+                i = [0, 1],
+                a = [],
+                o = [0, 0],
                 u = !1,
-                l = [],
-                s = !1,
+                s = [],
+                l = !1,
                 c = 0,
                 f = 1,
                 d = !1,
                 p = {},
-                y = !0,
-                m = 1,
+                m = !0,
+                y = 1,
                 v = function (e) {
                     if (
                         ("string" === tJ((e = e || ["#fff", "#000"])) &&
@@ -1364,10 +1365,10 @@ e.exports = (function () {
                     ) {
                         (1 === e.length && (e = [e[0], e[0]]), (e = e.slice(0)));
                         for (var t = 0; t < e.length; t++) e[t] = h(e[t]);
-                        o.length = 0;
-                        for (var n = 0; n < e.length; n++) o.push(n / (e.length - 1));
+                        a.length = 0;
+                        for (var n = 0; n < e.length; n++) a.push(n / (e.length - 1));
                     }
-                    return (k(), (l = e));
+                    return (k(), (s = e));
                 },
                 g = function (e) {
                     if (null != u) {
@@ -1379,51 +1380,51 @@ e.exports = (function () {
                 b = function (e) {
                     return e;
                 },
-                w = function (e) {
+                _ = function (e) {
                     return e;
                 },
-                _ = function (e, r) {
+                w = function (e, r) {
                     if ((null == r && (r = !1), isNaN(e) || null === e)) return n;
-                    if (r) s = e;
+                    if (r) l = e;
                     else if (u && u.length > 2) {
-                        var a, s;
-                        s = g(e) / (u.length - 2);
-                    } else s = f !== c ? (e - c) / (f - c) : 1;
-                    ((s = w(s)), r || (s = b(s)), 1 !== m && (s = t0(s, m)));
-                    var d = Math.floor(1e4 * (s = Math.min(1, Math.max(0, (s = i[0] + s * (1 - i[0] - i[1]))))));
-                    if (y && p[d]) a = p[d];
+                        var i, l;
+                        l = g(e) / (u.length - 2);
+                    } else l = f !== c ? (e - c) / (f - c) : 1;
+                    ((l = _(l)), r || (l = b(l)), 1 !== y && (l = t0(l, y)));
+                    var d = Math.floor(1e4 * (l = Math.min(1, Math.max(0, (l = o[0] + l * (1 - o[0] - o[1]))))));
+                    if (m && p[d]) i = p[d];
                     else {
-                        if ("array" === tJ(l))
-                            for (var v = 0; v < o.length; v++) {
-                                var _ = o[v];
-                                if (s <= _ || (s >= _ && v === o.length - 1)) {
-                                    a = l[v];
+                        if ("array" === tJ(s))
+                            for (var v = 0; v < a.length; v++) {
+                                var w = a[v];
+                                if (l <= w || (l >= w && v === a.length - 1)) {
+                                    i = s[v];
                                     break;
                                 }
-                                if (s > _ && s < o[v + 1]) {
-                                    ((s = (s - _) / (o[v + 1] - _)), (a = h.interpolate(l[v], l[v + 1], s, t)));
+                                if (l > w && l < a[v + 1]) {
+                                    ((l = (l - w) / (a[v + 1] - w)), (i = h.interpolate(s[v], s[v + 1], l, t)));
                                     break;
                                 }
                             }
-                        else "function" === tJ(l) && (a = l(s));
-                        y && (p[d] = a);
+                        else "function" === tJ(s) && (i = s(l));
+                        m && (p[d] = i);
                     }
-                    return a;
+                    return i;
                 },
                 k = function () {
                     return (p = {});
                 };
             v(e);
             var x = function (e) {
-                var t = h(_(e));
-                return s && t[s] ? t[s]() : t;
+                var t = h(w(e));
+                return l && t[l] ? t[l]() : t;
             };
             return (
                 (x.classes = function (e) {
                     if (null != e) {
-                        if ("array" === tJ(e)) ((u = e), (a = [e[0], e[e.length - 1]]));
+                        if ("array" === tJ(e)) ((u = e), (i = [e[0], e[e.length - 1]]));
                         else {
-                            var t = h.analyze(a);
+                            var t = h.analyze(i);
                             u = 0 === e ? [t.min, t.max] : h.limits(t, "e", e);
                         }
                         return x;
@@ -1431,35 +1432,35 @@ e.exports = (function () {
                     return u;
                 }),
                 (x.domain = function (e) {
-                    if (!arguments.length) return a;
-                    ((c = e[0]), (f = e[e.length - 1]), (o = []));
-                    var t = l.length;
+                    if (!arguments.length) return i;
+                    ((c = e[0]), (f = e[e.length - 1]), (a = []));
+                    var t = s.length;
                     if (e.length === t && c !== f)
                         for (var n = 0, r = Array.from(e); n < r.length; n += 1) {
-                            var i = r[n];
-                            o.push((i - c) / (f - c));
+                            var o = r[n];
+                            a.push((o - c) / (f - c));
                         }
                     else {
-                        for (var u = 0; u < t; u++) o.push(u / (t - 1));
+                        for (var u = 0; u < t; u++) a.push(u / (t - 1));
                         if (e.length > 2) {
-                            var s = e.map(function (t, n) {
+                            var l = e.map(function (t, n) {
                                     return n / (e.length - 1);
                                 }),
                                 d = e.map(function (e) {
                                     return (e - c) / (f - c);
                                 });
                             d.every(function (e, t) {
-                                return s[t] === e;
+                                return l[t] === e;
                             }) ||
-                                (w = function (e) {
+                                (_ = function (e) {
                                     if (e <= 0 || e >= 1) return e;
                                     for (var t = 0; e >= d[t + 1];) t++;
                                     var n = (e - d[t]) / (d[t + 1] - d[t]);
-                                    return s[t] + n * (s[t + 1] - s[t]);
+                                    return l[t] + n * (l[t + 1] - l[t]);
                                 });
                         }
                     }
-                    return ((a = [c, f]), x);
+                    return ((i = [c, f]), x);
                 }),
                 (x.mode = function (e) {
                     return arguments.length ? ((t = e), k(), x) : t;
@@ -1468,7 +1469,7 @@ e.exports = (function () {
                     return (v(e), x);
                 }),
                 (x.out = function (e) {
-                    return ((s = e), x);
+                    return ((l = e), x);
                 }),
                 (x.spread = function (e) {
                     return arguments.length ? ((r = e), x) : r;
@@ -1481,20 +1482,20 @@ e.exports = (function () {
                         (b = d
                             ? function (e) {
                                   for (
-                                      var t = _(0, !0).lab()[0],
-                                          n = _(1, !0).lab()[0],
+                                      var t = w(0, !0).lab()[0],
+                                          n = w(1, !0).lab()[0],
                                           r = t > n,
-                                          a = _(e, !0).lab()[0],
-                                          o = t + (n - t) * e,
-                                          i = a - o,
+                                          i = w(e, !0).lab()[0],
+                                          a = t + (n - t) * e,
+                                          o = i - a,
                                           u = 0,
-                                          l = 1,
-                                          s = 20;
-                                      Math.abs(i) > 0.01 && s-- > 0;
+                                          s = 1,
+                                          l = 20;
+                                      Math.abs(o) > 0.01 && l-- > 0;
                                   )
-                                      (r && (i *= -1),
-                                          i < 0 ? ((u = e), (e += (l - e) * 0.5)) : ((l = e), (e += (u - e) * 0.5)),
-                                          (i = (a = _(e, !0).lab()[0]) - o));
+                                      (r && (o *= -1),
+                                          o < 0 ? ((u = e), (e += (s - e) * 0.5)) : ((s = e), (e += (u - e) * 0.5)),
+                                          (o = (i = w(e, !0).lab()[0]) - a));
                                   return e;
                               }
                             : function (e) {
@@ -1504,35 +1505,35 @@ e.exports = (function () {
                     );
                 }),
                 (x.padding = function (e) {
-                    return null != e ? ("number" === tJ(e) && (e = [e, e]), (i = e), x) : i;
+                    return null != e ? ("number" === tJ(e) && (e = [e, e]), (o = e), x) : o;
                 }),
                 (x.colors = function (t, n) {
                     arguments.length < 2 && (n = "hex");
                     var r = [];
-                    if (0 == arguments.length) r = l.slice(0);
+                    if (0 == arguments.length) r = s.slice(0);
                     else if (1 === t) r = [x(0.5)];
                     else if (t > 1) {
-                        var o = a[0],
-                            i = a[1] - o;
+                        var a = i[0],
+                            o = i[1] - a;
                         r = (function (e, t) {
                             for (
-                                var n = [], r = 0 < e, a = t ? (r ? e + 1 : e - 1) : e, o = 0;
-                                r ? o < a : o > a;
-                                r ? o++ : o--
+                                var n = [], r = 0 < e, i = t ? (r ? e + 1 : e - 1) : e, a = 0;
+                                r ? a < i : a > i;
+                                r ? a++ : a--
                             )
-                                n.push(o);
+                                n.push(a);
                             return n;
                         })(t, !1).map(function (e) {
-                            return x(o + (e / (t - 1)) * i);
+                            return x(a + (e / (t - 1)) * o);
                         });
                     } else {
                         e = [];
-                        var s = [];
+                        var l = [];
                         if (u && u.length > 2)
                             for (var c = 1, f = u.length, d = 1 <= f; d ? c < f : c > f; d ? c++ : c--)
-                                s.push((u[c - 1] + u[c]) * 0.5);
-                        else s = a;
-                        r = s.map(function (e) {
+                                l.push((u[c - 1] + u[c]) * 0.5);
+                        else l = i;
+                        r = l.map(function (e) {
                             return x(e);
                         });
                     }
@@ -1545,10 +1546,10 @@ e.exports = (function () {
                     );
                 }),
                 (x.cache = function (e) {
-                    return null != e ? ((y = e), x) : y;
+                    return null != e ? ((m = e), x) : m;
                 }),
                 (x.gamma = function (e) {
-                    return null != e ? ((m = e), x) : m;
+                    return null != e ? ((y = e), x) : y;
                 }),
                 (x.nodata = function (e) {
                     return null != e ? ((n = h(e)), x) : n;
@@ -1558,83 +1559,83 @@ e.exports = (function () {
         },
         t2 = function (e) {
             for (var t = [1, 1], n = 1; n < e; n++) {
-                for (var r = [1], a = 1; a <= t.length; a++) r[a] = (t[a] || 0) + t[a - 1];
+                for (var r = [1], i = 1; i <= t.length; i++) r[i] = (t[i] || 0) + t[i - 1];
                 t = r;
             }
             return t;
         },
         t3 = function (e) {
-            var t, n, r, a, o, i, u, l, s, c, f;
+            var t, n, r, i, a, o, u, s, l, c, f;
             if (
                 2 ===
                 (e = e.map(function (e) {
                     return new d(e);
                 })).length
             )
-                ((o = (t = e.map(function (e) {
+                ((a = (t = e.map(function (e) {
                     return e.lab();
                 }))[0]),
-                    (i = t[1]),
-                    (a = function (e) {
+                    (o = t[1]),
+                    (i = function (e) {
                         return new d(
                             [0, 1, 2].map(function (t) {
-                                return o[t] + e * (i[t] - o[t]);
+                                return a[t] + e * (o[t] - a[t]);
                             }),
                             "lab",
                         );
                     }));
             else if (3 === e.length)
-                ((o = (n = e.map(function (e) {
+                ((a = (n = e.map(function (e) {
                     return e.lab();
                 }))[0]),
-                    (i = n[1]),
+                    (o = n[1]),
                     (u = n[2]),
-                    (a = function (e) {
+                    (i = function (e) {
                         return new d(
                             [0, 1, 2].map(function (t) {
-                                return (1 - e) * (1 - e) * o[t] + 2 * (1 - e) * e * i[t] + e * e * u[t];
+                                return (1 - e) * (1 - e) * a[t] + 2 * (1 - e) * e * o[t] + e * e * u[t];
                             }),
                             "lab",
                         );
                     }));
             else if (4 === e.length)
-                ((o = (r = e.map(function (e) {
+                ((a = (r = e.map(function (e) {
                     return e.lab();
                 }))[0]),
-                    (i = r[1]),
+                    (o = r[1]),
                     (u = r[2]),
-                    (l = r[3]),
-                    (a = function (e) {
+                    (s = r[3]),
+                    (i = function (e) {
                         return new d(
                             [0, 1, 2].map(function (t) {
                                 return (
-                                    (1 - e) * (1 - e) * (1 - e) * o[t] +
-                                    3 * (1 - e) * (1 - e) * e * i[t] +
+                                    (1 - e) * (1 - e) * (1 - e) * a[t] +
+                                    3 * (1 - e) * (1 - e) * e * o[t] +
                                     3 * (1 - e) * e * e * u[t] +
-                                    e * e * e * l[t]
+                                    e * e * e * s[t]
                                 );
                             }),
                             "lab",
                         );
                     }));
             else if (e.length >= 5)
-                ((s = e.map(function (e) {
+                ((l = e.map(function (e) {
                     return e.lab();
                 })),
                     (c = t2((f = e.length - 1))),
-                    (a = function (e) {
+                    (i = function (e) {
                         var t = 1 - e;
                         return new d(
                             [0, 1, 2].map(function (n) {
-                                return s.reduce(function (r, a, o) {
-                                    return r + c[o] * Math.pow(t, f - o) * Math.pow(e, o) * a[n];
+                                return l.reduce(function (r, i, a) {
+                                    return r + c[a] * Math.pow(t, f - a) * Math.pow(e, a) * i[n];
                                 }, 0);
                             }),
                             "lab",
                         );
                     }));
             else throw RangeError("No point in running bezier with only one color.");
-            return a;
+            return i;
         },
         t5 = function (e, t, n) {
             if (!t5[n]) throw Error("unknown blend mode " + n);
@@ -1643,8 +1644,8 @@ e.exports = (function () {
         t4 = function (e) {
             return function (t, n) {
                 var r = h(n).rgb(),
-                    a = h(t).rgb();
-                return h.rgb(e(r, a));
+                    i = h(t).rgb();
+                return h.rgb(e(r, i));
             };
         },
         t6 = function (e) {
@@ -1701,18 +1702,18 @@ e.exports = (function () {
             nt = Math.sin,
             nn = Math.cos,
             nr = Math.floor,
-            na = Math.random,
-            no = Math.log,
-            ni = Math.pow,
+            ni = Math.random,
+            na = Math.log,
+            no = Math.pow,
             nu = Math.floor,
-            nl = Math.abs,
-            ns = function (e, t) {
+            ns = Math.abs,
+            nl = function (e, t) {
                 void 0 === t && (t = null);
                 var n = { min: Number.MAX_VALUE, max: -1 * Number.MAX_VALUE, sum: 0, values: [], count: 0 };
                 return (
-                    "object" === o(e) && (e = Object.values(e)),
+                    "object" === a(e) && (e = Object.values(e)),
                     e.forEach(function (e) {
-                        (t && "object" === o(e) && (e = e[t]),
+                        (t && "object" === a(e) && (e = e[t]),
                             null == e ||
                                 isNaN(e) ||
                                 (n.values.push(e),
@@ -1729,75 +1730,75 @@ e.exports = (function () {
                 );
             },
             nc = function (e, t, n) {
-                (void 0 === t && (t = "equal"), void 0 === n && (n = 7), "array" == o(e) && (e = ns(e)));
+                (void 0 === t && (t = "equal"), void 0 === n && (n = 7), "array" == a(e) && (e = nl(e)));
                 var r = e.min,
-                    a = e.max,
-                    i = e.values.sort(function (e, t) {
+                    i = e.max,
+                    o = e.values.sort(function (e, t) {
                         return e - t;
                     });
-                if (1 === n) return [r, a];
+                if (1 === n) return [r, i];
                 var u = [];
-                if (("c" === t.substr(0, 1) && (u.push(r), u.push(a)), "e" === t.substr(0, 1))) {
+                if (("c" === t.substr(0, 1) && (u.push(r), u.push(i)), "e" === t.substr(0, 1))) {
                     u.push(r);
-                    for (var l = 1; l < n; l++) u.push(r + (l / n) * (a - r));
-                    u.push(a);
+                    for (var s = 1; s < n; s++) u.push(r + (s / n) * (i - r));
+                    u.push(i);
                 } else if ("l" === t.substr(0, 1)) {
                     if (r <= 0) throw Error("Logarithmic scales are only possible for values > 0");
-                    var s = Math.LOG10E * no(r),
-                        c = Math.LOG10E * no(a);
+                    var l = Math.LOG10E * na(r),
+                        c = Math.LOG10E * na(i);
                     u.push(r);
-                    for (var f = 1; f < n; f++) u.push(ni(10, s + (f / n) * (c - s)));
-                    u.push(a);
+                    for (var f = 1; f < n; f++) u.push(no(10, l + (f / n) * (c - l)));
+                    u.push(i);
                 } else if ("q" === t.substr(0, 1)) {
                     u.push(r);
                     for (var d = 1; d < n; d++) {
-                        var h = ((i.length - 1) * d) / n,
+                        var h = ((o.length - 1) * d) / n,
                             p = nu(h);
-                        if (p === h) u.push(i[p]);
+                        if (p === h) u.push(o[p]);
                         else {
-                            var y = h - p;
-                            u.push(i[p] * (1 - y) + i[p + 1] * y);
+                            var m = h - p;
+                            u.push(o[p] * (1 - m) + o[p + 1] * m);
                         }
                     }
-                    u.push(a);
+                    u.push(i);
                 } else if ("k" === t.substr(0, 1)) {
-                    var m,
-                        v = i.length,
+                    var y,
+                        v = o.length,
                         g = Array(v),
                         b = Array(n),
-                        w = !0,
-                        _ = 0,
+                        _ = !0,
+                        w = 0,
                         k = null;
                     (k = []).push(r);
-                    for (var x = 1; x < n; x++) k.push(r + (x / n) * (a - r));
-                    for (k.push(a); w;) {
+                    for (var x = 1; x < n; x++) k.push(r + (x / n) * (i - r));
+                    for (k.push(i); _;) {
                         for (var S = 0; S < n; S++) b[S] = 0;
                         for (var O = 0; O < v; O++)
-                            for (var E = i[O], T = Number.MAX_VALUE, C = void 0, R = 0; R < n; R++) {
-                                var A = nl(k[R] - E);
-                                (A < T && ((T = A), (C = R)), b[C]++, (g[O] = C));
+                            for (var E = o[O], T = Number.MAX_VALUE, A = void 0, P = 0; P < n; P++) {
+                                var C = ns(k[P] - E);
+                                (C < T && ((T = C), (A = P)), b[A]++, (g[O] = A));
                             }
-                        for (var M = Array(n), P = 0; P < n; P++) M[P] = null;
-                        for (var D = 0; D < v; D++) null === M[(m = g[D])] ? (M[m] = i[D]) : (M[m] += i[D]);
-                        for (var j = 0; j < n; j++) M[j] *= 1 / b[j];
-                        w = !1;
-                        for (var N = 0; N < n; N++)
-                            if (M[N] !== k[N]) {
-                                w = !0;
+                        for (var R = Array(n), j = 0; j < n; j++) R[j] = null;
+                        for (var D = 0; D < v; D++) null === R[(y = g[D])] ? (R[y] = o[D]) : (R[y] += o[D]);
+                        for (var M = 0; M < n; M++) R[M] *= 1 / b[M];
+                        _ = !1;
+                        for (var z = 0; z < n; z++)
+                            if (R[z] !== k[z]) {
+                                _ = !0;
                                 break;
                             }
-                        ((k = M), ++_ > 200 && (w = !1));
+                        ((k = R), ++w > 200 && (_ = !1));
                     }
-                    for (var L = {}, z = 0; z < n; z++) L[z] = [];
-                    for (var U = 0; U < v; U++) L[(m = g[U])].push(i[U]);
-                    for (var I = [], Y = 0; Y < n; Y++) (I.push(L[Y][0]), I.push(L[Y][L[Y].length - 1]));
-                    ((I = I.sort(function (e, t) {
+                    for (var N = {}, L = 0; L < n; L++) N[L] = [];
+                    for (var I = 0; I < v; I++) N[(y = g[I])].push(o[I]);
+                    for (var U = [], F = 0; F < n; F++) (U.push(N[F][0]), U.push(N[F][N[F].length - 1]));
+                    ((U = U.sort(function (e, t) {
                         return e - t;
                     })),
-                        u.push(I[0]));
-                    for (var F = 1; F < I.length; F += 2) {
-                        var W = I[F];
-                        isNaN(W) || -1 !== u.indexOf(W) || u.push(W);
+                        u.push(U[0]));
+                    for (var Y = 1; Y < U.length; Y += 2) {
+                        var $ = U[Y];
+                        isNaN($) || -1 !== u.indexOf($) || u.push($);
                     }
                 }
                 return u;
@@ -1806,13 +1807,13 @@ e.exports = (function () {
             nd = Math.pow,
             nh = Math.min,
             np = Math.max,
-            ny = Math.atan2,
-            nm = Math.abs,
+            nm = Math.atan2,
+            ny = Math.abs,
             nv = Math.cos,
             ng = Math.sin,
             nb = Math.exp,
-            nw = Math.PI,
-            n_ = {
+            n_ = Math.PI,
+            nw = {
                 OrRd: [
                     "#fff7ec",
                     "#fee8c8",
@@ -2195,12 +2196,12 @@ e.exports = (function () {
                 ],
             },
             nk = 0,
-            nx = Object.keys(n_);
+            nx = Object.keys(nw);
         nk < nx.length;
         nk += 1
     ) {
         var nS = nx[nk];
-        n_[nS.toLowerCase()] = n_[nS];
+        nw[nS.toLowerCase()] = nw[nS];
     }
     return (
         (h.average = function (e, t, n) {
@@ -2210,46 +2211,46 @@ e.exports = (function () {
                 (n = Array.from(Array(r)).map(function () {
                     return 1;
                 }));
-            var a =
+            var i =
                 r /
                 n.reduce(function (e, t) {
                     return e + t;
                 });
             if (
                 (n.forEach(function (e, t) {
-                    n[t] *= a;
+                    n[t] *= i;
                 }),
                 (e = e.map(function (e) {
                     return new d(e);
                 })),
                 "lrgb" === t)
             )
-                return tK(e, n);
-            for (var o = e.shift(), i = o.get(t), u = [], l = 0, s = 0, c = 0; c < i.length; c++)
+                return tQ(e, n);
+            for (var a = e.shift(), o = a.get(t), u = [], s = 0, l = 0, c = 0; c < o.length; c++)
                 if (
-                    ((i[c] = (i[c] || 0) * n[0]), u.push(isNaN(i[c]) ? 0 : n[0]), "h" === t.charAt(c) && !isNaN(i[c]))
+                    ((o[c] = (o[c] || 0) * n[0]), u.push(isNaN(o[c]) ? 0 : n[0]), "h" === t.charAt(c) && !isNaN(o[c]))
                 ) {
-                    var f = (i[c] / 180) * tV;
-                    ((l += tG(f) * n[0]), (s += tX(f) * n[0]));
+                    var f = (o[c] / 180) * tV;
+                    ((s += tG(f) * n[0]), (l += tX(f) * n[0]));
                 }
-            var h = o.alpha() * n[0];
+            var h = a.alpha() * n[0];
             e.forEach(function (e, r) {
-                var a = e.get(t);
+                var i = e.get(t);
                 h += e.alpha() * n[r + 1];
-                for (var o = 0; o < i.length; o++)
-                    if (!isNaN(a[o]))
-                        if (((u[o] += n[r + 1]), "h" === t.charAt(o))) {
-                            var c = (a[o] / 180) * tV;
-                            ((l += tG(c) * n[r + 1]), (s += tX(c) * n[r + 1]));
-                        } else i[o] += a[o] * n[r + 1];
+                for (var a = 0; a < o.length; a++)
+                    if (!isNaN(i[a]))
+                        if (((u[a] += n[r + 1]), "h" === t.charAt(a))) {
+                            var c = (i[a] / 180) * tV;
+                            ((s += tG(c) * n[r + 1]), (l += tX(c) * n[r + 1]));
+                        } else o[a] += i[a] * n[r + 1];
             });
-            for (var p = 0; p < i.length; p++)
+            for (var p = 0; p < o.length; p++)
                 if ("h" === t.charAt(p)) {
-                    for (var y = (tQ(s / u[p], l / u[p]) / tV) * 180; y < 0;) y += 360;
-                    for (; y >= 360;) y -= 360;
-                    i[p] = y;
-                } else i[p] = i[p] / u[p];
-            return ((h /= r), new d(i, t).alpha(h > 0.99999 ? 1 : h, !0));
+                    for (var m = (tK(l / u[p], s / u[p]) / tV) * 180; m < 0;) m += 360;
+                    for (; m >= 360;) m -= 360;
+                    o[p] = m;
+                } else o[p] = o[p] / u[p];
+            return ((h /= r), new d(o, t).alpha(h > 0.99999 ? 1 : h, !0));
         }),
         (h.bezier = function (e) {
             var t = t3(e);
@@ -2261,26 +2262,26 @@ e.exports = (function () {
             );
         }),
         (h.blend = t5),
-        (h.cubehelix = function (e, t, n, r, a) {
+        (h.cubehelix = function (e, t, n, r, i) {
             (void 0 === e && (e = 300),
                 void 0 === t && (t = -1.5),
                 void 0 === n && (n = 1),
                 void 0 === r && (r = 1),
-                void 0 === a && (a = [0, 1]));
-            var o,
-                i = 0;
-            "array" === t8(a) ? (o = a[1] - a[0]) : ((o = 0), (a = [a, a]));
+                void 0 === i && (i = [0, 1]));
+            var a,
+                o = 0;
+            "array" === t8(i) ? (a = i[1] - i[0]) : ((a = 0), (i = [i, i]));
             var u = function (u) {
-                var l = t7 * ((e + 120) / 360 + t * u),
-                    s = ne(a[0] + o * u, r),
-                    c = ((0 !== i ? n[0] + u * i : n) * s * (1 - s)) / 2,
-                    f = nn(l),
-                    d = nt(l);
+                var s = t7 * ((e + 120) / 360 + t * u),
+                    l = ne(i[0] + a * u, r),
+                    c = ((0 !== o ? n[0] + u * o : n) * l * (1 - l)) / 2,
+                    f = nn(s),
+                    d = nt(s);
                 return h(
                     t9([
-                        255 * (s + c * (-0.14861 * f + 1.78277 * d)),
-                        255 * (s + c * (-0.29227 * f - 0.90649 * d)),
-                        255 * (s + 1.97294 * f * c),
+                        255 * (l + c * (-0.14861 * f + 1.78277 * d)),
+                        255 * (l + c * (-0.29227 * f - 0.90649 * d)),
+                        255 * (l + 1.97294 * f * c),
                         1,
                     ]),
                 );
@@ -2298,12 +2299,12 @@ e.exports = (function () {
                 (u.hue = function (e) {
                     return null == e
                         ? n
-                        : ("array" === t8((n = e)) ? 0 == (i = n[1] - n[0]) && (n = n[1]) : (i = 0), u);
+                        : ("array" === t8((n = e)) ? 0 == (o = n[1] - n[0]) && (n = n[1]) : (o = 0), u);
                 }),
                 (u.lightness = function (e) {
                     return null == e
-                        ? a
-                        : ("array" === t8(e) ? ((a = e), (o = e[1] - e[0])) : ((a = [e, e]), (o = 0)), u);
+                        ? i
+                        : ("array" === t8(e) ? ((i = e), (a = e[1] - e[0])) : ((i = [e, e]), (a = 0)), u);
                 }),
                 (u.scale = function () {
                     return h.scale(u);
@@ -2312,67 +2313,67 @@ e.exports = (function () {
                 u
             );
         }),
-        (h.mix = h.interpolate = tI),
+        (h.mix = h.interpolate = tU),
         (h.random = function () {
-            for (var e = "#", t = 0; t < 6; t++) e += "0123456789abcdef".charAt(nr(16 * na()));
+            for (var e = "#", t = 0; t < 6; t++) e += "0123456789abcdef".charAt(nr(16 * ni()));
             return new d(e, "hex");
         }),
         (h.scale = t1),
-        (h.analyze = ns),
+        (h.analyze = nl),
         (h.contrast = function (e, t) {
             ((e = new d(e)), (t = new d(t)));
             var n = e.luminance(),
                 r = t.luminance();
             return n > r ? (n + 0.05) / (r + 0.05) : (r + 0.05) / (n + 0.05);
         }),
-        (h.deltaE = function (e, t, n, r, a) {
-            (void 0 === n && (n = 1), void 0 === r && (r = 1), void 0 === a && (a = 1));
-            var o = function (e) {
-                    return (360 * e) / (2 * nw);
+        (h.deltaE = function (e, t, n, r, i) {
+            (void 0 === n && (n = 1), void 0 === r && (r = 1), void 0 === i && (i = 1));
+            var a = function (e) {
+                    return (360 * e) / (2 * n_);
                 },
-                i = function (e) {
-                    return (2 * nw * e) / 360;
+                o = function (e) {
+                    return (2 * n_ * e) / 360;
                 };
             ((e = new d(e)), (t = new d(t)));
             var u = Array.from(e.lab()),
-                l = u[0],
-                s = u[1],
+                s = u[0],
+                l = u[1],
                 c = u[2],
                 f = Array.from(t.lab()),
                 h = f[0],
                 p = f[1],
-                y = f[2],
-                m = (l + h) / 2,
-                v = (nf(nd(s, 2) + nd(c, 2)) + nf(nd(p, 2) + nd(y, 2))) / 2,
+                m = f[2],
+                y = (s + h) / 2,
+                v = (nf(nd(l, 2) + nd(c, 2)) + nf(nd(p, 2) + nd(m, 2))) / 2,
                 g = 0.5 * (1 - nf(nd(v, 7) / (nd(v, 7) + nd(25, 7)))),
-                b = s * (1 + g),
-                w = p * (1 + g),
-                _ = nf(nd(b, 2) + nd(c, 2)),
-                k = nf(nd(w, 2) + nd(y, 2)),
-                x = (_ + k) / 2,
-                S = o(ny(c, b)),
-                O = o(ny(y, w)),
+                b = l * (1 + g),
+                _ = p * (1 + g),
+                w = nf(nd(b, 2) + nd(c, 2)),
+                k = nf(nd(_, 2) + nd(m, 2)),
+                x = (w + k) / 2,
+                S = a(nm(c, b)),
+                O = a(nm(m, _)),
                 E = S >= 0 ? S : S + 360,
                 T = O >= 0 ? O : O + 360,
-                C = nm(E - T) > 180 ? (E + T + 360) / 2 : (E + T) / 2,
-                R = 1 - 0.17 * nv(i(C - 30)) + 0.24 * nv(i(2 * C)) + 0.32 * nv(i(3 * C + 6)) - 0.2 * nv(i(4 * C - 63)),
-                A = T - E;
-            ((A = 180 >= nm(A) ? A : T <= E ? A + 360 : A - 360), (A = 2 * nf(_ * k) * ng(i(A) / 2)));
-            var M = k - _,
-                P = 1 + (0.015 * nd(m - 50, 2)) / nf(20 + nd(m - 50, 2)),
+                A = ny(E - T) > 180 ? (E + T + 360) / 2 : (E + T) / 2,
+                P = 1 - 0.17 * nv(o(A - 30)) + 0.24 * nv(o(2 * A)) + 0.32 * nv(o(3 * A + 6)) - 0.2 * nv(o(4 * A - 63)),
+                C = T - E;
+            ((C = 180 >= ny(C) ? C : T <= E ? C + 360 : C - 360), (C = 2 * nf(w * k) * ng(o(C) / 2)));
+            var R = k - w,
+                j = 1 + (0.015 * nd(y - 50, 2)) / nf(20 + nd(y - 50, 2)),
                 D = 1 + 0.045 * x,
-                j = 1 + 0.015 * x * R,
-                N = 30 * nb(-nd((C - 275) / 25, 2)),
-                L = -(2 * nf(nd(x, 7) / (nd(x, 7) + nd(25, 7)))) * ng(2 * i(N));
+                M = 1 + 0.015 * x * P,
+                z = 30 * nb(-nd((A - 275) / 25, 2)),
+                N = -(2 * nf(nd(x, 7) / (nd(x, 7) + nd(25, 7)))) * ng(2 * o(z));
             return np(
                 0,
                 nh(
                     100,
                     nf(
-                        nd((h - l) / (n * P), 2) +
-                            nd(M / (r * D), 2) +
-                            nd(A / (a * j), 2) +
-                            (M / (r * D)) * L * (A / (a * j)),
+                        nd((h - s) / (n * j), 2) +
+                            nd(R / (r * D), 2) +
+                            nd(C / (i * M), 2) +
+                            (R / (r * D)) * N * (C / (i * M)),
                     ),
                 ),
             );
@@ -2380,13 +2381,13 @@ e.exports = (function () {
         (h.distance = function (e, t, n) {
             (void 0 === n && (n = "lab"), (e = new d(e)), (t = new d(t)));
             var r = e.get(n),
-                a = t.get(n),
-                o = 0;
-            for (var i in r) {
-                var u = (r[i] || 0) - (a[i] || 0);
-                o += u * u;
+                i = t.get(n),
+                a = 0;
+            for (var o in r) {
+                var u = (r[o] || 0) - (i[o] || 0);
+                a += u * u;
             }
-            return Math.sqrt(o);
+            return Math.sqrt(a);
         }),
         (h.limits = nc),
         (h.valid = function () {
@@ -2406,7 +2407,7 @@ e.exports = (function () {
             },
         }),
         (h.colors = te),
-        (h.brewer = n_),
+        (h.brewer = nw),
         h
     );
 })();

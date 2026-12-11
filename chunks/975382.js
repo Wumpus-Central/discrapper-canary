@@ -1,7 +1,7 @@
 var r = n(86486),
-    a = n(769892),
-    o = n(548671),
-    i = n(849044);
+    i = n(769892),
+    a = n(548671),
+    o = n(849044);
 e.exports = function (e) {
-    return o(e) ? r(i(e)) : a(e);
+    return a(e) ? r(o(e)) : i(e);
 };

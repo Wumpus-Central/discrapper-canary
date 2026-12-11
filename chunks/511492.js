@@ -1,12 +1,12 @@
 var r = n(998178),
-    a = n(413053);
-e.exports = function (e, t, n, o) {
-    var i = !n;
+    i = n(413053);
+e.exports = function (e, t, n, a) {
+    var o = !n;
     n || (n = {});
-    for (var u = -1, l = t.length; ++u < l;) {
-        var s = t[u],
-            c = o ? o(n[s], e[s], s, n, e) : void 0;
-        (void 0 === c && (c = e[s]), i ? a(n, s, c) : r(n, s, c));
+    for (var u = -1, s = t.length; ++u < s;) {
+        var l = t[u],
+            c = a ? a(n[l], e[l], l, n, e) : void 0;
+        (void 0 === c && (c = e[l]), o ? i(n, l, c) : r(n, l, c));
     }
     return n;
 };

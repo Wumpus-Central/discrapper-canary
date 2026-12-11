@@ -1,5 +1,5 @@
-var i = n(855986),
-    l = n(554146),
+var l = n(855986),
+    i = n(554146),
     r = n(594061),
     a = n(617617),
     s = n(129230),
@@ -11,19 +11,19 @@ function m(e, t) {
     let n = a.A.getDismissedGuildContent(t);
     return null != n && (0, o.c0)(n, e);
 }
-function f(e, t, n, i, a) {
+function f(e, t, n, l, a) {
     ((0, r.TG)(
         n,
-        (i) => {
-            let l = m(t, n);
-            if ((e && l) || (!e && !l)) return !1;
-            i.dismissedGuildContent = (e ? o.Vf : o.We)(i.dismissedGuildContent, t);
+        (l) => {
+            let i = m(t, n);
+            if ((e && i) || (!e && !i)) return !1;
+            l.dismissedGuildContent = (e ? o.Vf : o.We)(l.dismissedGuildContent, t);
         },
         e ? d.Sb.INFREQUENT_USER_ACTION : d.Sb.FREQUENT_USER_ACTION,
     ),
-        i &&
+        l &&
             s.default.track(u.HAw.DISMISSIBLE_CONTENT_DISMISSED, {
-                type: l.V[t],
+                type: i.V[t],
                 guild_id: n,
                 action: a ?? c.i.UNKNOWN,
             }));
@@ -33,10 +33,10 @@ n.d(
     {},
     {
         G$: function (e, t) {
-            return (0, i.bG)([a.A], () => m(e, t));
+            return (0, l.bG)([a.A], () => m(e, t));
         },
-        _$: function (e, t, n, i) {
-            f(!0, e, t, n, i);
+        _$: function (e, t, n, l) {
+            f(!0, e, t, n, l);
         },
         hk: function (e, t) {
             f(!1, e, t);

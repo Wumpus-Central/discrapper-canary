@@ -1,1 +1,1 @@
-o.exports = { w: "favoriteIcon_850pDF" };
+e.exports = { w: "favoriteIcon_850pDF" };

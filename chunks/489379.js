@@ -1,37 +1,37 @@
-var s = t(855986),
-    n = t(765379),
-    r = t(714114),
-    l = t(290863),
-    a = t(977997);
-function c(e) {
-    let { activity: i, voiceChannelId: t, voiceStateForSession: s } = e;
-    return (0, n.A)(i) && s?.channelId === t;
+var i = n(855986),
+    r = n(765379),
+    a = n(714114),
+    s = n(290863),
+    l = n(977997);
+function o(e) {
+    let { activity: t, voiceChannelId: n, voiceStateForSession: i } = e;
+    return (0, r.A)(t) && i?.channelId === n;
 }
-t.d(
-    i,
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { userId: i, guildId: t } = e,
-                { voiceState: n, voiceChannel: d } = (0, r.Ay)({ userId: i, guildId: t }),
-                o = d?.id;
+            let { userId: t, guildId: n } = e,
+                { voiceState: r, voiceChannel: d } = (0, a.Ay)({ userId: t, guildId: n }),
+                c = d?.id;
             return {
-                voiceState: n,
+                voiceState: r,
                 voiceChannel: d,
-                voiceActivity: (0, s.bG)([l.A, a.A], () => {
-                    if (null != i && null != o)
+                voiceActivity: (0, i.bG)([s.A, l.A], () => {
+                    if (null != t && null != c)
                         return (
-                            l.A.findActivity(i, (e) =>
-                                c({
+                            s.A.findActivity(t, (e) =>
+                                o({
                                     activity: e,
-                                    voiceChannelId: o,
-                                    voiceStateForSession: a.A.getVoiceStateForSession(i, e.session_id),
+                                    voiceChannelId: c,
+                                    voiceStateForSession: l.A.getVoiceStateForSession(t, e.session_id),
                                 }),
                             ) ?? void 0
                         );
                 }),
             };
         },
-        c: c,
+        c: o,
     },
 );

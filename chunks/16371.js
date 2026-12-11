@@ -1,240 +1,240 @@
-s.d(t, { A: () => R });
-var n = s(477900),
-    l = s(582128),
-    a = s(503698),
-    r = s.n(a),
-    o = s(508425),
-    c = s(559949),
-    i = s(855986),
-    u = s(602853),
-    d = s(646514),
-    m = s(84571),
-    f = s(36075),
-    p = s(834730),
-    h = s(775602),
-    z = s(310784),
-    O = s.n(z),
-    y = s(998304),
-    N = s(501803),
-    A = s(898985),
-    I = s(824994),
-    g = s(922301);
-s(750656);
-let T = "--custom-display-name-styles-main-color";
-s(321073);
-var M = s(308050),
-    x = s(912051),
-    E = s(229996);
-let S = (0, M.A)();
-function G(e) {
-    let { name: t, emojiClassName: s, letterClassName: a, wordClassName: r, colors: o } = e,
-        c = l.useMemo(() => {
+n.d(t, { A: () => P });
+var i = n(477900),
+    r = n(582128),
+    a = n(503698),
+    s = n.n(a),
+    l = n(508425),
+    o = n(559949),
+    d = n(855986),
+    c = n(602853),
+    u = n(646514),
+    _ = n(84571),
+    E = n(36075),
+    A = n(834730),
+    f = n(775602),
+    h = n(310784),
+    I = n.n(h),
+    p = n(998304),
+    m = n(501803),
+    g = n(898985),
+    T = n(824994),
+    S = n(922301);
+n(750656);
+let N = "--custom-display-name-styles-main-color";
+n(321073);
+var C = n(308050),
+    O = n(912051),
+    R = n(229996);
+let y = (0, C.A)();
+function L(e) {
+    let { name: t, emojiClassName: n, letterClassName: a, wordClassName: s, colors: l } = e,
+        o = r.useMemo(() => {
             let e = 0,
-                l = 0,
-                c = [],
-                i = [];
-            function u() {
-                if (0 === i.length) return;
-                let e = i;
-                ((i = []),
-                    null != r
-                        ? c.push((0, n.jsx)("span", { className: r, children: e }, `word-${c.length}`))
-                        : c.push(...e));
+                r = 0,
+                o = [],
+                d = [];
+            function c() {
+                if (0 === d.length) return;
+                let e = d;
+                ((d = []),
+                    null != s
+                        ? o.push((0, i.jsx)("span", { className: s, children: e }, `word-${o.length}`))
+                        : o.push(...e));
             }
             return (
-                (0, x.p)(t).forEach((t, r) => {
-                    S.lastIndex = 0;
-                    let d = S.test(t);
+                (0, O.p)(t).forEach((t, s) => {
+                    y.lastIndex = 0;
+                    let u = y.test(t);
                     if (0 === t.trim().length) {
-                        (u(), c.push((0, n.jsx)("span", { children: t }, `space-${r}`)));
+                        (c(), o.push((0, i.jsx)("span", { children: t }, `space-${s}`)));
                         return;
                     }
-                    let m = null != o && o.length > 0 && !d ? o[e % o.length] : void 0,
-                        f = null != m ? { color: m } : void 0;
-                    (null == a || d || (f = { ...f, "--custom-letter-index": l }),
-                        i.push((0, n.jsx)("span", { className: d ? s : a, style: f, children: t }, r)),
-                        !d && (e++, l++));
+                    let _ = null != l && l.length > 0 && !u ? l[e % l.length] : void 0,
+                        E = null != _ ? { color: _ } : void 0;
+                    (null == a || u || (E = { ...E, "--custom-letter-index": r }),
+                        d.push((0, i.jsx)("span", { className: u ? n : a, style: E, children: t }, s)),
+                        !u && (e++, r++));
                 }),
-                u(),
-                c
+                c(),
+                o
             );
-        }, [t, o, s, a, r]);
-    return (0, n.jsxs)(n.Fragment, {
+        }, [t, l, n, a, s]);
+    return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, n.jsx)("span", { className: E.Q, children: t }),
-            (0, n.jsx)("span", { "aria-hidden": !0, children: c }),
+            (0, i.jsx)("span", { className: R.Q, children: t }),
+            (0, i.jsx)("span", { "aria-hidden": !0, children: o }),
         ],
     });
 }
-var D = s(73392),
-    L = s(658385);
-let j = [c.x.CHERRY_BOMB, c.x.CHICLE],
-    R = l.memo(function (e) {
+var b = n(73392),
+    D = n(658385);
+let v = [o.x.CHERRY_BOMB, o.x.CHICLE],
+    P = r.memo(function (e) {
         let {
                 userName: t,
-                displayNameStyles: s,
-                effectDisplayType: a = g.G.STATIC,
-                inProfile: c = !1,
-                textClassName: p,
-                loop: z = !1,
-                shouldWrap: M = !1,
-                boldFontOpacity: x = 1,
-                shouldUnderlineOnHover: E = !1,
-                appendedInlineContent: S,
-                textVariant: R,
+                displayNameStyles: n,
+                effectDisplayType: a = S.G.STATIC,
+                inProfile: o = !1,
+                textClassName: A,
+                loop: h = !1,
+                shouldWrap: C = !1,
+                boldFontOpacity: O = 1,
+                shouldUnderlineOnHover: R = !1,
+                appendedInlineContent: y,
+                textVariant: P,
             } = e,
-            C = (0, D.a)({ displayNameStyles: s }),
-            { useReducedMotion: P } = (0, i.cf)([h.Ay], () => ({ useReducedMotion: h.Ay.useReducedMotion })),
-            W = (0, I.W)({ location: "UserNameWithEffects" }),
-            _ = (0, u.r)(d.A.colors.BACKGROUND_BASE_LOW).hex(),
-            w = s?.effectId ?? o.z.SOLID,
-            U = (0, m.O)(t),
-            k = (0, f.CR)(U, w === o.z.TOON ? L.Zg : void 0),
-            $ = (function (e) {
-                let { displayNameStyles: t, backgroundColor: s } = e,
-                    n = (0, i.bG)([h.Ay], () => (h.Ay.desaturateUserColors ? h.Ay.saturation : 1)),
-                    a = t?.effectId ?? o.z.SOLID,
-                    r = (0, A._)(a);
-                return l.useMemo(
+            U = (0, b.a)({ displayNameStyles: n }),
+            { useReducedMotion: w } = (0, d.cf)([f.Ay], () => ({ useReducedMotion: f.Ay.useReducedMotion })),
+            G = (0, T.W)({ location: "UserNameWithEffects" }),
+            x = (0, c.r)(u.A.colors.BACKGROUND_BASE_LOW).hex(),
+            k = n?.effectId ?? l.z.SOLID,
+            F = (0, _.O)(t),
+            B = (0, E.CR)(F, k === l.z.TOON ? D.Zg : void 0),
+            V = (function (e) {
+                let { displayNameStyles: t, backgroundColor: n } = e,
+                    i = (0, d.bG)([f.Ay], () => (f.Ay.desaturateUserColors ? f.Ay.saturation : 1)),
+                    a = t?.effectId ?? l.z.SOLID,
+                    s = (0, g._)(a);
+                return r.useMemo(
                     () =>
                         null == t
                             ? []
                             : t.colors
-                                  .filter(N.fF)
+                                  .filter(m.fF)
                                   .map((e) =>
-                                      (0, y.lZ)({
-                                          foreground: O()(e),
-                                          background: a === o.z.TOON ? O()("#333") : O()(s),
-                                          ratio: r.minContrastRatio,
-                                          saturationFactor: n,
+                                      (0, p.lZ)({
+                                          foreground: I()(e),
+                                          background: a === l.z.TOON ? I()("#333") : I()(n),
+                                          ratio: s.minContrastRatio,
+                                          saturationFactor: i,
                                       }).hex(),
                                   ),
-                    [t, a, r.minContrastRatio, n, s],
+                    [t, a, s.minContrastRatio, i, n],
                 );
-            })({ displayNameStyles: W ? s : null, backgroundColor: _ });
-        if (!W || null == s) return (0, n.jsxs)(n.Fragment, { children: [t, " ", S] });
-        let Y = (function (e, t) {
-                var s, n, l;
+            })({ displayNameStyles: G ? n : null, backgroundColor: x });
+        if (!G || null == n) return (0, i.jsxs)(i.Fragment, { children: [t, " ", y] });
+        let H = (function (e, t) {
+                var n, i, r;
                 let {
                         shouldWrap: a = !1,
-                        fontOpacity: r = 1,
-                        nameLength: c = 0,
+                        fontOpacity: s = 1,
+                        nameLength: o = 0,
                     } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                    i = {};
+                    d = {};
                 switch (e) {
-                    case o.z.GRADIENT:
-                    case o.z.GLOW:
-                        i =
-                            0 === (s = t).length
+                    case l.z.GRADIENT:
+                    case l.z.GLOW:
+                        d =
+                            0 === (n = t).length
                                 ? {}
                                 : {
                                       "--custom-display-name-styles-gradient-stops":
-                                          1 === s.length
-                                              ? `${s[0]}, ${s[0]}`
-                                              : s.map((e, t) => `${e} ${10 + (80 * t) / (s.length - 1)}%`).join(", "),
-                                      [T]: s[0],
+                                          1 === n.length
+                                              ? `${n[0]}, ${n[0]}`
+                                              : n.map((e, t) => `${e} ${10 + (80 * t) / (n.length - 1)}%`).join(", "),
+                                      [N]: n[0],
                                   };
                         break;
-                    case o.z.PRISM:
-                        ((n = t),
-                            (l = c),
-                            (i =
-                                0 === n.length
+                    case l.z.PRISM:
+                        ((i = t),
+                            (r = o),
+                            (d =
+                                0 === i.length
                                     ? {}
                                     : {
                                           "--custom-display-name-styles-prism-stops": Array.from(
-                                              { length: n.length + 1 },
-                                              (e, t) => `${n[t % n.length]} ${((100 * t) / n.length).toFixed(3)}%`,
+                                              { length: i.length + 1 },
+                                              (e, t) => `${i[t % i.length]} ${((100 * t) / i.length).toFixed(3)}%`,
                                           ).join(", "),
-                                          "--custom-display-name-styles-prism-cycle": `max(${l}ch, 38px)`,
-                                          [T]: n[0],
+                                          "--custom-display-name-styles-prism-cycle": `max(${r}ch, 38px)`,
+                                          [N]: i[0],
                                       }));
                         break;
-                    case o.z.GUMMY:
-                    case o.z.NEON:
-                    case o.z.POP:
-                    case o.z.TOON:
-                    case o.z.SOLID:
+                    case l.z.GUMMY:
+                    case l.z.NEON:
+                    case l.z.POP:
+                    case l.z.TOON:
+                    case l.z.SOLID:
                     default:
                         t.length > 0 &&
-                            (i = (function (e) {
+                            (d = (function (e) {
                                 let {
                                     main: t,
-                                    light1: s,
-                                    light2: n,
-                                    dark1: l,
+                                    light1: n,
+                                    light2: i,
+                                    dark1: r,
                                     dark2: a,
-                                    toonStroke: r,
-                                    neonStroke: o,
-                                } = (0, N.$0)(e);
+                                    toonStroke: s,
+                                    neonStroke: l,
+                                } = (0, m.$0)(e);
                                 return {
-                                    [T]: t,
-                                    "--custom-display-name-styles-light-1-color": s,
-                                    "--custom-display-name-styles-light-2-color": n,
-                                    "--custom-display-name-styles-dark-1-color": l,
+                                    [N]: t,
+                                    "--custom-display-name-styles-light-1-color": n,
+                                    "--custom-display-name-styles-light-2-color": i,
+                                    "--custom-display-name-styles-dark-1-color": r,
                                     "--custom-display-name-styles-dark-2-color": a,
-                                    "--custom-display-name-styles-toon-stroke-color": r,
-                                    "--custom-display-name-styles-neon-stroke-color": o,
+                                    "--custom-display-name-styles-toon-stroke-color": s,
+                                    "--custom-display-name-styles-neon-stroke-color": l,
                                 };
                             })(t[0]));
                 }
                 return {
-                    ...i,
+                    ...d,
                     "--custom-display-name-styles-wrap": a ? "wrap" : "nowrap",
-                    "--custom-display-name-styles-font-opacity": r,
+                    "--custom-display-name-styles-font-opacity": s,
                 };
-            })(w, $, { shouldWrap: M, fontOpacity: j.includes(s.fontId) ? x : 1, nameLength: U?.length ?? 0 }),
-            b = (function (e) {
+            })(k, V, { shouldWrap: C, fontOpacity: v.includes(n.fontId) ? O : 1, nameLength: F?.length ?? 0 }),
+            j = (function (e) {
                 switch (e) {
-                    case o.z.GRADIENT:
-                    case o.z.GLOW:
-                        return L.D7;
-                    case o.z.PRISM:
-                        return L.Wj;
-                    case o.z.NEON:
-                        return L.lw;
-                    case o.z.TOON:
-                        return L.lQ;
-                    case o.z.POP:
-                        return L.uY;
-                    case o.z.GUMMY:
-                        return L.Y0;
-                    case o.z.SOLID:
+                    case l.z.GRADIENT:
+                    case l.z.GLOW:
+                        return D.D7;
+                    case l.z.PRISM:
+                        return D.Wj;
+                    case l.z.NEON:
+                        return D.lw;
+                    case l.z.TOON:
+                        return D.lQ;
+                    case l.z.POP:
+                        return D.uY;
+                    case l.z.GUMMY:
+                        return D.Y0;
+                    case l.z.SOLID:
                     default:
-                        return L.QJ;
+                        return D.QJ;
                 }
-            })(w),
-            F = a !== g.G.PLAIN,
-            B = a === g.G.ANIMATED && !P,
-            H = (0, n.jsx)("div", {
-                className: r()(L.kL, C, p, {
-                    [L.rD]: F,
-                    [L.CS]: B,
-                    [L.HW]: z,
-                    [L.$E]: c,
-                    [L.Tn]: null != S,
-                    [L._j]: M,
+            })(k),
+            W = a !== S.G.PLAIN,
+            Y = a === S.G.ANIMATED && !w,
+            K = (0, i.jsx)("div", {
+                className: s()(D.kL, U, A, {
+                    [D.rD]: W,
+                    [D.CS]: Y,
+                    [D.HW]: h,
+                    [D.$E]: o,
+                    [D.Tn]: null != y,
+                    [D._j]: C,
                 }),
-                style: Y,
-                children: (0, n.jsx)(v, {
-                    textVariant: R,
-                    "data-username-with-effects": U,
-                    className: r()(L.WH, b, { [L._W]: E }),
+                style: H,
+                children: (0, i.jsx)(M, {
+                    textVariant: P,
+                    "data-username-with-effects": F,
+                    className: s()(D.WH, j, { [D._W]: R }),
                     children:
-                        w === o.z.GUMMY && F
-                            ? (0, n.jsx)(G, {
-                                  name: U ?? "",
-                                  emojiClassName: L.Zg,
-                                  letterClassName: B ? L.M4 : void 0,
-                                  wordClassName: L.qf,
-                                  colors: $,
+                        k === l.z.GUMMY && W
+                            ? (0, i.jsx)(L, {
+                                  name: F ?? "",
+                                  emojiClassName: D.Zg,
+                                  letterClassName: Y ? D.M4 : void 0,
+                                  wordClassName: D.qf,
+                                  colors: V,
                               })
-                            : k,
+                            : B,
                 }),
             });
-        return null != S ? (0, n.jsxs)("div", { className: L.g8, children: [H, S] }) : H;
+        return null != y ? (0, i.jsxs)("div", { className: D.g8, children: [K, y] }) : K;
     });
-function v(e) {
-    let { textVariant: t, ...s } = e;
-    return null != t ? (0, n.jsx)(p.E, { color: "none", variant: t, ...s }) : (0, n.jsx)("span", { ...s });
+function M(e) {
+    let { textVariant: t, ...n } = e;
+    return null != t ? (0, i.jsx)(A.E, { color: "none", variant: t, ...n }) : (0, i.jsx)("span", { ...n });
 }

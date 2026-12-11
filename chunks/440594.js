@@ -1,10 +1,10 @@
-var e = n(146587);
+var i = n(146587);
 n.d(
-    l,
+    t,
     {},
     {
-        A: function (t) {
-            return null != t && "" !== t ? t : e.intl.string(e.t["2YCamo"]);
+        A: function (e) {
+            return null != e && "" !== e ? e : i.intl.string(i.t["2YCamo"]);
         },
     },
 );

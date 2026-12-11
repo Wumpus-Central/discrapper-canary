@@ -1,5 +1,5 @@
 var r = ["D", "DD"],
-    a = ["YY", "YYYY"];
+    i = ["YY", "YYYY"];
 n.d(
     t,
     {},
@@ -34,7 +34,7 @@ n.d(
                 );
         },
         xM: function (e) {
-            return -1 !== a.indexOf(e);
+            return -1 !== i.indexOf(e);
         },
     },
 );

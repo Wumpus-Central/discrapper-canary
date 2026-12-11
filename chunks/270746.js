@@ -48,8 +48,8 @@ var i,
     X = n(543862),
     q = n(49999),
     Q = n(40694),
-    J = n(146587),
-    Z = n(290782),
+    Z = n(146587),
+    J = n(290782),
     ee = n(643790);
 function et() {
     return (0, r.jsxs)("svg", {
@@ -138,7 +138,7 @@ function en(e) {
                 isSelected: !1,
                 showSelectionCircle: I,
                 size: s,
-                name: J.intl.string((0, W.dU)(Q.default.KSBBpC, Z.default.sfGJHO)),
+                name: Z.intl.string((0, W.dU)(Q.default.KSBBpC, J.default.sfGJHO)),
                 className: l()(ee.kL, m && h, n && ee.r9),
                 tabIndex: 0,
                 showBadge: !1,
@@ -186,9 +186,9 @@ function eA(e) {
             textVariant: d = "body-md/medium",
         } = e,
         c = (0, o.YW)({ type: t, isPreview: n, isCoachmark: i })
-            .with({ type: "EDITOR", isCoachmark: !0, isPreview: !0 }, () => J.intl.string(J.t.D29k16))
-            .with({ type: "EDITOR", isCoachmark: !0 }, () => J.intl.string(J.t["8+vbqd"]))
-            .otherwise(() => J.intl.string(J.t.hjV0fZ));
+            .with({ type: "EDITOR", isCoachmark: !0, isPreview: !0 }, () => Z.intl.string(Z.t.D29k16))
+            .with({ type: "EDITOR", isCoachmark: !0 }, () => Z.intl.string(Z.t["8+vbqd"]))
+            .otherwise(() => Z.intl.string(Z.t.hjV0fZ));
     return (0, r.jsxs)("div", {
         className: ed.DD,
         children: [
@@ -206,7 +206,7 @@ function ef(e) {
                   variant: "body-sm/normal",
                   className: ed.W$,
                   children: [
-                      J.intl.format(J.t["fF+cgd"], {
+                      Z.intl.format(Z.t["fF+cgd"], {
                           onClick: () => window.open(M.A.getArticleURL(er.MVz.PREMIUM_TRIAL), "_blank"),
                       }),
                       " ",
@@ -215,11 +215,11 @@ function ef(e) {
               })
             : null;
     let l = (0, o.YW)({ type: t, isPreview: n, isCoachmark: i })
-        .with({ type: "EDITOR", isPreview: !0 }, () => J.intl.format(J.t.G8yQXi, { onPremiumClick: S.e }))
-        .with({ type: "EDITOR", isCoachmark: !0 }, () => J.intl.string(J.t.jmZiNu))
-        .with({ type: "EDITOR", isPreview: !1 }, () => J.intl.string(J.t.dqDFwe))
-        .with({ isPreview: !0 }, () => J.intl.format(J.t["DWIjJ/"], { onPremiumClick: S.e }))
-        .otherwise(() => J.intl.string(J.t["np0X/u"]));
+        .with({ type: "EDITOR", isPreview: !0 }, () => Z.intl.format(Z.t.G8yQXi, { onPremiumClick: S.e }))
+        .with({ type: "EDITOR", isCoachmark: !0 }, () => Z.intl.string(Z.t.jmZiNu))
+        .with({ type: "EDITOR", isPreview: !1 }, () => Z.intl.string(Z.t.dqDFwe))
+        .with({ isPreview: !0 }, () => Z.intl.format(Z.t["DWIjJ/"], { onPremiumClick: S.e }))
+        .otherwise(() => Z.intl.string(Z.t["np0X/u"]));
     return (0, r.jsx)(_.D, { variant: "body-sm/normal", className: ed.W$, children: l });
 }
 function eh(e) {
@@ -241,7 +241,7 @@ function eh(e) {
           ? (0, r.jsx)(O.Ay, {
                 type: ea.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
                 subscriptionTier: ea.pe.TIER_2,
-                children: J.intl.format(J.t.G8yQXi, { onPremiumClick: S.e }),
+                children: Z.intl.format(Z.t.G8yQXi, { onPremiumClick: S.e }),
             })
           : (0, r.jsxs)("div", {
                 className: l()(ed.wx, { [ed.Jd]: A }),
@@ -300,7 +300,7 @@ function eI(e) {
         }, [O, l, f]),
         (0, r.jsxs)(r.Fragment, {
             children: [
-                b && (0, r.jsx)(A.A, { id: D, children: J.intl.string(J.t.JIZSqz) }),
+                b && (0, r.jsx)(A.A, { id: D, children: Z.intl.string(Z.t.JIZSqz) }),
                 (0, r.jsx)(en, {
                     hidePromotionBorder: s,
                     size: i,
@@ -451,7 +451,7 @@ function em(e) {
                     (0, r.jsx)(_.D, {
                         className: ed.tD,
                         variant: "heading-xs/semibold",
-                        children: J.intl.string(J.t.POSLGY),
+                        children: Z.intl.string(Z.t.POSLGY),
                     }),
                 (0, r.jsxs)(f.B, {
                     direction: "horizontal",

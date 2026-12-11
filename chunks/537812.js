@@ -64,13 +64,13 @@ r.d(
                     a,
                     o,
                 );
-            let p = () => {
+            let h = () => {
                     let e = l.partialize({ ...a() });
                     return f.setItem(l.name, { state: e, version: l.version });
                 },
-                h = o.setState;
-            o.setState = (e, t) => (h(e, t), p());
-            let m = e((...e) => (r(...e), p()), a, o);
+                p = o.setState;
+            o.setState = (e, t) => (p(e, t), h());
+            let m = e((...e) => (r(...e), h()), a, o);
             o.getInitialState = () => m;
             let g = () => {
                 var e, t;
@@ -99,7 +99,7 @@ r.d(
                     .then((e) => {
                         var t;
                         let [n, i] = e;
-                        if ((r((s = l.merge(i, null != (t = a()) ? t : m)), !0), n)) return p();
+                        if ((r((s = l.merge(i, null != (t = a()) ? t : m)), !0), n)) return h();
                     })
                     .then(() => {
                         (null == n || n(s, void 0), (s = a()), (u = !0), d.forEach((e) => e(s)));

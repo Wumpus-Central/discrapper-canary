@@ -109,8 +109,8 @@ async function q(e) {
     return _.A.getApplication(e);
 }
 var Q = n(878014),
-    J = n(568598),
-    Z = n(628983),
+    Z = n(568598),
+    J = n(628983),
     ee = n(577483),
     et = n(625180),
     en = n(860204),
@@ -478,8 +478,8 @@ let ef = {
                               launch: A,
                           });
                           if (null != u) {
-                              let t = (0, J.Gg)({ applicationId: n, id: e });
-                              null != Z.A.getParticipant(u.id, t) && (0, $.A)(u.id, t);
+                              let t = (0, Z.Gg)({ applicationId: n, id: e });
+                              null != J.A.getParticipant(u.id, t) && (0, $.A)(u.id, t);
                           }
                           return !0;
                       } catch {

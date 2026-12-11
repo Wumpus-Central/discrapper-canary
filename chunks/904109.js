@@ -1,4 +1,4 @@
-l.d(t, { P: () => P });
+l.d(t, { P: () => O });
 var n = l(477900),
     i = l(582128),
     s = l(503698),
@@ -166,7 +166,7 @@ function G(e) {
 function U() {
     return ((0, w.R)(b.b_), null);
 }
-function O(e) {
+function P(e) {
     let { title: t, boostPrice: l, powerupSkuId: i, LockedPreview: s, guildId: a } = e,
         d = (0, r.bG)([p.A], () => (null != i ? p.A.getStateForGuild(a)?.allPowerups[i] : void 0), [a, i]);
     return (0, n.jsxs)(m.B, {
@@ -229,7 +229,7 @@ function O(e) {
         ],
     });
 }
-function P(e) {
+function O(e) {
     let {
             guildId: t,
             widget: l,
@@ -276,7 +276,7 @@ function P(e) {
         w = "edit" === s,
         R = null != v && null != d && null == u,
         D = null != _ ? (0, n.jsx)(_, { hydration: a, guildId: t }) : null,
-        P = null != A ? (0, n.jsx)(A, { hydration: a }) : null,
+        O = null != A ? (0, n.jsx)(A, { hydration: a }) : null,
         B = null == u && null != N ? (0, n.jsx)(N, { hydration: a, guildId: t, column: l.position.column }) : null,
         F = l.default_title ?? "",
         z =
@@ -292,7 +292,7 @@ function P(e) {
                 ? (0, n.jsx)(L, {
                       title: z,
                       widgetName: F,
-                      titleIcon: P,
+                      titleIcon: O,
                       accessory: D,
                       disabled: c,
                       dragHandleRef: o,
@@ -302,7 +302,7 @@ function P(e) {
                   })
                 : (0, n.jsx)(G, {
                       title: z,
-                      titleIcon: P,
+                      titleIcon: O,
                       accessory: D,
                       trailing:
                           null != I && null == u
@@ -322,7 +322,7 @@ function P(e) {
                     children: [
                         (0, n.jsx)(U, {}),
                         null != u
-                            ? (0, n.jsx)(O, {
+                            ? (0, n.jsx)(P, {
                                   title: F,
                                   boostPrice: u.boostPrice,
                                   powerupSkuId: u.powerupSkuId,

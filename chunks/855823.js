@@ -1,28 +1,28 @@
-var l = n(620632),
-    i = n(627784),
-    r = n(593673);
+var i = n(620632),
+    r = n(627784),
+    a = n(593673);
 n(754674);
-let a = "draft:",
-    s = 0;
+let s = "draft:",
+    l = 0;
 function o(e, t, n) {
-    let l = {
-        id: `${a}${s++}`,
+    let i = {
+        id: `${s}${l++}`,
         position: { column: 0, order: 0 },
         requires_hydration: !1,
         default_title: t,
         locked: n,
     };
     switch (e) {
-        case r.a.IMAGE_TEXT:
-            return { ...l, type: e, config: { type: e, title: null, image_hash: null, text: null } };
-        case r.a.LEADERBOARD:
-        case r.a.WHITEBOARD:
-        case r.a.POPULAR_MUSIC:
-        case r.a.POPULAR_GAMES:
-            return { ...l, type: e, config: { type: e } };
+        case a.a.IMAGE_TEXT:
+            return { ...i, type: e, config: { type: e, title: null, image_hash: null, text: null } };
+        case a.a.LEADERBOARD:
+        case a.a.WHITEBOARD:
+        case a.a.POPULAR_MUSIC:
+        case a.a.POPULAR_GAMES:
+            return { ...i, type: e, config: { type: e } };
     }
 }
-let d = [[r.a.LEADERBOARD, r.a.WHITEBOARD], [r.a.POPULAR_GAMES]];
+let d = [[a.a.LEADERBOARD, a.a.WHITEBOARD], [a.a.POPULAR_GAMES]];
 n.d(
     t,
     {},
@@ -38,18 +38,18 @@ n.d(
             );
         },
         GE: function (e, t) {
-            if (e instanceof l.oh)
-                for (let [n, l] of Object.entries(new i.LG({ status: e.status, body: e.body }).getAllFieldErrors())) {
-                    let [e, i] = n.split(".");
+            if (e instanceof i.oh)
+                for (let [n, i] of Object.entries(new r.LG({ status: e.status, body: e.body }).getAllFieldErrors())) {
+                    let [e, r] = n.split(".");
                     if ("widgets" !== e) continue;
-                    let r = Number(i),
-                        a = Number.isInteger(r) ? t[r] : void 0,
-                        s = l[0]?.message;
-                    if (null != a && null != s) return { type: a.type, message: s };
+                    let a = Number(r),
+                        s = Number.isInteger(a) ? t[a] : void 0,
+                        l = i[0]?.message;
+                    if (null != s && null != l) return { type: s.type, message: l };
                 }
         },
         Ny: function (e) {
-            return e.startsWith(a);
+            return e.startsWith(s);
         },
         aU: function (e, t) {
             let n = new Map();
@@ -58,7 +58,7 @@ n.d(
         },
         ox: o,
         y0: function (e) {
-            if (e.type === r.a.IMAGE_TEXT) {
+            if (e.type === a.a.IMAGE_TEXT) {
                 let t = { type: e.type, text: e.text, title: e.title };
                 return (void 0 !== e.image && (t.image = e.image), t);
             }

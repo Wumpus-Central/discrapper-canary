@@ -1,4 +1,4 @@
-(r.r(t), r.d(t, { Manager: () => o, Popper: () => _, Reference: () => x, usePopper: () => y }));
+(r.r(t), r.d(t, { Manager: () => o, Popper: () => w, Reference: () => T, usePopper: () => y }));
 var n = r(582128),
     i = n.createContext(),
     a = n.createContext();
@@ -40,9 +40,9 @@ var s = function (e) {
     },
     d = "u" > typeof window && window.document && window.document.createElement ? n.useLayoutEffect : n.useEffect,
     f = r(333007),
-    p = r(720620),
-    h = r(412700),
-    m = r.n(h),
+    h = r(720620),
+    p = r(412700),
+    m = r.n(p),
     g = [],
     y = function (e, t, r) {
         void 0 === r && (r = {});
@@ -85,7 +85,7 @@ var s = function (e) {
                     requires: ["computeStyles"],
                 };
             }, []),
-            h = n.useMemo(
+            p = n.useMemo(
                 function () {
                     var e = {
                         onFirstUpdate: a.onFirstUpdate,
@@ -101,14 +101,14 @@ var s = function (e) {
         return (
             d(
                 function () {
-                    y.current && y.current.setOptions(h);
+                    y.current && y.current.setOptions(p);
                 },
-                [h],
+                [p],
             ),
             d(
                 function () {
                     if (null != e && null != t) {
-                        var n = (r.createPopper || p.n)(e, t, h);
+                        var n = (r.createPopper || h.n)(e, t, p);
                         return (
                             (y.current = n),
                             function () {
@@ -132,70 +132,70 @@ var s = function (e) {
     b = function () {
         return Promise.resolve(null);
     },
-    w = [];
-function _(e) {
+    _ = [];
+function w(e) {
     var t = e.placement,
         r = void 0 === t ? "bottom" : t,
         a = e.strategy,
         o = void 0 === a ? "absolute" : a,
         l = e.modifiers,
-        c = void 0 === l ? w : l,
+        c = void 0 === l ? _ : l,
         d = e.referenceElement,
         f = e.onFirstUpdate,
-        p = e.innerRef,
-        h = e.children,
+        h = e.innerRef,
+        p = e.children,
         m = n.useContext(i),
         g = n.useState(null),
-        _ = g[0],
+        w = g[0],
         E = g[1],
-        C = n.useState(null),
-        x = C[0],
-        T = C[1];
+        x = n.useState(null),
+        T = x[0],
+        C = x[1];
     n.useEffect(
         function () {
-            u(p, _);
+            u(h, w);
         },
-        [p, _],
+        [h, w],
     );
-    var S = y(
+    var P = y(
             d || m,
-            _,
+            w,
             n.useMemo(
                 function () {
                     return {
                         placement: r,
                         strategy: o,
                         onFirstUpdate: f,
-                        modifiers: [].concat(c, [{ name: "arrow", enabled: null != x, options: { element: x } }]),
+                        modifiers: [].concat(c, [{ name: "arrow", enabled: null != T, options: { element: T } }]),
                     };
                 },
-                [r, o, f, c, x],
+                [r, o, f, c, T],
             ),
         ),
-        P = S.state,
-        M = S.styles,
-        k = S.forceUpdate,
-        A = S.update,
+        S = P.state,
+        k = P.styles,
+        A = P.forceUpdate,
+        M = P.update,
         R = n.useMemo(
             function () {
                 return {
                     ref: E,
-                    style: M.popper,
-                    placement: P ? P.placement : r,
-                    hasPopperEscaped: P && P.modifiersData.hide ? P.modifiersData.hide.hasPopperEscaped : null,
-                    isReferenceHidden: P && P.modifiersData.hide ? P.modifiersData.hide.isReferenceHidden : null,
-                    arrowProps: { style: M.arrow, ref: T },
-                    forceUpdate: k || v,
-                    update: A || b,
+                    style: k.popper,
+                    placement: S ? S.placement : r,
+                    hasPopperEscaped: S && S.modifiersData.hide ? S.modifiersData.hide.hasPopperEscaped : null,
+                    isReferenceHidden: S && S.modifiersData.hide ? S.modifiersData.hide.isReferenceHidden : null,
+                    arrowProps: { style: k.arrow, ref: C },
+                    forceUpdate: A || v,
+                    update: M || b,
                 };
             },
-            [E, T, r, P, M, A, k],
+            [E, C, r, S, k, M, A],
         );
-    return s(h)(R);
+    return s(p)(R);
 }
 var E = r(916822),
-    C = r.n(E);
-function x(e) {
+    x = r.n(E);
+function T(e) {
     var t = e.children,
         r = e.innerRef,
         i = n.useContext(a),
@@ -213,7 +213,7 @@ function x(e) {
         }, []),
         n.useEffect(
             function () {
-                C()(!!i, "`Reference` should not be used outside of a `Manager` component.");
+                x()(!!i, "`Reference` should not be used outside of a `Manager` component.");
             },
             [i],
         ),

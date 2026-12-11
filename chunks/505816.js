@@ -190,7 +190,7 @@ function f(e, t) {
             return e.toString();
     }
 }
-class p {
+class h {
     constructor(e) {
         this.info = e;
     }
@@ -404,7 +404,7 @@ class p {
         this.assert(!1, i + (a ? " - " + a : ""), e);
     }
 }
-class h {
+class p {
     constructor(e) {
         var t;
         this.fields = null != (t = e.fields) ? t : [];
@@ -541,16 +541,16 @@ class h {
             case n.LN.UINT64:
             case n.LN.FIXED64:
                 l("number" == typeof t || "string" == typeof t || "bigint" == typeof t);
-                let p = s.e.from(t);
-                if (p.isZero() && !f) return;
-                return p.toString();
+                let h = s.e.from(t);
+                if (h.isZero() && !f) return;
+                return h.toString();
             case n.LN.INT64:
             case n.LN.SFIXED64:
             case n.LN.SINT64:
                 l("number" == typeof t || "string" == typeof t || "bigint" == typeof t);
-                let h = s.h.from(t);
-                if (h.isZero() && !f) return;
-                return h.toString();
+                let p = s.h.from(t);
+                if (p.isZero() && !f) return;
+                return p.toString();
             case n.LN.BYTES:
                 if ((l(t instanceof Uint8Array), !t.byteLength)) return f ? "" : void 0;
                 return (0, o.C)(t);
@@ -628,8 +628,8 @@ class y {
                     } else s[u] = o.T().internalBinaryRead(e, e.uint32(), r, s[u]);
                     break;
                 case "map":
-                    let [f, p] = this.mapEntry(o, e, r);
-                    s[u][f] = p;
+                    let [f, h] = this.mapEntry(o, e, r);
+                    s[u][f] = h;
             }
         }
     }
@@ -849,29 +849,29 @@ class v {
     }
 }
 var b = r(428420),
-    w = r(144367);
-let _ = { emitDefaultValues: !1, enumAsInteger: !1, useProtoFieldName: !1, prettySpaces: 0 },
+    _ = r(144367);
+let w = { emitDefaultValues: !1, enumAsInteger: !1, useProtoFieldName: !1, prettySpaces: 0 },
     E = { ignoreUnknownFields: !1 },
-    C = Object.values;
-function x(e, t, r) {
+    x = Object.values;
+function T(e, t, r) {
     if (t === r) return !0;
     if (e !== n.LN.BYTES || t.length !== r.length) return !1;
     for (let e = 0; e < t.length; e++) if (t[e] != r[e]) return !1;
     return !0;
 }
-function T(e, t, r) {
+function C(e, t, r) {
     if (t.length !== r.length) return !1;
-    for (let n = 0; n < t.length; n++) if (!x(e, t[n], r[n])) return !1;
+    for (let n = 0; n < t.length; n++) if (!T(e, t[n], r[n])) return !1;
     return !0;
 }
-function S(e, t, r) {
+function P(e, t, r) {
     if (t.length !== r.length) return !1;
     for (let n = 0; n < t.length; n++) if (!e.equals(t[n], r[n])) return !1;
     return !0;
 }
-var P = r(679314);
-let M = { writeUnknownFields: !0, writerFactory: () => new k() };
-class k {
+var S = r(679314);
+let k = { writeUnknownFields: !0, writerFactory: () => new A() };
+class A {
     constructor(e) {
         ((this.stack = []),
             (this.textEncoder = null != e ? e : new TextEncoder()),
@@ -909,7 +909,7 @@ class k {
         return (this.buf.push(e), this);
     }
     int32(e) {
-        return (u(e), (0, P.f7)(e, this.buf), this);
+        return (u(e), (0, S.f7)(e, this.buf), this);
     }
     bool(e) {
         return (this.buf.push(+!!e), this);
@@ -941,7 +941,7 @@ class k {
         return (new DataView(t.buffer).setInt32(0, e, !0), this.raw(t));
     }
     sint32(e) {
-        return (u(e), (e = ((e << 1) ^ (e >> 31)) >>> 0), (0, P.f7)(e, this.buf), this);
+        return (u(e), (e = ((e << 1) ^ (e >> 31)) >>> 0), (0, S.f7)(e, this.buf), this);
     }
     sfixed64(e) {
         let t = new Uint8Array(8),
@@ -957,21 +957,21 @@ class k {
     }
     int64(e) {
         let t = s.h.from(e);
-        return ((0, P.cV)(t.lo, t.hi, this.buf), this);
+        return ((0, S.cV)(t.lo, t.hi, this.buf), this);
     }
     sint64(e) {
         let t = s.h.from(e),
             r = t.hi >> 31,
             n = (t.lo << 1) ^ r,
             i = ((t.hi << 1) | (t.lo >>> 31)) ^ r;
-        return ((0, P.cV)(n, i, this.buf), this);
+        return ((0, S.cV)(n, i, this.buf), this);
     }
     uint64(e) {
         let t = s.e.from(e);
-        return ((0, P.cV)(t.lo, t.hi, this.buf), this);
+        return ((0, S.cV)(t.lo, t.hi, this.buf), this);
     }
 }
-var A = r(638504);
+var M = r(638504);
 class R {
     constructor(e, t, r) {
         ((this.defaultCheckDepth = 16),
@@ -979,8 +979,8 @@ class R {
             (this.fields = t.map(n.mS)),
             (this.options = null != r ? r : {}),
             (this.refTypeCheck = new i(this)),
-            (this.refJsonReader = new p(this)),
-            (this.refJsonWriter = new h(this)),
+            (this.refJsonReader = new h(this)),
+            (this.refJsonWriter = new p(this)),
             (this.refBinReader = new y(this)),
             (this.refBinWriter = new v(this)));
     }
@@ -1006,11 +1006,11 @@ class R {
             }
             return t;
         })(this);
-        return (void 0 !== e && (0, w.x)(this, t, e), t);
+        return (void 0 !== e && (0, _.x)(this, t, e), t);
     }
     clone(e) {
         let t = this.create();
-        return ((0, w.x)(this, t, e), t);
+        return ((0, _.x)(this, t, e), t);
     }
     equals(e, t) {
         return (function (e, t, r) {
@@ -1024,19 +1024,19 @@ class R {
                     case "enum":
                     case "scalar":
                         let s = "enum" == i.kind ? n.LN.INT32 : i.T;
-                        if (!(i.repeat ? T(s, a, o) : x(s, a, o))) return !1;
+                        if (!(i.repeat ? C(s, a, o) : T(s, a, o))) return !1;
                         break;
                     case "map":
                         if (
                             !("message" == i.V.kind
-                                ? S(i.V.T(), C(a), C(o))
-                                : T("enum" == i.V.kind ? n.LN.INT32 : i.V.T, C(a), C(o)))
+                                ? P(i.V.T(), x(a), x(o))
+                                : C("enum" == i.V.kind ? n.LN.INT32 : i.V.T, x(a), x(o)))
                         )
                             return !1;
                         break;
                     case "message":
                         let l = i.T();
-                        if (!(i.repeat ? S(l, a, o) : l.equals(a, o))) return !1;
+                        if (!(i.repeat ? P(l, a, o) : l.equals(a, o))) return !1;
                 }
             }
             return !0;
@@ -1049,10 +1049,10 @@ class R {
         return this.refTypeCheck.is(e, t, !0);
     }
     mergePartial(e, t) {
-        (0, w.x)(this, e, t);
+        (0, _.x)(this, e, t);
     }
     fromBinary(e, t) {
-        let r = (0, A.e)(t);
+        let r = (0, M.e)(t);
         return this.internalBinaryRead(r.readerFactory(e), e.byteLength, r);
     }
     fromJson(e, t) {
@@ -1063,14 +1063,14 @@ class R {
         return this.fromJson(r, t);
     }
     toJson(e, t) {
-        return this.internalJsonWrite(e, t ? Object.assign(Object.assign({}, _), t) : _);
+        return this.internalJsonWrite(e, t ? Object.assign(Object.assign({}, w), t) : w);
     }
     toJsonString(e, t) {
         var r;
         return JSON.stringify(this.toJson(e, t), null, null != (r = null == t ? void 0 : t.prettySpaces) ? r : 0);
     }
     toBinary(e, t) {
-        let r = t ? Object.assign(Object.assign({}, M), t) : M;
+        let r = t ? Object.assign(Object.assign({}, k), t) : k;
         return this.internalBinaryWrite(e, r.writerFactory(), r).finish();
     }
     internalJsonRead(e, t, r) {

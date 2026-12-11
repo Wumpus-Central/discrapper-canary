@@ -40,10 +40,10 @@ var n =
                 } else {
                     a.call(u, n) && i.filter(u) && (r || !t.includes(u)) && o.push(u);
                     var f = u.shadowRoot || ("function" == typeof i.getShadowRoot && i.getShadowRoot(u)),
-                        p = !s(f, !1) && (!i.shadowRootFilter || i.shadowRootFilter(u));
-                    if (f && p) {
-                        var h = e(!0 === f ? u.children : f.children, !0, i);
-                        i.flatten ? o.push.apply(o, h) : o.push({ scopeParent: u, candidates: h });
+                        h = !s(f, !1) && (!i.shadowRootFilter || i.shadowRootFilter(u));
+                    if (f && h) {
+                        var p = e(!0 === f ? u.children : f.children, !0, i);
+                        i.flatten ? o.push.apply(o, p) : o.push({ scopeParent: u, candidates: p });
                     } else l.unshift.apply(l, u.children);
                 }
         }
@@ -56,11 +56,11 @@ var n =
         if (!e) throw Error("No node provided");
         return e.tabIndex < 0 && (/^(AUDIO|VIDEO|DETAILS)$/.test(e.tagName) || l(e)) && !d(e) ? 0 : e.tabIndex;
     },
-    p = function (e, t) {
+    h = function (e, t) {
         var r = f(e);
         return r < 0 && t && !d(e) ? 0 : r;
     },
-    h = function (e, t) {
+    p = function (e, t) {
         return e.tabIndex === t.tabIndex ? e.documentOrder - t.documentOrder : e.tabIndex - t.tabIndex;
     },
     m = function (e) {
@@ -122,26 +122,26 @@ var n =
                 );
         return d;
     },
-    w = function (e) {
+    _ = function (e) {
         var t = e.getBoundingClientRect(),
             r = t.width,
             n = t.height;
         return 0 === r && 0 === n;
     },
-    _ = function (e, t) {
+    w = function (e, t) {
         var r = t.displayCheck,
             n = t.getShadowRoot;
         if ("hidden" === getComputedStyle(e).visibility) return !0;
         var i = a.call(e, "details>summary:first-of-type") ? e.parentElement : e;
         if (a.call(i, "details:not([open]) *")) return !0;
         if (r && "full" !== r && "legacy-full" !== r) {
-            if ("non-zero-area" === r) return w(e);
+            if ("non-zero-area" === r) return _(e);
         } else {
             if ("function" == typeof n) {
                 for (var s = e; e;) {
                     var l = e.parentElement,
                         u = o(e);
-                    if (l && !l.shadowRoot && !0 === n(l)) return w(e);
+                    if (l && !l.shadowRoot && !0 === n(l)) return _(e);
                     e = e.assignedSlot ? e.assignedSlot : l || u === e.ownerDocument ? l : u.host;
                 }
                 e = s;
@@ -165,12 +165,12 @@ var n =
             }
         return !1;
     },
-    C = function (e, t) {
+    x = function (e, t) {
         return !(
             t.disabled ||
             s(t) ||
             (m(t) && "hidden" === t.type) ||
-            _(t, e) ||
+            w(t, e) ||
             ("DETAILS" === t.tagName &&
                 Array.prototype.slice.apply(t.children).some(function (e) {
                     return "SUMMARY" === e.tagName;
@@ -178,21 +178,21 @@ var n =
             E(t)
         );
     },
-    x = function (e, t) {
-        return !(v(t) || 0 > f(t)) && !!C(e, t);
+    T = function (e, t) {
+        return !(v(t) || 0 > f(t)) && !!x(e, t);
     },
-    T = function (e) {
+    C = function (e) {
         var t = parseInt(e.getAttribute("tabindex"), 10);
         return !!isNaN(t) || !!(t >= 0);
     },
-    S = function e(t) {
+    P = function e(t) {
         var r = [],
             n = [];
         return (
             t.forEach(function (t, i) {
                 var a = !!t.scopeParent,
                     o = a ? t.scopeParent : t,
-                    s = p(o, a),
+                    s = h(o, a),
                     l = a ? e(t.candidates) : o;
                 0 === s
                     ? a
@@ -201,7 +201,7 @@ var n =
                     : n.push({ documentOrder: i, tabIndex: s, item: t, isScope: a, content: l });
             }),
             n
-                .sort(h)
+                .sort(p)
                 .reduce(function (e, t) {
                     return (t.isScope ? e.push.apply(e, t.content) : e.push(t.content), e);
                 }, [])
@@ -214,24 +214,24 @@ r.d(
     {
         AO: function (e, t) {
             if (((t = t || {}), !e)) throw Error("No node provided");
-            return !1 !== a.call(e, n) && x(t, e);
+            return !1 !== a.call(e, n) && T(t, e);
         },
         Kr: function (e, t) {
-            return S(
+            return P(
                 (t = t || {}).getShadowRoot
                     ? c([e], t.includeContainer, {
-                          filter: x.bind(null, t),
+                          filter: T.bind(null, t),
                           flatten: !1,
                           getShadowRoot: t.getShadowRoot,
-                          shadowRootFilter: T,
+                          shadowRootFilter: C,
                       })
-                    : u(e, t.includeContainer, x.bind(null, t)),
+                    : u(e, t.includeContainer, T.bind(null, t)),
             );
         },
         nq: function (e, t) {
             return (t = t || {}).getShadowRoot
-                ? c([e], t.includeContainer, { filter: C.bind(null, t), flatten: !0, getShadowRoot: t.getShadowRoot })
-                : u(e, t.includeContainer, C.bind(null, t));
+                ? c([e], t.includeContainer, { filter: x.bind(null, t), flatten: !0, getShadowRoot: t.getShadowRoot })
+                : u(e, t.includeContainer, x.bind(null, t));
         },
     },
 );

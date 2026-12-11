@@ -79,7 +79,7 @@ function Q(e) {
         ...(null != r && { mobile_signal_strength_level: r }),
     });
 }
-class J extends j.Ay.Store {
+class Z extends j.Ay.Store {
     initialize() {
         this.waitFor(K.A, $.A, z.A);
     }
@@ -115,11 +115,11 @@ class J extends j.Ay.Store {
         }
     }
 }
-let Z = new J(o.h, {
+let J = new Z(o.h, {
         MESSAGE_CREATE: function (e) {
             let { optimistic: t, message: n } = e,
                 i = n.nonce;
-            t || null == i || Z.recordGatewayResponse(i);
+            t || null == i || J.recordGatewayResponse(i);
         },
     }),
     ee = { init() {}, donateSentMessage(e, t) {}, deleteAllInteractions() {} };
@@ -730,7 +730,7 @@ let eK = {
             let s = function () {
                 return e$._sendMessage(e, t, i);
             };
-            return (null == i.scheduledTimestamp && Z.recordMessageSendAttempt(e, a, i), eC.A.isReady(e))
+            return (null == i.scheduledTimestamp && J.recordMessageSendAttempt(e, a, i), eC.A.isReady(e))
                 ? s()
                 : n && "131" !== e
                   ? (eH.info(`Waiting for channel ${e} to be ready before sending.`),
@@ -876,8 +876,8 @@ ${a}`),
                 [X, q] = (0, eI.Ay)(l);
             X && ((l = q), (z = (0, a.UI)(z, b.pr7.SUPPRESS_NOTIFICATIONS)));
             let Q = K.A.getChannel(e),
-                J = eS.A.getGuild(Q?.guild_id);
-            (0, H.Zv)(J, Q, "_sendMessage") && (z = (0, a.UI)(z, b.pr7.IS_GUILD_OFFICIAL));
+                Z = eS.A.getGuild(Q?.guild_id);
+            (0, H.Zv)(Z, Q, "_sendMessage") && (z = (0, a.UI)(z, b.pr7.IS_GUILD_OFFICIAL));
             let el = !1,
                 eo = n.messageReference?.type === b.SH7.FORWARD;
             if (
@@ -1078,7 +1078,7 @@ ${a}`),
                                         joinRequestUserId: n,
                                     });
                                 }
-                                (Z.recordMessageSendApiResponse(em),
+                                (J.recordMessageSendApiResponse(em),
                                     o.h.dispatch({
                                         type: "SLOWMODE_RESET_COOLDOWN",
                                         slowmodeType: eL.R.SendMessage,

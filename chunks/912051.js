@@ -1,21 +1,21 @@
-let n;
-function l() {
-    return (void 0 === n && (n = void 0 === Intl?.Segmenter ? null : new Intl.Segmenter()), n);
+let i;
+function r() {
+    return (void 0 === i && (i = void 0 === Intl?.Segmenter ? null : new Intl.Segmenter()), i);
 }
-s.d(
+n.d(
     t,
     {},
     {
         W: function (e) {
-            let t = l();
+            let t = r();
             if (null == t) return e.length;
-            let s = t.segment(e),
-                n = 0;
-            for (let e of s) n += 1;
-            return n;
+            let n = t.segment(e),
+                i = 0;
+            for (let e of n) i += 1;
+            return i;
         },
         p: function (e) {
-            let t = l();
+            let t = r();
             return null == t ? Array.from(e) : Array.from(t.segment(e), (e) => e.segment);
         },
     },

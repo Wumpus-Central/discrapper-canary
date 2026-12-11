@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     kL: "container_AFi54G",
     WB: "fitInAccount_AFi54G",
     qG: "fadeIn_AFi54G",

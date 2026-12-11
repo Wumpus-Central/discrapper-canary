@@ -12,8 +12,8 @@ var i = n(582128),
     g = n(48726),
     p = n(354287),
     A = n(652215),
-    x = n(488995),
-    f = n(146587);
+    f = n(488995),
+    x = n(146587);
 function I(e) {
     let { isDiscoverable: t, customInstallUrl: n, installParams: i, integrationTypesConfig: r } = e,
         a = (0, g.A)(e),
@@ -55,7 +55,7 @@ function E(e, t) {
                       (t?.(), l)
                           ? (0, r.hg)(e.id)
                           : (0, a.transitionToGlobalDiscovery)({
-                                tab: x.GlobalDiscoveryTab.APPS,
+                                tab: f.GlobalDiscoveryTab.APPS,
                                 applicationId: e.id,
                                 newSessionState: { entrypoint: { name: o.sW.APPLICATION_MESSAGE_EMBED } },
                             });
@@ -88,7 +88,7 @@ n.d(
                 () =>
                     t && null != l
                         ? {
-                              label: f.intl.string(f.t.hvVgAZ),
+                              label: x.intl.string(x.t.hvVgAZ),
                               trackingArea: p.kY.VIEW,
                               onClick() {
                                   l();
@@ -96,7 +96,7 @@ n.d(
                           }
                         : n && null != l
                           ? {
-                                label: f.intl.string(f.t.NgXl3C),
+                                label: x.intl.string(x.t.NgXl3C),
                                 trackingArea: p.kY.ADD_APP,
                                 onClick() {
                                     l();

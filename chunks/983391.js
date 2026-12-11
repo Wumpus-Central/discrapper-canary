@@ -5,8 +5,8 @@ var i = n(136722),
     r = n(121681),
     u = n(7584);
 n(836602);
-var o = n(734057),
-    d = n(711014);
+var d = n(734057),
+    o = n(711014);
 n(287809);
 var c = n(690521),
     m = n(488926);
@@ -14,8 +14,8 @@ n(870600);
 var g = n(652215),
     I = n(307731),
     f = n(887017),
-    A = n(146587);
-let p = {
+    p = n(146587);
+let A = {
         [a.gm.UNSPECIFIED]: f.default["6Cdy4a"],
         [a.gm.YAPPING]: f.default.E5VRaj,
         [a.gm.VENTING]: f.default.xmxdPC,
@@ -58,7 +58,7 @@ let p = {
     E = [a.gm.PURRING, a.gm.CHIRPING, a.gm.KEYSMASHING, a.gm.THINKING, a.gm.SQUEAKING],
     y = [...N, ...E],
     S = [a.pR.PULSE, a.pR.RING, a.pR.WAVE];
-function C(e) {
+function v(e) {
     return e ? y : N;
 }
 n.d(
@@ -72,7 +72,7 @@ n.d(
             return [...n].map((t) => e[t]);
         },
         Fv: function (e) {
-            return p[e] ?? p[a.gm.UNSPECIFIED];
+            return A[e] ?? A[a.gm.UNSPECIFIED];
         },
         H5: function () {
             return S[Math.floor(Math.random() * S.length)];
@@ -82,7 +82,7 @@ n.d(
                 ...u.Ay.getCategories().flatMap(
                     (e) => u.Ay.getByCategory(e)?.map((e) => ({ name: e.surrogates })) ?? [],
                 ),
-                ...d.Ay.getFlattenedGuildIds().flatMap((e) =>
+                ...o.Ay.getFlattenedGuildIds().flatMap((e) =>
                     r.Ay.getUsableGuildEmoji(e)
                         .filter(
                             (e) =>
@@ -99,24 +99,24 @@ n.d(
                 ),
             ];
         },
-        Y7: C,
+        Y7: v,
         _w: function () {
             return (0, l.bG)([s.Ay], () => s.Ay.get("preview_own_typing_indicator"));
         },
         bX: function (e) {
-            let t = C(e);
+            let t = v(e);
             return t[Math.floor(Math.random() * t.length)];
         },
         uc: function (e) {
             switch (e) {
                 case a.pR.PULSE:
-                    return A.intl.string(f.default["gyL/ce"]);
+                    return p.intl.string(f.default["gyL/ce"]);
                 case a.pR.RING:
-                    return A.intl.string(f.default.EgekTm);
+                    return p.intl.string(f.default.EgekTm);
                 case a.pR.WAVE:
-                    return A.intl.string(f.default["8t5EiI"]);
+                    return p.intl.string(f.default["8t5EiI"]);
                 case a.pR.UNSPECIFIED:
-                    return A.intl.string(A.t.PoWNfe);
+                    return p.intl.string(p.t.PoWNfe);
             }
         },
         wS: function (e) {
@@ -129,7 +129,7 @@ n.d(
                 !e.emojis.some((e) => null != e.id && l?.[e.id] == null)
             )
                 return e;
-            let a = (t.isThread() && null != t.parent_id ? o.A.getChannel(t.parent_id) : null) ?? t;
+            let a = (t.isThread() && null != t.parent_id ? d.A.getChannel(t.parent_id) : null) ?? t;
             return i.zy(m.cc({ user: n, context: a }), g.xBc.USE_EXTERNAL_EMOJIS) ? e : { ...e, emojis: [] };
         },
     },

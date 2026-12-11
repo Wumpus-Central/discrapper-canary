@@ -1,1 +1,1 @@
-p.exports = {};
+t.exports = {};

@@ -29,7 +29,7 @@ function R(e) {
     let { disposition: t, ...n } = e;
     return n;
 }
-function L(e) {
+function y(e) {
     let t,
         { at: n, keepTags: i = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         r = N.get(e);
@@ -41,7 +41,7 @@ function L(e) {
         o = i ? r : r.map(R);
     return (E.set(e, [...a.slice(0, l), ...o, ...a.slice(l)]), !0);
 }
-function y(e) {
+function L(e) {
     return (0, d.q2)(E.get(e)) || g.has(e) || T.has(e);
 }
 function b(e, t, n) {
@@ -50,7 +50,7 @@ function b(e, t, n) {
     let r = (0, d.Si)(i, t),
         a = null != t && N.has(e) && C.get(e) !== t;
     if (-1 === r) {
-        a && L(e, { at: -1 });
+        a && y(e, { at: -1 });
         let r = E.get(e) ?? i;
         E.set(e, [...r, n((0, o.iW)("assistant", "", null != t ? { turnId: t } : {}))]);
         return;
@@ -58,7 +58,7 @@ function b(e, t, n) {
     let s = i[r],
         l = null == t || null != s.turn_id || (0, d.s3)(s, t) ? s : { ...s, turn_id: t };
     if (l !== s && a) {
-        L(e, { at: r });
+        y(e, { at: r });
         let t = E.get(e) ?? i,
             a = r + t.length - i.length;
         E.set(e, (0, d._D)(t, a, n(l)));
@@ -71,7 +71,7 @@ function D(e) {
     return (0, d.q2)(E.get(e));
 }
 function v(e) {
-    N.has(e) && !y(e) && L(e);
+    N.has(e) && !L(e) && y(e);
     let t = f.get(e) ?? !1,
         n = D(e);
     if (t === n) return;
@@ -288,7 +288,7 @@ let H = new M(r.h, {
             return;
         }
         let A = [...c, u];
-        (s(n) || y(t) || (A = k(A)).push((0, o.iW)("assistant", "")), E.set(t, A), v(t));
+        (s(n) || L(t) || (A = k(A)).push((0, o.iW)("assistant", "")), E.set(t, A), v(t));
     },
     CONJURE_CHAT_MESSAGE_DISPOSITION: function (e) {
         let { projectId: t, id: n, activeTurnId: i, disposition: r } = e,
@@ -306,7 +306,7 @@ let H = new M(r.h, {
         if ("queued" === r) {
             let e, n, a;
             if (-1 !== (e = (0, d.gi)(l, i)) && (0, d.BL)(l[e]) && -1 !== B(l, c)) return !1;
-            if (((n = B(l, c)), (null != (a = (0, d.Ji)(l)) && a !== l[n]) || (-1 === n && y(t)))) {
+            if (((n = B(l, c)), (null != (a = (0, d.Ji)(l)) && a !== l[n]) || (-1 === n && L(t)))) {
                 let e = l[c];
                 (E.set(t, [...l.slice(0, c), ...l.slice(c + 1)]),
                     N.set(t, [...(N.get(t) ?? []), { ...e, disposition: r }]),
@@ -457,7 +457,7 @@ let H = new M(r.h, {
         S.set(t, n);
         let i = T.get(t);
         if (i?.turnId !== n) return !1;
-        (T.delete(t), L(t, { keepTags: !0 }));
+        (T.delete(t), y(t, { keepTags: !0 }));
         let r = E.get(t);
         if (null == r) return;
         let a = (function (e, t) {
@@ -575,7 +575,7 @@ let H = new M(r.h, {
     CONJURE_CHAT_CONN_STATE: function (e) {
         let { projectId: t, connState: n } = e;
         if ("closed" !== n && "failed" !== n) return !1;
-        let i = L(t),
+        let i = y(t),
             r = m.delete(t),
             a = g.delete(t),
             s = T.delete(t),

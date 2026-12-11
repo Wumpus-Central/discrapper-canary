@@ -1,15 +1,15 @@
-var i = n(477900);
+var l = n(477900);
 n(582128);
-var l = n(192308),
+var i = n(192308),
     r = n(73153),
     a = n(573879);
 function s() {
-    (0, l.mM)(
+    (0, i.mM)(
         async () => {
             let { default: e } = await Promise.all([n.e(167343), n.e(204264), n.e(179582), n.e(28386)]).then(
                 n.bind(n, 623161),
             );
-            return (t) => (0, i.jsx)(e, { ...t });
+            return (t) => (0, l.jsx)(e, { ...t });
         },
         {
             onCloseCallback: () => {
@@ -25,7 +25,7 @@ n.d(
     {
         A: s,
         D: function () {
-            (0, l.mM)(
+            (0, i.mM)(
                 async () => {
                     let { default: e } = await Promise.all([
                         n.e(807432),
@@ -44,7 +44,7 @@ n.d(
                         n.e(107521),
                         n.e(201490),
                     ]).then(n.bind(n, 365225));
-                    return (t) => (0, i.jsx)(e, { ...t, onBackPressed: s });
+                    return (t) => (0, l.jsx)(e, { ...t, onBackPressed: s });
                 },
                 {
                     onCloseCallback: () => {

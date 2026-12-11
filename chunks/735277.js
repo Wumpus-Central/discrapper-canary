@@ -67,8 +67,8 @@ let u = n(r(326312)),
     c = n(r(952421)),
     d = n(r(546778)),
     f = n(r(954885)),
-    p = n(r(88174)),
-    h = n(r(102865)),
+    h = n(r(88174)),
+    p = n(r(102865)),
     m = n(r(635184)),
     g = n(r(556770));
 function y() {
@@ -77,7 +77,7 @@ function y() {
 }
 function v() {
     let e = (0, a.includeCommonConfiguration)({
-        parsers: [new c.default(), new f.default(), new h.default(), new p.default(), new d.default()],
+        parsers: [new c.default(), new f.default(), new p.default(), new h.default(), new d.default()],
         refiners: [new m.default(), new g.default()],
     });
     return ((e.refiners = e.refiners.filter((e) => !(e instanceof i.default))), e);

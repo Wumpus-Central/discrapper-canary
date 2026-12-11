@@ -1,5 +1,5 @@
-var r = n(477900),
-    a = n(582128),
+var a = n(477900),
+    r = n(582128),
     i = n(27232),
     l = n(505930),
     s = n(866665),
@@ -14,18 +14,18 @@ n.d(
     {
         z: function () {
             let e = (0, u.Y_)(),
-                t = a.useCallback(
+                t = r.useCallback(
                     (t) => {
                         (t.stopPropagation(), t.preventDefault(), (0, c.XK)(e));
                     },
                     [e],
                 );
-            return (0, r.jsx)(
+            return (0, a.jsx)(
                 s.m,
                 {
                     text: m.intl.string(e.isFavorite ? d.default.IZsalP : d.default.ihBfyA),
                     position: "top",
-                    children: (0, r.jsx)(o.K, {
+                    children: (0, a.jsx)(o.K, {
                         onClick: t,
                         icon: e.isFavorite ? i.StarIcon : l.StarOutlineIcon,
                         "aria-label": m.intl.string(m.t.k8fFjp),

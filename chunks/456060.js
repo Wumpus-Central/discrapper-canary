@@ -1,29 +1,29 @@
 var i = n(287809),
     s = n(562153),
-    a = n(652215),
-    l = n(146587),
+    l = n(652215),
+    a = n(146587),
     r = n(902435);
 function o(t, e, n) {
     return t.author.id === n
-        ? l.intl.string(r.default["8B3U5O"])
-        : l.intl.formatToPlainString(r.default["d/qbC0"], { username: (0, s.mG)(e.guild_id, e.id, t.author) });
+        ? a.intl.string(r.default["8B3U5O"])
+        : a.intl.formatToPlainString(r.default["d/qbC0"], { username: (0, s.mG)(e.guild_id, e.id, t.author) });
 }
-function u(t, e, n, s, a) {
+function u(t, e, n, s, l) {
     if (t.author.id === s) {
         if (n.isPrivate()) {
             let t = i.default.getUser(n.getRecipientId());
             if (null != t)
-                return a
-                    ? l.intl.formatToPlainString(l.t.JddpN2, { username: t.globalName, appName: e })
-                    : l.intl.formatToPlainString(l.t.gYVkSW, { username: t.globalName, appName: e });
+                return l
+                    ? a.intl.formatToPlainString(a.t.JddpN2, { username: t.globalName, appName: e })
+                    : a.intl.formatToPlainString(a.t.gYVkSW, { username: t.globalName, appName: e });
         }
-        return a
-            ? l.intl.formatToPlainString(l.t["2N1kNS"], { appName: e })
-            : l.intl.formatToPlainString(l.t.IA6uDV, { appName: e });
+        return l
+            ? a.intl.formatToPlainString(a.t["2N1kNS"], { appName: e })
+            : a.intl.formatToPlainString(a.t.IA6uDV, { appName: e });
     }
-    return a
-        ? l.intl.formatToPlainString(l.t.XE8axA, { username: t.author.globalName, appName: e })
-        : l.intl.formatToPlainString(l.t.hgcjOn, { username: t.author.globalName, appName: e });
+    return l
+        ? a.intl.formatToPlainString(a.t.XE8axA, { username: t.author.globalName, appName: e })
+        : a.intl.formatToPlainString(a.t.hgcjOn, { username: t.author.globalName, appName: e });
 }
 n.d(
     e,
@@ -31,50 +31,50 @@ n.d(
     {
         BE: function (t, e, n, i, s) {
             switch (t.activity?.type) {
-                case a.xL.LISTEN:
-                case a.xL.WATCH:
-                case a.xL.JOIN:
-                    return l.intl.string(s ? l.t.x1UXGR : l.t["Ek+51n"]);
-                case a.xL.STREAM_REQUEST:
+                case l.xL.LISTEN:
+                case l.xL.WATCH:
+                case l.xL.JOIN:
+                    return a.intl.string(s ? a.t.x1UXGR : a.t["Ek+51n"]);
+                case l.xL.STREAM_REQUEST:
                     return o(t, n, i);
-                case a.xL.JOIN_REQUEST:
+                case l.xL.JOIN_REQUEST:
                 default:
                     return u(t, e, n, i, !0);
             }
         },
         SJ: function (t) {
             let { activityActionType: e, maxPartySize: n, partySize: i } = t;
-            return e === a.xL.STREAM_REQUEST
+            return e === l.xL.STREAM_REQUEST
                 ? ""
-                : e === a.xL.LISTEN
+                : e === l.xL.LISTEN
                   ? n > 0
-                      ? l.intl.formatToPlainString(l.t.Zogoou, { partySize: i, maxPartySize: n })
-                      : l.intl.formatToPlainString(l.t.UGei0j, { partySize: i })
+                      ? a.intl.formatToPlainString(a.t.Zogoou, { partySize: i, maxPartySize: n })
+                      : a.intl.formatToPlainString(a.t.UGei0j, { partySize: i })
                   : n > 0
-                    ? l.intl.formatToPlainString(l.t.gLu7NU, { partySize: i, maxPartySize: n })
-                    : l.intl.formatToPlainString(l.t["65JnWC"], { partySize: i });
+                    ? a.intl.formatToPlainString(a.t.gLu7NU, { partySize: i, maxPartySize: n })
+                    : a.intl.formatToPlainString(a.t["65JnWC"], { partySize: i });
         },
         Wf: o,
         YC: u,
         n$: function (t, e, n) {
             switch (e) {
-                case a.xL.LISTEN:
-                    return l.intl.formatToPlainString(l.t["/8czH4"], { name: t });
-                case a.xL.WATCH:
-                    return l.intl.formatToPlainString(l.t.BBJXVk, { name: t });
-                case a.xL.JOIN:
-                    return n ? void 0 : l.intl.string(l.t.pkq6Vq);
-                case a.xL.STREAM_REQUEST:
-                    return l.intl.string(r.default.DKHhec);
-                case a.xL.JOIN_REQUEST:
+                case l.xL.LISTEN:
+                    return a.intl.formatToPlainString(a.t["/8czH4"], { name: t });
+                case l.xL.WATCH:
+                    return a.intl.formatToPlainString(a.t.BBJXVk, { name: t });
+                case l.xL.JOIN:
+                    return n ? void 0 : a.intl.string(a.t.pkq6Vq);
+                case l.xL.STREAM_REQUEST:
+                    return a.intl.string(r.default.DKHhec);
+                case l.xL.JOIN_REQUEST:
                 default:
-                    return l.intl.string(l.t.Ckxb6j);
+                    return a.intl.string(a.t.Ckxb6j);
             }
         },
         uk: function (t, e, n) {
             return t.author.id === n
-                ? l.intl.string(r.default["8B3U5O"])
-                : l.intl.format(r.default["d/qbC0"], { username: (0, s.mG)(e.guild_id, e.id, t.author) });
+                ? a.intl.string(r.default["8B3U5O"])
+                : a.intl.format(r.default["d/qbC0"], { username: (0, s.mG)(e.guild_id, e.id, t.author) });
         },
     },
 );

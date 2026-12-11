@@ -43,8 +43,8 @@ let O = new Set([p.xo.CACHED, p.xo.SKIPPED, p.xo.PREFETCHED, p.xo.IN_FLIGHT]),
         [p.Vj.REUSED]: p.nW.REUSED,
         [p.Vj.ABANDONED]: p.nW.ABANDONED,
     };
-var L = (((i = {}).STARTED = "started"), (i.LAUNCHED = "launched"), (i.CLOSED = "closed"), i);
-class y {
+var y = (((i = {}).STARTED = "started"), (i.LAUNCHED = "launched"), (i.CLOSED = "closed"), i);
+class L {
     launchId = (0, f.A)();
     frameId;
     startTime = performance.now();
@@ -415,14 +415,14 @@ function x(e, t, n, i) {
     let a = U.get(t);
     switch (a?.phase) {
         case void 0:
-        case L.CLOSED:
+        case y.CLOSED:
             break;
-        case L.STARTED:
+        case y.STARTED:
             return a;
-        case L.LAUNCHED:
+        case y.LAUNCHED:
             a.finish({ type: p.Vj.SUPERSEDED });
     }
-    let s = new y({
+    let s = new L({
         frameId: t,
         applicationId: n,
         surface: i,
@@ -510,7 +510,7 @@ function j(e) {
     let { frameId: t, applicationId: n, launchRequestId: i } = e,
         r = U.get(t);
     null == r ||
-        r.phase !== L.STARTED ||
+        r.phase !== y.STARTED ||
         (r.markLaunchStarted(i),
         r.hasStep(p.aY.APPLICATION) ||
             r.span(p.aY.APPLICATION, (e) => {
@@ -521,7 +521,7 @@ function j(e) {
                       (i = n),
                       new Promise((e) => {
                           c.A.addConditionalChangeListener(
-                              () => t.phase !== L.CLOSED && (!c.A.isHydrated(i) || (e(), !1)),
+                              () => t.phase !== y.CLOSED && (!c.A.isHydrated(i) || (e(), !1)),
                               !1,
                           );
                       }));
@@ -548,7 +548,7 @@ function z(e) {
         n = null;
     for (let e of (null != t && (n = (0, A.A)(t)), [...U.values()])) {
         let t = null != n && e.frameId === n.frameId,
-            i = e.phase === L.STARTED;
+            i = e.phase === y.STARTED;
         !t && i && G.has(e.trigger) && e.finish({ type: p.Vj.ABANDONED });
     }
     if (null == n || null != E.A.getFrame(n.frameId)) return;

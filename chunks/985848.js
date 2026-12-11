@@ -1,11 +1,11 @@
 var r = n(630017),
-    a = Function.prototype,
-    o = a.apply,
-    i = a.call;
+    i = Function.prototype,
+    a = i.apply,
+    o = i.call;
 e.exports =
     ("object" == typeof Reflect && Reflect.apply) ||
     (r
-        ? i.bind(o)
+        ? o.bind(a)
         : function () {
-              return i.apply(o, arguments);
+              return o.apply(a, arguments);
           });

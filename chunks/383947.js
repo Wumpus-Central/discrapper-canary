@@ -1,5 +1,5 @@
 var r = n(109850),
-    a = n(326487);
+    i = n(326487);
 e.exports = function (e) {
-    return a(e) && "[object Set]" == r(e);
+    return i(e) && "[object Set]" == r(e);
 };

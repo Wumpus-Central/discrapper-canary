@@ -54,20 +54,20 @@ let f = r(115835);
             return f.ReferenceWithTimezone;
         },
     }));
-let p = r(115004);
+let h = r(115004);
 (Object.defineProperty(t, "Meridiem", {
     enumerable: !0,
     get: function () {
-        return p.Meridiem;
+        return h.Meridiem;
     },
 }),
     Object.defineProperty(t, "Weekday", {
         enumerable: !0,
         get: function () {
-            return p.Weekday;
+            return h.Weekday;
         },
     }));
-let h = n(r(169728)),
+let p = n(r(169728)),
     m = n(r(787833)),
     g = r(550550),
     y = n(r(6310));
@@ -79,7 +79,7 @@ function b(e = !0) {
     let t = (0, g.includeCommonConfiguration)(
         {
             parsers: [new i.default(), new s.default(), new m.default(), new l.default(), new u.default()],
-            refiners: [new h.default(), new c.default(), new a.default()],
+            refiners: [new p.default(), new c.default(), new a.default()],
         },
         e,
     );

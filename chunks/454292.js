@@ -1,13 +1,13 @@
-i.d(
-    n,
+n.d(
+    t,
     {},
     {
-        A: function (t, n, i) {
-            return null == i
+        A: function (e, t, n) {
+            return null == n
                 ? null
-                : (t.getApplicationActivity(i) ??
-                      n.getApplicationActivity(i, !0) ??
-                      n.getHiddenActivities().find((t) => t.application_id === i));
+                : (e.getApplicationActivity(n) ??
+                      t.getApplicationActivity(n, !0) ??
+                      t.getHiddenActivities().find((e) => e.application_id === n));
         },
     },
 );

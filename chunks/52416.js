@@ -18,20 +18,20 @@ n.d(
     {},
     {
         A: function (e) {
-            let { children: t, targetElementRef: n, dismissPopover: f } = e,
-                E = (0, u.uF)(a.oW.PREMIUM_TAB_POPOVER),
-                N = (0, c.T)(E?.surface.asset),
+            let { children: t, targetElementRef: n, dismissPopover: E } = e,
+                f = (0, u.uF)(a.oW.PREMIUM_TAB_POPOVER),
+                N = (0, c.T)(f?.surface.asset),
                 T = o.useMemo(() => null != N && (0, s.r1)(N), [N]);
-            if (null == E) return t;
-            let { surface: g, id: S, promotionId: y, componentType: O } = E,
-                R = E.getFormatVariableValues(A.intl.currentLocale),
-                M = (0, b.n)(g.header, R);
+            if (null == f) return t;
+            let { surface: g, id: S, promotionId: y, componentType: O } = f,
+                R = f.getFormatVariableValues(A.intl.currentLocale),
+                P = (0, b.n)(g.header, R);
+            if (!P.ok) return t;
+            let M = (0, b.d)(g.body, R);
             if (!M.ok) return t;
-            let C = (0, b.d)(g.body, R);
+            let C = (0, b.n)(g.button?.copy ?? "", R);
             if (!C.ok) return t;
-            let h = (0, b.n)(g.button?.copy ?? "", R);
-            if (!h.ok) return t;
-            let P = (0, l.jsx)(m.A, {
+            let h = (0, l.jsx)(m.A, {
                     componentType: O,
                     componentId: S,
                     promotionId: y,
@@ -39,12 +39,12 @@ n.d(
                 }),
                 { icon: v, iconPosition: D } = (0, p.xh)({ buttonAction: g.button?.buttonAction });
             function L() {
-                return f(I.i.USER_DISMISS);
+                return E(I.i.USER_DISMISS);
             }
             let U =
                     null != g.button
                         ? {
-                              text: h.content,
+                              text: C.content,
                               variant: "expressive",
                               onClick: (0, p.h3)({
                                   buttonAction: g.button.buttonAction,
@@ -62,8 +62,8 @@ n.d(
                 x = null != G ? { text: G.linkText, link: G.url } : void 0,
                 B = {
                     targetElementRef: n,
-                    title: M.content,
-                    body: C.content,
+                    title: P.content,
+                    body: M.content,
                     textLink: x,
                     position: "right",
                     alignmentStrategy: "edge",
@@ -74,7 +74,7 @@ n.d(
             if (T) {
                 let e = { ...B, assetUrl: N ?? "", action: U, disableMediaViewer: !0 };
                 return (0, l.jsxs)(l.Fragment, {
-                    children: [P, (0, l.jsx)("div", { children: t }), (0, l.jsx)(i.H, { ...e })],
+                    children: [h, (0, l.jsx)("div", { children: t }), (0, l.jsx)(i.H, { ...e })],
                 });
             }
             let F = {
@@ -85,7 +85,7 @@ n.d(
                 gradientColor: "nitro-pink",
             };
             return (0, l.jsxs)(l.Fragment, {
-                children: [P, (0, l.jsx)("div", { children: t }), (0, l.jsx)(d.A, { ...F })],
+                children: [h, (0, l.jsx)("div", { children: t }), (0, l.jsx)(d.A, { ...F })],
             });
         },
     },

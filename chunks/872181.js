@@ -1,30 +1,30 @@
 var r,
-    a = n(860511),
-    o = n(985848),
-    i = n(339626),
+    i = n(860511),
+    a = n(985848),
+    o = n(339626),
     u = n(676528),
-    l = n(65978),
-    s = n(192819),
+    s = n(65978),
+    l = n(192819),
     c = n(627),
-    f = a.Function,
+    f = i.Function,
     d =
-        /MSIE .\./.test(l) ||
+        /MSIE .\./.test(s) ||
         ("BUN" === u &&
-            ((r = a.Bun.version.split(".")).length < 3 ||
+            ((r = i.Bun.version.split(".")).length < 3 ||
                 ("0" === r[0] && (r[1] < 3 || ("3" === r[1] && "0" === r[2])))));
 e.exports = function (e, t) {
     var n = t ? 2 : 1;
     return d
-        ? function (r, a) {
+        ? function (r, i) {
               var u = c(arguments.length, 1) > n,
-                  l = i(r) ? r : f(r),
-                  d = u ? s(arguments, n) : [],
+                  s = o(r) ? r : f(r),
+                  d = u ? l(arguments, n) : [],
                   h = u
                       ? function () {
-                            o(l, this, d);
+                            a(s, this, d);
                         }
-                      : l;
-              return t ? e(h, a) : e(h);
+                      : s;
+              return t ? e(h, i) : e(h);
           }
         : e;
 };

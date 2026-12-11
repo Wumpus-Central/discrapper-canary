@@ -1,10 +1,10 @@
-var l = n(350835);
+var i = n(350835);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            return null != e && e.type === l.$.PLAYING;
+            return null != e && e.type === i.$.PLAYING;
         },
     },
 );

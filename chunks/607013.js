@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     kL: "container_HigqCD",
     Dk: "textXs_HigqCD",
     WV: "textSm_HigqCD",

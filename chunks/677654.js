@@ -51,7 +51,7 @@ let c = u(),
 function f() {
     for (let e of ((c = u()), d)) e(c);
 }
-function p() {
+function h() {
     let e = (0, o.wR)(),
         [t, r] = (0, s.useState)(c);
     return ((0, s.useEffect)(
@@ -68,22 +68,22 @@ function p() {
         ? { locale: ("u" > typeof window && window[l]) || "en-US", direction: "ltr" }
         : t;
 }
-let h = s.createContext(null);
+let p = s.createContext(null);
 function m(e) {
     let { locale: t, children: r } = e,
         n = s.useMemo(() => ({ locale: t, direction: a(t) ? "rtl" : "ltr" }), [t]);
-    return s.createElement(h.Provider, { value: n }, r);
+    return s.createElement(p.Provider, { value: n }, r);
 }
 function g(e) {
     let { children: t } = e,
-        r = p();
-    return s.createElement(h.Provider, { value: r }, t);
+        r = h();
+    return s.createElement(p.Provider, { value: r }, t);
 }
 function y(e) {
     let { locale: t, children: r } = e;
     return t ? s.createElement(m, { locale: t, children: r }) : s.createElement(g, { children: r });
 }
 function v() {
-    let e = p();
-    return (0, s.useContext)(h) || e;
+    let e = h();
+    return (0, s.useContext)(p) || e;
 }

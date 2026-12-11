@@ -11,11 +11,11 @@ var l,
     m = n(834730),
     p = n(315629),
     h = n(736653),
-    C = n(287809),
-    f = n(166403),
+    f = n(287809),
+    C = n(166403),
     E = n(927578),
-    S = n(580630),
-    g = n(526292),
+    g = n(580630),
+    S = n(526292),
     I = n(517352),
     y = n(805251),
     A = n(406810),
@@ -153,12 +153,12 @@ function er(e) {
             isApplicationHome: u = !1,
             useShortTitle: m = !1,
         } = e,
-        p = (0, o.bG)([f.A], () => f.A.getPremiumTypeSubscription()),
-        E = (0, o.bG)([C.default], () => C.default.getCurrentUser()),
-        S = (0, w.V)(),
-        g = S?.subscriptionTrial?.skuId,
+        p = (0, o.bG)([C.A], () => C.A.getPremiumTypeSubscription()),
+        E = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
+        g = (0, w.V)(),
+        S = g?.subscriptionTrial?.skuId,
         I = p?.hasActiveTrial ? E?.premiumType : null,
-        y = (0, G.Lj)(I, g),
+        y = (0, G.Lj)(I, S),
         A = null != y,
         v = (0, c.q)((0, h.Ay)()),
         P = m ? j.intl.string(j.t.tUbSDK) : j.intl.string(j.t["t9uG/o"]),
@@ -176,7 +176,7 @@ function er(e) {
                     isGift: r,
                     premiumTier: W.PremiumTypes.TIER_0,
                     offerType: W.Vk.PREMIUM_TRIAL,
-                    offerTierMatchesCard: g === W.pe.TIER_0,
+                    offerTierMatchesCard: S === W.pe.TIER_0,
                     showYearlyPrice: n,
                     priceOptions: a,
                     enablePremiumBrandRefresh: !0,
@@ -203,7 +203,7 @@ function es(e) {
         o = r.useMemo(() => {
             try {
                 let e = (0, E.y8)(W.gD.PREMIUM_YEAR_TIER_2, !1, l, n);
-                return (0, S.$g)(e.amount, e.currency);
+                return (0, g.$g)(e.amount, e.currency);
             } catch {
                 return null;
             }
@@ -241,20 +241,20 @@ function eo(e) {
             isModal: u = !1,
             priceOptions: m,
             showPromotionalGiftBanner: E = !1,
-            wumpusPosition: S = "inCard",
+            wumpusPosition: g = "inCard",
             isApplicationHome: I = !1,
             showWumpus: y = !0,
             showPill: A = !0,
             narrowLayout: v = !1,
         } = e,
-        P = (0, o.bG)([f.A], () => f.A.getPremiumTypeSubscription()),
-        x = (0, o.bG)([C.default], () => C.default.getCurrentUser()),
+        P = (0, o.bG)([C.A], () => C.A.getPremiumTypeSubscription()),
+        x = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
         _ = (0, w.V)(),
         T = _?.subscriptionTrial?.skuId,
         b = P?.hasActiveTrial ? x?.premiumType : null,
         N = P?.planIdFromItems === W.gD.PREMIUM_YEAR_TIER_2,
         R = (0, k.O)(),
-        L = (0, g.k5)(),
+        L = (0, S.k5)(),
         { showsActiveDiscount: F } = (0, M.k)(),
         B = null != T || null != b ? W.Vk.PREMIUM_TRIAL : null != R || L ? W.Vk.PREMIUM_DISCOUNT : null,
         H = (0, c.q)((0, h.Ay)()),
@@ -275,11 +275,11 @@ function eo(e) {
                                 !V &&
                                     (0, i.jsxs)(i.Fragment, {
                                         children: [
-                                            (0, i.jsx)("img", { src: en, alt: "", className: s()(ee.bigCloud, ee[S]) }),
+                                            (0, i.jsx)("img", { src: en, alt: "", className: s()(ee.bigCloud, ee[g]) }),
                                             (0, i.jsx)("img", {
                                                 src: et,
                                                 alt: "",
-                                                className: s()(ee.smallCloud, ee[S]),
+                                                className: s()(ee.smallCloud, ee[g]),
                                             }),
                                         ],
                                     }),
@@ -287,7 +287,7 @@ function eo(e) {
                                     (0, i.jsx)("img", {
                                         src: el,
                                         alt: "",
-                                        className: s()(ee.wumpus, ee[S], { [ee.withAnnualDiscountBanner]: V }),
+                                        className: s()(ee.wumpus, ee[g], { [ee.withAnnualDiscountBanner]: V }),
                                     }),
                             ],
                         });
@@ -330,7 +330,7 @@ function eo(e) {
                     enablePremiumBrandRefresh: !0,
                     isApplicationHome: I,
                     firstFeatureItemClassName:
-                        V || ("inCard" !== S && "giftSelectionModal" !== S) ? void 0 : ee.firstFeatureItemContainer,
+                        V || ("inCard" !== g && "giftSelectionModal" !== g) ? void 0 : ee.firstFeatureItemContainer,
                 }),
                 z && (0, i.jsx)(J.K, {}),
             ],

@@ -1,107 +1,107 @@
-var i = l(477900);
-l(582128);
-var n = l(503698),
-    a = l.n(n),
-    r = l(855986),
-    t = l(866665),
-    o = l(709066),
-    d = l(824994),
-    u = l(922301),
-    c = l(16371),
-    m = l(534400),
-    p = l(270574),
-    y = l(351906),
-    h = l(427262),
-    v = l(146587),
-    x = l(386151);
-function N(e) {
-    let { user: s } = e;
-    return (0, i.jsx)(m.Ay, {
-        primaryGuild: s.primaryGuild,
-        userId: s.id,
+var i = n(477900);
+n(582128);
+var r = n(503698),
+    a = n.n(r),
+    s = n(855986),
+    l = n(866665),
+    o = n(709066),
+    d = n(824994),
+    c = n(922301),
+    u = n(16371),
+    _ = n(534400),
+    E = n(270574),
+    A = n(351906),
+    f = n(427262),
+    h = n(146587),
+    I = n(386151);
+function p(e) {
+    let { user: t } = e;
+    return (0, i.jsx)(_.Ay, {
+        primaryGuild: t.primaryGuild,
+        userId: t.id,
         inline: !1,
         disableGuildProfile: !0,
-        className: x.Mp,
+        className: I.Mp,
     });
 }
-function f(e) {
+function m(e) {
     let {
-            primary: s,
-            secondary: l,
-            guildTag: n,
-            botType: r,
-            botVerified: u,
-            discriminatorClass: m,
-            className: p,
-            usernameClass: y,
-            botClass: h,
-            showStreamerModeTooltip: N,
-            displayNameStyles: f,
-            displayNameStylesType: j,
+            primary: t,
+            secondary: n,
+            guildTag: r,
+            botType: s,
+            botVerified: c,
+            discriminatorClass: _,
+            className: E,
+            usernameClass: A,
+            botClass: f,
+            showStreamerModeTooltip: p,
+            displayNameStyles: m,
+            displayNameStylesType: g,
         } = e,
-        A = (0, d.W)({ location: "DiscordTag" }),
-        g = (0, i.jsx)("span", {
-            className: a()(x.__invalid_username, y),
-            children: null != f ? (0, i.jsx)(c.A, { userName: s, displayNameStyles: f, effectDisplayType: j }) : s,
+        T = (0, d.W)({ location: "DiscordTag" }),
+        S = (0, i.jsx)("span", {
+            className: a()(I.__invalid_username, A),
+            children: null != m ? (0, i.jsx)(u.A, { userName: t, displayNameStyles: m, effectDisplayType: g }) : t,
         });
     return (0, i.jsxs)("div", {
-        className: a()(x.pq, { [x.e8]: A && null != f }, p),
+        className: a()(I.pq, { [I.e8]: T && null != m }, E),
         children: [
-            N ? (0, i.jsx)(t.m, { text: v.intl.string(v.t.Br1ls3), children: g }) : g,
-            n,
-            null != l ? (0, i.jsx)("span", { className: a()(x.ok, m), children: l }) : void 0,
-            null != r && (0, i.jsx)(o.A, { type: r, className: a()(x.ok, h), verified: u }),
+            p ? (0, i.jsx)(l.m, { text: h.intl.string(h.t.Br1ls3), children: S }) : S,
+            r,
+            null != n ? (0, i.jsx)("span", { className: a()(I.ok, _), children: n }) : void 0,
+            null != s && (0, i.jsx)(o.A, { type: s, className: a()(I.ok, f), verified: c }),
         ],
     });
 }
-l.d(
-    s,
+n.d(
+    t,
     {},
     {
         A: function (e) {
             let {
-                    user: s,
-                    nick: l,
-                    forceUsername: n,
+                    user: t,
+                    nick: n,
+                    forceUsername: r,
                     showGuildTag: a = !1,
-                    showAccountIdentifier: t,
+                    showAccountIdentifier: l,
                     overrideDiscriminator: o,
                     hideBotTag: d = !1,
-                    hideDiscriminator: c = !1,
-                    displayNameStylesType: m = u.G.PLAIN,
-                    ...v
+                    hideDiscriminator: u = !1,
+                    displayNameStylesType: _ = c.G.PLAIN,
+                    ...h
                 } = e,
-                x = (0, r.bG)([y.A], () => y.A.hidePersonalInformation),
-                j = x || c || s.isNonUserBot(),
-                A = s.toString(),
-                g = d ? null : s.isSystemUser() ? p.v.SYSTEM_DM : s.bot ? p.v.BOT : null,
-                S = s.isVerifiedBot(),
-                T = h.Ay.getName(s),
-                b = n ? A : (l ?? T),
-                C = s.hasUniqueUsername(),
-                k = a ? (0, i.jsx)(N, { user: s }) : null;
-            if (C || b !== A) {
-                let e = b === A && C && n ? h.Ay.getUserTag(s) : b,
-                    l = t && e !== `@${A}` ? h.Ay.getUserTag(s) : void 0;
-                return (0, i.jsx)(f, {
+                I = (0, s.bG)([A.A], () => A.A.hidePersonalInformation),
+                g = I || u || t.isNonUserBot(),
+                T = t.toString(),
+                S = d ? null : t.isSystemUser() ? E.v.SYSTEM_DM : t.bot ? E.v.BOT : null,
+                N = t.isVerifiedBot(),
+                C = f.Ay.getName(t),
+                O = r ? T : (n ?? C),
+                R = t.hasUniqueUsername(),
+                y = a ? (0, i.jsx)(p, { user: t }) : null;
+            if (R || O !== T) {
+                let e = O === T && R && r ? f.Ay.getUserTag(t) : O,
+                    n = l && e !== `@${T}` ? f.Ay.getUserTag(t) : void 0;
+                return (0, i.jsx)(m, {
                     primary: e,
-                    secondary: l,
-                    guildTag: k,
-                    botType: g,
-                    botVerified: S,
-                    showStreamerModeTooltip: x && h.Ay.isNameConcealed(e),
-                    displayNameStyles: b !== A ? s.displayNameStyles : null,
-                    displayNameStylesType: m,
-                    ...v,
+                    secondary: n,
+                    guildTag: y,
+                    botType: S,
+                    botVerified: N,
+                    showStreamerModeTooltip: I && f.Ay.isNameConcealed(e),
+                    displayNameStyles: O !== T ? t.displayNameStyles : null,
+                    displayNameStylesType: _,
+                    ...h,
                 });
             }
-            return (0, i.jsx)(p.A, {
-                name: b,
-                guildTag: k,
-                botType: g,
-                botVerified: S,
-                discriminator: j || b !== A ? null : (o ?? s.discriminator),
-                ...v,
+            return (0, i.jsx)(E.A, {
+                name: O,
+                guildTag: y,
+                botType: S,
+                botVerified: N,
+                discriminator: g || O !== T ? null : (o ?? t.discriminator),
+                ...h,
             });
         },
     },

@@ -3,7 +3,7 @@ n.d(t, {
     S_: () => $,
     nR: () => et,
     Ye: () => ei,
-    Nz: () => Z,
+    Nz: () => J,
     fv: () => en,
     i_: () => z,
     uM: () => eo,
@@ -218,8 +218,8 @@ function q() {
     return S.A.pruneInactiveThreads;
 }
 let Q = 0,
-    J = null;
-async function Z() {
+    Z = null;
+async function J() {
     if (!q()) return;
     let e = S.A.pruneInactiveThreadsScope,
         t = e === P.l0 ? (0, N.PG)() : null;
@@ -227,8 +227,8 @@ async function Z() {
     let n = { days: S.A.pruneInactiveThreadsDays, categoryIds: t },
         i = A.default.getId();
     if (
-        (i !== J || Date.now() - Q >= g.A.Millis.DAY) &&
-        ((Q = Date.now()), (J = i), await (0, N.FT)(t), !q() || S.A.pruneInactiveThreadsScope !== e)
+        (i !== Z || Date.now() - Q >= g.A.Millis.DAY) &&
+        ((Q = Date.now()), (Z = i), await (0, N.FT)(t), !q() || S.A.pruneInactiveThreadsScope !== e)
     )
         return;
     let r = p.Ay.getChannelId(),

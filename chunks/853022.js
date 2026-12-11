@@ -1,17 +1,17 @@
-let l = "discord7937464",
-    n = "www.xbox.com";
-s.d(
+let i = "discord7937464",
+    r = "www.xbox.com";
+n.d(
     t,
     {},
     {
         b9: function (e) {
             let t = encodeURIComponent(e);
-            return `msxbox://game/?productid=${t}&ocid=${l}`;
+            return `msxbox://game/?productid=${t}&ocid=${i}`;
         },
-        bH: n,
+        bH: r,
         jA: function (e) {
             let t = encodeURIComponent(e);
-            return `https://${n}/games/store/title/${t}?ocid=${l}`;
+            return `https://${r}/games/store/title/${t}?ocid=${i}`;
         },
     },
 );

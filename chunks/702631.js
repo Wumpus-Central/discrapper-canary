@@ -1,10 +1,10 @@
-i.d(
-    n,
+n.d(
+    t,
     {},
     {
-        U: function (t) {
-            let { partySize: n, maxPartySize: i } = t;
-            return n > -1 && i > 0 && n >= i;
+        U: function (e) {
+            let { partySize: t, maxPartySize: n } = e;
+            return t > -1 && n > 0 && t >= n;
         },
     },
 );

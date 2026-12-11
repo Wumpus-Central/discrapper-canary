@@ -1,31 +1,31 @@
-var n = l(477900),
-    r = l(582128),
-    i = l(478676),
-    s = l.n(i),
-    a = l(28863),
-    d = l(793574),
-    o = l(688810),
-    c = l(889558);
+var i = n(477900),
+    r = n(582128),
+    a = n(478676),
+    s = n.n(a),
+    l = n(28863),
+    o = n(793574),
+    d = n(688810),
+    c = n(889558);
 let u = r.memo(function (e) {
-    let { onClick: t, trusted: l, title: i, href: u, children: m, messageId: h, channelId: g, ...v } = e,
-        { analyticsLocations: C } = (0, o.Ay)(d.A.MASKED_LINK),
-        x = r.useCallback((t) => (0, c.h)(e, t, C), [C, e]),
+    let { onClick: t, trusted: n, title: a, href: u, children: _, messageId: E, channelId: A, ...f } = e,
+        { analyticsLocations: h } = (0, d.Ay)(o.A.MASKED_LINK),
+        I = r.useCallback((t) => (0, c.h)(e, t, h), [h, e]),
         p = r.useCallback(
             (e) => {
-                1 === e.button && x(e);
+                1 === e.button && I(e);
             },
-            [x],
+            [I],
         ),
-        f = s().sanitizeUrl(u);
-    return (0, n.jsx)(a.Anchor, {
-        ...v,
-        title: i,
+        m = s().sanitizeUrl(u);
+    return (0, i.jsx)(l.Anchor, {
+        ...f,
+        title: a,
         target: "_blank",
         rel: "noreferrer noopener",
-        href: f,
-        onClick: x,
+        href: m,
+        onClick: I,
         onAuxClick: p,
-        children: m ?? i,
+        children: _ ?? a,
     });
 });
-l.d(t, {}, { A: u });
+n.d(t, {}, { A: u });

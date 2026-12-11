@@ -11,7 +11,7 @@ r.d(
             let { isDisabled: t, onBlurWithin: r, onFocusWithin: l, onFocusWithinChange: u } = e,
                 c = (0, s.useRef)({ isFocusWithin: !1 }),
                 { addGlobalListener: d, removeAllGlobalListeners: f } = (0, o.A)(),
-                p = (0, s.useCallback)(
+                h = (0, s.useCallback)(
                     (e) => {
                         (0, i.sD)(e.currentTarget, (0, i.wt)(e)) &&
                             c.current.isFocusWithin &&
@@ -20,7 +20,7 @@ r.d(
                     },
                     [r, u, c, f],
                 ),
-                h = (0, n.yB)(p),
+                p = (0, n.yB)(h),
                 m = (0, s.useCallback)(
                     (e) => {
                         if (!(0, i.sD)(e.currentTarget, (0, i.wt)(e))) return;
@@ -28,7 +28,7 @@ r.d(
                             r = (0, a.TW)(t),
                             o = (0, i.bq)(r);
                         if (!c.current.isFocusWithin && o === t) {
-                            (l && l(e), u && u(!0), (c.current.isFocusWithin = !0), h(e));
+                            (l && l(e), u && u(!0), (c.current.isFocusWithin = !0), p(e));
                             let t = e.currentTarget;
                             d(
                                 r,
@@ -37,18 +37,18 @@ r.d(
                                     let a = (0, i.wt)(e);
                                     if (c.current.isFocusWithin && !(0, i.sD)(t, a)) {
                                         let e = new r.defaultView.FocusEvent("blur", { relatedTarget: a });
-                                        ((0, n.o1)(e, t), p((0, n.eg)(e)));
+                                        ((0, n.o1)(e, t), h((0, n.eg)(e)));
                                     }
                                 },
                                 { capture: !0 },
                             );
                         }
                     },
-                    [l, u, h, d, p],
+                    [l, u, p, d, h],
                 );
             return t
                 ? { focusWithinProps: { onFocus: void 0, onBlur: void 0 } }
-                : { focusWithinProps: { onFocus: m, onBlur: p } };
+                : { focusWithinProps: { onFocus: m, onBlur: h } };
         },
     },
 );

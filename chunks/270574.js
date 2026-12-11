@@ -1,49 +1,49 @@
-var i = l(477900);
-l(582128);
-var n = l(503698),
-    a = l.n(n),
-    r = l(709066),
-    t = l(705751),
-    o = l(646810);
-l.d(
-    s,
-    { v: () => t.nu },
+var i = n(477900);
+n(582128);
+var r = n(503698),
+    a = n.n(r),
+    s = n(709066),
+    l = n(705751),
+    o = n(646810);
+n.d(
+    t,
+    { v: () => l.nu },
     {
         A: function (e) {
             let {
-                name: s,
-                discriminator: l,
-                invertBotTagColor: n,
-                nameColor: t,
+                name: t,
+                discriminator: n,
+                invertBotTagColor: r,
+                nameColor: l,
                 className: d,
-                botType: u,
-                usernameClass: c,
-                discriminatorClass: m,
-                botClass: p,
-                botVerified: y = !1,
-                style: h,
-                useRemSizes: v = !1,
-                usernameIcon: x,
-                guildTag: N,
+                botType: c,
+                usernameClass: u,
+                discriminatorClass: _,
+                botClass: E,
+                botVerified: A = !1,
+                style: f,
+                useRemSizes: h = !1,
+                usernameIcon: I,
+                guildTag: p,
             } = e;
             return (0, i.jsxs)("div", {
                 className: a()(d, o.oM),
-                style: h,
+                style: f,
                 children: [
                     (0, i.jsxs)("span", {
-                        className: a()(o.Xh, c),
-                        style: null != t ? { color: t } : void 0,
-                        children: [x, s],
+                        className: a()(o.Xh, u),
+                        style: null != l ? { color: l } : void 0,
+                        children: [I, t],
                     }),
-                    N,
-                    null != l ? (0, i.jsxs)("span", { className: m ?? void 0, children: ["#", l] }) : null,
-                    null != u
-                        ? (0, i.jsx)(r.A, {
-                              type: u,
-                              invertColor: n,
-                              className: a()(p, o.Od),
-                              verified: y,
-                              useRemSizes: v,
+                    p,
+                    null != n ? (0, i.jsxs)("span", { className: _ ?? void 0, children: ["#", n] }) : null,
+                    null != c
+                        ? (0, i.jsx)(s.A, {
+                              type: c,
+                              invertColor: r,
+                              className: a()(E, o.Od),
+                              verified: A,
+                              useRemSizes: h,
                           })
                         : null,
                 ],

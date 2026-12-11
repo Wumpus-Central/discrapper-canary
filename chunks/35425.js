@@ -264,8 +264,8 @@ var z = n(33282),
 n(237751);
 var q = n(73825),
     Q = n(803306),
-    J = n(821956),
-    Z = n(628856),
+    Z = n(821956),
+    J = n(628856),
     ee = n(870600),
     et = n(501803),
     en = n(996512),
@@ -567,14 +567,14 @@ function eq(e, t, n) {
             member_gaming_leaderboard_data: h,
         } = n,
         I = eI.Ay.getMember(e, t.id),
-        p = (0, Z.t)(A),
+        p = (0, J.t)(A),
         m = (0, et.mT)(f),
         g = (0, ei.Rt)(h);
     (null != I &&
         I.nick === a &&
         I.avatar === s &&
         r().isEqual(I.roles, i) &&
-        (0, J.kn)(I.avatarDecoration ?? null, l ?? null) &&
+        (0, Z.kn)(I.avatarDecoration ?? null, l ?? null) &&
         I.premiumSince === d &&
         I.isPending === c &&
         I.joinedAt === u &&
@@ -614,7 +614,7 @@ function eQ(e) {
                 }
             }));
 }
-function eJ(e) {
+function eZ(e) {
     return e.map((e) => ({
         sessionId: e.session_id,
         status: e.status,
@@ -624,7 +624,7 @@ function eJ(e) {
         clientInfo: e.client_info,
     }));
 }
-function eZ(e, t) {
+function eJ(e, t) {
     return e.map((e) => e0(e, t));
 }
 function e0(e, t) {
@@ -709,9 +709,9 @@ function e1(e) {
                     })(e, Y.identifyStartTime),
                 )).guilds.filter((e) => !0 !== e.unavailable);
                 t.forEach((e) => {
-                    e.presences = eZ(e.presences || [], e.id);
+                    e.presences = eJ(e.presences || [], e.id);
                 });
-                let n = eZ(e.presences ?? [], void 0),
+                let n = eJ(e.presences ?? [], void 0),
                     i = (e.lazy_private_channels ?? []).map((e) => (0, eA.UE)(e));
                 e_.A.dispatchReadySupplemental.measure(() => {
                     eX({ type: "CONNECTION_OPEN_SUPPLEMENTAL", guilds: t, presences: n, lazyPrivateChannels: i });
@@ -846,7 +846,7 @@ function e1(e) {
                                   apexExperiments: e.apex_experiments ?? void 0,
                                   requiredAction: e.required_action,
                                   consents: e.consents,
-                                  sessions: eJ(e.sessions ?? []),
+                                  sessions: eZ(e.sessions ?? []),
                                   pendingPayments: e.pending_payments,
                                   countryCode: e.country_code ?? void 0,
                                   guildJoinRequests: e.guild_join_requests ?? [],
@@ -1186,14 +1186,14 @@ function e1(e) {
     eK(["GUILD_MEMBERS_CHUNK"], (e) => {
         a.Ay.Emitter.batched(() => {
             (ej.add({ guildId: e.guild_id, members: e.members, notFound: e.not_found, nonce: e.nonce }),
-                null != e.presences && eZ(e.presences, e.guild_id).forEach(e1),
+                null != e.presences && eJ(e.presences, e.guild_id).forEach(e1),
                 ek.A.flush("GUILD_MEMBERS_CHUNK"));
         });
     }),
     eK(["THREAD_MEMBER_LIST_UPDATE"], (e) => {
         a.Ay.Emitter.batched(() => {
             (eX({ type: "THREAD_MEMBER_LIST_UPDATE", guildId: e.guild_id, threadId: e.thread_id, members: e.members }),
-                null != e.presences && eZ(e.presences, e.guild_id).forEach(e1),
+                null != e.presences && eJ(e.presences, e.guild_id).forEach(e1),
                 ek.A.flush());
         });
     }),
@@ -1214,7 +1214,7 @@ function e1(e) {
                 communicationDisabledUntil: e.communication_disabled_until,
                 unusualDMActivityUntil: e.unusual_dm_activity_until,
                 flags: e.flags,
-                collectibles: (0, Z.t)(e.collectibles),
+                collectibles: (0, J.t)(e.collectibles),
                 displayNameStyles: (0, et.mT)(e.display_name_styles),
                 gamingLeaderboardData: (0, ei.Rt)(e.member_gaming_leaderboard_data),
             });
@@ -1344,10 +1344,10 @@ function e1(e) {
         e1(e0(e, e.guild_id));
     }),
     eK(["PRESENCES_REPLACE"], (e) => {
-        eX({ type: "PRESENCES_REPLACE", presences: eZ(e, void 0) });
+        eX({ type: "PRESENCES_REPLACE", presences: eJ(e, void 0) });
     }),
     eK(["SESSIONS_REPLACE"], (e) => {
-        eX({ type: "SESSIONS_REPLACE", sessions: eJ(e) });
+        eX({ type: "SESSIONS_REPLACE", sessions: eZ(e) });
     }),
     eK(["VOICE_STATE_UPDATE"], (e, t, n, i) => {
         ez([e], i);
