@@ -1,4 +1,4 @@
-l.d(t, { default: () => F });
+l.d(t, { default: () => Z });
 var n = l(477900),
     r = l(582128),
     i = l(613412),
@@ -6,8 +6,8 @@ var n = l(477900),
     s = l(331322),
     o = l(404778),
     c = l(673705),
-    u = l(112614),
-    d = l(664947),
+    d = l(112614),
+    u = l(664947),
     m = l(674008),
     g = l(674725),
     h = l(575359),
@@ -21,7 +21,7 @@ var n = l(477900),
 function S(e) {
     let { linkedGuild: t } = e,
         { id: l, name: i, icon: a, presenceCount: o, memberCount: c } = t,
-        u = r.useMemo(() => ({ id: l, name: i, icon: a, features: [] }), [l, i, a]);
+        d = r.useMemo(() => ({ id: l, name: i, icon: a, features: [] }), [l, i, a]);
     return (0, n.jsx)("div", {
         className: y.Nr,
         children: (0, n.jsxs)(s.B, {
@@ -29,7 +29,7 @@ function S(e) {
             align: "center",
             gap: 16,
             children: [
-                (0, n.jsx)(b.Ay, { guild: u, size: b.Ay.Sizes.LARGER, className: y.Kk, "aria-hidden": !0 }),
+                (0, n.jsx)(b.Ay, { guild: d, size: b.Ay.Sizes.LARGER, className: y.Kk, "aria-hidden": !0 }),
                 (0, n.jsxs)(s.B, {
                     gap: 4,
                     className: y.pq,
@@ -106,7 +106,7 @@ function k(e) {
         a = r.useRef(null),
         o = r.useRef(null),
         c = r.useRef(void 0),
-        [u, d] = r.useState(0),
+        [d, u] = r.useState(0),
         [m, g] = r.useState("idle"),
         [h, x] = r.useState(!1),
         [f, j] = r.useState(!1),
@@ -163,7 +163,7 @@ function k(e) {
                         onScroll: function () {
                             let e = l.current?.getScrollerNode();
                             null != e &&
-                                (b(), d(S(e)), null != o.current && 1 > Math.abs(e.scrollLeft - o.current) && v());
+                                (b(), u(S(e)), null != o.current && 1 > Math.abs(e.scrollLeft - o.current) && v());
                         },
                         onPointerDown: function (e) {
                             let t = l.current?.getScrollerNode();
@@ -240,9 +240,9 @@ function k(e) {
                         return (0, n.jsx)(
                             P.D,
                             {
-                                className: I()(M.Om, { [M.o]: t === u }),
+                                className: I()(M.Om, { [M.o]: t === d }),
                                 "aria-label": N.intl.formatToPlainString(N.t["2SXOrM"], { pageNumber: t + 1 }),
-                                "aria-current": t === u || void 0,
+                                "aria-current": t === d || void 0,
                                 onClick: () =>
                                     (function (e) {
                                         let t = l.current?.getScrollerNode();
@@ -263,7 +263,7 @@ var w = l(291848),
     W = l(785952);
 function R(e) {
     let { invite: t, hideBenefitsHeading: l = !1 } = e,
-        r = (0, u.A)(t.application.id);
+        r = (0, d.A)(t.application.id);
     return (0, n.jsxs)(s.B, {
         gap: 32,
         children: [
@@ -297,47 +297,49 @@ function R(e) {
 }
 var D = l(646514),
     G = l(177953),
-    _ = l(189367),
-    U = l(695366),
-    X = l(289873),
-    O = l(892672),
-    V = l(532049);
-function K(e) {
+    _ = l(4901),
+    U = l(546614),
+    X = l(189367),
+    O = l(695366),
+    V = l(289873),
+    K = l(892672),
+    H = l(532049);
+function Y(e) {
     let { id: t, text: l } = e;
     return (0, n.jsxs)(s.B, {
         direction: "horizontal",
         align: "center",
         gap: 4,
         children: [
-            (0, n.jsx)(U.CircleErrorIcon, { size: "xs", color: D.A.colors.ICON_MUTED, "aria-hidden": !0 }),
+            (0, n.jsx)(O.CircleErrorIcon, { size: "xs", color: D.A.colors.ICON_MUTED, "aria-hidden": !0 }),
             (0, n.jsx)(p.E, { id: t, tag: "span", variant: "body-sm/medium", color: "text-muted", children: l }),
         ],
     });
 }
-let H = r.memo(function (e) {
+let J = r.memo(function (e) {
     let { character: t, displayNoun: l } = e,
         i = r.useId(),
         a = r.useId(),
         o = r.useRef(null),
         c = !t.eligible,
-        u = c ? N.intl.formatToPlainString(w.default.VNY3C1, { displayNoun: l }) : null;
-    return (0, n.jsx)(_.A1, {
+        d = c ? N.intl.formatToPlainString(w.default.VNY3C1, { displayNoun: l }) : null;
+    return (0, n.jsx)(X.A1, {
         value: t.id,
         isDisabled: c,
         "aria-labelledby": i,
-        "aria-describedby": null != u ? a : void 0,
+        "aria-describedby": null != d ? a : void 0,
         children: (0, n.jsx)(E.vN, {
             focusTarget: o,
             ringTarget: o,
             within: !0,
-            children: (0, n.jsxs)(_.a, {
+            children: (0, n.jsxs)(X.a, {
                 ref: o,
-                className: V.Nr,
+                className: H.Nr,
                 children: [
-                    (0, n.jsx)(O.A, { iconUrl: t.iconUrl, size: 48, fallback: "character", dimmed: c }),
+                    (0, n.jsx)(K.A, { iconUrl: t.iconUrl, size: 48, fallback: "character", dimmed: c }),
                     (0, n.jsxs)(s.B, {
                         gap: 4,
-                        className: V.WD,
+                        className: H.WD,
                         children: [
                             (0, n.jsx)(p.E, {
                                 id: i,
@@ -346,7 +348,7 @@ let H = r.memo(function (e) {
                                 color: c ? "text-muted" : "text-strong",
                                 children: t.name,
                             }),
-                            null != u ? (0, n.jsx)(K, { id: a, text: u }) : null,
+                            null != d ? (0, n.jsx)(Y, { id: a, text: d }) : null,
                         ],
                     }),
                 ],
@@ -354,12 +356,12 @@ let H = r.memo(function (e) {
         }),
     });
 });
-function Y(e) {
+function $(e) {
     let { characters: t, selectedCharacterId: l, onSelect: i, displayNoun: a } = e,
         o = r.useId(),
         c = r.useMemo(() => (null != t ? [...t].sort((e, t) => Number(t.eligible) - Number(e.eligible)) : null), [t]);
-    if (null == c) return (0, n.jsx)(X.y, {});
-    let u = c.some((e) => !e.eligible);
+    if (null == c) return (0, n.jsx)(V.y, {});
+    let d = c.some((e) => !e.eligible);
     return (0, n.jsxs)(s.B, {
         gap: 12,
         children: [
@@ -367,17 +369,17 @@ function Y(e) {
                 id: o,
                 variant: "body-md/medium",
                 color: "text-subtle",
-                className: V.DD,
+                className: H.DD,
                 children: N.intl.formatToPlainString(w.default["Xm+emB"], { displayNoun: a }),
             }),
-            (0, n.jsx)(_.z6, {
+            (0, n.jsx)(X.z6, {
                 "aria-labelledby": o,
                 value: l,
                 onChange: i,
-                className: V.kR,
-                children: c.map((e) => (0, n.jsx)(H, { character: e, displayNoun: a }, e.id)),
+                className: H.kR,
+                children: c.map((e) => (0, n.jsx)(J, { character: e, displayNoun: a }, e.id)),
             }),
-            u
+            d
                 ? (0, n.jsx)(p.E, {
                       variant: "body-sm/normal",
                       color: "text-muted",
@@ -387,13 +389,14 @@ function Y(e) {
         ],
     });
 }
-var J = l(171153);
-function $(e) {
+var q = l(171153);
+function F(e) {
     let { invite: t, isMultiCharacter: l, characters: r, selectedCharacterId: i, onSelectCharacter: a } = e,
-        o = (0, u.A)(t.application.id),
-        { organization: c, application: d } = t,
-        m = o.displayNoun,
-        { memberCount: g, maxMembers: h } = c;
+        o = (0, d.A)(t.application.id),
+        c = (0, U.A)(t.application.id),
+        { organization: u, application: m } = t,
+        g = o.displayNoun,
+        { memberCount: h, maxMembers: x } = u;
     return (0, n.jsxs)(s.B, {
         gap: 32,
         children: [
@@ -401,7 +404,7 @@ function $(e) {
                 gap: 16,
                 align: "center",
                 children: [
-                    (0, n.jsx)(O.A, { iconUrl: c.iconUrl, size: 64, fallback: "guild" }),
+                    (0, n.jsx)(K.A, { iconUrl: u.iconUrl, size: 64, fallback: "guild" }),
                     (0, n.jsxs)(s.B, {
                         gap: 8,
                         align: "center",
@@ -409,11 +412,11 @@ function $(e) {
                             (0, n.jsx)(j.D, {
                                 variant: "heading-xl/semibold",
                                 color: "text-subtle",
-                                className: J.G,
+                                className: q.G,
                                 children: N.intl.format(w.default.gptW7Y, {
-                                    displayNoun: m,
-                                    orgName: c.name,
-                                    gameName: d.name,
+                                    displayNoun: g,
+                                    orgName: u.name,
+                                    gameName: (0, _.z)(m, c),
                                     orgNameHook: (e, t) =>
                                         (0, n.jsx)(
                                             p.E,
@@ -427,7 +430,7 @@ function $(e) {
                                         ),
                                 }),
                             }),
-                            null != g && null != h
+                            null != h && null != x
                                 ? (0, n.jsxs)(s.B, {
                                       direction: "horizontal",
                                       align: "center",
@@ -439,8 +442,8 @@ function $(e) {
                                               variant: "body-md/medium",
                                               color: "text-subtle",
                                               children: N.intl.formatToPlainString(w.default.VuENGl, {
-                                                  count: g,
-                                                  max: h,
+                                                  count: h,
+                                                  max: x,
                                               }),
                                           }),
                                       ],
@@ -450,15 +453,15 @@ function $(e) {
                     }),
                 ],
             }),
-            l ? (0, n.jsx)(Y, { characters: r, selectedCharacterId: i, onSelect: a, displayNoun: m }) : null,
+            l ? (0, n.jsx)($, { characters: r, selectedCharacterId: i, onSelect: a, displayNoun: g }) : null,
         ],
     });
 }
-let q = ["VIEW", "ACCEPT"];
-function F(e) {
+let Q = ["VIEW", "ACCEPT"];
+function Z(e) {
     let { code: t, ...p } = e,
         j = (0, g.A)(t),
-        b = (0, u.A)(j?.application.id),
+        b = (0, d.A)(j?.application.id),
         [y, S] = r.useState("VIEW"),
         v = b.characterMode === f.Wy.MULTI,
         { data: I } = (0, m.P)(v ? t : null),
@@ -479,7 +482,7 @@ function F(e) {
                 game_organization_join_status: i,
                 game_organization_join_failure_reason: a,
                 guild_join_status: s,
-            } = await d.A.acceptGameOrganizationInvite(t, e?.id);
+            } = await u.A.acceptGameOrganizationInvite(t, e?.id);
             ((r = { joinStatus: i, failureReason: a, guildJoinStatus: s, character: e }),
                 (0, x.mM)(
                     async () => {
@@ -495,7 +498,7 @@ function F(e) {
     }
     let L = N.intl.formatToPlainString(w.default["jKi+kc"], { displayNoun: b.displayNoun }),
         k = N.intl.string(w.default.BaZ6nt),
-        W = (0, n.jsx)($, {
+        W = (0, n.jsx)(F, {
             invite: j,
             isMultiCharacter: v,
             characters: I,
@@ -545,5 +548,5 @@ function F(e) {
             backButtonProps: { text: N.intl.string(N.t["13/7kX"]), disabled: P },
         },
     ];
-    return (0, n.jsx)(c.t, { ...p, dismissable: !P, steps: D, currentStepKey: y, numberedSteps: q, onStepChange: S });
+    return (0, n.jsx)(c.t, { ...p, dismissable: !P, steps: D, currentStepKey: y, numberedSteps: Q, onStepChange: S });
 }

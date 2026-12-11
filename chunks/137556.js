@@ -1,79 +1,90 @@
-var t = e(477900),
-    a = e(582128),
-    l = e(613412),
-    o = e(855986),
-    r = e(617020),
-    p = e(116833),
-    s = e(141628),
-    u = e(660298),
-    c = e(587895),
-    d = e(112614),
-    A = e(591022),
-    f = e(377840),
-    k = e(674725),
-    m = e(575359),
-    C = e(122393),
-    g = e(222951),
-    L = e(673383),
-    _ = e(291848),
-    N = e(146587);
-e.d(
+var e = t(477900),
+    a = t(582128),
+    l = t(613412),
+    o = t(855986),
+    p = t(617020),
+    r = t(116833),
+    s = t(141628),
+    c = t(660298),
+    u = t(587895),
+    d = t(4901),
+    A = t(112614),
+    f = t(546614),
+    k = t(744700),
+    m = t(591022),
+    C = t(377840),
+    g = t(674725),
+    L = t(575359),
+    _ = t(122393),
+    h = t(222951),
+    N = t(673383),
+    S = t(291848),
+    y = t(146587);
+t.d(
     i,
     {},
     {
         default: function (n) {
-            let { code: i, analyticsLocations: e, transitionState: S, onClose: h } = n,
-                y = (0, k.A)(i),
-                I = (0, d.A)(y?.application.id),
-                b = y?.application.id,
-                D = (0, o.bG)([c.A], () => c.A.getApplication(b)),
-                v = (0, A.O)(b),
-                { startAuthorization: x, canStartAuthorization: E } = (0, u.RD)(D);
+            let { code: i, analyticsLocations: t, transitionState: I, onClose: b } = n,
+                D = (0, g.A)(i),
+                v = (0, A.A)(D?.application.id),
+                x = (0, f.A)(D?.application.id),
+                E = D?.application.id,
+                O = (0, o.bG)([u.A], () => u.A.getApplication(E)),
+                R = (0, m.O)(E),
+                { startAuthorization: T, canStartAuthorization: U } = (0, c.RD)(O);
             (a.useEffect(() => {
-                (0, f.A)(i);
+                (0, C.A)(i);
             }, [i]),
                 a.useEffect(() => {
-                    "linked" === v && (h(), (0, g.A)(i));
-                }, [v, i, h]));
-            let O = "error" === v || (("needs_link" === v || "link_unavailable" === v) && !E),
-                R = null;
+                    "linked" === R && (b(), (0, h.A)(i));
+                }, [R, i, b]));
+            let G = "error" === R || (("needs_link" === R || "link_unavailable" === R) && !U),
+                K = null;
             if (
-                (O
-                    ? (R = L.HU.LINK_UNAVAILABLE)
-                    : ("needs_link" === v || "link_unavailable" === v) && (R = L.HU.LINK_ACCOUNT),
-                (0, m.A)({ invite: y, step: R, type: l.ImpressionTypes.MODAL, accountLinkRequired: !0 }),
-                null == y)
+                (G
+                    ? (K = N.HU.LINK_UNAVAILABLE)
+                    : ("needs_link" === R || "link_unavailable" === R) && (K = N.HU.LINK_ACCOUNT),
+                (0, L.A)({ invite: D, step: K, type: l.ImpressionTypes.MODAL, accountLinkRequired: !0 }),
+                null == D)
             )
                 return null;
-            if (O)
-                return (0, t.jsx)(C.default, {
+            if (G)
+                return (0, e.jsx)(_.default, {
                     code: i,
-                    reason: L.ru.ERROR,
+                    reason: N.ru.ERROR,
                     impressionStep: null,
-                    transitionState: S,
-                    onClose: h,
+                    transitionState: I,
+                    onClose: b,
                 });
-            let T = "loading" === v || "linked" === v,
-                U = I.displayNoun;
-            return (0, t.jsx)(r.k, {
-                transitionState: S,
-                onClose: h,
+            let P = "loading" === R || "linked" === R,
+                j = v.displayNoun;
+            return (0, e.jsx)(p.k, {
+                transitionState: I,
+                onClose: b,
                 gradientColor: "purple",
                 graphic: {
                     type: "dynamic",
-                    component: p.DynamicGraphicComponent.ACCOUNT_LINK_DISPLAY,
-                    props: { application: D, isLoading: T || null == D, size: "lg" },
+                    component: r.DynamicGraphicComponent.ACCOUNT_LINK_DISPLAY,
+                    props: {
+                        application: null != x && (0, k.h)(x.icon) ? x : O,
+                        isLoading: P || null == O,
+                        size: "lg",
+                    },
                 },
-                title: N.intl.formatToPlainString(_.default.a1DdcF, { gameName: y.application.name, displayNoun: U }),
-                subtitle: N.intl.formatToPlainString(_.default["xd+PSv"], { displayNoun: U }),
+                title: y.intl.formatToPlainString(S.default.a1DdcF, {
+                    gameName: (0, d.z)(D.application, x),
+                    displayNoun: j,
+                }),
+                subtitle: y.intl.formatToPlainString(S.default["xd+PSv"], { displayNoun: j }),
                 actions: [
                     {
-                        text: N.intl.string(_.default.qD9GKX),
+                        text: y.intl.string(S.default.qD9GKX),
                         variant: "primary",
                         icon: s.ExperimentalGameControllerLinkIcon,
-                        loading: T,
+                        loading: P,
                         onClick: function () {
-                            (h(), x({ analyticsLocations: e, onSuccess: () => (0, g.A)(i) }));
+                            (b(), T({ analyticsLocations: t, onSuccess: () => (0, h.A)(i) }));
                         },
                     },
                 ],

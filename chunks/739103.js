@@ -1,4 +1,4 @@
-t.d(n, { default: () => O });
+t.d(n, { default: () => C });
 var i = t(477900),
     a = t(582128),
     l = t(613412),
@@ -8,41 +8,43 @@ var i = t(477900),
     d = t(834730),
     u = t(289873),
     c = t(139286),
-    m = t(427262),
-    p = t(855986),
-    g = t(287809),
-    x = t(145890);
+    m = t(4901),
+    p = t(546614),
+    g = t(427262),
+    x = t(855986),
+    h = t(287809),
+    f = t(145890);
 t(321073);
-var h = t(841459),
-    f = t(213374),
-    j = t(149164),
-    I = t(646514),
-    A = t(177953),
-    N = t(235876),
-    b = t(855755),
-    v = t(892672),
-    y = t(75095),
-    E = t(172799),
-    k = t(291848),
-    _ = t(146587),
-    z = t(428314);
-let T = a.memo(function (e) {
+var j = t(841459),
+    A = t(213374),
+    I = t(149164),
+    N = t(646514),
+    b = t(177953),
+    v = t(235876),
+    y = t(855755),
+    E = t(892672),
+    k = t(75095),
+    z = t(172799),
+    _ = t(291848),
+    T = t(146587),
+    G = t(428314);
+let O = a.memo(function (e) {
     let { organization: n, userId: t, onInvite: l } = e,
         s = a.useId(),
-        o = (0, x.A)((0, x.e)(n)),
-        u = (0, N.i)((e) => e[o]?.[t] ?? null),
+        o = (0, f.A)((0, f.e)(n)),
+        u = (0, v.i)((e) => e[o]?.[t] ?? null),
         c = a.useCallback(() => l(n), [l, n]),
-        m = (0, b.A)(u === E.iu.SENT),
+        m = (0, y.A)(u === z.iu.SENT),
         { memberCount: p, maxMembers: g } = n;
     return (0, i.jsxs)("div", {
         ref: m,
         tabIndex: -1,
-        className: z.nM,
+        className: G.nM,
         children: [
-            (0, i.jsx)(v.A, { iconUrl: n.iconUrl, size: 40, fallback: "guild", radius: "sm" }),
+            (0, i.jsx)(E.A, { iconUrl: n.iconUrl, size: 40, fallback: "guild", radius: "sm" }),
             (0, i.jsxs)(r.B, {
                 gap: 0,
-                className: z.qg,
+                className: G.qg,
                 children: [
                     (0, i.jsx)(d.E, {
                         id: s,
@@ -57,24 +59,25 @@ let T = a.memo(function (e) {
                               gap: 4,
                               align: "center",
                               children: [
-                                  (0, i.jsx)(A.GroupIcon, { size: "xs", color: I.A.colors.ICON_SUBTLE }),
+                                  (0, i.jsx)(b.GroupIcon, { size: "xs", color: N.A.colors.ICON_SUBTLE }),
                                   (0, i.jsx)(d.E, {
                                       variant: "body-xs/normal",
                                       color: "text-subtle",
-                                      children: _.intl.formatToPlainString(k.default.VuENGl, { count: p, max: g }),
+                                      children: T.intl.formatToPlainString(_.default.VuENGl, { count: p, max: g }),
                                   }),
                               ],
                           })
                         : null,
                 ],
             }),
-            (0, i.jsx)(y.A, { sendState: u, onInvite: c, nameId: s }),
+            (0, i.jsx)(k.A, { sendState: u, onInvite: c, nameId: s }),
         ],
     });
 });
-function G(e) {
+function S(e) {
     let { group: n, userId: t, onInvite: a } = e,
-        { application: l } = n;
+        { application: l } = n,
+        s = (0, p.A)(l.id);
     return (0, i.jsxs)(r.B, {
         gap: 8,
         children: [
@@ -83,31 +86,35 @@ function G(e) {
                 gap: 4,
                 align: "center",
                 children: [
-                    (0, i.jsx)("img", { src: l.iconUrl ?? "/assets/61b811529d456f5f.svg", alt: "", className: z.Gt }),
-                    (0, i.jsx)(o.D, { variant: "body-sm/medium", color: "text-subtle", children: l.name }),
+                    (0, i.jsx)("img", {
+                        src: (0, m.S)(l, s, 16) ?? "/assets/61b811529d456f5f.svg",
+                        alt: "",
+                        className: G.Gt,
+                    }),
+                    (0, i.jsx)(o.D, { variant: "body-sm/medium", color: "text-subtle", children: (0, m.z)(l, s) }),
                 ],
             }),
             (0, i.jsx)("div", {
-                className: z.Nr,
+                className: G.Nr,
                 children: n.gameOrganizations.map((e) => {
                     let { organization: n } = e;
-                    return (0, i.jsx)(T, { organization: n, userId: t, onInvite: a }, n.id);
+                    return (0, i.jsx)(O, { organization: n, userId: t, onInvite: a }, n.id);
                 }),
             }),
         ],
     });
 }
-function O(e) {
+function C(e) {
     let n,
-        { userId: t, source: o, ...I } = e,
+        { userId: t, source: o, ...m } = e,
         {
-            user: A,
+            user: p,
             groups: N,
             error: b,
             handleInvite: v,
         } = (function (e, n) {
-            let t = (0, p.bG)([g.default], () => g.default.getUser(e)),
-                { data: i, error: l } = (0, j.Ay)("game_organization_invite_picker"),
+            let t = (0, x.bG)([h.default], () => h.default.getUser(e)),
+                { data: i, error: l } = (0, I.Ay)("game_organization_invite_picker"),
                 s = a.useMemo(
                     () =>
                         null != i
@@ -130,8 +137,8 @@ function O(e) {
                 r = a.useCallback(
                     (e) => {
                         if (null == t) return;
-                        let i = (0, x.e)(e);
-                        (0, h.A)((0, x.A)(i), i, t, f.A, { source: n, linkedGuildId: e.guildId });
+                        let i = (0, f.e)(e);
+                        (0, j.A)((0, f.A)(i), i, t, A.A, { source: n, linkedGuildId: e.guildId });
                     },
                     [t, n],
                 );
@@ -149,25 +156,25 @@ function O(e) {
                     ? (0, i.jsx)(d.E, {
                           variant: "body-sm/medium",
                           color: "text-muted",
-                          className: z.h5,
-                          children: _.intl.string(_.t.fEptJP),
+                          className: G.h5,
+                          children: T.intl.string(T.t.fEptJP),
                       })
-                    : (0, i.jsx)(u.y, { className: z.h5 })
+                    : (0, i.jsx)(u.y, { className: G.h5 })
                 : 0 === N.length
                   ? (0, i.jsx)(d.E, {
                         variant: "body-sm/medium",
                         color: "text-muted",
-                        className: z.h5,
-                        children: _.intl.string(k.default.v7A3HG),
+                        className: G.h5,
+                        children: T.intl.string(_.default.v7A3HG),
                     })
                   : (0, i.jsx)(r.B, {
                         gap: 24,
-                        children: N.map((e) => (0, i.jsx)(G, { group: e, userId: t, onInvite: v }, e.application.id)),
+                        children: N.map((e) => (0, i.jsx)(S, { group: e, userId: t, onInvite: v }, e.application.id)),
                     })),
         (0, i.jsx)(s.a, {
-            ...I,
-            title: _.intl.string(k.default["wkSug+"]),
-            subtitle: _.intl.formatToPlainString(k.default.txHfjn, { username: m.Ay.getName(A) ?? "", days: 7 }),
+            ...m,
+            title: T.intl.string(_.default["wkSug+"]),
+            subtitle: T.intl.formatToPlainString(_.default.txHfjn, { username: g.Ay.getName(p) ?? "", days: 7 }),
             actions: [],
             children: n,
         })

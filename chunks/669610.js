@@ -5,6 +5,7 @@ var n = e(620632),
     l = e(951217),
     d = e(652215);
 (e(993304),
+    e(157686),
     e.d(
         i,
         {},
@@ -31,15 +32,16 @@ var n = e(620632),
                     a.h.dispatch({ type: "GAME_ORGANIZATION_FETCH_START", guildId: t });
                     try {
                         let {
-                                body: { game_organization: i, application: e, application_config: r },
+                                body: { game_organization: i, application: e, application_config: r, game: A },
                             } = await n.Bo.get({ url: d.Rsh.GAME_ORGANIZATION(t), rejectWithError: !0 }),
-                            A = (0, l.p)(i),
-                            u = o.Ay.createFromServer(e);
+                            u = (0, l.p)(i),
+                            _ = o.Ay.createFromServer(e);
                         a.h.dispatch({
                             type: "GAME_ORGANIZATION_FETCH_SUCCESS",
-                            gameOrganization: A,
-                            application: u,
+                            gameOrganization: u,
+                            application: _,
                             applicationConfig: r,
+                            game: A,
                         });
                     } catch (e) {
                         let i = new r.LG(e);
@@ -64,6 +66,7 @@ var n = e(620632),
                         type: "GAME_ORGANIZATION_LINK_SUCCESS",
                         gameOrganization: (0, l.p)(i.game_organization),
                         applicationConfig: i.application_config,
+                        game: i.game,
                     });
                 } catch {}
             },

@@ -39,7 +39,7 @@ function G(e) {
                     let { default: n } = await Promise.all([
                         t.e(672402),
                         t.e(740775),
-                        t.e(229657),
+                        t.e(936614),
                         t.e(635864),
                         t.e(248988),
                         t.e(184761),

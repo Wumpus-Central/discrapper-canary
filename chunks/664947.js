@@ -9,6 +9,7 @@ var i = n(613412),
     u = n(580583),
     _ = n(673383),
     E = n(652215);
+n(157686);
 let A = {
     async resolveGameOrganizationInvite(e) {
         if (s.h.isDispatching()) return (await Promise.resolve(), A.resolveGameOrganizationInvite(e));
