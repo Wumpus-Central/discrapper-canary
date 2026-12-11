@@ -1,4 +1,4 @@
-n.d(e, { default: () => N });
+n.d(e, { default: () => P });
 var a = n(477900),
     r = n(582128),
     l = n(719442),
@@ -21,46 +21,48 @@ var a = n(477900),
     A = n(192308),
     j = n(869388),
     C = n(147087),
-    _ = n(773669),
-    D = n(186306),
-    M = n(323350),
-    E = n(652215),
-    I = n(792996),
-    X = n(946190);
-function N(t) {
-    let { text: e, editor: N, target: P, onHeightUpdate: k, onSelect: O, clipboardHasMixedContent: R } = t,
-        v = r.useCallback(
+    _ = n(143133),
+    D = n(773669),
+    M = n(186306),
+    E = n(323350),
+    I = n(652215),
+    X = n(146587),
+    k = n(290782),
+    N = n(946190);
+function P(t) {
+    let { text: e, editor: P, target: O, onHeightUpdate: R, onSelect: v, clipboardHasMixedContent: W } = t,
+        U = r.useCallback(
             (t) => {
-                (i.rL.focus(N),
+                (i.rL.focus(P),
                     setTimeout(() => {
-                        (t?.(), x.VW.focus(N));
+                        (t?.(), x.VW.focus(P));
                     }, 0));
             },
-            [N],
+            [P],
         ),
-        W = r.useCallback(() => {
-            (0, u.Z_)(v);
-        }, [v]),
         L = r.useCallback(() => {
+            (0, u.Z_)(U);
+        }, [U]),
+        w = r.useCallback(() => {
             let t = T.Ay.readClipboard();
             0 !== t.length &&
-                v(() => {
-                    l.gB.insertText(N, t);
+                U(() => {
+                    l.gB.insertText(P, t);
                 });
-        }, [v, N]),
-        [U, w] = (0, g.A)({ text: e, target: P, onHeightUpdate: k }),
-        F = (function (t) {
+        }, [U, P]),
+        [F, G] = (0, g.A)({ text: e, target: O, onHeightUpdate: R }),
+        K = (function (t) {
             let e = (0, C.b)(),
                 l = (0, s.bG)([j.A], () => j.A.getTransforms()),
                 { selection: c } = t,
                 u =
                     null != c
-                        ? (0, M.WO)(x.VW.richValue(t), { mode: "plain", range: c, preventEmojiSurrogates: !1 })
+                        ? (0, E.WO)(x.VW.richValue(t), { mode: "plain", range: c, preventEmojiSurrogates: !1 })
                         : "",
                 d = r.useCallback(
                     (e) => {
                         (i.rL.focus(t),
-                            D.o.withSingleEntry(t, () => {
+                            M.o.withSingleEntry(t, () => {
                                 (t.deleteFragment(), t.insertText(e));
                             }));
                     },
@@ -70,16 +72,20 @@ function N(t) {
                     let [n, l] = r.useState(!1),
                         i = r.useCallback(async () => {
                             if (!n) {
-                                (l(!0), (0, h.P0)({ text: I.intl.string(I.t.p54KYY), icon: S.MagicWandIcon }));
+                                (l(!0),
+                                    (0, h.P0)({
+                                        text: X.intl.string((0, _.dU)(X.t.p54KYY, k.default.A8fknm)),
+                                        icon: S.MagicWandIcon,
+                                    }));
                                 try {
                                     let n = await y.Bo.post({
-                                        url: E.Rsh.AI_FIX_GRAMMAR,
+                                        url: I.Rsh.AI_FIX_GRAMMAR,
                                         body: { content: t },
                                         rejectWithError: (0, y.fT)(),
                                     });
                                     n.body &&
                                         (e(n.body.content),
-                                        (0, h.P0)({ text: I.intl.string(I.t.mxQpUY), variant: "success" }));
+                                        (0, h.P0)({ text: X.intl.string(X.t.mxQpUY), variant: "success" }));
                                 } finally {
                                     l(!1);
                                 }
@@ -87,7 +93,7 @@ function N(t) {
                         }, [n, t, e]);
                     return (0, a.jsx)(o.Dr, {
                         id: "fix-grammar",
-                        label: n ? I.intl.string(I.t.p54KYY) : I.intl.string(I.t.fCpOHj),
+                        label: n ? X.intl.string(X.t.p54KYY) : X.intl.string(X.t.fCpOHj),
                         icon: S.MagicWandIcon,
                         action: i,
                         disabled: n,
@@ -95,7 +101,7 @@ function N(t) {
                 })(u, d),
                 g = (function (t, e) {
                     let [l, i] = r.useState(!1),
-                        c = (0, s.bG)([_.default], () => _.default.locale),
+                        c = (0, s.bG)([D.default], () => D.default.locale),
                         u = r.useCallback(
                             async (n, a) => {
                                 if (l) return;
@@ -103,19 +109,19 @@ function N(t) {
                                 i(!0);
                                 let s = a ?? r;
                                 (0, h.P0)({
-                                    text: I.intl.formatToPlainString(I.t.Znl8Z8, { targetLanguage: s }),
+                                    text: X.intl.formatToPlainString(X.t.Znl8Z8, { targetLanguage: s }),
                                     icon: S.MagicWandIcon,
                                 });
                                 try {
                                     let n = await y.Bo.post({
-                                        url: E.Rsh.AI_TRANSLATE,
+                                        url: I.Rsh.AI_TRANSLATE,
                                         body: { content: t, locale: r },
                                         rejectWithError: (0, y.fT)(),
                                     });
                                     n.body &&
                                         (e(n.body.content),
                                         (0, h.P0)({
-                                            text: I.intl.formatToPlainString(I.t.FtVUqm, { targetLanguage: s }),
+                                            text: X.intl.formatToPlainString(X.t.FtVUqm, { targetLanguage: s }),
                                             variant: "success",
                                         }));
                                 } finally {
@@ -124,7 +130,7 @@ function N(t) {
                             },
                             [l, c, t, e],
                         ),
-                        d = (0, I.getAvailableLocales)().map((t) => {
+                        d = (0, X.getAvailableLocales)().map((t) => {
                             let e;
                             try {
                                 e = n(579832)(`./${t.value}.png`);
@@ -136,7 +142,7 @@ function N(t) {
                                 {
                                     id: `translate-${t.value}`,
                                     label: t.name,
-                                    icon: () => (0, a.jsx)("img", { alt: "", src: e, className: X.M }),
+                                    icon: () => (0, a.jsx)("img", { alt: "", src: e, className: N.M }),
                                     leadingAccessory: { type: "image", src: e },
                                     action: () => u(t.value, t.name),
                                     disabled: l,
@@ -146,7 +152,7 @@ function N(t) {
                         });
                     return (0, a.jsx)(o.Dr, {
                         id: "translate",
-                        label: l ? I.intl.string(I.t.SVKIdU) : I.intl.string(I.t["6epDlR"]),
+                        label: l ? X.intl.string(X.t.SVKIdU) : X.intl.string(X.t["6epDlR"]),
                         action: () => u(),
                         disabled: l,
                         children: d,
@@ -159,19 +165,19 @@ function N(t) {
                                 if (null == l) {
                                     (i(t.id),
                                         (0, h.P0)({
-                                            text: I.intl.formatToPlainString(I.t.rrf7Kf, { transformName: t.name }),
+                                            text: X.intl.formatToPlainString(X.t.rrf7Kf, { transformName: t.name }),
                                             icon: S.MagicWandIcon,
                                         }));
                                     try {
                                         let a = await y.Bo.post({
-                                            url: E.Rsh.AI_TEXT_TRANSFORM,
+                                            url: I.Rsh.AI_TEXT_TRANSFORM,
                                             body: { content: e, prompt: t.prompt },
                                             rejectWithError: (0, y.fT)(),
                                         });
                                         a.body &&
                                             (n(a.body.content),
                                             (0, h.P0)({
-                                                text: I.intl.formatToPlainString(I.t.qe4KvQ, { transformName: t.name }),
+                                                text: X.intl.formatToPlainString(X.t.qe4KvQ, { transformName: t.name }),
                                                 variant: "success",
                                             }));
                                     } finally {
@@ -187,7 +193,7 @@ function N(t) {
                             o.Dr,
                             {
                                 id: `text-transform-${t.id}`,
-                                label: e ? I.intl.formatToPlainString(I.t.rrf7Kf, { transformName: t.name }) : t.name,
+                                label: e ? X.intl.formatToPlainString(X.t.rrf7Kf, { transformName: t.name }) : t.name,
                                 icon: S.MagicWandIcon,
                                 action: () => s(t),
                                 disabled: null != l,
@@ -203,14 +209,14 @@ function N(t) {
                           g,
                           (0, a.jsxs)(o.Dr, {
                               id: "text-transforms",
-                              label: I.intl.string(I.t["6YZezO"]),
+                              label: X.intl.string(X.t["6YZezO"]),
                               icon: S.MagicWandIcon,
                               children: [
                                   f,
                                   f.length > 0 ? (0, a.jsx)(o.bX, {}) : null,
                                   (0, a.jsx)(o.Dr, {
                                       id: "manage-text-transforms",
-                                      label: I.intl.string(I.t.IcDoaD),
+                                      label: X.intl.string(X.t.IcDoaD),
                                       action: () => {
                                           (0, A.mM)(async () => {
                                               let { default: t } = await Promise.all([n.e(378267), n.e(54191)]).then(
@@ -225,22 +231,22 @@ function N(t) {
                       ],
                   })
                 : null;
-        })(N),
-        G = (0, s.bG)([m.Ay], () => m.Ay.isSubmitButtonEnabled),
-        K = f._3.useSetting();
+        })(P),
+        V = (0, s.bG)([m.Ay], () => m.Ay.isSubmitButtonEnabled),
+        Y = f._3.useSetting();
     if (!p.isPlatformEmbedded) return null;
-    let V = N.chatInputType?.commands?.enabled ?? !1,
-        Y = N.chatInputType?.stickers?.autoSuggest ?? !1,
-        B = N.chatInputType?.submit?.button ?? !1,
-        Z = V || Y,
-        z =
+    let B = P.chatInputType?.commands?.enabled ?? !1,
+        Z = P.chatInputType?.stickers?.autoSuggest ?? !1,
+        z = P.chatInputType?.submit?.button ?? !1,
+        H = B || Z,
+        Q =
             "" !== e
                 ? [
                       (0, a.jsx)(
                           o.Dr,
                           {
                               id: "cut",
-                              label: I.intl.string(I.t.pNPVhe),
+                              label: X.intl.string(X.t.pNPVhe),
                               shortcut: (0, p.cX)() ? "\u2318X" : "Ctrl+X",
                               action: () => T.Ay.cut(),
                           },
@@ -250,7 +256,7 @@ function N(t) {
                           o.Dr,
                           {
                               id: "copy",
-                              label: I.intl.string(I.t.OpuAlK),
+                              label: X.intl.string(X.t.OpuAlK),
                               shortcut: (0, p.cX)() ? "\u2318C" : "Ctrl+C",
                               action: () => T.Ay.copy(),
                           },
@@ -258,48 +264,48 @@ function N(t) {
                       ),
                   ]
                 : null,
-        H = (0, a.jsx)(o.sL, {
+        $ = (0, a.jsx)(o.sL, {
             id: "command-suggestions",
-            label: I.intl.string(I.t["9rJKF7"]),
-            checked: K,
+            label: X.intl.string(X.t["9rJKF7"]),
+            checked: Y,
             action: () => {
-                let t = !K;
+                let t = !Y;
                 (f._3.updateSetting(t),
-                    b.default.track(E.HAw.SLASH_COMMAND_SUGGESTIONS_TOGGLED, {
+                    b.default.track(I.HAw.SLASH_COMMAND_SUGGESTIONS_TOGGLED, {
                         enabled: t,
-                        location: { object: E.ZSU.CONTEXT_MENU },
+                        location: { object: I.ZSU.CONTEXT_MENU },
                     }));
             },
         });
     return (0, a.jsxs)(c.W, {
         "data-menu-migrated": !0,
         navId: "textarea-context",
-        onClose: W,
-        "aria-label": I.intl.string(I.t.NWlDSI),
-        onSelect: O,
+        onClose: L,
+        "aria-label": X.intl.string(X.t.NWlDSI),
+        onSelect: v,
         children: [
-            Z && (0, a.jsx)(o.Dr, { id: "suggestions", label: I.intl.string(I.t.zgxg7v), children: V && H }),
-            B &&
+            H && (0, a.jsx)(o.Dr, { id: "suggestions", label: X.intl.string(X.t.zgxg7v), children: B && $ }),
+            z &&
                 (0, a.jsx)(o.sL, {
                     id: "submit-button",
-                    label: I.intl.string(I.t.G8XDyj),
-                    checked: G,
+                    label: X.intl.string(X.t.G8XDyj),
+                    checked: V,
                     action: () => {
                         (0, d.Xt)();
                     },
                 }),
-            (0, a.jsx)(o.rX, { children: U }),
-            (0, a.jsxs)(o.rX, { children: [w, F] }),
+            (0, a.jsx)(o.rX, { children: F }),
+            (0, a.jsxs)(o.rX, { children: [G, K] }),
             (0, a.jsxs)(o.rX, {
                 children: [
-                    z,
+                    Q,
                     (0, a.jsx)(o.Dr, {
                         id: "paste",
-                        label: I.intl.string(I.t.lMUxVi),
+                        label: X.intl.string(X.t.lMUxVi),
                         shortcut: (0, p.cX)() ? "\u2318V" : "Ctrl+V",
                         action: () => T.Ay.paste(),
                     }),
-                    R && (0, a.jsx)(o.Dr, { id: "paste-as-plain-text", label: I.intl.string(I.t.X92Qnr), action: L }),
+                    W && (0, a.jsx)(o.Dr, { id: "paste-as-plain-text", label: X.intl.string(X.t.X92Qnr), action: w }),
                 ],
             }),
         ],

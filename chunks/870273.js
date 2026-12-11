@@ -28,7 +28,7 @@ var a = n(409626),
     h = n(577090),
     D = n(652215),
     P = n(682901),
-    O = n(792996);
+    O = n(146587);
 function k(t, e, n) {
     return n ? O.intl.formatToPlainString(t, e) : O.intl.format(t, e);
 }

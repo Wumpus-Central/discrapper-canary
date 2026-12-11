@@ -641,7 +641,7 @@ function V(e) {
     }
 }
 var F = n(461571),
-    q = n(792996);
+    q = n(146587);
 let H = r.memo(function (e) {
     let t = (0, g.BC)(e.streamKey),
         n = (0, o.bG)([O.A], () => O.A.isStreamDrawingAllowed(e.streamKey), [e.streamKey]);

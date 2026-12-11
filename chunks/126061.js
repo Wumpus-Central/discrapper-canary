@@ -15,7 +15,7 @@ var s = t(477900),
     j = t(515718),
     x = t(652215),
     f = t(307731),
-    b = t(792996),
+    b = t(146587),
     N = t(347570);
 function C() {
     return [{ name: b.intl.string(b.t["Sp2NF+"]), extensions: ["jpg", "jpeg", "png"] }];

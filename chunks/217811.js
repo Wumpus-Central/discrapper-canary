@@ -45,7 +45,7 @@ var S = l(947275),
     P = l(782545),
     _ = l(661106),
     C = l(258576),
-    N = l(792996);
+    N = l(146587);
 let k = /[\uD800-\uDBFF]$/;
 function T(e) {
     return N.intl.formatToPlainString(C.default.F6fHag, { projectName: e });

@@ -16,7 +16,7 @@ var i = n(582128),
     f = n(989837),
     y = n(500049),
     h = n(652215),
-    v = n(792996);
+    v = n(146587);
 let I = {
         ...A.Ay.RULES.commandMention,
         parse: (e, t, n) => ({ content: A.Ay.RULES.commandMention.parse(e, t, n).content }),

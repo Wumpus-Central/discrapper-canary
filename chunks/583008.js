@@ -17,7 +17,7 @@ var i = n(477900),
     C = n(413599),
     y = n(809369),
     I = n(467160),
-    j = n(792996),
+    j = n(146587),
     v = n(531281);
 function N(e) {
     let { title: t, image: n } = e;

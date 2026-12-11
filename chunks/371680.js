@@ -24,7 +24,7 @@ function c(e) {
 }
 var u = n(771104),
     d = n(732139),
-    m = n(792996),
+    m = n(146587),
     f = n(248736);
 function h(e) {
     let { emojiSubCategory: t } = e;

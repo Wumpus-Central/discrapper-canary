@@ -176,7 +176,7 @@ function E(e) {
     });
 }
 var g = l(682901),
-    y = l(792996);
+    y = l(146587);
 function N(e) {
     let t,
         { premiumType: l, size: n, className: r, tag: i = "span", ...s } = e;

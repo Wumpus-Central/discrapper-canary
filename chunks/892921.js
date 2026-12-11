@@ -10,15 +10,15 @@ var l = t(165862),
     u = t(828208),
     m = t(513461),
     x = t(557420),
-    h = t(575065),
-    f = t(792996);
-function v(e) {
-    let { addFormField: n, onSelect: t, guild: x, allowTerms: v } = e;
+    f = t(575065),
+    h = t(146587);
+function j(e) {
+    let { addFormField: n, onSelect: t, guild: x, allowTerms: j } = e;
     return (0, i.jsx)(l.W, {
         "data-menu-migrated": !0,
         navId: "add-questions",
         onClose: d.Z_,
-        "aria-label": f.intl.string(f.t.liqwPJ),
+        "aria-label": h.intl.string(h.t.liqwPJ),
         onSelect: t,
         children: (0, i.jsxs)(s.rX, {
             children: [
@@ -26,30 +26,30 @@ function v(e) {
                     id: "text-input",
                     icon: (0, r.k)(u.A),
                     leadingAccessory: { type: "icon", icon: (0, r.k)(u.A) },
-                    label: f.intl.string(f.t.w6Q9wz),
-                    action: () => (0, h.PV)(m.rX.TEXT_INPUT, n, x),
+                    label: h.intl.string(h.t.w6Q9wz),
+                    action: () => (0, f.PV)(m.rX.TEXT_INPUT, n, x),
                 }),
                 (0, i.jsx)(s.Dr, {
                     id: "paragraph",
                     icon: o.ChannelListIcon,
                     leadingAccessory: { type: "icon", icon: o.ChannelListIcon },
-                    label: f.intl.string(f.t.gG0JBN),
-                    action: () => (0, h.PV)(m.rX.PARAGRAPH, n, x),
+                    label: h.intl.string(h.t.gG0JBN),
+                    action: () => (0, f.PV)(m.rX.PARAGRAPH, n, x),
                 }),
                 (0, i.jsx)(s.Dr, {
                     id: "multiple-choice",
                     icon: a.ListBulletsIcon,
                     leadingAccessory: { type: "icon", icon: a.ListBulletsIcon },
-                    label: f.intl.string(f.t.ooKh3m),
-                    action: () => (0, h.PV)(m.rX.MULTIPLE_CHOICE, n, x),
+                    label: h.intl.string(h.t.ooKh3m),
+                    action: () => (0, f.PV)(m.rX.MULTIPLE_CHOICE, n, x),
                 }),
-                v &&
+                j &&
                     (0, i.jsx)(s.Dr, {
                         id: "terms",
                         icon: c.BookCheckIcon,
                         leadingAccessory: { type: "icon", icon: c.BookCheckIcon },
-                        label: f.intl.string(f.t["3pz9t3"]),
-                        action: () => (0, h.PV)(m.rX.TERMS, n, x),
+                        label: h.intl.string(h.t["3pz9t3"]),
+                        action: () => (0, f.PV)(m.rX.TERMS, n, x),
                     }),
             ],
         }),
@@ -62,16 +62,16 @@ t.d(
         A: function (e) {
             let { addFormField: n, guild: t, allowTerms: l } = e;
             return (0, i.jsx)(x.d, {
-                text: f.intl.string(f.t.CoHdoG),
-                tooltipText: f.intl.string(f.t.nsI4dU),
+                text: h.intl.string(h.t.CoHdoG),
+                tooltipText: h.intl.string(h.t.nsI4dU),
                 onClick: function (e) {
-                    (0, d.jA)(e, (e) => (0, i.jsx)(v, { ...e, addFormField: n, guild: t, allowTerms: l }), {
+                    (0, d.jA)(e, (e) => (0, i.jsx)(j, { ...e, addFormField: n, guild: t, allowTerms: l }), {
                         position: "top",
                         align: "center",
                     });
                 },
             });
         },
-        AddQuestionsContextMenu: v,
+        AddQuestionsContextMenu: j,
     },
 );

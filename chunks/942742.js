@@ -29,7 +29,7 @@ let L = {
 };
 Object.values(L);
 var _ = a(229231),
-    x = a(792996);
+    x = a(146587);
 let N = {
     [s.x.FAVORITE_GAMES]: {
         placeholder: () => ({ variant: "details", applicationId: L.LEAGUE_OF_LEGENDS }),

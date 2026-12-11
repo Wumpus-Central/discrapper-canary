@@ -11,7 +11,7 @@ var r = n(477900),
     h = n(436283),
     f = n(964363),
     p = n(652215),
-    A = n(792996),
+    A = n(146587),
     E = n(389760);
 function C(e) {
     return { text: e, icon: (0, r.jsx)(a.n, { className: E.Kk, dotRadius: 3.5, themed: !0 }) };

@@ -28,7 +28,7 @@ var i = n(503698),
     _ = n(43990),
     b = n(522978),
     P = n(417869),
-    R = n(792996);
+    R = n(146587);
 function O(e) {
     let { platform: t, variant: n = "secondary", size: i = "sm", onAction: a, icon: r, ...s } = e;
     return (0, u.bG)([P.A], () => P.A.getAccounts().some((e) => e.type === t.type))

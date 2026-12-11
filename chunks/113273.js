@@ -11,7 +11,7 @@ var s = e(477900),
     l = e(590202),
     _ = e(227168),
     L = e(577090),
-    N = e(792996);
+    N = e(146587);
 function A(t) {
     let { transitionState: n, onClose: e, quest: _ } = t,
         A = (0, C.fc)(_),

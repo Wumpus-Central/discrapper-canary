@@ -24,7 +24,7 @@ var n = i(477900),
     A = i(317525),
     C = i(384684),
     _ = i(652215),
-    N = i(792996),
+    N = i(146587),
     R = i(748641);
 function k(e) {
     let { className: t, onChange: i, textVariant: a = "body-md/normal", label: l, value: r, isArchived: o = !1 } = e;

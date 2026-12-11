@@ -10,7 +10,7 @@ var i = s(477900),
     u = s(52093),
     x = s(577090),
     g = s(652215),
-    h = s(792996),
+    h = s(146587),
     f = s(475169);
 function j(e) {
     let { gameTitle: t, showConfirmationWindow: s } = e,

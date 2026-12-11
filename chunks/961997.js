@@ -10,20 +10,20 @@ var i = e(477900),
     I = e(110168),
     E = e(390248),
     _ = e(961440),
-    C = e(792996),
+    C = e(146587),
     p = e(383999);
-function h(t) {
+function S(t) {
     let { attachment: n } = t,
         { url: e, description: a } = n;
-    return null == e ? null : (0, i.jsx)(v, { url: e, description: a });
+    return null == e ? null : (0, i.jsx)(f, { url: e, description: a });
 }
-function S(t) {
+function h(t) {
     let { embed: n } = t;
     if (!_.Tj.has(n.type)) return null;
     let e = void 0 !== n.video && n.type !== r.A.GIFV ? n.video.url : (n.thumbnail?.url ?? n.image?.url);
-    return null == e ? null : (0, i.jsx)(v, { url: e });
+    return null == e ? null : (0, i.jsx)(f, { url: e });
 }
-function v(t) {
+function f(t) {
     let { url: n, description: e } = t,
         a = (0, d.r1)(n);
     return (0, i.jsx)("div", {
@@ -85,7 +85,7 @@ e.d(
                         { text: C.intl.string(C.t["ETE/oC"]), onClick: _, variant: "secondary", disabled: l },
                         { text: C.intl.string(C.t["cY+Oob"]), onClick: p, loading: l, disabled: l },
                     ],
-                    children: [null != r && (0, i.jsx)(h, { attachment: r }), null != c && (0, i.jsx)(S, { embed: c })],
+                    children: [null != r && (0, i.jsx)(S, { attachment: r }), null != c && (0, i.jsx)(h, { embed: c })],
                 })
             );
         },

@@ -38,7 +38,7 @@ var c = n(778492),
     O = n(477155),
     G = n(935286),
     p = n(717421),
-    L = n(792996),
+    L = n(146587),
     C = n(757412);
 function j(t) {
     let { testimonial: e, className: n } = t,

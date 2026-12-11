@@ -40,7 +40,7 @@ function _(e, t, n) {
     D.A.addFile({ file: l, channelId: e, draftType: T.C.Poll });
 }
 var L = n(180662),
-    U = n(792996);
+    U = n(146587);
 function K(e, t) {
     return { mediaAttachmentState: { status: t, mediaURL: e }, emoji: void 0, stickerId: void 0 };
 }

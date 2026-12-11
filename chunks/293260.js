@@ -7,7 +7,7 @@ if (221552 == i.j) var l = i(477782);
 if (221552 == i.j) var r = i(173936);
 var a = i(317525),
     d = i(370480),
-    u = i(792996);
+    u = i(146587);
 let p = "guild-connection-roles";
 function g(e) {
     (0, s.mM)(

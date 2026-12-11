@@ -34,7 +34,7 @@ var A = n(304210),
 n(321073);
 var O = n(140735),
     T = n(496431),
-    R = n(792996),
+    R = n(146587),
     D = n(302326);
 function P(e) {
     let { endDate: t, size: n = "md", className: l, showSeconds: r = !1 } = e,
@@ -940,8 +940,8 @@ var eZ = n(918467),
     e5 = n(39196),
     e8 = n(808598),
     e6 = n(686471),
-    e9 = n(331322),
-    e3 = n(773669),
+    e3 = n(331322),
+    e9 = n(773669),
     e7 = n(258369),
     e4 = n(93955),
     te = n(251256),
@@ -974,7 +974,7 @@ function tr(e) {
                               }),
                           null != n.summary &&
                               "" !== n.summary &&
-                              (0, s.jsx)(e9.B, {
+                              (0, s.jsx)(e3.B, {
                                   onClick: (e) => (0, e7.h)(e, t, tn.S.HOME),
                                   children: (0, s.jsx)(k.E, {
                                       variant: "body-sm/normal",
@@ -992,7 +992,7 @@ function tr(e) {
 let ts = function (e) {
         let { promotion: t, heroBlock: n, isLoading: l, handleTransition: r, tab: i } = e,
             u = (0, q.bG)([Z.default], () => Z.default.getCurrentUser()),
-            c = (0, q.bG)([e3.default], () => e3.default.locale),
+            c = (0, q.bG)([e9.default], () => e9.default.locale),
             d = (0, p.uM)(),
             { analyticsLocations: m } = (0, U.Ay)(H.A.COLLECTIBLES_SHOP_HERO),
             g = a.useMemo(() => (0, e5.HF)(t, n), [t, n]),

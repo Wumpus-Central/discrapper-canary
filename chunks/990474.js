@@ -18,7 +18,7 @@ var l = t(477900),
     y = t(652215),
     I = t(73510);
 t(827669);
-var k = t(792996);
+var k = t(146587);
 function C(e, n, t, l, a) {
     null != e &&
         ("" !== g.A.getDraft(e, g.C.ChannelMessage)

@@ -5,7 +5,7 @@ var l,
     r = n(582128),
     s = n(499979),
     o = n(451988),
-    u = n(792996),
+    u = n(146587),
     c =
         (((l = c || {}).ACTIVITY_FEED = "ACTIVITY_FEED"),
         (l.ACTIVITY_FEED_NEW = "ACTIVITY_FEED_NEW"),

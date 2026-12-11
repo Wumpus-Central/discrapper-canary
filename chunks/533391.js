@@ -22,7 +22,7 @@ var i = n(477900),
     O = n(95264),
     v = n(652215),
     y = n(258576),
-    b = n(792996),
+    b = n(146587),
     U = n(730201);
 function N(l) {
     let { applicationId: e, creator: n, remixProject: s, editProject: d, guildId: o, onClose: r } = l;

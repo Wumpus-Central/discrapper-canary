@@ -20,7 +20,7 @@ var i = n(477900),
     A = n(340833),
     N = n(913642),
     O = n(544231),
-    b = n(792996),
+    b = n(146587),
     j = n(472987);
 function C(e) {
     let { channelId: t, warningId: n, senderId: s, safetyWarning: l } = e,

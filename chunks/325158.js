@@ -29,7 +29,7 @@ var _ = e(454908),
     h = e(327098),
     v = e(652215),
     y = e(487887),
-    S = e(792996);
+    S = e(146587);
 function j(t) {
     let n = t?.getIconURL(y.iu.LARGE),
         e = t?.name;

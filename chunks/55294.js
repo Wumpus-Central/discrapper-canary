@@ -11,7 +11,7 @@ var i = t(582128),
     A = t(522602),
     m = t(971389),
     p = t(381941),
-    g = t(792996);
+    g = t(146587);
 async function f(e) {
     let n = new d.A(),
         t = await n.uploadFiles(e);

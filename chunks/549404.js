@@ -17,7 +17,7 @@ var s = n(477900),
     k = n(287809),
     b = n(975571),
     P = n(652215),
-    S = n(792996),
+    S = n(146587),
     T = n(478516);
 function f(t) {
     let { label: e, text: n, children: i, ...r } = t;

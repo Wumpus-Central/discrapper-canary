@@ -1,20 +1,20 @@
 (n.r(t),
     n.d(t, {
-        ACTION_FILTER_ITEMS: () => Y,
-        checkChangesToRender: () => W,
-        findChangeByKey: () => K,
-        getChangeStrings: () => V,
-        getChangeTitle: () => ee,
-        getSimpleAuditLogChangeDetails: () => Z,
-        getSimpleAuditLogTitleContextFromChange: () => q,
-        getSimpleAuditLogTitleFromChange: () => J,
-        getStringForAddedChannelFlag: () => et,
-        getStringForPermission: () => el,
-        getStringForRemovedChannelFlag: () => en,
-        shouldNotRenderChangeDetail: () => w,
-        transformAppliedForumTagChange: () => eE,
-        transformAvailableForumTagChange: () => eu,
-        transformLogs: () => ea,
+        ACTION_FILTER_ITEMS: () => z,
+        checkChangesToRender: () => K,
+        findChangeByKey: () => J,
+        getChangeStrings: () => w,
+        getChangeTitle: () => en,
+        getSimpleAuditLogChangeDetails: () => ee,
+        getSimpleAuditLogTitleContextFromChange: () => $,
+        getSimpleAuditLogTitleFromChange: () => q,
+        getStringForAddedChannelFlag: () => el,
+        getStringForPermission: () => ea,
+        getStringForRemovedChannelFlag: () => er,
+        shouldNotRenderChangeDetail: () => Y,
+        transformAppliedForumTagChange: () => eo,
+        transformAvailableForumTagChange: () => ec,
+        transformLogs: () => es,
     }),
     n(321073));
 var l,
@@ -35,456 +35,458 @@ var l,
     d = n(499979),
     A = n(155718),
     g = n(47167),
-    I = n(626584),
-    T = n(121681),
-    N = n(627794),
-    G = n(591552),
-    O = n(701785),
-    S = n(446600),
-    m = n(898578),
-    D = n(411153),
-    R = n(734057),
-    L = n(317525),
-    h = n(994500),
-    C = n(287809),
-    M = n(5377),
-    U = n(735547),
-    f = n(661191),
-    x = n(427262),
-    p = n(523599),
-    k = n(652215),
-    P = n(746080),
-    F = n(890634),
-    b = n(539916),
-    j = n(988794),
-    y = n(792996);
-let v = new I.A("AuditLogUtils"),
-    X = [d.pJ.DAYS, d.pJ.HOURS, d.pJ.MINUTES, d.pJ.SECONDS];
-function B() {
-    return { [k.gGk.REASON]: () => y.t["2IW3C5"] };
+    I = n(143133),
+    T = n(626584),
+    N = n(121681),
+    G = n(627794),
+    O = n(591552),
+    S = n(701785),
+    m = n(446600),
+    D = n(898578),
+    R = n(411153),
+    L = n(734057),
+    h = n(317525),
+    C = n(994500),
+    M = n(287809),
+    U = n(5377),
+    f = n(735547),
+    x = n(661191),
+    p = n(427262),
+    k = n(523599),
+    P = n(652215),
+    F = n(746080),
+    b = n(890634),
+    j = n(539916),
+    y = n(988794),
+    v = n(146587),
+    X = n(290782);
+let B = new T.A("AuditLogUtils"),
+    V = [d.pJ.DAYS, d.pJ.HOURS, d.pJ.MINUTES, d.pJ.SECONDS];
+function H() {
+    return { [P.gGk.REASON]: () => v.t["2IW3C5"] };
 }
-function V(e) {
+function w(e) {
     switch (e.targetType) {
-        case k.GaG.GUILD:
+        case P.GaG.GUILD:
             return {
-                [k.gGk.NAME]: () => y.t.CkDiNH,
-                [k.gGk.DESCRIPTION]: eA(y.t.RP3Ey3, y.t.QAVj1Y),
-                [k.gGk.ICON_HASH]: () => y.t.iLZ8Q9,
-                [k.gGk.SPLASH_HASH]: () => y.t["4VV6dn"],
-                [k.gGk.DISCOVERY_SPLASH_HASH]: () => y.t["2pds6p"],
-                [k.gGk.BANNER_HASH]: eA(y.t.Cxq4zO, y.t["H7eE/9"]),
-                [k.gGk.OWNER_ID]: () => y.t["8ltsLT"],
-                [k.gGk.REGION]: () => y.t.X9r5Kf,
-                [k.gGk.PREFERRED_LOCALE]: () => y.t.UnXuDS,
-                [k.gGk.AFK_CHANNEL_ID]: eA(y.t.ClBuA4, y.t["ms+xtL"]),
-                [k.gGk.AFK_TIMEOUT]: () => y.t.q21fHa,
-                [k.gGk.SYSTEM_CHANNEL_ID]: eA(y.t.H1VXaa, y.t.XhtmxJ),
-                [k.gGk.RULES_CHANNEL_ID]: eA(y.t.OI6MG2, y.t.lik3tI),
-                [k.gGk.PUBLIC_UPDATES_CHANNEL_ID]: eA(y.t.YxBKrY, y.t.Ehsnij),
-                [k.gGk.MFA_LEVEL]: eT({ [k.EkJ.NONE]: y.t.voaCCQ, [k.EkJ.ELEVATED]: y.t.pRNVwz }),
-                [k.gGk.WIDGET_ENABLED]: eI(y.t.ADIty8, y.t.nf58VY),
-                [k.gGk.WIDGET_CHANNEL_ID]: eA(y.t["6SBsDc"], y.t.deQ5wO),
-                [k.gGk.VERIFICATION_LEVEL]: eT({
-                    [k.PvD.NONE]: y.t.W27rsc,
-                    [k.PvD.LOW]: y.t["V8P+Pw"],
-                    [k.PvD.MEDIUM]: y.t.ERQFau,
-                    [k.PvD.HIGH]: y.t["83fN0j"],
-                    [k.PvD.VERY_HIGH]: y.t.PnkQJE,
+                [P.gGk.NAME]: () => v.t.CkDiNH,
+                [P.gGk.DESCRIPTION]: eI(v.t.RP3Ey3, v.t.QAVj1Y),
+                [P.gGk.ICON_HASH]: () => v.t.iLZ8Q9,
+                [P.gGk.SPLASH_HASH]: () => v.t["4VV6dn"],
+                [P.gGk.DISCOVERY_SPLASH_HASH]: () => v.t["2pds6p"],
+                [P.gGk.BANNER_HASH]: eI(v.t.Cxq4zO, v.t["H7eE/9"]),
+                [P.gGk.OWNER_ID]: () => v.t["8ltsLT"],
+                [P.gGk.REGION]: () => v.t.X9r5Kf,
+                [P.gGk.PREFERRED_LOCALE]: () => v.t.UnXuDS,
+                [P.gGk.AFK_CHANNEL_ID]: eI(v.t.ClBuA4, v.t["ms+xtL"]),
+                [P.gGk.AFK_TIMEOUT]: () => v.t.q21fHa,
+                [P.gGk.SYSTEM_CHANNEL_ID]: eI(v.t.H1VXaa, v.t.XhtmxJ),
+                [P.gGk.RULES_CHANNEL_ID]: eI(v.t.OI6MG2, v.t.lik3tI),
+                [P.gGk.PUBLIC_UPDATES_CHANNEL_ID]: eI(v.t.YxBKrY, v.t.Ehsnij),
+                [P.gGk.MFA_LEVEL]: eG({ [P.EkJ.NONE]: v.t.voaCCQ, [P.EkJ.ELEVATED]: v.t.pRNVwz }),
+                [P.gGk.WIDGET_ENABLED]: eN(v.t.ADIty8, v.t.nf58VY),
+                [P.gGk.WIDGET_CHANNEL_ID]: eI(v.t["6SBsDc"], v.t.deQ5wO),
+                [P.gGk.VERIFICATION_LEVEL]: eG({
+                    [P.PvD.NONE]: v.t.W27rsc,
+                    [P.PvD.LOW]: v.t["V8P+Pw"],
+                    [P.PvD.MEDIUM]: v.t.ERQFau,
+                    [P.PvD.HIGH]: v.t["83fN0j"],
+                    [P.PvD.VERY_HIGH]: v.t.PnkQJE,
                 }),
-                [k.gGk.DEFAULT_MESSAGE_NOTIFICATIONS]: eT({
-                    [k.orn.ALL_MESSAGES]: y.t.LDi76A,
-                    [k.orn.ONLY_MENTIONS]: y.t["6K83ba"],
+                [P.gGk.DEFAULT_MESSAGE_NOTIFICATIONS]: eG({
+                    [P.orn.ALL_MESSAGES]: v.t.LDi76A,
+                    [P.orn.ONLY_MENTIONS]: v.t["6K83ba"],
                 }),
-                [k.gGk.VANITY_URL_CODE]: eA(y.t.Zplsov, y.t.u6cArh),
-                [k.gGk.EXPLICIT_CONTENT_FILTER]: eT({
-                    [k.gh6.DISABLED]: y.t.fmOeL3,
-                    [k.gh6.MEMBERS_WITHOUT_ROLES]: y.t["4FghYw"],
-                    [k.gh6.ALL_MEMBERS]: y.t.olyrSm,
+                [P.gGk.VANITY_URL_CODE]: eI(v.t.Zplsov, v.t.u6cArh),
+                [P.gGk.EXPLICIT_CONTENT_FILTER]: eG({
+                    [P.gh6.DISABLED]: v.t.fmOeL3,
+                    [P.gh6.MEMBERS_WITHOUT_ROLES]: v.t["4FghYw"],
+                    [P.gh6.ALL_MEMBERS]: v.t.olyrSm,
                 }),
-                [k.gGk.PREMIUM_PROGRESS_BAR_ENABLED]: eI(y.t.rBT0sn, y.t["gc+te5"]),
-                [k.gGk.AUTO_MODERATION_TRIGGERED_RULE_NAME]: () => y.t.YbouFH,
-                [k.gGk.SYSTEM_CHANNEL_FLAG_JOIN_NOTIFICATIONS]: () => y.t.g3DMjB,
-                [k.gGk.SYSTEM_CHANNEL_FLAG_PREMIUM_SUBSCRIPTIONS]: () => y.t["+fQAel"],
-                [k.gGk.SYSTEM_CHANNEL_FLAG_REMINDER_NOTIFICATIONS]: () => y.t.E1fc4v,
-                [k.gGk.SYSTEM_CHANNEL_FLAG_JOIN_NOTIFICATION_REPLIES]: () => y.t.XbwtSA,
-                ...B(),
+                [P.gGk.PREMIUM_PROGRESS_BAR_ENABLED]: eN(v.t.rBT0sn, v.t["gc+te5"]),
+                [P.gGk.AUTO_MODERATION_TRIGGERED_RULE_NAME]: () => v.t.YbouFH,
+                [P.gGk.SYSTEM_CHANNEL_FLAG_JOIN_NOTIFICATIONS]: () => v.t.g3DMjB,
+                [P.gGk.SYSTEM_CHANNEL_FLAG_PREMIUM_SUBSCRIPTIONS]: () => v.t["+fQAel"],
+                [P.gGk.SYSTEM_CHANNEL_FLAG_REMINDER_NOTIFICATIONS]: () => v.t.E1fc4v,
+                [P.gGk.SYSTEM_CHANNEL_FLAG_JOIN_NOTIFICATION_REPLIES]: () => v.t.XbwtSA,
+                ...H(),
             };
-        case k.GaG.CHANNEL:
-        case k.GaG.CHANNEL_OVERWRITE:
+        case P.GaG.CHANNEL:
+        case P.GaG.CHANNEL_OVERWRITE:
             return {
-                [k.gGk.NAME]: ed(y.t.f8Rh0U, y.t.ebD4Qp),
-                [k.gGk.POSITION]: ed(y.t.isS8te, y.t.t5uBis),
-                [k.gGk.PARENT_ID]: eg(y.t.UzQe83, y.t["XbS++5"], y.t.JmRY4R),
-                [k.gGk.TOPIC]: eg(y.t.esQcxn, y.t["m+veAn"], y.t["ws/1FA"]),
-                [k.gGk.BITRATE]: ed(y.t.fw81ak, y.t.MFNlgZ),
-                [k.gGk.RTC_REGION_OVERRIDE]: eg(y.t["6kajxx"], y.t.eGOlmU, y.t["0JMZdz"]),
-                [k.gGk.USER_LIMIT]: ed(y.t.wk5t7p, y.t.XgjCEh),
-                [k.gGk.RATE_LIMIT_PER_USER]: ed(y.t["7lirhF"], y.t.j4CCJR),
-                [k.gGk.APPLICATION_ID]: ed(y.t.fnhin8, y.t.mcNs5B),
-                [k.gGk.PERMISSIONS_RESET]: () => y.t["+vSBFY"],
-                [k.gGk.PERMISSIONS_GRANTED]: () => y.t.EKLJv8,
-                [k.gGk.PERMISSIONS_DENIED]: () => y.t.U3rO5X,
-                [k.gGk.REASON]: () => y.t["2IW3C5"],
-                [k.gGk.NSFW]: eI(y.t.H8Ri2Y, y.t.WW6cJw),
-                [k.gGk.TYPE]: ed(y.t.Vn5zn2, y.t.aq4uWI),
-                [k.gGk.VIDEO_QUALITY_MODE]: ed(y.t.e68fAU, y.t.djbES0),
-                [k.gGk.DEFAULT_AUTO_ARCHIVE_DURATION]: ed(y.t.nYz2mg, y.t.oczvRI),
-                [k.gGk.DEFAULT_THREAD_RATE_LIMIT_PER_USER]: eg(y.t.tOJ8h7, y.t.WaSgzk, y.t["lj+A4u"]),
-                [k.gGk.FLAGS]: () => y.t.ImCQko,
-                [k.gGk.AVAILABLE_TAG_ADD]: () => y.t.H86QQU,
-                [k.gGk.AVAILABLE_TAG_EDIT]: () => y.t.YtUzls,
-                [k.gGk.AVAILABLE_TAG_DELETE]: () => y.t["8QOseg"],
-                [k.gGk.LINKED_LOBBY]: eA(y.t["+/3TkD"], y.t["5kDYS3"]),
+                [P.gGk.NAME]: eg(v.t.f8Rh0U, v.t.ebD4Qp),
+                [P.gGk.POSITION]: eg(v.t.isS8te, v.t.t5uBis),
+                [P.gGk.PARENT_ID]: eT(v.t.UzQe83, v.t["XbS++5"], v.t.JmRY4R),
+                [P.gGk.TOPIC]: eT(v.t.esQcxn, v.t["m+veAn"], v.t["ws/1FA"]),
+                [P.gGk.BITRATE]: eg(v.t.fw81ak, v.t.MFNlgZ),
+                [P.gGk.RTC_REGION_OVERRIDE]: eT(v.t["6kajxx"], v.t.eGOlmU, v.t["0JMZdz"]),
+                [P.gGk.USER_LIMIT]: eg(v.t.wk5t7p, v.t.XgjCEh),
+                [P.gGk.RATE_LIMIT_PER_USER]: eg(v.t["7lirhF"], v.t.j4CCJR),
+                [P.gGk.APPLICATION_ID]: eg(v.t.fnhin8, v.t.mcNs5B),
+                [P.gGk.PERMISSIONS_RESET]: () => v.t["+vSBFY"],
+                [P.gGk.PERMISSIONS_GRANTED]: () => v.t.EKLJv8,
+                [P.gGk.PERMISSIONS_DENIED]: () => v.t.U3rO5X,
+                [P.gGk.REASON]: () => v.t["2IW3C5"],
+                [P.gGk.NSFW]: eN(v.t.H8Ri2Y, v.t.WW6cJw),
+                [P.gGk.TYPE]: eg(v.t.Vn5zn2, v.t.aq4uWI),
+                [P.gGk.VIDEO_QUALITY_MODE]: eg(v.t.e68fAU, v.t.djbES0),
+                [P.gGk.DEFAULT_AUTO_ARCHIVE_DURATION]: eg(v.t.nYz2mg, v.t.oczvRI),
+                [P.gGk.DEFAULT_THREAD_RATE_LIMIT_PER_USER]: eT(v.t.tOJ8h7, v.t.WaSgzk, v.t["lj+A4u"]),
+                [P.gGk.FLAGS]: () => v.t.ImCQko,
+                [P.gGk.AVAILABLE_TAG_ADD]: () => v.t.H86QQU,
+                [P.gGk.AVAILABLE_TAG_EDIT]: () => v.t.YtUzls,
+                [P.gGk.AVAILABLE_TAG_DELETE]: () => v.t["8QOseg"],
+                [P.gGk.LINKED_LOBBY]: eI(v.t["+/3TkD"], v.t["5kDYS3"]),
             };
-        case k.GaG.USER:
+        case P.GaG.USER:
             return {
-                [k.gGk.NICK]: eg(y.t.qXDsHv, y.t["m+qury"], y.t.DvLvjF),
-                [k.gGk.DEAF]: eI(y.t.mArLlW, y.t.ddvVYG),
-                [k.gGk.MUTE]: eI(y.t["bxs/lS"], y.t.FjecQM),
-                [k.gGk.ROLES_REMOVE]: () => y.t["+2SDWV"],
-                [k.gGk.ROLES_ADD]: () => y.t["B3/3IJ"],
-                [k.gGk.PRUNE_DELETE_DAYS]: () => y.t["+Cvc+D"],
-                [k.gGk.COMMUNICATION_DISABLED_UNTIL]: eg(y.t.LXTQr5, y.t.LXTQr5, y.t.ULSdnE),
-                [k.gGk.BYPASSES_VERIFICATION]: eI(y.t.NBPBui, y.t.zATost),
-                [k.gGk.AUTO_MODERATION_TRIGGERED_RULE_NAME]: () => y.t.YbouFH,
-                ...B(),
+                [P.gGk.NICK]: eT(v.t.qXDsHv, v.t["m+qury"], v.t.DvLvjF),
+                [P.gGk.DEAF]: eN(v.t.mArLlW, v.t.ddvVYG),
+                [P.gGk.MUTE]: eN(v.t["bxs/lS"], v.t.FjecQM),
+                [P.gGk.ROLES_REMOVE]: () => v.t["+2SDWV"],
+                [P.gGk.ROLES_ADD]: () => v.t["B3/3IJ"],
+                [P.gGk.PRUNE_DELETE_DAYS]: () => v.t["+Cvc+D"],
+                [P.gGk.COMMUNICATION_DISABLED_UNTIL]: eT(v.t.LXTQr5, v.t.LXTQr5, v.t.ULSdnE),
+                [P.gGk.BYPASSES_VERIFICATION]: eN(v.t.NBPBui, v.t.zATost),
+                [P.gGk.AUTO_MODERATION_TRIGGERED_RULE_NAME]: () => v.t.YbouFH,
+                ...H(),
             };
-        case k.GaG.ROLE:
+        case P.GaG.ROLE:
             return {
-                [k.gGk.NAME]: ed(y.t.QBmlaD, y.t["Lfs4r+"]),
-                [k.gGk.DESCRIPTION]: ed(y.t.XeYKWJ, y.t.PSfeIj),
-                [k.gGk.PERMISSIONS_GRANTED]: () => y.t["9i/DvE"],
-                [k.gGk.PERMISSIONS_DENIED]: () => y.t.pa1ZVh,
-                [k.gGk.COLOR]: eN({ "#000000": y.t.TK6E1H }, y.t["2FQFiw"]),
-                [k.gGk.COLORS]: (e) => (null == e.newValue.secondary_color ? y.t.U44ttm : y.t["WnSwL/"]),
-                [k.gGk.HOIST]: eI(y.t.gWfe24, y.t["+tb8kN"]),
-                [k.gGk.MENTIONABLE]: eI(y.t.LL8VFF, y.t.Z7xzmC),
-                [k.gGk.ICON_HASH]: () => y.t["iEE79/"],
-                [k.gGk.UNICODE_EMOJI]: () => y.t.KiLMM0,
-                ...B(),
+                [P.gGk.NAME]: eg(v.t.QBmlaD, v.t["Lfs4r+"]),
+                [P.gGk.DESCRIPTION]: eg(v.t.XeYKWJ, v.t.PSfeIj),
+                [P.gGk.PERMISSIONS_GRANTED]: () => v.t["9i/DvE"],
+                [P.gGk.PERMISSIONS_DENIED]: () => v.t.pa1ZVh,
+                [P.gGk.COLOR]: eO({ "#000000": v.t.TK6E1H }, v.t["2FQFiw"]),
+                [P.gGk.COLORS]: (e) => (null == e.newValue.secondary_color ? v.t.U44ttm : v.t["WnSwL/"]),
+                [P.gGk.HOIST]: eN(v.t.gWfe24, v.t["+tb8kN"]),
+                [P.gGk.MENTIONABLE]: eN(v.t.LL8VFF, v.t.Z7xzmC),
+                [P.gGk.ICON_HASH]: () => v.t["iEE79/"],
+                [P.gGk.UNICODE_EMOJI]: () => v.t.KiLMM0,
+                ...H(),
             };
-        case k.GaG.ONBOARDING_PROMPT:
+        case P.GaG.ONBOARDING_PROMPT:
             return {
-                ...B(),
-                [k.gGk.TITLE]: ed(y.t["sNpuy/"], y.t["3Ukc/g"]),
-                [k.gGk.DESCRIPTION]: ed(y.t.PP1q0x, y.t.z7pYLg),
-                [k.gGk.OPTIONS]: () => y.t["3G5C9+"],
-                [k.gGk.SINGLE_SELECT]: eI(y.t.v4WnR3, y.t["6Qg3uC"]),
-                [k.gGk.REQUIRED]: eI(y.t["0MPAM6"], y.t.pwsXir),
+                ...H(),
+                [P.gGk.TITLE]: eg(v.t["sNpuy/"], v.t["3Ukc/g"]),
+                [P.gGk.DESCRIPTION]: eg(v.t.PP1q0x, v.t.z7pYLg),
+                [P.gGk.OPTIONS]: () => v.t["3G5C9+"],
+                [P.gGk.SINGLE_SELECT]: eN(v.t.v4WnR3, v.t["6Qg3uC"]),
+                [P.gGk.REQUIRED]: eN(v.t["0MPAM6"], v.t.pwsXir),
             };
-        case k.GaG.GUILD_ONBOARDING:
+        case P.GaG.GUILD_ONBOARDING:
             return {
-                ...B(),
-                [k.gGk.DEFAULT_CHANNEL_IDS]: () => y.t["8M+D2s"],
-                [k.gGk.ENABLE_DEFAULT_CHANNELS]: eI(y.t["EYd/ls"], y.t["36OZeQ"]),
-                [k.gGk.ENABLE_ONBOARDING_PROMPTS]: eI(y.t.V3u8PV, y.t["r66lc/"]),
-                [k.gGk.ENABLED]: eI(y.t.SODVIs, y.t.u8HY5U),
-                [k.gGk.MODE]: eT({ [b.SD.ONBOARDING_ADVANCED]: y.t.JbzVsh, [b.SD.ONBOARDING_DEFAULT]: y.t.aCgU0S }),
+                ...H(),
+                [P.gGk.DEFAULT_CHANNEL_IDS]: () => v.t["8M+D2s"],
+                [P.gGk.ENABLE_DEFAULT_CHANNELS]: eN(v.t["EYd/ls"], v.t["36OZeQ"]),
+                [P.gGk.ENABLE_ONBOARDING_PROMPTS]: eN(v.t.V3u8PV, v.t["r66lc/"]),
+                [P.gGk.ENABLED]: eN(v.t.SODVIs, v.t.u8HY5U),
+                [P.gGk.MODE]: eG({ [j.SD.ONBOARDING_ADVANCED]: v.t.JbzVsh, [j.SD.ONBOARDING_DEFAULT]: v.t.aCgU0S }),
             };
-        case k.GaG.HOME_SETTINGS:
+        case P.GaG.HOME_SETTINGS:
             return {
-                ...B(),
-                [k.gGk.WELCOME_MESSAGE]: () => y.t.dKQ1xd,
-                [k.gGk.NEW_MEMBER_ACTIONS]: () => y.t.jDUIno,
-                [k.gGk.RESOURCE_CHANNELS]: () => y.t.SIX0mr,
+                ...H(),
+                [P.gGk.WELCOME_MESSAGE]: () => v.t.dKQ1xd,
+                [P.gGk.NEW_MEMBER_ACTIONS]: () => v.t.jDUIno,
+                [P.gGk.RESOURCE_CHANNELS]: () => v.t.SIX0mr,
             };
-        case k.GaG.INVITE:
+        case P.GaG.INVITE:
             return {
-                [k.gGk.CODE]: () => y.t.rrRHgb,
-                [k.gGk.CHANNEL_ID]: () => y.t.Q1vd5q,
-                [k.gGk.MAX_USES]: eN({ 0: y.t.Yx8LNm }, y.t["3ygnwU"]),
-                [k.gGk.MAX_AGE]: eN({ [y.intl.string(y.t.PqEzn8)]: y.t.uWrLvw }, y.t["Q+5kcO"]),
-                [k.gGk.TEMPORARY]: eI(y.t.MWp6H7, y.t.omiqTH),
-                [k.gGk.FLAGS]: eT({ [u.Q.IS_GUEST_INVITE]: y.t.XYZMbL }),
-                [k.gGk.ROLE_IDS]: () => y.t.gb1Owj,
-                ...B(),
+                [P.gGk.CODE]: () => v.t.rrRHgb,
+                [P.gGk.CHANNEL_ID]: () => v.t.Q1vd5q,
+                [P.gGk.MAX_USES]: eO({ 0: v.t.Yx8LNm }, v.t["3ygnwU"]),
+                [P.gGk.MAX_AGE]: eO({ [v.intl.string(v.t.PqEzn8)]: v.t.uWrLvw }, v.t["Q+5kcO"]),
+                [P.gGk.TEMPORARY]: eN(v.t.MWp6H7, v.t.omiqTH),
+                [P.gGk.FLAGS]: eG({ [u.Q.IS_GUEST_INVITE]: v.t.XYZMbL }),
+                [P.gGk.ROLE_IDS]: () => v.t.gb1Owj,
+                ...H(),
             };
-        case k.GaG.WEBHOOK:
+        case P.GaG.WEBHOOK:
             return {
-                [k.gGk.CHANNEL_ID]: ed(y.t.jhPprR, y.t.ar4qYO),
-                [k.gGk.NAME]: ed(y.t.ZVGrzU, y.t.tywdZR),
-                [k.gGk.AVATAR_HASH]: () => y.t.KB52Uj,
-                [k.gGk.REASON]: () => y.t["2IW3C5"],
+                [P.gGk.CHANNEL_ID]: eg(v.t.jhPprR, v.t.ar4qYO),
+                [P.gGk.NAME]: eg(v.t.ZVGrzU, v.t.tywdZR),
+                [P.gGk.AVATAR_HASH]: () => v.t.KB52Uj,
+                [P.gGk.REASON]: () => v.t["2IW3C5"],
             };
-        case k.GaG.EMOJI:
-            return { [k.gGk.NAME]: ed(y.t.ahU1o5, y.t["wxs+vZ"]), ...B() };
-        case k.GaG.STICKER:
+        case P.GaG.EMOJI:
+            return { [P.gGk.NAME]: eg(v.t.ahU1o5, v.t["wxs+vZ"]), ...H() };
+        case P.GaG.STICKER:
             return {
-                [k.gGk.NAME]: ed(y.t.cdl0Yo, y.t.o3W2ly),
-                [k.gGk.TAGS]: ed(y.t["zwL+S2"], y.t["VYfKA+"]),
-                [k.gGk.DESCRIPTION]: ed(y.t.XeYKWJ, y.t.PSfeIj),
-                ...B(),
+                [P.gGk.NAME]: eg(v.t.cdl0Yo, v.t.o3W2ly),
+                [P.gGk.TAGS]: eg(v.t["zwL+S2"], v.t["VYfKA+"]),
+                [P.gGk.DESCRIPTION]: eg(v.t.XeYKWJ, v.t.PSfeIj),
+                ...H(),
             };
-        case k.GaG.INTEGRATION:
+        case P.GaG.INTEGRATION:
             return {
-                [k.gGk.ENABLE_EMOTICONS]: eI(y.t.FI0m5x, y.t.olpKC6),
-                [k.gGk.EXPIRE_BEHAVIOR]: eT({ 0: y.t["1Bb1+u"], 1: y.t.vjlW6m }),
-                [k.gGk.EXPIRE_GRACE_PERIOD]: () => y.t.iovXMa,
-                ...B(),
+                [P.gGk.ENABLE_EMOTICONS]: eN(v.t.FI0m5x, v.t.olpKC6),
+                [P.gGk.EXPIRE_BEHAVIOR]: eG({ 0: v.t["1Bb1+u"], 1: v.t.vjlW6m }),
+                [P.gGk.EXPIRE_GRACE_PERIOD]: () => v.t.iovXMa,
+                ...H(),
             };
-        case k.GaG.STAGE_INSTANCE:
+        case P.GaG.STAGE_INSTANCE:
             return {
-                [k.gGk.TOPIC]: ed(y.t["m+veAn"], y.t.esQcxn),
-                [k.gGk.PRIVACY_LEVEL]: eT({ [j.dD.GUILD_ONLY]: y.t["EC+CDt"], [j.dD.PUBLIC]: y.t["pK/WG0"] }),
-                ...B(),
+                [P.gGk.TOPIC]: eg(v.t["m+veAn"], v.t.esQcxn),
+                [P.gGk.PRIVACY_LEVEL]: eG({ [y.dD.GUILD_ONLY]: v.t["EC+CDt"], [y.dD.PUBLIC]: v.t["pK/WG0"] }),
+                ...H(),
             };
-        case k.GaG.GUILD_SCHEDULED_EVENT:
+        case P.GaG.GUILD_SCHEDULED_EVENT:
             return {
-                [k.gGk.NAME]: () => y.t["21EXHW"],
-                [k.gGk.DESCRIPTION]: () => y.t.Vm1ofw,
-                [k.gGk.PRIVACY_LEVEL]: eT({ [j.dD.GUILD_ONLY]: y.t["EC+CDt"], [j.dD.PUBLIC]: y.t["pK/WG0"] }),
-                [k.gGk.STATUS]: eT({
-                    [j.XG.SCHEDULED]: y.t.hXKDgq,
-                    [j.XG.ACTIVE]: y.t.lRX1nz,
-                    [j.XG.COMPLETED]: y.t["/eFIhq"],
-                    [j.XG.CANCELED]: y.t.NWIYhj,
+                [P.gGk.NAME]: () => v.t["21EXHW"],
+                [P.gGk.DESCRIPTION]: () => v.t.Vm1ofw,
+                [P.gGk.PRIVACY_LEVEL]: eG({ [y.dD.GUILD_ONLY]: v.t["EC+CDt"], [y.dD.PUBLIC]: v.t["pK/WG0"] }),
+                [P.gGk.STATUS]: eG({
+                    [y.XG.SCHEDULED]: v.t.hXKDgq,
+                    [y.XG.ACTIVE]: v.t.lRX1nz,
+                    [y.XG.COMPLETED]: v.t["/eFIhq"],
+                    [y.XG.CANCELED]: v.t.NWIYhj,
                 }),
-                [k.gGk.ENTITY_TYPE]: eT({
-                    [j.Ps.NONE]: y.t["6sO3Ss"],
-                    [j.Ps.STAGE_INSTANCE]: y.t["Wo+s1y"],
-                    [j.Ps.VOICE]: y.t.XCVaIL,
-                    [j.Ps.EXTERNAL]: y.t.IvhAj2,
+                [P.gGk.ENTITY_TYPE]: eG({
+                    [y.Ps.NONE]: v.t["6sO3Ss"],
+                    [y.Ps.STAGE_INSTANCE]: v.t["Wo+s1y"],
+                    [y.Ps.VOICE]: v.t.XCVaIL,
+                    [y.Ps.EXTERNAL]: v.t.IvhAj2,
                 }),
-                [k.gGk.CHANNEL_ID]: eA(y.t.yJBIcX, y.t["+PqSsi"]),
-                [k.gGk.LOCATION]: eA(y.t.GaMBHy, y.t.PsICk0),
-                [k.gGk.IMAGE_HASH]: eA(y.t.S3vcRK, y.t.KQu47I),
-                ...B(),
+                [P.gGk.CHANNEL_ID]: eI(v.t.yJBIcX, v.t["+PqSsi"]),
+                [P.gGk.LOCATION]: eI(v.t.GaMBHy, v.t.PsICk0),
+                [P.gGk.IMAGE_HASH]: eI(v.t.S3vcRK, v.t.KQu47I),
+                ...H(),
             };
-        case k.GaG.GUILD_SCHEDULED_EVENT_EXCEPTION:
+        case P.GaG.GUILD_SCHEDULED_EVENT_EXCEPTION:
             return {
-                [k.gGk.SCHEDULED_START_TIME]: eA(y.t.zMIYVg, y.t.fzF8Gd),
-                [k.gGk.SCHEDULED_END_TIME]: eA(y.t.vONSQA, y.t.IlIti3),
-                [k.gGk.IS_CANCELED]: (e) => {
+                [P.gGk.SCHEDULED_START_TIME]: eI(v.t.zMIYVg, v.t.fzF8Gd),
+                [P.gGk.SCHEDULED_END_TIME]: eI(v.t.vONSQA, v.t.IlIti3),
+                [P.gGk.IS_CANCELED]: (e) => {
                     if (null != e.oldValue || !0 === e.newValue) {
-                        if (!e.oldValue && e.newValue) return y.t["7RkicW"];
-                        else if (e.oldValue && !e.newValue) return y.t.dRNTWW;
+                        if (!e.oldValue && e.newValue) return v.t["7RkicW"];
+                        else if (e.oldValue && !e.newValue) return v.t.dRNTWW;
                     }
                 },
-                ...B(),
+                ...H(),
             };
-        case k.GaG.THREAD:
+        case P.GaG.THREAD:
             return {
-                [k.gGk.PARENT_ID]: eA(y.t.NeUd53, y.t["p/Rd4u"]),
-                [k.gGk.NAME]: ed(y.t.tUKRzX, y.t.kPCHON),
-                [k.gGk.ARCHIVED]: eI(y.t.jDi9FK, y.t.F6dvbT),
-                [k.gGk.LOCKED]: eI(y.t.JSy1QW, y.t.C7Jgo8),
-                [k.gGk.INVITABLE]: eI(y.t.dxNUs9, y.t.biJvYG),
-                [k.gGk.AUTO_ARCHIVE_DURATION]: ed(y.t.LuaG3y, y.t["18d9qr"]),
-                [k.gGk.RATE_LIMIT_PER_USER]: ed(y.t["7lirhF"], y.t.j4CCJR),
-                [k.gGk.FLAGS]: () => y.t.sSAQtj,
-                [k.gGk.AVAILABLE_TAG_ADD]: () => y.t.H86QQU,
-                [k.gGk.AVAILABLE_TAG_DELETE]: () => y.t["8QOseg"],
-                ...B(),
+                [P.gGk.PARENT_ID]: eI(v.t.NeUd53, v.t["p/Rd4u"]),
+                [P.gGk.NAME]: eg(v.t.tUKRzX, v.t.kPCHON),
+                [P.gGk.ARCHIVED]: eN(v.t.jDi9FK, v.t.F6dvbT),
+                [P.gGk.LOCKED]: eN(v.t.JSy1QW, v.t.C7Jgo8),
+                [P.gGk.INVITABLE]: eN(v.t.dxNUs9, v.t.biJvYG),
+                [P.gGk.AUTO_ARCHIVE_DURATION]: eg(v.t.LuaG3y, v.t["18d9qr"]),
+                [P.gGk.RATE_LIMIT_PER_USER]: eg(v.t["7lirhF"], v.t.j4CCJR),
+                [P.gGk.FLAGS]: () => v.t.sSAQtj,
+                [P.gGk.AVAILABLE_TAG_ADD]: () => v.t.H86QQU,
+                [P.gGk.AVAILABLE_TAG_DELETE]: () => v.t["8QOseg"],
+                ...H(),
             };
-        case k.GaG.APPLICATION_COMMAND:
+        case P.GaG.APPLICATION_COMMAND:
             var t;
             let n;
             return (
                 (t = e.changes),
-                (n = { ...B() }),
+                (n = { ...H() }),
                 t?.forEach((e) => {
                     e.newValue
                         ? e.newValue.permission
-                            ? (n[e.key] = () => y.t["JH+89C"])
-                            : (n[e.key] = () => y.t.HUrFDu)
-                        : (n[e.key] = () => y.t.vynxnV);
+                            ? (n[e.key] = () => v.t["JH+89C"])
+                            : (n[e.key] = () => v.t.HUrFDu)
+                        : (n[e.key] = () => v.t.vynxnV);
                 }),
                 n
             );
-        case k.GaG.AUTO_MODERATION_RULE:
+        case P.GaG.AUTO_MODERATION_RULE:
             return {
-                [k.gGk.NAME]: () => y.t.XwxAJT,
-                [k.gGk.AUTO_MODERATION_TRIGGER_TYPE]: () => y.t.fx0pyl,
-                [k.gGk.AUTO_MODERATION_EVENT_TYPE]: () => y.t["46Y+L5"],
-                [k.gGk.AUTO_MODERATION_ACTIONS]: () => y.t["8efxfv"],
-                [k.gGk.AUTO_MODERATION_ENABLED]: (e) => (!0 === (e.newValue ?? e.oldValue) ? y.t.fCmxC2 : y.t.Wrg9Jn),
-                [k.gGk.AUTO_MODERATION_EXEMPT_ROLES]: () => y.t.TRb7Nx,
-                [k.gGk.AUTO_MODERATION_EXEMPT_CHANNELS]: () => y.t.mzitLE,
-                [k.gGk.AUTO_MODERATION_TRIGGER_METADATA]: () => y.t["h/lM65"],
-                [k.gGk.AUTO_MODERATION_ADD_KEYWORDS]: () => y.t["9V2yaC"],
-                [k.gGk.AUTO_MODERATION_REMOVE_KEYWORDS]: () => y.t["4Qe9ny"],
-                [k.gGk.AUTO_MODERATION_ADD_REGEX_PATTERNS]: () => y.t.GyZtxp,
-                [k.gGk.AUTO_MODERATION_REMOVE_REGEX_PATTERNS]: () => y.t.OQDadc,
-                [k.gGk.AUTO_MODERATION_ADD_ALLOW_LIST]: () => y.t["FvvR+K"],
-                [k.gGk.AUTO_MODERATION_REMOVE_ALLOW_LIST]: () => y.t.p5nSvy,
-                ...B(),
+                [P.gGk.NAME]: () => v.t.XwxAJT,
+                [P.gGk.AUTO_MODERATION_TRIGGER_TYPE]: () => v.t.fx0pyl,
+                [P.gGk.AUTO_MODERATION_EVENT_TYPE]: () => v.t["46Y+L5"],
+                [P.gGk.AUTO_MODERATION_ACTIONS]: () => v.t["8efxfv"],
+                [P.gGk.AUTO_MODERATION_ENABLED]: (e) => (!0 === (e.newValue ?? e.oldValue) ? v.t.fCmxC2 : v.t.Wrg9Jn),
+                [P.gGk.AUTO_MODERATION_EXEMPT_ROLES]: () => v.t.TRb7Nx,
+                [P.gGk.AUTO_MODERATION_EXEMPT_CHANNELS]: () => v.t.mzitLE,
+                [P.gGk.AUTO_MODERATION_TRIGGER_METADATA]: () => v.t["h/lM65"],
+                [P.gGk.AUTO_MODERATION_ADD_KEYWORDS]: () => v.t["9V2yaC"],
+                [P.gGk.AUTO_MODERATION_REMOVE_KEYWORDS]: () => v.t["4Qe9ny"],
+                [P.gGk.AUTO_MODERATION_ADD_REGEX_PATTERNS]: () => v.t.GyZtxp,
+                [P.gGk.AUTO_MODERATION_REMOVE_REGEX_PATTERNS]: () => v.t.OQDadc,
+                [P.gGk.AUTO_MODERATION_ADD_ALLOW_LIST]: () => v.t["FvvR+K"],
+                [P.gGk.AUTO_MODERATION_REMOVE_ALLOW_LIST]: () => v.t.p5nSvy,
+                ...H(),
             };
-        case k.GaG.GUILD_SOUNDBOARD:
+        case P.GaG.GUILD_SOUNDBOARD:
             return {
-                [k.gGk.NAME]: ed(y.t.VOtRSO, y.t.OK7B8E),
-                [k.gGk.VOLUME]: ed(y.t.igrDB9, y.t.L5lDFJ),
-                [k.gGk.EMOJI_NAME]: eg(y.t.IIanaY, y.t["z4w4U/"], y.t.V8TfyU),
-                [k.gGk.EMOJI_ID]: eg(y.t.ainxMB, y.t["2NPsYu"], y.t["8crtns"]),
-                ...B(),
+                [P.gGk.NAME]: eg(v.t.VOtRSO, v.t.OK7B8E),
+                [P.gGk.VOLUME]: eg(v.t.igrDB9, v.t.L5lDFJ),
+                [P.gGk.EMOJI_NAME]: eT(v.t.IIanaY, v.t["z4w4U/"], v.t.V8TfyU),
+                [P.gGk.EMOJI_ID]: eT(v.t.ainxMB, v.t["2NPsYu"], v.t["8crtns"]),
+                ...H(),
             };
-        case k.GaG.VOICE_CHANNEL_STATUS:
-            return { [k.gGk.STATUS]: () => y.t.HyCSnI, ...B() };
-        case k.GaG.GUILD_MEMBER_VERIFICATION:
+        case P.GaG.VOICE_CHANNEL_STATUS:
+            return { [P.gGk.STATUS]: () => v.t.HyCSnI, ...H() };
+        case P.GaG.GUILD_MEMBER_VERIFICATION:
             return {
-                [k.gGk.VERIFICATION_ENABLED]: (e) => (!0 === e.newValue ? y.t.fnkzDY : y.t.WYT6ka),
-                [k.gGk.MANUAL_APPROVAL_ENABLED]: (e) => (!0 === e.newValue ? y.t.jzSvVd : y.t.WxyOtj),
-                ...B(),
+                [P.gGk.VERIFICATION_ENABLED]: (e) => (!0 === e.newValue ? v.t.fnkzDY : v.t.WYT6ka),
+                [P.gGk.MANUAL_APPROVAL_ENABLED]: (e) => (!0 === e.newValue ? v.t.jzSvVd : v.t.WxyOtj),
+                ...H(),
             };
-        case k.GaG.GUILD_PROFILE:
+        case P.GaG.GUILD_PROFILE:
             return {
-                [k.gGk.DESCRIPTION]: () => y.t.nsUZKY,
-                [k.gGk.BRAND_COLOR_PRIMARY]: () => y.t.qe9mgN,
-                [k.gGk.CUSTOM_BANNER_HASH]: () => y.t["04b5KC"],
-                [k.gGk.TRAITS]: () => y.t.dEy9WO,
-                [k.gGk.GAME_APPLICATION_IDS]: () => y.t["8BOT3x"],
-                [k.gGk.VISIBILITY]: () => y.t.bCl1Ep,
-                [k.gGk.SERVER_TAG]: eA(y.t.ix1dnX, y.t["4LKpKb"]),
+                [P.gGk.DESCRIPTION]: () => v.t.nsUZKY,
+                [P.gGk.BRAND_COLOR_PRIMARY]: () => v.t.qe9mgN,
+                [P.gGk.CUSTOM_BANNER_HASH]: () => v.t["04b5KC"],
+                [P.gGk.TRAITS]: () => v.t.dEy9WO,
+                [P.gGk.GAME_APPLICATION_IDS]: () => v.t["8BOT3x"],
+                [P.gGk.VISIBILITY]: () => v.t.bCl1Ep,
+                [P.gGk.SERVER_TAG]: eI(v.t.ix1dnX, v.t["4LKpKb"]),
             };
         default:
-            return B();
+            return H();
     }
 }
-let H = {
-    [k.GaG.CHANNEL]: { [k.gGk.ID]: !0, [k.gGk.PERMISSION_OVERWRITES]: !0 },
-    [k.GaG.CHANNEL_OVERWRITE]: { [k.gGk.TYPE]: !0, [k.gGk.ID]: !0, [k.gGk.PERMISSION_OVERWRITES]: !0 },
-    [k.GaG.INVITE]: { [k.gGk.INVITER_ID]: !0, [k.gGk.USES]: !0 },
-    [k.GaG.WEBHOOK]: { [k.gGk.TYPE]: !0, [k.gGk.APPLICATION_ID]: !0 },
-    [k.GaG.INTEGRATION]: { [k.gGk.TYPE]: !0, [k.gGk.NAME]: !0 },
-    [k.GaG.THREAD]: { [k.gGk.ID]: !0, [k.gGk.TYPE]: !0 },
-    [k.GaG.STICKER]: {
-        [k.gGk.ID]: !0,
-        [k.gGk.TYPE]: !0,
-        [k.gGk.ASSET]: !0,
-        [k.gGk.FORMAT_TYPE]: !0,
-        [k.gGk.AVAILABLE]: !0,
-        [k.gGk.GUILD_ID]: !0,
+let W = {
+    [P.GaG.CHANNEL]: { [P.gGk.ID]: !0, [P.gGk.PERMISSION_OVERWRITES]: !0 },
+    [P.GaG.CHANNEL_OVERWRITE]: { [P.gGk.TYPE]: !0, [P.gGk.ID]: !0, [P.gGk.PERMISSION_OVERWRITES]: !0 },
+    [P.GaG.INVITE]: { [P.gGk.INVITER_ID]: !0, [P.gGk.USES]: !0 },
+    [P.GaG.WEBHOOK]: { [P.gGk.TYPE]: !0, [P.gGk.APPLICATION_ID]: !0 },
+    [P.GaG.INTEGRATION]: { [P.gGk.TYPE]: !0, [P.gGk.NAME]: !0 },
+    [P.GaG.THREAD]: { [P.gGk.ID]: !0, [P.gGk.TYPE]: !0 },
+    [P.GaG.STICKER]: {
+        [P.gGk.ID]: !0,
+        [P.gGk.TYPE]: !0,
+        [P.gGk.ASSET]: !0,
+        [P.gGk.FORMAT_TYPE]: !0,
+        [P.gGk.AVAILABLE]: !0,
+        [P.gGk.GUILD_ID]: !0,
     },
-    [k.GaG.GUILD_HOME]: { [k.gGk.ENTITY_TYPE]: !0 },
-    [k.GaG.GUILD_ONBOARDING]: { [k.gGk.PROMPTS]: !0 },
-    [k.GaG.GUILD_SOUNDBOARD]: { [k.gGk.ID]: !0, [k.gGk.SOUND_ID]: !0 },
+    [P.GaG.GUILD_HOME]: { [P.gGk.ENTITY_TYPE]: !0 },
+    [P.GaG.GUILD_ONBOARDING]: { [P.gGk.PROMPTS]: !0 },
+    [P.GaG.GUILD_SOUNDBOARD]: { [P.gGk.ID]: !0, [P.gGk.SOUND_ID]: !0 },
 };
-function w(e, t) {
-    if (t.key === k.gGk.PARENT_ID && (e.action === k.F_X.CHANNEL_DELETE || e.action === k.F_X.THREAD_DELETE)) return !1;
+function Y(e, t) {
+    if (t.key === P.gGk.PARENT_ID && (e.action === P.F_X.CHANNEL_DELETE || e.action === P.F_X.THREAD_DELETE)) return !1;
     if (
-        e.actionType === k.RWi.DELETE &&
-        e.action !== k.F_X.MEMBER_BAN_ADD &&
-        e.action !== k.F_X.MEMBER_KICK &&
-        e.action !== k.F_X.MEMBER_PRUNE
+        e.actionType === P.RWi.DELETE &&
+        e.action !== P.F_X.MEMBER_BAN_ADD &&
+        e.action !== P.F_X.MEMBER_KICK &&
+        e.action !== P.F_X.MEMBER_PRUNE
     )
-        return t.key !== k.gGk.REASON;
-    let n = H[e.targetType];
+        return t.key !== P.gGk.REASON;
+    let n = W[e.targetType];
     return null != n && !0 === n[t.key];
 }
-function W(e) {
+function K(e) {
     let { changes: t } = e;
-    return null != t && t.some((t) => !w(e, t));
+    return null != t && t.some((t) => !Y(e, t));
 }
-let Y = () => [
-    { value: k.F_X.ALL, label: y.intl.string(y.t.QxEVcv), valueLabel: y.intl.string(y.t.an9Ry3) },
-    { value: k.F_X.GUILD_UPDATE, label: y.intl.string(y.t["5INZa3"]) },
-    { value: k.F_X.CHANNEL_CREATE, label: y.intl.string(y.t["2uh4vJ"]) },
-    { value: k.F_X.CHANNEL_UPDATE, label: y.intl.string(y.t.mGsBLV) },
-    { value: k.F_X.CHANNEL_DELETE, label: y.intl.string(y.t.hCHzAr) },
-    { value: k.F_X.CHANNEL_OVERWRITE_CREATE, label: y.intl.string(y.t["8TnAMP"]) },
-    { value: k.F_X.CHANNEL_OVERWRITE_UPDATE, label: y.intl.string(y.t.Jqx0Bi) },
-    { value: k.F_X.CHANNEL_OVERWRITE_DELETE, label: y.intl.string(y.t.gBXOr4) },
-    { value: k.F_X.CHANNEL_POSITION_UPDATE, label: y.intl.string(y.t.hKfSwp) },
-    { value: k.F_X.MEMBER_KICK, label: y.intl.string(y.t["Q1/hN8"]) },
-    { value: k.F_X.MEMBER_PRUNE, label: y.intl.string(y.t.tOTTja) },
-    { value: k.F_X.MEMBER_BAN_ADD, label: y.intl.string(y.t["NfPn+e"]) },
-    { value: k.F_X.MEMBER_BAN_REMOVE, label: y.intl.string(y.t.XCsGfI) },
-    { value: k.F_X.MEMBER_UPDATE, label: y.intl.string(y.t["F/jmNJ"]) },
-    { value: k.F_X.MEMBER_ROLE_UPDATE, label: y.intl.string(y.t.zAveSI) },
-    { value: k.F_X.MEMBER_MOVE, label: y.intl.string(y.t.QshteR) },
-    { value: k.F_X.MEMBER_DISCONNECT, label: y.intl.string(y.t.Z45os7) },
-    { value: k.F_X.BOT_ADD, label: y.intl.string(y.t.vuH24Z) },
-    { value: k.F_X.THREAD_CREATE, label: y.intl.string(y.t["+zl0DG"]) },
-    { value: k.F_X.THREAD_UPDATE, label: y.intl.string(y.t.rbIry3) },
-    { value: k.F_X.THREAD_DELETE, label: y.intl.string(y.t.hFjNEA) },
-    { value: k.F_X.ROLE_CREATE, label: y.intl.string(y.t.AbxKtv) },
-    { value: k.F_X.ROLE_UPDATE, label: y.intl.string(y.t.t3Z6sU) },
-    { value: k.F_X.ROLE_DELETE, label: y.intl.string(y.t.YsFpa4) },
-    { value: k.F_X.ROLE_POSITION_UPDATE, label: y.intl.string(y.t["g+lLUV"]) },
-    { value: k.F_X.ONBOARDING_PROMPT_CREATE, label: y.intl.string(y.t.ZV9tqc) },
-    { value: k.F_X.ONBOARDING_PROMPT_UPDATE, label: y.intl.string(y.t.PcOdvX) },
-    { value: k.F_X.ONBOARDING_PROMPT_DELETE, label: y.intl.string(y.t["+r33Na"]) },
-    { value: k.F_X.ONBOARDING_CREATE, label: y.intl.string(y.t.uDADde) },
-    { value: k.F_X.ONBOARDING_UPDATE, label: y.intl.string(y.t.J1H1wg) },
-    { value: k.F_X.HOME_SETTINGS_CREATE, label: y.intl.string(y.t.Di4cvI) },
-    { value: k.F_X.HOME_SETTINGS_UPDATE, label: y.intl.string(y.t.tzyrJH) },
-    { value: k.F_X.INVITE_CREATE, label: y.intl.string(y.t["0BNJdX"]) },
-    { value: k.F_X.INVITE_UPDATE, label: y.intl.string(y.t["o++obV"]) },
-    { value: k.F_X.INVITE_DELETE, label: y.intl.string(y.t.iP40Az) },
-    { value: k.F_X.WEBHOOK_CREATE, label: y.intl.string(y.t["tBF4+S"]) },
-    { value: k.F_X.WEBHOOK_UPDATE, label: y.intl.string(y.t.eV3McO) },
-    { value: k.F_X.WEBHOOK_DELETE, label: y.intl.string(y.t.AAL3K1) },
-    { value: k.F_X.EMOJI_CREATE, label: y.intl.string(y.t.RuWm0V) },
-    { value: k.F_X.EMOJI_UPDATE, label: y.intl.string(y.t.WzdUY7) },
-    { value: k.F_X.EMOJI_DELETE, label: y.intl.string(y.t.c3dK2L) },
-    { value: k.F_X.MESSAGE_DELETE, label: y.intl.string(y.t.daTfXh) },
-    { value: k.F_X.MESSAGE_BULK_DELETE, label: y.intl.string(y.t.nrBxeh) },
-    { value: k.F_X.MESSAGE_PIN, label: y.intl.string(y.t.MUldyN) },
-    { value: k.F_X.MESSAGE_UNPIN, label: y.intl.string(y.t.n4zKhA) },
-    { value: k.F_X.INTEGRATION_CREATE, label: y.intl.string(y.t.deNm8x) },
-    { value: k.F_X.INTEGRATION_UPDATE, label: y.intl.string(y.t.HT7Sfg) },
-    { value: k.F_X.INTEGRATION_DELETE, label: y.intl.string(y.t["+kJ09q"]) },
-    { value: k.F_X.STICKER_CREATE, label: y.intl.string(y.t["3DzNjU"]) },
-    { value: k.F_X.STICKER_UPDATE, label: y.intl.string(y.t.tdhW5b) },
-    { value: k.F_X.STICKER_DELETE, label: y.intl.string(y.t["+ZhGOk"]) },
-    { value: k.F_X.STAGE_INSTANCE_CREATE, label: y.intl.string(y.t.sPbjA6) },
-    { value: k.F_X.STAGE_INSTANCE_UPDATE, label: y.intl.string(y.t.cW9LfJ) },
-    { value: k.F_X.STAGE_INSTANCE_DELETE, label: y.intl.string(y.t["U1r+yD"]) },
-    { value: k.F_X.GUILD_SCHEDULED_EVENT_CREATE, label: y.intl.string(y.t.H81Zyy) },
-    { value: k.F_X.GUILD_SCHEDULED_EVENT_UPDATE, label: y.intl.string(y.t["FM69l+"]) },
-    { value: k.F_X.GUILD_SCHEDULED_EVENT_DELETE, label: y.intl.string(y.t.Rq28Bh) },
-    { value: k.F_X.APPLICATION_COMMAND_PERMISSION_UPDATE, label: y.intl.string(y.t.iPdFOt) },
-    { value: k.F_X.AUTO_MODERATION_BLOCK_MESSAGE, label: y.intl.string(y.t.gNq5z6) },
-    { value: k.F_X.AUTO_MODERATION_RULE_CREATE, label: y.intl.string(y.t.f72Zqb) },
-    { value: k.F_X.AUTO_MODERATION_RULE_UPDATE, label: y.intl.string(y.t.XeqIiv) },
-    { value: k.F_X.AUTO_MODERATION_RULE_DELETE, label: y.intl.string(y.t.syAApU) },
-    { value: k.F_X.GUILD_HOME_FEATURE_ITEM, label: y.intl.string(y.t.lhG5KN) },
-    { value: k.F_X.GUILD_HOME_REMOVE_ITEM, label: y.intl.string(y.t.lRPRwS) },
-    { value: k.F_X.SOUNDBOARD_SOUND_CREATE, label: y.intl.string(y.t.yoRi5r) },
-    { value: k.F_X.SOUNDBOARD_SOUND_UPDATE, label: y.intl.string(y.t.uKlG0Z) },
-    { value: k.F_X.SOUNDBOARD_SOUND_DELETE, label: y.intl.string(y.t.gq0iCT) },
-    { value: k.F_X.VOICE_CHANNEL_STATUS_CREATE, label: y.intl.string(y.t.rGr0YM) },
-    { value: k.F_X.VOICE_CHANNEL_STATUS_DELETE, label: y.intl.string(y.t.V9PEQ4) },
+let z = () => [
+    { value: P.F_X.ALL, label: v.intl.string(v.t.QxEVcv), valueLabel: v.intl.string(v.t.an9Ry3) },
+    { value: P.F_X.GUILD_UPDATE, label: v.intl.string(v.t["5INZa3"]) },
+    { value: P.F_X.CHANNEL_CREATE, label: v.intl.string(v.t["2uh4vJ"]) },
+    { value: P.F_X.CHANNEL_UPDATE, label: v.intl.string(v.t.mGsBLV) },
+    { value: P.F_X.CHANNEL_DELETE, label: v.intl.string(v.t.hCHzAr) },
+    { value: P.F_X.CHANNEL_OVERWRITE_CREATE, label: v.intl.string(v.t["8TnAMP"]) },
+    { value: P.F_X.CHANNEL_OVERWRITE_UPDATE, label: v.intl.string(v.t.Jqx0Bi) },
+    { value: P.F_X.CHANNEL_OVERWRITE_DELETE, label: v.intl.string(v.t.gBXOr4) },
+    { value: P.F_X.CHANNEL_POSITION_UPDATE, label: v.intl.string(v.t.hKfSwp) },
+    { value: P.F_X.MEMBER_KICK, label: v.intl.string(v.t["Q1/hN8"]) },
+    { value: P.F_X.MEMBER_PRUNE, label: v.intl.string(v.t.tOTTja) },
+    { value: P.F_X.MEMBER_BAN_ADD, label: v.intl.string(v.t["NfPn+e"]) },
+    { value: P.F_X.MEMBER_BAN_REMOVE, label: v.intl.string(v.t.XCsGfI) },
+    { value: P.F_X.MEMBER_UPDATE, label: v.intl.string(v.t["F/jmNJ"]) },
+    { value: P.F_X.MEMBER_ROLE_UPDATE, label: v.intl.string(v.t.zAveSI) },
+    { value: P.F_X.MEMBER_MOVE, label: v.intl.string(v.t.QshteR) },
+    { value: P.F_X.MEMBER_DISCONNECT, label: v.intl.string(v.t.Z45os7) },
+    { value: P.F_X.BOT_ADD, label: v.intl.string(v.t.vuH24Z) },
+    { value: P.F_X.THREAD_CREATE, label: v.intl.string(v.t["+zl0DG"]) },
+    { value: P.F_X.THREAD_UPDATE, label: v.intl.string(v.t.rbIry3) },
+    { value: P.F_X.THREAD_DELETE, label: v.intl.string(v.t.hFjNEA) },
+    { value: P.F_X.ROLE_CREATE, label: v.intl.string((0, I.dU)(v.t.AbxKtv, X.default["Cqw/LE"])) },
+    { value: P.F_X.ROLE_UPDATE, label: v.intl.string(v.t.t3Z6sU) },
+    { value: P.F_X.ROLE_DELETE, label: v.intl.string(v.t.YsFpa4) },
+    { value: P.F_X.ROLE_POSITION_UPDATE, label: v.intl.string(v.t["g+lLUV"]) },
+    { value: P.F_X.ONBOARDING_PROMPT_CREATE, label: v.intl.string(v.t.ZV9tqc) },
+    { value: P.F_X.ONBOARDING_PROMPT_UPDATE, label: v.intl.string(v.t.PcOdvX) },
+    { value: P.F_X.ONBOARDING_PROMPT_DELETE, label: v.intl.string(v.t["+r33Na"]) },
+    { value: P.F_X.ONBOARDING_CREATE, label: v.intl.string(v.t.uDADde) },
+    { value: P.F_X.ONBOARDING_UPDATE, label: v.intl.string(v.t.J1H1wg) },
+    { value: P.F_X.HOME_SETTINGS_CREATE, label: v.intl.string(v.t.Di4cvI) },
+    { value: P.F_X.HOME_SETTINGS_UPDATE, label: v.intl.string(v.t.tzyrJH) },
+    { value: P.F_X.INVITE_CREATE, label: v.intl.string(v.t["0BNJdX"]) },
+    { value: P.F_X.INVITE_UPDATE, label: v.intl.string(v.t["o++obV"]) },
+    { value: P.F_X.INVITE_DELETE, label: v.intl.string(v.t.iP40Az) },
+    { value: P.F_X.WEBHOOK_CREATE, label: v.intl.string(v.t["tBF4+S"]) },
+    { value: P.F_X.WEBHOOK_UPDATE, label: v.intl.string(v.t.eV3McO) },
+    { value: P.F_X.WEBHOOK_DELETE, label: v.intl.string(v.t.AAL3K1) },
+    { value: P.F_X.EMOJI_CREATE, label: v.intl.string(v.t.RuWm0V) },
+    { value: P.F_X.EMOJI_UPDATE, label: v.intl.string(v.t.WzdUY7) },
+    { value: P.F_X.EMOJI_DELETE, label: v.intl.string(v.t.c3dK2L) },
+    { value: P.F_X.MESSAGE_DELETE, label: v.intl.string(v.t.daTfXh) },
+    { value: P.F_X.MESSAGE_BULK_DELETE, label: v.intl.string(v.t.nrBxeh) },
+    { value: P.F_X.MESSAGE_PIN, label: v.intl.string(v.t.MUldyN) },
+    { value: P.F_X.MESSAGE_UNPIN, label: v.intl.string(v.t.n4zKhA) },
+    { value: P.F_X.INTEGRATION_CREATE, label: v.intl.string(v.t.deNm8x) },
+    { value: P.F_X.INTEGRATION_UPDATE, label: v.intl.string(v.t.HT7Sfg) },
+    { value: P.F_X.INTEGRATION_DELETE, label: v.intl.string(v.t["+kJ09q"]) },
+    { value: P.F_X.STICKER_CREATE, label: v.intl.string(v.t["3DzNjU"]) },
+    { value: P.F_X.STICKER_UPDATE, label: v.intl.string(v.t.tdhW5b) },
+    { value: P.F_X.STICKER_DELETE, label: v.intl.string(v.t["+ZhGOk"]) },
+    { value: P.F_X.STAGE_INSTANCE_CREATE, label: v.intl.string(v.t.sPbjA6) },
+    { value: P.F_X.STAGE_INSTANCE_UPDATE, label: v.intl.string(v.t.cW9LfJ) },
+    { value: P.F_X.STAGE_INSTANCE_DELETE, label: v.intl.string(v.t["U1r+yD"]) },
+    { value: P.F_X.GUILD_SCHEDULED_EVENT_CREATE, label: v.intl.string(v.t.H81Zyy) },
+    { value: P.F_X.GUILD_SCHEDULED_EVENT_UPDATE, label: v.intl.string(v.t["FM69l+"]) },
+    { value: P.F_X.GUILD_SCHEDULED_EVENT_DELETE, label: v.intl.string(v.t.Rq28Bh) },
+    { value: P.F_X.APPLICATION_COMMAND_PERMISSION_UPDATE, label: v.intl.string(v.t.iPdFOt) },
+    { value: P.F_X.AUTO_MODERATION_BLOCK_MESSAGE, label: v.intl.string(v.t.gNq5z6) },
+    { value: P.F_X.AUTO_MODERATION_RULE_CREATE, label: v.intl.string((0, I.dU)(v.t.f72Zqb, X.default.SrKhaY)) },
+    { value: P.F_X.AUTO_MODERATION_RULE_UPDATE, label: v.intl.string(v.t.XeqIiv) },
+    { value: P.F_X.AUTO_MODERATION_RULE_DELETE, label: v.intl.string(v.t.syAApU) },
+    { value: P.F_X.GUILD_HOME_FEATURE_ITEM, label: v.intl.string(v.t.lhG5KN) },
+    { value: P.F_X.GUILD_HOME_REMOVE_ITEM, label: v.intl.string(v.t.lRPRwS) },
+    { value: P.F_X.SOUNDBOARD_SOUND_CREATE, label: v.intl.string(v.t.yoRi5r) },
+    { value: P.F_X.SOUNDBOARD_SOUND_UPDATE, label: v.intl.string(v.t.uKlG0Z) },
+    { value: P.F_X.SOUNDBOARD_SOUND_DELETE, label: v.intl.string(v.t.gq0iCT) },
+    { value: P.F_X.VOICE_CHANNEL_STATUS_CREATE, label: v.intl.string(v.t.rGr0YM) },
+    { value: P.F_X.VOICE_CHANNEL_STATUS_DELETE, label: v.intl.string(v.t.V9PEQ4) },
 ];
-function K(e, t) {
+function J(e, t) {
     return null != t.changes ? t.changes.find((t) => t.key === e) : null;
 }
-function z(e, t) {
+function Q(e, t) {
     return null != t.changes ? t.changes.filter((t) => t.key === e) : [];
 }
-function J(e) {
-    let t = Y().find((t) => t.value === e.action);
-    return null != K(k.gGk.COMMUNICATION_DISABLED_UNTIL, e) ? y.intl.string(y.t.z3wbj8) : (t?.label ?? null);
-}
-let Q = {
-    [d.pJ.SECONDS]: (e) => y.intl.formatToPlainString(y.t.geSp4K, { seconds: e }),
-    [d.pJ.MINUTES]: (e) => y.intl.formatToPlainString(y.t.iXLF9W, { minutes: e }),
-    [d.pJ.HOURS]: (e) => y.intl.formatToPlainString(y.t.xCjYxK, { hours: e }),
-    [d.pJ.DAYS]: (e) => y.intl.formatToPlainString(y.t["k2UNz+"], { days: e }),
-};
 function q(e) {
-    let t = K(k.gGk.COMMUNICATION_DISABLED_UNTIL, e),
-        n = z(k.gGk.ROLES_ADD, e).length > 0,
-        l = z(k.gGk.ROLES_REMOVE, e).length > 0;
+    let t = z().find((t) => t.value === e.action);
+    return null != J(P.gGk.COMMUNICATION_DISABLED_UNTIL, e) ? v.intl.string(v.t.z3wbj8) : (t?.label ?? null);
+}
+let Z = {
+    [d.pJ.SECONDS]: (e) => v.intl.formatToPlainString(v.t.geSp4K, { seconds: e }),
+    [d.pJ.MINUTES]: (e) => v.intl.formatToPlainString(v.t.iXLF9W, { minutes: e }),
+    [d.pJ.HOURS]: (e) => v.intl.formatToPlainString(v.t.xCjYxK, { hours: e }),
+    [d.pJ.DAYS]: (e) => v.intl.formatToPlainString(v.t["k2UNz+"], { days: e }),
+};
+function $(e) {
+    let t = J(P.gGk.COMMUNICATION_DISABLED_UNTIL, e),
+        n = Q(P.gGk.ROLES_ADD, e).length > 0,
+        l = Q(P.gGk.ROLES_REMOVE, e).length > 0;
     if (null != t) {
         if (t?.newValue != null) {
-            let n = new Date(t?.newValue).getTime() - f.default.extractTimestamp(e.id),
+            let n = new Date(t?.newValue).getTime() - x.default.extractTimestamp(e.id),
                 l = Math.round(n / 1e3 / 60),
-                r = (0, d.$l)(l, X);
+                r = (0, d.$l)(l, V);
             if (null == r.unit || null == r.time) return null;
-            if (r.unit in Q) {
+            if (r.unit in Z) {
                 let e = r.unit,
                     t = r.unit === d.pJ.SECONDS ? Math.round(n / 1e3) : r.time;
-                return Q[e](t);
+                return Z[e](t);
             }
-        } else if (t?.oldValue != null) return y.intl.string(y.t.MA1ltr);
-    } else if (n && l) return y.intl.string(y.t.RdMMew);
-    else if (n) return y.intl.string(y.t["4GQqs8"]);
-    else if (l) return y.intl.string(y.t["8mQ6x0"]);
+        } else if (t?.oldValue != null) return v.intl.string(v.t.MA1ltr);
+    } else if (n && l) return v.intl.string(v.t.RdMMew);
+    else if (n) return v.intl.string(v.t["4GQqs8"]);
+    else if (l) return v.intl.string(v.t["8mQ6x0"]);
     return null;
 }
-function Z(e) {
-    let t = z(k.gGk.ROLES_ADD, e),
-        n = z(k.gGk.ROLES_REMOVE, e),
+function ee(e) {
+    let t = Q(P.gGk.ROLES_ADD, e),
+        n = Q(P.gGk.ROLES_REMOVE, e),
         l = t
             ?.map((e) => {
                 let { newValue: t } = e;
@@ -508,14 +510,14 @@ function Z(e) {
             })
             .join(", ");
     return t.length > 0 && n.length > 0
-        ? y.intl.formatToPlainString(y.t.tZw1EW, { roleNamesAdded: l, roleNamesRemoved: r })
+        ? v.intl.formatToPlainString(v.t.tZw1EW, { roleNamesAdded: l, roleNamesRemoved: r })
         : t.length > 0
-          ? y.intl.formatToPlainString(y.t["/mTqt5"], { roleNames: l })
+          ? v.intl.formatToPlainString(v.t["/mTqt5"], { roleNames: l })
           : n.length > 0
-            ? y.intl.formatToPlainString(y.t.Wk4pAJ, { roleNames: r })
+            ? v.intl.formatToPlainString(v.t.Wk4pAJ, { roleNames: r })
             : null;
 }
-function $(e, t) {
+function et(e, t) {
     let { unique_count: n, unique_overflow: l, member: r } = e.options,
         a = null != n ? Number(n) : null;
     return null == a || Number.isNaN(a) || a < 1
@@ -526,495 +528,495 @@ function $(e, t) {
             ? t.named
             : t.users;
 }
-function ee(e) {
+function en(e) {
     switch (e.action) {
-        case k.F_X.GUILD_UPDATE:
-            return y.t.LjZO31;
-        case k.F_X.CHANNEL_CREATE:
-            let t = null != e.changes ? e.changes.find((e) => e.key === k.gGk.TYPE) : null;
+        case P.F_X.GUILD_UPDATE:
+            return v.t.LjZO31;
+        case P.F_X.CHANNEL_CREATE:
+            let t = null != e.changes ? e.changes.find((e) => e.key === P.gGk.TYPE) : null;
             if (null == t) throw Error("[AuditLog] Could not find type change for channel create");
             switch (t.newValue) {
-                case k.rbe.GUILD_STAGE_VOICE:
-                    return y.t["OKp4+o"];
-                case k.rbe.GUILD_VOICE:
-                    return y.t.NPOy4G;
-                case k.rbe.GUILD_CATEGORY:
-                    return y.t.T3KIjz;
-                case k.rbe.GUILD_FORUM:
-                    return y.t.VvNgHX;
-                case k.rbe.GUILD_MEDIA:
-                    return y.t["4NWSxa"];
-                case k.rbe.GUILD_ANNOUNCEMENT:
-                    return y.t.eYP6UV;
+                case P.rbe.GUILD_STAGE_VOICE:
+                    return v.t["OKp4+o"];
+                case P.rbe.GUILD_VOICE:
+                    return v.t.NPOy4G;
+                case P.rbe.GUILD_CATEGORY:
+                    return v.t.T3KIjz;
+                case P.rbe.GUILD_FORUM:
+                    return v.t.VvNgHX;
+                case P.rbe.GUILD_MEDIA:
+                    return v.t["4NWSxa"];
+                case P.rbe.GUILD_ANNOUNCEMENT:
+                    return v.t.eYP6UV;
                 default:
-                    return y.t.wrYNG2;
+                    return v.t.wrYNG2;
             }
-        case k.F_X.CHANNEL_UPDATE:
-            return y.t.nTYk6B;
-        case k.F_X.CHANNEL_DELETE:
-            return y.t.ynfvkm;
-        case k.F_X.CHANNEL_OVERWRITE_CREATE:
-            return y.t.l5Cu1a;
-        case k.F_X.CHANNEL_OVERWRITE_UPDATE:
-            return y.t.uhtbNU;
-        case k.F_X.CHANNEL_OVERWRITE_DELETE:
-            return y.t["HASt/3"];
-        case k.F_X.CHANNEL_POSITION_UPDATE:
-            return y.t.d3aX5b;
-        case k.F_X.MEMBER_KICK:
-            return y.t.B5hDZX;
-        case k.F_X.MEMBER_PRUNE:
-            return y.t.qKOZTP;
-        case k.F_X.MEMBER_BAN_ADD:
-            return y.t["XklUm/"];
-        case k.F_X.MEMBER_BAN_REMOVE:
-            return y.t.o3Y6HD;
-        case k.F_X.MEMBER_UPDATE:
-            return y.t.pznhLN;
-        case k.F_X.MEMBER_ROLE_UPDATE:
-            return y.t.Vngfia;
-        case k.F_X.MEMBER_MOVE:
-            return $(e, { legacy: y.t.Yt6NkU, named: y.t.VW2XVd, users: y.t.hEqea3, usersOverflow: y.t.qXazAb });
-        case k.F_X.MEMBER_DISCONNECT:
-            return $(e, { legacy: y.t.K4eCZw, named: y.t.tTwGD8, users: y.t.lODaeu, usersOverflow: y.t.xuGjhY });
-        case k.F_X.BOT_ADD:
-            return y.t.fWvX0G;
-        case k.F_X.ROLE_CREATE:
-            return y.t.UTLTx6;
-        case k.F_X.ROLE_UPDATE:
-            return y.t.NRbN18;
-        case k.F_X.ROLE_DELETE:
-            return y.t["4s63tb"];
-        case k.F_X.ROLE_POSITION_UPDATE:
-            return y.t.jZeaoW;
-        case k.F_X.INVITE_CREATE:
-            return y.t.YHOXWy;
-        case k.F_X.INVITE_UPDATE:
-            return y.t.ja3kGS;
-        case k.F_X.INVITE_DELETE:
-            return y.t["3n/iWk"];
-        case k.F_X.WEBHOOK_CREATE:
-            return y.t.MhYhil;
-        case k.F_X.WEBHOOK_UPDATE:
-            return y.t["6GTlWB"];
-        case k.F_X.WEBHOOK_DELETE:
-            return y.t.in0VjZ;
-        case k.F_X.EMOJI_CREATE:
-            return y.t["7vekRO"];
-        case k.F_X.EMOJI_UPDATE:
-            return y.t.IsCKfh;
-        case k.F_X.EMOJI_DELETE:
-            return y.t.JnUaVG;
-        case k.F_X.STICKER_CREATE:
-            return y.t.DRZifq;
-        case k.F_X.STICKER_UPDATE:
-            return y.t.bhujGc;
-        case k.F_X.STICKER_DELETE:
-            return y.t.rGEP9U;
-        case k.F_X.MESSAGE_DELETE:
-            return y.t["HPkD+M"];
-        case k.F_X.MESSAGE_BULK_DELETE:
-            return y.t["3RIvLE"];
-        case k.F_X.MESSAGE_PIN:
-            return y.t.Yna7E7;
-        case k.F_X.MESSAGE_UNPIN:
-            return y.t.NCxXUW;
-        case k.F_X.INTEGRATION_CREATE:
-            return y.t.HYvCb3;
-        case k.F_X.INTEGRATION_UPDATE:
-            return y.t.ibCCOS;
-        case k.F_X.INTEGRATION_DELETE:
-            return y.t["8zScWY"];
-        case k.F_X.STAGE_INSTANCE_CREATE:
-            return y.t["n7x/DF"];
-        case k.F_X.STAGE_INSTANCE_UPDATE:
-            return y.t["0hQYU4"];
-        case k.F_X.STAGE_INSTANCE_DELETE:
-            if (null != e.userId) return y.t["Oi/in9"];
-            return y.t["7ZIFm9"];
-        case k.F_X.GUILD_SCHEDULED_EVENT_CREATE:
-            return y.t.S7k52p;
-        case k.F_X.GUILD_SCHEDULED_EVENT_UPDATE:
-            return y.t.ebTK11;
-        case k.F_X.GUILD_SCHEDULED_EVENT_DELETE:
-            return y.t["/ARPKQ"];
-        case k.F_X.GUILD_SCHEDULED_EVENT_EXCEPTION_CREATE:
-        case k.F_X.GUILD_SCHEDULED_EVENT_EXCEPTION_UPDATE:
-            return y.t["8qCI36"];
-        case k.F_X.GUILD_SCHEDULED_EVENT_EXCEPTION_DELETE:
-            return y.t.zYb2da;
-        case k.F_X.THREAD_CREATE:
-            let n = null != e.changes ? e.changes.find((e) => e.key === k.gGk.TYPE) : null;
+        case P.F_X.CHANNEL_UPDATE:
+            return v.t.nTYk6B;
+        case P.F_X.CHANNEL_DELETE:
+            return v.t.ynfvkm;
+        case P.F_X.CHANNEL_OVERWRITE_CREATE:
+            return v.t.l5Cu1a;
+        case P.F_X.CHANNEL_OVERWRITE_UPDATE:
+            return v.t.uhtbNU;
+        case P.F_X.CHANNEL_OVERWRITE_DELETE:
+            return v.t["HASt/3"];
+        case P.F_X.CHANNEL_POSITION_UPDATE:
+            return v.t.d3aX5b;
+        case P.F_X.MEMBER_KICK:
+            return v.t.B5hDZX;
+        case P.F_X.MEMBER_PRUNE:
+            return v.t.qKOZTP;
+        case P.F_X.MEMBER_BAN_ADD:
+            return v.t["XklUm/"];
+        case P.F_X.MEMBER_BAN_REMOVE:
+            return v.t.o3Y6HD;
+        case P.F_X.MEMBER_UPDATE:
+            return v.t.pznhLN;
+        case P.F_X.MEMBER_ROLE_UPDATE:
+            return v.t.Vngfia;
+        case P.F_X.MEMBER_MOVE:
+            return et(e, { legacy: v.t.Yt6NkU, named: v.t.VW2XVd, users: v.t.hEqea3, usersOverflow: v.t.qXazAb });
+        case P.F_X.MEMBER_DISCONNECT:
+            return et(e, { legacy: v.t.K4eCZw, named: v.t.tTwGD8, users: v.t.lODaeu, usersOverflow: v.t.xuGjhY });
+        case P.F_X.BOT_ADD:
+            return v.t.fWvX0G;
+        case P.F_X.ROLE_CREATE:
+            return v.t.UTLTx6;
+        case P.F_X.ROLE_UPDATE:
+            return v.t.NRbN18;
+        case P.F_X.ROLE_DELETE:
+            return v.t["4s63tb"];
+        case P.F_X.ROLE_POSITION_UPDATE:
+            return v.t.jZeaoW;
+        case P.F_X.INVITE_CREATE:
+            return v.t.YHOXWy;
+        case P.F_X.INVITE_UPDATE:
+            return v.t.ja3kGS;
+        case P.F_X.INVITE_DELETE:
+            return v.t["3n/iWk"];
+        case P.F_X.WEBHOOK_CREATE:
+            return v.t.MhYhil;
+        case P.F_X.WEBHOOK_UPDATE:
+            return v.t["6GTlWB"];
+        case P.F_X.WEBHOOK_DELETE:
+            return v.t.in0VjZ;
+        case P.F_X.EMOJI_CREATE:
+            return v.t["7vekRO"];
+        case P.F_X.EMOJI_UPDATE:
+            return v.t.IsCKfh;
+        case P.F_X.EMOJI_DELETE:
+            return v.t.JnUaVG;
+        case P.F_X.STICKER_CREATE:
+            return v.t.DRZifq;
+        case P.F_X.STICKER_UPDATE:
+            return v.t.bhujGc;
+        case P.F_X.STICKER_DELETE:
+            return v.t.rGEP9U;
+        case P.F_X.MESSAGE_DELETE:
+            return v.t["HPkD+M"];
+        case P.F_X.MESSAGE_BULK_DELETE:
+            return v.t["3RIvLE"];
+        case P.F_X.MESSAGE_PIN:
+            return v.t.Yna7E7;
+        case P.F_X.MESSAGE_UNPIN:
+            return v.t.NCxXUW;
+        case P.F_X.INTEGRATION_CREATE:
+            return v.t.HYvCb3;
+        case P.F_X.INTEGRATION_UPDATE:
+            return v.t.ibCCOS;
+        case P.F_X.INTEGRATION_DELETE:
+            return v.t["8zScWY"];
+        case P.F_X.STAGE_INSTANCE_CREATE:
+            return v.t["n7x/DF"];
+        case P.F_X.STAGE_INSTANCE_UPDATE:
+            return v.t["0hQYU4"];
+        case P.F_X.STAGE_INSTANCE_DELETE:
+            if (null != e.userId) return v.t["Oi/in9"];
+            return v.t["7ZIFm9"];
+        case P.F_X.GUILD_SCHEDULED_EVENT_CREATE:
+            return v.t.S7k52p;
+        case P.F_X.GUILD_SCHEDULED_EVENT_UPDATE:
+            return v.t.ebTK11;
+        case P.F_X.GUILD_SCHEDULED_EVENT_DELETE:
+            return v.t["/ARPKQ"];
+        case P.F_X.GUILD_SCHEDULED_EVENT_EXCEPTION_CREATE:
+        case P.F_X.GUILD_SCHEDULED_EVENT_EXCEPTION_UPDATE:
+            return v.t["8qCI36"];
+        case P.F_X.GUILD_SCHEDULED_EVENT_EXCEPTION_DELETE:
+            return v.t.zYb2da;
+        case P.F_X.THREAD_CREATE:
+            let n = null != e.changes ? e.changes.find((e) => e.key === P.gGk.TYPE) : null;
             if (null == n) throw Error("[AuditLog] Could not find type change for thread create");
             switch (n.newValue) {
-                case k.rbe.PRIVATE_THREAD:
-                    return y.t.Br0y5w;
-                case k.rbe.ANNOUNCEMENT_THREAD:
-                    return y.t["6uaMmO"];
+                case P.rbe.PRIVATE_THREAD:
+                    return v.t.Br0y5w;
+                case P.rbe.ANNOUNCEMENT_THREAD:
+                    return v.t["6uaMmO"];
                 default:
-                    return y.t["2cxQ7G"];
+                    return v.t["2cxQ7G"];
             }
-        case k.F_X.THREAD_UPDATE:
-            return y.t.PSsy4t;
-        case k.F_X.THREAD_DELETE:
-            return y.t.s3Khn8;
-        case k.F_X.APPLICATION_COMMAND_PERMISSION_UPDATE:
-            return y.t.uzCqBm;
-        case k.F_X.AUTO_MODERATION_BLOCK_MESSAGE:
-            return y.t.NqWv2K;
-        case k.F_X.AUTO_MODERATION_FLAG_TO_CHANNEL:
-            if (e.options?.auto_moderation_rule_trigger_type === F.uh.USER_PROFILE.toString()) return y.t.YQsjej;
-            return y.t.SD0PwJ;
-        case k.F_X.AUTO_MODERATION_USER_COMMUNICATION_DISABLED:
-            return y.t.Vk4TwX;
-        case k.F_X.AUTO_MODERATION_QUARANTINE_USER:
-            return y.t["/W5u5o"];
-        case k.F_X.CREATOR_MONETIZATION_REQUEST_CREATED:
-            return y.t.ONvWyr;
-        case k.F_X.CREATOR_MONETIZATION_TERMS_ACCEPTED:
-            return y.t["ryGLk+"];
-        case k.F_X.AUTO_MODERATION_RULE_CREATE:
-            return y.t["NKljj+"];
-        case k.F_X.AUTO_MODERATION_RULE_UPDATE:
-            return y.t["3wEA9u"];
-        case k.F_X.AUTO_MODERATION_RULE_DELETE:
-            return y.t.umua3n;
-        case k.F_X.ONBOARDING_PROMPT_CREATE:
-            return y.t["/8A1g2"];
-        case k.F_X.ONBOARDING_PROMPT_UPDATE:
-            return y.t.ArIrWI;
-        case k.F_X.ONBOARDING_PROMPT_DELETE:
-            return y.t.IuBTao;
-        case k.F_X.ONBOARDING_CREATE:
-            return y.t["wDaq3/"];
-        case k.F_X.ONBOARDING_UPDATE:
-            return y.t["yONu/l"];
-        case k.F_X.HOME_SETTINGS_CREATE:
-            return y.t.dSdCjG;
-        case k.F_X.HOME_SETTINGS_UPDATE:
-            return y.t.XHE8qv;
-        case k.F_X.GUILD_HOME_FEATURE_ITEM:
-            let l = null != e.changes ? e.changes.find((e) => e.key === k.gGk.ENTITY_TYPE) : null;
-            if (null == l) return y.t["UZ+U3A"];
+        case P.F_X.THREAD_UPDATE:
+            return v.t.PSsy4t;
+        case P.F_X.THREAD_DELETE:
+            return v.t.s3Khn8;
+        case P.F_X.APPLICATION_COMMAND_PERMISSION_UPDATE:
+            return v.t.uzCqBm;
+        case P.F_X.AUTO_MODERATION_BLOCK_MESSAGE:
+            return v.t.NqWv2K;
+        case P.F_X.AUTO_MODERATION_FLAG_TO_CHANNEL:
+            if (e.options?.auto_moderation_rule_trigger_type === b.uh.USER_PROFILE.toString()) return v.t.YQsjej;
+            return v.t.SD0PwJ;
+        case P.F_X.AUTO_MODERATION_USER_COMMUNICATION_DISABLED:
+            return v.t.Vk4TwX;
+        case P.F_X.AUTO_MODERATION_QUARANTINE_USER:
+            return v.t["/W5u5o"];
+        case P.F_X.CREATOR_MONETIZATION_REQUEST_CREATED:
+            return v.t.ONvWyr;
+        case P.F_X.CREATOR_MONETIZATION_TERMS_ACCEPTED:
+            return v.t["ryGLk+"];
+        case P.F_X.AUTO_MODERATION_RULE_CREATE:
+            return v.t["NKljj+"];
+        case P.F_X.AUTO_MODERATION_RULE_UPDATE:
+            return v.t["3wEA9u"];
+        case P.F_X.AUTO_MODERATION_RULE_DELETE:
+            return v.t.umua3n;
+        case P.F_X.ONBOARDING_PROMPT_CREATE:
+            return v.t["/8A1g2"];
+        case P.F_X.ONBOARDING_PROMPT_UPDATE:
+            return v.t.ArIrWI;
+        case P.F_X.ONBOARDING_PROMPT_DELETE:
+            return v.t.IuBTao;
+        case P.F_X.ONBOARDING_CREATE:
+            return v.t["wDaq3/"];
+        case P.F_X.ONBOARDING_UPDATE:
+            return v.t["yONu/l"];
+        case P.F_X.HOME_SETTINGS_CREATE:
+            return v.t.dSdCjG;
+        case P.F_X.HOME_SETTINGS_UPDATE:
+            return v.t.XHE8qv;
+        case P.F_X.GUILD_HOME_FEATURE_ITEM:
+            let l = null != e.changes ? e.changes.find((e) => e.key === P.gGk.ENTITY_TYPE) : null;
+            if (null == l) return v.t["UZ+U3A"];
             switch (l.newValue) {
                 case E.MESSAGE:
-                    return y.t["PyEa+J"];
+                    return v.t["PyEa+J"];
                 case E.FORUM_POST:
-                    return y.t.hCuAb1;
+                    return v.t.hCuAb1;
                 default:
-                    return y.t["UZ+U3A"];
+                    return v.t["UZ+U3A"];
             }
-        case k.F_X.GUILD_HOME_REMOVE_ITEM:
-            return y.t.kPReun;
-        case k.F_X.SOUNDBOARD_SOUND_CREATE:
-            return y.t["0PD83V"];
-        case k.F_X.SOUNDBOARD_SOUND_UPDATE:
-            return y.t.CM8n1w;
-        case k.F_X.SOUNDBOARD_SOUND_DELETE:
-            return y.t["kVz4/0"];
-        case k.F_X.VOICE_CHANNEL_STATUS_CREATE:
-            return y.t.MWjnU7;
-        case k.F_X.VOICE_CHANNEL_STATUS_DELETE:
-            return y.t.aS8Krq;
-        case k.F_X.GUILD_MEMBER_VERIFICATION_UPDATE:
-            return y.t["NUKUb+"];
-        case k.F_X.GUILD_PROFILE_UPDATE:
-            return y.t.Ed6hF1;
-        case k.F_X.GUILD_MIGRATE_PIN_PERMISSION:
-            return y.t["3Ne7MA"];
-        case k.F_X.GUILD_MIGRATE_BYPASS_SLOWMODE_PERMISSION:
-            return y.t["naflH+"];
+        case P.F_X.GUILD_HOME_REMOVE_ITEM:
+            return v.t.kPReun;
+        case P.F_X.SOUNDBOARD_SOUND_CREATE:
+            return v.t["0PD83V"];
+        case P.F_X.SOUNDBOARD_SOUND_UPDATE:
+            return v.t.CM8n1w;
+        case P.F_X.SOUNDBOARD_SOUND_DELETE:
+            return v.t["kVz4/0"];
+        case P.F_X.VOICE_CHANNEL_STATUS_CREATE:
+            return v.t.MWjnU7;
+        case P.F_X.VOICE_CHANNEL_STATUS_DELETE:
+            return v.t.aS8Krq;
+        case P.F_X.GUILD_MEMBER_VERIFICATION_UPDATE:
+            return v.t["NUKUb+"];
+        case P.F_X.GUILD_PROFILE_UPDATE:
+            return v.t.Ed6hF1;
+        case P.F_X.GUILD_MIGRATE_PIN_PERMISSION:
+            return v.t["3Ne7MA"];
+        case P.F_X.GUILD_MIGRATE_BYPASS_SLOWMODE_PERMISSION:
+            return v.t["naflH+"];
         default:
             return null;
     }
 }
-function et(e) {
+function el(e) {
     switch (e) {
-        case P.lx.GUILD_FEED_REMOVED:
-            return y.intl.string(y.t["5G8ZD4"]);
-        case P.lx.ACTIVE_CHANNELS_REMOVED:
-            return y.intl.string(y.t["4YLtzC"]);
-        case P.lx.PINNED:
-            return y.intl.string(y.t["1QLRYb"]);
+        case F.lx.GUILD_FEED_REMOVED:
+            return v.intl.string(v.t["5G8ZD4"]);
+        case F.lx.ACTIVE_CHANNELS_REMOVED:
+            return v.intl.string(v.t["4YLtzC"]);
+        case F.lx.PINNED:
+            return v.intl.string(v.t["1QLRYb"]);
     }
     return null;
 }
-function en(e) {
+function er(e) {
     switch (e) {
-        case P.lx.GUILD_FEED_REMOVED:
-            return y.intl.string(y.t.S5kuWQ);
-        case P.lx.ACTIVE_CHANNELS_REMOVED:
-            return y.intl.string(y.t["8qpgcz"]);
-        case P.lx.PINNED:
-            return y.intl.string(y.t.CMweGA);
+        case F.lx.GUILD_FEED_REMOVED:
+            return v.intl.string(v.t.S5kuWQ);
+        case F.lx.ACTIVE_CHANNELS_REMOVED:
+            return v.intl.string(v.t["8qpgcz"]);
+        case F.lx.PINNED:
+            return v.intl.string(v.t.CMweGA);
     }
     return null;
 }
-function el(e, t) {
-    switch (e) {
-        case k.xBc.CREATE_INSTANT_INVITE:
-            return y.intl.string(y.t.zJrgTG);
-        case k.xBc.KICK_MEMBERS:
-            return y.intl.string(y.t.pBNv6i);
-        case k.xBc.BAN_MEMBERS:
-            return y.intl.string(y.t.oTBA7N);
-        case k.xBc.ADMINISTRATOR:
-            return y.intl.string(y.t.PGvZqX);
-        case k.xBc.MANAGE_CHANNELS:
-            if (t.targetType === k.GaG.CHANNEL || t.targetType === k.GaG.CHANNEL_OVERWRITE)
-                return y.intl.string(y.t.nAw15L);
-            return y.intl.string(y.t["9qLtWs"]);
-        case k.xBc.MANAGE_GUILD:
-            return y.intl.string(y.t.QZRcfO);
-        case k.xBc.VIEW_GUILD_ANALYTICS:
-            return y.intl.string(y.t["rQJBE/"]);
-        case k.xBc.VIEW_CREATOR_MONETIZATION_ANALYTICS:
-            return y.intl.string(y.t["0lTLTv"]);
-        case k.xBc.CHANGE_NICKNAME:
-            return y.intl.string(y.t.dilOF6);
-        case k.xBc.MANAGE_NICKNAMES:
-            return y.intl.string(y.t["t+Ct5x"]);
-        case k.xBc.MANAGE_ROLES:
-            return y.intl.string(y.t["C8d+oG"]);
-        case k.xBc.MANAGE_WEBHOOKS:
-            return y.intl.string(y.t["/ADKmM"]);
-        case k.xBc.CREATE_GUILD_EXPRESSIONS:
-            return y.intl.string(y.t.HarVuP);
-        case k.xBc.MANAGE_GUILD_EXPRESSIONS:
-            return y.intl.string(y.t.bbuXIn);
-        case k.xBc.VIEW_AUDIT_LOG:
-            return y.intl.string(y.t.fZgLpA);
-        case k.xBc.VIEW_CHANNEL:
-            if (t.targetType === k.GaG.CHANNEL || t.targetType === k.GaG.CHANNEL_OVERWRITE)
-                return y.intl.string(y.t["W/A4Qp"]);
-            return y.intl.string(y.t.uV83yi);
-        case k.xBc.SEND_MESSAGES:
-            return y.intl.string(y.t.T32rkC);
-        case k.xBc.SEND_TTS_MESSAGES:
-            return y.intl.string(y.t.Mg7bku);
-        case k.xBc.USE_APPLICATION_COMMANDS:
-            return y.intl.string(y.t.shbR1a);
-        case k.xBc.MANAGE_MESSAGES:
-            return y.intl.string(y.t["6lU9xM"]);
-        case k.xBc.EMBED_LINKS:
-            return y.intl.string(y.t["969dEL"]);
-        case k.xBc.ATTACH_FILES:
-            return y.intl.string(y.t["3AS4UM"]);
-        case k.xBc.READ_MESSAGE_HISTORY:
-            return y.intl.string(y.t.l9ufaR);
-        case k.xBc.MENTION_EVERYONE:
-            return y.intl.string(y.t.Y78KGC);
-        case k.xBc.USE_EXTERNAL_EMOJIS:
-            return y.intl.string(y.t.BpBGZU);
-        case k.xBc.USE_EXTERNAL_STICKERS:
-            return y.intl.string(y.t["UeRs+b"]);
-        case k.xBc.ADD_REACTIONS:
-            return y.intl.string(y.t.yEoJAr);
-        case k.xBc.CONNECT:
-            return y.intl.string(y.t.S0W8Z5);
-        case k.xBc.SPEAK:
-            return y.intl.string(y.t["8w1tIR"]);
-        case k.xBc.MUTE_MEMBERS:
-            return y.intl.string(y.t["8EI30/"]);
-        case k.xBc.DEAFEN_MEMBERS:
-            return y.intl.string(y.t["9L47Fr"]);
-        case k.xBc.MOVE_MEMBERS:
-            return y.intl.string(y.t.YtjJPQ);
-        case k.xBc.USE_VAD:
-            return y.intl.string(y.t["08zAV7"]);
-        case k.xBc.PRIORITY_SPEAKER:
-            return y.intl.string(y.t.BVK71i);
-        case k.xBc.STREAM:
-            return y.intl.string(y.t.FlNoSV);
-        case k.xBc.USE_SOUNDBOARD:
-            return y.intl.string(y.t.Bco7NG);
-        case k.xBc.USE_EXTERNAL_SOUNDS:
-            return y.intl.string(y.t.pwaVJ6);
-        case k.xBc.REQUEST_TO_SPEAK:
-            return y.intl.string(y.t["5kicT2"]);
-        case k.xBc.USE_EMBEDDED_ACTIVITIES:
-            return y.intl.string(y.t.rLSGeh);
-        case k.xBc.CREATE_EVENTS:
-            return y.intl.string(y.t.qyjZua);
-        case k.xBc.MANAGE_EVENTS:
-            return y.intl.string(y.t.HIgA5a);
-        case k.xBc.CREATE_PUBLIC_THREADS:
-            return y.intl.string(y.t["25rKnX"]);
-        case k.xBc.CREATE_PRIVATE_THREADS:
-            return y.intl.string(y.t.QwbTSa);
-        case k.xBc.SEND_MESSAGES_IN_THREADS:
-            return y.intl.string(y.t.fTE74g);
-        case k.xBc.MANAGE_THREADS:
-            return y.intl.string(y.t.kEqgr7);
-        case k.xBc.MODERATE_MEMBERS:
-            return y.intl.string(y.t["+RL6pz"]);
-        case k.xBc.SET_VOICE_CHANNEL_STATUS:
-            return y.intl.string(y.t.VBwkUf);
-        case k.xBc.SEND_POLLS:
-            return y.intl.string(y.t.UMQ7Ww);
-        case k.xBc.SEND_VOICE_MESSAGES:
-            return y.intl.string(y.t.WlWSBT);
-        case k.xBc.USE_EXTERNAL_APPS:
-            return y.intl.string(y.t.TtA5rK);
-        case k.xBc.PIN_MESSAGES:
-            return y.intl.string(y.t.Y5BI39);
-        case k.xBc.BYPASS_SLOWMODE:
-            return y.intl.string(y.t.kqcjeV);
-        case k.xBc.MANAGE_OFFICIAL_MESSAGES:
-            return y.intl.string(y.t.Aj9ruN);
-    }
-    return null;
-}
-let er = [
-    k.F_X.MEMBER_PRUNE,
-    k.F_X.MEMBER_DISCONNECT,
-    k.F_X.MEMBER_MOVE,
-    k.F_X.CHANNEL_POSITION_UPDATE,
-    k.F_X.ROLE_POSITION_UPDATE,
-    k.F_X.CREATOR_MONETIZATION_REQUEST_CREATED,
-    k.F_X.CREATOR_MONETIZATION_TERMS_ACCEPTED,
-];
 function ea(e, t) {
+    switch (e) {
+        case P.xBc.CREATE_INSTANT_INVITE:
+            return v.intl.string(v.t.zJrgTG);
+        case P.xBc.KICK_MEMBERS:
+            return v.intl.string(v.t.pBNv6i);
+        case P.xBc.BAN_MEMBERS:
+            return v.intl.string(v.t.oTBA7N);
+        case P.xBc.ADMINISTRATOR:
+            return v.intl.string(v.t.PGvZqX);
+        case P.xBc.MANAGE_CHANNELS:
+            if (t.targetType === P.GaG.CHANNEL || t.targetType === P.GaG.CHANNEL_OVERWRITE)
+                return v.intl.string(v.t.nAw15L);
+            return v.intl.string(v.t["9qLtWs"]);
+        case P.xBc.MANAGE_GUILD:
+            return v.intl.string(v.t.QZRcfO);
+        case P.xBc.VIEW_GUILD_ANALYTICS:
+            return v.intl.string(v.t["rQJBE/"]);
+        case P.xBc.VIEW_CREATOR_MONETIZATION_ANALYTICS:
+            return v.intl.string(v.t["0lTLTv"]);
+        case P.xBc.CHANGE_NICKNAME:
+            return v.intl.string(v.t.dilOF6);
+        case P.xBc.MANAGE_NICKNAMES:
+            return v.intl.string(v.t["t+Ct5x"]);
+        case P.xBc.MANAGE_ROLES:
+            return v.intl.string(v.t["C8d+oG"]);
+        case P.xBc.MANAGE_WEBHOOKS:
+            return v.intl.string(v.t["/ADKmM"]);
+        case P.xBc.CREATE_GUILD_EXPRESSIONS:
+            return v.intl.string(v.t.HarVuP);
+        case P.xBc.MANAGE_GUILD_EXPRESSIONS:
+            return v.intl.string(v.t.bbuXIn);
+        case P.xBc.VIEW_AUDIT_LOG:
+            return v.intl.string(v.t.fZgLpA);
+        case P.xBc.VIEW_CHANNEL:
+            if (t.targetType === P.GaG.CHANNEL || t.targetType === P.GaG.CHANNEL_OVERWRITE)
+                return v.intl.string(v.t["W/A4Qp"]);
+            return v.intl.string(v.t.uV83yi);
+        case P.xBc.SEND_MESSAGES:
+            return v.intl.string(v.t.T32rkC);
+        case P.xBc.SEND_TTS_MESSAGES:
+            return v.intl.string(v.t.Mg7bku);
+        case P.xBc.USE_APPLICATION_COMMANDS:
+            return v.intl.string(v.t.shbR1a);
+        case P.xBc.MANAGE_MESSAGES:
+            return v.intl.string(v.t["6lU9xM"]);
+        case P.xBc.EMBED_LINKS:
+            return v.intl.string(v.t["969dEL"]);
+        case P.xBc.ATTACH_FILES:
+            return v.intl.string(v.t["3AS4UM"]);
+        case P.xBc.READ_MESSAGE_HISTORY:
+            return v.intl.string(v.t.l9ufaR);
+        case P.xBc.MENTION_EVERYONE:
+            return v.intl.string(v.t.Y78KGC);
+        case P.xBc.USE_EXTERNAL_EMOJIS:
+            return v.intl.string(v.t.BpBGZU);
+        case P.xBc.USE_EXTERNAL_STICKERS:
+            return v.intl.string(v.t["UeRs+b"]);
+        case P.xBc.ADD_REACTIONS:
+            return v.intl.string(v.t.yEoJAr);
+        case P.xBc.CONNECT:
+            return v.intl.string(v.t.S0W8Z5);
+        case P.xBc.SPEAK:
+            return v.intl.string(v.t["8w1tIR"]);
+        case P.xBc.MUTE_MEMBERS:
+            return v.intl.string(v.t["8EI30/"]);
+        case P.xBc.DEAFEN_MEMBERS:
+            return v.intl.string(v.t["9L47Fr"]);
+        case P.xBc.MOVE_MEMBERS:
+            return v.intl.string(v.t.YtjJPQ);
+        case P.xBc.USE_VAD:
+            return v.intl.string(v.t["08zAV7"]);
+        case P.xBc.PRIORITY_SPEAKER:
+            return v.intl.string(v.t.BVK71i);
+        case P.xBc.STREAM:
+            return v.intl.string(v.t.FlNoSV);
+        case P.xBc.USE_SOUNDBOARD:
+            return v.intl.string(v.t.Bco7NG);
+        case P.xBc.USE_EXTERNAL_SOUNDS:
+            return v.intl.string(v.t.pwaVJ6);
+        case P.xBc.REQUEST_TO_SPEAK:
+            return v.intl.string(v.t["5kicT2"]);
+        case P.xBc.USE_EMBEDDED_ACTIVITIES:
+            return v.intl.string(v.t.rLSGeh);
+        case P.xBc.CREATE_EVENTS:
+            return v.intl.string(v.t.qyjZua);
+        case P.xBc.MANAGE_EVENTS:
+            return v.intl.string(v.t.HIgA5a);
+        case P.xBc.CREATE_PUBLIC_THREADS:
+            return v.intl.string(v.t["25rKnX"]);
+        case P.xBc.CREATE_PRIVATE_THREADS:
+            return v.intl.string(v.t.QwbTSa);
+        case P.xBc.SEND_MESSAGES_IN_THREADS:
+            return v.intl.string(v.t.fTE74g);
+        case P.xBc.MANAGE_THREADS:
+            return v.intl.string(v.t.kEqgr7);
+        case P.xBc.MODERATE_MEMBERS:
+            return v.intl.string(v.t["+RL6pz"]);
+        case P.xBc.SET_VOICE_CHANNEL_STATUS:
+            return v.intl.string(v.t.VBwkUf);
+        case P.xBc.SEND_POLLS:
+            return v.intl.string(v.t.UMQ7Ww);
+        case P.xBc.SEND_VOICE_MESSAGES:
+            return v.intl.string(v.t.WlWSBT);
+        case P.xBc.USE_EXTERNAL_APPS:
+            return v.intl.string(v.t.TtA5rK);
+        case P.xBc.PIN_MESSAGES:
+            return v.intl.string(v.t.Y5BI39);
+        case P.xBc.BYPASS_SLOWMODE:
+            return v.intl.string(v.t.kqcjeV);
+        case P.xBc.MANAGE_OFFICIAL_MESSAGES:
+            return v.intl.string(v.t.Aj9ruN);
+    }
+    return null;
+}
+let ei = [
+    P.F_X.MEMBER_PRUNE,
+    P.F_X.MEMBER_DISCONNECT,
+    P.F_X.MEMBER_MOVE,
+    P.F_X.CHANNEL_POSITION_UPDATE,
+    P.F_X.ROLE_POSITION_UPDATE,
+    P.F_X.CREATOR_MONETIZATION_REQUEST_CREATED,
+    P.F_X.CREATOR_MONETIZATION_TERMS_ACCEPTED,
+];
+function es(e, t) {
     let n = [];
     return (
         e.forEach((e) => {
             let l = (function (e, t) {
                     switch (e.targetType) {
-                        case k.GaG.GUILD:
-                        case k.GaG.GUILD_HOME:
-                        case k.GaG.GUILD_PROFILE:
+                        case P.GaG.GUILD:
+                        case P.GaG.GUILD_HOME:
+                        case P.GaG.GUILD_PROFILE:
                             return t;
-                        case k.GaG.CHANNEL:
-                        case k.GaG.CHANNEL_OVERWRITE:
-                            return ec(
+                        case P.GaG.CHANNEL:
+                        case P.GaG.CHANNEL_OVERWRITE:
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => R.A.getChannel(e),
-                                (e) => (0, g.m1)(e, C.default, h.A, !0),
+                                P.gGk.NAME,
+                                (e) => L.A.getChannel(e),
+                                (e) => (0, g.m1)(e, M.default, C.A, !0),
                             );
-                        case k.GaG.USER:
-                            return ec(
+                        case P.GaG.USER:
+                            return ed(
                                 e,
-                                k.gGk.NICK,
-                                (e) => C.default.getUser(e),
+                                P.gGk.NICK,
+                                (e) => M.default.getUser(e),
                                 (e) => e,
                             );
-                        case k.GaG.ROLE:
-                            return ec(
+                        case P.GaG.ROLE:
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => L.A.getRole(t.id, e),
+                                P.gGk.NAME,
+                                (e) => h.A.getRole(t.id, e),
                                 (e) => e.name,
                             );
-                        case k.GaG.ONBOARDING_PROMPT:
-                            let n = ec(
+                        case P.GaG.ONBOARDING_PROMPT:
+                            let n = ed(
                                 e,
-                                k.gGk.ID,
-                                (e) => G.A.getOnboardingPrompt(e),
+                                P.gGk.ID,
+                                (e) => O.A.getOnboardingPrompt(e),
                                 (e) => e.title,
                             );
-                            return null == n || "" === n ? y.intl.string(y.t.ZNQyiR) : n;
-                        case k.GaG.GUILD_ONBOARDING:
-                        case k.GaG.GUILD_MEMBER_VERIFICATION:
+                            return null == n || "" === n ? v.intl.string(v.t.ZNQyiR) : n;
+                        case P.GaG.GUILD_ONBOARDING:
+                        case P.GaG.GUILD_MEMBER_VERIFICATION:
                             return t;
-                        case k.GaG.INVITE:
-                            return ec(e, k.gGk.CODE, k.FXj);
-                        case k.GaG.INTEGRATION:
-                            return ec(
+                        case P.GaG.INVITE:
+                            return ed(e, P.gGk.CODE, P.FXj);
+                        case P.GaG.INTEGRATION:
+                            return ed(
                                 e,
-                                k.gGk.TYPE,
-                                (e) => p.A.integrations.find((t) => t.id === e),
+                                P.gGk.TYPE,
+                                (e) => k.A.integrations.find((t) => t.id === e),
                                 (e) => e.name,
                             );
-                        case k.GaG.WEBHOOK:
-                            return ec(
+                        case P.GaG.WEBHOOK:
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => p.A.webhooks.find((t) => t.id === e),
+                                P.gGk.NAME,
+                                (e) => k.A.webhooks.find((t) => t.id === e),
                                 (e) => e.name,
                             );
-                        case k.GaG.EMOJI:
-                            return ec(
+                        case P.GaG.EMOJI:
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => T.Ay.getGuildEmoji(t.id).find((t) => t.id === e),
+                                P.gGk.NAME,
+                                (e) => N.Ay.getGuildEmoji(t.id).find((t) => t.id === e),
                                 (e) => e.name,
                             );
-                        case k.GaG.STICKER:
-                            return ec(
+                        case P.GaG.STICKER:
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => m.A.getStickerById(e),
+                                P.gGk.NAME,
+                                (e) => D.A.getStickerById(e),
                                 (e) => e.name,
                             );
-                        case k.GaG.STAGE_INSTANCE:
-                            return ec(
+                        case P.GaG.STAGE_INSTANCE:
+                            return ed(
                                 e,
-                                k.gGk.TOPIC,
-                                (e) => Object.values(S.A.getStageInstancesByGuild(t.id))?.find((t) => t.id === e),
+                                P.gGk.TOPIC,
+                                (e) => Object.values(m.A.getStageInstancesByGuild(t.id))?.find((t) => t.id === e),
                                 (e) => e.topic,
                             );
-                        case k.GaG.GUILD_SCHEDULED_EVENT:
-                        case k.GaG.GUILD_SCHEDULED_EVENT_EXCEPTION:
-                            return ec(
+                        case P.GaG.GUILD_SCHEDULED_EVENT:
+                        case P.GaG.GUILD_SCHEDULED_EVENT_EXCEPTION:
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => p.A.guildScheduledEvents.find((t) => t.id === e),
+                                P.gGk.NAME,
+                                (e) => k.A.guildScheduledEvents.find((t) => t.id === e),
                                 (e) => e.name,
                             );
-                        case k.GaG.THREAD:
-                            return ec(
+                        case P.GaG.THREAD:
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => p.A.threads.find((t) => t.id === e),
+                                P.gGk.NAME,
+                                (e) => k.A.threads.find((t) => t.id === e),
                                 (e) => e.name,
                             );
-                        case k.GaG.APPLICATION_COMMAND:
+                        case P.GaG.APPLICATION_COMMAND:
                             if (e.targetId === e.options.application_id) {
-                                let t = p.A.integrations.find((t) => t.application?.id === e.targetId);
+                                let t = k.A.integrations.find((t) => t.application?.id === e.targetId);
                                 if (null != t) return t.name;
                                 return e.targetId;
                             }
-                            return ec(
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => p.A.applicationCommands.find((t) => t.id === e),
+                                P.gGk.NAME,
+                                (e) => k.A.applicationCommands.find((t) => t.id === e),
                                 (e) => {
                                     let t =
                                         null != e.name_localized && "" !== e.name_localized ? e.name_localized : e.name;
                                     return e.type === A.kc.CHAT ? `/\u2060${t}` : t;
                                 },
                             );
-                        case k.GaG.AUTO_MODERATION_RULE:
-                            return ec(
+                        case P.GaG.AUTO_MODERATION_RULE:
+                            return ed(
                                 e,
-                                k.gGk.NAME,
-                                (e) => p.A.automodRules.find((t) => t.id === e),
+                                P.gGk.NAME,
+                                (e) => k.A.automodRules.find((t) => t.id === e),
                                 (e) => e.name,
                             );
-                        case k.GaG.GUILD_SOUNDBOARD:
-                            return ec(e, k.gGk.NAME, k.FXj);
-                        case k.GaG.HOME_SETTINGS:
-                            return ec(
+                        case P.GaG.GUILD_SOUNDBOARD:
+                            return ed(e, P.gGk.NAME, P.FXj);
+                        case P.GaG.HOME_SETTINGS:
+                            return ed(
                                 e,
-                                k.gGk.GUILD_ID,
-                                (e) => O.h.getSettings(e),
-                                () => y.intl.string(y.t.VbpLyU),
+                                P.gGk.GUILD_ID,
+                                (e) => S.h.getSettings(e),
+                                () => v.intl.string(v.t.VbpLyU),
                                 t.id,
                             );
-                        case k.GaG.VOICE_CHANNEL_STATUS:
-                            return ec(
+                        case P.GaG.VOICE_CHANNEL_STATUS:
+                            return ed(
                                 e,
-                                k.gGk.STATUS,
-                                (e) => R.A.getChannel(e),
-                                (e) => (0, g.m1)(e, C.default, h.A, !0),
+                                P.gGk.STATUS,
+                                (e) => L.A.getChannel(e),
+                                (e) => (0, g.m1)(e, M.default, C.A, !0),
                             );
                         default:
-                            return (v.warn("Unknown targetType for log", e), null);
+                            return (B.warn("Unknown targetType for log", e), null);
                     }
                 })(e, t),
-                r = C.default.getUser(e.userId);
-            if (null != l || er.includes(e.action)) {
+                r = M.default.getUser(e.userId);
+            if (null != l || ei.includes(e.action)) {
                 if (
                     null !=
                     (e = (e = (e = e.set("user", r)).set("target", l)).set(
@@ -1023,22 +1025,22 @@ function ea(e, t) {
                             if (null != e.options) {
                                 let t = { ...e.options };
                                 switch (e.options.type) {
-                                    case k.AO_.USER:
-                                        t.subtarget = e_(
+                                    case P.AO_.USER:
+                                        t.subtarget = eA(
                                             e.options.id,
-                                            (e) => C.default.getUser(e),
-                                            (e) => x.Ay.getUserTag(e),
+                                            (e) => M.default.getUser(e),
+                                            (e) => p.Ay.getUserTag(e),
                                         );
                                         break;
-                                    case k.AO_.ROLE:
-                                        t.subtarget = e_(e.options.role_name, k.FXj);
+                                    case P.AO_.ROLE:
+                                        t.subtarget = eA(e.options.role_name, P.FXj);
                                 }
                                 if (
                                     (null != e.options.channel_id &&
-                                        (t.channel = ec(
+                                        (t.channel = ed(
                                             e,
                                             "",
-                                            (e) => R.A.getChannel(e),
+                                            (e) => L.A.getChannel(e),
                                             (e) => e,
                                             e.options.channel_id,
                                         )),
@@ -1047,20 +1049,20 @@ function ea(e, t) {
                                         (t.count = e.options.members_removed),
                                     null != e.options.event_exception_id)
                                 ) {
-                                    let n = p.A.guildScheduledEvents.find((t) => t.id === e.targetId),
+                                    let n = k.A.guildScheduledEvents.find((t) => t.id === e.targetId),
                                         l = n?.guild_scheduled_event_exceptions.find(
                                             (t) => t.event_exception_id === e.options.event_exception_id,
                                         );
-                                    t.subtarget = (0, M.i$)(
-                                        s()(f.default.extractTimestamp(l?.event_exception_id ?? "0")),
+                                    t.subtarget = (0, U.i$)(
+                                        s()(x.default.extractTimestamp(l?.event_exception_id ?? "0")),
                                         "LL",
                                     );
                                 }
                                 return (
-                                    (e.action === k.F_X.MEMBER_MOVE || e.action === k.F_X.MEMBER_DISCONNECT) &&
+                                    (e.action === P.F_X.MEMBER_MOVE || e.action === P.F_X.MEMBER_DISCONNECT) &&
                                         null != e.options.member_id &&
                                         "" !== e.options.member_id &&
-                                        (t.member = C.default.getUser(e.options.member_id) ?? null),
+                                        (t.member = M.default.getUser(e.options.member_id) ?? null),
                                     t
                                 );
                             }
@@ -1071,92 +1073,92 @@ function ea(e, t) {
                     let n = [];
                     (e.changes.forEach((l) => {
                         let r = (function (e, t, n) {
-                            if (t.action === k.F_X.APPLICATION_COMMAND_PERMISSION_UPDATE) {
+                            if (t.action === P.F_X.APPLICATION_COMMAND_PERMISSION_UPDATE) {
                                 let t = e.newValue || e.oldValue;
                                 switch (t.type) {
-                                    case k.g0g.ROLE:
-                                        e.subtarget = e_(
+                                    case P.g0g.ROLE:
+                                        e.subtarget = eA(
                                             t.id,
-                                            (e) => L.A.getRole(n.id, e),
+                                            (e) => h.A.getRole(n.id, e),
                                             (e) => e.name,
                                         );
                                         break;
-                                    case k.g0g.USER:
-                                        e.subtarget = e_(
+                                    case P.g0g.USER:
+                                        e.subtarget = eA(
                                             t.id,
-                                            (e) => C.default.getUser(e),
-                                            (e) => x.Ay.getUserTag(e),
+                                            (e) => M.default.getUser(e),
+                                            (e) => p.Ay.getUserTag(e),
                                         );
                                         break;
-                                    case k.g0g.CHANNEL:
+                                    case P.g0g.CHANNEL:
                                         t.id === a()(n.id).subtract(1).toString()
-                                            ? (e.subtarget = y.intl.string(y.t.MSYhgh))
-                                            : (e.subtarget = e_(
+                                            ? (e.subtarget = v.intl.string(v.t.MSYhgh))
+                                            : (e.subtarget = eA(
                                                   t.id,
-                                                  (e) => R.A.getChannel(e),
-                                                  (e) => (0, g.m1)(e, C.default, h.A, !0),
+                                                  (e) => L.A.getChannel(e),
+                                                  (e) => (0, g.m1)(e, M.default, C.A, !0),
                                               ));
                                 }
                                 return e;
                             }
                             switch (e.key) {
-                                case k.gGk.OWNER_ID:
-                                    return eo(e, (e) => C.default.getUser(e));
-                                case k.gGk.CHANNEL_ID:
-                                case k.gGk.PARENT_ID:
-                                case k.gGk.AFK_CHANNEL_ID:
-                                case k.gGk.SYSTEM_CHANNEL_ID:
-                                case k.gGk.RULES_CHANNEL_ID:
-                                case k.gGk.PUBLIC_UPDATES_CHANNEL_ID:
-                                    return eo(
+                                case P.gGk.OWNER_ID:
+                                    return e_(e, (e) => M.default.getUser(e));
+                                case P.gGk.CHANNEL_ID:
+                                case P.gGk.PARENT_ID:
+                                case P.gGk.AFK_CHANNEL_ID:
+                                case P.gGk.SYSTEM_CHANNEL_ID:
+                                case P.gGk.RULES_CHANNEL_ID:
+                                case P.gGk.PUBLIC_UPDATES_CHANNEL_ID:
+                                    return e_(
                                         e,
-                                        (e) => R.A.getChannel(e),
-                                        (e) => (0, g.m1)(e, C.default, h.A, !0),
+                                        (e) => L.A.getChannel(e),
+                                        (e) => (0, g.m1)(e, M.default, C.A, !0),
                                     );
-                                case k.gGk.AFK_TIMEOUT:
-                                    return eo(e, (e) => e / 60);
-                                case k.gGk.BITRATE:
-                                    return eo(e, (e) => e / 1e3);
-                                case k.gGk.COLOR:
-                                    return eo(e, (e) => (0, c.Hl)(e).toUpperCase());
-                                case k.gGk.THEME_COLORS:
-                                    return eo(
+                                case P.gGk.AFK_TIMEOUT:
+                                    return e_(e, (e) => e / 60);
+                                case P.gGk.BITRATE:
+                                    return e_(e, (e) => e / 1e3);
+                                case P.gGk.COLOR:
+                                    return e_(e, (e) => (0, c.Hl)(e).toUpperCase());
+                                case P.gGk.THEME_COLORS:
+                                    return e_(
                                         e,
                                         (e) => `${(0, c.Hl)(e[0]).toUpperCase()}, ${(0, c.Hl)(e[1]).toUpperCase()}`,
                                     );
-                                case k.gGk.MAX_AGE:
-                                    return eo(e, (e) => {
-                                        let t = U.Ay.getMaxAgeOptionByValue(e);
+                                case P.gGk.MAX_AGE:
+                                    return e_(e, (e) => {
+                                        let t = f.Ay.getMaxAgeOptionByValue(e);
                                         return null !== t ? t.label : e;
                                     });
-                                case k.gGk.PERMISSIONS: {
+                                case P.gGk.PERMISSIONS: {
                                     let t = [],
-                                        { added: n, removed: l } = ei(e.oldValue, e.newValue);
+                                        { added: n, removed: l } = eE(e.oldValue, e.newValue);
                                     if (n.length > 0) {
-                                        let e = new D.QO(k.gGk.PERMISSIONS_GRANTED, null, n);
+                                        let e = new R.QO(P.gGk.PERMISSIONS_GRANTED, null, n);
                                         t.push(e);
                                     }
                                     if (l.length > 0) {
-                                        let e = new D.QO(k.gGk.PERMISSIONS_DENIED, null, l);
+                                        let e = new R.QO(P.gGk.PERMISSIONS_DENIED, null, l);
                                         t.push(e);
                                     }
                                     return t;
                                 }
-                                case k.gGk.PERMISSIONS_GRANTED:
-                                case k.gGk.PERMISSIONS_DENIED: {
+                                case P.gGk.PERMISSIONS_GRANTED:
+                                case P.gGk.PERMISSIONS_DENIED: {
                                     let t = [],
-                                        { added: n, removed: l } = ei(e.oldValue, e.newValue);
+                                        { added: n, removed: l } = eE(e.oldValue, e.newValue);
                                     if (n.length > 0) {
-                                        let l = new D.QO(e.key, null, n);
+                                        let l = new R.QO(e.key, null, n);
                                         t.push(l);
                                     }
                                     if (l.length > 0) {
-                                        let e = new D.QO(k.gGk.PERMISSIONS_RESET, l, l);
+                                        let e = new R.QO(P.gGk.PERMISSIONS_RESET, l, l);
                                         t.push(e);
                                     }
                                     return t;
                                 }
-                                case k.gGk.FLAGS: {
+                                case P.gGk.FLAGS: {
                                     let t = [],
                                         { added: n, removed: l } = (function (e, t) {
                                             let n = "number" == typeof e ? e : 0,
@@ -1165,133 +1167,133 @@ function ea(e, t) {
                                                 a = _.VL(n, l),
                                                 i = [],
                                                 s = [];
-                                            for (let e of Object.values(P.lx))
+                                            for (let e of Object.values(F.lx))
                                                 (_.Lt(r, e) && i.push(e), _.Lt(a, e) && s.push(e));
                                             return { added: i, removed: s };
                                         })(e.oldValue, e.newValue);
                                     if (n.length > 0) {
-                                        let l = new D.QO(e.key, null, n);
+                                        let l = new R.QO(e.key, null, n);
                                         t.push(l);
                                     }
                                     if (l.length > 0) {
-                                        let n = new D.QO(e.key, l, null);
+                                        let n = new R.QO(e.key, l, null);
                                         t.push(n);
                                     }
                                     return t;
                                 }
-                                case k.gGk.PREFERRED_LOCALE:
-                                    return eo(e, (e) => {
-                                        let t = (0, y.getAvailableLocales)().find((t) => t.value === e);
+                                case P.gGk.PREFERRED_LOCALE:
+                                    return e_(e, (e) => {
+                                        let t = (0, v.getAvailableLocales)().find((t) => t.value === e);
                                         return null != t ? t.name : null;
                                     });
-                                case k.gGk.VIDEO_QUALITY_MODE:
-                                    return eo(e, (e) =>
-                                        e === k.K3c.FULL ? y.intl.string(y.t["7jOoJE"]) : y.intl.string(y.t.jjKYpu),
+                                case P.gGk.VIDEO_QUALITY_MODE:
+                                    return e_(e, (e) =>
+                                        e === P.K3c.FULL ? v.intl.string(v.t["7jOoJE"]) : v.intl.string(v.t.jjKYpu),
                                     );
-                                case k.gGk.SYSTEM_CHANNEL_FLAGS:
+                                case P.gGk.SYSTEM_CHANNEL_FLAGS:
                                     let l, r;
                                     return (
                                         (l = {
-                                            [k.ogj.SUPPRESS_JOIN_NOTIFICATIONS]:
-                                                k.gGk.SYSTEM_CHANNEL_FLAG_JOIN_NOTIFICATIONS,
-                                            [k.ogj.SUPPRESS_PREMIUM_SUBSCRIPTIONS]:
-                                                k.gGk.SYSTEM_CHANNEL_FLAG_PREMIUM_SUBSCRIPTIONS,
-                                            [k.ogj.SUPPRESS_GUILD_REMINDER_NOTIFICATIONS]:
-                                                k.gGk.SYSTEM_CHANNEL_FLAG_REMINDER_NOTIFICATIONS,
-                                            [k.ogj.SUPPRESS_JOIN_NOTIFICATION_REPLIES]:
-                                                k.gGk.SYSTEM_CHANNEL_FLAG_JOIN_NOTIFICATION_REPLIES,
+                                            [P.ogj.SUPPRESS_JOIN_NOTIFICATIONS]:
+                                                P.gGk.SYSTEM_CHANNEL_FLAG_JOIN_NOTIFICATIONS,
+                                            [P.ogj.SUPPRESS_PREMIUM_SUBSCRIPTIONS]:
+                                                P.gGk.SYSTEM_CHANNEL_FLAG_PREMIUM_SUBSCRIPTIONS,
+                                            [P.ogj.SUPPRESS_GUILD_REMINDER_NOTIFICATIONS]:
+                                                P.gGk.SYSTEM_CHANNEL_FLAG_REMINDER_NOTIFICATIONS,
+                                            [P.ogj.SUPPRESS_JOIN_NOTIFICATION_REPLIES]:
+                                                P.gGk.SYSTEM_CHANNEL_FLAG_JOIN_NOTIFICATION_REPLIES,
                                         }),
                                         (r = []),
-                                        Object.values(k.ogj).forEach((t) => {
+                                        Object.values(P.ogj).forEach((t) => {
                                             let n = (e.oldValue & t) === t,
                                                 a = (e.newValue & t) === t;
                                             if (n === a) return;
-                                            let i = new D.QO(l[t], !n, !a);
+                                            let i = new R.QO(l[t], !n, !a);
                                             r.push(i);
                                         }),
                                         r
                                     );
-                                case k.gGk.AUTO_MODERATION_ACTIONS:
-                                    if (t.targetType === k.GaG.AUTO_MODERATION_RULE)
-                                        return eo(
+                                case P.gGk.AUTO_MODERATION_ACTIONS:
+                                    if (t.targetType === P.GaG.AUTO_MODERATION_RULE)
+                                        return e_(
                                             e,
                                             (e) => e.map((e) => e.type),
-                                            (e) => e.map(N.PZ).join(", "),
+                                            (e) => e.map(G.PZ).join(", "),
                                         );
                                     break;
-                                case k.gGk.AUTO_MODERATION_EVENT_TYPE:
-                                    if (t.targetType === k.GaG.AUTO_MODERATION_RULE) return eo(e, N.X3);
+                                case P.gGk.AUTO_MODERATION_EVENT_TYPE:
+                                    if (t.targetType === P.GaG.AUTO_MODERATION_RULE) return e_(e, G.X3);
                                     break;
-                                case k.gGk.AUTO_MODERATION_TRIGGER_TYPE:
-                                    if (t.targetType === k.GaG.AUTO_MODERATION_RULE) return eo(e, N.nl);
+                                case P.gGk.AUTO_MODERATION_TRIGGER_TYPE:
+                                    if (t.targetType === P.GaG.AUTO_MODERATION_RULE) return e_(e, G.nl);
                                     break;
-                                case k.gGk.AUTO_MODERATION_TRIGGER_METADATA:
-                                    if (t.targetType === k.GaG.AUTO_MODERATION_RULE)
-                                        return eo(e, (e) =>
+                                case P.gGk.AUTO_MODERATION_TRIGGER_METADATA:
+                                    if (t.targetType === P.GaG.AUTO_MODERATION_RULE)
+                                        return e_(e, (e) =>
                                             null != e && "object" == typeof e
                                                 ? null != e.keyword_filter && Array.isArray(e.keyword_filter)
-                                                    ? y.intl.formatToMarkdownString(y.t.y91UXV, {
+                                                    ? v.intl.formatToMarkdownString(v.t.y91UXV, {
                                                           newValue: e.keyword_filter.map((e) => `'${e}'`).join(", "),
                                                       })
                                                     : JSON.stringify(e)
                                                 : e,
                                         );
                                     break;
-                                case k.gGk.AUTO_MODERATION_ADD_KEYWORDS:
-                                case k.gGk.AUTO_MODERATION_REMOVE_KEYWORDS:
-                                case k.gGk.AUTO_MODERATION_ADD_REGEX_PATTERNS:
-                                case k.gGk.AUTO_MODERATION_REMOVE_REGEX_PATTERNS:
-                                case k.gGk.AUTO_MODERATION_ADD_ALLOW_LIST:
-                                case k.gGk.AUTO_MODERATION_REMOVE_ALLOW_LIST:
-                                    if (t.targetType === k.GaG.AUTO_MODERATION_RULE)
-                                        return eo(e, (e) =>
+                                case P.gGk.AUTO_MODERATION_ADD_KEYWORDS:
+                                case P.gGk.AUTO_MODERATION_REMOVE_KEYWORDS:
+                                case P.gGk.AUTO_MODERATION_ADD_REGEX_PATTERNS:
+                                case P.gGk.AUTO_MODERATION_REMOVE_REGEX_PATTERNS:
+                                case P.gGk.AUTO_MODERATION_ADD_ALLOW_LIST:
+                                case P.gGk.AUTO_MODERATION_REMOVE_ALLOW_LIST:
+                                    if (t.targetType === P.GaG.AUTO_MODERATION_RULE)
+                                        return e_(e, (e) =>
                                             null != e && Array.isArray(e)
                                                 ? e.map((e) => `'${e}'`).join(", ")
                                                 : JSON.stringify(e),
                                         );
                                     break;
-                                case k.gGk.AUTO_MODERATION_EXEMPT_CHANNELS:
-                                    if (t.targetType === k.GaG.AUTO_MODERATION_RULE)
-                                        return eo(
+                                case P.gGk.AUTO_MODERATION_EXEMPT_CHANNELS:
+                                    if (t.targetType === P.GaG.AUTO_MODERATION_RULE)
+                                        return e_(
                                             e,
                                             (e) =>
                                                 e
-                                                    .map(R.A.getChannel)
+                                                    .map(L.A.getChannel)
                                                     .filter((e) => null != e)
-                                                    .map((e) => (0, g.m1)(e, C.default, h.A, !0)),
+                                                    .map((e) => (0, g.m1)(e, M.default, C.A, !0)),
                                             (e) =>
-                                                null != e && e.length > 0 ? e.join(", ") : y.intl.string(y.t["K/EdV8"]),
+                                                null != e && e.length > 0 ? e.join(", ") : v.intl.string(v.t["K/EdV8"]),
                                         );
                                     break;
-                                case k.gGk.AUTO_MODERATION_EXEMPT_ROLES:
-                                    if (t.targetType === k.GaG.AUTO_MODERATION_RULE)
-                                        return eo(
+                                case P.gGk.AUTO_MODERATION_EXEMPT_ROLES:
+                                    if (t.targetType === P.GaG.AUTO_MODERATION_RULE)
+                                        return e_(
                                             e,
                                             (e) =>
                                                 e
-                                                    .map((e) => L.A.getRole(n.id, e))
+                                                    .map((e) => h.A.getRole(n.id, e))
                                                     .filter((e) => null != e)
                                                     .map((e) => e.name),
                                             (e) =>
-                                                null != e && e.length > 0 ? e.join(", ") : y.intl.string(y.t["K/EdV8"]),
+                                                null != e && e.length > 0 ? e.join(", ") : v.intl.string(v.t["K/EdV8"]),
                                         );
                                     break;
-                                case k.gGk.ROLE_IDS:
-                                    if (t.targetType === k.GaG.INVITE)
-                                        return eo(e, (e) =>
+                                case P.gGk.ROLE_IDS:
+                                    if (t.targetType === P.GaG.INVITE)
+                                        return e_(e, (e) =>
                                             e
-                                                .map((e) => L.A.getRole(n.id, e))
+                                                .map((e) => h.A.getRole(n.id, e))
                                                 .filter((e) => null != e)
                                                 .map((e) => ({ id: e.id, name: e.name })),
                                         );
                                     break;
-                                case k.gGk.AVAILABLE_TAGS:
-                                    return eu(e);
-                                case k.gGk.APPLIED_TAGS:
-                                    return eE(e, t);
-                                case k.gGk.SCHEDULED_START_TIME:
-                                case k.gGk.SCHEDULED_END_TIME:
-                                    return eo(e, (e) => (0, M.i$)(s()(new Date(e)), "LLLL"));
+                                case P.gGk.AVAILABLE_TAGS:
+                                    return ec(e);
+                                case P.gGk.APPLIED_TAGS:
+                                    return eo(e, t);
+                                case P.gGk.SCHEDULED_START_TIME:
+                                case P.gGk.SCHEDULED_END_TIME:
+                                    return e_(e, (e) => (0, U.i$)(s()(new Date(e)), "LLLL"));
                             }
                             return e;
                         })(l, e, t);
@@ -1305,17 +1307,17 @@ function ea(e, t) {
         n
     );
 }
-function ei(e, t) {
+function eE(e, t) {
     let n = o.iu("string" == typeof e ? e : 0),
         l = o.iu("string" == typeof t ? t : 0),
         r = o.TF(l, n),
         a = o.TF(n, l),
         i = [],
         s = [];
-    for (let e of Object.values(k.xBc)) (o.zy(r, e) && i.push(e), o.zy(a, e) && s.push(e));
+    for (let e of Object.values(P.xBc)) (o.zy(r, e) && i.push(e), o.zy(a, e) && s.push(e));
     return { added: i, removed: s };
 }
-function es(e) {
+function eu(e) {
     return null == e
         ? null
         : {
@@ -1326,11 +1328,11 @@ function es(e) {
               moderated: e.moderated,
           };
 }
-function eE(e, t) {
+function eo(e, t) {
     let n = Array.isArray(e.oldValue) ? e.oldValue : [],
         l = Array.isArray(e.newValue) ? e.newValue : [],
-        r = R.A.getChannel(t.targetId),
-        a = r?.parent_id != null ? R.A.getChannel(r.parent_id) : null,
+        r = L.A.getChannel(t.targetId),
+        a = r?.parent_id != null ? L.A.getChannel(r.parent_id) : null,
         i = a?.availableTags ?? [],
         s = {};
     i.forEach((e) => {
@@ -1343,15 +1345,15 @@ function eE(e, t) {
         _ = [];
     for (let e of o) {
         let t = s[e] ?? { id: e, name: e };
-        _.push(new D.QO(k.gGk.AVAILABLE_TAG_ADD, null, t));
+        _.push(new R.QO(P.gGk.AVAILABLE_TAG_ADD, null, t));
     }
     for (let e of c) {
         let t = s[e] ?? { id: e, name: e };
-        _.push(new D.QO(k.gGk.AVAILABLE_TAG_DELETE, null, t));
+        _.push(new R.QO(P.gGk.AVAILABLE_TAG_DELETE, null, t));
     }
     return _.length > 0 ? _ : e;
 }
-function eu(e) {
+function ec(e) {
     let { oldValue: t, newValue: n } = e,
         l = Array.isArray(t) ? t : [],
         r = Array.isArray(n) ? n : [];
@@ -1367,33 +1369,33 @@ function eu(e) {
         }),
         l.length < r.length)
     ) {
-        for (let e in i) if (null == a[e]) return new D.QO(k.gGk.AVAILABLE_TAG_ADD, null, es(i[e]));
+        for (let e in i) if (null == a[e]) return new R.QO(P.gGk.AVAILABLE_TAG_ADD, null, eu(i[e]));
     }
     if (l.length > r.length) {
-        for (let e in a) if (null == i[e]) return new D.QO(k.gGk.AVAILABLE_TAG_DELETE, null, es(a[e]));
+        for (let e in a) if (null == i[e]) return new R.QO(P.gGk.AVAILABLE_TAG_DELETE, null, eu(a[e]));
     }
     for (let e in a) {
         let t = a[e],
             n = i[e];
         if (n?.name !== t.name || n?.emoji_id !== t.emoji_id || n?.emoji_name !== t.emoji_name)
-            return new D.QO(k.gGk.AVAILABLE_TAG_EDIT, es(t), es(n));
+            return new R.QO(P.gGk.AVAILABLE_TAG_EDIT, eu(t), eu(n));
     }
     return e;
 }
-function eo(e, t, n) {
+function e_(e, t, n) {
     let l = e.newValue,
         r = e.oldValue;
     return (
         null != e.newValue && ((l = t(e.newValue)), null != n && null != l && (l = n(l))),
         null != e.oldValue && ((r = t(e.oldValue)), null != n && null != r && (r = n(r))),
-        new D.QO(e.key, r || e.oldValue, l || e.newValue)
+        new R.QO(e.key, r || e.oldValue, l || e.newValue)
     );
 }
-function ec(e, t, n, l, r) {
+function ed(e, t, n, l, r) {
     let a = null,
         i = n((r = r ?? e.targetId));
     if ((null != i && null != l && (a = l(i)), null == a)) {
-        let t = p.A.deletedTargets[e.targetType];
+        let t = k.A.deletedTargets[e.targetType];
         null != t && null != t[r] && (a = t[r]);
     }
     if (null == a && null != e.changes) {
@@ -1402,26 +1404,26 @@ function ec(e, t, n, l, r) {
     }
     return a ?? r;
 }
-function e_(e, t, n) {
+function eA(e, t, n) {
     let l = e,
         r = null != e ? t(e) : null;
     return (null != r && null != n && (l = n(r)), l);
 }
-function ed(e, t) {
+function eg(e, t) {
     return (n) => (null == n.oldValue ? e : t);
 }
-function eA(e, t) {
+function eI(e, t) {
     return (n) => (null == n.newValue ? e : t);
 }
-function eg(e, t, n, l) {
+function eT(e, t, n, l) {
     return (r) => (null != r.newValue && null != r.oldValue ? e : null != r.newValue ? t : null != r.oldValue ? n : l);
 }
-function eI(e, t) {
+function eN(e, t) {
     return (n) => (n.newValue ? e : t);
 }
-function eT(e) {
+function eG(e) {
     return (t) => e[t.newValue];
 }
-function eN(e, t) {
+function eO(e, t) {
     return (n) => e[n.newValue] ?? t;
 }

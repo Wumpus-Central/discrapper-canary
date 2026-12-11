@@ -1,5 +1,5 @@
 let i;
-(n.r(t), n.d(t, { default: () => lE }));
+(n.r(t), n.d(t, { default: () => lS }));
 var s,
     l = n(477900),
     a = n(582128),
@@ -53,7 +53,7 @@ function G(e) {
         ),
     });
 }
-var U = n(792996),
+var U = n(146587),
     z = n(305513),
     H = n(221851);
 function W(e) {
@@ -868,8 +868,8 @@ let t8 = new t6(
                                                                       n.e(338601),
                                                                       n.e(124916),
                                                                       n.e(944727),
-                                                                      n.e(235426),
                                                                       n.e(54219),
+                                                                      n.e(235426),
                                                                       n.e(867930),
                                                                   ]).then(n.bind(n, 235233));
                                                                   return (t) =>
@@ -919,8 +919,8 @@ let t8 = new t6(
                                                                   n.e(338601),
                                                                   n.e(124916),
                                                                   n.e(944727),
-                                                                  n.e(235426),
                                                                   n.e(54219),
+                                                                  n.e(235426),
                                                                   n.e(867930),
                                                               ]).then(n.bind(n, 235233));
                                                               return (t) =>
@@ -1800,12 +1800,13 @@ var np = n(193408),
     nZ = n(771871),
     nX = n(691885),
     nJ = n(305866),
-    nQ = n(559106),
-    n$ = n(428678),
-    nq = n(834730),
-    n0 = n(220540);
-let n1 = 0;
-function n3(e) {
+    nQ = n(143133),
+    n$ = n(559106),
+    nq = n(428678),
+    n0 = n(834730),
+    n1 = n(220540);
+let n3 = 0;
+function n5(e) {
     switch (e) {
         case ey.G6Q.TOP_LEFT:
             return U.intl.string(U.t.xlchpU);
@@ -1819,40 +1820,40 @@ function n3(e) {
             return U.intl.string(U.t.AlY4Za);
     }
 }
-let n5 = [ey.G6Q.DISABLED, ey.G6Q.TOP_LEFT, ey.G6Q.TOP_RIGHT, ey.G6Q.BOTTOM_LEFT, ey.G6Q.BOTTOM_RIGHT];
-function n2(e) {
+let n2 = [ey.G6Q.DISABLED, ey.G6Q.TOP_LEFT, ey.G6Q.TOP_RIGHT, ey.G6Q.BOTTOM_LEFT, ey.G6Q.BOTTOM_RIGHT];
+function n6(e) {
     let { position: t, onChange: n } = e,
-        [i] = a.useState(() => `notification-position-selector-${n1++}`),
+        [i] = a.useState(() => `notification-position-selector-${n3++}`),
         s =
             t === ey.G6Q.DISABLED
                 ? U.intl.string(U.t.R6LxVf)
-                : U.intl.formatToPlainString(U.t["XXHDM/"], { position: n3(t) });
+                : U.intl.formatToPlainString(U.t["XXHDM/"], { position: n5(t) });
     return (0, l.jsxs)("div", {
         children: [
-            (0, l.jsx)(nQ.vN, {
+            (0, l.jsx)(n$.vN, {
                 within: !0,
                 offset: -2,
                 children: (0, l.jsx)("div", {
-                    className: v()(n0.iE, { [n0.wX]: t === ey.G6Q.DISABLED }),
-                    children: n5.map((e) =>
+                    className: v()(n1.iE, { [n1.wX]: t === ey.G6Q.DISABLED }),
+                    children: n2.map((e) =>
                         (0, l.jsxs)(
                             "label",
                             {
                                 className: v()({
-                                    [n0.wH]: e === t,
-                                    [n0.r9]: e === ey.G6Q.DISABLED,
-                                    [n0.O3]: e === ey.G6Q.TOP_RIGHT,
-                                    [n0.lA]: e === ey.G6Q.TOP_LEFT,
-                                    [n0.oF]: e === ey.G6Q.BOTTOM_RIGHT,
-                                    [n0.RV]: e === ey.G6Q.BOTTOM_LEFT,
+                                    [n1.wH]: e === t,
+                                    [n1.r9]: e === ey.G6Q.DISABLED,
+                                    [n1.O3]: e === ey.G6Q.TOP_RIGHT,
+                                    [n1.lA]: e === ey.G6Q.TOP_LEFT,
+                                    [n1.oF]: e === ey.G6Q.BOTTOM_RIGHT,
+                                    [n1.RV]: e === ey.G6Q.BOTTOM_LEFT,
                                 }),
                                 children: [
-                                    n3(e),
+                                    n5(e),
                                     e === ey.G6Q.DISABLED
-                                        ? (0, l.jsx)(n$.DenyIcon, {
+                                        ? (0, l.jsx)(nq.DenyIcon, {
                                               size: "md",
                                               color: "currentColor",
-                                              className: n0.WO,
+                                              className: n1.WO,
                                           })
                                         : null,
                                     (0, l.jsx)("input", {
@@ -1860,7 +1861,7 @@ function n2(e) {
                                         name: i,
                                         value: e,
                                         onChange: (t) => n(t, e),
-                                        className: n0.hH,
+                                        className: n1.hH,
                                     }),
                                 ],
                             },
@@ -1869,16 +1870,17 @@ function n2(e) {
                     ),
                 }),
             }),
-            (0, l.jsx)(nq.E, { variant: "body-sm/normal", className: H.Ot, children: s }),
+            (0, l.jsx)(n0.E, { variant: "body-sm/normal", className: H.Ot, children: s }),
         ],
     });
 }
-n2.Positions = ey.G6Q;
-var n6 = n(540999),
-    n8 = n(93465),
-    n9 = n(222407),
-    n4 = n(55979);
-function n7() {
+n6.Positions = ey.G6Q;
+var n8 = n(540999),
+    n9 = n(93465),
+    n4 = n(222407),
+    n7 = n(290782),
+    ie = n(55979);
+function it() {
     let e = ts.default.getNotificationPositionMode(),
         t = e !== ey.G6Q.DISABLED,
         n = ti.Ay.getOverlayKeybind(),
@@ -1893,7 +1895,7 @@ function n7() {
         text_activation_hotkey: null != i ? (0, tr.dI)(i.shortcut) : null,
     });
 }
-class ie extends a.PureComponent {
+class ii extends a.PureComponent {
     state = { selectedSection: "GENERAL" };
     componentDidMount() {
         (0, ej.g)(ey.HAw.SETTINGS_PANE_VIEWED, {
@@ -1906,14 +1908,14 @@ class ie extends a.PureComponent {
         this.setState({ selectedSection: e });
     };
     handleToggleTextChatNotifications = () => {
-        ((0, n9.I)(n8.M.TEXT_CHAT, !this.props.textChatDisabled), n7());
+        ((0, n4.I)(n9.M.TEXT_CHAT, !this.props.textChatDisabled), it());
     };
     handleToggleInviteNotification = () => {
         let e = this.props.shouldShowInviteNotification;
-        (0, n9.I)(n8.M.GAME_ACTIVITY, !e);
+        (0, n4.I)(n9.M.GAME_ACTIVITY, !e);
     };
     handleChangeNotificationPositionMode(e, t) {
-        (ei.A.setNotificationPositionMode(t), n7());
+        (ei.A.setNotificationPositionMode(t), it());
     }
     handleChangeAvatarSizeMode(e) {
         let { value: t } = e;
@@ -1932,17 +1934,17 @@ class ie extends a.PureComponent {
             direction: e$.A.Direction.VERTICAL,
             grow: 0,
             shrink: 0,
-            className: n4.wx,
+            className: ie.wx,
             children: [
                 (0, l.jsxs)(e$.A, {
                     children: [
                         (0, l.jsx)(nG.D, {
                             variant: "heading-sm/semibold",
-                            className: n4.qd,
+                            className: ie.qd,
                             children: U.intl.string(U.t["35G2Mq"]),
                         }),
                         (0, l.jsx)("div", {
-                            className: n4.Q7,
+                            className: ie.Q7,
                             children: (0, l.jsx)(nU.K, {
                                 variant: "icon-only",
                                 size: "md",
@@ -1959,17 +1961,17 @@ class ie extends a.PureComponent {
     }
     renderTabBar() {
         let { selectedSection: e } = this.state,
-            t = n6.A.isDeveloper
-                ? (0, l.jsx)(nz.V.Item, { id: "DEVELOPER", className: n4.YU, children: "Developer" })
+            t = n8.A.isDeveloper
+                ? (0, l.jsx)(nz.V.Item, { id: "DEVELOPER", className: ie.YU, children: "Developer" })
                 : null;
         return (0, l.jsxs)(nz.V, {
             selectedItem: e,
             type: "top",
-            className: n4.__invalid_tabBar,
+            className: ie.__invalid_tabBar,
             onItemSelect: this.handleSelectSection,
             children: [
-                (0, l.jsx)(nz.V.Item, { id: "GENERAL", className: n4.YU, children: U.intl.string(U.t["0FYxxw"]) }),
-                (0, l.jsx)(nz.V.Item, { id: "VOICE", className: n4.YU, children: U.intl.string(U.t["3WeSiE"]) }),
+                (0, l.jsx)(nz.V.Item, { id: "GENERAL", className: ie.YU, children: U.intl.string(U.t["0FYxxw"]) }),
+                (0, l.jsx)(nz.V.Item, { id: "VOICE", className: ie.YU, children: U.intl.string(U.t["3WeSiE"]) }),
                 t,
             ],
         });
@@ -1990,7 +1992,7 @@ class ie extends a.PureComponent {
         return (0, l.jsxs)(
             nH.Ch,
             {
-                className: n4.Qs,
+                className: ie.Qs,
                 children: [
                     this.props.streamerModeEnabled &&
                         (0, l.jsx)(nW.w, { type: "warning", message: U.intl.string(U.t["1CC/lX"]), role: "status" }),
@@ -2008,10 +2010,10 @@ class ie extends a.PureComponent {
             children: [
                 (0, l.jsx)(nB.D, {
                     label: U.intl.string(U.t.IQv8Eo),
-                    children: (0, l.jsx)(n2, { position: e, onChange: this.handleChangeNotificationPositionMode }),
+                    children: (0, l.jsx)(n6, { position: e, onChange: this.handleChangeNotificationPositionMode }),
                 }),
                 (0, l.jsx)(nF.d, {
-                    label: U.intl.string(U.t.Fy5kPp),
+                    label: U.intl.string((0, nQ.dU)(U.t.Fy5kPp, n7.default["2Hj0v1"])),
                     checked: n && i,
                     onChange: this.handleToggleTextChatNotifications,
                     disabled: !i,
@@ -2031,7 +2033,7 @@ class ie extends a.PureComponent {
             gap: 20,
             children: [
                 (0, l.jsx)(nZ.z, {
-                    label: U.intl.string(U.t.dnvZSg),
+                    label: U.intl.string((0, nQ.dU)(U.t.dnvZSg, n7.default["2S209F"])),
                     onChange: (e) => this.handleChangeAvatarSizeMode({ value: e }),
                     options: [
                         { value: ey.OSZ.LARGE, name: U.intl.string(U.t.YcOxtr) },
@@ -2040,21 +2042,27 @@ class ie extends a.PureComponent {
                     value: e,
                 }),
                 (0, l.jsx)(nZ.z, {
-                    label: U.intl.string(U.t.J0dpcB),
+                    label: U.intl.string((0, nQ.dU)(U.t.J0dpcB, n7.default["46rgGu"])),
                     onChange: (e) => this.handleChangeDisplayNameMode({ value: e }),
                     options: [
                         { value: ey.pwA.ALWAYS, name: U.intl.string(U.t.nBmDrT) },
-                        { value: ey.pwA.ONLY_WHILE_SPEAKING, name: U.intl.string(U.t["2OvIZY"]) },
+                        {
+                            value: ey.pwA.ONLY_WHILE_SPEAKING,
+                            name: U.intl.string((0, nQ.dU)(U.t["2OvIZY"], n7.default.hHOnEt)),
+                        },
                         { value: ey.pwA.NEVER, name: U.intl.string(U.t.ekjlPL) },
                     ],
                     value: t,
                 }),
                 (0, l.jsx)(nZ.z, {
-                    label: U.intl.string(U.t.swsWWC),
+                    label: U.intl.string((0, nQ.dU)(U.t.swsWWC, n7.default.tVF7WI)),
                     onChange: (e) => this.handleChangeDisplayUserMode({ value: e }),
                     options: [
                         { value: ey.f5z.ALWAYS, name: U.intl.string(U.t.nBmDrT) },
-                        { value: ey.f5z.ONLY_WHILE_SPEAKING, name: U.intl.string(U.t["2OvIZY"]) },
+                        {
+                            value: ey.f5z.ONLY_WHILE_SPEAKING,
+                            name: U.intl.string((0, nQ.dU)(U.t["2OvIZY"], n7.default.hHOnEt)),
+                        },
                     ],
                     value: n,
                 }),
@@ -2084,12 +2092,12 @@ class ie extends a.PureComponent {
     render() {
         return (0, l.jsxs)(nJ.l, {
             "aria-label": U.intl.string(U.t["35G2Mq"]),
-            className: n4.kL,
+            className: ie.kL,
             children: [this.renderHeader(), this.renderBody()],
         });
     }
 }
-function it(e) {
+function is(e) {
     let { onClose: t } = e,
         {
             avatarSizeMode: n,
@@ -2108,7 +2116,7 @@ function it(e) {
         })),
         c = (0, td.Mn)("OverlaySettingsPopout"),
         u = (0, r.bG)([tF.A], () => tF.A.enabled);
-    return (0, l.jsx)(ie, {
+    return (0, l.jsx)(ii, {
         onClose: t,
         avatarSizeMode: n,
         displayNameMode: i,
@@ -2119,8 +2127,8 @@ function it(e) {
         streamerModeEnabled: c && u,
     });
 }
-var ii = n(138747);
-let is = function (e) {
+var il = n(138747);
+let ia = function (e) {
     let t,
         { title: n, header: i, children: s, renderSettings: o, onDragStart: r } = e,
         d = a.useRef(null);
@@ -2128,10 +2136,10 @@ let is = function (e) {
         (t =
             null != n
                 ? (0, l.jsxs)(eN.Bar, {
-                      className: v()(ii.wx, ii.bl),
+                      className: v()(il.wx, il.bl),
                       onMouseDown: r,
                       children: [
-                          (0, l.jsx)(eN.Content, { className: v()(ii.qd, ii.bl), dynamicSize: !0, children: n }),
+                          (0, l.jsx)(eN.Content, { className: v()(il.qd, il.bl), dynamicSize: !0, children: n }),
                           (0, l.jsx)(eN.Content, {
                               children: (0, l.jsx)(nm.Y, {
                                   targetElementRef: d,
@@ -2150,11 +2158,11 @@ let is = function (e) {
                       ],
                   })
                 : i),
-        (0, l.jsxs)("div", { className: ii.pz, children: [t, (0, l.jsx)("div", { className: ii.Y_, children: s })] })
+        (0, l.jsxs)("div", { className: il.pz, children: [t, (0, l.jsx)("div", { className: il.Y_, children: s })] })
     );
 };
-var il = n(107226);
-class ia extends a.PureComponent {
+var io = n(107226);
+class ir extends a.PureComponent {
     static getDerivedStateFromProps(e) {
         let { guild: t } = e;
         return null == t || null == t.banner ? { renderBanner: !1, bannerVisible: !1 } : null;
@@ -2180,7 +2188,7 @@ class ia extends a.PureComponent {
     }
     renderSettings(e) {
         let { closePopout: t } = e;
-        return (0, l.jsx)(it, { onClose: t });
+        return (0, l.jsx)(is, { onClose: t });
     }
     handleScroll = (e) => {
         let { scrollTop: t } = e;
@@ -2214,7 +2222,7 @@ class ia extends a.PureComponent {
             { guild: n } = t,
             { controller: i, renderBanner: s, bannerVisible: a, communityInfoVisible: o } = this.state,
             r = (0, ny.ai)(n?.id) ? nS.A : nC.B;
-        return (0, l.jsxs)(is, {
+        return (0, l.jsxs)(ia, {
             header:
                 null != n
                     ? (0, l.jsx)(nI.Ay, {
@@ -2222,8 +2230,8 @@ class ia extends a.PureComponent {
                           controller: i,
                           renderBanner: s,
                           bannerVisible: a,
-                          className: il.F,
-                          headerClassName: il.D8,
+                          className: io.F,
+                          headerClassName: io.D8,
                           onMouseDown: e,
                           disableBannerAnimation: !1,
                           communityInfoVisible: o,
@@ -2243,7 +2251,7 @@ class ia extends a.PureComponent {
                     : null,
             children: [
                 (0, l.jsx)("div", {
-                    className: il.o5,
+                    className: io.o5,
                     children:
                         null != n
                             ? (0, l.jsx)(r, {
@@ -2256,7 +2264,7 @@ class ia extends a.PureComponent {
                 }),
                 null != n &&
                     (0, l.jsx)("section", {
-                        className: il.C3,
+                        className: io.C3,
                         "aria-label": U.intl.string(U.t.StREWK),
                         children: (0, l.jsx)(nN.A, {}),
                     }),
@@ -2264,7 +2272,7 @@ class ia extends a.PureComponent {
         });
     }
 }
-function io(e) {
+function id(e) {
     let { guildId: t, onDragStart: n } = e,
         i = (0, r.bG)([e8.A], () => e8.A.getGuild(t)),
         s = (0, r.bG)([nR.A], () => nR.A.getChannels(t)),
@@ -2289,7 +2297,7 @@ function io(e) {
         S = i?.features.has(ey.GuildFeatures.COMMUNITY) ?? !1,
         x = (0, r.bG)([nk.A], () => nk.A.getChannelId()),
         v = (0, r.bG)([nM.A], () => nM.A.desyncedVoiceStatesCount);
-    return (0, l.jsx)(ia, {
+    return (0, l.jsx)(ir, {
         guildId: t,
         guild: i,
         onDragStart: n,
@@ -2313,45 +2321,45 @@ function io(e) {
         optInEnabled: !1,
     });
 }
-var ir = n(830507),
-    id = n(793322),
-    ic = n(317500);
-function iu() {
-    return (0, id.WU)("DM_SEARCH");
+var ic = n(830507),
+    iu = n(793322),
+    ih = n(317500);
+function ip() {
+    return (0, iu.WU)("DM_SEARCH");
 }
-let ih = a.memo(function () {
+let ig = a.memo(function () {
     let e = (0, r.bG)([ts.default], () => (ts.default.isLocked((0, Q.getPID)()) ? "true" : "false")),
         t = (0, nT.A)((e) => {
             let { channelId: t } = e;
             return t;
         });
     return (0, l.jsxs)("div", {
-        className: ic.AB,
+        className: ih.AB,
         children: [
             (0, l.jsx)("div", {
-                className: ic.ON,
+                className: ih.ON,
                 children: (0, l.jsx)("button", {
                     type: "button",
-                    className: ic.lU,
-                    onClick: iu,
+                    className: ih.lU,
+                    onClick: ip,
                     children: U.intl.string(U.t.LzcpeZ),
                 }),
             }),
-            (0, l.jsx)(ir.A, { padding: 8, theme: ey.NJ8.DARK, version: e, selectedChannelId: t }),
+            (0, l.jsx)(ic.A, { padding: 8, theme: ey.NJ8.DARK, version: e, selectedChannelId: t }),
             (0, l.jsx)("section", {
-                className: ic.C3,
+                className: ih.C3,
                 "aria-label": U.intl.string(U.t.StREWK),
                 children: (0, l.jsx)(nN.A, {}),
             }),
         ],
     });
 });
-var ip = n(307035);
-function ig(e) {
+var iA = n(307035);
+function im(e) {
     let { closePopout: t } = e;
-    return (0, l.jsx)(it, { onClose: t });
+    return (0, l.jsx)(is, { onClose: t });
 }
-class iA extends a.PureComponent {
+class iE extends a.PureComponent {
     static defaultProps = { contained: !1 };
     onDragStart = (e) => {
         let { dragStart: t } = this.props;
@@ -2361,59 +2369,59 @@ class iA extends a.PureComponent {
         let { selectedGuildId: e, locked: t, contained: n, className: i } = this.props,
             s =
                 null != e
-                    ? (0, l.jsx)(io, { guildId: e, onDragStart: this.onDragStart }, e)
-                    : (0, l.jsx)(is, {
+                    ? (0, l.jsx)(id, { guildId: e, onDragStart: this.onDragStart }, e)
+                    : (0, l.jsx)(ia, {
                           title: U.intl.string(U.t.YUU0RF),
-                          renderSettings: ig,
+                          renderSettings: im,
                           onDragStart: this.onDragStart,
-                          children: (0, l.jsx)(ih, {}),
+                          children: (0, l.jsx)(ig, {}),
                       }),
             a = n ? "div" : eN;
         return (0, l.jsxs)(a, {
-            className: v()(ip.E, { [ip.H]: !n }, i),
+            className: v()(iA.E, { [iA.H]: !n }, i),
             children: [(0, l.jsx)(np.A, { isOverlay: !0, disableAppDownload: !0, isVisible: !t }), s],
         });
     }
 }
-let im = r.Ay.connectStores([ng.A], () => ({ selectedGuildId: ng.A.getGuildId() }))(iA);
-var iE = n(465532),
-    iy = n(138399),
-    iS = n(414798),
-    ix = n(261268),
-    iv = n(480870),
-    iC = n(679528),
-    iI = n(626977),
-    i_ = n(544990),
-    iN = n(678655),
-    iT = n(355622),
-    iO = n(408018),
-    ij = n(520337),
-    iD = n(255397),
-    ib = n(692051),
-    iR = n(451909),
-    iw = n(926262),
-    iL = n(730276),
-    iM = n(118517),
-    ik = n(853145),
-    iP = n(522556),
-    iV = n(31717),
-    iG = n(517019),
-    iU = n(596344),
-    iz = n(203982),
-    iH = n(710272),
-    iW = n(799808),
-    iK = n(978940),
-    iB = n(960027),
-    iF = n(115354),
-    iY = n(609731),
-    iZ = n(788120),
-    iX = n(772838),
-    iJ = n(742589),
-    iQ = n(353428),
-    i$ = n(95701),
-    iq = n(470710),
-    i0 = n(893007);
-function i1(e) {
+let iy = r.Ay.connectStores([ng.A], () => ({ selectedGuildId: ng.A.getGuildId() }))(iE);
+var iS = n(465532),
+    ix = n(138399),
+    iv = n(414798),
+    iC = n(261268),
+    iI = n(480870),
+    i_ = n(679528),
+    iN = n(626977),
+    iT = n(544990),
+    iO = n(678655),
+    ij = n(355622),
+    iD = n(408018),
+    ib = n(520337),
+    iR = n(255397),
+    iw = n(692051),
+    iL = n(451909),
+    iM = n(926262),
+    ik = n(730276),
+    iP = n(118517),
+    iV = n(853145),
+    iG = n(522556),
+    iU = n(31717),
+    iz = n(517019),
+    iH = n(596344),
+    iW = n(203982),
+    iK = n(710272),
+    iB = n(799808),
+    iF = n(978940),
+    iY = n(960027),
+    iZ = n(115354),
+    iX = n(609731),
+    iJ = n(788120),
+    iQ = n(772838),
+    i$ = n(742589),
+    iq = n(353428),
+    i0 = n(95701),
+    i1 = n(470710),
+    i3 = n(893007);
+function i5(e) {
     switch (e) {
         case eD.Li.BOTTOM:
             return eD.Li.BOTTOM;
@@ -2425,49 +2433,49 @@ function i1(e) {
             return eD.Li.TOP;
     }
 }
-var i3 = n(620505);
-let i5 = Object.values(eD.Li).map((e) => 100 * e),
-    i2 = i5.map((e, t) => ({ value: t }));
-class i6 extends a.PureComponent {
+var i2 = n(620505);
+let i6 = Object.values(eD.Li).map((e) => 100 * e),
+    i8 = i6.map((e, t) => ({ value: t }));
+class i9 extends a.PureComponent {
     initialIndex = (function (e) {
         let t = 0;
         return (
-            i5.forEach((n, i) => {
-                Math.abs(n - e) < Math.abs(i5[t] - e) && (t = i);
+            i6.forEach((n, i) => {
+                Math.abs(n - e) < Math.abs(i6[t] - e) && (t = i);
             }),
             t
         );
     })(100 * this.props.opacity);
     handleUpdateBackgroundOpacity(e) {
-        (ei.A.setTextWidgetOpacity(i1(e / 100)),
+        (ei.A.setTextWidgetOpacity(i5(e / 100)),
             (0, ej.g)(ey.HAw.OVERLAY_SETTINGS_UPDATED, { text_opacity_slider: e }));
     }
     handlePreviewBackgroundOpacity(e) {
-        ei.A.setTextWidgetOpacity(i1(e / 100));
+        ei.A.setTextWidgetOpacity(i5(e / 100));
     }
     render() {
         return (0, l.jsx)("div", {
-            className: i3.kL,
+            className: i2.kL,
             children: (0, l.jsx)("div", {
-                className: i3.xJ,
-                children: (0, l.jsx)(i0.A, {
+                className: i2.xJ,
+                children: (0, l.jsx)(i3.A, {
                     label: U.intl.string(U.t.OVovCb),
                     defaultValue: this.initialIndex,
                     minValue: 0,
-                    maxValue: i2.length - 1,
-                    onChangeEnd: (e) => this.handleUpdateBackgroundOpacity(i5[e]),
-                    onChange: (e) => this.handlePreviewBackgroundOpacity(i5[e]),
-                    marks: i2,
+                    maxValue: i8.length - 1,
+                    onChangeEnd: (e) => this.handleUpdateBackgroundOpacity(i6[e]),
+                    onChange: (e) => this.handlePreviewBackgroundOpacity(i6[e]),
+                    marks: i8,
                     snapToMarks: !0,
-                    formatValue: (e) => `${i5[e]}%`,
+                    formatValue: (e) => `${i6[e]}%`,
                 }),
             }),
         });
     }
 }
-let i8 = r.Ay.connectStores([ts.default], () => ({ opacity: ts.default.getTextWidgetOpacity() }))(i6);
-var i9 = n(431052);
-class i4 extends a.Component {
+let i4 = r.Ay.connectStores([ts.default], () => ({ opacity: ts.default.getTextWidgetOpacity() }))(i9);
+var i7 = n(431052);
+class se extends a.Component {
     state = { showOpacitySlider: !1 };
     componentDidUpdate() {
         this.props.locked && this.state.showOpacitySlider && this.setState({ showOpacitySlider: !1 });
@@ -2495,18 +2503,18 @@ class i4 extends a.Component {
     renderCallButton() {
         let e,
             { channel: t, channelHasActiveCall: n, userIsInChannelCall: i, isBlocked: s } = this.props;
-        if (!(0, i$.Gw)(t.type)) return null;
-        let a = iK.PhoneCallIcon,
+        if (!(0, i0.Gw)(t.type)) return null;
+        let a = iF.PhoneCallIcon,
             o = !1;
         return (
             n
                 ? i
-                    ? ((e = U.intl.string(U.t["4ry6yi"])), (a = iB.PhoneHangUpIcon))
+                    ? ((e = U.intl.string(U.t["4ry6yi"])), (a = iY.PhoneHangUpIcon))
                     : (e = U.intl.string(U.t["0D/6Rz"]))
                 : s
                   ? ((e = U.intl.string(U.t.PHzjvX)), (o = !0))
                   : (e = U.intl.string(U.t.focH1t)),
-            (0, l.jsx)(iJ.A.Icon, { icon: a, tooltip: e, onClick: this.handleClickCall, disabled: o })
+            (0, l.jsx)(i$.A.Icon, { icon: a, tooltip: e, onClick: this.handleClickCall, disabled: o })
         );
     }
     renderWidgetButtons = () => {
@@ -2518,14 +2526,14 @@ class i4 extends a.Component {
                   children: [
                       this.renderCallButton(),
                       n
-                          ? (0, l.jsx)(iJ.A.Icon, {
-                                icon: iF.BrowserCheckeredIcon,
+                          ? (0, l.jsx)(i$.A.Icon, {
+                                icon: iZ.BrowserCheckeredIcon,
                                 tooltip: U.intl.string(U.t.OVovCb),
                                 onClick: this.handleOpenOpacitySettings,
                             })
                           : null,
-                      (0, l.jsx)(iJ.A.Icon, {
-                          icon: n ? iY.PinUprightSlashIcon : iZ.PinUprightIcon,
+                      (0, l.jsx)(i$.A.Icon, {
+                          icon: n ? iX.PinUprightSlashIcon : iJ.PinUprightIcon,
                           tooltip: i,
                           selected: n,
                           onClick: t,
@@ -2549,10 +2557,10 @@ class i4 extends a.Component {
             { showOpacitySlider: u } = this.state;
         return u && !n
             ? (0, l.jsxs)(eN.Bar, {
-                  className: i9.dl,
+                  className: i7.dl,
                   children: [
-                      (0, l.jsx)(i8, {}),
-                      (0, l.jsx)(iJ.A.Icon, {
+                      (0, l.jsx)(i4, {}),
+                      (0, l.jsx)(i$.A.Icon, {
                           icon: w.XSmallIcon,
                           onClick: this.handleCloseOpacitySettings,
                           tooltip: U.intl.string(U.t.cpT0Cq),
@@ -2562,10 +2570,10 @@ class i4 extends a.Component {
             : (0, l.jsx)(eN.Background, {
                   opacityOverride: n || d ? null : 1,
                   children: (0, l.jsx)("div", {
-                      className: v()(e, t, i9.N1),
+                      className: v()(e, t, i7.N1),
                       onMouseDown: o,
                       onContextMenu: r,
-                      children: (0, l.jsxs)(iJ.A, {
+                      children: (0, l.jsxs)(i$.A, {
                           guildId: i.guild_id,
                           channelId: i.id,
                           toolbar: this.renderWidgetButtons(),
@@ -2573,32 +2581,32 @@ class i4 extends a.Component {
                           children: [
                               d || n || c
                                   ? null
-                                  : (0, l.jsx)(iX.DragIcon, {
+                                  : (0, l.jsx)(iQ.DragIcon, {
                                         size: "custom",
                                         color: "currentColor",
-                                        className: v()(i9.co, t),
+                                        className: v()(i7.co, t),
                                         width: 20,
                                         height: 20,
                                     }),
-                              (0, iQ.zF)({ channel: i, channelName: s }),
-                              n ? null : (0, iQ.EP)(i, a),
+                              (0, iq.zF)({ channel: i, channelName: s }),
+                              n ? null : (0, iq.EP)(i, a),
                           ],
                       }),
                   }),
               });
     }
 }
-function i7(e) {
+function st(e) {
     let { channel: t, ...n } = e,
         i = (0, r.bG)([e7.Ay, e6.A], () => {
             let e = e7.Ay.getVoiceChannelId();
             return e6.A.getChannel(e);
         }),
         s = (0, r.bG)([e8.A], () => e8.A.getGuild(t.guild_id)),
-        a = (0, r.bG)([iq.A], () => iq.A.isCallActive(t.id)),
+        a = (0, r.bG)([i1.A], () => i1.A.isCallActive(t.id)),
         o = (0, tT.Ay)(t),
         d = (0, r.bG)([tj.A], () => !!t.isDM() && null != t.getRecipientId() && tj.A.isBlocked(t.getRecipientId()));
-    return (0, l.jsx)(i4, {
+    return (0, l.jsx)(se, {
         channel: t,
         channelName: o,
         guild: s,
@@ -2608,18 +2616,18 @@ function i7(e) {
         ...n,
     });
 }
-var se = n(381941),
-    st = n(650583),
-    sn = n(732753);
-let si = eD.Li.TOP;
-class ss extends a.Component {
+var sn = n(381941),
+    si = n(650583),
+    ss = n(732753);
+let sl = eD.Li.TOP;
+class sa extends a.Component {
     textAreaRef = a.createRef();
     constructor(e) {
-        (super(e), iV.A.addChangeListener(this.draftDidChange));
-        let t = iV.A.getDraft(e.channel.id, iV.C.ChannelMessage);
-        ((this.state = { ...(0, iO.ur)(t), focused: !1, contentWarningProps: null }),
-            iz._.subscribe(ey.jej.TEXTAREA_FOCUS, this.focusInput),
-            iz._.subscribe(ey.jej.TEXTAREA_BLUR, this.blurInput));
+        (super(e), iU.A.addChangeListener(this.draftDidChange));
+        let t = iU.A.getDraft(e.channel.id, iU.C.ChannelMessage);
+        ((this.state = { ...(0, iD.ur)(t), focused: !1, contentWarningProps: null }),
+            iW._.subscribe(ey.jej.TEXTAREA_FOCUS, this.focusInput),
+            iW._.subscribe(ey.jej.TEXTAREA_BLUR, this.blurInput));
     }
     componentDidUpdate(e) {
         (e.channel.id !== this.props.channel.id && this.draftDidChange(this.props),
@@ -2627,22 +2635,22 @@ class ss extends a.Component {
                 this.setState({ focused: !0 }));
     }
     componentWillUnmount() {
-        (iV.A.removeChangeListener(this.draftDidChange),
-            iz._.unsubscribe(ey.jej.TEXTAREA_FOCUS, this.focusInput),
-            iz._.unsubscribe(ey.jej.TEXTAREA_BLUR, this.blurInput));
+        (iU.A.removeChangeListener(this.draftDidChange),
+            iW._.unsubscribe(ey.jej.TEXTAREA_FOCUS, this.focusInput),
+            iW._.unsubscribe(ey.jej.TEXTAREA_BLUR, this.blurInput));
     }
     draftDidChange = (() => {
         var e = this;
         return function () {
             let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : e.props,
                 { textValue: n } = e.state,
-                i = iV.A.getDraft(t.channel.id, iV.C.ChannelMessage);
-            n !== i && "" === i && e.setState((0, iO.ur)(i));
+                i = iU.A.getDraft(t.channel.id, iU.C.ChannelMessage);
+            n !== i && "" === i && e.setState((0, iD.ur)(i));
         };
     })();
     handleTextareaKeyDown = (e) => {
         if (
-            e.key === st.dh.ARROW_UP &&
+            e.key === si.dh.ARROW_UP &&
             !e.shiftKey &&
             !e.altKey &&
             !e.ctrlKey &&
@@ -2651,16 +2659,16 @@ class ss extends a.Component {
         ) {
             e.preventDefault();
             let { channel: t } = this.props,
-                n = iU.A.getLastEditableMessage(t.id);
-            null != n && iy.A.startEditMessageRecord(t.id, n);
+                n = iH.A.getLastEditableMessage(t.id);
+            null != n && ix.A.startEditMessageRecord(t.id, n);
         }
     };
     handleTextareaChange = (e, t, n) => {
         let {
             channel: { id: i },
         } = this.props;
-        (iE.A.changeDraft(i, this.state.textValue, iV.C.ChannelMessage),
-            "" !== t ? iS.A.startTyping(i) : iS.A.stopTyping(i),
+        (iS.A.changeDraft(i, this.state.textValue, iU.C.ChannelMessage),
+            "" !== t ? iv.A.startTyping(i) : iv.A.stopTyping(i),
             this.setState({ textValue: t, richValue: n }));
     };
     handleSendMessage = (e) => {
@@ -2668,21 +2676,21 @@ class ss extends a.Component {
             { channel: n, pendingReply: i, isTemporarilyActive: s } = this.props;
         return 0 === t.length
             ? Promise.resolve({ shouldClear: !1, shouldRefocus: !0 })
-            : (0, iH.i)({
+            : (0, iK.i)({
                   openWarningPopout: (e) => this.setState({ contentWarningProps: e }),
-                  type: iT.oU.OVERLAY,
+                  type: ij.oU.OVERLAY,
                   content: t,
                   channel: n,
               }).then((e) => {
                   let { valid: l, failureReason: a } = e;
                   if (!l)
                       return a === ey.X8x.SLOWMODE_COOLDOWN
-                          ? (iz._.dispatch(ey.jej.EMPHASIZE_SLOWMODE_COOLDOWN), { shouldClear: !1, shouldRefocus: !0 })
+                          ? (iW._.dispatch(ey.jej.EMPHASIZE_SLOWMODE_COOLDOWN), { shouldClear: !1, shouldRefocus: !0 })
                           : { shouldClear: !1, shouldRefocus: !1 };
-                  let o = iy.A.getSendMessageOptionsForReply(i);
-                  return (iy.A.sendMessage(n.id, iR.Ay.parse(n, t), !0, { ...o, location: se.Hx.OVERLAY }),
-                  this.setState((0, iO.N3)()),
-                  (0, iM.Jx)(n.id),
+                  let o = ix.A.getSendMessageOptionsForReply(i);
+                  return (ix.A.sendMessage(n.id, iL.Ay.parse(n, t), !0, { ...o, location: sn.Hx.OVERLAY }),
+                  this.setState((0, iD.N3)()),
+                  (0, iP.Jx)(n.id),
                   s)
                       ? (ei.A.deactivateAllRegions(), { shouldClear: !1, shouldRefocus: !1 })
                       : { shouldClear: !0, shouldRefocus: !0 };
@@ -2695,12 +2703,12 @@ class ss extends a.Component {
         this.setState({ focused: !1 });
     };
     renderAttachButton = (e, t) =>
-        (0, l.jsx)(ij.A, {
+        (0, l.jsx)(ib.A, {
             className: t,
             channel: this.props.channel,
-            draftType: iV.C.ChannelMessage,
+            draftType: iU.C.ChannelMessage,
             editorTextContent: this.state.textValue,
-            setValue: (e) => this.handleTextareaChange(null, e, (0, iO.x7)(e)),
+            setValue: (e) => this.handleTextareaChange(null, e, (0, iD.x7)(e)),
             canOnlyUseTextCommands: e,
         });
     render() {
@@ -2720,16 +2728,16 @@ class ss extends a.Component {
                             null != a,
                             "ConnectedChannelTextArea.render - renderPopout: contentWarningProps cannot be null",
                         ),
-                        (0, l.jsx)(iw.A, { onClose: t, ...a })
+                        (0, l.jsx)(iM.A, { onClose: t, ...a })
                     );
                 },
                 children: () =>
-                    (0, l.jsx)(iD.Ay, {
+                    (0, l.jsx)(iR.Ay, {
                         ...n,
                         ref: this.textAreaRef,
                         renderAttachButton: this.renderAttachButton,
                         channel: e,
-                        type: iT.oU.OVERLAY,
+                        type: ij.oU.OVERLAY,
                         onFocus: () => this.setState({ focused: !0 }),
                         onBlur: () => this.setState({ focused: !1 }),
                         placeholder: t,
@@ -2742,26 +2750,26 @@ class ss extends a.Component {
                     }),
             });
         return e.isPrivate()
-            ? (0, l.jsx)(i_.A, { channel: e, children: r }, e.id)
-            : (0, l.jsx)(iN.A, { channel: e, children: r }, e.id);
+            ? (0, l.jsx)(iT.A, { channel: e, children: r }, e.id)
+            : (0, l.jsx)(iO.A, { channel: e, children: r }, e.id);
     }
 }
-function sl(e) {
+function so(e) {
     let { disableInteractions: t, disableAnimations: n, children: i } = e,
         s = a.useMemo(() => ({ disableInteractions: t, disableAnimations: n }), [t, n]);
-    return (0, l.jsx)(ib.Y.Provider, { value: s, children: i });
+    return (0, l.jsx)(iw.Y.Provider, { value: s, children: i });
 }
-class sa extends a.PureComponent {
+class sr extends a.PureComponent {
     componentDidUpdate(e) {
         let { channel: t, activated: n } = this.props;
-        ((0, iW.Mw)(e, this.props, this.shouldDisplay),
+        ((0, iB.Mw)(e, this.props, this.shouldDisplay),
             null != t &&
                 n &&
                 !e.activated &&
                 (0, ej.g)(ey.HAw.OVERLAY_UNLOCKED, { channel_id: t.id, channel_type: t.type, guild_id: t.guild_id }));
     }
     componentDidMount() {
-        (0, iW.j_)(this.props, this.shouldDisplay());
+        (0, iB.j_)(this.props, this.shouldDisplay());
     }
     handlePin = () => {
         let e = !this.props.pinned;
@@ -2801,29 +2809,29 @@ class sa extends a.PureComponent {
         return (
             (e =
                 m && null != s
-                    ? (0, l.jsx)(iP.A, { guild: s, channelId: t.id })
+                    ? (0, l.jsx)(iG.A, { guild: s, channelId: t.id })
                     : (0, l.jsx)(
-                          iL.A,
+                          ik.A,
                           {
                               channel: t,
-                              className: sn.Wk,
+                              className: ss.Wk,
                               forceCompact: c,
                               showNewMessagesBar: !g,
-                              scrollerClassName: c ? sn.XG : void 0,
+                              scrollerClassName: c ? ss.XG : void 0,
                               showingQuarantineBanner: !1,
                           },
                           t.id,
                       )),
-            (0, l.jsx)(sl, {
+            (0, l.jsx)(so, {
                 disableInteractions: c && o && !r,
                 disableAnimations: c && g && !r,
                 children: (0, l.jsxs)(a.Fragment, {
                     children: [
-                        !o && !u && (0, l.jsx)(iI.A, { channel: t, guild: s }),
+                        !o && !u && (0, l.jsx)(iN.A, { channel: t, guild: s }),
                         (0, l.jsx)(eN.Background, {
-                            opacityOverride: o || u ? null : si,
+                            opacityOverride: o || u ? null : sl,
                             children: (0, l.jsx)("div", {
-                                className: v()(sn.MJ, { [sn.Id]: h, [sn.$p]: c && o && !r }),
+                                className: v()(ss.MJ, { [ss.Id]: h, [ss.$p]: c && o && !r }),
                                 children: e,
                             }),
                         }),
@@ -2832,21 +2840,21 @@ class sa extends a.PureComponent {
                             : (0, l.jsx)("div", {
                                   children: f
                                       ? (0, l.jsx)(eN.Background, {
-                                            opacityOverride: o || u ? null : si,
+                                            opacityOverride: o || u ? null : sl,
                                             children: (0, l.jsxs)("div", {
-                                                className: sn.z8,
+                                                className: ss.z8,
                                                 children: [
-                                                    (0, l.jsx)(ss, {
+                                                    (0, l.jsx)(sa, {
                                                         channel: t,
                                                         placeholder: n,
                                                         isTemporarilyActive: r,
                                                         pendingReply: p,
                                                     }),
                                                     (0, l.jsx)("div", {
-                                                        className: sn.V_,
-                                                        children: (0, l.jsx)(ix.Ay, {
+                                                        className: ss.V_,
+                                                        children: (0, l.jsx)(iC.Ay, {
                                                             channel: t,
-                                                            className: sn.IW,
+                                                            className: ss.IW,
                                                             isInTextChannel: !0,
                                                         }),
                                                     }),
@@ -2854,11 +2862,11 @@ class sa extends a.PureComponent {
                                             }),
                                         })
                                       : (0, l.jsx)("div", {
-                                            className: sn.Zl,
+                                            className: ss.Zl,
                                             children: (0, l.jsx)(eN.Background, {
                                                 opacityOverride: eD.Li.LOWER,
                                                 children: (0, l.jsx)("div", {
-                                                    className: v()(sn.ew, sn.__invalid_mediumBackgroundOpacity),
+                                                    className: v()(ss.ew, ss.__invalid_mediumBackgroundOpacity),
                                                     children:
                                                         null != A && A.length > 0
                                                             ? U.intl.formatToPlainString(U.t["9TkYMO"], {
@@ -2887,8 +2895,8 @@ class sa extends a.PureComponent {
                     n.e(146652),
                     n.e(189673),
                     n.e(491001),
-                    n.e(576432),
                     n.e(797558),
+                    n.e(576432),
                     n.e(451162),
                     n.e(576665),
                     n.e(245996),
@@ -2941,7 +2949,7 @@ class sa extends a.PureComponent {
         return (0, l.jsx)(eN, {
             className: v()(
                 p,
-                { [sn.yw]: !n, [sn.CP]: n, [sn.xt]: h, [sn.iM]: c, [sn.ip]: u, [sn.dp]: n, "overlay-unlocked": !t },
+                { [ss.yw]: !n, [ss.CP]: n, [ss.xt]: h, [ss.iM]: c, [ss.ip]: u, [ss.dp]: n, "overlay-unlocked": !t },
                 o,
             ),
             type: r,
@@ -2950,7 +2958,7 @@ class sa extends a.PureComponent {
         });
     }
     renderContainedWrapper(e) {
-        return (0, l.jsx)("div", { className: sn.k_, children: e });
+        return (0, l.jsx)("div", { className: ss.k_, children: e });
     }
     shouldDisplay() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.props;
@@ -2961,9 +2969,9 @@ class sa extends a.PureComponent {
         if (null == t || !this.shouldDisplay()) return null;
         let o = (0, l.jsxs)(a.Fragment, {
             children: [
-                (0, l.jsx)(i7, {
-                    draggableClassName: sn.bl,
-                    className: sn.fB,
+                (0, l.jsx)(st, {
+                    draggableClassName: ss.bl,
+                    className: ss.fB,
                     channel: t,
                     locked: e,
                     pinned: n,
@@ -2974,13 +2982,13 @@ class sa extends a.PureComponent {
                     onMouseDown: this.moveDragStart,
                 }),
                 this.renderContent(),
-                e || i ? null : (0, l.jsx)("div", { className: sn.cB, onMouseDown: this.resizeDragStart }),
+                e || i ? null : (0, l.jsx)("div", { className: ss.cB, onMouseDown: this.resizeDragStart }),
             ],
         });
         return s ? this.renderContainedWrapper(o) : this.renderWidgetWrapper(o);
     }
 }
-function so(e) {
+function sd(e) {
     let { contained: t = !1, ...n } = e,
         i = (0, r.bG)([ng.A], () => ng.A.getGuildId()),
         s = (0, r.bG)([e7.Ay], () => e7.Ay.getChannelId(i)),
@@ -2993,14 +3001,14 @@ function so(e) {
             !t && ts.default.isPreviewingInGame(),
         ]),
         p = (0, r.bG)([e8.A], () => e8.A.getGuild(i)),
-        g = (0, r.bG)([iG.A], () => null != i && iG.A.didAgree(i)),
+        g = (0, r.bG)([iz.A], () => null != i && iz.A.didAgree(i)),
         A = null != a && a.isPrivate() ? a.getRecipientId() : null,
-        m = (0, r.bG)([ik.A], () => (null != s ? ik.A.getPendingReply(s) : void 0)),
+        m = (0, r.bG)([iV.A], () => (null != s ? iV.A.getPendingReply(s) : void 0)),
         f = (0, r.bG)([tx.default], () => (null != A ? tx.default.getUser(A) : null)),
-        { placeholder: E } = (0, iv.A)({ channel: a });
+        { placeholder: E } = (0, iI.A)({ channel: a });
     return null != a && null != p && ey.kvI.GUILD_THREADS_ONLY.has(a.type)
-        ? (0, l.jsx)(iC.default, {})
-        : (0, l.jsx)(sa, {
+        ? (0, l.jsx)(i_.default, {})
+        : (0, l.jsx)(sr, {
               guild: p,
               channel: a,
               user: f,
@@ -3016,82 +3024,82 @@ function so(e) {
               ...n,
           });
 }
-var sr = n(42853);
-function sd(e) {
+var sc = n(42853);
+function su(e) {
     let { dragStart: t, dragging: n, pinned: i, locked: s, className: a } = e;
     return (0, l.jsxs)(eN, {
-        className: v()(sr.i, a),
+        className: v()(sc.i, a),
         children: [
-            (0, l.jsx)(im, { contained: !0, dragStart: t, locked: s }),
-            (0, l.jsx)(so, { dragStart: t, locked: s, pinned: i, dragging: n, contained: !0 }),
+            (0, l.jsx)(iy, { contained: !0, dragStart: t, locked: s }),
+            (0, l.jsx)(sd, { dragStart: t, locked: s, pinned: i, dragging: n, contained: !0 }),
         ],
     });
 }
-var sc = n(646514),
-    su = n(319060),
-    sh = n(983851),
-    sp = n(959988),
-    sg = n(401843),
-    sA = n(717558),
-    sm = n(429913),
-    sf = n(769015),
-    sE = n(652896),
-    sy = n(277680),
-    sS = n(118277),
-    sx = n(22705),
-    sv = n(994314),
-    sC = n(209932),
-    sI = n(63995),
-    s_ = n(597886),
-    sN = n(520006),
-    sT = n(352018),
-    sO = n(481947),
-    sj = n(760751),
-    sD = n(485296),
-    sb = n(996439),
-    sR = n(427262),
-    sw = n(561028),
-    sL = n(83107),
-    sM = n(831544),
-    sk = n(990836),
-    sP = n(597601),
-    sV = n(827343),
-    sG = n(951001),
-    sU = n(42473),
-    sz = n(926641),
-    sH = n(382404),
-    sW = n(977997),
-    sK = n(572487),
-    sB = n(73620),
-    sF = n(187529);
-class sY extends a.PureComponent {
+var sh = n(646514),
+    sp = n(319060),
+    sg = n(983851),
+    sA = n(959988),
+    sm = n(401843),
+    sf = n(717558),
+    sE = n(429913),
+    sy = n(769015),
+    sS = n(652896),
+    sx = n(277680),
+    sv = n(118277),
+    sC = n(22705),
+    sI = n(994314),
+    s_ = n(209932),
+    sN = n(63995),
+    sT = n(597886),
+    sO = n(520006),
+    sj = n(352018),
+    sD = n(481947),
+    sb = n(760751),
+    sR = n(485296),
+    sw = n(996439),
+    sL = n(427262),
+    sM = n(561028),
+    sk = n(83107),
+    sP = n(831544),
+    sV = n(990836),
+    sG = n(597601),
+    sU = n(827343),
+    sz = n(951001),
+    sH = n(42473),
+    sW = n(926641),
+    sK = n(382404),
+    sB = n(977997),
+    sF = n(572487),
+    sY = n(73620),
+    sZ = n(187529);
+class sX extends a.PureComponent {
     rtcConnectionStatusRef = a.createRef();
     handleToggleSelfMute = () => {
         let { context: e } = this.props;
-        sV.default.toggleSelfMute({ context: e, location: "Overlay Controls" });
+        sU.default.toggleSelfMute({ context: e, location: "Overlay Controls" });
     };
     handleToggleSelfDeaf = () => {
         let { context: e } = this.props;
-        sV.default.toggleSelfDeaf({ context: e, location: "Overlay Controls" });
+        sU.default.toggleSelfDeaf({ context: e, location: "Overlay Controls" });
     };
     handleDisconnect() {
         t_.default.selectVoiceChannel(null);
     }
     renderPopout = (e) => {
         let { lobbyId: t } = this.props;
-        return (0, l.jsx)(sz.A, { channelId: e, lobbyId: t, isOverlay: !0 });
+        return (0, l.jsx)(sW.A, { channelId: e, lobbyId: t, isOverlay: !0 });
     };
     renderChannelLink(e) {
         let { guild: t } = this.props,
             n = (0, tT.m1)(e, tx.default, tj.A),
             i = null != t ? `${n} / ${t.name}` : n,
             s = null != t ? t.id : ey.ME;
-        return (0, l.jsx)(sw.N_, {
+        return (0, l.jsx)(sM.N_, {
             to: ey.BVt.CHANNEL(s),
             onClick: (t) => {
-                (t.stopPropagation(), sG.A.channelListScrollTo(s, e.id));
+                (t.stopPropagation(), sz.A.channelListScrollTo(s, e.id));
             },
-            children: (0, l.jsx)(sv.A, { className: sF.Ix, children: i }),
+            children: (0, l.jsx)(sI.A, { className: sZ.Ix, children: i }),
         });
     }
     render() {
@@ -3111,13 +3119,13 @@ class sY extends a.PureComponent {
         return null == s
             ? null
             : (0, l.jsx)(eN.Bar, {
-                  className: v()(e, sB.ne, { [sB.CW]: !n }),
+                  className: v()(e, sY.ne, { [sY.CW]: !n }),
                   children: (0, l.jsxs)(eN.Content, {
-                      className: v()(t, sB.Qs),
+                      className: v()(t, sY.Qs),
                       dynamicSize: !0,
                       children: [
                           (0, l.jsx)("div", {
-                              className: sF.vW,
+                              className: sZ.vW,
                               children: (0, l.jsx)(nm.Y, {
                                   targetElementRef: this.rtcConnectionStatusRef,
                                   renderPopout: () => this.renderPopout(s.id),
@@ -3126,7 +3134,7 @@ class sY extends a.PureComponent {
                                       (0, l.jsx)(D.D, {
                                           ...e,
                                           innerRef: this.rtcConnectionStatusRef,
-                                          children: (0, l.jsx)(sH.A, {
+                                          children: (0, l.jsx)(sK.A, {
                                               channelId: s.id,
                                               quality: a,
                                               lastPing: o,
@@ -3140,23 +3148,23 @@ class sY extends a.PureComponent {
                           (0, l.jsxs)(e$.A, {
                               grow: 0,
                               children: [
-                                  (0, l.jsx)(sU.A, {
+                                  (0, l.jsx)(sH.A, {
                                       tooltipText: u ? U.intl.string(U.t.YqAjXy) : U.intl.string(U.t.w4m945),
-                                      icon: u ? sL.MicrophoneSlashIcon : sM.MicrophoneIcon,
-                                      iconForeground: u ? sB.of : null,
+                                      icon: u ? sk.MicrophoneSlashIcon : sP.MicrophoneIcon,
+                                      iconForeground: u ? sY.of : null,
                                       onClick: this.handleToggleSelfMute,
                                   }),
-                                  (0, l.jsx)(sU.A, {
+                                  (0, l.jsx)(sH.A, {
                                       tooltipText: c ? U.intl.string(U.t["2US872"]) : U.intl.string(U.t.wjcRFX),
-                                      icon: c ? sk.HeadphonesSlashIcon : sP.HeadphonesIcon,
+                                      icon: c ? sV.HeadphonesSlashIcon : sG.HeadphonesIcon,
                                       onClick: this.handleToggleSelfDeaf,
-                                      iconForeground: c ? sB.of : null,
+                                      iconForeground: c ? sY.of : null,
                                   }),
                                   null == i &&
-                                      (0, l.jsx)(sU.A, {
+                                      (0, l.jsx)(sH.A, {
                                           tooltipText: U.intl.string(U.t["6vrfgt"]),
                                           onClick: this.handleDisconnect,
-                                          icon: iB.PhoneHangUpIcon,
+                                          icon: iY.PhoneHangUpIcon,
                                       }),
                               ],
                           }),
@@ -3165,16 +3173,16 @@ class sY extends a.PureComponent {
               });
     }
 }
-function sZ(e) {
+function sJ(e) {
     let { context: t, lobbyId: n, channel: i, ...s } = e,
         a = (0, r.bG)([e8.A], () => e8.A.getGuild(i?.getGuildId())),
-        o = (0, r.bG)([sW.A], () => null != i && sW.A.hasVideo(i.id)),
+        o = (0, r.bG)([sB.A], () => null != i && sB.A.hasVideo(i.id)),
         [d, c] = (0, r.yK)([e4.Ay], () => [
             e4.Ay.isSelfMute(t) || e4.Ay.isSelfMutedTemporarily(t),
             e4.Ay.isSelfDeaf(t),
         ]),
-        [u, h, p] = (0, r.yK)([sK.A], () => [sK.A.getConnectionState(n), sK.A.getLastPing(n), sK.A.getQuality(n)]);
-    return (0, l.jsx)(sY, {
+        [u, h, p] = (0, r.yK)([sF.A], () => [sF.A.getConnectionState(n), sF.A.getLastPing(n), sF.A.getQuality(n)]);
+    return (0, l.jsx)(sX, {
         ...s,
         context: t,
         lobbyId: n,
@@ -3188,9 +3196,9 @@ function sZ(e) {
         quality: p,
     });
 }
-var sX = n(731854),
-    sJ = n(639822);
-function sQ(e) {
+var sQ = n(731854),
+    s$ = n(639822);
+function sq(e) {
     let {
             flipped: t = !1,
             locked: n = !1,
@@ -3208,26 +3216,26 @@ function sQ(e) {
         m = (0, r.bG)([e4.Ay], () => e4.Ay.isLocalMute(i.id)),
         f = (0, r.bG)([e2.A], () => e2.A.getCurrentUserActiveStream()),
         E = (0, r.yK)([e2.A], () => (null != f ? e2.A.getViewerIds(f) : [])),
-        y = (0, sA.A)({ userId: i.id, context: p }),
-        S = (0, r.bG)([sC.A], () => sC.A.isUserPlayingSounds(i.id)),
+        y = (0, sf.A)({ userId: i.id, context: p }),
+        S = (0, r.bG)([s_.A], () => s_.A.isUserPlayingSounds(i.id)),
         x = y || S,
-        C = (0, r.bG)([sD.A], () => sD.A.isPrioritySpeaker(i.id, p)),
+        C = (0, r.bG)([sR.A], () => sR.A.isPrioritySpeaker(i.id, p)),
         I = (0, r.bG)([e2.A], () => null != e2.A.getStreamForUser(i.id, g)),
         _ = a.useMemo(() => null != f && f.ownerId !== i.id && E.includes(i.id), [f, i.id, E]);
     if (d === ey.f5z.ONLY_WHILE_SPEAKING && n && !x) return null;
     let { mute: N, selfMute: T, suppress: O, deaf: j, selfDeaf: D } = A;
-    return (0, l.jsx)(sO.Ay, {
+    return (0, l.jsx)(sD.Ay, {
         guildId: g,
         onClick: n ? void 0 : (e) => u?.(e, i),
         onContextMenu: n ? void 0 : (e) => h?.(e, i),
-        className: v()(sJ.TX, { [sJ.zj]: !x, [sJ.bG]: !n }),
+        className: v()(s$.TX, { [s$.zj]: !x, [s$.bG]: !n }),
         user: i,
         nick: s,
         speaking: !1,
         playingSoundboard: !1,
         flipped: t,
         isStreaming: I,
-        iconClassName: v()(sJ.Ow, { [sJ.xt]: n }),
+        iconClassName: v()(s$.Ow, { [s$.xt]: n }),
         isWatching: _,
         isOverlay: !0,
         size: c,
@@ -3237,14 +3245,14 @@ function sQ(e) {
         serverMute: N || O,
         deaf: j || D,
         serverDeaf: j,
-        userNameClassName: v()(sJ.Xh, {
-            [sJ.xt]: n,
-            [sJ.R]: n && (o === ey.pwA.NEVER || (!x && o === ey.pwA.ONLY_WHILE_SPEAKING)),
+        userNameClassName: v()(s$.Xh, {
+            [s$.xt]: n,
+            [s$.R]: n && (o === ey.pwA.NEVER || (!x && o === ey.pwA.ONLY_WHILE_SPEAKING)),
         }),
     });
 }
-class s$ extends a.PureComponent {
-    static defaultProps = { context: sX.x.DEFAULT };
+class s0 extends a.PureComponent {
+    static defaultProps = { context: sQ.x.DEFAULT };
     handleUserContextMenu = (e, t) => {
         let { context: i } = this.props;
         (0, eB.L3)(e, async () => {
@@ -3252,8 +3260,8 @@ class s$ extends a.PureComponent {
                 n.e(463317),
                 n.e(893190),
                 n.e(189673),
-                n.e(576432),
                 n.e(797558),
+                n.e(576432),
                 n.e(451162),
                 n.e(576665),
                 n.e(624198),
@@ -3285,7 +3293,7 @@ class s$ extends a.PureComponent {
     };
     handleStopStream = () => {
         let { stream: e } = this.props;
-        null != e && sg.vN((0, sE._z)(e));
+        null != e && sm.vN((0, sS._z)(e));
     };
     renderVoiceUsers() {
         let {
@@ -3305,11 +3313,11 @@ class s$ extends a.PureComponent {
                 if (null == r || null == o || null == e) return null;
                 let p = s || a;
                 return (0, l.jsx)(
-                    sQ,
+                    sq,
                     {
                         guildId: o?.guild_id,
                         user: r,
-                        nick: h?.nick ?? sR.Ay.getName(r),
+                        nick: h?.nick ?? sL.Ay.getName(r),
                         flipped: c,
                         voiceState: u,
                         displayNameMode: n,
@@ -3324,37 +3332,37 @@ class s$ extends a.PureComponent {
                 );
             });
         return (0, l.jsx)(eN.Body, {
-            className: v()({ [su.A.VOICE_WIDGET_TOP_MARGIN]: s, [sJ.mn]: s }),
-            children: (0, l.jsx)(sO.Wr, { className: sJ.tA, children: u }),
+            className: v()({ [sp.A.VOICE_WIDGET_TOP_MARGIN]: s, [s$.mn]: s }),
+            children: (0, l.jsx)(sD.Wr, { className: s$.tA, children: u }),
         });
     }
     renderHeader() {
         let { pinned: e, title: t, isPreviewingInGame: n } = this.props;
         return (0, l.jsxs)(eN.Bar, {
-            className: v()(sJ.bl, { [sJ.VH]: n }),
+            className: v()(s$.bl, { [s$.VH]: n }),
             children: [
                 (0, l.jsxs)(eN.Content, {
                     dynamicSize: !0,
-                    className: v()(sJ.Qs, { [sJ.R]: n }),
+                    className: v()(s$.Qs, { [s$.R]: n }),
                     children: [
-                        (0, l.jsx)(iX.DragIcon, {
+                        (0, l.jsx)(iQ.DragIcon, {
                             size: "custom",
-                            color: sc.A.unsafe_rawColors.WHITE.css,
+                            color: sh.A.unsafe_rawColors.WHITE.css,
                             width: 20,
                             height: 20,
-                            className: v()(sJ.Kk, sJ.zj, sJ.co),
+                            className: v()(s$.Kk, s$.zj, s$.co),
                         }),
-                        (0, l.jsx)(sh.VoiceNormalIcon, {
+                        (0, l.jsx)(sg.VoiceNormalIcon, {
                             size: "custom",
-                            color: sc.A.unsafe_rawColors.WHITE.css,
+                            color: sh.A.unsafe_rawColors.WHITE.css,
                             width: 20,
                             height: 20,
-                            className: v()(sJ.Kk, sJ.zj, sJ.Xk),
+                            className: v()(s$.Kk, s$.zj, s$.Xk),
                         }),
-                        (0, l.jsx)(nq.E, {
+                        (0, l.jsx)(n0.E, {
                             variant: "body-md/normal",
-                            style: { color: sc.A.unsafe_rawColors.PRIMARY_200.css },
-                            className: sJ.DD,
+                            style: { color: sh.A.unsafe_rawColors.PRIMARY_200.css },
+                            className: s$.DD,
                             children: t,
                         }),
                     ],
@@ -3371,7 +3379,7 @@ class s$ extends a.PureComponent {
                 n
                     ? null
                     : (0, l.jsx)(eN.Icon, {
-                          icon: e ? iY.PinUprightSlashIcon : iZ.PinUprightIcon,
+                          icon: e ? iX.PinUprightSlashIcon : iJ.PinUprightIcon,
                           label: e ? U.intl.string(U.t.cSu80j) : U.intl.string(U.t.cM8Vnm),
                           onClick: this.handlePin,
                           tooltipPosition: "left",
@@ -3393,30 +3401,30 @@ class s$ extends a.PureComponent {
             stream: r,
         } = this.props;
         if (e || null == r || null == i) return null;
-        let { sanitizedTitle: d, title: c } = (0, sy.A)(a);
+        let { sanitizedTitle: d, title: c } = (0, sx.A)(a);
         return (0, l.jsx)(eN.Bar, {
-            className: v()(sJ.Wm, { [sJ.R]: n, [sJ.CW]: !t }),
+            className: v()(s$.Wm, { [s$.R]: n, [s$.CW]: !t }),
             children: (0, l.jsxs)(eN.Content, {
-                className: sJ.Vb,
+                className: s$.Vb,
                 dynamicSize: !0,
                 children: [
                     (0, l.jsxs)("div", {
-                        className: sJ.gk,
+                        className: s$.gk,
                         children: [
                             o?.id != null && o.id === s?.id
-                                ? (0, l.jsx)(sf.A, { className: sJ.Gt, game: s })
-                                : (0, l.jsx)(sS.A, { title: d }),
+                                ? (0, l.jsx)(sy.A, { className: s$.Gt, game: s })
+                                : (0, l.jsx)(sv.A, { title: d }),
                             (0, l.jsxs)(e$.A, {
                                 direction: e$.A.Direction.VERTICAL,
                                 justify: e$.A.Justify.BETWEEN,
-                                className: sJ.gA,
+                                className: s$.gA,
                                 children: [
-                                    (0, l.jsx)(nq.E, {
-                                        className: sJ.$A,
+                                    (0, l.jsx)(n0.E, {
+                                        className: s$.$A,
                                         variant: "body-sm/normal",
                                         children: U.intl.string(U.t.XKYej5),
                                     }),
-                                    (0, l.jsx)(sv.A, { children: o?.name ?? c }),
+                                    (0, l.jsx)(sI.A, { children: o?.name ?? c }),
                                 ],
                             }),
                         ],
@@ -3425,29 +3433,29 @@ class s$ extends a.PureComponent {
                         grow: 0,
                         children: [
                             (0, l.jsx)("div", {
-                                className: sJ.yf,
-                                children: (0, l.jsx)(sN.A, {
+                                className: s$.yf,
+                                children: (0, l.jsx)(sO.A, {
                                     stream: r,
-                                    iconClassName: sJ.Nd,
+                                    iconClassName: s$.Nd,
                                     appContext: ey.BRT.OVERLAY,
                                 }),
                             }),
                             (0, l.jsx)("div", {
-                                className: sJ.yf,
-                                children: (0, l.jsx)(sT.A, { stream: r, appContext: ey.BRT.OVERLAY }),
+                                className: s$.yf,
+                                children: (0, l.jsx)(sj.A, { stream: r, appContext: ey.BRT.OVERLAY }),
                             }),
                             (0, l.jsx)("div", {
-                                className: sJ.yf,
+                                className: s$.yf,
                                 children: (0, l.jsx)(eE.m, {
                                     asContainer: !0,
                                     text: U.intl.string(U.t.S5anIc),
                                     children: (0, l.jsx)(D.D, {
                                         onClick: this.handleStopStream,
                                         "aria-label": U.intl.string(U.t.S5anIc),
-                                        children: (0, l.jsx)(sp.ScreenXIcon, {
+                                        children: (0, l.jsx)(sA.ScreenXIcon, {
                                             size: "md",
                                             color: "currentColor",
-                                            className: sJ.Nd,
+                                            className: s$.Nd,
                                         }),
                                     }),
                                 }),
@@ -3459,10 +3467,10 @@ class s$ extends a.PureComponent {
         });
     }
     componentDidMount() {
-        (0, iW.j_)(this.props, this.shouldDisplay());
+        (0, iB.j_)(this.props, this.shouldDisplay());
     }
     componentDidUpdate(e) {
-        (0, iW.Mw)(e, this.props, this.shouldDisplay);
+        (0, iB.Mw)(e, this.props, this.shouldDisplay);
     }
     shouldDisplay() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.props,
@@ -3486,9 +3494,9 @@ class s$ extends a.PureComponent {
                     this.renderStreamerSettings(),
                     n
                         ? null
-                        : (0, l.jsx)(sZ, {
-                              className: v()({ [sJ.VH]: s }),
-                              contentClassName: v()({ [sJ.R]: s }),
+                        : (0, l.jsx)(sJ, {
+                              className: v()({ [s$.VH]: s }),
+                              contentClassName: v()({ [s$.R]: s }),
                               channel: a,
                               lobbyId: t,
                               context: e,
@@ -3499,31 +3507,31 @@ class s$ extends a.PureComponent {
         );
     }
 }
-function sq(e) {
+function s1(e) {
     let t = (0, r.bG)([e7.Ay, e6.A], () => e6.A.getChannel(e7.Ay.getVoiceChannelId())),
         n = (0, tT.Ay)(t),
         i = (function () {
             let [e] = (0, r.bG)(
-                [nV.Ay, sI.A, e7.Ay, e6.A],
+                [nV.Ay, sN.A, e7.Ay, e6.A],
                 () => {
                     let e = e6.A.getChannel(e7.Ay.getVoiceChannelId());
                     return null == e
                         ? [[], -1]
                         : e.isGuildStageVoice()
-                          ? [sI.A.getMutableParticipants(e.id, s_.ip.SPEAKER), sI.A.getParticipantsVersion(e.id)]
+                          ? [sN.A.getMutableParticipants(e.id, sT.ip.SPEAKER), sN.A.getParticipantsVersion(e.id)]
                           : [nV.Ay.getVoiceStatesForChannel(e), nV.Ay.getVoiceStateVersion(e.getGuildId())];
                 },
                 [],
-                sb.D,
+                sw.D,
             );
             return e;
         })(),
         s = (0, r.bG)([e2.A], () => e2.A.getStreamerActiveStreamMetadata()),
-        a = (0, r.bG)([eq.Ay, tt.A, sj.A], () => {
+        a = (0, r.bG)([eq.Ay, tt.A, sb.A], () => {
             let e = (0, e1.A)(eq.Ay, tt.A);
-            return null != e ? sj.A.findGame(e)?.id : null;
+            return null != e ? sb.A.findGame(e)?.id : null;
         }),
-        o = (0, sm.h)(a),
+        o = (0, sE.h)(a),
         d = (0, r.cf)([eq.Ay, tt.A, e2.A, ts.default], () => {
             let e = (0, e1.A)(eq.Ay, tt.A),
                 t = e2.A.getCurrentUserActiveStream();
@@ -3531,11 +3539,11 @@ function sq(e) {
                 displayUserMode: ts.default.getDisplayUserMode(),
                 displayNameMode: ts.default.getDisplayNameMode(),
                 avatarSizeMode: ts.default.getAvatarSizeMode(),
-                streamApplication: s?.pid === (0, Q.getPID)() ? (0, sx.A)(e) : null,
+                streamApplication: s?.pid === (0, Q.getPID)() ? (0, sC.A)(e) : null,
                 stream: t,
             };
         });
-    return (0, l.jsx)(s$, {
+    return (0, l.jsx)(s0, {
         ...d,
         application: o,
         ...e,
@@ -3546,25 +3554,25 @@ function sq(e) {
         streamApplication: d.streamApplication ?? { id: null, name: s?.sourceName },
     });
 }
-let s0 = {
+let s3 = {
     [ey.uss.TEXT](e) {
         let { dragging: t, locked: n, pinned: i, dragStart: s, className: a } = e;
-        return (0, l.jsx)(so, { dragStart: s, locked: n, pinned: i, dragging: t, className: a });
+        return (0, l.jsx)(sd, { dragStart: s, locked: n, pinned: i, dragging: t, className: a });
     },
     [ey.uss.GUILDS](e) {
         let { locked: t, dragStart: n, className: i } = e;
-        return (0, l.jsx)(im, { dragStart: n, locked: t, className: i });
+        return (0, l.jsx)(iy, { dragStart: n, locked: t, className: i });
     },
     [ey.uss.VOICE](e) {
         let { id: t, anchor: n, isPreviewingInGame: i, locked: s, pinned: a } = e;
-        return (0, l.jsx)(sq, { anchor: n, id: t, locked: s, pinned: a, widget: ey.uss.VOICE, isPreviewingInGame: i });
+        return (0, l.jsx)(s1, { anchor: n, id: t, locked: s, pinned: a, widget: ey.uss.VOICE, isPreviewingInGame: i });
     },
     [ey.uss.GUILDS_TEXT](e) {
         let { dragging: t, locked: n, dragStart: i, className: s } = e;
-        return (0, l.jsx)(sd, { dragStart: i, dragging: t, locked: n, pinned: !1, className: s });
+        return (0, l.jsx)(su, { dragStart: i, dragging: t, locked: n, pinned: !1, className: s });
     },
 };
-class s1 extends a.PureComponent {
+class s5 extends a.PureComponent {
     state = { lastLayoutUpdate: null, dragging: !1 };
     componentDidUpdate(e) {
         this.props.locked &&
@@ -3615,7 +3623,7 @@ class s1 extends a.PureComponent {
                 props: { locked: i, isPreviewingInGame: s },
                 state: { dragging: l },
             } = this,
-            a = s0[e.type];
+            a = s3[e.type];
         return null == a
             ? null
             : (o) =>
@@ -3644,7 +3652,7 @@ class s1 extends a.PureComponent {
             p = (0, ni.fd)(c, n),
             g = (0, ni.Nv)(u, n),
             { resizeX: A, resizeY: m, dragAnywhere: f } = t,
-            E = (0, iW.AE)({ locked: i, isPreviewingInGame: s, pinned: r }),
+            E = (0, iB.AE)({ locked: i, isPreviewingInGame: s, pinned: r }),
             y = { minX: 0, minY: 0, maxX: n.width, maxY: n.height },
             S = this.renderWidget(e, g, p);
         return null == S
@@ -3669,7 +3677,7 @@ class s1 extends a.PureComponent {
               });
     }
 }
-let s3 = r.Ay.connectStores([e9.A, ts.default], (e) => {
+let s2 = r.Ay.connectStores([e9.A, ts.default], (e) => {
     let { widgetId: t } = e,
         n = e9.A.getWidget(t),
         i = ts.default.getActiveRegions();
@@ -3680,20 +3688,20 @@ let s3 = r.Ay.connectStores([e9.A, ts.default], (e) => {
         isPreviewingInGame: ts.default.isPreviewingInGame(),
         isActiveRegion: null != n && n.type === ey.uss.TEXT && i.has(ey.ajI.TEXT_WIDGET),
     };
-})(s1);
-function s5(e, t) {
-    return (0, l.jsx)(s3, { widgetId: e, layoutSize: t }, e);
+})(s5);
+function s6(e, t) {
+    return (0, l.jsx)(s2, { widgetId: e, layoutSize: t }, e);
 }
-let s2 = r.Ay.connectStores([e9.A, tl.A], () => ({
+let s8 = r.Ay.connectStores([e9.A, tl.A], () => ({
     layout: e9.A.getLayout(Q.YU) ?? void 0,
     layoutSize: tl.A.windowSize(),
-    renderWidget: s5,
+    renderWidget: s6,
 }))(nn);
-var s6 = n(806163),
-    s8 = n(778858),
-    s9 = n(549711),
-    s4 = n(463347);
-class s7 extends a.Component {
+var s9 = n(806163),
+    s4 = n(778858),
+    s7 = n(549711),
+    le = n(463347);
+class lt extends a.Component {
     componentDidUpdate(e) {
         let { location: t } = this.props;
         t.pathname + t.search !== e.location.pathname + e.location.search && this.checkGuildAndChannel();
@@ -3709,48 +3717,48 @@ class s7 extends a.Component {
             let { guildId: t, channelId: n, messageId: i } = e.params;
             return { guildId: null != t && "" !== t ? t : ey.ME, channelId: n, messageId: i };
         })(e);
-        (0, s4.nn)(t) && (0, s4.ts)(n)
-            ? (s8.A.selectGuild(t), t_.default.selectChannel({ guildId: t, channelId: n, messageId: i }))
+        (0, le.nn)(t) && (0, le.ts)(n)
+            ? (s4.A.selectGuild(t), t_.default.selectChannel({ guildId: t, channelId: n, messageId: i }))
             : (0, Z.bG)(ey.BVt.ME);
     }
     render() {
         return null;
     }
 }
-let le = function () {
-    return (0, l.jsxs)(s6.dO, {
+let ln = function () {
+    return (0, l.jsxs)(s9.dO, {
         children: [
-            (0, l.jsx)(s9.A, {
-                path: ey.BVt.CHANNEL(s4.pv.guildId(), s4.pv.channelId({ optional: !0 }), ":messageId?"),
-                component: s7,
+            (0, l.jsx)(s7.A, {
+                path: ey.BVt.CHANNEL(le.pv.guildId(), le.pv.channelId({ optional: !0 }), ":messageId?"),
+                component: lt,
             }),
-            (0, l.jsx)(s9.A, { component: s7 }),
+            (0, l.jsx)(s7.A, { component: lt }),
         ],
     });
 };
-var lt = n(528772),
-    ln = n(944775),
-    li = n(177303),
-    ls = n(427603),
-    ll = n(980504),
-    la = n(308143);
-function lo() {
-    let [e, t] = (0, r.yK)([lt.A], () => [lt.A.enabled, lt.A.keepOpen]),
+var li = n(528772),
+    ls = n(944775),
+    ll = n(177303),
+    la = n(427603),
+    lo = n(980504),
+    lr = n(308143);
+function ld() {
+    let [e, t] = (0, r.yK)([li.A], () => [li.A.enabled, li.A.keepOpen]),
         n = (0, r.bG)([e7.Ay], () => e7.Ay.getVoiceChannelId()),
         i = (0, r.bG)([e6.A], () => e6.A.getChannel(n), [n]),
         s = i?.getGuildId();
     return e && null != i
         ? (0, l.jsx)("div", {
-              className: la.H,
-              children: (0, l.jsx)(li.A, {
-                  width: ll.ed.width,
-                  height: ll.ed.height,
+              className: lr.H,
+              children: (0, l.jsx)(ll.A, {
+                  width: lo.ed.width,
+                  height: lo.ed.height,
                   guildId: s,
                   channel: i,
                   keepOpen: t,
                   onClose: function () {
-                      let e = (0, ls.A)();
-                      null != e && (0, ln.Lk)(e);
+                      let e = (0, la.A)();
+                      null != e && (0, ls.Lk)(e);
                   },
                   analyticsSource: "overlay",
               }),
@@ -3758,42 +3766,42 @@ function lo() {
         : null;
 }
 n(644434);
-var lr = n(743040);
+var lc = n(743040);
 ((r.Ay.PersistedStore.disableWrites = __OVERLAY__), r.Ay.initialize());
-let ld = null;
-function lc(e) {
+let lu = null;
+function lh(e) {
     e.preventDefault();
 }
-function lu(e) {
+function lp(e) {
     (0, eB.L3)(e, async () => {
         let { default: e } = await n.e(392843).then(n.bind(n, 254790));
         return (t) => (0, l.jsx)(e, { ...t, version: 0 });
     });
 }
-function lh(e) {
+function lg(e) {
     let { keybind: t, onClick: n, isPreviewingInGame: i, locked: s } = e,
         a = s ? D.D : "div";
     return (0, l.jsx)(a, {
-        className: v()(lr.LK, { [lr.Zo]: !s, [lr.vZ]: s, [lr.Az]: !s && i }),
+        className: v()(lc.LK, { [lc.Zo]: !s, [lc.vZ]: s, [lc.Az]: !s && i }),
         onMouseDown: (e) => {
             let { currentTarget: t, target: i, button: s } = e;
             s === ey.hE4.PRIMARY && t === i && n();
         },
-        onContextMenu: lu,
+        onContextMenu: lp,
         children: s
             ? null
             : (0, l.jsx)("div", {
-                  className: lr.G3,
+                  className: lc.G3,
                   children: (0, l.jsx)(eF.A, { variant: eF.A.Variants.BOLD, keybind: t, closeAction: n }),
               }),
     });
 }
-function lp(e) {
+function lA(e) {
     let { keyCode: t, shiftKey: n, metaKey: i, altKey: s, ctrlKey: l } = e;
     return { keyCode: t, shiftKey: n, metaKey: i, altKey: s, ctrlKey: l };
 }
 eo.isPlatformEmbedded;
-class lg extends a.Component {
+class lm extends a.Component {
     didUpdate = !1;
     constructor(e) {
         super(e);
@@ -3823,9 +3831,9 @@ class lg extends a.Component {
                 return;
             }
             if (!e.locked && this.props.locked) {
-                if ((window.addEventListener("contextmenu", lc, !1), null != ld)) {
-                    let e = Date.now() - ld;
-                    ((0, ej.g)(ey.HAw.OVERLAY_LOCKED, { unlocked_duration: e }), (ld = null));
+                if ((window.addEventListener("contextmenu", lh, !1), null != lu)) {
+                    let e = Date.now() - lu;
+                    ((0, ej.g)(ey.HAw.OVERLAY_LOCKED, { unlocked_duration: e }), (lu = null));
                 }
                 (eZ.A.disable(),
                     (this.activeKeyEventShapes = []),
@@ -3833,8 +3841,8 @@ class lg extends a.Component {
             } else
                 e.locked &&
                     !this.props.locked &&
-                    (window.removeEventListener("contextmenu", lc, !1),
-                    null == ld && ((ld = Date.now()), (0, ej.g)(ey.HAw.OVERLAY_UNLOCKED)),
+                    (window.removeEventListener("contextmenu", lh, !1),
+                    null == lu && ((lu = Date.now()), (0, ej.g)(ey.HAw.OVERLAY_UNLOCKED)),
                     eZ.A.disable(),
                     (this.activeKeyEventShapes = []),
                     eZ.A.setLayout(eY.CJ),
@@ -3873,7 +3881,7 @@ class lg extends a.Component {
                 (await (0, to.pF)(), null != e ? ei.A.overlayMounted(e) : ei.A.overlayMounted());
             }, 128),
             window.addEventListener("resize", this.handleWindowResize),
-            i && window.addEventListener("contextmenu", lc, !1),
+            i && window.addEventListener("contextmenu", lh, !1),
             eo.isPlatformEmbedded)
         ) {
             let e = (0, el.m)();
@@ -3899,7 +3907,7 @@ class lg extends a.Component {
         (window.removeEventListener("resize", this.handleWindowResize),
             window.removeEventListener("keydown", this.onKeyDownGlobal, !0),
             window.removeEventListener("keyup", this.onKeyUpGlobal, !0),
-            this.props.locked && window.removeEventListener("contextmenu", lc, !1),
+            this.props.locked && window.removeEventListener("contextmenu", lh, !1),
             e3.A.terminate(),
             eX.A.terminate(),
             e5.A.terminate());
@@ -3908,7 +3916,7 @@ class lg extends a.Component {
     lockEventShape = (0, tr.pi)(this.props.keybindKeyCodes);
     getActiveKeyEventIndex = (e) => this.activeKeyEventShapes.findIndex((t) => eW()(t, e));
     onKeyDownGlobal = (e) => {
-        let t = lp(e),
+        let t = lA(e),
             n = this.getActiveKeyEventIndex(t) > -1,
             i = [16, 17, 18, 91].includes(e.keyCode);
         (n || i || this.activeKeyEventShapes.push(t),
@@ -3919,7 +3927,7 @@ class lg extends a.Component {
         t.keyCode === eG().codes.esc && s && l.has(ey.ajI.TEXT_WIDGET) && ei.A.deactivateAllRegions();
     };
     onKeyUpGlobal = (e) => {
-        let t = lp(e),
+        let t = lA(e),
             n = this.getActiveKeyEventIndex(t);
         n > -1 && this.activeKeyEventShapes.splice(n, 1);
     };
@@ -3927,8 +3935,8 @@ class lg extends a.Component {
         return (0, l.jsx)(e$.A, {
             justify: e$.A.Justify.CENTER,
             align: e$.A.Align.CENTER,
-            className: lr.rU,
-            children: (0, l.jsx)("div", { className: lr.JV, children: U.intl.format(U.t.ketnW0, Q.Ty) }),
+            className: lc.rU,
+            children: (0, l.jsx)("div", { className: lc.JV, children: U.intl.format(U.t.ketnW0, Q.Ty) }),
         });
     }
     render() {
@@ -3945,32 +3953,32 @@ class lg extends a.Component {
         if (0 === d || 0 === c || n || !s) return null;
         let u = e || a;
         return (0, l.jsxs)("div", {
-            className: lr.Lw,
+            className: lc.Lw,
             children: [
-                (0, l.jsx)(le, {}),
-                a && (0, l.jsx)("header", { className: lr.tk, children: U.intl.string(U.t.iOq96m) }),
+                (0, l.jsx)(ln, {}),
+                a && (0, l.jsx)("header", { className: lc.tk, children: U.intl.string(U.t.iOq96m) }),
                 i,
                 (!e || o.has(ey.ajI.TEXT_WIDGET)) &&
-                    (0, l.jsx)(lh, {
+                    (0, l.jsx)(lg, {
                         locked: e,
                         keybind: t,
                         onClick: e ? this.handleDeactivate : this.handleLock,
                         isPreviewingInGame: a,
                     }),
                 (0, Q.db)(r)
-                    ? (0, l.jsx)(s2, { className: v()({ [lr.ZK]: e, [lr.al]: !e }) })
+                    ? (0, l.jsx)(s8, { className: v()({ [lc.ZK]: e, [lc.al]: !e }) })
                     : e
                       ? null
                       : this.renderInvalidSizeMessage(),
-                (0, l.jsx)(lo, {}),
+                (0, l.jsx)(ld, {}),
                 (0, l.jsx)(t7, { locked: u, keybind: t }),
                 (0, l.jsx)(tc.A, {}),
-                (0, l.jsx)("div", { className: lr._C }),
+                (0, l.jsx)("div", { className: lc._C }),
             ],
         });
     }
 }
-function lA() {
+function lf() {
     let {
             locked: e,
             initialized: t,
@@ -3999,7 +4007,7 @@ function lA() {
         }, [t]),
         (0, l.jsx)(eQ.f5, {
             value: m,
-            children: (0, l.jsx)(lg, {
+            children: (0, l.jsx)(lm, {
                 locked: e,
                 initialized: t,
                 incompatibleApp: n,
@@ -4018,8 +4026,8 @@ function lA() {
         })
     );
 }
-var lm = n(136722),
-    lf = n(488926);
+var lE = n(136722),
+    ly = n(488926);
 (__OVERLAY__ &&
     tg.h.subscribe("OVERLAY_OAUTH2_AUTHORIZE_MODAL_OPEN", function (e) {
         let {
@@ -4031,9 +4039,9 @@ var lm = n(136722),
             let { location: n } = e;
             tg.h.dispatch({ type: "OVERLAY_OAUTH2_AUTHORIZE_MODAL_CLOSE", clientId: t, location: n });
         }
-        let d = lf.x3;
+        let d = ly.x3;
         try {
-            d = lm.iu(s ?? 0);
+            d = lE.iu(s ?? 0);
         } catch (e) {}
         (0, eK.mM)(
             async () => {
@@ -4057,7 +4065,7 @@ var lm = n(136722),
         }),
     n(921955),
     r.Ay.initialize());
-let lE = function () {
+let lS = function () {
     return (
         a.useEffect(
             () => (
@@ -4084,7 +4092,7 @@ let lE = function () {
                                 children: (0, l.jsx)(h.A, {
                                     children: (0, l.jsxs)(f.Yf, {
                                         children: [
-                                            (0, l.jsx)(lA, {}),
+                                            (0, l.jsx)(lf, {}),
                                             (0, l.jsx)(d.b, {}),
                                             (0, l.jsx)(c.A, {}),
                                             (0, l.jsx)(o.P, {}),

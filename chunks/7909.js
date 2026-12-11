@@ -24,7 +24,7 @@ var m = n(780057),
     T = n(736130),
     S = n(652215),
     N = n(746080),
-    C = n(792996);
+    C = n(146587);
 function O(e, t) {
     return r.Bo.patch({ url: S.Rsh.CHANNEL(e.id), body: t, rejectWithError: (0, r.fT)() }).then(
         (t) => (

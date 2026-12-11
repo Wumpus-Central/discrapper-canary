@@ -16,7 +16,7 @@ var i = n(536637),
     I = n(652215),
     p = n(682901),
     m = n(853297),
-    g = n(792996);
+    g = n(146587);
 let T = new l.A("Scheduled Messages");
 function S() {
     return r()().add(600, "seconds");

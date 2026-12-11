@@ -27,10 +27,10 @@ var t = l(477900),
 function E(e) {
     return null != e.asset && "" !== e.asset;
 }
-var S = l(792996),
-    R = l(214097),
-    w = l(249360);
-let D = u._3.SIZE_72,
+var S = l(146587),
+    w = l(214097),
+    D = l(249360);
+let R = u._3.SIZE_72,
     L = m.Ay.getEnableHardwareAcceleration() ? o.Js : o.eu;
 function G(e) {
     let {
@@ -61,7 +61,7 @@ function G(e) {
                 ),
                 o = (0, P.A)({ enabled: l, isInteracting: t, items: s, preload: u });
             return null != o ? { asset: o.asset, skuId: o.skuId } : null;
-        })({ size: D, enabled: r && !s && !c, isInteracting: d }),
+        })({ size: R, enabled: r && !s && !c, isInteracting: d }),
         p = null != f,
         h = p ? "placeholder" : s ? "fallback" : "default",
         {
@@ -71,18 +71,18 @@ function G(e) {
         } = (0, y.A)({
             userId: n.id,
             guildId: l,
-            size: D,
+            size: R,
             showPending: !0,
             avatarDecorationOverride: p ? f : u ? o : void 0,
             animateOnHover: !d,
         }),
         I = "default" === h && null != b && d;
     return (0, t.jsx)(L, {
-        className: a()({ [R.yT]: null == b, [w.O]: "placeholder" === h }),
+        className: a()({ [w.yT]: null == b, [D.O]: "placeholder" === h }),
         src: I ? m : A,
-        imageClassName: I ? R.WG : void 0,
+        imageClassName: I ? w.WG : void 0,
         avatarDecoration: b,
-        size: D,
+        size: R,
         "aria-label": v ?? void 0,
         "aria-hidden": null == v,
     });
@@ -99,13 +99,13 @@ function T(e) {
         N = void 0 !== j,
         P = null === j || (!N && null == x),
         E = y && null != k,
-        R = P && E,
-        w = (0, c.A)((0, h.lw)({ userValue: k, guildValue: x, pendingValue: j, guildId: l })),
-        { product: D } = (0, v.q)(w?.skuId),
-        L = P && !R ? null : (D?.items.find(f.T)?.label ?? null),
+        w = P && E,
+        D = (0, c.A)((0, h.lw)({ userValue: k, guildValue: x, pendingValue: j, guildId: l })),
+        { product: R } = (0, v.q)(D?.skuId),
+        L = P && !w ? null : (R?.items.find(f.T)?.label ?? null),
         T = N ? null != j : null != x,
         M =
-            null != w && T
+            null != D && T
                 ? {
                       onClick: () => (0, I.p)({ guildId: l ?? void 0, avatarDecoration: null }),
                       type: E ? "reset" : "remove",
@@ -122,12 +122,12 @@ function T(e) {
         fieldA11yLabel: S.intl.string(S.t["7v0T9P"]),
         editButtonA11yLabel: S.intl.string(S.t.HykynS),
         currentValueA11yLabel: (0, A.hH)({
-            avatarDecorationPreview: w,
-            productName: (0, p.VG)(D),
+            avatarDecorationPreview: D,
+            productName: (0, p.VG)(R),
             hasPendingSelection: null != j,
-            isPreviewingMainProfileFallback: R,
+            isPreviewingMainProfileFallback: w,
         }),
-        a11yHint: R ? (0, A.aD)((0, p.VG)(D) ?? S.intl.string(S.t.K77yQe)) : void 0,
+        a11yHint: w ? (0, A.aD)((0, p.VG)(R) ?? S.intl.string(S.t.K77yQe)) : void 0,
         "aria-haspopup": "dialog",
         disabled: r,
         errorMessageId: a,
@@ -136,9 +136,9 @@ function T(e) {
                 user: n,
                 guildId: l,
                 isEmpty: P,
-                isPreviewingMainProfileFallback: R,
+                isPreviewingMainProfileFallback: w,
                 hasPendingChange: N,
-                avatarDecorationPreview: w,
+                avatarDecorationPreview: D,
                 isInteracting: e,
                 disabled: r,
                 imageDescription: L,

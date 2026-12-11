@@ -415,7 +415,7 @@ var B = l(855986),
     ea = l(5377),
     ei = l(403362),
     er = l(818433),
-    es = l(792996),
+    es = l(146587),
     eo = l(620828);
 function ec(e) {
     let { icon: t, label: l } = e;
@@ -1342,13 +1342,13 @@ function e3(e) {
         n = Math.floor((e % 1) * 100);
     return ((t = t < 10 ? "0" + t : t), (l = l < 10 ? "0" + l : l), (n = n < 10 ? "0" + n : n), `${t}:${l}.${n}`);
 }
-function e9(e) {
+function e6(e) {
     let t = Math.floor(e / 60),
         l = es.intl.formatToPlainString(es.t.iXLF9W, { minutes: t }),
         n = es.intl.formatToPlainString(es.t.geSp4K, { seconds: e % 60 });
     return `${l} ${n}`;
 }
-function e6(e) {
+function e9(e) {
     let { voiceAudioTracks: t, transitionState: l } = e,
         {
             useCurrentTime: i,
@@ -1618,7 +1618,7 @@ function e6(e) {
                                                             tabIndex: 0,
                                                             "aria-valuemin": 0,
                                                             "aria-valuenow": o,
-                                                            "aria-valuetext": e9(o),
+                                                            "aria-valuetext": e6(o),
                                                             "aria-valuemax": c - 0.1,
                                                             "aria-label": es.intl.string(es.t["+BTvw8"]),
                                                             children: [
@@ -1651,7 +1651,7 @@ function e6(e) {
                                                             tabIndex: 0,
                                                             "aria-valuemin": o + 0.1,
                                                             "aria-valuenow": c,
-                                                            "aria-valuetext": e9(c),
+                                                            "aria-valuetext": e6(c),
                                                             "aria-valuemax": r,
                                                             "aria-label": es.intl.string(es.t.bBgBYo),
                                                             children: [
@@ -1860,7 +1860,7 @@ function e2(e) {
                                       }),
                                       (0, n.jsx)("div", {
                                           className: ed.fL,
-                                          children: (0, n.jsx)(e6, { transitionState: t, voiceAudioTracks: R }),
+                                          children: (0, n.jsx)(e9, { transitionState: t, voiceAudioTracks: R }),
                                       }),
                                   ],
                               }),

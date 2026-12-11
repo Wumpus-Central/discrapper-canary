@@ -18,7 +18,7 @@ var i = n(477900),
     y = n(488947),
     I = n(806931),
     j = n(532413),
-    v = n(792996),
+    v = n(146587),
     N = n(649914);
 function E(e) {
     let { applicationId: t, channelId: n, guildId: s, overlay: r } = e,

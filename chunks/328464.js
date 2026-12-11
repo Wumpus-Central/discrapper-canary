@@ -18,7 +18,7 @@ var a = t(503698),
     A = t(540418),
     b = t(907085),
     v = t(179820),
-    y = t(792996),
+    y = t(146587),
     j = t(381134);
 function N(e) {
     let { rarity: n, className: t } = e,

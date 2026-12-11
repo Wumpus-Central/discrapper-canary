@@ -39,7 +39,7 @@ var i = n(477900),
 n(276831);
 var B = n(806931),
     F = n(769469),
-    z = n(792996),
+    z = n(146587),
     H = n(645265);
 let W = l.memo(function (e) {
     let { participant: t, channel: a, guildId: r, showRequestToSpeakActions: o = !1 } = e,
@@ -66,8 +66,8 @@ let W = l.memo(function (e) {
                         n.e(463317),
                         n.e(893190),
                         n.e(189673),
-                        n.e(576432),
                         n.e(797558),
+                        n.e(576432),
                         n.e(451162),
                         n.e(229787),
                         n.e(576665),

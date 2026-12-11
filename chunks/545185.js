@@ -7,7 +7,7 @@ var i = n(138399),
     o = n(25201),
     d = n(46013),
     c = n(381941),
-    u = n(792996);
+    u = n(146587);
 class _ extends r.A {
     actions = { CHANNEL_SELECT: (e) => this.handleChannelSelect(e), DICE_ROLL_START: (e) => this.handleStartRoll(e) };
     rollTimer = null;

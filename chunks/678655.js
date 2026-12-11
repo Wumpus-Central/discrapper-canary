@@ -30,7 +30,7 @@ var l = n(477900),
     R = n(212455),
     D = n(617020),
     k = n(116833),
-    L = n(792996);
+    L = n(146587);
 let P = function (e) {
     let { guild: t, onAccept: n, onClose: i, ...s } = e;
     return (0, l.jsx)(D.k, {

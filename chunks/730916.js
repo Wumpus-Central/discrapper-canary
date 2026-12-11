@@ -8,7 +8,7 @@ var a = l(696292),
     d = l(758836),
     u = l(682901),
     h = l(628595),
-    m = l(792996);
+    m = l(146587);
 function C(e) {
     let { analyticsLocations: t = [], shopTab: l = d.G2.ORBS } = e;
     (0, s.Cz)({ tab: l, analyticsLocations: t, analyticsSource: n.A.ORBS_BALANCE_MENU });

@@ -16,7 +16,7 @@ var d = n(830382),
     p = n(834730),
     h = n(28863),
     C = n(696208),
-    f = n(792996),
+    f = n(146587),
     E = n(203949);
 function S(e) {
     let { className: t, isEmailResent: n, resendEmail: i } = e;

@@ -23,7 +23,7 @@ var n = s(477900),
     N = s(467499),
     b = s(652215),
     E = s(188275),
-    S = s(792996),
+    S = s(146587),
     A = s(867595);
 let L = (e) => {
     let { skuId: l, index: s, onClick: t, listItemProps: r } = e;

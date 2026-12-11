@@ -17,7 +17,7 @@ var i = n(73153),
     _ = n(400812),
     T = n(746080),
     A = n(539916),
-    f = n(792996);
+    f = n(146587);
 function D(t) {
     i.h.dispatch({ type: "GUILD_SETTINGS_ONBOARDING_STEP", step: t });
 }

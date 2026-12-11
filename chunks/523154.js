@@ -1,7 +1,7 @@
 var i = n(927813),
     r = n(518782),
     a = n(925440),
-    s = n(792996);
+    s = n(146587);
 let l = {
     [r.zu.COMPETITION_ENDED]: {
         [r.RE.GAMING_LEADERBOARD_STAT_HOURS_PLAYED]: a.default.unVTUQ,

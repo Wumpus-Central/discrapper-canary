@@ -59,7 +59,7 @@ let Q = new z(Y.h, {
         Z = {};
     },
 });
-var K = n(792996);
+var K = n(146587);
 class J extends a.Component {
     static defaultProps = { includeMaster: !1 };
     componentDidMount() {
@@ -292,7 +292,7 @@ var eY = n(976860),
     e5 = n(280513),
     e3 = n(837011),
     e4 = n(90084);
-function e9(e) {
+function e6(e) {
     let { guildId: t, channelType: n, className: i } = e,
         { guildProfile: s, fetchGuildProfile: r, fetchStatus: o } = (0, e4.u)(t),
         d = o !== e3.X.FETCHED,
@@ -317,7 +317,7 @@ function e9(e) {
               ),
           });
 }
-var e6 = n(746080),
+var e9 = n(746080),
     e2 = n(290261),
     te = n(307731),
     tt = n(818348),
@@ -606,7 +606,7 @@ class td extends a.PureComponent {
                 contentFlags: b,
             } = this.state,
             N = ta(A),
-            S = ((A === tl ? e6.lx.IS_GAME_INVITES_CHANNEL : null) ?? 0) | b | ((l?.flags ?? 0) & eM),
+            S = ((A === tl ? e9.lx.IS_GAME_INVITES_CHANNEL : null) ?? 0) | b | ((l?.flags ?? 0) & eM),
             _ = (function (e) {
                 if (e === tl) return [{ name: "No Mic" }];
             })(A),
@@ -1050,7 +1050,7 @@ class td extends a.PureComponent {
                         s === ek.rbe.GUILD_STORE ? this.renderStoreOptions() : null,
                         n === tl ? this.renderGameInvitesChannelOptions() : null,
                         s === ek.rbe.GUILD_APP && null == d ? this.renderAppChannelOptions() : null,
-                        (0, l.jsx)(e9, { guildId: r, channelType: s, className: ti.wI }),
+                        (0, l.jsx)(e6, { guildId: r, channelType: s, className: ti.wI }),
                         s === ek.rbe.GUILD_STAGE_VOICE ? null : this.renderPrivacyOptions(),
                         null == d
                             ? (0, l.jsx)(eX, {

@@ -20,7 +20,7 @@ var i = n(477900),
     S = n(792348),
     N = n(533491),
     C = n(257645),
-    O = n(792996),
+    O = n(146587),
     R = n(948611);
 function y(e) {
     let { sound: t, disabled: n, setIsChildTooltipShowing: a, previewSound: l, analyticsLocations: o } = e,

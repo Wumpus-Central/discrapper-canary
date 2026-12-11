@@ -10,7 +10,7 @@ var l = n(477900),
     C = n(744615);
 n(652215);
 var h = n(60498),
-    p = n(792996),
+    p = n(146587),
     m = n(66414);
 function f(e) {
     let { className: t, shouldShowUnifiedHeader: n, headerBadgeConfig: i } = e;

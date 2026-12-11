@@ -19,7 +19,7 @@ var t = e(477900),
     _ = e(727419),
     C = e(576705),
     k = e(652215),
-    j = e(792996),
+    j = e(146587),
     E = e(87617);
 function v(n) {
     let { guild: l, error: e, onClose: s } = n,

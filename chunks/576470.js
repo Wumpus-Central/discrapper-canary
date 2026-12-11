@@ -3,7 +3,7 @@ var s = n(477900),
     l = n(435558),
     r = n.n(l),
     a = n(5377),
-    h = n(792996);
+    h = n(146587);
 class d extends i.PureComponent {
     static defaultProps = { showDays: !0, showUnits: !1, stopAtOneSec: !1, intervalDuration: 1e3 };
     _interval;

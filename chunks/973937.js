@@ -1,14 +1,14 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(477782),
-    a = t(367513),
+    a = t(477782),
+    r = t(367513),
     o = t(303227),
     c = t(558076),
     u = t(360729),
     d = t(628983),
     A = t(806931),
-    h = t(792996);
+    h = t(146587);
 t.d(
     n,
     {},
@@ -25,19 +25,19 @@ t.d(
                     [e],
                 ),
                 x = m && g,
-                p = x ? C : null == t,
-                f = l.useCallback(() => {
+                f = x ? C : null == t,
+                p = l.useCallback(() => {
                     x
                         ? (0, o.UV)(!C, e)
                         : null != t
-                          ? a.A.selectParticipant(e, null)
-                          : a.A.selectParticipant(e, A.jd.AUTO);
+                          ? r.A.selectParticipant(e, null)
+                          : r.A.selectParticipant(e, A.jd.AUTO);
                 }, [x, C, t, e]);
-            return (0, i.jsx)(r.sL, {
+            return (0, i.jsx)(a.sL, {
                 id: "call-grid-view",
                 label: h.intl.string(h.t["3jrUBj"]),
-                checked: p,
-                action: f,
+                checked: f,
+                action: p,
             });
         },
     },

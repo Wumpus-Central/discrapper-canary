@@ -1,4 +1,4 @@
-n.d(t, { A: () => W });
+n.d(t, { A: () => F });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -28,7 +28,7 @@ var l = n(477900),
     j = n(326616),
     _ = n(652215),
     R = n(682901),
-    P = n(792996),
+    P = n(146587),
     O = n(38134);
 function w(e) {
     let { className: t, onLearnMore: n } = e,
@@ -56,13 +56,13 @@ function w(e) {
     });
 }
 var L = n(845210);
-function M() {
+function D() {
     (0, E.mM)(async () => {
         let { default: e } = await Promise.all([n.e(235257), n.e(66920)]).then(n.bind(n, 220763));
         return (t) => (0, l.jsx)(e, { ...t });
     });
 }
-function D(e) {
+function M(e) {
     let { className: t, iconOnly: n } = e,
         r = g.at.useConfig({ location: "message_length_composer_banner" }, { autoTrackExposure: !n }),
         a = (0, o.bG)([v.Ay, b.A], () => {
@@ -79,11 +79,11 @@ function D(e) {
             (0, C.sq)(_.U7l.PREMIUM_UPSELL_VIEWED, h, () => (0, I.uq)("longer messages inline")));
     }, [a, h]),
     r && !n)
-        ? (0, l.jsx)(w, { className: t, onLearnMore: M })
+        ? (0, l.jsx)(w, { className: t, onLearnMore: D })
         : n
           ? (0, l.jsx)(y.D, {
                 className: L.e7,
-                onClick: () => M(),
+                onClick: () => D(),
                 children: (0, l.jsx)(u.m, {
                     text: P.intl.string(P.t["+eFIjX"]),
                     position: "top",
@@ -97,14 +97,14 @@ function D(e) {
                     (0, l.jsx)(d.E, {
                         className: L.Qq,
                         variant: "body-sm/normal",
-                        children: P.intl.format(P.t.BNAIBU, { onLearnMore: M }),
+                        children: P.intl.format(P.t.BNAIBU, { onLearnMore: D }),
                     }),
                 ],
             });
 }
 var U = n(263582),
     V = n(412028);
-function W(e) {
+function F(e) {
     let { type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r, className: E } = e,
         y = g.at.useConfig({ location: "message_length_composer_layout" }, { autoTrackExposure: !1 }),
         A = (0, o.bG)([x.default], () => S.Ay.canUseIncreasedMessageLength(x.default.getCurrentUser())),
@@ -163,7 +163,7 @@ function W(e) {
                 }),
                 (0, l.jsx)(h.A, { "aria-live": "polite", children: P.intl.format(P.t.qH8uFW, { count: T }) }),
                 k && !j
-                    ? (0, l.jsx)(D, { className: V.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: T })
+                    ? (0, l.jsx)(M, { className: V.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: T })
                     : null,
             ],
         }),

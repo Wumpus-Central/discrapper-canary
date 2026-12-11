@@ -5,7 +5,7 @@ var r = n(503698),
     s = n(646514),
     l = n(866665),
     o = n(403581),
-    d = n(792996),
+    d = n(146587),
     c = n(192416);
 let u = { inherit: "currentColor", strong: s.A.colors.ICON_STRONG };
 n.d(

@@ -6,7 +6,7 @@ var n = e(477900),
     o = e(866665),
     u = e(240248);
 e(634110);
-var l = e(792996),
+var l = e(146587),
     p = e(422596);
 function d(s) {
     let { spec: t, icon: e, tooltipText: i } = s,

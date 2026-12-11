@@ -1,61 +1,63 @@
-var i = n(734057),
-    r = n(287809),
-    a = n(562153),
-    s = n(427262),
-    l = n(835002),
-    o = n(792996),
-    d = n(46742),
-    c = n(564382),
-    u = n(964079);
+var i = n(143133),
+    r = n(734057),
+    a = n(287809),
+    s = n(562153),
+    l = n(427262),
+    o = n(835002),
+    d = n(146587),
+    c = n(46742),
+    u = n(290782),
+    _ = n(564382),
+    E = n(964079);
 n.d(
     t,
     {},
     {
         $: function (e, t, n) {
-            let _ = r.default.getUser(t),
-                E = i.A.getChannel(n),
-                A = a.Ay.getName(E?.guild_id, E?.id, _) ?? s.Ay.getGlobalName(_);
+            let A = a.default.getUser(t),
+                f = r.A.getChannel(n),
+                h = s.Ay.getName(f?.guild_id, f?.id, A) ?? l.Ay.getGlobalName(A);
             switch (e) {
-                case l.OB.IGNORE_SUCCESS:
-                    return o.intl.formatToPlainString(o.t["+joqrP"], { username: A });
-                case l.OB.UNIGNORE_SUCCESS:
-                    return o.intl.formatToPlainString(o.t.THExKa, { username: A });
-                case l.OB.BLOCK_SUCCESS:
-                    return o.intl.formatToPlainString(o.t.XXPrIs, { username: A });
-                case l.OB.UNBLOCK_SUCCESS:
-                    return o.intl.formatToPlainString(o.t.uExcGX, { username: A });
-                case l.OB.MUTE_SUCCESS:
-                    return o.intl.formatToPlainString(o.t.X4NtYb, { username: A });
-                case l.OB.UNMUTE_SUCCESS:
-                    return o.intl.formatToPlainString(o.t.tRaBfY, { username: A });
-                case l.OB.REPORT_SUCCESS:
-                    return o.intl.formatToPlainString(o.t.FOptFU, { username: A });
-                case l.OB.AGE_VERIFICATION_ERROR:
-                    return o.intl.string(o.t.c6kn6F);
-                case l.OB.AGE_VERIFICATION_FAE_FAILED:
-                    return o.intl.string(d.default["9F2y52"]);
-                case l.OB.AGE_VERIFICATION_ID_FAILED:
-                    return o.intl.string(d.default["40UKek"]);
-                case l.OB.AGE_VERIFICATION_UNDERAGE:
-                    return o.intl.string(d.default.XBGt7g);
-                case l.OB.AGE_VERIFICATION_VERIFIED:
-                    return o.intl.string(o.t["7nKAXx"]);
-                case l.OB.GENERIC_ERROR:
-                    return o.intl.string(o.t.zBpoc7);
-                case l.OB.REPORT_TO_MOD_SUCCESS:
-                    return o.intl.string(u.default.iBypeZ);
-                case l.OB.SAFETY_FEEDBACK_SUCCESS:
-                    return o.intl.string(o.t.TcFR5k);
-                case l.OB.EXISTING_USER_AGE_GATE_SUCCESS:
-                    return o.intl.string(o.t["susqq/"]);
-                case l.OB.AGE_VERIFICATION_METHOD_UNAVAILABLE:
-                    return o.intl.string(d.default.vVwFCK);
-                case l.OB.FAMILY_CENTER_TEEN_SETTINGS_SAVE_ERROR:
-                    return o.intl.string(c.default.fZG8IY);
-                case l.OB.FAMILY_CENTER_TEEN_SETTINGS_LOAD_ERROR:
-                    return o.intl.string(c.default.onKDuP);
+                case o.OB.IGNORE_SUCCESS:
+                    return d.intl.formatToPlainString(d.t["+joqrP"], { username: h });
+                case o.OB.UNIGNORE_SUCCESS:
+                    return d.intl.formatToPlainString(d.t.THExKa, { username: h });
+                case o.OB.BLOCK_SUCCESS:
+                    return d.intl.formatToPlainString(d.t.XXPrIs, { username: h });
+                case o.OB.UNBLOCK_SUCCESS:
+                    return d.intl.formatToPlainString(d.t.uExcGX, { username: h });
+                case o.OB.MUTE_SUCCESS:
+                    return d.intl.formatToPlainString(d.t.X4NtYb, { username: h });
+                case o.OB.UNMUTE_SUCCESS:
+                    return d.intl.formatToPlainString(d.t.tRaBfY, { username: h });
+                case o.OB.REPORT_SUCCESS:
+                    return d.intl.formatToPlainString(d.t.FOptFU, { username: h });
+                case o.OB.AGE_VERIFICATION_ERROR:
+                    return d.intl.string((0, i.dU)(d.t.c6kn6F, u.default.IK9rxE));
+                case o.OB.AGE_VERIFICATION_FAE_FAILED:
+                    return d.intl.string(c.default["9F2y52"]);
+                case o.OB.AGE_VERIFICATION_ID_FAILED:
+                    return d.intl.string(c.default["40UKek"]);
+                case o.OB.AGE_VERIFICATION_UNDERAGE:
+                    return d.intl.string(c.default.XBGt7g);
+                case o.OB.AGE_VERIFICATION_VERIFIED:
+                    return d.intl.string(d.t["7nKAXx"]);
+                case o.OB.GENERIC_ERROR:
+                    return d.intl.string(d.t.zBpoc7);
+                case o.OB.REPORT_TO_MOD_SUCCESS:
+                    return d.intl.string(E.default.iBypeZ);
+                case o.OB.SAFETY_FEEDBACK_SUCCESS:
+                    return d.intl.string(d.t.TcFR5k);
+                case o.OB.EXISTING_USER_AGE_GATE_SUCCESS:
+                    return d.intl.string(d.t["susqq/"]);
+                case o.OB.AGE_VERIFICATION_METHOD_UNAVAILABLE:
+                    return d.intl.string(c.default.vVwFCK);
+                case o.OB.FAMILY_CENTER_TEEN_SETTINGS_SAVE_ERROR:
+                    return d.intl.string(_.default.fZG8IY);
+                case o.OB.FAMILY_CENTER_TEEN_SETTINGS_LOAD_ERROR:
+                    return d.intl.string(_.default.onKDuP);
                 default:
-                    return o.intl.string(o.t["+c5xtT"]);
+                    return d.intl.string(d.t["+c5xtT"]);
             }
         },
     },

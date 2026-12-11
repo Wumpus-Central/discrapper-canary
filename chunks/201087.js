@@ -194,7 +194,7 @@ var eb = n(710790),
     eT = n(732139),
     ek = n(650583),
     ew = n(522174),
-    eL = n(792996),
+    eL = n(146587),
     eP = n(510366),
     eM = n(581184);
 let eD = "data-search-index",
@@ -275,7 +275,7 @@ function e5(e) {
         pickerIntention: l,
     });
 }
-let e4 = l.memo(function (e) {
+let e8 = l.memo(function (e) {
         let {
                 emoji: t,
                 index: n,
@@ -305,7 +305,7 @@ let e4 = l.memo(function (e) {
             }),
         });
     }),
-    e8 = l.memo(function (e) {
+    e4 = l.memo(function (e) {
         let { sticker: t, index: n, isLocked: l, onInspect: s, onSelect: o } = e,
             a = eW((e) => e.focusedIndex === n),
             c = (0, U.h)(t);
@@ -377,7 +377,7 @@ let e4 = l.memo(function (e) {
                     : null,
         });
     });
-function e9(e) {
+function e7(e) {
     let {
         gifs: t,
         isPending: n,
@@ -422,7 +422,7 @@ function e9(e) {
                     ),
     });
 }
-let e7 = { emoji: eM.Wj, sticker: eM.Tk, gif: eM.I_ };
+let e9 = { emoji: eM.Wj, sticker: eM.Tk, gif: eM.I_ };
 function te(e, t, n, i) {
     let l = Math.max(1, Math.floor((e + n) / (t + n)));
     return l * i + Math.ceil(0.6 * l);
@@ -456,7 +456,7 @@ function tt(e) {
                 className: r()(eM.wx, eM.b6),
                 children: [
                     (0, i.jsx)("div", { className: r()(eM.D2, eM.VR) }),
-                    (0, i.jsx)("div", { className: r()(eM.D2, e7[t]) }),
+                    (0, i.jsx)("div", { className: r()(eM.D2, e9[t]) }),
                 ],
             }),
             (0, i.jsx)("div", {
@@ -550,8 +550,8 @@ function tr(e) {
     let eH = (0, m.bG)([$.A], () => $.A.getResultQuery()),
         ez = (0, m.bG)([$.A], () => $.A.getResultItems()),
         e6 = eD && eH !== eg,
-        e7 = l.useMemo(() => (eD ? ez : []), [eD, ez]),
-        te = e6 && 0 === e7.length;
+        e9 = l.useMemo(() => (eD ? ez : []), [eD, ez]),
+        te = e6 && 0 === e9.length;
     (l.useEffect(() => {
         null == R.Om.getAnalyticsId() && (0, N.V$)({ intention: h, location: ep });
     }, [h, ep]),
@@ -610,9 +610,9 @@ function tr(e) {
         tx = l.useMemo(() => [Y, ...eF.filter((e) => e !== Y)], [Y]),
         t_ = eA.length > 0 || ey.length > 0,
         tj = eN.length + eS.length > 0,
-        tC = eD && (e6 || e7.length > 0),
+        tC = eD && (e6 || e9.length > 0),
         tN = l.useMemo(() => tx.filter((e) => ("emoji" === e ? t_ : "sticker" === e ? tj : tC)), [tx, t_, tj, tC]),
-        tS = l.useMemo(() => (td > 0 ? eV(te ? e$ : e7, td - 8) : null), [td, te, e7]),
+        tS = l.useMemo(() => (td > 0 ? eV(te ? e$ : e9, td - 8) : null), [td, te, e9]),
         {
             items: tv,
             groups: tb,
@@ -759,12 +759,12 @@ function tr(e) {
                     lockedEmojis: ey,
                     sendableStickers: eN,
                     lockedStickers: eS,
-                    gifItems: e7,
+                    gifItems: e9,
                     collapsedSections: tg,
                     gridWidth: td,
                     gifHeight: tS?.height ?? 0,
                 }),
-            [tN, eA, ey, eN, eS, e7, tg, td, tS],
+            [tN, eA, ey, eN, eS, e9, tg, td, tS],
         ),
         tO = tb.find((e) => "gif" === e.type)?.start ?? 0,
         tT = l.useMemo(() => {
@@ -826,14 +826,14 @@ function tr(e) {
                     );
                 if ("gif" === e.type) {
                     if (null == X) return;
-                    let t = e7.indexOf(e.gif);
+                    let t = e9.indexOf(e.gif);
                     (y.g4({
                         type: eo.dD.SEARCH,
                         index: t,
                         offset: 0,
                         limit: null,
-                        results: e7.length,
-                        totalResults: e7.length,
+                        results: e9.length,
+                        totalResults: e9.length,
                         query: eH,
                         gifId: e.gif.id,
                         location: en,
@@ -861,7 +861,7 @@ function tr(e) {
                     },
                 });
             },
-            [tP, el, B, X, e7, eH, ex, d, eg, ev, en],
+            [tP, el, B, X, e9, eH, ex, d, eg, ev, en],
         ),
         tD = l.useCallback(
             (e, t) => {
@@ -876,7 +876,7 @@ function tr(e) {
         tK = l.useCallback(
             (e, t) =>
                 (0, i.jsx)(
-                    e4,
+                    e8,
                     {
                         emoji: e,
                         index: t,
@@ -893,7 +893,7 @@ function tr(e) {
         tJ = l.useCallback(
             (e, t) =>
                 (0, i.jsx)(
-                    e4,
+                    e8,
                     {
                         emoji: e,
                         index: t,
@@ -908,11 +908,11 @@ function tr(e) {
             [tG, tF, tk, tD],
         ),
         tH = l.useCallback(
-            (e, t) => (0, i.jsx)(e8, { sticker: e, index: t, isLocked: !1, onInspect: tk, onSelect: tD }, e.id),
+            (e, t) => (0, i.jsx)(e4, { sticker: e, index: t, isLocked: !1, onInspect: tk, onSelect: tD }, e.id),
             [tk, tD],
         ),
         tV = l.useCallback(
-            (e, t) => (0, i.jsx)(e8, { sticker: e, index: t, isLocked: !0, onInspect: tk, onSelect: tD }, e.id),
+            (e, t) => (0, i.jsx)(e4, { sticker: e, index: t, isLocked: !0, onInspect: tk, onSelect: tD }, e.id),
             [tk, tD],
         ),
         t$ = l.useMemo(() => {
@@ -1022,7 +1022,7 @@ function tr(e) {
         });
     }
     function t1(e) {
-        return e7.length > 0 ? (0, i.jsx)(Q.JB, { items: e7, className: e }) : void 0;
+        return e9.length > 0 ? (0, i.jsx)(Q.JB, { items: e9, className: e }) : void 0;
     }
     ((c =
         "" ===
@@ -1107,9 +1107,9 @@ function tr(e) {
                 }
             );
         }, [n, s]));
-    let { imagePool: t4, videoPool: t8 } = (0, T.d5)(),
+    let { imagePool: t8, videoPool: t4 } = (0, T.d5)(),
         t6 = l.useMemo(() => ({ root: tu, rootMargin: "100% 0px" }), [tu]),
-        t9 = l.useCallback(
+        t7 = l.useCallback(
             (e, t) => {
                 let { sectionIndex: n, sectionRowIndex: l } = t,
                     s = tR[n],
@@ -1117,14 +1117,14 @@ function tr(e) {
                 if (null == s || null == r) return null;
                 if ("gif" === r.kind)
                     return (0, i.jsx)(
-                        e9,
+                        e7,
                         {
-                            gifs: e7,
+                            gifs: e9,
                             isPending: te,
                             firstIndex: tO,
                             layout: tS,
-                            imagePool: t4,
-                            videoPool: t8,
+                            imagePool: t8,
+                            videoPool: t4,
                             viewportObserverOptions: t6,
                             onInspect: tk,
                             onSelect: tD,
@@ -1148,10 +1148,10 @@ function tr(e) {
                     e,
                 );
             },
-            [tR, e7, te, tO, tS, t4, t8, t6, tk, tD, tK, tJ, tH, tV],
+            [tR, e9, te, tO, tS, t8, t4, t6, tk, tD, tK, tJ, tH, tV],
         ),
-        t7 = l.useMemo(() => tR.map((e) => e.rows.length), [tR]),
-        ne = l.useMemo(() => t7.reduce((e, t) => e + t, 0), [t7]),
+        t9 = l.useMemo(() => tR.map((e) => e.rows.length), [tR]),
+        ne = l.useMemo(() => t9.reduce((e, t) => e + t, 0), [t9]),
         nt = l.useCallback(
             (e, t) => {
                 let { sectionIndex: n, sectionRowIndex: i } = t,
@@ -1191,7 +1191,7 @@ function tr(e) {
                       role: "none presentation",
                       className: eM.XG,
                       listPadding: tn,
-                      renderRow: t9,
+                      renderRow: t7,
                       renderSection: function (e, t) {
                           let n = tR[e];
                           if (null == n) return null;
@@ -1281,7 +1281,7 @@ function tr(e) {
                           );
                       },
                       rowCount: ne,
-                      rowCountBySection: t7,
+                      rowCountBySection: t9,
                       rowHeight: nt,
                       sectionHeaderHeight: nn,
                       sectionFooterHeight: ni,

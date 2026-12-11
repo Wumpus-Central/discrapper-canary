@@ -37,7 +37,7 @@ t(817818);
 var w = t(528275),
     H = t(539916),
     V = t(652215),
-    $ = t(792996),
+    $ = t(146587),
     q = t(579235);
 function F(e) {
     let { guildId: n, onComplete: t, isLastStep: l, isSubmitting: r = !1, disableTracking: a } = e,

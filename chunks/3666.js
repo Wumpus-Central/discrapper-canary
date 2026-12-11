@@ -4,7 +4,7 @@ var r = n(477900),
     u = n.n(l),
     s = n(866665),
     c = n(765671),
-    a = n(792996),
+    a = n(146587),
     d = n(738446);
 function o(e) {
     let { itemGapPx: t, items: n, maxLines: r, containerWidth: l } = e,

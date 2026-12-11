@@ -8,7 +8,7 @@ var i = n(855986),
     c = n(634110),
     u = n(46653),
     d = n(682901),
-    o = n(792996);
+    o = n(146587);
 let h = {
     type: "image",
     src: "https://cdn.discordapp.com/assets/content/fcbf9bc0369f1e5b7bdccc5f756c1bd2fa95bb2d2fc05886daaba07c1ca3bb27.svg",

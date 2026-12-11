@@ -32,7 +32,7 @@ var i = n(435558),
     M = n(652215);
 n(827669);
 var U = n(307731),
-    w = n(792996);
+    w = n(146587);
 function G(e, t, n, i) {
     if (t[0] !== e) return;
     let r = t.substring(e.length);

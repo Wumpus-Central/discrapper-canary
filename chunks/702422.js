@@ -91,7 +91,7 @@ function q(e) {
 }
 var $ = n(213994),
     Q = n(43990),
-    ee = n(792996),
+    ee = n(146587),
     et = n(820555);
 function en(e) {
     let { onOpenProfile: t } = e;

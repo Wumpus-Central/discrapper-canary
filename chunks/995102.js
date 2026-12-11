@@ -11,7 +11,7 @@ var l = n(855986),
     c = n(47167),
     o = n(652215),
     _ = n(355097),
-    m = n(792996);
+    m = n(146587);
 function p() {
     return [
         { value: _.Xx.MINUTES_15, label: m.intl.string(m.t["8ot6gv"]) },

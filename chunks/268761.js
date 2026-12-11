@@ -3,7 +3,7 @@ var i = n(360143),
 n(536637);
 var a = n(927813);
 n(37411);
-var s = n(792996);
+var s = n(146587);
 function l() {
     return [
         { id: "1hour", label: s.intl.string(s.t.cs8A1c), value: a.A.Minutes.HOUR },

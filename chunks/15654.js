@@ -31,7 +31,7 @@ var i = s(477900),
     D = s(652215),
     T = s(682901),
     P = s(336506),
-    y = s(792996),
+    y = s(146587),
     z = s(367863);
 let G = [
     { icon: l.ServerGridIcon, message: P.default.bpksos },

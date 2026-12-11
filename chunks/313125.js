@@ -5,7 +5,7 @@ var r = n(582128),
     o = n(125114),
     s = n(392226),
     u = n(26279),
-    c = n(792996);
+    c = n(146587);
 class d extends Error {
     name = "OrderSigningFailed";
     constructor(e) {

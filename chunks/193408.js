@@ -96,7 +96,7 @@ var x = n(186111),
     B = n(532294),
     V = n(49999),
     H = n(547507),
-    j = n(792996),
+    j = n(146587),
     W = n(269640);
 let Y = { display: "contents", "--custom-checkpoint-primary": B.Kr };
 function K() {
@@ -610,9 +610,9 @@ function e5(e) {
         ],
     });
 }
-var e7 = n(633965),
-    e4 = n(857071),
-    e8 = n(851109),
+var e4 = n(633965),
+    e8 = n(857071),
+    e7 = n(851109),
     e9 = n(72314),
     te = n(543897),
     tt = n(696451),
@@ -935,15 +935,15 @@ class tK extends r.PureComponent {
                       n.e(189673),
                       n.e(491001),
                       n.e(571210),
-                      n.e(576432),
                       n.e(797558),
+                      n.e(576432),
                       n.e(88342),
                       n.e(451162),
+                      n.e(363709),
                       n.e(229787),
                       n.e(311802),
                       n.e(576665),
                       n.e(698965),
-                      n.e(363709),
                       n.e(235313),
                       n.e(579245),
                       n.e(947502),
@@ -1142,9 +1142,9 @@ var tJ = n(245604),
     t3 = n(728321),
     t6 = n(260509),
     t5 = n(531053),
-    t7 = n(819638),
-    t4 = n(260727);
-let t8 = { origin: { x: -16, y: 0 }, targetWidth: 48, targetHeight: 48, offset: { x: 0, y: 0 } };
+    t4 = n(819638),
+    t8 = n(260727);
+let t7 = { origin: { x: -16, y: 0 }, targetWidth: 48, targetHeight: 48, offset: { x: 0, y: 0 } };
 function t9(e) {
     (0, ty.L3)(e, async () => {
         let { default: e } = await n.e(117288).then(n.bind(n, 4571));
@@ -1161,7 +1161,7 @@ function nt(e) {
         a = (0, _.yK)([tn.A], () => tn.A.getGuildsArray()),
         s = (0, _.bG)([ek.default], () => ek.default.getCurrentUser()),
         l = r.useMemo(() => a.some((e) => (0, t6.bM)(e, s)), [a, s]),
-        o = (0, L.re)((e) => (0, L.fD)(e, t7.fc)),
+        o = (0, L.re)((e) => (0, L.fD)(e, t4.fc)),
         { analyticsLocations: d } = (0, O.Ay)(),
         c = a.length >= 100 && !(0, t1.Om)(s);
     function u(e) {
@@ -1175,10 +1175,10 @@ function nt(e) {
     }
     let E = { showPill: !1, id: "create-join-button", selected: o, onContextMenu: t9, icon: tJ.CirclePlusIcon };
     return (0, i.jsx)("div", {
-        className: t4.Uq,
+        className: t8.Uq,
         children: (0, i.jsxs)(t3.A, {
             tutorialId: l ? "create-more-servers" : "create-first-server",
-            inlineSpecs: t8,
+            inlineSpecs: t7,
             position: "right",
             disabled: t,
             children: [
@@ -1566,9 +1566,9 @@ let n5 = r.memo(function (e) {
         onContextMenu: M,
     });
 });
-var n7 = n(113494),
-    n4 = n(947832),
-    n8 = n(821124),
+var n4 = n(113494),
+    n8 = n(947832),
+    n7 = n(821124),
     n9 = n(212455);
 function ie(e) {
     let t = e?.features.has(eV.GuildFeatures.MEMBER_VERIFICATION_MANUAL_APPROVAL),
@@ -1580,7 +1580,7 @@ function ie(e) {
                     n = ek.default.getCurrentUser();
                 if (null == n || null == t || t.userId !== n.id) return;
                 let i = tt.Ay.getMember(e.id, t.userId);
-                if (!(null != i && !i.isPending) || (0, n8.Oe)(t)) return t.applicationStatus;
+                if (!(null != i && !i.isPending) || (0, n7.Oe)(t)) return t.applicationStatus;
             },
             [e],
         );
@@ -2194,10 +2194,12 @@ function ix(e, t) {
             n.e(11301),
             n.e(959880),
             n.e(77333),
+            n.e(633983),
             n.e(910471),
             n.e(813451),
             n.e(430858),
             n.e(364827),
+            n.e(540126),
             n.e(942374),
             n.e(827789),
             n.e(960235),
@@ -2209,7 +2211,6 @@ function ix(e, t) {
             n.e(206027),
             n.e(393471),
             n.e(637492),
-            n.e(633983),
             n.e(198329),
             n.e(678157),
             n.e(755936),
@@ -2222,7 +2223,6 @@ function ix(e, t) {
             n.e(406222),
             n.e(761597),
             n.e(373122),
-            n.e(540126),
             n.e(221856),
             n.e(686367),
             n.e(971508),
@@ -2378,8 +2378,8 @@ function ix(e, t) {
             n.e(985794),
             n.e(695358),
             n.e(767837),
-            n.e(493344),
             n.e(473384),
+            n.e(493344),
             n.e(432209),
             n.e(229657),
             n.e(938813),
@@ -2425,6 +2425,7 @@ function ix(e, t) {
             n.e(305557),
             n.e(321640),
             n.e(938579),
+            n.e(582405),
             n.e(36227),
             n.e(144141),
             n.e(226863),
@@ -2439,7 +2440,7 @@ function ix(e, t) {
             n.e(695170),
             n.e(309004),
             n.e(159957),
-            n.e(582405),
+            n.e(740524),
             n.e(848625),
             n.e(458273),
             n.e(968763),
@@ -2451,7 +2452,6 @@ function ix(e, t) {
             n.e(506045),
             n.e(215920),
             n.e(658216),
-            n.e(740524),
             n.e(147540),
             n.e(516988),
             n.e(618706),
@@ -2507,6 +2507,7 @@ function ix(e, t) {
             n.e(134504),
             n.e(50342),
             n.e(119454),
+            n.e(785330),
             n.e(10622),
             n.e(409391),
             n.e(645830),
@@ -2525,7 +2526,7 @@ function ix(e, t) {
             n.e(569468),
             n.e(836681),
             n.e(836483),
-            n.e(785330),
+            n.e(248648),
             n.e(756684),
             n.e(419690),
             n.e(583827),
@@ -2548,6 +2549,7 @@ function ix(e, t) {
             n.e(752695),
             n.e(71719),
             n.e(893767),
+            n.e(540085),
             n.e(213848),
             n.e(588307),
             n.e(462500),
@@ -2561,12 +2563,11 @@ function ix(e, t) {
             n.e(37786),
             n.e(214530),
             n.e(886692),
-            n.e(248648),
+            n.e(613831),
             n.e(675933),
             n.e(865191),
             n.e(916373),
             n.e(81398),
-            n.e(540085),
             n.e(500399),
             n.e(93685),
             n.e(118504),
@@ -2591,7 +2592,6 @@ function ix(e, t) {
             n.e(113446),
             n.e(306410),
             n.e(606053),
-            n.e(613831),
             n.e(229030),
             n.e(700201),
             n.e(574534),
@@ -2875,11 +2875,11 @@ let iB = r.memo(function (e) {
                 null != n
                     ? n
                     : p
-                      ? (0, i.jsx)(n4.A, { count: I })
+                      ? (0, i.jsx)(n8.A, { count: I })
                       : m
                         ? (0, i.jsx)("div", {
                               className: iF.j,
-                              children: (0, i.jsx)(n7.PauseIcon, {
+                              children: (0, i.jsx)(n4.PauseIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   className: iF.v,
@@ -3113,8 +3113,8 @@ let i3 = (0, ei.Fe)({
                 n.e(860003),
                 n.e(5331),
                 n.e(941348),
-                n.e(941088),
                 n.e(943909),
+                n.e(941088),
                 n.e(130706),
                 n.e(303886),
                 n.e(967154),
@@ -3136,10 +3136,10 @@ function i5(e, t, n) {
         bottomInset: 16,
     };
 }
-function i7(e) {
+function i4(e) {
     return e.startsWith(eV.BVt.GUILD_DISCOVERY) || e.startsWith(eV.BVt.GLOBAL_DISCOVERY);
 }
-class i4 {
+class i8 {
     guildsTree;
     setScrolling;
     setIsScrolledToBottom;
@@ -3155,7 +3155,7 @@ class i4 {
             (this.setIsScrolledToBottom = n),
             (this.onScroll = i),
             (this.sizes = r),
-            (0, e7.u9)(this.getVisibleGuildIds));
+            (0, e4.u9)(this.getVisibleGuildIds));
     }
     setResizeObserver = () => {
         let e = this.scrollerRef.current?.getScrollerNode();
@@ -3174,7 +3174,7 @@ class i4 {
         let n = this.scrollerRef.current;
         if (
             null == n ||
-            (null == e && i7(window.location.pathname)) ||
+            (null == e && i4(window.location.pathname)) ||
             e === eV.sFm.SERVER_DISCOVERY_BADGE ||
             e === eV.sFm.E3_SERVER_DISCOVERY_BADGE
         )
@@ -3251,18 +3251,18 @@ class i4 {
         this.nodeRefs[e] = t;
     };
 }
-function i8(e) {
+function i7(e) {
     let { hideDms: t, scrollToTop: n, lurkingGuildIds: r, conjureRailShown: a } = e,
         s = (0, es.A)(),
         l = (0, i.jsx)(ea, { shown: a }),
         o = (0, _.yK)([tn.A, tt.Ay], () => tn.A.getGuildIds().filter((e) => tt.Ay.isCurrentUserGuest(e))),
         d = r.concat(o),
-        { entrypoint: c } = (0, e8.X8)({ location: "GuildsBar" });
+        { entrypoint: c } = (0, e7.X8)({ location: "GuildsBar" });
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(nF, {}),
             s ? null : l,
-            c === e8.RK.SERVER_RAIL_TOP && (0, i.jsx)(i3, {}),
+            c === e7.RK.SERVER_RAIL_TOP && (0, i.jsx)(i3, {}),
             s ? (0, i.jsx)(eX, {}) : null,
             s ? l : null,
             !t && (0, i.jsx)(tz, {}),
@@ -3309,7 +3309,7 @@ function re(e) {
             let e = ti.Ay.getGuildsTree();
             return [e, e.version];
         }),
-        y = (0, _.bG)([e4.A], () => e4.A.lurkingGuildIds()),
+        y = (0, _.bG)([e8.A], () => e8.A.lurkingGuildIds()),
         L = r.useMemo(() => (E ? [] : y), [y, E]),
         b = (0, _.bG)([R.A], () => R.A.isFullscreenInContext()),
         { isSorting: D, startSorting: v, stopSorting: P } = (0, ta.A)(),
@@ -3333,11 +3333,11 @@ function re(e) {
             }, [n, o]),
             n && (l || a)),
         { pathname: Z } = (0, d.zy)(),
-        { entrypoint: ee } = (0, e8.X8)({ location: "GuildsBar" }),
-        et = +!!K + +!!$ + +(ee === e8.RK.SERVER_RAIL_TOP),
+        { entrypoint: ee } = (0, e7.X8)({ location: "GuildsBar" }),
+        et = +!!K + +!!$ + +(ee === e7.RK.SERVER_RAIL_TOP),
         en = r.useMemo(() => {
             let e = i5(W, Y, 0);
-            return new i4(
+            return new i8(
                 N,
                 H,
                 eV.tEg,
@@ -3366,7 +3366,7 @@ function re(e) {
             return (eN.default.addChangeListener(e), () => eN.default.removeChangeListener(e));
         }, []));
     let { analyticsLocations: ei } = (0, O.Ay)(C.A.GUILDS_LIST),
-        er = i7(Z),
+        er = i4(Z),
         ea = r.useRef(null),
         {
             shouldShow: el,
@@ -3467,7 +3467,7 @@ function re(e) {
             [v, P, D, en.setNodeRef, N.version],
         ),
         e_ = (0, i.jsx)(nE, { ref: ea, selected: er, className: i2.ai, onClick: eo }),
-        eA = ee === e8.RK.SERVER_RAIL_BOTTOM;
+        eA = ee === e7.RK.SERVER_RAIL_BOTTOM;
     return (0, i.jsx)(O.f5, {
         value: ei,
         children: (0, i.jsx)(m.N, {
@@ -3500,7 +3500,7 @@ function re(e) {
                                     ref: en.scrollerRef,
                                     onScroll: en.handleScroll,
                                     children: [
-                                        (0, i.jsx)(i8, { scrollToTop: ec, lurkingGuildIds: L, conjureRailShown: $ }),
+                                        (0, i.jsx)(i7, { scrollToTop: ec, lurkingGuildIds: L, conjureRailShown: $ }),
                                         (0, i.jsx)(nV, {}),
                                         (0, i.jsx)(i9, {
                                             guildDiscoveryButton: e_,

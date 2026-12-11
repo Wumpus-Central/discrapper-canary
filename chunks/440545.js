@@ -36,7 +36,7 @@ var l = n(477900),
     O = n(256195),
     G = n(834730),
     V = n(1215),
-    F = n(792996),
+    F = n(146587),
     H = n(584841);
 function U(e) {
     let { stream: t, isSmall: n, selected: i, isSelfStream: r } = e;

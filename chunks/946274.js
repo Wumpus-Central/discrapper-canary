@@ -2,7 +2,7 @@ var n = i(477900),
     a = i(582128),
     s = i(307955),
     l = i(693591),
-    r = i(792996);
+    r = i(146587);
 function o() {
     return [{ name: r.intl.string(r.t["Sp2NF+"]), extensions: ["jpg", "jpeg", "jfif", "png", "gif", "webp", "avif"] }];
 }

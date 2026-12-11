@@ -3,30 +3,32 @@ var i = n(620632),
     a = n(157559),
     s = n(442433),
     l = n(627784),
-    o = n(9994),
-    d = n(529942),
-    c = n(164956),
-    u = n(21599),
-    _ = n(696451),
-    E = n(299091),
-    A = n(287809),
-    f = n(129230),
-    h = n(513461),
-    I = n(652215),
-    p = n(792996);
+    o = n(143133),
+    d = n(9994),
+    c = n(529942),
+    u = n(164956),
+    _ = n(21599),
+    E = n(696451),
+    A = n(299091),
+    f = n(287809),
+    h = n(129230),
+    I = n(513461),
+    p = n(652215),
+    m = n(146587),
+    g = n(290782);
 n.d(
     t,
     {},
     {
         Ay: {
             fetchVerificationForm: async function (e, t) {
-                let n = t ?? E.A.getInviteKeyForGuildId(e),
-                    a = A.default.getCurrentUser(),
-                    s = !_.Ay.isMember(e, a?.id);
+                let n = t ?? A.A.getInviteKeyForGuildId(e),
+                    a = f.default.getCurrentUser(),
+                    s = !E.Ay.isMember(e, a?.id);
                 try {
                     let t = await i.Bo.get({
-                        url: I.Rsh.GUILD_MEMBER_VERIFICATION(e),
-                        query: { with_guild: s, invite_code: null != n ? (0, u.m0)(n) : void 0 },
+                        url: p.Rsh.GUILD_MEMBER_VERIFICATION(e),
+                        query: { with_guild: s, invite_code: null != n ? (0, _.m0)(n) : void 0 },
                         oldFormErrors: !0,
                         rejectWithError: (0, i.fT)(),
                     });
@@ -41,7 +43,7 @@ n.d(
                                 description: a.description,
                                 formFields: a.form_fields,
                                 guild: a.guild,
-                                profile: null != a.profile ? (0, o.wr)(a.profile) : null,
+                                profile: null != a.profile ? (0, d.wr)(a.profile) : null,
                             },
                         }),
                         a
@@ -52,7 +54,7 @@ n.d(
             },
             updateVerificationForm: async function (e, t, n, a) {
                 let { body: s } = await i.Bo.patch({
-                    url: I.Rsh.GUILD_MEMBER_VERIFICATION(e),
+                    url: p.Rsh.GUILD_MEMBER_VERIFICATION(e),
                     body: { form_fields: t, enabled: n, bulk_action: a },
                     oldFormErrors: !0,
                     rejectWithError: (0, i.fT)(),
@@ -73,7 +75,7 @@ n.d(
             },
             updateVerificationFormDescription: async function (e, t) {
                 let { body: n } = await i.Bo.patch({
-                    url: I.Rsh.GUILD_MEMBER_VERIFICATION(e),
+                    url: p.Rsh.GUILD_MEMBER_VERIFICATION(e),
                     body: { description: t },
                     oldFormErrors: !0,
                     rejectWithError: (0, i.fT)(),
@@ -94,7 +96,7 @@ n.d(
             },
             enableVerificationForm: async function (e, t) {
                 await i.Bo.patch({
-                    url: I.Rsh.GUILD_MEMBER_VERIFICATION(e),
+                    url: p.Rsh.GUILD_MEMBER_VERIFICATION(e),
                     body: { enabled: t },
                     oldFormErrors: !0,
                     rejectWithError: (0, i.fT)(),
@@ -102,16 +104,16 @@ n.d(
             },
             submitVerificationForm: async function (e, t) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 200;
-                if (c.A.isFullServerPreview(e)) return void (0, d.Z$)(e, { memberOptions: { isPending: !1 } });
+                if (u.A.isFullServerPreview(e)) return void (0, c.Z$)(e, { memberOptions: { isPending: !1 } });
                 try {
                     let { body: a } = await i.Bo.put({
-                        url: I.Rsh.GUILD_MEMBER_REQUEST_TO_JOIN(e),
+                        url: p.Rsh.GUILD_MEMBER_REQUEST_TO_JOIN(e),
                         body: { version: t.version, form_fields: t.formFields },
                         rejectWithError: (0, i.fT)(),
                     });
                     return (
                         r.h.dispatch({ type: "USER_GUILD_JOIN_REQUEST_UPDATE", guildId: e, request: a }),
-                        (0, h.j5)(t.formFields) &&
+                        (0, I.j5)(t.formFields) &&
                             -1 !== n &&
                             setTimeout(() => {
                                 var t;
@@ -129,16 +131,21 @@ n.d(
                             throw (
                                 (0, s.Z_)(),
                                 a.A.show({
-                                    title: p.intl.string(p.t.MmIrpf),
-                                    body: p.intl.string(p.t.yjpDQ3),
-                                    confirmText: p.intl.string(p.t.XNGT1O),
+                                    title: m.intl.string(m.t.MmIrpf),
+                                    body: m.intl.string(m.t.yjpDQ3),
+                                    confirmText: m.intl.string(m.t.XNGT1O),
                                 }),
-                                { ...t, message: p.intl.string(p.t.yjpDQ3) }
+                                { ...t, message: m.intl.string(m.t.yjpDQ3) }
                             );
                         case 403:
-                            throw { ...t, message: p.intl.string(p.t["8T1rxN"]) };
+                            throw { ...t, message: m.intl.string(m.t["8T1rxN"]) };
                         default:
-                            throw { ...t, message: new l.LG(t)?.getAnyErrorMessage() ?? p.intl.string(p.t.R0RpRX) };
+                            throw {
+                                ...t,
+                                message:
+                                    new l.LG(t)?.getAnyErrorMessage() ??
+                                    m.intl.string((0, o.dU)(m.t.R0RpRX, g.default.cS8bw3)),
+                            };
                     }
                 }
             },
@@ -154,7 +161,7 @@ n.d(
                     reasonOther: a,
                     responses: s,
                 } = e;
-                f.default.track(I.HAw.GUILD_MEMBER_APPLICATION_REPORTED, {
+                h.default.track(p.HAw.GUILD_MEMBER_APPLICATION_REPORTED, {
                     application_id: n.joinRequestId,
                     applicant_id: i.id,
                     guild_id: t.id,

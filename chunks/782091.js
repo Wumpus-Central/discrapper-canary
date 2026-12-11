@@ -8,7 +8,7 @@ var i,
     c = n(170148),
     u = n(487887),
     _ = n(652215),
-    E = n(792996),
+    E = n(146587),
     A =
         (((i = {})[(i.CAN_LAUNCH = 0)] = "CAN_LAUNCH"),
         (i[(i.NO_USE_EMBEDDED_ACTIVITIES_PERMISSION = 1)] = "NO_USE_EMBEDDED_ACTIVITIES_PERMISSION"),

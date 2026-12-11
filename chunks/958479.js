@@ -29,7 +29,7 @@ var d = l(534514),
     y = l(265872),
     _ = l(307301),
     k = l(761915),
-    R = l(792996),
+    R = l(146587),
     P =
         (((n = {}).RIBBON = "ribbon"),
         (n.THUMBS_UP = "thumbsUp"),
@@ -82,8 +82,8 @@ var G = l(477782),
     F = l(877784),
     U = l(53788),
     X = l(148795),
-    H = l(214947);
-let V = (function (e) {
+    V = l(214947);
+let H = (function (e) {
     let t = {};
     for (let l of Object.keys(L)) {
         let n = L[l];
@@ -94,10 +94,10 @@ let V = (function (e) {
     [P.RIBBON]: F.RibbonIcon,
     [P.THUMBS_UP]: U.ThumbsUpIcon,
     [P.THUMBS_DOWN]: X.ThumbsDownIcon,
-    [P.FRIENDS]: H.FriendsIcon,
+    [P.FRIENDS]: V.FriendsIcon,
 });
 function K(e) {
-    let t = V[e];
+    let t = H[e];
     return null != t ? t : null;
 }
 var B = l(382701);
@@ -130,7 +130,7 @@ let W = s.memo(function (e) {
                             ),
                         ),
                     r.tags.forEach((e) => {
-                        let n = V[e];
+                        let n = H[e];
                         null != n &&
                             (r.type === D.RADIO
                                 ? i.push(

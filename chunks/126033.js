@@ -6,7 +6,7 @@ var a = i(477900),
     r = i(331322),
     o = i(486020),
     c = i(320137),
-    m = i(792996),
+    m = i(146587),
     h = i(628363);
 function u(t) {
     let { emoji: e, onChange: i, value: n } = t,

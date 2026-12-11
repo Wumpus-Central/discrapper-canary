@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => e1, sT: () => eZ });
+n.d(t, { Ay: () => e7, sT: () => e1 });
 var s = n(477900),
     i = n(582128),
     l = n(503698),
@@ -17,24 +17,24 @@ var m = n(156150),
     f = n(885574),
     g = n(646514),
     A = n(834730),
-    v = n(123292),
-    j = n(331322),
-    I = n(805251),
+    j = n(123292),
+    I = n(331322),
+    v = n(805251),
     N = n(866665),
     S = n(939249),
     p = n(782134),
     O = n(365199),
     y = n(820081),
-    T = n(765671),
-    q = n(736653),
+    q = n(765671),
+    T = n(736653),
     w = n(152578),
     L = n(178540),
     D = n(561844),
     Q = n(590202),
-    _ = n(977416),
+    U = n(977416),
     b = n(792620),
-    R = n(988436),
-    U = n(918338),
+    _ = n(988436),
+    R = n(918338),
     P = n(270045),
     M = n(201805),
     k = n(57718),
@@ -42,42 +42,42 @@ var m = n(156150),
     F = n(321538),
     K = n(516226),
     z = n(541769);
-function G(e) {
+function V(e) {
     let { width: t, height: n, showPlaceholder: i, children: l, className: a } = e;
     return i ? (0, s.jsx)("div", { className: r()(z.s, a), style: { width: t, height: n } }) : l;
 }
-var B = n(947079),
-    V = n(742070),
+var G = n(947079),
+    B = n(742070),
     X = n(662940),
     W = n(535618),
     $ = n(419367),
     Y = n(652215),
-    J = n(792996),
+    J = n(146587),
     Z = n(322335);
 function ee(e) {
     let { quest: t, warningHints: n, isDarkTheme: l, sourceQuestContent: r } = e,
-        { shorterHeight: a } = i.useContext(B.f),
+        { shorterHeight: a } = i.useContext(G.f),
         o = !l && !a,
         u = (0, L.O)((e) => e.getErrorHints(t.id)),
-        { ref: d, height: x = 0 } = (0, T.Ay)([u]),
+        { ref: d, height: x = 0 } = (0, q.Ay)([u]),
         E = t.userStatus?.completedAt != null,
-        j = (0, c.Vn)(t),
-        { type: I, hints: N } = i.useMemo(
+        I = (0, c.Vn)(t),
+        { type: v, hints: N } = i.useMemo(
             () =>
-                E || j
+                E || I
                     ? { type: 2, hints: [] }
                     : u.length > 0
                       ? { type: 0, hints: u.map((e) => e.message) }
                       : n.length > 0
                         ? { type: 1, hints: n }
                         : { type: 2, hints: [] },
-            [u, E, j, n],
+            [u, E, I, n],
         ),
-        S = 2 !== I,
+        S = 2 !== v,
         p = (0, h.z)({ opacity: +!!S, height: S ? x : 0, config: $.N }),
-        O = 0 === I ? C.CircleErrorIcon : f.CircleInformationIcon,
+        O = 0 === v ? C.CircleErrorIcon : f.CircleInformationIcon,
         y = a ? g.A.colors.ICON_FEEDBACK_CRITICAL : g.A.unsafe_rawColors.RED_345.css,
-        q = 0 === I ? y : o ? g.A.colors.WHITE : g.A.colors.TEXT_DEFAULT;
+        T = 0 === v ? y : o ? g.A.colors.WHITE : g.A.colors.TEXT_DEFAULT;
     return (0, s.jsx)(m.animated.div, {
         className: Z.EV,
         style: { height: p.height, opacity: (0, H.a)(p.opacity) },
@@ -88,7 +88,7 @@ function ee(e) {
                 (0, s.jsxs)("div", {
                     className: Z.M5,
                     children: [
-                        (0, s.jsx)(O, { size: "xs", color: q }),
+                        (0, s.jsx)(O, { size: "xs", color: T }),
                         (0, s.jsx)(A.E, {
                             variant: "body-xs/medium",
                             color: o ? "text-overlay-light" : "text-muted",
@@ -96,10 +96,10 @@ function ee(e) {
                         }),
                     ],
                 }),
-                0 === I &&
-                    (0, s.jsx)(v.Q, {
+                0 === v &&
+                    (0, s.jsx)(j.Q, {
                         text: J.intl.string(J.t["yKJi+/"]),
-                        onClick: () => (0, R.i)({ quest: t, sourceQuestContent: r }),
+                        onClick: () => (0, _.i)({ quest: t, sourceQuestContent: r }),
                         variant: a ? "primary" : "always-white",
                         textVariant: "body-sm/semibold",
                     }),
@@ -119,12 +119,12 @@ function et(e) {
             onCtxMenuSelect: m,
             sourceQuestContent: h,
         } = e,
-        { shorterHeight: C } = i.useContext(B.f),
+        { shorterHeight: C } = i.useContext(G.f),
         f = (0, b.IO)(t),
-        v = (0, q.Ay)(),
-        T = (0, E.M)(v) ? Y.NJ8.DARK : Y.NJ8.LIGHT,
-        L = T === Y.NJ8.DARK,
-        R = (0, c.LS)(t),
+        j = (0, T.Ay)(),
+        q = (0, E.M)(j) ? Y.NJ8.DARK : Y.NJ8.LIGHT,
+        L = q === Y.NJ8.DARK,
+        _ = (0, c.LS)(t),
         H = t.userStatus?.claimedAt != null,
         z = (0, c.S5)(t.config.expiresAt, { month: "numeric", day: "numeric" }),
         $ = t.userStatus?.enrolledAt != null,
@@ -155,16 +155,16 @@ function et(e) {
         er = (0, M.UX)(t.id),
         ea = !0 === l || er,
         eo = i.useRef(null),
-        { showGameLogo: eu, badge: ec } = i.useContext(B.f),
+        { showGameLogo: eu, badge: ec } = i.useContext(G.f),
         ed = (0, W.A)(t, ec.countdown),
         ex = ec.countdown && null != ed,
-        em = ex ? ed : ec.new && !et && !R && !$ && (0, X.Bq)(t.config) ? J.intl.string(J.t.X6ziWN) : null;
+        em = ex ? ed : ec.new && !et && !_ && !$ && (0, X.Bq)(t.config) ? J.intl.string(J.t.X6ziWN) : null;
     return (0, s.jsxs)("div", {
         className: r()(Z.kL, { [Z.A8]: C }),
         children: [
             (0, s.jsx)("div", {
                 className: Z.IC,
-                children: (0, s.jsx)(U.A, {
+                children: (0, s.jsx)(R.A, {
                     quest: t,
                     isInteracting: n,
                     hideAssets: !o,
@@ -183,25 +183,25 @@ function et(e) {
                                 className: Z.mY,
                                 children: [
                                     (ea || t.preview || ec.new || ec.countdown || ec.duration) &&
-                                        (0, s.jsxs)(j.B, {
+                                        (0, s.jsxs)(I.B, {
                                             className: Z.Bv,
                                             direction: "horizontal",
                                             fullWidth: !1,
                                             gap: 8,
                                             children: [
                                                 ea &&
-                                                    !(0, _.Ic)(t) &&
-                                                    (0, s.jsx)(I.E, {
+                                                    !(0, U.Ic)(t) &&
+                                                    (0, s.jsx)(v.E, {
                                                         type: { text: J.intl.string(J.t.Jt6u7B) },
                                                         variant: "expressive",
                                                     }),
                                                 t.preview &&
-                                                    (0, s.jsx)(I.E, {
+                                                    (0, s.jsx)(v.E, {
                                                         type: { text: J.intl.string(J.t.SKNnqq) },
                                                         variant: "primary",
                                                     }),
                                                 (null != em || ec.duration) &&
-                                                    (0, s.jsx)(V.Q, {
+                                                    (0, s.jsx)(B.Q, {
                                                         quest: t,
                                                         content: { leadingText: em, showTask: ec.duration },
                                                     }),
@@ -213,7 +213,7 @@ function et(e) {
                                                 ? J.intl.string(J.t.YsCuyF)
                                                 : $
                                                   ? J.intl.string(J.t["74KqrR"])
-                                                  : (0, _.Ic)(t)
+                                                  : (0, U.Ic)(t)
                                                     ? J.intl.string(J.t.I6JG46)
                                                     : J.intl.string(J.t.umdNin),
                                             asContainer: !0,
@@ -254,7 +254,7 @@ function et(e) {
                                     }),
                                 ],
                             }),
-                            (0, s.jsx)(G, {
+                            (0, s.jsx)(V, {
                                 showPlaceholder: !o,
                                 width: 100,
                                 height: 30,
@@ -263,7 +263,7 @@ function et(e) {
                                     className: r()(Z.Iu, { [Z.OM]: !eu }),
                                     logotypeClassName: Z.ND,
                                     quest: t,
-                                    theme: C ? T : Y.NJ8.DARK,
+                                    theme: C ? q : Y.NJ8.DARK,
                                     separatorSpacing: k.C8.MEDIUM,
                                     withGameTile: !1,
                                     onLoadComplete: en,
@@ -305,7 +305,7 @@ function et(e) {
                                             }),
                                         ],
                                     }),
-                                    R || H || ex
+                                    _ || H || ex
                                         ? null
                                         : (0, s.jsx)(A.E, {
                                               className: Z.xK,
@@ -341,66 +341,69 @@ var en = n(604121),
     ef = n(646764),
     eg = n(843282),
     eA = n(31300),
-    ev = n(687966),
-    ej = n(825484),
-    eI = n(43990),
+    ej = n(687966),
+    eI = n(825484),
+    ev = n(43990),
     eN = n(414499),
     eS = n(408278),
     ep = n(743368),
-    eO = n(971649),
-    ey = n(651892),
+    eO = n(143133),
+    ey = n(971649),
+    eq = n(651892),
     eT = n(574112),
-    eq = n(814793),
-    ew = n(452411),
-    eL = n(79545),
-    eD = n(577090),
-    eQ = n(336779);
+    ew = n(814793),
+    eL = n(452411),
+    eD = n(79545),
+    eQ = n(577090),
+    eU = n(290782),
+    eb = n(336779);
 let e_ = [
     {
-        value: eD.fO.DESKTOP,
+        value: eQ.fO.DESKTOP,
         get label() {
-            return J.intl.string(J.t["QXc01+"]);
+            return J.intl.string((0, eO.dU)(J.t["QXc01+"], eU.default["gqnb+V"]));
         },
     },
     {
-        value: eD.fO.CONSOLE,
+        value: eQ.fO.CONSOLE,
         get label() {
-            return J.intl.string(J.t["8lAfuB"]);
+            return J.intl.string((0, eO.dU)(J.t["8lAfuB"], eU.default.juIFtM));
         },
     },
 ];
-function eb(e) {
+function eR(e) {
     let t,
         n,
         { value: i } = e;
     switch (i) {
-        case eD.fO.DESKTOP:
-            ((n = (0, s.jsx)(eA.ScreenIcon, {})), (t = J.intl.string(J.t["QXc01+"])));
+        case eQ.fO.DESKTOP:
+            ((n = (0, s.jsx)(eA.ScreenIcon, {})), (t = J.intl.string((0, eO.dU)(J.t["QXc01+"], eU.default["gqnb+V"]))));
             break;
-        case eD.fO.CONSOLE:
-            ((n = (0, s.jsx)(ev.GameControllerIcon, {})), (t = J.intl.string(J.t["8lAfuB"])));
+        case eQ.fO.CONSOLE:
+            ((n = (0, s.jsx)(ej.GameControllerIcon, {})),
+                (t = J.intl.string((0, eO.dU)(J.t["8lAfuB"], eU.default.juIFtM))));
             break;
         default:
             return null;
     }
-    return (0, s.jsxs)("div", { className: eQ.FL, children: [n, t] });
+    return (0, s.jsxs)("div", { className: eb.FL, children: [n, t] });
 }
-function eR(e) {
+function eP(e) {
     let t, n;
     if (0 === e.length) return null;
     switch (e[0].value) {
-        case eD.fO.DESKTOP:
+        case eQ.fO.DESKTOP:
             ((n = (0, s.jsx)(eA.ScreenIcon, {})), (t = J.intl.string(J.t.g6Dr44)));
             break;
-        case eD.fO.CONSOLE:
-            ((n = (0, s.jsx)(ev.GameControllerIcon, {})), (t = J.intl.string(J.t.iyNbj5)));
+        case eQ.fO.CONSOLE:
+            ((n = (0, s.jsx)(ej.GameControllerIcon, {})), (t = J.intl.string(J.t.iyNbj5)));
             break;
         default:
             return null;
     }
-    return (0, s.jsxs)("span", { className: eQ.FL, children: [n, t] });
+    return (0, s.jsxs)("span", { className: eb.FL, children: [n, t] });
 }
-function eU(e) {
+function eM(e) {
     let {
             quest: t,
             analyticsCtxQuestContent: n,
@@ -411,23 +414,23 @@ function eU(e) {
         { launchInGameActivity: a } = (0, c.zW)(t),
         o = (0, ec.NA)({ quest: t, shortText: !0 });
     return (0, s.jsx)("div", {
-        className: eQ.qz,
-        children: (0, s.jsxs)(ej.e, {
+        className: eb.qz,
+        children: (0, s.jsxs)(eI.e, {
             direction: "horizontal",
             fullWidth: !0,
             wrap: !1,
             children: [
-                (0, s.jsx)(eI.$, {
+                (0, s.jsx)(ev.$, {
                     variant: "secondary",
-                    icon: t.config.features.includes(eD.Li.CLOUD_GAMING_ACTIVITY)
+                    icon: t.config.features.includes(eQ.Li.CLOUD_GAMING_ACTIVITY)
                         ? eN.CloudIcon
-                        : ev.GameControllerIcon,
+                        : ej.GameControllerIcon,
                     text: o,
                     onClick: a,
                 }),
-                (0, s.jsx)(ew.A, {
+                (0, s.jsx)(eL.A, {
                     quest: t,
-                    surface: eL.V3.QUEST_HOME_TILE_FOOTER,
+                    surface: eD.V3.QUEST_HOME_TILE_FOOTER,
                     analyticsCtxQuestContent: n,
                     analyticsCtxSourceQuestContent: i,
                     analyticsCtxQuestContentPosition: l,
@@ -437,13 +440,13 @@ function eU(e) {
         }),
     });
 }
-function eP(e) {
+function ek(e) {
     let { quest: t, content: n, sourceQuestContent: l, fullWidth: r } = e,
         { externalLinkCta: a, handleOpenExternalLink: o } = (function (e) {
             let { quest: t, content: n, sourceQuestContent: s } = e,
-                l = (0, eO.wW)();
+                l = (0, ey.wW)();
             return {
-                externalLinkCta: (0, ey.wr)(t),
+                externalLinkCta: (0, eq.wr)(t),
                 handleOpenExternalLink: i.useCallback(() => {
                     (0, eT.pu)(t, {
                         content: n,
@@ -454,7 +457,7 @@ function eP(e) {
                 }, [t, n, s, l]),
             };
         })({ quest: t, content: n, sourceQuestContent: l }),
-        { iconOnlyCTA: u } = i.useContext(B.f);
+        { iconOnlyCTA: u } = i.useContext(G.f);
     return u && !r
         ? (0, s.jsx)(N.m, {
               text: a,
@@ -466,16 +469,16 @@ function eP(e) {
                   onClick: o,
               }),
           })
-        : (0, s.jsx)(eI.$, { variant: "secondary", text: a, onClick: o, fullWidth: r });
+        : (0, s.jsx)(ev.$, { variant: "secondary", text: a, onClick: o, fullWidth: r });
 }
-function eM(e) {
+function eH(e) {
     let { quest: t, content: n, sourceQuestContent: i } = e;
     return (0, s.jsx)("div", {
-        className: eQ.qz,
-        children: (0, s.jsx)(eP, { quest: t, content: n, sourceQuestContent: i, fullWidth: !0 }),
+        className: eb.qz,
+        children: (0, s.jsx)(ek, { quest: t, content: n, sourceQuestContent: i, fullWidth: !0 }),
     });
 }
-function ek(e) {
+function eF(e) {
     let {
             quest: t,
             ctaQuestState: n,
@@ -486,33 +489,33 @@ function ek(e) {
         } = e,
         o = (function (e, t) {
             switch (e) {
-                case eL.UA.EXPIRED_CLAIMABLE:
-                case eL.UA.EXPIRED:
-                case eL.UA.EXPIRED_CLAIMED:
+                case eD.UA.EXPIRED_CLAIMABLE:
+                case eD.UA.EXPIRED:
+                case eD.UA.EXPIRED_CLAIMED:
                     return !0;
-                case eL.UA.CLAIMED:
-                case eL.UA.COMPLETED:
-                    return (0, b.vv)(t) || (0, eq.vA)(t);
-                case eL.UA.INCOMPLETE:
-                case eL.UA.ENROLLED:
-                    return (0, b.vv)(t) || (0, eq.vA)(t) || (0, b.I6)(t);
-                case eL.UA.UNENROLLED:
+                case eD.UA.CLAIMED:
+                case eD.UA.COMPLETED:
+                    return (0, b.vv)(t) || (0, ew.vA)(t);
+                case eD.UA.INCOMPLETE:
+                case eD.UA.ENROLLED:
+                    return (0, b.vv)(t) || (0, ew.vA)(t) || (0, b.I6)(t);
+                case eD.UA.UNENROLLED:
                     return !0;
                 default:
                     return !1;
             }
         })(n, t);
     return (0, s.jsx)("div", {
-        className: eQ.qz,
-        children: (0, s.jsxs)(ej.e, {
+        className: eb.qz,
+        children: (0, s.jsxs)(eI.e, {
             direction: "horizontal",
             fullWidth: !0,
             wrap: !1,
             children: [
-                o && (0, s.jsx)(eP, { quest: t, content: i, sourceQuestContent: l }),
-                (0, s.jsx)(ew.A, {
+                o && (0, s.jsx)(ek, { quest: t, content: i, sourceQuestContent: l }),
+                (0, s.jsx)(eL.A, {
                     quest: t,
-                    surface: eL.V3.QUEST_HOME_TILE_FOOTER,
+                    surface: eD.V3.QUEST_HOME_TILE_FOOTER,
                     analyticsCtxQuestContent: i,
                     analyticsCtxSourceQuestContent: l,
                     analyticsCtxQuestContentPosition: r,
@@ -522,17 +525,17 @@ function ek(e) {
         }),
     });
 }
-function eH(e) {
+function eK(e) {
     let { quest: t, analyticsCtxQuestContent: n, analyticsCtxSourceQuestContent: i } = e;
     return (0, s.jsx)("div", {
-        className: eQ.qz,
-        children: (0, s.jsxs)(ej.e, {
+        className: eb.qz,
+        children: (0, s.jsxs)(eI.e, {
             direction: "horizontal",
             fullWidth: !0,
             wrap: !1,
             children: [
-                (0, s.jsx)(eI.$, { variant: "secondary", disabled: !0, text: J.intl.string(J.t["8LKchl"]) }),
-                (0, s.jsx)(eI.$, {
+                (0, s.jsx)(ev.$, { variant: "secondary", disabled: !0, text: J.intl.string(J.t["8LKchl"]) }),
+                (0, s.jsx)(ev.$, {
                     variant: "primary",
                     onClick: () => (0, F.m6)(t, n, i),
                     text: J.intl.string(J.t.vY9GgG),
@@ -541,7 +544,7 @@ function eH(e) {
         }),
     });
 }
-function eF(e) {
+function ez(e) {
     let {
             quest: t,
             analyticsCtxQuestContent: n,
@@ -554,25 +557,25 @@ function eF(e) {
         [x, m, E] = (0, c.Qo)(t, o),
         h = i.useCallback(
             (e) => {
-                (E(e), e === eD.fO.DESKTOP && d(t.id));
+                (E(e), e === eQ.fO.DESKTOP && d(t.id));
             },
             [E, d, t.id],
         );
     return x === u.X0.SELECT
         ? (0, s.jsx)(eg.Pw, {
-              className: eQ.dd,
+              className: eb.dd,
               isSelected: () => !1,
               options: e_,
               placeholder: J.intl.string(J.t.drVw4T),
-              renderOptionLabel: eb,
-              renderOptionValue: eR,
+              renderOptionLabel: eR,
+              renderOptionValue: eP,
               select: h,
               serialize: (e) => {
                   switch (e) {
-                      case eD.fO.DESKTOP:
-                          return J.intl.string(J.t["QXc01+"]);
-                      case eD.fO.CONSOLE:
-                          return J.intl.string(J.t["8lAfuB"]);
+                      case eQ.fO.DESKTOP:
+                          return J.intl.string((0, eO.dU)(J.t["QXc01+"], eU.default["gqnb+V"]));
+                      case eQ.fO.CONSOLE:
+                          return J.intl.string((0, eO.dU)(J.t["8lAfuB"], eU.default.juIFtM));
                       default:
                           return J.intl.string(J.t.WLDKSb);
                   }
@@ -584,10 +587,10 @@ function eF(e) {
           ? (0, s.jsxs)(s.Fragment, {
                 children: [
                     (0, s.jsx)("div", {
-                        className: eQ.qz,
-                        children: (0, s.jsx)(ew.A, {
+                        className: eb.qz,
+                        children: (0, s.jsx)(eL.A, {
                             quest: t,
-                            surface: eL.V3.QUEST_HOME_TILE_FOOTER,
+                            surface: eD.V3.QUEST_HOME_TILE_FOOTER,
                             analyticsCtxQuestContent: n,
                             analyticsCtxSourceQuestContent: l,
                             analyticsCtxQuestContentPosition: r,
@@ -595,30 +598,30 @@ function eF(e) {
                         }),
                     }),
                     (0, s.jsx)("div", {
-                        className: eQ.qz,
+                        className: eb.qz,
                         children: (0, s.jsx)(eg.Pw, {
-                            className: eQ.xZ,
+                            className: eb.xZ,
                             isSelected: (e) => {
                                 switch (x) {
                                     case u.X0.DESKTOP:
-                                        return e === eD.fO.DESKTOP;
+                                        return e === eQ.fO.DESKTOP;
                                     case u.X0.CONSOLE:
-                                        return e === eD.fO.CONSOLE;
+                                        return e === eQ.fO.CONSOLE;
                                     default:
                                         return !1;
                                 }
                             },
                             options: e_,
                             placeholder: J.intl.string(J.t.drVw4T),
-                            renderOptionLabel: eb,
-                            renderOptionValue: eR,
+                            renderOptionLabel: eR,
+                            renderOptionValue: eP,
                             select: h,
                             serialize: (e) => {
                                 switch (e) {
-                                    case eD.fO.DESKTOP:
-                                        return J.intl.string(J.t["QXc01+"]);
-                                    case eD.fO.CONSOLE:
-                                        return J.intl.string(J.t["8lAfuB"]);
+                                    case eQ.fO.DESKTOP:
+                                        return J.intl.string((0, eO.dU)(J.t["QXc01+"], eU.default["gqnb+V"]));
+                                    case eQ.fO.CONSOLE:
+                                        return J.intl.string((0, eO.dU)(J.t["8lAfuB"], eU.default.juIFtM));
                                 }
                             },
                             size: "sm",
@@ -627,31 +630,31 @@ function eF(e) {
                     }),
                 ],
             })
-          : (0, s.jsx)(ek, {
+          : (0, s.jsx)(eF, {
                 quest: t,
-                ctaQuestState: eL.UA.ENROLLED,
+                ctaQuestState: eD.UA.ENROLLED,
                 analyticsCtxQuestContent: n,
                 analyticsCtxSourceQuestContent: l,
                 analyticsCtxQuestContentPosition: r,
                 analyticsCtxQuestContentRowIndex: a,
             });
 }
-function eK(e) {
+function eV(e) {
     let { quest: t, questContent: n, contentPosition: l, rowIndex: u, sourceQuestContent: c } = e,
-        { shorterHeight: d } = i.useContext(B.f),
-        x = (0, eL.Pd)(t),
+        { shorterHeight: d } = i.useContext(G.f),
+        x = (0, eD.Pd)(t),
         { isQuestEnrollmentBlocked: m } = (0, a.cf)([o.A], () => ({
             isQuestEnrollmentBlocked: null != o.A.questEnrollmentBlockedUntil,
         }));
-    return x === eL.UA.UNENROLLED && m
+    return x === eD.UA.UNENROLLED && m
         ? (0, s.jsx)("div", {
-              className: r()(eQ.kL, { [eQ.bc]: d }),
-              children: (0, s.jsx)(eH, { quest: t, analyticsCtxQuestContent: n, analyticsCtxSourceQuestContent: c }),
+              className: r()(eb.kL, { [eb.bc]: d }),
+              children: (0, s.jsx)(eK, { quest: t, analyticsCtxQuestContent: n, analyticsCtxSourceQuestContent: c }),
           })
-        : x === eL.UA.ENROLLED && (0, b.g5)(t)
+        : x === eD.UA.ENROLLED && (0, b.g5)(t)
           ? (0, s.jsx)("div", {
-                className: r()(eQ.kL, { [eQ.bc]: d }),
-                children: (0, s.jsx)(eF, {
+                className: r()(eb.kL, { [eb.bc]: d }),
+                children: (0, s.jsx)(ez, {
                     quest: t,
                     analyticsCtxQuestContentPosition: l,
                     analyticsCtxQuestContentRowIndex: u,
@@ -659,15 +662,15 @@ function eK(e) {
                     analyticsCtxSourceQuestContent: c,
                 }),
             })
-          : (x === eL.UA.ENROLLED || x === eL.UA.INCOMPLETE) && (0, b.no)(t)
+          : (x === eD.UA.ENROLLED || x === eD.UA.INCOMPLETE) && (0, b.no)(t)
             ? (0, s.jsx)("div", {
-                  className: r()(eQ.kL, { [eQ.bc]: d }),
-                  children: (0, s.jsx)(eM, { quest: t, content: n, sourceQuestContent: c }),
+                  className: r()(eb.kL, { [eb.bc]: d }),
+                  children: (0, s.jsx)(eH, { quest: t, content: n, sourceQuestContent: c }),
               })
-            : (x === eL.UA.COMPLETED || x === eL.UA.CLAIMED) && (0, eq.vA)(t)
+            : (x === eD.UA.COMPLETED || x === eD.UA.CLAIMED) && (0, ew.vA)(t)
               ? (0, s.jsx)("div", {
-                    className: r()(eQ.kL, { [eQ.bc]: d }),
-                    children: (0, s.jsx)(eU, {
+                    className: r()(eb.kL, { [eb.bc]: d }),
+                    children: (0, s.jsx)(eM, {
                         quest: t,
                         analyticsCtxQuestContent: n,
                         analyticsCtxSourceQuestContent: c,
@@ -676,8 +679,8 @@ function eK(e) {
                     }),
                 })
               : (0, s.jsx)("div", {
-                    className: r()(eQ.kL, { [eQ.bc]: d }),
-                    children: (0, s.jsx)(ek, {
+                    className: r()(eb.kL, { [eb.bc]: d }),
+                    children: (0, s.jsx)(eF, {
                         quest: t,
                         ctaQuestState: x,
                         analyticsCtxQuestContent: n,
@@ -687,12 +690,12 @@ function eK(e) {
                     }),
                 });
 }
-var ez = n(443541),
-    eG = n(503666);
-async function eB() {
+var eG = n(443541),
+    eB = n(503666);
+async function eX() {
     return await n.e(40119).then(n.t.bind(n, 718698, 19));
 }
-function eV(e) {
+function eW(e) {
     let {
             quest: t,
             questContent: n,
@@ -707,38 +710,38 @@ function eV(e) {
             showQuestTitle: C,
             compactReward: f,
             gameIconReward: g,
-            underlinedMultiplier: v,
-            shorterHeight: j,
-        } = i.useContext(B.f),
-        I = j ? 58 : 80,
-        N = I + 24,
+            underlinedMultiplier: j,
+            shorterHeight: I,
+        } = i.useContext(G.f),
+        v = I ? 58 : 80,
+        N = v + 24,
         S = i.useRef(null),
         p = (0, ed.z)(),
         O = (0, c.SD)(t, p),
-        y = v && O,
-        q = p === ex.MA.NITRO && O,
+        y = j && O,
+        T = p === ex.MA.NITRO && O,
         w = (0, a.bG)([eo.default], () => eo.default.getCurrentUser()),
         L = (0, em.mq)(t.config, w),
         D = (0, em.mH)(t.config, w),
         Q = t.userStatus?.enrolledAt != null,
-        R = (0, ec.A9)(t, x, eD.rE.QUEST_HOME_DESKTOP, er.GameProfileSources.QuestHome, S),
-        { ref: U, scrollHeight: P } = (0, T.wR)(),
+        _ = (0, ec.A9)(t, x, eQ.rE.QUEST_HOME_DESKTOP, er.GameProfileSources.QuestHome, S),
+        { ref: R, scrollHeight: P } = (0, q.wR)(),
         M = i.useRef(null),
         [k, F] = i.useState(0),
         z = k > 0,
-        V = j ? N + k : (P ?? 0) + 12,
+        B = I ? N + k : (P ?? 0) + 12,
         X = null != P && P > N,
         { onAssetLoadComplete: W } = i.useContext(K.M),
-        Y = l && (!j || (null != R && z)),
+        Y = l && (!I || (null != _ && z)),
         { expansionSpring: Z } = (0, h.z)({ expansionSpring: +!!Y, config: { ...$.N, clamp: !0 } }),
-        ee = Z.to([0, 1], [N, V]),
+        ee = Z.to([0, 1], [N, B]),
         et = t.userStatus?.completedAt != null,
         eg = t.userStatus?.claimedAt != null,
         eA = (0, em.ks)(t.config),
-        ev = t.userStatus?.orbQuantityClaimed ?? (0, em._Z)(t.config),
-        ej = (0, em.wo)(t.config, w),
-        eI = (0, b.I6)(t),
-        { completedRatio: eN, completedRatioDisplay: eS } = (0, c.O9)(t, eI),
+        ej = t.userStatus?.orbQuantityClaimed ?? (0, em._Z)(t.config),
+        eI = (0, em.wo)(t.config, w),
+        ev = (0, b.I6)(t),
+        { completedRatio: eN, completedRatioDisplay: eS } = (0, c.O9)(t, ev),
         ep = (function (e, t) {
             let { variant: n } = eu.Mk.useConfig({ location: t });
             return n === eu.d.REPLACE_QUEST_NAME_WITH_GAME_PUBLISHER
@@ -746,49 +749,49 @@ function eV(e) {
                 : n === eu.d.REMOVE_QUEST_TITLE_SUFFIX
                   ? e.messages.questName
                   : J.intl.format(J.t.EAYZAr, { questName: e.messages.questName });
-        })(t.config, eD.rE.QUEST_HOME_DESKTOP),
-        eO = eX(!C),
+        })(t.config, eQ.rE.QUEST_HOME_DESKTOP),
+        eO = e$(!C),
         ey = i.useMemo(
             () =>
                 f && eA
-                    ? (0, s.jsxs)(eW, {
+                    ? (0, s.jsxs)(eY, {
                           questId: t.id,
                           large: !C,
                           children: [
-                              (0, s.jsx)(ea.A, { shouldUseThemeColor: !0, className: eG.Kq, customSize: 14 }),
-                              J.intl.data.formatNumber((eg ? ev : ej) ?? 0),
+                              (0, s.jsx)(ea.A, { shouldUseThemeColor: !0, className: eB.Kq, customSize: 14 }),
+                              J.intl.data.formatNumber((eg ? ej : eI) ?? 0),
                           ],
                       })
                     : eg && eA
                       ? (0, s.jsxs)(
-                            eW,
+                            eY,
                             {
                                 questId: t.id,
                                 large: !C,
                                 children: [
-                                    (0, s.jsx)(ea.A, { shouldUseThemeColor: !0, className: eG.Kq, customSize: 14 }),
-                                    J.intl.format(J.t["nLXlh+"], { orbAmount: ev ?? 0 }),
+                                    (0, s.jsx)(ea.A, { shouldUseThemeColor: !0, className: eB.Kq, customSize: 14 }),
+                                    J.intl.format(J.t["nLXlh+"], { orbAmount: ej ?? 0 }),
                                 ],
                             },
                             t.id,
                         )
                       : eg || f
-                        ? (0, s.jsx)(eW, { questId: t.id, large: !C, children: L })
+                        ? (0, s.jsx)(eY, { questId: t.id, large: !C, children: L })
                         : eA
                           ? J.intl.format(J.t["0IUT4Y"], {
                                 rewardWithArticleHook: () =>
                                     (0, s.jsxs)(
-                                        eW,
+                                        eY,
                                         {
                                             questId: t.id,
                                             large: !C,
                                             children: [
                                                 (0, s.jsx)(ea.A, {
                                                     shouldUseThemeColor: !0,
-                                                    className: eG.Kq,
+                                                    className: eB.Kq,
                                                     customSize: 14,
                                                 }),
-                                                J.intl.format(J.t["nLXlh+"], { orbAmount: ej ?? 0 }),
+                                                J.intl.format(J.t["nLXlh+"], { orbAmount: eI ?? 0 }),
                                             ],
                                         },
                                         t.id,
@@ -796,71 +799,71 @@ function eV(e) {
                             })
                           : J.intl.format(J.t["0IUT4Y"], {
                                 rewardWithArticleHook: () =>
-                                    (0, s.jsx)(eW, { questId: t.id, large: !C, children: D }, t.id),
+                                    (0, s.jsx)(eY, { questId: t.id, large: !C, children: D }, t.id),
                             }),
-            [L, eg, D, t.id, ej, ev, eA, f, C],
+            [L, eg, D, t.id, eI, ej, eA, f, C],
         ),
-        eT = i.useMemo(() => {
-            if (null != R)
+        eq = i.useMemo(() => {
+            if (null != _)
                 return (0, s.jsx)(A.E, {
                     ref: M,
                     variant: "body-sm/medium",
                     color: "text-muted",
-                    className: eG.h_,
-                    children: R,
+                    className: eB.h_,
+                    children: _,
                 });
-        }, [R]),
-        eq = i.useCallback(() => {
+        }, [_]),
+        eT = i.useCallback(() => {
             let e = M.current;
-            j && !Y && null != e && F(e.scrollHeight > e.clientHeight ? e.scrollHeight - e.clientHeight : 0);
-        }, [j, Y]);
-    ((0, ei.g)(M, eq, [R, ep, ey], { enabled: j, fireOnMount: !0, fireOnDepsChange: !0 }),
+            I && !Y && null != e && F(e.scrollHeight > e.clientHeight ? e.scrollHeight - e.clientHeight : 0);
+        }, [I, Y]);
+    ((0, ei.g)(M, eT, [_, ep, ey], { enabled: I, fireOnMount: !0, fireOnDepsChange: !0 }),
         i.useEffect(() => {
-            if (j)
+            if (I)
                 return (
-                    document.fonts.addEventListener("loadingdone", eq),
-                    () => document.fonts.removeEventListener("loadingdone", eq)
+                    document.fonts.addEventListener("loadingdone", eT),
+                    () => document.fonts.removeEventListener("loadingdone", eT)
                 );
-        }, [j, eq]));
+        }, [I, eT]));
     let ew = (0, a.bG)([el.Ay], () => el.Ay.useReducedMotion);
     return (0, s.jsxs)("div", {
-        "data-description-expanded": (!!j && !!Y) || void 0,
-        className: r()(eG.kL, { [eG.A8]: j, [eG.wF]: j && !z, [eG.Bt]: j && Y }),
+        "data-description-expanded": (!!I && !!Y) || void 0,
+        className: r()(eB.kL, { [eB.A8]: I, [eB.wF]: I && !z, [eB.Bt]: I && Y }),
         ref: S,
         children: [
-            (0, s.jsx)(eE.A, { visible: q, glow: !0 }),
+            (0, s.jsx)(eE.A, { visible: T, glow: !0 }),
             (0, s.jsxs)(m.animated.div, {
-                style: { maxHeight: ee, height: j ? ee : void 0 },
-                className: eG.z,
+                style: { maxHeight: ee, height: I ? ee : void 0 },
+                className: eB.z,
                 children: [
                     (0, s.jsx)("div", {
-                        className: eG.c6,
-                        children: (0, s.jsxs)(G, {
+                        className: eB.c6,
+                        children: (0, s.jsxs)(V, {
                             showPlaceholder: !d,
-                            width: I,
-                            height: I,
+                            width: v,
+                            height: v,
                             children: [
-                                !eg && et && (0, s.jsx)("div", { className: eG.Nz }),
+                                !eg && et && (0, s.jsx)("div", { className: eB.Nz }),
                                 Q
                                     ? (0, s.jsxs)("div", {
-                                          className: eG.Tr,
+                                          className: eB.Tr,
                                           children: [
                                               et &&
                                                   (0, s.jsx)(en.a, {
-                                                      importData: eB,
-                                                      className: eG.t_,
+                                                      importData: eX,
+                                                      className: eB.t_,
                                                       loop: !1,
                                                       autoplay: !1,
                                                       shouldAnimate: !ew,
                                                   }),
                                               (0, s.jsx)(eh.A, {
-                                                  size: I - 4,
+                                                  size: v - 4,
                                                   percentComplete: eN,
-                                                  overlayText: l && !(0, _.Ic)(t) ? eS : void 0,
+                                                  overlayText: l && !(0, U.Ic)(t) ? eS : void 0,
                                                   children: (0, s.jsx)(ef.A, {
                                                       quest: t,
                                                       useGameIcon: g && eA,
-                                                      location: eD.rE.QUEST_HOME_DESKTOP,
+                                                      location: eQ.rE.QUEST_HOME_DESKTOP,
                                                       questContent: n,
                                                       autoplay: l,
                                                       onLoadComplete: W,
@@ -874,10 +877,10 @@ function eV(e) {
                                     : (0, s.jsx)(ef.A, {
                                           quest: t,
                                           useGameIcon: g && eA,
-                                          location: eD.rE.QUEST_HOME_DESKTOP,
+                                          location: eQ.rE.QUEST_HOME_DESKTOP,
                                           autoplay: l,
                                           questContent: n,
-                                          className: eG.eB,
+                                          className: eB.eB,
                                           onLoadComplete: W,
                                           lazyLoad: !0,
                                           sourceQuestContent: x,
@@ -886,25 +889,25 @@ function eV(e) {
                         }),
                     }),
                     (0, s.jsxs)("div", {
-                        ref: U,
-                        className: r()(eG.FS, { [eG.wq]: !X }),
+                        ref: R,
+                        className: r()(eB.FS, { [eB.wq]: !X }),
                         children: [
                             C &&
                                 (0, s.jsx)(es.D, {
                                     id: E,
                                     variant: "body-sm/medium",
                                     color: "text-brand",
-                                    className: eG.G$,
+                                    className: eB.G$,
                                     children: ep,
                                 }),
                             O
                                 ? (0, s.jsxs)("div", {
-                                      className: eG.xv,
+                                      className: eB.xv,
                                       children: [
                                           (0, s.jsx)(A.E, {
                                               variant: eO,
                                               color: "text-strong",
-                                              className: eG.wx,
+                                              className: eB.wx,
                                               children: ey,
                                           }),
                                           !y && (0, s.jsx)(eC.e, { questId: t.id, orbMultiplierEligibility: p }),
@@ -913,46 +916,46 @@ function eV(e) {
                                 : (0, s.jsx)(A.E, {
                                       variant: eO,
                                       color: "text-strong",
-                                      className: eG.wx,
+                                      className: eB.wx,
                                       children: ey,
                                   }),
-                            eT,
+                            eq,
                             y &&
                                 (0, s.jsx)("div", {
-                                    className: eG.i9,
-                                    children: (0, s.jsx)(ez.f, { questId: t.id, orbMultiplierEligibility: p }),
+                                    className: eB.i9,
+                                    children: (0, s.jsx)(eG.f, { questId: t.id, orbMultiplierEligibility: p }),
                                 }),
                         ],
                     }),
-                    (j ? z : X) &&
+                    (I ? z : X) &&
                         (0, s.jsx)(m.animated.div, {
                             style: { opacity: (0, H.a)(Z.to([0, 1], [1, 0])) },
-                            className: eG.hS,
+                            className: eB.hS,
                         }),
                 ],
             }),
-            (0, s.jsx)(eK, { quest: t, questContent: n, contentPosition: o, rowIndex: u, sourceQuestContent: x }),
+            (0, s.jsx)(eV, { quest: t, questContent: n, contentPosition: o, rowIndex: u, sourceQuestContent: x }),
         ],
     });
 }
-function eX(e) {
+function e$(e) {
     return e ? "heading-md/semibold" : "body-md/semibold";
 }
-let eW = i.memo(function (e) {
+let eY = i.memo(function (e) {
     let { questId: t, children: n, large: i = !1 } = e;
     return (0, s.jsx)(
         A.E,
-        { variant: eX(i), color: "text-strong", tag: "span", className: eG.wx, children: n },
+        { variant: e$(i), color: "text-strong", tag: "span", className: eB.wx, children: n },
         `${t}_reward`,
     );
 });
-var e$ = n(18437),
-    eY = n(203879),
-    eJ = n(989673);
-function eZ(e, t) {
+var eJ = n(18437),
+    eZ = n(203879),
+    e0 = n(989673);
+function e1(e, t) {
     return null == t ? `quest-tile-${e}` : `quest-tile-${e}-${t}`;
 }
-function e0(e) {
+function e4(e) {
     let {
             quest: t,
             className: n,
@@ -969,12 +972,12 @@ function e0(e) {
         [f, g] = i.useState(!1),
         A = (0, c.aC)(t),
         {
-            handleHoverStart: v,
-            handleHoverEnd: j,
-            isEventWithinParent: I,
+            handleHoverStart: j,
+            handleHoverEnd: I,
+            isEventWithinParent: v,
         } = (function (e) {
             let { quest: t, questContent: n, contentPosition: s, rowIndex: l, sourceQuestContent: r } = e,
-                a = (0, e$.u0)(),
+                a = (0, eJ.u0)(),
                 o = i.useMemo(() => (0, b.vv)(t), [t]),
                 u = i.useCallback(() => {
                     (a({
@@ -1006,30 +1009,30 @@ function e0(e) {
                 }, []),
                 r = i.useMemo(() => ({ root: e ?? null, threshold: 0, rootMargin: "900px 900px 900px 900px" }), [e]),
                 a = i.useMemo(() => !n && null != e, [n, e]);
-            return { visibilityElementRef: (0, eY.B)(l, r, a), almostVisibleInViewport: n };
+            return { visibilityElementRef: (0, eZ.B)(l, r, a), almostVisibleInViewport: n };
         })(N?.current?.getScrollerNode() ?? null, m ?? !1),
-        O = (0, B.V)();
-    return (0, s.jsx)(B.f.Provider, {
+        O = (0, G.V)();
+    return (0, s.jsx)(G.f.Provider, {
         value: O,
         children: (0, s.jsxs)("article", {
-            id: eZ(t.id, l),
+            id: e1(t.id, l),
             ref: (e) => {
                 ((E.current = e), (S.current = e));
             },
             "aria-labelledby": O.showQuestTitle ? C : void 0,
             "aria-label": O.showQuestTitle ? void 0 : t.config.messages.questName,
-            className: r()(eJ.k, n, { [eJ.A]: O.shorterHeight }),
+            className: r()(e0.k, n, { [e0.A]: O.shorterHeight }),
             onMouseEnter: () => {
-                (g(!0), v());
+                (g(!0), j());
             },
             onMouseLeave: () => {
-                (g(!1), j());
+                (g(!1), I());
             },
             onFocus: (e) => {
-                I(e) || (g(!0), v());
+                v(e) || (g(!0), j());
             },
             onBlur: (e) => {
-                I(e) || (g(!1), j());
+                v(e) || (g(!1), I());
             },
             children: [
                 (0, s.jsx)(et, {
@@ -1040,7 +1043,7 @@ function e0(e) {
                     isVisibleInViewport: p,
                     sourceQuestContent: h,
                 }),
-                (0, s.jsx)(eV, {
+                (0, s.jsx)(eW, {
                     quest: t,
                     questContent: o,
                     isHovering: f,
@@ -1054,7 +1057,7 @@ function e0(e) {
         }),
     });
 }
-let e1 = i.memo(function (e) {
+let e7 = i.memo(function (e) {
     let t = (0, a.bG)([o.A], () => (null != e.questId ? o.A.getQuest(e.questId) : void 0), [e.questId]),
         n = i.useMemo(() => (null != e.quest ? e.quest : t), [t, e.quest]);
     return null == n
@@ -1066,6 +1069,6 @@ let e1 = i.memo(function (e) {
               questContentRowIndex: e.rowIndex,
               trackGuildAndChannelMetadata: e.questContent === u.uF.QUESTS_EMBED,
               sourceQuestContent: e.sourceQuestContent,
-              children: (t) => (0, s.jsx)(e0, { ...e, quest: n, impressionRef: t }),
+              children: (t) => (0, s.jsx)(e4, { ...e, quest: n, impressionRef: t }),
           });
 });

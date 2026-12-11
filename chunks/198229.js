@@ -5,71 +5,73 @@ var s = i(855986),
     o = i(695366),
     n = i(157559),
     a = i(827343),
-    u = i(209932),
-    c = i(24898),
-    r = i(495867),
-    b = i(287809),
+    u = i(143133),
+    c = i(209932),
+    r = i(24898),
+    b = i(495867),
+    f = i(287809),
     A = i(129230),
-    f = i(652215),
-    g = i(731854),
-    L = i(792996),
-    m = i(695052);
+    g = i(652215),
+    L = i(731854),
+    m = i(146587),
+    D = i(290782),
+    h = i(695052);
 i.d(
     t,
     {},
     {
         A: function (e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : g.x.DEFAULT,
-                i = (0, s.bG)([b.default], () => b.default.getCurrentUser()?.id === e),
-                D = (0, s.bG)([u.A], () => u.A.isLocalSoundboardMuted(e)),
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L.x.DEFAULT,
+                i = (0, s.bG)([f.default], () => f.default.getCurrentUser()?.id === e),
+                _ = (0, s.bG)([c.A], () => c.A.isLocalSoundboardMuted(e)),
                 {
-                    muted: _,
-                    deafened: h = !1,
-                    localVideoDisabled: x = !1,
-                    localVideoAutoDisabled: E = !1,
+                    muted: x,
+                    deafened: E = !1,
+                    localVideoDisabled: M = !1,
+                    localVideoAutoDisabled: p = !1,
                 } = (0, s.cf)(
-                    [c.Ay],
+                    [r.Ay],
                     () =>
                         i
-                            ? { muted: c.Ay.isSelfMute(t), deafened: c.Ay.isSelfDeaf(t) }
+                            ? { muted: r.Ay.isSelfMute(t), deafened: r.Ay.isSelfDeaf(t) }
                             : {
-                                  muted: c.Ay.isLocalMute(e, t),
-                                  localVideoDisabled: c.Ay.isLocalVideoDisabled(e, t),
-                                  localVideoAutoDisabled: c.Ay.isLocalVideoAutoDisabled(e, t),
+                                  muted: r.Ay.isLocalMute(e, t),
+                                  localVideoDisabled: r.Ay.isLocalVideoDisabled(e, t),
+                                  localVideoAutoDisabled: r.Ay.isLocalVideoAutoDisabled(e, t),
                               },
                     [i, t, e],
                 ),
-                M =
-                    c.Ay.supports(g.O5.DISABLE_VIDEO) && !i
+                y =
+                    r.Ay.supports(L.O5.DISABLE_VIDEO) && !i
                         ? (0, l.jsx)(
                               d.sL,
                               {
                                   id: "disable-video",
-                                  label: L.intl.string(L.t["4MMsWF"]),
+                                  label: m.intl.string(m.t["4MMsWF"]),
                                   action: () => {
-                                      if (E)
+                                      if (p)
                                           return void n.A.show({
-                                              title: L.intl.string(L.t.m2Hyj0),
-                                              body: L.intl.string(L.t.EhaK6B),
-                                              confirmText: L.intl.string(L.t.ND1my3),
-                                              cancelText: L.intl.string(L.t.jEqEhy),
-                                              onConfirm: () => a.default.setDisableLocalVideo(e, f.bb8.MANUAL_ENABLED),
+                                              title: m.intl.string(m.t.m2Hyj0),
+                                              body: m.intl.string(m.t.EhaK6B),
+                                              confirmText: m.intl.string(m.t.ND1my3),
+                                              cancelText: m.intl.string(m.t.jEqEhy),
+                                              onConfirm: () => a.default.setDisableLocalVideo(e, g.bb8.MANUAL_ENABLED),
                                           });
-                                      let i = x ? f.bb8.MANUAL_ENABLED : f.bb8.DISABLED;
+                                      let i = M ? g.bb8.MANUAL_ENABLED : g.bb8.DISABLED;
                                       a.default.setDisableLocalVideo(e, i, t);
                                   },
-                                  checked: x,
-                                  subtext: E
+                                  checked: M,
+                                  subtext: p
                                       ? (0, l.jsxs)("div", {
-                                            className: m.Y,
+                                            className: h.Y,
                                             children: [
                                                 (0, l.jsx)(o.CircleErrorIcon, {
                                                     size: "custom",
                                                     color: "currentColor",
                                                     width: 12,
-                                                    className: m.p,
+                                                    className: h.p,
                                                 }),
-                                                L.intl.string(L.t.m2Hyj0),
+                                                m.intl.string((0, u.dU)(m.t.m2Hyj0, D.default.u5hfnz)),
                                             ],
                                         })
                                       : null,
@@ -77,25 +79,25 @@ i.d(
                               "disable-video",
                           )
                         : null,
-                p = i
+                j = i
                     ? null
                     : (0, l.jsx)(
                           d.sL,
                           {
                               id: "soundboard-sound-mute",
-                              label: L.intl.string(L.t.LxhEuG),
+                              label: m.intl.string(m.t.LxhEuG),
                               action: () => {
-                                  let i = r.A.getRTCConnection();
-                                  (A.default.track(f.HAw.AUDIO_LOCAL_SOUNDBOARD_MUTE_TOGGLED, {
-                                      guild_id: r.A.getGuildId(),
+                                  let i = b.A.getRTCConnection();
+                                  (A.default.track(g.HAw.AUDIO_LOCAL_SOUNDBOARD_MUTE_TOGGLED, {
+                                      guild_id: b.A.getGuildId(),
                                       target_user_id: e,
                                       media_session_id: i?.getMediaSessionId(),
                                       parent_media_session_id: i?.parentMediaSessionId,
-                                      mute_soundboard: !D,
+                                      mute_soundboard: !_,
                                   }),
                                       a.default.toggleLocalSoundboardMute(e, t));
                               },
-                              checked: D,
+                              checked: _,
                           },
                           "soundboard-sound-mute",
                       );
@@ -105,9 +107,9 @@ i.d(
                           d.sL,
                           {
                               id: "mute",
-                              label: L.intl.string(L.t.sWmtI6),
+                              label: m.intl.string(m.t.sWmtI6),
                               action: () => a.default.toggleSelfMute({ context: t, location: "User Context Menu" }),
-                              checked: _,
+                              checked: x,
                           },
                           "self-mute",
                       ),
@@ -115,27 +117,27 @@ i.d(
                           d.sL,
                           {
                               id: "deafen",
-                              label: L.intl.string(L.t.wjcRFX),
+                              label: m.intl.string(m.t.wjcRFX),
                               action: () => a.default.toggleSelfDeaf({ context: t, location: "User Context Menu" }),
-                              checked: h,
+                              checked: E,
                           },
                           "self-deafen",
                       ),
-                      M,
+                      y,
                   ]
                 : [
                       (0, l.jsx)(
                           d.sL,
                           {
                               id: "mute",
-                              label: L.intl.string(L.t.sWmtI6),
+                              label: m.intl.string(m.t.sWmtI6),
                               action: () => a.default.toggleLocalMute(e, t),
-                              checked: _,
+                              checked: x,
                           },
                           "self-mute",
                       ),
-                      p,
-                      M,
+                      j,
+                      y,
                   ];
         },
     },

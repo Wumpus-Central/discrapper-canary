@@ -13,7 +13,7 @@ var n = e(613412),
     x = e(95362),
     p = e(498642),
     h = e(682163),
-    j = e(792996),
+    j = e(146587),
     b = e(599127);
 function f(t) {
     let { guild: s, onClick: e } = t,

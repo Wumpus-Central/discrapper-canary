@@ -27,7 +27,7 @@ function v(e, t) {
 var x = l(635793),
     g = l(696016),
     b = l(636107),
-    j = l(792996);
+    j = l(146587);
 let y = (e, t, l, n) => (n([]), () => {}),
     C = a.createContext(null);
 function k(e) {
@@ -520,19 +520,19 @@ function k(e) {
         e3 = a.useCallback((e, t) => {
             H((l) => ({ ...l, speakerVolumes: { ...l.speakerVolumes, [e]: (0, c.pX)(t) } }));
         }, []),
-        e9 = a.useCallback((e, t) => {
+        e6 = a.useCallback((e, t) => {
             H((l) => {
                 let n = l.mutedSpeakerIds.filter((t) => t !== e);
                 return { ...l, mutedSpeakerIds: t ? [...n, e] : n };
             });
         }, []),
-        e6 = a.useCallback((e) => {
+        e9 = a.useCallback((e) => {
             H((t) => ({ ...t, applicationVolume: (0, c.pX)(e) }));
         }, []),
         e2 = a.useCallback((e) => {
             H((t) => ({ ...t, soundboardVolume: (0, c.pX)(e) }));
         }, []),
-        e7 = a.useMemo(
+        e8 = a.useMemo(
             () =>
                 function () {
                     let [e, t] = a.useState(er.current);
@@ -555,9 +555,9 @@ function k(e) {
                 },
             [er, ef],
         ),
-        e8 = a.useMemo(
+        e4 = a.useMemo(
             () => ({
-                useCurrentTime: e7,
+                useCurrentTime: e8,
                 duration: es,
                 isPlaying: ec,
                 isLoaded: ed,
@@ -590,10 +590,10 @@ function k(e) {
                 mutedSpeakerIds: et,
                 setSpeakerVolume: e3,
                 speakerVolumeSupported: O,
-                setSpeakerMuted: e9,
+                setSpeakerMuted: e6,
                 speakerMuteSupported: _,
                 applicationVolume: el,
-                setApplicationVolume: e6,
+                setApplicationVolume: e9,
                 soundboardVolume: en,
                 setSoundboardVolume: e2,
                 getEditedClip: e$,
@@ -614,7 +614,7 @@ function k(e) {
             }),
             [
                 T,
-                e7,
+                e8,
                 es,
                 ec,
                 ed,
@@ -647,10 +647,10 @@ function k(e) {
                 et,
                 e3,
                 O,
-                e9,
+                e6,
                 _,
                 el,
-                e6,
+                e9,
                 en,
                 e2,
                 e$,
@@ -668,7 +668,7 @@ function k(e) {
                 eI,
             ],
         );
-    return (0, n.jsx)(C.Provider, { value: e8, children: R });
+    return (0, n.jsx)(C.Provider, { value: e4, children: R });
 }
 function N() {
     let e = a.useContext(C);

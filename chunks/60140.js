@@ -19,7 +19,7 @@ var l = n(477900),
     v = n(579720),
     L = n(504820),
     _ = n(758836),
-    y = n(792996),
+    y = n(146587),
     b = n(105499);
 let S = { flattenProductVariants: !1 };
 function I(e) {

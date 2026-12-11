@@ -12,7 +12,7 @@ var i,
     _ = n(856383),
     E = n(643501),
     A = n(652215),
-    f = n(792996);
+    f = n(146587);
 function h(e, t) {
     u.default.track(A.HAw.REMOTE_COMMAND_SENT, {
         command_type: e,

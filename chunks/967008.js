@@ -1,7 +1,7 @@
 var l = n(395592),
     r = n(503922),
     i = n(258576),
-    a = n(792996);
+    a = n(146587);
 let s = { ok: !1, code: "failed", message: "" };
 async function u(e, t) {
     return (await (0, l.x)(e, () => t().catch(() => s))) ?? s;

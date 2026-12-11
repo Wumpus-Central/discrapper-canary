@@ -17,7 +17,7 @@ var s = n(477900),
     h = n(969935),
     v = n(201805),
     x = n(758836),
-    g = n(792996);
+    g = n(146587);
 function k(t) {
     let { quest: e, onClaimRewardClick: n, size: l = "md" } = t,
         m = (0, d.LS)(e),

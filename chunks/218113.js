@@ -1,6 +1,6 @@
 var a = i(136722),
     e = i(818348),
-    n = i(792996);
+    n = i(146587);
 let s = a.kg(e.xB.ADMINISTRATOR, e.xB.MANAGE_GUILD, e.xB.BAN_MEMBERS, e.xB.KICK_MEMBERS, e.xB.MODERATE_MEMBERS);
 i.d(
     t,

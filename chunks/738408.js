@@ -23,7 +23,7 @@ function f(e) {
 }
 var h = n(544105),
     I = n(652215),
-    p = n(792996);
+    p = n(146587);
 let m = "game_console_alert_modal",
     g = "game_console_ptt_alert_modal",
     T = {

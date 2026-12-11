@@ -15,7 +15,7 @@ var i = n(477900),
     I = n(652215);
 n(190460);
 var p = n(778712),
-    m = n(792996),
+    m = n(146587),
     g = n(185864);
 let T = { tension: 1200, friction: 70 };
 function S() {

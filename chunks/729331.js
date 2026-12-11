@@ -1,4 +1,4 @@
-e.d(n, { default: () => K });
+e.d(n, { default: () => $ });
 var i = e(477900),
     l = e(582128),
     r = e(234103),
@@ -20,40 +20,42 @@ var i = e(477900),
     p = e(687966),
     b = e(43990),
     y = e(793574),
-    A = e(87719),
-    E = e(780964),
-    _ = e(766075),
-    k = e(532624),
-    I = e(975571),
-    S = e(350535),
-    L = e(805573),
+    A = e(143133),
+    E = e(87719),
+    _ = e(780964),
+    k = e(766075),
+    I = e(532624),
+    S = e(975571),
+    L = e(350535),
+    O = e(805573),
     w = e(818349),
-    O = e(419490),
-    P = e(572164),
-    T = e(439408),
-    M = e(257920),
-    U = e(271597),
-    G = e(464132);
+    P = e(419490),
+    T = e(572164),
+    U = e(439408),
+    G = e(257920),
+    M = e(271597),
+    D = e(464132);
 e(696016);
 var V = e(652215),
     z = e(682901),
-    D = e(636107),
-    R = e(792996),
-    q = e(698292),
-    H = e(763180);
-function Q() {
-    return (0, w.r)((0, P.T)(), O.Ay.getEnableAutoclipping());
+    R = e(636107),
+    q = e(146587),
+    H = e(290782),
+    Q = e(698292),
+    W = e(763180);
+function F() {
+    return (0, w.r)((0, T.T)(), P.Ay.getEnableAutoclipping());
 }
-function W(t) {
+function X(t) {
     let { variant: n, source: e, onClose: r } = t,
-        [s, a] = l.useState(Q),
+        [s, a] = l.useState(F),
         [o, c] = l.useState(!1),
         [d, x] = l.useState(!1),
         m = "mode_picker" === n,
         f = "expressive_non_nitro" === n,
         { markActedOn: h, logUpsellAction: g } = (function (t, n) {
             let e = "expressive_non_nitro" === t,
-                { trackViewed: i, trackInteracted: r } = (0, L.r)(
+                { trackViewed: i, trackInteracted: r } = (0, O.r)(
                     z.e.AUTOCLIPS_EA_LAUNCH_ANNOUNCEMENT_UPSELL,
                     y.A.CLIPS_EA_LAUNCH_ANNOUNCEMENT,
                 ),
@@ -80,43 +82,43 @@ function W(t) {
             return { markActedOn: a, logUpsellAction: o };
         })(n, e);
     async function v() {
-        (h(), await r(), (0, _.openUserSettings)(E.X.CLIPS_PANEL));
+        (h(), await r(), (0, k.openUserSettings)(_.X.CLIPS_PANEL));
     }
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)(F, {
+            (0, i.jsx)(Y, {
                 onPlay: function () {
                     g("watch_video");
                 },
             }),
             (0, i.jsxs)("div", {
-                className: u()(q.Qs, { [q.SI]: m }),
+                className: u()(Q.Qs, { [Q.SI]: m }),
                 children: [
-                    (0, i.jsx)(X, { variant: n }),
+                    (0, i.jsx)(Z, { variant: n }),
                     m
-                        ? (0, i.jsx)(Y, {
+                        ? (0, i.jsx)(B, {
                               mode: s,
                               saving: o,
                               saveError: d,
                               onChange: async function (t) {
                                   (a(t), c(!0), x(!1));
                                   try {
-                                      await (0, G.r)(t, y.A.CLIPS_EA_LAUNCH_ANNOUNCEMENT, { skipOptOutSurvey: !0 });
+                                      await (0, D.r)(t, y.A.CLIPS_EA_LAUNCH_ANNOUNCEMENT, { skipOptOutSurvey: !0 });
                                   } catch {
-                                      (x(!0), a(Q()));
+                                      (x(!0), a(F()));
                                   }
                                   c(!1);
                               },
                               onSettings: v,
                           })
-                        : (0, i.jsx)(Z, {}),
-                    (0, i.jsx)(B, {
+                        : (0, i.jsx)(K, {}),
+                    (0, i.jsx)(J, {
                         variant: n,
                         onConfirm: async function () {
                             (h(), await r());
                         },
                         onCheckItOut: async function () {
-                            (g("nitro_home", "nitro_home"), await r(), f ? (0, A.x)() : (0, U.p)());
+                            (g("nitro_home", "nitro_home"), await r(), f ? (0, E.x)() : (0, M.p)());
                         },
                         onSettings: v,
                     }),
@@ -125,57 +127,61 @@ function W(t) {
         ],
     });
 }
-function F(t) {
+function Y(t) {
     let { onPlay: n } = t;
     return (0, i.jsxs)(m.D, {
-        className: q.Qw,
+        className: Q.Qw,
         focusProps: { offset: 8 },
-        "aria-label": R.intl.string(D.default["2axqmn"]),
+        "aria-label": q.intl.string(R.default["2axqmn"]),
         onClick: () => {
-            (n(), (0, M.z)("ClipsEAAnnouncementModal"));
+            (n(), (0, G.z)("ClipsEAAnnouncementModal"));
         },
         children: [
-            (0, i.jsx)("img", { className: q.d3, src: H.A, alt: "", loading: "lazy", decoding: "async" }),
+            (0, i.jsx)("img", { className: Q.d3, src: W.A, alt: "", loading: "lazy", decoding: "async" }),
             (0, i.jsx)("div", {
-                className: q.Ow,
+                className: Q.Ow,
                 "aria-hidden": !0,
                 children: (0, i.jsx)(f.PlayIcon, { size: "custom", width: 32, height: 32, color: "currentColor" }),
             }),
         ],
     });
 }
-function X(t) {
+function Z(t) {
     let { variant: n } = t,
-        e = "mode_picker" === n ? D.default.BtyRCT : "expressive_non_nitro" === n ? D.default.kWigdu : D.default.M8rOjI;
+        e = "mode_picker" === n ? R.default.BtyRCT : "expressive_non_nitro" === n ? R.default.kWigdu : R.default.M8rOjI;
     return (0, i.jsxs)("div", {
-        className: q.Lv,
+        className: Q.Lv,
         children: [
-            (0, i.jsx)(h.D, { variant: "nitro-md", className: q.DD, children: R.intl.string(D.default.O9OeEg) }),
-            (0, i.jsx)(g.E, { variant: "body-md/normal", color: "text-subtle", children: R.intl.string(e) }),
+            (0, i.jsx)(h.D, { variant: "nitro-md", className: Q.DD, children: q.intl.string(R.default.O9OeEg) }),
+            (0, i.jsx)(g.E, { variant: "body-md/normal", color: "text-subtle", children: q.intl.string(e) }),
         ],
     });
 }
-function Y(t) {
+function B(t) {
     let { mode: n, saving: e, saveError: r, onChange: s, onSettings: a } = t,
-        o = (0, x.bG)([k.Ay], () =>
-            (0, S.dI)(k.Ay.getKeybindForAction(V.hCu.SAVE_CLIP, !0)?.shortcut ?? (0, S.OH)("alt+c"), !0),
+        o = (0, x.bG)([I.Ay], () =>
+            (0, L.dI)(I.Ay.getKeybindForAction(V.hCu.SAVE_CLIP, !0)?.shortcut ?? (0, L.OH)("alt+c"), !0),
         ),
         c = l.useMemo(
             () => [
-                { value: "off", title: R.intl.string(D.default["uO/2T5"]), icon: v.DenyIcon },
+                {
+                    value: "off",
+                    title: q.intl.string((0, A.dU)(R.default["uO/2T5"], H.default.OqGR0D)),
+                    icon: v.DenyIcon,
+                },
                 {
                     value: "manual",
-                    title: R.intl.string(D.default["2Uh8Zr"]),
+                    title: q.intl.string(R.default["2Uh8Zr"]),
                     description:
                         o.length > 0
-                            ? R.intl.formatToPlainString(D.default.Q5BSVD, { keybind: o })
-                            : R.intl.string(D.default.VfTZ7q),
+                            ? q.intl.formatToPlainString(R.default.Q5BSVD, { keybind: o })
+                            : q.intl.string(R.default.VfTZ7q),
                     icon: j.ClipsIcon,
                 },
                 {
                     value: "auto",
-                    title: R.intl.string(D.default.uEs0uv),
-                    description: R.intl.string(D.default.s1pHZy),
+                    title: q.intl.string(R.default.uEs0uv),
+                    description: q.intl.string(R.default.s1pHZy),
                     icon: C.ClipsAutoIcon,
                     accent: "nitro",
                 },
@@ -183,33 +189,33 @@ function Y(t) {
             [o],
         );
     return (0, i.jsxs)("div", {
-        className: q.Nz,
+        className: Q.Nz,
         children: [
             (0, i.jsxs)("div", {
-                className: q.f6,
+                className: Q.f6,
                 children: [
                     (0, i.jsx)(g.E, {
                         variant: "body-md/medium",
                         color: "text-strong",
-                        children: R.intl.string(D.default.q8YDuR),
+                        children: q.intl.string(R.default.q8YDuR),
                     }),
                     (0, i.jsxs)(g.E, {
                         variant: "body-sm/normal",
                         color: "text-subtle",
                         children: [
-                            R.intl.string(D.default.utyPWV),
+                            q.intl.string(R.default.utyPWV),
                             " ",
                             (0, i.jsx)(N.Q, {
                                 textVariant: "body-sm/normal",
-                                text: R.intl.string(D.default["7kGdh5"]),
+                                text: q.intl.string(R.default["7kGdh5"]),
                                 onClick: a,
                             }),
                         ],
                     }),
                 ],
             }),
-            (0, i.jsx)(T.u, {
-                "aria-label": R.intl.string(D.default.q8YDuR),
+            (0, i.jsx)(U.u, {
+                "aria-label": q.intl.string(R.default.q8YDuR),
                 value: n,
                 onChange: s,
                 options: c,
@@ -220,57 +226,57 @@ function Y(t) {
                       variant: "body-sm/normal",
                       color: "text-feedback-critical",
                       role: "alert",
-                      children: R.intl.string(D.default.YXeYlM),
+                      children: q.intl.string(R.default.YXeYlM),
                   })
                 : null,
             (0, i.jsxs)(g.E, {
                 variant: "body-xs/normal",
                 color: "text-subtle",
                 children: [
-                    R.intl.string(D.default["03CMAJ"]),
+                    q.intl.string(R.default["03CMAJ"]),
                     " ",
                     (0, i.jsx)(N.Q, {
                         textVariant: "body-xs/normal",
-                        text: R.intl.string(R.t.hvVgAZ),
-                        onClick: () => window.open(I.A.getArticleURL(V.MVz.CLIPS), "_blank", "noopener,noreferrer"),
+                        text: q.intl.string(q.t.hvVgAZ),
+                        onClick: () => window.open(S.A.getArticleURL(V.MVz.CLIPS), "_blank", "noopener,noreferrer"),
                     }),
                 ],
             }),
         ],
     });
 }
-function Z() {
+function K() {
     return (0, i.jsxs)("div", {
-        className: q.kR,
+        className: Q.kR,
         children: [
             (0, i.jsxs)("div", {
-                className: q.Nr,
+                className: Q.Nr,
                 children: [
                     (0, i.jsx)(C.ClipsAutoIcon, { size: "sm", color: "currentColor", "aria-hidden": !0 }),
-                    (0, i.jsx)(g.E, { variant: "body-md/medium", children: R.intl.string(D.default.pGoNG5) }),
+                    (0, i.jsx)(g.E, { variant: "body-md/medium", children: q.intl.string(R.default.pGoNG5) }),
                     (0, i.jsx)(g.E, {
                         variant: "body-sm/normal",
                         color: "text-subtle",
-                        children: R.intl.string(D.default["4Ta12C"]),
+                        children: q.intl.string(R.default["4Ta12C"]),
                     }),
                 ],
             }),
             (0, i.jsxs)("div", {
-                className: q.Nr,
+                className: Q.Nr,
                 children: [
                     (0, i.jsx)(p.GameControllerIcon, { size: "sm", color: "currentColor", "aria-hidden": !0 }),
-                    (0, i.jsx)(g.E, { variant: "body-md/medium", children: R.intl.string(D.default.L0RzNn) }),
+                    (0, i.jsx)(g.E, { variant: "body-md/medium", children: q.intl.string(R.default.L0RzNn) }),
                     (0, i.jsx)(g.E, {
                         variant: "body-sm/normal",
                         color: "text-subtle",
-                        children: R.intl.string(D.default.vngMNi),
+                        children: q.intl.string(R.default.vngMNi),
                     }),
                 ],
             }),
         ],
     });
 }
-function B(t) {
+function J(t) {
     let { variant: n, onConfirm: e, onCheckItOut: l, onSettings: r } = t,
         s = "mode_picker" === n,
         a = "expressive_non_nitro" === n;
@@ -281,26 +287,26 @@ function B(t) {
                 : (0, i.jsx)(g.E, {
                       variant: "body-xs/normal",
                       color: "text-subtle",
-                      className: q.N4,
-                      children: R.intl.format(D.default.oguG2t, {
+                      className: Q.N4,
+                      children: q.intl.format(R.default.oguG2t, {
                           settingsHook: (t, n) =>
                               (0, i.jsx)(N.Q, { textVariant: "body-xs/normal", text: t, onClick: r }, n),
                       }),
                   }),
             (0, i.jsxs)("div", {
-                className: q.o1,
+                className: Q.o1,
                 children: [
                     (0, i.jsx)(b.$, {
                         fullWidth: !0,
                         variant: a ? "expressive" : "primary",
-                        text: R.intl.string(s ? D.default.liWTC0 : a ? D.default.cXDBee : D.default.n9r54F),
+                        text: q.intl.string(s ? R.default.liWTC0 : a ? R.default.cXDBee : R.default.n9r54F),
                         onClick: s ? e : l,
                     }),
                     a
                         ? (0, i.jsx)(g.E, {
                               variant: "body-xs/normal",
                               color: "text-subtle",
-                              children: R.intl.string(D.default.pMWdGA),
+                              children: q.intl.string(R.default.pMWdGA),
                           })
                         : null,
                 ],
@@ -308,30 +314,30 @@ function B(t) {
         ],
     });
 }
-function K(t) {
+function $(t) {
     let { variant: n, source: e, ...l } = t;
     return (0, i.jsx)(r.d, {
         ...l,
         size: "lg",
-        "aria-label": R.intl.string(D.default.Ggh4C0),
+        "aria-label": q.intl.string(R.default.Ggh4C0),
         children: (0, i.jsxs)("div", {
-            className: q.Gt,
+            className: Q.Gt,
             children: [
                 (0, i.jsx)(s.Ch, {
-                    className: q.W2,
+                    className: Q.W2,
                     overflow: "auto",
                     scrollbarGutter: !1,
                     fade: !0,
-                    children: (0, i.jsx)(W, { variant: n, source: e, onClose: l.onClose }),
+                    children: (0, i.jsx)(X, { variant: n, source: e, onClose: l.onClose }),
                 }),
                 (0, i.jsx)("div", {
-                    className: q.VN,
+                    className: Q.VN,
                     children: (0, i.jsx)(a.m, {
-                        text: R.intl.string(R.t.cpT0Cq),
+                        text: q.intl.string(q.t.cpT0Cq),
                         children: (0, i.jsx)(o.K, {
                             icon: c.XLargeIcon,
                             variant: "overlay-secondary",
-                            "aria-label": R.intl.string(R.t.cpT0Cq),
+                            "aria-label": q.intl.string(q.t.cpT0Cq),
                             onClick: l.onClose,
                         }),
                     }),

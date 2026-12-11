@@ -17,7 +17,7 @@ var l = n(477900),
     E = n(186306),
     y = n(339871),
     A = n(339200),
-    C = n(792996),
+    C = n(146587),
     I = n(9287);
 function b(e) {
     let { slateEditor: t, options: n, iconClassName: i, dividerClassName: r } = e;

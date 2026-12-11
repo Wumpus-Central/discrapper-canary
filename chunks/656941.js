@@ -17,7 +17,7 @@ var u = n(456060),
     x = n(762644),
     f = n(768349),
     I = n(902435),
-    E = n(792996);
+    E = n(146587);
 function v(e) {
     let { currentUserId: t, message: n, channel: s, analyticsLocations: o } = e,
         d = (0, l.bG)([p.A], () => p.A.getCurrentUserActiveStream()),

@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(834730),
-    a = t(43990),
+    a = t(834730),
+    r = t(43990),
     o = t(367513),
     c = t(611293),
     u = t(71393),
@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(233993),
     C = t(533233),
     x = t(652215),
-    p = t(682901),
-    f = t(792996),
+    f = t(682901),
+    p = t(146587),
     E = t(391203);
 function I() {
     return (0, i.jsxs)("svg", {
@@ -83,9 +83,9 @@ t.d(
                 (o.A.updateStageVideoLimitBoostUpsellDismissed(n.id, !0),
                     A.default.track(x.HAw.BOOSTING_UPSELL_CLICKED, {
                         guild_id: n.guild_id,
-                        type: p.e.VIDEO_STAGE_LIMIT,
+                        type: f.e.VIDEO_STAGE_LIMIT,
                         is_moderator: S,
-                        action: p.pd.DISMISS,
+                        action: f.pd.DISMISS,
                     }));
             }
             let y = { canModerate: S, audienceCount: j, channel: n, speakerCount: t },
@@ -98,7 +98,7 @@ t.d(
                 T &&
                     A.default.track(x.HAw.BOOSTING_UPSELL_VIEWED, {
                         guild_id: t.guild_id,
-                        type: p.e.VIDEO_STAGE_LIMIT,
+                        type: f.e.VIDEO_STAGE_LIMIT,
                         is_moderator: e,
                         listener_count: i + n,
                     });
@@ -111,15 +111,15 @@ t.d(
                           (0, i.jsxs)("div", {
                               className: E.Qq,
                               children: [
-                                  (0, i.jsx)(r.E, {
+                                  (0, i.jsx)(a.E, {
                                       variant: "body-md/medium",
                                       color: "text-strong",
-                                      children: _ ? f.intl.string(f.t["T+zF9M"]) : f.intl.string(f.t["IZ+SVv"]),
+                                      children: _ ? p.intl.string(p.t["T+zF9M"]) : p.intl.string(p.t["IZ+SVv"]),
                                   }),
-                                  (0, i.jsx)(r.E, {
+                                  (0, i.jsx)(a.E, {
                                       variant: "body-xs/medium",
                                       color: "text-default",
-                                      children: _ ? f.intl.string(f.t.Izgpmv) : f.intl.string(f.t["7FHbPG"]),
+                                      children: _ ? p.intl.string(p.t.Izgpmv) : p.intl.string(p.t["7FHbPG"]),
                                   }),
                               ],
                           }),
@@ -128,13 +128,13 @@ t.d(
                               children: _
                                   ? (0, i.jsxs)(i.Fragment, {
                                         children: [
-                                            (0, i.jsx)(a.$, {
+                                            (0, i.jsx)(r.$, {
                                                 onClick: b,
                                                 size: "sm",
                                                 variant: "secondary",
-                                                text: f.intl.string(f.t.L5eIZ2),
+                                                text: p.intl.string(p.t.L5eIZ2),
                                             }),
-                                            (0, i.jsx)(a.$, {
+                                            (0, i.jsx)(r.$, {
                                                 variant: "expressive",
                                                 onClick: function () {
                                                     ((0, c.K4)({
@@ -143,21 +143,21 @@ t.d(
                                                     }),
                                                         A.default.track(x.HAw.BOOSTING_UPSELL_CLICKED, {
                                                             guild_id: n.guild_id,
-                                                            type: p.e.VIDEO_STAGE_LIMIT,
+                                                            type: f.e.VIDEO_STAGE_LIMIT,
                                                             is_moderator: S,
-                                                            action: p.pd.BOOST,
+                                                            action: f.pd.BOOST,
                                                         }));
                                                 },
                                                 size: "sm",
-                                                text: f.intl.string(f.t.Uj0md3),
+                                                text: p.intl.string(p.t.Uj0md3),
                                             }),
                                         ],
                                     })
-                                  : (0, i.jsx)(a.$, {
+                                  : (0, i.jsx)(r.$, {
                                         variant: "primary",
                                         onClick: b,
                                         size: "sm",
-                                        text: f.intl.string(f.t.WAI6xu),
+                                        text: p.intl.string(p.t.WAI6xu),
                                     }),
                           }),
                       ],

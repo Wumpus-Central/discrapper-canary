@@ -1,7 +1,7 @@
 n(205816);
 var i = n(723702),
     r = n(258576),
-    a = n(792996);
+    a = n(146587);
 let s = {
         screen_capture: { isSupported: i.xl, getLabel: () => a.intl.string(r.default["2KIefJ"]) },
         connect_user_to_voice: { isSupported: () => !0, getLabel: () => a.intl.string(r.default["5Hp3Nx"]) },

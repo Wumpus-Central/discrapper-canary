@@ -108,7 +108,7 @@ function v(e, t) {
 }
 var P = n(801344),
     M = n(979563),
-    U = n(792996);
+    U = n(146587);
 let w = {
         cs2_round_summary: U.t.oPqa86,
         cs2_highlight_reels: U.t.XdSaQW,

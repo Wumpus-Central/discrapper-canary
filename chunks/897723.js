@@ -59,7 +59,7 @@ var t,
     ea = l(263911),
     eo = l(652215),
     es = l(804280),
-    ec = l(792996),
+    ec = l(146587),
     eu = l(434078);
 function ed(e) {
     let {
@@ -290,10 +290,10 @@ function eA(e) {
         } = (0, Z.SS)(t, es?.applicationId, { disabled: en }),
         {
             priceComponent: e3,
-            discountPrice: e2,
-            extendedHeight: e9,
-            purchaseButtonText: e8,
-            shownPriceDetails: e7,
+            discountPrice: e8,
+            extendedHeight: e2,
+            purchaseButtonText: e9,
+            shownPriceDetails: e4,
         } = (function (e) {
             let { sku: n, orbsGate: l, orbPriceAmount: t, promotion: a, reward: o, showOrbsOnly: s = !1 } = e,
                 c = (0, S.ou)({ sku: n }),
@@ -415,7 +415,7 @@ function eA(e) {
                       };
             }, [n, a, d, u, s, t, l, b, c, _]);
         })({ sku: es, orbsGate: eQ, orbPriceAmount: e$, promotion: ez, reward: eY, showOrbsOnly: x }),
-        e4 = 2 !== a && eG ? e7 : eN,
+        e7 = 2 !== a && eG ? e4 : eN,
         e5 = i.useCallback((e) => {
             eB(e);
         }, []),
@@ -491,7 +491,7 @@ function eA(e) {
             analyticsContext: eO,
             positionInSection: n,
             analyticsLocations: eL,
-            shownPriceDetails: e4,
+            shownPriceDetails: e7,
         }),
         { handleCardVisibilityChange: nl } = (function (e) {
             let {
@@ -578,7 +578,7 @@ function eA(e) {
             analyticsContext: eO,
             positionInSection: n,
             analyticsLocations: eL,
-            shownPriceDetails: e4,
+            shownPriceDetails: e7,
         });
     i.useEffect(() => {
         nl(ew);
@@ -611,14 +611,14 @@ function eA(e) {
                     is_user_guild_member: d,
                     page_has_leaderboard: m,
                     cta_type: e,
-                    price: e4.price,
-                    regular_price: e4.regularPrice,
-                    currency: e4.currency,
-                    orbs_amount: e4.orbsAmount,
+                    price: e7.price,
+                    regular_price: e7.regularPrice,
+                    currency: e7.currency,
+                    orbs_amount: e7.orbsAmount,
                     location_stack: n,
                 });
             },
-            [t, eR, ek, eO, e4],
+            [t, eR, ek, eO, e7],
         ),
         { primaryIconAsset: nr, primaryIconLabel: ni } = i.useMemo(() => (0, B.Cv)(es, eR), [es, eR]),
         { viewProductDetails: na } = (0, U.H)(),
@@ -744,12 +744,12 @@ function eA(e) {
                             variant: "primary",
                             onMouseDown: ns,
                             onClick: nf,
-                            text: e8,
+                            text: e9,
                             minWidth: 0,
                             fullWidth: !0,
                             tabIndex: er,
                         }),
-            [eA, nh, eQ, nb, nf, ns, e$, e8, er],
+            [eA, nh, eQ, nb, nf, ns, e$, e9, er],
         );
     if (null == es) return null;
     let nv = e3;
@@ -772,7 +772,7 @@ function eA(e) {
                 children: [
                     (0, r.jsx)(ed, {
                         sku: es,
-                        discountPrice: e2,
+                        discountPrice: e8,
                         isEmbedded: 2 === a,
                         isUnavailable: null != eA,
                         isSelectionActive: eq,
@@ -825,7 +825,7 @@ function eA(e) {
                                                   (0, r.jsxs)("div", {
                                                       className: c()(eu.gn, {
                                                           [eu.ov]: null == eA && !(0, w.mC)(es),
-                                                          [eu.w4]: null == eA && e9,
+                                                          [eu.w4]: null == eA && e2,
                                                       }),
                                                       children: [
                                                           eG &&

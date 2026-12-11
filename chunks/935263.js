@@ -131,7 +131,7 @@ var ti = i(946261),
     tA = i(682901),
     tx = i(758836),
     ty = i(67640),
-    tR = i(792996),
+    tR = i(146587),
     tS = i(368773);
 function tC(t) {
     let { openedGift: e } = t,

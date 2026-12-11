@@ -23,7 +23,7 @@ var r = n(827762),
     U = n(798286),
     p = n(603266),
     C = n(652215),
-    w = n(792996);
+    w = n(146587);
 function D() {
     return h.A.getArticleURL(C.MVz.END_TO_END_ENCRYPTION);
 }

@@ -8,7 +8,7 @@ var l = t(165862),
     u = t(957565),
     a = t(202863),
     k = t(531190),
-    d = t(792996);
+    d = t(146587);
 function p(n) {
     let { link: i, children: t } = n;
     return (0, e.jsxs)(l.W, {

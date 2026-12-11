@@ -5,7 +5,7 @@ var r = n(477900),
     t = n(834730),
     d = n(427262),
     c = n(258576),
-    l = n(792996);
+    l = n(146587);
 function o(a) {
     let { creator: e, guildId: n, color: o = "none" } = a;
     return (0, r.jsxs)(r.Fragment, {

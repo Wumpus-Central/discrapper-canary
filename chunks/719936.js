@@ -34,7 +34,7 @@ var A = t(855986),
     M = t(963179),
     k = t(168393),
     w = t(652215),
-    U = t(792996);
+    U = t(146587);
 let D = (0, A.UT)([R.A, L.A, O.A], {
     getQueryId: w.fic.APP_PREMIUM_BUTTON,
     get: (e) => {

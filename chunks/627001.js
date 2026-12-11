@@ -5,7 +5,7 @@ var t = s(477900),
     r = s(240248);
 s(634110);
 var c = s(487887),
-    d = s(792996),
+    d = s(146587),
     u = s(764035);
 function o(e) {
     let { spec: i, icon: s, tooltipText: n } = e,

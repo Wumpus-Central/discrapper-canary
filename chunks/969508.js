@@ -28,7 +28,7 @@ var l = n(582128),
     R = n(750128),
     U = n(935548),
     b = n(652215),
-    P = n(792996);
+    P = n(146587);
 function D(t) {
     return l.useMemo(() => {
         let e = S.A.getGuildId(),

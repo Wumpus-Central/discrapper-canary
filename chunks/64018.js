@@ -60,7 +60,7 @@ function U(e) {
 var G = n(602051),
     F = n(758836),
     $ = n(652215),
-    V = n(792996),
+    V = n(146587),
     K = n(105499);
 let W = {
     rankedSkuIds: [],

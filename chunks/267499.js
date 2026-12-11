@@ -26,7 +26,7 @@ var l,
     T = n(412260),
     b = n(860300),
     N = n(531536),
-    j = n(792996),
+    j = n(146587),
     R = n(951321);
 function O() {
     let { claimableRewards: e } = (0, v.Pv)(),

@@ -1,16 +1,16 @@
-(e.d(i, { default: () => Q }), e(508300), e(775859));
+(e.d(i, { default: () => z }), e(508300), e(775859));
 var l = e(477900),
     n = e(582128),
     a = e(503698),
     r = e.n(a),
     s = e(192308),
     o = e(834730),
-    c = e(176781),
-    d = e(646514),
+    d = e(176781),
+    c = e(646514),
     h = e(858899),
     u = e(793574),
-    m = e(688810),
-    f = e(573435),
+    f = e(688810),
+    m = e(573435),
     p = e(92961),
     g = e(619517),
     y = e(378570),
@@ -26,27 +26,30 @@ var S = e(73153),
     T = e(157559),
     b = e(138399),
     C = e(48325),
-    I = e(982024),
-    P = e(274652),
-    O = e(458914),
+    I = e(143133),
+    P = e(982024),
+    O = e(274652),
+    k = e(458914),
     _ = e(451909),
-    k = e(518960),
-    D = e(382287),
-    R = e(341923),
-    H = e(538724),
+    D = e(518960),
+    R = e(382287),
+    H = e(341923),
+    U = e(538724),
     F = e(627894),
     L = e(589553),
     M = e(767637),
-    U = e(696016);
+    V = e(696016);
 e(652215);
-var V = e(381941),
-    q = e(792996);
-function B(t) {
-    (U.GU.error("Failed to share clip", t), (0, h.P0)({ text: q.intl.string(q.t.B3vFdU), variant: "critical" }));
+var W = e(381941),
+    q = e(146587),
+    B = e(290782);
+function G(t) {
+    (V.GU.error("Failed to share clip", t),
+        (0, h.P0)({ text: q.intl.string((0, I.dU)(q.t.B3vFdU, B.default.srWQky)), variant: "critical" }));
 }
-var G = e(954646),
-    W = e(739126);
-function J(t) {
+var J = e(954646),
+    Q = e(739126);
+function X(t) {
     let { clips: i } = t,
         e = i[0],
         n = e.thumbnail,
@@ -54,21 +57,21 @@ function J(t) {
     return (
         "" !== n &&
             ((a = (0, l.jsx)("div", {
-                className: r()(W.cR, W.JZ),
-                children: (0, l.jsx)(g.A, { className: W.xn, src: n, width: 56, height: 56 }),
+                className: r()(Q.cR, Q.JZ),
+                children: (0, l.jsx)(g.A, { className: Q.xn, src: n, width: 56, height: 56 }),
             })),
             i.length > 1 &&
                 (a = (0, l.jsxs)("div", {
-                    className: W.EW,
+                    className: Q.EW,
                     children: [
-                        (0, l.jsx)(f.Ay, {
-                            mask: f.Ay.Masks.FORWARD_ATTACHMENT_PILE_OVERFLOW,
+                        (0, l.jsx)(m.Ay, {
+                            mask: m.Ay.Masks.FORWARD_ATTACHMENT_PILE_OVERFLOW,
                             width: 56,
                             height: 56,
                             children: a,
                         }),
                         (0, l.jsxs)(o.E, {
-                            className: W.mB,
+                            className: Q.mB,
                             variant: "body-xs/semibold",
                             color: "text-default",
                             children: ["+", i.length - 1],
@@ -76,17 +79,17 @@ function J(t) {
                     ],
                 }))),
         (0, l.jsxs)("div", {
-            className: W.sq,
+            className: Q.sq,
             children: [
                 (0, l.jsx)("div", {
-                    className: W.FG,
+                    className: Q.FG,
                     children: (0, l.jsxs)("div", {
-                        className: W.kp,
+                        className: Q.kp,
                         children: [
-                            (0, l.jsx)(c.ClipsIcon, {
-                                className: G.$,
+                            (0, l.jsx)(d.ClipsIcon, {
+                                className: J.$,
                                 size: "refresh_sm",
-                                color: d.A.colors.TEXT_MUTED,
+                                color: c.A.colors.TEXT_MUTED,
                             }),
                             (0, l.jsx)(o.E, {
                                 variant: "body-md/medium",
@@ -104,13 +107,13 @@ function J(t) {
         })
     );
 }
-function Q(t) {
+function z(t) {
     let { clips: i, onClose: e, onShared: a, analyticsLocations: r, ...o } = t;
     (0, N.A)();
-    let { analyticsLocations: c } = (0, m.Ay)(...r, u.A.CLIPS_SHARE_MODAL),
-        d = n.useCallback(
+    let { analyticsLocations: d } = (0, f.Ay)(...r, u.A.CLIPS_SHARE_MODAL),
+        c = n.useCallback(
             async (t, l, n) => {
-                let { withMessage: r, transitionToDestination: o, closeAfterSend: d } = l,
+                let { withMessage: r, transitionToDestination: o, closeAfterSend: c } = l,
                     u = structuredClone(i);
                 n(!0);
                 try {
@@ -131,15 +134,15 @@ function Q(t) {
                                     }),
                                     !1
                                 );
-                            let n = (0, H.D)(t.map((t) => t.id));
+                            let n = (0, U.D)(t.map((t) => t.id));
                             if (null == n) return ((0, M.A)(), !1);
-                            let a = (0, R.s)(),
+                            let a = (0, H.s)(),
                                 r = i.map((i) => {
                                     let {
                                         nonce: e,
                                         uploader: l,
                                         setPreparedCount: n,
-                                    } = (0, I.lH)({ channelId: i.id, content: "" }, void 0, t.length);
+                                    } = (0, P.lH)({ channelId: i.id, content: "" }, void 0, t.length);
                                     return { channel: i, nonce: e, uploader: l, setPreparedCount: n };
                                 }),
                                 s = new Set();
@@ -154,10 +157,10 @@ function Q(t) {
                                                     for (let { setPreparedCount: e } of (i.push(
                                                         new File(
                                                             [t],
-                                                            (0, L.A)(l, l.type === U.nQ.SCREENSHOT ? "jpeg" : "mp4"),
+                                                            (0, L.A)(l, l.type === V.nQ.SCREENSHOT ? "jpeg" : "mp4"),
                                                             {
                                                                 type:
-                                                                    l.type === U.nQ.SCREENSHOT
+                                                                    l.type === V.nQ.SCREENSHOT
                                                                         ? "image/jpeg"
                                                                         : "video/mp4",
                                                             },
@@ -175,17 +178,17 @@ function Q(t) {
                                                     try {
                                                         if (!(0, w.t)(a.id))
                                                             throw Error("Cannot attach clips to destination");
-                                                        if ((0, D.fJ)({ files: i, guildId: a.getGuildId() }))
-                                                            return void (0, k.V)(a, i);
+                                                        if ((0, R.fJ)({ files: i, guildId: a.getGuildId() }))
+                                                            return void (0, D.V)(a, i);
                                                         let n = i.map(
                                                             (i, e) =>
                                                                 new C.bK(
                                                                     {
                                                                         file: i,
-                                                                        platform: P.x.WEB,
+                                                                        platform: O.x.WEB,
                                                                         origin: "unknown:clip_share",
                                                                         clip:
-                                                                            t[e].type === U.nQ.SCREENSHOT
+                                                                            t[e].type === V.nQ.SCREENSHOT
                                                                                 ? void 0
                                                                                 : (0, j.J)(t[e]),
                                                                     },
@@ -193,7 +196,7 @@ function Q(t) {
                                                                 ),
                                                         );
                                                         s.add(a.id);
-                                                        let c = [
+                                                        let d = [
                                                             b.A.sendMessage(
                                                                 a.id,
                                                                 {
@@ -208,36 +211,36 @@ function Q(t) {
                                                                     eagerDispatch: !1,
                                                                     pendingUploadId: o.id,
                                                                     attachmentsToUpload: n,
-                                                                    location: V.Hx.INSTANT_UPLOAD,
+                                                                    location: W.Hx.INSTANT_UPLOAD,
                                                                     onAttachmentUploadError: (t, i, l) => {
-                                                                        (0, O.k)({
+                                                                        (0, k.k)({
                                                                             file: t,
                                                                             guildId: a.getGuildId(),
                                                                             analyticsLocations: e,
                                                                             code: i,
                                                                             reason: l,
-                                                                        }) || B({ code: i, reason: l });
+                                                                        }) || G({ code: i, reason: l });
                                                                     },
                                                                 },
                                                             ),
                                                         ];
                                                         for (let t of (null != l &&
                                                             "" !== l.trim() &&
-                                                            c.push(
+                                                            d.push(
                                                                 b.A.sendMessage(a.id, _.Ay.parse(a, l), !1, {
-                                                                    location: V.Hx.FORWARDING,
+                                                                    location: W.Hx.FORWARDING,
                                                                 }),
                                                             ),
-                                                        await Promise.allSettled(c)))
-                                                            "rejected" === t.status && B(t.reason);
+                                                        await Promise.allSettled(d)))
+                                                            "rejected" === t.status && G(t.reason);
                                                     } catch (t) {
-                                                        B(t);
+                                                        G(t);
                                                     }
                                                 }),
                                             );
                                         })();
                                     } catch (t) {
-                                        B(t);
+                                        G(t);
                                     } finally {
                                         for (let { channel: t, uploader: i } of r)
                                             (S.h.dispatch({
@@ -246,15 +249,15 @@ function Q(t) {
                                                 file: i._file,
                                                 aborted: !1,
                                             }),
-                                                s.has(t.id) || (0, I.Dx)(t.id));
+                                                s.has(t.id) || (0, P.Dx)(t.id));
                                     }
                                 })(),
                                 !0
                             );
-                        })(u, i, c, r)
+                        })(u, i, d, r)
                     )
                         return;
-                    (d && e(),
+                    (c && e(),
                         a?.(),
                         o && 1 === i.length && ((0, y.iN)(i[0].id, { openTextInVoiceIfVoiceChannel: !0 }), s.s7()));
                 } catch {
@@ -263,9 +266,9 @@ function Q(t) {
                     n(!1);
                 }
             },
-            [i, e, a, c],
+            [i, e, a, d],
         ),
-        f = n.useCallback((t) => {
+        m = n.useCallback((t) => {
             if (t instanceof x.YB && !(0, w.t)(t.id)) return { label: q.intl.string(q.t.iufib1) };
         }, []);
     return (0, l.jsx)(p.ForwardModal, {
@@ -273,8 +276,8 @@ function Q(t) {
         onClose: e,
         customTitle: q.intl.string(q.t.I8lglT),
         customSubtitle: q.intl.string(q.t.Ey7mOU),
-        customPreview: (0, l.jsx)(J, { clips: i }),
-        customSendHandler: d,
-        customValidateDestination: f,
+        customPreview: (0, l.jsx)(X, { clips: i }),
+        customSendHandler: c,
+        customValidateDestination: m,
     });
 }

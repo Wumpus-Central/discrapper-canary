@@ -1,7 +1,7 @@
 var i = n(287809),
     s = n(562153),
     a = n(652215),
-    l = n(792996),
+    l = n(146587),
     r = n(902435);
 function o(t, e, n) {
     return t.author.id === n

@@ -13,7 +13,7 @@ var i = e(855986),
     m = e(766075),
     f = e(287809),
     g = e(301736),
-    p = e(792996);
+    p = e(146587);
 function _() {
     return (0, m.openUserSettings)(x.X.CONNECTIONS_CATEGORY);
 }

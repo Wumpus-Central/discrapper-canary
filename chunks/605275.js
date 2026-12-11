@@ -26,7 +26,7 @@ var i = n(435558),
     y = n(465365),
     L = n(704726),
     b = n(652215),
-    D = n(792996);
+    D = n(146587);
 function v(e) {
     let t = u.A.getChannel(e);
     return t?.getGuildId();

@@ -11,7 +11,7 @@ var r = e(855986),
     u = e(652215),
     N = e(790782),
     L = e(355097),
-    c = e(792996);
+    c = e(146587);
 function A(t, n) {
     switch (t.type) {
         case u.rbe.GUILD_VOICE:

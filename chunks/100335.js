@@ -25,7 +25,7 @@ var i = n(477900),
     N = n(652215),
     L = n(746080),
     P = n(925440),
-    S = n(792996),
+    S = n(146587),
     C = n(631949),
     U = n(318626);
 function k(e) {
@@ -97,7 +97,7 @@ function O(e) {
         ],
     });
 }
-function R(e) {
+function w(e) {
     let { guildId: t, userId: n, winnerData: r, leaderData: a } = e,
         s = (0, o.bG)([E.A], () => E.A.getGuild(t), [t]),
         u = (0, I.mN)(s),
@@ -132,8 +132,8 @@ function R(e) {
             return null;
         })(r, a);
     if (null == T || !d) return null;
-    let { variant: N, isStreak: L, title: C, detailText: R } = T,
-        w = null != R ? `${C}. ${R}` : C;
+    let { variant: N, isStreak: L, title: C, detailText: w } = T,
+        R = null != w ? `${C}. ${w}` : C;
     return (0, i.jsx)(m.Y, {
         targetElementRef: c,
         animation: m.Y.Animation.TRANSLATE,
@@ -152,7 +152,7 @@ function R(e) {
                 tag: "span",
                 innerRef: c,
                 className: U.UT,
-                "aria-label": w,
+                "aria-label": R,
                 "aria-haspopup": "dialog",
                 "aria-expanded": h && d,
                 onClick: b,
@@ -170,8 +170,8 @@ n.d(
             let { guildId: t, userId: n } = e,
                 l = (0, T.Ay)(t, n),
                 r = (0, T.iW)(t, n);
-            return (0, i.jsx)(R, { guildId: t, userId: n, winnerData: l, leaderData: r });
+            return (0, i.jsx)(w, { guildId: t, userId: n, winnerData: l, leaderData: r });
         },
-        J: R,
+        J: w,
     },
 );

@@ -15,7 +15,7 @@ var i = n(435558),
     h = n(378058),
     I = n(652215),
     p = n(355097),
-    m = n(792996);
+    m = n(146587);
 function g(e) {
     return _.A.totalUnavailableGuilds > 0 || !d.A.isConnected() ? e : e.filter((e) => null != f.A.getStickerById(e));
 }

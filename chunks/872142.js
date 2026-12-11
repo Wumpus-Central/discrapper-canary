@@ -1,73 +1,75 @@
-n.d(t, { f: () => I });
+n.d(t, { f: () => m });
 var i = n(477900);
 n(582128);
 var r = n(830215),
-    a = n(744230),
-    s = n(113267),
-    l = n(964363),
-    o = n(121780),
-    d = n(253932),
-    c = n(975571),
-    u = n(10716),
-    _ = n(578983),
-    E = n(28863);
-function A(e) {
+    a = n(143133),
+    s = n(744230),
+    l = n(113267),
+    o = n(964363),
+    d = n(121780),
+    c = n(253932),
+    u = n(975571),
+    _ = n(10716),
+    E = n(578983),
+    A = n(28863);
+function f(e) {
     let { href: t, children: n } = e;
-    return (0, i.jsx)(E.Anchor, { href: t, children: n });
+    return (0, i.jsx)(A.Anchor, { href: t, children: n });
 }
-var f = n(652215),
-    h = n(792996);
-async function I(e, t) {
+var h = n(652215),
+    I = n(146587),
+    p = n(290782);
+async function m(e, t) {
     let n,
-        E,
-        I,
-        p = h.intl.string(h.t["IOy+I5"]);
-    if (e instanceof a.A) {
-        ((n = 0), (I = e.reason));
-        let i = u.A.getFetchState();
-        switch ((d.Q_.getSetting() && i !== u.$.LOADED && (await (0, _.S)()), e.reason)) {
-            case a.A.Reasons.PRIMARY_APP_COMMAND_NOT_FOUND:
-                u.A.inDevModeForApplication(t) && (p = h.intl.string(h.t.hXRXfz));
+        A,
+        m,
+        g = I.intl.string((0, a.dU)(I.t["IOy+I5"], p.default.KxWFP3));
+    if (e instanceof s.A) {
+        ((n = 0), (m = e.reason));
+        let i = _.A.getFetchState();
+        switch ((c.Q_.getSetting() && i !== _.$.LOADED && (await (0, E.S)()), e.reason)) {
+            case s.A.Reasons.PRIMARY_APP_COMMAND_NOT_FOUND:
+                _.A.inDevModeForApplication(t) && (g = I.intl.string(I.t.hXRXfz));
                 break;
-            case a.A.Reasons.INVALID_CHANNEL:
-                p = h.intl.string(h.t.j29zCr);
+            case s.A.Reasons.INVALID_CHANNEL:
+                g = I.intl.string(I.t.j29zCr);
                 break;
-            case a.A.Reasons.LEGACY_LAUNCH_CLIENT_VALIDATION_FAILED:
-                E = e.detailCode;
+            case s.A.Reasons.LEGACY_LAUNCH_CLIENT_VALIDATION_FAILED:
+                A = e.detailCode;
         }
-    } else if (e instanceof s.A) ((n = 1), (I = e.reason), (p = (0, l.sW)(e.reason, t) ?? p));
+    } else if (e instanceof l.A) ((n = 1), (m = e.reason), (g = (0, o.sW)(e.reason, t) ?? g));
     else
-        switch (((n = 2), (E = e.status), (I = e.code), e.code)) {
-            case f.t02.INVALID_ACTIVITY_LAUNCH_NO_ACCESS:
-                p = h.intl.string(h.t.GyzcrS);
+        switch (((n = 2), (A = e.status), (m = e.code), e.code)) {
+            case h.t02.INVALID_ACTIVITY_LAUNCH_NO_ACCESS:
+                g = I.intl.string(I.t.GyzcrS);
                 break;
-            case f.t02.INVALID_ACTIVITY_LAUNCH_PREMIUM_TIER:
-                p = h.intl.string(h.t.zxv7EF);
+            case h.t02.INVALID_ACTIVITY_LAUNCH_PREMIUM_TIER:
+                g = I.intl.string(I.t.zxv7EF);
                 break;
-            case f.t02.INVALID_PERMISSIONS:
-                p = h.intl.string(h.t.hHGrWz);
+            case h.t02.INVALID_PERMISSIONS:
+                g = I.intl.string(I.t.hHGrWz);
                 break;
-            case f.t02.INVALID_ACTIVITY_LAUNCH_AFK_CHANNEL:
-                p = h.intl.string(h.t.j29zCr);
+            case h.t02.INVALID_ACTIVITY_LAUNCH_AFK_CHANNEL:
+                g = I.intl.string(I.t.j29zCr);
                 break;
-            case f.t02.INVALID_ACTIVITY_LAUNCH_AGE_GATED:
-                p = h.intl.string(h.t["4WuFRE"]);
+            case h.t02.INVALID_ACTIVITY_LAUNCH_AGE_GATED:
+                g = I.intl.string(I.t["4WuFRE"]);
                 break;
-            case f.t02.INVALID_ACTIVITY_LAUNCH_DEV_PREVIEW_GUILD_SIZE:
-                p = h.intl.string(h.t.RvkXdb);
+            case h.t02.INVALID_ACTIVITY_LAUNCH_DEV_PREVIEW_GUILD_SIZE:
+                g = I.intl.string(I.t.RvkXdb);
                 break;
-            case f.t02.ACTIVITY_CONFIGURATION_DOES_NOT_SUPPORT_PLATFORM:
-                p = h.intl.string(h.t.uGDCcw);
+            case h.t02.ACTIVITY_CONFIGURATION_DOES_NOT_SUPPORT_PLATFORM:
+                g = I.intl.string(I.t.uGDCcw);
         }
     if (
-        ((1 === n && I === s.A.ReasonCodes.ACTIVITY_LAUNCH_INVALID_USER_REGION_FOR_APPLICATION) ||
-            (2 === n && 20060 === I)) &&
-        (null == o.A.getCountryCode() && (await r.A.getLocationMetadata()), o.A.getCountryCode()?.alpha2 === "BR")
+        ((1 === n && m === l.A.ReasonCodes.ACTIVITY_LAUNCH_INVALID_USER_REGION_FOR_APPLICATION) ||
+            (2 === n && 20060 === m)) &&
+        (null == d.A.getCountryCode() && (await r.A.getLocationMetadata()), d.A.getCountryCode()?.alpha2 === "BR")
     ) {
-        let e = c.A.getArticleURL("42704051358359");
-        p = h.intl.format(h.t.GJ27pD, {
-            supportArticleUrl: (0, i.jsx)(A, { href: e, children: e }, "supportArticleUrl"),
+        let e = u.A.getArticleURL("42704051358359");
+        g = I.intl.format(I.t.GJ27pD, {
+            supportArticleUrl: (0, i.jsx)(f, { href: e, children: e }, "supportArticleUrl"),
         });
     }
-    return { message: p, errorType: n, errorStatus: E, errorCode: I };
+    return { message: g, errorType: n, errorStatus: A, errorCode: m };
 }

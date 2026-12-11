@@ -28,7 +28,7 @@ var i = n(477900),
     k = n(351906),
     O = n(287809),
     w = n(652215),
-    L = n(792996),
+    L = n(146587),
     R = n(924466);
 function M(e) {
     let { guild: t, id: s, type: a, isLocked: r, lockTooltipText: c } = e,

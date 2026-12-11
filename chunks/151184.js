@@ -6,7 +6,7 @@ var r = n(477900),
     s = n(408278),
     o = n(609174),
     u = n(192308),
-    c = n(792996);
+    c = n(146587);
 function d(e) {
     let { onBeforeDelete: t, onAfterDelete: d, variant: m = "overlay-secondary" } = e,
         p = (0, o.Y_)(),

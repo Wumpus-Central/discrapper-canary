@@ -32,7 +32,7 @@ var v = n(590202),
     L = n(287809),
     k = n(486020),
     R = n(537975),
-    y = n(792996),
+    y = n(146587),
     O = n(66980);
 function S(e) {
     return (0, i.jsx)(I.E, { tag: "span", variant: "body-xs/semibold", color: "text-default", children: e });

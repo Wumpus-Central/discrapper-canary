@@ -1,6 +1,6 @@
 var i = n(136722),
     r = n(652215),
-    a = n(792996);
+    a = n(146587);
 let s = [
         r.xBc.ADMINISTRATOR,
         r.xBc.MANAGE_GUILD,

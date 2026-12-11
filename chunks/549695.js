@@ -396,7 +396,7 @@ var H = n(100894),
 function eT(e) {
     (e.key === ek.dh.ENTER || e.key === ek.dh.SPACE) && e.stopPropagation();
 }
-var ej = n(792996),
+var ej = n(146587),
     e_ = n(958623);
 let eR = i.memo(function (e) {
         let { sound: t, isDecorative: n = !1, className: i, children: r, onPreview: a } = e,
@@ -737,8 +737,8 @@ var eB = n(114028),
     e1 = n(723702),
     e2 = n(350535),
     e5 = n(652215),
-    e3 = n(115023);
-function e8(e) {
+    e8 = n(115023);
+function e3(e) {
     let { soundboardSound: t, closePicker: i } = e,
         r = (0, d.RQ)((e) => e.searchQuery),
         s = (0, eG.bG)([ei.A], () => null != t && ei.A.isFavoriteSound(t.soundId)),
@@ -750,8 +750,8 @@ function e8(e) {
         return (0, l.jsx)(eX.A, {
             graphicPrimary:
                 null != t.emojiId || null != t.emojiName
-                    ? (0, l.jsx)(ev.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: e3.Zg })
-                    : (0, l.jsx)(eH.ImageIcon, { size: "md", color: "currentColor", className: e3.Zg }),
+                    ? (0, l.jsx)(ev.A, { emojiId: t.emojiId, emojiName: t.emojiName, className: e8.Zg })
+                    : (0, l.jsx)(eH.ImageIcon, { size: "md", color: "currentColor", className: e8.Zg }),
             graphicSecondary: null != a ? (0, l.jsx)(P.A, { guild: a, shouldAnimate: !o && u }) : null,
             titlePrimary: (0, el._9)(t),
             titleSecondary: a?.name,
@@ -777,18 +777,18 @@ function e8(e) {
     return null == m
         ? null
         : (0, l.jsxs)("div", {
-              className: e3.g,
+              className: e8.g,
               children: [
                   (0, l.jsx)(eQ.CircleErrorIcon, {
                       size: "custom",
                       width: 20,
                       height: 20,
                       color: "currentColor",
-                      className: e3.QW,
+                      className: e8.QW,
                   }),
-                  (0, l.jsx)(ep.E, { variant: "body-sm/medium", color: "text-default", className: e3.L5, children: m }),
+                  (0, l.jsx)(ep.E, { variant: "body-sm/medium", color: "text-default", className: e8.L5, children: m }),
                   (0, l.jsx)(C.D, {
-                      className: e3.b,
+                      className: e8.b,
                       onClick: function () {
                           return (0, eZ.Dr)(eK.M.SOUNDBOARD_KEYBIND_TIP);
                       },
@@ -798,9 +798,9 @@ function e8(e) {
           });
 }
 var e6 = n(368309),
-    e9 = n(314836),
-    e4 = n(148866),
-    e7 = n(980504),
+    e4 = n(314836),
+    e7 = n(148866),
+    e9 = n(980504),
     te = n(698279),
     tt = n(682901),
     tn = n(635799);
@@ -962,8 +962,8 @@ function to(e) {
         [w, L] = i.useState(null),
         D = (0, R.GV)(),
         U = !I && null == h,
-        { placement: V } = es.fe.useConfig({ location: e7.K1 }, { autoTrackExposure: U }),
-        F = (0, eo.A)(e7.K1),
+        { placement: V } = es.fe.useConfig({ location: e9.K1 }, { autoTrackExposure: U }),
+        F = (0, eo.A)(e9.K1),
         W = U && V !== es.XQ.OFF,
         {
             analyticsLocations: B,
@@ -971,7 +971,7 @@ function to(e) {
             currentUser: $,
             handleSelectItem: et,
             openPremiumUpsellForSound: ed,
-        } = (0, e4.A)({
+        } = (0, e7.A)({
             channel: r,
             onClose: o,
             onSelect: h,
@@ -990,7 +990,7 @@ function to(e) {
             availableSounds: eE,
             soundCounts: ey,
             isFetching: eA,
-        } = (0, eu.Ay)(r, { favoritableNitroPremiumSounds: W ? F : e7.pD }, I),
+        } = (0, eu.Ay)(r, { favoritableNitroPremiumSounds: W ? F : e9.pD }, I),
         { sections: eC, searchableSounds: eI } = i.useMemo(
             () =>
                 W && 0 !== F.length
@@ -1082,14 +1082,14 @@ function to(e) {
                                     ? `sound-${e.item.sound.soundId}`
                                     : `add-sound-${e.item.guild.id}`;
                             return (0, l.jsx)(
-                                e9.A,
+                                e4.A,
                                 {
                                     descriptor: e,
                                     soundButtonProps: {
                                         channel: r,
                                         interactive: eq ? eQ : !em,
                                         forceSecondaryActions: !0,
-                                        analyticsLocations: (0, e4.M)(B, e.category),
+                                        analyticsLocations: (0, e7.M)(B, e.category),
                                     },
                                     rowIndex: i.rowIndex,
                                     columnIndex: t,
@@ -1124,13 +1124,13 @@ function to(e) {
             },
             [ew, x, eh],
         ),
-        e3 = i.useCallback(() => {
+        e8 = i.useCallback(() => {
             null != ei.A.getSoundById("3") && ed();
         }, [ed]),
         tl = i.useCallback(() => {
             let e = (0, M.Dd)(tt.PremiumTypes.TIER_2);
-            return ej.intl.format(ej.t["tw/SSq"], { nitroTierName: e, onClick: e3 });
-        }, [e3]),
+            return ej.intl.format(ej.t["tw/SSq"], { nitroTierName: e, onClick: e8 });
+        }, [e8]),
         to = i.useCallback((e) => (e2(e, t) ? 65 : 32), [t, e2]),
         tu = i.useCallback(
             (e) => {
@@ -1273,7 +1273,7 @@ function to(e) {
         tE = i.useCallback(
             (e) =>
                 e?.item.type === er.uq.SOUND
-                    ? (0, l.jsx)(e8, { closePicker: o, soundboardSound: e?.item.sound ?? null })
+                    ? (0, l.jsx)(e3, { closePicker: o, soundboardSound: e?.item.sound ?? null })
                     : null,
             [o],
         ),
@@ -1288,7 +1288,7 @@ function to(e) {
             available_custom_sounds_count: ey.unlockedCustomSoundCount,
             unavailable_custom_sounds_count: ey.lockedCustomSoundCount,
             favorite_sounds_count: ey.favoriteSoundCount,
-            type: e7.c4.FULL_PICKER,
+            type: e9.c4.FULL_PICKER,
         },
     }),
     eD)

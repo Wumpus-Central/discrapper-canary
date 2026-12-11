@@ -13,7 +13,7 @@ var n = t(477900),
     h = t(936525),
     p = t(52643),
     C = t(652215),
-    j = t(792996),
+    j = t(146587),
     g = t(844768);
 let b = new u.A("TwoWayLinkDiscordConsentWeb");
 t.d(

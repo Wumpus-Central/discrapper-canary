@@ -13,7 +13,7 @@ var l = t(477900),
     p = t(289873),
     g = t(628284),
     x = t(43990),
-    f = t(792996),
+    f = t(146587),
     A = t(469792);
 function C(e) {
     let { displayName: n, description: t, icon: i, isLoading: a, isConnected: r, canConnect: o, onConnect: s } = e;

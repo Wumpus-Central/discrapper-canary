@@ -16,7 +16,7 @@ var i = n(477900),
     I = n(926641),
     m = n(834730),
     E = n(29160),
-    S = n(792996),
+    S = n(146587),
     C = n(177129);
 let _ = function (e) {
     let { className: t, hasVideo: n, text: l, hasConnectedChannel: r, textVariant: a = "body-md/medium" } = e,

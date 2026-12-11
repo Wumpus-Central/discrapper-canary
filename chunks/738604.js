@@ -26,7 +26,7 @@ var l = n(582128),
     v = n(238490),
     C = n(814662),
     N = n(258576),
-    M = n(792996);
+    M = n(146587);
 function U(t) {
     let { installScope: e, integrationStatus: n } = t,
         l = t.status ?? { publishState: "not_live", surface: null, previewAppChannels: [] },

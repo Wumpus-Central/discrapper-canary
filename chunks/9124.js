@@ -1,27 +1,27 @@
-s.d(e, { default: () => R });
+s.d(e, { default: () => w });
 var n = s(477900),
     i = s(582128),
     a = s(855986),
-    r = s(858899),
-    l = s(830215),
+    l = s(858899),
+    r = s(830215),
     o = s(631670);
 s(321073);
 var h = s(451988),
     d = s(617020),
     g = s(331322),
-    p = s(95477),
-    u = s(652215),
+    u = s(95477),
+    p = s(652215),
     c = s(650583),
-    m = s(792996),
+    m = s(146587),
     C = s(31008);
 class f extends i.PureComponent {
     static defaultProps = {
         canResend: !1,
         canChange: !0,
-        onChangeEmailClick: u.tEg,
+        onChangeEmailClick: p.tEg,
         onVerify: (t, e) => {},
-        onResend: u.tEg,
-        onClose: u.tEg,
+        onResend: p.tEg,
+        onClose: p.tEg,
     };
     _timeout = new h.Ep();
     state = { resent: !1, shouldClose: !1, email: "", password: "" };
@@ -56,7 +56,7 @@ class f extends i.PureComponent {
             children: (0, n.jsxs)(g.B, {
                 gap: 20,
                 children: [
-                    (0, n.jsx)(p.k, {
+                    (0, n.jsx)(u.k, {
                         label: m.intl.string(m.t.dI4d4S),
                         value: s,
                         error: t,
@@ -64,7 +64,7 @@ class f extends i.PureComponent {
                         onKeyPress: this.handleKeyPress,
                         autoFocus: !0,
                     }),
-                    (0, n.jsx)(p.k, {
+                    (0, n.jsx)(u.k, {
                         label: m.intl.string(m.t["CIGa+7"]),
                         type: "password",
                         revealable: !0,
@@ -127,51 +127,56 @@ class f extends i.PureComponent {
         t.key === c.dh.ENTER && e.length > 0 && s.length > 0 && (t.preventDefault(), this.handleVerify());
     };
 }
-var E = s(836602),
-    y = s(774914),
-    k = s(870570),
-    v = s(287809),
-    b = s(446868);
-let R = function (t) {
+var E = s(143133),
+    y = s(836602),
+    k = s(774914),
+    v = s(870570),
+    b = s(287809),
+    S = s(446868),
+    R = s(290782);
+let w = function (t) {
     let { transitionState: e, onClose: s } = t,
-        { formState: h, errors: d } = (0, a.cf)([E.A], () => ({
-            formState: E.A.getFormState(),
-            errors: E.A.getErrors(),
+        { formState: h, errors: d } = (0, a.cf)([y.A], () => ({
+            formState: y.A.getFormState(),
+            errors: y.A.getErrors(),
         })),
-        g = (0, a.bG)([v.default], () => v.default.getCurrentUser()),
-        p = (0, a.bG)([k.A], () => k.A.getAction()),
-        c = !b.A.isEmailReverification(p),
-        [C, R] = i.useState(!0),
-        S = h === u.XlH.SUBMITTING;
-    function x(t) {
+        g = (0, a.bG)([b.default], () => b.default.getCurrentUser()),
+        u = (0, a.bG)([v.A], () => v.A.getAction()),
+        c = !S.A.isEmailReverification(u),
+        [C, w] = i.useState(!0),
+        x = h === p.XlH.SUBMITTING;
+    function A(t) {
         return d?.[t]?.[0] ?? "";
     }
-    let A = x("email"),
-        P = x("password");
+    let P = A("email"),
+        j = A("password");
     return (0, n.jsx)(f, {
         transitionState: e,
         email: g?.email,
-        emailError: A,
-        passwordError: P,
-        submitting: S,
-        canResend: C && !S && g?.email != null && 0 === A.length && 0 === P.length,
+        emailError: P,
+        passwordError: j,
+        submitting: x,
+        canResend: C && !x && g?.email != null && 0 === P.length && 0 === j.length,
         canChange: c,
         onChangeEmailClick: function () {
-            R(!1);
+            w(!1);
         },
         onVerify: function (t, e) {
             ((0, o._L)({ email: t, password: e }).then((t) => {
                 t?.ok ||
                     (t?.body?.username != null
-                        ? (0, y.E)()
-                        : 0 === P.length &&
-                          0 === A.length &&
-                          (0, r.P0)({ text: m.intl.string(m.t.R0RpRX), variant: "critical" }));
+                        ? (0, k.E)()
+                        : 0 === j.length &&
+                          0 === P.length &&
+                          (0, l.P0)({
+                              text: m.intl.string((0, E.dU)(m.t.R0RpRX, R.default.cS8bw3)),
+                              variant: "critical",
+                          }));
             }),
-                R(!0));
+                w(!0));
         },
         onResend: function () {
-            l.A.verifyResend();
+            r.A.verifyResend();
         },
         onClose: s,
     });

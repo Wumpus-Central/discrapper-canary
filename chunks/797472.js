@@ -1,4 +1,4 @@
-e.d(n, { $: () => M, default: () => w });
+e.d(n, { $: () => P, default: () => B });
 var i = e(477900),
     a = e(582128),
     l = e(855986),
@@ -34,53 +34,55 @@ var h = e(834730),
     b = e(858899),
     C = e(150934),
     x = e(103557),
-    A = e(262577),
-    p = e(964486),
-    N = e(688810),
+    p = e(262577),
+    A = e(964486),
+    f = e(688810),
+    N = e(143133),
     _ = e(504049),
-    f = e(226698),
-    y = e(734057),
-    j = e(287809),
-    O = e(129230),
-    T = e(562153),
-    v = e(200700),
-    I = e(652215),
-    k = e(792996),
-    E = e(964079),
-    S = e(456439);
-function U(t) {
+    y = e(226698),
+    j = e(734057),
+    O = e(287809),
+    T = e(129230),
+    v = e(562153),
+    I = e(200700),
+    k = e(652215),
+    U = e(146587),
+    E = e(290782),
+    S = e(964079),
+    R = e(456439);
+function M(t) {
     return {
         value: t,
         get label() {
-            return (0, v.getFriendlyDurationString)(t);
+            return (0, I.getFriendlyDurationString)(t);
         },
     };
 }
-let R = [
-    U(v.DisableCommunicationDuration.DURATION_60_SEC),
-    U(v.DisableCommunicationDuration.DURATION_5_MIN),
-    U(v.DisableCommunicationDuration.DURATION_10_MIN),
-    U(v.DisableCommunicationDuration.DURATION_1_HOUR),
-    U(v.DisableCommunicationDuration.DURATION_1_DAY),
-    U(v.DisableCommunicationDuration.DURATION_1_WEEK),
+let w = [
+    M(I.DisableCommunicationDuration.DURATION_60_SEC),
+    M(I.DisableCommunicationDuration.DURATION_5_MIN),
+    M(I.DisableCommunicationDuration.DURATION_10_MIN),
+    M(I.DisableCommunicationDuration.DURATION_1_HOUR),
+    M(I.DisableCommunicationDuration.DURATION_1_DAY),
+    M(I.DisableCommunicationDuration.DURATION_1_WEEK),
 ];
-function M(t) {
+function P(t) {
     let { duration: n, onChange: e } = t;
     return (0, i.jsxs)(g.B, {
         gap: 8,
         children: [
-            (0, i.jsx)(D.D, { variant: "heading-xs/semibold", children: k.intl.string(k.t["9XsExm"]) }),
+            (0, i.jsx)(D.D, { variant: "heading-xs/semibold", children: U.intl.string(U.t["9XsExm"]) }),
             (0, i.jsx)(m, {
-                buttons: R.map((t) =>
+                buttons: w.map((t) =>
                     (function (t, n, e) {
                         let { value: a, label: l } = t;
                         return {
                             content: (0, i.jsx)(h.E, {
                                 variant: "body-sm/semibold",
-                                className: n ? S.u$ : S.nM,
+                                className: n ? R.u$ : R.nM,
                                 children: l,
                             }),
-                            className: n ? S.XZ : S.aK,
+                            className: n ? R.XZ : R.aK,
                             onClick: () => e(a),
                         };
                     })(t, t.value === n, e),
@@ -89,38 +91,38 @@ function M(t) {
         ],
     });
 }
-function w(t) {
+function B(t) {
     let { guildId: n, userId: e, anaylticsLocations: r, transitionState: u, onClose: o, modReportId: c } = t,
-        { analyticsLocations: d } = (0, N.Ay)(),
+        { analyticsLocations: d } = (0, f.Ay)(),
         m = r?.[0] ?? d?.[0] ?? null,
-        h = (0, l.bG)([j.default], () => j.default.getUser(e), [e]),
-        [S, U] = a.useState(v.DisableCommunicationDuration.DURATION_60_SEC),
-        [R, w] = a.useState(""),
-        [P, B] = a.useState(!1),
+        h = (0, l.bG)([O.default], () => O.default.getUser(e), [e]),
+        [R, M] = a.useState(I.DisableCommunicationDuration.DURATION_60_SEC),
+        [w, B] = a.useState(""),
         [G, H] = a.useState(!1),
-        K = (0, l.bG)([y.A], () => y.A.getChannel(c)?.isArchivedThread()),
-        L = (0, _.$9)(n, { location: m, targetUserId: e }),
-        $ = a.useCallback(async () => {
+        [K, L] = a.useState(!1),
+        $ = (0, l.bG)([j.A], () => j.A.getChannel(c)?.isArchivedThread()),
+        q = (0, _.$9)(n, { location: m, targetUserId: e }),
+        F = a.useCallback(async () => {
             if (null != h) {
-                B(!0);
+                H(!0);
                 try {
-                    (await A.A.setCommunicationDisabledDuration(n, e, S, R, m, c),
-                        G && null != c && f.A.resolveFlag(c),
-                        L(_.Nj.TIMEOUT),
+                    (await p.A.setCommunicationDisabledDuration(n, e, R, w, m, c),
+                        K && null != c && y.A.resolveFlag(c),
+                        q(_.Nj.TIMEOUT),
                         (0, b.P0)({
-                            text: k.intl.formatToPlainString(k.t.O9C3Nt, { user: T.Ay.getName(n, null, h) }),
+                            text: U.intl.formatToPlainString(U.t.O9C3Nt, { user: v.Ay.getName(n, null, h) }),
                             variant: "success",
                         }),
                         o());
                 } catch (t) {
-                    (0, b.P0)({ text: k.intl.string(k.t.epyCuh), variant: "critical" });
+                    (0, b.P0)({ text: U.intl.string(U.t.epyCuh), variant: "critical" });
                 } finally {
-                    B(!1);
+                    H(!1);
                 }
             }
-        }, [n, h, e, o, S, R, m, L, c, G]);
-    return ((0, p.Ay)(() => {
-        null != h && O.default.track(I.HAw.OPEN_MODAL, { type: v.aZ, guild_id: n, other_user_id: h.id });
+        }, [n, h, e, o, R, w, m, q, c, K]);
+    return ((0, A.Ay)(() => {
+        null != h && T.default.track(k.HAw.OPEN_MODAL, { type: I.aZ, guild_id: n, other_user_id: h.id });
     }),
     a.useEffect(() => {
         (null == h || null == n) && o();
@@ -129,34 +131,34 @@ function w(t) {
         ? null
         : (0, i.jsx)(s.a, {
               transitionState: u,
-              title: k.intl.formatToPlainString(k.t.OhsOy0, { user: T.Ay.getName(n, null, h) }),
-              subtitle: k.intl.format(k.t.Ns83GT, { helpdeskArticle: v.MO }),
+              title: U.intl.formatToPlainString(U.t.OhsOy0, { user: v.Ay.getName(n, null, h) }),
+              subtitle: U.intl.format(U.t.Ns83GT, { helpdeskArticle: I.MO }),
               actions: [
-                  { text: k.intl.string(k.t["ETE/oC"]), onClick: o, variant: "secondary" },
-                  { text: k.intl.string(k.t.MlPTIi), onClick: $, loading: P },
+                  { text: U.intl.string(U.t["ETE/oC"]), onClick: o, variant: "secondary" },
+                  { text: U.intl.string(U.t.MlPTIi), onClick: F, loading: G },
               ],
               actionBarInput:
-                  null == c || K
+                  null == c || $
                       ? void 0
                       : (0, i.jsx)(C.S, {
-                            checked: G,
-                            onChange: (t) => H(t),
+                            checked: K,
+                            onChange: (t) => L(t),
                             labelType: "secondary",
-                            label: k.intl.string(E.default["8yIKem"]),
+                            label: U.intl.string((0, N.dU)(S.default["8yIKem"], E.default["1q35pq"])),
                         }),
               onClose: o,
               children: (0, i.jsxs)(g.B, {
                   gap: 16,
                   children: [
-                      (0, i.jsx)(M, { duration: S, onChange: U }),
+                      (0, i.jsx)(P, { duration: R, onChange: M }),
                       (0, i.jsxs)(g.B, {
                           gap: 8,
                           children: [
-                              (0, i.jsx)(D.D, { variant: "heading-xs/semibold", children: k.intl.string(k.t.ewHW15) }),
+                              (0, i.jsx)(D.D, { variant: "heading-xs/semibold", children: U.intl.string(U.t.ewHW15) }),
                               (0, i.jsx)(x.f, {
-                                  value: R,
-                                  onChange: (t) => w(t),
-                                  placeholder: k.intl.string(k.t.GakiH1),
+                                  value: w,
+                                  onChange: (t) => B(t),
+                                  placeholder: U.intl.string(U.t.GakiH1),
                                   rows: 4,
                                   maxLength: 512,
                               }),

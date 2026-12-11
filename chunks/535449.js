@@ -377,7 +377,7 @@ var G = l(263911),
     Y = l(403581),
     j = l(873297),
     H = l(758836),
-    q = l(792996);
+    q = l(146587);
 function K() {}
 let Q = {
     storefront: "linear-gradient(90deg, rgba(88, 101, 242, 0.4) 0%, rgba(157, 60, 178, 0.4) 100%)",

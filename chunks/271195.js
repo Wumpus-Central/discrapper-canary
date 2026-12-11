@@ -12,7 +12,7 @@ var r = n(503698),
     E = n(495867),
     A = n(6155),
     f = n(919706),
-    h = n(792996),
+    h = n(146587),
     I = n(967481);
 function p(e) {
     let { title: t, onJumpToChannel: n, idle: r, preventIdleComponent: a } = e,

@@ -21,7 +21,7 @@ var n = s(477900),
     _ = s(203982),
     v = s(427262),
     N = s(652215),
-    D = s(792996),
+    D = s(146587),
     C = s(915822);
 function R(e) {
     let { channel: t, guildName: s } = e,

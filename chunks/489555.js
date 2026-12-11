@@ -16,7 +16,7 @@ var o = t(477900),
     f = t(355216),
     A = t(45364),
     I = t(866665),
-    b = t(792996);
+    b = t(146587);
 function j(e) {
     let { children: n } = e,
         { notificationCenterVariant: t } = (0, x.X8)({ location: "NotificationsInboxTooltip" }),

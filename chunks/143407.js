@@ -33,7 +33,7 @@ var I = i(793574),
     D = i(342942),
     G = i(49999),
     L = i(53776),
-    U = i(792996),
+    U = i(146587),
     F = i(377325);
 function w(e) {
     let { guildId: n, instance: i } = e,

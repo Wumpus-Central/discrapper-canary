@@ -17,7 +17,7 @@ var i = n(477900),
     C = n(538517);
 n(980504);
 var y = n(467160),
-    I = n(792996),
+    I = n(146587),
     j = n(130390);
 function v(e) {
     let { channelId: t, asset: n, position: a, width: r, sound: o } = e,

@@ -21,7 +21,7 @@ var p = t(46653),
     v = t(536572),
     h = t(349031),
     g = t(758836),
-    x = t(792996),
+    x = t(146587),
     I = t(715838);
 let k =
         "https://cdn.discordapp.com/assets/content/7f66bcf14a6000b54874d74ee5a72fbbaec3d5944edfd7d6e9b3d597d3dbbaf2.png",

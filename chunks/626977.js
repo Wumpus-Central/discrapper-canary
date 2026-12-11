@@ -26,7 +26,7 @@ var A = n(832712),
     x = n(652215),
     I = n(790782),
     S = n(355097),
-    y = n(792996),
+    y = n(146587),
     b = n(113528);
 function _(e) {
     let { channel: t, clearUnreadsNotice: n } = e;

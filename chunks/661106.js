@@ -9,7 +9,7 @@ t(951178);
 var o = t(246338),
     s = t(525530),
     p = t(258576),
-    _ = t(792996);
+    _ = t(146587);
 function f(e) {
     (i.h.dispatch({ type: "CONJURE_REMIX_STARTING_SET", projectId: e, starting: !0 }),
         setTimeout(() => i.h.dispatch({ type: "CONJURE_REMIX_STARTING_SET", projectId: e, starting: !1 }), 3e4));

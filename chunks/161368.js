@@ -26,7 +26,7 @@ var r = n(855986),
     C = n(211824),
     I = n(236814),
     _ = n(464066),
-    k = n(792996);
+    k = n(146587);
 function P(e) {
     let { type: t, iconSize: n = I.N8.SIZE_48, className: P } = e,
         { analyticsLocations: T } = (0, u.Ay)(c.A.APP_ICON_SELECTOR),

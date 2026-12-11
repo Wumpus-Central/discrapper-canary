@@ -23,7 +23,7 @@ var t = l(477900),
     f = l(486020),
     S = l(132514),
     y = l(721228),
-    D = l(792996),
+    D = l(146587),
     E = l(559357);
 function H(e, n, l, t) {
     return { channelId: e, title: n, description: l, emoji: null, icon: t ?? null };

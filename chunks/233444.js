@@ -74,7 +74,7 @@ var i,
     O = n(845625),
     R = n(615550),
     y = n(652215),
-    L = n(792996);
+    L = n(146587);
 function b(e) {
     return e.type === y.lAJ.AUTO_MODERATION_ACTION;
 }

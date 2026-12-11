@@ -1,4 +1,4 @@
-l.d(e, { default: () => P });
+l.d(e, { default: () => w });
 var a = l(477900),
     n = l(582128),
     i = l(837381),
@@ -10,112 +10,115 @@ var a = l(477900),
     d = l(834730),
     f = l(928039),
     h = l(662090),
-    p = l(61916),
-    g = l(223863),
-    m = l(151054),
-    x = l(403362),
-    k = l(794412),
-    S = l(129230),
-    b = l(652215),
-    C = l(462617),
-    j = l(714572),
-    v = l(792996);
+    p = l(143133),
+    g = l(61916),
+    m = l(223863),
+    x = l(151054),
+    S = l(403362),
+    b = l(794412),
+    k = l(129230),
+    C = l(652215),
+    j = l(462617),
+    v = l(714572),
+    D = l(146587);
 l(349828);
-var D = l(548654);
-function P(t) {
-    let { transitionState: e, onClose: l, parentId: d, source: P } = t;
+var P = l(290782),
+    R = l(548654);
+function w(t) {
+    let { transitionState: e, onClose: l, parentId: d, source: w } = t;
     n.useEffect(() => {
-        S.default.track(b.HAw.FAVORITES_GUILD_ADD_MODAL_OPENED, { source: P });
-    }, [P]);
-    let [I, w] = n.useState(""),
-        [A, E] = n.useState([]),
-        [_, O] = n.useState(!1),
-        y = (0, C.A)(),
-        { results: M, updateSearchText: N } = (0, m.R)({
+        k.default.track(C.HAw.FAVORITES_GUILD_ADD_MODAL_OPENED, { source: w });
+    }, [w]);
+    let [A, E] = n.useState(""),
+        [_, O] = n.useState([]),
+        [y, M] = n.useState(!1),
+        N = (0, j.A)(),
+        { results: H, updateSearchText: L } = (0, x.R)({
             includeMissingDMs: !0,
-            channelFilter: y,
-            selectedDestinations: A,
+            channelFilter: N,
+            selectedDestinations: _,
         }),
-        H = A.length,
-        L = H >= 20,
-        F = n.useCallback(
-            (t) => {
-                (w(t), N(t));
-            },
-            [N],
-        ),
+        U = _.length,
+        F = U >= 20,
         Q = n.useCallback(
+            (t) => {
+                (E(t), L(t));
+            },
+            [L],
+        ),
+        T = n.useCallback(
             (t, e) => {
-                let l = (0, g.I)(t),
-                    a = !A.some((t) => (0, g.I)(t) === l);
-                (a && L) ||
+                let l = (0, m.I)(t),
+                    a = !_.some((t) => (0, m.I)(t) === l);
+                (a && F) ||
                     (null != e &&
                         s.O.announce(
-                            v.intl.formatToPlainString(a ? j.default.mvPjcC : j.default.SgkNaU, {
+                            D.intl.formatToPlainString(a ? v.default.mvPjcC : v.default.SgkNaU, {
                                 name: e,
-                                count: a ? H + 1 : H - 1,
+                                count: a ? U + 1 : U - 1,
                             }),
                             "polite",
                         ),
-                    E(a ? [...A, t] : A.filter((t) => (0, g.I)(t) !== l)));
+                    O(a ? [..._, t] : _.filter((t) => (0, m.I)(t) !== l)));
             },
-            [H, A, L],
+            [U, _, F],
         ),
-        T = n.useCallback(async () => {
-            O(!0);
-            let t = (await Promise.all(A.map(g.pk))).filter(x.Vq);
+        q = n.useCallback(async () => {
+            M(!0);
+            let t = (await Promise.all(_.map(m.pk))).filter(S.Vq);
             if (0 === t.length) {
-                ((0, u.P0)({ text: v.intl.string(v.t.R0RpRX), variant: "critical" }), O(!1));
+                ((0, u.P0)({ text: D.intl.string((0, p.dU)(D.t.R0RpRX, P.default.cS8bw3)), variant: "critical" }),
+                    M(!1));
                 return;
             }
-            ((0, k.S_)({ channelIds: t, parentId: d ?? null, source: "modal" }), l());
-        }, [l, d, A]),
-        U = n.useMemo(() => M.filter((t) => t.type !== h.rD.HEADER), [M]),
-        q = (0, p.s)({ rowData: U, selectedDestinations: A, handleToggleDestination: Q, disableSelection: L }),
-        V = n.useRef(null),
-        X = (0, f.A)("favorites-add-channel-modal", V),
-        z = n.useMemo(
-            () => ({ sections: [1], sectionHeight: 0, rowHeight: 72, renderRow: () => (0, a.jsx)(R, {}) }),
+            ((0, b.S_)({ channelIds: t, parentId: d ?? null, source: "modal" }), l());
+        }, [l, d, _]),
+        V = n.useMemo(() => H.filter((t) => t.type !== h.rD.HEADER), [H]),
+        X = (0, g.s)({ rowData: V, selectedDestinations: _, handleToggleDestination: T, disableSelection: F }),
+        z = n.useRef(null),
+        B = (0, f.A)("favorites-add-channel-modal", z),
+        G = n.useMemo(
+            () => ({ sections: [1], sectionHeight: 0, rowHeight: 72, renderRow: () => (0, a.jsx)(I, {}) }),
             [],
         );
     return (0, a.jsx)(i.hD, {
-        navigator: X,
+        navigator: B,
         children: (0, a.jsx)(i.PR, {
             children: (t) => {
                 let { ref: n, ...i } = t;
                 return (0, a.jsx)(r.a, {
-                    title: v.intl.string(j.default.Rp35U1),
+                    title: D.intl.string(v.default.Rp35U1),
                     actions: [],
                     transitionState: e,
                     onClose: l,
                     input: (0, a.jsx)(o.I, {
-                        query: I,
-                        onChange: F,
-                        onClear: () => F(""),
-                        placeholder: v.intl.string(v.t["5h0QOP"]),
-                        "aria-label": v.intl.string(v.t["5h0QOP"]),
+                        query: A,
+                        onChange: Q,
+                        onClear: () => Q(""),
+                        placeholder: D.intl.string(D.t["5h0QOP"]),
+                        "aria-label": D.intl.string(D.t["5h0QOP"]),
                         autoFocus: !0,
                     }),
                     actionBarInput: (0, a.jsx)("div", {
-                        className: D.c,
+                        className: R.c,
                         children: (0, a.jsx)(c.$, {
                             variant: "primary",
                             size: "md",
                             fullWidth: !0,
                             text:
-                                H >= 2
-                                    ? v.intl.formatToPlainString(j.default.LbCa8x, { count: H })
-                                    : v.intl.string(j.default.xKXcSu),
-                            onClick: T,
-                            disabled: 0 === H,
-                            loading: _,
+                                U >= 2
+                                    ? D.intl.formatToPlainString(v.default.LbCa8x, { count: U })
+                                    : D.intl.string(v.default.xKXcSu),
+                            onClick: q,
+                            disabled: 0 === U,
+                            loading: y,
                         }),
                     }),
                     listProps: {
-                        ...(0 === U.length ? z : q),
+                        ...(0 === V.length ? G : X),
                         ...i,
                         ref: (t) => {
-                            ((V.current = t), (n.current = t?.getScrollerNode() ?? null));
+                            ((z.current = t), (n.current = t?.getScrollerNode() ?? null));
                         },
                     },
                 });
@@ -123,13 +126,13 @@ function P(t) {
         }),
     });
 }
-function R() {
+function I() {
     return (0, a.jsx)("div", {
-        className: D.p,
+        className: R.p,
         children: (0, a.jsx)(d.E, {
             variant: "body-md/normal",
             color: "text-muted",
-            children: v.intl.string(j.default.kQL9be),
+            children: D.intl.string(v.default.kQL9be),
         }),
     });
 }

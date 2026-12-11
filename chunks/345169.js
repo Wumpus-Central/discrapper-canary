@@ -28,7 +28,7 @@ var s,
     w = l(97808),
     R = l(778712),
     T = l(831544),
-    B = l(792996),
+    B = l(146587),
     U = l(639477);
 function G(e) {
     let { guild: n, speakers: l, speakerCount: s, className: c } = e,

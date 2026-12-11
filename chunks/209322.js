@@ -24,7 +24,7 @@ let o = {
 };
 var E = e(878314),
     b = e(570465),
-    C = e(792996),
+    C = e(146587),
     T = e(497292);
 function G(t) {
     let { guildTemplate: n, onClick: e, autoFocus: r, isSlideReady: l } = t,

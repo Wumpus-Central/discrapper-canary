@@ -9,7 +9,7 @@ var l = a(477900),
     d = a(199267),
     p = a(706935),
     g = a(258576),
-    m = a(792996);
+    m = a(146587);
 function f(t) {
     let { app: e, title: a, heading: u, body: c, items: d, confirmText: f, onPlainConfirm: x, ...h } = t,
         v = null != e.rest && d.length > 0,

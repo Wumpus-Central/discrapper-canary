@@ -5,83 +5,85 @@ var l = n(477900),
     s = n(103557),
     o = n(150934),
     u = n(962378),
-    c = n(778858),
-    d = n(298702),
+    d = n(778858),
+    c = n(298702),
     g = n(266990),
-    h = n(504049),
-    m = n(734057),
-    p = n(427262),
-    C = n(226698);
+    h = n(143133),
+    m = n(504049),
+    p = n(734057),
+    C = n(427262),
+    f = n(226698);
 n(652215);
-var f = n(964079),
-    x = n(792996),
-    b = n(61578);
+var x = n(964079),
+    b = n(146587),
+    k = n(290782),
+    T = n(61578);
 n.d(
     e,
     {},
     {
         default: function (t) {
-            let { guildId: e, user: n, location: k, modReportId: T, ...v } = t,
-                [j, y] = i.useState(""),
-                [A, I] = i.useState(!1),
-                S = (0, h.$9)(e, { location: k, targetUserId: n.id }),
-                { isModReportClosed: E, isModReport: P } = (0, a.cf)([m.A], () => {
-                    let t = m.A.getChannel(T);
+            let { guildId: e, user: n, location: v, modReportId: j, ...y } = t,
+                [A, I] = i.useState(""),
+                [S, E] = i.useState(!1),
+                P = (0, m.$9)(e, { location: v, targetUserId: n.id }),
+                { isModReportClosed: U, isModReport: w } = (0, a.cf)([p.A], () => {
+                    let t = p.A.getChannel(j);
                     return { isModReportClosed: t?.isArchivedThread(), isModReport: t?.isModeratorReportChannel() };
                 }),
-                w = i.useCallback(() => {
-                    (c.A.kickUser(e, n.id, j, T).then(() => {
-                        A && null != T && C.A.resolveFlag(T);
+                K = i.useCallback(() => {
+                    (d.A.kickUser(e, n.id, A, j).then(() => {
+                        S && null != j && f.A.resolveFlag(j);
                     }),
-                        S(h.Nj.KICK),
-                        null != T && v.onClose?.());
-                }, [e, n.id, j, S, T, A, v]),
-                K = i.useCallback((t) => {
-                    y(t);
+                        P(m.Nj.KICK),
+                        null != j && y.onClose?.());
+                }, [e, n.id, A, P, j, S, y]),
+                N = i.useCallback((t) => {
+                    I(t);
                 }, []),
-                N = (0, d.iD)(e, n.bot ? (0, d.SJ)(n.id) : null),
-                U = (0, l.jsx)(s.f, {
-                    label: x.intl.string(x.t["+2QEPt"]),
+                M = (0, c.iD)(e, n.bot ? (0, c.SJ)(n.id) : null),
+                R = (0, l.jsx)(s.f, {
+                    label: b.intl.string(b.t["+2QEPt"]),
                     maxLength: 512,
-                    onChange: K,
-                    value: j,
+                    onChange: N,
+                    value: A,
                     rows: 2,
                 });
-            return null != N && null == T
-                ? (0, l.jsx)(g.VI, { ...v, app: N, onPlainConfirm: w })
-                : null != T && P
+            return null != M && null == j
+                ? (0, l.jsx)(g.VI, { ...y, app: M, onPlainConfirm: K })
+                : null != j && w
                   ? (0, l.jsx)(r.a, {
-                        ...v,
-                        title: x.intl.formatToPlainString(x.t["1Ie87p"], { user: n.username }),
-                        subtitle: x.intl.format(x.t["/yH0UT"], { user: `@${p.Ay.getName(n)}` }),
+                        ...y,
+                        title: b.intl.formatToPlainString(b.t["1Ie87p"], { user: n.username }),
+                        subtitle: b.intl.format(b.t["/yH0UT"], { user: `@${C.Ay.getName(n)}` }),
                         actions: [
-                            { text: x.intl.string(x.t["3glT6Z"]), onClick: w, size: "sm", variant: "critical-primary" },
+                            { text: b.intl.string(b.t["3glT6Z"]), onClick: K, size: "sm", variant: "critical-primary" },
                         ],
-                        actionBarInput: E
+                        actionBarInput: U
                             ? void 0
                             : (0, l.jsx)(o.S, {
-                                  checked: A,
+                                  checked: S,
                                   onChange: (t) => {
-                                      I(t);
+                                      E(t);
                                   },
-                                  label: x.intl.string(f.default["8yIKem"]),
+                                  label: b.intl.string((0, h.dU)(x.default["8yIKem"], k.default["1q35pq"])),
                               }),
                         children: (0, l.jsx)(s.f, {
-                            label: x.intl.string(null != T ? x.t.hmKy8E : x.t["+2QEPt"]),
+                            label: b.intl.string(null != j ? b.t.hmKy8E : b.t["+2QEPt"]),
                             maxLength: 512,
-                            onChange: K,
-                            value: j,
+                            onChange: N,
+                            value: A,
                             rows: 2,
                         }),
                     })
                   : (0, l.jsx)(u.u, {
-                        title: x.intl.formatToPlainString(x.t["1Ie87p"], { user: n.username }),
-                        subtitle: x.intl.format(x.t["/yH0UT"], { user: `@${p.Ay.getName(n)}` }),
-                        confirmText: x.intl.string(x.t["3glT6Z"]),
-                        cancelText: x.intl.string(x.t["ETE/oC"]),
-                        onConfirm: w,
-                        ...v,
-                        children: (0, l.jsx)("div", { className: b.Y, children: U }),
+                        title: b.intl.formatToPlainString(b.t["1Ie87p"], { user: n.username }),
+                        subtitle: b.intl.format(b.t["/yH0UT"], { user: `@${C.Ay.getName(n)}` }),
+                        confirmText: b.intl.string(b.t["3glT6Z"]),
+                        cancelText: b.intl.string(b.t["ETE/oC"]),
+                        onConfirm: K,
+                        ...y,
+                        children: (0, l.jsx)("div", { className: T.Y, children: R }),
                     });
         },
     },

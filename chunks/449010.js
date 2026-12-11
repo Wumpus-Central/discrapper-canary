@@ -263,7 +263,7 @@ var H = n(122760),
     $ = n(881609),
     z = n(710969),
     X = n(577090),
-    q = n(792996);
+    q = n(146587);
 n(887947);
 let Q = new p.A("QuestActionCreators"),
     J = new Set([j.uF.QUEST_BAR, j.uF.QUEST_BAR_V2, j.uF.QUEST_BAR_MOBILE]);

@@ -34,7 +34,7 @@ var b = n(815280),
     O = n(598047),
     T = n(396583),
     R = n(568631),
-    D = n(792996),
+    D = n(146587),
     P = n(868102);
 let M = r.memo((e) => {
         let { endsAt: t, onCountdownEnd: n } = e,

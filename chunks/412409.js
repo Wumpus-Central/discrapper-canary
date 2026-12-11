@@ -1,4 +1,4 @@
-a.d(s, { default: () => em });
+a.d(s, { default: () => eN });
 var l = a(477900),
     t = a(582128),
     i = a(503698),
@@ -13,42 +13,43 @@ var l = a(477900),
     N = a(815021),
     A = a(350972),
     E = a(644235),
-    x = a(871162),
-    h = a(16371),
-    j = a(262560),
-    y = a(855986),
-    g = a(778712),
-    p = a(97808),
-    S = a(432005),
-    P = a(963852),
-    f = a(763754),
-    I = a(20851),
-    b = a(527212),
-    _ = a(915614),
-    L = a(290863),
+    x = a(143133),
+    h = a(871162),
+    j = a(16371),
+    y = a(262560),
+    g = a(855986),
+    p = a(778712),
+    S = a(97808),
+    P = a(432005),
+    f = a(963852),
+    I = a(763754),
+    b = a(20851),
+    _ = a(527212),
+    L = a(915614),
+    C = a(290863),
     T = a(652215),
-    C = a(236814),
-    B = a(996988),
-    k = a(464066),
-    M = a(792996),
+    B = a(236814),
+    k = a(996988),
+    M = a(464066),
+    O = a(146587),
     D = a(880068);
-let O = g._3.SIZE_80;
-function G(e) {
+let G = p._3.SIZE_80;
+function U(e) {
     let { user: s, displayNameStyles: a, appIconId: i } = e,
-        r = (0, b.Ay)(s.id, null),
-        n = (0, y.bG)([L.A], () => L.A.getStatus(s.id)),
+        r = (0, _.Ay)(s.id, null),
+        n = (0, g.bG)([C.A], () => C.A.getStatus(s.id)),
         c = s.globalName ?? s.username,
-        u = (0, C.gG)(i),
+        u = (0, B.gG)(i),
         o = t.useMemo(
             () =>
-                (0, S.rh)({
-                    ...(0, P.Ay)({ channelId: "1337", content: M.intl.string(k.default["U/irIt"]) }),
+                (0, P.rh)({
+                    ...(0, f.Ay)({ channelId: "1337", content: O.intl.string(M.default["U/irIt"]) }),
                     state: T.cmJ.SENT,
                     id: "0",
                 }),
             [],
         ),
-        m = t.useMemo(() => ({ ...(0, f.FT)(s, null), nick: c, displayNameStyles: a }), [s, c, a]);
+        m = t.useMemo(() => ({ ...(0, I.FT)(s, null), nick: c, displayNameStyles: a }), [s, c, a]);
     return (0, l.jsxs)("div", {
         className: D.VH,
         inert: !0,
@@ -56,11 +57,11 @@ function G(e) {
             (0, l.jsxs)("div", {
                 className: D.Kq,
                 children: [
-                    (0, l.jsx)(_.A, { user: s, displayProfile: r, themeType: B.d.POPOUT, className: D.vK }),
-                    (0, l.jsx)(p.eu, {
+                    (0, l.jsx)(L.A, { user: s, displayProfile: r, themeType: k.d.POPOUT, className: D.vK }),
+                    (0, l.jsx)(S.eu, {
                         className: D.my,
-                        src: s.getAvatarURL(void 0, (0, g.FT)(O)),
-                        size: O,
+                        src: s.getAvatarURL(void 0, (0, p.FT)(G)),
+                        size: G,
                         status: n,
                         "aria-hidden": !0,
                     }),
@@ -70,7 +71,7 @@ function G(e) {
                             tag: "div",
                             variant: "heading-xl/semibold",
                             color: "none",
-                            children: (0, l.jsx)(h.A, { userName: c, displayNameStyles: a, inProfile: !0 }),
+                            children: (0, l.jsx)(j.A, { userName: c, displayNameStyles: a, inProfile: !0 }),
                         }),
                     }),
                 ],
@@ -78,7 +79,7 @@ function G(e) {
             null != u && (0, l.jsx)("img", { className: D.Z2, src: u.iconSource, alt: "" }),
             (0, l.jsx)("div", {
                 className: D.W1,
-                children: (0, l.jsx)(I.A, {
+                children: (0, l.jsx)(b.A, {
                     author: m,
                     message: o,
                     isGroupStart: !0,
@@ -91,83 +92,84 @@ function G(e) {
     });
 }
 var H = a(455207),
-    U = a(508425),
-    Y = a(559949),
+    Y = a(508425),
+    w = a(559949),
     F = a(793574),
-    w = a(688810),
-    z = a(526162),
-    J = a(506988),
-    K = a(287809),
-    R = a(927578),
-    W = a(332560),
-    X = a(145359),
-    Z = a(739776),
-    Q = a(967535),
-    V = a(535229),
-    q = a(47671),
-    $ = a(471865),
-    ee = a(114862),
-    es = a(397504),
-    ea = a(773240),
-    el = a(211824),
-    et = a(385803);
-let ei = { fontId: Y.x.DEFAULT, effectId: U.z.SOLID, colors: [] };
-function er(e) {
-    return (0, X.N$)(e) === el.S9.SELECTABLE;
+    z = a(688810),
+    J = a(526162),
+    K = a(506988),
+    R = a(287809),
+    W = a(927578),
+    X = a(332560),
+    Q = a(145359),
+    V = a(739776),
+    Z = a(967535),
+    q = a(535229),
+    $ = a(47671),
+    ee = a(471865),
+    es = a(114862),
+    ea = a(397504),
+    el = a(773240),
+    et = a(211824),
+    ei = a(385803);
+let er = { fontId: w.x.DEFAULT, effectId: Y.z.SOLID, colors: [] };
+function en(e) {
+    return (0, Q.N$)(e) === et.S9.SELECTABLE;
 }
-var en = a(617605),
-    ed = a(218064);
-let ec = { overrideSettings: !0 },
-    eu = (0, E.FK)(et.eJ),
-    eo = (0, E.FK)({ ...et.eJ, angle: 127 });
-function em(e) {
-    let { transitionState: s, onClose: a, returnRef: i, sourceQuestContent: E, savingRef: g } = e,
+var ed = a(290782),
+    ec = a(617605),
+    eu = a(218064);
+let eo = { overrideSettings: !0 },
+    em = (0, E.FK)(ei.eJ),
+    ev = (0, E.FK)({ ...ei.eJ, angle: 127 });
+function eN(e) {
+    let { transitionState: s, onClose: a, returnRef: i, sourceQuestContent: E, savingRef: p } = e,
         {
-            user: p,
-            selection: S,
-            selectablePerks: P,
-            setPerkSelected: f,
-            isReentry: I,
-            isSaving: b,
-            previewDisplayNameStyles: _,
-            previewAppIconId: L,
+            user: S,
+            selection: P,
+            selectablePerks: f,
+            setPerkSelected: I,
+            isReentry: b,
+            isSaving: _,
+            previewDisplayNameStyles: L,
+            previewAppIconId: C,
             apply: T,
         } = (function (e) {
             let { sourceQuestContent: s, savingRef: a } = e,
-                l = (0, y.bG)([K.default], () => K.default.getCurrentUser()),
-                i = (0, y.bG)([z.A], () => z.A.getCurrentDesktopIcon()),
-                r = (0, y.bG)([Z.A], () => Z.A.hasAppliedPerk),
-                n = (0, y.bG)([Z.A], () => Z.A.previousPerkValues),
-                { analyticsLocations: d } = (0, w.Ay)(F.A.QUEST_HOME_PAGE),
-                c = er(el.vB.CLIENT_THEME),
-                u = er(el.vB.DISPLAY_NAME_STYLE),
-                o = er(el.vB.APP_ICON),
+                l = (0, g.bG)([R.default], () => R.default.getCurrentUser()),
+                i = (0, g.bG)([J.A], () => J.A.getCurrentDesktopIcon()),
+                r = (0, g.bG)([V.A], () => V.A.hasAppliedPerk),
+                n = (0, g.bG)([V.A], () => V.A.previousPerkValues),
+                { analyticsLocations: d } = (0, z.Ay)(F.A.QUEST_HOME_PAGE),
+                c = en(et.vB.CLIENT_THEME),
+                u = en(et.vB.DISPLAY_NAME_STYLE),
+                o = en(et.vB.APP_ICON),
                 m = t.useMemo(
-                    () => ({ [el.vB.CLIENT_THEME]: c, [el.vB.DISPLAY_NAME_STYLE]: u, [el.vB.APP_ICON]: o }),
+                    () => ({ [et.vB.CLIENT_THEME]: c, [et.vB.DISPLAY_NAME_STYLE]: u, [et.vB.APP_ICON]: o }),
                     [c, u, o],
                 ),
                 [v] = t.useState(r),
                 [N, E] = t.useState({}),
                 x = t.useMemo(() => ({ ...m, ...N }), [m, N]),
                 [h, j] = t.useState(!1),
-                g = t.useCallback((e, s) => {
+                y = t.useCallback((e, s) => {
                     E((a) => ({ ...a, [e]: s }));
                 }, []),
-                p = l?.displayNameStyles ?? ei,
-                S = R.Ay.canUsePremiumProfileCustomization(l),
-                P = t.useMemo(() => (S ? { ...p, fontId: el.vl } : { ...ei, fontId: el.vl }), [S, p]),
-                f = (0, Q.Jy)(l?.displayNameStyles)
-                    ? ((0, Q.Qv)({
+                p = l?.displayNameStyles ?? er,
+                S = W.Ay.canUsePremiumProfileCustomization(l),
+                P = t.useMemo(() => (S ? { ...p, fontId: et.vl } : { ...er, fontId: et.vl }), [S, p]),
+                f = (0, Z.Jy)(l?.displayNameStyles)
+                    ? ((0, Z.Qv)({
                           currentDisplayNameStyles: l?.displayNameStyles,
                           previousDisplayNameStyles: n.displayNameStyles,
                           canUsePremiumProfileCustomization: S,
-                      }) ?? ei)
+                      }) ?? er)
                     : p,
-                I = x[el.vB.DISPLAY_NAME_STYLE] ? P : f,
-                b = (0, Q.z9)(i) ? (n.appIconId ?? A.LW.DEFAULT) : i,
-                _ = x[el.vB.APP_ICON] ? A.aS.HEXAGON : b;
+                I = x[et.vB.DISPLAY_NAME_STYLE] ? P : f,
+                b = (0, Z.z9)(i) ? (n.appIconId ?? A.LW.DEFAULT) : i,
+                _ = x[et.vB.APP_ICON] ? A.aS.HEXAGON : b;
             t.useEffect(() => {
-                (0, W.TW)({ content: J.uF.AD_PERK_MODAL, sourceQuestContent: s });
+                (0, X.TW)({ content: K.uF.AD_PERK_MODAL, sourceQuestContent: s });
             }, [s]);
             let L = t.useCallback(async () => {
                 if (null == l || a.current) return null;
@@ -176,33 +178,33 @@ function em(e) {
                 try {
                     e = await (async function (e) {
                         let { selection: s, displayNameStyles: a, analyticsLocations: l } = e,
-                            t = z.A.getCurrentDesktopIcon(),
+                            t = J.A.getCurrentDesktopIcon(),
                             i = {
-                                [el.vB.CLIENT_THEME]: (0, Q.oB)(q.A.gradientPreset?.id),
-                                [el.vB.APP_ICON]: (0, Q.z9)(t),
-                                [el.vB.DISPLAY_NAME_STYLE]: (0, Q.Jy)(K.default.getCurrentUser()?.displayNameStyles),
+                                [et.vB.CLIENT_THEME]: (0, Z.oB)($.A.gradientPreset?.id),
+                                [et.vB.APP_ICON]: (0, Z.z9)(t),
+                                [et.vB.DISPLAY_NAME_STYLE]: (0, Z.Jy)(R.default.getCurrentUser()?.displayNameStyles),
                             },
-                            { previousPerkValues: r } = Z.A;
-                        ((0, es.P)(), (0, $.Lo)(t), (0, $.WT)());
-                        let n = Object.values(el.vB).filter((e) => s[e] && !i[e]),
-                            d = Object.values(el.vB).filter((e) => !s[e] && i[e]);
-                        if (n.length > 0 && !(await (0, $.Br)(n[0]))) return !1;
+                            { previousPerkValues: r } = V.A;
+                        ((0, ea.P)(), (0, ee.Lo)(t), (0, ee.WT)());
+                        let n = Object.values(et.vB).filter((e) => s[e] && !i[e]),
+                            d = Object.values(et.vB).filter((e) => !s[e] && i[e]);
+                        if (n.length > 0 && !(await (0, ee.Br)(n[0]))) return !1;
                         let c = {
-                                [el.vB.CLIENT_THEME]: () => (
-                                    (0, es.e)({ theme: et.eJ.theme, backgroundGradientPresetId: et.eJ.id }, l),
+                                [et.vB.CLIENT_THEME]: () => (
+                                    (0, ea.e)({ theme: ei.eJ.theme, backgroundGradientPresetId: ei.eJ.id }, l),
                                     Promise.resolve(!0)
                                 ),
-                                [el.vB.APP_ICON]: () => ((0, V.C)(A.aS.HEXAGON), Promise.resolve(!0)),
-                                [el.vB.DISPLAY_NAME_STYLE]: () => (0, ee.F)(a),
+                                [et.vB.APP_ICON]: () => ((0, q.C)(A.aS.HEXAGON), Promise.resolve(!0)),
+                                [et.vB.DISPLAY_NAME_STYLE]: () => (0, es.F)(a),
                             },
                             u = { previousPerkValues: r, analyticsLocations: l };
                         return (
                             await Promise.all([
                                 ...n.map(async (e) => {
                                     let s = await c[e]();
-                                    return (s && (0, $.VN)(e), s);
+                                    return (s && (0, ee.VN)(e), s);
                                 }),
-                                ...d.map((e) => (0, ea.ZG)(e, u)),
+                                ...d.map((e) => (0, el.ZG)(e, u)),
                             ])
                         ).every(Boolean);
                     })({ selection: x, displayNameStyles: P, analyticsLocations: d });
@@ -213,9 +215,9 @@ function em(e) {
                     (a.current = !1),
                     j(!1),
                     e &&
-                        (0, W.Cy)({
-                            perks: Object.values(el.vB).filter((e) => x[e]),
-                            content: J.uF.AD_PERK_MODAL,
+                        (0, X.Cy)({
+                            perks: Object.values(et.vB).filter((e) => x[e]),
+                            content: K.uF.AD_PERK_MODAL,
                             sourceQuestContent: s,
                         }),
                     e
@@ -225,81 +227,81 @@ function em(e) {
                 user: l,
                 selection: x,
                 selectablePerks: m,
-                setPerkSelected: g,
+                setPerkSelected: y,
                 isReentry: v,
                 isSaving: h,
                 previewDisplayNameStyles: I,
                 previewAppIconId: _,
                 apply: L,
             };
-        })({ sourceQuestContent: E, savingRef: g }),
-        B = t.useCallback(async () => {
+        })({ sourceQuestContent: E, savingRef: p }),
+        k = t.useCallback(async () => {
             let e = await T();
             if (null != e) {
-                if (!e) return void (0, n.P0)({ text: M.intl.string(M.t.F8FvUy), variant: "critical" });
+                if (!e) return void (0, n.P0)({ text: O.intl.string(O.t.F8FvUy), variant: "critical" });
                 (a(),
-                    Object.values(S).some(Boolean) &&
-                        (0, n.P0)({ text: M.intl.string(k.default.fX2UkH), variant: "success" }));
+                    Object.values(P).some(Boolean) &&
+                        (0, n.P0)({ text: O.intl.string(M.default.fX2UkH), variant: "success" }));
             }
-        }, [T, a, S]);
-    if (null == p) return null;
-    let D = M.intl.string(k.default.rZmLDm),
-        O = (0, C.gG)(A.aS.HEXAGON),
-        U = [
+        }, [T, a, P]);
+    if (null == S) return null;
+    let D = O.intl.string(M.default.rZmLDm),
+        G = (0, B.gG)(A.aS.HEXAGON),
+        Y = [
             {
-                perk: el.vB.CLIENT_THEME,
-                label: M.intl.string(k.default.TTUKuI),
-                icon: (0, l.jsx)("div", { className: en.aL, style: { backgroundImage: eu } }),
+                perk: et.vB.CLIENT_THEME,
+                label: O.intl.string(M.default.TTUKuI),
+                icon: (0, l.jsx)("div", { className: ec.aL, style: { backgroundImage: em } }),
             },
             {
-                perk: el.vB.DISPLAY_NAME_STYLE,
-                label: M.intl.string(M.t.NEzEws),
+                perk: et.vB.DISPLAY_NAME_STYLE,
+                label: O.intl.string((0, x.dU)(O.t.NEzEws, ed.default.ErNwOV)),
                 icon: (0, l.jsx)("div", {
-                    className: r()(en.aL, en.Xf),
+                    className: r()(ec.aL, ec.Xf),
                     children: (0, l.jsx)(d.E, {
                         variant: "body-md/normal",
                         color: "text-overlay-light",
-                        children: (0, l.jsx)(h.A, { userName: "Gg", displayNameStyles: el.AA }),
+                        children: (0, l.jsx)(j.A, { userName: "Gg", displayNameStyles: et.AA }),
                     }),
                 }),
             },
             {
-                perk: el.vB.APP_ICON,
-                label: M.intl.string(M.t.RPh2ou),
+                perk: et.vB.APP_ICON,
+                label: O.intl.string((0, x.dU)(O.t.RPh2ou, ed.default.aCQhih)),
                 icon:
-                    null != O
-                        ? (0, l.jsx)("img", { className: en.aL, src: O.iconSource, alt: "" })
-                        : (0, l.jsx)("div", { className: en.aL }),
+                    null != G
+                        ? (0, l.jsx)("img", { className: ec.aL, src: G.iconSource, alt: "" })
+                        : (0, l.jsx)("div", { className: ec.aL }),
             },
         ];
-    return (0, l.jsx)(x.l.Provider, {
-        value: ec,
+    return (0, l.jsx)(h.l.Provider, {
+        value: eo,
         children: (0, l.jsx)(c.d, {
             transitionState: s,
             onClose: a,
             returnRef: i,
             size: "lg",
-            dismissable: !b,
+            dismissable: !_,
             "aria-label": D,
             children: (0, l.jsxs)("div", {
-                className: en.zr,
+                className: ec.zr,
                 children: [
                     (0, l.jsxs)("div", {
-                        className: en.pz,
+                        className: ec.pz,
                         children: [
                             (0, l.jsx)("div", {
-                                className: en.vK,
+                                className: ec.vK,
                                 "aria-hidden": !0,
                                 children: (0, l.jsx)("img", {
-                                    className: en._e,
+                                    className: ec._e,
                                     src: "/assets/6b10b43fa13abe64.jpg",
                                     alt: "",
                                 }),
                             }),
                             (0, l.jsxs)("div", {
-                                className: en.wx,
+                                className: ec.wx,
                                 children: [
-                                    (0, l.jsx)("div", { children: (0, l.jsx)(j.A, {}) }),
+                                    (0, l.jsx)("div", { children: (0, l.jsx)(y.A, {}) }),
                                     (0, l.jsx)(u.D, {
                                         variant: "heading-lg/semibold",
                                         color: "text-strong",
@@ -310,22 +312,22 @@ function em(e) {
                             }),
                             (0, l.jsx)(o.c, { gap: 24 }),
                             (0, l.jsx)("div", {
-                                className: en.Ge,
-                                children: U.map((e) => {
+                                className: ec.Ge,
+                                children: Y.map((e) => {
                                     let { perk: s, label: a, icon: t } = e;
                                     return (0, l.jsxs)(
                                         "div",
                                         {
-                                            className: en.nM,
+                                            className: ec.nM,
                                             children: [
                                                 t,
                                                 (0, l.jsx)("div", {
-                                                    className: en.L6,
+                                                    className: ec.L6,
                                                     children: (0, l.jsx)(m.d, {
                                                         label: a,
-                                                        checked: S[s],
-                                                        disabled: b || !P[s],
-                                                        onChange: (e) => f(s, e),
+                                                        checked: P[s],
+                                                        disabled: _ || !f[s],
+                                                        onChange: (e) => I(s, e),
                                                     }),
                                                 }),
                                             ],
@@ -335,34 +337,34 @@ function em(e) {
                                 }),
                             }),
                             (0, l.jsx)("div", {
-                                className: en.qr,
+                                className: ec.qr,
                                 children: (0, l.jsx)(v.$, {
                                     variant: "primary",
                                     fullWidth: !0,
-                                    text: M.intl.string(I ? M.t["R3BPH+"] : M.t["1Qm822"]),
-                                    onClick: B,
-                                    loading: b,
-                                    disabled: b,
+                                    text: O.intl.string(b ? O.t["R3BPH+"] : O.t["1Qm822"]),
+                                    onClick: k,
+                                    loading: _,
+                                    disabled: _,
                                 }),
                             }),
                         ],
                     }),
                     (0, l.jsxs)("div", {
-                        className: en.EN,
+                        className: ec.EN,
                         children: [
-                            S[el.vB.CLIENT_THEME] &&
+                            P[et.vB.CLIENT_THEME] &&
                                 (0, l.jsx)("div", {
-                                    className: en.S6,
-                                    style: { backgroundImage: eo },
+                                    className: ec.S6,
+                                    style: { backgroundImage: ev },
                                     "aria-hidden": !0,
                                 }),
-                            (0, l.jsx)("div", { className: en.Px, "aria-hidden": !0 }),
-                            (0, l.jsx)("img", { className: en.wm, src: ed, alt: "" }),
+                            (0, l.jsx)("div", { className: ec.Px, "aria-hidden": !0 }),
+                            (0, l.jsx)("img", { className: ec.wm, src: eu, alt: "" }),
                             (0, l.jsx)("div", {
-                                className: en.b,
-                                children: (0, l.jsx)(N.J, { variant: "overlay-secondary", onClick: a, disabled: b }),
+                                className: ec.b,
+                                children: (0, l.jsx)(N.J, { variant: "overlay-secondary", onClick: a, disabled: _ }),
                             }),
-                            (0, l.jsx)(G, { user: p, displayNameStyles: _, appIconId: L }),
+                            (0, l.jsx)(U, { user: S, displayNameStyles: L, appIconId: C }),
                         ],
                     }),
                 ],

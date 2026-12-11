@@ -28,7 +28,7 @@ var i = n(477900),
     O = n(385803),
     P = n(211824),
     D = n(682901),
-    R = n(792996),
+    R = n(146587),
     L = n(510081);
 function G() {
     ((0, h.nf)(h.HP.CLIENT_THEMES), (0, v.default)());

@@ -1,6 +1,6 @@
 var l = a(166532),
     n = a(818348),
-    r = a(792996);
+    r = a(146587);
 let i = new Set([n.he.CARD, n.he.PAYMENT_REQUEST, n.he.PAYPAL]),
     s = new Set([
         n.he.IDEAL,

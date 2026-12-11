@@ -160,7 +160,7 @@ let B = new F(s.h, {
 var V = n(596344),
     H = n(994500),
     j = n(309010),
-    W = n(792996);
+    W = n(146587);
 function Y(e, t) {
     let n = R.A.getChannel(j.Ay.getChannelId());
     return (null == n || n.type !== f.rbe.DM || !!H.A.isFriend(n.getRecipientId() ?? "")) && e === t;

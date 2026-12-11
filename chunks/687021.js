@@ -11,7 +11,7 @@ var i = n(477900),
     p = n(71393),
     m = n(711014),
     g = n(403362),
-    f = n(792996),
+    f = n(146587),
     h = n(897023);
 function v(e) {
     let { guildId: l, globalOption: n, onChange: a, renderOptionSuffix: t } = e,

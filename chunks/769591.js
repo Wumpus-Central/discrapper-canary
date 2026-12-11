@@ -6,7 +6,7 @@ var n = e(665260),
     o = e(661191),
     u = e(652215),
     s = e(355097),
-    g = e(792996);
+    g = e(146587);
 let S = { ignoreMute: !1, ignoreUnreadSetting: !0, ignoreNotificationSetting: !1 };
 e.d(
     i,

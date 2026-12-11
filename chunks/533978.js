@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(554146),
-    a = t(621956),
+    a = t(554146),
+    r = t(621956),
     o = t(265872),
     c = t(442433),
     u = t(688810),
@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(421773),
     C = t(209932),
     x = t(458976),
-    p = t(123741),
-    f = t(258204),
+    f = t(123741),
+    p = t(258204),
     E = t(674168),
     I = t(406559),
     j = t(987933),
@@ -32,7 +32,7 @@ var i = t(477900),
     P = t(49999);
 t(980504);
 var L = t(376086),
-    G = t(792996),
+    G = t(146587),
     k = t(772998);
 t.d(
     n,
@@ -45,7 +45,7 @@ t.d(
                     Component: K,
                     play: Y,
                     events: { onMouseEnter: F, onMouseLeave: z },
-                } = (0, a.E)(),
+                } = (0, r.E)(),
                 X = n.getGuildId(),
                 { mute: q, suppress: J } = (0, b.A)(n),
                 Q = (0, s.bG)([O.Ay], () => O.Ay.isDeaf()),
@@ -53,27 +53,27 @@ t.d(
                 $ = (0, x.VE)({ isSoundboardButtonDisabled: W }),
                 [Z, ee] = (0, m.DP)($),
                 { analyticsLocations: en } = (0, u.Ay)(),
-                et = (0, f.t)(X) && !W,
+                et = (0, p.t)(X) && !W,
                 [ei, el] = l.useState(!0),
                 es = l.useCallback(() => el(!1), []),
-                { isHovered: er, setIsHovered: ea, onMouseEnter: eo, onMouseLeave: ec } = (0, g.A)(200, 300),
-                eu = l.useMemo(() => (er && (V === L.P.SOUNDBOARD || null == V)) || V === L.P.SOUNDBOARD, [er, V]),
+                { isHovered: ea, setIsHovered: er, onMouseEnter: eo, onMouseLeave: ec } = (0, g.A)(200, 300),
+                eu = l.useMemo(() => (ea && (V === L.P.SOUNDBOARD || null == V)) || V === L.P.SOUNDBOARD, [ea, V]),
                 ed = (0, s.bG)([C.A], () => C.A.getPremiumSounds().length),
                 eA = !W && ed > 0,
-                { placement: eh } = p.fe.useConfig(
+                { placement: eh } = f.fe.useConfig(
                     { location: "ActionBarSoundboardButton" },
                     { autoTrackExposure: !W },
                 ),
-                em = (0, p.oI)(eh, p.XQ.ACTION_BAR),
+                em = (0, f.oI)(eh, f.XQ.ACTION_BAR),
                 eg = eA && em && !eu,
-                [eC, ex] = (0, h.kn)(eg ? [r.M.DEFAULT_NITRO_SOUNDS_COACHMARK] : [], { bypassAutoDismiss: !0 }),
-                ep = eC === r.M.DEFAULT_NITRO_SOUNDS_COACHMARK,
-                [ef, eE] = l.useState(!1),
-                eI = (0, p.oI)(eh, p.XQ.QUICK_ACCESS_TAKEOVER),
+                [eC, ex] = (0, h.kn)(eg ? [a.M.DEFAULT_NITRO_SOUNDS_COACHMARK] : [], { bypassAutoDismiss: !0 }),
+                ef = eC === a.M.DEFAULT_NITRO_SOUNDS_COACHMARK,
+                [ep, eE] = l.useState(!1),
+                eI = (0, f.oI)(eh, f.XQ.QUICK_ACCESS_TAKEOVER),
                 ej = eA && eI && ei && eu,
-                [ev, eN] = (0, h.kn)(ej ? [r.M.DEFAULT_NITRO_SOUNDS_SUGGESTED_POPOVER] : [], { bypassAutoDismiss: !0 }),
-                e_ = ev === r.M.DEFAULT_NITRO_SOUNDS_SUGGESTED_POPOVER,
-                eT = ep || e_,
+                [ev, eN] = (0, h.kn)(ej ? [a.M.DEFAULT_NITRO_SOUNDS_SUGGESTED_POPOVER] : [], { bypassAutoDismiss: !0 }),
+                e_ = ev === a.M.DEFAULT_NITRO_SOUNDS_SUGGESTED_POPOVER,
+                eT = ef || e_,
                 eS = l.useCallback(
                     (e) =>
                         (0, i.jsxs)("span", {
@@ -129,7 +129,7 @@ t.d(
             }
             function eG() {
                 ((0, d.XJ)(H, d.OP.SOUNDBOARD),
-                    ep && ex(P.i.USER_DISMISS),
+                    ef && ex(P.i.USER_DISMISS),
                     eP(),
                     V === L.P.SOUNDBOARD ? (B?.(void 0), ec()) : eR());
             }
@@ -167,7 +167,7 @@ t.d(
                             align: "center",
                             spacing: 16,
                             onRequestClose: () => {
-                                (eP(), ea(!1), B?.(void 0));
+                                (eP(), er(!1), B?.(void 0));
                             },
                             renderPopout: (e) => {
                                 let { closePopout: t } = e;
@@ -193,11 +193,11 @@ t.d(
                                                         channel: n,
                                                         onClose: t,
                                                         gridNotice:
-                                                            Z === r.M.CUSTOM_CALL_SOUNDS_PICKER_UPSELL &&
+                                                            Z === a.M.CUSTOM_CALL_SOUNDS_PICKER_UPSELL &&
                                                             (0, i.jsx)(E.m, { onClose: t, markAsDismissed: ee }),
                                                         analyticsSource: "action bar button",
                                                         showEchoes: eb,
-                                                        opensAtNitroSoundsSection: ef,
+                                                        opensAtNitroSoundsSection: ep,
                                                         canShowNitroSoundsCarousel: !0,
                                                     }),
                                           }),
@@ -217,18 +217,18 @@ t.d(
                                     onMouseEnter: (e) => {
                                         F();
                                         let n = "focus" === e.type,
-                                            t = !ep;
+                                            t = !ef;
                                         !n && t && eo();
                                     },
                                     onMouseLeave: () => {
                                         null == V && (ec(), z());
                                     },
-                                    isActive: er || V === L.P.SOUNDBOARD,
-                                    color: er || V === L.P.SOUNDBOARD ? "primaryDark" : void 0,
+                                    isActive: ea || V === L.P.SOUNDBOARD,
+                                    color: ea || V === L.P.SOUNDBOARD ? "primaryDark" : void 0,
                                 }),
                         }),
                         !eu && null != X && eb ? (0, i.jsx)(y.A, { guildId: X, channelId: n.id }) : null,
-                        ep &&
+                        ef &&
                             (0, i.jsx)(I.A, {
                                 markAsDismissed: function (e) {
                                     (e === P.i.TAKE_ACTION && (0, S.Ru)(), ex(e));

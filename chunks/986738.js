@@ -2,23 +2,25 @@ var i = t(477900);
 t(582128);
 var l = t(646514),
     s = t(192308),
-    r = t(81466),
-    a = t(823508),
-    o = t(47868),
-    c = t(792996);
+    a = t(81466),
+    r = t(143133),
+    o = t(823508),
+    c = t(47868),
+    u = t(146587),
+    d = t(290782);
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { className: n, guildId: u } = e,
-                d = (0, a.A)();
-            return (0, i.jsx)(o.A, {
+            let { className: n, guildId: A } = e,
+                h = (0, o.A)();
+            return (0, i.jsx)(c.A, {
                 className: n,
-                icon: (0, i.jsx)(r.CalendarIcon, { size: "custom", color: "currentColor", height: 20, width: 20 }),
+                icon: (0, i.jsx)(a.CalendarIcon, { size: "custom", color: "currentColor", height: 20, width: 20 }),
                 color: l.A.unsafe_rawColors.BRAND_500.css,
-                title: c.intl.string(c.t["60lJ0C"]),
-                description: c.intl.string(c.t["EYn7/y"]),
+                title: u.intl.string((0, r.dU)(u.t["60lJ0C"], d.default["w8/rnq"])),
+                description: u.intl.string(u.t["EYn7/y"]),
                 onClick: function () {
                     (0, s.mM)(async () => {
                         let { default: e } = await Promise.all([
@@ -52,8 +54,8 @@ t.d(
                             t.e(454450),
                             t.e(664743),
                         ]).then(t.bind(t, 688218));
-                        return (n) => (0, i.jsx)(e, { ...n, guildId: u });
-                    }, d);
+                        return (n) => (0, i.jsx)(e, { ...n, guildId: A });
+                    }, h);
                 },
             });
         },

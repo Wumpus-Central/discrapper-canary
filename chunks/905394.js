@@ -1,4 +1,4 @@
-n.d(t, { e: () => N, A: () => I });
+n.d(t, { e: () => y, A: () => S });
 var l = n(477900),
     s = n(582128),
     a = n(503698),
@@ -28,31 +28,33 @@ let x = {
                 }));
     },
 };
-var A = n(46054),
-    E = n(453771),
-    j = n(792996),
-    _ = n(745268);
-function v(e) {
+var A = n(143133),
+    E = n(46054),
+    j = n(453771),
+    _ = n(146587),
+    v = n(290782),
+    N = n(745268);
+function I(e) {
     let { filename: t } = e,
-        s = (0, E.GD)(t),
+        s = (0, j.GD)(t),
         a = n(165025)(`./icon-file-${s}.svg`);
     return (0, l.jsx)("img", {
-        className: _.Kk,
+        className: N.Kk,
         src: a,
-        alt: j.intl.formatToPlainString(j.t.g6KdFv, { fileType: s }),
+        alt: _.intl.formatToPlainString(_.t.g6KdFv, { fileType: s }),
         title: s,
     });
 }
-function N(e) {
+function y(e) {
     let { channelId: t, file: n } = e,
         a = (0, c.bG)([C.A], () => C.A.getMessageForFile(n.id)?.content),
         i = s.useMemo(() => {
             let e = n.items;
             return null == e
-                ? j.intl.string(j.t.jfKTes)
+                ? _.intl.string(_.t.jfKTes)
                 : 1 === e.length && null != e[0].filename
                   ? e[0].filename
-                  : j.intl.formatToPlainString(j.t.D0noUt, { count: e.length });
+                  : _.intl.formatToPlainString(_.t.D0noUt, { count: e.length });
         }, [n.items]),
         r = s.useCallback(() => {
             x.cancel(t, n);
@@ -61,38 +63,38 @@ function N(e) {
         p = !h && n.currentSize > 0,
         f =
             !0 === n.isPreparing && null != n.preparedTotal && n.preparedTotal > 1
-                ? j.intl.formatToPlainString(j.t.V9LZxW, { prepared: n.preparedCount ?? 0, total: n.preparedTotal })
-                : j.intl.string(j.t.jfKTes),
-        g = s.useMemo(() => (null == a || "" === a.trim() ? null : A.A.parse(a)), [a]);
+                ? _.intl.formatToPlainString(_.t.V9LZxW, { prepared: n.preparedCount ?? 0, total: n.preparedTotal })
+                : _.intl.string(_.t.jfKTes),
+        g = s.useMemo(() => (null == a || "" === a.trim() ? null : E.A.parse(a)), [a]);
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            null != g && (0, l.jsx)("div", { className: _.Qs, children: g }),
+            null != g && (0, l.jsx)("div", { className: N.Qs, children: g }),
             (0, l.jsx)("div", {
-                className: _.Ig,
+                className: N.Ig,
                 children: (0, l.jsxs)("div", {
-                    className: _.NJ,
+                    className: N.NJ,
                     children: [
-                        (0, l.jsx)(v, { filename: i }),
+                        (0, l.jsx)(I, { filename: i }),
                         (0, l.jsxs)("div", {
-                            className: _.Jg,
+                            className: N.Jg,
                             children: [
                                 (0, l.jsxs)("div", {
-                                    className: _.tP,
+                                    className: N.tP,
                                     children: [
-                                        (0, l.jsx)("div", { className: _.iW, children: i }),
+                                        (0, l.jsx)("div", { className: N.iW, children: i }),
                                         p
                                             ? (0, l.jsx)("div", {
-                                                  className: _.Ej,
+                                                  className: N.Ej,
                                                   children: `\u{2014} ${o().filesize(n.currentSize)}`,
                                               })
                                             : null,
                                     ],
                                 }),
                                 (0, l.jsx)("div", {
-                                    className: _.L$,
+                                    className: N.L$,
                                     children:
                                         !0 === n.preparationFailed
-                                            ? j.intl.string(j.t.B3vFdU)
+                                            ? _.intl.string((0, A.dU)(_.t.B3vFdU, v.default.srWQky))
                                             : h
                                               ? f
                                               : (0, l.jsx)(u.z, { value: n.progress, "aria-label": i }),
@@ -103,11 +105,11 @@ function N(e) {
                             ? null
                             : (0, l.jsx)(d.D, {
                                   onClick: r,
-                                  "aria-label": j.intl.string(!0 === n.preparationFailed ? j.t.oyYWHE : j.t["ETE/oC"]),
+                                  "aria-label": _.intl.string(!0 === n.preparationFailed ? _.t.oyYWHE : _.t["ETE/oC"]),
                                   children: (0, l.jsx)(m.XSmallIcon, {
                                       size: "md",
                                       color: "currentColor",
-                                      className: _.x7,
+                                      className: N.x7,
                                   }),
                               }),
                     ],
@@ -116,22 +118,22 @@ function N(e) {
         ],
     });
 }
-let I = function (e) {
+let S = function (e) {
     let { className: t, url: n, fileName: s, fileSize: a, onClick: r, onContextMenu: c, renderAdjacentContent: u } = e;
     return (0, l.jsxs)("div", {
-        className: i()(_.Ig, t),
+        className: i()(N.Ig, t),
         children: [
             (0, l.jsxs)("div", {
-                className: _.NJ,
+                className: N.NJ,
                 children: [
-                    (0, l.jsx)(v, { filename: s }),
+                    (0, l.jsx)(I, { filename: s }),
                     (0, l.jsxs)("div", {
-                        className: _.Jg,
+                        className: N.Jg,
                         children: [
                             (0, l.jsx)("div", {
-                                className: _.RT,
+                                className: N.RT,
                                 children: (0, l.jsx)(h.Anchor, {
-                                    className: _.AD,
+                                    className: N.AD,
                                     href: n,
                                     onClick: r,
                                     onContextMenu: c,

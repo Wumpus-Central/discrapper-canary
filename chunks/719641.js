@@ -24,7 +24,7 @@ var i = n(333007),
     f = n(734057),
     h = n(994500),
     I = n(287809),
-    p = n(792996);
+    p = n(146587);
 let m = {
     binds: ["mod+t"],
     comboKeysBindGlobal: !0,

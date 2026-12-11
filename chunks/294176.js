@@ -30,7 +30,7 @@ function d(e) {
 var c = n(528767),
     u = n(191601),
     _ = n(148052),
-    E = n(792996);
+    E = n(146587);
 let A = /^(DESKTOP|LAPTOP)-[A-Z0-9]{7}$/i,
     f = { ios: "ios", android: "android", macos: "mac", windows: "windows", linux: "linux" };
 async function h() {

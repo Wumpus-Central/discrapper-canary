@@ -31,7 +31,7 @@ var m = n(633075),
     R = n(46653),
     _ = n(384377),
     w = n(518477),
-    W = n(792996),
+    W = n(146587),
     S = n(347727);
 function G(e) {
     let { widget: t, className: n, buttonRef: l, additionalMenuItems: r } = e,

@@ -1,100 +1,102 @@
 var n = a(477900),
     i = a(582128),
     l = a(404938),
-    o = a(123292),
-    d = a(771871),
-    r = a(747016),
-    m = a(129230),
-    s = a(286980),
-    c = a(792205),
-    u = a(652215),
-    N = a(792996);
+    d = a(123292),
+    o = a(771871),
+    r = a(143133),
+    m = a(747016),
+    s = a(129230),
+    c = a(286980),
+    u = a(792205),
+    N = a(652215),
+    p = a(146587),
+    v = a(290782);
 a.d(
     t,
     {},
     {
         default: function (e) {
             let t,
-                { device: a, hardwareId: v, certifiedDeviceMetadata: p, onClose: y, transitionState: _ } = e,
-                [f, T] = i.useState(c.f[a.type]),
-                D = null != p ? "New Audio Device Detected - Certified" : "New Audio Device Detected - Not Certified",
+                { device: a, hardwareId: f, certifiedDeviceMetadata: y, onClose: _, transitionState: T } = e,
+                [U, D] = i.useState(u.f[a.type]),
+                A = null != y ? "New Audio Device Detected - Certified" : "New Audio Device Detected - Not Certified",
                 {
-                    handleSwitch: U,
-                    handleDontSwitch: A,
-                    handleIgnore: h,
-                } = (0, s.t_)({
+                    handleSwitch: h,
+                    handleDontSwitch: k,
+                    handleIgnore: w,
+                } = (0, c.t_)({
                     device: a,
                     switchDeviceLocation: "New Audio Device Detected Modal",
                     onMount: () =>
-                        m.default.track(u.HAw.OPEN_MODAL, {
-                            type: D,
-                            device_name: (0, s.eq)(a, p),
-                            device_hardware_id: (0, r.A)(v),
+                        s.default.track(N.HAw.OPEN_MODAL, {
+                            type: A,
+                            device_name: (0, c.eq)(a, y),
+                            device_hardware_id: (0, m.A)(f),
                         }),
                     onIgnore: () =>
-                        m.default.track(u.HAw.MODAL_DISMISSED, {
-                            type: D,
+                        s.default.track(N.HAw.MODAL_DISMISSED, {
+                            type: A,
                             location_object: a.displayName,
-                            device_hardware_id: (0, r.A)(v),
+                            device_hardware_id: (0, m.A)(f),
                             dismiss_type: "permanent",
                         }),
                 }),
-                k = null != p ? N.intl.string(N.t.kiqvHd) : N.intl.string(N.t.AbnGI5);
+                P = null != y ? p.intl.string(p.t.kiqvHd) : p.intl.string(p.t.AbnGI5);
             switch (a.type) {
-                case c.E.INPUT:
+                case u.E.INPUT:
                     t =
-                        null != p
-                            ? N.intl.format(N.t.NqNqy2, { vendorName: p.vendor.name, modelName: p.model.name })
-                            : N.intl.format(N.t.stSaRi, { name: a.displayName });
+                        null != y
+                            ? p.intl.format(p.t.NqNqy2, { vendorName: y.vendor.name, modelName: y.model.name })
+                            : p.intl.format(p.t.stSaRi, { name: a.displayName });
                     break;
-                case c.E.OUTPUT:
+                case u.E.OUTPUT:
                     t =
-                        null != p
-                            ? N.intl.format(N.t.uPgqIA, { vendorName: p.vendor.name, modelName: p.model.name })
-                            : N.intl.format(N.t.jyhYp1, { name: a.displayName });
+                        null != y
+                            ? p.intl.format(p.t.uPgqIA, { vendorName: y.vendor.name, modelName: y.model.name })
+                            : p.intl.format(p.t.jyhYp1, { name: a.displayName });
                     break;
-                case c.E.INPUT_AND_OUTPUT:
+                case u.E.INPUT_AND_OUTPUT:
                     t =
-                        null != p
-                            ? N.intl.format(N.t["4Xyzxy"], { vendorName: p.vendor.name, modelName: p.model.name })
-                            : N.intl.format(N.t.Z7XQcr, { name: a.displayName });
+                        null != y
+                            ? p.intl.format(p.t["4Xyzxy"], { vendorName: y.vendor.name, modelName: y.model.name })
+                            : p.intl.format(p.t.Z7XQcr, { name: a.displayName });
             }
             return (0, n.jsx)(l.a, {
-                title: k,
+                title: P,
                 subtitle: t,
                 actions: [
                     {
-                        text: N.intl.string(N.t.vPBgq7),
+                        text: p.intl.string(p.t.vPBgq7),
                         variant: "secondary",
                         onClick: () => {
-                            (A(), y());
+                            (k(), _());
                         },
                     },
                     {
-                        text: N.intl.string(N.t.ydkoDT),
+                        text: p.intl.string(p.t.ydkoDT),
                         variant: "primary",
                         onClick: () => {
-                            (U(f), y());
+                            (h(U), _());
                         },
                     },
                 ],
-                actionBarInput: (0, n.jsx)(o.Q, {
-                    text: N.intl.format(N.t.cwS3E6, { device: a.displayName }),
+                actionBarInput: (0, n.jsx)(d.Q, {
+                    text: p.intl.format(p.t.cwS3E6, { device: a.displayName }),
                     onClick: () => {
-                        (h(), y());
+                        (w(), _());
                     },
                 }),
-                onClose: y,
-                transitionState: _,
+                onClose: _,
+                transitionState: T,
                 children:
-                    a.type === c.E.INPUT_AND_OUTPUT &&
-                    (0, n.jsx)(d.z, {
-                        value: f,
-                        onChange: T,
+                    a.type === u.E.INPUT_AND_OUTPUT &&
+                    (0, n.jsx)(o.z, {
+                        value: U,
+                        onChange: D,
                         options: [
-                            { name: N.intl.string(N.t.vhxqwT), value: c.f.INPUT_AND_OUTPUT },
-                            { name: N.intl.string(N.t["Kqs9+J"]), value: c.f.INPUT },
-                            { name: N.intl.string(N.t.GGlM3e), value: c.f.OUTPUT },
+                            { name: p.intl.string(p.t.vhxqwT), value: u.f.INPUT_AND_OUTPUT },
+                            { name: p.intl.string((0, r.dU)(p.t["Kqs9+J"], v.default.QEdfps)), value: u.f.INPUT },
+                            { name: p.intl.string((0, r.dU)(p.t.GGlM3e, v.default["N3MRN+"])), value: u.f.OUTPUT },
                         ],
                     }),
             });

@@ -15,52 +15,52 @@ var s = n(477900),
     f = n(79545),
     g = n(662940),
     A = n(535618),
-    v = n(792996),
-    j = n(853978);
+    j = n(146587),
+    I = n(853978);
 n.d(
     t,
     {},
     {
         Q: function (e) {
             let { quest: t, isHovering: n = !1, content: l } = e,
-                I = (0, f.Pd)(t),
-                N = (0, a.bG)([h.A], () => I === f.UA.UNENROLLED && null != h.A.questEnrollmentBlockedUntil, [I]),
+                v = (0, f.Pd)(t),
+                N = (0, a.bG)([h.A], () => v === f.UA.UNENROLLED && null != h.A.questEnrollmentBlockedUntil, [v]),
                 S = (0, C.fc)(t),
                 p = (0, C.I3)(t),
-                O = i.useMemo(() => (0, g.Dd)(t.config, I, N), [t.config, I, N]),
-                y = i.useMemo(() => (0, g.CK)(I, S, p, N), [I, S, p, N]),
-                T = (0, A.A)(t, null == l),
-                q = null != l ? l.leadingText : (T ?? O),
+                O = i.useMemo(() => (0, g.Dd)(t.config, v, N), [t.config, v, N]),
+                y = i.useMemo(() => (0, g.CK)(v, S, p, N), [v, S, p, N]),
+                q = (0, A.A)(t, null == l),
+                T = null != l ? l.leadingText : (q ?? O),
                 w = null == l || l.showTask ? y : null;
-            return null != l && null == q && null == w
+            return null != l && null == T && null == w
                 ? null
                 : (0, s.jsxs)("div", {
-                      className: r()(j.fC, { [j.R]: n }),
+                      className: r()(I.fC, { [I.R]: n }),
                       children: [
                           (0, s.jsxs)("div", {
-                              className: j.qS,
+                              className: I.qS,
                               children: [
-                                  null != q &&
+                                  null != T &&
                                       (0, s.jsx)(E.E, {
                                           variant: "body-xs/semibold",
-                                          className: j.SJ,
+                                          className: I.SJ,
                                           color: "text-overlay-light",
-                                          children: q,
+                                          children: T,
                                       }),
-                                  null != q &&
+                                  null != T &&
                                       null != w &&
                                       (0, s.jsx)(E.E, {
                                           variant: "body-xs/semibold",
                                           color: "text-overlay-light",
-                                          className: j.If,
+                                          className: I.If,
                                           children: "\u2022",
                                       }),
                                   null != w &&
                                       (0, s.jsxs)("span", {
-                                          className: j.BA,
+                                          className: I.BA,
                                           children: [
                                               (function (e, t) {
-                                                  let n = { size: "xxs", className: j.rF, color: "currentColor" };
+                                                  let n = { size: "xxs", className: I.rF, color: "currentColor" };
                                                   if (t) return (0, s.jsx)(o.HourglassIcon, { ...n });
                                                   switch ((0, g.pv)(e)) {
                                                       case g.UK.PLAY:
@@ -88,11 +88,11 @@ n.d(
                           t.preview &&
                               null == l &&
                               (0, s.jsx)("div", {
-                                  className: r()(j.qS, j.WZ),
+                                  className: r()(I.qS, I.WZ),
                                   children: (0, s.jsx)(E.E, {
                                       variant: "body-xs/semibold",
                                       color: "currentColor",
-                                      children: v.intl.string(v.t.SKNnqq),
+                                      children: j.intl.string(j.t.SKNnqq),
                                   }),
                               }),
                       ],

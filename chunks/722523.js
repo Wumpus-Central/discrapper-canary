@@ -10,7 +10,7 @@ var l = n(503698),
     o = n(224331),
     p = n(568065),
     x = n(912510),
-    h = n(792996),
+    h = n(146587),
     j = n(191137);
 function k(t) {
     let { className: i, guildId: n, powerup: l, onClick: a } = t,

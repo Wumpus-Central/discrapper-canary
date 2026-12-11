@@ -20,7 +20,7 @@ var s = i(477900),
     p = i.n(N),
     y = i(914410),
     b = i(705440),
-    M = i(792996),
+    M = i(146587),
     w = i(304958);
 function I(e) {
     let { progress: t, currentTier: i, newTier: r, className: l } = e,

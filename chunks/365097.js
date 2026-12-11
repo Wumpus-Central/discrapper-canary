@@ -1,9 +1,9 @@
-(n.d(e, { default: () => to }), n(321073));
-var i,
-    l = n(477900),
+(n.d(e, { default: () => td }), n(321073));
+var l,
+    i = n(477900),
     s = n(582128),
-    r = n(32880),
-    a = n(673705),
+    a = n(32880),
+    r = n(673705),
     o = n(157559),
     c = n(574332),
     d = n(49229),
@@ -18,16 +18,16 @@ var i,
     C = n(53505),
     j = n(4274),
     N = n(723702),
-    v = n(834730),
-    S = n(975571),
-    f = n(652215),
-    y = n(792996);
+    f = n(834730),
+    v = n(975571),
+    S = n(652215),
+    y = n(146587);
 function A() {
-    let t = S.A.getArticleURL(f.MVz.GUILD_GETTING_STARTED);
-    return (0, l.jsxs)(l.Fragment, {
+    let t = v.A.getArticleURL(S.MVz.GUILD_GETTING_STARTED);
+    return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, l.jsx)(v.E, { variant: "body-md/normal", children: y.intl.string(y.t.crKvu5) }),
-            (0, l.jsx)(v.E, {
+            (0, i.jsx)(f.E, { variant: "body-md/normal", children: y.intl.string(y.t.crKvu5) }),
+            (0, i.jsx)(f.E, {
                 variant: "body-sm/normal",
                 color: "text-subtle",
                 style: { marginTop: 8 },
@@ -68,43 +68,43 @@ function k() {
             },
             [e],
         );
-    return (0, l.jsxs)(O.B, {
+    return (0, i.jsxs)(O.B, {
         gap: 20,
         children: [
-            (0, l.jsxs)("div", {
+            (0, i.jsxs)("div", {
                 children: [
-                    (0, l.jsx)(P.D, { variant: "heading-sm/semibold", children: y.intl.string(y.t.Ksh3ik) }),
-                    (0, l.jsx)(v.E, {
+                    (0, i.jsx)(P.D, { variant: "heading-sm/semibold", children: y.intl.string(y.t.Ksh3ik) }),
+                    (0, i.jsx)(f.E, {
                         variant: "body-sm/normal",
                         color: "text-subtle",
                         children: y.intl.string(y.t["mz+/o+"]),
                     }),
-                    (0, l.jsx)(R.Ay, {
+                    (0, i.jsx)(R.Ay, {
                         type: R.v0.SETTINGS,
-                        children: (0, l.jsx)(O.B, {
+                        children: (0, i.jsx)(O.B, {
                             direction: "horizontal",
                             wrap: !0,
                             gap: 8,
                             style: { marginTop: 12 },
-                            children: (0, l.jsx)(R.t6, { systemSelectorFirst: !1 }),
+                            children: (0, i.jsx)(R.t6, { systemSelectorFirst: !1 }),
                         }),
                     }),
                 ],
             }),
-            (0, l.jsxs)("div", {
+            (0, i.jsxs)("div", {
                 children: [
-                    (0, l.jsx)(P.D, { variant: "heading-sm/semibold", children: y.intl.string(y.t["C/5V0A"]) }),
-                    (0, l.jsx)(v.E, {
+                    (0, i.jsx)(P.D, { variant: "heading-sm/semibold", children: y.intl.string(y.t["C/5V0A"]) }),
+                    (0, i.jsx)(f.E, {
                         variant: "body-sm/normal",
                         color: "text-subtle",
                         children: y.intl.string(y.t.sBENmo),
                     }),
-                    (0, l.jsx)(O.B, {
+                    (0, i.jsx)(O.B, {
                         direction: "horizontal",
                         gap: 8,
                         style: { marginTop: 12 },
                         children: e.map((e) =>
-                            (0, l.jsx)(
+                            (0, i.jsx)(
                                 "button",
                                 {
                                     className: w.mj,
@@ -130,52 +130,54 @@ var I = n(855986),
     U = n(452027),
     F = n(95477),
     M = n(103557),
-    B = n(468450),
-    G = n(290386),
-    W = n(486020),
-    X = n(339984);
-function V(t) {
-    let { pendingGlobalName: e, onGlobalNameChange: n, pendingBio: i, onBioChange: r } = t,
-        a = (0, I.bG)([x.default], () => x.default.getCurrentUser()),
-        o = null != a ? W.Ay.getUserAvatarURL(a, !0, 80) : void 0,
-        c = (0, G.U)({ location: "onboarding_profile_slide" }),
+    B = n(143133),
+    z = n(468450),
+    W = n(290386),
+    G = n(486020),
+    X = n(339984),
+    V = n(290782);
+function J(t) {
+    let { pendingGlobalName: e, onGlobalNameChange: n, pendingBio: l, onBioChange: a } = t,
+        r = (0, I.bG)([x.default], () => x.default.getCurrentUser()),
+        o = null != r ? G.Ay.getUserAvatarURL(r, !0, 80) : void 0,
+        c = (0, W.U)({ location: "onboarding_profile_slide" }),
         d = s.useCallback(() => {
-            (0, B.XD)({ uploadType: X.HL.AVATAR });
+            (0, z.XD)({ uploadType: X.HL.AVATAR });
         }, []);
-    return (0, l.jsxs)("div", {
+    return (0, i.jsxs)("div", {
         className: w.eE,
         children: [
-            (0, l.jsx)("div", {
+            (0, i.jsx)("div", {
                 className: w.Zk,
-                children: (0, l.jsx)(K.vN, {
-                    children: (0, l.jsxs)(_.D, {
+                children: (0, i.jsx)(K.vN, {
+                    children: (0, i.jsxs)(_.D, {
                         className: w.nz,
                         onClick: d,
                         role: "button",
                         "aria-label": y.intl.string(y.t["70lEQe"]),
                         children: [
                             null != o
-                                ? (0, l.jsx)("img", { src: o, alt: "", className: w.uV })
-                                : (0, l.jsx)("div", {
+                                ? (0, i.jsx)("img", { src: o, alt: "", className: w.uV })
+                                : (0, i.jsx)("div", {
                                       className: w.GT,
-                                      children: (0, l.jsx)(L.CameraIcon, { size: "md", color: "currentColor" }),
+                                      children: (0, i.jsx)(L.CameraIcon, { size: "md", color: "currentColor" }),
                                   }),
-                            (0, l.jsx)("div", {
+                            (0, i.jsx)("div", {
                                 className: w.Nd,
-                                children: (0, l.jsx)(L.CameraIcon, { size: "sm", color: "currentColor" }),
+                                children: (0, i.jsx)(L.CameraIcon, { size: "sm", color: "currentColor" }),
                             }),
                         ],
                     }),
                 }),
             }),
-            (0, l.jsx)(U.D, {
-                label: y.intl.string(y.t["9AjdkD"]),
-                children: (0, l.jsx)(F.k, { value: e, onChange: n, placeholder: a?.username, maxLength: 32 }),
+            (0, i.jsx)(U.D, {
+                label: y.intl.string((0, B.dU)(y.t["9AjdkD"], V.default.rbfW2g)),
+                children: (0, i.jsx)(F.k, { value: e, onChange: n, placeholder: r?.username, maxLength: 32 }),
             }),
-            (0, l.jsx)(M.f, {
+            (0, i.jsx)(M.f, {
                 label: y.intl.string(y.t["61W33d"]),
-                value: i,
-                onChange: r,
+                value: l,
+                onChange: a,
                 maxLength: c,
                 showCharacterCount: !0,
                 rows: 3,
@@ -183,144 +185,144 @@ function V(t) {
         ],
     });
 }
-var z = n(998445),
-    J = n(836480),
-    q = n(283973),
-    Z = n(664121),
-    Y =
-        (((i = {}).WELCOME = "welcome"),
-        (i.APPEARANCE = "appearance"),
-        (i.DOWNLOAD_DESKTOP = "download-desktop"),
-        (i.PROFILE = "profile"),
-        (i.NEXT_STEPS = "next-steps"),
-        (i.JOIN_SERVER = "join-server"),
-        (i.ADD_FRIEND = "add-friend"),
-        i),
-    Q = n(906471);
-function H(t) {
-    let { icon: e, title: n, description: i, onClick: s } = t;
-    return (0, l.jsx)(K.vN, {
-        children: (0, l.jsxs)("button", {
+var q = n(998445),
+    Z = n(836480),
+    Y = n(283973),
+    Q = n(664121),
+    H =
+        (((l = {}).WELCOME = "welcome"),
+        (l.APPEARANCE = "appearance"),
+        (l.DOWNLOAD_DESKTOP = "download-desktop"),
+        (l.PROFILE = "profile"),
+        (l.NEXT_STEPS = "next-steps"),
+        (l.JOIN_SERVER = "join-server"),
+        (l.ADD_FRIEND = "add-friend"),
+        l),
+    $ = n(906471);
+function tt(t) {
+    let { icon: e, title: n, description: l, onClick: s } = t;
+    return (0, i.jsx)(K.vN, {
+        children: (0, i.jsxs)("button", {
             className: w.we,
             onClick: s,
             children: [
-                (0, l.jsx)("div", { className: w.XM, children: (0, l.jsx)(e, { size: "md", color: "currentColor" }) }),
-                (0, l.jsxs)("div", {
+                (0, i.jsx)("div", { className: w.XM, children: (0, i.jsx)(e, { size: "md", color: "currentColor" }) }),
+                (0, i.jsxs)("div", {
                     className: w.ht,
                     children: [
-                        (0, l.jsx)(v.E, { variant: "body-md/semibold", children: n }),
-                        (0, l.jsx)(v.E, { variant: "body-sm/normal", color: "text-subtle", children: i }),
+                        (0, i.jsx)(f.E, { variant: "body-md/semibold", children: n }),
+                        (0, i.jsx)(f.E, { variant: "body-sm/normal", color: "text-subtle", children: l }),
                     ],
                 }),
-                (0, l.jsx)("img", { className: w.$O, alt: "", src: Q }),
+                (0, i.jsx)("img", { className: w.$O, alt: "", src: $ }),
             ],
         }),
     });
 }
-function $(t) {
-    let { onSelectOption: e, onExplore: n, onCreateServer: i } = t;
-    return (0, l.jsxs)(l.Fragment, {
+function te(t) {
+    let { onSelectOption: e, onExplore: n, onCreateServer: l } = t;
+    return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, l.jsx)(H, {
-                icon: z.GlobeEarthIcon,
-                title: y.intl.string(y.t.riOUtB),
+            (0, i.jsx)(tt, {
+                icon: q.GlobeEarthIcon,
+                title: y.intl.string((0, B.dU)(y.t.riOUtB, V.default.ozrn9F)),
                 description: y.intl.string(y.t["5u0zvP"]),
-                onClick: () => e(Y.JOIN_SERVER),
+                onClick: () => e(H.JOIN_SERVER),
             }),
-            (0, l.jsx)(H, {
-                icon: J.CompassIcon,
+            (0, i.jsx)(tt, {
+                icon: Z.CompassIcon,
                 title: y.intl.string(y.t.gHNiza),
                 description: y.intl.string(y.t.v7xiEA),
                 onClick: n,
             }),
-            (0, l.jsx)(H, {
-                icon: q.UserPlusIcon,
-                title: y.intl.string(y.t.w5uwoI),
+            (0, i.jsx)(tt, {
+                icon: Y.UserPlusIcon,
+                title: y.intl.string((0, B.dU)(y.t.w5uwoI, V.default.nKz3Pf)),
                 description: y.intl.string(y.t.bgoxKS),
-                onClick: () => e(Y.ADD_FRIEND),
+                onClick: () => e(H.ADD_FRIEND),
             }),
-            (0, l.jsx)(H, {
-                icon: Z.ServerIcon,
+            (0, i.jsx)(tt, {
+                icon: Q.ServerIcon,
                 title: y.intl.string(y.t.ZLfEo8),
                 description: y.intl.string(y.t.z7OAvN),
-                onClick: i,
+                onClick: l,
             }),
         ],
     });
 }
-function tt(t) {
+function tn(t) {
     let { inviteLink: e, onInviteLinkChange: n } = t;
-    return (0, l.jsx)(U.D, {
-        label: y.intl.string(y.t.riOUtB),
-        children: (0, l.jsx)(F.k, { value: e, onChange: n, placeholder: y.intl.string(y.t["+9XKWu"]), autoFocus: !0 }),
+    return (0, i.jsx)(U.D, {
+        label: y.intl.string((0, B.dU)(y.t.riOUtB, V.default.ozrn9F)),
+        children: (0, i.jsx)(F.k, { value: e, onChange: n, placeholder: y.intl.string(y.t["+9XKWu"]), autoFocus: !0 }),
     });
 }
-function te(t) {
+function tl(t) {
     let { friendUsername: e, onFriendUsernameChange: n } = t;
-    return (0, l.jsx)(U.D, {
-        label: y.intl.string(y.t.w5uwoI),
-        children: (0, l.jsx)(F.k, { value: e, onChange: n, placeholder: y.intl.string(y.t.qRaqel), autoFocus: !0 }),
+    return (0, i.jsx)(U.D, {
+        label: y.intl.string((0, B.dU)(y.t.w5uwoI, V.default.nKz3Pf)),
+        children: (0, i.jsx)(F.k, { value: e, onChange: n, placeholder: y.intl.string(y.t.qRaqel), autoFocus: !0 }),
     });
 }
-var tn = n(488995),
-    ti = n(324580),
-    tl = n(315290);
-let ts = new b.A("NewUserOnboarding"),
-    tr = {
-        [Y.WELCOME]: tl.jK.WELCOME,
-        [Y.APPEARANCE]: tl.jK.APPEARANCE,
-        [Y.DOWNLOAD_DESKTOP]: tl.jK.DOWNLOAD_DESKTOP,
-        [Y.PROFILE]: tl.jK.PROFILE,
-        [Y.NEXT_STEPS]: tl.jK.NEXT_STEPS,
-        [Y.JOIN_SERVER]: tl.jK.JOIN_SERVER,
-        [Y.ADD_FRIEND]: tl.jK.ADD_FRIEND,
+var ti = n(488995),
+    ts = n(324580),
+    ta = n(315290);
+let tr = new b.A("NewUserOnboarding"),
+    to = {
+        [H.WELCOME]: ta.jK.WELCOME,
+        [H.APPEARANCE]: ta.jK.APPEARANCE,
+        [H.DOWNLOAD_DESKTOP]: ta.jK.DOWNLOAD_DESKTOP,
+        [H.PROFILE]: ta.jK.PROFILE,
+        [H.NEXT_STEPS]: ta.jK.NEXT_STEPS,
+        [H.JOIN_SERVER]: ta.jK.JOIN_SERVER,
+        [H.ADD_FRIEND]: ta.jK.ADD_FRIEND,
     };
-function ta(t) {
-    E.A.flowStep(tl.do.ANY, t);
+function tc(t) {
+    E.A.flowStep(ta.do.ANY, t);
 }
-function to(t) {
+function td(t) {
     let { onClose: e, ...n } = t,
-        [i, b] = s.useState(Y.WELCOME),
-        [E, v] = s.useState(null),
-        S = x.default.getCurrentUser()?.isClaimed() === !0,
-        [f, D] = s.useState(() => x.default.getCurrentUser()?.globalName ?? ""),
+        [l, b] = s.useState(H.WELCOME),
+        [E, f] = s.useState(null),
+        v = x.default.getCurrentUser()?.isClaimed() === !0,
+        [S, D] = s.useState(() => x.default.getCurrentUser()?.globalName ?? ""),
         [O, P] = s.useState(""),
         [R, T] = s.useState(""),
         [w, I] = s.useState("");
     s.useEffect(() => {
-        ta(tl.jK.WELCOME);
+        tc(ta.jK.WELCOME);
     }, []);
     let K = s.useCallback((t) => {
-            (ta(tr[t]), v(t), b(t));
+            (tc(to[t]), f(t), b(t));
         }, []),
         _ = s.useCallback(
             (t, e) => {
-                t === Y.NEXT_STEPS && null != E && v(null);
-                let n = tr[t];
-                (null != n && ta(n), b(t));
+                t === H.NEXT_STEPS && null != E && f(null);
+                let n = to[t];
+                (null != n && tc(n), b(t));
             },
             [E],
         ),
         L = s.useCallback(async () => {
             let t = x.default.getCurrentUser(),
-                e = f.trim(),
+                e = S.trim(),
                 n = t?.globalName ?? "";
             if (t?.isClaimed() === !0 && e.length > 0 && e !== n)
                 try {
                     await (0, u._L)({ globalName: e });
                 } catch (t) {
-                    ts.warn("failed to save globalName", t);
+                    tr.warn("failed to save globalName", t);
                 }
             if (O.trim().length > 0)
                 try {
                     await (0, h.gi)({ bio: O.trim() });
                 } catch (t) {
-                    ts.warn("failed to save bio", t);
+                    tr.warn("failed to save bio", t);
                 }
-        }, [f, O]),
+        }, [S, O]),
         U = s.useCallback(async () => {
-            (i === Y.NEXT_STEPS && ta(tl.jK.DISMISSED), await L());
-        }, [i, L]),
+            (l === H.NEXT_STEPS && tc(ta.jK.DISMISSED), await L());
+        }, [l, L]),
         F = s.useCallback(async () => {
             let t = R.replace(/^\s*(https?:\/\/)?([\w-]+\.)?(discord\.gg|discord(?:app)?\.com\/invite)\//i, "").trim();
             if (0 === t.length) return !1;
@@ -338,10 +340,10 @@ function to(t) {
             }
         }, [R]),
         M = s.useCallback(async () => {
-            (ta(tl.jK.EXPLORE),
+            (tc(ta.jK.EXPLORE),
                 await L(),
                 await e(),
-                (0, m.transitionToGlobalDiscovery)({ tab: tn.GlobalDiscoveryTab.SERVERS, entrypoint: ti.J8.UNKNOWN }));
+                (0, m.transitionToGlobalDiscovery)({ tab: ti.GlobalDiscoveryTab.SERVERS, entrypoint: ts.J8.UNKNOWN }));
         }, [L, e]),
         B = s.useCallback(async () => {
             let t = w.trim();
@@ -352,8 +354,8 @@ function to(t) {
                 return !1;
             }
         }, [w]),
-        G = s.useCallback(async () => {
-            (ta(tl.jK.CREATE_SERVER),
+        z = s.useCallback(async () => {
+            (tc(ta.jK.CREATE_SERVER),
                 await L(),
                 await e(),
                 (0, p.openCreateGuildModal)({ location: "New User Onboarding" }));
@@ -361,10 +363,10 @@ function to(t) {
         W = s.useCallback(() => {
             window.open((0, C.SU)());
         }, []),
-        X = s.useMemo(() => {
+        G = s.useMemo(() => {
             let t = [
                 {
-                    stepKey: Y.WELCOME,
+                    stepKey: H.WELCOME,
                     modalProps: {
                         graphic: {
                             type: "image",
@@ -374,20 +376,20 @@ function to(t) {
                         title: y.intl.string(y.t.A1Q7a8),
                         subtitle: y.intl.string(y.t.jJZohU),
                     },
-                    body: (0, l.jsx)(A, {}),
+                    body: (0, i.jsx)(A, {}),
                     nextButtonProps: { text: y.intl.string(y.t.LhlgY9) },
                 },
                 {
-                    stepKey: Y.APPEARANCE,
+                    stepKey: H.APPEARANCE,
                     modalProps: { title: y.intl.string(y.t.mTkQFn), subtitle: y.intl.string(y.t["2b+0N6"]) },
                     hideBackButton: !0,
-                    body: (0, l.jsx)(k, {}),
+                    body: (0, i.jsx)(k, {}),
                 },
             ];
             return (
                 N.isPlatformEmbedded ||
                     t.push({
-                        stepKey: Y.DOWNLOAD_DESKTOP,
+                        stepKey: H.DOWNLOAD_DESKTOP,
                         modalProps: {
                             graphic: {
                                 type: "image",
@@ -399,24 +401,24 @@ function to(t) {
                         },
                         secondaryActionButtonProps: {
                             text: y.intl.format(y.t.JoS1i3, { platform: (0, C.Vf)() }),
-                            icon: r.DownloadIcon,
+                            icon: a.DownloadIcon,
                             onClick: W,
                         },
                         nextButtonProps: { text: y.intl.string(y.t.L5eIZ2) },
                     }),
-                S &&
+                v &&
                     t.push({
-                        stepKey: Y.PROFILE,
+                        stepKey: H.PROFILE,
                         modalProps: { title: y.intl.string(y.t["6A8F1a"]), subtitle: y.intl.string(y.t.sqjmbr) },
-                        body: (0, l.jsx)(V, {
-                            pendingGlobalName: f,
+                        body: (0, i.jsx)(J, {
+                            pendingGlobalName: S,
                             onGlobalNameChange: D,
                             pendingBio: O,
                             onBioChange: P,
                         }),
                     }),
                 t.push({
-                    stepKey: Y.NEXT_STEPS,
+                    stepKey: H.NEXT_STEPS,
                     modalProps: {
                         graphic: {
                             type: "image",
@@ -426,27 +428,27 @@ function to(t) {
                         title: y.intl.string(y.t["++F+ha"]),
                         subtitle: y.intl.string(y.t.yMX0GO),
                     },
-                    body: (0, l.jsx)($, { onSelectOption: K, onExplore: M, onCreateServer: G }),
+                    body: (0, i.jsx)(te, { onSelectOption: K, onExplore: M, onCreateServer: z }),
                     nextButtonProps: { text: y.intl.string(y.t.zcmBTS) },
                 }),
                 t
             );
-        }, [S, f, O, K, M, G, W]),
-        z = s.useMemo(() => X.map((t) => t.stepKey), [X]),
-        J = s.useMemo(
+        }, [v, S, O, K, M, z, W]),
+        X = s.useMemo(() => G.map((t) => t.stepKey), [G]),
+        V = s.useMemo(
             () => ({
-                [Y.JOIN_SERVER]: {
-                    stepKey: Y.JOIN_SERVER,
+                [H.JOIN_SERVER]: {
+                    stepKey: H.JOIN_SERVER,
                     modalProps: { title: y.intl.string(y.t.riOUtB), subtitle: y.intl.string(y.t.cs48bs) },
-                    body: (0, l.jsx)(tt, { inviteLink: R, onInviteLinkChange: T }),
+                    body: (0, i.jsx)(tn, { inviteLink: R, onInviteLinkChange: T }),
                     nextButtonProps: { text: y.intl.string(y.t["Ts/9Ac"]) },
                     nextEnabled: R.trim().length > 0,
                     onNext: F,
                 },
-                [Y.ADD_FRIEND]: {
-                    stepKey: Y.ADD_FRIEND,
+                [H.ADD_FRIEND]: {
+                    stepKey: H.ADD_FRIEND,
                     modalProps: { title: y.intl.string(y.t.w5uwoI), subtitle: y.intl.string(y.t.jy1kln) },
-                    body: (0, l.jsx)(te, { friendUsername: w, onFriendUsernameChange: I }),
+                    body: (0, i.jsx)(tl, { friendUsername: w, onFriendUsernameChange: I }),
                     nextButtonProps: { text: y.intl.string(y.t["PMsq/b"]) },
                     nextEnabled: w.trim().length > 0,
                     onNext: B,
@@ -454,13 +456,13 @@ function to(t) {
             }),
             [R, w, F, B],
         ),
-        q = s.useMemo(() => (null != E && null != J[E] ? [...X, J[E]] : X), [X, E, J]);
-    return (0, l.jsx)(a.t, {
+        q = s.useMemo(() => (null != E && null != V[E] ? [...G, V[E]] : G), [G, E, V]);
+    return (0, i.jsx)(r.t, {
         ...n,
         onClose: e,
         steps: q,
-        numberedSteps: z,
-        currentStepKey: i,
+        numberedSteps: X,
+        currentStepKey: l,
         onStepChange: _,
         onComplete: U,
     });

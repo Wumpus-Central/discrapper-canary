@@ -15,7 +15,7 @@ var i,
     I = n(690521),
     p = n(673375),
     m = n(652215),
-    g = n(792996),
+    g = n(146587),
     T =
         (((i = {}).MESSAGE = "Message"),
         (i.FORUM_TOOLBAR = "Forum Toolbar"),

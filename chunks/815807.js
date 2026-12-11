@@ -5,7 +5,7 @@ var i = n(7584),
     l = n(129230),
     o = n(652215),
     d = n(406535),
-    c = n(792996);
+    c = n(146587);
 function u(e) {
     return null == e.id ? i.Ay.convertSurrogateToName(e.name) : `:${e.name}:`;
 }

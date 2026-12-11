@@ -18,7 +18,7 @@ var i = n(477900),
     f = n(576705),
     j = n(495273),
     N = n(317525),
-    C = n(792996);
+    C = n(146587);
 function v(e, t) {
     return (0, j.N8)(e, t) ? "@everyone" : (N.A.getRole(e, t)?.name ?? "role");
 }
@@ -39,8 +39,8 @@ var y = n(284009),
     G = n(53656);
 n(172879);
 var W = n(778858),
-    B = n(46653),
-    U = n(287809),
+    U = n(46653),
+    B = n(287809),
     D = n(562153),
     H = n(661191),
     V = n(200662),
@@ -113,8 +113,8 @@ function et(e) {
                                     return (function (e, t, n) {
                                         let i = Number(e.canWrite) - Number(t.canWrite);
                                         if (0 !== i) return i;
-                                        let l = U.default.getUser(e.id),
-                                            s = U.default.getUser(t.id);
+                                        let l = B.default.getUser(e.id),
+                                            s = B.default.getUser(t.id);
                                         if (null != l && null != s) {
                                             let e = D.Ay.getName(n, void 0, l),
                                                 t = D.Ay.getName(n, void 0, s);
@@ -209,7 +209,7 @@ function en(e) {
                 s
                     ? n.canWrite ||
                       (n.type === x.RA.USER
-                          ? (t = n.id === B.default.getId() ? C.intl.string(C.t["1VF/0x"]) : C.intl.string(C.t.P1GnEd))
+                          ? (t = n.id === U.default.getId() ? C.intl.string(C.t["1VF/0x"]) : C.intl.string(C.t.P1GnEd))
                           : n.type === x.RA.ROLE && (t = C.intl.string(C.t.mcAijf)))
                     : (t = null != l ? C.intl.string(C.t.tybdas) : C.intl.string(C.t["z2hjk/"])),
                 { isRemovable: s && (null != l || !a), isUpdateRestricted: r, lockReason: t }
@@ -451,7 +451,7 @@ function eo(e) {
             selectedPermissionCount: O,
             onLockout: es,
         }),
-        B = l.useCallback(() => {
+        U = l.useCallback(() => {
             let e = Object.keys(w);
             return (0, s.mM)(async () => {
                 let { default: t } = await Promise.all([n.e(377476), n.e(393654), n.e(692513), n.e(52532)]).then(
@@ -471,7 +471,7 @@ function eo(e) {
                     });
             });
         }, [R, w, j, O]),
-        U = l.useCallback(() => {
+        B = l.useCallback(() => {
             let e = Object.keys(L);
             return (0, s.mM)(async () => {
                 let { default: t } = await Promise.all([n.e(377476), n.e(393654), n.e(692513), n.e(52532)]).then(
@@ -500,14 +500,14 @@ function eo(e) {
         }, [W, j]),
         H = [
             {
-                buttonClick: U,
+                buttonClick: B,
                 buttonText: C.intl.string(C.t["56jRn8"]),
                 noneSelectedText: C.intl.string(C.t.C0rYfq),
                 overwrites: L,
                 title: null == u ? C.intl.string(C.t["vPWe++"]) : C.intl.string(C.t["1jLVGB"]),
             },
             {
-                buttonClick: B,
+                buttonClick: U,
                 buttonText: C.intl.string(C.t["i1c+kV"]),
                 noneSelectedText: C.intl.string(C.t["UBJhC/"]),
                 overwrites: w,

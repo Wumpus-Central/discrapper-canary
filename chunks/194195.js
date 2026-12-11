@@ -9,7 +9,7 @@ var e = n(165862),
     u = n(50268),
     h = n(976860),
     o = n(317910),
-    p = n(792996);
+    p = n(146587);
 let _ = (0, s.A)(
     function (t) {
         let { channel: i, onSelect: n } = t,

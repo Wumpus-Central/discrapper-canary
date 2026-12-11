@@ -30,7 +30,7 @@ var i = n(477900),
     v = n(682163),
     P = n(71393),
     M = n(771640),
-    U = n(792996),
+    U = n(146587),
     w = n(327580);
 function G(e) {
     let { guildId: t, animate: n } = e,

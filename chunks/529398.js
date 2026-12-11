@@ -10,7 +10,7 @@ var n = s(477900),
     m = s(280249),
     h = s(670092),
     x = s(577090),
-    g = s(792996),
+    g = s(146587),
     f = s(40170);
 function A(e) {
     let { quest: t, rewardName: s, location: a, sourceQuestContent: o } = e;

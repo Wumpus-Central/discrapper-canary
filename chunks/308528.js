@@ -19,7 +19,7 @@ var i = n(517846),
     T = n(387755),
     S = n(597798),
     N = n(652215),
-    C = n(792996);
+    C = n(146587);
 let O = {
     async openPrivateChannel(e) {
         let {

@@ -10,7 +10,7 @@ var s = i(477900),
     m = i(646514),
     g = i(975571),
     T = i(652215),
-    E = i(792996),
+    E = i(146587),
     _ = i(462150);
 let h = [
     { getQuestion: () => E.intl.string(E.t.C4J8UB), getAnswer: () => E.intl.string(E.t.nhkk6k) },

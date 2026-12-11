@@ -9,7 +9,7 @@ var i = n(796873),
     u = n(292348),
     _ = n(652215),
     E = n(682901),
-    A = n(792996);
+    A = n(146587);
 function f(e, t, n) {
     return new File([e], t, { type: n });
 }

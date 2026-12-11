@@ -48,7 +48,7 @@ function _(e) {
         : (0, a.jsx)("span", { className: t()(P.qS, P.Zm, s), "aria-hidden": !0 });
 }
 var b = s(258576),
-    w = s(792996),
+    w = s(146587),
     S = s(402304);
 let k = { working: b.default["Y8pS+n"], unread: b.default["N+3Pzk"] };
 function E(e) {

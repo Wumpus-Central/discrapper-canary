@@ -74,7 +74,7 @@ var l = n(477900),
     eC = n(114129);
 (n(753502), n(712960));
 var eA = n(746080),
-    eE = n(792996),
+    eE = n(146587),
     ev = n(133281);
 let eR = {
     friends: C.FriendsIcon,
@@ -861,13 +861,13 @@ function e7(e) {
 }
 var e4 = n(333007),
     e2 = n(717421);
-function e9(e, t) {
+function e8(e, t) {
     ((e.style.flexGrow = "0"),
         (e.style.flexShrink = "0"),
         (e.style.flexBasis = `${t}px`),
         (e.style.maxWidth = `${t}px`));
 }
-function e8(e) {
+function e9(e) {
     ((e.style.flexGrow = ""), (e.style.flexShrink = ""), (e.style.flexBasis = ""), (e.style.maxWidth = ""));
 }
 function te(e) {
@@ -987,7 +987,7 @@ function tl() {
                             (clearTimeout(t), e.set(n, n.getBoundingClientRect().width));
                         }),
                         e.forEach((e, t) => {
-                            ((t.style.transition = ""), e9(t, e));
+                            ((t.style.transition = ""), e8(t, e));
                         }),
                         R.current.clear(),
                         e
@@ -1003,11 +1003,11 @@ function tl() {
                         }),
                         0 !== t.length)
                     ) {
-                        for (let { node: e, from: n } of t) ((e.style.transition = ""), e9(e, n));
+                        for (let { node: e, from: n } of t) ((e.style.transition = ""), e8(e, n));
                         for (let { node: e, to: n } of (t[0].node.getBoundingClientRect(), t)) {
-                            ((e.style.transition = "flex-basis 150ms ease-out, max-width 150ms ease-out"), e9(e, n));
+                            ((e.style.transition = "flex-basis 150ms ease-out, max-width 150ms ease-out"), e8(e, n));
                             let t = setTimeout(() => {
-                                (R.current.delete(e), (e.style.transition = ""), e8(e));
+                                (R.current.delete(e), (e.style.transition = ""), e9(e));
                             }, 150);
                             R.current.set(e, t);
                         }
@@ -1024,7 +1024,7 @@ function tl() {
                         ((v.current = !1), N.current?.abort(), (N.current = null), M());
                         let t = new Map();
                         (i.current.forEach((e) => t.set(e, e.getBoundingClientRect().width)),
-                            i.current.forEach(e8),
+                            i.current.forEach(e9),
                             e && k(t));
                     },
                     [M, k],
@@ -1058,7 +1058,7 @@ function tl() {
                     (i.current.forEach((t) => {
                         "" === t.style.flexBasis && e.set(t, t.getBoundingClientRect().width);
                     }),
-                        e.forEach((e, t) => e9(t, e)));
+                        e.forEach((e, t) => e8(t, e)));
                 }, [M, S, j, T]);
             r.useEffect(() => () => N.current?.abort(), []);
             let P = r.useRef(!1),

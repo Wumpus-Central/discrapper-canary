@@ -40,7 +40,7 @@ var a = t(477900),
     U = t(429913),
     V = t(733391),
     z = t(652215),
-    G = t(792996),
+    G = t(146587),
     Y = t(348701);
 function X(e) {
     let { shops: n, currentApplicationId: t, onClose: l, onMouseEnter: i, onMouseLeave: o } = e;

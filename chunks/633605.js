@@ -40,7 +40,7 @@ var o = s(617020),
     g = s(652215),
     x = s(49999),
     j = s(488995),
-    v = s(792996),
+    v = s(146587),
     y = s(935794);
 function A(i) {
     let { guildId: t, transitionState: s, onClose: n, analyticsType: A } = i;

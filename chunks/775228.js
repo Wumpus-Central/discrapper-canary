@@ -5,7 +5,7 @@ var r = n(855986),
     s = n(77729),
     l = n(723702),
     o = n(659096),
-    d = n(792996);
+    d = n(146587);
 let c = {},
     u = (0, l.uF)()
         ? `${s.A.process.env.LOCALAPPDATA}\\DiscordGames`

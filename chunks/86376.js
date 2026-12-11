@@ -16,7 +16,7 @@ var i = t(477900),
     g = t(537975),
     A = t(661191),
     N = t(107123),
-    f = t(792996),
+    f = t(146587),
     b = t(604280);
 function y(e) {
     let { profile: l, disableGuildNameClick: t, guildNameId: s } = e,

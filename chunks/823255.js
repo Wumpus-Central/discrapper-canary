@@ -19,7 +19,7 @@ var l = r(855986),
     g = r(734057),
     T = r(664699),
     _ = r(652215),
-    b = r(792996);
+    b = r(146587);
 function m(e) {
     return e.type !== _.rbe.GUILD_APP
         ? null

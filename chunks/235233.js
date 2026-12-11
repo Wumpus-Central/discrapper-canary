@@ -60,7 +60,7 @@ var P = s(342952),
     en = s(279250),
     ea = s(652215),
     eo = s(572614),
-    ec = s(792996),
+    ec = s(146587),
     ed = s(675356);
 function eu(e) {
     let { result: t, onSelectChannel: s } = e,

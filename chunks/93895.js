@@ -1,4 +1,4 @@
-n.d(t, { default: () => eI });
+n.d(t, { default: () => eE });
 var i,
     l = n(477900),
     s = n(582128),
@@ -19,7 +19,7 @@ var i,
     C = n(408213),
     b = n(513461),
     N = n(709977),
-    I = n(792996),
+    I = n(146587),
     A =
         (((i = {})[(i.CLAIM_ACCOUNT = 0)] = "CLAIM_ACCOUNT"),
         (i[(i.EMAIL_CONFIRMATION = 1)] = "EMAIL_CONFIRMATION"),
@@ -129,9 +129,11 @@ function Q(e) {
     );
 }
 var Z = n(849516),
-    J = n(31457),
-    ee = n(762062);
-function et() {
+    J = n(143133),
+    ee = n(31457),
+    et = n(290782),
+    en = n(762062);
+function ei() {
     let [e, t] = s.useState(!1),
         [n, i] = s.useState(!1),
         [r, a] = s.useState(!1);
@@ -149,10 +151,10 @@ function et() {
     }, [n]),
     n)
         ? (0, l.jsx)(y.E, {
-              className: ee.$6,
+              className: en.$6,
               variant: "body-sm/normal",
               color: "text-feedback-positive",
-              children: I.intl.string(I.t.H3Q7U8),
+              children: I.intl.string((0, J.dU)(I.t.H3Q7U8, et.default.A5I8Zo)),
           })
         : (0, l.jsx)(_.$, {
               variant: "primary",
@@ -172,9 +174,9 @@ function et() {
               },
           });
 }
-function en() {
-    return (0, l.jsx)(J.ZK, {
-        className: ee.jm,
+function el() {
+    return (0, l.jsx)(ee.ZK, {
+        className: en.jm,
         icon: Z.EnvelopeIcon,
         text: I.intl.string(I.t.c6EUJI),
         footnote: I.intl.string(I.t["jMh+TY"]),
@@ -191,27 +193,27 @@ function en() {
         }),
     });
 }
-function ei(e) {
+function es(e) {
     let { isUserVerified: t } = e,
         n = t ? I.intl.string(I.t.qY1jHN) : I.intl.string(I.t.c6EUJI);
-    return (0, l.jsx)(J.ZK, {
-        className: ee.jm,
+    return (0, l.jsx)(ee.ZK, {
+        className: en.jm,
         icon: Z.EnvelopeIcon,
         text: n,
         footnote: I.intl.string(I.t["jMh+TY"]),
         meetsRequirement: t,
-        children: (0, l.jsx)(et, {}),
+        children: (0, l.jsx)(ei, {}),
     });
 }
-var el = n(414626),
-    es = n(601047),
-    er = n(646270),
-    ea = n(557722),
-    eo = n(53516);
-function eu() {
-    return (0, l.jsx)(J.ZK, {
-        className: ee.jm,
-        icon: er.MobilePhoneIcon,
+var er = n(414626),
+    ea = n(601047),
+    eo = n(646270),
+    eu = n(557722),
+    ed = n(53516);
+function ec() {
+    return (0, l.jsx)(ee.ZK, {
+        className: en.jm,
+        icon: eo.MobilePhoneIcon,
         text: I.intl.string(I.t.woMjLV),
         footnote: I.intl.string(I.t["jMh+TY"]),
         meetsRequirement: !1,
@@ -227,12 +229,12 @@ function eu() {
         }),
     });
 }
-function ed(e) {
+function ef(e) {
     let { isUserVerified: t } = e,
         i = t ? I.intl.string(I.t.WWzQta) : I.intl.string(I.t.woMjLV);
-    return (0, l.jsx)(J.ZK, {
-        className: ee.jm,
-        icon: er.MobilePhoneIcon,
+    return (0, l.jsx)(ee.ZK, {
+        className: en.jm,
+        icon: eo.MobilePhoneIcon,
         text: i,
         footnote: I.intl.string(I.t["jMh+TY"]),
         meetsRequirement: t,
@@ -256,17 +258,17 @@ function ed(e) {
                             n.e(84704),
                             n.e(286197),
                         ]).then(n.bind(n, 615715));
-                        return (t) => (0, l.jsx)(e, { reason: ea.d.GUILD_PHONE_REQUIRED, ...t });
+                        return (t) => (0, l.jsx)(e, { reason: eu.d.GUILD_PHONE_REQUIRED, ...t });
                     },
-                    { modalKey: eo.V },
+                    { modalKey: ed.V },
                 );
             },
         }),
     });
 }
-var ec = n(273926),
-    ef = n(453016);
-function em(e) {
+var em = n(273926),
+    eh = n(453016);
+function ex(e) {
     let { guildId: t, formFields: n, updateFormFields: i } = e,
         s = (0, h.bG)([j.A], () => j.A.getGuild(t)?.rulesChannelId);
     function r(e, t) {
@@ -279,7 +281,7 @@ function em(e) {
                 switch (e.field_type) {
                     case b.rX.TERMS:
                         return (0, l.jsx)(
-                            ec.Ot,
+                            em.Ot,
                             {
                                 channelId: s,
                                 formField: e,
@@ -293,12 +295,12 @@ function em(e) {
                             t,
                         );
                     case b.rX.TEXT_INPUT:
-                        return (0, l.jsx)(ef.y4, { formField: e, autofocus: 0 === t, onChange: (e) => r(t, e) }, t);
+                        return (0, l.jsx)(eh.y4, { formField: e, autofocus: 0 === t, onChange: (e) => r(t, e) }, t);
                     case b.rX.PARAGRAPH:
-                        return (0, l.jsx)(es.zD, { formField: e, autofocus: 0 === t, onChange: (e) => r(t, e) }, t);
+                        return (0, l.jsx)(ea.zD, { formField: e, autofocus: 0 === t, onChange: (e) => r(t, e) }, t);
                     case b.rX.MULTIPLE_CHOICE:
                         return (0, l.jsx)(
-                            el.MZ,
+                            er.MZ,
                             {
                                 formField: e,
                                 onChange: (e) =>
@@ -315,21 +317,21 @@ function em(e) {
         ),
     });
 }
-function eh(e) {
+function eg(e) {
     let t,
         { guildId: n, formFields: i, updateFormFields: s, disableVerification: r } = e,
         a = (0, h.bG)([$.default], () => $.default.getCurrentUser()),
         o = Q({ guildId: n });
-    return ((t = o === B.PvD.NONE ? null : o === B.PvD.VERY_HIGH ? eu : en), null == a)
+    return ((t = o === B.PvD.NONE ? null : o === B.PvD.VERY_HIGH ? ec : el), null == a)
         ? null
         : (0, l.jsxs)(l.Fragment, {
               children: [
                   !r && null != t && (0, l.jsx)(t, {}),
-                  (0, l.jsx)(em, { guildId: n, formFields: i, updateFormFields: s }),
+                  (0, l.jsx)(ex, { guildId: n, formFields: i, updateFormFields: s }),
               ],
           });
 }
-function ex(e) {
+function ev(e) {
     let t,
         { guildId: n, formFields: i, updateFormFields: r, disableVerification: a } = e,
         o = (0, h.bG)([$.default], () => $.default.getCurrentUser()),
@@ -340,21 +342,21 @@ function ex(e) {
     u === B.PvD.NONE
         ? ((f = !0), (t = null))
         : u === B.PvD.VERY_HIGH
-          ? ((f = d ?? !1), (t = ed))
-          : ((f = c ?? !1), (t = ei));
+          ? ((f = d ?? !1), (t = ef))
+          : ((f = c ?? !1), (t = es));
     let m = s.useRef(f);
     return null == o
         ? null
         : (0, l.jsxs)(l.Fragment, {
               children: [
                   !a && !m.current && null != t && (0, l.jsx)(t, { isUserVerified: f }),
-                  (0, l.jsx)(em, { guildId: n, formFields: i, updateFormFields: r }),
+                  (0, l.jsx)(ex, { guildId: n, formFields: i, updateFormFields: r }),
               ],
           });
 }
-var eg = n(260197),
-    ev = n(817907);
-function ej(e) {
+var ej = n(260197),
+    ep = n(817907);
+function eC(e) {
     let {
         headerId: t,
         email: n,
@@ -367,20 +369,20 @@ function ej(e) {
         isMember: d,
     } = e;
     return (0, l.jsxs)("div", {
-        className: ev.Qs,
+        className: ep.Qs,
         children: [
             (0, l.jsx)("div", {
-                className: ev.DS,
+                className: ep.DS,
                 children: (0, l.jsx)("img", {
                     alt: I.intl.string(I.t.ewGfjv),
                     src: "/assets/138ad5b31e172be7.svg",
-                    className: ev.In,
+                    className: ep.In,
                 }),
             }),
             (0, l.jsx)(M.D, {
                 id: t,
                 variant: "heading-xl/semibold",
-                className: ev.wx,
+                className: ep.wx,
                 children: u && !d ? I.intl.string(I.t.qQYF6z) : I.intl.string(I.t.MhcDLz),
             }),
             (0, l.jsx)(y.E, {
@@ -388,9 +390,9 @@ function ej(e) {
                 color: "text-default",
                 children: I.intl.string(I.t["SPlaR/"]),
             }),
-            (0, l.jsx)("hr", { className: ev.yF }),
+            (0, l.jsx)("hr", { className: ep.yF }),
             (0, l.jsx)("div", {
-                className: ev.kz,
+                className: ep.kz,
                 children: (0, l.jsx)(R.k, {
                     label: I.intl.string(I.t.dI4d4S),
                     value: n,
@@ -400,7 +402,7 @@ function ej(e) {
                 }),
             }),
             (0, l.jsx)("div", {
-                className: ev.kz,
+                className: ep.kz,
                 children: (0, l.jsx)(R.k, {
                     label: I.intl.string(I.t["CIGa+7"]),
                     type: "password",
@@ -413,20 +415,20 @@ function ej(e) {
         ],
     });
 }
-function ep(e) {
+function eb(e) {
     let { headerId: t, email: n } = e;
     return (0, l.jsxs)("div", {
-        className: ev.Qs,
+        className: ep.Qs,
         children: [
             (0, l.jsx)("img", {
                 alt: I.intl.string(I.t.wNAblz),
                 src: "/assets/733e8e16d7ff7288.svg",
-                className: ev.In,
+                className: ep.In,
             }),
             (0, l.jsx)(M.D, {
                 id: t,
                 variant: "heading-xl/semibold",
-                className: ev.wx,
+                className: ep.wx,
                 children: I.intl.format(I.t.v01XgL, { email: n }),
             }),
             (0, l.jsx)(y.E, {
@@ -435,20 +437,20 @@ function ep(e) {
                 children: I.intl.string(I.t["/Hw5ad"]),
             }),
             (0, l.jsx)("div", {
-                className: ev.rb,
+                className: ep.rb,
                 children: (0, l.jsx)(S.Q, { onClick: () => G.A.verifyResend(), text: I.intl.string(I.t["MLk/mK"]) }),
             }),
         ],
     });
 }
-function eC(e) {
+function eN(e) {
     let { guildId: t, formState: n, updateFormState: i, isPreview: s = !1, disableVerification: r = !1 } = e,
         a = (0, h.bG)([f.A], () => f.A.get(t));
     if (null == a) return null;
     let o = n ?? a?.formFields ?? [];
-    return (0, l.jsx)(s ? eh : ex, { guildId: t, formFields: o, updateFormFields: i, disableVerification: r });
+    return (0, l.jsx)(s ? eg : ev, { guildId: t, formFields: o, updateFormFields: i, disableVerification: r });
 }
-function eb(e) {
+function eI(e) {
     let {
         guildId: t,
         headerId: n,
@@ -460,12 +462,12 @@ function eb(e) {
         isPreview: u = !1,
     } = e;
     return (0, l.jsxs)("div", {
-        className: ev.Qs,
+        className: ep.Qs,
         children: [
             (0, l.jsx)(M.D, {
                 id: n,
                 variant: "heading-xxl/medium",
-                className: ev.wx,
+                className: ep.wx,
                 children: a ? I.intl.format(I.t.cgX47Z, { guildName: r }) : I.intl.string(I.t.DrEEC8),
             }),
             (0, l.jsx)(y.E, {
@@ -473,11 +475,11 @@ function eb(e) {
                 color: "text-default",
                 children: a ? I.intl.string(I.t["3smSPP"]) : I.intl.string(I.t["7D3C5p"]),
             }),
-            (0, l.jsx)(eC, { guildId: t, formState: i, updateFormState: s, isPreview: u, disableVerification: o }),
+            (0, l.jsx)(eN, { guildId: t, formState: i, updateFormState: s, isPreview: u, disableVerification: o }),
         ],
     });
 }
-let eN = function (e) {
+let eA = function (e) {
         var t, n;
         let i,
             r,
@@ -511,15 +513,15 @@ let eN = function (e) {
                 storeOnlineCount: Y.A.getOnlineCount(c),
             })),
             ex = eh ?? u?.guild?.approximate_presence_count,
-            eC = em ?? u?.guild?.approximate_member_count,
-            eN = Z ?? !1;
+            eg = em ?? u?.guild?.approximate_member_count,
+            ev = Z ?? !1;
         (s.useEffect(() => {
             null != u && ee(u.formFields);
         }, [u]),
             s.useEffect(() => {
-                null != c && X.default.track(B.HAw.OPEN_MODAL, { type: eg.mk, guild_id: c });
+                null != c && X.default.track(B.HAw.OPEN_MODAL, { type: ej.mk, guild_id: c });
             }, [c]));
-        let eI = (0, h.bG)([$.default], () => $.default.getCurrentUser()),
+        let eN = (0, h.bG)([$.default], () => $.default.getCurrentUser()),
             { currentStep: eA, setCurrentStep: eE } = (function (e) {
                 let t = !e?.isClaimed(),
                     n = e?.verified,
@@ -533,7 +535,7 @@ let eN = function (e) {
                     }, [i, n]),
                     { currentStep: i, setCurrentStep: l }
                 );
-            })(eI);
+            })(eN);
         ((a = (0, m.YN)((e) => e.hasUnsubmittedChanges)),
             s.useEffect(
                 () => (
@@ -548,8 +550,8 @@ let eN = function (e) {
                 let e = J.some((e) => e.field_type !== b.rX.TERMS && (0, N.Ge)(e));
                 e && !a ? (0, m.Yb)(!0) : !e && a && (0, m.Yb)(!1);
             }, [J, a]));
-        let eF = eI?.verified,
-            eM = eI?.isPhoneVerified(),
+        let eF = eN?.verified,
+            eM = eN?.isPhoneVerified(),
             { invalidFormFields: ey, hasInvalidTermsFormField: eR } = s.useMemo(
                 () => ({
                     invalidFormFields: J.some((e) => !(0, N.Ge)(e)),
@@ -559,7 +561,7 @@ let eN = function (e) {
             ),
             eS = s.useMemo(() => {
                 if (null == v || ey) return !0;
-                if (eN || eI?.isStaff()) return !1;
+                if (ev || eN?.isStaff()) return !1;
                 switch (M?.verificationLevel) {
                     case B.PvD.VERY_HIGH:
                         return !eM;
@@ -571,7 +573,7 @@ let eN = function (e) {
                     default:
                         return !1;
                 }
-            }, [v, ey, eN, eI, M?.verificationLevel, eM, eF]),
+            }, [v, ey, ev, eN, M?.verificationLevel, eM, eF]),
             eO = (0, h.bG)([w.Ay], () => w.Ay.useReducedMotion),
             e_ = s.useRef(null),
             eT = (function (e) {
@@ -598,7 +600,7 @@ let eN = function (e) {
         }
         async function eL() {
             (en(!0), el(null));
-            let e = null != eI ? z.Ay.getMember(c, eI.id) : null;
+            let e = null != eN ? z.Ay.getMember(c, eN.id) : null;
             if (null != e && !e.isPending) return void g?.(!0);
             try {
                 (await v?.({ ...(u ?? f.U), formFields: J }), g?.(!0));
@@ -615,39 +617,39 @@ let eN = function (e) {
         return (0, l.jsxs)(l.Fragment, {
             children: [
                 (0, l.jsxs)("div", {
-                    className: ev.uC,
+                    className: ep.uC,
                     children: [
-                        (0, l.jsx)("div", { style: { background: ew ? eP : eT }, className: ev.nL }),
+                        (0, l.jsx)("div", { style: { background: ew ? eP : eT }, className: ep.nL }),
                         ew
                             ? (0, l.jsx)(k.Ay, {
                                   profile: R,
-                                  className: ev.P5,
+                                  className: ep.P5,
                                   disableCTA: !0,
                                   disableGuildNameClick: !0,
                               })
-                            : (0, l.jsx)(V.A, { className: ev.P5, guild: M, presenceCount: ex, memberCount: eC }),
+                            : (0, l.jsx)(V.A, { className: ep.P5, guild: M, presenceCount: ex, memberCount: eg }),
                     ],
                 }),
                 (0, l.jsx)("div", {
-                    className: ev.yl,
+                    className: ep.yl,
                     children: (0, l.jsxs)("div", {
-                        className: ev.Ok,
+                        className: ep.Ok,
                         ref: e_,
                         children: [
                             (0, l.jsx)(W, {
-                                className: ev.jE,
+                                className: ep.jE,
                                 containerRef: e_,
                                 faderSize: 180,
                                 faderEdgeThreshold: 48,
                                 children: (0, l.jsx)(P.Y, {
-                                    className: ev.C9,
+                                    className: ep.C9,
                                     steps: [A.CLAIM_ACCOUNT, A.EMAIL_CONFIRMATION, A.VERIFICATION_FORM],
                                     step: eA,
                                     children: (function () {
                                         if (null == M) return null;
                                         switch (eA) {
                                             case A.CLAIM_ACCOUNT:
-                                                return (0, l.jsx)(ej, {
+                                                return (0, l.jsx)(eC, {
                                                     headerId: d,
                                                     email: es,
                                                     password: ea,
@@ -659,9 +661,9 @@ let eN = function (e) {
                                                     isMember: G,
                                                 });
                                             case A.EMAIL_CONFIRMATION:
-                                                return (0, l.jsx)(ep, { headerId: d, email: es });
+                                                return (0, l.jsx)(eb, { headerId: d, email: es });
                                             case A.VERIFICATION_FORM:
-                                                return (0, l.jsx)(eb, {
+                                                return (0, l.jsx)(eI, {
                                                     headerId: d,
                                                     guildId: c,
                                                     guildName: M.name,
@@ -670,7 +672,7 @@ let eN = function (e) {
                                                     isPreview: C,
                                                     useReducedMotion: eO,
                                                     hasManualFormFields: Z,
-                                                    disableVerification: eN,
+                                                    disableVerification: ev,
                                                 });
                                         }
                                     })(),
@@ -680,11 +682,11 @@ let eN = function (e) {
                                 switch (eA) {
                                     case A.CLAIM_ACCOUNT:
                                         return (0, l.jsxs)("div", {
-                                            className: ev.qr,
+                                            className: ep.qr,
                                             children: [
                                                 (0, l.jsx)("div", {
                                                     "data-button-hoisted-classname-wrapper": !0,
-                                                    className: ev.RC,
+                                                    className: ep.RC,
                                                     children: (0, l.jsx)(_.$, {
                                                         variant: "primary",
                                                         text: I.intl.string(I.t.PDTjLN),
@@ -705,7 +707,7 @@ let eN = function (e) {
                                         return null;
                                     case A.VERIFICATION_FORM:
                                         return (0, l.jsxs)("div", {
-                                            className: ev.qr,
+                                            className: ep.qr,
                                             children: [
                                                 (0, l.jsx)(T.m, {
                                                     asContainer: !0,
@@ -713,7 +715,7 @@ let eN = function (e) {
                                                     text: eR ? I.intl.string(I.t.PLNbh3) : I.intl.string(I.t.brWmV2),
                                                     children: (0, l.jsx)("div", {
                                                         "data-button-hoisted-classname-wrapper": !0,
-                                                        className: ev.RC,
+                                                        className: ep.RC,
                                                         children: (0, l.jsx)(_.$, {
                                                             variant: "active",
                                                             text: I.intl.string(I.t.geKm7t),
@@ -733,7 +735,7 @@ let eN = function (e) {
                                                 null == ei &&
                                                     Z &&
                                                     (0, l.jsxs)("div", {
-                                                        className: ev.BU,
+                                                        className: ep.BU,
                                                         children: [
                                                             (0, l.jsx)(y.E, {
                                                                 color: "text-default",
@@ -757,7 +759,7 @@ let eN = function (e) {
             ],
         });
     },
-    eI = function (e) {
+    eE = function (e) {
         let { transitionState: t, guildId: n, onClose: i, onComplete: x, inviteKey: j, isPreview: p = !1 } = e,
             N = (0, m.YN)((e) => e.shouldShowWarning),
             { verificationForm: A, hasFetched: E } = (function (e, t, n) {
@@ -810,7 +812,7 @@ let eN = function (e) {
                     title: I.intl.string(I.t["8g514U"]),
                     confirmText: I.intl.string(I.t["Xt+Uab"]),
                     cancelText: I.intl.string(I.t["ETE/oC"]),
-                    onConfirm: () => (0, o.Oo)(eg.LC),
+                    onConfirm: () => (0, o.Oo)(ej.LC),
                 }));
         }, [N]),
         A === f.U)
@@ -821,10 +823,10 @@ let eN = function (e) {
                   size: "xxl",
                   onClose: i,
                   children: [
-                      (0, l.jsx)("div", { className: ev.b, children: (0, l.jsx)(a.J, { onClick: () => i(!1) }) }),
+                      (0, l.jsx)("div", { className: ep.b, children: (0, l.jsx)(a.J, { onClick: () => i(!1) }) }),
                       (0, l.jsx)(d.Ch, {
-                          className: ev.kL,
-                          children: (0, l.jsx)(eN, {
+                          className: ep.kL,
+                          children: (0, l.jsx)(eA, {
                               verificationForm: A,
                               headerId: F,
                               guildId: n,

@@ -128,12 +128,12 @@ let P = new R(I.h, {
 var O = n(173660),
     w = n(24898),
     L = n(994500),
-    M = n(287809),
-    D = n(562153),
+    D = n(287809),
+    M = n(562153),
     U = n(427262),
     V = n(435558),
-    W = n.n(V),
-    F = n(111159),
+    F = n.n(V),
+    W = n(111159),
     B = n(952270),
     G = n(320448),
     K = n(964486),
@@ -169,7 +169,7 @@ function er(e) {
         location_stack: s,
     });
 }
-var es = n(792996),
+var es = n(146587),
     ea = n(858981);
 function eo(e) {
     let { icon: t, title: n, description: l } = e;
@@ -271,7 +271,7 @@ function ed(e) {
                 )
             );
         })(l),
-        o = (0, u.bG)([M.default], () => X.Ay.canUseSoundboardEverywhere(M.default.getCurrentUser())),
+        o = (0, u.bG)([D.default], () => X.Ay.canUseSoundboardEverywhere(D.default.getCurrentUser())),
         { analyticsLocations: c } = (0, y.Ay)();
     switch (
         (r.useEffect(() => {
@@ -296,7 +296,7 @@ function ed(e) {
             return (0, i.jsx)(eo, {
                 icon: (0, i.jsx)("div", {
                     className: ea.EQ,
-                    children: (0, i.jsx)(F.ClydeIcon, { size: "refresh_sm" }),
+                    children: (0, i.jsx)(W.ClydeIcon, { size: "refresh_sm" }),
                 }),
                 title: es.intl.string(es.t.rWPrJC),
                 description: es.intl.string(es.t.ixMwGl),
@@ -343,13 +343,13 @@ function eh(e) {
         f = (function (e) {
             let { playedByUserIds: t, guildId: n, channelId: l } = e,
                 i = t.size,
-                r = (0, u.yK)([M.default, L.A], () =>
-                    W()(Array.from(t))
+                r = (0, u.yK)([D.default, L.A], () =>
+                    F()(Array.from(t))
                         .reject((e) => L.A.isBlockedOrIgnored(e))
                         .take(3)
                         .map((e) => {
-                            let t = M.default.getUser(e);
-                            return D.Ay.getName(n, l, t);
+                            let t = D.default.getUser(e);
+                            return M.Ay.getName(n, l, t);
                         })
                         .value(),
                 ),
@@ -516,9 +516,9 @@ var eS = n(998812);
 function eE(e) {
     let { guildId: t, channelId: n, authorUser: l, mostRecentPlayedUser: s } = e,
         o = r.useMemo(() => l?.getAvatarURL(t, (0, c.FT)(c._3.SIZE_32)), [l, t]),
-        u = r.useMemo(() => D.Ay.getNickname(t, n, l) ?? U.Ay.getName(l), [l, t, n]),
+        u = r.useMemo(() => M.Ay.getNickname(t, n, l) ?? U.Ay.getName(l), [l, t, n]),
         h = r.useMemo(() => s?.getAvatarURL(t, (0, c.FT)(c._3.SIZE_32)), [s, t]),
-        f = r.useMemo(() => (null != s ? (D.Ay.getNickname(t, n, s) ?? U.Ay.getName(s)) : null), [s, t, n]);
+        f = r.useMemo(() => (null != s ? (M.Ay.getNickname(t, n, s) ?? U.Ay.getName(s)) : null), [s, t, n]);
     return (0, i.jsxs)("div", {
         className: eS.yA,
         children: [
@@ -552,11 +552,11 @@ function ey(e) {
             onDetailsMouseEnter: v,
             onDetailsMouseLeave: N,
         } = e,
-        { authorUser: k, mostRecentPlayedUser: T } = (0, u.cf)([M.default, L.A], () => {
+        { authorUser: k, mostRecentPlayedUser: T } = (0, u.cf)([D.default, L.A], () => {
             let e = L.A.isBlockedOrIgnored(o ?? void 0);
             return {
-                authorUser: M.default.getUser(s),
-                mostRecentPlayedUser: e || s === o ? null : M.default.getUser(o),
+                authorUser: D.default.getUser(s),
+                mostRecentPlayedUser: e || s === o ? null : D.default.getUser(o),
             };
         }),
         j = r.useRef(null),
@@ -577,7 +577,7 @@ function ey(e) {
                     sound_id: r.soundId,
                     source_guild_id: r.guildId,
                     author_id: s,
-                    is_author: s === M.default.getCurrentUser()?.id,
+                    is_author: s === D.default.getCurrentUser()?.id,
                     location_stack: i,
                 });
             })({ guildId: t, channelId: n, echo: { sound: l, authorId: s, startedAt: I }, analyticsLocations: _ });
@@ -588,16 +588,16 @@ function ey(e) {
         w = r.useCallback(() => {
             (0, C.CZ)(l, n, _);
         }, [_, n, l]),
-        D = (0, u.bG)([A.A], () => A.A.isPlayingSound(l.soundId), [l]),
+        M = (0, u.bG)([A.A], () => A.A.isPlayingSound(l.soundId), [l]),
         U = r.useRef(null),
         V = r.useRef(null),
-        [W, F] = r.useState(0);
+        [F, W] = r.useState(0);
     if (
         (r.useLayoutEffect(() => {
             let e = U.current;
             if (null == e) return;
             let t = e.offsetWidth;
-            (null == V.current && (V.current = t), F(V.current - t));
+            (null == V.current && (V.current = t), W(V.current - t));
         }, [c, k]),
         null == t || null == k)
     )
@@ -639,8 +639,8 @@ function ey(e) {
                 text: d?.reason ?? null,
                 children: (0, i.jsxs)(m.D, {
                     innerRef: U,
-                    style: { marginInlineEnd: W },
-                    className: a()(eS.nG, { [eS.Tz]: D, [eS.Jx]: R }),
+                    style: { marginInlineEnd: F },
+                    className: a()(eS.nG, { [eS.Tz]: M, [eS.Jx]: R }),
                     onClick: R ? void 0 : w,
                     "aria-disabled": R,
                     "aria-label": es.intl.formatToPlainString(es.t.VOmeSq, { name: H }),

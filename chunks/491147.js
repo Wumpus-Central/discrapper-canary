@@ -37,7 +37,7 @@ function y() {
 }
 var b = n(628284),
     v = n(637691),
-    D = n(792996);
+    D = n(146587);
 function T() {
     let { quest: t, sourceQuestContent: e, onClose: n } = o.useContext(g.a),
         u = (0, m.LS)(t),

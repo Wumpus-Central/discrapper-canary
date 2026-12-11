@@ -15,7 +15,7 @@ var l = r(855986),
     b = r(427262),
     f = r(312006),
     v = r(366098),
-    g = r(792996),
+    g = r(146587),
     y = r(494392);
 function E(n) {
     let { channelId: s } = n,

@@ -39,7 +39,7 @@ var T = n(613412),
     V = n(413599),
     W = n(499785),
     q = n(652215),
-    z = n(792996);
+    z = n(146587);
 function D(e) {
     let t = e?.name ?? "",
         n = e?.squad ?? "";
@@ -93,8 +93,8 @@ function G(e) {
             query: { cache: e },
             rejectWithError: !0,
         }).then((e) => {
-            if (null != e.body && "3f3b51f99d3ac9c09b7a1d533a1cc86b71537ce3" !== e.body.hash) {
-                let e = new Date("1796943404172"),
+            if (null != e.body && "cf8b48ebcb857202d9b96b849697352b58852e08" !== e.body.hash) {
+                let e = new Date("1796943460307"),
                     t = new Date(),
                     n = (0, P.Tf)(t, e);
                 n.hours > 6 && eR(n.hours);

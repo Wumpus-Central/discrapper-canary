@@ -11,7 +11,7 @@ var s = e(855986),
     c = e(711014),
     b = e(567035),
     f = e(727479),
-    g = e(792996),
+    g = e(146587),
     m = e(652215);
 function x(l) {
     let { folderId: t, folderName: x, folderColor: h, unread: A, onSelect: p } = l,

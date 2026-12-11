@@ -37,7 +37,7 @@ var r = n(165862),
     S = n(297413),
     Z = n(966327),
     z = n(287809),
-    P = n(792996),
+    P = n(146587),
     y = n(575721);
 function B(e) {
     let { color: i, className: n } = e;

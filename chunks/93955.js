@@ -63,7 +63,7 @@ let T = function (e) {
 };
 var R = n(43990),
     D = n(450481),
-    P = n(792996),
+    P = n(146587),
     M = n(634293);
 function w(e) {
     let { product: t, onUseNowClick: n, useNowButtonVariant: r = "overlay-secondary" } = e,

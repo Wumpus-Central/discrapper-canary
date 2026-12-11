@@ -24,7 +24,7 @@ var l = n(477900),
     N = n(473529),
     k = n(111487),
     T = n(652215),
-    j = n(792996),
+    j = n(146587),
     _ = n(160639);
 let R = { compact: 58, cozy: 74, default: 64 };
 function P(e) {
@@ -76,7 +76,7 @@ function w(e) {
         i.useEffect(() => {
             x && k && a.A.timing(L, { toValue: 1, duration: 350 * !y, easing: a.A.Easing.quad, delay: 400 }).start();
         }, [x, L, k, y]));
-    let M = i.useCallback(() => {
+    let D = i.useCallback(() => {
         null != S && (0, I.qo)(t, S.channelId);
     }, [t, S]);
     return null == c || (A && !k)
@@ -89,7 +89,7 @@ function w(e) {
                             style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-N, 0] }) },
                             children: (0, l.jsxs)(f.D, {
                                 className: s()(_.vK, _.vk, { [_.pJ]: n.isForumChannel() }),
-                                onClick: M,
+                                onClick: D,
                                 children: [
                                     (0, l.jsx)(O, {
                                         channelId: S.channelId,

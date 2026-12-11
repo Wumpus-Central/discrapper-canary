@@ -10,7 +10,7 @@ var _ = n(435558),
     N = n(856383),
     l = n(132514),
     I = n(652215),
-    T = n(792996);
+    T = n(146587);
 function d(t) {
     r.h.dispatch({ type: "GUILD_SETTINGS_ONBOARDING_CLEAR_NEW_MEMBER_ACTION_PENDING_DATA", channelId: t });
 }

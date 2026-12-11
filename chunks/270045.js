@@ -31,7 +31,7 @@ var i = n(477900),
     q = n(577090),
     b = n(652215),
     y = n(818348),
-    D = n(792996);
+    D = n(146587);
 function j(t) {
     let e = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(N.uF.QUEST_BAR_V2), []),
         n = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(N.uF.ACTIVITY_PANEL), []),

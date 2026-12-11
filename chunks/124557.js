@@ -12,7 +12,7 @@ var a = n(477900),
     p = n(808247),
     f = n(634110),
     A = n(240248),
-    g = n(792996),
+    g = n(146587),
     m = n(49999);
 function I(t) {
     let { userId: e, skuId: s, nuxGraphic: I, onNuxShow: P, location: T, onAddSuccess: v, onError: y } = t,

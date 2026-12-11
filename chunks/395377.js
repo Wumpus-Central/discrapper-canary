@@ -47,7 +47,7 @@ var s = l(477900),
     Y = l(652215),
     J = l(746080),
     X = l(486974),
-    $ = l(792996);
+    $ = l(146587);
 function Q(e) {
     let { user: i, guildId: l, channelId: n, onClose: r, appContext: t } = e,
         { newestAnalyticsLocation: a } = (0, f.Ay)(),

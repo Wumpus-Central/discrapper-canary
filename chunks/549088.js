@@ -44,7 +44,7 @@ var E = n(815390),
     L = n(998218),
     b = n(321987),
     D = n(652215),
-    v = n(792996),
+    v = n(146587),
     P = n(6612);
 function M(e) {
     let { message: t, footer: n, headerClassName: r, illustration: a, showsCloseWindowText: l, spinner: o } = e;

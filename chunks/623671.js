@@ -8,7 +8,7 @@ var a = e(503698),
     c = e(573435),
     u = e(263577),
     d = e(662010),
-    A = e(792996),
+    A = e(146587),
     x = e(978253);
 let m = { none: void 0, default: x.cH, crunchyroll: r()(x.cH, x.sl) };
 var f = (((l = {}).SIZE_60 = "size-60"), (l.SIZE_72 = "size-72"), (l.SIZE_100 = "size-100"), l);

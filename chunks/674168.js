@@ -22,7 +22,7 @@ var i = n(477900),
     S = n(652215),
     O = n(49999),
     x = n(682901),
-    v = n(792996),
+    v = n(146587),
     L = n(316632);
 let U = (0, i.jsx)(o.h, { color: "nitro-pink", offsetBottom: -1.25, className: L.D7, "aria-hidden": !0 });
 function R(e) {

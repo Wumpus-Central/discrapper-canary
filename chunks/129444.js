@@ -32,7 +32,7 @@ var t = a(477900),
     D = a(652215),
     X = a(682901),
     M = a(246317),
-    T = a(792996),
+    T = a(146587),
     K = a(521857);
 function P(e) {
     let { icon: s, title: a, description: c, footer: l, thumbnailSrc: n, thumbnailImageClassName: r } = e;

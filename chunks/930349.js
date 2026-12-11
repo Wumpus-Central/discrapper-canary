@@ -10,7 +10,7 @@ var t = l(477900),
     g = l(939249),
     v = l(245604),
     f = l(713517),
-    p = l(792996),
+    p = l(146587),
     h = l(779447);
 function b() {
     return (0, t.jsx)("div", { className: h.overlay });
@@ -77,16 +77,16 @@ l.d(
                 { isHoveringOrFocusing: P } = (0, f.A)(N),
                 E = P && !I,
                 S = i.useRef(null),
-                R = y ?? S,
-                w = i.useId(),
+                w = y ?? S,
                 D = i.useId(),
-                L = [w, null != d ? D : void 0, k].filter((e) => null != e).join(" "),
+                R = i.useId(),
+                L = [D, null != d ? R : void 0, k].filter((e) => null != e).join(" "),
                 G =
                     null != C && "add" !== C
                         ? {
                               ...C,
                               onClick: () => {
-                                  (C.onClick(), R.current?.focus());
+                                  (C.onClick(), w.current?.focus());
                               },
                           }
                         : void 0;
@@ -101,11 +101,11 @@ l.d(
                 children: (0, t.jsxs)("div", {
                     className: h.tileInner,
                     children: [
-                        (0, t.jsx)(s.A, { id: w, children: p.intl.formatToPlainString(p.t.kzUdSh, { value: o }) }),
-                        null != d && (0, t.jsx)(s.A, { id: D, children: d }),
+                        (0, t.jsx)(s.A, { id: D, children: p.intl.formatToPlainString(p.t.kzUdSh, { value: o }) }),
+                        null != d && (0, t.jsx)(s.A, { id: R, children: d }),
                         (0, t.jsx)("div", { className: h.content, children: c(E) }),
                         (0, t.jsx)(g.D, {
-                            innerRef: R,
+                            innerRef: w,
                             className: h.tileButton,
                             "aria-label": u,
                             onClick: I ? void 0 : l,

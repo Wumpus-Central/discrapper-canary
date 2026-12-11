@@ -6,7 +6,7 @@ var i = n(477900),
     u = n(287809),
     p = n(927578),
     o = n(885377),
-    c = n(792996);
+    c = n(146587);
 class d extends r.Component {
     render() {
         let { user: t, transitionState: e, onClose: n } = this.props;

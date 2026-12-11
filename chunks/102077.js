@@ -23,7 +23,7 @@ var l = n(477900),
     b = n(31717),
     v = n(914905),
     N = n(650583),
-    k = n(792996),
+    k = n(146587),
     T = n(40974);
 function j(e) {
     let { channelId: t, option: n, keyboardModeEnabled: r } = e,
@@ -170,13 +170,13 @@ function w(e) {
         A.focusFirstVisibleItem();
     }, [A]);
     (0, x.Vo)({ event: _.jej.FOCUS_ATTACHMENT_AREA, handler: L });
-    let M = { isApplicationCommand: I, previousUploadOptions: T, uploadOptions: k },
-        D = i.useRef(M);
+    let D = { isApplicationCommand: I, previousUploadOptions: T, uploadOptions: k },
+        M = i.useRef(D);
     (i.useEffect(() => {
-        D.current = M;
+        M.current = D;
     }),
         i.useEffect(() => {
-            let { isApplicationCommand: e, previousUploadOptions: l, uploadOptions: i } = D.current;
+            let { isApplicationCommand: e, previousUploadOptions: l, uploadOptions: i } = M.current;
             if (e) {
                 let e = [];
                 (l.forEach((t) => {

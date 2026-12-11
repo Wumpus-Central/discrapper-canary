@@ -41,7 +41,7 @@ var r = n(477900),
     G = n(321538),
     V = n(577090),
     Y = n(652215),
-    W = n(792996);
+    W = n(146587);
 function j(e) {
     let { quest: t, questContent: n, questContentPosition: r, questContentRowIndex: i, sourceQuestContent: a } = e,
         o = (0, u.bG)([p.default], () => p.default.getCurrentUser()),

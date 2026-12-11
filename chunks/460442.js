@@ -7,7 +7,7 @@ var r = e(503698),
     l = e(834730),
     a = e(559758),
     u = e(492518),
-    d = e(792996),
+    d = e(146587),
     h = e(279646);
 function x(t) {
     let { icon: s, style: e } = t;

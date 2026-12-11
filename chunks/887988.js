@@ -23,7 +23,7 @@ function k(e) {
     let n = (0, I.getCollectiblesItemAssetUrl)({ skuId: e.skuId, assetFormat: I.CollectiblesItemAssetFormat.STATIC });
     null != n && (0, y.NN)(n).catch(() => {});
 }
-var x = l(792996),
+var x = l(146587),
     j = l(352497),
     N = l(249360);
 function P(e) {
@@ -85,23 +85,23 @@ function E(e) {
         N = k && j,
         E = (0, v.lw)({ pendingValue: A, userValue: I, guildValue: m, guildId: l ?? void 0 }),
         { product: S } = (0, o.q)(E?.skuId),
-        R = C ? null != A : null != y,
-        w =
-            null != E && R
+        w = C ? null != A : null != y,
+        D =
+            null != E && w
                 ? {
                       onClick: () => (0, p.p)({ guildId: l ?? void 0, nameplate: null }),
                       type: j ? "reset" : "remove",
                       accessibleLabel: x.intl.string(j ? x.t.neYqhR : x.t["9zwziY"]),
                   }
                 : void 0,
-        D = i.useCallback(() => {
+        R = i.useCallback(() => {
             (0, c.p)({ analyticsLocations: d, guildId: l ?? void 0, stackingBehavior: "stack", returnRef: s });
         }, [d, l]);
     return (0, t.jsx)(b.A, {
         buttonRef: s,
-        affordance: k && !j ? "add" : w,
+        affordance: k && !j ? "add" : D,
         variant: "bar",
-        onClick: D,
+        onClick: R,
         fieldA11yLabel: x.intl.string(x.t.x5CoXR),
         editButtonA11yLabel: x.intl.string(x.t.BwdeM1),
         currentValueA11yLabel: (0, f.ll)({

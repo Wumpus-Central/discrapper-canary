@@ -17,7 +17,7 @@ var i = n(477900),
     E = n(86944),
     f = n(290261),
     m = n(652215),
-    b = n(792996),
+    b = n(146587),
     j = n(496434);
 function k(e) {
     let { guild: t, channel: n, onClose: l, newChannel: g, inSettings: x, ...p } = e,

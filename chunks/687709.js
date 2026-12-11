@@ -6,7 +6,7 @@ var n = i(620632),
     a = i(966833),
     o = i(157559),
     c = i(652215),
-    g = i(792996);
+    g = i(146587);
 let d = {
     async pinMessage(t, e) {
         let { id: i, name: r } = t;

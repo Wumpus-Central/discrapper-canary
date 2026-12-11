@@ -15,72 +15,74 @@ var s = a(477900),
     v = a(47167),
     b = a(713654),
     y = a(495273),
-    C = a(7584),
-    N = a(808728),
-    k = a(792996),
-    p = a(944304);
-function f(e) {
+    C = a(143133),
+    N = a(7584),
+    k = a(808728),
+    p = a(146587),
+    f = a(290782),
+    E = a(944304);
+function A(e) {
     let { onClose: t, handleReviewPermissions: a, transitionState: l } = e;
     function i(e) {
         return (0, s.jsx)(o.E, { tag: "span", variant: "body-md/medium", color: "text-strong", children: e });
     }
     let r = n.useMemo(
         () => [
-            { variant: "secondary", text: k.intl.string(k.t["ETE/oC"]), onClick: t },
-            { variant: "primary", text: k.intl.string(k.t.bEnleq), onClick: a },
+            { variant: "secondary", text: p.intl.string(p.t["ETE/oC"]), onClick: t },
+            { variant: "primary", text: p.intl.string(p.t.bEnleq), onClick: a },
         ],
         [a, t],
     );
     return (0, s.jsx)(c.a, {
-        title: k.intl.string(k.t.PJOCL6),
+        title: p.intl.string(p.t.PJOCL6),
         actions: r,
         onClose: t,
         transitionState: l,
         children: (0, s.jsxs)("ul", {
-            className: p.Dj,
+            className: E.Dj,
             children: [
                 (0, s.jsxs)("li", {
-                    className: p.KN,
+                    className: E.KN,
                     children: [
                         (0, s.jsx)("div", {
-                            className: p.P0,
-                            children: (0, s.jsx)(j.A, { emojiName: C.Ay.getByName("eyes")?.surrogates, alt: "" }),
+                            className: E.P0,
+                            children: (0, s.jsx)(j.A, { emojiName: N.Ay.getByName("eyes")?.surrogates, alt: "" }),
                         }),
                         (0, s.jsx)(o.E, {
                             variant: "body-md/normal",
                             color: "text-muted",
-                            children: k.intl.format(k.t["8JzOBn"], { emphasisHook: i }),
+                            children: p.intl.format(p.t["8JzOBn"], { emphasisHook: i }),
                         }),
                     ],
                 }),
                 (0, s.jsxs)("li", {
-                    className: p.KN,
+                    className: E.KN,
                     children: [
                         (0, s.jsx)("div", {
-                            className: p.P0,
+                            className: E.P0,
                             children: (0, s.jsx)(j.A, {
-                                emojiName: C.Ay.getByName("star_struck")?.surrogates,
+                                emojiName: N.Ay.getByName("star_struck")?.surrogates,
                                 alt: "",
                             }),
                         }),
                         (0, s.jsx)(o.E, {
                             variant: "body-md/normal",
                             color: "text-muted",
-                            children: k.intl.format(k.t.UcGDkt, { emphasisHook: i }),
+                            children: p.intl.format(p.t.UcGDkt, { emphasisHook: i }),
                         }),
                     ],
                 }),
                 (0, s.jsxs)("li", {
-                    className: p.KN,
+                    className: E.KN,
                     children: [
                         (0, s.jsx)("div", {
-                            className: p.P0,
-                            children: (0, s.jsx)(j.A, { emojiName: C.Ay.getByName("books")?.surrogates, alt: "" }),
+                            className: E.P0,
+                            children: (0, s.jsx)(j.A, { emojiName: N.Ay.getByName("books")?.surrogates, alt: "" }),
                         }),
                         (0, s.jsx)(o.E, {
                             variant: "body-md/normal",
                             color: "text-muted",
-                            children: k.intl.format(k.t.kALJ5q, { emphasisHook: i }),
+                            children: p.intl.format(p.t.kALJ5q, { emphasisHook: i }),
                         }),
                     ],
                 }),
@@ -88,7 +90,7 @@ function f(e) {
         }),
     });
 }
-function E(e) {
+function P(e) {
     let { channel: t, selected: a, onChange: l } = e,
         i = (0, v.Ay)(t),
         r = (0, b.gU)(t) ?? d.TextIcon,
@@ -98,15 +100,15 @@ function E(e) {
     return (0, s.jsxs)(m.D, {
         "aria-label": i ?? void 0,
         "aria-checked": a,
-        className: p.qC,
+        className: E.qC,
         onClick: c,
         children: [
             (0, s.jsxs)("div", {
-                className: p.yB,
+                className: E.yB,
                 children: [
-                    (0, s.jsx)(r, { className: p.p, size: "xs", color: "currentColor" }),
+                    (0, s.jsx)(r, { className: E.p, size: "xs", color: "currentColor" }),
                     (0, s.jsx)(o.E, {
-                        className: p.HA,
+                        className: E.HA,
                         variant: "body-md/medium",
                         color: "text-default",
                         lineClamp: 1,
@@ -114,7 +116,7 @@ function E(e) {
                     }),
                 ],
             }),
-            (0, s.jsx)("div", { className: p.Mv, children: (0, s.jsx)(x.P, { checked: a }) }),
+            (0, s.jsx)("div", { className: E.Mv, children: (0, s.jsx)(x.P, { checked: a }) }),
         ],
     });
 }
@@ -124,65 +126,65 @@ a.d(
     {
         default: function (e) {
             let { transitionState: t, onClose: a, guildId: l, startingChannelId: d } = e,
-                m = (0, r.yK)([N.A], () => {
-                    let e = N.A.getChannels(l);
-                    return (e[N.I] ?? [])
+                m = (0, r.yK)([k.A], () => {
+                    let e = k.A.getChannels(l);
+                    return (e[k.I] ?? [])
                         .concat(e.VOCAL ?? [])
                         .filter((e) => (0, g.A)(e.channel))
                         .map((e) => e.channel);
                 }),
                 [x, j] = n.useState(0),
                 v = m.find((e) => e.id === d),
-                [b, C] = n.useState(null != v ? [v] : []),
-                A = b.length === m.length,
-                P = n.useCallback(() => {
+                [b, N] = n.useState(null != v ? [v] : []),
+                S = b.length === m.length,
+                B = n.useCallback(() => {
                     j(1);
                 }, [j]),
-                S = n.useCallback(
+                K = n.useCallback(
                     (e) => {
-                        C((t) => (t.includes(e) ? [...i().pull(t, e)] : [...t, e]));
+                        N((t) => (t.includes(e) ? [...i().pull(t, e)] : [...t, e]));
                     },
-                    [C],
+                    [N],
                 ),
-                B = n.useCallback(() => {
-                    A ? C([]) : C(m);
-                }, [A, m, C]),
-                K = n.useCallback(() => {
+                T = n.useCallback(() => {
+                    S ? N([]) : N(m);
+                }, [S, m, N]),
+                q = n.useCallback(() => {
                     b.forEach((e) => {
                         let t = (0, y.es)(e, e.accessPermissions, !0);
                         ((0, h.R$)(e.id, [t]), a());
                     });
                 }, [b, a]),
-                T = n.useMemo(
+                z = n.useMemo(
                     () => [
-                        { variant: "secondary", text: k.intl.string(k.t["ETE/oC"]), onClick: a },
-                        { variant: "primary", text: k.intl.string(k.t.PggHmu), onClick: K, disabled: 0 === b.length },
+                        { variant: "secondary", text: p.intl.string(p.t["ETE/oC"]), onClick: a },
+                        { variant: "primary", text: p.intl.string(p.t.PggHmu), onClick: q, disabled: 0 === b.length },
                     ],
-                    [K, a, b.length],
+                    [q, a, b.length],
                 );
             return 0 === x
-                ? (0, s.jsx)(f, { handleReviewPermissions: P, onClose: a, transitionState: t })
+                ? (0, s.jsx)(A, { handleReviewPermissions: B, onClose: a, transitionState: t })
                 : (0, s.jsxs)(c.a, {
-                      title: k.intl.string(k.t.y77PiT),
-                      subtitle: k.intl.string(k.t.ZSzBe5),
-                      actions: T,
+                      title: p.intl.string(p.t.y77PiT),
+                      subtitle: p.intl.string(p.t.ZSzBe5),
+                      actions: z,
                       onClose: a,
                       transitionState: t,
                       input: (0, s.jsxs)("div", {
-                          className: p.TY,
+                          className: E.TY,
                           children: [
                               (0, s.jsx)(o.E, {
-                                  className: p.ko,
+                                  className: E.ko,
                                   variant: "body-xs/semibold",
                                   color: "text-muted",
-                                  children: k.intl.format(k.t.rrYCq2, { count: m.length }),
+                                  children: p.intl.format(p.t.rrYCq2, { count: m.length }),
                               }),
                               (0, s.jsx)("div", {
-                                  className: p.L7,
+                                  className: E.L7,
                                   children: (0, s.jsx)(u.S, {
-                                      onChange: B,
-                                      checked: A,
-                                      label: k.intl.string(k.t.l4rqaz),
+                                      onChange: T,
+                                      checked: S,
+                                      label: p.intl.string((0, C.dU)(p.t.l4rqaz, f.default.Ezf8hl)),
                                       labelType: "secondary",
                                   }),
                               }),
@@ -190,17 +192,17 @@ a.d(
                       }),
                       children: [
                           (0, s.jsx)("div", {
-                              className: p.XK,
+                              className: E.XK,
                               children: m.map((e) =>
-                                  (0, s.jsx)(E, { channel: e, selected: b.includes(e), onChange: S }, e.id),
+                                  (0, s.jsx)(P, { channel: e, selected: b.includes(e), onChange: K }, e.id),
                               ),
                           }),
                           (0, s.jsx)("div", {
-                              className: p.PE,
+                              className: E.PE,
                               children: (0, s.jsx)(o.E, {
                                   variant: "body-xs/normal",
                                   color: "text-muted",
-                                  children: k.intl.format(k.t["OP/pKr"], {
+                                  children: p.intl.format(p.t["OP/pKr"], {
                                       emphasisHook: function (e) {
                                           return (0, s.jsx)(o.E, {
                                               tag: "span",

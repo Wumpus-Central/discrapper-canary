@@ -1,6 +1,6 @@
 var i = n(573648),
     r = n(327891),
-    a = n(792996);
+    a = n(146587);
 let s = "twitch:";
 class l extends r.Ay {
     constructor(e) {

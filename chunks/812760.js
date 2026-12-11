@@ -15,7 +15,7 @@ var l = n(477900),
     f = n(531685),
     C = n(993408),
     x = n(805251),
-    p = n(792996),
+    p = n(146587),
     S = n(543136);
 let A = function (e) {
     let { category: t, daysRemainingText: n = p.t.Io7ozn, className: s } = e;

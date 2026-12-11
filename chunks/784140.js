@@ -42,7 +42,7 @@ function T(t) {
 var b = i(568065),
     j = i(652215),
     _ = i(912510),
-    g = i(792996),
+    g = i(146587),
     y = i(115087);
 function N(t) {
     return (0, s.jsx)(o.BoostGemIcon, { ...t, color: a.A.unsafe_rawColors.GUILD_BOOSTING_PINK_REFRESH });

@@ -8,7 +8,7 @@ var t = l(477900),
     u = l(171576),
     d = l(323073),
     h = l(506164),
-    g = l(792996),
+    g = l(146587),
     m = l(814316);
 function A(e) {
     let { guild: n, channelId: l } = e,

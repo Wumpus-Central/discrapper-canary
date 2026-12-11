@@ -20,7 +20,7 @@ var c = s(477900),
     b = s(168543),
     x = s(425853),
     v = s(258576),
-    y = s(792996),
+    y = s(146587),
     P = s(892715);
 function m(e) {
     let { guildId: t, projectId: s } = e,

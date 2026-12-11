@@ -36,7 +36,7 @@ function u(r) {
     });
 }
 var m = n(258576),
-    x = n(792996);
+    x = n(146587);
 function h(r) {
     let { appName: e, permissions: n, description: c, onDecide: a, ...l } = r;
     function d(r) {

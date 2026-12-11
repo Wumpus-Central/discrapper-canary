@@ -1,7 +1,7 @@
 var l = t(951178),
     a = t(811587),
     u = t(258576),
-    r = t(792996);
+    r = t(146587);
 let i = [
         [l.q7.BOT, u.default.UnoAgo],
         [l.q7.ACTIVITY, u.default["I88/iG"]],

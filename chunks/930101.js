@@ -16,7 +16,7 @@ var l = t(477900),
     f = t(652215),
     A = t(307731),
     y = t(682901),
-    I = t(792996),
+    I = t(146587),
     k = t(17508);
 function C(e) {
     let { emojiNode: n, isCustomEmoji: t, nonce: l } = e;

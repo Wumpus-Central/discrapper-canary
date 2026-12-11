@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(534514),
-    a = t(834730),
+    a = t(534514),
+    r = t(834730),
     o = t(43990),
     c = t(597798),
     u = t(628983),
@@ -13,10 +13,10 @@ var i = t(477900),
     g = t(175203),
     C = t(426660),
     x = t(403362),
-    p = t(597886),
-    f = t(110618),
+    f = t(597886),
+    p = t(110618),
     E = t(743115),
-    I = t(792996),
+    I = t(146587),
     j = t(853325);
 t.d(
     n,
@@ -30,7 +30,7 @@ t.d(
                         ? (0, h.Ze)(t.guild_id, () => c.default.selectVoiceChannel(t.id))
                         : c.default.selectVoiceChannel(t.id);
                 }, [t.id, t.guild_id, N]),
-                T = n.filter((e) => e.type === p.wY.VOICE),
+                T = n.filter((e) => e.type === f.wY.VOICE),
                 S = (0, A.Ay)(t),
                 b = 4 === T.length ? 2 : 3,
                 y = (0, s.yK)([u.A], () => T.map((e) => u.A.getParticipant(t.id, e.id)).filter(x.Vq), [t.id, T]);
@@ -59,14 +59,14 @@ t.d(
                                 ),
                             ),
                     }),
-                    (0, i.jsx)(r.D, { className: j.HA, variant: "heading-xxl/medium", children: S }),
+                    (0, i.jsx)(a.D, { className: j.HA, variant: "heading-xxl/medium", children: S }),
                     (0, i.jsx)("div", {
                         className: j.Nu,
-                        children: (0, i.jsx)(a.E, {
+                        children: (0, i.jsx)(r.E, {
                             tag: "div",
                             color: "text-default",
                             variant: "heading-lg/medium",
-                            children: (0, f.DO)(t, T),
+                            children: (0, p.DO)(t, T),
                         }),
                     }),
                     (0, i.jsxs)("div", {

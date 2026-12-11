@@ -12,7 +12,7 @@ let l = (0, n(945810).mj)({
 });
 var o = n(979816),
     E = n(890634),
-    A = n(792996),
+    A = n(146587),
     s = (((r = {}).NEW = "new"), (r.RECOMMENDED = "recommended"), (r.BETA = "beta"), (r.ALPHA = "alpha"), r);
 let S = {
     [E.uh.SPAM_LINK]: {

@@ -19,7 +19,7 @@ var r = n(503698),
     A = n(773955),
     j = n(850183),
     T = n(103355),
-    I = n(792996),
+    I = n(146587),
     C = n(386522);
 function L(t) {
     let { className: e, creator: n, guildId: r, isNew: m, guildEvent: A, eventPreview: j, recurrenceId: L } = t,

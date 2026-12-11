@@ -149,7 +149,7 @@ var _ = e(742589),
     U = e(250627),
     V = e(232296),
     D = e(284683),
-    k = e(792996),
+    k = e(146587),
     P = e(660516);
 function y(i) {
     let { guildId: s, productId: e } = i,

@@ -7,7 +7,7 @@ e(938796);
 var s = e(951178),
     i = e(685033),
     c = e(258576),
-    o = e(792996);
+    o = e(146587);
 function b() {
     return [
         { value: "collaborators", label: o.intl.string(c.default["a/Tlqf"]) },

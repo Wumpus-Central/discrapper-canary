@@ -26,7 +26,7 @@ var j = n(47167),
     G = n(111487),
     k = n(652215),
     M = n(340837),
-    L = n(792996),
+    L = n(146587),
     _ = n(374636);
 function U(e) {
     let { title: l, emojiId: n, emojiName: a, icon: t, completed: r, Icon: c, onClick: h, ...x } = e,

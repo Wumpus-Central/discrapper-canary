@@ -21,7 +21,7 @@ var l = t(477900),
     v = t(834730),
     P = t(95635),
     y = t(258576),
-    k = t(792996);
+    k = t(146587);
 function I(e) {
     let { importing: n, disabled: t = !1, icon: r = P.UploadIcon, onClick: s } = e,
         i = k.intl.string(y.default.tx8Azx);

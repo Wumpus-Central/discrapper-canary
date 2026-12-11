@@ -28,7 +28,7 @@ var t = e(477900),
     C = e(985481),
     b = e(259960),
     U = e(239093),
-    D = e(792996),
+    D = e(146587),
     G = e(52111);
 function S() {
     return (0, t.jsx)(j.E, { variant: "body-md/normal", color: "text-muted", children: D.intl.string(D.t["I2H0/E"]) });

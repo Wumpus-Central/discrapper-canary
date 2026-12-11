@@ -18,7 +18,7 @@ var i = n(284009),
     m = n(30529),
     g = n(975571),
     T = n(544105),
-    S = n(792996),
+    S = n(146587),
     N = n(731854);
 let C = new d.A("GameConsoleManager");
 async function O(e) {

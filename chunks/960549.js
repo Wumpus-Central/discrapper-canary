@@ -38,7 +38,7 @@ var e = t(477900),
     k = t(993401),
     F = t(652215),
     R = t(996988),
-    B = t(792996),
+    B = t(146587),
     H = t(260155);
 function z(i) {
     let { user: l, activity: t, onAction: n } = i,

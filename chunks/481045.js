@@ -12,7 +12,7 @@ var d = e(253932),
     j = e(365258),
     v = e(926418),
     x = e(478566),
-    C = e(792996),
+    C = e(146587),
     g = e(599583);
 function p() {
     (0, u.openUserSettings)(o.X.ACTIVITY_PRIVACY_PANEL);

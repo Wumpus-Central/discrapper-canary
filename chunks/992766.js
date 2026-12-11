@@ -31,7 +31,7 @@ var i = n(164636),
 function Y(e) {
     return null != e ? (0, m.k)(e === X.f$.XBOX ? C.A : k.A) : v.MobilePhoneControllerIcon;
 }
-var w = n(792996);
+var w = n(146587);
 function x(e) {
     let t = (0, i.bG)([g.A], () => g.A.getChannelId() === e.id),
         p = (0, G.A)(),

@@ -14,7 +14,7 @@ var i = e(477900),
     b = e(682163),
     C = e(808728),
     T = e(71393),
-    G = e(792996),
+    G = e(146587),
     I = e(645781);
 function D(t) {
     let { createdGuildId: n, hasFooter: e = !0, onClose: D, onChannelPromptCompleted: u, isSlideReady: L } = t,

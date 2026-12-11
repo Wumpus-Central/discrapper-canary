@@ -12,7 +12,7 @@ var l = e(350835),
     x = e(652215);
 let m = new Set([x.fg2.LEAGUE_OF_LEGENDS, x.fg2.ROBLOX, x.fg2.TWITCH, x.fg2.YOUTUBE]);
 var f = e(190915),
-    g = e(792996);
+    g = e(146587);
 function p(t) {
     let n = (0, A.A)(t.session_id),
         e = (function (t) {

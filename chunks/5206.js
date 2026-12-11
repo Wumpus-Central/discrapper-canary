@@ -193,7 +193,7 @@ var eO = n(811941),
 n(827669);
 var eB = n(294920),
     eK = n(478644),
-    eV = n(792996),
+    eV = n(146587),
     ez = n(806686),
     eW = n(495088);
 function eq(e, t, n) {
@@ -285,7 +285,7 @@ let e$ = i.memo(function (e) {
         e4 = (0, eC.n)(C);
     (0, eG.N_)(E, ek, C.id);
     let { eventEmitter: e7, handleEditorSelectionChanged: e5 } = (0, eG.ml)(ey, c, d),
-        e6 = i.useCallback(
+        e8 = i.useCallback(
             (e) => {
                 function t(e) {
                     return (
@@ -366,7 +366,7 @@ let e$ = i.memo(function (e) {
             },
             [T, X, Y, C.id, ed, en, e4],
         ),
-        { submit: e8, handleSubmit: e9 } = (0, eG.Zx)(e6, E, ey, eT, C.id),
+        { submit: e6, handleSubmit: e9 } = (0, eG.Zx)(e8, E, ey, eT, C.id),
         { autocompleteRef: te, handleMaybeShowAutocomplete: tt, handleHideAutocomplete: tn } = (0, eG.v7)(),
         tl = i.useCallback(() => eT?.current?.hide(), []),
         { editorHeight: ti, handleResize: ts } = (0, eG.ck)(y),
@@ -392,8 +392,8 @@ let e$ = i.memo(function (e) {
         { expressionPickerView: td, shouldHideExpressionPicker: tu, handleOuterClick: th } = (0, eG.MD)(E, ey, C.id),
         { handleAutocompleteVisibilityChange: tm } = (0, eG.uW)(E, C.id),
         tg = (0, eG.NO)(ey),
-        tp = (0, eG.Vu)(e8, E, ey),
-        tA = (0, eG.C)({ editorRef: ey, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e6 });
+        tp = (0, eG.Vu)(e6, E, ey),
+        tA = (0, eG.C)({ editorRef: ey, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e8 });
     (0, ev.R)(e7, C.guild_id, C.id);
     let [tf, tC] = i.useState(!1),
         tE = i.useCallback(() => {
@@ -513,7 +513,7 @@ let e$ = i.memo(function (e) {
                                                         onBlur: b,
                                                         onFocus: v,
                                                         onKeyDown: j,
-                                                        onSubmit: e8,
+                                                        onSubmit: e6,
                                                         onTab: ta,
                                                         onEnter: tr,
                                                         onSpace: to,
@@ -583,7 +583,7 @@ let e$ = i.memo(function (e) {
                                                 (0, l.jsx)(W.$, {
                                                     ...e,
                                                     onClick: () => {
-                                                        e8(c);
+                                                        e6(c);
                                                     },
                                                     disabled: 0 === c.length && 0 === X.length,
                                                     size: "sm",
@@ -635,7 +635,7 @@ let e$ = i.memo(function (e) {
                             expressionPickerView: td,
                             type: E,
                             editorRef: ey,
-                            onSendMessage: e8,
+                            onSendMessage: e6,
                             onSendSticker: () => {},
                             onVisibilityChange: tm,
                             editorHeight: ti,
@@ -832,8 +832,8 @@ let e4 = (0, n(945810).mj)({
 });
 var e7 = n(319365),
     e5 = n(151271),
-    e6 = n(407278),
-    e8 = n(81400),
+    e8 = n(407278),
+    e6 = n(81400),
     e9 = n(353182),
     te = n(727875);
 function tt(e) {
@@ -895,7 +895,7 @@ function tc(e) {
 function td(e) {
     let { guild: t } = e,
         { analyticsLocations: n } = (0, es.Ay)(ei.A.AUTOMOD_PROFILE_QUARANTINE_ALERT),
-        [i, s] = (0, e8.j8)({ guildId: t?.id ?? "", analyticsLocations: n }),
+        [i, s] = (0, e6.j8)({ guildId: t?.id ?? "", analyticsLocations: n }),
         a = s ? eV.intl.string(eV.t["9ph2v7"]) : eV.intl.string(eV.t.ldh9Cg),
         r = s ? eV.intl.string(eV.t["/PGQf0"]) : eV.intl.string(eV.t.WikgZ1);
     return (0, l.jsx)("div", {
@@ -1216,18 +1216,18 @@ let t2 = i.memo(function (e) {
     });
 var t7 = n(208343),
     t5 = n(31408),
-    t6 = n(810685),
-    t8 = n(806621),
+    t8 = n(810685),
+    t6 = n(806621),
     t9 = n(596344);
 let ne = function (e, t) {
-    let n = (0, t8.r)(t),
+    let n = (0, t6.r)(t),
         l = (0, h.bG)([t9.A], () => t9.A.getMessages(t.id).length > 0, [t]);
     return null != e && e.hasFlag(eH.nhx.QUARANTINED) && n && !l;
 };
 var nt = n(831502);
 let nn = function () {
     return (0, l.jsx)(tt, {
-        bannerIcon: (0, l.jsx)(t6.M, { alt: "", width: 80, height: 40 }),
+        bannerIcon: (0, l.jsx)(t8.M, { alt: "", width: 80, height: 40 }),
         bannerHeader: eV.intl.string(eV.t.EouHwv),
         bannerSubtext: eV.intl.format(eV.t.PThBel, { appealLink: nt.q }),
     });
@@ -2045,7 +2045,7 @@ let nY = i.memo(function (e) {
         m = (0, tK.A)(),
         g = ne(nA.default.getCurrentUser(), a),
         [p] = (0, tm.c)(r?.id),
-        A = (0, e8.uZ)(r?.id),
+        A = (0, e6.uZ)(r?.id),
         C = (0, h.bG)([nA.default], () => nA.default.getCurrentUser()),
         E = (0, h.bG)([ti.Ay], () => null != C && (ti.Ay.getMember(r?.id ?? "", C?.id)?.isPending ?? !1)),
         x = (0, h.bG)([t$.A], () => t$.A.isEnabled()),
@@ -2063,7 +2063,7 @@ let nY = i.memo(function (e) {
         v = (0, h.bG)([tZ.Ay, tl.default], () => tZ.Ay.getUserCombo(tl.default.getId(), a.id)),
         j = (0, S.rj)(a),
         T = (0, S.aW)(a),
-        N = (0, e6.L)(a.id),
+        N = (0, e8.L)(a.id),
         M = j.length > 0 || a.rateLimitPerUser > 0 || null != v || null != T || N,
         { showLinkedLobbyApplicationLoadingIndicator: R } = (0, ny.A)(a.linkedLobby),
         D = e4.useConfig({ location: "ChannelChat" }).announcementComposer,

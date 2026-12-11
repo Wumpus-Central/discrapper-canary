@@ -105,7 +105,7 @@ var P = i(414184),
     J = i(363075),
     Z = i(19399),
     q = i(682901),
-    $ = i(792996);
+    $ = i(146587);
 function X() {
     let e = (0, J.r6)(),
         t = (0, r.bG)([u.default], () => u.default.getCurrentUser()?.isPremiumGroupMember() === !0);

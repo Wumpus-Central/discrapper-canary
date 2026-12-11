@@ -52,7 +52,7 @@ var u = l(369606),
     y = l(534514),
     A = l(49303),
     I = l(338532),
-    C = l(792996),
+    C = l(146587),
     E = l(448492);
 function S() {
     return (0, i.jsx)("div", {
@@ -324,7 +324,7 @@ function eI(e, t, n) {
                 l.e(991625),
                 l.e(230029),
                 l.e(488926),
-                l.e(398384),
+                l.e(251400),
                 l.e(203112),
                 l.e(762831),
                 l.e(665509),
@@ -631,12 +631,12 @@ var eQ = l(83827),
     e2 = l(573435),
     e3 = l(409626),
     e6 = l(692969),
-    e9 = l(396583),
-    e4 = l(46653),
+    e4 = l(396583),
+    e9 = l(46653),
     e8 = l(994500);
 function e5(e, t) {
     let l = t.user_id,
-        n = (0, M.bG)([e4.default], () => e4.default.getId() === l, [l]);
+        n = (0, M.bG)([e9.default], () => e9.default.getId() === l, [l]);
     return er(e, l, { showYouSuffix: n });
 }
 function e7(e) {
@@ -1564,7 +1564,7 @@ function tF(e) {
                 a = i <= 0,
                 r = i - (Math.ceil(i / ep.A.Millis.DAY) - 1) * ep.A.Millis.DAY;
             return (
-                (0, e9.A)(() => n(Date.now()), a ? null : r),
+                (0, e4.A)(() => n(Date.now()), a ? null : r),
                 s.useMemo(
                     () => ({
                         ended: a,
@@ -1758,8 +1758,8 @@ function t3(e) {
     });
 }
 var t6 = l(22231),
-    t9 = l(445187);
-function t4(e) {
+    t4 = l(445187);
+function t9(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
             () => (0, a.H)({ width: d, height: o, intrinsicWidth: 288, intrinsicHeight: 192, style: u }),
@@ -1936,7 +1936,7 @@ function lh(e) {
     let { guildId: t, requirement: l, onClick: n } = e;
     return (0, i.jsx)(T, {
         className: lf.p$,
-        illustration: t4,
+        illustration: t9,
         title: C.intl.string(J.default.ULK65a),
         body: C.intl.format(null != l ? J.default.JDAHQV : J.default.LeSGal, { memberCount: 3 }),
         action:
@@ -2381,7 +2381,7 @@ function lJ(e) {
                                     l.e(281342),
                                     l.e(967850),
                                     l.e(570385),
-                                    l.e(398384),
+                                    l.e(251400),
                                     l.e(164483),
                                     l.e(67909),
                                     l.e(916885),
@@ -2802,8 +2802,8 @@ function l6(e) {
         }),
     });
 }
-var l9 = l(742452);
-function l4(e) {
+var l4 = l(742452);
+function l9(e) {
     return e.artist_external_id;
 }
 function l8(e) {
@@ -2820,12 +2820,12 @@ function l8(e) {
     return 0 === a.ranked_artists.length
         ? null
         : (0, i.jsx)("div", {
-              className: l9.U,
+              className: l4.U,
               children: (0, i.jsx)(l6, {
                   label: lR(lC.TOP_ARTISTS),
                   items: a.ranked_artists,
                   isCompact: n,
-                  getItemKey: l4,
+                  getItemKey: l9,
                   renderItem: m,
                   onScrollEndChange: d,
               }),
@@ -2954,7 +2954,7 @@ function ni(e) {
                                     l.e(991625),
                                     l.e(230029),
                                     l.e(488926),
-                                    l.e(398384),
+                                    l.e(251400),
                                     l.e(203112),
                                     l.e(13566),
                                     l.e(665509),
@@ -3564,7 +3564,7 @@ function nB(e) {
     if (0 === a.ranked_songs.length) return null;
     let h = a.ranked_songs.find((e) => e.track_external_id === d) ?? null;
     return (0, i.jsxs)("div", {
-        className: l9.U,
+        className: l4.U,
         ref: r,
         children: [
             (0, i.jsx)(l6, {
@@ -3616,13 +3616,13 @@ var nJ = l(485845),
     n2 = l(155718),
     n3 = l(991898),
     n6 = l(933958),
-    n9 = l(627363),
-    n4 = l(712440),
+    n4 = l(627363),
+    n9 = l(712440),
     n8 = l(733110),
     n5 = l(488926),
     n7 = l(487887);
 async function ie(e) {
-    null == ed.A.getApplication(n7.NW) && (await (0, n9.TA)(n7.NW));
+    null == ed.A.getApplication(n7.NW) && (await (0, n4.TA)(n7.NW));
     let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n7.NW);
     return await (0, n3.su)({ channelId: e, applicationId: n7.NW, isStart: t, renderInFramePool: !0 });
 }
@@ -3657,14 +3657,14 @@ let id = {
                               : null,
                   })
                 : (0, i.jsxs)("div", {
-                      className: t9.kL,
+                      className: t4.kL,
                       children: [
-                          null != c && (0, i.jsx)("img", { className: t9.Sl, src: c, alt: "" }),
+                          null != c && (0, i.jsx)("img", { className: t4.Sl, src: c, alt: "" }),
                           null != r &&
                               (0, i.jsx)(_.E, {
                                   variant: "body-md/normal",
                                   color: "text-subtle",
-                                  className: t9.Qq,
+                                  className: t4.Qq,
                                   children: r,
                               }),
                       ],
@@ -3980,7 +3980,7 @@ let id = {
                     "edit" === r && null == n
                         ? (0, i.jsx)(D, {
                               minHeight: 273,
-                              graphic: (0, i.jsx)(t4, { alt: "", ariaHidden: !0, width: 200 }),
+                              graphic: (0, i.jsx)(t9, { alt: "", ariaHidden: !0, width: 200 }),
                               title: C.intl.string(J.default.v59XPT),
                               subtitle: C.intl.string(J.default.Bayri1),
                           })
@@ -4229,8 +4229,8 @@ let id = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n8.A.getFetchStateForApplication(n7.NW) === n8.FetchState.NOT_FETCHED && n4.A.fetch([n7.NW]),
-                            null == ed.A.getApplication(n7.NW) && (0, n9.TA)(n7.NW));
+                        (n8.A.getFetchStateForApplication(n7.NW) === n8.FetchState.NOT_FETCHED && n9.A.fetch([n7.NW]),
+                            null == ed.A.getApplication(n7.NW) && (0, n4.TA)(n7.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),
                 m = s.useRef(!1);

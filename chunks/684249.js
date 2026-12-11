@@ -6,7 +6,7 @@ var a = n(776231),
     s = n(486020),
     l = n(652215);
 let { API_ENDPOINT: o, CDN_HOST: d } = window.GLOBAL_ENV;
-var c = n(792996);
+var c = n(146587);
 function u() {
     return { id: 0, name: c.intl.string(c.t.E407b7) };
 }

@@ -9,7 +9,7 @@ var l = n(477900),
     d = n(576705),
     m = n(450149),
     A = n(652215),
-    p = n(792996),
+    p = n(146587),
     h = n(142893);
 function f(e) {
     let { isLoading: t, noText: n, noImage: i, previewText: a, className: s } = e;

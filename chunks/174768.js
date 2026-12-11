@@ -27,7 +27,7 @@ var r = n(435558),
     L = n(53799),
     b = n(403362),
     D = n(652215),
-    v = n(792996);
+    v = n(146587);
 let P = "seenQSTutorial";
 function M(e) {
     return e === d.rD.USER || e === d.rD.USER_GLOBAL;

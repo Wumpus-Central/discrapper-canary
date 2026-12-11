@@ -5087,6 +5087,38 @@
     }
   },
   {
+    "name": "2026-11-copy-refresh-v2",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "highlightChanges": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "highlightChanges": false
+      },
+      "2": {
+        "enabled": true,
+        "highlightChanges": true
+      },
+      "3": {
+        "enabled": true,
+        "highlightChanges": false,
+        "useV3Copy": true
+      },
+      "4": {
+        "enabled": true,
+        "highlightChanges": true,
+        "useV3Copy": true
+      }
+    }
+  },
+  {
     "name": "2026-11-cross-platform-game-bar",
     "kind": "user",
     "defaultConfig": {

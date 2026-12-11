@@ -15,7 +15,7 @@ var a = i(477900),
     C = i(53505),
     f = i(652215),
     g = i(315290),
-    b = i(792996),
+    b = i(146587),
     A = i(27977);
 function v(t) {
     let { email: e, setEmail: i, claimRequired: p, onSuccess: C, onClose: f } = t,

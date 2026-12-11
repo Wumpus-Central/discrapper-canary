@@ -15,7 +15,7 @@ var s = n(477900),
     p = n(77692),
     g = n(438437),
     A = n(306417),
-    f = n(792996),
+    f = n(146587),
     y = n(588466);
 function j(e) {
     let { didSelfVote: t, label: n, percentage: i } = e;

@@ -65,7 +65,7 @@ var j =
         (i[(i.SAFETY_TIPS = 1)] = "SAFETY_TIPS"),
         (i[(i.TAKE_ACTION = 2)] = "TAKE_ACTION"),
         i),
-    R = e(792996);
+    R = e(146587);
 function v(t) {
     let { senderId: n, trackAnalyticsEvent: e, onNavigate: i } = t,
         a = (0, x.bG)([E.default], () => {

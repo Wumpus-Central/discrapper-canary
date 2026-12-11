@@ -3,7 +3,7 @@ var r = e(620632),
     i = e(909289),
     h = e(679787),
     a = e(652215),
-    p = e(792996);
+    p = e(146587);
 let s = /^#?[0-9a-fA-F]{6}$/;
 function c(t) {
     if (!s.test(t)) throw Error("Invalid guild theme preview color.");

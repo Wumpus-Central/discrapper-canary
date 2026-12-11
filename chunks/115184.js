@@ -11,7 +11,7 @@ var a = n(858899),
     E = n(253400),
     d = n(179581),
     u = n(652215),
-    y = n(792996);
+    y = n(146587);
 function A(t, e) {
     ((0, a.P0)({ text: t, variant: "critical" }), g.A.captureException(e));
 }

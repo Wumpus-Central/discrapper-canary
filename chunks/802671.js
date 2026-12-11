@@ -23,7 +23,7 @@ function k(e, t, a) {
 var S = l(628049),
     I = l(568065),
     h = l(53776),
-    C = l(792996);
+    C = l(146587);
 let [A, y] = (0, m.A)();
 function j(e) {
     return e?.plans[Math.ceil((e?.plans.length - 1) / 2)]?.id;

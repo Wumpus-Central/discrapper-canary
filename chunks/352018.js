@@ -17,7 +17,7 @@ var i = n(477900),
     m = n(693409),
     g = n(806931),
     T = n(682901),
-    S = n(792996),
+    S = n(146587),
     N = n(138302);
 function C(e) {
     let { className: t } = e;

@@ -9,7 +9,7 @@ var r = _(477900),
     R = _(406318),
     u = _(221950),
     c = _(652215),
-    d = _(792996);
+    d = _(146587);
 let m = [
     E.mF.ORDER_BY_GUILD_JOINED_AT_DESC,
     E.mF.ORDER_BY_GUILD_JOINED_AT_ASC,

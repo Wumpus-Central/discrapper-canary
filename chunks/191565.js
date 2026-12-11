@@ -25,7 +25,7 @@ let v = (0, l(945810).mj)({
 });
 var N = l(2967),
     C = l(152313),
-    b = l(792996),
+    b = l(146587),
     E = l(34236);
 let A = "GuildProfileCreateTagUpsell";
 function I(e) {

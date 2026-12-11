@@ -24,7 +24,7 @@ var n = l(477900),
     _ = l(121806),
     b = l(768570),
     x = l(652215),
-    C = l(792996),
+    C = l(146587),
     v = l(754911);
 function W(e) {
     let { index: t, query: l, handleQuerySelect: r, handleDateSelect: i, options: s, handleRemoveDateFilter: o } = e,

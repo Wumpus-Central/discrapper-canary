@@ -7,7 +7,7 @@ var r = n(404938),
     o = n(73153),
     d = n(272355),
     c = n(652215),
-    u = n(792996);
+    u = n(146587);
 let _ = "ActivityInviteManager";
 function E() {
     o.h.dispatch({ type: "ACTIVITY_INVITE_MODAL_CLOSE" });

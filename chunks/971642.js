@@ -21,7 +21,7 @@ var n,
     N = i(124697),
     O = i(350701),
     I = i(652215),
-    j = i(792996),
+    j = i(146587),
     y = i(510920);
 let b = (0, o.k)(function (e) {
     let { width: t = 24, height: i = 24, color: n = "currentColor", foreground: a, ...s } = e;

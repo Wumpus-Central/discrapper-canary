@@ -13,7 +13,7 @@ var r = s(503698),
     m = s(166532),
     _ = s(834730),
     N = s(147925),
-    p = s(792996),
+    p = s(146587),
     A = s(629979);
 function T(e) {
     let { breadcrumb: t, isActiveBreadcrumb: s, isFinalBreadcrumb: r, separatorClassName: i } = e;

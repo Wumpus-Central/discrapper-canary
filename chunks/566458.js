@@ -13,7 +13,7 @@ let u = (0, n(945810).mj)({
     defaultConfig: { disableIdleDisconnect: !1 },
     variations: { 1: { disableIdleDisconnect: !0 } },
 });
-var _ = n(792996);
+var _ = n(146587);
 function E() {
     let e = d.A.getCurrentClientVoiceChannelId(null);
     if (null == e) return !1;

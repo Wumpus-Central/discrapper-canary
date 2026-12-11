@@ -1,4 +1,4 @@
-(r.r(e), r.d(e, { default: () => y }));
+(r.r(e), r.d(e, { default: () => j }));
 var a = r(477900),
     i = r(582128),
     n = r(115560),
@@ -18,13 +18,15 @@ var f = r(855986),
     A = r(688810),
     E = r(909338),
     T = r(429913),
-    x = r(976860),
+    x = r(143133),
+    P = r(976860),
     v = r(287809),
-    P = r(257269),
-    b = r(792996);
-function g(t) {
+    b = r(257269),
+    g = r(146587),
+    k = r(290782);
+function C(t) {
     let { match: e } = t,
-        r = (0, x.UC)() ?? [],
+        r = (0, P.UC)() ?? [],
         { analyticsLocations: a } = (0, A.Ay)([...r, I.A.ACTIVITY_DETAIL_PAGE]),
         { applicationId: n } = e.params,
         [s] = (0, T.A)([n]),
@@ -38,7 +40,7 @@ function g(t) {
                 try {
                     await _.A.openPrivateChannel({ recipientIds: l });
                     let e = t.searchParams.get("referrer_id") ?? void 0,
-                        { customId: r } = await (0, P.d9)(
+                        { customId: r } = await (0, b.d9)(
                             n,
                             t.searchParams.get("link_id"),
                             t.searchParams.get("custom_id"),
@@ -56,7 +58,11 @@ function g(t) {
         }, [a, n, l, c]),
         i.useEffect(() => {
             let t = setTimeout(() => {
-                null == l && m.A.show({ title: b.intl.string(b.t.PtobXW), body: b.intl.string(b.t["IOy+I5"]) });
+                null == l &&
+                    m.A.show({
+                        title: g.intl.string(g.t.PtobXW),
+                        body: g.intl.string((0, x.dU)(g.t["IOy+I5"], k.default.KxWFP3)),
+                    });
             }, 5e3);
             return () => {
                 clearTimeout(t);
@@ -65,10 +71,10 @@ function g(t) {
         null
     );
 }
-var k = r(652215),
-    C = r(613057),
-    w = r(168071);
-function y(t) {
+var w = r(652215),
+    y = r(613057),
+    D = r(168071);
+function j(t) {
     let { applicationId: e } = t.match.params,
         [f, m] = i.useState(!1),
         _ = i.useRef(!1),
@@ -82,14 +88,14 @@ function y(t) {
                 .then(r.bind(r, 129014))
                 .then((t) => {
                     let { default: r } = t;
-                    r.request(k.e$_.DEEP_LINK, {
-                        type: C.XK.ACTIVITIES,
+                    r.request(w.e$_.DEEP_LINK, {
+                        type: y.XK.ACTIVITIES,
                         params: { applicationId: e, url: location.href, attemptId: E },
                     })
                         .then((t) => {
                             let r = t ?? !1;
                             (I(r),
-                                o.default.track(k.HAw.ACTIVITY_DEEP_LINK_ATTEMPTED, {
+                                o.default.track(w.HAw.ACTIVITY_DEEP_LINK_ATTEMPTED, {
                                     application_id: e,
                                     source_url: location.href,
                                     attempt_id: E,
@@ -98,7 +104,7 @@ function y(t) {
                         })
                         .catch(() => {
                             (I(!1),
-                                o.default.track(k.HAw.ACTIVITY_DEEP_LINK_ATTEMPTED, {
+                                o.default.track(w.HAw.ACTIVITY_DEEP_LINK_ATTEMPTED, {
                                     application_id: e,
                                     source_url: location.href,
                                     attempt_id: E,
@@ -112,19 +118,19 @@ function y(t) {
     A && !1 !== p)
         ? !0 === p
             ? (0, a.jsxs)("div", {
-                  className: w.k,
+                  className: D.k,
                   children: [
-                      (0, a.jsx)(c.D, { variant: "heading-xxl/semibold", children: b.intl.string(b.t.csrAMJ) }),
-                      (0, a.jsx)(u.E, { variant: "body-xs/semibold", children: b.intl.string(b.t["m1+IBn"]) }),
-                      (0, a.jsx)(l.$, { variant: "primary", text: b.intl.string(b.t.fIv16B), onClick: () => m(!0) }),
+                      (0, a.jsx)(c.D, { variant: "heading-xxl/semibold", children: g.intl.string(g.t.csrAMJ) }),
+                      (0, a.jsx)(u.E, { variant: "body-xs/semibold", children: g.intl.string(g.t["m1+IBn"]) }),
+                      (0, a.jsx)(l.$, { variant: "primary", text: g.intl.string(g.t.fIv16B), onClick: () => m(!0) }),
                   ],
               })
             : (0, a.jsxs)("div", {
-                  className: w.k,
+                  className: D.k,
                   children: [
-                      (0, a.jsx)(c.D, { variant: "heading-xxl/semibold", children: b.intl.string(b.t["Z+hCVU"]) }),
+                      (0, a.jsx)(c.D, { variant: "heading-xxl/semibold", children: g.intl.string(g.t["Z+hCVU"]) }),
                       (0, a.jsx)(d.y, {}),
                   ],
               })
-        : (0, a.jsx)(g, { ...t });
+        : (0, a.jsx)(C, { ...t });
 }

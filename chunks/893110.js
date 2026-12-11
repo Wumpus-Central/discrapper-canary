@@ -26,7 +26,7 @@ var l = n(477900),
     D = n(492260),
     S = n(103355),
     j = n(988794),
-    N = n(792996),
+    N = n(146587),
     G = n(214040);
 function T(t) {
     let { recurrenceId: e, originalScheduledStartTime: r, guildEventId: a, onClick: u, isActive: c } = t,

@@ -32,12 +32,12 @@ var l = n(477900),
     O = n(927578),
     w = n(126136),
     L = n(803246),
-    M = n(837381),
-    D = n(27232),
+    D = n(837381),
+    M = n(27232),
     U = n(406810),
     V = n(111159),
-    W = n(403581),
-    F = n(369606),
+    F = n(403581),
+    W = n(369606),
     B = n(775602),
     G = n(521588),
     K = n(318845),
@@ -82,7 +82,7 @@ let eh = i.memo(function (e) {
     });
 });
 var ef = n(522174),
-    em = n(792996),
+    em = n(146587),
     ep = n(130496);
 function eg(e) {
     switch (e.type) {
@@ -144,18 +144,18 @@ let e_ = (0, ei.xI)(Y.A.space.PX_8),
     eO = (0, ei.xI)(Y.A.space.PX_8),
     ew = (0, ei.xI)(Y.A.space.PX_48),
     eL = (0, ei.xI)(Y.A.space.PX_40),
-    eM = (0, ei.xI)(Y.A.space.PX_16),
-    eD = [0, eO, 72, eP],
+    eD = (0, ei.xI)(Y.A.space.PX_16),
+    eM = [0, eO, 72, eP],
     eU = [0, eO, 142, eP];
 function eV(e) {
     return `${e.key}`;
 }
-function eW(e) {
+function eF(e) {
     let { onSeen: t } = e,
         n = (0, et.A)({ onVisible: t, minTimeVisibleMs: 500 });
     return (0, l.jsx)("span", { ref: n, "aria-hidden": !0 });
 }
-let eF = function (e) {
+let eW = function (e) {
         let {
                 categories: t,
                 collapsedCategories: n,
@@ -180,7 +180,7 @@ let eF = function (e) {
                 openPremiumUpsellForSound: w,
                 ref: L,
             } = e,
-            M = i.useRef(!1),
+            D = i.useRef(!1),
             B = i.useRef(null),
             [G, K, z] = p.LW.useStore(
                 (e) => [
@@ -350,7 +350,7 @@ let eF = function (e) {
                 },
                 [a, t, d, c, ec, K, z, y, b, v, m, E, k],
             ),
-            eF = i.useCallback(
+            eW = i.useCallback(
                 (e) => {
                     let n = t[e];
                     if (null == n) return null;
@@ -367,22 +367,22 @@ let eF = function (e) {
                             icon: (function (e) {
                                 switch (e.type) {
                                     case C.Cx.FAVORITES:
-                                        return (0, l.jsx)(D.StarIcon, { size: "xs", color: "currentColor" });
+                                        return (0, l.jsx)(M.StarIcon, { size: "xs", color: "currentColor" });
                                     case C.Cx.FREQUENTLY_USED:
                                         return (0, l.jsx)(U.ClockIcon, { size: "xs", color: "currentColor" });
                                     case C.Cx.GUILD:
                                         return (0, l.jsx)(Q.A, {
                                             guild: e.guild,
-                                            size: eM,
+                                            size: eD,
                                             shouldAnimate: !1,
                                             className: eT.I4,
                                         });
                                     case C.Cx.TOP_SOUNDS:
-                                        return (0, l.jsx)(F.TrophyIcon, { size: "xs", color: "currentColor" });
+                                        return (0, l.jsx)(W.TrophyIcon, { size: "xs", color: "currentColor" });
                                     case C.Cx.DEFAULTS:
                                         return (0, l.jsx)(V.ClydeIcon, { size: "xs", color: "currentColor" });
                                     case C.Cx.NITRO_PREMIUM:
-                                        return (0, l.jsx)(W.NitroWheelIcon, { size: "xs", color: "currentColor" });
+                                        return (0, l.jsx)(F.NitroWheelIcon, { size: "xs", color: "currentColor" });
                                     case C.Cx.SEARCH:
                                         return null;
                                 }
@@ -396,7 +396,7 @@ let eF = function (e) {
                                           className: ej.Ad,
                                           children: [
                                               (0, l.jsx)(J.E, { type: "new", variant: "primary" }),
-                                              a ? null : (0, l.jsx)(eW, { onSeen: () => _(u) }),
+                                              a ? null : (0, l.jsx)(eF, { onSeen: () => _(u) }),
                                           ],
                                       })
                                     : void 0,
@@ -431,7 +431,7 @@ let eF = function (e) {
             ),
             eG = (0, S.Fk)({
                 activeCategoryIndex: G,
-                isScrolling: M,
+                isScrolling: D,
                 listRef: B,
                 onActiveCategoryIndexChange: p.LW.setActiveCategoryIndex,
                 scrollOffset: 20,
@@ -487,11 +487,11 @@ let eF = function (e) {
                       (0, l.jsx)(en.A, {
                           role: "none presentation",
                           className: ej.p_,
-                          listPadding: eS ? eU : eD,
+                          listPadding: eS ? eU : eM,
                           onScroll: eK,
                           renderRow: eO,
                           renderSection: eB,
-                          renderSectionHeader: eF,
+                          renderSectionHeader: eW,
                           renderSectionFooter: ex,
                           rowCount: o,
                           rowCountBySection: u,
@@ -525,15 +525,15 @@ function eQ(e) {
         n = { size: "custom", color: "currentColor", className: $.FB.categoryIcon, height: 20, width: 20 };
     switch (t.type) {
         case C.Cx.FAVORITES:
-            return (0, l.jsx)(D.StarIcon, { ...n });
+            return (0, l.jsx)(M.StarIcon, { ...n });
         case C.Cx.FREQUENTLY_USED:
             return (0, l.jsx)(U.ClockIcon, { ...n });
         case C.Cx.DEFAULTS:
             return (0, l.jsx)(V.ClydeIcon, { ...n });
         case C.Cx.NITRO_PREMIUM:
-            return (0, l.jsx)(W.NitroWheelIcon, { ...n });
+            return (0, l.jsx)(F.NitroWheelIcon, { ...n });
         case C.Cx.TOP_SOUNDS:
-            return (0, l.jsx)(F.TrophyIcon, { ...n });
+            return (0, l.jsx)(W.TrophyIcon, { ...n });
         default:
             return null;
     }
@@ -550,7 +550,7 @@ function e$(e) {
             guildId: c,
             onClick: d,
         } = e,
-        h = (0, M.rm)(eG(n)),
+        h = (0, D.rm)(eG(n)),
         { categoryInfo: f } = t,
         m = f.type === C.Cx.GUILD ? f.guild : null;
     return (0, l.jsxs)(i.Fragment, {
@@ -677,9 +677,9 @@ var eX = n(554146),
     e8 = n(789645),
     e3 = n(826673),
     e6 = n(209932),
-    e9 = n(71393),
+    e4 = n(71393),
     e7 = n(532624),
-    e4 = n(723702),
+    e9 = n(723702),
     te = n(350535),
     tt = n(974504),
     tn = n(377912),
@@ -687,7 +687,7 @@ var eX = n(554146),
 function ti(e) {
     let { sound: t, className: n, isClosing: i } = e,
         r = (0, u.bG)([e6.A], () => e6.A.isFavoriteSound(t.soundId), [t.soundId]),
-        s = (0, u.bG)([e9.A], () => e9.A.getGuild(t.guildId), [t.guildId]),
+        s = (0, u.bG)([e4.A], () => e4.A.getGuild(t.guildId), [t.guildId]),
         a = (0, u.bG)([B.Ay], () => B.Ay.useReducedMotion, []),
         o = (0, u.bG)([q.A], () => q.A.isFocused()),
         c = null != t.emojiId || null != t.emojiName;
@@ -707,7 +707,7 @@ function tr(e) {
     let { className: t, onClose: r } = e,
         a = (0, u.bG)([e7.Ay], () => e7.Ay.getKeybindForAction(eI.hCu.SOUNDBOARD_HOLD)),
         [o, c] = i.useState(() => (0, e3.k8)(eX.M.SOUNDBOARD_KEYBIND_TIP));
-    if (null == a || !(0, e4.uF)() || o) return null;
+    if (null == a || !(0, e9.uF)() || o) return null;
     let d = () => {
         (r(),
             (0, eJ.mM)(async () => {
@@ -777,16 +777,16 @@ function tm(e) {
             onSelect: h,
             analyticsSource: f,
             presentation: v = "tab",
-            gridNotice: M,
+            gridNotice: D,
         } = e,
-        D = i.useRef(null),
+        M = i.useRef(null),
         U = i.useRef(null),
         V = i.useRef(null),
-        W = (0, g.RQ)((e) => e.searchQuery),
-        F = null == h,
-        { placement: B } = I.fe.useConfig({ location: to.K1 }, { autoTrackExposure: F }),
+        F = (0, g.RQ)((e) => e.searchQuery),
+        W = null == h,
+        { placement: B } = I.fe.useConfig({ location: to.K1 }, { autoTrackExposure: W }),
         G = (0, N.A)(to.K1),
-        K = F && B !== I.XQ.OFF,
+        K = W && B !== I.XQ.OFF,
         {
             analyticsLocation: H,
             analyticsLocations: z,
@@ -824,14 +824,14 @@ function tm(e) {
                 t.type === C.Cx.GUILD && n.some((e) => e.type === C.uq.SOUND && ei(e.sound)) && e.add(t.guild.id);
             return e;
         }, [en, ei]),
-        ea = i.useMemo(() => (0, b.D8)(W, el, q, n), [W, el, q, n]),
+        ea = i.useMemo(() => (0, b.D8)(F, el, q, n), [F, el, q, n]),
         eo = i.useMemo(() => (K ? ea : ea.filter((e) => !(0, A.LS)(e))), [ea, K]);
     i.useEffect(() => {
-        (0, b.by)(W, el, ea, n, z);
-    }, [W, el, ea, n, z]);
-    let eu = (0, k.Ip)(en, eo, W),
+        (0, b.by)(F, el, ea, n, z);
+    }, [F, el, ea, n, z]);
+    let eu = (0, k.Ip)(en, eo, F),
         ec = i.useMemo(() => eu.filter((e) => e.items.length > 0), [eu]),
-        ed = "" !== W,
+        ed = "" !== F,
         eh = _.b0.useSetting(),
         ef = i.useMemo(() => new Set(eh.filter((e) => e !== td)), [eh]),
         ep = i.useCallback(
@@ -841,7 +841,7 @@ function tm(e) {
             },
             [eh],
         ),
-        eg = (0, S.oV)({ gridWrapperRef: D, containerWidth: r, showingEmptyState: ed, listPaddingLeft: eP + eR }),
+        eg = (0, S.oV)({ gridWrapperRef: M, containerWidth: r, showingEmptyState: ed, listPaddingLeft: eP + eR }),
         {
             expressionsGrid: ex,
             rowCount: eS,
@@ -928,16 +928,16 @@ function tm(e) {
                         }),
                     ],
                 }),
-                null != M && !1 !== M ? (0, l.jsx)("div", { className: tu.lm, children: M }) : null,
+                null != D && !1 !== D ? (0, l.jsx)("div", { className: tu.lm, children: D }) : null,
                 (0, l.jsx)("div", {
-                    ref: D,
+                    ref: M,
                     className: tu.AD,
                     style: { "--custom-soundboard-columns": eA },
                     id: tc,
                     onMouseLeave: () => (0, w.Uf)(p.LW),
                     onMouseMove: (e) => (0, w.Hn)(p.LW, e),
                     ...eN,
-                    children: (0, l.jsx)(eF, {
+                    children: (0, l.jsx)(eW, {
                         ref: U,
                         categories: ec,
                         collapsedCategories: ef,

@@ -8,7 +8,7 @@ var n = s(477900),
     c = s(814793),
     d = s(508380),
     u = s(577090),
-    m = s(792996);
+    m = s(146587);
 function x(e) {
     let { questId: t } = e;
     return (0, n.jsx)(d.i, {

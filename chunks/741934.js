@@ -10,7 +10,7 @@ var s = a(477900),
     c = a(289873),
     p = a(590251),
     m = a(219222),
-    h = a(792996),
+    h = a(146587),
     g = a(869006);
 function v(e) {
     let { widgetClipId: t, size: a } = e,

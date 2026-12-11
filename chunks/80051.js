@@ -6,7 +6,7 @@ var i = n(477900),
     o = n(177953),
     d = n(367513),
     c = n(693409),
-    u = n(792996),
+    u = n(146587),
     _ = n(730393);
 function E(e) {
     let { className: t, isVertical: n } = e;

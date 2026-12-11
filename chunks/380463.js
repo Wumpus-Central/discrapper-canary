@@ -57,7 +57,7 @@ function P(i) {
     });
 }
 var z = e(652215),
-    w = e(792996),
+    w = e(146587),
     X = e(493375);
 let H = function (i) {
     let { guild: s } = i,

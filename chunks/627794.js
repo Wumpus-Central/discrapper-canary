@@ -6,7 +6,7 @@ var r = n(168186),
     o = n(928348),
     E = n(850216),
     A = n(890634),
-    s = n(792996);
+    s = n(146587);
 function S(e) {
     return e?.triggerType === A.uh.KEYWORD;
 }

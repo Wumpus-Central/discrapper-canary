@@ -21,7 +21,7 @@ var i = n(477900),
     C = n(221486),
     _ = n(768349),
     j = n(902435),
-    N = n(792996);
+    N = n(146587);
 function y(e) {
     let { currentUserId: t, message: l, application: s, channel: a, analyticsLocations: o, onView: y } = e,
         { staticBannerSrc: b, videoBannerSrc: T, bannerAspectRatio: S } = (0, p.f)(s),
@@ -76,10 +76,10 @@ function y(e) {
                                                     n.e(124916),
                                                     n.e(944727),
                                                     n.e(943371),
+                                                    n.e(54219),
                                                     n.e(725241),
                                                     n.e(235426),
                                                     n.e(343168),
-                                                    n.e(54219),
                                                     n.e(867930),
                                                     n.e(352435),
                                                     n.e(191782),

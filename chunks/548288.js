@@ -94,7 +94,7 @@ var z = l(349085),
     M = l(231513),
     R = l(885574),
     G = l(53776),
-    D = l(792996),
+    D = l(146587),
     O = l(233658);
 function T(e) {
     let { gameName: i, text: l } = e;

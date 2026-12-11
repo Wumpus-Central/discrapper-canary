@@ -12,7 +12,7 @@ var t = l(477900),
     s = l(488926),
     y = l(97587),
     g = l(652215),
-    A = l(792996);
+    A = l(146587);
 function I(n, e) {
     u.A.batchChannelUpdate(n, e).catch((n) => {
         let e = new a.LG(n).getAnyErrorMessage() ?? A.intl.string(A.t.iufib1);

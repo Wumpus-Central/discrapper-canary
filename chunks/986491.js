@@ -24,7 +24,7 @@ let x = (0, n(945810).mj)({
 var v = n(232198),
     E = n(652215),
     C = n(753070),
-    j = n(792996),
+    j = n(146587),
     I = n(890054);
 function b(e) {
     let { streamerId: t, guildId: n, idle: i } = e,

@@ -9,7 +9,7 @@ var l = t(477900),
     u = t(129230),
     c = t(559868),
     m = t(652215),
-    g = t(792996);
+    g = t(146587);
 function f() {
     u.default.track(m.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "profile_bio", target: c.Do });
 }

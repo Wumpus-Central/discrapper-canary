@@ -1,8 +1,8 @@
 var i,
     l = t(477900),
     s = t(582128),
-    r = t(503698),
-    a = t.n(r),
+    a = t(503698),
+    r = t.n(a),
     o = t(156150),
     c = t(696292),
     u = t(834730),
@@ -13,8 +13,8 @@ var i,
     g = t(849269),
     C = t(881343),
     x = t(697675),
-    p = t(652215),
-    f = t(792996),
+    f = t(652215),
+    p = t(146587),
     E = t(441386);
 let I = ["embedded_cover"],
     j = { tension: 800, friction: 24 };
@@ -23,7 +23,7 @@ var v =
     (i[(i.SIXTEEN_BY_NINE = 1)] = "SIXTEEN_BY_NINE"),
     i);
 function N(e) {
-    let { context: n, activityItem: t, onClick: i, aspectRatio: r = 0, animatedDivClass: v, commandOrigin: N } = e,
+    let { context: n, activityItem: t, onClick: i, aspectRatio: a = 0, animatedDivClass: v, commandOrigin: N } = e,
         {
             onActivityItemSelected: _,
             imageBackground: T,
@@ -63,7 +63,7 @@ function N(e) {
                             children: (0, l.jsx)(u.E, {
                                 variant: "body-sm/medium",
                                 color: "text-overlay-light",
-                                children: f.intl.string(f.t.VJlc0S),
+                                children: p.intl.string(p.t.VJlc0S),
                             }),
                         }),
                     });
@@ -71,11 +71,11 @@ function N(e) {
                     return (0, l.jsx)("div", {
                         className: E.m9,
                         children: (0, l.jsx)("div", {
-                            className: a()(E.aF, E.pS),
+                            className: r()(E.aF, E.pS),
                             children: (0, l.jsx)(u.E, {
                                 variant: "body-sm/medium",
                                 color: "text-overlay-light",
-                                children: f.intl.string(f.t["wH/wDO"]),
+                                children: p.intl.string(p.t["wH/wDO"]),
                             }),
                         }),
                     });
@@ -98,7 +98,7 @@ function N(e) {
             children: (e) => {
                 let { value: n } = e;
                 return (0, l.jsx)(h.N, {
-                    theme: p.NJ8.DARK,
+                    theme: f.NJ8.DARK,
                     children: (e) =>
                         (0, l.jsx)(m.A, {
                             applicationId: t.application.id,
@@ -106,7 +106,7 @@ function N(e) {
                             children: (i) =>
                                 (0, l.jsxs)(o.animated.div, {
                                     ref: i,
-                                    className: a()(e, E.LM, v, { [E.$g]: 0 === r, [E.J3]: 1 === r }),
+                                    className: r()(e, E.LM, v, { [E.$g]: 0 === a, [E.J3]: 1 === a }),
                                     style: { transform: n.to([0, 1], [1, 1.05]).to((e) => `scale(${e})`) },
                                     children: [
                                         (0, l.jsx)(C.A, {

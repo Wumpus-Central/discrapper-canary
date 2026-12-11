@@ -30,7 +30,7 @@ var s = n(477900),
     v = n(227168),
     U = n(201805),
     p = n(818348),
-    M = n(792996),
+    M = n(146587),
     j = n(175276);
 function b(t) {
     let { icon: e, text: n, errors: i = [], gameTile: r } = t,

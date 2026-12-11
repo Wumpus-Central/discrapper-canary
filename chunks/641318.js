@@ -28,7 +28,7 @@ var l = a(477900),
     k = a(253400),
     T = a(165862),
     S = a(477782),
-    O = a(792996);
+    O = a(146587);
 let U = function (e) {
     let { onChangeAvatar: i, onChangeAvatarDecoration: a, onClose: r } = e;
     return (0, l.jsxs)(T.W, {

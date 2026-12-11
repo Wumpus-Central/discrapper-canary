@@ -20,7 +20,7 @@ var s = n(477900),
     j = n(438437),
     b = n(290794),
     v = n(789646),
-    S = n(792996),
+    S = n(146587),
     C = n(146899);
 function N(e) {
     let { className: t, children: n } = e;

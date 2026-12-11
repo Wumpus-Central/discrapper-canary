@@ -40,7 +40,7 @@ function C(e) {
     return { collectibles: i, profileEffect: t, profileFrame: n };
 }
 var O = n(652215),
-    R = n(792996);
+    R = n(146587);
 let y = Symbol("NO GUILD ID"),
     L = new Map(),
     b = new Set(),

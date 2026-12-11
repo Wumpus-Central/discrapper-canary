@@ -42,12 +42,12 @@ var i = n(477900),
     B = n(71393),
     J = n(994500);
 n(827669);
-var z = n(792996),
-    Z = n(894625);
-let W = { tag: "span", variant: "body-md/normal", color: "text-default" },
-    K = { className: a()("mention", Z.lE) };
+var z = n(146587),
+    W = n(894625);
+let Z = { tag: "span", variant: "body-md/normal", color: "text-default" },
+    K = { className: a()("mention", W.lE) };
 function X(e) {
-    return (0, i.jsx)(k.E, { ...W, color: "text-strong", children: e });
+    return (0, i.jsx)(k.E, { ...Z, color: "text-strong", children: e });
 }
 let Y = l.memo(function (e) {
     var t;
@@ -73,7 +73,7 @@ let Y = l.memo(function (e) {
         }, [r.id, o, c]),
         null == c)
     )
-        a = (0, i.jsx)(L.y, { type: L.y.Type.SPINNING_CIRCLE, className: Z.u1 });
+        a = (0, i.jsx)(L.y, { type: L.y.Type.SPINNING_CIRCLE, className: W.u1 });
     else {
         let e = [],
             t = Object.fromEntries((c.application_command?.options ?? []).map((e) => [e.name, e]));
@@ -98,7 +98,7 @@ let Y = l.memo(function (e) {
                                     {
                                         children: [
                                             " ",
-                                            (0, i.jsx)(k.E, { ...W, children: d?.name_localized ?? s.name }),
+                                            (0, i.jsx)(k.E, { ...Z, children: d?.name_localized ?? s.name }),
                                         ],
                                     },
                                     m,
@@ -192,7 +192,7 @@ let Y = l.memo(function (e) {
                                 l.Fragment,
                                 {
                                     children: [
-                                        (0, i.jsxs)(k.E, { ...W, children: [" ", d?.name_localized ?? s.name, ": "] }),
+                                        (0, i.jsxs)(k.E, { ...Z, children: [" ", d?.name_localized ?? s.name, ": "] }),
                                         n,
                                     ],
                                 },
@@ -211,16 +211,16 @@ let Y = l.memo(function (e) {
                 }),
             );
         a = (0, i.jsxs)(i.Fragment, {
-            children: [(0, i.jsxs)(k.E, { ...W, children: ["/", c.application_command?.name_localized ?? c.name] }), e],
+            children: [(0, i.jsxs)(k.E, { ...Z, children: ["/", c.application_command?.name_localized ?? c.name] }), e],
         });
     }
     return (0, i.jsxs)("div", {
-        className: Z.kL,
+        className: W.kL,
         onCopy: function (e) {
             let t = window?.getSelection()?.toString() ?? "";
             t.startsWith("/") && t.endsWith("\n") && u(e, c);
         },
-        children: [(0, i.jsx)("div", { className: Z.YL, ref: x, children: a }), (0, i.jsx)("div", { className: Z.xQ })],
+        children: [(0, i.jsx)("div", { className: W.YL, ref: x, children: a }), (0, i.jsx)("div", { className: W.xQ })],
     });
 });
 var Q = n(943815),

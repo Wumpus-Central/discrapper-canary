@@ -22,7 +22,7 @@ var a = n(477900),
     w = n(280249),
     E = n(670092),
     D = n(577090),
-    S = n(792996),
+    S = n(146587),
     _ = n(928213);
 function I(e) {
     let { quest: t, avatarDeco: n, onUseNow: r, user: s, mode: i } = e,

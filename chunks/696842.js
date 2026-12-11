@@ -2,14 +2,14 @@ var i = t(477900);
 t(582128);
 var l = t(284009),
     s = t.n(l),
-    r = t(855986),
-    a = t(43990),
+    a = t(855986),
+    r = t(43990),
     o = t(698441),
     c = t(520006),
     u = t(71393),
     d = t(576705),
     A = t(652215),
-    h = t(792996);
+    h = t(146587);
 t.d(
     n,
     {},
@@ -23,20 +23,20 @@ t.d(
                     appContext: g,
                     analyticsLocation: C,
                     className: x,
-                    size: p = "sm",
+                    size: f = "sm",
                 } = e,
-                f = l?.getGuildId(),
+                p = l?.getGuildId(),
                 E = l?.id,
-                I = (0, r.bG)([u.A], () => (null != f ? u.A.getGuild(f) : null), [f]),
-                j = (0, r.bG)([o.Ay], () => o.Ay.getActiveEventByChannel(E), [E]);
+                I = (0, a.bG)([u.A], () => (null != p ? u.A.getGuild(p) : null), [p]),
+                j = (0, a.bG)([o.Ay], () => o.Ay.getActiveEventByChannel(E), [E]);
             if (!(null != I && null != l && d.A.can(A.xBc.CREATE_INSTANT_INVITE, l))) return null;
             let v = h.intl.string(h.t.VINpSK);
             return (
                 null != n ? (v = h.intl.string(h.t["6VQaqd"])) : null != t && (v = h.intl.string(h.t["OzOM/q"])),
                 (0, i.jsx)("div", {
                     className: x,
-                    children: (0, i.jsx)(a.$, {
-                        size: p,
+                    children: (0, i.jsx)(r.$, {
+                        size: f,
                         variant: "secondary",
                         text: v,
                         onClick: () => {

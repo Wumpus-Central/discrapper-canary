@@ -32,7 +32,7 @@ var S = n(565011),
     T = n(75811),
     F = n(930840),
     I = n(652215),
-    G = n(792996),
+    G = n(146587),
     M = n(686418);
 function _(e) {
     let { badgeText: t, badgeVariant: n } = e,

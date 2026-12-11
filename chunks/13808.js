@@ -14,7 +14,7 @@ var c = t(877126),
     u = t(631305),
     d = t(598933),
     m = t(652215),
-    g = t(792996),
+    g = t(146587),
     h = t(801506);
 function p(e) {
     let { guild: s, banner: t } = e;

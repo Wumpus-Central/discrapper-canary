@@ -29,7 +29,7 @@ function g(n) {
     });
 }
 var h = o(478474),
-    N = o(792996);
+    N = o(146587);
 function A(n) {
     let { onContinue: t, onClose: o, errorCode: e } = n,
         r = e === C.t02.UNDER_MINIMUM_AGE ? N.intl.string(N.t["3dIn2A"]) : N.intl.string(N.t.qE9nqE);

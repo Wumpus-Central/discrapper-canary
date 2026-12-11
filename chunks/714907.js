@@ -7,7 +7,7 @@ var i = n(419954),
     o = n(47671),
     u = n(141343),
     c = n(665267),
-    d = n(792996);
+    d = n(146587);
 let m = (0, i.E2)(l.X.APPEARANCE_CLIENT_THEMES, {
     useSearchTerms: () => [d.intl.string(d.t.Ksh3ik)],
     Component: function () {

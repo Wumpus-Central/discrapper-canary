@@ -80,7 +80,7 @@ let z = new V(k.h, {
     },
 });
 var q = n(652215),
-    J = n(792996);
+    J = n(146587);
 async function W(e) {
     try {
         (await U.Bo.del({ url: q.Rsh.RECENT_AVATARS_DELETE(e), rejectWithError: !0 }),

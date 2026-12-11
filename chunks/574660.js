@@ -13,7 +13,7 @@ var i = n(582128),
     p = n(354287),
     A = n(652215),
     x = n(488995),
-    f = n(792996);
+    f = n(146587);
 function I(e) {
     let { isDiscoverable: t, customInstallUrl: n, installParams: i, integrationTypesConfig: r } = e,
         a = (0, g.A)(e),

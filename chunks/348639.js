@@ -41,7 +41,7 @@ var n = i(284009),
     F = i(273626),
     Y = i(581730),
     H = i(672396),
-    J = i(792996),
+    J = i(146587),
     B = i(486020),
     $ = i(652215),
     z = i(477900),
@@ -245,10 +245,10 @@ var t1 = i(119191),
 function t2(t) {
     t && (0, tw.Ak)(k.c, 0.4, void 0, void 0, { trackNotificationFailure: !0 });
 }
-let t9 = { noStyleAndInteraction: !0, formatInline: !0, hideSimpleEmbedContent: !1 };
-function t3(t) {
+let t3 = { noStyleAndInteraction: !0, formatInline: !0, hideSimpleEmbedContent: !1 };
+function t9(t) {
     let { message: e } = t,
-        i = (0, tj.p3)(t9),
+        i = (0, tj.p3)(t3),
         n = (0, tM.I2)({ location: "textChatNotification" }).enabled,
         l = (0, tU.j)({ excluded: tU.Z }),
         a = (0, tV.N)(e.content, { enabled: n, syntax: l });
@@ -918,7 +918,7 @@ let ex = new eL(o.h, {
                 return {
                     icon: a,
                     title: r,
-                    body: e.content.length > 0 ? (0, z.jsx)(t3, { message: e }) : s,
+                    body: e.content.length > 0 ? (0, z.jsx)(t9, { message: e }) : s,
                     unreadAccessory: (t) => (l ? (0, z.jsx)(tk.A, { unread: !0, hovered: t }) : null),
                     hint: (t, e) =>
                         t || !e || (!l && (0, tY.$)())

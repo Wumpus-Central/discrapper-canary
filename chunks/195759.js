@@ -2,7 +2,7 @@ var s = e(477900),
     n = e(582128),
     l = e(192308),
     a = e(885377),
-    r = e(792996);
+    r = e(146587);
 class c extends n.Component {
     cancel = () => {
         let { onClose: t } = this.props;

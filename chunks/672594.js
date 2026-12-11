@@ -7,7 +7,7 @@ var i = n(477900),
     c = n(151271);
 n(732139);
 var u = n(650583),
-    d = n(792996);
+    d = n(146587);
 let m = l.memo(function (e) {
     let {
             emojiListRef: t,

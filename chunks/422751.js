@@ -4,7 +4,7 @@ var a = n(713608),
     o = n(369606),
     r = n(876474),
     d = n(801344),
-    c = n(792996);
+    c = n(146587);
 let s = {
         [d.n_.ChampionKill]: a.ModerationIcon,
         [d.n_.DoubleKill]: a.ModerationIcon,

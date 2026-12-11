@@ -16,7 +16,7 @@ var l = n(477900),
     N = n(974930),
     v = n(604701),
     A = n(988794),
-    j = n(792996),
+    j = n(146587),
     T = n(202265);
 function I() {
     return (0, l.jsx)("div", { className: T.Ad, children: (0, l.jsx)(x.E, { type: "new", variant: "primary" }) });

@@ -11,7 +11,7 @@ var l = n(477900),
     h = n(933958),
     f = n(969151),
     m = n(765178),
-    p = n(792996),
+    p = n(146587),
     g = n(927659),
     x = n(579940),
     S = n(915089),
@@ -32,12 +32,12 @@ var l = n(477900),
     O = n(287809),
     w = n(31498),
     L = n(116903),
-    M = n(741918),
-    D = n(267102),
+    D = n(741918),
+    M = n(267102),
     U = n(652215),
     V = n(307731);
-let W = new Map([["thread", new Set(["name"])]]);
-var F = n(5867),
+let F = new Map([["thread", new Set(["name"])]]);
+var W = n(5867),
     B = n(940169);
 function G(e) {
     var t, n, r, G;
@@ -73,12 +73,12 @@ function G(e) {
                     () =>
                         f?.untranslatedName != null &&
                         m?.name != null &&
-                        (W.get(f.untranslatedName)?.has(m.name) ?? !1),
+                        (F.get(f.untranslatedName)?.has(m.name) ?? !1),
                     [f?.untranslatedName, m?.name],
                 ),
                 g = (function (e) {
                     let { navId: t, scrollerRef: n, state: l, onFocus: r } = e,
-                        { renderWindow: s } = i.useContext(D.Ay);
+                        { renderWindow: s } = i.useContext(M.Ay);
                     function a(e, t, i) {
                         if ((n.current?.scrollToTop(), e && null != l.query)) {
                             let e = l.query.typeInfo.focusMode,
@@ -99,7 +99,7 @@ function G(e) {
                     let u = (0, L.Ay)({
                             id: t,
                             isEnabled: l.isVisible,
-                            orientation: M.Gl.VERTICAL,
+                            orientation: D.Gl.VERTICAL,
                             useVirtualFocus: !0,
                             setFocus: function (e, t) {
                                 let l = s.document.querySelector(e);
@@ -229,7 +229,7 @@ function G(e) {
             () => {
                 let e = h.Ay.getSelfEmbeddedActivityForChannel(Q.id),
                     t = h.Ay.getActivityPanelMode();
-                return (0, d.AX)(Q) && null != e && (0, f.H)(e.location) === Q.id && t === F.Gd.PANEL;
+                return (0, d.AX)(Q) && null != e && (0, f.H)(e.location) === Q.id && t === W.Gd.PANEL;
             },
             [Q],
         ),

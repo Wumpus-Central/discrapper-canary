@@ -17,7 +17,7 @@ function g() {
 }
 var I = n(244696),
     C = n(49999),
-    _ = n(792996),
+    _ = n(146587),
     N = n(975366);
 let S = "GUILD_THEME_NUX_MODAL",
     p = new A.A("GuildThemeNuxModal");

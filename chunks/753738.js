@@ -1,7 +1,7 @@
 var i = n(870801),
     r = n(734057),
     a = n(652215),
-    s = n(792996);
+    s = n(146587);
 let l = new Set([
     a.t02.AUTOMOD_MESSAGE_BLOCKED,
     a.t02.AUTOMOD_TITLE_BLOCKED,

@@ -6,7 +6,7 @@ var l = i(477900),
     r = i(834730),
     c = i(150934),
     u = i(991104),
-    o = i(792996),
+    o = i(146587),
     f = i(163513);
 let x = [
     { id: "destruction", title: u.default.WRZREO, body: u.default["sIkt+O"] },

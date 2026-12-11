@@ -1,13 +1,13 @@
 var i = t(477900),
     l = t(582128),
     s = t(503698),
-    r = t.n(s),
-    a = t(815021),
+    a = t.n(s),
+    r = t(815021),
     o = t(939249),
     c = t(534514),
     u = t(834730),
     d = t(320448),
-    A = t(792996),
+    A = t(146587),
     h = t(906212);
 t.d(
     n,
@@ -22,20 +22,20 @@ t.d(
                     description: g,
                     userCount: C,
                     onClick: x,
-                    highlight: p,
-                    onDismiss: f,
+                    highlight: f,
+                    onDismiss: p,
                 } = e,
                 E = l.useCallback(
                     (e) => {
-                        (e.stopPropagation(), f?.());
+                        (e.stopPropagation(), p?.());
                     },
-                    [f],
+                    [p],
                 );
             return (0, i.jsxs)(o.D, {
-                className: r()(h.kL, n, null != p && { [h.U6]: p }),
+                className: a()(h.kL, n, null != f && { [h.U6]: f }),
                 onClick: x,
                 children: [
-                    (0, i.jsx)("div", { className: r()(h.Kk, t), children: s }),
+                    (0, i.jsx)("div", { className: a()(h.Kk, t), children: s }),
                     (0, i.jsxs)("div", {
                         className: h.FS,
                         children: [
@@ -66,8 +66,8 @@ t.d(
                                 : null,
                         ],
                     }),
-                    null != f
-                        ? (0, i.jsx)("div", { className: h.r, children: (0, i.jsx)(a.J, { size: "xs", onClick: E }) })
+                    null != p
+                        ? (0, i.jsx)("div", { className: h.r, children: (0, i.jsx)(r.J, { size: "xs", onClick: E }) })
                         : (0, i.jsx)(d.ChevronSmallRightIcon, { size: "xs", color: "currentColor", className: h.OW }),
                 ],
             });

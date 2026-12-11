@@ -13,7 +13,7 @@ var i = n(477900),
     f = n(287809),
     g = n(562153),
     A = n(652215),
-    v = n(792996);
+    v = n(146587);
 function E(e, t, n) {
     let i = (0, l.bG)([c.A], () => (null != e ? c.A.getSelectedParticipantId(e.id) : null)),
         s = (0, l.bG)([p.A], () => (null != i ? p.A.getActiveStreamForStreamKey(i) : null), [i]),

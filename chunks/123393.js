@@ -3,42 +3,44 @@ var n = l(477900),
     u = l(855986),
     i = l(858899),
     r = l(192308),
-    s = l(597798),
-    c = l(734057),
-    d = l(624458),
-    o = l(513461),
-    p = l(792996);
+    c = l(597798),
+    s = l(143133),
+    d = l(734057),
+    o = l(624458),
+    p = l(513461),
+    f = l(146587),
+    h = l(290782);
 l.d(
     e,
     {},
     {
-        W: function (t, e, f, h) {
-            let [R, y] = a.useState(!1),
-                b = (0, u.bG)([c.A], () => c.A.getChannel(h)),
-                k = a.useCallback(() => {
-                    (0, i.P0)({ text: p.intl.string(p.t.R0RpRX), variant: "critical" });
+        W: function (t, e, R, b) {
+            let [w, y] = a.useState(!1),
+                k = (0, u.bG)([d.A], () => d.A.getChannel(b)),
+                v = a.useCallback(() => {
+                    (0, i.P0)({ text: f.intl.string((0, s.dU)(f.t.R0RpRX, h.default.cS8bw3)), variant: "critical" });
                 }, []),
-                v = a.useCallback(async () => {
-                    if (!R && null != t && null != e && null != f) {
-                        if (null != b) return void s.default.selectPrivateChannel(b.id);
+                C = a.useCallback(async () => {
+                    if (!w && null != t && null != e && null != R) {
+                        if (null != k) return void c.default.selectPrivateChannel(k.id);
                         y(!0);
                         try {
-                            await d.A.createOrEnterJoinRequestInterview(f);
+                            await o.A.createOrEnterJoinRequestInterview(R);
                         } catch {
-                            k();
+                            v();
                         } finally {
                             y(!1);
                         }
                     }
-                }, [t, f, b, k, R, e]);
+                }, [t, R, k, v, w, e]);
             return {
                 approveRequest: async function () {
-                    if (!R && null != t && null != e && null != f) {
+                    if (!w && null != t && null != e && null != R) {
                         y(!0);
                         try {
-                            await d.A.updateGuildJoinRequest(t, e, f, o.B5.APPROVED);
+                            await o.A.updateGuildJoinRequest(t, e, R, p.B5.APPROVED);
                         } catch {
-                            k();
+                            v();
                         } finally {
                             y(!1);
                         }
@@ -47,7 +49,7 @@ l.d(
                 rejectRequest: function () {
                     null != t &&
                         null != e &&
-                        null != f &&
+                        null != R &&
                         (0, r.mM)(async () => {
                             let { default: a } = await l.e(970685).then(l.bind(l, 867276));
                             return (l) =>
@@ -55,13 +57,13 @@ l.d(
                                     modalProps: l,
                                     guildId: t,
                                     userId: e,
-                                    guildJoinRequestId: f,
-                                    onError: k,
+                                    guildJoinRequestId: R,
+                                    onError: v,
                                 });
                         });
                 },
-                submitting: R,
-                handleOpenInterview: v,
+                submitting: w,
+                handleOpenInterview: C,
             };
         },
     },

@@ -23,7 +23,7 @@ var r = n(477900),
 let h = "social-layer-storefront-coupon-purchase-complete-modal";
 var P = n(317560),
     v = n(804280),
-    R = n(792996),
+    R = n(146587),
     y = n(777462);
 function b(e) {
     let { applicationId: t, coupon: b, discountPercent: x, analyticsLocations: _, surface: w = "storefront" } = e,

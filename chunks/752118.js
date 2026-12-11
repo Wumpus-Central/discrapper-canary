@@ -17,7 +17,7 @@ var l = n(477900),
     y = n(129230),
     E = n(427262),
     b = n(652215),
-    C = n(792996),
+    C = n(146587),
     p = n(408749);
 function f(t) {
     let { disabled: e = !1, user: n, setNickname: a, nickname: i, error: s, hasNick: A } = t,

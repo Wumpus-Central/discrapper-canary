@@ -21,7 +21,7 @@ var l = i(477782),
     U = i(995102),
     C = i(439191),
     E = i(652215),
-    N = i(792996);
+    N = i(146587);
 function O(e) {
     let { channel: n, onSelect: a } = e,
         c = n.isOwner(m.default.getId()),

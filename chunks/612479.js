@@ -1,10 +1,10 @@
-var i = t(477900),
-    a = t(582128),
+var a = t(477900),
+    i = t(582128),
     l = t(503698),
     s = t.n(l),
     r = t(435558),
-    c = t.n(r),
-    d = t(66455),
+    d = t.n(r),
+    c = t(66455),
     o = t(935462),
     u = t(534514),
     h = t(834730),
@@ -15,17 +15,19 @@ var i = t(477900),
     R = t(43990),
     A = t(964486),
     O = t(475743),
-    j = t(235986),
-    E = t(915089),
-    b = t(124480),
-    N = t(129230),
-    k = t(975571),
-    v = t(930932),
-    f = t(321563),
+    j = t(143133),
+    E = t(235986),
+    b = t(915089),
+    N = t(124480),
+    k = t(129230),
+    v = t(975571),
+    f = t(930932),
+    S = t(321563),
     C = t(670455),
     L = t(652215),
-    M = t(792996),
-    S = t(694413);
+    M = t(146587),
+    y = t(290782),
+    F = t(694413);
 t.d(
     n,
     {},
@@ -36,157 +38,157 @@ t.d(
                     header: t,
                     body: l,
                     problemTitle: r,
-                    problems: y,
-                    transitionState: F,
-                    ratingOptions: D,
-                    ratingEmojiKind: P,
-                    ratingTextLabels: T,
-                    freeformNeededProblems: _ = [],
-                    otherKey: B,
-                    hideDontShowAgainCheckbox: G,
-                    startRating: I = null,
-                    hideHelpDeskLink: q = !1,
-                    onSubmit: w,
-                    onClose: $,
-                    impression: z,
-                    freeformDescription: H,
+                    problems: D,
+                    transitionState: P,
+                    ratingOptions: T,
+                    ratingEmojiKind: _,
+                    ratingTextLabels: B,
+                    freeformNeededProblems: G = [],
+                    otherKey: I,
+                    hideDontShowAgainCheckbox: q,
+                    startRating: w = null,
+                    hideHelpDeskLink: $ = !1,
+                    onSubmit: z,
+                    onClose: H,
+                    impression: K,
+                    freeformDescription: U,
                 } = e,
-                K = (0, O.Ay)(y),
-                [U, Z] = a.useState(!1),
-                [Q, V] = a.useState(I),
-                [X, J] = a.useState(null),
-                [W, Y] = a.useState(c().shuffle(y)),
-                [ee, en] = a.useState(""),
-                et = (0, E.GV)(),
-                ei = (0, d.A)(Q),
-                ea = (0, d.A)(U),
-                el = (0, d.A)(X),
-                es = (0, d.A)(w),
-                er = (0, d.A)(ee),
-                ec = null;
+                V = (0, O.Ay)(D),
+                [Z, Q] = i.useState(!1),
+                [X, J] = i.useState(w),
+                [W, Y] = i.useState(null),
+                [ee, en] = i.useState(d().shuffle(D)),
+                [et, ea] = i.useState(""),
+                ei = (0, b.GV)(),
+                el = (0, c.A)(X),
+                es = (0, c.A)(Z),
+                er = (0, c.A)(W),
+                ed = (0, c.A)(z),
+                ec = (0, c.A)(et),
+                eo = null;
             return (
-                null == Q
-                    ? (ec = "RATING")
-                    : Q !== C.P0.GOOD && null == X
-                      ? (ec = "PROBLEM")
-                      : null != X && _.includes(X.value) && (ec = "FREEFORM"),
-                a.useEffect(() => {
-                    c().isEqual(K, y) || Y((0, v.ed)(y, B));
-                }, [y, K, B]),
+                null == X
+                    ? (eo = "RATING")
+                    : X !== C.P0.GOOD && null == W
+                      ? (eo = "PROBLEM")
+                      : null != W && G.includes(W.value) && (eo = "FREEFORM"),
+                i.useEffect(() => {
+                    d().isEqual(V, D) || en((0, f.ed)(D, I));
+                }, [D, V, I]),
                 (0, A.Ay)(
                     () => (
-                        N.default.track(L.HAw.OPEN_MODAL, { type: n, source: "Feedback Modal" }),
+                        k.default.track(L.HAw.OPEN_MODAL, { type: n, source: "Feedback Modal" }),
                         () => {
-                            es.current({
-                                rating: ei.current,
-                                problem: el.current,
-                                dontShowAgain: ea.current,
-                                feedback: er.current,
+                            ed.current({
+                                rating: el.current,
+                                problem: er.current,
+                                dontShowAgain: es.current,
+                                feedback: ec.current,
                             });
                         }
                     ),
                 ),
-                (0, i.jsxs)(o.EO, {
+                (0, a.jsxs)(o.EO, {
                     "data-migration-pending": !0,
-                    impression: z,
-                    transitionState: F,
-                    className: S.CR,
-                    "aria-labelledby": et,
+                    impression: K,
+                    transitionState: P,
+                    className: F.CR,
+                    "aria-labelledby": ei,
                     parentComponent: "FeedbackModal",
                     children: [
-                        (0, i.jsxs)(o.rQ, {
+                        (0, a.jsxs)(o.rQ, {
                             "data-migration-pending": !0,
                             separator: !1,
-                            className: S.N1,
+                            className: F.N1,
                             children: [
-                                (0, i.jsx)(u.D, { id: et, variant: "heading-xl/semibold", color: "none", children: t }),
-                                (0, i.jsx)(h.E, {
+                                (0, a.jsx)(u.D, { id: ei, variant: "heading-xl/semibold", color: "none", children: t }),
+                                (0, a.jsx)(h.E, {
                                     variant: "body-md/normal",
                                     color: "none",
-                                    className: S.sB,
+                                    className: F.sB,
                                     children: l,
                                 }),
                             ],
                         }),
-                        ("RATING" === ec || ("PROBLEM" === ec && null == T)) &&
-                            (0, i.jsx)("div", {
-                                className: s()(S.OS, S.Ko),
-                                children: (0, i.jsx)(f.A, {
-                                    ratingOptions: D,
-                                    emojiKind: P,
-                                    textLabels: T,
-                                    selectedRating: Q,
+                        ("RATING" === eo || ("PROBLEM" === eo && null == B)) &&
+                            (0, a.jsx)("div", {
+                                className: s()(F.OS, F.Ko),
+                                children: (0, a.jsx)(S.A, {
+                                    ratingOptions: T,
+                                    emojiKind: _,
+                                    textLabels: B,
+                                    selectedRating: X,
                                     onChangeRating: function (e) {
-                                        (V(e), e === C.P0.GOOD && $());
+                                        (J(e), e === C.P0.GOOD && H());
                                     },
                                 }),
                             }),
-                        "PROBLEM" === ec &&
-                            (0, i.jsx)(o.$m, {
+                        "PROBLEM" === eo &&
+                            (0, a.jsx)(o.$m, {
                                 "data-migration-pending": !0,
-                                className: s()({ [S._3]: null == T }),
-                                children: (0, i.jsx)(m.D, {
+                                className: s()({ [F._3]: null == B }),
+                                children: (0, a.jsx)(m.D, {
                                     label: r,
-                                    children: (0, i.jsx)(b.A, {
-                                        options: W,
+                                    children: (0, a.jsx)(N.A, {
+                                        options: ee,
                                         onClick: function (e) {
-                                            (J(e), _.includes(e.value) || $());
+                                            (Y(e), G.includes(e.value) || H());
                                         },
                                         hideCaret: (e) => {
                                             let { value: n } = e;
-                                            return !_.includes(n);
+                                            return !G.includes(n);
                                         },
                                     }),
                                 }),
                             }),
-                        "FREEFORM" === ec &&
-                            (0, i.jsx)(o.$m, {
+                        "FREEFORM" === eo &&
+                            (0, a.jsx)(o.$m, {
                                 "data-migration-pending": !0,
-                                className: S.__invalid_content,
-                                children: (0, i.jsx)(g.f, {
-                                    label: H?.(X) ?? M.intl.string(M.t.h95hcn),
-                                    helperText: q
+                                className: F.__invalid_content,
+                                children: (0, a.jsx)(g.f, {
+                                    label: U?.(W) ?? M.intl.string(M.t.h95hcn),
+                                    helperText: $
                                         ? void 0
-                                        : M.intl.format(M.t.ybi2tD, { helpdeskURL: k.A.getSubmitRequestURL() }),
-                                    value: ee,
+                                        : M.intl.format(M.t.ybi2tD, { helpdeskURL: v.A.getSubmitRequestURL() }),
+                                    value: et,
                                     maxLength: 1024,
-                                    onChange: en,
+                                    onChange: ea,
                                 }),
                             }),
-                        "RATING" === ec &&
-                            !G &&
-                            (0, i.jsx)(o.jl, {
+                        "RATING" === eo &&
+                            !q &&
+                            (0, a.jsx)(o.jl, {
                                 "data-migration-pending": !0,
-                                className: S.qr,
-                                direction: j.A.Direction.HORIZONTAL,
-                                children: (0, i.jsx)(p.S, {
-                                    checked: U,
-                                    onChange: () => Z(!U),
-                                    label: M.intl.string(M.t["5E9SB9"]),
+                                className: F.qr,
+                                direction: E.A.Direction.HORIZONTAL,
+                                children: (0, a.jsx)(p.S, {
+                                    checked: Z,
+                                    onChange: () => Q(!Z),
+                                    label: M.intl.string((0, j.dU)(M.t["5E9SB9"], y.default["2gSvVx"])),
                                     labelType: "secondary",
                                 }),
                             }),
-                        ("FREEFORM" === ec || ("PROBLEM" === ec && null != T)) &&
-                            (0, i.jsx)(o.jl, {
+                        ("FREEFORM" === eo || ("PROBLEM" === eo && null != B)) &&
+                            (0, a.jsx)(o.jl, {
                                 "data-migration-pending": !0,
-                                className: S.qr,
-                                direction: j.A.Direction.HORIZONTAL,
-                                children: (0, i.jsxs)(x.e, {
+                                className: F.qr,
+                                direction: E.A.Direction.HORIZONTAL,
+                                children: (0, a.jsxs)(x.e, {
                                     direction: "horizontal-reverse",
                                     children: [
-                                        (0, i.jsx)(R.$, {
+                                        (0, a.jsx)(R.$, {
                                             variant: "secondary",
                                             size: "sm",
                                             text: M.intl.string(M.t["13/7kX"]),
                                             onClick: () => {
-                                                "FREEFORM" === ec ? (J(null), en("")) : V(null);
+                                                "FREEFORM" === eo ? (Y(null), ea("")) : J(null);
                                             },
                                         }),
-                                        (0, i.jsx)(R.$, {
+                                        (0, a.jsx)(R.$, {
                                             variant: "primary",
                                             size: "sm",
                                             text: M.intl.string(M.t.geKm7t),
-                                            onClick: $,
+                                            onClick: H,
                                         }),
                                     ],
                                 }),

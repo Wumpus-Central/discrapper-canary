@@ -3,7 +3,7 @@ var n = l(811996),
     r = l(832163);
 l(652215);
 var i = l(804280),
-    s = l(792996);
+    s = l(146587);
 let o = {
         [n.U.DESKTOP]: "PC",
         [n.U.XBOX]: "Xbox",

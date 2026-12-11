@@ -71,7 +71,7 @@ class x extends l.PureComponent {
         return a({ pages: this.getPageList(), hasMultiplePages: e > 1 });
     }
 }
-var k = t(792996),
+var k = t(146587),
     C = t(875634);
 function N(e) {
     let { page: a, totalPageCount: t, disabled: n, onPageChange: i } = e,

@@ -5,7 +5,7 @@ var t = e(582128),
 e(647193);
 var r = e(29790),
     s = e(258576),
-    c = e(792996);
+    c = e(146587);
 function o(n, l, e) {
     return { ...n, appChannels: n.appChannels.flatMap((n) => (n.key === l ? (e(n) ?? []) : n)) };
 }

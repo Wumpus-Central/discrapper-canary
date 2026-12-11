@@ -1,4 +1,4 @@
-n.d(t, { default: () => J });
+n.d(t, { default: () => z });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -9,28 +9,29 @@ var i = n(477900),
     u = n(663417),
     d = n(123292),
     f = n(617020),
-    p = n(331322),
-    I = n(834730),
+    I = n(331322),
+    p = n(834730),
     _ = n(289873);
 (n(131593), n(861431), n(323077), n(21919));
 var g = n(736653),
-    A = n(632738),
-    E = n(295972),
-    C = n(36149),
-    F = n(979555),
-    h = n(200432),
-    v = n(844887),
-    b = n(995489),
-    y = n(720270),
-    k = n(731738),
-    T = n(913379),
-    m = n(40449),
-    R = n(46742),
-    w = n(792996),
-    L = n(77825);
-let N = !1,
-    D = { da: "da-DK", fi: "fi-FI", no: "nb-NO" },
-    x = {
+    A = n(143133),
+    E = n(632738),
+    C = n(295972),
+    F = n(36149),
+    h = n(979555),
+    v = n(200432),
+    b = n(844887),
+    y = n(995489),
+    k = n(720270),
+    T = n(731738),
+    m = n(913379),
+    R = n(40449),
+    w = n(46742),
+    L = n(146587),
+    N = n(77825);
+let D = !1,
+    x = { da: "da-DK", fi: "fi-FI", no: "nb-NO" },
+    S = {
         showTutorial: !0,
         autoCaptureTimeout: 10,
         captureAttempts: 3,
@@ -45,7 +46,7 @@ let N = !1,
         deepsightLiveness: "SINGLE_FRAME",
         onDeviceFaceResultsSubmissionEnabled: !0,
     };
-function S(e, t) {
+function j(e, t) {
     switch (t.type) {
         case "CAPTURE_COMPLETED":
             return "waiting_for_result";
@@ -61,43 +62,43 @@ function S(e, t) {
             return "capturing";
     }
 }
-function j() {
+function V() {
     try {
-        (0, F.cL)();
+        (0, h.cL)();
     } catch {}
 }
-function V(e) {
+function O(e) {
     return e.aborted;
 }
-function O(e) {
-    T.A.increment({ name: k.K.INCODE_VERIFICATION_FAILED, tags: [`reason:${e}`] });
+function P(e) {
+    m.A.increment({ name: T.K.INCODE_VERIFICATION_FAILED, tags: [`reason:${e}`] });
 }
-function P(e, t) {
+function M(e, t) {
     let { container: n, config: i, signal: r, onFinish: a, onError: l } = t,
         s = document.createElement(e);
-    s.className = L.x;
+    s.className = N.x;
     let o = !1;
     function c(e) {
-        V(r) || o || ((o = !0), e());
+        O(r) || o || ((o = !0), e());
     }
     return ((s.onFinish = () => c(a)), (s.onError = () => c(l)), (s.config = i), n.appendChild(s), s);
 }
-function M(e, t) {
+function U(e, t) {
     return t
         ? []
-        : e !== m.VF.ID_VERIFICATION
-          ? !0 === x.onDeviceFaceResultsSubmissionEnabled
+        : e !== R.VF.ID_VERIFICATION
+          ? !0 === S.onDeviceFaceResultsSubmissionEnabled
               ? ["selfie", "onDeviceSelfie"]
               : ["selfie"]
           : [];
 }
-let U = function (e) {
+let B = function (e) {
     let {
             apiUrl: t,
             sessionToken: n,
             consentId: i,
             interviewId: a,
-            flow: l = m.VF.FACIAL_AGE_ESTIMATION,
+            flow: l = R.VF.FACIAL_AGE_ESTIMATION,
             onDeviceIdCapture: s = !1,
             enabled: o = !0,
             webviewHost: c,
@@ -105,13 +106,13 @@ let U = function (e) {
         u = r.useRef(null),
         d = r.useRef(null),
         f = r.useRef(!1),
-        [p, I] = r.useReducer(S, "capturing"),
+        [I, p] = r.useReducer(j, "capturing"),
         [_, g] = r.useState(!1),
-        [A, C] = r.useState(!1),
-        [k, T] = r.useState({ sessionToken: n, interviewId: a, consentId: i });
+        [A, E] = r.useState(!1),
+        [F, T] = r.useState({ sessionToken: n, interviewId: a, consentId: i });
     (r.useEffect(() => {
-        let e = M(l, s);
-        0 !== e.length && (0, b.ZU)((0, b.Dz)({ pipelines: e })).catch(() => {});
+        let e = U(l, s);
+        0 !== e.length && (0, y.ZU)((0, y.Dz)({ pipelines: e })).catch(() => {});
     }, []),
         r.useEffect(() => {
             T((e) =>
@@ -121,118 +122,118 @@ let U = function (e) {
             );
         }, [n, a, i]),
         r.useEffect(() => {
-            C(!1);
-        }, [k.sessionToken, k.interviewId]));
-    let L = "waiting_for_result" === p,
-        U = "error" === p,
-        B = "fallback_available" === p,
-        q = "bootstrapping_fallback" === p,
-        K = "waiting_for_result" === p || "bootstrapping_fallback" === p,
+            E(!1);
+        }, [F.sessionToken, F.interviewId]));
+    let m = "waiting_for_result" === I,
+        N = "error" === I,
+        B = "fallback_available" === I,
+        q = "bootstrapping_fallback" === I,
+        K = "waiting_for_result" === I || "bootstrapping_fallback" === I,
         W = r.useCallback(
             (e) => {
-                if ("bootstrapping_fallback" === p) {
+                if ("bootstrapping_fallback" === I) {
                     if ("error" in e) {
-                        (O("fallback_bootstrap_failed"), (f.current = !1), I({ type: "CAPTURE_FAILED" }));
+                        (P("fallback_bootstrap_failed"), (f.current = !1), p({ type: "CAPTURE_FAILED" }));
                         return;
                     }
                     (T((t) => ({ sessionToken: e.sessionToken, interviewId: e.interviewId, consentId: t.consentId })),
-                        I({ type: "FALLBACK_READY" }));
+                        p({ type: "FALLBACK_READY" }));
                 }
             },
-            [p],
+            [I],
         ),
         Q = r.useCallback(async () => {
             if (!f.current) {
-                if (((f.current = !0), I({ type: "FALLBACK_STARTED" }), null != c))
-                    return void c.onFallbackRequest(k.interviewId);
+                if (((f.current = !0), p({ type: "FALLBACK_STARTED" }), null != c))
+                    return void c.onFallbackRequest(F.interviewId);
                 try {
-                    let e = (await (0, E.eb)({ previousInterviewId: k.interviewId })).incode_parameters;
+                    let e = (await (0, C.eb)({ previousInterviewId: F.interviewId })).incode_parameters;
                     if (e?.session_token == null || null == e.interview_id || null == e.consent_id) {
-                        (O("fallback_bootstrap_incomplete"), I({ type: "CAPTURE_FAILED" }));
+                        (P("fallback_bootstrap_incomplete"), p({ type: "CAPTURE_FAILED" }));
                         return;
                     }
                     (T({ sessionToken: e.session_token, interviewId: e.interview_id, consentId: e.consent_id }),
-                        I({ type: "FALLBACK_READY" }));
+                        p({ type: "FALLBACK_READY" }));
                 } catch (e) {
-                    (O("fallback_bootstrap_failed"), (f.current = !1), I({ type: "CAPTURE_FAILED" }));
+                    (P("fallback_bootstrap_failed"), (f.current = !1), p({ type: "CAPTURE_FAILED" }));
                 }
             }
-        }, [k.interviewId, c]),
+        }, [F.interviewId, c]),
         G = r.useCallback(() => {
             ((f.current = !1),
-                C(!1),
+                E(!1),
                 T({ sessionToken: n, interviewId: a, consentId: i }),
-                I({ type: "RETRY_CAPTURE" }));
+                p({ type: "RETRY_CAPTURE" }));
         }, [n, a, i]);
     return (
         r.useEffect(() => {
-            if (!L) return;
+            if (!m) return;
             let e = new AbortController(),
                 { signal: t } = e;
             return (
                 !(async function () {
-                    let e = k.interviewId;
+                    let e = F.interviewId;
                     if (0 === e.length) {
-                        (O("missing_interview_id"), V(t) || I({ type: "VERIFICATION_FAILED" }));
+                        (P("missing_interview_id"), O(t) || p({ type: "VERIFICATION_FAILED" }));
                         return;
                     }
                     if (null != c) return void c.onCaptureComplete(e);
                     let n = await (async function (e) {
                         try {
-                            return (await (0, E.Zo)(e), !0);
+                            return (await (0, C.Zo)(e), !0);
                         } catch {
                             return !1;
                         }
                     })(e);
-                    !V(t) && (n || (O("registration_failed"), I({ type: "VERIFICATION_FAILED" })));
+                    !O(t) && (n || (P("registration_failed"), p({ type: "VERIFICATION_FAILED" })));
                 })(),
                 () => {
                     e.abort();
                 }
             );
-        }, [L, k.interviewId, c]),
+        }, [m, F.interviewId, c]),
         r.useEffect(() => {
-            if ("bootstrapping_fallback" === p) {
+            if ("bootstrapping_fallback" === I) {
                 let e = setTimeout(() => {
-                    (O("fallback_bootstrap_failed"), (f.current = !1), I({ type: "CAPTURE_FAILED" }));
+                    (P("fallback_bootstrap_failed"), (f.current = !1), p({ type: "CAPTURE_FAILED" }));
                 }, 3e4);
                 return () => {
                     clearTimeout(e);
                 };
             }
-            if ("waiting_for_result" !== p && !A) return;
+            if ("waiting_for_result" !== I && !A) return;
             let e = setTimeout(() => {
-                (C(!1), O("result_wait_timeout"), I({ type: "VERIFICATION_FAILED" }));
+                (E(!1), P("result_wait_timeout"), p({ type: "VERIFICATION_FAILED" }));
             }, 3e4);
             return () => {
                 clearTimeout(e);
             };
-        }, [p, A]),
+        }, [I, A]),
         r.useEffect(() => {
             var e, n;
             let i, r, a;
-            if (!o || "capturing" !== p || 0 === k.sessionToken.length) return;
+            if (!o || "capturing" !== I || 0 === F.sessionToken.length) return;
             let c = new AbortController(),
                 { signal: _ } = c,
                 A =
-                    ((e = f.current ? m.VF.ID_VERIFICATION : l),
-                    (n = k.sessionToken),
-                    (r = M(e, s)),
-                    (a = e === m.VF.FACIAL_AGE_ESTIMATION),
+                    ((e = f.current ? R.VF.ID_VERIFICATION : l),
+                    (n = F.sessionToken),
+                    (r = U(e, s)),
+                    (a = e === R.VF.FACIAL_AGE_ESTIMATION),
                     s
                         ? {
                               tag: "incode-flow",
                               config: { token: n },
                               wasmPipelines: r,
                               captureFailureReason:
-                                  e === m.VF.ID_VERIFICATION ? "id_capture_error" : "selfie_capture_error",
+                                  e === R.VF.ID_VERIFICATION ? "id_capture_error" : "selfie_capture_error",
                               requiresManualFinish: !1,
                               allowsIdFallback: a,
                           }
-                        : e !== m.VF.ID_VERIFICATION
+                        : e !== R.VF.ID_VERIFICATION
                           ? {
                                 tag: "incode-selfie",
-                                config: x,
+                                config: S,
                                 wasmPipelines: r,
                                 captureFailureReason: "selfie_capture_error",
                                 requiresManualFinish: !0,
@@ -246,31 +247,31 @@ let U = function (e) {
                                 requiresManualFinish: !1,
                                 allowsIdFallback: a,
                             }),
-                E = !1;
-            function b(e) {
-                (f.current || O(e), C(!1), I({ type: "FALLBACK_AVAILABLE" }));
+                C = !1;
+            function y(e) {
+                (f.current || P(e), E(!1), p({ type: "FALLBACK_AVAILABLE" }));
             }
             return (
                 !(async function () {
                     try {
                         let n;
                         if (
-                            (j(),
+                            (V(),
                             (function () {
-                                if (N) return;
-                                N = !0;
-                                let e = D[w.intl.currentLocale] ?? w.intl.currentLocale,
-                                    t = w.intl.string(R.default["S+mgl0"]),
+                                if (D) return;
+                                D = !0;
+                                let e = x[L.intl.currentLocale] ?? L.intl.currentLocale,
+                                    t = L.intl.string(w.default["S+mgl0"]),
                                     n = { idv2: { capture: { processing: { uploading: t, verifying: t } } } },
-                                    i = (0, y.hU)({ lang: e, translations: { en: n, [e]: n } });
-                                (i.changeLanguage(e), (0, y.Q5)(i));
+                                    i = (0, k.hU)({ lang: e, translations: { en: n, [e]: n } });
+                                (i.changeLanguage(e), (0, k.Q5)(i));
                             })(),
-                            await (0, F.mj)({
+                            await (0, h.mj)({
                                 apiURL: (n = t.endsWith("/") ? t.slice(0, -1) : t).endsWith("/0") ? n : `${n}/0`,
                                 encryption: { mgf1: "sha256" },
                                 wasm: { pipelines: A.wasmPipelines },
                             }),
-                            V(_) || (await (0, v.T7)({ token: k.sessionToken }), V(_)))
+                            O(_) || (await (0, b.T7)({ token: F.sessionToken }), O(_)))
                         )
                             return;
                         let r = u.current;
@@ -278,76 +279,76 @@ let U = function (e) {
                         function e() {
                             null != r &&
                                 ("incode-selfie" === A.tag &&
-                                    (i = (0, h.Ns)((e) => {
-                                        "screenOpened" === e.code && e.screen?.endsWith("Exhausted") && (E = !0);
+                                    (i = (0, v.Ns)((e) => {
+                                        "screenOpened" === e.code && e.screen?.endsWith("Exhausted") && (C = !0);
                                     })),
-                                (d.current = P(A.tag, {
+                                (d.current = M(A.tag, {
                                     container: r,
                                     config: A.config,
                                     signal: _,
                                     onFinish: () => {
-                                        A.allowsIdFallback && E && !f.current
-                                            ? b("selfie_error_triggered_fallback")
+                                        A.allowsIdFallback && C && !f.current
+                                            ? y("selfie_error_triggered_fallback")
                                             : A.requiresManualFinish || A.allowsIdFallback
-                                              ? (C(!0),
+                                              ? (E(!0),
                                                 (async () => {
                                                     try {
-                                                        let e = await (0, v.uR)(void 0, _);
-                                                        if (V(_)) return;
+                                                        let e = await (0, b.uR)(void 0, _);
+                                                        if (O(_)) return;
                                                         let t =
                                                             e?.action === "rejected" ||
                                                             e?.scoreStatus === "FAIL" ||
                                                             e?.scoreStatus === "MANUAL_FAIL";
                                                         if (A.allowsIdFallback && !f.current && t)
-                                                            return void b("result_gate_triggered_fallback");
-                                                        (C(!1), I({ type: "CAPTURE_COMPLETED" }));
+                                                            return void y("result_gate_triggered_fallback");
+                                                        (E(!1), p({ type: "CAPTURE_COMPLETED" }));
                                                     } catch {
-                                                        if (V(_)) return;
-                                                        (C(!1),
-                                                            O("finish_status_error"),
-                                                            I({ type: "VERIFICATION_FAILED" }));
+                                                        if (O(_)) return;
+                                                        (E(!1),
+                                                            P("finish_status_error"),
+                                                            p({ type: "VERIFICATION_FAILED" }));
                                                     }
                                                 })())
-                                              : I({ type: "CAPTURE_COMPLETED" });
+                                              : p({ type: "CAPTURE_COMPLETED" });
                                     },
                                     onError: () => {
-                                        A.allowsIdFallback && k.interviewId.length > 0
-                                            ? b("selfie_error_triggered_fallback")
-                                            : (O(A.captureFailureReason), I({ type: "CAPTURE_FAILED" }));
+                                        A.allowsIdFallback && F.interviewId.length > 0
+                                            ? y("selfie_error_triggered_fallback")
+                                            : (P(A.captureFailureReason), p({ type: "CAPTURE_FAILED" }));
                                     },
                                 })),
                                 g(!0));
                         }
                         if (s) e();
                         else {
-                            let t = P("incode-consent", {
+                            let t = M("incode-consent", {
                                 container: r,
-                                config: { consentId: k.consentId },
+                                config: { consentId: F.consentId },
                                 signal: _,
                                 onFinish: () => {
                                     (t.parentNode?.removeChild(t), e());
                                 },
                                 onError: () => {
-                                    (O("consent_error"), I({ type: "CAPTURE_FAILED" }));
+                                    (P("consent_error"), p({ type: "CAPTURE_FAILED" }));
                                 },
                             });
                             ((d.current = t), g(!0));
                         }
                     } catch (e) {
-                        if (V(_)) return;
-                        (O("sdk_init_error"), I({ type: "CAPTURE_FAILED" }));
+                        if (O(_)) return;
+                        (P("sdk_init_error"), p({ type: "CAPTURE_FAILED" }));
                     }
                 })(),
                 () => {
                     (c.abort(), i?.(), g(!1));
                     let e = d.current;
-                    (e?.parentNode != null && e.parentNode.removeChild(e), (d.current = null), j());
+                    (e?.parentNode != null && e.parentNode.removeChild(e), (d.current = null), V());
                 }
             );
-        }, [t, k, p, l, s, o]),
+        }, [t, F, I, l, s, o]),
         {
             containerRef: u,
-            error: U,
+            error: N,
             waitingForResult: K,
             awaitingFinishStatus: A,
             incodeElementMounted: _,
@@ -359,10 +360,10 @@ let U = function (e) {
         }
     );
 };
-var B = n(935462),
-    q = n(825484),
-    K = n(679017);
-let W = function (e) {
+var q = n(935462),
+    K = n(825484),
+    W = n(679017);
+let Q = function (e) {
     let {
             parentComponent: t,
             transitionState: n,
@@ -375,35 +376,35 @@ let W = function (e) {
         u =
             s ??
             (null != a
-                ? (0, i.jsx)(d.Q, { variant: "secondary", text: w.intl.string(w.t["4gTnU0"]), onClick: a })
+                ? (0, i.jsx)(d.Q, { variant: "secondary", text: L.intl.string(L.t["4gTnU0"]), onClick: a })
                 : null),
         f = !o,
-        p = f || null != u;
-    return (0, i.jsxs)(B.EO, {
+        I = f || null != u;
+    return (0, i.jsxs)(q.EO, {
         "data-migration-pending": !0,
         transitionState: n,
-        className: l()(K.zr, K.rh),
+        className: l()(W.zr, W.rh),
         parentComponent: t,
-        size: B.rI.MEDIUM,
-        "aria-label": w.intl.string(R.default.eKo6mw),
+        size: q.rI.MEDIUM,
+        "aria-label": L.intl.string(w.default.eKo6mw),
         children: [
-            (0, i.jsx)(B.$m, {
+            (0, i.jsx)(q.$m, {
                 "data-migration-pending": !0,
-                className: l()(K.Qs, K.WM),
+                className: l()(W.Qs, W.WM),
                 scrollbarType: "none",
                 children: c,
             }),
-            p
-                ? (0, i.jsx)(B.jl, {
+            I
+                ? (0, i.jsx)(q.jl, {
                       "data-migration-pending": !0,
-                      children: (0, i.jsxs)(q.e, {
+                      children: (0, i.jsxs)(K.e, {
                           justify: f ? "space-between" : "end",
                           fullWidthContainer: !0,
                           children: [
                               f
                                   ? (0, i.jsx)(d.Q, {
                                         variant: "secondary",
-                                        text: w.intl.string(w.t.fjKFae),
+                                        text: L.intl.string(L.t.fjKFae),
                                         onClick: r,
                                     })
                                   : null,
@@ -415,160 +416,161 @@ let W = function (e) {
         ],
     });
 };
-var Q = n(610402),
-    G = n(603494),
-    Y = n(700129);
-let J = function (e) {
-    let { onClose: t, onComplete: n, onCancel: a, hideFooter: F, onDeviceIdCapture: h, transitionState: v } = e,
-        b = !0 === e.pickerMode ? null : e.initialSession,
-        y = !0 === e.pickerMode ? null : e.initialMethod,
-        k = r.useRef(!1),
-        [T, L] = r.useState(y),
-        [N, D] = r.useState(b),
-        [x, S] = r.useState(!1),
-        j = r.useCallback(async (e) => {
-            (L(e), S(!1), D(null));
+var G = n(610402),
+    Y = n(290782),
+    J = n(603494),
+    $ = n(700129);
+let z = function (e) {
+    let { onClose: t, onComplete: n, onCancel: a, hideFooter: h, onDeviceIdCapture: v, transitionState: b } = e,
+        y = !0 === e.pickerMode ? null : e.initialSession,
+        k = !0 === e.pickerMode ? null : e.initialMethod,
+        T = r.useRef(!1),
+        [m, N] = r.useState(k),
+        [D, x] = r.useState(y),
+        [S, j] = r.useState(!1),
+        V = r.useCallback(async (e) => {
+            (N(e), j(!1), x(null));
             try {
-                let t = await (0, E.D0)(e);
-                null == t ? S(!0) : D(t);
+                let t = await (0, C.D0)(e);
+                null == t ? j(!0) : x(t);
             } catch {
-                S(!0);
+                j(!0);
             }
         }, []),
-        V = r.useCallback(() => {
-            k.current || ((k.current = !0), n(), t());
+        O = r.useCallback(() => {
+            T.current || ((T.current = !0), n(), t());
         }, [n, t]),
-        O = (0, s.M)((0, g.Ay)()),
-        P = !0 === F,
-        M = r.useMemo(() => (P ? { onCaptureComplete: Q.Qk, onFallbackRequest: Q.qm } : void 0), [P]),
+        P = (0, s.M)((0, g.Ay)()),
+        M = !0 === h,
+        U = r.useMemo(() => (M ? { onCaptureComplete: G.Qk, onFallbackRequest: G.qm } : void 0), [M]),
         {
-            containerRef: B,
-            error: q,
-            waitingForResult: K,
-            awaitingFinishStatus: J,
-            incodeElementMounted: $,
-            retryCapture: z,
-            continueWithIdFallback: X,
-            applyFallbackSession: Z,
-            isFallbackAvailable: H,
-            isAwaitingFallbackSession: ee,
-        } = U({
-            apiUrl: N?.apiUrl ?? "",
-            sessionToken: N?.sessionToken ?? "",
-            consentId: N?.consentId ?? "",
-            interviewId: N?.interviewId ?? "",
-            flow: T ?? void 0,
-            onDeviceIdCapture: h,
-            enabled: null != T && null != N,
-            webviewHost: M,
+            containerRef: q,
+            error: K,
+            waitingForResult: W,
+            awaitingFinishStatus: z,
+            incodeElementMounted: X,
+            retryCapture: Z,
+            continueWithIdFallback: H,
+            applyFallbackSession: ee,
+            isFallbackAvailable: et,
+            isAwaitingFallbackSession: en,
+        } = B({
+            apiUrl: D?.apiUrl ?? "",
+            sessionToken: D?.sessionToken ?? "",
+            consentId: D?.consentId ?? "",
+            interviewId: D?.interviewId ?? "",
+            flow: m ?? void 0,
+            onDeviceIdCapture: v,
+            enabled: null != m && null != D,
+            webviewHost: U,
         });
     r.useEffect(() => {
-        if (!P || !ee) return;
+        if (!M || !en) return;
         let e = window;
         return (
-            (e[Q.fl] = Z),
+            (e[G.fl] = ee),
             () => {
-                e[Q.fl] === Z && delete e[Q.fl];
+                e[G.fl] === ee && delete e[G.fl];
             }
         );
-    }, [P, ee, Z]);
-    let et = q || x,
-        en = r.useCallback(() => {
-            x && null != T ? j(T) : z();
-        }, [x, T, j, z]),
-        ei = r.useCallback(() => {
-            !F && (0, o.kB)(m.SW) && (0, C.Q9)() && V();
-        }, [V, F]);
-    (0, C.dZ)(ei);
-    let er = r.useCallback(() => {
+    }, [M, en, ee]);
+    let ei = K || S,
+        er = r.useCallback(() => {
+            S && null != m ? V(m) : Z();
+        }, [S, m, V, Z]),
+        ea = r.useCallback(() => {
+            !h && (0, o.kB)(R.SW) && (0, F.Q9)() && O();
+        }, [O, h]);
+    (0, F.dZ)(ea);
+    let el = r.useCallback(() => {
             (a?.(), t());
         }, [a, t]),
-        ea = null;
-    return (H ||
-        ee ||
-        (et
-            ? (ea = (0, i.jsx)(c.$, {
+        es = null;
+    return (et ||
+        en ||
+        (ei
+            ? (es = (0, i.jsx)(c.$, {
                   variant: "secondary",
                   icon: u.RefreshIcon,
-                  text: w.intl.string(w.t["/nicWo"]),
-                  onClick: en,
+                  text: L.intl.string(L.t["/nicWo"]),
+                  onClick: er,
               }))
             : null != a &&
-              (ea = (0, i.jsx)(d.Q, { variant: "secondary", text: w.intl.string(w.t["4gTnU0"]), onClick: er }))),
-    null == T)
+              (es = (0, i.jsx)(d.Q, { variant: "secondary", text: L.intl.string(L.t["4gTnU0"]), onClick: el }))),
+    null == m)
         ? (0, i.jsx)(f.k, {
-              transitionState: v,
+              transitionState: b,
               onClose: t,
               gradientColor: "blue",
-              graphic: { type: "image", src: Y.A },
-              title: w.intl.string(R.default.eZvwAe),
-              subtitle: w.intl.string(R.default["5yWXmT"]),
-              actionBarInput: (0, i.jsx)(d.Q, { variant: "secondary", text: w.intl.string(w.t.fjKFae), onClick: t }),
-              children: (0, i.jsxs)(p.B, {
+              graphic: { type: "image", src: $.A },
+              title: L.intl.string(w.default.eZvwAe),
+              subtitle: L.intl.string(w.default["5yWXmT"]),
+              actionBarInput: (0, i.jsx)(d.Q, { variant: "secondary", text: L.intl.string(L.t.fjKFae), onClick: t }),
+              children: (0, i.jsxs)(I.B, {
                   direction: "vertical",
                   gap: 8,
                   children: [
-                      (0, i.jsx)(A.PQ, {
+                      (0, i.jsx)(E.PQ, {
                           variant: "clickable",
-                          title: w.intl.string(R.default.rgXXcW),
-                          description: w.intl.string(R.default.fm7qBC),
+                          title: L.intl.string(w.default.rgXXcW),
+                          description: L.intl.string(w.default.fm7qBC),
                           onButtonPress: () => {
-                              j(m.VF.FACIAL_AGE_ESTIMATION);
+                              V(R.VF.FACIAL_AGE_ESTIMATION);
                           },
                       }),
-                      (0, i.jsx)(A.PQ, {
+                      (0, i.jsx)(E.PQ, {
                           variant: "clickable",
-                          title: w.intl.string(R.default["NeVlw/"]),
-                          description: w.intl.string(R.default.ARmJ0M),
+                          title: L.intl.string(w.default["NeVlw/"]),
+                          description: L.intl.string(w.default.ARmJ0M),
                           onButtonPress: () => {
-                              j(m.VF.ID_VERIFICATION);
+                              V(R.VF.ID_VERIFICATION);
                           },
                       }),
                   ],
               }),
           })
-        : (0, i.jsx)(W, {
+        : (0, i.jsx)(Q, {
               parentComponent: "IncodeAgeVerificationModal",
-              transitionState: v,
+              transitionState: b,
               onBackToStart: t,
-              footerRightSlot: ea,
-              hideFooter: F,
-              children: et
+              footerRightSlot: es,
+              hideFooter: h,
+              children: ei
                   ? (0, i.jsx)(
                         "div",
                         {
-                            className: l()(G.qV, G.eg),
-                            children: (0, i.jsx)(I.E, {
+                            className: l()(J.qV, J.eg),
+                            children: (0, i.jsx)(p.E, {
                                 variant: "body-sm/medium",
                                 color: "text-muted",
-                                className: G.h5,
-                                children: w.intl.string(w.t.c6kn6F),
+                                className: J.h5,
+                                children: L.intl.string((0, A.dU)(L.t.c6kn6F, Y.default.IK9rxE)),
                             }),
                         },
                         "status",
                     )
-                  : H || ee
+                  : et || en
                     ? (0, i.jsx)(
                           "div",
                           {
-                              className: l()(G.qV, G.eg),
-                              children: (0, i.jsxs)(p.B, {
+                              className: l()(J.qV, J.eg),
+                              children: (0, i.jsxs)(I.B, {
                                   direction: "vertical",
                                   gap: 24,
                                   align: "center",
                                   children: [
-                                      (0, i.jsx)(I.E, {
+                                      (0, i.jsx)(p.E, {
                                           variant: "body-md/medium",
                                           color: "text-default",
-                                          className: G.h5,
-                                          children: w.intl.string(ee ? R.default["s+qGhK"] : R.default["Ae/g7X"]),
+                                          className: J.h5,
+                                          children: L.intl.string(en ? w.default["s+qGhK"] : w.default["Ae/g7X"]),
                                       }),
                                       (0, i.jsx)(c.$, {
                                           variant: "primary",
-                                          text: w.intl.string(R.default.eVjNWp),
-                                          loading: ee,
+                                          text: L.intl.string(w.default.eVjNWp),
+                                          loading: en,
                                           onClick: () => {
-                                              X();
+                                              H();
                                           },
                                       }),
                                   ],
@@ -576,18 +578,18 @@ let J = function (e) {
                           },
                           "status",
                       )
-                    : K
+                    : W
                       ? (0, i.jsxs)(
                             "div",
                             {
-                                className: l()(G.qV, G.eg),
+                                className: l()(J.qV, J.eg),
                                 children: [
                                     (0, i.jsx)(_.y, { type: _.y.Type.SPINNING_CIRCLE }),
-                                    (0, i.jsx)(I.E, {
+                                    (0, i.jsx)(p.E, {
                                         variant: "body-sm/medium",
                                         color: "text-muted",
-                                        className: G.h5,
-                                        children: w.intl.string(w.t.wJVyYR),
+                                        className: J.h5,
+                                        children: L.intl.string(L.t.wJVyYR),
                                     }),
                                 ],
                             },
@@ -596,16 +598,16 @@ let J = function (e) {
                       : (0, i.jsxs)(
                             "div",
                             {
-                                className: l()(G.yq, { [G.GS]: F }),
+                                className: l()(J.yq, { [J.GS]: h }),
                                 children: [
                                     (0, i.jsx)("div", {
-                                        ref: B,
-                                        "data-incode-theme": O ? "dark" : "light",
-                                        className: l()(G.qV, { [G.GS]: F }),
+                                        ref: q,
+                                        "data-incode-theme": P ? "dark" : "light",
+                                        className: l()(J.qV, { [J.GS]: h }),
                                     }),
-                                    !$ || J
+                                    !X || z
                                         ? (0, i.jsx)("div", {
-                                              className: G.BT,
+                                              className: J.BT,
                                               children: (0, i.jsx)(_.y, { type: _.y.Type.SPINNING_CIRCLE }),
                                           })
                                         : null,

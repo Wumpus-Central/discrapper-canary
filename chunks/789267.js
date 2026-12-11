@@ -18,7 +18,7 @@ var t = i(477900),
     N = i(439156),
     I = i(742534),
     b = i(867060),
-    A = i(792996),
+    A = i(146587),
     y = i(434031);
 function k(e) {
     let { canUseBoosts: s, guildId: i, powerup: a, isNewPerk: n, forceStaticImages: o } = e,

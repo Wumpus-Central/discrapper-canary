@@ -8,7 +8,7 @@ var i = n(477900),
     u = n(836602),
     c = n(624826),
     d = n(858899),
-    m = n(792996);
+    m = n(146587);
 function g() {
     (0, d.P0)({ text: m.intl.string(m.t["84MExs"]), variant: "critical" });
 }

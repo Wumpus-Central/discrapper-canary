@@ -26,7 +26,7 @@ var i = n(477900),
     I = n(241003),
     j = n(975571),
     N = n(652215),
-    R = n(792996),
+    R = n(146587),
     O = n(690807);
 let M = j.A.getArticleURL(N.MVz.VERIFICATION_FAQ);
 class P extends l.PureComponent {

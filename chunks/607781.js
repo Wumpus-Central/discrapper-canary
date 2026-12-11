@@ -17,7 +17,7 @@ function g(e) {
     let { analyticsLocations: t, distributor: n, gameId: l, level: i } = e;
     p.default.track(h.HAw.PLAY_CTA_IMPRESSION, { location_stack: t, distributor: n, game_id: l, level: i });
 }
-var x = n(792996);
+var x = n(146587);
 function I(e) {
     let {
             distributorCTAConfigs: t,

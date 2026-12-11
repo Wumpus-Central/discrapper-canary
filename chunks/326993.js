@@ -17,7 +17,7 @@ var n = t(477900),
     x = t(200662),
     C = t(825453),
     j = t(118661),
-    v = t(792996);
+    v = t(146587);
 function E(i) {
     let { icon: e, id: t, guildMember: s, bot: a } = i,
         r = h.Ay.getApplicationIconURL({ id: t, guildMember: s, bot: a, icon: e, size: 40 });

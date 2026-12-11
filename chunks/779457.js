@@ -22,7 +22,7 @@ var e = n(477900),
     E = n(391442),
     z = n(411342),
     k = n(179499),
-    C = n(792996),
+    C = n(146587),
     P = n(777291);
 function w(t) {
     let { guildProductListing: l, guildId: n, invoicePreview: i } = t,

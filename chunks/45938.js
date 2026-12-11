@@ -15,7 +15,7 @@ var d = n(419212),
     f = n(371794),
     h = n(652215),
     I = n(682901),
-    p = n(792996);
+    p = n(146587);
 let m = [
         A.A.escape(window.GLOBAL_ENV.GIFT_CODE_HOST),
         ...["discordapp.com/gifts", "discord.com/gifts"].map((e) => A.A.escape(e)),

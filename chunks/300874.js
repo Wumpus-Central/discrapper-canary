@@ -22,7 +22,7 @@ var n = t(477900),
     E = t(246338),
     S = t(506774),
     j = t(258576),
-    N = t(792996);
+    N = t(146587);
 let A = `<#${"9".repeat(20)}>`,
     P = "ConjurePatchNotesLastChannelsByApp";
 function w(e) {

@@ -4,7 +4,7 @@ var t = l(477900),
     a = l(834730),
     o = l(318254),
     s = l(804280),
-    c = l(792996),
+    c = l(146587),
     u = l(919700);
 function d(e) {
     let { variant: n, color: l = "text-default", className: r, orbPrice: i } = e;

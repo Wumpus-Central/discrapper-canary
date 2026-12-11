@@ -2,41 +2,46 @@ var i = e(477900);
 e(582128);
 var a = e(164636),
     l = e(858899),
-    s = e(104217),
-    r = e(135598),
-    o = e(390248),
-    c = e(705833),
-    u = e(279547),
-    d = e(961997),
-    I = e(792996);
+    s = e(143133),
+    r = e(104217),
+    o = e(135598),
+    c = e(390248),
+    u = e(705833),
+    d = e(279547),
+    I = e(961997),
+    E = e(146587),
+    _ = e(290782);
 e.d(
     n,
     {},
     {
         default: function (t) {
-            let { channelId: n, messageId: e, transitionState: E, onClose: _ } = t,
-                C = (0, a.bG)([c.A], () => c.A.getFpMessageInfo(e)),
-                p = C.attachments.map((t) => t.id),
-                h = C.attachments.map((t) => t.filename),
-                { reportFalsePositive: S, isReportFalsePositiveLoading: v } = (0, u.d)({
+            let { channelId: n, messageId: e, transitionState: C, onClose: p } = t,
+                S = (0, a.bG)([u.A], () => u.A.getFpMessageInfo(e)),
+                h = S.attachments.map((t) => t.id),
+                f = S.attachments.map((t) => t.filename),
+                { reportFalsePositive: v, isReportFalsePositiveLoading: A } = (0, d.d)({
                     onSuccess: () => {
-                        ((0, d.o)(_), s.A.disableFalsePositiveButton(n, e));
+                        ((0, I.o)(p), r.A.disableFalsePositiveButton(n, e));
                     },
                     onError: () => {
-                        (0, l.P0)({ text: I.intl.string(I.t.R0RpRX), variant: "critical" });
+                        (0, l.P0)({
+                            text: E.intl.string((0, s.dU)(E.t.R0RpRX, _.default.cS8bw3)),
+                            variant: "critical",
+                        });
                     },
-                    report: () => (0, r.wV)(n, e, p, h),
+                    report: () => (0, o.wV)(n, e, h, f),
                 });
             return (
-                C.attachments.length > 0 || _(),
-                (0, i.jsx)(d.k, {
+                S.attachments.length > 0 || p(),
+                (0, i.jsx)(I.k, {
                     messageId: e,
                     channelId: n,
-                    isReportFalsePositiveLoading: v,
-                    analyticsContext: o.SW.EXPLICIT_MEDIA_SENDER_FALSE_POSITIVE_FLOW,
-                    onConfirmPress: S,
-                    transitionState: E,
-                    onClose: _,
+                    isReportFalsePositiveLoading: A,
+                    analyticsContext: c.SW.EXPLICIT_MEDIA_SENDER_FALSE_POSITIVE_FLOW,
+                    onConfirmPress: v,
+                    transitionState: C,
+                    onClose: p,
                 })
             );
         },

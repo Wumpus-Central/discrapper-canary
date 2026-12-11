@@ -7,7 +7,7 @@ var a = e(477900),
     r = e(531685),
     m = e(486020),
     h = e(240248),
-    u = e(792996),
+    u = e(146587),
     o = e(705843);
 function N(i) {
     let { guildId: s, guildName: e, guildIcon: l, iconSize: n, className: N, acronymClassName: A, animate: g } = i,

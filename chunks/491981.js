@@ -24,7 +24,7 @@ let R = /^\/([a-zA-Z0-9-_]+\/[a-z0-9-%]+\.gif)$/,
     I = new Set(["media.tenor.com", "media.tenor.co", "c.tenor.com"]),
     b = new Set(["static.klipy.com"]);
 var j = a(339984),
-    N = a(792996),
+    N = a(146587),
     T = a(721757);
 function F(e) {
     let {

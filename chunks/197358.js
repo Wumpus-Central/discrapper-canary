@@ -1,5 +1,5 @@
-e.r(a);
+s.r(e);
 let i = JSON.parse(
-    '{"zi2Lmo":["Black Friday: spend Orbs on in-game items & earn Orbs on purchases!"],"gt4IWi":["Black Friday: earn Orbs back & spend them on in-game items with Nitro!"]}',
+    '{"TQo/X0":["Black Friday: spend Orbs on in-game items & earn Orbs on purchases."],"Lm6wn6":["Black Friday: earn Orbs back & spend them on in-game items with Nitro."],"zi2Lmo":["Black Friday: spend Orbs on in-game items & earn Orbs on purchases!"],"gt4IWi":["Black Friday: earn Orbs back & spend them on in-game items with Nitro!"]}',
 );
-e.d(a, {}, { default: i });
+s.d(e, {}, { default: i });

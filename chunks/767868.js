@@ -38,7 +38,7 @@ function L(e) {
 }
 var R = n(781121),
     b = n(577090),
-    V = n(792996);
+    V = n(146587);
 function U(e) {
     let { videoRef: t, onTrackQuestContentClick: n, orientation: i } = e,
         { onClose: l, sourceQuestContent: u, quest: a, isFullscreenEnabled: d } = r.useContext(f.a),

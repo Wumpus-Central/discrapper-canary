@@ -6,7 +6,7 @@ var l = n(477900),
     u = n(922329),
     o = n(800284),
     d = n(258576),
-    c = n(792996),
+    c = n(146587),
     m = n(986109);
 function f(e) {
     return null != e.id && s.XB.has(e.content_type);

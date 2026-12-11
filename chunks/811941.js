@@ -1,4 +1,4 @@
-(n.d(t, { A: () => eW }), n(321073), n(323874), n(14289), n(35956));
+(n.d(t, { A: () => eF }), n(321073), n(323874), n(14289), n(35956));
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -35,8 +35,8 @@ var _ = n(826745),
     O = n(555424),
     w = n(723702),
     L = n(677134),
-    M = n(652215),
-    D = n(650583);
+    D = n(652215),
+    M = n(650583);
 let U = /(\t|\s)/;
 class V extends i.PureComponent {
     _ref;
@@ -137,7 +137,7 @@ class V extends i.PureComponent {
         } = this.props;
         return (0, l.jsxs)(l.Fragment, {
             children: [
-                (0, l.jsx)(E.EG, { event: M.jej.GLOBAL_CLIPBOARD_PASTE, handler: this.handleGlobalPaste }),
+                (0, l.jsx)(E.EG, { event: D.jej.GLOBAL_CLIPBOARD_PASTE, handler: this.handleGlobalPaste }),
                 (0, l.jsx)(_.y, {
                     ref: this.handleSetRef,
                     className: s()(a, c),
@@ -175,7 +175,7 @@ class V extends i.PureComponent {
     };
     handleKeyPress = (e) => {
         if (
-            e.key === D.dh.ENTER &&
+            e.key === M.dh.ENTER &&
             !e.shiftKey &&
             !this.hasOpenCodeBlock() &&
             (!this.props.disableEnterToSubmit || e.ctrlKey)
@@ -184,40 +184,40 @@ class V extends i.PureComponent {
     };
     handleKeyDown = (e) => {
         switch (e.which) {
-            case M.Ks6.ARROW_DOWN:
+            case D.Ks6.ARROW_DOWN:
                 this.props.moveSelection(1) && e.preventDefault();
                 break;
-            case M.Ks6.N:
+            case D.Ks6.N:
                 e.ctrlKey && this.props.moveSelection(1) && e.preventDefault();
                 break;
-            case M.Ks6.ARROW_UP:
+            case D.Ks6.ARROW_UP:
                 this.props.moveSelection(-1) && e.preventDefault();
                 break;
-            case M.Ks6.P:
+            case D.Ks6.P:
                 e.ctrlKey && this.props.moveSelection(-1) && e.preventDefault();
                 break;
-            case M.Ks6.TAB:
-            case M.Ks6.ENTER:
+            case D.Ks6.TAB:
+            case D.Ks6.ENTER:
                 this.handleTabOrEnterDown(e);
         }
         let { onKeyDown: t } = this.props;
         t?.(e);
     };
     handleTabOrEnterDown(e) {
-        (e.key === D.dh.TAB && this.props.onTab()) || (e.key === D.dh.ENTER && this.props.onEnter(e))
+        (e.key === M.dh.TAB && this.props.onTab()) || (e.key === M.dh.ENTER && this.props.onEnter(e))
             ? (e.preventDefault(), e.stopPropagation())
-            : e.key === D.dh.ESCAPE
+            : e.key === M.dh.ESCAPE
               ? (e.preventDefault(), e.stopPropagation(), this.props.hideAutocomplete())
-              : e.key === D.dh.TAB &&
+              : e.key === M.dh.TAB &&
                 this.hasOpenCodeBlock() &&
                 (e.preventDefault(), e.stopPropagation(), this.insertText("	", void 0, !1));
     }
     handleKeyUp = (e) => {
         switch (e.key) {
-            case D.dh.ARROW_RIGHT:
-            case D.dh.ARROW_LEFT:
-            case D.dh.HOME:
-            case D.dh.END:
+            case M.dh.ARROW_RIGHT:
+            case M.dh.ARROW_LEFT:
+            case M.dh.HOME:
+            case M.dh.END:
                 this.props.maybeShowAutocomplete();
         }
         let { onKeyUp: t } = this.props;
@@ -259,8 +259,8 @@ class V extends i.PureComponent {
         return this.props.value;
     }
 }
-var W = n(149468),
-    F = n(249431),
+var F = n(149468),
+    W = n(249431),
     B = n(854442),
     G = n(492428),
     K = n(973431),
@@ -274,7 +274,7 @@ var W = n(149468),
     Y = n(883112),
     J = n(30488),
     ee = n(759537),
-    et = n(792996),
+    et = n(146587),
     en = n(165648);
 let el = i.createContext(!1);
 function ei(e) {
@@ -288,11 +288,11 @@ function er(e) {
         u = Object.entries(r?.[0] ?? {})
             .filter((e) => {
                 let [t, n] = e;
-                return !0 === n && t in F.Y;
+                return !0 === n && t in W.Y;
             })
             .map((e) => {
                 let [t] = e;
-                return F.Y[t];
+                return W.Y[t];
             });
     return (0, l.jsxs)("span", {
         ...i,
@@ -453,8 +453,8 @@ function eL(e) {
         ],
     });
 }
-var eM = n(183531);
-function eD(e) {
+var eD = n(183531);
+function eM(e) {
     let t,
         n,
         r,
@@ -494,11 +494,11 @@ function eD(e) {
             disableEnterToSubmit: ek,
             allowNewLines: eR,
             "aria-owns": eP,
-            "aria-expanded": eD,
+            "aria-expanded": eM,
             "aria-haspopup": eU,
             "aria-activedescendant": eV,
-            "aria-controls": eW,
-            "aria-invalid": eF,
+            "aria-controls": eF,
+            "aria-invalid": eW,
             "aria-describedby": eB,
             "aria-labelledby": eG,
             "aria-autocomplete": eK,
@@ -589,7 +589,7 @@ function eD(e) {
                     let e = n[0];
                     (ed.b.selectCommandOption(e0, e.name),
                         (i = !0),
-                        (0, W.zV)(M.HAw.APPLICATION_COMMAND_VALIDATION_FAILED, {
+                        (0, F.zV)(D.HAw.APPLICATION_COMMAND_VALIDATION_FAILED, {
                             application_id: l?.applicationId,
                             command_id: l?.rootCommand?.id,
                             argument_type: f.n4[e?.type ?? 3],
@@ -601,7 +601,7 @@ function eD(e) {
                 for (let [e, t] of n)
                     (ed.b.setNodes(e0, { error: !0 }, { at: t }), i || ed.b.select(e0, eh.VW.end(e0, t)), (i = !0));
             if (i) {
-                (es._.dispatch(M.jej.SHAKE_APP, { duration: 200, intensity: 2 }), X?.());
+                (es._.dispatch(D.jej.SHAKE_APP, { duration: 200, intensity: 2 }), X?.());
                 return;
             }
             Z?.((0, ec.WO)(eh.VW.richValue(e0), { mode: "raw", ignoreTrailingEmptyNodes: !0 }), l, e);
@@ -802,22 +802,22 @@ function eD(e) {
                 handleKeyDown: i.useCallback(
                     (e) => {
                         switch (e.which) {
-                            case M.Ks6.ARROW_UP:
+                            case D.Ks6.ARROW_UP:
                                 if (f(-1)) return void e.preventDefault();
                                 break;
-                            case M.Ks6.ARROW_DOWN:
+                            case D.Ks6.ARROW_DOWN:
                                 if (f(1)) return void e.preventDefault();
                                 break;
-                            case M.Ks6.P:
+                            case D.Ks6.P:
                                 if ((0, ev.j)(e, { ctrl: !0 }) && f(-1)) return void e.preventDefault();
                                 break;
-                            case M.Ks6.N:
+                            case D.Ks6.N:
                                 if ((0, ev.j)(e, { ctrl: !0 }) && f(1)) return void e.preventDefault();
                                 break;
-                            case M.Ks6.ESCAPE:
+                            case D.Ks6.ESCAPE:
                                 h?.();
                                 break;
-                            case M.Ks6.TAB:
+                            case D.Ks6.TAB:
                                 if ((0, ev.j)(e, {}) && a?.()) {
                                     (e.preventDefault(), e.stopPropagation());
                                     return;
@@ -831,13 +831,13 @@ function eD(e) {
                                     return;
                                 }
                                 break;
-                            case M.Ks6.ENTER:
+                            case D.Ks6.ENTER:
                                 if ((0, ev.j)(e, {}) && o?.(e)) {
                                     (e.preventDefault(), e.stopPropagation());
                                     return;
                                 }
                                 break;
-                            case M.Ks6.SPACE:
+                            case D.Ks6.SPACE:
                                 if ((0, ev.j)(e, {}) && u?.()) {
                                     (e.preventDefault(), e.stopPropagation());
                                     return;
@@ -847,7 +847,7 @@ function eD(e) {
                             (e.preventDefault(), e.stopPropagation());
                             return;
                         }
-                        (e.key !== D.dh.ENTER ||
+                        (e.key !== M.dh.ENTER ||
                             ((e.altKey || e.shiftKey || (l && !e.ctrlKey) || (0, ey.Q9)(t)) && c) ||
                             (e.preventDefault(), e.stopPropagation(), d()),
                             r?.(e));
@@ -896,7 +896,7 @@ function eD(e) {
                 [e0, o],
             )),
             { handlePaste: o, handleGlobalPaste: u }),
-        e9 = i.useCallback(
+        e4 = i.useCallback(
             (e) => {
                 Y?.();
             },
@@ -918,11 +918,11 @@ function eD(e) {
             }
             return (S.A.addChangeListener(e), () => S.A.removeChangeListener(e));
         }, [g, e0, e1]));
-    let e4 = (0, z.I2)({ location: "SlateChannelTextArea" }).enabled,
-        te = (0, q.n9)(e4),
+    let e9 = (0, z.I2)({ location: "SlateChannelTextArea" }).enabled,
+        te = (0, q.n9)(e9),
         tt = i.useCallback(
             (e) => [
-                ...(e4
+                ...(e9
                     ? te
                         ? ((function (e, t) {
                               let n = (0, ep.p0)(e);
@@ -953,7 +953,7 @@ function eD(e) {
                     );
                 })(e0, e),
             ],
-            [e0, g, e4, te],
+            [e0, g, e9, te],
         ),
         tn = i.useCallback(
             (e) => {
@@ -1008,11 +1008,11 @@ function eD(e) {
                             let u = Object.entries(o?.[0] ?? {})
                                     .filter((e) => {
                                         let [t, n] = e;
-                                        return "anchor" !== t && "focus" !== t && !0 === n && t in F.Y;
+                                        return "anchor" !== t && "focus" !== t && !0 === n && t in W.Y;
                                     })
                                     .map((e) => {
                                         let [t] = e;
-                                        return F.Y[t];
+                                        return W.Y[t];
                                     }),
                                 c = (0, l.jsx)("span", { children: n.raw });
                             return (0, l.jsxs)("span", {
@@ -1047,10 +1047,10 @@ function eD(e) {
         );
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            (0, l.jsx)(E.EG, { event: M.jej.GLOBAL_CLIPBOARD_PASTE, handler: e6 }),
+            (0, l.jsx)(E.EG, { event: D.jej.GLOBAL_CLIPBOARD_PASTE, handler: e6 }),
             (0, l.jsx)("div", {
                 ref: eH,
-                className: s()(x, eM.pC),
+                className: s()(x, eD.pC),
                 children: (0, l.jsx)(el.Provider, {
                     value: eZ,
                     children: (0, l.jsx)(eu.A, {
@@ -1058,7 +1058,7 @@ function eD(e) {
                         editor: e0,
                         channelId: g.id,
                         guildId: g.guild_id,
-                        className: s()(eM.gf, N),
+                        className: s()(eD.gf, N),
                         placeholder: b,
                         readOnly: e$,
                         spellCheck: en,
@@ -1067,7 +1067,7 @@ function eD(e) {
                         onChange: e7,
                         onFocus: _,
                         onBlur: R,
-                        onClick: e9,
+                        onClick: e4,
                         onPaste: e3,
                         onKeyDown: e5,
                         onKeyUp: e8,
@@ -1076,12 +1076,12 @@ function eD(e) {
                         renderExtraLeaf: tl,
                         "aria-owns": eP,
                         "aria-haspopup": eU,
-                        "aria-expanded": eD,
+                        "aria-expanded": eM,
                         "aria-activedescendant": eV,
-                        "aria-controls": eW,
+                        "aria-controls": eF,
                         "aria-labelledby": eG,
                         "aria-describedby": eB,
-                        "aria-invalid": eF,
+                        "aria-invalid": eW,
                         "aria-autocomplete": eK,
                         "aria-required": v,
                     }),
@@ -1095,7 +1095,7 @@ new g.A("ChannelEditor.tsx");
 let eV = function () {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
 };
-class eW extends i.Component {
+class eF extends i.Component {
     ref = i.createRef();
     _focusBlurQueue = Promise.resolve();
     _unsubscribe;
@@ -1321,7 +1321,7 @@ class eW extends i.Component {
                 "aria-autocomplete": "list",
             },
             R = f
-                ? (0, l.jsx)(eD, {
+                ? (0, l.jsx)(eM, {
                       ref: this.ref,
                       ..._,
                       type: h,
@@ -1333,8 +1333,8 @@ class eW extends i.Component {
                 : (0, l.jsx)(V, { ref: this.ref, ..._, value: n && !k ? "" : e });
         return (0, l.jsxs)(l.Fragment, {
             children: [
-                (0, l.jsx)(E.EG, { event: M.jej.INSERT_TEXT, handler: this.handleInsertText }),
-                (0, l.jsx)(E.EG, { event: M.jej.CLEAR_TEXT, handler: this.handleClearText }),
+                (0, l.jsx)(E.EG, { event: D.jej.INSERT_TEXT, handler: this.handleInsertText }),
+                (0, l.jsx)(E.EG, { event: D.jej.CLEAR_TEXT, handler: this.handleClearText }),
                 R,
             ],
         });

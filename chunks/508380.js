@@ -30,7 +30,7 @@ var c = s(43990),
     E = s(321538),
     g = s(770178),
     j = s(765548),
-    C = s(792996),
+    C = s(146587),
     v = s(385872);
 function N(e) {
     let { questId: t, questContent: s, fullWidth: i } = e;

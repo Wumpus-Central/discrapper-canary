@@ -1,4 +1,4 @@
-i.d(t, { default: () => eu });
+i.d(t, { default: () => ed });
 var n,
     s = i(477900),
     r = i(582128),
@@ -29,7 +29,7 @@ var n,
     b = i(290863),
     w = i(448429),
     R = i(162232),
-    T = i(792996),
+    T = i(146587),
     O = i(556421);
 let P = [
         { avatarSize: D._3.SIZE_40, showStatus: !1 },
@@ -87,26 +87,27 @@ let P = [
             ],
         });
     };
-var M = i(939249),
-    z = i(428678),
-    G = i(834730),
-    U = i(34188),
+var z = i(939249),
+    M = i(428678),
+    U = i(834730),
+    G = i(34188),
     V = i(238399),
-    L = i(713517),
-    J = i(898461),
-    K = i(483968),
-    $ = i(821956);
+    L = i(143133),
+    J = i(713517),
+    K = i(898461),
+    $ = i(483968),
+    Z = i(821956);
 i(321073);
-var Z = i(164636),
+var q = i(164636),
     X = i(590180),
-    q = i(4227),
-    F = i(407528),
-    W = (((n = {}).PURCHASE = "purchase"), (n.PREMIUM_PURCHASE = "premium_purchase"), (n.PREVIEW = "preview"), n);
-let B = { skuId: "None" },
-    Y = { skuId: "Shop" },
-    Q = function () {
-        let e = (0, Z.bG)([q.A], () => q.A.purchases),
-            [t, i] = (0, Z.yK)([X.A], () => [X.A.categories, X.A.products]),
+    F = i(4227),
+    W = i(407528),
+    B = (((n = {}).PURCHASE = "purchase"), (n.PREMIUM_PURCHASE = "premium_purchase"), (n.PREVIEW = "preview"), n);
+let Y = { skuId: "None" },
+    Q = { skuId: "Shop" },
+    ee = function () {
+        let e = (0, q.bG)([F.A], () => F.A.purchases),
+            [t, i] = (0, q.yK)([X.A], () => [X.A.categories, X.A.products]),
             n = (0, r.useMemo)(() => {
                 let n = (0, j.ps)(e, t).reduce(
                     (t, n) => {
@@ -125,7 +126,7 @@ let B = { skuId: "None" },
                 return [
                     {
                         section: "purchase",
-                        items: [B, Y, ...n.purchase],
+                        items: [Y, Q, ...n.purchase],
                         height: 12,
                         header: T.intl.string(T.t.VqmVqE),
                     },
@@ -141,22 +142,23 @@ let B = { skuId: "None" },
                     return t.length > 0;
                 });
             }, [t, i, e]);
-        return (0, F.A)(n, "preview");
+        return (0, W.A)(n, "preview");
     };
-var ee = i(215689),
-    et = i(876298);
-let ei = () => 80;
-function en(e) {
+var et = i(215689),
+    ei = i(290782),
+    en = i(876298);
+let es = () => 80;
+function er(e) {
     let { children: t, className: i, onSelect: n, isSelected: r, ...a } = e;
-    return (0, s.jsx)(M.D, {
+    return (0, s.jsx)(z.D, {
         "aria-pressed": r,
-        className: E()(et.eA, r ? et.wH : void 0, i),
+        className: E()(en.eA, r ? en.wH : void 0, i),
         ...a,
         onClick: n,
         children: t,
     });
 }
-function es(e) {
+function ea(e) {
     let {
             user: t,
             avatarDecoration: i,
@@ -167,29 +169,29 @@ function es(e) {
             ...u
         } = e,
         c = r.useRef(null),
-        { isHoveringOrFocusing: d } = (0, L.A)(n ?? c),
-        { avatarDecorationSrc: m } = (0, ee.A)({
+        { isHoveringOrFocusing: d } = (0, J.A)(n ?? c),
+        { avatarDecorationSrc: m } = (0, et.A)({
             user: t,
             avatarDecorationOverride: i,
             size: 80,
             onlyAnimateOnHoverOrFocus: !d,
         });
-    return (0, s.jsxs)(en, {
+    return (0, s.jsxs)(er, {
         innerRef: n ?? c,
         isSelected: o,
         ...u,
         children: [
-            null != m && (0, s.jsx)("img", { className: et.Pw, src: m, alt: i.label }),
-            (0, s.jsx)(K.A, {
+            null != m && (0, s.jsx)("img", { className: en.Pw, src: m, alt: i.label }),
+            (0, s.jsx)($.A, {
                 skuId: i.skuId,
                 canUsePremiumCollectibles: l,
-                isPurchaseSection: a === W.PURCHASE,
-                isPremiumSection: a === W.PREMIUM_PURCHASE,
+                isPurchaseSection: a === B.PURCHASE,
+                isPremiumSection: a === B.PREMIUM_PURCHASE,
             }),
         ],
     });
 }
-let er = function (e) {
+let el = function (e) {
     let {
             user: t,
             guild: i,
@@ -198,11 +200,11 @@ let er = function (e) {
             onSelect: a,
             onOpenShop: l,
         } = e,
-        o = Q(),
+        o = ee(),
         c = x.Ay.canUseCollectibles(t);
     return (0, s.jsx)(V.f, {
         fade: !0,
-        className: et.p_,
+        className: en.p_,
         columns: 3,
         sections: o.map((e) => {
             let { items: t } = e;
@@ -216,39 +218,41 @@ let er = function (e) {
         renderItem: (e, u, d, m) => {
             let { section: h, items: g } = o[e],
                 p = g[u];
-            if (p === B)
+            if (p === Y)
                 return (0, s.jsxs)(
-                    en,
+                    er,
                     {
                         style: { ...d },
                         isSelected: null === n,
                         onSelect: () => a(null),
                         children: [
-                            (0, s.jsx)(z.DenyIcon, { size: "md", color: "currentColor", className: et.Kk }),
-                            (0, s.jsx)(G.E, {
+                            (0, s.jsx)(M.DenyIcon, { size: "md", color: "currentColor", className: en.Kk }),
+                            (0, s.jsx)(U.E, {
                                 variant: "body-xs/normal",
                                 color: "text-strong",
-                                children: (0, $.uZ)(t, i) ? T.intl.string(T.t.CHf9iJ) : T.intl.string(T.t.PoWNfe),
+                                children: (0, Z.uZ)(t, i)
+                                    ? T.intl.string((0, L.dU)(T.t.CHf9iJ, ei.default["6uzqbL"]))
+                                    : T.intl.string(T.t.PoWNfe),
                             }),
                         ],
                     },
                     m,
                 );
-            if (p === Y)
+            if (p === Q)
                 return (0, s.jsxs)(
-                    en,
+                    er,
                     {
                         style: d,
                         onSelect: () => l(),
                         children: [
-                            (0, s.jsx)(U.ShopIcon, {
+                            (0, s.jsx)(G.ShopIcon, {
                                 size: "custom",
                                 width: 23,
                                 height: 23,
                                 color: "currentColor",
-                                className: et.sV,
+                                className: en.sV,
                             }),
-                            (0, s.jsx)(G.E, {
+                            (0, s.jsx)(U.E, {
                                 variant: "body-xs/normal",
                                 color: "text-strong",
                                 children: T.intl.string(T.t.pWG4ze),
@@ -257,10 +261,10 @@ let er = function (e) {
                     },
                     m,
                 );
-            if ((0, J.T)(p)) {
+            if ((0, K.T)(p)) {
                 let e = n?.skuId === p.skuId;
                 return (0, s.jsx)(
-                    es,
+                    ea,
                     {
                         style: { ...d },
                         user: t,
@@ -279,19 +283,19 @@ let er = function (e) {
         renderSection: (e, t) => {
             let { header: i } = o[e];
             return (0, s.jsx)("div", {
-                className: et.so,
+                className: en.so,
                 style: { ...t, position: "absolute" },
                 children: (0, s.jsx)(u.D, { variant: "heading-sm/semibold", children: i }),
             });
         },
         getSectionHeight: (e) => o[e].height,
         getItemKey: (e, t) => o[e].items[t].skuId,
-        getItemHeight: ei,
+        getItemHeight: es,
     });
 };
-var ea = i(652215),
-    el = i(806457);
-function eo(e) {
+var eo = i(652215),
+    eu = i(806457);
+function ec(e) {
     let {
             user: t,
             categories: i,
@@ -311,7 +315,7 @@ function eo(e) {
             guildId: E?.id,
         }),
         O = (0, y.J)("avatar_decoration_modal_selection"),
-        [P, M] = r.useState(() =>
+        [P, z] = r.useState(() =>
             O && void 0 !== C
                 ? C
                 : null != I
@@ -325,14 +329,14 @@ function eo(e) {
                             return t === b.skuId;
                         }) ?? null),
         ),
-        z = (0, g.lw)({
+        M = (0, g.lw)({
             pendingValue: P,
             userValue: t?.avatarDecoration,
             guildValue: D?.avatarDecoration,
             guildId: E?.id,
         }),
-        { product: G, purchase: U } = (0, k.A)(P?.skuId),
-        V = null != U ? (0, j.gA)(U) : (0, j.G0)(G),
+        { product: U, purchase: G } = (0, k.A)(P?.skuId),
+        V = null != G ? (0, j.gA)(G) : (0, j.G0)(U),
         L = x.Ay.canUseCollectibles(t),
         J = r.useRef(null),
         K = (0, f.A)(c),
@@ -353,41 +357,41 @@ function eo(e) {
             (0, s.jsxs)(l.rQ, {
                 "data-migration-pending": !0,
                 separator: !1,
-                className: el.Hc,
+                className: eu.Hc,
                 children: [
                     (0, s.jsx)(u.D, { id: m, variant: "heading-lg/semibold", children: T.intl.string(T.t.HykynS) }),
-                    (0, s.jsx)(l.s_, { "data-migration-pending": !0, className: el.iT, onClick: A }),
+                    (0, s.jsx)(l.s_, { "data-migration-pending": !0, className: eu.iT, onClick: A }),
                 ],
             }),
             (0, s.jsxs)(l.$m, {
                 "data-migration-pending": !0,
-                className: el.jE,
+                className: eu.jE,
                 scrollbarType: "none",
                 children: [
-                    (0, s.jsx)(er, {
+                    (0, s.jsx)(el, {
                         user: t,
                         guild: E,
                         pendingAvatarDecoration: P,
                         selectedAvatarDecorationRef: J,
                         onSelect: function (e) {
-                            (M(e), O && N(e), null != e && K(e));
+                            (z(e), O && N(e), null != e && K(e));
                         },
                         onOpenShop: Z,
                     }),
                     (0, s.jsx)(H, {
-                        className: el.kk,
+                        className: eu.kk,
                         user: t,
                         guildId: E?.id,
-                        avatarDecoration: z,
+                        avatarDecoration: M,
                         decorationName: P?.label ?? null,
                     }),
                 ],
             }),
             (0, s.jsxs)(l.jl, {
                 "data-migration-pending": !0,
-                className: el.Hx,
+                className: eu.Hx,
                 children: [
-                    (null != U && (L || !V)) || null === P
+                    (null != G && (L || !V)) || null === P
                         ? (0, s.jsx)(o.$, {
                               variant: "primary",
                               text: T.intl.string(T.t.Jh8fJz),
@@ -396,10 +400,10 @@ function eo(e) {
                               },
                               disabled: $,
                           })
-                        : null == U && (L || !V)
+                        : null == G && (L || !V)
                           ? (0, s.jsx)(o.$, {
                                 variant: "primary",
-                                onClick: () => Z(G?.skuId),
+                                onClick: () => Z(U?.skuId),
                                 text: T.intl.string(T.t.fYfGgK),
                             })
                           : (0, s.jsx)(_.A, {
@@ -411,14 +415,14 @@ function eo(e) {
                                       : T.intl.string(T.t.pj0XBN),
                             }),
                     !L && V
-                        ? (0, s.jsx)(h.A, { itemType: U?.type ?? G?.type, onClose: A })
+                        ? (0, s.jsx)(h.A, { itemType: G?.type ?? U?.type, onClose: A })
                         : (0, s.jsx)(o.$, { variant: "secondary", text: T.intl.string(T.t["ETE/oC"]), onClick: A }),
                 ],
             }),
         ],
     });
 }
-function eu(e) {
+function ed(e) {
     let {
             transitionState: t,
             analyticsLocations: i,
@@ -436,7 +440,7 @@ function eu(e) {
         N = r.useId();
     return (
         r.useEffect(() => {
-            I.default.track(ea.HAw.OPEN_MODAL, { type: ea.JJy.AVATAR_DECORATION_CUSTOMIZATION, location_stack: S });
+            I.default.track(eo.HAw.OPEN_MODAL, { type: eo.JJy.AVATAR_DECORATION_CUSTOMIZATION, location_stack: S });
         }, [S]),
         null == x
             ? null
@@ -444,7 +448,7 @@ function eu(e) {
                   value: S,
                   children: (0, s.jsx)(l.EO, {
                       transitionState: t,
-                      className: el.yl,
+                      className: eu.yl,
                       size: _ ? l.rI.DYNAMIC : l.rI.MEDIUM,
                       parentComponent: "AvatarDecorationModal",
                       returnRef: g,
@@ -452,8 +456,8 @@ function eu(e) {
                       "aria-labelledby": _ ? void 0 : N,
                       "data-migration-pending": !0,
                       children: _
-                          ? (0, s.jsx)(c.y, { className: el.u1, type: c.y.Type.SPINNING_CIRCLE })
-                          : (0, s.jsx)(eo, {
+                          ? (0, s.jsx)(c.y, { className: eu.u1, type: c.y.Type.SPINNING_CIRCLE })
+                          : (0, s.jsx)(ec, {
                                 user: x,
                                 guild: h,
                                 categories: j,

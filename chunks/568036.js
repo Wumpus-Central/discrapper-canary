@@ -29,7 +29,7 @@ var N = n(661191),
     I = n(727419),
     _ = n(576705),
     M = n(652215),
-    L = n(792996),
+    L = n(146587),
     S = n(426781);
 function w(e) {
     let { guildId: t, onClose: n } = e,

@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(855986),
     s = t(646514),
-    r = t(192308),
-    a = t(81466),
+    a = t(192308),
+    r = t(81466),
     o = t(931991),
     c = t(734057),
     u = t(87401),
@@ -13,14 +13,14 @@ var l = t(855986),
     m = t(508654),
     g = t(974930),
     C = t(47868),
-    x = t(792996),
-    p = t(410476);
+    x = t(146587),
+    f = t(410476);
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { channelId: n, showDismiss: f = !0 } = e,
+            let { channelId: n, showDismiss: p = !0 } = e,
                 E = (0, l.bG)([c.A], () => c.A.getChannel(n), [n]),
                 I = (0, m.RO)(n),
                 j = null != (0, m.Qs)(n),
@@ -38,7 +38,7 @@ t.d(
                           (0, i.jsx)(
                               C.A,
                               {
-                                  icon: (0, i.jsx)(a.CalendarIcon, {
+                                  icon: (0, i.jsx)(r.CalendarIcon, {
                                       size: "custom",
                                       color: "currentColor",
                                       height: 20,
@@ -53,7 +53,7 @@ t.d(
                                   }),
                                   onClick: () => {
                                       v(e)
-                                          ? (0, r.mM)(async () => {
+                                          ? (0, a.mM)(async () => {
                                                 let { default: n } = await Promise.all([
                                                     t.e(884841),
                                                     t.e(998835),
@@ -67,14 +67,14 @@ t.d(
                                             })
                                           : (0, d.uR)({ eventId: e.id });
                                   },
-                                  onDismiss: f
+                                  onDismiss: p
                                       ? () => {
                                             var n;
                                             return ((n = e.id), void (0, h.Nt)(n));
                                         }
                                       : void 0,
                                   userCount: _[e.id],
-                                  className: p.f,
+                                  className: f.f,
                               },
                               e.id,
                           ),

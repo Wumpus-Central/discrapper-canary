@@ -15,7 +15,7 @@ var i = n(477900),
     g = n(711014),
     E = n(287809),
     T = n(652215),
-    _ = n(792996);
+    _ = n(146587);
 function f(e, t) {
     r.A.ensurePrivateChannel(e).then((e) => {
         null != A.A.getChannel(e) && s.A.sendInvite(e, t, "context_menu", { source: T.PE1.GUILD_CONTEXT_MENU });

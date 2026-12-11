@@ -9,7 +9,7 @@ var i = e(477900),
     d = e(88001),
     f = e(652215),
     m = e(707328),
-    _ = e(792996);
+    _ = e(146587);
 let p = { 1: "what_you_lose", 2: "confirmation" };
 function P(t) {
     let { onClose: n, currentUser: e, onNext: r, ...a } = t;

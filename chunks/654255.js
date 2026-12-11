@@ -106,7 +106,7 @@ function I(e) {
             ));
     }
 }
-var b = n(792996),
+var b = n(146587),
     E = n(379961);
 let A = function (e) {
     let { gameId: t, authorId: p, onKeyDown: f } = e,

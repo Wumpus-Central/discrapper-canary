@@ -26,7 +26,7 @@ var l = n(477900),
     w = n(129230),
     O = n(53505),
     S = n(652215),
-    D = n(792996),
+    D = n(146587),
     E = n(799622);
 let W = [
         { getOs: () => D.intl.string(D.t.NK5ySJ), icon: E.Bt, url: () => (0, O.oW)("osx", !1), platformKey: 0 },

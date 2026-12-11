@@ -1,9 +1,9 @@
 var i = t(477900),
     l = t(582128),
     s = t(503698),
-    r = t.n(s),
-    a = t(284009),
-    o = t.n(a),
+    a = t.n(s),
+    r = t(284009),
+    o = t.n(r),
     c = t(855986),
     u = t(789645),
     d = t(297152),
@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(939249),
     C = t(778712),
     x = t(463930),
-    p = t(834730),
-    f = t(143129),
+    f = t(834730),
+    p = t(143129),
     E = t(475825),
     I = t(442433),
     j = t(730134),
@@ -34,14 +34,14 @@ var i = t(477900),
     G = t(345687),
     k = t(818348),
     U = t(769469),
-    V = t(792996),
+    V = t(146587),
     B = t(888299);
 let w = l.memo(function (e) {
     let { toggleRequestToSpeakSidebar: n, chatOpen: t } = e,
         l = (0, i.jsx)(_.Ay.Icon, { icon: u.XSmallIcon, tooltip: V.intl.string(V.t.cpT0Cq), onClick: n });
     return (0, i.jsxs)(_.Ay, {
         toolbar: l,
-        className: r()(B.N1, { [B.X_]: t }),
+        className: a()(B.N1, { [B.X_]: t }),
         children: [
             (0, i.jsx)(_.Ay.Icon, {
                 icon: d.HandRequestSpeakIcon,
@@ -54,9 +54,9 @@ let w = l.memo(function (e) {
 });
 function H(e) {
     let { channel: n, userId: t, awaitingUserAck: s } = e,
-        [r, a] = l.useState(!0);
+        [a, r] = l.useState(!0);
     (0, v.Ay)(() => {
-        let e = setTimeout(() => a(!1), 1e3);
+        let e = setTimeout(() => r(!1), 1e3);
         return () => clearTimeout(e);
     });
     let o = s ? V.intl.string(V.t.h9rsTd) : V.intl.string(V.t.f0T7hI);
@@ -68,7 +68,7 @@ function H(e) {
                 asContainer: !0,
                 children: (0, i.jsx)(h.K, {
                     onClick: () => (0, R.lL)(n, t, !1),
-                    disabled: s || r,
+                    disabled: s || a,
                     icon: m.MicrophoneArrowRightIcon,
                     variant: "secondary",
                     "aria-label": o,
@@ -89,27 +89,27 @@ function H(e) {
 }
 let K = l.memo(function (e) {
         let { channel: n, participant: s } = e,
-            r = l.useRef(null),
-            a = n.getGuildId();
-        o()(null != a, "Channel cannot be guildless");
+            a = l.useRef(null),
+            r = n.getGuildId();
+        o()(null != r, "Channel cannot be guildless");
         let { isMobile: u, status: d } = (0, c.cf)([O.A], () => ({
                 isMobile: O.A.isMobileOnline(s.user.id),
-                status: O.A.getStatus(s.user.id, a),
+                status: O.A.getStatus(s.user.id, r),
             })),
-            A = (0, c.bG)([b.Ay], () => b.Ay.getMember(a, s.user.id)),
+            A = (0, c.bG)([b.Ay], () => b.Ay.getMember(r, s.user.id)),
             h = (0, T.gn)(n.guild_id, A?.userId, A?.colorStrings ?? null),
-            m = l.useMemo(() => ({ [a]: [s.user.id] }), [a, s.user.id]);
+            m = l.useMemo(() => ({ [r]: [s.user.id] }), [r, s.user.id]);
         (0, N.Eq)(m, "RequestToSpeakSidebar");
-        let f = s.rtsState === P.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
+        let p = s.rtsState === P.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
         function E(e) {
-            null != a &&
+            null != r &&
                 (0, I.L3)(e, async () => {
                     let { default: e } = await Promise.all([
                         t.e(463317),
                         t.e(893190),
                         t.e(189673),
-                        t.e(576432),
                         t.e(797558),
+                        t.e(576432),
                         t.e(451162),
                         t.e(229787),
                         t.e(576665),
@@ -131,14 +131,14 @@ let K = l.memo(function (e) {
                         t.e(281165),
                         t.e(184841),
                     ]).then(t.bind(t, 107632));
-                    return (t) => (0, i.jsx)(e, { ...t, user: s.user, guildId: a, channel: n, showMediaItems: !0 });
+                    return (t) => (0, i.jsx)(e, { ...t, user: s.user, guildId: r, channel: n, showMediaItems: !0 });
                 });
         }
         return (0, i.jsxs)("div", {
             className: B.fn,
             children: [
                 (0, i.jsx)(S.A, {
-                    targetElementRef: r,
+                    targetElementRef: a,
                     user: s.user,
                     guildId: n.guild_id,
                     channelId: n.id,
@@ -147,7 +147,7 @@ let K = l.memo(function (e) {
                     clickTrap: !0,
                     children: (e) =>
                         (0, i.jsxs)(g.D, {
-                            innerRef: r,
+                            innerRef: a,
                             className: B.$u,
                             onContextMenu: E,
                             ...e,
@@ -168,7 +168,7 @@ let K = l.memo(function (e) {
                                             colorStrings: h,
                                             className: B.F8,
                                         }),
-                                        (0, i.jsx)(p.E, {
+                                        (0, i.jsx)(f.E, {
                                             variant: "body-xs/normal",
                                             color: "text-default",
                                             children: (0, M.g)(s),
@@ -178,27 +178,27 @@ let K = l.memo(function (e) {
                             ],
                         }),
                 }),
-                (0, i.jsx)(H, { channel: n, userId: s.user.id, awaitingUserAck: f }),
+                (0, i.jsx)(H, { channel: n, userId: s.user.id, awaitingUserAck: p }),
             ],
         });
     }),
     Y = l.memo(function (e) {
         let { channel: n, useVerboseLabel: t = !1 } = e,
             [l, s] = (0, L.X)(n.id);
-        return (0, i.jsx)(f.d, { label: V.intl.string(t ? U.default.HUcd3y : V.t.GYCh0W), checked: l, onChange: s });
+        return (0, i.jsx)(p.d, { label: V.intl.string(t ? U.default.HUcd3y : V.t.GYCh0W), checked: l, onChange: s });
     }),
     F = l.memo(function () {
         return (0, i.jsxs)("div", {
             className: B.y7,
             children: [
                 (0, i.jsx)(G.A, {}),
-                (0, i.jsx)(p.E, {
+                (0, i.jsx)(f.E, {
                     className: B.vo,
                     variant: "body-lg/semibold",
                     color: "text-strong",
                     children: V.intl.string(V.t["7R24mX"]),
                 }),
-                (0, i.jsx)(p.E, {
+                (0, i.jsx)(f.E, {
                     className: B.XG,
                     variant: "body-sm/normal",
                     color: "text-default",
@@ -214,17 +214,17 @@ t.d(
         Ay: function (e) {
             let { channel: n, toggleRequestToSpeakSidebar: t, chatOpen: l } = e,
                 s = (0, D.J2)(n.id),
-                a = [
+                r = [
                     +!!(0, c.bG)([y.A], () => y.A.can(k.xB.MANAGE_CHANNELS, n) || y.A.can(k.xB.MANAGE_ROLES, n)),
                     Math.max(1, s.length),
                 ];
             return (0, i.jsxs)("div", {
-                className: r()(B.kL, { [B.X_]: l }),
+                className: a()(B.kL, { [B.X_]: l }),
                 children: [
                     (0, i.jsx)(w, { toggleRequestToSpeakSidebar: t, chatOpen: l }),
                     (0, i.jsx)(E.OZ, {
                         className: B.hQ,
-                        sections: a,
+                        sections: r,
                         sectionHeight: function (e) {
                             return 40 * (1 === e);
                         },
@@ -259,7 +259,7 @@ t.d(
                             let { section: n } = e;
                             return 1 === n
                                 ? (0, i.jsx)(
-                                      p.E,
+                                      f.E,
                                       {
                                           className: B.Vu,
                                           variant: "body-xs/semibold",

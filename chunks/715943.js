@@ -1,7 +1,7 @@
 var i = n(620632),
     r = n(138399),
     a = n(652215),
-    s = n(792996);
+    s = n(146587);
 let l = {
     changeNickname: (e, t, n, l) =>
         i.Bo.patch({

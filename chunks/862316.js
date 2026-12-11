@@ -17,7 +17,7 @@ var l = t(477900),
     f = t(332173),
     A = t(37632),
     y = t(534890),
-    I = t(792996),
+    I = t(146587),
     k = t(879386);
 let C = function () {
     return (0, l.jsx)(y.ChatIcon, {

@@ -8,7 +8,7 @@ let a = (0, n(945810).mj)({
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
 var s = n(235079),
-    l = n(792996),
+    l = n(146587),
     o = (((i = {})[(i.THROW_EMOJI = 0)] = "THROW_EMOJI"), (i[(i.SNOW = 1)] = "SNOW"), i);
 let d = {
     experiment: a,

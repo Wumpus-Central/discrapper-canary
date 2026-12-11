@@ -12,7 +12,7 @@ var i,
     f = n(403362),
     p = n(857071),
     h = n(652215),
-    j = n(792996),
+    j = n(146587),
     x = n(521790),
     N = (((i = {})[(i.CHAT = 0)] = "CHAT"), (i[(i.REACTIONS = 1)] = "REACTIONS"), i);
 n.d(

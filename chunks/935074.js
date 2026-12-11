@@ -7,7 +7,7 @@ var i = e(477900),
     S = e(859706),
     u = e(975571),
     c = e(652215),
-    o = e(792996);
+    o = e(146587);
 let M = ["MESSAGE_SPAM", "DM_SPAM", "MENTION_SPAM", "SUSPICIOUS_USERS", "SETTINGS_SPAM"];
 function g(t) {
     let { guildId: n, transitionState: e, onClose: g } = t,

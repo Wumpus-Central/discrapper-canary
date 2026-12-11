@@ -33,13 +33,13 @@ var P = n(342296),
     O = n(734057),
     w = n(317525),
     L = n(994500),
-    M = n(351906),
-    D = n(287809),
+    D = n(351906),
+    M = n(287809),
     U = n(147036),
     V = n(562153),
-    W = n(427262),
-    F = n(650583),
-    B = n(792996),
+    F = n(427262),
+    W = n(650583),
+    B = n(146587),
     G = n(307126);
 function K(e) {
     let { emoji: t } = e;
@@ -64,7 +64,7 @@ function z(e) {
     return (0, l.jsx)(v.A, { children: t });
 }
 function q(e) {
-    (e.key === F.dh.ENTER || e.key === F.dh.SPACE) && e.stopPropagation();
+    (e.key === W.dh.ENTER || e.key === W.dh.SPACE) && e.stopPropagation();
 }
 function Q(e) {
     let { id: t, name: n, targetRef: i, popoutProps: r, onContextMenu: s } = e;
@@ -80,8 +80,8 @@ function Q(e) {
 }
 function $(e) {
     let { id: t, guildId: n, channelId: r } = e,
-        s = (0, o.bG)([D.default], () => D.default.getUser(t)),
-        a = (0, o.bG)([M.A], () => M.A.hidePersonalInformation),
+        s = (0, o.bG)([M.default], () => M.default.getUser(t)),
+        a = (0, o.bG)([D.A], () => D.A.hidePersonalInformation),
         d = i.useRef(null),
         h = (0, j.A)({ channelId: r, userId: t }),
         f = V.Ay.useName(n, r, s),
@@ -96,13 +96,13 @@ function $(e) {
                 className: G.fX,
                 children: [
                     (0, l.jsx)(m.A, { user: s, animate: !0, size: c._3.SIZE_16, className: G.my }),
-                    W.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
+                    F.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
                     (0, l.jsx)("span", { className: G.D2, children: e }),
                 ],
             }),
             delay: 750,
             position: "top",
-            "aria-label": W.Ay.getUserTag(s, { decoration: "never" }),
+            "aria-label": F.Ay.getUserTag(s, { decoration: "never" }),
             asContainer: !0,
             children: (0, l.jsx)(P.A, {
                 targetElementRef: d,
@@ -164,7 +164,7 @@ function X(e) {
         s = "text",
         a = !0;
     return (null != n &&
-        ((r = (0, y.nc)(n) ? (0, g.m1)(n, D.default, L.A) : B.intl.string(B.t["/YzI63"])),
+        ((r = (0, y.nc)(n) ? (0, g.m1)(n, M.default, L.A) : B.intl.string(B.t["/YzI63"])),
         (s = (0, y.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
         (a = (0, A.Y)(n.type))),
     a)

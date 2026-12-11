@@ -24,7 +24,7 @@ var t = l(477900),
     C = l(851128),
     T = l(610517),
     A = l(652180),
-    v = l(792996),
+    v = l(146587),
     _ = l(491456);
 function L(e) {
     let { game: n, gameOrganization: l, application: i, channelLinkChoices: r, displayNoun: s } = e,

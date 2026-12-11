@@ -20,7 +20,7 @@ var t = e(477900),
     j = e(913396),
     x = e(914315),
     G = e(258576),
-    P = e(792996);
+    P = e(146587);
 let w = { remix: null, edit: null, settings: null, showOverlay: null, devicePermissions: null };
 e.d(
     n,

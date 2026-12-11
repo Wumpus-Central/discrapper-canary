@@ -10,7 +10,7 @@ var s = t(477900),
     h = t(691060),
     m = t(376310),
     x = t(746080),
-    g = t(792996),
+    g = t(146587),
     j = t(240103);
 function f(e) {
     let { channel: n, isNew: t } = e,

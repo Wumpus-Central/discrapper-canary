@@ -23,7 +23,7 @@ var l = n(284009),
     C = n(576705),
     T = n(257120),
     O = n(148355),
-    D = n(792996);
+    D = n(146587);
 function _(e) {
     let {
             titleWithQuery: t,
@@ -1133,8 +1133,8 @@ let e3 = {
         return -1 === r ? null : t.length + r;
     },
 };
-var e7 = n(307731);
-let e5 = { results: { command: null, stickers: [] } };
+var e5 = n(307731);
+let e7 = { results: { command: null, stickers: [] } };
 function e9(e, t) {
     return (0, c.jsx)(O.A, { sticker: e, isInteracting: t, size: 40 });
 }
@@ -1147,7 +1147,7 @@ let te = {
         M.A.getOptionStates(e.id).query.hasValue,
     queryResults(e, t, n, l) {
         let i = M.A.getActiveCommand(e.id)?.untranslatedName;
-        if (null == i) return e5;
+        if (null == i) return e7;
         let r = [];
         return (
             (0, eE.YB)(),
@@ -1481,7 +1481,7 @@ let tp = [
                 let { emojis: r } = W.Ay.queryEmojiResults({
                     query: n,
                     channel: e,
-                    intention: e7.EmojiIntention.REACTION,
+                    intention: e5.EmojiIntention.REACTION,
                     maxCount: 50,
                 });
                 return { results: { emojis: r.unlocked } };
@@ -1758,7 +1758,7 @@ function tA(e) {
                 }
             } else if (e === a.DB.EMOJIS_AND_STICKERS) {
                 if (
-                    (null != r && r.length > 0 && (0, u.K)(e7.Vl.AutocompleteTyped),
+                    (null != r && r.length > 0 && (0, u.K)(e5.Vl.AutocompleteTyped),
                     null != r && tg({ type: e, channel: t, guild: n, query: r, isAtStart: s, options: l }))
                 ) {
                     p = { type: e, typeInfo: y, query: r.substring(y.sentinel?.length ?? 0) };

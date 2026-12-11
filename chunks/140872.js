@@ -1,4 +1,4 @@
-(n.d(t, { A: () => nn }), n(321073));
+(n.d(t, { A: () => nl }), n(321073));
 var i,
     l = n(477900),
     s = n(582128),
@@ -50,8 +50,8 @@ function W(e) {
         ],
     });
 }
-var B = n(542580),
-    U = n(803378),
+var U = n(542580),
+    B = n(803378),
     D = n(825453),
     H = n(683438),
     V = n(485845),
@@ -65,7 +65,7 @@ var Y = n(261958),
     Q = n(885574),
     Z = n(442433),
     J = n(200662),
-    X = n(792996),
+    X = n(146587),
     $ = n(634968);
 function ee(e) {
     let { applicationIcon: t, applicationName: i, canNavigate: a, command: r, guildId: o } = e,
@@ -139,8 +139,8 @@ function ei(e) {
             unfilteredCount: u,
             isLoaded: m,
         } = (function () {
-            let e = (0, o.bG)([U.A], () => null != U.A.getCommands()),
-                t = (0, o.cf)([U.A], () => Object.values(U.A.getCommands() ?? {})),
+            let e = (0, o.bG)([B.A], () => null != B.A.getCommands()),
+                t = (0, o.cf)([B.A], () => Object.values(B.A.getCommands() ?? {})),
                 [n, i] = s.useState(""),
                 l = s.useMemo(
                     () =>
@@ -208,11 +208,11 @@ var el = n(118661),
     es = n(16101);
 function ea(e) {
     let { application: t, canNavigate: n, guildId: i, hasCommandsScope: a } = e,
-        r = (0, o.bG)([U.A], () => U.A.isUnavailable()),
-        c = (0, o.bG)([U.A], () => null != U.A.getApplicationPermissions() && null != U.A.getCommands());
-    return (s.useEffect(() => (B.hu(t.id), B.AL), [t.id]),
+        r = (0, o.bG)([B.A], () => B.A.isUnavailable()),
+        c = (0, o.bG)([B.A], () => null != B.A.getApplicationPermissions() && null != B.A.getCommands());
+    return (s.useEffect(() => (U.hu(t.id), U.AL), [t.id]),
     s.useEffect(() => {
-        (B.gV(t.id, i, t.id), B.Jw(i, t.id));
+        (U.gV(t.id, i, t.id), U.Jw(i, t.id));
     }, [t.id, i]),
     !r && (c || a))
         ? (0, l.jsxs)(s.Fragment, {
@@ -443,8 +443,8 @@ var eM = n(47167),
     eP = n(287809),
     eG = n(314116),
     eW = n(778492),
-    eB = n(95477),
-    eU = n(691885),
+    eU = n(95477),
+    eB = n(691885),
     eD = n(123292),
     eH = n(824953),
     eV = n(147925),
@@ -500,7 +500,7 @@ function eK(e) {
                                 direction: "horizontal",
                                 gap: 16,
                                 children: [
-                                    (0, l.jsx)(eB.k, {
+                                    (0, l.jsx)(eU.k, {
                                         label: X.intl.string(X.t.I1o5gV),
                                         value: n.name,
                                         onChange: (e) => {
@@ -509,7 +509,7 @@ function eK(e) {
                                         maxLength: 80,
                                         error: r.name,
                                     }),
-                                    (0, l.jsx)(eU.l, {
+                                    (0, l.jsx)(eB.l, {
                                         label: X.intl.string(X.t["4TuWfc"]),
                                         value: n.channel_id,
                                         options: i,
@@ -568,7 +568,7 @@ var eF = n(935399),
 function e0(e, t) {
     return null != t && /^data:/.test(t) ? t : (0, ec.ku)({ id: e.id, avatar: t, discriminator: "0000" });
 }
-function e2(e) {
+function e1(e) {
     let {
             id: t,
             webhook: n,
@@ -668,7 +668,7 @@ function e2(e) {
                                             (0, l.jsx)(g.A.Child, {
                                                 wrap: !0,
                                                 basis: "50%",
-                                                children: (0, l.jsx)(eB.k, {
+                                                children: (0, l.jsx)(eU.k, {
                                                     label: X.intl.string(X.t.ukdxuo),
                                                     value: i.name,
                                                     onChange: (e) => {
@@ -765,8 +765,8 @@ function e2(e) {
         })
     );
 }
-var e1 = n(140659);
-function e3(e) {
+var e2 = n(140659);
+function e8(e) {
     let {
             webhooks: t,
             selectableWebhookChannels: n,
@@ -803,7 +803,7 @@ function e3(e) {
             [o, a],
         );
     return (0, l.jsx)("div", {
-        className: e1.__invalid_list,
+        className: e2.__invalid_list,
         children: d.map((e) => {
             let { channel: t, webhooks: n } = e;
             return (function (e) {
@@ -822,12 +822,12 @@ function e3(e) {
                         children: [
                             (0, l.jsx)(I.E, {
                                 variant: "body-md/medium",
-                                className: e1.x,
+                                className: e2.x,
                                 children: X.intl.format(X.t.TKDIZg, {
                                     channelHook: () =>
                                         (0, l.jsx)(
                                             "span",
-                                            { className: e1.H, children: (0, eM.m1)(t, eP.default, e_.A, !0) },
+                                            { className: e2.H, children: (0, eM.m1)(t, eP.default, e_.A, !0) },
                                             t.id,
                                         ),
                                 }),
@@ -847,7 +847,7 @@ function e3(e) {
                                           e.id,
                                       )
                                     : (0, l.jsx)(
-                                          e2,
+                                          e1,
                                           {
                                               webhook: e,
                                               editedWebhook: a,
@@ -876,7 +876,7 @@ function e3(e) {
         }),
     });
 }
-var e8 = n(710135);
+var e3 = n(710135);
 function e5(e) {
     let { application: t, guild: n, integration: i, ...s } = e,
         a = (0, w.iD)(n.id, t.id);
@@ -936,7 +936,7 @@ function e6(e) {
                 eg(d, u)
                     ? (0, l.jsx)(eR, { guild: t, applicationIntegration: n })
                     : (0, l.jsx)(E.Z, {
-                          className: e8.aM,
+                          className: e3.aM,
                           editable: !0,
                           children: (0, l.jsx)(I.E, {
                               color: "text-muted",
@@ -954,12 +954,12 @@ function e6(e) {
                 details: f,
                 isHeader: !0,
             }),
-            d?.description != null ? (0, l.jsx)(eo.A, { userBio: d.description, className: e8.ux }) : null,
+            d?.description != null ? (0, l.jsx)(eo.A, { userBio: d.description, className: e3.ux }) : null,
             h ? (0, l.jsx)(ea, { application: d, canNavigate: c, guildId: t.id, hasCommandsScope: eh(u) }) : null,
-            (0, l.jsx)(T.c, { className: e8.zN }),
+            (0, l.jsx)(T.c, { className: e3.zN }),
             null != d.bot
                 ? (0, l.jsxs)("div", {
-                      className: e8.uW,
+                      className: e3.uW,
                       children: [
                           (0, l.jsx)(W, {
                               icon: (0, l.jsx)(y.RobotIcon, { size: "xs", color: "currentColor" }),
@@ -970,14 +970,14 @@ function e6(e) {
                   })
                 : null,
             (0, l.jsxs)("div", {
-                className: e8.uW,
+                className: e3.uW,
                 children: [
                     (0, l.jsx)(W, {
                         icon: (0, l.jsx)(S.WebhookIcon, { size: "md", color: "currentColor" }),
                         title: X.intl.string(X.t["t9ZX/I"]),
                     }),
                     m.length > 0
-                        ? (0, l.jsx)(e3, {
+                        ? (0, l.jsx)(e8, {
                               webhooks: m,
                               editedWebhook: a,
                               selectableWebhookChannels: i,
@@ -985,7 +985,7 @@ function e6(e) {
                               canNavigate: c,
                           })
                         : (0, l.jsx)(E.Z, {
-                              className: e8.aM,
+                              className: e3.aM,
                               editable: !0,
                               children: (0, l.jsx)(I.E, {
                                   color: "text-muted",
@@ -995,9 +995,9 @@ function e6(e) {
                           }),
                 ],
             }),
-            (0, l.jsx)(T.c, { className: e8.zN }),
+            (0, l.jsx)(T.c, { className: e3.zN }),
             (0, l.jsxs)(g.A, {
-                className: e8.uW,
+                className: e3.uW,
                 justify: g.A.Justify.BETWEEN,
                 align: g.A.Align.CENTER,
                 children: [
@@ -1022,10 +1022,10 @@ function e6(e) {
         ],
     });
 }
-var e9 = n(573648);
+var e7 = n(573648);
 (n(323874), n(14289), n(35956));
-var e7 = n(536637),
-    e4 = n.n(e7),
+var e4 = n(536637),
+    e9 = n.n(e4),
     te = n(788373),
     tt =
         (((i = {})[(i.ONE_DAY = 1)] = "ONE_DAY"),
@@ -1040,11 +1040,13 @@ var e7 = n(536637),
     ts = n(663417),
     ta = n(150934),
     tr = n(28863),
-    to = n(121681),
-    tc = n(351906),
-    td = n(445884),
-    tu = n(221851);
-function tm(e) {
+    to = n(143133),
+    tc = n(121681),
+    td = n(351906),
+    tu = n(290782),
+    tm = n(445884),
+    tg = n(221851);
+function th(e) {
     let t,
         {
             guild: n,
@@ -1056,7 +1058,7 @@ function tm(e) {
             onEnable: h,
         } = e,
         [x, A] = s.useState(!1),
-        b = (0, o.bG)([tc.A], () => tc.A.hidePersonalInformation),
+        b = (0, o.bG)([td.A], () => td.A.hidePersonalInformation),
         f = (0, o.bG)([p.A], () => p.A.can(ex.xBc.KICK_MEMBERS, n)),
         j = s.useCallback(() => {
             (A(!0), h(i));
@@ -1094,7 +1096,7 @@ function tm(e) {
             syncLabel: L,
             subscribersText: M,
         } = s.useMemo(() => {
-            let e = e9.A.get(i.type)?.getPlatformUserUrl?.({ id: i.account.id, name: i.account.name }) ?? "";
+            let e = e7.A.get(i.type)?.getPlatformUserUrl?.({ id: i.account.id, name: i.account.name }) ?? "";
             switch (i.type) {
                 case tn.s.YOUTUBE:
                     return {
@@ -1123,25 +1125,25 @@ function tm(e) {
         { roleLink: G, syncDescriptionText: W } = s.useMemo(() => {
             let e;
             e = null != _ ? (0, l.jsx)(tr.Anchor, { onClick: y, children: _.name }) : X.intl.string(X.t.PoWNfe);
-            let t = e9.A.get(i.type);
+            let t = e7.A.get(i.type);
             return {
                 roleLink: e,
                 syncDescriptionText:
                     i.revoked && null != t
                         ? X.intl.formatToPlainString(X.t.G16Wji, { user: i.user, platformName: t.name })
-                        : X.intl.formatToPlainString(X.t.unl3AP, { datetime: e4()(i.synced_at).calendar() }),
+                        : X.intl.formatToPlainString(X.t.unl3AP, { datetime: e9()(i.synced_at).calendar() }),
             };
         }, [_, y, i.revoked, i.synced_at, i.type, i.user]),
-        B = (0, o.bG)([eO.A], () => eO.A.getSortedRoles(n.id)),
-        U = s.useMemo(() => {
-            let e = to.Ay.getGuildEmoji(n.id),
-                t = B.filter((e) => null != e.tags && e.tags.integration_id === i.id).map((e) => e.id);
+        U = (0, o.bG)([eO.A], () => eO.A.getSortedRoles(n.id)),
+        B = s.useMemo(() => {
+            let e = tc.Ay.getGuildEmoji(n.id),
+                t = U.filter((e) => null != e.tags && e.tags.integration_id === i.id).map((e) => e.id);
             return i.enable_emoticons
                 ? e
                       .filter((e) => null != i.role_id && e?.roles.some((e) => t.includes(e)))
                       .sort((e, t) => e.name.localeCompare(t.name))
                 : [];
-        }, [n.id, B, i.enable_emoticons, i.id, i.role_id]);
+        }, [n.id, U, i.enable_emoticons, i.id, i.role_id]);
     if (
         (s.useEffect(() => {
             a?.id === i.id && a?.enabled === !0 && A(!1);
@@ -1172,15 +1174,15 @@ function tm(e) {
         ];
     }
     let D = (0, l.jsxs)(g.A, {
-            className: td.wx,
+            className: tm.wx,
             align: g.A.Align.CENTER,
             children: [
-                (0, l.jsx)(ej, { name: `${i.name}`, detailsClassName: td.h_, details: t }),
+                (0, l.jsx)(ej, { name: `${i.name}`, detailsClassName: tm.h_, details: t }),
                 i.enabled
                     ? (0, l.jsx)(g.A.Child, {
                           shrink: 0,
                           grow: 0,
-                          children: (0, l.jsx)(eV.A, { className: td.eO, expanded: r && !x, "aria-hidden": !0 }),
+                          children: (0, l.jsx)(eV.A, { className: tm.eO, expanded: r && !x, "aria-hidden": !0 }),
                       })
                     : (0, l.jsx)(g.A.Child, {
                           shrink: 0,
@@ -1208,10 +1210,10 @@ function tm(e) {
             !x &&
             null != a &&
             (H = (0, l.jsxs)(g.A, {
-                className: td.rf,
+                className: tm.rf,
                 direction: g.A.Direction.VERTICAL,
                 children: [
-                    (0, l.jsx)(T.c, { className: td.fV }),
+                    (0, l.jsx)(T.c, { className: tm.fV }),
                     (function (e) {
                         let {
                             integration: t,
@@ -1228,11 +1230,11 @@ function tm(e) {
                                     children: [
                                         (0, l.jsx)(c.D, {
                                             variant: "heading-sm/semibold",
-                                            className: tu.QB,
+                                            className: tg.QB,
                                             children: X.intl.string(X.t.eBtNBa),
                                         }),
                                         (0, l.jsx)(I.E, {
-                                            className: td.RZ,
+                                            className: tm.RZ,
                                             color: "text-strong",
                                             variant: "body-sm/normal",
                                             children: a,
@@ -1244,7 +1246,7 @@ function tm(e) {
                                     children: [
                                         (0, l.jsx)(c.D, {
                                             variant: "heading-xs/semibold",
-                                            className: tu.QB,
+                                            className: tg.QB,
                                             children: n,
                                         }),
                                         (0, l.jsxs)(g.A, {
@@ -1294,14 +1296,14 @@ function tm(e) {
                         roleLink: G,
                         onSync: v,
                     }),
-                    (0, l.jsx)(T.c, { className: td.W7 }),
+                    (0, l.jsx)(T.c, { className: tm.W7 }),
                     (function (e) {
                         let { integration: t, labelText: n, onBehaviorChange: i, onGracePeriodChange: s } = e;
                         return (0, l.jsxs)(g.A, {
                             children: [
                                 (0, l.jsx)(g.A.Child, {
                                     basis: "50%",
-                                    children: (0, l.jsx)(eU.l, {
+                                    children: (0, l.jsx)(eB.l, {
                                         selectionMode: "single",
                                         label: n,
                                         placeholder: n,
@@ -1310,7 +1312,7 @@ function tm(e) {
                                             {
                                                 id: "remove-role",
                                                 value: te.F.REMOVE_ROLE.toString(),
-                                                label: X.intl.string(X.t["6kpw4i"]),
+                                                label: X.intl.string((0, to.dU)(X.t["6kpw4i"], tu.default.mqspLf)),
                                             },
                                             {
                                                 id: "kick",
@@ -1324,7 +1326,7 @@ function tm(e) {
                                 }),
                                 (0, l.jsx)(g.A.Child, {
                                     basis: "50%",
-                                    children: (0, l.jsx)(eU.l, {
+                                    children: (0, l.jsx)(eB.l, {
                                         selectionMode: "single",
                                         label: X.intl.string(X.t.uiXMow),
                                         placeholder: X.intl.string(X.t.uiXMow),
@@ -1356,7 +1358,7 @@ function tm(e) {
                     !f &&
                         a.expire_behavior === te.F.KICK &&
                         (0, l.jsx)(I.E, {
-                            className: td.Ce,
+                            className: tm.Ce,
                             color: "text-feedback-critical",
                             variant: "body-sm/normal",
                             children: X.intl.string(X.t.mThMlB),
@@ -1368,7 +1370,7 @@ function tm(e) {
                                   direction: g.A.Direction.VERTICAL,
                                   children: [
                                       (0, l.jsx)("div", {
-                                          className: P()(tu.QX, tu.QB),
+                                          className: P()(tg.QX, tg.QB),
                                           children: (0, l.jsx)(ta.S, {
                                               checked: !!t.enable_emoticons,
                                               disabled: t.syncing,
@@ -1378,7 +1380,7 @@ function tm(e) {
                                       }),
                                       (0, l.jsx)(g.A, {
                                           wrap: g.A.Wrap.WRAP,
-                                          className: td.__invalid_twitchEmojis,
+                                          className: tm.__invalid_twitchEmojis,
                                           children: n.map((e, t) =>
                                               (0, l.jsx)(
                                                   ep.m,
@@ -1391,7 +1393,7 @@ function tm(e) {
                                                                   name: e.name,
                                                               }),
                                                               draggable: !1,
-                                                              className: P()(td.Zg, "emoji", "jumboable"),
+                                                              className: P()(tm.Zg, "emoji", "jumboable"),
                                                               src: ec.Ay.getEmojiURL({
                                                                   id: e.id,
                                                                   animated: e.animated,
@@ -1409,13 +1411,13 @@ function tm(e) {
                               });
                           })({
                               integration: a,
-                              emojis: U,
+                              emojis: B,
                               onToggle: function (e) {
                                   u.A.updateIntegration({ enableEmoticons: e });
                               },
                           })
                         : null,
-                    (0, l.jsx)(T.c, { className: td.Bd }),
+                    (0, l.jsx)(T.c, { className: tm.Bd }),
                     (0, l.jsx)(g.A, {
                         children: (0, l.jsx)(k.$, {
                             size: "sm",
@@ -1428,12 +1430,12 @@ function tm(e) {
             })),
         (0, l.jsx)(E.Z, {
             editable: !0,
-            className: td.Nr,
+            className: tm.Nr,
             children: (0, l.jsxs)(g.A, {
                 direction: g.A.Direction.VERTICAL,
                 children: [
                     i.enabled
-                        ? (0, l.jsx)(q.D, { className: td._S, "aria-expanded": r && !x, onClick: d, children: D })
+                        ? (0, l.jsx)(q.D, { className: tm._S, "aria-expanded": r && !x, onClick: d, children: D })
                         : D,
                     H,
                 ],
@@ -1441,8 +1443,8 @@ function tm(e) {
         })
     );
 }
-var tg = n(260294);
-function th(e) {
+var tx = n(260294);
+function tA(e) {
     let {
             integrations: t,
             editedIntegration: n,
@@ -1454,7 +1456,7 @@ function th(e) {
             errors: d,
             canNavigate: m,
         } = e,
-        g = e9.A.get(a),
+        g = e7.A.get(a),
         h = s.useCallback(
             async (e) => {
                 m() && (await R.A.enableIntegration(i.id, e.type, e.id), u.A.startEditingIntegration(e.id));
@@ -1479,21 +1481,21 @@ function th(e) {
                 name: r,
                 icon: g?.icon.whiteSVG,
                 iconBackgroundColor: g?.color,
-                iconClassName: tg.tV,
+                iconClassName: tx.tV,
                 description: o,
                 isHeader: !0,
             }),
-            (0, l.jsx)(T.c, { className: tg.zN }),
+            (0, l.jsx)(T.c, { className: tx.zN }),
             "message" in d &&
                 (0, l.jsx)(I.E, {
-                    className: tg.kc,
+                    className: tx.kc,
                     color: "text-feedback-critical",
                     variant: "body-sm/normal",
                     children: d.message,
                 }),
             t.map((e) =>
                 (0, l.jsx)(
-                    tm,
+                    th,
                     {
                         integration: e,
                         editedIntegration: n,
@@ -1506,18 +1508,18 @@ function th(e) {
                     e.id,
                 ),
             ),
-            (0, l.jsx)(I.E, { className: tg.BK, color: "text-muted", variant: "body-sm/normal", children: c }),
+            (0, l.jsx)(I.E, { className: tx.BK, color: "text-muted", variant: "body-sm/normal", children: c }),
         ],
     });
 }
-var tx = n(462887),
-    tA = n(736653),
-    tp = n(945235);
-function tb(e) {
+var tp = n(462887),
+    tb = n(736653),
+    tf = n(945235);
+function tj(e) {
     var t;
     let n,
         { followedChannelWebhooks: i, editedWebhook: s, selectableWebhookChannels: a, errors: r, canNavigate: o } = e,
-        d = (0, tA.Ay)();
+        d = (0, tb.Ay)();
     return (0, l.jsxs)("div", {
         children: [
             (0, l.jsx)(I.E, {
@@ -1526,9 +1528,9 @@ function tb(e) {
                     helpdeskArticle: f.A.getArticleURL(ex.MVz.CHANNEL_FOLLOWING),
                 }),
             }),
-            (0, l.jsx)(T.c, { className: tp.zN }),
+            (0, l.jsx)(T.c, { className: tf.zN }),
             i.length > 0
-                ? (0, l.jsx)(e3, {
+                ? (0, l.jsx)(e8, {
                       webhooks: i,
                       editedWebhook: s,
                       selectableWebhookChannels: a,
@@ -1536,16 +1538,16 @@ function tb(e) {
                       canNavigate: o,
                   })
                 : ((t = () => open(f.A.getArticleURL(ex.MVz.CHANNEL_FOLLOWING))),
-                  (n = (0, tx.M)(d) ? "/assets/a29cabf3e1357986.svg" : "/assets/c733a28e6fcba3ef.svg"),
+                  (n = (0, tp.M)(d) ? "/assets/a29cabf3e1357986.svg" : "/assets/c733a28e6fcba3ef.svg"),
                   (0, l.jsxs)(g.A, {
                       direction: g.A.Direction.VERTICAL,
                       align: g.A.Align.CENTER,
                       children: [
-                          (0, l.jsx)("img", { alt: "", src: n, className: tp.QT }),
+                          (0, l.jsx)("img", { alt: "", src: n, className: tf.QT }),
                           (0, l.jsx)(c.D, { variant: "heading-sm/semibold", children: X.intl.string(X.t.gzuVH0) }),
                           (0, l.jsx)("div", {
                               "data-button-hoisted-classname-wrapper": !0,
-                              className: tp.nM,
+                              className: tf.nM,
                               children: (0, l.jsx)(k.$, {
                                   variant: "primary",
                                   text: X.intl.string(X.t["ZwSt+T"]),
@@ -1557,21 +1559,21 @@ function tb(e) {
         ],
     });
 }
-var tf = n(22231),
-    tj = n(429913),
-    tN = n(713654),
-    tC = n(769015),
-    tv = n(887501),
-    tE = n(514810),
-    tI = n(43105),
-    tT = n(431527),
-    ty = n(320448),
-    tS = n(149468),
-    tk = n(264322),
-    tO = n(129230),
-    tw = n(320426),
-    tL = n(187679);
-function tR(e) {
+var tN = n(22231),
+    tC = n(429913),
+    tv = n(713654),
+    tE = n(769015),
+    tI = n(887501),
+    tT = n(514810),
+    ty = n(43105),
+    tS = n(431527),
+    tk = n(320448),
+    tO = n(149468),
+    tw = n(264322),
+    tL = n(129230),
+    tR = n(320426),
+    tM = n(187679);
+function t_(e) {
     var t, n, i;
     let {
             name: a,
@@ -1606,32 +1608,32 @@ function tR(e) {
                         ref: R,
                         children: [
                             (0, l.jsx)(I.E, { variant: "body-sm/normal", children: A }),
-                            (0, l.jsx)(ty.ChevronSmallRightIcon, {
+                            (0, l.jsx)(tk.ChevronSmallRightIcon, {
                                 size: "custom",
                                 color: "currentColor",
                                 width: 10,
                                 height: 10,
-                                className: tL.OW,
+                                className: tM.OW,
                             }),
                         ],
                     })
                   : (0, l.jsx)(k.$, { size: "sm", buttonRef: L, disabled: p, onClick: f, text: A });
     s.useEffect(() => {
         w &&
-            tO.default.track(ex.HAw.COMMANDS_MIGRATION_TOOLTIP_VIEWED, {
-                ...(0, tS.H$)(j),
+            tL.default.track(ex.HAw.COMMANDS_MIGRATION_TOOLTIP_VIEWED, {
+                ...(0, tO.H$)(j),
                 application_id: h?.application.id,
                 location: "overview",
             });
     }, [j, h?.application.id, w]);
     let G =
             w && (null != R.current || null != L.current)
-                ? (0, l.jsx)(tI.A, {
+                ? (0, l.jsx)(ty.A, {
                       targetElementRef: b ? R : L,
                       title: X.intl.string(X.t.ufFDiC),
                       body: X.intl.string(X.t.TyMJwC),
                       onRequestClose: () => {
-                          (O(!0), tw.A.dismissOverviewTooltip(j, h.integration));
+                          (O(!0), tR.A.dismissOverviewTooltip(j, h.integration));
                       },
                       position: "bottom",
                       align: "center",
@@ -1641,12 +1643,12 @@ function tR(e) {
         W = (0, o.yK)([x.A], () =>
             null != h && null != j ? (x.A.getApplicationEntitlementsForGuild(h.application.id, j) ?? []) : [],
         ),
-        B = (0, tk.ON)(j, !0),
-        U =
+        U = (0, tw.ON)(j, !0),
+        B =
             null != h &&
             ((t = h.application),
             (n = h.integration),
-            (i = B.result?.sections),
+            (i = U.result?.sections),
             eh(n) && Object.keys(i?.[t.id]?.commands ?? {}).length > 0),
         D = (0, l.jsxs)(eA.B, {
             direction: "horizontal",
@@ -1684,14 +1686,14 @@ function tR(e) {
                             (0, l.jsx)(eA.B, {
                                 direction: "horizontal",
                                 gap: 4,
-                                children: (0, l.jsx)(tT.C, {
+                                children: (0, l.jsx)(tS.C, {
                                     label: X.intl.string(X.t.G8u3Jf),
                                     layout: "inline",
                                     items: n,
                                 }),
                             })
                         );
-                    })(h, U),
+                    })(h, B),
                 }),
                 G,
                 _,
@@ -1701,15 +1703,15 @@ function tR(e) {
     return b
         ? (0, l.jsx)(q.D, {
               onClick: () => {
-                  (C && null != j && null != h && tw.A.dismissOverviewTooltip(j, h.integration), f?.());
+                  (C && null != j && null != h && tR.A.dismissOverviewTooltip(j, h.integration), f?.());
               },
-              children: (0, l.jsx)(E.Z, { editable: !0, className: P()(tL.Nr, tL.vk), children: D }),
+              children: (0, l.jsx)(E.Z, { editable: !0, className: P()(tM.Nr, tM.vk), children: D }),
           })
-        : (0, l.jsx)(E.Z, { editable: !0, className: tL.Nr, children: D });
+        : (0, l.jsx)(E.Z, { editable: !0, className: tM.Nr, children: D });
 }
-function tM(e) {
+function tP(e) {
     let { channel: t, application: i, showApplicationImage: a, ...r } = e,
-        o = (0, tE.N)(t),
+        o = (0, tT.N)(t),
         c = s.useCallback(
             () =>
                 (0, N.mM)(async () => {
@@ -1719,35 +1721,35 @@ function tM(e) {
             [i, t],
         ),
         d = a ? (i.getIconURL(48) ?? ec.vI["0"]) : void 0;
-    return (0, l.jsx)(tR, { imageSrc: d, onButtonClick: c, details: null != o ? [{ text: o }] : void 0, ...r });
+    return (0, l.jsx)(t_, { imageSrc: d, onButtonClick: c, details: null != o ? [{ text: o }] : void 0, ...r });
 }
-var t_ = n(577020);
-function tP(e) {
+var tG = n(577020);
+function tW(e) {
     let { applicationId: t, channels: n } = e,
-        i = (0, tj.h)(t);
+        i = (0, tC.h)(t);
     return 0 === n.length || null == i
         ? null
         : (0, l.jsxs)("div", {
-              className: t_.kF,
+              className: tG.kF,
               children: [
                   (0, l.jsxs)("div", {
-                      className: t_.wx,
+                      className: tG.wx,
                       children: [
-                          (0, l.jsx)(tC.A, { game: i, size: tC.M.XSMALL }),
+                          (0, l.jsx)(tE.A, { game: i, size: tE.M.XSMALL }),
                           (0, l.jsx)(c.D, { variant: "heading-sm/semibold", children: i?.name }),
                       ],
                   }),
                   n.map((e) =>
                       (0, l.jsx)(
-                          tM,
+                          tP,
                           {
                               channel: e,
                               application: i,
                               name: (0, eM.m1)(e, eP.default, e_.A),
-                              icon: (0, tN.gU)(e) ?? void 0,
-                              iconWrapperClassName: t_.N3,
+                              icon: (0, tv.gU)(e) ?? void 0,
+                              iconWrapperClassName: tG.N3,
                               hasNextSection: !0,
-                              trailing: (0, l.jsx)(tf.PencilIcon, { size: "xs" }),
+                              trailing: (0, l.jsx)(tN.PencilIcon, { size: "xs" }),
                           },
                           e.id,
                       ),
@@ -1755,9 +1757,9 @@ function tP(e) {
               ],
           });
 }
-function tG(e) {
+function tU(e) {
     let { guild: t } = e,
-        n = (0, tv.A)(t.id),
+        n = (0, tI.A)(t.id),
         i = r().groupBy(n, (e) => e.linkedLobby?.application_id),
         a = Object.keys(i);
     return (
@@ -1772,49 +1774,49 @@ function tG(e) {
                         helpdeskArticle: f.A.getArticleURL(ex.MVz.LINKED_LOBBIES),
                     }),
                 }),
-                (0, l.jsx)(T.c, { className: t_.zN }),
-                a.map((e) => (0, l.jsx)(tP, { applicationId: e, channels: i[e] }, e)),
+                (0, l.jsx)(T.c, { className: tG.zN }),
+                a.map((e) => (0, l.jsx)(tW, { applicationId: e, channels: i[e] }, e)),
             ],
         })
     );
 }
-var tW = n(62617);
-function tB(e) {
+var tB = n(62617);
+function tD(e) {
     let { alt: t, ariaLabel: n, ariaHidden: i, role: a, width: r, height: o, className: c, style: d } = e,
         u = s.useMemo(
-            () => (0, tW.H)({ width: r, height: o, intrinsicWidth: 288, intrinsicHeight: 162, style: d }),
+            () => (0, tB.H)({ width: r, height: o, intrinsicWidth: 288, intrinsicHeight: 162, style: d }),
             [r, o, d],
         );
     return (0, l.jsx)("img", {
         style: u,
         src: "https://cdn.discordapp.com/assets/content/21f7110f79ffef19fffd9358370afbf23891b43abf872f3c8e77ccc59807b058.svg",
-        className: (0, tW.Z)(c),
+        className: (0, tB.Z)(c),
         alt: t,
         "aria-label": n,
         "aria-hidden": i,
         role: a ?? "img",
     });
 }
-var tU = n(881636),
-    tD = n(184940),
-    tH = n(289873),
-    tV = n(398590),
-    tz = n(587895),
-    tK = n(945810),
-    tF = n(499466),
-    tY = n(537129),
-    tq = n(837057),
-    tQ = n(310419),
-    tZ = n(526132),
-    tJ = n(95701),
-    tX = n(417869),
-    t$ = n(91871),
-    t0 = n.n(t$),
-    t2 = n(381616),
-    t1 = n(488995),
-    t3 = n(258576),
-    t8 = n(638594);
-function t5(e) {
+var tH = n(881636),
+    tV = n(184940),
+    tz = n(289873),
+    tK = n(398590),
+    tF = n(587895),
+    tY = n(945810),
+    tq = n(499466),
+    tQ = n(537129),
+    tZ = n(837057),
+    tJ = n(310419),
+    tX = n(526132),
+    t$ = n(95701),
+    t0 = n(417869),
+    t1 = n(91871),
+    t2 = n.n(t1),
+    t8 = n(381616),
+    t3 = n(488995),
+    t5 = n(258576),
+    t6 = n(638594);
+function t7(e) {
     let { query: t, setQuery: n } = e,
         i = s.useCallback(
             (e) => {
@@ -1823,7 +1825,7 @@ function t5(e) {
             [n],
         );
     return (0, l.jsx)("div", {
-        className: t8.MT,
+        className: t6.MT,
         children: (0, l.jsx)(H.I, {
             query: t,
             onChange: i,
@@ -1835,7 +1837,7 @@ function t5(e) {
         }),
     });
 }
-function t6(e) {
+function t4(e) {
     var t, n, i, a, r;
     let d,
         u,
@@ -1857,8 +1859,8 @@ function t6(e) {
             channel: P,
             applicationIntegrations: G,
             builtInIntegrations: W,
-            customWebhooks: B,
-            followedChannelWebhooks: U,
+            customWebhooks: U,
+            followedChannelWebhooks: B,
             isLoadingWebhooks: D,
             canCreateWebhook: H,
             onManageBuiltIn: V,
@@ -1867,11 +1869,11 @@ function t6(e) {
             onManageApplication: F,
             onManageLobbiesLinked: Y,
         } = e,
-        q = (0, tA.Ay)(),
+        q = (0, tb.Ay)(),
         [Q, Z] = s.useState(""),
         { isFetchingConnections: J, accounts: $ } = (0, o.cf)(
-            [tX.A],
-            () => ({ isFetchingConnections: tX.A.isFetching(), accounts: tX.A.getAccounts() }),
+            [t0.A],
+            () => ({ isFetchingConnections: t0.A.isFetching(), accounts: t0.A.getAccounts() }),
             [],
         ),
         { canManageWebhooks: ee, canManageGuild: et } = (0, o.cf)(
@@ -1884,9 +1886,9 @@ function t6(e) {
             }),
             [_, P],
         ),
-        en = (0, tZ.e)(P),
-        ei = (0, tj.h)(P?.linkedLobby?.application_id),
-        el = (0, tv.A)(_?.id),
+        en = (0, tX.e)(P),
+        ei = (0, tC.h)(P?.linkedLobby?.application_id),
+        el = (0, tI.A)(_?.id),
         {
             availableTwitchIntegrations: es,
             availableYoutubeIntegrations: ea,
@@ -1912,14 +1914,14 @@ function t6(e) {
         eA =
             ((t = _?.id),
             (d = (et ? Object.keys(G) : []).join(",")),
-            (u = (0, o.bG)([tK.Bt], () => null != t && (0, tF.cx)(t, "ConjureServerApplicationIds"), [t])),
+            (u = (0, o.bG)([tY.Bt], () => null != t && (0, tq.cx)(t, "ConjureServerApplicationIds"), [t])),
             s.useEffect(() => {
-                if (u && "" !== d) for (let e of d.split(",")) (0, tY.A)(e);
+                if (u && "" !== d) for (let e of d.split(",")) (0, tQ.A)(e);
             }, [u, d]),
             (0, o.yK)(
-                [tz.A],
+                [tF.A],
                 () =>
-                    u && "" !== d ? d.split(",").filter((e) => tz.A.getApplication(e)?.conjureProjectId != null) : [],
+                    u && "" !== d ? d.split(",").filter((e) => tF.A.getApplication(e)?.conjureProjectId != null) : [],
                 [u, d],
             )),
         ep = eA.length,
@@ -1934,16 +1936,16 @@ function t6(e) {
                           let { application: n } = e;
                           return (
                               n.id === t ||
-                              t0()(t, n.name.toLowerCase()) ||
-                              (null != n.bot && t0()(t, n.bot.username.toLowerCase()))
+                              t2()(t, n.name.toLowerCase()) ||
+                              (null != n.bot && t2()(t, n.bot.username.toLowerCase()))
                           );
                       })
             );
         }, [G, Q]),
         ef = (0, o.bG)(
-            [t2.A],
+            [t8.A],
             () => {
-                if (null != _) return eb.find((e) => t2.A.canShowOverviewTooltip(_.id, e.integration.id));
+                if (null != _) return eb.find((e) => t8.A.canShowOverviewTooltip(_.id, e.integration.id));
             },
             [eb, _],
         ),
@@ -1981,7 +1983,7 @@ function t6(e) {
                         },
                     ];
                 return (0, l.jsx)(
-                    tR,
+                    t_,
                     {
                         name: r.name,
                         imageSrc: ec.Ay.getApplicationIconURL({ id: r.id, icon: r.icon, size: 48 }),
@@ -1990,7 +1992,7 @@ function t6(e) {
                         hasNextSection: !0,
                         onButtonClick: () => {
                             (n(r.id),
-                                tO.default.track(ex.HAw.APP_MANAGE_CTA_CLICKED, {
+                                tL.default.track(ex.HAw.APP_MANAGE_CTA_CLICKED, {
                                     application_id: r.id,
                                     guild_id: e?.id,
                                     is_admin: null != e ? p.A.can(ex.xBc.ADMINISTRATOR, e) : void 0,
@@ -2017,16 +2019,16 @@ function t6(e) {
     0 === ek.length &&
         et &&
         ((n = _?.id),
-        (h = (0, tx.M)(q) ? "/assets/35c8990288849b40.svg" : "/assets/9d2bd46b521600c7.svg"),
+        (h = (0, tp.M)(q) ? "/assets/35c8990288849b40.svg" : "/assets/9d2bd46b521600c7.svg"),
         (x = (0, l.jsxs)(g.A, {
             direction: g.A.Direction.VERTICAL,
             align: g.A.Align.CENTER,
-            className: t8.Kl,
+            className: t6.Kl,
             children: [
-                (0, l.jsx)("img", { alt: "", src: h, className: t8.s1 }),
+                (0, l.jsx)("img", { alt: "", src: h, className: t6.s1 }),
                 (0, l.jsx)(E.Z, {
                     editable: !0,
-                    className: t8.$N,
+                    className: t6.$N,
                     children: (0, l.jsx)(I.E, {
                         color: "text-muted",
                         variant: "body-sm/normal",
@@ -2037,11 +2039,11 @@ function t6(e) {
         })),
         (A = (0, l.jsx)(E.Z, {
             editable: !0,
-            className: t8.$N,
+            className: t6.$N,
             children: (0, l.jsxs)("div", {
-                className: t8.q6,
+                className: t6.q6,
                 children: [
-                    (0, l.jsx)(tB, { alt: "", ariaHidden: !0, height: 140, className: t8.QT }),
+                    (0, l.jsx)(tD, { alt: "", ariaHidden: !0, height: 140, className: t6.QT }),
                     (0, l.jsx)(c.D, {
                         color: "text-default",
                         variant: "heading-xl/semibold",
@@ -2052,14 +2054,14 @@ function t6(e) {
                         variant: "body-sm/normal",
                         children: X.intl.format(X.t.snvKU3, {
                             handleGoToAppDirectory: function () {
-                                ((0, tq.transitionToGlobalDiscovery)({
-                                    tab: t1.GlobalDiscoveryTab.APPS,
+                                ((0, tZ.transitionToGlobalDiscovery)({
+                                    tab: t3.GlobalDiscoveryTab.APPS,
                                     newSessionState: {
-                                        entrypoint: { name: tQ.sW.GUILD_INTEGRATION_SETTINGS },
+                                        entrypoint: { name: tJ.sW.GUILD_INTEGRATION_SETTINGS },
                                         guildId: n,
                                     },
                                 }),
-                                    (0, tV.jH)());
+                                    (0, tK.jH)());
                             },
                         }),
                     }),
@@ -2068,17 +2070,17 @@ function t6(e) {
         })),
         (eO = eh > 0 ? x : A));
     let ew = ek.length > 0 || 0 === eS.length,
-        eL = eh > 4 ? (0, l.jsx)(t5, { query: Q, setQuery: Z }) : null,
+        eL = eh > 4 ? (0, l.jsx)(t7, { query: Q, setQuery: Z }) : null,
         eR = f.A.getArticleURL(ex.MVz.INTEGRATIONS),
         eM = null != P ? X.t.YV0vh6 : X.t.FnZEJs,
         e_ = [];
     if (ee) {
         let e, t, n, s, r;
         (e_.push(
-            ((i = B.length),
-            i > 0 ? (t = (0, l.jsx)(tU.ChevronLargeRightIcon, { size: "xs" })) : (e = X.intl.string(X.t.lOQqJK)),
+            ((i = U.length),
+            i > 0 ? (t = (0, l.jsx)(tH.ChevronLargeRightIcon, { size: "xs" })) : (e = X.intl.string(X.t.lOQqJK)),
             (0, l.jsx)(
-                tR,
+                t_,
                 {
                     name: X.intl.string(X.t.xOg4SP),
                     icon: S.WebhookIcon,
@@ -2092,18 +2094,18 @@ function t6(e) {
                 "webhooks",
             )),
         ),
-            (null == P || tJ.XD.has(P.type) || U.length > 0) &&
+            (null == P || t$.XD.has(P.type) || B.length > 0) &&
                 e_.push(
-                    ((a = U.length),
+                    ((a = B.length),
                     a > 0
-                        ? ((r = (0, l.jsx)(tU.ChevronLargeRightIcon, { size: "xs" })), (s = K))
+                        ? ((r = (0, l.jsx)(tH.ChevronLargeRightIcon, { size: "xs" })), (s = K))
                         : ((n = X.intl.string(X.t["ZwSt+T"])),
                           (s = () => open(f.A.getArticleURL(ex.MVz.CHANNEL_FOLLOWING)))),
                     (0, l.jsx)(
-                        tR,
+                        t_,
                         {
-                            name: X.intl.string(X.t.OrV60r),
-                            icon: tD.ChannelsFollowedIcon,
+                            name: X.intl.string((0, to.dU)(X.t.OrV60r, tu.default.vxD0gq)),
+                            icon: tV.ChannelsFollowedIcon,
                             buttonText: n,
                             onButtonClick: s,
                             trailing: r,
@@ -2119,11 +2121,11 @@ function t6(e) {
         e_.push(
             ((r = el.length),
             (0, l.jsx)(
-                tR,
+                t_,
                 {
-                    name: X.intl.string(X.t.tqtDXC),
+                    name: X.intl.string((0, to.dU)(X.t.tqtDXC, tu.default["0qbdVt"])),
                     icon: ts.RefreshIcon,
-                    trailing: (0, l.jsx)(tU.ChevronLargeRightIcon, { size: "xs" }),
+                    trailing: (0, l.jsx)(tH.ChevronLargeRightIcon, { size: "xs" }),
                     onButtonClick: Y,
                     hasNextSection: !0,
                     details: [{ text: X.intl.formatToPlainString(X.t["puxS4+"], { count: r }) }],
@@ -2133,21 +2135,21 @@ function t6(e) {
         ),
         em &&
             e_.push(
-                ((k = e9.A.get(ex.fg2.TWITCH)),
+                ((k = e7.A.get(ex.fg2.TWITCH)),
                 es > 0
-                    ? ((y = (0, l.jsx)(tU.ChevronLargeRightIcon, { size: "xs" })),
+                    ? ((y = (0, l.jsx)(tH.ChevronLargeRightIcon, { size: "xs" })),
                       (j = X.intl.formatToPlainString(X.t.FFpnT8, { count: er })),
                       (v = () => V(ex.fg2.TWITCH)))
                     : ((b = X.intl.string(X.t.bkvGkn)),
                       (j = X.intl.string(X.t.Qq3X2M)),
                       (v = () => (0, m.A)({ platformType: ex.fg2.TWITCH, location: "Integration Settings" }))),
                 (0, l.jsx)(
-                    tR,
+                    t_,
                     {
                         name: X.intl.string(X.t.q4pBG3),
                         icon: k.icon.whiteSVG,
                         iconBackgroundColor: k.color,
-                        iconClassName: t8.tV,
+                        iconClassName: t6.tV,
                         buttonText: b,
                         onButtonClick: v,
                         trailing: y,
@@ -2159,21 +2161,21 @@ function t6(e) {
             ),
         eg &&
             e_.push(
-                ((M = e9.A.get(ex.fg2.YOUTUBE)),
+                ((M = e7.A.get(ex.fg2.YOUTUBE)),
                 ea > 0
-                    ? ((R = (0, l.jsx)(tU.ChevronLargeRightIcon, { size: "xs" })),
+                    ? ((R = (0, l.jsx)(tH.ChevronLargeRightIcon, { size: "xs" })),
                       (w = X.intl.formatToPlainString(X.t.b2g5vC, { count: eo })),
                       (L = () => V(ex.fg2.YOUTUBE)))
                     : ((O = X.intl.string(X.t.xEyQ3X)),
                       (w = X.intl.string(X.t.T0ivgQ)),
                       (L = () => (0, m.A)({ platformType: ex.fg2.YOUTUBE, location: "Integration Settings" }))),
                 (0, l.jsx)(
-                    tR,
+                    t_,
                     {
                         name: X.intl.string(X.t.aS6cK4),
                         icon: M.icon.whiteSVG,
                         iconBackgroundColor: M.color,
-                        iconClassName: t8.tV,
+                        iconClassName: t6.tV,
                         buttonText: O,
                         onButtonClick: L,
                         trailing: R,
@@ -2187,43 +2189,43 @@ function t6(e) {
     return (0, l.jsxs)(l.Fragment, {
         children: [
             (0, l.jsx)(I.E, { variant: "body-sm/normal", children: X.intl.format(eM, { helpdeskArticle: eR }) }),
-            (0, l.jsx)(T.c, { className: t8.yF }),
+            (0, l.jsx)(T.c, { className: t6.yF }),
             D || J || null == _
-                ? (0, l.jsx)(tH.y, { className: t8.__invalid_spinner, type: tH.y.Type.SPINNING_CIRCLE })
+                ? (0, l.jsx)(tz.y, { className: t6.__invalid_spinner, type: tz.y.Type.SPINNING_CIRCLE })
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
                           e_,
                           eP &&
                               (0, l.jsxs)(l.Fragment, {
                                   children: [
-                                      e_.length > 0 ? (0, l.jsx)(T.c, { className: t8.yF }) : null,
+                                      e_.length > 0 ? (0, l.jsx)(T.c, { className: t6.yF }) : null,
                                       (0, l.jsx)(c.D, {
                                           variant: "heading-sm/semibold",
-                                          className: t8.bV,
+                                          className: t6.bV,
                                           children: X.intl.string(X.t.oAvIAg),
                                       }),
-                                      (0, l.jsx)(tM, {
+                                      (0, l.jsx)(tP, {
                                           channel: P,
                                           application: ei,
                                           showApplicationImage: !0,
                                           name: ei.name,
                                           hasNextSection: !0,
-                                          iconClassName: t8.d0,
-                                          trailing: (0, l.jsx)(tf.PencilIcon, { size: "xs" }),
+                                          iconClassName: t6.d0,
+                                          trailing: (0, l.jsx)(tN.PencilIcon, { size: "xs" }),
                                       }),
                                   ],
                               }),
                           et
                               ? (0, l.jsxs)(l.Fragment, {
                                     children: [
-                                        e_.length > 0 || eP ? (0, l.jsx)(T.c, { className: t8.yF }) : null,
+                                        e_.length > 0 || eP ? (0, l.jsx)(T.c, { className: t6.yF }) : null,
                                         ep > 0 ? eL : null,
                                         ew
                                             ? (0, l.jsxs)(l.Fragment, {
                                                   children: [
                                                       (0, l.jsx)(c.D, {
                                                           variant: "heading-sm/semibold",
-                                                          className: t8.bV,
+                                                          className: t6.bV,
                                                           children: X.intl.string(X.t.pUBKht),
                                                       }),
                                                       ep > 0 ? null : eL,
@@ -2234,11 +2236,11 @@ function t6(e) {
                                         eS.length > 0
                                             ? (0, l.jsxs)(l.Fragment, {
                                                   children: [
-                                                      ew ? (0, l.jsx)(T.c, { className: t8.yF }) : null,
+                                                      ew ? (0, l.jsx)(T.c, { className: t6.yF }) : null,
                                                       (0, l.jsx)(c.D, {
                                                           variant: "heading-sm/semibold",
-                                                          className: t8.bV,
-                                                          children: X.intl.string(t3.default.EPSYTs),
+                                                          className: t6.bV,
+                                                          children: X.intl.string(t5.default.EPSYTs),
                                                       }),
                                                       eS,
                                                   ],
@@ -2253,8 +2255,8 @@ function t6(e) {
     });
 }
 var t9 = n(964486),
-    t7 = n(580807);
-function t4(e) {
+    ne = n(580807);
+function nt(e) {
     let t,
         {
             guild: n,
@@ -2291,13 +2293,13 @@ function t4(e) {
                     developersArticle: ex.X7G.API_DOCS_WEBHOOKS,
                 }),
             }),
-            (0, l.jsx)(T.c, { className: t7.zN }),
+            (0, l.jsx)(T.c, { className: ne.zN }),
             a.length > 0
                 ? (0, l.jsxs)(l.Fragment, {
                       children: [
                           (0, l.jsx)("div", {
                               "data-button-hoisted-classname-wrapper": !0,
-                              className: t7.Tf,
+                              className: ne.Tf,
                               children: (0, l.jsx)(k.$, {
                                   variant: "primary",
                                   size: "sm",
@@ -2306,7 +2308,7 @@ function t4(e) {
                                   onClick: A,
                               }),
                           }),
-                          (0, l.jsx)(e3, {
+                          (0, l.jsx)(e8, {
                               webhooks: a,
                               editedWebhook: r,
                               selectableWebhookChannels: o,
@@ -2323,7 +2325,7 @@ function t4(e) {
                           (0, l.jsx)(c.D, { variant: "heading-sm/semibold", children: X.intl.string(X.t.LzmsWl) }),
                           (0, l.jsx)("div", {
                               "data-button-hoisted-classname-wrapper": !0,
-                              className: t7.nM,
+                              className: ne.nM,
                               children: (0, l.jsx)(k.$, {
                                   variant: "primary",
                                   text: X.intl.string(X.t.lOQqJK),
@@ -2337,8 +2339,8 @@ function t4(e) {
     });
 }
 n(46121);
-var ne = n(494192);
-function nt(e, t) {
+var nn = n(494192);
+function ni(e, t) {
     switch (e) {
         case ex.wLn.APPLICATION:
             return t?.application.name ?? "";
@@ -2358,7 +2360,7 @@ function nt(e, t) {
             return "";
     }
 }
-let nn = s.memo(function (e) {
+let nl = s.memo(function (e) {
     let {
             section: t,
             sectionId: n,
@@ -2403,8 +2405,8 @@ let nn = s.memo(function (e) {
         G = s.useCallback((e) => !!P() && (u.A.setSection(e), !0), [P]),
         {
             applicationIntegrations: W,
-            applicationBotIds: B,
-            builtInIntegrations: U,
+            applicationBotIds: U,
+            builtInIntegrations: B,
             customWebhooks: D,
             followedChannelWebhooks: H,
         } = s.useMemo(() => {
@@ -2439,15 +2441,15 @@ let nn = s.memo(function (e) {
         if (!E)
             switch (t) {
                 case ex.wLn.TWITCH:
-                    null == U[ex.fg2.TWITCH] && u.A.setSection(ex.wLn.OVERVIEW);
+                    null == B[ex.fg2.TWITCH] && u.A.setSection(ex.wLn.OVERVIEW);
                     break;
                 case ex.wLn.YOUTUBE:
-                    null == U[ex.fg2.YOUTUBE] && u.A.setSection(ex.wLn.OVERVIEW);
+                    null == B[ex.fg2.YOUTUBE] && u.A.setSection(ex.wLn.OVERVIEW);
                     break;
                 case ex.wLn.APPLICATION:
-                    (null != R && (R in B || R in W)) || u.A.setSection(ex.wLn.OVERVIEW);
+                    (null != R && (R in U || R in W)) || u.A.setSection(ex.wLn.OVERVIEW);
             }
-    }, [W, B, U, R, t, E]),
+    }, [W, U, B, R, t, E]),
         s.useEffect(() => {
             i?.id == null || (x.A.getEntitlementsForGuildFetchState(i.id) === x.e.NOT_FETCHED && h.f5(i.id));
         }, [i?.id]),
@@ -2460,10 +2462,10 @@ let nn = s.memo(function (e) {
     let V = null;
     switch (t) {
         case ex.wLn.TWITCH:
-            null != U[ex.fg2.TWITCH] &&
-                (V = (0, l.jsx)(th, {
+            null != B[ex.fg2.TWITCH] &&
+                (V = (0, l.jsx)(tA, {
                     guild: i,
-                    integrations: U[ex.fg2.TWITCH],
+                    integrations: B[ex.fg2.TWITCH],
                     editedIntegration: N,
                     labelText: X.intl.string(X.t.q4pBG3),
                     platformType: ex.fg2.TWITCH,
@@ -2478,10 +2480,10 @@ let nn = s.memo(function (e) {
                 }));
             break;
         case ex.wLn.YOUTUBE:
-            null != U[ex.fg2.YOUTUBE] &&
-                (V = (0, l.jsx)(th, {
+            null != B[ex.fg2.YOUTUBE] &&
+                (V = (0, l.jsx)(tA, {
                     guild: i,
-                    integrations: U[ex.fg2.YOUTUBE],
+                    integrations: B[ex.fg2.YOUTUBE],
                     editedIntegration: N,
                     labelText: X.intl.string(X.t.aS6cK4),
                     platformType: ex.fg2.YOUTUBE,
@@ -2495,7 +2497,7 @@ let nn = s.memo(function (e) {
                 }));
             break;
         case ex.wLn.APPLICATION:
-            let z = null != R ? (W[B[R]] ?? W[R]) : null;
+            let z = null != R ? (W[U[R]] ?? W[R]) : null;
             null != z &&
                 (V = (0, l.jsx)(e6, {
                     guild: i,
@@ -2507,7 +2509,7 @@ let nn = s.memo(function (e) {
                 }));
             break;
         case ex.wLn.CHANNEL_FOLLOWING:
-            V = (0, l.jsx)(tb, {
+            V = (0, l.jsx)(tj, {
                 followedChannelWebhooks: H,
                 editedWebhook: v,
                 selectableWebhookChannels: O,
@@ -2516,7 +2518,7 @@ let nn = s.memo(function (e) {
             });
             break;
         case ex.wLn.WEBHOOKS:
-            V = (0, l.jsx)(t4, {
+            V = (0, l.jsx)(nt, {
                 guild: i,
                 channel: a,
                 customWebhooks: D,
@@ -2528,14 +2530,14 @@ let nn = s.memo(function (e) {
             });
             break;
         case ex.wLn.LOBBIES_LINKED:
-            V = (0, l.jsx)(tG, { guild: i });
+            V = (0, l.jsx)(tU, { guild: i });
             break;
         default:
-            V = (0, l.jsx)(t6, {
+            V = (0, l.jsx)(t4, {
                 guild: i,
                 channel: a,
                 applicationIntegrations: W,
-                builtInIntegrations: U,
+                builtInIntegrations: B,
                 customWebhooks: D,
                 followedChannelWebhooks: H,
                 isLoadingWebhooks: E || null == i,
@@ -2567,20 +2569,20 @@ let nn = s.memo(function (e) {
         children: [
             (0, l.jsx)(g.A, {
                 align: g.A.Align.CENTER,
-                className: ne.jD,
+                className: nn.jD,
                 children:
                     t === ex.wLn.OVERVIEW
-                        ? (0, l.jsx)(c.D, { variant: "heading-lg/semibold", children: nt(ex.wLn.OVERVIEW) })
+                        ? (0, l.jsx)(c.D, { variant: "heading-lg/semibold", children: ni(ex.wLn.OVERVIEW) })
                         : (0, l.jsx)(d.A, {
                               activeId: t.toString(),
-                              breadcrumbs: [ex.wLn.OVERVIEW, t].map((e) => ({ id: e.toString(), label: nt(e, W[R]) })),
+                              breadcrumbs: [ex.wLn.OVERVIEW, t].map((e) => ({ id: e.toString(), label: ni(e, W[R]) })),
                               onBreadcrumbClick: (e) => {
                                   t !== parseInt(e.id) && G(parseInt(e.id));
                               },
                               renderCustomBreadcrumb: (e, t) =>
                                   (0, l.jsx)(c.D, {
                                       variant: "heading-lg/semibold",
-                                      className: t ? ne.q3 : ne.fd,
+                                      className: t ? nn.q3 : nn.fd,
                                       children: e.label,
                                   }),
                           }),

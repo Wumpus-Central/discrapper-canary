@@ -10,7 +10,7 @@ var n = a(477900),
     m = a(459746),
     f = a(207803),
     x = a(485745),
-    h = a(792996),
+    h = a(146587),
     p = a(365611);
 function j(e) {
     let { imageSrc: r, iconSrc: a, gameName: s } = e;

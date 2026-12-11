@@ -19,7 +19,7 @@ var r = n(477900),
     b = n(647474),
     I = n(188275),
     g = n(682901),
-    y = n(792996),
+    y = n(146587),
     A = n(279673);
 function S(t) {
     let { Icon: e, text: n, termsUrl: s, className: o } = t;

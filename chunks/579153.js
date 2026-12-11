@@ -1,22 +1,22 @@
 var i = t(477900),
     l = t(582128),
     s = t(265872),
-    r = t(365199),
-    a = t(688810),
+    a = t(365199),
+    r = t(688810),
     o = t(592982),
     c = t(384059),
     u = t(480890),
     d = t(246356),
     A = t(693409),
     h = t(806931),
-    m = t(792996);
+    m = t(146587);
 t.d(
     n,
     {},
     {
         A: function (e) {
             let { channel: n, remoteMode: t = !1 } = e,
-                { parentAnalyticsLocation: g } = (0, a.Ay)(),
+                { parentAnalyticsLocation: g } = (0, r.Ay)(),
                 C = l.useRef(null);
             return (0, i.jsx)(s.Y, {
                 targetElementRef: C,
@@ -45,7 +45,7 @@ t.d(
                             ((0, c.XJ)(g, c.OP.MORE), t(e));
                         },
                         label: m.intl.string(m.t.PdRCRg),
-                        iconComponent: r.MoreHorizontalIcon,
+                        iconComponent: a.MoreHorizontalIcon,
                         color: "primaryDark",
                         isActive: l,
                     });

@@ -1,4 +1,4 @@
-(s.d(t, { default: () => L }), s(321073));
+(s.d(t, { default: () => G }), s(321073));
 var i = s(477900),
     a = s(582128),
     n = s(855986),
@@ -8,50 +8,51 @@ var i = s(477900),
     c = s(617020),
     d = s(718213),
     o = s(964486),
-    f = s(780964),
-    m = s(766075),
-    p = s(129230),
-    g = s(427262),
-    h = s(14021),
-    _ = s(470147),
-    S = s(233317),
-    I = s(503698),
-    N = s.n(I),
-    b = s(778712),
-    x = s(97808),
-    C = s(534514),
-    E = s(834730),
-    v = s(534890),
-    P = s(308528),
-    k = s(854627),
-    y = s(830543),
-    M = s(707328),
-    j = s(792996),
-    A = s(329476);
-function R(e) {
+    f = s(143133),
+    m = s(780964),
+    p = s(766075),
+    g = s(129230),
+    h = s(427262),
+    _ = s(14021),
+    S = s(470147),
+    I = s(233317),
+    N = s(503698),
+    b = s.n(N),
+    x = s(778712),
+    C = s(97808),
+    E = s(534514),
+    v = s(834730),
+    P = s(534890),
+    k = s(308528),
+    y = s(854627),
+    M = s(830543),
+    j = s(707328),
+    A = s(146587),
+    R = s(329476);
+function U(e) {
     let { recipient: t, isSuccess: s, onClose: a } = e,
-        { avatarSrc: n, eventHandlers: l } = (0, k.A)({ userId: t?.id, size: b._3.SIZE_56 }),
-        r = g.Ay.getName(t),
+        { avatarSrc: n, eventHandlers: l } = (0, y.A)({ userId: t?.id, size: x._3.SIZE_56 }),
+        r = h.Ay.getName(t),
         c = !s;
     return (0, i.jsxs)("div", {
-        className: N()(A.nM, { [A.z3]: c }),
+        className: b()(R.nM, { [R.z3]: c }),
         children: [
-            (0, i.jsx)(x.eu, { src: n, "aria-label": r, size: b._3.SIZE_32, ...l }),
+            (0, i.jsx)(C.eu, { src: n, "aria-label": r, size: x._3.SIZE_32, ...l }),
             (0, i.jsxs)("div", {
-                className: A.Qs,
+                className: R.Qs,
                 children: [
-                    (0, i.jsx)(C.D, {
+                    (0, i.jsx)(E.D, {
                         variant: "heading-sm/semibold",
                         color: "text-strong",
-                        className: A.QC,
+                        className: R.QC,
                         children: r,
                     }),
                     c &&
-                        (0, i.jsx)(E.E, {
+                        (0, i.jsx)(v.E, {
                             variant: "body-xs/normal",
                             color: "text-strong",
-                            className: A.kc,
-                            children: j.intl.format(M.default["Y/oMwY"], { userName: r }),
+                            className: R.kc,
+                            children: A.intl.format(j.default["Y/oMwY"], { userName: r }),
                         }),
                 ],
             }),
@@ -59,30 +60,31 @@ function R(e) {
                 (0, i.jsx)(u.$, {
                     variant: "secondary",
                     size: "sm",
-                    text: j.intl.string(j.t["g33r/P"]),
-                    icon: v.ChatIcon,
+                    text: A.intl.string(A.t["g33r/P"]),
+                    icon: P.ChatIcon,
                     onClick: () => {
                         var e;
-                        return ((e = t.id), void ((0, y.default)(), P.A.openPrivateChannel({ recipientIds: e }), a()));
+                        return ((e = t.id), void ((0, M.default)(), k.A.openPrivateChannel({ recipientIds: e }), a()));
                     },
                 }),
         ],
     });
 }
-var U = s(88001),
-    w = s(652215),
-    D = s(593730);
-function T(e) {
+var w = s(88001),
+    D = s(652215),
+    T = s(290782),
+    z = s(593730);
+function L(e) {
     let { onInvite: t, onClose: s, subscriptionId: c, ...o } = e,
-        [f, m] = a.useState([]),
-        [I, N] = a.useState(""),
-        b = (0, d.A)(I, 400),
-        x = (0, n.bG)([S.A], () => S.A.getNumAvailableInvites()),
+        [m, p] = a.useState([]),
+        [N, b] = a.useState(""),
+        x = (0, d.A)(N, 400),
+        C = (0, n.bG)([I.A], () => I.A.getNumAvailableInvites()),
         {
-            eligibleUsers: C,
-            getNextRows: E,
-            hasError: v,
-            isFetching: P,
+            eligibleUsers: E,
+            getNextRows: v,
+            hasError: P,
+            isFetching: k,
         } = ((e) => {
             let { subscriptionId: t, searchQuery: s } = e,
                 [i, n] = a.useState([]),
@@ -93,7 +95,7 @@ function T(e) {
                 if (!u && null != e)
                     try {
                         (c(!0), o(!1));
-                        let i = await (0, _.EQ)(t, e, s);
+                        let i = await (0, S.EQ)(t, e, s);
                         (n((t) => (0 === e ? i.users : [...t, ...i.users])), r(i.nextIndex));
                     } catch (e) {
                         o(!0);
@@ -107,80 +109,85 @@ function T(e) {
                 }, [t, s]),
                 { eligibleUsers: i, isFetching: u, hasError: d, getNextRows: () => f(l) }
             );
-        })({ subscriptionId: c, searchQuery: b }),
-        [k, y] = a.useState(!1),
-        A = a.useCallback(
+        })({ subscriptionId: c, searchQuery: x }),
+        [y, M] = a.useState(!1),
+        R = a.useCallback(
             (e) => {
-                m((t) => t.filter((t) => !e.has(t.id)));
+                p((t) => t.filter((t) => !e.has(t.id)));
             },
-            [m],
+            [p],
         ),
-        R = a.useMemo(() => f.map((e) => ({ id: e.id, label: g.Ay.getName(e) })), [f]);
-    return v
+        U = a.useMemo(() => m.map((e) => ({ id: e.id, label: h.Ay.getName(e) })), [m]);
+    return P
         ? (0, i.jsx)(l.a, {
               size: "sm",
-              title: j.intl.string(M.default["54lM5y"]),
-              subtitle: j.intl.string(M.default.zrtwpV),
+              title: A.intl.string(j.default["54lM5y"]),
+              subtitle: A.intl.string(j.default.zrtwpV),
               onClose: s,
               actions: [],
               ...o,
           })
-        : 0 !== C.length || P || 0 !== b.length
+        : 0 !== E.length || k || 0 !== x.length
           ? (0, i.jsx)(l.a, {
                 size: "md",
-                title: j.intl.string(M.default["Um/7BM"]),
-                subtitle: j.intl.format(M.default.qSWXaf, {
+                title: A.intl.string(j.default["Um/7BM"]),
+                subtitle: A.intl.format(j.default.qSWXaf, {
                     totalSeats: 5,
-                    premiumGroupProductName: (0, U.DP)(),
-                    helpCenterLink: U.TE,
+                    premiumGroupProductName: (0, w.DP)(),
+                    helpCenterLink: w.TE,
                 }),
                 onClose: s,
                 input: (0, i.jsx)("div", {
-                    className: D.c,
+                    className: z.c,
                     children: (0, i.jsx)(r.k, {
-                        value: I,
-                        onChange: N,
-                        placeholder: 0 === f.length ? j.intl.string(M.default.wRS8vo) : "",
-                        leading: { type: "tags", label: j.intl.string(M.default["Um/7BM"]), items: R, onRemove: A },
+                        value: N,
+                        onChange: b,
+                        placeholder: 0 === m.length ? A.intl.string(j.default.wRS8vo) : "",
+                        leading: {
+                            type: "tags",
+                            label: A.intl.string((0, f.dU)(j.default["Um/7BM"], T.default.upKFmx)),
+                            items: U,
+                            onRemove: R,
+                        },
                     }),
                 }),
                 actions: [],
                 actionBarInput: (0, i.jsx)(u.$, {
                     variant: "primary",
-                    disabled: 0 === f.length || k,
-                    text: j.intl.string(M.default["5fZHp3"]),
+                    disabled: 0 === m.length || y,
+                    text: A.intl.string(j.default["5fZHp3"]),
                     size: "md",
                     fullWidth: !0,
                     onClick: async () => {
-                        (p.default.track(w.HAw.PREMIUM_GROUP_INVITE_FRIENDS_CTA_CLICKED, {
-                            invited_user_ids: f.map((e) => e.id),
+                        (g.default.track(D.HAw.PREMIUM_GROUP_INVITE_FRIENDS_CTA_CLICKED, {
+                            invited_user_ids: m.map((e) => e.id),
                         }),
-                            y(!0),
-                            await t(f),
-                            y(!1));
+                            M(!0),
+                            await t(m),
+                            M(!1));
                     },
                 }),
                 ...o,
-                children: (0, i.jsx)(h.A, {
-                    users: C,
-                    isUserSelected: (e) => f.some((t) => t.id === e.id),
+                children: (0, i.jsx)(_.A, {
+                    users: E,
+                    isUserSelected: (e) => m.some((t) => t.id === e.id),
                     onSelectionChange: (e, t) => {
-                        (m((s) => (t ? [...s, e] : s.filter((t) => t.id !== e.id))), t && N(""));
+                        (p((s) => (t ? [...s, e] : s.filter((t) => t.id !== e.id))), t && b(""));
                     },
-                    isUserDisabled: (e) => (f.length >= x && !f.some((t) => t.id === e.id)) || !e.eligible,
-                    isFetching: P,
-                    onFetchMore: E,
-                    searchQuery: b,
+                    isUserDisabled: (e) => (m.length >= C && !m.some((t) => t.id === e.id)) || !e.eligible,
+                    isFetching: k,
+                    onFetchMore: v,
+                    searchQuery: x,
                     emptySearchContent: {
-                        header: j.intl.string(M.default.gaamNe),
-                        body: j.intl.string(M.default.nQcM39),
+                        header: A.intl.string(j.default.gaamNe),
+                        body: A.intl.string(j.default.nQcM39),
                     },
-                    className: D.p_,
+                    className: z.p_,
                     tooltipConfig: {
                         text: (e) =>
-                            j.intl.formatToPlainString(M.default["5tzM9V"], {
-                                disabledUserName: g.Ay.getName(e),
-                                premiumGroupProductName: (0, U.DP)(),
+                            A.intl.formatToPlainString(j.default["5tzM9V"], {
+                                disabledUserName: h.Ay.getName(e),
+                                premiumGroupProductName: (0, w.DP)(),
                             }),
                         isActive: (e, t) => !!(t && !e.eligible),
                     },
@@ -188,14 +195,14 @@ function T(e) {
             })
           : (0, i.jsx)(l.a, {
                 size: "sm",
-                title: j.intl.string(M.default.ONaJLH),
-                subtitle: j.intl.format(M.default["0LHbPc"], { helpCenterLink: U.TE }),
+                title: A.intl.string(j.default.ONaJLH),
+                subtitle: A.intl.format(j.default["0LHbPc"], { helpCenterLink: w.TE }),
                 onClose: s,
                 actions: [],
                 ...o,
             });
 }
-function z(e) {
+function F(e) {
     let { onClose: t, inviteUsersResult: s, ...a } = e;
     return (0, i.jsx)(c.k, {
         graphic: {
@@ -203,43 +210,43 @@ function z(e) {
             src: "https://cdn.discordapp.com/assets/content/824b13be7b78cc0e651ea50dbb8e459044a59c44a6c15678761d9ef2739c7fc8.png",
         },
         gradientColor: "nitro-pink",
-        title: j.intl.formatToPlainString(M.default.MIiPur, {
-            premiumGroupProductName: (0, U.DP)(),
+        title: A.intl.formatToPlainString(j.default.MIiPur, {
+            premiumGroupProductName: (0, w.DP)(),
             sentCount: s.filter((e) => e.isSuccess).length,
         }),
-        subtitle: j.intl.format(M.default.olkQkj, {
+        subtitle: A.intl.format(j.default.olkQkj, {
             onClick: () => {
-                (t(), (0, m.openUserSettings)(f.X.SUBSCRIPTIONS_PANEL));
+                (t(), (0, p.openUserSettings)(m.X.SUBSCRIPTIONS_PANEL));
             },
         }),
         onClose: t,
         ...a,
         children: (0, i.jsx)("div", {
-            className: D.yk,
-            children: s.map((e) => (0, i.jsx)(R, { recipient: e.user, isSuccess: e.isSuccess, onClose: t }, e.user.id)),
+            className: z.yk,
+            children: s.map((e) => (0, i.jsx)(U, { recipient: e.user, isSuccess: e.isSuccess, onClose: t }, e.user.id)),
         }),
     });
 }
-let L = function (e) {
+let G = function (e) {
     let { subscription: t, isFromPurchaseFlow: s = !1, ...n } = e,
         [l, r] = a.useState([]);
     (0, o.Ay)(() => {
-        p.default.track(w.HAw.PREMIUM_GROUP_INVITE_FRIENDS_MODAL_VIEWED, {
+        g.default.track(D.HAw.PREMIUM_GROUP_INVITE_FRIENDS_MODAL_VIEWED, {
             source: s ? "purchase_flow" : "subscription_card",
         });
     });
     let [u, c] = a.useState(1);
     switch (u) {
         case 1:
-            return (0, i.jsx)(T, {
+            return (0, i.jsx)(L, {
                 ...n,
                 onInvite: async function (e) {
                     let s = new Map(),
                         i = [];
                     for (let t of e) (s.set(t.id, t), i.push(t.id));
-                    let a = await (0, _.n2)(t.id, i);
+                    let a = await (0, S.n2)(t.id, i);
                     if (null == a) {
-                        (p.default.track(w.HAw.PREMIUM_GROUP_INVITE_FRIENDS_RESULT, {
+                        (g.default.track(D.HAw.PREMIUM_GROUP_INVITE_FRIENDS_RESULT, {
                             successful_user_ids: [],
                             failed_user_ids: i,
                         }),
@@ -248,7 +255,7 @@ let L = function (e) {
                         return;
                     }
                     let { invitedUsers: n, ineligibleUsers: l } = a;
-                    (p.default.track(w.HAw.PREMIUM_GROUP_INVITE_FRIENDS_RESULT, {
+                    (g.default.track(D.HAw.PREMIUM_GROUP_INVITE_FRIENDS_RESULT, {
                         successful_user_ids: n,
                         failed_user_ids: l,
                     }),
@@ -261,7 +268,7 @@ let L = function (e) {
                 subscriptionId: t.id,
             });
         case 2:
-            return (0, i.jsx)(z, { ...n, inviteUsersResult: l });
+            return (0, i.jsx)(F, { ...n, inviteUsersResult: l });
         default:
             return;
     }

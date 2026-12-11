@@ -7,7 +7,7 @@ var a = e(404938),
     c = e(976860),
     l = e(129230),
     _ = e(652215),
-    O = e(792996);
+    O = e(146587);
 function p(t) {
     let { title: n, help: e, showPremiumUpsell: o, effectiveMaxSize: p, transitionState: A, onClose: u } = t;
     return o

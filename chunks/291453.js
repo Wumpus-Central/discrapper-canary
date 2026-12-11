@@ -11,7 +11,7 @@ var a = e(617020),
     c = e(233993),
     o = e(652215),
     p = e(682901),
-    I = e(792996);
+    I = e(146587);
 function g(t) {
     let i,
         { channel: e, transitionState: g, onClose: E } = t,

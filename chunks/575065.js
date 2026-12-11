@@ -1,4 +1,4 @@
-t.d(n, { Td: () => M, PV: () => _ });
+t.d(n, { Td: () => _, PV: () => S });
 var i = t(477900),
     l = t(582128),
     s = t(435558),
@@ -10,29 +10,34 @@ var i = t(477900),
     u = t(840508),
     m = t(646514),
     x = t(916099),
-    h = t(673185),
-    f = t(565787),
-    v = t(622629),
-    j = t(834730),
+    f = t(673185),
+    h = t(565787),
+    j = t(622629),
+    v = t(834730),
     g = t(772838),
     p = t(939249),
     P = t(22231),
     E = t(241326),
+    w = t(143133),
     b = t(828208),
-    w = t(792996),
-    I = t(136516);
-function y(e) {
+    I = t(146587),
+    y = t(290782),
+    C = t(136516);
+function R(e) {
     let { type: n } = e,
         t = l.useMemo(() => {
             switch (n) {
                 case o.rX.MULTIPLE_CHOICE:
-                    return { icon: x.ListBulletsIcon, text: w.intl.string(w.t.ooKh3m) };
+                    return { icon: x.ListBulletsIcon, text: I.intl.string((0, w.dU)(I.t.ooKh3m, y.default.Zk5UzU)) };
                 case o.rX.PARAGRAPH:
-                    return { icon: h.ChannelListIcon, text: w.intl.string(w.t.gG0JBN) };
+                    return { icon: f.ChannelListIcon, text: I.intl.string(I.t.gG0JBN) };
                 case o.rX.TEXT_INPUT:
-                    return { icon: (0, f.k)(b.A), text: w.intl.string(w.t.w6Q9wz) };
+                    return { icon: (0, h.k)(b.A), text: I.intl.string((0, w.dU)(I.t.w6Q9wz, y.default.jBapPA)) };
                 case o.rX.TERMS:
-                    return { icon: v.BookCheckIcon, text: w.intl.string(w.t["3pz9t3"]) };
+                    return {
+                        icon: j.BookCheckIcon,
+                        text: I.intl.string((0, w.dU)(I.t["3pz9t3"], y.default["T5/Dw/"])),
+                    };
                 default:
                     return null;
             }
@@ -40,42 +45,42 @@ function y(e) {
     return null == t
         ? null
         : (0, i.jsxs)("div", {
-              className: I.L6,
+              className: C.L6,
               children: [
                   (0, i.jsx)(t.icon, { size: "xs", color: "currentColor" }),
-                  (0, i.jsx)(j.E, { variant: "body-sm/medium", tag: "span", children: t.text }),
+                  (0, i.jsx)(v.E, { variant: "body-sm/medium", tag: "span", children: t.text }),
               ],
           });
 }
-function C(e) {
+function T(e) {
     let { title: n, field: t } = e;
     return (0, i.jsx)("div", {
-        className: I._Q,
+        className: C._Q,
         children: (0, i.jsxs)("div", {
-            className: I.ds,
+            className: C.ds,
             children: [
-                (0, i.jsx)(j.E, { variant: "body-md/medium", className: I.ID, children: n }),
-                (0, i.jsx)(y, { type: t.field_type }),
+                (0, i.jsx)(v.E, { variant: "body-md/medium", className: C.ID, children: n }),
+                (0, i.jsx)(R, { type: t.field_type }),
             ],
         }),
     });
 }
-let R = "FORM_FIELD";
-function T(e) {
+let A = "FORM_FIELD";
+function D(e) {
     let { index: n, field: t, isDropHovered: r, onDrop: o } = e,
         a = (0, s.debounce)(async (e, n, t) => {
             await o(e, n, t);
         }),
         x = l.useRef(null),
-        [, h] = (0, d.i)({
-            type: R,
+        [, f] = (0, d.i)({
+            type: A,
             item: { index: n, field: t },
             end: (e, n) => {
                 null == e || n.didDrop() || a(e.field, null, !0);
             },
         }),
-        [, f] = (0, u.H)({
-            accept: R,
+        [, h] = (0, u.H)({
+            accept: A,
             hover: (e, t) => {
                 let { index: i } = e,
                     l = x.current?.getBoundingClientRect(),
@@ -92,54 +97,54 @@ function T(e) {
     return (
         l.useLayoutEffect(
             () => (
-                h(f(x)),
+                f(h(x)),
                 () => {
-                    (f(null), h(null));
+                    (h(null), f(null));
                 }
             ),
-            [h, f],
+            [f, h],
         ),
         (0, i.jsxs)("div", {
             ref: x,
             "data-dnd-name": `field-${n}`,
-            className: c()(I.cK, { [I.TG]: r }),
+            className: c()(C.cK, { [C.TG]: r }),
             children: [
                 (0, i.jsx)("div", {
-                    className: c()(I.VU, I.oE),
+                    className: c()(C.VU, C.oE),
                     children: (0, i.jsx)(g.DragIcon, {
                         size: "xs",
-                        className: I.co,
+                        className: C.co,
                         color: m.A.unsafe_rawColors.PRIMARY_400.css,
                     }),
                 }),
-                (0, i.jsx)(C, { ...e }),
+                (0, i.jsx)(T, { ...e }),
             ],
         })
     );
 }
-function A(e) {
+function X(e) {
     return (0, i.jsxs)("div", {
-        className: c()(I.e4, I.oE),
+        className: c()(C.e4, C.oE),
         children: [
             (0, i.jsx)("div", {
-                className: I.Th,
-                children: e.isDragEnabled ? (0, i.jsx)(T, { ...e }) : (0, i.jsx)(C, { ...e }),
+                className: C.Th,
+                children: e.isDragEnabled ? (0, i.jsx)(D, { ...e }) : (0, i.jsx)(T, { ...e }),
             }),
             "side" === e.actionsLocation &&
                 (0, i.jsxs)("div", {
-                    className: c()(I.fc, I.oE, { [I.ZM]: e.canRemove }),
+                    className: c()(C.fc, C.oE, { [C.ZM]: e.canRemove }),
                     children: [
                         (0, i.jsx)(p.D, {
-                            className: I.hP,
+                            className: C.hP,
                             onClick: e.onEdit,
-                            "aria-label": w.intl.string(w.t.bt75uw),
+                            "aria-label": I.intl.string(I.t.bt75uw),
                             children: (0, i.jsx)(P.PencilIcon, { size: "xs" }),
                         }),
                         e.canRemove &&
                             (0, i.jsx)(p.D, {
-                                className: I.hP,
+                                className: C.hP,
                                 onClick: e.onRemove,
-                                "aria-label": w.intl.string(w.t.N86XcP),
+                                "aria-label": I.intl.string(I.t.N86XcP),
                                 children: (0, i.jsx)(E.TrashIcon, { size: "xs" }),
                             }),
                     ],
@@ -147,7 +152,7 @@ function A(e) {
         ],
     });
 }
-let X = function (e) {
+let N = function (e) {
         let {
             formField: n,
             index: t,
@@ -159,7 +164,7 @@ let X = function (e) {
             canRemove: c,
             actionsLocation: d,
         } = e;
-        return (0, i.jsx)(A, {
+        return (0, i.jsx)(X, {
             field: n,
             index: t,
             isDragEnabled: l,
@@ -170,57 +175,6 @@ let X = function (e) {
             title: n.label,
             canRemove: c,
             actionsLocation: d,
-        });
-    },
-    D = function (e) {
-        let {
-            formField: n,
-            index: t,
-            isDragEnabled: l,
-            isDropHovered: s,
-            onDrop: r,
-            onEdit: o,
-            onRemove: a,
-            canRemove: c,
-            actionsLocation: d,
-        } = e;
-        return (0, i.jsx)(A, {
-            field: n,
-            index: t,
-            isDragEnabled: l,
-            isDropHovered: s,
-            onDrop: r,
-            onEdit: o,
-            onRemove: a,
-            title: n.label,
-            canRemove: c,
-            actionsLocation: d,
-        });
-    },
-    N = function (e) {
-        let {
-            formField: n,
-            index: t,
-            isDragEnabled: l,
-            isDropHovered: s,
-            onDrop: r,
-            onEdit: o,
-            onRemove: a,
-            canRemove: c,
-            title: d,
-            actionsLocation: u,
-        } = e;
-        return (0, i.jsx)(A, {
-            field: n,
-            index: t,
-            isDragEnabled: l,
-            isDropHovered: s,
-            onDrop: r,
-            onEdit: o,
-            onRemove: a,
-            title: d,
-            canRemove: c,
-            actionsLocation: u,
         });
     },
     L = function (e) {
@@ -235,7 +189,58 @@ let X = function (e) {
             canRemove: c,
             actionsLocation: d,
         } = e;
-        return (0, i.jsx)(A, {
+        return (0, i.jsx)(X, {
+            field: n,
+            index: t,
+            isDragEnabled: l,
+            isDropHovered: s,
+            onDrop: r,
+            onEdit: o,
+            onRemove: a,
+            title: n.label,
+            canRemove: c,
+            actionsLocation: d,
+        });
+    },
+    M = function (e) {
+        let {
+            formField: n,
+            index: t,
+            isDragEnabled: l,
+            isDropHovered: s,
+            onDrop: r,
+            onEdit: o,
+            onRemove: a,
+            canRemove: c,
+            title: d,
+            actionsLocation: u,
+        } = e;
+        return (0, i.jsx)(X, {
+            field: n,
+            index: t,
+            isDragEnabled: l,
+            isDropHovered: s,
+            onDrop: r,
+            onEdit: o,
+            onRemove: a,
+            title: d,
+            canRemove: c,
+            actionsLocation: u,
+        });
+    },
+    k = function (e) {
+        let {
+            formField: n,
+            index: t,
+            isDragEnabled: l,
+            isDropHovered: s,
+            onDrop: r,
+            onEdit: o,
+            onRemove: a,
+            canRemove: c,
+            actionsLocation: d,
+        } = e;
+        return (0, i.jsx)(X, {
             field: n,
             index: t,
             isDragEnabled: l,
@@ -248,7 +253,7 @@ let X = function (e) {
             actionsLocation: d,
         });
     };
-function M(e) {
+function _(e) {
     let {
         dropHoveredIndex: n,
         formField: l,
@@ -258,11 +263,11 @@ function M(e) {
         submittedGuildJoinRequestsCount: u,
         removeFormField: m,
         updateFormField: x,
-        updateFormFieldOrder: h,
-        canRemove: f,
-        actionsLocation: v,
+        updateFormFieldOrder: f,
+        canRemove: h,
+        actionsLocation: j,
     } = e;
-    async function j(e) {
+    async function v(e) {
         await x(c, e);
     }
     let g = (0, s.uniqueId)(),
@@ -274,7 +279,7 @@ function M(e) {
             isDropHovered: p,
             onEdit: function () {
                 0 === u
-                    ? k(l, j, a)
+                    ? U(l, v, a)
                     : (0, r.mM)(async () => {
                           let { default: e } = await Promise.all([t.e(868193), t.e(494657)]).then(t.bind(t, 990424));
                           return (n) =>
@@ -282,7 +287,7 @@ function M(e) {
                                   ...n,
                                   guildId: a.id,
                                   submittedGuildJoinRequestsCount: u,
-                                  onConfirm: () => k(l, j, a),
+                                  onConfirm: () => U(l, v, a),
                               });
                       });
             },
@@ -290,25 +295,25 @@ function M(e) {
                 await m(c);
             },
             onDrop: async function (e, n, t) {
-                await h(e, n, t);
+                await f(e, n, t);
             },
-            canRemove: f,
-            actionsLocation: v,
+            canRemove: h,
+            actionsLocation: j,
         };
     switch (l.field_type) {
         case o.rX.TERMS:
-            return (0, i.jsx)(N, { title: w.intl.string(w.t["55+gic"]), formField: l, ...P });
+            return (0, i.jsx)(M, { title: I.intl.string(I.t["55+gic"]), formField: l, ...P });
         case o.rX.PARAGRAPH:
-            return (0, i.jsx)(D, { formField: l, ...P });
-        case o.rX.TEXT_INPUT:
             return (0, i.jsx)(L, { formField: l, ...P });
+        case o.rX.TEXT_INPUT:
+            return (0, i.jsx)(k, { formField: l, ...P });
         case o.rX.MULTIPLE_CHOICE:
-            return (0, i.jsx)(X, { formField: l, ...P });
+            return (0, i.jsx)(N, { formField: l, ...P });
         default:
             return null;
     }
 }
-function _(e, n, l) {
+function S(e, n, l) {
     switch (e) {
         case o.rX.TERMS:
             return (0, r.mM)(async () => {
@@ -342,7 +347,7 @@ function _(e, n, l) {
             });
     }
 }
-function k(e, n, l) {
+function U(e, n, l) {
     switch (e.field_type) {
         case o.rX.TERMS:
             return (0, r.mM)(async () => {

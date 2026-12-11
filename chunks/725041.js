@@ -17,7 +17,7 @@ var l = n(477900),
     C = n(652215),
     I = n(49999),
     _ = n(925440),
-    S = n(792996),
+    S = n(146587),
     x = n(636531);
 function v(e) {
     let { icon: t, title: n, description: i } = e;

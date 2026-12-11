@@ -17,7 +17,7 @@ var i = n(477900),
     v = n(61881),
     x = n(993401),
     I = n(652215),
-    f = n(792996);
+    f = n(146587);
 function h(t) {
     let { user: e, guildId: n, fullWidth: o, appContext: h, onClose: C } = t,
         D = (0, s.bG)([E.default], () => E.default.getId() === e.id),

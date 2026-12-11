@@ -3,7 +3,7 @@ n(582128);
 var i = n(866665),
     s = n(805251),
     l = n(278416),
-    a = n(792996),
+    a = n(146587),
     u = n(629486);
 function o(e) {
     let { promotion: t, children: n } = e;
