@@ -76,11 +76,11 @@ function _(e) {
             m.A.isFetching(),
         ]),
         L = (0, C.IJ)(),
-        M = (0, A.Y)(e, !1),
-        D = (0, i.yK)([o.A], () => {
+        D = (0, A.Y)(e, !1),
+        M = (0, i.yK)([o.A], () => {
             let e = [];
             return (
-                M.forEach((t) => {
+                D.forEach((t) => {
                     let n = o.A.getGuild(t);
                     null != n && e.push(n);
                 }),
@@ -89,7 +89,7 @@ function _(e) {
         }),
         U = f.Ay.canUseSoundboardEverywhere(j),
         V = (0, i.bG)([o.A], () => o.A.getGuild(e?.guild_id)),
-        W = (0, i.bG)(
+        F = (0, i.bG)(
             [u.A],
             () => {
                 let { canCreateExpressions: e } = (0, s.ie)(V);
@@ -97,13 +97,13 @@ function _(e) {
             },
             [V],
         ),
-        F = l.useMemo(() => {
+        W = l.useMemo(() => {
             let e = new Set([
-                ...[...M, "0"].flatMap((e) => (R.get(e) ?? I.pD).map((e) => e.soundId)),
+                ...[...D, "0"].flatMap((e) => (R.get(e) ?? I.pD).map((e) => e.soundId)),
                 ...n.map((e) => e.soundId),
             ]);
             return O.filter((t) => !P.has(t) && e.has(t)).slice(0, 3);
-        }, [O, P, R, M, n]),
+        }, [O, P, R, D, n]),
         B = (0, i.bG)([c.Ay, a.A, o.A], () => {
             let e = c.Ay.getVoiceChannelId(),
                 t = null != e ? a.A.getChannel(e) : null;
@@ -172,19 +172,19 @@ function _(e) {
                   })(i, B, { allSounds: R, topSoundIds: K }),
               N({
                   sections: i,
-                  guildIds: M,
+                  guildIds: D,
                   allSounds: R,
                   potentialSoundIdsForSection: Array.from(P),
                   sectionType: p.Cx.FAVORITES,
                   sortSoundsFn: C.XP,
                   additionalSounds: n,
               }),
-              F.length > 0 &&
+              W.length > 0 &&
                   N({
                       sections: i,
-                      guildIds: M,
+                      guildIds: D,
                       allSounds: R,
-                      potentialSoundIdsForSection: F,
+                      potentialSoundIdsForSection: W,
                       sectionType: p.Cx.FREQUENTLY_USED,
                       additionalSounds: n,
                   }),
@@ -208,7 +208,7 @@ function _(e) {
                                   items: o,
                               }));
                   })(i, V, {
-                      currentGuildHasAddPermissions: W,
+                      currentGuildHasAddPermissions: F,
                       allSounds: R,
                       filterOutEmptyCurrentGuild: t,
                       sortSoundsFn: L,
@@ -226,7 +226,7 @@ function _(e) {
                               items: n,
                           });
                   }
-              })({ sections: i, guilds: D, currentGuildId: V?.id, allSounds: R, hasNitro: _, sortSoundsFn: L }),
+              })({ sections: i, guilds: M, currentGuildId: V?.id, allSounds: R, hasNitro: _, sortSoundsFn: L }),
               U && k(i, R),
               i.forEach((t) => {
                   t.categoryInfo.type === p.Cx.GUILD &&
@@ -238,7 +238,7 @@ function _(e) {
                   isFetching: w,
                   soundCounts: { favoriteSoundCount: P.size, unlockedCustomSoundCount: e, lockedCustomSoundCount: l },
               });
-    }, [M, R, P, !0, V, W, t, U, D, T, w, _, L, F, B, K, n]);
+    }, [D, R, P, !0, V, F, t, U, M, T, w, _, L, W, B, K, n]);
 }
 function R(e, t, n) {
     return l.useMemo(

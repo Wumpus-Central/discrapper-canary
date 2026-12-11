@@ -138,7 +138,7 @@ let k = {
     O = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
     w = new (o())(O),
     L = new (o())(O);
-function M(e, t, n, l, r) {
+function D(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
     o && S.warn(`Slate: parser bailed out past MAX_PARSE_DEPTH, rendering ${s.length} chars as plain text`);
@@ -149,7 +149,7 @@ function M(e, t, n, l, r) {
         case "paragraph":
         case "text":
         case "emoticon":
-            return W(e, t, s || "", l, r);
+            return F(e, t, s || "", l, r);
         case "emoji":
         case "customEmoji":
             if ((t.startsWith(u[0], l) || (l = H(e, t, l, t.length)), t.startsWith(u[0], l)))
@@ -231,14 +231,14 @@ function M(e, t, n, l, r) {
                     if ("inlineStyle" === n.type) return n;
                     throw Error("Slate: rule must be an inlineStyle");
                 })(a, u),
-                o = D({
+                o = M({
                     attribute: "syntaxBefore",
                     content: s,
                     currentAttributes: r,
                     sourceTextLength: t.length,
                     type: a,
                 }),
-                c = D({
+                c = M({
                     attribute: "syntaxAfter",
                     content: s,
                     currentAttributes: r,
@@ -246,11 +246,11 @@ function M(e, t, n, l, r) {
                     type: a,
                 });
             return (
-                (l = F({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
+                (l = W({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
                 r.push(a),
-                (l = W(e, t, s ?? "", l, r)),
+                (l = F(e, t, s ?? "", l, r)),
                 r.pop(),
-                (l = F({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
+                (l = W({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
                 G(t, l)
             );
         }
@@ -258,7 +258,7 @@ function M(e, t, n, l, r) {
             throw Error(`Slate: Unknown rule type: ${a}`);
     }
 }
-function D(e) {
+function M(e) {
     let { attribute: t, content: n, currentAttributes: l, sourceTextLength: i, type: r } = e,
         s = "syntaxBefore" === t ? "before" : "after";
     return !(function (e) {
@@ -291,18 +291,18 @@ function U(e, t) {
 function V(e) {
     return "text" === e.type && "string" == typeof e.content && "" === e.content.trim();
 }
-function W(e, t, n, l, i) {
+function F(e, t, n, l, i) {
     return (
         "string" == typeof n
             ? (l = B({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
             : (n instanceof Array || (n = [n]),
               n.forEach((n) => {
-                  l = M(e, t, n, l, i);
+                  l = D(e, t, n, l, i);
               })),
         G(t, l)
     );
 }
-function F(e) {
+function W(e) {
     let { result: t, sourceText: n, syntaxCharacters: l, pos: i, attributes: r } = e;
     if (l.length > 0) {
         let e = n.indexOf(l, i);
@@ -334,7 +334,7 @@ function K(e, t, n) {
 function H(e, t, n, l) {
     for (; n < l;)
         if (C.has(t[n]))
-            ((n = F({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
+            ((n = W({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
                 (n = G(t, n)));
         else break;
     return n;
@@ -616,7 +616,7 @@ let q = {
                                                 allowTimeMentionInput: !0,
                                             }),
                                         };
-                                    M(l, s, a, 0, []);
+                                    D(l, s, a, 0, []);
                                     let o = (function (e) {
                                         if (0 === (e = e.filter((e) => e.text.length > 0)).length) return e;
                                         let t = [e[0]];

@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(503698),
     s = t.n(l),
-    r = t(855986),
-    a = t(827343),
+    a = t(855986),
+    r = t(827343),
     o = t(384059),
     c = t(20504),
     u = t(24898),
@@ -23,9 +23,9 @@ t.d(
                     userId: g,
                     context: C,
                     currentWindow: x = window,
-                    location: p,
+                    location: f,
                 } = e,
-                { currentVolume: f, muted: E } = (0, r.cf)([u.Ay], () => ({
+                { currentVolume: p, muted: E } = (0, a.cf)([u.Ay], () => ({
                     currentVolume: u.Ay.getLocalVolume(g, C),
                     muted: u.Ay.isLocalMute(g, C),
                 }));
@@ -35,14 +35,14 @@ t.d(
                     iconClassName: s()(t, m.pd),
                     sliderClassName: l,
                     className: n,
-                    value: (0, d.M)(f),
+                    value: (0, d.M)(p),
                     muted: E,
                     maxValue: A.isPlatformEmbedded ? 200 : 100,
                     onValueChange: (e) => {
-                        (e > 0 && E && a.default.toggleLocalMute(g, C), a.default.setLocalVolume(g, (0, d.w)(e), C));
+                        (e > 0 && E && r.default.toggleLocalMute(g, C), r.default.setLocalVolume(g, (0, d.w)(e), C));
                     },
                     onToggleMute: () => {
-                        (null != p && (0, o.XJ)(p, o.OP.VOLUME, E), a.default.toggleLocalMute(g, C));
+                        (null != f && (0, o.XJ)(f, o.OP.VOLUME, E), r.default.toggleLocalMute(g, C));
                     },
                 }),
             });

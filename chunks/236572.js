@@ -1,46 +1,46 @@
 let r;
-var s = l(81143),
-    n = l(225004);
+var s = t(81143),
+    n = t(225004);
 let a = new Map(),
     o = new Map(),
     i = new Set(),
     c = Promise.resolve(),
     p = 0;
 function h(e) {
-    let t = a.get(e);
-    if (null != t) return t;
+    let l = a.get(e);
+    if (null != l) return l;
     if (!(e in s.pb)) {
-        let t = Promise.resolve(null);
-        return (a.set(e, t), t);
+        let l = Promise.resolve(null);
+        return (a.set(e, l), l);
     }
-    let l = p;
+    let t = p;
     return (
-        (c = (t = c
+        (c = (l = c
             .then(async () => {
-                let t = await (null == r &&
+                let l = await (null == r &&
                     (r = Promise.resolve()
                         .then(() => (0, n.o)(() => (0, s.A)()))
                         .catch(() => null)
                         .then((e) => (null == e && (r = void 0), e))),
                 r);
-                return null == t ? null : (0, n.o)(() => t.loadGrammar(s.pb[e]));
+                return null == l ? null : (0, n.o)(() => l.loadGrammar(s.pb[e]));
             })
-            .then((t) => {
-                if (l !== p) return null;
-                if (null == t) return (a.delete(e), o.delete(e), null);
-                for (let l of (o.set(e, t), i)) l(e);
-                return t;
+            .then((l) => {
+                if (t !== p) return null;
+                if (null == l) return (a.delete(e), o.delete(e), null);
+                for (let t of (o.set(e, l), i)) t(e);
+                return l;
             })
-            .catch(() => (l !== p || (a.delete(e), o.delete(e)), null))).then(
+            .catch(() => (t !== p || (a.delete(e), o.delete(e)), null))).then(
             () => {},
             () => {},
         )),
-        a.set(e, t),
-        t
+        a.set(e, l),
+        l
     );
 }
-l.d(
-    t,
+t.d(
+    l,
     {},
     {
         W6: function () {

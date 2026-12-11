@@ -1,15 +1,15 @@
 var i = t(477900),
     l = t(582128),
     s = t(503698),
-    r = t.n(s),
-    a = t(115560),
+    a = t.n(s),
+    r = t(115560),
     o = t(863610),
     c = t(534890),
     u = t(315502),
     d = t(344204);
 function A(e) {
-    let { width: n = 24, height: t = 24, isBadged: s = !1, isTyping: r = !1 } = e,
-        [u] = l.useState(() => (0, a.A)());
+    let { width: n = 24, height: t = 24, isBadged: s = !1, isTyping: a = !1 } = e,
+        [u] = l.useState(() => (0, r.A)());
     return (0, i.jsxs)("svg", {
         width: n,
         height: t,
@@ -20,7 +20,7 @@ function A(e) {
                     id: u,
                     children: [
                         (0, i.jsx)("rect", { fill: "white", width: "100%", height: "100%" }),
-                        r &&
+                        a &&
                             (0, i.jsx)("g", {
                                 fill: "black",
                                 transform: `translate(5.5, 10.5) scale(${11 / 24})`,
@@ -42,12 +42,12 @@ t.d(
     {},
     {
         A: function (e) {
-            let { className: n, unreadCount: t, mentionCount: l, isTyping: s, canBadge: a } = e,
+            let { className: n, unreadCount: t, mentionCount: l, isTyping: s, canBadge: r } = e,
                 o = null != l && l > 0,
                 c = (o ? l : t) ?? 0,
-                h = a && null != t && t > 0;
+                h = r && null != t && t > 0;
             return (0, i.jsxs)("div", {
-                className: r()(d.Or, n),
+                className: a()(d.Or, n),
                 children: [
                     (0, i.jsx)(A, { isBadged: h, isTyping: s }),
                     h && (0, i.jsx)(u.A, { hasMentions: o, truncatedCount: c > 99 ? "99+" : c, className: d.qS }),

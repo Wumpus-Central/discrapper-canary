@@ -129,7 +129,7 @@ function L() {
     for (let { timeout: e } of g.values()) clearTimeout(e);
     (g.clear(), x.clear());
 }
-function M() {
+function D() {
     for (let e of E.values()) e.cancel();
     E.clear();
 }
@@ -172,14 +172,14 @@ function M() {
     }),
     s.h.subscribe("CONNECTION_OPEN", function () {
         for (let e of g.values()) for (let t of e.members.keys()) k(e.guildId, t);
-        for (let [e, t] of (L(), M(), S.clear(), m.clear(), y)) for (let n of t.keys()) k(e, n);
+        for (let [e, t] of (L(), D(), S.clear(), m.clear(), y)) for (let n of t.keys()) k(e, n);
         (y.clear(), P(), p.size > 0 && j());
     }),
     s.h.subscribe("CONNECTION_RESUMED", function () {
         p.size > 0 && j();
     }),
     s.h.subscribe("LOGOUT", function () {
-        (m.clear(), p.clear(), S.clear(), y.clear(), P(), L(), M(), w.cancel());
+        (m.clear(), p.clear(), S.clear(), y.clear(), P(), L(), D(), w.cancel());
     }),
     n.d(
         t,

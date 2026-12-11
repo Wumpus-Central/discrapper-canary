@@ -25,19 +25,19 @@ var t = l(477900),
     P = l(375499),
     E = l(298737),
     S = l(267102),
-    R = l(413599),
-    w = l(253932),
-    D = l(95701),
+    w = l(413599),
+    D = l(253932),
+    R = l(95701),
     L = l(652215),
     G = l(551483),
     T = l(307731),
     M = l(569622),
     H = l(465410),
     V = l(736541);
-let O = (0, D.createChannelRecord)({ id: "1", type: L.rbe.DM });
+let O = (0, R.createChannelRecord)({ id: "1", type: L.rbe.DM });
 function B(e) {
     let { editor: n, pickerIntention: l } = e,
-        r = (0, o.bG)([R.A], () => R.A.theme),
+        r = (0, o.bG)([w.A], () => w.A.theme),
         a = i.useRef(null),
         s = i.useCallback(
             (e, l) => {
@@ -199,7 +199,7 @@ l.d(
                 } = e,
                 j = (function (e) {
                     let n = i.useContext(S.Ay),
-                        l = w.SI.useSetting(),
+                        l = D.SI.useSetting(),
                         [t] = i.useState(() => {
                             let t = (0, s.ie)();
                             return (
@@ -244,8 +244,8 @@ l.d(
                 }),
                 [j],
             );
-            let { fieldProps: R } = (0, f.n)(x),
-                { disabled: D, required: L } = R,
+            let { fieldProps: w } = (0, f.n)(x),
+                { disabled: R, required: L } = w,
                 {
                     setShouldValidate: M,
                     errorMessage: H,
@@ -266,12 +266,12 @@ l.d(
                         ((j.children = (0, b.x7)(n)), (j.selection = { anchor: G.K, focus: G.K }), j.onChange(), E(n));
                 }, [n, j]),
                 (0, t.jsx)(f.D, {
-                    ...R,
+                    ...w,
                     errorMessage: V ? H : void 0,
                     children: (0, t.jsx)(_, {
                         editor: j,
                         placeholder: l,
-                        readOnly: D,
+                        readOnly: R,
                         autoFocus: o,
                         required: L,
                         pickerIntention: c,

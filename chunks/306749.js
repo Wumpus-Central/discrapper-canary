@@ -1,4 +1,4 @@
-n.d(t, { a: () => B, A: () => F });
+n.d(t, { a: () => B, A: () => W });
 var l = n(582128),
     i = n(143236),
     r = n(719442),
@@ -57,7 +57,7 @@ function O(e) {
 }
 var w = n(113001),
     L = n(2368);
-function M(e, t, n) {
+function D(e, t, n) {
     let l = I.VW.getCurrentInline(e);
     if ("block" === t) return !0;
     let i = I.VW.getCurrentText(e);
@@ -101,11 +101,11 @@ function M(e, t, n) {
         }
     return (C.b.delete(e, { at: u, unit: t, reverse: n, select: !0 }), !0);
 }
-var D = n(694403),
+var M = n(694403),
     U = n(323350),
     V = n(235599),
-    W = n(551483);
-function F(e) {
+    F = n(551483);
+function W(e) {
     let t = l.useContext(d.Ay),
         n = g.SI.useSetting(),
         i = (0, f.I2)({ location: "useEditor" }).enabled,
@@ -115,7 +115,7 @@ function F(e) {
             let l = (0, r.ie)();
             return (
                 (l.children = (0, S.x7)("")),
-                (l.selection = { anchor: W.K, focus: W.K }),
+                (l.selection = { anchor: F.K, focus: F.K }),
                 B({ ...e, editor: l, windowContext: t, previewMarkdown: n }),
                 (l.nativeMarkdownSyntax = u),
                 l
@@ -246,8 +246,8 @@ function B(e) {
             if (0 === n.length) return !1;
             if (null != t.selection && I.ZF.isExpanded(t.selection)) {
                 let e = r.KE.string(t, t.selection),
-                    l = (0, D.W1)(n),
-                    i = (0, D.W1)(e);
+                    l = (0, M.W1)(n),
+                    i = (0, M.W1)(e);
                 if (null != l && null == i) {
                     let [e, n] = I.ZF.edges(t.selection);
                     return (
@@ -287,10 +287,10 @@ function B(e) {
                     null != e.selection && null != I.VW.getCurrentInline(e) ? C.b.insertText(e, t) : r(t);
                 }),
                 (e.deleteBackward = (t) => {
-                    M(e, t, !0) || n(t);
+                    D(e, t, !0) || n(t);
                 }),
                 (e.deleteForward = (t) => {
-                    M(e, t, !1) || l(t);
+                    D(e, t, !1) || l(t);
                 }),
                 (e.deleteFragment = (t) => {
                     if (null != e.selection && I.ZF.isExpanded(e.selection)) {
@@ -707,12 +707,12 @@ ${a.raw}
                                     r = !1;
                                 for (
                                     ;
-                                    null != l && null != (t = I.VW.getParentVoid(e, l)) && !W.XR.includes(t[0].type);
+                                    null != l && null != (t = I.VW.getParentVoid(e, l)) && !F.XR.includes(t[0].type);
                                 )
                                     ((l = I.VW.before(e, l, { unit: "offset" })), (r = !0));
                                 for (
                                     ;
-                                    null != i && null != (n = I.VW.getParentVoid(e, i)) && !W.XR.includes(n[0].type);
+                                    null != i && null != (n = I.VW.getParentVoid(e, i)) && !F.XR.includes(n[0].type);
                                 )
                                     ((i = I.VW.after(e, i, { unit: "offset" })), (r = !0));
                                 r &&

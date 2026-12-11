@@ -153,7 +153,7 @@ n.d(
                 onChange: S,
                 deleteBackward: E,
                 deleteForward: L,
-                deleteFragment: M,
+                deleteFragment: D,
             } = e;
             ((e.insertData = (l) => {
                 if (null != t && b.VW.isEditorEmpty(e) && l.types.includes("application/x-discord-interaction-data")) {
@@ -194,24 +194,24 @@ n.d(
                     O(e, () => L(t));
                 }),
                 (e.deleteFragment = (t) => {
-                    O(e, () => M(t));
+                    O(e, () => D(t));
                 }));
-            let D = null,
+            let M = null,
                 U = null,
                 V = null,
-                W = null,
-                F = null;
+                F = null,
+                W = null;
             return (
                 (e.onChange = () => {
                     if (null != t) {
                         let n = u.A.getState(t.id),
                             a = o.j8({ channel: t, type: "channel" });
                         if (
-                            b.VW.richValue(e) !== D ||
+                            b.VW.richValue(e) !== M ||
                             !b.Ot.equals(e.selection, U) ||
                             n.activeCommand !== V ||
-                            null == F ||
-                            a.some((e, t) => F[t] !== e)
+                            null == W ||
+                            a.some((e, t) => W[t] !== e)
                         ) {
                             let u = A.o.withMergedEntry(e, () =>
                                 (function (e) {
@@ -455,14 +455,14 @@ n.d(
                                     storeCommandState: n,
                                     channel: t,
                                     commandChanged: n.activeCommand?.id !== V?.id,
-                                    previousOptionValues: W,
+                                    previousOptionValues: F,
                                 }),
                             );
                             if (null != u) {
                                 let t = A.o.currentEntry(e);
-                                (null != t && (t.commandId = u.commandId), (W = u.optionValues));
-                            } else W = null;
-                            ((D = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (F = a));
+                                (null != t && (t.commandId = u.commandId), (F = u.optionValues));
+                            } else F = null;
+                            ((M = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (W = a));
                         }
                     }
                     S();

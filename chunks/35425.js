@@ -2071,9 +2071,9 @@ Y.dispatcher.getDispatchHandler = function (e) {
     return eY[e];
 };
 let e5 = new c.A("ConnectionStore"),
-    e7 = 0,
-    e4 = null,
-    e8 = !0,
+    e4 = 0,
+    e8 = null,
+    e7 = !0,
     e9 = null,
     te = null;
 function tt() {
@@ -2108,7 +2108,7 @@ class ta extends a.Ay.Store {
         return Y.isSessionEstablished() || __OVERLAY__;
     }
     lastTimeConnectedChanged() {
-        return e7;
+        return e4;
     }
 }
 let ts = new ta(l.h, {
@@ -2137,7 +2137,7 @@ let ts = new ta(l.h, {
     },
     CONNECTION_OPEN: (e) => {
         !(async function (e) {
-            ((e7 = Date.now()), (e4 = e.sessionId), K.handleConnectionOpen());
+            ((e4 = Date.now()), (e8 = e.sessionId), K.handleConnectionOpen());
             let t = {},
                 n = s.w.get("discord_update_restart_timestamp"),
                 i = null != n && Date.now() - parseInt(n, 10) < 3e5;
@@ -2154,7 +2154,7 @@ let ts = new ta(l.h, {
                         i ||
                         (await e6?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
                     ) &&
-                        e8) ||
+                        e7) ||
                         0)
                 )
                     (g.A.setLastSessionVoiceChannelId(null != r ? r : null), o.default.selectVoiceChannel(null));
@@ -2163,14 +2163,14 @@ let ts = new ta(l.h, {
                     null != e && ((t = { guildId: e.getGuildId(), channelId: r }), (0, E.A)(r));
                 }
             }
-            ($.update(t, !0), (e8 = !1), (te = null));
+            ($.update(t, !0), (e7 = !1), (te = null));
         })(e);
     },
     CONNECTION_RESUMED: function () {
         te = null;
     },
     CONNECTION_CLOSED: function () {
-        (e5.verbose("connection closed dispatched"), (e7 = Date.now()));
+        (e5.verbose("connection closed dispatched"), (e4 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
         if ((e.context === e3.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && tt(), e.state !== V.S7L.DISCONNECTED))
@@ -2191,7 +2191,7 @@ let ts = new ta(l.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             if (h.default.getId() !== t.userId) return e;
-            if (t.sessionId === e4) {
+            if (t.sessionId === e8) {
                 if (null != te)
                     return (e5.verbose("Ignoring voice state for own session due to VSU lock on channel:", te), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });

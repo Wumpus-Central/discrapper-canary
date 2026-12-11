@@ -275,7 +275,7 @@ function e5(e) {
         pickerIntention: l,
     });
 }
-let e8 = l.memo(function (e) {
+let e4 = l.memo(function (e) {
         let {
                 emoji: t,
                 index: n,
@@ -305,7 +305,7 @@ let e8 = l.memo(function (e) {
             }),
         });
     }),
-    e4 = l.memo(function (e) {
+    e8 = l.memo(function (e) {
         let { sticker: t, index: n, isLocked: l, onInspect: s, onSelect: o } = e,
             a = eW((e) => e.focusedIndex === n),
             c = (0, U.h)(t);
@@ -876,7 +876,7 @@ function tr(e) {
         tK = l.useCallback(
             (e, t) =>
                 (0, i.jsx)(
-                    e8,
+                    e4,
                     {
                         emoji: e,
                         index: t,
@@ -893,7 +893,7 @@ function tr(e) {
         tJ = l.useCallback(
             (e, t) =>
                 (0, i.jsx)(
-                    e8,
+                    e4,
                     {
                         emoji: e,
                         index: t,
@@ -908,11 +908,11 @@ function tr(e) {
             [tG, tF, tk, tD],
         ),
         tH = l.useCallback(
-            (e, t) => (0, i.jsx)(e4, { sticker: e, index: t, isLocked: !1, onInspect: tk, onSelect: tD }, e.id),
+            (e, t) => (0, i.jsx)(e8, { sticker: e, index: t, isLocked: !1, onInspect: tk, onSelect: tD }, e.id),
             [tk, tD],
         ),
         tV = l.useCallback(
-            (e, t) => (0, i.jsx)(e4, { sticker: e, index: t, isLocked: !0, onInspect: tk, onSelect: tD }, e.id),
+            (e, t) => (0, i.jsx)(e8, { sticker: e, index: t, isLocked: !0, onInspect: tk, onSelect: tD }, e.id),
             [tk, tD],
         ),
         t$ = l.useMemo(() => {
@@ -1107,7 +1107,7 @@ function tr(e) {
                 }
             );
         }, [n, s]));
-    let { imagePool: t8, videoPool: t4 } = (0, T.d5)(),
+    let { imagePool: t4, videoPool: t8 } = (0, T.d5)(),
         t6 = l.useMemo(() => ({ root: tu, rootMargin: "100% 0px" }), [tu]),
         t7 = l.useCallback(
             (e, t) => {
@@ -1123,8 +1123,8 @@ function tr(e) {
                             isPending: te,
                             firstIndex: tO,
                             layout: tS,
-                            imagePool: t8,
-                            videoPool: t4,
+                            imagePool: t4,
+                            videoPool: t8,
                             viewportObserverOptions: t6,
                             onInspect: tk,
                             onSelect: tD,
@@ -1148,7 +1148,7 @@ function tr(e) {
                     e,
                 );
             },
-            [tR, e9, te, tO, tS, t8, t4, t6, tk, tD, tK, tJ, tH, tV],
+            [tR, e9, te, tO, tS, t4, t8, t6, tk, tD, tK, tJ, tH, tV],
         ),
         t9 = l.useMemo(() => tR.map((e) => e.rows.length), [tR]),
         ne = l.useMemo(() => t9.reduce((e, t) => e + t, 0), [t9]),
