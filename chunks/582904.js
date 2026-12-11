@@ -48,7 +48,7 @@ t.d(
                     for (let e of r.Ay.getMembers(t)) {
                         if (l.has(e.userId)) continue;
                         let t = o.default.getUser(e.userId);
-                        if (null == t) continue;
+                        if (null == t || t.bot) continue;
                         let n = (0, a.TA)(i.type);
                         (0, c.$3)({ permission: n, user: t, context: i }) && d.push(t);
                     }
