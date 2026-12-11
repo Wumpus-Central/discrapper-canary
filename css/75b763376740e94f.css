@@ -1,0 +1,45 @@
+.button_N50qxh {
+    align-items: center;
+    background-color: var(--background-brand);
+    border: none;
+    border-radius: var(--radius-round);
+    box-sizing: border-box;
+    color: var(--icon-overlay-light);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: var(--space-32);
+    justify-content: center;
+    padding: 0;
+    transition: color .2s ease, background-color .2s ease;
+    width: var(--space-32)
+}
+
+.button_N50qxh:hover:not(:disabled) {
+    background-image: linear-gradient(var(--background-mod-subtle), var(--background-mod-subtle))
+}
+
+.button_N50qxh:active:not(:disabled) {
+    background-image: linear-gradient(var(--background-mod-normal), var(--background-mod-normal))
+}
+
+.button_N50qxh:disabled {
+    background-color: var(--background-mod-normal);
+    color: var(--icon-muted);
+    cursor: not-allowed
+}
+
+.button_N50qxh[aria-busy=true] {
+    cursor: progress
+}
+
+.spinner_N50qxh {
+    height: var(--space-16);
+    width: var(--space-16)
+}
+
+.reduce-motion .button_N50qxh {
+    transition: none
+}
+
+/*# sourceMappingURL=75b763376740e94f.css.map*/

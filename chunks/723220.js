@@ -35,9 +35,9 @@ var I = l(260498),
     R = l(738604),
     T = l(495273),
     _ = l(317525),
-    F = l(71393),
-    G = l(576705),
-    U = l(287809),
+    G = l(71393),
+    U = l(576705),
+    F = l(287809),
     D = l(961553),
     z = l(838117),
     M = l(233470),
@@ -297,9 +297,9 @@ var eS = l(31300),
     eR = l(231483),
     eT = l(143129),
     e_ = l(150934),
-    eF = l(323384),
-    eG = l(805251),
-    eU = l(559106),
+    eG = l(323384),
+    eU = l(805251),
+    eF = l(559106),
     eD = l(715482),
     ez = l(885574),
     eM = l(981161);
@@ -323,7 +323,7 @@ function eW(e) {
                               text: i,
                               asContainer: !0,
                               ariaHidden: !0,
-                              children: (0, a.jsx)(eU.vN, {
+                              children: (0, a.jsx)(eF.vN, {
                                   children: (0, a.jsx)("span", {
                                       className: eM.pq,
                                       role: "img",
@@ -403,7 +403,7 @@ function eV(e) {
             children: (e, n) => {
                 let { onClick: l, ...i } = e,
                     { isShown: t } = n;
-                return (0, a.jsx)(eU.vN, {
+                return (0, a.jsx)(eF.vN, {
                     children: (0, a.jsxs)("button", {
                         ...i,
                         ref: g,
@@ -662,14 +662,14 @@ function eK(e) {
     let { row: n, privateChoice: l, onAddAppChannel: i, disabled: t } = e;
     return n.missing
         ? (0, a.jsx)(eZ, {
-              icon: eF.AppsIcon,
+              icon: eG.AppsIcon,
               label: y.intl.formatToPlainString(C.default.qRfT8T, { view: n.name }),
               invalid: !0,
               detail: n.channels.map((e) => `#${e}`).join(", "),
           })
         : 0 === n.appChannels.length
           ? (0, a.jsx)(eZ, {
-                icon: eF.AppsIcon,
+                icon: eG.AppsIcon,
                 label: n.name,
                 status: null != i ? void 0 : n.status,
                 trailing:
@@ -690,7 +690,7 @@ function eK(e) {
                     return (0, a.jsx)(
                         eZ,
                         {
-                            icon: n?.checked ? eL.AppsLockIcon : eF.AppsIcon,
+                            icon: n?.checked ? eL.AppsLockIcon : eG.AppsIcon,
                             label: e.name,
                             kind: y.intl.string(C.default.xI4N6Q),
                             isNew: e.creates,
@@ -737,7 +737,7 @@ function eZ(e) {
                 ? (0, a.jsxs)("div", {
                       className: eq.mA,
                       children: [
-                          i ? (0, a.jsx)(eG.E, { type: "new", variant: "primary" }) : null,
+                          i ? (0, a.jsx)(eU.E, { type: "new", variant: "primary" }) : null,
                           "cant_add" === c
                               ? (0, a.jsx)(o.E, {
                                     variant: "body-xs/medium",
@@ -1081,10 +1081,10 @@ function nn(e) {
                 b = (0, r.bG)([I.Ay], () => I.Ay.getIntegrationStatus(e.id), [e.id]),
                 N = (0, Y.Zu)(b),
                 A = (0, r.bG)(
-                    [F.A, _.A, G.A],
+                    [G.A, _.A, U.A],
                     () => {
-                        let l = j && null != n ? F.A.getGuild(n) : null;
-                        return null != l && null != N && G.A.can(K.xBc.MANAGE_GUILD, l) ? (0, W.sD)(e, l, N) : null;
+                        let l = j && null != n ? G.A.getGuild(n) : null;
+                        return null != l && null != N && U.A.can(K.xBc.MANAGE_GUILD, l) ? (0, W.sD)(e, l, N) : null;
                     },
                     [j, n, N, e],
                 ),
@@ -1095,7 +1095,7 @@ function nn(e) {
                     let l = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
                         a = n?.views ?? null,
                         t = "user" === e.install_scope,
-                        s = null != n && (0, S.l)(n.publishState),
+                        s = null != n && (0, S.lE)(n.publishState),
                         c = a?.mounts.appChannels,
                         o = (0, r.cf)(
                             [O.A],
@@ -1221,19 +1221,19 @@ function nn(e) {
                 en = ee > 0 && "guild" === e.install_scope && e.guild_id === n,
                 el = v && en ? n : null,
                 ea = (0, r.bG)(
-                    [F.A, G.A],
+                    [G.A, U.A],
                     () => {
-                        let e = null == el ? null : F.A.getGuild(el);
+                        let e = null == el ? null : G.A.getGuild(el);
                         return (
                             null != e &&
-                            G.A.can(K.xBc.MANAGE_CHANNELS, e) &&
-                            (0, T.n0)(K.rbe.GUILD_APP, G.A.can(K.xBc.VIEW_CHANNEL, e), G.A.can(K.xBc.CONNECT, e))
+                            U.A.can(K.xBc.MANAGE_CHANNELS, e) &&
+                            (0, T.n0)(K.rbe.GUILD_APP, U.A.can(K.xBc.VIEW_CHANNEL, e), U.A.can(K.xBc.CONNECT, e))
                         );
                     },
                     [el],
                 ),
-                ei = (0, r.bG)([F.A], () => (null == n ? null : F.A.getGuild(n)), [n]),
-                et = (0, r.bG)([U.default], () => U.default.getCurrentUser());
+                ei = (0, r.bG)([G.A], () => (null == n ? null : G.A.getGuild(n)), [n]),
+                et = (0, r.bG)([F.default], () => F.default.getCurrentUser());
             return {
                 projectId: e.id,
                 reason: k,
@@ -1420,7 +1420,7 @@ function nn(e) {
                               }
                             : {
                                   variant: "primary",
-                                  text: y.intl.string(C.default["120EFN"]),
+                                  text: l.label,
                                   loading: H.saving,
                                   disabled: em,
                                   autoFocus: !1,
@@ -1438,7 +1438,7 @@ function nn(e) {
                                                   (a = r.draft),
                                                   (s =
                                                       null != (i = P.A.getPublishStatus(e)) &&
-                                                      (0, S.l)(i.publishState) &&
+                                                      (0, S.lE)(i.publishState) &&
                                                       null != i.views &&
                                                       !(0, k.T)(i.views, a)),
                                                   E.h.dispatch({

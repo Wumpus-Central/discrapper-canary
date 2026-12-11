@@ -63,7 +63,7 @@ function x(e, t) {
     return { key: `modified:${e}`, group: "modified", icon: e, label: t, detail: null };
 }
 function H(e) {
-    return null != e && !0 !== e.safetyHold && (0, P.l)(e.publishState);
+    return null != e && !0 !== e.safetyHold && (0, P.lE)(e.publishState);
 }
 function O(e) {
     return null != e && a.A.isHydrated(e) ? (a.A.getApplication(e) ?? null) : null;

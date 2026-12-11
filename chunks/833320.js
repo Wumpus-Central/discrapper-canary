@@ -259,7 +259,7 @@ let b = [12, 16, 24, 32, 48, 64],
         ],
     };
 var v = t(331322),
-    f = t(286251),
+    f = t(408634),
     j = t(829888);
 let g = ["Ask about day one survival strategies", "Ask how to build your first mineshaft", "Ask about Minecraft"];
 function E(e) {

@@ -7,7 +7,7 @@ let c = (0, r.Fe)({
         createPromise: () =>
             Promise.all([
                 t.e(506933),
-                t.e(489250),
+                t.e(924498),
                 t.e(545666),
                 t.e(629972),
                 t.e(307318),

@@ -35,10 +35,10 @@ function S(e, t) {
     let n = C.get(e);
     null != n && (C.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
-let A = new Set(_.n),
-    y = new Set(["activity", "automod", "widget", "bot"]);
+let y = new Set(_.n),
+    A = new Set(["activity", "automod", "widget", "bot"]);
 function R(e) {
-    return null != e && y.has(e) ? e : null;
+    return null != e && A.has(e) ? e : null;
 }
 let O = new Map();
 function N(e, t) {
@@ -87,28 +87,29 @@ n.d(
         Nc: E,
         TV: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                l = !1;
-            return new Promise((i, a) => {
-                let o = (0, s.KY)(e);
-                if (null == o) return void a(Error("Not connected"));
-                if (m.has(e)) return void a(Error("Publish already in flight"));
-                let d = setTimeout(() => {
-                    T(e, "Publish timed out");
+                { adds: l } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
+                i = !1;
+            return new Promise((a, o) => {
+                let d = (0, s.KY)(e);
+                if (null == d) return void o(Error("Not connected"));
+                if (m.has(e)) return void o(Error("Your app is already being added or updated"));
+                let u = setTimeout(() => {
+                    T(e, "Adding or updating your app timed out");
                 }, 9e5);
-                (m.set(e, { resolve: i, reject: a, timeout: d }),
-                    (l = !0),
-                    r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_START", projectId: e }));
+                (m.set(e, { resolve: a, reject: o, timeout: u }),
+                    (i = !0),
+                    r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_START", projectId: e, adds: l }));
                 try {
-                    o.sendPublish(t, n);
+                    d.sendPublish(t, n);
                 } catch (t) {
-                    (m.delete(e), clearTimeout(d), a(t instanceof Error ? t : Error("publish send failed")));
+                    (m.delete(e), clearTimeout(u), o(t instanceof Error ? t : Error("publish send failed")));
                 }
             })
                 .catch((t) => {
                     throw ((0, c.Is)(e, t instanceof Error ? t.message : "publish failed", !1), t);
                 })
                 .finally(() => {
-                    l && r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_SETTLE", projectId: e });
+                    i && r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_SETTLE", projectId: e });
                 });
         },
         dx: function (e) {
@@ -180,7 +181,7 @@ n.d(
                     let { id: t } = e;
                     return t === l.selected_destination_id;
                 })
-                    ? r.reject(Error(e.error ?? "Could not load publish destinations. Try again."))
+                    ? r.reject(Error(e.error ?? "Could not load where to add your app. Try again."))
                     : r.resolve(l);
             },
             async publish_approval_required(e, t) {
@@ -200,7 +201,7 @@ n.d(
             },
             publish_progress(e, t) {
                 let { projectId: n } = t;
-                if (!A.has(e.stage)) return;
+                if (!y.has(e.stage)) return;
                 let l = Number.isFinite(e.stage_elapsed_ms) ? Math.max(0, e.stage_elapsed_ms) : 0;
                 ("approval" !== e.stage &&
                     r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null }),
@@ -307,14 +308,14 @@ n.d(
                         destinations: [{ id: "conjuring", label: "Conjuring" }],
                         selected_destination_id: "conjuring",
                     });
-                N(e, "Superseded by a newer publish request");
+                N(e, "Replaced by a newer request");
                 let l = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    i = setTimeout(() => N(e, "Could not load publish destinations. Try again."), 15e3);
+                    i = setTimeout(() => N(e, "Could not load where to add your app. Try again."), 15e3);
                 O.set(e, { resolve: t, reject: n, timeout: i, nonce: l });
                 try {
                     r.sendPublishOptions(l);
                 } catch {
-                    N(e, "Could not load publish destinations. Try again.");
+                    N(e, "Could not load where to add your app. Try again.");
                 }
             });
         },

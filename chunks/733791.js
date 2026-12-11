@@ -94,7 +94,7 @@ n.d(
                     return (
                         null != n &&
                         ((e = g.A.getPublishStatus(n.id)),
-                        "user" === n.install_scope && null != e && (0, v.l)(e.publishState))
+                        "user" === n.install_scope && null != e && (0, v.lE)(e.publishState))
                     );
                 },
                 [l],

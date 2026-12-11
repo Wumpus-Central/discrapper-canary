@@ -748,7 +748,7 @@ function eL(e) {
                 if (null == f || null == n || null == r) return null;
                 let e = (0, ez.$0)(r, {
                     personal: "user" === f.install_scope,
-                    live: (0, eB.l)(n.publishState),
+                    live: (0, eB.lE)(n.publishState),
                     channelName: (e) => o[e],
                     buildAppChannels: n.previewAppChannels,
                 });

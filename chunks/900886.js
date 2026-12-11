@@ -1,144 +1,147 @@
-t.d(l, { default: () => E });
-var n = t(477900),
-    a = t(582128),
-    i = t(404938),
-    u = t(950305),
-    s = t(858899),
-    r = t(890497),
-    o = t(95264),
-    d = t(782545),
-    c = t(855986),
-    f = t(233470),
-    g = t(260498),
-    p = t(624048),
-    m = t(418811),
-    v = t(947275),
-    h = t(125372),
-    S = t(258576),
-    k = t(146587);
+l.d(t, { default: () => E });
+var n = l(477900),
+    a = l(582128),
+    i = l(404938),
+    u = l(950305),
+    s = l(858899),
+    r = l(890497),
+    o = l(95264),
+    d = l(782545),
+    c = l(855986),
+    f = l(233470),
+    g = l(260498),
+    m = l(624048),
+    p = l(418811),
+    v = l(947275),
+    S = l(125372),
+    h = l(258576),
+    k = l(146587);
 let C = "personal",
     b = new Map(),
     y = new Map(),
     w = new Map(),
     x = new Set();
-function M(e, l) {
-    let t = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-    for (let n of (null == l ? b.delete(e) : b.set(e, l), t && y.set(e, (y.get(e) ?? 0) + 1), [...x])) n();
+function M(e, t) {
+    let l = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
+    for (let n of (null == t ? b.delete(e) : b.set(e, t), l && y.set(e, (y.get(e) ?? 0) + 1), [...x])) n();
 }
 function A(e) {
     return (x.add(e), () => x.delete(e));
 }
 function E(e) {
-    let { projectId: l, currentGuildId: t, transitionState: x, onClose: E } = e,
+    let { projectId: t, currentGuildId: l, transitionState: x, onClose: E } = e,
         T = (function (e) {
-            let l = (0, c.bG)([g.Ay], () => g.Ay.getProject(e), [e]) ?? null,
-                t = (0, h.Y3)(e),
+            let t = (0, c.bG)([g.Ay], () => g.Ay.getProject(e), [e]) ?? null,
+                l = (0, S.Y3)(e),
                 n = a.useSyncExternalStore(A, () => b.get(e) ?? null),
                 [i, u] = a.useState(null),
                 s = a.useSyncExternalStore(A, () => y.get(e) ?? 0),
                 [r] = a.useState(s),
-                o = a.useMemo(() => ({ fromServer: l?.install_scope === "guild", guilds: t }), [l?.install_scope, t]),
+                o = a.useMemo(() => ({ fromServer: t?.install_scope === "guild", guilds: l }), [t?.install_scope, l]),
                 { fromServer: d, guilds: x } = n ?? i ?? o,
                 [E, T] = a.useState(null),
-                _ = a.useSyncExternalStore(A, () => w.get(e) ?? null),
-                [j, I] = a.useState(_),
-                Y = _ !== j ? (_?.message ?? null) : null,
-                L = (E === C ? d : x.some((e) => e.id === E)) ? E : null,
-                U = a.useCallback(
-                    (l) => {
-                        (T(l), I(w.get(e) ?? null));
+                j = a.useSyncExternalStore(A, () => w.get(e) ?? null),
+                [G, _] = a.useState(j),
+                I = j !== G ? (j?.message ?? null) : null,
+                Y = (E === C ? d : x.some((e) => e.id === E)) ? E : null,
+                L = a.useCallback(
+                    (t) => {
+                        (T(t), _(w.get(e) ?? null));
                     },
                     [e],
                 ),
-                X = a.useCallback(async () => {
-                    let t = L === C,
-                        n = x.find((e) => e.id === L);
-                    if (null == l || (null == n && !t) || b.has(e)) return null;
+                P = a.useCallback(async () => {
+                    let l = Y === C,
+                        n = x.find((e) => e.id === Y);
+                    if (null == t || (null == n && !l) || b.has(e)) return null;
                     let a = { fromServer: d, guilds: x };
-                    (M(e, a), u(a), I(w.get(e) ?? null), (0, p.u6)(e));
+                    (M(e, a), u(a), _(w.get(e) ?? null), (0, m.u6)(e));
                     try {
                         null == n ? await (0, f.kY)(e) : await (0, f.xo)(e, n.id);
-                    } catch (t) {
+                    } catch (l) {
                         var i;
-                        let l;
+                        let t;
                         return (
-                            (0, p.MX)(e),
+                            (0, m.MX)(e),
                             u(null),
-                            (l = null != n && t?.status === 403),
-                            (i = k.intl.string(l ? S.default["5SqC1n"] : S.default.A8U0kI)),
+                            (t = null != n && l?.status === 403),
+                            (i = k.intl.string(t ? h.default["5SqC1n"] : h.default.A8U0kI)),
                             w.set(e, { message: i }),
                             M(e, null),
                             null
                         );
                     }
                     M(e, null, !0);
-                    let s = () => (n?.id, void (0, m.A)(l));
+                    let s = () => (n?.id, void (0, p.A)(t));
                     if (null == n) {
-                        (0, v.Lj)(l, "removed");
-                        let t = g.Ay.getIntegrationStatus(e)?.owner_authorization_revoked === !0;
-                        return { message: k.intl.string(t ? S.default.BNILnT : S.default.fMcCGp), open: s };
+                        (0, v.Lj)(t, "removed");
+                        let l = g.Ay.getIntegrationStatus(e)?.owner_authorization_revoked === !0;
+                        return { message: k.intl.string(l ? h.default.BNILnT : h.default.fMcCGp), open: s };
                     }
                     return (
-                        (0, v.Lj)(l, d ? "moved" : "added"),
-                        { message: k.intl.formatToPlainString(S.default["J/WRVu"], { server: n.name }), open: s }
+                        (0, v.Lj)(t, d ? "moved" : "added"),
+                        { message: k.intl.formatToPlainString(h.default["J/WRVu"], { server: n.name }), open: s }
                     );
-                }, [L, d, x, l, e]);
+                }, [Y, d, x, t, e]);
             return {
-                project: l,
+                project: t,
                 fromServer: d,
                 guilds: x,
-                destination: L,
-                pickDestination: U,
-                hint: d && null == L ? null : k.intl.string(d && L !== C ? S.default["+4A5Lz"] : S.default["IO+at5"]),
+                destination: Y,
+                pickDestination: L,
+                hint: d && null == Y ? null : k.intl.string(d && Y !== C ? h.default["+4A5Lz"] : h.default["IO+at5"]),
                 pending: null != n,
-                error: Y,
+                error: I,
                 movedElsewhere: null == i && s !== r,
-                submit: X,
+                submit: P,
             };
-        })(l),
-        { project: _, fromServer: j, guilds: I, destination: Y, hint: L, pending: U, error: X, movedElsewhere: z } = T;
+        })(t),
+        { project: j, fromServer: G, guilds: _, destination: I, hint: Y, pending: L, error: P, movedElsewhere: U } = T;
     a.useEffect(() => {
-        z && E();
-    }, [z, E]);
-    let G = a.useMemo(
-            () => (0, d.A)(j ? { value: C, label: k.intl.string(S.default["4GZfkV"]), leading: u.UserIcon } : null, I),
-            [j, I],
+        U && E();
+    }, [U, E]);
+    let z = a.useMemo(
+            () => (0, d.A)(G ? { value: C, label: k.intl.string(h.default["4GZfkV"]), leading: u.UserIcon } : null, _),
+            [G, _],
         ),
-        J = j || I.length > 0;
+        J = G || _.length > 0;
     return (0, n.jsx)(i.a, {
         transitionState: x,
         onClose: E,
-        dismissable: !U,
+        dismissable: !L,
         size: "md",
-        title: k.intl.string(S.default.J9OF2X),
-        subtitle: k.intl.format(j ? S.default.CYYB01 : S.default.Tm08Vx, {
+        title:
+            null != j
+                ? k.intl.formatToPlainString(h.default.JkFQk4, { projectName: j.name })
+                : k.intl.string(h.default.J9OF2X),
+        subtitle: k.intl.format(G ? h.default.CYYB01 : h.default.Tm08Vx, {
             onMakeCopy: function () {
-                null == _ || U || (E(), (0, o.A)(_, t));
+                null == j || L || (E(), (0, o.A)(j, l));
             },
         }),
-        notice: null != X ? { type: "critical", message: X, role: "alert" } : void 0,
+        notice: null != P ? { type: "critical", message: P, role: "alert" } : void 0,
         actions: [
-            { text: k.intl.string(k.t["ETE/oC"]), variant: "secondary", onClick: E, disabled: U },
+            { text: k.intl.string(k.t["ETE/oC"]), variant: "secondary", onClick: E, disabled: L },
             {
-                text: k.intl.string(S.default.J9OF2X),
+                text: k.intl.string(h.default.EGt8GG),
                 variant: "primary",
                 onClick: async function () {
                     let e = await T.submit();
                     null != e && (e.open(), (0, s.P0)({ text: e.message, variant: "success" }), E());
                 },
-                loading: U,
-                disabled: null == Y || U,
+                loading: L,
+                disabled: null == I || L,
             },
         ],
         children: (0, n.jsx)(r.Z, {
             selectionMode: "single",
-            label: k.intl.string(S.default.wcTYHC),
-            placeholder: k.intl.string(S.default["UMvU+1"]),
-            options: G,
-            value: Y ?? void 0,
+            label: k.intl.string(h.default.wcTYHC),
+            placeholder: k.intl.string(h.default["UMvU+1"]),
+            options: z,
+            value: I ?? void 0,
             onSelectionChange: T.pickDestination,
-            helperText: J ? (L ?? void 0) : k.intl.string(S.default.NXvmoQ),
-            disabled: U || !J,
+            helperText: J ? (Y ?? void 0) : k.intl.string(h.default.NXvmoQ),
+            disabled: L || !J,
             fullWidth: !0,
         }),
     });

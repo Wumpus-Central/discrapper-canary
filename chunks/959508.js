@@ -42,7 +42,7 @@ let d = new c(i.h, {
                 let { id: n } = t;
                 return n === e;
             });
-        return u(i.activity) || u(i.voiceChannel) ? s(t) : !!(0, r.l)(n) && !(0, a.T)(l, i) && s(t);
+        return u(i.activity) || u(i.voiceChannel) ? s(t) : !!(0, r.lE)(n) && !(0, a.T)(l, i) && s(t);
     },
 });
 n.d(t, {}, { A: d });

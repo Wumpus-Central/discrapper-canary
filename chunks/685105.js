@@ -241,7 +241,7 @@ let ne = a.memo(function (n) {
                         ? "in_progress"
                         : null != e && ("nothing_built" === e || "not_live" === e || "live_outdated" === e)
                           ? "draft"
-                          : (null != e && (0, z.l)(e)) || s
+                          : (null != e && (0, z.lE)(e)) || s
                             ? "published"
                             : "draft";
                 })({
