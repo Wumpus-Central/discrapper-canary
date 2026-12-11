@@ -23,49 +23,41 @@
 
 .container_AqLaeB {
     box-sizing: border-box;
+    position: relative;
     width: 100%
 }
 
-.clipsGallery_AqLaeB {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
+.sizer_AqLaeB {
+    visibility: hidden
+}
+
+.clipFade_AqLaeB {
+    border-start-end-radius: var(--radius-sm);
+    border-start-start-radius: var(--radius-sm);
+    bottom: 0;
+    position: absolute;
+    top: var(--custom-option-add-button-padding, var(--space-16));
+    inset-inline: var(--custom-option-add-button-padding, var(--space-16));
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(50% - var(--custom-option-add-button-padding, var(--space-16))/2), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(50% - var(--custom-option-add-button-padding, var(--space-16))/2), transparent 100%);
+    overflow: hidden;
     pointer-events: none
 }
 
 .clip_AqLaeB {
+    aspect-ratio: 16/9;
     background-color: var(--background-mod-subtle);
+    background-image: url("https://cdn.discordapp.com/assets/content/6cc055e03471551fd9f2adb7929f6dbfb04ef4acd6923662ab7797742136dd2d.webp");
+    background-position: 50%;
+    background-size: cover;
     border-radius: var(--radius-sm);
-    box-sizing: border-box;
-    height: 84px
-}
-
-.clip_AqLaeB.small_AqLaeB {
-    height: 56px
-}
-
-.thumbnail_AqLaeB {
-    display: block;
-    -o-object-fit: cover;
-    object-fit: cover;
     opacity: .2;
     width: 100%
 }
 
-.tags_AqLaeB {
-    display: flex;
-    gap: var(--space-8)
-}
-
-.tag_AqLaeB {
-    background-color: var(--background-mod-subtle);
-    border-radius: var(--radius-sm);
-    flex: 1;
-    height: 20px
-}
-
-.tag_AqLaeB.small_AqLaeB {
-    height: 12px
+.footerIcon_AqLaeB {
+    color: var(--icon-subtle);
+    flex-shrink: 0
 }
 
 .addButtonContainer_ECBSq8 {
@@ -384,4 +376,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=a81df8f15e7c3136.css.map*/
+/*# sourceMappingURL=46baf6fc036e8a19.css.map*/
