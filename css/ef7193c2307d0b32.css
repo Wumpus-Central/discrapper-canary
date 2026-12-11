@@ -195,6 +195,9 @@
 .previewFrame_gjSLrr {
     --custom-clips-gallery-preview-radius: var(--radius-md);
     --custom-clips-gallery-preview-inset: var(--space-12);
+    --custom-clips-ease-out-quad: cubic-bezier(0.5, 1, 0.89, 1);
+    --custom-clips-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1);
+    --custom-clips-ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
     border-radius: var(--custom-clips-gallery-preview-radius);
     box-shadow: var(--shadow-medium);
     isolation: isolate;
@@ -239,22 +242,30 @@
 }
 
 .topRow_gjSLrr {
-    gap: var(--space-8)
-}
-
-.titleSlot_gjSLrr,
-.topRow_gjSLrr {
     align-items: center;
     display: flex;
+    gap: var(--space-8);
     min-width: 0
 }
 
 .titleSlot_gjSLrr {
+    --custom-title-turn-spring: cubic-bezier(0.51, 1.58, 0.14, 0.96);
+    position: relative
+}
+
+.titleRow_gjSLrr,
+.titleSlot_gjSLrr {
+    display: flex;
     flex: 1;
+    min-width: 0
+}
+
+.titleRow_gjSLrr {
+    align-items: center;
     gap: var(--space-4)
 }
 
-.titleSlot_gjSLrr>:last-child:not(.previewGameIcon_gjSLrr) {
+.titleRow_gjSLrr>:last-child:not(.previewGameIcon_gjSLrr) {
     flex: 1;
     margin-inline: 0;
     min-width: 0
@@ -265,12 +276,12 @@
     flex-shrink: 0
 }
 
-.titleSlot_gjSLrr>* {
+.titleRow_gjSLrr>* {
     --custom-title-lag: 0ms;
-    transition: opacity 90ms cubic-bezier(.45, 0, .55, 1) calc(var(--custom-title-lag) + .11s)
+    transition: opacity 90ms var(--custom-clips-ease-in-out-quad) calc(var(--custom-title-lag) + .11s)
 }
 
-.titleSlot_gjSLrr>:last-child:not(:only-child) {
+.titleRow_gjSLrr>:last-child:not(:only-child) {
     --custom-title-lag: 40ms
 }
 
@@ -278,31 +289,90 @@
 html:not(.keyboard-mode) .titleHidden_gjSLrr>* {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 90ms cubic-bezier(.5, 1, .89, 1) var(--custom-title-lag)
+    transition: opacity 90ms var(--custom-clips-ease-out-quad) var(--custom-title-lag)
 }
 
-.titleSlot_gjSLrr {
-    --custom-title-turn-spring: cubic-bezier(0.51, 1.58, 0.14, 0.96)
-}
-
-.full-motion .titleSlot_gjSLrr>* {
-    transition: transform .36s var(--custom-title-turn-spring) var(--custom-title-lag), opacity 90ms cubic-bezier(.45, 0, .55, 1) calc(var(--custom-title-lag) + .11s)
+.full-motion .titleRow_gjSLrr>* {
+    transition: transform .36s var(--custom-title-turn-spring) var(--custom-title-lag), opacity 90ms var(--custom-clips-ease-in-out-quad) calc(var(--custom-title-lag) + .11s)
 }
 
 .full-motion .previewFrame_gjSLrr:not(:focus-within) .titleHidden_gjSLrr>*,
 .full-motion:not(.keyboard-mode) .titleHidden_gjSLrr>* {
     transform: translateY(calc(var(--space-12)*-1));
-    transition: transform .36s var(--custom-title-turn-spring) var(--custom-title-lag), opacity 90ms cubic-bezier(.5, 1, .89, 1) var(--custom-title-lag)
+    transition: transform .36s var(--custom-title-turn-spring) var(--custom-title-lag), opacity 90ms var(--custom-clips-ease-out-quad) var(--custom-title-lag)
+}
+
+.titleRowOut_gjSLrr {
+    inset: 0;
+    position: absolute
+}
+
+.titleRowOut_gjSLrr>.heldIcon_gjSLrr {
+    visibility: hidden
+}
+
+.full-motion .titleRowOut_gjSLrr>* {
+    animation: clip-swap-title-rise-out_gjSLrr .36s var(--custom-title-turn-spring) var(--custom-title-lag) both, clip-swap-fade-out_gjSLrr 90ms var(--custom-clips-ease-out-quad) var(--custom-title-lag) both
+}
+
+.full-motion .titleRowIn_gjSLrr>* {
+    animation: clip-swap-title-drop-in_gjSLrr .36s var(--custom-title-turn-spring) var(--custom-title-lag) backwards, clip-swap-fade-in_gjSLrr 90ms var(--custom-clips-ease-in-out-quad) calc(var(--custom-title-lag) + .11s) backwards
+}
+
+.full-motion .titleRowIn_gjSLrr>.heldIcon_gjSLrr {
+    animation: none
+}
+
+.previewFrame_gjSLrr .outgoingMedia_gjSLrr {
+    inset: 0;
+    pointer-events: none;
+    position: absolute
+}
+
+.full-motion .outgoingMedia_gjSLrr {
+    animation: clip-swap-fade-out_gjSLrr .22s var(--custom-clips-ease-in-out-sine) 40ms both
+}
+
+.capturedFrame_gjSLrr canvas {
+    display: block;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
+@keyframes clip-swap-fade-out_gjSLrr {
+    to {
+        opacity: 0
+    }
+}
+
+@keyframes clip-swap-fade-in_gjSLrr {
+    0% {
+        opacity: 0
+    }
+}
+
+@keyframes clip-swap-title-rise-out_gjSLrr {
+    to {
+        transform: translateY(calc(var(--space-12)*-1))
+    }
+}
+
+@keyframes clip-swap-title-drop-in_gjSLrr {
+    0% {
+        transform: translateY(calc(var(--space-12)*-1))
+    }
 }
 
 .topBackdrop_gjSLrr {
-    transition: opacity .2s cubic-bezier(.37, 0, .63, 1)
+    transition: opacity .2s var(--custom-clips-ease-in-out-sine)
 }
 
 .previewFrame_gjSLrr:not(:focus-within) .topBackdropHidden_gjSLrr,
 html:not(.keyboard-mode) .topBackdropHidden_gjSLrr {
     opacity: 0;
-    transition: opacity .24s cubic-bezier(.37, 0, .63, 1)
+    transition: opacity .24s var(--custom-clips-ease-in-out-sine)
 }
 
 .topActions_gjSLrr {
@@ -339,4 +409,4 @@ html:not(.keyboard-mode) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayV
     transition: opacity .15s ease-out
 }
 
-/*# sourceMappingURL=56f75de10ff55d7f.css.map*/
+/*# sourceMappingURL=ef7193c2307d0b32.css.map*/
