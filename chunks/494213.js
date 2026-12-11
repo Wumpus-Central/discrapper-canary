@@ -423,7 +423,7 @@ function Z(e) {
                                       ]
                                     : [],
                             )
-                            .filter(D.K);
+                            .filter(D.Kg);
                         if (0 === i.length) continue;
                         t.push((0, a.jsx)(J, { items: i, onViewAll: A, ...e }, n.id ?? "clips-gallery-widget"));
                     }
