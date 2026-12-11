@@ -1,4 +1,4 @@
-e.d(i, { default: () => P });
+e.d(i, { default: () => $ });
 var t = e(477900);
 e(582128);
 var l = e(855986),
@@ -9,14 +9,14 @@ var l = e(855986),
     c = e(358367),
     A = e(468389),
     o = e(793574),
-    u = e(50268),
-    h = e(93055),
+    h = e(50268),
+    u = e(93055),
     x = e(438653),
     j = e(6351),
-    g = e(250737),
-    X = e(992766),
-    b = e(508654),
-    C = e(24661),
+    X = e(250737),
+    g = e(992766),
+    C = e(508654),
+    b = e(24661),
     _ = e(446600),
     p = e(687340),
     N = e(533957),
@@ -24,43 +24,44 @@ var l = e(855986),
     m = e(477190),
     v = e(307623),
     E = e(317910),
-    k = e(686449),
-    G = e(945886),
-    I = e(146587);
-function S(n) {
-    let i = (0, l.bG)([G.A], () => G.A.isCollapsed(n.id), [n.id]);
+    L = e(686449),
+    V = e(945886),
+    k = e(146587);
+function G(n) {
+    let i = (0, l.bG)([V.A], () => V.A.isCollapsed(n.id), [n.id]);
     return __OVERLAY__
         ? null
         : (0, t.jsx)(s.sL, {
               id: "hide-voice-names",
-              label: I.intl.string(I.t.LxzNiu),
-              action: () => k.A.update(n.id),
+              label: k.intl.string(k.t.LxzNiu),
+              action: () => L.A.update(n.id),
               checked: i,
           });
 }
-var T = e(475777),
-    L = e(511904),
-    O = e(906964),
-    V = e(995102),
+var I = e(475777),
+    S = e(511904),
+    T = e(906964),
+    O = e(995102),
     Z = e(288104),
-    H = e(969128),
+    M = e(969128),
+    H = e(836887),
     Q = e(304694),
     U = e(314116),
     w = e(849736),
     B = e(233993),
     D = e(576705);
-function M(n, i) {
+function R(n, i) {
     let e = (0, l.bG)([D.A], () => D.A.can(B.QY, n), [n]);
     return null != i && e
         ? (0, t.jsx)(s.Dr, {
               id: "end-stage",
-              label: I.intl.string(I.t.saZaRb),
+              label: k.intl.string(k.t.saZaRb),
               color: "danger",
               action: function () {
                   (0, U.A)({
-                      title: I.intl.string(I.t.gW9je1),
-                      subtitle: I.intl.string(I.t.mT7jwN),
-                      confirmText: I.intl.string(I.t.saZaRb),
+                      title: k.intl.string(k.t.gW9je1),
+                      subtitle: k.intl.string(k.t.mT7jwN),
+                      confirmText: k.intl.string(k.t.saZaRb),
                       onConfirm: () => (0, w.OE)(n),
                   });
               },
@@ -68,118 +69,122 @@ function M(n, i) {
         : null;
 }
 e(237984);
-var R = e(704543),
-    W = e(671483),
-    y = e(217563),
-    z = e(367513),
-    F = e(976860),
-    Y = e(652215);
-function q(n, i) {
-    return (0, l.bG)([D.A], () => D.A.can(Y.xBc.CONNECT, n), [n]) && n.isGuildVocal()
+var W = e(704543),
+    y = e(671483),
+    z = e(217563),
+    F = e(367513),
+    Y = e(976860),
+    q = e(652215);
+function J(n, i) {
+    return (0, l.bG)([D.A], () => D.A.can(q.xBc.CONNECT, n), [n]) && n.isGuildVocal()
         ? (0, t.jsx)(s.Dr, {
               id: "open-chat",
-              label: I.intl.string(I.t.ZXxLQg),
+              label: k.intl.string(k.t.ZXxLQg),
               action: () => {
-                  (z.A.updateChatOpen(n.id, !0), (0, F.uh)(i.id, n.id));
+                  (F.A.updateChatOpen(n.id, !0), (0, Y.uh)(i.id, n.id));
               },
           })
         : null;
-}
-function J(n) {
-    let { channel: i, guild: e, onSelect: d } = n,
-        c = i.isGuildStageVoice(),
-        o = (0, l.bG)([_.A], () => (c ? _.A.getStageInstanceByChannel(i.id) : void 0), [c, i.id]),
-        h = (0, L.A)(i),
-        X = (0, f.A)(i),
-        p = (0, b.Qs)(i.id),
-        N = (0, C.A)(p?.id, e, i),
-        m = M(i, o),
-        v = (0, x.C)(i),
-        E = (0, g.A)(i),
-        k = (0, j.A)(i),
-        G = (0, O.A)(i),
-        T = S(i),
-        H = (0, V.A)(i),
-        U = (0, Z.A)(i),
-        w = q(i, e),
-        B = (0, W.A)(i, e),
-        D = (0, u.A)({ id: i.id, label: I.intl.string(I.t.gFHI3k) }),
-        R = (0, Q.A)(i),
-        y = (0, A.A)(i);
-    return (0, t.jsxs)(r.W, {
-        "data-menu-migrated": !0,
-        navId: "channel-context",
-        onClose: a.Z_,
-        "aria-label": I.intl.string(I.t.Xm41aV),
-        onSelect: d,
-        children: [
-            (0, t.jsx)(s.rX, { children: null != p ? N : m }),
-            (0, t.jsx)(s.rX, { children: h }),
-            (0, t.jsxs)(s.rX, { children: [k, G, E] }),
-            (0, t.jsxs)(s.rX, { children: [y, X] }),
-            (0, t.jsxs)(s.rX, { children: [w, B, T, R] }),
-            (0, t.jsxs)(s.rX, { children: [H, U] }),
-            (0, t.jsx)(s.rX, { children: v }),
-            (0, t.jsxs)(s.rX, { children: [D, null] }),
-        ],
-    });
 }
 function K(n) {
     let { channel: i, guild: e, onSelect: d } = n,
         c = i.isGuildStageVoice(),
         o = (0, l.bG)([_.A], () => (c ? _.A.getStageInstanceByChannel(i.id) : void 0), [c, i.id]),
-        h = (0, L.A)(i),
-        j = (0, f.A)(i),
-        g = (0, b.Qs)(i.id),
-        k = (0, C.A)(g?.id, e, i),
-        G = M(i, o),
-        U = (0, x.z)(i),
-        w = (0, x.C)(i),
-        B = S(i),
-        D = (0, E.A)(i),
-        z = (0, T.A)(i, e, o),
-        F = q(i, e),
-        Y = (0, W.A)(i, e),
-        J = (0, y.A)(i, e.id),
-        K = (0, N.A)(i, e),
-        P = (0, m.A)(i, e),
-        $ = (0, v.A)(i),
-        nn = (0, u.A)({ id: i.id, label: I.intl.string(I.t.gFHI3k) }),
-        ni = (0, Q.A)(i),
-        ne = (0, A.A)(i),
-        nt = (0, R.A)(i),
-        nl = (0, H.A)(i),
-        nr = (0, p.A)(i),
-        ns = (0, X.A)(i),
-        na = (0, V.A)(i),
-        nd = (0, Z.A)(i),
-        nc = (0, O.A)(i);
+        u = (0, S.A)(i),
+        g = (0, f.A)(i),
+        p = (0, C.Qs)(i.id),
+        N = (0, b.A)(p?.id, e, i),
+        m = R(i, o),
+        v = (0, x.C)(i),
+        E = (0, X.A)(i),
+        L = (0, j.A)(i),
+        V = (0, T.A)(i),
+        I = G(i),
+        M = (0, O.A)(i),
+        U = (0, Z.A)(i),
+        w = J(i, e),
+        B = (0, y.A)(i, e),
+        D = (0, h.A)({ id: i.id, label: k.intl.string(k.t.gFHI3k) }),
+        W = (0, Q.A)(i),
+        z = (0, H.A)(i, "ChannelListVoiceChannelContextMenu"),
+        F = (0, A.A)(i);
     return (0, t.jsxs)(r.W, {
         "data-menu-migrated": !0,
         navId: "channel-context",
         onClose: a.Z_,
-        "aria-label": I.intl.string(I.t.Xm41aV),
+        "aria-label": k.intl.string(k.t.Xm41aV),
         onSelect: d,
         children: [
-            (0, t.jsx)(s.rX, { children: null != g ? k : G }),
-            (0, t.jsx)(s.rX, { children: h }, "mark-as-read-or-favorite"),
-            (0, t.jsx)(s.rX, { children: U }),
-            (0, t.jsxs)(s.rX, { children: [z, ne, nt, nl, nr, j] }, "channel-actions"),
-            (0, t.jsxs)(s.rX, { children: [J, F, Y, B, ns, ni] }, "voice-actions"),
-            (0, t.jsxs)(s.rX, { children: [na, nd] }, "notifications"),
-            (0, t.jsx)(s.rX, { children: nc }),
-            (0, t.jsxs)(s.rX, { children: [D, K, P, $] }, "admin-actions"),
-            (0, t.jsx)(s.rX, { children: w }),
-            (0, t.jsxs)(s.rX, { children: [nn, null] }, "developer-actions"),
+            (0, t.jsx)(s.rX, { children: null != p ? N : m }),
+            (0, t.jsx)(s.rX, { children: u }),
+            (0, t.jsxs)(s.rX, { children: [L, V, E] }),
+            (0, t.jsxs)(s.rX, { children: [F, g] }),
+            (0, t.jsxs)(s.rX, { children: [w, B, I, W] }),
+            (0, t.jsxs)(s.rX, { children: [M, U] }),
+            (0, t.jsx)(s.rX, { children: z }),
+            (0, t.jsx)(s.rX, { children: v }),
+            (0, t.jsxs)(s.rX, { children: [D, null] }),
         ],
     });
 }
-let P = (0, c.A)(
+function P(n) {
+    let { channel: i, guild: e, onSelect: d } = n,
+        c = i.isGuildStageVoice(),
+        o = (0, l.bG)([_.A], () => (c ? _.A.getStageInstanceByChannel(i.id) : void 0), [c, i.id]),
+        u = (0, S.A)(i),
+        j = (0, f.A)(i),
+        X = (0, C.Qs)(i.id),
+        L = (0, b.A)(X?.id, e, i),
+        V = R(i, o),
+        U = (0, x.z)(i),
+        w = (0, x.C)(i),
+        B = G(i),
+        D = (0, E.A)(i),
+        F = (0, I.A)(i, e, o),
+        Y = J(i, e),
+        q = (0, y.A)(i, e),
+        K = (0, z.A)(i, e.id),
+        P = (0, N.A)(i, e),
+        $ = (0, m.A)(i, e),
+        nn = (0, v.A)(i),
+        ni = (0, h.A)({ id: i.id, label: k.intl.string(k.t.gFHI3k) }),
+        ne = (0, Q.A)(i),
+        nt = (0, H.A)(i, "ChannelListVoiceChannelContextMenu"),
+        nl = (0, A.A)(i),
+        nr = (0, W.A)(i),
+        ns = (0, M.A)(i),
+        na = (0, p.A)(i),
+        nd = (0, g.A)(i),
+        nc = (0, O.A)(i),
+        nA = (0, Z.A)(i),
+        no = (0, T.A)(i);
+    return (0, t.jsxs)(r.W, {
+        "data-menu-migrated": !0,
+        navId: "channel-context",
+        onClose: a.Z_,
+        "aria-label": k.intl.string(k.t.Xm41aV),
+        onSelect: d,
+        children: [
+            (0, t.jsx)(s.rX, { children: null != X ? L : V }),
+            (0, t.jsx)(s.rX, { children: u }, "mark-as-read-or-favorite"),
+            (0, t.jsx)(s.rX, { children: U }),
+            (0, t.jsxs)(s.rX, { children: [F, nl, nr, ns, na, j] }, "channel-actions"),
+            (0, t.jsxs)(s.rX, { children: [K, Y, q, B, nd, ne] }, "voice-actions"),
+            (0, t.jsxs)(s.rX, { children: [nc, nA] }, "notifications"),
+            (0, t.jsx)(s.rX, { children: nt }),
+            (0, t.jsx)(s.rX, { children: no }),
+            (0, t.jsxs)(s.rX, { children: [D, P, $, nn] }, "admin-actions"),
+            (0, t.jsx)(s.rX, { children: w }),
+            (0, t.jsxs)(s.rX, { children: [ni, null] }, "developer-actions"),
+        ],
+    });
+}
+let $ = (0, c.A)(
     (0, d.A)(
         function (n) {
-            return (0, h.DZ)() ? (0, t.jsx)(J, { ...n }) : (0, t.jsx)(K, { ...n });
+            return (0, u.DZ)() ? (0, t.jsx)(K, { ...n }) : (0, t.jsx)(P, { ...n });
         },
-        { object: Y.ZSU.CONTEXT_MENU },
+        { object: q.ZSU.CONTEXT_MENU },
     ),
     [o.A.CONTEXT_MENU, o.A.CHANNEL_LIST_VOICE_CHANNEL_MENU],
 );

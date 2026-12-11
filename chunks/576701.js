@@ -1,70 +1,73 @@
-var t = i(477900);
-i(582128);
-var e = i(855986),
-    a = i(477782),
-    c = i(811893),
-    o = i(165862),
-    d = i(442433),
-    s = i(886393),
-    u = i(475777),
-    r = i(293432),
-    h = i(574172),
-    g = i(253932),
-    p = i(922795),
-    v = i(71393),
-    A = i(652215),
-    L = i(146587);
-i.d(
-    l,
+var t = l(477900);
+l(582128);
+var e = l(855986),
+    a = l(477782),
+    c = l(811893),
+    o = l(165862),
+    d = l(442433),
+    s = l(886393),
+    u = l(475777),
+    r = l(836887),
+    h = l(293432),
+    g = l(574172),
+    p = l(253932),
+    A = l(922795),
+    v = l(71393),
+    L = l(652215),
+    b = l(146587);
+l.d(
+    i,
     {},
     {
         default: function (n) {
-            var l;
-            let i,
-                b,
-                k,
-                w,
-                { channel: x, onSelect: _, onInteraction: j } = n,
-                C = (0, p.A)(),
-                G = g.vL.useSetting(),
-                I =
-                    ((l = x ?? void 0),
-                    (i = (0, e.bG)([r.A], () => r.A.getWindow(A.MLl.CHANNEL_CALL_POPOUT))),
-                    null == l || null != i
+            var i;
+            let l,
+                x,
+                C,
+                j,
+                { channel: k, onSelect: w, onInteraction: _ } = n,
+                G = (0, A.A)(),
+                I = p.vL.useSetting(),
+                W =
+                    ((i = k ?? void 0),
+                    (l = (0, e.bG)([h.A], () => h.A.getWindow(L.MLl.CHANNEL_CALL_POPOUT))),
+                    null == i || null != l
                         ? null
                         : (0, t.jsx)(a.Dr, {
                               id: "popout-call",
-                              label: L.intl.string(L.t.JzWezz),
+                              label: b.intl.string(b.t.JzWezz),
                               icon: c.WindowLaunchIcon,
                               trailingIndicator: { type: "icon", icon: c.WindowLaunchIcon },
-                              action: () => h.d8(l),
+                              action: () => g.d8(i),
                           })),
-                W =
-                    ((b = (0, e.bG)([v.A], () => v.A.getGuild(x?.guild_id))),
-                    (k = (0, u.A)(x ?? null, b ?? null)),
-                    (w = (0, s.A)(x ?? null)),
-                    null != x && x.isGuildVocal() ? (0, t.jsxs)(a.rX, { children: [k, w] }) : null);
+                S =
+                    ((x = (0, e.bG)([v.A], () => v.A.getGuild(k?.guild_id))),
+                    (C = (0, u.A)(k ?? null, x ?? null)),
+                    (j = (0, s.A)(k ?? null)),
+                    null != k && k.isGuildVocal() ? (0, t.jsxs)(a.rX, { children: [C, j] }) : null),
+                X = (0, r.A)(k, "RTCConnectionMenu");
             return (0, t.jsxs)(o.W, {
                 "data-menu-migrated-auto": !0,
                 navId: "rtc-channel",
-                "aria-label": L.intl.string(L.t.ogxXGq),
+                "aria-label": b.intl.string(b.t.ogxXGq),
                 onClose: d.Z_,
-                onSelect: _,
-                onInteraction: j,
+                onSelect: w,
+                onInteraction: _,
                 children: [
-                    C,
-                    W,
+                    G,
+                    S,
                     (0, t.jsxs)(a.rX, {
                         children: [
-                            I,
+                            W,
                             (0, t.jsx)(a.sL, {
                                 id: "show-voice-states",
-                                checked: G,
-                                action: () => g.vL.updateSetting(!G),
-                                label: L.intl.string(L.t.vkbSB0),
+                                checked: I,
+                                action: () => p.vL.updateSetting(!I),
+                                label: b.intl.string(b.t.vkbSB0),
                             }),
                         ],
                     }),
+                    (0, t.jsx)(a.rX, { children: X }),
                 ],
             });
         },

@@ -1,59 +1,62 @@
-var n = t(477900);
-t(582128);
-var a = t(855986),
-    s = t(165862),
-    d = t(477782),
-    r = t(442433),
-    l = t(847767),
-    c = t(358367),
-    A = t(793574),
-    o = t(886393),
-    h = t(475777),
-    C = t(511904),
-    E = t(995102),
-    N = t(288104),
-    g = t(304694),
-    p = t(671483),
-    u = t(217563),
-    _ = t(50268),
-    v = t(446600),
-    I = t(914853),
-    x = t(708653),
-    X = t(297460),
-    b = t(652215),
-    j = t(146587);
-let k = (0, c.A)(
-    (0, l.A)(
-        function (i) {
-            let { channel: e, guild: t, onSelect: l, widgetType: c } = i,
-                A = e.isGuildStageVoice(),
-                b = (0, a.bG)([v.A], () => (A ? v.A.getStageInstanceByChannel(e.id) : void 0), [A, e.id]),
-                k = (0, C.A)(e),
-                L = (0, o.A)(e),
-                { toggleFavoriteItem: O } = (0, x.Ay)(I.x.VOICE, e, c),
-                S = (0, E.A)(e),
-                T = (0, h.A)(e, t, b),
-                V = (0, X.A)({ kind: "CHANNEL", channel: e, guildId: t.id }, c),
-                y = (0, _.A)({ id: e.id, label: j.intl.string(j.t.gFHI3k) }),
-                H = (0, g.A)(e),
-                U = (0, p.A)(e, t),
-                f = (0, u.A)(e, t.id),
-                m = (0, N.A)(e);
-            return (0, n.jsxs)(s.W, {
+var t = n(477900);
+n(582128);
+var a = n(855986),
+    r = n(165862),
+    s = n(477782),
+    l = n(442433),
+    c = n(847767),
+    d = n(358367),
+    o = n(793574),
+    A = n(886393),
+    h = n(475777),
+    C = n(511904),
+    E = n(995102),
+    N = n(288104),
+    p = n(836887),
+    u = n(304694),
+    g = n(671483),
+    v = n(217563),
+    x = n(50268),
+    _ = n(446600),
+    I = n(914853),
+    X = n(708653),
+    j = n(297460),
+    b = n(652215),
+    k = n(146587);
+let L = (0, d.A)(
+    (0, c.A)(
+        function (e) {
+            let { channel: i, guild: n, onSelect: c, widgetType: d } = e,
+                o = i.isGuildStageVoice(),
+                b = (0, a.bG)([_.A], () => (o ? _.A.getStageInstanceByChannel(i.id) : void 0), [o, i.id]),
+                L = (0, C.A)(i),
+                O = (0, A.A)(i),
+                { toggleFavoriteItem: V } = (0, X.Ay)(I.x.VOICE, i, d),
+                y = (0, E.A)(i),
+                S = (0, h.A)(i, n, b),
+                T = (0, j.A)({ kind: "CHANNEL", channel: i, guildId: n.id }, d),
+                H = (0, x.A)({ id: i.id, label: k.intl.string(k.t.gFHI3k) }),
+                M = (0, u.A)(i),
+                U = (0, p.A)(i, "OverlayChannelListVoiceChannelContextMenu"),
+                f = (0, g.A)(i, n),
+                m = (0, v.A)(i, n.id),
+                w = (0, N.A)(i);
+            return (0, t.jsxs)(r.W, {
                 navId: "overlay-channel-context",
-                onClose: r.Z_,
-                "aria-label": j.intl.string(j.t.Xm41aV),
-                onSelect: l,
+                onClose: l.Z_,
+                "aria-label": k.intl.string(k.t.Xm41aV),
+                onSelect: c,
                 children: [
-                    (0, n.jsxs)(d.rX, { children: [V, O, T, L] }, "primary-actions"),
-                    (0, n.jsxs)(d.rX, { children: [f, k, U, H] }, "voice-actions"),
-                    (0, n.jsxs)(d.rX, { children: [S, m] }, "notifications"),
-                    (0, n.jsx)(d.rX, { children: y }, "developer-actions"),
+                    (0, t.jsxs)(s.rX, { children: [T, V, S, O] }, "primary-actions"),
+                    (0, t.jsxs)(s.rX, { children: [m, L, f, M] }, "voice-actions"),
+                    (0, t.jsxs)(s.rX, { children: [y, w] }, "notifications"),
+                    (0, t.jsx)(s.rX, { children: U }, "report-actions"),
+                    (0, t.jsx)(s.rX, { children: H }, "developer-actions"),
                 ],
             });
         },
         { object: b.ZSU.CONTEXT_MENU },
     ),
-    [A.A.CONTEXT_MENU, A.A.OVERLAY, A.A.CHANNEL_LIST_VOICE_CHANNEL_MENU],
+    [o.A.CONTEXT_MENU, o.A.OVERLAY, o.A.CHANNEL_LIST_VOICE_CHANNEL_MENU],
 );
-t.d(e, {}, { default: k });
+n.d(i, {}, { default: L });
