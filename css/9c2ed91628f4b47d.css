@@ -379,8 +379,17 @@
 .slot_eFDzrU:hover .tileAction_eFDzrU,
 .tileAction_eFDzrU:focus-visible {
     --custom-tile-action-fade: opacity 150ms ease-out;
+    animation: clips-filmstrip-tile-action-reveal_eFDzrU .15s;
     opacity: 1;
     pointer-events: auto
+}
+
+@keyframes clips-filmstrip-tile-action-reveal_eFDzrU {
+
+    0%,
+    to {
+        pointer-events: none
+    }
 }
 
 .isDragging_eFDzrU+.tileAction_eFDzrU {
@@ -415,4 +424,4 @@
     }
 }
 
-/*# sourceMappingURL=f8180d045781fc3e.css.map*/
+/*# sourceMappingURL=9c2ed91628f4b47d.css.map*/
