@@ -1,10 +1,10 @@
 (n(321073), n(134528), n(947204));
 var l = n(258576),
-    a = n(146587);
-function r(e) {
+    r = n(146587);
+function s(e) {
     return e?.label_key === "testing_app";
 }
-let s = {
+let i = {
     healthcheck_failed: l.default.iwOTgo,
     preview_ready: l.default.okkgSB,
     working: l.default.t8skVB,
@@ -15,14 +15,25 @@ let s = {
     error_usage_limit: l.default["9zBM8L"],
     error_internal_error: l.default.ZnbiGS,
 };
-function i(e, t, n) {
+function a(e) {
+    if ("running" === e.status && null != e.currentAction && "" !== e.currentAction) return e.currentAction;
+    if (null != e.labelText && "" !== e.labelText) return e.labelText;
+    let t = null != e.labelKey ? i[e.labelKey] : void 0;
+    return r.intl.string(t ?? l.default.t8skVB);
+}
+function u(e, t, n) {
     return e.map((e, l) => {
-        let a = t?.[l] ?? null,
-            r = n?.[l] ?? null;
-        return { text: e, ...(null != a ? { error: a } : {}), ...(null != r ? { driven_by: r } : {}) };
+        let r = t?.[l] ?? null,
+            s = n?.[l] ?? null;
+        return { text: e, ...(null != r ? { error: r } : {}), ...(null != s ? { driven_by: s } : {}) };
     });
 }
-function u(e) {
+function o(e) {
+    let t;
+    for (let n of e) (null == t || n.touched > t.touched) && (t = n);
+    return t;
+}
+function d(e) {
     return (
         "node" === e.kind &&
         null != e.node &&
@@ -30,64 +41,64 @@ function u(e) {
         ("task" === e.node.node_kind || "task" === e.node.id)
     );
 }
-function o(e) {
+function k(e) {
     let t = [],
         n = [],
         l = null,
-        a = null,
-        s = 0;
-    for (let [o, d] of e.entries()) {
-        var i;
-        let e = d.segment;
+        r = null,
+        i = 0;
+    for (let [u, o] of e.entries()) {
+        var a;
+        let e = o.segment;
         if (
-            (n.push(e ?? s),
-            "thinking" === d.kind ||
-                ((null == (i = d).task_id || "" === i.task_id) &&
-                    ("error" === i.kind ||
-                        "terminal_error" === i.kind ||
-                        (!("node" !== i.kind || null == i.node || u(i)) && !r(i.node)))))
+            (n.push(e ?? i),
+            "thinking" === o.kind ||
+                ((null == (a = o).task_id || "" === a.task_id) &&
+                    ("error" === a.kind ||
+                        "terminal_error" === a.kind ||
+                        (!("node" !== a.kind || null == a.node || d(a)) && !s(a.node)))))
         ) {
             l = null;
             continue;
         }
-        if ("todos" === d.kind) {
-            if (null != d.task_id && "" !== d.task_id) continue;
-            let n = d.items ?? [];
+        if ("todos" === o.kind) {
+            if (null != o.task_id && "" !== o.task_id) continue;
+            let n = o.items ?? [];
             if (0 === n.length) continue;
-            null != a
-                ? (a.todos = n)
-                : ((a = { type: "todos", key: `todos-${o}`, segment: e ?? s, todos: n }), t.push(a));
+            null != r
+                ? (r.todos = n)
+                : ((r = { type: "todos", key: `todos-${u}`, segment: e ?? i, todos: n }), t.push(r));
             continue;
         }
-        if ("assistant_delta" !== d.kind || (null != d.task_id && "" !== d.task_id)) continue;
-        let c = d.message ?? "";
-        if ("" !== c)
+        if ("assistant_delta" !== o.kind || (null != o.task_id && "" !== o.task_id)) continue;
+        let k = o.message ?? "";
+        if ("" !== k)
             if (null == l) {
-                s++;
-                let a = e ?? s;
-                ((n[o] = a), (l = { type: "message", key: `message-${o}`, segment: a, content: c }), t.push(l));
-            } else l.content = c;
-        !0 === d.message_finished && (l = null);
+                i++;
+                let r = e ?? i;
+                ((n[u] = r), (l = { type: "message", key: `message-${u}`, segment: r, content: k }), t.push(l));
+            } else l.content = k;
+        !0 === o.message_finished && (l = null);
     }
     return { items: t, segmentOf: n };
 }
-let d = new WeakMap(),
-    c = new WeakMap();
-function m(e, t) {
-    let n = c.get(e);
-    null == n && ((n = {}), c.set(e, n));
+let f = new WeakMap(),
+    _ = new WeakMap();
+function c(e, t) {
+    let n = _.get(e);
+    null == n && ((n = {}), _.set(e, n));
     let l = t ? "active" : "settled";
     return (n[l] ??= (function (e) {
         let t,
             { turnActive: n = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
             l = [],
+            r = new Map(),
             a = new Map(),
-            u = new Map(),
-            d = 0,
-            c = new Map(),
-            m = new Map(),
-            { segmentOf: f } = o(e);
-        function h(e, t, n) {
+            o = 0,
+            d = new Map(),
+            f = new Map(),
+            { segmentOf: _ } = k(e);
+        function c(e, t, n) {
             return {
                 id: e,
                 kind: t,
@@ -102,21 +113,21 @@ function m(e, t) {
                 segment: n,
             };
         }
-        function x(e, t) {
-            let n = a.get(e);
+        function p(e, t) {
+            let n = r.get(e);
             if (null != n) return n;
-            let l = { taskId: e, task: h("task", "task", t), steps: [] };
-            return (a.set(e, l), l);
+            let l = { taskId: e, task: c("task", "task", t), steps: [] };
+            return (r.set(e, l), l);
         }
-        function k(e, n, a, r) {
-            if ("task" === a || "task" === n) return null != e ? x(e, r).task : (t = t ?? h("task", "task", r));
-            let s = `${e ?? ""} ${n}`,
-                i = u.get(s);
-            if (null != i) return i;
-            let o = h(n, "step", r);
-            return (u.set(s, o), null != e ? x(e, r).steps.push(o) : l.push(o), o);
+        function g(e, n, r, s) {
+            if ("task" === r || "task" === n) return null != e ? p(e, s).task : (t = t ?? c("task", "task", s));
+            let i = `${e ?? ""} ${n}`,
+                u = a.get(i);
+            if (null != u) return u;
+            let o = c(n, "step", s);
+            return (a.set(i, o), null != e ? p(e, s).steps.push(o) : l.push(o), o);
         }
-        let p = (function (e) {
+        let h = (function (e) {
                 let t = new Set();
                 for (let n of e) {
                     if ("node" !== n.kind || null == n.node) continue;
@@ -129,37 +140,37 @@ function m(e, t) {
                 }
                 return t;
             })(e),
-            g = (function (e) {
+            m = (function (e) {
                 let t = new Set();
                 for (let n of e)
                     "node" === n.kind &&
                         null != n.node &&
                         (null == n.task_id || "" === n.task_id) &&
-                        r(n.node) &&
+                        s(n.node) &&
                         t.add(n.node.id);
                 return t;
             })(e);
         for (let [t, n] of e.entries()) {
             if (
-                (0 !== p.size &&
+                (0 !== h.size &&
                     "error" !== n.kind &&
                     "terminal_error" !== n.kind &&
                     null != n.task_id &&
                     "" !== n.task_id &&
-                    p.has(n.task_id)) ||
-                (0 !== g.size &&
+                    h.has(n.task_id)) ||
+                (0 !== m.size &&
                     "node" === n.kind &&
                     null != n.node &&
                     (null == n.task_id || "" === n.task_id) &&
-                    g.has(n.node.id))
+                    m.has(n.node.id))
             )
                 continue;
-            let e = f[t] ?? 0;
+            let e = _[t] ?? 0;
             if ("node" === n.kind && null != n.node) {
                 let t = n.node,
-                    l = k(n.task_id, t.id, t.node_kind ?? "step", e);
+                    l = g(n.task_id, t.id, t.node_kind ?? "step", e);
                 if (
-                    ((l.touched = ++d),
+                    ((l.touched = ++o),
                     null != t.label_key && (l.labelKey = t.label_key),
                     null != t.label_text && (l.labelText = t.label_text),
                     null != t.group_label && (l.groupLabel = t.group_label),
@@ -169,20 +180,20 @@ function m(e, t) {
                     null != t.current_action && (l.currentAction = t.current_action),
                     null != t.result_text && (l.resultText = t.result_text),
                     null != t.tier && (l.tier = t.tier),
-                    null != t.detail && m.set(l, i(t.detail, t.detail_error, t.detail_driven_by)),
+                    null != t.detail && f.set(l, u(t.detail, t.detail_error, t.detail_driven_by)),
                     null != t.append_detail)
                 ) {
                     let e = t.driven_by ?? null,
-                        n = i(
+                        n = u(
                             t.append_detail,
                             t.append_detail_error,
                             t.append_detail.map(() => e),
                         );
-                    m.set(l, [...(m.get(l) ?? []), ...n]);
+                    f.set(l, [...(f.get(l) ?? []), ...n]);
                 }
                 if (null != t.lines) {
-                    let e = c.get(l) ?? new Map();
-                    for (let n of (c.set(l, e), t.lines)) {
+                    let e = d.get(l) ?? new Map();
+                    for (let n of (d.set(l, e), t.lines)) {
                         let t = n.set ?? e.get(n.key) ?? [];
                         e.set(n.key, null != n.add ? [...t, ...n.add] : t);
                     }
@@ -195,26 +206,26 @@ function m(e, t) {
                 continue;
             }
             if ("error" === n.kind || "terminal_error" === n.kind) {
-                let l = k(void 0, `${n.kind}-${t}`, "step", e);
-                ((l.touched = ++d),
+                let l = g(void 0, `${n.kind}-${t}`, "step", e);
+                ((l.touched = ++o),
                     (l.labelKey = (function (e) {
                         let t = "error" === e.kind ? e.failure_kind : void 0,
                             n = `error_${t ?? "unknown"}`;
-                        return n in s ? n : "error";
+                        return n in i ? n : "error";
                     })(n)),
                     (l.status = "failed"),
                     null != n.message && "" !== n.message && (l.detail = [n.message]));
             }
         }
-        for (let e of new Set([...m.keys(), ...c.keys()])) {
-            let t = [...(m.get(e) ?? []), ...[...(c.get(e)?.values() ?? [])].flat()];
+        for (let e of new Set([...f.keys(), ...d.keys()])) {
+            let t = [...(f.get(e) ?? []), ...[...(d.get(e)?.values() ?? [])].flat()];
             ((e.detail = t.map((e) => e.text)),
                 (e.detailDrivenBy = t.map((e) => e.driven_by ?? null)),
                 (e.detailError = t.map((e) => e.error ?? null)));
         }
-        let j = [...a.values()];
-        for (let e of j) n || "running" !== e.task.status || (e.task.status = "incomplete");
-        return { steps: l, tasks: j, ...(null != t ? { turn: t } : {}) };
+        let b = [...r.values()];
+        for (let e of b) n || "running" !== e.task.status || (e.task.status = "incomplete");
+        return { steps: l, tasks: b, ...(null != t ? { turn: t } : {}) };
     })(e, { turnActive: t }));
 }
 n.d(
@@ -222,14 +233,14 @@ n.d(
     {},
     {
         B4: function (e) {
-            return o(e).items;
+            return k(e).items;
         },
         C6: function (e) {
             let t,
                 { turnActive: n = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                { items: l } = (null == (t = d.get(e)) && ((t = o(e)), d.set(e, t)), t),
-                a = m(e, n),
-                r = (function (e) {
+                { items: l } = (null == (t = f.get(e)) && ((t = k(e)), f.set(e, t)), t),
+                r = c(e, n),
+                s = (function (e) {
                     let t = new Map();
                     for (let n of e)
                         "segment_settled" === n.kind &&
@@ -239,46 +250,46 @@ n.d(
                             t.set(n.segment, n.duration);
                     return t;
                 })(e),
-                s = new Map();
-            for (let e of l) "message" === e.type && s.set(e.segment, e);
-            let i = new Set();
-            for (let e of a.steps) i.add(e.segment);
-            for (let e of a.tasks) i.add(e.task.segment);
+                i = new Map();
+            for (let e of l) "message" === e.type && i.set(e.segment, e);
+            let a = new Set();
+            for (let e of r.steps) a.add(e.segment);
+            for (let e of r.tasks) a.add(e.task.segment);
             let u = l.find((e) => "todos" === e.type)?.segment,
-                c = null == u ? void 0 : Math.max(u, ...i),
-                f = Math.max(0, ...s.keys(), ...i, ...(null != c ? [c] : [])),
-                h = [];
-            for (let e = 0; e <= f; e++) {
-                let t = s.get(e),
-                    n = i.has(e),
-                    l = c === e;
+                o = null == u ? void 0 : Math.max(u, ...a),
+                d = Math.max(0, ...i.keys(), ...a, ...(null != o ? [o] : [])),
+                _ = [];
+            for (let e = 0; e <= d; e++) {
+                let t = i.get(e),
+                    n = a.has(e),
+                    l = o === e;
                 (null != t || n || l) &&
-                    h.push({
+                    _.push({
                         key: t?.key ?? `work-${e}`,
                         index: e,
                         ...(null != t ? { prose: t } : {}),
                         hasWork: n,
                         hasTodos: l,
-                        ...(r.has(e) ? { durationMs: r.get(e) } : {}),
+                        ...(s.has(e) ? { durationMs: s.get(e) } : {}),
                     });
             }
-            return h;
+            return _;
         },
         CT: function (e, t) {
             let { turnActive: n } = t,
                 l = e.filter((e) => e.hasWork || e.hasTodos).at(-1)?.index,
-                a = e.at(-1)?.index,
-                r = n && null != l && l === a ? l : void 0;
-            return { ...(null != l ? { lastWork: l } : {}), ...(null != r ? { open: r } : {}) };
+                r = e.at(-1)?.index,
+                s = n && null != l && l === r ? l : void 0;
+            return { ...(null != l ? { lastWork: l } : {}), ...(null != s ? { open: s } : {}) };
         },
-        Jf: m,
+        Jf: c,
         Lf: function (e) {
             for (let t = e.length - 1; t >= 0; t--) {
                 let n = e[t];
                 if (null != n) {
                     if ("assistant_delta" === n.kind && null != n.message && "" !== n.message) return !0;
                     if (
-                        !(u(n) || ("node" === n.kind && r(n.node))) &&
+                        !(d(n) || ("node" === n.kind && s(n.node))) &&
                         ("node" === n.kind || "error" === n.kind || "terminal_error" === n.kind)
                     )
                         break;
@@ -286,17 +297,8 @@ n.d(
             }
             return !1;
         },
-        SY: function (e) {
-            let t;
-            for (let n of e) (null == t || n.touched > t.touched) && (t = n);
-            return t;
-        },
-        WQ: function (e) {
-            if ("running" === e.status && null != e.currentAction && "" !== e.currentAction) return e.currentAction;
-            if (null != e.labelText && "" !== e.labelText) return e.labelText;
-            let t = null != e.labelKey ? s[e.labelKey] : void 0;
-            return a.intl.string(t ?? l.default.t8skVB);
-        },
+        SY: o,
+        WQ: a,
         lt: function (e) {
             for (let t = e.length - 1; t >= 0; t--) {
                 let n = e[t];
@@ -309,6 +311,11 @@ n.d(
                     return n.items;
             }
             return null;
+        },
+        w: function (e) {
+            let t = c(e, !0),
+                n = o(t.steps);
+            return null != n ? a(n) : (t.tasks.find((e) => null != e.task.groupLabel)?.task.groupLabel ?? null);
         },
     },
 );

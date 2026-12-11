@@ -9,44 +9,30 @@
                 socket = null;
                 supportsPublishOptions = !1;
                 open(e) {
-                    let {
-                        url: t,
-                        ticket: s,
-                        templateId: o,
-                        builder: i = !1,
-                        onEvent: n,
-                        onPong: r,
-                        onClose: c,
-                        onError: h,
-                    } = e;
+                    let { url: t, ticket: s, builder: o = !1, onEvent: i, onPong: n, onClose: r, onError: c } = e;
                     this.close();
-                    let k = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
-                        d = new URLSearchParams({
-                            ticket: s,
-                            debug: "on_demand",
-                            ...(null != o ? { template: o } : {}),
-                            builder: i ? "1" : "0",
-                        }),
-                        a = new WebSocket(`${k}/agent/ws?${d}`);
-                    ((this.socket = a),
-                        a.addEventListener("message", (e) => {
+                    let h = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
+                        k = new URLSearchParams({ ticket: s, debug: "on_demand", builder: o ? "1" : "0" }),
+                        d = new WebSocket(`${h}/agent/ws?${k}`);
+                    ((this.socket = d),
+                        d.addEventListener("message", (e) => {
                             let t;
-                            if (this.socket === a) {
-                                if ("pong" === e.data) return void r?.();
+                            if (this.socket === d) {
+                                if ("pong" === e.data) return void n?.();
                                 try {
                                     t = JSON.parse(e.data);
                                 } catch (e) {
                                     console.error("[conjure] ws frame parse failed", e);
                                     return;
                                 }
-                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), n(t));
+                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), i(t));
                             }
                         }),
-                        a.addEventListener("error", (e) => {
-                            this.socket === a && h?.(e);
+                        d.addEventListener("error", (e) => {
+                            this.socket === d && c?.(e);
                         }),
-                        a.addEventListener("close", () => {
-                            this.socket === a && c?.();
+                        d.addEventListener("close", () => {
+                            this.socket === d && r?.();
                         }));
                 }
                 sendPublishScheduleMessage(e) {
@@ -61,11 +47,10 @@
                 }
                 sendUserMessage(e, t, s) {
                     let {
-                        templateId: o,
-                        remix: i,
-                        copy: n,
-                        clarificationAnswers: r,
-                        linkEmbeds: c,
+                        remix: o,
+                        copy: i,
+                        clarificationAnswers: n,
+                        linkEmbeds: r,
                     } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
                         throw Error("WebSocket not open");
@@ -75,11 +60,10 @@
                             content: e,
                             nonce: t,
                             attachment_ids: s,
-                            template_id: o,
-                            remix: i,
-                            copy: n,
-                            clarification_answers: r,
-                            link_embeds: c,
+                            remix: o,
+                            copy: i,
+                            clarification_answers: n,
+                            link_embeds: r,
                         }),
                     );
                 }
@@ -175,11 +159,6 @@
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
                         throw Error("WebSocket not open");
                     this.socket.send(JSON.stringify({ type: "set_overlay_background_blur", enabled: e }));
-                }
-                sendPrepareTemplate(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "prepare_template", template_id: e }));
                 }
                 sendModelSettings(e) {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)

@@ -328,11 +328,11 @@ var L = {
             .then((l) => l.CurpValidation),
     GOVT_VALIDATION_PROVISIONING: () =>
         Promise.all([d.e(1879), d.e(469840), d.e(534632)])
-            .then(d.bind(d, 323528))
+            .then(d.bind(d, 101147))
             .then((l) => l.GovernmentValidation),
     INE_VALIDATION: () =>
         Promise.all([d.e(1879), d.e(469840), d.e(534632)])
-            .then(d.bind(d, 323528))
+            .then(d.bind(d, 101147))
             .then((l) => l.GovernmentValidation),
     GEOLOCATION: () =>
         Promise.all([d.e(274385), d.e(242184)])

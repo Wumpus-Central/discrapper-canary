@@ -9,44 +9,52 @@ var n = l(477900),
     o = l(503698),
     u = l.n(o),
     x = l(834730),
-    h = l(289873),
-    j = l(43990),
+    j = l(289873),
+    h = l(43990),
     m = l(95362),
     f = l(315629),
     g = l(707554),
     v = l(534514),
     A = l(404778),
     p = l(65593),
-    y = l(775602),
-    b = l(381991),
+    b = l(775602),
+    y = l(381991),
     N = l(281635),
     C = l(661470),
-    k = l(233470),
-    E = l(260498),
-    G = l(313537),
-    P = l(615890),
+    k = l(233470);
+l(591138);
+var E = l(260498),
+    P = l(313537),
+    G = l(615890),
     S = l(186209),
     D = l(164845),
     I = l(683438),
     M = l(575662),
     R = l(218866),
     $ = l(602991),
-    F = l(685105),
+    F = l(364639),
     U = l(655819),
     _ = l(258576),
     w = l(146587),
     J = l(443884);
 function Y(e) {
-    (0, b.A)(e.id, "home");
+    (0, y.A)(e.id, "home");
 }
 function q(e) {
     let { title: t, projects: l, guildId: i } = e,
         [r, a] = s.useState(""),
-        [c, d] = s.useState(!1),
-        o = l.length > 5,
-        u = s.useMemo(() => (o ? (0, R.Z)(l, r) : l), [o, l, r]),
-        h = u.length > 5,
-        j = h && !c ? u.slice(0, 5) : u,
+        c = l.length > 5,
+        d = s.useMemo(() => (c ? (0, R.Z)(l, r) : l), [c, l, r]),
+        {
+            visibleProjects: o,
+            collapsible: u,
+            expanded: j,
+            setExpanded: h,
+        } = (function (e) {
+            let [t, l] = s.useState(!1),
+                n = e.length > 5;
+            return { visibleProjects: n && !t ? e.slice(0, 5) : e, collapsible: n, expanded: t, setExpanded: l };
+        })(d),
         m = s.useCallback((e) => (0, n.jsx)($.S, { project: e, guildId: i }), [i]),
         f = s.useCallback((e, t) => (0, $.V)(e, t, i), [i]);
     return 0 === l.length
@@ -57,7 +65,7 @@ function q(e) {
               children: (0, n.jsxs)("div", {
                   className: J.Nr,
                   children: [
-                      o
+                      c
                           ? (0, n.jsx)("div", {
                                 className: J.$P,
                                 children: (0, n.jsx)(I.I, {
@@ -70,9 +78,9 @@ function q(e) {
                                 }),
                             })
                           : null,
-                      u.length > 0
+                      d.length > 0
                           ? (0, n.jsx)(F.A, {
-                                projects: j,
+                                projects: o,
                                 onSelect: Y,
                                 renderProjectActions: m,
                                 onProjectContextMenu: f,
@@ -84,13 +92,13 @@ function q(e) {
                                 className: J.kc,
                                 children: w.intl.string(_.default.X37fkR),
                             }),
-                      h ? (0, n.jsx)(M.$, { expanded: c, onClick: () => d((e) => !e) }) : null,
+                      u ? (0, n.jsx)(M.$, { expanded: j, onClick: () => h((e) => !e) }) : null,
                   ],
               }),
           });
 }
 var z = l(917267),
-    L = l(452334),
+    L = l(11260),
     O = l(698638),
     T = l(606128),
     W = l(584723);
@@ -107,10 +115,10 @@ function X(e) {
                           color: "text-muted",
                           children: w.intl.string(_.default.DJAPMO),
                       })
-                    : (0, n.jsx)(h.y, {}),
+                    : (0, n.jsx)(j.y, {}),
             }),
             l
-                ? (0, n.jsx)(j.$, {
+                ? (0, n.jsx)(h.$, {
                       variant: "secondary",
                       size: "sm",
                       text: w.intl.string(_.default["WFJ/vb"]),
@@ -128,13 +136,13 @@ function B(e) {
             participating: a,
             shared: d,
             fetchState: o,
-        } = ((t = (0, P.U)(() => (0, G.cR)(l).filter((e) => E.Ay.isRailProject(e)), [l])),
+        } = ((t = (0, G.U)(() => (0, P.cR)(l).filter((e) => E.Ay.isRailProject(e)), [l])),
         {
             participating: t,
-            shared: (0, P.U)(() => (0, G.cR)(l).filter((e) => !E.Ay.isRailProject(e)), [l]),
+            shared: (0, G.U)(() => (0, P.cR)(l).filter((e) => !E.Ay.isRailProject(e)), [l]),
             fetchState: (0, i.bG)([E.Ay], () => E.Ay.getGuildProjectsFetchState(l), [l]),
         }),
-        h = a.length > 0 || d.length > 0,
+        j = a.length > 0 || d.length > 0,
         k = (0, N.A)(),
         I = s.useMemo(() => (0, z.H)().slice(0, 6), []),
         { canCreate: M, busy: R, promptBoxProps: $, importInput: F, addDroppedFiles: J, copyPrompt: Y } = (0, L.A)(l),
@@ -142,7 +150,7 @@ function B(e) {
         H = s.useCallback(
             (e) => {
                 (Y(e, { preventScroll: !0 }),
-                    B.current?.scrollTo({ top: 0, behavior: y.Ay.useReducedMotion ? "auto" : "smooth" }));
+                    B.current?.scrollTo({ top: 0, behavior: b.Ay.useReducedMotion ? "auto" : "smooth" }));
             },
             [Y],
         );
@@ -219,10 +227,10 @@ function B(e) {
                                                           children: w.intl.string(_.default["+aodaP"]),
                                                       }),
                                                       (0, n.jsx)("div", {
-                                                          children: (0, n.jsx)(j.$, {
+                                                          children: (0, n.jsx)(h.$, {
                                                               variant: "primary",
                                                               text: w.intl.string(_.default.q5uYqG),
-                                                              onClick: b.o,
+                                                              onClick: y.o,
                                                           }),
                                                       }),
                                                   ],
@@ -234,7 +242,7 @@ function B(e) {
                                                   children: (0, n.jsx)(C.x, { note: k }, k.id),
                                               })
                                             : null,
-                                        h
+                                        j
                                             ? (0, n.jsxs)(n.Fragment, {
                                                   children: [
                                                       (0, n.jsx)(
@@ -260,7 +268,7 @@ function B(e) {
                                             : "success" !== o
                                               ? (0, n.jsx)(X, { guildId: l, failed: "error" === o })
                                               : null,
-                                        h || "success" !== o ? (0, n.jsx)(A.c, { className: W.yF }) : null,
+                                        j || "success" !== o ? (0, n.jsx)(A.c, { className: W.yF }) : null,
                                         (0, n.jsx)(U.A, {
                                             title: w.intl.string(_.default.sJEboV),
                                             children: (0, n.jsx)(S.A, {
@@ -299,7 +307,7 @@ function Q(e) {
             (0, k.dm)(t, null);
         }, [t, x]),
         s.useEffect(() => {
-            null != x && (0, r.bG)({ pathname: (0, G.z$)(x), state: { conjureEntryPoint: "deep_link" } });
+            null != x && (0, r.bG)({ pathname: (0, P.z$)(x), state: { conjureEntryPoint: "deep_link" } });
         }, [x]),
         (0, n.jsx)(B, { guildId: t })
     );

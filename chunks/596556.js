@@ -282,24 +282,20 @@ function et(e, t) {
         ? $(e, "closed")
         : t.helloSeen
           ? ((t.reconnectPending = !0), $(e, "connecting"), t.backoff.fail(() => en(e)))
-          : ($(e, "closed"),
-            z(e, t, "Connection closed before the message was sent"),
-            (t.pendingModelSettings = null),
-            (t.pendingTemplatePrep = null));
+          : ($(e, "closed"), z(e, t, "Connection closed before the message was sent"), (t.pendingModelSettings = null));
 }
 function en(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
-        n = G.get(e);
-    if (null == n) {
-        var l;
-        let t = new I.u();
+    let t = G.get(e);
+    if (null == t) {
+        var n;
+        let l = new I.u();
         ((eE ??= setInterval(ey, 6e4)),
-            (n = {
+            (t = {
                 lastUsedAt: Date.now(),
-                ws: t,
+                ws: l,
                 backoff: new r.A(1e3, 3e4),
                 heartbeat: new P(
-                    () => t.sendPing(),
+                    () => l.sendPing(),
                     () => {
                         let t = G.get(e);
                         null != t && (t.ws.close(), et(e, t));
@@ -311,39 +307,36 @@ function en(e) {
                 pendingSends: [],
                 pendingEvents: [],
                 pendingModelSettings: null,
-                pendingTemplatePrep: null,
-                warmTemplateId: null,
                 debugOnDemand: !1,
                 endedTurnIds: new Set(),
                 accessRefusedUserId: null,
                 builderAnnounced: !1,
                 builderClosedSupported: !1,
             }),
-            G.set(e, n),
-            (0, M.Sm)(e, n.ws),
-            (l = er),
+            G.set(e, t),
+            (0, M.Sm)(e, t.ws),
+            (n = er),
             !x &&
                 ((x = !0),
-                (0, j.xl)() && H.A.powerMonitor.on("resume", l),
-                L.A.addOnlineCallback(l),
+                (0, j.xl)() && H.A.powerMonitor.on("resume", n),
+                L.A.addOnlineCallback(n),
                 "u" > typeof document &&
                     document.addEventListener("visibilitychange", () => {
-                        "visible" === document.visibilityState && l();
+                        "visible" === document.visibilityState && n();
                     })));
     }
-    let i = n;
-    ((i.warmTemplateId = t ?? i.warmTemplateId),
-        (i.pendingEvents = []),
-        (i.helloSeen = !1),
-        (i.builderAnnounced = em.has(e)),
+    let l = t;
+    ((l.pendingEvents = []),
+        (l.helloSeen = !1),
+        (l.builderAnnounced = em.has(e)),
         Y.delete(e),
-        (i.debugOnDemand = !1),
-        (i.builderClosedSupported = !1),
-        (i.runningTurnId = void 0),
-        i.endedTurnIds.clear(),
-        (i.disposed = !1),
-        (i.reconnectPending = !1),
-        i.heartbeat.stop(),
+        (l.debugOnDemand = !1),
+        (l.builderClosedSupported = !1),
+        (l.runningTurnId = void 0),
+        l.endedTurnIds.clear(),
+        (l.disposed = !1),
+        (l.reconnectPending = !1),
+        l.heartbeat.stop(),
         $(e, "connecting"),
         (async function (e, t) {
             (t.ws.close(), t.helloSeen && (0, D.$Y)(e));
@@ -354,7 +347,6 @@ function en(e) {
                 t.ws.open({
                     url: r,
                     ticket: n,
-                    templateId: t.warmTemplateId ?? void 0,
                     builder: t.builderAnnounced,
                     onEvent: (n) => {
                         (t.heartbeat.received(),
@@ -374,7 +366,6 @@ function en(e) {
                                         return;
                                     case "hello":
                                         ((n.helloSeen = !0),
-                                            (n.warmTemplateId = null),
                                             (n.debugOnDemand = !0 === r.debug_on_demand),
                                             (n.builderClosedSupported = !0 === r.builder_closed),
                                             n.backoff.succeed(),
@@ -406,18 +397,8 @@ function en(e) {
                                             } catch (e) {
                                                 console.error("[conjure] staged model settings send failed", e);
                                             }
-                                        let o = n.pendingTemplatePrep;
-                                        ((n.pendingTemplatePrep = null),
-                                            null != o &&
-                                                (function (e, t) {
-                                                    try {
-                                                        e.ws.sendPrepareTemplate(t);
-                                                    } catch (e) {
-                                                        console.error("[conjure] template prepare send failed", e);
-                                                    }
-                                                })(n, o));
-                                        let d = n.pendingSends;
-                                        for (let e of ((n.pendingSends = []), d)) {
+                                        let o = n.pendingSends;
+                                        for (let e of ((n.pendingSends = []), o)) {
                                             V(t, e);
                                             try {
                                                 n.ws.sendUserMessage(
@@ -425,7 +406,6 @@ function en(e) {
                                                     e.nonce,
                                                     e.attachments?.map((e) => e.id),
                                                     {
-                                                        templateId: e.templateId,
                                                         remix: e.remix,
                                                         copy: e.copy,
                                                         clarificationAnswers: e.clarificationAnswers,
@@ -515,7 +495,6 @@ function en(e) {
                     r && s.h.dispatch({ type: "CONJURE_PROJECT_ACCESS_REFUSED", projectId: e }),
                     z(e, t, l instanceof Error ? l.message : "ws open failed"),
                     (t.pendingModelSettings = null),
-                    (t.pendingTemplatePrep = null),
                     (0, R.Mz)(e, "Connection failed before your app finished adding or updating"),
                     (0, N.Fc)(e),
                     (0, O.yv)(e),
@@ -528,7 +507,7 @@ function en(e) {
                         message: l instanceof Error ? l.message : "ws open failed",
                     }));
             }
-        })(e, i));
+        })(e, l));
 }
 function er() {
     for (let [e, t] of Array.from(G.entries()))
@@ -579,51 +558,47 @@ function eo(e, t) {
     return e?.accessRefusedUserId != null && e.accessRefusedUserId === t;
 }
 function ed(e) {
-    let { templateId: t } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-        n = G.get(e);
-    if (null == n) return void en(e, t ?? null);
-    n.lastUsedAt = Date.now();
-    let r = B.get(e);
-    ("closed" !== r && "failed" !== r) || n.reconnectPending || eo(n, a.default.getCurrentUser()?.id) || en(e);
+    let t = G.get(e);
+    if (null == t) return void en(e);
+    t.lastUsedAt = Date.now();
+    let n = B.get(e);
+    ("closed" !== n && "failed" !== n) || t.reconnectPending || eo(t, a.default.getCurrentUser()?.id) || en(e);
 }
 function eu(e, t, n) {
     let {
-            templateId: r,
-            remix: l,
-            copy: s,
-            clarificationAnswers: a,
-            nonce: o,
+            remix: r,
+            copy: l,
+            clarificationAnswers: s,
+            nonce: a,
         } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-        d = t.trim(),
-        p = null != n && n.length > 0 ? n : void 0;
-    if ("" === d && null == p && !0 !== s) return !1;
-    let _ = (0, c.aN)(d),
-        h = {
-            content: d,
-            nonce: o ?? (0, i.m)(),
-            attachments: p,
-            templateId: r,
-            remix: l,
-            copy: s,
-            ...(null != a ? { clarificationAnswers: a } : {}),
-            ...(null != _ ? { linkEmbeds: _ } : {}),
+        o = t.trim(),
+        d = null != n && n.length > 0 ? n : void 0;
+    if ("" === o && null == d && !0 !== l) return !1;
+    let p = (0, c.aN)(o),
+        _ = {
+            content: o,
+            nonce: a ?? (0, i.m)(),
+            attachments: d,
+            remix: r,
+            copy: l,
+            ...(null != s ? { clarificationAnswers: s } : {}),
+            ...(null != p ? { linkEmbeds: p } : {}),
         },
-        f = G.get(e);
-    if (null != f && ("connecting" === B.get(e) || f.reconnectPending)) return (f.pendingSends.push(h), !0);
-    V(e, h);
+        h = G.get(e);
+    if (null != h && ("connecting" === B.get(e) || h.reconnectPending)) return (h.pendingSends.push(_), !0);
+    V(e, _);
     try {
-        if (null == f) throw Error("Not connected");
+        if (null == h) throw Error("Not connected");
         return (
-            f.ws.sendUserMessage(
-                h.content,
-                h.nonce,
-                h.attachments?.map((e) => e.id),
+            h.ws.sendUserMessage(
+                _.content,
+                _.nonce,
+                _.attachments?.map((e) => e.id),
                 {
-                    templateId: h.templateId,
-                    remix: h.remix,
-                    copy: h.copy,
-                    clarificationAnswers: h.clarificationAnswers,
-                    linkEmbeds: h.linkEmbeds,
+                    remix: _.remix,
+                    copy: _.copy,
+                    clarificationAnswers: _.clarificationAnswers,
+                    linkEmbeds: _.linkEmbeds,
                 },
             ),
             !0
@@ -631,7 +606,7 @@ function eu(e, t, n) {
     } catch (n) {
         console.error("[conjure] send failed", n);
         let t = n instanceof Error ? n.message : "send failed";
-        return (null == o && (0, u.Gu)(e, t), !1);
+        return (null == a && (0, u.Gu)(e, t), !1);
     }
 }
 function ec(e, t, n) {
