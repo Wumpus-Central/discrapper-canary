@@ -63,7 +63,7 @@ let g = [
         id: "formatted-text",
         name: "Formatted text",
         page: h({
-            text: "What was your **primary** reason for cancelling _today_? \uD83E\uDD14",
+            text: "What was your **primary** reason for cancelling _today_? \uD83E\uDD14\nPick the one that mattered most.",
             kind: {
                 oneofKind: "multiChoice",
                 multiChoice: {
@@ -229,7 +229,7 @@ let g = [
         id: "info",
         name: "Info text",
         page: h({
-            text: "Thanks for helping make Discord better. The next questions are about voice chat.",
+            text: "Thanks for helping make Discord better.\n\nThe next questions are about **voice chat**.",
             required: !1,
             kind: { oneofKind: "info", info: {} },
         }),

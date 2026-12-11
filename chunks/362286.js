@@ -232,7 +232,7 @@ function F(e) {
                 (0, T.mm)(e, (e) => {
                     "emoji" === e.type && "string" == typeof e.surrogate && (e.content = e.surrogate);
                 }),
-                (0, T.$)(e)),
+                (0, T.$)(e).replace(/\s*\n\s*/g, " ")),
             hideLabel: !0,
             selectionMode: "single",
             placeholder: p.intl.string(g.default["1vr4Lp"]),
@@ -349,6 +349,7 @@ function S(e) {
                 (0, i.jsx)(o.E, {
                     variant: "body-md/semibold",
                     color: "text-strong",
+                    className: U.mD,
                     children: (0, i.jsx)("span", { dir: "auto", children: t.text }),
                 }),
             (0, i.jsx)("div", {
@@ -591,6 +592,7 @@ function A(e) {
                 (0, i.jsx)(o.E, {
                     variant: "body-md/semibold",
                     color: "text-strong",
+                    className: U.mD,
                     children: (0, i.jsx)("span", { dir: "auto", children: t.text }),
                 }),
             (0, i.jsxs)("div", {
