@@ -148,8 +148,8 @@ function V(e) {
         iconPosition: m,
     });
 }
-var W = n(415534);
-function z(e) {
+var z = n(415534);
+function W(e) {
     let { legalese: t, termsUrl: n, className: l } = e,
         o = "" !== t,
         a = "" !== n;
@@ -157,8 +157,8 @@ function z(e) {
     let i = t;
     return (
         o && a
-            ? (i = g.intl.format(W.default.kAnw7l, { legalese: t, termsUrl: n }))
-            : a && (i = g.intl.format(W.default.BpyNeM, { termsUrl: n })),
+            ? (i = g.intl.format(z.default.kAnw7l, { legalese: t, termsUrl: n }))
+            : a && (i = g.intl.format(z.default.BpyNeM, { termsUrl: n })),
         (0, r.jsx)(C.E, { variant: "body-sm/normal", color: "text-subtle", className: l, children: i })
     );
 }
@@ -168,9 +168,9 @@ var F = n(85042),
     Y = n(802516),
     q = n(687966),
     Q = n(318254),
-    Z = n(34188),
-    J = n(597770),
-    X = n(104510),
+    X = n(34188),
+    Z = n(597770),
+    J = n(104510),
     ee = n(460905),
     et = n(797285),
     en = n(95635),
@@ -184,9 +184,9 @@ let ei = {
     [F.M8.XBOX]: Y.XboxNeutralIcon,
     [F.M8.GAME_CONTROLLER]: q.GameControllerIcon,
     [F.M8.ORBS]: Q.OrbsIcon,
-    [F.M8.SHOP]: Z.ShopIcon,
-    [F.M8.GIFT]: J.GiftIcon,
-    [F.M8.BOOST_GEM]: X.BoostGemIcon,
+    [F.M8.SHOP]: X.ShopIcon,
+    [F.M8.GIFT]: Z.GiftIcon,
+    [F.M8.BOOST_GEM]: J.BoostGemIcon,
     [F.M8.REACTION]: ee.ReactionIcon,
     [F.M8.STICKER]: et.StickerIcon,
     [F.M8.UPLOAD]: en.UploadIcon,
@@ -409,7 +409,7 @@ function eA(e) {
                             onClose: m,
                             getSecondsOpen: A,
                         }),
-                        (0, r.jsx)(z, { legalese: s.legalese, termsUrl: s.termsUrl, className: e_.G3 }),
+                        (0, r.jsx)(W, { legalese: s.legalese, termsUrl: s.termsUrl, className: e_.G3 }),
                     ],
                 }),
             ],
@@ -472,18 +472,18 @@ function ey(e) {
         } = e,
         { onClose: H, transitionState: K } = d,
         V = (0, S.GV)(),
-        W = f.length % 2 == 0,
-        z = (0, P.bG)([k.Ay], () => k.Ay.useReducedMotion),
+        z = f.length % 2 == 0,
+        W = (0, P.bG)([k.Ay], () => k.Ay.useReducedMotion),
         [F, $] = l.useState(Date.now()),
         [B, Y] = l.useState(0),
         [q, Q] = l.useState(0),
-        [Z, J] = l.useState(!1),
-        [X, ee] = l.useState(!0),
+        [X, Z] = l.useState(!1),
+        [J, ee] = l.useState(!0),
         et = l.useRef(F),
         en = l.useRef(B),
         er = l.useRef(q),
-        el = l.useRef(Z),
-        eo = l.useRef(X),
+        el = l.useRef(X),
+        eo = l.useRef(J),
         [ea, ei] = l.useState(ex),
         es = l.useRef(!1),
         { promotionKey: em } = null != s ? s : {};
@@ -556,8 +556,8 @@ function ey(e) {
             [ea],
         ),
         l.useEffect(() => {
-            ((et.current = F), (en.current = B), (er.current = q), (el.current = Z), (eo.current = X));
-        }, [F, B, q, Z, X]),
+            ((et.current = F), (en.current = B), (er.current = q), (el.current = X), (eo.current = J));
+        }, [F, B, q, X, J]),
         l.useEffect(
             () => () => {
                 if ("video" === u.type || "embed" === u.type) {
@@ -622,7 +622,7 @@ function ey(e) {
                                     case "video":
                                         return (0, r.jsx)(U.A, {
                                             className: y()(eg.Ki, m),
-                                            autoPlay: !z,
+                                            autoPlay: !W,
                                             loop: !0,
                                             muted: !0,
                                             controls: !0,
@@ -634,17 +634,17 @@ function ey(e) {
                                                     change_log_id: x,
                                                 }),
                                                     $(Date.now()),
-                                                    J(!0),
+                                                    Z(!0),
                                                     ee(e.currentTarget.muted));
                                             },
                                             onEnded: (e) => {
-                                                (ep(), ee(e.currentTarget.muted), J(!1));
+                                                (ep(), ee(e.currentTarget.muted), Z(!1));
                                             },
                                             onVolumeChange: (e) => {
                                                 (ep(), ee(e.currentTarget.muted));
                                             },
                                             onPause: (e) => {
-                                                (ep(), ee(e.currentTarget.muted), J(!1));
+                                                (ep(), ee(e.currentTarget.muted), Z(!1));
                                             },
                                             disablePictureInPicture: !0,
                                             children: ea?.map((e) => {
@@ -715,7 +715,7 @@ function ey(e) {
                                 (0, r.jsx)("div", {
                                     className: eg.IS,
                                     children: f.map((e, t) =>
-                                        (0, r.jsx)(eb, { ...e, wideStyle: W }, `${e.header}_${t}`),
+                                        (0, r.jsx)(eb, { ...e, wideStyle: z }, `${e.header}_${t}`),
                                     ),
                                 }),
                         ],
@@ -844,7 +844,7 @@ function eC(e) {
                                                               children: s.body,
                                                           })
                                                         : null,
-                                                    (0, r.jsx)(z, {
+                                                    (0, r.jsx)(W, {
                                                         legalese: s.legalese,
                                                         termsUrl: s.termsUrl,
                                                         className: eD.Ck,
@@ -1053,7 +1053,8 @@ function eR(e) {
                                         b === _.dz.OPEN_SOCIAL_LAYER_STOREFRONT ||
                                         b === _.dz.OPEN_SHOP ||
                                         b === _.dz.OPEN_BADGE_DIRECTORY ||
-                                        b === _.dz.OPEN_EDIT_PROFILE) &&
+                                        b === _.dz.OPEN_EDIT_PROFILE ||
+                                        b === _.dz.OPEN_SETTINGS_PHOENIX) &&
                                         (await (0, A.qr)(a.M.PREMIUM_MARKETING_MOMENT_DESKTOP_ANNOUNCEMENT_MODAL, l, {
                                             dismissAction: I.i.TAKE_ACTION,
                                         }));

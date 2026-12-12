@@ -21,6 +21,7 @@ var i,
         (i[(i.OPEN_GIFT_MODAL = 10)] = "OPEN_GIFT_MODAL"),
         (i[(i.OPEN_BADGE_DIRECTORY = 11)] = "OPEN_BADGE_DIRECTORY"),
         (i[(i.OPEN_EDIT_PROFILE = 12)] = "OPEN_EDIT_PROFILE"),
+        (i[(i.OPEN_SETTINGS_PHOENIX = 13)] = "OPEN_SETTINGS_PHOENIX"),
         i),
     _ =
         (((r = {})[(r.UNSPECIFIED = 0)] = "UNSPECIFIED"),

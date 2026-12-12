@@ -444,6 +444,7 @@ let j = "playground-announcement-modal",
                     { label: "Open Social Layer Storefront", value: p.dz.OPEN_SOCIAL_LAYER_STOREFRONT },
                     { label: "Open Badge Inventory", value: p.dz.OPEN_BADGE_DIRECTORY },
                     { label: "Open Profile Settings", value: p.dz.OPEN_EDIT_PROFILE },
+                    { label: "Open Phoenix Settings", value: p.dz.OPEN_SETTINGS_PHOENIX },
                 ],
             },
             giftModalDestination: {
@@ -464,8 +465,8 @@ let j = "playground-announcement-modal",
         },
     };
 var z = n(520361),
-    w = n(822571),
-    H = n(662367);
+    H = n(822571),
+    w = n(662367);
 let Y = "playground-billing-settings-banner",
     $ = {
         name: "Nitro Settings Banner",
@@ -478,7 +479,7 @@ let Y = "playground-billing-settings-banner",
                 a = o?.properties.billingSettingsBanner ?? null,
                 r = R.useField("selected"),
                 i = M(),
-                u = w.A.createFromServer(
+                u = H.A.createFromServer(
                     F(
                         Y,
                         s.oW.BILLING_SETTINGS_BANNER,
@@ -521,7 +522,7 @@ let Y = "playground-billing-settings-banner",
                         }),
                     ),
                 );
-            return (0, d.jsx)("div", { className: W.MT, children: (0, d.jsx)(H.I, { component: u, endDate: i }) });
+            return (0, d.jsx)("div", { className: W.MT, children: (0, d.jsx)(w.I, { component: u, endDate: i }) });
         },
         ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.BILLING_SETTINGS_BANNER }),
         useDefaultOverrides: () => {
@@ -573,6 +574,7 @@ let Y = "playground-billing-settings-banner",
                     { label: "Open Social Layer Storefront", value: p.dz.OPEN_SOCIAL_LAYER_STOREFRONT },
                     { label: "Open Badge Inventory", value: p.dz.OPEN_BADGE_DIRECTORY },
                     { label: "Open Profile Settings", value: p.dz.OPEN_EDIT_PROFILE },
+                    { label: "Open Phoenix Settings", value: p.dz.OPEN_SETTINGS_PHOENIX },
                 ],
             },
             giftModalDestination: {
@@ -765,6 +767,7 @@ let eP = {
                 { label: "Open Social Layer Storefront", value: p.dz.OPEN_SOCIAL_LAYER_STOREFRONT },
                 { label: "Open Badge Inventory", value: p.dz.OPEN_BADGE_DIRECTORY },
                 { label: "Open Profile Settings", value: p.dz.OPEN_EDIT_PROFILE },
+                { label: "Open Phoenix Settings", value: p.dz.OPEN_SETTINGS_PHOENIX },
             ],
         },
         giftModalDestination: {
@@ -854,8 +857,8 @@ var ek = n(964661),
     eV = n(612324),
     eK = n(403581),
     ez = n(214947),
-    ew = n(34188),
-    eH = n(577473),
+    eH = n(34188),
+    ew = n(577473),
     eY = n(564785),
     e$ = n(765671),
     eq = n(573999);
@@ -909,8 +912,8 @@ function eJ(e) {
         children: [
             (0, d.jsx)(eZ, { icon: ez.FriendsIcon, label: "Friends" }),
             null != r ? r(i) : i,
-            (0, d.jsx)(eZ, { icon: ew.ShopIcon, label: "Shop" }),
-            (0, d.jsx)(eZ, { icon: eH.QuestsIcon, label: "Quests" }),
+            (0, d.jsx)(eZ, { icon: eH.ShopIcon, label: "Shop" }),
+            (0, d.jsx)(eZ, { icon: ew.QuestsIcon, label: "Quests" }),
         ],
     });
 }
@@ -1020,6 +1023,7 @@ let e2 = "playground-premium-tab-popover",
                     { label: "Open Social Layer Storefront", value: p.dz.OPEN_SOCIAL_LAYER_STOREFRONT },
                     { label: "Open Badge Inventory", value: p.dz.OPEN_BADGE_DIRECTORY },
                     { label: "Open Profile Settings", value: p.dz.OPEN_EDIT_PROFILE },
+                    { label: "Open Phoenix Settings", value: p.dz.OPEN_SETTINGS_PHOENIX },
                 ],
             },
             giftModalDestination: {
