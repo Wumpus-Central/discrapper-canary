@@ -128,6 +128,7 @@ let r = (0, n(945810).mj)({
         i.M.ORB_WALLET_ORBS_ARCADE_CTA_CARD_MOBILE,
         i.M.BUILD_A_BEAR_RELAUNCH_COACHMARK,
         i.M.DEFAULT_NITRO_SOUNDS_CAROUSEL_PREVIEW,
+        i.M.CLIPS_PROFILE_WIDGET_NUX_BADGE,
     ]);
 function s(e) {
     return (
@@ -439,6 +440,8 @@ let l = {
     923: { is_server_arbitrated: !1 },
     924: { is_server_arbitrated: !1 },
     925: { is_server_arbitrated: !0 },
+    926: { is_server_arbitrated: !1 },
+    927: { is_server_arbitrated: !1 },
 };
 function o(e) {
     return l[e]?.is_server_arbitrated === !0;
