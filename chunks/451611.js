@@ -9,7 +9,7 @@ var l = n(477900),
     c = n(174768),
     d = n(309010),
     f = n(253400),
-    h = n(719641),
+    h = n(170971),
     g = n(442325),
     m = n(716099),
     p = n(858760),
@@ -660,9 +660,9 @@ function e7(e) {
         y = (0, i.bG)([c.A], () => c.A.getProps().results),
         x = (0, i.bG)([g.A], () => g.A.getFrequentlyOpenedChannelIds()),
         C = (0, i.yK)([g.A], () =>
-            g.A.getRecentlyClosed().map((e) => {
-                let { channelId: t } = e;
-                return t;
+            g.A.getRecentlyClosed().flatMap((e) => {
+                let { location: t } = e;
+                return "channel" === t.kind ? [t.channelId] : [];
             }),
         ),
         A = (0, i.yK)([g.A], () => g.A.getTabs().flatMap((e) => ("channel" === e.kind ? [e.channelId] : []))),

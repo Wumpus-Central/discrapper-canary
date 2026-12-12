@@ -41,7 +41,7 @@ function U(e) {
         ? (L.add(e.id), !1)
         : (L.delete(e.id),
           !("channel" !== e.kind || (0, h.jq)(e.channelId)) &&
-              ((t = e.channelId), P.track(t), M(), (y = y.filter((e) => e.channelId !== t)), !0));
+              ((t = e.channelId), P.track(t), M(), G({ kind: "channel", channelId: t, guildId: null }), !0));
 }
 function w(e) {
     return (t) => {
@@ -52,24 +52,27 @@ function w(e) {
     };
 }
 function G(e) {
-    if ((L.delete(e.id), "channel" !== e.kind)) return;
-    let { channelId: t, guildId: n } = e;
-    y = [{ channelId: t, guildId: n, closedAt: Date.now() }, ...y.filter((e) => e.channelId !== t)].slice(0, 10);
+    y = y.filter((t) => !(0, E.Pp)(t.location, e));
 }
-function x(e) {
+function x(e, t) {
+    L.delete(e.id);
+    let n = X(e);
+    (G(n), (y = [{ location: n, index: t }, ...y].slice(0, 10)));
+}
+function k(e) {
     null != g && (e.has(g.tabId) || e.has(g.openerId)) && (g = null);
 }
-function k() {
+function F() {
     (null != m && g?.tabId === m && L.has(m)) || (g = null);
 }
-function F(e) {
+function B(e) {
     p = p.map((t) => {
         if (t.id !== m) return t;
         let n = [...t.entries.slice(0, t.index + 1), e].slice(-50);
-        return V(t, e, n, n.length - 1);
+        return H(t, e, n, n.length - 1);
     });
 }
-function B(e) {
+function V(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m,
         n = null != t ? (p.find((e) => e.id === t) ?? p.find((e) => e.id === m)) : void 0,
         i = null != n ? n.entries.slice(Math.max(0, n.index - 10), n.index + 1).map((e) => ({ ...e })) : [],
@@ -77,65 +80,65 @@ function B(e) {
         a = null != r && (0, E.Pp)(r, e) ? i : [...i, e].slice(-11);
     return { id: String(T++), ...e, pinned: !1, entries: a, index: a.length - 1 };
 }
-function V(e, t, n, i) {
+function H(e, t, n, i) {
     return { id: e.id, pinned: !0 === e.pinned, ...t, entries: n, index: i };
 }
-function H(e) {
-    p = X(p.map((t) => (t.id === e ? { ...t, pinned: !1 } : t)));
-}
 function j(e) {
-    let t = B(e);
+    p = q(p.map((t) => (t.id === e ? { ...t, pinned: !1 } : t)));
+}
+function W(e) {
+    let t = V(e);
     ((p = [t]), (m = t.id));
 }
-function W() {
+function Y() {
     let e = (0, E.rv)(window.location);
     if (null != e) return e;
     let t = c.Ay.getCurrentlySelectedChannelId();
     return null == t || (0, h.jq)(t) ? null : { kind: "channel", channelId: t, guildId: u.A.getGuildId() ?? null };
 }
-function Y(e) {
+function K(e) {
     return `tab:${e}:`;
 }
-function K(e) {
-    let t = [...e].map(Y);
+function $(e) {
+    let t = [...e].map(K);
     for (let e of D.keys()) t.some((t) => e.startsWith(t)) && D.delete(e);
 }
-function $(e, t) {
+function z(e, t) {
     let n = p.findIndex((t) => t.id === e);
     return -1 === n ? [] : p.filter((e, i) => !e.pinned && i !== n && ("all" === t || i > n));
 }
-function z(e) {
+function X(e) {
     return "route" === e.kind
         ? { kind: "route", routePath: e.routePath, routeLabel: e.routeLabel }
         : { kind: "channel", channelId: e.channelId, guildId: e.guildId };
 }
-function X(e) {
+function q(e) {
     return [...e.filter((e) => e.pinned), ...e.filter((e) => !e.pinned)];
 }
-function q(e) {
+function Q(e) {
     if (!R || ((S = null), (N = null), null == e)) return !1;
-    if (0 === p.length) return j(e);
+    if (0 === p.length) return W(e);
     let t = p.find((e) => e.id === m);
     if (null == t || (0, E.Pp)(t, e)) return !1;
-    let n = Q(t, e);
-    if (null != n) return Z(n);
-    if ((k(), t.pinned)) {
+    let n = Z(t, e);
+    if (null != n) return J(n);
+    if ((F(), t.pinned)) {
         let t = p.find((t) => (0, E.Pp)(t, e));
         if (null != t) {
             ((N = t.id), (m = t.id));
             return;
         }
         if (p.length >= I() && null != m) {
-            ((S = m), H(m), F(e));
+            ((S = m), j(m), B(e));
             return;
         }
-        let n = B(e);
+        let n = V(e);
         ((p = [...p, n]), null != m && (g = { tabId: n.id, openerId: m, survivesSwitchToOpener: !0 }), (m = n.id));
         return;
     }
-    F(e);
+    B(e);
 }
-function Q(e, t) {
+function Z(e, t) {
     if ("POP" !== (0, l.JK)().action || (0, E.Pp)(e, t)) return null;
     for (let n of [-1, 1]) {
         let i = e.entries[e.index + n];
@@ -143,42 +146,42 @@ function Q(e, t) {
     }
     return null;
 }
-function Z(e) {
+function J(e) {
     let t = p.find((e) => e.id === m);
     if (!R || null == t) return !1;
     let n = t.index + e,
         i = t.entries[n];
     if (null == i) return !1;
-    (k(), (p = p.map((e) => (e.id === m ? V(e, i, e.entries, n) : e))));
+    (F(), (p = p.map((e) => (e.id === m ? H(e, i, e.entries, n) : e))));
 }
-function J() {
+function ee() {
     let e;
     if (!O) {
         O = !0;
-        let e = et();
+        let e = en();
         return (
             (function () {
                 if (performance.getEntriesByType("navigation")[0]?.type === "reload" && p.some((e) => e.id === m))
-                    return !1 !== q(W());
+                    return !1 !== Q(Y());
                 if (window.location.pathname === f.BVt.APP && p.length > 1 && p.some((e) => e.id === m)) return !1;
-                let e = W() ?? (0, E.rv)({ pathname: d.A.defaultRoute });
+                let e = Y() ?? (0, E.rv)({ pathname: d.A.defaultRoute });
                 if (null == e) return !1;
                 let t = p.at(-1);
                 if (null == t || (t.pinned && p.length < I())) {
-                    let t = B(e, null);
+                    let t = V(e, null);
                     return ((p = [...p, t]), (m = t.id), !0);
                 }
-                return ((m = t.id), t.pinned && H(t.id), (0, E.Pp)(t, e) || F(e), !0);
+                return ((m = t.id), t.pinned && j(t.id), (0, E.Pp)(t, e) || B(e), !0);
             })() || e
         );
     }
-    return 0 === p.length ? null != (e = W()) && (j(e), !0) : et();
+    return 0 === p.length ? null != (e = Y()) && (W(e), !0) : en();
 }
-function ee(e) {
+function et(e) {
     let t = (0, A.Z6)(e);
-    return t !== R && ((R = t) && C && J(), !0);
+    return t !== R && ((R = t) && C && ee(), !0);
 }
-function et() {
+function en() {
     let e = p.length - I();
     if (e <= 0) return !1;
     let t = new Set(
@@ -187,35 +190,35 @@ function et() {
             .slice(-e)
             .map((e) => e.id),
     );
-    return ((p = p.filter((e) => !t.has(e.id))), x(t), !0);
+    return ((p = p.filter((e) => !t.has(e.id))), k(t), !0);
 }
-function en(e) {
+function ei(e) {
     let { channel: t } = e;
     if (!R) return !1;
     let n = (e) => "channel" === e.kind && e.channelId === t.id && e.id !== m;
     if (!p.some(n)) return !1;
     let i = new Set(p.filter(n).map((e) => e.id));
-    (x(i), K(i), (p = p.filter((e) => !n(e))));
+    (k(i), $(i), (p = p.filter((e) => !n(e))));
 }
-let ei = {},
-    er = null;
-function ea() {
+let er = {},
+    ea = null;
+function es() {
     let e = {};
     for (let [t, { totalUses: n, recentUses: i }] of Object.entries(P.usageHistory))
         e[t] = { totalUses: n, recentUses: i };
     return { tabs: p, activeTabId: m, openedChannels: e };
 }
-function es(e) {
-    (null != er && (ei = { ...ei, [er]: ea() }), (er = e));
-    let t = null != e ? ei[e] : null;
-    ((p = X(
+function el(e) {
+    (null != ea && (er = { ...er, [ea]: es() }), (ea = e));
+    let t = null != e ? er[e] : null;
+    ((p = q(
         (t?.tabs ?? []).map((e) =>
             (function (e) {
                 if (!Array.isArray(e.entries) || e.entries.length <= 50) return e;
                 let t = Math.min(Math.max(e.index, 0), e.entries.length - 1),
                     n = Math.min(t, e.entries.length - 50);
                 return { ...e, entries: e.entries.slice(n, n + 50), index: t - n };
-            })(V(e, z(e), e.entries, e.index)),
+            })(H(e, X(e), e.entries, e.index)),
         ),
     )),
         (m = t?.activeTabId ?? null),
@@ -247,12 +250,12 @@ function es(e) {
         M(),
         (O = !1));
 }
-function el(e) {
-    if (!(e in ei)) return !1;
-    let { [e]: t, ...n } = ei;
-    return ((ei = n), !0);
+function eo(e) {
+    if (!(e in er)) return !1;
+    let { [e]: t, ...n } = er;
+    return ((er = n), !0);
 }
-class eo extends i.Ay.PersistedStore {
+class ed extends i.Ay.PersistedStore {
     static displayName = "ChannelTabsStore";
     static persistKey = "ChannelTabsStore";
     static migrations = [
@@ -264,14 +267,14 @@ class eo extends i.Ay.PersistedStore {
     ];
     initialize(e) {
         (this.waitFor(s.A, o.default, d.A, c.Ay, u.A, _.default),
-            this.syncWith([s.A], () => ee("ChannelTabsStore.syncWith")),
-            (ei = e ?? {}),
-            (er = null),
-            es(o.default.getId()),
-            ee("ChannelTabsStore.initialize"));
+            this.syncWith([s.A], () => et("ChannelTabsStore.syncWith")),
+            (er = e ?? {}),
+            (ea = null),
+            el(o.default.getId()),
+            et("ChannelTabsStore.initialize"));
     }
     getState() {
-        return null == er ? ei : { ...ei, [er]: ea() };
+        return null == ea ? er : { ...er, [ea]: es() };
     }
     getTabs() {
         return p;
@@ -289,13 +292,13 @@ class eo extends i.Ay.PersistedStore {
         return p.find((e) => e.id === N) ?? null;
     }
     getOtherTabsToClose(e, t) {
-        return $(e, t);
+        return z(e, t);
     }
     getCloseOtherTabsCount(e) {
-        return $(e, "all").length;
+        return z(e, "all").length;
     }
     getCloseTabsToRightCount(e) {
-        return $(e, "right").length;
+        return z(e, "right").length;
     }
     getRecentlyClosed() {
         return y;
@@ -328,18 +331,20 @@ class eo extends i.Ay.PersistedStore {
     }
     getScrollPositionKey(e, t) {
         let n = R ? this.getActiveTab() : null,
-            i = null != n ? `${Y(n.id)}${n.index}:${e}` : `page:${e}`;
+            i = null != n ? `${K(n.id)}${n.index}:${e}` : `page:${e}`;
         return `${i}:${t}`;
     }
     getSavedScrollPosition(e) {
         return D.get(e);
     }
 }
-let ed = new eo(r.h, {
+let ec = new ed(r.h, {
     CHANNEL_TABS_OPEN: function (e) {
         if (!R || p.length >= I()) return !1;
-        let t = B(z(e.location), void 0 === e.sourceTabId ? m : e.sourceTabId);
-        ((p = [...p, t]),
+        let t = V(X(e.location), void 0 === e.sourceTabId ? m : e.sourceTabId),
+            n = Math.max(p.filter((e) => e.pinned).length, Math.min(e.index ?? p.length, p.length));
+        ((p = [...p.slice(0, n), t, ...p.slice(n)]),
+            G(t),
             null == m
                 ? (m = t.id)
                 : !0 !== e.background && ((g = { tabId: t.id, openerId: m, survivesSwitchToOpener: !1 }), (m = t.id)),
@@ -360,17 +365,22 @@ let ed = new eo(r.h, {
             (i = g?.tabId === n ? g.openerId : g?.openerId === n ? g.tabId : null),
             (r = [...p.slice(t + 1), ...p.slice(0, t).reverse()]).find((e) => e.id === i) ?? r[0]).id),
             (p = p.filter((e) => e.id !== a)),
-            x(new Set([a])),
-            K(new Set([a])),
-            G(l));
+            k(new Set([a])),
+            $(new Set([a])),
+            x(l, s));
     },
     CHANNEL_TABS_CLOSE_OTHERS: function (e) {
         let { tabId: t, mode: n } = e;
         if (!R) return !1;
-        let i = $(t, n);
+        let i = z(t, n);
         if (0 === i.length) return !1;
-        let r = new Set(i.map((e) => e.id));
-        (null != m && r.has(m) && (m = t), (p = p.filter((e) => !r.has(e.id))), x(r), K(r), i.reverse().forEach(G));
+        let r = new Set(i.map((e) => e.id)),
+            a = new Map(p.map((e, t) => [e.id, t]));
+        (null != m && r.has(m) && (m = t),
+            (p = p.filter((e) => !r.has(e.id))),
+            k(r),
+            $(r),
+            i.reverse().forEach((e) => x(e, a.get(e.id) ?? p.length)));
     },
     CHANNEL_TABS_SET_ACTIVE: function (e) {
         let { tabId: t } = e;
@@ -407,8 +417,8 @@ let ed = new eo(r.h, {
         let { key: t, scrollTop: n } = e;
         return (D.delete(t), D.set(t, n), D.size > 200 && D.delete(D.keys().next().value), !1);
     },
-    CHANNEL_TABS_BACK: w(() => Z(-1)),
-    CHANNEL_TABS_FORWARD: w(() => Z(1)),
+    CHANNEL_TABS_BACK: w(() => J(-1)),
+    CHANNEL_TABS_FORWARD: w(() => J(1)),
     CHANNEL_TABS_NAVIGATE_ROUTE: w(function (e) {
         var t;
         let n,
@@ -418,9 +428,9 @@ let ed = new eo(r.h, {
         ((S = null), (N = null));
         let l = { kind: "route", routePath: r, routeLabel: a },
             o = p.find((e) => e.id === m);
-        if (null == o || "route" !== o.kind) return q(l);
-        let d = Q(o, l);
-        if (null != d) return Z(d);
+        if (null == o || "route" !== o.kind) return Q(l);
+        let d = Z(o, l);
+        if (null != d) return J(d);
         if (
             !(
                 s ||
@@ -431,33 +441,33 @@ let ed = new eo(r.h, {
                     "other" !== n.page && n.page === i.page && n.guildId === i.guildId))
             )
         )
-            return q(l);
+            return Q(l);
         if ((0, E.Pp)(o, l)) return !1;
         if (s) {
             let e = o.entries.map((e, t) => (t === o.index ? l : e));
-            p = p.map((t) => (t.id === m ? V(t, l, e, o.index) : t));
-        } else (k(), F(l));
+            p = p.map((t) => (t.id === m ? H(t, l, e, o.index) : t));
+        } else (F(), B(l));
     }),
     CHANNEL_SELECT: w(function (e) {
         let { channelId: t, guildId: n } = e;
-        return q(null == t || (0, h.jq)(t) ? null : { kind: "channel", channelId: t, guildId: n ?? null });
+        return Q(null == t || (0, h.jq)(t) ? null : { kind: "channel", channelId: t, guildId: n ?? null });
     }),
-    CHANNEL_DELETE: en,
+    CHANNEL_DELETE: ei,
     CONNECTION_OPEN: function () {
         C = !0;
         let e = o.default.getId(),
-            t = e !== er;
-        return (t && es(e), !!ee("ChannelTabsStore.handleConnectionOpen") || (R && J()) || t);
+            t = e !== ea;
+        return (t && el(e), !!et("ChannelTabsStore.handleConnectionOpen") || (R && ee()) || t);
     },
-    THREAD_DELETE: en,
+    THREAD_DELETE: ei,
     LOGOUT: function (e) {
         let { isSwitchingAccount: t } = e,
-            n = er;
-        (es(null), !0 !== t && null != n && el(n));
+            n = ea;
+        (el(null), !0 !== t && null != n && eo(n));
     },
     MULTI_ACCOUNT_REMOVE_ACCOUNT: (e) => {
         let { userId: t } = e;
-        return el(t);
+        return eo(t);
     },
 });
-n.d(t, {}, { A: ed });
+n.d(t, {}, { A: ec });

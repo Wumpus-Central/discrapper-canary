@@ -94,12 +94,12 @@ function O(e, t) {
 function R(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null;
     if (null == p.A.getActiveTab()) return (N(e.location), null);
-    let i = p.A.getTabs().length;
+    let i = p.A.getTabs();
     r.h.dispatch(e);
-    let a = p.A.getTabs();
-    if (a.length <= i) return null;
-    let s = a[a.length - 1];
-    return (O(s, { method: t, isNewTab: !0, focused: p.A.getActiveTabId() === s.id, newTabPickerSelection: n }), s);
+    let a = p.A.getTabs().find((e) => !i.includes(e));
+    return null == a
+        ? null
+        : (O(a, { method: t, isNewTab: !0, focused: p.A.getActiveTabId() === a.id, newTabPickerSelection: n }), a);
 }
 var y = (((i = {}).Passthrough = "passthrough"), (i.Noop = "noop"), (i.Navigated = "navigated"), i);
 function L(e, t) {
@@ -162,6 +162,16 @@ n.d(
                 S(e, t);
         },
         FP: O,
+        G1: function () {
+            let e = p.A.getRecentlyClosed()[0];
+            null == e ||
+                (null !=
+                    R(
+                        { type: "CHANNEL_TABS_OPEN", location: e.location, index: e.index, sourceTabId: null },
+                        "reopen_closed_tab",
+                    ) &&
+                    N(e.location));
+        },
         KV: function (e, t, n) {
             if (!(0, m.Z6)("switchToOpenChannelTab")) return !1;
             let i = p.A.getActiveTab();
