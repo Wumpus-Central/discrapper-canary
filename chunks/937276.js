@@ -5754,7 +5754,7 @@ class dE extends r.PureComponent {
                       text: Y.intl.string(Y.t.bUvv1f),
                       disabled: !0,
                   });
-        return null != t ? (0, s.jsxs)(rW.A, { children: [n, t] }) : n;
+        return null != t ? (0, s.jsxs)(rW.A, { wrap: rW.A.Wrap.WRAP, className: dA.pF, children: [n, t] }) : n;
     };
     renderTagline = () =>
         this.isClientUpdateRequired
@@ -5849,11 +5849,14 @@ class dv extends r.Component {
     }
     renderActions(e) {
         let { libraryApplication: t, giftBackRecipient: n } = this.props,
-            i = null == n ? this.renderExpiration(e) : null;
+            i = null != n,
+            l = i ? null : this.renderExpiration(e);
         return (0, s.jsxs)(rW.A, {
             justify: rW.A.Justify.BETWEEN,
             children: [
                 (0, s.jsxs)(rW.A, {
+                    wrap: i ? rW.A.Wrap.WRAP : rW.A.Wrap.NO_WRAP,
+                    className: i ? dA.pF : void 0,
                     children: [
                         this.renderButton(e),
                         this.renderGiftBackButton(this.isGiftBackPrimary(e)),
@@ -5869,7 +5872,7 @@ class dv extends r.Component {
                     direction: rW.A.Direction.VERTICAL,
                     children: [
                         e.hasMultipleCopies ? (0, s.jsx)("div", { children: this.renderGiftCodeCopiesLeft(e) }) : null,
-                        null != i ? (0, s.jsx)("div", { children: i }) : null,
+                        null != l ? (0, s.jsx)("div", { children: l }) : null,
                     ],
                 }),
             ],
@@ -6015,9 +6018,9 @@ class dv extends r.Component {
         if (null == e) return null;
         let l = null != e.giftStyle && !(0, rv.bF)(n),
             r = null != i,
-            a = r && t <= 660,
-            o = (0, s.jsx)(dg, {
-                className: a ? dA.al : void 0,
+            a = t > 660,
+            d = (0, s.jsx)(dg, {
+                className: o()({ [dA.al]: r && !a, [dA.yA]: r && a }),
                 skuId: e.skuId,
                 onEmbedClick: this.handleEmbedClick,
                 analyticsSection: es.JJy.GIFT_CODE_EMBED,
@@ -6027,7 +6030,7 @@ class dv extends r.Component {
                 renderCustomMedia: l ? () => this.renderCustomGiftBox(e) : void 0,
                 width: t,
             });
-        return r ? (0, s.jsx)("div", { className: dA.$F, children: o }) : o;
+        return r ? (0, s.jsx)("div", { className: dA.$F, children: d }) : d;
     }
     render() {
         let { giftCode: e, resolved: t, resolveErrorCode: n, width: i, isSelfGift: l } = this.props;
