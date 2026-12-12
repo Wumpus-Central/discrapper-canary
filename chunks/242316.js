@@ -7,5 +7,4 @@ e.exports = {
     $$: "headerTitleContainer_xTpzSX",
     rr: "configurationsContainer_xTpzSX",
     UW: "warningContainer_xTpzSX",
-    QW: "warningIcon_xTpzSX",
 };

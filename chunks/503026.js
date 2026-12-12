@@ -19027,7 +19027,7 @@ function xA(e) {
             (0, A.jsxs)("div", {
                 className: xN.QR,
                 children: [
-                    null != m ? (0, A.jsx)(eB.w, { type: "warning", message: m, role: "none" }) : null,
+                    null != m ? (0, A.jsx)(eB.w, { type: "info", message: m, role: "none" }) : null,
                     h.map((e) =>
                         (0, A.jsx)(
                             eB.w,
@@ -19170,7 +19170,7 @@ function x_(e) {
             t = null;
         (b.length < 10 &&
             (t = (0, A.jsx)(D.$, {
-                disabled: a,
+                disabled: a || N,
                 onClick: _,
                 text: eb.intl.string(eb.t["OSvW5+"]),
                 icon: t7.CirclePlusIcon,
@@ -19298,22 +19298,13 @@ function x_(e) {
                     }),
                 }),
                 N
-                    ? (0, A.jsxs)("div", {
+                    ? (0, A.jsx)("div", {
                           className: xI.UW,
-                          children: [
-                              (0, A.jsx)(lp.CircleErrorIcon, {
-                                  size: "custom",
-                                  width: 20,
-                                  height: 20,
-                                  color: "currentColor",
-                                  className: xI.QW,
-                              }),
-                              (0, A.jsx)(L.E, {
-                                  variant: "body-sm/normal",
-                                  color: "text-default",
-                                  children: eb.intl.string(eb.t["2aFeef"]),
-                              }),
-                          ],
+                          children: (0, A.jsx)(eB.w, {
+                              type: "warning",
+                              message: eb.intl.string(eb.t["2aFeef"]),
+                              role: "none",
+                          }),
                       })
                     : null,
                 v,
