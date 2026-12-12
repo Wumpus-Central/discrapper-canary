@@ -102,7 +102,7 @@ class O extends Error {
             (this.source = e),
             (this.key = O.getKeyFor(this.classification)),
             (this.shouldReport = this.getShouldReport()),
-            (this.cause = t instanceof Error ? t : void 0),
+            (this.cause = n.error instanceof Error ? n.error : void 0),
             (this.name = `${_[e.site]}Error[${this.key}]`));
     }
     static report(e, t, n) {
@@ -117,6 +117,7 @@ class O extends Error {
         );
     }
     static classify(e) {
+        if (e instanceof r.Ay && e.cause instanceof Error) return O.classify(e.cause);
         if (e instanceof r.Ay) return { shape: "billing_error", error: e };
         if ((0, l.Lt)(e)) return { shape: "stripe_error", error: e };
         if (e instanceof i.oh) return { shape: "http_error", error: e };
