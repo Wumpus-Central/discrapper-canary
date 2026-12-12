@@ -12301,10 +12301,12 @@ function dH(e) {
                 children: (0, a.jsxs)("div", {
                     className: dz.mf,
                     children: [
-                        (0, a.jsxs)(p.E, {
+                        (0, a.jsx)(p.E, {
                             variant: "body-md/semibold",
                             color: "text-default",
-                            children: [dK((0, dB.a7)(t.cost_usd)), " Mana"],
+                            children: es.intl.formatToPlainString(ei.default.gMuw5d, {
+                                mp: dK((0, dB.a7)(t.cost_usd)),
+                            }),
                         }),
                         (0, a.jsxs)(p.E, {
                             variant: "body-xs/normal",

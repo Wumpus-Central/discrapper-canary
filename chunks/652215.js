@@ -1749,6 +1749,7 @@ let ny = Object.freeze({
         CONJURE_PROJECT: (e) => `/conjure/projects/${e}`,
         CONJURE_PROJECT_UNPUBLISH: (e) => `/conjure/projects/${e}/unpublish`,
         CONJURE_PROJECT_LIMIT: "/conjure/project-limit",
+        CONJURE_MODEL_SETTINGS: "/conjure/model-settings",
         CONJURE_PROJECT_WS_TICKET: (e) => `/conjure/projects/${e}/ws-ticket`,
         CONJURE_PROJECT_REMIX_TICKET: (e) => `/conjure/projects/${e}/remix-ticket`,
         CONJURE_PROJECT_PREVIEW_DM: (e) => `/conjure/projects/${e}/preview-dm`,

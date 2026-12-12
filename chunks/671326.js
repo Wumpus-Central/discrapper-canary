@@ -3,67 +3,70 @@ var n = r(477900),
     l = r(582128),
     a = r(503698),
     s = r.n(a),
-    i = r(866665),
-    o = r(939249),
-    d = r(481901),
-    c = r(115723),
-    u = r(683438),
-    m = r(834730),
-    h = r(218866),
-    f = r(763175),
-    g = r(51620),
-    v = r(366010),
-    x = r(38021),
-    p = r(381991),
-    j = r(602991),
-    b = r(784673),
-    y = r(655819),
-    N = r(322303),
-    w = r(258576),
-    A = r(146587),
-    S = r(443884);
-function C(e) {
-    (0, p.A)(e.id, "home");
-}
-function I(e) {
-    return A.intl.string(e ? w.default.K9LBt7 : w.default.RnfkKs);
-}
+    i = r(855986),
+    o = r(866665),
+    d = r(939249),
+    c = r(481901),
+    u = r(115723),
+    m = r(683438),
+    f = r(834730),
+    h = r(71393),
+    g = r(218866),
+    v = r(631631),
+    x = r(763175),
+    p = r(51620),
+    j = r(366010),
+    b = r(38021),
+    y = r(381991),
+    A = r(602991),
+    w = r(784673),
+    N = r(655819),
+    S = r(322303),
+    C = r(258576),
+    I = r(146587),
+    P = r(443884);
 function k(e) {
-    let { expanded: t, onClick: r, buttonRef: l } = e,
-        a = t ? f.ArrowLargeUpIcon : g.ArrowLargeDownIcon;
-    return (0, n.jsxs)(o.D, {
-        innerRef: l,
-        className: S.Ps,
-        "aria-expanded": t,
-        onClick: r,
-        children: [
-            (0, n.jsx)("span", {
-                className: S.O3,
-                children: (0, n.jsx)(a, { size: "refresh_sm", color: "currentColor" }),
-            }),
-            (0, n.jsx)(m.E, { variant: "body-sm/medium", color: "text-default", children: I(t) }),
-        ],
-    });
-}
-function P(e) {
-    let { expanded: t, onClick: r, buttonRef: l } = e,
-        a = t ? f.ArrowLargeUpIcon : g.ArrowLargeDownIcon,
-        i = (0, v.q)((0, x.wR)().theme);
-    return (0, n.jsxs)(o.D, {
-        innerRef: l,
-        className: s()(S.lX, { [S._k]: i }),
-        "aria-expanded": t,
-        onClick: r,
-        children: [
-            (0, n.jsx)("span", {
-                className: S.Mu,
-                children: (0, n.jsx)(a, { size: "refresh_sm", color: "currentColor" }),
-            }),
-            (0, n.jsx)(m.E, { variant: "body-sm/medium", color: "none", children: I(t) }),
-        ],
-    });
+    (0, y.A)(e.id, "home");
 }
 function R(e) {
+    return I.intl.string(e ? C.default.K9LBt7 : C.default.RnfkKs);
+}
+function E(e) {
+    let { expanded: t, onClick: r, buttonRef: l } = e,
+        a = t ? x.ArrowLargeUpIcon : p.ArrowLargeDownIcon;
+    return (0, n.jsxs)(d.D, {
+        innerRef: l,
+        className: P.Ps,
+        "aria-expanded": t,
+        onClick: r,
+        children: [
+            (0, n.jsx)("span", {
+                className: P.O3,
+                children: (0, n.jsx)(a, { size: "refresh_sm", color: "currentColor" }),
+            }),
+            (0, n.jsx)(f.E, { variant: "body-sm/medium", color: "text-default", children: R(t) }),
+        ],
+    });
+}
+function O(e) {
+    let { expanded: t, onClick: r, buttonRef: l } = e,
+        a = t ? x.ArrowLargeUpIcon : p.ArrowLargeDownIcon,
+        i = (0, j.q)((0, b.wR)().theme);
+    return (0, n.jsxs)(d.D, {
+        innerRef: l,
+        className: s()(P.lX, { [P._k]: i }),
+        "aria-expanded": t,
+        onClick: r,
+        children: [
+            (0, n.jsx)("span", {
+                className: P.Mu,
+                children: (0, n.jsx)(a, { size: "refresh_sm", color: "currentColor" }),
+            }),
+            (0, n.jsx)(f.E, { variant: "body-sm/medium", color: "none", children: R(t) }),
+        ],
+    });
+}
+function L(e) {
     let {
             title: t,
             count: r,
@@ -74,16 +77,16 @@ function R(e) {
             collapsible: c = !0,
             hideOwner: u = !1,
         } = e,
-        [m, h] = l.useState(!1),
-        f = l.useRef(null),
+        [m, f] = l.useState(!1),
+        h = l.useRef(null),
         g = l.useRef(null),
         v = l.useRef(null),
-        x = l.useCallback((e) => (0, n.jsx)(j.S, { project: e, guildId: i }), [i]),
-        p = l.useCallback((e, t) => (0, j.V)(e, t, i), [i]),
-        w = "grid" === o ? 2 * d : 5,
-        A = c && a.length > w,
-        I = A && !m,
-        R = I ? a.slice(0, w) : a;
+        x = l.useCallback((e) => (0, n.jsx)(A.S, { project: e, guildId: i }), [i]),
+        p = l.useCallback((e, t) => (0, A.V)(e, t, i), [i]),
+        j = "grid" === o ? 2 * d : 5,
+        b = c && a.length > j,
+        y = b && !m,
+        C = y ? a.slice(0, j) : a;
     if (
         (l.useLayoutEffect(() => {
             let e = v.current;
@@ -91,82 +94,81 @@ function R(e) {
                 "toggle" === e
                     ? g.current?.focus()
                     : "firstRevealed" === e &&
-                      f.current?.children[w]?.querySelector('[role="button"], button')?.focus());
-        }, [m, w]),
+                      h.current?.children[j]?.querySelector('[role="button"], button')?.focus());
+        }, [m, j]),
         0 === a.length)
     )
         return null;
-    let E = () => {
-            ((v.current = m ? "toggle" : "firstRevealed"), h((e) => !e));
+    let I = () => {
+            ((v.current = m ? "toggle" : "firstRevealed"), f((e) => !e));
         },
-        O = (0, N.o)(d);
-    return (0, n.jsx)(y.A, {
+        R = (0, S.o)(d);
+    return (0, n.jsx)(N.A, {
         title: t,
         count: r,
         children: (0, n.jsxs)("div", {
-            className: s()(S.rf, { [S.rd]: "list" === o }),
+            className: s()(P.rf, { [P.rd]: "list" === o }),
             children: [
-                (0, n.jsx)(b.A, {
-                    listRef: f,
+                (0, n.jsx)(w.A, {
+                    listRef: h,
                     view: o,
-                    className: "grid" === o ? O : void 0,
-                    projects: R,
-                    onSelect: C,
+                    className: "grid" === o ? R : void 0,
+                    projects: C,
+                    onSelect: k,
                     renderProjectActions: x,
                     onProjectContextMenu: p,
                     hideOwner: u,
                     wide: !0,
                 }),
-                A
-                    ? I && "grid" === o
+                b
+                    ? y && "grid" === o
                         ? (0, n.jsxs)("div", {
-                              className: S.se,
+                              className: P.se,
                               children: [
                                   (0, n.jsx)("div", {
-                                      className: S.Gj,
+                                      className: P.Gj,
                                       "aria-hidden": !0,
-                                      children: (0, n.jsx)(b.A, {
+                                      children: (0, n.jsx)(w.A, {
                                           view: "grid",
-                                          className: O,
-                                          projects: a.slice(w, w + d),
+                                          className: R,
+                                          projects: a.slice(j, j + d),
                                           hideOwner: u,
                                       }),
                                   }),
                                   (0, n.jsx)("div", {
-                                      className: S.WA,
-                                      children: (0, n.jsx)(k, { expanded: !1, onClick: E, buttonRef: g }),
+                                      className: P.WA,
+                                      children: (0, n.jsx)(E, { expanded: !1, onClick: I, buttonRef: g }),
                                   }),
                               ],
                           })
                         : "list" === o
-                          ? (0, n.jsx)(P, { expanded: m, onClick: E, buttonRef: g })
+                          ? (0, n.jsx)(O, { expanded: m, onClick: I, buttonRef: g })
                           : (0, n.jsx)("div", {
-                                className: S.B2,
-                                children: (0, n.jsx)(k, { expanded: m, onClick: E, buttonRef: g }),
+                                className: P.B2,
+                                children: (0, n.jsx)(E, { expanded: m, onClick: I, buttonRef: g }),
                             })
                     : null,
             ],
         }),
     });
 }
-var E = r(855986),
-    O = r(506774),
-    D = r(287809);
-let H = "conjureHomeProjectViews",
-    L = "grid";
-function _(e, t) {
-    if (null == e) return L;
-    let r = O.w.get(H)?.[e]?.[t ?? "@me"];
-    return "list" === r || "grid" === r ? r : L;
+var _ = r(506774),
+    G = r(287809);
+let T = "conjureHomeProjectViews",
+    D = "grid";
+function M(e, t) {
+    if (null == e) return D;
+    let r = _.w.get(T)?.[e]?.[t ?? "@me"];
+    return "list" === r || "grid" === r ? r : D;
 }
-var M = r(879330);
-function T(e) {
+var U = r(879330);
+function H(e) {
     let { icon: t, label: r, pressed: l, onClick: a } = e;
-    return (0, n.jsx)(i.m, {
+    return (0, n.jsx)(o.m, {
         text: r,
         ariaHidden: !0,
-        children: (0, n.jsx)(o.D, {
-            className: s()(M.CU, { [M.wQ]: l }),
+        children: (0, n.jsx)(d.D, {
+            className: s()(U.CU, { [U.wQ]: l }),
             "aria-label": r,
             "aria-pressed": l,
             onClick: a,
@@ -174,38 +176,38 @@ function T(e) {
         }),
     });
 }
-function z(e) {
+function F(e) {
     let { view: t, onChange: r } = e;
     return (0, n.jsxs)("div", {
-        className: M.MH,
+        className: U.MH,
         role: "group",
-        "aria-label": A.intl.string(w.default.nKIWDQ),
+        "aria-label": I.intl.string(C.default.nKIWDQ),
         children: [
-            (0, n.jsx)(T, {
-                icon: d.GridSquareIcon,
-                label: A.intl.string(w.default.jHWBqa),
+            (0, n.jsx)(H, {
+                icon: c.GridSquareIcon,
+                label: I.intl.string(C.default.jHWBqa),
                 pressed: "grid" === t,
                 onClick: () => r("grid"),
             }),
-            (0, n.jsx)(T, {
-                icon: c.ListViewIcon,
-                label: A.intl.string(w.default.iGLR7p),
+            (0, n.jsx)(H, {
+                icon: u.ListViewIcon,
+                label: I.intl.string(C.default.iGLR7p),
                 pressed: "list" === t,
                 onClick: () => r("list"),
             }),
         ],
     });
 }
-let F = [];
+let z = [];
 function q(e) {
-    let { guildId: t, participating: r, shared: a = F, columns: i, hideOwner: o = !1, className: d } = e,
-        [c, f] = l.useState(""),
-        [g, v] = (function (e) {
-            let t = (0, E.bG)([D.default], () => D.default.getCurrentUser()?.id),
-                [r, n] = l.useState(() => _(t, e)),
+    let { guildId: t, participating: r, shared: a = z, columns: o, hideOwner: d = !1, className: c } = e,
+        [u, x] = l.useState(""),
+        [p, j] = (function (e) {
+            let t = (0, i.bG)([G.default], () => G.default.getCurrentUser()?.id),
+                [r, n] = l.useState(() => M(t, e)),
                 [a, s] = l.useState({ userId: t, guildId: e });
             return (
-                (a.userId !== t || a.guildId !== e) && (s({ userId: t, guildId: e }), n(_(t, e))),
+                (a.userId !== t || a.guildId !== e) && (s({ userId: t, guildId: e }), n(M(t, e))),
                 [
                     r,
                     l.useCallback(
@@ -213,79 +215,80 @@ function q(e) {
                             let l;
                             (n(r),
                                 null != t &&
-                                    ((l = O.w.get(H) ?? {}), O.w.set(H, { ...l, [t]: { ...l[t], [e ?? "@me"]: r } })));
+                                    ((l = _.w.get(T) ?? {}), _.w.set(T, { ...l, [t]: { ...l[t], [e ?? "@me"]: r } })));
                         },
                         [t, e],
                     ),
                 ]
             );
         })(t),
-        x = "" !== c.trim(),
-        p = l.useMemo(() => (x ? (0, h.Z)([...r, ...a], c) : []), [x, r, a, c]);
+        b = (0, i.bG)([h.A], () => (null != t ? h.A.getGuild(t)?.name : void 0), [t]),
+        y = "" !== u.trim(),
+        A = l.useMemo(() => (y ? (0, g.Z)([...r, ...a], u) : []), [y, r, a, u]);
     return (0, n.jsxs)("div", {
-        className: s()(M.dt, d, { [M.Dq]: "list" === g }),
+        className: s()(U.dt, c, { [U.Dq]: "list" === p }),
         children: [
             (0, n.jsxs)("div", {
-                className: M.KE,
+                className: U.KE,
                 children: [
                     (0, n.jsx)("div", {
-                        className: M.$P,
-                        children: (0, n.jsx)(u.I, {
-                            query: c,
-                            onChange: f,
-                            onClear: () => f(""),
+                        className: U.$P,
+                        children: (0, n.jsx)(m.I, {
+                            query: u,
+                            onChange: x,
+                            onClear: () => x(""),
                             size: "md",
-                            placeholder: A.intl.string(w.default["2y8sUh"]),
-                            "aria-label": A.intl.string(w.default["3o+t2r"]),
+                            placeholder: I.intl.string(C.default["2y8sUh"]),
+                            "aria-label": I.intl.string(C.default["3o+t2r"]),
                         }),
                     }),
-                    (0, n.jsx)(z, { view: g, onChange: v }),
+                    (0, n.jsx)(F, { view: p, onChange: j }),
                 ],
             }),
             (0, n.jsx)("div", {
-                className: M.V0,
-                children: x
-                    ? p.length > 0
-                        ? (0, n.jsx)(R, {
-                              title: A.intl.string(w.default.wzcPrM),
-                              count: p.length,
-                              projects: p,
+                className: U.V0,
+                children: y
+                    ? A.length > 0
+                        ? (0, n.jsx)(L, {
+                              title: I.intl.string(C.default.wzcPrM),
+                              count: A.length,
+                              projects: A,
                               guildId: t,
-                              view: g,
-                              columns: i,
+                              view: p,
+                              columns: o,
                               collapsible: !1,
-                              hideOwner: o,
+                              hideOwner: d,
                           })
-                        : (0, n.jsx)(m.E, {
+                        : (0, n.jsx)(f.E, {
                               variant: "body-sm/normal",
                               color: "text-subtle",
-                              className: M.kc,
-                              children: A.intl.string(w.default.X37fkR),
+                              className: U.kc,
+                              children: I.intl.string(C.default.X37fkR),
                           })
                     : (0, n.jsxs)(n.Fragment, {
                           children: [
-                              (0, n.jsx)(R, {
-                                  title: A.intl.string(w.default.edgGBJ),
+                              (0, n.jsx)(L, {
+                                  title: (0, v.x)(t, b),
                                   count: r.length,
                                   projects: r,
                                   guildId: t,
-                                  view: g,
-                                  columns: i,
-                                  hideOwner: o,
+                                  view: p,
+                                  columns: o,
+                                  hideOwner: d,
                               }),
                               r.length > 0 && a.length > 0
                                   ? (0, n.jsx)("div", {
-                                        className: s()(M.yF, { [M.EC]: "list" === g }),
+                                        className: s()(U.yF, { [U.EC]: "list" === p }),
                                         "aria-hidden": !0,
                                     })
                                   : null,
-                              (0, n.jsx)(R, {
-                                  title: A.intl.string(w.default["0A2hXa"]),
+                              (0, n.jsx)(L, {
+                                  title: I.intl.string(C.default["0A2hXa"]),
                                   count: a.length,
                                   projects: a,
                                   guildId: t,
-                                  view: g,
-                                  columns: i,
+                                  view: p,
+                                  columns: o,
                               }),
                           ],
                       }),

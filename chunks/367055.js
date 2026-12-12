@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 694214, Version Hash: 889a6d5ce8a6363731322fba4f836f034b9617bb`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 694229, Version Hash: 3ba78a92928e3c3de317377313f9c07689b7b583`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "694214";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "694229";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3328,7 +3328,7 @@ let ry = (0, rn.Fe)({
                 n.e(167867),
                 n.e(864905),
                 n.e(911518),
-                n.e(535361),
+                n.e(379786),
                 n.e(765643),
                 n.e(334893),
             ]).then(n.bind(n, 179056)),
@@ -17145,7 +17145,7 @@ let pC = "isHideDevBanner",
                     className: t_()(pN.Wz, pN.mr),
                     children: [
                         (0, D.jsx)(pS, { className: pN.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "694214" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "694229" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -21058,10 +21058,10 @@ let Sy = (0, t$.Fe)({
                 n.e(948312),
                 n.e(875363),
                 n.e(12613),
-                n.e(535361),
+                n.e(379786),
                 n.e(526274),
-            ]).then(n.bind(n, 303274)),
-        webpackId: 303274,
+            ]).then(n.bind(n, 706093)),
+        webpackId: 706093,
         name: "ConjureScreen",
         renderLoader: SR,
     }),
