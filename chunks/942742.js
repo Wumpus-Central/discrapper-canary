@@ -1,21 +1,23 @@
-a.d(t, { A: () => et });
+a.d(t, { A: () => er });
 var l = a(477900),
     i = a(582128),
     n = a(503698),
     r = a.n(n),
     s = a(540185),
-    c = a(173936),
-    d = a(245604),
-    o = a(805251),
-    u = a(939249),
-    A = a(834730),
-    p = a(793574),
-    m = a(688810),
-    f = a(660298),
-    g = a(587895),
-    E = a(429913),
-    I = a(403362);
-let L = {
+    c = a(554146),
+    d = a(173936),
+    o = a(245604),
+    u = a(805251),
+    A = a(939249),
+    p = a(834730),
+    m = a(793574),
+    f = a(688810),
+    g = a(660298),
+    E = a(587895),
+    I = a(429913),
+    L = a(263775),
+    N = a(403362);
+let _ = {
     LEAGUE_OF_LEGENDS: "1402418696126992445",
     VALORANT: "700136079562375258",
     PEAK: "1384276457596911676",
@@ -27,75 +29,75 @@ let L = {
     BATTLEFIELD_6: "1402692356343599254",
     SILKSONG: "1413176957381771337",
 };
-Object.values(L);
-var N = a(229231),
-    x = a(146587),
-    _ = a(636107);
-let h = {
+Object.values(_);
+var x = a(229231),
+    h = a(146587),
+    v = a(636107);
+let y = {
     [s.x.FAVORITE_GAMES]: {
-        placeholder: () => ({ variant: "details", applicationId: L.LEAGUE_OF_LEGENDS }),
-        getAriaLabel: () => x.intl.string(x.t.xJtdIm),
+        placeholder: () => ({ variant: "details", applicationId: _.LEAGUE_OF_LEGENDS }),
+        getAriaLabel: () => h.intl.string(h.t.xJtdIm),
     },
     [s.x.CURRENT_GAMES]: {
-        placeholder: () => ({ variant: "details", applicationId: L.VALORANT }),
-        getAriaLabel: () => x.intl.string(x.t.Ae8tRi),
+        placeholder: () => ({ variant: "details", applicationId: _.VALORANT }),
+        getAriaLabel: () => h.intl.string(h.t.Ae8tRi),
     },
     [s.x.PLAYED_GAMES]: {
-        placeholder: () => ({ variant: "grid", applicationIds: [L.PEAK, L.BATTLEFIELD_6, L.REPO, L.BALDURS_GATE_3] }),
-        getAriaLabel: () => x.intl.string(x.t["pBR+4j"]),
+        placeholder: () => ({ variant: "grid", applicationIds: [_.PEAK, _.BATTLEFIELD_6, _.REPO, _.BALDURS_GATE_3] }),
+        getAriaLabel: () => h.intl.string(h.t["pBR+4j"]),
     },
     [s.x.WANT_TO_PLAY_GAMES]: {
         placeholder: () => ({
             variant: "grid",
-            applicationIds: [L.MARVEL_RIVALS, L.WORLD_OF_WARCRAFT, L.RUST, L.SILKSONG],
+            applicationIds: [_.MARVEL_RIVALS, _.WORLD_OF_WARCRAFT, _.RUST, _.SILKSONG],
         }),
-        getAriaLabel: () => x.intl.string(x.t.NtoBi1),
+        getAriaLabel: () => h.intl.string(h.t.NtoBi1),
     },
     [s.x.APPLICATION]: {
         placeholder: (e) => ({ variant: "application-widget", applicationId: e.applicationId }),
         getAriaLabel: (e) =>
-            x.intl.formatToPlainString(x.t.KfGahB, {
-                applicationName: g.A.getApplication(e.applicationId)?.name ?? "",
+            h.intl.formatToPlainString(h.t.KfGahB, {
+                applicationName: E.A.getApplication(e.applicationId)?.name ?? "",
             }),
     },
     [s.x.CLIPS_GALLERY]: {
         placeholder: () => ({ variant: "clips-gallery" }),
-        getAriaLabel: () => x.intl.string(_.default["7AVpta"]),
+        getAriaLabel: () => h.intl.string(v.default["7AVpta"]),
     },
 };
-function b(e) {
-    return h[e.type].placeholder(e);
+function R(e) {
+    return y[e.type].placeholder(e);
 }
-var v = a(735321);
-let R = (0, a(945810).mj)({
+var b = a(735321);
+let P = (0, a(945810).mj)({
     name: "2026-11-game-stats-widget-skip-connect-modal",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-var y = a(384377),
-    P = a(492280),
-    T = a(886100),
+var T = a(384377),
+    C = a(492280),
+    G = a(886100),
     j = a(598748),
-    C = a(855986),
-    G = a(141628),
-    S = a(531913),
-    D = a(287809),
-    O = a(183555),
-    w = a(378145);
-function k(e) {
-    let t = (0, C.bG)([D.default], () => D.default.getCurrentUser());
-    return null == t ? null : (0, l.jsx)(U, { ...e, userId: t.id });
+    S = a(855986),
+    D = a(141628),
+    O = a(531913),
+    w = a(287809),
+    k = a(183555),
+    U = a(378145);
+function W(e) {
+    let t = (0, S.bG)([w.default], () => w.default.getCurrentUser());
+    return null == t ? null : (0, l.jsx)(F, { ...e, userId: t.id });
 }
-function U(e) {
+function F(e) {
     let { applicationId: t, size: a = "default", userId: i } = e,
-        n = (0, S.A)(i, t),
+        n = (0, O.A)(i, t),
         r = n.surfaceConfigs[j.m.ADD_WIDGET_PREVIEW];
     return null == r
         ? null
         : (0, l.jsx)("div", {
-              className: w.kL,
-              children: (0, l.jsx)(T.kH, {
+              className: U.kL,
+              children: (0, l.jsx)(G.kH, {
                   ...n,
                   surface: j.m.ADD_WIDGET_PREVIEW,
                   surfaceConfig: r,
@@ -103,13 +105,13 @@ function U(e) {
               }),
           });
 }
-function W(e) {
+function B(e) {
     let { applicationId: t, size: a = "default" } = e,
-        { trackUserProfileAction: n } = (0, O.NJ)(),
-        r = (0, E.h)(t),
-        { hasAlreadyLinked: s, canStartAuthorization: c, startAuthorization: d, fetched: o } = (0, f.RD)(r),
-        { analyticsLocations: u } = (0, m.Ay)(p.A.USER_PROFILE_APPLICATION_WIDGET),
-        g = i.useCallback(() => {
+        { trackUserProfileAction: n } = (0, k.NJ)(),
+        r = (0, I.h)(t),
+        { hasAlreadyLinked: s, canStartAuthorization: c, startAuthorization: d, fetched: o } = (0, g.RD)(r),
+        { analyticsLocations: u } = (0, f.Ay)(m.A.USER_PROFILE_APPLICATION_WIDGET),
+        A = i.useCallback(() => {
             c &&
                 (n({ action: "PRESS_APPLICATION_WIDGET_PLACEHOLDER_CONNECT", applicationId: t }),
                 d({ analyticsLocations: u }));
@@ -117,184 +119,191 @@ function W(e) {
     return "default" !== a || null == r
         ? null
         : (0, l.jsxs)("div", {
-              className: w.qr,
+              className: U.qr,
               children: [
-                  (0, l.jsx)(G.ExperimentalGameControllerLinkIcon, { size: "xs" }),
-                  (0, l.jsx)(A.E, {
+                  (0, l.jsx)(D.ExperimentalGameControllerLinkIcon, { size: "xs" }),
+                  (0, l.jsx)(p.E, {
                       variant: "body-sm/medium",
                       color: "text-subtle",
                       children: o
                           ? s
-                              ? x.intl.format(x.t.wiyuG9, { applicationName: r.name })
+                              ? h.intl.format(h.t.wiyuG9, { applicationName: r.name })
                               : c
-                                ? x.intl.format(x.t.RNWFOQ, { onConnect: g })
-                                : x.intl.string(x.t["9TX4UT"])
-                          : (0, l.jsx)("div", { className: w.bg }),
+                                ? h.intl.format(h.t.RNWFOQ, { onConnect: A })
+                                : h.intl.string(h.t["9TX4UT"])
+                          : (0, l.jsx)("div", { className: U.bg }),
                   }),
               ],
           });
 }
-var F = a(176781),
-    B = a(734066),
-    V = a(419490),
-    M = a(311043),
-    K = a(202163),
-    z = a(780964),
-    H = a(766075),
-    q = a(288366),
-    Q = a(307897);
-function X(e) {
+var M = a(176781),
+    V = a(734066),
+    K = a(419490),
+    z = a(311043),
+    H = a(202163),
+    q = a(780964),
+    Q = a(766075),
+    X = a(288366),
+    Y = a(307897);
+function J(e) {
     let { className: t, gridClassName: a } = e,
-        i = (0, C.bG)([V.Ay, M.A], () => {
+        i = (0, S.bG)([K.Ay, z.A], () => {
             let e = -1 / 0,
                 t = null,
-                { showPovClipsInGallery: a } = V.Ay.getSettings();
-            for (let l of Object.values(V.Ay.getClips())) {
+                { showPovClipsInGallery: a } = K.Ay.getSettings();
+            for (let l of Object.values(K.Ay.getClips())) {
                 if ("" === l.thumbnail || l.createdAt <= e) continue;
-                let i = null != l.applicationId ? (M.A.getGame(l.applicationId) ?? null) : null;
-                (0, q.A)(l, i, a) && ((e = l.createdAt), (t = l.thumbnail));
+                let i = null != l.applicationId ? (z.A.getGame(l.applicationId) ?? null) : null;
+                (0, X.A)(l, i, a) && ((e = l.createdAt), (t = l.thumbnail));
             }
             return t;
         }),
-        { gameRecord: n } = (0, K.Ay)(null == i ? L.VALORANT : void 0),
+        { gameRecord: n } = (0, H.Ay)(null == i ? _.VALORANT : void 0),
         s = i ?? n?.getScreenshotURL(2, 1280) ?? null;
     return (0, l.jsxs)("div", {
-        className: r()(Q.kL, t),
+        className: r()(Y.kL, t),
         "aria-hidden": !0,
         children: [
-            (0, l.jsx)("div", { className: Q.St, children: (0, l.jsx)(P.E, { gridClassName: a }) }),
+            (0, l.jsx)("div", { className: Y.St, children: (0, l.jsx)(C.E, { gridClassName: a }) }),
             (0, l.jsx)("div", {
-                className: Q.nZ,
+                className: Y.nZ,
                 children: (0, l.jsx)("div", {
-                    className: Q.$Q,
+                    className: Y.$Q,
                     style: null != s ? { backgroundImage: `url(${JSON.stringify(s)})` } : void 0,
                 }),
             }),
         ],
     });
 }
-function Y() {
-    (0, H.openUserSettings)(z.X.CLIPS_PANEL, { stackingBehavior: "stack" });
+function $() {
+    (0, Q.openUserSettings)(q.X.CLIPS_PANEL, { stackingBehavior: "stack" });
 }
-function J(e) {
+function Z(e) {
     let { size: t } = e,
-        a = (0, B.sw)(),
-        i = (0, C.bG)([V.Ay], () => V.Ay.getState().clipsSettings.clipsEnabled);
+        a = (0, V.sw)(),
+        i = (0, S.bG)([K.Ay], () => K.Ay.getState().clipsSettings.clipsEnabled);
     return "default" !== t || !a || i
         ? null
         : (0, l.jsxs)("div", {
-              className: w.qr,
+              className: U.qr,
               children: [
-                  (0, l.jsx)(F.ClipsIcon, { size: "xs", color: "currentColor", className: Q.Dq }),
-                  (0, l.jsx)(A.E, {
+                  (0, l.jsx)(M.ClipsIcon, { size: "xs", color: "currentColor", className: Y.Dq }),
+                  (0, l.jsx)(p.E, {
                       variant: "body-sm/medium",
                       color: "text-subtle",
-                      children: x.intl.format(_.default.iw6BvM, { onTurnOnClips: Y }),
+                      children: h.intl.format(v.default.iw6BvM, { onTurnOnClips: $ }),
                   }),
               ],
           });
 }
-var $ = a(518477),
-    Z = a(866680);
-let ee = { [s.x.APPLICATION]: { icon: (e) => g.A.getApplication(e.applicationId)?.getIconURL(16) } };
-function et(e) {
+var ee = a(518477),
+    et = a(49999),
+    ea = a(866680);
+let el = [c.M.CLIPS_PROFILE_WIDGET_NUX_BADGE],
+    ei = [],
+    en = { [s.x.APPLICATION]: { icon: (e) => E.A.getApplication(e.applicationId)?.getIconURL(16) } };
+function er(e) {
     let {
             widget: t,
             onAddWidget: a,
             listItemProps: n,
-            size: g = "default",
-            compact: L = !1,
+            size: c = "default",
+            compact: E = !1,
             loading: _ = !1,
-            trackUserProfileEditAction: T,
-            isHighlighted: j = !1,
-            onSelect: C,
+            trackUserProfileEditAction: v,
+            isHighlighted: G = !1,
+            onSelect: j,
         } = e,
-        { icon: G } = ee[t.type] ?? {},
-        S = "small" === g,
-        D = t.type === s.x.APPLICATION,
-        O = D ? t.applicationId : void 0,
-        w = (0, E.h)(O),
-        { hasAlreadyLinked: U, canStartAuthorization: F, startAuthorization: B } = (0, f.RD)(w),
-        V = null == C && D && !U && F,
-        { analyticsLocations: M } = (0, m.Ay)(p.A.USER_PROFILE_APPLICATION_WIDGET),
-        K = i.useCallback(() => {
+        { icon: S } = en[t.type] ?? {},
+        D = "small" === c,
+        O = t.type === s.x.APPLICATION,
+        w = O ? t.applicationId : void 0,
+        k = (0, I.h)(w),
+        { hasAlreadyLinked: U, canStartAuthorization: F, startAuthorization: M } = (0, g.RD)(k),
+        V = null == j && O && !U && F,
+        { analyticsLocations: K } = (0, f.Ay)(m.A.USER_PROFILE_APPLICATION_WIDGET),
+        [z, H] = (0, L.kn)(t.type === s.x.CLIPS_GALLERY ? el : ei),
+        q = null != z,
+        Q = i.useCallback(() => {
             if (!_) {
-                if (null != C) return void C();
-                (0, v.Y5)(t) &&
-                    (T({ action: "WIDGET_ADDED", ...t.getProfileEditAnalyticsOptions() }),
-                    (0, y.XA)($.jM.WIDGET_ADDED),
+                if ((q && H(et.i.TAKE_ACTION), null != j)) return void j();
+                (0, b.Y5)(t) &&
+                    (v({ action: "WIDGET_ADDED", ...t.getProfileEditAnalyticsOptions() }),
+                    (0, T.XA)(ee.jM.WIDGET_ADDED),
                     a?.(),
                     V &&
-                        !R.getConfig({ location: "UserProfileWidgetOptionAddButton" }).enabled &&
-                        B({ analyticsLocations: M }));
+                        !P.getConfig({ location: "UserProfileWidgetOptionAddButton" }).enabled &&
+                        M({ analyticsLocations: K }));
             }
-        }, [_, C, V, t, T, a, B, M]),
-        z = G?.(t),
-        H =
-            null == z
+        }, [_, q, H, j, V, t, v, a, M, K]),
+        X = S?.(t),
+        Y =
+            null == X
                 ? null
-                : "string" == typeof z
-                  ? (0, l.jsx)("img", { src: z, alt: "", width: 16, height: 16, className: Z.Kk })
-                  : z,
-        q = L && D,
-        Q = V ? c.LinkIcon : d.CirclePlusIcon,
-        Y = !D,
-        et = j ? (0, l.jsx)(o.E, { type: "new", variant: "primary" }) : null;
+                : "string" == typeof X
+                  ? (0, l.jsx)("img", { src: X, alt: "", width: 16, height: 16, className: ea.Kk })
+                  : X,
+        $ = E && O,
+        er = V ? d.LinkIcon : o.CirclePlusIcon,
+        es = !O,
+        ec = G ? (0, l.jsx)(u.E, { type: "new", variant: "primary" }) : null;
     return (0, l.jsxs)("div", {
-        className: r()(Z.LG, L && Z.oE),
+        className: r()(ea.LG, E && ea.oE),
         children: [
-            (0, l.jsxs)(u.D, {
-                className: r()(Z.PH, S && Z.PG, _ && Z.Lq),
+            (0, l.jsxs)(A.D, {
+                className: r()(ea.PH, D && ea.PG, _ && ea.Lq),
                 ...n,
-                onClick: K,
+                onClick: Q,
                 "aria-label":
-                    V && null != w
-                        ? x.intl.formatToPlainString(x.t.ATS0FK, { applicationName: w.name })
-                        : h[t.type].getAriaLabel(t),
+                    V && null != k
+                        ? h.intl.formatToPlainString(h.t.ATS0FK, { applicationName: k.name })
+                        : y[t.type].getAriaLabel(t),
                 "aria-busy": _,
                 children: [
                     (function () {
-                        let e = b(t);
+                        let e = R(t);
                         switch (e.variant) {
                             case "details":
-                                return (0, l.jsx)(P.E, {
-                                    className: Z.l4,
-                                    gridClassName: Z.Qs,
+                                return (0, l.jsx)(C.E, {
+                                    className: ea.l4,
+                                    gridClassName: ea.Qs,
                                     gameId: e.applicationId,
                                 });
                             case "grid":
-                                return (0, l.jsx)(P.l, {
-                                    className: Z.l4,
-                                    gridClassName: Z.Qs,
+                                return (0, l.jsx)(C.l, {
+                                    className: ea.l4,
+                                    gridClassName: ea.Qs,
                                     gameIds: e.applicationIds,
                                 });
                             case "application-widget":
-                                return (0, l.jsx)(k, { applicationId: e.applicationId, size: g });
+                                return (0, l.jsx)(W, { applicationId: e.applicationId, size: c });
                             case "clips-gallery":
-                                return (0, l.jsx)(X, { className: Z.l4, gridClassName: Z.Qs });
+                                return (0, l.jsx)(J, { className: ea.l4, gridClassName: ea.Qs });
                             default:
-                                return (0, I.xb)(e);
+                                return (0, N.xb)(e);
                         }
                     })(),
-                    Y && null != et && (0, l.jsx)("div", { className: Z.X4, children: et }),
+                    es && null != ec && (0, l.jsx)("div", { className: ea.X4, children: ec }),
                     (0, l.jsxs)("div", {
-                        className: Z.Lw,
+                        className: ea.Lw,
                         children: [
-                            (0, l.jsx)(Q, { size: "md", color: "currentColor", className: Z.c9 }),
+                            q
+                                ? (0, l.jsx)(u.E, { type: "new", variant: "primary" })
+                                : (0, l.jsx)(er, { size: "md", color: "currentColor", className: ea.c9 }),
                             (0, l.jsxs)("div", {
-                                className: Z.DD,
+                                className: ea.DD,
                                 children: [
-                                    !q && H,
-                                    (0, l.jsx)(A.E, {
-                                        variant: q ? "body-sm/semibold" : "body-md/medium",
-                                        color: L ? "text-default" : "text-strong",
+                                    !$ && Y,
+                                    (0, l.jsx)(p.E, {
+                                        variant: $ ? "body-sm/semibold" : "body-md/medium",
+                                        color: E ? "text-default" : "text-strong",
                                         children: (function (e) {
-                                            let { getTitle: t } = h[e.type];
-                                            return null != t ? t(e) : N.Ok[e.type](e);
+                                            let { getTitle: t } = y[e.type];
+                                            return null != t ? t(e) : x.Ok[e.type](e);
                                         })(t),
                                     }),
-                                    q && H,
-                                    j && !Y && (0, l.jsx)(o.E, { type: "new", variant: "primary" }),
+                                    $ && Y,
+                                    G && !es && (0, l.jsx)(u.E, { type: "new", variant: "primary" }),
                                 ],
                             }),
                         ],
@@ -302,12 +311,12 @@ function et(e) {
                 ],
             }),
             (function () {
-                let e = b(t);
+                let e = R(t);
                 switch (e.variant) {
                     case "application-widget":
-                        return (0, l.jsx)(W, { applicationId: e.applicationId, size: g });
+                        return (0, l.jsx)(B, { applicationId: e.applicationId, size: c });
                     case "clips-gallery":
-                        return (0, l.jsx)(J, { size: g });
+                        return (0, l.jsx)(Z, { size: c });
                     default:
                         return null;
                 }
