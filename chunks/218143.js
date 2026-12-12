@@ -411,8 +411,8 @@ function e5(e) {
         ],
     });
 }
-var e8 = i(303682),
-    e7 = i(758836),
+var e7 = i(303682),
+    e8 = i(758836),
     e9 = i(558992);
 function e4(e) {
     let { className: t } = e,
@@ -480,12 +480,12 @@ function e4(e) {
                 onClick: () =>
                     g
                         ? (0, eX.Cz)({
-                              tab: e7.G2.ORBS,
+                              tab: e8.G2.ORBS,
                               analyticsLocations: [],
                               analyticsSource: N.A.PREMIUM_MARKETING_REFERALL_PROGRAM_PROGRESS_BAR,
                           })
                         : (0, eZ.jM)({
-                              startingScreen: e8.SelectFriendsModalScreens.SELECT_FRIENDS,
+                              startingScreen: e7.SelectFriendsModalScreens.SELECT_FRIENDS,
                               analyticsLocations: [],
                           }),
             }),
@@ -1353,7 +1353,7 @@ function tV(e) {
 }
 var tW = i(435558),
     tz = i(24197),
-    tK = i(203528),
+    tK = i(875112),
     tY = i(597758),
     tX = i(412260),
     tq = i(316511);
@@ -1489,18 +1489,18 @@ function t2() {
 var t3 = i(820284),
     t6 = i(742589),
     t5 = i(392943),
-    t8 = i(521440),
-    t7 = i(603202),
+    t7 = i(521440),
+    t8 = i(603202),
     t9 = i(673992);
 let t4 = function () {
     return (0, c.jsx)(t3.A, {
         section: ef.JJy.NAVIGATION,
         children: (0, c.jsx)(t6.A, {
-            className: u()(t7.TQ, t9.C$),
+            className: u()(t8.TQ, t9.C$),
             transparent: !0,
             role: "navigation",
             children: (0, c.jsxs)("div", {
-                className: t7.Wc,
+                className: t8.Wc,
                 children: [
                     (0, c.jsxs)("div", {
                         className: t9.wk,
@@ -1515,9 +1515,9 @@ let t4 = function () {
                         ],
                     }),
                     (0, c.jsxs)("div", {
-                        className: t7.MQ,
+                        className: t8.MQ,
                         children: [
-                            (0, c.jsx)(t8.l, { size: "sm", location: N.A.PREMIUM_WISHLIST_NITRO_MEMBER_HUB }),
+                            (0, c.jsx)(t7.l, { size: "sm", location: N.A.PREMIUM_WISHLIST_NITRO_MEMBER_HUB }),
                             (0, c.jsx)(eT.A, { size: "sm", variant: "overlay-secondary" }),
                         ],
                     }),
@@ -2165,7 +2165,7 @@ function i5(e) {
         role: n ?? "img",
     });
 }
-function i8(e) {
+function i7(e) {
     let { alt: t, ariaLabel: i, ariaHidden: s, role: n, width: a, height: l, className: r, style: d } = e,
         u = o.useMemo(
             () => (0, iX.H)({ width: a, height: l, intrinsicWidth: 288, intrinsicHeight: 162, style: d }),
@@ -2181,12 +2181,12 @@ function i8(e) {
         role: n ?? "img",
     });
 }
-var i7 = i(996682);
+var i8 = i(996682);
 function i9(e) {
     let { color: t = e$.A.colors.ICON_STRONG, "aria-label": i, "aria-hidden": s, role: n, width: a, height: l } = e,
         r = o.useMemo(() => (0, iX.H)({ width: a, height: l, intrinsicWidth: 100, intrinsicHeight: 80 }), [a, l]);
     return (0, c.jsxs)("svg", {
-        ...(0, i7.A)({ "aria-label": i, "aria-hidden": s, role: n }),
+        ...(0, i8.A)({ "aria-label": i, "aria-hidden": s, role: n }),
         style: r,
         viewBox: "0 0 100 80",
         fill: t.css,
@@ -2344,7 +2344,7 @@ function sC(e) {
                               primaryAssetClassName: u()(sI.lH, sI.yK),
                               footerContent: (0, c.jsx)(sE, {}),
                               ctaText: e_.intl.string(sj.default.BxjHiu),
-                              onCtaClick: () => (0, y.pX)(ef.BVt.COLLECTIBLES_SHOP_WITH_TAB(e7.G2.ORBS)),
+                              onCtaClick: () => (0, y.pX)(ef.BVt.COLLECTIBLES_SHOP_WITH_TAB(e8.G2.ORBS)),
                           },
                 [g, p],
             )),
@@ -2451,7 +2451,7 @@ let s3 =
         "https://cdn.discordapp.com/assets/content/7bb191dd09571f8910a367c7cf35b500ea7b64dde29309c7c74831cc16b1dc1d.png",
     s5 =
         "https://cdn.discordapp.com/assets/content/c0c412ad58e2520901e2cb967308eb432d0b349b3b5f54b14f141e12b80f7d42.svg";
-function s8() {
+function s7() {
     let e,
         t,
         i,
@@ -2669,7 +2669,7 @@ function s8() {
         );
     }, [y, P, D, M, O, k, _, v, R]);
 }
-let s7 = "/assets/1eb1b74667b4c0f0.svg",
+let s8 = "/assets/1eb1b74667b4c0f0.svg",
     s9 = "/assets/983b60e4fcaf973b.svg";
 var s4 =
     (((r = {}).BEST_OF_NITRO = "bestof"),
@@ -2711,7 +2711,7 @@ function ns(e) {
                 }, [s]),
                 u = (0, sn.A)({ analyticsLocations: s }),
                 m = (0, sn.A)({ analyticsLocations: s, shouldOpenDisplayNameStyles: !0 }),
-                x = s8({ shouldCountOrbsCardState: !1 }),
+                x = s7({ shouldCountOrbsCardState: !1 }),
                 g = (0, o.useMemo)(() => x.map((e) => e?.id), [x]),
                 { nitroOrbsRewardsCard: p, questOrbMultiplierCard: h } = sC(sg.FAVORITES),
                 f = (0, o.useMemo)(
@@ -2826,14 +2826,14 @@ function ns(e) {
                             id: ir.VIDEO_BACKGROUNDS_CARD_ID,
                             title: e_.intl.string(e_.t.ssVDYQ),
                             description: e_.intl.string(e_.t.aUSRMa),
-                            primaryAsset: (0, si.M)(e) ? s7 : s9,
+                            primaryAsset: (0, si.M)(e) ? s8 : s9,
                             categories: ["upgrades"],
                         },
                         {
                             id: ir.EARLY_ACCESS_CARD_ID,
                             title: e_.intl.string(e_.t["g/KRY6"]),
                             description: e_.intl.string(e_.t.JzAmJc),
-                            primaryAsset: (0, c.jsx)(i8, { alt: "", ariaHidden: !0 }),
+                            primaryAsset: (0, c.jsx)(i7, { alt: "", ariaHidden: !0 }),
                             categories: ["vip"],
                         },
                         {
@@ -2925,7 +2925,7 @@ let nr = function (e) {
 };
 function nc(e) {
     let { glowingPerkId: t = null } = e,
-        i = s8();
+        i = s7();
     return (0, c.jsx)(tV, {
         sectionClassName: tB.uW,
         heading: (0, c.jsx)(eK.D, { variant: "nitro-sm", className: tB.R_, children: e_.intl.string(e_.t.Aw5DRm) }),
@@ -3800,7 +3800,7 @@ function n6(e) {
 }
 n6.displayName = "PremiumMarketingFooter";
 var n5 = i(939249);
-let n8 = function (e) {
+let n7 = function (e) {
     let { navBarSections: t, activeSectionId: i } = e,
         s = {
             [nQ.k.HOME]: e_.intl.string(e_.t.uGRXjS),
@@ -3812,17 +3812,17 @@ let n8 = function (e) {
         n = (0, x.bG)([S.default], () => S.default.getCurrentUser()),
         a = Object.values(t).sort((e, t) => e.order - t.order);
     return (0, c.jsx)(t6.A, {
-        className: t7.TQ,
+        className: t8.TQ,
         transparent: !0,
         children: (0, c.jsxs)("div", {
-            className: t7.Wc,
+            className: t8.Wc,
             children: [
                 (0, c.jsxs)("div", {
-                    className: t7.wG,
+                    className: t8.wG,
                     children: [
-                        (0, c.jsx)(Z.NitroWheelIcon, { className: t7.nE, colorClass: t7.oG }),
+                        (0, c.jsx)(Z.NitroWheelIcon, { className: t8.nE, colorClass: t8.oG }),
                         (0, c.jsx)("div", {
-                            className: t7.zc,
+                            className: t8.zc,
                             role: "tablist",
                             "aria-label": e_.intl.string(e_.t.O9MiXY),
                             children: a.map((e) => {
@@ -3833,7 +3833,7 @@ let n8 = function (e) {
                                     {
                                         role: "tab",
                                         "aria-selected": t,
-                                        className: t7.S0,
+                                        className: t8.S0,
                                         onClick: e.scrollToSection,
                                         children: [
                                             (0, c.jsx)(q.E, {
@@ -3841,7 +3841,7 @@ let n8 = function (e) {
                                                 color: "text-strong",
                                                 children: n,
                                             }),
-                                            t && (0, c.jsx)("div", { className: t7.W0 }),
+                                            t && (0, c.jsx)("div", { className: t8.W0 }),
                                         ],
                                     },
                                     n,
@@ -3851,9 +3851,9 @@ let n8 = function (e) {
                     ],
                 }),
                 (0, c.jsxs)("div", {
-                    className: t7.MQ,
+                    className: t8.MQ,
                     children: [
-                        null != n && (0, c.jsx)(t8.l, { size: "sm", location: N.A.PREMIUM_WISHLIST_MARKETING_PAGE }),
+                        null != n && (0, c.jsx)(t7.l, { size: "sm", location: N.A.PREMIUM_WISHLIST_MARKETING_PAGE }),
                         (0, c.jsx)(eT.A, { size: "sm", variant: "overlay-secondary" }),
                     ],
                 }),
@@ -3861,7 +3861,7 @@ let n8 = function (e) {
         }),
     });
 };
-var n7 = i(713271),
+var n8 = i(713271),
     n9 = i(704333),
     n4 = i(414499),
     ae = i(597770),
@@ -4382,15 +4382,15 @@ let aL = () => {
         E(!0);
     }, []);
     let { shouldShowBonusOrbsUX: P } = (0, sh.lk)(sT.rE.NITRO_HOME_MARKETING),
-        S = P ? n7.N.ORB_MULTIPLIER : null,
+        S = P ? n8.N.ORB_MULTIPLIER : null,
         D = o.useMemo(() => {
             let t = new URLSearchParams(e.search).get(nd.x);
             return "orbs" === t
                 ? S
-                : t === n7.N.THREE_P_PROMOTIONS
-                  ? n7.N.THREE_P_PROMOTIONS
-                  : t === n7.N.YOUTUBE
-                    ? n7.N.YOUTUBE
+                : t === n8.N.THREE_P_PROMOTIONS
+                  ? n8.N.THREE_P_PROMOTIONS
+                  : t === n8.N.YOUTUBE
+                    ? n8.N.YOUTUBE
                     : t === nQ.k.PLANS
                       ? nQ.k.PLANS
                       : null;
@@ -4410,7 +4410,7 @@ let aL = () => {
             "data-cy": "tier-0-marketing-page",
             children: [
                 (0, c.jsx)(nJ, { className: ak.yH }),
-                (0, c.jsx)(n8, { navBarSections: k, activeSectionId: L }),
+                (0, c.jsx)(n7, { navBarSections: k, activeSectionId: L }),
                 (0, c.jsxs)("div", {
                     className: ak.Qr,
                     children: [
@@ -4675,7 +4675,7 @@ let a0 = function (e) {
                 videoBackground: {
                     title: e_.intl.string(e_.t.NaGpTf),
                     description: e_.intl.string(e_.t["A8O/Qw"]),
-                    imageSource: aZ(i, s7, s9),
+                    imageSource: aZ(i, s8, s9),
                     imageClassName: t.videoBackgroundImage,
                 },
             };
@@ -4784,7 +4784,7 @@ let a3 = o.memo(function (e) {
 });
 var a6 = i(695366),
     a5 = i(370049);
-let a8 = function (e) {
+let a7 = function (e) {
     let t,
         i,
         { premiumSubscription: s, className: n, textColor: a } = e,
@@ -4829,7 +4829,7 @@ let a8 = function (e) {
         })
     );
 };
-var a7 = i(978836);
+var a8 = i(978836);
 let a9 = function (e) {
     let { lifted: t = !1 } = e;
     return (0, c.jsxs)("svg", {
@@ -4839,7 +4839,7 @@ let a9 = function (e) {
         fill: "none",
         xmlns: "http://www.w3.org/2000/svg",
         preserveAspectRatio: "none",
-        className: u()(a7.zr, { [a7.N]: t }),
+        className: u()(a8.zr, { [a8.N]: t }),
         children: [
             (0, c.jsx)("path", {
                 d: "M1175.02 650.847C567.943 650.847 449.538 793 0 793V0H2338V529.841C1912.54 529.841 1705.84 650.847 1175.02 650.847Z",
@@ -4854,11 +4854,11 @@ let a9 = function (e) {
                     y2: "975.136",
                     gradientUnits: "userSpaceOnUse",
                     children: [
-                        (0, c.jsx)("stop", { className: a7.eq }),
-                        (0, c.jsx)("stop", { offset: "0.339235", className: a7.l_ }),
-                        (0, c.jsx)("stop", { offset: "0.492065", className: a7.sM }),
-                        (0, c.jsx)("stop", { offset: "0.823236", className: a7.zi }),
-                        (0, c.jsx)("stop", { offset: "0.899558", className: a7.s1 }),
+                        (0, c.jsx)("stop", { className: a8.eq }),
+                        (0, c.jsx)("stop", { offset: "0.339235", className: a8.l_ }),
+                        (0, c.jsx)("stop", { offset: "0.492065", className: a8.sM }),
+                        (0, c.jsx)("stop", { offset: "0.823236", className: a8.zi }),
+                        (0, c.jsx)("stop", { offset: "0.899558", className: a8.s1 }),
                     ],
                 }),
             }),
@@ -5084,7 +5084,7 @@ let lu = () => {
             className: u()(lo.kL, { [lo.N4]: e }),
             "data-cy": "tier-0-marketing-page",
             children: [
-                (0, c.jsx)(a8, {
+                (0, c.jsx)(a7, {
                     premiumSubscription: b,
                     textColor: e ? "text-default" : void 0,
                     className: u()(lo.R3, { [lo.aZ]: y }),
@@ -5094,7 +5094,7 @@ let lu = () => {
                         className: lo.n1,
                         children: [
                             (0, c.jsx)(ld, { inOfferExperience: y }),
-                            (0, c.jsx)(t8.l, {
+                            (0, c.jsx)(t7.l, {
                                 className: lo.ij,
                                 size: "md",
                                 location: N.A.PREMIUM_WISHLIST_SETTINGS_HERO,
@@ -5110,7 +5110,7 @@ let lu = () => {
                             className: lo.iS,
                             children: [
                                 !P &&
-                                    (0, c.jsx)(t8.l, {
+                                    (0, c.jsx)(t7.l, {
                                         className: lo.ij,
                                         size: "md",
                                         location: N.A.PREMIUM_WISHLIST_SETTINGS_HERO,

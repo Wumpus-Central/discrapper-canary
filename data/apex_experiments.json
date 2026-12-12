@@ -6221,6 +6221,18 @@
     }
   },
   {
+    "kind": "user",
+    "name": "2026-12-clear-fetching-offer-cache",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
     "kind": "guild",
     "name": "2026-12-community-account-link-onboarding",
     "defaultConfig": {
