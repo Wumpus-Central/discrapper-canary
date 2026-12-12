@@ -57,7 +57,7 @@ function G(e) {
 function x(e, t) {
     L.delete(e.id);
     let n = X(e);
-    (G(n), (y = [{ location: n, index: t }, ...y].slice(0, 10)));
+    (G(n), (y = [{ location: n, index: t, pinned: e.pinned }, ...y].slice(0, 10)));
 }
 function k(e) {
     null != g && (e.has(g.tabId) || e.has(g.openerId)) && (g = null);
@@ -341,14 +341,16 @@ class ed extends i.Ay.PersistedStore {
 let ec = new ed(r.h, {
     CHANNEL_TABS_OPEN: function (e) {
         if (!R || p.length >= I()) return !1;
-        let t = V(X(e.location), void 0 === e.sourceTabId ? m : e.sourceTabId),
-            n = Math.max(p.filter((e) => e.pinned).length, Math.min(e.index ?? p.length, p.length));
-        ((p = [...p.slice(0, n), t, ...p.slice(n)]),
-            G(t),
+        let t = !0 === e.pinned,
+            n = { ...V(X(e.location), void 0 === e.sourceTabId ? m : e.sourceTabId), pinned: t },
+            i = p.filter((e) => e.pinned).length,
+            r = t ? Math.min(e.index ?? i, i) : Math.max(i, Math.min(e.index ?? p.length, p.length));
+        ((p = [...p.slice(0, r), n, ...p.slice(r)]),
+            G(n),
             null == m
-                ? (m = t.id)
-                : !0 !== e.background && ((g = { tabId: t.id, openerId: m, survivesSwitchToOpener: !1 }), (m = t.id)),
-            U(t));
+                ? (m = n.id)
+                : !0 !== e.background && ((g = { tabId: n.id, openerId: m, survivesSwitchToOpener: !1 }), (m = n.id)),
+            U(n));
     },
     CHANNEL_TABS_CLOSE: function (e) {
         var t;

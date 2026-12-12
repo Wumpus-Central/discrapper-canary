@@ -167,7 +167,13 @@ n.d(
             null == e ||
                 (null !=
                     R(
-                        { type: "CHANNEL_TABS_OPEN", location: e.location, index: e.index, sourceTabId: null },
+                        {
+                            type: "CHANNEL_TABS_OPEN",
+                            location: e.location,
+                            index: e.index,
+                            pinned: e.pinned,
+                            sourceTabId: null,
+                        },
                         "reopen_closed_tab",
                     ) &&
                     N(e.location));
