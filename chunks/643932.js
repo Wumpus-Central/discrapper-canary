@@ -1344,7 +1344,7 @@ var tE = l(534890),
     tS = l(177953),
     tR = l(152249),
     tP = l(975571),
-    tT = l(889558),
+    tT = l(421682),
     tL = l(98490);
 let tD = tP.A.getArticleURL(O.MVz.BOT_DATA_ACCESS);
 function tO(e) {

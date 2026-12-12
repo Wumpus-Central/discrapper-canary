@@ -168,8 +168,8 @@ var eJ = t(110384),
     e0 = t(964486),
     e1 = t(865116),
     e8 = t(263775),
-    e3 = t(897411),
-    e2 = t(400528),
+    e2 = t(897411),
+    e3 = t(400528),
     e6 = t(374710),
     e7 = t(715757),
     e5 = t(967198),
@@ -212,7 +212,7 @@ var ny = t(534890),
     nR = t(282108),
     nw = t(32880),
     nO = t(803316),
-    nk = t(889558),
+    nk = t(421682),
     nU = t(953584),
     nP = t(273185),
     nB = t(258576);
@@ -314,8 +314,8 @@ function nF(e) {
             message: n0,
             channel: n1,
             mediaItem: n8,
-            textSelection: n3,
-            favoriteableType: n2,
+            textSelection: n2,
+            favoriteableType: n3,
             favoriteableId: n6,
             favoriteableName: n7,
             itemHref: n5,
@@ -394,8 +394,8 @@ function nF(e) {
                       ),
                   })
                 : null),
-        tA = (0, m.A)(n3),
-        tm = (0, y.A)(n3),
+        tA = (0, m.A)(n2),
+        tm = (0, y.A)(n2),
         tf = (function (e, n) {
             let { reducedMotion: t } = a.useContext(z.C),
                 i = (0, en.Id)(n),
@@ -896,7 +896,7 @@ function nF(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "report",
                       label: nK ? j.intl.string(j.t.n5EBAJ) : j.intl.string(j.t.GwbdGe),
-                      action: () => (0, e3.V2)(n0, "web_message_context_menu"),
+                      action: () => (0, e2.V2)(n0, "web_message_context_menu"),
                       icon: nK ? eY.ClydeIcon : eQ.FlagIcon,
                       leadingAccessory: { type: "icon", icon: nK ? eY.ClydeIcon : eQ.FlagIcon },
                       color: "danger",
@@ -909,14 +909,14 @@ function nF(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "staff-test-message-report",
                       label: "[STAFF] Test Message Report",
-                      action: () => (0, e3.Rj)(n0, "web_message_context_menu"),
+                      action: () => (0, e2.Rj)(n0, "web_message_context_menu"),
                       icon: eQ.FlagIcon,
                       leadingAccessory: { type: "icon", icon: eQ.FlagIcon },
                       color: "danger",
                   })
                 : null),
         tB = (function (e) {
-            let n = (0, E.bG)([e2.A], () => e2.A.hasReportedMessage(e.channel_id, e.id)),
+            let n = (0, E.bG)([e3.A], () => e3.A.hasReportedMessage(e.channel_id, e.id)),
                 t = (0, e6.KB)(e),
                 i = t ? [e$.M.REPORT_TO_MOD_NEW_TAG] : [],
                 [a, o] = (0, e8.kn)(i);
@@ -928,7 +928,7 @@ function nF(e) {
                       id: "report-to-mod",
                       label: n ? j.intl.string(nn.default["8wsdng"]) : j.intl.string(nn.default["1D+vqy"]),
                       action: () => {
-                          (o(ne.i.USER_DISMISS), (0, e3.dy)(e));
+                          (o(ne.i.USER_DISMISS), (0, e2.dy)(e));
                       },
                       icon: eQ.FlagIcon,
                       disabled: n,
@@ -938,7 +938,7 @@ function nF(e) {
                   })
                 : null;
         })(n0),
-        tX = (0, eC.A)({ type: n2, id: n6, name: n7 }),
+        tX = (0, eC.A)({ type: n3, id: n6, name: n7 }),
         tF = (function (e, n, t, i) {
             let l = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "",
                 o = a.useMemo(
@@ -947,7 +947,7 @@ function nF(e) {
                 ),
                 r = null != o && (0, eM.q)("MessageContextMenu");
             return (0, eD.A)(r ? o : null);
-        })(n8, n0, n4 ?? n9, n5, n3),
+        })(n8, n0, n4 ?? n9, n5, n2),
         tH = (function (e, n) {
             let { perGuildMaxCount: t } = N.i$[F],
                 { isLoading: i, saveRule: o, errorMessage: s } = (0, R.S)(),
@@ -1061,7 +1061,7 @@ function nF(e) {
                     children: S,
                 })
             );
-        })(n3, n1.getGuildId()),
+        })(n2, n1.getGuildId()),
         tq = (0, f.A)(te, n0, {
             shouldHideMediaOptions: tc,
             contentType: n8?.contentType,
@@ -1185,7 +1185,7 @@ function nF(e) {
                         }),
                 ],
             });
-        })({ messageId: n0.id, itemId: n6, type: n2, imageSrc: n9 }),
+        })({ messageId: n0.id, itemId: n6, type: n3, imageSrc: n9 }),
         tY = (0, l.jsxs)(r.rX, { children: [t$ ?? tW, tZ] }),
         tQ = (0, l.jsxs)(r.rX, { children: [tX, tF, tH, tq, tK, tz, tV] });
     return (0, l.jsxs)(s.W, {
@@ -1197,7 +1197,7 @@ function nF(e) {
         children: [
             (0, l.jsx)(r.rX, { children: tA }),
             (0, l.jsx)(r.rX, { children: tm }),
-            (0, l.jsxs)(r.rX, { children: ["" === n3 ? tg : null, tf, tL] }),
+            (0, l.jsxs)(r.rX, { children: ["" === n2 ? tg : null, tf, tL] }),
             (0, l.jsxs)(r.rX, { children: [tp, ty, th, tI] }),
             (0, l.jsxs)(r.rX, { children: [tE, tb, t_, tS, tj, tx, tM, tD, tv, tC, tT, tG, tN, tR] }),
             (0, l.jsxs)(r.rX, { children: [tw, tO, tk, ti && tU, ti && tP, tB] }),

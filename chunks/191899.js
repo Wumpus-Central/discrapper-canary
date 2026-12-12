@@ -969,7 +969,7 @@ var no = n(463156),
     nf = n(522978),
     np = n(129230),
     nh = n(486020),
-    nx = n(889558),
+    nx = n(421682),
     nA = n(783419);
 let nI = "User Profile Modal V2";
 function nv(e) {

@@ -1,4 +1,4 @@
-n.d(t, { h: () => K, m: () => Y });
+n.d(t, { h: () => $, m: () => K });
 var i = n(478676),
     r = n.n(i),
     a = n(157559),
@@ -90,176 +90,195 @@ let T = new Set(),
             "https://account.battle.net/connections/discord",
         ]),
     ]);
-var C = n(11376),
-    O = n(432518),
-    R = n(734057),
-    y = n(71393),
-    L = n(855986),
-    b = n(506774),
-    D = n(998218),
-    v = n(155078),
-    P = n(272984);
-let M = "MaskedLinkStore",
-    U = new Set(),
+(n(323874), n(14289), n(35956));
+var C = n(729160),
+    O = n(11376),
+    R = n(432518),
+    y = n(734057),
+    L = n(71393),
+    b = n(855986),
+    D = n(506774),
+    v = n(998218),
+    P = n(155078),
+    M = n(272984);
+let U = "MaskedLinkStore",
     w = new Set(),
-    G = window.GLOBAL_ENV.MEDIA_PROXY_ENDPOINT?.replace("//", "");
-function x(e) {
-    let t = (0, v.E)(e);
+    G = new Set(),
+    x = window.GLOBAL_ENV.MEDIA_PROXY_ENDPOINT?.replace("//", "");
+function k(e) {
+    let t = (0, P.E)(e);
     switch (t) {
         case window.GLOBAL_ENV.INVITE_HOST:
         case window.GLOBAL_ENV.GIFT_CODE_HOST:
         case window.GLOBAL_ENV.GUILD_TEMPLATE_HOST:
-        case G:
+        case x:
         case location.hostname:
             return !0;
         default:
-            return P.UN.includes(t) || D.A.isDiscordHostname(t) || U.has(t);
+            return M.UN.includes(t) || v.A.isDiscordHostname(t) || w.has(t);
     }
 }
-function k(e) {
-    let t = (0, v.J)(e);
-    return w.has(t);
+function F(e) {
+    let t = (0, P.J)(e);
+    return G.has(t);
 }
-class F extends L.Ay.Store {
+class B extends b.Ay.Store {
     static displayName = "MaskedLinkStore";
     initialize() {
-        let e = b.w.get(M) ?? {};
-        if (Array.isArray(e)) ((U = new Set(null != e ? Array.from(e) : null)), (w = new Set()));
+        let e = D.w.get(U) ?? {};
+        if (Array.isArray(e)) ((w = new Set(null != e ? Array.from(e) : null)), (G = new Set()));
         else {
             let { trustedDomains: t, trustedProtocols: n } = e;
-            ((U = new Set(null != t ? Array.from(t) : null)), (w = new Set(null != n ? Array.from(n) : null)));
+            ((w = new Set(null != t ? Array.from(t) : null)), (G = new Set(null != n ? Array.from(n) : null)));
         }
     }
     isTrustedDomain(e) {
-        return x(e);
-    }
-    isTrustedProtocol(e) {
         return k(e);
     }
+    isTrustedProtocol(e) {
+        return F(e);
+    }
 }
-let B = new F(s.h, {
+let V = new B(s.h, {
     MASKED_LINK_ADD_TRUSTED_DOMAIN: function (e) {
         let { url: t } = e;
-        if (x(t)) return !1;
-        (U.add((0, v.E)(t)), b.w.set(M, { trustedDomains: U, trustedProtocols: w }));
+        if (k(t)) return !1;
+        (w.add((0, P.E)(t)), D.w.set(U, { trustedDomains: w, trustedProtocols: G }));
     },
     MASKED_LINK_ADD_TRUSTED_PROTOCOL: function (e) {
         let { url: t } = e;
-        if (k(t)) return !1;
-        (w.add((0, v.J)(t)), b.w.set(M, { trustedDomains: U, trustedProtocols: w }));
+        if (F(t)) return !1;
+        (G.add((0, P.J)(t)), D.w.set(U, { trustedDomains: w, trustedProtocols: G }));
     },
 });
-var V = n(596344),
-    H = n(994500),
-    j = n(309010),
-    W = n(146587);
-function Y(e, t) {
-    let n = R.A.getChannel(j.Ay.getChannelId());
-    return (null == n || n.type !== f.rbe.DM || !!H.A.isFriend(n.getRecipientId() ?? "")) && e === t;
-}
+var H = n(596344),
+    j = n(994500),
+    W = n(309010),
+    Y = n(146587);
 function K(e, t) {
+    let n = y.A.getChannel(W.Ay.getChannelId());
+    return (null == n || n.type !== f.rbe.DM || !!j.A.isFriend(n.getRecipientId() ?? "")) && e === t;
+}
+function $(e, t) {
     let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
         s = arguments.length > 3 ? arguments[3] : void 0,
-        { trusted: c, onClick: u, onConfirm: E, onCancel: g, shouldConfirm: T, messageId: L, channelId: b } = e,
-        D = g ?? (() => {}),
-        P = r().sanitizeUrl(e.href);
-    if (null == P) {
+        { trusted: c, onClick: u, onConfirm: E, onCancel: g, shouldConfirm: T, messageId: b, channelId: D } = e,
+        v = g ?? (() => {}),
+        M = r().sanitizeUrl(e.href);
+    if (null == M) {
         (null != t && t.preventDefault(),
             a.A.show({
-                title: W.intl.string(W.t.x87gan),
-                body: W.intl.format(W.t["9rqRwl"], { url: e.href }),
+                title: Y.intl.string(Y.t.x87gan),
+                body: Y.intl.format(Y.t["9rqRwl"], { url: e.href }),
                 isDismissable: !0,
                 contextKey: s,
             }),
-            D());
+            v());
         return;
     }
-    let M = P;
+    let U = M;
     try {
-        decodeURI(P);
+        decodeURI(M);
     } catch (e) {
-        M = encodeURI(P);
+        U = encodeURI(M);
     }
-    let U = null,
-        w = !1,
-        G = L,
+    let w = null,
+        G = !1,
         x = b,
-        k = null;
-    if (null != L && null != b) {
-        let e = V.A.getMessage(b, L),
-            t = R.A.getBasicChannel(b);
-        U = t?.guild_id ?? null;
-        let n = y.A.getGuild(U),
+        k = D,
+        F = null;
+    if (null != b && null != D) {
+        let e = H.A.getMessage(D, b),
+            t = y.A.getBasicChannel(D);
+        w = t?.guild_id ?? null;
+        let n = L.A.getGuild(w),
             i =
                 e?.messageReference?.guild_id != null &&
                 e?.webhookId != null &&
                 e?.hasFlag(f.pr7.IS_CROSSPOST) &&
-                null != U;
+                null != w;
         i && e?.messageReference?.guild_id != null
-            ? ((G = e.messageReference.message_id),
-              (x = e.messageReference.channel_id),
-              (k = e.messageReference.guild_id))
-            : (k = U);
+            ? ((x = e.messageReference.message_id),
+              (k = e.messageReference.channel_id),
+              (F = e.messageReference.guild_id))
+            : (F = w);
         let r = t?.type === f.rbe.GUILD_ANNOUNCEMENT && n?.features.has(f.GuildFeatures.COMMUNITY) === !0,
             a = e?.hasFlag(f.pr7.EPHEMERAL) === !0;
-        w = null != e && !a && (i || r);
+        G = null != e && !a && (i || r);
     }
-    if (null != b) {
-        let e = R.A.getChannel(b),
-            t = y.A.getGuild(e?.getGuildId());
+    if (null != D) {
+        let e = y.A.getChannel(D),
+            t = L.A.getGuild(e?.getGuildId());
         (null != e &&
             null != t &&
             t.features.has(f.GuildFeatures.DISCOVERABLE) &&
-            A.default.track(f.HAw.URL_CLICKED, { url_domain: (0, v.E)(M), guild_id: t.id, channel_id: e.id }),
-            (0, I.A)(b) && A.default.track(f.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "inline_link", target: M }));
+            A.default.track(f.HAw.URL_CLICKED, { url_domain: (0, P.E)(U), guild_id: t.id, channel_id: e.id }),
+            (0, I.A)(D) && A.default.track(f.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "inline_link", target: U }));
     }
-    if ((p.A.trackLinkClicked(M), null != u)) {
+    if ((p.A.trackLinkClicked(U), null != u)) {
         if (u(t)) return;
     } else {
         let { default: e } = n(697794),
-            r = e(M, { skipExtensionCheck: void 0, analyticsLocations: i, messageId: L, channelId: b });
+            r = e(U, { skipExtensionCheck: void 0, analyticsLocations: i, messageId: b, channelId: D });
         if (null != r && r(t)) return;
     }
-    function F() {
-        (w &&
+    function B() {
+        (G &&
             p.A.trackAnnouncementMessageLinkClicked({
-                messageId: G,
-                channelId: b,
-                guildId: U,
-                sourceChannelId: x,
-                sourceGuildId: k,
+                messageId: x,
+                channelId: D,
+                guildId: w,
+                sourceChannelId: k,
+                sourceGuildId: F,
             }),
         null != E)
             ? E()
-            : (0, d.A)(M);
+            : (0, d.A)(U);
     }
-    if (null !== h.isBlockedDomain(M)) {
-        (t?.preventDefault(), _.show(M), D());
+    if (null !== h.isBlockedDomain(U)) {
+        (t?.preventDefault(), _.show(U), v());
         return;
     }
-    if (null != (0, O.m)(M)) {
-        (t?.preventDefault(), C.A.show(M), D());
+    if (null != (0, R.m)(U)) {
+        (t?.preventDefault(), O.A.show(U), v());
         return;
     }
-    let H = ("function" == typeof c ? c() : c) || N.has(M),
-        j = (0, v.J)(M),
-        Y = "http:" !== j && "https:" !== j;
-    if ((!Y && (H || B.isTrustedDomain(M))) || (Y && B.isTrustedProtocol(M)))
+    let j =
+            ("function" == typeof c ? c() : c) ||
+            N.has(U) ||
+            (function (e) {
+                let t;
+                try {
+                    t = new URL(e);
+                } catch {
+                    return !1;
+                }
+                return (
+                    "https:" === t.protocol &&
+                    "conjure.city" === t.host &&
+                    "" === t.username &&
+                    "" === t.password &&
+                    null != (0, C.tY)(t)
+                );
+            })(U),
+        W = (0, P.J)(U),
+        K = "http:" !== W && "https:" !== W;
+    if ((!K && (j || V.isTrustedDomain(U))) || (K && V.isTrustedProtocol(U)))
         return void (null == t || (null != T && T)
-            ? F()
-            : w &&
+            ? B()
+            : G &&
               p.A.trackAnnouncementMessageLinkClicked({
-                  messageId: G,
-                  channelId: b,
-                  guildId: U,
-                  sourceChannelId: x,
-                  sourceGuildId: k,
+                  messageId: x,
+                  channelId: D,
+                  guildId: w,
+                  sourceChannelId: k,
+                  sourceGuildId: F,
               }));
-    if ((null != t && t.preventDefault(), Y))
-        S.show({ url: M, trustUrl: o, onConfirm: F, onCancel: D, isProtocol: !0, contextKey: s });
+    if ((null != t && t.preventDefault(), K))
+        S.show({ url: U, trustUrl: o, onConfirm: B, onCancel: v, isProtocol: !0, contextKey: s });
     else {
-        let e = (0, m.W1)(M),
-            t = null != e ? e.displayTarget : M;
-        S.show({ url: t, trustUrl: l, onConfirm: F, onCancel: D, isProtocol: !1, contextKey: s });
+        let e = (0, m.W1)(U),
+            t = null != e ? e.displayTarget : U;
+        S.show({ url: t, trustUrl: l, onConfirm: B, onCancel: v, isProtocol: !1, contextKey: s });
     }
 }
