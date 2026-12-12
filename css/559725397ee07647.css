@@ -1,3 +1,18 @@
+.title_pGJQ7R {
+    white-space: pre-line
+}
+
+.notice_XwKvBN {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--space-8);
+    justify-content: center;
+    padding: var(--space-24);
+    text-align: center
+}
+
 .home_chLwsG {
     background: var(--background-base-low);
     display: flex;
@@ -18,4 +33,4 @@
     text-align: center
 }
 
-/*# sourceMappingURL=110b6eda294fc53f.css.map*/
+/*# sourceMappingURL=559725397ee07647.css.map*/

@@ -1,0 +1,12 @@
+.list_l6zjSo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4)
+}
+
+.grid_l6zjSo {
+    display: grid;
+    gap: var(--space-8)
+}
+
+/*# sourceMappingURL=35272685bc84962e.css.map*/

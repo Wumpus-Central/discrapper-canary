@@ -1,7 +1,3 @@
-.title_pGJQ7R {
-    white-space: pre-line
-}
-
 .sidebar__xoAVS {
     display: flex;
     flex: 1 1 auto;
@@ -63,7 +59,7 @@
     cursor: pointer;
     display: flex;
     gap: var(--space-12);
-    padding: var(--custom-conjure-project-row-padding-block, var(--space-8)) var(--space-8);
+    padding: var(--space-8);
     text-align: start;
     width: 100%
 }
@@ -120,4 +116,4 @@
     padding: 0 var(--space-8)
 }
 
-/*# sourceMappingURL=3b3354e89b8ca8c6.css.map*/
+/*# sourceMappingURL=39ec6c86a7000f87.css.map*/

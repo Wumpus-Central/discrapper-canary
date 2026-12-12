@@ -1,10 +1,13 @@
 .sections_kSeRZA {
-    --custom-conjure-project-row-padding-block: calc(var(--space-4) + 1px);
     --custom-conjure-project-row-radius: var(--radius-sm);
-    --custom-conjure-project-row-hover-background: var(--background-mod-muted);
+    --custom-conjure-project-row-hover-background: var(--background-surface-higher);
     display: flex;
     flex-direction: column;
     gap: var(--space-24)
+}
+
+.lightTheme_kSeRZA {
+    --custom-conjure-project-row-hover-background: var(--background-mod-muted)
 }
 
 .icon_kSeRZA,
@@ -107,4 +110,4 @@
     padding-inline: var(--space-8) 0
 }
 
-/*# sourceMappingURL=6ab41d8fa34253c2.css.map*/
+/*# sourceMappingURL=cc5d2b471ce7a170.css.map*/

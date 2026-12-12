@@ -1,103 +1,141 @@
-(n.r(e), n.d(e, { default: () => $ }));
-var s = n(477900),
-    t = n(582128),
-    i = n(806163),
-    r = n(834730),
-    a = n(534514),
-    c = n(289873),
-    d = n(976860),
-    o = n(200789),
-    u = n(682772),
-    j = n(404373),
-    x = n(499466),
-    h = n(503698),
-    f = n.n(h),
-    m = n(95362),
-    p = n(315629),
-    v = n(707554),
-    A = n(65593),
-    g = n(775602),
-    N = n(101766),
-    b = n(281635),
-    y = n(661470),
-    k = n(186209),
-    E = n(164845),
-    C = n(655819),
-    w = n(917267),
-    D = n(11260),
-    G = n(698638),
-    I = n(258576),
-    P = n(146587),
-    O = n(606128),
-    Q = n(260024),
-    B = n(584723);
-function M() {
-    let l = (0, N.A)("home"),
-        e = (0, b.A)(),
-        n = t.useMemo(() => (0, w.H)().slice(0, 6), []),
-        { busy: i, promptBoxProps: c, importInput: d, addDroppedFiles: o, copyPrompt: u } = (0, D.A)(null),
-        j = t.useCallback(
-            (e) => {
-                (u(e, { preventScroll: !0 }),
-                    l.current?.scrollTo({ top: 0, behavior: g.Ay.useReducedMotion ? "auto" : "smooth" }));
+(s.r(l), s.d(l, { default: () => et }));
+var n = s(477900),
+    t = s(582128),
+    r = s(806163),
+    i = s(834730),
+    c = s(534514),
+    a = s(289873),
+    d = s(976860),
+    o = s(200789),
+    u = s(682772),
+    j = s(404373),
+    x = s(499466),
+    h = s(503698),
+    m = s.n(h),
+    f = s(855986),
+    p = s(95362),
+    v = s(315629),
+    A = s(707554),
+    N = s(65593),
+    g = s(775602),
+    y = s(101766),
+    b = s(281635),
+    k = s(661470),
+    E = s(860770),
+    w = s(233470),
+    C = s(260498),
+    P = s(186209),
+    D = s(644220),
+    G = s(164845),
+    I = s(671326),
+    O = s(655819),
+    M = s(752289),
+    Q = s(11260),
+    B = s(322303),
+    T = s(698638),
+    F = s(258576),
+    W = s(146587),
+    _ = s(606128),
+    H = s(260024),
+    L = s(584723);
+function R() {
+    let e = (0, y.A)("home"),
+        l = (0, b.A)(),
+        s = t.useMemo(() => (0, M.H)().slice(0, 10), []),
+        { busy: r, promptBoxProps: a, importInput: d, addDroppedFiles: o, copyPrompt: u } = (0, Q.A)(null),
+        { ref: j, columns: x } = (0, B.A)(),
+        { personal: h } = (0, E.A)(""),
+        R = (0, f.bG)([C.Ay], () => C.Ay.getOwnedProjectsFetchState()),
+        S = t.useCallback(
+            (l) => {
+                (u(l, { preventScroll: !0 }),
+                    e.current?.scrollTo({ top: 0, behavior: g.Ay.useReducedMotion ? "auto" : "smooth" }));
             },
-            [u, l],
+            [u, e],
         );
-    return (0, s.jsx)("div", {
-        className: f()(B.MY, O.T),
-        children: (0, s.jsxs)("main", {
-            className: B.iW,
+    return (0, n.jsx)("div", {
+        className: m()(L.MY, _.T),
+        children: (0, n.jsxs)("main", {
+            ref: j,
+            className: L.iW,
             children: [
-                i
+                r
                     ? null
-                    : (0, s.jsx)(A.A, {
-                          title: P.intl.string(I.default.gy7byi),
-                          description: P.intl.string(I.default["dkv/WO"]),
-                          icons: G.ir,
+                    : (0, n.jsx)(N.A, {
+                          title: W.intl.string(F.default.gy7byi),
+                          description: W.intl.string(F.default["dkv/WO"]),
+                          icons: T.ir,
                           onDrop: o,
                       }),
-                (0, s.jsx)(m.Ip, {
-                    ref: l,
-                    className: B.XG,
-                    children: (0, s.jsxs)("div", {
-                        className: B.Qs,
+                (0, n.jsx)(p.Ip, {
+                    ref: e,
+                    className: L.XG,
+                    children: (0, n.jsxs)("div", {
+                        className: L.Qs,
                         children: [
-                            (0, s.jsx)(p.h, { color: "blue", className: B.D7, "aria-hidden": !0 }),
-                            (0, s.jsx)("div", {
-                                className: B.fi,
-                                children: (0, s.jsxs)(v.F, {
-                                    component: (0, s.jsxs)("div", {
-                                        className: B.wx,
+                            (0, n.jsx)(v.h, { color: "blue", className: L.D7, "aria-hidden": !0 }),
+                            (0, n.jsx)("div", {
+                                className: L.fi,
+                                children: (0, n.jsxs)(A.F, {
+                                    component: (0, n.jsxs)("div", {
+                                        className: L.wx,
                                         children: [
-                                            (0, s.jsx)(a.D, {
+                                            (0, n.jsx)(c.D, {
                                                 variant: "nitro-md",
                                                 color: "text-default",
-                                                className: Q.D,
-                                                children: P.intl.string(I.default.ykCgos),
+                                                className: H.D,
+                                                children: W.intl.string(F.default.ykCgos),
                                             }),
-                                            (0, s.jsx)(r.E, {
+                                            (0, n.jsx)(i.E, {
                                                 variant: "body-md/normal",
                                                 color: "text-strong",
-                                                className: B.h_,
-                                                children: P.intl.string(I.default.uCQOro),
+                                                className: L.h_,
+                                                children: W.intl.string(F.default.uCQOro),
                                             }),
                                         ],
                                     }),
                                     children: [
-                                        (0, s.jsxs)("div", {
-                                            className: B.DA,
-                                            children: [(0, s.jsx)(E.A, { ...c, variant: "serverHome" }), d],
+                                        (0, n.jsxs)("div", {
+                                            className: L.DA,
+                                            children: [(0, n.jsx)(G.A, { ...a, variant: "serverHome" }), d],
                                         }),
-                                        null != e
-                                            ? (0, s.jsx)(C.A, {
-                                                  title: P.intl.string(I.default.CQoo1j),
-                                                  action: (0, s.jsx)(y.D, { noteId: e.id }),
-                                                  children: (0, s.jsx)(y.x, { note: e }, e.id),
+                                        null != l
+                                            ? (0, n.jsx)("div", {
+                                                  className: L.sc,
+                                                  children: (0, n.jsx)(O.A, {
+                                                      title: W.intl.string(F.default.CQoo1j),
+                                                      action: (0, n.jsx)(k.D, { noteId: l.id }),
+                                                      children: (0, n.jsx)(k.x, { note: l }, l.id),
+                                                  }),
                                               })
                                             : null,
-                                        (0, s.jsx)(C.A, {
-                                            title: P.intl.string(I.default.sJEboV),
-                                            children: (0, s.jsx)(k.A, { inspirations: n, onCopyPrompt: j }),
+                                        h.length > 0
+                                            ? (0, n.jsx)(I.A, {
+                                                  className: L.Nr,
+                                                  guildId: null,
+                                                  participating: h,
+                                                  columns: x,
+                                                  hideOwner: !0,
+                                              })
+                                            : "success" !== R
+                                              ? (0, n.jsx)("div", {
+                                                    className: L.Nr,
+                                                    children: (0, n.jsx)(D.A, {
+                                                        failed: "error" === R,
+                                                        onRetry: w.listMyProjects,
+                                                    }),
+                                                })
+                                              : null,
+                                        (0, n.jsx)("div", {
+                                            className: m()(L.Nr, L.Nq),
+                                            children: (0, n.jsx)(O.A, {
+                                                title: W.intl.string(F.default.sJEboV),
+                                                children: (0, n.jsx)(P.A, {
+                                                    inspirations: s,
+                                                    onCopyPrompt: S,
+                                                    columns: x,
+                                                }),
+                                            }),
                                         }),
                                     ],
                                 }),
@@ -109,82 +147,80 @@ function M() {
         }),
     });
 }
-var T = n(233470),
-    W = n(434279),
-    _ = n(260498),
-    F = n(16619),
-    H = n(313537),
-    L = n(168543),
-    X = n(425853),
-    Y = n(227007),
-    z = n(398773),
-    J = n(751841),
-    R = n(374523),
-    S = n(159308);
-let U = "ConjurePage";
-function V() {
-    return (0, s.jsx)("div", {
-        className: S.l,
-        children: (0, s.jsx)(r.E, {
+var S = s(434279),
+    X = s(16619),
+    Y = s(313537),
+    q = s(168543),
+    z = s(425853),
+    J = s(227007),
+    U = s(398773),
+    V = s(751841),
+    K = s(374523),
+    Z = s(159308);
+let $ = "ConjurePage";
+function ee() {
+    return (0, n.jsx)("div", {
+        className: Z.l,
+        children: (0, n.jsx)(i.E, {
             variant: "body-md/normal",
             color: "text-muted",
-            children: P.intl.string(I.default.BGh3xB),
+            children: W.intl.string(F.default.BGh3xB),
         }),
     });
 }
-function q() {
-    (0, d.bG)((0, J.hU)(null));
+function el() {
+    (0, d.bG)((0, V.hU)(null));
 }
-function K(l) {
-    let { projectId: e, workspaceGuildId: n } = l,
-        { project: r, settled: x, accessRefused: h } = (0, R.A)(e);
-    (0, j.wB)(e);
-    let f = (null != r ? (0, W.wu)(r) : null) ?? n,
-        m = (0, i.zy)().state,
-        p = (0, H.fL)(r),
-        v = (0, L.A)(p, U),
-        A = (0, o.r)(null == p ? e : null, m?.conjureEntryPoint);
+function es(e) {
+    let { projectId: l, workspaceGuildId: s } = e,
+        { project: i, settled: x, accessRefused: h } = (0, K.A)(l);
+    (0, j.wB)(l);
+    let m = (null != i ? (0, S.wu)(i) : null) ?? s,
+        f = (0, r.zy)().state,
+        p = (0, Y.fL)(i),
+        v = (0, q.A)(p, $),
+        A = (0, o.r)(null == p ? l : null, f?.conjureEntryPoint);
     return (t.useEffect(() => {
-        (0, z.jQ)(e);
-    }, [e]),
+        (0, U.jQ)(l);
+    }, [l]),
     t.useEffect(() => {
-        null != p && v && (0, d.bG)({ pathname: (0, J.Oj)(p, e), state: { ...m, conjureOpenTracked: A(e) } });
-    }, [p, v, e, m, A]),
+        null != p && v && (0, d.bG)({ pathname: (0, V.Oj)(p, l), state: { ...f, conjureOpenTracked: A(l) } });
+    }, [p, v, l, f, A]),
     null == p || v)
-        ? null != p || (null == r && (!x || h))
-            ? (0, s.jsx)("div", {
-                  className: S.l,
+        ? null != p || (null == i && (!x || h))
+            ? (0, n.jsx)("div", {
+                  className: Z.l,
                   children:
-                      null == r && h
-                          ? (0, s.jsx)(a.D, {
+                      null == i && h
+                          ? (0, n.jsx)(c.D, {
                                 variant: "heading-lg/semibold",
-                                children: P.intl.string(I.default.Y2sGrh),
+                                children: W.intl.string(F.default.Y2sGrh),
                             })
-                          : (0, s.jsx)(c.y, {}),
+                          : (0, n.jsx)(a.y, {}),
               })
-            : null == f
-              ? (0, s.jsx)(V, {})
-              : (0, s.jsx)(Y.A.Provider, {
-                    value: e,
-                    children: (0, s.jsx)(u.A, { project: r, projectsLoaded: x, onBack: q, guildId: f }),
+            : null == m
+              ? (0, n.jsx)(ee, {})
+              : (0, n.jsx)(J.A.Provider, {
+                    value: l,
+                    children: (0, n.jsx)(u.A, { project: i, projectsLoaded: x, onBack: el, guildId: m }),
                 })
-        : (0, s.jsx)(X.A, {});
+        : (0, n.jsx)(z.A, {});
 }
-function Z(l) {
-    let { projectId: e } = l,
-        n = (0, F.rX)(U);
+function en(e) {
+    let { projectId: l } = e,
+        s = (0, X.rX)($);
     return (t.useEffect(() => {
-        _.Ay.hasFetchedOwnedProjects() || (0, T.listMyProjects)();
+        C.Ay.hasFetchedOwnedProjects() || (0, w.listMyProjects)();
     }, []),
     t.useEffect(() => {
-        null == e && (0, z.jQ)(null);
-    }, [e]),
-    t.useEffect(() => z.mE, []),
-    null == e)
-        ? (0, s.jsx)("div", { className: S.i, children: null == n ? (0, s.jsx)(V, {}) : (0, s.jsx)(M, {}) })
-        : (0, s.jsx)(K, { projectId: e, workspaceGuildId: n }, e);
+        null == l && (0, U.jQ)(null);
+    }, [l]),
+    t.useEffect(() => U.mE, []),
+    null == l)
+        ? (0, n.jsx)("div", { className: Z.i, children: null == s ? (0, n.jsx)(ee, {}) : (0, n.jsx)(R, {}) })
+        : (0, n.jsx)(es, { projectId: l, workspaceGuildId: s }, l);
 }
-function $(l) {
-    let { projectId: e } = l;
-    return (0, x.TW)(U) ? (0, s.jsx)(Z, { projectId: e }) : null;
+function et(e) {
+    let { projectId: l } = e;
+    return (0, x.TW)($) ? (0, n.jsx)(en, { projectId: l }) : null;
 }

@@ -1,4 +1,5 @@
-.item_aJHRQn {
+.item_aJHRQn,
+.row_aJHRQn {
     position: relative
 }
 
@@ -10,14 +11,46 @@
     cursor: pointer;
     display: flex;
     gap: var(--space-12);
+    isolation: isolate;
     padding: var(--space-8);
     text-align: start;
     width: 100%
 }
 
-.row_aJHRQn:not(.rowStatic_aJHRQn):hover,
-.rowNavigable_aJHRQn:focus-visible {
+.row_aJHRQn:has(.rowNavigable_aJHRQn:focus-visible),
+.row_aJHRQn:not(.rowStatic_aJHRQn):hover {
     background: var(--interactive-background-hover)
+}
+
+.itemButton_aJHRQn {
+    cursor: pointer;
+    display: flex;
+    min-width: 0
+}
+
+.itemButton_aJHRQn:after {
+    content: "";
+    inset: 0;
+    position: absolute;
+    z-index: 1
+}
+
+.captionSlot_aJHRQn {
+    display: contents
+}
+
+.captionOwner_aJHRQn {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: var(--space-4);
+    min-width: 0;
+    position: relative;
+    z-index: 2
+}
+
+.captionOwner_aJHRQn:hover .captionOwnerName_aJHRQn {
+    text-decoration: underline
 }
 
 .gridItem_aJHRQn,
@@ -29,8 +62,8 @@
     --custom-conjure-project-hover-background: var(--background-mod-muted)
 }
 
-.itemWide_aJHRQn:hover .rowWide_aJHRQn:not(.selected_aJHRQn, :active),
-.rowWide_aJHRQn.rowNavigable_aJHRQn:focus-visible {
+.itemWide_aJHRQn:hover .rowWide_aJHRQn:not(.selected_aJHRQn, :has(.itemButton_aJHRQn:active, .itemStatus_aJHRQn:active)),
+.rowWide_aJHRQn:has(.rowNavigable_aJHRQn:focus-visible) {
     background: var(--custom-conjure-project-hover-background)
 }
 
@@ -39,7 +72,7 @@
 }
 
 .itemWide_aJHRQn .rowWide_aJHRQn.selected_aJHRQn,
-.row_aJHRQn:not(.rowStatic_aJHRQn):active,
+.row_aJHRQn:has(.itemButton_aJHRQn:active, .itemStatus_aJHRQn:active),
 .selected_aJHRQn {
     background: var(--interactive-background-selected)
 }
@@ -166,6 +199,7 @@
     pointer-events: none
 }
 
+.itemDeleting_aJHRQn .itemButton_aJHRQn,
 .itemDeleting_aJHRQn .row_aJHRQn {
     cursor: default
 }
@@ -244,14 +278,11 @@
     overflow: visible
 }
 
-.gridItem_aJHRQn {
-    position: relative
-}
-
 .gridCard_aJHRQn,
 .gridItem_aJHRQn {
     display: flex;
-    min-width: 0
+    min-width: 0;
+    position: relative
 }
 
 .gridCard_aJHRQn {
@@ -261,6 +292,7 @@
     cursor: pointer;
     flex-direction: column;
     gap: var(--space-12);
+    isolation: isolate;
     padding: var(--space-8);
     text-align: start;
     width: 100%
@@ -271,7 +303,7 @@
 }
 
 .gridCard_aJHRQn.unread_aJHRQn {
-    color: var(--text-default)
+    color: var(--text-strong)
 }
 
 .gridCover_aJHRQn {
@@ -284,13 +316,13 @@
     border-radius: var(--radius-sm)
 }
 
-.gridCard_aJHRQn.rowNavigable_aJHRQn:focus-visible,
+.gridCard_aJHRQn:has(.rowNavigable_aJHRQn:focus-visible),
 .gridItem_aJHRQn:has(.gridAction_aJHRQn [aria-expanded=true]) .gridCard_aJHRQn,
 .gridItem_aJHRQn:hover .gridCard_aJHRQn:not(.gridCardStatic_aJHRQn) {
     background: var(--custom-conjure-project-hover-background)
 }
 
-.gridCard_aJHRQn.rowNavigable_aJHRQn:focus-visible {
+.gridCard_aJHRQn:has(.rowNavigable_aJHRQn:focus-visible) {
     outline: 2px solid var(--border-focus);
     outline-offset: -2px
 }
@@ -343,10 +375,4 @@
     transition: none
 }
 
-.list_l6zjSo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4)
-}
-
-/*# sourceMappingURL=9ccf16e31952efea.css.map*/
+/*# sourceMappingURL=b50abee8780e5097.css.map*/
