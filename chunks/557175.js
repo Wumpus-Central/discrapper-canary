@@ -59,7 +59,7 @@ function m(e) {
                                   value: m,
                                   onChange: h,
                                   placeholder: C?.app_name_placeholder ?? "my-app",
-                                  maxLength: 320,
+                                  maxLength: 343,
                                   autoFocus: !0,
                               }),
                               (0, s.jsx)(v.E, {
