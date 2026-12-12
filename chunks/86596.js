@@ -11,7 +11,7 @@ var r = n(284009),
 n(321073);
 var _ = n(499979),
     E = n(451988),
-    A = n(313762),
+    A = n(673779),
     f = n(507821);
 class h {
     _report;
@@ -337,6 +337,9 @@ class X extends A.A {
     }
     _getDaveVoiceStateUserIds() {
         return [this.userId, this.streamContext.ownerId, ...L.A.getViewerIds(this.streamKey).map((e) => e)];
+    }
+    _measuresDaveKeyHolderDisplay() {
+        return !1;
     }
     _isDaveStreamOwner() {
         return this.isOwner;
