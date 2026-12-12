@@ -12,12 +12,12 @@
                     let { url: t, ticket: s, builder: o = !1, onEvent: i, onPong: n, onClose: r, onError: c } = e;
                     this.close();
                     let h = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
-                        k = new URLSearchParams({ ticket: s, debug: "on_demand", builder: o ? "1" : "0" }),
-                        d = new WebSocket(`${h}/agent/ws?${k}`);
-                    ((this.socket = d),
-                        d.addEventListener("message", (e) => {
+                        a = new URLSearchParams({ ticket: s, debug: "on_demand", builder: o ? "1" : "0" }),
+                        k = new WebSocket(`${h}/agent/ws?${a}`);
+                    ((this.socket = k),
+                        k.addEventListener("message", (e) => {
                             let t;
-                            if (this.socket === d) {
+                            if (this.socket === k) {
                                 if ("pong" === e.data) return void n?.();
                                 try {
                                     t = JSON.parse(e.data);
@@ -28,11 +28,11 @@
                                 ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), i(t));
                             }
                         }),
-                        d.addEventListener("error", (e) => {
-                            this.socket === d && c?.(e);
+                        k.addEventListener("error", (e) => {
+                            this.socket === k && c?.(e);
                         }),
-                        d.addEventListener("close", () => {
-                            this.socket === d && r?.();
+                        k.addEventListener("close", () => {
+                            this.socket === k && r?.();
                         }));
                 }
                 sendPublishScheduleMessage(e) {
@@ -93,7 +93,7 @@
                 }
                 sendPublishOptions(e) {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
-                    this.socket.send(JSON.stringify({ type: "publish_options", nonce: e }));
+                    this.socket.send(JSON.stringify({ type: "publish_options", nonce: e, app_name: !0 }));
                 }
                 sendCaptureCover(e) {
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
@@ -112,6 +112,7 @@
                             ...(null != t.removedAppChannelIds && t.removedAppChannelIds.length > 0
                                 ? { removed_app_channel_ids: t.removedAppChannelIds }
                                 : {}),
+                            ...(null != t.externalAppName ? { external_app: t.externalAppName } : {}),
                         }),
                     );
                 }

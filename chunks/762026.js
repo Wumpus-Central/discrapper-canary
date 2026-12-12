@@ -11,8 +11,8 @@ let s = { live: n.default.MLa86y, preview: n.default["6uafcy"] },
 function o(e, l, t, r) {
     let i =
         "live" !== l || e.targetLive
-            ? r && "preview" === l && e.callerLiveOnVibeyard
-                ? a.intl.string(n.default.bSQXpN)
+            ? r && "preview" === l && e.callerHostedExternally
+                ? (e.callerLiveUnavailableReason ?? a.intl.string(n.default.mucSNG))
                 : void 0
             : a.intl.formatToPlainString(n.default.GNcOoY, { target: e.target });
     return { data: l, label: a.intl.string(s[l]), description: i, disabled: null != i && l !== t };
@@ -79,7 +79,10 @@ t.d(
                 targetLive: e.live,
                 targetHasPreview: e.hasPreview,
                 callerHasPreview: l.has_preview,
-                callerLiveOnVibeyard: !0 === l.live_on_vibeyard,
+                callerHostedExternally: !0 === l.live_hosted_externally,
+                ...("string" == typeof l.live_unavailable_reason && {
+                    callerLiveUnavailableReason: l.live_unavailable_reason,
+                }),
             };
         },
         cs: function (e, l) {
@@ -89,7 +92,7 @@ t.d(
                 targetLive: l.live,
                 targetHasPreview: l.has_preview,
                 callerHasPreview: e.hasPreview,
-                callerLiveOnVibeyard: !1,
+                callerHostedExternally: !1,
             };
         },
         ft: function (e, l) {

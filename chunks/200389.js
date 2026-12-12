@@ -1,16 +1,15 @@
-var e = r(28883),
-    n = r(516288),
-    l = r(373540);
-r.d(
-    o,
+var e = o(28883),
+    n = o(373540);
+o.d(
+    r,
     {},
     {
-        promptPublishApproval: function (p) {
-            let o = p.includes("/enroll/") ? "enroll" : "publish";
-            (0, e.d)(p, o) &&
-                (0, l.A)(
-                    "enroll" === o ? n.k.PUBLISH_ENROLL_APPROVAL_REQUIRED : n.k.PUBLISH_APPROVAL_REQUIRED,
-                    void 0,
+        promptPublishApproval: function (p, r) {
+            let o = (0, e.jV)(p);
+            (0, e.dd)(p, o) &&
+                (0, n.A)(
+                    e.TU[o],
+                    r,
                     () => {
                         window.open(p, "_blank", "noopener,noreferrer");
                     },

@@ -10,9 +10,10 @@ let o = new Map(),
     _ = new Map(),
     E = new Map(),
     A = new Map(),
-    f = new Set(),
-    h = [];
-class I extends i.Ay.Store {
+    f = new Map(),
+    h = new Set(),
+    I = [];
+class p extends i.Ay.Store {
     initialize() {
         this.waitFor(s.Ay);
     }
@@ -25,46 +26,49 @@ class I extends i.Ay.Store {
     getPublishApprovalUrl(e) {
         return c.get(e) ?? null;
     }
-    getPublishProgress(e) {
+    getPublishApprovalCopy(e) {
         return u.get(e) ?? null;
     }
-    getSafetyRecheck(e) {
-        return A.get(e) ?? null;
-    }
-    getPublishAdds(e) {
-        return E.get(e) ?? null;
-    }
-    getPublishFailure(e) {
+    getPublishProgress(e) {
         return _.get(e) ?? null;
     }
+    getSafetyRecheck(e) {
+        return f.get(e) ?? null;
+    }
+    getPublishAdds(e) {
+        return A.get(e) ?? null;
+    }
+    getPublishFailure(e) {
+        return E.get(e) ?? null;
+    }
     isAppChannelPending(e) {
-        return f.has(e);
+        return h.has(e);
     }
 }
-let p = [],
-    m = [],
+let m = [],
     g = [],
-    T = new I(a.h, {
+    T = [],
+    S = new p(a.h, {
         LOGOUT: function () {
             if (
                 0 === o.size &&
                 0 === d.size &&
                 0 === c.size &&
-                0 === u.size &&
                 0 === _.size &&
                 0 === E.size &&
                 0 === A.size &&
-                0 === f.size
+                0 === f.size &&
+                0 === h.size
             )
                 return !1;
-            (o.clear(), d.clear(), c.clear(), u.clear(), _.clear(), E.clear(), A.clear(), f.clear());
+            (o.clear(), d.clear(), c.clear(), u.clear(), _.clear(), E.clear(), A.clear(), f.clear(), h.clear());
         },
         CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
             let t = !1;
             for (let e of o.keys()) null == s.Ay.getProject(e) && (o.delete(e), (t = !0));
             for (let e of c.keys()) null == s.Ay.getProject(e) && (c.delete(e), (t = !0));
-            for (let e of u.keys()) null == s.Ay.getProject(e) && (u.delete(e), (t = !0));
             for (let e of _.keys()) null == s.Ay.getProject(e) && (_.delete(e), (t = !0));
+            for (let e of E.keys()) null == s.Ay.getProject(e) && (E.delete(e), (t = !0));
             if (!t) return !1;
         },
         CONJURE_PROJECT_PUBLISH_STATUS_UPDATE: function (e) {
@@ -74,105 +78,119 @@ let p = [],
                     publishState: i,
                     surface: a,
                     previewAppChannels: s,
-                    newAppChannels: A = m,
-                    previewDevicePermissions: f = p,
-                    publishedRevision: I = null,
-                    publishedAt: T = null,
+                    newAppChannels: u = g,
+                    previewDevicePermissions: f = m,
+                    publishedRevision: h = null,
+                    publishedAt: p = null,
                     publishing: S = !1,
                     patchNotesSent: N,
                     newUiUnpublished: C = !1,
                     safetyHold: O = !1,
-                    views: R = null,
-                    pendingChangesSummary: y = g,
-                    pendingChangesSummaryLoading: L = !1,
+                    externalApp: R = null,
+                    externalAppDisabled: y = !1,
+                    externalAppTitle: L = null,
+                    externalAppBody: b = null,
+                    views: D = null,
+                    pendingChangesSummary: v = T,
+                    pendingChangesSummaryLoading: P = !1,
                 } = e,
-                b = !S && c.delete(n),
-                D = !S && u.delete(n),
-                v = !S && !d.has(n) && E.delete(n),
-                P = o.get(n),
-                M = (S || (null != P && P.publishedRevision !== I)) && _.delete(n),
-                U =
+                M = !S && c.delete(n),
+                U = !S && _.delete(n),
+                w = !S && !d.has(n) && A.delete(n),
+                G = o.get(n),
+                x = (S || (null != G && G.publishedRevision !== h)) && E.delete(n),
+                k =
                     null == N ||
-                    ((t = P?.patchNotesSent ?? h),
+                    ((t = G?.patchNotesSent ?? I),
                     t.length === N.length &&
                         t.every(
                             (e, t) => e.publishedRevision === N[t].publishedRevision && e.messageId === N[t].messageId,
                         ))
-                        ? (P?.patchNotesSent ?? h)
+                        ? (G?.patchNotesSent ?? I)
                         : N;
             if (
-                !b &&
-                !D &&
-                !v &&
                 !M &&
-                P?.publishState === i &&
-                P.surface === a &&
-                (0, r.v)(P.previewAppChannels, s) &&
-                (0, r.v)(P.newAppChannels ?? m, A) &&
-                (0, r.v)(P.previewDevicePermissions ?? p, f) &&
-                P.publishedRevision === I &&
-                P.publishedAt === T &&
-                P.publishing === S &&
-                P.patchNotesSent === U &&
-                P.newUiUnpublished === C &&
-                (P.safetyHold ?? !1) === O &&
-                (0, l.t)(P.views ?? null, R) &&
-                (0, r.v)(P.pendingChangesSummary ?? g, y) &&
-                (P.pendingChangesSummaryLoading ?? !1) === L
+                !U &&
+                !w &&
+                !x &&
+                G?.publishState === i &&
+                G.surface === a &&
+                (0, r.v)(G.previewAppChannels, s) &&
+                (0, r.v)(G.newAppChannels ?? g, u) &&
+                (0, r.v)(G.previewDevicePermissions ?? m, f) &&
+                G.publishedRevision === h &&
+                G.publishedAt === p &&
+                G.publishing === S &&
+                G.patchNotesSent === k &&
+                G.newUiUnpublished === C &&
+                (G.safetyHold ?? !1) === O &&
+                (G.externalApp ?? null) === R &&
+                (G.externalAppDisabled ?? !1) === y &&
+                (G.externalAppTitle ?? null) === L &&
+                (G.externalAppBody ?? null) === b &&
+                (0, l.t)(G.views ?? null, D) &&
+                (0, r.v)(G.pendingChangesSummary ?? T, v) &&
+                (G.pendingChangesSummaryLoading ?? !1) === P
             )
                 return !1;
             o.set(n, {
                 publishState: i,
                 surface: a,
                 previewAppChannels: s,
-                newAppChannels: A,
+                newAppChannels: u,
                 previewDevicePermissions: f,
-                publishedRevision: I,
-                publishedAt: T,
+                publishedRevision: h,
+                publishedAt: p,
                 publishing: S,
-                patchNotesSent: U,
+                patchNotesSent: k,
                 newUiUnpublished: C,
                 safetyHold: O,
-                views: R,
-                pendingChangesSummary: y,
-                pendingChangesSummaryLoading: L,
+                externalApp: R,
+                externalAppDisabled: y,
+                externalAppTitle: L,
+                externalAppBody: b,
+                views: D,
+                pendingChangesSummary: v,
+                pendingChangesSummaryLoading: P,
             });
         },
         CONJURE_PROJECT_PUBLISH_START: function (e) {
             let { projectId: t, adds: n } = e;
-            (d.add(t), _.delete(t), null == n ? E.delete(t) : E.set(t, n));
+            (d.add(t), E.delete(t), null == n ? A.delete(t) : A.set(t, n));
         },
         CONJURE_PROJECT_PUBLISH_SETTLE: function (e) {
             let { projectId: t } = e,
                 n = d.delete(t),
                 i = o.get(t)?.publishing !== !0,
-                r = i && u.delete(t),
-                a = i && E.delete(t);
+                r = i && _.delete(t),
+                a = i && A.delete(t);
             return n || r || a;
         },
         CONJURE_PROJECT_PUBLISH_FAILED: function (e) {
             let { projectId: t, message: n } = e;
-            if (_.get(t) === n) return !1;
-            _.set(t, n);
+            if (E.get(t) === n) return !1;
+            E.set(t, n);
         },
         CONJURE_PROJECT_PUBLISH_APPROVAL: function (e) {
-            let { projectId: t, approvalUrl: n } = e;
-            return null == n ? c.delete(t) : c.get(t) !== n && void c.set(t, n);
+            let { projectId: t, approvalUrl: n, approvalCopy: i } = e;
+            return null == n
+                ? (u.delete(t), c.delete(t))
+                : c.get(t) !== n && void (c.set(t, n), null == i ? u.delete(t) : u.set(t, i));
         },
         CONJURE_PROJECT_SAFETY_RECHECK: function (e) {
             let { projectId: t, recheck: n } = e;
-            if (null == n) return A.delete(t);
-            A.set(t, n);
+            if (null == n) return f.delete(t);
+            f.set(t, n);
         },
         CONJURE_PROJECT_PUBLISH_PROGRESS: function (e) {
             let { projectId: t, progress: n } = e;
-            if (u.get(t)?.stage === n.stage) return !1;
-            u.set(t, n);
+            if (_.get(t)?.stage === n.stage) return !1;
+            _.set(t, n);
         },
         CONJURE_PROJECT_APP_CHANNEL_PENDING: function (e) {
             let { projectId: t, pending: n } = e;
-            if (f.has(t) === n) return !1;
-            n ? f.add(t) : f.delete(t);
+            if (h.has(t) === n) return !1;
+            n ? h.add(t) : h.delete(t);
         },
         CONJURE_PROJECT_PATCH_NOTES_SENT: function (e) {
             let { projectId: t, sent: n } = e,
@@ -181,14 +199,14 @@ let p = [],
             o.set(t, {
                 ...i,
                 patchNotesSent: [
-                    ...(i.patchNotesSent ?? h).filter((e) => e.publishedRevision !== n.publishedRevision),
+                    ...(i.patchNotesSent ?? I).filter((e) => e.publishedRevision !== n.publishedRevision),
                     n,
                 ],
             });
         },
         CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
             let { projectId: t } = e;
-            (o.delete(t), d.delete(t), c.delete(t), u.delete(t), _.delete(t), E.delete(t), A.delete(t), f.delete(t));
+            (o.delete(t), d.delete(t), c.delete(t), _.delete(t), E.delete(t), A.delete(t), f.delete(t), h.delete(t));
         },
     });
-n.d(t, {}, { A: T });
+n.d(t, {}, { A: S });

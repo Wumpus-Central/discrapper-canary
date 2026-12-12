@@ -1,4 +1,4 @@
-n.d(t, { A: () => C });
+n.d(t, { A: () => b });
 var l = n(858899),
     i = n(582128),
     r = n(738604),
@@ -6,45 +6,80 @@ var l = n(858899),
     u = n(146587),
     o = n(373540),
     s = n(477900),
-    c = n(404938),
-    d = n(771871),
-    p = n(192308);
-function f(e) {
+    d = n(404938),
+    c = n(331322),
+    p = n(771871),
+    f = n(95477),
+    v = n(834730),
+    g = n(192308);
+function m(e) {
     let { options: t, onDone: n, transitionState: l, onClose: r } = e,
-        [o, p] = i.useState(t.selected_destination_id),
-        f = u.intl.string(a.default.lJrOGW);
-    return (0, s.jsx)(c.a, {
+        [o, g] = i.useState(t.selected_destination_id),
+        [m, h] = i.useState(""),
+        y = u.intl.string(a.default.lJrOGW),
+        C = t.destinations.find((e) => {
+            let { id: t } = e;
+            return t === o;
+        }),
+        A = C?.needs_app_name === !0;
+    return (0, s.jsx)(d.a, {
         transitionState: l,
         onClose: r,
-        title: f,
+        title: y,
         size: "sm",
         actions: [
             { text: u.intl.string(a.default.y83r6D), variant: "secondary", onClick: r },
             {
                 text: u.intl.string(a.default.zh1Izp),
                 variant: "primary",
+                disabled: A && "" === m.trim(),
                 onClick: () => {
-                    (n(o), r());
+                    (n(A ? { destinationId: o, externalAppName: m.trim() } : { destinationId: o }), r());
                 },
             },
         ],
-        children: (0, s.jsx)(d.z, {
-            label: f,
-            options: t.destinations.map((e) => {
-                let { id: t, label: n } = e;
-                return { name: n, value: t };
-            }),
-            value: o,
-            onChange: p,
+        children: (0, s.jsxs)(c.B, {
+            gap: 16,
+            children: [
+                (0, s.jsx)(p.z, {
+                    label: y,
+                    options: t.destinations.map((e) => {
+                        let { id: t, label: n } = e;
+                        return { name: n, value: t };
+                    }),
+                    value: o,
+                    onChange: g,
+                }),
+                A
+                    ? (0, s.jsxs)(c.B, {
+                          gap: 8,
+                          children: [
+                              (0, s.jsx)(f.k, {
+                                  label: C?.app_name_label ?? u.intl.string(a.default.tufeL9),
+                                  value: m,
+                                  onChange: h,
+                                  placeholder: C?.app_name_placeholder ?? "my-app",
+                                  maxLength: 320,
+                                  autoFocus: !0,
+                              }),
+                              (0, s.jsx)(v.E, {
+                                  variant: "body-sm/normal",
+                                  color: "text-muted",
+                                  children: C?.app_name_hint ?? u.intl.string(a.default.sQiF4T),
+                              }),
+                          ],
+                      })
+                    : null,
+            ],
         }),
     });
 }
-var v = n(962998),
-    g = n(855986),
-    m = n(722701);
-function h(e) {
+var h = n(962998),
+    y = n(855986),
+    C = n(722701);
+function A(e) {
     let { projectId: t, ...n } = e,
-        l = (0, g.bG)([m.A], () => m.A.getSafetyRecheck(t), [t]),
+        l = (0, y.bG)([C.A], () => C.A.getSafetyRecheck(t), [t]),
         i = (function (e) {
             switch (e?.status) {
                 case void 0:
@@ -71,7 +106,7 @@ function h(e) {
                 ? { title: u.intl.string(a.default.vVnbEq), body: u.intl.string(a.default["qY/RLI"]) }
                 : { title: u.intl.string(a.default.ebqlWe), body: u.intl.string(a.default.UOr0cK) },
         o = { text: u.intl.string(u.t.BddRzS), onClick: n.onClose };
-    return (0, s.jsx)(c.a, {
+    return (0, s.jsx)(d.a, {
         ...n,
         title: r.title,
         subtitle: r.body,
@@ -86,22 +121,22 @@ function h(e) {
                           text: u.intl.string(a.default["nmwy0/"]),
                           variant: "primary",
                           loading: l?.status === "pending",
-                          onClick: () => (0, v.zu)(t),
+                          onClick: () => (0, h.zu)(t),
                       },
                   ],
     });
 }
-let y = {
+let _ = {
     showPublishBlocked: o.A,
     showSafetyHold: function (e) {
-        ((0, v.$N)(e), (0, p.qf)((t) => (0, s.jsx)(h, { ...t, projectId: e })));
+        ((0, h.$N)(e), (0, g.qf)((t) => (0, s.jsx)(A, { ...t, projectId: e })));
     },
     promptPublishDestination: function (e) {
         return new Promise((t) => {
             let n = null;
-            (0, p.qf)(
+            (0, g.qf)(
                 (t) =>
-                    (0, s.jsx)(f, {
+                    (0, s.jsx)(m, {
                         ...t,
                         options: e,
                         onDone: (e) => {
@@ -115,18 +150,18 @@ let y = {
     showError: (e) => (0, l.P0)({ text: e, variant: "critical" }),
     showConfirmation: (e) => (0, l.P0)({ text: e, variant: "success" }),
 };
-function C(e, t, n) {
-    let l, o, s, c;
+function b(e, t, n) {
+    let l, o, s, d;
     return (
-        (l = i.useMemo(() => ({ guildId: t, platform: y, busy: n }), [t, y, n])),
+        (l = i.useMemo(() => ({ guildId: t, platform: _, busy: n }), [t, _, n])),
         (o = (0, r.Ay)(e, l)),
-        (c = "up_to_date" === (s = o?.state ?? "hidden") || "auto_synced" === s),
+        (d = "up_to_date" === (s = o?.state ?? "hidden") || "auto_synced" === s),
         {
             publishOptions: l,
             publish: o,
             state: s,
-            variant: c ? "secondary" : "primary",
-            text: c ? u.intl.string(a.default.kAfbEN) : (o?.label ?? u.intl.string(a.default["120EFN"])),
+            variant: d ? "secondary" : "primary",
+            text: d ? u.intl.string(a.default.kAfbEN) : (o?.label ?? u.intl.string(a.default["120EFN"])),
             indicator: "publishing" === s ? "publishing" : "action_needed" === s ? "unpublished" : null,
             hint: o?.failure ?? ("auto_synced" === s ? u.intl.string(a.default.W4LzCY) : null),
             pendingChanges: null != o && (o.isUpdate || o.status?.publishState === "not_live"),

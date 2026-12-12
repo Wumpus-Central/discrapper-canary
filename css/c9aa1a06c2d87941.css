@@ -267,19 +267,19 @@
 }
 
 .projectMainFallback_gxtY1y {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     min-height: 0;
     min-width: 0
 }
 
-.projectMainFallback_gxtY1y,
-.projectUnavailable_gxtY1y {
-    display: flex;
-    flex: 1;
-    flex-direction: column
-}
-
+.externalAppPanel_gxtY1y,
 .projectUnavailable_gxtY1y {
     align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     gap: var(--space-12);
     justify-content: center;
     padding: var(--space-24);
@@ -349,4 +349,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=c31427d12f5cf992.css.map*/
+/*# sourceMappingURL=c9aa1a06c2d87941.css.map*/

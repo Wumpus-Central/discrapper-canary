@@ -1,48 +1,60 @@
-var e,
-    a = n(258576),
-    l = n(146587),
-    r =
-        (((e = {}).PUBLISH_APPROVAL_REQUIRED = "publish-approval-required"),
-        (e.PUBLISH_ENROLL_APPROVAL_REQUIRED = "publish-enroll-approval-required"),
-        (e.NO_PREVIEW = "no-preview"),
-        (e.MISSING_MANAGE_SERVER = "missing-manage-server"),
-        (e.MISSING_MANAGE_CHANNELS = "missing-manage-channels"),
-        e);
+var r,
+    l = n(258576),
+    i = n(146587),
+    s =
+        (((r = {}).PUBLISH_APPROVAL_REQUIRED = "publish-approval-required"),
+        (r.PUBLISH_ENROLL_APPROVAL_REQUIRED = "publish-enroll-approval-required"),
+        (r.PUBLISH_LINK_APPROVAL_REQUIRED = "publish-link-approval-required"),
+        (r.NO_PREVIEW = "no-preview"),
+        (r.MISSING_MANAGE_SERVER = "missing-manage-server"),
+        (r.MISSING_MANAGE_CHANNELS = "missing-manage-channels"),
+        r);
 n.d(
-    i,
+    t,
     {},
     {
-        k: r,
-        t: function (t, i) {
-            switch (t) {
+        k: s,
+        t: function (e, t) {
+            switch (e) {
                 case "publish-approval-required":
                     return {
-                        title: l.intl.string(a.default["5qiUbF"]),
-                        body: l.intl.string(a.default["8kdvyn"]),
-                        action: l.intl.string(a.default.z25acw),
-                        cancel: l.intl.string(l.t["ETE/oC"]),
+                        title: t?.title ?? i.intl.string(l.default["5qiUbF"]),
+                        body: t?.body ?? i.intl.string(l.default["8kdvyn"]),
+                        action: i.intl.string(l.default.z25acw),
+                        cancel: i.intl.string(i.t["ETE/oC"]),
                     };
                 case "publish-enroll-approval-required":
                     return {
-                        title: l.intl.string(a.default.UO6m21),
-                        body: l.intl.string(a.default.THVBXs),
-                        action: l.intl.string(a.default.z25acw),
-                        cancel: l.intl.string(l.t["ETE/oC"]),
+                        title: t?.title ?? i.intl.string(l.default.UO6m21),
+                        body: t?.body ?? i.intl.string(l.default.THVBXs),
+                        action: i.intl.string(l.default.z25acw),
+                        cancel: i.intl.string(i.t["ETE/oC"]),
+                    };
+                case "publish-link-approval-required":
+                    return {
+                        title: t?.title ?? i.intl.string(l.default["6yJrna"]),
+                        body: t?.body ?? i.intl.string(l.default.XFjPBA),
+                        action: i.intl.string(l.default.z25acw),
+                        cancel: i.intl.string(i.t["ETE/oC"]),
                     };
                 case "no-preview":
                     return {
-                        title: l.intl.string(a.default.ZNGLFE),
-                        body: l.intl.string(a.default.ffxKGK),
-                        action: l.intl.string(a.default["/omTNx"]),
+                        title: i.intl.string(l.default.ZNGLFE),
+                        body: i.intl.string(l.default.ffxKGK),
+                        action: i.intl.string(l.default["/omTNx"]),
                     };
                 case "missing-manage-server":
-                    return { title: l.intl.string(a.default.qpffbI), body: i ?? "", action: l.intl.string(l.t.BddRzS) };
+                    return {
+                        title: i.intl.string(l.default.qpffbI),
+                        body: t?.body ?? "",
+                        action: i.intl.string(i.t.BddRzS),
+                    };
                 case "missing-manage-channels":
                     return {
-                        title: l.intl.string(a.default.qpffbI),
-                        body: i ?? "",
-                        action: l.intl.string(a.default.dVtQRH),
-                        cancel: l.intl.string(l.t["ETE/oC"]),
+                        title: i.intl.string(l.default.qpffbI),
+                        body: t?.body ?? "",
+                        action: i.intl.string(l.default.dVtQRH),
+                        cancel: i.intl.string(i.t["ETE/oC"]),
                     };
             }
         },

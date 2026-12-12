@@ -9,7 +9,7 @@ let i = Object.freeze({
         OVERLAY: 7,
         ACTIVITY: 8,
     }),
-    r = Object.freeze({ GUILD_COLLABORATION: 1, PUBLIC: 2 });
+    r = Object.freeze({ GUILD_COLLABORATION: 1, PUBLIC: 2, EXTERNAL_APP: 8 });
 n.d(
     t,
     {},
@@ -20,6 +20,9 @@ n.d(
         },
         O8: function (e) {
             return !0 === e.has_full_access;
+        },
+        Um: function (e) {
+            return ((e.flags ?? 0) & r.EXTERNAL_APP) != 0;
         },
         XE: function (e) {
             return ((e.flags ?? 0) & r.PUBLIC) != 0;
