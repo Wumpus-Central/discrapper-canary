@@ -110,19 +110,19 @@ function R(e) {
     }
     p && s.H2(n, f);
 }
-function O(e) {
+function P(e) {
     let t = y.n$(e);
     if (null == t) return { command: null, commandText: null };
     let [n] = t,
         l = n.children[0];
     return b.l5.isText(l) ? { command: n.command, commandText: l.text } : { command: n.command, commandText: null };
 }
-function P(e, t) {
+function O(e, t) {
     let n = y.O7(e)[0];
     t();
     let l = b.ZF.toPoint(e.selection);
     if (null == l || n === y.O7(e)[0]) return;
-    let { command: i, commandText: r } = O(e);
+    let { command: i, commandText: r } = P(e);
     !(null == i || null == r || r.endsWith(" ")) &&
         b.Kh.equals(l, { path: v.fP, offset: i.displayName.length + 1 }) &&
         I.b.insertText(e, " ");
@@ -188,19 +188,19 @@ n.d(
                 (e.isInline = (e) => !!N.has(e.type) || h(e)),
                 (e.isVoid = (e) => !!("applicationCommandOption" === e.type && k.has(e.optionType)) || g(e)),
                 (e.deleteBackward = (t) => {
-                    P(e, () => E(t));
+                    O(e, () => E(t));
                 }),
                 (e.deleteForward = (t) => {
-                    P(e, () => L(t));
+                    O(e, () => L(t));
                 }),
                 (e.deleteFragment = (t) => {
-                    P(e, () => D(t));
+                    O(e, () => D(t));
                 }));
             let M = null,
                 U = null,
                 V = null,
-                F = null,
-                W = null;
+                W = null,
+                F = null;
             return (
                 (e.onChange = () => {
                     if (null != t) {
@@ -210,8 +210,8 @@ n.d(
                             b.VW.richValue(e) !== M ||
                             !b.Ot.equals(e.selection, U) ||
                             n.activeCommand !== V ||
-                            null == W ||
-                            a.some((e, t) => W[t] !== e)
+                            null == F ||
+                            a.some((e, t) => F[t] !== e)
                         ) {
                             let u = A.o.withMergedEntry(e, () =>
                                 (function (e) {
@@ -222,7 +222,7 @@ n.d(
                                             commandChanged: u,
                                             previousOptionValues: d,
                                         } = e,
-                                        { command: h, commandText: g } = O(t),
+                                        { command: h, commandText: g } = P(t),
                                         S = n.activeCommand,
                                         E = t.chatInputType.commands?.enabled === !0,
                                         A = null != p.A.getPendingReply(a.id);
@@ -455,14 +455,14 @@ n.d(
                                     storeCommandState: n,
                                     channel: t,
                                     commandChanged: n.activeCommand?.id !== V?.id,
-                                    previousOptionValues: F,
+                                    previousOptionValues: W,
                                 }),
                             );
                             if (null != u) {
                                 let t = A.o.currentEntry(e);
-                                (null != t && (t.commandId = u.commandId), (F = u.optionValues));
-                            } else F = null;
-                            ((M = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (W = a));
+                                (null != t && (t.commandId = u.commandId), (W = u.optionValues));
+                            } else W = null;
+                            ((M = b.VW.richValue(e)), (U = e.selection), (V = n.activeCommand), (F = a));
                         }
                     }
                     S();

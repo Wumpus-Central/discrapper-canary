@@ -1,4 +1,4 @@
-r.exports = {
+p.exports = {
     SW: "popout_d7pfz2",
     Qs: "content_d7pfz2",
     wx: "header_d7pfz2",

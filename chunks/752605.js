@@ -1,4 +1,4 @@
-n.d(t, { A: () => P });
+n.d(t, { A: () => b });
 var l = n(582128),
     i = n(71393),
     r = n(260498),
@@ -6,8 +6,8 @@ var l = n(582128),
     u = n(959508),
     o = n(505807),
     s = n(29790),
-    c = n(722701),
-    d = n(984782),
+    d = n(722701),
+    c = n(984782),
     p = n(381991),
     f = n(134431),
     v = n(962998),
@@ -20,11 +20,11 @@ var y = n(477900),
     C = n(192308);
 let A = "conjure-publish";
 function _(e, t) {
-    return !0 === t.busy || (0, g.t8)(e) || c.A.isProjectPublishing(e);
+    return !0 === t.busy || (0, g.t8)(e) || d.A.isProjectPublishing(e);
 }
-function P(e, t, P) {
-    let b = l.useContext(g.bI),
-        w = P ?? b;
+function b(e, t, b) {
+    let P = l.useContext(g.bI),
+        w = b ?? P;
     return l.useCallback(
         (l) => {
             null == e ||
@@ -32,15 +32,15 @@ function P(e, t, P) {
                 null == w ||
                 t.disabled ||
                 (async function (e, t, l) {
-                    let P = { projectId: e, publishOptions: l, entryPoint: t },
-                        b = _(e, l)
+                    let b = { projectId: e, publishOptions: l, entryPoint: t },
+                        P = _(e, l)
                             ? "not_listed"
                             : await (async function (e) {
                                   let { projectId: t } = e;
                                   if ((0, m.EC)(t)) return ((0, m.GC)(), "shown");
                                   if (h(t)) return "cancelled";
                                   let n = r.Ay.getProject(t),
-                                      l = c.A.getPublishStatus(t);
+                                      l = d.A.getPublishStatus(t);
                                   if (null == n || !(0, f.SB)(l)) return "not_listed";
                                   l?.publishState === "live_outdated" &&
                                       (l.pendingChangesSummary?.length ?? 0) === 0 &&
@@ -55,20 +55,20 @@ function P(e, t, P) {
                                   } finally {
                                       (0, m.Rr)(t, !1);
                                   }
-                              })(P);
-                    if ("shown" !== b && "cancelled" !== b) {
+                              })(b);
+                    if ("shown" !== P && "cancelled" !== P) {
                         if (
                             (function (e, t) {
                                 let n = r.Ay.getProject(e);
                                 if (null == n || _(e, t)) return !1;
-                                let l = c.A.getPublishStatus(e),
+                                let l = d.A.getPublishStatus(e),
                                     p = (0, a.P8)(
                                         n,
                                         null == n.guild_id ? null : i.A.getGuild(n.guild_id),
                                         r.Ay.getIntegrationStatus(e),
                                     );
                                 return (
-                                    null != (0, d.a1)(n, l, p) ||
+                                    null != (0, c.a1)(n, l, p) ||
                                     (l?.safetyHold !== !0 &&
                                         ((0, s.oH)(l?.views) ||
                                             (0, o.T)(l?.views, u.A.getPending(e), {
@@ -98,7 +98,7 @@ function P(e, t, P) {
                                         n.e(425420),
                                         n.e(986805),
                                     ]).then(n.bind(n, 723220));
-                                    return (n) => (0, y.jsx)(e, { ...n, ...P, savingRef: t });
+                                    return (n) => (0, y.jsx)(e, { ...n, ...b, savingRef: t });
                                 },
                                 {
                                     modalKey: A,

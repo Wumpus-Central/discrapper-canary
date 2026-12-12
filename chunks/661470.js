@@ -1,67 +1,67 @@
-a.d(e, { x: () => v, D: () => x });
-var r = a(477900),
-    n = a(582128),
-    l = a(503698),
-    s = a.n(l),
-    i = a(939249),
-    o = a(834730),
-    c = a(43990),
-    d = a(789645),
-    u = a(5377),
-    m = a(73153),
-    h = a(258576),
-    f = a(146587),
-    g = a(319313),
-    p = a(767059);
-function v(t) {
-    let { note: e } = t,
-        [a, l] = n.useState(!1);
-    return (0, r.jsxs)(i.D, {
-        className: s()(g.Nr, { [g.yZ]: !a }),
-        "aria-expanded": a,
-        onClick: () => l((t) => !t),
+r.d(t, { x: () => x, D: () => p });
+var n = r(477900),
+    l = r(582128),
+    a = r(503698),
+    s = r.n(a),
+    i = r(939249),
+    o = r(834730),
+    d = r(43990),
+    c = r(789645),
+    u = r(5377),
+    m = r(73153),
+    h = r(258576),
+    f = r(146587),
+    g = r(319313),
+    v = r(767059);
+function x(e) {
+    let { note: t } = e,
+        [r, a] = l.useState(!1);
+    return (0, n.jsxs)(i.D, {
+        className: s()(g.Nr, { [g.yZ]: !r }),
+        "aria-expanded": r,
+        onClick: () => a((e) => !e),
         children: [
-            (0, r.jsx)("img", { className: g.my, src: p, alt: "" }),
-            (0, r.jsxs)("div", {
+            (0, n.jsx)("img", { className: g.my, src: v, alt: "" }),
+            (0, n.jsxs)("div", {
                 className: g.iU,
                 children: [
-                    (0, r.jsxs)("div", {
+                    (0, n.jsxs)("div", {
                         className: g.f9,
                         children: [
-                            (0, r.jsx)(o.E, {
+                            (0, n.jsx)(o.E, {
                                 tag: "span",
                                 variant: "body-md/semibold",
                                 color: "text-brand",
                                 children: f.intl.string(h.default.uk6jhJ),
                             }),
-                            (0, r.jsx)(o.E, {
+                            (0, n.jsx)(o.E, {
                                 tag: "span",
                                 variant: "body-xs/medium",
                                 color: "text-muted",
-                                children: (0, r.jsx)("time", {
-                                    dateTime: e.publishedAt.toISOString(),
-                                    children: (0, u.mk)(e.publishedAt),
+                                children: (0, n.jsx)("time", {
+                                    dateTime: t.publishedAt.toISOString(),
+                                    children: (0, u.mk)(t.publishedAt),
                                 }),
                             }),
                         ],
                     }),
-                    (0, r.jsx)(o.E, { variant: "body-md/normal", color: "text-default", children: e.body }),
+                    (0, n.jsx)(o.E, { variant: "body-md/normal", color: "text-default", children: t.body }),
                 ],
             }),
         ],
     });
 }
-function x(t) {
-    let { noteId: e } = t;
-    return (0, r.jsx)("div", {
+function p(e) {
+    let { noteId: t } = e;
+    return (0, n.jsx)("div", {
         className: g.X8,
-        children: (0, r.jsx)(c.$, {
+        children: (0, n.jsx)(d.$, {
             variant: "icon-only",
             size: "sm",
-            icon: d.XSmallIcon,
+            icon: c.XSmallIcon,
             text: f.intl.string(h.default.TQod19),
             onClick: () => {
-                m.h.dispatch({ type: "CONJURE_PATCH_NOTE_DISMISS", noteId: e });
+                m.h.dispatch({ type: "CONJURE_PATCH_NOTE_DISMISS", noteId: t });
             },
         }),
     });

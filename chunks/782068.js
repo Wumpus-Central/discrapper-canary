@@ -1,15 +1,15 @@
 (n(134528), n(947204));
 var r = n(855986),
     l = n(73153);
-let s = new Map(),
-    i = new Map(),
+let i = new Map(),
+    s = new Map(),
     a = new Map();
 class o extends r.Ay.Store {
     getCopy(e) {
-        return s.get(e) ?? null;
+        return i.get(e) ?? null;
     }
     getLastSync(e) {
-        return i.get(e) ?? null;
+        return s.get(e) ?? null;
     }
     getDownstreamUpdates(e) {
         return a.get(e) ?? null;
@@ -19,7 +19,7 @@ let d = new o(l.h, {
     CONJURE_COPY_STATE_SET: function (e) {
         let { projectId: t, event: n } = e;
         (a.delete(t),
-            s.set(t, {
+            i.set(t, {
                 sourceProjectId: n.source_project_id,
                 sourceName: n.source_name ?? null,
                 sourceApplicationId: n.source_application_id ?? null,
@@ -29,11 +29,11 @@ let d = new o(l.h, {
     CONJURE_COPY_SYNC_SET: function (e) {
         let { projectId: t, event: n } = e,
             r = Date.parse(n.at);
-        i.set(t, { status: n.status, atMs: Number.isNaN(r) ? null : r });
+        s.set(t, { status: n.status, atMs: Number.isNaN(r) ? null : r });
     },
     CONJURE_DOWNSTREAM_UPDATES_SET: function (e) {
         let { projectId: t, event: n } = e;
-        (s.delete(t), i.delete(t), a.set(t, { enabled: n.enabled, pending: !1, error: n.error ?? null }));
+        (i.delete(t), s.delete(t), a.set(t, { enabled: n.enabled, pending: !1, error: n.error ?? null }));
     },
     CONJURE_DOWNSTREAM_UPDATES_REQUEST: function (e) {
         let { projectId: t, enabled: n } = e;

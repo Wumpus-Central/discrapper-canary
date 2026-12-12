@@ -1,8 +1,8 @@
 var i,
     l = t(477900),
     s = t(582128),
-    r = t(503698),
-    a = t.n(r),
+    a = t(503698),
+    r = t.n(a),
     o = t(156150),
     c = t(696292),
     u = t(834730),
@@ -23,7 +23,7 @@ var v =
     (i[(i.SIXTEEN_BY_NINE = 1)] = "SIXTEEN_BY_NINE"),
     i);
 function N(e) {
-    let { context: n, activityItem: t, onClick: i, aspectRatio: r = 0, animatedDivClass: v, commandOrigin: N } = e,
+    let { context: n, activityItem: t, onClick: i, aspectRatio: a = 0, animatedDivClass: v, commandOrigin: N } = e,
         {
             onActivityItemSelected: _,
             imageBackground: T,
@@ -71,7 +71,7 @@ function N(e) {
                     return (0, l.jsx)("div", {
                         className: E.m9,
                         children: (0, l.jsx)("div", {
-                            className: a()(E.aF, E.pS),
+                            className: r()(E.aF, E.pS),
                             children: (0, l.jsx)(u.E, {
                                 variant: "body-sm/medium",
                                 color: "text-overlay-light",
@@ -106,7 +106,7 @@ function N(e) {
                             children: (i) =>
                                 (0, l.jsxs)(o.animated.div, {
                                     ref: i,
-                                    className: a()(e, E.LM, v, { [E.$g]: 0 === r, [E.J3]: 1 === r }),
+                                    className: r()(e, E.LM, v, { [E.$g]: 0 === a, [E.J3]: 1 === a }),
                                     style: { transform: n.to([0, 1], [1, 1.05]).to((e) => `scale(${e})`) },
                                     children: [
                                         (0, l.jsx)(C.A, {

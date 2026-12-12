@@ -1,4 +1,4 @@
-n.d(t, { a: () => B, A: () => W });
+n.d(t, { a: () => B, A: () => F });
 var l = n(582128),
     i = n(143236),
     r = n(719442),
@@ -39,7 +39,7 @@ function _(e) {
 function R(e) {
     return _(I.VW.getCurrentInline(e)?.[0]);
 }
-function O(e, t, n) {
+function P(e, t, n) {
     let l,
         i,
         r,
@@ -52,7 +52,7 @@ function O(e, t, n) {
           ? l.length
           : i) > 0 && C.b.delete(e, { distance: r, unit: "offset", reverse: n });
 }
-function P(e) {
+function O(e) {
     return { type: "other", mergeable: !1, createdAt: Date.now(), value: I.VW.richValue(e), selection: e.selection };
 }
 var w = n(113001),
@@ -104,8 +104,8 @@ function D(e, t, n) {
 var M = n(694403),
     U = n(323350),
     V = n(235599),
-    F = n(551483);
-function W(e) {
+    W = n(551483);
+function F(e) {
     let t = l.useContext(d.Ay),
         n = g.SI.useSetting(),
         i = (0, f.I2)({ location: "useEditor" }).enabled,
@@ -115,7 +115,7 @@ function W(e) {
             let l = (0, r.ie)();
             return (
                 (l.children = (0, S.x7)("")),
-                (l.selection = { anchor: F.K, focus: F.K }),
+                (l.selection = { anchor: W.K, focus: W.K }),
                 B({ ...e, editor: l, windowContext: t, previewMarkdown: n }),
                 (l.nativeMarkdownSyntax = u),
                 l
@@ -575,7 +575,7 @@ ${a.raw}
             ((e.history = { index: 0, stack: [] }),
                 (e.onChange = () => {
                     let { history: t } = e;
-                    (0 === t.stack.length && ((t.stack = [P(e)]), (t.index = 0)),
+                    (0 === t.stack.length && ((t.stack = [O(e)]), (t.index = 0)),
                         null != e.selection && (y.o.currentEntry(e).selection = e.selection),
                         (d = null),
                         o());
@@ -595,7 +595,7 @@ ${a.raw}
                     n(t);
                     let i = I.VW.richValue(e);
                     i !== h &&
-                        (0 === l.stack.length && ((l.stack = [P(e)]), (l.index = 0)),
+                        (0 === l.stack.length && ((l.stack = [O(e)]), (l.index = 0)),
                         y.o.isSaving(e) &&
                             ((function (e, t, n) {
                                 var l, i;
@@ -707,12 +707,12 @@ ${a.raw}
                                     r = !1;
                                 for (
                                     ;
-                                    null != l && null != (t = I.VW.getParentVoid(e, l)) && !F.XR.includes(t[0].type);
+                                    null != l && null != (t = I.VW.getParentVoid(e, l)) && !W.XR.includes(t[0].type);
                                 )
                                     ((l = I.VW.before(e, l, { unit: "offset" })), (r = !0));
                                 for (
                                     ;
-                                    null != i && null != (n = I.VW.getParentVoid(e, i)) && !F.XR.includes(n[0].type);
+                                    null != i && null != (n = I.VW.getParentVoid(e, i)) && !W.XR.includes(n[0].type);
                                 )
                                     ((i = I.VW.after(e, i, { unit: "offset" })), (r = !0));
                                 r &&
@@ -739,11 +739,11 @@ ${a.raw}
                             }),
                             (e.deleteBackward = (n) => {
                                 let l = I.ZF.toPoint(e.selection);
-                                "line" === n && null != l && R(e) ? O(e, l, !0) : t(n);
+                                "line" === n && null != l && R(e) ? P(e, l, !0) : t(n);
                             }),
                             (e.deleteForward = (t) => {
                                 let l = I.ZF.toPoint(e.selection);
-                                "line" === t && null != l && R(e) ? O(e, l, !1) : n(t);
+                                "line" === t && null != l && R(e) ? P(e, l, !1) : n(t);
                             }),
                             (e.insertText = (t) => {
                                 if (0 > t.indexOf("\r") && 0 > t.indexOf("\n")) return void i(t);

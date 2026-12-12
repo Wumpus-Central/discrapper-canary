@@ -1,8 +1,8 @@
 (n(323874), n(14289), n(35956));
 var r = n(73153),
     l = n(201718),
-    s = n(287809),
-    i = n(940874),
+    i = n(287809),
+    s = n(940874),
     a = n(649121),
     o = n(975189),
     d = n(688954),
@@ -16,7 +16,7 @@ var r = n(73153),
     E = n(855859),
     m = n(869018);
 let T = new Map();
-function C(e, t) {
+function S(e, t) {
     let n = T.get(e);
     null != n && (T.delete(e), clearTimeout(n.timeout), n.resolve(t));
 }
@@ -131,7 +131,7 @@ n.d(
             },
             widget_refreshed() {
                 !(async function () {
-                    let e = s.default.getCurrentUser()?.id;
+                    let e = i.default.getCurrentUser()?.id;
                     if (null != e)
                         try {
                             await l.A.fetchUserApplicationIdentitiesWithProfiles(e);
@@ -175,22 +175,22 @@ n.d(
             let t = (0, o.KY)(e);
             return null == t
                 ? Promise.resolve(null)
-                : (C(e, null),
+                : (S(e, null),
                   new Promise((n) => {
                       let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                          l = setTimeout(() => C(e, null), 45e3);
+                          l = setTimeout(() => S(e, null), 45e3);
                       T.set(e, { nonce: r, resolve: n, timeout: l });
                       try {
                           t.sendCaptureCover(r);
                       } catch {
-                          C(e, null);
+                          S(e, null);
                       }
                   }));
         },
         uk: {
             cover_capture(e, t) {
                 let { projectId: n } = t;
-                T.get(n)?.nonce === e.nonce && C(n, e.ok ? (e.screenshot_id ?? null) : null);
+                T.get(n)?.nonce === e.nonce && S(n, e.ok ? (e.screenshot_id ?? null) : null);
             },
             preview_app_published(e, t) {
                 let { projectId: n } = t,
@@ -199,7 +199,7 @@ n.d(
             },
             preview_ready(e, t) {
                 let { projectId: n } = t;
-                (0, i.OA)(n, e);
+                (0, s.OA)(n, e);
                 let r =
                     null != e.integration_installed && null != e.bot_permissions_changed
                         ? {

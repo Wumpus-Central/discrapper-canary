@@ -1,4 +1,4 @@
-n.d(t, { A: () => F });
+n.d(t, { A: () => W });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -28,13 +28,13 @@ var l = n(477900),
     j = n(326616),
     _ = n(652215),
     R = n(682901),
-    O = n(146587),
-    P = n(38134);
+    P = n(146587),
+    O = n(38134);
 function w(e) {
     let { className: t, onLearnMore: n } = e,
-        i = (0, j.A)({ location: "message_length_banner_cta", fallback: O.intl.string(O.t.pj0XBN) });
+        i = (0, j.A)({ location: "message_length_banner_cta", fallback: P.intl.string(P.t.pj0XBN) });
     return (0, l.jsx)("div", {
-        className: s()(P.v, t),
+        className: s()(O.v, t),
         children: (0, l.jsxs)(k.B, {
             direction: "horizontal",
             align: "center",
@@ -42,8 +42,8 @@ function w(e) {
             children: [
                 (0, l.jsx)(d.E, {
                     variant: "body-sm/normal",
-                    className: P.Q,
-                    children: O.intl.format(O.t.dDIU0a, { onLearnMore: n }),
+                    className: O.Q,
+                    children: P.intl.format(P.t.dDIU0a, { onLearnMore: n }),
                 }),
                 (0, l.jsx)(T.A, {
                     size: "sm",
@@ -85,7 +85,7 @@ function M(e) {
                 className: L.e7,
                 onClick: () => D(),
                 children: (0, l.jsx)(u.m, {
-                    text: O.intl.string(O.t["+eFIjX"]),
+                    text: P.intl.string(P.t["+eFIjX"]),
                     position: "top",
                     children: (0, l.jsx)(c.NitroWheelIcon, { size: "md", color: "currentColor", className: L.M2 }),
                 }),
@@ -97,14 +97,14 @@ function M(e) {
                     (0, l.jsx)(d.E, {
                         className: L.Qq,
                         variant: "body-sm/normal",
-                        children: O.intl.format(O.t.BNAIBU, { onLearnMore: D }),
+                        children: P.intl.format(P.t.BNAIBU, { onLearnMore: D }),
                     }),
                 ],
             });
 }
 var U = n(263582),
     V = n(412028);
-function F(e) {
+function W(e) {
     let { type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r, className: E } = e,
         y = g.at.useConfig({ location: "message_length_composer_layout" }, { autoTrackExposure: !1 }),
         A = (0, o.bG)([x.default], () => S.Ay.canUseIncreasedMessageLength(x.default.getCurrentUser())),
@@ -116,16 +116,16 @@ function F(e) {
         k = null != t.upsellLongMessages && !A,
         T = I - v,
         j = T > b;
-    (0, a.$)({ currentLength: v, maxLength: I, message: O.intl.string(O.t.c2Jqed) });
+    (0, a.$)({ currentLength: v, maxLength: I, message: P.intl.string(P.t.c2Jqed) });
     let _ =
             0 === T
-                ? O.intl.string(O.t.tU6YQ7)
+                ? P.intl.string(P.t.tU6YQ7)
                 : T > 0
-                  ? O.intl.formatToPlainString(O.t.qH8uFW, { count: T })
-                  : O.intl.string(O.t.YSRIqa),
+                  ? P.intl.formatToPlainString(P.t.qH8uFW, { count: T })
+                  : P.intl.string(P.t.YSRIqa),
         { analyticsLocations: R } = (0, m.Ay)(f.A.CHARACTER_COUNT),
-        { isVisible: P } = (0, U.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
-    if (!P) return null;
+        { isVisible: O } = (0, U.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
+    if (!O) return null;
     let w = T >= 0;
     return (0, l.jsx)(m.f5, {
         value: R,
@@ -137,7 +137,7 @@ function F(e) {
                     children: [
                         N && w
                             ? (0, l.jsx)(u.m, {
-                                  text: O.intl.formatToPlainString(O.t.vcvHa0, { maxLength: I }),
+                                  text: P.intl.formatToPlainString(P.t.vcvHa0, { maxLength: I }),
                                   position: "top",
                                   children: (0, l.jsx)(c.NitroWheelIcon, {
                                       size: "md",
@@ -161,7 +161,7 @@ function F(e) {
                               }),
                     ],
                 }),
-                (0, l.jsx)(h.A, { "aria-live": "polite", children: O.intl.format(O.t.qH8uFW, { count: T }) }),
+                (0, l.jsx)(h.A, { "aria-live": "polite", children: P.intl.format(P.t.qH8uFW, { count: T }) }),
                 k && !j
                     ? (0, l.jsx)(M, { className: V.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: T })
                     : null,

@@ -1,7 +1,7 @@
-var n,
-    r = l(998218);
-l(652215);
-var i = (((n = {}).YOUTUBE = "YouTube"), (n.TIKTOK = "TikTok"), (n.TWITCH = "Twitch"), n);
+var l,
+    r = n(998218);
+n(652215);
+var i = (((l = {}).YOUTUBE = "YouTube"), (l.TIKTOK = "TikTok"), (l.TWITCH = "Twitch"), l);
 let s = {
     YouTube: {
         params: { autoplay: "1", auto_play: "1", pageType: "2" },
@@ -30,26 +30,26 @@ let s = {
         },
     },
 };
-l.d(
+n.d(
     t,
     {},
     {
         PE: "allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts",
         mt: i,
-        x7: function (e, t, l) {
-            let n = s[t],
+        x7: function (e, t, n) {
+            let l = s[t],
                 i = r.A.toURLSafe(e ?? "");
             if (null === i) return "";
-            if (null == n) return i.toString();
-            if (null != n.stripParams) for (let e of n.stripParams) i.searchParams.delete(e);
-            if (null != n.params) for (let e in n.params) i.searchParams.set(e, n.params[e]);
-            if (null != n.appendParams)
-                for (let e in n.appendParams) for (let t of n.appendParams[e]) i.searchParams.append(e, t);
-            if (null != n.dynamicParams) {
-                let e = n.dynamicParams(l);
+            if (null == l) return i.toString();
+            if (null != l.stripParams) for (let e of l.stripParams) i.searchParams.delete(e);
+            if (null != l.params) for (let e in l.params) i.searchParams.set(e, l.params[e]);
+            if (null != l.appendParams)
+                for (let e in l.appendParams) for (let t of l.appendParams[e]) i.searchParams.append(e, t);
+            if (null != l.dynamicParams) {
+                let e = l.dynamicParams(n);
                 for (let t in e) {
-                    let l = e[t];
-                    null != l && i.searchParams.set(t, l);
+                    let n = e[t];
+                    null != n && i.searchParams.set(t, n);
                 }
             }
             return i.toString();

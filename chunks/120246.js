@@ -43,7 +43,7 @@ class R extends u.Ay.Store {
         return T.get(e);
     }
 }
-let O = new R(I.h, {
+let P = new R(I.h, {
     VOICE_CHANNEL_EFFECT_SEND: function (e) {
         let {
             soundId: t,
@@ -125,15 +125,15 @@ let O = new R(I.h, {
         (l.delete(t), (T = l));
     },
 });
-var P = n(173660),
+var O = n(173660),
     w = n(24898),
     L = n(994500),
     D = n(287809),
     M = n(562153),
     U = n(427262),
     V = n(435558),
-    F = n.n(V),
-    W = n(111159),
+    W = n.n(V),
+    F = n(111159),
     B = n(952270),
     G = n(320448),
     K = n(964486),
@@ -296,7 +296,7 @@ function ed(e) {
             return (0, i.jsx)(eo, {
                 icon: (0, i.jsx)("div", {
                     className: ea.EQ,
-                    children: (0, i.jsx)(W.ClydeIcon, { size: "refresh_sm" }),
+                    children: (0, i.jsx)(F.ClydeIcon, { size: "refresh_sm" }),
                 }),
                 title: es.intl.string(es.t.rWPrJC),
                 description: es.intl.string(es.t.ixMwGl),
@@ -344,7 +344,7 @@ function eh(e) {
             let { playedByUserIds: t, guildId: n, channelId: l } = e,
                 i = t.size,
                 r = (0, u.yK)([D.default, L.A], () =>
-                    F()(Array.from(t))
+                    W()(Array.from(t))
                         .reject((e) => L.A.isBlockedOrIgnored(e))
                         .take(3)
                         .map((e) => {
@@ -562,11 +562,11 @@ function ey(e) {
         j = r.useRef(null),
         { analyticsLocations: _ } = (0, y.Ay)(E.A.SOUNDBOARD_ECHO),
         R = null != d,
-        O = d?.isExpired ?? !1;
+        P = d?.isExpired ?? !1;
     r.useEffect(() => {
         null == t ||
             null == k ||
-            O ||
+            P ||
             (function (e) {
                 let { guildId: t, channelId: n, echo: l, analyticsLocations: i } = e;
                 if (!ei(ee.HAw.SOUNDBOARD_ECHO_VIEWED, l)) return;
@@ -581,8 +581,8 @@ function ey(e) {
                     location_stack: i,
                 });
             })({ guildId: t, channelId: n, echo: { sound: l, authorId: s, startedAt: I }, analyticsLocations: _ });
-    }, [_, s, k, n, O, t, l, I]);
-    let P = r.useCallback(() => {
+    }, [_, s, k, n, P, t, l, I]);
+    let O = r.useCallback(() => {
             v(l.soundId);
         }, [v, l.soundId]),
         w = r.useCallback(() => {
@@ -591,13 +591,13 @@ function ey(e) {
         M = (0, u.bG)([A.A], () => A.A.isPlayingSound(l.soundId), [l]),
         U = r.useRef(null),
         V = r.useRef(null),
-        [F, W] = r.useState(0);
+        [W, F] = r.useState(0);
     if (
         (r.useLayoutEffect(() => {
             let e = U.current;
             if (null == e) return;
             let t = e.offsetWidth;
-            (null == V.current && (V.current = t), W(V.current - t));
+            (null == V.current && (V.current = t), F(V.current - t));
         }, [c, k]),
         null == t || null == k)
     )
@@ -614,7 +614,7 @@ function ey(e) {
                     let { setPopoutRef: r } = e;
                     return (0, i.jsx)("div", {
                         ref: r,
-                        onMouseEnter: P,
+                        onMouseEnter: O,
                         onMouseLeave: N,
                         children: (0, i.jsx)(eh, {
                             guildId: t,
@@ -630,7 +630,7 @@ function ey(e) {
                 children: () =>
                     (0, i.jsx)("div", {
                         ref: j,
-                        onMouseEnter: P,
+                        onMouseEnter: O,
                         onMouseLeave: N,
                         children: (0, i.jsx)(eE, { authorUser: k, mostRecentPlayedUser: T, guildId: t, channelId: n }),
                     }),
@@ -639,7 +639,7 @@ function ey(e) {
                 text: d?.reason ?? null,
                 children: (0, i.jsxs)(m.D, {
                     innerRef: U,
-                    style: { marginInlineEnd: F },
+                    style: { marginInlineEnd: W },
                     className: a()(eS.nG, { [eS.Tz]: M, [eS.Jx]: R }),
                     onClick: R ? void 0 : w,
                     "aria-disabled": R,
@@ -674,16 +674,16 @@ function eA(e) {
             () => ({ channel: b.A.getChannel(n), isDeaf: w.Ay.isDeaf() }),
             [n],
         ),
-        { mute: a, suppress: c } = (0, P.A)(l),
+        { mute: a, suppress: c } = (0, O.A)(l),
         d = null;
     a
         ? (d = es.intl.string(es.t["Ox4/zU"]))
         : c
           ? (d = es.intl.string(es.t["+YBKYI"]))
           : s && (d = es.intl.string(es.t.X1lQli));
-    let { activeEchoes: h, expiredEchoes: f } = (0, u.cf)([O], () => ({
-            activeEchoes: O.getActiveSoundboardEchoes(),
-            expiredEchoes: O.getExpiredSoundboardEchoes(),
+    let { activeEchoes: h, expiredEchoes: f } = (0, u.cf)([P], () => ({
+            activeEchoes: P.getActiveSoundboardEchoes(),
+            expiredEchoes: P.getExpiredSoundboardEchoes(),
         })),
         [m, p] = r.useState(new Map()),
         [x, S] = r.useState(!1),

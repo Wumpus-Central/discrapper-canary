@@ -35,42 +35,42 @@ let g = new f(u.h, {
     },
 });
 var h = e(786986);
-let b = { pending: null },
-    A = b;
-class _ extends i.Ay.PersistedStore {
+let A = { pending: null },
+    b = A;
+class m extends i.Ay.PersistedStore {
     static displayName = "ConjurePublishEvalStore";
     static persistKey = "ConjurePublishEval";
     initialize(t) {
         let n = t?.pending ?? null;
-        A = null == n || (0, h.tS)(n, Date.now()) ? b : { pending: n };
+        b = null == n || (0, h.tS)(n, Date.now()) ? A : { pending: n };
     }
     getState() {
-        return A;
+        return b;
     }
     getPending() {
-        return A.pending;
+        return b.pending;
     }
 }
-function m(t) {
+function _(t) {
     let { projectId: n, publishTurnId: e } = t,
-        { pending: l } = A;
-    return null != l && l.projectId === n && l.publishTurnId === e && ((A = { pending: null }), !0);
+        { pending: l } = b;
+    return null != l && l.projectId === n && l.publishTurnId === e && ((b = { pending: null }), !0);
 }
 function S(t) {
     let { projectId: n } = t;
-    return A.pending?.projectId === n && ((A = { pending: null }), !0);
+    return b.pending?.projectId === n && ((b = { pending: null }), !0);
 }
-let E = new _(u.h, {
+let I = new m(u.h, {
     CONJURE_PUBLISH_EVAL_PENDING: function (t) {
         let { pending: n } = t;
-        return ((A = { pending: n }), !0);
+        return ((b = { pending: n }), !0);
     },
-    CONJURE_PUBLISH_EVAL_SUBMITTED: m,
-    CONJURE_PUBLISH_EVAL_DISMISSED: m,
+    CONJURE_PUBLISH_EVAL_SUBMITTED: _,
+    CONJURE_PUBLISH_EVAL_DISMISSED: _,
     CONJURE_PROJECT_DELETE_SUCCESS: S,
     CONJURE_PUBLISH_EVAL_PROJECT_GONE: S,
 });
-var I = e(991238),
+var E = e(991238),
     P = e(722268),
     w = e(258576),
     y = e(146587);
@@ -80,9 +80,9 @@ function v(t) {
 let C = 221552 == e.j ? [] : null;
 function M(t, n) {
     let e = (0, i.bG)(
-            [E, r.default, a.A],
+            [I, r.default, a.A],
             () => {
-                let n = E.getPending();
+                let n = I.getPending();
                 return n?.projectId === t && n.userId === r.default.getCurrentUser()?.id && v(a.A) ? n : null;
             },
             [t],
@@ -158,7 +158,7 @@ function R(t) {
                 try {
                     await (async function (t, n, e) {
                         let l = o.A.getPublishStatus(t.projectId)?.publishedRevision,
-                            i = await (0, I.yD)(t.projectId, {
+                            i = await (0, E.yD)(t.projectId, {
                                 publish_turn_id: t.publishTurnId,
                                 published_revision: l ?? null,
                                 quality: n.quality,
@@ -180,7 +180,7 @@ function R(t) {
                 }
             }
         }, [p, i, t, r]),
-        b = l.useCallback(() => {
+        A = l.useCallback(() => {
             u.h.dispatch({
                 type: "CONJURE_PUBLISH_EVAL_DISMISSED",
                 userId: t.userId,
@@ -198,6 +198,6 @@ function R(t) {
         submitting: r,
         error: d ? y.intl.string(w.default.Nu6mEB) : null,
         submit: g,
-        dismiss: b,
+        dismiss: A,
     };
 }

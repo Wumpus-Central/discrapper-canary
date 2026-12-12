@@ -27,7 +27,7 @@ var l = n(477900),
     j = n(146587),
     _ = n(160639);
 let R = { compact: 58, cozy: 74, default: 64 };
-function O(e) {
+function P(e) {
     let { action: t } = e,
         n = (0, o.bG)([y.A], () => y.A.getChannel(t.channelId)),
         i = (0, x.Ay)(n, !0);
@@ -43,7 +43,7 @@ function O(e) {
               children: j.intl.format(j.t.MkzlDL, { channelName: i }),
           });
 }
-function P(e) {
+function O(e) {
     let { channelId: t, emojiId: n, emojiName: i } = e,
         r = (0, o.bG)([y.A], () => y.A.getChannel(t));
     if (null == r) return null;
@@ -91,7 +91,7 @@ function w(e) {
                                 className: s()(_.vK, _.vk, { [_.pJ]: n.isForumChannel() }),
                                 onClick: D,
                                 children: [
-                                    (0, l.jsx)(P, {
+                                    (0, l.jsx)(O, {
                                         channelId: S.channelId,
                                         emojiId: S.emoji?.id,
                                         emojiName: S?.emoji?.name,
@@ -104,7 +104,7 @@ function w(e) {
                                                 color: "text-strong",
                                                 children: j.intl.format(j.t["/beONw"], { step: S.title }),
                                             }),
-                                            (0, l.jsx)(O, { action: S }),
+                                            (0, l.jsx)(P, { action: S }),
                                         ],
                                     }),
                                     (0, l.jsx)("div", {
@@ -122,7 +122,7 @@ function w(e) {
                             className: s()(_.vK, { [_.pJ]: n.isForumChannel() }),
                             style: { marginBottom: w.interpolate({ inputRange: [0, 1], outputRange: [-N, 0] }) },
                             children: [
-                                (0, l.jsx)(P, {
+                                (0, l.jsx)(O, {
                                     channelId: c.channelId,
                                     emojiId: c.emoji?.id,
                                     emojiName: c?.emoji?.name,

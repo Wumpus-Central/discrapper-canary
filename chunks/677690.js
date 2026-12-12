@@ -1,7 +1,7 @@
 var r = n(73153),
     l = n(435183),
-    s = n(734057),
-    i = n(576705),
+    i = n(734057),
+    s = n(576705),
     a = n(975189),
     o = n(652215);
 n.d(
@@ -19,9 +19,9 @@ n.d(
         },
         pk: async function (e, t) {
             let n;
-            if (!(null != (n = s.A.getChannel(e)) && n.type === o.rbe.GUILD_VOICE && i.A.can(o.xBc.MANAGE_CHANNELS, n)))
+            if (!(null != (n = i.A.getChannel(e)) && n.type === o.rbe.GUILD_VOICE && s.A.can(o.xBc.MANAGE_CHANNELS, n)))
                 return !1;
-            if (s.A.getChannel(e)?.application_id === t) return !0;
+            if (i.A.getChannel(e)?.application_id === t) return !0;
             try {
                 let n = await (0, l.RT)(e, { applicationId: t });
                 return !0 === n.ok;

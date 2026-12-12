@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(477782),
-    a = t(534963),
+    a = t(477782),
+    r = t(534963),
     o = t(470710),
     c = t(717518),
     u = t(146587);
@@ -14,7 +14,7 @@ t.d(
             let n = (0, s.bG)([o.A], () => o.A.getCall(e), [e]),
                 t = (0, s.bG)([c.A], () => c.A.getRegions(null));
             l.useEffect(() => {
-                null == t && a.A.fetchRegions(null);
+                null == t && r.A.fetchRegions(null);
             }, [t]);
             let d = l.useMemo(
                     () =>
@@ -28,7 +28,7 @@ t.d(
                 ),
                 A = l.useCallback(
                     (e) => {
-                        null != n && a.A.changeCallRegion(n.channelId, e.id);
+                        null != n && r.A.changeCallRegion(n.channelId, e.id);
                     },
                     [n],
                 ),
@@ -39,7 +39,7 @@ t.d(
                             : t.map((e) => {
                                   let { id: n, name: t } = e;
                                   return (0, i.jsx)(
-                                      r.iD,
+                                      a.iD,
                                       {
                                           id: `region-${n}`,
                                           group: "region-select",
@@ -52,7 +52,7 @@ t.d(
                               }),
                     [t, d, A],
                 );
-            return (0, i.jsx)(r.Dr, {
+            return (0, i.jsx)(a.Dr, {
                 id: "region-select",
                 label: u.intl.string(u.t.w8gMqh),
                 subtext: d.name,

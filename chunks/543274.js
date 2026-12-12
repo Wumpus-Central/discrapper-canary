@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(554146),
-    a = t(265872),
+    a = t(554146),
+    r = t(265872),
     o = t(866665),
     c = t(155718),
     u = t(933958),
@@ -54,22 +54,22 @@ t.d(
                             analyticsLocation: H,
                         }));
                 }, [n, B, H, w]),
-                Y = R ? [] : [r.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
+                Y = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
                 F = l.useRef(!1),
                 z = l.useRef(null);
             return (0, i.jsx)(f.Ay, {
                 contentTypes: Y,
                 children: (e) => {
                     let { visibleContent: l, markAsDismissed: s } = e,
-                        c = l === r.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !D;
+                        c = l === a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !D;
                     return (
                         F.current && !c && s(N.i.AUTO_DISMISS),
                         F.current !== c && (F.current = c),
-                        (0, i.jsx)(a.Y, {
+                        (0, i.jsx)(r.Y, {
                             targetElementRef: z,
                             fixed: !0,
                             shouldShow: D && (T === j.P.ACTIVITY || null == T),
-                            animation: a.Y.Animation.FADE,
+                            animation: r.Y.Animation.FADE,
                             animationPosition: "top",
                             position: "top",
                             align: "center",
@@ -95,7 +95,7 @@ t.d(
                             },
                             children: () =>
                                 (0, i.jsx)(f.GY, {
-                                    contentType: r.M.ACTIVITIES_VOICE_LAUNCHER_BADGE,
+                                    contentType: a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE,
                                     latestVersion: G,
                                     children: (e) => {
                                         let { visibleContent: n, markAsDismissed: t } = e;
@@ -115,10 +115,10 @@ t.d(
                                                             onClick: () => {
                                                                 (K(),
                                                                     l ===
-                                                                        r.M
+                                                                        a.M
                                                                             .VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP &&
                                                                         s(N.i.TAKE_ACTION),
-                                                                    n === r.M.ACTIVITIES_VOICE_LAUNCHER_BADGE &&
+                                                                    n === a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE &&
                                                                         t(N.i.TAKE_ACTION));
                                                             },
                                                             onMouseEnter: V,
@@ -126,7 +126,7 @@ t.d(
                                                         }),
                                                     }),
                                                 }),
-                                                n === r.M.ACTIVITIES_VOICE_LAUNCHER_BADGE
+                                                n === a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE
                                                     ? (0, i.jsx)(m.a, { top: 2, right: 2, size: 6 })
                                                     : null,
                                             ],

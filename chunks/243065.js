@@ -1,31 +1,31 @@
-s(321073);
-var a = s(313537);
-s.d(
-    l,
+r(321073);
+var u = r(313537);
+r.d(
+    t,
     {},
     {
-        u: function (e, l, s) {
+        u: function (e, t, r) {
             let n = [],
-                r = [],
-                t = new Map(),
-                i = new Map(l.map((e, l) => [e, l]));
-            for (let l of e) {
-                let e = (0, a.fL)(l);
+                l = [],
+                s = new Map(),
+                d = new Map(t.map((e, t) => [e, t]));
+            for (let t of e) {
+                let e = (0, u.fL)(t);
                 if (null == e) {
-                    (l.owner_user_id === s ? n : r).push(l);
+                    (t.owner_user_id === r ? n : l).push(t);
                     continue;
                 }
-                let i = t.get(e);
-                null != i ? i.push(l) : t.set(e, [l]);
+                let d = s.get(e);
+                null != d ? d.push(t) : s.set(e, [t]);
             }
-            function c(e) {
-                return i.get(e) ?? l.length;
+            function i(e) {
+                return d.get(e) ?? t.length;
             }
-            let o = Array.from(t, (e) => {
-                let [l, s] = e;
-                return { guildId: l, projects: s };
+            let o = Array.from(s, (e) => {
+                let [t, r] = e;
+                return { guildId: t, projects: r };
             });
-            return (o.sort((e, l) => c(e.guildId) - c(l.guildId)), { personal: n, collaborating: r, servers: o });
+            return (o.sort((e, t) => i(e.guildId) - i(t.guildId)), { personal: n, collaborating: l, servers: o });
         },
     },
 );

@@ -1,1 +1,1 @@
-o.exports = { H: "variants_pmNLt6", N: "card_pmNLt6" };
+a.exports = { H: "variants_pmNLt6", N: "card_pmNLt6" };

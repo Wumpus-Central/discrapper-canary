@@ -30,11 +30,11 @@ t.d(
                     disabled: k = !1,
                 } = e,
                 w = g && !x && "" === y,
-                { labelId: S, helpId: C } = (0, d.x)(l),
-                E = `${l}-hosts`,
+                { labelId: S, helpId: E } = (0, d.x)(l),
+                C = `${l}-hosts`,
                 I = null != p && "" !== p,
                 N = null != v && v.length > 0,
-                P = [I ? C : null, N ? E : null].filter((e) => null != e).join(" ");
+                P = [I ? E : null, N ? C : null].filter((e) => null != e).join(" ");
             return (0, n.jsxs)("div", {
                 className: m.gd,
                 role: "group",
@@ -115,7 +115,7 @@ t.d(
                                   (0, n.jsx)(i.E, {
                                       variant: "body-xs/normal",
                                       color: "text-muted",
-                                      id: E,
+                                      id: C,
                                       selectable: !0,
                                       children: f.intl.formatToPlainString(c.default.Ww9HFO, { hosts: v.join(", ") }),
                                   }),

@@ -28,16 +28,16 @@ var l = n(477900),
     j = n(339200),
     _ = n(696451),
     R = n(576705),
-    O = n(351906),
-    P = n(287809),
+    P = n(351906),
+    O = n(287809),
     w = n(31498),
     L = n(116903),
     D = n(741918),
     M = n(267102),
     U = n(652215),
     V = n(307731);
-let F = new Map([["thread", new Set(["name"])]]);
-var W = n(5867),
+let W = new Map([["thread", new Set(["name"])]]);
+var F = n(5867),
     B = n(940169);
 function G(e) {
     var t, n, r, G;
@@ -52,16 +52,16 @@ function G(e) {
             let { channel: l, type: r } = e,
                 [s, a] = i.useState(() => (0, w.Ur)()),
                 u = (0, v.A)(),
-                c = (0, o.bG)([_.Ay, P.default], () => {
-                    let e = P.default.getCurrentUser();
+                c = (0, o.bG)([_.Ay, O.default], () => {
+                    let e = O.default.getCurrentUser();
                     return (null != l.guild_id && null != e ? _.Ay.getMember(l.guild_id, e.id)?.isPending : null) ?? !1;
                 }),
                 { canMentionEveryone: d, hidePersonalInformation: h } = (0, o.cf)(
-                    [R.A, O.A],
+                    [R.A, P.A],
                     () => ({
                         canMentionEveryone:
                             l.isPrivate() || c || r === T.oU.RULES_INPUT || R.A.can(U.xBc.MENTION_EVERYONE, l),
-                        hidePersonalInformation: O.A.hidePersonalInformation,
+                        hidePersonalInformation: P.A.hidePersonalInformation,
                     }),
                     [l, r, c],
                 ),
@@ -73,7 +73,7 @@ function G(e) {
                     () =>
                         f?.untranslatedName != null &&
                         m?.name != null &&
-                        (F.get(f.untranslatedName)?.has(m.name) ?? !1),
+                        (W.get(f.untranslatedName)?.has(m.name) ?? !1),
                     [f?.untranslatedName, m?.name],
                 ),
                 g = (function (e) {
@@ -229,7 +229,7 @@ function G(e) {
             () => {
                 let e = h.Ay.getSelfEmbeddedActivityForChannel(Q.id),
                     t = h.Ay.getActivityPanelMode();
-                return (0, d.AX)(Q) && null != e && (0, f.H)(e.location) === Q.id && t === W.Gd.PANEL;
+                return (0, d.AX)(Q) && null != e && (0, f.H)(e.location) === Q.id && t === F.Gd.PANEL;
             },
             [Q],
         ),

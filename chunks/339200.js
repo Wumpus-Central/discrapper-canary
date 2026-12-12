@@ -134,10 +134,10 @@ let k = {
     j = (0, p.A)([I, k]),
     _ = (0, p.A)([b, k]),
     R = c.X(j),
-    O = c.X(_),
-    P = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
-    w = new (o())(P),
-    L = new (o())(P);
+    P = c.X(_),
+    O = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
+    w = new (o())(O),
+    L = new (o())(O);
 function D(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
@@ -149,7 +149,7 @@ function D(e, t, n, l, r) {
         case "paragraph":
         case "text":
         case "emoticon":
-            return F(e, t, s || "", l, r);
+            return W(e, t, s || "", l, r);
         case "emoji":
         case "customEmoji":
             if ((t.startsWith(u[0], l) || (l = H(e, t, l, t.length)), t.startsWith(u[0], l)))
@@ -246,11 +246,11 @@ function D(e, t, n, l, r) {
                     type: a,
                 });
             return (
-                (l = W({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
+                (l = F({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
                 r.push(a),
-                (l = F(e, t, s ?? "", l, r)),
+                (l = W(e, t, s ?? "", l, r)),
                 r.pop(),
-                (l = W({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
+                (l = F({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
                 G(t, l)
             );
         }
@@ -291,7 +291,7 @@ function U(e, t) {
 function V(e) {
     return "text" === e.type && "string" == typeof e.content && "" === e.content.trim();
 }
-function F(e, t, n, l, i) {
+function W(e, t, n, l, i) {
     return (
         "string" == typeof n
             ? (l = B({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
@@ -302,7 +302,7 @@ function F(e, t, n, l, i) {
         G(t, l)
     );
 }
-function W(e) {
+function F(e) {
     let { result: t, sourceText: n, syntaxCharacters: l, pos: i, attributes: r } = e;
     if (l.length > 0) {
         let e = n.indexOf(l, i);
@@ -334,7 +334,7 @@ function K(e, t, n) {
 function H(e, t, n, l) {
     for (; n < l;)
         if (C.has(t[n]))
-            ((n = W({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
+            ((n = F({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
                 (n = G(t, n)));
         else break;
     return n;
@@ -607,7 +607,7 @@ let q = {
                                         a = {
                                             originalMatch: { index: 0, 0: "" },
                                             type: "paragraph",
-                                            content: (n ? O : R)(s, !0, {
+                                            content: (n ? P : R)(s, !0, {
                                                 returnMentionIds: !0,
                                                 disableAutoBlockNewlines: !0,
                                                 guildId: t,

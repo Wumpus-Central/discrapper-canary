@@ -32,8 +32,8 @@ var l,
     j = n(198554),
     _ = n(146587),
     R = n(636107),
-    O = n(429955);
-let P = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
+    P = n(429955);
+let O = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
 function w(e) {
     let { alt: t, spoiler: n, renderContent: l, size: s } = e,
         [o, u] = r.useState(!1);
@@ -42,24 +42,24 @@ function w(e) {
         children: (0, i.jsx)(b.Ay, {
             type: b.Ay.Types.ATTACHMENT,
             onReveal: () => u(!0),
-            className: a()(O.spoilerContainer, {
-                [O.sizeXSmall]: s === j.L.XSMALL,
-                [O.sizeXXSmall]: s === j.L.XXSMALL,
+            className: a()(P.spoilerContainer, {
+                [P.sizeXSmall]: s === j.L.XSMALL,
+                [P.sizeXXSmall]: s === j.L.XXSMALL,
             }),
             children: (e) =>
                 (0, i.jsxs)("div", {
-                    className: O.spoilerWrapper,
+                    className: P.spoilerWrapper,
                     children: [
                         l(e),
                         (0, i.jsxs)("div", {
-                            className: O.tags,
+                            className: P.tags,
                             children: [
                                 null != t && "" !== t
-                                    ? (0, i.jsx)("span", { className: O.altTag, children: _.intl.string(_.t.QEW81z) })
+                                    ? (0, i.jsx)("span", { className: P.altTag, children: _.intl.string(_.t.QEW81z) })
                                     : null,
                                 o && n
                                     ? (0, i.jsx)("span", {
-                                          className: O.altTag,
+                                          className: P.altTag,
                                           children: _.intl.string(_.t["F+x38C"]),
                                       })
                                     : null,
@@ -76,7 +76,7 @@ function L(e) {
         [h, f] = r.useState({ width: 0, height: 0 }),
         m = s === j.L.SMALL;
     r.useEffect(() => {
-        if (null == t || !1 === P.includes(t.type)) return;
+        if (null == t || !1 === O.includes(t.type)) return;
         let e = URL.createObjectURL(t);
         d(e);
         let n = new Image();
@@ -98,11 +98,11 @@ function L(e) {
                     ? (0, i.jsx)(i.Fragment, {})
                     : (0, i.jsx)("img", {
                           src: c,
-                          className: a()(O.media, {
-                              [O.spoiler]: e,
-                              [O.imageSmall]: m,
-                              [O.sizeXSmall]: s === j.L.XSMALL,
-                              [O.sizeXXSmall]: s === j.L.XXSMALL,
+                          className: a()(P.media, {
+                              [P.spoiler]: e,
+                              [P.imageSmall]: m,
+                              [P.sizeXSmall]: s === j.L.XSMALL,
+                              [P.sizeXXSmall]: s === j.L.XXSMALL,
                           }),
                           "aria-hidden": !0,
                           alt: n ?? "",
@@ -126,10 +126,10 @@ function L(e) {
                 : _.intl.formatToPlainString(_.t.lXoOEZ, { filename: x });
     return (0, i.jsx)("div", {
         onMouseEnter: o,
-        className: a()(O.mediaContainer, { [O.imageSmall]: m }),
+        className: a()(P.mediaContainer, { [P.imageSmall]: m }),
         children: (0, i.jsx)(u.D, {
             onClick: g,
-            className: O.clickableMedia,
+            className: P.clickableMedia,
             "aria-label": S,
             tabIndex: -1,
             children: (0, i.jsx)(w, { size: s, alt: n, spoiler: l, renderContent: p }),
@@ -162,7 +162,7 @@ function D(e) {
         }, [t]),
         (0, i.jsxs)("div", {
             onMouseEnter: o,
-            className: O.mediaContainer,
+            className: P.mediaContainer,
             children: [
                 (0, i.jsx)(w, {
                     size: s,
@@ -172,10 +172,10 @@ function D(e) {
                         (0, i.jsx)(S.A, {
                             ref: m,
                             src: h,
-                            className: a()(O.media, {
-                                [O.spoiler]: e,
-                                [O.sizeXSmall]: s === j.L.XSMALL,
-                                [O.sizeXXSmall]: s === j.L.XXSMALL,
+                            className: a()(P.media, {
+                                [P.spoiler]: e,
+                                [P.sizeXSmall]: s === j.L.XSMALL,
+                                [P.sizeXXSmall]: s === j.L.XXSMALL,
                             }),
                             onError: u,
                             preload: "metadata",
@@ -184,10 +184,10 @@ function D(e) {
                 }),
                 null != c &&
                     (0, i.jsx)("div", {
-                        className: O.clipOverlayHeader,
+                        className: P.clipOverlayHeader,
                         inert: !0,
                         children: (0, i.jsx)(x.A, {
-                            className: O.clipOverlayHeaderContent,
+                            className: P.clipOverlayHeaderContent,
                             title: c.name,
                             createdAt: c.createdAt,
                             participantIds: c.users,
@@ -219,15 +219,15 @@ function M(e) {
               })
             : (0, i.jsx)("div", {
                   onMouseEnter: l,
-                  className: a()(O.icon, O[t.classification ?? ""], {
-                      [O.imageSmall]: n === j.L.SMALL,
-                      [O.sizeXSmall]: n === j.L.XSMALL,
-                      [O.sizeXXSmall]: n === j.L.XXSMALL,
+                  className: a()(P.icon, P[t.classification ?? ""], {
+                      [P.imageSmall]: n === j.L.SMALL,
+                      [P.sizeXSmall]: n === j.L.XSMALL,
+                      [P.sizeXXSmall]: n === j.L.XXSMALL,
                   }),
                   children: (0, i.jsx)("div", {
-                      className: O.tags,
+                      className: P.tags,
                       children: t.spoiler
-                          ? (0, i.jsx)("span", { className: O.altTag, children: _.intl.string(_.t["F+x38C"]) })
+                          ? (0, i.jsx)("span", { className: P.altTag, children: _.intl.string(_.t["F+x38C"]) })
                           : null,
                   }),
               });
@@ -245,7 +245,7 @@ function U(e) {
             clip: b,
         } = e,
         k = null != b,
-        P = S === j.L.SMALL,
+        O = S === j.L.SMALL,
         w = (0, o.bG)([v.A], () => v.A.getChannel(t)?.guild_id);
     function L() {
         g.A.remove(t, s.id, l);
@@ -326,7 +326,7 @@ function U(e) {
             children: [
                 E
                     ? (0, i.jsx)(T.A, {
-                          className: a()({ [O.action]: P }),
+                          className: a()({ [P.action]: O }),
                           tooltip: k ? _.intl.string(_.t.MYgdY2) : _.intl.string(_.t.cuurzA),
                           onClick: () => {
                               g.A.update(t, s.id, l, { spoiler: !s.spoiler });
@@ -335,36 +335,36 @@ function U(e) {
                               ? (0, i.jsx)(h.EyeSlashIcon, {
                                     size: "md",
                                     color: "currentColor",
-                                    className: a()({ [O.actionBarIcon]: P }),
+                                    className: a()({ [P.actionBarIcon]: O }),
                                 })
                               : (0, i.jsx)(f.EyeIcon, {
                                     size: "xs",
                                     color: "currentColor",
-                                    className: a()({ [O.actionBarIcon]: P }),
+                                    className: a()({ [P.actionBarIcon]: O }),
                                 }),
                       })
                     : null,
                 E
                     ? (0, i.jsx)(T.A, {
-                          className: a()({ [O.action]: P }),
+                          className: a()({ [P.action]: O }),
                           tooltip: k ? _.intl.string(R.default.V8YlF7) : _.intl.string(_.t.Y8ujqr),
                           onClick: D,
                           children: (0, i.jsx)(m.PencilIcon, {
                               size: "xs",
                               color: "currentColor",
-                              className: a()({ [O.actionBarIcon]: P }),
+                              className: a()({ [P.actionBarIcon]: O }),
                           }),
                       })
                     : null,
                 (0, i.jsx)(T.A, {
-                    className: a()({ [O.action]: P }),
+                    className: a()({ [P.action]: O }),
                     tooltip: k ? _.intl.string(_.t.MskAXa) : _.intl.string(_.t.vN7REz),
                     onClick: L,
                     dangerous: !0,
                     children: (0, i.jsx)(p.TrashIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: a()({ [O.actionBarIcon]: P }),
+                        className: a()({ [P.actionBarIcon]: O }),
                     }),
                 }),
             ],
@@ -375,15 +375,15 @@ function U(e) {
         handleEditModal: D,
         keyboardModeEnabled: u,
         size: S,
-        className: a()({ [O.attachmentItemSmall]: P }),
+        className: a()({ [P.attachmentItemSmall]: O }),
         children: [
             (0, i.jsx)(M, { upload: s, size: S, clip: b, guildId: w }),
             !I &&
                 (0, i.jsx)("div", {
-                    className: O.filenameContainer,
+                    className: P.filenameContainer,
                     "aria-hidden": !0,
                     children: (0, i.jsx)(c.E, {
-                        className: O.filename,
+                        className: P.filename,
                         variant: "body-sm/normal",
                         children: null != x ? x : k ? b.name : s.filename,
                     }),

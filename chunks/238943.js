@@ -29,16 +29,16 @@ var l = n(477900),
     _ = n(593284),
     R = n(967144);
 n(209932);
-var O = n(342296),
-    P = n(734057),
+var P = n(342296),
+    O = n(734057),
     w = n(317525),
     L = n(994500),
     D = n(351906),
     M = n(287809),
     U = n(147036),
     V = n(562153),
-    F = n(427262),
-    W = n(650583),
+    W = n(427262),
+    F = n(650583),
     B = n(146587),
     G = n(307126);
 function K(e) {
@@ -64,7 +64,7 @@ function z(e) {
     return (0, l.jsx)(v.A, { children: t });
 }
 function q(e) {
-    (e.key === W.dh.ENTER || e.key === W.dh.SPACE) && e.stopPropagation();
+    (e.key === F.dh.ENTER || e.key === F.dh.SPACE) && e.stopPropagation();
 }
 function Q(e) {
     let { id: t, name: n, targetRef: i, popoutProps: r, onContextMenu: s } = e;
@@ -96,15 +96,15 @@ function $(e) {
                 className: G.fX,
                 children: [
                     (0, l.jsx)(m.A, { user: s, animate: !0, size: c._3.SIZE_16, className: G.my }),
-                    F.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
+                    W.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
                     (0, l.jsx)("span", { className: G.D2, children: e }),
                 ],
             }),
             delay: 750,
             position: "top",
-            "aria-label": F.Ay.getUserTag(s, { decoration: "never" }),
+            "aria-label": W.Ay.getUserTag(s, { decoration: "never" }),
             asContainer: !0,
-            children: (0, l.jsx)(O.A, {
+            children: (0, l.jsx)(P.A, {
                 targetElementRef: d,
                 user: s,
                 guildId: n,
@@ -158,7 +158,7 @@ function Z(e) {
 }
 function X(e) {
     let { id: t } = e,
-        n = (0, o.bG)([P.A], () => P.A.getChannel(t)),
+        n = (0, o.bG)([O.A], () => O.A.getChannel(t)),
         i = (0, k.A)({ channelId: t }),
         r = B.intl.string(B.t.zLZPmk).toLowerCase(),
         s = "text",

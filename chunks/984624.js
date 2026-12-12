@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(265872),
-    a = t(165862),
+    a = t(265872),
+    r = t(165862),
     o = t(477782),
     c = t(285796),
     u = t(267102),
@@ -35,12 +35,12 @@ t.d(
                 null != I && C.default.endEvent(I.id, I.guild_id);
             }
             return N
-                ? (0, i.jsx)(r.Y, {
+                ? (0, i.jsx)(a.Y, {
                       targetElementRef: _,
                       renderPopout: (e) => {
                           let { closePopout: n } = e;
                           return (0, i.jsx)(A.A, {
-                              children: (0, i.jsx)(a.W, {
+                              children: (0, i.jsx)(r.W, {
                                   "data-menu-migrated": !0,
                                   navId: "exit-options",
                                   onSelect: () => {},
@@ -59,7 +59,7 @@ t.d(
                       },
                       align: "center",
                       position: "top",
-                      animation: r.Y.Animation.FADE,
+                      animation: a.Y.Animation.FADE,
                       children: (e) => {
                           let { onClick: n } = e;
                           return (0, i.jsx)(h.A, {

@@ -1,7 +1,7 @@
 n.d(t, { A: () => E });
 var r = n(855986),
     l = n(73153);
-class s {
+class i {
     seqOf;
     items = [];
     cached = null;
@@ -35,14 +35,14 @@ class s {
         return this.seqOf(e) ?? 1 / 0;
     }
 }
-let i = [],
+let s = [],
     a = new Map(),
     o = 0,
     d = { status: "idle", truncated: !1, count: 0 },
     u = new Map();
 class c extends r.Ay.Store {
     getLogs(e) {
-        return a.get(e)?.snapshot() ?? i;
+        return a.get(e)?.snapshot() ?? s;
     }
     getHistoryState(e, t) {
         return u.get(e)?.get(t) ?? d;
@@ -58,18 +58,18 @@ function _(e, t, n) {
 function h(e) {
     let t,
         { projectId: n, log: r } = e,
-        l = (null == (t = a.get(n)) && ((t = new s(p)), a.set(n, t)), t);
+        l = (null == (t = a.get(n)) && ((t = new i(p)), a.set(n, t)), t);
     if (null != r.seq && -1 !== l.indexOfSeq(r.seq)) return !1;
     (l.insert({ key: ++o, log: r }), l.trim(500));
 }
 function f(e) {
-    let { projectId: t, scope: n, status: r, count: l, truncated: s } = e;
+    let { projectId: t, scope: n, status: r, count: l, truncated: i } = e;
     if ("failed" === r) {
         let e = u.get(t)?.get(n);
         _(t, n, { status: "failed", truncated: e?.truncated ?? !1, count: e?.count ?? 0 });
         return;
     }
-    _(t, n, { status: "loaded", truncated: s, count: l });
+    _(t, n, { status: "loaded", truncated: i, count: l });
 }
 let g = new c(l.h, {
         LOGOUT: function () {

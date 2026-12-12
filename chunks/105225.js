@@ -1,9 +1,9 @@
 var i = t(477900),
     l = t(582128),
     s = t(503698),
-    r = t.n(s),
-    a = t(284009),
-    o = t.n(a),
+    a = t.n(s),
+    r = t(284009),
+    o = t.n(r),
     c = t(156150),
     u = t(855986),
     d = t(554146),
@@ -55,8 +55,8 @@ var i = t(477900),
     ei = t(470710),
     el = t(24898),
     es = t(309010),
-    er = t(287809),
-    ea = t(151476),
+    ea = t(287809),
+    er = t(151476),
     eo = t(182637),
     ec = t(704877),
     eu = t(173660),
@@ -83,8 +83,8 @@ function eN(e) {
             channel: n,
             currentUser: t,
             exitFullScreen: s,
-            canGoLive: r,
-            hasPermission: a,
+            canGoLive: a,
+            hasPermission: r,
             videoBlocked: o = !1,
             disabled: c,
         } = e,
@@ -96,14 +96,14 @@ function eN(e) {
         p = l.useRef(null),
         E = n.getGuildId(),
         I = l.useCallback(() => {
-            if ((s?.(), !r)) return (0, eg.A)();
+            if ((s?.(), !a)) return (0, eg.A)();
             (0, eC.A)(E, n.id, m);
-        }, [E, n.id, r, s, m]),
+        }, [E, n.id, a, s, m]),
         v = (0, H.k0)(),
         [N, _] = l.useState(!1);
     if (!(0, u.bG)([el.Ay], () => el.Ay.supports(eI.O5.VIDEO))) return null;
     function T() {
-        ((0, S.XJ)(h, S.OP.STREAM, !0), r) ? I() : (0, eg.A)();
+        ((0, S.XJ)(h, S.OP.STREAM, !0), a) ? I() : (0, eg.A)();
     }
     function b() {
         ((0, S.XJ)(h, S.OP.STREAM, !1), (0, P.A)(x));
@@ -163,9 +163,9 @@ function eN(e) {
                                 return (0, i.jsx)(ee.h, {
                                     ...l,
                                     centerButton: !0,
-                                    disabled: c || !a,
+                                    disabled: c || !r,
                                     className: ej.uH,
-                                    hasPermission: a,
+                                    hasPermission: r,
                                     streamActive: null != x,
                                     videoBlocked: o,
                                     isSelfStream: !0,
@@ -190,8 +190,8 @@ function eN(e) {
 }
 function e_(e) {
     let { channel: n, idle: t, whichPopoutIsOpen: l, setWhichPopoutIsOpen: s } = e,
-        r = n.getGuildId();
-    return (0, E.A)(r, n.id)
+        a = n.getGuildId();
+    return (0, E.A)(a, n.id)
         ? (0, i.jsx)("div", {
               className: ej.UD,
               children: (0, i.jsx)(ed.K, { channel: n, idle: t, whichPopoutIsOpen: l, setWhichPopoutIsOpen: s }),
@@ -199,8 +199,8 @@ function e_(e) {
         : null;
 }
 let eT = l.memo(function (e) {
-    let { currentUser: n, onDisconnectCall: t, channel: s, connectedEmbeddedActivity: r } = e,
-        { parentAnalyticsLocation: a } = (0, j.Ay)(),
+    let { currentUser: n, onDisconnectCall: t, channel: s, connectedEmbeddedActivity: a } = e,
+        { parentAnalyticsLocation: r } = (0, j.Ay)(),
         o = (0, u.bG)([v.A], () => v.A.getSelectedParticipant(s.id)),
         { reducedMotion: d } = l.useContext(h.C),
         [g, f] = l.useState(!1),
@@ -226,14 +226,14 @@ let eT = l.memo(function (e) {
         R = l.useRef(null),
         M = l.useCallback(
             () =>
-                o?.type === ep.lp.ACTIVITY && (null != o.frameId || o.applicationId === r?.applicationId)
+                o?.type === ep.lp.ACTIVITY && (null != o.frameId || o.applicationId === a?.applicationId)
                     ? "ACTIVITY"
                     : I || y
                       ? "STREAM"
                       : null != O
                         ? "EVENT"
                         : "CALL",
-            [o, r?.applicationId, I, y, O],
+            [o, a?.applicationId, I, y, O],
         ),
         [P, V] = l.useState(M()),
         B = (0, m.z)(
@@ -289,12 +289,12 @@ let eT = l.memo(function (e) {
                                     color: "disconnect",
                                     onPopoutClick: N.length > 0 ? l : null,
                                 });
-                            if (null == r) return;
+                            if (null == a) return;
                             return (0, i.jsx)(Q.A, {
                                 ...c,
                                 applicationId: o.applicationId,
                                 color: "disconnect",
-                                location: r.location,
+                                location: a.location,
                                 onPopoutClick: N.length > 0 ? l : null,
                             });
                         case "STREAM":
@@ -304,7 +304,7 @@ let eT = l.memo(function (e) {
                                 streamActive: !0,
                                 color: "disconnect",
                                 onClick: () => {
-                                    ((0, S.XJ)(a, S.OP.STOP_WATCHING), w());
+                                    ((0, S.XJ)(r, S.OP.STOP_WATCHING), w());
                                 },
                                 onPopoutClick: N.length > 1 ? l : null,
                                 isSelfStream: !1,
@@ -314,7 +314,7 @@ let eT = l.memo(function (e) {
                                 ...c,
                                 color: "disconnect",
                                 onClick: () => {
-                                    ((0, S.XJ)(a, S.OP.DISCONNECT), t?.());
+                                    ((0, S.XJ)(r, S.OP.DISCONNECT), t?.());
                                 },
                                 onPopoutClick: N.length > 0 ? l : null,
                             });
@@ -322,7 +322,7 @@ let eT = l.memo(function (e) {
                             return (0, i.jsx)(U.A, {
                                 channelId: s.id,
                                 onClick: () => {
-                                    ((0, S.XJ)(a, S.OP.DISCONNECT), C.default.disconnect(), t?.());
+                                    ((0, S.XJ)(r, S.OP.DISCONNECT), C.default.disconnect(), t?.());
                                 },
                             });
                     }
@@ -332,7 +332,7 @@ let eT = l.memo(function (e) {
     });
 });
 function eS(e) {
-    let { channel: n, cameraUnavailable: t, hasCameraPermission: s, videoBlocked: r = !1, currentUser: a } = e,
+    let { channel: n, cameraUnavailable: t, hasCameraPermission: s, videoBlocked: a = !1, currentUser: r } = e,
         o = (0, B.Us)(),
         { parentAnalyticsLocation: c } = (0, j.Ay)(),
         { reachedLimit: d, limit: A } = (0, eo.A)(n),
@@ -343,11 +343,11 @@ function eS(e) {
                 }, o));
         }, [n.id, o, c]),
         m = l.useCallback(() => {
-            t || r ? (0, em.A)() : h();
-        }, [t, r, h]),
+            t || a ? (0, em.A)() : h();
+        }, [t, a, h]),
         g = (0, u.bG)([ei.A], () => {
             let e = ei.A.getCall(n.id);
-            return e?.ringing.includes(a.id) === !0;
+            return e?.ringing.includes(r.id) === !0;
         });
     return (0, i.jsxs)("div", {
         className: ej.iE,
@@ -361,7 +361,7 @@ function eS(e) {
                 channelLimit: A,
                 channel: n,
                 cameraUnavailable: t,
-                videoBlocked: r,
+                videoBlocked: a,
                 hasPermission: s,
                 onCameraUnavailable: m,
                 className: ej.uH,
@@ -380,15 +380,15 @@ t.d(
     {},
     {
         Ay: function (e) {
-            let { channel: n, className: t, onDisconnectCall: s, exitFullScreen: a, idleProps: c } = e,
+            let { channel: n, className: t, onDisconnectCall: s, exitFullScreen: r, idleProps: c } = e,
                 d = (0, X.Bx)(),
                 h = l.useRef(null),
                 [m, g] = l.useState(void 0),
-                C = (0, u.bG)([er.default], () => {
-                    let e = er.default.getCurrentUser();
+                C = (0, u.bG)([ea.default], () => {
+                    let e = ea.default.getCurrentUser();
                     return (o()(null != e, "CenterControlTray: currentUser cannot be undefined"), e);
                 }),
-                { cameraUnavailable: x, enabled: E } = (0, ea.A)(),
+                { cameraUnavailable: x, enabled: E } = (0, er.A)(),
                 v = !w.k.useConfig({ location: "CenterControlTray" }).videoEnabled,
                 S = (0, ec.A)(n),
                 { suppress: b, selfMute: y, mute: D } = (0, eu.A)(n),
@@ -413,7 +413,7 @@ t.d(
                               (0, i.jsx)("div", { className: ej.rt, children: (0, i.jsx)(V.A, { channelId: n.id }) }),
                               (0, i.jsxs)("div", {
                                   ref: h,
-                                  className: r()(ej.iE, t),
+                                  className: a()(ej.iE, t),
                                   children: [
                                       (0, i.jsxs)("div", {
                                           className: ej.qi,
@@ -506,7 +506,7 @@ t.d(
                                                         (0, i.jsx)(eN, {
                                                             channel: n,
                                                             currentUser: C,
-                                                            exitFullScreen: a,
+                                                            exitFullScreen: r,
                                                             canGoLive: P,
                                                             hasPermission: S,
                                                             videoBlocked: v,

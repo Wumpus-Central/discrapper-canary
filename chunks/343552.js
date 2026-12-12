@@ -1,39 +1,39 @@
-var n = l(477900),
-    r = l(803805),
-    i = l(534573),
-    s = l(373570),
-    a = l(11187),
-    o = l(998218),
-    d = l(679164),
-    u = l(439401),
-    h = l(803931);
+var l = n(477900),
+    r = n(803805),
+    i = n(534573),
+    s = n(373570),
+    a = n(11187),
+    o = n(998218),
+    d = n(679164),
+    u = n(439401),
+    h = n(803931);
 function c(e, t) {
-    let l = o.A.toURLSafe(e);
-    return null != l && ((0, i.v4)(l) || (0, d.i)(l)) ? (0, s.T6)(e, l.pathname, t, !1) : e;
+    let n = o.A.toURLSafe(e);
+    return null != n && ((0, i.v4)(n) || (0, d.i)(n)) ? (0, s.T6)(e, n.pathname, t, !1) : e;
 }
-function m(e, t, l, n, i) {
-    let s = t ?? l;
+function p(e, t, n, l, i) {
+    let s = t ?? n;
     if (null == s) return null;
     let { url: o, proxyURL: d, width: u, height: h } = s,
-        m = null != d && "" !== d ? d : o;
+        p = null != d && "" !== d ? d : o;
     return {
         width: u,
         height: h,
-        src: null != t ? c(m, t.srcIsAnimated) : m,
-        gifSrc: (0, a.mW)({ providerName: i, thumbnail: n }),
+        src: null != t ? c(p, t.srcIsAnimated) : p,
+        gifSrc: (0, a.mW)({ providerName: i, thumbnail: l }),
         url: null != e && "" !== e ? e : null != d && "" !== d ? d : o,
-        format: null != l ? r.TL.VIDEO : r.TL.IMAGE,
+        format: null != n ? r.TL.VIDEO : r.TL.IMAGE,
     };
 }
-l.d(
+n.d(
     t,
     {},
     {
-        bu: (e, t, l, r, i) => () => {
-            let s = m(e, t, l, r, i);
-            return null == s ? null : (0, n.jsx)(u.A, { ...s, className: h.jj });
+        bu: (e, t, n, r, i) => () => {
+            let s = p(e, t, n, r, i);
+            return null == s ? null : (0, l.jsx)(u.A, { ...s, className: h.jj });
         },
-        oi: m,
+        oi: p,
         qw: c,
     },
 );

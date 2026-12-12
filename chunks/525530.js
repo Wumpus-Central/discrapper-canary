@@ -1,8 +1,8 @@
 (n(323874), n(14289), n(35956));
 var r = n(73153),
     l = n(273431),
-    s = n(209489),
-    i = n(382541),
+    i = n(209489),
+    s = n(382541),
     a = n(975189);
 n.d(
     t,
@@ -14,7 +14,7 @@ n.d(
         Io: async function (e, t) {
             let n,
                 r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                [a, o] = await Promise.all([e, (0, i.dv)(t)]),
+                [a, o] = await Promise.all([e, (0, s.dv)(t)]),
                 d = new URLSearchParams({ ticket: a.ticket }),
                 u = 0;
             try {
@@ -33,7 +33,7 @@ n.d(
                     },
                     {
                         maxAttempts: 3,
-                        delayMs: () => 1e3 * !!s.A.isOnline(),
+                        delayMs: () => 1e3 * !!i.A.isOnline(),
                         onRetry: () => {
                             u = Date.now() + 1e3;
                         },
@@ -51,7 +51,7 @@ n.d(
                 let { ws: n } = t;
                 !(async function (e, t, n) {
                     try {
-                        let { ticket: r } = await (0, i.gA)(n);
+                        let { ticket: r } = await (0, s.gA)(n);
                         e.sendUpstreamTicketAck(t, r);
                     } catch (r) {
                         let n = r?.status;

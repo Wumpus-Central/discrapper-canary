@@ -9,7 +9,7 @@ function s(e) {
     let { [e]: t, ...n } = o.byProject;
     return ((o = { byProject: n }), !0);
 }
-class c extends l.Ay.PersistedStore {
+class d extends l.Ay.PersistedStore {
     static displayName = "ConjurePendingViewPlacementStore";
     static persistKey = "ConjurePendingViewPlacement";
     initialize() {
@@ -22,7 +22,7 @@ class c extends l.Ay.PersistedStore {
         return o.byProject[e] ?? null;
     }
 }
-let d = new c(i.h, {
+let c = new d(i.h, {
     CONJURE_PENDING_VIEW_PLACEMENT_SET: function (e) {
         let { projectId: t, placement: n } = e;
         if (null == n) return s(t);
@@ -45,4 +45,4 @@ let d = new c(i.h, {
         return u(i.activity) || u(i.voiceChannel) ? s(t) : !!(0, r.lE)(n) && !(0, a.T)(l, i) && s(t);
     },
 });
-n.d(t, {}, { A: d });
+n.d(t, {}, { A: c });

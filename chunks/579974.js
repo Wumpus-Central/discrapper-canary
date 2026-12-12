@@ -49,12 +49,12 @@ function R(e) {
         if (C <= e) return;
         clearTimeout(A);
     }
-    ((C = e), (A = setTimeout(P, Math.max(0, e - Date.now()))));
-}
-function O() {
-    (null != A && clearTimeout(A), (A = null), (C = 1 / 0));
+    ((C = e), (A = setTimeout(O, Math.max(0, e - Date.now()))));
 }
 function P() {
+    (null != A && clearTimeout(A), (A = null), (C = 1 / 0));
+}
+function O() {
     ((A = null), (C = 1 / 0));
     let e = Date.now(),
         t = 1 / 0,
@@ -173,13 +173,13 @@ function D() {
     s.h.subscribe("CONNECTION_OPEN", function () {
         for (let e of g.values()) for (let t of e.members.keys()) k(e.guildId, t);
         for (let [e, t] of (L(), D(), S.clear(), m.clear(), y)) for (let n of t.keys()) k(e, n);
-        (y.clear(), O(), p.size > 0 && j());
+        (y.clear(), P(), p.size > 0 && j());
     }),
     s.h.subscribe("CONNECTION_RESUMED", function () {
         p.size > 0 && j();
     }),
     s.h.subscribe("LOGOUT", function () {
-        (m.clear(), p.clear(), S.clear(), y.clear(), O(), L(), D(), w.cancel());
+        (m.clear(), p.clear(), S.clear(), y.clear(), P(), L(), D(), w.cancel());
     }),
     n.d(
         t,

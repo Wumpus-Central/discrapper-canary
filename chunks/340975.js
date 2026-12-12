@@ -1,16 +1,16 @@
 var t = a(582128),
-    o = a(855986),
-    n = a(506774),
+    n = a(855986),
+    o = a(506774),
     i = a(73153);
 let r = "GlobalBannerAppPreview.v12";
-class s extends o.Ay.Store {
+class s extends n.Ay.Store {
     static displayName = "GlobalBannerPreviewStore";
     config;
     getConfig() {
-        return (void 0 === this.config && (this.config = n.w.get(r) ?? null), this.config);
+        return (void 0 === this.config && (this.config = o.w.get(r) ?? null), this.config);
     }
     setConfig(e) {
-        ((this.config = e), null == e ? n.w.remove(r) : n.w.set(r, e), this.emitChange());
+        ((this.config = e), null == e ? o.w.remove(r) : o.w.set(r, e), this.emitChange());
     }
 }
 let d = new s(i.h),
@@ -60,7 +60,7 @@ a.d(
             j("hide");
         },
         XP: function () {
-            return (0, o.bG)([d], () => d.getConfig());
+            return (0, n.bG)([d], () => d.getConfig());
         },
         aL: function () {
             (d.setConfig(null), h(!1));

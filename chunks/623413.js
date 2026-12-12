@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(534514),
-    a = t(834730),
+    a = t(534514),
+    r = t(834730),
     o = t(43990),
     c = t(597798),
     u = t(628983),
@@ -59,10 +59,10 @@ t.d(
                                 ),
                             ),
                     }),
-                    (0, i.jsx)(r.D, { className: j.HA, variant: "heading-xxl/medium", children: S }),
+                    (0, i.jsx)(a.D, { className: j.HA, variant: "heading-xxl/medium", children: S }),
                     (0, i.jsx)("div", {
                         className: j.Nu,
-                        children: (0, i.jsx)(a.E, {
+                        children: (0, i.jsx)(r.E, {
                             tag: "div",
                             color: "text-default",
                             variant: "heading-lg/medium",

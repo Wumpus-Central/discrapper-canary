@@ -274,21 +274,21 @@ function M(e) {
         ((l = e.serverTiming),
         (r = x),
         (u = {}),
-        (o = R(l, "conjure.asset_cache_hit")),
-        (c = R(l, "conjure.asset_cache_miss")),
-        (d = R(l, "conjure.asset_r2")),
+        (o = P(l, "conjure.asset_cache_hit")),
+        (c = P(l, "conjure.asset_cache_miss")),
+        (d = P(l, "conjure.asset_r2")),
         (f = r.get("conjure.served_asset_r2")),
         o.length > 0 || c.length > 0
             ? ((a = o),
               (m = []),
-              (i = c).length > 0 && m.push(`${P(i.length, "miss", "misses")} in ${T(i)}ms`),
-              a.length > 0 && m.push(`${P(a.length, "hit", "hits")} in ${T(a)}ms`),
+              (i = c).length > 0 && m.push(`${R(i.length, "miss", "misses")} in ${T(i)}ms`),
+              a.length > 0 && m.push(`${R(a.length, "hit", "hits")} in ${T(a)}ms`),
               (u.asset_cache = m.join(", ")))
             : null != f
               ? (u.asset_cache = `miss, read from storage in ${f.duration}ms`)
               : (r.has("conjure.served_asset_cache") || l.some((e) => "blob_cache_hit" === e.name)) &&
                 (u.asset_cache = "hit"),
-        d.length > 0 && ((s = d), (u.asset_storage = `${P(s.length, "read", "reads")} in ${T(s)}ms`)),
+        d.length > 0 && ((s = d), (u.asset_storage = `${R(s.length, "read", "reads")} in ${T(s)}ms`)),
         null != (h = r.get("conjure.asset_source")) && "" !== h.description && (u.asset_source = h.description),
         { details: u, missed: c.length > 0 || null != f });
     (Object.assign(p, j.details), j.missed && g.push("asset cache miss"));
@@ -297,10 +297,10 @@ function M(e) {
     let w = x.get("conjure.deploy");
     return (null != w && "" !== w.description && (p.deploy_record = w.description), { details: p, labels: g });
 }
-function R(e, t) {
+function P(e, t) {
     return e.filter((e) => e.name === t);
 }
-function P(e, t, n) {
+function R(e, t, n) {
     return 1 === e ? t : `${e} ${n}`;
 }
 function T(e) {

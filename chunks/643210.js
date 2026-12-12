@@ -1,15 +1,15 @@
 var r = n(855986),
     l = n(73153);
-let s = [],
-    i = [],
+let i = [],
+    s = [],
     a = new Map(),
     o = new Map();
 class d extends r.Ay.Store {
     getSessions(e) {
-        return a.get(e) ?? s;
+        return a.get(e) ?? i;
     }
     getTabs(e) {
-        return o.get(e) ?? i;
+        return o.get(e) ?? s;
     }
     getTab(e, t) {
         return this.getTabs(e).find((e) => e.session.id === t) ?? null;
@@ -20,13 +20,13 @@ let u = new d(l.h, {
         var t;
         let { projectId: n, sessions: r } = e;
         if (
-            ((t = a.get(n) ?? s),
+            ((t = a.get(n) ?? i),
             t.length === r.length && t.every((e, t) => e.id === r[t].id && e.started_at === r[t].started_at))
         )
             return !1;
         let l = [...r].sort((e, t) => e.started_at - t.started_at),
             d = new Set(l.map((e) => e.id)),
-            u = (o.get(n) ?? i).filter((e) => !d.has(e.session.id)),
+            u = (o.get(n) ?? s).filter((e) => !d.has(e.session.id)),
             c = [
                 ...u
                     .filter((e) => !e.ended)

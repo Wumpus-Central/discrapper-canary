@@ -1,4 +1,4 @@
-o.exports = {
+a.exports = {
     XI: "action_oM6oxI",
     fF: "options_oM6oxI",
     K6: "previewAndJoin_oM6oxI",

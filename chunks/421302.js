@@ -28,16 +28,16 @@ var l = n(477900),
     j = n(148866),
     _ = n(253932),
     R = n(495867),
-    O = n(977997),
-    P = n(927578),
+    P = n(977997),
+    O = n(927578),
     w = n(126136),
     L = n(803246),
     D = n(837381),
     M = n(27232),
     U = n(406810),
     V = n(111159),
-    F = n(403581),
-    W = n(369606),
+    W = n(403581),
+    F = n(369606),
     B = n(775602),
     G = n(521588),
     K = n(318845),
@@ -140,22 +140,22 @@ var ek = n(698279),
     ej = n(663183);
 let e_ = (0, ei.xI)(Y.A.space.PX_8),
     eR = (0, ei.xI)(Y.A.space.PX_8),
-    eO = (0, ei.xI)(Y.A.space.PX_8),
     eP = (0, ei.xI)(Y.A.space.PX_8),
+    eO = (0, ei.xI)(Y.A.space.PX_8),
     ew = (0, ei.xI)(Y.A.space.PX_48),
     eL = (0, ei.xI)(Y.A.space.PX_40),
     eD = (0, ei.xI)(Y.A.space.PX_16),
-    eM = [0, eP, 72, eO],
-    eU = [0, eP, 142, eO];
+    eM = [0, eO, 72, eP],
+    eU = [0, eO, 142, eP];
 function eV(e) {
     return `${e.key}`;
 }
-function eF(e) {
+function eW(e) {
     let { onSeen: t } = e,
         n = (0, et.A)({ onVisible: t, minTimeVisibleMs: 500 });
     return (0, l.jsx)("span", { ref: n, "aria-hidden": !0 });
 }
-let eW = function (e) {
+let eF = function (e) {
         let {
                 categories: t,
                 collapsedCategories: n,
@@ -176,7 +176,7 @@ let eW = function (e) {
                 isNewSound: k,
                 guildIdsWithNewSounds: T,
                 markGuildSeen: _,
-                analyticsLocation: O,
+                analyticsLocation: P,
                 openPremiumUpsellForSound: w,
                 ref: L,
             } = e,
@@ -245,7 +245,7 @@ let eW = function (e) {
                             type: eb.e.SOUNDBOARD_PICKER_FLOATING_UPSELL,
                             location: n,
                             location_stack: d,
-                            sku_id: P.Ay.getSkuIdForPremiumType(eb.PremiumTypes.TIER_2),
+                            sku_id: O.Ay.getSkuIdForPremiumType(eb.PremiumTypes.TIER_2),
                             voice_guild_id: R.A.getGuildId() ?? null,
                         });
                 }, [x, n, d]),
@@ -256,10 +256,10 @@ let eW = function (e) {
                               className: ev.Kv,
                               showUpsell: x,
                               text: em.intl.format(em.t["tw/SSq"], {
-                                  nitroTierName: (0, P.Dd)(eb.PremiumTypes.TIER_2),
+                                  nitroTierName: (0, O.Dd)(eb.PremiumTypes.TIER_2),
                                   onClick: c,
                               }),
-                              button: (0, P.LE)((0, eE.qD)(), eb.pe.TIER_2) ?? em.intl.string(em.t.pj0XBN),
+                              button: (0, O.LE)((0, eE.qD)(), eb.pe.TIER_2) ?? em.intl.string(em.t.pj0XBN),
                               buttonAnalyticsObject: { section: eI.JJy.SOUND_PICKER_FLOATING_UPSELL },
                               leadingAction: (0, l.jsx)(eA.l, {
                                   size: "sm",
@@ -272,7 +272,7 @@ let eW = function (e) {
                     : { onScroll: g, upsell: null };
             })({
                 canShowUpsell: eS,
-                analyticsLocation: O,
+                analyticsLocation: P,
                 listRef: B,
                 searchQuery: q,
                 nitroLockedSectionStates: eu,
@@ -283,7 +283,7 @@ let eW = function (e) {
         i.useEffect(() => {
             e_(B.current?.getScrollerNode()?.scrollTop ?? 0);
         }, [e_, u]);
-        let eO = i.useCallback(
+        let eP = i.useCallback(
                 (e, n) => {
                     let l = t[e];
                     if (null == l) return;
@@ -301,7 +301,7 @@ let eW = function (e) {
                 },
                 [t, A, $],
             ),
-            eP = i.useCallback(
+            eO = i.useCallback(
                 (e, n) => {
                     let { sectionIndex: i } = n,
                         r = a[e],
@@ -350,7 +350,7 @@ let eW = function (e) {
                 },
                 [a, t, d, c, ec, K, z, y, b, v, m, E, k],
             ),
-            eW = i.useCallback(
+            eF = i.useCallback(
                 (e) => {
                     let n = t[e];
                     if (null == n) return null;
@@ -378,11 +378,11 @@ let eW = function (e) {
                                             className: eT.I4,
                                         });
                                     case C.Cx.TOP_SOUNDS:
-                                        return (0, l.jsx)(W.TrophyIcon, { size: "xs", color: "currentColor" });
+                                        return (0, l.jsx)(F.TrophyIcon, { size: "xs", color: "currentColor" });
                                     case C.Cx.DEFAULTS:
                                         return (0, l.jsx)(V.ClydeIcon, { size: "xs", color: "currentColor" });
                                     case C.Cx.NITRO_PREMIUM:
-                                        return (0, l.jsx)(F.NitroWheelIcon, { size: "xs", color: "currentColor" });
+                                        return (0, l.jsx)(W.NitroWheelIcon, { size: "xs", color: "currentColor" });
                                     case C.Cx.SEARCH:
                                         return null;
                                 }
@@ -396,17 +396,17 @@ let eW = function (e) {
                                           className: ej.Ad,
                                           children: [
                                               (0, l.jsx)(J.E, { type: "new", variant: "primary" }),
-                                              a ? null : (0, l.jsx)(eF, { onSeen: () => _(u) }),
+                                              a ? null : (0, l.jsx)(eW, { onSeen: () => _(u) }),
                                           ],
                                       })
                                     : void 0,
-                            onClick: (t) => eO(e, t),
+                            onClick: (t) => eP(e, t),
                             children: eg(i),
                         },
                         r,
                     );
                 },
-                [t, Y, ei, T, _, eO],
+                [t, Y, ei, T, _, eP],
             ),
             eB = i.useCallback(
                 (e, n) => {
@@ -489,9 +489,9 @@ let eW = function (e) {
                           className: ej.p_,
                           listPadding: eS ? eU : eM,
                           onScroll: eK,
-                          renderRow: eP,
+                          renderRow: eO,
                           renderSection: eB,
-                          renderSectionHeader: eW,
+                          renderSectionHeader: eF,
                           renderSectionFooter: ex,
                           rowCount: o,
                           rowCountBySection: u,
@@ -531,9 +531,9 @@ function eQ(e) {
         case C.Cx.DEFAULTS:
             return (0, l.jsx)(V.ClydeIcon, { ...n });
         case C.Cx.NITRO_PREMIUM:
-            return (0, l.jsx)(F.NitroWheelIcon, { ...n });
+            return (0, l.jsx)(W.NitroWheelIcon, { ...n });
         case C.Cx.TOP_SOUNDS:
-            return (0, l.jsx)(W.TrophyIcon, { ...n });
+            return (0, l.jsx)(F.TrophyIcon, { ...n });
         default:
             return null;
     }
@@ -782,11 +782,11 @@ function tm(e) {
         M = i.useRef(null),
         U = i.useRef(null),
         V = i.useRef(null),
-        F = (0, g.RQ)((e) => e.searchQuery),
-        W = null == h,
-        { placement: B } = I.fe.useConfig({ location: to.K1 }, { autoTrackExposure: W }),
+        W = (0, g.RQ)((e) => e.searchQuery),
+        F = null == h,
+        { placement: B } = I.fe.useConfig({ location: to.K1 }, { autoTrackExposure: F }),
         G = (0, N.A)(to.K1),
-        K = W && B !== I.XQ.OFF,
+        K = F && B !== I.XQ.OFF,
         {
             analyticsLocation: H,
             analyticsLocations: z,
@@ -802,8 +802,8 @@ function tm(e) {
             shouldShowLockedSounds: !0,
             shouldIncludeNitroPremiumSounds: K,
         }),
-        Z = (0, P.TW)(q, eb.PremiumTypes.TIER_2),
-        X = (0, u.bG)([O.A], () => O.A.getVoiceState(t, q?.id ?? "")),
+        Z = (0, O.TW)(q, eb.PremiumTypes.TIER_2),
+        X = (0, u.bG)([P.A], () => P.A.getVoiceState(t, q?.id ?? "")),
         Y = X?.selfDeaf === !0 || X?.mute === !0 || X?.suppress === !0,
         {
             categories: J,
@@ -824,14 +824,14 @@ function tm(e) {
                 t.type === C.Cx.GUILD && n.some((e) => e.type === C.uq.SOUND && ei(e.sound)) && e.add(t.guild.id);
             return e;
         }, [en, ei]),
-        ea = i.useMemo(() => (0, b.D8)(F, el, q, n), [F, el, q, n]),
+        ea = i.useMemo(() => (0, b.D8)(W, el, q, n), [W, el, q, n]),
         eo = i.useMemo(() => (K ? ea : ea.filter((e) => !(0, A.LS)(e))), [ea, K]);
     i.useEffect(() => {
-        (0, b.by)(F, el, ea, n, z);
-    }, [F, el, ea, n, z]);
-    let eu = (0, k.Ip)(en, eo, F),
+        (0, b.by)(W, el, ea, n, z);
+    }, [W, el, ea, n, z]);
+    let eu = (0, k.Ip)(en, eo, W),
         ec = i.useMemo(() => eu.filter((e) => e.items.length > 0), [eu]),
-        ed = "" !== F,
+        ed = "" !== W,
         eh = _.b0.useSetting(),
         ef = i.useMemo(() => new Set(eh.filter((e) => e !== td)), [eh]),
         ep = i.useCallback(
@@ -841,7 +841,7 @@ function tm(e) {
             },
             [eh],
         ),
-        eg = (0, S.oV)({ gridWrapperRef: M, containerWidth: r, showingEmptyState: ed, listPaddingLeft: eO + eR }),
+        eg = (0, S.oV)({ gridWrapperRef: M, containerWidth: r, showingEmptyState: ed, listPaddingLeft: eP + eR }),
         {
             expressionsGrid: ex,
             rowCount: eS,
@@ -852,7 +852,7 @@ function tm(e) {
             categories: ec,
             collapsedCategories: ef,
             gridWidth: eg,
-            listPaddingRight: eP,
+            listPaddingRight: eO,
             itemNodeWidth: 136,
             itemNodeMargin: e_,
         }),
@@ -937,7 +937,7 @@ function tm(e) {
                     onMouseLeave: () => (0, w.Uf)(p.LW),
                     onMouseMove: (e) => (0, w.Hn)(p.LW, e),
                     ...eN,
-                    children: (0, l.jsx)(eW, {
+                    children: (0, l.jsx)(eF, {
                         ref: U,
                         categories: ec,
                         collapsedCategories: ef,

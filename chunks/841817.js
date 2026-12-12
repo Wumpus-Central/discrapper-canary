@@ -39,16 +39,16 @@ var l = n(477900),
     j = n(834730),
     _ = n(47167),
     R = n(713654),
-    O = n(598104),
-    P = n(145497),
+    P = n(598104),
+    O = n(145497),
     w = n(71393),
     L = n(994500),
     D = n(287809),
     M = n(427262),
     U = n(652215),
     V = n(146587),
-    F = n(510723);
-function W(e) {
+    W = n(510723);
+function F(e) {
     return e.isForumPost() ? (x.A.getChannel(e.parent_id) ?? e) : e;
 }
 function B(e, t) {
@@ -61,26 +61,26 @@ function B(e, t) {
 }
 function G(e) {
     let { channel: t, targetChannel: n, transitionState: i, onClose: r, onReturn: s, onDiscard: a } = e,
-        o = W(t),
+        o = F(t),
         u = t.getGuildId(),
         c =
             null == u || u !== n.getGuildId()
                 ? (function (e) {
-                      let t = W(e),
+                      let t = F(e),
                           n = w.A.getGuild(e.getGuildId());
                       if (null != n)
                           return {
-                              icon: (0, l.jsx)(P.Ay, { guild: n, iconSize: 32, className: F.sm }),
+                              icon: (0, l.jsx)(O.Ay, { guild: n, iconSize: 32, className: W.sm }),
                               primary: n.name,
                               secondary: (0, _.m1)(t, D.default, L.A),
                           };
                       let i = (e.recipients ?? []).map((e) => D.default.getUser(e)).filter(Boolean);
                       if (e.type === U.rbe.GROUP_DM)
                           return {
-                              icon: (0, l.jsx)(O.A, {
+                              icon: (0, l.jsx)(P.A, {
                                   channel: e,
                                   size: I._3.SIZE_32,
-                                  className: F.sm,
+                                  className: W.sm,
                                   "aria-hidden": !0,
                               }),
                               primary: (0, _.m1)(e, D.default, L.A),
@@ -93,7 +93,7 @@ function G(e) {
                                   ? (0, l.jsx)(b.eu, {
                                         size: I._3.SIZE_32,
                                         src: r.getAvatarURL(null, 32),
-                                        className: F.sm,
+                                        className: W.sm,
                                         "aria-hidden": !0,
                                     })
                                   : null,
@@ -120,7 +120,7 @@ function G(e) {
                     recipientName: M.Ay.getName(n) ?? (0, _.m1)(e, D.default, L.A),
                     recipientHook: (e) => (0, l.jsx)("strong", { children: e }),
                 });
-            let i = W(e),
+            let i = F(e),
                 r = w.A.getGuild(e.getGuildId()),
                 s = (0, _.m1)(i, D.default, L.A),
                 a = null != r ? s : (M.Ay.getName(n) ?? s);
@@ -128,7 +128,7 @@ function G(e) {
                 destinationName: a,
                 destinationHook: (e) =>
                     (0, l.jsxs)("span", {
-                        className: F.Fx,
+                        className: W.Fx,
                         children: [null != r ? B(i, "xxs") : null, (0, l.jsx)("strong", { children: e })],
                     }),
             });
@@ -138,7 +138,7 @@ function G(e) {
         role: "alertdialog",
         actions: [],
         actionBarInput: (0, l.jsxs)(v.e, {
-            className: F.o1,
+            className: W.o1,
             direction: "vertical",
             fullWidth: !0,
             children: [
@@ -151,16 +151,16 @@ function G(e) {
                 ? (0, l.jsx)(k.vN, {
                       offset: { right: 4, bottom: 4 },
                       children: (0, l.jsxs)(T.D, {
-                          className: F.j_,
+                          className: W.j_,
                           onClick: d,
                           "aria-label": V.intl.string(V.t.h7tN5I),
                           children: [
                               c.icon,
                               (0, l.jsxs)("div", {
-                                  className: F.Yr,
+                                  className: W.Yr,
                                   children: [
                                       (0, l.jsx)(j.E, {
-                                          className: F.ed,
+                                          className: W.ed,
                                           variant: "body-md/semibold",
                                           color: "text-default",
                                           lineClamp: 1,
@@ -168,11 +168,11 @@ function G(e) {
                                       }),
                                       null != c.secondary && "" !== c.secondary
                                           ? (0, l.jsxs)("div", {
-                                                className: F.lj,
+                                                className: W.lj,
                                                 children: [
                                                     null != t.getGuildId() ? B(o, 12) : null,
                                                     (0, l.jsx)(j.E, {
-                                                        className: F.ed,
+                                                        className: W.ed,
                                                         variant: "body-xs/medium",
                                                         color: "text-muted",
                                                         lineClamp: 1,

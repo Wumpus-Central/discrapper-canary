@@ -2,7 +2,7 @@ var i = t(477900);
 t(582128);
 var l = t(451394),
     s = t(489673),
-    r = t(151069);
+    a = t(151069);
 t.d(
     n,
     {},
@@ -12,11 +12,11 @@ t.d(
             return (0, i.jsx)(s.A, {
                 className: n,
                 children: (0, i.jsx)("div", {
-                    className: r.T,
+                    className: a.T,
                     children: (0, i.jsx)(l.StageIcon, {
                         size: "custom",
                         color: "currentColor",
-                        className: r.C,
+                        className: a.C,
                         width: 32,
                         height: 32,
                     }),

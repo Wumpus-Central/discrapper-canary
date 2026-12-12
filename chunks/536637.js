@@ -1,5 +1,6 @@
 ((e = n.nmd(e)),
     (e.exports = (function () {
+        "use strict";
         function t() {
             return Y.apply(null, arguments);
         }

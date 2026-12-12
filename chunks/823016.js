@@ -3,7 +3,7 @@ var n = l(477900),
     a = l(775602),
     s = l(818348);
 let r = i.createContext(null),
-    c = {
+    d = {
         registerItemRef: () => s.tE,
         registerDragHandleRef: () => s.tE,
         manageFocusOnReorder: s.tE,
@@ -16,10 +16,10 @@ l.d(
         B: function (e) {
             let { children: t, emptyListFallbackRef: l } = e,
                 s = i.useRef(new Map()),
-                c = i.useRef(new Map()),
-                o = i.useRef([]),
-                d = i.useCallback(() => {
-                    o.current = Array.from(s.current.keys()).sort((e, t) => {
+                d = i.useRef(new Map()),
+                c = i.useRef([]),
+                o = i.useCallback(() => {
+                    c.current = Array.from(s.current.keys()).sort((e, t) => {
                         let l = s.current.get(e),
                             n = s.current.get(t);
                         if (null == l || null == n) return 0;
@@ -31,7 +31,7 @@ l.d(
                 }, []),
                 u = i.useCallback(
                     (e) => (t) => {
-                        null != t ? c.current.set(e, t) : c.current.delete(e);
+                        null != t ? d.current.set(e, t) : d.current.delete(e);
                     },
                     [],
                 ),
@@ -44,15 +44,15 @@ l.d(
                 g = i.useCallback((e) => {
                     a.Ay.keyboardModeEnabled &&
                         requestAnimationFrame(() => {
-                            let t = c.current.get(e);
+                            let t = d.current.get(e);
                             t?.focus();
                         });
                 }, []),
                 x = i.useCallback(
                     (e) => {
                         if (!a.Ay.keyboardModeEnabled) return;
-                        d();
-                        let t = o.current,
+                        o();
+                        let t = c.current,
                             n = t.indexOf(e);
                         if (-1 === n) return;
                         let i = n + 1 < t.length ? n + 1 : n - 1;
@@ -67,7 +67,7 @@ l.d(
                                 l?.focus();
                             });
                     },
-                    [l, d],
+                    [l, o],
                 ),
                 f = i.useMemo(
                     () => ({
@@ -81,7 +81,7 @@ l.d(
             return (0, n.jsx)(r.Provider, { value: f, children: t });
         },
         r: function () {
-            return i.useContext(r) ?? c;
+            return i.useContext(r) ?? d;
         },
     },
 );
