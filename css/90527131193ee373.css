@@ -310,12 +310,16 @@
     margin-inline-end: var(--space-12)
 }
 
+.projectIcon_krOYhC,
+.projectIconButton_krOYhC {
+    flex-shrink: 0;
+    margin-inline-end: var(--space-8)
+}
+
 .projectIconButton_krOYhC {
     border-radius: calc(var(--space-24)/4);
     cursor: pointer;
-    display: flex;
-    flex-shrink: 0;
-    margin-inline-end: var(--space-8)
+    display: flex
 }
 
 .title_krOYhC {
@@ -349,4 +353,4 @@
     --background-gradient-lowest: var(--background-gradient-chat)
 }
 
-/*# sourceMappingURL=c9aa1a06c2d87941.css.map*/
+/*# sourceMappingURL=90527131193ee373.css.map*/

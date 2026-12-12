@@ -9,8 +9,8 @@ var S,
     L,
     d,
     C,
-    g,
     p,
+    g,
     D = E(214958),
     P = E.n(D);
 function M() {
@@ -261,7 +261,7 @@ if (null == i)
     (l = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == s.release_channel || "" === s.release_channel) &&
         (s.release_channel = l.split("-")[0]),
-    isNaN((I = parseInt("694229", 10))) || (s.client_build_number = I),
+    isNaN((I = parseInt("694238", 10))) || (s.client_build_number = I),
     null == (a = H?.app.getBuildNumber()) || isNaN(a) || (s.native_build_number = a),
     (s.client_event_source = (function () {
         try {
@@ -379,8 +379,8 @@ K &&
     (BigInt.prototype.toJSON = function () {
         return this.toString();
     });
-let x = {},
-    j = (
+let j = {},
+    x = (
         K
             ? function (e) {
                   return BigInt(e);
@@ -388,18 +388,18 @@ let x = {},
             : function (e) {
                   return e instanceof k
                       ? e
-                      : ("number" == typeof e && (e = e.toString()), null != x[e] || (x[e] = k.fromString(e)), x[e]);
+                      : ("number" == typeof e && (e = e.toString()), null != j[e] || (j[e] = k.fromString(e)), j[e]);
               }
     )(0),
     Q = K
         ? function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : j,
-                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : j;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : x,
+                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : x;
               return e | t;
           }
         : function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : j,
-                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : j;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : x,
+                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : x;
               return e.or(t);
           },
     J = K
@@ -906,6 +906,7 @@ let ed = ["@me", "@favorites", "@guilds-empty-nux", "@inbox", "@guild-upsell-lis
             QUEST_BAR_PREVIEW: "/quest-bar-preview",
             CONJURE: "/conjure",
             CONJURE_PROJECT: (e) => `/conjure/${e}`,
+            CONJURE_APP: (e) => `/conjure/app/${e}`,
             GLOBAL_DISCOVERY_SERVERS: "/discovery/servers",
             GLOBAL_DISCOVERY_GAMES: "/discovery/games",
             GLOBAL_DISCOVERY_APPS: "/discovery/applications",
@@ -994,29 +995,29 @@ let ed = ["@me", "@favorites", "@guilds-empty-nux", "@inbox", "@guild-upsell-lis
         }),
         [":", "?", "@"],
     ),
-    eg = new Set(
+    ep = new Set(
         Object.values(
-            (((g = {}).CONJURE = "conjuring"),
-            (g.CONJURE_PROJECT = "conjure"),
-            (g.ROLE_SUBSCRIPTIONS = "role-subscriptions"),
-            (g.SERVER_MONETIZATION_ONBOARDING = "server-monetization-onboarding"),
-            (g.GAME_SHOP = "game-shop"),
-            (g.GUILD_SHOP = "shop"),
-            (g.MEMBER_APPLICATIONS = "member-applications"),
-            (g.GUILD_HOME = "@home"),
-            (g.CHANNEL_BROWSER = "channel-browser"),
-            (g.GUILD_ONBOARDING = "onboarding"),
-            (g.CUSTOMIZE_COMMUNITY = "customize-community"),
-            (g.MEMBER_SAFETY = "member-safety"),
-            (g.GUILD_BOOSTS = "boosts"),
-            (g.GAME_SERVERS = "game-servers"),
-            (g.REPORT_TO_MOD = "report-to-mod"),
-            (g.GUILD_OFFICIAL_MESSAGES = "official-messages"),
-            (g.GUILD_SPACE = "guild-space"),
-            g),
+            (((p = {}).CONJURE = "conjuring"),
+            (p.CONJURE_PROJECT = "conjure"),
+            (p.ROLE_SUBSCRIPTIONS = "role-subscriptions"),
+            (p.SERVER_MONETIZATION_ONBOARDING = "server-monetization-onboarding"),
+            (p.GAME_SHOP = "game-shop"),
+            (p.GUILD_SHOP = "shop"),
+            (p.MEMBER_APPLICATIONS = "member-applications"),
+            (p.GUILD_HOME = "@home"),
+            (p.CHANNEL_BROWSER = "channel-browser"),
+            (p.GUILD_ONBOARDING = "onboarding"),
+            (p.CUSTOMIZE_COMMUNITY = "customize-community"),
+            (p.MEMBER_SAFETY = "member-safety"),
+            (p.GUILD_BOOSTS = "boosts"),
+            (p.GAME_SERVERS = "game-servers"),
+            (p.REPORT_TO_MOD = "report-to-mod"),
+            (p.GUILD_OFFICIAL_MESSAGES = "official-messages"),
+            (p.GUILD_SPACE = "guild-space"),
+            p),
         ),
     );
-function ep(e, t) {
+function eg(e, t) {
     let { optional: E = !1 } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
     return new X(`:${eS()(e)}(${t})${E ? "?" : ""}`);
 }
@@ -1044,12 +1045,12 @@ function ep(e, t) {
 }),
     new Set(
         Object.values(
-            (((p = {}).GUILD_HOME = "home"),
-            (p.SERVER_GUIDE = "guide"),
-            (p.CHANNEL_BROWSER = "browse"),
-            (p.CUSTOMIZE_COMMUNITY = "customize"),
-            (p.LINKED_ROLES = "linked-roles"),
-            p),
+            (((g = {}).GUILD_HOME = "home"),
+            (g.SERVER_GUIDE = "guide"),
+            (g.CHANNEL_BROWSER = "browse"),
+            (g.CUSTOMIZE_COMMUNITY = "customize"),
+            (g.LINKED_ROLES = "linked-roles"),
+            g),
         ),
     ));
 let eD = {
@@ -1057,13 +1058,13 @@ let eD = {
         let { name: e = "guildId", optional: t = !1 } =
                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
             E = ed.map(eS()).join("|");
-        return ep(e, `${E}|\\d+`, { optional: t });
+        return eg(e, `${E}|\\d+`, { optional: t });
     },
     channelId() {
         let { name: e = "channelId", optional: t = !1 } =
                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-            E = [...eg].map(eS()).join("|");
-        return ep(e, `${E}|\\d+`, { optional: t });
+            E = [...ep].map(eS()).join("|");
+        return eg(e, `${E}|\\d+`, { optional: t });
     },
 };
 var eP = E(806163);
@@ -1095,6 +1096,7 @@ let eM = new Set([
     eC.QUEST_BAR_PREVIEW,
     eC.CONJURE,
     eC.CONJURE_PROJECT(":projectId"),
+    eC.CONJURE_APP(":projectId"),
     eC.ICYMI,
     eC.GLOBAL_DISCOVERY,
     eC.GUILD_MEMBER_VERIFICATION(eD.guildId()),

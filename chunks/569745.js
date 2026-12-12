@@ -29,6 +29,7 @@ let s = new Set([
     a.BV.QUEST_BAR_PREVIEW,
     a.BV.CONJURE,
     a.BV.CONJURE_PROJECT(":projectId"),
+    a.BV.CONJURE_APP(":projectId"),
     a.BV.ICYMI,
     a.BV.GLOBAL_DISCOVERY,
     a.BV.GUILD_MEMBER_VERIFICATION(i.p.guildId()),

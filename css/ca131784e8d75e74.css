@@ -1,58 +1,14 @@
-.card_V_KmCZ {
-    align-items: flex-start;
-    background: var(--background-base-low);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    box-sizing: border-box;
-    cursor: pointer;
+.emptyState_9a_heU {
+    align-items: center;
     display: flex;
-    gap: var(--space-16);
-    padding: var(--space-16);
-    text-align: start
-}
-
-.collapsed_V_KmCZ {
-    max-height: 120px;
-    overflow: hidden;
-    position: relative
-}
-
-.collapsed_V_KmCZ:after {
-    background: linear-gradient(to bottom, transparent, var(--background-base-low));
-    content: "";
-    height: var(--space-40);
-    inset: auto 0 0;
-    pointer-events: none;
-    position: absolute
-}
-
-.avatar_V_KmCZ {
-    border-radius: 50%;
-    flex: 0 0 auto;
-    height: var(--space-40);
-    width: var(--space-40)
-}
-
-.message_V_KmCZ {
-    flex: 1 1 0;
     flex-direction: column;
-    min-width: 0;
-    overflow-wrap: anywhere
-}
-
-.message_V_KmCZ,
-.messageHeader_V_KmCZ {
-    display: flex;
-    gap: var(--space-4)
-}
-
-.messageHeader_V_KmCZ {
-    align-items: flex-end
-}
-
-.dismiss_V_KmCZ {
-    display: flex;
-    margin-block: calc(var(--space-4)*-1)
+    gap: var(--space-16);
+    inset: 0;
+    justify-content: center;
+    padding: var(--space-16);
+    pointer-events: none;
+    position: absolute;
+    text-align: center
 }
 
 .cover_i03RX6 {
@@ -183,4 +139,4 @@
     grid-template-columns: repeat(5, minmax(0, 1fr))
 }
 
-/*# sourceMappingURL=bdc85201df3bd084.css.map*/
+/*# sourceMappingURL=ca131784e8d75e74.css.map*/

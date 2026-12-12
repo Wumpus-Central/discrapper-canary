@@ -39,11 +39,11 @@ let G = (0, a.Fe)({
                 n.e(509793),
                 n.e(698547),
                 n.e(638114),
-                n.e(964602),
                 n.e(983884),
+                n.e(964602),
+                n.e(864905),
                 n.e(878741),
                 n.e(891559),
-                n.e(864905),
                 n.e(816197),
             ]).then(n.bind(n, 677793)),
         webpackId: 677793,
@@ -157,20 +157,20 @@ let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e)
         X = L.Ay.getChannelId() === z,
         q = null != z && A.A.getChatOpen(z),
         Q = g || T,
-        Z = Q && null != o && (0, c.q)(o.applicationId),
-        J = !Q && null != t && X;
+        J = Q && null != o && (0, c.q)(o.applicationId),
+        Z = !Q && null != t && X;
     return {
         selectedPIPWindow: t,
         pipWindows: 0 === K.length ? F : K,
         pipWidth: j,
-        maxX: B.width - (J && q ? $ : 0),
+        maxX: B.width - (Z && q ? $ : 0),
         maxY: B.height,
         dockedRect: y.A.getDockedRect(t?.id ?? ""),
         getDockedRectPositionY: function (e) {
             return G && (0, S.q)({ withTitleBar: i, isFullScreen: k }) ? e - (0, f.LI)({ isPopoutWindow: G }) : e;
         },
         appContext: V,
-        roundCorners: !Z,
+        roundCorners: !J,
         windowSize: B,
         inPopoutWindow: G,
         activityPIPWindow: Y,

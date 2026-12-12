@@ -33,6 +33,8 @@ function f(e) {
                         return { type: "overlay" };
                     case "server":
                         return { type: "server" };
+                    case "pin":
+                        return { type: "rail_pin" };
                 }
                 let t = l.indexOf("/");
                 if (-1 === t) return null;

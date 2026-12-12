@@ -1,0 +1,16 @@
+.tileBackdrop_eYg9Xi {
+    background: var(--background-surface-higher)
+}
+
+.tile_eYg9Xi,
+.tileBackdrop_eYg9Xi {
+    border-radius: inherit;
+    height: 100%;
+    width: 100%
+}
+
+.tile_eYg9Xi {
+    --custom-conjure-app-icon-tile-size: var(--guildbar-avatar-size, var(--space-40))
+}
+
+/*# sourceMappingURL=b247c44364db3e9f.css.map*/

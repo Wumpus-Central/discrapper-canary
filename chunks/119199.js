@@ -5,119 +5,154 @@ var t = i(477900),
     s = i(780338),
     a = i(165862),
     c = i(477782),
-    u = i(625903),
-    d = i(173936),
-    g = i(473935),
-    j = i(265872),
-    p = i(866665),
-    x = i(408278),
-    b = i(365199),
-    f = i(287809),
-    h = i(957565),
+    u = i(609731),
+    d = i(788120),
+    g = i(625903),
+    p = i(173936),
+    j = i(473935),
+    x = i(265872),
+    b = i(866665),
+    h = i(408278),
+    f = i(365199),
+    A = i(287809),
+    y = i(957565),
     m = i(596556),
-    A = i(273569),
-    y = i(616334),
-    I = i(260498),
-    D = i(530165),
-    v = i(189714),
-    C = i(733791),
-    X = i(127139),
-    k = i(167483),
-    z = i(256616),
-    P = i(719588),
-    W = i(258576),
-    O = i(146587),
-    w = i(552821);
-function E(l) {
+    I = i(827813),
+    D = i(697712),
+    P = i(137801),
+    v = i(273569),
+    C = i(616334),
+    U = i(260498),
+    X = i(530165),
+    k = i(189714),
+    z = i(733791),
+    S = i(127139),
+    W = i(167483),
+    G = i(256616),
+    O = i(719588),
+    w = i(258576),
+    E = i(146587),
+    N = i(552821);
+function R(l) {
     let {
             projectId: n,
             projectName: i,
             guildId: e,
-            projectGuildId: j,
-            isOwner: p,
-            canRemix: x,
-            onPublish: b,
-            publishLabel: w,
-            publishDisabled: E = !1,
-            onExport: S,
-            onImport: U,
-            onRemix: G,
-            onConnectTool: N,
-            onHistory: R,
-            onDismiss: Y,
-            onCloseMenu: H,
+            projectGuildId: x,
+            isOwner: b,
+            canRemix: h,
+            onPublish: f,
+            publishLabel: N,
+            publishDisabled: R = !1,
+            onExport: Y,
+            onImport: _,
+            onRemix: q,
+            onConnectTool: H,
+            onHistory: K,
+            onDismiss: V,
+            onCloseMenu: F,
         } = l,
-        _ = (0, v.iI)(n),
-        q = (0, P.A)(n, i),
-        F = (0, C.CU)(n) && p,
-        K = (0, C.nO)(n),
-        L = (0, D.UC)(n),
-        V = (0, r.bG)(
-            [I.Ay],
+        L = (0, k.iI)(n),
+        M = (0, O.A)(n, i),
+        B = (0, z.CU)(n) && b,
+        Q = (0, z.nO)(n),
+        Z = (0, X.UC)(n),
+        $ = (0, r.bG)(
+            [U.Ay],
             () => {
-                let l = I.Ay.getProject(n);
-                return null != l && (0, I.jf)(l);
+                let l = U.Ay.getProject(n);
+                return null != l && (0, U.jf)(l);
             },
             [n],
         ),
-        B = (0, r.bG)([m.Ay, f.default], () => m.Ay.isAccessRefused(n, f.default.getCurrentUser()?.id), [n]),
-        M = (p || V) && !B,
-        $ = null != G && x,
-        J = p && null != U,
-        Q = h.p5 && null != e,
-        T = null != S || J || null != N || null != R,
-        Z = _ ? o.BellIcon : s.BellSlashIcon;
+        J = (0, r.bG)([U.Ay], () => (0, D._)(U.Ay.getProject(n)), [n]),
+        T = (0, r.bG)([I.A], () => I.A.isPinned(n), [n]),
+        ll = (0, r.bG)([m.Ay, A.default], () => m.Ay.isAccessRefused(n, A.default.getCurrentUser()?.id), [n]),
+        ln = (b || $) && !ll,
+        li = null != q && h,
+        lt = b && null != _,
+        le = y.p5 && null != e,
+        lr = null != Y || lt || null != H || null != K,
+        lo = L ? o.BellIcon : s.BellSlashIcon;
     return (0, t.jsxs)(a.W, {
         "data-menu-migrated": !0,
         navId: `conjure-project-actions-${n}`,
-        "aria-label": O.intl.string(O.t.ogxXGq),
-        onClose: H,
-        onSelect: H,
+        "aria-label": E.intl.string(E.t.ogxXGq),
+        onClose: F,
+        onSelect: F,
         children: [
-            null != b
+            J || T
+                ? (0, t.jsxs)(c.rX, {
+                      children: [
+                          T
+                              ? (0, t.jsx)(c.Dr, {
+                                    id: "open-pinned-app",
+                                    label: E.intl.string(w.default.g9lhyb),
+                                    action: () => (0, P.gD)(n),
+                                })
+                              : null,
+                          T
+                              ? (0, t.jsx)(c.Dr, {
+                                    id: "unpin-from-rail",
+                                    label: E.intl.string(w.default.fQk4Zq),
+                                    icon: u.PinUprightSlashIcon,
+                                    leadingAccessory: { type: "icon", icon: u.PinUprightSlashIcon },
+                                    action: () => (0, P.Kv)(n),
+                                })
+                              : (0, t.jsx)(c.Dr, {
+                                    id: "pin-to-rail",
+                                    label: E.intl.string(w.default.ACVCM1),
+                                    icon: d.PinUprightIcon,
+                                    leadingAccessory: { type: "icon", icon: d.PinUprightIcon },
+                                    action: () => (0, P.x9)(n, i),
+                                }),
+                      ],
+                  })
+                : null,
+            null != f
                 ? (0, t.jsx)(c.rX, {
                       children: (0, t.jsx)(c.Dr, {
                           id: "publish",
-                          label: w ?? O.intl.string(W.default["120EFN"]),
-                          disabled: E,
-                          action: b,
+                          label: N ?? E.intl.string(w.default["120EFN"]),
+                          disabled: R,
+                          action: f,
                       }),
                   })
                 : null,
-            $ || p || M
+            li || b || ln
                 ? (0, t.jsxs)(c.rX, {
                       children: [
-                          $
-                              ? (0, t.jsx)(c.Dr, { id: "remix", label: O.intl.string(W.default.XWgAfc), action: G })
+                          li
+                              ? (0, t.jsx)(c.Dr, { id: "remix", label: E.intl.string(w.default.XWgAfc), action: q })
                               : null,
-                          p
+                          b
                               ? (0, t.jsx)(c.Dr, {
                                     id: "move",
-                                    label: O.intl.string(W.default.J9OF2X),
-                                    action: () => (0, A.A)(n, e ?? null),
+                                    label: E.intl.string(w.default.J9OF2X),
+                                    action: () => (0, v.A)(n, e ?? null),
                                 })
                               : null,
-                          M
+                          ln
                               ? (0, t.jsx)(c.Dr, {
                                     id: "settings",
-                                    label: O.intl.string(W.default.FzfmQ8),
-                                    icon: u.SettingsIcon,
-                                    leadingAccessory: { type: "icon", icon: u.SettingsIcon },
+                                    label: E.intl.string(w.default.FzfmQ8),
+                                    icon: g.SettingsIcon,
+                                    leadingAccessory: { type: "icon", icon: g.SettingsIcon },
                                     action: () =>
-                                        (0, y.A)(n, { guildId: j ?? e, initialTab: "project", isPreview: !0 }),
+                                        (0, C.A)(n, { guildId: x ?? e, initialTab: "project", isPreview: !0 }),
                                 })
                               : null,
                       ],
                   })
                 : null,
-            Q
+            le
                 ? (0, t.jsx)(c.rX, {
                       children: (0, t.jsx)(c.Dr, {
                           id: "copy-link",
-                          label: O.intl.string(O.t.WqhZss),
-                          icon: d.LinkIcon,
-                          leadingAccessory: { type: "icon", icon: d.LinkIcon },
-                          action: () => (0, X.V)(e, n),
+                          label: E.intl.string(E.t.WqhZss),
+                          icon: p.LinkIcon,
+                          leadingAccessory: { type: "icon", icon: p.LinkIcon },
+                          action: () => (0, S.V)(e, n),
                       }),
                   })
                 : null,
@@ -125,93 +160,93 @@ function E(l) {
                 children: [
                     (0, t.jsx)(c.Dr, {
                         id: "mute",
-                        label: O.intl.string(_ ? W.default.s9rCuH : W.default["a+i/As"]),
-                        icon: Z,
-                        leadingAccessory: { type: "icon", icon: Z },
-                        action: () => (0, v.$L)(n, !_),
+                        label: E.intl.string(L ? w.default.s9rCuH : w.default["a+i/As"]),
+                        icon: lo,
+                        leadingAccessory: { type: "icon", icon: lo },
+                        action: () => (0, k.$L)(n, !L),
                     }),
-                    null != Y
-                        ? (0, t.jsx)(c.Dr, { id: "dismiss", label: O.intl.string(W.default.bWzWw9), action: Y })
+                    null != V
+                        ? (0, t.jsx)(c.Dr, { id: "dismiss", label: E.intl.string(w.default.bWzWw9), action: V })
                         : null,
                 ],
             }),
-            T
+            lr
                 ? (0, t.jsxs)(c.rX, {
                       children: [
-                          null != S
-                              ? (0, t.jsx)(c.Dr, { id: "export", label: O.intl.string(W.default.WsEEP7), action: S })
+                          null != Y
+                              ? (0, t.jsx)(c.Dr, { id: "export", label: E.intl.string(w.default.WsEEP7), action: Y })
                               : null,
-                          J
-                              ? (0, t.jsx)(c.Dr, { id: "import", label: O.intl.string(W.default.rWGY3e), action: U })
+                          lt
+                              ? (0, t.jsx)(c.Dr, { id: "import", label: E.intl.string(w.default.rWGY3e), action: _ })
                               : null,
-                          null != N
+                          null != H
                               ? (0, t.jsx)(c.Dr, {
                                     id: "connect-tool",
-                                    label: O.intl.string(W.default.yOIql5),
-                                    action: N,
+                                    label: E.intl.string(w.default.yOIql5),
+                                    action: H,
                                 })
                               : null,
-                          null != R
+                          null != K
                               ? (0, t.jsx)(c.Dr, {
                                     id: "history",
-                                    label: O.intl.string(W.default["3hIVou"]),
-                                    action: R,
+                                    label: E.intl.string(w.default["3hIVou"]),
+                                    action: K,
                                 })
                               : null,
                       ],
                   })
                 : null,
-            F || K || null != L || p || h.p5
+            B || Q || null != Z || b || y.p5
                 ? (0, t.jsxs)(c.rX, {
                       children: [
-                          F
+                          B
                               ? (0, t.jsx)(c.Dr, {
                                     id: "unpublish",
-                                    label: O.intl.string(W.default.jYAR58),
+                                    label: E.intl.string(w.default.jYAR58),
                                     color: "danger",
                                     action: () => {
-                                        let l = I.Ay.getProject(n);
-                                        null != l && (0, z.A)({ project: l });
+                                        let l = U.Ay.getProject(n);
+                                        null != l && (0, G.A)({ project: l });
                                     },
                                 })
                               : null,
-                          K
+                          Q
                               ? (0, t.jsx)(c.Dr, {
                                     id: "unpublish-owned-server-app",
-                                    label: O.intl.string(W.default.mS61Dm),
+                                    label: E.intl.string(w.default.mS61Dm),
                                     color: "danger",
                                     action: () => {
-                                        let l = I.Ay.getProject(n);
-                                        null != l && (0, z.A)({ project: l });
+                                        let l = U.Ay.getProject(n);
+                                        null != l && (0, G.A)({ project: l });
                                     },
                                 })
                               : null,
-                          null != L
+                          null != Z
                               ? (0, t.jsx)(c.Dr, {
                                     id: "unpublish-from-server",
-                                    label: O.intl.string(W.default.mS61Dm),
+                                    label: E.intl.string(w.default.mS61Dm),
                                     color: "danger",
                                     action: () => {
-                                        let l = I.Ay.getProject(n);
-                                        null != l && (0, k.A)({ project: l, target: L, action: "remove" });
+                                        let l = U.Ay.getProject(n);
+                                        null != l && (0, W.A)({ project: l, target: Z, action: "remove" });
                                     },
                                 })
                               : null,
-                          p
+                          b
                               ? (0, t.jsx)(c.Dr, {
                                     id: "delete",
-                                    label: O.intl.string(O.t.oyYWHE),
+                                    label: E.intl.string(E.t.oyYWHE),
                                     color: "danger",
-                                    action: q,
+                                    action: M,
                                 })
                               : null,
-                          h.p5
+                          y.p5
                               ? (0, t.jsx)(c.Dr, {
                                     id: "copy-project-id",
-                                    label: O.intl.string(W.default["nm/zuU"]),
-                                    icon: g.IdIcon,
-                                    leadingAccessory: { type: "icon", icon: g.IdIcon },
-                                    action: () => (0, X.o)(n),
+                                    label: E.intl.string(w.default["nm/zuU"]),
+                                    icon: j.IdIcon,
+                                    leadingAccessory: { type: "icon", icon: j.IdIcon },
+                                    action: () => (0, S.o)(n),
                                 })
                               : null,
                       ],
@@ -226,28 +261,28 @@ i.d(
     {
         A: function (l) {
             let n = e.useRef(null);
-            return (0, t.jsx)(j.Y, {
+            return (0, t.jsx)(x.Y, {
                 targetElementRef: n,
                 position: "bottom",
                 align: "right",
-                animation: j.Y.Animation.NONE,
+                animation: x.Y.Animation.NONE,
                 renderPopout: (n) => {
                     let { closePopout: i } = n;
-                    return (0, t.jsx)(E, { ...l, onCloseMenu: i });
+                    return (0, t.jsx)(R, { ...l, onCloseMenu: i });
                 },
                 children: (l, i) => {
                     let { onClick: e } = l,
                         { isShown: r } = i;
                     return (0, t.jsx)("div", {
                         ref: n,
-                        className: w.h,
-                        children: (0, t.jsx)(p.m, {
-                            text: O.intl.string(O.t["UKOtz+"]),
-                            children: (0, t.jsx)(x.K, {
-                                icon: b.MoreHorizontalIcon,
+                        className: N.h,
+                        children: (0, t.jsx)(b.m, {
+                            text: E.intl.string(E.t["UKOtz+"]),
+                            children: (0, t.jsx)(h.K, {
+                                icon: f.MoreHorizontalIcon,
                                 size: "sm",
                                 variant: "icon-only",
-                                "aria-label": O.intl.string(O.t["UKOtz+"]),
+                                "aria-label": E.intl.string(E.t["UKOtz+"]),
                                 "aria-haspopup": "menu",
                                 "aria-expanded": r,
                                 onClick: e,
@@ -257,6 +292,6 @@ i.d(
                 },
             });
         },
-        z: E,
+        z: R,
     },
 );
