@@ -1919,6 +1919,7 @@ class eH extends v.G {
             { no: 25, name: "notify_friends_on_come_online", kind: "message", T: () => P._t },
             { no: 26, name: "notify_server_members_on_go_live", kind: "message", T: () => P._t },
             { no: 27, name: "notify_friends_on_custom_status_update", kind: "message", T: () => P._t },
+            { no: 28, name: "contextual_mention_badge_colors", kind: "message", T: () => P._t },
         ]);
     }
     create(e) {
@@ -2117,6 +2118,14 @@ class eH extends v.G {
                         r.notifyFriendsOnCustomStatusUpdate,
                     );
                     break;
+                case 28:
+                    r.contextualMentionBadgeColors = P._t.internalBinaryRead(
+                        e,
+                        e.uint32(),
+                        n,
+                        r.contextualMentionBadgeColors,
+                    );
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
@@ -2240,6 +2249,10 @@ class eH extends v.G {
             e.notifyFriendsOnCustomStatusUpdate &&
                 P._t
                     .internalBinaryWrite(e.notifyFriendsOnCustomStatusUpdate, t.tag(27, L.O0.LengthDelimited).fork(), n)
+                    .join(),
+            e.contextualMentionBadgeColors &&
+                P._t
+                    .internalBinaryWrite(e.contextualMentionBadgeColors, t.tag(28, L.O0.LengthDelimited).fork(), n)
                     .join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);

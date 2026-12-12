@@ -56,8 +56,10 @@ class A extends r.Component {
     }
     getAnimatedStyle() {
         let { translateY: e } = this.state,
-            { reverse: t } = this.props;
+            { reverse: t, mentionColor: n, mentionTextColor: i } = this.props;
         return {
+            backgroundColor: n,
+            color: i,
             transform: [
                 { translateY: e.interpolate({ inputRange: [0, 1], outputRange: ["0%", t ? "180%" : "-180%"] }) },
             ],
@@ -140,16 +142,20 @@ class f extends r.PureComponent {
                 barClassName: o,
                 hide: d,
                 animate: c,
+                mentionColor: u,
+                mentionTextColor: E,
             } = this.props,
-            { reducedMotion: u } = this.context;
+            { reducedMotion: f } = this.context;
         return (0, i.jsx)("div", {
             className: l ?? void 0,
             children: (0, i.jsx)(A, {
                 hide: !0 === d || (null == e && null == t),
-                className: s()(o, null != t ? _.lE : _.gy),
+                className: s()(o, null != t ? _.lE : _.gy, { [_.tm]: null != t && null != u }),
                 text: null != t ? n : r,
                 reverse: a,
-                animate: c && !u.enabled,
+                animate: c && !f.enabled,
+                mentionColor: null != t ? u : void 0,
+                mentionTextColor: null != t ? E : void 0,
                 onClick: this.handleClick,
             }),
         });

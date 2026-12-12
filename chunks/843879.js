@@ -1,4 +1,4 @@
-n.d(t, { D: () => DC });
+n.d(t, { D: () => Dj });
 var i,
     l,
     s,
@@ -25422,8 +25422,16 @@ let PC = (0, h.Hn)(f.X.MOBILE_NOTIFICATION_DELAY, {
     PD = (0, h.zZ)(f.X.NOTIFICATIONS_ADVANCED_CATEGORY, {
         useTitle: () => V.intl.string(V.t["31DySj"]),
         buildLayout: () => [PP],
+    });
+var PR = n(538544);
+let PL = (0, h.zD)(f.X.CONTEXTUAL_MENTION_BADGE_COLORS, {
+        useTitle: () => V.intl.string(V.t["6qM+lz"]),
+        useSubtitle: () => V.intl.string(V.t.B7YADZ),
+        usePredicate: () => (0, PR.V)("contextual_mention_badge_colors_setting").enabled,
+        useValue: U.GC.useSetting,
+        setValue: U.GC.updateSetting,
     }),
-    PR = (0, h.zD)(f.X.ENABLE_UNREAD_MESSAGE_BADGE, {
+    PG = (0, h.zD)(f.X.ENABLE_UNREAD_MESSAGE_BADGE, {
         useTitle: () => V.intl.string(V.t.VH8AIJ),
         useSubtitle: () => V.intl.string(V.t["9K4qwX"]),
         useValue: function () {
@@ -25431,54 +25439,54 @@ let PC = (0, h.Hn)(f.X.MOBILE_NOTIFICATION_DELAY, {
         },
         setValue: (e) => uT.default.setDisableUnreadBadge(!e),
     }),
-    PL = (0, h.zZ)(f.X.NOTIFICATIONS_BADGES_CATEGORY, {
+    PM = (0, h.zZ)(f.X.NOTIFICATIONS_BADGES_CATEGORY, {
         useTitle: () => V.intl.string(V.t.l6w3Vj),
-        buildLayout: () => [PR],
+        buildLayout: () => [PG, PL],
     });
-var PG = n(840559),
-    PM = n(997187);
-let PU = (0, ia.mj)({
+var PU = n(840559),
+    PV = n(997187);
+let Pw = (0, ia.mj)({
     kind: "user",
     name: "2026-09-update-email-settings-copy-subtext",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var PV = n(723923);
-let Pw = PV.px.map((e) =>
+var Pk = n(723923);
+let PF = Pk.px.map((e) =>
         (0, h.zD)(`${f.X.EMAIL_LIST_ITEM_PREFIX}${e.category}`, {
             useTitle: e.label,
             useSubtitle: e.subLabel,
             useValue: () =>
                 (function (e) {
-                    let { categories: t } = (0, I.cf)([PM.A], () => PM.A.getEmailSettings());
+                    let { categories: t } = (0, I.cf)([PV.A], () => PV.A.getEmailSettings());
                     return !!t[e];
                 })(e.category),
-            setValue: (t) => (0, PG.CA)(e.category, t),
+            setValue: (t) => (0, PU.CA)(e.category, t),
         }),
     ),
-    Pk = (0, h.Tf)(f.X.UNSUBSCRIBE_FROM_ALL_MARKETING_EMAILS, {
+    PB = (0, h.Tf)(f.X.UNSUBSCRIBE_FROM_ALL_MARKETING_EMAILS, {
         useTitle: () => V.intl.string(V.t.Ra9Pwk),
         useLabel: () => V.intl.string(V.t.KT1pBA),
         useDisabled: function () {
-            let { categories: e } = (0, I.cf)([PM.A], () => PM.A.getEmailSettings());
-            return PV.Zk.every((t) => !e[t]);
+            let { categories: e } = (0, I.cf)([PV.A], () => PV.A.getEmailSettings());
+            return Pk.Zk.every((t) => !e[t]);
         },
-        onClick: () => (0, PG.NI)(),
+        onClick: () => (0, PU.NI)(),
         useVariant: () => "critical-secondary",
     }),
-    PF = (0, h.zZ)(f.X.NOTIFICATIONS_EMAIL_CATEGORY, {
+    PX = (0, h.zZ)(f.X.NOTIFICATIONS_EMAIL_CATEGORY, {
         useTitle: () => V.intl.string(V.t["w/qqKK"]),
         useSubtitle: function () {
-            let { enabled: e } = PU.useConfig({ location: "Email Settings Category" });
+            let { enabled: e } = Pw.useConfig({ location: "Email Settings Category" });
             return e ? V.intl.string(V.t.WViBDk) : void 0;
         },
         initialize: function () {
-            let { initialized: e } = PM.A.getEmailSettings();
-            e || (0, PG.cR)();
+            let { initialized: e } = PV.A.getEmailSettings();
+            e || (0, PU.cR)();
         },
-        buildLayout: () => [...Pw, Pk],
+        buildLayout: () => [...PF, PB],
     }),
-    PB = (0, h.zD)(f.X.DESKTOP_NOTIFICATIONS, {
+    Pz = (0, h.zD)(f.X.DESKTOP_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t["/0WCll"]),
         useSubtitle: () => V.intl.string(V.t.wF9ih3),
         useValue: function () {
@@ -25486,56 +25494,56 @@ let Pw = PV.px.map((e) =>
         },
         setValue: (e) => uT.default.setDesktopType(e ? _.nRU.ALL : _.nRU.NEVER),
     });
-var PX = n(832712),
-    Pz = n(543465),
-    PH = n(790782);
-let PY = (0, h.zD)(f.X.EXPERIMENTAL_UNREADS, {
+var PH = n(832712),
+    PY = n(543465),
+    PW = n(790782);
+let PK = (0, h.zD)(f.X.EXPERIMENTAL_UNREADS, {
     useTitle: () => V.intl.string(V.t["k6m/si"]),
     useSubtitle: () => V.intl.string(V.t.LGynPs),
-    useValue: () => (0, I.bG)([Pz.Ay], () => Pz.Ay.useNewNotifications),
+    useValue: () => (0, I.bG)([PY.Ay], () => PY.Ay.useNewNotifications),
     setValue: function (e) {
-        (PX.A.setAccountFlag(Tm.i.USE_NEW_NOTIFICATIONS, e),
+        (PH.A.setAccountFlag(Tm.i.USE_NEW_NOTIFICATIONS, e),
             e ||
                 (lS.w.set("turnedOffNewNotifications", !0),
                 tm.default.track(_.HAw.NOTIFICATION_MIGRATION_OPTOUT, {
                     num_guilds_with_new_setting: rc.A.getGuildsArray().filter(
-                        (e) => Pz.Ay.resolveGuildUnreadSetting(e) === PH.e.ONLY_MENTIONS,
+                        (e) => PY.Ay.resolveGuildUnreadSetting(e) === PW.e.ONLY_MENTIONS,
                     ).length,
                 })));
     },
     usePredicate: () =>
         (0, I.bG)(
-            [il.default, Pz.Ay],
+            [il.default, PY.Ay],
             () =>
                 il.default.getCurrentUser()?.isStaff() ||
                 il.default.getCurrentUser()?.isStaffPersonal() ||
-                Pz.Ay.useNewNotifications,
+                PY.Ay.useNewNotifications,
         ),
 });
-var PW = n(534654);
-let PK = (0, h.zD)(f.X.SCREEN_DOWNTIME_REMINDER, {
+var Pq = n(534654);
+let PZ = (0, h.zD)(f.X.SCREEN_DOWNTIME_REMINDER, {
         useTitle: () => V.intl.string(V.t.z9h8Ym),
         useSubtitle: () => V.intl.string(V.t.TummoQ),
         useValue: () => (0, I.bG)([uE.A], () => uE.A.screenDowntimeReminder),
         setValue: (e) => uT.default.setScreenDowntimeReminder(e),
         usePredicate: function () {
-            let e = (0, PW.A)(),
+            let e = (0, Pq.A)(),
                 t = (0, vR.Du)();
             return e && t;
         },
     }),
-    Pq = (0, h.zD)(f.X.SCREEN_DOWNTIME_SCHEDULE, {
+    PQ = (0, h.zD)(f.X.SCREEN_DOWNTIME_SCHEDULE, {
         useTitle: () => V.intl.string(V.t.onrAy7),
         useSubtitle: () => V.intl.string(V.t["/071J7"]),
         useValue: U.gY.useSetting,
         setValue: (e) => U.gY.updateSetting(e),
         usePredicate: function () {
-            let e = (0, PW.A)(),
+            let e = (0, Pq.A)(),
                 t = (0, vR.Du)();
             return e && t;
         },
     }),
-    PZ = (0, h.zD)(f.X.FRIEND_ANNIVERSARY_NOTIFICATIONS, {
+    PJ = (0, h.zD)(f.X.FRIEND_ANNIVERSARY_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.NjOMvh),
         useValue: U.oz.useSetting,
         setValue: function (e) {
@@ -25547,7 +25555,7 @@ let PK = (0, h.zD)(f.X.SCREEN_DOWNTIME_REMINDER, {
         },
         useSearchTerms: () => [V.intl.string(V.t.hi4dSk)],
     }),
-    PQ = (0, h.zD)(f.X.FRIEND_ONLINE_NOTIFICATIONS, {
+    P$ = (0, h.zD)(f.X.FRIEND_ONLINE_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.sQQgFj),
         useValue: U.NR.useSetting,
         setValue: function (e) {
@@ -25558,7 +25566,7 @@ let PK = (0, h.zD)(f.X.SCREEN_DOWNTIME_REMINDER, {
                 }));
         },
     }),
-    PJ = (0, h.zD)(f.X.GO_LIVE_NOTIFICATIONS, {
+    P0 = (0, h.zD)(f.X.GO_LIVE_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.FSNIvs),
         useValue: U.Yh.useSetting,
         setValue: function (e) {
@@ -25569,7 +25577,7 @@ let PK = (0, h.zD)(f.X.SCREEN_DOWNTIME_REMINDER, {
                 }));
         },
     }),
-    P$ = (0, h.zD)(f.X.PROFILE_UPDATES_NOTIFICATIONS, {
+    P1 = (0, h.zD)(f.X.PROFILE_UPDATES_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.xBLMhQ),
         useValue: U.T3.useSetting,
         setValue: function (e) {
@@ -25580,8 +25588,8 @@ let PK = (0, h.zD)(f.X.SCREEN_DOWNTIME_REMINDER, {
                 }));
         },
     });
-var P0 = n(815807);
-let P1 = (0, h.Hn)(f.X.REACTION_NOTIFICATIONS, {
+var P2 = n(815807);
+let P3 = (0, h.Hn)(f.X.REACTION_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.Wxj9Hp),
         useOptions: () => [
             { id: "enabled", label: V.intl.string(V.t["9x/RtT"]), value: e0.Tz.NOTIFICATIONS_ENABLED },
@@ -25589,9 +25597,9 @@ let P1 = (0, h.Hn)(f.X.REACTION_NOTIFICATIONS, {
             { id: "disabled", label: V.intl.string(V.t["xu+UDU"]), value: e0.Tz.NOTIFICATIONS_DISABLED },
         ],
         useValue: U.Zp.useSetting,
-        setValue: (e) => (0, P0.n4)(e, U.Zp.getSetting()),
+        setValue: (e) => (0, P2.n4)(e, U.Zp.getSetting()),
     }),
-    P2 = (0, h.zD)(f.X.SERVER_TRENDING_NOTIFICATIONS, {
+    P4 = (0, h.zD)(f.X.SERVER_TRENDING_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t["k51K1+"]),
         useValue: U.Qr.useSetting,
         setValue: function (e) {
@@ -25603,13 +25611,13 @@ let P1 = (0, h.Hn)(f.X.REACTION_NOTIFICATIONS, {
         },
         usePredicate: () => !1,
     }),
-    P3 = (0, ia.mj)({
+    P5 = (0, ia.mj)({
         kind: "user",
         name: "2026-04-upcoming-server-event",
         defaultConfig: { showSettingsToggle: !1 },
         variations: { 1: { showSettingsToggle: !0 }, 2: { showSettingsToggle: !0 }, 3: { showSettingsToggle: !0 } },
     }),
-    P4 = (0, h.zD)(f.X.UPCOMING_SERVER_EVENT_NOTIFICATIONS, {
+    P6 = (0, h.zD)(f.X.UPCOMING_SERVER_EVENT_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.G8NPz6),
         useValue: U.zS.useSetting,
         setValue: function (e) {
@@ -25619,52 +25627,52 @@ let P1 = (0, h.Hn)(f.X.REACTION_NOTIFICATIONS, {
                     upcoming_server_event_notifications: e,
                 }));
         },
-        usePredicate: () => P3.useConfig({ location: "UpcomingServerEventNotifications" }).showSettingsToggle,
+        usePredicate: () => P5.useConfig({ location: "UpcomingServerEventNotifications" }).showSettingsToggle,
     }),
-    P5 = (0, h.FW)(f.X.NOTIFICATION_SELECTION_FIELD_SET, {
+    P8 = (0, h.FW)(f.X.NOTIFICATION_SELECTION_FIELD_SET, {
         variant: "compact",
         useTitle: () => V.intl.string(V.t.FEVRDV),
-        buildLayout: () => [PJ, PZ, PQ, P2, P4, P$, P1],
+        buildLayout: () => [P0, PJ, P$, P4, P6, P1, P3],
     }),
-    P6 = (0, h.zD)(f.X.TASK_BAR_FLASHING, {
+    P7 = (0, h.zD)(f.X.TASK_BAR_FLASHING, {
         useTitle: () => V.intl.string(V.t.xSmFQG),
         useSubtitle: () => V.intl.string(V.t.bd4j4x),
         useValue: () => (0, I.bG)([uE.A], () => uE.A.taskbarFlash),
         setValue: (e) => uT.default.setTaskbarFlash(e),
         usePredicate: () => (0, nC.uF)(),
     }),
-    P8 = (0, h.zZ)(f.X.NOTIFICATIONS_OVERVIEW_CATEGORY, {
+    P9 = (0, h.zZ)(f.X.NOTIFICATIONS_OVERVIEW_CATEGORY, {
         useTitle: () => V.intl.string(V.t["/dp6yY"]),
-        buildLayout: () => [PB, P6, P5, PY, Pq, PK],
+        buildLayout: () => [Pz, P7, P8, PK, PQ, PZ],
     });
-var P7 = n(965957),
-    P9 = n(312671),
-    De = n(235079);
-let Dt = (0, h.zD)(f.X.NOTIFICATION_HOLIDAY_SOUNDPACK, {
+var De = n(965957),
+    Dt = n(312671),
+    Dn = n(235079);
+let Di = (0, h.zD)(f.X.NOTIFICATION_HOLIDAY_SOUNDPACK, {
     useTitle: () => {
         let e = uh.A.useHolidaySoundpack();
         return null == e ? "" : V.intl.format(V.t["E/OyBr"], { soundpack: V.intl.string(e.soundpackLabel) });
     },
     useValue: function () {
-        let e = (0, I.bG)([P9.A], () => P9.A.getSoundpack()),
+        let e = (0, I.bG)([Dt.A], () => Dt.A.getSoundpack()),
             t = uh.A.useHolidaySoundpack();
         return e === t?.soundpack;
     },
     setValue: function (e) {
         let t = uh.A.getHolidaySoundpack();
-        (tf()(null != t, "predicate should fail if no soundpack is available"), (0, P7.p)(e ? t : De.i.CLASSIC));
+        (tf()(null != t, "predicate should fail if no soundpack is available"), (0, De.p)(e ? t : Dn.i.CLASSIC));
     },
     usePredicate: uh.A.useIsEligible,
 });
-var Dn = n(970931);
-let Di = {
+var Dl = n(970931);
+let Ds = {
         useTitle: () => V.intl.string((0, eA.dU)(V.t.jD1qzM, eE.default.rerEAw)),
         sound: "message1",
-        useDisabled: Dn.kB,
-        useDisabledMessage: () => ((0, Dn.kB)() ? V.intl.string(V.t.cIRG0s) : void 0),
+        useDisabled: Dl.kB,
+        useDisabledMessage: () => ((0, Dl.kB)() ? V.intl.string(V.t.cIRG0s) : void 0),
     },
-    Dl = { useTitle: () => V.intl.string(V.t.XBrJT6), sound: "call_ringing" },
-    Ds = (0, h.zD)(f.X.SELECTED_CHANNEL_NOTIFICATIONS, {
+    Dr = { useTitle: () => V.intl.string(V.t.XBrJT6), sound: "call_ringing" },
+    Da = (0, h.zD)(f.X.SELECTED_CHANNEL_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.TzjwV9),
         useSubtitle: () => V.intl.format(V.t.OOiGCM, { onClick: () => u_("message3") }),
         useValue: () =>
@@ -25672,96 +25680,96 @@ let Di = {
         setValue: (e) => uT.default.setNotifyMessagesInSelectedChannel(e),
         useDisabled: () => (0, I.bG)([uE.A], () => uE.A.getDisableAllSounds()),
     }),
-    Dr = (0, h.zD)(f.X.DISABLE_ALL_NOTIFICATION_SOUNDS, {
+    Do = (0, h.zD)(f.X.DISABLE_ALL_NOTIFICATION_SOUNDS, {
         useTitle: () => V.intl.string(V.t["2ZhCOd"]),
         useSubtitle: () => V.intl.string(V.t.EAKdPr),
         useValue: () => (0, I.bG)([uE.A], () => uE.A.getDisableAllSounds()),
         setValue: (e) => uT.default.toggleDisableAllSounds(e),
     }),
-    Da = (0, h.D1)(f.X.NOTIFICATION_SOUNDS_LIST, {
+    Du = (0, h.D1)(f.X.NOTIFICATION_SOUNDS_LIST, {
         initialize: function () {
             return () => {
                 uI();
             };
         },
-        buildLayout: () => [ub(Di), Ds, ub(Dl), Dr],
+        buildLayout: () => [ub(Ds), Da, ub(Dr), Do],
     }),
-    Do = (0, h.AK)(f.X.NOTIFICATIONS_TO_VOICE_AND_VIDEO_SOUNDS_NAVIGATOR, {
+    Dc = (0, h.AK)(f.X.NOTIFICATIONS_TO_VOICE_AND_VIDEO_SOUNDS_NAVIGATOR, {
         useSubtitle: () => V.intl.string(V.t["MMy+lm"]),
         useSearchTerms: () => [V.intl.string(V.t["MMy+lm"])],
         destinationKey: f.X.SOUNDS_CATEGORY,
         useDisplayTitle: () => (0, eA.c8)(V.intl.string(eE.default["+1fmVi"])),
     }),
-    Du = (0, h.gN)(f.X.NOTIFICATIONS_SOUNDS_RELATED_SETTINGS, { buildLayout: () => [Do] }),
-    Dc = (0, h.zZ)(f.X.NOTIFICATIONS_SOUNDS_CATEGORY, {
+    Dd = (0, h.gN)(f.X.NOTIFICATIONS_SOUNDS_RELATED_SETTINGS, { buildLayout: () => [Dc] }),
+    Dm = (0, h.zZ)(f.X.NOTIFICATIONS_SOUNDS_CATEGORY, {
         useTitle: () => V.intl.string(V.t.LweOYy),
-        buildLayout: () => [Dt, Da, Du],
+        buildLayout: () => [Di, Du, Dd],
     }),
-    Dd = (0, h.t_)(f.X.NOTIFICATIONS_PANEL, {
+    Dg = (0, h.t_)(f.X.NOTIFICATIONS_PANEL, {
         useTitle: () => V.intl.string(V.t.HcoRu0),
         initialize: () => {
             null != PN.A.getAgeGroup() || PN.A.isLoading() || (PN.A.canRefetch() && Py.Ay.initialPageLoad());
         },
-        buildLayout: () => [P8, Dc, PL, PF, PD],
+        buildLayout: () => [P9, Dm, PM, PX, PD],
     }),
-    Dm = (0, h.i4)(f.X.NOTIFICATIONS_SIDEBAR_ITEM, {
+    DA = (0, h.i4)(f.X.NOTIFICATIONS_SIDEBAR_ITEM, {
         useTitle: () => V.intl.string(V.t.HcoRu0),
         icon: Pb.BellIcon,
-        buildLayout: () => [Dd],
+        buildLayout: () => [Dg],
     }),
-    Dg = (0, h.WI)(f.X.USER_SECTION, {
+    DE = (0, h.WI)(f.X.USER_SECTION, {
         useTitle: () => V.intl.string(V.t.ShSTDe),
         hideTitle: !0,
-        buildLayout: () => [vJ, Ol, P_, Dm],
+        buildLayout: () => [vJ, Ol, P_, DA],
     });
-var DA = n(387758),
-    DE = n(271866),
-    Dh = n(147964),
-    Df = n(868511);
-let Dp = (0, h.zD)(f.X.APPLICATION_TEST_MODE, {
+var Dh = n(387758),
+    Df = n(271866),
+    Dp = n(147964),
+    DS = n(868511);
+let DT = (0, h.zD)(f.X.APPLICATION_TEST_MODE, {
         useTitle: () => V.intl.string(V.t.erOqlh),
         useSubtitle: () => V.intl.string(V.t["52hMnD"]),
         usePredicate: U.Q_.useSetting,
-        useValue: () => (0, I.bG)([Dh.A], () => null != Dh.A.testModeApplicationId),
+        useValue: () => (0, I.bG)([Dp.A], () => null != Dp.A.testModeApplicationId),
         setValue: (e) => {
-            e ? (0, rt.qf)((e) => (0, T.jsx)(Df.A, { ...e })) : DE.cL();
+            e ? (0, rt.qf)((e) => (0, T.jsx)(DS.A, { ...e })) : Df.cL();
         },
     }),
-    DS = (0, h.zD)(f.X.DEVELOPER_MODE, {
+    Dx = (0, h.zD)(f.X.DEVELOPER_MODE, {
         useTitle: () => V.intl.string(V.t.ObIb1Q),
         useSubtitle: () => V.intl.format(V.t["CY6q/Q"], { apiDocsUrl: _.X7G.API_DOCS }),
         useValue: U.Q_.useSetting,
         setValue: U.Q_.updateSetting,
         usePredicate: () => d_.p5,
     }),
-    DT = (0, h.zZ)(f.X.DEVELOPER_CATEGORY, { buildLayout: () => [DS, Dp] }),
-    Dx = (0, h.t_)(f.X.DEVELOPER_PANEL, { useTitle: () => V.intl.string(V.t["0BRxRp"]), buildLayout: () => [DT] }),
-    DI = (0, h.i4)(f.X.DEVELOPER_SIDEBAR_ITEM, {
-        icon: DA.AngleBracketsIcon,
+    DI = (0, h.zZ)(f.X.DEVELOPER_CATEGORY, { buildLayout: () => [Dx, DT] }),
+    D_ = (0, h.t_)(f.X.DEVELOPER_PANEL, { useTitle: () => V.intl.string(V.t["0BRxRp"]), buildLayout: () => [DI] }),
+    Db = (0, h.i4)(f.X.DEVELOPER_SIDEBAR_ITEM, {
+        icon: Dh.AngleBracketsIcon,
         useTitle: () => V.intl.string(V.t["0BRxRp"]),
-        buildLayout: () => [Dx],
+        buildLayout: () => [D_],
     });
-var D_ = n(70688),
-    Db = n(830215);
-let Dy = (0, h.i4)(f.X.LOGOUT_SIDEBAR_ITEM, {
+var Dy = n(70688),
+    DN = n(830215);
+let DC = (0, h.i4)(f.X.LOGOUT_SIDEBAR_ITEM, {
         variant: "destructive",
         useTitle: () => V.intl.string(V.t["2jxGer"]),
-        icon: D_.DoorExitIcon,
+        icon: Dy.DoorExitIcon,
         onClick: () => {
             (0, lW.A)({
                 title: V.intl.string(V.t["2jxGer"]),
                 subtitle: V.intl.string(V.t.SUnWBB),
                 confirmText: V.intl.string(V.t["2jxGer"]),
                 onConfirm: () => {
-                    Db.A.logout("settings");
+                    DN.A.logout("settings");
                 },
             });
         },
         buildLayout: () => [],
     }),
-    DN = (0, h.WI)(f.X.UTILITY_SECTION, {
+    Dv = (0, h.WI)(f.X.UTILITY_SECTION, {
         useTitle: () => V.intl.string(V.t["2kOEFe"]),
         hideTitle: !0,
-        buildLayout: () => [DI, Dy],
+        buildLayout: () => [Db, DC],
     }),
-    DC = (0, h.Hr)({ buildLayout: () => [NP, Dg, pU, u4, bs, S9, DN], analyticsKey: "user_settings" });
+    Dj = (0, h.Hr)({ buildLayout: () => [NP, DE, pU, u4, bs, S9, Dv], analyticsKey: "user_settings" });

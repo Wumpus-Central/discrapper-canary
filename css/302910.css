@@ -276,6 +276,10 @@
     background-color: var(--red-430)
 }
 
+.mentionColored_oJAkDB:active {
+    filter: brightness(.9)
+}
+
 .icon_oJAkDB,
 .text_oJAkDB {
     display: block
@@ -300,4 +304,4 @@
     opacity: 1
 }
 
-/*# sourceMappingURL=302910.ab21b8092a91f74f.css.map*/
+/*# sourceMappingURL=302910.c8ac6207c76b5651.css.map*/

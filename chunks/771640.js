@@ -80,8 +80,8 @@ n.d(
                     : void 0;
         },
         oi: N,
-        wN: function (e, t, n) {
-            return (0, i.jsx)(u.hV, { count: e, color: t, "aria-hidden": n });
+        wN: function (e, t, n, r) {
+            return (0, i.jsx)(u.hV, { count: e, color: t, "aria-hidden": n, style: r });
         },
     },
 );

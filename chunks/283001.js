@@ -1,4 +1,4 @@
-n.d(t, { A: () => $ });
+n.d(t, { A: () => z });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -28,17 +28,18 @@ var i = n(477900),
     b = n(812993),
     D = n(947832),
     v = n(682163),
-    P = n(71393),
-    M = n(771640),
-    U = n(146587),
-    w = n(327580);
-function G(e) {
+    P = n(941329),
+    M = n(71393),
+    U = n(771640),
+    w = n(146587),
+    G = n(327580);
+function x(e) {
     let { guildId: t, animate: n } = e,
-        r = (0, S.bG)([P.A], () => P.A.getGuild(t), [t]),
+        r = (0, S.bG)([M.A], () => M.A.getGuild(t), [t]),
         a = (0, u.r)(_.A.modules.guildbar.AVATAR_SIZE);
     return null == r
         ? (0, i.jsx)("div", {
-              className: s()(w.VL, w.zU),
+              className: s()(G.VL, G.zU),
               children: (0, i.jsx)(N.CircleErrorIcon, { color: "currentColor" }),
           })
         : (0, i.jsx)(v.Ay, {
@@ -47,31 +48,31 @@ function G(e) {
               size: v.Ay.Sizes.MINI,
               iconSize: a,
               lossless: !0,
-              className: w.VL,
+              className: G.VL,
               tabIndex: -1,
           });
 }
-function x(e) {
+function k(e) {
     let { folderNode: t, hovered: n, sorting: r } = e,
         { children: a } = t,
         l = n && r,
         o = (0, i.jsx)("div", {
-            className: w.hJ,
+            className: G.hJ,
             children: (0, i.jsx)("div", {
-                className: w.Eh,
+                className: G.Eh,
                 children: (0, i.jsx)(C.FolderIcon, { size: "sm", color: "currentColor" }),
             }),
         }),
         d = (0, i.jsx)("div", {
-            className: w.qJ,
+            className: G.qJ,
             children: (0, i.jsx)("div", {
-                className: w.jg,
-                children: a.slice(0, 4).map((e) => (0, i.jsx)(G, { guildId: e.id, animate: n }, e.id)),
+                className: G.jg,
+                children: a.slice(0, 4).map((e) => (0, i.jsx)(x, { guildId: e.id, animate: n }, e.id)),
             }),
         });
-    return (0, i.jsxs)("div", { "aria-hidden": !0, className: s()({ [w.NG]: l, [w.yd]: !l }), children: [!l && o, d] });
+    return (0, i.jsxs)("div", { "aria-hidden": !0, className: s()({ [G.NG]: l, [G.yd]: !l }), children: [!l && o, d] });
 }
-function k(e) {
+function F(e) {
     let {
             folderNode: t,
             expanded: n,
@@ -98,20 +99,24 @@ function k(e) {
         v = r.useCallback(() => {
             (a || N(!1), h?.(!1));
         }, [a, h]),
-        P = n || null == s ? null : (0, M.oi)(s),
-        G = null;
+        M = (0, P.A)({ guildIds: t.children.flatMap((e) => ("guild" === e.type ? [e.id] : [])) }, n || d ? 0 : l, o),
+        x = n || null == s ? null : (0, U.oi)(s),
+        F = null;
     return (
         !n &&
             l > 0 &&
-            (G = d
+            (F = d
                 ? (0, i.jsx)(D.A, { count: l })
-                : (0, M.wN)(
+                : (0, U.wN)(
                       l,
-                      o ? _.A.colors.BACKGROUND_MOD_STRONG.css : _.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css,
+                      M?.background ??
+                          (o ? _.A.colors.BACKGROUND_MOD_STRONG.css : _.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css),
+                      void 0,
+                      M?.textStyle,
                   )),
         (0, i.jsx)(O.vN, {
             children: (0, i.jsxs)(R.D, {
-                className: w.H3,
+                className: G.H3,
                 onClick: A,
                 onContextMenu: f,
                 onMouseEnter: C,
@@ -127,23 +132,23 @@ function k(e) {
                 "aria-owns": u,
                 children: [
                     (0, i.jsx)(y.A, {
-                        children: U.intl.formatToPlainString(U.t["90/DwM"], { folderName: c, mentions: l }),
+                        children: w.intl.formatToPlainString(w.t["90/DwM"], { folderName: c, mentions: l }),
                     }),
                     (0, i.jsx)(L.Q, {
                         "aria-hidden": !0,
                         isFolder: !0,
                         upperBadge:
-                            null != P
-                                ? (0, i.jsx)("div", { "data-testid": "guild-folder-media-badge", children: P })
+                            null != x
+                                ? (0, i.jsx)("div", { "data-testid": "guild-folder-media-badge", children: x })
                                 : null,
-                        lowerBadge: G,
+                        lowerBadge: F,
                         lowerBadgeSize: { width: (0, b.o6)(l) },
                         children: (0, i.jsx)("div", {
-                            className: w.vA,
+                            className: G.vA,
                             children:
                                 null != E
-                                    ? (0, i.jsx)("div", { className: w.hJ, children: E })
-                                    : (0, i.jsx)(x, { folderNode: t, hovered: S, sorting: a }),
+                                    ? (0, i.jsx)("div", { className: G.hJ, children: E })
+                                    : (0, i.jsx)(k, { folderNode: t, hovered: S, sorting: a }),
                         }),
                     }),
                 ],
@@ -151,15 +156,15 @@ function k(e) {
         })
     );
 }
-var F = n(531053),
-    B = n(107385),
-    V = n(900848),
-    H = n(550591),
-    j = n(114329),
-    W = n(937067);
-let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
-    K = (0, h.P)(E.B),
-    $ = r.memo(function (e) {
+var B = n(531053),
+    V = n(107385),
+    H = n(900848),
+    j = n(550591),
+    W = n(114329),
+    Y = n(937067);
+let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
+    $ = (0, h.P)(E.B),
+    z = r.memo(function (e) {
         var t;
         let n,
             a,
@@ -180,9 +185,9 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                 onDragStart: v,
                 onDragEnd: P,
                 onExpandCollapse: M,
-                onHeaderClick: G,
+                onHeaderClick: U,
                 onContextMenu: x,
-                renderChildNode: $,
+                renderChildNode: k,
                 folderButtonSize: z,
                 folderButtonContent: X,
                 "aria-setsize": q,
@@ -213,7 +218,7 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                 },
                 [M, S],
             ),
-            eu = null != J && "" !== J ? J : null != L && "" !== L ? L : U.intl.string(U.t.xV9hVh),
+            eu = null != J && "" !== J ? J : null != L && "" !== L ? L : w.intl.string(w.t.xV9hVh),
             e_ = (0, o.Vd)(`${Z}`),
             eE = `folder-items-${Z}`,
             eA =
@@ -225,19 +230,19 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                 from: { height: 0 },
                 enter: { height: 1 },
                 leave: { height: 0 },
-                config: { duration: Y },
+                config: { duration: K },
             }),
             eh = r.useCallback((e) => h?.(Z, e), [h, Z]),
-            eI = (0, i.jsxs)(V.c, {
+            eI = (0, i.jsxs)(H.c, {
                 children: [
                     (0, i.jsx)(T.A, {
                         overlay: !0,
-                        disabled: el || (S && null == G),
+                        disabled: el || (S && null == U),
                         hovered: et,
                         selected: m,
                         unread: y,
                     }),
-                    (0, i.jsx)(H.A, {
+                    (0, i.jsx)(j.A, {
                         text: eu,
                         disabled: D,
                         selected: m,
@@ -248,11 +253,11 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                       eo(e);
                                   }
                                 : void 0,
-                            className: s()(w.MJ, { [w.L0]: "icon" === z || es, [W.oR]: !el && ei && !S }),
+                            className: s()(G.MJ, { [G.L0]: "icon" === z || es, [Y.oR]: !el && ei && !S }),
                             "data-dnd-name": eu,
                             children: el
-                                ? (0, i.jsx)(B.A, { isFolder: !0 })
-                                : (0, i.jsx)(k, {
+                                ? (0, i.jsx)(V.A, { isFolder: !0 })
+                                : (0, i.jsx)(F, {
                                       folderNode: E,
                                       expanded: S,
                                       sorting: D,
@@ -262,7 +267,7 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                       conjureOnlyMentions: R,
                                       tooltipName: eu,
                                       folderGroupId: eE,
-                                      onClick: G ?? M,
+                                      onClick: U ?? M,
                                       onContextMenu: x,
                                       onHoverChange: en,
                                       onKeyDown: ec,
@@ -273,40 +278,40 @@ let Y = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                   }),
                         }),
                     }),
-                    b ? (0, i.jsx)(F.Ay, { name: eu, targetNode: E, onDragOverChanged: ed }) : null,
+                    b ? (0, i.jsx)(B.Ay, { name: eu, targetNode: E, onDragOverChanged: ed }) : null,
                 ],
             }),
-            ep = (0, j.rk)(E.color),
+            ep = (0, W.rk)(E.color),
             em = null != ep ? (0, d.Hl)(ep) : void 0;
         return (0, i.jsxs)("div", {
             ref: eh,
-            className: s()(w.qc, { [w.Av]: S, [w.Lg]: ea }),
+            className: s()(G.qc, { [G.Av]: S, [G.Lg]: ea }),
             style: { "--custom-folder-color": em ?? "" },
             "data-drop-hovering": ei,
             children: [
-                !el && S && (0, i.jsx)("span", { className: w.GO }),
+                !el && S && (0, i.jsx)("span", { className: G.GO }),
                 eI,
                 ef((e, t, n) => {
                     let { key: r } = n;
                     return (
                         t &&
                         (0, i.jsx)(
-                            K,
+                            $,
                             {
                                 id: eE,
                                 role: "group",
                                 as: "ul",
                                 gap: "xs",
-                                className: w.TN,
+                                className: G.TN,
                                 style: { height: e.height.to((e) => e * eA) },
                                 "aria-label": E.name,
-                                children: ee.map((t, n) => $(t, n, ee.length, e.height)),
+                                children: ee.map((t, n) => k(t, n, ee.length, e.height)),
                             },
                             r,
                         )
                     );
                 }),
-                b && S ? (0, i.jsx)(F.qv, { name: eu, targetNode: E }) : null,
+                b && S ? (0, i.jsx)(B.qv, { name: eu, targetNode: E }) : null,
             ],
         });
     });
