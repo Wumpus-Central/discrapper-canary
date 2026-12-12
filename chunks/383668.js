@@ -2,8 +2,8 @@ t.d(l, { A: () => g });
 var n = t(477900);
 t(582128);
 var a = t(834730),
-    r = t(908492);
-let i = RegExp(
+    i = t(642789);
+let r = RegExp(
         "^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+(?:com|org|net|gov|edu|io|dev|app|gg|co|ai|me|tv|xyz|info|us|uk|de|fr|jp|ca|au)(?:/[^\\s?#]*)?$",
         "i",
     ),
@@ -15,23 +15,23 @@ function d(e) {
         t = e.slice(l.length),
         n = o.exec(t)?.[0] ?? "",
         a = t.slice(0, t.length - n.length);
-    return i.test(a) ? `${l}[${a}](https://${a})${n}` : e;
+    return r.test(a) ? `${l}[${a}](https://${a})${n}` : e;
 }
 let c = /(`[^`]*`|\[[^\]]*\]\((?:[^()]|\([^()]*\))*\)|<[^>\s]+>)/g,
     f = /\bhttps?:\/\/[^\s<]+/gi,
-    m = /[.,!?;:"'\]]$/,
-    h = /^(?:[^()\s\\]|\([^()\s\\]*\))+$/,
-    p = /^https?:\/\/(?:www\.)?([^/?#:]+)/i;
-function v(e, l) {
+    p = /[.,!?;:"'\]]$/,
+    m = /^(?:[^()\s\\]|\([^()\s\\]*\))+$/,
+    v = /^https?:\/\/(?:www\.)?([^/?#:]+)/i;
+function h(e, l) {
     return e.split(l).length - 1;
 }
 function g(e) {
-    let { text: l, variant: t, color: i, shortLinks: u = !1 } = e;
+    let { text: l, variant: t, color: r, shortLinks: u = !1 } = e;
     return (0, n.jsx)(a.E, {
         variant: t,
-        color: i,
+        color: r,
         selectable: !0,
-        children: (0, r.U)(
+        children: (0, i.U)(
             (u
                 ? l
                       .split(c)
@@ -41,12 +41,12 @@ function g(e) {
                               : e.replace(f, (e) => {
                                     let l = (function (e) {
                                             let l = e;
-                                            for (; m.test(l) || (l.endsWith(")") && v(l, ")") > v(l, "("));)
+                                            for (; p.test(l) || (l.endsWith(")") && h(l, ")") > h(l, "("));)
                                                 l = l.slice(0, -1);
                                             return l;
                                         })(e),
-                                        t = p.exec(l)?.[1];
-                                    return null != t && h.test(l) ? `[${t}](${l})${e.slice(l.length)}` : e;
+                                        t = v.exec(l)?.[1];
+                                    return null != t && m.test(l) ? `[${t}](${l})${e.slice(l.length)}` : e;
                                 }),
                       )
                       .join("")

@@ -1,3 +1,17 @@
+.link_bsfrkN {
+    color: var(--text-link);
+    cursor: pointer
+}
+
+.link_bsfrkN:focus-visible,
+.link_bsfrkN:hover {
+    text-decoration: underline
+}
+
+.mutedLink_bsfrkN {
+    color: var(--text-muted)
+}
+
 .fileMention_CTNGhK {
     background: var(--mention-background);
     border-radius: var(--radius-xs);
@@ -270,4 +284,4 @@
     animation: conjure-setup-ask-card-check-enter_zwAwyT var(--motion-spring-subtle-duration) var(--motion-spring-subtle) both
 }
 
-/*# sourceMappingURL=f753b4d3b07b7e64.css.map*/
+/*# sourceMappingURL=0690aa368bf8f642.css.map*/

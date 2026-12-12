@@ -99,7 +99,7 @@ let G = {
     activating: M.default.ff1Fq1,
 };
 var R = e(652215);
-let x = 221552 == e.j ? l.createContext(null) : null;
+let x = l.createContext(null);
 function k(t, n) {
     return "guild" === t.install_scope ? (t.guild_id ?? n) : null;
 }
