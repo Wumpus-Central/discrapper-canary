@@ -30,6 +30,11 @@
     color: var(--text-default)
 }
 
+.custom-theme-background .tabActive_ve0N80,
+.custom-theme-background .tabActive_ve0N80:hover {
+    background: var(--background-gradient-low)
+}
+
 .tab_ve0N80+.tab_ve0N80:before {
     background-color: var(--border-subtle);
     content: "";
@@ -409,4 +414,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=7824394b7f99e002.css.map*/
+/*# sourceMappingURL=9fb3891826da0ca6.css.map*/
