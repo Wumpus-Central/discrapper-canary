@@ -44,10 +44,10 @@ var W = n(146587),
     Y = n(681978);
 let K = {
     [_.ContentInventoryEntryType.TOP_ARTIST]: [es],
-    [_.ContentInventoryEntryType.PLAYED_GAME]: [J, ee, Z, eo, et, er, el, ei, en],
+    [_.ContentInventoryEntryType.PLAYED_GAME]: [Z, ee, J, eo, et, er, el, ei, en],
     [_.ContentInventoryEntryType.TOP_GAME]: [ea],
     [_.ContentInventoryEntryType.WATCHED_MEDIA]: [ed, ec],
-    [_.ContentInventoryEntryType.LAUNCHED_ACTIVITY]: [J, ee, Z, eo, el, en],
+    [_.ContentInventoryEntryType.LAUNCHED_ACTIVITY]: [Z, ee, J, eo, el, en],
 };
 var $ =
     (((i = {})[(i.CARD = 0)] = "CARD"),
@@ -92,14 +92,14 @@ function Q(e) {
         }),
     });
 }
-function Z(e) {
+function J(e) {
     let { entry: t } = e,
         { channel: n } = (0, B.A)(t),
         { location: i } = X(),
         a = (0, w.Ay)(n);
     return null == n || (0, x.S1)(i, [1, 2, 3, 4]) ? null : (0, r.jsx)(Q, { Icon: p.VoiceNormalIcon, text: a });
 }
-function J(e) {
+function Z(e) {
     let { entry: t, hovered: n } = e,
         { defaultTextColor: i, defaultIconColor: a, location: s } = X(),
         l = (0, V.Hd)(t) && (0, x.S1)(s, [0, 4, 7, 9]),
@@ -311,7 +311,7 @@ n.d(
         },
         Rq: ec,
         Xr: ea,
-        Xy: Z,
+        Xy: J,
         Y8: es,
         Yq: function (e) {
             let { entry: t } = e;
@@ -346,7 +346,7 @@ n.d(
                 })(t);
             return null == a ? null : (0, r.jsx)(e_, { location: n, className: i, children: a });
         },
-        iq: J,
+        iq: Z,
         mG: e_,
         sp: ei,
         tR: et,

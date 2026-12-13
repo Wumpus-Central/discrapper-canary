@@ -24,11 +24,11 @@ function g(e, t) {
 function E(e) {
     p.A.getSafetyRecheck(e)?.status === "pending" && g(e, { status: "unavailable" });
 }
-let m = new Map();
-function T(e, t) {
+let T = new Map();
+function m(e, t) {
     (r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: e, approvalUrl: null }), N(e, t));
-    let n = m.get(e);
-    null != n && (m.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
+    let n = T.get(e);
+    null != n && (T.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 let S = new Map();
 function C(e, t) {
@@ -36,9 +36,9 @@ function C(e, t) {
     null != n && (S.delete(e), clearTimeout(n.timeout), n.reject(Error(t)));
 }
 let y = new Set(_.n),
-    R = new Set(["activity", "automod", "widget", "bot"]);
-function A(e) {
-    return null != e && R.has(e) ? e : null;
+    A = new Set(["activity", "automod", "widget", "bot"]);
+function R(e) {
+    return null != e && A.has(e) ? e : null;
 }
 let O = new Map();
 function N(e, t) {
@@ -81,9 +81,9 @@ n.d(
             }
         },
         JP: function (e) {
-            return m.has(e);
+            return T.has(e);
         },
-        Mz: T,
+        Mz: m,
         Nc: E,
         TV: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
@@ -92,17 +92,17 @@ n.d(
             return new Promise((a, o) => {
                 let d = (0, i.KY)(e);
                 if (null == d) return void o(Error("Not connected"));
-                if (m.has(e)) return void o(Error("Your app is already being added or updated"));
+                if (T.has(e)) return void o(Error("Your app is already being added or updated"));
                 let u = setTimeout(() => {
-                    T(e, "Adding or updating your app timed out");
+                    m(e, "Adding or updating your app timed out");
                 }, 9e5);
-                (m.set(e, { resolve: a, reject: o, timeout: u }),
+                (T.set(e, { resolve: a, reject: o, timeout: u }),
                     (s = !0),
                     r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_START", projectId: e, adds: l }));
                 try {
                     d.sendPublish(t, n);
                 } catch (t) {
-                    (m.delete(e), clearTimeout(u), o(t instanceof Error ? t : Error("publish send failed")));
+                    (T.delete(e), clearTimeout(u), o(t instanceof Error ? t : Error("publish send failed")));
                 }
             })
                 .catch((t) => {
@@ -224,7 +224,7 @@ n.d(
                         turnId: e.turn_id,
                         patch: {
                             publishCta: {
-                                surface: A(e.publish_cta.surface),
+                                surface: R(e.publish_cta.surface),
                                 reason: "new_ui" === e.publish_cta.reason ? "new_ui" : "first_publish",
                             },
                         },
@@ -236,7 +236,7 @@ n.d(
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
                     projectId: n,
                     publishState: e.publish_state,
-                    surface: A(e.surface),
+                    surface: R(e.surface),
                     previewAppChannels: Array.isArray(e.preview_app_channels)
                         ? e.preview_app_channels.filter((e) => "string" == typeof e)
                         : [],
@@ -283,8 +283,8 @@ n.d(
             publish_result(e, t) {
                 let { projectId: n } = t;
                 r.h.dispatch({ type: "CONJURE_PROJECT_PUBLISH_APPROVAL", projectId: n, approvalUrl: null });
-                let i = m.get(n);
-                (m.delete(n),
+                let i = T.get(n);
+                (T.delete(n),
                     null != i && (clearTimeout(i.timeout), i.resolve(e)),
                     !0 !== e.ok
                         ? (0, c.Is)(n, e.error ?? "publish_result not ok", !1)

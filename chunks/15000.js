@@ -11,24 +11,24 @@ var l = n(477900),
     m = n(475743),
     f = n(775121),
     p = n(139286),
-    h = n(80556),
-    g = n(557722),
+    g = n(80556),
+    h = n(557722),
     A = n(413599),
     C = n(870570),
-    x = n(446868),
-    E = n(503698),
-    v = n.n(E),
+    E = n(446868),
+    x = n(503698),
+    v = n.n(x),
     _ = n(607399),
     T = n(43990),
     b = n(331322),
     y = n(534514),
     I = n(834730),
-    N = n(241003),
-    S = n(975571),
+    S = n(241003),
+    N = n(975571),
     j = n(652215),
     R = n(146587),
     O = n(690807);
-let M = S.A.getArticleURL(j.MVz.VERIFICATION_FAQ);
+let M = N.A.getArticleURL(j.MVz.VERIFICATION_FAQ);
 class P extends i.PureComponent {
     static defaultProps = { types: [j.Fz7.CAPTCHA], onCaptchaVerify: j.tEg, onLogout: j.tEg };
     renderFields() {
@@ -36,8 +36,8 @@ class P extends i.PureComponent {
         return (0, l.jsx)(l.Fragment, {
             children: e.map((e) =>
                 e === j.Fz7.CAPTCHA
-                    ? (0, l.jsx)(N.A, { onVerify: i, theme: n }, t)
-                    : (0, l.jsx)(T.$, { onClick: () => this.handleClick(e), text: x.A.getButtonTitle(e) }, e),
+                    ? (0, l.jsx)(S.A, { onVerify: i, theme: n }, t)
+                    : (0, l.jsx)(T.$, { onClick: () => this.handleClick(e), text: E.A.getButtonTitle(e) }, e),
             ),
         });
     }
@@ -112,7 +112,7 @@ class P extends i.PureComponent {
                                 (0, l.jsx)(I.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
-                                    children: R.intl.format(R.t.WL51ZR, { supportURL: S.A.getSubmitRequestURL() }),
+                                    children: R.intl.format(R.t.WL51ZR, { supportURL: N.A.getSubmitRequestURL() }),
                                 }),
                                 (0, l.jsx)("div", { className: v()(O.qr, O.mf), children: "\u2022" }),
                                 (0, l.jsx)(I.E, {
@@ -136,9 +136,9 @@ var k = n(87404),
     L = n(53516);
 function D() {
     let { action: e, theme: t } = (0, a.cf)([C.A, A.A], () => ({ action: C.A.getAction(), theme: A.A.theme })),
-        E = x.A.getVerificationTypes(e),
+        x = E.A.getVerificationTypes(e),
         [v, _] = i.useState(0),
-        T = (0, m.Ay)(E);
+        T = (0, m.Ay)(x);
     function b() {
         ((0, d.Cw)(),
             (0, o.mM)(
@@ -148,7 +148,7 @@ function D() {
                     );
                     return (t) => (0, l.jsx)(e, { ...t });
                 },
-                { modalKey: k.H1, Layer: h.Ay },
+                { modalKey: k.H1, Layer: g.Ay },
             ));
     }
     return (
@@ -156,10 +156,10 @@ function D() {
             {
                 type: r.ImpressionTypes.MODAL,
                 name: r.ImpressionNames.USER_ACTION_REQUIRED,
-                properties: { verification_type: E[0], verification_types: E },
+                properties: { verification_type: x[0], verification_types: x },
             },
             {},
-            [E.toString()],
+            [x.toString()],
         ),
         i.useEffect(
             () => (
@@ -172,7 +172,7 @@ function D() {
         ),
         i.useEffect(() => {
             T?.[0] === j.Fz7.PHONE &&
-                E?.[0] === j.Fz7.EMAIL &&
+                x?.[0] === j.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
@@ -184,11 +184,11 @@ function D() {
                                 confirmText: R.intl.string(R.t["3oK4qw"]),
                             });
                     },
-                    { modalKey: k.Pr, Layer: h.Ay, onCloseCallback: b },
+                    { modalKey: k.Pr, Layer: g.Ay, onCloseCallback: b },
                 );
-        }, [E, T]),
+        }, [x, T]),
         (0, l.jsx)(P, {
-            types: E,
+            types: x,
             captchaKey: v,
             onCaptchaVerify: function (e) {
                 s.Bo.post({
@@ -216,9 +216,9 @@ function D() {
                                   n.e(84704),
                               ]).then(n.bind(n, 615715));
                               return (t) =>
-                                  (0, l.jsx)(e, { layerContext: h.OH, reason: g.d.USER_ACTION_REQUIRED, ...t });
+                                  (0, l.jsx)(e, { layerContext: g.OH, reason: h.d.USER_ACTION_REQUIRED, ...t });
                           },
-                          { modalKey: L.V, Layer: h.Ay },
+                          { modalKey: L.V, Layer: g.Ay },
                       );
             },
             onLogout: function () {
@@ -237,7 +237,7 @@ function D() {
                                 ...t,
                             });
                     },
-                    { Layer: h.Ay },
+                    { Layer: g.Ay },
                 );
             },
         })

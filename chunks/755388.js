@@ -305,8 +305,8 @@ function Q(e) {
         K = null != P,
         $ = !v && !K && null != c,
         Q = k.length + (K || $ ? 1 : 0),
-        Z = Q > 1,
-        J = w?.state != null && "xs" === m,
+        J = Q > 1,
+        Z = w?.state != null && "xs" === m,
         ee = b && !y && !V && null != t && k.length > 0 && null == P;
     if (W) return null;
     function et(e) {
@@ -317,7 +317,7 @@ function Q(e) {
                   textVariant: `body-${m}/medium`,
                   textClassName: I,
                   iconClassName: p,
-                  hideText: J,
+                  hideText: Z,
                   hideTooltip: e,
                   showPopout: v,
                   isStreaming: null != L,
@@ -333,7 +333,7 @@ function Q(e) {
                 textVariant: `body-${m}/medium`,
                 textClassName: I,
                 iconClassName: p,
-                hideText: J,
+                hideText: Z,
                 hideIcon: V,
                 hideTooltip: t,
             });
@@ -344,7 +344,7 @@ function Q(e) {
                   textVariant: `body-${m}/medium`,
                   textClassName: I,
                   iconClassName: p,
-                  hideText: J,
+                  hideText: Z,
                   hideIcon: V,
                   hideTooltip: t,
               })
@@ -363,10 +363,10 @@ function Q(e) {
     function er(e) {
         let r = (function () {
             if (0 === Q) return null;
-            if (Z && !V) {
+            if (J && !V) {
                 let e, t;
                 return y || ee
-                    ? (0, i.jsxs)("div", { className: s()(g.ht, J && g.e7), children: [en(), ei()] })
+                    ? (0, i.jsxs)("div", { className: s()(g.ht, Z && g.e7), children: [en(), ei()] })
                     : (0, i.jsx)(u.m, {
                           delay: 150,
                           __unsupportedReactNodeAsText:
@@ -391,7 +391,7 @@ function Q(e) {
                               }),
                               $ && e.push((0, i.jsx)(z, { channel: c, ...t, showChannelName: !0 }, "voice")),
                               e),
-                          children: (0, i.jsxs)("div", { className: s()(g.ht, J && g.e7), children: [en(!0), ei()] }),
+                          children: (0, i.jsxs)("div", { className: s()(g.ht, Z && g.e7), children: [en(!0), ei()] }),
                       });
             }
             return en();
@@ -402,7 +402,7 @@ function Q(e) {
                 v && e && (0, i.jsx)(q, { textVariant: `body-${m}/normal`, className: I }),
                 ee && null != t
                     ? (0, i.jsx)(A.A, {
-                          childWrapperClassName: s()(g.dU, Z && g.dr),
+                          childWrapperClassName: s()(g.dU, J && g.dr),
                           renderPopout: () => (0, i.jsx)(D, { user: t, activities: k, guildId: c?.guild_id }),
                           children: r,
                       })

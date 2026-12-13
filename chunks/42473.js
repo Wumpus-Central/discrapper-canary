@@ -19,12 +19,12 @@ function m(e) {
             iconForeground: m,
             innerClassName: f,
             className: p,
-            redGlow: h,
-            onMouseEnter: g,
+            redGlow: g,
+            onMouseEnter: h,
             onMouseLeave: A,
             "aria-label": C,
-            "aria-checked": x,
-            role: E,
+            "aria-checked": E,
+            role: x,
             plated: v,
             ref: _,
         } = e,
@@ -41,16 +41,16 @@ function m(e) {
         disabled: o,
         innerClassName: f,
         wrapperClassName: r()(d.x6, p),
-        className: r()(d.x6, p, { [d.Xr]: h, [d.r9]: o, [d.Sn]: !o, [d.ZQ]: v, [d.OH]: h && v }),
+        className: r()(d.x6, p, { [d.Xr]: g, [d.r9]: o, [d.Sn]: !o, [d.ZQ]: v, [d.OH]: g && v }),
         onClick: (e) => {
             null != i && i(e);
         },
         onMouseDown: a,
-        onMouseEnter: g,
+        onMouseEnter: h,
         onMouseLeave: A,
         onContextMenu: n,
-        role: E,
-        "aria-checked": x,
+        role: x,
+        "aria-checked": E,
         focusProps: { offset: { left: -1, top: -1, right: 1, bottom: 1 } },
         children: [
             null != t ? (0, l.jsx)(c.Ay, { width: 20, height: 20, mask: c.Ay.Masks.PANEL_BUTTON, children: T }) : T,
@@ -95,14 +95,14 @@ n.d(
                     onContextMenu: c,
                     onFocus: f,
                     onBlur: p,
-                    "aria-label": h,
-                    ...g
+                    "aria-label": g,
+                    ...h
                 } = e;
                 return (0, l.jsx)(u.ST, {
                     "data-migration-pending": !0,
                     tooltipClassName: d.RF,
                     tooltipContentClassName: d.In,
-                    "aria-label": h,
+                    "aria-label": g,
                     forceOpen: n,
                     shouldShow: i,
                     color: u.oM.GREEN,
@@ -116,7 +116,7 @@ n.d(
                             onContextMenu: r,
                             onFocus: u,
                             onBlur: d,
-                            "aria-label": h,
+                            "aria-label": g,
                         } = e;
                         return (0, l.jsx)(m, {
                             onClick: (e) => {
@@ -137,8 +137,8 @@ n.d(
                             onBlur: () => {
                                 (d?.(), p?.());
                             },
-                            "aria-label": h,
-                            ...g,
+                            "aria-label": g,
+                            ...h,
                         });
                     },
                 });

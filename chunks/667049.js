@@ -1,31 +1,31 @@
-var u = r(855986),
-    n = r(46653),
-    l = r(851767),
-    d = r(61881);
-r.d(
+var l = n(855986),
+    r = n(46653),
+    d = n(851767),
+    i = n(61881);
+n.d(
     t,
     {},
     {
         A: function (e) {
-            let t = (0, u.bG)(
-                    [n.default],
+            let t = (0, l.bG)(
+                    [r.default],
                     () => {
-                        let t = n.default.getId();
+                        let t = r.default.getId();
                         return null != e && t === e;
                     },
                     [e],
                 ),
-                r = (0, u.bG)([d.A], () => d.A.getPendingWidgets()),
-                i = (0, u.yK)(
-                    [l.A],
+                n = (0, l.bG)([i.A], () => i.A.getPendingWidgets()),
+                u = (0, l.yK)(
+                    [d.A],
                     () => {
                         if (null == e) return [];
-                        let t = l.A.getUserProfile(e);
+                        let t = d.A.getUserProfile(e);
                         return t?.widgets ?? [];
                     },
                     [e],
                 );
-            return t && null !== r ? r : i;
+            return t && null !== n ? n : u;
         },
     },
 );

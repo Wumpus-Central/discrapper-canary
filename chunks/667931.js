@@ -113,12 +113,12 @@ n.d(
                         p = Math.min(...s.map((e) => e.start)),
                         h = Math.max(...s.map((t) => f(e, t))),
                         E = s.map((t) => f(e, t) - t.start),
-                        m = 1 === s.length ? (n.get(u.id) ?? []) : [],
-                        T = 1 === s.length && null != u.marker,
-                        S = T && null != e.ended_at && "end" === u.marker,
+                        T = 1 === s.length ? (n.get(u.id) ?? []) : [],
+                        m = 1 === s.length && null != u.marker,
+                        S = m && null != e.ended_at && "end" === u.marker,
                         C = null != e.ended_at && p >= e.ended_at,
-                        { service: y, operation: R } = c(u),
-                        A = t.categorize(u, y),
+                        { service: y, operation: A } = c(u),
+                        R = t.categorize(u, y),
                         O = {
                             key: 1 === s.length ? `span-${u.id}` : `fold-${u.id}`,
                             depth: a,
@@ -128,7 +128,7 @@ n.d(
                             end: h,
                             totalMs: E.reduce((e, t) => e + t, 0),
                             maxMs: Math.max(...E),
-                            selfMs: h - p - g(e, m, p, h),
+                            selfMs: h - p - g(e, T, p, h),
                             running: null == u.end,
                             failed: null != u.error,
                             parallel: s.some((t) =>
@@ -142,27 +142,27 @@ n.d(
                             ),
                             outlivedParent: h > d && !C,
                             service: y,
-                            operation: R,
-                            category: A,
-                            colorSlot: (0, r.bF)(t, A),
+                            operation: A,
+                            category: R,
+                            colorSlot: (0, r.bF)(t, R),
                             significant: !1,
-                            marker: T,
+                            marker: m,
                             endMark: S,
                             children: [],
                             descendants: 0,
                         },
                         N = new Map();
-                    for (let e of m) i(e) && N.set(_(e), (N.get(_(e)) ?? 0) + 1);
+                    for (let e of T) i(e) && N.set(_(e), (N.get(_(e)) ?? 0) + 1);
                     let U = new Set(),
                         b = O.marker ? 1 / 0 : h;
-                    for (let e of m) {
+                    for (let e of T) {
                         let t = _(e);
                         if (i(e) && (N.get(t) ?? 0) >= 4) {
                             if (U.has(t)) continue;
                             U.add(t);
-                            let e = m.filter((e) => i(e) && _(e) === t);
-                            O.children.push(l(e, a + 1, m, b));
-                        } else O.children.push(l([e], a + 1, m, b));
+                            let e = T.filter((e) => i(e) && _(e) === t);
+                            O.children.push(l(e, a + 1, T, b));
+                        } else O.children.push(l([e], a + 1, T, b));
                     }
                     return ((O.descendants = O.children.reduce((e, t) => e + t.count + t.descendants, 0)), O);
                 })([s], 0, [], 1 / 0),

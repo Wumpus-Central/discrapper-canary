@@ -254,11 +254,11 @@ let z = (0, _.c$)(
         (e) => e?.value ?? !0,
         (e) => l._t.create({ value: e }),
     ),
-    Z = [],
-    J = (0, _.c$)(
+    J = [],
+    Z = (0, _.c$)(
         "privacy",
         "messageRequestRestrictedGuildIds",
-        (e) => e ?? Z,
+        (e) => e ?? J,
         (e) => e,
     ),
     ee = (0, _.c$)(
@@ -714,13 +714,13 @@ let eq = (0, _.c6)({
         (e) => e?.value,
         (e) => l._t.create({ value: e }),
     ),
-    eZ = (0, _.c$)(
+    eJ = (0, _.c$)(
         "privacy",
         "hideLegacyUsername",
         (e) => e?.value ?? !1,
         (e) => l._t.create({ value: e }),
     ),
-    eJ = (0, _.c$)(
+    eZ = (0, _.c$)(
         "privacy",
         "allowGameFriendDmsInDiscord",
         (e) => e?.value ?? !0,
@@ -891,9 +891,9 @@ n.d(
         Yh: e_,
         Yt: tn,
         Zd: tr,
-        Zk: eJ,
+        Zk: eZ,
         Zp: O,
-        Zr: J,
+        Zr: Z,
         Zt: en,
         _3: B,
         _6: eb,
@@ -924,7 +924,7 @@ n.d(
         kt: eH,
         l$: eB,
         l_: eg,
-        m$: eZ,
+        m$: eJ,
         n6: ei,
         on: eT,
         oz: L,

@@ -33,11 +33,11 @@ var C =
     j = n(24659),
     R = n(682901),
     O = n(60498);
-function L(e) {
+function M(e) {
     let { children: t, containerNode: n } = e;
     return null == n ? null : I.createPortal(t, n);
 }
-function M() {
+function L() {
     return (0, i.jsx)(y.y, { type: y.y.Type.PULSING_ELLIPSIS });
 }
 function k(e, t) {
@@ -78,7 +78,7 @@ function w(e) {
         return (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsx)(j._J, { invoice: c, isPrepaidPaymentSource: p }),
-                (0, i.jsx)(L, {
+                (0, i.jsx)(M, {
                     containerNode: s.current,
                     children: (0, i.jsx)(j.Hc, {
                         currentInvoice: c,
@@ -92,7 +92,7 @@ function w(e) {
             ],
         });
     }
-    return (0, i.jsx)(M, {});
+    return (0, i.jsx)(L, {});
 }
 function D(e) {
     let {
@@ -177,7 +177,7 @@ function D(e) {
                 : { overrideRenewalDate: e, planSwitchNoticeCopy: null };
         }, [C, E, s]);
     if ((k(d, { noticeCopy: I }), null != g)) return null;
-    if (null == C || null == E || S) return (0, i.jsx)(M, {});
+    if (null == C || null == E || S) return (0, i.jsx)(L, {});
     let x = (0, N.J$)(a.paymentSourceId);
     return (0, i.jsxs)(i.Fragment, {
         children: [
@@ -191,7 +191,7 @@ function D(e) {
                 isPrepaidPaymentSource: x,
                 subscriptionTrial: null,
             }),
-            (0, i.jsx)(L, {
+            (0, i.jsx)(M, {
                 containerNode: c.current,
                 children: (0, i.jsx)(j.Hc, {
                     currentInvoice: C,
@@ -253,7 +253,7 @@ function U(e) {
         );
     }, [h, a.fractionalState, a.endsAt]);
     if ((k(u, { noticeCopy: S }), null != C)) return null;
-    if (null == h) return (0, i.jsx)(M, {});
+    if (null == h) return (0, i.jsx)(L, {});
     let I = (0, N.J$)(s.paymentSourceId),
         { lineItems: y } = (0, b.Ig)(h, {
             includeTaxLineItem: !0,
@@ -263,7 +263,7 @@ function U(e) {
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(T.Vm, { label: f.intl.string(O.default.eoXh7B), lineItems: y, currency: h.currency }),
-            (0, i.jsx)(L, {
+            (0, i.jsx)(M, {
                 containerNode: d.current,
                 children: (0, i.jsx)(j.Hc, {
                     renewalInvoice: h,
@@ -328,12 +328,12 @@ function G(e) {
         primaryInvoiceError: e.checkoutInvoiceError ?? e.renewalInvoiceError,
     }));
     if ((k(o, { noticeCopy: r.useMemo(() => f.intl.string(f.t.spIYou), []) }), null != h)) return null;
-    if (null == d || null == p) return (0, i.jsx)(M, {});
+    if (null == d || null == p) return (0, i.jsx)(L, {});
     let C = (0, N.J$)(n.paymentSourceId);
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(j._J, { invoice: d, isPrepaidPaymentSource: C }),
-            (0, i.jsx)(L, {
+            (0, i.jsx)(M, {
                 containerNode: s.current,
                 children: (0, i.jsx)(j.Hc, { renewalInvoice: p, isUpdate: !0, fractionalPremiumInfo: a }),
             }),
@@ -406,8 +406,8 @@ function Y(e) {
         }, [x, s, u, c, l, a]),
         { priceOptions: T, planPricesLoading: b } = (0, N.Pr)(S, m, c),
         R = (0, W.i)({ planSkuId: E.skuId }),
-        L = r.useMemo(() => (C && null != R ? R : null), [C, R]),
-        M = r.useMemo(() => (null != L ? L : null), [L]),
+        M = r.useMemo(() => (C && null != R ? R : null), [C, R]),
+        L = r.useMemo(() => (null != M ? M : null), [M]),
         k = (0, N.J$)(S.paymentSourceId),
         w = null,
         D = null,
@@ -445,7 +445,7 @@ function Y(e) {
             legalContent: P,
             invoiceTotalDueLabel: A ? f.intl.string(O.default.R0cZsM) : f.intl.string(O.default["11g67A"]),
             invoiceTotalDueValue: null != m ? (0, j.U5)(m) : void 0,
-            promotionalNoticeContent: M,
+            promotionalNoticeContent: L,
         })
     );
 }
@@ -463,8 +463,8 @@ function Z(e) {
             checkoutInvoicePreview: N,
             isCheckoutInvoicePreviewLoading: j,
             checkoutInvoiceError: R,
-            activeSubscription: L,
-            premiumPlanOptions: M,
+            activeSubscription: M,
+            premiumPlanOptions: L,
             isInOneStepSubscriptionCheckout: k,
             shouldDisallowPlanSelection: F,
         } = (0, m.t4)((e) => ({
@@ -483,22 +483,22 @@ function Z(e) {
         { isPremiumPurchase: B, isPremiumGroupPurchase: H } = (0, m.t4)((e) => e.get("selectedPlanAttributes")),
         W = (0, g.g)(y, _),
         { showFractionalPremiumBanner: V, fractionalPremiumInfo: Z } = (0, p._V)({
-            premiumSubscription: L,
+            premiumSubscription: M,
             selectedPlanId: P,
             planGroup: n,
             isGift: !1,
         }),
         q = x === h.h.PURCHASING || x === h.h.COMPLETED,
-        z = L?.isPausedAllowsResumeButNotUpdates,
-        $ = r.useRef(null),
-        [Q, J] = r.useState(null),
+        z = M?.isPausedAllowsResumeButNotUpdates,
+        Q = r.useRef(null),
+        [$, J] = r.useState(null),
         [X, ee] = r.useState(void 0),
         et = r.useMemo(
-            () => ({ unifiedSubscriptionDetailsNode: $, setUnifiedPlainNoticeText: J, setOverrideRenewalDate: ee }),
+            () => ({ unifiedSubscriptionDetailsNode: Q, setUnifiedPlainNoticeText: J, setOverrideRenewalDate: ee }),
             [],
         ),
         { content: en, isInvoiceBilledImmediately: el } =
-            null != L
+            null != M
                 ? (function (e, t, n) {
                       let { hasOpenInvoice: l, showResumeSubscriptionView: r, planId: a } = e,
                           {
@@ -560,7 +560,7 @@ function Z(e) {
                       { hasOpenInvoice: l, showResumeSubscriptionView: z, planId: P },
                       {
                           disabled: q,
-                          premiumSubscription: L,
+                          premiumSubscription: M,
                           newPlan: v,
                           planGroup: n,
                           fractionalPremiumInfo: Z,
@@ -569,18 +569,18 @@ function Z(e) {
                       et,
                   )
                 : { content: null, isInvoiceBilledImmediately: !0 },
-        ei = L?.eligiblePaymentGateways,
+        ei = M?.eligiblePaymentGateways,
         er = null != ei && ei.length > 0 && (null == _ || null === W) && A ? C.SELECT_PAYMENT_METHOD : void 0,
-        ea = null != L ? L.paymentSourceId : null,
+        ea = null != M ? M.paymentSourceId : null,
         es = r.useMemo(
             () => ({
-                paymentGatewayRestrictions: L?.eligiblePaymentGateways,
+                paymentGatewayRestrictions: M?.eligiblePaymentGateways,
                 resolvePaymentSourceOptions: a
                     ? (e) => e.map((e) => (e.id === ea ? { ...e, tooltipText: f.intl.string(O.default["hjsn+s"]) } : e))
                     : void 0,
                 className: s()({ [K.E]: B }),
             }),
-            [L?.eligiblePaymentGateways, B, a, ea],
+            [M?.eligiblePaymentGateways, B, a, ea],
         ),
         eo = null != N || null != R,
         eu = r.useMemo(
@@ -597,7 +597,7 @@ function Z(e) {
                     : null,
             [eo, T.paymentSourceId, es, t, q],
         ),
-        ec = null != L && (0, S.Ge)(L, P, n),
+        ec = null != M && (0, S.Ge)(M, P, n),
         ed = !z && k && !H && !a && !F,
         em = ec && null != I,
         ep = r.useMemo(
@@ -607,7 +607,7 @@ function Z(e) {
                     : (0, i.jsx)(E.P, {
                           fractionalPremiumInfo: Z,
                           overrideRenewalDate: X,
-                          activeSubscription: L,
+                          activeSubscription: M,
                           isTrial: !1,
                           plan: v,
                           isGift: !1,
@@ -619,7 +619,7 @@ function Z(e) {
                               renewalInvoicePreview: b,
                           },
                       }),
-            [Z, N, b, em, X, L, v, W, el],
+            [Z, N, b, em, X, M, v, W, el],
         );
     return (0, i.jsx)(Y, {
         loading: j,
@@ -630,15 +630,15 @@ function Z(e) {
         isPremiumGroupPurchase: H,
         paymentRestrictionBannerType: er,
         invoiceError: I,
-        unifiedPlainNoticeText: Q,
+        unifiedPlainNoticeText: $,
         invoicePreview: N,
         invoicePreviewComponent: en,
         shouldShowPlanSelectAndPromoBanner: ed,
         newPlan: v,
         planId: P,
         priceOptions: T,
-        premiumPlanOptions: M,
-        subscriptionDetailsContent: (0, i.jsx)("div", { ref: $ }),
+        premiumPlanOptions: L,
+        subscriptionDetailsContent: (0, i.jsx)("div", { ref: Q }),
         isInvoiceBilledImmediately: el,
         paymentMethodContent: eu,
         legalContent: ep,

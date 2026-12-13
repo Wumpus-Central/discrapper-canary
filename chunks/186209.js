@@ -8,14 +8,14 @@ var n = r(477900),
     c = r(646514),
     u = r(834730),
     m = r(927404),
-    h = r(752289),
-    f = r(322303),
+    f = r(752289),
+    h = r(322303),
     g = r(258576),
     v = r(146587),
     x = r(958539);
 let p = l.memo(function (e) {
         let { inspiration: t, onCopyPrompt: r } = e,
-            l = h.z[t.category],
+            l = f.z[t.category],
             a = (0, i.q)((0, o.wR)().theme);
         return (0, n.jsx)("li", {
             className: s()(x.AS, { [x.bG]: a }),
@@ -73,7 +73,7 @@ let p = l.memo(function (e) {
     j = l.memo(function (e) {
         let { inspirations: t, onCopyPrompt: r, columns: l } = e;
         return (0, n.jsx)("ul", {
-            className: s()(x.Vg, (0, f.o)(l)),
+            className: s()(x.Vg, (0, h.o)(l)),
             children: t.slice(0, 2 * l).map((e) => (0, n.jsx)(p, { inspiration: e, onCopyPrompt: r }, e.id)),
         });
     });

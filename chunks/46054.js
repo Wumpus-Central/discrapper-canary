@@ -91,7 +91,7 @@ let m = r().once(() =>
     X = r().once(() => a.X(C())),
     q = r().once(() => a.X(b())),
     Q = r().once(() => a.X(L())),
-    Z = {
+    J = {
         combineAndInjectMentionRule: E,
         createReactRules: s.Ay,
         defaultReactRuleOptions: A,
@@ -184,4 +184,4 @@ let m = r().once(() =>
             return Q()(...t);
         },
     };
-n.d(t, {}, { A: Z });
+n.d(t, {}, { A: J });

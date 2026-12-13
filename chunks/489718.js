@@ -57,8 +57,8 @@ n.d(
                 X = (0, u.r)(d.A.colors.SWITCH_BACKGROUND_ACTIVE).spring(),
                 q = (0, u.r)(d.A.colors.SWITCH_BORDER_DEFAULT).spring(),
                 Q = (0, u.r)(d.A.colors.SWITCH_BORDER_SELECTED_DEFAULT).spring(),
-                Z = (0, u.r)(d.A.colors.SWITCH_BACKGROUND_HOVER).spring(),
-                J = (0, u.r)(d.A.colors.SWITCH_BACKGROUND_SELECTED_HOVER).spring(),
+                J = (0, u.r)(d.A.colors.SWITCH_BACKGROUND_HOVER).spring(),
+                Z = (0, u.r)(d.A.colors.SWITCH_BACKGROUND_SELECTED_HOVER).spring(),
                 ee = (0, u.r)(d.A.colors.SWITCH_BORDER_HOVER).spring(),
                 et = (0, u.r)(d.A.colors.SWITCH_BORDER_SELECTED_HOVER).spring(),
                 en = (0, u.r)(d.A.colors.SWITCH_THUMB_ICON_DEFAULT).spring(),
@@ -85,7 +85,7 @@ n.d(
                 "data-mana-component": "switch",
                 style: {
                     opacity: el,
-                    backgroundColor: es.to({ range: N, output: [Y ? Z : K, $, X, Y ? J : z], extrapolate: "clamp" }),
+                    backgroundColor: es.to({ range: N, output: [Y ? J : K, $, X, Y ? Z : z], extrapolate: "clamp" }),
                     border: "1px solid",
                     borderColor: es.to({
                         range: N,

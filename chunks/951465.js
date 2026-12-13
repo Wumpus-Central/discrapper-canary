@@ -1,13 +1,13 @@
 var i = t(477900);
 t(582128);
-var a = t(192308);
-let r = "conjure-publish-notes";
+var r = t(192308);
+let a = "conjure-publish-notes";
 t.d(
     n,
     {},
     {
         A: function (e) {
-            (0, a.mM)(
+            (0, r.mM)(
                 async () => {
                     let { default: n } = await Promise.all([
                         t.e(325522),
@@ -208,9 +208,9 @@ t.d(
                     ]).then(t.bind(t, 300874));
                     return (t) => (0, i.jsx)(n, { ...t, ...e });
                 },
-                { modalKey: r },
+                { modalKey: a },
             );
         },
-        x: r,
+        x: a,
     },
 );

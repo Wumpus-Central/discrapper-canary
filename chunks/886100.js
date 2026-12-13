@@ -419,7 +419,7 @@ function q() {
     });
 }
 var Q = n(892203);
-function Z() {
+function J() {
     let { surfaceConfig: e } = u();
     return (0, r.jsxs)("div", {
         className: Q.Q,
@@ -452,18 +452,18 @@ function Z() {
         ],
     });
 }
-var J = n(828575);
+var Z = n(828575);
 function ee() {
     let { surfaceConfig: e, resolveFieldValue: t, header: n } = u(),
         i = t(e.components.contained_image?.fields.image, [R.o.MEDIA]);
     return (0, r.jsxs)("div", {
-        className: J.zr,
+        className: Z.zr,
         children: [
-            null != n && (0, r.jsx)("div", { className: J.wx, children: n }),
-            (0, r.jsx)(Z, {}),
+            null != n && (0, r.jsx)("div", { className: Z.wx, children: n }),
+            (0, r.jsx)(J, {}),
             null != i
-                ? (0, r.jsx)("img", { alt: "", src: i.media.url, className: J.Sl })
-                : (0, r.jsx)(O, { className: J.h2 }),
+                ? (0, r.jsx)("img", { alt: "", src: i.media.url, className: Z.Sl })
+                : (0, r.jsx)(O, { className: Z.h2 }),
         ],
     });
 }
@@ -475,7 +475,7 @@ function en() {
         className: et.zr,
         children: [
             null != n && (0, r.jsx)("div", { className: et.wx, children: n }),
-            (0, r.jsx)("div", { className: et.hQ, children: (0, r.jsx)(Z, {}) }),
+            (0, r.jsx)("div", { className: et.hQ, children: (0, r.jsx)(J, {}) }),
             null != i
                 ? (0, r.jsx)("div", {
                       className: et._j,

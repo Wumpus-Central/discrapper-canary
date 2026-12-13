@@ -349,19 +349,19 @@ var $ = n(284009),
     X = n(956050),
     q = n(160330),
     Q = n(160759),
-    Z = n(253116),
-    J = n(652215);
+    J = n(253116),
+    Z = n(652215);
 async function ee(e) {
     let { allowVoiceRecording: t, analyticsLocation: n } = e;
     (await o.Q$.updateSetting(t),
-        S.default.track(J.HAw.CLIPS_SETTINGS_UPDATED, { location: n, ...O.lc(), allow_voice_recording: t }),
+        S.default.track(Z.HAw.CLIPS_SETTINGS_UPDATED, { location: n, ...O.lc(), allow_voice_recording: t }),
         a.h.dispatch({ type: "CLIPS_ALLOW_VOICE_RECORDING_UPDATE" }));
 }
 async function et(e) {
     let { clipsEnabled: t, guildId: n, trackAnalytics: i = !1, analyticsLocation: r, skipOptOutSurvey: s = !1 } = e,
         l = b.Ay.getState().clipsSettings.clipsEnabled;
     (await a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { clipsEnabled: t } }),
-        i && S.default.track(J.HAw.CLIPS_SETTINGS_UPDATED, { location: r, ...O.lc(), clips_enabled: t, guild_id: n }),
+        i && S.default.track(Z.HAw.CLIPS_SETTINGS_UPDATED, { location: r, ...O.lc(), clips_enabled: t, guild_id: n }),
         !l || t || s || en());
 }
 function en() {
@@ -372,7 +372,7 @@ function ei(e) {
 }
 function er(e) {
     (a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { remindersEnabled: e } }),
-        S.default.track(J.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), reminders_enabled: e }));
+        S.default.track(Z.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), reminders_enabled: e }));
 }
 function ea(e) {
     a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { showPovClipsInGallery: e } });
@@ -381,7 +381,7 @@ function es(e) {
     let t = b.Ay.getSettings().autoDeleteEnabled;
     (a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: e }),
         e.autoDeleteEnabled !== t &&
-            S.default.track(J.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), auto_delete_enabled: e.autoDeleteEnabled }));
+            S.default.track(Z.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), auto_delete_enabled: e.autoDeleteEnabled }));
 }
 async function el(e, t) {
     try {
@@ -573,7 +573,7 @@ async function e_(e) {
                         t = m;
                     }
                     return (
-                        S.default.track(J.HAw.CLIP_SAVED, u),
+                        S.default.track(Z.HAw.CLIP_SAVED, u),
                         G.GU.info(
                             `Clip save succeeded with ${n}ms and thumbnail ${t.thumbnail.length} bytes thumbnail.`,
                         ),
@@ -581,14 +581,14 @@ async function e_(e) {
                     );
                 } catch (e) {
                     if (!("errorMessage" in e))
-                        throw (S.default.track(J.HAw.CLIP_SAVE_FAILURE, { ...O.lc(), ...v }), e);
+                        throw (S.default.track(Z.HAw.CLIP_SAVE_FAILURE, { ...O.lc(), ...v }), e);
                     if (
                         e.errorAt !== G.RC.BUFFER_WARMING_UP &&
                         e.errorAt !== G.RC.BRIDGE_SHUTDOWN &&
                         e.errorAt !== G.RC.INSUFFICIENT_DISK_SPACE
                     ) {
                         let t = O.WR(v, e);
-                        S.default.track(J.HAw.CLIP_SAVE_FAILURE, t);
+                        S.default.track(Z.HAw.CLIP_SAVE_FAILURE, t);
                     }
                     throw e;
                 }
@@ -649,12 +649,12 @@ async function e_(e) {
                         let {
                             body: { remote_clip_id: t },
                         } = await r.Bo.post({
-                            url: J.Rsh.SEND_CLIPS_REMOTE_TRIGGER(n.id),
+                            url: Z.Rsh.SEND_CLIPS_REMOTE_TRIGGER(n.id),
                             body: { application_id: e.applicationId },
                             rejectWithError: !0,
                         });
                         (null != t && (await eA(e.id, { remoteClipId: t }, !1)),
-                            S.default.track(J.HAw.CLIP_REMOTE_TRIGGER_SENT, {
+                            S.default.track(Z.HAw.CLIP_REMOTE_TRIGGER_SENT, {
                                 ...O.lc(),
                                 remote_clip_id: t,
                                 clip_trigger_type: e.decision?.signal.type,
@@ -861,7 +861,7 @@ async function eR(e, t, n, i) {
         G.GU.error("Clip promotion failed: failed to update clip metadata", e);
     }
     return (
-        S.default.track(J.HAw.CLIP_PROMOTED, { ...O.lc(), ...O.Zy(e), clip_uuid: e.id, clip_auto_clip_score: t }),
+        S.default.track(Z.HAw.CLIP_PROMOTED, { ...O.lc(), ...O.Zy(e), clip_uuid: e.id, clip_auto_clip_score: t }),
         { ...r, ...l }
     );
 }
@@ -918,7 +918,7 @@ async function eM(e) {
     (await eP(e))
         ? (a.h.dispatch({ type: "CLIPS_DELETE_CLIP", id: l, filepath: r, ...(null == i ? {} : { source: i }) }),
           t &&
-              S.default.track(J.HAw.CLIP_DELETED, {
+              S.default.track(Z.HAw.CLIP_DELETED, {
                   ...O.lc(),
                   ...O.Zy(e),
                   application_name: e.applicationName,
@@ -955,7 +955,7 @@ async function ew() {
                     _ = null;
                 if (r && !l && e.type === G.nQ.CLIP)
                     try {
-                        _ = await (0, Z.e8)();
+                        _ = await (0, J.e8)();
                     } catch (e) {
                         throw (G.GU.error("Failed to load the clip share watermark; aborting export", e), e);
                     }
@@ -1122,7 +1122,7 @@ async function ew() {
             } finally {
                 eG(null);
                 let t = performance.now();
-                S.default.track(J.HAw.CLIP_EXPORTED, {
+                S.default.track(Z.HAw.CLIP_EXPORTED, {
                     ...O.lc(),
                     ...O.Zy(e),
                     location_stack: i,
@@ -1153,7 +1153,7 @@ function eF(e) {
         let { storageLocation: e } = b.Ay.getSettings();
         el(e, "Failed to reload clips after enabling autoclipping");
     }
-    t && S.default.track(J.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), autoclips_enabled: e, location: n });
+    t && S.default.track(Z.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), autoclips_enabled: e, location: n });
 }
 function eB(e, t) {
     a.h.dispatch({ type: "CLIPS_SIGNAL_CREATED", signal: e, timestamp: t });

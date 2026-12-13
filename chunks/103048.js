@@ -48,8 +48,8 @@ var i = n(477900),
     X = n(450707),
     q = n(773669),
     Q = n(146587),
-    Z = n(188645),
-    J = n(746080),
+    J = n(188645),
+    Z = n(746080),
     ee = n(682901),
     et = n(844749);
 function en(e) {
@@ -65,7 +65,7 @@ function en(e) {
             ":pizza:" === t ? a : t),
         d = l !== s.name;
     return (0, i.jsx)(c.l, {
-        children: (0, i.jsx)(Z.Uq, {
+        children: (0, i.jsx)(J.Uq, {
             className: et.Os,
             children: (0, i.jsxs)(S.A, {
                 className: et.gH,
@@ -259,7 +259,7 @@ function er(e) {
             );
         })({ emojiId: t.emojiId, refreshPositionKey: a });
     return A
-        ? (0, i.jsx)(Z.Y0, {})
+        ? (0, i.jsx)(J.Y0, {})
         : (0, i.jsx)(c.l, {
               "aria-label": t.name,
               children: (0, i.jsx)(ea, {
@@ -366,7 +366,7 @@ function ea(e) {
         ep = e_.type === X.u.GET_PREMIUM,
         [em, eg] = r.useState(!1),
         eT = en || (q && !$) || null != h;
-    return (0, i.jsxs)(Z.Uq, {
+    return (0, i.jsxs)(J.Uq, {
         className: s()(et.Bm, et.Os, { [et.x1]: eA }),
         children: [
             (function () {
@@ -454,7 +454,7 @@ function ea(e) {
                                                         m.A.GUILD_ROLE_SUBSCRIPTION_EMOJI_TEXT_POPOVER_UPSELL,
                                                     ],
                                                 },
-                                                J.VV.ROLE_SUBSCRIPTIONS,
+                                                Z.VV.ROLE_SUBSCRIPTIONS,
                                             ));
                                 },
                             }),
@@ -557,7 +557,7 @@ function es(e) {
                           h.m,
                           {
                               text: e.require_colons ? `:${e.name}:` : e.name,
-                              ...Z.Uk,
+                              ...J.Uk,
                               children: (0, i.jsx)(p.A, { className: et.Th, emojiId: e.id, animated: e.animated }),
                           },
                           e.id,

@@ -1,4 +1,4 @@
-n.d(t, { U: () => T, _: () => g });
+n.d(t, { U: () => T, _: () => p });
 var i = n(477900),
     r = n(582128),
     s = n(858899),
@@ -11,7 +11,7 @@ var i = n(477900),
     h = n(64585),
     C = n(906688),
     A = n(857015);
-function _(e) {
+function E(e) {
     let { color: t } = e;
     return (0, i.jsxs)("svg", {
         width: "48",
@@ -67,10 +67,10 @@ function _(e) {
         ],
     });
 }
-function E(e) {
+function _(e) {
     let { achievement: t, unlocked: n } = e,
-        { name: s, description: l, rarity: o, hideDescriptionUntilUnlock: E, onAction: p } = t,
-        { color: g } = (0, a.ag)(o);
+        { name: s, description: l, rarity: o, hideDescriptionUntilUnlock: _, onAction: g } = t,
+        { color: p } = (0, a.ag)(o);
     r.useEffect(() => {
         let e = setTimeout(() => {
             h.A.playAchievementUnlockSound();
@@ -79,12 +79,12 @@ function E(e) {
             clearTimeout(e);
         };
     }, []);
-    let T = null != p && n,
+    let T = null != g && n,
         m = T ? d.D : "div";
     return (0, i.jsxs)(m, {
         className: c()(A.kL, T && A.b),
         onClick: function () {
-            T && p();
+            T && g();
         },
         children: [
             (0, i.jsx)("div", {
@@ -98,25 +98,25 @@ function E(e) {
                     (0, i.jsx)(u.E, {
                         variant: "body-xs/medium",
                         color: "text-default",
-                        children: E && !n ? "?????" : l(),
+                        children: _ && !n ? "?????" : l(),
                     }),
                 ],
             }),
-            (0, i.jsx)("div", { className: A.Db, children: (0, i.jsx)(_, { color: g }) }),
+            (0, i.jsx)("div", { className: A.Db, children: (0, i.jsx)(E, { color: p }) }),
         ],
     });
 }
-var p = n(146587);
-function g(e) {
+var g = n(146587);
+function p(e) {
     l.h.dispatch({ type: "POGGERMODE_ACHIEVEMENT_UNLOCK", achievementId: e });
 }
 function T(e, t) {
     let n = (0, a.vM)(e);
     null != n &&
         (0, s.P0)({
-            text: p.intl.string(p.t.MPpEUA),
+            text: g.intl.string(g.t.MPpEUA),
             position: "bottom",
             duration: 6e3,
-            __dangerouslyRenderContent: () => (0, i.jsx)(E, { achievement: n, unlocked: t }),
+            __dangerouslyRenderContent: () => (0, i.jsx)(_, { achievement: n, unlocked: t }),
         });
 }

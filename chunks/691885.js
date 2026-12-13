@@ -73,8 +73,8 @@ n.d(
                     setIsOpen: X,
                     refs: q,
                     floatingStyles: Q,
-                    getReferenceProps: Z,
-                    getFloatingProps: J,
+                    getReferenceProps: J,
+                    getFloatingProps: Z,
                     transitionStyles: ee,
                 } = (0, S.G)(),
                 et = r.useId(),
@@ -338,7 +338,7 @@ n.d(
                                     handleToggle: eI,
                                     handleClear: eg,
                                     variant: B,
-                                    ...Z(),
+                                    ...J(),
                                     children: (0, i.jsxs)(u.s, {
                                         "aria-label": K,
                                         buttonRef: ea,
@@ -390,7 +390,7 @@ n.d(
                                     (0, i.jsx)("div", {
                                         ref: q.setFloating,
                                         className: C.S_,
-                                        ...J(),
+                                        ...Z(),
                                         style: { ...Q, ...ee },
                                         children: (0, i.jsx)(A.q, {
                                             id: et,

@@ -1,20 +1,20 @@
-var l = n(582128),
-    r = n(855986),
-    a = n(260498),
-    i = n(385081);
+var r = n(582128),
+    t = n(855986),
+    c = n(260498),
+    l = n(385081);
 n.d(
-    t,
+    e,
     {},
     {
-        r: function (e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "unknown",
-                n = (0, r.bG)([a.Ay], () => null != e && null != a.Ay.getProject(e), [e]),
-                s = l.useRef(null);
+        r: function (u) {
+            let e = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "unknown",
+                n = (0, t.bG)([c.Ay], () => null != u && null != c.Ay.getProject(u), [u]),
+                s = r.useRef(null);
             return (
-                l.useEffect(() => {
-                    null != e && n && s.current !== e && ((s.current = e), (0, i.wQ)(e, t));
-                }, [e, t, n]),
-                l.useCallback((e) => s.current === e, [])
+                r.useEffect(() => {
+                    null != u && n && s.current !== u && ((s.current = u), (0, l.wQ)(u, e));
+                }, [u, e, n]),
+                r.useCallback((u) => s.current === u, [])
             );
         },
     },

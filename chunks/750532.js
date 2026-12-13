@@ -28,20 +28,20 @@ var l = n(477900),
     j = n(67640),
     R = n(116956),
     O = n(711729);
-function L(e) {
+function M(e) {
     let { onClose: t } = e,
         {
             selectedSkuId: n,
             selectedPlanId: c,
             purchaseState: S,
-            quantity: L,
+            quantity: M,
         } = (0, d.t4)((e) => ({
             selectedSkuId: e.selectedSkuId,
             selectedPlanId: e.selectedPlanId,
             purchaseState: e.purchaseState,
             quantity: e.quantity,
         })),
-        M = (0, r.bG)([h.A], () => h.A.isDisplayingWowMomentConfirmation),
+        L = (0, r.bG)([h.A], () => h.A.isDisplayingWowMomentConfirmation),
         { isPremium: k, isPremiumGroupPurchase: w, isEligibleForTrial: D, isEligibleForDiscount: U } = (0, m.i)(),
         G = (0, u.S3)(),
         F = (0, o.s2)(),
@@ -52,8 +52,8 @@ function L(e) {
         Z = G?.productLine === _.EZt.SOCIAL_LAYER_GAME_ITEM,
         q = F === x.pn.CONFIRM && Y && (0, C.MW)({ isGift: B, giftRecipient: W, selectedPlanId: c }),
         z = (0, E.J)({ location: "PremiumUnifiedCheckoutCustomHeader", trackExposure: !1 }),
-        $ = F === x.pn.CONFIRM && z,
-        Q = B && (0, A.Ik)(W) && F === x.pn.CONFIRM && null != H && !K && !Z,
+        Q = F === x.pn.CONFIRM && z,
+        $ = B && (0, A.Ik)(W) && F === x.pn.CONFIRM && null != H && !K && !Z,
         J = [x.pn.SKU_SELECT, x.pn.SELECT_FREE_SKU],
         X = null != F && !J.includes(F) && null != n,
         ee = i.useCallback(() => t(!1), [t]);
@@ -66,22 +66,22 @@ function L(e) {
                       alignCenter: !0,
                       gradientColor: "nitro-pink",
                       graphic: { type: "image", src: O.A, aspectRatio: "16/9" },
-                      title: b.intl.formatToPlainString(j.default["7Zw7AB"], { giftCount: L }),
+                      title: b.intl.formatToPlainString(j.default["7Zw7AB"], { giftCount: M }),
                       titleTextVariant: "heading-xl/semibold",
                       subtitle: b.intl.format(j.default.geFoof, {
-                          giftCount: L,
+                          giftCount: M,
                           skuName: null != c ? (0, v.RH)(c) : "",
                       }),
                   }))
-                : $
+                : Q
                   ? (e = (0, l.jsx)(s.rQ, {
                         alignCenter: !0,
                         gradientColor: "blue",
                         graphic: { type: "image", src: O.A, aspectRatio: "16/9" },
-                        title: b.intl.formatToPlainString(N.default.qDxWRO, { count: L }),
+                        title: b.intl.formatToPlainString(N.default.qDxWRO, { count: M }),
                         titleTextVariant: "heading-xl/semibold",
                     }))
-                  : Q
+                  : $
                     ? (e = (0, l.jsxs)("div", {
                           className: R.kL,
                           children: [
@@ -113,15 +113,15 @@ function L(e) {
                                       giftRecipient: W,
                                       isEligibleForTrial: D,
                                       enablePremiumBrandRefresh: k,
-                                      isDisplayingWowMomentConfirmation: M,
+                                      isDisplayingWowMomentConfirmation: L,
                                       isPremiumGroupPurchase: w,
                                   })
                                 : (0, l.jsx)(s.rQ, { title: b.intl.string(b.t.q9EGps) })),
             e
         );
-    }, [H, ee, S, n, F, D, U, L, c, q, $, Q, V, X, B, W, k, M, w]);
+    }, [H, ee, S, n, F, D, U, M, c, q, Q, $, V, X, B, W, k, L, w]);
 }
-function M(e) {
+function L(e) {
     let { premiumDiscountPercent: t, isPremiumDiscountAppliedToCheckoutInvoice: n } = (0, d.t4)((e) => ({
             premiumDiscountPercent: e.get("premiumDiscountPercent"),
             isPremiumDiscountAppliedToCheckoutInvoice: e.get("isPremiumDiscountAppliedToCheckoutInvoice"),
@@ -145,17 +145,17 @@ function M(e) {
     }, [e, l, r, a, s, t, n]);
 }
 function k() {
-    let e = M();
+    let e = L();
     return (0, l.jsx)(c.f, { headerBadgeConfig: e });
 }
 n.d(
     t,
     {},
     {
-        Fe: M,
+        Fe: L,
         kc: function (e) {
             let { isGift: t } = (0, P.Pv)();
-            return e.step !== x.pn.PLAN_SELECT || t ? (0, l.jsx)(L, { ...e }) : (0, l.jsx)(k, {});
+            return e.step !== x.pn.PLAN_SELECT || t ? (0, l.jsx)(M, { ...e }) : (0, l.jsx)(k, {});
         },
     },
 );

@@ -1,4 +1,4 @@
-p.exports = {
+r.exports = {
     nj: "screen_gxtY1y",
     JX: "chatBody_gxtY1y",
     FO: "projectHeaderIconActions_gxtY1y",

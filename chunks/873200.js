@@ -217,8 +217,8 @@ function P(e) {
             hasValue: X,
             handleSelectionChange: q,
             onSelectionChange: Q,
-            isOpen: Z,
-            setIsOpen: J,
+            isOpen: J,
+            setIsOpen: Z,
             options: ee,
             selectedOptions: et,
             filteredOptions: en,
@@ -231,8 +231,8 @@ function P(e) {
         eo = el && !0 !== l,
         ed = null != G ? (0, R.ZN)(W, G) : void 0,
         ec = r.useCallback(() => {
-            $ || J?.((e) => (e || P.current?.focus(), !e));
-        }, [$, J]),
+            $ || Z?.((e) => (e || P.current?.focus(), !e));
+        }, [$, Z]),
         eu = r.useCallback(() => {
             !0 === H && ("multiple" === k ? Q([]) : Q(null), er(""), P.current?.focus());
         }, [Q, k, H, er]),
@@ -243,19 +243,19 @@ function P(e) {
             [T, es, ei],
         ),
         eE = r.useCallback(() => {
-            $ || J?.(!0);
-        }, [J, $]),
+            $ || Z?.(!0);
+        }, [Z, $]),
         eA = r.useCallback(
             (e) => {
                 if (e.relatedTarget?.closest(`[data-list-id="${W}"]`) == null) {
-                    if (A && "single" === k && Z && "" !== ei && null != G) {
+                    if (A && "single" === k && J && "" !== ei && null != G) {
                         let e = en[G];
                         null != e && !0 !== e.disabled && q([e]);
                     }
-                    (es(!1), J?.(!1), N?.(e));
+                    (es(!1), Z?.(!1), N?.(e));
                 }
             },
-            [N, J, W, es, A, k, Z, ei, G, en, q],
+            [N, Z, W, es, A, k, J, ei, G, en, q],
         );
     r.useEffect(() => {
         el &&
@@ -265,8 +265,8 @@ function P(e) {
             }, 10));
     }, [et, el, b]);
     let ef = r.useCallback(() => {
-            $ || (J?.(!0), P.current?.focus());
-        }, [J, $]),
+            $ || (Z?.(!0), P.current?.focus());
+        }, [Z, $]),
         eh = r.useCallback(() => {
             P.current?.select();
         }, []),
@@ -288,7 +288,7 @@ function P(e) {
                         case "PageDown":
                             if (
                                 ((n = "PageDown" === e.key ? 10 : 1),
-                                0 === t || (e.preventDefault(), J?.(!0), e.altKey || !Z))
+                                0 === t || (e.preventDefault(), Z?.(!0), e.altKey || !J))
                             )
                                 return;
                             x((e) => {
@@ -306,12 +306,12 @@ function P(e) {
                                     let i = e - n;
                                     return i < 0 && K ? t - 1 : Math.max(i, 0);
                                 }),
-                                J?.(!0));
+                                Z?.(!0));
                             break;
                         case "Enter":
-                            if ((e.preventDefault(), e.stopPropagation(), !Z)) {
+                            if ((e.preventDefault(), e.stopPropagation(), !J)) {
                                 if (0 === t) return;
-                                J?.(!0);
+                                Z?.(!0);
                                 return;
                             }
                             if (null == G || t - 1 < G) return;
@@ -339,13 +339,13 @@ function P(e) {
                             x(t - 1);
                     }
             },
-            [k, j, H, X, K, Z, O, eu, q, et, ei, J, en, G, x],
+            [k, j, H, X, K, J, O, eu, q, et, ei, Z, en, G, x],
         ),
         em = r.useCallback(
             (e) => {
-                (es(!0), er(e.target.value), J?.(!0), f?.(e), x(null));
+                (es(!0), er(e.target.value), Z?.(!0), f?.(e), x(null));
             },
-            [f, es, er, J, x],
+            [f, es, er, Z, x],
         ),
         eg = r.useMemo(() => {
             if (0 === et.length) return null;
@@ -390,7 +390,7 @@ function P(e) {
                 clearable: H,
                 fullWidth: !0,
                 showChevronButton: _,
-                isOpen: !!Z,
+                isOpen: !!J,
                 isInert: $,
                 hasValue: X,
                 hasError: U?.errorMessageId != null,
@@ -418,7 +418,7 @@ function P(e) {
                                     "aria-autocomplete": "list",
                                     "aria-busy": V,
                                     "aria-controls": W,
-                                    "aria-expanded": !z || Z,
+                                    "aria-expanded": !z || J,
                                     "aria-activedescendant": ed,
                                     "aria-labelledby": U?.labelId,
                                     "aria-describedby": U?.describedById,

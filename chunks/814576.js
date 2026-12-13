@@ -38,8 +38,8 @@ var l = n(477900),
     j = n(742655),
     R = n(841907),
     O = n(650583),
-    L = n(452027),
-    M = n(403581),
+    M = n(452027),
+    L = n(403581),
     k = n(646514),
     w = n(682901),
     D = n(67640),
@@ -147,7 +147,7 @@ function Z(e) {
         gap: 24,
         padding: { bottom: 12 },
         children: [
-            (0, l.jsx)(L.D, {
+            (0, l.jsx)(M.D, {
                 label: U.intl.string(D.default.UWycjR),
                 role: "radiogroup",
                 children: (0, l.jsx)("div", {
@@ -203,7 +203,7 @@ function Z(e) {
                     }),
                 }),
             }),
-            (0, l.jsx)(L.D, {
+            (0, l.jsx)(M.D, {
                 label: U.intl.string(D.default.H3pTAa),
                 role: "group",
                 children: (0, l.jsxs)("div", {
@@ -225,7 +225,7 @@ function Z(e) {
                                         (0, l.jsx)("div", {
                                             className: G.E6,
                                             "aria-hidden": "true",
-                                            children: (0, l.jsx)(M.NitroWheelIcon, {
+                                            children: (0, l.jsx)(L.NitroWheelIcon, {
                                                 size: "sm",
                                                 color: k.A.colors.ICON_STRONG,
                                             }),
@@ -297,8 +297,8 @@ function Z(e) {
 }
 var q = n(503698),
     z = n.n(q),
-    $ = n(778712),
-    Q = n(123292),
+    Q = n(778712),
+    $ = n(123292),
     J = n(103557),
     X = n(966327),
     ee = n(7584),
@@ -327,7 +327,7 @@ function el(e) {
                             (0, l.jsxs)("div", {
                                 className: en.MT,
                                 children: [
-                                    (0, l.jsx)(X.A, { user: n, size: $._3.SIZE_24 }),
+                                    (0, l.jsx)(X.A, { user: n, size: Q._3.SIZE_24 }),
                                     (0, l.jsxs)("div", {
                                         className: en.rG,
                                         children: [
@@ -346,12 +346,12 @@ function el(e) {
                                         ],
                                     }),
                                     r
-                                        ? (0, l.jsx)(Q.Q, {
+                                        ? (0, l.jsx)($.Q, {
                                               variant: "critical",
                                               text: U.intl.string(U.t.MhoLHy),
                                               onClick: () => s(void 0),
                                           })
-                                        : (0, l.jsx)(Q.Q, {
+                                        : (0, l.jsx)($.Q, {
                                               text: U.intl.string(U.t.RoS6FI),
                                               onClick: () => s(U.intl.string(U.t.ZkOo1U)),
                                           }),
@@ -508,13 +508,13 @@ function ey(e) {
             selectedGiftStyle: T,
             customGiftMessage: j,
             setCustomGiftMessage: O,
-            claimableRewards: L,
-            setSelectedGiftingPromotionRewards: M,
+            claimableRewards: M,
+            setSelectedGiftingPromotionRewards: L,
         } = (0, E.Pv)(),
         k = (0, p.A)(),
         w = (0, h.t4)((e) => e.getIsRecurringGiftCheckout());
     (0, R.r)(w);
-    let D = (0, N.kz)(k, x && (0, S.Ik)(_), L);
+    let D = (0, N.kz)(k, x && (0, S.Ik)(_), M);
     a()(void 0 !== C, "should not be undefined");
     let U = (0, b.A)(x ? null : C),
         [G, F] = (0, s.yK)([g.A], () => [null != C ? g.A.get(C.planId) : null, null != t ? g.A.get(t) : null]),
@@ -528,9 +528,9 @@ function ey(e) {
         Z = null != v && l.some((e) => K?.includes(e)) && null != v.discount,
         q = null != P && l.includes(P) ? (0, y.y8)(P, !1, x, Y) : void 0,
         z = null != V ? V.id : void 0,
-        $ = null != z && l.includes(z);
+        Q = null != z && l.includes(z);
     (i.useEffect(() => {
-        if ($) return void d(z, { shouldUpdateQuantity: !1 });
+        if (Q) return void d(z, { shouldUpdateQuantity: !1 });
         let e = !x && null != P && l.includes(P) ? P : null;
         if (null == G || x) d(e ?? l[0]);
         else if (null != G) {
@@ -538,11 +538,11 @@ function ey(e) {
             let e = ((t = G.id), (U ? l.find((e) => e === t) : void 0) ?? l.find((e) => e !== t));
             null != e && d(e);
         }
-    }, [$, x, l, G, d, z, P, U]),
+    }, [Q, x, l, G, d, z, P, U]),
         i.useEffect(() => {
-            D && null != L && L.length > 0 && M(L);
-        }, [L, M, D]));
-    let { ref: Q, ...J } = (0, o._u)(),
+            D && null != M && M.length > 0 && L(M);
+        }, [M, L, D]));
+    let { ref: $, ...J } = (0, o._u)(),
         X = V?.id != null ? (0, y.y8)(V.id, !1, x, Y) : void 0,
         { ipCountryCode: ee } = (0, ei.A)(),
         et = "HR" === ee && null != X && X.currency === eC.Yr.EUR,
@@ -558,10 +558,10 @@ function ey(e) {
         thePriceOptions: Y,
         shouldShowTrialOrDiscountLayout: el,
         shouldShowHRKEuroWarning: et,
-        shouldShowTotalInSubscriptionFlow: !A && !Z && $ && u,
-        canContinue: $,
+        shouldShowTotalInSubscriptionFlow: !A && !Z && Q && u,
+        canContinue: Q,
         isPrepaid: en,
-        radioGroupRef: Q,
+        radioGroupRef: $,
         radioGroupProps: J,
         isGift: x,
         giftRecipient: _,
@@ -843,8 +843,8 @@ function ej(e) {
             isEligibleForTrial: N,
             giftRecipient: R,
             customGiftMessage: O,
-            setCustomGiftMessage: L,
-            selectedGiftStyle: M,
+            setCustomGiftMessage: M,
+            selectedGiftStyle: L,
             isPlansEligibleForDiscount: k,
             discountedPlanRegularPrice: D,
             userTrialOffer: G,
@@ -858,7 +858,7 @@ function ej(e) {
             canContinue: q,
             trialPeriodCopy: z,
         } = ey({ selectedPlanId: n, priceOptions: a, planOptions: s, subscriptionPeriodEnd: o, showTotal: u }),
-        { discountAmountOff: $, applicablePlan: Q, discountOffer: J } = (0, h.t4)((e) => e.premiumDiscountInfo),
+        { discountAmountOff: Q, applicablePlan: $, discountOffer: J } = (0, h.t4)((e) => e.premiumDiscountInfo),
         X = (0, x.Cu)({ isGift: P, giftRecipient: R, planOptions: s }),
         ee = T.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }, { autoTrackExposure: X }),
         et = X && ee;
@@ -903,8 +903,8 @@ function ej(e) {
         return (0, l.jsx)(ev, {
             giftRecipient: R,
             customGiftMessage: O,
-            setCustomGiftMessage: L,
-            selectedGiftStyle: M,
+            setCustomGiftMessage: M,
+            selectedGiftStyle: L,
             isPrepaid: B,
             canContinue: q,
             selectedPlan: f,
@@ -960,9 +960,9 @@ function ej(e) {
                                 (0, l.jsx)("hr", { className: eE.RA }),
                             ],
                         });
-                    if (i && null != $ && null != D && null != Q && n === Q) {
+                    if (i && null != Q && null != D && null != $ && n === $) {
                         let e = f?.interval === w.WT.YEAR,
-                            t = (0, A.$g)(D.amount - $, D.currency),
+                            t = (0, A.$g)(D.amount - Q, D.currency),
                             n = (0, A.$g)(D.amount, D.currency);
                         return (0, l.jsxs)("div", {
                             children: [

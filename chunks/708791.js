@@ -25,21 +25,21 @@ var l = a(477900),
     I = a(125423),
     v = a(783327),
     R = a(705822),
-    N = a(652215),
-    k = a(682901),
+    k = a(652215),
+    N = a(682901),
     L = a(818348),
     O = a(60498),
     j = a(146587),
     w = a(969933);
 let b = new E.A("StripeExpressCheckout.tsx"),
-    H = { [k.WT.DAY]: "day", [k.WT.MONTH]: "month", [k.WT.YEAR]: "year" };
-function D(e) {
+    H = { [N.WT.DAY]: "day", [N.WT.MONTH]: "month", [N.WT.YEAR]: "year" };
+function U(e) {
     let { type: t, makePurchase: a, isSubmitting: i, setIsSubmitting: c, className: A } = e,
         E = (0, r.useElements)(),
         _ = (0, v.S)(),
-        N = n.useRef(t),
-        k = n.useRef(null),
-        [D, U] = n.useState(null),
+        k = n.useRef(t),
+        N = n.useRef(null),
+        [U, D] = n.useState(null),
         G = n.useRef(null),
         F = n.useRef(null),
         {
@@ -107,7 +107,7 @@ function D(e) {
             [c, Y],
         ),
         ea = n.useCallback(() => {
-            (U(null), (G.current = null), et(!1));
+            (D(null), (G.current = null), et(!1));
         }, [et]),
         el = n.useCallback(
             async (e) => {
@@ -120,12 +120,12 @@ function D(e) {
             [a, et],
         ),
         en = n.useCallback(() => {
-            let e = N.current;
-            if (null == D || null == B || null == Z) return;
-            let t = B.find((e) => e.id === D.id);
+            let e = k.current;
+            if (null == U || null == B || null == Z) return;
+            let t = B.find((e) => e.id === U.id);
             if (null != t) {
-                if (G.current === D.id) return;
-                G.current = D.id;
+                if (G.current === U.id) return;
+                G.current = U.id;
                 let a = null != t.relocationCountry,
                     l = Z.getAmountDue(),
                     n = F.current !== l,
@@ -139,22 +139,22 @@ function D(e) {
                                 ? { autoPurchaseSkipReason: "amount_changed", shouldSkipAutoPurchase: !0 }
                                 : { shouldSkipAutoPurchase: !1, autoPurchaseSkipReason: null };
                     })({ willRelocateStoreCountry: a, amountHasChanged: n, isVaultOnlyMode: "vault_only" === e }),
-                    s = { loadId: q, checkoutFlow: J, expressCheckoutType: e, expressPaymentType: k.current };
+                    s = { loadId: q, checkoutFlow: J, expressCheckoutType: e, expressPaymentType: N.current };
                 (n &&
                     (0, x.ik)(
                         { ...s, displayedAmount: F.current, updatedAmount: l, currency: Z.currency },
                         p.A.EXPRESS_CHECKOUT,
                     ),
-                    (0, x.Y2)({ ...s, paymentSource: D, autoPurchaseSkipReason: r }, p.A.EXPRESS_CHECKOUT),
+                    (0, x.Y2)({ ...s, paymentSource: U, autoPurchaseSkipReason: r }, p.A.EXPRESS_CHECKOUT),
                     i
                         ? ((0, u.P0)({
                               text: n ? j.intl.string(O.default.cxwOJN) : j.intl.string(O.default["302Ck/"]),
                               variant: "success",
                           }),
                           et(!1))
-                        : el(D));
+                        : el(U));
             }
-        }, [D, B, Z, el, et, q, J]),
+        }, [U, B, Z, el, et, q, J]),
         er = n.useCallback(
             async (e, t) => {
                 let { stripe: a, elements: l, currentAmountDue: n } = t;
@@ -210,12 +210,12 @@ function D(e) {
                         { loadId: q, paymentSource: c, expressPaymentType: e.expressPaymentType },
                         p.A.EXPRESS_CHECKOUT,
                     ),
-                        U(c));
+                        D(c));
                 } catch (e) {
                     (b.error("handleExpressCheckoutConfirm failed: ", e), r(e));
                 }
             },
-            [et, U, ea, z, q],
+            [et, D, ea, z, q],
         ),
         ei = (function (e) {
             let {
@@ -287,8 +287,8 @@ function D(e) {
         })(t),
         es = n.useCallback(
             (e) => {
-                ((N.current = t),
-                    (k.current = e.expressPaymentType),
+                ((k.current = t),
+                    (N.current = e.expressPaymentType),
                     (0, x.dE)(
                         {
                             loadId: q,
@@ -304,14 +304,14 @@ function D(e) {
         ),
         eo = n.useCallback(() => {
             ((0, x.dJ)(
-                { loadId: q, checkoutFlow: J, expressCheckoutType: N.current, expressPaymentType: k.current },
+                { loadId: q, checkoutFlow: J, expressCheckoutType: k.current, expressPaymentType: N.current },
                 p.A.EXPRESS_CHECKOUT,
             ),
                 ea());
         }, [ea, q, J]);
     n.useEffect(() => {
-        null != D && en();
-    }, [D, en]);
+        null != U && en();
+    }, [U, en]);
     let eu = n.useMemo(() => {
         if (null == Z || null == ei) return {};
         let { lineItems: e, applePay: t } = ei;
@@ -345,7 +345,7 @@ function D(e) {
         ],
     });
 }
-function U() {
+function D() {
     return (0, l.jsxs)("div", {
         className: w.ps,
         children: [
@@ -373,7 +373,7 @@ a.d(
                 })),
                 u = e.disablePurchase || o,
                 { expressCheckoutType: c, makePurchase: h } = n.useMemo(
-                    () => ({ expressCheckoutType: u ? "vault_only" : e.type, makePurchase: e.makePurchase ?? N.tEg }),
+                    () => ({ expressCheckoutType: u ? "vault_only" : e.type, makePurchase: e.makePurchase ?? k.tEg }),
                     [e.makePurchase, e.type, u],
                 ),
                 d = n.useMemo(() => {
@@ -392,7 +392,7 @@ a.d(
                 : (0, l.jsx)(r.Elements, {
                       stripe: t,
                       options: d,
-                      children: (0, l.jsx)(D, { ...e, type: c, makePurchase: h, disablePurchase: u }),
+                      children: (0, l.jsx)(U, { ...e, type: c, makePurchase: h, disablePurchase: u }),
                   });
         },
         Zr: function (e) {
@@ -405,7 +405,7 @@ a.d(
                 children: [
                     (0, l.jsxs)("div", {
                         className: s()(w.n2, { [w.lX]: !r }),
-                        children: [t, n ? (0, l.jsx)(U, {}) : null],
+                        children: [t, n ? (0, l.jsx)(D, {}) : null],
                     }),
                     !r && a,
                 ],

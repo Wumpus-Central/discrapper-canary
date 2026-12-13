@@ -50,8 +50,8 @@ let y = new A.A("AuthenticationStore"),
     X = !1,
     q = !1,
     Q = !1,
-    Z = [];
-function J(e) {
+    J = [];
+function Z(e) {
     let t = null != a.getToken(),
         n = null != o.w.get(h.ilC);
     y.verbose(e, { tokenManagerHasToken: t, storageHasToken: n });
@@ -112,13 +112,13 @@ function ei() {
     ((G = w), (w = null), o.w.remove(L));
 }
 function er(e, t) {
-    (J("setAuthToken called."), (null == t || t !== v) && a.removeAnalyticsToken(), a.setToken(e, t));
+    (Z("setAuthToken called."), (null == t || t !== v) && a.removeAnalyticsToken(), a.setToken(e, t));
 }
 function ea(e) {
     ((k = e), a.setAnalyticsToken(e));
 }
 function es() {
-    return (J("removeAuthToken called."), a.removeAnalyticsToken(), a.removeToken());
+    return (Z("removeAuthToken called."), a.removeAnalyticsToken(), a.removeToken());
 }
 function el() {
     let e = [];
@@ -126,7 +126,7 @@ function el() {
         Y && e.push({ type: "totp" }),
         K && e.push({ type: "backup" }),
         j && e.push({ type: "sms" }),
-        (Z = e));
+        (J = e));
 }
 function eo(e) {
     let { installation: t } = e;
@@ -141,7 +141,7 @@ function ed() {
         }));
 }
 function ec(e) {
-    J("handleLogout called.");
+    Z("handleLogout called.");
     let t = es();
     (e?.isSwitchingAccount || (t && ei(), et(), o.w.remove(R.L)),
         l.Ay.PersistedStore.clearAll({
@@ -232,7 +232,7 @@ class eu extends l.Ay.Store {
         return H;
     }
     getMFAMethods() {
-        return Z;
+        return J;
     }
     getLoginInstanceId() {
         return r;
@@ -273,7 +273,7 @@ let e_ = new eu(
                 staticAuthSessionId: s,
                 apexExperiments: l,
             } = e;
-            (J("handleConnectionOpen called"),
+            (Z("handleConnectionOpen called"),
                 S.A.setUser(t.id, t.username, t.email ?? void 0, (0, m.A)(t)),
                 (P = n),
                 (M = i),
@@ -297,7 +297,7 @@ let e_ = new eu(
         },
         CONNECTION_CLOSED: function (e) {
             let { code: t } = e;
-            J(`handleConnectionClosed called with code ${t}.`);
+            Z(`handleConnectionClosed called with code ${t}.`);
             let i = n(192308).kB;
             if (4004 === t) {
                 if (B || i(O.jc) || i(O.Uy)) return void ed();
@@ -390,7 +390,7 @@ let e_ = new eu(
         },
         UPDATE_TOKEN: function (e) {
             let { token: t, userId: n } = e;
-            (J("handleUpdateToken called"), er(t, n), ei());
+            (Z("handleUpdateToken called"), er(t, n), ei());
         },
         EXPERIMENTS_FETCH: (e) => {
             en(e);

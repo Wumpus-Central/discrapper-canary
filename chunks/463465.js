@@ -73,8 +73,8 @@ var N = n(744615),
     j = n(241989),
     R = n(818296),
     O = n(977445),
-    L = n(525877),
-    M = n(486020),
+    M = n(525877),
+    L = n(486020),
     k = n(580630),
     w = n(403581),
     D = n(278416),
@@ -90,8 +90,8 @@ var N = n(744615),
     Z = n(518865),
     q = n(536572),
     z = n(652215),
-    $ = n(651365),
-    Q = n(812095),
+    Q = n(651365),
+    $ = n(812095),
     J = n(240248),
     X = n(305037),
     ee = n(669470),
@@ -221,7 +221,7 @@ function ey(e) {
         { isSocialLayerGameItem: i } = (0, ef.AO)({ sku: n }),
         r = i ? P.intl.string(v.default.qwSlCO) : P.intl.string(v.default.iZe9Wy),
         a = i
-            ? { header: t.name, headerIconSrc: M.Ay.getApplicationIconURL({ id: t.id, icon: t.icon, size: 16 }) }
+            ? { header: t.name, headerIconSrc: L.Ay.getApplicationIconURL({ id: t.id, icon: t.icon, size: 16 }) }
             : {};
     return (0, l.jsx)(eI, { ...e, description: r, ...a });
 }
@@ -253,7 +253,7 @@ function ev(e) {
 }
 function eP(e) {
     let { productLine: t, application: n, isGift: r } = e,
-        a = (0, L.o)({ application: n, productLine: t, isGift: r }),
+        a = (0, M.o)({ application: n, productLine: t, isGift: r }),
         s = i.useMemo(() => {
             let e = [];
             return (null != a && e.push(a), e.length > 0 ? e : null);
@@ -363,8 +363,8 @@ function eb(e) {
         { product: j } = (0, ef.AO)({ sku: g }),
         {
             invoiceSummaryContent: O,
-            priceText: L,
-            invoiceTotalDueValue: M,
+            priceText: M,
+            invoiceTotalDueValue: L,
         } = ((t = (function () {
             var e, t;
             let n = (0, C.t4)((e) => e.get("checkoutOrderSummary")),
@@ -421,7 +421,7 @@ function eb(e) {
             var e, t;
             return (
                 (e = r),
-                (t = { priceText: L, sku: g, application: S, giftRecipient: E }),
+                (t = { priceText: M, sku: g, application: S, giftRecipient: E }),
                 e === d.C.SLAYER_STOREFRONT_CHECKOUT
                     ? (0, l.jsx)(ey, { ...t })
                     : e === d.C.GUILD_PRODUCT_CHECKOUT
@@ -430,7 +430,7 @@ function eb(e) {
                         ? (0, l.jsx)(ev, { ...t })
                         : (0, l.jsx)(eI, { ...t })
             );
-        }, [r, g, S, E, L]),
+        }, [r, g, S, E, M]),
         U = (0, R.g)(j ?? null),
         G = i.useMemo(
             () =>
@@ -438,7 +438,7 @@ function eb(e) {
                     let { invoicePreview: n, isGift: i, promotion: r, productLine: a } = t;
                     if (e === d.C.COLLECTIBLES_CHECKOUT) {
                         let e = (function (e, t, n) {
-                            let l = e?.tenantMetadata?.collectibles?.blocks?.[$.D.CHECKOUT_OFFER_NOTICE];
+                            let l = e?.tenantMetadata?.collectibles?.blocks?.[Q.D.CHECKOUT_OFFER_NOTICE];
                             if (null == e || null == l || !(0, ee.IT)(e)) return null;
                             let i = (0, X.o)({ block: l, promotion: e, locale: n, orbsBack: t });
                             return null == i
@@ -460,7 +460,7 @@ function eb(e) {
                                             ? null
                                             : {
                                                   Icon: (0, en.s)(r?.icon),
-                                                  text: (0, Q.U)(a),
+                                                  text: (0, $.U)(a),
                                                   gradientColor: (0, Z.aJ)(i.flavor),
                                               }
                                     );
@@ -524,7 +524,7 @@ function eb(e) {
                 upperInlineNoticeContent: (0, l.jsx)(eT, { application: S }),
                 footerInlineNoticeContent: (0, l.jsx)(ex, { productLine: g.productLine, application: S, isGift: c }),
                 invoiceTotalDueLabel: P.intl.string(v.default.Zxav97),
-                invoiceTotalDueValue: M,
+                invoiceTotalDueValue: L,
             }),
         ],
     });

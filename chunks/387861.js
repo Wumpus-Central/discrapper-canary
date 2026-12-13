@@ -48,8 +48,8 @@ var i,
     X = n(827827),
     q = n(481045),
     Q = n(478566),
-    Z = n(146587),
-    J = n(290782),
+    J = n(146587),
+    Z = n(290782),
     ee = n(293686);
 function et(e) {
     let { closePopout: t } = e;
@@ -59,7 +59,7 @@ function et(e) {
         children: (0, r.jsx)(k.$, {
             variant: "primary",
             size: "sm",
-            text: Z.intl.string(Q.default.Poezn1),
+            text: J.intl.string(Q.default.Poezn1),
             onClick: () => {
                 (t(), (0, X.A)({ nextStatus: F.clD.ONLINE }));
             },
@@ -79,7 +79,7 @@ function en(e) {
                     (0, r.jsx)(B.E, {
                         variant: "body-sm/medium",
                         color: "text-strong",
-                        children: Z.intl.string((0, z.dU)(Q.default.WhdCGP, J.default["UnjCH+"])),
+                        children: J.intl.string((0, z.dU)(Q.default.WhdCGP, Z.default["UnjCH+"])),
                     }),
                     n &&
                         (0, r.jsxs)("div", {
@@ -91,8 +91,8 @@ function en(e) {
                                     color: "text-subtle",
                                     children:
                                         i === F.clD.INVISIBLE
-                                            ? Z.intl.string(Q.default.a3AofS)
-                                            : Z.intl.string(Z.t.WbGtnH),
+                                            ? J.intl.string(Q.default.a3AofS)
+                                            : J.intl.string(J.t.WbGtnH),
                                 }),
                             ],
                         }),
@@ -124,7 +124,7 @@ function er(e) {
             (0, r.jsx)(B.E, {
                 variant: "body-sm/normal",
                 color: "text-subtle",
-                children: Z.intl.string(Q.default["7cfFob"]),
+                children: J.intl.string(Q.default["7cfFob"]),
             }),
             (0, r.jsx)(W.c, { className: ee.yF }),
             (0, r.jsx)(q.qA, { onClosePopout: t }),
@@ -144,7 +144,7 @@ function ea(e) {
                         variant: "heading-xs/semibold",
                         color: "text-strong",
                         className: ee._M,
-                        children: Z.intl.string(Q.default["5YsmGI"]),
+                        children: J.intl.string(Q.default["5YsmGI"]),
                     }),
                     (0, r.jsxs)("div", {
                         className: ee.$v,
@@ -153,7 +153,7 @@ function ea(e) {
                             (0, r.jsx)(B.E, {
                                 variant: "body-xs/normal",
                                 color: "text-subtle",
-                                children: Z.intl.string(Q.default.U8MFdR),
+                                children: J.intl.string(Q.default.U8MFdR),
                             }),
                         ],
                     }),
@@ -162,7 +162,7 @@ function ea(e) {
             (0, r.jsx)(B.E, {
                 variant: "body-sm/normal",
                 color: "text-subtle",
-                children: Z.intl.string(Q.default.Yl0mh4),
+                children: J.intl.string(Q.default.Yl0mh4),
             }),
             (0, r.jsx)(et, { closePopout: t }),
         ],
@@ -177,7 +177,7 @@ function es(e) {
             (0, r.jsx)(B.E, {
                 variant: "body-sm/normal",
                 color: "text-subtle",
-                children: Z.intl.string(Q.default["7cfFob"]),
+                children: J.intl.string(Q.default["7cfFob"]),
             }),
             (0, r.jsx)(W.c, { className: ee.yF }),
             (0, r.jsx)(q.qA, { onClosePopout: t }),
@@ -202,23 +202,23 @@ function eo(e) {
                 case 0:
                     return {
                         type: "popover",
-                        title: Z.intl.string(Q.default.vxVbGP),
-                        body: [Z.intl.string(Q.default["7cfFob"])],
+                        title: J.intl.string(Q.default.vxVbGP),
+                        body: [J.intl.string(Q.default["7cfFob"])],
                         action: {
-                            text: Z.intl.string(Q.default.k4tCg2),
+                            text: J.intl.string(Q.default.k4tCg2),
                             onClick: () => {
                                 U.tz.updateSetting(!0);
                             },
                         },
-                        textLink: { text: Z.intl.string(Z.t["ZrN+DT"]), onClick: q.L7 },
+                        textLink: { text: J.intl.string(J.t["ZrN+DT"]), onClick: q.L7 },
                     };
                 case 1:
                     return {
                         type: "popover",
-                        title: Z.intl.string(Q.default.qKDqet),
-                        body: [Z.intl.string(Q.default.Yl0mh4)],
+                        title: J.intl.string(Q.default.qKDqet),
+                        body: [J.intl.string(Q.default.Yl0mh4)],
                         action: {
-                            text: Z.intl.string(Q.default.Poezn1),
+                            text: J.intl.string(Q.default.Poezn1),
                             onClick: () => {
                                 (0, X.A)({ nextStatus: F.clD.ONLINE });
                             },
@@ -227,15 +227,15 @@ function eo(e) {
                 case 2:
                     return {
                         type: "popover",
-                        title: Z.intl.string(Q.default["6cA8HZ"]),
-                        body: [Z.intl.string(Q.default["7cfFob"])],
+                        title: J.intl.string(Q.default["6cA8HZ"]),
+                        body: [J.intl.string(Q.default["7cfFob"])],
                         action: {
-                            text: Z.intl.string(Q.default.k4tCg2),
+                            text: J.intl.string(Q.default.k4tCg2),
                             onClick: () => {
                                 (U.tz.updateSetting(!0), (0, X.A)({ nextStatus: F.clD.ONLINE }));
                             },
                         },
-                        textLink: { text: Z.intl.string(Z.t["ZrN+DT"]), onClick: q.L7 },
+                        textLink: { text: J.intl.string(J.t["ZrN+DT"]), onClick: q.L7 },
                     };
                 case 3:
                     return { type: "popout", children: er };
@@ -384,11 +384,11 @@ function eP(e) {
                 }),
                     l(ed.i.USER_DISMISS));
             },
-            title: Z.intl.formatToPlainString(Z.t.ry9SJw, { gameName: i }),
-            body: Z.intl.string(Z.t.YPpOov),
+            title: J.intl.formatToPlainString(J.t.ry9SJw, { gameName: i }),
+            body: J.intl.string(J.t.YPpOov),
             actions: [
                 {
-                    text: Z.intl.string(Z.t.RVfNGU),
+                    text: J.intl.string(J.t.RVfNGU),
                     onClick: () => {
                         (x.default.track(F.HAw.GAME_COMMUNITY_UPSELL_ACCEPTED, {
                             location_stack: o,
@@ -454,8 +454,8 @@ var eH = n(769015),
     eX = n(905552),
     eq = n(95035),
     eQ = n(293432),
-    eZ = n(507756),
-    eJ = n(929921),
+    eJ = n(507756),
+    eZ = n(929921),
     e0 = n(616356),
     e1 = n(650338),
     e2 = n(753070),
@@ -592,9 +592,9 @@ function tW(e) {
 function tY(e) {
     let { gameName: t, ...n } = e;
     return (0, r.jsx)(tW, {
-        title: Z.intl.formatToPlainString(tj.default.k9KZ2L, { gameName: t }),
-        body: Z.intl.string(tj.default.gOrBCw),
-        ctaText: Z.intl.string(tj.default.sElzfG),
+        title: J.intl.formatToPlainString(tj.default.k9KZ2L, { gameName: t }),
+        body: J.intl.string(tj.default.gOrBCw),
+        ctaText: J.intl.string(tj.default.sElzfG),
         ...n,
     });
 }
@@ -604,8 +604,8 @@ var tK = n(338771),
     tX = n(208603),
     tq = n(453774),
     tQ = n(44724),
-    tZ = n(153488),
-    tJ = n(942370),
+    tJ = n(153488),
+    tZ = n(942370),
     t0 = n(758836),
     t1 = n(165610),
     t2 = n(565886),
@@ -648,7 +648,7 @@ let t5 = a.memo(function (e) {
         v = t6(p, I, A),
         P = (0, tF.H)({ location: "activity-panel" }),
         M = (0, E.bG)([tr.Ay], () => null != tr.Ay.getVoiceChannelId()),
-        U = (0, E.bG)([tZ.A], () => tZ.A.hasConsented(F.YAq.PERSONALIZATION)),
+        U = (0, E.bG)([tJ.A], () => tJ.A.hasConsented(F.YAq.PERSONALIZATION)),
         w = P && U && null != (t = _?.id) && tH.has(t),
         G = a.useCallback(() => {
             (d()(null != I, "Received null activity"),
@@ -745,7 +745,7 @@ let t5 = a.memo(function (e) {
             (0, e5.pX)(null != e ? `${t}&${t0.tD}=${e}` : t);
         }, [_?.id]),
         q = a.useRef(null),
-        [Q, J] = a.useState(!1);
+        [Q, Z] = a.useState(!1);
     (a.useEffect(
         () => () => {
             null != q.current && clearTimeout(q.current);
@@ -753,7 +753,7 @@ let t5 = a.memo(function (e) {
         [],
     ),
         a.useEffect(() => {
-            O && (J(!1), null != q.current && (clearTimeout(q.current), (q.current = null)));
+            O && (Z(!1), null != q.current && (clearTimeout(q.current), (q.current = null)));
         }, [O]));
     let ee = null == D || null == p ? null : (0, r.jsx)(t9, { applicationId: D.id }),
         et = w
@@ -783,7 +783,7 @@ let t5 = a.memo(function (e) {
                           (V(), (0, em.XJ)(y, em.OP.STREAM, !1));
                       }),
                       (n = tf.ScreenXIcon),
-                      (i = Z.intl.string(Z.t.S5anIc)))
+                      (i = J.intl.string(J.t.S5anIc)))
                     : u
                       ? M || (0, to.uF)()
                           ? ((e = !1),
@@ -793,15 +793,15 @@ let t5 = a.memo(function (e) {
                             (n = th.ScreenArrowIcon),
                             (i =
                                 null != _
-                                    ? Z.intl.formatToPlainString(Z.t.AB5gTy, { game: _.name })
+                                    ? J.intl.formatToPlainString(J.t.AB5gTy, { game: _.name })
                                     : j && null != p
-                                      ? Z.intl.formatToPlainString(Z.t.AB5gTy, { game: p.name })
-                                      : Z.intl.string(Z.t.FeUKeA)))
-                          : ((e = !0), (t = null), (n = th.ScreenArrowIcon), (i = Z.intl.string(Z.t["2JQX8q"])))
+                                      ? J.intl.formatToPlainString(J.t.AB5gTy, { game: p.name })
+                                      : J.intl.string(J.t.FeUKeA)))
+                          : ((e = !0), (t = null), (n = th.ScreenArrowIcon), (i = J.intl.string(J.t["2JQX8q"])))
                       : ((e = !0),
                         (t = null),
                         (n = th.ScreenArrowIcon),
-                        null != c && (0, e4.gV)(c.type) && (i = Z.intl.string(Z.t.uQn9B8))),
+                        null != c && (0, e4.gV)(c.type) && (i = J.intl.string(J.t.uQn9B8))),
                 (0, r.jsx)("div", {
                     className: t3.IF,
                     children: (0, r.jsx)(tb.A, { tooltipText: i, disabled: e, onClick: t, icon: n }),
@@ -812,7 +812,7 @@ let t5 = a.memo(function (e) {
             v && null == A
                 ? (0, r.jsx)(tb.A, {
                       ref: T,
-                      tooltipText: Z.intl.string(Z.t["hC/Zey"]),
+                      tooltipText: J.intl.string(J.t["hC/Zey"]),
                       onClick: G,
                       icon: tI.GroupPlusIcon,
                   })
@@ -821,7 +821,7 @@ let t5 = a.memo(function (e) {
             null == A
                 ? null
                 : (0, r.jsx)(tb.A, {
-                      tooltipText: Z.intl.string(Z.t["R/FK4A"]),
+                      tooltipText: J.intl.string(J.t["R/FK4A"]),
                       onClick: k(A.applicationId, A.location),
                       icon: tp.DoorExitIcon,
                   }),
@@ -829,7 +829,7 @@ let t5 = a.memo(function (e) {
             null == f || f.intent !== t1.sV.MAIN
                 ? null
                 : (0, r.jsx)(tb.A, {
-                      tooltipText: Z.intl.string(Z.t["R/FK4A"]),
+                      tooltipText: J.intl.string(J.t["R/FK4A"]),
                       onClick: B(f.id),
                       icon: tp.DoorExitIcon,
                   }),
@@ -839,11 +839,11 @@ let t5 = a.memo(function (e) {
                 : (0, r.jsx)(t4, {
                       runningGame: _,
                       startAuthorization: function () {
-                          N({ analyticsLocations: L }) === tJ._M.RPC &&
-                              (J(!0),
+                          N({ analyticsLocations: L }) === tZ._M.RPC &&
+                              (Z(!0),
                               null != q.current && clearTimeout(q.current),
                               (q.current = setTimeout(() => {
-                                  J(!1);
+                                  Z(!1);
                               }, 9e4)));
                       },
                       connectionApp: R,
@@ -853,15 +853,15 @@ let t5 = a.memo(function (e) {
             !C || O
                 ? null
                 : (0, r.jsx)(h.A, {
-                      title: Z.intl.string(Z.t.ULvRFd),
-                      body: Z.intl.string(Z.t["HJJDr+"]),
+                      title: J.intl.string(J.t.ULvRFd),
+                      body: J.intl.string(J.t["HJJDr+"]),
                       targetElementRef: S,
                       position: "top",
                       align: "center",
                       caretConfig: { align: "center" },
                       shouldShow: Q,
                       onRequestClose: () => {
-                          (J(!1), null != q.current && (clearTimeout(q.current), (q.current = null)));
+                          (Z(!1), null != q.current && (clearTimeout(q.current), (q.current = null)));
                       },
                   });
     return (0, r.jsxs)("div", {
@@ -892,7 +892,7 @@ function t4(e) {
                 n());
         },
         icon: t_.ExperimentalGameControllerLinkIcon,
-        tooltipText: Z.intl.string(Z.t.sbdnpw),
+        tooltipText: J.intl.string(J.t.sbdnpw),
     });
 }
 function t8(e) {
@@ -939,7 +939,7 @@ function t7(e) {
             return tB.useConfig({ location: t }).enabled;
         })({ location: "activity-panel" });
     return (0, r.jsx)(t8, {
-        tooltipText: Z.intl.formatToPlainString(tj.default.oZ4ZFn, { gameName: t }),
+        tooltipText: J.intl.formatToPlainString(tj.default.oZ4ZFn, { gameName: t }),
         coachmarkContent: A.M.GAME_SERVER_HOSTING_IN_SHOP_DETECTION_COACHMARK,
         badgeContent: A.M.GAME_SERVER_HOSTING_IN_SHOP_DETECTION_NEW_BADGE,
         marketingEnabled: i && s,
@@ -975,7 +975,7 @@ function t9(e) {
             (x.default.track(F.HAw.RTC_GAME_SHOP_BUTTON_CLICKED, { application_id: t }), s());
         }, [t, s]);
     return (0, r.jsx)(tb.A, {
-        tooltipText: Z.intl.string(Z.t.vyaWs7),
+        tooltipText: J.intl.string(J.t.vyaWs7),
         onClick: l,
         onMouseDown: i,
         icon: tm.ShopIcon,
@@ -1005,7 +1005,7 @@ function nu(e) {
                 className: nc.P_,
                 variant: "body-xs/medium",
                 color: "none",
-                children: Z.intl.string(Z.t.jfrLLb),
+                children: J.intl.string(J.t.jfrLLb),
             }),
             (0, r.jsx)(i, { className: nc.Kk, size: "xxs", color: "currentColor", "aria-hidden": !0 }),
         ],
@@ -1038,24 +1038,24 @@ function nN(e) {
     }
     let o = n
         ? {
-              title: Z.intl.string(nm.default["+ASaTr"]),
-              body: Z.intl.string(nm.default.VJdv2W),
+              title: J.intl.string(nm.default["+ASaTr"]),
+              body: J.intl.string(nm.default.VJdv2W),
               action: {
-                  text: Z.intl.string(nm.default.lAMNaO),
+                  text: J.intl.string(nm.default.lAMNaO),
                   onClick: function () {
                       (s(ed.i.TAKE_ACTION), requestAnimationFrame(() => t.current?.click()));
                   },
               },
           }
         : {
-              title: Z.intl.string(nm.default.OyFpJy),
+              title: J.intl.string(nm.default.OyFpJy),
               body: [
-                  Z.intl.format(nm.default.I0bdwM, {
+                  J.intl.format(nm.default.I0bdwM, {
                       settingsHook: (e, t) => (0, r.jsx)(nf.Anchor, { onClick: l, children: e }, t),
                   }),
               ],
               action: {
-                  text: Z.intl.string(nm.default.AshjCb),
+                  text: J.intl.string(nm.default.AshjCb),
                   variant: "secondary",
                   onClick: function () {
                       (s(ed.i.TAKE_ACTION), (0, np.p)());
@@ -1097,7 +1097,7 @@ function nw() {
         c = (0, nA.T)(),
         u = o ? ("off" === s ? nm.default.RfYFQu : "manual" === s ? nm.default.iHA2eT : null) : null,
         [_, f] = (0, eR.kn)(__OVERLAY__ || null == u ? nU : nM, { bypassAutoDismiss: !0 }),
-        h = _ === A.M.AUTOCLIPPING_EARLY_ACCESS_RTC_NUDGE_ACKNOWLEDGMENT && null != u ? Z.intl.string(u) : null;
+        h = _ === A.M.AUTOCLIPPING_EARLY_ACCESS_RTC_NUDGE_ACKNOWLEDGMENT && null != u ? J.intl.string(u) : null;
     function p() {
         return (0, r.jsx)(nr.e, { shortcut: c, className: l()(nP.oH, nP.m8), keyClassName: nP.Bj }, "shortcut");
     }
@@ -1105,7 +1105,7 @@ function nw() {
     c.length > 0 && "auto" === s
         ? (m = (0, r.jsxs)(r.Fragment, {
               children: [
-                  Z.intl.string(nm.default["6ZXEjB"]),
+                  J.intl.string(nm.default["6ZXEjB"]),
                   (0, r.jsx)("span", { className: nP.YW, "aria-hidden": !0, children: "\xb7" }),
                   p(),
               ],
@@ -1116,9 +1116,9 @@ function nw() {
               children: [
                   (0, r.jsx)("span", {
                       className: nP.zV,
-                      children: Z.intl.format(nm.default.Dd1dUI, { shortcut: c, shortcutHook: p }),
+                      children: J.intl.format(nm.default.Dd1dUI, { shortcut: c, shortcutHook: p }),
                   }),
-                  (0, r.jsx)("span", { className: nP.hl, children: Z.intl.string(nm.default.ms4ibY) }),
+                  (0, r.jsx)("span", { className: nP.hl, children: J.intl.string(nm.default.ms4ibY) }),
               ],
           }));
     let g = t ? na.ChevronSmallUpIcon : ns.ChevronSmallDownIcon;
@@ -1126,7 +1126,7 @@ function nw() {
         className: nP.ON,
         children: [
             (0, r.jsx)(nl.m, {
-                text: Z.intl.string(nm.default.Hxldbz),
+                text: J.intl.string(nm.default.Hxldbz),
                 shouldShow: !t,
                 children: (0, r.jsx)(I.D, {
                     innerRef: e,
@@ -1213,11 +1213,11 @@ function nx(e) {
                     }),
                     (0, r.jsx)("span", {
                         className: nP.us,
-                        children: Z.intl.format(nv.default["Q/RPC2"], { appName: h.appName }),
+                        children: J.intl.format(nv.default["Q/RPC2"], { appName: h.appName }),
                     }),
                     (0, r.jsx)(nd.Q, {
-                        text: Z.intl.string(nv.default.VIjH42),
-                        "aria-label": Z.intl.formatToPlainString(nv.default["Tl/1iM"], { appName: h.appName }),
+                        text: J.intl.string(nv.default.VIjH42),
+                        "aria-label": J.intl.formatToPlainString(nv.default["Tl/1iM"], { appName: h.appName }),
                         textVariant: "body-xs/medium",
                         variant: "secondary",
                         onClick: () => {
@@ -1239,7 +1239,7 @@ function nx(e) {
                   color: "text-subtle",
                   className: nP.En,
                   tag: "div",
-                  children: Z.intl.format(nm.default.ESZwQX, {
+                  children: J.intl.format(nm.default.ESZwQX, {
                       keybind: o,
                       keybindHook: () => (0, r.jsx)(nr.e, { shortcut: o, className: nP.oH, keyClassName: nP.Bj }),
                   }),
@@ -1247,7 +1247,7 @@ function nx(e) {
             : null;
         return !__OVERLAY__ && c ? (0, r.jsx)(nG, { legacyHint: e }) : e;
     }
-    return (0, r.jsx)(B.E, { variant: "body-xs/medium", color: "text-subtle", children: Z.intl.string(Z.t.W4N1ru) });
+    return (0, r.jsx)(B.E, { variant: "body-xs/medium", color: "text-subtle", children: J.intl.string(J.t.W4N1ru) });
 }
 var nk = n(450173);
 function nF(e) {
@@ -1288,7 +1288,7 @@ function nV(e) {
         ? (0, r.jsx)(I.D, {
               onClick: o,
               className: nk.Ow,
-              "aria-label": Z.intl.formatToPlainString(Z.t["8QLQB+"], { gameName: t ?? "" }),
+              "aria-label": J.intl.formatToPlainString(J.t["8QLQB+"], { gameName: t ?? "" }),
               children: c,
           })
         : c;
@@ -1313,7 +1313,7 @@ function nH(e) {
             ((t = p),
             (n = d),
             (i = c),
-            null != t ? t.name : null != n ? n.name : null != i ? i.name : Z.intl.string(Z.t["UQMV/E"]));
+            null != t ? t.name : null != n ? n.name : null != i ? i.name : J.intl.string(J.t["UQMV/E"]));
     return (
         (s = U.tz.useSetting()),
         (l = (0, E.bG)([G.A], () => G.A.getStatus())),
@@ -1393,7 +1393,7 @@ function nQ(e) {
             className: l()(nz.Gt, nz.Ps),
         });
 }
-function nZ(e) {
+function nJ(e) {
     let t,
         n,
         {
@@ -1427,9 +1427,9 @@ function nZ(e) {
         g)
     )
         return null;
-    let T = Z.intl.formatToPlainString(Z.t.hUbQT2, { gameName: p.name }),
-        S = Z.intl.string(Z.t.jynBQ5);
-    s && (S = Z.intl.string(n$.default["2cOIOr"]));
+    let T = J.intl.formatToPlainString(J.t.hUbQT2, { gameName: p.name }),
+        S = J.intl.string(J.t.jynBQ5);
+    s && (S = J.intl.string(n$.default["2cOIOr"]));
     let N = [
         {
             text: S,
@@ -1441,8 +1441,8 @@ function nZ(e) {
     return (
         s &&
             ((t = "beta"),
-            (T = Z.intl.formatToPlainString(n$.default.dPuaZE, { applicationName: p.name })),
-            (n = { text: Z.intl.string(Z.t.hvVgAZ), link: m?.migrationData?.helpCenterLink, external: !0 })),
+            (T = J.intl.formatToPlainString(n$.default.dPuaZE, { applicationName: p.name })),
+            (n = { text: J.intl.string(J.t.hvVgAZ), link: m?.migrationData?.helpCenterLink, external: !0 })),
         (0, r.jsx)(h.A, {
             size: s ? "lg" : void 0,
             graphic: {
@@ -1452,7 +1452,7 @@ function nZ(e) {
             },
             badge: t,
             title: T,
-            body: Z.intl.string(Z.t["2lfjU+"]),
+            body: J.intl.string(J.t["2lfjU+"]),
             textLink: n,
             targetElementRef: _,
             align: "right",
@@ -1464,14 +1464,14 @@ function nZ(e) {
         })
     );
 }
-function nJ(e) {
+function nZ(e) {
     let t,
         { incentivizedAccountLinkingRewarded: n, markAsDismissed: i, accountLinkUpsellTargetRef: a } = e,
-        s = Z.intl.string(Z.t.MxAlrB),
-        l = Z.intl.string(Z.t["/UTTEg"]),
+        s = J.intl.string(J.t.MxAlrB),
+        l = J.intl.string(J.t["/UTTEg"]),
         o = [
             {
-                text: Z.intl.string(Z.t.aRIFWD),
+                text: J.intl.string(J.t.aRIFWD),
                 onClick: () => {
                     (i(ed.i.TAKE_ACTION), window.open(tl.A.getArticleURL(F.MVz.IN_GAME_FEATURES), "_blank"));
                 },
@@ -1479,8 +1479,8 @@ function nJ(e) {
         ];
     return (
         n &&
-            ((s = Z.intl.string(n$.default.ublzTG)),
-            (l = Z.intl.string(n$.default.JgM2xu)),
+            ((s = J.intl.string(n$.default.ublzTG)),
+            (l = J.intl.string(n$.default.JgM2xu)),
             (t = { type: "video", src: nq.A, fallbackImageSrc: nX.A, aspectRatio: "2/1", loop: !0 })),
         (0, r.jsx)(h.A, {
             graphic: t,
@@ -1506,8 +1506,8 @@ function n0(e) {
         analyticsContext: l,
     } = e;
     return (0, r.jsx)(h.A, {
-        title: Z.intl.string(Z.t["0l2pEt"]),
-        body: Z.intl.string(Z.t["DSZUK/"]),
+        title: J.intl.string(J.t["0l2pEt"]),
+        body: J.intl.string(J.t["DSZUK/"]),
         targetElementRef: a,
         align: "right",
         shouldShow: !0,
@@ -1515,7 +1515,7 @@ function n0(e) {
         caretConfig: { align: "end" },
         actions: [
             {
-                text: Z.intl.string(Z.t.YdkBCH),
+                text: J.intl.string(J.t.YdkBCH),
                 onClick: () => {
                     (i(ed.i.TAKE_ACTION),
                         d()(null != t, "Received null activity"),
@@ -1593,7 +1593,7 @@ function n1(e) {
         })({ isEligible: g, hasAlreadyLinked: c, didStartAuthorization: u, application: s });
     switch (t) {
         case 0:
-            return (0, r.jsx)(nZ, {
+            return (0, r.jsx)(nJ, {
                 application: i,
                 connectionApp: s,
                 isEligibleForIncentivizedAccountLinking: g,
@@ -1605,7 +1605,7 @@ function n1(e) {
                 incentivizedAccountLinkingIsLoading: S,
             });
         case 1:
-            return (0, r.jsx)(nJ, {
+            return (0, r.jsx)(nZ, {
                 incentivizedAccountLinkingRewarded: N,
                 markAsDismissed: n,
                 accountLinkUpsellTargetRef: E,
@@ -1819,9 +1819,9 @@ let n4 = (0, C.A)(function (e) {
         V = null != S && S.ownerId === d && S.state !== F.XYD.ENDED,
         H = (0, E.bG)([ta.default, ti.A], () => (null != g ? (0, eg.m1)(g, ta.default, ti.A) : void 0)),
         j = (function () {
-            let { resolution: e, fps: t } = (0, E.cf)([eJ.A], () => eJ.A.getState()),
+            let { resolution: e, fps: t } = (0, E.cf)([eZ.A], () => eZ.A.getState()),
                 n = (0, E.bG)([e0.A], () => e0.A.getCurrentUserActiveStream()?.guildId),
-                i = (0, eZ.A)("useStreamQualityIndicator", n, e, t);
+                i = (0, eJ.A)("useStreamQualityIndicator", n, e, t);
             if (i !== e2.on.RESOLUTION_720 || t === e2.kn.FPS_60) return `${(0, e2.zr)(i)} ${(0, e1.Bs)(t)}`;
         })(),
         [W, Y] = a.useState(!1),
@@ -1831,16 +1831,16 @@ let n4 = (0, C.A)(function (e) {
             hasAlreadyLinked: X,
             canStartAuthorization: q,
             connectionApp: Q,
-            startAuthorization: Z,
-        } = (0, eA.RD)(P, { allowedFlows: [tJ._M.RPC, tJ._M.WEB] }),
-        [J, ee] = a.useState(null),
-        et = null != J,
+            startAuthorization: J,
+        } = (0, eA.RD)(P, { allowedFlows: [tZ._M.RPC, tZ._M.WEB] }),
+        [Z, ee] = a.useState(null),
+        et = null != Z,
         en = a.useCallback(
             function () {
                 for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                return (ee(P?.id ?? null), Z(...t));
+                return (ee(P?.id ?? null), J(...t));
             },
-            [P?.id, Z],
+            [P?.id, J],
         ),
         ei = (0, O.Ay)(P?.id);
     a.useEffect(() => {
@@ -1914,7 +1914,7 @@ let n4 = (0, C.A)(function (e) {
             application: P,
             activity: B,
             embeddedActivity: R,
-            connectingGameId: J,
+            connectingGameId: Z,
             setConnectingGameId: ee,
             canStartAuthorization: q,
             hasAlreadyLinked: X,

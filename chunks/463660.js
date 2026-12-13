@@ -14,11 +14,11 @@ var r = n(73153),
     f = n(392739),
     g = n(573083),
     E = n(855859),
-    m = n(869018);
-let T = new Map();
+    T = n(869018);
+let m = new Map();
 function S(e, t) {
-    let n = T.get(e);
-    null != n && (T.delete(e), clearTimeout(n.timeout), n.resolve(t));
+    let n = m.get(e);
+    null != n && (m.delete(e), clearTimeout(n.timeout), n.resolve(t));
 }
 n.d(
     t,
@@ -179,7 +179,7 @@ n.d(
                   new Promise((n) => {
                       let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
                           l = setTimeout(() => S(e, null), 45e3);
-                      T.set(e, { nonce: r, resolve: n, timeout: l });
+                      m.set(e, { nonce: r, resolve: n, timeout: l });
                       try {
                           t.sendCaptureCover(r);
                       } catch {
@@ -190,12 +190,12 @@ n.d(
         uk: {
             cover_capture(e, t) {
                 let { projectId: n } = t;
-                T.get(n)?.nonce === e.nonce && S(n, e.ok ? (e.screenshot_id ?? null) : null);
+                m.get(n)?.nonce === e.nonce && S(n, e.ok ? (e.screenshot_id ?? null) : null);
             },
             preview_app_published(e, t) {
                 let { projectId: n } = t,
                     r = c.Ay.getProject(n)?.preview_application_id;
-                null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, m.V)(n, { known: !0 }));
+                null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, T.V)(n, { known: !0 }));
             },
             preview_ready(e, t) {
                 let { projectId: n } = t;

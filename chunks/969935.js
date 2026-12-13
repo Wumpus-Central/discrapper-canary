@@ -586,7 +586,7 @@ class Q {
         return new Q(e);
     }
 }
-class Z {
+class J {
     shopBlocks;
     categories;
     constructor(e) {
@@ -596,10 +596,10 @@ class Z {
             (this.categories = e.categories.map((e) => C.A.fromServer(e))));
     }
     static fromServer(e) {
-        return new Z(e);
+        return new J(e);
     }
 }
-var J = n(100057),
+var Z = n(100057),
     ee = n(181774);
 function et(e) {
     return null != e ? new Date(e) : null;
@@ -663,9 +663,9 @@ async function el(e, t, n) {
     let i = (0, ee.ao)(e),
         r = c.Ay.get("shop_show_debug_overlay");
     (e?.logPerf &&
-        (0, J.z)({
+        (0, Z.z)({
             sessionId: n?.sessionId,
-            checkpoint: J.t.CATEGORIES_FETCH_STARTED,
+            checkpoint: Z.t.CATEGORIES_FETCH_STARTED,
             tab: n?.tab,
             unpublishedCategoriesShown: e?.includeUnpublished,
             cacheDisabled: e?.noCache,
@@ -674,9 +674,9 @@ async function el(e, t, n) {
     try {
         let a = await l.Bo.get({ url: x.Rsh.COLLECTIBLES_CATEGORIES_V2, query: i, rejectWithError: !0 });
         (e?.logPerf &&
-            (0, J.z)({
+            (0, Z.z)({
                 sessionId: n?.sessionId,
-                checkpoint: J.t.CATEGORIES_FETCH_COMPLETED,
+                checkpoint: Z.t.CATEGORIES_FETCH_COMPLETED,
                 tab: n?.tab,
                 unpublishedCategoriesShown: e?.includeUnpublished,
                 cacheDisabled: e?.noCache,
@@ -840,9 +840,9 @@ async function em(e, t, n) {
     o.h.dispatch({ type: "COLLECTIBLES_SHOP_HOME_FETCH", tab: e, options: t ?? {} });
     let i = (0, ee.ao)(t, e);
     t?.logPerf &&
-        (0, J.z)({
+        (0, Z.z)({
             sessionId: n?.sessionId,
-            checkpoint: J.t.SHOP_HOME_FETCH_STARTED,
+            checkpoint: Z.t.SHOP_HOME_FETCH_STARTED,
             tab: n?.tab,
             unpublishedCategoriesShown: t?.includeUnpublished,
             cacheDisabled: t?.noCache,
@@ -850,14 +850,14 @@ async function em(e, t, n) {
     try {
         let r = await l.Bo.get({ url: x.Rsh.COLLECTIBLES_SHOP, query: i, rejectWithError: !0 });
         (t?.logPerf &&
-            (0, J.z)({
+            (0, Z.z)({
                 sessionId: n?.sessionId,
-                checkpoint: J.t.SHOP_HOME_FETCH_COMPLETED,
+                checkpoint: Z.t.SHOP_HOME_FETCH_COMPLETED,
                 tab: n?.tab,
                 unpublishedCategoriesShown: t?.includeUnpublished,
                 cacheDisabled: t?.noCache,
             }),
-            o.h.dispatch({ type: "COLLECTIBLES_SHOP_HOME_FETCH_SUCCESS", tab: e, shopHome: Z.fromServer(r.body) }));
+            o.h.dispatch({ type: "COLLECTIBLES_SHOP_HOME_FETCH_SUCCESS", tab: e, shopHome: J.fromServer(r.body) }));
     } catch (n) {
         let t = new d.LG(n);
         ((0, u.o)(t), o.h.dispatch({ type: "COLLECTIBLES_SHOP_HOME_FETCH_FAILURE", tab: e, error: t }));

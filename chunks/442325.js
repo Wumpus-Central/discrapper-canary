@@ -120,8 +120,8 @@ function Q(e) {
     if (0 === p.length) return W(e);
     let t = p.find((e) => e.id === m);
     if (null == t || (0, E.Pp)(t, e)) return !1;
-    let n = Z(t, e);
-    if (null != n) return J(n);
+    let n = J(t, e);
+    if (null != n) return Z(n);
     if ((F(), t.pinned)) {
         let t = p.find((t) => (0, E.Pp)(t, e));
         if (null != t) {
@@ -138,7 +138,7 @@ function Q(e) {
     }
     B(e);
 }
-function Z(e, t) {
+function J(e, t) {
     if ("POP" !== (0, l.JK)().action || (0, E.Pp)(e, t)) return null;
     for (let n of [-1, 1]) {
         let i = e.entries[e.index + n];
@@ -146,7 +146,7 @@ function Z(e, t) {
     }
     return null;
 }
-function J(e) {
+function Z(e) {
     let t = p.find((e) => e.id === m);
     if (!R || null == t) return !1;
     let n = t.index + e,
@@ -419,8 +419,8 @@ let ec = new ed(r.h, {
         let { key: t, scrollTop: n } = e;
         return (D.delete(t), D.set(t, n), D.size > 200 && D.delete(D.keys().next().value), !1);
     },
-    CHANNEL_TABS_BACK: w(() => J(-1)),
-    CHANNEL_TABS_FORWARD: w(() => J(1)),
+    CHANNEL_TABS_BACK: w(() => Z(-1)),
+    CHANNEL_TABS_FORWARD: w(() => Z(1)),
     CHANNEL_TABS_NAVIGATE_ROUTE: w(function (e) {
         var t;
         let n,
@@ -431,8 +431,8 @@ let ec = new ed(r.h, {
         let l = { kind: "route", routePath: r, routeLabel: a },
             o = p.find((e) => e.id === m);
         if (null == o || "route" !== o.kind) return Q(l);
-        let d = Z(o, l);
-        if (null != d) return J(d);
+        let d = J(o, l);
+        if (null != d) return Z(d);
         if (
             !(
                 s ||

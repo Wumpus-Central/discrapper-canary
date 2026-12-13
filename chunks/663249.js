@@ -48,8 +48,8 @@ var i,
     X = n(855511),
     q = n(146587),
     Q = n(432166),
-    Z = n(487887),
-    J = n(652215),
+    J = n(487887),
+    Z = n(652215),
     ee = n(408313),
     et =
         (((i = {}).ACTIVITY_FEED = "ActivityFeed"),
@@ -71,10 +71,10 @@ function er(e) {
             let { activity: t } = e,
                 n = null;
             return (
-                (0, K.A)(t) && (n = J.fg2.SPOTIFY),
+                (0, K.A)(t) && (n = Z.fg2.SPOTIFY),
                 null != t.platform &&
                     [c.y.PLAYSTATION_4, c.y.PLAYSTATION_5].includes(t.platform) &&
-                    (n = J.fg2.PLAYSTATION),
+                    (n = Z.fg2.PLAYSTATION),
                 n
             );
         })({ activity: t });
@@ -122,7 +122,7 @@ class es extends a.PureComponent {
         switch (l.type) {
             case u.$.STREAMING:
                 t = q.intl.formatToPlainString(q.t.Dzgz4u, {
-                    platform: [J.fg2.TWITCH, J.fg2.YOUTUBE].includes(o.toLowerCase()) ? o : O.A.get(J.fg2.TWITCH).name,
+                    platform: [Z.fg2.TWITCH, Z.fg2.YOUTUBE].includes(o.toLowerCase()) ? o : O.A.get(Z.fg2.TWITCH).name,
                 });
                 break;
             case u.$.LISTENING:
@@ -171,7 +171,7 @@ class es extends a.PureComponent {
         }
         return (
             null != i &&
-                (t = (0, _.Lt)(l?.flags ?? 0, J.jUm.EMBEDDED)
+                (t = (0, _.Lt)(l?.flags ?? 0, Z.jUm.EMBEDDED)
                     ? l.type === u.$.WATCHING
                         ? q.intl.formatToPlainString(q.t["M/L8ot"], { guildName: i.name })
                         : q.intl.formatToPlainString(q.t["4chKQu"], { guildName: i.name })
@@ -197,7 +197,7 @@ class es extends a.PureComponent {
             className: ee.assets,
             children: (0, r.jsx)("img", {
                 alt: "",
-                src: O.A.get(J.fg2.XBOX).icon.customPNG,
+                src: O.A.get(Z.fg2.XBOX).icon.customPNG,
                 className: l()(this.getTypeClass("assetsLargeImage", "Xbox")),
             }),
         });
@@ -214,11 +214,11 @@ class es extends a.PureComponent {
                 null != a.large_image
                     ? (0, r.jsx)("img", {
                           alt: a.large_text ?? "",
-                          src: (0, V.uD)(s, a.large_image, t ?? [Z.iu.LARGE, Z.iu.LARGE]),
+                          src: (0, V.uD)(s, a.large_image, t ?? [J.iu.LARGE, J.iu.LARGE]),
                           className: l()(
                               this.getTypeClass(
                                   "assetsLargeImage",
-                                  this.isStreamerOnTypeActivityFeed() ? J.fg2.TWITCH : "",
+                                  this.isStreamerOnTypeActivityFeed() ? Z.fg2.TWITCH : "",
                               ),
                               {
                                   [this.getTypeClass("assetsLargeMask") ?? ""]: null != a.small_image,
@@ -233,10 +233,10 @@ class es extends a.PureComponent {
             if (null == t) return null;
             d = (0, r.jsx)(L.Ay, {
                 mask: L.Ay.Masks.SQUIRCLE,
-                width: Z.iu.SMALL,
-                height: Z.iu.SMALL,
+                width: J.iu.SMALL,
+                height: J.iu.SMALL,
                 children: (0, r.jsx)("img", {
-                    src: H.Ay.getGuildIconURL({ id: t.guildId, icon: a.small_image, size: Z.iu.SMALL }) ?? void 0,
+                    src: H.Ay.getGuildIconURL({ id: t.guildId, icon: a.small_image, size: J.iu.SMALL }) ?? void 0,
                     className: ee.assetsLargeImageVoiceChannel,
                     alt: "",
                 }),
@@ -270,7 +270,7 @@ class es extends a.PureComponent {
                 position: "top",
                 children: (0, r.jsx)("img", {
                     alt: a.small_text ?? "",
-                    src: (0, V.uD)(s, a.small_image, [Z.iu.SMALL, Z.iu.SMALL]),
+                    src: (0, V.uD)(s, a.small_image, [J.iu.SMALL, J.iu.SMALL]),
                     className: this.getTypeClass("assetsSmallImage", null == d ? "WithoutLargeImage" : void 0),
                 }),
             })),
@@ -429,7 +429,7 @@ class es extends a.PureComponent {
             l = q.intl.format(q.t.vOLBEy, { album: o, albumHook: t });
         }
         return (null != l && "" !== l && e.type !== u.$.CUSTOM_STATUS) || (0, G.Cy)(e)
-            ? (a?.size == null && [Z.I4].includes(e.application_id ?? "")
+            ? (a?.size == null && [J.I4].includes(e.application_id ?? "")
                   ? (n = q.intl.formatToPlainString(q.t["u//9By"], { count: "0", max: t?.getMaxParticipants() ?? 0 }))
                   : (0, G.Cy)(e) && a?.size != null
                     ? (n = q.intl.formatToPlainString(q.t["JC/3xw"], {

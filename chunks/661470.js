@@ -9,8 +9,8 @@ var n = r(477900),
     c = r(789645),
     u = r(5377),
     m = r(73153),
-    h = r(258576),
-    f = r(146587),
+    f = r(258576),
+    h = r(146587),
     g = r(319313),
     v = r(767059);
 function x(e) {
@@ -32,7 +32,7 @@ function x(e) {
                                 tag: "span",
                                 variant: "body-md/semibold",
                                 color: "text-brand",
-                                children: f.intl.string(h.default.uk6jhJ),
+                                children: h.intl.string(f.default.uk6jhJ),
                             }),
                             (0, n.jsx)(o.E, {
                                 tag: "span",
@@ -59,7 +59,7 @@ function p(e) {
             variant: "icon-only",
             size: "sm",
             icon: c.XSmallIcon,
-            text: f.intl.string(h.default.TQod19),
+            text: h.intl.string(f.default.TQod19),
             onClick: () => {
                 m.h.dispatch({ type: "CONJURE_PATCH_NOTE_DISMISS", noteId: t });
             },

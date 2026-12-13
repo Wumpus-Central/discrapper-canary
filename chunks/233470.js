@@ -186,21 +186,21 @@ let $ = new i.A(3e4, 3e5),
     X = new Set(),
     q = new Set(),
     Q = new Set(),
-    Z = !1,
-    J = null;
+    J = !1,
+    Z = null;
 function ee(e) {
     return q.has(e) && null == P.Ay.getProject(e);
 }
 function et(e) {
-    return X.has(e) && J !== e;
+    return X.has(e) && Z !== e;
 }
 function en(e) {
     for (let t of ((null != z && Y(z)) || ((z = W()), X.clear(), q.clear(), Q.clear(), $.cancel()), e))
-        (X.has(t) && !q.has(t) && J !== t && null == P.Ay.getProject(t) && X.delete(t), X.has(t) || Q.add(t));
-    Z ||
+        (X.has(t) && !q.has(t) && Z !== t && null == P.Ay.getProject(t) && X.delete(t), X.has(t) || Q.add(t));
+    J ||
         $.pending ||
         (async function e() {
-            Z = !0;
+            J = !0;
             let t = [];
             for (let e of Q)
                 (Q.delete(e),
@@ -210,25 +210,25 @@ function en(e) {
                             (await (async function (e) {
                                 let t,
                                     n = W();
-                                J = e;
+                                Z = e;
                                 try {
                                     (await eo(e, void 0, n), (t = 200));
                                 } catch (e) {
                                     t = (0, N.$k)(e);
                                 }
                                 return (
-                                    (J = null),
+                                    (Z = null),
                                     200 !== t &&
                                         !!Y(n) &&
                                         (403 === t || 404 === t ? (q.add(e), K(e), !1) : (X.delete(e), !0))
                                 );
                             })(e)) &&
                             t.push(e)));
-            ((Z = !1), 0 === t.length)
+            ((J = !1), 0 === t.length)
                 ? $.succeed()
                 : $.fail(() => {
                       for (let e of t) Q.add(e);
-                      Z || e();
+                      J || e();
                   });
         })();
 }

@@ -19,33 +19,33 @@ let C = {
         locked: r.A.unsafe_rawColors.PRIMARY_400.css,
         unlocked: r.A.unsafe_rawColors.GREEN_330.css,
     };
-function _(e) {
+function E(e) {
     let { achievementId: t, unlocked: n, size: r = l._3.SIZE_40 } = e,
-        _ = (0, c.Ay)(),
-        E = (0, u.vM)(t);
-    if (null == E) return null;
-    let p = (0, l.Kj)(r),
-        { name: g, rarity: T } = E,
+        E = (0, c.Ay)(),
+        _ = (0, u.vM)(t);
+    if (null == _) return null;
+    let g = (0, l.Kj)(r),
+        { name: p, rarity: T } = _,
         { color: m } = (0, u.ag)(T),
-        N = (0, s.M)(_) ? C : A,
-        f = (p.size - p.offset - 2 * p.stroke) * 0.8,
-        I = p.size - p.stroke,
-        S = { width: 0.4 * f, height: 0.4 * f },
-        O = { width: S.width + 1, height: S.height + 1, right: p.stroke + 1, bottom: p.stroke + 1, padding: 0 };
+        f = (0, s.M)(E) ? C : A,
+        N = (g.size - g.offset - 2 * g.stroke) * 0.8,
+        I = g.size - g.stroke,
+        S = { width: 0.4 * N, height: 0.4 * N },
+        O = { width: S.width + 1, height: S.height + 1, right: g.stroke + 1, bottom: g.stroke + 1, padding: 0 };
     return (0, i.jsxs)("div", {
         className: h.kL,
-        style: { width: I, height: I, padding: p.stroke },
-        "aria-label": `${g() ?? ""}`,
+        style: { width: I, height: I, padding: g.stroke },
+        "aria-label": `${p() ?? ""}`,
         children: [
             (0, i.jsx)("div", {
                 className: h.r5,
-                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? m : N.trophy, width: f, height: f }),
+                children: (0, i.jsx)(a.TrophyIcon, { size: "custom", color: n ? m : f.trophy, width: N, height: N }),
             }),
             !n &&
                 (0, i.jsx)("div", {
                     className: h.dq,
                     style: O,
-                    children: (0, i.jsx)(o.LockIcon, { size: "custom", color: N.locked, ...S }),
+                    children: (0, i.jsx)(o.LockIcon, { size: "custom", color: f.locked, ...S }),
                 }),
             n &&
                 T === u.md.LEGENDARY &&
@@ -53,4 +53,4 @@ function _(e) {
         ],
     });
 }
-((_.Sizes = l._3), n.d(t, {}, { A: _ }));
+((E.Sizes = l._3), n.d(t, {}, { A: E }));

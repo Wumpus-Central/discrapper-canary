@@ -40,7 +40,7 @@ function O() {
         a = (0, P.dA)(r?.endDate, t);
     return null == n || null == e || 0 === e.length
         ? null
-        : (0, i.jsx)(L, {
+        : (0, i.jsx)(M, {
               rewardImageUrl: l,
               countdownText: a,
               header: (0, x.uJ)(n.header) ? j.intl.string(j.t.OEtqpm) : n.header,
@@ -49,7 +49,7 @@ function O() {
                   : n.desktopBody,
           });
 }
-function L(e) {
+function M(e) {
     let { rewardImageUrl: t, countdownText: n, header: l, body: r } = e;
     return (0, i.jsx)("div", {
         className: R.KE,
@@ -66,7 +66,7 @@ function L(e) {
         }),
     });
 }
-var M = n(887257),
+var L = n(887257),
     k = n(423814),
     w = n(77528),
     D = n(35587),
@@ -120,8 +120,8 @@ let Z = new B.A("PremiumGroupPrice.tsx"),
             ],
         });
     };
-var $ = n(795269),
-    Q = n(926239),
+var Q = n(795269),
+    $ = n(926239),
     J = n(824069),
     X = n(222719),
     ee = n(174788),
@@ -165,7 +165,7 @@ function er(e) {
         x = (0, i.jsxs)(ei, {
             footer: t,
             children: [
-                A && (0, i.jsx)($.R, { text: y, className: ee.pill }),
+                A && (0, i.jsx)(Q.R, { text: y, className: ee.pill }),
                 (0, i.jsx)(d.D, {
                     variant: "nitro-md",
                     color: v ? "text-strong" : "text-overlay-light",
@@ -185,7 +185,7 @@ function er(e) {
                     headerClassName: ee.priceHeader,
                 }),
                 (0, i.jsx)("hr", { className: ee.divider }),
-                (0, i.jsx)(Q.nH, { enablePremiumBrandRefresh: !0, isApplicationHome: u, showEclairUploadLimit: !r }),
+                (0, i.jsx)($.nH, { enablePremiumBrandRefresh: !0, isApplicationHome: u, showEclairUploadLimit: !r }),
             ],
         }),
         _ = s()(ee.card, ee.tier0, l, { [ee.pillMargin]: !u && A });
@@ -227,7 +227,7 @@ function es(e) {
                           }),
                       ],
                   }),
-                  (0, i.jsx)($.R, { text: j.intl.formatToPlainString(j.t.v5WSns, { percent: t.discount.amount }) }),
+                  (0, i.jsx)(Q.R, { text: j.intl.formatToPlainString(j.t.v5WSns, { percent: t.discount.amount }) }),
               ],
           });
 }
@@ -235,7 +235,7 @@ function eo(e) {
     let {
             ctaButton: t,
             showYearlyPrice: n,
-            featureSet: l = Q.Nz.DEFAULT,
+            featureSet: l = $.Nz.DEFAULT,
             className: r,
             isGift: a = !1,
             isModal: u = !1,
@@ -254,13 +254,13 @@ function eo(e) {
         b = P?.hasActiveTrial ? x?.premiumType : null,
         N = P?.planIdFromItems === W.gD.PREMIUM_YEAR_TIER_2,
         R = (0, k.O)(),
-        L = (0, S.k5)(),
-        { showsActiveDiscount: F } = (0, M.k)(),
-        B = null != T || null != b ? W.Vk.PREMIUM_TRIAL : null != R || L ? W.Vk.PREMIUM_DISCOUNT : null,
+        M = (0, S.k5)(),
+        { showsActiveDiscount: F } = (0, L.k)(),
+        B = null != T || null != b ? W.Vk.PREMIUM_TRIAL : null != R || M ? W.Vk.PREMIUM_DISCOUNT : null,
         H = (0, c.q)((0, h.Ay)()),
         V = !a && null != R && (0, U.hm)(R),
         Y = !a && F && N && B === W.Vk.PREMIUM_DISCOUNT,
-        K = (0, G.rm)(L, b, a ? null : R, _, T),
+        K = (0, G.rm)(M, b, a ? null : R, _, T),
         Z = (0, D.Sq)() && !a && null == B,
         q = null != t || E ? (0, i.jsxs)(i.Fragment, { children: [t, E && (0, i.jsx)(O, {})] }) : null,
         z = u && !a,
@@ -294,7 +294,7 @@ function eo(e) {
                     }, {}),
                 A &&
                     !V &&
-                    (0, i.jsx)($.R, {
+                    (0, i.jsx)(Q.R, {
                         text:
                             K ??
                             (Z
@@ -323,7 +323,7 @@ function eo(e) {
                 V
                     ? (0, i.jsx)(es, { discountOffer: R, priceOptions: m, isGift: a, narrowLayout: v })
                     : (0, i.jsx)("hr", { className: ee.divider }),
-                (0, i.jsx)(Q.ZP, {
+                (0, i.jsx)($.ZP, {
                     featureSet: l,
                     isModal: u,
                     isGift: a,
@@ -353,11 +353,11 @@ function eu(e) {
                             className: ee.cardTitle,
                             children: j.intl.string(V.default.eSKiXk),
                         }),
-                        (0, i.jsx)($.R, { text: j.intl.string(j.t.oW0eUd), className: ee.betaPill }),
+                        (0, i.jsx)(Q.R, { text: j.intl.string(j.t.oW0eUd), className: ee.betaPill }),
                     ],
                 }),
                 (0, i.jsx)(z, { priceOptions: r }),
-                (0, i.jsx)(Q.Lg, { isApplicationHome: l }),
+                (0, i.jsx)($.Lg, { isApplicationHome: l }),
             ],
         });
     return (0, i.jsx)("div", { className: s()(ee.card, ee.borderGradient, t), children: o });

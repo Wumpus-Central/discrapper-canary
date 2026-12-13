@@ -96,7 +96,7 @@ function Q(e, t) {
             null != (0, A.hL)(i, e) && (B.set(i.attachmentId, [...(B.get(i.attachmentId) ?? []), e]), (n = !0));
     return n;
 }
-function Z(e) {
+function J(e) {
     if (!E.A.getConfig({ location: "trackClipMessage" }).enableDistributedClips) return !1;
     let t = e.attachments?.filter((e) => (0, i.Lt)(e.flags ?? 0, f.sbO.IS_CLIP)) ?? [];
     if (0 === t.length || V.has(e.id)) return !1;
@@ -120,7 +120,7 @@ function Z(e) {
         (s = Q(n, H.get(e.id) ?? []) || s) || a
     );
 }
-class J extends r.Ay.DeviceSettingsStore {
+class Z extends r.Ay.DeviceSettingsStore {
     static displayName = "ClipsStore";
     static persistKey = "ClipsStore";
     static migrations = [
@@ -365,7 +365,7 @@ class J extends r.Ay.DeviceSettingsStore {
         return B.get(e) ?? j;
     }
 }
-let ee = new J(a.h, {
+let ee = new Z(a.h, {
         CLIPS_SETTINGS_UPDATE: function (e) {
             let { settings: t } = e,
                 n =
@@ -599,11 +599,11 @@ let ee = new J(a.h, {
             x = t;
         },
         MESSAGE_CREATE: function (e) {
-            return Z(e.message);
+            return J(e.message);
         },
         LOAD_MESSAGES_SUCCESS: function (e) {
             let t = !1;
-            for (let n of e.messages) t = Z(n) || t;
+            for (let n of e.messages) t = J(n) || t;
             return t;
         },
         LOGOUT: function () {

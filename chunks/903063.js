@@ -171,11 +171,11 @@ function Q() {
     let e = _.default.getToken();
     (j !== e && ((j = e), s.w.remove(P), (F = { state: "loaded", session: null }), W(), (k = 0)), z());
 }
-function Z() {
+function J() {
     let e = A.A.getState();
     B !== e && ((B = e), z());
 }
-function J(e) {
+function Z(e) {
     let { focused: t } = e;
     V !== t && ((V = t), z());
 }
@@ -193,9 +193,9 @@ function en() {
 }
 function ei() {
     (I.A.addBreadcrumb({ message: "Initializing SessionHeartbeatScheduler" }),
-        A.A.addChangeListener(Z),
+        A.A.addChangeListener(J),
         _.default.addChangeListener(Q),
-        l.h.subscribe("WINDOW_FOCUS", J),
+        l.h.subscribe("WINDOW_FOCUS", Z),
         l.h.subscribe("APP_STATE_UPDATE", et),
         l.h.subscribe("CONNECTION_OPEN", q),
         (0, N.JK)().listen(ee),

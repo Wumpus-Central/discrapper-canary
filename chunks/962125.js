@@ -230,16 +230,16 @@ let u = r.memo((e) => {
             return { visibleItems: i, listOffset: n };
         }, [k, B, F, V, a, u, _, A, E, D, K, N, f, x, P]),
         Q = r.useMemo(() => ({ top: q, right: a?.[1] ?? 0, bottom: a?.[2] ?? 0, left: a?.[3] ?? 0 }), [q, a]),
-        Z = r.useMemo(() => ({ height: W }), [W]),
-        J = O ? l.zC : l.Ch;
-    return (0, i.jsxs)(J, {
+        J = r.useMemo(() => ({ height: W }), [W]),
+        Z = O ? l.zC : l.Ch;
+    return (0, i.jsxs)(Z, {
         fade: R,
         className: s()(d.XG, C),
         ref: U,
         onScroll: z,
         children: [
             (0, i.jsx)("div", { role: L, className: d.Dw, style: Q, children: X }),
-            (0, i.jsx)("div", { className: d.W7, style: Z }),
+            (0, i.jsx)("div", { className: d.W7, style: J }),
         ],
     });
 });

@@ -1142,8 +1142,8 @@ class Q extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let Z = new Q();
-var J = n(414525),
+let J = new Q();
+var Z = n(414525),
     ee =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.FIRST = 1)] = "FIRST"),
@@ -1161,7 +1161,7 @@ class et extends l.G {
             { no: 7, name: "themed_asset_field", kind: "message", T: () => u.i },
             { no: 8, name: "help_article_field", kind: "message", T: () => A.O },
             { no: 9, name: "cta_field", kind: "message", T: () => p.$J },
-            { no: 10, name: "gradient_field", kind: "message", T: () => J.H },
+            { no: 10, name: "gradient_field", kind: "message", T: () => Z.H },
             {
                 no: 11,
                 name: "select_field",
@@ -1184,9 +1184,9 @@ class et extends l.G {
                 ],
             },
             { no: 13, name: "list_field", kind: "message", repeat: 1, T: () => er },
-            { no: 14, name: "tab_gradient_colors_field", kind: "message", T: () => Z },
+            { no: 14, name: "tab_gradient_colors_field", kind: "message", T: () => J },
             { no: 15, name: "shown_when_checkbox_field", kind: "scalar", T: 8 },
-            { no: 16, name: "shown_when_field", kind: "message", T: () => Z },
+            { no: 16, name: "shown_when_field", kind: "message", T: () => J },
         ]);
     }
     create(e) {
@@ -1240,7 +1240,7 @@ class et extends l.G {
                     a.ctaField = p.$J.internalBinaryRead(e, e.uint32(), n, a.ctaField);
                     break;
                 case 10:
-                    a.gradientField = J.H.internalBinaryRead(e, e.uint32(), n, a.gradientField);
+                    a.gradientField = Z.H.internalBinaryRead(e, e.uint32(), n, a.gradientField);
                     break;
                 case 11:
                     a.selectField = e.int32();
@@ -1254,13 +1254,13 @@ class et extends l.G {
                     a.listField.push(er.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 14:
-                    a.tabGradientColorsField = Z.internalBinaryRead(e, e.uint32(), n, a.tabGradientColorsField);
+                    a.tabGradientColorsField = J.internalBinaryRead(e, e.uint32(), n, a.tabGradientColorsField);
                     break;
                 case 15:
                     a.shownWhenCheckboxField = e.bool();
                     break;
                 case 16:
-                    a.shownWhenField = Z.internalBinaryRead(e, e.uint32(), n, a.shownWhenField);
+                    a.shownWhenField = J.internalBinaryRead(e, e.uint32(), n, a.shownWhenField);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1288,7 +1288,7 @@ class et extends l.G {
                 A.O.internalBinaryWrite(e.helpArticleField, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
             e.ctaField && p.$J.internalBinaryWrite(e.ctaField, t.tag(9, r.O0.LengthDelimited).fork(), n).join(),
             e.gradientField &&
-                J.H.internalBinaryWrite(e.gradientField, t.tag(10, r.O0.LengthDelimited).fork(), n).join(),
+                Z.H.internalBinaryWrite(e.gradientField, t.tag(10, r.O0.LengthDelimited).fork(), n).join(),
             0 !== e.selectField && t.tag(11, r.O0.Varint).int32(e.selectField),
             e.multiSelectField.length)
         ) {
@@ -1299,10 +1299,10 @@ class et extends l.G {
         for (let i = 0; i < e.listField.length; i++)
             er.internalBinaryWrite(e.listField[i], t.tag(13, r.O0.LengthDelimited).fork(), n).join();
         (e.tabGradientColorsField &&
-            Z.internalBinaryWrite(e.tabGradientColorsField, t.tag(14, r.O0.LengthDelimited).fork(), n).join(),
+            J.internalBinaryWrite(e.tabGradientColorsField, t.tag(14, r.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.shownWhenCheckboxField && t.tag(15, r.O0.Varint).bool(e.shownWhenCheckboxField),
             e.shownWhenField &&
-                Z.internalBinaryWrite(e.shownWhenField, t.tag(16, r.O0.LengthDelimited).fork(), n).join());
+                J.internalBinaryWrite(e.shownWhenField, t.tag(16, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1900,7 +1900,7 @@ class eO extends l.G {
             { no: 1, name: "box_animation_url", kind: "scalar", T: 9 },
             { no: 2, name: "trinket_animation_url", kind: "scalar", T: 9 },
             { no: 3, name: "trinket_glow_animation_url", kind: "scalar", T: 9 },
-            { no: 4, name: "gradient", kind: "message", T: () => J.H },
+            { no: 4, name: "gradient", kind: "message", T: () => Z.H },
             { no: 5, name: "trinket_rive_animation_url", kind: "scalar", T: 9 },
         ]);
     }
@@ -1933,7 +1933,7 @@ class eO extends l.G {
                     a.trinketGlowAnimationUrl = e.string();
                     break;
                 case 4:
-                    a.gradient = J.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
+                    a.gradient = Z.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
                     break;
                 case 5:
                     a.trinketRiveAnimationUrl = e.string();
@@ -1952,7 +1952,7 @@ class eO extends l.G {
         ("" !== e.boxAnimationUrl && t.tag(1, r.O0.LengthDelimited).string(e.boxAnimationUrl),
             "" !== e.trinketAnimationUrl && t.tag(2, r.O0.LengthDelimited).string(e.trinketAnimationUrl),
             "" !== e.trinketGlowAnimationUrl && t.tag(3, r.O0.LengthDelimited).string(e.trinketGlowAnimationUrl),
-            e.gradient && J.H.internalBinaryWrite(e.gradient, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+            e.gradient && Z.H.internalBinaryWrite(e.gradient, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.trinketRiveAnimationUrl && t.tag(5, r.O0.LengthDelimited).string(e.trinketRiveAnimationUrl));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
@@ -2059,7 +2059,7 @@ class eP extends l.G {
             { no: 5, name: "badge_label_localized", kind: "message", T: () => c.X },
             { no: 6, name: "acknowledged_badge_label_localized", kind: "message", T: () => c.X },
             { no: 7, name: "background_image", kind: "message", T: () => u.i },
-            { no: 8, name: "hover_gradient_colors", kind: "message", T: () => Z },
+            { no: 8, name: "hover_gradient_colors", kind: "message", T: () => J },
         ]);
     }
     create(e) {
@@ -2103,7 +2103,7 @@ class eP extends l.G {
                     a.backgroundImage = u.i.internalBinaryRead(e, e.uint32(), n, a.backgroundImage);
                     break;
                 case 8:
-                    a.hoverGradientColors = Z.internalBinaryRead(e, e.uint32(), n, a.hoverGradientColors);
+                    a.hoverGradientColors = J.internalBinaryRead(e, e.uint32(), n, a.hoverGradientColors);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -2131,7 +2131,7 @@ class eP extends l.G {
             e.backgroundImage &&
                 u.i.internalBinaryWrite(e.backgroundImage, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.hoverGradientColors &&
-                Z.internalBinaryWrite(e.hoverGradientColors, t.tag(8, r.O0.LengthDelimited).fork(), n).join());
+                J.internalBinaryWrite(e.hoverGradientColors, t.tag(8, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }

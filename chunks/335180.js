@@ -347,7 +347,7 @@ function Q() {
         children: [(0, i.jsx)(x, { icon: f.BoostGemIcon, title: "Powerups" }), (0, i.jsx)(j, { cardCount: 6 })],
     });
 }
-function Z() {
+function J() {
     return (0, i.jsxs)("div", {
         className: O.MY,
         role: "status",
@@ -358,7 +358,7 @@ function Z() {
         ],
     });
 }
-function J() {
+function Z() {
     return (0, i.jsxs)("div", {
         className: O.MY,
         role: "status",
@@ -592,7 +592,7 @@ n.d(
             return (0, i.jsx)(Q, {});
         },
         Ub: function () {
-            return (0, i.jsx)(J, {});
+            return (0, i.jsx)(Z, {});
         },
         Zm: function () {
             return (0, i.jsx)(ee, {});
@@ -613,7 +613,7 @@ n.d(
             return (0, i.jsx)(ei, {});
         },
         n: function () {
-            return (0, i.jsx)(Z, {});
+            return (0, i.jsx)(J, {});
         },
         rt: function () {
             return (0, i.jsx)(V, {});

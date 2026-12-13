@@ -97,12 +97,12 @@ function O() {
               children: [(0, l.jsx)(E.N, {}), (0, l.jsx)(N, {}), (0, l.jsx)(j, {})],
           });
 }
-function L() {
+function M() {
     return (0, l.jsxs)(l.Fragment, {
         children: [(0, l.jsx)(v.UY, { children: (0, l.jsx)(P.f, {}) }), (0, l.jsx)(O, {})],
     });
 }
-var M = n(202475),
+var L = n(202475),
     k = n(883645);
 function w(e) {
     let {
@@ -128,7 +128,7 @@ function w(e) {
         I = (0, k.s2)();
     a()(null != I, "Step should be set");
     let y = i.useRef(null),
-        { paymentSources: A } = (0, M.j)(),
+        { paymentSources: A } = (0, L.j)(),
         v = (0, c.W)(A, C),
         P = (0, s.iB)({ paymentSourceId: C, location: "CheckoutBaseReviewStep" }),
         _ = (0, x.t4)((e) =>
@@ -153,6 +153,6 @@ function w(e) {
             postPurchaseStep: o.pn.CONFIRM,
         });
     return (0, l.jsxs)(l.Fragment, {
-        children: [(0, l.jsx)(u.dZ, { children: S ? (0, l.jsx)(L, {}) : N }), (0, l.jsx)(u.UX, { children: j })],
+        children: [(0, l.jsx)(u.dZ, { children: S ? (0, l.jsx)(M, {}) : N }), (0, l.jsx)(u.UX, { children: j })],
     });
 }

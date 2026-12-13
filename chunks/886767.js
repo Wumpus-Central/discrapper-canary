@@ -69,7 +69,7 @@ function R(e) {
             resolveInternalState: T,
             renderCustomPaymentSourceSelectorContent: R,
         } = e,
-        { setPaymentSourceId: O, paymentSourceId: L } = (function (e) {
+        { setPaymentSourceId: O, paymentSourceId: M } = (function (e) {
             let { setPaymentSourceId: t, paymentSourceId: n } = (function () {
                     let {
                             paymentSourceId: e,
@@ -101,7 +101,7 @@ function R(e) {
                 );
             return { setPaymentSourceId: l, paymentSourceId: r };
         })({ setPaymentSourceId: t, paymentSourceId: n }),
-        [M, k] = i.useState(!1),
+        [L, k] = i.useState(!1),
         {
             giftCardsEnabled: w,
             giftCardCheckboxProps: D,
@@ -215,11 +215,11 @@ function R(e) {
                 isSplitPaymentMode: T,
             };
         })({
-            paymentSourceId: L,
+            paymentSourceId: M,
             setPaymentSourceId: O,
             location: f,
             subscriptionPaymentSourceId: I,
-            pendingGiftCardWalletSelection: M,
+            pendingGiftCardWalletSelection: L,
             setPendingGiftCardWalletSelection: k,
         }),
         {
@@ -237,15 +237,15 @@ function R(e) {
         })),
         {
             shouldExpressCheckoutBeVisible: z,
-            isExpressCheckoutEnabledForPaymentSelect: $,
-            shouldDisablePaymentSelect: Q,
+            isExpressCheckoutEnabledForPaymentSelect: Q,
+            shouldDisablePaymentSelect: $,
             isLoading: J,
         } = K,
         { dropdownCurrencies: X, displayCurrency: ee } = (0, P.Jn)(),
         et = i.useCallback(() => {
             (k(!0), q());
         }, [q]),
-        en = i.useMemo(() => Z || Q || (h ?? !1), [Z, Q, h]),
+        en = i.useMemo(() => Z || $ || (h ?? !1), [Z, $, h]),
         { giftCardCheckboxProps: el, disabled: ei } = i.useMemo(
             () =>
                 null != T
@@ -303,7 +303,7 @@ function R(e) {
             (0, l.jsxs)(a.D, {
                 label: c,
                 children: [
-                    $ &&
+                    Q &&
                         (0, l.jsx)(m.Zr, {
                             stripeExpressCheckoutComponent: (0, l.jsx)(m.E1, {
                                 className: N.KV,

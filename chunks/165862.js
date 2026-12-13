@@ -340,8 +340,8 @@ function Q(e) {
         })
     );
 }
-var Z = n(962125);
-function J(e) {
+var J = n(962125);
+function Z(e) {
     let { parentItem: t, isFocused: n, menuSubmenuProps: i, rows: s, rowHeight: l, onScroll: o, listClassName: d } = e,
         c = a.useRef(null),
         u = a.useRef(null),
@@ -370,7 +370,7 @@ function J(e) {
                         className: b.submenu,
                         ...A,
                         ref: c,
-                        children: (0, r.jsx)(Z.A, {
+                        children: (0, r.jsx)(J.A, {
                             ref: u,
                             className: d,
                             listPadding: [6, 0, 6, 8],
@@ -1167,7 +1167,7 @@ function eA(e) {
                                             ? null != l
                                                 ? c.push(
                                                       (0, r.jsx)(
-                                                          J,
+                                                          Z,
                                                           {
                                                               ...o.props,
                                                               parentItem: h,

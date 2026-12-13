@@ -21,15 +21,15 @@ function A(e) {
             return -1;
     }
 }
-let _ = new Map([
+let E = new Map([
     [r.KP.FRIENDS_AND_ALL_GUILDS, C.ACTIVITY_STATUS_OFF],
     [r.KP.FRIENDS_AND_SMALL_GUILDS, C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS],
     [r.KP.FRIENDS_ONLY, C.ACTIVITY_STATUS_ON],
 ]);
-function E(e) {
-    return _.get(e) ?? C.ACTIVITY_STATUS_OFF;
+function _(e) {
+    return E.get(e) ?? C.ACTIVITY_STATUS_OFF;
 }
-function p(e, t) {
+function g(e, t) {
     if (e === t) return null;
     let n = A(e),
         i = A(t);
@@ -96,7 +96,7 @@ n.d(
                 toastContent: u.intl.string(e ? u.t.AdpgML : u.t["Q7E+QF"]),
             };
         },
-        g8: p,
+        g8: g,
         gF: function (e, t) {
             let n = (0, d.Kk)(),
                 i = new Set(t);
@@ -109,10 +109,10 @@ n.d(
             }
         },
         gS: function (e, t) {
-            let n = E(t),
+            let n = _(t),
                 i = s._Z.getSetting();
-            if (i === n || A(E(e)) > A(n) != A(i) > A(n)) return null;
-            let l = p(i, n);
+            if (i === n || A(_(e)) > A(n) != A(i) > A(n)) return null;
+            let l = g(i, n);
             if (null == l) return null;
             let a = (function (e) {
                 switch (e) {

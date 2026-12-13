@@ -29,7 +29,7 @@ var l = n(477900),
     j = n(129230),
     R = n(652215),
     O = n(574892);
-function L(e) {
+function M(e) {
     let {
             planId: t,
             subscriptionPlan: n,
@@ -119,7 +119,7 @@ function L(e) {
               children: m,
           });
 }
-var M = n(35587),
+var L = n(35587),
     k = n(387278),
     w = n(290782),
     D = n(268431);
@@ -189,14 +189,14 @@ function B(e) {
         })),
         { giftRecipient: q } = (0, C.Pv)(),
         z = Z && (0, S.Ik)(q),
-        { discountOffer: $, discountAmountOff: Q, applicablePlan: J } = V,
+        { discountOffer: Q, discountAmountOff: $, applicablePlan: J } = V,
         X = (0, c.bG)([g.A], () => g.A.get(u));
     o()(null != X, "Missing subscriptionPlan");
     let ee = (0, I.m6)(X.id),
         et = z && ee === x.PremiumTypes.TIER_2,
         en = (0, v.k)({ location: `PremiumSwitchPlanSelectOption${et ? "" : "-DISABLED"}` }),
         el = z && (!et || !en || b),
-        ei = (0, M.Sq)(),
+        ei = (0, L.Sq)(),
         er = (0, I.L_)({ planId: u, isGift: Z, priceOptions: N, subscriptionPlan: X }),
         ea = (0, I.y8)(u, !1, Z, N),
         es = null != er && !R,
@@ -246,8 +246,8 @@ function B(e) {
     let eh = R
             ? T.intl.format(T.t.hXcaLT, {
                   price:
-                      O && null != Q && em
-                          ? (0, y.$g)(ea.amount - Q, ea.currency)
+                      O && null != $ && em
+                          ? (0, y.$g)(ea.amount - $, ea.currency)
                           : k
                             ? (0, y.$g)(0, ea.currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
                             : (0, y.$g)(ea.amount, ea.currency),
@@ -357,8 +357,8 @@ function B(e) {
                                 price: ea,
                                 isEligibleForDiscount: O,
                                 isEligibleForTrial: k,
-                                discountAmountOff: Q,
-                                discountOffer: $,
+                                discountAmountOff: $,
+                                discountOffer: Q,
                                 isDiscountApplicableToPlan: em,
                                 savingsPercent: er,
                             }),
@@ -367,7 +367,7 @@ function B(e) {
             ],
         });
     return ec
-        ? (0, l.jsx)(L, {
+        ? (0, l.jsx)(M, {
               planId: u,
               subscriptionPlan: X,
               planLabel: eu,

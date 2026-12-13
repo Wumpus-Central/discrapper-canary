@@ -52,8 +52,8 @@ function B(e) {
         X = B?.applicationId ?? n?.application_id,
         q = null != B || (0, m.A)(n),
         Q = (0, r.bG)([M.default], () => M.default.getCurrentUser()),
-        Z = V.id === Q?.id,
-        J = (function (e) {
+        J = V.id === Q?.id,
+        Z = (function (e) {
             let { channelId: t, userId: n, activity: i } = e,
                 r = E.A.getChannel(t);
             return (
@@ -67,7 +67,7 @@ function B(e) {
         en = (0, r.bG)([d.Ay], () =>
             Array.from(d.Ay.getSelfEmbeddedActivities().values()).some((e) => {
                 let { applicationId: t, location: i } = e;
-                return (t === n?.application_id || t === B?.applicationId) && (0, u.H)(i) === J;
+                return (t === n?.application_id || t === B?.applicationId) && (0, u.H)(i) === Z;
             }),
         ),
         ei = (0, r.bG)(
@@ -76,8 +76,8 @@ function B(e) {
         ),
         er = (0, N.h)(X),
         ea = (0, O.VS)(er),
-        es = (0, h.vG)({ userId: V.id, activity: n, channelId: J, application: er }),
-        el = (0, r.bG)([E.A], () => E.A.getChannel(J), [J]),
+        es = (0, h.vG)({ userId: V.id, activity: n, channelId: Z, application: er }),
+        el = (0, r.bG)([E.A], () => E.A.getChannel(Z), [Z]),
         eo = (0, T.vL)(el),
         ed = (0, r.bG)([E.A, y.A, R.A, D.A, v.Ay, A.A, b.A, L.A, P.A, d.Ay], () =>
             null != B
@@ -88,7 +88,7 @@ function B(e) {
                       user: V,
                       activity: n,
                       application: er,
-                      channelId: J,
+                      channelId: Z,
                       currentUser: Q,
                       isContentGated: eo,
                       isEmbedded: q,
@@ -116,7 +116,7 @@ function B(e) {
     let e_ = !w.isPlatformEmbedded;
     if (!((0, I.A)(n, x.jUm.JOIN) || q) || null == X) return null;
     let eE = (!q && ed === f.o.JOINED) || (q && ec),
-        eA = !Z || q,
+        eA = !J || q,
         ef = eA && !eE && (e_ || et) && !$ && !en;
     eE
         ? (t = F.intl.string(F.t.TYSymS))
@@ -152,7 +152,7 @@ function B(e) {
                     if (
                         (e = await (0, c.A)({
                             applicationId: X,
-                            activityChannelId: J,
+                            activityChannelId: Z,
                             locationObject: eu.location,
                             analyticsLocations: K,
                         }))

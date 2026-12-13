@@ -60,11 +60,11 @@ let Q = r.lazy(async () => ({
             await Promise.all([n.e(503634), n.e(761764), n.e(60800), n.e(218126), n.e(467696)]).then(n.bind(n, 881267))
         ).PlaygroundEmbed,
     })),
-    Z = r.lazy(async () => ({
+    J = r.lazy(async () => ({
         default: (await Promise.all([n.e(378100), n.e(561065), n.e(886456), n.e(278078)]).then(n.bind(n, 909261)))
             .DevToolsLinkEmbed,
     })),
-    J = RegExp("^" + K.st.source, K.st.flags);
+    Z = RegExp("^" + K.st.source, K.st.flags);
 var ee = n(454908),
     et = n(654255);
 function en(e) {
@@ -267,7 +267,7 @@ function eE(e) {
         ...e_,
         link: (0, er.A)(e),
         devLink: {
-            match: (e, t) => (t.allowLinks && t.allowDevLinks ? J.exec(e) : null),
+            match: (e, t) => (t.allowLinks && t.allowDevLinks ? Z.exec(e) : null),
             parse: (e, t) => ({ target: e, type: "devLink" }),
             react: (e, t, n) => {
                 let a = e.target[0];
@@ -305,7 +305,7 @@ function eE(e) {
                                 {
                                     children: (0, i.jsxs)(r.Suspense, {
                                         fallback: null,
-                                        children: [(0, i.jsx)("span", { children: a }), (0, i.jsx)(Z, { url: a })],
+                                        children: [(0, i.jsx)("span", { children: a }), (0, i.jsx)(J, { url: a })],
                                     }),
                                 },
                                 n.key,

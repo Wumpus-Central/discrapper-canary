@@ -9,12 +9,12 @@
     a5: () => eq,
     Qh: () => eg,
     oH: () => eU,
-    Cv: () => eJ,
+    Cv: () => eZ,
     Hv: () => eO,
     Yl: () => eR,
     LS: () => eC,
     Vn: () => ev,
-    zW: () => eZ,
+    zW: () => eJ,
     Wj: () => ek,
     do: () => eL,
     In: () => eH,
@@ -129,8 +129,8 @@ var K = n(971649),
     X = n(977416),
     q = n(639214),
     Q = n(576761),
-    Z = n(574112),
-    J = n(417404),
+    J = n(574112),
+    Z = n(417404),
     ee = n(792620),
     et = n(814793),
     en = n(753386),
@@ -259,11 +259,11 @@ function e_(e, t) {
 function eE(e, t) {
     switch (t) {
         case ei.BQ.VIRTUAL_CURRENCY:
-            return (0, J.ks)(e.config);
+            return (0, Z.ks)(e.config);
         case ei.BQ.COLLECTIBLE:
-            return (0, J.tU)(e.config);
+            return (0, Z.tU)(e.config);
         case ei.BQ.IN_GAME:
-            return (0, J.HG)(e.config) || (0, J.r7)(e.config);
+            return (0, Z.HG)(e.config) || (0, Z.r7)(e.config);
         default:
             return !1;
     }
@@ -452,8 +452,8 @@ function eT() {
 }
 function eS(e, t) {
     let n = eC(e),
-        i = (0, J.ks)(e.config),
-        r = (0, J.KK)(e.config),
+        i = (0, Z.ks)(e.config),
+        r = (0, Z.KK)(e.config),
         a = t !== Q.MA.INELIGIBLE;
     return !n && i && r && a;
 }
@@ -462,7 +462,7 @@ function eN(e, t) {
         [k.A],
         () => {
             let n = t ?? k.A.getQuest(e)?.config;
-            return null != n ? (0, J.b)(n) : null;
+            return null != n ? (0, Z.b)(n) : null;
         },
         [e, t],
     );
@@ -494,7 +494,7 @@ function eL(e) {
     return s.useCallback(() => {
         t.id === ei.Fw
             ? window.open(M.A.getArticleURL(er.MVz.VIRTUAL_CURRENCY_LEARN_MORE))
-            : (0, Z.pu)(t, { content: n, position: i, ctaContent: r, impressionId: l(), sourceQuestContent: a });
+            : (0, J.pu)(t, { content: n, position: i, ctaContent: r, impressionId: l(), sourceQuestContent: a });
     }, [t, n, i, r, l, a]);
 }
 function eb(e) {
@@ -661,7 +661,7 @@ function eW(e) {
 }
 function eY(e, t) {
     let [n, i] = eW(e.id),
-        r = s.useMemo(() => (0, Z.UR)(e), [e]),
+        r = s.useMemo(() => (0, J.UR)(e), [e]),
         a = r.includes(ei.fO.DESKTOP),
         l = r.includes(ei.fO.CONSOLE),
         o = eb(e),
@@ -729,7 +729,7 @@ function eK(e) {
         l = _.o.DESKTOP.has(n.taskType) && n.percentComplete > 0,
         o = 0 === n.percentComplete,
         d = a && !s && !r && null == t && (l || (o && i === F.X0.DESKTOP)),
-        c = (0, U.HZ)() && d && !(0, Z.W1)(e),
+        c = (0, U.HZ)() && d && !(0, J.W1)(e),
         u = (0, U.cX)() && n.taskType === _.n.STREAM_ON_DESKTOP && d,
         E = [];
     return (u && E.push(es.intl.string(es.t.MFGxFM)), c && E.push(es.intl.string(es.t.BV6xDm)), E);
@@ -795,11 +795,11 @@ function eq(e, t) {
 }
 function eQ(e) {
     let t = (0, p.bG)([b.default], () => b.default.getCurrentUser()),
-        n = (0, J.mq)(e, t),
-        i = (0, J.k5)(e),
-        r = (0, J.$5)(e),
-        a = (0, J.Y7)(e),
-        s = (0, J.JX)(e),
+        n = (0, Z.mq)(e, t),
+        i = (0, Z.k5)(e),
+        r = (0, Z.$5)(e),
+        a = (0, Z.Y7)(e),
+        s = (0, Z.JX)(e),
         l = (0, w.TW)(t, ea.PremiumTypes.TIER_2);
     if (null == i) return es.intl.formatToPlainString(es.t.l9uXL8, { decorationName: n });
     let o = es.intl.formatToPlainString(es.t.o97tNn, { rewardName: n }),
@@ -816,15 +816,15 @@ function eQ(e) {
               : u
         : es.intl.formatToPlainString(es.t.tTlItm, { duration: i, decorationName: n });
 }
-function eZ(e) {
+function eJ(e) {
     let t = (0, ee.TP)(e);
     return { launchInGameActivity: (0, g.A)({ applicationId: t }) };
 }
-function eJ() {
+function eZ() {
     return (0, p.yK)([k.A], () => [...k.A.quests.values()]).some((e) => e.preview);
 }
 function e0() {
-    return eJ();
+    return eZ();
 }
 function e1(e) {
     let t = e?.userStatus != null && (0, z.gO)(e.userStatus, F.uF.ACTIVITY_PANEL),

@@ -324,10 +324,10 @@ function Q(e) {
     }
     i?.status === 404 && (U.set(t, 0), M.set(t, G), w.set(t, x));
 }
-function Z(e) {
+function J(e) {
     B = !0;
 }
-function J(e) {
+function Z(e) {
     ((B = !1),
         null != e.guild_id
             ? (function (e) {
@@ -441,8 +441,8 @@ class ec extends f.A {
             USER_PROFILE_FETCH_START: q,
             USER_PROFILE_FETCH_FAILURE: Q,
             USER_PROFILE_FETCH_SUCCESS: z,
-            USER_PROFILE_UPDATE_START: Z,
-            USER_PROFILE_UPDATE_SUCCESS: J,
+            USER_PROFILE_UPDATE_START: J,
+            USER_PROFILE_UPDATE_SUCCESS: Z,
             USER_PROFILE_UPDATE_FAILURE: ee,
             WIDGET_PENDING_SAVE_SUCCESS: et,
             PROFILE_READ_STATE_ACK: en,

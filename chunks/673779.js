@@ -251,13 +251,13 @@ let Q = (0, B.mj)({
             4: { processPriority: q.E6.NORMAL, threadPriorityConfiguration: 3 },
         },
     }),
-    Z = (0, B.mj)({
+    J = (0, B.mj)({
         name: "2026-06-server-ladder",
         kind: "user",
         defaultConfig: { bitrate: 9e6, enabled: !1 },
         variations: { 1: { bitrate: 35e5, enabled: !0 } },
     }),
-    J = (0, B.mj)({
+    Z = (0, B.mj)({
         name: "2026-09-single-cpu-copy",
         kind: "user",
         defaultConfig: { enabled: !1 },
@@ -958,8 +958,8 @@ var eF = n(446685),
     eX = n(209489),
     eq = n(723702),
     eQ = n(927578),
-    eZ = n(856383),
-    eJ = n(998218),
+    eJ = n(856383),
+    eZ = n(998218),
     e0 = n(77729),
     e1 = n(435558),
     e2 = n.n(e1);
@@ -3082,11 +3082,11 @@ let tW = [
     tX = ["audioReceiverDelayMs", "audioReceiverPacketCount"],
     tq = ["transportDelayMs", "transportPacketCount"],
     tQ = ["opSilence", "opNormal", "opMerge", "opExpand", "opAccelerate", "opPreemptiveExpand", "opCNG"];
-function tZ(e) {
+function tJ(e) {
     return Object.fromEntries(e.map((e) => [e, 0]));
 }
-function tJ(e) {
-    return { baseline: tZ(e), lastRaw: tZ(e) };
+function tZ(e) {
+    return { baseline: tJ(e), lastRaw: tJ(e) };
 }
 function t0(e) {
     return Object.fromEntries(e.map((e) => [e, { baseline: 0, lastRaw: 0 }]));
@@ -3095,7 +3095,7 @@ function t1(e) {
     return { baseline: e.lastRaw, lastRaw: e.lastRaw };
 }
 function t2(e, t, n, i) {
-    (t.some((e) => i[e] < n.lastRaw[e]) && (n.baseline = tZ(e)), (n.lastRaw = i));
+    (t.some((e) => i[e] < n.lastRaw[e]) && (n.baseline = tJ(e)), (n.lastRaw = i));
     let r = {};
     for (let t of e) r[t] = i[t] - n.baseline[t];
     return r;
@@ -3165,7 +3165,7 @@ class t7 extends N.A {
             (this.periodicInboundStats = {}),
             (this.inputDeviceStats = {}),
             (this.outputDeviceStats = {}),
-            (this.outboundBaseline = tJ(tW)),
+            (this.outboundBaseline = tZ(tW)),
             (this.outboundLatencyBaseline = t0(tz)),
             (this.transportBaseline = t0(["decryptionFailures", "routingFailures", ...tq])),
             (this.inboundBaselines = {}),
@@ -3571,7 +3571,7 @@ class t7 extends N.A {
                 e2().forEach(e, (e) => {
                     if ("audio" === e.type) {
                         let n = this.inboundStats[t],
-                            i = (this.inboundBaselines[t] ??= tJ(tK)),
+                            i = (this.inboundBaselines[t] ??= tZ(tK)),
                             r = (this.inboundLatencyBaselines[t] ??= t0(tX)),
                             a = i.lastRaw,
                             s = {
@@ -3811,7 +3811,7 @@ class nu extends N.A {
             (this.context = r),
             this.recordEvent({ c: 0 }),
             (this._fetchAsyncResourcesPromise = eC.Ay.fetchAsyncResources().catch((e) => {
-                eZ.A.captureException(e);
+                eJ.A.captureException(e);
             })),
             (this.userId = e),
             (this.sessionId = t),
@@ -3963,7 +3963,7 @@ class nu extends N.A {
         if ((this.recordEvent({ c: 6, e: null != e }), null == e)) ((this._endpoint = null), (this.hostname = null));
         else {
             e = `${ni}//${e}`;
-            let { hostname: t, port: n } = eJ.A.toURLSafe(e) ?? {},
+            let { hostname: t, port: n } = eZ.A.toURLSafe(e) ?? {},
                 i = null != n ? parseInt(n) : 0 / 0;
             (null != t && (80 === i || 443 === i) && (e = `${ni}//${t}`),
                 (this._endpoint = e + "/"),
@@ -4918,7 +4918,7 @@ class nu extends N.A {
                 ...this.getExtraConnectionOptions(),
             });
         ((this._mediaEngineConnectDuration = (0, O.tB)() - c),
-            (0, eq.HZ)() && !nt.PF && eZ.A.captureMessage("Browser does not support Unified Plan"),
+            (0, eq.HZ)() && !nt.PF && eJ.A.captureMessage("Browser does not support Unified Plan"),
             u.setUseElectronVideo(l.supports(q.O5.ELECTRON_VIDEO)),
             this.configureMediaConnection(u));
         let _ = null != this.guildId ? eV.A.getGuild(this.guildId) : null,
@@ -4934,7 +4934,7 @@ class nu extends N.A {
                     if (e?.maxBitrate != null) return e.maxBitrate;
                 }
                 if (E && !A && r && !a) {
-                    let { bitrate: e } = Z.getConfig({ location: "RTCConnection" });
+                    let { bitrate: e } = J.getConfig({ location: "RTCConnection" });
                     return e;
                 }
                 return "AV1" === i && ((0 === t && n < 10) || (r && a))
@@ -4947,7 +4947,7 @@ class nu extends N.A {
             u.setFakeGoLiveEncodePixelCount(e?.maxResolution === ne.on.RESOLUTION_1080 ? 921600 : null);
         }
         if (eC.Ay.supports(q.O5.IMAGE_QUALITY_MEASUREMENT)) {
-            let { enabled: e } = J.getConfig({ location: "RTCConnection" }),
+            let { enabled: e } = Z.getConfig({ location: "RTCConnection" }),
                 t = "imageQualityWebrtcPsnrDb:5000,imageQualityVmaf_v061:5000,hwdec";
             (e && (t += ",singleCpuCopy"),
                 u.setVideoQualityMeasurement(t),
@@ -5684,7 +5684,7 @@ class nu extends N.A {
                           try {
                               this._connection?.executeSecureFramesTransition(0);
                           } catch (e) {
-                              ((n = !0), eZ.A.captureException(e));
+                              ((n = !0), eJ.A.captureException(e));
                           }
                           (this._storeSecureFrameTransitionData(0, {
                               initReceivedTime: t,
@@ -5816,7 +5816,7 @@ class nu extends N.A {
                 this._updateDaveKeyHolders(this._daveKeyHolderRoster.executeAnswered(e, t, i));
             });
         } catch (e) {
-            ((r = !0), eZ.A.captureException(e));
+            ((r = !0), eJ.A.captureException(e));
         }
         (null == n && this._updateDaveKeyHolders(this._daveKeyHolderRoster.executeAnswered(e, "ignored", i)),
             (this._secureFramesLastExecutedTransitionId = e),

@@ -1,28 +1,28 @@
-var l = a(308528),
-    n = a(378570),
-    r = a(734057);
-a.d(
-    t,
+var t = n(308528),
+    a = n(378570),
+    r = n(734057);
+n.d(
+    i,
     {},
     {
-        A: async function (e, t, a) {
+        A: async function (e, i, n) {
             if (e.length > 1) {
-                let a,
-                    l =
-                        ((a = new Set(e)),
+                let n,
+                    t =
+                        ((n = new Set(e)),
                         r.A.getSortedPrivateChannels().find(
                             (e) =>
-                                e.isGroupDM() && e.recipients.length === a.size && e.recipients.every((e) => a.has(e)),
+                                e.isGroupDM() && e.recipients.length === n.size && e.recipients.every((e) => n.has(e)),
                         )?.id);
-                if (null != l) {
-                    (t(), (0, n.iN)(l, { navigationReplace: !0 }));
+                if (null != t) {
+                    (i(), (0, a.iN)(t, { navigationReplace: !0 }));
                     return;
                 }
             }
             try {
-                await l.A.openPrivateChannel({ recipientIds: e, onBeforeTransition: t });
+                await t.A.openPrivateChannel({ recipientIds: e, onBeforeTransition: i });
             } catch {
-                a();
+                n();
             }
         },
     },

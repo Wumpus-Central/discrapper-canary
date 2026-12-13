@@ -15,15 +15,15 @@ var l = n(477900),
     f = n(241440),
     E = n(355610),
     _ = n(982291),
-    A = n(615456),
-    g = n(331611),
-    S = n(169797),
-    y = n(260273),
+    g = n(615456),
+    A = n(331611),
+    y = n(169797),
+    S = n(260273),
     T = n(652215);
 n(322076);
 var N = n(682901),
-    I = n(146587);
-let k = {
+    k = n(146587);
+let I = {
         [p.C.ORB_CHECKOUT]: { allowGiftCustomization: !1, excludePaymentAuthSteps: !0, predicateStepType: "unified" },
         [p.C.COLLECTIBLES_CHECKOUT]: { allowGiftCustomization: !0, predicateStepType: "one_time_payment" },
         [p.C.SLAYER_STOREFRONT_CHECKOUT]: { allowGiftCustomization: !0, predicateStepType: "one_time_payment" },
@@ -37,7 +37,7 @@ let k = {
         [p.C.GAME_SERVER_SUBSCRIPTION_CHECKOUT]: { allowGiftCustomization: !1, predicateStepType: "subscription" },
         [p.C.PAST_DUE_MAGIC_LINK_CHECKOUT]: { allowGiftCustomization: !1 },
     },
-    O = (0, i.lazy)(() =>
+    x = (0, i.lazy)(() =>
         Promise.all([n.e(339384), n.e(154791), n.e(725246), n.e(476375), n.e(208430)])
             .then(n.bind(n, 427325))
             .then((e) => {
@@ -45,8 +45,8 @@ let k = {
                 return { default: t };
             }),
     );
-function x(e) {
-    return (0, l.jsx)(O, { ...e });
+function O(e) {
+    return (0, l.jsx)(x, { ...e });
 }
 n.d(
     t,
@@ -65,7 +65,7 @@ n.d(
                     throw Error(`Checkout flow ${e} is not implemented`);
                 ((this.checkoutFlowConfiguration = t),
                     (this.tenantCheckoutFlowConfig = t.TENANT_CHECKOUT_FLOW_CONFIG),
-                    (this.internalCheckoutFlowControls = k[e]),
+                    (this.internalCheckoutFlowControls = I[e]),
                     (this.override_analytic_params =
                         this.tenantCheckoutFlowConfig.TENANT_PROVIDER_CONFIGS.overrideAnalyticParams));
             }
@@ -86,13 +86,13 @@ n.d(
                 return null != e
                     ? { key: null, renderStep: e.renderStep, options: e.options }
                     : "one_time_payment" === t
-                      ? A.kO
+                      ? g.kO
                       : "subscription" === t
-                        ? A.r3
+                        ? g.r3
                         : {
                               key: null,
                               renderStep: (e) =>
-                                  (0, l.jsx)(g.e, { paymentModalStepProps: e, defaultStep: s.pn.REVIEW }),
+                                  (0, l.jsx)(A.e, { paymentModalStepProps: e, defaultStep: s.pn.REVIEW }),
                           };
             }
             getAddPaymentStepConfig(e) {
@@ -121,7 +121,7 @@ n.d(
                         renderStep: (e) => (0, l.jsx)(i, { ...e }),
                         options: {
                             modalSizeGetter: () => "xl",
-                            useBreadcrumbLabel: () => I.intl.string(I.t["W685+b"]),
+                            useBreadcrumbLabel: () => k.intl.string(k.t["W685+b"]),
                         },
                     };
             }
@@ -130,7 +130,7 @@ n.d(
                 return {
                     key: s.pn.REVIEW,
                     renderStep: (t) => (0, l.jsx)(e, { ...t }),
-                    options: { useBreadcrumbLabel: () => I.intl.string(I.t.QBnNHq) },
+                    options: { useBreadcrumbLabel: () => k.intl.string(k.t.QBnNHq) },
                 };
             }
             createDefinedStepConfigsArray(e) {
@@ -149,7 +149,7 @@ n.d(
                         ...(null != r ? [r] : []),
                         ...l,
                         a,
-                        ...(i ? [] : A.PL),
+                        ...(i ? [] : g.PL),
                         u,
                     ]);
                 return (null != n && c.push({ key: s.pn.CONFIRM, renderStep: n.renderStep, options: n.options }), c);
@@ -212,29 +212,29 @@ n.d(
                             applicationId: p,
                             activeSubscription: m,
                         },
-                        sharedCheckoutParams: E = y.iz,
-                        unifiedCheckoutProviderProps: { analyticsLocations: _, analyticsSourceLocation: A },
-                        forwardedPaymentModalProps: { analyticsObject: g, ...T } = {},
+                        sharedCheckoutParams: E = S.iz,
+                        unifiedCheckoutProviderProps: { analyticsLocations: _, analyticsSourceLocation: g },
+                        forwardedPaymentModalProps: { analyticsObject: A, ...T } = {},
                         tenantParams: N,
                     } = e,
-                    I = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "modal",
-                    k = arguments.length > 2 ? arguments[2] : void 0,
-                    O = arguments.length > 3 ? arguments[3] : void 0,
-                    v = { current: O ?? (0, o.A)() },
+                    k = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "modal",
+                    I = arguments.length > 2 ? arguments[2] : void 0,
+                    x = arguments.length > 3 ? arguments[3] : void 0,
+                    v = { current: x ?? (0, o.A)() },
                     w = { current: null },
-                    { modalKey: j } = k,
+                    { modalKey: j } = I,
                     P = this.generateRenderHeader(),
                     F = p ?? this.getApplicationId(d),
-                    R = !!(null != t && t.isGift),
-                    b = !1,
-                    M = {
+                    b = !!(null != t && t.isGift),
+                    M = !1,
+                    R = {
                         ...T,
                         checkoutFlow: this.checkoutFlow,
                         checkoutFlowConfiguration: this.checkoutFlowConfiguration,
                         tenantCheckoutFlowConfig: this.tenantCheckoutFlowConfig,
-                        stepConfigs: this.generateCheckoutStepConfigs({ isGift: R }),
+                        stepConfigs: this.generateCheckoutStepConfigs({ isGift: b }),
                         onComplete: (e) => {
-                            (null != s && s(e), (b = !0));
+                            (null != s && s(e), (M = !0));
                         },
                         onClose: c,
                         renderHeader: P,
@@ -249,11 +249,11 @@ n.d(
                         sharedCheckoutParams: E,
                         applicationId: F,
                         analyticsLocations: _,
-                        analyticsObject: g,
-                        analyticsSourceLocation: A,
+                        analyticsObject: A,
+                        analyticsSourceLocation: g,
                         giftContextProps: t,
                     };
-                if ("modal" === I)
+                if ("modal" === k)
                     return (0, r.mM)(
                         async () => {
                             let { UnifiedCheckoutInstance: e } = await Promise.all([
@@ -263,18 +263,18 @@ n.d(
                                 n.e(476375),
                                 n.e(208430),
                             ]).then(n.bind(n, 427325));
-                            return (t) => (0, l.jsx)(e, { ...M, renderModalProps: t });
+                            return (t) => (0, l.jsx)(e, { ...R, renderModalProps: t });
                         },
                         {
-                            ...k,
+                            ...I,
                             onCloseRequest: () => {
-                                (null != k.onCloseRequest && k.onCloseRequest(b, v.current),
-                                    k.skipCloseModalOnCloseRequest || (0, r.Oo)(j, k.contextKey));
+                                (null != I.onCloseRequest && I.onCloseRequest(M, v.current),
+                                    I.skipCloseModalOnCloseRequest || (0, r.Oo)(j, I.contextKey));
                             },
                             onCloseCallback: () => {
-                                (u.h.dispatch({ type: "CHECKOUT_MODAL_CLOSE", didSucceed: b }),
-                                    b ||
-                                        ((0, f.S)({ checkoutSucceeded: b, order: w.current }),
+                                (u.h.dispatch({ type: "CHECKOUT_MODAL_CLOSE", didSucceed: M }),
+                                    M ||
+                                        ((0, f.S)({ checkoutSucceeded: M, order: w.current }),
                                         this.trackPaymentFlowCanceled({
                                             loadId: v.current,
                                             skuId: d,
@@ -283,13 +283,13 @@ n.d(
                                             discoverySessionId: h,
                                             analyticsLocation: T.analyticsLocation,
                                             analyticsLocations: _,
-                                            analyticsObject: g,
-                                            analyticsSourceLocation: A,
-                                            isGift: R,
+                                            analyticsObject: A,
+                                            analyticsSourceLocation: g,
+                                            isGift: b,
                                             eligibleForTrial: null != E.trialId,
                                         })),
-                                    null != k.onCloseCallback && k.onCloseCallback(b),
-                                    null != c && c(b, d));
+                                    null != I.onCloseCallback && I.onCloseCallback(M),
+                                    null != c && c(M, d));
                             },
                             modalKey: j,
                         },
@@ -298,8 +298,8 @@ n.d(
                     let e = T.paymentModalOnClose ?? c,
                         t = { transitionState: a.ip.ENTERED, onClose: () => (null != e && e(!1), Promise.resolve()) };
                     return (0, l.jsx)(i.Suspense, {
-                        fallback: (0, l.jsx)(S.KT, {}),
-                        children: (0, l.jsx)(x, { ...M, paymentModalOnClose: e, renderModalProps: t }),
+                        fallback: (0, l.jsx)(y.KT, {}),
+                        children: (0, l.jsx)(O, { ...R, paymentModalOnClose: e, renderModalProps: t }),
                     });
                 }
             }

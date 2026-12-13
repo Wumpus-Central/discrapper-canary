@@ -7,11 +7,11 @@ let i;
     fh: () => Q,
     CZ: () => q,
     Ak: () => X,
-    Dv: () => J,
+    Dv: () => Z,
     ND: () => en,
     Ni: () => ei,
     un: () => ee,
-    VE: () => Z,
+    VE: () => J,
 }),
     n(321073));
 var r = n(164636),
@@ -192,7 +192,7 @@ async function Q(e) {
             })(s, a, __OVERLAY__));
     }
 }
-function Z(e) {
+function J(e) {
     let { isSoundboardButtonDisabled: t = !1 } = e,
         n = (0, r.bG)([w.default], () => w.default.getCurrentUser()),
         i = [];
@@ -202,7 +202,7 @@ function Z(e) {
     }
     return i;
 }
-function J(e, t) {
+function Z(e, t) {
     (0, c.TG)(
         e,
         (n) => {

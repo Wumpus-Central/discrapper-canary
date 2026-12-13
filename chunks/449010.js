@@ -18,7 +18,7 @@
     r8: () => eg,
     qY: () => eN,
     CV: () => ee,
-    vD: () => J,
+    vD: () => Z,
     zh: () => eP,
     qV: () => eM,
     sB: () => eU,
@@ -266,8 +266,8 @@ var H = n(122760),
     q = n(146587);
 n(887947);
 let Q = new p.A("QuestActionCreators"),
-    Z = new Set([j.uF.QUEST_BAR, j.uF.QUEST_BAR_V2, j.uF.QUEST_BAR_MOBILE]);
-async function J(e) {
+    J = new Set([j.uF.QUEST_BAR, j.uF.QUEST_BAR_V2, j.uF.QUEST_BAR_MOBILE]);
+async function Z(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     try {
         let n = (
@@ -466,7 +466,7 @@ async function ed(e, t) {
         let u = await l.Bo.post({ url: M.Rsh.QUESTS_DISMISS_CONTENT(e, t), body: d, rejectWithError: !1 });
         ((c = !0),
             o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_SUCCESS", dismissedQuestUserStatus: (0, B.tp)(u.body) }),
-            Z.has(t) && (0, T.hs)(s.w.QUEST_DISMISSED, { quest_id: e }));
+            J.has(t) && (0, T.hs)(s.w.QUEST_DISMISSED, { quest_id: e }));
     } catch (r) {
         let i = new d.A(r);
         if ((o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_FAILURE", error: i, questId: e }), !c && null != n))

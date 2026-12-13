@@ -303,8 +303,8 @@ var $ = n(341923),
     q = n(424739);
 n(776114);
 var Q = n(160759),
-    Z = n(564973),
-    J = n(409067),
+    J = n(564973),
+    Z = n(409067),
     ee = n(731821),
     et = n(923566),
     en = n(227628),
@@ -388,13 +388,13 @@ let eo = new (class extends K {
             }
     }
     async installGameEventIntegrations() {
-        (0, $.s)() && (await Z.b.fetchMany([er.w], [ea.b], [es.e]));
+        (0, $.s)() && (await J.b.fetchMany([er.w], [ea.b], [es.e]));
         let e = (0, B.T)() && P.Ay.getEnableAutoclipping();
         ((0, E.se)(e), (0, A.eZ)(e), (0, z.B)(e));
     }
     maybeFetchAutoclipsCapabilities(e) {
         let { force: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-        null == e || ((0, $.s)() && P.Ay.getEnableAutoclipping() && (t ? Z.b.refetchMany([e]) : Z.b.fetchMany([e])));
+        null == e || ((0, $.s)() && P.Ay.getEnableAutoclipping() && (t ? J.b.refetchMany([e]) : J.b.fetchMany([e])));
     }
     stores = new Map().set(d.A, () => this.applyNativeClipsSettings());
     maybeOpenQuickBar() {
@@ -410,7 +410,7 @@ let eo = new (class extends K {
         let i = !P.Ay.getSettings().showPovClipsInGallery;
         n.clipIds.some((t) => {
             let n = P.Ay.getClipById(t);
-            return null != n && n.applicationId === e && (!i || !(0, J.kD)(n));
+            return null != n && n.applicationId === e && (!i || !(0, Z.kD)(n));
         }) && ((0, ei.M8)(e, { storageNoticeTrigger: t }), null != t && (0, ei.RL)());
     }
     maybeOfferAutoclipsEaUpsell(e) {

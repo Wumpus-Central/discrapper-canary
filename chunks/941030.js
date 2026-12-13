@@ -97,7 +97,7 @@ function C(e) {
             t?.focus();
         }
     }, [q, H, k, B, a]);
-    let Z = r.useCallback(
+    let J = r.useCallback(
             (e, t) =>
                 N(
                     H[
@@ -112,7 +112,7 @@ function C(e) {
                     : g,
             [H, C],
         ),
-        J = r.useCallback(
+        Z = r.useCallback(
             (e) => {
                 let t;
                 if (!0 === c && 1 === K.length && K.includes(e)) return;
@@ -175,7 +175,7 @@ function C(e) {
             },
             role: void 0,
             tabIndex: a,
-            rowHeight: Z,
+            rowHeight: J,
             sections: e ? C.map((e) => e.count) : [H.length],
             sectionHeight: 26 * !!e,
             renderSection: e
@@ -216,7 +216,7 @@ function C(e) {
                         disabled: u || n.disabled,
                         focused: t === D,
                         onClick: () => {
-                            u || n.disabled || J(n);
+                            u || n.disabled || Z(n);
                         },
                         children: P?.(n, s) ?? ee(n, s),
                     },
