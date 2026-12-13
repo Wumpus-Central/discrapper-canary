@@ -19,6 +19,7 @@ function E(e) {
                 optionNameToNonce: new Map(),
                 optionNameToLastQuery: new Map(),
                 optionNameToContextKey: new Map(),
+                optionNameToFailedQuery: new Map(),
                 lastErrored: !1,
                 lastResponseNonce: void 0,
             }),
@@ -45,6 +46,7 @@ function I(e, t) {
             i.optionNameToNonce.clear(),
             i.optionNameToLastQuery.clear(),
             i.optionNameToContextKey.clear(),
+            i.optionNameToFailedQuery.clear(),
             i.optionNameToAutocompleteQueries.clear()),
         (i.lastErrored = !1),
         (i.commandId = t),
@@ -59,6 +61,9 @@ class p extends i.Ay.Store {
     }
     getLastErrored(e) {
         return E(e).lastErrored;
+    }
+    getAutocompleteFailed(e, t, n) {
+        return E(e).optionNameToFailedQuery.get(t) === n;
     }
     getAutocompleteChoices(e, t, n) {
         let i = E(e);
@@ -96,6 +101,7 @@ let m = new p(r.h, {
             c.set(t, { channelId: n, query: i, name: r }),
             _.set(t, new Date()),
             s.optionNameToNonce.set(r, t),
+            s.optionNameToFailedQuery.delete(r),
             s.lastErrored)
         )
             return ((s.lastErrored = !1), !0);
@@ -138,10 +144,12 @@ let m = new p(r.h, {
         c.delete(t);
         let i = _.get(t),
             r = null != i ? new Date().getTime() - i.getTime() : 0;
+        ((0, s.zV)(d.HAw.APPLICATION_COMMAND_OPTION_STRING_AUTOCOMPLETE_PERFORMANCE, { duration_ms: r, error: !0 }),
+            _.delete(t));
+        let a = E(n.channelId);
         return (
-            (0, s.zV)(d.HAw.APPLICATION_COMMAND_OPTION_STRING_AUTOCOMPLETE_PERFORMANCE, { duration_ms: r, error: !0 }),
-            _.delete(t),
-            (E(n.channelId).lastErrored = !0),
+            (a.lastErrored = !0),
+            a.optionNameToNonce.get(n.name) === t && a.optionNameToFailedQuery.set(n.name, n.query),
             !0
         );
     },
