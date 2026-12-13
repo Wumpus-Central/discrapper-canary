@@ -1,23 +1,25 @@
 n(321073);
 var l = n(697361),
     r = n(667931),
-    a = n(691401);
-function i(e) {
+    i = n(691401),
+    a = n(258576),
+    s = n(146587);
+function u(e) {
     var t;
-    return (t = (0, a.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
+    return (t = (0, i.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
 }
-function s(e) {
+function o(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "span";
     return `${e} ${t}${1 === e ? "" : "s"}`;
 }
-function u(e) {
-    return i(e.count > 1 ? e.totalMs : e.end - e.start);
+function c(e) {
+    return u(e.count > 1 ? e.totalMs : e.end - e.start);
 }
-let o = ["Arguments", "Result", "Usage", "Details"];
-function c(e, t) {
+let d = ["Arguments", "Result", "Usage", "Details"];
+function f(e, t) {
     return { label: e, value: t, block: t.length > 80 || t.includes("\n") };
 }
-function d(e) {
+function m(e) {
     return `$${e.toFixed(e < 1 ? 3 : 2)}`;
 }
 n.d(
@@ -25,7 +27,7 @@ n.d(
     {},
     {
         $Q: function (e) {
-            return 0 === e ? "0" : i(e);
+            return 0 === e ? "0" : u(e);
         },
         LK: function (e) {
             let t = (0, r.bM)(e)?.end;
@@ -35,14 +37,14 @@ n.d(
         Tl: function (e) {
             return [
                 (0, l.R)(new Date(e.started_at).toISOString()) ?? "",
-                s(e.spans.length),
+                o(e.spans.length),
                 (0, r.Sj)((0, r.bM)(e)?.attrs),
             ]
                 .filter((e) => "" !== e)
                 .join(" \xb7 ");
         },
-        UK: d,
-        Zy: i,
+        UK: m,
+        Zy: u,
         _y: function (e) {
             if (e < 1e3) return String(e);
             if (e >= 1e6) return `${(e / 1e6).toFixed(1)}M`;
@@ -50,48 +52,48 @@ n.d(
             return `${t < 10 ? t.toFixed(1) : Math.round(t)}k`;
         },
         n2: function (e) {
-            return e.marker ? `at ${i(e.start)}` : u(e);
+            return e.marker ? `at ${u(e.start)}` : c(e);
         },
         oX: function (e) {
-            return s(e.count, "smaller span");
+            return s.intl.formatToPlainString(a.default.nGUkob, { count: e.count });
         },
         qL: function (e) {
-            let t = [c("Start", `+${i(e.start)}`)];
-            (e.marker || t.push(c("Duration", u(e))),
+            let t = [f("Start", `+${u(e.start)}`)];
+            (e.marker || t.push(f("Duration", c(e))),
                 e.count > 1
                     ? t.push(
-                          c("Calls", String(e.count)),
-                          c("Longest call", i(e.maxMs)),
-                          c("Spread over", i(e.end - e.start)),
+                          f("Calls", String(e.count)),
+                          f("Longest call", u(e.maxMs)),
+                          f("Spread over", u(e.end - e.start)),
                       )
-                    : e.children.length > 0 && t.push(c("Self time", i(e.selfMs))));
+                    : e.children.length > 0 && t.push(f("Self time", u(e.selfMs))));
             let n = e.span.waits_on;
-            null != n && t.push(c("Waited on", `${n.span_name} in ${n.trace_name}`));
+            null != n && t.push(f("Waited on", `${n.span_name} in ${n.trace_name}`));
             let l = [
                 e.parallel ? "ran in parallel with a sibling" : null,
                 e.running ? "still running" : null,
                 e.outlivedParent ? "outlived its parent" : null,
             ].filter((e) => null != e);
-            (l.length > 0 && t.push(c("Notes", l.join(", "))),
-                null != e.span.error && t.push(c("Error", e.span.error)));
+            (l.length > 0 && t.push(f("Notes", l.join(", "))),
+                null != e.span.error && t.push(f("Error", e.span.error)));
             let r = new Map();
             for (let [t, n] of Object.entries({ ...e.span.attrs, ...(1 === e.count ? e.span.details : null) })) {
-                var a, s;
+                var i, a;
                 let l =
-                        ((a = e),
-                        "args" === (s = t) || s.startsWith("arg ")
+                        ((i = e),
+                        "args" === (a = t) || a.startsWith("arg ")
                             ? "Arguments"
-                            : "result" === s || "result_chars" === s
+                            : "result" === a || "result_chars" === a
                               ? "Result"
-                              : "model" === a.service
+                              : "model" === i.service
                                 ? "Usage"
                                 : "Details"),
-                    i = "cost_usd" === t ? d(Number(n)) : String(n);
-                r.set(l, [...(r.get(l) ?? []), c(t.replace(/_/g, " "), i)]);
+                    s = "cost_usd" === t ? m(Number(n)) : String(n);
+                r.set(l, [...(r.get(l) ?? []), f(t.replace(/_/g, " "), s)]);
             }
             return [
                 { title: null, rows: t },
-                ...o.flatMap((e) => {
+                ...d.flatMap((e) => {
                     let t = r.get(e);
                     return null == t ? [] : [{ title: e, rows: t }];
                 }),
@@ -99,8 +101,8 @@ n.d(
         },
         qO: function (e, t) {
             let n = e.categories.find((e) => e.category === t)?.ms ?? 0;
-            return 0 === n || 0 === e.busyMs ? null : `${Math.round((n / e.busyMs) * 100)}% \xb7 ${i(n)}`;
+            return 0 === n || 0 === e.busyMs ? null : `${Math.round((n / e.busyMs) * 100)}% \xb7 ${u(n)}`;
         },
-        xo: s,
+        xo: o,
     },
 );
