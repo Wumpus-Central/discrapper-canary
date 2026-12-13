@@ -101,8 +101,12 @@ function R(e, t) {
         ? null
         : (O(a, { method: t, isNewTab: !0, focused: p.A.getActiveTabId() === a.id, newTabPickerSelection: n }), a);
 }
-var y = (((i = {}).Passthrough = "passthrough"), (i.Noop = "noop"), (i.Navigated = "navigated"), i);
-function L(e, t) {
+function y(e, t) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : p.A.getActiveTabId();
+    R({ type: "CHANNEL_TABS_OPEN", location: e, background: !0, sourceTabId: n }, t);
+}
+var L = (((i = {}).Passthrough = "passthrough"), (i.Noop = "noop"), (i.Navigated = "navigated"), i);
+function b(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : T,
         i = p.A.getTabs().find((t) => t.id === e);
     null == i ||
@@ -111,7 +115,7 @@ function L(e, t) {
             O(i, { method: t, isNewTab: !1, focused: !0 }),
             N(i, n)));
 }
-function b(e, t) {
+function D(e, t) {
     s.Ay.trackWithMetadata(g.HAw.CHANNEL_TAB_PIN_TOGGLED, { ...C(e), source: t, pinned: e.pinned });
 }
 n.d(
@@ -135,15 +139,7 @@ n.d(
         },
         Bd: function (e, t, n) {
             let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : p.A.getActiveTabId();
-            R(
-                {
-                    type: "CHANNEL_TABS_OPEN",
-                    location: { kind: "channel", channelId: e, guildId: t },
-                    background: !0,
-                    sourceTabId: i,
-                },
-                n,
-            );
+            y({ kind: "channel", channelId: e, guildId: t }, n, i);
         },
         D5: function (e, t, n) {
             let { sourceTabId: i = p.A.getActiveTabId(), newTabPickerSelection: r = null } =
@@ -183,7 +179,7 @@ n.d(
             let i = p.A.getActiveTab();
             if (i?.kind === "channel" && i.channelId === e) return !1;
             let r = p.A.getTabs().find((t) => "channel" === t.kind && t.channelId === e);
-            return null != r && (L(r.id, t, { openVoiceChat: !1, transitionExtras: n }), !0);
+            return null != r && (b(r.id, t, { openVoiceChat: !1, transitionExtras: n }), !0);
         },
         Qg: function (e, t) {
             let n = p.A.getOtherTabsToClose(e, t);
@@ -204,7 +200,7 @@ n.d(
             let i = p.A.getTabs().find((t) => t.id === e)?.pinned;
             r.h.dispatch({ type: "CHANNEL_TABS_SET_PINNED", tabId: e, pinned: t });
             let a = p.A.getTabs().find((t) => t.id === e);
-            null != a && i !== a.pinned && b(a, n);
+            null != a && i !== a.pinned && D(a, n);
         },
         TC: function (e) {
             let t = p.A.getTabs();
@@ -212,9 +208,9 @@ n.d(
             let n = t.findIndex((e) => e.id === p.A.getActiveTabId());
             if (-1 === n) return;
             let i = (n + e + t.length) % t.length;
-            L(t[i].id, "keyboard_cycle");
+            b(t[i].id, "keyboard_cycle");
         },
-        ZD: L,
+        ZD: b,
         ZW: function (e) {
             let t;
             if (!(0, m.Z6)("navigateActiveTabHistory")) return "passthrough";
@@ -256,7 +252,7 @@ n.d(
                 a.some((e) => e.id === s.id) ||
                 O(s, { method: "page_navigation", isNewTab: !0, focused: !0 });
         },
-        bi: b,
+        bi: D,
         f5: function (e, t) {
             let n = p.A.getTabs().find((t) => t.id === e);
             if (null == n) return;
@@ -278,6 +274,7 @@ n.d(
             let l = p.A.getActiveTab();
             null != l && (a && O(l, { method: "close", isNewTab: !1, focused: !0 }), N(l, T));
         },
+        jq: y,
         kx: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null;
             return null != R({ type: "CHANNEL_TABS_OPEN", location: e, sourceTabId: null }, t, n);
@@ -293,6 +290,6 @@ n.d(
         oZ: function (e) {
             (0, m.Z6)("showCallViewOnJoin") && c.A.getChannel(e)?.isGuildVocal() === !0 && a.A.updateChatOpen(e, !1);
         },
-        ug: y,
+        ug: L,
     },
 );

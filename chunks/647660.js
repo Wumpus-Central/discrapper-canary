@@ -83,21 +83,21 @@ var F = t(588975),
     D = t(694403),
     W = t(332173),
     B = t(679164),
-    R = t(734057),
-    K = t(421682),
-    Q = t(376943);
+    Q = t(734057),
+    R = t(421682),
+    K = t(376943);
 function Z(e) {
-    let n = Q.En.exec(e);
+    let n = K.En.exec(e);
     if (null != n) {
         let [, e, t, l, r] = n;
         return { guildId: e, channelId: l, messageId: r, parentChannelId: t, conversationId: void 0 };
     }
-    let t = Q.BM.exec(e);
+    let t = K.BM.exec(e);
     if (null == t) return null;
     let [, l, r, i, a] = t;
     return null == r || /\D/.test(r) || (null != i && /\D/.test(i))
         ? null
-        : { guildId: l, channelId: r, messageId: i, parentChannelId: void 0, conversationId: (0, Q.te)(a) };
+        : { guildId: l, channelId: r, messageId: i, parentChannelId: void 0, conversationId: (0, K.te)(a) };
 }
 var U = t(333421),
     V = t(100392),
@@ -176,15 +176,15 @@ function eN(e) {
             parentName: m,
             parentIconType: p,
         } = (0, w.cf)(
-            [R.A, eA.default, eI.A],
+            [Q.A, eA.default, eI.A],
             () => {
-                let e = R.A.getChannel(t),
-                    n = e?.isForumPost() ? R.A.getChannel(e.parent_id) : void 0;
+                let e = Q.A.getChannel(t),
+                    n = e?.isForumPost() ? Q.A.getChannel(e.parent_id) : void 0;
                 return {
                     name: null != e ? (0, eb.EJ)((0, ei.m1)(e, eA.default, eI.A), 32) : void 0,
                     iconType: (0, ek.QG)(e),
                     isForumPost: e?.isForumPost(),
-                    hasAccess: null == e || (0, Q.nc)(e),
+                    hasAccess: null == e || (0, K.nc)(e),
                     parentName: null != n ? (0, eb.EJ)((0, ei.m1)(n, eA.default, eI.A), 32) : void 0,
                     parentIconType: null != n ? (0, ek.QG)(n) : void 0,
                 };
@@ -196,8 +196,8 @@ function eN(e) {
         g = (0, ep.A)({ channelId: t, messageId: i }),
         j = x && null == i;
     function y(e) {
-        let n = R.A.getChannel(t);
-        null != n && (0, eg.A)(e, n);
+        let n = Q.A.getChannel(t);
+        null != n && (0, eg.Ay)(e, n);
     }
     if (null == c) return;
     let I = r === v?.guildId || null == r,
@@ -231,7 +231,7 @@ function eN(e) {
               }
             : void 0,
         onContextMenu: x ? g : void 0,
-        onMouseDown: j ? eg.q : void 0,
+        onMouseDown: j ? eg.qQ : void 0,
         onClickCapture: j ? y : void 0,
         onAuxClick: j ? y : void 0,
         className: "channelMention",
@@ -320,7 +320,7 @@ function e$(e) {
 var eF = t(924809);
 function eG(e) {
     let { guildId: n, channelId: t, messageId: r, parentChannelId: i, conversationId: a } = e,
-        u = (0, w.bG)([R.A], () => (null != i && null == R.A.getChannel(t) ? i : t), [t, i]);
+        u = (0, w.bG)([Q.A], () => (null != i && null == Q.A.getChannel(t) ? i : t), [t, i]);
     return (0, l.jsx)(eN, { channelId: u, guildId: n, messageId: r, conversationId: a });
 }
 function eT(e) {
@@ -355,26 +355,26 @@ var eH = t(886609),
 t(321073);
 var eW = t(448767),
     eB = t(886737);
-function eR(e) {
+function eQ(e) {
     return "link" === e.type;
 }
-function eK(e) {
+function eR(e) {
     switch (e.type) {
         case "paragraph":
-            return { ...e, value: eQ(e.value) };
+            return { ...e, value: eK(e.value) };
         case "heading":
-            return { ...e, value: { ...e.value, content: eQ(e.value.content) } };
+            return { ...e, value: { ...e.value, content: eK(e.value.content) } };
         case "subtext":
-            return { ...e, value: { content: eQ(e.value.content) } };
+            return { ...e, value: { content: eK(e.value.content) } };
         case "quote":
-            return { ...e, value: e.value.map(eK) };
+            return { ...e, value: e.value.map(eR) };
         case "list":
-            return { ...e, value: { ...e.value, items: e.value.items.map((e) => ({ content: e.content.map(eK) })) } };
+            return { ...e, value: { ...e.value, items: e.value.items.map((e) => ({ content: e.content.map(eR) })) } };
         default:
             return e;
     }
 }
-function eQ(e) {
+function eK(e) {
     return e.map(eZ);
 }
 function eZ(e) {
@@ -388,9 +388,9 @@ function eZ(e) {
         case "italic":
         case "underline":
         case "strikethrough":
-            return { ...e, value: eQ(e.value) };
+            return { ...e, value: eK(e.value) };
         case "spoiler":
-            return { ...e, value: { ...e.value, content: eQ(e.value.content) } };
+            return { ...e, value: { ...e.value, content: eK(e.value.content) } };
         default:
             return e;
     }
@@ -488,7 +488,7 @@ let eY = {
             : (0, l.jsx)(T.A, {
                   title: m,
                   href: t,
-                  trusted: () => (0, K.m)(o?.target ?? t, null != r && r.length > 0 ? r : c),
+                  trusted: () => (0, R.m)(o?.target ?? t, null != r && r.length > 0 ? r : c),
                   messageId: a?.messageId,
                   channelId: a?.channelId,
                   children: (0, l.jsx)("span", { children: f }),
@@ -660,7 +660,7 @@ function e0(e) {
                     let { hideSingleLinkContent: t, redactRestrictedContent: l = !1 } = n,
                         r = (function (e) {
                             let [n] = e;
-                            return 1 !== e.length || "paragraph" !== n.type ? eW.tq : (0, eW.dn)(n.value, eR);
+                            return 1 !== e.length || "paragraph" !== n.type ? eW.tq : (0, eW.dn)(n.value, eQ);
                         })(e);
                     if (t && (0, eW.iz)(r)) return [];
                     let i = (function (e, n) {
@@ -672,7 +672,7 @@ function e0(e) {
                                 continue;
                             }
                             let e = r.value.filter((e) => {
-                                let t = eR(e) ? e.value.url : null;
+                                let t = eQ(e) ? e.value.url : null;
                                 return null == t || !(0, eW.c_)(t, n);
                             });
                             if (e.length === r.value.length) {
@@ -683,7 +683,7 @@ function e0(e) {
                         }
                         return l ? t : e;
                     })(e, { onlyLinkContent: r.onlyLinks, stripGameServerShareLinks: !0 });
-                    return l ? i.map(eK) : i;
+                    return l ? i.map(eR) : i;
                 })(c, { hideSingleLinkContent: s, redactRestrictedContent: o }),
             [c, s, o],
         );

@@ -15,12 +15,12 @@ if (588245 != t.j) var N = t(3026);
 var v = t(97808);
 if (588245 != t.j) var g = t(939249);
 if (588245 != t.j) var j = t(866665);
-if (588245 != t.j) var h = t(43990);
-if (588245 != t.j) var p = t(366605);
+if (588245 != t.j) var p = t(43990);
+if (588245 != t.j) var h = t(366605);
 if (588245 != t.j) var x = t(952270);
-if (588245 != t.j) var I = t(428678);
-var y = t(646514),
-    C = t(704007);
+if (588245 != t.j) var y = t(428678);
+var C = t(646514),
+    I = t(704007);
 if (588245 != t.j) var _ = t(445529);
 if (588245 != t.j) var S = t(778712);
 if (588245 != t.j) var T = t(192308);
@@ -75,12 +75,12 @@ var ef = t(713517),
     ev = t(922301),
     eg = t(16371),
     ej = t(954376),
-    eh = t(534400),
-    ep = t(365571),
+    ep = t(534400),
+    eh = t(365571),
     ex = t(753502),
-    eI = t(854627),
-    ey = t(616356),
-    eC = t(470710),
+    ey = t(854627),
+    eC = t(616356),
+    eI = t(470710),
     e_ = t(290863),
     eS = t(217366),
     eT = t(309010),
@@ -116,7 +116,7 @@ function eP(e) {
         className: eG.KQ,
         children: (0, i.jsx)(j.m, {
             text: ea.intl.formatToPlainString(ea.t.m0zYbV, { username: t }),
-            children: (0, i.jsx)(h.$, {
+            children: (0, i.jsx)(p.$, {
                 size: "sm",
                 variant: l ? "overlay-secondary" : "secondary",
                 onClick: n,
@@ -126,13 +126,13 @@ function eP(e) {
     });
 }
 function eU() {
-    return (0, i.jsx)(p.PinIcon, { size: "xs", color: "currentColor", className: eG.wB });
+    return (0, i.jsx)(h.PinIcon, { size: "xs", color: "currentColor", className: eG.wB });
 }
 function eB() {
     return (0, i.jsx)(x.EyeSlashIcon, { size: "xs", color: "currentColor", className: eG.wB });
 }
 function eL() {
-    return (0, i.jsx)(I.DenyIcon, { size: "xs", color: "currentColor", className: eG.wB });
+    return (0, i.jsx)(y.DenyIcon, { size: "xs", color: "currentColor", className: eG.wB });
 }
 function ez(e) {
     let {
@@ -148,26 +148,26 @@ function ez(e) {
                 null != a && null != r && null != o
                     ? {
                           Color_GradientCenter: a,
-                          Color_InnerRing: r ?? y.A.colors.NITRO_TAB_GRADIENT_INNER_RING ?? r,
+                          Color_InnerRing: r ?? C.A.colors.NITRO_TAB_GRADIENT_INNER_RING ?? r,
                           Color_OuterRing: o,
                           NitroVFX: !1,
                       }
                     : t
                       ? {
-                            Color_GradientCenter: y.A.colors.NITRO_TAB_GRADIENT_CENTER,
-                            Color_InnerRing: y.A.colors.NITRO_TAB_GRADIENT_INNER_RING,
-                            Color_OuterRing: y.A.colors.NITRO_TAB_GRADIENT_OUTER_RING,
+                            Color_GradientCenter: C.A.colors.NITRO_TAB_GRADIENT_CENTER,
+                            Color_InnerRing: C.A.colors.NITRO_TAB_GRADIENT_INNER_RING,
+                            Color_OuterRing: C.A.colors.NITRO_TAB_GRADIENT_OUTER_RING,
                             NitroVFX: !0,
                         }
                       : {
-                            Color_GradientCenter: y.A.colors.STANDARD_TAB_GRADIENT_CENTER,
-                            Color_InnerRing: y.A.colors.STANDARD_TAB_GRADIENT_INNER_RING,
-                            Color_OuterRing: y.A.colors.STANDARD_TAB_GRADIENT_OUTER_RING,
+                            Color_GradientCenter: C.A.colors.STANDARD_TAB_GRADIENT_CENTER,
+                            Color_InnerRing: C.A.colors.STANDARD_TAB_GRADIENT_INNER_RING,
+                            Color_OuterRing: C.A.colors.STANDARD_TAB_GRADIENT_OUTER_RING,
                             NitroVFX: !1,
                         },
             [t, a, r, o],
         );
-    return (0, i.jsx)(C.U, { eventTargetRef: n, className: eG.a1, dataBinding: { ...u, DimmerWidth: (s ?? 0) + 32 } });
+    return (0, i.jsx)(I.U, { eventTargetRef: n, className: eG.a1, dataBinding: { ...u, DimmerWidth: (s ?? 0) + 32 } });
 }
 function eH(e) {
     let { eventTargetRef: n, src: t } = e,
@@ -188,12 +188,12 @@ function eF(e) {
             onClick: v,
             className: g,
             role: j,
-            "aria-posinset": h,
-            "aria-setsize": p,
+            "aria-posinset": p,
+            "aria-setsize": h,
             listItemRef: x,
-            showHoverGradient: I = !1,
-            nitroHoverGradient: y = !1,
-            hoverGradientStart: C,
+            showHoverGradient: y = !1,
+            nitroHoverGradient: C = !1,
+            hoverGradientStart: I,
             hoverGradientMiddle: S,
             hoverGradientEnd: T,
             backgroundImageSrc: R,
@@ -208,20 +208,20 @@ function eF(e) {
         onClick: v,
         role: j,
         focusProps: { ...ew, focusTarget: k, ringTarget: G },
-        "aria-posinset": h,
-        "aria-setsize": p,
+        "aria-posinset": p,
+        "aria-setsize": h,
         ref: w,
         children: (0, i.jsxs)(_.H, {
             as: "div",
             selected: t,
             className: a()(o, eG.bG, eG.$J, { [eG.Q2]: t }),
             children: [
-                I &&
+                y &&
                     (0, i.jsx)(ez, {
                         eventTargetRef: G,
-                        isNitro: y,
+                        isNitro: C,
                         contentWidth: M,
-                        hoverGradientStart: C,
+                        hoverGradientStart: I,
                         hoverGradientMiddle: S,
                         hoverGradientEnd: T,
                     }),
@@ -230,10 +230,12 @@ function eF(e) {
                     to: { pathname: n, state: N },
                     className: a()(eG.nf, c),
                     innerRef: k,
+                    onClickCapture: (e) => (0, ex.L5)(e, n),
+                    onAuxClick: (e) => (0, ex.L5)(e, n),
                     ...E,
                     children: [
                         (0, i.jsx)(B.A, {
-                            ref: I ? D : void 0,
+                            ref: y ? D : void 0,
                             muted: !1,
                             avatar: (0, i.jsx)(s, {
                                 size: "refresh_sm",
@@ -260,24 +262,24 @@ function eV(e) {
             voiceChannel: v,
             isTyping: g,
             status: j,
-            isMobile: h,
-            isVR: p,
+            isMobile: p,
+            isVR: h,
             nameplate: x,
-            ref: I,
-            "aria-posinset": y,
-            "aria-setsize": C,
+            ref: y,
+            "aria-posinset": C,
+            "aria-setsize": I,
         } = e,
         [b, O] = l.useState(!1),
         [X, er] = l.useState(!1),
         [eo, ed] = l.useState(!1),
         eA = l.useRef(null),
         ef = l.useRef(null),
-        ey = I ?? ef,
+        eC = y ?? ef,
         {
             avatarSrc: e_,
             avatarDecorationSrc: eR,
             eventHandlers: eM,
-        } = (0, eI.A)({ userId: r?.id, size: S._3.SIZE_32, animateOnHover: !(s || b || X || eo) }),
+        } = (0, ey.A)({ userId: r?.id, size: S._3.SIZE_32, animateOnHover: !(s || b || X || eo) }),
         eD = n.isMultiUserDM(),
         eb = n.isSystemDM(),
         ez = !eD && !eb && n.type === ei.rbe.DM,
@@ -294,8 +296,8 @@ function eV(e) {
         eK = (0, f.bG)([eS.Ay], () => eS.Ay.getMentionCount(n.id) > 0),
         e$ = (0, V.Ay)(n),
         eZ = (0, f.bG)(
-            [eC.A, eT.Ay],
-            () => (eT.Ay.getVoiceChannelId() === n.id && eC.A.isCallActive(n.id) ? eC.A.getMessageId(n.id) : null),
+            [eI.A, eT.Ay],
+            () => (eT.Ay.getVoiceChannelId() === n.id && eI.A.isCallActive(n.id) ? eI.A.getMessageId(n.id) : null),
             [n.id],
         ),
         eq = l.useRef(null),
@@ -488,7 +490,7 @@ function eV(e) {
             ? (0, i.jsxs)(i.Fragment, {
                   children: [
                       nt,
-                      (0, i.jsx)(eh.Ay, {
+                      (0, i.jsx)(ep.Ay, {
                           primaryGuild: r?.primaryGuild,
                           userId: r?.id,
                           inline: !0,
@@ -562,16 +564,16 @@ function eV(e) {
             return (0, i.jsxs)(em, {
                 className: a()(eG.Ix, eG.dm),
                 role: t,
-                focusProps: { ...ew, focusTarget: eA, ringTarget: ey },
-                ref: ey,
+                focusProps: { ...ew, focusTarget: eA, ringTarget: eC },
+                ref: eC,
                 onMouseEnter: e2,
                 onMouseLeave: e8,
                 onMouseDown: e9,
                 onFocus: e1,
                 onBlur: e6,
                 onContextMenu: ne,
-                "aria-setsize": C,
-                "aria-posinset": y,
+                "aria-setsize": I,
+                "aria-posinset": C,
                 children: [
                     eK ? (0, i.jsx)("div", { className: a()(eG.dM, { [eG.SU]: eX }) }) : null,
                     (0, i.jsxs)(_.H, {
@@ -593,8 +595,8 @@ function eV(e) {
                                 to: ei.BVt.CHANNEL(ei.ME, n.id),
                                 className: a()(eG.nf, eG.Zi),
                                 "aria-label": no,
-                                onClickCapture: (e) => (0, ex.A)(e, n),
-                                onAuxClick: (e) => (0, ex.A)(e, n),
+                                onClickCapture: (e) => (0, ex.Ay)(e, n),
+                                onAuxClick: (e) => (0, ex.Ay)(e, n),
                                 ...l,
                                 children: (0, i.jsx)(B.A, {
                                     ref: nl,
@@ -631,8 +633,8 @@ function eV(e) {
                                                 src: e_,
                                                 avatarDecoration: eR,
                                                 status: t,
-                                                isMobile: h,
-                                                isVR: p,
+                                                isMobile: p,
+                                                isVR: h,
                                                 isTyping: g,
                                                 "aria-label": r.username,
                                                 statusTooltip: !0,
@@ -686,7 +688,7 @@ function eV(e) {
                                 className: a()(eG._q, { [eG.EY]: e0 }),
                                 children: [
                                     null != eZ &&
-                                        (0, i.jsx)(ep.A, {
+                                        (0, i.jsx)(eh.A, {
                                             callMessageId: eZ,
                                             className: a()(eG.R4, { [eG.jd]: e0, [eG.ht]: e0 && e5 === ei.NJ8.LIGHT }),
                                         }),
@@ -722,7 +724,7 @@ let eW =
                   s = (0, f.bG)([eM.default], () => eM.default.getUser(n.getRecipientId())),
                   a = s?.id,
                   r = (0, f.cf)(
-                      [e_.A, ey.A],
+                      [e_.A, eC.A],
                       () => {
                           let e;
                           if (n.isMultiUserDM()) {
@@ -732,7 +734,7 @@ let eW =
                           return {
                               status: e,
                               activities: null != a ? e_.A.getActivities(a) : null,
-                              applicationStream: null != a ? ey.A.getAnyStreamForUser(a) : null,
+                              applicationStream: null != a ? eC.A.getAnyStreamForUser(a) : null,
                               isMobile: null != a && e_.A.isMobileOnline(a),
                               isVR: null != a && e_.A.isVROnline(a),
                           };

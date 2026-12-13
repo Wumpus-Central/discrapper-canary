@@ -27,9 +27,9 @@ function _(e) {
             role: "link",
             onClick: f,
             onContextMenu: I ? h : void 0,
-            onMouseDown: p ? o.q : void 0,
-            onClickCapture: p ? (e) => (0, o.A)(e, A) : void 0,
-            onAuxClick: p ? (e) => (0, o.A)(e, A) : void 0,
+            onMouseDown: p ? o.qQ : void 0,
+            onClickCapture: p ? (e) => (0, o.Ay)(e, A) : void 0,
+            onAuxClick: p ? (e) => (0, o.Ay)(e, A) : void 0,
             className: "channelMention",
             children: [
                 null != t.inContent ? n(t.inContent, _) : null,

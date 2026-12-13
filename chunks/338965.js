@@ -1420,7 +1420,7 @@ let ie = a.memo(function (e) {
         }, [t.guild_id, t.id]),
         x = a.useCallback(
             (e) => {
-                (0, nK.A)(e, t);
+                (0, nK.Ay)(e, t);
             },
             [t],
         ),
@@ -1495,7 +1495,7 @@ let ie = a.memo(function (e) {
                             className: n4.nf,
                             onClick: C,
                             onClickCapture: x,
-                            onMouseDown: nK.q,
+                            onMouseDown: nK.qQ,
                             onAuxClick: x,
                             "aria-label": j,
                             focusProps: { enabled: !1 },

@@ -2691,7 +2691,7 @@ let iH = r.memo(function (e) {
                 if (null != o) return !1;
                 let [t] = (0, iE.q)(v),
                     n = null == t || (0, ix.jq)(t) ? null : eI.A.getChannel(t);
-                return null != n && (0, ih.A)(e, n, v);
+                return null != n && (0, ih.Ay)(e, n, v);
             },
             [v, o],
         ),
@@ -2706,7 +2706,7 @@ let iH = r.memo(function (e) {
         ),
         et = r.useCallback(
             (e) => {
-                if (((0, ih.q)(e), null != o || null == d || I || !C)) return;
+                if (((0, ih.qQ)(e), null != o || null == d || I || !C)) return;
                 let [t] = (0, iE.q)(d.id);
                 null != t && eu.A.preload(d.id, t);
             },
