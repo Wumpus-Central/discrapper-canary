@@ -1,27 +1,31 @@
 var i = n(49229),
-    r = n(395422),
-    a = n(146587);
+    r = n(125233),
+    a = n(395422),
+    s = n(146587);
 n.d(
     t,
     { g: () => i.g },
     {
         A: function (e) {
-            let { discordTag: t, note: n, location: s, errorUxConfig: l = i.g.SHOW_ALWAYS } = e;
+            let { discordTag: t, note: n, location: l, errorUxConfig: o = i.g.SHOW_ALWAYS } = e;
             !(t = t.trim()).includes("#") && t.startsWith("@") && (t = t.substring(1));
-            let o = (0, r.Ty)(t);
-            if (null != o) return Promise.reject(o);
+            let d = (0, a.Ty)(t);
+            if (null != d) return Promise.reject(d);
             if (null != n) {
-                if (n.length > 120) return Promise.reject(a.intl.string(a.t.ckHwck));
+                if (n.length > 120) return Promise.reject(s.intl.string(s.t.ckHwck));
                 n = n.replace(/\n/g, " ").trim();
             }
             return i.A.sendRequest({
                 discordTag: t,
-                context: { location: s },
+                context: { location: l },
                 note: "" !== n ? n : void 0,
-                errorUxConfig: l,
+                errorUxConfig: o,
             }).then(
-                () => a.intl.format(a.t.Rtl1Ep, { discordTag: t }),
-                (e) => Promise.reject(e?.body?.note != null ? a.intl.string(a.t.ckHwck) : (0, r.vU)(e.body?.code, t)),
+                () => s.intl.format(s.t.Rtl1Ep, { discordTag: t }),
+                (e) =>
+                    Promise.reject(
+                        e?.body?.note != null ? s.intl.string(s.t.ckHwck) : ((0, r.A)(e) ?? (0, a.vU)(e.body?.code, t)),
+                    ),
             );
         },
     },
