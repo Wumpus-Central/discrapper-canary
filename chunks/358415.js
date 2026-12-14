@@ -232,8 +232,9 @@ function eg(e) {
         I = (0, o.useMemoOne)(() => (0, b.A)(), [t]),
         O = l.useRef(null),
         [R, N] = l.useState(!1),
-        C = A && !R && (0, em.H9)(),
-        L = (function (e, t) {
+        C = G.useConfig({ location: "EmbedIFrame" }).enabled ? 2 : 1,
+        L = A && !R && (0, em.H9)(C),
+        T = (function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : window,
                 r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : t,
                 u = (0, a.bG)([J.Ay], () => J.Ay.keyboardModeEnabled),
@@ -306,8 +307,7 @@ function eg(e) {
                 }, [t, o, u, e, n, s]),
                 i
             );
-        })(O, s && !C, null == w ? window : w, s),
-        T = G.useConfig({ location: "EmbedIFrame" }).enabled ? 2 : 1,
+        })(O, s && !L, null == w ? window : w, s),
         _ = (function (e) {
             let t = (0, E.XF)("useEmbeddedAppCSP"),
                 n = t && null != e ? (0, m.S)(e) : null,
@@ -323,7 +323,7 @@ function eg(e) {
                 : { status: "not-enforced" };
         })(t),
         k = "ready" === _.status ? (_.policy.thirdPartyFrames ? void 0 : "object-src 'none'") : void 0,
-        M = { ...c, frame_id: I, platform: i.v.DESKTOP, discord_shim: `${T}` },
+        M = { ...c, frame_id: I, platform: i.v.DESKTOP, discord_shim: `${C}` },
         Y = null != t ? `${t}?${new URLSearchParams(M)}` : null,
         ee = (function (e) {
             let { allowPopups: t } = e,
@@ -340,7 +340,7 @@ function eg(e) {
             eo.current === I && ((0, en.ny)(I), (0, ef.ir)(I), (0, ei.OR)(I), j?.(I)),
             (eo.current = I),
             null != e.contentWindow && e.contentWindow.postMessage([D.A.HELLO, M], t ?? ""),
-            L(!0),
+            T(!0),
             v?.(e));
     }
     let ed = l.useRef(null),
@@ -361,7 +361,7 @@ function eg(e) {
                     return;
                 }
                 let t = eE();
-                (C &&
+                (L &&
                     null != t &&
                     ((ed.current = (0, em.xW)(
                         e,
@@ -375,7 +375,7 @@ function eg(e) {
                     null != e.contentWindow && (0, F.Yt)(e.contentWindow, I),
                     eb());
             },
-            [I, C, eE, eg, eb],
+            [I, L, eE, eg, eb],
         );
     return (l.useEffect(() => () => (0, ef.ir)(I), [I]),
     !(function (e, t) {
@@ -430,7 +430,7 @@ function eg(e) {
         : null != Y
           ? (0, r.jsxs)(r.Fragment, {
                 children: [
-                    C
+                    L
                         ? (0, r.jsx)(
                               "iframe",
                               {

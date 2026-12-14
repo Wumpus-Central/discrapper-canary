@@ -1,35 +1,36 @@
 (n(321073), n(205816));
 var i = n(621466),
-    r = n(611599),
-    a = n(350723);
-let s = new r.Vy("NativeFrameView"),
-    l = new Map(),
-    o = null,
-    d = [250, 1e3, 2e3],
-    c = null,
+    r = n(535558),
+    a = n(611599),
+    s = n(350723);
+let l = new a.Vy("NativeFrameView"),
+    o = new Map(),
+    d = null,
+    c = [250, 1e3, 2e3],
     u = null,
-    _ = 0,
+    _ = null,
     E = 0,
-    A = !1,
+    A = 0,
     f = !1,
-    h = 0,
-    I = !1,
-    p = null,
+    h = !1,
+    I = 0,
+    p = !1,
     m = null,
     g = null,
-    T = new WeakSet(),
-    S = new Set();
-function N() {
+    T = null,
+    S = new WeakSet(),
+    N = new Set();
+function C() {
     let e = !1;
-    for (let t of S) {
+    for (let t of N) {
         if (!t.isConnected) {
-            S.delete(t);
+            N.delete(t);
             continue;
         }
         if ("function" != typeof t.getAnimations) return !0;
         let n = t.getAnimations();
         0 === n.length
-            ? S.delete(t)
+            ? N.delete(t)
             : n.some((e) => {
                   let { playState: t } = e;
                   return "running" === t;
@@ -37,56 +38,56 @@ function N() {
     }
     return e;
 }
-let C = new Set(),
-    O = new Set(),
-    R = null,
-    y = !1,
+let O = new Set(),
+    R = new Set(),
+    y = null,
     L = !1,
     b = !1,
-    D = new Set(),
-    v = new WeakMap(),
-    P = 1,
-    M = null,
-    U = new Set(),
+    D = !1,
+    v = new Set(),
+    P = new WeakMap(),
+    M = 1,
+    U = null,
     w = new Set(),
-    G = "",
-    x = !1,
-    k = null,
-    F = "",
-    B = /^(?:theme-|custom-theme-background$|custom-client-theme$)/;
-function V() {
-    let e = [...document.documentElement.classList].filter((e) => B.test(e)).sort(),
+    G = new Set(),
+    x = "",
+    k = !1,
+    F = null,
+    B = "",
+    V = /^(?:theme-|custom-theme-background$|custom-client-theme$)/;
+function H() {
+    let e = [...document.documentElement.classList].filter((e) => V.test(e)).sort(),
         t = document.querySelector("style[data-client-themes]")?.textContent ?? "";
     return `${e.join(" ")}
 ${t}`;
 }
-function H() {
-    let e = V();
-    e !== F && ((F = e), (x = !0), e$(!0));
+function j() {
+    let e = H();
+    e !== B && ((B = e), (k = !0), ez(!0));
 }
-let j = null,
-    W = "data-native-frame-view-hole",
-    Y = "data-native-frame-view-covered",
-    K = "data-native-frame-view-mask",
-    $ = "data-native-frame-view-floating",
-    z = "data-native-frame-view-pointer-scope",
-    X = `[${z}]`.repeat(4),
-    q = ["x", "y", "width", "height", "top-left", "top-right", "bottom-right", "bottom-left"],
-    Q = ["color", "image", "size", "position", "repeat", ...q];
-function J(e, t) {
+let W = null,
+    Y = "data-native-frame-view-hole",
+    K = "data-native-frame-view-covered",
+    $ = "data-native-frame-view-mask",
+    z = "data-native-frame-view-floating",
+    X = "data-native-frame-view-pointer-scope",
+    q = `[${X}]`.repeat(4),
+    Q = ["x", "y", "width", "height", "top-left", "top-right", "bottom-right", "bottom-left"],
+    J = ["color", "image", "size", "position", "repeat", ...Q];
+function Z(e, t) {
     let n = `var(--native-frame-view-hole-${e})`;
     return `radial-gradient(circle at ${t}, transparent calc(${n} - 1px), #000 ${n})`;
 }
-function Z(e, t, n) {
+function ee(e, t, n) {
     return `calc(var(--native-frame-view-hole-${e}) + var(--native-frame-view-hole-${t}) - var(--native-frame-view-hole-${n}))`;
 }
-let ee = `
-${Q.map((e) => `@property --native-frame-view-hole-${e} { syntax: '*'; inherits: false; }`).join("\n")}
-[${W}] {
+let et = `
+${J.map((e) => `@property --native-frame-view-hole-${e} { syntax: '*'; inherits: false; }`).join("\n")}
+[${Y}] {
   background: transparent !important;
 }
-[${W}]::before {
-  ${Q.map((e) => `--native-frame-view-hole-${e}: inherit;`).join("\n  ")}
+[${Y}]::before {
+  ${J.map((e) => `--native-frame-view-hole-${e}: inherit;`).join("\n  ")}
   content: '';
   position: absolute;
   inset: 0;
@@ -99,10 +100,10 @@ ${Q.map((e) => `@property --native-frame-view-hole-${e} { syntax: '*'; inherits:
   background-position: var(--native-frame-view-hole-position);
   background-repeat: var(--native-frame-view-hole-repeat);
   mask-image:
-    ${J("top-left", "100% 100%")},
-    ${J("top-right", "0 100%")},
-    ${J("bottom-right", "0 0")},
-    ${J("bottom-left", "100% 0")},
+    ${Z("top-left", "100% 100%")},
+    ${Z("top-right", "0 100%")},
+    ${Z("bottom-right", "0 0")},
+    ${Z("bottom-left", "100% 0")},
     linear-gradient(#000, #000),
     linear-gradient(#000, #000);
   mask-size:
@@ -114,19 +115,19 @@ ${Q.map((e) => `@property --native-frame-view-hole-${e} { syntax: '*'; inherits:
     var(--native-frame-view-hole-width) var(--native-frame-view-hole-height);
   mask-position:
     var(--native-frame-view-hole-x) var(--native-frame-view-hole-y),
-    ${Z("x", "width", "top-right")} var(--native-frame-view-hole-y),
-    ${Z("x", "width", "bottom-right")} ${Z("y", "height", "bottom-right")},
-    var(--native-frame-view-hole-x) ${Z("y", "height", "bottom-left")},
+    ${ee("x", "width", "top-right")} var(--native-frame-view-hole-y),
+    ${ee("x", "width", "bottom-right")} ${ee("y", "height", "bottom-right")},
+    var(--native-frame-view-hole-x) ${ee("y", "height", "bottom-left")},
     0 0,
     var(--native-frame-view-hole-x) var(--native-frame-view-hole-y);
   mask-repeat: no-repeat;
   /* The box less the hole, then the corners added back. */
   mask-composite: add, add, add, add, subtract, add;
 }
-[${Y}] {
+[${K}] {
   background: transparent !important;
 }
-[${K}] {
+[${$}] {
   mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
   mask-size: 100% 100%, var(--native-frame-view-hole-width) var(--native-frame-view-hole-height);
   mask-position: 0 0, var(--native-frame-view-hole-x) var(--native-frame-view-hole-y);
@@ -136,55 +137,55 @@ ${Q.map((e) => `@property --native-frame-view-hole-${e} { syntax: '*'; inherits:
   mask-composite: subtract;
 }
 /* Specific enough to win over the important rules that turn pointer events off, like Discord's animating layers. */
-html body ${X}, html body ${X} * {
+html body ${q}, html body ${q} * {
   pointer-events: auto !important;
 }`,
-    et = [
+    en = [
         ["--native-frame-view-hole-color", "backgroundColor"],
         ["--native-frame-view-hole-image", "backgroundImage"],
         ["--native-frame-view-hole-size", "backgroundSize"],
         ["--native-frame-view-hole-position", "backgroundPosition"],
         ["--native-frame-view-hole-repeat", "backgroundRepeat"],
     ],
-    en = new Map(),
     ei = new Map(),
-    er = new Set(),
-    ea = null,
-    es = [
+    er = new Map(),
+    ea = new Set(),
+    es = null,
+    el = [
         "(prefers-color-scheme: dark)",
         "(prefers-reduced-motion: reduce)",
         "(prefers-contrast: more)",
         "(forced-colors: active)",
         "(resolution: 2dppx)",
     ];
-function el(e) {
+function eo(e) {
     return "rgba(0, 0, 0, 0)" !== e.backgroundColor || "none" !== e.backgroundImage;
 }
-function eo(e, t) {
-    for (let [t] of (e.removeAttribute(W), et)) e.style.removeProperty(t);
-    for (let t of q) e.style.removeProperty(`--native-frame-view-hole-${t}`);
-    (t && (e.style.position = ""), en.delete(e), (f = !0));
+function ed(e, t) {
+    for (let [t] of (e.removeAttribute(Y), en)) e.style.removeProperty(t);
+    for (let t of Q) e.style.removeProperty(`--native-frame-view-hole-${t}`);
+    (t && (e.style.position = ""), ei.delete(e), (h = !0));
 }
-let ed = 2 / 64;
-function ec(e) {
+let ec = 2 / 64;
+function eu(e) {
     return Math.round(e * window.devicePixelRatio) / window.devicePixelRatio;
 }
-function eu(e) {
+function e_(e) {
     let t = parseFloat(e);
     return Number.isFinite(t) ? t : 0;
 }
-function e_(e) {
+function eE(e) {
     let { left: t, top: n, right: i, bottom: r } = e.getBoundingClientRect(),
         { borderLeftWidth: a, borderTopWidth: s } = getComputedStyle(e);
-    return { left: t, top: n, right: i, bottom: r, borderLeft: eu(a), borderTop: eu(s) };
+    return { left: t, top: n, right: i, bottom: r, borderLeft: e_(a), borderTop: e_(s) };
 }
-function eE(e, t, n) {
+function eA(e, t, n) {
     let i = n.left + n.borderLeft,
         r = n.top + n.borderTop,
-        a = ec(t.x),
-        s = ec(t.y),
-        l = ec(t.x + t.width) - a + ed,
-        o = ec(t.y + t.height) - s + ed;
+        a = eu(t.x),
+        s = eu(t.y),
+        l = eu(t.x + t.width) - a + ec,
+        o = eu(t.y + t.height) - s + ec;
     (e.style.setProperty("--native-frame-view-hole-x", `${a - i}px`),
         e.style.setProperty("--native-frame-view-hole-y", `${s - r}px`),
         e.style.setProperty("--native-frame-view-hole-width", `${l}px`),
@@ -194,7 +195,7 @@ function eE(e, t, n) {
         e.style.setProperty("--native-frame-view-hole-bottom-right", `${t.corners.bottomRight}px`),
         e.style.setProperty("--native-frame-view-hole-bottom-left", `${t.corners.bottomLeft}px`));
 }
-function eA(e) {
+function ef(e) {
     let { x: t, y: n, width: i, height: r } = e,
         a = t + i - 1,
         s = n + r - 1;
@@ -206,18 +207,18 @@ function eA(e) {
         [a, s],
     ];
 }
-function ef(e) {
-    let t = v.get(e);
-    return (null == t && ((t = P++), v.set(e, t)), t);
+function eh(e) {
+    let t = P.get(e);
+    return (null == t && ((t = M++), P.set(e, t)), t);
 }
-function eh() {
-    if (null != g) return g;
-    for (let e of l.values()) return e.iframe;
+function eI() {
+    if (null != T) return T;
+    for (let e of o.values()) return e.iframe;
     return null;
 }
-function eI(e, t) {
-    if (null == m) return !1;
-    let { x: n, y: i, width: r, height: a } = m,
+function ep(e, t) {
+    if (null == g) return !1;
+    let { x: n, y: i, width: r, height: a } = g,
         s = e.getBoundingClientRect();
     return (
         !(s.width <= 0) &&
@@ -228,38 +229,38 @@ function eI(e, t) {
         s.top < i + a + t
     );
 }
-let ep = new Set(["IMG", "VIDEO", "CANVAS", "IFRAME", "OBJECT", "EMBED", "INPUT", "TEXTAREA", "SELECT"]);
-function em(e) {
+let em = new Set(["IMG", "VIDEO", "CANVAS", "IFRAME", "OBJECT", "EMBED", "INPUT", "TEXTAREA", "SELECT"]);
+function eg(e) {
     return null != e && "" !== e && "none" !== e;
 }
-function eg(e) {
+function eT(e) {
     let t = getComputedStyle(e);
-    if (el(t) || em(t.boxShadow) || em(t.backdropFilter) || (em(t.outlineStyle) && parseFloat(t.outlineWidth) > 0))
+    if (eo(t) || eg(t.boxShadow) || eg(t.backdropFilter) || (eg(t.outlineStyle) && parseFloat(t.outlineWidth) > 0))
         return !0;
     for (let e of ["top", "right", "bottom", "left"])
-        if (parseFloat(t.getPropertyValue(`border-${e}-width`)) > 0 && em(t.getPropertyValue(`border-${e}-style`)))
+        if (parseFloat(t.getPropertyValue(`border-${e}-width`)) > 0 && eg(t.getPropertyValue(`border-${e}-style`)))
             return !0;
-    if (ep.has(e.tagName) || e instanceof SVGElement) return !0;
+    if (em.has(e.tagName) || e instanceof SVGElement) return !0;
     for (let t of ["::before", "::after"]) {
         let { content: n } = getComputedStyle(e, t);
-        if (em(n) && "normal" !== n) return !0;
+        if (eg(n) && "normal" !== n) return !0;
     }
     return [...e.childNodes].some((e) => e.nodeType === Node.TEXT_NODE && "" !== (e.textContent ?? "").trim());
 }
-function eT(e) {
+function eS(e) {
     if (!e.isConnected) return !1;
     let t = [e];
     for (let n = 0; n < t.length; n++) {
         if (n >= 200)
             return (function (e) {
-                let t = eh();
-                if (null == m || null == t) return !0;
-                let n = m;
-                return eR(() => {
-                    for (let [i, r] of eA(n))
+                let t = eI();
+                if (null == g || null == t) return !0;
+                let n = g;
+                return ey(() => {
+                    for (let [i, r] of ef(n))
                         for (let n of document.elementsFromPoint(i, r)) {
-                            if (n.contains(t) || en.has(n) || ei.has(n)) break;
-                            if (e.contains(n) && (n.checkVisibility?.({ opacityProperty: !0 }) ?? !0) && eg(n))
+                            if (n.contains(t) || ei.has(n) || er.has(n)) break;
+                            if (e.contains(n) && (n.checkVisibility?.({ opacityProperty: !0 }) ?? !0) && eT(n))
                                 return !0;
                         }
                     return !1;
@@ -267,8 +268,8 @@ function eT(e) {
             })(e);
         let i = t[n];
         if (i.checkVisibility?.({ opacityProperty: !0 }) === !1) continue;
-        let r = eI(i, 0);
-        if ((i.checkVisibility?.({ visibilityProperty: !0 }) ?? !0) && r && eg(i)) return !0;
+        let r = ep(i, 0);
+        if ((i.checkVisibility?.({ visibilityProperty: !0 }) ?? !0) && r && eT(i)) return !0;
         (!r &&
             (function (e) {
                 let t = getComputedStyle(e);
@@ -281,52 +282,52 @@ function eT(e) {
                     n(t.overflowY) &&
                     "static" !== t.position &&
                     "" !== t.position &&
-                    (em(t.transform) || em(t.filter))
+                    (eg(t.transform) || eg(t.filter))
                 );
             })(i)) ||
             t.push(...i.children);
     }
     return !1;
 }
-function eS(e) {
-    if (null == m || !(0, i.vq)(e, Element)) return !1;
-    let { x: t, y: n, width: r, height: a } = m,
+function eN(e) {
+    if (null == g || !(0, i.vq)(e, Element)) return !1;
+    let { x: t, y: n, width: r, height: a } = g,
         s = e.getBoundingClientRect();
     return s.right > t && s.left < t + r && s.bottom > n && s.top < n + a;
 }
-function eN(e) {
+function eC(e) {
     if (null == e || e === document || e === window) return !0;
     if (!(0, i.vq)(e, Element)) return !1;
-    for (let t of l.values()) if (e.contains(t.iframe)) return !0;
-    return !1;
-}
-function eC(e) {
-    let t = eO(e);
-    if (null == t) return !1;
-    for (let n of [...en.keys(), ...ei.keys(), ...er]) if (t.contains(n) && !n.contains(e)) return !0;
+    for (let t of o.values()) if (e.contains(t.iframe)) return !0;
     return !1;
 }
 function eO(e) {
+    let t = eR(e);
+    if (null == t) return !1;
+    for (let n of [...ei.keys(), ...er.keys(), ...ea]) if (t.contains(n) && !n.contains(e)) return !0;
+    return !1;
+}
+function eR(e) {
     let t = null;
     for (let n = e.parentElement; null != n && n !== document.body; n = n.parentElement)
         "none" === getComputedStyle(n).pointerEvents && (t = n);
     return t;
 }
-function eR(e) {
+function ey(e) {
     for (var t = arguments.length, n = Array(t > 1 ? t - 1 : 0), i = 1; i < t; i++) n[i - 1] = arguments[i];
-    let r = [...C, ...n].filter((e) => e?.isConnected === !0);
-    for (let e of r) e.setAttribute(z, "");
+    let r = [...O, ...n].filter((e) => e?.isConnected === !0);
+    for (let e of r) e.setAttribute(X, "");
     try {
         return e();
     } finally {
-        for (let e of r) e.removeAttribute(z);
+        for (let e of r) e.removeAttribute(X);
     }
 }
-function ey(e) {
+function eL(e) {
     let { iframe: t, clip: n } = e;
-    return eR(() => {
+    return ey(() => {
         let e = [];
-        for (let [i, r] of eA(n)) {
+        for (let [i, r] of ef(n)) {
             let n = document.elementsFromPoint(i, r),
                 a = n.findIndex((e) => e.contains(t));
             if (a < 0) {
@@ -334,8 +335,8 @@ function ey(e) {
                 continue;
             }
             for (let t of n.slice(a)) {
-                let n = ef(t);
-                if (en.has(t) || ei.has(t)) {
+                let n = eh(t);
+                if (ei.has(t) || er.has(t)) {
                     e.push(`${n}p`);
                     continue;
                 }
@@ -344,41 +345,41 @@ function ey(e) {
             }
             e.push("/");
         }
-        for (let t of O) e.push(`pin${ef(t)}`);
+        for (let t of R) e.push(`pin${eh(t)}`);
         return e.join(" ");
-    }, eO(t));
+    }, eR(t));
 }
-function eL() {
-    let e = g;
-    if (null != e && eC(e)) return ((b = !0), !0);
-    if (b || null == R || null == e) return !1;
-    for (let t of l.values()) if (t.iframe !== e && e7(t.iframe)?.clip != null) return !1;
-    let t = e7(e);
-    return t?.clip != null && JSON.stringify(t) === R.layout && ey({ iframe: e, clip: t.clip }) === R.value;
+function eb() {
+    let e = T;
+    if (null != e && eO(e)) return ((D = !0), !0);
+    if (D || null == y || null == e) return !1;
+    for (let t of o.values()) if (t.iframe !== e && e9(t.iframe)?.clip != null) return !1;
+    let t = e9(e);
+    return t?.clip != null && JSON.stringify(t) === y.layout && eL({ iframe: e, clip: t.clip }) === y.value;
 }
-function eb(e) {
-    if (((I = !1), (m = e[0]?.clip ?? null), (g = 1 === e.length ? e[0].iframe : null), (h = performance.now()), x)) {
-        for (let e of ((x = !1), ei.keys())) e.removeAttribute(Y);
-        for (let [e, t] of (ei.clear(), [...en])) eo(e, t);
+function eD(e) {
+    if (((p = !1), (g = e[0]?.clip ?? null), (T = 1 === e.length ? e[0].iframe : null), (I = performance.now()), k)) {
+        for (let e of ((k = !1), er.keys())) e.removeAttribute(K);
+        for (let [e, t] of (er.clear(), [...ei])) ed(e, t);
     }
-    null == ea &&
+    null == es &&
         e.length > 0 &&
-        (((ea = document.createElement("style")).textContent = ee), document.head.appendChild(ea));
+        (((es = document.createElement("style")).textContent = et), document.head.appendChild(es));
     let t = new Map(),
         n = new Set(),
         r = new Set(),
         a = new Set(),
         s = new Map();
     function l(e, n) {
-        !(!(0, i.vq)(e, HTMLElement) || t.has(e)) && (en.has(e) || ei.has(e) || el(getComputedStyle(e))) && t.set(e, n);
+        !(!(0, i.vq)(e, HTMLElement) || t.has(e)) && (ei.has(e) || er.has(e) || eo(getComputedStyle(e))) && t.set(e, n);
     }
     for (let { iframe: t, clip: i } of e) {
-        let e = t.closest(`[${$}]`),
+        let e = t.closest(`[${z}]`),
             o = new Set();
         for (let t = e; null != t; t = t.parentElement) o.add(t);
         for (let e = t.parentElement; null != e; e = e.parentElement) l(e, i);
-        for (let d of (eR(() => {
-            for (let [d, c] of eA(i)) {
+        for (let d of (ey(() => {
+            for (let [d, c] of ef(i)) {
                 let u = document.elementsFromPoint(d, c),
                     _ = u.findIndex((e) => e.contains(t));
                 if (!(_ < 0)) {
@@ -399,11 +400,11 @@ function eb(e) {
                                 ));
                 }
             }
-        }, eO(t)),
-        [...O]))
+        }, eR(t)),
+        [...R]))
             !d.isConnected || r.has(d) || "none" !== getComputedStyle(d).pointerEvents
-                ? O.delete(d)
-                : eS(d) && (n.add(d), l(d, i));
+                ? R.delete(d)
+                : eN(d) && (n.add(d), l(d, i));
     }
     let o = new Map(),
         d = [...a];
@@ -424,12 +425,12 @@ function eb(e) {
                 t.map((e) => [
                     e,
                     (function (e) {
-                        if (en.has(e))
+                        if (ei.has(e))
                             return [
                                 e.style.getPropertyValue("--native-frame-view-hole-color"),
                                 e.style.getPropertyValue("--native-frame-view-hole-image"),
                             ];
-                        let t = ei.get(e);
+                        let t = er.get(e);
                         if (null != t) return t;
                         let { backgroundColor: n, backgroundImage: i } = getComputedStyle(e);
                         return [n, i];
@@ -463,30 +464,30 @@ function eb(e) {
                 );
             }) && a.set(e, i.get(e));
         }
-        for (let e of ei.keys()) a.has(e) || e.removeAttribute(Y);
-        for (let t of a.keys()) (e.delete(t), ei.has(t) || t.setAttribute(Y, ""));
-        for (let [e, t] of (ei.clear(), a)) ei.set(e, t);
+        for (let e of er.keys()) a.has(e) || e.removeAttribute(K);
+        for (let t of a.keys()) (e.delete(t), er.has(t) || t.setAttribute(K, ""));
+        for (let [e, t] of (er.clear(), a)) er.set(e, t);
     })(t),
-    [...en]))
-        t.has(e) || eo(e, n);
-    for (let e of [...er])
+    [...ei]))
+        t.has(e) || ed(e, n);
+    for (let e of [...ea])
         o.has(e) ||
             (function (e) {
-                for (let t of (e.removeAttribute(K), q)) e.style.removeProperty(`--native-frame-view-hole-${t}`);
-                (er.delete(e), (f = !0));
+                for (let t of (e.removeAttribute($), Q)) e.style.removeProperty(`--native-frame-view-hole-${t}`);
+                (ea.delete(e), (h = !0));
             })(e);
     for (let e of t.keys())
         !(function (e) {
-            if (en.has(e)) return;
+            if (ei.has(e)) return;
             let t = getComputedStyle(e);
-            for (let [n, i] of et) e.style.setProperty(n, t[i]);
+            for (let [n, i] of en) e.style.setProperty(n, t[i]);
             let n = "static" === t.position;
-            (n && (e.style.position = "relative"), e.setAttribute(W, ""), en.set(e, n), (f = !0));
+            (n && (e.style.position = "relative"), e.setAttribute(Y, ""), ei.set(e, n), (h = !0));
         })(e);
-    for (let e of o.keys()) (e.setAttribute(K, ""), er.has(e) || (f = !0), er.add(e));
+    for (let e of o.keys()) (e.setAttribute($, ""), ea.has(e) || (h = !0), ea.add(e));
     let u = new Map([...t, ...o]),
-        _ = new Map([...u.keys()].map((e) => [e, e_(e)]));
-    for (let [e, t] of u) eE(e, t, _.get(e));
+        _ = new Map([...u.keys()].map((e) => [e, eE(e)]));
+    for (let [e, t] of u) eA(e, t, _.get(e));
     let E = { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
     for (let e of _.values())
         E = {
@@ -495,17 +496,17 @@ function eb(e) {
             right: Math.min(E.right, e.right),
             bottom: Math.min(E.bottom, e.bottom),
         };
-    p = u.size > 0 && 1 === e.length ? E : null;
+    m = u.size > 0 && 1 === e.length ? E : null;
     let A = new WeakSet([...t.keys(), ...n]);
     for (let { iframe: t } of e) for (let e = t; null != e; e = e.parentElement) A.add(e);
-    ((T = A),
+    ((S = A),
         (function (e, t) {
-            if (null == M) return;
+            if (null == U) return;
             let n = "";
-            for (let e of t) n += `${ef(e)},`;
-            for (let { iframe: t } of e) n += `|${ef(t)}`;
-            if (n === G) return;
-            G = n;
+            for (let e of t) n += `${eh(e)},`;
+            for (let { iframe: t } of e) n += `|${eh(t)}`;
+            if (n === x) return;
+            x = n;
             let i = new Set();
             function r(e) {
                 for (let t = e; null != t; t = t.parentElement)
@@ -513,28 +514,28 @@ function eb(e) {
             }
             for (let { iframe: t } of e) r(t);
             for (let e of t) r(e);
-            for (let e of w) i.has(e) || M.containers?.unobserve(e);
-            for (let e of i) w.has(e) || M.containers?.observe(e);
-            for (let e of (w.clear(), i)) w.add(e);
+            for (let e of G) i.has(e) || U.containers?.unobserve(e);
+            for (let e of i) G.has(e) || U.containers?.observe(e);
+            for (let e of (G.clear(), i)) G.add(e);
         })(e, n),
-        M?.mutations.takeRecords(),
-        (R = null),
-        (y = !0));
+        U?.mutations.takeRecords(),
+        (y = null),
+        (L = !0));
 }
-function eD(e) {
-    for (let [t, n] of ((m = e), [...en.keys(), ...er].map((e) => [e, e_(e)]))) eE(t, e, n);
-    (M?.mutations.takeRecords(), (I = !0));
+function ev(e) {
+    for (let [t, n] of ((g = e), [...ei.keys(), ...ea].map((e) => [e, eE(e)]))) eA(t, e, n);
+    (U?.mutations.takeRecords(), (p = !0));
 }
-let ev = null,
-    eP = null,
+let eP = null,
     eM = null,
     eU = null,
-    ew = 0,
-    eG = !1,
+    ew = null,
+    eG = 0,
     ex = !1,
-    ek = new Map(),
-    eF = new Set();
-function eB(e, t) {
+    ek = !1,
+    eF = new Map(),
+    eB = new Set();
+function eV(e, t) {
     let { x: n, y: i, width: r, height: a } = t;
     for (let t = 0; t < 5; t++)
         for (let s = 0; s < 5; s++) {
@@ -543,158 +544,158 @@ function eB(e, t) {
                 null == l ||
                 l === document.body ||
                 l === document.documentElement ||
-                (!e.contains(l) && !l.contains(e) && !en.has(l) && !ei.has(l) && ![...er].some((e) => e.contains(l)))
+                (!e.contains(l) && !l.contains(e) && !ei.has(l) && !er.has(l) && ![...ea].some((e) => e.contains(l)))
             )
                 return !1;
         }
     return !0;
 }
-function eV(e, t) {
+function eH(e, t) {
     if (t) {
-        if (eM === e) return;
-        ((eM = e), (eP = e), ej());
+        if (eU === e) return;
+        ((eU = e), (eM = e), eW());
         return;
     }
-    eM === e && ((eM = null), (eP = null), eU === e && (eU = null), ev === e && eW(!1));
+    eU === e && ((eU = null), (eM = null), ew === e && (ew = null), eP === e && eY(!1));
 }
-function eH(e) {
-    ev === e && (eM === e && ((eM = null), (eP = null), eU === e && (eU = null)), eW(!1, !1));
+function ej(e) {
+    eP === e && (eU === e && ((eU = null), (eM = null), ew === e && (ew = null)), eY(!1, !1));
 }
-function ej() {
-    let e = eP,
-        t = e4();
-    if (null == e || eU === e || null != ev || null != c || t?.setOnTop == null || (null != g && eC(g))) return;
-    let n = l.get(e),
+function eW() {
+    let e = eM,
+        t = e8();
+    if (null == e || ew === e || null != eP || null != u || t?.setOnTop == null || (null != T && eO(T))) return;
+    let n = o.get(e),
         i = n?.inputTarget,
         r = n?.input;
-    if (null == n || n.iframe !== g || null == i || null == r || n.inputSuspended || !r.idle() || null == m || N())
+    if (null == n || n.iframe !== T || null == i || null == r || n.inputSuspended || !r.idle() || null == g || C())
         return;
-    for (let e of C) e.isConnected || C.delete(e);
-    for (let e of eF) eT(e) || eF.delete(e);
-    if (eF.size > 0 || [...C].some((e) => !e.contains(n.iframe) && eT(e)) || [...O].some(eT) || !eB(i, m)) return;
-    ((ev = e), null != u && (clearTimeout(u), (u = null)));
-    let a = ++ew;
-    function o(t) {
-        ev === e && ew === a && ((ev = null), t && ((eU = e), (eP = null)), eX(), ez());
+    for (let e of O) e.isConnected || O.delete(e);
+    for (let e of eB) eS(e) || eB.delete(e);
+    if (eB.size > 0 || [...O].some((e) => !e.contains(n.iframe) && eS(e)) || [...R].some(eS) || !eV(i, g)) return;
+    ((eP = e), null != _ && (clearTimeout(_), (_ = null)));
+    let a = ++eG;
+    function s(t) {
+        eP === e && eG === a && ((eP = null), t && ((ew = e), (eM = null)), eq(), eX());
     }
     r.drained()
-        .then(() => (ev === e && ew === a && r.idle() ? t.setOnTop(e, !0) : null))
+        .then(() => (eP === e && eG === a && r.idle() ? t.setOnTop(e, !0) : null))
         .then(
             (e) => {
-                !0 !== e && o(!1 === e);
+                !0 !== e && s(!1 === e);
             },
             (t) => {
-                (s.warn(`frame view ${e} could not go on top`, t), o(!0));
+                (l.warn(`frame view ${e} could not go on top`, t), s(!0));
             },
         );
 }
-function eW() {
+function eY() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
         t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-        n = ev;
+        n = eP;
     if (null != n) {
         if (
-            ((ev = null),
-            ew++,
-            ek.clear(),
+            ((eP = null),
+            eG++,
+            eF.clear(),
             t &&
-                e4()
+                e8()
                     ?.setOnTop?.(n, !1)
-                    .catch((e) => s.warn(`frame view ${n} could not go back under`, e)),
+                    .catch((e) => l.warn(`frame view ${n} could not go back under`, e)),
             e)
         )
-            return void e$(!0);
-        (eX(), ez());
+            return void ez(!0);
+        (eq(), eX());
     }
 }
-function eY(e) {
-    null == ev ||
-        (e && (ex = !0),
-        eG ||
-            ((eG = !0),
+function eK(e) {
+    null == eP ||
+        (e && (ek = !0),
+        ex ||
+            ((ex = !0),
             requestAnimationFrame(() => {
-                eG = !1;
-                let e = null != ev ? l.get(ev) : null,
-                    t = new Map(ek);
-                ek.clear();
-                let n = ex;
-                if (((ex = !1), null != e)) {
-                    if (JSON.stringify(e7(e.iframe)) !== e.lastLayout) return void eW();
+                ex = !1;
+                let e = null != eP ? o.get(eP) : null,
+                    t = new Map(eF);
+                eF.clear();
+                let n = ek;
+                if (((ek = !1), null != e)) {
+                    if (JSON.stringify(e9(e.iframe)) !== e.lastLayout) return void eY();
                     for (let n of t.keys())
                         if (
-                            !(!n.isConnected || n === e.iframe || n.contains(e.iframe) || T.has(n)) &&
-                            eI(n, t.get(n) ?? 0)
+                            !(!n.isConnected || n === e.iframe || n.contains(e.iframe) || S.has(n)) &&
+                            ep(n, t.get(n) ?? 0)
                         ) {
-                            (eF.add(n), eW());
+                            (eB.add(n), eY());
                             return;
                         }
-                    n && null != e.inputTarget && null != m && !eB(e.inputTarget, m) && eW();
+                    n && null != e.inputTarget && null != g && !eV(e.inputTarget, g) && eY();
                 }
             })));
 }
-function eK() {
-    e$(
-        null == ev &&
+function e$() {
+    ez(
+        null == eP &&
             (function () {
-                let e = e4();
+                let e = e8();
                 if (null == e) return !1;
                 let t = !1;
-                for (let [n, i] of l) {
-                    let r = e7(i.iframe),
+                for (let [n, i] of o) {
+                    let r = e9(i.iframe),
                         a = JSON.stringify(r);
                     a !== i.lastLayout &&
                         ((i.lastLayout = a),
                         (t = !0),
-                        e.setLayout(n, r).catch((e) => s.warn(`frame view ${n} layout failed`, e)));
+                        e.setLayout(n, r).catch((e) => l.warn(`frame view ${n} layout failed`, e)));
                 }
                 return t;
             })(),
     );
 }
-function e$(e) {
-    if (0 !== l.size) {
-        if (null != ev) return void eW();
-        (e && (A = !0),
-            (_ = 0),
-            null != u && (clearTimeout(u), (u = null)),
+function ez(e) {
+    if (0 !== o.size) {
+        if (null != eP) return void eY();
+        (e && (f = !0),
             (E = 0),
-            (c ??= requestAnimationFrame(eQ)));
+            null != _ && (clearTimeout(_), (_ = null)),
+            (A = 0),
+            (u ??= requestAnimationFrame(eJ)));
     }
-}
-function ez() {
-    null != ev
-        ? eY(!0)
-        : 0 === l.size ||
-          null == m ||
-          L ||
-          ((L = !0),
-          requestAnimationFrame(() => {
-              ((L = !1), eL() || e$(!0));
-          }));
 }
 function eX() {
-    null == ev && null == u && l.size > 0 && (u = setTimeout(eq, d[_]));
+    null != eP
+        ? eK(!0)
+        : 0 === o.size ||
+          null == g ||
+          b ||
+          ((b = !0),
+          requestAnimationFrame(() => {
+              ((b = !1), eb() || ez(!0));
+          }));
 }
 function eq() {
-    if (((u = null), null == c && 0 !== l.size)) {
-        if (eL()) {
-            ((_ = Math.min(_ + 1, d.length - 1)), eX(), ej());
-            return;
-        }
-        ((A = !0),
-            (E = 9),
-            (_ = eQ() ? 0 : Math.min(_ + 1, d.length - 1)),
-            null != u && (clearTimeout(u), (u = null), eX()));
-    }
+    null == eP && null == _ && o.size > 0 && (_ = setTimeout(eQ, c[E]));
 }
 function eQ() {
-    c = null;
-    let e = e4();
+    if (((_ = null), null == u && 0 !== o.size)) {
+        if (eb()) {
+            ((E = Math.min(E + 1, c.length - 1)), eq(), eW());
+            return;
+        }
+        ((f = !0),
+            (A = 9),
+            (E = eJ() ? 0 : Math.min(E + 1, c.length - 1)),
+            null != _ && (clearTimeout(_), (_ = null), eq()));
+    }
+}
+function eJ() {
+    u = null;
+    let e = e8();
     if (null == e) return !1;
     let t = [],
         n = !1;
-    for (let [i, r] of l) {
-        let a = e7(r.iframe);
+    for (let [i, r] of o) {
+        let a = e9(r.iframe);
         a?.clip != null &&
             t.push({
                 iframe: r.iframe,
@@ -710,31 +711,31 @@ function eQ() {
                             let s = a.getBoundingClientRect(),
                                 l = Math.min(s.width, s.height),
                                 o = {
-                                    topLeft: e9(e.borderTopLeftRadius, l),
-                                    topRight: e9(e.borderTopRightRadius, l),
-                                    bottomRight: e9(e.borderBottomRightRadius, l),
-                                    bottomLeft: e9(e.borderBottomLeftRadius, l),
+                                    topLeft: te(e.borderTopLeftRadius, l),
+                                    topRight: te(e.borderTopRightRadius, l),
+                                    bottomRight: te(e.borderBottomRightRadius, l),
+                                    bottomLeft: te(e.borderBottomLeftRadius, l),
                                 };
                             if (o.topLeft <= 0 && o.topRight <= 0 && o.bottomRight <= 0 && o.bottomLeft <= 0) continue;
                             let d = {
-                                    left: eu(e.borderLeftWidth),
-                                    top: eu(e.borderTopWidth),
-                                    right: eu(e.borderRightWidth),
-                                    bottom: eu(e.borderBottomWidth),
+                                    left: e_(e.borderLeftWidth),
+                                    top: e_(e.borderTopWidth),
+                                    right: e_(e.borderRightWidth),
+                                    bottom: e_(e.borderBottomWidth),
                                 },
                                 c = t.x - (s.left + d.left),
                                 u = t.y - (s.top + d.top),
                                 _ = s.right - d.right - i,
                                 E = s.bottom - d.bottom - r;
-                            ((n.topLeft = Math.max(n.topLeft, te(o.topLeft - Math.min(d.left, d.top), c, u))),
-                                (n.topRight = Math.max(n.topRight, te(o.topRight - Math.min(d.right, d.top), _, u))),
+                            ((n.topLeft = Math.max(n.topLeft, tt(o.topLeft - Math.min(d.left, d.top), c, u))),
+                                (n.topRight = Math.max(n.topRight, tt(o.topRight - Math.min(d.right, d.top), _, u))),
                                 (n.bottomRight = Math.max(
                                     n.bottomRight,
-                                    te(o.bottomRight - Math.min(d.right, d.bottom), _, E),
+                                    tt(o.bottomRight - Math.min(d.right, d.bottom), _, E),
                                 )),
                                 (n.bottomLeft = Math.max(
                                     n.bottomLeft,
-                                    te(o.bottomLeft - Math.min(d.left, d.bottom), c, E),
+                                    tt(o.bottomLeft - Math.min(d.left, d.bottom), c, E),
                                 )));
                         }
                         let a = Math.min(t.width, t.height) / 2;
@@ -747,80 +748,80 @@ function eQ() {
                     })(r.iframe, a.clip),
                 },
             });
-        let l = JSON.stringify(a);
-        l !== r.lastLayout &&
-            ((r.lastLayout = l), (n = !0), e.setLayout(i, a).catch((e) => s.warn(`frame view ${i} layout failed`, e)));
+        let s = JSON.stringify(a);
+        s !== r.lastLayout &&
+            ((r.lastLayout = s), (n = !0), e.setLayout(i, a).catch((e) => l.warn(`frame view ${i} layout failed`, e)));
     }
-    let i = A;
-    ((A = !1), (f = !1));
-    let r = n || x || i,
-        a = 1 === t.length && eC(t[0].iframe);
-    if (a) (r && eD(t[0].clip), (r = !1), (b = !0));
-    else if (b) {
-        for (let e of ((b = !1), (r = !0), D)) {
-            if (!e.isConnected || !eS(e)) continue;
+    let i = f;
+    ((f = !1), (h = !1));
+    let r = n || k || i,
+        a = 1 === t.length && eO(t[0].iframe);
+    if (a) (r && ev(t[0].clip), (r = !1), (D = !0));
+    else if (D) {
+        for (let e of ((D = !1), (r = !0), v)) {
+            if (!e.isConnected || !eN(e)) continue;
             let t = getComputedStyle(e);
-            "none" === t.pointerEvents && el(t) && O.add(e);
+            "none" === t.pointerEvents && eo(t) && R.add(e);
         }
-        D.clear();
-    } else if (!x && !i) {
-        let e = performance.now() - h >= 250;
-        if (n && !e && 1 === t.length && en.size + er.size > 0 && null != p) {
+        v.clear();
+    } else if (!k && !i) {
+        let e = performance.now() - I >= 250;
+        if (n && !e && 1 === t.length && ei.size + ea.size > 0 && null != m) {
             let { x: e, y: n, width: i, height: a } = t[0].clip;
-            e >= p.left - 0.5 &&
-                n >= p.top - 0.5 &&
-                e + i <= p.right + 0.5 &&
-                n + a <= p.bottom + 0.5 &&
-                (eD(t[0].clip), (r = !1));
-        } else e && (n || E < 10) && (r = !0);
+            e >= m.left - 0.5 &&
+                n >= m.top - 0.5 &&
+                e + i <= m.right + 0.5 &&
+                n + a <= m.bottom + 0.5 &&
+                (ev(t[0].clip), (r = !1));
+        } else e && (n || A < 10) && (r = !0);
     }
-    if ((r && eb(t), 0 === l.size)) return n;
-    let o = n || f;
-    if ((E = o ? 0 : E + 1) < 10 || N()) c = requestAnimationFrame(eQ);
+    if ((r && eD(t), 0 === o.size)) return n;
+    let s = n || h;
+    if ((A = s ? 0 : A + 1) < 10 || C()) u = requestAnimationFrame(eJ);
     else {
-        if (a) return (eX(), o);
-        (I && eb(t),
-            y &&
-                ((y = !1),
+        if (a) return (eq(), s);
+        (p && eD(t),
+            L &&
+                ((L = !1),
                 (function (e) {
-                    if (((R = null), 1 !== e.length)) return;
+                    if (((y = null), 1 !== e.length)) return;
                     let { iframe: t } = e[0],
-                        n = e7(t);
-                    n?.clip != null && (R = { layout: JSON.stringify(n), value: ey({ iframe: t, clip: n.clip }) });
+                        n = e9(t);
+                    n?.clip != null && (y = { layout: JSON.stringify(n), value: eL({ iframe: t, clip: n.clip }) });
                 })(t)),
-            eX(),
-            ej());
+            eq(),
+            eW());
     }
-    return o;
+    return s;
 }
-function eJ(e) {
-    if (null != ev) {
+function eZ(e) {
+    if (null != eP) {
         let t = 200,
             n = !1;
         for (let r of e)
             if ("childList" === r.type) {
                 for (let e of r.addedNodes)
                     if ((0, i.vq)(e, Element) && !(t <= 0)) {
-                        for (let n of [e, ...e.querySelectorAll("*")].slice(0, t)) (t--, ek.set(n, 0));
+                        for (let n of [e, ...e.querySelectorAll("*")].slice(0, t)) (t--, eF.set(n, 0));
                         ("STYLE" === e.nodeName || "LINK" === e.nodeName) && (n = !0);
                     }
-            } else "attributes" === r.type && (0, i.vq)(r.target, Element) ? ek.set(r.target, 0) : (n = !0);
-        eY(n);
+            } else "attributes" === r.type && (0, i.vq)(r.target, Element) ? eF.set(r.target, 0) : (n = !0);
+        eK(n);
         return;
     }
     if (
         !(
-            0 === l.size ||
+            0 === o.size ||
             (function (e) {
-                let t = eh(),
+                let t = eI(),
                     n = !1,
                     r = null,
                     a = 200;
-                if (b) {
+                if (D) {
                     for (let t of e)
                         for (let e of t.addedNodes)
                             if ((0, i.vq)(e, Element) && !(a <= 0))
-                                for (let t of [e, ...e.querySelectorAll("*")].slice(0, a)) (a--, D.add(t));
+                                for (let t of [e, ...e.querySelectorAll("*")].slice(0, a)) (a--, v.add(t));
                     return !1;
                 }
                 for (let s of e) {
@@ -828,29 +829,29 @@ function eJ(e) {
                     let { target: e } = s;
                     if ("attributes" === s.type && (0, i.vq)(e, Element)) {
                         if ("class" !== s.attributeName && "style" !== s.attributeName) continue;
-                        let i = C.has(e);
-                        if (!i && !(null != t && e.contains(t)) && !eS(e)) continue;
+                        let i = O.has(e);
+                        if (!i && !(null != t && e.contains(t)) && !eN(e)) continue;
                         let r = "none" === getComputedStyle(e).pointerEvents;
-                        r && !i ? (C.add(e), (n = !0)) : !r && i && (C.delete(e), (n = !0));
+                        r && !i ? (O.add(e), (n = !0)) : !r && i && (O.delete(e), (n = !0));
                     } else if ("childList" === s.type) {
                         for (let e of s.addedNodes)
                             if ((0, i.vq)(e, Element))
                                 for (let i of [e, ...e.querySelectorAll("*")].slice(0, a)) {
-                                    if ((a--, !eS(i))) continue;
+                                    if ((a--, !eN(i))) continue;
                                     let e = getComputedStyle(i);
-                                    if ("none" === e.pointerEvents && el(e)) {
-                                        if ((r ??= null != t && eC(t))) {
-                                            D.add(i);
+                                    if ("none" === e.pointerEvents && eo(e)) {
+                                        if ((r ??= null != t && eO(t))) {
+                                            v.add(i);
                                             continue;
                                         }
                                         let e = i.parentElement;
                                         if (null != e && "none" === getComputedStyle(e).pointerEvents) continue;
-                                        (O.add(i), (n = !0));
+                                        (R.add(i), (n = !0));
                                     }
                                 }
                     }
                 }
-                return (n && e$(!0), n);
+                return (n && ez(!0), n);
             })(e)
         )
     ) {
@@ -862,24 +863,24 @@ function eJ(e) {
                 e.parentNode?.nodeName === "STYLE" ||
                 n.some((e) => "STYLE" === e.nodeName || "LINK" === e.nodeName)
             )
-                return void e$(!0);
+                return void ez(!0);
             if ("childList" === t.type) {
-                if (n.some((e) => (0, i.vq)(e, Element) && (null != m || eN(e)))) return void e$(!0);
-            } else if ((0, i.vq)(e, Element) && (T.has(e) || eN(e))) return void e$(!0);
+                if (n.some((e) => (0, i.vq)(e, Element) && (null != g || eC(e)))) return void ez(!0);
+            } else if ((0, i.vq)(e, Element) && (S.has(e) || eC(e))) return void ez(!0);
         }
-        e.some((e) => "attributes" === e.type) && ez();
+        e.some((e) => "attributes" === e.type) && eX();
     }
 }
-function eZ() {
-    if (null == M) return;
+function e0() {
+    if (null == U) return;
     let e = new Set();
-    for (let t of l.values()) for (let n = t.iframe; null != n; n = n.parentElement) e.add(n);
-    for (let t of U) e.has(t) || M.ancestors?.unobserve(t);
-    for (let t of e) U.has(t) || M.ancestors?.observe(t);
-    for (let t of (U.clear(), e)) U.add(t);
+    for (let t of o.values()) for (let n = t.iframe; null != n; n = n.parentElement) e.add(n);
+    for (let t of w) e.has(t) || U.ancestors?.unobserve(t);
+    for (let t of e) w.has(t) || U.ancestors?.observe(t);
+    for (let t of (w.clear(), e)) w.add(t);
 }
-let e0 = ["left", "middle", "right"],
-    e1 = {
+let e1 = ["left", "middle", "right"],
+    e2 = {
         pointer: "default",
         hand: "pointer",
         crosshair: "crosshair",
@@ -925,14 +926,14 @@ let e0 = ["left", "middle", "right"],
         custom: "default",
         null: "default",
     },
-    e2 = "data-native-frame-view-cursor",
-    e3 = null,
-    e6 = new Map(),
-    e5 = 1;
-function e4() {
+    e3 = "data-native-frame-view-cursor",
+    e6 = null,
+    e5 = new Map(),
+    e4 = 1;
+function e8() {
     return window.DiscordNative?.frameView ?? null;
 }
-function e8(e, t) {
+function e7(e, t) {
     let n = Math.max(e.x, t.left),
         i = Math.max(e.y, t.top);
     return {
@@ -942,7 +943,7 @@ function e8(e, t) {
         height: Math.max(0, Math.min(e.y + e.height, t.bottom) - i),
     };
 }
-function e7(e) {
+function e9(e) {
     if (!e.isConnected) return null;
     let t = e.getBoundingClientRect();
     if (t.width <= 0 || t.height <= 0) return null;
@@ -950,23 +951,23 @@ function e7(e) {
         { devicePixelRatio: i } = window;
     if (!e.checkVisibility({ opacityProperty: !0, visibilityProperty: !0 }))
         return { frame: n, clip: null, devicePixelRatio: i };
-    let r = e8(n, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight });
+    let r = e7(n, { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight });
     for (let t = e.parentElement; null != t && r.width > 0; t = t.parentElement) {
         let { overflowX: e, overflowY: n } = getComputedStyle(t);
-        ("visible" !== e || "visible" !== n) && (r = e8(r, t.getBoundingClientRect()));
+        ("visible" !== e || "visible" !== n) && (r = e7(r, t.getBoundingClientRect()));
     }
     return {
         frame: n,
         clip:
             (r = (function (e, t) {
                 let { x: n, y: i, width: r, height: a } = e,
-                    s = Math.ceil(n * t - tt) / t,
-                    l = Math.ceil(i * t - tt) / t;
+                    s = Math.ceil(n * t - tn) / t,
+                    l = Math.ceil(i * t - tn) / t;
                 return {
                     x: s,
                     y: l,
-                    width: Math.max(0, Math.floor((n + r) * t + tt) / t - s),
-                    height: Math.max(0, Math.floor((i + a) * t + tt) / t - l),
+                    width: Math.max(0, Math.floor((n + r) * t + tn) / t - s),
+                    height: Math.max(0, Math.floor((i + a) * t + tn) / t - l),
                 };
             })(r, i)).width > 0 && r.height > 0
                 ? r
@@ -974,40 +975,40 @@ function e7(e) {
         devicePixelRatio: i,
     };
 }
-function e9(e, t) {
-    let n = eu(e);
+function te(e, t) {
+    let n = e_(e);
     return /^[\d.]+%/.test(e) ? (n / 100) * t : n;
 }
-function te(e, t, n) {
+function tt(e, t, n) {
     let i = Math.max(0, t),
         r = Math.max(0, n);
     return i < e && r < e ? e - Math.min(i, r) : 0;
 }
-let tt = 1 / 64;
-function tn(e) {
-    for (let [t, n] of l) if (n.iframe === e) return t;
+let tn = 1 / 64;
+function ti(e) {
+    for (let [t, n] of o) if (n.iframe === e) return t;
     return null;
 }
-let ti = null;
+let tr = null;
 n.d(
     t,
     {},
     {
         FO: function (e) {
-            let t = e4(),
-                n = tn(e);
-            return null != n && t?.openDevTools != null && (ti ??= t.canOpenDevTools?.() === !0)
+            let t = e8(),
+                n = ti(e);
+            return null != n && t?.openDevTools != null && (tr ??= t.canOpenDevTools?.() === !0)
                 ? async () => {
                       try {
                           await t.openDevTools?.(n);
                       } catch (e) {
-                          s.warn(`frame view ${n} DevTools did not open`, e);
+                          l.warn(`frame view ${n} DevTools did not open`, e);
                       }
                   }
                 : null;
         },
         H3: function (e) {
-            for (let t of l.values())
+            for (let t of o.values())
                 if (t.source === e) {
                     if (null == t.shell || t.shell.closed) return null;
                     return {
@@ -1023,67 +1024,68 @@ n.d(
                 }
             return null;
         },
-        H9: function () {
-            return null != e4();
+        H9: function (e) {
+            let t = e8();
+            return null != t && (1 === e || !0 === t.supportsShimPort);
         },
-        KQ: $,
+        KQ: z,
         oe: function (e, t) {
-            let n = e4(),
-                i = tn(e);
+            let n = e8(),
+                i = ti(e);
             return null == n || null == i ? null : n.capture(i, t);
         },
         r8: function (e) {
-            let t = tn(e);
-            return null != t && j === t;
+            let t = ti(e);
+            return null != t && W === t;
         },
         t8: function (e) {
-            return null != tn(e);
+            return null != ti(e);
         },
-        xW: function (e, t, n, r, d) {
-            let c = e4();
-            if (null == c || e.ownerDocument !== document) return null;
-            (null == k &&
-                ((F = V()),
-                (k = new MutationObserver(H)).observe(document.documentElement, {
+        xW: function (e, t, n, a, c) {
+            let u = e8();
+            if (null == u || e.ownerDocument !== document) return null;
+            (null == F &&
+                ((B = H()),
+                (F = new MutationObserver(j)).observe(document.documentElement, {
                     attributes: !0,
                     attributeFilter: ["class"],
                 }),
-                k.observe(document.head, { childList: !0, subtree: !0, characterData: !0 })),
-                o !== c &&
-                    ((o = c),
-                    c.onMessage((e, t, n) => {
-                        let i = l.get(e);
+                F.observe(document.head, { childList: !0, subtree: !0, characterData: !0 })),
+                d !== u &&
+                    ((d = u),
+                    u.onMessage((e, t, n) => {
+                        let i = o.get(e);
                         null != i &&
                             window.dispatchEvent(new MessageEvent("message", { data: t, origin: n, source: i.source }));
                     }),
-                    c.onLoad((e) => l.get(e)?.onLoad()),
-                    c.onCursor((e, t) => {
-                        let n = l.get(e)?.inputTarget;
+                    u.onLoad((e) => o.get(e)?.onLoad()),
+                    u.onCursor((e, t) => {
+                        let n = o.get(e)?.inputTarget;
                         null != n &&
                             (function (e, t, n) {
-                                let i = e6.get(e);
+                                let i = e5.get(e);
                                 if (null == i) {
-                                    null == e3 &&
-                                        ((e3 = document.createElement("style")), document.head.appendChild(e3));
-                                    let n = e3.sheet;
+                                    null == e6 &&
+                                        ((e6 = document.createElement("style")), document.head.appendChild(e6));
+                                    let n = e6.sheet;
                                     if (null == n) return;
-                                    let r = e5++;
-                                    t.setAttribute(e2, String(r));
-                                    let a = n.insertRule(`[${e2}="${r}"] {}`, n.cssRules.length);
-                                    ((i = n.cssRules[a]), e6.set(e, i));
+                                    let r = e4++;
+                                    t.setAttribute(e3, String(r));
+                                    let a = n.insertRule(`[${e3}="${r}"] {}`, n.cssRules.length);
+                                    ((i = n.cssRules[a]), e5.set(e, i));
                                 }
                                 i.style.cursor = n;
-                            })(e, n, Object.hasOwn(e1, t) ? e1[t] : t.includes("-panning") ? "all-scroll" : "default");
+                            })(e, n, Object.hasOwn(e2, t) ? e2[t] : t.includes("-panning") ? "all-scroll" : "default");
                     }),
-                    c.onUnder?.(eH),
-                    c.onExit((e, t) => {
+                    u.onUnder?.(ej),
+                    u.onExit((e, t) => {
                         var n, i;
                         let r,
                             a,
                             s,
-                            o = l.get(e);
-                        null != o &&
-                            ((n = o.iframe),
+                            l = o.get(e);
+                        null != l &&
+                            ((n = l.iframe),
                             (i = t),
                             null !=
                             (s =
@@ -1101,36 +1103,42 @@ n.d(
                                 ? s.focus()
                                 : n.blur());
                     }),
-                    c.onFocus((e, t) => {
-                        if (l.has(e)) {
+                    u.onFocus((e, t) => {
+                        if (o.has(e)) {
                             if (t) {
-                                ((j = e), (0, a.XC)(window, !0));
+                                ((W = e), (0, s.XC)(window, !0));
                                 return;
                             }
-                            (j === e && (j = null), document.hasFocus() || (0, a.XC)(window, !1));
+                            (W === e && (W = null), document.hasFocus() || (0, s.XC)(window, !1));
                         }
                     })));
-            let _ = (function (e, t) {
+            let E = (function (e, t) {
                 let { port1: n } = new MessageChannel();
                 return (
                     Object.defineProperty(n, "postMessage", {
-                        value: (n, i) => {
-                            e.postMessage(t, n, "string" == typeof i ? i : "/").catch(() => {});
+                        value: (i, a, s) => {
+                            if (s?.length === 1 && (0, r.Hm)(i) && "connection_open" === i[r.Y5]) {
+                                let e = o.get(t);
+                                e?.source === n &&
+                                    e.shell?.postMessage({ message: i, targetOrigin: a }, window.location.origin, s);
+                                return;
+                            }
+                            e.postMessage(t, i, "string" == typeof a ? a : "/").catch(() => {});
                         },
                     }),
                     n
                 );
-            })(c, t);
-            (Object.defineProperty(e, "contentWindow", { configurable: !0, get: () => _ }),
+            })(u, t);
+            (Object.defineProperty(e, "contentWindow", { configurable: !0, get: () => E }),
                 Object.defineProperty(e, "src", { configurable: !0, get: () => n.src }));
-            let E = e.parentElement,
-                f =
-                    null != E
+            let A = e.parentElement,
+                h =
+                    null != A
                         ? (function (e, t, n) {
                               let i = new AbortController(),
                                   { signal: r } = i,
                                   a = !1,
-                                  l = !1,
+                                  s = !1,
                                   o = !1,
                                   d = !1,
                                   c = null,
@@ -1160,14 +1168,14 @@ n.d(
                                   ((d = !0),
                                       A(
                                           e.sendInput(t, n).then(i, (e) => {
-                                              (s.warn(`frame view ${t} input failed`, e), i());
+                                              (l.warn(`frame view ${t} input failed`, e), i());
                                           }),
                                       ));
                               }
                               function h(n) {
                                   let i = null != c ? [c, n] : [n];
                                   for (let n of ((c = null), i))
-                                      A(e.sendInput(t, n).catch((e) => s.warn(`frame view ${t} input failed`, e)));
+                                      A(e.sendInput(t, n).catch((e) => l.warn(`frame view ${t} input failed`, e)));
                               }
                               function I(e, t, i) {
                                   n.addEventListener(
@@ -1198,24 +1206,24 @@ n.d(
                               }
                               function m(e) {
                                   let i = document.elementFromPoint(e.clientX, e.clientY);
-                                  (null != i && n.contains(i)) || (h(p("mouseLeave", e)), eV(t, !1));
+                                  (null != i && n.contains(i)) || (h(p("mouseLeave", e)), eH(t, !1));
                               }
                               (I("pointerdown", (e) => {
-                                  "mouse" === e.pointerType && (n.setPointerCapture(e.pointerId), (l = !0));
+                                  "mouse" === e.pointerType && (n.setPointerCapture(e.pointerId), (s = !0));
                               }),
                                   I("lostpointercapture", (e) => {
-                                      ((l = !1), eP === t && ej(), o && ((o = !1), m(e)));
+                                      ((s = !1), eM === t && eW(), o && ((o = !1), m(e)));
                                   }),
                                   I("mousedown", (e) => {
-                                      (e.preventDefault(), (u = e.buttons), ev === t && eW());
-                                      let n = e0[e.button];
+                                      (e.preventDefault(), (u = e.buttons), eP === t && eY());
+                                      let n = e1[e.button];
                                       null != n && h({ ...p("mouseDown", e), button: n, clickCount: e.detail });
                                   }),
                                   I("mouseup", (e) => {
                                       u = e.buttons;
-                                      let n = e0[e.button];
+                                      let n = e1[e.button];
                                       (null != n && h({ ...p("mouseUp", e), button: n, clickCount: e.detail }),
-                                          eP === t && ej());
+                                          eM === t && eW());
                                   }));
                               let g = !1;
                               for (let e of (n.addEventListener(
@@ -1223,18 +1231,18 @@ n.d(
                                   (e) => {
                                       (g = "mouse" === e.pointerType) &&
                                           !a &&
-                                          ((u = e.buttons), f(p("mouseMove", e)), eV(t, !0));
+                                          ((u = e.buttons), f(p("mouseMove", e)), eH(t, !0));
                                   },
                                   { signal: r },
                               ),
                               I("mousemove", (e) => {
-                                  g || ((u = e.buttons), f(p("mouseMove", e)), eV(t, !0));
+                                  g || ((u = e.buttons), f(p("mouseMove", e)), eH(t, !0));
                               }),
                               I("mouseenter", (e) => {
-                                  (h(p("mouseEnter", e)), eV(t, !0));
+                                  (h(p("mouseEnter", e)), eH(t, !0));
                               }),
                               I("mouseleave", (e) => {
-                                  if (l) {
+                                  if (s) {
                                       o = !0;
                                       return;
                                   }
@@ -1261,115 +1269,115 @@ n.d(
                                   r.addEventListener("abort", () => {
                                       ((c = null),
                                           (function (e, t) {
-                                              let n = e6.get(e);
+                                              let n = e5.get(e);
                                               if (null == n) return;
-                                              (e6.delete(e), t.removeAttribute(e2));
-                                              let i = e3?.sheet;
+                                              (e5.delete(e), t.removeAttribute(e3));
+                                              let i = e6?.sheet;
                                               if (null == i) return;
                                               let r = [...i.cssRules].indexOf(n);
                                               r >= 0 && i.deleteRule(r);
                                           })(t, n),
-                                          eV(t, !1));
+                                          eH(t, !1));
                                   }),
                                   {
                                       abort: () => i.abort(),
                                       setSuspended(e) {
                                           (e && !a && h({ type: "mouseLeave", x: 0, y: 0, modifiers: [] }), (a = e));
                                       },
-                                      idle: () => 0 === u && !l,
+                                      idle: () => 0 === u && !s,
                                       drained: () =>
                                           0 !== _ || d || null != c ? new Promise((e) => E.push(e)) : Promise.resolve(),
                                   }
                               );
-                          })(c, t, E)
+                          })(u, t, A)
                         : null,
-                h = n.colorScheme,
-                I = {
+                I = n.colorScheme,
+                p = {
                     iframe: e,
-                    source: _,
+                    source: E,
                     shell: null,
-                    onLoad: r,
-                    inputTarget: E,
+                    onLoad: a,
+                    inputTarget: A,
                     lastLayout: null,
                     inputSuspended: !1,
-                    input: f,
+                    input: h,
                 },
-                m = new AbortController();
-            function N() {
-                l.get(t) === I &&
-                    (l.delete(t),
-                    g === e && (g = null),
-                    ev === t && (ev = null),
-                    ew++,
+                g = new AbortController();
+            function C() {
+                o.get(t) === p &&
+                    (o.delete(t),
+                    T === e && (T = null),
                     eP === t && (eP = null),
+                    eG++,
                     eM === t && (eM = null),
                     eU === t && (eU = null),
-                    M?.visibility?.unobserve(e),
-                    eZ(),
-                    f?.abort(),
-                    m.abort(),
-                    j === t && ((j = null), document.hasFocus() || (0, a.XC)(window, !1)),
+                    ew === t && (ew = null),
+                    U?.visibility?.unobserve(e),
+                    e0(),
+                    h?.abort(),
+                    g.abort(),
+                    W === t && ((W = null), document.hasFocus() || (0, s.XC)(window, !1)),
                     Reflect.deleteProperty(e, "contentWindow"),
                     Reflect.deleteProperty(e, "src"),
-                    0 === l.size &&
-                        (null != M &&
-                            (M.controller.abort(),
-                            M.mutations.disconnect(),
-                            M.ancestors?.disconnect(),
-                            M.containers?.disconnect(),
-                            M.visibility?.disconnect(),
-                            (M = null),
-                            U.clear(),
+                    0 === o.size &&
+                        (null != U &&
+                            (U.controller.abort(),
+                            U.mutations.disconnect(),
+                            U.ancestors?.disconnect(),
+                            U.containers?.disconnect(),
+                            U.visibility?.disconnect(),
+                            (U = null),
                             w.clear(),
-                            (G = ""),
-                            S.clear(),
-                            C.clear(),
+                            G.clear(),
+                            (x = ""),
+                            N.clear(),
                             O.clear(),
-                            D.clear(),
-                            (b = !1),
-                            eF.clear(),
-                            (ev = null),
+                            R.clear(),
+                            v.clear(),
+                            (D = !1),
+                            eB.clear(),
                             (eP = null),
                             (eM = null),
                             (eU = null),
-                            ek.clear(),
-                            (R = null),
-                            (y = !1),
-                            (p = null),
-                            (A = !1),
-                            null != u && (clearTimeout(u), (u = null))),
-                        eb([]),
-                        k?.disconnect(),
-                        (k = null),
-                        (x = !1)));
+                            (ew = null),
+                            eF.clear(),
+                            (y = null),
+                            (L = !1),
+                            (m = null),
+                            (f = !1),
+                            null != _ && (clearTimeout(_), (_ = null))),
+                        eD([]),
+                        F?.disconnect(),
+                        (F = null),
+                        (k = !1)));
             }
             return (
                 e.addEventListener(
                     "focus",
                     () => {
                         setTimeout(() => {
-                            l.get(t) === I &&
+                            o.get(t) === p &&
                                 document.activeElement === e &&
-                                c.enter(t).catch((e) => s.warn(`frame view ${t} focus failed`, e));
+                                u.enter(t).catch((e) => l.warn(`frame view ${t} focus failed`, e));
                         }, 0);
                     },
-                    { signal: m.signal },
+                    { signal: g.signal },
                 ),
-                l.set(t, I),
+                o.set(t, p),
                 !(function () {
-                    if (null != M) return;
+                    if (null != U) return;
                     let e = new AbortController(),
                         { signal: t } = e,
                         n = { capture: !0, signal: t },
                         r = { capture: !0, passive: !0, signal: t };
-                    for (let n of ((M = {
+                    for (let n of ((U = {
                         controller: e,
-                        mutations: new MutationObserver(eJ),
-                        ancestors: "u" > typeof ResizeObserver ? new ResizeObserver(eK) : null,
-                        containers: "u" > typeof ResizeObserver ? new ResizeObserver(ez) : null,
+                        mutations: new MutationObserver(eZ),
+                        ancestors: "u" > typeof ResizeObserver ? new ResizeObserver(e$) : null,
+                        containers: "u" > typeof ResizeObserver ? new ResizeObserver(eX) : null,
                         visibility:
                             "u" > typeof IntersectionObserver
-                                ? new IntersectionObserver(() => e$(!0), {
+                                ? new IntersectionObserver(() => ez(!0), {
                                       threshold: [0, 0.01, 0.25, 0.5, 0.75, 0.99, 1],
                                   })
                                 : null,
@@ -1379,42 +1387,42 @@ n.d(
                         attributes: !0,
                         attributeFilter: ["class", "style", "hidden", "open", "data-theme"],
                     }),
-                    M.mutations.observe(document.head, { subtree: !0, childList: !0, characterData: !0 }),
-                    window.addEventListener("resize", () => e$(!1), { signal: t }),
+                    U.mutations.observe(document.head, { subtree: !0, childList: !0, characterData: !0 }),
+                    window.addEventListener("resize", () => ez(!1), { signal: t }),
                     document.addEventListener(
                         "scroll",
                         (e) => {
-                            eN(e.target) && e$(!1);
+                            eC(e.target) && ez(!1);
                         },
                         r,
                     ),
                     ["pointerover", "pointerout", "pointerdown", "pointerup", "focusin", "focusout"]))
-                        document.addEventListener(n, ez, r);
+                        document.addEventListener(n, eX, r);
                     for (let e of ["transitionrun", "animationstart"])
                         document.addEventListener(
                             e,
                             (t) => {
                                 let { target: n } = t;
                                 if ((0, i.vq)(n, Element)) {
-                                    if (null != ev) {
-                                        (ek.set(n, 64), eY(!1));
+                                    if (null != eP) {
+                                        (eF.set(n, 64), eK(!1));
                                         return;
                                     }
                                     (!(function (e) {
-                                        let t = eh(),
+                                        let t = eI(),
                                             n = e;
                                         for (let e = 0; null != n && e < 40; e++, n = n.parentElement) {
-                                            if (C.has(n)) return;
+                                            if (O.has(n)) return;
                                             if (
                                                 "none" === getComputedStyle(n).pointerEvents &&
-                                                ((null != t && n.contains(t)) || eS(n))
+                                                ((null != t && n.contains(t)) || eN(n))
                                             ) {
-                                                (C.add(n), e$(!0));
+                                                (O.add(n), ez(!0));
                                                 return;
                                             }
                                         }
                                     })(n),
-                                        eN(n) ? (S.add(n), e$(!0)) : "transitionrun" === e && T.has(n) && e$(!0));
+                                        eC(n) ? (N.add(n), ez(!0)) : "transitionrun" === e && S.has(n) && ez(!0));
                                 }
                             },
                             n,
@@ -1425,12 +1433,12 @@ n.d(
                             (e) => {
                                 let { target: t } = e;
                                 if ((0, i.vq)(t, Element)) {
-                                    null != ev && (ek.set(t, 0), eY(!1));
-                                    for (let e of [...C])
+                                    null != eP && (eF.set(t, 0), eK(!1));
+                                    for (let e of [...O])
                                         e.contains(t) &&
                                             ((e.isConnected && "none" === getComputedStyle(e).pointerEvents) ||
-                                                (C.delete(e), e$(!0)));
-                                    S.delete(t) && e$(!0);
+                                                (O.delete(e), ez(!0)));
+                                    N.delete(t) && ez(!0);
                                 }
                             },
                             n,
@@ -1439,53 +1447,53 @@ n.d(
                         "load",
                         (e) => {
                             let { target: t } = e;
-                            (0, i.vq)(t, HTMLLinkElement) && e$(!0);
+                            (0, i.vq)(t, HTMLLinkElement) && ez(!0);
                         },
                         n,
                     ),
-                    es))
-                        window.matchMedia(e).addEventListener("change", () => e$(!0), { signal: t });
-                    for (let e of ["dragstart", "dragenter"]) document.addEventListener(e, () => eW(), r);
+                    el))
+                        window.matchMedia(e).addEventListener("change", () => ez(!0), { signal: t });
+                    for (let e of ["dragstart", "dragenter"]) document.addEventListener(e, () => eY(), r);
                     document.addEventListener(
                         "pointerover",
                         (e) => {
                             let { target: t } = e;
-                            if (null == eM) return;
-                            let n = l.get(eM)?.inputTarget;
-                            (null != n && (0, i.vq)(t, Element) && n.contains(t)) || eV(eM, !1);
+                            if (null == eU) return;
+                            let n = o.get(eU)?.inputTarget;
+                            (null != n && (0, i.vq)(t, Element) && n.contains(t)) || eH(eU, !1);
                         },
                         r,
                     );
                 })(),
-                M?.visibility?.observe(e),
-                eZ(),
-                c.create(t, n).then(
+                U?.visibility?.observe(e),
+                e0(),
+                u.create(t, n).then(
                     (e) => {
-                        l.get(t) === I &&
-                            ((I.shell = window.open(e.url, e.name)),
-                            null == I.shell &&
-                                (s.error(`frame view ${t} shell did not open`),
-                                N(),
-                                c.destroy(t).catch(() => {}),
-                                d?.()));
+                        o.get(t) === p &&
+                            ((p.shell = window.open(e.url, e.name)),
+                            null == p.shell &&
+                                (l.error(`frame view ${t} shell did not open`),
+                                C(),
+                                u.destroy(t).catch(() => {}),
+                                c?.()));
                     },
                     (e) => {
-                        l.get(t) === I && (s.error(`frame view ${t} was not created`, e), N(), d?.());
+                        o.get(t) === p && (l.error(`frame view ${t} was not created`, e), C(), c?.());
                     },
                 ),
-                e$(!0),
+                ez(!0),
                 {
                     destroy() {
-                        l.get(t) === I && (N(), c.destroy(t).catch(() => {}));
+                        o.get(t) === p && (C(), u.destroy(t).catch(() => {}));
                     },
                     setInputSuspended(e) {
-                        ((I.inputSuspended = e), e && ev === t && eW(), f?.setSuspended(e));
+                        ((p.inputSuspended = e), e && eP === t && eY(), h?.setSuspended(e));
                     },
                     setColorScheme(e) {
-                        e !== h &&
-                            l.get(t) === I &&
-                            ((h = e),
-                            c.setColorScheme(t, e).catch((e) => s.warn(`frame view ${t} color scheme failed`, e)));
+                        e !== I &&
+                            o.get(t) === p &&
+                            ((I = e),
+                            u.setColorScheme(t, e).catch((e) => l.warn(`frame view ${t} color scheme failed`, e)));
                     },
                 }
             );
