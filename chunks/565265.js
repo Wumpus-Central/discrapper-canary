@@ -21,7 +21,7 @@ function g(e) {
         e.className.includes("emojiContainer")
     );
 }
-class b extends i.Component {
+class p extends i.Component {
     handleOpenTopic = (e) => {
         let n = e.target;
         if ((0, a.vq)(n)) {
@@ -33,6 +33,9 @@ class b extends i.Component {
             let { default: e } = await Promise.all([l.e(921903), l.e(608939)]).then(l.bind(l, 181094));
             return (n) => (0, t.jsx)(e, { ...n, ...this.props });
         });
+    };
+    handleOpenTopicFromControl = (e) => {
+        (e.stopPropagation(), this.handleOpenTopic(e));
     };
     handleContextMenu = (e) => {
         let { channel: n, guild: i } = this.props;
@@ -76,7 +79,7 @@ class b extends i.Component {
                           onClick: this.handleOpenTopic,
                           children: [
                               (0, t.jsx)(o.D, {
-                                  onClick: this.handleOpenTopic,
+                                  onClick: this.handleOpenTopicFromControl,
                                   "aria-label": m.intl.string(m.t.mKwsSp),
                                   className: A.h8,
                               }),
@@ -95,4 +98,4 @@ class b extends i.Component {
             : null;
     }
 }
-l.d(n, {}, { A: b });
+l.d(n, {}, { A: p });
