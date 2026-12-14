@@ -3,10 +3,10 @@ var n = l(478676),
     i = l.n(n);
 let a = "conjure://",
     r = /^\d{17,20}$/,
-    u = /^[1-9]\d*$/,
-    s = "\\[([^\\]]+)\\]\\((conjure:\\/\\/[^\\s)]+)\\)",
-    o = new RegExp(s),
-    d = RegExp(`^${s}`);
+    s = /^[1-9]\d*$/,
+    u = "\\[([^\\]]+)\\]\\((conjure:\\/\\/[^\\s)]+)\\)",
+    o = new RegExp(u),
+    d = RegExp(`^${u}`);
 function c(e) {
     return e.includes(a) && o.test(e);
 }
@@ -44,7 +44,7 @@ function f(e) {
                     ? { type: "app_channel", channelId: i }
                     : "voice_channel" === n && r.test(i)
                       ? { type: "voice_channel", channelId: i }
-                      : "patch_notes" === n && u.test(i)
+                      : "patch_notes" === n && s.test(i)
                         ? { type: "patch_notes", revision: Number(i) }
                         : null;
             })(e[2]),

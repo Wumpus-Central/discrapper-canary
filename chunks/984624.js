@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    a = t(265872),
-    r = t(165862),
+    r = t(265872),
+    a = t(165862),
     o = t(477782),
     c = t(285796),
     u = t(267102),
@@ -23,24 +23,24 @@ t.d(
             let { channelId: n, onClick: t } = e,
                 E = (0, u.Us)(),
                 I = (0, f.Qs)(n),
-                j = (0, s.bG)([m.A], () => m.A.getChannel(n), [n]),
-                { canManageGuildEvent: v } = (0, d.nr)(j),
-                N = v(I),
+                N = (0, s.bG)([m.A], () => m.A.getChannel(n), [n]),
+                { canManageGuildEvent: j } = (0, d.nr)(N),
+                v = j(I),
                 _ = l.useRef(null);
             if (null == I) return null;
             function T() {
-                null != j && (0, x.A)(j) ? (0, g.Py)(j, E) : t();
+                null != N && (0, x.A)(N) ? (0, g.Py)(N, E) : t();
             }
             function S() {
                 null != I && C.default.endEvent(I.id, I.guild_id);
             }
-            return N
-                ? (0, i.jsx)(a.Y, {
+            return v
+                ? (0, i.jsx)(r.Y, {
                       targetElementRef: _,
                       renderPopout: (e) => {
                           let { closePopout: n } = e;
                           return (0, i.jsx)(A.A, {
-                              children: (0, i.jsx)(r.W, {
+                              children: (0, i.jsx)(a.W, {
                                   "data-menu-migrated": !0,
                                   navId: "exit-options",
                                   onSelect: () => {},
@@ -59,7 +59,7 @@ t.d(
                       },
                       align: "center",
                       position: "top",
-                      animation: a.Y.Animation.FADE,
+                      animation: r.Y.Animation.FADE,
                       children: (e) => {
                           let { onClick: n } = e;
                           return (0, i.jsx)(h.A, {

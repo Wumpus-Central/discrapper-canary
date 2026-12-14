@@ -6,8 +6,8 @@ function a(e) {
 function r(e) {
     return "preview" === e ? "preview" : "live";
 }
-let u = { live: n.default["PeX+1n"], preview: n.default["Gtd/KL"] },
-    s = { gets: n.default.aiHmSc, sends: n.default.i1D8eM, both: n.default.QEIP5j };
+let s = { live: n.default["PeX+1n"], preview: n.default["Gtd/KL"] },
+    u = { gets: n.default.aiHmSc, sends: n.default.i1D8eM, both: n.default.QEIP5j };
 l.d(
     t,
     {},
@@ -16,12 +16,12 @@ l.d(
             if (!e.targetHasPreview) return null;
             let l = { caller: e.caller, target: e.target },
                 r = "preview" === t,
-                u = e.callerHasPreview ? "auto" : "published";
+                s = e.callerHasPreview ? "auto" : "published";
             return r
                 ? {
                       testDataToggle: null,
                       legacyLiveUsesPreview: !0,
-                      fixLiveBuild: u,
+                      fixLiveBuild: s,
                       note: i.intl.formatToPlainString(n.default["U+jxta"], l),
                   }
                 : e.targetLive
@@ -35,7 +35,7 @@ l.d(
                               }
                             : null,
                         legacyLiveUsesPreview: !1,
-                        fixLiveBuild: u,
+                        fixLiveBuild: s,
                         note: e.callerHasPreview
                             ? null
                             : i.intl.formatToPlainString(n.default.QhPlAe, { target: e.target }),
@@ -43,12 +43,12 @@ l.d(
                   : {
                         testDataToggle: null,
                         legacyLiveUsesPreview: !1,
-                        fixLiveBuild: u,
+                        fixLiveBuild: s,
                         note: i.intl.formatToPlainString(n.default.LDcVj4, { target: e.target }),
                     };
         },
         XK: function (e, t) {
-            return i.intl.formatToPlainString(null == t ? n.default.tkCyiM : s[t], {
+            return i.intl.formatToPlainString(null == t ? n.default.tkCyiM : u[t], {
                 caller: e.caller,
                 target: e.target,
             });
@@ -78,7 +78,7 @@ l.d(
         },
         ft: function (e, t) {
             if (!e.targetHasPreview) return null;
-            let l = (e) => i.intl.string(u[e]);
+            let l = (e) => i.intl.string(s[e]);
             return e.callerHasPreview
                 ? i.intl.formatToPlainString(n.default.MZuPO3, { preview: l(a(t)), live: l(r(t)) })
                 : i.intl.formatToPlainString(n.default.Tt5ih9, { live: l(r(t)) });

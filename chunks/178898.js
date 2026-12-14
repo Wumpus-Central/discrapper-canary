@@ -18,10 +18,10 @@ var i = n(477900),
     y = n(822123),
     x = n(652215),
     _ = n(682901),
-    j = n(146587),
-    C = n(506150);
-let N = "premiumRetentionEmojiPickerNotice",
-    S = a.w.get(N);
+    C = n(146587),
+    j = n(506150);
+let S = "premiumRetentionEmojiPickerNotice",
+    N = a.w.get(S);
 n.d(
     t,
     {},
@@ -42,8 +42,8 @@ n.d(
                 return null;
             let O = b.status === x.Dmq.PAST_DUE ? (0, A.ji)(b).expiresDate : r()(b.currentPeriodStart).add(30),
                 T = `${b.id}:${O.toISOString()}`;
-            if (S === T) return null;
-            let k =
+            if (N === T) return null;
+            let L =
                 A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_0
                     ? g.k0.PREMIUM_TIER_0
                     : A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_1
@@ -52,15 +52,15 @@ n.d(
             return (0, i.jsxs)(c.E, {
                 variant: "body-xs/medium",
                 color: "text-default",
-                className: C.g$,
+                className: j.g$,
                 children: [
-                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: C.lu, color: k }),
+                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: j.lu, color: L }),
                     (0, i.jsxs)("div", {
-                        className: C.Xn,
+                        className: j.Xn,
                         children: [
                             (0, i.jsx)(c.E, {
                                 variant: "body-xs/normal",
-                                children: j.intl.format(j.t.bTMjiO, {
+                                children: C.intl.format(C.t.bTMjiO, {
                                     planName: A.Ay.getTierDisplayNameByPlanId(b.planId),
                                     endsAt: O.toDate(),
                                 }),
@@ -70,16 +70,16 @@ n.d(
                                     onClick: () => {
                                         ((0, y.xf)(n), t(), (0, p.openUserSettings)(E.X.NITRO_PANEL));
                                     },
-                                    children: j.intl.string(j.t.W3aavh),
+                                    children: C.intl.string(C.t.W3aavh),
                                 }),
                             }),
                         ],
                     }),
                     (0, i.jsx)(m.D, {
                         onClick: () => {
-                            (a.w.set(N, T), (S = T), v(!0));
+                            (a.w.set(S, T), (N = T), v(!0));
                         },
-                        children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: C.YF }),
+                        children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: j.YF }),
                     }),
                 ],
             });

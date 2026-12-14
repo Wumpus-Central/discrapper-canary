@@ -54,13 +54,13 @@ n.d(
                 isLocked: y = !1,
                 glowColors: x,
                 emojiSubCategory: _ = m.tm.NONE,
-                isClosing: j = !1,
+                isClosing: C = !1,
             } = e;
             return (
                 l.useEffect(I, []),
                 (0, i.jsxs)("div", {
-                    className: r()(g.qV, t, { [g.NO]: j }),
-                    "data-inspector-closing": !!j || void 0,
+                    className: r()(g.qV, t, { [g.NO]: C }),
+                    "data-inspector-closing": !!C || void 0,
                     children: [
                         null != x
                             ? (0, i.jsx)("div", {

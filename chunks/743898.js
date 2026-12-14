@@ -1,10 +1,10 @@
-n.d(
-    t,
+t.d(
+    r,
     {},
     {
         P: function (e) {
-            let { maxWidth: t, minWidth: n } = e;
-            return t <= n;
+            let { maxWidth: r, minWidth: t } = e;
+            return r <= t;
         },
     },
 );

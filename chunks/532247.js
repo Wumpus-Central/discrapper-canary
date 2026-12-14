@@ -15,14 +15,14 @@ let a = {
         snapshot: n.default.E3ZRQo,
         reload: n.default.ZWcCXh,
     };
-function u(e) {
+function s(e) {
     return "starting" === e ? "enable" : "stopping" === e || "building" === e ? "disable" : null;
 }
-function s(e, t) {
+function u(e, t) {
     let l,
-        s = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
-        o = u(e),
-        d = o ?? s;
+        u = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
+        o = s(e),
+        d = o ?? u;
     if (null == d) return null;
     l = null == o ? "reload" : "starting" === e ? t : "stopping" === e ? "stopping" : "snapshot";
     let c = a[d];
@@ -41,15 +41,15 @@ l.d(
         QP: function (e, t) {
             return "live" === e ? "enable" : "idle" === e || ("error" === e && "disable" === t) ? "disable" : null;
         },
-        dv: u,
-        h_: s,
+        dv: s,
+        h_: u,
         oV: function (e) {
             let t = i.intl.string(n.default.xjblZt);
             if ("error" === e.phase)
                 return i.intl.formatToPlainString(e.enabled ? n.default["9YJAIN"] : n.default.JUqlqE, {
                     error: e.error ?? "",
                 });
-            let l = s(e.phase, e.step);
+            let l = u(e.phase, e.step);
             return null != l
                 ? null == l.stepLabel
                     ? l.title

@@ -25,12 +25,12 @@ ${t}`;
         },
         mL: function (e, t, l) {
             let a = n.useSyncExternalStore(r, () => i),
-                u = n.useRef(l);
+                s = n.useRef(l);
             (n.useLayoutEffect(() => {
-                u.current = l;
+                s.current = l;
             }),
                 n.useEffect(() => {
-                    t && null != a && a === i && a.projectId === e && ((i = null), u.current(a.text));
+                    t && null != a && a === i && a.projectId === e && ((i = null), s.current(a.text));
                 }, [a, e, t]));
         },
     },

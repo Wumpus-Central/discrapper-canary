@@ -2,7 +2,7 @@ var n = l(477900),
     i = l(582128),
     a = l(545442),
     r = l(644968),
-    u = l(652215);
+    s = l(652215);
 l.d(
     t,
     {},
@@ -16,7 +16,7 @@ l.d(
                         id: e.id,
                         label: e.name,
                         value: e.id,
-                        leading: () => (0, n.jsx)(a.R, { color: e.colorString ?? u.TpD, colors: e.colorStrings }),
+                        leading: () => (0, n.jsx)(a.R, { color: e.colorString ?? s.TpD, colors: e.colorStrings }),
                     })),
                 [t],
             );

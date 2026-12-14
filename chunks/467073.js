@@ -1,11 +1,11 @@
 var i = n(855986),
     l = n(229527),
-    a = n(870136),
-    s = n(857071),
+    s = n(870136),
+    a = n(857071),
     r = n(406704),
-    u = n(696451),
+    o = n(696451),
     d = n(834942),
-    o = n(576705),
+    u = n(576705),
     c = n(707985),
     m = n(652215);
 n.d(
@@ -15,12 +15,12 @@ n.d(
         A: function (e) {
             let t = e?.guild_id,
                 n = (0, i.bG)([d.A], () => null == t || d.A.canChatInGuild(t), [t]),
-                g = (0, i.bG)([s.A], () => null != t && s.A.isLurking(t), [t]),
-                I = (0, i.bG)([u.Ay], () => null != t && u.Ay.isCurrentUserGuest(t), [t]),
-                f = (0, i.bG)([o.A], () => n && o.A.can(m.xBc.ADD_REACTIONS, e), [n, e]),
-                p = (0, l.ix)(t),
-                [, A] = (0, a.c)(t),
-                h = (0, r.Id)(e);
+                p = (0, i.bG)([a.A], () => null != t && a.A.isLurking(t), [t]),
+                g = (0, i.bG)([o.Ay], () => null != t && o.Ay.isCurrentUserGuest(t), [t]),
+                h = (0, i.bG)([u.A], () => n && u.A.can(m.xBc.ADD_REACTIONS, e), [n, e]),
+                A = (0, l.ix)(t),
+                [, f] = (0, s.c)(t),
+                I = (0, r.Id)(e);
             return null == e
                 ? {
                       disableReactionReads: !0,
@@ -35,14 +35,14 @@ n.d(
                           channel: e,
                           canChat: n,
                           renderReactions: !0,
-                          canAddNewReactions: f,
-                          isLurking: g,
-                          communicationDisabled: A,
-                          isActiveChannelOrUnarchivableThread: h,
-                          isAutomodQuarantined: p,
+                          canAddNewReactions: h,
+                          isLurking: p,
+                          communicationDisabled: f,
+                          isActiveChannelOrUnarchivableThread: I,
+                          isAutomodQuarantined: A,
                       }),
-                      isLurking: g,
-                      isGuest: I,
+                      isLurking: p,
+                      isGuest: g,
                       isPendingMember: !1,
                   };
         },

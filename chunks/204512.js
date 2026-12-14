@@ -1,21 +1,21 @@
-n(41797);
-var l,
-    r =
-        (((l = {}).CLIENT = "client"),
-        (l.API = "api"),
-        (l.APPLICATION_ROUTER = "application_router"),
-        (l.CONJURE_ROUTER = "conjure_router"),
-        (l.APP = "app"),
-        (l.NETWORK = "network"),
-        (l.BROWSER_CACHE = "browser_cache"),
-        (l.CONJURE_MARK = "conjure_mark"),
-        (l.UNATTRIBUTED = "unattributed"),
-        l);
-n.d(
+r(41797);
+var n,
+    s =
+        (((n = {}).CLIENT = "client"),
+        (n.API = "api"),
+        (n.APPLICATION_ROUTER = "application_router"),
+        (n.CONJURE_ROUTER = "conjure_router"),
+        (n.APP = "app"),
+        (n.NETWORK = "network"),
+        (n.BROWSER_CACHE = "browser_cache"),
+        (n.CONJURE_MARK = "conjure_mark"),
+        (n.UNATTRIBUTED = "unattributed"),
+        n);
+r.d(
     t,
     {},
     {
-        C: r,
+        C: s,
         s: {
             categories: [
                 { id: "client", label: "Discord client" },

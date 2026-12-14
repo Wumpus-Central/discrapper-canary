@@ -2,9 +2,9 @@ var n = l(582128),
     i = l(136722),
     a = l(855986),
     r = l(778858),
-    u = l(587895);
+    s = l(587895);
 l(47167);
-var s = l(734057);
+var u = l(734057);
 l(808728);
 var o = l(696451),
     d = l(317525),
@@ -12,8 +12,8 @@ var o = l(696451),
 (l(994500), l(351906), l(287809), l(562153));
 var f = l(488926);
 l(644968);
-var m = l(260498),
-    p = l(246338),
+var p = l(260498),
+    m = l(246338),
     h = l(652215);
 let g = i.kg(h.xBc.VIEW_CHANNEL, h.xBc.SEND_MESSAGES);
 function v(e) {
@@ -23,30 +23,30 @@ l.d(
     t,
     {},
     {
-        Q_: function (e, t, l, p) {
+        Q_: function (e, t, l, m) {
             let v = (0, a.bG)(
-                    [m.Ay, u.A],
+                    [p.Ay, s.A],
                     () => {
-                        let t = m.Ay.getProject(e);
+                        let t = p.Ay.getProject(e);
                         if (null == t) return null;
                         let n = (l ? t.preview_application_id : null) ?? t.application_id;
-                        return u.A.getApplication(n)?.bot?.id ?? n;
+                        return s.A.getApplication(n)?.bot?.id ?? n;
                     },
                     [l, e],
                 ),
-                b = p.length > 0;
+                b = m.length > 0;
             return (
                 n.useEffect(() => {
                     b && null != t && null != v && !o.Ay.isMember(t, v) && r.A.requestMembersById(t, [v]);
                 }, [v, t, b]),
                 (0, a.bG)(
-                    [s.A, o.Ay, d.A, c.A],
+                    [u.A, o.Ay, d.A, c.A],
                     () => {
-                        if (null == t || 0 === p.length) return !1;
+                        if (null == t || 0 === m.length) return !1;
                         (c.A.getGuild(t), d.A.getSortedRoles(t));
                         let e = null != v && o.Ay.isMember(t, v);
-                        return p.some((l) => {
-                            let n = s.A.getChannel(l);
+                        return m.some((l) => {
+                            let n = u.A.getChannel(l);
                             return (
                                 null != n &&
                                 !(function (e, t, l, n) {
@@ -61,7 +61,7 @@ l.d(
                             );
                         });
                     },
-                    [v, p, t],
+                    [v, m, t],
                 )
             );
         },
@@ -73,7 +73,7 @@ l.d(
         },
         TN: v,
         Tj: function (e, t) {
-            return (0, a.bG)([m.Ay], () => (0, p.Ux)(m.Ay.getProject(e), t), [t, e]);
+            return (0, a.bG)([p.Ay], () => (0, m.Ux)(p.Ay.getProject(e), t), [t, e]);
         },
         U5: function (e, t) {
             return t.length < 25 ? [...e] : e.map((e) => (t.includes(e.id) ? e : { ...e, disabled: !0 }));

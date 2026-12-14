@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(523875),
-    a = t(666654),
-    r = t(688810),
+    r = t(666654),
+    a = t(688810),
     o = t(980923),
     c = t(384059),
     u = t(693409),
@@ -23,14 +23,14 @@ t.d(
                     onClick: x,
                     ...f
                 } = e,
-                { parentAnalyticsLocation: p } = (0, r.Ay)(),
+                { parentAnalyticsLocation: p } = (0, a.Ay)(),
                 E = n || t || A,
                 I = h ? u.l : u.A,
-                j = (0, o.A)(n, t, A, m),
-                { events: v, play: N, Component: _ } = (0, s.L)(E ? "unmute" : "mute"),
-                T = t || A ? a.MicrophoneDenyIcon : _;
+                N = (0, o.A)(n, t, A, m),
+                { events: j, play: v, Component: _ } = (0, s.L)(E ? "unmute" : "mute"),
+                T = t || A ? r.MicrophoneDenyIcon : _;
             return (
-                l.useEffect(() => () => N(), [N, E]),
+                l.useEffect(() => () => v(), [v, E]),
                 (0, i.jsx)(I, {
                     ...f,
                     iconComponent: T,
@@ -38,12 +38,12 @@ t.d(
                     caretColor: E ? "red" : "primaryDark",
                     caretAriaLabel: d.intl.string(d.t["+ybWO4"]),
                     color: E ? "red" : void 0,
-                    label: j,
+                    label: N,
                     onMouseEnter: (e) => {
-                        (g?.(e), v.onMouseEnter());
+                        (g?.(e), j.onMouseEnter());
                     },
                     onMouseLeave: (e) => {
-                        (C?.(e), v.onMouseLeave());
+                        (C?.(e), j.onMouseLeave());
                     },
                     onClick: (e) => {
                         (x?.(e), (0, c.XJ)(p, c.OP.MIC, n));

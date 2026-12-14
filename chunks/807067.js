@@ -2,8 +2,8 @@ t(938796);
 var i = t(477900),
     l = t(582128),
     s = t(115560),
-    a = t(724002),
-    r = t(287174),
+    r = t(724002),
+    a = t(287174),
     o = t(487899),
     c = t(855986),
     u = t(939249),
@@ -18,36 +18,36 @@ var i = t(477900),
     p = t(735991),
     E = t(786115),
     I = t(975412),
-    j = t(392054),
-    v = t(503406),
-    N = t(111042),
+    N = t(392054),
+    j = t(503406),
+    v = t(111042),
     _ = t(684249),
     T = t(267102),
     S = t(246356),
     b = t(111162),
-    y = t(129230),
-    O = t(991898),
+    O = t(129230),
+    y = t(991898),
     R = t(994428),
     D = t(855446),
     M = t(652215),
     P = t(146587),
     L = t(472489);
-let G = r.K.APP_LAUNCHER_IN_VOICE_BANNER,
-    k = `vc-activities-${(0, s.A)()}`;
-function U(e) {
+let G = a.K.APP_LAUNCHER_IN_VOICE_BANNER,
+    U = `vc-activities-${(0, s.A)()}`;
+function k(e) {
     let n,
         t,
-        { channel: s, openInPopout: r, onClick: d } = e,
+        { channel: s, openInPopout: a, onClick: d } = e,
         { fetchState: A, voiceBannerCollection: h } =
-            ((n = (0, c.bG)([b.default], () => b.default.onlyShowPreviewAppCollections) ? a.W.PREVIEW : a.W.ACTIVE),
+            ((n = (0, c.bG)([b.default], () => b.default.onlyShowPreviewAppCollections) ? r.W.PREVIEW : r.W.ACTIVE),
             l.useEffect(() => {
-                (0, v.An)({ surface: G, activeState: n });
+                (0, j.An)({ surface: G, activeState: n });
             }, [n]),
             {
-                fetchState: (0, c.bG)([N.A], () => N.A.getFetchState({ surface: G, activeState: n })),
-                voiceBannerCollection: (0, c.bG)([N.A], () => N.A.getCollections({ surface: G, activeState: n }))[0],
+                fetchState: (0, c.bG)([v.A], () => v.A.getFetchState({ surface: G, activeState: n })),
+                voiceBannerCollection: (0, c.bG)([v.A], () => v.A.getCollections({ surface: G, activeState: n }))[0],
             }),
-        m = A === N.e.FETCHING,
+        m = A === v.e.FETCHING,
         g = l.useMemo(() => {
             let e = h?.application_directory_collection_items[0];
             return null == e ? null : e.type === o.L.APPLICATION_BANNER ? e : null;
@@ -72,7 +72,7 @@ function U(e) {
                   (d(),
                       (0, I.A)({
                           context: { type: "channel", channel: s },
-                          openInPopout: r,
+                          openInPopout: a,
                           analyticsLocation: x.A.APP_LAUNCHER_IN_VOICE_BANNER,
                           initialState: { applicationId: g.application.id },
                       }));
@@ -92,26 +92,26 @@ t.d(
             let {
                     channel: t,
                     isHovered: s,
-                    closePopout: a,
-                    onMouseEnter: r,
+                    closePopout: r,
+                    onMouseEnter: a,
                     onMouseLeave: o,
                     onClick: c,
                     className: p,
                     ref: E,
                 } = e,
-                { id: v, guild_id: N } = t;
+                { id: j, guild_id: v } = t;
             (l.useEffect(() => {
-                y.default.track(M.HAw.ACTIVITIES_CENTER_CONTROL_TRAY_BUTTON_HOVERED, { channel_id: v, guild_id: N });
-            }, [v, N]),
+                O.default.track(M.HAw.ACTIVITIES_CENTER_CONTROL_TRAY_BUTTON_HOVERED, { channel_id: j, guild_id: v });
+            }, [j, v]),
                 l.useEffect(() => {
-                    s || a();
-                }, [a, s]));
+                    s || r();
+                }, [r, s]));
             let _ = (0, T.Us)(),
                 { analyticsLocations: b, newestAnalyticsLocation: G } = (0, f.Ay)(x.A.ACTIVITIES_MINI_SHELF),
                 V = _ === M.BRT.POPOUT,
                 B = ((n = t.getGuildId()), (0, R.A)({ guildId: n }).slice(0, 5));
             l.useEffect(() => {
-                let e = setTimeout(() => O.LK(), 1e3);
+                let e = setTimeout(() => y.LK(), 1e3);
                 return () => clearTimeout(e);
             }, []);
             let w = l.useCallback(() => {
@@ -125,26 +125,26 @@ t.d(
                 }, [t, G, c, o, V]),
                 H = l.useCallback(
                     (e) => {
-                        (r(),
-                            y.default.track(M.HAw.ACTIVITIES_MINI_SHELF_HOVERED, {
+                        (a(),
+                            O.default.track(M.HAw.ACTIVITIES_MINI_SHELF_HOVERED, {
                                 channel_id: t.id,
                                 guild_id: t.getGuildId(),
                             }));
                     },
-                    [r, t],
+                    [a, t],
                 );
             return (0, i.jsx)(f.f5, {
                 value: b,
                 children: (0, i.jsx)(S.A, {
                     children: (0, i.jsxs)(d.l, {
                         ref: E,
-                        "aria-labelledby": k,
+                        "aria-labelledby": U,
                         className: p,
                         children: [
                             (0, i.jsx)(A.F, {
                                 forceLevel: 2,
                                 children: (0, i.jsx)(h.A, {
-                                    children: (0, i.jsx)(A.H, { id: k, children: P.intl.string(P.t["2lnYtB"]) }),
+                                    children: (0, i.jsx)(A.H, { id: U, children: P.intl.string(P.t["2lnYtB"]) }),
                                 }),
                             }),
                             (0, i.jsxs)("div", {
@@ -188,11 +188,11 @@ t.d(
                                             }),
                                         ],
                                     }),
-                                    (0, i.jsx)(U, {
+                                    (0, i.jsx)(k, {
                                         openInPopout: V,
                                         channel: t,
                                         onClick: () => {
-                                            (c(), a());
+                                            (c(), r());
                                         },
                                     }),
                                     (0, i.jsx)("div", {
@@ -204,11 +204,11 @@ t.d(
                                                     context: { channel: t, type: "channel" },
                                                     activityItem: e,
                                                     onClick: () => {
-                                                        (a(), c());
+                                                        (r(), c());
                                                     },
                                                     aspectRatio: D.C.AspectRatio.THIRTEEN_BY_ELEVEN,
                                                     animatedDivClass: L.KU,
-                                                    commandOrigin: j.iw.MINI_SHELF,
+                                                    commandOrigin: N.iw.MINI_SHELF,
                                                 },
                                                 e.application.id,
                                             ),

@@ -1,8 +1,8 @@
 var i,
     l = t(477900),
     s = t(582128),
-    a = t(503698),
-    r = t.n(a),
+    r = t(503698),
+    a = t.n(r),
     o = t(156150),
     c = t(696292),
     u = t(834730),
@@ -17,13 +17,13 @@ var i,
     p = t(146587),
     E = t(441386);
 let I = ["embedded_cover"],
-    j = { tension: 800, friction: 24 };
-var v =
-    (((i = v || {})[(i.THIRTEEN_BY_ELEVEN = 0)] = "THIRTEEN_BY_ELEVEN"),
+    N = { tension: 800, friction: 24 };
+var j =
+    (((i = j || {})[(i.THIRTEEN_BY_ELEVEN = 0)] = "THIRTEEN_BY_ELEVEN"),
     (i[(i.SIXTEEN_BY_NINE = 1)] = "SIXTEEN_BY_NINE"),
     i);
-function N(e) {
-    let { context: n, activityItem: t, onClick: i, aspectRatio: a = 0, animatedDivClass: v, commandOrigin: N } = e,
+function v(e) {
+    let { context: n, activityItem: t, onClick: i, aspectRatio: r = 0, animatedDivClass: j, commandOrigin: v } = e,
         {
             onActivityItemSelected: _,
             imageBackground: T,
@@ -36,15 +36,15 @@ function N(e) {
             locationObject: {},
             onActivityItemSelected: i,
             assetNames: I,
-            commandOrigin: N,
+            commandOrigin: v,
         }),
-        [y, O] = s.useState(!1),
+        [O, y] = s.useState(!1),
         R = s.useCallback(() => {
-            O(!0);
-        }, [O]),
+            y(!0);
+        }, [y]),
         D = s.useCallback(() => {
-            O(!1);
-        }, [O]),
+            y(!1);
+        }, [y]),
         M = s.useMemo(
             () =>
                 (0, l.jsx)("div", {
@@ -71,7 +71,7 @@ function N(e) {
                     return (0, l.jsx)("div", {
                         className: E.m9,
                         children: (0, l.jsx)("div", {
-                            className: r()(E.aF, E.pS),
+                            className: a()(E.aF, E.pS),
                             children: (0, l.jsx)(u.E, {
                                 variant: "body-sm/medium",
                                 color: "text-overlay-light",
@@ -92,9 +92,9 @@ function N(e) {
         onMouseLeave: D,
         className: E.XA,
         children: (0, l.jsx)(A.c, {
-            config: j,
+            config: N,
             from: { value: 0 },
-            to: { value: +!!y },
+            to: { value: +!!O },
             children: (e) => {
                 let { value: n } = e;
                 return (0, l.jsx)(h.N, {
@@ -106,7 +106,7 @@ function N(e) {
                             children: (i) =>
                                 (0, l.jsxs)(o.animated.div, {
                                     ref: i,
-                                    className: r()(e, E.LM, v, { [E.$g]: 0 === a, [E.J3]: 1 === a }),
+                                    className: a()(e, E.LM, j, { [E.$g]: 0 === r, [E.J3]: 1 === r }),
                                     style: { transform: n.to([0, 1], [1, 1.05]).to((e) => `scale(${e})`) },
                                     children: [
                                         (0, l.jsx)(C.A, {
@@ -125,4 +125,4 @@ function N(e) {
         }),
     });
 }
-((N.AspectRatio = v), t.d(n, {}, { C: N }));
+((v.AspectRatio = j), t.d(n, {}, { C: v }));

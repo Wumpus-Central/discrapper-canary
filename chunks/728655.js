@@ -19,31 +19,31 @@ var i = n(477900),
     y = n(477782),
     x = n(140735),
     _ = n(554375),
-    j = n(817281),
-    C = n(4703),
-    N = n(121681),
-    S = n(7584),
+    C = n(817281),
+    j = n(4703),
+    S = n(121681),
+    N = n(7584),
     v = n(690521),
     b = n(627167),
     R = n(652215),
     O = n(698279),
     T = n(522174),
-    k = n(146587),
-    w = n(549312);
-let L = f.A.convert.fromCodePoint("1f44b"),
+    L = n(146587),
+    k = n(549312);
+let w = f.A.convert.fromCodePoint("1f44b"),
     P = [
-        { order: b.h.DEFAULT, label: k.t.bBvAEH, icon: h.ListBulletsIcon },
+        { order: b.h.DEFAULT, label: L.t.bBvAEH, icon: h.ListBulletsIcon },
         { order: b.h.NEWEST, label: T.default.L7XfA6, icon: g.SparklesIcon },
         { order: b.h.FREQUENT, label: T.default.rt73eS, icon: E.AnalyticsIcon },
         { order: b.h.RECENT, label: T.default["+ARzoH"], icon: p.ClockIcon },
         { order: b.h.ALPHABETICAL, label: T.default.LzorWu, icon: I.LettersIcon },
     ];
 function M(e) {
-    return v.Ay.getURL(L + e);
+    return v.Ay.getURL(w + e);
 }
 function D(e) {
     let { surrogate: t } = e;
-    return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", className: w.N, src: M(t) });
+    return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", className: k.N, src: M(t) });
 }
 function U(e) {
     return "sticker" === e.type ? O.kx.STICKER : O.kx.EMOJI;
@@ -52,7 +52,7 @@ function G(e) {
     let { onClose: t, options: n } = e,
         l = "sticker" === n.type || n.showSortOptions,
         s = "emoji" === n.type,
-        r = (0, m.bG)([N.Ay], () => N.Ay.diversitySurrogate),
+        r = (0, m.bG)([S.Ay], () => S.Ay.diversitySurrogate),
         { location: o } = (0, c.p)(),
         a = U(n),
         f = (0, m.bG)([d.Ay], () => d.Ay.emojiPickerSortOrder);
@@ -60,11 +60,11 @@ function G(e) {
         navId: "expression-picker-options",
         onClose: t,
         onSelect: void 0,
-        "aria-label": k.intl.string(k.t["+1H47t"]),
+        "aria-label": L.intl.string(L.t["+1H47t"]),
         children: [
             l
                 ? (0, i.jsx)(y.rX, {
-                      label: k.intl.string(k.t.LxVjvJ),
+                      label: L.intl.string(L.t.LxVjvJ),
                       children: P.map((e) => {
                           let { order: n, label: l, icon: s } = e;
                           return (0, i.jsx)(
@@ -72,7 +72,7 @@ function G(e) {
                               {
                                   id: `sort-by-${n}`,
                                   group: "expression-sort-order",
-                                  label: k.intl.string(l),
+                                  label: L.intl.string(l),
                                   leftIcon: s,
                                   leadingAccessory: { type: "icon", icon: s },
                                   checked: f === n,
@@ -85,7 +85,7 @@ function G(e) {
                                                   to_sort_order: n,
                                                   tab: a,
                                               }),
-                                          j.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
+                                          C.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
                                   },
                               },
                               n,
@@ -97,16 +97,16 @@ function G(e) {
                 ? (0, i.jsx)(y.rX, {
                       children: (0, i.jsx)(y.Dr, {
                           id: "skin-tone",
-                          label: k.intl.string(T.default.Qaxl2i),
+                          label: L.intl.string(T.default.Qaxl2i),
                           icon: (0, i.jsx)(D, { surrogate: r }),
                           leadingAccessory: { type: "emoji", src: M(r) },
-                          children: ["", ...S.W$].map((e) =>
+                          children: ["", ...N.W$].map((e) =>
                               (0, i.jsx)(
                                   y.iD,
                                   {
                                       id: `skin-tone-${"" === e ? "default" : e}`,
                                       group: "emoji-skin-tone",
-                                      void_label: (0, i.jsx)(x.A, { children: (0, C.r)(e) }),
+                                      void_label: (0, i.jsx)(x.A, { children: (0, j.r)(e) }),
                                       leftIcon: (0, i.jsx)(D, { surrogate: e }),
                                       leadingAccessory: { type: "emoji", src: M(e) },
                                       checked: r === e,
@@ -151,7 +151,7 @@ function K(e) {
                 ref: n,
                 className: F.F,
                 children: (0, i.jsx)(r.m, {
-                    text: k.intl.string(k.t["+1H47t"]),
+                    text: L.intl.string(L.t["+1H47t"]),
                     position: "top",
                     shouldShow: !l,
                     ariaHidden: !0,
@@ -160,7 +160,7 @@ function K(e) {
                         icon: a.FiltersHorizontalIcon,
                         variant: "icon-only",
                         size: "sm",
-                        "aria-label": k.intl.string(k.t["+1H47t"]),
+                        "aria-label": L.intl.string(L.t["+1H47t"]),
                         "aria-haspopup": "menu",
                     }),
                 }),

@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(554146),
-    a = t(789645),
-    r = t(534890),
+    r = t(789645),
+    a = t(534890),
     o = t(367513),
     c = t(738876),
     u = t(47167),
@@ -17,13 +17,13 @@ var i = t(477900),
     p = t(652215),
     E = t(49999),
     I = t(146587),
-    j = t(62502);
+    N = t(62502);
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { channel: n, guild: t, maxWidth: v, minWidth: N, canFloat: _ } = e,
+            let { channel: n, guild: t, maxWidth: j, minWidth: v, canFloat: _ } = e,
                 T = (0, u.Ay)(n);
             l.useEffect(() => {
                 (0, m.Dr)(s.M.CALL_CHAT_BUTTON_TEXT_IN_VOICE_COACH_MARK, { dismissAction: E.i.AUTO });
@@ -31,11 +31,11 @@ t.d(
             let S = l.useCallback(() => {
                     (o.A.updateChatOpen(n.id, !1), x._.safeDispatch(p.jej.FOCUS_CHAT_BUTTON));
                 }, [n.id]),
-                b = (0, i.jsx)(g.Ay.Icon, { icon: a.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: S });
+                b = (0, i.jsx)(g.Ay.Icon, { icon: r.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: S });
             return (0, i.jsxs)(A.A, {
                 sidebarType: A.X.CallChatSidebar,
-                maxWidth: v,
-                minWidth: N,
+                maxWidth: j,
+                minWidth: v,
                 canFloat: _,
                 floatingLayer: f.Ay,
                 children: [
@@ -44,12 +44,12 @@ t.d(
                         toolbar: b,
                         "aria-label": I.intl.string(I.t.BIYAqa),
                         children: [
-                            (0, i.jsx)(g.Ay.ChannelIcon, { icon: r.ChatIcon, "aria-label": I.intl.string(I.t.Kx5kCN) }),
+                            (0, i.jsx)(g.Ay.ChannelIcon, { icon: a.ChatIcon, "aria-label": I.intl.string(I.t.Kx5kCN) }),
                             (0, i.jsx)(g.Ay.Title, { children: T }),
                         ],
                     }),
                     (0, i.jsx)("div", {
-                        className: j.T,
+                        className: N.T,
                         children: (0, i.jsx)(d.A, { channel: n, guild: t, chatInputType: h.oU.SIDEBAR }, n.id),
                     }),
                 ],

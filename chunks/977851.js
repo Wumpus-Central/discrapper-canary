@@ -2,8 +2,8 @@ t(321073);
 var i = t(477900),
     l = t(582128),
     s = t(503698),
-    a = t.n(s),
-    r = t(435558),
+    r = t.n(s),
+    a = t(435558),
     o = t(855986),
     c = t(367513),
     u = t(688810),
@@ -18,8 +18,8 @@ var i = t(477900),
     p = t(693409),
     E = t(652215),
     I = t(146587);
-function j(e) {
-    let n = (0, o.bG)([g.A], () => !(0, r.isEmpty)(g.A.getTypingUsers(e)), [e]),
+function N(e) {
+    let n = (0, o.bG)([g.A], () => !(0, a.isEmpty)(g.A.getTypingUsers(e)), [e]),
         t = (0, o.bG)([m.Ay], () => m.Ay.getVoiceChannelId() === e, [e]),
         { unreadCount: i, mentionCount: l } = (0, o.cf)(
             [h.Ay],
@@ -28,10 +28,10 @@ function j(e) {
         );
     return { unreadCount: i, mentionCount: l, voiceChannelIsSelected: t, isTyping: n };
 }
-function v(e) {
+function j(e) {
     let { className: n, channelId: t } = e,
-        { unreadCount: l, mentionCount: s, isTyping: a, voiceChannelIsSelected: r } = j(t);
-    return (0, i.jsx)(f.A, { className: n, unreadCount: l, mentionCount: s, isTyping: a, canBadge: r });
+        { unreadCount: l, mentionCount: s, isTyping: r, voiceChannelIsSelected: a } = N(t);
+    return (0, i.jsx)(f.A, { className: n, unreadCount: l, mentionCount: s, isTyping: r, canBadge: a });
 }
 t.d(
     n,
@@ -42,32 +42,32 @@ t.d(
                 {
                     channelId: t,
                     className: s,
-                    showingClassName: r,
+                    showingClassName: a,
                     onClick: h,
                     inPopout: m,
                     showRequestToSpeakSidebar: g,
                     toggleRequestToSpeakSidebar: f,
-                    ...N
+                    ...v
                 } = e,
                 { parentAnalyticsLocation: _ } = (0, u.Ay)(),
-                { disabled: T } = N,
+                { disabled: T } = v,
                 S = l.useRef(null),
                 b = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
                 {
-                    isShowing: y,
-                    unreadCount: O,
+                    isShowing: O,
+                    unreadCount: y,
                     mentionCount: R,
                 } = (function (e) {
-                    let { unreadCount: n, mentionCount: t, isTyping: i } = j(e),
-                        [s, a] = l.useState(!1);
+                    let { unreadCount: n, mentionCount: t, isTyping: i } = N(e),
+                        [s, r] = l.useState(!1);
                     return (
                         l.useEffect(() => {
-                            a(n > 0);
+                            r(n > 0);
                             let e = setTimeout(() => {
-                                a(!1);
+                                r(!1);
                             }, x.R);
                             return () => {
-                                (clearTimeout(e), a(!1));
+                                (clearTimeout(e), r(!1));
                             };
                         }, [n]),
                         { isShowing: s || t > 0 || i, unreadCount: n, mentionCount: t }
@@ -79,7 +79,7 @@ t.d(
                 M = l.useCallback(
                     (e) => {
                         let { className: n } = e;
-                        return (0, i.jsx)(v, { className: n, channelId: t });
+                        return (0, i.jsx)(j, { className: n, channelId: t });
                     },
                     [t],
                 ),
@@ -88,10 +88,10 @@ t.d(
                 }, []);
             (0, C.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: T ? null : P });
             let [L, G] = l.useState(!1),
-                k = l.useCallback(() => {
+                U = l.useCallback(() => {
                     m && G(!0);
                 }, [m]);
-            ((0, C.Vo)({ event: E.jej.SHOW_TEXT_IN_VOICE_POPOUT_COMING_SOON_TIP, handler: k }),
+            ((0, C.Vo)({ event: E.jej.SHOW_TEXT_IN_VOICE_POPOUT_COMING_SOON_TIP, handler: U }),
                 l.useEffect(() => {
                     let e;
                     return (
@@ -104,22 +104,22 @@ t.d(
                         }
                     );
                 }, [L]));
-            let U = [
+            let k = [
                 (n = m && T ? I.intl.string(I.t.DPgc5h) : b ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
             ];
             return (
-                R > 0 && U.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),
-                O > 0 && U.push(I.intl.string(I.t.x5zAGZ)),
+                R > 0 && k.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),
+                y > 0 && k.push(I.intl.string(I.t.x5zAGZ)),
                 (0, i.jsx)(p.A, {
                     buttonRef: S,
                     onClick: D,
                     label: n,
-                    "aria-label": U.join(", "),
+                    "aria-label": k.join(", "),
                     iconComponent: M,
                     tooltipPosition: "bottom",
-                    wrapperClassName: a()(s, null != r && { [r]: y }),
+                    wrapperClassName: r()(s, null != a && { [a]: O }),
                     forceTooltipOpen: L,
-                    ...N,
+                    ...v,
                 })
             );
         },

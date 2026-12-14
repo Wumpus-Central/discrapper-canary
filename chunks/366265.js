@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    a = t(834730),
-    r = t(43990),
+    r = t(834730),
+    a = t(43990),
     o = t(367513),
     c = t(611293),
     u = t(71393),
@@ -70,13 +70,13 @@ t.d(
         A: function (e) {
             let { channel: n } = e,
                 t = (0, h.uy)(n.id),
-                j = (0, h.zy)(n.id, m.ip.AUDIENCE),
-                v = (0, s.bG)([u.A], () => u.A.getGuild(n.guild_id), [n.guild_id]),
-                N = v?.maxStageVideoChannelUsers ?? 0,
+                N = (0, h.zy)(n.id, m.ip.AUDIENCE),
+                j = (0, s.bG)([u.A], () => u.A.getGuild(n.guild_id), [n.guild_id]),
+                v = j?.maxStageVideoChannelUsers ?? 0,
                 _ =
-                    null != v && v.features.has(x.GuildFeatures.COMMUNITY)
-                        ? N < 1e4
-                        : v?.premiumTier !== x.TVA.TIER_3 && N <= 150,
+                    null != j && j.features.has(x.GuildFeatures.COMMUNITY)
+                        ? v < 1e4
+                        : j?.premiumTier !== x.TVA.TIER_3 && v <= 150,
                 T = (0, C.A)(n),
                 S = (0, s.bG)([d.A], () => d.A.can(g.QY, n));
             function b() {
@@ -88,13 +88,13 @@ t.d(
                         action: f.pd.DISMISS,
                     }));
             }
-            let y = { canModerate: S, audienceCount: j, channel: n, speakerCount: t },
-                O = l.useRef(y);
+            let O = { canModerate: S, audienceCount: N, channel: n, speakerCount: t },
+                y = l.useRef(O);
             return (l.useEffect(() => {
-                O.current = y;
+                y.current = O;
             }),
             l.useEffect(() => {
-                let { canModerate: e, audienceCount: n, channel: t, speakerCount: i } = O.current;
+                let { canModerate: e, audienceCount: n, channel: t, speakerCount: i } = y.current;
                 T &&
                     A.default.track(x.HAw.BOOSTING_UPSELL_VIEWED, {
                         guild_id: t.guild_id,
@@ -111,12 +111,12 @@ t.d(
                           (0, i.jsxs)("div", {
                               className: E.Qq,
                               children: [
-                                  (0, i.jsx)(a.E, {
+                                  (0, i.jsx)(r.E, {
                                       variant: "body-md/medium",
                                       color: "text-strong",
                                       children: _ ? p.intl.string(p.t["T+zF9M"]) : p.intl.string(p.t["IZ+SVv"]),
                                   }),
-                                  (0, i.jsx)(a.E, {
+                                  (0, i.jsx)(r.E, {
                                       variant: "body-xs/medium",
                                       color: "text-default",
                                       children: _ ? p.intl.string(p.t.Izgpmv) : p.intl.string(p.t["7FHbPG"]),
@@ -128,13 +128,13 @@ t.d(
                               children: _
                                   ? (0, i.jsxs)(i.Fragment, {
                                         children: [
-                                            (0, i.jsx)(r.$, {
+                                            (0, i.jsx)(a.$, {
                                                 onClick: b,
                                                 size: "sm",
                                                 variant: "secondary",
                                                 text: p.intl.string(p.t.L5eIZ2),
                                             }),
-                                            (0, i.jsx)(r.$, {
+                                            (0, i.jsx)(a.$, {
                                                 variant: "expressive",
                                                 onClick: function () {
                                                     ((0, c.K4)({
@@ -153,7 +153,7 @@ t.d(
                                             }),
                                         ],
                                     })
-                                  : (0, i.jsx)(r.$, {
+                                  : (0, i.jsx)(a.$, {
                                         variant: "primary",
                                         onClick: b,
                                         size: "sm",

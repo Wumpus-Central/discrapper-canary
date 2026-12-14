@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(646514),
     s = t(451394),
-    a = t(143133),
-    r = t(267102),
+    r = t(143133),
+    a = t(267102),
     o = t(993838),
     c = t(418208),
     u = t(47868),
@@ -15,7 +15,7 @@ t.d(
     {
         A: function (e) {
             let { className: n, channel: t, highlight: h } = e,
-                m = (0, r.Us)();
+                m = (0, a.Us)();
             return (0, c.zU)()
                 ? null
                 : (0, i.jsx)(u.A, {
@@ -23,7 +23,7 @@ t.d(
                       className: n,
                       icon: (0, i.jsx)(s.StageIcon, { size: "custom", color: "currentColor", height: 20, width: 20 }),
                       color: l.A.unsafe_rawColors.GREEN_360.css,
-                      title: d.intl.string((0, a.dU)(d.t.OYbHfv, A.default.kmsxjw)),
+                      title: d.intl.string((0, r.dU)(d.t.OYbHfv, A.default.kmsxjw)),
                       description: d.intl.string(d.t.yXwLMQ),
                       onClick: function () {
                           (0, o.tQ)(t, m);

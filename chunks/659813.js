@@ -1,7 +1,7 @@
-var l = n(36986),
-    r = n(204512);
-let a = { agent: l.S, launch: r.s };
-n.d(
+var n = r(36986),
+    s = r(204512);
+let a = { agent: n.S, launch: s.s };
+r.d(
     t,
     {},
     {

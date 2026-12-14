@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(503698),
     s = t.n(l),
-    a = t(613412),
-    r = t(862482),
+    r = t(613412),
+    a = t(862482),
     o = t(789645),
     c = t(834730),
     u = t(403581),
@@ -16,7 +16,7 @@ var l = t(503698),
 function x(e) {
     let { hidden: n, onDismiss: t } = e;
     return (
-        (0, d.A)({ type: a.ImpressionTypes.VIEW, name: a.ImpressionNames.HD_STREAMING_POPOUT }, { disableTrack: n }, [
+        (0, d.A)({ type: r.ImpressionTypes.VIEW, name: r.ImpressionNames.HD_STREAMING_POPOUT }, { disableTrack: n }, [
             n,
         ]),
         (0, i.jsxs)("div", {
@@ -27,12 +27,12 @@ function x(e) {
                     src: "https://cdn.discordapp.com/assets/premium/roadblocks/hd_streaming.png",
                     alt: "HD Streaming Nitro Perk",
                 }),
-                (0, i.jsx)(r.$n, {
+                (0, i.jsx)(a.$n, {
                     "data-migration-pending": !0,
                     className: C.b,
                     "aria-label": g.intl.string(g.t.cpT0Cq),
-                    look: r.$n.Looks.BLANK,
-                    size: r.$n.Sizes.NONE,
+                    look: a.$n.Looks.BLANK,
+                    size: a.$n.Sizes.NONE,
                     onClick: () => {
                         (t(), A.default.track(m.HAw.HD_STREAMING_POPOUT_DISMISSED));
                     },

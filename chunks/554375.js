@@ -19,12 +19,12 @@ var i = n(435558),
     y = n(403362),
     x = n(157559),
     _ = n(652215),
-    j = n(355097),
-    C = n(146587);
-function N(e) {
+    C = n(355097),
+    j = n(146587);
+function S(e) {
     return "" === e ? "default" : o.A.convert.toCodePoint(e);
 }
-function S(e) {
+function N(e) {
     if (A.A.totalUnavailableGuilds > 0 || !p.A.isConnected()) return e;
     let t = e.map((e) => f.Ay.getCustomEmojiById(e) ?? g.A.getEmoji(e) ?? h.Ay.getByName(e)).filter(y.Vq);
     return [...(0, E.A)(t).keys()];
@@ -72,10 +72,10 @@ n.d(
                 I.bW.updateAsync(
                     "favoriteEmojis",
                     (e) => {
-                        if (((e.emojis = S(e.emojis)), !e.emojis.includes(t))) return !1;
+                        if (((e.emojis = N(e.emojis)), !e.emojis.includes(t))) return !1;
                         e.emojis = e.emojis.filter((e) => t !== e);
                     },
-                    j.Sb.INFREQUENT_USER_ACTION,
+                    C.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         Sx: function (e, t) {
@@ -87,13 +87,13 @@ n.d(
                 I.bW.updateAsync(
                     "favoriteEmojis",
                     (e) => {
-                        e.emojis = S(e.emojis);
+                        e.emojis = N(e.emojis);
                         let t = e.emojis.indexOf(n),
                             l = e.emojis.indexOf(i);
                         if (-1 === t || -1 === l || t === l) return !1;
                         (e.emojis.splice(t, 1), e.emojis.splice(l, 0, n));
                     },
-                    j.Sb.INFREQUENT_USER_ACTION,
+                    C.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         V4: function (e) {
@@ -102,14 +102,14 @@ n.d(
                 I.bW.updateAsync(
                     "favoriteEmojis",
                     (e) =>
-                        ((e.emojis = S(e.emojis)), l().size(e.emojis) >= 250)
+                        ((e.emojis = N(e.emojis)), l().size(e.emojis) >= 250)
                             ? (x.A.show({
-                                  title: C.intl.string(C.t["+XYXtZ"]),
-                                  body: C.intl.formatToPlainString(C.t.JaIyFi, { count: 250 }),
+                                  title: j.intl.string(j.t["+XYXtZ"]),
+                                  body: j.intl.formatToPlainString(j.t.JaIyFi, { count: 250 }),
                               }),
                               !1)
                             : !e.emojis.includes(t) && void e.emojis.push(t),
-                    j.Sb.INFREQUENT_USER_ACTION,
+                    C.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         ak: function (e, t, n) {
@@ -121,7 +121,7 @@ n.d(
                     oldFormErrors: !0,
                     rejectWithError: (0, s.fT)(),
                 }).then(() => {
-                    a.O.announce(C.intl.string(C.t.L3UUha));
+                    a.O.announce(j.intl.string(j.t.L3UUha));
                 })
             );
         },
@@ -130,8 +130,8 @@ n.d(
                 n = f.Ay.diversitySurrogate;
             (n !== e &&
                 m.Ay.trackWithMetadata(_.HAw.EMOJI_SKIN_TONE_CHANGED, {
-                    from_skin_tone: N(n),
-                    to_skin_tone: N(e),
+                    from_skin_tone: S(n),
+                    to_skin_tone: S(e),
                     source: t,
                 }),
                 I.wc.updateAsync(
@@ -139,7 +139,7 @@ n.d(
                     (t) => {
                         ((t.diversitySurrogate = r.hU.create()), (t.diversitySurrogate.value = e));
                     },
-                    j.Sb.FREQUENT_USER_ACTION,
+                    C.Sb.FREQUENT_USER_ACTION,
                 ));
         },
         dZ: function (e) {

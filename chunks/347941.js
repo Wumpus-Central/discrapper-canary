@@ -3,13 +3,13 @@ l(582128);
 var i = l(646514),
     a = l(628284),
     r = l(834730),
-    u = l(43990),
-    s = l(95477),
+    s = l(43990),
+    u = l(95477),
     o = l(998445),
     d = l(633636),
     c = l(258576),
     f = l(146587),
-    m = l(272975);
+    p = l(272975);
 l.d(
     t,
     {},
@@ -18,7 +18,7 @@ l.d(
             let {
                     fieldId: t,
                     name: l,
-                    label: p,
+                    label: m,
                     help: h,
                     hosts: g,
                     stored: v,
@@ -36,18 +36,18 @@ l.d(
                 P = null != g && g.length > 0,
                 I = [C ? S : null, P ? E : null].filter((e) => null != e).join(" ");
             return (0, n.jsxs)("div", {
-                className: m.gd,
+                className: p.gd,
                 role: "group",
                 "aria-labelledby": _,
                 children: [
                     (0, n.jsx)(d.A, {
                         fieldId: t,
-                        label: p,
+                        label: m,
                         help: h,
                         labelsInput: !w,
                         status: v
                             ? (0, n.jsxs)("span", {
-                                  className: m.aW,
+                                  className: p.aW,
                                   children: [
                                       (0, n.jsx)(a.CircleCheckIcon, {
                                           size: "xs",
@@ -66,7 +66,7 @@ l.d(
                     }),
                     w
                         ? (0, n.jsxs)("div", {
-                              className: m.su,
+                              className: p.su,
                               children: [
                                   (0, n.jsx)(r.E, {
                                       variant: "body-sm/normal",
@@ -76,19 +76,19 @@ l.d(
                                       children:
                                           "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
                                   }),
-                                  (0, n.jsx)(u.$, {
+                                  (0, n.jsx)(s.$, {
                                       variant: "secondary",
                                       size: "sm",
                                       text: f.intl.string(c.default.du47JY),
-                                      "aria-label": f.intl.formatToPlainString(c.default.hqR5SF, { label: p }),
+                                      "aria-label": f.intl.formatToPlainString(c.default.hqR5SF, { label: m }),
                                       disabled: A,
                                       onClick: y,
                                   }),
                               ],
                           })
                         : (0, n.jsx)("div", {
-                              className: m.SP,
-                              children: (0, n.jsx)(s.k, {
+                              className: p.SP,
+                              children: (0, n.jsx)(u.k, {
                                   id: t,
                                   name: l,
                                   type: "password",
@@ -105,7 +105,7 @@ l.d(
                           }),
                     P
                         ? (0, n.jsxs)("div", {
-                              className: m.S,
+                              className: p.S,
                               children: [
                                   (0, n.jsx)(o.GlobeEarthIcon, {
                                       size: "xxs",
