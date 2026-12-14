@@ -1,273 +1,274 @@
-(n.d(e, { A: () => I }), n(938796));
+(n.d(e, { A: () => R }), n(938796));
 var t = n(582128),
-    a = n(855986),
-    u = n(772461),
+    u = n(855986),
+    a = n(772461),
     r = n(961553),
     s = n(944142),
     i = n(788493),
     c = n(532247),
     o = n(233470),
     d = n(260498),
-    h = n(951178),
-    b = n(426035),
-    f = n(694233),
-    k = n(814662),
-    g = n(738604),
-    C = n(685033),
-    p = n(621709),
+    f = n(951178),
+    h = n(426035),
+    g = n(694233),
+    b = n(814662),
+    k = n(738604),
+    C = n(171890),
+    p = n(685033),
+    _ = n(641655),
     S = n(246338),
-    L = n(536593),
-    _ = n(721927),
-    v = n(277085),
-    m = n(258576),
-    A = n(146587);
-let w = { mask: 0, value: 0 };
-function y(l, e, n, t) {
-    let a = n ? l.value | e : l.value & ~e;
-    return { mask: (l.mask & ~e) | ((a ^ t) & e), value: a };
+    v = n(536593),
+    m = n(721927),
+    A = n(277085),
+    L = n(258576),
+    w = n(146587);
+let y = { mask: 0, value: 0 };
+function I(l, e, n, t) {
+    let u = n ? l.value | e : l.value & ~e;
+    return { mask: (l.mask & ~e) | ((u ^ t) & e), value: u };
 }
-function I(l, e) {
+function R(l, e) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "all",
-        { saveTimeoutMs: I } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-        R = (0, a.bG)([d.Ay], () => d.Ay.getProject(l), [l]),
-        O = (function (l) {
-            let e = (0, a.bG)([s.A], () => s.A.getLiveReload(l), [l]),
-                [n, u] = t.useState(null),
+        { saveTimeoutMs: R } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
+        O = (0, u.bG)([d.Ay], () => d.Ay.getProject(l), [l]),
+        P = (function (l) {
+            let e = (0, u.bG)([s.A], () => s.A.getLiveReload(l), [l]),
+                [n, a] = t.useState(null),
                 [r, o] = t.useState(null);
             null != r && e !== r.before && o(null);
             let d = null != r && e === r.before ? r.enabled : e?.enabled;
-            null != n && n === d && u(null);
-            let h = null != e && null != n && n !== d,
-                b = t.useCallback(
-                    () => !h || null == n || (!!(0, i.c)(l, n) && (o({ enabled: n, before: e }), u(null), !0)),
-                    [h, n, e, l],
+            null != n && n === d && a(null);
+            let f = null != e && null != n && n !== d,
+                h = t.useCallback(
+                    () => !f || null == n || (!!(0, i.c)(l, n) && (o({ enabled: n, before: e }), a(null), !0)),
+                    [f, n, e, l],
                 );
             return {
                 available: null != e,
                 checked: n ?? d ?? !1,
                 description: null == e ? "" : (0, c.oV)(e),
-                changed: h,
-                setChecked: u,
-                save: b,
+                changed: f,
+                setChecked: a,
+                save: h,
             };
         })(l),
-        P = O.save,
-        j = (0, r.A)(l, "collaboration" !== n),
-        { changes: D, commit: E } = j,
-        U = (0, u._t)(l),
-        B = U.save,
-        G = R?.collaborator_role_ids ?? [],
-        [Z, N] = t.useState(R?.name ?? ""),
-        [T, J] = t.useState(null),
-        [M, x] = t.useState(Z),
-        [z, W] = t.useState(w),
-        [q, F] = t.useState(() => [...G]),
-        H = (0, C.A)(l),
-        Q = t.useMemo(() => (0, p.R)(), []),
-        [V, X] = t.useState(null),
-        K = R?.install_scope === "guild" ? (R.guild_id ?? null) : null,
-        [Y, $] = t.useState(K);
-    K !== Y && ($(K), W(w), F([...G]), X(null), J(null));
-    let [ll, le] = t.useState(!1),
-        [ln, lt] = t.useState(null),
-        [la, lu] = t.useState(null),
+        j = P.save,
+        D = (0, r.A)(l, "collaboration" !== n),
+        { changes: U, commit: B } = D,
+        G = (0, a._t)(l),
+        Z = G.save,
+        N = O?.collaborator_role_ids ?? [],
+        [T, J] = t.useState(O?.name ?? ""),
+        [x, z] = t.useState(null),
+        [F, M] = t.useState(T),
+        [W, q] = t.useState(y),
+        [E, H] = t.useState(null),
+        [Q, V] = t.useState(() => [...N]),
+        { shareLinksEnabled: X, loadFailed: K, setShareLinksEnabled: Y } = (0, p.A)(l),
+        $ = O?.install_scope === "guild" ? (O.guild_id ?? null) : null,
+        [ll, le] = t.useState($);
+    $ !== ll && (le($), q(y), H(null), V([...N]), z(null));
+    let [ln, lt] = t.useState(!1),
+        [lu, la] = t.useState(null),
         [lr, ls] = t.useState(null),
-        li = t.useRef(0),
-        [lc, lo] = t.useState(null),
-        [ld, lh] = t.useState(!1),
+        [li, lc] = t.useState(null),
+        lo = t.useRef(0),
+        [ld, lf] = t.useState(null),
+        [lh, lg] = t.useState(!1),
         lb = t.useRef(null),
-        lf = t.useRef(!1),
-        lk = M.trim(),
-        lg = null != R,
-        lC = null != R && "guild" === R.install_scope,
-        lp = lC && null != e,
-        lS = "all" === n ? -1 : "collaboration" === n ? h.Zh.GUILD_COLLABORATION : ~h.Zh.GUILD_COLLABORATION,
-        lL = "all" === n ? T : null,
-        l_ = lL?.flags ?? R?.flags ?? 0,
-        lv = (l_ & ~z.mask) | (z.value & z.mask),
-        { isPublic: lm, isGuildCollaboration: lA } = (0, S.n5)(lv),
-        lw = V ?? H.shareLinksEnabled,
-        ly = lg && null != V && V !== H.shareLinksEnabled,
-        lI = null != R && lk !== Z,
-        lR = lL?.roleIds ?? G,
-        lO = lg && ((lv ^ l_) & lS) != 0,
-        lP = "without_collaboration" !== n && lp && !(0, _.D)(q, lR),
-        lj = lI || lO || ly || lP || j.changed,
-        lD = lj || O.changed || U.changed,
-        { setIcon: lE, setDescription: lU } = j,
-        lB = O.setChecked,
-        lG = U.setChecked,
-        lZ = t.useCallback(
+        lk = t.useRef(!1),
+        lC = F.trim(),
+        lp = null != O,
+        l_ = null != O && "guild" === O.install_scope,
+        lS = l_ && null != e,
+        lv = "all" === n ? -1 : "collaboration" === n ? f.Zh.GUILD_COLLABORATION : ~f.Zh.GUILD_COLLABORATION,
+        lm = "all" === n ? x : null,
+        lA = lm?.flags ?? O?.flags ?? 0,
+        lL = (lA & ~W.mask) | (W.value & W.mask),
+        { isGuildCollaboration: lw } = (0, S.n5)(lL),
+        ly = null != O ? { ...O, flags: lA } : null,
+        lI = null != ly ? (0, C.E)(ly, X) : null,
+        lR = E ?? lI,
+        lO = lp && null == lR && !K,
+        lP = null != E && null != ly ? (0, C.F)(ly, X, E) : null,
+        lj = "collaboration" !== n && lp ? lP?.share_links_enabled : void 0,
+        lD = void 0 !== lj,
+        lU = O?.install_scope,
+        lB = t.useMemo(() => (0, _.R)(lU), [lU]),
+        lG = null != O && lC !== T,
+        lZ = lm?.roleIds ?? N,
+        lN = lp && ((lL ^ lA) & lv) != 0,
+        lT = "without_collaboration" !== n && lS && !(0, m.D)(Q, lZ),
+        lJ = lG || lN || lD || lT || D.changed,
+        lx = lJ || P.changed || G.changed,
+        { setIcon: lz, setDescription: lF } = D,
+        lM = P.setChecked,
+        lW = G.setChecked,
+        lq = t.useCallback(
             (l) => {
-                (lE(l), ls(null));
+                (lz(l), lc(null));
             },
-            [lE],
+            [lz],
         ),
-        lN = t.useCallback(
+        lE = t.useCallback(
             (l) => {
-                (lU(l), ls(null));
+                (lF(l), lc(null));
             },
-            [lU],
+            [lF],
         ),
-        lT = t.useCallback((l) => {
-            (x(l), lt(null), ls(null));
+        lH = t.useCallback((l) => {
+            (M(l), la(null), lc(null));
         }, []),
-        lJ = t.useCallback(
+        lQ = t.useCallback(
             (l, e) => {
-                (W((n) => y(n, l, e, l_)), lu(null), ls(null));
+                (q((n) => I(n, l, e, lA)), ls(null), lc(null));
             },
-            [l_],
+            [lA],
         ),
-        lM = H.shareLinksEnabled,
-        lx = t.useCallback(
+        lV = t.useCallback(
             (l) => {
-                W((e) => y(e, h.Zh.PUBLIC, "public" === l, l_));
-                let e = "link" === l;
-                (X("public" === l || e === lM ? null : e), ls(null));
+                (q((e) => I(e, f.Zh.PUBLIC, "public" === l, lA)), H(l === lI ? null : l), lc(null));
             },
-            [l_, lM],
+            [lA, lI],
         ),
-        lz = t.useCallback(
+        lX = t.useCallback(
             (l) => {
-                (lB(l), ls(null));
+                (lM(l), lc(null));
             },
-            [lB],
+            [lM],
         ),
-        lW = t.useCallback(async () => {
+        lK = t.useCallback(async () => {
             if (
-                null == R ||
+                null == O ||
                 null == e ||
-                null == R.preview_application_id ||
+                null == O.preview_application_id ||
                 lb.current === e ||
-                (0, k.Qq)(d.Ay.getIntegrationStatus(R.id))
+                (0, b.Qq)(d.Ay.getIntegrationStatus(O.id))
             )
                 return !0;
-            if (lf.current) return !1;
-            ((lf.current = !0), lh(!0));
+            if (lk.current) return !1;
+            ((lk.current = !0), lg(!0));
             try {
-                let l = await (0, b.cC)(R, e);
+                let l = await (0, h.cC)(O, e);
                 if (!1 !== l) return (!0 === l && (lb.current = e), !0);
-                await (0, g.vL)(R.id, e);
-                let n = (await (0, b.cC)(R, e)) === !0;
+                await (0, k.vL)(O.id, e);
+                let n = (await (0, h.cC)(O, e)) === !0;
                 return (n && (lb.current = e), n);
             } finally {
-                ((lf.current = !1), lh(!1));
+                ((lk.current = !1), lg(!1));
             }
-        }, [e, R]),
-        lq = t.useCallback(
+        }, [e, O]),
+        lY = t.useCallback(
             async (l) => {
-                if (l.length > 25) return (lu(A.intl.formatToPlainString(m.default["dH7+/Z"], { max: 25 })), !1);
+                if (l.length > 25) return (ls(w.intl.formatToPlainString(L.default["dH7+/Z"], { max: 25 })), !1);
                 try {
-                    if (l.some((l) => !q.includes(l)) && !(await lW())) return !1;
+                    if (l.some((l) => !Q.includes(l)) && !(await lK())) return !1;
                 } catch {
                     return !1;
                 }
-                return (F(l), lu(null), ls(null), !0);
+                return (V(l), ls(null), lc(null), !0);
             },
-            [lW, q],
+            [lK, Q],
         ),
-        lF = t.useCallback(() => {
-            (W(w), F([...lR]), lu(null));
-        }, [lR]),
-        lH = t.useCallback(
+        l$ = t.useCallback(() => {
+            (q(y), V([...lZ]), ls(null));
+        }, [lZ]),
+        l0 = t.useCallback(
             (l) => {
-                (lG(l), lo(null));
+                (lW(l), lf(null));
             },
-            [lG],
+            [lW],
         ),
-        lQ = t.useCallback(async () => {
-            if (null == R || !lD || ll) return null;
-            let t = lI ? (0, v.p)(lk) : null;
-            if (null != t) return (lt(t), "project");
-            (le(!0), ls(null), lo(null));
-            let a = ++li.current;
+        l1 = t.useCallback(async () => {
+            if (null == O || !lx || ln) return null;
+            let t = lG ? (0, A.p)(lC) : null;
+            if (null != t) return (la(t), "project");
+            (lt(!0), lc(null), lf(null));
+            let u = ++lo.current;
             try {
-                if (lj) {
-                    let t = (0, f.i)(l, async function () {
-                            let t = d.Ay.getProject(l) ?? R,
-                                a = "all" === n ? lv : ((t?.flags ?? 0) & ~lS) | (lv & lS),
-                                u = { ...D };
-                            (lI && (u.name = lk),
-                                lO && (u.flags = a),
-                                ly && (u.share_links_enabled = V),
-                                lP && (u.collaborator_role_ids = [...q].sort()));
-                            let r = lO && (a & lS & h.Zh.GUILD_COLLABORATION) != 0;
+                if (lJ) {
+                    let t = (0, g.i)(l, async function () {
+                            let t = d.Ay.getProject(l) ?? O,
+                                u = "all" === n ? lL : ((t?.flags ?? 0) & ~lv) | (lL & lv),
+                                a = { ...U };
+                            (lG && (a.name = lC),
+                                lN && (a.flags = u),
+                                lD && (a.share_links_enabled = lj),
+                                lT && (a.collaborator_role_ids = [...Q].sort()));
+                            let r = lN && (u & lv & f.Zh.GUILD_COLLABORATION) != 0;
                             return (
-                                t?.guild_id == null && null != e && (lP || r) && (u.guild_id = e),
-                                await (0, o.CW)(l, u),
-                                a
+                                t?.guild_id == null && null != e && (lT || r) && (a.guild_id = e),
+                                await (0, o.CW)(l, a),
+                                { savedFlags: u, savedShareLinks: lD ? lj : void 0 }
                             );
                         }),
-                        u = await (0, L.W)(t, I ?? null);
-                    if (!u.answered) {
-                        let l = [...q];
+                        a = await (0, v.W)(t, R ?? null);
+                    if (!a.answered) {
+                        let l = [...Q];
                         return (
-                            (0, L.a)(t, (e) => {
-                                li.current === a &&
-                                    (N(lk),
-                                    J({ flags: e, roleIds: l }),
-                                    W((l) => (l === z ? w : l)),
-                                    null != V && H.setShareLinksEnabled(V),
-                                    X((l) => (l === V ? null : l)),
-                                    E(D),
-                                    ls(null));
+                            (0, v.a)(t, (e) => {
+                                let { savedFlags: n, savedShareLinks: t } = e;
+                                lo.current === u &&
+                                    (J(lC),
+                                    z({ flags: n, roleIds: l }),
+                                    q((l) => (l === W ? y : l)),
+                                    H((l) => (l === E ? null : l)),
+                                    null != t && Y(t),
+                                    B(U),
+                                    lc(null));
                             }),
-                            ls(A.intl.string(m.default["9JPr8h"])),
+                            lc(w.intl.string(L.default["9JPr8h"])),
                             "project"
                         );
                     }
-                    let r = u.value;
-                    (N(lk),
-                        J({ flags: r, roleIds: [...q] }),
-                        W(w),
-                        null != V && H.setShareLinksEnabled(V),
-                        X(null),
-                        E());
+                    let { savedFlags: r, savedShareLinks: s } = a.value;
+                    (J(lC), z({ flags: r, roleIds: [...Q] }), q(y), H(null), null != s && Y(s), B());
                 }
-                if (!P()) return (ls(A.intl.string(m.default.XzkNBw)), "project");
-                if (!B()) return (lo(A.intl.string(m.default["9JPr8h"])), "experimental");
+                if (!j()) return (lc(w.intl.string(L.default.XzkNBw)), "project");
+                if (!Z()) return (lf(w.intl.string(L.default["9JPr8h"])), "experimental");
                 return null;
             } catch {
-                return (ls(A.intl.string(m.default["9JPr8h"])), "project");
+                return (lc(w.intl.string(L.default["9JPr8h"])), "project");
             } finally {
-                le(!1);
+                lt(!1);
             }
-        }, [E, z, lv, lO, e, lD, D, lI, lS, R, l, lj, lP, B, P, I, ll, n, q, H, ly, V, lk]);
+        }, [B, W, lL, lN, e, lx, U, lG, lv, O, l, lJ, lT, Z, j, R, ln, n, Q, Y, lj, lD, E, lC]);
     return {
-        iconURL: j.iconURL,
-        description: j.description,
-        liveReload: O,
-        hostApproval: U,
-        name: M,
-        nameError: ln,
-        nameChanged: lI,
-        sharingMode: lm ? "public" : null == lw ? null : lw ? "link" : "collaborators",
-        sharingOptions: Q,
-        canChangeSharing: lg && (null != H.shareLinksEnabled || H.loadFailed),
-        isGuildCollaboration: lA,
-        selectedRoleIds: q,
-        showsManageServerDefault: lA && 0 === q.length,
-        supportsVisibility: lg,
-        supportsCollaboration: lC,
-        supportsCollaboratorRoles: lp,
-        checkingAppInGuild: ld,
-        saving: ll,
-        selectionError: la,
-        saveError: lr,
-        experimentalError: lc,
-        canSave: lD && "" !== lk,
-        handleIconChange: lZ,
-        handleNameChange: lT,
-        handleDescriptionChange: lN,
-        handleFlagChange: lJ,
-        handleSharingModeChange: lx,
-        handleLiveReloadChange: lz,
-        handleRoleSelectionChange: lq,
-        flagsChanged: lO,
-        rolesChanged: lP,
-        revertCollaboration: lF,
-        ensureAppInGuild: lW,
-        handleRequireHostApprovalChange: lH,
-        submit: lQ,
+        iconURL: D.iconURL,
+        description: D.description,
+        liveReload: P,
+        hostApproval: G,
+        name: F,
+        nameError: lu,
+        nameChanged: lG,
+        sharingMode: lR,
+        sharingOptions: lB,
+        sharingLoading: lO,
+        canChangeSharing: lp && !lO,
+        isGuildCollaboration: lw,
+        selectedRoleIds: Q,
+        showsManageServerDefault: lw && 0 === Q.length,
+        supportsVisibility: lp,
+        supportsCollaboration: l_,
+        supportsCollaboratorRoles: lS,
+        checkingAppInGuild: lh,
+        saving: ln,
+        selectionError: lr,
+        saveError: li,
+        experimentalError: ld,
+        canSave: lx && "" !== lC,
+        handleIconChange: lq,
+        handleNameChange: lH,
+        handleDescriptionChange: lE,
+        handleFlagChange: lQ,
+        handleSharingModeChange: lV,
+        handleLiveReloadChange: lX,
+        handleRoleSelectionChange: lY,
+        flagsChanged: lN,
+        rolesChanged: lT,
+        revertCollaboration: l$,
+        ensureAppInGuild: lK,
+        handleRequireHostApprovalChange: l0,
+        submit: l1,
     };
 }

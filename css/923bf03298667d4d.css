@@ -149,34 +149,8 @@
 
 .info_ksdmEE {
     border-radius: var(--radius-round);
-    color: var(--icon-muted)
-}
-
-.info_ksdmEE,
-.trigger_ksdmEE {
+    color: var(--icon-muted);
     display: inline-flex
-}
-
-.trigger_ksdmEE {
-    align-items: center;
-    background: none;
-    border: none;
-    color: var(--text-default);
-    cursor: pointer;
-    gap: var(--space-8);
-    margin-inline-start: auto;
-    max-width: 100%;
-    min-width: 0;
-    padding: var(--space-4) 0
-}
-
-.trigger_ksdmEE:disabled {
-    color: var(--text-default);
-    cursor: default
-}
-
-.chevron_ksdmEE {
-    flex-shrink: 0
 }
 
 .section_g-OkTl {
@@ -475,4 +449,4 @@
     }
 }
 
-/*# sourceMappingURL=27e35579dc16e5c1.css.map*/
+/*# sourceMappingURL=923bf03298667d4d.css.map*/
