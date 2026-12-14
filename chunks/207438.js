@@ -1,11 +1,11 @@
 var r = n(73153),
-    l = n(975189),
-    i = n(385081),
-    s = n(990779),
+    s = n(975189),
+    l = n(385081),
+    i = n(990779),
     a = n(667931);
 let o = {
-        web: { location: "runtime_frame", code: i.xf.RUNTIME_FRAME_ERROR },
-        preview: { location: "runtime_worker", code: i.xf.RUNTIME_WORKER_ERROR },
+        web: { location: "runtime_frame", code: l.xf.RUNTIME_FRAME_ERROR },
+        preview: { location: "runtime_worker", code: l.xf.RUNTIME_WORKER_ERROR },
     },
     d = new Map(),
     u = new Set();
@@ -14,7 +14,7 @@ n.d(
     {},
     {
         DK: function (e) {
-            let t = (0, l.KY)(e);
+            let t = (0, s.KY)(e);
             try {
                 if (null == t) throw Error("Not connected");
                 (t.sendDebugGitInfoRequest(), r.h.dispatch({ type: "CONJURE_DEBUG_GIT_INFO_REQUESTED", projectId: e }));
@@ -30,7 +30,7 @@ n.d(
         Lj: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
             r.h.dispatch({ type: "CONJURE_DEBUG_FORCE_COMPACTION_REQUESTED", projectId: e });
-            let n = (0, l.KY)(e);
+            let n = (0, s.KY)(e);
             try {
                 if (null == n) throw Error("Not connected");
                 n.sendForceCompaction(t);
@@ -47,7 +47,7 @@ n.d(
         },
         R7: function (e) {
             r.h.dispatch({ type: "CONJURE_DEBUG_STATUS_REQUESTED", projectId: e });
-            let t = (0, l.KY)(e);
+            let t = (0, s.KY)(e);
             try {
                 if (null == t) throw Error("Not connected");
                 t.sendDebugStatusRequest();
@@ -58,7 +58,7 @@ n.d(
         },
         VW: function (e, t) {
             r.h.dispatch({ type: "CONJURE_RESTART_AGENT_REQUESTED", projectId: e });
-            let n = (0, l.KY)(e);
+            let n = (0, s.KY)(e);
             try {
                 if (null == n) throw Error("Not connected");
                 n.sendRestartAgent(t);
@@ -74,7 +74,7 @@ n.d(
         },
         bq: function (e) {
             r.h.dispatch({ type: "CONJURE_SANDBOX_RESTART_REQUESTED", projectId: e });
-            let t = (0, l.KY)(e);
+            let t = (0, s.KY)(e);
             try {
                 if (null == t) throw Error("Not connected");
                 t.sendRestartSandbox();
@@ -107,12 +107,12 @@ n.d(
             },
             force_compaction_result(e, t) {
                 let { projectId: n } = t,
-                    l = e.outcome;
-                ("compacted" === l || "declined" === l || "failed" === l || "busy" === l) &&
+                    s = e.outcome;
+                ("compacted" === s || "declined" === s || "failed" === s || "busy" === s) &&
                     r.h.dispatch({
                         type: "CONJURE_DEBUG_FORCE_COMPACTION_RESULT",
                         projectId: n,
-                        outcome: l,
+                        outcome: s,
                         reason: e.reason,
                         ...(!0 === e.pending_turn ? { pendingTurn: !0 } : {}),
                         observedAt: new Date().toISOString(),
@@ -154,11 +154,11 @@ n.d(
                         if (null == n) return;
                         let r = d.get(e);
                         null == r && ((r = new Set()), d.set(e, r));
-                        let l = `${t.source}:${t.message.replace(/\d+/g, "#").slice(0, 200)}`;
-                        r.has(l) ||
+                        let s = `${t.source}:${t.message.replace(/\d+/g, "#").slice(0, 200)}`;
+                        r.has(s) ||
                             r.size >= 10 ||
-                            (r.add(l),
-                            (0, i.Hy)(e, {
+                            (r.add(s),
+                            (0, l.Hy)(e, {
                                 location: n.location,
                                 code: n.code,
                                 message: t.message,
@@ -214,16 +214,16 @@ n.d(
                 });
             },
             timing_trace_events(e, t) {
-                var n, l;
-                let i,
+                var n, s;
+                let l,
                     { projectId: o } = t;
                 (r.h.dispatch({ type: "CONJURE_DEBUG_TIMING_TRACE", projectId: o, batch: e.batch, live: e.live }),
                     (n = o),
-                    (l = e.batch.trace_id),
-                    null == (i = s.A.getTimingTrace(n, l)) ||
-                        !(0, a.JQ)(i) ||
-                        u.has(l) ||
-                        (u.add(l), console.log("[conjure] timing trace", JSON.stringify(i))));
+                    (s = e.batch.trace_id),
+                    null == (l = i.A.getTimingTrace(n, s)) ||
+                        !(0, a.JQ)(l) ||
+                        u.has(s) ||
+                        (u.add(s), console.log("[conjure] timing trace", JSON.stringify(l))));
             },
             debug_history_state(e, t) {
                 let { projectId: n } = t;
@@ -238,7 +238,7 @@ n.d(
             },
         },
         gX: function (e) {
-            let t = (0, l.KY)(e);
+            let t = (0, s.KY)(e);
             if (null != t) {
                 try {
                     t.sendDebugGitInfoRequest(!0);

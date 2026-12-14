@@ -1,9 +1,9 @@
 var r = n(975189),
-    l = n(233470);
-let i = new Map();
-function s(e) {
-    let t = i.get(e) ?? [];
-    for (let n of (i.delete(e), t)) n();
+    s = n(233470);
+let l = new Map();
+function i(e) {
+    let t = l.get(e) ?? [];
+    for (let n of (l.delete(e), t)) n();
 }
 n.d(
     t,
@@ -11,16 +11,16 @@ n.d(
     {
         b: function (e) {
             return new Promise((t) => {
-                (i.set(e, [...(i.get(e) ?? []), t]),
+                (l.set(e, [...(l.get(e) ?? []), t]),
                     setTimeout(t, 2e4),
-                    (0, r.b4)(e, "builder opened", (e) => e.sendBuilderOpened()) || s(e));
+                    (0, r.b4)(e, "builder opened", (e) => e.sendBuilderOpened()) || i(e));
             });
         },
         g: async function (e) {
             try {
-                await (0, l.U1)(e);
+                await (0, s.U1)(e);
             } catch {}
-            s(e);
+            i(e);
         },
     },
 );

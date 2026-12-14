@@ -1,11 +1,11 @@
 var r = n(73153),
-    l = n(975189);
+    s = n(975189);
 n.d(
     t,
     {},
     {
         X: function (e, t) {
-            let n = (0, l.KY)(e);
+            let n = (0, s.KY)(e);
             try {
                 if (null == n) throw Error("Not connected");
                 n.sendModelSettings(t);

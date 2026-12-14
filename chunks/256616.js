@@ -3,16 +3,16 @@ var e = n(477900),
     a = n(855986),
     r = n(404938),
     u = n(858899),
-    c = n(192308),
-    o = n(587895),
+    o = n(192308),
+    c = n(587895),
     s = n(664619),
     d = n(258576),
     f = n(146587);
 function g(t) {
     let { project: l, ...n } = t,
-        [c, g] = i.useState(!1),
+        [o, g] = i.useState(!1),
         [p, m] = i.useState(null),
-        v = (0, a.bG)([o.A], () => o.A.getApplication(l.application_id)?.name ?? l.name, [l.application_id, l.name]),
+        v = (0, a.bG)([c.A], () => c.A.getApplication(l.application_id)?.name ?? l.name, [l.application_id, l.name]),
         A = f.intl.formatToPlainString(d.default.m8KWic, { app: v });
     return (0, e.jsx)(r.a, {
         ...n,
@@ -26,8 +26,8 @@ function g(t) {
             {
                 text: f.intl.string(d.default.GqcQyH),
                 variant: "critical-primary",
-                loading: c,
-                disabled: c,
+                loading: o,
+                disabled: o,
                 onClick: () => {
                     (async function () {
                         (g(!0), m(null));
@@ -50,7 +50,7 @@ n.d(
     {},
     {
         A: function (t) {
-            (0, c.qf)((l) => (0, e.jsx)(g, { ...l, ...t }));
+            (0, o.qf)((l) => (0, e.jsx)(g, { ...l, ...t }));
         },
     },
 );

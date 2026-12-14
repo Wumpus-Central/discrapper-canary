@@ -1,26 +1,26 @@
 var r = n(855986),
-    l = n(73153);
-let i = new Map(),
-    s = null;
+    s = n(73153);
+let l = new Map(),
+    i = null;
 class a extends r.Ay.Store {
     getModelSettings(e) {
-        return i.get(e) ?? null;
+        return l.get(e) ?? null;
     }
     getLandingCatalog() {
-        return s;
+        return i;
     }
 }
-let o = new a(l.h, {
+let o = new a(s.h, {
         CONJURE_MODEL_SETTINGS_SET: function (e) {
-            let { projectId: t, tierSettings: n, tiers: r, choices: l } = e;
-            i.set(t, { tierSettings: n, tiers: r, choices: l });
+            let { projectId: t, tierSettings: n, tiers: r, choices: s } = e;
+            l.set(t, { tierSettings: n, tiers: r, choices: s });
         },
         CONJURE_MODEL_CATALOG_SET: function (e) {
             let { catalog: t } = e;
-            s = t;
+            i = t;
         },
         LOGOUT: function () {
-            (i.clear(), (s = null));
+            (l.clear(), (i = null));
         },
     }),
     d = 221552 == n.j ? o : null;

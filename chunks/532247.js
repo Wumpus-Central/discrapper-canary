@@ -1,6 +1,6 @@
-var n = t(258576),
-    a = t(146587);
-let i = {
+var n = l(258576),
+    i = l(146587);
+let a = {
         enable: ["sandbox", "files", "packages", "prepare", "build", "server", "reload"],
         disable: ["snapshot", "stopping", "reload"],
     },
@@ -15,48 +15,48 @@ let i = {
         snapshot: n.default.E3ZRQo,
         reload: n.default.ZWcCXh,
     };
-function s(e) {
+function u(e) {
     return "starting" === e ? "enable" : "stopping" === e || "building" === e ? "disable" : null;
 }
-function u(e, l) {
-    let t,
-        u = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
-        o = s(e),
-        d = o ?? u;
+function s(e, t) {
+    let l,
+        s = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
+        o = u(e),
+        d = o ?? s;
     if (null == d) return null;
-    t = null == o ? "reload" : "starting" === e ? l : "stopping" === e ? "stopping" : "snapshot";
-    let c = i[d];
+    l = null == o ? "reload" : "starting" === e ? t : "stopping" === e ? "stopping" : "snapshot";
+    let c = a[d];
     return {
         direction: d,
-        title: a.intl.string("enable" === d ? n.default.NeoP8L : n.default["3+DCLs"]),
-        stepLabel: null == t ? null : a.intl.string(r[t]),
-        stepIndex: null == t ? 0 : Math.max(0, c.indexOf(t)),
+        title: i.intl.string("enable" === d ? n.default.NeoP8L : n.default["3+DCLs"]),
+        stepLabel: null == l ? null : i.intl.string(r[l]),
+        stepIndex: null == l ? 0 : Math.max(0, c.indexOf(l)),
         stepCount: c.length,
     };
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
-        QP: function (e, l) {
-            return "live" === e ? "enable" : "idle" === e || ("error" === e && "disable" === l) ? "disable" : null;
+        QP: function (e, t) {
+            return "live" === e ? "enable" : "idle" === e || ("error" === e && "disable" === t) ? "disable" : null;
         },
-        dv: s,
-        h_: u,
+        dv: u,
+        h_: s,
         oV: function (e) {
-            let l = a.intl.string(n.default.xjblZt);
+            let t = i.intl.string(n.default.xjblZt);
             if ("error" === e.phase)
-                return a.intl.formatToPlainString(e.enabled ? n.default["9YJAIN"] : n.default.JUqlqE, {
+                return i.intl.formatToPlainString(e.enabled ? n.default["9YJAIN"] : n.default.JUqlqE, {
                     error: e.error ?? "",
                 });
-            let t = u(e.phase, e.step);
-            return null != t
-                ? null == t.stepLabel
-                    ? t.title
-                    : `${t.title} \xb7 ${t.stepLabel}`
+            let l = s(e.phase, e.step);
+            return null != l
+                ? null == l.stepLabel
+                    ? l.title
+                    : `${l.title} \xb7 ${l.stepLabel}`
                 : "idle" === e.phase && e.enabled
-                  ? `${a.intl.string(n.default.gCey7s)} \xb7 ${l}`
-                  : l;
+                  ? `${i.intl.string(n.default.gCey7s)} \xb7 ${t}`
+                  : t;
         },
     },
 );

@@ -1,4 +1,4 @@
-_.exports = {
+r.exports = {
     qr: "footer_gBge6h",
     IF: "popoutInner_gBge6h",
     xX: "footerGlow_gBge6h",

@@ -1,24 +1,24 @@
-var n = t(477900),
-    a = t(582128),
-    i = t(545442),
-    r = t(644968),
-    s = t(652215);
-t.d(
-    l,
+var n = l(477900),
+    i = l(582128),
+    a = l(545442),
+    r = l(644968),
+    u = l(652215);
+l.d(
+    t,
     {},
     {
         A: function (e) {
-            let l = (0, r.qm)(e);
-            return a.useMemo(
+            let t = (0, r.qm)(e);
+            return i.useMemo(
                 () =>
-                    l.map((e) => ({
+                    t.map((e) => ({
                         key: e.id,
                         id: e.id,
                         label: e.name,
                         value: e.id,
-                        leading: () => (0, n.jsx)(i.R, { color: e.colorString ?? s.TpD, colors: e.colorStrings }),
+                        leading: () => (0, n.jsx)(a.R, { color: e.colorString ?? u.TpD, colors: e.colorStrings }),
                     })),
-                [l],
+                [t],
             );
         },
     },

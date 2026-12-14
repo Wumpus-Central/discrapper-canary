@@ -1,24 +1,24 @@
-var n = t(989145);
-async function a(e, l) {
-    if (!(await (0, n.n6)(e, l, "no-store"))) return !1;
-    let t = document.createElement("a");
+var n = l(989145);
+async function i(e, t) {
+    if (!(await (0, n.n6)(e, t, "no-store"))) return !1;
+    let l = document.createElement("a");
     return (
-        (t.href = await (0, n.PK)(e, l, { download: !0 })),
-        (t.target = "_blank"),
-        (t.rel = "noopener noreferrer"),
-        t.click(),
+        (l.href = await (0, n.PK)(e, t, { download: !0 })),
+        (l.target = "_blank"),
+        (l.rel = "noopener noreferrer"),
+        l.click(),
         !0
     );
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
-        B: function (e, l) {
+        B: function (e, t) {
             return async () => {
-                if (!(await a(e, l))) throw Error("attachment unavailable");
+                if (!(await i(e, t))) throw Error("attachment unavailable");
             };
         },
-        c: a,
+        c: i,
     },
 );

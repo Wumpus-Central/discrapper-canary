@@ -1,30 +1,30 @@
-var s = r(855986),
-    n = r(73153),
+var n = r(855986),
+    s = r(73153),
     l = r(46653);
 let i = [],
-    a = { projectIdsByUser: {} },
-    c = a;
-function u() {
+    u = { projectIdsByUser: {} },
+    c = u;
+function o() {
     return l.default.getId() ?? null;
 }
-function p() {
-    let e = u();
+function d() {
+    let e = o();
     return null == e ? i : (c.projectIdsByUser[e] ?? i);
 }
-class d extends s.Ay.PersistedStore {
+class p extends n.Ay.PersistedStore {
     static displayName = "ConjurePinnedAppsStore";
     static persistKey = "ConjurePinnedApps";
     initialize(e) {
         this.waitFor(l.default);
         let t = e?.projectIdsByUser;
         if (null == t || "object" != typeof t) {
-            c = a;
+            c = u;
             return;
         }
         let r = {};
-        for (let [e, s] of Object.entries(t)) {
-            if (!Array.isArray(s)) continue;
-            let t = [...new Set(s.filter((e) => "string" == typeof e && e.length > 0))];
+        for (let [e, n] of Object.entries(t)) {
+            if (!Array.isArray(n)) continue;
+            let t = [...new Set(n.filter((e) => "string" == typeof e && e.length > 0))];
             t.length > 0 && (r[e] = t);
         }
         c = { projectIdsByUser: r };
@@ -33,47 +33,47 @@ class d extends s.Ay.PersistedStore {
         return c;
     }
     getPinnedProjectIds() {
-        return p();
+        return d();
     }
     isPinned(e) {
-        return null != e && p().includes(e);
+        return null != e && d().includes(e);
     }
 }
-function o(e) {
-    let t = u();
+function f(e) {
+    let t = o();
     if (null == t) return !1;
     let r = c.projectIdsByUser[t];
     if (null == r || !r.includes(e)) return !1;
-    let s = r.filter((t) => t !== e),
-        n = { ...c.projectIdsByUser };
-    return (s.length > 0 ? (n[t] = s) : delete n[t], (c = { projectIdsByUser: n }), !0);
+    let n = r.filter((t) => t !== e),
+        s = { ...c.projectIdsByUser };
+    return (n.length > 0 ? (s[t] = n) : delete s[t], (c = { projectIdsByUser: s }), !0);
 }
-function N(e) {
+function U(e) {
     let { project: t } = e;
-    return null != t && "user" !== t.install_scope && o(t.id);
+    return null != t && "user" !== t.install_scope && f(t.id);
 }
-function f() {
+function a() {
     return !0;
 }
-let U = new d(n.h, {
+let C = new p(s.h, {
     CONJURE_RAIL_APP_PIN: function (e) {
         let { projectId: t } = e,
-            r = u();
+            r = o();
         if (null == r) return !1;
-        let s = c.projectIdsByUser[r] ?? [];
-        return !s.includes(t) && ((c = { projectIdsByUser: { ...c.projectIdsByUser, [r]: [...s, t] } }), !0);
+        let n = c.projectIdsByUser[r] ?? [];
+        return !n.includes(t) && ((c = { projectIdsByUser: { ...c.projectIdsByUser, [r]: [...n, t] } }), !0);
     },
     CONJURE_RAIL_APP_UNPIN: function (e) {
         let { projectId: t } = e;
-        return o(t);
+        return f(t);
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
         let { projectId: t } = e;
-        return o(t);
+        return f(t);
     },
-    CONJURE_PROJECT_UPDATE: N,
-    CONJURE_PROJECT_UPDATE_SUCCESS: N,
-    CONNECTION_OPEN: f,
-    LOGOUT: f,
+    CONJURE_PROJECT_UPDATE: U,
+    CONJURE_PROJECT_UPDATE_SUCCESS: U,
+    CONNECTION_OPEN: a,
+    LOGOUT: a,
 });
-r.d(t, {}, { A: U });
+r.d(t, {}, { A: C });

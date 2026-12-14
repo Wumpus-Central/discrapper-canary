@@ -1,24 +1,24 @@
-var n = t(477900);
-t(582128);
-var a = t(514042),
-    i = t(666476),
-    r = t(490707);
-function s(e) {
-    let { projectId: l, attachmentId: t, className: i } = e,
-        { src: s, gone: u, handleError: o } = (0, r._)(l, t);
-    return null == s || u
-        ? (0, n.jsx)(a.FileIcon, { size: "xs", color: "currentColor", className: i })
-        : (0, n.jsx)("img", { src: s, alt: "", className: i, onError: o });
+var n = l(477900);
+l(582128);
+var i = l(514042),
+    a = l(666476),
+    r = l(490707);
+function u(e) {
+    let { projectId: t, attachmentId: l, className: a } = e,
+        { src: u, gone: s, handleError: o } = (0, r._)(t, l);
+    return null == u || s
+        ? (0, n.jsx)(i.FileIcon, { size: "xs", color: "currentColor", className: a })
+        : (0, n.jsx)("img", { src: u, alt: "", className: a, onError: o });
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
         A: function (e) {
-            let { projectId: l, file: t, className: r } = e;
-            return null != l && null != t && i.XB.has(t.content_type)
-                ? (0, n.jsx)(s, { projectId: l, attachmentId: t.id, className: r })
-                : (0, n.jsx)(a.FileIcon, { size: "xs", color: "currentColor", className: r });
+            let { projectId: t, file: l, className: r } = e;
+            return null != t && null != l && a.XB.has(l.content_type)
+                ? (0, n.jsx)(u, { projectId: t, attachmentId: l.id, className: r })
+                : (0, n.jsx)(i.FileIcon, { size: "xs", color: "currentColor", className: r });
         },
     },
 );

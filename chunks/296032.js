@@ -1,12 +1,12 @@
 var l = n(477900);
 n(582128);
 var r = n(834730),
-    i = n(41797),
-    a = n(488412),
+    a = n(41797),
+    i = n(488412),
     s = n(872892);
 let u = [s.HQ, s.Os, s.V, s.OT, s.Vp, s.a4, s.H$, s.ON, s.H2, s.OE];
 function o(e, t) {
-    return u[(0, i.rD)(e, t)];
+    return u[(0, a.rD)(e, t)];
 }
 n.d(
     t,
@@ -22,14 +22,14 @@ n.d(
                         className: s.Fc,
                         "aria-hidden": !0,
                         children: t.categories.map((e, t) => {
-                            let { category: r, ms: i } = e;
-                            return 0 === i
+                            let { category: r, ms: a } = e;
+                            return 0 === a
                                 ? null
                                 : (0, l.jsx)(
                                       "div",
                                       {
                                           className: `${s.DJ} ${o(n, t)}`,
-                                          style: { "--custom-conjure-perf-trace-weight": String(i) },
+                                          style: { "--custom-conjure-perf-trace-weight": String(a) },
                                       },
                                       r,
                                   );
@@ -37,15 +37,15 @@ n.d(
                     }),
                     (0, l.jsx)("div", {
                         className: s.o1,
-                        children: n.categories.map((e, i) => {
+                        children: n.categories.map((e, a) => {
                             let { id: u, label: c } = e,
-                                d = (0, a.qO)(t, u);
+                                d = (0, i.qO)(t, u);
                             return (0, l.jsxs)(
                                 "span",
                                 {
                                     className: s.fI,
                                     children: [
-                                        (0, l.jsx)("span", { className: `${s.nf} ${o(n, i)}` }),
+                                        (0, l.jsx)("span", { className: `${s.nf} ${o(n, a)}` }),
                                         (0, l.jsx)(r.E, {
                                             variant: "body-xs/normal",
                                             color: "text-muted",

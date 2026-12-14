@@ -1,91 +1,91 @@
-var n = t(258576),
-    a = t(146587);
-function i(e) {
+var n = l(258576),
+    i = l(146587);
+function a(e) {
     return "published" === e ? "live" : "preview";
 }
 function r(e) {
     return "preview" === e ? "preview" : "live";
 }
-let s = { live: n.default["PeX+1n"], preview: n.default["Gtd/KL"] },
-    u = { gets: n.default.aiHmSc, sends: n.default.i1D8eM, both: n.default.QEIP5j };
-t.d(
-    l,
+let u = { live: n.default["PeX+1n"], preview: n.default["Gtd/KL"] },
+    s = { gets: n.default.aiHmSc, sends: n.default.i1D8eM, both: n.default.QEIP5j };
+l.d(
+    t,
     {},
     {
-        Sj: function (e, l) {
+        Sj: function (e, t) {
             if (!e.targetHasPreview) return null;
-            let t = { caller: e.caller, target: e.target },
-                r = "preview" === l,
-                s = e.callerHasPreview ? "auto" : "published";
+            let l = { caller: e.caller, target: e.target },
+                r = "preview" === t,
+                u = e.callerHasPreview ? "auto" : "published";
             return r
                 ? {
                       testDataToggle: null,
                       legacyLiveUsesPreview: !0,
-                      fixLiveBuild: s,
-                      note: a.intl.formatToPlainString(n.default["U+jxta"], t),
+                      fixLiveBuild: u,
+                      note: i.intl.formatToPlainString(n.default["U+jxta"], l),
                   }
                 : e.targetLive
                   ? {
                         testDataToggle: e.callerHasPreview
                             ? {
-                                  label: a.intl.string(n.default["5mm4Eu"]),
-                                  description: a.intl.formatToPlainString(n.default["7PCPT1"], { target: e.target }),
-                                  checked: "preview" === i(l),
+                                  label: i.intl.string(n.default["5mm4Eu"]),
+                                  description: i.intl.formatToPlainString(n.default["7PCPT1"], { target: e.target }),
+                                  checked: "preview" === a(t),
                                   buildFor: (e) => (e ? "auto" : "published"),
                               }
                             : null,
                         legacyLiveUsesPreview: !1,
-                        fixLiveBuild: s,
+                        fixLiveBuild: u,
                         note: e.callerHasPreview
                             ? null
-                            : a.intl.formatToPlainString(n.default.QhPlAe, { target: e.target }),
+                            : i.intl.formatToPlainString(n.default.QhPlAe, { target: e.target }),
                     }
                   : {
                         testDataToggle: null,
                         legacyLiveUsesPreview: !1,
-                        fixLiveBuild: s,
-                        note: a.intl.formatToPlainString(n.default.LDcVj4, { target: e.target }),
+                        fixLiveBuild: u,
+                        note: i.intl.formatToPlainString(n.default.LDcVj4, { target: e.target }),
                     };
         },
-        XK: function (e, l) {
-            return a.intl.formatToPlainString(null == l ? n.default.tkCyiM : u[l], {
+        XK: function (e, t) {
+            return i.intl.formatToPlainString(null == t ? n.default.tkCyiM : s[t], {
                 caller: e.caller,
                 target: e.target,
             });
         },
-        cL: function (e, l) {
+        cL: function (e, t) {
             return {
-                caller: e.names[l.project_id],
+                caller: e.names[t.project_id],
                 target: e.name,
                 targetLive: e.live,
                 targetHasPreview: e.hasPreview,
-                callerHasPreview: l.has_preview,
-                callerHostedExternally: !0 === l.live_hosted_externally,
-                ...("string" == typeof l.live_unavailable_reason && {
-                    callerLiveUnavailableReason: l.live_unavailable_reason,
+                callerHasPreview: t.has_preview,
+                callerHostedExternally: !0 === t.live_hosted_externally,
+                ...("string" == typeof t.live_unavailable_reason && {
+                    callerLiveUnavailableReason: t.live_unavailable_reason,
                 }),
             };
         },
-        cs: function (e, l) {
+        cs: function (e, t) {
             return {
                 caller: e.name,
-                target: e.names[l.project_id],
-                targetLive: l.live,
-                targetHasPreview: l.has_preview,
+                target: e.names[t.project_id],
+                targetLive: t.live,
+                targetHasPreview: t.has_preview,
                 callerHasPreview: e.hasPreview,
                 callerHostedExternally: !1,
             };
         },
-        ft: function (e, l) {
+        ft: function (e, t) {
             if (!e.targetHasPreview) return null;
-            let t = (e) => a.intl.string(s[e]);
+            let l = (e) => i.intl.string(u[e]);
             return e.callerHasPreview
-                ? a.intl.formatToPlainString(n.default.MZuPO3, { preview: t(i(l)), live: t(r(l)) })
-                : a.intl.formatToPlainString(n.default.Tt5ih9, { live: t(r(l)) });
+                ? i.intl.formatToPlainString(n.default.MZuPO3, { preview: l(a(t)), live: l(r(t)) })
+                : i.intl.formatToPlainString(n.default.Tt5ih9, { live: l(r(t)) });
         },
         xP: function (e) {
-            let l = e?.trim() ?? "";
-            return "" === l ? null : l.charAt(0).toLocaleUpperCase() + l.slice(1);
+            let t = e?.trim() ?? "";
+            return "" === t ? null : t.charAt(0).toLocaleUpperCase() + t.slice(1);
         },
     },
 );

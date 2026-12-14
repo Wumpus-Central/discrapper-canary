@@ -1,29 +1,29 @@
-var e = i(477900);
-i(582128);
-var n = i(682163),
-    d = i(258576),
-    t = i(146587);
-i.d(
-    a,
+var a = s(477900);
+s(582128);
+var i = s(682163),
+    t = s(258576),
+    n = s(146587);
+s.d(
+    l,
     {},
     {
-        A: function (l, a) {
+        A: function (e, l) {
             return [
-                ...(null != l
+                ...(null != e
                     ? [
                           {
-                              label: t.intl.string(d.default.Bz4S5B),
-                              options: [{ id: l.value, label: l.label, value: l.value, leading: l.leading }],
+                              label: n.intl.string(t.default.Bz4S5B),
+                              options: [{ id: e.value, label: e.label, value: e.value, leading: e.leading }],
                           },
                       ]
                     : []),
                 {
-                    label: t.intl.string(d.default.Uugfhl),
-                    options: a.map((l) => ({
-                        id: l.id,
-                        label: l.name,
-                        value: l.id,
-                        leading: (0, e.jsx)(n.Ay, { guild: l, size: n.Ay.Sizes.MINI, active: !0 }),
+                    label: n.intl.string(t.default.Uugfhl),
+                    options: l.map((e) => ({
+                        id: e.id,
+                        label: e.name,
+                        value: e.id,
+                        leading: (0, a.jsx)(i.Ay, { guild: e, size: i.Ay.Sizes.MINI, active: !0 }),
                     })),
                 },
             ];

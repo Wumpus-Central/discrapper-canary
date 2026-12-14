@@ -1,61 +1,61 @@
-t.d(l, { U: () => T });
-var n = t(477900),
-    a = t(582128),
-    i = t.t(a, 2),
-    r = t(435558),
-    s = t.n(r),
-    u = t(46054),
-    o = t(863071),
-    d = t(932111),
-    c = t(503698),
-    f = t.n(c),
-    p = t(939249),
-    m = t(855986),
-    v = t(734057),
-    h = t(71393),
-    g = t(576705),
-    b = t(260498),
-    x = t(426035),
-    y = t(722701),
-    j = t(521277),
-    k = t(738604),
-    A = t(697712),
-    w = t(899434),
-    _ = t(652215),
-    S = t(258576),
-    C = t(146587),
-    E = t(129223);
-function I(e) {
-    var l;
-    let t,
+l.d(t, { U: () => N });
+var n = l(477900),
+    i = l(582128),
+    a = l.t(i, 2),
+    r = l(435558),
+    u = l.n(r),
+    s = l(46054),
+    o = l(863071),
+    d = l(932111),
+    c = l(503698),
+    f = l.n(c),
+    m = l(939249),
+    p = l(855986),
+    h = l(734057),
+    g = l(71393),
+    v = l(576705),
+    b = l(260498),
+    y = l(426035),
+    x = l(722701),
+    j = l(521277),
+    k = l(738604),
+    A = l(697712),
+    w = l(899434),
+    _ = l(652215),
+    S = l(258576),
+    E = l(146587),
+    C = l(129223);
+function P(e) {
+    var t;
+    let l,
         r,
-        { target: s, label: u } = e,
+        { target: u, label: s } = e,
         o =
-            ((l = a.useContext(d.Fu)),
-            (t = i.useContext(k.bI)?.guildId ?? null),
-            (r = (0, m.cf)(
-                [b.Ay, y.A, v.A, h.A, g.A],
+            ((t = i.useContext(d.Fu)),
+            (l = a.useContext(k.bI)?.guildId ?? null),
+            (r = (0, p.cf)(
+                [b.Ay, x.A, h.A, g.A, v.A],
                 () => {
-                    if ("overlay" === s.type)
+                    if ("overlay" === u.type)
                         return {
                             value: (0, w.de)()
                                 ? { kind: "destination", destination: { type: "overlay" } }
                                 : { kind: "unavailable" },
                         };
-                    if (null == l)
-                        return { value: "patch_notes" === s.type ? { kind: "hidden" } : { kind: "unavailable" } };
-                    let e = b.Ay.getProject(l);
-                    switch (s.type) {
+                    if (null == t)
+                        return { value: "patch_notes" === u.type ? { kind: "hidden" } : { kind: "unavailable" } };
+                    let e = b.Ay.getProject(t);
+                    switch (u.type) {
                         case "app_channel":
                         case "voice_channel": {
-                            let l = v.A.getChannel(s.channelId),
-                                t = l?.guild_id ?? e?.guild_id ?? null;
-                            if (null == l || null == t || !g.A.can(_.xBc.VIEW_CHANNEL, l))
+                            let t = h.A.getChannel(u.channelId),
+                                l = t?.guild_id ?? e?.guild_id ?? null;
+                            if (null == t || null == l || !v.A.can(_.xBc.VIEW_CHANNEL, t))
                                 return { value: { kind: "unavailable" } };
                             return {
                                 value: {
                                     kind: "destination",
-                                    destination: { type: s.type, guildId: t, channelId: s.channelId },
+                                    destination: { type: u.type, guildId: l, channelId: u.channelId },
                                 },
                             };
                         }
@@ -76,7 +76,7 @@ function I(e) {
                             return {
                                 value: {
                                     kind: "destination",
-                                    destination: { type: "bot_dm", botUserId: (0, x.Du)(e) },
+                                    destination: { type: "bot_dm", botUserId: (0, y.Du)(e) },
                                 },
                             };
                         case "activity":
@@ -90,8 +90,8 @@ function I(e) {
                         case "automod": {
                             if (null == e || "guild" !== e.install_scope || null == e.guild_id)
                                 return { value: { kind: "unavailable" } };
-                            let l = h.A.getGuild(e.guild_id);
-                            if (null == l || !g.A.can(_.xBc.MANAGE_GUILD, l)) return { value: { kind: "unavailable" } };
+                            let t = g.A.getGuild(e.guild_id);
+                            if (null == t || !v.A.can(_.xBc.MANAGE_GUILD, t)) return { value: { kind: "unavailable" } };
                             return {
                                 value: { kind: "destination", destination: { type: "automod", guildId: e.guild_id } },
                             };
@@ -101,15 +101,15 @@ function I(e) {
                                 null == e ||
                                 "guild" !== e.install_scope ||
                                 null == e.guild_id ||
-                                null == h.A.getGuild(e.guild_id)
+                                null == g.A.getGuild(e.guild_id)
                             )
                                 return { value: { kind: "unavailable" } };
                             return {
                                 value: { kind: "destination", destination: { type: "server", guildId: e.guild_id } },
                             };
                         case "rail_pin": {
-                            let t = y.A.getPublishStatus(l),
-                                n = (t?.views != null && t.views.views.length > 0) || void 0;
+                            let l = x.A.getPublishStatus(t),
+                                n = (l?.views != null && l.views.views.length > 0) || void 0;
                             if (!(0, w.y$)() || !(0, A._)(e, n) || null == e) return { value: { kind: "unavailable" } };
                             return {
                                 value: {
@@ -119,36 +119,36 @@ function I(e) {
                             };
                         }
                         case "patch_notes": {
-                            let n = y.A.getPublishStatus(l),
-                                a = n?.patchNotesSent?.find((e) => e.publishedRevision === s.revision) ?? null;
-                            if (null != a) return { value: { kind: "patch_notes_sent", sent: a } };
+                            let n = x.A.getPublishStatus(t),
+                                i = n?.patchNotesSent?.find((e) => e.publishedRevision === u.revision) ?? null;
+                            if (null != i) return { value: { kind: "patch_notes_sent", sent: i } };
                             if (
                                 null == e ||
                                 "guild" !== e.install_scope ||
                                 !(0, b.jf)(e) ||
-                                s.revision !== n?.publishedRevision
+                                u.revision !== n?.publishedRevision
                             )
                                 return { value: { kind: "hidden" } };
-                            let i = e.guild_id ?? (null != t ? (0, k.KL)(e, t) : null);
-                            if (null == i) return { value: { kind: "hidden" } };
+                            let a = e.guild_id ?? (null != l ? (0, k.KL)(e, l) : null);
+                            if (null == a) return { value: { kind: "hidden" } };
                             return {
                                 value: {
                                     kind: "patch_notes_offer",
                                     editorProps: {
-                                        projectId: l,
-                                        guildId: i,
+                                        projectId: t,
+                                        guildId: a,
                                         applicationId: e.application_id,
                                         projectName: e.name,
-                                        publishedRevision: s.revision,
+                                        publishedRevision: u.revision,
                                     },
                                 },
                             };
                         }
                     }
                 },
-                [l, s, t],
+                [t, u, l],
             ).value),
-            a.useMemo(() => {
+            i.useMemo(() => {
                 switch (r.kind) {
                     case "destination":
                         return { status: "ready", onPress: () => (0, w.D5)(r.destination) };
@@ -158,7 +158,7 @@ function I(e) {
                         return {
                             status: "ready",
                             muted: !0,
-                            labelOverride: C.intl.formatToPlainString(S.default["35VEu5"], { sentHook: (e) => e }),
+                            labelOverride: E.intl.formatToPlainString(S.default["35VEu5"], { sentHook: (e) => e }),
                             onPress: () => (0, j.Y0)(r.sent),
                         };
                     case "unavailable":
@@ -170,24 +170,24 @@ function I(e) {
     return "hidden" === o.status
         ? null
         : "unavailable" === o.status
-          ? u
-          : (0, n.jsx)(p.D, {
+          ? s
+          : (0, n.jsx)(m.D, {
                 tag: "a",
                 role: "link",
-                className: f()(E.n, { [E.o]: !0 === o.muted }),
+                className: f()(C.n, { [C.o]: !0 === o.muted }),
                 onClick: o.onPress,
-                children: o.labelOverride ?? u,
+                children: o.labelOverride ?? s,
             });
 }
-var P = t(259691);
-let N = s().once(() =>
-    u.A.reactParserFor({
-        ...u.A.defaultRules,
-        conjureDeepLink: (0, o.p)((e, l, t) => (0, n.jsx)(I, { target: e, label: l }, t)),
-        conjureFile: (0, d.hL)((e, l) => (0, n.jsx)(P.A, { attachmentId: e }, l)),
+var I = l(259691);
+let T = u().once(() =>
+    s.A.reactParserFor({
+        ...s.A.defaultRules,
+        conjureDeepLink: (0, o.p)((e, t, l) => (0, n.jsx)(P, { target: e, label: t }, l)),
+        conjureFile: (0, d.hL)((e, t) => (0, n.jsx)(I.A, { attachmentId: e }, t)),
     }),
 );
-function T() {
-    for (var e = arguments.length, l = Array(e), t = 0; t < e; t++) l[t] = arguments[t];
-    return N()(...l);
+function N() {
+    for (var e = arguments.length, t = Array(e), l = 0; l < e; l++) t[l] = arguments[l];
+    return T()(...t);
 }

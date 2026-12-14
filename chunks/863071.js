@@ -1,26 +1,26 @@
-t.d(l, { p: () => f, m: () => c });
-var n = t(478676),
-    a = t.n(n);
-let i = "conjure://",
+l.d(t, { p: () => f, m: () => c });
+var n = l(478676),
+    i = l.n(n);
+let a = "conjure://",
     r = /^\d{17,20}$/,
-    s = /^[1-9]\d*$/,
-    u = "\\[([^\\]]+)\\]\\((conjure:\\/\\/[^\\s)]+)\\)",
-    o = new RegExp(u),
-    d = RegExp(`^${u}`);
+    u = /^[1-9]\d*$/,
+    s = "\\[([^\\]]+)\\]\\((conjure:\\/\\/[^\\s)]+)\\)",
+    o = new RegExp(s),
+    d = RegExp(`^${s}`);
 function c(e) {
-    return e.includes(i) && o.test(e);
+    return e.includes(a) && o.test(e);
 }
 function f(e) {
     return {
-        order: a().defaultRules.link.order - 0.5,
+        order: i().defaultRules.link.order - 0.5,
         requiredFirstCharacters: ["["],
         match: (e) => d.exec(e),
         parse: (e) => ({
             label: e[1],
             target: (function (e) {
-                if (!e.startsWith(i)) return null;
-                let l = e.slice(i.length);
-                switch (l) {
+                if (!e.startsWith(a)) return null;
+                let t = e.slice(a.length);
+                switch (t) {
                     case "profile_widget":
                         return { type: "profile_widget" };
                     case "bot_dm":
@@ -36,22 +36,22 @@ function f(e) {
                     case "pin":
                         return { type: "rail_pin" };
                 }
-                let t = l.indexOf("/");
-                if (-1 === t) return null;
-                let n = l.slice(0, t),
-                    a = l.slice(t + 1);
-                return "app_channel" === n && r.test(a)
-                    ? { type: "app_channel", channelId: a }
-                    : "voice_channel" === n && r.test(a)
-                      ? { type: "voice_channel", channelId: a }
-                      : "patch_notes" === n && s.test(a)
-                        ? { type: "patch_notes", revision: Number(a) }
+                let l = t.indexOf("/");
+                if (-1 === l) return null;
+                let n = t.slice(0, l),
+                    i = t.slice(l + 1);
+                return "app_channel" === n && r.test(i)
+                    ? { type: "app_channel", channelId: i }
+                    : "voice_channel" === n && r.test(i)
+                      ? { type: "voice_channel", channelId: i }
+                      : "patch_notes" === n && u.test(i)
+                        ? { type: "patch_notes", revision: Number(i) }
                         : null;
             })(e[2]),
         }),
-        react: (l, t, n) => {
-            let { label: a, target: i } = l;
-            return null == i || !0 === n.formatInline || !1 === n.allowLinks ? a : e(i, a, n.key);
+        react: (t, l, n) => {
+            let { label: i, target: a } = t;
+            return null == a || !0 === n.formatInline || !1 === n.allowLinks ? i : e(a, i, n.key);
         },
     };
 }

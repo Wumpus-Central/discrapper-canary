@@ -1,12 +1,12 @@
 n(321073);
 var l = n(697361),
     r = n(667931),
-    i = n(691401),
-    a = n(258576),
+    a = n(691401),
+    i = n(258576),
     s = n(146587);
 function u(e) {
     var t;
-    return (t = (0, i.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
+    return (t = (0, a.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
 }
 function o(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "span";
@@ -55,7 +55,7 @@ n.d(
             return e.marker ? `at ${u(e.start)}` : c(e);
         },
         oX: function (e) {
-            return s.intl.formatToPlainString(a.default.nGUkob, { count: e.count });
+            return s.intl.formatToPlainString(i.default.nGUkob, { count: e.count });
         },
         qL: function (e) {
             let t = [f("Start", `+${u(e.start)}`)];
@@ -78,14 +78,14 @@ n.d(
                 null != e.span.error && t.push(f("Error", e.span.error)));
             let r = new Map();
             for (let [t, n] of Object.entries({ ...e.span.attrs, ...(1 === e.count ? e.span.details : null) })) {
-                var i, a;
+                var a, i;
                 let l =
-                        ((i = e),
-                        "args" === (a = t) || a.startsWith("arg ")
+                        ((a = e),
+                        "args" === (i = t) || i.startsWith("arg ")
                             ? "Arguments"
-                            : "result" === a || "result_chars" === a
+                            : "result" === i || "result_chars" === i
                               ? "Result"
-                              : "model" === i.service
+                              : "model" === a.service
                                 ? "Usage"
                                 : "Details"),
                     s = "cost_usd" === t ? m(Number(n)) : String(n);

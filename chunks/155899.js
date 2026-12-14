@@ -1,37 +1,37 @@
-var l = n(477900),
-    r = n(582128),
-    i = n(962378),
-    a = n(192308),
-    s = n(258576),
-    u = n(146587);
-function o(e) {
-    let { matchingBackup: t, onConfirm: n, transitionState: a, onClose: o } = e,
-        [c, d] = r.useState(!1);
-    return (0, l.jsx)(i.u, {
+var i = e(477900),
+    l = e(582128),
+    r = e(962378),
+    a = e(192308),
+    u = e(258576),
+    o = e(146587);
+function s(t) {
+    let { matchingBackup: n, onConfirm: e, transitionState: a, onClose: s } = t,
+        [c, d] = l.useState(!1);
+    return (0, i.jsx)(r.u, {
         transitionState: a,
-        onClose: o,
-        title: u.intl.string(s.default.NDY6Zv),
-        subtitle: u.intl.string(s.default.z2x5zj),
-        confirmText: u.intl.string(s.default.K3Q49G),
+        onClose: s,
+        title: o.intl.string(u.default.NDY6Zv),
+        subtitle: o.intl.string(u.default.z2x5zj),
+        confirmText: o.intl.string(u.default.K3Q49G),
         variant: "primary",
         checkboxProps:
-            null != t
+            null != n
                 ? {
-                      label: u.intl.string(s.default["+/pFME"]),
-                      description: u.intl.string(s.default["+I112y"]),
+                      label: o.intl.string(u.default["+/pFME"]),
+                      description: o.intl.string(u.default["+I112y"]),
                       checked: c,
-                      onChange: (e) => d(e),
+                      onChange: (t) => d(t),
                   }
                 : void 0,
-        onConfirm: () => n(c && null != t ? t : null),
+        onConfirm: () => e(c && null != n ? n : null),
     });
 }
-n.d(
-    t,
+e.d(
+    n,
     {},
     {
-        F: function (e) {
-            (0, a.mM)(() => Promise.resolve((t) => (0, l.jsx)(o, { ...t, ...e })));
+        F: function (t) {
+            (0, a.mM)(() => Promise.resolve((n) => (0, i.jsx)(s, { ...n, ...t })));
         },
     },
 );

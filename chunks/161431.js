@@ -1,19 +1,19 @@
-var n = t(582128),
-    a = t(855986),
-    i = t(73153),
-    r = t(183011),
-    s = t(989145);
-let u = 221552 == t.j ? [] : null,
+var n = l(582128),
+    i = l(855986),
+    a = l(73153),
+    r = l(183011),
+    u = l(989145);
+let s = 221552 == l.j ? [] : null,
     o = new Set();
 function d(e) {
     o.has(e) ||
         (o.add(e),
-        (0, s.Y7)(e)
-            .then((l) => {
-                i.h.dispatch({
+        (0, u.Y7)(e)
+            .then((t) => {
+                a.h.dispatch({
                     type: "CONJURE_STORED_ATTACHMENTS_FETCHED",
                     projectId: e,
-                    attachments: [...l].reverse(),
+                    attachments: [...t].reverse(),
                 });
             })
             .catch((e) => {
@@ -21,26 +21,26 @@ function d(e) {
             })
             .finally(() => o.delete(e)));
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
         IP: d,
-        Od: function (e, l) {
-            let t = (0, a.bG)([r.A], () => r.A.getAttachment(l), [l]),
-                s = null == t;
+        Od: function (e, t) {
+            let l = (0, i.bG)([r.A], () => r.A.getAttachment(t), [t]),
+                u = null == l;
             return (
                 n.useEffect(() => {
-                    !s ||
+                    !u ||
                         null == e ||
-                        r.A.wasLookedUp(l) ||
-                        (i.h.dispatch({ type: "CONJURE_STORED_ATTACHMENT_LOOKUP", attachmentId: l }), d(e));
-                }, [s, e, l]),
-                t
+                        r.A.wasLookedUp(t) ||
+                        (a.h.dispatch({ type: "CONJURE_STORED_ATTACHMENT_LOOKUP", attachmentId: t }), d(e));
+                }, [u, e, t]),
+                l
             );
         },
         rU: function (e) {
-            return (0, a.bG)([r.A], () => r.A.getAttachments(e) ?? u, [e]);
+            return (0, i.bG)([r.A], () => r.A.getAttachments(e) ?? s, [e]);
         },
     },
 );

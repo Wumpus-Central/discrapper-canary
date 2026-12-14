@@ -1,8 +1,8 @@
 (n(323874), n(14289), n(35956));
 var r = n(73153),
-    l = n(201718),
-    i = n(287809),
-    s = n(940874),
+    s = n(201718),
+    l = n(287809),
+    i = n(940874),
     a = n(649121),
     o = n(975189),
     d = n(688954),
@@ -14,11 +14,11 @@ var r = n(73153),
     f = n(392739),
     g = n(573083),
     E = n(855859),
-    T = n(869018);
-let m = new Map();
-function S(e, t) {
-    let n = m.get(e);
-    null != n && (m.delete(e), clearTimeout(n.timeout), n.resolve(t));
+    S = n(869018);
+let T = new Map();
+function C(e, t) {
+    let n = T.get(e);
+    null != n && (T.delete(e), clearTimeout(n.timeout), n.resolve(t));
 }
 n.d(
     t,
@@ -42,7 +42,7 @@ n.d(
                 (!0 !== e.probe && e.spec?.mode !== "widget" && (0, h.T5)(n),
                     (async function (e, t, n) {
                         let r,
-                            l = Date.now();
+                            s = Date.now();
                         (console.debug("[conjure] capture request received", {
                             id: n.id,
                             build: n.build,
@@ -68,7 +68,7 @@ n.d(
                             id: n.id,
                             status: r.status,
                             code: r.code,
-                            ms: Date.now() - l,
+                            ms: Date.now() - s,
                         }),
                             t.sendCaptureAck(n.id, r.status, r.code, r.message));
                     })(n, r, e).catch(() => {}));
@@ -84,7 +84,7 @@ n.d(
                             steps: n.request?.steps?.length,
                         });
                         try {
-                            let l = await _.A.relayPreviewControl(
+                            let s = await _.A.relayPreviewControl(
                                 e,
                                 n.id,
                                 n.request,
@@ -92,13 +92,13 @@ n.d(
                             );
                             (console.debug("[conjure] control relay answered", {
                                 id: n.id,
-                                status: l.status,
+                                status: s.status,
                                 ms: Date.now() - r,
                             }),
-                                "completed" === l.status
-                                    ? t.sendControlAck(n.id, "completed", l.response)
-                                    : "failed" === l.status
-                                      ? t.sendControlAck(n.id, "failed", void 0, l.message)
+                                "completed" === s.status
+                                    ? t.sendControlAck(n.id, "completed", s.response)
+                                    : "failed" === s.status
+                                      ? t.sendControlAck(n.id, "failed", void 0, s.message)
                                       : t.sendControlAck(n.id, "unavailable"));
                         } catch (e) {
                             (console.error("[conjure] preview control relay failed", e),
@@ -131,10 +131,10 @@ n.d(
             },
             widget_refreshed() {
                 !(async function () {
-                    let e = i.default.getCurrentUser()?.id;
+                    let e = l.default.getCurrentUser()?.id;
                     if (null != e)
                         try {
-                            await l.A.fetchUserApplicationIdentitiesWithProfiles(e);
+                            await s.A.fetchUserApplicationIdentitiesWithProfiles(e);
                         } catch {}
                 })();
             },
@@ -168,38 +168,38 @@ n.d(
         },
         aF: async function (e, t) {
             let { ticket: n, baseUrl: r } = await (0, a.BK)(e),
-                l = new URLSearchParams({ ticket: n });
-            return `${r}/agent/screenshots/${encodeURIComponent(t)}?${l}`;
+                s = new URLSearchParams({ ticket: n });
+            return `${r}/agent/screenshots/${encodeURIComponent(t)}?${s}`;
         },
         jb: function (e) {
             let t = (0, o.KY)(e);
             return null == t
                 ? Promise.resolve(null)
-                : (S(e, null),
+                : (C(e, null),
                   new Promise((n) => {
                       let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                          l = setTimeout(() => S(e, null), 45e3);
-                      m.set(e, { nonce: r, resolve: n, timeout: l });
+                          s = setTimeout(() => C(e, null), 45e3);
+                      T.set(e, { nonce: r, resolve: n, timeout: s });
                       try {
                           t.sendCaptureCover(r);
                       } catch {
-                          S(e, null);
+                          C(e, null);
                       }
                   }));
         },
         uk: {
             cover_capture(e, t) {
                 let { projectId: n } = t;
-                m.get(n)?.nonce === e.nonce && S(n, e.ok ? (e.screenshot_id ?? null) : null);
+                T.get(n)?.nonce === e.nonce && C(n, e.ok ? (e.screenshot_id ?? null) : null);
             },
             preview_app_published(e, t) {
                 let { projectId: n } = t,
                     r = c.Ay.getProject(n)?.preview_application_id;
-                null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, T.V)(n, { known: !0 }));
+                null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, S.V)(n, { known: !0 }));
             },
             preview_ready(e, t) {
                 let { projectId: n } = t;
-                (0, s.OA)(n, e);
+                (0, i.OA)(n, e);
                 let r =
                     null != e.integration_installed && null != e.bot_permissions_changed
                         ? {

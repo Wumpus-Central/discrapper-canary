@@ -1,31 +1,31 @@
 async function n(e) {
     return { answered: !0, value: await e };
 }
-t.d(
-    l,
+l.d(
+    t,
     {},
     {
         W: async function (e) {
-            let l,
-                t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 15e3;
-            if (null == t) return n(e);
-            let a = new Promise((e) => {
-                l = setTimeout(() => e({ answered: !1 }), t);
+            let t,
+                l = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 15e3;
+            if (null == l) return n(e);
+            let i = new Promise((e) => {
+                t = setTimeout(() => e({ answered: !1 }), l);
             });
             try {
-                return await Promise.race([n(e), a]);
+                return await Promise.race([n(e), i]);
             } finally {
-                clearTimeout(l);
+                clearTimeout(t);
             }
         },
-        a: async function (e, l) {
-            let t;
+        a: async function (e, t) {
+            let l;
             try {
-                t = await e;
+                l = await e;
             } catch {
                 return;
             }
-            l(t);
+            t(l);
         },
     },
 );
