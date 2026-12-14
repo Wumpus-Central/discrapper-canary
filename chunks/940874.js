@@ -23,7 +23,7 @@ function h(e, t) {
     let { projectId: n } = t;
     (_(n, e),
         (0, i.Hy)(n, {
-            ...g[e.kind],
+            ...E[e.kind],
             message: e.message,
             details: "build_error" === e.kind ? e.stderr_tail : void 0,
             turnId: e.turn_id,
@@ -38,12 +38,12 @@ function f(e, t) {
             "staff_notice" !== e.type &&
             (0, l.GO)(n));
 }
-let g = {
+let E = {
         build_error: { location: "build", code: i.xf.BUILD_FAILED },
         healthcheck_failed: { location: "healthcheck", code: i.xf.HEALTHCHECK_FAILED },
         error: { location: "agent", code: i.xf.AGENT_ERROR },
     },
-    E = { steered: !0, queued: !0, restarting: !0, answered: !0 };
+    g = { steered: !0, queued: !0, restarting: !0, answered: !0 };
 n.d(
     t,
     {},
@@ -54,7 +54,7 @@ n.d(
                 var n;
                 let { projectId: s } = t;
                 ((n = e.disposition),
-                    Object.prototype.hasOwnProperty.call(E, n) &&
+                    Object.prototype.hasOwnProperty.call(g, n) &&
                         r.h.dispatch({
                             type: "CONJURE_CHAT_MESSAGE_DISPOSITION",
                             projectId: s,
@@ -154,6 +154,22 @@ n.d(
                         projectId: n,
                         compacting: "start" === e.phase,
                     });
+            },
+            retry(e, t) {
+                let { projectId: n } = t,
+                    { turn_id: s, seq: l } = e;
+                if ("start" === e.phase && null != e.attempt) {
+                    let t = e.backoff_ms ?? 0;
+                    r.h.dispatch({
+                        type: "CONJURE_CHAT_RETRY_SET",
+                        projectId: n,
+                        retry: { attempt: e.attempt, backoffMs: t, retryAt: performance.now() + t, turnId: s, seq: l },
+                        turnId: s,
+                        seq: l,
+                    });
+                } else
+                    "end" === e.phase &&
+                        r.h.dispatch({ type: "CONJURE_CHAT_RETRY_SET", projectId: n, retry: null, turnId: s, seq: l });
             },
             saving(e, t) {
                 let { projectId: n } = t;
