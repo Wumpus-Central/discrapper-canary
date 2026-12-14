@@ -1,4 +1,4 @@
-n.d(t, { default: () => e9 });
+n.d(t, { default: () => e7 });
 var l = n(477900),
     r = n(582128),
     i = n(613412),
@@ -925,13 +925,13 @@ var ew = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "694479",
-        r = "ed2e06b896e6c9717771a81ab2346373b10029e7".substring(0, 7),
+        n = "694480",
+        r = "2e989d1e69b740e8d133899bcf2e3b3e15d8a9df".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eZ.A)("1797242322212", !1) : null,
+        u = null != c ? (0, eZ.A)("1797242390387", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eX()?.os?.toString();
@@ -1039,7 +1039,7 @@ function e1(e) {
         }),
     });
 }
-function e2() {
+function e5() {
     let e = r.useRef(null);
     return (0, l.jsxs)("div", {
         children: [
@@ -1096,13 +1096,13 @@ function e2() {
         ],
     });
 }
-var e5 = n(402651),
+var e2 = n(402651),
     e3 = n(669067),
     e4 = n(830543),
     e6 = n(953056);
 let e8 = new Set([eD.X.PROFILE_PANEL, eD.X.SUBSCRIPTIONS_PANEL, eD.X.FAMILY_CENTER_PANEL, eD.X.POGGERMODE_PANEL]),
-    e7 = new Map([[eD.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
-function e9(e) {
+    e9 = new Map([[eD.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
+function e7(e) {
     let { target: t, ...n } = e,
         s = eM.A.useField("query"),
         a = r.useCallback(() => {
@@ -1116,7 +1116,7 @@ function e9(e) {
         return (
             ew.default.addChangeListener(e),
             () => {
-                (ew.default.removeChangeListener(e), e5.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
+                (ew.default.removeChangeListener(e), e2.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
             }
         );
     }, []),
@@ -1126,17 +1126,17 @@ function e9(e) {
               partialRoot: eB.D,
               searchBar: te,
               emptyState: tt,
-              sidebarFooter: e2,
+              sidebarFooter: e5,
               onViewChange: function (e) {
                   e8.has(e) || (0, e3._)(e);
-                  let t = e7.get(e);
+                  let t = e9.get(e);
                   (null != t &&
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
                           name: t,
-                          properties: { source: e5.A.getField("source") },
+                          properties: { source: e2.A.getField("source") },
                       }),
-                      e5.A.setState({ source: void 0 }));
+                      e2.A.setState({ source: void 0 }));
               },
               target: t,
               defaultTarget: eD.X.ACCOUNT_PANEL,
