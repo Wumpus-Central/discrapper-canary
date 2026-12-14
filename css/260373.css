@@ -232,10 +232,41 @@
     min-width: 0
 }
 
+.listHeader_6INOAT {
+    margin-inline: calc(var(--space-8)*-1)
+}
+
 .newBadge_6INOAT {
     align-items: center;
     display: flex;
     margin-inline-start: var(--space-4)
+}
+
+.nitroSoundsHighlightedTile_5ypoQ_ {
+    color: var(--icon-strong)
+}
+
+.nitroSoundsHighlightedIcon_5ypoQ_ {
+    position: relative
+}
+
+.nitroSoundsGlow_5ypoQ_ {}
+
+.nitroSoundsGlow_5ypoQ_:after,
+.nitroSoundsGlow_5ypoQ_:before {
+    bottom: calc((var(--space-10) + var(--space-12))*-.5);
+    top: auto
+}
+
+.nitroSoundsGlow_5ypoQ_:after {
+    inset-inline-end: -11.75px;
+    inset-inline-start: auto
+}
+
+.nitroSoundsDot_5ypoQ_ {}
+
+.enable-forced-colors .nitroSoundsHighlightedTile_5ypoQ_ {
+    color: ButtonText
 }
 
 .emoji_ScVuNo {
@@ -996,4 +1027,4 @@
     border-color: Highlight
 }
 
-/*# sourceMappingURL=541292.046d36d4360f2115.css.map*/
+/*# sourceMappingURL=260373.961e7af0376d5969.css.map*/

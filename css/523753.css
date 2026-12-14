@@ -47,6 +47,11 @@
     min-width: 0
 }
 
+.headerBadge_PqimkX {
+    display: flex;
+    flex: none
+}
+
 .headerCollapseIcon_PqimkX {
     flex-shrink: 0
 }
@@ -75,6 +80,10 @@
 
 .enable-forced-colors .interactive_PqimkX:hover {
     color: ButtonText
+}
+
+.enable-forced-colors .headerBadge_PqimkX {
+    forced-color-adjust: auto
 }
 
 .stack_OIgnB_ {
@@ -1206,4 +1215,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=523753.31169da66b9c01c0.css.map*/
+/*# sourceMappingURL=523753.441aa32efb8198d6.css.map*/

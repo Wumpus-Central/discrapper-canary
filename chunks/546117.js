@@ -14,29 +14,30 @@ let m = "data-expression-section-heading",
             collapsedPreview: n,
             isPreviewShown: l,
             accessory: s,
-            trailing: f,
-            className: h,
-            style: g,
-            icon: E,
-            isCollapsed: p,
-            onClick: I,
-            "aria-label": A,
+            badge: f,
+            trailing: h,
+            className: g,
+            style: E,
+            icon: p,
+            isCollapsed: I,
+            onClick: A,
+            "aria-label": y,
         } = e;
         return (0, i.jsxs)("div", {
-            className: r()(d.iE, h),
-            style: g,
+            className: r()(d.iE, g),
+            style: E,
             [m]: !0,
             children: [
                 (0, i.jsxs)(o.D, {
-                    onClick: I,
+                    onClick: A,
                     onKeyDown: (e) => {
                         e.key !== u.dh.ESCAPE && e.stopPropagation();
                     },
-                    className: r()(d.wx, { [d.bG]: null != p || null != I }),
-                    "aria-expanded": null != p ? !p : void 0,
-                    "aria-label": A,
+                    className: r()(d.wx, { [d.bG]: null != I || null != A }),
+                    "aria-expanded": null != I ? !I : void 0,
+                    "aria-label": y,
                     children: [
-                        null != E && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: E }),
+                        null != p && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: p }),
                         (0, i.jsx)(a.E, {
                             tag: "span",
                             variant: "body-sm/semibold",
@@ -45,20 +46,21 @@ let m = "data-expression-section-heading",
                             className: d.Gp,
                             children: t,
                         }),
-                        null != p
+                        null != f ? (0, i.jsx)("div", { className: d.b4, children: f }) : null,
+                        null != I
                             ? (0, i.jsx)(c.ChevronSmallDownIcon, {
                                   size: "custom",
                                   color: "currentColor",
-                                  className: r()(d.Cj, { [d.Tu]: p }),
+                                  className: r()(d.Cj, { [d.Tu]: I }),
                                   height: 16,
                                   width: 16,
                               })
                             : null,
-                        (l ?? !0 === p) ? n : null,
+                        (l ?? !0 === I) ? n : null,
                         s,
                     ],
                 }),
-                f,
+                h,
             ],
         });
     });
