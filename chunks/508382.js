@@ -14,11 +14,15 @@ var i = n(477900),
 let f = "data-popover-layer",
     h = r.createContext(null);
 function I(e) {
+    let { portal: t, ownerDocument: n, children: r } = e;
+    return t ? (0, i.jsx)(_.sM, { ownerDocument: n, children: r }) : r;
+}
+function p(e) {
     let t,
         n,
         {
             focus: o = "none",
-            returnFocusElement: I,
+            returnFocusElement: _,
             dismissOnEscapeKey: p = !0,
             ownerDocument: m = document,
             open: g,
@@ -45,10 +49,10 @@ function I(e) {
             hoverDelay: V = 100,
             autoUpdate: H = !1,
         } = e,
-        j = r.useRef(I ?? null);
+        j = r.useRef(_ ?? null);
     r.useLayoutEffect(() => {
-        j.current = I ?? null;
-    }, [I]);
+        j.current = _ ?? null;
+    }, [_]);
     let W = r.useMemo(() => {
             let e = [(0, a.cY)({ mainAxis: y, alignmentAxis: L })];
             return (
@@ -101,11 +105,10 @@ function I(e) {
         Z = (0, s.Mk)(Q, { restMs: V, delay: { open: V, close: 0 }, enabled: "hover" === B, handleClose: (0, s.iB)() }),
         { getReferenceProps: ee, getFloatingProps: et } = (0, s.bv)([J, Z]),
         en = X.hide?.referenceHidden ? "hidden" : "visible",
-        ei = M ? _.sM : r.Fragment,
-        er = (0, c.wR)(),
-        ea = er !== c.PQ,
-        es = r.useContext(E.N),
-        el = r.useMemo(() => ({ focus: o }), [o]);
+        ei = (0, c.wR)(),
+        er = ei !== c.PQ,
+        ea = r.useContext(E.N),
+        es = r.useMemo(() => ({ focus: o }), [o]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
             w({ ref: K.setReference, props: ee() }),
@@ -113,7 +116,8 @@ function I(e) {
                 id: Y,
                 children:
                     g &&
-                    (0, i.jsxs)(ei, {
+                    (0, i.jsxs)(I, {
+                        portal: M,
                         ownerDocument: m,
                         children: [
                             U ? (0, i.jsx)(s.zR, { lockScroll: !0 }) : null,
@@ -126,7 +130,7 @@ function I(e) {
                                     ref: K.setFloating,
                                     ...et(),
                                     children: (0, i.jsx)(h.Provider, {
-                                        value: el,
+                                        value: es,
                                         children: G({
                                             placement: z,
                                             update: q,
@@ -135,11 +139,11 @@ function I(e) {
                                         }),
                                     }),
                                 })),
-                            (n = ea
+                            (n = er
                                 ? (0, i.jsx)(u.N, {
-                                      theme: es ?? void 0,
-                                      disableAdaptiveTheme: er.disableAdaptiveTheme,
-                                      reduceAdaptiveTheme: er.reduceAdaptiveTheme,
+                                      theme: ea ?? void 0,
+                                      disableAdaptiveTheme: ei.disableAdaptiveTheme,
+                                      reduceAdaptiveTheme: ei.reduceAdaptiveTheme,
                                       children: t,
                                   })
                                 : t()),
@@ -171,8 +175,8 @@ n.d(
         IP: f,
         Ow: function (e) {
             return null == (0, s.R1)()
-                ? (0, i.jsx)(s.P6, { children: (0, i.jsx)(I, { ...e }) })
-                : (0, i.jsx)(I, { ...e });
+                ? (0, i.jsx)(s.P6, { children: (0, i.jsx)(p, { ...e }) })
+                : (0, i.jsx)(p, { ...e });
         },
         Pv: function (e, t) {
             switch (e) {
