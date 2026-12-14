@@ -289,8 +289,8 @@ function eD(e) {
                                 n.e(969004),
                                 n.e(82721),
                                 n.e(376146),
-                                n.e(120295),
-                            ]).then(n.bind(n, 176410));
+                                n.e(433607),
+                            ]).then(n.bind(n, 355322));
                             return (t) => (0, A.jsx)(e, { ...t, game: l, guildId: i });
                         });
                 },
