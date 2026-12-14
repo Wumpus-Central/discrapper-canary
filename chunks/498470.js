@@ -1,30 +1,30 @@
-var E = e(308588),
-    n = e(509434),
-    O = e(403581),
-    c = e(34188),
-    T = e(104510),
-    o = e(793574),
-    s = e(470739),
-    a = e(969935),
-    r = e(987144),
-    i = e(778705),
-    N = e(195446),
-    P = e(976860),
-    I = e(44724),
-    u = e(591179),
-    A = e(780964),
-    d = e(766075),
-    R = e(71393),
-    l = e(990820),
-    C = e(682901),
-    L = e(92737),
-    M = e(652215);
-e.d(
-    _,
+var E = t(308588),
+    O = t(403581),
+    n = t(509434),
+    c = t(34188),
+    T = t(104510),
+    a = t(793574),
+    s = t(470739),
+    o = t(969935),
+    N = t(987144),
+    r = t(778705),
+    P = t(195446),
+    i = t(976860),
+    I = t(44724),
+    A = t(591179),
+    u = t(780964),
+    d = t(766075),
+    R = t(71393),
+    M = t(990820),
+    l = t(682901),
+    L = t(92737),
+    z = t(652215);
+t.d(
+    e,
     {},
     {
-        HF: function (t) {
-            switch (t ?? E.dz.UNSPECIFIED) {
+        HF: function (_) {
+            switch (_ ?? E.dz.UNSPECIFIED) {
                 case E.dz.OPEN_MARKETING_PAGE:
                     return "jump_to_mkt_button";
                 case E.dz.OPEN_SOCIAL_LAYER_STOREFRONT:
@@ -50,131 +50,138 @@ e.d(
                     return "get_nitro_button";
             }
         },
-        h3: function (t) {
+        h3: function (_) {
             let {
-                buttonAction: _,
-                deeplinkSection: e,
-                applicationId: n,
-                shopCollectionId: O,
+                buttonAction: e,
+                deeplinkSection: t,
+                applicationId: O,
+                shopCollectionId: n,
                 giftModalDestination: c,
                 guildId: T,
-                analyticsLocations: S = [],
-                analyticsLocation: b,
-                onClose: z,
-            } = t;
-            switch (_) {
+                analyticsLocations: C = [],
+                analyticsLocation: S,
+                onClose: D,
+            } = _;
+            switch (e) {
                 case E.dz.OPEN_GUILD_BOOST_CHECKOUT:
                     return () => {
-                        let t = null != T ? R.A.getGuild(T) : null;
-                        null != t &&
-                            (0, r.g)({ guild: t, analyticsLocations: S, analyticsLocation: b ?? {}, onClose: z });
+                        let _ = null != T ? R.A.getGuild(T) : null;
+                        null != _ &&
+                            (0, N.g)({ guild: _, analyticsLocations: C, analyticsLocation: S ?? {}, onClose: D });
                     };
                 case E.dz.OPEN_SOCIAL_LAYER_STOREFRONT:
                     return () => {
-                        (null != n && (0, I.default)({ applicationId: n }), z?.());
+                        (null != O && (0, I.default)({ applicationId: O }), D?.());
                     };
                 case E.dz.OPEN_SHOP:
                     return () => {
-                        ((0, a.Cz)({
-                            initialCollectionId: O,
-                            analyticsLocations: S,
-                            analyticsSource: o.A.PREMIUM_MARKETING,
+                        ((0, o.Cz)({
+                            initialCollectionId: n,
+                            analyticsLocations: C,
+                            analyticsSource: a.A.PREMIUM_MARKETING,
                         }),
-                            z?.());
+                            D?.());
                     };
                 case E.dz.OPEN_BADGE_DIRECTORY:
                     return () => {
-                        ((0, s.openBadgeDirectoryModal)({ viewingCurrentUserBadges: !0 }), z?.());
+                        ((0, s.openBadgeDirectoryModal)({ viewingCurrentUserBadges: !0 }), D?.());
                     };
                 case E.dz.OPEN_EDIT_PROFILE:
                     return () => {
-                        ((0, N.B)({
-                            analyticsLocations: S,
-                            isWYSIWYGEnabled: (0, u.E)("PremiumMarketingButtonActions"),
+                        ((0, P.B)({
+                            analyticsLocations: C,
+                            isWYSIWYGEnabled: (0, A.E)("PremiumMarketingButtonActions"),
                         }),
-                            z?.());
+                            D?.());
                     };
                 case E.dz.OPEN_MARKETING_PAGE:
                     return () => {
-                        let t =
-                            null != e && "" !== e
-                                ? `${M.BVt.APPLICATION_STORE}?${L.x}=${encodeURIComponent(e)}`
-                                : M.BVt.APPLICATION_STORE;
-                        ((0, P.pX)(t), z?.());
+                        let _ =
+                            null != t && "" !== t
+                                ? `${z.BVt.APPLICATION_STORE}?${L.x}=${encodeURIComponent(t)}`
+                                : z.BVt.APPLICATION_STORE;
+                        ((0, i.pX)(_), D?.());
                     };
                 case E.dz.OPEN_SETTINGS_PHOENIX:
                     return () => {
-                        ((0, d.openUserSettings)(A.X.PHOENIX_PANEL, { analyticsLocations: S }), z?.());
+                        ((0, d.openUserSettings)(u.X.PHOENIX_PANEL, { analyticsLocations: C }), D?.());
                     };
                 case E.dz.OPEN_GIFT_MODAL:
                     if (c === E.We.TIER_2)
                         return () =>
-                            (0, i.A)({
+                            (0, r.A)({
                                 isGift: !0,
-                                subscriptionTier: C.pe.TIER_2,
-                                analyticsLocations: S,
-                                analyticsObject: { ...b, object: M.ZSU.BUTTON_CTA, objectType: M.btD.TIER_2 },
-                                onClose: (t) => {
-                                    t && z?.();
+                                subscriptionTier: l.pe.TIER_2,
+                                analyticsLocations: C,
+                                analyticsObject: { ...S, object: z.ZSU.BUTTON_CTA, objectType: z.btD.TIER_2 },
+                                onClose: (_) => {
+                                    _ && D?.();
                                 },
                             });
                     return () =>
-                        (0, l.A)({
-                            analyticsLocations: S,
-                            analyticsObject: { ...b, object: M.ZSU.BUTTON_CTA, objectType: M.btD.BUY },
+                        (0, M.A)({
+                            analyticsLocations: C,
+                            analyticsObject: { ...S, object: z.ZSU.BUTTON_CTA, objectType: z.btD.BUY },
                         });
                 case E.dz.OPEN_TIER_1_PAYMENT_MODAL:
                     return () =>
-                        (0, i.A)({
-                            subscriptionTier: C.pe.TIER_1,
-                            analyticsLocations: S,
-                            analyticsObject: { ...b, object: M.ZSU.BUTTON_CTA, objectType: M.btD.TIER_1 },
-                            onClose: (t) => {
-                                t && z?.();
+                        (0, r.A)({
+                            subscriptionTier: l.pe.TIER_1,
+                            analyticsLocations: C,
+                            analyticsObject: { ...S, object: z.ZSU.BUTTON_CTA, objectType: z.btD.TIER_1 },
+                            onClose: (_) => {
+                                _ && D?.();
                             },
                         });
                 case E.dz.OPEN_PLAN_SELECTION_MODAL:
-                    return () => (0, i.A)({ analyticsLocations: S });
+                    return () => (0, r.A)({ analyticsLocations: C });
                 case E.dz.OPEN_PREMIUM_GROUP_PAYMENT_MODAL:
                     return () =>
-                        (0, i.A)({
-                            subscriptionTier: C.pe.TIER_2,
-                            initialPlanId: C.gD.PREMIUM_GROUP_MONTH,
-                            analyticsLocations: S,
-                            analyticsObject: { ...b, object: M.ZSU.BUTTON_CTA, objectType: M.btD.TIER_2 },
-                            onClose: (t) => {
-                                t && z?.();
+                        (0, r.A)({
+                            subscriptionTier: l.pe.TIER_2,
+                            initialPlanId: l.gD.PREMIUM_GROUP_MONTH,
+                            analyticsLocations: C,
+                            analyticsObject: { ...S, object: z.ZSU.BUTTON_CTA, objectType: z.btD.TIER_2 },
+                            onClose: (_) => {
+                                _ && D?.();
                             },
                         });
                 case E.dz.OPEN_TIER_2_PAYMENT_MODAL:
                 case E.dz.OPEN_TIER_2_PAYMENT_MODAL_CUSTOM_CONFIRMATION_FOOTER:
                 default:
                     return () =>
-                        (0, i.A)({
-                            subscriptionTier: C.pe.TIER_2,
-                            analyticsLocations: S,
-                            analyticsObject: { ...b, object: M.ZSU.BUTTON_CTA, objectType: M.btD.TIER_2 },
-                            onClose: (t) => {
-                                t && z?.();
+                        (0, r.A)({
+                            subscriptionTier: l.pe.TIER_2,
+                            analyticsLocations: C,
+                            analyticsObject: { ...S, object: z.ZSU.BUTTON_CTA, objectType: z.btD.TIER_2 },
+                            onClose: (_) => {
+                                _ && D?.();
                             },
                         });
             }
         },
-        xh: function (t) {
-            let { buttonAction: _ } = t;
-            switch (_ ?? E.dz.UNSPECIFIED) {
+        xh: function (_) {
+            let { buttonAction: e } = _;
+            switch (e ?? E.dz.UNSPECIFIED) {
+                case E.dz.UNSPECIFIED:
+                case E.dz.OPEN_MARKETING_PAGE:
+                case E.dz.OPEN_TIER_2_PAYMENT_MODAL:
+                case E.dz.OPEN_TIER_1_PAYMENT_MODAL:
+                case E.dz.OPEN_TIER_2_PAYMENT_MODAL_CUSTOM_CONFIRMATION_FOOTER:
+                case E.dz.OPEN_PLAN_SELECTION_MODAL:
+                case E.dz.OPEN_PREMIUM_GROUP_PAYMENT_MODAL:
+                case E.dz.OPEN_GIFT_MODAL:
+                    return { icon: O.NitroWheelIcon };
                 case E.dz.OPEN_SOCIAL_LAYER_STOREFRONT:
                     return { icon: n.LinkExternalSmallIcon, iconPosition: "end" };
                 case E.dz.OPEN_SHOP:
                     return { icon: c.ShopIcon };
                 case E.dz.OPEN_GUILD_BOOST_CHECKOUT:
                     return { icon: T.BoostGemIcon };
-                case E.dz.OPEN_BADGE_DIRECTORY:
-                case E.dz.OPEN_EDIT_PROFILE:
                 case E.dz.OPEN_SETTINGS_PHOENIX:
-                    return { icon: void 0 };
+                    return { icon: void 0, variant: "primary" };
                 default:
-                    return { icon: O.NitroWheelIcon };
+                    return { icon: void 0 };
             }
         },
     },

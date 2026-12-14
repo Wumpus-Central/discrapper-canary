@@ -293,8 +293,8 @@ function e0(e) {
         }, [c.button, t, A, a]),
         I = (0, eq.C)(c.helpArticle, ""),
         _ = [c.body, E].filter((e) => "" !== e).join(" "),
-        { icon: N } = (0, eQ.xh)({ buttonAction: c.button?.buttonAction }),
-        S = c.button?.copy ?? "";
+        { icon: N, variant: S } = (0, eQ.xh)({ buttonAction: c.button?.buttonAction }),
+        p = c.button?.copy ?? "";
     return (0, s.jsxs)(s.Fragment, {
         children: [
             (0, s.jsx)(e$.A, {
@@ -309,7 +309,10 @@ function e0(e) {
                 body: _,
                 assetUrl: h ?? "",
                 disableMediaViewer: !0,
-                action: "" !== S ? { text: S, variant: "primary", icon: N, iconPosition: "start", onClick: g } : void 0,
+                action:
+                    "" !== p
+                        ? { text: p, variant: S ?? "primary", icon: N, iconPosition: "start", onClick: g }
+                        : void 0,
                 textLink: null != I ? { text: I.linkText, link: I.url } : void 0,
                 onRequestClose: m,
                 position: "bottom",

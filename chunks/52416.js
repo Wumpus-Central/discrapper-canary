@@ -31,61 +31,61 @@ n.d(
             if (!C.ok) return t;
             let M = (0, b.n)(g.button?.copy ?? "", R);
             if (!M.ok) return t;
-            let h = (0, l.jsx)(I.A, {
+            let v = (0, l.jsx)(I.A, {
                     componentType: O,
                     componentId: S,
                     promotionId: y,
                     dismissibleContent: r.M.PREMIUM_MARKETING_MOMENT_REMINDER_UPSELL,
                 }),
-                { icon: v, iconPosition: D } = (0, p.xh)({ buttonAction: g.button?.buttonAction });
-            function L() {
+                { icon: h, iconPosition: D, variant: L } = (0, p.xh)({ buttonAction: g.button?.buttonAction });
+            function G() {
                 return E(m.i.USER_DISMISS);
             }
-            let G =
+            let U =
                     null != g.button
                         ? {
                               text: M.content,
-                              variant: "expressive",
+                              variant: L ?? "expressive",
                               onClick: (0, p.h3)({
                                   buttonAction: g.button.buttonAction,
                                   deeplinkSection: g.button.deeplinkSection,
                                   applicationId: g.button.navigableStorefrontApplicationId?.value,
                                   shopCollectionId: g.button.shopCollectionId?.value,
                                   giftModalDestination: g.button.giftModalDestination,
-                                  onClose: L,
+                                  onClose: G,
                               }),
-                              icon: v,
+                              icon: h,
                               iconPosition: D,
                           }
                         : void 0,
-                U = (0, _.C)(g.helpArticle, g.helpArticleId),
-                x = null != U ? { text: U.linkText, link: U.url } : void 0,
-                B = {
+                x = (0, _.C)(g.helpArticle, g.helpArticleId),
+                B = null != x ? { text: x.linkText, link: x.url } : void 0,
+                F = {
                     targetElementRef: n,
                     title: P.content,
                     body: C.content,
-                    textLink: x,
+                    textLink: B,
                     position: "right",
                     alignmentStrategy: "edge",
                     align: "top",
                     caretConfig: { align: "start" },
-                    onRequestClose: L,
+                    onRequestClose: G,
                 };
             if (T) {
-                let e = { ...B, assetUrl: f ?? "", action: G, disableMediaViewer: !0 };
+                let e = { ...F, assetUrl: f ?? "", action: U, disableMediaViewer: !0 };
                 return (0, l.jsxs)(l.Fragment, {
-                    children: [h, (0, l.jsx)("div", { children: t }), (0, l.jsx)(i.H, { ...e })],
+                    children: [v, (0, l.jsx)("div", { children: t }), (0, l.jsx)(i.H, { ...e })],
                 });
             }
-            let F = {
-                ...B,
+            let k = {
+                ...F,
                 graphic: null != f ? { type: "image", src: f, aspectRatio: "16/9" } : void 0,
                 size: "md",
-                actions: null != G ? [G] : void 0,
+                actions: null != U ? [U] : void 0,
                 gradientColor: "nitro-pink",
             };
             return (0, l.jsxs)(l.Fragment, {
-                children: [h, (0, l.jsx)("div", { children: t }), (0, l.jsx)(d.A, { ...F })],
+                children: [v, (0, l.jsx)("div", { children: t }), (0, l.jsx)(d.A, { ...k })],
             });
         },
     },

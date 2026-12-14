@@ -110,10 +110,10 @@ function V(e) {
             getSecondsOpen: c,
         } = e,
         d = t?.buttonAction,
-        { icon: u, iconPosition: m } = (0, f.xh)({ buttonAction: d }),
-        N = t?.copy != null && "" !== t.copy ? t.copy : g.intl.string(g.t.YScQSF);
+        { icon: u, iconPosition: m, variant: N } = (0, f.xh)({ buttonAction: d }),
+        _ = t?.copy != null && "" !== t.copy ? t.copy : g.intl.string(g.t.YScQSF);
     return (0, r.jsx)(p.$, {
-        variant: "expressive",
+        variant: N ?? "expressive",
         size: "md",
         fullWidth: !0,
         onClick: async function () {
@@ -143,7 +143,7 @@ function V(e) {
                 e();
             }
         },
-        text: N,
+        text: _,
         icon: u,
         iconPosition: m,
     });
@@ -1037,9 +1037,13 @@ function eR(e) {
                     changeLogId: m,
                     button: function () {
                         let e = Date.now(),
-                            { icon: t, iconPosition: n } = (0, f.xh)({ buttonAction: i.button?.buttonAction });
+                            {
+                                icon: t,
+                                iconPosition: n,
+                                variant: o,
+                            } = (0, f.xh)({ buttonAction: i.button?.buttonAction });
                         return (0, r.jsx)(p.$, {
-                            variant: "expressive",
+                            variant: o ?? "expressive",
                             size: "md",
                             onClick: async function () {
                                 M.default.track(O.HAw.CHANGE_LOG_CTA_CLICKED, {

@@ -3,126 +3,124 @@ var l = n(477900),
     a = n(517352),
     r = n(554146),
     i = n(28863),
-    d = n(403581),
-    s = n(543862),
-    u = n(430783),
-    p = n(129230),
-    c = n(641436),
-    b = n(498470),
-    _ = n(92551),
-    I = n(637706),
-    m = n(788883),
-    A = n(635995),
-    E = n(652215),
-    N = n(49999),
-    f = n(146587);
+    d = n(543862),
+    s = n(430783),
+    u = n(129230),
+    p = n(641436),
+    c = n(498470),
+    b = n(92551),
+    _ = n(637706),
+    I = n(788883),
+    m = n(635995),
+    A = n(652215),
+    E = n(49999),
+    N = n(146587);
 n.d(
     t,
     {},
     {
         A: function () {
-            let e = (0, c.uF)(a.oW.NAGBAR),
+            let e = (0, p.uF)(a.oW.NAGBAR),
                 t = e?.surface,
                 n = e?.id,
-                T = e?.promotionId,
-                g = o.useCallback(
+                f = e?.promotionId,
+                T = o.useCallback(
                     (e) => {
-                        null != T &&
-                            (0, s.qr)(r.M.PREMIUM_MARKETING_MOMENT_NAGBAR_UPSELL, T, {
+                        null != f &&
+                            (0, d.qr)(r.M.PREMIUM_MARKETING_MOMENT_NAGBAR_UPSELL, f, {
                                 dismissAction: e,
                                 forceTrack: !0,
                             });
                     },
-                    [T],
+                    [f],
                 ),
-                S = o.useCallback(() => {
-                    (p.default.track(E.HAw.APP_NOTICE_CLOSED, { notice_type: E.kqX.PREMIUM_MARKETING_NAGBAR }),
-                        g(N.i.USER_DISMISS));
-                }, [g]),
-                y = o.useRef(null);
+                g = o.useCallback(() => {
+                    (u.default.track(A.HAw.APP_NOTICE_CLOSED, { notice_type: A.kqX.PREMIUM_MARKETING_NAGBAR }),
+                        T(E.i.USER_DISMISS));
+                }, [T]),
+                S = o.useRef(null);
             if (
                 (o.useEffect(() => {
                     null == t ||
-                        null == T ||
-                        (y.current !== T &&
-                            ((y.current = T),
-                            (0, s.Wx)(r.M.PREMIUM_MARKETING_MOMENT_NAGBAR_UPSELL, { snowflakeId: T })));
-                }, [t, T]),
-                null == e || null == t || null == n || null == T)
+                        null == f ||
+                        (S.current !== f &&
+                            ((S.current = f),
+                            (0, d.Wx)(r.M.PREMIUM_MARKETING_MOMENT_NAGBAR_UPSELL, { snowflakeId: f })));
+                }, [t, f]),
+                null == e || null == t || null == n || null == f)
             )
                 return null;
-            let O = (0, b.h3)({
+            let y = (0, c.h3)({
                     buttonAction: t.ctaAction,
                     deeplinkSection: t.deeplinkSection,
                     applicationId: t.navigableStorefrontApplicationId?.value,
                     shopCollectionId: t.shopCollectionId?.value,
                     giftModalDestination: t.giftModalDestination,
                     onClose: () => {
-                        g(N.i.TAKE_ACTION);
+                        T(E.i.TAKE_ACTION);
                     },
                 }),
-                R = (0, I.C)(t.helpArticle, ""),
-                { icon: P, iconPosition: C } = (0, b.xh)({ buttonAction: t.ctaAction }),
-                M = e.getFormatVariableValues(f.intl.currentLocale),
-                h = (0, _.d)(t.body, M);
-            if (!h.ok) return null;
-            let v = (0, _.n)(t.ctaLabel, M);
+                O = (0, _.C)(t.helpArticle, ""),
+                { icon: R, iconPosition: P } = (0, c.xh)({ buttonAction: t.ctaAction }),
+                C = e.getFormatVariableValues(N.intl.currentLocale),
+                M = (0, b.d)(t.body, C);
+            if (!M.ok) return null;
+            let v = (0, b.n)(t.ctaLabel, C);
             if (!v.ok) return null;
-            let D = (0, l.jsxs)(A.T0, {
-                    onClick: S,
+            let h = (0, l.jsxs)(m.T0, {
+                    onClick: g,
                     children: [
-                        (0, l.jsxs)(A.In, {
+                        (0, l.jsxs)(m.In, {
                             children: [
-                                h.content,
-                                null != R &&
+                                M.content,
+                                null != O &&
                                     (0, l.jsxs)(l.Fragment, {
                                         children: [
                                             "\xa0",
                                             (0, l.jsx)(i.Anchor, {
-                                                href: R.url,
-                                                onClick: () => (0, u.Ux)(E.kqX.PREMIUM_MARKETING_NAGBAR, R.url),
-                                                children: R.linkText,
+                                                href: O.url,
+                                                onClick: () => (0, s.Ux)(A.kqX.PREMIUM_MARKETING_NAGBAR, O.url),
+                                                children: O.linkText,
                                             }),
                                         ],
                                     }),
                             ],
                         }),
                         "" !== v.content &&
-                            (0, l.jsx)(A.fY, {
+                            (0, l.jsx)(m.fY, {
                                 text: v.content,
                                 onClick: function () {
-                                    (p.default.track(E.HAw.APP_NOTICE_PRIMARY_CTA_OPENED, {
-                                        notice_type: E.kqX.PREMIUM_MARKETING_NAGBAR,
+                                    (u.default.track(A.HAw.APP_NOTICE_PRIMARY_CTA_OPENED, {
+                                        notice_type: A.kqX.PREMIUM_MARKETING_NAGBAR,
                                     }),
-                                        O());
+                                        y());
                                 },
-                                icon: P,
-                                iconPosition: C,
+                                icon: R,
+                                iconPosition: P,
                             }),
                     ],
                 }),
-                L =
-                    null == R
+                D =
+                    null == O
                         ? void 0
-                        : { text: R.linkText, href: R.url, target: "_blank", rel: "noreferrer noopener" };
+                        : { text: O.linkText, href: O.url, target: "_blank", rel: "noreferrer noopener" };
             return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (0, l.jsx)(m.A, {
+                    (0, l.jsx)(I.A, {
                         componentType: e.componentType,
                         componentId: n,
-                        promotionId: T,
+                        promotionId: f,
                         dismissibleContent: r.M.PREMIUM_MARKETING_MOMENT_NAGBAR_UPSELL,
                     }),
-                    (0, l.jsx)(u.qg, {
-                        noticeType: E.kqX.PREMIUM_MARKETING_NAGBAR,
+                    (0, l.jsx)(s.qg, {
+                        noticeType: A.kqX.PREMIUM_MARKETING_NAGBAR,
                         variant: "promotion",
                         type: "nitro",
-                        message: h.content,
-                        link: L,
-                        primaryAction:
-                            "" !== v.content ? { text: v.content, icon: P ?? d.NitroWheelIcon, onClick: O } : void 0,
-                        onDismiss: () => g(N.i.USER_DISMISS),
-                        legacy: D,
+                        message: M.content,
+                        link: D,
+                        primaryAction: "" !== v.content ? { text: v.content, icon: R, onClick: y } : void 0,
+                        onDismiss: () => T(E.i.USER_DISMISS),
+                        legacy: h,
                     }),
                 ],
             });

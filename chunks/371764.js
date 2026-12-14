@@ -43,7 +43,7 @@ n.d(
                 }),
                 I = (0, b.a)(N.body),
                 T = (0, b.C)(N.helpArticle, N.helpArticleId),
-                { icon: C, iconPosition: f } = (0, x.xh)({ buttonAction: N.button?.buttonAction });
+                { icon: C, iconPosition: f, variant: M } = (0, x.xh)({ buttonAction: N.button?.buttonAction });
             return (0, i.jsxs)("div", {
                 className: g.kL,
                 children: [
@@ -84,7 +84,7 @@ n.d(
                         (0, i.jsx)("div", {
                             className: g.UD,
                             children: (0, i.jsx)(r.$, {
-                                variant: N.buttonVariant === s.F.PRIMARY ? "primary" : "expressive",
+                                variant: N.buttonVariant === s.F.PRIMARY ? "primary" : (M ?? "expressive"),
                                 size: "md",
                                 onClick: y,
                                 text: N.button.copy,

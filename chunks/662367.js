@@ -54,8 +54,8 @@ n.d(
                     analyticsLocation: L.location,
                 }),
                 P = (0, T.C)(R.helpArticle, ""),
-                { icon: B, iconPosition: G } = (0, j.xh)({ buttonAction: R.button?.buttonAction }),
-                O = (0, v.ux)((n ?? H)?.toISOString());
+                { icon: B, iconPosition: G, variant: O } = (0, j.xh)({ buttonAction: R.button?.buttonAction }),
+                U = (0, v.ux)((n ?? H)?.toISOString());
             return (0, i.jsx)(r.h, {
                 color: "nitro-pink",
                 className: _.kL,
@@ -76,11 +76,11 @@ n.d(
                                     className: _.Ss,
                                     "aria-label": M.intl.string(M.t.lpNrPu),
                                 }),
-                                null != O &&
+                                null != U &&
                                     (0, i.jsx)(d.E, {
                                         variant: "body-sm/medium",
                                         color: k ? "text-subtle" : "text-default",
-                                        children: O,
+                                        children: U,
                                     }),
                             ],
                         }),
@@ -121,7 +121,7 @@ n.d(
                                             (0, i.jsx)("div", {
                                                 className: _.UD,
                                                 children: (0, i.jsx)(h.$, {
-                                                    variant: "expressive",
+                                                    variant: O ?? "expressive",
                                                     size: "md",
                                                     onClick: S,
                                                     text: R.button.copy,
