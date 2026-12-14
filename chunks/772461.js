@@ -1,4 +1,4 @@
-n.d(t, { kA: () => h, x9: () => _, WT: () => f, _t: () => g });
+n.d(t, { kA: () => h, x9: () => _, WT: () => f, _t: () => E });
 var r = n(582128),
     s = n(855986),
     l = n(73153),
@@ -56,7 +56,7 @@ function h(e, t, n) {
 function f(e) {
     return (0, s.bG)([p], () => p.getApprovals(e), [e]);
 }
-function g(e) {
+function E(e) {
     return (function (e, t) {
         let [n, s] = r.useState(null);
         null != n && n === e && s(null);

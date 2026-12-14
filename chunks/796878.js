@@ -20,10 +20,10 @@ n.d(
             let b = n.getFormatVariableValues(s.intl.currentLocale),
                 _ = (0, d.d)(p.body, b);
             if (!_.ok) return t;
-            let m = (0, d.d)(p.header, b);
-            return m.ok
+            let I = (0, d.d)(p.header, b);
+            return I.ok
                 ? (0, l.jsx)(a.u, {
-                      title: m.content,
+                      title: I.content,
                       body: _.content,
                       asset: null != c ? (0, l.jsx)("img", { src: c, className: u.L, alt: "" }) : void 0,
                       assetSize: 80,

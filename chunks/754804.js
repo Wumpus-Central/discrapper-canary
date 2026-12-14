@@ -10,12 +10,12 @@ var l = n(477900),
     c = n(641436),
     b = n(498470),
     _ = n(92551),
-    m = n(637706),
-    I = n(788883),
+    I = n(637706),
+    m = n(788883),
     A = n(635995),
     E = n(652215),
-    f = n(49999),
-    N = n(146587);
+    N = n(49999),
+    f = n(146587);
 n.d(
     t,
     {},
@@ -37,7 +37,7 @@ n.d(
                 ),
                 S = o.useCallback(() => {
                     (p.default.track(E.HAw.APP_NOTICE_CLOSED, { notice_type: E.kqX.PREMIUM_MARKETING_NAGBAR }),
-                        g(f.i.USER_DISMISS));
+                        g(N.i.USER_DISMISS));
                 }, [g]),
                 y = o.useRef(null);
             if (
@@ -58,15 +58,15 @@ n.d(
                     shopCollectionId: t.shopCollectionId?.value,
                     giftModalDestination: t.giftModalDestination,
                     onClose: () => {
-                        g(f.i.TAKE_ACTION);
+                        g(N.i.TAKE_ACTION);
                     },
                 }),
-                R = (0, m.C)(t.helpArticle, ""),
-                { icon: P, iconPosition: M } = (0, b.xh)({ buttonAction: t.ctaAction }),
-                C = e.getFormatVariableValues(N.intl.currentLocale),
-                h = (0, _.d)(t.body, C);
+                R = (0, I.C)(t.helpArticle, ""),
+                { icon: P, iconPosition: C } = (0, b.xh)({ buttonAction: t.ctaAction }),
+                M = e.getFormatVariableValues(f.intl.currentLocale),
+                h = (0, _.d)(t.body, M);
             if (!h.ok) return null;
-            let v = (0, _.n)(t.ctaLabel, C);
+            let v = (0, _.n)(t.ctaLabel, M);
             if (!v.ok) return null;
             let D = (0, l.jsxs)(A.T0, {
                     onClick: S,
@@ -97,7 +97,7 @@ n.d(
                                         O());
                                 },
                                 icon: P,
-                                iconPosition: M,
+                                iconPosition: C,
                             }),
                     ],
                 }),
@@ -107,7 +107,7 @@ n.d(
                         : { text: R.linkText, href: R.url, target: "_blank", rel: "noreferrer noopener" };
             return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (0, l.jsx)(I.A, {
+                    (0, l.jsx)(m.A, {
                         componentType: e.componentType,
                         componentId: n,
                         promotionId: T,
@@ -121,7 +121,7 @@ n.d(
                         link: L,
                         primaryAction:
                             "" !== v.content ? { text: v.content, icon: P ?? d.NitroWheelIcon, onClick: O } : void 0,
-                        onDismiss: () => g(f.i.USER_DISMISS),
+                        onDismiss: () => g(N.i.USER_DISMISS),
                         legacy: D,
                     }),
                 ],

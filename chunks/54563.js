@@ -56,8 +56,8 @@ var M = n(451909),
     k = n(747926),
     L = n(46653),
     D = n(734057),
-    U = n(203982),
-    w = n(475815);
+    w = n(203982),
+    U = n(475815);
 let G = (0, n(945810).mj)({
     kind: "user",
     name: "2026-05-clips-media-comments",
@@ -199,7 +199,7 @@ function K(e) {
                     className: W.x6,
                     onClick: function (e) {
                         if ((e.stopPropagation(), null == q || null == K || null == Z?.current?.currentTime)) return;
-                        w._U(Z.current) && w.sP(Z.current);
+                        U._U(Z.current) && U.sP(Z.current);
                         let t = K.author.id === L.default.getId();
                         ((0, P.Yf)({
                             channel: q,
@@ -208,7 +208,7 @@ function K(e) {
                             showMentionToggle: !q.isPrivate() && !t,
                             mediaMention: z(m, Z),
                         }),
-                            U._.dispatch(R.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: q.id }));
+                            w._.dispatch(R.jej.FOCUS_CHANNEL_TEXT_AREA, { channelId: q.id }));
                     },
                     children: (0, l.jsx)(x.ArrowAngleLeftUpIcon, { size: "sm" }),
                 }),
@@ -222,7 +222,7 @@ function K(e) {
                             className: W.jC,
                             tag: "span",
                             onClick: function (e) {
-                                (e.stopPropagation(), null != Q && (w._U(Z.current) && w.sP(Z.current), (0, k.JA)(Q)));
+                                (e.stopPropagation(), null != Q && (U._U(Z.current) && U.sP(Z.current), (0, k.JA)(Q)));
                             },
                             "aria-label": ei,
                             children: (0, l.jsx)(_.E, {

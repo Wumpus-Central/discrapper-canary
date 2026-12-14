@@ -1,17 +1,17 @@
-var t = l(477900),
-    u = l(582128),
-    i = l(503698),
-    s = l.n(i),
-    r = l(535185),
-    a = l(834730),
-    d = l(832706);
+var l = t(477900),
+    u = t(582128),
+    s = t(503698),
+    a = t.n(s),
+    i = t(535185),
+    r = t(834730),
+    d = t(832706);
 let c = d.nM;
-l.d(
+t.d(
     n,
     {},
     {
         b: function (e) {
-            let { children: n, variant: l, className: i } = e,
+            let { children: n, variant: t, className: s } = e,
                 c = u.useRef(null),
                 g = u.useRef(null),
                 [o, h] = u.useState(null),
@@ -19,18 +19,18 @@ l.d(
                     let e = c.current,
                         n = g.current;
                     if (null == e || null == n) return;
-                    let l = n.getBoundingClientRect().width;
-                    h(l > e.clientWidth ? l + 32 : null);
+                    let t = n.getBoundingClientRect().width;
+                    h(t > e.clientWidth ? t + 32 : null);
                 }, []);
-            (0, r.g)(c, p, [n]);
-            let f = null != o;
-            return (0, t.jsx)("div", {
+            (0, i.g)(c, p, [n]);
+            let v = null != o;
+            return (0, l.jsx)("div", {
                 ref: c,
-                className: s()(d.kL, i),
-                "data-overflowing": f,
-                children: (0, t.jsxs)("div", {
+                className: a()(d.kL, s),
+                "data-overflowing": v,
+                children: (0, l.jsxs)("div", {
                     className: d.u4,
-                    style: f
+                    style: v
                         ? {
                               gap: 32,
                               "--custom-suggestion-marquee-distance": `${o}px`,
@@ -38,18 +38,18 @@ l.d(
                           }
                         : void 0,
                     children: [
-                        (0, t.jsx)(a.E, {
+                        (0, l.jsx)(r.E, {
                             ref: g,
                             tag: "span",
-                            variant: l,
+                            variant: t,
                             color: "none",
                             className: d.Qq,
                             children: n,
                         }),
-                        f &&
-                            (0, t.jsx)(a.E, {
+                        v &&
+                            (0, l.jsx)(r.E, {
                                 tag: "span",
-                                variant: l,
+                                variant: t,
                                 color: "none",
                                 className: d.Qq,
                                 "aria-hidden": !0,

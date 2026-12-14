@@ -32,8 +32,8 @@ function T(e) {
     });
 }
 var A = s(927813),
-    b = s(824744),
-    x = s(475815),
+    x = s(824744),
+    b = s(475815),
     k = s(953584),
     _ = s(892414),
     M = s(122641),
@@ -170,8 +170,8 @@ function X(e) {
     });
 }
 var $ = s(875149),
-    Z = s(338659),
-    G = s(410694),
+    G = s(338659),
+    Z = s(410694),
     J = s(20504),
     Q = s(652215),
     ee = s(838541),
@@ -484,14 +484,14 @@ class ed extends i.PureComponent {
             r &&
                 null == this._analytics.metadata.hasValidFrame &&
                 this._analytics.checkVideoDecodability(this.mediaRef.current, this.props.type === ei.VIDEO));
-        let g = (0, x.qf)(p.parentNode, p);
+        let g = (0, b.qf)(p.parentNode, p);
         (o && !t.fullscreen && null != g
-            ? ((0, x.tl)(g), g.addEventListener(x.Wb, this.handleFullScreenExit))
+            ? ((0, b.tl)(g), g.addEventListener(b.Wb, this.handleFullScreenExit))
             : !o &&
               t.fullscreen &&
               null != g &&
-              (g.removeEventListener(x.Wb, this.handleFullScreenExit),
-              g.contains((0, x.UE)(p.ownerDocument)) && (0, x.sP)(g, p.ownerDocument)),
+              (g.removeEventListener(b.Wb, this.handleFullScreenExit),
+              g.contains((0, b.UE)(p.ownerDocument)) && (0, b.sP)(g, p.ownerDocument)),
             h === M.A.Types.DURATION && t.dragging !== M.A.Types.DURATION && r
                 ? p.pause()
                 : h !== M.A.Types.DURATION &&
@@ -513,10 +513,10 @@ class ed extends i.PureComponent {
                 this.props.type === ei.VIDEO && k.Ay.clearVideoStats(this.props.src)));
         let { current: e } = this.mediaRef;
         if (null == e) return;
-        let t = (0, x.qf)(e.parentNode, e);
+        let t = (0, b.qf)(e.parentNode, e);
         null != t &&
-            (t.removeEventListener(x.Wb, this.handleFullScreenExit),
-            t.contains((0, x.UE)(e.ownerDocument)) && (0, x.sP)(t, e.ownerDocument));
+            (t.removeEventListener(b.Wb, this.handleFullScreenExit),
+            t.contains((0, b.UE)(e.ownerDocument)) && (0, b.sP)(t, e.ownerDocument));
     }
     play() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
@@ -558,8 +558,8 @@ class ed extends i.PureComponent {
     handleFullScreenExit = () => {
         let { current: e } = this.mediaRef;
         if (null == e) return;
-        let t = (0, x.qf)(e.parentNode, e);
-        (null != t && (0, x._U)(t, t?.ownerDocument)) || this.setState({ fullscreen: !1 });
+        let t = (0, b.qf)(e.parentNode, e);
+        (null != t && (0, b._U)(t, t?.ownerDocument)) || this.setState({ fullscreen: !1 });
     };
     toggleFullscreen = () => {
         if (null != this.props.onFullscreenChange) return void this.props.onFullscreenChange(!this.state.fullscreen);
@@ -611,7 +611,7 @@ class ed extends i.PureComponent {
         let { current: s } = this.mediaRef;
         if (t === M.A.Types.DURATION) null != s && isFinite(s.duration) && this.setTime(s.duration * e, !1);
         else if (t === M.A.Types.VOLUME) {
-            let t = (0, b.w)(e, 1);
+            let t = (0, x.w)(e, 1);
             0 === t
                 ? this.setState({ muted: !0, volume: t })
                 : this.state.muted && t > 0
@@ -759,7 +759,7 @@ class ed extends i.PureComponent {
                 }));
         else if (null != t && (0, h.vq)(t, HTMLVideoElement))
             try {
-                (null == this._statsCollector && (this._statsCollector = new Z.s(t, this.props.fileSizeBytes)),
+                (null == this._statsCollector && (this._statsCollector = new G.s(t, this.props.fileSizeBytes)),
                     this._statsCollector.startTracking(this.handleStatsUpdate),
                     (this._isUpdatingStats = !0),
                     this.setState({ showStats: !0, videoStats: this._statsCollector.getStats() }, () => {
@@ -880,7 +880,7 @@ class ed extends i.PureComponent {
                   buffers: u,
                   currentTime: h,
                   duration: d,
-                  volume: (0, b.M)(y, 1),
+                  volume: (0, x.M)(y, 1),
                   hide: t === ei.VIDEO && m,
                   muted: p,
                   autoPlay: s,
@@ -919,7 +919,7 @@ class ed extends i.PureComponent {
                                 iconClassName: H.pd,
                                 guestWindow: window,
                                 onClick: this.toggleFullscreen,
-                                node: (0, x.qf)(e?.parentNode, e),
+                                node: (0, b.qf)(e?.parentNode, e),
                             })
                           : null,
                   ],
@@ -1021,7 +1021,7 @@ class ed extends i.PureComponent {
                     i === ei.VIDEO ? this.renderPlayPausePop() : null,
                     e || null == c ? null : (0, a.jsx)("div", { className: l()({ [H.eM]: y || m }), children: c() }),
                     !e && i === ei.VIDEO && this.state.showStats && null != this.state.videoStats
-                        ? (0, a.jsx)(G.VideoStatsOverlay, { stats: this.state.videoStats, onClose: this.toggleStats })
+                        ? (0, a.jsx)(Z.VideoStatsOverlay, { stats: this.state.videoStats, onClose: this.toggleStats })
                         : null,
                 ],
             }),

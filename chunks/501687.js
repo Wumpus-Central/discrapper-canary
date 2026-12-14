@@ -59,7 +59,7 @@ let y = i.memo(function (e) {
         }
     }, [N, j, s, o, I]),
         i.useEffect(() => (d?.(n.id, y.current), () => d?.(n.id, null)), [d, n.id]));
-    let U = c && !N && 0 !== O;
+    let w = c && !N && 0 !== O;
     return (
         c && N
             ? (t = T.intl.formatToPlainString(_.default.zc1itm, { name: P }))
@@ -77,7 +77,7 @@ let y = i.memo(function (e) {
                         x ??
                             (0, l.jsx)(m.A, {
                                 ref: y,
-                                className: a()(b.cr, { [b.qb]: U }),
+                                className: a()(b.cr, { [b.qb]: w }),
                                 poster: (0, f.s)(n.poster, n, L, D),
                                 preload: "auto",
                                 playsInline: !0,
@@ -101,7 +101,7 @@ let y = i.memo(function (e) {
                             }),
                     ],
                 }),
-                U &&
+                w &&
                     (0, l.jsxs)("div", {
                         className: b.rm,
                         "aria-hidden": !0,
@@ -192,12 +192,12 @@ function R(e) {
             ...L
         } = e,
         D = i.useRef(null),
-        { ref: U, width: w, height: G } = (0, u.Ay)(),
+        { ref: w, width: U, height: G } = (0, u.Ay)(),
         F = i.useCallback(
             (e) => {
-                ((D.current = e), (U.current = e));
+                ((D.current = e), (w.current = e));
             },
-            [U],
+            [w],
         ),
         [B, V] = i.useState(R.durationSec ?? 0),
         [H, W] = i.useState(R.id),
@@ -552,7 +552,7 @@ function R(e) {
                                 ...L,
                                 ref: F,
                                 className: a()(s, { [j._b]: ey, [j.l3]: M }),
-                                poster: (0, f.s)(el.poster ?? r, el, w, G),
+                                poster: (0, f.s)(el.poster ?? r, el, U, G),
                                 onCanPlay: eb,
                                 onCanPlayThrough: eb,
                                 onTimeUpdate: function (e) {

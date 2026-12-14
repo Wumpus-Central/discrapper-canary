@@ -69,8 +69,8 @@ function A(e) {
             fluid: r = !1,
             neutralPlaybackColors: c = !1,
             animateOnMount: A = !1,
-            waveform: b,
-            currentTime: x,
+            waveform: x,
+            currentTime: b,
             duration: k,
             played: _,
             playing: M,
@@ -103,8 +103,8 @@ function A(e) {
                         let s = [];
                         for (let e = 0; e < t.length; e++) s[e] = t.charCodeAt(e) / 255;
                         return s;
-                    })(b),
-                [b],
+                    })(x),
+                [x],
             )),
             (s = i.useMemo(
                 () =>
@@ -171,23 +171,23 @@ function A(e) {
                 inactiveFillColor: f,
             };
         })(_, j),
-        $ = { currentTime: x, duration: k, played: _ },
-        Z = i.useRef($);
+        $ = { currentTime: b, duration: k, played: _ },
+        G = i.useRef($);
     (i.useEffect(() => {
-        Z.current = $;
+        G.current = $;
     }),
         i.useEffect(() => {
             ((F.current = null), (W.current = A));
         }, [A, V]),
         i.useEffect(() => {
-            let { currentTime: e, duration: t, played: s } = Z.current,
+            let { currentTime: e, duration: t, played: s } = G.current,
                 a = y({ showAll: !s, currentTime: e, duration: t, numSegments: V.length });
             N.current = V.map((e, t) => new p.A(t < a ? e : 0));
         }, [V]),
         i.useEffect(() => {
             let e = N.current;
             if (null == e) return;
-            let t = y({ showAll: !_, currentTime: x, duration: k, numSegments: V.length });
+            let t = y({ showAll: !_, currentTime: b, duration: k, numSegments: V.length });
             for (let s = 0; s < e.length; s++) {
                 let a = e[s];
                 if (s < t) {
@@ -196,7 +196,7 @@ function A(e) {
                 }
                 a.reset();
             }
-        }, [V, x, k, _]),
+        }, [V, b, k, _]),
         i.useEffect(() => {
             let e = null;
             return (
@@ -257,8 +257,8 @@ function A(e) {
                     null != e && cancelAnimationFrame(e);
                 }
             );
-        }, [R, H, V, E, A, x, k, _, j, B, z, q, K, Y, X]));
-    let [, G] = (function (e) {
+        }, [R, H, V, E, A, b, k, _, j, B, z, q, K, Y, X]));
+    let [, Z] = (function (e) {
         let { ref: t, onDrag: s, onDragStart: a, onDragEnd: n } = e,
             [l, r] = i.useState(!1);
         return (
@@ -293,7 +293,7 @@ function A(e) {
         );
     })({ ref: R, onDrag: P, onDragStart: w, onDragEnd: D });
     return (0, a.jsx)("canvas", {
-        onMouseDown: G,
+        onMouseDown: Z,
         className: l()(f.J, n),
         style: r ? void 0 : { width: I },
         ref: R,

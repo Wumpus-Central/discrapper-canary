@@ -12,13 +12,13 @@ var r = n(73153),
     _ = n(519325),
     h = n(513845),
     f = n(392739),
-    g = n(573083),
-    E = n(855859),
-    S = n(869018);
-let T = new Map();
+    E = n(573083),
+    g = n(855859),
+    T = n(869018);
+let S = new Map();
 function C(e, t) {
-    let n = T.get(e);
-    null != n && (T.delete(e), clearTimeout(n.timeout), n.resolve(t));
+    let n = S.get(e);
+    null != n && (S.delete(e), clearTimeout(n.timeout), n.resolve(t));
 }
 n.d(
     t,
@@ -48,7 +48,7 @@ n.d(
                             build: n.build,
                             probe: n.probe,
                         }),
-                            !0 !== n.probe && n.spec?.mode === "widget" && (0, E.b)(e, "widget"));
+                            !0 !== n.probe && n.spec?.mode === "widget" && (0, g.b)(e, "widget"));
                         try {
                             r = await _.A.relayPreviewCapture(e, n.id, {
                                 probe: n.probe,
@@ -126,8 +126,8 @@ n.d(
             preview_operation(e, t) {
                 let { projectId: n } = t;
                 "begin" === e.phase
-                    ? ((0, h.T5)(n), (0, g.pF)(n, "tuning" === e.mode), _.A.beginPreviewOperation(n))
-                    : ((0, g.pF)(n, !1), _.A.endPreviewOperation(n));
+                    ? ((0, h.T5)(n), (0, E.pF)(n, "tuning" === e.mode), _.A.beginPreviewOperation(n))
+                    : ((0, E.pF)(n, !1), _.A.endPreviewOperation(n));
             },
             widget_refreshed() {
                 !(async function () {
@@ -179,7 +179,7 @@ n.d(
                   new Promise((n) => {
                       let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`,
                           s = setTimeout(() => C(e, null), 45e3);
-                      T.set(e, { nonce: r, resolve: n, timeout: s });
+                      S.set(e, { nonce: r, resolve: n, timeout: s });
                       try {
                           t.sendCaptureCover(r);
                       } catch {
@@ -190,12 +190,12 @@ n.d(
         uk: {
             cover_capture(e, t) {
                 let { projectId: n } = t;
-                T.get(n)?.nonce === e.nonce && C(n, e.ok ? (e.screenshot_id ?? null) : null);
+                S.get(n)?.nonce === e.nonce && C(n, e.ok ? (e.screenshot_id ?? null) : null);
             },
             preview_app_published(e, t) {
                 let { projectId: n } = t,
                     r = c.Ay.getProject(n)?.preview_application_id;
-                null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, S.V)(n, { known: !0 }));
+                null != r && ((0, p._b)(r).catch(() => void 0), !0 === e.has_activity && (0, T.V)(n, { known: !0 }));
             },
             preview_ready(e, t) {
                 let { projectId: n } = t;

@@ -10,8 +10,8 @@ var l = n(477900),
     c = n(620301),
     b = n(637706),
     _ = n(412260),
-    m = n(49999),
-    I = n(652215),
+    I = n(49999),
+    m = n(652215),
     A = n(146587),
     E = n(971656);
 n.d(
@@ -20,12 +20,12 @@ n.d(
     {
         y: function (e) {
             let { markAsDismissed: t, className: n } = e,
-                { analyticsLocations: f } = (0, u.Ay)(),
-                { openGiftModal: N } = (0, c.$)({
+                { analyticsLocations: N } = (0, u.Ay)(),
+                { openGiftModal: f } = (0, c.$)({
                     giftRecipient: null,
-                    analyticsLocations: f,
-                    analyticsLocation: I.ThZ.SEASONAL_GIFTING_REMINDER_NAGBAR,
-                    analyticsObject: { page: I.liQ.PREMUIM_UPSELL_GIFTING_PROMOTION },
+                    analyticsLocations: N,
+                    analyticsLocation: m.ThZ.SEASONAL_GIFTING_REMINDER_NAGBAR,
+                    analyticsObject: { page: m.liQ.PREMUIM_UPSELL_GIFTING_PROMOTION },
                     location: "gift-promotion-reminder-nagbar",
                 }),
                 T = (0, r.bG)([_.A], () => {
@@ -35,7 +35,7 @@ n.d(
                 g = (0, b.C)(T?.helpArticle, ""),
                 S = g?.url,
                 y = o.useCallback(() => {
-                    null != S && (0, p.Ux)(I.kqX.GIFTING_PROMOTION_REMINDER, S);
+                    null != S && (0, p.Ux)(m.kqX.GIFTING_PROMOTION_REMINDER, S);
                 }, [S]);
             if (null == T) return null;
             let O = (0, l.jsxs)(i.$T, {
@@ -43,8 +43,8 @@ n.d(
                     className: n,
                     children: [
                         (0, l.jsx)(i.PM, {
-                            onClick: () => t(m.i.USER_DISMISS),
-                            noticeType: I.kqX.GIFTING_PROMOTION_REMINDER,
+                            onClick: () => t(I.i.USER_DISMISS),
+                            noticeType: m.kqX.GIFTING_PROMOTION_REMINDER,
                         }),
                         (0, l.jsx)(d.GiftIcon, {
                             size: "custom",
@@ -67,8 +67,8 @@ n.d(
                                 ],
                             }),
                         (0, l.jsx)(i.Z_, {
-                            onClick: N,
-                            noticeType: I.kqX.GIFTING_PROMOTION_REMINDER,
+                            onClick: f,
+                            noticeType: m.kqX.GIFTING_PROMOTION_REMINDER,
                             children: A.intl.string(A.t.RzWDqY),
                         }),
                     ],
@@ -78,14 +78,14 @@ n.d(
                         ? void 0
                         : { text: g.linkText, href: g.url, target: "_blank", rel: "noreferrer noopener" };
             return (0, l.jsx)(p.qg, {
-                noticeType: I.kqX.GIFTING_PROMOTION_REMINDER,
+                noticeType: m.kqX.GIFTING_PROMOTION_REMINDER,
                 variant: "promotion",
                 type: "nitro",
                 leadingAccessory: (0, l.jsx)(d.GiftIcon, { size: "md", color: "currentColor" }),
                 message: T.body,
                 link: R,
-                primaryAction: { text: A.intl.string(A.t.RzWDqY), onClick: N },
-                onDismiss: () => t(m.i.USER_DISMISS),
+                primaryAction: { text: A.intl.string(A.t.RzWDqY), onClick: f },
+                onDismiss: () => t(I.i.USER_DISMISS),
                 legacy: O,
             });
         },

@@ -44,8 +44,8 @@ function E(e) {
 }
 var y = n(38021),
     N = n(650684),
-    S = n(265872),
-    v = n(900797),
+    v = n(265872),
+    S = n(900797),
     L = n(847374),
     P = n(939249),
     M = n(789645),
@@ -94,7 +94,7 @@ function k(e) {
                                 color: "text-default",
                                 children: A.intl.string(j.default.Lym9gZ),
                             }),
-                            (0, l.jsx)(S.Q, {
+                            (0, l.jsx)(v.Q, {
                                 targetElementRef: a,
                                 renderPopout: u,
                                 position: "top",
@@ -114,7 +114,7 @@ function k(e) {
                                 },
                                 children: (e, t) => {
                                     let { isShown: n } = t,
-                                        s = n ? v.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
+                                        s = n ? S.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
                                     return (0, l.jsxs)(P.D, {
                                         ...e,
                                         className: R.lO,
@@ -184,7 +184,7 @@ function D(e) {
                                 color: "text-default",
                                 children: A.intl.string(j.default["G+P4p/"]),
                             }),
-                            (0, l.jsx)(S.Q, {
+                            (0, l.jsx)(v.Q, {
                                 targetElementRef: a,
                                 renderPopout: u,
                                 position: "top",
@@ -201,7 +201,7 @@ function D(e) {
                                 },
                                 children: (e, t) => {
                                     let { isShown: n } = t,
-                                        s = n ? v.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
+                                        s = n ? S.ChevronSmallUpIcon : L.ChevronSmallDownIcon;
                                     return (0, l.jsxs)(P.D, {
                                         ...e,
                                         className: R.lO,
@@ -302,8 +302,8 @@ function es(e) {
                 E,
                 y,
                 N,
-                S,
                 v,
+                S,
                 L,
                 P,
                 M,
@@ -347,12 +347,12 @@ function es(e) {
                         (N = (0, z.H)("autoclips_ea:manual_clip_sent_nudge", y)),
                         y && N),
                     chat_upsell:
-                        ((S = (0, T.Us)()),
-                        (v = en(e)),
+                        ((v = (0, T.Us)()),
+                        (S = en(e)),
                         (L = (0, c._C)("chat_upsell")),
                         (P = (0, G.bG)([V.default], () => V.default.getCurrentUser()?.id)),
                         (M = (0, q.Vl)()),
-                        (O = e.author.id !== P && !M && !W.Fr && S === w.BRT.APP && J(e)),
+                        (O = e.author.id !== P && !M && !W.Fr && v === w.BRT.APP && J(e)),
                         (b = e.channel_id),
                         (U = e.id),
                         (R = (0, G.bG)([F.A], () => O && null == L && et(F.A.getMessages(b), P) === U, [
@@ -362,7 +362,7 @@ function es(e) {
                             U,
                             P,
                         ])),
-                        (k = O && (R || L === H) && v),
+                        (k = O && (R || L === H) && S),
                         (0, z.H)("autoclips_ea:chat_upsell", k)),
                 },
                 Q = (0, c.wc)(e.id),

@@ -13,8 +13,8 @@ var t = l(477900),
     A = l(646514),
     j = l(926418),
     g = l(73392),
-    b = l(665691),
-    p = l(696451),
+    p = l(665691),
+    b = l(696451),
     E = l(290863),
     f = l(994500),
     I = l(287809),
@@ -36,7 +36,7 @@ l.d(
                 L = (0, s.bG)([f.A], () => f.A.getNickname(n)),
                 R = N.Ay.useUserTag(D),
                 S = (0, g.a)({ displayNameStyles: D?.displayNameStyles }),
-                G = (0, b.bG)({ channelId: e.channel.id }),
+                G = (0, p.bG)({ channelId: e.channel.id }),
                 y = i.useRef(null),
                 [O, k] = i.useState(!1),
                 P = i.useRef(void 0),
@@ -49,7 +49,7 @@ l.d(
                     }, 250);
                 }, []);
             i.useEffect(() => () => clearTimeout(P.current), []);
-            let V = (0, s.cf)([p.Ay], () => p.Ay.getNicknameGuildsMapping(n), [n]),
+            let V = (0, s.cf)([b.Ay], () => b.Ay.getNicknameGuildsMapping(n), [n]),
                 z = i.useMemo(
                     () =>
                         Object.entries(V)

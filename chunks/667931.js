@@ -62,7 +62,7 @@ function h(e) {
 function f(e, t) {
     return t.end ?? e.as_of;
 }
-function g(e, t, n, r) {
+function E(e, t, n, r) {
     let s = t
             .map((t) => [Math.max(t.start, n), Math.min(f(e, t), r)])
             .filter((e) => {
@@ -112,23 +112,23 @@ n.d(
                     let u = i[0],
                         p = Math.min(...i.map((e) => e.start)),
                         h = Math.max(...i.map((t) => f(e, t))),
-                        E = i.map((t) => f(e, t) - t.start),
-                        S = 1 === i.length ? (n.get(u.id) ?? []) : [],
-                        T = 1 === i.length && null != u.marker,
-                        C = T && null != e.ended_at && "end" === u.marker,
+                        g = i.map((t) => f(e, t) - t.start),
+                        T = 1 === i.length ? (n.get(u.id) ?? []) : [],
+                        S = 1 === i.length && null != u.marker,
+                        C = S && null != e.ended_at && "end" === u.marker,
                         m = null != e.ended_at && p >= e.ended_at,
                         { service: R, operation: A } = c(u),
                         O = t.categorize(u, R),
-                        U = {
+                        y = {
                             key: 1 === i.length ? `span-${u.id}` : `fold-${u.id}`,
                             depth: a,
                             span: u,
                             count: i.length,
                             start: p,
                             end: h,
-                            totalMs: E.reduce((e, t) => e + t, 0),
-                            maxMs: Math.max(...E),
-                            selfMs: h - p - g(e, S, p, h),
+                            totalMs: g.reduce((e, t) => e + t, 0),
+                            maxMs: Math.max(...g),
+                            selfMs: h - p - E(e, T, p, h),
                             running: null == u.end,
                             failed: null != u.error,
                             parallel: i.some((t) =>
@@ -146,25 +146,25 @@ n.d(
                             category: O,
                             colorSlot: (0, r.bF)(t, O),
                             significant: !1,
-                            marker: T,
+                            marker: S,
                             endMark: C,
                             children: [],
                             descendants: 0,
                         },
-                        y = new Map();
-                    for (let e of S) l(e) && y.set(_(e), (y.get(_(e)) ?? 0) + 1);
+                        U = new Map();
+                    for (let e of T) l(e) && U.set(_(e), (U.get(_(e)) ?? 0) + 1);
                     let N = new Set(),
-                        w = U.marker ? 1 / 0 : h;
-                    for (let e of S) {
+                        w = y.marker ? 1 / 0 : h;
+                    for (let e of T) {
                         let t = _(e);
-                        if (l(e) && (y.get(t) ?? 0) >= 4) {
+                        if (l(e) && (U.get(t) ?? 0) >= 4) {
                             if (N.has(t)) continue;
                             N.add(t);
-                            let e = S.filter((e) => l(e) && _(e) === t);
-                            U.children.push(s(e, a + 1, S, w));
-                        } else U.children.push(s([e], a + 1, S, w));
+                            let e = T.filter((e) => l(e) && _(e) === t);
+                            y.children.push(s(e, a + 1, T, w));
+                        } else y.children.push(s([e], a + 1, T, w));
                     }
-                    return ((U.descendants = U.children.reduce((e, t) => e + t.count + t.descendants, 0)), U);
+                    return ((y.descendants = y.children.reduce((e, t) => e + t.count + t.descendants, 0)), y);
                 })([i], 0, [], 1 / 0),
                 o = 0.1 * (a.end - a.start);
             return (
@@ -192,7 +192,7 @@ n.d(
                 e.spans.map((r) => {
                     let s = Math.min(r.start, n),
                         l = Math.min(f(e, r), n);
-                    return [r.id, l - s - g(e, t.get(r.id) ?? [], s, l)];
+                    return [r.id, l - s - E(e, t.get(r.id) ?? [], s, l)];
                 }),
             );
         },

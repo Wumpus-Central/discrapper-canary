@@ -13,8 +13,8 @@ var t = l(477900),
     A = l(598104),
     j = l(73028),
     g = l(665691),
-    b = l(129230),
-    p = l(652215),
+    p = l(129230),
+    b = l(652215),
     E = l(146587),
     f = l(77709);
 function I(e) {
@@ -76,7 +76,7 @@ let N = i.memo(function (e) {
                         ),
                     onDoubleClick: (e) => e.stopPropagation(),
                     onMouseEnter: () => {
-                        b.default.track(p.HAw.GDM_EDIT_INTERACTED, {
+                        p.default.track(b.HAw.GDM_EDIT_INTERACTED, {
                             channel_id: n.id,
                             action: "entry_point_hovered",
                             location: x.A.HEADER_BAR,

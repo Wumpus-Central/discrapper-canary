@@ -13,8 +13,8 @@ var t = l(477900),
     A = l(866665),
     j = l(140735),
     g = l(672979),
-    b = l(397244),
-    p = l(714114),
+    p = l(397244),
+    b = l(714114),
     E = l(755388),
     f = l(615606),
     I = l(429913),
@@ -187,8 +187,8 @@ function ea(e) {
         [s, r, o] = (0, c.yK)([w.default, V.A], () => [w.default.getUser(l), V.A.getActivities(l), V.A.getStatus(l)], [
             l,
         ]),
-        { voiceChannel: d } = (0, p.Ay)({ userId: l }),
-        u = (0, b.A)({ activities: r, status: o, applicationStream: null, voiceChannel: d }),
+        { voiceChannel: d } = (0, b.Ay)({ userId: l }),
+        u = (0, p.A)({ activities: r, status: o, applicationStream: null, voiceChannel: d }),
         h = i.useMemo(
             () =>
                 r?.filter((e) => {
@@ -334,7 +334,7 @@ l.d(
                     renderFollowButton: m,
                 } = e,
                 A = (0, T.gU)(n, a),
-                { prefix: g, level: b } = (function (e, n) {
+                { prefix: g, level: p } = (function (e, n) {
                     switch (e) {
                         case $.rbe.DM:
                             return { prefix: ee.intl.string(ee.t.EJRzg7), level: 1 };
@@ -364,14 +364,14 @@ l.d(
                             return { prefix: null, level: 1 };
                     }
                 })(n.type, a),
-                p = (0, t.jsxs)(t.Fragment, {
+                b = (0, t.jsxs)(t.Fragment, {
                     children: [null != g ? (0, t.jsxs)(j.A, { children: [g, ":"] }) : null, " ", l],
                 });
             switch (n.type) {
                 case $.rbe.DM:
-                    return (0, t.jsx)(J.A, { level: b, channel: n, handleClick: d, handleContextMenu: u });
+                    return (0, t.jsx)(J.A, { level: p, channel: n, handleClick: d, handleContextMenu: u });
                 case $.rbe.GROUP_DM:
-                    if (n.isManaged()) return p;
+                    if (n.isManaged()) return b;
                     return (0, t.jsxs)(t.Fragment, {
                         children: [
                             (0, t.jsx)(j.A, { children: ee.intl.string(ee.t["e5y+gm"]) }),
@@ -386,7 +386,7 @@ l.d(
                     let e = (0, t.jsxs)(t.Fragment, {
                         children: [
                             eo(A, (0, Y.Jg)(n) ?? ee.intl.string(ee.t.Pnajj0)),
-                            (0, t.jsx)(Z.A.Title, { level: b, onContextMenu: u, onClick: d, children: p }),
+                            (0, t.jsx)(Z.A.Title, { level: p, onContextMenu: u, onClick: d, children: b }),
                         ],
                     });
                     if (null != n.linkedLobby) return (0, t.jsx)(es, { channel: n, children: e });
@@ -397,14 +397,14 @@ l.d(
                     return (0, t.jsxs)(i.Fragment, {
                         children: [
                             eo(A, ee.intl.string(ee.t.BVZqJl)),
-                            (0, t.jsx)(Z.A.Title, { level: b, onContextMenu: u, onClick: d, children: p }),
+                            (0, t.jsx)(Z.A.Title, { level: p, onContextMenu: u, onClick: d, children: b }),
                         ],
                     });
                 case $.rbe.GUILD_STAGE_VOICE:
                     return (0, t.jsxs)(i.Fragment, {
                         children: [
                             eo(A, ee.intl.string(ee.t.EErMzA)),
-                            (0, t.jsx)(Z.A.Title, { level: b, onContextMenu: u, onClick: d, children: p }),
+                            (0, t.jsx)(Z.A.Title, { level: p, onContextMenu: u, onClick: d, children: b }),
                         ],
                     });
                 case $.rbe.ANNOUNCEMENT_THREAD:
@@ -418,7 +418,7 @@ l.d(
                             children: [
                                 eo(e, ee.intl.string(ee.t.Pnajj0)),
                                 (0, t.jsx)(Z.A.Title, {
-                                    level: b,
+                                    level: p,
                                     onContextMenu: x,
                                     onClick: h,
                                     className: r()(en.rg, en.or),
@@ -434,11 +434,11 @@ l.d(
                             E,
                             eo(f ? null : A, ee.intl.string(ee.t["7Xm5QI"])),
                             (0, t.jsx)(Z.A.Title, {
-                                level: b,
+                                level: p,
                                 onContextMenu: u,
                                 onClick: d,
                                 className: r()({ [en.or]: c }),
-                                children: p,
+                                children: b,
                             }),
                         ],
                     });
@@ -450,7 +450,7 @@ l.d(
                         children: [
                             null !== A ? (0, t.jsx)(Z.A.ChannelIcon, { icon: A, "aria-hidden": !0 }) : null,
                             (0, t.jsxs)(Z.A.Title, {
-                                level: b,
+                                level: p,
                                 onContextMenu: u,
                                 onClick: d,
                                 children: [null != g ? (0, t.jsxs)(j.A, { children: [g, ":"] }) : null, " ", I],
