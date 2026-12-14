@@ -925,13 +925,13 @@ var ew = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "694717",
-        r = "1271ee3d195affa40647119c657e58268ae6a476".substring(0, 7),
+        n = "694723",
+        r = "43f4a06389f0af3c354a2d6de22987791b131124".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797273368858", !1) : null,
+        u = null != c ? (0, eQ.A)("1797273551765", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1097,9 +1097,9 @@ function e5() {
     });
 }
 var e2 = n(402651),
-    e6 = n(669067),
-    e4 = n(830543),
-    e3 = n(953056);
+    e4 = n(669067),
+    e3 = n(830543),
+    e6 = n(953056);
 let e8 = new Set([eD.X.PROFILE_PANEL, eD.X.SUBSCRIPTIONS_PANEL, eD.X.FAMILY_CENTER_PANEL, eD.X.POGGERMODE_PANEL]),
     e7 = new Map([[eD.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
 function e9(e) {
@@ -1111,7 +1111,7 @@ function e9(e) {
         [g, m] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == eR.default.getCurrentUser() && (m(!0), (0, e4.default)());
+            null == eR.default.getCurrentUser() && (m(!0), (0, e3.default)());
         }
         return (
             ew.default.addChangeListener(e),
@@ -1128,7 +1128,7 @@ function e9(e) {
               emptyState: tt,
               sidebarFooter: e5,
               onViewChange: function (e) {
-                  e8.has(e) || (0, e6._)(e);
+                  e8.has(e) || (0, e4._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
@@ -1167,14 +1167,14 @@ function te() {
             [],
         ),
         (0, l.jsx)("div", {
-            className: e3.P,
+            className: e6.P,
             children: (0, l.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, l.jsxs)("div", {
-        className: e3.t,
+        className: e6.t,
         children: [
             (0, l.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, l.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),
