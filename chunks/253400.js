@@ -791,7 +791,7 @@ let Y = {
         },
         updatePhoenix: () => S?.app.updatePhoenix?.() ?? Promise.resolve(void 0),
         canSwitchDistribution: () => "function" == typeof S?.app.beginDistributionSwitch,
-        beginDistributionSwitch: (e) => S?.app.beginDistributionSwitch?.(e) ?? Promise.resolve(void 0),
+        beginDistributionSwitch: (e, t) => S?.app.beginDistributionSwitch?.(e, t) ?? Promise.resolve(void 0),
         finishDistributionSwitch: () => S?.app.finishDistributionSwitch?.() ?? Promise.resolve(),
         isPhoenixInstalled: () => S?.app.isPhoenixInstalled?.() ?? Promise.resolve(void 0),
         selectLauncherDistribution: (e) => S?.app.selectLauncherDistribution?.(e) ?? Promise.resolve(void 0),

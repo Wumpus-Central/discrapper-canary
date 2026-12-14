@@ -1966,7 +1966,7 @@ let lw = {
                           lR.warn("Could not mark the Phoenix welcome as pending", e);
                       }
                       try {
-                          let e = await (0, lb.$)();
+                          let e = await (0, lb.$)({ retry: !0 });
                           if ("started" === e || "busy" === e) return;
                       } catch (e) {
                           lR.warn("Phoenix switch request failed", e);
