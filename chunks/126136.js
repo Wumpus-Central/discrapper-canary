@@ -1,13 +1,12 @@
-var i = n(621466),
-    l = n(803246);
-let s = "data-expression-picker-floating-upsell";
-function r(e) {
+var i = n(621466);
+let l = "data-expression-picker-floating-upsell";
+function s(e) {
     let { inspectedExpressionPosition: t } = e.getState();
-    (0, l.I)(t) && (e.setInspectedExpressionPosition(t.columnIndex, t.rowIndex), e.setSearchPlaceholder(null));
+    null != t.source && (e.setInspectedExpressionPosition(t.columnIndex, t.rowIndex), e.setSearchPlaceholder(null));
 }
-function o(e) {
+function r(e) {
     return (
-        (0, i.vq)(e.target, Element) && null == e.target.closest('[role="row"]') && null == e.target.closest(`[${s}]`)
+        (0, i.vq)(e.target, Element) && null == e.target.closest('[role="row"]') && null == e.target.closest(`[${l}]`)
     );
 }
 n.d(
@@ -15,10 +14,10 @@ n.d(
     {},
     {
         Hn: function (e, t) {
-            o(t) && r(e);
+            r(t) && s(e);
         },
-        J2: o,
-        Uf: r,
-        se: s,
+        J2: r,
+        Uf: s,
+        se: l,
     },
 );
