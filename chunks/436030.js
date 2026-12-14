@@ -22,30 +22,31 @@ function h(e, t, r) {
     let d = null != r ? (s.A.getChannel(r)?.guild_id ?? null) : (o.A.getGuildId() ?? null);
     return (
         (0, a.mM)(async () => {
-            let { default: r } = await Promise.all([
+            let { default: a } = await Promise.all([
                 n.e(534078),
                 n.e(514595),
                 n.e(63994),
+                n.e(929792),
                 n.e(141049),
                 n.e(83835),
                 n.e(177102),
                 n.e(13974),
+                n.e(415266),
+                n.e(277016),
+                n.e(386986),
                 n.e(573499),
-                n.e(709657),
-                n.e(929792),
                 n.e(356675),
                 n.e(24922),
                 n.e(800916),
                 n.e(451778),
                 n.e(151820),
                 n.e(308651),
-                n.e(277016),
                 n.e(608457),
                 n.e(655257),
                 n.e(886542),
                 n.e(893496),
             ]).then(n.bind(n, 354155));
-            return (n) => (0, i.jsx)(r, { ...n, applicationId: e, guildId: d, ticket: t });
+            return (n) => (0, i.jsx)(a, { ...n, applicationId: e, guildId: d, channelId: r, ticket: t });
         }),
         !0
     );

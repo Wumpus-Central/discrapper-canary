@@ -114,9 +114,9 @@ let D = new b(a.h, {
                             return A.Ay.getOwnedProjects();
                         })(),
                         Promise.all([
+                            n.e(929792),
                             n.e(763096),
                             n.e(916758),
-                            n.e(929792),
                             n.e(356664),
                             n.e(741111),
                             n.e(414712),

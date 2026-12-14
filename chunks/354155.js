@@ -1,63 +1,74 @@
-var r = n(477900),
-    o = n(582128),
-    l = n(234103),
-    a = n(866665),
-    i = n(408278),
-    s = n(972213),
-    d = n(95362),
-    c = n(627363),
-    u = n(416733),
-    v = n(967165),
-    m = n(18112),
-    g = n(146587),
-    p = n(708225);
-n.d(
-    t,
+var r = t(477900),
+    o = t(582128),
+    l = t(234103),
+    a = t(866665),
+    i = t(408278),
+    s = t(972213),
+    d = t(95362),
+    c = t(627363),
+    u = t(416733),
+    v = t(967165),
+    m = t(18112),
+    p = t(797242),
+    g = t(146587),
+    j = t(708225);
+t.d(
+    n,
     {},
     {
         default: function (e) {
-            let { applicationId: t, guildId: n, ticket: j, transitionState: f, onClose: x } = e,
-                C = (0, c.YY)(t).data,
-                h = C?.conjureProjectId != null ? C : null,
-                { creator: L, isSettled: E } = (0, u.A)(h, n, !0),
-                A = (0, m.A)(t, j),
-                I = "ready" === A.type && A.canRemix ? A.project : null,
-                H = o.useMemo(() => ({ project: I, ticket: j }), [I, j]),
-                b = g.intl.string(g.t.cpT0Cq);
+            let { applicationId: n, guildId: t, channelId: x, ticket: f, transitionState: h, onClose: C } = e,
+                A = (0, c.YY)(n).data,
+                I = A?.conjureProjectId != null ? A : null,
+                { creator: L, isSettled: E } = (0, u.A)(I, t, !0),
+                H = (0, m.A)(n, f),
+                b = "ready" === H.type && H.canRemix ? H.project : null,
+                k = o.useMemo(() => ({ project: b, ticket: f }), [b, f]),
+                R = g.intl.string(g.t.cpT0Cq);
             return (0, r.jsx)(l.d, {
-                transitionState: f,
-                onClose: x,
+                transitionState: h,
+                onClose: C,
                 size: "sm",
-                "aria-label": h?.name ?? g.intl.string(g.t.ZTNur7),
+                "aria-label": I?.name ?? g.intl.string(g.t.ZTNur7),
                 children: (0, r.jsxs)("div", {
-                    className: p.G,
+                    className: j.G,
                     children: [
                         (0, r.jsx)("div", {
-                            className: p.V,
+                            className: j.V,
                             children: (0, r.jsx)(a.m, {
-                                text: b,
+                                text: R,
                                 children: (0, r.jsx)(i.K, {
                                     icon: s.XLargeIcon,
                                     size: "sm",
                                     variant: "overlay-secondary",
-                                    "aria-label": b,
-                                    onClick: x,
+                                    "aria-label": R,
+                                    onClick: C,
                                 }),
                             }),
                         }),
-                        null != h
+                        null != I
                             ? (0, r.jsx)(d.Ip, {
                                   orientation: "auto",
                                   children: (0, r.jsx)(v.s, {
-                                      application: h,
+                                      application: I,
                                       creator: L,
                                       remixProject: null,
                                       editProject: null,
                                       showFooter: !(E && null == L),
-                                      guildId: n,
-                                      linkRemix: H,
+                                      guildId: t,
+                                      linkRemix: k,
+                                      openAppButton:
+                                          "ready" === H.type
+                                              ? (0, r.jsx)(p.A, {
+                                                    shared: H,
+                                                    guildId: t,
+                                                    channelId: x,
+                                                    size: "md",
+                                                    onClose: C,
+                                                })
+                                              : null,
                                       inModal: !0,
-                                      onClose: x,
+                                      onClose: C,
                                   }),
                               })
                             : null,
