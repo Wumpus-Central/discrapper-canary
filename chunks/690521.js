@@ -48,7 +48,7 @@ function N(e) {
             ? h.Am.DISALLOW_CUSTOM
             : (0, h.Re)(u)
               ? a.A.isPackEmojiUsable(t)
-                  ? (0, E.ki)(d.default.getCurrentUser(), I.PremiumTypes.TIER_2)
+                  ? p || (0, E.ki)(d.default.getCurrentUser(), I.PremiumTypes.TIER_2)
                       ? null
                       : h.Am.PREMIUM_LOCKED
                   : h.Am.DISALLOW_CUSTOM

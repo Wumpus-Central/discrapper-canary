@@ -3100,7 +3100,7 @@ function rp(e) {
             type: "dynamic",
             component: l8.DynamicGraphicComponent.CUSTOM_TYPING_INDICATOR_MARKETING,
             props: {},
-            aspectRatio: "2/1",
+            aspectRatio: "16/9",
         },
         gradientColor: "nitro-pink",
         badge: { type: "beta", variant: "expressive" },
@@ -3298,7 +3298,7 @@ function rP(e) {
         }, [a]),
         A = eh.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rM.A)("1797285687284", !0);
+        let e = (0, rM.A)("1797285778403", !0);
         t =
             null != e
                 ? eX.intl.formatToPlainString(eX.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
@@ -4146,6 +4146,7 @@ class rF extends i.PureComponent {
                     n.e(81189),
                     n.e(384794),
                     n.e(922606),
+                    n.e(627069),
                     n.e(200203),
                     n.e(973819),
                     n.e(904774),

@@ -1544,9 +1544,11 @@ function lo(e) {
                 E = x.useCallback(() => {
                     ((A.current ??= (0, iu.SB)()), l((0, iu.B1)(A.current)), r((0, iu.bX)(n)), o((0, iu.H5)()));
                 }, [n]),
-                h = x.useCallback(() => l(iv()), []),
+                h = x.useCallback(() => {
+                    (l(iv()), o(n2.pR.UNSPECIFIED));
+                }, []),
                 f = x.useCallback(() => {
-                    (h(), r(n2.gm.UNSPECIFIED), o(n2.pR.UNSPECIFIED));
+                    (h(), r(n2.gm.UNSPECIFIED));
                 }, [h]);
             return {
                 emojiSlots: i,

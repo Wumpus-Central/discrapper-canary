@@ -221,7 +221,7 @@ n.d(
                                         pack: e,
                                         sectionId: `pack:${e.id}`,
                                         count: t.length,
-                                        isNitroLocked: !z,
+                                        isNitroLocked: !r && !z,
                                     });
                                 }
                             if (n === S.R2.CUSTOM) {
