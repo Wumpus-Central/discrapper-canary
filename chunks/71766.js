@@ -7,13 +7,13 @@ var l = n(477900),
     u = n(266060),
     c = n(677959),
     d = n(241989),
-    m = n(125423),
+    m = n(682689),
     p = n(682163),
     h = n(511484),
     f = n(563020),
     C = n(813267),
-    E = n(71393),
-    g = n(967198),
+    g = n(71393),
+    E = n(967198),
     S = n(67480),
     I = n(486020),
     y = n(927578),
@@ -120,7 +120,7 @@ n.d(
                 }),
                 J = (function (e) {
                     let { guildId: t, invoiceSummaryType: n, giftRecipient: l, isRecurringGiftCheckout: i } = e,
-                        a = (0, r.bG)([E.A], () => (null != t ? E.A.getGuild(t) : null), [t]);
+                        a = (0, r.bG)([g.A], () => (null != t ? g.A.getGuild(t) : null), [t]);
                     return (L(n) || i) && null != l
                         ? { type: "gift", user: l }
                         : null != a
@@ -160,7 +160,7 @@ n.d(
                 } = (function (e) {
                     let { skuId: t } = e;
                     return (0, r.cf)(
-                        [s.A, S.A, E.A, g.A],
+                        [s.A, S.A, g.A, E.A],
                         () => {
                             let e = S.A.get(t);
                             if (null == e) return {};
@@ -169,8 +169,8 @@ n.d(
                             let l = s.A.getApplication(e.applicationId);
                             if (null == l) return {};
                             if (n === x.EZt.GUILD_ROLE) {
-                                let e = g.A.getGuildId(),
-                                    t = E.A.getGuild(e);
+                                let e = E.A.getGuildId(),
+                                    t = g.A.getGuild(e);
                                 return null != t ? { header: t.name, guildForIcon: t } : {};
                             }
                             let i = I.Ay.getApplicationIconURL({ id: l.id, icon: l.icon });
@@ -202,33 +202,33 @@ n.d(
                                 { subscriptionPlanInvoiceItem: d } = (0, f.Sb)(l, c ?? n.id),
                                 m = L(t),
                                 p = t === o.u$.PREMIUM_WITH_TRIAL,
-                                E = (m ? d?.amount : d?.subscriptionPlanPrice) ?? 0,
-                                g = (0, A.$g)(E, l.currency),
-                                S = (0, A.CE)(g, n.interval, n.intervalCount),
+                                g = (m ? d?.amount : d?.subscriptionPlanPrice) ?? 0,
+                                E = (0, A.$g)(g, l.currency),
+                                S = (0, A.CE)(E, n.interval, n.intervalCount),
                                 I = null,
                                 v = null,
                                 x = !1,
                                 _ = S,
                                 T = s?.discountOffer;
                             if (p)
-                                ((I = (0, C.O7)(n, { amount: E, currency: l.currency })),
+                                ((I = (0, C.O7)(n, { amount: g, currency: l.currency })),
                                     (_ = (0, P.ib)(l.currency, { includeNowSuffix: !0 })));
                             else if (m)
-                                if (((_ = g), (0, P.uH)(n))) {
+                                if (((_ = E), (0, P.uH)(n))) {
                                     let e = (0, y.VA)({ subscriptionPlan: n, isGift: m, priceOptions: i });
                                     ((I = null != e ? (0, A.$g)(e * u, l.currency) : null), (x = !0));
                                 } else {
                                     let e = d?.discounts.find((e) => e.type === a.iS.QUANTITY_DISCOUNT);
-                                    null != e && ((I = (0, A.$g)(E + e.amount, l.currency)), (x = !0));
+                                    null != e && ((I = (0, A.$g)(g + e.amount, l.currency)), (x = !0));
                                 }
                             else if (!r && (0, y.xq)(n.id) && null != T) {
                                 let e = (0, h.pg)(l, n.id);
                                 if ((0, f.Ro)(l, T.discount.id) && null != e) {
-                                    let t = (0, A.$g)(E - e, l.currency);
+                                    let t = (0, A.$g)(g - e, l.currency);
                                     ((_ = b.intl.format(b.t.hXcaLT, { price: t })),
-                                        (v = g),
+                                        (v = E),
                                         (I = (0, h.hm)(T)
-                                            ? b.intl.format(b.t.VZ8Tvh, { regularPrice: g })
+                                            ? b.intl.format(b.t.VZ8Tvh, { regularPrice: E })
                                             : b.intl.format(N.default.JsSin7, {
                                                   priceRate: S,
                                                   intervalCount: T.discount.intervalCount,

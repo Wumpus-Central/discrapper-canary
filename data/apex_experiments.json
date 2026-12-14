@@ -5457,6 +5457,22 @@
     }
   },
   {
+    "name": "2026-11-one-button-one-checkout",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-11-pass-the-controller",
     "kind": "guild",
     "defaultConfig": {

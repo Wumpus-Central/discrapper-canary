@@ -18,21 +18,21 @@ var l = n(477900),
     E = n(398590),
     g = n(49229),
     S = n(966327),
-    I = n(125423),
+    I = n(682689),
     A = n(674658),
     P = n(159522),
     x = n(769015),
     v = n(242874),
     R = n(810498),
     T = n(531536),
-    M = n(404885),
-    b = n(812020),
-    L = n(7133),
-    k = n(994500),
+    b = n(404885),
+    M = n(812020),
+    k = n(7133),
+    L = n(994500),
     N = n(351906),
     j = n(287809),
-    w = n(957565),
-    U = n(45938),
+    U = n(957565),
+    w = n(45938),
     H = n(927578),
     O = n(427262),
     F = n(418200),
@@ -71,14 +71,14 @@ function ei(e) {
         [I, A] = r.useState(!1),
         { isLoading: P, potentialRecipients: x } = (function () {
             r.useEffect(() => {
-                (g.A.fetchRelationships(), (0, M.u)());
+                (g.A.fetchRelationships(), (0, b.u)());
             }, []);
-            let { userAffinities: e, isLoading: t } = (0, c.cf)([b.A], () => ({
-                    userAffinities: b.A.getUserAffinitiesMap(),
-                    isLoading: b.A.isFetching(),
+            let { userAffinities: e, isLoading: t } = (0, c.cf)([M.A], () => ({
+                    userAffinities: M.A.getUserAffinitiesMap(),
+                    isLoading: M.A.isFetching(),
                 })),
-                n = r.useMemo(() => Array.from(e.keys()).sort((e, t) => b.A.compare(e, t)), [e]),
-                l = (0, c.bG)([k.A], () => k.A.getFriendIDs()),
+                n = r.useMemo(() => Array.from(e.keys()).sort((e, t) => M.A.compare(e, t)), [e]),
+                l = (0, c.bG)([L.A], () => L.A.getFriendIDs()),
                 i = r.useMemo(() => [...n, ...u().difference(l, n)], [l, n]);
             return {
                 isLoading: t,
@@ -95,17 +95,17 @@ function ei(e) {
         })(),
         { analyticsLocations: R } = (0, z.Ay)(Y.A.PREMIUM_GIFT_SUCCESS_MODAL),
         T = (0, c.yK)([j.default], () => C.map(j.default.getUser).filter(ee.Vq), [C]),
-        L = i > 1,
-        N = L ? !s : null == t,
-        w = 1 === C.length,
-        U = C.length > 1 && null == a,
-        H = I || 0 === C.length || C.length > i || T.length !== C.length || (w ? null == t : !s) || U,
+        k = i > 1,
+        N = k ? !s : null == t,
+        U = 1 === C.length,
+        w = C.length > 1 && null == a,
+        H = I || 0 === C.length || C.length > i || T.length !== C.length || (U ? null == t : !s) || w,
         F = x.map((e) => ({
             id: e.id,
             value: e.id,
             label: O.Ay.getUserTag(e),
             leading: (0, l.jsx)(S.A, { user: e, size: m._3.SIZE_20 }),
-            disabled: L && C.length >= i && !C.includes(e.id),
+            disabled: k && C.length >= i && !C.includes(e.id),
         })),
         ei = (0, Q.D)(d),
         [es, ...eu] = (0, c.yK)([q.A], () => d.map((e) => q.A.getProduct(e)).filter((e) => null != e));
@@ -120,7 +120,7 @@ function ei(e) {
                     (0, l.jsxs)("div", {
                         className: er.OA,
                         children: [
-                            L
+                            k
                                 ? (0, l.jsxs)(B.B, {
                                       gap: 8,
                                       children: [
@@ -219,7 +219,7 @@ function ei(e) {
                                 let r;
                                 A(!0);
                                 try {
-                                    if (w) {
+                                    if (U) {
                                         let e = T[0];
                                         (await (0, v.UN)(e, t), (r = { recipients: [e], failedRecipients: [] }));
                                     } else {
@@ -286,16 +286,16 @@ function eo(e) {
             subscriptionPlan: A,
             selectedGiftStyle: v,
             onClose: T,
-            hasSentMessage: M,
-            giftRecipient: b,
-            giftMessageError: k,
+            hasSentMessage: b,
+            giftRecipient: M,
+            giftMessageError: L,
             isSendingMessage: j,
             orbsBack: B,
         } = e,
         [G, K] = r.useState(h.e.Modes.DEFAULT),
         Z = (0, I.t4)((e) => e.getIsRecurringGiftCheckout()),
         W = (0, c.bG)([N.A], () => N.A.enabled),
-        Y = M || (null != v && null != b),
+        Y = b || (null != v && null != M),
         z = g?.productLine === es.EZt.COLLECTIBLES,
         {
             selectedGiftingPromotionRewards: q,
@@ -309,11 +309,11 @@ function eo(e) {
     }
     function ee() {
         let e;
-        return null != k
+        return null != L
             ? en.intl.string(en.t.qB8aya)
             : null == A
               ? null
-              : Z && null != b
+              : Z && null != M
                 ? en.intl.string(A.interval === eu.WT.MONTH ? el.default.hPbnzP : el.default["00+8Q2"])
                 : ((e =
                       A.interval === eu.WT.MONTH
@@ -342,12 +342,12 @@ function eo(e) {
             label: en.intl.string(en.t["/dG4NA"]),
             children: (0, l.jsx)(h.e, {
                 hideMessage: W ? en.intl.string(en.t["0RLn47"]) : null,
-                value: (0, U.Zq)(t),
+                value: (0, w.Zq)(t),
                 mode: G,
                 text: e,
                 onCopy: (e) => {
-                    (null != g && (0, U.AK)(new L.A({ code: t, maxUses: 1 }), g),
-                        (0, w.C)(
+                    (null != g && (0, w.AK)(new k.A({ code: t, maxUses: 1 }), g),
+                        (0, U.C)(
                             e,
                             () => K(h.e.Modes.SUCCESS),
                             () => K(h.e.Modes.ERROR),
@@ -356,7 +356,7 @@ function eo(e) {
                             K(h.e.Modes.DEFAULT);
                         }, 1500));
                 },
-                supportsCopy: w.p5,
+                supportsCopy: U.p5,
                 className: ec.__invalid_copyInput,
                 buttonColor: p.XD.LINK,
                 buttonLook: p.pR.LINK,
@@ -402,24 +402,24 @@ function eo(e) {
                                 variant: "heading-lg/semibold",
                                 className: a()({ [ec.wx]: null == v && !z, [ec.$A]: null != v && !z }),
                                 children:
-                                    Z && null != b
+                                    Z && null != M
                                         ? en.intl.string(el.default.yizhZK)
-                                        : null != b || (M && null == k)
+                                        : null != M || (b && null == L)
                                           ? en.intl.string(en.t.zOmK9N)
-                                          : null != k
+                                          : null != L
                                             ? en.intl.string(en.t.d1lrmU)
                                             : en.intl.string(en.t["/s1xR7"]),
                             }),
-                            (M && null != b && null == k) || Y
+                            (b && null != M && null == L) || Y
                                 ? (0, l.jsxs)(l.Fragment, {
                                       children: [
                                           (0, l.jsxs)("div", {
                                               className: ec.jx,
                                               children: [
-                                                  (0, l.jsx)(S.A, { user: b, size: m._3.SIZE_24 }),
+                                                  (0, l.jsx)(S.A, { user: M, size: m._3.SIZE_24 }),
                                                   (0, l.jsx)(C.D, {
                                                       variant: "heading-lg/semibold",
-                                                      children: O.Ay.getName(b),
+                                                      children: O.Ay.getName(M),
                                                   }),
                                               ],
                                           }),
@@ -429,7 +429,7 @@ function eo(e) {
                                 : (0, l.jsxs)(l.Fragment, {
                                       children: [
                                           (0, l.jsx)("div", { className: ec.I0, children: ee() }),
-                                          null == k &&
+                                          null == L &&
                                               (0, l.jsx)(ep, {
                                                   giftCode: t,
                                                   onClose: () => {
@@ -494,17 +494,17 @@ function ed(e) {
 function ep(e) {
     let { giftCode: t, onClose: n } = e;
     r.useEffect(() => {
-        (g.A.fetchRelationships(), (0, M.u)());
+        (g.A.fetchRelationships(), (0, b.u)());
     }, []);
     let [i, a] = r.useState(),
         [s, o] = r.useState(!1),
         [p, h] = r.useState(!1),
-        { userAffinities: f, isLoading: C } = (0, c.cf)([b.A], () => ({
-            userAffinities: b.A.getUserAffinitiesMap(),
-            isLoading: b.A.isFetching(),
+        { userAffinities: f, isLoading: C } = (0, c.cf)([M.A], () => ({
+            userAffinities: M.A.getUserAffinitiesMap(),
+            isLoading: M.A.isFetching(),
         })),
-        y = Array.from(f.keys()).sort((e, t) => b.A.compare(e, t)),
-        E = (0, c.bG)([k.A], () => k.A.getFriendIDs()),
+        y = Array.from(f.keys()).sort((e, t) => M.A.compare(e, t)),
+        E = (0, c.bG)([L.A], () => L.A.getFriendIDs()),
         I = u().difference(E, y),
         A = [...y, ...I],
         P = (0, c.bG)([j.default], () => j.default.filter((e) => A.includes(e.id) && !e.bot), [A]);

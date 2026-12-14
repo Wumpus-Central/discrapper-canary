@@ -5,7 +5,7 @@ var i = n(232423),
     a = n(860841),
     s = n(588857),
     o = n(677959),
-    u = n(125423);
+    u = n(682689);
 n.d(
     t,
     {},
@@ -21,9 +21,9 @@ n.d(
                     isInvoiceBilledImmediately: h = !0,
                     unifiedLegalType: f,
                     discountOffer: C,
-                    subscriptionTrial: E,
+                    subscriptionTrial: g,
                 } = e,
-                { immediateDelivery: g } = (0, s.U)(),
+                { immediateDelivery: E } = (0, s.U)(),
                 { checkoutReviewButtonLabel: S, isExpressCheckoutVisibleInFooter: I } = (0, u.t4)((e) => ({
                     checkoutReviewButtonLabel: e.checkoutReviewButtonLabel,
                     isExpressCheckoutVisibleInFooter:
@@ -41,7 +41,7 @@ n.d(
                 }),
                 { renewalPrice: P, multiPeriodDiscountAttributes: x } = (0, i.QM)(A, t, {
                     discountOffer: C,
-                    subscriptionTrial: E,
+                    subscriptionTrial: g,
                 }),
                 _ = {
                     purchaseButtonText: S,
@@ -56,7 +56,7 @@ n.d(
             return (0, l.jsx)(o._P, {
                 variant: { type: f, ..._ },
                 paymentSourceType: n,
-                immediateDelivery: g,
+                immediateDelivery: E,
                 isExpressCheckout: I,
             });
         },

@@ -8,7 +8,7 @@ var l,
     u = n(886767),
     c = n(202475),
     d = n(558620),
-    m = n(125423),
+    m = n(682689),
     p = n(773444),
     h = n(566980),
     f = n(146587);
@@ -17,8 +17,8 @@ var C =
         (((l = {}).SELECT_PAYMENT_METHOD = "SELECT_PAYMENT_METHOD"),
         (l.ADD_NEW_PAYMENT_METHOD = "ADD_NEW_PAYMENT_METHOD"),
         l),
-    E = n(809107),
-    g = n(216641),
+    g = n(809107),
+    E = n(216641),
     S = n(615396),
     I = n(333007),
     y = n(289873),
@@ -110,8 +110,8 @@ function D(e) {
         f = (0, N.Pg)(t, n.id, 1, new Set(l)),
         {
             proratedInvoicePreview: C,
-            renewalInvoicePreview: E,
-            primaryInvoiceError: g,
+            renewalInvoicePreview: g,
+            primaryInvoiceError: E,
         } = (function (e) {
             let { premiumSubscription: t, newItems: n, priceOptions: l, preventFetch: i, analyticsLocations: a } = e,
                 s = r.useMemo(
@@ -165,19 +165,19 @@ function D(e) {
             return (null !== s &&
                 null !== C &&
                 (e = (0, N._e)(C.subscriptionPeriodEnd, s.unactivatedUnits, s.currentEntitlementEndsAt)),
-            null != C && null != E)
+            null != C && null != g)
                 ? {
                       overrideRenewalDate: e,
                       planSwitchNoticeCopy: (0, j.DK)({
                           proratedInvoice: C,
-                          renewalInvoice: E,
+                          renewalInvoice: g,
                           overrideRenewalDate: e,
                       }),
                   }
                 : { overrideRenewalDate: e, planSwitchNoticeCopy: null };
-        }, [C, E, s]);
-    if ((k(d, { noticeCopy: I }), null != g)) return null;
-    if (null == C || null == E || S) return (0, i.jsx)(L, {});
+        }, [C, g, s]);
+    if ((k(d, { noticeCopy: I }), null != E)) return null;
+    if (null == C || null == g || S) return (0, i.jsx)(L, {});
     let x = (0, N.J$)(a.paymentSourceId);
     return (0, i.jsxs)(i.Fragment, {
         children: [
@@ -185,7 +185,7 @@ function D(e) {
                 discriminatedInvoicePreview: {
                     type: o.u$.SUBSCRIPTION_SWITCH_PLAN,
                     invoicePreview: C,
-                    renewalInvoicePreview: E,
+                    renewalInvoicePreview: g,
                 },
                 subscriptionPlan: n,
                 isPrepaidPaymentSource: x,
@@ -195,7 +195,7 @@ function D(e) {
                 containerNode: c.current,
                 children: (0, i.jsx)(j.Hc, {
                     currentInvoice: C,
-                    renewalInvoice: E,
+                    renewalInvoice: g,
                     overrideRenewalDate: y,
                     fractionalPremiumInfo: s,
                     onComputeRenewalDate: p,
@@ -222,7 +222,7 @@ function U(e) {
             renewalInvoicePreview: e.renewalInvoicePreview,
             renewalInvoiceError: e.renewalInvoiceError,
         })),
-        E = r.useMemo(
+        g = r.useMemo(
             () => ({
                 fetchCheckoutInvoicePreviewRequest: null,
                 fetchRenewalInvoicePreviewRequest: {
@@ -243,8 +243,8 @@ function U(e) {
             }),
             [t, n.id, l, s.paymentSourceId, s.currency, o, p],
         );
-    ((0, _.E)(E), (0, x.F)(h, C));
-    let { renewalDate: g, planSwitchNoticeCopy: S } = r.useMemo(() => {
+    ((0, _.E)(g), (0, x.F)(h, C));
+    let { renewalDate: E, planSwitchNoticeCopy: S } = r.useMemo(() => {
         if (null == h) return { renewalDate: void 0, planSwitchNoticeCopy: null };
         let e = h.subscriptionPeriodStart;
         return (
@@ -269,7 +269,7 @@ function U(e) {
                     renewalInvoice: h,
                     isUpdate: !0,
                     fractionalPremiumInfo: a,
-                    overrideRenewalDate: g,
+                    overrideRenewalDate: E,
                     onComputeRenewalDate: c,
                     defaultExpanded: !0,
                 }),
@@ -359,8 +359,8 @@ function Y(e) {
             invoicePreview: m,
             invoicePreviewComponent: h,
             shouldShowPlanSelectAndPromoBanner: C,
-            newPlan: E,
-            planId: g,
+            newPlan: g,
+            planId: E,
             priceOptions: S,
             premiumPlanOptions: I,
             subscriptionDetailsContent: y,
@@ -405,7 +405,7 @@ function Y(e) {
             );
         }, [x, s, u, c, l, a]),
         { priceOptions: T, planPricesLoading: b } = (0, N.Pr)(S, m, c),
-        R = (0, W.i)({ planSkuId: E.skuId }),
+        R = (0, W.i)({ planSkuId: g.skuId }),
         M = r.useMemo(() => (C && null != R ? R : null), [C, R]),
         L = r.useMemo(() => (null != M ? M : null), [M]),
         k = (0, N.J$)(S.paymentSourceId),
@@ -418,7 +418,7 @@ function Y(e) {
                   disabled: n,
                   headingSubText: U,
                   planOptions: I,
-                  selectedPlanId: g,
+                  selectedPlanId: E,
                   showPlanStatusSubText: !0,
                   priceOptions: T,
                   planPricesLoading: b,
@@ -427,7 +427,7 @@ function Y(e) {
               (w = (0, i.jsx)(V._, {
                   type: o.u$.SUBSCRIPTION_SWITCH_PLAN,
                   invoicePreview: m,
-                  subscriptionPlan: E,
+                  subscriptionPlan: g,
                   isPrepaidPaymentSource: k,
                   isPremiumGroupPurchase: s,
                   bottomSubText: U,
@@ -481,7 +481,7 @@ function Z(e) {
             shouldDisallowPlanSelection: e.getShouldDisallowPlanSelection(),
         })),
         { isPremiumPurchase: B, isPremiumGroupPurchase: H } = (0, m.t4)((e) => e.get("selectedPlanAttributes")),
-        W = (0, g.g)(y, _),
+        W = (0, E.g)(y, _),
         { showFractionalPremiumBanner: V, fractionalPremiumInfo: Z } = (0, p._V)({
             premiumSubscription: M,
             selectedPlanId: P,
@@ -604,7 +604,7 @@ function Z(e) {
             () =>
                 null == N || null == b || em
                     ? null
-                    : (0, i.jsx)(E.P, {
+                    : (0, i.jsx)(g.P, {
                           fractionalPremiumInfo: Z,
                           overrideRenewalDate: X,
                           activeSubscription: M,

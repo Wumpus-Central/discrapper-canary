@@ -5,7 +5,7 @@ var l = n(477900),
     s = n(998312),
     o = n(981036),
     u = n(202475),
-    c = n(125423),
+    c = n(682689),
     d = n(146587),
     m = n(338039);
 n.d(
@@ -20,8 +20,8 @@ n.d(
                     renderLeftColumn: h,
                     renderRightColumn: f,
                     renderBottomContent: C,
-                    primaryCTAButtonProps: E,
-                    onBackClick: g,
+                    primaryCTAButtonProps: g,
+                    onBackClick: E,
                 } = e,
                 { hasPaymentSources: S } = (0, u.j)(),
                 { isExpressCheckoutEnabled: I } = (0, c.t4)((e) => ({
@@ -41,11 +41,11 @@ n.d(
                               }),
                     [n, p, h, f, C],
                 ),
-                P = i.useMemo(() => ({ ...E, onClick: A, text: d.intl.string(d.t.XiOHRX) }), [E, A]);
+                P = i.useMemo(() => ({ ...g, onClick: A, text: d.intl.string(d.t.XiOHRX) }), [g, A]);
             return (0, l.jsxs)(l.Fragment, {
                 children: [
                     (0, l.jsx)(a.dZ, { children: v }),
-                    (0, l.jsx)(a.UX, { children: (0, l.jsx)(o.cy, { onBackClick: g, primaryCTAButtonProps: P }) }),
+                    (0, l.jsx)(a.UX, { children: (0, l.jsx)(o.cy, { onBackClick: E, primaryCTAButtonProps: P }) }),
                 ],
             });
         },

@@ -11,10 +11,10 @@ var l = n(477900),
     m = n(855986),
     p = n(418200),
     h = n(97352),
-    f = n(125423),
+    f = n(682689),
     C = n(764724),
-    E = n(473617),
-    g = n(558620),
+    g = n(473617),
+    E = n(558620),
     S = n(669510),
     I = n(927578),
     y = n(602787),
@@ -100,11 +100,11 @@ let K = i.memo(function (e) {
                 hasQuantityDiscount: e.getHasQuantityDiscount(),
             })),
             { discountOffer: u, currentInvoiceHasMatchingDiscountOffer: d } = (0, y.i)(),
-            { selectedPlanFromFluxStore: m } = (0, g.D)(),
+            { selectedPlanFromFluxStore: m } = (0, E.D)(),
             { selectedGiftingPromotionRewards: h } = (0, p.Pv)(),
-            { daysCount: C, userTrialOffer: E } = (0, T.O8)(),
+            { daysCount: C, userTrialOffer: g } = (0, T.O8)(),
             S = i.useMemo(() => {
-                if (null != r && r.type === a.u$.PREMIUM_WITH_TRIAL && null != E)
+                if (null != r && r.type === a.u$.PREMIUM_WITH_TRIAL && null != g)
                     return (0, l.jsx)(W, { text: _.intl.format(Y.default.IAsfR5, { daysCount: C }) });
                 if (null != u && d) {
                     let e = u.discount,
@@ -129,7 +129,7 @@ let K = i.memo(function (e) {
                                       }),
                         })
                       : null;
-            }, [E, d, u, C, r, t, n, o, m.interval, m.intervalCount, s, h]),
+            }, [g, d, u, C, r, t, n, o, m.interval, m.intervalCount, s, h]),
             I = (0, b.i)({ planSkuId: m.skuId }),
             A = S ?? I ?? null;
         return null == A ? null : (0, l.jsx)(c.iA, { children: A });
@@ -146,7 +146,7 @@ let K = i.memo(function (e) {
                 subscriptionPeriodEnd: e.getInvoiceSubscriptionPeriodEnd(),
             })),
             { isEligibleForTrial: u, isPremiumGroupPurchase: d } = (0, y.i)(),
-            { selectedPlanFromFluxStore: m, selectedPlanId: p } = (0, g.D)(),
+            { selectedPlanFromFluxStore: m, selectedPlanId: p } = (0, E.D)(),
             { copy: h } = (0, T.O8)(),
             C = (0, j.pt)({
                 fractionalPremiumInfo: n,
@@ -155,7 +155,7 @@ let K = i.memo(function (e) {
                 premiumSubscription: s,
                 isGift: a,
             }),
-            E = (function (e) {
+            g = (function (e) {
                 let { skuId: t, isGift: n } = e,
                     r = (0, v.O)();
                 return i.useMemo(
@@ -190,10 +190,10 @@ let K = i.memo(function (e) {
                               role: "none",
                               key: "premium-group-purchase-notice",
                           }),
-                    null != E && e.push({ directContent: E, key: "xbox-perks-notice" }),
+                    null != g && e.push({ directContent: g, key: "xbox-perks-notice" }),
                     e.length > 0 ? e : null
                 );
-            }, [C, n, u, h, o, d, E]),
+            }, [C, n, u, h, o, d, g]),
             I = i.useMemo(() => {
                 let e = [...(r ?? []), ...(S ?? [])];
                 return e.length > 0 ? e : null;
@@ -251,12 +251,12 @@ var eu = n(587895),
     eh = n(813267),
     ef = n(163437),
     eC = n(71393),
-    eE = n(67480),
-    eg = n(486020),
+    eg = n(67480),
+    eE = n(486020),
     eS = n(580630);
 function eI(e) {
     let { subscriptionPlan: t, invoicePreview: n, isTrial: r } = e,
-        a = (0, m.bG)([eE.A], () => eE.A.get(t.skuId), [t.skuId]),
+        a = (0, m.bG)([eg.A], () => eg.A.get(t.skuId), [t.skuId]),
         s = (0, ec.K)(),
         { price: o, priceSubText: u } = i.useMemo(
             () =>
@@ -283,9 +283,9 @@ function ey(e) {
             return null != t ? t.guildId : null;
         }),
         { application: u, guild: c } = (0, m.cf)(
-            [eu.A, eE.A, eC.A],
+            [eu.A, eg.A, eC.A],
             () => {
-                let e = eE.A.get(t.skuId),
+                let e = eg.A.get(t.skuId),
                     n = null != e && (0, ef.bg)(e.flags);
                 return {
                     application: null != e ? eu.A.getApplication(e.applicationId) : null,
@@ -300,7 +300,7 @@ function ey(e) {
         ...d,
         description: i ?? (null == p ? _.intl.string(Y.default["2zUa6I"]) : void 0),
         header: u?.name,
-        headerIconSrc: null != u ? eg.Ay.getApplicationIconURL({ id: u.id, icon: u.icon }) : void 0,
+        headerIconSrc: null != u ? eE.Ay.getApplicationIconURL({ id: u.id, icon: u.icon }) : void 0,
         target: p,
         ...s,
     });
@@ -355,7 +355,7 @@ function eP(e) {
             premiumPlanOptions: e.getPremiumPlanOptionsOrNull() ?? [],
             setPurchasePreviewError: e.setPurchasePreviewError,
         })),
-        { selectedPlanFromFluxStore: U, selectedPlanId: G } = (0, g.D)(),
+        { selectedPlanFromFluxStore: U, selectedPlanId: G } = (0, E.D)(),
         F = (function (e) {
             let { verifiedTrialId: t } = e,
                 { isEligibleForTrial: n, userTrialOffer: l } = (0, y.i)();
@@ -390,8 +390,8 @@ function eP(e) {
             fractionalPremiumInfo: eh,
             isGiftingMultiPeriodPremium: ef,
             giftSavingsPercent: eC,
-            headerBadgeConfig: eE,
-            hasPremiumSubscriptionCredit: eg,
+            headerBadgeConfig: eg,
+            hasPremiumSubscriptionCredit: eE,
             paymentSourceOptionalWarningCopy: eS,
         } = (function () {
             let {
@@ -407,7 +407,7 @@ function eP(e) {
                     isRecurringGiftCheckout: e.getIsRecurringGiftCheckout(),
                     giftSubscriptionPlanId: e.getGiftSubscriptionPlanId(),
                 })),
-                { selectedPlanFromFluxStore: a, selectedPlanId: s } = (0, g.D)(),
+                { selectedPlanFromFluxStore: a, selectedPlanId: s } = (0, E.D)(),
                 { isLoaded: o, hasFetchFailed: u } = (0, $.r)(l);
             if (l && u)
                 throw new Q.v({
@@ -417,16 +417,16 @@ function eP(e) {
             let { giftRecipient: c } = (0, p.Pv)(),
                 { discountOffer: d, isPremiumGroupPurchase: m, currentInvoiceHasMatchingDiscountOffer: h } = (0, y.i)(),
                 C = (0, z.A)({ forceFetch: !1, excludeReverseTrial: !1, excludeReverseTrialFromCountdown: !0 }),
-                E = e && (0, et.uH)(a),
+                g = e && (0, et.uH)(a),
                 S = (0, I.L_)({ planId: a.id, isGift: !0, priceOptions: t, subscriptionPlan: a }),
                 A = i.useMemo(
                     () =>
                         n
                             ? {}
-                            : null != S && E
+                            : null != S && g
                               ? { headerBadgeText: _.intl.formatToPlainString(Y.default["Mi5BH/"], { percentOff: S }) }
                               : void 0,
-                    [n, S, E],
+                    [n, S, g],
                 ),
                 v = (0, ee.Fe)(A),
                 { hasEntitlements: P, entitlements: x } = (0, J.X)(a.id, e),
@@ -443,7 +443,7 @@ function eP(e) {
                 discountOffer: d,
                 currentInvoiceHasMatchingDiscountOffer: h,
                 fractionalPremiumInfo: C,
-                isGiftingMultiPeriodPremium: E,
+                isGiftingMultiPeriodPremium: g,
                 giftSavingsPercent: S,
                 headerBadgeConfig: v,
                 hasPremiumSubscriptionCredit: P,
@@ -459,7 +459,7 @@ function eP(e) {
                     checkoutInvoicePreview: u,
                     renewalInvoicePreview: c,
                     quantity: d,
-                    primaryInvoicesError: g,
+                    primaryInvoicesError: E,
                     giftSubscriptionPlanId: S,
                 } = (0, f.t4)((e) => ({
                     selectedSkuId: e.selectedSkuId,
@@ -476,7 +476,7 @@ function eP(e) {
                     purchaseDisabled: y,
                     newItems: A,
                     preventInvoiceFetch: v,
-                } = (0, E.TP)({ selectedPlanId: t, priceOptions: n }),
+                } = (0, g.TP)({ selectedPlanId: t, priceOptions: n }),
                 P = null != S,
                 x = i.useMemo(() => (null != S ? [{ planId: S, quantity: 1 }] : A), [S, A]),
                 _ = (0, m.bG)([h.A], () => x.every((e) => null != h.A.get(e.planId)), [x]),
@@ -484,7 +484,7 @@ function eP(e) {
                     universalInvoiceRequestParams: T,
                     checkoutInvoiceRequestParams: b,
                     renewalInvoiceRequestParams: N,
-                } = (0, E.jq)({
+                } = (0, g.jq)({
                     items: x,
                     preventFetch: v || !_,
                     priceOptions: n,
@@ -521,7 +521,7 @@ function eP(e) {
                 checkoutInvoicePreview: u,
                 renewalInvoicePreview: c,
                 purchaseDisabled: y,
-                consolidatedInvoiceError: i.useMemo(() => g ?? O, [g, O]),
+                consolidatedInvoiceError: i.useMemo(() => E ?? O, [E, O]),
             };
         })({ selectedPlanId: G, priceOptions: j, trialId: n, metadata: v });
     i.useEffect(() => {
@@ -542,7 +542,7 @@ function eP(e) {
             isTrial: H,
             hideCurrencySelect: ep,
             disabled: eI,
-            hasSubscriptionCredit: eg,
+            hasSubscriptionCredit: eE,
         }),
         eL = i.useMemo(() => {
             let e = [];
@@ -577,7 +577,7 @@ function eP(e) {
             paymentMethodContent: eM,
             promotionalNoticeContent: ek,
             tenantProvidesPromotionalNoticeContainer: !0,
-            headerBadgeConfig: eE,
+            headerBadgeConfig: eg,
         },
         eG = null == ex || ex.type === a.u$.LOADING,
         eF = i.useMemo(() => {
@@ -654,7 +654,7 @@ function eP(e) {
         );
     if (null == ex && null != R) return (0, l.jsx)(c.T_, { ...eU, legalContent: null });
     if (null == ex || ex.type === a.u$.LOADING || es)
-        return (0, l.jsx)(c.Ed, { shouldShowUnifiedHeader: !0, headerBadgeConfig: eE });
+        return (0, l.jsx)(c.Ed, { shouldShowUnifiedHeader: !0, headerBadgeConfig: eg });
     let eW = (function (e, t) {
             let {
                 shouldAllowPlanSelect: n,

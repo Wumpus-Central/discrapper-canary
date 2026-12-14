@@ -9,7 +9,7 @@ var l = n(477900),
     d = n(71804),
     p = n(883645),
     h = n(601194),
-    f = n(125423),
+    f = n(682689),
     m = n(573359),
     C = n(166532),
     y = n(819252);
@@ -47,8 +47,8 @@ n.d(
             let v = x?.options?.hideSlider ?? !1,
                 R = x?.options?.hideDefaultModalBody ?? !1,
                 T = x?.options?.sliderBodyClassName,
-                M = s === C.pn.REVIEW,
-                b = r.useCallback(
+                b = s === C.pn.REVIEW,
+                M = r.useCallback(
                     (e, t) => {
                         t === s && E(e);
                     },
@@ -71,7 +71,7 @@ n.d(
                                                 centered: !1,
                                                 onSlideReady: (e) => A(e),
                                                 width: "100%",
-                                                disableDefaultTransformStyling: M || n,
+                                                disableDefaultTransformStyling: b || n,
                                                 overflow: I ? "visible" : void 0,
                                                 children: _.filter((e) => null != e.key).map((e) =>
                                                     (0, l.jsx)(
@@ -79,8 +79,8 @@ n.d(
                                                         {
                                                             id: e.key,
                                                             children: (0, l.jsx)("form", {
-                                                                className: a()(y.OO, { [y.Wq]: M }, T),
-                                                                ref: (t) => b(t, e.key),
+                                                                className: a()(y.OO, { [y.Wq]: b }, T),
+                                                                ref: (t) => M(t, e.key),
                                                                 onSubmit: (e) => e.preventDefault(),
                                                             }),
                                                         },

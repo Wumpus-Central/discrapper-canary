@@ -3,7 +3,7 @@ n.d(t, {
     cD: () => eP,
     LR: () => eN,
     yq: () => eS,
-    U_: () => eg,
+    U_: () => eE,
     Ct: () => e_,
     RO: () => ey,
     O8: () => eI,
@@ -19,11 +19,11 @@ var l = n(477900),
     d = n(834730),
     m = n(726656),
     p = n(558620),
-    h = n(125423),
+    h = n(682689),
     f = n(602787),
     C = n(773444),
-    E = n(418200),
-    g = n(97352),
+    g = n(418200),
+    E = n(97352),
     S = n(45938),
     I = n(975571),
     y = n(927578),
@@ -97,7 +97,7 @@ function K(e) {
 }
 function Z(e) {
     let { selectedPlanId: t, planOptions: n, unitPrice: r } = e,
-        a = (0, s.yK)([g.A], () => n.map((e) => g.A.get(e))),
+        a = (0, s.yK)([E.A], () => n.map((e) => E.A.get(e))),
         {
             quantity: o,
             setQuantity: c,
@@ -119,14 +119,14 @@ function Z(e) {
                         : U.intl.formatToPlainString(U.t.erUSmA, { months: e.intervalCount }),
                 savingsPercent: (0, y.L_)({ planId: e.id, isGift: !0, priceOptions: p, subscriptionPlan: e }),
             })),
-        { presets: C, defaultCustomQuantity: E } = H(
+        { presets: C, defaultCustomQuantity: g } = H(
             f.find((e) => {
                 let { plan: n } = e;
                 return n.id === t;
             })?.plan,
         ),
         S = !C.includes(o) && V(o),
-        I = S ? o : E,
+        I = S ? o : g,
         [A, v] = i.useState(() => (C.includes(o) ? "preset" : "custom")),
         [P, x] = i.useState(() => String(I)),
         [_, T] = i.useState(I),
@@ -420,8 +420,8 @@ var ec = n(781949),
     ef = n(652215);
 n(26279);
 var eC = n(818348),
-    eE = n(305828);
-function eg(e, t) {
+    eg = n(305828);
+function eE(e, t) {
     let { isEligibleForBOGOPromotion: n, hasGiftExpirationContext: l = !1 } = t;
     return null != e && !n && !l;
 }
@@ -510,14 +510,14 @@ function ey(e) {
             setCustomGiftMessage: O,
             claimableRewards: M,
             setSelectedGiftingPromotionRewards: L,
-        } = (0, E.Pv)(),
+        } = (0, g.Pv)(),
         k = (0, p.A)(),
         w = (0, h.t4)((e) => e.getIsRecurringGiftCheckout());
     (0, R.r)(w);
     let D = (0, N.kz)(k, x && (0, S.Ik)(_), M);
     a()(void 0 !== C, "should not be undefined");
     let U = (0, b.A)(x ? null : C),
-        [G, F] = (0, s.yK)([g.A], () => [null != C ? g.A.get(C.planId) : null, null != t ? g.A.get(t) : null]),
+        [G, F] = (0, s.yK)([E.A], () => [null != C ? E.A.get(C.planId) : null, null != t ? E.A.get(t) : null]),
         B = I?.subscriptionTrial,
         H = I?.isReferralTrial === !0,
         W = (0, er.Sq)() && !H,
@@ -582,7 +582,7 @@ function eA(e) {
     return (0, l.jsxs)("div", {
         className: a,
         children: [
-            (0, l.jsx)("div", { className: eE.T }),
+            (0, l.jsx)("div", { className: eg.T }),
             (0, l.jsx)(es.Sd, {
                 label: U.intl.string(U.t.txajQG),
                 value: (0, l.jsx)(eu, {
@@ -592,7 +592,7 @@ function eA(e) {
                     intervalCount: n.intervalCount,
                     isPrepaidPaymentSource: t,
                 }),
-                className: eE.M3,
+                className: eg.M3,
             }),
         ],
     });
@@ -611,8 +611,8 @@ function ev(e) {
             isRecurringGiftEnabled: p,
             quantityPresetsSelector: f,
             showTotal: C,
-            switchPlanSelectComponent: E,
-            warningComponent: g,
+            switchPlanSelectComponent: g,
+            warningComponent: E,
         } = e,
         I = (0, h.t4)((e) => e.hasClearedDefaultGiftMessage);
     function y(e) {
@@ -629,18 +629,18 @@ function ev(e) {
         });
     }
     return null != f
-        ? (0, l.jsxs)(l.Fragment, { children: [f, g] })
+        ? (0, l.jsxs)(l.Fragment, { children: [f, E] })
         : (0, S.Ik)(t)
           ? (0, l.jsxs)("div", {
-                className: eE.mh,
+                className: eg.mh,
                 children: [
-                    (0, l.jsx)("div", { className: eE.MU, children: null != r && (0, l.jsx)(em.t, {}) }),
+                    (0, l.jsx)("div", { className: eg.MU, children: null != r && (0, l.jsx)(em.t, {}) }),
                     (0, l.jsxs)("div", {
-                        className: eE.Tc,
+                        className: eg.Tc,
                         children: [
                             p && null != t && null != i
                                 ? (0, l.jsx)(el, {
-                                      className: m ? eE.KW : eE.xp,
+                                      className: m ? eg.KW : eg.xp,
                                       giftRecipient: t,
                                       isMessageAttached: I && null != n,
                                       customGiftMessage: n,
@@ -648,12 +648,12 @@ function ev(e) {
                                   })
                                 : (0, l.jsxs)(l.Fragment, {
                                       children: [
-                                          (0, l.jsx)(eh.Z, { className: m ? eE.KW : void 0, giftRecipient: t }),
+                                          (0, l.jsx)(eh.Z, { className: m ? eg.KW : void 0, giftRecipient: t }),
                                           (function () {
                                               if ((0, S.lo)(t) === S.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD && null != i)
                                                   return (0, l.jsx)(ed.A, {
-                                                      className: eE.iX,
-                                                      innerClassName: eE.pt,
+                                                      className: eg.iX,
+                                                      innerClassName: eg.pt,
                                                       onTextChange: (e) => i(e),
                                                       pendingText: n,
                                                       currentText: n,
@@ -661,23 +661,23 @@ function ev(e) {
                                           })(),
                                       ],
                                   }),
-                            y(E),
-                            g,
+                            y(g),
+                            E,
                         ],
                     }),
                 ],
             })
           : (0, l.jsxs)("div", {
-                className: eE.Du,
+                className: eg.Du,
                 children: [
-                    (0, l.jsx)(eh.Z, { className: m ? eE.KW : void 0, giftRecipient: t }),
-                    y(E),
+                    (0, l.jsx)(eh.Z, { className: m ? eg.KW : void 0, giftRecipient: t }),
+                    y(g),
                     s &&
                         C &&
                         null != o &&
                         null != d &&
                         (0, l.jsx)(eA, { selectedPlan: o, selectedPlanPrice: d, intervalType: null, isPrepaid: a }),
-                    g,
+                    E,
                 ],
             });
 }
@@ -708,8 +708,8 @@ function ex(e) {
             currentPremiumSubscriptionForCheckout: e.isGift ? null : e.activeSubscription,
         })),
         f = (0, b.A)(p),
-        { onKeyDown: C, ...E } = s,
-        g = i.useCallback(
+        { onKeyDown: C, ...g } = s,
+        E = i.useCallback(
             (e) => {
                 var t;
                 if (!m) return void C(e);
@@ -759,9 +759,9 @@ function ex(e) {
         );
     return (0, l.jsx)("div", {
         ref: r,
-        ...E,
+        ...g,
         "aria-label": m ? U.intl.string(U.t["3E5hXj"]) : void 0,
-        onKeyDown: g,
+        onKeyDown: E,
         children: S,
     });
 }
@@ -834,7 +834,7 @@ function ej(e) {
         {
             skuId: p,
             selectedPlan: f,
-            premiumSubscription: g,
+            premiumSubscription: E,
             premiumSubscriptionPlan: S,
             isEligibleForBOGOPromotion: I,
             hasGiftExpirationContext: y,
@@ -867,7 +867,7 @@ function ej(e) {
                 hasClearedDefaultGiftMessage: e.hasClearedDefaultGiftMessage,
                 setHasClearedDefaultGiftMessage: e.setHasClearedDefaultGiftMessage,
             })),
-            { setCustomGiftMessage: l } = (0, E.Pv)();
+            { setCustomGiftMessage: l } = (0, g.Pv)();
         i.useEffect(() => {
             e && !t && (n(!0), l?.(void 0));
         }, [t, e, l, n]);
@@ -883,7 +883,7 @@ function ej(e) {
             radioGroupProps: W,
             isGift: P,
             isPrepaid: B,
-            premiumSubscription: g,
+            premiumSubscription: E,
             selectedPlan: f,
             thePriceOptions: b,
             shouldShowTrialOrDiscountLayout: F,
@@ -893,7 +893,7 @@ function ej(e) {
         });
     }
     let { showFractionalPremiumBanner: ea, fractionalPremiumInfo: es } = (0, C._V)({
-        premiumSubscription: g,
+        premiumSubscription: E,
         selectedPlanId: n,
         planGroup: r,
         isGift: P,
@@ -920,7 +920,7 @@ function ej(e) {
             warningComponent: eT({ shouldShowHRKEuroWarning: Y, selectedPlanPrice: V }),
         });
     let eo = !(N && ea && !en),
-        eu = eg(S, { isEligibleForBOGOPromotion: I, hasGiftExpirationContext: y });
+        eu = eE(S, { isEligibleForBOGOPromotion: I, hasGiftExpirationContext: y });
     return (0, l.jsxs)("div", {
         children: [
             ea &&
@@ -937,7 +937,7 @@ function ej(e) {
                 (0, l.jsx)(d.E, {
                     variant: "body-md/medium",
                     color: "interactive-text-default",
-                    className: eE.G3,
+                    className: eg.G3,
                     children: eS(S, p),
                 }),
             eo &&
@@ -946,7 +946,7 @@ function ej(e) {
                         return (0, l.jsx)(c.D, {
                             variant: "heading-sm/semibold",
                             color: "text-strong",
-                            className: eE.VZ,
+                            className: eg.VZ,
                             children: U.intl.string(U.t.a19jpU),
                         });
                     if (t)
@@ -954,10 +954,10 @@ function ej(e) {
                             children: [
                                 (0, l.jsx)(d.E, {
                                     variant: "body-sm/normal",
-                                    className: eE.Tz,
+                                    className: eg.Tz,
                                     children: e_(e, { subscriptionPeriodEnd: o, trialPeriodCopy: z }),
                                 }),
-                                (0, l.jsx)("hr", { className: eE.RA }),
+                                (0, l.jsx)("hr", { className: eg.RA }),
                             ],
                         });
                     if (i && null != Q && null != D && null != $ && n === $) {
@@ -968,7 +968,7 @@ function ej(e) {
                             children: [
                                 (0, l.jsx)(d.E, {
                                     variant: "body-sm/normal",
-                                    className: eE.Tz,
+                                    className: eg.Tz,
                                     children: e
                                         ? U.intl.format(U.t.ofweWu, {
                                               numYears: J?.discount.intervalCount ?? "",
@@ -981,7 +981,7 @@ function ej(e) {
                                               regularPrice: n,
                                           }),
                                 }),
-                                (0, l.jsx)("hr", { className: eE.RA }),
+                                (0, l.jsx)("hr", { className: eg.RA }),
                             ],
                         });
                     }

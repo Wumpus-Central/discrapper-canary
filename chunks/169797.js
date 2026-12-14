@@ -15,7 +15,7 @@ var l = n(477900),
     y = n(708791),
     _ = n(981036),
     E = n(725836),
-    g = n(125423),
+    g = n(682689),
     S = n(520149),
     I = n(56763),
     A = n(652215),
@@ -109,7 +109,7 @@ function T(e) {
     let { className: t } = e;
     return (0, l.jsx)("div", { className: a()(P.g4, t), children: (0, l.jsx)(I.I, {}) });
 }
-function M(e) {
+function b(e) {
     let { children: t, size: n = "md", maxHeight: r = "viewport", isModalContentLoading: i, ...a } = e;
     return (0, l.jsx)(E.e0, {
         children: (0, l.jsx)(o.d, {
@@ -126,9 +126,9 @@ n.d(
     {},
     {
         DJ: T,
-        Jg: M,
+        Jg: b,
         KT: function () {
-            return (0, l.jsx)(M, {
+            return (0, l.jsx)(b, {
                 transitionState: d.ip.ENTERED,
                 onClose: A.tEg,
                 size: "md",

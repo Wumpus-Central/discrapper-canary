@@ -10,10 +10,10 @@ var l = n(477900),
     m = n(550238),
     p = n(648335),
     h = n(211528),
-    f = n(125423),
+    f = n(682689),
     C = n(783327),
-    E = n(856383),
-    g = n(240248),
+    g = n(856383),
+    E = n(240248),
     S = n(166532),
     I = n(676230),
     y = n(818348),
@@ -40,12 +40,12 @@ function _(e) {
             addressElementKey: p,
             analyticsContext: f,
             paymentElementFooter: C,
-            layout: E,
+            layout: g,
         } = e,
-        g = (0, r.useElements)();
+        E = (0, r.useElements)();
     i.useEffect(() => {
-        c.current = g;
-    }, [g, c]);
+        c.current = E;
+    }, [E, c]);
     let {
             shouldShowPaymentElement: x,
             shouldShowAddressElement: _,
@@ -80,7 +80,7 @@ function _(e) {
                         paymentMethodOrder: m,
                         customPaymentMethodIdsToSourceTypes: a,
                         step: t,
-                        layout: E,
+                        layout: g,
                         analyticsContext: f,
                     }),
                     x && C,
@@ -211,7 +211,7 @@ n.d(
                             (!t ||
                                 d ||
                                 m.im.has(n.country) ||
-                                E.A.captureMessage(
+                                g.A.captureMessage(
                                     "Unexpected AddressElement validity mismatch: Stripe complete but address was computed invalid",
                                     {
                                         tags: { app_context: "billing", billing_context: "payment_element" },
@@ -223,7 +223,7 @@ n.d(
                                             emptyFields: Object.entries(c)
                                                 .filter((e) => {
                                                     let [, t] = e;
-                                                    return (0, g.uJ)(t);
+                                                    return (0, E.uJ)(t);
                                                 })
                                                 .map((e) => {
                                                     let [t] = e;

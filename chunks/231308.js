@@ -10,7 +10,7 @@ var l,
     d = n(43990),
     p = n(830382),
     h = n(71804),
-    f = n(125423),
+    f = n(682689),
     m = n(998035),
     C = n(418200),
     y = n(419212),
@@ -67,22 +67,22 @@ function T(e) {
         }),
     });
 }
-var M = n(13792);
-let b = function (e) {
+var b = n(13792);
+let M = function (e) {
     let { type: t, theme: n } = e;
     return (0, r.jsx)("div", {
-        className: M.Eq,
+        className: b.Eq,
         children: (0, r.jsx)("div", {
-            className: M.v9,
+            className: b.v9,
             children: (function (e, t) {
                 let n = (0, P.M)(t) ? "white" : "black";
                 switch (e) {
                     case x.Or.PREMIUM_UPDATED:
-                        return (0, r.jsx)(T, { color: n, className: M.gd });
+                        return (0, r.jsx)(T, { color: n, className: b.gd });
                     case x.Or.PREMIUM_ACTIVATED:
-                        return (0, r.jsx)(v, { color: n, className: M.gd });
+                        return (0, r.jsx)(v, { color: n, className: b.gd });
                     case x.Or.PREMIUM_PAYMENT_STARTED:
-                        return (0, r.jsx)(R, { color: n, className: M.gd });
+                        return (0, r.jsx)(R, { color: n, className: b.gd });
                     default:
                         return null;
                 }
@@ -90,12 +90,12 @@ let b = function (e) {
         }),
     });
 };
-var L = n(585121),
-    k = n(682901),
+var k = n(585121),
+    L = n(682901),
     N = n(88001),
     j = n(652215),
-    w = n(26279),
-    U = n(707328),
+    U = n(26279),
+    w = n(707328),
     H = n(146587),
     O = n(60498),
     F = n(896554);
@@ -103,31 +103,31 @@ function D(e) {
     let t,
         { planId: n, startingPremiumSubscriptionPlanId: l, paymentSourceType: i } = e,
         [a, o] = (0, u.yK)([_.A], () => [_.A.get(l), _.A.get(n)]);
-    if ((s()(null != a && null != o, "Missing startingPlan or newPlan"), k.LE.indexOf(l) < k.LE.indexOf(n)))
+    if ((s()(null != a && null != o, "Missing startingPlan or newPlan"), L.LE.indexOf(l) < L.LE.indexOf(n)))
         switch (n) {
-            case k.gD.PREMIUM_MONTH_TIER_1:
+            case L.gD.PREMIUM_MONTH_TIER_1:
                 ((t = H.intl.string(H.t.knvOVz)), j.NcF.has(i ?? j.hes.UNKNOWN) && (t = H.intl.format(H.t.o6hBiR, {})));
                 break;
-            case k.gD.PREMIUM_MONTH_TIER_2:
+            case L.gD.PREMIUM_MONTH_TIER_2:
                 ((t = H.intl.string(H.t.f8Dquh)), j.NcF.has(i ?? j.hes.UNKNOWN) && (t = H.intl.format(H.t.A4THYt, {})));
                 break;
-            case k.gD.PREMIUM_YEAR_TIER_1:
+            case L.gD.PREMIUM_YEAR_TIER_1:
                 ((t = H.intl.string(H.t.YZd5rw)), j.NcF.has(i ?? j.hes.UNKNOWN) && (t = H.intl.format(H.t.MHAxpE, {})));
                 break;
-            case k.gD.PREMIUM_YEAR_TIER_2:
+            case L.gD.PREMIUM_YEAR_TIER_2:
                 ((t = H.intl.formatToPlainString(H.t["M/Lknl"], { numFreeGuildSubscriptions: 2 })),
                     j.NcF.has(i ?? j.hes.UNKNOWN) && (t = H.intl.format(H.t.mULxLW, { numFreeGuildSubscriptions: 2 })));
                 break;
-            case k.gD.PREMIUM_3_MONTH_TIER_2:
-            case k.gD.PREMIUM_6_MONTH_TIER_2:
+            case L.gD.PREMIUM_3_MONTH_TIER_2:
+            case L.gD.PREMIUM_6_MONTH_TIER_2:
                 t = H.intl.string(H.t.aaCoW6);
                 break;
-            case k.gD.PREMIUM_MONTH_TIER_0:
-            case k.gD.PREMIUM_YEAR_TIER_0:
+            case L.gD.PREMIUM_MONTH_TIER_0:
+            case L.gD.PREMIUM_YEAR_TIER_0:
                 t = H.intl.string(H.t["XEoQ7+"]);
                 break;
-            case k.gD.PREMIUM_GROUP_MONTH:
-                t = H.intl.formatToPlainString(U.default.pDiwHe, {
+            case L.gD.PREMIUM_GROUP_MONTH:
+                t = H.intl.formatToPlainString(w.default.pDiwHe, {
                     premiumGroupProductName: (0, N.DP)(),
                     totalSeats: 5,
                 });
@@ -135,16 +135,16 @@ function D(e) {
             default:
                 throw new h.v({ message: `Unexpected planId: ${n}`, extraSentryInformation: { planId: n } });
         }
-    else if (a.skuId === k.pe.TIER_2 && o.skuId === k.pe.TIER_1) t = H.intl.string(H.t.PNX4NM);
+    else if (a.skuId === L.pe.TIER_2 && o.skuId === L.pe.TIER_1) t = H.intl.string(H.t.PNX4NM);
     else
         switch (o.skuId) {
-            case k.pe.TIER_0:
+            case L.pe.TIER_0:
                 t = H.intl.string(H.t["XEoQ7+"]);
                 break;
-            case k.pe.TIER_1:
+            case L.pe.TIER_1:
                 t = H.intl.string(H.t.nLI1Kr);
                 break;
-            case k.pe.TIER_2:
+            case L.pe.TIER_2:
                 t = 1 !== a.intervalCount ? H.intl.string(H.t.qSZZVA) : H.intl.string(H.t.RNjcNg);
                 break;
             default:
@@ -173,7 +173,7 @@ function G(e) {
             startingFractionalPremiumEndsAt: R,
             customCTAType: T,
         } = e,
-        M = (0, u.bG)([A.A], () => A.A.isDisplayingWowMomentConfirmation),
+        b = (0, u.bG)([A.A], () => A.A.isDisplayingWowMomentConfirmation),
         {
             isPremiumGroupPurchase: B,
             customCheckoutFlow: G,
@@ -186,15 +186,15 @@ function G(e) {
         { theme: Z } = (0, o.wR)(),
         W = (0, u.bG)([E.A], () => (null != m ? E.A.get(m.id) : null)),
         Y = (0, I.b2)(R),
-        z = G === w.uH.META_QUEST_WEB_REDIRECT_CHECKOUT;
+        z = G === U.uH.META_QUEST_WEB_REDIRECT_CHECKOUT;
     function q(e) {
         return B
-            ? H.intl.formatToPlainString(U.default.pDiwHe, { premiumGroupProductName: (0, N.DP)(), totalSeats: 5 })
-            : e.skuId === k.pe.TIER_0
+            ? H.intl.formatToPlainString(w.default.pDiwHe, { premiumGroupProductName: (0, N.DP)(), totalSeats: 5 })
+            : e.skuId === L.pe.TIER_0
               ? j.NcF.has(v ?? j.hes.UNKNOWN)
                   ? H.intl.format(H.t.o6hBiR, {})
                   : H.intl.string(H.t["AGf/ye"])
-              : e.skuId === k.pe.TIER_1
+              : e.skuId === L.pe.TIER_1
                 ? j.NcF.has(v ?? j.hes.UNKNOWN)
                     ? H.intl.format(H.t.o6hBiR, {})
                     : H.intl.string(H.t.knvOVz)
@@ -216,7 +216,7 @@ function G(e) {
             className: F.Qq,
             children: H.intl.string(O.default["t+xzd8"]),
         });
-    else if ("deeplink_to_desktop_app" === T || G === w.uH.META_QUEST_WEB_REDIRECT_CHECKOUT)
+    else if ("deeplink_to_desktop_app" === T || G === U.uH.META_QUEST_WEB_REDIRECT_CHECKOUT)
         t = (0, r.jsx)(c.E, {
             variant: "body-md/medium",
             color: "interactive-text-default",
@@ -233,7 +233,7 @@ function G(e) {
     else if (Y && !C) {
         let e = _.A.get(l);
         (s()(null != e, "Missing plan"),
-            e.skuId === k.pe.TIER_0
+            e.skuId === L.pe.TIER_0
                 ? (t = (0, r.jsxs)(c.E, {
                       variant: "body-md/medium",
                       color: "interactive-text-default",
@@ -247,7 +247,7 @@ function G(e) {
                           }),
                       ],
                   }))
-                : (e.skuId === k.pe.TIER_1 || e.skuId === k.pe.TIER_2) &&
+                : (e.skuId === L.pe.TIER_1 || e.skuId === L.pe.TIER_2) &&
                   (t = (0, r.jsxs)(c.E, {
                       variant: "body-md/medium",
                       color: "interactive-text-default",
@@ -293,7 +293,7 @@ function G(e) {
     }
     let [Q, V] = i.useState(!1),
         X = i.useCallback(() => {
-            null != h && (h(), G === w.uH.MOBILE_WEB_REDIRECT_CHECKOUT && V(!0));
+            null != h && (h(), G === U.uH.MOBILE_WEB_REDIRECT_CHECKOUT && V(!0));
         }, [h, G]);
     function $() {
         return j.NcF.has(v ?? j.hes.UNKNOWN)
@@ -304,8 +304,8 @@ function G(e) {
     }
     if (
         ((n = B
-            ? H.intl.string(U.default.clIveA)
-            : "deeplink_to_desktop_app" === T || G === w.uH.MOBILE_WEB_REDIRECT_CHECKOUT
+            ? H.intl.string(w.default.clIveA)
+            : "deeplink_to_desktop_app" === T || G === U.uH.MOBILE_WEB_REDIRECT_CHECKOUT
               ? H.intl.string(H.t.sRApon)
               : null != W
                 ? H.intl.formatToPlainString(H.t["1qGgm4"], { skuName: W.name })
@@ -314,14 +314,14 @@ function G(e) {
                   : null != P
                     ? H.intl.string(H.t.ta3cXY)
                     : H.intl.string(H.t.TkTvBz)),
-        M)
+        b)
     )
-        return (0, r.jsx)(L.A, { type: $(), text: t, buttonText: n, hideClose: y || z, onClose: X, buttonLoading: Q });
+        return (0, r.jsx)(k.A, { type: $(), text: t, buttonText: n, hideClose: y || z, onClose: X, buttonLoading: Q });
     let J = (0, S.z4)(l);
     return (0, r.jsxs)("div", {
         className: F.EL,
         children: [
-            !J && (0, r.jsx)(b, { type: $(), theme: Z }),
+            !J && (0, r.jsx)(M, { type: $(), theme: Z }),
             t,
             y || z
                 ? null

@@ -39,10 +39,10 @@ function C(e) {
         );
     return (0, s.jsx)(h.Provider, { value: d, children: u });
 }
-var E = n(660505),
-    g = n(71804),
+var g = n(660505),
+    E = n(71804),
     S = n(558620),
-    I = n(125423),
+    I = n(682689),
     y = n(834730),
     A = n(860841),
     v = n(854354),
@@ -214,10 +214,10 @@ function ee(e) {
                 {
                     purchaseDisabled: f,
                     preventInvoiceFetch: C,
-                    newItems: E,
+                    newItems: g,
                 } = (0, N.TP)({ selectedPlanId: t, priceOptions: n }),
-                { checkoutInvoiceRequestParams: g, renewalInvoiceRequestParams: S } = (0, N.jq)({
-                    items: r ?? E,
+                { checkoutInvoiceRequestParams: E, renewalInvoiceRequestParams: S } = (0, N.jq)({
+                    items: r ?? g,
                     preventFetch: C,
                     priceOptions: n,
                     trialId: l,
@@ -227,9 +227,9 @@ function ee(e) {
                 v = m.useMemo(
                     () => ({
                         type: "subscription_checkout_invoice",
-                        params: { ...g, subscriptionId: s ? y : void 0, renewal: a ?? !1 },
+                        params: { ...E, subscriptionId: s ? y : void 0, renewal: a ?? !1 },
                     }),
-                    [g, a, s, y],
+                    [E, a, s, y],
                 ),
                 P = m.useMemo(() => ({ type: "subscription_renewal_invoice", params: S }), [S]);
             return (
@@ -252,11 +252,11 @@ function ee(e) {
             previewAsSubscriptionUpdate: o,
         }),
         { immediateDelivery: C } = (0, j.U)(),
-        { discountOffer: E } = (0, M.i)(),
-        { paymentSources: g } = (0, b.j)(),
+        { discountOffer: g } = (0, M.i)(),
+        { paymentSources: E } = (0, b.j)(),
         { paymentGatewayRestrictions: S } = (0, b.Y)(),
         G = i.paymentSourceId,
-        F = (0, k.g)(g, G),
+        F = (0, k.g)(E, G),
         B = (0, D.J$)(G),
         H = null != p && "invoicePreview" in p ? p.invoicePreview : null,
         W = (0, s.jsx)(X, { planName: n.name, invoicePreview: H }),
@@ -289,7 +289,7 @@ function ee(e) {
         }),
         $ = p.invoicePreview,
         J =
-            (E?.discount != null && (0, w.Ro)($, E.discount.id)) || $.invoiceItems.some((e) => e.discounts.length > 0)
+            (g?.discount != null && (0, w.Ro)($, g.discount.id)) || $.invoiceItems.some((e) => e.discounts.length > 0)
                 ? Z
                 : (0, s.jsx)(Q, { fallback: Z, invoicePreview: $ }),
         ee = null;
@@ -319,7 +319,7 @@ function ee(e) {
                       plan: n,
                       paymentSourceType: F,
                       discriminatedInvoicePreview: p,
-                      discountOffer: E,
+                      discountOffer: g,
                       unifiedLegalType: R.I.Subscription,
                   }),
         el = c ? (0, U.$g)(0, p.invoicePreview.currency) : (0, v.kw)({ subscriptionInvoiceRecord: p.invoicePreview });
@@ -352,7 +352,7 @@ let et = {
                 p = m.useMemo(() => ({ variant: "active", text: d, dataTestId: "purchase" }), [d]),
                 h = m.useCallback(() => {
                     if (null == r)
-                        throw new g.v({
+                        throw new E.v({
                             message: "Expected plan to be selected",
                             extraSentryInformation: { selectedPlanId: a, selectedSkuId: o },
                         });
@@ -371,7 +371,7 @@ let et = {
                     }),
                     [C, p, t, i, c],
                 );
-            return (0, s.jsx)(E.Y, { ...e, renderStepBody: h, tenantCheckoutFooterProps: y });
+            return (0, s.jsx)(g.Y, { ...e, renderStepBody: h, tenantCheckoutFooterProps: y });
         },
     },
     TENANT_PROVIDER_CONFIGS: {
@@ -422,8 +422,8 @@ var en = n(444927),
     eh = n(71393),
     ef = n(178368),
     eC = n(166403),
-    eE = n(473145),
-    eg = n(636441),
+    eg = n(473145),
+    eE = n(636441),
     eS = n(88671),
     eI = n(750922),
     ey = n(430993),
@@ -451,10 +451,10 @@ function eM(e) {
         } = e,
         [p, h] = m.useState(!0),
         f = (0, en.A)(() => Date.now()),
-        C = (0, en.A)(() => (0, eE.D$)(ef.A.boostSlots).length),
+        C = (0, en.A)(() => (0, eg.D$)(ef.A.boostSlots).length),
         {
-            activeSubscription: E,
-            setQuantity: g,
+            activeSubscription: g,
+            setQuantity: E,
             selectedSkuId: S,
         } = (0, I.t4)((e) => ({
             activeSubscription: e.activeSubscription,
@@ -462,11 +462,11 @@ function eM(e) {
             selectedSkuId: e.selectedSkuId,
         }));
     m.useEffect(() => {
-        null != S && g(t);
+        null != S && E(t);
     }, [S]);
     let y = (0, G.bG)([eC.A], () => eC.A.hasFetchedSubscriptions()),
         A = (0, G.bG)([eN.A], () => eN.A.defaultPaymentSourceId),
-        v = null != E ? E.paymentSourceId : null,
+        v = null != g ? g.paymentSourceId : null,
         P = (0, eb.p)(null != v ? v : y ? A : null),
         x = m.useMemo(
             () => ({
@@ -630,18 +630,18 @@ function e7(e) {
         } = e,
         { theme: p } = (0, eQ.wR)(),
         [h, f] = m.useState(eJ.V1.Scenes.ENTRY),
-        [C, E] = m.useState(!1),
-        g = l?.name ?? c;
+        [C, g] = m.useState(!1),
+        E = l?.name ?? c;
     return (
         (t = r
-            ? null == g
+            ? null == E
                 ? V.intl.format(V.t.P52e1r, {})
-                : V.intl.format(V.t["4UnIk9"], { guildName: g })
+                : V.intl.format(V.t["4UnIk9"], { guildName: E })
             : u
               ? V.intl.format(V.t.gFaKd1, { helpCenterLink: e0.A.getArticleURL(eF.MVz.FRACTIONAL_PREMIUM_ABOUT) })
-              : null == g
+              : null == E
                 ? V.intl.format(V.t.SZ5ohR, { guildSubscriptionQuantity: i })
-                : V.intl.format(V.t.GxK3Mv, { guildName: g, guildSubscriptionQuantity: i })),
+                : V.intl.format(V.t.GxK3Mv, { guildName: E, guildSubscriptionQuantity: i })),
         (0, s.jsxs)("div", {
             className: e3.RP,
             children: [
@@ -657,7 +657,7 @@ function e7(e) {
                                       case eJ.V1.Scenes.IDLE:
                                           return f(eJ.V1.Scenes.SUCCESS);
                                       case eJ.V1.Scenes.SUCCESS:
-                                          return (E(!0), f(eJ.V1.Scenes.IDLE));
+                                          return (g(!0), f(eJ.V1.Scenes.IDLE));
                                   }
                           },
                           pauseWhileUnfocused: !1,
@@ -720,8 +720,8 @@ function e6(e) {
         h = (0, G.bG)([ew.A], () => (null != r ? (0, eD.c9)(r.planId) : null)),
         { paymentSources: f } = l,
         C = (0, k.g)(f, u),
-        E = null != m ? m.name : null != d ? d.name : void 0,
-        g = p && null != h && !eU.YV.has(h.id);
+        g = null != m ? m.name : null != d ? d.name : void 0,
+        E = p && null != h && !eU.YV.has(h.id);
     return (0, s.jsx)(eV.dZ, {
         children: (0, s.jsx)(e7, {
             guild: m,
@@ -729,14 +729,14 @@ function e6(e) {
             onClose: t,
             withAnimation: !1,
             paymentSourceType: C,
-            fallbackGuildName: E,
-            didPurchaseOnFractionalPremium: g,
+            fallbackGuildName: g,
+            didPurchaseOnFractionalPremium: E,
             customCheckoutFlow: o,
         }),
     });
 }
-var e5 = n(683071),
-    e8 = n(87719),
+var e8 = n(683071),
+    e5 = n(87719),
     e9 = n(503698),
     te = n.n(e9),
     tt = n(118751),
@@ -755,8 +755,8 @@ var e5 = n(683071),
     th = n(531260),
     tf = n(666646),
     tC = n(404374),
-    tE = n(543767),
-    tg = n(881489),
+    tg = n(543767),
+    tE = n(881489),
     tS = n(620295),
     tI = n(774962),
     ty = n(477421),
@@ -1009,7 +1009,7 @@ function tJ(e) {
                 c = (0, G.bG)([ew.A], () => ew.A.getForSkuAndInterval((0, D.mH)(eU.pe.GUILD), s, u));
             eK()(null != c, "Missing guildBoostingSubscriptionPlan");
             let d = (0, D.J$)(n.paymentSourceId),
-                p = (0, tg.ds)(),
+                p = (0, tE.ds)(),
                 h = m.useMemo(() => {
                     if (null != l) {
                         let e = r[0];
@@ -1020,8 +1020,8 @@ function tJ(e) {
                 { analyticsLocations: f } = (0, tp.Ay)(),
                 {
                     setFetchCheckoutInvoicePreviewRequest: C,
-                    setFetchRenewalInvoicePreviewRequest: E,
-                    checkoutInvoicePreview: g,
+                    setFetchRenewalInvoicePreviewRequest: g,
+                    checkoutInvoicePreview: E,
                     renewalInvoicePreview: S,
                 } = (0, I.t4)((e) => ({
                     setFetchCheckoutInvoicePreviewRequest: e.setFetchCheckoutInvoicePreviewRequest,
@@ -1056,14 +1056,14 @@ function tJ(e) {
                 }, [y, h, n.paymentSourceId, f]);
             return (
                 m.useEffect(() => {
-                    (C(A), E(v));
-                }, [C, E, A, v]),
+                    (C(A), g(v));
+                }, [C, g, A, v]),
                 {
                     guild: a ?? null,
                     guildBoostingSubscriptionPlan: c,
                     isPrepaid: d,
                     isReverseTrial: p,
-                    checkoutInvoicePreview: g,
+                    checkoutInvoicePreview: E,
                     renewalInvoicePreview: S,
                     isSubscriptionUpdate: null != l,
                 }
@@ -1078,8 +1078,8 @@ function tJ(e) {
         {
             isSubscriptionUpdate: f,
             guild: C,
-            isPrepaid: E,
-            isReverseTrial: g,
+            isPrepaid: g,
+            isReverseTrial: E,
             checkoutInvoicePreview: S,
             renewalInvoicePreview: y,
         } = h,
@@ -1146,12 +1146,12 @@ function tJ(e) {
             let h = m((e) => e.amount < 0),
                 f = null != h ? p.quantity - h.quantity : p.quantity,
                 C = l.invoiceItems.filter((e) => (0, D.xq)(e.subscriptionPlanId)),
-                E = C.reduce((e, t) => e + t.amount, 0),
-                g = (0, tE.sL)(p) * f,
-                S = (0, U.$g)(g, l.currency),
+                g = C.reduce((e, t) => e + t.amount, 0),
+                E = (0, tg.sL)(p) * f,
+                S = (0, U.$g)(E, l.currency),
                 I = (0, U.CE)(S, c, d),
                 y = (0, U.$g)(l.total, l.currency) + (l.currency !== e1.Yr.USD ? "*" : ""),
-                A = l.subtotal - g - E,
+                A = l.subtotal - E - g,
                 v = p.discounts.map((e) => {
                     let t = e.amount / p.quantity;
                     return { ...e, amount: t * f };
@@ -1168,7 +1168,7 @@ function tJ(e) {
                 formattedGuildBoostRate: I,
                 formattedOriginalAmountGuildBoostRate: (0, U.CE)((0, U.$g)(_, l.currency), c, d),
                 formattedTotal: y,
-                basePlanAdjustment: E,
+                basePlanAdjustment: g,
                 basePlanInvoiceItems: C,
                 guildBoostingAdjustment: A,
                 subscriptionDiscount: P,
@@ -1217,7 +1217,7 @@ function tJ(e) {
             (function (e) {
                 let { isPrepaid: t, isReverseTrial: n, premiumSubscription: l } = e;
                 return !t && n && null != l ? { type: "reverseTrial", text: tq(l.currentPeriodEnd) } : null;
-            })({ isPrepaid: E, isReverseTrial: g, premiumSubscription: i }),
+            })({ isPrepaid: g, isReverseTrial: E, premiumSubscription: i }),
         ),
         O = (0, s.jsx)(tV.f7, { ...R });
     return (0, s.jsx)(T.T_, {
@@ -1448,8 +1448,8 @@ function t6(e) {
                 h = l.interval,
                 f = l.intervalCount,
                 C = (0, G.bG)([ew.A], () => ew.A.getForSkuAndInterval((0, D.mH)(eU.pe.GUILD), h, f)),
-                E = (0, G.bG)([H.default], () => H.default.getCurrentUser()),
-                g = (0, th.A)({ forceFetch: !1 });
+                g = (0, G.bG)([H.default], () => H.default.getCurrentUser()),
+                E = (0, th.A)({ forceFetch: !1 });
             eK()(null != C, "Missing guildBoostingSubscriptionPlan");
             let S = [{ planId: C.id, quantity: 1 }],
                 I = a?.items.find(
@@ -1461,7 +1461,7 @@ function t6(e) {
                 ),
                 v = null == p || !eU.uJ.has(p) || null == A,
                 { analyticsLocations: P } = (0, tp.Ay)(),
-                [x, _] = (0, tE.YV)({
+                [x, _] = (0, tg.YV)({
                     subscriptionId: a?.id,
                     items: S,
                     renewal: !0,
@@ -1478,7 +1478,7 @@ function t6(e) {
             }, [T, r]);
             let b = tS.R.useConfig({ location: "guild_boost_checkout_nitro_banner" }),
                 N = (0, tA.V)()?.subscriptionTrial?.skuId === eU.pe.TIER_2,
-                j = D.Ay.hasBoostDiscount(E),
+                j = D.Ay.hasBoostDiscount(g),
                 R = j && null != a && D.Ay.isPremiumAtLeast(D.Ay.getPremiumType(a.planId), eU.PremiumTypes.TIER_1),
                 O = x?.findInvoiceItemByPlanId(C.id),
                 M =
@@ -1486,7 +1486,7 @@ function t6(e) {
                         ? { amount: O.amount, tax: 0, taxInclusive: !0, currency: x.currency }
                         : D.Ay.getPrice(C.id, j, !1, d),
                 L = i * M.amount,
-                k = (0, tg.ds)() && j && null != a,
+                k = (0, tE.ds)() && j && null != a,
                 w = (function (e) {
                     let t,
                         {
@@ -1506,7 +1506,7 @@ function t6(e) {
                     );
                 })({
                     existingAvailableSlotsCount: c.length,
-                    fractionalPremiumState: g.fractionalState,
+                    fractionalPremiumState: E.fractionalState,
                     isReverseTrial: k,
                     hasDiscountUpsell: R,
                     withTrialOfferCopyVariant: N,
@@ -1519,7 +1519,7 @@ function t6(e) {
                       discountPercentage: (0, tt.l9)(t_.default.locale, 0.3),
                       freeSubscriptionCount: 2,
                   }));
-            let F = c.filter((e) => (0, eE.I5)(e)).length,
+            let F = c.filter((e) => (0, eg.I5)(e)).length,
                 B = (0, D.J$)(d.paymentSourceId),
                 { ipCountryCode: W } = (0, ty.A)(),
                 Y = "HR" === W && M.currency === e1.Yr.EUR,
@@ -1535,7 +1535,7 @@ function t6(e) {
                 Z = w.showExistingSlotNotice
                     ? (0, s.jsx)(t7, { existingAvailableSlots: c, canceledCount: F, premiumSubscription: a })
                     : null,
-                q = w.showFractionalPremiumBanner ? (0, s.jsx)(tv.vi, { fractionalPremiumInfo: g }) : null,
+                q = w.showFractionalPremiumBanner ? (0, s.jsx)(tv.vi, { fractionalPremiumInfo: E }) : null,
                 z = B
                     ? ((function (e) {
                           let { intervalType: t, intervalCount: n = 1 } = e;
@@ -1622,8 +1622,8 @@ function t6(e) {
         refreshNextStepLabel: d,
     });
 }
-let t5 = eU.gD.NONE_MONTH,
-    t8 = [eU.pe.GUILD];
+let t8 = eU.gD.NONE_MONTH,
+    t5 = [eU.pe.GUILD];
 function t9(e) {
     let { handleClose: t, handleStepChange: n } = e,
         {
@@ -1647,17 +1647,17 @@ function t9(e) {
             setQuantity: e.setQuantity,
         })),
         { displayCurrency: C } = (0, eP.Jn)(),
-        E = null != d || Object.keys(u.paymentSources).length > 0,
-        S = (0, c.Ir)(E ? c.pn.REVIEW : c.pn.ADD_PAYMENT_STEPS),
-        y = (0, en.A)(() => (0, eE.D$)(ef.A.boostSlots)),
+        g = null != d || Object.keys(u.paymentSources).length > 0,
+        S = (0, c.Ir)(g ? c.pn.REVIEW : c.pn.ADD_PAYMENT_STEPS),
+        y = (0, en.A)(() => (0, eg.D$)(ef.A.boostSlots)),
         A = (0, G.bG)([em.A], () => (null != l ? em.A.getGuild(l) : void 0), [l]),
         v = null != l ? eh.A.getGuild(l) : null,
         P = null == A && null == v,
         x = null != p && p.isPurchasedExternally,
         _ = Object.keys(u.paymentSources).length > 0,
         T = (0, G.bG)([ew.A], () => (null != p ? (0, eD.c9)(p.planId) : null)),
-        b = (0, G.bG)([ew.A], () => (null == T ? ew.A.get(t5) : T));
-    if (null == l) throw new g.v({ message: "Missing guildId" });
+        b = (0, G.bG)([ew.A], () => (null == T ? ew.A.get(t8) : T));
+    if (null == l) throw new E.v({ message: "Missing guildId" });
     eK()(null != b, "Missing nextPremiumSubscriptionPlan");
     let N = (0, s.jsx)(t6, {
         premiumSubscriptionPlan: b,
@@ -1671,7 +1671,7 @@ function t9(e) {
                 window.location.href = "discord://app/settings/nitro";
                 return;
             }
-            (t(), null != i && i(), (0, e8.e)());
+            (t(), null != i && i(), (0, e5.e)());
         },
         priceOptions:
             null != m ? { paymentSourceId: m, currency: null != C ? C : void 0 } : { currency: null != C ? C : void 0 },
@@ -1682,7 +1682,7 @@ function t9(e) {
             ? (N = (0, s.jsxs)("div", {
                   className: eB.xK,
                   children: [
-                      (0, s.jsx)(e5.w, {
+                      (0, s.jsx)(e8.w, {
                           type: "critical",
                           message: p.isACOM
                               ? V.intl.string(V.t.nv1IqK)
@@ -1699,7 +1699,7 @@ function t9(e) {
                   children: [
                       (0, s.jsx)("div", {
                           className: eB.MR,
-                          children: (0, s.jsx)(e5.w, {
+                          children: (0, s.jsx)(e8.w, {
                               type: "critical",
                               message: V.intl.string(V.t.eAn6z2),
                               role: "alert",
@@ -1781,8 +1781,8 @@ var nm = n(832608),
     nh = n(500060),
     nf = n(20742),
     nC = n(988747),
-    nE = n(387103);
-function ng(e) {
+    ng = n(387103);
+function nE(e) {
     let { shouldUpsellFromNoneTier: t } = e,
         n = (0, G.bG)([t_.default], () => t_.default.locale),
         l = [
@@ -1846,12 +1846,12 @@ function nS(e) {
     return (0, s.jsxs)(s.Fragment, {
         children: [
             (0, s.jsx)(nf.V6, {
-                graphic: { type: "image", src: nE.A, aspectRatio: "6/4" },
+                graphic: { type: "image", src: ng.A, aspectRatio: "6/4" },
                 gradientColor: "nitro-pink",
                 badge: n ? { type: "free_trial", variant: "expressive" } : void 0,
                 subtitle: t,
             }),
-            (0, s.jsx)(ey.c, { children: (0, s.jsx)(ng, { shouldUpsellFromNoneTier: i }) }),
+            (0, s.jsx)(ey.c, { children: (0, s.jsx)(nE, { shouldUpsellFromNoneTier: i }) }),
             (0, s.jsx)(eZ.j, {
                 children: (0, s.jsxs)(eq.B, {
                     direction: "horizontal",
@@ -1947,12 +1947,12 @@ function nA(e) {
         { analyticsLocations: p, sourceAnalyticsLocations: h } = (0, tp.Ay)(o.A.GUILD_BOOSTING_PREMIUM_UPSELL),
         f = null == t || null == t.premiumSubscriptionType,
         C = D.Ay.getPrice(eU.gD.PREMIUM_MONTH_TIER_2, !1, !1, c),
-        E = (0, U.$g)(C.amount, C.currency),
-        g = (0, tA.V)(),
+        g = (0, U.$g)(C.amount, C.currency),
+        E = (0, tA.V)(),
         S = (0, no.O)(),
         I = (0, G.bG)([H.default], () => H.default.getCurrentUser()?.premiumType),
-        A = g?.trialId,
-        v = g?.subscriptionTrial?.skuId === eU.pe.TIER_2;
+        A = E?.trialId,
+        v = E?.subscriptionTrial?.skuId === eU.pe.TIER_2;
     function P(e) {
         (n(),
             (0, ni.A)({
@@ -1975,16 +1975,16 @@ function nA(e) {
         }, [h]),
         d)
     ) {
-        let e = v ? g?.subscriptionTrial : null;
+        let e = v ? E?.subscriptionTrial : null;
         return (0, s.jsx)(nS, {
-            intro: null != e ? V.intl.string(V.t.AoSzEr) : V.intl.format(V.t["7vePZb"], { monthlyPrice: E }),
+            intro: null != e ? V.intl.string(V.t.AoSzEr) : V.intl.format(V.t["7vePZb"], { monthlyPrice: g }),
             hasTrial: null != e,
             shouldUpsellFromNoneTier: f,
             primaryCTA:
                 null != e
                     ? V.intl.string(V.t["Gd/XHF"])
                     : (0, nm.A)({
-                          trialOffer: g,
+                          trialOffer: E,
                           discountOffer: S,
                           subscriptionTier: eU.pe.TIER_2,
                           currentPremiumType: I,
@@ -2005,7 +2005,7 @@ function nA(e) {
                         variant: "body-md/medium",
                         color: "interactive-text-default",
                         children:
-                            null != A ? V.intl.string(V.t.AoSzEr) : V.intl.format(V.t["7vePZb"], { monthlyPrice: E }),
+                            null != A ? V.intl.string(V.t.AoSzEr) : V.intl.format(V.t["7vePZb"], { monthlyPrice: g }),
                     }),
                     (0, s.jsx)(ny, { shouldUpsellFromNoneTier: f }),
                 ],
@@ -2053,13 +2053,13 @@ function nv(e) {
         })),
         { displayCurrency: p } = (0, eP.Jn)(),
         h = (0, G.bG)([ew.A], () => (null != d ? (0, eD.c9)(d.planId) : null)),
-        f = (0, G.bG)([ew.A], () => (null == h ? ew.A.get(t5) : h));
+        f = (0, G.bG)([ew.A], () => (null == h ? ew.A.get(t8) : h));
     (eK()(null != f, "Missing nextPremiumSubscriptionPlan"), eK()(null != p && "" !== p, "Currency not defined"));
     let { paymentSources: C } = l,
-        E = null != d ? d.paymentSourceId : null,
-        g = Object.keys(C).length > 0,
+        g = null != d ? d.paymentSourceId : null,
+        E = Object.keys(C).length > 0,
         S = m.useCallback(() => n(c.pn.PLAN_SELECT), [n]),
-        y = m.useCallback(() => n(null != E || g ? c.pn.REVIEW : c.pn.ADD_PAYMENT_STEPS), [n, E, g]);
+        y = m.useCallback(() => n(null != g || E ? c.pn.REVIEW : c.pn.ADD_PAYMENT_STEPS), [n, g, E]);
     return (0, s.jsx)(nA, {
         premiumSubscriptionPlan: f,
         analyticsLocation: i,
@@ -2076,7 +2076,7 @@ var nP = n(669815),
     n_ = n(559201);
 async function nT(e, t) {
     await (0, n_.CD)();
-    let n = (0, eE.D$)(ef.A.boostSlots);
+    let n = (0, eg.D$)(ef.A.boostSlots);
     return (0, n_.VA)(
         e,
         n.map((e) => e.id),
@@ -2141,11 +2141,11 @@ let nN = [
                         setPaymentSourceId: e.setPaymentSourceId,
                     })),
                     { displayCurrency: h } = (0, eP.Jn)();
-                if (null == r) throw new g.v({ message: "Missing guildId" });
+                if (null == r) throw new E.v({ message: "Missing guildId" });
                 eK()(null != h && "" !== h, "Currency not defined");
                 let { paymentSources: f } = a,
-                    { newAdditionalPlans: C, currentPremiumSubscriptionPlan: E } = eG(),
-                    S = (0, G.bG)([ew.A], () => (null == E ? ew.A.get(t5) : E));
+                    { newAdditionalPlans: C, currentPremiumSubscriptionPlan: g } = eG(),
+                    S = (0, G.bG)([ew.A], () => (null == g ? ew.A.get(t8) : g));
                 eK()(null != S, "Missing nextPremiumSubscriptionPlan");
                 let y = null != d ? { paymentSourceId: d, currency: h } : { currency: h },
                     A = (function (e) {
@@ -2162,7 +2162,7 @@ let nN = [
                                 onSubscribeComplete: h,
                             } = eR(),
                             { displayCurrency: f } = (0, eP.Jn)(),
-                            { paymentSources: C, setIsSubmittingCurrentStep: E, isSubmittingCurrentStep: g } = r,
+                            { paymentSources: C, setIsSubmittingCurrentStep: g, isSubmittingCurrentStep: E } = r,
                             {
                                 activeSubscription: S,
                                 paymentSourceId: y,
@@ -2213,7 +2213,7 @@ let nN = [
                             U = null != y ? { paymentSourceId: y, currency: f ?? void 0 } : { currency: f ?? void 0 };
                         return {
                             text: V.intl.string(V.t.eUEeCt),
-                            loading: g,
+                            loading: E,
                             disabled: O || null == y,
                             onClick: async function () {
                                 eK()(null != T, "Missing newAdditionalPlans");
@@ -2222,7 +2222,7 @@ let nN = [
                                 let r = !1;
                                 try {
                                     (v(ep.h.PURCHASING),
-                                        E(!0),
+                                        g(!0),
                                         eK()(null != y, "Missing paymentSourceId"),
                                         eK()(null != x, "Missing invoicePreview"));
                                     let s = { amount: x.total, currency: x.currency },
@@ -2287,7 +2287,7 @@ let nN = [
                                             duration_ms: Date.now() - u,
                                         }));
                                 } finally {
-                                    r || E(!1);
+                                    r || g(!1);
                                 }
                             },
                             variant: "active",
@@ -2338,7 +2338,7 @@ let nN = [
                         ...m
                     } = e,
                     p = (0, G.bG)([eC.A], () => eC.A.getPremiumTypeSubscription()),
-                    h = (0, en.A)(() => n - (0, eE.D$)(ef.A.boostSlots).length);
+                    h = (0, en.A)(() => n - (0, eg.D$)(ef.A.boostSlots).length);
                 return (
                     (0, el.Ay)(() => {
                         null != em.A.getGuild(t) || em.A.isGuildFetching(t) || (0, ed.y)(t);
@@ -2346,7 +2346,7 @@ let nN = [
                     (0, s.jsx)(er.M, {
                         ...m,
                         activeSubscription: p,
-                        skuIDs: t8,
+                        skuIDs: t5,
                         children: (0, s.jsxs)(eM, {
                             initialNumGuildBoostsToPurchase: h,
                             disablePremiumUpsell: i,
@@ -2380,7 +2380,7 @@ let nN = [
                           transitionState: t.transitionState,
                           onClose: () => (t.onClose(a === ep.h.COMPLETED), Promise.resolve()),
                           children: (e, n) =>
-                              (0, s.jsx)(eg.A, {
+                              (0, s.jsx)(eE.A, {
                                   transitionState: t.transitionState,
                                   guild: eh.A.getGuild(l),
                                   guildBoostQuantity: o + i,
@@ -2518,8 +2518,8 @@ function n3(e) {
 var n4 = n(164636),
     n7 = n(775602),
     n6 = n(31823),
-    n5 = n(427675),
-    n8 = n(590180),
+    n8 = n(427675),
+    n5 = n(590180),
     n9 = n(959281),
     le = n(524246),
     lt = n(14368),
@@ -2549,9 +2549,9 @@ function lr(e) {
         })),
         { paymentError: h } = (0, es.o)(),
         { application: f } = (0, n6.V)(),
-        C = (0, n5.gU)(),
-        E = (0, n4.bG)([n8.A], () => n8.A.getProduct(u)),
-        g = m.useRef(!1);
+        C = (0, n8.gU)(),
+        g = (0, n4.bG)([n5.A], () => n5.A.getProduct(u)),
+        E = m.useRef(!1);
     (eK()(null != u, "Expected selectedSkuId"), eK()(null != f, "Expected application"));
     let S = C[u];
     eK()(null != S, "Expected sku");
@@ -2562,12 +2562,12 @@ function lr(e) {
                 ? V.intl.formatToPlainString(V.t.VuV3Td, { discountOfferAmount: p[0].discount.amount })
                 : void 0);
     return (m.useEffect(() => {
-        null == E ||
+        null == g ||
             y ||
-            g.current ||
-            ((g.current = !0),
+            E.current ||
+            ((E.current = !0),
             (0, ln.A)({
-                product: E,
+                product: g,
                 overrideTitle: A,
                 overrideDescription: i,
                 overrideGradientColor: r,
@@ -2577,7 +2577,7 @@ function lr(e) {
                 completesCollectAndClaimPromotion: a,
                 orbsBack: o,
             }));
-    }, [E, n, t, y, A, i, r, a, o]),
+    }, [g, n, t, y, A, i, r, a, o]),
     y)
         ? (0, s.jsx)(eV.dZ, { children: (0, s.jsx)(li.A, {}) })
         : null;
@@ -2599,7 +2599,7 @@ function la(e) {
             selectedSkuId: e.selectedSkuId,
             orbsBack: e.checkoutInvoicePreview?.orbsReward ?? null,
         })),
-        f = (0, n4.bG)([n8.A], () => n8.A.getProduct(p)),
+        f = (0, n4.bG)([n5.A], () => n5.A.getProduct(p)),
         { confettiColors: C } = (0, n9.A)(f?.styles);
     return (
         m.useEffect(() => {
@@ -2646,8 +2646,8 @@ var ls = n(70283),
     lh = n(778712),
     lf = n(641318),
     lC = n(527212),
-    lE = n(917445),
-    lg = n(674658),
+    lg = n(917445),
+    lE = n(674658),
     lS = n(898461),
     lI = n(203632),
     ly = n(892118),
@@ -2670,12 +2670,12 @@ function l_(e) {
         p = (0, lC.Ay)(o?.id),
         h = m.useRef(null),
         [f, C] = m.useState(!1),
-        { product: E } = (0, lg.q)(t, !0),
-        g = m.useMemo(() => (0, lc.fT)(E, d), [E, d]);
-    if (null == E || 0 === E.items.length) return null;
-    let [S] = E.items,
-        I = (0, lA.VG)(E),
-        A = null != o && o.id !== c?.id && E.type !== ld.R.BUNDLE && S.type !== ld.R.NAMEPLATE && !a;
+        { product: g } = (0, lE.q)(t, !0),
+        E = m.useMemo(() => (0, lc.fT)(g, d), [g, d]);
+    if (null == g || 0 === g.items.length) return null;
+    let [S] = g.items,
+        I = (0, lA.VG)(g),
+        A = null != o && o.id !== c?.id && g.type !== ld.R.BUNDLE && S.type !== ld.R.NAMEPLATE && !a;
     return (0, s.jsxs)("div", {
         className: i,
         children: [
@@ -2692,7 +2692,7 @@ function l_(e) {
                                 align: "center",
                                 shouldShow: f,
                                 onRequestClose: () => C(!1),
-                                preload: () => (0, lE.A)(o.id, o.getAvatarURL(null, 80)),
+                                preload: () => (0, lg.A)(o.id, o.getAvatarURL(null, 80)),
                                 renderPopout: (e) =>
                                     (0, s.jsx)(lf.A, {
                                         ...e,
@@ -2735,7 +2735,7 @@ function l_(e) {
                     (0, s.jsxs)("div", {
                         className: lx.Ug,
                         children: [
-                            (0, s.jsx)(lv.O, { product: E }),
+                            (0, s.jsx)(lv.O, { product: g }),
                             (0, s.jsxs)("div", {
                                 className: lx.JZ,
                                 children: [
@@ -2744,7 +2744,7 @@ function l_(e) {
                                         variant: "heading-xs/medium",
                                         color: "text-default",
                                         children:
-                                            E?.type === ld.R.BUNDLE
+                                            g?.type === ld.R.BUNDLE
                                                 ? null
                                                 : S.type === ld.R.AVATAR_DECORATION
                                                   ? V.intl.string(V.t["7v0T9P"])
@@ -2761,7 +2761,7 @@ function l_(e) {
                             (0, s.jsx)(lP.x, {
                                 priceAmount: n,
                                 priceCurrency: l,
-                                discount: g,
+                                discount: E,
                                 variant: "body-md/semibold",
                             }),
                         ],
@@ -2979,10 +2979,10 @@ let lJ = {
                             selectedSkuId: e.selectedSkuId,
                             checkoutInvoicePreview: e.checkoutInvoicePreview,
                         })),
-                        f = (0, n5.gU)(),
+                        f = (0, n8.gU)(),
                         C = (0, G.bG)([H.default], () => H.default.getCurrentUser()),
-                        E = lF(),
-                        { analyticsLocations: g } = (0, tp.Ay)(o.A.COLLECTIBLES_GIFT_CUSTOMIZATION_MODAL),
+                        g = lF(),
+                        { analyticsLocations: E } = (0, tp.Ay)(o.A.COLLECTIBLES_GIFT_CUSTOMIZATION_MODAL),
                         { nextTier: S, giftsToNextTier: y } = (0, G.cf)([lo.Ay], () => ({
                             nextTier: lo.Ay.getNextTier(ls.$.GIFTING),
                             giftsToNextTier: lo.Ay.getRemainingToNextTier(ls.$.GIFTING),
@@ -3046,7 +3046,7 @@ let lJ = {
                                           children: [
                                               (0, s.jsx)(lU, {
                                                   selectedSkuId: p,
-                                                  recipients: E,
+                                                  recipients: g,
                                                   className: lZ.uh,
                                                   validateSelectedGift: v,
                                               }),
@@ -3068,7 +3068,7 @@ let lJ = {
                                           giftsToNextTier: y,
                                           nextTierName: S.name ?? "",
                                           nextTierIcon: (0, lB.Se)(S),
-                                          analyticsLocations: g,
+                                          analyticsLocations: E,
                                           className: lZ.qr,
                                       })
                                     : null;
@@ -3125,8 +3125,8 @@ let lJ = {
                     return null != t ? [t] : [];
                 })({ skuId: t }),
                 [h, f] = (0, m.useState)(void 0),
-                [C, E] = (0, m.useState)(void 0),
-                [g, S] = (0, m.useState)(void 0),
+                [C, g] = (0, m.useState)(void 0),
+                [E, S] = (0, m.useState)(void 0),
                 [I, y] = (0, m.useState)(!1),
                 A = (0, m.useMemo)(
                     () => ({
@@ -3137,13 +3137,13 @@ let lJ = {
                         collectedModalOverrideTitle: h,
                         setCollectedModalOverrideTitle: f,
                         collectedModalOverrideDescription: C,
-                        setCollectedModalOverrideDescription: E,
-                        collectedModalGradientColor: g,
+                        setCollectedModalOverrideDescription: g,
+                        collectedModalGradientColor: E,
                         setCollectedModalGradientColor: S,
                         completesCollectAndClaimPromotion: I,
                         setCompletesCollectAndClaimPromotion: y,
                     }),
-                    [p, u, d, r, h, C, g, I],
+                    [p, u, d, r, h, C, E, I],
                 );
             return (0, s.jsxs)(s.Fragment, {
                 children: [
@@ -3202,8 +3202,8 @@ var lX = n(809029),
     l4 = n(543862),
     l7 = n(163074),
     l6 = n(810498),
-    l5 = n(742655),
-    l8 = n(372089),
+    l8 = n(742655),
+    l5 = n(372089),
     l9 = n(647364),
     ie = n(95477),
     it = n(696208),
@@ -3220,8 +3220,8 @@ var iu = n(620301),
     ip = n(315693),
     ih = n(705440),
     iC = n(277466),
-    iE = (((l = {}).UNLOCKED = "unlocked"), (l.CURRENT = "current"), (l.LOCKED = "locked"), l);
-function ig(e, t, n) {
+    ig = (((l = {}).UNLOCKED = "unlocked"), (l.CURRENT = "current"), (l.LOCKED = "locked"), l);
+function iE(e, t, n) {
     if (null == t) return 0;
     let l = (0, lo.rL)(e),
         i = (0, lo.rL)(t);
@@ -3326,7 +3326,7 @@ function iR(e) {
                     isFirst: o,
                     isLast: u,
                 } = e,
-                c = n === iE.LOCKED;
+                c = n === ig.LOCKED;
             return (0, s.jsxs)(
                 "li",
                 {
@@ -3337,7 +3337,7 @@ function iR(e) {
                             children: [
                                 (0, s.jsx)(ij, { fill: r, isHidden: o, className: iN.SO }),
                                 (0, s.jsx)("div", {
-                                    className: te()(iN.f9, { [iN.w_]: n === iE.CURRENT, [iN.fS]: c }),
+                                    className: te()(iN.f9, { [iN.w_]: n === ig.CURRENT, [iN.fS]: c }),
                                     children:
                                         null != i &&
                                         (0, s.jsx)("img", {
@@ -3404,7 +3404,7 @@ function iO(e) {
                     i && (0, id.zd)(ls.$.GIFTING);
                 }, [i]));
             let C = s?.simple_icon_url,
-                E = m.useMemo(
+                g = m.useMemo(
                     () =>
                         o.map((e, t) => {
                             let n,
@@ -3424,15 +3424,15 @@ function iO(e) {
                                 state: n,
                                 a11yLabel: l,
                                 iconUrl: e.simple_icon_url ?? C,
-                                incomingFill: null != r ? Math.max(2 * ig(r, e, u) - 1, 0) : 0,
-                                outgoingFill: Math.min(2 * ig(e, a, u), 1),
+                                incomingFill: null != r ? Math.max(2 * iE(r, e, u) - 1, 0) : 0,
+                                outgoingFill: Math.min(2 * iE(e, a, u), 1),
                                 isFirst: null == r,
                                 isLast: null == a,
                             };
                         }),
                     [o, d, u, C],
                 );
-            return 0 === E.length
+            return 0 === g.length
                 ? null
                 : {
                       title:
@@ -3447,7 +3447,7 @@ function iO(e) {
                           null != p && null != h
                               ? V.intl.formatToPlainString(iC.default["qJsqv/"], { count: h, tierName: p.name ?? "" })
                               : null,
-                      tiers: E,
+                      tiers: g,
                       progressRing: {
                           percent: (0, lB.GZ)(u, d ?? void 0, p ?? void 0),
                           iconUrl: (d ?? p)?.simple_icon_url ?? C,
@@ -3567,10 +3567,10 @@ function iV(e) {
             (0, ik.D)(o);
             let { purchases: u } = (0, l1.Wg)(!0);
             m.useEffect(() => {
-                (0, lE.A)(n);
+                (0, lg.A)(n);
             }, [n]);
             let c = (0, iw.g)(n, void 0),
-                d = (0, G.yK)([n8.A], () => o.map((e) => n8.A.getProduct(e)).filter((e) => null != e), [o]);
+                d = (0, G.yK)([n5.A], () => o.map((e) => n5.A.getProduct(e)).filter((e) => null != e), [o]);
             return {
                 rewards: m.useMemo(
                     () =>
@@ -3625,7 +3625,7 @@ function iZ(e) {
     return (0, s.jsxs)("div", {
         className: iY.k,
         children: [
-            (0, s.jsx)(e5.w, {
+            (0, s.jsx)(e8.w, {
                 type: "critical",
                 role: "alert",
                 message: V.intl.string(V.t.qB8aya),
@@ -3677,11 +3677,11 @@ function iq(e) {
         C = m.useCallback(() => {
             (t(), h());
         }, [t, h]),
-        E = null != c,
-        g = d.length > 0 && null != f,
-        S = E && g,
+        g = null != c,
+        E = d.length > 0 && null != f,
+        S = g && E,
         y = null != c ? (0, s.jsx)(iO, { badgeProgress: c, isCollapsible: S, onSendGift: C }) : null,
-        A = g ? (0, s.jsx)(iV, { claimedRewardSkuIds: d, currentUserId: f, isCollapsible: S, onUnlock: C }) : null;
+        A = E ? (0, s.jsx)(iV, { claimedRewardSkuIds: d, currentUserId: f, isCollapsible: S, onUnlock: C }) : null;
     return (0, s.jsxs)(tp.f5, {
         value: p,
         children: [
@@ -3689,7 +3689,7 @@ function iq(e) {
             S
                 ? (0, s.jsxs)(l9.Tw, { className: iY.V, defaultExpandedKeys: iK, children: [y, A] })
                 : (0, s.jsxs)("div", { className: iY.V, children: [y, A] }),
-            E &&
+            g &&
                 !S &&
                 (0, s.jsx)(eV.UX, {
                     children: (0, s.jsx)(it.H, {
@@ -3721,7 +3721,7 @@ function i1(e) {
     let { rewardSkuIds: t, onClose: n, onRewardModalClose: l } = e,
         { analyticsLocations: i } = (0, tp.Ay)(),
         r = (0, ik.D)(t),
-        [a, ...o] = (0, G.yK)([n8.A], () => t.map((e) => n8.A.getProduct(e)).filter((e) => null != e));
+        [a, ...o] = (0, G.yK)([n5.A], () => t.map((e) => n5.A.getProduct(e)).filter((e) => null != e));
     return (0, s.jsx)(eV.UX, {
         children: (0, s.jsx)(eZ.j, {
             children: (0, s.jsx)(e$.$, {
@@ -3762,7 +3762,7 @@ function i4(e) {
             planGroup: h,
             continueSessionToInitialStep: f,
             activeSubscription: C,
-            selectedSkuId: E,
+            selectedSkuId: g,
             updatedSubscription: y,
             paymentSourceId: A,
             isPremiumGroupPurchase: v,
@@ -3799,7 +3799,7 @@ function i4(e) {
         { confirmationFooter: H } = (0, d.cG)(),
         W = (0, l6.Mq)(N),
         { enabled: V } = l7.A.useConfig({ location: "PremiumPaymentConfirmStep" }),
-        Y = V && (0, l5.MW)({ isGift: R, giftRecipient: O, selectedPlanId: N?.id }),
+        Y = V && (0, l8.MW)({ isGift: R, giftRecipient: O, selectedPlanId: N?.id }),
         { purchases: K } = (0, l1.Wg)(!1),
         Z = (0, G.bG)([iU.A], () => iU.A.getGiftPromotion()?.id),
         q = (0, G.bG)([iU.A], () => {
@@ -3810,11 +3810,11 @@ function i4(e) {
         Q = null != _ ? _.orbsReward : null,
         $ = null != Q && Q > 0,
         J = R && !Y && !$ && U.length > 0 && U.every((e) => null != K.get(e)) && W,
-        X = (0, l8.J)({ location: "PremiumPaymentConfirmStep" }),
-        ee = { selectedPlan: N, selectedSkuId: E, step: j };
-    if (null == N) throw new g.v({ message: "Expected plan to be selected", extraSentryInformation: ee });
-    if (null == E) throw new g.v({ message: "Expected selectedSkuId", extraSentryInformation: ee });
-    if (null == j) throw new g.v({ message: "Step should be set", extraSentryInformation: ee });
+        X = (0, l5.J)({ location: "PremiumPaymentConfirmStep" }),
+        ee = { selectedPlan: N, selectedSkuId: g, step: j };
+    if (null == N) throw new E.v({ message: "Expected plan to be selected", extraSentryInformation: ee });
+    if (null == g) throw new E.v({ message: "Expected selectedSkuId", extraSentryInformation: ee });
+    if (null == j) throw new E.v({ message: "Step should be set", extraSentryInformation: ee });
     let et = m.useCallback(() => {
         (l(), a?.());
     }, [l, a]);
@@ -3870,7 +3870,7 @@ function i4(e) {
             else
                 null != Q && Q > 0
                     ? (0, iz.$)({ orbsAmount: Q, openGiftingBadgePostPurchaseModal: R && B ? F : void 0 })
-                    : iX(R, E) && (en?.id === iQ.Ym || en?.name?.includes(iQ.YX)) && (0, iQ.tu)();
+                    : iX(R, g) && (en?.id === iQ.Ym || en?.name?.includes(iQ.YX)) && (0, iQ.tu)();
         }
         return (
             i2._.subscribe(eF.jej.WOW_MOMENT_CONFIRMATION_MODAL_CLOSED, e),
@@ -3878,7 +3878,7 @@ function i4(e) {
                 i2._.unsubscribe(eF.jej.WOW_MOMENT_CONFIRMATION_MODAL_CLOSED, e);
             }
         );
-    }, [v, y, Q, en, R, E, C, F, B]),
+    }, [v, y, Q, en, R, g, C, F, B]),
         m.useEffect(() => {
             !R || null == O || null == M || L || w || (0, ia.Ik)(O) || D({ onSubscriptionConfirmation: a });
         }, [D, R, O, M, L, w, a]),
@@ -3920,7 +3920,7 @@ function i4(e) {
     });
 }
 let [i7, i6] = (0, p.A)(),
-    i5 = {
+    i8 = {
         CHECKOUT_FLOW: u.C.GUILD_ROLE_CHECKOUT,
         CHECKOUT_STEPS: { [c.pn.REVIEW]: lX.E },
         TENANT_PROVIDER_CONFIGS: {
@@ -3944,7 +3944,7 @@ let [i7, i6] = (0, p.A)(),
             options: { modalSizeGetter: () => "md" },
         },
     };
-var i8 = n(158032),
+var i5 = n(158032),
     i9 = n(73825),
     re = n(45787),
     rt = n(51501),
@@ -3963,8 +3963,8 @@ var i8 = n(158032),
     rh = n(837015),
     rf = n(929283),
     rC = n(761365),
-    rE = n(47840);
-function rg(e) {
+    rg = n(47840);
+function rE(e) {
     let { responsive: t } = e;
     return !0 !== t;
 }
@@ -3987,68 +3987,68 @@ function rS(e) {
         h = m.useMemo(() => ({ current: c }), [c]),
         { isHoveringOrFocusing: f } = (0, rd.A)(h),
         C = !r && !u && f,
-        { product: E } = (0, lg.q)(l);
-    if (null == E) return null;
-    let g = E.items[0];
-    return null == g
+        { product: g } = (0, lE.q)(l);
+    if (null == g) return null;
+    let E = g.items[0];
+    return null == E
         ? null
-        : ((0, lS.T)(g)
+        : ((0, lS.T)(E)
               ? ((n = ld.R.AVATAR_DECORATION),
-                (t = (0, s.jsx)(rf.i, { item: g, user: i, isHighlighted: C, avatarSize: lh._3.SIZE_96 })))
-              : (0, rh.F)(g)
+                (t = (0, s.jsx)(rf.i, { item: E, user: i, isHighlighted: C, avatarSize: lh._3.SIZE_96 })))
+              : (0, rh.F)(E)
                 ? ((n = ld.R.NAMEPLATE),
-                  (t = (0, s.jsx)(rC.A, { nameplate: g, user: i, isHighlighted: C, size: "small" })))
-                : (0, lI.C3)(g)
+                  (t = (0, s.jsx)(rC.A, { nameplate: E, user: i, isHighlighted: C, size: "small" })))
+                : (0, lI.C3)(E)
                   ? ((n = ld.R.PROFILE_EFFECT),
                     (t = (0, s.jsx)(rm.A, {
-                        skuId: g.skuId,
+                        skuId: E.skuId,
                         isHighlighted: C,
                         removeSetHeight: !0,
                         hideBackground: !0,
                     })))
-                  : (0, ly.s)(g) &&
+                  : (0, ly.s)(E) &&
                     ((n = ld.R.PROFILE_FRAME),
                     (t = (0, s.jsx)("div", {
-                        className: rE.ft,
-                        children: (0, s.jsx)(rp.A, { frame: g, filterLayer: rg }),
+                        className: rg.ft,
+                        children: (0, s.jsx)(rp.A, { frame: E, filterLayer: rE }),
                     }))),
           (0, s.jsxs)(ru.s, {
               ref: p,
-              "aria-label": E.name ?? "",
+              "aria-label": g.name ?? "",
               onClick: function () {
                   null == l || null == a || r || u || a(l);
               },
               focusProps: { within: !0, offset: -2 },
-              className: te()(rE._x, { [rE.Vp]: !r, [rE.mr]: C, [rE.md]: o }),
+              className: te()(rg._x, { [rg.Vp]: !r, [rg.mr]: C, [rg.md]: o }),
               children: [
                   (0, s.jsx)("div", {
-                      className: te()(rE.VH, {
-                          [rE._Q]: n === ld.R.AVATAR_DECORATION,
-                          [rE.M4]: n === ld.R.NAMEPLATE,
-                          [rE.xC]: n === ld.R.PROFILE_EFFECT,
-                          [rE.pI]: n === ld.R.PROFILE_FRAME,
+                      className: te()(rg.VH, {
+                          [rg._Q]: n === ld.R.AVATAR_DECORATION,
+                          [rg.M4]: n === ld.R.NAMEPLATE,
+                          [rg.xC]: n === ld.R.PROFILE_EFFECT,
+                          [rg.pI]: n === ld.R.PROFILE_FRAME,
                       }),
                       children:
                           null != t
                               ? (0, s.jsxs)(s.Fragment, {
                                     children: [
-                                        (0, s.jsx)("div", { className: te()(rE.i1, { [rE.r9]: r || u }), children: t }),
+                                        (0, s.jsx)("div", { className: te()(rg.i1, { [rg.r9]: r || u }), children: t }),
                                         r &&
                                             (0, s.jsx)(rc.CheckmarkLargeBoldIcon, {
                                                 size: "custom",
                                                 width: 48,
                                                 height: 48,
                                                 color: tn.A.colors.INTERACTIVE_TEXT_ACTIVE,
-                                                className: rE.j0,
+                                                className: rg.j0,
                                             }),
                                     ],
                                 })
                               : null,
                   }),
                   (0, s.jsxs)("div", {
-                      className: rE.tZ,
+                      className: rg.tZ,
                       children: [
-                          (0, s.jsx)(ts.D, { variant: "heading-sm/semibold", children: E.name }),
+                          (0, s.jsx)(ts.D, { variant: "heading-sm/semibold", children: g.name }),
                           (0, s.jsx)(y.E, {
                               variant: "body-sm/normal",
                               children: r ? V.intl.string(V.t["6cfuDj"]) : V.intl.string(V.t.QQsaCc),
@@ -4077,8 +4077,8 @@ function ry(e) {
         { isGift: C } = (0, nq.Pv)();
     l = l ?? h;
     let {
-            variant: E,
-            text: g,
+            variant: g,
+            text: E,
             onClick: y,
             disabled: A,
         } = (function (e) {
@@ -4115,12 +4115,12 @@ function ry(e) {
         v = m.useMemo(() => {
             let e =
                 null != n && a.includes(n)
-                    ? { variant: E, text: g, onClick: y, disabled: A }
+                    ? { variant: g, text: E, onClick: y, disabled: A }
                     : { variant: "primary", text: V.intl.string(V.t.XqMe3N), disabled: !0 };
             return p && r && null != i
                 ? [{ variant: "secondary", text: V.intl.string(V.t["13/7kX"]), onClick: i }, e]
                 : [e];
-        }, [E, g, y, A, n, a, p, r, i]);
+        }, [g, E, y, A, n, a, p, r, i]);
     return (0, s.jsx)(it.H, {
         leading: !p && r && null != i ? (0, s.jsx)(rI.A, { onClick: i }) : void 0,
         actions: v,
@@ -4144,18 +4144,18 @@ function rv(e) {
             if (null != e && 0 !== e.length) return null != t && e.includes(t) ? t : e[0];
         })(o, r[0]),
         [h, f] = m.useState(p),
-        [C, E] = m.useState(!1);
+        [C, g] = m.useState(!1);
     m.useEffect(() => {
         C || null != r[0] || null == p || (a([p]), f(p));
     }, [p, C, r, a]);
     let y = { selectedPlan: l, selectedSkuId: n, step: i };
-    if (null == l) throw new g.v({ message: "Expected plan to be selected", extraSentryInformation: y });
-    if (null == n) throw new g.v({ message: "Expected selectedSkuId", extraSentryInformation: y });
-    if (null == i) throw new g.v({ message: "Step should be set", extraSentryInformation: y });
+    if (null == l) throw new E.v({ message: "Expected plan to be selected", extraSentryInformation: y });
+    if (null == n) throw new E.v({ message: "Expected selectedSkuId", extraSentryInformation: y });
+    if (null == i) throw new E.v({ message: "Step should be set", extraSentryInformation: y });
     let A = m.useMemo(() => null != h && (o ?? []).includes(h), [h, o]),
         v = m.useMemo(() => 0 === d.length || null == h || !A, [d, h, A]);
     function P(e) {
-        (a([e]), f(e), E(!0));
+        (a([e]), f(e), g(!0));
     }
     m.useEffect(() => {
         if (0 === d.length) {
@@ -4212,11 +4212,11 @@ function rP(e) {
         null == u || (h > 0 && h === u.length ? a(u) : o.length > h && a([]));
     }, [u, h, a, o.length]);
     let f = { selectedPlan: i, selectedSkuId: n, step: r };
-    if (null == i) throw new g.v({ message: "Expected plan to be selected", extraSentryInformation: f });
-    if (null == n) throw new g.v({ message: "Expected selectedSkuId", extraSentryInformation: f });
-    if (null == r) throw new g.v({ message: "Step should be set", extraSentryInformation: f });
+    if (null == i) throw new E.v({ message: "Expected plan to be selected", extraSentryInformation: f });
+    if (null == n) throw new E.v({ message: "Expected selectedSkuId", extraSentryInformation: f });
+    if (null == r) throw new E.v({ message: "Step should be set", extraSentryInformation: f });
     let C = m.useMemo(() => h > 0 && o.length === h && o.every((e) => (u ?? []).includes(e)), [o, u, h]),
-        E = m.useMemo(() => 0 === p.length || !C, [p, C]);
+        g = m.useMemo(() => 0 === p.length || !C, [p, C]);
     function y(e) {
         1 === h ? a([e]) : o.includes(e) ? a(o.filter((t) => t !== e)) : o.length >= h || a([...o, e]);
     }
@@ -4249,7 +4249,7 @@ function rP(e) {
                 showBackButton: !0,
                 planOptions: [i.id],
                 selectedPlanId: i.id,
-                isNextDisabled: E,
+                isNextDisabled: g,
             }),
         });
     return (0, s.jsxs)(s.Fragment, {
@@ -4973,8 +4973,8 @@ function r3(e) {
             premiumPlanOptions: e.getPremiumPlanOptionsOrNull() ?? [],
         })),
         { subscriptionTier: p } = a,
-        { isEligibleForTrial: h, isEligibleForDiscount: f, discountOffer: C, userTrialOffer: E } = (0, M.i)(),
-        g = (0, rr.YJ)(C),
+        { isEligibleForTrial: h, isEligibleForDiscount: f, discountOffer: C, userTrialOffer: g } = (0, M.i)(),
+        E = (0, rr.YJ)(C),
         A = (0, S.A)(),
         v = (0, eo.s2)(),
         { isGift: P, giftRecipient: x, giftMessage: _, claimableRewards: b } = (0, nq.Pv)(),
@@ -5010,11 +5010,11 @@ function r3(e) {
         H = m.useCallback(() => {
             F ? t(c.pn.SKU_SELECT) : B && n();
         }, [F, B, t, n]),
-        W = f && null != g && r.includes(g) ? g : r[0],
+        W = f && null != E && r.includes(E) ? E : r[0],
         Y = (0, n4.bG)([ew.A], () => ew.A.get(W)),
         K = [{ planId: Y?.id, quantity: 1 }],
         [Z, q] = m.useState(U),
-        [z, Q] = (0, tE.YV)({
+        [z, Q] = (0, tg.YV)({
             items: K,
             renewal: !1,
             preventFetch: !U,
@@ -5042,10 +5042,10 @@ function r3(e) {
         { ref: en, onTransitionEnd: el } = (0, rT.A)({ isExpanded: null != et, minHeightOverride: 0 }),
         er = m.useMemo(
             () =>
-                P || Y?.skuId !== eU.pe.TIER_2 || E?.referrerId == null
+                P || Y?.skuId !== eU.pe.TIER_2 || g?.referrerId == null
                     ? (0, s.jsx)("div", { ref: en, onTransitionEnd: el, style: { overflow: "hidden" }, children: et })
                     : (0, s.jsx)(rB, { className: r1.ZB }),
-            [et, P, Y?.skuId, E?.referrerId, en, el],
+            [et, P, Y?.skuId, g?.referrerId, en, el],
         ),
         ea = m.useMemo(
             () => ({
@@ -5070,7 +5070,7 @@ function r3(e) {
                 children: [
                     !N && er,
                     (0, s.jsx)(li.A, { className: r1.tg }),
-                    X ? (0, s.jsx)(e5.w, { type: "critical", message: $, role: "alert" }) : es,
+                    X ? (0, s.jsx)(e8.w, { type: "critical", message: $, role: "alert" }) : es,
                     !N &&
                         J &&
                         (0, s.jsxs)(s.Fragment, {
@@ -5106,8 +5106,8 @@ function r3(e) {
 var r4 = n(110862),
     r7 = n(800471),
     r6 = n(169801),
-    r5 = n(876491);
-function r8(e) {
+    r8 = n(876491);
+function r5(e) {
     let { handleStepChange: t } = e,
         {
             setSelectedSkuId: n,
@@ -5184,7 +5184,7 @@ function r9(e) {
             a
                 ? (0, s.jsx)(ey.c, {
                       children: (0, s.jsx)("div", {
-                          className: r5.eE,
+                          className: r8.eE,
                           children: (0, s.jsx)(r4.yS, {
                               onSelectSku: (e) => t((0, D.mH)(e)),
                               onSelectPremiumGroup: r,
@@ -5195,7 +5195,7 @@ function r9(e) {
                   })
                 : (0, s.jsx)(ey.c, {
                       children: (0, s.jsx)("div", {
-                          className: r5.a2,
+                          className: r8.a2,
                           children: (0, s.jsx)(r4.Ay, {
                               onSelectSku: (e) => t((0, D.mH)(e)),
                               isGift: n,
@@ -5254,7 +5254,7 @@ var al = n(750532);
 let ai = [
         {
             key: c.pn.SKU_SELECT,
-            renderStep: (e) => (0, s.jsx)(r8, { ...e }),
+            renderStep: (e) => (0, s.jsx)(r5, { ...e }),
             options: { renderHeader: !1, hideSlider: !0 },
         },
         {
@@ -5307,13 +5307,13 @@ let ai = [
                 let f = null != i ? i : c,
                     C = !h && null != f && f.isPurchasedExternally && null != f.paymentGateway;
                 (0, ra.s)(f, () => a.onClose(), h ?? !1);
-                let E = m.useMemo(() => [...eU.oz], []);
+                let g = m.useMemo(() => [...eU.oz], []);
                 return C
                     ? null
                     : (0, s.jsx)(er.M, {
                           ...u,
                           activeSubscription: f,
-                          skuIDs: E,
+                          skuIDs: g,
                           isGift: h,
                           defaultPlanId: p ?? n,
                           children: (0, s.jsx)(d.Qt, { confirmationFooter: t, children: o }),
@@ -5344,13 +5344,13 @@ let ai = [
                     })),
                     h = (0, I.t4)((e) => e.getSharedCheckoutParams().continueSessionToInitialStep),
                     f = (0, eo.s2)(),
-                    { isGift: C, giftRecipient: E } = (0, nq.Pv)(),
-                    { enabled: g } = l7.A.useConfig({ location: "PremiumPaymentModalRenderer" }),
+                    { isGift: C, giftRecipient: g } = (0, nq.Pv)(),
+                    { enabled: E } = l7.A.useConfig({ location: "PremiumPaymentModalRenderer" }),
                     S = (0, rn.p)("PremiumPaymentModalRenderer"),
                     y = (0, rl.FY)({ isGift: C }),
-                    A = (0, rs.tA)({ giftRecipient: E, isGift: C }),
+                    A = (0, rs.tA)({ giftRecipient: g, isGift: C }),
                     v = f === c.pn.SKU_SELECT ? (A || y ? "xl" : "md") : void 0,
-                    P = f === c.pn.CONFIRM && g && (0, l5.MW)({ isGift: C, giftRecipient: E, selectedPlanId: o }),
+                    P = f === c.pn.CONFIRM && E && (0, l8.MW)({ isGift: C, giftRecipient: g, selectedPlanId: o }),
                     x = iX(C, a),
                     _ = u === ep.h.PURCHASING,
                     T = (0, no.O)(),
@@ -5366,10 +5366,10 @@ let ai = [
                     ),
                     N = m.useCallback(() => {
                         let e = null != r ? (0, rt.NE)(r) : null;
-                        C && null != E && null != e && (0, re.Yd)(E.id, e);
-                    }, [r, C, E]),
+                        C && null != g && null != e && (0, re.Yd)(g.id, e);
+                    }, [r, C, g]),
                     j = m.useCallback((e) => {
-                        e === c.pn.ADD_PAYMENT_STEPS && (0, i8.ET)();
+                        e === c.pn.ADD_PAYMENT_STEPS && (0, i5.ET)();
                     }, []);
                 return (0, s.jsx)(ro.A, {
                     isConfirmationStep: f === c.pn.CONFIRM && null == h,
@@ -5476,7 +5476,7 @@ function aC(e) {
     let { handleClose: t } = e,
         n = (0, I.t4)((e) => e.selectedSkuId),
         { application: l } = (0, n6.V)(),
-        i = (0, n5.gU)(),
+        i = (0, n8.gU)(),
         { isGift: r, giftRecipient: a } = (0, nq.Pv)();
     (eK()(null != n, "Expected selectedSkuId"), eK()(null != l, "Expected application"));
     let o = i[n];
@@ -5502,8 +5502,8 @@ function aC(e) {
         ],
     });
 }
-var aE = n(67480),
-    ag = n(328968),
+var ag = n(67480),
+    aE = n(328968),
     aS = n(371794),
     aI = n(78741);
 c.pn.GIFT_CUSTOMIZATION;
@@ -5519,9 +5519,9 @@ let ay = {
             let { customGiftMessage: t = "", setCustomGiftMessage: n, giftRecipient: l } = (0, nq.Pv)(),
                 i = (0, I.t4)((e) => e.selectedSkuId),
                 r = (0, G.bG)([H.default], () => H.default.getCurrentUser()),
-                a = (0, G.bG)([aE.A], () => (null != i ? aE.A.get(i) : null), [i]),
+                a = (0, G.bG)([ag.A], () => (null != i ? ag.A.get(i) : null), [i]),
                 o = lF(),
-                c = (0, G.bG)([ag.A], () => (null != i ? ag.A.getForSKU(i) : null), [i]),
+                c = (0, G.bG)([aE.A], () => (null != i ? aE.A.getForSKU(i) : null), [i]),
                 d =
                     c?.headerBackground != null && a?.applicationId != null
                         ? (0, aS.YE)(a.applicationId, c.headerBackground, 256)
@@ -5668,7 +5668,7 @@ function aM(e) {
         l = (0, aT.K)(),
         { subscriptionMetadataRequest: i } = ax(),
         { application: r } = (0, n6.V)(),
-        a = (0, n5.S3)(),
+        a = (0, n8.S3)(),
         o = (0, aa.A)(au.Y),
         u = (0, G.bG)([eh.A], () => eh.A.getGuild(i?.guild_id)),
         d = m.useCallback(() => t(c.pn.REVIEW), [t]);
@@ -5723,19 +5723,19 @@ function ak(e) {
             readySlideId: e.readySlideId,
             updatedSubscription: e.updatedSubscription,
         })),
-        u = (0, n5.S3)(),
+        u = (0, n8.S3)(),
         d = (0, aa.A)(au.Y),
         { createMultipleConfettiAt: p } = m.useContext(aL.x),
         h = u?.name ?? "",
         f = a === c.pn.CONFIRM,
         C = (0, ab.bg)(u?.flags ?? 0),
-        E =
+        g =
             null != i && i.benefits.length > 0
                 ? V.intl.formatToPlainString(V.t["+IQQVM"], { benefitCount: i.benefits.length })
                 : null,
-        { showBenefitsFirst: g } = ax();
+        { showBenefitsFirst: E } = ax();
     return (
-        g
+        E
             ? (t = d
                   ? (0, s.jsx)(aO, { tierName: h, onConfirm: l, subscription: o })
                   : (0, s.jsx)(ah, { tierName: h, onConfirm: l, subscription: o }))
@@ -5744,7 +5744,7 @@ function ak(e) {
                     title: V.intl.format(V.t.ea6tZr, { tierName: h }),
                     subtitle:
                         null != i && i.benefits.length > 0
-                            ? V.intl.formatToPlainString(V.t.HNepft, { benefits: E })
+                            ? V.intl.formatToPlainString(V.t.HNepft, { benefits: g })
                             : null,
                     onConfirm: l,
                     confirmCta: V.intl.string(V.t.nlkywz),
@@ -5800,14 +5800,14 @@ function aw(e) {
         } = (0, eP.Jn)(),
         { setSubscriptionMetadataRequest: p, guildId: h, showBenefitsFirst: f } = ax(),
         C = (0, eA.Hp)(),
-        E = (0, e_.A)(),
-        g = (0, eo.qv)(),
+        g = (0, e_.A)(),
+        E = (0, eo.qv)(),
         { isGift: S } = (0, nq.Pv)(),
         y = f ? c.pn.BENEFITS : c.pn.REVIEW,
-        [A, v] = m.useState(!E || !o || u);
+        [A, v] = m.useState(!g || !o || u);
     return (m.useEffect(() => {
-        v(!E || !o || u);
-    }, [u, o, E]),
+        v(!g || !o || u);
+    }, [u, o, g]),
     m.useEffect(() => {
         null != h && p({ guild_id: h });
     }, [h, p]),
@@ -5820,8 +5820,8 @@ function aw(e) {
                 let n = null != e ? (0, D.y8)(e.id, !1, S, { paymentSourceId: r.paymentSourceId }) : void 0;
                 return { ...t, subscription_plan_id: e?.id, price: n?.amount, regular_price: e?.price, currency: d };
             }),
-            null != e && (l(e?.skuId), g(y)));
-    }, [C, a, S, A, r, d, n, t, i, l, g, y]),
+            null != e && (l(e?.skuId), E(y)));
+    }, [C, a, S, A, r, d, n, t, i, l, E, y]),
     A)
         ? (0, s.jsx)(ex.A, {})
         : C
@@ -5867,14 +5867,14 @@ let aF = {
                 { subscriptionMetadataRequest: p, showBenefitsFirst: h } = ax(),
                 f = h ? c.pn.BENEFITS : void 0,
                 C = (0, S.A)(),
-                E = (0, n5.S3)();
+                g = (0, n8.S3)();
             if (null == C)
-                throw new g.v({
+                throw new E.v({
                     message: "ApplicationPaymentReviewStep: expected plan to be selected, but selected plan is null",
                     extraSentryInformation: { selectedPlan: C, selectedPlanId: o },
                 });
             let y = m.useRef(null),
-                A = (0, ab.bg)(E?.flags ?? 0);
+                A = (0, ab.bg)(g?.flags ?? 0);
             m.useEffect(() => {
                 null != r && null != y.current && y.current.scrollIntoView({ behavior: "smooth" });
             }, [r]);
@@ -5969,8 +5969,8 @@ function aq(e) {
         u = m.useRef(0),
         [d, p] = m.useState(!1),
         [h, f] = m.useState(null),
-        [C, E] = m.useState(null),
-        [g, S] = m.useState(!1),
+        [C, g] = m.useState(null),
+        [E, S] = m.useState(!1),
         [y, A] = m.useState(!1);
     (m.useEffect(() => {
         d ||
@@ -5980,7 +5980,7 @@ function aq(e) {
                     (f(t), p(!0), S(t.promotion?.promotionType === aW.pt.THIRD_PARTY_DIRECT_FULFILLMENT));
                 })
                 .catch((e) => {
-                    (E(e), p(!0));
+                    (g(e), p(!0));
                 });
     }, [t, d]),
         m.useEffect(() => {
@@ -6080,7 +6080,7 @@ function aq(e) {
             plan: D,
             promotion: U,
             trial: F,
-            isDirectFulfillment: g,
+            isDirectFulfillment: E,
             hasResolvedGiftCode: d,
             giftCodeResolveError: C,
             hasFetchedMostRecentPremiumTypeSubscription: r,
@@ -6094,7 +6094,7 @@ function aq(e) {
             confirmedUpgrade: y,
             setConfirmedUpgrade: A,
         }),
-        [t, h, D, U, F, g, d, C, r, i, a, v, W, V, Y, K, y],
+        [t, h, D, U, F, E, d, C, r, i, a, v, W, V, Y, K, y],
     );
     return (0, s.jsx)(aK.Provider, { value: z, children: l });
 }
@@ -6203,8 +6203,8 @@ function a3(e) {
         } = aZ(),
         f = (0, G.bG)([H.default], () => H.default.getCurrentUser()),
         C = (0, eA.Hp)(),
-        E = !u || !p,
-        g = (function (e) {
+        g = !u || !p,
+        E = (function (e) {
             let {
                 user: t,
                 giftCode: n,
@@ -6262,24 +6262,24 @@ function a3(e) {
                 : null;
         })({ user: f, giftCode: i, giftCodeResolveError: d, recentSubscription: h, plan: r, promotion: a, trial: o });
     return (m.useEffect(() => {
-        E ||
+        g ||
             eT.default.track(eF.HAw.INBOUND_PROMOTION_ELIGIBILITY_CHECKED, {
-                is_eligible: null == g && !C,
-                error_code: null != g ? g.errorCode : C ? eU.JR.BLOCKED_PAYMENT : null,
+                is_eligible: null == E && !C,
+                error_code: null != E ? E.errorCode : C ? eU.JR.BLOCKED_PAYMENT : null,
                 promotion_id: i?.promotion?.id,
             });
-    }, [E, g, C, i]),
+    }, [g, E, C, i]),
     m.useEffect(() => {
-        E || null != g || C || t(c.pn.PROMOTION_INFO);
-    }, [E, g, C, t]),
-    E)
+        g || null != E || C || t(c.pn.PROMOTION_INFO);
+    }, [g, E, C, t]),
+    g)
         ? (0, s.jsx)(ex.A, {})
-        : null != g
+        : null != E
           ? (0, s.jsx)(a1, {
-                title: g.title,
-                bodyText: g.body,
+                title: E.title,
+                bodyText: E.body,
                 helpCenterLink: a2(a),
-                showUser: g.showUser,
+                showUser: E.showUser,
                 handleClose: n,
                 user: f ?? void 0,
                 code: l,
@@ -6326,8 +6326,8 @@ function a7(e) {
     );
 }
 var a6 = n(962378),
-    a5 = n(262427),
-    a8 = n(71766);
+    a8 = n(262427),
+    a5 = n(71766);
 let a9 = { headerBadgePreset: "trial" };
 function se(e) {
     let {
@@ -6365,7 +6365,7 @@ function se(e) {
         invoiceTotalDueValue: c,
         promotionalNoticeContent:
             null != l &&
-            (0, s.jsx)(a5.J, {
+            (0, s.jsx)(a8.J, {
                 text: V.intl.format(V.t.A1MiZN, { months: l.intervalCount, planName: (0, D.RH)(t.id) }),
             }),
     });
@@ -6373,11 +6373,11 @@ function se(e) {
 function st(e) {
     let { fractionalPremiumInfo: t } = e,
         n = (0, tv.NQ)({ fractionalPremiumInfo: t, variant: tv.uA.TRIAL });
-    return null != n && "" !== n ? (0, s.jsx)(e5.w, { type: "info", message: n, role: "none" }) : null;
+    return null != n && "" !== n ? (0, s.jsx)(e8.w, { type: "info", message: n, role: "none" }) : null;
 }
 function sn(e) {
     let { plan: t, renewalInvoicePreview: n } = e;
-    return (0, s.jsx)(a8._, {
+    return (0, s.jsx)(a5._, {
         type: A.u$.PREMIUM_WITH_TRIAL,
         invoicePreview: n,
         subscriptionPlan: t,
@@ -6421,7 +6421,7 @@ let si = [...eU.oz],
                         handleClose: h,
                     } = aZ();
                 eK()(null != l && null != i, "Missing plan or trial");
-                let { paymentSources: f, paymentSourceId: C, setPaymentSourceId: E, isSubmittingCurrentStep: g } = o,
+                let { paymentSources: f, paymentSourceId: C, setPaymentSourceId: g, isSubmittingCurrentStep: E } = o,
                     S = (0, k.W)(f, C),
                     A = (0, tH.iB)({ paymentSourceId: C, location: "InboundPromotionReviewStep" }),
                     v = (0, G.bG)([eC.A], () => eC.A.getPremiumTypeSubscription()),
@@ -6440,7 +6440,7 @@ let si = [...eU.oz],
                     })),
                     N = (0, th.A)(),
                     { immediateDelivery: R } = (0, j.U)(),
-                    [O, M] = (0, tE.YV)({
+                    [O, M] = (0, tg.YV)({
                         items: [{ planId: l.id, quantity: 1 }],
                         renewal: !0,
                         paymentSourceId: C,
@@ -6536,7 +6536,7 @@ let si = [...eU.oz],
                     });
                 if (!H || null == T) return (0, s.jsx)(td.y, {});
                 let Y = (0, s.jsx)(x.N, {
-                        setPaymentSourceId: E,
+                        setPaymentSourceId: g,
                         paymentSourceId: C,
                         location: "InboundPromotionReview",
                         label: V.intl.string(V.t["mmDvV+"]),
@@ -6591,7 +6591,7 @@ let si = [...eU.oz],
                                         text: z,
                                         tooltipText: $ ?? void 0,
                                         disabled: b,
-                                        loading: g,
+                                        loading: E,
                                         onClick: () => {
                                             if (null != S && _) return F();
                                         },
@@ -6656,7 +6656,7 @@ var ss = n(429913),
     sh = n(275256),
     sf = n(910200),
     sC = n(40570);
-function sE(e) {
+function sg(e) {
     let { handleClose: t } = e,
         n = (0, su.k)(),
         { analyticsLocations: l } = (0, tp.Ay)(),
@@ -6665,7 +6665,7 @@ function sE(e) {
             entitlementsGranted: e.entitlementsGranted,
         })),
         { application: a } = (0, n6.V)(),
-        o = (0, n5.gU)(),
+        o = (0, n8.gU)(),
         { isGift: u, giftRecipient: c } = (0, nq.Pv)();
     (eK()(null != i, "Expected selectedSkuId"), eK()(null != a, "Expected application"));
     let d = o[i];
@@ -6726,7 +6726,7 @@ function sE(e) {
         : null;
 }
 n(801541);
-var sg = n(889137),
+var sE = n(889137),
     sS = n(742158),
     sI = n(628983),
     sy = n(354972),
@@ -6793,9 +6793,9 @@ let sw = {
                             setEmojiConfetti: h,
                             setSoundEffect: f,
                             giftingOrigin: C,
-                            additionalUserIds: E,
+                            additionalUserIds: g,
                         } = (0, nq.Pv)(),
-                        g = (0, I.t4)((e) => e.selectedSkuId),
+                        E = (0, I.t4)((e) => e.selectedSkuId),
                         { application: S } = (0, n6.V)(),
                         A = (0, G.bG)([H.default], () => H.default.getCurrentUser()),
                         v =
@@ -6826,7 +6826,7 @@ let sw = {
                                     n
                                 );
                             })(t)),
-                            (i = (0, G.yK)([H.default], () => E?.map(H.default.getUser).filter(sx.Vq) ?? [], [E])),
+                            (i = (0, G.yK)([H.default], () => g?.map(H.default.getUser).filter(sx.Vq) ?? [], [g])),
                             m.useMemo(
                                 () =>
                                     lk().uniqWith(
@@ -6835,7 +6835,7 @@ let sw = {
                                     ),
                                 [c, i, l, n],
                             )),
-                        P = (0, G.bG)([aE.A], () => (null != g ? aE.A.get(g) : null), [g]),
+                        P = (0, G.bG)([ag.A], () => (null != E ? ag.A.get(E) : null), [E]),
                         {
                             userPrice: x,
                             normalPrice: _,
@@ -6880,7 +6880,7 @@ let sw = {
                             children: [
                                 null != c && (C === eU.vQ.USER_PROFILE_WISHLIST || C === eU.vQ.DM_CHANNEL_WISHLIST)
                                     ? (0, s.jsx)(lY.Z, { giftRecipient: c })
-                                    : (0, s.jsx)(lU, { selectedSkuId: g, validateSelectedGift: O, recipients: v }),
+                                    : (0, s.jsx)(lU, { selectedSkuId: E, validateSelectedGift: O, recipients: v }),
                                 (0, s.jsx)(lW.A, {
                                     onTextChange: (e) => u?.(e),
                                     pendingText: o,
@@ -6941,7 +6941,7 @@ let sw = {
                                 })(),
                                 null != P &&
                                     (0, s_.Ri)(P) &&
-                                    (0, s.jsx)(e5.w, {
+                                    (0, s.jsx)(e8.w, {
                                         type: "info",
                                         message: V.intl.string(V.t.lORYb6),
                                         role: "none",
@@ -6978,7 +6978,7 @@ let sw = {
         },
         [c.pn.REVIEW]: nR.p,
     },
-    CUSTOM_CONFIRM_STEP_CONFIG: { renderStep: (e) => (0, s.jsx)(sE, { ...e }) },
+    CUSTOM_CONFIRM_STEP_CONFIG: { renderStep: (e) => (0, s.jsx)(sg, { ...e }) },
     TENANT_PROVIDER_CONFIGS: {
         tenantProvidesCheckoutRoot: !0,
         CustomTenantProvider: (e) => {
@@ -6988,7 +6988,7 @@ let sw = {
                     let { applicationId: t, skuId: n } = e,
                         l = (0, ss.h)(t);
                     m.useEffect(() => {
-                        null == l || null == n || aE.A.isFetching(n) || null != aE.A.get(n) || (0, so.Pp)(l.id, n);
+                        null == l || null == n || ag.A.isFetching(n) || null != ag.A.get(n) || (0, so.Pp)(l.id, n);
                     }, [l, n]);
                 })({ applicationId: i, skuId: a }),
                 (0, s.jsx)(er.M, {
@@ -7012,7 +7012,7 @@ let sw = {
     },
     CustomHeaderComponent: function (e) {
         let { step: t } = e,
-            n = (0, sg.YW)(t)
+            n = (0, sE.YW)(t)
                 .with(c.pn.GIFT_CUSTOMIZATION, () => V.intl.string(V.t["JCFN/y"]))
                 .with(c.pn.AWAITING_PURCHASE_TOKEN_AUTH, () => V.intl.string(V.t.lDbi6H))
                 .with(c.pn.CONFIRM, () => "")
@@ -7036,11 +7036,11 @@ function sq(e) {
         { skuProductLine: l, skuApplicationId: i } = (function (e) {
             let { skuId: t, shouldCaptureExceptions: n } = e,
                 l = (0, G.bG)([H.default], () => D.Ay.canUseShopDiscounts(H.default.getCurrentUser())),
-                i = (0, G.bG)([aE.A], () => aE.A.get(t), [t]),
+                i = (0, G.bG)([ag.A], () => ag.A.get(t), [t]),
                 r = (0, sv.JL)({ sku: i }),
                 a = null != i ? i.productLine : null,
                 s = i?.applicationId ?? (0, sV.P)(t),
-                { product: o } = (0, lg.q)(t),
+                { product: o } = (0, lE.q)(t),
                 u = (0, m.useMemo)(() => {
                     if (null != r) return { orbPriceAmount: r.amount };
                     if (null != o) {
@@ -7075,7 +7075,7 @@ n(322076);
 var sQ = n(318254),
     s$ = n(466797),
     sJ = n(120992),
-    sX = n(463465),
+    sX = n(610111),
     s0 = n(319820),
     s2 = n(188275),
     s1 = n(831123);
@@ -7110,7 +7110,7 @@ function s4(e) {
         { orbProductContext: n } = sq({ skuId: t }),
         l = null != n ? n.orbPriceAmount : null;
     (0, sJ.c)({ applicationId: (0, sV.P)(t), skuIDs: [t] });
-    let i = (0, n4.bG)([aE.A], () => aE.A.get(t), [t]);
+    let i = (0, n4.bG)([ag.A], () => ag.A.get(t), [t]);
     return null == i
         ? (0, s.jsx)(td.y, { type: td.y.Type.PULSING_ELLIPSIS })
         : (0, s.jsx)(s3, { sku: i, orbPriceAmount: l });
@@ -7122,7 +7122,7 @@ function s7() {
 function s6() {
     return V.intl.string(V.t.wmcDyu);
 }
-function s5(e) {
+function s8(e) {
     let { skuId: t } = e,
         { immediateDelivery: n } = (0, j.U)(),
         { skuProductLine: l } = sq({ skuId: t }),
@@ -7132,7 +7132,7 @@ function s5(e) {
         ? (0, s.jsx)(sF.EB, { skuId: t, purchaseButtonText: i, checkoutLegalType: B.I0.OrbsGameShop })
         : (0, s.jsx)(B._P, { variant: r, paymentSourceType: null, immediateDelivery: n });
 }
-function s8(e) {
+function s5(e) {
     let { skuId: t } = e,
         { upperInlineNoticeProps: n } = (function (e) {
             let { skuId: t } = e,
@@ -7197,8 +7197,8 @@ function oe(e) {
                             setOrder: h,
                             loadId: f,
                             orderSigningError: C,
-                            setOrderSigningError: E,
-                            setIsOrderSigning: g,
+                            setOrderSigningError: g,
+                            setIsOrderSigning: E,
                         } = (0, I.t4)((e) => ({
                             setPurchaseState: e.setPurchaseState,
                             setOrbBalanceOnCheckout: e.setOrbBalanceOnCheckout,
@@ -7246,10 +7246,10 @@ function oe(e) {
                                 isRedeeming: o,
                                 orbRedemptionError: u,
                             };
-                        })({ skuId: l, loadId: f, order: p, onSignFailure: h, onSetIsSubmitting: g });
+                        })({ skuId: l, loadId: f, order: p, onSignFailure: h, onSetIsSubmitting: E });
                     (0, m.useEffect)(() => {
-                        E(A ?? null);
-                    }, [A, E]);
+                        g(A ?? null);
+                    }, [A, g]);
                     let v = (0, nx.gN)(),
                         { emitOrbCheckoutPaymentFlowEvent: P } = (function (e) {
                             let {
@@ -7402,7 +7402,7 @@ function oe(e) {
                     () => ({ onClick: o, loading: u, text: h, disabled: d, tooltipText: p }),
                     [o, u, h, d, p],
                 ),
-                legalContent: (0, s.jsx)(s5, { skuId: n }),
+                legalContent: (0, s.jsx)(s8, { skuId: n }),
                 invoiceSummaryContent: null,
                 invoiceTotalDueLabel: null,
                 invoiceTotalDueValue: null,
@@ -7426,11 +7426,11 @@ let ol = { payment_gateway: e1.kM.VIRTUAL_CURRENCY, currency: eF.Yri.DISCORD_ORB
                             { isLoading: n } = sq({ skuId: t, shouldCaptureExceptions: !0 });
                         return {
                             isStepLoading: n,
-                            upperInlineNoticeContent: (0, s.jsx)(s8, { skuId: t }),
+                            upperInlineNoticeContent: (0, s.jsx)(s5, { skuId: t }),
                             purchaseItemContent: (0, s.jsx)(s4, { skuId: t }),
                             paymentMethodContent: (0, s.jsx)(s7, {}),
                             footerInlineNoticeContent: (0, s.jsx)(s9, { skuId: t }),
-                            legalContent: (0, s.jsx)(s5, { skuId: t }),
+                            legalContent: (0, s.jsx)(s8, { skuId: t }),
                             invoiceSummaryContent: null,
                             invoiceTotalDueLabel: null,
                             invoiceTotalDueValue: null,
@@ -7530,7 +7530,7 @@ let ol = { payment_gateway: e1.kM.VIRTUAL_CURRENCY, currency: eF.Yri.DISCORD_ORB
         [u.C.GUILD_ROLE_CHECKOUT]: {
             implemented: !0,
             flowType: u.C.GUILD_ROLE_CHECKOUT,
-            TENANT_CHECKOUT_FLOW_CONFIG: i5,
+            TENANT_CHECKOUT_FLOW_CONFIG: i8,
             purchaseType: eF.VVm.SUBSCRIPTION,
         },
         [u.C.GUILD_BOOST_CHECKOUT]: {

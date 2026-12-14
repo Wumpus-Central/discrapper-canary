@@ -7,13 +7,13 @@ var l = n(477900),
     u = n(834730),
     c = n(854354),
     d = n(677959),
-    m = n(125423),
+    m = n(682689),
     p = n(143133),
     h = n(767803),
     f = n(511484),
     C = n(387278),
-    E = n(814576),
-    g = n(813267),
+    g = n(814576),
+    E = n(813267),
     S = n(773669),
     I = n(97352),
     y = n(927578),
@@ -55,7 +55,7 @@ n.d(
                     premiumSubscriptionPlan: K,
                     thePriceOptions: Z,
                     skuId: q,
-                } = (0, E.RO)({
+                } = (0, g.RO)({
                     selectedPlanId: t,
                     priceOptions: n,
                     planOptions: r,
@@ -63,14 +63,14 @@ n.d(
                     showTotal: R,
                 }),
                 { shouldShowPremiumSwitchPlanSelectText: z, premiumSwitchPlanSelectText: Q } = i.useMemo(() => {
-                    let e = (0, E.U_)(K, { isEligibleForBOGOPromotion: V, hasGiftExpirationContext: Y });
+                    let e = (0, g.U_)(K, { isEligibleForBOGOPromotion: V, hasGiftExpirationContext: Y });
                     return {
                         shouldShowPremiumSwitchPlanSelectText: e,
-                        premiumSwitchPlanSelectText: e ? (0, E.yq)(K, q) : null,
+                        premiumSwitchPlanSelectText: e ? (0, g.yq)(K, q) : null,
                     };
                 }, [K, V, Y, q]),
                 $ = i.useMemo(
-                    () => (R && W ? (0, E.Ct)(B, { subscriptionPeriodEnd: b, trialPeriodCopy: H }) : O),
+                    () => (R && W ? (0, g.Ct)(B, { subscriptionPeriodEnd: b, trialPeriodCopy: H }) : O),
                     [R, W, B, b, H, O],
                 ),
                 J = i.useMemo(() => (r.length > 0 ? v.hd[r[0]].premiumType : void 0), [r]),
@@ -110,13 +110,13 @@ n.d(
                                 let t,
                                     i,
                                     o,
-                                    { isCurrentPlan: m, disabled: h } = (0, E.cD)(j, e, L),
+                                    { isCurrentPlan: m, disabled: h } = (0, g.cD)(j, e, L),
                                     S = I.A.get(e);
                                 a()(null != S, "Missing subscriptionPlan");
                                 let O = (0, y.L_)({ planId: e, isGift: R, priceOptions: u, subscriptionPlan: S }),
                                     U = null != O && null == k,
                                     G = (0, y.y8)(e, !1, R, u),
-                                    F = (0, g.gS)(j, S, {
+                                    F = (0, E.gS)(j, S, {
                                         userLocale: M,
                                         isEligibleForBOGOPromotion: T,
                                         shouldShowSavingsPercent: U,
@@ -173,7 +173,7 @@ n.d(
                                               })))),
                                     b &&
                                         (N && d
-                                            ? (t = (0, g.O7)(S, G))
+                                            ? (t = (0, E.O7)(S, G))
                                             : m
                                               ? (t = P.intl.string((0, p.dU)(P.t.ymSxhy, _.default["6LdapR"])))
                                               : "string" != typeof F || B || (t = F)),
@@ -238,7 +238,7 @@ n.d(
                               onChange: ee,
                           }),
                           R
-                              ? (0, E.LR)({
+                              ? (0, g.LR)({
                                     selectedPlan: L,
                                     selectedPlanPrice: k,
                                     isPrepaid: w,

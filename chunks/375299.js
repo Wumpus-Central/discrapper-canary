@@ -13,8 +13,8 @@ var l = n(477900),
     h = n(313125),
     f = n(418200),
     C = n(158032),
-    E = n(389605),
-    g = n(927578),
+    g = n(389605),
+    E = n(927578),
     S = n(652215),
     I = n(682901),
     y = n(166532),
@@ -35,7 +35,7 @@ var l = n(477900),
     w = n(878014),
     D = n(202475),
     U = n(31823),
-    G = n(125423),
+    G = n(682689),
     F = n(558620),
     B = n(427675),
     H = n(169797),
@@ -187,8 +187,8 @@ function J(e) {
             isExpressCheckoutEnabledForFooter: eh,
             setExpressCheckoutStatus: ef,
             order: eC,
-            expectedRevision: eE,
-            fetchAndStoreOrder: eg,
+            expectedRevision: eg,
+            fetchAndStoreOrder: eE,
             isOrderAwaitingSettlement: eS,
             setIsOrderSigning: eI,
             applyWalletBalance: ey,
@@ -312,11 +312,11 @@ function J(e) {
         e4 = i.useCallback(() => es(null), [es]),
         e7 = i.useCallback(
             async (e) => {
-                null != eC && e.revision > eC.revision && (await eg(e.id));
+                null != eC && e.revision > eC.revision && (await eE(e.id));
             },
-            [eC, eg],
+            [eC, eE],
         ),
-        { signOrder: e6, reportError: e5 } = (0, h.f)({
+        { signOrder: e6, reportError: e8 } = (0, h.f)({
             order: eC,
             errorSource: "checkout_sign_order",
             onSignFailure: e7,
@@ -324,7 +324,7 @@ function J(e) {
                 (e3(e), eA(e));
             },
         }),
-        e8 = i.useCallback(
+        e5 = i.useCallback(
             (e) =>
                 e.customerActionCancelled
                     ? ((0, c.fE)(), ei(A.h.WAITING), { shouldReturnEarly: !0 })
@@ -403,7 +403,7 @@ function J(e) {
             if (0 === t.length) throw new m.j2();
             (ei(A.h.COMPLETED), te(null, t));
         } catch (t) {
-            e5(t, { orderId: e.id, loadId: er.loadId });
+            e8(t, { orderId: e.id, loadId: er.loadId });
         }
     }
     async function tl(e) {
@@ -442,7 +442,7 @@ function J(e) {
                             await eX.signAndFulfill({
                                 signOrder: (t) =>
                                     e6({
-                                        expectedRevision: eE,
+                                        expectedRevision: eg,
                                         loadId: er.loadId,
                                         purchaseToken: (0, j.r)(),
                                         gatewayCheckoutContext: e,
@@ -520,11 +520,11 @@ function J(e) {
                         (a()(null != O, "Missing renewalInvoicePreview"),
                             (t = { amount: O.subtotal, currency: O.currency }));
                     else {
-                        let e = (0, g.l6)(f, R.checkoutContext?.available_plans);
-                        if (((t = (0, g.$Q)((0, g.y8)(m.id, !1, !1, e))), null != v)) {
+                        let e = (0, E.l6)(f, R.checkoutContext?.available_plans);
+                        if (((t = (0, E.$Q)((0, E.y8)(m.id, !1, !1, e))), null != v)) {
                             let e = f.currency ?? R.currency,
-                                n = (0, g.Pg)(v, m.id, 1, new Set(p));
-                            ((n = (0, g.qn)(n)), (t = (0, g.UC)(n, e.toLowerCase(), f.paymentSourceId)));
+                                n = (0, E.Pg)(v, m.id, 1, new Set(p));
+                            ((n = (0, E.qn)(n)), (t = (0, E.UC)(n, e.toLowerCase(), f.paymentSourceId)));
                         }
                     }
                     if (null != M)
@@ -558,7 +558,7 @@ function J(e) {
                             ? await (0, c.LD)(v, A, y, l, N)
                             : await (0, c.nV)(v, { paymentSource: y, currency: l }, n, t, d, u, N);
                     } else if (null != v) {
-                        let l = (0, g.Pg)(v, m.id, 1, new Set(p)),
+                        let l = (0, E.Pg)(v, m.id, 1, new Set(p)),
                             i = { paymentSource: y, currency: f.currency ?? R.currency };
                         (v.status === S.Dmq.PAUSED && (i.status = S.Dmq.ACTIVE),
                             v.isPausedAllowsResumeButNotUpdates || (i.items = l),
@@ -579,7 +579,7 @@ function J(e) {
                 let { shouldReturnEarly: U } = l(e);
                 if (U) return;
                 ("subscription" in e
-                    ? (n = null != e.subscription ? E.A.createFromServer(e.subscription) : null)
+                    ? (n = null != e.subscription ? g.A.createFromServer(e.subscription) : null)
                     : "entitlements" in e && (i = null != e.entitlements ? e.entitlements : void 0),
                     "appliedUserDiscounts" in e &&
                         (w =
@@ -595,7 +595,7 @@ function J(e) {
         })({
             onPurchaseAttempt: e1,
             onPurchaseError: e3,
-            onPurchaseComplete: e8,
+            onPurchaseComplete: e5,
             onPurchaseFinalize: e9,
             hasRedirectURL: ez,
             isGift: eR,

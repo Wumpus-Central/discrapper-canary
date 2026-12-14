@@ -1,10 +1,10 @@
 var l = n(477900),
     i = n(582128),
     r = n(166532),
-    a = n(463465),
+    a = n(610111),
     s = n(660505),
     o = n(69882),
-    u = n(125423),
+    u = n(682689),
     c = n(146587);
 n.d(
     t,
@@ -33,7 +33,7 @@ n.d(
                             : (0, l.jsx)(a.RL, { handlePaymentSourceAdd: h }),
                     [d, h],
                 ),
-                E = i.useMemo(
+                g = i.useMemo(
                     () =>
                         (function (e) {
                             let { isGift: t, isFree: n } = e,
@@ -45,11 +45,11 @@ n.d(
                         })({ isGift: t, isFree: m }),
                     [t, m],
                 ),
-                g = i.useMemo(
-                    () => ({ tenantProvidedReviewButtonProps: E, onBack: f, backButtonEligible: t }),
-                    [f, E, t],
+                E = i.useMemo(
+                    () => ({ tenantProvidedReviewButtonProps: g, onBack: f, backButtonEligible: t }),
+                    [f, g, t],
                 );
-            return (0, l.jsx)(s.Y, { ...e, renderStepBody: C, tenantCheckoutFooterProps: g });
+            return (0, l.jsx)(s.Y, { ...e, renderStepBody: C, tenantCheckoutFooterProps: E });
         },
     },
 );

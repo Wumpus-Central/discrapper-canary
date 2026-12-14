@@ -7,7 +7,7 @@ var l,
     u = n(166532),
     c = n(566980),
     d = n(120700),
-    m = n(125423),
+    m = n(682689),
     p = n(883645),
     h = n(558620),
     f =
@@ -41,11 +41,11 @@ n.d(
                 } = e,
                 { unifiedCheckoutFlow: f } = (0, m.t4)((e) => ({ unifiedCheckoutFlow: e.unifiedCheckoutFlow })),
                 C = (0, h.A)(),
-                E = (0, p.S1)(),
-                g = u.pn.REVIEW;
+                g = (0, p.S1)(),
+                E = u.pn.REVIEW;
             (f === d.C.PREMIUM_CHECKOUT &&
                 null == C &&
-                (g = E.find((e) => e === u.pn.SKU_SELECT || e === u.pn.PLAN_SELECT)),
+                (E = g.find((e) => e === u.pn.SKU_SELECT || e === u.pn.PLAN_SELECT)),
                 i.useEffect(() => {
                     o ||
                         null == t ||
@@ -53,10 +53,10 @@ n.d(
                             ? l(u.pn.AWAITING_AUTHENTICATION)
                             : t === u.pn.AWAITING_AUTHENTICATION &&
                               (2 === n || 4 === n
-                                  ? null != g && l(g)
+                                  ? null != E && l(E)
                                   : 3 === n &&
                                     (a ? (null != s ? s() : l(u.pn.REVIEW)) : (r(c.h.COMPLETED), l(u.pn.CONFIRM)))));
-                }, [g, t, n, l, r, a, s, o]));
+                }, [E, t, n, l, r, a, s, o]));
         },
         oc: f,
     },

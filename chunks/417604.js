@@ -1,7 +1,7 @@
-n.d(t, { iB: () => C, Y0: () => E, A: () => g });
+n.d(t, { iB: () => C, Y0: () => g, A: () => E });
 var l = n(582128),
     i = n(164636),
-    r = n(125423),
+    r = n(682689),
     a = n(166403),
     s = n(459357),
     o = n(176095),
@@ -160,13 +160,13 @@ function C(e) {
         { walletCoversTotal: i, walletId: r, isWalletBalanceLoaded: a } = f({ giftCardsEnabled: l });
     return a && null != t && t === r && !i;
 }
-function E(e) {
+function g(e) {
     let t,
         n,
         { paymentSourceId: i, setPaymentSourceId: a, location: o, isReady: c = !0, subscriptionPaymentSourceId: C } = e,
-        { enabled: E } = (0, s.c)({ location: o }),
+        { enabled: g } = (0, s.c)({ location: o }),
         {
-            pendingPaymentSourceId: g,
+            pendingPaymentSourceId: E,
             hasInitialPaymentSourceSeed: S,
             hasAddedPaymentSourceThisSession: I,
             applyWalletBalance: y,
@@ -188,9 +188,9 @@ function E(e) {
             checkoutPaymentSources: e.get("checkoutPaymentSources"),
             dropdownPaymentSources: e.getDropdownPaymentSources(),
             storeGiftCardWallet: e.getGiftCardWallet(),
-            isSplitPaymentMode: e.getIsSplitPaymentMode({ giftCardsEnabled: E }),
+            isSplitPaymentMode: e.getIsSplitPaymentMode({ giftCardsEnabled: g }),
         })),
-        N = E ? T : null,
+        N = g ? T : null,
         j = b ? null : N,
         [R, O] = l.useState(null),
         M = null != N && i === N.id,
@@ -207,13 +207,13 @@ function E(e) {
                 subscriptionPaymentSourceId: C,
                 giftCardWallet: j,
                 isReady: c,
-                pendingPaymentSourceId: g,
+                pendingPaymentSourceId: E,
                 paymentSourceId: i,
-                giftCardsEnabled: E,
+                giftCardsEnabled: g,
                 hasInitialPaymentSourceSeed: S,
                 hasAddedPaymentSourceThisSession: I,
             }),
-            [x, _, C, j, c, g, i, E, S, I],
+            [x, _, C, j, c, E, i, g, S, I],
         );
     ((t = l.useRef(!1)),
         (n = l.useMemo(() => new m(w), [w])),
@@ -261,7 +261,7 @@ function E(e) {
             isWalletBalanceLoaded: V,
             isWalletCoverageLoading: Y,
             walletBalanceAmount: K,
-        } = f({ giftCardsEnabled: E }),
+        } = f({ giftCardsEnabled: g }),
         Z = null != K && K > 0,
         q = null != K && K <= 0,
         z = (y ?? A) === !0,
@@ -303,7 +303,7 @@ function E(e) {
         [N, b, z, B, M, F, H, Y, q, Z],
     );
     return {
-        giftCardsEnabled: E,
+        giftCardsEnabled: g,
         dropdownPaymentSources: _,
         dropdownPaymentSourceId: k,
         giftCardWallet: N,
@@ -319,7 +319,7 @@ function E(e) {
         isSplitPaymentMode: b,
     };
 }
-function g(e) {
+function E(e) {
     let { location: t, message: n } = e,
         o = (0, i.bG)([a.A], () => {
             let e = a.A.getPremiumTypeSubscription();

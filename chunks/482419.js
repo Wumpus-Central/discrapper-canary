@@ -5,7 +5,7 @@ var i = n(232423),
     r = n(860841),
     a = n(854354),
     s = n(744615),
-    o = n(125423),
+    o = n(682689),
     u = n(60498),
     c = n(146587);
 n.d(
@@ -33,15 +33,15 @@ n.d(
                           subscriptionTrial: d,
                           invoicePlanId: f ?? void 0,
                       }).lineItems;
-            let E = (0, a.lp)(h, { manualLineItems: C, includeTaxLineItem: !0 }),
-                g = (0, a.Dn)(h);
+            let g = (0, a.lp)(h, { manualLineItems: C, includeTaxLineItem: !0 }),
+                E = (0, a.Dn)(h);
             return (
-                null != g && E.push(g),
+                null != E && g.push(E),
                 (0, l.jsx)(s.Vm, {
                     label: c.intl.string(u.default.eoXh7B),
-                    lineItems: E,
+                    lineItems: g,
                     currency: h.currency,
-                    defaultExpanded: null != g,
+                    defaultExpanded: null != E,
                 })
             );
         },

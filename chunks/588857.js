@@ -10,7 +10,7 @@ let o = (0, n(945810).mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var u = n(125423);
+var u = n(682689);
 function c() {
     let {
             hasAcceptedTerms: e,

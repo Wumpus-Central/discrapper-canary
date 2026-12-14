@@ -6,7 +6,7 @@ var i = n(683071),
     s = n(708146),
     o = n(211083),
     u = n(655857),
-    c = n(125423),
+    c = n(682689),
     d = n(166532),
     m = n(142313),
     p = n(43420),
@@ -16,33 +16,33 @@ function C(e) {
     let { planError: t, hasSelectedPaymentElementSourceType: n } = e,
         { paymentError: l } = (0, o.o)(),
         { dropdownCurrencies: i } = (0, u.Jn)(),
-        { purchaseError: C, purchasePreviewError: E } = (0, c.t4)((e) => ({
+        { purchaseError: C, purchasePreviewError: g } = (0, c.t4)((e) => ({
             purchaseError: e.purchaseError,
             purchasePreviewError: e.purchasePreviewError,
         })),
-        g = null;
-    null != E
-        ? (g = E)
+        E = null;
+    null != g
+        ? (E = g)
         : null != l && (0, d.h5)(l, n)
-          ? (g = l)
+          ? (E = l)
           : null == C || s.r.isClosedCaptcha(C)
-            ? null != t && (g = t)
-            : (g = C);
+            ? null != t && (E = t)
+            : (E = C);
     let S = (0, p.s)(),
         I = (0, m.F)(),
         y = i.length > 1,
-        A = null != g ? g.message : "";
+        A = null != E ? E.message : "";
     return (
-        null != g &&
-            g instanceof r.Ey &&
-            (g.code === a.tG.CARD_DECLINED && y && (A = `${g.message} ${f.intl.string(f.t.iWvwQS)}`),
-            g.code === a.tG.INVALID_GIFT_REDEMPTION_FRAUD_REJECTED && (A = f.intl.string(f.t.ypuSd8)),
-            g.code === h.t02.BILLING_NON_REFUNDABLE_PAYMENT_SOURCE && (A = f.intl.string(f.t.mXMmWE)),
-            g.code === a.tG.INVALID_CURRENCY_FOR_PAYMENT_SOURCE && (A = f.intl.string(f.t.mC1Fjz)),
-            (g.code === a.tG.BILLING_SPENDING_LIMIT_REACHED || g.code === a.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED) &&
+        null != E &&
+            E instanceof r.Ey &&
+            (E.code === a.tG.CARD_DECLINED && y && (A = `${E.message} ${f.intl.string(f.t.iWvwQS)}`),
+            E.code === a.tG.INVALID_GIFT_REDEMPTION_FRAUD_REJECTED && (A = f.intl.string(f.t.ypuSd8)),
+            E.code === h.t02.BILLING_NON_REFUNDABLE_PAYMENT_SOURCE && (A = f.intl.string(f.t.mXMmWE)),
+            E.code === a.tG.INVALID_CURRENCY_FOR_PAYMENT_SOURCE && (A = f.intl.string(f.t.mC1Fjz)),
+            (E.code === a.tG.BILLING_SPENDING_LIMIT_REACHED || E.code === a.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED) &&
                 (A = S),
-            g.code === a.tG.INVALID_BILLING_ADDRESS && (A = I)),
-        { error: g, errorMessage: A }
+            E.code === a.tG.INVALID_BILLING_ADDRESS && (A = I)),
+        { error: E, errorMessage: A }
     );
 }
 n.d(

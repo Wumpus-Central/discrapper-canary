@@ -13,15 +13,15 @@ var l = n(477900),
     h = n(834730),
     f = n(28863),
     C = n(683071),
-    E = n(891197),
-    g = n(708146),
+    g = n(891197),
+    E = n(708146),
     S = n(125114),
     I = n(752266),
     y = n(901112),
     A = n(901930),
     v = n(725836),
     P = n(580133),
-    x = n(125423),
+    x = n(682689),
     _ = n(60498),
     T = n(146587),
     b = n(663466);
@@ -64,7 +64,7 @@ function R() {
                     if (!i() || null == a) return;
                     (await (0, I.$)(a, (0, S.rH)(n)), r(null));
                 } catch (e) {
-                    g.r.report({ site: "payment_authentication" }, e);
+                    E.r.report({ site: "payment_authentication" }, e);
                 } finally {
                     n.current = !1;
                 }
@@ -94,7 +94,7 @@ function O() {
         : (0, l.jsxs)("div", {
               className: b.kL,
               role: "status",
-              children: [(0, l.jsx)(E.N, {}), (0, l.jsx)(N, {}), (0, l.jsx)(j, {})],
+              children: [(0, l.jsx)(g.N, {}), (0, l.jsx)(N, {}), (0, l.jsx)(j, {})],
           });
 }
 function M() {
@@ -116,8 +116,8 @@ function w(e) {
         } = e,
         {
             paymentSourceId: C,
-            purchaseError: E,
-            setCheckoutCurrency: g,
+            purchaseError: g,
+            setCheckoutCurrency: E,
             isOrderSigningInProgress: S,
         } = (0, x.t4)((e) => ({
             paymentSourceId: e.paymentSourceId,
@@ -135,12 +135,12 @@ function w(e) {
             e.getIsReviewSubmitDisabled({ paymentSource: v, isWalletPurchaseDisabled: P, isTrial: r }),
         );
     i.useEffect(() => {
-        null != E && null != y.current && y.current.scrollIntoView({ behavior: "smooth" });
-    }, [E]);
+        null != g && null != y.current && y.current.scrollIntoView({ behavior: "smooth" });
+    }, [g]);
     let T = n.onBack,
         b = i.useCallback(() => {
-            (g(void 0), null != T && T());
-        }, [g, T]),
+            (E(void 0), null != T && T());
+        }, [E, T]),
         N = i.useMemo(() => t(), [t]),
         j = (0, l.jsx)(d.U, {
             ...n,

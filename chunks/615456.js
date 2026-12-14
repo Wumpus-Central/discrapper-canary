@@ -17,13 +17,13 @@ var d = n(830382),
     h = n(28863),
     f = n(696208),
     C = n(146587),
-    E = n(203949);
-function g(e) {
+    g = n(203949);
+function E(e) {
     let { className: t, isEmailResent: n, resendEmail: i } = e;
     return (0, l.jsx)("div", {
         className: t,
         children: (0, l.jsxs)("div", {
-            className: E.a,
+            className: g.a,
             children: [
                 (0, l.jsx)(m.D, { variant: "heading-xl/semibold", children: C.intl.string(C.t.Q03WWV) }),
                 (0, l.jsxs)("p", {
@@ -59,7 +59,7 @@ function y() {
         children: [
             (0, l.jsx)(s.A, {}),
             (0, l.jsx)(o.dZ, {
-                children: (0, l.jsx)(g, {
+                children: (0, l.jsx)(E, {
                     className: I.r,
                     isEmailResent: e,
                     resendEmail: async function () {
@@ -101,8 +101,8 @@ var L = n(534479),
     B = n(31823),
     H = n(655857),
     W = n(427675),
-    V = n(860215),
-    Y = n(125423),
+    V = n(638398),
+    Y = n(682689),
     K = n(652215),
     Z = n(682901);
 function q(e) {
@@ -119,11 +119,11 @@ function q(e) {
         p = (0, W.Hu)(),
         { isGift: h } = (0, b.Pv)(),
         [f, C] = i.useState(!0),
-        [E, g] = (0, A.yK)([T.A], () => [T.A.isFetchingCategories, T.A.error]);
+        [g, E] = (0, A.yK)([T.A], () => [T.A.isFetchingCategories, T.A.error]);
     return (i.useEffect(() => {
         let e = null != c;
-        p && o && e && C(E);
-    }, [p, o, c, E]),
+        p && o && e && C(g);
+    }, [p, o, c, g]),
     i.useEffect(() => {
         if (f || d || null == n) return;
         let e = m[n];
@@ -140,7 +140,7 @@ function q(e) {
         ? (0, l.jsx)(L.A, {})
         : d
           ? (0, l.jsx)(_.oO, {})
-          : null != g
+          : null != E
             ? (0, l.jsx)(M, {})
             : null;
 }
@@ -169,19 +169,19 @@ function z(e) {
             isExpressCheckoutEnabled: e.getIsExpressCheckoutEnabled("CheckoutSubscriptionPredicateStep"),
         })),
         { subscriptionTier: C } = m,
-        E = (0, x.Hp)(),
-        g = (0, k.A)(),
+        g = (0, x.Hp)(),
+        E = (0, k.A)(),
         { hasFetchedRelatedSubscriptionPlans: S, subscriptionPriceOptionsLoading: I } = (0, H.Jn)(),
         { isGift: y } = (0, b.Pv)(),
         T = (0, D.A)({ isGift: y, skuId: s }),
-        N = !g || !S || I || !a,
+        N = !E || !S || I || !a,
         j = (0, A.bG)([U.A], () => U.A.applicationIdsFetched.has(Z.tv));
     (0, P.A)(
         "Payment Modal",
         N,
         5,
         {
-            hasFetchedSubscriptions: g,
+            hasFetchedSubscriptions: E,
             hasFetchedSubscriptionPlans: S,
             subscriptionPriceOptionsLoading: I,
             hasFetchedPaymentSources: a,
@@ -192,7 +192,7 @@ function z(e) {
     return (i.useEffect(() => {
         (j || (0, v.LM)(Z.tv),
             N ||
-                E ||
+                g ||
                 (null == p || d
                     ? null != h
                         ? t(h)
@@ -206,10 +206,10 @@ function z(e) {
                               ? t(r.pn.PLAN_SELECT)
                               : t(r.pn.SKU_SELECT)
                     : t(r.pn.ADD_PAYMENT_STEPS, { emitPaymentFlowLoadedEvent: !0, trackedFromStep: p })));
-    }, [d, p, h, u, E, j, f, N, t, C, s, o, T, c, y, R, n]),
+    }, [d, p, h, u, g, j, f, N, t, C, s, o, T, c, y, R, n]),
     N)
         ? (0, l.jsx)(L.A, {})
-        : E
+        : g
           ? (0, l.jsx)(_.oO, {})
           : null;
 }

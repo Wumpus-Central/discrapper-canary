@@ -4,7 +4,7 @@ var l = n(582128),
     a = n(77528),
     s = n(563020),
     o = n(120700),
-    u = n(125423),
+    u = n(682689),
     c = n(652215),
     d = n(682901);
 n.d(
@@ -52,30 +52,30 @@ n.d(
                 { referralTrialOfferId: h } = m,
                 f = (0, a.V)(h),
                 C = !c && !p && null != t,
-                E = !!(C && null != f && (0, i.d)(f, t) && !c),
-                g = (0, r.O)(),
+                g = !!(C && null != f && (0, i.d)(f, t) && !c),
+                E = (0, r.O)(),
                 S =
                     null != t &&
-                    null != g &&
-                    null != g.discount &&
-                    null != g.discount.planIds &&
-                    g.discount.planIds.some((e) => d.hd[e].skuId === t),
-                I = !!(C && null != g && S),
+                    null != E &&
+                    null != E.discount &&
+                    null != E.discount.planIds &&
+                    E.discount.planIds.some((e) => d.hd[e].skuId === t),
+                I = !!(C && null != E && S),
                 y = l.useMemo(
-                    () => null != g && null != g.discount && null != e && (0, s.Ro)(e, g.discount.id),
-                    [g, e],
+                    () => null != E && null != E.discount && null != e && (0, s.Ro)(e, E.discount.id),
+                    [E, e],
                 );
             return l.useMemo(
                 () => ({
                     isPremium: n,
                     isPremiumGroupPurchase: c,
-                    isEligibleForTrial: E,
+                    isEligibleForTrial: g,
                     isEligibleForDiscount: I,
                     userTrialOffer: f,
-                    discountOffer: g,
+                    discountOffer: E,
                     currentInvoiceHasMatchingDiscountOffer: y,
                 }),
-                [n, c, E, I, f, g, y],
+                [n, c, g, I, f, E, y],
             );
         },
     },

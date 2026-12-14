@@ -10,11 +10,11 @@ var l = n(477900),
     d = n(834730),
     m = n(150934),
     p = n(939249),
-    h = n(125423),
+    h = n(682689),
     f = n(143133),
     C = n(418200),
-    E = n(773669),
-    g = n(97352),
+    g = n(773669),
+    E = n(97352),
     S = n(45938),
     I = n(927578),
     y = n(580630),
@@ -43,8 +43,8 @@ function M(e) {
         {
             setSelectedPlanId: f,
             isRecurringGift: C,
-            setIsRecurringGift: E,
-            loadId: g,
+            setIsRecurringGift: g,
+            loadId: E,
         } = (0, h.t4)((e) => ({
             setSelectedPlanId: e.setSelectedPlanId,
             isRecurringGift: e.isRecurringGift,
@@ -63,17 +63,17 @@ function M(e) {
         v = i.useCallback(
             (e) => {
                 (f(t),
-                    E(e),
+                    g(e),
                     e !== C &&
                         j.default.track(R.HAw.GIFTED_SUBSCRIPTION_RENEWAL_OPTION_SELECTED, {
                             is_recurring_gift: e,
                             subscription_plan_id: t,
                             gift_subscription_plan_id: e ? (0, A.o_)(t) : null,
-                            load_id: g,
+                            load_id: E,
                             location_stack: S,
                         }));
             },
-            [t, C, g, S, f, E],
+            [t, C, E, S, f, g],
         );
     return o
         ? (0, l.jsxs)("div", {
@@ -175,7 +175,7 @@ function B(e) {
             disabled: B,
             isRecurringGiftEnabled: H,
         } = e,
-        W = (0, c.bG)([E.default], () => E.default.locale),
+        W = (0, c.bG)([g.default], () => g.default.locale),
         {
             discountInfo: V,
             setSelectedPlanId: Y,
@@ -190,7 +190,7 @@ function B(e) {
         { giftRecipient: q } = (0, C.Pv)(),
         z = Z && (0, S.Ik)(q),
         { discountOffer: Q, discountAmountOff: $, applicablePlan: J } = V,
-        X = (0, c.bG)([g.A], () => g.A.get(u));
+        X = (0, c.bG)([E.A], () => E.A.get(u));
     o()(null != X, "Missing subscriptionPlan");
     let ee = (0, I.m6)(X.id),
         et = z && ee === x.PremiumTypes.TIER_2,

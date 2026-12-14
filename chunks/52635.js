@@ -6,7 +6,7 @@ var l = n(477900),
     o = n(120700),
     u = n(588857),
     c = n(677959),
-    d = n(125423),
+    d = n(682689),
     m = n(67480),
     p = n(418200),
     h = n(652215);
@@ -41,13 +41,13 @@ n.d(
                             () => (p === h.EZt.SOCIAL_LAYER_GAME_ITEM ? s.A.getApplication(f) : null),
                             [f, p],
                         ),
-                        { fetched: E, hasAlreadyLinked: g } = (0, a.RD)(C);
+                        { fetched: g, hasAlreadyLinked: E } = (0, a.RD)(C);
                     return {
                         type: l,
                         purchaseButtonText: n ?? o,
                         applicationName: C?.name,
                         applicationId: f,
-                        shouldAppendDisclaimer: i || (E && g),
+                        shouldAppendDisclaimer: i || (g && E),
                     };
                 })({ skuId: t, purchaseButtonText: i, isGift: o, checkoutLegalType: p });
             return (0, l.jsx)(c._P, { variant: C, paymentSourceType: n, immediateDelivery: f });

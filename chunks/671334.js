@@ -13,7 +13,7 @@ var l,
     h = n(184015),
     f = n(723702),
     C = n(652215);
-function E() {
+function g() {
     let e = p.A.getClient();
     null != e &&
         (0, h.j)().then((t) => {
@@ -27,7 +27,7 @@ function E() {
                 });
         });
 }
-function g() {
+function E() {
     let e = p.A.getClient();
     null != e &&
         (0, h.j)().then((t) => {
@@ -138,7 +138,7 @@ var A = n(391048),
     _ = n(822764),
     T = n(71804),
     b = n(624413),
-    N = n(125423),
+    N = n(682689),
     j = n(783327),
     R = n(825755),
     O = n(295405),
@@ -270,15 +270,15 @@ var ei = n(683071),
     eh = n(602853),
     ef = n(281595),
     eC = n(513098),
-    eE = n(151167);
-let eg = function (e) {
+    eg = n(151167);
+let eE = function (e) {
     let t = a.useRef(null),
         { stripeType: n, flipped: l, updateCompleted: i, onFocus: s, onBlur: o } = e,
         [u, c] = a.useState(eu.Be.UNKNOWN),
         [d, m] = a.useState(!1),
         [p, h] = a.useState(!1),
         [f, C] = a.useState(null),
-        [E, g] = a.useState({}),
+        [g, E] = a.useState({}),
         S = (0, em.useElements)(),
         I = a.useCallback(() => {
             if (null != S)
@@ -374,7 +374,7 @@ let eg = function (e) {
             if (null == e) return;
             let n = window.getComputedStyle(e),
                 l = n.getPropertyValue("font-family");
-            g({
+            E({
                 base: {
                     fontFamily: l,
                     fontWeight: n.getPropertyValue("font-weight"),
@@ -388,7 +388,7 @@ let eg = function (e) {
             className: eC.Zm,
             "data-stripe-type": n,
             children: [
-                (0, r.jsx)("div", { ref: t, className: ea()(eC.iw, eE.hF) }),
+                (0, r.jsx)("div", { ref: t, className: ea()(eC.iw, eg.hF) }),
                 (function () {
                     switch (n) {
                         case "cardNumber":
@@ -396,19 +396,19 @@ let eg = function (e) {
                                 children: [
                                     (0, r.jsx)(eu.Ay, { className: eC.Ie, type: u, flipped: l }),
                                     (0, r.jsx)(em.CardNumberElement, {
-                                        options: { style: E, placeholder: H.intl.string(H.t.gPRHfw), disableLink: !1 },
+                                        options: { style: g, placeholder: H.intl.string(H.t.gPRHfw), disableLink: !1 },
                                         className: T(),
                                     }),
                                 ],
                             });
                         case "cardExpiry":
                             return (0, r.jsx)(em.CardExpiryElement, {
-                                options: { style: E, placeholder: H.intl.string(H.t.xeEWQ6) },
+                                options: { style: g, placeholder: H.intl.string(H.t.xeEWQ6) },
                                 className: T(),
                             });
                         case "cardCvc":
                             return (0, r.jsx)(em.CardCvcElement, {
-                                options: { style: E, placeholder: H.intl.string(H.t.wZz04F) },
+                                options: { style: g, placeholder: H.intl.string(H.t.wZz04F) },
                                 className: T(),
                             });
                     }
@@ -432,10 +432,10 @@ let ey = function (e) {
     a.useEffect(() => () => {
         void 0 !== C && C(!1);
     });
-    let E = a.useCallback(() => {
+    let g = a.useCallback(() => {
         void 0 !== C && C(!0);
     }, [C]);
-    function g(e, t) {
+    function E(e, t) {
         t !== !!o[e] && u((n) => ({ ...n, [e]: t }));
     }
     let S = a.useCallback(
@@ -488,11 +488,11 @@ let ey = function (e) {
                                     title: () => H.intl.string(H.t.cVyJ3o),
                                     getClassNameForLayout: () => eI.c6,
                                     renderInput: () =>
-                                        (0, r.jsx)(eg, {
+                                        (0, r.jsx)(eE, {
                                             stripeType: "cardNumber",
                                             flipped: i,
-                                            updateCompleted: (e) => g("cardNumber", e),
-                                            onFocus: E,
+                                            updateCompleted: (e) => E("cardNumber", e),
+                                            onFocus: g,
                                         }),
                                 },
                             ],
@@ -505,10 +505,10 @@ let ey = function (e) {
                                     title: () => H.intl.string(H.t["CeBa/4"]),
                                     getClassNameForLayout: () => eI.ep,
                                     renderInput: () =>
-                                        (0, r.jsx)(eg, {
+                                        (0, r.jsx)(eE, {
                                             stripeType: "cardExpiry",
-                                            updateCompleted: (e) => g("cardExpiry", e),
-                                            onFocus: E,
+                                            updateCompleted: (e) => E("cardExpiry", e),
+                                            onFocus: g,
                                         }),
                                 },
                                 {
@@ -517,11 +517,11 @@ let ey = function (e) {
                                     title: () => H.intl.string(H.t.Fd3rOz),
                                     getClassNameForLayout: () => eI.ep,
                                     renderInput: () =>
-                                        (0, r.jsx)(eg, {
+                                        (0, r.jsx)(eE, {
                                             stripeType: "cardCvc",
-                                            updateCompleted: (e) => g("cardCvc", e),
+                                            updateCompleted: (e) => E("cardCvc", e),
                                             onFocus: () => {
-                                                (E(), s(!0));
+                                                (g(), s(!0));
                                             },
                                             onBlur: () => {
                                                 s(!1);
@@ -708,7 +708,7 @@ class ek extends a.PureComponent {
     }
     componentWillUnmount() {
         y(p.A.getPayPalClient(), { type: "BRAINTREE_TEARDOWN_PAYPAL_CLIENT" }).then(() => {
-            null != p.A.getClient() && g();
+            null != p.A.getClient() && E();
         });
     }
     render() {
@@ -738,7 +738,7 @@ class eF extends a.PureComponent {
     }
     componentWillUnmount() {
         y(p.A.getVenmoClient(), { type: "BRAINTREE_TEARDOWN_VENMO_CLIENT" }).then(() => {
-            null != p.A.getClient() && E();
+            null != p.A.getClient() && g();
         });
     }
     render() {
@@ -901,8 +901,8 @@ var eq = n(31823),
 let e4 = 0,
     e7 = null,
     e6 = null,
-    e5 = null;
-class e8 extends s.Ay.Store {
+    e8 = null;
+class e5 extends s.Ay.Store {
     static displayName = "BrowserCheckoutStateStore";
     get browserCheckoutState() {
         return e4;
@@ -914,15 +914,15 @@ class e8 extends s.Ay.Store {
         return e6;
     }
     get planId() {
-        return e5;
+        return e8;
     }
 }
-let e9 = new e8(u.h, {
+let e9 = new e5(u.h, {
     USER_PAYMENT_BROWSER_CHECKOUT_STARTED: function (e) {
         ((e4 = 1), (e7 = e.loadId));
     },
     USER_PAYMENT_BROWSER_CHECKOUT_DONE: function (e) {
-        e7 === e.loadId && ((e6 = e.skuId ?? null), (e5 = e.skuSubscriptionPlanId ?? null), (e4 = 2));
+        e7 === e.loadId && ((e6 = e.skuId ?? null), (e8 = e.skuSubscriptionPlanId ?? null), (e4 = 2));
     },
 });
 var te = n(682901),
@@ -950,8 +950,8 @@ function tn(e) {
             browserCheckoutStateSkuId: e9.skuId,
             browserCheckoutStatePlanId: e9.planId,
         })),
-        E = (0, eX.A)(),
-        { isGift: g } = (0, e2.Pv)(),
+        g = (0, eX.A)(),
+        { isGift: E } = (0, e2.Pv)(),
         [S, I] = a.useState(!1);
     switch (n) {
         case L.pn.AWAITING_BROWSER_CHECKOUT_GOOGLE_PAY:
@@ -968,8 +968,8 @@ function tn(e) {
                     (0, d.Ze)(c.loadId),
                     (0, e0.my)(
                         {
-                            planId: E?.id ?? te.gD.PREMIUM_MONTH_TIER_2,
-                            isGift: g,
+                            planId: g?.id ?? te.gD.PREMIUM_MONTH_TIER_2,
+                            isGift: E,
                             loadId: c.loadId,
                             paymentMethodType: t,
                         },
@@ -977,7 +977,7 @@ function tn(e) {
                     ));
             }, 1e3);
             return () => clearTimeout(e);
-        }, [E, g, c, i, I, S, t]),
+        }, [g, E, c, i, I, S, t]),
         a.useEffect(() => {
             (null !== h && (te.oz.includes(h) && ((0, eJ.ur)(h), (0, d.hP)()), o(h)),
                 null !== f && u(f),
@@ -1070,9 +1070,9 @@ function tc(e) {
         } = a,
         f = (0, j.S)(),
         { createSetupIntent: C } = (0, ta.x)(),
-        { contextMetadata: E } = (0, N.t4)((e) => ({ contextMetadata: e.contextMetadata })),
+        { contextMetadata: g } = (0, N.t4)((e) => ({ contextMetadata: e.contextMetadata })),
         {
-            isSubmittingCurrentStep: g,
+            isSubmittingCurrentStep: E,
             billingAddressState: S,
             setIsSubmittingCurrentStep: I,
             hasRedirectURL: y,
@@ -1105,7 +1105,7 @@ function tc(e) {
         onBack: _,
         primaryCTA: Z.Ay.CTAType.CONTINUE,
         primaryText: H.intl.string(H.t.PDTjLN),
-        primarySubmitting: g,
+        primarySubmitting: E,
         primaryDisabled: !S.isValid || v,
         onPrimary: async function () {
             I(!0);
@@ -1136,7 +1136,7 @@ function tc(e) {
                         {
                             site: "submit_address_step",
                             tags: { uses_payment_element: String(s), country: S.info.country },
-                            extra: { country: S.info.country, loadId: E.loadId },
+                            extra: { country: S.info.country, loadId: g.loadId },
                         },
                         e,
                     ),
@@ -1158,9 +1158,9 @@ function tp(e) {
             stripeElementsRef: h,
             remountAddressElement: f,
             onBackFromPaymentElement: C,
-            paymentElementReady: E,
+            paymentElementReady: g,
         } = c,
-        g = a.useCallback(async () => {
+        E = a.useCallback(async () => {
             n(!0);
             try {
                 if (null == p || !(0, td.eX)(p)) throw (0, d.ne)("Valid Payment Element source type not found", !0);
@@ -1194,14 +1194,14 @@ function tp(e) {
         primaryType: "submit",
         primaryText: H.intl.string(H.t.PDTjLN),
         primarySubmitting: i,
-        primaryDisabled: !E,
-        onPrimary: g,
+        primaryDisabled: !g,
+        onPrimary: E,
     });
 }
 var th = n(814935),
     tf = n(24404);
 let tC = new q.A("AddPaymentMethodSubstepRegistry.tsx");
-function tE(e) {
+function tg(e) {
     let { setCreditCardState: t, setBillingAddressState: n } = e,
         l = a.useCallback(
             (e, l) => {
@@ -1212,7 +1212,7 @@ function tE(e) {
         i = (0, s.bG)([R.A], () => R.A.error);
     return (0, r.jsx)(ej, { billingError: i, onCardInfoChange: l });
 }
-function tg(e) {
+function tE(e) {
     let { setIsSubmittingCurrentStep: t, setTokenState: n, isSubmittingCurrentStep: l, creditCardState: i } = e,
         { handleStepChange: a, onReturn: s } = ee(),
         o = (0, j.S)(),
@@ -1332,8 +1332,8 @@ function tx(e) {
 }
 let t_ = {
     [L.pn.CREDIT_CARD_INFORMATION]: {
-        renderStepBody: (e) => (0, r.jsx)(tE, { ...e }),
-        renderStepFooter: (e) => (0, r.jsx)(tg, { ...e }),
+        renderStepBody: (e) => (0, r.jsx)(tg, { ...e }),
+        renderStepFooter: (e) => (0, r.jsx)(tE, { ...e }),
     },
     [L.pn.AWAITING_BROWSER_CHECKOUT]: {
         renderStepBody: () => (0, r.jsx)(tS, {}),
@@ -1422,8 +1422,8 @@ function tT(e) {
             paymentElementSelectedType: h,
             stripeElementsRef: f,
             stripePaymentElementProps: C,
-            stripeAddressElementProps: E,
-            addressElementKey: g,
+            stripeAddressElementProps: g,
+            addressElementKey: E,
         } = i;
     return (0, r.jsx)(Q._i, {
         step: s,
@@ -1431,8 +1431,8 @@ function tT(e) {
         paymentElementSelectedType: h,
         stripeElementsRef: f,
         stripePaymentElementProps: C,
-        stripeAddressElementProps: E,
-        addressElementKey: g,
+        stripeAddressElementProps: g,
+        addressElementKey: E,
         billingAddressInfo: t.info,
         onSetupError: () => {
             (m(), a(), l(L.pn.CREDIT_CARD_INFORMATION));
@@ -1514,8 +1514,8 @@ function tk(e) {
             header: p,
             analyticsLocation: h,
             analyticsData: f,
-            overwriteSubscriptionPaymentSource: E = !1,
-            useCheckoutStep: g = !1,
+            overwriteSubscriptionPaymentSource: g = !1,
+            useCheckoutStep: E = !1,
             isEligibleForTrial: S = !1,
             allowDesktopRedirectPurchase: I = !1,
             toastContent: y,
@@ -1692,16 +1692,16 @@ function tk(e) {
                 completeSteps: ee,
                 analyticsLocation: h,
                 analyticsData: f,
-                overwriteSubscriptionPaymentSource: E,
+                overwriteSubscriptionPaymentSource: g,
             }),
-            [K, A, B, V, J, er, ea, es, h, c, u, ee, f, E],
+            [K, A, B, V, J, er, ea, es, h, c, u, ee, f, g],
         );
     if (!(B in t_))
         throw new T.v({ message: `Unexpected Add Payment sub-step: ${B}`, extraSentryInformation: { currentStep: B } });
     let { renderStepBody: eu, renderStepFooter: ec } = t_[B],
         ed = eu(t),
         em = ec(t);
-    return g
+    return E
         ? (0, r.jsxs)(r.Fragment, {
               children: [
                   S && (0, r.jsx)(k.A, { className: th.At, isEligibleForTrial: S }),
@@ -1761,7 +1761,7 @@ function tw(e) {
                         });
                     })
                         .then(() => {
-                            (g(), E());
+                            (E(), g());
                         })
                         .catch((e) => {
                             m.r.report({ site: "gateway_sdk_init", tags: { gateway: "braintree" } }, e);
