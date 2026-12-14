@@ -1,4 +1,4 @@
-n.d(t, { A: () => ec });
+n.d(t, { A: () => e_ });
 var i = n(477900),
     r = n(582128),
     a = n(192308),
@@ -9,56 +9,57 @@ var i = n(477900),
     c = n(503698),
     u = n.n(c),
     _ = n(855986),
-    E = n(28863),
-    A = n(834730),
-    f = n(866665),
-    h = n(559106),
-    I = n(7689),
-    p = n(475825),
-    m = n(234103),
-    g = n(442433),
-    T = n(390435),
-    S = n(775121),
-    N = n(662090);
-let C = (0, n(600975).C)({
+    E = n(646514),
+    A = n(28863),
+    f = n(834730),
+    h = n(866665),
+    I = n(559106),
+    p = n(7689),
+    m = n(475825),
+    g = n(234103),
+    T = n(442433),
+    S = n(390435),
+    N = n(775121),
+    C = n(662090);
+let O = (0, n(600975).C)({
     kind: "user",
     id: "2021-02_staff_qc_debugging",
     label: "Display QS scores in results. Not a real experiment",
     defaultConfig: { showScores: !1 },
     treatments: [{ id: 1, label: "Show scores in QS results", config: { showScores: !0 } }],
 });
-var O = n(12351),
-    R = n(915089),
-    y = n(719067),
-    L = n(858760),
-    b = n(734057),
-    D = n(458294),
-    v = n(71393),
-    P = n(290863),
-    M = n(217366),
-    U = n(309010),
-    w = n(607567),
-    G = n(234320),
-    x = n(203982),
-    k = n(975571),
-    F = n(320264),
-    B = n(615300),
-    V = n(451988),
-    H = n(844222),
-    j = n(652215),
-    W = n(146587),
-    Y = n(188854);
-let K = { friction: 15, tension: 100 };
-class $ extends r.PureComponent {
-    state = { shown: !1, translateY: new B.A.Value(0) };
-    static contextType = H.C;
+var R = n(12351),
+    y = n(915089),
+    L = n(719067),
+    b = n(858760),
+    D = n(734057),
+    v = n(458294),
+    P = n(71393),
+    M = n(290863),
+    U = n(217366),
+    w = n(309010),
+    G = n(607567),
+    x = n(234320),
+    k = n(203982),
+    F = n(975571),
+    B = n(320264),
+    V = n(615300),
+    H = n(451988),
+    j = n(844222),
+    W = n(652215),
+    Y = n(146587),
+    K = n(188854);
+let $ = { friction: 15, tension: 100 };
+class z extends r.PureComponent {
+    state = { shown: !1, translateY: new V.A.Value(0) };
+    static contextType = j.C;
     rootRef = r.createRef();
-    focusTimeout = new V.Ep();
+    focusTimeout = new H.Ep();
     componentDidMount() {
-        (this.setState({ shown: !0 }), x._.subscribe(j.jej.QUICKSWITCHER_RESULT_FOCUS, this.handleResultFocus));
+        (this.setState({ shown: !0 }), k._.subscribe(W.jej.QUICKSWITCHER_RESULT_FOCUS, this.handleResultFocus));
     }
     componentWillUnmount() {
-        (this.focusTimeout.stop(), x._.unsubscribe(j.jej.QUICKSWITCHER_RESULT_FOCUS, this.handleResultFocus));
+        (this.focusTimeout.stop(), k._.unsubscribe(W.jej.QUICKSWITCHER_RESULT_FOCUS, this.handleResultFocus));
     }
     componentDidUpdate() {
         let { hasQuery: e } = this.props;
@@ -77,34 +78,34 @@ class $ extends r.PureComponent {
     };
     springTo(e) {
         let { reducedMotion: t } = this.context;
-        !0 !== t.enabled && B.A.spring(this.state.translateY, { toValue: Math.min(e, 250), ...K }).start();
+        !0 !== t.enabled && V.A.spring(this.state.translateY, { toValue: Math.min(e, 250), ...$ }).start();
     }
     renderArrowGroup(e) {
         return (0, i.jsxs)("div", {
-            className: u()(Y.XN, e),
+            className: u()(K.XN, e),
             children: [
-                (0, i.jsx)(B.A.div, {
-                    className: u()(Y.Hf, Y.xM),
+                (0, i.jsx)(V.A.div, {
+                    className: u()(K.Hf, K.xM),
                     style: this.getStyle(),
-                    children: (0, i.jsx)("img", { alt: "", src: n(824829), className: Y.D6 }),
+                    children: (0, i.jsx)("img", { alt: "", src: n(824829), className: K.D6 }),
                 }),
                 (0, i.jsx)("div", {
-                    className: u()(Y.Hf, Y.JM),
-                    children: (0, i.jsx)("img", { alt: "", src: n(162206), className: Y.D6 }),
+                    className: u()(K.Hf, K.JM),
+                    children: (0, i.jsx)("img", { alt: "", src: n(162206), className: K.D6 }),
                 }),
                 (0, i.jsx)("div", {
-                    className: u()(Y.Hf, Y.QJ),
-                    children: (0, i.jsx)("img", { alt: "", src: n(298607), className: Y.D6 }),
+                    className: u()(K.Hf, K.QJ),
+                    children: (0, i.jsx)("img", { alt: "", src: n(298607), className: K.D6 }),
                 }),
             ],
         });
     }
     renderContent() {
         return (0, i.jsxs)("div", {
-            className: Y.fi,
+            className: K.fi,
             children: [
-                (0, i.jsx)("div", { className: Y.Iv, children: W.intl.string(W.t.Mp0IGK) }),
-                (0, i.jsx)("div", { className: Y.kp, children: W.intl.string(W.t["3CbpwH"]) }),
+                (0, i.jsx)("div", { className: K.Iv, children: Y.intl.string(Y.t.Mp0IGK) }),
+                (0, i.jsx)("div", { className: K.kp, children: Y.intl.string(Y.t["3CbpwH"]) }),
             ],
         });
     }
@@ -113,8 +114,8 @@ class $ extends r.PureComponent {
             { shown: t } = this.state;
         return (0, i.jsxs)("div", {
             ref: this.rootRef,
-            className: u()(Y.d$, { [Y.SP]: t, [Y.tG]: e }),
-            children: [this.renderContent(), this.renderArrowGroup(Y.__invalid_left), this.renderArrowGroup(Y.pG)],
+            className: u()(K.d$, { [K.SP]: t, [K.tG]: e }),
+            children: [this.renderContent(), this.renderArrowGroup(K.__invalid_left), this.renderArrowGroup(K.pG)],
         });
     }
     getStyle() {
@@ -135,103 +136,108 @@ class $ extends r.PureComponent {
               };
     }
 }
-var z = n(873040),
-    X = n(319593),
-    q = n(678436),
-    Q = n(736541);
-function J() {
+var X = n(873040),
+    q = n(319593),
+    Q = n(678436),
+    J = n(736541);
+let Z = parseFloat(E.A.space.PX_40);
+function ee() {
     return (0, i.jsxs)("div", {
-        className: q.p$,
+        className: Q.p$,
         children: [
-            (0, i.jsx)("div", { className: q.lv, children: W.intl.string(W.t.bpbATE) }),
+            (0, i.jsx)("div", { className: Q.lv, children: Y.intl.string(Y.t.bpbATE) }),
             (0, i.jsx)("div", {
-                className: q.PA,
-                children: (0, i.jsx)(E.Anchor, {
-                    href: k.A.getArticleURL(j.MVz.QUICK_SWITCHER_TUTORIAL),
-                    children: W.intl.string(W.t["4iPfEO"]),
+                className: Q.PA,
+                children: (0, i.jsx)(A.Anchor, {
+                    href: F.A.getArticleURL(W.MVz.QUICK_SWITCHER_TUTORIAL),
+                    children: Y.intl.string(Y.t["4iPfEO"]),
                 }),
             }),
         ],
     });
 }
-class Z extends r.Component {
+class et extends r.Component {
     static defaultProps = { unread: !1 };
     render() {
-        let e = v.A.getGuild(this.props.channel.guild_id);
-        return (0, i.jsx)(F.c3, {
+        let e = P.A.getGuild(this.props.channel.guild_id);
+        return (0, i.jsx)(B.c3, {
             ...this.props,
-            children: (0, i.jsx)(A.E, {
+            children: (0, i.jsx)(f.E, {
                 variant: "body-sm/medium",
                 color: "none",
-                className: q.MD,
+                className: Q.MD,
                 children: null != e ? e.name : null,
             }),
         });
     }
 }
-let ee = _.Ay.connectStores([M.Ay, b.A], (e) => {
+let en = _.Ay.connectStores([U.Ay, D.A], (e) => {
         let { channel: t } = e;
         return {
-            unread: M.Ay.hasUnread(t.id),
-            mentions: M.Ay.getMentionCount(t.id),
-            isMentionLowImportance: M.Ay.getIsMentionLowImportance(t.id),
-            category: b.A.getChannel(t.parent_id),
+            unread: U.Ay.hasUnread(t.id),
+            mentions: U.Ay.getMentionCount(t.id),
+            isMentionLowImportance: U.Ay.getIsMentionLowImportance(t.id),
+            category: D.A.getChannel(t.parent_id),
         };
-    })(Z),
-    et = _.Ay.connectStores([w.Ay], (e) => {
+    })(et),
+    ei = _.Ay.connectStores([G.Ay], (e) => {
         let { channel: t } = e;
         if (null == t.guild_id)
             throw Error("ConnectedVoiceChannel - somehow we got a voice channel with no guild_id...");
-        return { voiceStates: w.Ay.getVoiceStates(t.guild_id)[t.id] };
-    })(Z),
-    en = _.Ay.connectStores([D.default], (e) => {
+        return { voiceStates: G.Ay.getVoiceStates(t.guild_id)[t.id] };
+    })(et),
+    er = _.Ay.connectStores([v.default], (e) => {
         let { guild: t } = e;
-        return { unread: D.default.hasUnread(t.id) };
-    })(F.OS),
-    ei = _.Ay.connectStores([M.Ay, P.A], (e) => {
+        return { unread: v.default.hasUnread(t.id) };
+    })(B.OS),
+    ea = _.Ay.connectStores([U.Ay, M.A], (e) => {
         let { channel: t } = e,
             n = null,
-            i = P.A.getState().statuses;
+            i = M.A.getState().statuses;
         return (
-            t.recipients?.some((e) => i[e] === j.clD.ONLINE) && (n = j.clD.ONLINE),
-            { mentions: M.Ay.getMentionCount(t.id), status: n }
+            t.recipients?.some((e) => i[e] === W.clD.ONLINE) && (n = W.clD.ONLINE),
+            { mentions: U.Ay.getMentionCount(t.id), status: n }
         );
-    })(F.nG),
-    er = _.Ay.connectStores([b.A, M.Ay, P.A], (e) => {
+    })(B.nG),
+    es = _.Ay.connectStores([D.A, U.Ay, M.A], (e) => {
         let { user: t } = e,
-            n = b.A.getDMFromUserId(t.id);
+            n = D.A.getDMFromUserId(t.id);
         return {
-            mentions: null != n ? M.Ay.getMentionCount(n) : 0,
-            status: P.A.getStatus(t.id),
-            isMobile: P.A.isMobileOnline(t.id),
+            mentions: null != n ? U.Ay.getMentionCount(n) : 0,
+            status: M.A.getStatus(t.id),
+            isMobile: M.A.isMobileOnline(t.id),
         };
-    })(F.KJ);
-function ea(e, t, n) {
+    })(B.KJ);
+function el(e, t, n) {
     return (0, i.jsx)(
-        f.m,
-        { __unsupportedReactNodeAsText: n, children: (0, i.jsx)("span", { className: q.ZT, children: t }) },
+        h.m,
+        { __unsupportedReactNodeAsText: n, children: (0, i.jsx)("span", { className: Q.ZT, children: t }) },
         e,
     );
 }
-class es extends r.PureComponent {
+class eo extends r.PureComponent {
     scrollerRef = r.createRef();
     inputRef = r.createRef();
-    _listId = (0, R.Ld)();
+    _listId = (0, y.Ld)();
     state = { query: this.props.query, mouseFocusDisabled: !0 };
     componentDidMount() {
-        (S.A.disable(), S.A.enableTemp(T.w));
+        (N.A.disable(), N.A.enableTemp(S.w));
     }
     componentWillUnmount() {
-        (S.A.disableTemp(), S.A.enable());
+        (N.A.disableTemp(), N.A.enable());
     }
     componentDidUpdate(e, t) {
         let { mouseFocusDisabled: n, query: i } = this.state,
             { selectedIndex: r } = this.props,
             { current: a } = this.scrollerRef;
-        null != a &&
-            (i !== t.query
-                ? a.scrollTo({ to: 0 })
-                : n && r >= 0 && a.scrollToIndex({ section: 0, row: r, padding: this.props.twoLineRows ? 14 : 10 }));
+        if (null != a) {
+            if (i !== t.query) a.scrollTo({ to: 0 });
+            else if (n && r >= 0)
+                if (this.props.twoLineRows) {
+                    let [e, t] = a.getScrollPosition(0, r);
+                    a.scrollIntoViewRect({ start: e - Z, end: e + t + 14 });
+                } else a.scrollToIndex({ section: 0, row: r, padding: parseFloat(E.A.space.PX_10) });
+        }
     }
     close() {
         (0, o.jD)();
@@ -251,13 +257,13 @@ class es extends r.PureComponent {
         this.state.mouseFocusDisabled || (0, o.wf)(this.props.results.indexOf(e));
     };
     selectResult = (e) => {
-        (0, o.F6)(e, this.props.queryMode === N.rD.TEXT_CHANNEL);
+        (0, o.F6)(e, this.props.queryMode === C.rD.TEXT_CHANNEL);
     };
     handleContextMenu = (e) => {
         let t = this.props.results[this.props.selectedIndex];
         switch (t.type) {
-            case N.rD.GUILD:
-                return (0, g.L3)(e, async () => {
+            case C.rD.GUILD:
+                return (0, T.L3)(e, async () => {
                     let { default: e } = await Promise.all([
                         n.e(35316),
                         n.e(876364),
@@ -942,18 +948,18 @@ class es extends r.PureComponent {
                     ]).then(n.bind(n, 587369));
                     return (n) => (0, i.jsx)(e, { ...n, guild: t.record, onSelect: o.jD, hideSettings: !0 });
                 });
-            case N.rD.TEXT_CHANNEL:
-            case N.rD.VOICE_CHANNEL:
+            case C.rD.TEXT_CHANNEL:
+            case C.rD.VOICE_CHANNEL:
                 let r = t.record,
-                    a = v.A.getGuild(r.getGuildId());
+                    a = P.A.getGuild(r.getGuildId());
                 if (null == a) return;
                 switch (r.type) {
-                    case j.rbe.GUILD_TEXT:
-                    case j.rbe.GUILD_ANNOUNCEMENT:
-                    case j.rbe.GUILD_FORUM:
-                    case j.rbe.GUILD_MEDIA:
-                    case j.rbe.GUILD_APP:
-                        return (0, g.L3)(e, async () => {
+                    case W.rbe.GUILD_TEXT:
+                    case W.rbe.GUILD_ANNOUNCEMENT:
+                    case W.rbe.GUILD_FORUM:
+                    case W.rbe.GUILD_MEDIA:
+                    case W.rbe.GUILD_APP:
+                        return (0, T.L3)(e, async () => {
                             let { default: e } = await Promise.all([
                                 n.e(926132),
                                 n.e(393336),
@@ -1011,9 +1017,9 @@ class es extends r.PureComponent {
                             ]).then(n.bind(n, 823255));
                             return (t) => (0, i.jsx)(e, { ...t, channel: r, guild: a, onSelect: o.jD });
                         });
-                    case j.rbe.GUILD_VOICE:
-                    case j.rbe.GUILD_STAGE_VOICE:
-                        return (0, g.L3)(e, async () => {
+                    case W.rbe.GUILD_VOICE:
+                    case W.rbe.GUILD_STAGE_VOICE:
+                        return (0, T.L3)(e, async () => {
                             let { default: e } = await Promise.all([
                                 n.e(926132),
                                 n.e(393336),
@@ -1053,10 +1059,10 @@ class es extends r.PureComponent {
                             ]).then(n.bind(n, 428631));
                             return (t) => (0, i.jsx)(e, { ...t, channel: r, guild: a, onSelect: o.jD });
                         });
-                    case j.rbe.ANNOUNCEMENT_THREAD:
-                    case j.rbe.PUBLIC_THREAD:
-                    case j.rbe.PRIVATE_THREAD:
-                        return (0, g.L3)(e, async () => {
+                    case W.rbe.ANNOUNCEMENT_THREAD:
+                    case W.rbe.PUBLIC_THREAD:
+                    case W.rbe.PRIVATE_THREAD:
+                        return (0, T.L3)(e, async () => {
                             let { default: e } = await Promise.all([
                                 n.e(926132),
                                 n.e(393336),
@@ -1079,8 +1085,8 @@ class es extends r.PureComponent {
                             ]).then(n.bind(n, 949488));
                             return (t) => (0, i.jsx)(e, { ...t, channel: r, onSelect: o.jD });
                         });
-                    case j.rbe.GUILD_STORE:
-                        return (0, g.L3)(e, async () => {
+                    case W.rbe.GUILD_STORE:
+                        return (0, T.L3)(e, async () => {
                             let { default: e } = await Promise.all([
                                 n.e(926132),
                                 n.e(603998),
@@ -1094,8 +1100,8 @@ class es extends r.PureComponent {
                             ]).then(n.bind(n, 313140));
                             return (t) => (0, i.jsx)(e, { ...t, channel: r, guild: a, onSelect: o.jD });
                         });
-                    case j.rbe.GUILD_DIRECTORY:
-                        return (0, g.L3)(e, async () => {
+                    case W.rbe.GUILD_DIRECTORY:
+                        return (0, T.L3)(e, async () => {
                             let { default: e } = await Promise.all([
                                 n.e(926132),
                                 n.e(430997),
@@ -1106,8 +1112,8 @@ class es extends r.PureComponent {
                         });
                 }
                 break;
-            case N.rD.GROUP_DM:
-                return (0, g.L3)(e, async () => {
+            case C.rD.GROUP_DM:
+                return (0, T.L3)(e, async () => {
                     let { default: e } = await Promise.all([
                         n.e(926132),
                         n.e(393336),
@@ -1130,12 +1136,12 @@ class es extends r.PureComponent {
                         (0, i.jsx)(e, {
                             ...n,
                             channel: t.record,
-                            selected: U.Ay.getChannelId() === t.record.id,
+                            selected: w.Ay.getChannelId() === t.record.id,
                             onSelect: o.jD,
                         });
                 });
-            case N.rD.USER:
-                return (0, g.L3)(e, async () => {
+            case C.rD.USER:
+                return (0, T.L3)(e, async () => {
                     let { default: e } = await Promise.all([
                         n.e(790484),
                         n.e(463317),
@@ -1157,7 +1163,7 @@ class es extends r.PureComponent {
     };
     handleKeyDown = (e) => {
         (!1 === this.state.mouseFocusDisabled && this.setState({ mouseFocusDisabled: !0 }),
-            (0, X.W)(e, {
+            (0, q.W)(e, {
                 query: this.state.query,
                 results: this.props.results,
                 selectedIndex: this.props.selectedIndex,
@@ -1166,7 +1172,7 @@ class es extends r.PureComponent {
                 onSelectIndex: o.wf,
                 onAltEnter: this.handleContextMenu,
                 onPick: (e, t) => {
-                    (t.metaKey || t.ctrlKey) && (0, L.Z6)("QuickSwitcher") ? (0, o.$U)(e) : this.selectResult(e);
+                    (t.metaKey || t.ctrlKey) && (0, b.Z6)("QuickSwitcher") ? (0, o.$U)(e) : this.selectResult(e);
                 },
             }));
     };
@@ -1183,10 +1189,10 @@ class es extends r.PureComponent {
         let { selectedIndex: e, results: t, twoLineRows: n } = this.props,
             { query: r } = this.state,
             a = t.length > 0 && "" !== r,
-            s = (0, i.jsx)(h.vN, {
+            s = (0, i.jsx)(I.vN, {
                 children: (0, i.jsx)("input", {
-                    className: u()(q.hF, Q["body-lg/normal"]),
-                    "aria-label": W.intl.string(W.t.ZvKwYa),
+                    className: u()(Q.hF, J["body-lg/normal"]),
+                    "aria-label": Y.intl.string(Y.t.ZvKwYa),
                     ref: this.inputRef,
                     type: "text",
                     role: "combobox",
@@ -1194,7 +1200,7 @@ class es extends r.PureComponent {
                     "aria-expanded": a,
                     "aria-activedescendant": a ? this.getRowId(e) : void 0,
                     "aria-autocomplete": "list",
-                    placeholder: W.intl.string(W.t.VtvewW),
+                    placeholder: Y.intl.string(Y.t.VtvewW),
                     onChange: this.handleInputChange,
                     onKeyDown: this.handleKeyDown,
                     value: this.state.query,
@@ -1204,15 +1210,15 @@ class es extends r.PureComponent {
             });
         return (0, i.jsxs)(i.Fragment, {
             children: [
-                (0, i.jsx)(G.EG, { event: j.jej.GLOBAL_CLIPBOARD_PASTE, handler: this.handleGlobalPaste }),
+                (0, i.jsx)(x.EG, { event: W.jej.GLOBAL_CLIPBOARD_PASTE, handler: this.handleGlobalPaste }),
                 n
                     ? (0, i.jsxs)("div", {
-                          className: q.Rt,
+                          className: Q.Rt,
                           children: [
-                              (0, i.jsx)(I.MagnifyingGlassIcon, {
+                              (0, i.jsx)(p.MagnifyingGlassIcon, {
                                   size: "refresh_sm",
                                   color: "currentColor",
-                                  className: q.qc,
+                                  className: Q.qc,
                               }),
                               s,
                           ],
@@ -1228,44 +1234,44 @@ class es extends r.PureComponent {
         let e = () => {
             let { query: e } = this.state,
                 { results: t } = this.props;
-            if (0 === t.length && e.length > 0) return (0, i.jsx)(J, {});
+            if (0 === t.length && e.length > 0) return (0, i.jsx)(ee, {});
             if (0 === t.length) return null;
-            let n = this.props.twoLineRows ? p.OZ : p.Ei;
+            let n = this.props.twoLineRows ? m.OZ : m.Ei;
             return (0, i.jsx)(n, {
                 innerId: this._listId,
                 innerRole: "listbox",
-                "aria-label": W.intl.string(W.t.Wef5Do),
+                "aria-label": Y.intl.string(Y.t.Wef5Do),
                 ref: this.scrollerRef,
                 sectionHeight: 0,
                 rowHeight: this.props.twoLineRows ? this.getTwoLineRowHeight : 34,
                 paddingBottom: this.props.twoLineRows ? 14 : 10,
                 sections: [t.length],
-                className: q.XG,
+                className: Q.XG,
                 renderRow: this.renderRow,
                 renderSection: this.renderSection,
             });
         };
-        return (0, i.jsx)("div", { className: q.sN, children: e() });
+        return (0, i.jsx)("div", { className: Q.sN, children: e() });
     }
     focusNode(e) {
-        x._.dispatch(j.jej.QUICKSWITCHER_RESULT_FOCUS, { node: e });
+        k._.dispatch(W.jej.QUICKSWITCHER_RESULT_FOCUS, { node: e });
     }
     getRowId(e) {
         return `quick-switcher-${this._listId}-item-${e}`;
     }
-    getTwoLineRowHeight = (e, t) => (this.props.results[t]?.type !== N.rD.HEADER ? 50 : 0 === t ? 22 : 32);
+    getTwoLineRowHeight = (e, t) => (this.props.results[t]?.type !== C.rD.HEADER ? 50 : 0 === t ? 22 : 40);
     renderRow = (e) => {
         let { row: t } = e,
             n = this.props.results[t],
             { selectedIndex: r, twoLineRows: a } = this.props,
-            { showScores: s } = C.getCurrentConfig({ location: "62f4be_1" }, { autoTrackExposure: !1 });
-        if (a && n.type === N.rD.HEADER)
+            { showScores: s } = O.getCurrentConfig({ location: "62f4be_1" }, { autoTrackExposure: !1 });
+        if (a && n.type === C.rD.HEADER)
             return (0, i.jsx)(
                 "div",
                 {
                     role: "presentation",
-                    className: 0 === t ? q.Gh : q.qz,
-                    children: (0, i.jsx)(A.E, {
+                    className: 0 === t ? Q.Gh : Q.qz,
+                    children: (0, i.jsx)(f.E, {
                         variant: "body-sm/medium",
                         color: "text-muted",
                         lineClamp: 1,
@@ -1276,9 +1282,9 @@ class es extends r.PureComponent {
             );
         if (a)
             return (0, i.jsx)(
-                z.A,
+                X.A,
                 {
-                    className: q.DL,
+                    className: Q.DL,
                     id: this.getRowId(t),
                     focused: r >= 0 && t === r,
                     onClick: () => this.selectResult(n),
@@ -1291,39 +1297,9 @@ class es extends r.PureComponent {
                 `${n.type}-${n.record.id}`,
             );
         switch (n.type) {
-            case N.rD.HEADER:
-                return (0, i.jsx)(F.Y9, { children: n.record.text }, `${n.type}-${n.record.id}`);
-            case N.rD.TEXT_CHANNEL:
-                return (0, i.jsx)(
-                    ee,
-                    {
-                        id: this.getRowId(t),
-                        focused: r >= 0 && t === r,
-                        onClick: () => this.selectResult(n),
-                        onMouseEnter: () => this.focusResult(n),
-                        onFocus: this.focusNode,
-                        onContextMenu: this.handleContextMenu,
-                        channel: n.record,
-                        score: s ? n.score : void 0,
-                    },
-                    `${n.type}-${n.record.id}`,
-                );
-            case N.rD.VOICE_CHANNEL:
-                return (0, i.jsx)(
-                    et,
-                    {
-                        id: this.getRowId(t),
-                        focused: r >= 0 && t === r,
-                        onClick: () => this.selectResult(n),
-                        onMouseEnter: () => this.focusResult(n),
-                        onFocus: this.focusNode,
-                        onContextMenu: this.handleContextMenu,
-                        channel: n.record,
-                        score: s ? n.score : void 0,
-                    },
-                    `${n.type}-${n.record.id}`,
-                );
-            case N.rD.GUILD:
+            case C.rD.HEADER:
+                return (0, i.jsx)(B.Y9, { children: n.record.text }, `${n.type}-${n.record.id}`);
+            case C.rD.TEXT_CHANNEL:
                 return (0, i.jsx)(
                     en,
                     {
@@ -1333,29 +1309,12 @@ class es extends r.PureComponent {
                         onMouseEnter: () => this.focusResult(n),
                         onFocus: this.focusNode,
                         onContextMenu: this.handleContextMenu,
-                        guild: n.record,
-                        inlineLabel: W.intl.string(W.t["5qyruI"]),
+                        channel: n.record,
                         score: s ? n.score : void 0,
                     },
                     `${n.type}-${n.record.id}`,
                 );
-            case N.rD.USER:
-                return (0, i.jsx)(
-                    er,
-                    {
-                        id: this.getRowId(t),
-                        focused: r >= 0 && t === r,
-                        onClick: () => this.selectResult(n),
-                        onMouseEnter: () => this.focusResult(n),
-                        onFocus: this.focusNode,
-                        onContextMenu: this.handleContextMenu,
-                        user: n.record,
-                        comparator: n.comparator,
-                        score: s ? n.score : void 0,
-                    },
-                    `${n.type}-${n.record.id}`,
-                );
-            case N.rD.GROUP_DM:
+            case C.rD.VOICE_CHANNEL:
                 return (0, i.jsx)(
                     ei,
                     {
@@ -1370,9 +1329,56 @@ class es extends r.PureComponent {
                     },
                     `${n.type}-${n.record.id}`,
                 );
-            case N.rD.APPLICATION:
+            case C.rD.GUILD:
                 return (0, i.jsx)(
-                    F.lg,
+                    er,
+                    {
+                        id: this.getRowId(t),
+                        focused: r >= 0 && t === r,
+                        onClick: () => this.selectResult(n),
+                        onMouseEnter: () => this.focusResult(n),
+                        onFocus: this.focusNode,
+                        onContextMenu: this.handleContextMenu,
+                        guild: n.record,
+                        inlineLabel: Y.intl.string(Y.t["5qyruI"]),
+                        score: s ? n.score : void 0,
+                    },
+                    `${n.type}-${n.record.id}`,
+                );
+            case C.rD.USER:
+                return (0, i.jsx)(
+                    es,
+                    {
+                        id: this.getRowId(t),
+                        focused: r >= 0 && t === r,
+                        onClick: () => this.selectResult(n),
+                        onMouseEnter: () => this.focusResult(n),
+                        onFocus: this.focusNode,
+                        onContextMenu: this.handleContextMenu,
+                        user: n.record,
+                        comparator: n.comparator,
+                        score: s ? n.score : void 0,
+                    },
+                    `${n.type}-${n.record.id}`,
+                );
+            case C.rD.GROUP_DM:
+                return (0, i.jsx)(
+                    ea,
+                    {
+                        id: this.getRowId(t),
+                        focused: r >= 0 && t === r,
+                        onClick: () => this.selectResult(n),
+                        onMouseEnter: () => this.focusResult(n),
+                        onFocus: this.focusNode,
+                        onContextMenu: this.handleContextMenu,
+                        channel: n.record,
+                        score: s ? n.score : void 0,
+                    },
+                    `${n.type}-${n.record.id}`,
+                );
+            case C.rD.APPLICATION:
+                return (0, i.jsx)(
+                    B.lg,
                     {
                         id: this.getRowId(t),
                         focused: r >= 0 && t === r,
@@ -1383,9 +1389,9 @@ class es extends r.PureComponent {
                     },
                     `${n.type}-${n.record.id}`,
                 );
-            case N.rD.GAME_PROFILE:
+            case C.rD.GAME_PROFILE:
                 return (0, i.jsx)(
-                    F.IH,
+                    B.IH,
                     {
                         id: this.getRowId(t),
                         focused: r >= 0 && t === r,
@@ -1393,14 +1399,14 @@ class es extends r.PureComponent {
                         onMouseEnter: () => this.focusResult(n),
                         onFocus: this.focusNode,
                         game: n.record,
-                        inlineLabel: W.intl.string(W.t["9CHfCO"]),
-                        children: (0, i.jsx)(y.A, { platforms: n.record.platformAvailability }),
+                        inlineLabel: Y.intl.string(Y.t["9CHfCO"]),
+                        children: (0, i.jsx)(L.A, { platforms: n.record.platformAvailability }),
                     },
                     `${n.type}-${n.record.id}`,
                 );
-            case N.rD.LINK:
+            case C.rD.LINK:
                 return (0, i.jsx)(
-                    F.N_,
+                    B.N_,
                     {
                         focused: r >= 0 && t === r,
                         onClick: () => this.selectResult(n),
@@ -1413,9 +1419,9 @@ class es extends r.PureComponent {
                     },
                     `${n.type}-${n.record.id}`,
                 );
-            case N.rD.IN_APP_NAVIGATION:
+            case C.rD.IN_APP_NAVIGATION:
                 return (0, i.jsx)(
-                    F.vw,
+                    B.vw,
                     {
                         focused: r >= 0 && t === r,
                         onClick: () => this.selectResult(n),
@@ -1434,47 +1440,47 @@ class es extends r.PureComponent {
     };
     renderProtip() {
         let e = {
-            userSymbolHook: (e, t) => ea(t, N.AT.USER, W.intl.string(W.t.GQRCGn)),
-            textChannelSymbolHook: (e, t) => ea(t, N.AT.TEXT_CHANNEL, W.intl.string(W.t.wrwhuZ)),
-            voiceChannelSymbolHook: (e, t) => ea(t, N.AT.VOICE_CHANNEL, W.intl.string(W.t["jz+hJp"])),
-            guildSymbolHook: (e, t) => ea(t, N.AT.GUILD, W.intl.string(W.t.WuwCWi)),
-            helpdeskArticle: k.A.getArticleURL(j.MVz.QUICK_SWITCHER_TUTORIAL),
+            userSymbolHook: (e, t) => el(t, C.AT.USER, Y.intl.string(Y.t.GQRCGn)),
+            textChannelSymbolHook: (e, t) => el(t, C.AT.TEXT_CHANNEL, Y.intl.string(Y.t.wrwhuZ)),
+            voiceChannelSymbolHook: (e, t) => el(t, C.AT.VOICE_CHANNEL, Y.intl.string(Y.t["jz+hJp"])),
+            guildSymbolHook: (e, t) => el(t, C.AT.GUILD, Y.intl.string(Y.t.WuwCWi)),
+            helpdeskArticle: F.A.getArticleURL(W.MVz.QUICK_SWITCHER_TUTORIAL),
         };
-        return (0, i.jsx)(O.A, {
-            className: u()(q.PP, { [q.ov]: this.state.query.length > 0 }),
-            type: O.A.Types.INLINE,
-            children: W.intl.format(W.t.BGHbLb, {
+        return (0, i.jsx)(R.A, {
+            className: u()(Q.PP, { [Q.ov]: this.state.query.length > 0 }),
+            type: R.A.Types.INLINE,
+            children: Y.intl.format(Y.t.BGHbLb, {
                 ...e,
-                gameProfileSymbolHook: (e, t) => ea(t, N.AT.GAME_PROFILE, W.intl.string(W.t.MfbDzS)),
+                gameProfileSymbolHook: (e, t) => el(t, C.AT.GAME_PROFILE, Y.intl.string(Y.t.MfbDzS)),
             }),
         });
     }
     renderTutorial() {
         let { query: e } = this.state,
             { seenTutorial: t, results: n } = this.props;
-        return t ? null : (0, i.jsx)($, { hasQuery: e.length > 0 && n.length > 0 });
+        return t ? null : (0, i.jsx)(z, { hasQuery: e.length > 0 && n.length > 0 });
     }
     render() {
-        return (0, i.jsx)(m.d, {
-            "aria-label": W.intl.string(W.t.ZvKwYa),
+        return (0, i.jsx)(g.d, {
+            "aria-label": Y.intl.string(Y.t.ZvKwYa),
             size: "lg",
             transitionState: this.props.transitionState,
             onClose: this.props.onClose,
             children: (0, i.jsxs)("div", {
-                className: u()(q.rs, { [q.GV]: this.props.twoLineRows }),
+                className: u()(Q.rs, { [Q.GV]: this.props.twoLineRows }),
                 onMouseMove: this.handleMouseMove,
                 children: [this.renderInput(), this.renderResults(), this.renderProtip(), this.renderTutorial()],
             }),
         });
     }
 }
-function el(e) {
+function ed(e) {
     let t = (0, _.cf)([d.A], () => d.A.getProps()),
-        n = (0, L.SU)("QuickSwitcherRows");
-    return (0, i.jsx)(es, { ...t, ...e, twoLineRows: n });
+        n = (0, b.SU)("QuickSwitcherRows");
+    return (0, i.jsx)(eo, { ...t, ...e, twoLineRows: n });
 }
-let eo = "QUICK_SWITCHER_MODAL_KEY";
-class ed extends l.A {
+let ec = "QUICK_SWITCHER_MODAL_KEY";
+class eu extends l.A {
     _initialize() {
         (s.h.subscribe("QUICKSWITCHER_SHOW", this.handleShow), s.h.subscribe("QUICKSWITCHER_HIDE", this.handleHide));
     }
@@ -1485,11 +1491,11 @@ class ed extends l.A {
     handleShow() {
         !d.A.isOpen() ||
             d.A.isTabPicker() ||
-            (0, a.kB)(eo) ||
-            (0, a.qf)((e) => (0, i.jsx)(el, { ...e }), { modalKey: eo, instant: !0, onCloseCallback: o.jD });
+            (0, a.kB)(ec) ||
+            (0, a.qf)((e) => (0, i.jsx)(ed, { ...e }), { modalKey: ec, instant: !0, onCloseCallback: o.jD });
     }
     handleHide() {
-        (0, a.Oo)(eo);
+        (0, a.Oo)(ec);
     }
 }
-let ec = new ed();
+let e_ = new eu();
