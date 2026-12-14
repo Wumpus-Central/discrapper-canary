@@ -149,5 +149,8 @@ n.d(
                 });
             return (0, A.N0)(o.body, t);
         },
+        xt: function () {
+            s.h.dispatch({ type: "SOUNDBOARD_MARK_NITRO_SOUNDS_SEEN" });
+        },
     },
 );
