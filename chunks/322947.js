@@ -1306,7 +1306,7 @@ class W extends N.A {
         this.conn.startSamplesLocalPlayback(e, { sampleRate: t.sampleRate, volume: n }, r, i);
     }
     stopAllSamplesLocalPlayback() {
-        this.conn.stopAllSamplesLocalPlayback();
+        this.conn.stopAllSamplesLocalPlayback?.();
     }
     stopSamplesLocalPlayback(e) {
         this.conn.stopSamplesLocalPlayback?.(e);
