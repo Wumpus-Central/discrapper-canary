@@ -2022,6 +2022,7 @@ function lI(e) {
                                                     themeType: lT.d.POPOUT,
                                                     onClose: n,
                                                     shouldGlowTenureBadge: G.current,
+                                                    shouldHideUnreadDot: !J,
                                                 }),
                                             }),
                                             (0, l.jsx)(nC.A, { isPremiumUser: R, onInteraction: n }),
@@ -3298,7 +3299,7 @@ function rP(e) {
         }, [a]),
         A = eh.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rM.A)("1797287438454", !0);
+        let e = (0, rM.A)("1797287558433", !0);
         t =
             null != e
                 ? eX.intl.formatToPlainString(eX.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
