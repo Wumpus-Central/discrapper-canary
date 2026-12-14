@@ -469,25 +469,27 @@ function T(e) {
     });
 }
 function z(e) {
-    let { transitionState: l, onClose: t, trace: a } = e,
-        r = a?.name ?? $.intl.string(N.default.X5yRea);
+    let { transitionState: l, onClose: t, returnRef: a, trace: r, emptyMessage: o, headerAction: d } = e,
+        i = r?.name ?? $.intl.string(N.default.X5yRea);
     return (0, n.jsxs)(h.d, {
         transitionState: l,
         onClose: t,
+        returnRef: a,
         size: "xxl",
         maxHeight: "viewport",
-        "aria-label": r,
+        "aria-label": i,
         children: [
-            (0, n.jsx)(j.rQ, { title: r }),
-            null == a
+            (0, n.jsx)(j.rQ, { title: i, trailing: d }),
+            null == r
                 ? (0, n.jsx)(u.c, {
                       children: (0, n.jsx)(s.E, {
                           variant: "body-sm/normal",
                           color: "text-muted",
-                          children: $.intl.string(N.default.nUFNQz),
+                          role: "status",
+                          children: o ?? $.intl.string(N.default.nUFNQz),
                       }),
                   })
-                : (0, n.jsx)(T, { trace: a }),
+                : (0, n.jsx)(T, { trace: r }, r.id),
         ],
     });
 }
