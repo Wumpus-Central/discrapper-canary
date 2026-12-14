@@ -15,6 +15,7 @@ n.d(
                     (0, a.A)(e) ||
                     !(0, r.ei)(e) ||
                     e.hasFlag(s.pr7.IS_VOICE_MESSAGE) ||
+                    e.hasFlag(s.pr7.DISCORD_MANAGED) ||
                     null != e.referralTrialOfferId ||
                     e.isPoll() ||
                     (0, i.A)(e)

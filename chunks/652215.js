@@ -675,6 +675,7 @@ var na =
         (b[(b.HIDDEN_SUSPENDED_USER = 131072)] = "HIDDEN_SUSPENDED_USER"),
         (b[(b.IS_FIRST_BOOSTER = 262144)] = "IS_FIRST_BOOSTER"),
         (b[(b.IS_GUILD_OFFICIAL = 524288)] = "IS_GUILD_OFFICIAL"),
+        (b[(b.DISCORD_MANAGED = 2097152)] = "DISCORD_MANAGED"),
         b),
     ns =
         (((D = {})[(D.IS_CLIP = 1)] = "IS_CLIP"),
