@@ -12,34 +12,34 @@ var l = n(477900),
     m = n(677056),
     x = n(236814),
     f = n(652215),
-    v = n(146587),
+    y = n(146587),
     A = n(997328);
-function y(e) {
+function v(e) {
     let {
             id: t,
             className: n,
             style: i,
             onSelect: a,
             isSelected: m = !1,
-            tabIndex: y,
+            tabIndex: v,
             children: p,
             locked: j = !1,
             disabled: S = !1,
         } = e,
-        [N, E] = r.useState((0, x.gG)(t).name),
+        [E, N] = r.useState((0, x.gG)(t).name),
         b = t === g.Ic.PIRATE;
     return (0, l.jsx)(c.m, {
-        text: N,
+        text: E,
         onTooltipShow: () =>
             b &&
-            E(
+            N(
                 o().sample([
-                    v.intl.string(v.t["EgWTY+"]),
-                    v.intl.string(v.t.umBn5f),
-                    v.intl.string(v.t.dG1wD1),
-                    v.intl.string(v.t.SesI4S),
-                    v.intl.string(v.t.RnMLvl),
-                ]) ?? v.intl.string(v.t["EgWTY+"]),
+                    y.intl.string(y.t["EgWTY+"]),
+                    y.intl.string(y.t.umBn5f),
+                    y.intl.string(y.t.dG1wD1),
+                    y.intl.string(y.t.SesI4S),
+                    y.intl.string(y.t.RnMLvl),
+                ]) ?? y.intl.string(y.t["EgWTY+"]),
             ),
         children: (0, l.jsxs)("div", {
             className: A.Co,
@@ -47,10 +47,10 @@ function y(e) {
             children: [
                 (0, l.jsx)(u.D, {
                     role: "radio",
-                    "aria-label": N,
+                    "aria-label": E,
                     "aria-checked": m,
                     "aria-disabled": S,
-                    tabIndex: y ?? (m ? 0 : -1),
+                    tabIndex: v ?? (m ? 0 : -1),
                     className: s()(A.Ni, { [A.wH]: m }, n),
                     onClick: m ? f.tEg : () => a?.(t),
                     children: p,
@@ -80,7 +80,7 @@ n.d(
                     locked: c,
                 } = e,
                 u = r.useMemo(() => ({ "--custom-in-app-icon-selection-size": `${t}px` }), [t]);
-            return (0, l.jsx)(y, {
+            return (0, l.jsx)(v, {
                 style: u,
                 onSelect: s ? void 0 : o,
                 isSelected: i,

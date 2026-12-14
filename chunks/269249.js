@@ -98,12 +98,12 @@ function C() {
                     : [],
             [n],
         ),
-        E = l.useCallback(() => t((e) => e + 1), []);
+        g = l.useCallback(() => t((e) => e + 1), []);
     return {
         games: C,
         isLoading: "loading" === c,
         hasError: "error" === c,
         isEmpty: "success" === c && 0 === C.length,
-        refetch: E,
+        refetch: g,
     };
 }

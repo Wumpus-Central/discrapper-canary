@@ -13,13 +13,13 @@ var i = n(503698),
     h = n(818348),
     f = n(146587),
     C = n(246317),
-    E = n(967957);
-function g(e) {
+    g = n(967957);
+function E(e) {
     let { config: t } = e,
         n = t.size ?? "md";
     switch (t.source) {
         case p.D0.NITRO: {
-            let e = (0, l.jsx)(a.NitroWheelIcon, { size: n, color: "currentColor", className: E.Kk });
+            let e = (0, l.jsx)(a.NitroWheelIcon, { size: n, color: "currentColor", className: g.Kk });
             if ("tooltip" === t.displayMode)
                 return (0, l.jsx)(s.m, {
                     text: f.intl.string(f.t.MPFyJ5),
@@ -29,7 +29,7 @@ function g(e) {
             return e;
         }
         case p.D0.THIRDPARTY: {
-            let e = (0, l.jsx)(o.TagIcon, { size: n, color: "currentColor", className: E.Kk });
+            let e = (0, l.jsx)(o.TagIcon, { size: n, color: "currentColor", className: g.Kk });
             if ("tooltip" === t.displayMode)
                 return (0, l.jsx)(s.m, { text: f.intl.string(C.default.DePOcS), children: e });
             return e;
@@ -60,7 +60,7 @@ function S(e) {
                           }),
                           (0, l.jsx)("span", { "aria-hidden": !0, children: d }),
                           (0, l.jsx)("span", {
-                              className: E.id,
+                              className: g.id,
                               "aria-hidden": !0,
                               children: ` (-${s.discountPercentage}%)`,
                           }),
@@ -73,9 +73,9 @@ function S(e) {
                       ],
                   });
     return (0, l.jsxs)("div", {
-        className: r()(E.kL, a),
+        className: r()(g.kL, a),
         children: [
-            null != i ? (0, l.jsx)(g, { config: i }) : null,
+            null != i ? (0, l.jsx)(E, { config: i }) : null,
             (0, l.jsx)(c.E, { variant: o, color: "currentColor", lineClamp: 1, children: h }),
         ],
     });
@@ -94,7 +94,7 @@ function I(e) {
                           }),
                           (0, l.jsx)("span", { "aria-hidden": !0, children: t }),
                           (0, l.jsx)("span", {
-                              className: E.id,
+                              className: g.id,
                               "aria-hidden": !0,
                               children: ` (-${i.discountPercentage}%)`,
                           }),
@@ -107,9 +107,9 @@ function I(e) {
                       ],
                   });
     return (0, l.jsxs)("div", {
-        className: r()(E.kL, n),
+        className: r()(g.kL, n),
         children: [
-            (0, l.jsx)(d.OrbsIcon, { color: "currentColor", size: "sm", className: E.Kk }),
+            (0, l.jsx)(d.OrbsIcon, { color: "currentColor", size: "sm", className: g.Kk }),
             (0, l.jsx)(c.E, { variant: a, color: "currentColor", lineClamp: 1, children: s }),
         ],
     });

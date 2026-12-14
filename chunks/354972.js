@@ -12,11 +12,11 @@ var l = n(477900),
     h = n(830314),
     f = n(780970),
     C = n(652215),
-    E = n(307731),
-    g = n(146587),
+    g = n(307731),
+    E = n(146587),
     S = n(290484);
 let I = { section: C.JJy.VOICE_CHANNEL_EFFECTS_EMOJI_PICKER, openPopoutType: "gift_effect_emoji_picker" },
-    y = E.EmojiIntention.GIFT;
+    y = g.EmojiIntention.GIFT;
 function A(e) {
     return (0, l.jsxs)("div", {
         className: S.ZC,
@@ -24,8 +24,8 @@ function A(e) {
             (0, l.jsxs)("div", {
                 className: S.Ry,
                 children: [
-                    (0, l.jsx)(o.E, { variant: "body-md/semibold", children: g.intl.string(g.t.Hl2Ige) }),
-                    (0, l.jsx)(o.E, { variant: "body-sm/normal", children: g.intl.string(g.t.stGFA3) }),
+                    (0, l.jsx)(o.E, { variant: "body-md/semibold", children: E.intl.string(E.t.Hl2Ige) }),
+                    (0, l.jsx)(o.E, { variant: "body-sm/normal", children: E.intl.string(E.t.stGFA3) }),
                 ],
             }),
             e,
@@ -41,7 +41,7 @@ function v(e) {
               onSelectEmoji: n,
               pickerIntention: y,
               showAddEmojiButton: !1,
-              headerLead: { title: g.intl.string(g.t.Hl2Ige), subtitle: g.intl.string(g.t.stGFA3) },
+              headerLead: { title: E.intl.string(E.t.Hl2Ige), subtitle: E.intl.string(E.t.stGFA3) },
           })
         : (0, l.jsx)(u.l, {
               children: (0, l.jsx)(p.default, {
@@ -104,7 +104,7 @@ n.d(
                                               className: h,
                                               variant: "body-sm/semibold",
                                               lineClamp: 1,
-                                              children: g.intl.string(g.t.Hl2Ige),
+                                              children: E.intl.string(E.t.Hl2Ige),
                                           }),
                                       ],
                                   })

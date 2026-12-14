@@ -22,11 +22,11 @@ n.d(
                     emojiConfetti: h,
                     soundEffect: f,
                     setEmojiConfetti: C,
-                    setSoundEffect: E,
+                    setSoundEffect: g,
                 } = (0, s.Pv)(),
-                g = (0, u.lo)(n, t),
-                S = g === u.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD,
-                I = g !== u.tB.DEFAULT;
+                E = (0, u.lo)(n, t),
+                S = E === u.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD,
+                I = E !== u.tB.DEFAULT;
             return (0, l.jsxs)("div", {
                 children: [
                     I &&
@@ -55,7 +55,7 @@ n.d(
                                 (0, l.jsx)(o.A, {
                                     sound: f,
                                     onSelect: function (e) {
-                                        null != E && E(null == e ? void 0 : e);
+                                        null != g && g(null == e ? void 0 : e);
                                     },
                                 }),
                                 (0, l.jsx)(m.A, { setEmojiConfetti: C, emojiConfetti: null == h ? void 0 : h }),

@@ -12,8 +12,8 @@ let a = "",
     h = "",
     f = "",
     C = "",
-    E = "",
     g = "",
+    E = "",
     S = !1,
     I = null,
     y = null,
@@ -31,8 +31,8 @@ function P() {
         (h = ""),
         (f = ""),
         (C = ""),
-        (E = ""),
         (g = ""),
+        (E = ""),
         (S = !1),
         (I = null),
         (y = null),
@@ -83,7 +83,7 @@ class b extends l.Ay.Store {
         return u;
     }
     getBillingAddressInfo() {
-        return { name: m, email: p, country: d, line1: h, line2: f, city: C, postalCode: E, state: g };
+        return { name: m, email: p, country: d, line1: h, line2: f, city: C, postalCode: g, state: E };
     }
     get isBillingAddressInfoValid() {
         return S;
@@ -105,8 +105,8 @@ let N = new b(i.h, {
             (h = t.line1),
             (f = t.line2),
             (C = t.city),
-            (E = t.postalCode),
-            (g = t.state),
+            (g = t.postalCode),
+            (E = t.state),
             (p = t.email),
             (S = n));
     },
@@ -122,8 +122,8 @@ let N = new b(i.h, {
             (h = l.line1),
             (f = l.line2),
             (C = l.city),
-            (E = l.postalCode),
-            (g = l.state),
+            (g = l.postalCode),
+            (E = l.state),
             (p = l.email),
             (S = d.length > 0));
     },

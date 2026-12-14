@@ -63,6 +63,7 @@
     el,
     eu,
 ) {
+    "use strict";
     function ec(e) {
         return e && "object" == typeof e && "default" in e ? e : { default: e };
     }
@@ -114,8 +115,8 @@
         e2 = ec(Q),
         e5 = ec(ee),
         e3 = ec(et),
-        e4 = ec(er),
-        e6 = ec(en),
+        e6 = ec(er),
+        e4 = ec(en),
         e8 = ec(ei),
         e9 = ec(ea),
         e7 = ec(eo),
@@ -347,7 +348,7 @@
             i = eG.default(t),
             a = eZ.default(r);
         try {
-            n = e6.default(e, { start: i, end: a });
+            n = e4.default(e, { start: i, end: a });
         } catch (e) {
             n = !1;
         }
@@ -429,7 +430,7 @@
             s = ej.default(eF.default(a, eS.default(r)), ek.default(r)),
             l = ej.default(eF.default(a, eS.default(n)), ek.default(n));
         try {
-            i = !e6.default(o, { start: s, end: l });
+            i = !e4.default(o, { start: s, end: l });
         } catch (e) {
             i = !1;
         }
@@ -962,7 +963,7 @@
                 r
             );
         })(ed.default.Component),
-        t4 = (function (e) {
+        t6 = (function (e) {
             tc(r, e);
             var t = tp(r);
             function r(e) {
@@ -1026,7 +1027,7 @@
                 r
             );
         })(ed.default.Component),
-        t6 = te.default(t4),
+        t4 = te.default(t6),
         t8 = (function (e) {
             tc(r, e);
             var t = tp(r);
@@ -1087,7 +1088,7 @@
                         );
                     }),
                     tl(th(e), "renderDropdown", function () {
-                        return ed.default.createElement(t6, {
+                        return ed.default.createElement(t4, {
                             key: "dropdown",
                             date: e.props.date,
                             dateFormat: e.props.dateFormat,
@@ -1205,7 +1206,7 @@
                             u = null != (t = e.props.selectingDate) ? t : e.props.preSelection;
                         return (
                             !(!(i || a || o) || !u || e.isDisabled()) &&
-                            (i && l && (e4.default(u, l) || tO(u, l))
+                            (i && l && (e6.default(u, l) || tO(u, l))
                                 ? tI(n, u, l)
                                 : ((a && s && (e3.default(u, s) || tO(u, s))) ||
                                       !(!o || !s || l || (!e3.default(u, s) && !tO(u, s)))) &&
@@ -2002,7 +2003,7 @@
                                     for (var a = i.length, o = [], s = 0; s < a; s++) {
                                         var l = eg.default(ey.default(e, ek.default(i[s])), eS.default(i[s])),
                                             u = eg.default(e, (r + 1) * n);
-                                        e3.default(l, t) && e4.default(l, u) && o.push(i[s]);
+                                        e3.default(l, t) && e6.default(l, u) && o.push(i[s]);
                                     }
                                     return o;
                                 })(a, h, f, i, s);
@@ -2017,7 +2018,7 @@
                                     onClick: e.handleClick.bind(th(e), t),
                                     className: e.liClasses(t, u, c),
                                     ref: function (r) {
-                                        (e4.default(t, d) || tO(t, d)) && (e.centerLi = r);
+                                        (e6.default(t, d) || tO(t, d)) && (e.centerLi = r);
                                     },
                                     onKeyDown: function (r) {
                                         e.handleOnKeyDown(r, t);
@@ -2340,7 +2341,7 @@
                             a = tY(n.props),
                             o = tq(n.props),
                             s = t_();
-                        return i || r || t || (a && e4.default(s, a) ? a : o && e3.default(s, o) ? o : s);
+                        return i || r || t || (a && e6.default(s, a) ? a : o && e3.default(s, o) ? o : s);
                     }),
                     tl(th(n), "increaseMonth", function () {
                         n.setState(
@@ -3220,7 +3221,7 @@
                             t = n.getPreSelection(),
                             r = tY(n.props),
                             i = tq(n.props),
-                            a = r && e4.default(t, eG.default(r)) ? r : i && e3.default(t, eZ.default(i)) ? i : t;
+                            a = r && e6.default(t, eG.default(r)) ? r : i && e3.default(t, eZ.default(i)) ? i : t;
                         return {
                             open: n.props.startOpen || !1,
                             preventFocus: !1,
@@ -3372,7 +3373,7 @@
                             var i = n.props,
                                 a = i.startDate,
                                 o = i.endDate;
-                            !a || o || e4.default(e, a) || n.setOpen(!1);
+                            !a || o || e6.default(e, a) || n.setOpen(!1);
                         }
                     }),
                     tl(th(n), "setSelected", function (e, t, r, i) {
@@ -3403,7 +3404,7 @@
                                     var d = u && !c,
                                         f = u && c;
                                     (u || c
-                                        ? d && (e4.default(a, u) ? s([a, null], t) : s([u, a], t))
+                                        ? d && (e6.default(a, u) ? s([a, null], t) : s([u, a], t))
                                         : s([a, null], t),
                                         f && s([a, null], t));
                                 } else s(a, t);
@@ -3422,7 +3423,7 @@
                                 i = e3.default(e, o) || tO(a, o);
                             } else if (r) {
                                 var s = eZ.default(n.props.maxDate);
-                                i = e4.default(e, s) || tO(a, s);
+                                i = e6.default(e, s) || tO(a, s);
                             }
                         }
                         i && n.setState({ preSelection: e });

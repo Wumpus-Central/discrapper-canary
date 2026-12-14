@@ -412,10 +412,10 @@ let U = new Set([r.nW.FAILED, r.nW.TIMEOUT]),
         [r.aY.FRAME_REPORT]: !1,
     },
     z = new Set(Object.keys(B));
-function K(e) {
+function W(e) {
     return z.has(e);
 }
-function W(e) {
+function K(e) {
     return `launch.${e}`;
 }
 let H = new Set([r.xo.PREFETCHED, r.xo.IN_FLIGHT]);
@@ -462,9 +462,9 @@ function V(e) {
         c),
     );
     for (let n of e.steps) {
-        if (!(!K((t = n.step)) || B[t])) continue;
+        if (!(!W((t = n.step)) || B[t])) continue;
         let l = (function (e, t) {
-                return K(t.step) || !H.has(t.status)
+                return W(t.step) || !H.has(t.status)
                     ? null
                     : (e.steps.find(
                           (e) => e !== t && e.step === t.step && e.status === r.xo.OK && e.startMs <= t.startMs,
@@ -477,13 +477,13 @@ function V(e) {
                               var l;
                               let a = {
                                   parent: t,
-                                  name: W(e.step),
+                                  name: K(e.step),
                                   start: e.startMs,
                                   end: J(e, n),
                                   category: s.C.CLIENT,
                               };
                               return (
-                                  K(e.step) && (a.marker = "moment"),
+                                  W(e.step) && (a.marker = "moment"),
                                   e.status !== r.xo.OK && (a.attrs = { status: e.status }),
                                   e.status === r.xo.FAILED && (a.error = "failed"),
                                   (l = e).step === r.aY.APPLICATION &&
@@ -505,7 +505,7 @@ function V(e) {
                                   u = `launch ${t.step.replace(/_/g, " ")}`;
                               return {
                                   parent: n,
-                                  name: ((r = W(e.step)), `${r}_joined`),
+                                  name: ((r = K(e.step)), `${r}_joined`),
                                   start: e.startMs,
                                   end: e.startMs,
                                   category: s.C.CLIENT,
@@ -515,7 +515,7 @@ function V(e) {
                               };
                           })(n, l, g, e),
                       );
-        for (let t of ((K(n.step) || null != l) && (a = g), n.resources))
+        for (let t of ((W(n.step) || null != l) && (a = g), n.resources))
             !(function (t, n) {
                 let { category: l, unattributedReason: a, children: i } = b(t),
                     s = (function (e, t, n) {
@@ -645,7 +645,7 @@ function V(e) {
     );
 }
 function X(e, t, n, l) {
-    return { parent: l, name: W(e), start: n, end: n, category: s.C.CLIENT, marker: t };
+    return { parent: l, name: K(e), start: n, end: n, category: s.C.CLIENT, marker: t };
 }
 function Y(e, t) {
     let n = t.startMs + t.durationMs;

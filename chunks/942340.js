@@ -115,7 +115,7 @@ n.d(
                               },
                     [x, R, r, I, m],
                 ),
-                M = {
+                b = {
                     setupError: p,
                     customPaymentMethods: I,
                     customPaymentMethodIdsToSourceTypes: A,
@@ -123,8 +123,8 @@ n.d(
                     elementsAppearanceOptions: v,
                 };
             return null == r || null == T || m
-                ? { ...M, isLoading: !0, elementsOptions: T, setupIntentSecret: r }
-                : { ...M, isLoading: !1, elementsOptions: T, setupIntentSecret: r };
+                ? { ...b, isLoading: !0, elementsOptions: T, setupIntentSecret: r }
+                : { ...b, isLoading: !1, elementsOptions: T, setupIntentSecret: r };
         },
     },
 );

@@ -1,4 +1,4 @@
-n.d(t, { iH: () => I, $K: () => y, Mx: () => S, ri: () => g, kj: () => E, KF: () => C });
+n.d(t, { iH: () => I, $K: () => y, Mx: () => S, ri: () => E, kj: () => g, KF: () => C });
 var l = n(477900);
 n(582128);
 var i = n(503698),
@@ -89,11 +89,11 @@ function C(e) {
     let { application: t, asset: n, className: i, ...r } = e;
     return (0, l.jsx)(s.A, { application: t, size: s.V.MEDIUM, asset: n, className: i, ...r });
 }
-function E(e) {
+function g(e) {
     let { children: t, className: n, id: i, ...s } = e;
     return (0, l.jsx)(a.D, { className: r()(f.wx, n), variant: "heading-xl/semibold", id: i, ...s, children: t });
 }
-function g() {
+function E() {
     return (0, l.jsx)("hr", { className: f.yF });
 }
 function S(e) {

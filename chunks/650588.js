@@ -12,18 +12,18 @@ var l = n(477900),
     h = n(549695),
     f = n(146587),
     C = n(649028);
-let E = [54, 8, 8, 8];
+let g = [54, 8, 8, 8];
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { onSelect: t, sound: n } = e,
-                [r, g] = i.useState(!1),
+                [r, E] = i.useState(!1),
                 S = i.useRef(null),
                 I = a()(C.Qq, C.Ow);
             function y(e) {
-                (g(!1), t?.(e));
+                (E(!1), t?.(e));
             }
             function A(e) {
                 return (0, l.jsxs)("div", {
@@ -45,7 +45,7 @@ n.d(
                 shouldShow: r,
                 position: "bottom",
                 align: "left",
-                onRequestClose: () => g(!1),
+                onRequestClose: () => E(!1),
                 renderPopout: (e) => {
                     let { closePopout: t } = e;
                     return (0, l.jsx)(c.l, {
@@ -58,7 +58,7 @@ n.d(
                             onSelect: y,
                             analyticsSource: "gift soundboard",
                             soundButtonOverlay: p.If.ADD,
-                            listPadding: E,
+                            listPadding: g,
                             renderHeader: A,
                             defaultSoundsOnly: !0,
                         }),
@@ -67,7 +67,7 @@ n.d(
                 children: () =>
                     (0, l.jsx)(d.D, {
                         className: a()(C.kL, C.Ow),
-                        onClick: () => g(!0),
+                        onClick: () => E(!0),
                         innerRef: S,
                         children:
                             null == n

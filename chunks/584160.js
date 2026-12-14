@@ -25,20 +25,20 @@ n.d(
                 } = e,
                 C = o.intl.string(o.t.q9EGps);
             n === r.pn.ADD_PAYMENT_STEPS && (C = o.intl.string(o.t.CpOiEO));
-            let E = { headerBadgeText: p, headerBadgeIcon: h, headerBadgeVariant: f };
+            let g = { headerBadgeText: p, headerBadgeIcon: h, headerBadgeVariant: f };
             "beta" === m
-                ? ((E.headerBadgeText = o.intl.string(o.t.oW0eUd)), (E.headerBadgeVariant = "secondary"))
+                ? ((g.headerBadgeText = o.intl.string(o.t.oW0eUd)), (g.headerBadgeVariant = "secondary"))
                 : "trial" === m
-                  ? ((E.headerBadgeText = o.intl.string(s.default["mWL08+"])), (E.headerBadgeIcon = i.TagIcon))
-                  : "promo" === m && (E.headerBadgeText = o.intl.string(s.default.Fjpyfj));
-            let g = null != n && u.includes(n) ? { countryCode: c(l), relocationCountryCode: c(d) } : void 0;
+                  ? ((g.headerBadgeText = o.intl.string(s.default["mWL08+"])), (g.headerBadgeIcon = i.TagIcon))
+                  : "promo" === m && (g.headerBadgeText = o.intl.string(s.default.Fjpyfj));
+            let E = null != n && u.includes(n) ? { countryCode: c(l), relocationCountryCode: c(d) } : void 0;
             return null == t
-                ? { title: C, gradientColor: void 0, ...g, ...E }
+                ? { title: C, gradientColor: void 0, ...E, ...g }
                 : t === a.pe.TIER_0 || t === a.pe.TIER_1
-                  ? { title: C, gradientColor: "nitro-green", ...g, ...E }
+                  ? { title: C, gradientColor: "nitro-green", ...E, ...g }
                   : t === a.pe.TIER_2
-                    ? { title: C, gradientColor: "nitro-pink", ...g, ...E }
-                    : { title: C, ...g, ...E };
+                    ? { title: C, gradientColor: "nitro-pink", ...E, ...g }
+                    : { title: C, ...E, ...g };
         },
     },
 );

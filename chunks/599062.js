@@ -21,14 +21,14 @@ n.d(
         h: function (e) {
             let { onRetry: t, errorOrigin: n, errorMessage: l } = e,
                 C = (0, c.Ay)(),
-                E = (0, r.bG)([d.default], () => {
+                g = (0, r.bG)([d.default], () => {
                     let e = d.default.getCurrentUser();
                     return e?.isStaff() || e?.isStaffPersonal();
                 }),
-                g = 1 === n ? p.tV : p.Df,
+                E = 1 === n ? p.tV : p.Df,
                 S = 1 === n ? m.intl.string(m.t["+2QBZX"]) : m.intl.string(m.t.LuhKs2);
             return (0, i.jsxs)("div", {
-                className: g,
+                className: E,
                 children: [
                     (0, i.jsx)("img", { className: p.__invalid_loadIssueImg, src: (0, a.M)(C) ? h : f, alt: "" }),
                     (0, i.jsx)(s.D, {
@@ -37,7 +37,7 @@ n.d(
                         children: m.intl.string(m.t.i5SQ74),
                     }),
                     (0, i.jsx)(o.E, { className: p.h_, variant: "body-md/normal", children: S }),
-                    E &&
+                    g &&
                         null != l &&
                         (0, i.jsx)(o.E, { variant: "body-md/normal", children: "staff-only debug: " + l }),
                     (0, i.jsx)("div", {

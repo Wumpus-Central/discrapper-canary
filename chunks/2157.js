@@ -20,8 +20,8 @@ function m(e) {
             return null;
         }, [p, h]),
         C = (0, u.n)({ surface: t, skuId: m }),
-        E = (0, a.j)(f, "pdp.label"),
-        g = (0, a.j)(f, "pdp.tooltip"),
+        g = (0, a.j)(f, "pdp.label"),
+        E = (0, a.j)(f, "pdp.tooltip"),
         S = (0, a.j)(f, "checkout.label"),
         I = (0, a.j)(f, "checkout.tooltip");
     return (
@@ -47,13 +47,13 @@ function m(e) {
                 case "pdp":
                 case "card": {
                     let t = f.pdp,
-                        n = (0, r.Ew)(E, C?.amount ?? null);
+                        n = (0, r.Ew)(g, C?.amount ?? null);
                     if ((0, i.uJ)(n)) return null;
                     return {
                         id: f.id,
                         Icon: (0, r.LZ)(t?.icon ?? null),
                         text: n,
-                        tooltip: (0, r.Ew)(g, C?.amount ?? null),
+                        tooltip: (0, r.Ew)(E, C?.amount ?? null),
                         endsAt: e,
                         flavor: f.flavor,
                         rewardRequirements: f.rewardRequirements,
@@ -63,8 +63,8 @@ function m(e) {
                 case "sku_purchase_badge":
                 case "sku_gift_badge": {
                     if (null == C) return null;
-                    let n = "sku_gift_badge" === t ? S : E,
-                        l = "sku_gift_badge" === t ? I : g,
+                    let n = "sku_gift_badge" === t ? S : g,
+                        l = "sku_gift_badge" === t ? I : E,
                         a = (0, r.Ew)(n, C.amount);
                     if ((0, i.uJ)(a)) return null;
                     return {
@@ -78,7 +78,7 @@ function m(e) {
                     };
                 }
             }
-        }, [t, f, C, E, g, S, I])
+        }, [t, f, C, g, E, S, I])
     );
 }
 n.d(

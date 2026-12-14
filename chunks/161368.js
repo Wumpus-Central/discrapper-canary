@@ -14,14 +14,14 @@ var r = n(855986),
     m = n(603880),
     x = n(793943),
     f = n(915089),
-    v = n(506988),
+    y = n(506988),
     A = n(830543),
-    y = n(332560),
+    v = n(332560),
     p = n(145359),
     j = n(967535),
     S = n(336044),
-    N = n(262560),
-    E = n(455207),
+    E = n(262560),
+    N = n(455207),
     b = n(471865),
     C = n(211824),
     I = n(236814),
@@ -38,7 +38,7 @@ function P(e) {
         O = "settings" === t,
         L = (0, f.GV)(),
         { ref: F, ...G } = (0, i._u)({ orientation: "horizontal", labelledBy: L });
-    return ((0, y.UF)(v.uF.APP_ICON_SETTINGS, y.rl.APP_ICON_PICKER, !D), D)
+    return ((0, v.UF)(y.uF.APP_ICON_SETTINGS, v.rl.APP_ICON_PICKER, !D), D)
         ? null
         : (0, l.jsxs)(a.B, {
               as: "section",
@@ -60,10 +60,10 @@ function P(e) {
                                       color: O ? "text-default" : "text-strong",
                                       children: k.intl.string(_.default.EWenaG),
                                   }),
-                                  O && !B && (0, l.jsx)(N.A, { perk: C.vB.APP_ICON }),
+                                  O && !B && (0, l.jsx)(E.A, { perk: C.vB.APP_ICON }),
                               ],
                           }),
-                          (0, l.jsx)(E.A, {}),
+                          (0, l.jsx)(N.A, {}),
                       ],
                   }),
                   (0, l.jsx)("div", {
@@ -90,10 +90,10 @@ function P(e) {
                                                         (0, h.C)(d.aS.HEXAGON),
                                                         (0, b.VN)(C.vB.APP_ICON),
                                                         t ||
-                                                            (0, y.Cy)({
+                                                            (0, v.Cy)({
                                                                 perks: [C.vB.APP_ICON],
-                                                                content: v.uF.APP_ICON_SETTINGS,
-                                                                contentSurface: y.rl.APP_ICON_PICKER,
+                                                                content: y.uF.APP_ICON_SETTINGS,
+                                                                contentSurface: v.rl.APP_ICON_PICKER,
                                                             }),
                                                         !0
                                                     );

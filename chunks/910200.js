@@ -19,15 +19,15 @@ function h(e) {
         gradientColor: h = "green",
         tooltip: f,
         text: C,
-        trailing: E,
-        ...g
+        trailing: g,
+        ...E
     } = e;
     function S() {
         return (0, l.jsx)(c.A, {
             className: r()(p.Xx, t),
             gradientColor: h,
             ...(null != m ? { customGraphic: m } : { Icon: n, iconSize: i }),
-            ...g,
+            ...E,
             children: (0, l.jsxs)("div", {
                 className: p.Yu,
                 children: [
@@ -36,7 +36,7 @@ function h(e) {
                         color: "currentColor",
                         children: "string" == typeof C ? (0, d.U)(C) : C,
                     }),
-                    (0, l.jsx)("div", { className: p.HF, children: E }),
+                    (0, l.jsx)("div", { className: p.HF, children: g }),
                 ],
             }),
         });

@@ -11,10 +11,10 @@ var e = n(477900),
     g = n(706935),
     p = n(258576),
     m = n(146587);
-function v(t) {
+function A(t) {
     let { project: l, target: n, ...o } = t,
         [d, f] = i.useState(!1),
-        [v, A] = i.useState(null),
+        [A, v] = i.useState(null),
         b = (0, s.fI)(n),
         x = (0, s.Mi)(n);
     return (0, e.jsx)(a.a, {
@@ -22,7 +22,7 @@ function v(t) {
         role: "alertdialog",
         title: m.intl.formatToPlainString(p.default.CJBhb2, { name: n.projectName }),
         subtitle: (0, s.J)(n),
-        notice: null == v ? void 0 : { message: v, type: "critical", role: "alert" },
+        notice: null == A ? void 0 : { message: A, type: "critical", role: "alert" },
         actions: [
             { text: m.intl.string(m.t["ETE/oC"]), variant: "secondary", onClick: o.onClose },
             {
@@ -32,9 +32,9 @@ function v(t) {
                 disabled: d,
                 onClick: () => {
                     (async function () {
-                        (f(!0), A(null));
+                        (f(!0), v(null));
                         let t = await (0, c.xx)(l.id).catch(() => null);
-                        (f(!1), t?.ok !== !0) ? A(m.intl.string(p.default["0XDHob"])) : o.onClose();
+                        (f(!1), t?.ok !== !0) ? v(m.intl.string(p.default["0XDHob"])) : o.onClose();
                     })().catch(() => {});
                 },
             },
@@ -54,7 +54,7 @@ n.d(
     {
         A: function (t) {
             let { project: l, target: n, action: i } = t;
-            if ("delete" === i) return void (0, o.qf)((t) => (0, e.jsx)(v, { ...t, project: l, target: n }));
+            if ("delete" === i) return void (0, o.qf)((t) => (0, e.jsx)(A, { ...t, project: l, target: n }));
             let a = (0, d.hJ)(l, n);
             (0, o.qf)((t) => (0, e.jsx)(f.A, { ...t, target: a }));
         },

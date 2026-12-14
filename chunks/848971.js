@@ -13,7 +13,7 @@ var o = n(73153),
     m = n(236814),
     x = n(146587),
     f = n(40025);
-function v(e) {
+function y(e) {
     let { disabled: t, size: n } = e,
         [i] = (0, r.yK)([h.A], () => [h.A.getCurrentDesktopIcon()]),
         s = (0, u.i)();
@@ -91,12 +91,12 @@ n.d(
                             wrap: !0,
                             gap: 8,
                             style: { marginTop: 16 },
-                            children: (0, l.jsx)(v, { disabled: n, size: u }),
+                            children: (0, l.jsx)(y, { disabled: n, size: u }),
                         }),
                     ],
                 }),
             });
         },
-        m: v,
+        m: y,
     },
 );

@@ -19,7 +19,7 @@ var r = n(503698),
 function C(e) {
     return 2 === e ? "expressive" : 0 === e ? "primary" : "active";
 }
-function E(e) {
+function g(e) {
     let {
             primaryIcon: t,
             primaryCTA: n,
@@ -39,7 +39,7 @@ function E(e) {
         };
     return 2 === n ? (0, i.jsx)(s.$, { variant: C(n), ...c }) : (0, i.jsx)(s.$, { ...c, variant: C(n) });
 }
-function g(e) {
+function E(e) {
     let {
             onBack: t,
             backText: n,
@@ -48,7 +48,7 @@ function g(e) {
             primaryType: s,
             primaryText: f,
             primaryTooltip: C,
-            primaryDisabled: g,
+            primaryDisabled: E,
             primarySubmitting: S,
             onPrimary: I,
         } = e,
@@ -71,13 +71,13 @@ function g(e) {
                         primaryCTA: r,
                         primaryType: s,
                         primaryText: f,
-                        primaryDisabled: g,
+                        primaryDisabled: E,
                         primarySubmitting: S,
                         onPrimary: I,
                     };
                     return null != C
-                        ? (0, i.jsx)(c.m, { text: C, asContainer: !0, children: (0, i.jsx)(E, { ...e }) })
-                        : (0, i.jsx)(E, { ...e, onPrimary: I });
+                        ? (0, i.jsx)(c.m, { text: C, asContainer: !0, children: (0, i.jsx)(g, { ...e }) })
+                        : (0, i.jsx)(g, { ...e, onPrimary: I });
                 })(),
             ],
         });
@@ -85,4 +85,4 @@ function g(e) {
         children: (0, i.jsxs)("div", { className: a()(h.eT, { [h.T$]: null == y }), children: [y, A] }),
     });
 }
-((g.CTAType = f), n.d(t, {}, { Ay: g, CY: C, ti: f }));
+((E.CTAType = f), n.d(t, {}, { Ay: E, CY: C, ti: f }));

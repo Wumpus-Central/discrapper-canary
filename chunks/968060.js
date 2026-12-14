@@ -13,8 +13,8 @@ n(682901);
 var h = n(652215),
     f = n(146587),
     C = n(540796);
-let E = (0, p.createChannelRecord)({ id: "1", type: h.rbe.DM }),
-    g = (0, m.Ld)();
+let g = (0, p.createChannelRecord)({ id: "1", type: h.rbe.DM }),
+    E = (0, m.Ld)();
 n.d(
     t,
     {},
@@ -58,13 +58,13 @@ n.d(
                             (0, l.jsxs)(l.Fragment, {
                                 children: [
                                     (0, l.jsx)(d.Ay, {
-                                        "aria-describedby": `${e.describedById} ${g}`,
+                                        "aria-describedby": `${e.describedById} ${E}`,
                                         "aria-labelledby": e.labelId,
                                         innerClassName: a()(C.Tg, h),
                                         editorClassName: C.OT,
                                         maxCharacterCount: 190,
                                         onChange: x,
-                                        channel: E,
+                                        channel: g,
                                         textValue: I,
                                         richValue: A,
                                         type: u.oU.CUSTOM_GIFT,
@@ -79,7 +79,7 @@ n.d(
                                         disableThemedBackground: S,
                                     }),
                                     (0, l.jsx)(o.A, {
-                                        id: g,
+                                        id: E,
                                         children: f.intl.format(f.t["+DFxLc"], { maxLength: 190 }),
                                     }),
                                 ],

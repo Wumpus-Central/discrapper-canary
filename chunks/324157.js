@@ -70,12 +70,12 @@ n.d(
                     { title: a?.title ?? u.title, description: a?.description ?? u.description }),
                 f = { locale: p, endsAt: s.endsAt, redemptionEndsAt: s.redemptionEndsAt, helpCenterId: d },
                 C = null != o ? r.intl.formatToPlainString(r.t.lyXyiY, { current: o.current, target: o.target }) : null,
-                E = null != m && m > 0 ? r.intl.formatToPlainString(r.t.w4GEvw, { days: m }) : null;
+                g = null != m && m > 0 ? r.intl.formatToPlainString(r.t.w4GEvw, { days: m }) : null;
             return {
                 title: c(h.title, f),
                 description: ((l = h.description), null != l && "" !== l ? c(l, f) : null),
                 progressText: C,
-                timeLeftText: E,
+                timeLeftText: g,
             };
         },
         wJ: c,

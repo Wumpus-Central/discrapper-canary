@@ -13,8 +13,8 @@ var l,
     h = n(736653),
     f = n(287809),
     C = n(166403),
-    E = n(927578),
-    g = n(580630),
+    g = n(927578),
+    E = n(580630),
     S = n(526292),
     I = n(517352),
     y = n(805251),
@@ -88,7 +88,7 @@ let Z = new B.A("PremiumGroupPrice.tsx"),
             a = (0, c.q)((0, h.Ay)());
         if (null == r) return q;
         try {
-            t = (0, E.sS)(r, l, !1, n, !1);
+            t = (0, g.sS)(r, l, !1, n, !1);
         } catch {
             return (Z.warn(`No price available for plan ${r.id} in currency ${l?.currency ?? "unknown"}`), q);
         }
@@ -107,7 +107,7 @@ let Z = new B.A("PremiumGroupPrice.tsx"),
                             variant: "body-xs/medium",
                             tag: "span",
                             color: "text-muted",
-                            children: ["/", (0, E.FJ)(s)],
+                            children: ["/", (0, g.FJ)(s)],
                         }),
                     ],
                 }),
@@ -154,10 +154,10 @@ function er(e) {
             useShortTitle: m = !1,
         } = e,
         p = (0, o.bG)([C.A], () => C.A.getPremiumTypeSubscription()),
-        E = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
-        g = (0, w.V)(),
-        S = g?.subscriptionTrial?.skuId,
-        I = p?.hasActiveTrial ? E?.premiumType : null,
+        g = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
+        E = (0, w.V)(),
+        S = E?.subscriptionTrial?.skuId,
+        I = p?.hasActiveTrial ? g?.premiumType : null,
         y = (0, G.Lj)(I, S),
         A = null != y,
         v = (0, c.q)((0, h.Ay)()),
@@ -202,8 +202,8 @@ function es(e) {
         s = (0, U.N1)(W.gD.PREMIUM_YEAR_TIER_2),
         o = r.useMemo(() => {
             try {
-                let e = (0, E.y8)(W.gD.PREMIUM_YEAR_TIER_2, !1, l, n);
-                return (0, g.$g)(e.amount, e.currency);
+                let e = (0, g.y8)(W.gD.PREMIUM_YEAR_TIER_2, !1, l, n);
+                return (0, E.$g)(e.amount, e.currency);
             } catch {
                 return null;
             }
@@ -240,8 +240,8 @@ function eo(e) {
             isGift: a = !1,
             isModal: u = !1,
             priceOptions: m,
-            showPromotionalGiftBanner: E = !1,
-            wumpusPosition: g = "inCard",
+            showPromotionalGiftBanner: g = !1,
+            wumpusPosition: E = "inCard",
             isApplicationHome: I = !1,
             showWumpus: y = !0,
             showPill: A = !0,
@@ -262,7 +262,7 @@ function eo(e) {
         Y = !a && F && N && B === W.Vk.PREMIUM_DISCOUNT,
         K = (0, G.rm)(M, b, a ? null : R, _, T),
         Z = (0, D.Sq)() && !a && null == B,
-        q = null != t || E ? (0, i.jsxs)(i.Fragment, { children: [t, E && (0, i.jsx)(O, {})] }) : null,
+        q = null != t || g ? (0, i.jsxs)(i.Fragment, { children: [t, g && (0, i.jsx)(O, {})] }) : null,
         z = u && !a,
         er = (0, i.jsxs)(ei, {
             footer: q,
@@ -275,11 +275,11 @@ function eo(e) {
                                 !V &&
                                     (0, i.jsxs)(i.Fragment, {
                                         children: [
-                                            (0, i.jsx)("img", { src: en, alt: "", className: s()(ee.bigCloud, ee[g]) }),
+                                            (0, i.jsx)("img", { src: en, alt: "", className: s()(ee.bigCloud, ee[E]) }),
                                             (0, i.jsx)("img", {
                                                 src: et,
                                                 alt: "",
-                                                className: s()(ee.smallCloud, ee[g]),
+                                                className: s()(ee.smallCloud, ee[E]),
                                             }),
                                         ],
                                     }),
@@ -287,7 +287,7 @@ function eo(e) {
                                     (0, i.jsx)("img", {
                                         src: el,
                                         alt: "",
-                                        className: s()(ee.wumpus, ee[g], { [ee.withAnnualDiscountBanner]: V }),
+                                        className: s()(ee.wumpus, ee[E], { [ee.withAnnualDiscountBanner]: V }),
                                     }),
                             ],
                         });
@@ -330,12 +330,12 @@ function eo(e) {
                     enablePremiumBrandRefresh: !0,
                     isApplicationHome: I,
                     firstFeatureItemClassName:
-                        V || ("inCard" !== g && "giftSelectionModal" !== g) ? void 0 : ee.firstFeatureItemContainer,
+                        V || ("inCard" !== E && "giftSelectionModal" !== E) ? void 0 : ee.firstFeatureItemContainer,
                 }),
                 z && (0, i.jsx)(J.K, {}),
             ],
         }),
-        ea = s()(ee.card, r, { [ee.withGiftBanner]: E });
+        ea = s()(ee.card, r, { [ee.withGiftBanner]: g });
     return (0, i.jsx)(p.h, { color: "nitro-pink", className: ea, children: er });
 }
 function eu(e) {
