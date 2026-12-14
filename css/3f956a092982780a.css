@@ -386,13 +386,6 @@
     column-gap: 0
 }
 
-.uploadInstructionsContainer_Z7qi7m {
-    align-items: center;
-    display: flex;
-    flex-direction: row;
-    gap: 8px
-}
-
 .uploadedFileListItem_Z7qi7m {
     align-items: center;
     display: flex;
@@ -404,10 +397,6 @@
     list-style-type: disc;
     margin-inline-start: 24px;
     padding: 4px 0
-}
-
-.removeFileButtonInnerContents_Z7qi7m {
-    height: 24px
 }
 
 .previewSelector_Z7qi7m {
@@ -464,4 +453,4 @@
     margin: 8px 0
 }
 
-/*# sourceMappingURL=27eaae265cd90672.css.map*/
+/*# sourceMappingURL=3f956a092982780a.css.map*/
