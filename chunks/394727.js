@@ -576,12 +576,12 @@ var eY = l(113494),
     e1 = l(230972),
     e8 = l(575943);
 let e6 = ["timeupdate", "seeked", "durationchange"];
-function e2(e) {
+function e5(e) {
     let t = Number.isFinite(e) && e > 0 ? Math.floor(e) : 0,
         l = Math.floor(t / 60);
     return `${l}:${(t % 60).toString().padStart(2, "0")}`;
 }
-function e5(e) {
+function e2(e) {
     let { getVideo: t, isPlaying: l, onTogglePlaying: i, isMuted: a, onMutedChange: d, onFullscreen: c } = e,
         [o, u] = s.useState(0),
         [m, g] = s.useState(0),
@@ -644,7 +644,7 @@ function e5(e) {
                 variant: "body-xs/medium",
                 color: "text-overlay-light",
                 className: e8.kB,
-                children: [e2(o), " / ", e2(m)],
+                children: [e5(o), " / ", e5(m)],
             }),
             (0, n.jsx)(eJ.A, {
                 value: o,
@@ -935,14 +935,14 @@ function to(e) {
             let e = eJ[(eQ + 1) % eJ.length];
             null != e && (e.key !== G?.key && eY(), O(e.key));
         }, [eY, eJ, eQ, G?.key]),
-        e2 = G?.status === "saved" || G?.status === "pending",
-        e3 = e2 ? G.gameId : null,
+        e5 = G?.status === "saved" || G?.status === "pending",
+        e3 = e5 ? G.gameId : null,
         e7 = eH?.status === "saved" || eH?.status === "pending" ? eH : null,
         { gameRecord: e4 } = (0, z.Ay)(null != e7 ? e7.gameId : null),
         { gameId: e9, gameRecord: te, isLoading: to } = (0, z.Ay)(e3),
         tu = (0, i.bG)([a.A], () => null != e3 && a.A.isFetchingApplication(e3), [e3]),
-        tm = e2 && null != G.title && "" !== G.title.trim(),
-        tg = e2 && (ee || tm || null != te || (null != e9 ? to : tu)),
+        tm = e5 && null != G.title && "" !== G.title.trim(),
+        tg = e5 && (ee || tm || null != te || (null != e9 ? to : tu)),
         tx = eQ >= 0,
         tf = eQ >= 0 && !b && I,
         th = (tf || f) && !C && !y,
@@ -1322,7 +1322,7 @@ function to(e) {
                                   tx &&
                                       (0, n.jsx)(eF.A, {
                                           className: R()(ta.ME, { [ta.Om]: tN }),
-                                          children: (0, n.jsx)(e5, {
+                                          children: (0, n.jsx)(e2, {
                                               getVideo: tI,
                                               isPlaying: th,
                                               onTogglePlaying: tp,
@@ -1711,7 +1711,7 @@ function tB(e) {
 }
 var tK = l(675816),
     tW = l(201438),
-    tY = l(10974),
+    tY = l(788593),
     tq = l(858808),
     tJ = l(365611),
     tQ = l(900850);
@@ -1867,8 +1867,8 @@ function t6(e) {
                 : (0, n.jsx)(tR, { widget: l }),
     });
 }
-var t2 = l(646514),
-    t5 = l(875620);
+var t5 = l(646514),
+    t2 = l(875620);
 function t3(e) {
     let { gameId: t, userId: l, onClick: a } = e,
         { coverImageUrl: s, iconImageUrl: r, gameName: c, isLoading: o } = (0, tW.A)(t),
@@ -1880,12 +1880,12 @@ function t3(e) {
               text: m,
               ariaHidden: !0,
               children: (0, n.jsxs)(d.D, {
-                  className: t5.c9,
+                  className: t2.c9,
                   onClick: a,
                   "aria-label": m,
                   children: [
                       (0, n.jsx)(tY.A, {
-                          className: t5.Iv,
+                          className: t2.Iv,
                           imageSrc: s,
                           iconSrc: r,
                           gameName: c,
@@ -1893,7 +1893,7 @@ function t3(e) {
                           userId: l,
                           disableInteraction: !0,
                       }),
-                      (0, n.jsx)(tf.PlusLargeIcon, { size: "md", className: t5.Xv, color: t2.A.colors.WHITE }),
+                      (0, n.jsx)(tf.PlusLargeIcon, { size: "md", className: t2.Xv, color: t5.A.colors.WHITE }),
                   ],
               }),
           });
@@ -1915,7 +1915,7 @@ function t7(e) {
     return (0, n.jsx)(ez.A, {
         ...i,
         children: (0, n.jsx)("ul", {
-            className: t5.Vg,
+            className: t2.Vg,
             children: a.map((e) => {
                 let { gameId: l } = e;
                 return (0, n.jsx)("li", { children: (0, n.jsx)(t3, { onClick: () => o(l), userId: t, gameId: l }) }, l);
