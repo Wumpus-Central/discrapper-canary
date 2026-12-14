@@ -20,7 +20,11 @@ n.d(
                 null == t &&
                     ((t = (async function (e) {
                         try {
-                            let { body: t } = await i.Bo.get({ url: (0, a.s)(o(e)), rejectWithError: !0 });
+                            let { body: t } = await i.Bo.get({
+                                url: (0, a.s)(o(e)),
+                                rejectWithError: !0,
+                                timeout: 5e3,
+                            });
                             r.h.dispatch({ type: "EMBEDDED_APP_CSP_FETCH_SUCCESS", routerOrigin: e, policy: t });
                         } catch (e) {
                             throw (s.A.captureException(e), e);

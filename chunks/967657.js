@@ -32,7 +32,14 @@ function N(e) {
     return Math.round(10 * e) / 10;
 }
 var C = n(700224);
-let O = new Set([p.xo.CACHED, p.xo.SKIPPED, p.xo.PREFETCHED, p.xo.IN_FLIGHT]),
+let O = new Set([
+        p.xo.CACHED,
+        p.xo.SKIPPED,
+        p.xo.PREFETCHED,
+        p.xo.IN_FLIGHT,
+        p.xo.HOVER_PREFETCHED,
+        p.xo.HOVER_IN_FLIGHT,
+    ]),
     R = {
         [p.Vj.SETTLED]: p.nW.READY,
         [p.Vj.CAPPED]: p.nW.READY,

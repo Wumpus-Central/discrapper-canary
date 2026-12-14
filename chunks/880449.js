@@ -1,4 +1,4 @@
-(n.d(t, { x: () => V }), n(321073));
+(n.d(t, { x: () => X }), n(321073));
 var l = n(991690),
     r = n(182025),
     a = n(418644);
@@ -418,8 +418,9 @@ function W(e) {
 function K(e) {
     return `launch.${e}`;
 }
-let H = new Set([r.xo.PREFETCHED, r.xo.IN_FLIGHT]);
-function V(e) {
+let H = new Set([r.xo.PREFETCHED, r.xo.IN_FLIGHT]),
+    V = new Set([r.xo.OK, r.xo.HOVER_IN_FLIGHT]);
+function X(e) {
     var t, n, i, u;
     let o,
         c,
@@ -466,9 +467,8 @@ function V(e) {
         let l = (function (e, t) {
                 return W(t.step) || !H.has(t.status)
                     ? null
-                    : (e.steps.find(
-                          (e) => e !== t && e.step === t.step && e.status === r.xo.OK && e.startMs <= t.startMs,
-                      ) ?? null);
+                    : (e.steps.find((e) => e !== t && e.step === t.step && V.has(e.status) && e.startMs <= t.startMs) ??
+                          null);
             })(e, n),
             a =
                 null == l
@@ -479,16 +479,17 @@ function V(e) {
                                   parent: t,
                                   name: K(e.step),
                                   start: e.startMs,
-                                  end: J(e, n),
+                                  end: ee(e, n),
                                   category: s.C.CLIENT,
                               };
                               return (
                                   W(e.step) && (a.marker = "moment"),
                                   e.status !== r.xo.OK && (a.attrs = { status: e.status }),
                                   e.status === r.xo.FAILED && (a.error = "failed"),
-                                  (l = e).step === r.aY.APPLICATION &&
-                                      l.status === r.xo.OK &&
-                                      0 === l.resources.length &&
+                                  ((l = e).status === r.xo.HOVER_IN_FLIGHT ||
+                                      (l.step === r.aY.APPLICATION &&
+                                          l.status === r.xo.OK &&
+                                          0 === l.resources.length)) &&
                                       ((a.category = s.C.UNATTRIBUTED),
                                       (a.details = {
                                           [m]: "This step waited on a request that started before it, so it wasn't recorded.",
@@ -500,8 +501,8 @@ function V(e) {
                     : h(
                           (function (e, t, n, l) {
                               let r,
-                                  a = J(e, l),
-                                  i = ee(a - e.startMs),
+                                  a = ee(e, l),
+                                  i = et(a - e.startMs),
                                   u = `launch ${t.step.replace(/_/g, " ")}`;
                               return {
                                   parent: n,
@@ -511,7 +512,7 @@ function V(e) {
                                   category: s.C.CLIENT,
                                   marker: "moment",
                                   attrs: { status: e.status },
-                                  details: { waited: `${i}ms, until +${ee(a)}ms`, counted_in: `the earlier ${u} step` },
+                                  details: { waited: `${i}ms, until +${et(a)}ms`, counted_in: `the earlier ${u} step` },
                               };
                           })(n, l, g, e),
                       );
@@ -527,11 +528,11 @@ function V(e) {
                         null != u && (s.label = u);
                         let o = l;
                         if (e.kind === r.tP.IFRAME) {
-                            let t = Y(n, e);
+                            let t = Z(n, e);
                             t.ms < l &&
                                 ((o = t.ms),
-                                (i.reported_end = `+${ee(l)}ms. The browser reports this request as ending at the page's load.`),
-                                (i.drawn_until = Q(t)));
+                                (i.reported_end = `+${et(l)}ms. The browser reports this request as ending at the page's load.`),
+                                (i.drawn_until = J(t)));
                         }
                         return { parent: t, name: `request.${e.kind}`, start: e.startMs, end: o, attrs: s, details: i };
                     })(t, n, e);
@@ -570,16 +571,16 @@ function V(e) {
             null != l && ((i = l.startMs), (u = s.C.APP), (o = null));
             let c = n.resources.find((e) => e.kind === r.tP.IFRAME),
                 d = n.startMs,
-                f = `+${ee(d)}ms, when the iframe was created.`;
+                f = `+${et(d)}ms, when the iframe was created.`;
             if (null == c) {
                 let t = null != e.frame ? (0, a.YK)(e.frame) : null;
                 null != t && t > n.startMs
-                    ? ((d = t), (f = Q({ ms: t, source: "page_report" })))
+                    ? ((d = t), (f = J({ ms: t, source: "page_report" })))
                     : ((u = s.C.UNATTRIBUTED),
                       (o = "The browser recorded no request for the document, so this also holds it."));
             } else {
-                let t = Y(e, c);
-                ((d = t.ms), (f = Q(t)));
+                let t = Z(e, c);
+                ((d = t.ms), (f = J(t)));
             }
             if (i <= d) return null;
             let h = { starts: f };
@@ -621,7 +622,7 @@ function V(e) {
     }
     let y = g;
     for (let e of (null != v && (y = h(v)), j)) p(e, y);
-    null != e.firstContentfulPaintMs && h(X("first_contentful_paint", "moment", e.firstContentfulPaintMs, g));
+    null != e.firstContentfulPaintMs && h(Y("first_contentful_paint", "moment", e.firstContentfulPaintMs, g));
     let w = {
         id: `frame-launch:${e.launchId}`,
         name: "App Launch",
@@ -640,30 +641,30 @@ function V(e) {
                 for (let n of e) null != n.end && n.end > t && (t = n.end);
                 return t;
             })(f) <= e.totalMs ||
-            (h(X("ended", "end", e.totalMs, g)), (w.ended_at = e.totalMs)),
+            (h(Y("ended", "end", e.totalMs, g)), (w.ended_at = e.totalMs)),
         w
     );
 }
-function X(e, t, n, l) {
+function Y(e, t, n, l) {
     return { parent: l, name: K(e), start: n, end: n, category: s.C.CLIENT, marker: t };
 }
-function Y(e, t) {
+function Z(e, t) {
     let n = t.startMs + t.durationMs;
     if (v(t)) return { ms: n, source: "response_end" };
     let l = null;
-    if ((null != e.frame && (l = (0, a.YK)(e.frame)), null != l && Z(t, l))) return { ms: l, source: "page_report" };
+    if ((null != e.frame && (l = (0, a.YK)(e.frame)), null != l && Q(t, l))) return { ms: l, source: "page_report" };
     let r = e.shimConnectedMs;
-    return null != r && Z(t, r) ? { ms: r, source: "shim_connected" } : { ms: n, source: "request_end" };
+    return null != r && Q(t, r) ? { ms: r, source: "shim_connected" } : { ms: n, source: "request_end" };
 }
-function Z(e, t) {
+function Q(e, t) {
     return t > e.startMs && t <= e.startMs + e.durationMs;
 }
-function Q(e) {
-    return `+${ee(e.ms)}ms, ${G[e.source]}`;
+function J(e) {
+    return `+${et(e.ms)}ms, ${G[e.source]}`;
 }
-function J(e, t) {
+function ee(e, t) {
     return null != e.durationMs ? e.startMs + e.durationMs : e.status === r.xo.PENDING ? t.totalMs : e.startMs;
 }
-function ee(e) {
+function et(e) {
     return String(Math.round(10 * e) / 10);
 }

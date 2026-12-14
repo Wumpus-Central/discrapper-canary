@@ -11,8 +11,8 @@ n.d(
         XF: function (e) {
             return i.useConfig({ location: e }).enabled;
         },
-        ac: function (e) {
-            return i.getConfig({ location: e }).enabled;
+        ac: function (e, t) {
+            return i.getConfig({ location: e }, t).enabled;
         },
     },
 );

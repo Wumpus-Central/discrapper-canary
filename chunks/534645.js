@@ -13,6 +13,8 @@ let E = {
     [s.jv.CACHED]: c.xo.CACHED,
     [s.jv.IN_FLIGHT]: c.xo.IN_FLIGHT,
     [s.jv.FETCHED]: c.xo.OK,
+    [s.jv.HOVER_PREFETCHED]: c.xo.HOVER_PREFETCHED,
+    [s.jv.HOVER_IN_FLIGHT]: c.xo.HOVER_IN_FLIGHT,
 };
 function A(e, t) {
     return e.span(c.aY.CSP, async (e) => {
