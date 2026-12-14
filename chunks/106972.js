@@ -13,4 +13,5 @@ e.exports = {
     $2: "erroredPill_T14dfz",
     Nx: "newLine_T14dfz",
     Bz: "inlineFlex_T14dfz",
+    Hl: "characterLimitOverflow_T14dfz",
 };

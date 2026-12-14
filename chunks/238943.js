@@ -196,17 +196,21 @@ var en = n(249431),
     er = n(165648);
 function es(e, t, n, i) {
     let { attributes: r, children: o, element: u, decorations: c } = e,
-        d = Object.entries(c?.[0] ?? {})
-            .filter((e) => {
-                let [t] = e;
-                return "anchor" !== t && "focus" !== t;
-            })
-            .map((e) => {
-                let [t, n] = e;
-                return !0 === n && t in en.Y ? en.Y[t] : null;
-            })
-            .filter((e) => null != e)
-            .join(" ");
+        d = c?.some((e) => "characterLimitOverflow" in e),
+        h = s()(
+            Object.entries(c?.[0] ?? {})
+                .filter((e) => {
+                    let [t] = e;
+                    return "anchor" !== t && "focus" !== t;
+                })
+                .map((e) => {
+                    let [t, n] = e;
+                    return !0 === n && t in en.Y ? en.Y[t] : null;
+                })
+                .filter((e) => null != e)
+                .join(" "),
+            { [ei.Hl]: d, [ei.$2]: d },
+        );
     switch (u.type) {
         case "line":
             if (u.codeBlockState?.isInCodeBlock)
@@ -229,55 +233,55 @@ function es(e, t, n, i) {
             });
         }
         case "emoji":
-            return (0, l.jsxs)(eo, { attributes: r, className: d, children: [(0, l.jsx)(K, { emoji: u.emoji }), o] });
+            return (0, l.jsxs)(eo, { attributes: r, className: h, children: [(0, l.jsx)(K, { emoji: u.emoji }), o] });
         case "customEmoji":
-            return (0, l.jsxs)(eo, { attributes: r, className: d, children: [(0, l.jsx)(H, { emoji: u.emoji }), o] });
+            return (0, l.jsxs)(eo, { attributes: r, className: h, children: [(0, l.jsx)(H, { emoji: u.emoji }), o] });
         case "textMention":
-            return (0, l.jsxs)(eo, { attributes: r, className: d, children: [(0, l.jsx)(z, { text: u.name }), o] });
+            return (0, l.jsxs)(eo, { attributes: r, className: h, children: [(0, l.jsx)(z, { text: u.name }), o] });
         case "userMention":
             return (0, l.jsxs)(eo, {
                 attributes: r,
-                className: d,
+                className: h,
                 preventSelection: !0,
                 children: [(0, l.jsx)($, { id: u.userId, channelId: n, guildId: t }), o],
             });
         case "roleMention":
             return (0, l.jsxs)(eo, {
                 attributes: r,
-                className: d,
+                className: h,
                 preventSelection: !0,
                 children: [(0, l.jsx)(Z, { id: u.roleId, guildId: t, channelId: n }), o],
             });
         case "channelMention":
-            return (0, l.jsxs)(eo, { attributes: r, className: d, children: [(0, l.jsx)(X, { id: u.channelId }), o] });
+            return (0, l.jsxs)(eo, { attributes: r, className: h, children: [(0, l.jsx)(X, { id: u.channelId }), o] });
         case "staticRouteLink":
             return (0, l.jsxs)(eo, {
                 attributes: r,
-                className: d,
+                className: h,
                 children: [(0, l.jsx)(Y, { id: u.id, itemId: u.itemId, guildId: t }), o],
             });
         case "soundboard":
             return (0, l.jsxs)(eo, {
                 attributes: r,
-                className: d,
+                className: h,
                 children: [(0, l.jsx)(a.LF, { soundId: u.soundId }), o],
             });
         case "commandMention":
             return (0, l.jsxs)(eo, {
                 attributes: r,
-                className: d,
+                className: h,
                 children: [(0, l.jsx)(J, { text: u.commandName, id: u.commandId }), o],
             });
         case "timestamp":
             return (0, l.jsxs)(eo, {
                 attributes: r,
-                className: d,
+                className: h,
                 children: [(0, l.jsx)(ee, { timestamp: u.parsed }), o],
             });
         case "gameMention":
             return (0, l.jsxs)(eo, {
                 attributes: r,
-                className: d,
+                className: h,
                 preventSelection: !0,
                 children: [(0, l.jsx)(et, { id: u.gameId }), o],
             });

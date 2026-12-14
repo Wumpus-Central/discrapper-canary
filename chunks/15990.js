@@ -1,4 +1,4 @@
-(n.d(t, { A: () => eW }), n(321073), n(323874), n(14289), n(35956));
+(n.d(t, { A: () => eB }), n(321073), n(323874), n(14289), n(35956));
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -330,49 +330,51 @@ var es = n(203982),
     ec = n(323350),
     ed = n(35277),
     eh = n(339200),
-    ef = n(702483),
-    em = n(490682),
-    ep = n(818948);
-let eg = [];
-var ex = n(306749),
-    eS = n(284009),
-    eE = n.n(eS),
-    ey = n(277683),
-    eA = n(2368),
-    eC = n(551483);
-function eI(e, t) {
+    ef = n(741441);
+let em = [];
+var ep = n(702483),
+    eg = n(490682),
+    ex = n(818948);
+let eS = [];
+var eE = n(306749),
+    ey = n(284009),
+    eA = n.n(ey),
+    eC = n(277683),
+    eI = n(2368),
+    eb = n(551483);
+function ev(e, t) {
     let n = m.A.getActiveCommand(e.id),
         l = n?.options?.find((e) => e.name === t.optionName);
     return null != l && (l.type !== f.n4.STRING || l?.choices != null || l?.autocomplete);
 }
-function eb(e, t, n, l) {
+function eN(e, t, n, l) {
     let i = eh.VW.areStylesDisabled(e) || null == n ? t : n;
     eo.o.withSingleEntry(e, () => {
         ed.b.insertText(e, l ? i + " " : i);
     });
 }
-var ev = n(113001),
-    eN = n(770178),
-    ek = n(856383);
-let eT = { enabled: !0, fireOnMount: !0, fireOnDepsChange: !0 };
-function ej(e) {
+var ek = n(113001),
+    eT = n(770178),
+    ej = n(856383);
+let e_ = { enabled: !0, fireOnMount: !0, fireOnDepsChange: !0 };
+function eR(e) {
     try {
         return eh.VW.toDOMNode(e, e);
     } catch (t) {
         let e = Error(`Unable to find Slate EditorDOMNode: ${t.message}`);
-        return ((e.stack = t.stack), ek.A.captureException(e), null);
+        return ((e.stack = t.stack), ej.A.captureException(e), null);
     }
 }
-var e_ = n(870748),
-    eR = n(855986),
-    eP = n(31717);
-let eO = (e) => {
+var eP = n(870748),
+    eO = n(855986),
+    ew = n(31717);
+let eL = (e) => {
     let t,
         { channelId: n, element: r, attributes: a, children: o } = e,
         u = (0, $.f7)(),
         c = (0, $.zL)(),
         d = (0, $.RV)(),
-        { optionType: h, errored: p } = (0, eR.cf)(
+        { optionType: h, errored: p } = (0, eO.cf)(
             [m.A],
             () => ({
                 optionType: m.A.getOption(n, r.optionName)?.type,
@@ -380,7 +382,7 @@ let eO = (e) => {
             }),
             [n, r.optionName],
         ),
-        g = (0, eR.bG)([S.A], () => S.A.getUpload(n, r.optionName, eP.C.SlashCommand), [n, r.optionName]),
+        g = (0, eO.bG)([S.A], () => S.A.getUpload(n, r.optionName, ew.C.SlashCommand), [n, r.optionName]),
         x = s()(H.S0, H.xP, { [H.t$]: c && u, [H.$2]: (!c || !u) && p }),
         E = i.useCallback(() => {
             eh.VW.isVoid(d, r) || ed.b.selectCommandOption(d, r.optionName, !0);
@@ -416,7 +418,7 @@ let eO = (e) => {
         })
     );
 };
-function ew(e) {
+function eD(e) {
     let { element: t, attributes: n, children: i } = e,
         r = (0, $.f7)(),
         a = (0, $.zL)(),
@@ -432,7 +434,7 @@ function ew(e) {
         ],
     });
 }
-function eL(e) {
+function eM(e) {
     let { element: t, attributes: n, children: i } = e,
         r = (0, $.f7)(),
         a = (0, $.zL)(),
@@ -453,8 +455,8 @@ function eL(e) {
         ],
     });
 }
-var eD = n(183531);
-function eM(e) {
+var eU = n(183531);
+function eV(e) {
     let t,
         n,
         r,
@@ -490,26 +492,27 @@ function eM(e) {
             moveSelection: ee,
             spellcheckEnabled: en,
             canUseCommands: er,
-            disableAutoFocus: eS,
-            disableEnterToSubmit: ek,
-            allowNewLines: eR,
-            "aria-owns": eP,
-            "aria-expanded": eM,
-            "aria-haspopup": eU,
-            "aria-activedescendant": eV,
-            "aria-controls": eW,
-            "aria-invalid": eF,
-            "aria-describedby": eB,
-            "aria-labelledby": eG,
-            "aria-autocomplete": eK,
+            disableAutoFocus: ey,
+            disableEnterToSubmit: ej,
+            allowNewLines: eO,
+            highlightOverflowAfter: ew,
+            "aria-owns": eV,
+            "aria-expanded": eW,
+            "aria-haspopup": eF,
+            "aria-activedescendant": eB,
+            "aria-controls": eG,
+            "aria-invalid": eK,
+            "aria-describedby": eH,
+            "aria-labelledby": ez,
+            "aria-autocomplete": eq,
         } = d,
-        eH = i.useRef(null),
-        ez = i.useRef(null),
-        eq = i.useRef(!0),
-        eQ = i.useRef(!0),
-        e$ = A || I,
-        eZ = Q.A.useConfig({ location: "SlateChannelTextArea" }).enabled,
-        eX = i.useCallback(
+        eQ = i.useRef(null),
+        e$ = i.useRef(null),
+        eZ = i.useRef(!0),
+        eX = i.useRef(!0),
+        eY = A || I,
+        eJ = Q.A.useConfig({ location: "SlateChannelTextArea" }).enabled,
+        e0 = i.useCallback(
             (e, t, n) => {
                 let { value: l, selection: i } = n,
                     r = eh.VW.richValue(e),
@@ -518,11 +521,11 @@ function eM(e) {
                 if (void 0 !== l && l !== r) {
                     if (((e.children = l), "parent" === t && !e.previewMarkdown && e.chatInputType === C.oU.EDIT)) {
                         try {
-                            ((e.previewMarkdown = !0), (0, eA.eF)(e, g.guild_id, g.id));
+                            ((e.previewMarkdown = !0), (0, eI.eF)(e, g.guild_id, g.id));
                         } finally {
                             e.previewMarkdown = !1;
                         }
-                        ((0, eA.eF)(e, g.guild_id, g.id), (i = void 0));
+                        ((0, eI.eF)(e, g.guild_id, g.id), (i = void 0));
                     }
                     ("undo" !== t && void 0 !== l && l !== r && eo.o.insertEntry(e, "other", !1, r, s), (a = !0));
                 }
@@ -541,53 +544,53 @@ function eM(e) {
                     (null != u &&
                         u[0].command.id !== m.A.getActiveCommand(g.id)?.id &&
                         eo.o.withMergedEntry(e, () => {
-                            (0, e_.t)(e, g.id, null, !0);
+                            (0, eP.t)(e, g.id, null, !0);
                         }),
                     a)
                 )
                     if ("parent" === t)
                         try {
-                            ((eQ.current = !1), e.onChange());
+                            ((eX.current = !1), e.onChange());
                         } finally {
-                            eQ.current = !0;
+                            eX.current = !0;
                         }
                     else e.onChange();
             },
             [g.id, g.guild_id],
         ),
-        eY = i.useCallback(() => {
-            eq.current = !1;
+        e1 = i.useCallback(() => {
+            eZ.current = !1;
         }, []),
-        eJ = i.useCallback(() => {
-            eq.current = !0;
+        e2 = i.useCallback(() => {
+            eZ.current = !0;
         }, []),
-        e0 = (0, ex.A)({ channel: g, chatInputType: p, onChangeStart: eY, onChangeEnd: eJ, updateState: eX }),
-        e1 = i.useCallback(
+        e5 = (0, eE.A)({ channel: g, chatInputType: p, onChangeStart: e1, onChangeEnd: e2, updateState: e0 }),
+        e8 = i.useCallback(
             (e, t) => {
-                let n = ea.SQ(e0, e, g.id),
+                let n = ea.SQ(e5, e, g.id),
                     l = ea.cd(e, g.guild_id, g.id, n, t);
                 return { values: n, results: l };
             },
-            [g.guild_id, g.id, e0],
+            [g.guild_id, g.id, e5],
         ),
-        e2 = i.useCallback(() => {
+        e3 = i.useCallback(() => {
             let e,
-                t = eh.VW.getNodesOfType(e0, ["gameMentionInput", "timestampMentionInput"]),
+                t = eh.VW.getNodesOfType(e5, ["gameMentionInput", "timestampMentionInput"]),
                 n = null != t ? [...t] : null,
                 l = er ? m.A.getActiveCommand(g.id) : null,
                 i = !1;
             if (null != l && null != l.options) {
-                let t = e1(l, !1);
+                let t = e8(l, !1);
                 e = t.values;
                 let n = ea
-                    .O7(e0)
+                    .O7(e5)
                     .filter((e) => !t.results[e].success)
                     .map((e) => (l.options ?? []).find((t) => t.name === e));
                 for (let e of l.options)
-                    !e.required || e.name in t.values || (ed.b.insertCommandOption(e0, e), n.push(e));
+                    !e.required || e.name in t.values || (ed.b.insertCommandOption(e5, e), n.push(e));
                 if (n.length > 0) {
                     let e = n[0];
-                    (ed.b.selectCommandOption(e0, e.name),
+                    (ed.b.selectCommandOption(e5, e.name),
                         (i = !0),
                         (0, W.zV)(D.HAw.APPLICATION_COMMAND_VALIDATION_FAILED, {
                             application_id: l?.applicationId,
@@ -599,32 +602,32 @@ function eM(e) {
             }
             if (null != n)
                 for (let [e, t] of n)
-                    (ed.b.setNodes(e0, { error: !0 }, { at: t }), i || ed.b.select(e0, eh.VW.end(e0, t)), (i = !0));
+                    (ed.b.setNodes(e5, { error: !0 }, { at: t }), i || ed.b.select(e5, eh.VW.end(e5, t)), (i = !0));
             if (i) {
                 (es._.dispatch(D.jej.SHAKE_APP, { duration: 200, intensity: 2 }), X?.());
                 return;
             }
-            Z?.((0, ec.WO)(eh.VW.richValue(e0), { mode: "raw", ignoreTrailingEmptyNodes: !0 }), l, e);
-        }, [g.id, e0, Z, X, e1, er]);
+            Z?.((0, ec.WO)(eh.VW.richValue(e5), { mode: "raw", ignoreTrailingEmptyNodes: !0 }), l, e);
+        }, [g.id, e5, Z, X, e8, er]);
     (i.useImperativeHandle(
         c,
         () => ({
-            getSlateEditor: () => e0,
+            getSlateEditor: () => e5,
             submit(e) {
-                (e?.preventDefault(), e2());
+                (e?.preventDefault(), e3());
             },
             focus() {
-                eh.VW.focus(e0);
+                eh.VW.focus(e5);
             },
             blur() {
-                $.rL.blur(e0);
+                $.rL.blur(e5);
             },
             getCurrentWord() {
-                let e = e0.selection;
-                if (null == e || !eh.Ot.isValid(e0, e) || eh.ZF.isExpanded(e) || (0, ey.Q9)(e0))
+                let e = e5.selection;
+                if (null == e || !eh.Ot.isValid(e5, e) || eh.ZF.isExpanded(e) || (0, eC.Q9)(e5))
                     return { word: null, isAtStart: !1 };
-                let [t, n] = eh.VW.node(e0, eh.PW.parent(e.anchor.path)),
-                    [l, i] = eh.VW.node(e0, e.anchor.path),
+                let [t, n] = eh.VW.node(e5, eh.PW.parent(e.anchor.path)),
+                    [l, i] = eh.VW.node(e5, e.anchor.path),
                     r = e.anchor.offset;
                 if (!eh.PW.hasPrevious(i) && eh.l5.isText(l)) {
                     let e = l.text.substring(0, r);
@@ -639,19 +642,19 @@ function eM(e) {
                             a = !0;
                             break;
                         }
-                        [l, i] = eh.VW.node(e0, eh.PW.previous(i));
+                        [l, i] = eh.VW.node(e5, eh.PW.previous(i));
                     }
                     if (!eh.l5.isText(l)) break;
                     let e = l.text[r];
-                    if (eC.ug.test(e)) break;
+                    if (eb.ug.test(e)) break;
                     s = e + s;
                 }
                 let o = s,
                     u = e.anchor.offset,
-                    [c] = eh.VW.node(e0, e.anchor.path);
+                    [c] = eh.VW.node(e5, e.anchor.path);
                 for (; eh.l5.isText(c) && !(u >= c.text.length);) {
                     let e = c.text[u];
-                    if (eC.ug.test(e)) break;
+                    if (eb.ug.test(e)) break;
                     ((o += e), u++);
                 }
                 let d = (0, O.h3)(s, o);
@@ -661,39 +664,39 @@ function eM(e) {
                     isAtStart: !d.didTrimPrefix && a && eh.PW.isFirstEditorBlock(n),
                 };
             },
-            getFirstText: () => eh.VW.getFirstText(e0)?.text ?? "",
+            getFirstText: () => eh.VW.getFirstText(e5)?.text ?? "",
             getCurrentCommandOption() {
-                let e = ea.M3(e0);
+                let e = ea.M3(e5);
                 return null == e ? null : e[0].optionName;
             },
             getCurrentCommandOptionValue() {
-                let e = ea.M3(e0);
+                let e = ea.M3(e5);
                 if (null == e) return [];
                 let t = m.A.getActiveCommand(g.id),
                     n = t?.options?.find((t) => t.name === e[0].optionName);
-                return null == n ? [] : ea.FV(e0, n, e[0], g.id);
+                return null == n ? [] : ea.FV(e5, n, e[0], g.id);
             },
             getCommandOptionValues() {
                 let e = m.A.getActiveCommand(g.id);
-                return null == e ? {} : ea.SQ(e0, e, g.id);
+                return null == e ? {} : ea.SQ(e5, e, g.id);
             },
             insertText(e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
                     n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-                eo.o.withSingleEntry(e0, () => {
-                    let l = ea.M3(e0),
-                        i = null != l && eI(g, l[0]);
+                eo.o.withSingleEntry(e5, () => {
+                    let l = ea.M3(e5),
+                        i = null != l && ev(g, l[0]);
                     if (
-                        (null != t && i && (ed.b.removeInlineChildren(e0, l), (n = !1)),
-                        eb(e0, e, t, n),
+                        (null != t && i && (ed.b.removeInlineChildren(e5, l), (n = !1)),
+                        eN(e5, e, t, n),
                         null != t && i)
                     ) {
-                        let e = ea.n$(e0);
-                        if (((l = eh.cv.updateElement(e0, l)), null != e)) {
+                        let e = ea.n$(e5);
+                        if (((l = eh.cv.updateElement(e5, l)), null != e)) {
                             let t = eh.cv.markdown(e[0], g.guild_id);
-                            (0, eA.lE)(e0, l, g.id, t) && (l = eh.cv.updateElement(e0, l));
+                            (0, eI.lE)(e5, l, g.id, t) && (l = eh.cv.updateElement(e5, l));
                         }
-                        (ea.ke(e0, g.guild_id, g.id, eh.cv.updateElement(e0, l), !1), ed.b.selectNextCommandOption(e0));
+                        (ea.ke(e5, g.guild_id, g.id, eh.cv.updateElement(e5, l), !1), ed.b.selectNextCommandOption(e5));
                     }
                 });
             },
@@ -701,40 +704,40 @@ function eM(e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
                     { addSpace: n = !0, replaceFullWord: l = !1 } =
                         arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-                eo.o.withSingleEntry(e0, () => {
-                    let i = ea.M3(e0),
-                        r = null != i && eI(g, i[0]);
-                    if (r) (ed.b.removeInlineChildren(e0, i), (n = !1));
+                eo.o.withSingleEntry(e5, () => {
+                    let i = ea.M3(e5),
+                        r = null != i && ev(g, i[0]);
+                    if (r) (ed.b.removeInlineChildren(e5, i), (n = !1));
                     else {
                         let { word: e, fullWord: t } = this.getCurrentWord();
                         (null != e &&
                             e.length > 0 &&
-                            ed.b.delete(e0, { distance: e.length, unit: "character", reverse: !0 }),
+                            ed.b.delete(e5, { distance: e.length, unit: "character", reverse: !0 }),
                             l &&
                                 null != e &&
                                 null != t &&
                                 t.length - e.length > 0 &&
-                                ed.b.delete(e0, { distance: t.length - e.length, unit: "character" }));
+                                ed.b.delete(e5, { distance: t.length - e.length, unit: "character" }));
                     }
-                    (eb(e0, e, t, n), r && ed.b.selectNextCommandOption(e0));
+                    (eN(e5, e, t, n), r && ed.b.selectNextCommandOption(e5));
                 });
             },
             insertInlineAutocompleteInput(e) {
-                eo.o.withSingleEntry(e0, () => {
+                eo.o.withSingleEntry(e5, () => {
                     let { word: t } = this.getCurrentWord();
                     (null != t &&
                         t.length > 0 &&
-                        ed.b.delete(e0, { distance: t.length, unit: "character", reverse: !0 }),
-                        ed.b.insertNodes(e0, [{ type: e, children: [{ text: "" }] }]));
+                        ed.b.delete(e5, { distance: t.length, unit: "character", reverse: !0 }),
+                        ed.b.insertNodes(e5, [{ type: e, children: [{ text: "" }] }]));
                 });
             },
             replaceInlineAutocompleteInput(e, t, n) {
-                eo.o.withSingleEntry(e0, () => {
+                eo.o.withSingleEntry(e5, () => {
                     var t, l, i;
-                    let r = eh.VW.getSelectedParentOfType(e0, [e]);
-                    (eE()(null != r, `Cannot replace inline input of type ${e} when none is selected`),
-                        ed.b.removeNodes(e0, { at: r[1] }),
-                        (t = e0),
+                    let r = eh.VW.getSelectedParentOfType(e5, [e]);
+                    (eA()(null != r, `Cannot replace inline input of type ${e} when none is selected`),
+                        ed.b.removeNodes(e5, { at: r[1] }),
+                        (t = e5),
                         (l = n),
                         (i = !0),
                         eo.o.withSingleEntry(t, () => {
@@ -744,26 +747,26 @@ function eM(e) {
             },
             insertEmoji(e) {
                 let { emoji: t, addSpace: n = !1 } = e;
-                eo.o.withSingleEntry(e0, () => {
+                eo.o.withSingleEntry(e5, () => {
                     let e = t.animated ? "a" : "",
                         l = t.originalName ?? t.name ?? "";
-                    eb(e0, `:${t.name}:`, null != t.id ? `<${e}:${l.replace(/:/g, "")}:${t.id}>` : null, n);
+                    eN(e5, `:${t.name}:`, null != t.id ? `<${e}:${l.replace(/:/g, "")}:${t.id}>` : null, n);
                 });
             },
         }),
-        [e0, g, e2],
+        [e5, g, e3],
     ),
         (t = i.useRef(null)),
         (n = i.useRef(null)),
         (r = i.useRef(null)),
         i.useLayoutEffect(() => {
-            ((n.current = ej(e0)),
+            ((n.current = eR(e5)),
                 null == n.current &&
                     null == r.current &&
                     (r.current = setTimeout(() => {
-                        n.current = ej(e0);
+                        n.current = eR(e5);
                     }, 100)));
-        }, [e0]),
+        }, [e5]),
         i.useEffect(() => {
             let e = r.current;
             return () => {
@@ -774,16 +777,16 @@ function eM(e) {
             let e = n.current;
             if (null == e) return;
             let l = e.offsetHeight;
-            t.current !== l && (null != eH.current && (eH.current.style.height = `${l}px`), (t.current = l), j?.(l));
-        }, [eH, j])),
-        (0, eN.g)(n, a, [a, e0, j], eT),
+            t.current !== l && (null != eQ.current && (eQ.current.style.height = `${l}px`), (t.current = l), j?.(l));
+        }, [eQ, j])),
+        (0, eT.g)(n, a, [a, e5, j], e_),
         i.useLayoutEffect(() => {
-            let e = $.rL.findDocumentOrShadowRoot(e0).defaultView;
+            let e = $.rL.findDocumentOrShadowRoot(e5).defaultView;
             if (e?.ResizeObserver == null) return;
-            let n = ej(e0);
+            let n = eR(e5);
             null != n && ((t.current = n.offsetHeight), j?.(t.current));
-        }, [eH, e0, j]));
-    let { handleKeyDown: e5, handleKeyUp: e8 } = (function (e) {
+        }, [eQ, e5, j]));
+    let { handleKeyDown: e6, handleKeyUp: e4 } = (function (e) {
             let {
                 editor: t,
                 channel: n,
@@ -809,16 +812,16 @@ function eM(e) {
                                 if (f(1)) return void e.preventDefault();
                                 break;
                             case D.Ks6.P:
-                                if ((0, ev.j)(e, { ctrl: !0 }) && f(-1)) return void e.preventDefault();
+                                if ((0, ek.j)(e, { ctrl: !0 }) && f(-1)) return void e.preventDefault();
                                 break;
                             case D.Ks6.N:
-                                if ((0, ev.j)(e, { ctrl: !0 }) && f(1)) return void e.preventDefault();
+                                if ((0, ek.j)(e, { ctrl: !0 }) && f(1)) return void e.preventDefault();
                                 break;
                             case D.Ks6.ESCAPE:
                                 h?.();
                                 break;
                             case D.Ks6.TAB:
-                                if ((0, ev.j)(e, {}) && a?.()) {
+                                if ((0, ek.j)(e, {}) && a?.()) {
                                     (e.preventDefault(), e.stopPropagation());
                                     return;
                                 }
@@ -832,13 +835,13 @@ function eM(e) {
                                 }
                                 break;
                             case D.Ks6.ENTER:
-                                if ((0, ev.j)(e, {}) && o?.(e)) {
+                                if ((0, ek.j)(e, {}) && o?.(e)) {
                                     (e.preventDefault(), e.stopPropagation());
                                     return;
                                 }
                                 break;
                             case D.Ks6.SPACE:
-                                if ((0, ev.j)(e, {}) && u?.()) {
+                                if ((0, ek.j)(e, {}) && u?.()) {
                                     (e.preventDefault(), e.stopPropagation());
                                     return;
                                 }
@@ -848,7 +851,7 @@ function eM(e) {
                             return;
                         }
                         (e.key !== M.dh.ENTER ||
-                            ((e.altKey || e.shiftKey || (l && !e.ctrlKey) || (0, ey.Q9)(t)) && c) ||
+                            ((e.altKey || e.shiftKey || (l && !e.ctrlKey) || (0, eC.Q9)(t)) && c) ||
                             (e.preventDefault(), e.stopPropagation(), d()),
                             r?.(e));
                     },
@@ -862,28 +865,28 @@ function eM(e) {
                 ),
             };
         })({
-            editor: e0,
+            editor: e5,
             channel: g,
-            disableEnterToSubmit: ek,
+            disableEnterToSubmit: ej,
             onKeyDown: P,
             onKeyUp: w,
             onTab: L,
             onEnter: U,
             onSpace: V,
-            allowNewLines: eR,
-            submit: e2,
+            allowNewLines: eO,
+            submit: e3,
             hideAutocomplete: J,
             moveSelection: ee,
         }),
-        { handlePaste: e3, handleGlobalPaste: e6 } =
+        { handlePaste: e7, handleGlobalPaste: e9 } =
             ((o = i.useCallback(
                 (e) => {
-                    if (e$) return !0;
+                    if (eY) return !0;
                     if (!0 === e.defaultPrevented) return !1;
                     let t = T(e);
                     return (t && (e.preventDefault(), e.stopPropagation()), t);
                 },
-                [e$, T],
+                [eY, T],
             )),
             (u = i.useCallback(
                 (e) => {
@@ -891,74 +894,94 @@ function eM(e) {
                     o(t) ||
                         (t.preventDefault(),
                         t.stopPropagation(),
-                        null != t.clipboardData && (e0.insertData(t.clipboardData), eh.VW.focus(e0)));
+                        null != t.clipboardData && (e5.insertData(t.clipboardData), eh.VW.focus(e5)));
                 },
-                [e0, o],
+                [e5, o],
             )),
             { handlePaste: o, handleGlobalPaste: u }),
-        e4 = i.useCallback(
+        te = i.useCallback(
             (e) => {
                 Y?.();
             },
             [Y],
         ),
-        e7 = i.useCallback(
+        tt = i.useCallback(
             (e) => {
-                e !== ez.current ? eQ.current && k?.(null, (0, ec.WO)(e, { mode: "raw" }), e) : eQ.current && Y();
+                e !== e$.current ? eX.current && k?.(null, (0, ec.WO)(e, { mode: "raw" }), e) : eX.current && Y();
             },
             [Y, k],
         );
     (i.useLayoutEffect(() => {
-        eq.current && ((ez.current = h), eX(e0, "parent", { value: h }));
-    }, [e0, h, eX]),
+        eZ.current && ((e$.current = h), e0(e5, "parent", { value: h }));
+    }, [e5, h, e0]),
         i.useEffect(() => {
             function e() {
                 let e = m.A.getActiveCommand(g.id) ?? null;
-                null !== e && null != e.options && e1(e, !0);
+                null !== e && null != e.options && e8(e, !0);
             }
             return (S.A.addChangeListener(e), () => S.A.removeChangeListener(e));
-        }, [g, e0, e1]));
-    let e9 = (0, z.I2)({ location: "SlateChannelTextArea" }).enabled,
-        te = (0, q.n9)(e9),
-        tt = i.useCallback(
-            (e) => [
-                ...(e9
-                    ? te
-                        ? ((function (e, t) {
-                              let n = (0, ep.p0)(e);
-                              if (null == n) return null;
-                              if (eh.VW.areStylesDisabled(e)) return eg;
-                              let [, l] = t,
-                                  i = 1 === l.length ? n.blocks[l[0]] : null;
-                              return null == i ? eg : (0, em.B)(e, l, i.serializedChildren, i.entries);
-                          })(e0, e) ?? [])
-                        : []
-                    : (0, em.A)(e0, e, g.guild_id)),
-                ...(0, ef.A)(e0, e),
-                ...(function (e, t) {
-                    if (eh.VW.areStylesDisabled(e)) return [];
-                    let [n, l] = t,
-                        i = [];
-                    if (!eh.l5.isText(n)) return i;
-                    let [r] = eh.VW.node(e, eh.PW.parent(l));
-                    return (
-                        eh.AS.isType(r, "applicationCommand") &&
-                            n === r.children[0] &&
-                            i.push({
-                                anchor: { path: l, offset: 0 },
-                                focus: { path: l, offset: 0 + r.command.displayName.length + 1 },
-                                commandName: !0,
-                            }),
-                        i
-                    );
-                })(e0, e),
-            ],
-            [e0, g, e9, te],
+        }, [g, e5, e8]));
+    let tn = (0, z.I2)({ location: "SlateChannelTextArea" }).enabled,
+        tl = (0, q.n9)(tn),
+        ti = i.useRef(null),
+        tr = i.useCallback(
+            (e) => {
+                let [, t] = e;
+                if (null == t) return [];
+                0 === t.length &&
+                    (null == e5.composition || null == ew) &&
+                    (ti.current =
+                        (function (e, t, n) {
+                            let [, l] = t;
+                            if (null == n || 0 !== l.length) return em;
+                            let i = (0, ef.W)(e, n);
+                            return null == i ? em : [{ ...i, characterLimitOverflow: !0 }];
+                        })(e5, e, ew)[0]?.anchor ?? null);
+                let n = ti.current,
+                    l =
+                        0 === t.length && null != n && n.offset >= 0 && eh.Ot.isValid(e5, { anchor: n, focus: n })
+                            ? [{ anchor: n, focus: eh.VW.end(e5, []), characterLimitOverflow: !0 }]
+                            : [];
+                return [
+                    ...(tn
+                        ? tl
+                            ? ((function (e, t) {
+                                  let n = (0, ex.p0)(e);
+                                  if (null == n) return null;
+                                  if (eh.VW.areStylesDisabled(e)) return eS;
+                                  let [, l] = t,
+                                      i = 1 === l.length ? n.blocks[l[0]] : null;
+                                  return null == i ? eS : (0, eg.B)(e, l, i.serializedChildren, i.entries);
+                              })(e5, e) ?? [])
+                            : []
+                        : (0, eg.A)(e5, e, g.guild_id)),
+                    ...(0, ep.A)(e5, e),
+                    ...(function (e, t) {
+                        if (eh.VW.areStylesDisabled(e)) return [];
+                        let [n, l] = t,
+                            i = [];
+                        if (!eh.l5.isText(n)) return i;
+                        let [r] = eh.VW.node(e, eh.PW.parent(l));
+                        return (
+                            eh.AS.isType(r, "applicationCommand") &&
+                                n === r.children[0] &&
+                                i.push({
+                                    anchor: { path: l, offset: 0 },
+                                    focus: { path: l, offset: 0 + r.command.displayName.length + 1 },
+                                    commandName: !0,
+                                }),
+                            i
+                        );
+                    })(e5, e),
+                    ...l,
+                ];
+            },
+            [e5, g, tn, tl, ew],
         ),
-        tn = i.useCallback(
+        ts = i.useCallback(
             (e) => {
                 if ("timestamp" === e.element.type)
-                    return (0, l.jsx)(ei, { ...e, element: e.element, editor: e0 }, g.id);
+                    return (0, l.jsx)(ei, { ...e, element: e.element, editor: e5 }, g.id);
                 let t = (function (e, t, n) {
                     let { attributes: i, children: r, element: s } = t;
                     switch (s.type) {
@@ -981,24 +1004,24 @@ function eM(e) {
                             }
                             return (0, l.jsx)("div", { className: H.uB, ...i, ...c, children: r });
                         case "applicationCommandOption":
-                            return (0, l.jsx)(eO, { attributes: i, channelId: n, element: s, children: r });
+                            return (0, l.jsx)(eL, { attributes: i, channelId: n, element: s, children: r });
                         default:
                             return null;
                     }
-                })(e0, e, g.id);
+                })(e5, e, g.id);
                 return (
                     null == t &&
                         (t = (function (e) {
                             let { attributes: t, children: n, element: i } = e;
                             return "gameMentionInput" === i.type
-                                ? (0, l.jsx)(ew, { attributes: t, element: i, children: n })
+                                ? (0, l.jsx)(eD, { attributes: t, element: i, children: n })
                                 : null;
                         })(e)),
                     null == t &&
                         (t = (function (e) {
                             let { attributes: t, children: n, element: i } = e;
                             return "timestampMentionInput" === i.type
-                                ? (0, l.jsx)(eL, { attributes: t, element: i, children: n })
+                                ? (0, l.jsx)(eM, { attributes: t, element: i, children: n })
                                 : null;
                         })(e)),
                     null == t &&
@@ -1031,9 +1054,9 @@ function eM(e) {
                     t
                 );
             },
-            [g.id, e0],
+            [g.id, e5],
         ),
-        tl = i.useCallback(
+        ta = i.useCallback(
             (e) =>
                 (function (e) {
                     let { attributes: t, children: n, leaf: i, text: r } = e;
@@ -1044,45 +1067,59 @@ function eM(e) {
                     return null;
                 })(e),
             [],
-        );
+        ),
+        to = i.useRef(null);
+    i.useEffect(
+        () => () => {
+            null != to.current && (clearTimeout(to.current), (to.current = null));
+        },
+        [e5],
+    );
+    let tu = i.useCallback(() => {
+        (null != to.current && clearTimeout(to.current),
+            (to.current = setTimeout(() => {
+                ((to.current = null), null == e5.composition && e5.onChange());
+            }, 0)));
+    }, [e5]);
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            (0, l.jsx)(E.EG, { event: D.jej.GLOBAL_CLIPBOARD_PASTE, handler: e6 }),
+            (0, l.jsx)(E.EG, { event: D.jej.GLOBAL_CLIPBOARD_PASTE, handler: e9 }),
             (0, l.jsx)("div", {
-                ref: eH,
-                className: s()(x, eD.pC),
+                ref: eQ,
+                className: s()(x, eU.pC),
                 children: (0, l.jsx)(el.Provider, {
-                    value: eZ,
+                    value: eJ,
                     children: (0, l.jsx)(eu.A, {
                         id: y,
-                        editor: e0,
+                        editor: e5,
                         channelId: g.id,
                         guildId: g.guild_id,
-                        className: s()(eD.gf, N),
+                        className: s()(eU.gf, N),
                         placeholder: b,
-                        readOnly: e$,
+                        readOnly: eY,
                         spellCheck: en,
-                        autoFocus: !eS,
+                        autoFocus: !ey,
                         canFocus: !A,
-                        onChange: e7,
+                        onChange: tt,
                         onFocus: _,
                         onBlur: R,
-                        onClick: e4,
-                        onPaste: e3,
-                        onKeyDown: e5,
-                        onKeyUp: e8,
-                        decorate: tt,
-                        renderExtraElement: tn,
-                        renderExtraLeaf: tl,
-                        "aria-owns": eP,
-                        "aria-haspopup": eU,
-                        "aria-expanded": eM,
-                        "aria-activedescendant": eV,
-                        "aria-controls": eW,
-                        "aria-labelledby": eG,
-                        "aria-describedby": eB,
-                        "aria-invalid": eF,
-                        "aria-autocomplete": eK,
+                        onClick: te,
+                        onPaste: e7,
+                        onKeyDown: e6,
+                        onKeyUp: e4,
+                        onCompositionEnd: null != ew ? tu : void 0,
+                        decorate: tr,
+                        renderExtraElement: ts,
+                        renderExtraLeaf: ta,
+                        "aria-owns": eV,
+                        "aria-haspopup": eF,
+                        "aria-expanded": eW,
+                        "aria-activedescendant": eB,
+                        "aria-controls": eG,
+                        "aria-labelledby": ez,
+                        "aria-describedby": eH,
+                        "aria-invalid": eK,
+                        "aria-autocomplete": eq,
                         "aria-required": v,
                     }),
                 }),
@@ -1090,12 +1127,12 @@ function eM(e) {
         ],
     });
 }
-var eU = n(495088);
+var eW = n(495088);
 new g.A("ChannelEditor.tsx");
-let eV = function () {
+let eF = function () {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
 };
-class eW extends i.Component {
+class eB extends i.Component {
     ref = i.createRef();
     _focusBlurQueue = Promise.resolve();
     _unsubscribe;
@@ -1147,11 +1184,11 @@ class eW extends i.Component {
     handleSelectionChange = () => {
         this.props.focused && this.props.onSelectionChanged(document.getSelection?.()?.toString());
     };
-    focus = () => {
+    focus = (e) => {
         this._focusBlurQueue?.then(() => {
             this.setState({ focused: !0 }, () => {
-                let e = this.ref.current;
-                null != e && e.focus();
+                let t = this.ref.current;
+                null != t && (t.focus(), e?.());
             });
         });
     };
@@ -1270,22 +1307,23 @@ class eW extends i.Component {
                 id: S,
                 required: y,
                 maxCharacterCount: A,
-                allowNewLines: I,
-                "aria-describedby": b,
-                "aria-labelledby": v,
-                accessibilityLabel: N,
-                showValueWhenDisabled: k,
+                highlightOverflowAfter: I,
+                allowNewLines: b,
+                "aria-describedby": v,
+                "aria-labelledby": N,
+                accessibilityLabel: k,
+                showValueWhenDisabled: T,
             } = this.props,
-            { submitting: T, popup: j } = this.state,
-            _ = {
+            { submitting: j, popup: _ } = this.state,
+            R = {
                 channel: d,
-                className: s()(x, eU.Tg, { [eU.w5]: f, [eU.Rr]: n || T }),
+                className: s()(x, eW.Tg, { [eW.w5]: f, [eW.Rr]: n || j }),
                 id: S,
                 placeholder: this.getPlaceholder(),
                 required: y,
-                accessibilityLabel: N,
+                accessibilityLabel: k,
                 disabled: n || !1,
-                submitting: T,
+                submitting: j,
                 isEdit: h === C.oU.EDIT,
                 onFocus: this.handleFocus,
                 onBlur: this.handleBlur,
@@ -1296,46 +1334,47 @@ class eW extends i.Component {
                 moveSelection: this.handleMoveSelection,
                 maybeShowAutocomplete: this.maybeShowAutocomplete,
                 hideAutocomplete: this.hideAutocomplete,
-                allowNewLines: I,
+                allowNewLines: b,
                 onChange: i,
                 onResize: a,
                 onKeyDown: r,
                 onSubmit: o,
                 textAreaPaddingClassName: s()({
-                    [eU.H$]: h === C.oU.CREATE_FORUM_POST,
-                    [eU.g_]: h === C.oU.CUSTOM_GIFT,
-                    [eU.Yg]: h === C.oU.USER_PROFILE,
-                    [eU.$$]: h === C.oU.OVERLAY_INLINE_REPLY,
+                    [eW.H$]: h === C.oU.CREATE_FORUM_POST,
+                    [eW.g_]: h === C.oU.CUSTOM_GIFT,
+                    [eW.Yg]: h === C.oU.USER_PROFILE,
+                    [eW.$$]: h === C.oU.OVERLAY_INLINE_REPLY,
                 }),
                 spellcheckEnabled: m,
                 useNewSlashCommands: p,
                 disableAutoFocus: u.Fr || (h.disableAutoFocus ?? !1),
                 disableEnterToSubmit: h.submit?.disableEnterToSubmit ?? !1,
-                "aria-controls": j.id ?? void 0,
+                "aria-controls": _.id ?? void 0,
                 "aria-haspopup": "listbox",
-                "aria-expanded": null !== j.id || void 0,
-                "aria-activedescendant": j.activeDescendant ?? void 0,
+                "aria-expanded": null !== _.id || void 0,
+                "aria-activedescendant": _.activeDescendant ?? void 0,
                 "aria-invalid": e.length > A,
-                "aria-describedby": b,
-                "aria-labelledby": v,
+                "aria-describedby": v,
+                "aria-labelledby": N,
                 "aria-autocomplete": "list",
             },
-            R = f
-                ? (0, l.jsx)(eM, {
+            P = f
+                ? (0, l.jsx)(eV, {
                       ref: this.ref,
-                      ..._,
+                      ...R,
                       type: h,
-                      value: n && !k ? this._emptyRichValue : t,
+                      value: n && !T ? this._emptyRichValue : t,
                       canUseCommands: h.commands?.enabled,
                       canOnlyUseTextCommands: g,
+                      highlightOverflowAfter: I,
                       onSubmitFailure: c,
                   })
-                : (0, l.jsx)(V, { ref: this.ref, ..._, value: n && !k ? "" : e });
+                : (0, l.jsx)(V, { ref: this.ref, ...R, value: n && !T ? "" : e });
         return (0, l.jsxs)(l.Fragment, {
             children: [
                 (0, l.jsx)(E.EG, { event: D.jej.INSERT_TEXT, handler: this.handleInsertText }),
                 (0, l.jsx)(E.EG, { event: D.jej.CLEAR_TEXT, handler: this.handleClearText }),
-                R,
+                P,
             ],
         });
     }
@@ -1439,7 +1478,7 @@ class eW extends i.Component {
             }
             return { files: [], errors: s };
         })(e.clipboardData, o.uploadLongMessages ? (r ?? a) : null);
-        return (eV(
+        return (eF(
             "onPaste",
             [...e.clipboardData.items].map((e) => {
                 if ("file" !== e.kind) return { kind: e.kind, type: e.type };

@@ -1,4 +1,4 @@
-n.d(t, { A: () => W });
+n.d(t, { A: () => F });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -7,163 +7,180 @@ var l = n(477900),
     o = n(855986),
     u = n(866665),
     c = n(403581),
-    d = n(834730),
-    h = n(140735),
-    f = n(793574),
-    m = n(688810),
-    p = n(135621),
-    g = n(968969),
-    x = n(287809),
-    S = n(927578),
-    E = n(192308),
-    y = n(939249),
-    A = n(404374),
-    C = n(694080),
-    I = n(82498),
-    b = n(734057),
-    v = n(309010),
-    N = n(129230),
-    k = n(331322),
-    T = n(465794),
-    j = n(326616),
-    _ = n(652215),
-    R = n(682901),
-    P = n(146587),
-    O = n(38134);
-function w(e) {
+    d = n(123292),
+    h = n(834730),
+    f = n(140735),
+    m = n(793574),
+    p = n(688810),
+    g = n(135621),
+    x = n(968969),
+    S = n(287809),
+    E = n(927578),
+    y = n(192308),
+    A = n(939249),
+    C = n(404374),
+    I = n(694080),
+    b = n(82498),
+    v = n(734057),
+    N = n(309010),
+    k = n(129230),
+    T = n(331322),
+    j = n(465794),
+    _ = n(326616),
+    R = n(652215),
+    P = n(682901),
+    O = n(146587),
+    w = n(38134);
+function L(e) {
     let { className: t, onLearnMore: n } = e,
-        i = (0, j.A)({ location: "message_length_banner_cta", fallback: P.intl.string(P.t.pj0XBN) });
+        i = (0, _.A)({ location: "message_length_banner_cta", fallback: O.intl.string(O.t.pj0XBN) });
     return (0, l.jsx)("div", {
-        className: s()(O.v, t),
-        children: (0, l.jsxs)(k.B, {
+        className: s()(w.v, t),
+        children: (0, l.jsxs)(T.B, {
             direction: "horizontal",
             align: "center",
             gap: 16,
             children: [
-                (0, l.jsx)(d.E, {
+                (0, l.jsx)(h.E, {
                     variant: "body-sm/normal",
-                    className: O.Q,
-                    children: P.intl.format(P.t.dDIU0a, { onLearnMore: n }),
+                    className: w.Q,
+                    children: O.intl.format(O.t.dDIU0a, { onLearnMore: n }),
                 }),
-                (0, l.jsx)(T.A, {
+                (0, l.jsx)(j.A, {
                     size: "sm",
-                    subscriptionTier: R.pe.TIER_2,
-                    premiumModalAnalyticsLocation: { section: _.JJy.CHANNEL_TEXT_AREA },
+                    subscriptionTier: P.pe.TIER_2,
+                    premiumModalAnalyticsLocation: { section: R.JJy.CHANNEL_TEXT_AREA },
                     buttonTextOverride: i,
                 }),
             ],
         }),
     });
 }
-var L = n(845210);
-function D() {
-    (0, E.mM)(async () => {
+var D = n(845210);
+function M() {
+    (0, y.mM)(async () => {
         let { default: e } = await Promise.all([n.e(235257), n.e(66920)]).then(n.bind(n, 220763));
         return (t) => (0, l.jsx)(e, { ...t });
     });
 }
-function M(e) {
+function U(e) {
     let { className: t, iconOnly: n } = e,
-        r = g.at.useConfig({ location: "message_length_composer_banner" }, { autoTrackExposure: !n }),
-        a = (0, o.bG)([v.Ay, b.A], () => {
-            let e = b.A.getChannel(v.Ay.getChannelId());
-            return e?.isPrivate() ? _.liQ.DM_CHANNEL : _.liQ.GUILD_CHANNEL;
+        r = x.at.useConfig({ location: "message_length_composer_banner" }, { autoTrackExposure: !n }),
+        a = (0, o.bG)([N.Ay, v.A], () => {
+            let e = v.A.getChannel(N.Ay.getChannelId());
+            return e?.isPrivate() ? R.liQ.DM_CHANNEL : R.liQ.GUILD_CHANNEL;
         }),
-        { analyticsLocations: h } = (0, m.Ay)(f.A.PREMIUM_UPSELL);
+        { analyticsLocations: d } = (0, p.Ay)(m.A.PREMIUM_UPSELL);
     return (i.useEffect(() => {
-        (N.default.track(_.HAw.PREMIUM_UPSELL_VIEWED, {
+        (k.default.track(R.HAw.PREMIUM_UPSELL_VIEWED, {
             type: "longer messages inline",
-            location: { location_page: a, location_section: _.JJy.CHANNEL_TEXT_AREA },
-            location_stack: h,
+            location: { location_page: a, location_section: R.JJy.CHANNEL_TEXT_AREA },
+            location_stack: d,
         }),
-            (0, C.sq)(_.U7l.PREMIUM_UPSELL_VIEWED, h, () => (0, I.uq)("longer messages inline")));
-    }, [a, h]),
+            (0, I.sq)(R.U7l.PREMIUM_UPSELL_VIEWED, d, () => (0, b.uq)("longer messages inline")));
+    }, [a, d]),
     r && !n)
-        ? (0, l.jsx)(w, { className: t, onLearnMore: D })
+        ? (0, l.jsx)(L, { className: t, onLearnMore: M })
         : n
-          ? (0, l.jsx)(y.D, {
-                className: L.e7,
-                onClick: () => D(),
+          ? (0, l.jsx)(A.D, {
+                className: D.e7,
+                onClick: () => M(),
                 children: (0, l.jsx)(u.m, {
-                    text: P.intl.string(P.t["+eFIjX"]),
+                    text: O.intl.string(O.t["+eFIjX"]),
                     position: "top",
-                    children: (0, l.jsx)(c.NitroWheelIcon, { size: "md", color: "currentColor", className: L.M2 }),
+                    children: (0, l.jsx)(c.NitroWheelIcon, { size: "md", color: "currentColor", className: D.M2 }),
                 }),
             })
           : (0, l.jsxs)("div", {
-                className: s()(L.zr, t),
+                className: s()(D.zr, t),
                 children: [
-                    (0, l.jsx)(c.NitroWheelIcon, { size: "md", className: L.M2, color: A.k0.PREMIUM_TIER_2 }),
-                    (0, l.jsx)(d.E, {
-                        className: L.Qq,
+                    (0, l.jsx)(c.NitroWheelIcon, { size: "md", className: D.M2, color: C.k0.PREMIUM_TIER_2 }),
+                    (0, l.jsx)(h.E, {
+                        className: D.Qq,
                         variant: "body-sm/normal",
-                        children: P.intl.format(P.t.BNAIBU, { onLearnMore: D }),
+                        children: O.intl.format(O.t.BNAIBU, { onLearnMore: M }),
                     }),
                 ],
             });
 }
-var U = n(263582),
-    V = n(412028);
-function W(e) {
-    let { type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r, className: E } = e,
-        y = g.at.useConfig({ location: "message_length_composer_layout" }, { autoTrackExposure: !1 }),
-        A = (0, o.bG)([x.default], () => S.Ay.canUseIncreasedMessageLength(x.default.getCurrentUser())),
-        C = (0, p.A)(),
-        I = i ?? C,
-        b = r ?? i ?? C / 10,
-        v = n.length,
-        N = null != t.upsellLongMessages && (v ?? 0) > 2e3 && A,
-        k = null != t.upsellLongMessages && !A,
-        T = I - v,
-        j = T > b;
-    (0, a.$)({ currentLength: v, maxLength: I, message: P.intl.string(P.t.c2Jqed) });
-    let _ =
-            0 === T
-                ? P.intl.string(P.t.tU6YQ7)
-                : T > 0
-                  ? P.intl.formatToPlainString(P.t.qH8uFW, { count: T })
-                  : P.intl.string(P.t.YSRIqa),
-        { analyticsLocations: R } = (0, m.Ay)(f.A.CHARACTER_COUNT),
-        { isVisible: O } = (0, U.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
-    if (!O) return null;
-    let w = T >= 0;
-    return (0, l.jsx)(m.f5, {
-        value: R,
+var V = n(263582),
+    W = n(412028);
+function F(e) {
+    let {
+            type: t,
+            textValue: n,
+            maxCharacterCount: i,
+            showRemainingCharsAfterCount: r,
+            className: y,
+            onSelectOverflow: A,
+        } = e,
+        C = x.at.useConfig({ location: "message_length_composer_layout" }, { autoTrackExposure: !1 }),
+        I = (0, o.bG)([S.default], () => E.Ay.canUseIncreasedMessageLength(S.default.getCurrentUser())),
+        b = (0, g.A)(),
+        v = i ?? b,
+        N = r ?? i ?? b / 10,
+        k = n.length,
+        T = null != t.upsellLongMessages && (k ?? 0) > 2e3 && I,
+        j = null != t.upsellLongMessages && !I,
+        _ = v - k,
+        R = _ > N;
+    (0, a.$)({ currentLength: k, maxLength: v, message: O.intl.string(O.t.c2Jqed) });
+    let P =
+            0 === _
+                ? O.intl.string(O.t.tU6YQ7)
+                : _ > 0
+                  ? O.intl.formatToPlainString(O.t.qH8uFW, { count: _ })
+                  : O.intl.string(O.t.YSRIqa),
+        { analyticsLocations: w } = (0, p.Ay)(m.A.CHARACTER_COUNT),
+        { isVisible: L } = (0, V.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
+    if (!L) return null;
+    let D = _ >= 0;
+    return (0, l.jsx)(p.f5, {
+        value: w,
         children: (0, l.jsxs)("div", {
-            className: s()(E, V.Dq, { [V.N4]: y && k && !j && !t.upsellLongMessages?.iconOnly }),
+            className: s()(y, W.Dq, { [W.N4]: C && j && !R && !t.upsellLongMessages?.iconOnly }),
             children: [
                 (0, l.jsxs)("div", {
-                    className: V.SW,
+                    className: W.SW,
                     children: [
-                        N && w
+                        T && D
                             ? (0, l.jsx)(u.m, {
-                                  text: P.intl.formatToPlainString(P.t.vcvHa0, { maxLength: I }),
+                                  text: O.intl.formatToPlainString(O.t.vcvHa0, { maxLength: v }),
                                   position: "top",
                                   children: (0, l.jsx)(c.NitroWheelIcon, {
                                       size: "md",
                                       color: "currentColor",
-                                      className: V.y,
+                                      className: W.y,
                                   }),
                               })
                             : null,
-                        j
+                        R
                             ? null
                             : (0, l.jsx)(u.m, {
-                                  text: _,
+                                  text: P,
                                   position: "top",
-                                  children: (0, l.jsx)(d.E, {
-                                      variant: "body-sm/semibold",
-                                      tabularNumbers: !0,
-                                      "aria-hidden": !0,
-                                      color: w ? "text-default" : "text-feedback-critical",
-                                      children: T,
-                                  }),
+                                  children:
+                                      D || null == A
+                                          ? (0, l.jsx)(h.E, {
+                                                variant: "body-sm/semibold",
+                                                tabularNumbers: !0,
+                                                "aria-hidden": !0,
+                                                color: D ? "text-default" : "text-feedback-critical",
+                                                children: _,
+                                            })
+                                          : (0, l.jsx)(d.Q, {
+                                                variant: "critical",
+                                                textVariant: "body-sm/semibold",
+                                                text: String(_),
+                                                "aria-label": O.intl.formatToPlainString(O.t.t3256f, { count: _ }),
+                                                onClick: A,
+                                            }),
                               }),
                     ],
                 }),
-                (0, l.jsx)(h.A, { "aria-live": "polite", children: P.intl.format(P.t.qH8uFW, { count: T }) }),
-                k && !j
-                    ? (0, l.jsx)(M, { className: V.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: T })
+                (0, l.jsx)(f.A, { "aria-live": "polite", children: O.intl.format(O.t.qH8uFW, { count: _ }) }),
+                j && !R
+                    ? (0, l.jsx)(U, { className: W.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: _ })
                     : null,
             ],
         }),

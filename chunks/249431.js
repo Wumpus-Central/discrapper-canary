@@ -24,6 +24,7 @@ let c = {
         codeBlockSyntax: a.codeBlockSyntax,
         codeBlockLang: a.codeBlockLang,
         subtext: a.subtext,
+        characterLimitOverflow: o.Hl,
     },
     d = new Set(["link", "url", "autolink"]);
 n.d(

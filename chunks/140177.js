@@ -163,7 +163,7 @@ class v extends i.PureComponent {
                 (S.b.delete(t, { unit: "offset", distance: n.text.length, reverse: !0 }), E.VW.insertText(t, e));
             });
         }
-        t.composition = null;
+        ((t.composition = null), this.props.onCompositionEnd?.(e));
     }
     handleFocusCapture(e) {
         let { onFocus: t } = this.props;
