@@ -108,13 +108,6 @@
     margin-top: 20px
 }
 
-.limitedTimeBadge_sIa-bu {
-    background-color: var(--white);
-    color: var(--black);
-    width: -moz-fit-content;
-    width: fit-content
-}
-
 .transitionJumbleContainer_06M6oI {
     --custom-transition-max-top-offset: 12px;
     --custom-transition-rail-height: calc(198px + var(--custom-transition-max-top-offset))
@@ -182,4 +175,4 @@
     background: #a8a9aa
 }
 
-/*# sourceMappingURL=df6be0af1327c94a.css.map*/
+/*# sourceMappingURL=398463baf4c09753.css.map*/
