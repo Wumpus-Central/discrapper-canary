@@ -6522,7 +6522,11 @@ class da extends di.A {
             (this.invoice = e.invoice));
     }
     get isPurchasedViaApple() {
-        return this.paymentGateway === _.kM_.APPLE;
+        return (
+            this.paymentGateway === _.kM_.APPLE ||
+            this.paymentGateway === _.kM_.APPLE_PARTNER ||
+            this.paymentGateway === _.kM_.APPLE_ADVANCED_COMMERCE
+        );
     }
     get isPurchasedViaGoogle() {
         return this.paymentGateway === _.kM_.GOOGLE;
@@ -6621,6 +6625,7 @@ function dA(e) {
             id: e.id,
             status: n?.status,
             paymentSource: n?.payment_source,
+            paymentGateway: n?.payment_gateway,
             hasInvoiceURL: e.has_invoice_url,
             hasRefundInvoiceURLs: e.has_refund_invoice_urls,
         }),
@@ -6758,54 +6763,68 @@ function dV(e) {
     let a = null != t.paymentSource && t.status === dU.__.COMPLETED,
         o = n?.invoiceLink,
         u = n?.refundInvoiceLinks;
-    return t.hasInvoiceURL && null == n
-        ? (0, T.jsxs)("div", {
-              className: dD.It,
-              children: [
-                  (0, T.jsx)(nf.Anchor, { onClick: () => r(!1), children: V.intl.formatToPlainString(V.t.R0xzCN, {}) }),
-                  t.hasRefundInvoiceURLs
-                      ? (0, T.jsx)(nf.Anchor, {
-                            className: dD.oe,
-                            onClick: () => r(!0),
-                            children: V.intl.formatToPlainString(V.t["3x6NGw"], {}),
-                        })
-                      : null,
-                  null != l && "" !== l && (0, T.jsx)(sR.w, { type: "critical", message: l, role: "alert" }),
-              ],
-          })
-        : t.hasInvoiceURL && null != n
+    return t.isPurchasedExternally
+        ? t.status !== dU.__.COMPLETED
+            ? null
+            : (0, T.jsx)("div", {
+                  className: dD.It,
+                  children: (0, T.jsx)(n3.E, {
+                      variant: "body-sm/normal",
+                      color: "text-subtle",
+                      children: V.intl.string(t.isPurchasedViaApple ? V.t.zzBl6T : V.t["tgWZR/"]),
+                  }),
+              })
+        : t.hasInvoiceURL && null == n
           ? (0, T.jsxs)("div", {
                 className: dD.It,
                 children: [
-                    (0, T.jsx)(nf.Anchor, { href: o, children: V.intl.formatToPlainString(V.t.R0xzCN, {}) }),
-                    null != u
-                        ? u.map((e, t) =>
-                              (0, T.jsx)(
-                                  nf.Anchor,
-                                  {
-                                      className: dD.oe,
-                                      href: e,
-                                      children: V.intl.formatToPlainString(V.t["3x6NGw"], {}),
-                                  },
-                                  t,
-                              ),
-                          )
+                    (0, T.jsx)(nf.Anchor, {
+                        onClick: () => r(!1),
+                        children: V.intl.formatToPlainString(V.t.R0xzCN, {}),
+                    }),
+                    t.hasRefundInvoiceURLs
+                        ? (0, T.jsx)(nf.Anchor, {
+                              className: dD.oe,
+                              onClick: () => r(!0),
+                              children: V.intl.formatToPlainString(V.t["3x6NGw"], {}),
+                          })
                         : null,
                     null != l && "" !== l && (0, T.jsx)(sR.w, { type: "critical", message: l, role: "alert" }),
                 ],
             })
-          : a
-            ? (0, T.jsx)("div", {
+          : t.hasInvoiceURL && null != n
+            ? (0, T.jsxs)("div", {
                   className: dD.It,
-                  children: (0, T.jsx)(nf.Anchor, {
-                      onClick: () => {
-                          var e;
-                          ((e = t.paymentSource), dM(t, e));
-                      },
-                      children: V.intl.formatToPlainString(V.t.onRIxS, {}),
-                  }),
+                  children: [
+                      (0, T.jsx)(nf.Anchor, { href: o, children: V.intl.formatToPlainString(V.t.R0xzCN, {}) }),
+                      null != u
+                          ? u.map((e, t) =>
+                                (0, T.jsx)(
+                                    nf.Anchor,
+                                    {
+                                        className: dD.oe,
+                                        href: e,
+                                        children: V.intl.formatToPlainString(V.t["3x6NGw"], {}),
+                                    },
+                                    t,
+                                ),
+                            )
+                          : null,
+                      null != l && "" !== l && (0, T.jsx)(sR.w, { type: "critical", message: l, role: "alert" }),
+                  ],
               })
-            : null;
+            : a
+              ? (0, T.jsx)("div", {
+                    className: dD.It,
+                    children: (0, T.jsx)(nf.Anchor, {
+                        onClick: () => {
+                            var e;
+                            ((e = t.paymentSource), dM(t, e));
+                        },
+                        children: V.intl.formatToPlainString(V.t.onRIxS, {}),
+                    }),
+                })
+              : null;
 }
 var dw = n(510022),
     dk = n(427262),
