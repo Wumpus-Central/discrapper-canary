@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 694852, Version Hash: c412ff3931e1efe45def554069ff5bdcda176118`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 694870, Version Hash: d425c095b202e436b89b7b71bedc74f7c6aecc56`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "694852";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "694870";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -17824,7 +17824,7 @@ let py = "isHideDevBanner",
                     className: t_()(pR.Wz, pR.mr),
                     children: [
                         (0, D.jsx)(pO, { className: pR.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "694852" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "694870" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -45083,7 +45083,7 @@ class wf extends ef.Ay.Store {
                     (async function (e, t, n) {
                         w_.verbose("loading early cache");
                         let i = s8.A.getSocket();
-                        i.connect();
+                        (0, UP.w)() && i.connect();
                         let r = ir.A.getGuildId() ?? null,
                             a = nN.Ay.getChannelId() ?? null,
                             s = performance.now(),

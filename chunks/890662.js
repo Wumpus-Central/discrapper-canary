@@ -2262,14 +2262,17 @@ class tA extends eQ {
                             (_ = o.state.clientState));
                     }
                 }
-                (null == t && ((t = (0, eZ.A)(n)).binaryType = "arraybuffer"),
+                if (
+                    (null == t && ((t = (0, eZ.A)(n)).binaryType = "arraybuffer"),
                     i(t),
-                    d && r(c, _),
-                    null != u && u.forEach(a),
                     (t.onopen = () => r(c, _)),
                     (t.onmessage = a),
                     (t.onclose = l),
-                    (t.onerror = s));
+                    (t.onerror = s),
+                    d && r(c, _),
+                    null != u)
+                )
+                    for (let e of u) t.onmessage?.(e);
             })({
                 gatewayURL: d.toString(),
                 newCallback: (e) => {
@@ -2370,6 +2373,7 @@ class tA extends eQ {
             }));
     }
     _handleHello(e) {
+        if (this.isClosed() || null == this.webSocket) return;
         let t = (this.heartbeatInterval = e.heartbeat_interval),
             n = Date.now(),
             i = n - this.connectionStartTime;
