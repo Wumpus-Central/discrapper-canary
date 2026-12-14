@@ -1,1 +1,1 @@
-r.exports = { Mf: "tab_Acozkj", Nr: "card_Acozkj", MY: "cardHeader_Acozkj" };
+t.exports = { Mf: "tab_Acozkj", Ge: "rows_Acozkj", nM: "row_Acozkj", uV: "rowHeader_Acozkj" };
