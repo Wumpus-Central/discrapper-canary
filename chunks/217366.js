@@ -175,9 +175,11 @@ function ev(e, t) {
     let a = X.A.getMessages(e.channelId);
     return null == a || !a.ready || a.loadingMore
         ? (eD(e, "Still loading messages"), !1)
-        : (0, D.oE)(e.channelId, t)
-          ? (eD(e, "Acked"), !0)
-          : (eD(e, "Chat not focused"), !1);
+        : a.isRecoveringFirstUnread && a.hasMoreAfter
+          ? (eD(e, "Newer messages not loaded"), !1)
+          : (0, D.oE)(e.channelId, t)
+            ? (eD(e, "Acked"), !0)
+            : (eD(e, "Chat not focused"), !1);
 }
 class eP {
     static _guildReadStateSentinels = {};
@@ -1428,7 +1430,8 @@ let e5 = new e6(_.h, {
                     : n &&
                       null != r.ackMessageId &&
                       a.has(r.ackMessageId, !0) &&
-                      ((r.unreadCount += i.length), null == r.oldestUnreadMessageId && r.rebuildChannelState())),
+                      ((!a.isRecoveringFirstUnread || r.estimated) && (r.unreadCount += i.length),
+                      null == r.oldestUnreadMessageId && r.rebuildChannelState())),
                 eU(i.map((e) => e.thread).filter(B.Vq)));
         },
         MESSAGE_CREATE: function (e) {

@@ -149,6 +149,7 @@ class m {
     hasMoreBefore = !0;
     hasMoreAfter = !1;
     loadingMore = !1;
+    isRecoveringFirstUnread = !1;
     revealedMessageId = null;
     hasFetched = !1;
     error = !1;
@@ -210,6 +211,7 @@ class m {
                   (n.hasMoreBefore = this.hasMoreBefore),
                   (n.hasMoreAfter = this.hasMoreAfter),
                   (n.loadingMore = this.loadingMore),
+                  (n.isRecoveringFirstUnread = this.isRecoveringFirstUnread),
                   (n.revealedMessageId = this.revealedMessageId),
                   (n.cached = this.cached),
                   (n.hasFetched = this.hasFetched),
@@ -233,6 +235,8 @@ class m {
                   (n.hasMoreBefore = void 0 !== e.hasMoreBefore ? !0 === e.hasMoreBefore : this.hasMoreBefore),
                   (n.hasMoreAfter = void 0 !== e.hasMoreAfter ? !0 === e.hasMoreAfter : this.hasMoreAfter),
                   (n.loadingMore = void 0 !== e.loadingMore ? e.loadingMore : this.loadingMore),
+                  (n.isRecoveringFirstUnread =
+                      void 0 !== e.isRecoveringFirstUnread ? e.isRecoveringFirstUnread : this.isRecoveringFirstUnread),
                   (n.revealedMessageId = void 0 !== e.revealedMessageId ? e.revealedMessageId : this.revealedMessageId),
                   (n.cached = void 0 !== e.cached ? e.cached : this.cached),
                   (n.hasFetched = void 0 !== e.hasFetched ? e.hasFetched : this.hasFetched),
@@ -244,6 +248,7 @@ class m {
                       void 0 !== e.suppressRowAnimationSequenceId
                           ? e.suppressRowAnimationSequenceId
                           : this.suppressRowAnimationSequenceId)),
+            n.loadingMore || n.hasMoreAfter || (n.isRecoveringFirstUnread = !1),
             n
         );
     }
