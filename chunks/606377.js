@@ -1,4 +1,4 @@
-e.d(i, { default: () => v });
+e.d(i, { default: () => A });
 var o = e(477900);
 e(582128);
 var r = e(404938),
@@ -14,17 +14,18 @@ var r = e(404938),
     x = e(923531),
     j = e(294433),
     p = e(200197),
-    I = e(953727),
-    N = e(191627),
-    g = e(564382),
-    m = e(146587),
-    f = e(147837);
-let w = {
-    [N.NV.USER_INTERACTION]: (0, o.jsx)(
+    I = e(989947),
+    N = e(953727),
+    g = e(191627),
+    m = e(564382),
+    f = e(146587),
+    w = e(147837);
+let E = {
+    [g.NV.USER_INTERACTION]: (0, o.jsx)(
         function (t) {
             let { width: i = 24, height: e = 24, color: r = "currentColor", ...s } = t;
             return (0, o.jsxs)("svg", {
-                ...(0, I.A)(s),
+                ...(0, N.A)(s),
                 width: i,
                 height: e,
                 viewBox: "0 0 20 20",
@@ -43,32 +44,32 @@ let w = {
         },
         { width: 18, height: 18 },
     ),
-    [N.NV.USER_CALLED]: (0, o.jsx)(s.PhoneCallIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
-    [N.NV.USER_ADD]: (0, o.jsx)(l.FriendsIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
-    [N.NV.GUILD_ADD]: (0, o.jsx)(n.ServerGridIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
-    [N.NV.GUILD_INTERACTION]: (0, o.jsx)(c.TextIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
-    [N.NV.TOTAL_VOICE_MINUTES]: (0, o.jsx)(h.ClockIcon, {
+    [g.NV.USER_CALLED]: (0, o.jsx)(s.PhoneCallIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
+    [g.NV.USER_ADD]: (0, o.jsx)(l.FriendsIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
+    [g.NV.GUILD_ADD]: (0, o.jsx)(n.ServerGridIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
+    [g.NV.GUILD_INTERACTION]: (0, o.jsx)(c.TextIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
+    [g.NV.TOTAL_VOICE_MINUTES]: (0, o.jsx)(h.ClockIcon, {
         size: "custom",
         color: "currentColor",
         width: 22,
         height: 22,
     }),
-    [N.NV.PURCHASES]: (0, o.jsx)(d.CreditCardIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
-    [N.NV.GIFTS]: (0, o.jsx)(C.GiftIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
+    [g.NV.PURCHASES]: (0, o.jsx)(d.CreditCardIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
+    [g.NV.GIFTS]: (0, o.jsx)(C.GiftIcon, { size: "custom", color: "currentColor", width: 22, height: 22 }),
 };
-function E(t) {
+function v(t) {
     let { header: i, description: e, icon: r } = t;
     return (0, o.jsxs)(a.B, {
         direction: "horizontal",
-        className: f.nM,
+        className: w.nM,
         padding: 16,
         align: "center",
         gap: 16,
         fullWidth: !1,
         children: [
-            (0, o.jsx)("div", { className: f.zc, children: r }),
+            (0, o.jsx)("div", { className: w.zc, children: r }),
             (0, o.jsxs)("div", {
-                className: f.u4,
+                className: w.u4,
                 children: [
                     (0, o.jsx)(u.E, { variant: "body-sm/semibold", children: i }),
                     (0, o.jsx)(u.E, { variant: "body-xs/medium", children: e }),
@@ -77,11 +78,12 @@ function E(t) {
         ],
     });
 }
-let v = function (t) {
+let A = function (t) {
     let { transitionState: i, onClose: e } = t,
-        s = (0, j.y)(m.intl.string(g.default.q3IRal), m.intl.string(g.default.JNLpDZ)),
+        s = (0, j.y)(f.intl.string(m.default.q3IRal), f.intl.string(m.default.JNLpDZ)),
         l = (0, p.A)(),
-        n = (0, x.Mo)();
+        n = (0, I.A)(),
+        c = (0, x.Mo)();
     return (0, o.jsx)(r.a, {
         transitionState: i,
         onClose: e,
@@ -90,11 +92,11 @@ let v = function (t) {
         children: (0, o.jsx)(a.B, {
             gap: 8,
             fullWidth: !1,
-            children: n.map((t) => {
+            children: c.map((t) => {
                 let [i, e] = t;
                 return (0, o.jsx)(
-                    E,
-                    { icon: w[i], header: e.tooltipHeader(), description: e.tooltipDescription(l ?? void 0) },
+                    v,
+                    { icon: E[i], header: e.tooltipHeader(), description: e.tooltipDescription(l ?? void 0, n) },
                     i,
                 );
             }),

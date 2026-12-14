@@ -14,36 +14,37 @@ var s = e(646514),
     h = e(625903),
     m = e(789645),
     p = e(294433),
-    y = e(564382),
-    j = e(146587),
-    v = e(121788);
-let k = { size: "custom", width: 20, height: 20, color: s.A.colors.TEXT_STRONG.css },
-    I = { ...k, color: s.A.colors.TEXT_FEEDBACK_CRITICAL.css };
-function N(t) {
+    y = e(989947),
+    j = e(564382),
+    v = e(146587),
+    k = e(121788);
+let I = { size: "custom", width: 20, height: 20, color: s.A.colors.TEXT_STRONG.css },
+    N = { ...I, color: s.A.colors.TEXT_FEEDBACK_CRITICAL.css };
+function C(t) {
     let { header: i, description: e, icon: s } = t;
     return (0, n.jsxs)("div", {
-        className: v.nM,
+        className: k.nM,
         children: [
-            (0, n.jsx)("div", { className: v.zc, children: s }),
+            (0, n.jsx)("div", { className: k.zc, children: s }),
             (0, n.jsxs)("div", {
                 children: [
-                    (0, n.jsx)(r.E, { className: v.wx, variant: "body-sm/medium", color: "text-strong", children: i }),
-                    (0, n.jsx)(r.E, { className: v.h_, variant: "body-xs/medium", color: "text-muted", children: e }),
+                    (0, n.jsx)(r.E, { className: k.wx, variant: "body-sm/medium", color: "text-strong", children: i }),
+                    (0, n.jsx)(r.E, { className: k.h_, variant: "body-xs/medium", color: "text-muted", children: e }),
                 ],
             }),
         ],
     });
 }
-function C(t) {
+function E(t) {
     let { title: i, description: e, prominentTitle: s = !1, rows: l } = t;
     return (0, n.jsxs)("div", {
-        className: v.uW,
+        className: k.uW,
         children: [
             (0, n.jsxs)("div", {
-                className: v.bV,
+                className: k.bV,
                 children: [
                     (0, n.jsx)(r.E, {
-                        className: v.SZ,
+                        className: k.SZ,
                         variant: s ? "body-sm/medium" : "body-xs/medium",
                         color: s ? "text-strong" : "text-muted",
                         children: i,
@@ -52,10 +53,10 @@ function C(t) {
                 ],
             }),
             (0, n.jsx)("div", {
-                className: v.Os,
+                className: k.Os,
                 children: l.map((t) => {
                     let { key: i, header: e, description: s, icon: r } = t;
-                    return (0, n.jsx)(N, { header: e, description: s, icon: r }, i);
+                    return (0, n.jsx)(C, { header: e, description: s, icon: r }, i);
                 }),
             }),
         ],
@@ -67,73 +68,77 @@ e.d(
     {
         A: function (t) {
             let { showSectionDescriptions: i = !1 } = t,
-                e = j.intl.string(y.default.CI1Env),
-                s = j.intl.string(y.default["n73g+V"]),
-                r = j.intl.string(y.default["/zMYZX"]),
-                N = (0, p.y)(j.intl.string(y.default["5x3taM"]), j.intl.string(y.default.WZwGFX)),
-                T = j.intl.string(y.default["44NEx6"]),
-                E = (0, p.y)(j.intl.string(y.default.FcKkcr), j.intl.string(y.default.PQtDFk)),
-                A = j.intl.string(y.default["Z3G+8h"]),
-                b = j.intl.string(y.default.KBgArX),
-                w = j.intl.string(y.default.GNs2ZH),
-                F = j.intl.string(y.default.Ief2xc),
-                X = j.intl.string(y.default.PjM3r5),
-                G = (0, p.y)(j.intl.string(y.default["dES/2r"]), j.intl.string(y.default.ep6mdN)),
-                Z = (0, p.y)(j.intl.string(y.default["30+sih"]), j.intl.string(y.default["0cuLn1"])),
-                M = (0, p.y)(j.intl.string(y.default.tHTyRh), j.intl.string(y.default.TeNlMb)),
-                P = (0, p.y)(j.intl.string(y.default.wZejZr), j.intl.string(y.default.tdgcf1)),
-                S = (0, p.y)(j.intl.string(y.default.GWPcQg), j.intl.string(y.default.yFnKIg)),
-                z = (0, p.y)(j.intl.string(y.default.PfveQ6), j.intl.string(y.default["f7ofm/"])),
-                H = (0, p.y)(j.intl.string(y.default.MKeCj3), j.intl.string(y.default.HdcGGl)),
-                _ = (0, p.y)(j.intl.string(y.default.ASf7XN), j.intl.string(y.default["82y87X"])),
-                K = (0, p.y)(j.intl.string(y.default["0QDVFN"]), j.intl.string(y.default["1xBHHV"])),
-                Q = (0, p.y)(j.intl.string(y.default.zzgr9Q), j.intl.string(y.default["4C8u97"])),
-                V = [
-                    { key: "friend-add", header: r, description: N, icon: (0, n.jsx)(l.UserPlusIcon, { ...k }) },
-                    { key: "guild-participation", header: T, description: E, icon: (0, n.jsx)(d.ServerIcon, { ...k }) },
-                    { key: "users-messaged", header: A, description: b, icon: (0, n.jsx)(a.ForumIcon, { ...k }) },
-                    { key: "voice-minutes", header: w, description: F, icon: (0, n.jsx)(c.PhoneIcon, { ...k }) },
-                    { key: "purchases", header: X, description: G, icon: (0, n.jsx)(o.CreditCardIcon, { ...k }) },
+                e = (0, y.A)(),
+                s = v.intl.string(j.default.CI1Env),
+                r = v.intl.string(j.default["n73g+V"]),
+                C = v.intl.string(j.default["/zMYZX"]),
+                T = (0, p.y)(v.intl.string(j.default["5x3taM"]), v.intl.string(j.default.WZwGFX)),
+                A = v.intl.string(j.default["44NEx6"]),
+                b = (0, p.y)(v.intl.string(j.default.FcKkcr), v.intl.string(j.default.PQtDFk)),
+                w = v.intl.string(j.default["Z3G+8h"]),
+                F = v.intl.string(j.default.KBgArX),
+                X = v.intl.string(j.default.GNs2ZH),
+                G = v.intl.string(j.default.Ief2xc),
+                Z = v.intl.string(j.default.PjM3r5),
+                z = (0, p.y)(v.intl.string(j.default["dES/2r"]), v.intl.string(j.default.ep6mdN)),
+                M = (0, p.y)(v.intl.string(j.default["30+sih"]), v.intl.string(j.default["0cuLn1"])),
+                P = (0, p.y)(v.intl.string(j.default.tHTyRh), v.intl.string(j.default.TeNlMb)),
+                S = (0, p.y)(v.intl.string(j.default.wZejZr), v.intl.string(j.default.tdgcf1)),
+                H = (0, p.y)(
+                    v.intl.string(e ? j.default.kV1E48 : j.default.GWPcQg),
+                    v.intl.string(e ? j.default["2JzvO4"] : j.default.yFnKIg),
+                ),
+                V = (0, p.y)(v.intl.string(j.default.PfveQ6), v.intl.string(j.default["f7ofm/"])),
+                _ = (0, p.y)(v.intl.string(j.default.MKeCj3), v.intl.string(j.default.HdcGGl)),
+                K = (0, p.y)(v.intl.string(j.default.ASf7XN), v.intl.string(j.default["82y87X"])),
+                Q = (0, p.y)(v.intl.string(j.default["0QDVFN"]), v.intl.string(j.default["1xBHHV"])),
+                B = (0, p.y)(v.intl.string(j.default.zzgr9Q), v.intl.string(j.default["4C8u97"])),
+                O = [
+                    { key: "friend-add", header: C, description: T, icon: (0, n.jsx)(l.UserPlusIcon, { ...I }) },
+                    { key: "guild-participation", header: A, description: b, icon: (0, n.jsx)(d.ServerIcon, { ...I }) },
+                    { key: "users-messaged", header: w, description: F, icon: (0, n.jsx)(a.ForumIcon, { ...I }) },
+                    { key: "voice-minutes", header: X, description: G, icon: (0, n.jsx)(c.PhoneIcon, { ...I }) },
+                    { key: "purchases", header: Z, description: z, icon: (0, n.jsx)(o.CreditCardIcon, { ...I }) },
                     {
                         key: "gifts",
-                        header: j.intl.string(y.default.Fv3n8L),
-                        description: S,
-                        icon: (0, n.jsx)(u.GiftIcon, { ...k }),
+                        header: v.intl.string(j.default.Fv3n8L),
+                        description: H,
+                        icon: (0, n.jsx)(u.GiftIcon, { ...I }),
                     },
-                    { key: "reports", header: Z, description: M, icon: (0, n.jsx)(g.FlagIcon, { ...k }) },
+                    { key: "reports", header: M, description: P, icon: (0, n.jsx)(g.FlagIcon, { ...I }) },
                 ],
-                B = [
+                R = [
                     {
                         key: "screen-time",
-                        header: j.intl.string(y.default.kyT6pZ),
-                        description: z,
-                        icon: (0, n.jsx)(f.ClockIcon, { ...k }),
+                        header: v.intl.string(j.default.kyT6pZ),
+                        description: V,
+                        icon: (0, n.jsx)(f.ClockIcon, { ...I }),
                     },
                     {
                         key: "spending-cap",
-                        header: j.intl.string(y.default["52ld7c"]),
-                        description: H,
-                        icon: (0, n.jsx)(x.PiggyBankIcon, { ...k }),
+                        header: v.intl.string(j.default["52ld7c"]),
+                        description: _,
+                        icon: (0, n.jsx)(x.PiggyBankIcon, { ...I }),
                     },
                     {
                         key: "settings",
-                        header: j.intl.string(y.default.UCuHM8),
-                        description: P,
-                        icon: (0, n.jsx)(h.SettingsIcon, { ...k }),
+                        header: v.intl.string(j.default.UCuHM8),
+                        description: S,
+                        icon: (0, n.jsx)(h.SettingsIcon, { ...I }),
                     },
                 ],
-                R = [{ key: "excluded-content", header: _, description: K, icon: (0, n.jsx)(m.XSmallIcon, { ...I }) }];
+                D = [{ key: "excluded-content", header: K, description: Q, icon: (0, n.jsx)(m.XSmallIcon, { ...N }) }];
             return (0, n.jsxs)("div", {
-                className: v.V0,
+                className: k.V0,
                 children: [
-                    (0, n.jsx)(C, { title: e, description: i ? Q : void 0, prominentTitle: i, rows: V }),
-                    (0, n.jsx)(C, {
-                        title: j.intl.string(y.default["ksze+o"]),
-                        description: i ? j.intl.string(y.default["8m2ROd"]) : void 0,
+                    (0, n.jsx)(E, { title: s, description: i ? B : void 0, prominentTitle: i, rows: O }),
+                    (0, n.jsx)(E, {
+                        title: v.intl.string(j.default["ksze+o"]),
+                        description: i ? v.intl.string(j.default["8m2ROd"]) : void 0,
                         prominentTitle: i,
-                        rows: B,
+                        rows: R,
                     }),
-                    (0, n.jsx)(C, { title: s, prominentTitle: i, rows: R }),
+                    (0, n.jsx)(E, { title: r, prominentTitle: i, rows: D }),
                 ],
             });
         },

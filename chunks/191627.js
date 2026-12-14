@@ -70,7 +70,19 @@ var g = (((i = {})[(i.PARENT = 1)] = "PARENT"), (i[(i.CHILD = 2)] = "CHILD"), i)
         (c[(c.ShareLink = 9)] = "ShareLink"),
         (c[(c.CopyLink = 10)] = "CopyLink"),
         c);
-let L = new Map([
+function L(e, t) {
+    return t
+        ? e
+            ? f.intl.string(A.default.MEIjba)
+            : f.intl.string(A.default["6T6kjM"])
+        : e
+          ? f.intl.string(A.default.cqIdqZ)
+          : f.intl.string(A.default["85PtWu"]);
+}
+function b(e) {
+    return e ? f.intl.string(A.default.KHROXa) : f.intl.string(A.default.nH8vlc);
+}
+let D = new Map([
     [
         3,
         {
@@ -151,9 +163,9 @@ let L = new Map([
         {
             priority: 150,
             tooltipHeader: () => f.intl.string(A.default.NMYKsh),
-            tooltipDescription: (e) => (e ? f.intl.string(A.default.cqIdqZ) : f.intl.string(A.default["85PtWu"])),
+            tooltipDescription: (e, t) => L(e, t),
             sectionHeader: (e) => f.intl.formatToPlainString(A.default.FPViWL, { amount: e }),
-            sectionDescription: (e) => (e ? f.intl.string(A.default.cqIdqZ) : f.intl.string(A.default["85PtWu"])),
+            sectionDescription: (e, t) => L(e, t),
         },
     ],
     [
@@ -161,13 +173,13 @@ let L = new Map([
         {
             priority: 600,
             tooltipHeader: () => f.intl.string(A.default.ULUspo),
-            tooltipDescription: () => f.intl.string(A.default.nH8vlc),
+            tooltipDescription: (e, t) => b(t),
             sectionHeader: (e) => f.intl.formatToPlainString(A.default["0R6I/b"], { amount: e }),
-            sectionDescription: () => f.intl.string(A.default.nH8vlc),
+            sectionDescription: (e, t) => b(t),
         },
     ],
 ]);
-var b =
+var v =
     (((u = {})[(u.GENERIC_ERROR = 0)] = "GENERIC_ERROR"),
     (u[(u.INELIGIBLE_FOR_FAMILY_CENTER = 1)] = "INELIGIBLE_FOR_FAMILY_CENTER"),
     (u[(u.PENDING_REQUEST_EXISTS = 2)] = "PENDING_REQUEST_EXISTS"),
@@ -252,12 +264,12 @@ n.d(
             days: A.default.pWig18,
             date: A.default.MP3khg,
         }),
-        ly: L,
+        ly: D,
         nz: p,
         qb: y,
         tN: I,
         u9: N,
-        vW: b,
+        vW: v,
         zu: C,
     },
 );

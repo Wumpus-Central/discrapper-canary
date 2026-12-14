@@ -23476,7 +23476,7 @@ var vD = n(738188),
     vL = n(987197),
     vG = n(822585),
     vM = n(840387),
-    vU = n(598002),
+    vU = n(555291),
     vV = n(564382);
 let vw = (0, h.E2)(f.X.FAMILY_CENTER_SETTING, {
         Component: vU.p,
