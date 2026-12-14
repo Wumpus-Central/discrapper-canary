@@ -420,14 +420,9 @@ function eg(e) {
                 if (0 === o.length) return [];
                 if (d.current.length > 0 && d.current.length === o.length) return d.current;
                 let e = o
-                    .sort((e, t) => {
-                        let n = e.userStatus?.claimedAt == null;
-                        return n !== (t.userStatus?.claimedAt == null)
-                            ? n
-                                ? -1
-                                : 1
-                            : eI(e.config.rewardsConfig.rewardsExpireAt, t.config.rewardsConfig.rewardsExpireAt, 0);
-                    })
+                    .sort((e, t) =>
+                        eI(e.config.rewardsConfig.rewardsExpireAt, t.config.rewardsConfig.rewardsExpireAt, 0),
+                    )
                     .map((e) => e.id);
                 return ((d.current = e), e);
             }, [o])),
