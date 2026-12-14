@@ -1,165 +1,177 @@
-n.d(t, { default: () => U });
+n.d(t, { default: () => V });
 var i = n(477900),
     s = n(582128),
     l = n(506988),
     a = n(859799),
     r = n(581405),
-    d = n(503698),
-    o = n.n(d),
+    o = n(503698),
+    d = n.n(o),
     c = n(323889),
     u = n(663417),
     m = n(683071),
-    x = n(975807),
-    h = n(438457),
-    g = n(144779),
-    N = n(449010);
+    h = n(975807),
+    x = n(438457),
+    N = n(144779),
+    g = n(449010);
 let j = (0, n(945810).mj)({
     name: "2026-12-quest-join-server-banner",
     kind: "user",
     defaultConfig: { showBanner: !1 },
     variations: { 0: { showBanner: !1 }, 1: { showBanner: !0 } },
 });
-var v = n(590202),
-    f = n(971649),
-    C = n(108811),
-    E = n(630037),
+var C = n(590202),
+    v = n(971649),
+    f = n(108811),
+    I = n(630037),
     p = n(855986),
-    I = n(834730),
-    A = n(714991),
-    _ = n(90084),
-    b = n(145497),
-    T = n(42780),
-    L = n(287809),
-    k = n(486020),
-    R = n(537975),
-    y = n(146587),
-    O = n(66980);
-function S(e) {
-    return (0, i.jsx)(I.E, { tag: "span", variant: "body-xs/semibold", color: "text-default", children: e });
+    E = n(834730),
+    A = n(664343),
+    _ = n(573435),
+    L = n(554783),
+    b = n(90084),
+    T = n(145497),
+    k = n(42780),
+    R = n(287809),
+    y = n(486020),
+    O = n(537975),
+    M = n(146587),
+    S = n(66980);
+function F(e) {
+    return (0, i.jsx)(E.E, { tag: "span", variant: "body-xs/medium", color: "text-default", children: e });
 }
-function M(e) {
+function q(e) {
     let { guildId: t, isJoined: n, showBanner: l, hasNotice: a = !1 } = e,
-        { guildProfile: r, fetchGuildProfile: d } = (0, _.u)(t),
-        c = (0, p.bG)([L.default], () => L.default.getCurrentUser());
+        { guildProfile: r, fetchGuildProfile: o } = (0, b.u)(t),
+        c = (0, p.bG)([R.default], () => R.default.getCurrentUser());
     if (
         (s.useEffect(() => {
-            d();
-        }, [d]),
+            o();
+        }, [o]),
         null == r)
     )
         return null;
-    let u = (0, k.V0)(r.icon) ? r.icon : k.Ay.getGuildIconURL({ id: r.id, icon: r.icon, size: 64 });
+    let u = (0, y.V0)(r.icon) ? r.icon : y.Ay.getGuildIconURL({ id: r.id, icon: r.icon, size: 64 });
     return (0, i.jsxs)("div", {
-        className: o()(O.E8, { [O.lM]: n, [O.K1]: a }),
+        className: d()(S.E8, { [S.lM]: n, [S.K1]: a }),
         children: [
             !l &&
                 null != r.icon &&
                 (0, i.jsxs)("div", {
-                    className: O.mh,
+                    className: S.mh,
                     "aria-hidden": "true",
                     children: [
-                        (0, i.jsx)("div", { className: O.XV }),
-                        (0, i.jsx)("img", { className: O.ZO, src: u ?? void 0, alt: "" }),
+                        (0, i.jsx)("div", { className: S.XV }),
+                        (0, i.jsx)("img", { className: S.ZO, src: u ?? void 0, alt: "" }),
                     ],
                 }),
-            l && (0, i.jsx)(T.J$, { profile: r, className: O.vK }),
+            l && (0, i.jsx)(k.J$, { profile: r, className: S.vK }),
             (0, i.jsxs)("div", {
-                className: O.XO,
+                className: S.XO,
                 children: [
-                    (0, i.jsx)("div", {
-                        className: O.$f,
-                        "aria-hidden": "true",
-                        children: (0, i.jsx)(b.j, {
-                            guildId: r.id,
-                            guildName: r.name,
-                            guildIcon: r.icon,
-                            iconSize: 40,
+                    (0, i.jsx)(_.Ay, {
+                        mask: _.hW.CLAN_ICON,
+                        width: 42,
+                        height: 42,
+                        children: (0, i.jsx)("div", {
+                            className: S.$f,
+                            "aria-hidden": "true",
+                            children: (0, i.jsx)(T.j, {
+                                guildId: r.id,
+                                guildName: r.name,
+                                guildIcon: r.icon,
+                                iconSize: 40,
+                            }),
                         }),
                     }),
                     (0, i.jsxs)("div", {
-                        className: O.D_,
+                        className: S.D_,
                         children: [
-                            (0, i.jsx)(I.E, {
+                            (0, i.jsx)(E.E, {
                                 tag: "span",
-                                variant: "heading-md/semibold",
+                                variant: "heading-sm/medium",
                                 color: "text-default",
                                 lineClamp: 1,
                                 children: r.name,
                             }),
-                            (0, i.jsx)(A.A, { guild: (0, R.b9)(r), size: 16 }),
+                            (0, i.jsx)(L.A, { guild: (0, O.b9)(r), tooltipColor: A.oM.PRIMARY, size: 16 }),
                         ],
                     }),
                     null != r.description && r.description.trim().length > 0
-                        ? (0, i.jsx)(I.E, {
-                              variant: "body-xs/medium",
+                        ? (0, i.jsx)(E.E, {
+                              variant: "body-xs/normal",
                               color: "text-subtle",
                               lineClamp: 3,
                               children: r.description,
                           })
                         : null,
                     (0, i.jsx)("div", {
-                        className: O.qr,
+                        className: S.qr,
                         "aria-live": "polite",
                         "aria-atomic": "true",
                         children: n
                             ? (0, i.jsxs)("div", {
-                                  className: O.xU,
+                                  className: S.xU,
                                   children: [
                                       (0, i.jsxs)("div", {
-                                          className: O.tO,
+                                          className: S.tO,
                                           "aria-hidden": "true",
                                           children: [
-                                              (0, i.jsx)("div", {
-                                                  className: O.J2,
-                                                  children: (0, i.jsx)(b.j, {
-                                                      guildId: r.id,
-                                                      guildName: r.name,
-                                                      guildIcon: r.icon,
-                                                      iconSize: 20,
+                                              (0, i.jsx)(_.Ay, {
+                                                  mask: _.hW.CLAN_ICON,
+                                                  width: 22,
+                                                  height: 22,
+                                                  children: (0, i.jsx)("div", {
+                                                      className: S.$f,
+                                                      children: (0, i.jsx)(T.j, {
+                                                          guildId: r.id,
+                                                          guildName: r.name,
+                                                          guildIcon: r.icon,
+                                                          iconSize: 20,
+                                                      }),
                                                   }),
                                               }),
                                               null != c &&
                                                   (0, i.jsx)("img", {
-                                                      className: O.Wn,
+                                                      className: S.Wn,
                                                       src: c.getAvatarURL(void 0, 20),
                                                       alt: "",
                                                   }),
                                           ],
                                       }),
-                                      (0, i.jsx)(I.E, {
+                                      (0, i.jsx)(E.E, {
                                           variant: "body-xs/semibold",
                                           color: "text-feedback-positive",
-                                          children: y.intl.string(y.t.IlqtL9),
+                                          children: M.intl.string(M.t.IlqtL9),
                                       }),
                                   ],
                               })
                             : (0, i.jsxs)("div", {
-                                  className: O.tQ,
+                                  className: S.tQ,
                                   children: [
                                       (0, i.jsxs)("div", {
-                                          className: O.U9,
+                                          className: S.U9,
                                           children: [
-                                              (0, i.jsx)("span", { className: O.RS, "aria-hidden": "true" }),
-                                              (0, i.jsx)(I.E, {
-                                                  variant: "body-xs/medium",
+                                              (0, i.jsx)("span", { className: S.RS, "aria-hidden": "true" }),
+                                              (0, i.jsx)(E.E, {
+                                                  variant: "body-xs/normal",
                                                   color: "text-muted",
-                                                  children: y.intl.format(y.t["4q108g"], {
+                                                  children: M.intl.format(M.t["4q108g"], {
                                                       count: r.onlineCount ?? 0,
-                                                      countHook: S,
+                                                      countHook: F,
                                                   }),
                                               }),
                                           ],
                                       }),
                                       (0, i.jsxs)("div", {
-                                          className: O.U9,
+                                          className: S.U9,
                                           children: [
-                                              (0, i.jsx)("span", { className: O.kq, "aria-hidden": "true" }),
-                                              (0, i.jsx)(I.E, {
-                                                  variant: "body-xs/medium",
+                                              (0, i.jsx)("span", { className: S.kq, "aria-hidden": "true" }),
+                                              (0, i.jsx)(E.E, {
+                                                  variant: "body-xs/normal",
                                                   color: "text-muted",
-                                                  children: y.intl.format(y.t["1DuiGd"], {
+                                                  children: M.intl.format(M.t["1DuiGd"], {
                                                       count: r.memberCount ?? 0,
-                                                      countHook: S,
+                                                      countHook: F,
                                                   }),
                                               }),
                                           ],
@@ -172,66 +184,66 @@ function M(e) {
         ],
     });
 }
-var F = n(79493);
-function q(e) {
+var w = n(79493);
+function B(e) {
     let { quest: t, sourceQuestContent: n, onClose: a } = e,
         r = t.config.taskConfigV2.tasks.ACHIEVEMENT_IN_PLATFORM,
-        d = r?.entityIds[0],
+        o = r?.entityIds[0],
         { showBanner: p } = j.useConfig({ location: "quest_achievement_in_platform_modal" }),
-        [I, A] = s.useState(!1),
-        [_, b] = s.useState(null),
-        T = s.useRef(!1),
-        L = (0, f.wW)(),
+        [E, A] = s.useState(!1),
+        [_, L] = s.useState(null),
+        b = s.useRef(!1),
+        T = (0, v.wW)(),
         k = t.userStatus?.completedAt != null,
-        R = (0, E.D)({
+        R = (0, I.D)({
             quest: t,
             questContent: l.uF.ACHIEVEMENT_IN_PLATFORM_MODAL,
             sourceQuestContent: n,
             shouldRedirectToQuestHome: !1,
             onCloseModal: a,
         });
-    function O(e) {
-        (0, h.r)({
-            type: g.F.CLICK_INTERNAL,
+    function y(e) {
+        (0, x.r)({
+            type: N.F.CLICK_INTERNAL,
             adCreativeType: c.p.QUEST,
             adCreativeId: t.id,
             questContentCTA: e,
             surfaceId: l.uF.ACHIEVEMENT_IN_PLATFORM_MODAL,
             sourceQuestContent: n,
-            impressionId: L(),
+            impressionId: T(),
         });
     }
-    let S = (0, i.jsx)(C.A, {
-        heading: y.intl.string(y.t.bnuYkB),
-        subtitle: y.intl.format(y.t.VzNFbl, { serverName: t.config.messages.gameTitle }),
+    let O = (0, i.jsx)(f.A, {
+        heading: M.intl.string(M.t.bnuYkB),
+        subtitle: M.intl.format(M.t.VzNFbl, { serverName: t.config.messages.gameTitle }),
         ctaButton: k
-            ? { text: y.intl.string(t.userStatus?.claimedAt != null ? y.t.vTgCWx : y.t.cfY4PE), onClick: R }
+            ? { text: M.intl.string(t.userStatus?.claimedAt != null ? M.t.vTgCWx : M.t.cfY4PE), onClick: R }
             : {
-                  text: y.intl.string(y.t.bnuYkB),
+                  text: M.intl.string(M.t.bnuYkB),
                   onClick: () => {
-                      null != r && (O(v.Cy.JOIN_SERVER), (0, x.A)(r.deepLink));
+                      null != r && (y(C.Cy.JOIN_SERVER), (0, h.A)(r.deepLink));
                   },
               },
         secondaryCtaButton: k
             ? void 0
             : {
-                  text: y.intl.string(y.t.NO0i5i),
-                  loading: I,
+                  text: M.intl.string(M.t.NO0i5i),
+                  loading: E,
                   icon: u.RefreshIcon,
                   onClick: async function () {
-                      if (!T.current) {
-                          ((T.current = !0), A(!0), b(null), O(v.Cy.DEFIBRILLATOR_IN_PLATFORM_STATUS));
+                      if (!b.current) {
+                          ((b.current = !0), A(!0), L(null), y(C.Cy.DEFIBRILLATOR_IN_PLATFORM_STATUS));
                           try {
-                              let e = await (0, N.dF)(t.id);
-                              null == e.completedAt && b(y.intl.string(y.t["5L6gL3"]));
+                              let e = await (0, g.dF)(t.id);
+                              null == e.completedAt && L(M.intl.string(M.t["5L6gL3"]));
                           } catch (e) {
-                              b(
-                                  y.intl.string(
-                                      e instanceof Error && "status" in e && 429 === e.status ? y.t.pIsD81 : y.t.PNVeh1,
+                              L(
+                                  M.intl.string(
+                                      e instanceof Error && "status" in e && 429 === e.status ? M.t.pIsD81 : M.t.PNVeh1,
                                   ),
                               );
                           } finally {
-                              ((T.current = !1), A(!1));
+                              ((b.current = !1), A(!1));
                           }
                       }
                   },
@@ -239,34 +251,34 @@ function q(e) {
         children: (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsx)("div", {
-                    className: o()(F.Qs, { [F.bq]: k, [F.qZ]: null != _ && !k }),
-                    children: (0, i.jsx)(M, { guildId: d, isJoined: k, showBanner: p }),
+                    className: d()(w.Qs, { [w.bq]: k, [w.qZ]: null != _ && !k }),
+                    children: (0, i.jsx)(q, { guildId: o, isJoined: k, showBanner: p }),
                 }),
                 null == _ || k
                     ? null
                     : (0, i.jsx)("div", {
-                          className: F.lm,
+                          className: w.lm,
                           children: (0, i.jsx)(m.w, { role: "status", type: "info", message: _ }),
                       }),
             ],
         }),
     });
-    return (0, i.jsx)("div", { className: F.nd, children: S });
+    return (0, i.jsx)("div", { className: w.nd, children: O });
 }
-var B = n(577090);
-let U = function (e) {
-    let { initialQuest: t, sourceQuestContent: n, transitionState: s, onClose: d } = e,
-        o = (0, a.C5)(t.id) ?? t;
+var U = n(577090);
+let V = function (e) {
+    let { initialQuest: t, sourceQuestContent: n, transitionState: s, onClose: o } = e,
+        d = (0, a.C5)(t.id) ?? t;
     return (0, i.jsx)(r.A, {
-        quest: o,
+        quest: d,
         questContent: l.uF.ACHIEVEMENT_IN_PLATFORM_MODAL,
         sourceQuestContent: n,
-        ariaLabel: y.intl.string(y.t.bnuYkB),
+        ariaLabel: M.intl.string(M.t.bnuYkB),
         transitionState: s,
-        onClose: d,
+        onClose: o,
         isContentLoading: !1,
         contentHasError: !1,
-        leftContent: (0, i.jsx)(q, { quest: o, sourceQuestContent: n, onClose: d }),
-        location: B.rE.QUEST_INSTRUCTIONS,
+        leftContent: (0, i.jsx)(B, { quest: d, sourceQuestContent: n, onClose: o }),
+        location: U.rE.QUEST_INSTRUCTIONS,
     });
 };

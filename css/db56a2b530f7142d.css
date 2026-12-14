@@ -24,7 +24,6 @@
 }
 
 .server_Onlfe1:after {
-    background: var(--background-surface-highest);
     content: "";
     height: 1px;
     position: absolute;
@@ -50,18 +49,16 @@
     position: relative
 }
 
-.guildIcon_Onlfe1,
-.membershipGuildIcon_Onlfe1 {
-    border: 1px solid var(--border-subtle);
-    box-sizing: border-box;
-    flex-shrink: 0;
-    overflow: hidden
-}
-
 .guildIcon_Onlfe1 {
-    border-radius: calc(var(--radius-sm) + 3px);
-    height: var(--space-40);
-    width: var(--space-40)
+    align-items: center;
+    background: var(--border-strong);
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    height: 100%;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%
 }
 
 .footer_Onlfe1 {
@@ -122,26 +119,19 @@
 }
 
 .membershipAvatars_Onlfe1 {
+    align-items: center;
     display: grid;
     flex-shrink: 0;
-    grid-template-columns: var(--space-12) calc(var(--space-16) + var(--space-4));
-    height: calc(var(--space-16) + var(--space-4))
-}
-
-.membershipGuildIcon_Onlfe1 {
-    border-radius: calc(var(--radius-sm) - 2px);
-    grid-area: 1/1
-}
-
-.memberAvatar_Onlfe1,
-.membershipGuildIcon_Onlfe1 {
-    height: calc(var(--space-16) + var(--space-4));
-    width: calc(var(--space-16) + var(--space-4))
+    grid-template-columns: 11px var(--space-20)
 }
 
 .memberAvatar_Onlfe1 {
+    border: 2px solid var(--background-surface-high);
     border-radius: var(--radius-round);
-    grid-area: 1/2
+    grid-area: 1/2;
+    height: var(--space-20);
+    position: relative;
+    width: var(--space-20)
 }
 
 .completedServer_Onlfe1 {
@@ -278,4 +268,4 @@
     padding-block: var(--space-8)
 }
 
-/*# sourceMappingURL=3b6f0e3dc0edf197.css.map*/
+/*# sourceMappingURL=db56a2b530f7142d.css.map*/

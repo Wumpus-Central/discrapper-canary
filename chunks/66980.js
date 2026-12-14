@@ -3,7 +3,6 @@ e.exports = {
     vK: "banner_Onlfe1",
     XO: "serverContent_Onlfe1",
     $f: "guildIcon_Onlfe1",
-    J2: "membershipGuildIcon_Onlfe1",
     qr: "footer_Onlfe1",
     D_: "identity_Onlfe1",
     tQ: "counts_Onlfe1",
