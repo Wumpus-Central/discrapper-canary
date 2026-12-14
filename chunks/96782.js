@@ -11,23 +11,24 @@ var l = n(477900),
     m = n(789645),
     h = n(251843),
     x = n(765671),
-    p = n(384015),
-    C = n(390248),
-    g = n(338717),
-    f = n(33358),
-    I = n(643612),
-    j = n(207133),
-    A = n(302031),
-    _ = n(734057),
-    E = n(129230),
-    y = n(515718),
-    N = n(448381),
+    p = n(781345),
+    C = n(384015),
+    g = n(390248),
+    f = n(338717),
+    I = n(33358),
+    j = n(643612),
+    A = n(207133),
+    _ = n(302031),
+    E = n(734057),
+    y = n(129230),
+    N = n(515718),
+    v = n(448381),
     S = n(838541),
-    v = n(652215),
-    L = n(146587),
-    P = n(645970),
-    M = n(562146);
-function T(e) {
+    L = n(652215),
+    P = n(146587),
+    M = n(645970),
+    T = n(562146);
+function O(e) {
     let {
             mimeType: t,
             downloadURL: n,
@@ -35,29 +36,29 @@ function T(e) {
             onEditItem: r,
             showDownload: m,
             isVisualMediaType: h,
-            type: C,
-            isSingleMosaicItem: g,
+            type: g,
+            isSingleMosaicItem: f,
         } = e,
-        f = s.useRef(null),
-        [I, j] = s.useState(0);
-    (0, x.i4)(f, (e) => {
+        I = s.useRef(null),
+        [j, A] = s.useState(0);
+    (0, x.i4)(I, (e) => {
         let { width: t } = e;
-        null != t && j(Math.floor((t - 8) / 32));
+        null != t && A(Math.floor((t - 8) / 32));
     });
-    let A = "CLIP" === C && g,
-        _ = [];
+    let _ = "CLIP" === g && f,
+        E = [];
     (null == r ||
-        A ||
-        _.push(
+        _ ||
+        E.push(
             (0, l.jsx)(
                 o.m,
                 {
-                    text: L.intl.string(L.t.Y8ujqr),
+                    text: P.intl.string(P.t.Y8ujqr),
                     children: (0, l.jsx)(u.D, {
-                        className: M.HF,
+                        className: T.HF,
                         focusProps: { offset: 2 },
                         onClick: r,
-                        "aria-label": L.intl.string(L.t.Y8ujqr),
+                        "aria-label": P.intl.string(P.t.Y8ujqr),
                         children: (0, l.jsx)(d.PencilIcon, {
                             size: "custom",
                             color: "currentColor",
@@ -70,16 +71,16 @@ function T(e) {
             ),
         ),
         null != i &&
-            _.push(
+            E.push(
                 (0, l.jsx)(
                     o.m,
                     {
-                        text: L.intl.string(L.t["/XT3ij"]),
+                        text: P.intl.string(P.t["/XT3ij"]),
                         children: (0, l.jsx)(u.D, {
-                            className: a()(M.HF, P.GC),
+                            className: a()(T.HF, M.GC),
                             focusProps: { offset: 2 },
                             onClick: i,
-                            "aria-label": L.intl.string(L.t["0+xZH0"]),
+                            "aria-label": P.intl.string(P.t["0+xZH0"]),
                             children: (0, l.jsx)(c.TrashIcon, {
                                 size: "custom",
                                 color: "currentColor",
@@ -92,34 +93,35 @@ function T(e) {
                 ),
             ),
         m &&
-            !A &&
-            _.push(
+            !_ &&
+            E.push(
                 (0, l.jsx)(
                     o.m,
                     {
-                        text: L.intl.string(L.t["1WjMbC"]),
-                        children: (0, l.jsx)(p.A, {
+                        text: P.intl.string(P.t["1WjMbC"]),
+                        children: (0, l.jsx)(C.A, {
                             target: "_blank",
                             rel: "noreferrer noopener",
-                            className: M.HF,
-                            iconClassName: P.qG,
+                            className: T.HF,
+                            iconClassName: M.qG,
                             focusProps: { offset: 2 },
                             href: n,
                             mimeType: t,
+                            onDownload: "CLIP" === g ? () => (0, p.b)(n) : void 0,
                         }),
                     },
                     "download",
                 ),
             ));
-    let E = Math.max(0, _.length - I);
+    let y = Math.max(0, E.length - j);
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            I > 0 && _.length > 0 && (0, l.jsx)("div", { className: a()(M.aq, { [M.XE]: !h }), children: _.slice(E) }),
-            (0, l.jsx)("div", { ref: f, className: M.St }),
+            j > 0 && E.length > 0 && (0, l.jsx)("div", { className: a()(T.aq, { [T.XE]: !h }), children: E.slice(y) }),
+            (0, l.jsx)("div", { ref: I, className: T.St }),
         ],
     });
 }
-function O(e) {
+function b(e) {
     let {
             message: t,
             item: n,
@@ -134,10 +136,10 @@ function O(e) {
             handlePreloadImage: C,
             onContextMenu: g,
             onPlay: f,
-            renderImageComponent: A,
-            renderVideoComponent: N,
-            renderAudioComponent: M,
-            renderPlaintextFilePreview: O,
+            renderImageComponent: I,
+            renderVideoComponent: _,
+            renderAudioComponent: v,
+            renderPlaintextFilePreview: T,
             renderGenericFileComponent: b,
             renderVisualPlaceholderComponent: U,
             className: w,
@@ -159,13 +161,13 @@ function O(e) {
         { width: K, height: $, spoiler: Z, type: J, contentType: ee } = n,
         [et, en] = s.useState(!1),
         el = t.getChannelId(),
-        es = _.A.getChannel(el),
-        ei = (0, j.A)(el),
+        es = E.A.getChannel(el),
+        ei = (0, A.A)(el),
         ea = s.useMemo(() => (null != ee && -1 !== ee.indexOf("/") ? ee.split("/") : ["unknown", "unknown"]), [ee]),
         er = !1;
     if (q) {
         (null == K || null == $) && (er = !0);
-        let e = (0, y.U8)({ width: K ?? 0, height: $ ?? 0, maxWidth: G ?? 550, maxHeight: F ?? 350 });
+        let e = (0, N.U8)({ width: K ?? 0, height: $ ?? 0, maxWidth: G ?? 550, maxHeight: F ?? 350 });
         !V && (e * (K ?? 0) < 40 || e * ($ ?? 0) < 40) && (er = !0);
     }
     let eo = s.useCallback(() => {
@@ -175,7 +177,7 @@ function O(e) {
             d(n);
         }, [n, d]),
         ed = s.useCallback(() => {
-            E.default.track(v.HAw.IMAGE_HOVERED, {
+            y.default.track(L.HAw.IMAGE_HOVERED, {
                 guild_id: es?.guild_id,
                 channel_id: es?.id,
                 image_recommendations_shown: !1,
@@ -187,7 +189,7 @@ function O(e) {
                 return er
                     ? null
                     : !et &&
-                          (0, l.jsx)(T, {
+                          (0, l.jsx)(O, {
                               mimeType: ea,
                               downloadURL: n.downloadUrl,
                               showDownload: e,
@@ -201,10 +203,10 @@ function O(e) {
             return (
                 a &&
                 (0, l.jsx)(u.D, {
-                    className: Z ? P.yR : P.Yg,
+                    className: Z ? M.yR : M.Yg,
                     focusProps: { offset: { bottom: 4 } },
                     onClick: () => r(n),
-                    "aria-label": L.intl.string(L.t["0+xZH0"]),
+                    "aria-label": P.intl.string(P.t["0+xZH0"]),
                     children: (0, l.jsx)(m.XSmallIcon, { size: "xs", color: "currentColor" }),
                 })
             );
@@ -212,7 +214,7 @@ function O(e) {
     if (B)
         return (0, l.jsx)(h._, {
             className: w,
-            readyState: v.Rv1.READY,
+            readyState: L.Rv1.READY,
             src: "",
             width: K ?? 350,
             height: $ ?? 350,
@@ -224,9 +226,9 @@ function O(e) {
         });
     switch (J) {
         case "IMAGE":
-            return (0, l.jsx)(I.G.Consumer, {
+            return (0, l.jsx)(j.G.Consumer, {
                 children: (e) =>
-                    (0, l.jsx)(A, {
+                    (0, l.jsx)(I, {
                         item: n,
                         message: t,
                         width: K,
@@ -253,7 +255,7 @@ function O(e) {
             });
         case "VIDEO":
         case "CLIP":
-            return (0, l.jsx)(N, {
+            return (0, l.jsx)(_, {
                 item: n,
                 message: t,
                 width: K,
@@ -294,7 +296,7 @@ function O(e) {
                 useFullWidth: V,
             });
         case "AUDIO":
-            return (0, l.jsx)(M, {
+            return (0, l.jsx)(v, {
                 item: n,
                 message: t,
                 className: w,
@@ -306,7 +308,7 @@ function O(e) {
                 onPlay: f,
             });
         case "PLAINTEXT_PREVIEW":
-            return (0, l.jsx)(O, {
+            return (0, l.jsx)(T, {
                 item: n,
                 message: t,
                 className: w,
@@ -344,16 +346,16 @@ n.d(
                     ...m
                 } = e,
                 { width: h, height: x, type: p } = n,
-                I = r(n, (0, f.P)(i)),
-                [j, _] = s.useState(I),
-                [E, v] = s.useState(null != I);
-            I !== j && (_(I), v(null != I));
-            let L = (0, C.qZ)(I),
-                M = u === S.d.MOSAIC,
-                T = !M && ((null != h && h < 200) || (null != x && x < 50)),
-                b = "IMAGE" === p || "VIDEO" === p || "CLIP" === p,
-                U = (0, N.Xg)(p),
-                w = d && null != I && (0, C.j8)(h, x),
+                C = r(n, (0, I.P)(i)),
+                [j, A] = s.useState(C),
+                [E, y] = s.useState(null != C);
+            C !== j && (A(C), y(null != C));
+            let L = (0, g.qZ)(C),
+                P = u === S.d.MOSAIC,
+                T = !P && ((null != h && h < 200) || (null != x && x < 50)),
+                O = "IMAGE" === p || "VIDEO" === p || "CLIP" === p,
+                U = (0, v.Xg)(p),
+                w = d && null != C && (0, g.j8)(h, x),
                 [R, k] = s.useState(!1);
             function H() {
                 k(!0);
@@ -363,19 +365,19 @@ n.d(
             }
             function W() {
                 let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-                return (0, l.jsx)(O, {
+                return (0, l.jsx)(b, {
                     ...m,
                     item: n,
                     message: i,
                     getObscureReason: r,
                     isSingleMosaicItem: d,
                     hiddenSpoilers: e,
-                    className: a()(t, P.bq, {
-                        [P.cd]: E && !T,
-                        [P.rP]: E && I === g.Oc.SPOILER,
-                        [P.xu]: E && null != I && g._K.has(I),
-                        [P.sC]: E && e,
-                        [P.mG]: E && T,
+                    className: a()(t, M.bq, {
+                        [M.cd]: E && !T,
+                        [M.rP]: E && C === f.Oc.SPOILER,
+                        [M.xu]: E && null != C && f._K.has(C),
+                        [M.sC]: E && e,
+                        [M.mG]: E && T,
                     }),
                     focusable: !e,
                     mediaLayoutType: u,
@@ -388,20 +390,20 @@ n.d(
             }
             return (0, l.jsx)("div", {
                 style: c ? { minWidth: 0, width: `${m.maxWidth}px` } : void 0,
-                className: a()(P.wO, { [P.xV]: b, [P.D$]: o, [P.UI]: M, [P.JP]: M && U }),
+                className: a()(M.wO, { [M.xV]: O, [M.D$]: o, [M.UI]: P, [M.JP]: P && U }),
                 children:
-                    null != I
-                        ? (0, l.jsx)(A.Ay, {
-                              type: A.Ay.Types.ATTACHMENT,
+                    null != C
+                        ? (0, l.jsx)(_.Ay, {
+                              type: _.Ay.Types.ATTACHMENT,
                               inline: T,
-                              reason: I,
+                              reason: C,
                               isSingleMosaicItem: d,
                               obscured: E,
                               containerStyles: (function (e, t, n) {
                                   if (!t) return;
                                   let l = e.width;
                                   if (void 0 !== e.width && void 0 !== e.height) {
-                                      let { width: t } = (0, y.Uj)({
+                                      let { width: t } = (0, N.Uj)({
                                           width: e.width,
                                           height: e.height,
                                           maxWidth: 400,
@@ -415,9 +417,9 @@ n.d(
                                       height: "100%",
                                       justifySelf: "auto",
                                   };
-                              })(n, b, u),
-                              obscurityControlClassName: a()({ [P.yi]: "VIDEO" === p && d && !E && R }),
-                              onToggleObscurity: () => v((e) => !e),
+                              })(n, O, u),
+                              obscurityControlClassName: a()({ [M.yi]: "VIDEO" === p && d && !E && R }),
+                              onToggleObscurity: () => y((e) => !e),
                               children: (e) => W(e),
                           })
                         : W(),
@@ -427,15 +429,15 @@ n.d(
             return {
                 uniqueId: e.id,
                 originalItem: e,
-                type: (0, N.NI)(e, t),
+                type: (0, v.NI)(e, t),
                 downloadUrl: e.url,
                 height: e.height,
                 width: e.width,
-                spoiler: (0, r.Lt)(e.flags ?? 0, v.sbO.IS_SPOILER),
+                spoiler: (0, r.Lt)(e.flags ?? 0, L.sbO.IS_SPOILER),
                 contentType: e.content_type,
-                srcIsAnimated: (0, r.Lt)(e.flags ?? 0, v.sbO.IS_ANIMATED),
+                srcIsAnimated: (0, r.Lt)(e.flags ?? 0, L.sbO.IS_ANIMATED),
             };
         },
-        zB: T,
+        zB: O,
     },
 );

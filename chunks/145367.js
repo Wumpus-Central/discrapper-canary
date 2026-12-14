@@ -13,7 +13,7 @@ let c = (0, n(945810).mj)({
     variations: { 1: { enabled: !0 } },
 });
 var u = n(395378),
-    _ = n(627894),
+    _ = n(415132),
     E = n(45926);
 function A(e) {
     return [e.score, e.audioScore, e.gameEventsScore].every(Number.isFinite);
@@ -701,7 +701,7 @@ class R {
                         comparisonComplete: this.candidateClipsSavedCount === this.testReport.candidates.size,
                         reportedCandidateCount: this.testReport.candidates.size,
                         reportStartedAtMs: this.testReport.startedAtMs,
-                        appBuild: "6f34bb40375ce09a0d41cfd45bd89e533a7207f2",
+                        appBuild: "c15e1279c6006c7881a5eaae54f763e479ece806",
                         releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL ?? null,
                     },
                 },

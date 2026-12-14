@@ -140,7 +140,7 @@ function et(e) {
 (l(323874), l(14289), l(35956));
 var el = l(858899),
     en = l(762555),
-    ei = l(627894),
+    ei = l(415132),
     ea = l(956050),
     es = l(132319),
     er = l(311043),
@@ -575,8 +575,8 @@ var eY = l(113494),
     e0 = l(853390),
     e1 = l(230972),
     e8 = l(575943);
-let e6 = ["timeupdate", "seeked", "durationchange"];
-function e5(e) {
+let e5 = ["timeupdate", "seeked", "durationchange"];
+function e6(e) {
     let t = Number.isFinite(e) && e > 0 ? Math.floor(e) : 0,
         l = Math.floor(t / 60);
     return `${l}:${(t % 60).toString().padStart(2, "0")}`;
@@ -595,9 +595,9 @@ function e2(e) {
         let l = () => {
             (u(e.currentTime), g(Number.isFinite(e.duration) && e.duration > 0 ? e.duration : 0));
         };
-        for (let t of (l(), e6)) e.addEventListener(t, l);
+        for (let t of (l(), e5)) e.addEventListener(t, l);
         return () => {
-            for (let t of e6) e.removeEventListener(t, l);
+            for (let t of e5) e.removeEventListener(t, l);
         };
     }, [t]),
         s.useEffect(() => {
@@ -644,7 +644,7 @@ function e2(e) {
                 variant: "body-xs/medium",
                 color: "text-overlay-light",
                 className: e8.kB,
-                children: [e5(o), " / ", e5(m)],
+                children: [e6(o), " / ", e6(m)],
             }),
             (0, n.jsx)(eJ.A, {
                 value: o,
@@ -930,19 +930,19 @@ function to(e) {
         e8 = s.useCallback((e) => {
             (e?.style.removeProperty("transform"), (e0.current = e));
         }, []),
-        e6 = s.useCallback(() => {
+        e5 = s.useCallback(() => {
             if (eQ < 0) return;
             let e = eJ[(eQ + 1) % eJ.length];
             null != e && (e.key !== G?.key && eY(), O(e.key));
         }, [eY, eJ, eQ, G?.key]),
-        e5 = G?.status === "saved" || G?.status === "pending",
-        e3 = e5 ? G.gameId : null,
+        e6 = G?.status === "saved" || G?.status === "pending",
+        e3 = e6 ? G.gameId : null,
         e7 = eH?.status === "saved" || eH?.status === "pending" ? eH : null,
         { gameRecord: e4 } = (0, z.Ay)(null != e7 ? e7.gameId : null),
         { gameId: e9, gameRecord: te, isLoading: to } = (0, z.Ay)(e3),
         tu = (0, i.bG)([a.A], () => null != e3 && a.A.isFetchingApplication(e3), [e3]),
-        tm = e5 && null != G.title && "" !== G.title.trim(),
-        tg = e5 && (ee || tm || null != te || (null != e9 ? to : tu)),
+        tm = e6 && null != G.title && "" !== G.title.trim(),
+        tg = e6 && (ee || tm || null != te || (null != e9 ? to : tu)),
         tx = eQ >= 0,
         tf = eQ >= 0 && !b && I,
         th = (tf || f) && !C && !y,
@@ -1210,7 +1210,7 @@ function to(e) {
                                               isPlaying: th,
                                               isMuted: j,
                                               modalKey: (0, J.n1)(u.id, x.guildId),
-                                              onEnded: eJ.length > 1 && !tj ? e6 : void 0,
+                                              onEnded: eJ.length > 1 && !tj ? e5 : void 0,
                                               onProgress: e1,
                                               className: ta.VH,
                                           }),
@@ -1845,7 +1845,7 @@ function t8(e) {
                 : (0, n.jsx)(tR, { widget: l }),
     });
 }
-function t6(e) {
+function t5(e) {
     let { user: t, widget: l, guildId: i, channelId: a, allowEditing: s, disableInteraction: r, ...d } = e;
     return (0, n.jsx)(Q.A, {
         userId: t.id,
@@ -1867,7 +1867,7 @@ function t6(e) {
                 : (0, n.jsx)(tR, { widget: l }),
     });
 }
-var t5 = l(646514),
+var t6 = l(646514),
     t2 = l(875620);
 function t3(e) {
     let { gameId: t, userId: l, onClick: a } = e,
@@ -1893,7 +1893,7 @@ function t3(e) {
                           userId: l,
                           disableInteraction: !0,
                       }),
-                      (0, n.jsx)(tf.PlusLargeIcon, { size: "md", className: t2.Xv, color: t5.A.colors.WHITE }),
+                      (0, n.jsx)(tf.PlusLargeIcon, { size: "md", className: t2.Xv, color: t6.A.colors.WHITE }),
                   ],
               }),
           });
@@ -1932,7 +1932,7 @@ function t9(e) {
         case P.x.CURRENT_GAMES:
             return (0, n.jsx)(tH, { widget: t, ...l });
         case P.x.WANT_TO_PLAY_GAMES:
-            return (0, n.jsx)(t6, { widget: t, ...l });
+            return (0, n.jsx)(t5, { widget: t, ...l });
         case P.x.PLAYED_GAMES:
             return (0, n.jsx)(t8, { widget: t, ...l });
         default:

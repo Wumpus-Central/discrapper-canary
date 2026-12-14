@@ -1,4 +1,4 @@
-(n.d(t, { A: () => el }), n(321073));
+(n.d(t, { A: () => ei }), n(321073));
 var r = n(477900),
     l = n(582128),
     a = n(503698),
@@ -25,12 +25,12 @@ var r = n(477900),
     A = n(534514),
     C = n(893007),
     R = n(765548),
-    T = n(775602),
-    L = n(129230),
+    L = n(775602),
+    T = n(129230),
     k = n(683574),
     M = n(530567),
-    j = n(646514),
-    I = n(61491),
+    I = n(646514),
+    j = n(61491),
     D = n(113494),
     B = n(782134),
     F = n(417270),
@@ -70,8 +70,8 @@ function H(e) {
             );
     }, [m]);
     let v = Number.isFinite(n) && Number.isFinite(u) ? Math.max(0, u - n) : null,
-        x = s ? (null != v ? `-${(0, I.rB)(v)}` : O) : Number.isFinite(n) ? (0, I.rB)(n) : O,
-        g = Number.isFinite(u) ? (0, I.rB)(u) : O;
+        x = s ? (null != v ? `-${(0, j.rB)(v)}` : O) : Number.isFinite(n) ? (0, j.rB)(n) : O,
+        g = Number.isFinite(u) ? (0, j.rB)(u) : O;
     return (0, r.jsxs)(U.D, {
         className: i()(K.d$, K.jk),
         focusProps: { enabled: p, ringClassName: K.KE },
@@ -139,7 +139,7 @@ function V(e) {
                               children: [
                                   (0, r.jsx)(t, {
                                       size: S,
-                                      color: !0 !== u ? j.A.colors.WHITE : j.A.colors.TEXT_MUTED,
+                                      color: !0 !== u ? I.A.colors.WHITE : I.A.colors.TEXT_MUTED,
                                       className: i()(K.jk, { [K.x2]: a, [K.Wr]: !u }),
                                   }),
                                   o,
@@ -147,7 +147,7 @@ function V(e) {
                           })
                         : (0, r.jsx)(t, {
                               size: S,
-                              color: !0 !== u ? j.A.colors.WHITE : j.A.colors.TEXT_MUTED,
+                              color: !0 !== u ? I.A.colors.WHITE : I.A.colors.TEXT_MUTED,
                               className: i()(K.jk, { [K.x2]: a, [K.Wr]: !u }),
                           }),
             }),
@@ -158,7 +158,7 @@ var Y = n(636537),
     X = n(260612),
     z = n(953727);
 function W(e) {
-    let { size: t = "md", width: n, height: l, color: a = j.A.colors.WHITE, ...i } = e,
+    let { size: t = "md", width: n, height: l, color: a = I.A.colors.WHITE, ...i } = e,
         u = (0, X.J)(t);
     return (0, r.jsxs)("svg", {
         ...(0, z.A)(i),
@@ -205,14 +205,24 @@ function W(e) {
         ],
     });
 }
-var Z = n(710434),
-    q = n(634156),
-    J = n(652215),
-    ee = n(230972);
-let et = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
-    en = et[0],
-    er = et[et.length - 1];
-function el(e) {
+var Z = n(289873);
+function q(e) {
+    let { size: t = "md", width: n, height: l, className: a } = e,
+        i = (0, X.J)(t);
+    return (0, r.jsx)(Z.y, {
+        type: Z.t.PULSING_ELLIPSIS,
+        className: a,
+        style: { width: i?.width ?? n, height: i?.height ?? l },
+    });
+}
+var J = n(710434),
+    ee = n(634156),
+    et = n(652215),
+    en = n(230972);
+let er = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
+    el = er[0],
+    ea = er[er.length - 1];
+function ei(e) {
     let {
             playerState: t,
             animSpring: n,
@@ -225,217 +235,226 @@ function el(e) {
             hidePlaybackSpeedBtn: N = !1,
             size: A,
             downloadUrl: C,
-            downloadContentType: j,
-            extraButtons: I,
-            expandButton: D,
-            autoFocus: B = !1,
-            keyDownHandlerRef: F,
-            volume: U,
-            muted: _,
-            transcriptEnabled: O,
-            captionEnabled: X,
-            handlePlaybackBtnClick: z,
-            handleTranscriptBtnClick: et,
-            handleCaptionBtnClick: en,
-            handleFullScreenBtnClick: er,
-            handleSeekBackBtnClick: el,
-            handleSeekForwardBtnClick: ei,
-            autoHideVolumeSlider: eo = !1,
-            floatingVolumeSlider: es = !1,
-            hideVolumeSlider: ec = !1,
-            compactTimeDisplay: ed = !1,
-            handleControlBarPendingInteraction: em,
-            onVolumeChange: ef,
-            onMutedChange: ep,
-            onVolumeExpandedChange: eh,
+            downloadContentType: I,
+            onDownload: j,
+            extraButtons: D,
+            expandButton: B,
+            autoFocus: F = !1,
+            keyDownHandlerRef: U,
+            volume: _,
+            muted: O,
+            transcriptEnabled: X,
+            captionEnabled: z,
+            handlePlaybackBtnClick: Z,
+            handleTranscriptBtnClick: er,
+            handleCaptionBtnClick: el,
+            handleFullScreenBtnClick: ea,
+            handleSeekBackBtnClick: ei,
+            handleSeekForwardBtnClick: eo,
+            autoHideVolumeSlider: ec = !1,
+            floatingVolumeSlider: ed = !1,
+            hideVolumeSlider: em = !1,
+            compactTimeDisplay: ef = !1,
+            handleControlBarPendingInteraction: ep,
+            onVolumeChange: eh,
+            onMutedChange: ev,
+            onVolumeExpandedChange: ex,
         } = e,
-        ev = (0, s.bG)([T.Ay], () => T.Ay.useReducedMotion),
-        ex = (0, s.bG)([T.Ay], () => T.Ay.keyboardModeEnabled),
-        { isFullscreen: eg, videoRef: eE, activeLayer: eb, controlBarConfig: ey } = (0, k.X$)(),
-        eS = ey ?? M.X4[A],
-        [ew, eP] = l.useState(_ ? 0 : U),
-        [eN, eA] = l.useState(!1),
+        eg = (0, s.bG)([L.Ay], () => L.Ay.useReducedMotion),
+        eE = (0, s.bG)([L.Ay], () => L.Ay.keyboardModeEnabled),
+        { isFullscreen: eb, videoRef: ey, activeLayer: eS, controlBarConfig: ew } = (0, k.X$)(),
+        eP = ew ?? M.X4[A],
+        [eN, eA] = l.useState(O ? 0 : _),
         [eC, eR] = l.useState(!1),
-        [eT, eL] = l.useState(!1),
-        ek = l.useRef(null),
-        eM = l.useId(),
-        ej = l.useRef(void 0),
-        [eI, eD] = l.useState(es);
-    es !== eI && (eD(es), eA(!1), eL(!1), eR(!1));
-    let eB = es && !ec,
-        eF = eB && (eN || eT || eC),
-        [{ volumeAnimSpring: eU }, e_] = (0, d.z)(() => ({
+        [eL, eT] = l.useState(!1),
+        [ek, eM] = l.useState(!1),
+        eI = l.useRef(null),
+        ej = l.useId(),
+        eD = l.useRef(void 0),
+        [eB, eF] = l.useState(ed);
+    ed !== eB && (eF(ed), eR(!1), eM(!1), eT(!1));
+    let eU = ed && !em,
+        e_ = eU && (eC || ek || eL),
+        [{ volumeAnimSpring: e$ }, eK] = (0, d.z)(() => ({
             from: { volumeAnimSpring: 0 },
             config: { tension: 100, friction: 3, clamp: !0 },
         })),
-        e$ = l.useRef(null),
-        [eK, eO] = l.useState(1),
-        [eQ, eG] = l.useState(U),
-        [eH, eV] = l.useState(_);
-    (U !== eQ || _ !== eH) && (eG(U), eV(_), eP(_ ? 0 : U));
-    let eY = l.useCallback(
+        eO = l.useRef(null),
+        [eQ, eG] = l.useState(1),
+        [eH, eV] = l.useState(_),
+        [eY, eX] = l.useState(O);
+    (_ !== eH || O !== eY) && (eV(_), eX(O), eA(O ? 0 : _));
+    let ez = l.useCallback(
             (e) => {
-                (eO(e), null != eE.current && (eE.current.playbackRate = e));
+                (eG(e), null != ey.current && (ey.current.playbackRate = e));
             },
-            [eE],
+            [ey],
         ),
-        eX = l.useCallback(() => {
-            if (null == C) return;
-            let e = j?.split("/");
-            (L.default.track(J.HAw.MEDIA_DOWNLOAD_BUTTON_TAPPED, {
+        [eW, eZ] = l.useState(!1),
+        eq = l.useCallback(async () => {
+            if (null == C || eW) return;
+            let e = I?.split("/");
+            T.default.track(et.HAw.MEDIA_DOWNLOAD_BUTTON_TAPPED, {
                 attachment_type: e?.[0],
                 attachment_subtype: e?.[1],
-            }),
-                window.open(C, "_blank"));
-        }, [C, j]),
-        ez = l.useCallback(
+            });
+            let t = j?.();
+            if (null == t) return void window.open(C, "_blank");
+            eZ(!0);
+            try {
+                await t;
+            } finally {
+                eZ(!1);
+            }
+        }, [C, I, j, eW]),
+        eJ = l.useCallback(
             (e) => {
-                null != eE.current &&
-                    (e !== eE.current.volume && (eE.current.volume = e),
-                    (eE.current.muted = 0 === e),
-                    e !== ew && eP(e));
+                null != ey.current &&
+                    (e !== ey.current.volume && (ey.current.volume = e),
+                    (ey.current.muted = 0 === e),
+                    e !== eN && eA(e));
             },
-            [eE, ew],
+            [ey, eN],
         );
-    function eW(e) {
-        (ez(e), ef(e), eC && (eR(!1), es || em(!1)), _ && e > 0 ? ep(!1) : _ || 0 !== e || ep(!0));
+    function e0(e) {
+        (eJ(e), eh(e), eL && (eT(!1), ed || ep(!1)), O && e > 0 ? ev(!1) : O || 0 !== e || ev(!0));
     }
-    let eZ = l.useCallback(() => {
-        if (null != eE.current)
-            if (0 === ew) {
-                let e = 0 === U ? 0.3 : U;
-                (ez(e), ep(!1), ef(e));
-            } else (ef(ew), ez(0), ep(!0));
-    }, [eE, ew, ez, U, ep, ef]);
-    function eq() {
-        (eA(!0), eh(!0));
+    let e1 = l.useCallback(() => {
+        if (null != ey.current)
+            if (0 === eN) {
+                let e = 0 === _ ? 0.3 : _;
+                (eJ(e), ev(!1), eh(e));
+            } else (eh(eN), eJ(0), ev(!0));
+    }, [ey, eN, eJ, _, ev, eh]);
+    function e2() {
+        (eR(!0), ex(!0));
     }
-    function eJ() {
-        (eA(!1), eh(!1));
+    function e6() {
+        (eR(!1), ex(!1));
     }
-    function e0() {
-        (window.clearTimeout(ej.current), eA(!0));
+    function e3() {
+        (window.clearTimeout(eD.current), eR(!0));
     }
-    function e1() {
-        (window.clearTimeout(ej.current), (ej.current = window.setTimeout(() => eA(!1), 150)));
+    function e7() {
+        (window.clearTimeout(eD.current), (eD.current = window.setTimeout(() => eR(!1), 150)));
     }
-    function e2(e) {
+    function e4(e) {
         if ("ArrowUp" !== e.key && "ArrowDown" !== e.key) return;
         (e.preventDefault(), e.stopPropagation());
-        let t = Math.round(100 * ew),
+        let t = Math.round(100 * eN),
             n = Math.min(1, Math.max(0, ("ArrowUp" === e.key ? Math.floor(t / 10) + 1 : Math.ceil(t / 10) - 1) / 10));
-        n !== ew && eW(n);
+        n !== eN && e0(n);
     }
-    l.useEffect(() => () => window.clearTimeout(ej.current), []);
-    let e6 = (0, R.A)(eh);
+    l.useEffect(() => () => window.clearTimeout(eD.current), []);
+    let e5 = (0, R.A)(ex);
     l.useEffect(() => {
-        if (eF)
+        if (e_)
             return (
-                em(!0),
-                e6(!0),
+                ep(!0),
+                e5(!0),
                 () => {
-                    (em(!1), e6(!1));
+                    (ep(!1), e5(!1));
                 }
             );
-    }, [eF, em, e6]);
-    let e3 = l.useCallback(
+    }, [e_, ep, e5]);
+    let e8 = l.useCallback(
         (e) => {
             if (!(e.metaKey || ((0, o.vq)(e.target) && (0, o.Cw)(e.target))))
                 switch (e.key) {
                     case c.TJ.PLAYBACK:
-                        (e.stopPropagation(), z());
+                        (e.stopPropagation(), Z());
                         break;
                     case c.TJ.SPACE:
-                        (e.stopPropagation(), ex || (e.preventDefault(), z()));
+                        (e.stopPropagation(), eE || (e.preventDefault(), Z()));
                         break;
                     case c.TJ.SEEK_BACK:
                     case c.TJ.SEEK_BACK_ALT:
-                        (e.stopPropagation(), el());
+                        (e.stopPropagation(), ei());
                         break;
                     case c.TJ.SEEK_FORWARD:
                     case c.TJ.SEEK_FORWARD_ALT:
-                        (e.stopPropagation(), ei());
+                        (e.stopPropagation(), eo());
                         break;
                     case c.TJ.CAPTION:
-                        (e.stopPropagation(), y || en());
+                        (e.stopPropagation(), y || el());
                         break;
                     case c.TJ.FULLSCREEN:
-                        (e.stopPropagation(), P || er());
+                        (e.stopPropagation(), P || ea());
                         break;
                     case c.TJ.MUTE:
-                        (e.stopPropagation(), eZ());
+                        (e.stopPropagation(), e1());
                 }
         },
-        [en, er, z, el, ei, eZ, y, P, ex],
+        [el, ea, Z, ei, eo, e1, y, P, eE],
     );
     (l.useEffect(() => {
-        B && null != e$.current && e$.current.focus();
-    }, [B]),
+        F && null != eO.current && eO.current.focus();
+    }, [F]),
         l.useEffect(
             () => (
-                null != F && (F.current = e3),
+                null != U && (U.current = e8),
                 () => {
-                    null != F && (F.current = null);
+                    null != U && (U.current = null);
                 }
             ),
-            [e3, F],
+            [e8, U],
         ),
         l.useEffect(
             () => (
-                e_({ volumeAnimSpring: !eo || eC || eN ? 1 : 0, immediate: ev }),
+                eK({ volumeAnimSpring: !ec || eL || eC ? 1 : 0, immediate: eg }),
                 () => {
-                    eU.stop();
+                    e$.stop();
                 }
             ),
-            [eo, eC, eN, e_, ev, eU],
+            [ec, eL, eC, eK, eg, e$],
         ));
-    let e7 = $.intl.string(0 === ew ? $.t.YqAjXy : $.t.w4m945),
-        { icon: e4, label: e5 } = Q[t],
-        e8 = $.intl.string(e5),
-        e9 = (0, r.jsx)(V, {
+    let e9 = $.intl.string(0 === eN ? $.t.YqAjXy : $.t.w4m945),
+        { icon: te, label: tt } = Q[t],
+        tn = $.intl.string(tt),
+        tr = (0, r.jsx)(V, {
             iconComponent: W,
             visible: a,
-            onClick: eZ,
-            ariaLabel: e7,
-            tooltipLabel: e7,
-            hideTooltip: eF,
-            className: !ec && (eF || eN || eC) ? K.jN : void 0,
+            onClick: e1,
+            ariaLabel: e9,
+            tooltipLabel: e9,
+            hideTooltip: e_,
+            className: !em && (e_ || eC || eL) ? K.jN : void 0,
             shortcut: c.TJ.MUTE,
             buttonSize: G[A],
             clickableProps: {
                 style: {
-                    "--custom-volume-wave-1": Math.min(1, Math.max(0, 3 * ew)),
-                    "--custom-volume-wave-2": Math.min(1, Math.max(0, 3 * ew - 1)),
-                    "--custom-volume-wave-3": Math.min(1, Math.max(0, 3 * ew - 2)),
-                    "--custom-volume-muted": +(0 === ew),
+                    "--custom-volume-wave-1": Math.min(1, Math.max(0, 3 * eN)),
+                    "--custom-volume-wave-2": Math.min(1, Math.max(0, 3 * eN - 1)),
+                    "--custom-volume-wave-3": Math.min(1, Math.max(0, 3 * eN - 2)),
+                    "--custom-volume-muted": +(0 === eN),
                 },
-                ...(eB
+                ...(eU
                     ? {
-                          "aria-expanded": eF,
-                          "aria-controls": eF ? eM : void 0,
+                          "aria-expanded": e_,
+                          "aria-controls": e_ ? ej : void 0,
                           "aria-keyshortcuts": `${c.TJ.MUTE} ArrowUp ArrowDown`,
                       }
                     : void 0),
             },
             "data-testid": "discord-web-video-player-volume-btn",
         }),
-        te = (0, r.jsx)(m.G, {
+        tl = (0, r.jsx)(m.G, {
             mini: !0,
             className: K.nA,
             barClassName: K.i1,
             grabberClassName: K.VA,
-            value: ew,
+            value: eN,
             keyboardStep: 0.1,
             minValue: 0,
             maxValue: 1,
-            onValueChange: eW,
+            onValueChange: e0,
             asValueChanges: function (e) {
-                (ez(e), !eC && (eR(!0), es || em(!0)));
+                (eJ(e), !eL && (eT(!0), ed || ep(!0)));
             },
             fillStyles: { background: "var(--custom-dvp-slider-fill)" },
             orientation: "horizontal",
-            "aria-label": $.intl.string(ee.default.XiLvuG),
-            getAriaValueText: (e) => $.intl.formatToPlainString(ee.default["5L6uDs"], { percent: Math.round(100 * e) }),
+            "aria-label": $.intl.string(en.default.XiLvuG),
+            getAriaValueText: (e) => $.intl.formatToPlainString(en.default["5L6uDs"], { percent: Math.round(100 * e) }),
         });
     return (0, r.jsxs)(u.animated.div, {
         className: K.uN,
@@ -445,13 +464,13 @@ function el(e) {
                 className: K.X3,
                 children: [
                     (0, r.jsx)(V, {
-                        iconComponent: e4,
+                        iconComponent: te,
                         visible: a,
-                        ariaLabel: e8,
-                        tooltipLabel: e8,
+                        ariaLabel: tn,
+                        tooltipLabel: tn,
                         shortcut: c.TJ.PLAYBACK,
-                        onClick: z,
-                        ref: e$,
+                        onClick: Z,
+                        ref: eO,
                         buttonSize: G[A],
                         "data-testid": "discord-web-video-player-play-pause-btn",
                     }),
@@ -459,24 +478,24 @@ function el(e) {
                         (0, r.jsxs)(r.Fragment, {
                             children: [
                                 (0, r.jsx)(V, {
-                                    iconComponent: Z.q,
+                                    iconComponent: J.q,
                                     visible: a,
-                                    onClick: el,
-                                    ariaLabel: $.intl.string(ee.default["dRVF+Z"]),
-                                    tooltipLabel: $.intl.string(ee.default["dRVF+Z"]),
+                                    onClick: ei,
+                                    ariaLabel: $.intl.string(en.default["dRVF+Z"]),
+                                    tooltipLabel: $.intl.string(en.default["dRVF+Z"]),
                                     shortcut: c.TJ.SEEK_BACK,
                                     buttonSize: G[A],
                                     "data-testid": "discord-web-video-player-seek-backward-btn",
                                 }),
                                 (0, r.jsx)(V, {
-                                    iconComponent: q.i,
+                                    iconComponent: ee.i,
                                     visible: a,
-                                    onClick: ei,
+                                    onClick: eo,
                                     disabled: !b,
-                                    ariaLabel: b ? $.intl.string(ee.default.yV2FLL) : $.intl.string(ee.default.YWbiPw),
+                                    ariaLabel: b ? $.intl.string(en.default.yV2FLL) : $.intl.string(en.default.YWbiPw),
                                     tooltipLabel: b
-                                        ? $.intl.string(ee.default.yV2FLL)
-                                        : $.intl.string(ee.default.YWbiPw),
+                                        ? $.intl.string(en.default.yV2FLL)
+                                        : $.intl.string(en.default.YWbiPw),
                                     tooltipDelayMs: 1500 * !!b,
                                     shortcut: c.TJ.SEEK_FORWARD,
                                     buttonSize: G[A],
@@ -489,79 +508,79 @@ function el(e) {
             (0, r.jsxs)("div", {
                 className: i()(K.X3, K.L1),
                 children: [
-                    ec
+                    em
                         ? (0, r.jsx)("div", {
                               className: K.RD,
                               "data-testid": "discord-web-video-player-volume-control",
-                              children: e9,
+                              children: tr,
                           })
-                        : es
+                        : ed
                           ? (0, r.jsx)(f.Y, {
-                                targetElementRef: ek,
-                                shouldShow: eF,
+                                targetElementRef: eI,
+                                shouldShow: e_,
                                 scrollBehavior: "close",
                                 onRequestClose: () => {
-                                    (window.clearTimeout(ej.current), eA(!1), eL(!1), eR(!1));
+                                    (window.clearTimeout(eD.current), eR(!1), eM(!1), eT(!1));
                                 },
-                                layerContext: eb,
+                                layerContext: eS,
                                 position: "top",
                                 align: "center",
                                 renderPopout: () =>
                                     (0, r.jsx)("div", {
-                                        id: eM,
+                                        id: ej,
                                         className: i()(Y.i.blurple, K.p8, K.Gl),
-                                        onMouseEnter: e0,
-                                        onMouseLeave: e1,
+                                        onMouseEnter: e3,
+                                        onMouseLeave: e7,
                                         "data-testid": "discord-web-video-player-volume-popout",
                                         children: (0, r.jsx)("div", {
                                             "data-testid": "discord-web-video-player-volume-slider",
-                                            children: te,
+                                            children: tl,
                                         }),
                                     }),
                                 children: () =>
                                     (0, r.jsx)("div", {
-                                        ref: ek,
-                                        onMouseEnter: e0,
-                                        onMouseLeave: e1,
-                                        onFocus: () => eL(T.Ay.keyboardModeEnabled),
-                                        onBlur: () => eL(!1),
-                                        onKeyDown: e2,
+                                        ref: eI,
+                                        onMouseEnter: e3,
+                                        onMouseLeave: e7,
+                                        onFocus: () => eM(L.Ay.keyboardModeEnabled),
+                                        onBlur: () => eM(!1),
+                                        onKeyDown: e4,
                                         className: K.RD,
                                         "data-testid": "discord-web-video-player-volume-control",
-                                        children: e9,
+                                        children: tr,
                                     }),
                             })
                           : (0, r.jsxs)("div", {
-                                onMouseEnter: eq,
-                                onMouseLeave: eJ,
-                                onFocus: eq,
-                                onBlur: eJ,
+                                onMouseEnter: e2,
+                                onMouseLeave: e6,
+                                onFocus: e2,
+                                onBlur: e6,
                                 className: i()(K.RD, K.u3),
                                 "data-testid": "discord-web-video-player-volume-control",
                                 children: [
-                                    e9,
+                                    tr,
                                     (0, r.jsx)(u.animated.div, {
                                         className: K.MQ,
                                         "data-testid": "discord-web-video-player-volume-slider",
                                         style: {
-                                            opacity: (0, u.to)([eU], (e) => `${e}`),
+                                            opacity: (0, u.to)([e$], (e) => `${e}`),
                                             width: (0, u.to)(
-                                                [eU.to({ range: [0, 1], output: [0, eS.volumeSliderWidthPx] })],
+                                                [e$.to({ range: [0, 1], output: [0, eP.volumeSliderWidthPx] })],
                                                 (e) => `${e}px`,
                                             ),
                                         },
-                                        children: te,
+                                        children: tl,
                                     }),
                                 ],
                             }),
-                    (0, r.jsx)(H, { compact: ed }),
+                    (0, r.jsx)(H, { compact: ef }),
                 ],
             }),
             (0, r.jsxs)("div", {
                 className: i()(K.X3, K.ST),
                 children: [
-                    (0, r.jsx)(ea, {
-                        canCollapse: null != I && I.length > 0,
+                    (0, r.jsx)(eu, {
+                        canCollapse: null != D && D.length > 0,
                         buttons: (function (e) {
                             let {
                                     hideTranscriptBtn: t = !1,
@@ -572,86 +591,88 @@ function el(e) {
                                     handleTranscriptBtnClick: i,
                                     handleCaptionBtnClick: u,
                                     downloadUrl: o,
-                                    handleDownloadButtonClick: s,
-                                    extraButtons: d,
+                                    downloading: s,
+                                    handleDownloadButtonClick: d,
+                                    extraButtons: m,
                                 } = e,
-                                m = [];
+                                f = [];
                             return (
                                 t ||
-                                    m.push({
+                                    f.push({
                                         id: "transcript",
                                         iconComponent: v.PaperIcon,
-                                        label: $.intl.string(ee.default["6EjGUv"]),
+                                        label: $.intl.string(en.default["6EjGUv"]),
                                         onClick: i,
                                         active: r && a !== c.Q6.ENDED,
                                         disabled: a === c.Q6.ENDED,
                                         "data-testid": "discord-web-video-player-transcript-btn",
                                     }),
                                 n ||
-                                    m.push({
+                                    f.push({
                                         id: "caption",
                                         iconComponent: l ? x.ClosedCaptionsIcon : g.ClosedCaptionsOutlineIcon,
-                                        label: $.intl.string(ee.default["0DbPcL"]),
+                                        label: $.intl.string(en.default["0DbPcL"]),
                                         onClick: u,
                                         active: l,
                                         shortcut: c.TJ.CAPTION,
                                         "data-testid": "discord-web-video-player-captions-btn",
                                     }),
                                 null != o &&
-                                    m.push({
+                                    f.push({
                                         id: "download",
-                                        iconComponent: E.DownloadIcon,
+                                        iconComponent: s ? q : E.DownloadIcon,
                                         label: $.intl.string($.t["1WjMbC"]),
-                                        onClick: s,
+                                        onClick: d,
                                         "data-testid": "discord-web-video-player-download-btn",
                                     }),
-                                null != d && m.push(...d),
-                                m
+                                null != m && f.push(...m),
+                                f
                             );
                         })({
                             hideTranscriptBtn: S,
                             hideCaptionBtn: y,
-                            transcriptEnabled: O,
-                            captionEnabled: X,
+                            transcriptEnabled: X,
+                            captionEnabled: z,
                             playerState: t,
-                            handleTranscriptBtnClick: et,
-                            handleCaptionBtnClick: en,
+                            handleTranscriptBtnClick: er,
+                            handleCaptionBtnClick: el,
                             downloadUrl: C,
-                            handleDownloadButtonClick: eX,
-                            extraButtons: I,
+                            downloading: eW,
+                            handleDownloadButtonClick: eq,
+                            extraButtons: D,
                         }),
                         visible: a,
                         size: A,
                     }),
-                    !(!0 === N || ("inline" === N && !eg)) &&
-                        (0, r.jsx)(eu, {
-                            playbackRate: eK,
-                            onPlaybackRateChange: eY,
+                    !(!0 === N || ("inline" === N && !eb)) &&
+                        (0, r.jsx)(es, {
+                            playbackRate: eQ,
+                            onPlaybackRateChange: ez,
                             visible: a,
                             size: A,
-                            handleControlBarPendingInteraction: em,
+                            handleControlBarPendingInteraction: ep,
                         }),
-                    null != D &&
-                        !eg &&
+                    null != B &&
+                        !eb &&
                         (0, r.jsx)(V, {
-                            iconComponent: D.iconComponent,
+                            iconComponent: B.iconComponent,
                             visible: a,
-                            onClick: D.onClick,
-                            disabled: D.disabled,
-                            ariaLabel: D.label,
-                            tooltipLabel: D.label,
-                            tooltipDelayMs: D.tooltipDelayMs,
-                            shortcut: D.shortcut,
+                            onClick: B.onClick,
+                            disabled: B.disabled,
+                            ariaLabel: B.label,
+                            tooltipLabel: B.label,
+                            tooltipDelayMs: B.tooltipDelayMs,
+                            shortcut: B.shortcut,
                             buttonSize: G[A],
-                            "data-testid": D["data-testid"],
+                            "data-testid": B["data-testid"],
                         }),
                     !P &&
                         (0, r.jsx)(V, {
-                            iconComponent: eg ? p.FullscreenExitIcon : h.FullscreenEnterIcon,
+                            iconComponent: eb ? p.FullscreenExitIcon : h.FullscreenEnterIcon,
                             visible: a,
-                            onClick: er,
-                            ariaLabel: $.intl.string(ee.default.z9Cnzv),
-                            tooltipLabel: $.intl.string(ee.default.z9Cnzv),
+                            onClick: ea,
+                            ariaLabel: $.intl.string(en.default.z9Cnzv),
+                            tooltipLabel: $.intl.string(en.default.z9Cnzv),
                             shortcut: c.TJ.FULLSCREEN,
                             buttonSize: G[A],
                             "data-testid": "discord-web-video-player-fullscreen-btn",
@@ -661,12 +682,12 @@ function el(e) {
         ],
     });
 }
-function ea(e) {
+function eu(e) {
     let { buttons: t, canCollapse: n, visible: l, size: a } = e;
     return 0 === t.length
         ? null
         : (0, M.Kj)(t.length, n)
-          ? (0, r.jsx)(ei, { buttons: t, visible: l, size: a })
+          ? (0, r.jsx)(eo, { buttons: t, visible: l, size: a })
           : (0, r.jsx)(r.Fragment, {
                 children: t.map((e) =>
                     (0, r.jsx)(
@@ -690,7 +711,7 @@ function ea(e) {
                 ),
             });
 }
-function ei(e) {
+function eo(e) {
     let { buttons: t, visible: n, size: a } = e,
         i = l.useRef(null),
         u = $.intl.string($.t.PdRCRg),
@@ -750,10 +771,10 @@ function ei(e) {
             }),
     });
 }
-function eu(e) {
+function es(e) {
     let { playbackRate: t, onPlaybackRateChange: n, visible: a, size: i, handleControlBarPendingInteraction: u } = e,
         o = l.useRef(null),
-        s = $.intl.string(ee.default.ZwPhbB),
+        s = $.intl.string(en.default.ZwPhbB),
         { activeLayer: c } = (0, k.X$)();
     return (0, r.jsx)(f.Y, {
         targetElementRef: o,
@@ -765,7 +786,7 @@ function eu(e) {
         onRequestClose: () => {
             (u(!1), o.current?.focus({ preventScroll: !0 }));
         },
-        renderPopout: () => (0, r.jsx)(eo, { playbackRate: t, onPlaybackRateChange: n, label: s }),
+        renderPopout: () => (0, r.jsx)(ec, { playbackRate: t, onPlaybackRateChange: n, label: s }),
         children: (e) => {
             let n = 1 !== t;
             return (0, r.jsx)(V, {
@@ -793,7 +814,7 @@ function eu(e) {
         },
     });
 }
-function eo(e) {
+function ec(e) {
     let { playbackRate: t, onPlaybackRateChange: n, label: a } = e,
         u = l.useRef(null);
     return (
@@ -813,9 +834,9 @@ function eo(e) {
                 }),
                 (0, r.jsx)(C.A, {
                     value: t,
-                    minValue: en,
-                    maxValue: er,
-                    marks: et,
+                    minValue: el,
+                    maxValue: ea,
+                    marks: er,
                     snapToMarks: !0,
                     defaultMark: 1,
                     onChange: n,
