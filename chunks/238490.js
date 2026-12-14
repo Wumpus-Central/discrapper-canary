@@ -1,7 +1,7 @@
-var l = n(951178),
-    u = n(696645),
-    i = n(373677);
-let r =
+var r = n(951178),
+    l = n(696645),
+    u = n(373677);
+let i =
     221552 == n.j
         ? {
               frame: (e) => e.hasFrame,
@@ -11,21 +11,21 @@ let r =
           }
         : null;
 function a(e) {
-    let { installScope: t, previewReady: n, integrationInstalled: l, botPermissionsChanged: u } = e;
-    return !!n && null != l && (!!u || ("user" !== t && !l));
+    let { installScope: t, previewReady: n, integrationInstalled: r, botPermissionsChanged: l } = e;
+    return !!n && null != r && (!!l || ("user" !== t && !r));
 }
 n.d(
     t,
     {},
     {
         P5: function (e, t) {
-            let { legacy: n, widgetResolvable: u, botDmResolvable: r } = t;
+            let { legacy: n, widgetResolvable: l, botDmResolvable: i } = t;
             return null == e || 0 === e.length
                 ? n
                 : {
-                      hasFrame: (0, i.Hc)(e),
-                      hasProfileWidget: u && e.includes(l.q7.PROFILE_WIDGET),
-                      hasBotDm: r && (e.includes(l.q7.BOT) || e.includes(l.q7.APPLICATION_COMMANDS)),
+                      hasFrame: (0, u.Hc)(e),
+                      hasProfileWidget: l && e.includes(r.q7.PROFILE_WIDGET),
+                      hasBotDm: i && (e.includes(r.q7.BOT) || e.includes(r.q7.APPLICATION_COMMANDS)),
                   };
         },
         Qg: a,
@@ -33,16 +33,16 @@ n.d(
             return null != e && t.modes.includes(e) ? e : t.defaultMode;
         },
         Xm: function (e) {
-            let t = u.N.filter((t) => r[t](e));
+            let t = l.N.filter((t) => i[t](e));
             return {
                 modes: t,
                 defaultMode: t[0] ?? null,
                 showModeSwitch: t.length > 1,
                 profileState: (function (e) {
-                    let { installScope: t, ownerAuthorizationRevoked: n, testAppAuthorizationMissing: l } = e;
+                    let { installScope: t, ownerAuthorizationRevoked: n, testAppAuthorizationMissing: r } = e;
                     return "user" === t && !0 === n
                         ? "unavailable-authorization-revoked"
-                        : "guild" === t && !0 === l
+                        : "guild" === t && !0 === r
                           ? "unavailable-not-authorized"
                           : "available";
                 })(e),
@@ -50,6 +50,16 @@ n.d(
         },
         aN: function (e, t) {
             return "bot" === e && a({ ...t, botPermissionsChanged: !1 });
+        },
+        rO: function (e, t) {
+            return (
+                "bot" === e &&
+                t.previewReady &&
+                "user" !== t.installScope &&
+                t.usesPreviewApp &&
+                "live_current" === t.publishState &&
+                !t.hasFrame
+            );
         },
         yZ: function (e) {
             let t = e.widgetTop && e.widgetBottom,

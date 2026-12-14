@@ -199,19 +199,18 @@ n.d(
             },
             preview_ready(e, t) {
                 let { projectId: n } = t;
-                (0, i.OA)(n, e);
-                let r =
-                    null != e.integration_installed && null != e.bot_permissions_changed
-                        ? {
-                              integrationInstalled: e.integration_installed,
-                              botPermissionsChanged: e.bot_permissions_changed,
-                          }
-                        : void 0;
-                (null != r &&
-                    null != e.project &&
-                    null != e.has_activity &&
-                    (0, u.Ni)(n, { ...r, project: e.project, hasActivity: e.has_activity }),
-                    (0, p.tZ)(n, { isPreview: !0, install: r }).catch((e) => {
+                ((0, i.OA)(n, e),
+                    null != e.integration_installed &&
+                        null != e.bot_permissions_changed &&
+                        null != e.project &&
+                        null != e.has_activity &&
+                        (0, u.Ni)(n, {
+                            integrationInstalled: e.integration_installed,
+                            botPermissionsChanged: e.bot_permissions_changed,
+                            project: e.project,
+                            hasActivity: e.has_activity,
+                        }),
+                    (0, p.tZ)(n, { isPreview: !0 }).catch((e) => {
                         console.error("[conjure] post-preview-publish refresh failed", n, e);
                     }));
             },

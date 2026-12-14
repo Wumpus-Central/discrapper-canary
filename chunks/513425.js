@@ -286,17 +286,33 @@ let j = new U(r.h, {
         E.set(t, k([...l, ...r]));
     },
     CONJURE_CHAT_MESSAGE_APPEND: function (e) {
-        let { projectId: t, content: n, id: i, optimisticId: r, userId: a, timestamp: l, attachments: d } = e,
-            c = E.get(t) ?? [];
-        if (c.some((e) => e.id === i) || C.get(t)?.some((e) => e.id === i) === !0) return !1;
-        let u = (0, o.iW)("user", n, { ts: l, id: i, userId: a, attachments: d }),
-            _ = null == r ? -1 : c.findIndex((e) => e.id === r);
-        if (-1 !== _) {
-            ((u.render_id = c[_].render_id), E.set(t, [...c.slice(0, _), u, ...c.slice(_ + 1)]), P(t));
+        let { projectId: t, content: n, id: i, optimisticId: r, userId: a, timestamp: l, attachments: c } = e,
+            u = E.get(t) ?? [];
+        if (u.some((e) => e.id === i) || C.get(t)?.some((e) => e.id === i) === !0) {
+            let e = null == r ? -1 : u.findIndex((e) => e.id === r);
+            if (-1 === e) return !1;
+            let n = -1;
+            for (let t = e + 1; t < u.length; t++)
+                if (!(0, d.B5)(u[t])) {
+                    B(u[t]) && (n = t);
+                    break;
+                }
+            return (
+                E.set(
+                    t,
+                    u.filter((t, i) => i !== e && i !== n),
+                ),
+                void P(t)
+            );
+        }
+        let _ = (0, o.iW)("user", n, { ts: l, id: i, userId: a, attachments: c }),
+            A = null == r ? -1 : u.findIndex((e) => e.id === r);
+        if (-1 !== A) {
+            ((_.render_id = u[A].render_id), E.set(t, [...u.slice(0, A), _, ...u.slice(A + 1)]), P(t));
             return;
         }
-        let A = [...c, u];
-        (s(n) || b(t) || (A = F(A)).push((0, o.iW)("assistant", "")), E.set(t, A), P(t));
+        let f = [...u, _];
+        (s(n) || b(t) || (f = F(f)).push((0, o.iW)("assistant", "")), E.set(t, f), P(t));
     },
     CONJURE_CHAT_MESSAGE_DISPOSITION: function (e) {
         let { projectId: t, id: n, activeTurnId: i, disposition: r } = e,
