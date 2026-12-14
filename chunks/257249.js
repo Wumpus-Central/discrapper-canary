@@ -495,7 +495,7 @@ function v(e) {
                         id: t.id,
                         customId: t.custom_id,
                         required: t.required ?? !1,
-                        default: t.default ?? void 0,
+                        default: t.default,
                     };
                 case a.I5.SECTION_V2: {
                     let e = t.components.map(n).filter(A.Vq);
