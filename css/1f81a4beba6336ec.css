@@ -6,4 +6,18 @@ html:not(.app-focused) .pauseWhenUnfocused_MJp8Qt :not([data-conjure-entrance]) 
     transition: none !important
 }
 
-/*# sourceMappingURL=db1682fca0511f7a.css.map*/
+.full-motion .controlEnter_MJp8Qt {
+    animation: conjure-control-enter_MJp8Qt .18s ease-out both
+}
+
+@keyframes conjure-control-enter_MJp8Qt {
+    0% {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+/*# sourceMappingURL=1f81a4beba6336ec.css.map*/

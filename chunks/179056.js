@@ -54,7 +54,7 @@ function R() {
             [u, e],
         );
     return (0, n.jsx)("div", {
-        className: m()(L.MY, _.T),
+        className: m()(L.MY, _.TU),
         children: (0, n.jsxs)("main", {
             ref: j,
             className: L.iW,
@@ -148,12 +148,12 @@ function R() {
     });
 }
 var S = s(434279),
-    X = s(16619),
-    Y = s(313537),
-    q = s(168543),
-    z = s(425853),
-    J = s(227007),
-    U = s(398773),
+    U = s(16619),
+    X = s(313537),
+    Y = s(168543),
+    q = s(425853),
+    z = s(227007),
+    J = s(398773),
     V = s(751841),
     K = s(374523),
     Z = s(159308);
@@ -177,11 +177,11 @@ function es(e) {
     (0, j.wB)(l);
     let m = (null != i ? (0, S.wu)(i) : null) ?? s,
         f = (0, r.zy)().state,
-        p = (0, Y.fL)(i),
-        v = (0, q.A)(p, $),
+        p = (0, X.fL)(i),
+        v = (0, Y.A)(p, $),
         A = (0, o.r)(null == p ? l : null, f?.conjureEntryPoint);
     return (t.useEffect(() => {
-        (0, U.jQ)(l);
+        (0, J.jQ)(l);
     }, [l]),
     t.useEffect(() => {
         null != p && v && (0, d.bG)({ pathname: (0, V.Oj)(p, l), state: { ...f, conjureOpenTracked: A(l) } });
@@ -200,22 +200,22 @@ function es(e) {
               })
             : null == m
               ? (0, n.jsx)(ee, {})
-              : (0, n.jsx)(J.A.Provider, {
+              : (0, n.jsx)(z.A.Provider, {
                     value: l,
                     children: (0, n.jsx)(u.A, { project: i, projectsLoaded: x, onBack: el, guildId: m }),
                 })
-        : (0, n.jsx)(z.A, {});
+        : (0, n.jsx)(q.A, {});
 }
 function en(e) {
     let { projectId: l } = e,
-        s = (0, X.rX)($);
+        s = (0, U.rX)($);
     return (t.useEffect(() => {
         C.Ay.hasFetchedOwnedProjects() || (0, w.listMyProjects)();
     }, []),
     t.useEffect(() => {
-        null == l && (0, U.jQ)(null);
+        null == l && (0, J.jQ)(null);
     }, [l]),
-    t.useEffect(() => U.mE, []),
+    t.useEffect(() => J.mE, []),
     null == l)
         ? (0, n.jsx)("div", { className: Z.i, children: null == s ? (0, n.jsx)(ee, {}) : (0, n.jsx)(R, {}) })
         : (0, n.jsx)(es, { projectId: l, workspaceGuildId: s }, l);

@@ -767,7 +767,7 @@
 }
 
 .fallback_7ToJdL {
-    background: radial-gradient(ellipse 70% 60% at 22% 28%, var(--background-surface-high), transparent 70%), radial-gradient(ellipse 60% 55% at 78% 72%, var(--background-base-low), transparent 70%), var(--background-base-lower)
+    background: radial-gradient(ellipse 70% 60% at 22% 28%, var(--background-base-low), transparent 70%), radial-gradient(ellipse 60% 55% at 78% 72%, var(--background-base-lower), transparent 70%), var(--background-base-lower)
 }
 
-/*# sourceMappingURL=cd0ce82421ae4738.css.map*/
+/*# sourceMappingURL=24a5ed3e61ef50c6.css.map*/

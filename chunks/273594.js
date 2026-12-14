@@ -136,7 +136,7 @@ n.d(
                     onClose: n,
                     "aria-label": C.intl.string(v.default.sGsShB),
                     children: (0, i.jsxs)("div", {
-                        className: t()(N.lJ, E.T),
+                        className: t()(N.lJ, E.TU),
                         children: [
                             (0, i.jsxs)("header", {
                                 className: N.wx,

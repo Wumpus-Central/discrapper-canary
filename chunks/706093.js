@@ -41,20 +41,20 @@ function S(e) {
         o = r.length > 0 || a.length > 0,
         S = (0, g.A)(),
         H = n.useMemo(() => (0, M.H)().slice(0, 10), []),
-        { canCreate: O, busy: Q, promptBoxProps: T, importInput: W, addDroppedFiles: $, copyPrompt: z } = (0, _.A)(s),
-        B = n.useRef(null),
-        { ref: F, columns: J } = (0, Y.A)(),
-        K = n.useCallback(
+        { canCreate: O, busy: Q, promptBoxProps: T, importInput: U, addDroppedFiles: W, copyPrompt: $ } = (0, _.A)(s),
+        z = n.useRef(null),
+        { ref: B, columns: F } = (0, Y.A)(),
+        J = n.useCallback(
             (e) => {
-                (z(e, { preventScroll: !0 }),
-                    B.current?.scrollTo({ top: 0, behavior: v.Ay.useReducedMotion ? "auto" : "smooth" }));
+                ($(e, { preventScroll: !0 }),
+                    z.current?.scrollTo({ top: 0, behavior: v.Ay.useReducedMotion ? "auto" : "smooth" }));
             },
-            [z],
+            [$],
         );
     return (0, t.jsx)("div", {
-        className: u()(R.MY, P.T),
+        className: u()(R.MY, P.TU),
         children: (0, t.jsxs)("main", {
-            ref: F,
+            ref: B,
             className: R.iW,
             children: [
                 Q || !O
@@ -63,10 +63,10 @@ function S(e) {
                           title: L.intl.string(w.default.gy7byi),
                           description: L.intl.string(w.default["dkv/WO"]),
                           icons: q.ir,
-                          onDrop: $,
+                          onDrop: W,
                       }),
                 (0, t.jsx)(m.Ip, {
-                    ref: B,
+                    ref: z,
                     className: R.XG,
                     children: (0, t.jsxs)("div", {
                         className: R.Qs,
@@ -107,7 +107,7 @@ function S(e) {
                                                   className: R.DA,
                                                   children: [
                                                       (0, t.jsx)(k.A, { ...T, variant: "serverHome" }),
-                                                      W,
+                                                      U,
                                                       (0, t.jsx)(f.E, {
                                                           variant: "footnote/normal",
                                                           color: "text-muted",
@@ -151,7 +151,7 @@ function S(e) {
                                                       guildId: s,
                                                       participating: r,
                                                       shared: a,
-                                                      columns: J,
+                                                      columns: F,
                                                   },
                                                   s,
                                               )
@@ -170,8 +170,8 @@ function S(e) {
                                                 title: L.intl.string(w.default.sJEboV),
                                                 children: (0, t.jsx)(C.A, {
                                                     inspirations: H,
-                                                    onCopyPrompt: O ? K : void 0,
-                                                    columns: J,
+                                                    onCopyPrompt: O ? J : void 0,
+                                                    columns: F,
                                                 }),
                                             }),
                                         }),

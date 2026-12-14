@@ -12,11 +12,11 @@
 }
 
 .content_nqOk3N {
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
-    max-width: 400px;
+    gap: var(--space-6);
+    max-width: 340px;
     padding: var(--space-16);
     position: relative;
     text-align: center;
@@ -55,7 +55,7 @@
 .tip_nqOk3N {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-4);
     grid-area: 1/1;
     opacity: 0;
     visibility: hidden
@@ -67,17 +67,17 @@
 }
 
 .full-motion .tip_nqOk3N {
-    transform: translateY(14px)
+    transform: translateY(6px)
 }
 
 .full-motion .tip_nqOk3N[data-state=active] {
     transform: translateY(0);
-    transition: opacity .38s ease-out .22s, transform .56s cubic-bezier(.2, .8, .2, 1) .22s, visibility 0s
+    transition: opacity .42s ease-out .18s, transform .52s cubic-bezier(.2, .8, .2, 1) .18s, visibility 0s
 }
 
 .full-motion .tip_nqOk3N[data-state=leaving] {
-    transform: translateY(-14px);
-    transition: opacity .2s ease-out, transform .32s cubic-bezier(.4, 0, .6, 1), visibility 0s .32s
+    transform: translateY(-6px);
+    transition: opacity .24s ease-out, transform .32s cubic-bezier(.4, 0, .6, 1), visibility 0s .32s
 }
 
 @keyframes conjure-tips-enter_nqOk3N {
@@ -177,4 +177,4 @@
     min-width: 0
 }
 
-/*# sourceMappingURL=d963c7d216964ab8.css.map*/
+/*# sourceMappingURL=7b4f24a32128d506.css.map*/

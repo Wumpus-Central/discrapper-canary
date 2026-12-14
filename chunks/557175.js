@@ -154,7 +154,7 @@ function b(e, t, n) {
     let l, o, s, d;
     return (
         (l = i.useMemo(() => ({ guildId: t, platform: _, busy: n }), [t, _, n])),
-        (o = (0, r.Ay)(e, l)),
+        (o = (0, r.Ay)(e, l, !0)),
         (d = "up_to_date" === (s = o?.state ?? "hidden") || "auto_synced" === s),
         {
             publishOptions: l,
