@@ -1,4 +1,4 @@
-n.d(t, { A: () => b });
+n.d(t, { A: () => P });
 var l = n(858899),
     i = n(582128),
     r = n(738604),
@@ -11,11 +11,11 @@ var l = n(858899),
     p = n(771871),
     f = n(95477),
     v = n(834730),
-    g = n(192308);
-function m(e) {
+    m = n(192308);
+function g(e) {
     let { options: t, onDone: n, transitionState: l, onClose: r } = e,
-        [o, g] = i.useState(t.selected_destination_id),
-        [m, h] = i.useState(""),
+        [o, m] = i.useState(t.selected_destination_id),
+        [g, h] = i.useState(""),
         y = u.intl.string(a.default.lJrOGW),
         C = t.destinations.find((e) => {
             let { id: t } = e;
@@ -32,9 +32,9 @@ function m(e) {
             {
                 text: u.intl.string(a.default.zh1Izp),
                 variant: "primary",
-                disabled: A && "" === m.trim(),
+                disabled: A && "" === g.trim(),
                 onClick: () => {
-                    (n(A ? { destinationId: o, externalAppName: m.trim() } : { destinationId: o }), r());
+                    (n(A ? { destinationId: o, externalAppName: g.trim() } : { destinationId: o }), r());
                 },
             },
         ],
@@ -48,7 +48,7 @@ function m(e) {
                         return { name: n, value: t };
                     }),
                     value: o,
-                    onChange: g,
+                    onChange: m,
                 }),
                 A
                     ? (0, s.jsxs)(c.B, {
@@ -56,7 +56,7 @@ function m(e) {
                           children: [
                               (0, s.jsx)(f.k, {
                                   label: C?.app_name_label ?? u.intl.string(a.default.tufeL9),
-                                  value: m,
+                                  value: g,
                                   onChange: h,
                                   placeholder: C?.app_name_placeholder ?? "my-app",
                                   maxLength: 343,
@@ -129,14 +129,14 @@ function A(e) {
 let _ = {
     showPublishBlocked: o.A,
     showSafetyHold: function (e) {
-        ((0, h.$N)(e), (0, g.qf)((t) => (0, s.jsx)(A, { ...t, projectId: e })));
+        ((0, h.$N)(e), (0, m.qf)((t) => (0, s.jsx)(A, { ...t, projectId: e })));
     },
     promptPublishDestination: function (e) {
         return new Promise((t) => {
             let n = null;
-            (0, g.qf)(
+            (0, m.qf)(
                 (t) =>
-                    (0, s.jsx)(m, {
+                    (0, s.jsx)(g, {
                         ...t,
                         options: e,
                         onDone: (e) => {
@@ -150,7 +150,7 @@ let _ = {
     showError: (e) => (0, l.P0)({ text: e, variant: "critical" }),
     showConfirmation: (e) => (0, l.P0)({ text: e, variant: "success" }),
 };
-function b(e, t, n) {
+function P(e, t, n) {
     let l, o, s, d;
     return (
         (l = i.useMemo(() => ({ guildId: t, platform: _, busy: n }), [t, _, n])),
@@ -162,7 +162,6 @@ function b(e, t, n) {
             state: s,
             variant: d ? "secondary" : "primary",
             text: d ? u.intl.string(a.default.kAfbEN) : (o?.label ?? u.intl.string(a.default["120EFN"])),
-            indicator: "publishing" === s ? "publishing" : "action_needed" === s ? "unpublished" : null,
             hint: o?.failure ?? ("auto_synced" === s ? u.intl.string(a.default.W4LzCY) : null),
             pendingChanges: null != o && (o.isUpdate || o.status?.publishState === "not_live"),
         }
