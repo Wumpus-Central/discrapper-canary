@@ -1,4 +1,4 @@
-n.d(t, { default: () => e7 });
+n.d(t, { default: () => e9 });
 var l = n(477900),
     r = n(582128),
     i = n(613412),
@@ -925,13 +925,13 @@ var ew = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "695033",
-        r = "d92f7d900a1f8bb9dfd193e0c7241f572feb692b".substring(0, 7),
+        n = "695038",
+        r = "4804d81d5e3802be24d34464718b072fdda37388".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797285000944", !1) : null,
+        u = null != c ? (0, eQ.A)("1797285188076", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1098,11 +1098,11 @@ function e5() {
 }
 var e2 = n(402651),
     e4 = n(669067),
-    e6 = n(830543),
-    e3 = n(953056);
-let e8 = new Set([eD.X.PROFILE_PANEL, eD.X.SUBSCRIPTIONS_PANEL, eD.X.FAMILY_CENTER_PANEL, eD.X.POGGERMODE_PANEL]),
-    e9 = new Map([[eD.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
-function e7(e) {
+    e8 = n(830543),
+    e6 = n(953056);
+let e3 = new Set([eD.X.PROFILE_PANEL, eD.X.SUBSCRIPTIONS_PANEL, eD.X.FAMILY_CENTER_PANEL, eD.X.POGGERMODE_PANEL]),
+    e7 = new Map([[eD.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
+function e9(e) {
     let { target: t, ...n } = e,
         s = eM.A.useField("query"),
         a = r.useCallback(() => {
@@ -1111,7 +1111,7 @@ function e7(e) {
         [g, m] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == eR.default.getCurrentUser() && (m(!0), (0, e6.default)());
+            null == eR.default.getCurrentUser() && (m(!0), (0, e8.default)());
         }
         return (
             ew.default.addChangeListener(e),
@@ -1128,8 +1128,8 @@ function e7(e) {
               emptyState: tt,
               sidebarFooter: e5,
               onViewChange: function (e) {
-                  e8.has(e) || (0, e4._)(e);
-                  let t = e9.get(e);
+                  e3.has(e) || (0, e4._)(e);
+                  let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
@@ -1167,14 +1167,14 @@ function te() {
             [],
         ),
         (0, l.jsx)("div", {
-            className: e3.P,
+            className: e6.P,
             children: (0, l.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, l.jsxs)("div", {
-        className: e3.t,
+        className: e6.t,
         children: [
             (0, l.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, l.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),

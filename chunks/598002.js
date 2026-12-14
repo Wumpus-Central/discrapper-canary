@@ -1360,7 +1360,7 @@ function nc(e) {
         { title: s, description: a } =
             ((t = "teen" === (0, ns.A)()),
             {
-                title: el.intl.string(en.default.BQFHXW),
+                title: el.intl.string(en.default["0XMcJf"]),
                 description: el.intl.string(t ? en.default["m/it2X"] : en.default["6mjjuF"]),
             }),
         { handleTabChange: d } = O(),
@@ -1421,7 +1421,7 @@ function nm() {
         message: n,
         actionText: i,
     } = {
-        title: el.intl.string(en.default.eLbAHJ),
+        title: el.intl.string(e ? en.default.asr1ST : en.default.bFUXIH),
         message: e
             ? el.intl.format(en.default.aN87O7, { handleOnConfirmAgeHook: nu })
             : el.intl.string(en.default.Gf6Bxb),
