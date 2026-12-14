@@ -1,72 +1,76 @@
 (n(321073), n(323874), n(14289), n(35956));
 var i = n(807880);
-function r(e, t) {
+let r = new Set(["script", "link", "css", "fetch", "xmlhttprequest", "font", "other"]),
+    a = [".js", ".mjs", ".wasm"],
+    s = [".woff2", ".woff", ".ttf", ".otf"],
+    l = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".svg", ".ico"];
+function o(e, t) {
     let { deliveryType: n } = e,
         r = (0, i.O)({ transferSize: e.transferSize, responseStart: e.responseStart, deliveryType: n }),
         a = (function (e) {
             if (!Array.isArray(e)) return null;
             let t = [];
             for (let n of e.slice(0, 100)) {
-                if (!u(n)) continue;
+                if (!f(n)) continue;
                 let { name: e, duration: i, description: r } = n;
                 "string" == typeof e &&
                     "number" == typeof i &&
                     "string" == typeof r &&
-                    t.push({ name: _(e), duration: E(i), description: _(r) });
+                    t.push({ name: h(e), duration: I(i), description: h(r) });
             }
             return t;
         })(e.serverTiming);
     return (
         r && null != a && (a = []),
         {
-            url: l(e.name, t),
-            initiatorType: c(e.initiatorType),
-            nextHopProtocol: c(e.nextHopProtocol),
-            startTime: E(e.startTime),
-            duration: E(e.duration),
-            fetchStart: E(e.fetchStart),
-            domainLookupStart: o(e.domainLookupStart),
-            domainLookupEnd: o(e.domainLookupEnd),
-            connectStart: o(e.connectStart),
-            secureConnectionStart: o(e.secureConnectionStart),
-            connectEnd: o(e.connectEnd),
-            requestStart: E(e.requestStart),
-            responseStart: E(e.responseStart),
-            responseEnd: E(e.responseEnd),
-            transferSize: E(e.transferSize),
+            url: u(e.name, t),
+            initiatorType: A(e.initiatorType),
+            nextHopProtocol: A(e.nextHopProtocol),
+            startTime: I(e.startTime),
+            duration: I(e.duration),
+            fetchStart: I(e.fetchStart),
+            domainLookupStart: _(e.domainLookupStart),
+            domainLookupEnd: _(e.domainLookupEnd),
+            connectStart: _(e.connectStart),
+            secureConnectionStart: _(e.secureConnectionStart),
+            connectEnd: _(e.connectEnd),
+            requestStart: I(e.requestStart),
+            responseStart: I(e.responseStart),
+            responseEnd: I(e.responseEnd),
+            transferSize: I(e.transferSize),
             fromBrowserCache: r,
-            encodedBodySize: o(e.encodedBodySize),
-            decodedBodySize: o(e.decodedBodySize),
-            responseStatus: o(e.responseStatus),
+            encodedBodySize: _(e.encodedBodySize),
+            decodedBodySize: _(e.decodedBodySize),
+            responseStatus: _(e.responseStatus),
             serverTiming: a,
         }
     );
 }
-function a(e) {
-    return { name: _(e.name), startTime: E(e.startTime) };
-}
-function s(e) {
-    return { startTime: E(e.startTime), size: E(e.size) };
-}
-function l(e, t) {
-    return null != t && e.startsWith(`${t}/`) ? _(e.slice(t.length)) : _(e);
-}
-function o(e) {
-    return "number" != typeof e ? null : E(e);
-}
-function d(e, t) {
-    return "string" != typeof e ? null : l(e, t);
+function d(e) {
+    return { name: h(e.name), startTime: I(e.startTime) };
 }
 function c(e) {
-    return "string" != typeof e ? null : _(e);
+    return { startTime: I(e.startTime), size: I(e.size) };
 }
-function u(e) {
-    return "object" == typeof e && null != e;
+function u(e, t) {
+    return null != t && e.startsWith(`${t}/`) ? h(e.slice(t.length)) : h(e);
 }
 function _(e) {
+    return "number" != typeof e ? null : I(e);
+}
+function E(e, t) {
+    return "string" != typeof e ? null : u(e, t);
+}
+function A(e) {
+    return "string" != typeof e ? null : h(e);
+}
+function f(e) {
+    return "object" == typeof e && null != e;
+}
+function h(e) {
     return e.slice(0, 120);
 }
-function E(e) {
+function I(e) {
     return Math.round(10 * e) / 10;
 }
 n.d(
@@ -75,64 +79,90 @@ n.d(
     {
         PO: function (e) {
             let t = e.navigation?.loadEventEnd;
-            return null == t || t <= 0 ? null : E(e.offsetMs + t);
+            return null == t || t <= 0 ? null : I(e.offsetMs + t);
         },
         YK: function (e) {
             let t = e.navigation?.responseEnd;
-            return null == t || t <= 0 ? null : E(e.offsetMs + t);
+            return null == t || t <= 0 ? null : I(e.offsetMs + t);
         },
         gw: function (e) {
             let t = e.paints.find((e) => "first-contentful-paint" === e.name);
-            return null == t ? null : E(e.offsetMs + t.startTime);
+            return null == t ? null : I(e.offsetMs + t.startTime);
         },
-        wz: function (e, t) {
-            var n;
-            let i = E(e.timeOrigin - performance.timeOrigin - t),
-                l = e.navigation[0],
-                _ = null,
-                A = null;
-            null != l &&
-                ((_ = (function (e) {
+        wz: function (e, t, n) {
+            var i;
+            let u = e.timeOrigin - performance.timeOrigin,
+                h = I(u - t),
+                p = e.navigation[0],
+                m = null,
+                g = null;
+            null != p &&
+                ((m = (function (e) {
                     try {
                         return new URL(e).origin;
                     } catch {
                         return null;
                     }
-                })(l.name)),
-                (A = {
-                    ...r((n = l), _),
-                    type: c(n.type),
-                    domInteractive: o(n.domInteractive),
-                    domContentLoadedEventStart: o(n.domContentLoadedEventStart),
-                    domContentLoadedEventEnd: o(n.domContentLoadedEventEnd),
-                    loadEventStart: o(n.loadEventStart),
-                    loadEventEnd: o(n.loadEventEnd),
+                })(p.name)),
+                (g = {
+                    ...o((i = p), m),
+                    type: A(i.type),
+                    domInteractive: _(i.domInteractive),
+                    domContentLoadedEventStart: _(i.domContentLoadedEventStart),
+                    domContentLoadedEventEnd: _(i.domContentLoadedEventEnd),
+                    loadEventStart: _(i.loadEventStart),
+                    loadEventEnd: _(i.loadEventEnd),
                 }));
-            let f = e.resources.slice(0, 60),
-                h = f.map((e) => r(e, _)),
-                I = e.resources.length - f.length,
-                p = e.droppedResources + I,
-                m = e.paints.slice(0, 2).map(a),
-                g = e.marks.slice(0, 50).map(a),
-                T = null;
-            null != e.largestContentfulPaints && (T = e.largestContentfulPaints.slice(-10).map(s));
-            let S = null;
+            let T = e.paints.slice(0, 2),
+                S = T.map(d),
+                N = e.marks.slice(0, 50),
+                C = N.map(d),
+                O = [],
+                R = null;
+            null != e.largestContentfulPaints && (R = (O = e.largestContentfulPaints.slice(-10)).map(c));
+            let y = 1 / 0,
+                L = g?.loadEventEnd;
+            null != n && null != L && L > 0 && (y = Math.max(n - u, L, ...[...T, ...N, ...O].map((e) => e.startTime)));
+            let b = new Map(),
+                D = 0,
+                v = [];
+            for (let t of e.resources) {
+                let e = (function (e) {
+                    let t = e.name.toLowerCase();
+                    return a.some((e) => t.endsWith(e))
+                        ? "script"
+                        : s.some((e) => t.endsWith(e))
+                          ? "font"
+                          : l.some((e) => t.endsWith(e))
+                            ? "img"
+                            : (A(e.initiatorType) ?? "other");
+                })(t);
+                r.has(e)
+                    ? t.startTime > y
+                        ? D++
+                        : v.push(t)
+                    : (b.has(e) || b.size < 20) && b.set(e, (b.get(e) ?? 0) + 1);
+            }
+            let P = v.slice(0, 60),
+                M = P.map((e) => o(e, m)),
+                U = e.droppedResources + e.resources.length - P.length,
+                w = null;
             return (
                 null != e.longAnimationFrames &&
-                    (S = e.longAnimationFrames.slice(0, 30).map((e) => {
+                    (w = e.longAnimationFrames.slice(0, 30).map((e) => {
                         var t, n;
                         return (
                             (t = e),
-                            (n = _),
+                            (n = m),
                             {
-                                startTime: E(t.startTime),
-                                duration: E(t.duration),
-                                blockingDuration: o(t.blockingDuration),
+                                startTime: I(t.startTime),
+                                duration: I(t.duration),
+                                blockingDuration: _(t.blockingDuration),
                                 scripts: (function (e, t) {
                                     let n = [];
                                     if (!Array.isArray(e)) return n;
                                     for (let i of e.slice(0, 5)) {
-                                        if (!u(i)) continue;
+                                        if (!f(i)) continue;
                                         let {
                                             startTime: e,
                                             duration: r,
@@ -144,12 +174,12 @@ n.d(
                                         "number" == typeof e &&
                                             "number" == typeof r &&
                                             n.push({
-                                                startTime: E(e),
-                                                duration: E(r),
-                                                invokerType: c(a),
-                                                invoker: d(s, t),
-                                                sourceURL: d(l, t),
-                                                sourceFunctionName: c(o),
+                                                startTime: I(e),
+                                                duration: I(r),
+                                                invokerType: A(a),
+                                                invoker: E(s, t),
+                                                sourceURL: E(l, t),
+                                                sourceFunctionName: A(o),
                                             });
                                     }
                                     return n;
@@ -158,14 +188,17 @@ n.d(
                         );
                     })),
                 {
-                    offsetMs: i,
-                    navigation: A,
-                    resources: h,
-                    droppedResources: p,
-                    paints: m,
-                    marks: g,
-                    largestContentfulPaints: T,
-                    longAnimationFrames: S,
+                    offsetMs: h,
+                    navigation: g,
+                    resources: M,
+                    droppedResources: U,
+                    droppedAfterCutoff: D,
+                    droppedByType: Object.fromEntries(b),
+                    skippedRequests: e.skippedRequests,
+                    paints: S,
+                    marks: C,
+                    largestContentfulPaints: R,
+                    longAnimationFrames: w,
                 }
             );
         },

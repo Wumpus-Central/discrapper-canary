@@ -1,4 +1,4 @@
-n.d(t, { A: () => J, r: () => H });
+n.d(t, { A: () => Z, r: () => j });
 var i = n(535558),
     r = n(439372),
     a = n(91242),
@@ -155,7 +155,10 @@ let D = function (e) {
     U = { name: "string", startTime: "number" },
     w = { startTime: "number", size: "number" },
     G = { startTime: "number", duration: "number" };
-function x(e, t) {
+function x(e) {
+    return "number" == typeof e ? e : 0;
+}
+function k(e, t) {
     let n = [];
     if (!Array.isArray(e)) return n;
     for (let i of e)
@@ -166,43 +169,43 @@ function x(e, t) {
         })(i, t) && n.push(i);
     return n;
 }
-function k(e, t) {
-    return Array.isArray(e) ? x(e, t) : null;
+function F(e, t) {
+    return Array.isArray(e) ? k(e, t) : null;
 }
-let F = { muted: !1 },
-    B = new Map(),
-    V = 0;
-function H(e, t) {
-    let n = B.get(e);
+let B = { muted: !1 },
+    V = new Map(),
+    H = 0;
+function j(e, t) {
+    let n = V.get(e);
     if (null == n || !n.connected) return Promise.resolve(null);
-    let r = String(V);
+    let r = String(H);
     return (
-        V++,
+        H++,
         new Promise((e) => {
             (n.launchTimingsRequests.set(r, e),
                 n.host.dispatch({ type: i.Ii.LAUNCH_TIMINGS_REQUEST, nonce: r, markPrefixes: t }));
         })
     );
 }
-function j(e) {
+function W(e) {
     let t = a.A.getFrameByIframeId(e);
     if (null != t) return { muted: t.data.muted };
-    let n = B.get(e);
-    return null != n ? n.parentState : F;
+    let n = V.get(e);
+    return null != n ? n.parentState : B;
 }
-function W(e) {
-    ((e.parentState = j(e.iframeId)), e.host.dispatch({ type: i.Ii.STATE_UPDATED, state: e.parentState }));
+function Y(e) {
+    ((e.parentState = W(e.iframeId)), e.host.dispatch({ type: i.Ii.STATE_UPDATED, state: e.parentState }));
 }
-function Y() {
+function K() {
     return { type: i.Ii.KEYBINDS_UPDATED, keybinds: [...y().values()] };
 }
-function K(e) {
+function $(e) {
     let t = [...e.launchTimingsRequests.values()];
     for (let n of (e.launchTimingsRequests.clear(), t)) n(null);
 }
-function $(e) {
+function z(e) {
     let { iframeId: t, pipe: n } = e,
-        r = B.get(t);
+        r = V.get(t);
     if (null == r) {
         let e;
         ((r = e =
@@ -227,13 +230,13 @@ function $(e) {
                 })({
                     onConnect: () => {
                         var t;
-                        (((t = e).connected = !0), K(t), W(t), t.host.dispatch(Y()), (0, l.lB)(t.iframeId));
+                        (((t = e).connected = !0), $(t), Y(t), t.host.dispatch(K()), (0, l.lB)(t.iframeId));
                     },
                     onMessage: (t) =>
                         (function (e, t) {
                             if (t.type === i._i.STATE_UPDATED) (0, l.WR)(e.iframeId, t.state);
                             else if (t.type === i._i.DISCONNECTED)
-                                ((e.connected = !1), K(e), P(e.iframeId), (0, l.QQ)(e.iframeId));
+                                ((e.connected = !1), $(e), P(e.iframeId), (0, l.QQ)(e.iframeId));
                             else if (t.type === i._i.KEYBIND_CAPTURED) v(e.iframeId, t.keybind);
                             else if (t.type === i._i.LAUNCH_TIMINGS_RESPONSE) {
                                 let n = e.launchTimingsRequests.get(t.nonce);
@@ -250,60 +253,58 @@ function $(e) {
                                                 }
                                                 if ("object" != typeof t || null == t) return null;
                                                 let n = t;
-                                                if ("number" != typeof n.timeOrigin) return null;
-                                                let i = 0;
-                                                return (
-                                                    "number" == typeof n.droppedResources && (i = n.droppedResources),
-                                                    {
-                                                        timeOrigin: n.timeOrigin,
-                                                        navigation: x(n.navigation, M),
-                                                        resources: x(n.resources, M),
-                                                        droppedResources: i,
-                                                        paints: x(n.paints, U),
-                                                        marks: x(n.marks, U),
-                                                        largestContentfulPaints: k(n.largestContentfulPaints, w),
-                                                        longAnimationFrames: k(n.longAnimationFrames, G),
-                                                    }
-                                                );
+                                                return "number" != typeof n.timeOrigin
+                                                    ? null
+                                                    : {
+                                                          timeOrigin: n.timeOrigin,
+                                                          navigation: k(n.navigation, M),
+                                                          resources: k(n.resources, M),
+                                                          droppedResources: x(n.droppedResources),
+                                                          skippedRequests: x(n.skippedRequests),
+                                                          paints: k(n.paints, U),
+                                                          marks: k(n.marks, U),
+                                                          largestContentfulPaints: F(n.largestContentfulPaints, w),
+                                                          longAnimationFrames: F(n.longAnimationFrames, G),
+                                                      };
                                             })(t.timingsJson),
                                         ));
                             }
                         })(e, t),
                 }),
-                parentState: j(t),
+                parentState: W(t),
                 connected: !1,
                 launchTimingsRequests: new Map(),
             }),
-            B.set(t, r));
+            V.set(t, r));
     }
     r.host.offer(n);
 }
-function z(e) {
+function X(e) {
     let { id: t } = e,
-        n = B.get(t);
-    null != n && (B.delete(t), n.host.close());
-}
-function X() {
-    let e = Y();
-    for (let t of B.values()) t.host.dispatch(e);
+        n = V.get(t);
+    null != n && (V.delete(t), n.host.close());
 }
 function q() {
-    for (let e of B.values()) W(e);
+    let e = K();
+    for (let t of V.values()) t.host.dispatch(e);
 }
-class Q extends r.A {
-    actions = { EMBEDDED_APP_SHIM_PIPE_OPEN: $ };
-    stores = new Map().set(a.A, q);
+function Q() {
+    for (let e of V.values()) Y(e);
+}
+class J extends r.A {
+    actions = { EMBEDDED_APP_SHIM_PIPE_OPEN: z };
+    stores = new Map().set(a.A, Q);
     _unsubscribeKeybinds = null;
     _initialize() {
-        (s._.subscribe(T.jej.IFRAME_UNMOUNT, z), (this._unsubscribeKeybinds = D(X)));
+        (s._.subscribe(T.jej.IFRAME_UNMOUNT, X), (this._unsubscribeKeybinds = D(q)));
     }
     _terminate() {
-        for (let e of (s._.unsubscribe(T.jej.IFRAME_UNMOUNT, z),
+        for (let e of (s._.unsubscribe(T.jej.IFRAME_UNMOUNT, X),
         this._unsubscribeKeybinds?.(),
         (this._unsubscribeKeybinds = null),
-        B.values()))
+        V.values()))
             e.host.close();
-        B.clear();
+        V.clear();
     }
 }
-let J = new Q();
+let Z = new J();

@@ -202,7 +202,9 @@ class L {
     recordFrameReportAnswer(e) {
         "waiting" === this.frameReportRequest &&
             ((this.frameReportRequest = "answered"),
-            null != e && ((this.frameReport = (0, m.wz)(e, this.startTime)), this.addStep(p.aY.FRAME_REPORT, p.xo.OK)),
+            null != e &&
+                ((this.frameReport = (0, m.wz)(e, this.startTime, this.readyAt)),
+                this.addStep(p.aY.FRAME_REPORT, p.xo.OK)),
             null != this.launchEndAt && this.finish({ type: p.Vj.SETTLED }));
     }
     releaseClaims() {
