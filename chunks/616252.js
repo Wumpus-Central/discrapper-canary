@@ -34,14 +34,21 @@ s.d(
                 r.h.dispatch({ type: "SEARCH_SET_SHOW_NO_RESULTS_ALT", id: t });
             },
             updateSearchResultsQuery: function (e) {
-                let { searchContext: t, queryString: s, query: i, queryId: n, offset: l, isNewSearch: c = !1 } = e,
+                let {
+                        searchContext: t,
+                        queryString: s,
+                        query: i,
+                        contextualProperties: n,
+                        offset: l,
+                        isNewSearch: c = !1,
+                    } = e,
                     u = (0, a.bS)(t);
                 r.h.dispatch({
                     type: "SEARCH_RESULTS_QUERY_UPDATE",
                     id: u,
                     queryString: s,
                     query: i,
-                    queryId: n,
+                    contextualProperties: n,
                     offset: l,
                     isNewSearch: c,
                 });

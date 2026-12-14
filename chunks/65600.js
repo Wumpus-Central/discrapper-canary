@@ -12,44 +12,47 @@ function u(e) {
         showNoResultsAlt: !1,
         searchResultsQueryString: null,
         searchResultsQuery: null,
-        searchResultsQueryId: null,
+        searchResultsContextualProperties: null,
         searchResultsOffset: null,
         searchMode: i.z,
     };
     return (n.set(e, t), t);
 }
-function d(e, t) {
+function h(e, t) {
     let s = n.get(e);
     return null == s ? null : t(s);
 }
-class h extends r.Ay.Store {
+class d extends r.Ay.Store {
     static displayName = "SearchQueryStore";
     getQueryText(e) {
-        return d(e, (e) => e.queryText);
+        return h(e, (e) => e.queryText);
     }
     shouldShowBlockedResults(e) {
-        return d(e, (e) => e.showBlockedResults) ?? !1;
+        return h(e, (e) => e.showBlockedResults) ?? !1;
     }
     shouldShowNoResultsAlt(e) {
-        return d(e, (e) => e.showNoResultsAlt) ?? !1;
+        return h(e, (e) => e.showNoResultsAlt) ?? !1;
     }
     getSearchSubmissionId(e) {
-        return d(e, (e) => e.searchSubmissionId) ?? 0;
+        return h(e, (e) => e.searchSubmissionId) ?? 0;
     }
     getSearchResultsQueryString(e) {
-        return d(e, (e) => e.searchResultsQueryString);
+        return h(e, (e) => e.searchResultsQueryString);
     }
     getSearchResultsQuery(e) {
-        return d(e, (e) => e.searchResultsQuery);
+        return h(e, (e) => e.searchResultsQuery);
+    }
+    getSearchResultsContextualProperties(e) {
+        return h(e, (e) => e.searchResultsContextualProperties) ?? null;
     }
     getSearchResultsQueryId(e) {
-        return d(e, (e) => e.searchResultsQueryId) ?? null;
+        return this.getSearchResultsContextualProperties(e)?.search_query_id ?? null;
     }
     getSearchMode(e) {
-        return d(e, (e) => e.searchMode);
+        return h(e, (e) => e.searchMode);
     }
     getSearchResultsOffset(e) {
-        return d(e, (e) => e.searchResultsOffset);
+        return h(e, (e) => e.searchResultsOffset);
     }
     getIsSearchTokensInitialized() {
         return l;
@@ -58,14 +61,14 @@ class h extends r.Ay.Store {
         return Array.from(n.keys());
     }
 }
-let o = new h(a.h, {
+let o = new d(a.h, {
     SEARCH_RESULTS_QUERY_UPDATE: function (e) {
-        let { id: t, queryString: s, query: r, queryId: a, offset: i, isNewSearch: n } = e,
+        let { id: t, queryString: s, query: r, contextualProperties: a, offset: i, isNewSearch: n } = e,
             l = u(t);
         (!0 === n && (l.searchSubmissionId = ++c),
             (l.searchResultsQueryString = s),
             (l.searchResultsQuery = r),
-            (l.searchResultsQueryId = a),
+            (l.searchResultsContextualProperties = a),
             (l.searchResultsOffset = i ?? 0));
     },
     SEARCH_QUERY_TEXT_CLEAR: function (e) {

@@ -5,7 +5,7 @@ var r = s(435558),
     l = s(594061),
     c = s(822382),
     u = s(23667),
-    d = s(956467);
+    h = s(956467);
 s.d(
     t,
     {},
@@ -18,51 +18,53 @@ s.d(
                         searchQueryString: r,
                         pagination: l,
                         trackExactTotalHits: u,
-                        getId: h,
+                        getId: d,
                         getLimit: o,
                         onFetchStart: _,
                         onFetchSuccess: S,
                         searchMode: A,
                         searchAnalyticsIds: E,
+                        contextualProperties: g = null,
                     } = e,
-                    g = (0, c._o)(r),
-                    p = (0, c.Zf)(g);
+                    p = (0, c._o)(r),
+                    y = (0, c.Zf)(p);
                 !(function (e) {
                     if (!Array.isArray(e.pinned)) return;
                     let t = e.pinned.some((e) => !0 === e);
                     e.pinned = t;
-                })(p);
-                let y = (0, c.nm)(A),
-                    R = { ...p, ...y, ...E },
-                    f = (0, c.mt)(t);
-                null != f && (0, c.L5)(R, f);
-                let T = d.A.create({
+                })(y);
+                let R = (0, c.nm)(A),
+                    f = { ...y, ...R, ...E },
+                    T = (0, c.mt)(t);
+                null != T && (0, c.L5)(f, T);
+                let w = h.A.create({
                     id: (0, c.bS)(t),
                     searchContext: t,
-                    searchQuery: R,
+                    searchQuery: f,
                     searchTabs: s,
                     getLimit: o,
                     pagination: l,
                     trackExactTotalHits: u,
                 });
-                _?.({ searchContext: t, searchQueryString: r, searchQuery: R });
-                let w = s.map((e) => h(e));
+                _?.({ searchContext: t, searchQueryString: r, searchQuery: f });
+                let m = s.map((e) => d(e));
                 return (
-                    i.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: w }),
-                    T.fetch(
+                    i.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: m }),
+                    w.fetch(
                         (e) => {
                             let { body: s } = e,
                                 r = Object.entries(s.tabs);
                             (i.h.dispatch({
                                 type: "SEARCH_MESSAGES_SUCCESS",
-                                guildId: f,
+                                guildId: T,
                                 data: r.map((e) => {
                                     let [t, r] = e,
-                                        i = h(t),
+                                        i = d(t),
                                         l = r.cursor;
                                     return {
                                         id: i,
                                         analyticsId: s.analytics_id,
+                                        contextualProperties: g,
                                         totalResults: r.total_results,
                                         cursor: null != l && a().isEmpty(l) ? null : l,
                                         messages: r.messages,
@@ -74,13 +76,13 @@ s.d(
                                     };
                                 }),
                             }),
-                                S?.({ searchContext: t, tabEntries: r }));
+                                S?.({ searchContext: t, tabEntries: r, contextualProperties: g }));
                         },
                         () => {
-                            i.h.dispatch({ type: "SEARCH_MESSAGES_INDEXING", ids: w });
+                            i.h.dispatch({ type: "SEARCH_MESSAGES_INDEXING", ids: m });
                         },
                         (e) => {
-                            i.h.dispatch({ type: "SEARCH_MESSAGES_FAILURE", ids: w, error: e });
+                            i.h.dispatch({ type: "SEARCH_MESSAGES_FAILURE", ids: m, error: e });
                         },
                     ),
                     !0
@@ -93,18 +95,18 @@ s.d(
                         pagination: r,
                         searchMode: a,
                         searchEverywhere: l,
-                        onFetchStart: d,
-                        searchAnalyticsIds: h,
+                        onFetchStart: h,
+                        searchAnalyticsIds: d,
                     } = e,
                     o = (0, c._o)(s),
                     _ = (0, c.Zf)(o),
                     S = (0, c.nm)(a),
-                    A = { ..._, ...S, ...h, offset: r.offset },
+                    A = { ..._, ...S, ...d, offset: r.offset },
                     E = (0, c.mt)(t);
                 (null != E && (0, c.L5)(A, E), l && (A.search_everywhere = !0));
                 let g = (0, c.bS)(t),
                     p = u.A.create({ id: g, searchType: t.type, searchQuery: A });
-                (d?.({ searchContext: t, searchQueryString: s, searchQuery: A }),
+                (h?.({ searchContext: t, searchQueryString: s, searchQuery: A }),
                     i.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: [g] }),
                     p.fetch(
                         (e) => {

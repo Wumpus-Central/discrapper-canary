@@ -98,6 +98,13 @@ n.d(
                 null != t && (e.include_nsfw = null == t.nsfwAllowed || t.nsfwAllowed);
             }
         },
+        O6: function (e, t) {
+            return {
+                search_session_id: t.getSessionId(e),
+                search_query_id: t.getQueryId(e),
+                search_location: t.getLocation(e),
+            };
+        },
         Pe: function () {
             (C.clearCache(), O.clearCache());
         },

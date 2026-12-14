@@ -11,16 +11,16 @@ var n = s(477900),
     h = s(160963),
     g = s(911605),
     m = s(672499),
-    x = s(534514),
-    f = s(834730),
-    p = s(866665),
+    p = s(534514),
+    x = s(834730),
+    f = s(866665),
     j = s(408278),
-    A = s(900797),
-    S = s(847374),
+    S = s(900797),
+    A = s(847374),
     k = s(844902),
-    I = s(809291),
-    y = s(435558),
-    E = s.n(y),
+    y = s(809291),
+    I = s(435558),
+    E = s.n(I),
     M = s(118751),
     b = s(342952),
     R = s(778712),
@@ -32,7 +32,7 @@ function L(e) {
         { citations: l, guildId: i } = e,
         a = r.useMemo(
             () =>
-                (0, y.uniqBy)(
+                (0, I.uniqBy)(
                     l.map((e) => e.message.author),
                     (e) => e.id,
                 ),
@@ -70,7 +70,7 @@ function L(e) {
                       "aria-hidden": !0,
                   }),
                   a.length > 3 &&
-                      (0, n.jsxs)(f.E, {
+                      (0, n.jsxs)(x.E, {
                           variant: "body-md/semibold",
                           color: "text-default",
                           className: v.qs,
@@ -83,19 +83,19 @@ function L(e) {
 var N = s(53788),
     F = s(148795),
     _ = s(143133),
-    T = s(221355),
-    w = s(743175),
+    w = s(221355),
+    T = s(743175),
     D = s(857902),
     H = s(290782);
 function W(e) {
     let { smartSearchQuery: t } = e,
-        s = (0, a.bG)([w.A], () => w.A.getResultFeedback(t.guildId, t.requestKey), [t.guildId, t.requestKey]),
+        s = (0, a.bG)([T.A], () => T.A.getResultFeedback(t.guildId, t.requestKey), [t.guildId, t.requestKey]),
         [l] = r.useState(null !== s),
         i = r.useRef(null);
     if (l) return null;
     function o(e) {
         (i.current?.focus(),
-            (0, T.X)({ smartSearchQuery: t, hasPositiveFeedback: e, SearchSessionAnalyticsManager: k.A }));
+            (0, w.X)({ smartSearchQuery: t, hasPositiveFeedback: e, SearchSessionAnalyticsManager: k.A }));
     }
     let c = C.intl.string(D.default["x/H32X"]),
         u = C.intl.string(D.default.FoToeH);
@@ -106,7 +106,7 @@ function W(e) {
         children: [
             (0, n.jsx)("div", {
                 role: "status",
-                children: (0, n.jsx)(f.E, {
+                children: (0, n.jsx)(x.E, {
                     variant: "body-sm/medium",
                     color: "text-muted",
                     children: C.intl.string(null === s ? D.default.uij9Dy : (0, _.dU)(C.t.kZbFIO, H.default.K18L8G)),
@@ -116,7 +116,7 @@ function W(e) {
                 (0, n.jsxs)("div", {
                     className: v.BX,
                     children: [
-                        (0, n.jsx)(p.m, {
+                        (0, n.jsx)(f.m, {
                             text: c,
                             children: (0, n.jsx)(j.K, {
                                 icon: N.ThumbsUpIcon,
@@ -126,7 +126,7 @@ function W(e) {
                                 onClick: () => o(!0),
                             }),
                         }),
-                        (0, n.jsx)(p.m, {
+                        (0, n.jsx)(f.m, {
                             text: u,
                             children: (0, n.jsx)(j.K, {
                                 icon: F.ThumbsDownIcon,
@@ -144,10 +144,10 @@ function W(e) {
 var O = s(844222),
     z = s(140735),
     Q = s(336288),
-    B = s(408634),
-    q = s(114212);
+    P = s(408634),
+    B = s(114212);
 s(163839);
-let P = [
+let q = [
     { headerWidth: 144, cardHeight: 64 },
     { headerWidth: 176, cardHeight: 88 },
     { headerWidth: 120, cardHeight: 64 },
@@ -183,7 +183,7 @@ function V(e) {
                 "aria-hidden": !0,
                 children: [
                     (0, n.jsx)(Q.i, { size: 12 }),
-                    (0, n.jsx)(B.o, {
+                    (0, n.jsx)(P.o, {
                         text: l,
                         variant: "body-sm/semibold",
                         color: "text-subtle",
@@ -197,14 +197,14 @@ function V(e) {
             (0, n.jsx)("div", {
                 className: v.Ft,
                 "aria-hidden": !0,
-                children: P.map((e, t) => {
+                children: q.map((e, t) => {
                     let { headerWidth: s, cardHeight: r } = e;
                     return (0, n.jsxs)(
                         "div",
                         {
                             className: v.HC,
                             children: [
-                                (0, n.jsx)(q.F, { opacity: 0.06, width: s, height: 12, className: v.qf }),
+                                (0, n.jsx)(B.F, { opacity: 0.06, width: s, height: 12, className: v.qf }),
                                 (0, n.jsx)("div", { className: v.Yf, style: { height: r, opacity: 0.06 } }),
                             ],
                         },
@@ -235,9 +235,9 @@ let Z = r.memo(function (e) {
             hasKeywordResults: g,
             renderCitations: m,
         } = e,
-        [y, E] = r.useState(null),
+        [I, E] = r.useState(null),
         M = !d || g,
-        b = !M || y === l,
+        b = !M || I === l,
         R = r.useId(),
         N = r.useId(),
         F = r.useRef(null),
@@ -248,7 +248,7 @@ let Z = r.memo(function (e) {
                 d = r.useRef(null),
                 g = r.useCallback(
                     (e) => {
-                        e.target === c && ((d.current = { entry: e, root: i }), I.A.setIsRowViewable(K(e), k.A));
+                        e.target === c && ((d.current = { entry: e, root: i }), y.A.setIsRowViewable(K(e), k.A));
                     },
                     [i, c],
                 );
@@ -270,29 +270,29 @@ let Z = r.memo(function (e) {
                     );
                 }, [l, c, i, g]),
                 r.useEffect(() => {
-                    l && I.A.setIsAppActive(o, k.A);
+                    l && y.A.setIsAppActive(o, k.A);
                 }, [o, l]),
                 r.useEffect(() => {
                     if (!l) return;
                     let e = d.current;
-                    I.A.setIsRowViewable(null != e && e.root === i && e.entry.target === c && K(e.entry), k.A);
+                    y.A.setIsRowViewable(null != e && e.root === i && e.entry.target === c && K(e.entry), k.A);
                 }, [l, c, i]),
                 r.useEffect(() => {
                     if (l)
                         return (
-                            I.A.setIsNavigationFocused(l, k.A),
-                            I.A.setIsTabActive(l, k.A),
+                            y.A.setIsNavigationFocused(l, k.A),
+                            y.A.setIsTabActive(l, k.A),
                             () => {
-                                (I.A.setIsRowViewable(!1, k.A),
-                                    I.A.setIsNavigationFocused(!1, k.A),
-                                    I.A.setIsTabActive(!1, k.A),
-                                    I.A.setAnswer(null, k.A));
+                                (y.A.setIsRowViewable(!1, k.A),
+                                    y.A.setIsNavigationFocused(!1, k.A),
+                                    y.A.setIsTabActive(!1, k.A),
+                                    y.A.setAnswer(null, k.A));
                             }
                         );
                 }, [l]),
                 r.useEffect(() => {
                     l &&
-                        I.A.setAnswer(
+                        y.A.setAnswer(
                             s.status === h.o.LOADED
                                 ? {
                                       smartSearchQuery: t,
@@ -314,7 +314,7 @@ let Z = r.memo(function (e) {
         !s || u)
     )
         return null;
-    let T = c.status === h.o.LOADING && !M;
+    let w = c.status === h.o.LOADING && !M;
     return (0, n.jsx)("section", {
         ref: _,
         className: i()(v.om, { [v.$M]: !M }),
@@ -334,14 +334,14 @@ let Z = r.memo(function (e) {
                                       (0, n.jsxs)("div", {
                                           className: v.qd,
                                           children: [
-                                              (0, n.jsx)(x.D, {
+                                              (0, n.jsx)(p.D, {
                                                   id: R,
                                                   variant: "heading-sm/semibold",
                                                   color: "text-subtle",
                                                   lineClamp: 1,
                                                   children: C.intl.string(D.default.ydAwWi),
                                               }),
-                                              (0, n.jsx)(f.E, {
+                                              (0, n.jsx)(x.E, {
                                                   variant: "body-md/normal",
                                                   color: "text-subtle",
                                                   lineClamp: 1,
@@ -352,7 +352,7 @@ let Z = r.memo(function (e) {
                                       (0, n.jsx)(L, { citations: c.citations, guildId: o.guildId }),
                                   ],
                               }),
-                              (0, n.jsx)(f.E, {
+                              (0, n.jsx)(x.E, {
                                   variant: "body-md/normal",
                                   color: "text-default",
                                   className: v.z,
@@ -362,24 +362,24 @@ let Z = r.memo(function (e) {
                               (0, n.jsx)("div", { hidden: !b, children: (0, n.jsx)(W, { smartSearchQuery: o }) }),
                           ],
                       }),
-                (!b || T) && (0, n.jsx)("div", { className: i()(v.aE, { [v.OQ]: T }), "aria-hidden": !0 }),
+                (!b || w) && (0, n.jsx)("div", { className: i()(v.aE, { [v.OQ]: w }), "aria-hidden": !0 }),
                 M &&
                     c.status === h.o.LOADED &&
                     (0, n.jsx)("div", {
                         className: v.fT,
                         children: (0, n.jsx)("div", {
                             className: v.os,
-                            children: (0, n.jsx)(p.m, {
+                            children: (0, n.jsx)(f.m, {
                                 text: C.intl.string(b ? D.default.FKLBbW : D.default.NuTbB9),
                                 children: (0, n.jsx)(j.K, {
                                     buttonRef: F,
-                                    icon: b ? A.ChevronSmallUpIcon : S.ChevronSmallDownIcon,
+                                    icon: b ? S.ChevronSmallUpIcon : A.ChevronSmallDownIcon,
                                     variant: "secondary",
                                     size: "sm",
                                     "aria-label": C.intl.string(b ? D.default.FKLBbW : D.default.NuTbB9),
                                     onClick: () => {
                                         (E(b ? null : l),
-                                            I.A.trackSmartSearchAnswerToggled(
+                                            y.A.trackSmartSearchAnswerToggled(
                                                 { smartSearchQuery: o, isCollapsed: b },
                                                 k.A,
                                             ));
@@ -434,15 +434,15 @@ function em(e, t, s, n) {
         l
     );
 }
-let ex = [];
-var ef = s(253932),
-    ep = s(734057),
+let ep = [];
+var ex = s(253932),
+    ef = s(734057),
     ej = s(576705),
-    eA = s(309010),
-    eS = s(583231),
+    eS = s(309010),
+    eA = s(583231),
     ek = s(652215);
-function eI(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [ep.A, ej.A, eu.A],
+function ey(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [ef.A, ej.A, eu.A],
         [s, n, r] = t,
         l = s.getChannel(e.channelId);
     return (
@@ -453,10 +453,10 @@ function eI(e) {
         !r.isIgnoredForMessage(e.message)
     );
 }
-function ey(e) {
+function eI(e) {
     let { query: t, result: s } = e,
         l = (0, en.I2)({ location: "useRenderedSearchResults" }).enabled,
-        i = ef.rs.useSetting(),
+        i = ex.rs.useSetting(),
         o = r.useId(),
         c = r.useRef([]),
         u = (0, a.bG)(
@@ -475,25 +475,25 @@ function ey(e) {
             (e, n) => {
                 let r = s.citations[n];
                 null != r &&
-                    (I.A.trackSmartSearchCitationOpened(
+                    (y.A.trackSmartSearchCitationOpened(
                         { smartSearchQuery: t, citation: r, index: n, numCitationsPresented: s.citations.length },
                         k.A,
                     ),
                     (async function (e) {
-                        if (!eI(e)) return;
+                        if (!ey(e)) return;
                         let t = async () => {
                             if ("conversation" === e.sourceType)
                                 try {
                                     await (0, $.Al)({
                                         channelId: e.channelId,
-                                        conversationId: (0, eS.E2)(e.sourceId),
+                                        conversationId: (0, eA.E2)(e.sourceId),
                                         messageId: e.messageId,
                                     });
                                 } catch {}
-                            if (!eI(e)) return;
+                            if (!ey(e)) return;
                             let t = J.A.getConversation(et.A.getSelectedConversationId(e.channelId));
                             if (t?.messageIds.includes(e.messageId) === !0) {
-                                (eA.Ay.getChannelId() !== e.channelId && (0, el.ci)(e.channelId, t.startMessageId),
+                                (eS.Ay.getChannelId() !== e.channelId && (0, el.ci)(e.channelId, t.startMessageId),
                                     (0, ee.Rl)(e.messageId));
                                 return;
                             }
@@ -520,7 +520,7 @@ function ey(e) {
             let e = [];
             return (
                 u.forEach((t, s) => {
-                    let n = ep.A.getChannel(t.channel_id);
+                    let n = ef.A.getChannel(t.channel_id);
                     if (null == n) return;
                     let r = e[e.length - 1];
                     ((null == r || r.channel.id !== n.id) &&
@@ -571,7 +571,7 @@ function eL(e) {
     return (
         r.useEffect(() => {
             0 !== s.length &&
-                I.A.trackSuggestedSearchesShownDeduped(
+                y.A.trackSuggestedSearchesShownDeduped(
                     { smartSearchQuery: t, suggestedSearches: s, suggestionSource: l },
                     k.A,
                 );
@@ -582,7 +582,7 @@ function eL(e) {
         (0, n.jsxs)("div", {
             className: i()(v.Gn, { [v.sM]: a, [v.h2]: !a }),
             children: [
-                (0, n.jsx)(x.D, {
+                (0, n.jsx)(p.D, {
                     variant: "heading-sm/semibold",
                     color: "text-default",
                     children: C.intl.string(D.default.bzswFC),
@@ -598,8 +598,8 @@ function eL(e) {
                                         className: v.bC,
                                         "aria-hidden": !0,
                                         children: [
-                                            (0, n.jsx)(q.F, { opacity: 0.06, width: 16, height: 16, className: v.WX }),
-                                            (0, n.jsx)(q.F, { opacity: 0.06, width: 240, height: 16, className: v.WX }),
+                                            (0, n.jsx)(B.F, { opacity: 0.06, width: 16, height: 16, className: v.WX }),
+                                            (0, n.jsx)(B.F, { opacity: 0.06, width: 240, height: 16, className: v.WX }),
                                         ],
                                     },
                                     t,
@@ -613,7 +613,7 @@ function eL(e) {
                                     onClick: () => {
                                         let n;
                                         return (
-                                            I.A.trackSuggestedSearchStarted(
+                                            y.A.trackSuggestedSearchStarted(
                                                 {
                                                     smartSearchQuery: t,
                                                     suggestedSearch: e,
@@ -667,19 +667,19 @@ function eL(e) {
                             (0, n.jsx)("div", {
                                 className: v.p3,
                                 children: o
-                                    ? (0, n.jsx)(f.E, {
+                                    ? (0, n.jsx)(x.E, {
                                           variant: "body-md/medium",
                                           color: "text-default",
                                           children: C.intl.string(C.t.uvDZBZ),
                                       })
                                     : (0, n.jsxs)(n.Fragment, {
                                           children: [
-                                              (0, n.jsx)(f.E, {
+                                              (0, n.jsx)(x.E, {
                                                   variant: "body-md/medium",
                                                   color: "text-default",
                                                   children: C.intl.string(D.default["HX/WYf"]),
                                               }),
-                                              (0, n.jsx)(f.E, {
+                                              (0, n.jsx)(x.E, {
                                                   variant: "body-md/medium",
                                                   color: "text-default",
                                                   children: C.intl.string(D.default["0ySxbu"]),
@@ -696,17 +696,17 @@ function eL(e) {
 var eN = s(705912),
     eF = s(624018),
     e_ = s(203982),
-    eT = s(224467),
-    ew = s(616252),
+    ew = s(224467),
+    eT = s(616252),
     eD = s(775427),
     eH = s(477654),
     eW = s(369013),
     eO = s(43105),
     ez = s(43990),
     eQ = s(783977),
-    eB = s(289873),
-    eq = s(28863),
-    eP = s(265872),
+    eP = s(289873),
+    eB = s(28863),
+    eq = s(265872),
     eV = s(165862),
     eG = s(477782),
     eU = s(625903),
@@ -726,43 +726,43 @@ function e1(e) {
             isIndexing: h,
             isSearching: g,
             documentsIndexed: m,
-            selectedChannelId: x,
+            selectedChannelId: p,
         } = e,
-        f =
+        x =
             ((t = (0, a.bG)([eg.A], () => {
                 let e = (0, eh.bS)(s);
                 return eg.A.getSearchResultsQueryString(e);
             })),
             r.useMemo(() => (0, eh._o)(t ?? ""), [t])),
-        { totalFilters: p } = (0, eX.vj)(f, s),
+        { totalFilters: f } = (0, eX.vj)(x, s),
         j = r.useMemo(() => {
             if (s.type === ek.I4_.DMS) {
-                let e = (0, eh.Zf)(f),
+                let e = (0, eh.Zf)(x),
                     t = e.channel_id?.length ?? 0;
                 return t > 0 ? C.intl.format(C.t.A2dqWG, { filterCount: t }) : C.intl.string(C.t.tc619d);
             }
             return null;
-        }, [s.type, f]),
-        [A, S] = r.useState(null),
+        }, [s.type, x]),
+        [S, A] = r.useState(null),
         k = r.useMemo(() => (g ? [] : [o.M.CROSS_DM_SEARCH_SETTING_EDUCATION_POPOVER]), [g]),
-        [I, y] = (0, d.kn)(k),
-        E = I === o.M.CROSS_DM_SEARCH_SETTING_EDUCATION_POPOVER,
+        [y, I] = (0, d.kn)(k),
+        E = y === o.M.CROSS_DM_SEARCH_SETTING_EDUCATION_POPOVER,
         M = r.useCallback(
             (e) => {
-                (null != e && E && y(e$.i.USER_DISMISS), S(e));
+                (null != e && E && I(e$.i.USER_DISMISS), A(e));
             },
-            [E, y, S],
+            [E, I, A],
         ),
         b = r.useCallback(
             (e) => {
-                y("user:explicit" === e ? e$.i.USER_DISMISS : e$.i.AUTO_DISMISS);
+                I("user:explicit" === e ? e$.i.USER_DISMISS : e$.i.AUTO_DISMISS);
             },
-            [y],
+            [I],
         ),
         R = r.useCallback(() => {
             (M(null), eR.A.openSearchFiltersModal(s));
         }, [M, s]),
-        v = r.useMemo(() => (p > 0 ? C.intl.format(C.t.uaR4sI, { filterCount: p }) : C.intl.string(C.t.UdhTtk)), [p]),
+        v = r.useMemo(() => (f > 0 ? C.intl.format(C.t.uaR4sI, { filterCount: f }) : C.intl.string(C.t.UdhTtk)), [f]),
         L = !(0, eZ.DZ)() && (s.type === ek.I4_.DMS || s.type === ek.I4_.CHANNEL);
     return (0, n.jsxs)("header", {
         className: i()(eJ.wL, { [eJ.g$]: null != j }),
@@ -791,14 +791,14 @@ function e1(e) {
                     (0, n.jsx)(e9, {
                         searchMode: l,
                         onSearchModeChange: c,
-                        isPopoutOpen: "sort" === A,
+                        isPopoutOpen: "sort" === S,
                         setOpenPopout: M,
                     }),
                     L &&
                         (0, n.jsx)(e8, {
                             searchContext: s,
-                            selectedChannelId: x,
-                            isPopoutOpen: "settings" === A,
+                            selectedChannelId: p,
+                            isPopoutOpen: "settings" === S,
                             setOpenPopout: M,
                             isPopoverVisible: E,
                             onPopoverRequestClose: b,
@@ -819,21 +819,21 @@ function e2(e) {
 function e0() {
     return (0, n.jsx)("div", {
         className: eJ.zp,
-        children: (0, n.jsx)(eB.y, { type: eB.y.Type.SPINNING_CIRCLE, className: eJ.u1, itemClassName: eJ.pu }),
+        children: (0, n.jsx)(eP.y, { type: eP.y.Type.SPINNING_CIRCLE, className: eJ.u1, itemClassName: eJ.pu }),
     });
 }
 function e3(e) {
     let { documentsIndexed: t } = e;
-    return (0, n.jsx)(p.m, {
+    return (0, n.jsx)(f.m, {
         asContainer: !0,
         text: C.intl.formatToPlainString(C.t["4Y3O+O"], { count: t ?? "" }),
         children: (0, n.jsxs)("div", {
             className: eJ.q_,
             children: [
-                (0, n.jsx)(f.E, {
+                (0, n.jsx)(x.E, {
                     variant: "body-md/medium",
                     color: "text-muted",
-                    children: (0, n.jsx)(eq.Anchor, {
+                    children: (0, n.jsx)(eB.Anchor, {
                         className: eJ.Zd,
                         href: eY.A.getArticleURL(ek.MVz.SEARCH_INDEXING),
                         children: C.intl.string(C.t["G3EA+4"]),
@@ -847,14 +847,14 @@ function e3(e) {
 function e5() {
     return (0, n.jsxs)(n.Fragment, {
         children: [
-            (0, n.jsx)(f.E, { variant: "body-md/medium", color: "text-default", children: C.intl.string(C.t.uixzLf) }),
+            (0, n.jsx)(x.E, { variant: "body-md/medium", color: "text-default", children: C.intl.string(C.t.uixzLf) }),
             (0, n.jsx)(e0, {}),
         ],
     });
 }
 function e6(e) {
     let { totalResults: t, subtitle: s } = e,
-        r = (0, n.jsx)(f.E, {
+        r = (0, n.jsx)(x.E, {
             variant: "body-md/medium",
             color: "text-strong",
             children: C.intl.format(C.t.ZGVL3g, { count: t }),
@@ -862,7 +862,7 @@ function e6(e) {
     return null != s
         ? (0, n.jsxs)("div", {
               className: eJ.hy,
-              children: [r, (0, n.jsx)(f.E, { variant: "body-xs/medium", color: "text-subtle", children: s })],
+              children: [r, (0, n.jsx)(x.E, { variant: "body-xs/medium", color: "text-subtle", children: s })],
           })
         : r;
 }
@@ -876,14 +876,14 @@ function e8(e) {
             isPopoverVisible: o,
         } = e,
         c = r.useRef(null),
-        u = ef.Hu.useSetting(),
+        u = ex.Hu.useSetting(),
         d = r.useCallback(
             (e) => {
                 if (u !== e) {
                     if (
                         ((0, eW._k)({
                             searchContext: t,
-                            prevIsCrossDMSettingEnabled: ef.Hu.getSetting(),
+                            prevIsCrossDMSettingEnabled: ex.Hu.getSetting(),
                             isCrossDMSettingEnabled: e,
                             location: eW.vy.SEARCH_HEADER,
                         }),
@@ -895,7 +895,7 @@ function e8(e) {
                         let e = { type: ek.I4_.CHANNEL, channelId: s };
                         eR.A.transitionStateToSearchContext(t, e);
                     }
-                    (i(null), ef.Hu.updateSetting(e));
+                    (i(null), ex.Hu.updateSetting(e));
                 }
             },
             [u, i, t, s],
@@ -910,10 +910,10 @@ function e8(e) {
         m = r.useMemo(() => ({ align: "end" }), []);
     return (0, n.jsxs)(n.Fragment, {
         children: [
-            (0, n.jsx)(eP.Y, {
+            (0, n.jsx)(eq.Y, {
                 targetElementRef: c,
                 shouldShow: l,
-                animation: eP.Y.Animation.NONE,
+                animation: eq.Y.Animation.NONE,
                 position: "bottom",
                 align: "right",
                 onRequestClose: () => i(null),
@@ -992,10 +992,10 @@ function e9(e) {
             },
             [i, s],
         );
-    return (0, n.jsx)(eP.Y, {
+    return (0, n.jsx)(eq.Y, {
         targetElementRef: a,
         shouldShow: l,
-        animation: eP.Y.Animation.NONE,
+        animation: eq.Y.Animation.NONE,
         position: "bottom",
         align: "right",
         onRequestClose: () => i(null),
@@ -1524,37 +1524,38 @@ class to extends r.Component {
                 n = 0,
                 r = 0,
                 l = 0;
-            e.props.messages.forEach((e) => {
+            (e.props.messages.forEach((e) => {
                 (null != e.content && "" !== e.content && (s++, /https?:\/\/[^\s]+/.test(e.content) && l++),
                     null != e.embeds && e.embeds.length > 0 && r++,
                     null != e.attachments && e.attachments.length > 0 && n++);
-            });
-            let i = (0, eh.bS)(e.props.searchContext);
-            0 === e.props.messages.length
-                ? (0, eW.oK)({
-                      searchContext: e.props.searchContext,
-                      searchRequestAnalyticsId: e.props.searchRequestAnalyticsId,
-                      searchQueryString: eR.A.getSearchInputText(e.props.searchContext),
-                      searchQuery: eg.A.getSearchResultsQuery(i),
-                  })
-                : (0, eW.H9)({
-                      searchContext: e.props.searchContext,
-                      searchRequestAnalyticsId: e.props.searchRequestAnalyticsId,
-                      prevSearchRequestAnalyticsId: t !== e.props.searchRequestAnalyticsId ? t : null,
-                      isError: e.props.searchHasError,
-                      limit: e.props.searchLimit,
-                      offset: e.props.searchOffset,
-                      page: Math.floor(e.props.searchOffset / e.props.searchLimit) + 1,
-                      totalResults: e.props.searchTotalResults,
-                      pageResults: null != e.props.messages ? e.props.messages.length : null,
-                      isIndexing: e.props.searchIsIndexing,
-                      pageNumMessages: s,
-                      pageNumLinks: l,
-                      pageNumEmbeds: r,
-                      pageNumAttachments: n,
-                      searchQueryString: eR.A.getSearchInputText(e.props.searchContext),
-                      searchQuery: eg.A.getSearchResultsQuery(i),
-                  });
+            }),
+                0 === e.props.messages.length
+                    ? (0, eW.oK)({
+                          searchContext: e.props.searchContext,
+                          contextualProperties: e.props.contextualProperties,
+                          searchRequestAnalyticsId: e.props.searchRequestAnalyticsId,
+                          searchQueryString: e.props.searchQueryString,
+                          searchQuery: e.props.searchQuery,
+                      })
+                    : (0, eW.H9)({
+                          searchContext: e.props.searchContext,
+                          contextualProperties: e.props.contextualProperties,
+                          searchRequestAnalyticsId: e.props.searchRequestAnalyticsId,
+                          prevSearchRequestAnalyticsId: t !== e.props.searchRequestAnalyticsId ? t : null,
+                          isError: e.props.searchHasError,
+                          limit: e.props.searchLimit,
+                          offset: e.props.searchOffset,
+                          page: Math.floor(e.props.searchOffset / e.props.searchLimit) + 1,
+                          totalResults: e.props.searchTotalResults,
+                          pageResults: null != e.props.messages ? e.props.messages.length : null,
+                          isIndexing: e.props.searchIsIndexing,
+                          pageNumMessages: s,
+                          pageNumLinks: l,
+                          pageNumEmbeds: r,
+                          pageNumAttachments: n,
+                          searchQueryString: e.props.searchQueryString,
+                          searchQuery: e.props.searchQuery,
+                      }));
         };
     })();
     render() {
@@ -1579,10 +1580,10 @@ function tu(e) {
             onScrollTo: h,
             onBlockedResultsClick: g,
             searchRequestAnalyticsId: m,
-            searchResultsQuery: x,
+            searchResultsQuery: p,
         } = e,
-        { totalResults: f, isSearching: p, isIndexing: j, hasError: A } = o;
-    if (A)
+        { totalResults: x, isSearching: f, isIndexing: j, hasError: S } = o;
+    if (S)
         return 0 === o.offset && t
             ? null
             : 0 === o.offset && null != s
@@ -1599,8 +1600,8 @@ function tu(e) {
             children: [(0, n.jsx)(tr, {}), (0, n.jsx)("div", { className: (ta.pZ, ta.Jy), children: e })],
         });
     }
-    if (p) return null;
-    if (f > 0)
+    if (f) return null;
+    if (x > 0)
         return (0, n.jsx)(ti.A, {
             search: o,
             messages: r,
@@ -1611,16 +1612,16 @@ function tu(e) {
             scrollTo: h,
             onBlockedResultsClick: g,
             searchRequestAnalyticsId: m,
-            searchResultsQuery: x,
+            searchResultsQuery: p,
         });
     if (t) return null;
     if (null != s) return s;
-    let { showNoResultsAlt: S } = o,
-        k = S ? C.intl.string(C.t["VrK/2R"]) : C.intl.string(C.t.V6nAfF);
+    let { showNoResultsAlt: A } = o,
+        k = A ? C.intl.string(C.t["VrK/2R"]) : C.intl.string(C.t.V6nAfF);
     return (0, n.jsxs)(tc, {
         children: [
-            (0, n.jsx)("div", { className: i()(ta.$l, { [ta.CC]: S }) }),
-            (0, n.jsx)("div", { className: i()(ta.pZ, ta.wV, { [ta.CC]: S }), children: k }),
+            (0, n.jsx)("div", { className: i()(ta.$l, { [ta.CC]: A }) }),
+            (0, n.jsx)("div", { className: i()(ta.pZ, ta.wV, { [ta.CC]: A }), children: k }),
         ],
     });
 }
@@ -1631,13 +1632,13 @@ let td = [],
             l,
             {
                 smartSearchKeywordState: i,
-                searchContext: x,
-                search: f,
-                renderEmbeds: p,
+                searchContext: p,
+                search: x,
+                renderEmbeds: f,
                 searchRequestAnalyticsId: j,
-                messages: A,
-                blockCount: S,
-                ignoreCount: y,
+                messages: S,
+                blockCount: A,
+                ignoreCount: I,
                 onSearchModeChange: E,
                 onPageChange: M,
                 searchMode: b,
@@ -1648,31 +1649,31 @@ let td = [],
                 selectedChannelId: F,
             } = e,
             _ = i.isInitialFetchComplete && !i.isSearching && !i.isIndexing,
-            T = i.totalResults > 0 && !(i.hasError && 0 === i.offset),
+            w = i.totalResults > 0 && !(i.hasError && 0 === i.offset),
             [D, H] = r.useState(null),
             W = D?.submissionId;
         r.useLayoutEffect(() => {
-            _ && W !== i.searchSubmissionId && H({ submissionId: i.searchSubmissionId, hasKeywordResults: T });
-        }, [_, W, i.searchSubmissionId, T]);
+            _ && W !== i.searchSubmissionId && H({ submissionId: i.searchSubmissionId, hasKeywordResults: w });
+        }, [_, W, i.searchSubmissionId, w]);
         let O = W === i.searchSubmissionId ? D : null,
             z = _ || null != O,
             Q = !z && !i.isIndexing,
-            B = _ && 0 === i.offset ? T : (O?.hasKeywordResults ?? T),
-            q = 0 === f.offset,
+            P = _ && 0 === i.offset ? w : (O?.hasKeywordResults ?? w),
+            B = 0 === x.offset,
             {
-                query: P,
+                query: q,
                 status: V,
                 result: U,
                 citationsCount: K,
-            } = ((t = r.useMemo(() => (null == N || "" === N.trim() ? null : (0, eF.W)(x, N)), [x, N])),
+            } = ((t = r.useMemo(() => (null == N || "" === N.trim() ? null : (0, eF.W)(p, N)), [p, N])),
             (s = (0, eN.fu)(t?.guildId, "fetch_answer")),
             (l = (0, a.bG)(
-                [w.A, ep.A, ej.A, eu.A],
+                [T.A, ef.A, ej.A, eu.A],
                 () => {
-                    let e = s && null != t ? w.A.getAnswer(t.guildId, t.requestKey) : null;
+                    let e = s && null != t ? T.A.getAnswer(t.guildId, t.requestKey) : null;
                     if (null == e || null == t) return { status: h.o.NOT_QUALIFIED, result: null, citationsCount: 0 };
-                    let n = (0, eS.Vw)(t.searchContext, t.searchQueryString, B, w.A),
-                        r = e.citations.filter((e) => eI(e, [ep.A, ej.A, eu.A])).slice(0, n),
+                    let n = (0, eA.Vw)(t.searchContext, t.searchQueryString, P, T.A),
+                        r = e.citations.filter((e) => ey(e, [ef.A, ej.A, eu.A])).slice(0, n),
                         l = e.status === h.o.LOADED && 0 === r.length ? h.o.EMPTY : e.status;
                     return {
                         status: l,
@@ -1680,16 +1681,16 @@ let td = [],
                         citationsCount: l === h.o.LOADED ? r.length : 0,
                     };
                 },
-                [s, t, B],
+                [s, t, P],
                 a.My,
             )),
             { query: s ? t : null, ...l }),
             Y = (0, a.bG)([G.A], () => G.A.isFocused() && G.A.isVisible());
         (r.useLayoutEffect(() => {
-            k.A.messageResults.setSurfaceActive(x, Y);
-        }, [x, Y]),
-            r.useLayoutEffect(() => () => k.A.messageResults.dispose(x), [x]));
-        let X = !f.isSearching && !f.isIndexing && !f.hasError && A.length > 0;
+            k.A.messageResults.setSurfaceActive(p, Y);
+        }, [p, Y]),
+            r.useLayoutEffect(() => () => k.A.messageResults.dispose(p), [p]));
+        let X = !x.isSearching && !x.isIndexing && !x.hasError && S.length > 0;
         !(function (e) {
             let {
                     searchContext: t,
@@ -1721,7 +1722,7 @@ let td = [],
                                   channel_id: (0, eh._b)(t),
                                   filter_channel_ids: r,
                                   num_filter_channels: r.length,
-                                  parent_suggested_search_id: I.A.getParentSuggestedSearchId((0, eh.Pp)(e)),
+                                  parent_suggested_search_id: y.A.getParentSuggestedSearchId((0, eh.Pp)(e)),
                                   smart_search_status: c,
                                   has_keyword_results: o,
                               },
@@ -1731,35 +1732,35 @@ let td = [],
                     if (null != t) return () => s.messageResults.hide(t);
                 }, [s, t]));
         })({
-            searchContext: x,
+            searchContext: p,
             session: k.A,
             renderedQueryId: L,
             queryString: N,
             isVisible: null != L,
-            hasValidResults: X || (q && !Q && V === h.o.LOADED),
+            hasValidResults: X || (B && !Q && V === h.o.LOADED),
             hasKeywordResults: X,
-            smartSearchStatus: null == P ? null : V,
+            smartSearchStatus: null == q ? null : V,
         });
         let $ = V === h.o.LOADING || V === h.o.LOADED,
             J = V === h.o.EMPTY || V === h.o.ERROR,
-            ee = J ? P : null,
+            ee = J ? q : null,
             { suggestedSearches: et, isLoadingSuggestedSearches: es } = (0, m.H)(ee, {
-                source: B ? "smart_search_row" : "error_screen",
+                source: P ? "smart_search_row" : "error_screen",
                 windowSize: 4,
             });
         r.useLayoutEffect(() => {
             null == ee || i.isSearching || (0, g.E)(ee, k.A);
         }, [ee, i.isSearching]);
-        let en = B || i.isIndexing,
+        let en = P || i.isIndexing,
             er = 0 === et.length && es,
             el =
-                q && null != P && J && (et.length > 0 || (en && er))
+                B && null != q && J && (et.length > 0 || (en && er))
                     ? (0, n.jsx)(eL, {
-                          query: P,
+                          query: q,
                           suggestions: et,
                           isLoading: 0 === et.length,
-                          suggestionSource: B ? "smart_search_row" : "error_screen",
-                          isEmptyScreen: !B && !i.isIndexing,
+                          suggestionSource: P ? "smart_search_row" : "error_screen",
+                          isEmptyScreen: !P && !i.isIndexing,
                           hasError: i.hasError,
                       })
                     : null,
@@ -1769,28 +1770,28 @@ let td = [],
                 ((ei.current = e), eo(e?.getScrollerNode() ?? null));
             }, []),
             ed =
-                $ && null != P && null != U
+                $ && null != q && null != U
                     ? (0, n.jsx)(
                           Z,
                           {
                               scrollerRoot: ea,
-                              isVisible: q,
+                              isVisible: B,
                               searchSubmissionId: i.searchSubmissionId,
-                              query: P,
+                              query: q,
                               result: U,
                               isKeywordLoading: Q,
                               isKeywordSearchSettled: z,
-                              hasKeywordResults: B,
-                              renderCitations: (e, t) => (0, n.jsx)(ey, { query: e, result: t }),
+                              hasKeywordResults: P,
+                              renderCitations: (e, t) => (0, n.jsx)(eI, { query: e, result: t }),
                           },
-                          P.requestKey,
+                          q.requestKey,
                       )
-                    : !Q && (B || i.isIndexing)
+                    : !Q && (P || i.isIndexing)
                       ? el
                       : null,
             em = r.useCallback(() => {
-                eR.A.cleanUpSearchState(x);
-            }, [x]);
+                eR.A.cleanUpSearchState(p);
+            }, [p]);
         r.useEffect(
             () => (
                 e_._.subscribe(ek.jej.SEARCH_RESULTS_CLOSE, em),
@@ -1800,107 +1801,107 @@ let td = [],
             ),
             [em],
         );
-        let ex = r.useRef(f.showBlockedResults);
+        let ep = r.useRef(x.showBlockedResults);
         r.useEffect(() => {
-            if (ex.current !== f.showBlockedResults) {
-                ex.current = f.showBlockedResults;
+            if (ep.current !== x.showBlockedResults) {
+                ep.current = x.showBlockedResults;
                 let e = ei.current;
                 null != e && e.scrollToBottom();
             }
-        }, [f.showBlockedResults]);
-        let ef = r.useCallback((e, t, s) => {
+        }, [x.showBlockedResults]);
+        let ex = r.useCallback((e, t, s) => {
                 let n = ei.current;
                 if (null == n) return;
                 let r = n.getScrollerState().scrollTop - e;
                 n.scrollTo({ to: r, animate: t, callback: s });
             }, []),
-            eA = null != N ? `${b}:${N}` : void 0,
+            eS = null != N ? `${b}:${N}` : void 0,
             {
                 paginationTotalCount: eE,
                 paginationMaxVisiblePage: eM,
                 isMaxVisiblePageWarningVisible: eb,
                 renderPageWrapper: eC,
             } = (0, eH.o)({
-                totalResults: f.totalResults,
-                isSearching: f.isSearching,
-                offset: f.offset,
-                searchResultsPaginationKey: eA,
+                totalResults: x.totalResults,
+                isSearching: x.isSearching,
+                offset: x.offset,
+                searchResultsPaginationKey: eS,
             }),
             ev = r.useCallback(
                 (e) => {
                     e === b ||
-                        f.isSearching ||
-                        ((0, eW.L6)({ searchContext: x, searchRequestAnalyticsId: j, mode: e }), E(e));
+                        x.isSearching ||
+                        ((0, eW.L6)({ searchContext: p, searchRequestAnalyticsId: j, mode: e }), E(e));
                 },
-                [E, f.isSearching, x, b, j],
+                [E, x.isSearching, p, b, j],
             ),
-            ew = r.useCallback(
+            eT = r.useCallback(
                 (e, t) => {
-                    let s = ep.A.getChannel(e.channel_id),
+                    let s = ef.A.getChannel(e.channel_id),
                         n = null != s ? s.getGuildId() : null,
-                        r = (0, eh.bS)(x),
-                        { offset: l, totalResults: i } = f;
+                        r = (0, eh.bS)(p),
+                        { offset: l, totalResults: i } = x;
                     (0, eW.i4)({
-                        searchContext: x,
+                        searchContext: p,
                         searchRequestAnalyticsId: j,
                         guildId: n,
                         channelId: e.channel_id,
                         messageId: e.id,
-                        pageResults: null != A ? A.length : null,
+                        pageResults: null != S ? S.length : null,
                         totalResults: i,
                         limit: 25,
                         page: Math.floor(l / 25) + 1,
                         offset: l,
                         index: t,
-                        searchQueryString: eR.A.getSearchInputText(x),
+                        searchQueryString: eR.A.getSearchInputText(p),
                         searchQuery: eg.A.getSearchResultsQuery(r),
                     });
                 },
-                [f, x, j, A],
+                [x, p, j, S],
             ),
             eD = r.useCallback(
                 (e) => {
-                    ((0, eW.kq)({ searchContext: x, searchRequestAnalyticsId: j, newPageIndex: e }), M(e));
+                    ((0, eW.kq)({ searchContext: p, searchRequestAnalyticsId: j, newPageIndex: e }), M(e));
                 },
-                [M, x, j],
+                [M, p, j],
             ),
             eO = (0, a.yK)([eg.A], () => {
-                if (0 !== f.offset) return td;
-                let e = A.length;
+                if (0 !== x.offset) return td;
+                let e = S.length;
                 if (e < 10) return td;
                 let t = 0;
                 if (
-                    (A.forEach((e) => {
+                    (S.forEach((e) => {
                         (e.author.bot || null != e.webhookId) && t++;
                     }),
                     t / e < 0.75)
                 )
                     return td;
-                let s = (0, eh.bS)(x),
+                let s = (0, eh.bS)(p),
                     n = eg.A.getSearchResultsQueryString(s);
                 return (0, eh._o)(n ?? "").some((e) => e.type === ek.LWr.FILTER_AUTHOR_TYPE)
                     ? td
                     : [o.M.SEARCH_AUTHOR_TYPE_SEARCH_RESULTS_HINT];
             }),
             [ez, eQ] = (0, d.kn)(eO),
-            eB = ez === o.M.SEARCH_AUTHOR_TYPE_SEARCH_RESULTS_HINT,
-            eq = r.useCallback(() => {
-                if (f.isSearching) return;
-                let e = `${eT.Ay[ek.LWr.FILTER_AUTHOR_TYPE].key} ${C.intl.string(C.t.tPZo4p)} `;
-                eR.A.appendToSearchInputText(x, e);
-            }, [x, f.isSearching]);
+            eP = ez === o.M.SEARCH_AUTHOR_TYPE_SEARCH_RESULTS_HINT,
+            eB = r.useCallback(() => {
+                if (x.isSearching) return;
+                let e = `${ew.Ay[ek.LWr.FILTER_AUTHOR_TYPE].key} ${C.intl.string(C.t.tPZo4p)} `;
+                eR.A.appendToSearchInputText(p, e);
+            }, [p, x.isSearching]);
         return (0, n.jsxs)("section", {
             className: ta.zt,
             "aria-label": C.intl.string(C.t["zkoeq/"]),
             children: [
                 (0, n.jsx)(e1, {
-                    searchContext: x,
+                    searchContext: p,
                     searchMode: b,
                     onSearchModeChange: ev,
-                    totalResults: f.totalResults + K,
-                    isSearching: f.isSearching,
-                    isIndexing: f.isHistoricalIndexing,
-                    documentsIndexed: f.documentsIndexed,
+                    totalResults: x.totalResults + K,
+                    isSearching: x.isSearching,
+                    isIndexing: x.isHistoricalIndexing,
+                    documentsIndexed: x.documentsIndexed,
                     selectedChannelId: F,
                 }),
                 (0, n.jsxs)(c.Ch, {
@@ -1909,7 +1910,7 @@ let td = [],
                     children: [
                         ed,
                         eb &&
-                            !f.isSearching &&
+                            !x.isSearching &&
                             (0, n.jsx)("div", {
                                 className: ta.VC,
                                 children: (0, n.jsx)(u.w, {
@@ -1918,26 +1919,26 @@ let td = [],
                                     role: "status",
                                 }),
                             }),
-                        eB &&
+                        eP &&
                             (0, n.jsx)("div", {
                                 className: ta.QR,
                                 children: (0, n.jsx)(u.w, {
                                     type: "info",
-                                    message: C.intl.format(C.t["gQeg/R"], { handleClick: eq }),
+                                    message: C.intl.format(C.t["gQeg/R"], { handleClick: eB }),
                                     role: "none",
                                 }),
                             }),
                         (0, n.jsx)(tu, {
-                            suppressEmptyState: q && !B && $,
-                            smartEmptyState: B || f.isSearching ? null : el,
-                            messages: A,
-                            blockCount: S,
-                            ignoreCount: y,
-                            search: f,
-                            searchContext: x,
-                            renderEmbeds: p,
-                            onClick: ew,
-                            onScrollTo: ef,
+                            suppressEmptyState: B && !P && $,
+                            smartEmptyState: P || x.isSearching ? null : el,
+                            messages: S,
+                            blockCount: A,
+                            ignoreCount: I,
+                            search: x,
+                            searchContext: p,
+                            renderEmbeds: f,
+                            onClick: eT,
+                            onScrollTo: ex,
                             onBlockedResultsClick: R,
                             searchRequestAnalyticsId: j,
                             searchResultsQuery: v,
@@ -1948,7 +1949,7 @@ let td = [],
                     (0, n.jsx)(tl.A, {
                         className: ta.cu,
                         onPageChange: eD,
-                        offset: f.offset,
+                        offset: x.offset,
                         totalCount: eE,
                         pageSize: 25,
                         renderPageWrapper: eC,
@@ -1986,7 +1987,7 @@ function tg(e) {
                         let e = (0, eh.bS)(t),
                             n = eg.A.getSearchResultsQuery(e),
                             r = ed.A.getMessages(e);
-                        return null == n || null == r || 0 === r.length ? ex : em(r, (0, eh.dX)(n) ?? "", s, [es.A]);
+                        return null == n || null == r || 0 === r.length ? ep : em(r, (0, eh.dX)(n) ?? "", s, [es.A]);
                     },
                     [t, s],
                     a.My,
@@ -2009,7 +2010,7 @@ function tg(e) {
         g = r.useCallback(
             (e) => {
                 if (i.isSearching) return;
-                ew.A.updateSearchMode(t, e);
+                eT.A.updateSearchMode(t, e);
                 let s = eR.A.getSearchInputText(t);
                 null != s && eR.A.fetchMessages({ searchContext: t, searchQueryString: s, offset: 0 });
             },
@@ -2023,30 +2024,30 @@ function tg(e) {
             [t],
         ),
         {
-            searchResultsQuery: x,
-            searchResultsQueryId: f,
-            searchResultsQueryString: p,
+            searchResultsQuery: p,
+            contextualProperties: x,
+            searchResultsQueryString: f,
         } = (0, a.cf)(
             [eg.A],
             () => ({
                 searchResultsQuery: eg.A.getSearchResultsQuery(l),
-                searchResultsQueryId: eg.A.getSearchResultsQueryId(l),
+                contextualProperties: eg.A.getSearchResultsContextualProperties(l),
                 searchResultsQueryString: eg.A.getSearchResultsQueryString(l),
             }),
             [l],
         ),
-        j = r.useCallback((e) => ew.A.setShowBlockedResults(t, e), [t]),
-        A = r.useDeferredValue(
+        j = r.useCallback((e) => eT.A.setShowBlockedResults(t, e), [t]),
+        S = r.useDeferredValue(
             r.useMemo(
                 () => ({
                     search: i,
                     renderedMessages: c,
                     searchAnalyticsId: o,
-                    searchResultsQuery: x,
-                    searchResultsQueryId: f,
-                    searchResultsQueryString: p,
+                    searchResultsQuery: p,
+                    contextualProperties: x,
+                    searchResultsQueryString: f,
                 }),
-                [i, c, o, x, f, p],
+                [i, c, o, p, x, f],
             ),
         );
     return (0, n.jsxs)(n.Fragment, {
@@ -2054,31 +2055,34 @@ function tg(e) {
             (0, n.jsx)(th, {
                 smartSearchKeywordState: i,
                 searchContext: t,
-                search: A.search,
-                searchRequestAnalyticsId: A.searchAnalyticsId,
-                messages: A.renderedMessages,
+                search: S.search,
+                searchRequestAnalyticsId: S.searchAnalyticsId,
+                messages: S.renderedMessages,
                 ignoreCount: u,
                 blockCount: d,
-                renderEmbeds: ef.rs.useSetting(),
+                renderEmbeds: ex.rs.useSetting(),
                 onPageChange: m,
                 onSearchModeChange: g,
                 searchMode: h,
                 onBlockedResultsClick: j,
-                searchResultsQuery: A.searchResultsQuery,
-                searchResultsQueryId: A.searchResultsQueryId,
-                searchResultsQueryString: A.searchResultsQueryString,
+                searchResultsQuery: S.searchResultsQuery,
+                searchResultsQueryId: S.contextualProperties?.search_query_id ?? null,
+                searchResultsQueryString: S.searchResultsQueryString,
                 selectedChannelId: s,
             }),
             (0, n.jsx)(to, {
                 searchContext: t,
-                searchRequestAnalyticsId: A.searchAnalyticsId,
-                messages: A.renderedMessages,
-                searchOffset: A.search.offset,
+                contextualProperties: S.contextualProperties,
+                searchQueryString: S.searchResultsQueryString,
+                searchQuery: S.searchResultsQuery,
+                searchRequestAnalyticsId: S.searchAnalyticsId,
+                messages: S.renderedMessages,
+                searchOffset: S.search.offset,
                 searchLimit: 25,
-                searchHasError: A.search.hasError,
-                searchTotalResults: A.search.totalResults,
-                searchIsIndexing: A.search.isHistoricalIndexing,
-                isSearching: A.search.isSearching,
+                searchHasError: S.search.hasError,
+                searchTotalResults: S.search.totalResults,
+                searchIsIndexing: S.search.isHistoricalIndexing,
+                isSearching: S.search.isSearching,
             }),
         ],
     });

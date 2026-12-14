@@ -13,6 +13,7 @@ class _ {
     isHistoricalIndexing = !1;
     isFetching = !1;
     analyticsId = null;
+    contextualProperties = null;
     error = null;
     messages = null;
     documentsIndexed = 0;
@@ -40,24 +41,32 @@ class _ {
             (this.documentsIndexed = 0));
     }
     handleSearchSuccess(e, t) {
-        let { analyticsId: n, cursor: i, totalResults: r, doingHistoricalIndex: a, documentsIndexed: s } = e;
+        let {
+            analyticsId: n,
+            contextualProperties: i,
+            cursor: r,
+            totalResults: a,
+            doingHistoricalIndex: s,
+            documentsIndexed: l,
+        } = e;
         ((this.analyticsId = n),
+            (this.contextualProperties = i ?? null),
             (this.isFetching = !1),
             (this.isIndexing = !1),
             (this.isInitialFetchComplete = !0),
-            (this.isHistoricalIndexing = a),
+            (this.isHistoricalIndexing = s),
             (this.error = null),
-            (this.documentsIndexed = s),
-            (this.cursor = i));
-        let l = [...(this.messages ?? [])],
-            o = [];
+            (this.documentsIndexed = l),
+            (this.cursor = r));
+        let o = [...(this.messages ?? [])],
+            d = [];
         return (
             t.forEach((e) => {
-                this.messageIds.has(e.id) || (this.messageIds.add(e.id), l.push(e), o.push(e));
+                this.messageIds.has(e.id) || (this.messageIds.add(e.id), o.push(e), d.push(e));
             }),
-            (this.messages = l),
-            (this.totalResults = r),
-            o
+            (this.messages = o),
+            (this.totalResults = a),
+            d
         );
     }
 }
@@ -99,6 +108,9 @@ class g extends i.Ay.Store {
     }
     getTotalCount(e) {
         return h(e).totalResults;
+    }
+    getContextualProperties(e) {
+        return h(e).contextualProperties;
     }
     getIsInitialFetchComplete(e) {
         return h(e).isInitialFetchComplete;

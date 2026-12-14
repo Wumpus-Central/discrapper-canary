@@ -5,8 +5,8 @@ var r = s(477900),
     l = s(138298),
     c = s(734057),
     u = s(203982),
-    d = s(256796),
-    h = s(822382),
+    h = s(256796),
+    d = s(822382),
     o = s(23667),
     _ = s(956467),
     S = s(844902),
@@ -17,32 +17,31 @@ var r = s(477900),
     y = s(921242),
     R = s(652215);
 function f(e) {
-    let t = (0, h.bS)(e);
-    (A.A.clearSearchQueryText(e), d.A.clearSearchMessages(t), o.A.cleanUp(t), _.A.cleanUp(t));
+    let t = (0, d.bS)(e);
+    (A.A.clearSearchQueryText(e), h.A.clearSearchMessages(t), o.A.cleanUp(t), _.A.cleanUp(t));
 }
 function T(e) {
     let { searchContext: t, searchQueryString: s, searchQuery: r, offset: a, includeSmartSearch: i } = e,
-        n = (0, h.bS)(t);
-    (d.A.clearSearchMessages(n),
-        A.A.setShowNoResultsAlt(t),
-        A.A.setShowBlockedResults(t, !1),
-        A.A.updateSearchResultsQuery({
-            searchContext: t,
-            queryString: s,
-            query: r,
-            queryId: S.A.getQueryId(t),
-            offset: a,
-            isNewSearch: i,
-        }),
+        n = (0, d.bS)(t);
+    (h.A.clearSearchMessages(n), A.A.setShowNoResultsAlt(t), A.A.setShowBlockedResults(t, !1));
+    let l = (0, d.O6)(t, S.A);
+    (A.A.updateSearchResultsQuery({
+        searchContext: t,
+        queryString: s,
+        query: r,
+        contextualProperties: l,
+        offset: a,
+        isNewSearch: i,
+    }),
         A.A.addSearchHistoryItem(t, s));
 }
 function w(e) {
     let { searchContext: t, searchQueryString: s, searchEverywhere: r, offset: a, includeSmartSearch: l = !1 } = e,
-        c = (0, h.bS)(t),
+        c = (0, d.bS)(t),
         u = E.A.getSearchMode(c) ?? y.z,
         o = { offset: a };
     (t.type === R.I4_.DMS
-        ? d.A.fetchTabMessages({
+        ? h.A.fetchTabMessages({
               searchContext: t,
               searchTabs: [p.$H.MESSAGES],
               searchQueryString: s,
@@ -56,13 +55,13 @@ function w(e) {
                   T({ searchContext: t, searchQueryString: s, searchQuery: r, offset: a, includeSmartSearch: l });
               },
           })
-        : d.A.fetchMessages({
+        : h.A.fetchMessages({
               searchContext: t,
               searchQueryString: s,
               pagination: o,
               searchMode: u,
               searchEverywhere: r,
-              searchAnalyticsIds: (0, h.VI)(t, S.A),
+              searchAnalyticsIds: (0, d.VI)(t, S.A),
               onFetchStart: (e) => {
                   let { searchQueryString: s, searchQuery: r } = e;
                   T({ searchContext: t, searchQueryString: s, searchQuery: r, offset: a, includeSmartSearch: l });
@@ -72,14 +71,14 @@ function w(e) {
             null != (0, n.W)(t, s) &&
             i.$({ searchContext: t, searchQueryString: s, SearchSessionAnalyticsManager: S.A }));
 }
-function I(e) {
-    let t = (0, h.bS)(e);
+function m(e) {
+    let t = (0, d.bS)(e);
     return E.A.getQueryText(t) ?? null;
 }
-function m(e, t) {
+function C(e, t) {
     A.A.updateSearchQueryText(e, t.slice(0, 512));
 }
-function C(e) {
+function I(e) {
     u._.dispatch(R.jej.SET_SEARCH_QUERY, e);
 }
 s.d(
@@ -89,37 +88,37 @@ s.d(
         A: {
             cleanUpSearchState: f,
             fetchMessages: w,
-            setSearchInputText: m,
+            setSearchInputText: C,
             appendToSearchInputText: function (e, t) {
-                let s = I(e);
+                let s = m(e);
                 null == s ||
-                    C({
+                    I({
                         query: s.endsWith(" ") ? s + t : s + " " + t,
                         replace: !0,
                         performSearch: !0,
                         searchQuerySource: p.Q_.SEARCH_RESULTS_HINT,
                     });
             },
-            getSearchInputText: I,
+            getSearchInputText: m,
             setSearchQuery: function (e) {
                 let { query: t, performSearch: s, replace: r, resultsState: a, searchQuerySource: i } = e,
                     { mode: n, cursorScope: l } = a,
                     c = 0;
                 null != n.token ? (c = n.token.start) : l?.currentToken != null && (c = l.currentToken.end);
                 let u = null != n.token ? n.token.end : c;
-                C({ query: t, anchor: c, focus: u, performSearch: s, replace: r, searchQuerySource: i });
+                I({ query: t, anchor: c, focus: u, performSearch: s, replace: r, searchQuerySource: i });
             },
-            dispatchSetSearchQuery: C,
+            dispatchSetSearchQuery: I,
             transitionStateToSearchContext: function (e, t, s) {
-                let r = (0, h.bS)(e),
+                let r = (0, d.bS)(e),
                     a = E.A.getQueryText(r);
                 if (null == a) return;
-                let i = t.type === R.I4_.CHANNEL ? (0, h.EH)(a) : a;
-                m(t, (i = i.trim()));
+                let i = t.type === R.I4_.CHANNEL ? (0, d.EH)(a) : a;
+                C(t, (i = i.trim()));
                 let n = E.A.getSearchMode(r);
                 (A.A.updateSearchMode(t, n ?? y.z), S.A.transferSession(e, t));
-                let c = (0, h._o)(i),
-                    u = (0, h.Zf)(c);
+                let c = (0, d._o)(i),
+                    u = (0, d.Zf)(c);
                 (S.A.refreshQueryId(t),
                     (0, g.fd)({
                         searchContext: t,
@@ -128,8 +127,8 @@ s.d(
                         searchQuerySource: p.Q_.SEARCH_XDM_SETTINGS,
                     }),
                     w({ searchContext: t, searchQueryString: i, offset: 0 }));
-                let o = (0, h.bS)(t);
-                (l.A.setSelectedSearchContext(o), A.A.clearSearchQueryText(e), d.A.clearSearchMessages(r), s?.());
+                let o = (0, d.bS)(t);
+                (l.A.setSelectedSearchContext(o), A.A.clearSearchQueryText(e), h.A.clearSearchMessages(r), s?.());
             },
             cleanUpPrivateChannelSearchState: function () {
                 E.A.getSearchStateIds().forEach((e) => {
