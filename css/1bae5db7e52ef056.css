@@ -66,6 +66,10 @@ screen and (max-width:485px) {
     padding-bottom: var(--space-24)
 }
 
+.trailingText_5tvYxx {
+    overflow: hidden
+}
+
 .divider_5tvYxx {
     border-block-start: 1px solid var(--border-muted);
     margin-block-start: var(--space-8)
@@ -214,4 +218,4 @@ screen and (max-width:485px) {
     margin: 0
 }
 
-/*# sourceMappingURL=6b976455bd67ee64.css.map*/
+/*# sourceMappingURL=1bae5db7e52ef056.css.map*/

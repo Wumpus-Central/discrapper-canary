@@ -5,6 +5,7 @@ t.exports = {
     wx: "header_5tvYxx",
     rf: "body_5tvYxx",
     lM: "successHeader_5tvYxx",
+    qF: "trailingText_5tvYxx",
     qr: "footer_5tvYxx",
     qI: "listContainer_5tvYxx",
     lD: "listElement_5tvYxx",

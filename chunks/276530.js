@@ -13,15 +13,15 @@ var l = n(477900),
     m = n(521489),
     x = n(568602),
     f = n(775602),
-    v = n(531685),
+    y = n(531685),
     A = n(203982),
-    y = n(140735),
+    v = n(140735),
     p = n(534514),
     j = n(707554),
     S = n(964486);
 (n(667532), n(134528), n(947204));
-var N = n(503698),
-    E = n.n(N),
+var E = n(503698),
+    N = n.n(E),
     b = n(607399),
     C = n(408278),
     I = n(477155),
@@ -91,12 +91,12 @@ function z(e) {
         }),
     });
 }
-var V = n(444493);
-function H(e) {
+var H = n(444493);
+function X(e) {
     let { icon: t, label: n, onClick: r } = e;
     return (0, l.jsx)(C.K, { onClick: r, icon: t, size: "sm", variant: "icon-only", "aria-label": n });
 }
-function X(e) {
+function V(e) {
     let { setting: t, onClose: n } = e,
         r = (0, w.NC)(),
         i =
@@ -115,21 +115,21 @@ function X(e) {
         theme: r,
         children: (e) =>
             (0, l.jsxs)("div", {
-                className: E()(V.$Q, e, { [V.HW]: a || o }),
+                className: N()(H.$Q, e, { [H.HW]: a || o }),
                 children: [
                     (0, l.jsxs)(k.B, {
                         direction: "horizontal",
                         align: "center",
-                        className: V.y9,
+                        className: H.y9,
                         children: [
                             a &&
-                                (0, l.jsx)(H, {
+                                (0, l.jsx)(X, {
                                     icon: P.ChevronLargeLeftIcon,
                                     onClick: () => M.A.setState({ showNavigationMobile: !0 }),
                                     label: F.intl.string(F.t["13/7kX"]),
                                 }),
                             o &&
-                                (0, l.jsx)(H, {
+                                (0, l.jsx)(X, {
                                     icon: I.ArrowSmallLeftIcon,
                                     onClick: () => D.A.navigate(s.key),
                                     label: F.intl.string(F.t["13/7kX"]),
@@ -137,7 +137,7 @@ function X(e) {
                             null != t && (0, l.jsx)(z, { path: i }),
                         ],
                     }),
-                    (0, l.jsx)(H, { icon: T.XLargeIcon, onClick: n, label: F.intl.string(F.t.cpT0Cq) }),
+                    (0, l.jsx)(X, { icon: T.XLargeIcon, onClick: n, label: F.intl.string(F.t.cpT0Cq) }),
                 ],
             }),
     });
@@ -146,10 +146,10 @@ let U = r.memo(function (e) {
     let { onClose: t, setting: n } = e,
         r = M.A.useField("showNavigationMobile");
     return (0, l.jsxs)("div", {
-        className: E()(V.Qs, { [V.Hw]: b.Fr, [V.n7]: r }),
+        className: N()(H.Qs, { [H.Hw]: b.Fr, [H.n7]: r }),
         children: [
-            (0, l.jsx)(X, { setting: n, onClose: t }),
-            (0, l.jsx)("div", { className: V.yp, children: null != n && (0, l.jsx)(B.A, { node: n }) }),
+            (0, l.jsx)(V, { setting: n, onClose: t }),
+            (0, l.jsx)("div", { className: H.yp, children: null != n && (0, l.jsx)(B.A, { node: n }) }),
         ],
     });
 });
@@ -158,8 +158,8 @@ var q = n(837381),
     Y = n(741918),
     $ = n(516521),
     W = n(928039),
-    Z = n(263775),
-    Q = n(199966),
+    Q = n(263775),
+    Z = n(199966),
     J = n(466448),
     ee = n(397274);
 function et(e, t, n) {
@@ -217,7 +217,7 @@ function ex(e) {
                         O.D,
                         {
                             onClick: n,
-                            className: E()(eg.AS, { [eg.vu]: i }),
+                            className: N()(eg.AS, { [eg.vu]: i }),
                             ...e,
                             role: "link",
                             "aria-current": i ? "location" : void 0,
@@ -254,7 +254,7 @@ function ef(e) {
         }
     }, [a]);
     let f = r.useRef(null),
-        [v, A] = r.useState(a ? "auto" : "0");
+        [y, A] = r.useState(a ? "auto" : "0");
     return (
         (t = r.useRef(null)),
         (n = r.useRef(new Set())),
@@ -323,11 +323,11 @@ function ef(e) {
         }, [s, o]),
         (0, l.jsx)("div", {
             className: eg.lK,
-            style: { height: v, opacity: +!!a },
+            style: { height: y, opacity: +!!a },
             ref: f,
             children:
                 g &&
-                (0, l.jsx)(ev, {
+                (0, l.jsx)(ey, {
                     index: x,
                     activeKey: h,
                     categories: c,
@@ -348,7 +348,7 @@ function ef(e) {
         })
     );
 }
-function ev(e) {
+function ey(e) {
     let { index: t, activeKey: n, categories: i, visibleContent: s, dismissibleBadges: a, onMount: o } = e,
         {
             thumbRef: c,
@@ -412,7 +412,7 @@ function ev(e) {
                 "aria-hidden": "true",
                 ref: u,
                 children: (0, l.jsx)(eo.animated.div, {
-                    className: E()(eg.FF, { [eg.R]: null == n }),
+                    className: N()(eg.FF, { [eg.R]: null == n }),
                     style: h,
                     ref: c,
                 }),
@@ -438,7 +438,7 @@ function ev(e) {
     });
 }
 var eA = n(686380);
-function ey(e) {
+function ev(e) {
     let {
             onClick: t,
             active: n,
@@ -456,7 +456,7 @@ function ey(e) {
             useTitle: x,
             variant: f = "default",
         } = s,
-        v = x?.(),
+        y = x?.(),
         A = (function (e) {
             switch (e) {
                 case "default":
@@ -465,7 +465,7 @@ function ey(e) {
                     return "text-feedback-critical";
             }
         })(f),
-        y = (function (e) {
+        v = (function (e) {
             switch (e) {
                 case "default":
                     return "currentColor";
@@ -494,7 +494,7 @@ function ey(e) {
                 role: "link",
                 "aria-current": n ? "page" : void 0,
                 "aria-expanded": i,
-                className: E()(eA.AS, { [eA.vu]: n, [eA.RD]: "destructive" === f }),
+                className: N()(eA.AS, { [eA.vu]: n, [eA.RD]: "destructive" === f }),
                 onClick: t,
                 children: [
                     null != g
@@ -502,8 +502,8 @@ function ey(e) {
                         : (0, l.jsxs)("div", {
                               className: eA.Ly,
                               children: [
-                                  (0, l.jsx)(h, { color: y, size: em, className: eA.Kk }),
-                                  (0, l.jsx)(a.E, { variant: "body-md/medium", color: A, children: v }),
+                                  (0, l.jsx)(h, { color: v, size: em, className: eA.Kk }),
+                                  (0, l.jsx)(a.E, { variant: "body-md/medium", color: A, children: y }),
                               ],
                           }),
                     j,
@@ -517,7 +517,7 @@ function ep(e) {
     let { node: t, visibleContent: n, dismissibleBadges: i, hoisted: s = !1 } = e,
         a = r.useMemo(() => t.layout[0], [t]),
         o = M.A.useField("currentPanelKey"),
-        { accessibleDirectory: c } = (0, Q._)(),
+        { accessibleDirectory: c } = (0, Z._)(),
         u = a?.key === o,
         d = r.useMemo(() => {
             if (null == o) return !1;
@@ -552,7 +552,7 @@ function ep(e) {
         ),
         f = r.useMemo(() => et(t.key, n, i), [t.key, n, i]);
     return s
-        ? (0, l.jsx)(ey, {
+        ? (0, l.jsx)(ev, {
               panelKey: a?.key,
               onClick: g,
               active: d,
@@ -564,7 +564,7 @@ function ep(e) {
         : (0, l.jsx)(q.tG, {
               id: a?.key ?? t.key,
               children: (e) =>
-                  (0, l.jsx)(ey, {
+                  (0, l.jsx)(ev, {
                       panelKey: a?.key,
                       onClick: g,
                       active: d,
@@ -582,7 +582,7 @@ function eS(e) {
         c = M.A.useField("showNavigationMobile"),
         u = r.useRef(null),
         [d] = r.useState(n),
-        { accessibleDirectory: h } = (0, Q._)(),
+        { accessibleDirectory: h } = (0, Z._)(),
         g = r.useMemo(() => {
             let e, t, n, l;
             return (
@@ -624,7 +624,7 @@ function eS(e) {
                 }
             );
         }, [d, h]),
-        [m] = (0, Z.kn)(g.allDismissibleContents);
+        [m] = (0, Q.kn)(g.allDismissibleContents);
     r.useEffect(() => {
         J.A.registerBadges(g, m);
     }, [g, m]);
@@ -638,22 +638,22 @@ function eS(e) {
                 [e, t]
             );
         }, [n.layout]),
-        v = (0, w.NC)(),
+        y = (0, w.NC)(),
         A = (0, W.A)("settings-sidebar", u, { orientation: Y.Gl.VERTICAL, defaultFocused: t }),
-        [S, N] = r.useState(!1),
+        [S, E] = r.useState(!1),
         I = r.useCallback(() => {
             let e = u.current?.getScrollerNode();
-            N(null != e && e.scrollTop > 12);
+            E(null != e && e.scrollTop > 12);
         }, []),
         k = r.useId();
     return (0, l.jsx)(_.N, {
-        theme: v,
+        theme: y,
         children: (e) =>
             (0, l.jsxs)("aside", {
                 "aria-labelledby": k,
-                className: E()(ej.pz, e, { [ej.Hw]: b.Fr, [ej.n7]: c }),
+                className: N()(ej.pz, e, { [ej.Hw]: b.Fr, [ej.n7]: c }),
                 children: [
-                    (0, l.jsx)(y.A, {
+                    (0, l.jsx)(v.A, {
                         children: (0, l.jsx)(p.D, {
                             variant: "body-sm/semibold",
                             id: k,
@@ -663,7 +663,7 @@ function eS(e) {
                     (0, l.jsxs)(j.F, {
                         children: [
                             (0, l.jsxs)("div", {
-                                className: E()(ej.gM, { [ej.to]: S }),
+                                className: N()(ej.gM, { [ej.to]: S }),
                                 children: [
                                     b.Fr &&
                                         (0, l.jsx)("div", {
@@ -679,7 +679,7 @@ function eS(e) {
                                     (0, l.jsx)("div", {
                                         children: x.map((e) =>
                                             (0, l.jsx)(
-                                                eN,
+                                                eE,
                                                 { section: e, visibleContent: m, dismissibleBadges: g },
                                                 e.key,
                                             ),
@@ -711,7 +711,7 @@ function eS(e) {
                                                         ref: t,
                                                         children: f.map((e) =>
                                                             (0, l.jsx)(
-                                                                eE,
+                                                                eN,
                                                                 { section: e, visibleContent: m, dismissibleBadges: g },
                                                                 e.key,
                                                             ),
@@ -730,7 +730,7 @@ function eS(e) {
             }),
     });
 }
-function eN(e) {
+function eE(e) {
     let { section: t, visibleContent: n, dismissibleBadges: r } = e;
     return (0, l.jsx)("div", {
         className: ej.uW,
@@ -742,7 +742,7 @@ function eN(e) {
         }),
     });
 }
-function eE(e) {
+function eN(e) {
     let { section: t, visibleContent: n, dismissibleBadges: i } = e,
         s = t.useTitle?.() ?? F.intl.string(F.t["3D5yo/"]),
         a = r.useId();
@@ -751,7 +751,7 @@ function eE(e) {
         "aria-labelledby": a,
         children: [
             t.hideTitle
-                ? (0, l.jsx)(y.A, { children: (0, l.jsx)(p.D, { id: a, variant: "heading-xs/medium", children: s }) })
+                ? (0, l.jsx)(v.A, { children: (0, l.jsx)(p.D, { id: a, variant: "heading-xs/medium", children: s }) })
                 : (0, l.jsx)("div", {
                       className: ej.a9,
                       children: (0, l.jsx)(p.D, {
@@ -789,27 +789,27 @@ function e_(e) {
         } = e,
         g = M.A.useField("currentPanelKey"),
         { node: m, visibleDirectory: x, accessibleDirectory: f } = (0, eC.Ay)(t, d ?? ""),
-        v = null != n && x.entry(n)?.parentPanelKey != null ? n : i,
+        y = null != n && x.entry(n)?.parentPanelKey != null ? n : i,
         A = r.useMemo(() => {
-            let e = f.entry(g ?? v)?.parentPanelKey;
+            let e = f.entry(g ?? y)?.parentPanelKey;
             if (null != e) return f.getPanelOrThrow(e);
-        }, [g, f, v]),
-        { navigateWithValidation: N } = (0, eb.L_)(),
-        E = r.useMemo(() => () => N(s), [N, s]);
+        }, [g, f, y]),
+        { navigateWithValidation: E } = (0, eb.L_)(),
+        N = r.useMemo(() => () => E(s), [E, s]);
     r.useEffect(() => {
         D.A.init({
             accessibleDirectory: f,
             onViewChange: c,
             navigateWithValidation: (e, t) => {
-                (null == x.entry(e) && h?.(), N(t));
+                (null == x.entry(e) && h?.(), E(t));
             },
-            closeWithValidation: E,
+            closeWithValidation: N,
         });
-    }, [f, N, c, h, x, E]);
+    }, [f, E, c, h, x, N]);
     let [b, C] = r.useState(!0);
     (0, S.Ay)(
         () => (
-            D.A.navigate(v, { animatePanelScroll: !1, animateSidebarScroll: !1, showNavigationMobile: null == n }),
+            D.A.navigate(y, { animatePanelScroll: !1, animateSidebarScroll: !1, showNavigationMobile: null == n }),
             C(!1),
             () => {
                 (J.A.reset(), D.A.reset(), ee.A.reset(), M.A.resetState());
@@ -820,23 +820,23 @@ function e_(e) {
         _ = null != g ? x.get(g) : void 0,
         k = b ? void 0 : (_ ?? A),
         P = k?.useTitle() ?? F.intl.string(F.t["3D5yo/"]);
-    return (0, l.jsx)(Q.x.Provider, {
+    return (0, l.jsx)(Z.x.Provider, {
         value: I,
         children: (0, l.jsxs)("div", {
             className: eI.k,
             children: [
-                (0, l.jsx)(y.A, { children: (0, l.jsx)(p.D, { variant: "body-sm/semibold", children: P }) }),
+                (0, l.jsx)(v.A, { children: (0, l.jsx)(p.D, { variant: "body-sm/semibold", children: P }) }),
                 (0, l.jsxs)(j.F, {
                     children: [
                         (0, l.jsx)(eS, {
                             currentPanelKey: g,
                             root: m,
-                            onClose: E,
+                            onClose: N,
                             footer: a,
                             emptyState: u,
                             searchBar: o,
                         }),
-                        (0, l.jsx)(U, { onClose: E, setting: k }),
+                        (0, l.jsx)(U, { onClose: N, setting: k }),
                     ],
                 }),
             ],
@@ -860,28 +860,28 @@ function eT(e) {
             searchBar: d,
             ...h
         } = e,
-        [y, p] = r.useState(!1),
+        [v, p] = r.useState(!1),
         [j, S] = r.useState(1.4),
-        N = r.useRef(null),
-        E = (0, g.bG)([f.Ay], () => f.Ay.useReducedMotion),
-        b = (0, g.bG)([v.A], () => v.A.isFocused());
+        E = r.useRef(null),
+        N = (0, g.bG)([f.Ay], () => f.Ay.useReducedMotion),
+        b = (0, g.bG)([y.A], () => y.A.isFocused());
     return (
         r.useEffect(() => {
             function e(e) {
                 let { intensity: t, duration: n } = e;
-                !E &&
+                !N &&
                     b &&
-                    (p(!0), S(t ?? 1.4), clearTimeout(N.current), (N.current = setTimeout(() => p(!1), n ?? 1e3)));
+                    (p(!0), S(t ?? 1.4), clearTimeout(E.current), (E.current = setTimeout(() => p(!1), n ?? 1e3)));
             }
             return (
                 A._.subscribe(eP.jej.SHAKE_SETTINGS_MODAL, e),
                 () => {
-                    (A._.unsubscribe(eP.jej.SHAKE_SETTINGS_MODAL, e), clearTimeout(N.current));
+                    (A._.unsubscribe(eP.jej.SHAKE_SETTINGS_MODAL, e), clearTimeout(E.current));
                 }
             );
-        }, [E, b]),
+        }, [N, b]),
         (0, l.jsx)(x.b, {
-            isShaking: y,
+            isShaking: v,
             intensity: j,
             children: (0, l.jsx)(m.N, {
                 ...h,
@@ -912,29 +912,29 @@ var ew = n(46653),
     eG = n(265872),
     eK = n(975807),
     ez = n(212031),
-    eV = n(975571),
-    eH = n(481613),
-    eX = n.n(eH),
+    eH = n(975571),
+    eX = n(481613),
+    eV = n.n(eX),
     eU = n(77729),
     eq = n(521502),
     eY = n(915089),
     e$ = n(206845),
     eW = n(253400),
-    eZ = n(415443),
-    eQ = n(592739);
+    eQ = n(415443),
+    eZ = n(592739);
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "694485",
-        r = "19b94e34505b4ecdc6e78e64b192d703936de262".substring(0, 7),
+        n = "694490",
+        r = "49481d5cf40b1cdd5d95d03a116324788c83424f".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eZ.A)("1797246985506", !1) : null,
+        u = null != c ? (0, eQ.A)("1797248329857", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
-            let e = eX()?.os?.toString();
+            let e = eV()?.os?.toString();
             if (null == e || null == eU.A) return null;
             let t = eU.A.os.release,
                 [n, l, r] = eW.Ay.parsedOSRelease;
@@ -960,10 +960,10 @@ function eJ() {
                         (0, l.jsxs)(O.D, {
                             ...u,
                             "aria-describedby": e,
-                            className: E()(eQ.vk, eQ.oE),
+                            className: N()(eZ.vk, eZ.oE),
                             children: [
                                 (0, l.jsxs)("div", {
-                                    className: eQ.Cr,
+                                    className: eZ.Cr,
                                     "data-mtctest-ignore": "true",
                                     children: [
                                         (0, l.jsxs)(a.E, {
@@ -975,7 +975,7 @@ function eJ() {
                                                 " ",
                                                 n,
                                                 " ",
-                                                (0, l.jsxs)("span", { className: eQ.Pc, children: ["(", r, ")"] }),
+                                                (0, l.jsxs)("span", { className: eZ.Pc, children: ["(", r, ")"] }),
                                             ],
                                         }),
                                         null != i &&
@@ -987,7 +987,7 @@ function eJ() {
                                                     i,
                                                     null != o &&
                                                         (0, l.jsxs)("span", {
-                                                            className: eQ.GI,
+                                                            className: eZ.GI,
                                                             children: [" ", o.toLowerCase()],
                                                         }),
                                                     null != s && (0, l.jsxs)("span", { children: [" (", s, ")"] }),
@@ -1001,14 +1001,14 @@ function eJ() {
                                         variant: "footnote/normal",
                                         color: "text-muted",
                                         children: (0, l.jsxs)("span", {
-                                            className: eQ.Pc,
+                                            className: eZ.Pc,
                                             children: ["Build Override: ", c.id, d],
                                         }),
                                     }),
                             ],
                         }),
                 }),
-                (0, l.jsx)(y.A, { id: e, children: F.intl.string(F.t["9Al4Qd"]) }),
+                (0, l.jsx)(v.A, { id: e, children: F.intl.string(F.t["9Al4Qd"]) }),
             ],
         })
     );
@@ -1033,7 +1033,7 @@ function e1(e) {
                 (0, l.jsx)(eL.Dr, {
                     id: "support",
                     label: F.intl.string(F.t["Yl/Riu"]),
-                    action: () => (0, eK.A)(eV.C),
+                    action: () => (0, eK.A)(eH.C),
                 }),
             ],
         }),
@@ -1082,7 +1082,7 @@ function e5() {
                                 ...t,
                                 ref: e,
                                 useDefaultUnderlineStyles: !1,
-                                className: E()(e0.Mj, { [e0.vu]: n.isShown }),
+                                className: N()(e0.Mj, { [e0.vu]: n.isShown }),
                                 children: (0, l.jsx)(a.E, {
                                     tag: "span",
                                     variant: "footnote/normal",
@@ -1098,8 +1098,8 @@ function e5() {
 }
 var e2 = n(402651),
     e4 = n(669067),
-    e3 = n(830543),
-    e6 = n(953056);
+    e6 = n(830543),
+    e3 = n(953056);
 let e8 = new Set([eD.X.PROFILE_PANEL, eD.X.SUBSCRIPTIONS_PANEL, eD.X.FAMILY_CENTER_PANEL, eD.X.POGGERMODE_PANEL]),
     e9 = new Map([[eD.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
 function e7(e) {
@@ -1111,7 +1111,7 @@ function e7(e) {
         [g, m] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == eR.default.getCurrentUser() && (m(!0), (0, e3.default)());
+            null == eR.default.getCurrentUser() && (m(!0), (0, e6.default)());
         }
         return (
             ew.default.addChangeListener(e),
@@ -1167,14 +1167,14 @@ function te() {
             [],
         ),
         (0, l.jsx)("div", {
-            className: e6.P,
+            className: e3.P,
             children: (0, l.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, l.jsxs)("div", {
-        className: e6.t,
+        className: e3.t,
         children: [
             (0, l.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, l.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),
