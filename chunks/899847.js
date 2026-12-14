@@ -7,30 +7,29 @@ var i = n(620632),
     d = n(761821),
     c = n(129230),
     u = n(842144),
-    _ = n(191627),
-    E = n(652215),
-    A = n(835002);
-async function f(e) {
+    _ = n(865318),
+    E = n(191627),
+    A = n(652215),
+    f = n(835002);
+async function h(e) {
     let t = new Set();
     (e.forEach((e) => {
-        if (null != e.invoice_items && e.invoice_items.length > 0) {
-            let n = e.invoice_items[0];
-            null != n.sku_id && t.add(n.sku_id);
-        }
+        let n = (0, _.L)(e.invoice_items)?.sku_id;
+        null != n && t.add(n);
     }),
         await Promise.all(Array.from(t).map((e) => (0, s.RE)(e))));
 }
-async function h(e) {
+async function I(e) {
     let t = new Set();
     (e.forEach((e) => {
         null != e.sku_id && t.add(e.sku_id);
     }),
         await Promise.all(Array.from(t).map((e) => (0, s.RE)(e))));
 }
-let I = new Map(),
-    p = new Map();
-function m() {
-    l.A.showFailedToast(A.OB.FAMILY_CENTER_TEEN_SETTINGS_LOAD_ERROR);
+let p = new Map(),
+    m = new Map();
+function g() {
+    l.A.showFailedToast(f.OB.FAMILY_CENTER_TEEN_SETTINGS_LOAD_ERROR);
 }
 n.d(
     t,
@@ -42,7 +41,7 @@ n.d(
                     { showLoading: t = !0 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
                 t && a.h.dispatch({ type: "FAMILY_CENTER_FETCH_START" });
                 try {
-                    e = await i.Bo.get({ url: E.Rsh.FAMILY_CENTER_TEEN_ACTIVITY_ME, rejectWithError: (0, i.fT)() });
+                    e = await i.Bo.get({ url: A.Rsh.FAMILY_CENTER_TEEN_ACTIVITY_ME, rejectWithError: (0, i.fT)() });
                 } catch {
                     return (a.h.dispatch({ type: "FAMILY_CENTER_INITIAL_LOAD_FAILURE" }), null);
                 }
@@ -66,8 +65,8 @@ n.d(
                         gifts: r?.gifts ?? [],
                     };
                 return (
-                    null != d.invoices && d.invoices.length > 0 && (await f(d.invoices)),
-                    null != d.gifts && d.gifts.length > 0 && (await h(d.gifts)),
+                    null != d.invoices && d.invoices.length > 0 && (await h(d.invoices)),
+                    null != d.gifts && d.gifts.length > 0 && (await I(d.gifts)),
                     a.h.dispatch({
                         type: "FAMILY_CENTER_INITIAL_LOAD",
                         familyCenterTeenActivity: d,
@@ -87,7 +86,7 @@ n.d(
             },
             async fetchLinkedUsers() {
                 let { body: e } = await i.Bo.get({
-                        url: E.Rsh.FAMILY_CENTER_LINKED_USERS,
+                        url: A.Rsh.FAMILY_CENTER_LINKED_USERS,
                         rejectWithError: (0, i.fT)(),
                     }),
                     t = { linkedUsers: e.linked_users, users: e.users };
@@ -95,7 +94,7 @@ n.d(
             },
             async getConnectionPrerequisites(e, t) {
                 let { body: n } = await i.Bo.get({
-                    url: E.Rsh.FAMILY_CENTER_CONNECTION_PREREQUISITES,
+                    url: A.Rsh.FAMILY_CENTER_CONNECTION_PREREQUISITES,
                     query: { teen_id: e, link_code: t },
                     rejectWithError: !0,
                 });
@@ -109,7 +108,7 @@ n.d(
             },
             async requestLink(e, t) {
                 let { body: n } = await i.Bo.post({
-                        url: E.Rsh.FAMILY_CENTER_LINKED_USERS,
+                        url: A.Rsh.FAMILY_CENTER_LINKED_USERS,
                         body: { recipient_id: e, code: t },
                         rejectWithError: (0, i.fT)(),
                     }),
@@ -119,7 +118,7 @@ n.d(
             async fetchTeenActivity(e) {
                 let t;
                 a.h.dispatch({ type: "FAMILY_CENTER_FETCH_START" });
-                let n = E.Rsh.FAMILY_CENTER_TEEN_ACTIVITY(e);
+                let n = A.Rsh.FAMILY_CENTER_TEEN_ACTIVITY(e);
                 try {
                     t = await i.Bo.get({ url: n, rejectWithError: (0, i.fT)() });
                 } catch (e) {
@@ -145,8 +144,8 @@ n.d(
                         gifts: s?.gifts ?? [],
                     };
                 return (
-                    l.invoices && l.invoices.length > 0 && (await f(l.invoices)),
-                    l.gifts && l.gifts.length > 0 && (await h(l.gifts)),
+                    l.invoices && l.invoices.length > 0 && (await h(l.invoices)),
+                    l.gifts && l.gifts.length > 0 && (await I(l.gifts)),
                     a.h.dispatch({ type: "FAMILY_CENTER_TEEN_ACTIVITY_FETCH_SUCCESS", familyCenterTeenActivity: l }),
                     null != r.restricted_schedule &&
                         a.h.dispatch({
@@ -159,7 +158,7 @@ n.d(
             },
             async fetchMoreTeenActivity(e, t, n, r) {
                 let { body: s } = await i.Bo.get({
-                        url: E.Rsh.FAMILY_CENTER_TEEN_ACTIVITY_MORE(e, t, n, r),
+                        url: A.Rsh.FAMILY_CENTER_TEEN_ACTIVITY_MORE(e, t, n, r),
                         rejectWithError: (0, i.fT)(),
                     }),
                     { teen_audit_log: l } = s,
@@ -177,8 +176,8 @@ n.d(
                         gifts: l?.gifts ?? [],
                     };
                 return (
-                    c.default.track(E.HAw.FAMILY_CENTER_ACTION, {
-                        action: _.qb.LoadMore,
+                    c.default.track(A.HAw.FAMILY_CENTER_ACTION, {
+                        action: E.qb.LoadMore,
                         selected_teen_id: e,
                         action_display_type: t,
                     }),
@@ -193,12 +192,12 @@ n.d(
                 a.h.dispatch({ type: "FAMILY_CENTER_HANDLE_TAB_SELECT", tab: e });
             },
             async fetchTeenSettingsAndConsents(e) {
-                let t = I.get(e);
+                let t = p.get(e);
                 if (null != t) return t;
                 let n = (async function (e) {
                     try {
                         let { body: t } = await i.Bo.get({
-                                url: E.Rsh.FAMILY_CENTER_TEEN_SETTINGS_AND_CONSENTS(e),
+                                url: A.Rsh.FAMILY_CENTER_TEEN_SETTINGS_AND_CONSENTS(e),
                                 rejectWithError: (0, i.fT)(),
                             }),
                             { settings: n, consents: r } = t;
@@ -209,44 +208,44 @@ n.d(
                             consents: r,
                         });
                     } catch {
-                        let t = p.get(e);
-                        null != t && t.size > 0 ? t.forEach((e) => e()) : m();
+                        let t = m.get(e);
+                        null != t && t.size > 0 ? t.forEach((e) => e()) : g();
                     }
                 })(e);
-                I.set(e, n);
+                p.set(e, n);
                 try {
                     await n;
                 } finally {
-                    I.delete(e);
+                    p.delete(e);
                 }
             },
             onTeenSettingsLoadFailure(e, t) {
-                let n = p.get(e) ?? new Set();
+                let n = m.get(e) ?? new Set();
                 return (
                     n.add(t),
-                    p.set(e, n),
+                    m.set(e, n),
                     () => {
-                        (n.delete(t), 0 === n.size && p.delete(e));
+                        (n.delete(t), 0 === n.size && m.delete(e));
                     }
                 );
             },
-            showTeenSettingsLoadErrorToast: m,
+            showTeenSettingsLoadErrorToast: g,
             async updateTeenSettings(e, t, n) {
                 let s = (0, o.f)(r.nT, t),
                     l = u.A.getSettings(e)?.[t],
                     c = (0, o.a)(l, n, s, r.nT, t);
                 if (null == c) return;
                 let { body: _ } = await i.Bo.patch({
-                        url: E.Rsh.FAMILY_CENTER_TEEN_SETTINGS(e),
+                        url: A.Rsh.FAMILY_CENTER_TEEN_SETTINGS(e),
                         body: { settings: (0, d.ob)(r.nT, c) },
                         rejectWithError: (0, i.fT)(),
                     }),
-                    { settings: A } = _;
-                a.h.dispatch({ type: "FAMILY_CENTER_TEEN_UPDATE_SETTINGS_SUCCESS", userId: e, settings: A });
+                    { settings: E } = _;
+                a.h.dispatch({ type: "FAMILY_CENTER_TEEN_UPDATE_SETTINGS_SUCCESS", userId: e, settings: E });
             },
             updateTeenConsents: (e, t, n) =>
                 i.Bo.patch({
-                    url: E.Rsh.FAMILY_CENTER_TEEN_CONSENTS(e),
+                    url: A.Rsh.FAMILY_CENTER_TEEN_CONSENTS(e),
                     body: { grant: t, revoke: n },
                     rejectWithError: (0, i.fT)(),
                 }).then((t) => {
@@ -255,7 +254,7 @@ n.d(
                 }),
         },
         HB: async function () {
-            await i.Bo.get({ url: E.Rsh.FAMILY_CENTER_LINK_CODE, rejectWithError: (0, i.fT)() }).then((e) => {
+            await i.Bo.get({ url: A.Rsh.FAMILY_CENTER_LINK_CODE, rejectWithError: (0, i.fT)() }).then((e) => {
                 let { body: t } = e,
                     n = t.link_code,
                     i = t.expires_at;
@@ -263,11 +262,11 @@ n.d(
             });
         },
         Xz: async function () {
-            await i.Bo.post({ url: E.Rsh.FAMILY_CENTER_SHARE_IAR_WITH_PARENTS, rejectWithError: !0 });
+            await i.Bo.post({ url: A.Rsh.FAMILY_CENTER_SHARE_IAR_WITH_PARENTS, rejectWithError: !0 });
         },
         e$: async function (e) {
             await i.Bo.del({
-                url: E.Rsh.FAMILY_CENTER_LINKED_USERS,
+                url: A.Rsh.FAMILY_CENTER_LINKED_USERS,
                 body: { linked_user_id: e },
                 rejectWithError: (0, i.fT)(),
             }).then((t) => {
@@ -284,7 +283,7 @@ n.d(
         },
         nt: async function (e, t) {
             await i.Bo.patch({
-                url: E.Rsh.FAMILY_CENTER_LINKED_USERS,
+                url: A.Rsh.FAMILY_CENTER_LINKED_USERS,
                 body: { linked_user_id: e, link_status: t },
                 rejectWithError: (0, i.fT)(),
             }).then((e) => {
