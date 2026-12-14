@@ -1,7 +1,7 @@
 var i,
     r = n(855986),
     a = n(73153),
-    s = n(5180),
+    s = n(321784),
     l = n(652215),
     o =
         (((i = {}).STARTED = "started"),
@@ -17,7 +17,7 @@ let c = {},
 class _ extends r.Ay.Store {
     static displayName = "GuildOnboardingStore";
     shouldShowOnboarding(e) {
-        return !(e === l.ME || (0, s.ai)(e)) && !!d(c[e]);
+        return !(e === l.ME || (0, s.s8)(e)) && !!d(c[e]);
     }
     getOnboardingStatus(e) {
         return c[e];

@@ -5,7 +5,7 @@ var r = n(435558),
     s = n(855986),
     l = n(73153),
     o = n(451988),
-    d = n(5180),
+    d = n(321784),
     c = n(36124),
     u = n(626584),
     _ = n(927813),
@@ -110,7 +110,7 @@ class p {
 }
 var m = n(652215);
 function g(e) {
-    return null != e && "null" !== e && e !== m.ME && "undefined" !== e && !(0, d.ai)(e);
+    return null != e && "null" !== e && e !== m.ME && "undefined" !== e && !(0, d.s8)(e);
 }
 var T = n(343446),
     S = n(857071),
@@ -247,7 +247,7 @@ function w(e, t) {
         a().isEmpty(n) || l.h.dispatch({ type: "GUILD_SUBSCRIPTIONS_FLUSH", subscriptions: n }));
 }
 function G(e, t) {
-    let n = (0, d.ai)(e) && null != t ? (R.A.getChannel(t)?.getGuildId() ?? e) : e;
+    let n = (0, d.s8)(e) && null != t ? (R.A.getChannel(t)?.getGuildId() ?? e) : e;
     return (U.subscribeToGuild(n), null != t && O.Ay.getSection(t) === m.YvQ.MEMBERS && x(e, t, c.L, !0));
 }
 function x(e, t, n) {
@@ -256,7 +256,7 @@ function x(e, t, n) {
     let r = R.A.getChannel(t);
     if (null == r) return !1;
     let a = r.getGuildId();
-    return (a !== e && (0, d.ai)(e) && U.subscribeToGuild(a), r?.isThread())
+    return (a !== e && (0, d.s8)(e) && U.subscribeToGuild(a), r?.isThread())
         ? r.type === m.rbe.ANNOUNCEMENT_THREAD
             ? U.subscribeChannel(a, r.parent_id, n, i)
             : !!r.isActiveThread() && U.subscribeThreadMemberList(a, t, P.Ay.getChannelId())

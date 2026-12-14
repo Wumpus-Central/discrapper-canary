@@ -1,4 +1,4 @@
-n.d(t, { q: () => C });
+n.d(t, { q: () => N });
 var i = n(855986),
     r = n(73153),
     a = n(260498),
@@ -27,36 +27,37 @@ let c = new d(r.h, {
     },
 });
 var u = n(246338),
-    _ = n(181079),
-    E = n(5180),
-    A = n(713125),
-    f = n(473529),
-    h = n(313627),
-    I = n(871123),
-    p = n(734057),
-    m = n(808728),
-    g = n(71393),
-    T = n(309010);
+    _ = n(713125),
+    E = n(473529),
+    A = n(313627),
+    f = n(321784),
+    h = n(871123),
+    I = n(734057),
+    p = n(808728),
+    m = n(71393),
+    g = n(309010);
 n(645959);
-var S = n(652215);
-let N = l.VV.CONJURE;
-function C(e) {
-    if (e === S.GAA) return [null, null];
-    let t = T.Ay.getChannelId(e),
-        n = m.A.getDefaultChannel(e)?.id ?? void 0;
-    if ((t === l.VV.GUILD_ONBOARDING && !A.Ay.shouldShowOnboarding(e)) || (t === l.VV.GUILD_HOME && !(0, f.K)(e)))
+var T = n(652215);
+let S = l.VV.CONJURE;
+function N(e) {
+    if (e === T.GAA) return [null, null];
+    let t = g.Ay.getChannelId(e),
+        n = p.A.getDefaultChannel(e)?.id ?? void 0;
+    if ((t === l.VV.GUILD_ONBOARDING && !_.Ay.shouldShowOnboarding(e)) || (t === l.VV.GUILD_HOME && !(0, E.K)(e)))
         return [n, null];
     if (t === l.VV.GUILD_SPACE)
-        return (0, h.tT)(g.A.getGuild(e), "getChannelIdForGuildTransition") ? [t, null] : [n, null];
-    if (t === l.VV.GAME_SHOP && (0, I.Ye)(e)) return [t, null];
+        return (0, A.tT)(m.A.getGuild(e), "getChannelIdForGuildTransition") ? [t, null] : [n, null];
+    if (t === l.VV.GAME_SHOP && (0, h.Ye)(e)) return [t, null];
     if (t === l.VV.CONJURE || t === l.VV.CONJURE_PROJECT) {
         var i;
         let r;
-        if (((i = e), !(null != (r = g.A.getGuild(i)) && (0, u.N)(r, "getChannelIdForGuildTransition"))))
+        if (((i = e), !(null != (r = m.A.getGuild(i)) && (0, u.N)(r, "getChannelIdForGuildTransition"))))
             return [n, null];
         let a = t === l.VV.CONJURE_PROJECT ? c.getReturnProjectId(e) : null;
-        return null != a ? [l.VV.CONJURE_PROJECT, a] : [N, null];
+        return null != a ? [l.VV.CONJURE_PROJECT, a] : [S, null];
     }
-    let r = p.A.getChannel(t);
-    return null == r || ((0, E.ai)(e) && !_.A.isChannelOrParentFavorited(r)) ? [n, null] : [t, null];
+    let r = I.A.getChannel(t);
+    if (null == r) return [n, null];
+    let a = (0, f.Qp)(e);
+    return null == a || a.containsChannel(r) ? [t, null] : [n, null];
 }

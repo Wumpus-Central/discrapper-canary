@@ -1,4 +1,4 @@
-var t = l(5180),
+var t = l(321784),
     r = l(734057),
     i = l(808728),
     u = l(652215);
@@ -8,7 +8,7 @@ l.d(
     {
         A: function (n, e) {
             if (null == n || null == e) return null;
-            if (!(0, t.ai)(n)) return r.A.getChannel(e);
+            if (!(0, t.s8)(n)) return r.A.getChannel(e);
             let l = i.A.getChannels(n),
                 a =
                     l[i.I].find((n) => n.channel.id === e) ??

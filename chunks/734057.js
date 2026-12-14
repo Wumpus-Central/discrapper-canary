@@ -11,7 +11,7 @@ var i = n(435558),
     _ = n(736400),
     E = n(311016),
     A = n(626584),
-    f = n(181079),
+    f = n(321784),
     h = n(95701),
     I = n(403362),
     p = n(661191),
@@ -226,15 +226,12 @@ function ea(e) {
     null != e && !(e.id in D) && h.A_.has(e.type) && q((0, h.UE)(e));
 }
 function es() {
-    for (let e in ((w = {}), f.A.getFavoriteChannels())) {
-        let t = f.A.getCategoryRecord(e);
-        null != t && (w[e] = t);
-    }
+    for (let e of ((w = {}), (0, f.VK)())) for (let t of e.getCategoryRecords()) w[t.id] = t;
 }
 class el extends s.Ay.Store {
     static displayName = "ChannelStore";
     initialize() {
-        (this.waitFor(m.default, u.A, f.A, g.A, T.default), this.syncWith([f.A], es));
+        (this.waitFor(m.default, u.A, g.A, T.default), this.syncWith((0, f.IY)(), es));
     }
     hasChannel(e) {
         return null != K(e);

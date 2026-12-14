@@ -1,7 +1,7 @@
 var i = n(164636),
-    r = n(5180),
-    a = n(961973),
-    s = n(164956),
+    r = n(961973),
+    a = n(164956),
+    s = n(321784),
     l = n(734057),
     o = n(71393),
     d = n(701785),
@@ -22,11 +22,11 @@ n.d(
     {
         K: function (e) {
             let t = o.A.getGuild(e),
-                n = s.A.isFullServerPreview(e);
-            if (null == t || __OVERLAY__ || e === E.ME || (0, r.ai)(e)) return !1;
+                n = a.A.isFullServerPreview(e);
+            if (null == t || __OVERLAY__ || e === E.ME || (0, s.s8)(e)) return !1;
             if (n) return f(t, d.h);
             let i =
-                (0, a.rs)(e) &&
+                (0, r.rs)(e) &&
                 t.features.has(E.GuildFeatures.GUILD_ONBOARDING) &&
                 t.features.has(E.GuildFeatures.GUILD_SERVER_GUIDE);
             return (
@@ -39,13 +39,13 @@ n.d(
         d: function (e) {
             let t = (0, _.A)(e);
             return (0, i.bG)(
-                [l.A, o.A, s.A, d.h],
+                [l.A, o.A, a.A, d.h],
                 () => {
-                    if (__OVERLAY__ || e === E.ME || (0, r.ai)(e)) return !1;
+                    if (__OVERLAY__ || e === E.ME || (0, s.s8)(e)) return !1;
                     let n = o.A.getGuild(e);
                     return (
                         !!n?.features.has(E.GuildFeatures.COMMUNITY) &&
-                        (s.A.isFullServerPreview(e)
+                        (a.A.isFullServerPreview(e)
                             ? f(n, d.h)
                             : !!(0, u.A)(n) &&
                               (t ||

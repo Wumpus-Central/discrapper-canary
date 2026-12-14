@@ -1,7 +1,7 @@
 var i = n(855986),
     r = n(873298),
     a = n(73153),
-    s = n(5180),
+    s = n(321784),
     l = n(617617),
     o = n(403362),
     d = n(734057),
@@ -83,7 +83,7 @@ let T = new g(a.h, {
     },
     CATEGORY_COLLAPSE_ALL: function (e) {
         let { guildId: t } = e;
-        if ((0, s.ai)(t)) return !1;
+        if ((0, s.s8)(t)) return !1;
         u.A.getChannels(t)[_.rbe.GUILD_CATEGORY].forEach((e) => {
             let { channel: t } = e;
             "null" !== t.id && (E[t.id] = !0);
@@ -91,7 +91,7 @@ let T = new g(a.h, {
     },
     CATEGORY_EXPAND_ALL: function (e) {
         let { guildId: t } = e;
-        if ((0, s.ai)(t)) return !1;
+        if ((0, s.s8)(t)) return !1;
         u.A.getChannels(t)[_.rbe.GUILD_CATEGORY].forEach((e) => {
             let { channel: t } = e;
             delete E[t.id];

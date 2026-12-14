@@ -1,5 +1,5 @@
 var l = n(164636),
-    s = n(5180),
+    s = n(321784),
     a = n(260509),
     i = n(71393),
     r = n(652215),
@@ -26,7 +26,7 @@ function u(e) {
     let n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
     return (
         null != e &&
-        !(null != (t = e.id) && (t === r.ME || (0, s.ai)(t))) &&
+        !(null != (t = e.id) && (t === r.ME || (0, s.s8)(t))) &&
         !!e.features.has(r.GuildFeatures.SUMMARIES_ENABLED_GA) &&
         (!n || e.features.has(r.GuildFeatures.SUMMARIES_ENABLED_BY_USER))
     );
