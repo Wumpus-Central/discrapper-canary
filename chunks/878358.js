@@ -58,6 +58,7 @@ function U(e) {
                 variant: "body-sm/medium",
                 color: "text-overlay-dark",
                 lineClamp: 1,
+                className: y.KA,
                 "aria-hidden": !0,
                 children: a.text,
             }),
