@@ -357,47 +357,6 @@
     vertical-align: top
 }
 
-@keyframes uploadModalShake_gjsCOP {
-
-    10%,
-    90% {
-        transform: translate3d(-1px, 0, 0)
-    }
-
-    20%,
-    80% {
-        transform: translate3d(2px, 0, 0)
-    }
-
-    30%,
-    50%,
-    70% {
-        transform: translate3d(-4px, 0, 0)
-    }
-
-    40%,
-    60% {
-        transform: translate3d(4px, 0, 0)
-    }
-}
-
-.errorModal_gjsCOP {
-    background-color: var(--red-430);
-    border-radius: 4px;
-    box-sizing: border-box;
-    opacity: 1;
-    padding: 10px;
-    transform: translateZ(0)
-}
-
-.full-motion .errorModal_gjsCOP {
-    animation: uploadModalShake_gjsCOP .82s cubic-bezier(.36, .07, .19, .97) both
-}
-
-.errorModal_gjsCOP .instructions_gjsCOP {
-    margin-bottom: 15px
-}
-
 .container_Z7qi7m {
     display: flex;
     flex-direction: column;
@@ -505,4 +464,4 @@
     margin: 8px 0
 }
 
-/*# sourceMappingURL=b3d6bf5e5735740a.css.map*/
+/*# sourceMappingURL=27eaae265cd90672.css.map*/
