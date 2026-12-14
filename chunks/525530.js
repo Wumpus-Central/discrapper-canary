@@ -1,8 +1,8 @@
 (n(323874), n(14289), n(35956));
 var r = n(73153),
     l = n(273431),
-    i = n(209489),
-    s = n(382541),
+    s = n(209489),
+    i = n(382541),
     a = n(975189);
 n.d(
     t,
@@ -14,9 +14,9 @@ n.d(
         Io: async function (e, t) {
             let n,
                 r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                [a, o] = await Promise.all([e, (0, s.dv)(t)]),
+                [a, o] = await Promise.all([e, (0, i.dv)(t)]),
                 d = new URLSearchParams({ ticket: a.ticket }),
-                u = 0;
+                c = 0;
             try {
                 n = await (0, l.A)(
                     async () => {
@@ -33,11 +33,11 @@ n.d(
                     },
                     {
                         maxAttempts: 3,
-                        delayMs: () => 1e3 * !!i.A.isOnline(),
+                        delayMs: () => 1e3 * !!s.A.isOnline(),
                         onRetry: () => {
-                            u = Date.now() + 1e3;
+                            c = Date.now() + 1e3;
                         },
-                        onlineTimeoutMs: () => Math.max(0, u - Date.now()),
+                        onlineTimeoutMs: () => Math.max(0, c - Date.now()),
                         onUserChange: "ignore",
                     },
                 );
@@ -51,7 +51,7 @@ n.d(
                 let { ws: n } = t;
                 !(async function (e, t, n) {
                     try {
-                        let { ticket: r } = await (0, s.gA)(n);
+                        let { ticket: r } = await (0, i.gA)(n);
                         e.sendUpstreamTicketAck(t, r);
                     } catch (r) {
                         let n = r?.status;
@@ -61,7 +61,13 @@ n.d(
             },
             remix_state(e, t) {
                 let { projectId: n } = t;
-                r.h.dispatch({ type: "CONJURE_REMIX_STATE_SET", projectId: n, pending: e.pending, failed: e.failed });
+                r.h.dispatch({
+                    type: "CONJURE_REMIX_STATE_SET",
+                    projectId: n,
+                    pending: e.pending,
+                    failed: e.failed,
+                    stage: e.stage,
+                });
             },
         },
     },

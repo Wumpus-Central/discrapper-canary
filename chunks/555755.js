@@ -3,7 +3,7 @@ var r = i(582128),
     a = i(855986),
     u = i(851767),
     s = i(287809),
-    d = i(775434),
+    d = i(383134),
     c = i(318176);
 function l(t) {
     let e,
@@ -41,7 +41,7 @@ i.d(
                 if (!(0, c.mV)(r)) {
                     if ("guild" === t.install_scope)
                         return void (await new Promise((n) => i.turnOnServerWidget(r, e, t.id, n)));
-                    (await (0, c.Gr)(r, i.showToast)) && ((0, d.DO)(r, !1), e());
+                    (await (0, c.Gr)(r, i.showToast)) && ((0, d.D)(r, !1), e());
                 }
             });
         },

@@ -7,9 +7,14 @@ n.d(
     {
         A: function (t, l) {
             (0, i.mM)(async () => {
-                let { default: i } = await Promise.all([n.e(382840), n.e(288685), n.e(411594), n.e(414235)]).then(
-                    n.bind(n, 900886),
-                );
+                let { default: i } = await Promise.all([
+                    n.e(673606),
+                    n.e(382840),
+                    n.e(973610),
+                    n.e(164623),
+                    n.e(993408),
+                    n.e(673654),
+                ]).then(n.bind(n, 698389));
                 return (n) => (0, e.jsx)(i, { ...n, projectId: t, currentGuildId: l });
             });
         },

@@ -4,27 +4,27 @@ var i = n(477900),
     d = n(855986),
     o = n(477782),
     r = n(305866),
-    t = n(140735),
-    u = n(707554),
-    a = n(793574),
+    a = n(140735),
+    t = n(707554),
+    u = n(793574),
     c = n(688810),
-    A = n(416733),
-    p = n(499466),
-    f = n(474047),
-    h = n(939249),
+    p = n(416733),
+    A = n(499466),
+    h = n(474047),
+    f = n(939249),
     x = n(825484),
     j = n(43990),
-    P = n(152367),
-    I = n(100663),
+    I = n(152367),
+    P = n(100663),
     g = n(881116),
     m = n(318774),
     C = n(32639),
     O = n(95264),
-    v = n(652215),
-    y = n(258576),
+    y = n(652215),
+    v = n(258576),
     b = n(146587),
     U = n(730201);
-function N(l) {
+function T(l) {
     let { applicationId: e, creator: n, remixProject: s, editProject: d, guildId: o, onClose: r } = l;
     return (0, i.jsxs)("div", {
         className: U.qr,
@@ -34,15 +34,15 @@ function N(l) {
                 className: U.OZ,
                 children: [
                     null != n
-                        ? (0, i.jsx)(h.D, {
+                        ? (0, i.jsx)(f.D, {
                               className: U.xL,
                               onClick: function () {
                                   null != n &&
                                       (r(),
-                                      (0, I.openUserProfileModal)({
+                                      (0, P.openUserProfileModal)({
                                           userId: n.id,
                                           guildId: o ?? void 0,
-                                          appContext: v.BRT.APP,
+                                          appContext: y.BRT.APP,
                                       }));
                               },
                               children: (0, i.jsx)(g.A, { creator: n, guildId: o }),
@@ -56,7 +56,7 @@ function N(l) {
                                   null != d
                                       ? (0, i.jsx)(j.$, {
                                             variant: "secondary",
-                                            icon: P.MagicWandIcon,
+                                            icon: I.MagicWandIcon,
                                             text: b.intl.string(b.t.bt75uw),
                                             onClick: function () {
                                                 null != d && (r(), (0, C.A)(d, e));
@@ -66,7 +66,7 @@ function N(l) {
                                   null != s
                                       ? (0, i.jsx)(j.$, {
                                             variant: "secondary",
-                                            text: b.intl.string(y.default.XWgAfc),
+                                            text: b.intl.string(v.default.XWgAfc),
                                             onClick: function () {
                                                 null != s && null != o && (r(), (0, O.A)(s, o));
                                             },
@@ -80,22 +80,22 @@ function N(l) {
         ],
     });
 }
-let T = "ConjureBotProfileFooter",
-    _ = U.IF;
-function L(l) {
-    let { user: e, guildId: n, onClose: s } = l,
-        d = (0, f.A)(e, T);
-    return null == d ? null : (0, i.jsx)(k, { application: d, guildId: n ?? null, onClose: s });
-}
+let _ = "ConjureBotProfileFooter",
+    N = U.IF;
 function k(l) {
+    let { user: e, guildId: n, onClose: s } = l,
+        d = (0, h.A)(e, _);
+    return null == d ? null : (0, i.jsx)(L, { application: d, guildId: n ?? null, onClose: s });
+}
+function L(l) {
     let { application: e, guildId: n, onClose: d } = l,
-        o = (0, p.m0)({ guildId: n ?? void 0, location: T }),
+        o = (0, A.m0)({ guildId: n ?? void 0, location: _ }),
         r = null == n || o,
-        { creator: t, remixProject: u, editProject: a, isSettled: c } = (0, A.A)(e, n, r),
-        f = s.useCallback(() => d?.(), [d]);
-    return !r || (null == t && c)
+        { creator: a, remixProject: t, editProject: u, isSettled: c } = (0, p.A)(e, n, r),
+        h = s.useCallback(() => d?.(), [d]);
+    return !r || (null == a && c)
         ? null
-        : (0, i.jsx)(N, { applicationId: e.id, creator: t, remixProject: u, editProject: a, guildId: n, onClose: f });
+        : (0, i.jsx)(T, { applicationId: e.id, creator: a, remixProject: t, editProject: u, guildId: n, onClose: h });
 }
 var E = n(915089),
     G = n(713517),
@@ -108,24 +108,24 @@ var E = n(915089),
     B = n(527212),
     V = n(718019),
     z = n(915614),
-    H = n(946356),
-    X = n(200035),
-    $ = n(587168),
-    D = n(804329),
+    D = n(946356),
+    $ = n(200035),
+    H = n(587168),
+    X = n(804329),
     q = n(95362),
     J = n(734057),
     K = n(576705);
 function Y(l, e) {
-    return null != l && l.type === v.rbe.GUILD_APP && l.application_id === e && K.A.can(v.xBc.VIEW_CHANNEL, l);
+    return null != l && l.type === y.rbe.GUILD_APP && l.application_id === e && K.A.can(y.xBc.VIEW_CHANNEL, l);
 }
-var Z = n(976860);
+var Z = n(899434);
 function Q(l) {
     let { appChannel: e, onClose: n } = l;
     return (0, i.jsx)(j.$, {
         variant: "primary",
         text: b.intl.string(b.t["Cia+A8"]),
         onClick: function () {
-            (n?.(), (0, Z.pX)(v.BVt.CHANNEL(e.guildId, e.channelId)));
+            (n?.(), (0, Z.D5)({ type: "app_channel", guildId: e.guildId, channelId: e.channelId }));
         },
     });
 }
@@ -137,38 +137,38 @@ var ll = n(696451),
     ld = n(522411),
     lo = n(559506),
     lr = n(791556),
-    lt = n(900179),
-    lu = n(646986),
-    la = n(465829),
+    la = n(900179),
+    lt = n(646986),
+    lu = n(465829),
     lc = n(570314),
-    lA = n(571077),
-    lp = n(243166),
-    lf = n(442228),
-    lh = n(403369),
+    lp = n(571077),
+    lA = n(243166),
+    lh = n(442228),
+    lf = n(403369),
     lx = n(996988),
     lj = n(96804),
-    lP = n(47453);
-function lI(l) {
+    lI = n(47453);
+function lP(l) {
     var e;
     let n,
         o,
         r,
         {
-            user: t,
-            currentUser: u,
-            displayProfile: a,
+            user: a,
+            currentUser: t,
+            displayProfile: u,
             guild: c,
-            isHoveringOrFocusing: A,
-            onOpenProfile: p,
-            channelId: h,
+            isHoveringOrFocusing: p,
+            onOpenProfile: A,
+            channelId: f,
             onClose: j,
         } = l,
-        P = W.Ay.getName(c?.id, h, t),
-        I = (0, d.bG)([li.A], () => li.A.getUserProfile(t.id)?.application),
+        I = W.Ay.getName(c?.id, f, a),
+        P = (0, d.bG)([li.A], () => li.A.getUserProfile(a.id)?.application),
         g = (0, d.bG)([J.A, le.Ay], () => J.A.getChannel(le.Ay.getChannelId())),
         m =
             ((e = c?.id),
-            (n = (0, f.A)(t, "BotUserProfilePopout")),
+            (n = (0, h.A)(a, "BotUserProfilePopout")),
             (o = n?.id ?? null),
             (r = (0, d.bG)(
                 [J.A, K.A],
@@ -181,29 +181,29 @@ function lI(l) {
                               for (let n of Object.values(J.A.getMutableGuildChannelsForGuild(l)))
                                   (null == s || n.position < s.position) && Y(n, e) && (s = n);
                               return null != s ? { guildId: l, channelId: s.id } : null;
-                          })(e, o, h)?.channelId ?? null)
+                          })(e, o, f)?.channelId ?? null)
                         : null,
-                [e, o, h],
+                [e, o, f],
             )),
             s.useMemo(() => (null != e && null != r ? { guildId: e, channelId: r } : null), [e, r])),
-        C = (0, d.bG)([ll.Ay], () => ll.Ay.isMember(c?.id, t.id)),
+        C = (0, d.bG)([ll.Ay], () => ll.Ay.isMember(c?.id, a.id)),
         O = (0, d.bG)([ln.A], () => ln.A.hidePersonalInformation);
     return (0, i.jsxs)(q.Ip, {
         fade: !0,
-        className: lP.rf,
+        className: lI.rf,
         children: [
-            (0, i.jsx)(lo.A, { userId: t.id }),
-            (0, i.jsx)(la.Ay, {
-                user: t,
+            (0, i.jsx)(lo.A, { userId: a.id }),
+            (0, i.jsx)(lu.Ay, {
+                user: a,
                 guildId: c?.id,
-                displayName: P,
-                onClickName: p,
-                displayNameTrailing: O ? null : (0, i.jsx)(lp.A, { userId: t.id, isVisible: A, onOpenProfile: p }),
-                pronouns: a?.pronouns,
+                displayName: I,
+                onClickName: A,
+                displayNameTrailing: O ? null : (0, i.jsx)(lA.A, { userId: a.id, isVisible: p, onOpenProfile: A }),
+                pronouns: u?.pronouns,
                 onClose: j,
-                trailing: (0, i.jsx)(ld.A, { displayProfile: a, themeType: lx.d.POPOUT, onClose: j }),
+                trailing: (0, i.jsx)(ld.A, { displayProfile: u, themeType: lx.d.POPOUT, onClose: j }),
             }),
-            (0, i.jsx)(lr.A, { user: t, onOpenProfile: (l) => p?.({ tabSection: l }) }),
+            (0, i.jsx)(lr.A, { user: a, onOpenProfile: (l) => A?.({ tabSection: l }) }),
             (0, i.jsxs)("div", {
                 className: lj.U,
                 children: [
@@ -213,29 +213,29 @@ function lI(l) {
                               fullWidth: !0,
                               children: [
                                   (0, i.jsx)(Q, { appChannel: m, onClose: j }),
-                                  (0, i.jsx)(lc.A, { user: t, closePopout: j, variant: "secondary", hideIcon: !0 }),
+                                  (0, i.jsx)(lc.A, { user: a, closePopout: j, variant: "secondary", hideIcon: !0 }),
                               ],
                           })
-                        : (0, i.jsx)(lc.A, { user: t, closePopout: j, fullWidth: !0 }),
-                    (0, i.jsx)(lA.A, { user: t, guildId: c?.id, fullWidth: !0 }),
+                        : (0, i.jsx)(lc.A, { user: a, closePopout: j, fullWidth: !0 }),
+                    (0, i.jsx)(lp.A, { user: a, guildId: c?.id, fullWidth: !0 }),
                 ],
             }),
-            (0, i.jsx)(lf.A, { userId: t.id, userBio: a?.bio, hidePersonalInformation: O, onClose: j }),
-            (0, i.jsx)(lu.A, { user: t, currentUser: u, guildId: c?.id, onOpenUserProfileModal: p, onClose: j }),
-            I?.popularApplicationCommandIds != null &&
+            (0, i.jsx)(lh.A, { userId: a.id, userBio: u?.bio, hidePersonalInformation: O, onClose: j }),
+            (0, i.jsx)(lt.A, { user: a, currentUser: t, guildId: c?.id, onOpenUserProfileModal: A, onClose: j }),
+            P?.popularApplicationCommandIds != null &&
                 null != g &&
                 (0, i.jsx)(ls.A, {
-                    applicationId: I.id,
-                    commandIds: I.popularApplicationCommandIds,
+                    applicationId: P.id,
+                    commandIds: P.popularApplicationCommandIds,
                     channel: g,
                     guildId: c?.id,
                     onClick: j,
                 }),
             null != c &&
                 C &&
-                (0, i.jsx)(lt.A, {
+                (0, i.jsx)(la.A, {
                     heading: b.intl.string(b.t["LPJmL/"]),
-                    children: (0, i.jsx)(lh.A, { userId: t.id, guild: c }),
+                    children: (0, i.jsx)(lf.A, { userId: a.id, guild: c }),
                 }),
         ],
     });
@@ -247,63 +247,63 @@ function lO(l) {
     let {
             user: e,
             currentUser: n,
-            guildId: A,
-            channelId: p,
-            messageId: f,
-            roleId: h,
+            guildId: p,
+            channelId: A,
+            messageId: h,
+            roleId: f,
             openedAt: x,
             closePopout: j,
-            setPopoutRef: P,
+            setPopoutRef: I,
             disableUserProfileLink: g = __OVERLAY__,
             newAnalyticsLocations: m = [],
             disableAutoFocus: C = !1,
             onClickContainer: O,
         } = l,
-        { analyticsLocations: y } = (0, c.Ay)([...m, a.A.USER_PROFILE_POPOUT]),
+        { analyticsLocations: v } = (0, c.Ay)([...m, u.A.USER_PROFILE_POPOUT]),
         U = (0, R.aL)(),
-        N = (0, w.pb)({ layout: "POPOUT", userId: e.id, guildId: A, channelId: p, messageId: f, roleId: h }),
-        T = (0, B.Ay)(e.id, A);
-    (0, F.A)(y, T, lm.R7.POPOUT);
-    let k = (0, d.bG)([S.A], () => (null != A ? S.A.getGuild(A) : null)),
+        T = (0, w.pb)({ layout: "POPOUT", userId: e.id, guildId: p, channelId: A, messageId: h, roleId: f }),
+        _ = (0, B.Ay)(e.id, p);
+    (0, F.A)(v, _, lm.R7.POPOUT);
+    let L = (0, d.bG)([S.A], () => (null != p ? S.A.getGuild(p) : null)),
         q = s.useRef(null),
         { isHoveringOrFocusing: J } = (0, G.A)(q);
     function K(l) {
         (j?.(),
-            U.dispatch(v.jej.POPOUT_CLOSE),
-            (0, I.openUserProfileModal)({ sourceAnalyticsLocations: y, hideRestrictedProfile: !0, ...N, ...l }));
+            U.dispatch(y.jej.POPOUT_CLOSE),
+            (0, P.openUserProfileModal)({ sourceAnalyticsLocations: v, hideRestrictedProfile: !0, ...T, ...l }));
     }
     s.useEffect(() => {
-        P?.(q?.current);
-    }, [q, P]);
+        I?.(q?.current);
+    }, [q, I]);
     let Y = C ? "div" : r.l,
         Z = (0, E.GV)(),
-        Q = W.Ay.useName(A, p, e);
+        Q = W.Ay.useName(p, A, e);
     return (0, i.jsx)(c.f5, {
-        value: y,
+        value: v,
         children: (0, i.jsx)(w.of, {
-            value: N,
+            value: T,
             openedAt: x,
-            fetchStartedAt: T?.fetchStartedAt,
-            fetchEndedAt: T?.fetchEndedAt,
-            isLoaded: T?.isLoaded,
+            fetchStartedAt: _?.fetchStartedAt,
+            fetchEndedAt: _?.fetchEndedAt,
+            isLoaded: _?.isLoaded,
             children: (0, i.jsxs)(Y, {
                 ref: q,
                 "aria-labelledby": Z,
                 onClick: O,
                 children: [
-                    (0, i.jsx)(t.A, {
-                        children: (0, i.jsx)(u.H, { id: Z, children: b.intl.format(b.t.KRe1Fk, { name: Q }) }),
+                    (0, i.jsx)(a.A, {
+                        children: (0, i.jsx)(t.H, { id: Z, children: b.intl.format(b.t.KRe1Fk, { name: Q }) }),
                     }),
-                    (0, i.jsxs)(H.A, {
+                    (0, i.jsxs)(D.A, {
                         user: e,
-                        displayProfile: T,
+                        displayProfile: _,
                         themeType: lx.d.POPOUT,
-                        innerClassName: _,
+                        innerClassName: N,
                         children: [
-                            (0, i.jsx)($.A, {
-                                children: (0, i.jsx)(X.$, {
+                            (0, i.jsx)(H.A, {
+                                children: (0, i.jsx)($.$, {
                                     user: e,
-                                    guildId: A,
+                                    guildId: p,
                                     viewProfileItem: g
                                         ? null
                                         : (0, i.jsx)(o.Dr, {
@@ -313,47 +313,47 @@ function lO(l) {
                                                   (K(),
                                                       (0, M.Wn)({
                                                           action: "PRESS_VIEW_PROFILE",
-                                                          analyticsLocations: y,
-                                                          ...N,
+                                                          analyticsLocations: v,
+                                                          ...T,
                                                       }));
                                               },
                                           }),
                                 }),
                             }),
                             (0, i.jsxs)("div", {
-                                className: lP.wx,
+                                className: lI.wx,
                                 children: [
-                                    (0, i.jsx)(z.A, { user: e, displayProfile: T, guildId: A, themeType: lx.d.POPOUT }),
+                                    (0, i.jsx)(z.A, { user: e, displayProfile: _, guildId: p, themeType: lx.d.POPOUT }),
                                     (0, i.jsx)(V.A, {
                                         user: e,
-                                        displayProfile: T,
-                                        guildId: A,
-                                        channelId: p,
+                                        displayProfile: _,
+                                        guildId: p,
+                                        channelId: A,
                                         avatarSize: lC.T[lx.d.POPOUT].avatarSize,
                                         onOpenProfile: g ? void 0 : K,
                                     }),
-                                    (0, i.jsx)(D.A, {
+                                    (0, i.jsx)(X.A, {
                                         user: e,
-                                        guildId: A,
-                                        channelId: p,
+                                        guildId: p,
+                                        channelId: A,
                                         themeType: lx.d.POPOUT,
                                         onCloseProfile: j,
                                         disableToolbar: !0,
                                     }),
                                 ],
                             }),
-                            (0, i.jsx)(lI, {
+                            (0, i.jsx)(lP, {
                                 user: e,
                                 currentUser: n,
-                                displayProfile: T,
-                                guild: k,
+                                displayProfile: _,
+                                guild: L,
                                 isHoveringOrFocusing: J,
                                 onOpenProfile: g ? void 0 : K,
-                                channelId: p,
+                                channelId: A,
                                 onClose: j,
                             }),
-                            (0, i.jsx)(lg.A, { user: e, guildId: A, channelId: p, onClose: j, disableAutoFocus: C }),
-                            (0, i.jsx)(L, { user: e, guildId: A, onClose: j }),
+                            (0, i.jsx)(lg.A, { user: e, guildId: p, channelId: A, onClose: j, disableAutoFocus: C }),
+                            (0, i.jsx)(k, { user: e, guildId: p, onClose: j }),
                         ],
                     }),
                 ],

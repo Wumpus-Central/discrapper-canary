@@ -1,0 +1,16 @@
+a.exports = {
+    Nr: "card_gFJn6I",
+    wx: "header_gFJn6I",
+    Kk: "icon_gFJn6I",
+    R_: "heading_gFJn6I",
+    DD: "title_gFJn6I",
+    Ci: "steps_gFJn6I",
+    PM: "step_gFJn6I",
+    ap: "stepIcon_gFJn6I",
+    bZ: "stepCheck_gFJn6I",
+    u1: "spinner_gFJn6I",
+    pu: "spinnerPath_gFJn6I",
+    hd: "pendingDot_gFJn6I",
+    uw: "stepText_gFJn6I",
+    o1: "actions_gFJn6I",
+};
