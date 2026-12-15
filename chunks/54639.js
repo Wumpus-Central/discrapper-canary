@@ -20566,7 +20566,7 @@ function xn(e) {
                                     guildId: S,
                                     isOwner: (0, e4.PV)(r),
                                     onExport: nu.onExport,
-                                    onHistory: nA,
+                                    onHistory: () => nA(),
                                     onConnectTool: B ? () => (0, eD.A)(r.id) : void 0,
                                     onToggleDebug: U ? nl : void 0,
                                     debugOpen: $,
