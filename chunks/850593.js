@@ -218,7 +218,7 @@ function U(e) {
             : {
                   text: M.intl.string(M.t.bnuYkB),
                   onClick: () => {
-                      null != r && (O(v.Cy.JOIN_SERVER), (0, h.A)(r.deepLink));
+                      null != r && (O(v.Cy.JOIN_SERVER), (0, h.A)(r.deepLink), l());
                   },
               },
         secondaryCtaButton: b
