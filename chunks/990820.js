@@ -1,5 +1,6 @@
 var a = t(477900),
     n = t(192308);
+let s = "gift-selection-modal";
 t.d(
     i,
     {},
@@ -7,12 +8,12 @@ t.d(
         A: function (e) {
             let {
                 giftRecipient: i,
-                onClose: s,
-                analyticsLocations: l,
-                analyticsLocation: c,
-                analyticsObject: o,
-                giftMessage: d,
-                giftingOrigin: r,
+                onClose: l,
+                analyticsLocations: c,
+                analyticsLocation: o,
+                analyticsObject: d,
+                giftMessage: r,
+                giftingOrigin: u,
             } = e;
             return (0, n.mM)(
                 async () => {
@@ -226,12 +227,12 @@ t.d(
                         t.e(486137),
                         t.e(646284),
                         t.e(733115),
-                        t.e(365625),
                         t.e(80421),
                         t.e(206027),
                         t.e(393471),
                         t.e(637492),
                         t.e(198329),
+                        t.e(752278),
                         t.e(678157),
                         t.e(755936),
                         t.e(990067),
@@ -406,6 +407,7 @@ t.d(
                         t.e(539319),
                         t.e(963584),
                         t.e(446800),
+                        t.e(677420),
                         t.e(896137),
                         t.e(797618),
                         t.e(186212),
@@ -425,13 +427,13 @@ t.d(
                         t.e(571180),
                         t.e(325047),
                         t.e(622324),
-                        t.e(359258),
                         t.e(500823),
                         t.e(830221),
+                        t.e(747359),
                         t.e(363618),
                         t.e(928662),
                         t.e(143549),
-                        t.e(334294),
+                        t.e(191667),
                         t.e(427625),
                         t.e(154630),
                         t.e(860177),
@@ -459,6 +461,7 @@ t.d(
                         t.e(374990),
                         t.e(144179),
                         t.e(474907),
+                        t.e(374758),
                         t.e(188689),
                         t.e(401980),
                         t.e(568881),
@@ -477,15 +480,16 @@ t.d(
                         (0, a.jsx)(e, {
                             ...t,
                             giftRecipient: i,
-                            analyticsLocations: l,
-                            analyticsLocation: c,
-                            analyticsObject: o,
-                            giftMessage: d,
-                            giftingOrigin: r,
+                            analyticsLocations: c,
+                            analyticsLocation: o,
+                            analyticsObject: d,
+                            giftMessage: r,
+                            giftingOrigin: u,
                         });
                 },
-                { modalKey: null != i ? `gift-selection-modal-${i.id}` : "gift-selection-modal", onCloseCallback: s },
+                { modalKey: null != i ? `${s}-${i.id}` : s, onCloseCallback: l },
             );
         },
+        I: s,
     },
 );

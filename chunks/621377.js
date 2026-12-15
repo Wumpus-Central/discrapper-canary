@@ -671,12 +671,12 @@ function eQ(e) {
                                                         n.e(486137),
                                                         n.e(646284),
                                                         n.e(733115),
-                                                        n.e(365625),
                                                         n.e(80421),
                                                         n.e(206027),
                                                         n.e(393471),
                                                         n.e(637492),
                                                         n.e(198329),
+                                                        n.e(752278),
                                                         n.e(678157),
                                                         n.e(755936),
                                                         n.e(990067),
@@ -733,6 +733,7 @@ function eQ(e) {
                                                         n.e(795093),
                                                         n.e(963584),
                                                         n.e(446800),
+                                                        n.e(677420),
                                                         n.e(896137),
                                                         n.e(186212),
                                                         n.e(356821),
@@ -749,14 +750,14 @@ function eQ(e) {
                                                         n.e(571180),
                                                         n.e(325047),
                                                         n.e(622324),
-                                                        n.e(359258),
                                                         n.e(500823),
                                                         n.e(678050),
                                                         n.e(830221),
+                                                        n.e(747359),
                                                         n.e(363618),
                                                         n.e(928662),
                                                         n.e(143549),
-                                                        n.e(334294),
+                                                        n.e(191667),
                                                         n.e(427625),
                                                         n.e(154630),
                                                         n.e(860177),
@@ -784,6 +785,7 @@ function eQ(e) {
                                                         n.e(374990),
                                                         n.e(474907),
                                                         n.e(24922),
+                                                        n.e(374758),
                                                         n.e(294607),
                                                         n.e(168031),
                                                         n.e(99534),
@@ -969,9 +971,9 @@ function e1(e) {
 var e2 = n(34188),
     e8 = n(700623),
     e4 = n(177953),
-    e3 = n(825484),
-    e9 = n(683071),
-    e7 = n(900797),
+    e7 = n(825484),
+    e3 = n(683071),
+    e9 = n(900797),
     e6 = n(847374),
     e5 = n(10716),
     te = n(164636),
@@ -1343,7 +1345,7 @@ function tT(e) {
     }, [n, a, d, u]),
     (0, I.$B)(n) && (0, I.Z$)(n))
         ? null != a && null != d
-            ? (0, r.jsxs)(e3.e, {
+            ? (0, r.jsxs)(e7.e, {
                   fullWidth: !0,
                   children: [
                       (0, r.jsx)(tg, { context: t, application: n, sectionName: l, primaryEntryPointCommand: a }),
@@ -1353,7 +1355,7 @@ function tT(e) {
             : s && !i && (0, I.Z$)(n)
               ? (0, r.jsx)("div", {
                     className: tI.ai,
-                    children: (0, r.jsx)(e9.w, {
+                    children: (0, r.jsx)(e3.w, {
                         type: "warning",
                         message: et.intl.format(et.t["s/3hjE"], {}),
                         role: "none",
@@ -1419,7 +1421,7 @@ function tL(e) {
                               children: h ? et.intl.string(et.t.u4YJ8g) : et.intl.string(et.t["N/tajD"]),
                           }),
                           h
-                              ? (0, r.jsx)(e7.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
+                              ? (0, r.jsx)(e9.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
                               : (0, r.jsx)(e6.ChevronSmallDownIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND }),
                       ],
                   })
@@ -1528,10 +1530,10 @@ var tY = n(175070),
     t2 = n(594061),
     t8 = n(661191),
     t4 = n(630248),
-    t3 = n(355097);
-function t9(e, t) {
+    t7 = n(355097);
+function t3(e, t) {
     o.useEffect(() => {
-        t2.bW.loadIfUncached(t3.oD.FRECENCY_AND_FAVORITES_SETTINGS);
+        t2.bW.loadIfUncached(t7.oD.FRECENCY_AND_FAVORITES_SETTINGS);
     }, []);
     let n = (0, A.bG)([t4.A], () => t4.A.getApplicationFrecencyWithoutLoadingLatest()),
         l = o.useMemo(
@@ -1575,7 +1577,7 @@ function t9(e, t) {
         return [...r, ...o];
     }, [s, l, n, t]);
 }
-var t7 = n(785728),
+var t9 = n(785728),
     t6 = n(712440),
     t5 = n(733110),
     ne = n(73153);
@@ -2216,9 +2218,9 @@ function n1(e) {
 var n2 = n(984516),
     n8 = n(935573),
     n4 = n(651753),
-    n3 = n(485845),
-    n9 = n(994369),
-    n7 = n(240591),
+    n7 = n(485845),
+    n3 = n(994369),
+    n9 = n(240591),
     n6 = n(46477);
 function n5(e, t) {
     var n, l;
@@ -2476,7 +2478,7 @@ function lf(e) {
                             includeNonEmbeddedApps: a,
                         } = e,
                         r = "channel" === t.type ? t.channel : void 0,
-                        c = (0, n7.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
+                        c = (0, n9.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
                         d = (0, g.SD)(t, c, i),
                         u = (0, g.A4)(c, i),
                         m = o.useCallback(
@@ -2521,7 +2523,7 @@ function lf(e) {
                     return n5(c, {
                         limit: l,
                         filterPredicates: [
-                            ((m = (0, n7.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
+                            ((m = (0, n9.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
                             (p = {}),
                             (e) => {
                                 let { context: n, userId: l, roleIds: i, isImpersonating: s } = m;
@@ -2658,7 +2660,7 @@ function lf(e) {
                     return n5(u, {
                         limit: i,
                         filterPredicates: [
-                            ((d = (0, n7.Bh)("channel" === t.type ? t.channel : void 0, [
+                            ((d = (0, n9.Bh)("channel" === t.type ? t.channel : void 0, [
                                 M.kc.CHAT,
                                 M.kc.PRIMARY_ENTRY_POINT,
                             ])),
@@ -2735,24 +2737,24 @@ function lf(e) {
                             query: n,
                             guildId: r,
                             page: c,
-                            integrationType: n3.b.USER_INSTALL,
+                            integrationType: n7.b.USER_INSTALL,
                             minUserInstallCommandCount: 1,
                             excludeAppsWithCustomInstallUrl: !0,
                             excludeNonEmbeddedApps: a,
                             excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                            source: n9.V.APP_LAUNCHER,
+                            source: n3.V.APP_LAUNCHER,
                         }),
                         totalPages:
                             n4.A.getSearchResults({
                                 query: n,
                                 guildId: r,
                                 page: c,
-                                integrationType: n3.b.USER_INSTALL,
+                                integrationType: n7.b.USER_INSTALL,
                                 minUserInstallCommandCount: 1,
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n9.V.APP_LAUNCHER,
+                                source: n3.V.APP_LAUNCHER,
                             })?.totalPages ?? 0,
                     }),
                     [n, r, c, a],
@@ -2766,12 +2768,12 @@ function lf(e) {
                                     query: n,
                                     guildId: r,
                                     page: t + 1,
-                                    integrationType: n3.b.USER_INSTALL,
+                                    integrationType: n7.b.USER_INSTALL,
                                     minUserInstallCommandCount: 1,
                                     excludeAppsWithCustomInstallUrl: !0,
                                     excludeNonEmbeddedApps: a,
                                     excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                    source: n9.V.APP_LAUNCHER,
+                                    source: n3.V.APP_LAUNCHER,
                                 })?.results ?? [],
                         ),
                     [m, r, n, c, a],
@@ -2794,12 +2796,12 @@ function lf(e) {
                             guildId: l,
                             options: {
                                 page: n,
-                                integrationType: n3.b.USER_INSTALL,
+                                integrationType: n7.b.USER_INSTALL,
                                 minUserInstallCommandCount: 1,
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n9.V.APP_LAUNCHER,
+                                source: n3.V.APP_LAUNCHER,
                             },
                         });
                     },
@@ -3214,11 +3216,11 @@ function lL(e) {
                             let e = [];
                             return (c && e.push(ni.gq), e);
                         }, [c]),
-                        u = t9(r, a),
+                        u = t3(r, a),
                         m = (0, A.bG)([eB.default], () => eB.default.getCurrentUser()?.nsfwAllowed);
                     return o.useMemo(() => {
                         function e(e) {
-                            return !(!1 === m && (0, t7.A)(e.id));
+                            return !(!1 === m && (0, t9.A)(e.id));
                         }
                         return l
                             ? u
@@ -3393,7 +3395,7 @@ function lO(e) {
                         }, new Set()),
                     [s],
                 ),
-                c = t9(
+                c = t3(
                     o.useMemo(
                         () =>
                             Object.values(l.result?.sections ?? {})
@@ -3415,7 +3417,7 @@ function lO(e) {
                                     return t;
                                 }),
                             )
-                            .filter((e) => !(!1 === i && (0, t7.A)(e.id)))
+                            .filter((e) => !(!1 === i && (0, t9.A)(e.id)))
                             .map((e) => ({ application: e })),
                     [i, c],
                 ),

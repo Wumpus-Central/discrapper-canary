@@ -385,6 +385,20 @@ function K(e) {
             }),
             !0
         );
+    if (ee && Q?.replace(/\/+$/, "") === j.BVt.FEATURE("gift"))
+        return (e) => (
+            e?.preventDefault(),
+            (async () => {
+                let { openGiftSelectionModalFromLink: e } = await Promise.all([
+                    n.e(90373),
+                    n.e(212597),
+                    n.e(721489),
+                    n.e(292841),
+                ]).then(n.bind(n, 455568));
+                await e();
+            })(),
+            !0
+        );
     if (ee && Q?.startsWith("/playground")) {
         let { parsePlaygroundUrl: e } = n(682492),
             { collection: t, story: i, controlOverrides: r } = e(Q, J);
