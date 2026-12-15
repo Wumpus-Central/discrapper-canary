@@ -16,55 +16,57 @@ s.d(
                         searchContext: t,
                         searchTabs: s,
                         searchQueryString: r,
-                        pagination: l,
-                        trackExactTotalHits: u,
-                        getId: d,
-                        getLimit: o,
-                        onFetchStart: _,
-                        onFetchSuccess: S,
-                        searchMode: A,
-                        searchAnalyticsIds: E,
-                        contextualProperties: g = null,
+                        searchQueryOverrides: l,
+                        fetcherId: u,
+                        pagination: d,
+                        trackExactTotalHits: o,
+                        getId: _,
+                        getLimit: S,
+                        onFetchStart: A,
+                        onFetchSuccess: E,
+                        searchMode: g,
+                        searchAnalyticsIds: p,
+                        contextualProperties: y = null,
                     } = e,
-                    p = (0, c._o)(r),
-                    y = (0, c.Zf)(p);
+                    R = (0, c._o)(r),
+                    f = (0, c.Zf)(R);
                 !(function (e) {
                     if (!Array.isArray(e.pinned)) return;
                     let t = e.pinned.some((e) => !0 === e);
                     e.pinned = t;
-                })(y);
-                let R = (0, c.nm)(A),
-                    f = { ...y, ...R, ...E },
-                    T = (0, c.mt)(t);
-                null != T && (0, c.L5)(f, T);
-                let w = h.A.create({
-                    id: (0, c.bS)(t),
+                })(f);
+                let T = (0, c.nm)(g),
+                    w = { ...f, ...T, ...p, ...l },
+                    m = (0, c.mt)(t);
+                null != m && (0, c.L5)(w, m);
+                let C = h.A.create({
+                    id: u ?? (0, c.bS)(t),
                     searchContext: t,
-                    searchQuery: f,
+                    searchQuery: w,
                     searchTabs: s,
-                    getLimit: o,
-                    pagination: l,
-                    trackExactTotalHits: u,
+                    getLimit: S,
+                    pagination: d,
+                    trackExactTotalHits: o,
                 });
-                _?.({ searchContext: t, searchQueryString: r, searchQuery: f });
-                let m = s.map((e) => d(e));
+                A?.({ searchContext: t, searchQueryString: r, searchQuery: w });
+                let I = s.map((e) => _(e));
                 return (
-                    i.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: m }),
-                    w.fetch(
+                    i.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: I }),
+                    C.fetch(
                         (e) => {
                             let { body: s } = e,
                                 r = Object.entries(s.tabs);
                             (i.h.dispatch({
                                 type: "SEARCH_MESSAGES_SUCCESS",
-                                guildId: T,
+                                guildId: m,
                                 data: r.map((e) => {
                                     let [t, r] = e,
-                                        i = d(t),
+                                        i = _(t),
                                         l = r.cursor;
                                     return {
                                         id: i,
                                         analyticsId: s.analytics_id,
-                                        contextualProperties: g,
+                                        contextualProperties: y,
                                         totalResults: r.total_results,
                                         cursor: null != l && a().isEmpty(l) ? null : l,
                                         messages: r.messages,
@@ -76,13 +78,13 @@ s.d(
                                     };
                                 }),
                             }),
-                                S?.({ searchContext: t, tabEntries: r, contextualProperties: g }));
+                                E?.({ searchContext: t, tabEntries: r, contextualProperties: y }));
                         },
                         () => {
-                            i.h.dispatch({ type: "SEARCH_MESSAGES_INDEXING", ids: m });
+                            i.h.dispatch({ type: "SEARCH_MESSAGES_INDEXING", ids: I });
                         },
                         (e) => {
-                            i.h.dispatch({ type: "SEARCH_MESSAGES_FAILURE", ids: m, error: e });
+                            i.h.dispatch({ type: "SEARCH_MESSAGES_FAILURE", ids: I, error: e });
                         },
                     ),
                     !0
