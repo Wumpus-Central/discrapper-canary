@@ -5,13 +5,13 @@ var i = n(620632),
     l = n(652215);
 let o = Object.freeze({});
 async function d(e) {
-    let { code: t, options: n = o, onRedeemed: d, onError: c } = e,
-        { channelId: u = null, paymentSource: _ = null, loadId: E } = n;
+    let { code: t, options: n = o, onRedeemed: d } = e,
+        { channelId: c = null, paymentSource: u = null, loadId: _ } = n;
     r.h.dispatch({ type: "GIFT_CODE_REDEEM", code: t });
     try {
         let e = await i.Bo.post({
             url: l.Rsh.GIFT_CODE_REDEEM(t),
-            body: { channel_id: u, payment_source_id: _?.id, gateway_checkout_context: await (0, s.ob)(_) },
+            body: { channel_id: c, payment_source_id: u?.id, gateway_checkout_context: await (0, s.ob)(u) },
             oldFormErrors: !0,
             rejectWithError: (0, i.fT)(),
         });
@@ -22,7 +22,7 @@ async function d(e) {
         );
     } catch (n) {
         let e = new a.Ey(n);
-        throw (r.h.dispatch({ type: "GIFT_CODE_REDEEM_FAILURE", code: t, error: e, loadId: E }), c?.(e), e);
+        throw (r.h.dispatch({ type: "GIFT_CODE_REDEEM_FAILURE", code: t, error: e, loadId: _ }), e);
     }
 }
 n.d(t, {}, { A: { redeemGiftCode: d }, S: d });
