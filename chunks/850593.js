@@ -19,8 +19,8 @@ let j = (0, n(945810).mj)({
     defaultConfig: { showBanner: !1 },
     variations: { 0: { showBanner: !1 }, 1: { showBanner: !0 } },
 });
-var C = n(590202),
-    v = n(971649),
+var v = n(590202),
+    C = n(971649),
     f = n(108811),
     p = n(630037),
     I = n(855986),
@@ -67,7 +67,7 @@ function q(e) {
             l && (0, i.jsx)(k.J$, { profile: r, className: S.vK }),
             (0, i.jsxs)("div", {
                 className: S.XO,
-                style: { paddingTop: 59 * !!l },
+                style: { paddingTop: l ? 59 : void 0 },
                 children: [
                     (0, i.jsx)(_.Ay, {
                         mask: _.hW.CLAN_ICON,
@@ -194,7 +194,7 @@ function B(e) {
         [E, A] = s.useState(!1),
         [_, L] = s.useState(null),
         T = s.useRef(!1),
-        b = (0, v.wW)(),
+        b = (0, C.wW)(),
         k = t.userStatus?.completedAt != null,
         y = (0, p.D)({
             quest: t,
@@ -222,7 +222,7 @@ function B(e) {
             : {
                   text: M.intl.string(M.t.bnuYkB),
                   onClick: () => {
-                      null != r && (R(C.Cy.JOIN_SERVER), (0, h.A)(r.deepLink));
+                      null != r && (R(v.Cy.JOIN_SERVER), (0, h.A)(r.deepLink));
                   },
               },
         secondaryCtaButton: k
@@ -233,7 +233,7 @@ function B(e) {
                   icon: u.RefreshIcon,
                   onClick: async function () {
                       if (!T.current) {
-                          ((T.current = !0), A(!0), L(null), R(C.Cy.DEFIBRILLATOR_IN_PLATFORM_STATUS));
+                          ((T.current = !0), A(!0), L(null), R(v.Cy.DEFIBRILLATOR_IN_PLATFORM_STATUS));
                           try {
                               let e = await (0, g.dF)(t.id);
                               null == e.completedAt && L(M.intl.string(M.t["5L6gL3"]));
