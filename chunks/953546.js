@@ -1,8 +1,8 @@
 n(321073);
 var r = n(855986),
     i = n(287809),
-    s = n(927578),
-    l = n(590180),
+    l = n(927578),
+    s = n(590180),
     a = n(993408),
     u = n(478168),
     o = n(818296),
@@ -20,17 +20,17 @@ n.d(
             let {
                     productRecord: t,
                     selectedProduct: n,
-                    prioritizedCurrency: v,
-                    isDrilledBundleItemDynamic: g = !1,
-                    skipGenericPromoBadge: h,
+                    prioritizedCurrency: g,
+                    isDrilledBundleItemDynamic: h = !1,
+                    skipGenericPromoBadge: v,
                 } = e,
-                x = (0, r.bG)([l.A], () => l.A.getCategoryForProduct(n.skuId)),
+                x = (0, r.bG)([s.A], () => s.A.getCategoryForProduct(n.skuId)),
                 C = (0, r.bG)([i.default], () => i.default.getCurrentUser()),
-                _ = s.Ay.canUseShopDiscounts(C),
-                { isOrbExclusive: A, shouldCheckoutWithOrbs: E } = (0, I.F)({
+                A = l.Ay.canUseShopDiscounts(C),
+                { isOrbExclusive: _, shouldCheckoutWithOrbs: E } = (0, I.F)({
                     product: n,
-                    hasShopDiscount: _,
-                    prioritizedCurrency: v,
+                    hasShopDiscount: A,
+                    prioritizedCurrency: g,
                 }),
                 b = (0, o.g)(n),
                 y = (0, u.w)(b, n.skuId);
@@ -48,32 +48,32 @@ n.d(
                     ...(function (e) {
                         let { promotion: t, orbsBack: n, shouldCheckoutWithOrbs: r, skipGenericPromoBadge: i = !1 } = e;
                         if (null == t) return [];
-                        let s = [],
-                            l = (0, p.G)(t);
+                        let l = [],
+                            s = (0, p.G)(t);
                         return (
-                            r || null == l || (0, f.Dj)(t) || s.push({ type: m.Le.PROMO_DISCOUNT, percentOff: l }),
-                            r || null == n || s.push({ type: m.Le.PROMO_ORBS_BACK, orbCount: n }),
-                            !i && 0 === s.length && (0, d.$)(t) && s.push({ type: m.Le.PROMOTION, promotion: t }),
-                            s
+                            r || null == s || (0, f.Dj)(t) || l.push({ type: m.Le.PROMO_DISCOUNT, percentOff: s }),
+                            r || null == n || l.push({ type: m.Le.PROMO_ORBS_BACK, orbCount: n }),
+                            !i && 0 === l.length && (0, d.$)(t) && l.push({ type: m.Le.PROMOTION, promotion: t }),
+                            l
                         );
-                    })({ promotion: b, orbsBack: y, shouldCheckoutWithOrbs: E, skipGenericPromoBadge: h }),
+                    })({ promotion: b, orbsBack: y, shouldCheckoutWithOrbs: E, skipGenericPromoBadge: v }),
                 ),
                 R.push(
                     ...(function (e) {
                         let { unpublishedAt: t, isPremium: n, isOrbExclusive: r, isDynamic: i } = e,
-                            s = [];
+                            l = [];
                         return (
-                            (0, a.HF)(t) && s.push({ type: m.Le.LIMITED_TIME, unpublishedAt: t }),
-                            n && s.push({ type: m.Le.NITRO_EXCLUSIVE }),
-                            r && s.push({ type: m.Le.ORBS_EXCLUSIVE }),
-                            i && s.push({ type: m.Le.DYNAMIC }),
-                            s
+                            (0, a.HF)(t) && l.push({ type: m.Le.LIMITED_TIME, unpublishedAt: t }),
+                            n && l.push({ type: m.Le.NITRO_EXCLUSIVE }),
+                            r && l.push({ type: m.Le.ORBS_EXCLUSIVE }),
+                            i && l.push({ type: m.Le.DYNAMIC }),
+                            l
                         );
                     })({
                         unpublishedAt: n.categoryWillUnpublishAt ?? x?.unpublishedAt,
                         isPremium: (0, a.G0)(n),
-                        isOrbExclusive: A,
-                        isDynamic: g || (0, c.JQ)(n),
+                        isOrbExclusive: _,
+                        isDynamic: h || (0, c.JQ)(n),
                     }),
                 ),
                 R

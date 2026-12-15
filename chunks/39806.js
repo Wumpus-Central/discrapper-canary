@@ -84,7 +84,7 @@ function P(e) {
     });
 }
 var M = n(685879);
-let w = a.memo(function (e) {
+let B = a.memo(function (e) {
     let { countdownTimerBlock: t, isVisible: n } = e,
         l = (0, j.z)({
             transform: `translateX(-50%) ${n ? "translateY(-75%)" : "translateY(0%)"}`,
@@ -127,7 +127,7 @@ let w = a.memo(function (e) {
         ],
     });
 });
-var B = n(424918),
+var w = n(424918),
     H = n(793574),
     U = n(688810),
     G = n(454688),
@@ -138,7 +138,7 @@ function V(e) {
     return (0, s.jsx)("div", {
         className: o()($.n9, $.YB),
         children: n?.subblocks.map((e, n) =>
-            e.type === B.u.CATEGORY
+            e.type === w.u.CATEGORY
                 ? (0, s.jsx)(
                       p.R9,
                       {
@@ -374,14 +374,14 @@ let ev = function (e) {
                 return { skuIds: m?.skuIds ?? null, isLoading: c?.key !== u, hasMore: m?.hasMore ?? !1 };
             })({ sortType: E, orbsSupportedOnly: c, numVisibleItems: r + j, shuffleNonce: y }),
             M = T ?? (D ? eL : C),
-            w = a.useMemo(() => M.slice(0, r + j + (_ ? 32 : 8)), [M, r, j, _]),
-            B = (0, en.hv)(w, { needsCategory: !1 }),
+            B = a.useMemo(() => M.slice(0, r + j + (_ ? 32 : 8)), [M, r, j, _]),
+            w = (0, en.hv)(B, { needsCategory: !1 }),
             G = (0, ee.c)("feed_block"),
             F = (0, et.p)(),
             V = a.useMemo(() => {
                 let e = new Set();
-                return w.filter((t) => {
-                    let n = B[t];
+                return B.filter((t) => {
+                    let n = w[t];
                     if (
                         n?.state === "error" ||
                         (!G && t === z.j.PREMIUM_TIER_2_1_DAY) ||
@@ -395,15 +395,15 @@ let ev = function (e) {
                     }
                     return !0;
                 });
-            }, [w, B, G, F]),
+            }, [B, w, G, F]),
             K = a.useMemo(
                 () =>
                     !D &&
-                    w.every((e) => {
-                        let t = B[e]?.state;
+                    B.every((e) => {
+                        let t = w[e]?.state;
                         return "ready" === t || "error" === t;
                     }),
-                [D, w, B],
+                [D, B, w],
             ),
             W = !_ && P && j < 16,
             eo = r - V.length;
@@ -781,15 +781,15 @@ function eM(e) {
                   }),
           });
 }
-var ew = n(64018),
-    eB = n(172218),
+var eB = n(64018),
+    ew = n(172218),
     eH = n(28863),
     eU = n(212407),
     eG = n(815280),
     eF = n(9530);
 let e$ = function (e) {
     let { immersiveBannerBlock: t, onVisibilityChange: n } = e,
-        l = (0, eB.K)(
+        l = (0, ew.K)(
             (e) => {
                 n?.(e);
             },
@@ -1131,7 +1131,7 @@ let ts = function (e) {
                     tab: l,
                 });
             default:
-                return (0, s.jsx)(ew.A, { isLoading: a && null == r, handleTransition: n, heroBlock: t, tab: l });
+                return (0, s.jsx)(eB.A, { isLoading: a && null == r, handleTransition: n, heroBlock: t, tab: l });
         }
     };
 var ti = n(700444),
@@ -1510,7 +1510,7 @@ let tN = function (e) {
               ? (0, s.jsxs)("div", {
                     className: o()($.g4, $.Of),
                     children: [
-                        (0, s.jsx)(ew.A, { isLoading: S || b, handleTransition: t, tab: l }),
+                        (0, s.jsx)(eB.A, { isLoading: S || b, handleTransition: t, tab: l }),
                         (0, s.jsx)(W, { isLoading: S, handleTransition: t, categories: [] }),
                         (0, s.jsx)(e_, {
                             isLoading: S,
@@ -1567,7 +1567,7 @@ let tN = function (e) {
                                     i = (0, s.jsx)(eQ, { handleTransition: t, shelf: e, tab: l }, a);
                                     break;
                                 case u.g.COUNTDOWN_TIMER:
-                                    ((i = (0, s.jsx)(w, { countdownTimerBlock: e, isVisible: d }, a)), (g = !0));
+                                    ((i = (0, s.jsx)(B, { countdownTimerBlock: e, isVisible: d }, a)), (g = !0));
                                     break;
                                 case u.g.IMMERSIVE_BANNER:
                                     i = (0, s.jsx)(

@@ -65,7 +65,7 @@ var R = n(43990),
     D = n(450481),
     P = n(146587),
     M = n(634293);
-function w(e) {
+function B(e) {
     let { product: t, onUseNowClick: n, useNowButtonVariant: r = "overlay-secondary" } = e,
         { handleUseNow: s, isApplying: a } = (0, D.p)({ product: t });
     return (0, l.jsx)("div", {
@@ -83,7 +83,7 @@ function w(e) {
         }),
     });
 }
-let B = function (e) {
+let w = function (e) {
     let {
         promotionRewardStatus: t,
         rewardProduct: n,
@@ -94,7 +94,7 @@ let B = function (e) {
         onUseNowClick: o,
     } = e;
     return t === x.GM.CONSUMED && null != n
-        ? (0, l.jsx)(w, { product: n, onUseNowClick: o, useNowButtonVariant: s })
+        ? (0, l.jsx)(B, { product: n, onUseNowClick: o, useNowButtonVariant: s })
         : t === x.GM.EARNED
           ? (0, l.jsx)("div", {
                 className: M.l,
@@ -164,7 +164,7 @@ function Y(e) {
                     null != C &&
                         (0, l.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: (0, p.U)(C) }),
                     null != m && (0, l.jsx)(I, { icon: c.ClockIcon, text: m }),
-                    (0, l.jsx)(B, {
+                    (0, l.jsx)(w, {
                         promotionRewardStatus: t.rewardStatus,
                         rewardProduct: h,
                         claimRewardButtonVariant: E,
@@ -198,7 +198,7 @@ function q(e) {
             onClaim: D,
         } = e,
         M = null != O && "" !== O ? L.A.getArticleURL(O) : null,
-        { handleInlineHelpTextClick: w, handleClaim: H, handleUseNowClick: U } = z(t, n, D),
+        { handleInlineHelpTextClick: B, handleClaim: H, handleUseNowClick: U } = z(t, n, D),
         G = r.useCallback(() => {
             null != M && ((0, b.l)(t, n, F.Z.INFO_BUTTON_CLICKED), (0, E.A)(M));
         }, [t, n, M]);
@@ -217,7 +217,7 @@ function q(e) {
                 gap: 10,
                 align: "start",
                 className: $._,
-                onClick: w,
+                onClick: B,
                 children: [
                     (0, l.jsxs)(o.B, {
                         direction: "vertical",
@@ -255,7 +255,7 @@ function q(e) {
                 align: "center",
                 fullWidth: !1,
                 children: [
-                    (0, l.jsx)(B, {
+                    (0, l.jsx)(w, {
                         promotionRewardStatus: t.rewardStatus,
                         rewardProduct: j,
                         claimRewardButtonVariant: k,

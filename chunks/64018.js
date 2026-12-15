@@ -38,8 +38,8 @@ var I = n(304210),
     D = n(532603),
     P = n(815280),
     M = n(60140),
-    w = n(700444),
-    B = n(467499);
+    B = n(700444),
+    w = n(467499);
 function H(e) {
     let { block: t, ...n } = e;
     return t.type === u.g.SOCIAL_LAYER_STOREFRONT_PROMOTIONAL_BANNER
@@ -51,10 +51,10 @@ function U(e) {
         [i, o] = r.useState(!n);
     n || i || o(!0);
     let u = !0 === n && !i,
-        { skuIds: c, isLoading: d } = (0, B.l)(t.skuIds, t.applicationId),
+        { skuIds: c, isLoading: d } = (0, w.l)(t.skuIds, t.applicationId),
         m = u || (d && 0 === c.length);
     return d || 0 !== c.length
-        ? a((0, l.jsx)(w.A, { ...t, resolvedSkuIds: c, isLoading: m, tab: s }), m)
+        ? a((0, l.jsx)(B.A, { ...t, resolvedSkuIds: c, isLoading: m, tab: s }), m)
         : a(void 0, u);
 }
 var G = n(602051),
@@ -83,18 +83,18 @@ let Y = (e) => {
                 category: s,
                 heroBlock: S,
                 tab: R,
-                onVisibilityChange: w,
-                badge: B,
+                onVisibilityChange: B,
+                badge: w,
                 hideButton: H = !1,
                 hideCards: U = !1,
                 foreground: Y,
             } = e,
             q = (0, i.K)(
                 (e) => {
-                    w?.(e);
+                    B?.(e);
                 },
                 0.1,
-                null != w,
+                null != B,
             ),
             X = r.useRef(null),
             Q = (0, D.yB)("HeroBlock"),
@@ -224,10 +224,10 @@ let Y = (e) => {
                                                           (0, l.jsxs)("div", {
                                                               className: K.Wq,
                                                               children: [
-                                                                  null != B &&
+                                                                  null != w &&
                                                                       (0, l.jsx)("div", {
                                                                           className: K._I,
-                                                                          children: B,
+                                                                          children: w,
                                                                       }),
                                                                   null != eg &&
                                                                       (0, l.jsx)("img", {

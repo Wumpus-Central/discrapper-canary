@@ -1,8 +1,8 @@
 var r = n(477900);
 n(582128);
 var i = n(866665),
-    s = n(805251),
-    l = n(278416),
+    l = n(805251),
+    s = n(278416),
     a = n(146587),
     u = n(629486);
 function o(e) {
@@ -24,10 +24,10 @@ n.d(
                 promotion: t,
                 children: (0, r.jsx)("span", {
                     className: u.h,
-                    children: (0, r.jsx)(s.E, {
+                    children: (0, r.jsx)(l.E, {
                         type: { text: a.intl.string(a.t["nb5PC/"]) },
                         variant: "expressive",
-                        icon: l.TagIcon,
+                        icon: s.TagIcon,
                     }),
                 }),
             });
@@ -36,10 +36,10 @@ n.d(
             let { promotion: t } = e;
             return (0, r.jsx)(o, {
                 promotion: t,
-                children: (0, r.jsx)(s.E, {
+                children: (0, r.jsx)(l.E, {
                     type: { text: a.intl.string(a.t["nb5PC/"]) },
                     variant: "inverted",
-                    icon: l.TagIcon,
+                    icon: s.TagIcon,
                 }),
             });
         },

@@ -1,8 +1,8 @@
 var r = n(477900);
 n(582128);
 var i = n(503698),
-    s = n.n(i),
-    l = n(559106),
+    l = n.n(i),
+    s = n(559106),
     a = n(866665),
     u = n(805251),
     o = n(926321),
@@ -12,18 +12,18 @@ var i = n(503698),
     f = n(325802),
     I = n(758836),
     m = n(146587),
-    v = n(6919);
-let g = (e) => {
+    g = n(6919);
+let h = (e) => {
         let { ref: t, ...n } = e;
-        return (0, r.jsx)(l.vN, { children: (0, r.jsx)("div", { ref: t, ...n }) });
+        return (0, r.jsx)(s.vN, { children: (0, r.jsx)("div", { ref: t, ...n }) });
     },
-    h = (e) => {
+    v = (e) => {
         let { className: t, tabIndex: n = 0 } = e,
             i = m.intl.string(m.t["+drfVi"]);
         return (0, r.jsx)(a.m, {
             text: m.intl.string(m.t.dCou7i),
-            children: (0, r.jsx)(g, {
-                className: s()(t, v.$),
+            children: (0, r.jsx)(h, {
+                className: l()(t, g.$),
                 tabIndex: n,
                 role: "img",
                 "aria-label": i,
@@ -37,13 +37,13 @@ n.d(
     {
         A: (e) => {
             let { badge: t, className: n, tabIndex: i } = e;
-            if (t.type === I.Le.DYNAMIC) return (0, r.jsx)(h, { className: n, tabIndex: i });
+            if (t.type === I.Le.DYNAMIC) return (0, r.jsx)(v, { className: n, tabIndex: i });
             if (t.type === I.Le.PROMOTION)
                 return (0, r.jsx)("div", {
-                    className: s()(n, v.$),
+                    className: l()(n, g.$),
                     children: (0, r.jsx)(f.A, { promotion: t.promotion }),
                 });
-            let l = (function (e) {
+            let s = (function (e) {
                 switch (e.type) {
                     case I.Le.BADGE_OVERRIDE:
                         return { type: { text: e.text } };
@@ -80,10 +80,10 @@ n.d(
                         return null;
                 }
             })(t);
-            if (null == l) return null;
-            let { type: a, icon: o } = l;
+            if (null == s) return null;
+            let { type: a, icon: o } = s;
             return (0, r.jsx)("div", {
-                className: s()(n, v.$),
+                className: l()(n, g.$),
                 children: (0, r.jsx)(u.E, { type: a, variant: "inverted", icon: o }),
             });
         },

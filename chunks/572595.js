@@ -1,8 +1,8 @@
 var r = n(477900);
 n(582128);
 var i = n(192308),
-    s = n(857512),
-    l = n(4227),
+    l = n(857512),
+    s = n(4227),
     a = n(466459);
 let u = "collectibles shop product details modal";
 n.d(
@@ -22,12 +22,12 @@ n.d(
                 tab: f,
                 giftRecipient: I,
                 giftingOrigin: m,
-                cardId: v,
-                sessionId: g,
-                tilePosition: h,
+                cardId: g,
+                sessionId: h,
+                tilePosition: v,
             } = e;
             if (t.isCategoryReward) {
-                let { isPurchased: e } = (0, a.o)(l.A, t);
+                let { isPurchased: e } = (0, a.o)(s.A, t);
                 if (!e) return;
             }
             (0, i.mM)(
@@ -449,8 +449,8 @@ n.d(
                         n.e(656332),
                     ]).then(n.bind(n, 777671));
                     return (n) =>
-                        (0, r.jsx)(s.R9, {
-                            newValue: { cardId: v, sessionId: g, tilePosition: h },
+                        (0, r.jsx)(l.R9, {
+                            newValue: { cardId: g, sessionId: h, tilePosition: v },
                             children: (0, r.jsx)(e, {
                                 ...n,
                                 product: t,

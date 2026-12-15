@@ -1,58 +1,58 @@
-var n = e(582128),
-    o = e(139033),
-    s = e(192308),
-    i = e(626584),
-    a = e(856383),
-    l = e(794400),
-    h = e(146587);
-let u = new i.A("RevenueErrorBoundary.tsx");
-class p extends n.PureComponent {
+var r = n(582128),
+    l = n(139033),
+    i = n(192308),
+    a = n(626584),
+    s = n(856383),
+    u = n(794400),
+    o = n(146587);
+let c = new a.A("RevenueErrorBoundary.tsx");
+class d extends r.PureComponent {
     state = { error: null, info: null };
-    getSentryTags(r, t) {
+    getSentryTags(e, t) {
         return { app_context: this.getSentryAppContext(), ...(t ? { crashed: "true" } : {}) };
     }
-    getSentryExtras(r) {
-        return r instanceof l.v && null != r.extraSentryInformation ? { ...r.extraSentryInformation } : {};
+    getSentryExtras(e) {
+        return e instanceof u.v && null != e.extraSentryInformation ? { ...e.extraSentryInformation } : {};
     }
-    onErrorCaught(r, t, e) {}
+    onErrorCaught(e, t, n) {}
     closeAndShowAlert() {
-        ((0, s.s7)(),
-            (0, o.A)({
-                title: h.intl.string(h.t.iufib1),
-                subtitle: h.intl.string(h.t.ZUEGFn),
-                confirmText: h.intl.string(h.t.TyCVIq),
+        ((0, i.s7)(),
+            (0, l.A)({
+                title: o.intl.string(o.t.iufib1),
+                subtitle: o.intl.string(o.t.ZUEGFn),
+                confirmText: o.intl.string(o.t.TyCVIq),
             }));
     }
-    getErrorHandlingBehavior(r) {
-        return r instanceof l.v ? r.errorHandlingBehavior : this.props.errorHandlingBehavior;
+    getErrorHandlingBehavior(e) {
+        return e instanceof u.v ? e.errorHandlingBehavior : this.props.errorHandlingBehavior;
     }
-    getCrashedFlag(r) {
-        return "rethrow" === this.getErrorHandlingBehavior(r);
+    getCrashedFlag(e) {
+        return "rethrow" === this.getErrorHandlingBehavior(e);
     }
-    emitSentryException(r, t) {
-        let e,
-            { additionalAnalyticsData: n } = this.props,
-            o = this.getCrashedFlag(r),
-            s = this.getSentryExtras(r),
-            i = {
-                tags: this.getSentryTags(r, o),
-                extra: { ...s, ...(n ?? {}), ...(null != t ? { reactErrorInfo: t } : {}) },
+    emitSentryException(e, t) {
+        let n,
+            { additionalAnalyticsData: r } = this.props,
+            l = this.getCrashedFlag(e),
+            i = this.getSentryExtras(e),
+            a = {
+                tags: this.getSentryTags(e, l),
+                extra: { ...i, ...(r ?? {}), ...(null != t ? { reactErrorInfo: t } : {}) },
             };
         return (
-            (r instanceof l.v && r.skipReportingToSentry) || (e = a.A.captureException(r, i)),
-            u.error("Revenue error occurred:", { error: r, additionalErrorContext: s }),
-            { sentryErrorOptions: i, sentryEventId: e }
+            (e instanceof u.v && e.skipReportingToSentry) || (n = s.A.captureException(e, a)),
+            c.error("Revenue error occurred:", { error: e, additionalErrorContext: i }),
+            { sentryErrorOptions: a, sentryEventId: n }
         );
     }
-    componentDidCatch(r, t) {
-        let { sentryErrorOptions: e, sentryEventId: n } = this.emitSentryException(r, t);
+    componentDidCatch(e, t) {
+        let { sentryErrorOptions: n, sentryEventId: r } = this.emitSentryException(e, t);
         if (
-            (this.onErrorCaught(r, t, n),
-            this.setState({ error: r, info: t }),
-            null != this.props.onErrorReported && this.props.onErrorReported(r, t, e),
-            "rethrow" === this.getErrorHandlingBehavior(r))
+            (this.onErrorCaught(e, t, r),
+            this.setState({ error: e, info: t }),
+            null != this.props.onErrorReported && this.props.onErrorReported(e, t, n),
+            "rethrow" === this.getErrorHandlingBehavior(e))
         )
-            throw r;
+            throw e;
         this.closeAndShowAlert();
     }
     render() {
@@ -63,4 +63,4 @@ class p extends n.PureComponent {
             : this.props.children;
     }
 }
-e.d(t, {}, { z: p });
+n.d(t, {}, { z: d });

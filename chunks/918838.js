@@ -1,7 +1,7 @@
 var r = n(582128),
     i = n(613412),
-    s = n(172218),
-    l = n(688810),
+    l = n(172218),
+    s = n(688810),
     a = n(139286),
     u = n(857512),
     o = n(298072),
@@ -11,15 +11,15 @@ var r = n(582128),
 function f(e) {
     let { onImpression: t, tracksAgainAfterHidden: n } = e,
         i = r.useRef(null),
-        l = r.useRef(!1),
-        a = (0, s.K)((e) => {
+        s = r.useRef(!1),
+        a = (0, l.K)((e) => {
             e
-                ? l.current ||
+                ? s.current ||
                   (null === i.current &&
                       (i.current = setTimeout(() => {
-                          (t(), (l.current = !0), (i.current = null));
+                          (t(), (s.current = !0), (i.current = null));
                       }, 1e3)))
-                : (n && (l.current = !1), null !== i.current && (clearTimeout(i.current), (i.current = null)));
+                : (n && (s.current = !1), null !== i.current && (clearTimeout(i.current), (i.current = null)));
         }, 0.5);
     return (
         r.useEffect(
@@ -31,8 +31,8 @@ function f(e) {
         {
             visibilityRef: a,
             trackPendingImpression: r.useCallback(() => {
-                l.current ||
-                    (null !== i.current && (clearTimeout(i.current), (i.current = null)), t(), (l.current = !0));
+                s.current ||
+                    (null !== i.current && (clearTimeout(i.current), (i.current = null)), t(), (s.current = !0));
             }, [t]),
         }
     );
@@ -43,15 +43,15 @@ n.d(
     {
         U: function (e) {
             let t = (0, u.uM)(),
-                { analyticsLocations: n } = (0, l.Ay)(),
-                s = (0, o.Q)(e),
+                { analyticsLocations: n } = (0, s.Ay)(),
+                l = (0, o.Q)(e),
                 I = (0, p.o)(),
                 m = (0, c.xM)(I),
-                v = r.useRef(s);
+                g = r.useRef(l);
             r.useEffect(() => {
-                v.current = s;
-            }, [s]);
-            let { visibilityRef: g } = f({
+                g.current = l;
+            }, [l]);
+            let { visibilityRef: h } = f({
                 onImpression: r.useCallback(() => {
                     let r = (0, d.B1)(e);
                     (0, a.x)(
@@ -59,7 +59,7 @@ n.d(
                             name: i.ImpressionNames.SHOP_CARD,
                             type: i.ImpressionTypes.VIEW,
                             properties: {
-                                sku_id: r ? (e.variants[v.current]?.skuId ?? e.skuId) : e.skuId,
+                                sku_id: r ? (e.variants[g.current]?.skuId ?? e.skuId) : e.skuId,
                                 card_id: t?.cardId,
                                 shop_session_id: t?.sessionId,
                                 position_in_section: t?.tilePosition,
@@ -74,7 +74,7 @@ n.d(
                 }, [e, t?.cardId, t?.sessionId, t?.tilePosition, n, m]),
                 tracksAgainAfterHidden: !0,
             });
-            return g;
+            return h;
         },
         w: f,
     },

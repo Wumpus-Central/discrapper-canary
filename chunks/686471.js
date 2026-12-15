@@ -93,7 +93,7 @@ let M = r.memo((e) => {
             })
         );
     }),
-    w = r.memo((e) => {
+    B = r.memo((e) => {
         let {
                 collectionName: t,
                 collectionPromotion: n,
@@ -148,7 +148,7 @@ let M = r.memo((e) => {
             ],
         });
     });
-var B = n(60140),
+var w = n(60140),
     H = n(653887),
     U = n(921201);
 let G = { x: 0, y: 0 };
@@ -300,7 +300,7 @@ let z = (e) => {
         }, [s, X, t.categorySkuId, j, v, Q]);
     if (null == N) return null;
     let J = n.countdownPosition === i.l.LEFT,
-        ee = (0, l.jsx)(w, {
+        ee = (0, l.jsx)(B, {
             collectionName: t.name,
             collectionPromotion: n,
             forceHideCountdownCta: S,
@@ -375,7 +375,7 @@ let z = (e) => {
                             ],
                         }),
                         !_ &&
-                            (0, l.jsx)(B.A, {
+                            (0, l.jsx)(w.A, {
                                 heroBlockRecord: t,
                                 tab: v,
                                 isBlockLoading: !1,

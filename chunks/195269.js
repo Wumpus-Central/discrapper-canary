@@ -1,20 +1,20 @@
-var n = e(582128),
-    o = e(682689);
-e.d(
-    t,
+var u = s(582128),
+    t = s(682689);
+s.d(
+    e,
     {},
     {
         L: function () {
-            let r = n.useRef(null),
-                { purchaseError: t, setPurchaseError: e } = (0, o.t4)((r) => ({
+            let r = u.useRef(null),
+                { purchaseError: e, setPurchaseError: s } = (0, t.t4)((r) => ({
                     purchaseError: r.purchaseError,
                     setPurchaseError: r.setPurchaseError,
                 }));
             return (
-                n.useEffect(() => {
-                    null != t && null != r.current && r.current.scrollIntoView({ behavior: "smooth" });
-                }, [t]),
-                { purchaseError: t, setPurchaseError: e, purchaseErrorBlockRef: r }
+                u.useEffect(() => {
+                    null != e && null != r.current && r.current.scrollIntoView({ behavior: "smooth" });
+                }, [e]),
+                { purchaseError: e, setPurchaseError: s, purchaseErrorBlockRef: r }
             );
         },
     },

@@ -1,50 +1,50 @@
 n(321073);
-var l = n(582128),
-    r = n(602853),
+var r = n(582128),
+    l = n(602853),
     i = n(646514),
     a = n(964486),
     s = n(558740),
     u = n(708146),
-    c = n(648335),
-    o = n(908166),
+    o = n(648335),
+    c = n(908166),
     d = n(818348);
 let p = { fontSize: "16px", lineHeight: "20px", fontWeight: "500" },
     h = { spacingUnit: "3px", fontSizeSm: "13px" };
 function f() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-        t = (0, r.r)(i.A.colors.MODAL_BACKGROUND),
-        n = (0, r.r)(i.A.colors.TEXT_STRONG),
-        a = (0, r.r)(i.A.colors.INPUT_BACKGROUND_DEFAULT),
-        s = (0, r.r)(i.A.colors.INPUT_BORDER_DEFAULT),
+        t = (0, l.r)(i.A.colors.MODAL_BACKGROUND),
+        n = (0, l.r)(i.A.colors.TEXT_STRONG),
+        a = (0, l.r)(i.A.colors.INPUT_BACKGROUND_DEFAULT),
+        s = (0, l.r)(i.A.colors.INPUT_BORDER_DEFAULT),
         u = e.theme ?? "flat",
-        c = e.colorText ?? n.hex(),
-        o = e.colorBackground ?? t.hex(),
+        o = e.colorText ?? n.hex(),
+        c = e.colorBackground ?? t.hex(),
         d = e.inputBackgroundColor ?? a.hex(),
         f = s.hex(),
         m = e.tabBackgroundColor ?? a.hex(),
         C = e.tabSelectedBackgroundColor ?? null,
         y = e.compact ?? !1;
     return {
-        elementsAppearance: l.useMemo(
+        elementsAppearance: r.useMemo(
             () => ({
                 theme: u,
-                variables: { colorText: c, colorBackground: o, ...(y ? h : {}) },
+                variables: { colorText: o, colorBackground: c, ...(y ? h : {}) },
                 rules: {
-                    ".Label": { ...p, color: c, marginBottom: "8px" },
+                    ".Label": { ...p, color: o, marginBottom: "8px" },
                     ".Input": { backgroundColor: d, borderColor: f, borderWidth: "1px", borderStyle: "solid" },
                     ".Error": { ...p },
                     ".CheckboxInput": { border: `1px solid ${f}` },
                     ".Tab": { backgroundColor: m },
                     ...(null != C ? { ".Tab--selected": { backgroundColor: C } } : {}),
-                    ".AccordionItem": { backgroundColor: o, borderColor: f },
+                    ".AccordionItem": { backgroundColor: c, borderColor: f },
                 },
             }),
-            [u, c, o, d, f, m, C, y],
+            [u, o, c, d, f, m, C, y],
         ),
         elementsAppearanceOptions: {
             theme: u,
-            colorText: c,
-            colorBackground: o,
+            colorText: o,
+            colorBackground: c,
             inputBackgroundColor: d,
             tabBackgroundColor: m,
         },
@@ -57,15 +57,15 @@ n.d(
         E: f,
         p: function (e) {
             let { onSetupError: t, elementsAppearanceOptions: n = {} } = e,
-                [r, i] = l.useState(void 0),
-                [p, h] = l.useState(null),
-                [m, C] = l.useState(!0),
-                [y, _] = l.useState([]),
-                { createSetupIntentDeduped: E } = (0, o.x)(),
-                [g, S] = l.useState([]),
-                { customPaymentMethods: I, customPaymentMethodIdsToSourceTypes: A } = l.useMemo(
+                [l, i] = r.useState(void 0),
+                [p, h] = r.useState(null),
+                [m, C] = r.useState(!0),
+                [y, E] = r.useState([]),
+                { createSetupIntentDeduped: _ } = (0, c.x)(),
+                [g, S] = r.useState([]),
+                { customPaymentMethods: I, customPaymentMethodIdsToSourceTypes: A } = r.useMemo(
                     () => ({
-                        customPaymentMethods: (0, c.Dd)(y),
+                        customPaymentMethods: (0, o.Dd)(y),
                         customPaymentMethodIdsToSourceTypes: y.reduce(
                             (e, t) => ((e[t.custom_payment_method_id] = t.payment_source_type), e),
                             {},
@@ -73,22 +73,22 @@ n.d(
                     }),
                     [y],
                 ),
-                P = l.useCallback(async () => {
+                x = r.useCallback(async () => {
                     try {
                         let e,
                             t,
-                            { client_secret: n, custom_payment_methods: l, payment_method_order: r } = await E();
-                        if (!Array.isArray(l)) {
+                            { client_secret: n, custom_payment_methods: r, payment_method_order: l } = await _();
+                        if (!Array.isArray(r)) {
                             let e = Error("Setup intent response is missing custom_payment_methods");
                             throw ((e.name = "MalformedSetupIntentResponse"), e);
                         }
-                        (_(l),
+                        (E(r),
                             i(n),
                             S(
-                                null != r && Array.isArray(r)
-                                    ? r
+                                null != l && Array.isArray(l)
+                                    ? l
                                     : ((e = ["pix", "card"]),
-                                      (t = l.find((e) => e.payment_source_type === d.he.PAYPAL)),
+                                      (t = r.find((e) => e.payment_source_type === d.he.PAYPAL)),
                                       null != t && e.push(t.custom_payment_method_id),
                                       e),
                             ));
@@ -96,24 +96,24 @@ n.d(
                         (h(e), null != t && t(e), u.r.report({ site: "payment_element_setup" }, e));
                     }
                     C(!1);
-                }, [t, E]);
+                }, [t, _]);
             (0, a.Ay)(() => {
-                P();
+                x();
             });
-            let { elementsAppearance: x, elementsAppearanceOptions: v } = f(n),
+            let { elementsAppearance: P, elementsAppearanceOptions: v } = f(n),
                 R = (0, s.PU)(),
-                T = l.useMemo(
+                T = r.useMemo(
                     () =>
                         m
                             ? null
                             : {
-                                  clientSecret: r,
-                                  appearance: x,
+                                  clientSecret: l,
+                                  appearance: P,
                                   locale: R,
                                   customPaymentMethods: I,
                                   paymentMethodCreation: "manual",
                               },
-                    [x, R, r, I, m],
+                    [P, R, l, I, m],
                 ),
                 b = {
                     setupError: p,
@@ -122,9 +122,9 @@ n.d(
                     paymentMethodOrder: g,
                     elementsAppearanceOptions: v,
                 };
-            return null == r || null == T || m
-                ? { ...b, isLoading: !0, elementsOptions: T, setupIntentSecret: r }
-                : { ...b, isLoading: !1, elementsOptions: T, setupIntentSecret: r };
+            return null == l || null == T || m
+                ? { ...b, isLoading: !0, elementsOptions: T, setupIntentSecret: l }
+                : { ...b, isLoading: !1, elementsOptions: T, setupIntentSecret: l };
         },
     },
 );

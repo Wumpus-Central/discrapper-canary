@@ -17,23 +17,23 @@ async function h(e, t, h) {
             isAuthenticated: p = !0,
             emailToken: _,
             appContext: E,
-            location: A,
+            location: x,
         } = h,
-        x = (0, s.lx)();
+        A = (0, s.lx)();
     try {
         let h = e.name === a.t0.VOICE_CALL ? (0, u.$)(e.record.id) : void 0,
-            I = h?.reportId;
-        null != I &&
+            N = h?.reportId;
+        null != N &&
             e.name === a.t0.VOICE_CALL &&
             r.Ay.trackWithMetadata(d.HAw.IN_APP_REPORT_REPEAT_ATTEMPT, {
                 report_type: e.name,
-                report_id: I,
+                report_id: N,
                 channel_id: e.record.id,
                 guild_id: e.record.guild_id,
-                location: A,
+                location: x,
             });
         let v =
-                null != I
+                null != N
                     ? {
                           name: "voice_call",
                           variant: "",
@@ -71,11 +71,11 @@ async function h(e, t, h) {
                           : await (0, o.m9)(e, t)
                       : await (0, o.IM)(e, t),
             C = [],
-            S = I;
+            S = N;
         function j(e) {
             C.push(e);
         }
-        function N(e) {
+        function I(e) {
             ((S = e), m?.());
         }
         (0, s.mM)(
@@ -358,20 +358,20 @@ async function h(e, t, h) {
                     (0, i.jsx)(t, {
                         menu: v,
                         voiceCallSession: h,
-                        initialReportId: I,
+                        initialReportId: N,
                         reportType: e,
                         modalProps: n,
                         onNavigate: j,
-                        onSubmit: N,
+                        onSubmit: I,
                         isAuthenticated: p,
                         emailToken: _,
                     });
             },
             {
                 onCloseCallback: () => {
-                    (null == I && (0, o.Hl)(e, C, S), g?.(), f && (0, o.Zv)(e, S ?? null));
+                    (null == N && (0, o.Hl)(e, C, S), g?.(), f && (0, o.Zv)(e, S ?? null));
                 },
-                contextKey: null != E ? (0, s.TI)(E) : x,
+                contextKey: null != E ? (0, s.TI)(E) : A,
                 dismissable: p,
             },
         );
