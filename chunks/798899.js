@@ -11,8 +11,8 @@ var i = n(477900),
     m = n(939249),
     f = n(320448),
     p = n(192308),
-    C = n(964486),
-    E = n(235986),
+    E = n(964486),
+    C = n(235986),
     y = n(129230),
     g = n(122760),
     h = n(859799),
@@ -33,10 +33,12 @@ function T(e) {
                 y.default.track(S.HAw.QUEST_SURVEY_SUBMITTED, { ...x(g, n), choice: e.text, choice_id: e.key }));
     }
     return (
-        (0, C.Ay)(() => {
+        (0, E.Ay)(() => {
             null != g && y.default.track(S.HAw.QUEST_SURVEY_DISPLAYED, x(g, n));
         }),
-        null == g && f(),
+        s.useEffect(() => {
+            null == g && f();
+        }, [g, f]),
         (0, i.jsx)(a.EO, {
             "data-migration-pending": !0,
             transitionState: m,
@@ -55,7 +57,7 @@ function T(e) {
                         children: [
                             (0, i.jsxs)(a.rQ, {
                                 "data-migration-pending": !0,
-                                direction: E.A.Direction.VERTICAL,
+                                direction: C.A.Direction.VERTICAL,
                                 separator: !1,
                                 className: v.Hc,
                                 children: [
