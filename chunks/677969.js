@@ -1,49 +1,56 @@
-var l = e(477900),
+var n = e(477900),
     a = e(582128),
-    i = e(855986),
-    u = e(43990),
-    s = e(880449),
-    r = e(918723),
-    d = e(625180),
-    c = e(284468),
-    o = e(967657),
-    f = e(747653),
-    h = e(759829),
-    m = e(146587);
+    r = e(855986),
+    i = e(43990),
+    s = e(872142),
+    u = e(85982),
+    d = e(880449),
+    o = e(918723),
+    c = e(625180),
+    f = e(284468),
+    h = e(967657),
+    m = e(747653),
+    p = e(759829),
+    A = e(146587);
 e.d(
-    n,
+    l,
     {},
     {
         default: function (t) {
-            let { frameId: n, ...e } = t,
-                p = (0, h.A)(n),
-                A = p?.data?.iframeId,
-                g = (0, i.yK)([f.A], () => f.A.getRecordsForFrame(n), [n]),
-                [k, y] = a.useState(null),
-                x = k;
-            (null == A ? (x = null) : x?.iframeIds.includes(A) || (x = g.find((t) => t.iframeIds.includes(A)) ?? null),
-                k !== x && y(x));
-            let v = a.useMemo(() => (null == x ? null : (0, s.x)(x)), [x]),
-                w = null != p && ("loading" === p.state || null != (0, o.zN)(n));
-            return (0, l.jsx)(r.P, {
+            let { frameId: l, ...e } = t,
+                w = (0, p.A)(l),
+                g = w?.data?.iframeId,
+                k = (0, r.yK)([m.A], () => m.A.getRecordsForFrame(l), [l]),
+                [y, x] = a.useState(null),
+                C = y;
+            (null == g ? (C = null) : C?.iframeIds.includes(g) || (C = k.find((t) => t.iframeIds.includes(g)) ?? null),
+                y !== C && x(C));
+            let M = a.useMemo(() => (null == C ? null : (0, d.x)(C)), [C]),
+                b = null == M && null != w && ("loading" === w.state || null != (0, h.zN)(l));
+            return (0, n.jsx)(o.P, {
                 ...e,
-                trace: v,
+                trace: M,
                 headerAction:
-                    null != p
-                        ? (0, l.jsx)(u.$, {
+                    null != w
+                        ? (0, n.jsx)(i.$, {
                               variant: "secondary",
-                              text: m.intl.string(m.t["omWG4/"]),
+                              text: A.intl.string(A.t["omWG4/"]),
+                              disabled: b,
                               onClick: async function () {
-                                  if (null == p) return;
-                                  let { applicationId: t, surface: e } = p;
-                                  (0, c.A)(n);
+                                  if (null == w) return;
+                                  let { applicationId: t, surface: n } = w;
+                                  (0, f.A)(l);
                                   try {
-                                      await d.A.launchFrame({ applicationId: t, surface: e });
-                                  } catch {}
+                                      await c.A.launchFrame({ applicationId: t, surface: n, showErrorModal: !1 });
+                                  } catch (n) {
+                                      await e.onClose();
+                                      let { message: l } = await (0, s.f)(n, t);
+                                      (0, u.A)(l);
+                                  }
                               },
                           })
                         : void 0,
-                emptyMessage: m.intl.string(w ? m.t.BAP3M2 : m.t.R1td0S),
+                emptyMessage: A.intl.string(b ? A.t.BAP3M2 : A.t.R1td0S),
             });
         },
     },
