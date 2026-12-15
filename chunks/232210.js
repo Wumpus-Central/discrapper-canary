@@ -322,20 +322,20 @@ function e0(e) {
     });
 }
 var e1 = n(613412),
-    e6 = n(164636),
-    e3 = n(139286),
+    e3 = n(164636),
+    e6 = n(139286),
     e8 = n(727419),
     e5 = n(146587),
     e4 = n(330766);
 function e7(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e,
-        l = (0, e6.bG)([H.A, eg.default], () => {
+        l = (0, e3.bG)([H.A, eg.default], () => {
             let e = eg.default.getCurrentUser(),
                 n = H.A.getGuild(t);
             return null != n && (0, em.bM)(n, e);
         });
     return (
-        (0, e3.A)({
+        (0, e6.A)({
             type: e1.ImpressionTypes.POPOUT,
             name: e1.ImpressionNames.ENABLE_CREATOR_MONETIZATION_GUILD_HEADER_UPSELL,
             properties: { guild_id: t, is_owner: l },
@@ -791,8 +791,8 @@ var tF = n(503698),
     tJ = n(104171),
     t0 = n(47167),
     t1 = n(713654),
-    t6 = n(976860),
-    t3 = n(129095),
+    t3 = n(976860),
+    t6 = n(129095),
     t8 = n(110618),
     t5 = n(46653),
     t4 = n(309010),
@@ -1060,7 +1060,7 @@ function nm(e) {
             text: n,
             fullWidth: !0,
             onClick: function () {
-                null != t && null != t.getGuildId() && ((0, t3.av)(t), (0, t6.uh)(t.getGuildId(), t.id));
+                null != t && null != t.getGuildId() && ((0, t6.av)(t), (0, t3.uh)(t.getGuildId(), t.id));
             },
         }),
     });
@@ -1486,10 +1486,10 @@ let nq = new nZ(m.h),
     ],
     n0 = nJ.map((e) => e.store).filter(t2.Vq),
     n1 = new Set([o.M.CHANNEL_NOTICE_PREMIUM_GUILD_SUBSCRIPTION, o.M.CHANNEL_NOTICE_GUILD_BANNER]);
-function n6(e) {
+function n3(e) {
     e.stopPropagation();
 }
-let n3 = [];
+let n6 = [];
 function n8(e) {
     var t, n;
     let i,
@@ -1513,7 +1513,7 @@ function n8(e) {
             (c = d && u),
             l.useMemo(() => {
                 let e = [];
-                return (c && e.push(o.M.GAME_CLAIM_COACHMARK), e.length > 0 ? e : n3);
+                return (c && e.push(o.M.GAME_CLAIM_COACHMARK), e.length > 0 ? e : n6);
             }, [c])),
         [g, I] = (0, q.ww)(m, A.id, ea.m.CHANNEL_NOTICES, !0),
         C = null != g,
@@ -1560,7 +1560,7 @@ function n8(e) {
                     return null;
             }
         })();
-    return null == b ? null : (0, s.jsx)("div", { onContextMenu: n6, children: b });
+    return null == b ? null : (0, s.jsx)("div", { onContextMenu: n3, children: b });
 }
 let n5 = function (e) {
     let { guild: t } = e;
@@ -1762,6 +1762,7 @@ class is extends l.PureComponent {
                     n.e(528311),
                     n.e(411938),
                     n.e(653383),
+                    n.e(331918),
                     n.e(195173),
                     n.e(9796),
                     n.e(952068),
@@ -2011,7 +2012,7 @@ class is extends l.PureComponent {
                     n.e(146070),
                     n.e(867767),
                     n.e(854622),
-                    n.e(629482),
+                    n.e(192521),
                     n.e(590365),
                     n.e(37977),
                     n.e(600607),
@@ -2721,7 +2722,7 @@ function il(e) {
             o.M.EXPIRING_POWERUP_COACHMARK,
         ]),
         e1 = (0, eL.Dq)(O) && !e0,
-        e6 = (function (e) {
+        e3 = (function (e) {
             let t = (0, es.uF)(ei.oW.GUILD_HEADER_COACHMARK),
                 n = t?.surface,
                 i = null != e && !(0, el.s8)(e),
@@ -2736,7 +2737,7 @@ function il(e) {
                 markAsDismissed: l,
             };
         })(e1 ? null : R),
-        [e3, e8] = (0, q.kn)(e1 ? [] : eJ, { groupName: ea.m.GUILD_HEADER_TOOLTIPS }),
+        [e6, e8] = (0, q.kn)(e1 ? [] : eJ, { groupName: ea.m.GUILD_HEADER_TOOLTIPS }),
         [e5, e4] = (0, eD.vB)(eF && !1 === ew && !(0, $.ai)(R) && !e1, ea.m.GUILD_HEADER_TOOLTIPS),
         [e7, e2] = (0, q.D8)(
             eZ && !e1 ? o.M.BOOST_TO_UNLOCK_COACHMARK : null,
@@ -2752,14 +2753,14 @@ function il(e) {
         ),
         tt = l.useMemo(
             () =>
-                e6.shouldShow && null != e6.marketingComponent
+                e3.shouldShow && null != e3.marketingComponent
                     ? {
                           contentType: o.M.GUILD_HEADER_COACHMARK,
-                          data: { marketingComponent: e6.marketingComponent },
-                          markAsDismissed: e6.markAsDismissed,
+                          data: { marketingComponent: e3.marketingComponent },
+                          markAsDismissed: e3.markAsDismissed,
                       }
-                    : null != e3
-                      ? { contentType: e3, data: null, markAsDismissed: e8 }
+                    : null != e6
+                      ? { contentType: e6, data: null, markAsDismissed: e8 }
                       : e5 === o.M.GAME_SERVER_NEW_GAMES_COACHMARK
                         ? { contentType: e5, data: null, markAsDismissed: e4 }
                         : e7 === o.M.BOOST_TO_UNLOCK_COACHMARK && null != eQ
@@ -2767,7 +2768,7 @@ function il(e) {
                           : e9 === o.M.EXPIRING_POWERUP_COACHMARK && null != eq
                             ? { contentType: e9, data: { featuredExpiringPowerup: eq }, markAsDismissed: te }
                             : null,
-            [e6.shouldShow, e6.marketingComponent, e6.markAsDismissed, e3, e5, e7, e9, eQ, eq, e8, e4, e2, te],
+            [e3.shouldShow, e3.marketingComponent, e3.markAsDismissed, e6, e5, e7, e9, eQ, eq, e8, e4, e2, te],
         );
     return (0, s.jsx)(is, {
         guildId: R,
