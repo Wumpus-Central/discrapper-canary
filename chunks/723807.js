@@ -1,20 +1,20 @@
-var r = n(582128),
-    l = n(288106),
-    i = n(871123);
+var l = n(582128),
+    a = n(288106),
+    r = n(871123);
 n.d(
-    t,
+    e,
     {},
     {
-        h: function (e) {
-            let t = e?.rewardRequirements,
-                n = e?.rewardStatus;
-            return r.useMemo(() => {
-                if (n === l.GM.EARNED || n === l.GM.CONSUMED) return null;
-                let e = (t ?? []).filter(i.Ww);
-                return 1 !== e.length || 1 !== e[0].skuIds.length
+        h: function (t) {
+            let e = t?.rewardRequirements,
+                n = t?.rewardStatus;
+            return l.useMemo(() => {
+                if (n === a.GM.EARNED || n === a.GM.CONSUMED) return null;
+                let t = (e ?? []).filter(r.Ww);
+                return 1 !== t.length || 1 !== t[0].skuIds.length
                     ? null
-                    : { applicationId: e[0].applicationId, skuId: e[0].skuIds[0] };
-            }, [t, n]);
+                    : { applicationId: t[0].applicationId, skuId: t[0].skuIds[0] };
+            }, [e, n]);
         },
     },
 );

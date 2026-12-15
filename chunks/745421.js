@@ -51,16 +51,16 @@ let y = l.memo(function (e) {
             titlePrimary: f.name,
         });
     if (null == y) return null;
-    let { graphic: _, title: C } = A(y),
-        j = (0, o.W$)(y, l, n) !== o.Ux.SENDABLE;
+    let { graphic: _, title: j } = A(y),
+        C = (0, o.W$)(y, l, n) !== o.Ux.SENDABLE;
     return (0, i.jsx)(h.A, {
         className: a,
         isClosing: p,
         graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: y, disableAnimation: !0 }),
         graphicSecondary: _,
         titlePrimary: y.name,
-        titleSecondary: C,
-        isLocked: j,
+        titleSecondary: j,
+        isLocked: C,
         glowColors: x,
     });
 });

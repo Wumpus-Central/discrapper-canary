@@ -31,22 +31,22 @@ let f =
 function E(e, t, n) {
     let l = h.VW.areStylesDisabled(e);
     for (let i of h.VW.blocks(e))
-        if (x.has(i[0].type)) l ? A(e, i, !0, null) : y(e, i, t, n);
+        if (x.has(i[0].type)) l ? y(e, i, !0, null) : A(e, i, t, n);
         else {
             let [r, s] = i;
             for (let i = r.children.length - 1; i >= 0; i--) {
                 let a = r.children[i];
                 if (!h.l5.isText(a) && S.has(a.type)) {
                     let r = [a, h.PW.child(s, i)];
-                    l ? A(e, r, !0, null) : y(e, r, t, n);
+                    l ? y(e, r, !0, null) : A(e, r, t, n);
                 }
             }
         }
 }
-function y(e, t, n, l) {
+function A(e, t, n, l) {
     let r = "line" === t[0].type && t[0].codeBlockState?.isInCodeBlock === !0,
         s = h.cv.markdown(t[0], n);
-    (A(e, t, r, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n))),
+    (y(e, t, r, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n))),
         !r &&
             ((function (e, t, n, l, r) {
                 let [s, o] = t,
@@ -63,9 +63,9 @@ function y(e, t, n, l) {
                             f.lastIndex = p.index + 1;
                             continue;
                         }
-                        if (v(c, { path: x, offset: p.index }, r)) continue;
+                        if (N(c, { path: x, offset: p.index }, r)) continue;
                         let i = (0, a.p)(p[0], n, l);
-                        null != i && N(e, l, t[0], i)
+                        null != i && v(e, l, t[0], i)
                             ? S.push({ index: p.index, length: p[0].length, node: i })
                             : (f.lastIndex = p.index + 1);
                     }
@@ -90,7 +90,7 @@ function y(e, t, n, l) {
             })(e, t, n, l, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n))),
             C(e, t, l, s) && ((t = h.cv.updateElement(e, t)), (s = h.cv.markdown(t[0], n)))));
 }
-function A(e, t, n, l) {
+function y(e, t, n, l) {
     let [i, r] = t,
         s = !1,
         a = n || null == l ? null : b(e, r);
@@ -118,7 +118,7 @@ function A(e, t, n, l) {
             if ("hostInlineVoid" === o.type && !0 === o.atomic) continue;
             let i = h.PW.child(r, t),
                 u = { path: h.PW.child(i, 0), offset: 0 };
-            (n || (null != l && v(a, u, l))) &&
+            (n || (null != l && N(a, u, l))) &&
                 (d.b.voidToText(e, (0, c.IQ)(o, { mode: "plain", preventEmojiSurrogates: !0 }), i), (s = !0));
         }
     }
@@ -204,7 +204,7 @@ function C(e, t, n, l) {
             default:
                 continue;
         }
-        if (!N(e, n, t[0], h)) continue;
+        if (!v(e, n, t[0], h)) continue;
         let p = (0, u.Q)(e, i, l.serializedChildren, f.start),
             g = (0, u.Q)(e, i, l.serializedChildren, f.start + f.text.length);
         (d.b.textToVoid(e, h, { anchor: p, focus: g }), (r = !0));
@@ -221,7 +221,7 @@ function b(e, t) {
     for (let [e, t] of l) (n.set(I(t), i), (i += h.l5.isText(e) ? e.text.length : 1));
     return n;
 }
-function v(e, t, n) {
+function N(e, t, n) {
     if (null == e) return !1;
     let l = e.get(I(t.path));
     if (null != l) l += t.offset;
@@ -238,7 +238,7 @@ function v(e, t, n) {
     }
     return !1;
 }
-function N(e, t, n, l) {
+function v(e, t, n, l) {
     if (e.chatInputType.markdown?.disableMentions === !0 && p.has(l.type)) return !1;
     if ("applicationCommandOption" !== n.type) return !0;
     switch (n.optionType) {

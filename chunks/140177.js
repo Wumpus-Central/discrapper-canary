@@ -15,12 +15,12 @@ var l = n(477900),
     x = n(654821),
     S = n(35277),
     E = n(339200),
-    y = n(238943),
-    A = n(249431),
+    A = n(238943),
+    y = n(249431),
     C = n(652215),
     I = n(809067),
     b = n(165648);
-class v extends i.PureComponent {
+class N extends i.PureComponent {
     containerRef = i.createRef();
     state;
     constructor(e) {
@@ -59,13 +59,13 @@ class v extends i.PureComponent {
         let { guildId: t, channelId: n, renderExtraElement: i, spellCheck: r } = this.props,
             { attributes: s, children: a } = e;
         "rtl" === s.dir && (s.style = { ...s.style, textAlign: "right" });
-        let o = i?.(e) ?? (0, y.A)(e, t, n, r);
+        let o = i?.(e) ?? (0, A.A)(e, t, n, r);
         return null != o ? o : (0, l.jsx)("div", { ...s, children: a });
     }
     renderLeaf(e) {
         let { editor: t, renderExtraLeaf: n } = this.props,
             { attributes: i, children: r } = e,
-            s = n?.(e) ?? (0, A.A)(t, e);
+            s = n?.(e) ?? (0, y.A)(t, e);
         return null != s ? s : (0, l.jsx)("span", { ...i, children: r });
     }
     handleOnChange() {
@@ -286,7 +286,7 @@ class v extends i.PureComponent {
             onKeyUp: x,
             renderExtraElement: S,
             renderExtraLeaf: E,
-            ...y
+            ...A
         } = this.props;
         return (0, l.jsxs)("div", {
             ref: this.containerRef,
@@ -304,7 +304,7 @@ class v extends i.PureComponent {
                     editor: e,
                     value: [...this.state.initialValue],
                     children: (0, l.jsx)(a.Fo, {
-                        ...y,
+                        ...A,
                         className: s()(b.PT, I.E, t),
                         decorate: u,
                         renderElement: this.renderElement,
@@ -330,4 +330,4 @@ class v extends i.PureComponent {
         });
     }
 }
-n.d(t, {}, { A: v });
+n.d(t, {}, { A: N });

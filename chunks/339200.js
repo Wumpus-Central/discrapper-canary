@@ -72,13 +72,13 @@ let x = /^[a-z0-9_+\-.#]+$/i,
         inlineCode: { type: "inlineStyle", before: "`", after: "`" },
         subtext: { type: "inlineStyle", before: "-# ", after: "" },
     },
-    y = new Set(["start", "end"]),
-    A = new Map([
-        ["inlineCode", y],
-        ["spoiler", y],
-        ["s", y],
+    A = new Set(["start", "end"]),
+    y = new Map([
+        ["inlineCode", A],
+        ["spoiler", A],
+        ["s", A],
         ["subtext", new Set(["start"])],
-        ["u", y],
+        ["u", A],
     ]),
     C = new Set(["*", "_", "~", "|", "\\"]),
     I = {},
@@ -89,10 +89,10 @@ for (let e in f.Ay.RULES) {
             `Slate: Unknown markdown rule: ${e}.  If you have just added a new markdown rule then you probably need to add it to this file so that the rich chat box understands it.`,
         );
     let t = E[e];
-    ("skip" !== t.type && (I[e] = v(f.Ay.RULES[e])),
-        "skip" !== t.type && "inlineObject" !== t.type && (b[e] = v("text" === e ? m.Ay : f.Ay.RULES[e])));
+    ("skip" !== t.type && (I[e] = N(f.Ay.RULES[e])),
+        "skip" !== t.type && "inlineObject" !== t.type && (b[e] = N("text" === e ? m.Ay : f.Ay.RULES[e])));
 }
-function v(e) {
+function N(e) {
     i()(null != e.parse, "Slate: rule must have a parse function");
     let t = e.parse;
     return {
@@ -103,10 +103,10 @@ function v(e) {
         },
     };
 }
-function N(e) {
+function v(e) {
     return { type: "autolink", content: e[1], originalMatch: e };
 }
-let k = {
+let T = {
         url: {
             parse: (e) =>
                 null == (0, h.W1)(e[1])
@@ -114,10 +114,10 @@ let k = {
                     : { type: "link", content: e[1], originalMatch: e },
         },
         autolink: {
-            parse: (e) => (null == (0, h.W1)(e[1]) ? { type: "text", content: e[0], originalMatch: e } : N(e)),
+            parse: (e) => (null == (0, h.W1)(e[1]) ? { type: "text", content: e[0], originalMatch: e } : v(e)),
         },
-        mailto: { parse: N },
-        tel: { parse: N },
+        mailto: { parse: v },
+        tel: { parse: v },
         codeBlockSyntax: {
             order: u.defaultRules.inlineCode.order - 0.1,
             match: (e) => /^(```)([a-z0-9_+\-.#]+$)?/.exec(e),
@@ -130,14 +130,14 @@ let k = {
                     : { type: "codeBlockSyntax", content: e[0], originalMatch: e },
         },
     },
-    T = /(-# +)/,
-    j = (0, p.A)([I, k]),
-    _ = (0, p.A)([b, k]),
-    R = c.X(j),
-    O = c.X(_),
+    k = /(-# +)/,
+    _ = (0, p.A)([I, T]),
+    j = (0, p.A)([b, T]),
+    R = c.X(_),
+    O = c.X(j),
     P = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
-    w = new (o())(P),
-    L = new (o())(P);
+    L = new (o())(P),
+    w = new (o())(P);
 function D(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
@@ -222,11 +222,11 @@ function D(e, t, n, l, r) {
         case "url":
         case "link":
         case "subtext": {
-            l = G(t, l);
+            l = K(t, l);
             let { before: n, after: i } = (function (e, t) {
                     if ("inlineCode" === e) return { before: t[1], after: t[1] };
                     if ("em" === e && t[0].startsWith("_")) return { before: "_", after: "_" };
-                    if ("subtext" === e) return { before: T.exec(t.input)[1], after: "" };
+                    if ("subtext" === e) return { before: k.exec(t.input)[1], after: "" };
                     let n = E["link" === e ? "url" : e];
                     if ("inlineStyle" === n.type) return n;
                     throw Error("Slate: rule must be an inlineStyle");
@@ -251,7 +251,7 @@ function D(e, t, n, l, r) {
                 (l = W(e, t, s ?? "", l, r)),
                 r.pop(),
                 (l = F({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
-                G(t, l)
+                K(t, l)
             );
         }
         default:
@@ -286,7 +286,7 @@ function M(e) {
         : [t, ...[...l, r].map((e) => `${s}_${e}`)];
 }
 function U(e, t) {
-    return A.get(e)?.has(t) ?? !1;
+    return y.get(e)?.has(t) ?? !1;
 }
 function V(e) {
     return "text" === e.type && "string" == typeof e.content && "" === e.content.trim();
@@ -299,14 +299,14 @@ function W(e, t, n, l, i) {
               n.forEach((n) => {
                   l = D(e, t, n, l, i);
               })),
-        G(t, l)
+        K(t, l)
     );
 }
 function F(e) {
     let { result: t, sourceText: n, syntaxCharacters: l, pos: i, attributes: r } = e;
     if (l.length > 0) {
         let e = n.indexOf(l, i);
-        if (-1 === e) return K(`Slate: Unable to find syntax characters "${l}" at position ${i}`, l, i);
+        if (-1 === e) return G(`Slate: Unable to find syntax characters "${l}" at position ${i}`, l, i);
         let s = n.substring(i, e + l.length);
         (t.push({ text: s, attributes: [...r], start: i, data: null }), (i = e + l.length));
     }
@@ -314,20 +314,20 @@ function F(e) {
 }
 function B(e) {
     let { result: t, sourceText: n, text: l, originalStart: i, attributes: r, data: s } = e,
-        a = G(n, i);
+        a = K(n, i);
     for (; "\n" === l.charAt(0) || " " === l.charAt(0);) l = l.substring(1);
     let o = n.indexOf(l, a);
     if ((o !== a ? (a = i = H(t, n, a, o)) : "\\" === l && "\\" === n.charAt(o + 1) && (o++, (i = ++a)), o !== a))
-        return K(`Slate: Unable to find content in source text at start position ${a} for text position ${o}`, l, i);
+        return G(`Slate: Unable to find content in source text at start position ${a} for text position ${o}`, l, i);
     let u = a + l.length,
         c = n.substring(i, u);
     return (t.push({ text: c, attributes: r.slice(), start: i, data: s }), u);
 }
-function G(e, t) {
+function K(e, t) {
     for (; "\n" === e.charAt(t) || " " === e.charAt(t);) t++;
     return t;
 }
-function K(e, t, n) {
+function G(e, t, n) {
     if (t.split("").some((e) => C.has(e))) return (S.error(e), n);
     throw Error(e);
 }
@@ -335,7 +335,7 @@ function H(e, t, n, l) {
     for (; n < l;)
         if (C.has(t[n]))
             ((n = F({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
-                (n = G(t, n)));
+                (n = K(t, n)));
         else break;
     return n;
 }
@@ -371,10 +371,10 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
                 p = X.isAncestor(h, c.path),
                 g = X.isAncestor(h, d.path),
                 x = p ? c.path[m] : 0,
-                y = g ? d.path[m] : s.children.length - 1,
-                A = o ? y : x,
-                C = o ? x : y;
-            for (let n = A; !S && (!o ? n <= C : n >= C); n += f) {
+                A = g ? d.path[m] : s.children.length - 1,
+                y = o ? A : x,
+                C = o ? x : A;
+            for (let n = y; !S && (!o ? n <= C : n >= C); n += f) {
                 let f = s.children[n],
                     m = X.child(h, n);
                 if ($.isElement(f)) {
@@ -596,7 +596,7 @@ let q = {
                             "" !== o &&
                                 (function (e, t, n) {
                                     let l = [],
-                                        i = n ? L : w,
+                                        i = n ? w : L,
                                         r = i.get(e);
                                     if (null != r) return r;
                                     let s =

@@ -19,8 +19,8 @@ var i = n(477900),
     y = n(683973),
     x = n(287809),
     _ = n(474090),
-    C = n(186280),
-    j = n(156880),
+    j = n(186280),
+    C = n(156880),
     N = n(956396),
     S = n(118057),
     v = n(834730),
@@ -29,8 +29,8 @@ var i = n(477900),
     O = n(834040),
     T = n(499373),
     k = n(559106),
-    L = n(442433),
-    w = n(565645),
+    w = n(442433),
+    L = n(565645),
     P = n(915089),
     M = n(60587),
     D = n(997758),
@@ -52,15 +52,15 @@ let F = l.memo(function (e) {
         y = U.intl.string(I ? U.t.iTcuma : U.t.dcl9MQ),
         x = U.intl.string(d ? D.default["2zxYCx"] : D.default.Tvdb5N),
         _ = l.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
-        C = l.useMemo(() => [_.length], [_.length]),
-        j = (0, P.GV)(),
+        j = l.useMemo(() => [_.length], [_.length]),
+        C = (0, P.GV)(),
         {
             getContainerProps: N,
             getItemProps: F,
             getRowProps: K,
         } = (0, S.A)({
-            navId: j,
-            columnCounts: C,
+            navId: C,
+            columnCounts: j,
             onSelect: (e, n, i) => {
                 let l = _[e];
                 null != l && t.available && g(l, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
@@ -179,7 +179,7 @@ let F = l.memo(function (e) {
                                         },
                                         onContextMenu: (e) => {
                                             let t = e.currentTarget;
-                                            (0, L.L3)(e, async () => {
+                                            (0, w.L3)(e, async () => {
                                                 let { default: e } = await Promise.all([n.e(904774), n.e(446132)]).then(
                                                     n.bind(n, 233503),
                                                 );
@@ -187,7 +187,7 @@ let F = l.memo(function (e) {
                                             });
                                         },
                                         type: "button",
-                                        children: (0, i.jsx)(w.A, {
+                                        children: (0, i.jsx)(L.A, {
                                             animated: e.animated,
                                             alt: "",
                                             className: G.Zg,
@@ -215,8 +215,8 @@ function H(e) {
         O = (0, I.RQ)((e) => e.showSelectedEmojiPackId),
         T = (0, o.bG)([N.A], () => N.A.getPacks()),
         k = null != O && T.some((e) => e.id === O),
-        L = (0, o.bG)([x.default], () => x.default.getCurrentUser()),
-        w = (0, _.ki)(L, K.PremiumTypes.TIER_2),
+        w = (0, o.bG)([x.default], () => x.default.getCurrentUser()),
+        L = (0, _.ki)(w, K.PremiumTypes.TIER_2),
         P = null != t;
     (l.useLayoutEffect(() => {
         k
@@ -224,14 +224,14 @@ function H(e) {
               R.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }))
             : P || b.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 });
     }, [k, O, P]),
-        (0, C.i3)(w),
-        (0, C.$W)("emoji_picker", w));
+        (0, j.i3)(L),
+        (0, j.$W)("emoji_picker", L));
     let M = (0, y.k)().pinnedEmojiPacks?.packIds,
         G = l.useCallback((e) => {
-            (0, j.Ls)(e.id);
+            (0, C.Ls)(e.id);
         }, []),
         H = l.useCallback((e) => {
-            (0, j.M5)(e.id);
+            (0, C.M5)(e.id);
         }, []);
     return (0, i.jsxs)("div", {
         className: J.kL,
@@ -291,10 +291,10 @@ function H(e) {
                                 }),
                             ],
                         }),
-                        w
+                        L
                             ? null
                             : (0, i.jsx)(p.Y, {
-                                  newLocations: [C.Vg.emoji_picker.location],
+                                  newLocations: [j.Vg.emoji_picker.location],
                                   children: (0, i.jsx)(A.A, {
                                       buttonTextOverride: U.intl.string(U.t.hIVbiP),
                                       size: "sm",

@@ -61,8 +61,8 @@ let T = r.memo(function (e) {
             wrapperClassName: z,
             unreadAccessory: G,
         } = e,
-        [W, V] = r.useState(!1),
-        F = f || W || j === S.yFH.FOCUSED,
+        [W, F] = r.useState(!1),
+        V = f || W || j === S.yFH.FOCUSED,
         q = (0, o.bG)([I.A, y.A], () => I.A.isInputLocked(y.A.getTargetPID()));
     r.useEffect(() => {
         p?.();
@@ -86,10 +86,10 @@ let T = r.memo(function (e) {
             [E],
         ),
         X = r.useCallback(() => {
-            V(!0);
+            F(!0);
         }, []),
         Y = r.useCallback(() => {
-            V(!1);
+            F(!1);
         }, []);
     return (0, i.jsxs)(i.Fragment, {
         children: [
@@ -105,7 +105,7 @@ let T = r.memo(function (e) {
                         onClick: C,
                         className: s()(w.kL, { [w.vk]: null != C }, U),
                         children:
-                            ((t = D?.(F, q)),
+                            ((t = D?.(V, q)),
                             (0, i.jsxs)(i.Fragment, {
                                 children: [
                                     (0, i.jsxs)(a.animated.div, {
@@ -137,11 +137,11 @@ let T = r.memo(function (e) {
                                                         ? (0, i.jsx)(u.E, {
                                                               color: "interactive-text-default",
                                                               variant: "body-sm/normal",
-                                                              lineClamp: null != l ? l * (F ? 2 : 1) : void 0,
+                                                              lineClamp: null != l ? l * (V ? 2 : 1) : void 0,
                                                               children: M,
                                                           })
                                                         : null,
-                                                    ((n = "function" == typeof T ? T(F, q) : T),
+                                                    ((n = "function" == typeof T ? T(V, q) : T),
                                                     null != T
                                                         ? (0, i.jsx)(u.E, {
                                                               className: w.aK,
@@ -304,8 +304,8 @@ function P(e) {
             },
             status: W,
         } = t,
-        V = !s && l,
-        F = 0 === n && !U && !V,
+        F = !s && l,
+        V = 0 === n && !U && !F,
         { ref: q, springs: H } = (0, C.Ru)(t.id, a, o);
     return (0, i.jsx)(_, {
         transitionState: a,
@@ -315,7 +315,7 @@ function P(e) {
         locked: l,
         animationWrapperClassName: v,
         children: (0, i.jsx)(R, {
-            observe: F,
+            observe: V,
             className: z,
             children: (0, i.jsx)(T, {
                 ...G,

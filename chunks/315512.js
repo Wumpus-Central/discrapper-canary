@@ -15,8 +15,8 @@ var i = n(477900),
     p = n(464660),
     C = n(30838),
     P = n(667510),
-    T = n(146587),
-    _ = n(635088);
+    E = n(146587),
+    T = n(635088);
 n.d(
     t,
     {},
@@ -25,24 +25,24 @@ n.d(
             let { enabled: e } = f.A.useConfig({ location: "useThirdPartyPartnerPerkCards" }),
                 { component: t } = (0, b.A)(a.oW.PREMIUM_HOME_REWARDS_PERK_CARD),
                 { analyticsLocations: n } = (0, o.Ay)(r.A.PREMIUM_MARKETING_PERK_CARD),
-                E = (0, u.T)(null != t ? (0, c.Co)(t) : null);
+                _ = (0, u.T)(null != t ? (0, c.Co)(t) : null);
             return (0, l.useMemo)(
                 () =>
-                    e && null != E
+                    e && null != _
                         ? {
                               id: d.CODE_BLURPLE_CARD_ID,
-                              title: T.intl.string(P.default.E1sPHw),
-                              description: T.intl.string(P.default["6AbN1y"]),
-                              caption: (0, i.jsx)("img", { src: _.A, alt: "Call of Duty: MW4" }),
-                              backgroundAssetUrl: E,
+                              title: E.intl.string(P.default.E1sPHw),
+                              description: E.intl.string(P.default["6AbN1y"]),
+                              caption: (0, i.jsx)("img", { src: T.A, alt: "Call of Duty: MW4" }),
+                              backgroundAssetUrl: _,
                               subscriptionRequired: !0,
                               isThirdPartyPerk: !0,
-                              ctaText: T.intl.string(C.default.vlafDc),
+                              ctaText: E.intl.string(C.default.vlafDc),
                               onCtaClick: () =>
                                   (0, g.P)({
                                       partnerIds: [m.Bt],
-                                      title: T.intl.string(P.default.PFtZV6),
-                                      subtitle: T.intl.format(p.default.ieA3V0, {
+                                      title: E.intl.string(P.default.PFtZV6),
+                                      subtitle: E.intl.format(p.default.ieA3V0, {
                                           termsUrl: s.A.getArticleURL(A.MVz.CODE_BLURPLE_PROMOTION),
                                       }),
                                       analyticsLocations: n,
@@ -50,7 +50,7 @@ n.d(
                               analyticsOptions: { thirdPartyPartner: m.Bt },
                           }
                         : null,
-                [E, n, e],
+                [_, n, e],
             );
         },
     },

@@ -47,8 +47,8 @@ let I = function (e) {
             listHeaderHeight: y,
             className: x,
             listPadding: _,
-            rowCount: C,
-            getScrollOffsetForIndex: j,
+            rowCount: j,
+            getScrollOffsetForIndex: C,
             getScrollOffsetForCategory: N,
             categoryHeight: S,
             onScroll: v,
@@ -58,8 +58,8 @@ let I = function (e) {
             navId: T,
             itemIdPrefix: k,
         } = e,
-        L = u.useStore((e) => e.activeCategoryIndex),
-        w = null != T && null != k,
+        w = u.useStore((e) => e.activeCategoryIndex),
+        L = null != T && null != k,
         { itemIdForIndex: P, parseIndex: M } = l.useMemo(() => g(k ?? "expression-category-"), [k]),
         D = (function (e) {
             let {
@@ -121,7 +121,7 @@ let I = function (e) {
                         }),
                     [n],
                 ),
-                C = l.useCallback(
+                j = l.useCallback(
                     () =>
                         new Promise((e) => {
                             let t = n.current?.getListDimensions().totalHeight ?? Number.MAX_SAFE_INTEGER;
@@ -132,7 +132,7 @@ let I = function (e) {
                         }),
                     [n],
                 ),
-                j = l.useCallback(() => {
+                C = l.useCallback(() => {
                     let e = f(s) ?? E.current;
                     null == e || e >= r - 1 || x(e + 1, !0);
                 }, [x, s, r]),
@@ -145,8 +145,8 @@ let I = function (e) {
                     isEnabled: I,
                     setFocus: y,
                     scrollToStart: _,
-                    scrollToEnd: C,
-                    onNavigateNextAtEnd: j,
+                    scrollToEnd: j,
+                    onNavigateNextAtEnd: C,
                     onNavigatePreviousAtStart: N,
                 }),
                 v = S.setFocus;
@@ -172,10 +172,10 @@ let I = function (e) {
             categoryListRef: t,
             itemIdForIndex: P,
             parseIndex: M,
-            rowCount: C,
-            activeIndex: L,
-            getScrollOffsetForIndex: j,
-            enabled: w,
+            rowCount: j,
+            activeIndex: w,
+            getScrollOffsetForIndex: C,
+            enabled: L,
         });
     !(function (e) {
         let { activeIndex: t, categoryListRef: n, getScrollOffsetForIndex: i } = e,
@@ -192,9 +192,9 @@ let I = function (e) {
                     (n.current.scrollRowIntoView(t, { animate: !0, offset: l }), (s.current = 0), (r.current = t));
                 })));
         }, [t, n, i]);
-    })({ activeIndex: L, categoryListRef: t, getScrollOffsetForIndex: j });
+    })({ activeIndex: w, categoryListRef: t, getScrollOffsetForIndex: C });
     let U = (0, E.A)({ expressionsListRef: n, store: u, getScrollOffsetForCategory: N }),
-        G = l.useCallback((e) => b(s[e], e, () => U(e), L === e), [L, s, U, b]),
+        G = l.useCallback((e) => b(s[e], e, () => U(e), w === e), [w, s, U, b]),
         F = l.useMemo(() => ("function" == typeof S ? (e) => S(s[e], e) : S), [s, S]),
         K = (0, i.jsx)(a.A, {
             listPadding: _,
@@ -203,17 +203,17 @@ let I = function (e) {
             renderListHeader: A,
             listHeaderHeight: y,
             renderRow: G,
-            rowCount: C,
+            rowCount: j,
             rowHeight: F,
             hideScrollbar: !0,
             rowCountBySection: R,
             renderSection: O,
-            role: w ? "none presentation" : void 0,
+            role: L ? "none presentation" : void 0,
         }),
         J = (0, i.jsxs)("div", {
             className: r()(p.i, x),
             children: [
-                w
+                L
                     ? (0, i.jsx)(o.PR, {
                           children: (e) => {
                               let { ref: t, ...n } = e;
@@ -224,5 +224,5 @@ let I = function (e) {
                 I?.(U),
             ],
         });
-    return w ? (0, i.jsx)(o.hD, { navigator: D, children: J }) : J;
+    return L ? (0, i.jsx)(o.hD, { navigator: D, children: J }) : J;
 };

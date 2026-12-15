@@ -18,8 +18,8 @@ var i = n(477900),
     y = n(256449),
     x = n(832628),
     _ = n(378058),
-    C = n(146587),
-    j = n(193833);
+    j = n(146587),
+    C = n(193833);
 function N(e) {
     return e.preventDefault();
 }
@@ -35,37 +35,37 @@ function b(e, t) {
 }
 function R(e) {
     let t = "description" in e && null != e.description ? `${e.name}, ${e.description}` : e.name;
-    return C.intl.formatToPlainString(C.t.rk6pOw, { stickerName: t });
+    return j.intl.formatToPlainString(j.t.rk6pOw, { stickerName: t });
 }
 function O(e) {
     let { children: t, hasError: n, isLoading: l, maskAsset: s, size: o, withLoadingIndicator: a = !0 } = e,
         c = o >= 33;
     return (0, i.jsxs)("div", {
-        className: r()(j.c6, { [j.v2]: n || s }),
+        className: r()(C.c6, { [C.v2]: n || s }),
         style: { height: o, width: o },
         children: [
             n
                 ? (0, i.jsxs)("div", {
-                      className: j.z3,
+                      className: C.z3,
                       children: [
                           (0, i.jsx)(m.StickerSadIcon, {
                               size: "custom",
                               width: 20,
                               height: 20,
                               color: "currentColor",
-                              className: j.ik,
+                              className: C.ik,
                           }),
                           c &&
                               (0, i.jsx)(f.E, {
-                                  className: j.kc,
+                                  className: C.kc,
                                   color: "text-default",
                                   variant: "body-sm/normal",
-                                  children: C.intl.string(C.t["tWYWJ+"]),
+                                  children: j.intl.string(j.t["tWYWJ+"]),
                               }),
                       ],
                   })
                 : t,
-            a && l && (0, i.jsx)("div", { className: j.Mz, "data-expression-loading": !n || void 0 }),
+            a && l && (0, i.jsx)("div", { className: C.Mz, "data-expression-loading": !n || void 0 }),
         ],
     });
 }
@@ -129,7 +129,7 @@ function T(e) {
         : (0, i.jsx)("div", {
               role: "img",
               className: d,
-              "aria-label": x ? C.intl.string(C.t.yEvsK9) : R(r),
+              "aria-label": x ? j.intl.string(j.t.yEvsK9) : R(r),
               ref: f,
               children: (0, i.jsx)(O, {
                   hasError: x,
@@ -137,7 +137,7 @@ function T(e) {
                   maskAsset: m,
                   size: s,
                   withLoadingIndicator: h,
-                  children: b((0, i.jsx)("canvas", { className: j.ex, ref: E }), r),
+                  children: b((0, i.jsx)("canvas", { className: C.ex, ref: E }), r),
               }),
           });
 }
@@ -158,7 +158,7 @@ let k = (e) => {
             [I, A] = l.useState(!1),
             y = l.useRef(null),
             x = l.useRef(null),
-            C = f ?? (0, _.zg)(n, { isPreview: !t || !h || !s, size: o }),
+            j = f ?? (0, _.zg)(n, { isPreview: !t || !h || !s, size: o }),
             S = l.useCallback(() => {
                 p(!1);
             }, []),
@@ -174,7 +174,7 @@ let k = (e) => {
         l.useLayoutEffect(() => {
             x.current?.complete === !0 && p(!1);
         }, []),
-        null == C)
+        null == j)
             ? null
             : (0, i.jsx)(d.L, {
                   innerRef: u,
@@ -182,7 +182,7 @@ let k = (e) => {
                   onChange: g,
                   threshold: 0.7,
                   children: (0, i.jsx)("div", {
-                      className: r()(a, j.__invalid_pngImageWrapper),
+                      className: r()(a, C.__invalid_pngImageWrapper),
                       ref: u,
                       children: (0, i.jsx)(O, {
                           hasError: I,
@@ -192,9 +192,9 @@ let k = (e) => {
                           withLoadingIndicator: m,
                           children: b(
                               (0, i.jsx)("img", {
-                                  className: j.r3,
+                                  className: C.r3,
                                   alt: R(n),
-                                  src: C,
+                                  src: j,
                                   draggable: !1,
                                   onError: v,
                                   onLoad: S,
@@ -207,7 +207,7 @@ let k = (e) => {
                   }),
               });
     },
-    L = (e) => {
+    w = (e) => {
         let {
                 disableAnimation: t,
                 enlargeScaleFactor: n,
@@ -232,20 +232,20 @@ let k = (e) => {
                 (e, l) =>
                     l &&
                     (0, i.jsx)(I.nE, {
-                        className: j.O2,
+                        className: C.O2,
                         fixed: !0,
                         align: "center",
                         position: "center",
                         targetRef: o,
                         children: () =>
                             (0, i.jsxs)("div", {
-                                className: j._7,
+                                className: C._7,
                                 children: [
                                     (0, i.jsx)(c.animated.div, {
-                                        className: j.tm,
+                                        className: C.tm,
                                         style: e,
-                                        children: (0, i.jsx)(w, {
-                                            className: j.__invalid_overlaySticker,
+                                        children: (0, i.jsx)(L, {
+                                            className: C.__invalid_overlaySticker,
                                             disableAnimation: t,
                                             enlargeOnInteraction: !1,
                                             isInteracting: r,
@@ -257,11 +257,11 @@ let k = (e) => {
                                     }),
                                     s &&
                                         (0, i.jsx)(c.animated.div, {
-                                            className: j.av,
+                                            className: C.av,
                                             style: _,
                                             children: (0, i.jsx)(f.E, {
                                                 variant: "body-sm/medium",
-                                                className: j.FZ,
+                                                className: C.FZ,
                                                 children: d.name,
                                             }),
                                         }),
@@ -271,7 +271,7 @@ let k = (e) => {
             )
         );
     };
-function w(e) {
+function L(e) {
     let {
             isInteracting: t = !1,
             disableAnimation: n = !1,
@@ -310,7 +310,7 @@ function w(e) {
                     onError: g,
                 }),
                 s &&
-                    (0, i.jsx)(L, {
+                    (0, i.jsx)(w, {
                         disableAnimation: n,
                         enlargeScaleFactor: o,
                         enlargeWithName: r,
@@ -324,4 +324,4 @@ function w(e) {
         `${u.id},${c}`,
     );
 }
-n.d(t, {}, { A: w, h: R });
+n.d(t, {}, { A: L, h: R });

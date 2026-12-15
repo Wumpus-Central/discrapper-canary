@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => N, Q9: () => M, W: () => L }), n(321073));
+(n.d(t, { Ay: () => v, Q9: () => M, W: () => w }), n(321073));
 var l = n(626551),
     i = n(635377),
     r = n.n(i),
@@ -16,13 +16,13 @@ var l = n(626551),
     x = n(323350),
     S = n(35277),
     E = n(339200),
-    y = n(551483),
-    A = n(891031),
+    A = n(551483),
+    y = n(891031),
     C = n(611818);
 let I = new o.Vy("withCodeBlocks"),
     b = new Set(["line"]),
-    v = /^[a-z0-9_+\-.#]+$/i;
-function N(e) {
+    N = /^[a-z0-9_+\-.#]+$/i;
+function v(e) {
     let { onChange: t } = e,
         n = null,
         l = null,
@@ -59,7 +59,7 @@ function N(e) {
                             null != e.closeLine &&
                                 ((l[e.closeLine].wasInCodeBlock = !0), (l[e.closeLine].closesCodeBlock = !0));
                         }
-                        return (T(l, n), l);
+                        return (k(l, n), l);
                     })(e, n, t);
                 let l = [],
                     i = null;
@@ -95,7 +95,7 @@ function N(e) {
                             c = n && 0 === r.length,
                             d = l && 0 === r.length,
                             h = (u ? r.slice(1) : r).length % 2 == 1,
-                            f = h && (null == o || "" === o || null != o.match(v)),
+                            f = h && (null == o || "" === o || null != o.match(N)),
                             m = f && null != o && "" !== o ? o.toLowerCase() : null;
                         return {
                             blockEntry: t,
@@ -116,7 +116,7 @@ function N(e) {
                         null != i && (i.opensCodeBlock || !i.closesCodeBlock) ? i.lang : null,
                     )),
                         l.push(i));
-                return (T(l, t), l);
+                return (k(l, t), l);
             })(e, t);
             var l,
                 i = e,
@@ -169,9 +169,9 @@ function N(e) {
         e
     );
 }
-let k = new Map();
-for (let [e, t] of Object.entries(C)) e.startsWith("a-") && null != t && k.set(e, t);
-function T(e, t) {
+let T = new Map();
+for (let [e, t] of Object.entries(C)) e.startsWith("a-") && null != t && T.set(e, t);
+function k(e, t) {
     let n = [],
         i = !1;
     for (let r of e) {
@@ -182,7 +182,7 @@ function T(e, t) {
             if (null != i && "ansi" === (0, d.py)(i)) {
                 let t = (function (e, t) {
                     let n = a()(e),
-                        i = w.get(n);
+                        i = L.get(n);
                     if (null != i && i.length === t) return i;
                     let r = [[]],
                         s = 0;
@@ -200,11 +200,11 @@ function T(e, t) {
                     }
                     let u = 0;
                     for (let t of (0, l.$M)(e)) {
-                        o(e.substring(u, t.position), [A.ansiControlSequence]);
+                        o(e.substring(u, t.position), [y.ansiControlSequence]);
                         let n = (0, d.OT)(t);
                         (o(t.value, null != n ? [C.ansi] : [], n), (u = t.position + t.value.length));
                     }
-                    return (o(e.substring(u), [A.ansiControlSequence]), r.length !== t) ? null : (w.set(n, r), r);
+                    return (o(e.substring(u), [y.ansiControlSequence]), r.length !== t) ? null : (L.set(n, r), r);
                 })(e, n.length);
                 for (let e = 0; e < n.length; e++) n[e].hljsTypes = t?.[e] ?? [];
             } else
@@ -220,7 +220,7 @@ function T(e, t) {
                                 f = (0, h.Hv)(r, o);
                             if (null == f) return (l?.(r, u), null);
                             let p = a()(`${u}\0${r}\0${e}`),
-                                g = _.get(p);
+                                g = j.get(p);
                             if (null === g) return null;
                             if (null != g && g.length === n) {
                                 for (let e of P.get(p) ?? []) l?.(e, u);
@@ -231,7 +231,7 @@ function T(e, t) {
                                 let t = (0, c.jL)(u, "editor", () =>
                                     "v1" !== u || (0, d.VB)(e) ? f.highlightToSpans(e) : null,
                                 );
-                                if (null == t) return (_.set(p, null), null);
+                                if (null == t) return (j.set(p, null), null);
                                 if (((i = t.spans), null != l && t.missingInjections.length > 0)) {
                                     let e = P.get(p);
                                     for (let n of (null == e &&
@@ -299,8 +299,8 @@ function T(e, t) {
                                         t >= 0 && a.splice(t, 1);
                                     }
                                 return (d(e.length), i);
-                            })(e, i, k);
-                            return x.length !== n ? null : (_.set(p, x), x);
+                            })(e, i, T);
+                            return x.length !== n ? null : (j.set(p, x), x);
                         })(e, t, n.length, l);
                         if (null != i) for (let e = 0; e < n.length; e++) n[e].hljsTypes = i[e];
                         else for (let e = 0; e < n.length; e++) n[e].hljsTypes = [];
@@ -310,23 +310,23 @@ function T(e, t) {
         (i && n.push(r), r.opensCodeBlock && (i = !0));
     }
 }
-let j = { max: 250, maxAge: +f.A.Millis.MINUTE, updateAgeOnGet: !0 },
-    _ = new (r())(j),
-    R = new (r())(j),
+let _ = { max: 250, maxAge: +f.A.Millis.MINUTE, updateAgeOnGet: !0 },
+    j = new (r())(_),
+    R = new (r())(_),
     O = (0, u.Gn)(),
     P = new Map();
 (0, h.cP)(() => {
-    _.reset();
+    j.reset();
 });
-let w = new (r())(j);
-function L(e, t) {
+let L = new (r())(_);
+function w(e, t) {
     let n = (0, g.p0)(e);
     return null != n ? (0, g.tA)(n, t) : D(e, t);
 }
 function D(e, t) {
     let n = 0;
     for (let l of E.VW.nodes(e, {
-        at: { anchor: { path: y.fP, offset: 0 }, focus: t },
+        at: { anchor: { path: A.fP, offset: 0 }, focus: t },
         mode: "lowest",
         match: (e) => E.l5.isText(e),
     })) {

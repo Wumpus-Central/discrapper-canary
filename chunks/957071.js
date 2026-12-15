@@ -11,7 +11,7 @@ var r = n(477900),
     m = n(663341),
     p = n(258576),
     h = n(146587);
-let x = [
+let g = [
     {
         id: "add-images-videos",
         label: p.default["51+9lc"],
@@ -37,7 +37,7 @@ n.d(
                     buttonClassName: a,
                     iconClassName: i,
                     onAddFiles: s,
-                    onImport: g,
+                    onImport: x,
                     onSendToOtherProjects: v,
                 } = e,
                 b = l.useRef(null),
@@ -79,7 +79,7 @@ n.d(
                                 onSelect: n,
                                 children: (0, r.jsxs)(c.rX, {
                                     children: [
-                                        x.map((e) =>
+                                        g.map((e) =>
                                             (0, r.jsx)(
                                                 c.Dr,
                                                 {
@@ -92,13 +92,13 @@ n.d(
                                                 e.id,
                                             ),
                                         ),
-                                        null != g
+                                        null != x
                                             ? (0, r.jsx)(c.Dr, {
                                                   id: "import-project",
                                                   label: h.intl.string(p.default["p/k5i7"]),
                                                   iconLeft: d.BrowserPlusIcon,
                                                   leadingAccessory: { type: "icon", icon: d.BrowserPlusIcon },
-                                                  action: g,
+                                                  action: x,
                                               })
                                             : null,
                                         null != v

@@ -16,37 +16,37 @@ var l = n(477900),
     x = n(968969),
     S = n(287809),
     E = n(927578),
-    y = n(192308),
-    A = n(939249),
+    A = n(192308),
+    y = n(939249),
     C = n(404374),
     I = n(694080),
     b = n(82498),
-    v = n(734057),
-    N = n(309010),
-    k = n(129230),
-    T = n(331322),
-    j = n(465794),
-    _ = n(326616),
+    N = n(734057),
+    v = n(309010),
+    T = n(129230),
+    k = n(331322),
+    _ = n(465794),
+    j = n(326616),
     R = n(652215),
     O = n(682901),
     P = n(146587),
-    w = n(38134);
-function L(e) {
+    L = n(38134);
+function w(e) {
     let { className: t, onLearnMore: n } = e,
-        i = (0, _.A)({ location: "message_length_banner_cta", fallback: P.intl.string(P.t.pj0XBN) });
+        i = (0, j.A)({ location: "message_length_banner_cta", fallback: P.intl.string(P.t.pj0XBN) });
     return (0, l.jsx)("div", {
-        className: s()(w.v, t),
-        children: (0, l.jsxs)(T.B, {
+        className: s()(L.v, t),
+        children: (0, l.jsxs)(k.B, {
             direction: "horizontal",
             align: "center",
             gap: 16,
             children: [
                 (0, l.jsx)(h.E, {
                     variant: "body-sm/normal",
-                    className: w.Q,
+                    className: L.Q,
                     children: P.intl.format(P.t.dDIU0a, { onLearnMore: n }),
                 }),
-                (0, l.jsx)(j.A, {
+                (0, l.jsx)(_.A, {
                     size: "sm",
                     subscriptionTier: O.pe.TIER_2,
                     premiumModalAnalyticsLocation: { section: R.JJy.CHANNEL_TEXT_AREA },
@@ -58,7 +58,7 @@ function L(e) {
 }
 var D = n(845210);
 function M() {
-    (0, y.mM)(async () => {
+    (0, A.mM)(async () => {
         let { default: e } = await Promise.all([n.e(235257), n.e(66920)]).then(n.bind(n, 220763));
         return (t) => (0, l.jsx)(e, { ...t });
     });
@@ -66,13 +66,13 @@ function M() {
 function U(e) {
     let { className: t, iconOnly: n } = e,
         r = x.at.useConfig({ location: "message_length_composer_banner" }, { autoTrackExposure: !n }),
-        a = (0, o.bG)([N.Ay, v.A], () => {
-            let e = v.A.getChannel(N.Ay.getChannelId());
+        a = (0, o.bG)([v.Ay, N.A], () => {
+            let e = N.A.getChannel(v.Ay.getChannelId());
             return e?.isPrivate() ? R.liQ.DM_CHANNEL : R.liQ.GUILD_CHANNEL;
         }),
         { analyticsLocations: d } = (0, p.Ay)(m.A.PREMIUM_UPSELL);
     return (i.useEffect(() => {
-        (k.default.track(R.HAw.PREMIUM_UPSELL_VIEWED, {
+        (T.default.track(R.HAw.PREMIUM_UPSELL_VIEWED, {
             type: "longer messages inline",
             location: { location_page: a, location_section: R.JJy.CHANNEL_TEXT_AREA },
             location_stack: d,
@@ -80,9 +80,9 @@ function U(e) {
             (0, I.sq)(R.U7l.PREMIUM_UPSELL_VIEWED, d, () => (0, b.uq)("longer messages inline")));
     }, [a, d]),
     r && !n)
-        ? (0, l.jsx)(L, { className: t, onLearnMore: M })
+        ? (0, l.jsx)(w, { className: t, onLearnMore: M })
         : n
-          ? (0, l.jsx)(A.D, {
+          ? (0, l.jsx)(y.D, {
                 className: D.e7,
                 onClick: () => M(),
                 children: (0, l.jsx)(u.m, {
@@ -111,41 +111,41 @@ function F(e) {
             textValue: n,
             maxCharacterCount: i,
             showRemainingCharsAfterCount: r,
-            className: y,
-            onSelectOverflow: A,
+            className: A,
+            onSelectOverflow: y,
         } = e,
         C = x.at.useConfig({ location: "message_length_composer_layout" }, { autoTrackExposure: !1 }),
         I = (0, o.bG)([S.default], () => E.Ay.canUseIncreasedMessageLength(S.default.getCurrentUser())),
         b = (0, g.A)(),
-        v = i ?? b,
-        N = r ?? i ?? b / 10,
-        k = n.length,
-        T = null != t.upsellLongMessages && (k ?? 0) > 2e3 && I,
-        j = null != t.upsellLongMessages && !I,
-        _ = v - k,
-        R = _ > N;
-    (0, a.$)({ currentLength: k, maxLength: v, message: P.intl.string(P.t.c2Jqed) });
+        N = i ?? b,
+        v = r ?? i ?? b / 10,
+        T = n.length,
+        k = null != t.upsellLongMessages && (T ?? 0) > 2e3 && I,
+        _ = null != t.upsellLongMessages && !I,
+        j = N - T,
+        R = j > v;
+    (0, a.$)({ currentLength: T, maxLength: N, message: P.intl.string(P.t.c2Jqed) });
     let O =
-            0 === _
+            0 === j
                 ? P.intl.string(P.t.tU6YQ7)
-                : _ > 0
-                  ? P.intl.formatToPlainString(P.t.qH8uFW, { count: _ })
+                : j > 0
+                  ? P.intl.formatToPlainString(P.t.qH8uFW, { count: j })
                   : P.intl.string(P.t.YSRIqa),
-        { analyticsLocations: w } = (0, p.Ay)(m.A.CHARACTER_COUNT),
-        { isVisible: L } = (0, V.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
-    if (!L) return null;
-    let D = _ >= 0;
+        { analyticsLocations: L } = (0, p.Ay)(m.A.CHARACTER_COUNT),
+        { isVisible: w } = (0, V.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
+    if (!w) return null;
+    let D = j >= 0;
     return (0, l.jsx)(p.f5, {
-        value: w,
+        value: L,
         children: (0, l.jsxs)("div", {
-            className: s()(y, W.Dq, { [W.N4]: C && j && !R && !t.upsellLongMessages?.iconOnly }),
+            className: s()(A, W.Dq, { [W.N4]: C && _ && !R && !t.upsellLongMessages?.iconOnly }),
             children: [
                 (0, l.jsxs)("div", {
                     className: W.SW,
                     children: [
-                        T && D
+                        k && D
                             ? (0, l.jsx)(u.m, {
-                                  text: P.intl.formatToPlainString(P.t.vcvHa0, { maxLength: v }),
+                                  text: P.intl.formatToPlainString(P.t.vcvHa0, { maxLength: N }),
                                   position: "top",
                                   children: (0, l.jsx)(c.NitroWheelIcon, {
                                       size: "md",
@@ -160,27 +160,27 @@ function F(e) {
                                   text: O,
                                   position: "top",
                                   children:
-                                      D || null == A
+                                      D || null == y
                                           ? (0, l.jsx)(h.E, {
                                                 variant: "body-sm/semibold",
                                                 tabularNumbers: !0,
                                                 "aria-hidden": !0,
                                                 color: D ? "text-default" : "text-feedback-critical",
-                                                children: _,
+                                                children: j,
                                             })
                                           : (0, l.jsx)(d.Q, {
                                                 variant: "critical",
                                                 textVariant: "body-sm/semibold",
-                                                text: String(_),
-                                                "aria-label": P.intl.formatToPlainString(P.t.t3256f, { count: _ }),
-                                                onClick: A,
+                                                text: String(j),
+                                                "aria-label": P.intl.formatToPlainString(P.t.t3256f, { count: j }),
+                                                onClick: y,
                                             }),
                               }),
                     ],
                 }),
-                (0, l.jsx)(f.A, { "aria-live": "polite", children: P.intl.format(P.t.qH8uFW, { count: _ }) }),
-                j && !R
-                    ? (0, l.jsx)(U, { className: W.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: _ })
+                (0, l.jsx)(f.A, { "aria-live": "polite", children: P.intl.format(P.t.qH8uFW, { count: j }) }),
+                _ && !R
+                    ? (0, l.jsx)(U, { className: W.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: j })
                     : null,
             ],
         }),

@@ -41,9 +41,9 @@ function U(e) {
             showReportOption: z = !1,
             disableChangeWindows: G = !1,
             minimal: W = !1,
-            appContext: V = M.BRT.APP,
+            appContext: F = M.BRT.APP,
         } = e,
-        { desktopSourceId: F, lastPickedContent: q } = (0, l.cf)([h.Ay, y.Ay], () => {
+        { desktopSourceId: V, lastPickedContent: q } = (0, l.cf)([h.Ay, y.Ay], () => {
             let { desktopSource: e } = y.Ay.getGoLiveSource() ?? {},
                 t = h.Ay.getLastPickedContent();
             return { desktopSourceId: e?.id, lastPickedContent: t };
@@ -155,19 +155,19 @@ function U(e) {
                     (0, i.jsx)(s.rX, { label: N.intl.string(N.t.rHyPXg), children: G }),
                 ],
             });
-        })(t, V),
-        ee = (0, S.A)(t, V, j.FX),
-        et = null != F && J && (!F.startsWith("screen") || Z),
+        })(t, F),
+        ee = (0, S.A)(t, F, j.FX),
+        et = null != V && J && (!V.startsWith("screen") || Z),
         en = (0, l.bG)([y.Ay], () => y.Ay.getUseSystemScreensharePicker() && (0, C.j9)()),
         ei = (0, f.A)(t),
         er = r.useCallback(() => {
-            F?.startsWith("prepicked:")
+            V?.startsWith("prepicked:")
                 ? y.Ay.getMediaEngine().eachConnection((e) => {
                       e.context === D.x.STREAM && e.presentDesktopSourcePicker("window");
                   })
                 : U();
-        }, [F, U]),
-        el = F?.startsWith("prepicked:") ?? !1,
+        }, [V, U]),
+        el = V?.startsWith("prepicked:") ?? !1,
         es = (0, C.cX)() && C.isPlatformEmbedded && el && (q?.windows.length ?? 0) > 0,
         ea = (0, C.cX)() && C.isPlatformEmbedded && el && (q?.applications.length ?? 0) > 0,
         eo = es
@@ -180,10 +180,10 @@ function U(e) {
         eu = r.useCallback(() => {
             let { preset: e, resolution: t, fps: n } = A.A.getState(),
                 i = { qualityOptions: { preset: e, resolution: t, frameRate: n }, context: D.x.STREAM };
-            (null != F && (i.desktopSettings = { sourceId: F, sound: !Y }),
+            (null != V && (i.desktopSettings = { sourceId: V, sound: !Y }),
                 (0, d.Xd)({ preset: e, resolution: t, frameRate: n, soundshareEnabled: !Y }),
                 c.default.setGoLiveSource(i));
-        }, [F, Y]);
+        }, [V, Y]);
     if (null == t)
         return (0, i.jsx)(s.Dr, {
             id: "share-your-screen",

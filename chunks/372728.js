@@ -15,7 +15,7 @@ var i = n(477900),
     p = n(30838),
     C = n(667510),
     P = n(146587),
-    T = n(635088);
+    E = n(635088);
 n.d(
     t,
     {},
@@ -23,17 +23,17 @@ n.d(
         A: function (e) {
             let { enabled: t } = g.A.useConfig({ location: e }),
                 { enabled: n } = m.A.useConfig({ location: e }),
-                { assetUrl: _ } = (0, f.A)(a.oW.MARKETING_PAGE_REWARDS_BENTO_BOX),
-                { analyticsLocations: E } = (0, o.Ay)(r.A.PREMIUM_MARKETING_BENTO_BOX);
+                { assetUrl: T } = (0, f.A)(a.oW.MARKETING_PAGE_REWARDS_BENTO_BOX),
+                { analyticsLocations: _ } = (0, o.Ay)(r.A.PREMIUM_MARKETING_BENTO_BOX);
             return (0, l.useMemo)(
                 () =>
-                    t && n && null != _
+                    t && n && null != T
                         ? {
                               name: d.N.CODE_BLURPLE,
-                              caption: (0, i.jsx)("img", { src: T.A, alt: "Call of Duty: MW4" }),
+                              caption: (0, i.jsx)("img", { src: E.A, alt: "Call of Duty: MW4" }),
                               title: P.intl.string(C.default.E1sPHw),
                               description: P.intl.string(C.default.py5vQi),
-                              previewImage: _,
+                              previewImage: T,
                               descriptionCta: P.intl.string(p.default.WMK6Pg),
                               actions: [
                                   {
@@ -46,14 +46,14 @@ n.d(
                                               subtitle: P.intl.format(A.default.ieA3V0, {
                                                   termsUrl: s.A.getArticleURL(b.MVz.CODE_BLURPLE_PROMOTION),
                                               }),
-                                              analyticsLocations: E,
+                                              analyticsLocations: _,
                                               isLocked: !0,
                                           }),
                                   },
                               ],
                           }
                         : null,
-                [t, n, _, E],
+                [t, n, T, _],
             );
         },
     },

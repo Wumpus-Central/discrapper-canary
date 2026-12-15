@@ -19,8 +19,8 @@ var i = n(435558),
     y = n(403362),
     x = n(157559),
     _ = n(652215),
-    C = n(355097),
-    j = n(146587);
+    j = n(355097),
+    C = n(146587);
 function N(e) {
     return "" === e ? "default" : o.A.convert.toCodePoint(e);
 }
@@ -75,7 +75,7 @@ n.d(
                         if (((e.emojis = S(e.emojis)), !e.emojis.includes(t))) return !1;
                         e.emojis = e.emojis.filter((e) => t !== e);
                     },
-                    C.Sb.INFREQUENT_USER_ACTION,
+                    j.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         Sx: function (e, t) {
@@ -93,7 +93,7 @@ n.d(
                         if (-1 === t || -1 === l || t === l) return !1;
                         (e.emojis.splice(t, 1), e.emojis.splice(l, 0, n));
                     },
-                    C.Sb.INFREQUENT_USER_ACTION,
+                    j.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         V4: function (e) {
@@ -104,12 +104,12 @@ n.d(
                     (e) =>
                         ((e.emojis = S(e.emojis)), l().size(e.emojis) >= 250)
                             ? (x.A.show({
-                                  title: j.intl.string(j.t["+XYXtZ"]),
-                                  body: j.intl.formatToPlainString(j.t.JaIyFi, { count: 250 }),
+                                  title: C.intl.string(C.t["+XYXtZ"]),
+                                  body: C.intl.formatToPlainString(C.t.JaIyFi, { count: 250 }),
                               }),
                               !1)
                             : !e.emojis.includes(t) && void e.emojis.push(t),
-                    C.Sb.INFREQUENT_USER_ACTION,
+                    j.Sb.INFREQUENT_USER_ACTION,
                 );
         },
         ak: function (e, t, n) {
@@ -121,7 +121,7 @@ n.d(
                     oldFormErrors: !0,
                     rejectWithError: (0, s.fT)(),
                 }).then(() => {
-                    a.O.announce(j.intl.string(j.t.L3UUha));
+                    a.O.announce(C.intl.string(C.t.L3UUha));
                 })
             );
         },
@@ -139,7 +139,7 @@ n.d(
                     (t) => {
                         ((t.diversitySurrogate = r.hU.create()), (t.diversitySurrogate.value = e));
                     },
-                    C.Sb.FREQUENT_USER_ACTION,
+                    j.Sb.FREQUENT_USER_ACTION,
                 ));
         },
         dZ: function (e) {

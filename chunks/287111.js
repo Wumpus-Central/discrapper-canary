@@ -19,7 +19,7 @@ function h(e, t, n) {
     let { draftsByProject: r } = f.getState();
     f.setState({ draftsByProject: { ...r, [e]: { ...r[e], [t]: n } } });
 }
-function x(e, t, n, r) {
+function g(e, t, n, r) {
     let l = p(e, t);
     return (
         !!l.some((e) => e.localId === n) &&
@@ -31,13 +31,13 @@ function x(e, t, n, r) {
         !0)
     );
 }
-function g(e, t) {
+function x(e, t) {
     (0, s.Vm)(e, t).catch((e) => {
         console.error("[conjure] attachment cleanup failed", e);
     });
 }
 function v(e, t) {
-    (null != t.previewUrl && URL.revokeObjectURL(t.previewUrl), null != t.ref && g(e, t.ref.id));
+    (null != t.previewUrl && URL.revokeObjectURL(t.previewUrl), null != t.ref && x(e, t.ref.id));
 }
 function b(e, t) {
     let { deleteFromWorker: n } = t,
@@ -108,22 +108,22 @@ function j(e, t) {
                     l?.().then(
                         (r) => {
                             if ("errorText" in r)
-                                return void x(e, t, n.localId, { status: "error", errorText: r.errorText });
+                                return void g(e, t, n.localId, { status: "error", errorText: r.errorText });
                             let { converted: l, ...a } = r;
-                            x(e, t, n.localId, { ...l, status: "ready", ref: a })
+                            g(e, t, n.localId, { ...l, status: "ready", ref: a })
                                 ? setTimeout(
                                       () =>
-                                          x(e, t, n.localId, {
+                                          g(e, t, n.localId, {
                                               status: "error",
                                               errorText: u.intl.string(o.default.E7dS5n),
                                           }),
                                       i.o2 - 3e5,
                                   )
-                                : g(e, a.id);
+                                : x(e, a.id);
                         },
                         (r) => {
                             (console.error("[conjure] attachment upload failed", r),
-                                x(e, t, n.localId, { status: "error", errorText: u.intl.string(o.default["kUw/b1"]) }));
+                                g(e, t, n.localId, { status: "error", errorText: u.intl.string(o.default["kUw/b1"]) }));
                         },
                     );
             },

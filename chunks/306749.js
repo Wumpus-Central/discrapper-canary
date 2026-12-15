@@ -19,25 +19,25 @@ var d = n(267102),
     x = n(355622),
     S = n(408018),
     E = n(870748),
-    y = n(186306),
-    A = n(818948),
+    A = n(186306),
+    y = n(818948),
     C = n(35277),
     I = n(339200),
     b = n(277683);
-let v = new Set(["line", "blockQuote"]);
-var N = n(155718);
-let k = ["applicationCommand"],
-    T = ["gameMentionInput", "timestampMentionInput"];
-function j(e) {
+let N = new Set(["line", "blockQuote"]);
+var v = n(155718);
+let T = ["applicationCommand"],
+    k = ["gameMentionInput", "timestampMentionInput"];
+function _(e) {
     let t = I.VW.getCurrentBlock(e),
         n = I.VW.getCurrentInline(e);
-    return null != t && !k.includes(t[0].type) && !T.includes(n?.[0]?.type);
+    return null != t && !T.includes(t[0].type) && !k.includes(n?.[0]?.type);
 }
-function _(e) {
-    return null != e && "applicationCommandOption" === e.type && e.optionType === N.n4.STRING;
+function j(e) {
+    return null != e && "applicationCommandOption" === e.type && e.optionType === v.n4.STRING;
 }
 function R(e) {
-    return _(I.VW.getCurrentInline(e)?.[0]);
+    return j(I.VW.getCurrentInline(e)?.[0]);
 }
 function O(e, t, n) {
     let l,
@@ -55,8 +55,8 @@ function O(e, t, n) {
 function P(e) {
     return { type: "other", mergeable: !1, createdAt: Date.now(), value: I.VW.richValue(e), selection: e.selection };
 }
-var w = n(113001),
-    L = n(2368);
+var L = n(113001),
+    w = n(2368);
 function D(e, t, n) {
     let l = I.VW.getCurrentInline(e);
     if ("block" === t) return !0;
@@ -326,7 +326,7 @@ function B(e) {
             );
         })((g = t))),
         l.commands?.enabled && (g = (0, E.A)(g, s)),
-        (g = (0, L.Ay)(g, s.guild_id, s.id)),
+        (g = (0, w.Ay)(g, s.guild_id, s.id)),
         l.markdown?.disableBlockQuotes ||
             (g = (function (e) {
                 let { deleteBackward: t, deleteFragment: n, insertBreak: l, onChange: i } = e;
@@ -346,7 +346,7 @@ function B(e) {
                                 s = I.VW.node(e, r),
                                 a = [i.path[0]],
                                 o = I.PW.equals(r, a) ? null : I.VW.node(e, a);
-                            y.o.withSingleEntry(e, () => {
+                            A.o.withSingleEntry(e, () => {
                                 (s?.[0].type === "blockQuote" &&
                                     I.Kh.isAtStart(l, s) &&
                                     C.b.setNodes(e, { type: "line" }, { at: r }),
@@ -387,19 +387,19 @@ function B(e) {
                     (e.onChange = () => {
                         let t = I.VW.richValue(e);
                         ((t !== r || e.previewMarkdown !== s) &&
-                            (y.o.withMergedEntry(e, () => {
+                            (A.o.withMergedEntry(e, () => {
                                 I.VW.withoutNormalizing(e, () =>
                                     (function (e) {
                                         let t = !1;
                                         for (let n of I.VW.blocks(e)) {
                                             let [l, i] = n;
-                                            if (!v.has(l.type)) continue;
+                                            if (!N.has(l.type)) continue;
                                             let r = { path: I.PW.child(i, 0), offset: 0 };
                                             if (
                                                 (0, b.W)(e, r) ||
                                                 (function (e, t) {
-                                                    let n = (0, A.p0)(e);
-                                                    return null != n && (0, A.JK)(n, t);
+                                                    let n = (0, y.p0)(e);
+                                                    return null != n && (0, y.JK)(n, t);
                                                 })(e, r)
                                             ) {
                                                 "blockQuote" === l.type &&
@@ -566,17 +566,17 @@ ${a.raw}
                 onChange: o,
             } = e;
             function u(n) {
-                let l = y.o.currentEntry(e);
+                let l = A.o.currentEntry(e);
                 if ((null != l && (l.mergeable = !1), n >= e.history.stack.length)) return;
                 e.history.index = n;
-                let i = y.o.currentEntry(e);
+                let i = A.o.currentEntry(e);
                 t({ newValue: i.value, newSelection: i.selection });
             }
             ((e.history = { index: 0, stack: [] }),
                 (e.onChange = () => {
                     let { history: t } = e;
                     (0 === t.stack.length && ((t.stack = [P(e)]), (t.index = 0)),
-                        null != e.selection && (y.o.currentEntry(e).selection = e.selection),
+                        null != e.selection && (A.o.currentEntry(e).selection = e.selection),
                         (d = null),
                         o());
                 }),
@@ -596,12 +596,12 @@ ${a.raw}
                     let i = I.VW.richValue(e);
                     i !== h &&
                         (0 === l.stack.length && ((l.stack = [P(e)]), (l.index = 0)),
-                        y.o.isSaving(e) &&
+                        A.o.isSaving(e) &&
                             ((function (e, t, n) {
                                 var l, i;
                                 let r,
                                     { selection: s } = e,
-                                    a = y.o.currentEntry(e),
+                                    a = A.o.currentEntry(e),
                                     o = !0,
                                     u = !0;
                                 if (
@@ -623,31 +623,31 @@ ${a.raw}
                                     return;
                                 }
                                 o && ((l = a), (i = r), !(l?.type !== i || Date.now() - l.createdAt >= 4e3))
-                                    ? y.o.insertOrMergeEntry(e, r, u)
-                                    : y.o.insertEntry(e, r, u);
+                                    ? A.o.insertOrMergeEntry(e, r, u)
+                                    : A.o.insertEntry(e, r, u);
                             })(e, t, c),
                             (c = t)),
                         (d = t),
                         (h = i));
                 }),
                 (e.deleteBackward = (t) => {
-                    y.o.withSingleEntry(e, () => l(t));
+                    A.o.withSingleEntry(e, () => l(t));
                 }),
                 (e.deleteForward = (t) => {
-                    y.o.withSingleEntry(e, () => i(t));
+                    A.o.withSingleEntry(e, () => i(t));
                 }),
                 (e.deleteFragment = (t) => {
-                    y.o.withSingleEntry(e, () => r(t));
+                    A.o.withSingleEntry(e, () => r(t));
                 }),
                 (e.insertText = (t) => {
                     1 === t.length && d?.type === "remove_text"
-                        ? y.o.withMergedEntry(e, () => a(t))
+                        ? A.o.withMergedEntry(e, () => a(t))
                         : null != e.selection && I.ZF.isExpanded(e.selection)
-                          ? y.o.withSingleEntry(e, () => a(t))
+                          ? A.o.withSingleEntry(e, () => a(t))
                           : a(t);
                 }),
                 (e.insertData = (t) => {
-                    d?.type === "remove_text" ? y.o.withMergedEntry(e, () => s(t)) : y.o.withSingleEntry(e, () => s(t));
+                    d?.type === "remove_text" ? A.o.withMergedEntry(e, () => s(t)) : A.o.withSingleEntry(e, () => s(t));
                 }),
                 e
             );
@@ -730,9 +730,9 @@ ${a.raw}
                     (g = (function (e) {
                         let { deleteBackward: t, deleteForward: n, insertBreak: l, insertText: i } = e;
                         return (
-                            (e.rendersTrailingNewline = _),
+                            (e.rendersTrailingNewline = j),
                             (e.insertBreak = () => {
-                                R(e) ? i("\n") : j(e) && l();
+                                R(e) ? i("\n") : _(e) && l();
                             }),
                             (e.insertSoftBreak = () => {
                                 e.insertBreak();
@@ -750,8 +750,8 @@ ${a.raw}
                                 let n = t.split(/\r\n|\r|\n/);
                                 R(e)
                                     ? i(n.join("\n"))
-                                    : j(e)
-                                      ? y.o.withSingleEntry(e, () => {
+                                    : _(e)
+                                      ? A.o.withSingleEntry(e, () => {
                                             let t = !1;
                                             for (let l of n) (t && C.b.splitNodes(e, { always: !0 }), i(l), (t = !0));
                                         })
@@ -759,7 +759,7 @@ ${a.raw}
                             }),
                             e
                         );
-                    })((g = (0, w.A)(g)))),
+                    })((g = (0, L.A)(g)))),
                 )),
                 f,
                 m,

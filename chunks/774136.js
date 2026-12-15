@@ -624,7 +624,7 @@ function W(e) {
     let t = e / 255;
     return t <= 0.04045 ? t / 12.92 : ((t + 0.055) / 1.055) ** 2.4;
 }
-function V(e) {
+function F(e) {
     if (null == e || e.readyState < 2 || 0 === e.videoWidth || 0 === e.videoHeight) return !1;
     try {
         let t = e.ownerDocument.createElement("canvas");
@@ -640,7 +640,7 @@ function V(e) {
         return !1;
     }
 }
-var F = n(461571),
+var V = n(461571),
     q = n(146587);
 let H = r.memo(function (e) {
     let t = (0, g.BC)(e.streamKey),
@@ -767,7 +767,7 @@ function B(e) {
                                     O.A.getActiveStreamKey() !== t ||
                                     ((0, T.w3)(null),
                                     (0, u.P0)({
-                                        text: q.intl.string(e ? F.default.nDG2bK : F.default.qMPZVd),
+                                        text: q.intl.string(e ? V.default.nDG2bK : V.default.qMPZVd),
                                         variant: "critical",
                                         toastKey: "stream-drawing-connection",
                                     })));
@@ -847,7 +847,7 @@ function B(e) {
                 kind: C.bS.Cursor,
                 emoji: eo,
                 end: !1,
-                outlineWhite: Y.current?.point.outlineWhite ?? s?.point.outlineWhite ?? V(E?.current ?? null),
+                outlineWhite: Y.current?.point.outlineWhite ?? s?.point.outlineWhite ?? F(E?.current ?? null),
             },
             u = B.current?.getBoundingClientRect();
         null != u &&
@@ -1017,7 +1017,7 @@ function B(e) {
                     ref: B,
                     hidden: !v,
                     "aria-hidden": !ec,
-                    "aria-label": q.intl.string(F.default.SdXXOA),
+                    "aria-label": q.intl.string(V.default.SdXXOA),
                     tabIndex: -1,
                     className: s()(P.Ji, { [P.pW]: ec, [P.Lw]: A }),
                     onPointerDown: (e) => {
@@ -1051,7 +1051,7 @@ function B(e) {
                                             end: !1,
                                             kind: C.bS.Ping,
                                             emoji: eo,
-                                            outlineWhite: V(E?.current ?? null),
+                                            outlineWhite: F(E?.current ?? null),
                                         });
                                 })(e.clientX, e.clientY, (0, C.Uh)()));
                             return;
@@ -1116,7 +1116,7 @@ function B(e) {
                             ...r,
                             ...n,
                             color: em,
-                            outlineWhite: V(E?.current ?? null),
+                            outlineWhite: F(E?.current ?? null),
                             end: !1,
                         };
                         (e.currentTarget.setPointerCapture(e.pointerId),

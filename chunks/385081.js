@@ -7,7 +7,7 @@ var l = n(149468),
 function r(t) {
     return null == t || "" === t ? null : t.slice(0, 256);
 }
-function c(t) {
+function s(t) {
     let e = u.Ay.getProject(t);
     return {
         project_id: t,
@@ -17,7 +17,7 @@ function c(t) {
         install_scope: e?.install_scope ?? null,
     };
 }
-function s(t, e) {
+function c(t, e) {
     let n = u.Ay.getProject(t),
         l = (e ? n?.preview_guild_id : n?.guild_id) ?? null,
         i = (e ? n?.preview_application_id : n?.application_id) ?? null;
@@ -30,9 +30,9 @@ n.d(
         Hy: function (t, e) {
             let { location: n, code: i, message: _, details: u, isPreview: o = !0, turnId: p } = e;
             (0, l.zV)(a.HAw.CONJURE_ERRORED, {
-                ...c(t),
+                ...s(t),
                 is_preview: o,
-                ...s(t, o),
+                ...c(t, o),
                 turn_id: p ?? null,
                 error_location: n,
                 error_code: i,
@@ -43,8 +43,8 @@ n.d(
         hV: function (t, e) {
             var n;
             (0, l.zV)(a.HAw.CONJURE_TURN_RESULTED, {
-                ...c(t),
-                ...s(t, !0),
+                ...s(t),
+                ...c(t, !0),
                 turn_id: e.turn_id ?? null,
                 turn_result: e.result ?? null,
                 turn_summary: r(e.detail ?? e.summary),
@@ -98,7 +98,7 @@ n.d(
             (0, l.zV)(a.HAw.CONJURE_PUBLISH_ACTION_CLICKED, {
                 project_id: t,
                 application_id: r?.application_id ?? null,
-                ...("user" === o ? { guild_id: null, channel_id: null } : s(t, !1)),
+                ...("user" === o ? { guild_id: null, channel_id: null } : c(t, !1)),
                 entry_point: n,
                 publish_state:
                     null == i

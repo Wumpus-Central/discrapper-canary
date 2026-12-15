@@ -1,9 +1,9 @@
-var t,
+var a,
     n,
-    o = a(607399),
-    i = a(31717),
-    l = a(307731),
-    r = (((t = {})[(t.TOOLTIP = 0)] = "TOOLTIP"), (t[(t.STATIC = 1)] = "STATIC"), (t[(t.NONE = 2)] = "NONE"), t),
+    o = t(607399),
+    i = t(31717),
+    l = t(307731),
+    r = (((a = {})[(a.TOOLTIP = 0)] = "TOOLTIP"), (a[(a.STATIC = 1)] = "STATIC"), (a[(a.NONE = 2)] = "NONE"), a),
     u = (((n = {})[(n.DEFAULT = 0)] = "DEFAULT"), (n[(n.INLINE = 1)] = "INLINE"), (n[(n.FLUSH = 2)] = "FLUSH"), n);
 let m = {
         analyticsName: "normal",
@@ -336,7 +336,7 @@ let m = {
         toolbarType: 2,
         showCharacterCount: !0,
     };
-a.d(
+t.d(
     s,
     {},
     {

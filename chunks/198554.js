@@ -30,14 +30,14 @@ let S = function (e) {
             actions: g,
             handleEditModal: S,
             keyboardModeEnabled: E,
-            onKeyDown: y,
-            draftType: A,
+            onKeyDown: A,
+            draftType: y,
             size: C = 1,
             ref: I,
         } = e,
         b = r.useRef(null),
-        { onFocus: v, ...N } = (0, o.rm)(t),
-        { handleFocus: k, handleBlur: T } = (function (e) {
+        { onFocus: N, ...v } = (0, o.rm)(t),
+        { handleFocus: T, handleBlur: k } = (function (e) {
             let [t, n] = (0, r.useState)(!1);
             return {
                 handleFocus: (0, r.useCallback)(
@@ -55,14 +55,14 @@ let S = function (e) {
                 ),
                 isFocused: t,
             };
-        })(v),
-        j = 0 === C,
-        _ = null != g;
+        })(N),
+        _ = 0 === C,
+        j = null != g;
     return (0, i.jsx)(u.vN, {
         children: (0, i.jsx)("li", {
-            ...N,
-            onFocus: k,
-            onBlur: T,
+            ...v,
+            onFocus: T,
+            onBlur: k,
             onClick: function (e) {
                 if (0 === e.detail && null != b.current) {
                     let e = b.current.querySelector('[role="button"], button');
@@ -73,21 +73,21 @@ let S = function (e) {
                 if (E) {
                     switch (e.which) {
                         case f.Ks6.D:
-                            (e.preventDefault(), c.A.remove(n, t, A));
+                            (e.preventDefault(), c.A.remove(n, t, y));
                             return;
                         case f.Ks6.E:
                             null != S && (e.preventDefault(), S(e));
                             return;
                         case f.Ks6.BACKSPACE:
                             e.ctrlKey
-                                ? (e.preventDefault(), c.A.clearAll(n, A))
-                                : (e.preventDefault(), c.A.remove(n, t, A));
+                                ? (e.preventDefault(), c.A.clearAll(n, y))
+                                : (e.preventDefault(), c.A.remove(n, t, y));
                             return;
                         case f.Ks6.ARROW_UP:
                             if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
                             (e.preventDefault(), h._.dispatchToLastSubscribed(f.jej.FOCUS_MESSAGES, { atEnd: !0 }));
                     }
-                    y?.(e);
+                    A?.(e);
                 }
             },
             className: a()(p.Se, l),
@@ -97,14 +97,14 @@ let S = function (e) {
                 ref: b,
                 children: [
                     s,
-                    _
+                    j
                         ? (0, i.jsx)("div", {
                               className: p.TC,
                               children: (0, i.jsx)("div", {
-                                  className: a()(p.KY, { [p.BN]: j }),
+                                  className: a()(p.KY, { [p.BN]: _ }),
                                   onContextMenu: x,
                                   "aria-label": m.intl.string(m.t["8Lu3Du"]),
-                                  children: (0, i.jsx)(d.Ay, { className: a()({ [p.BX]: j }), children: g }),
+                                  children: (0, i.jsx)(d.Ay, { className: a()({ [p.BX]: _ }), children: g }),
                               }),
                           })
                         : null,

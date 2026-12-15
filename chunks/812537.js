@@ -35,8 +35,8 @@ var C = i(325499),
     k = i(107540),
     L = i(146587),
     U = i(873909),
-    G = i(336506),
-    w = i(55647),
+    w = i(336506),
+    G = i(55647),
     B = i(202600);
 function H(e) {
     let { includes: t } = e;
@@ -61,15 +61,15 @@ function H(e) {
 function F(e) {
     let { label: t, tier0ColumnData: i, tier2ColumnData: n } = e;
     return (0, s.jsxs)("tr", {
-        className: l()(w.nM, w.WQ),
+        className: l()(G.nM, G.WQ),
         children: [
             (0, s.jsx)("th", {
                 scope: "row",
-                className: w.nx,
+                className: G.nx,
                 children: (0, s.jsx)(u.E, { variant: "body-md/medium", children: t }),
             }),
             (0, s.jsx)("td", {
-                className: w.Hn,
+                className: G.Hn,
                 children:
                     null != i.text
                         ? (0, s.jsx)(j.I, {
@@ -79,7 +79,7 @@ function F(e) {
                         : (0, s.jsx)(H, { includes: !!i.includes }),
             }),
             (0, s.jsx)("td", {
-                className: w.Hn,
+                className: G.Hn,
                 children:
                     null != n.text
                         ? (0, s.jsx)(u.E, { variant: "body-md/medium", children: n.text })
@@ -93,9 +93,9 @@ function V(e) {
     return (0, s.jsxs)("tbody", {
         children: [
             (0, s.jsx)("tr", {
-                className: l()(w.nM, w.Gf),
+                className: l()(G.nM, G.Gf),
                 children: (0, s.jsxs)("td", {
-                    className: w.nx,
+                    className: G.nx,
                     colSpan: 3,
                     children: [
                         (0, s.jsx)(m.D, { variant: "heading-lg/semibold", children: t }),
@@ -111,12 +111,12 @@ function W(e) {
     let { premiumType: t, priceString: i } = e,
         n = t === D.PremiumTypes.TIER_0 ? L.intl.string(L.t.tUbSDK) : L.intl.string(L.t.Ipxkog);
     return (0, s.jsxs)("div", {
-        className: w.nn,
+        className: G.nn,
         children: [
             (0, s.jsxs)("div", {
-                className: w.KS,
+                className: G.KS,
                 children: [
-                    (0, s.jsx)(x.NitroWheelIcon, { size: "refresh_sm", colorClass: w.oG }),
+                    (0, s.jsx)(x.NitroWheelIcon, { size: "refresh_sm", colorClass: G.oG }),
                     (0, s.jsx)(m.D, { variant: "heading-xs/semibold", children: n }),
                 ],
             }),
@@ -138,16 +138,16 @@ function z(e) {
     }
     return (0, s.jsx)("thead", {
         children: (0, s.jsxs)("tr", {
-            className: w.U1,
+            className: G.U1,
             children: [
                 (0, s.jsx)("th", {
                     scope: "col",
-                    className: w.Cr,
+                    className: G.Cr,
                     children: (0, s.jsx)(m.D, { variant: "heading-xl/semibold", children: L.intl.string(L.t.ED4UVD) }),
                 }),
                 (0, s.jsx)("th", {
                     scope: "col",
-                    className: w.Hn,
+                    className: G.Hn,
                     children: (0, s.jsx)(W, {
                         premiumType: D.PremiumTypes.TIER_0,
                         priceString: c((0, A.$g)(t.amount, t.currency)),
@@ -155,7 +155,7 @@ function z(e) {
                 }),
                 (0, s.jsx)("th", {
                     scope: "col",
-                    className: w.Hn,
+                    className: G.Hn,
                     children: (0, s.jsx)(W, { premiumType: D.PremiumTypes.TIER_2, priceString: n ? r : c(r) }),
                 }),
             ],
@@ -179,9 +179,9 @@ let K = function (e) {
         F = H?.subscriptionTrial?.skuId,
         W = (0, b.O)(),
         K = (0, T.YJ)(W),
-        Y = null != W && (0, T.U9)(W, D.pe.TIER_2) && K === D.gD.PREMIUM_MONTH_TIER_2,
-        X = (0, T.N1)(K),
-        q = null != X ? `${X}/${(0, N.FJ)(D.WT.MONTH)}` : "",
+        X = null != W && (0, T.U9)(W, D.pe.TIER_2) && K === D.gD.PREMIUM_MONTH_TIER_2,
+        Y = (0, T.N1)(K),
+        q = null != Y ? `${Y}/${(0, N.FJ)(D.WT.MONTH)}` : "",
         Z = (0, N.JM)(D.gD.PREMIUM_MONTH_TIER_0),
         J = (0, N.JM)(D.gD.PREMIUM_MONTH_TIER_2),
         Q = (function () {
@@ -223,13 +223,13 @@ let K = function (e) {
                     ((s = {
                         id: 23,
                         title: L.intl.string(L.t.NG1e6l),
-                        subtitle: L.intl.format(G.default.uJcbMv, {
+                        subtitle: L.intl.format(w.default.uJcbMv, {
                             termsLink: _.A.getArticleURL(M.MVz.NITRO_2_POINT_0),
                         }),
                         rows: [
                             {
                                 id: 24,
-                                label: L.intl.string(G.default.OpOEmk),
+                                label: L.intl.string(w.default.OpOEmk),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
@@ -238,7 +238,7 @@ let K = function (e) {
                     r &&
                         s.rows.push({
                             id: 25,
-                            label: L.intl.string(G.default.Q0A42h),
+                            label: L.intl.string(w.default.Q0A42h),
                             tier0ColumnData: { includes: !1 },
                             tier2ColumnData: { includes: !0 },
                         }),
@@ -380,44 +380,44 @@ let K = function (e) {
     if (r) t = null;
     else {
         let e = null != H ? L.intl.string(L.t.IBYG5U) : L.intl.string(L.t.TR2B4T);
-        t = (0, s.jsx)(I.R, { disableGradient: x, className: l()(w.Io, { [w.SP]: !x, [w.u8]: x }), text: e });
+        t = (0, s.jsx)(I.R, { disableGradient: x, className: l()(G.Io, { [G.SP]: !x, [G.u8]: x }), text: e });
     }
     let $ = F === D.pe.TIER_0 || c === D.PremiumTypes.TIER_0;
     return (0, s.jsx)(f.f5, {
         value: j,
         children: (0, s.jsxs)("div", {
-            className: l()(w.zr, i, { [w.W0]: d }),
+            className: l()(G.zr, i, { [G.W0]: d }),
             children: [
                 (0, s.jsx)(m.D, {
-                    className: w.Qw,
+                    className: G.Qw,
                     variant: d ? "heading-lg/semibold" : "nitro-md",
                     color: "text-strong",
                     children: a ?? L.intl.string(L.t.DbPgAd),
                 }),
                 (0, s.jsxs)("div", {
-                    className: w.wY,
+                    className: G.wY,
                     children: [
                         (0, s.jsxs)("div", {
-                            className: l()(w.fO, { [w.Vd]: $, [w.hA]: !$ }),
+                            className: l()(G.fO, { [G.Vd]: $, [G.hA]: !$ }),
                             children: [
                                 !$ && t,
-                                (0, s.jsx)("div", { className: w.xQ }),
+                                (0, s.jsx)("div", { className: G.xQ }),
                                 (0, s.jsx)("div", {
-                                    className: w.wN,
+                                    className: G.wN,
                                     children: x
                                         ? (0, s.jsxs)(s.Fragment, {
                                               children: [
-                                                  (0, s.jsx)("div", { className: w._5 }),
-                                                  (0, s.jsx)("div", { className: w.Db }),
+                                                  (0, s.jsx)("div", { className: G._5 }),
+                                                  (0, s.jsx)("div", { className: G.Db }),
                                               ],
                                           })
                                         : (0, s.jsxs)(s.Fragment, {
                                               children: [
-                                                  (0, s.jsx)("img", { src: B, alt: "", className: w.kQ }),
+                                                  (0, s.jsx)("img", { src: B, alt: "", className: G.kQ }),
                                                   (0, s.jsx)("img", {
                                                       src: "/assets/6162a665edda48d4.svg",
                                                       alt: "",
-                                                      className: w.kQ,
+                                                      className: G.kQ,
                                                   }),
                                               ],
                                           }),
@@ -425,12 +425,12 @@ let K = function (e) {
                             ],
                         }),
                         (0, s.jsxs)("table", {
-                            className: w.tp,
+                            className: G.tp,
                             children: [
                                 (0, s.jsx)(z, {
                                     tier0Price: Z,
                                     tier2Price: J,
-                                    shouldUseDiscountPrice: Y,
+                                    shouldUseDiscountPrice: X,
                                     tier2DiscountedPriceString: q,
                                     showMonthlyInterval: d,
                                 }),

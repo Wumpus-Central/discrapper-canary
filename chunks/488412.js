@@ -3,8 +3,8 @@ var n = r(697361),
     s = r(667931),
     a = r(691401),
     l = r(258576),
-    o = r(146587);
-function u(e) {
+    u = r(146587);
+function o(e) {
     var t;
     return (t = (0, a.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
 }
@@ -12,10 +12,10 @@ function i(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "span";
     return `${e} ${t}${1 === e ? "" : "s"}`;
 }
-function c(e) {
-    return u(e.count > 1 ? e.totalMs : e.end - e.start);
+function d(e) {
+    return o(e.count > 1 ? e.totalMs : e.end - e.start);
 }
-let d = ["Arguments", "Result", "Usage", "Details"];
+let c = ["Arguments", "Result", "Usage", "Details"];
 function p(e, t) {
     return { label: e, value: t, block: t.length > 80 || t.includes("\n") };
 }
@@ -27,7 +27,7 @@ r.d(
     {},
     {
         $Q: function (e) {
-            return 0 === e ? "0" : u(e);
+            return 0 === e ? "0" : o(e);
         },
         LK: function (e) {
             let t = (0, s.bM)(e)?.end;
@@ -44,7 +44,7 @@ r.d(
                 .join(" \xb7 ");
         },
         UK: h,
-        Zy: u,
+        Zy: o,
         _y: function (e) {
             if (e < 1e3) return String(e);
             if (e >= 1e6) return `${(e / 1e6).toFixed(1)}M`;
@@ -52,21 +52,21 @@ r.d(
             return `${t < 10 ? t.toFixed(1) : Math.round(t)}k`;
         },
         n2: function (e) {
-            return e.marker ? `at ${u(e.start)}` : c(e);
+            return e.marker ? `at ${o(e.start)}` : d(e);
         },
         oX: function (e) {
-            return o.intl.formatToPlainString(l.default.nGUkob, { count: e.count });
+            return u.intl.formatToPlainString(l.default.nGUkob, { count: e.count });
         },
         qL: function (e) {
-            let t = [p("Start", `+${u(e.start)}`)];
-            (e.marker || t.push(p("Duration", c(e))),
+            let t = [p("Start", `+${o(e.start)}`)];
+            (e.marker || t.push(p("Duration", d(e))),
                 e.count > 1
                     ? t.push(
                           p("Calls", String(e.count)),
-                          p("Longest call", u(e.maxMs)),
-                          p("Spread over", u(e.end - e.start)),
+                          p("Longest call", o(e.maxMs)),
+                          p("Spread over", o(e.end - e.start)),
                       )
-                    : e.children.length > 0 && t.push(p("Self time", u(e.selfMs))));
+                    : e.children.length > 0 && t.push(p("Self time", o(e.selfMs))));
             let r = e.span.waits_on;
             null != r && t.push(p("Waited on", `${r.span_name} in ${r.trace_name}`));
             let n = [
@@ -88,12 +88,12 @@ r.d(
                               : "model" === a.service
                                 ? "Usage"
                                 : "Details"),
-                    o = "cost_usd" === t ? h(Number(r)) : String(r);
-                s.set(n, [...(s.get(n) ?? []), p(t.replace(/_/g, " "), o)]);
+                    u = "cost_usd" === t ? h(Number(r)) : String(r);
+                s.set(n, [...(s.get(n) ?? []), p(t.replace(/_/g, " "), u)]);
             }
             return [
                 { title: null, rows: t },
-                ...d.flatMap((e) => {
+                ...c.flatMap((e) => {
                     let t = s.get(e);
                     return null == t ? [] : [{ title: e, rows: t }];
                 }),
@@ -101,7 +101,7 @@ r.d(
         },
         qO: function (e, t) {
             let r = e.categories.find((e) => e.category === t)?.ms ?? 0;
-            return 0 === r || 0 === e.busyMs ? null : `${Math.round((r / e.busyMs) * 100)}% \xb7 ${u(r)}`;
+            return 0 === r || 0 === e.busyMs ? null : `${Math.round((r / e.busyMs) * 100)}% \xb7 ${o(r)}`;
         },
         xo: i,
     },

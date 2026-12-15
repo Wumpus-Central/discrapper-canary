@@ -6,8 +6,8 @@ function a(e, t) {
     for (let a of e.spans) {
         let { service: e } = (0, s.N5)(a),
             l = t.categorize(a, e),
-            o = r.get(a.id) ?? 0;
-        n.set(l, (n.get(l) ?? 0) + o);
+            u = r.get(a.id) ?? 0;
+        n.set(l, (n.get(l) ?? 0) + u);
     }
     return t.categories.map((e) => {
         let { id: t } = e;
@@ -28,8 +28,8 @@ r.d(
                     return { category: n, ms: r.reduce((e, r) => e + r[t].ms, 0) };
                 }),
                 s = r.reduce((e, t) => e + l(t), 0),
-                o = null;
-            return (null != e.summary && (o = e.summary(t)), { categorySet: e, categories: n, busyMs: s, summary: o });
+                u = null;
+            return (null != e.summary && (u = e.summary(t)), { categorySet: e, categories: n, busyMs: s, summary: u });
         },
         k: function (e) {
             let t = (0, n.p)(e),

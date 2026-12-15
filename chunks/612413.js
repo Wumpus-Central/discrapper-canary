@@ -1,4 +1,4 @@
-let s = (0, n(945810).mj)({
+let a = (0, n(945810).mj)({
     kind: "user",
     name: "2026-09-youtube-3p",
     defaultConfig: { enabled: !1 },
@@ -10,7 +10,7 @@ n.d(
     {
         m: function (e) {
             let { location: t } = e,
-                { enabled: n } = s.useConfig({ location: t });
+                { enabled: n } = a.useConfig({ location: t });
             return n;
         },
     },

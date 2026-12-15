@@ -38,10 +38,10 @@ n.d(
                         : p.subCategory === u.tm.NEWLY_ADDED_EMOJI
                           ? f.e.EMOJI_PICKER_NEWLY_ADDED_EMOJI_CLICKED
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
-            let C = null != p ? p.emoji : void 0,
-                j = null != C && C.animated,
-                N = null != C && !a.Ay.isInternalEmojiForGuildId(C, E?.getGuildId()),
-                S = null != C ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
+            let j = null != p ? p.emoji : void 0,
+                C = null != j && j.animated,
+                N = null != j && !a.Ay.isInternalEmojiForGuildId(j, E?.getGuildId()),
+                S = null != j ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(o.A, {
                 title: h.intl.string(h.t["0+11FF"]),
                 description: h.intl.string(h.t.dURIzS),
@@ -56,7 +56,7 @@ n.d(
                     location_stack: _,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
                     has_search_query: null != x && "" !== x,
-                    is_animated: j,
+                    is_animated: C,
                 },
                 isEmojiPickerOverlay: !0,
             });

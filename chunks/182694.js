@@ -32,10 +32,10 @@ n.d(
                 y = i.useRef(new Set()),
                 x = i.useRef(null),
                 _ = i.useRef(new Map()),
-                C = i.useRef(null),
-                j = i.useRef(n);
+                j = i.useRef(null),
+                C = i.useRef(n);
             i.useLayoutEffect(() => {
-                j.current = n;
+                C.current = n;
             }, [n]);
             let N = i.useCallback((e) => {
                     (clearTimeout(A.current.get(e)),
@@ -120,8 +120,8 @@ n.d(
                             CSS.registerProperty({ name: c, syntax: "<length>", inherits: !0, initialValue: "0px" });
                         } catch {}
                     }
-                    (C.current?.cancel(),
-                        (C.current = A.animate([{ [c]: `${E + e}px` }, { [c]: "0px" }], {
+                    (j.current?.cancel(),
+                        (j.current = A.animate([{ [c]: `${E + e}px` }, { [c]: "0px" }], {
                             duration: p,
                             easing: I,
                             fill: "backwards",
@@ -149,8 +149,8 @@ n.d(
                         (e.forEach((e) => clearTimeout(e)),
                             e.clear(),
                             t.forEach((e) => e.cancel()),
-                            C.current?.cancel(),
-                            n.size > 0 && (o(new Set([...j.current, ...n])), n.clear()));
+                            j.current?.cancel(),
+                            n.size > 0 && (o(new Set([...C.current, ...n])), n.clear()));
                     };
                 }, [o]));
             let R = i.useCallback(
@@ -164,7 +164,7 @@ n.d(
                         }
                         let s = () => {
                             t >= 0 && b(t);
-                            let n = new Set(j.current);
+                            let n = new Set(C.current);
                             (n.add(e), o(n));
                         };
                         return (

@@ -1,4 +1,4 @@
-n.d(t, { A: () => y });
+n.d(t, { A: () => A });
 var l = n(582128),
     i = n(850992),
     r = n(807348),
@@ -40,7 +40,7 @@ function E(e) {
         }),
     });
 }
-function y(e) {
+function A(e) {
     let {
             descriptor: t,
             soundButtonProps: n,
@@ -57,15 +57,15 @@ function y(e) {
             inExpressionPicker: x,
             isNew: S,
         } = e,
-        y = i.LW.useStore((e) => e.inspectedExpressionPosition),
-        A = `${a}-${o}`,
-        C = u && y.rowIndex === a && y.columnIndex === o;
+        A = i.LW.useStore((e) => e.inspectedExpressionPosition),
+        y = `${a}-${o}`,
+        C = u && A.rowIndex === a && A.columnIndex === o;
     switch (t.item.type) {
         case r.uq.SOUND:
             return (0, l.createElement)(s.Ay, {
                 ...d(o),
                 ...n,
-                key: A,
+                key: y,
                 sound: t.item.sound,
                 suppressPlaySound: c,
                 focused: C,
@@ -81,7 +81,7 @@ function y(e) {
         case r.uq.ADD_SOUND:
             return (0, l.createElement)(E, {
                 ...d(o),
-                key: A,
+                key: y,
                 guild: t.item.guild,
                 focused: C,
                 onSelectItem: () => h(t),
