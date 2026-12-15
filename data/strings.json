@@ -36063,6 +36063,7 @@
   "0kSKEH": "{displayNoun, select, ALLIANCE {Cannot link this alliance}CLAN {Cannot link this clan}other {Cannot link this guild}}",
   "kIqT8Y": "{displayNoun, select, ALLIANCE {Not an alliance admin}CLAN {Not a clan admin}other {Not a guild admin}}",
   "zw+ian": "$[{channelName}](channelHook) is linked to $[{chatName}](chatHook)",
+  "fWZFoB": "{displayNoun, select, ALLIANCE {Sync your alliance and character to Discord, and unlock social features from your game}CLAN {Sync your clan and character to Discord, and unlock social features from your game}other {Sync your guild and character to Discord, and unlock social features from your game}}",
   "9m3V15": "Existing channels",
   "phi7L5": "Channel name for {chatName}",
   "mWRWZh": "new-channel",

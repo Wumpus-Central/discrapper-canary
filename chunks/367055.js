@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 696133, Version Hash: 6f57b13f01dfe33bb1577f80b95a27318fe2ee2a`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 696137, Version Hash: 14d29e569d6979b09b4ce1e450889a593e09b3bd`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "696133";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "696137";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -13325,7 +13325,7 @@ let EU =
                             n.e(303807),
                             n.e(995210),
                             n.e(852694),
-                            n.e(815042),
+                            n.e(57470),
                             n.e(317699),
                             n.e(204309),
                             n.e(952831),
@@ -17878,7 +17878,7 @@ let pL = "isHideDevBanner",
                     className: t_()(py.Wz, py.mr),
                     children: [
                         (0, D.jsx)(pR, { className: py.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "696133" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "696137" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -29546,7 +29546,7 @@ let Cg = (0, rn.Fe)({
                 n.e(303807),
                 n.e(995210),
                 n.e(852694),
-                n.e(815042),
+                n.e(57470),
                 n.e(952831),
                 n.e(677602),
                 n.e(806979),
