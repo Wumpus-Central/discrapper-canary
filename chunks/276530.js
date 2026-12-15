@@ -925,13 +925,13 @@ var ew = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "696108",
-        r = "9483300c6e0eee4ef9db0bacb3fb19b682c3aa71".substring(0, 7),
+        n = "696117",
+        r = "331bdc4d77737a3d1305d8e6e055a9d674b59f9c".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797364727387", !1) : null,
+        u = null != c ? (0, eQ.A)("1797365028844", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1097,8 +1097,8 @@ function e5() {
     });
 }
 var e2 = n(402651),
-    e6 = n(669067),
-    e4 = n(830543),
+    e4 = n(669067),
+    e6 = n(830543),
     e3 = n(953056);
 let e8 = new Set([eD.X.PROFILE_PANEL, eD.X.SUBSCRIPTIONS_PANEL, eD.X.FAMILY_CENTER_PANEL, eD.X.POGGERMODE_PANEL]),
     e7 = new Map([[eD.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
@@ -1111,7 +1111,7 @@ function e9(e) {
         [g, m] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == eR.default.getCurrentUser() && (m(!0), (0, e4.default)());
+            null == eR.default.getCurrentUser() && (m(!0), (0, e6.default)());
         }
         return (
             ew.default.addChangeListener(e),
@@ -1128,7 +1128,7 @@ function e9(e) {
               emptyState: tt,
               sidebarFooter: e5,
               onViewChange: function (e) {
-                  e8.has(e) || (0, e6._)(e);
+                  e8.has(e) || (0, e4._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({

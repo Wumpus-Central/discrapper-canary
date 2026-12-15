@@ -43,7 +43,7 @@ var f = t(834730),
     h = t(374193),
     p = t(176524);
 t(321073);
-var v = t(849738);
+var v = t(771781);
 function y(e) {
     let { persistentBadge: n, dismissibleBadges: t } = e;
     return (function (e) {
@@ -1078,8 +1078,8 @@ function e5(e) {
         );
     throw Error("Panels must have a list of categories");
 }
-var e8 = t(749364);
-function e7(e) {
+var e7 = t(749364);
+function e8(e) {
     let { node: n, renderSetting: t } = e;
     return (0, r.jsxs)(x.B, {
         gap: 8,
@@ -1088,7 +1088,7 @@ function e7(e) {
             (0, r.jsx)(E.D, {
                 variant: "heading-sm/semibold",
                 color: "text-muted",
-                className: e8.D,
+                className: e7.D,
                 children: eZ.intl.string(eZ.t.rPREPG),
             }),
             n.layout.map(t),
@@ -1124,7 +1124,7 @@ function e9(e) {
         case i.Z6.FIELD_SET:
             return (0, r.jsx)(e_, { node: t, renderSetting: ne });
         case i.Z6.RELATED:
-            return (0, r.jsx)(e7, { node: t, renderSetting: ne });
+            return (0, r.jsx)(e8, { node: t, renderSetting: ne });
         case i.Z6.CARD:
             return (0, r.jsx)(ex, { node: t, renderSetting: ne });
         case i.Z6.CATEGORY:
