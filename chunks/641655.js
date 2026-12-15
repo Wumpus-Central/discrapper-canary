@@ -1,85 +1,85 @@
-var e = t(582128),
-    u = t(855986),
-    r = t(233470),
-    a = t(260498),
-    i = t(951178),
-    s = t(171890),
-    c = t(685033),
-    o = t(258576),
-    b = t(146587);
-function d(l) {
-    let n = "user" === l,
-        t = b.intl.string(n ? o.default.mU6fzr : o.default.Nvva0C);
+var n = e(582128),
+    u = e(855986),
+    a = e(233470),
+    i = e(260498),
+    r = e(951178),
+    s = e(877770),
+    c = e(685033),
+    d = e(258576),
+    o = e(146587);
+function b(l) {
+    let t = "user" === l,
+        e = o.intl.string(t ? d.default.mU6fzr : d.default.Nvva0C);
     return [
         {
             value: "collaborators",
-            label: b.intl.string(n ? o.default.umob1Q : o.default.GLdC7b),
-            description: t,
-            helperText: t,
+            label: o.intl.string(t ? d.default.umob1Q : d.default.GLdC7b),
+            description: e,
+            helperText: e,
         },
         {
             value: "link",
-            label: b.intl.string(o.default["ezD+PA"]),
-            description: b.intl.string(o.default.EcB0kq),
-            helperText: b.intl.string(o.default["HOTPt+"]),
+            label: o.intl.string(d.default["ezD+PA"]),
+            description: o.intl.string(d.default.EcB0kq),
+            helperText: o.intl.string(d.default["HOTPt+"]),
         },
         {
             value: "public",
-            label: b.intl.string(o.default.f9AcX6),
-            description: b.intl.string(o.default.vA37l0),
-            helperText: b.intl.string(o.default.llZUpk),
+            label: o.intl.string(d.default.f9AcX6),
+            description: o.intl.string(d.default.vA37l0),
+            helperText: o.intl.string(d.default.llZUpk),
         },
     ];
 }
-t.d(
-    n,
+e.d(
+    t,
     {},
     {
         A: function (l) {
-            let { loadShareLinks: n = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                t = (0, u.bG)([a.Ay], () => a.Ay.getProject(l) ?? null, [l]),
-                { shareLinksEnabled: o, loadFailed: b, setShareLinksEnabled: f, reload: h } = (0, c.A)(l, n),
-                [g, p] = e.useState(null),
-                [k, _] = e.useState(!1),
-                C = e.useCallback(
+            let { loadShareLinks: t = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                e = (0, u.bG)([i.Ay], () => i.Ay.getProject(l) ?? null, [l]),
+                { shareLinksEnabled: d, loadFailed: o, setShareLinksEnabled: p, reload: h } = (0, c.A)(l, t),
+                [f, g] = n.useState(null),
+                [k, v] = n.useState(!1),
+                C = n.useCallback(
                     async (l) => {
-                        let e = null == t ? null : (0, s.F)(t, o, l);
-                        if (null == t || null == e || 0 === Object.keys(e).length) return !0;
-                        (p(l), _(!1));
+                        let n = null == e ? null : (0, s.F)(e, d, l);
+                        if (null == e || null == n || 0 === Object.keys(n).length) return !0;
+                        (g(l), v(!1));
                         let u = !0;
                         try {
-                            (await (0, r.CW)(t.id, e), null != e.share_links_enabled && f(e.share_links_enabled));
+                            (await (0, a.CW)(e.id, n), null != n.share_links_enabled && p(n.share_links_enabled));
                         } catch {
-                            ((u = !1), _(!0), n && (await h()));
+                            ((u = !1), v(!0), t && (await h()));
                         }
-                        return (p(null), u);
+                        return (g(null), u);
                     },
-                    [t, o, f, n, h],
+                    [e, d, p, t, h],
                 ),
-                v = t?.install_scope,
-                y = e.useMemo(() => d(v), [v]),
-                A = null != t && (0, a.PV)(t),
-                w = g ?? (null != t ? (0, s.E)(t, o) : null),
-                E =
-                    null == t
+                A = e?.install_scope,
+                _ = n.useMemo(() => b(A), [A]),
+                P = null != e && (0, i.PV)(e),
+                y = f ?? (null != e ? (0, s.E)(e, d) : null),
+                w =
+                    null == e
                         ? null
-                        : (g ?? ((0, i.XE)(t) ? "public" : "collaborators")) === "public"
+                        : (f ?? ((0, r.XE)(e) ? "public" : "collaborators")) === "public"
                           ? "public"
                           : "collaborators";
             return {
-                project: t,
-                isOwner: A,
-                options: y,
-                access: E,
-                mode: w,
-                canChange: null != t && A,
-                changing: null != g,
-                loadFailed: b,
+                project: e,
+                isOwner: P,
+                options: _,
+                access: w,
+                mode: y,
+                canChange: null != e && P,
+                changing: null != f,
+                loadFailed: o,
                 saveFailed: k,
                 reload: h,
                 changeMode: C,
             };
         },
-        R: d,
+        R: b,
     },
 );

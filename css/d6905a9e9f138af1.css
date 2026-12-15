@@ -1,0 +1,32 @@
+.columns1_auSGv7 {
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.columns2_auSGv7 {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+.columns3_auSGv7 {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+
+.columns4_auSGv7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+
+.columns5_auSGv7 {
+    grid-template-columns: repeat(5, minmax(0, 1fr))
+}
+
+.list_l6zjSo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4)
+}
+
+.grid_l6zjSo {
+    display: grid;
+    gap: var(--space-8)
+}
+
+/*# sourceMappingURL=d6905a9e9f138af1.css.map*/

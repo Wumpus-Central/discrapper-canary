@@ -1,71 +1,72 @@
-var s = e(477900);
-e(582128);
-var a = e(503698),
-    r = e.n(a),
-    i = e(97808),
-    o = e(778712),
-    c = e(834730),
-    t = e(939249),
-    u = e(100663),
-    d = e(427262),
-    m = e(652215),
-    x = e(258576),
-    h = e(146587),
-    v = e(41799);
-e.d(
-    n,
+var r = n(477900),
+    s = n(582128),
+    i = n(855986),
+    t = n(97808),
+    a = n(778712),
+    o = n(834730),
+    u = n(939249),
+    d = n(463930),
+    c = n(967144),
+    p = n(342296),
+    A = n(696451),
+    v = n(427262),
+    m = n(258576),
+    h = n(146587),
+    x = n(41799);
+n.d(
+    e,
     {},
     {
         A: function (l) {
-            let { creator: n, guildId: e, onClose: a } = l,
-                p =
-                    null != n
-                        ? (0, s.jsxs)(s.Fragment, {
+            let { creator: e, guildId: n } = l,
+                I = s.useRef(null),
+                f = e?.id,
+                j = (0, i.bG)([A.Ay], () => (null != n && null != f ? A.Ay.getMember(n, f) : null), [n, f]),
+                g = (0, c.gn)(n ?? void 0, f, j?.colorStrings ?? null);
+            return null == e
+                ? null
+                : (0, r.jsxs)(r.Fragment, {
+                      children: [
+                          (0, r.jsx)(t.eu, { src: e.getAvatarURL(n, 48), size: a._3.SIZE_24, "aria-hidden": !0 }),
+                          (0, r.jsxs)("div", {
+                              className: x.Gr,
                               children: [
-                                  (0, s.jsx)(i.eu, {
-                                      src: n.getAvatarURL(e, 48),
-                                      size: o._3.SIZE_24,
-                                      "aria-hidden": !0,
-                                  }),
-                                  (0, s.jsx)(c.E, {
-                                      variant: "body-sm/normal",
+                                  (0, r.jsx)(o.E, {
+                                      variant: "body-xs/normal",
                                       color: "text-subtle",
                                       lineClamp: 1,
-                                      children: h.intl.format(x.default.ThorDA, {
-                                          name: (0, s.jsx)(c.E, {
-                                              tag: "span",
-                                              className: v.Sq,
-                                              variant: "body-sm/normal",
-                                              color: "text-strong",
-                                              children: (0, d.mG)(n),
-                                          }),
+                                      children: h.intl.string(m.default.RfW4Z7),
+                                  }),
+                                  (0, r.jsx)(o.E, {
+                                      variant: "body-xs/medium",
+                                      color: "text-default",
+                                      lineClamp: 1,
+                                      children: (0, r.jsx)(p.A, {
+                                          targetElementRef: I,
+                                          user: e,
+                                          guildId: n ?? void 0,
+                                          roleId: j?.colorRoleId,
+                                          clickTrap: !0,
+                                          children: (l) =>
+                                              (0, r.jsx)(u.D, {
+                                                  ...l,
+                                                  innerRef: I,
+                                                  tag: "span",
+                                                  className: x.Sq,
+                                                  children: (0, r.jsx)(d.g, {
+                                                      name: j?.nick ?? (0, v.mG)(e),
+                                                      colorString: j?.colorString ?? null,
+                                                      colorStrings: g,
+                                                      nameTextClassName: x.ph,
+                                                      displayInline: !0,
+                                                  }),
+                                              }),
                                       }),
                                   }),
                               ],
-                          })
-                        : null;
-            return (0, s.jsx)("div", {
-                className: v.qr,
-                children:
-                    null != p && null != a
-                        ? (0, s.jsx)(t.D, {
-                              className: r()(v.wc, v.xL),
-                              onClick: function () {
-                                  null != n &&
-                                      null != a &&
-                                      (a(),
-                                      (0, u.openUserProfileModal)({
-                                          userId: n.id,
-                                          guildId: e ?? void 0,
-                                          appContext: m.BRT.APP,
-                                      }));
-                              },
-                              children: p,
-                          })
-                        : null != p
-                          ? (0, s.jsx)("div", { className: v.wc, children: p })
-                          : null,
-            });
+                          }),
+                      ],
+                  });
         },
     },
 );

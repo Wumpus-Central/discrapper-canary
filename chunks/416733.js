@@ -20,8 +20,8 @@ s.d(
                     s && null != h && (0, l.N)(h);
                 }, [s, h]),
                 u.useMemo(
-                    () => ({ creator: o, remixProject: d, editProject: i, isSettled: null != e && a && p }),
-                    [o, d, i, e, a, p],
+                    () => ({ creator: o, project: c, remixProject: d, editProject: i, isSettled: null != e && a && p }),
+                    [o, c, d, i, e, a, p],
                 )
             );
         },

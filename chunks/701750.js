@@ -1,6 +1,7 @@
 e.exports = {
-    wx: "header_y6j2fV",
+    dI: "serverSettingsStep_y6j2fV",
     Du: "stepBody_y6j2fV",
+    wx: "header_y6j2fV",
     Ci: "steps_y6j2fV",
     PM: "step_y6j2fV",
     eY: "stepCurrent_y6j2fV",

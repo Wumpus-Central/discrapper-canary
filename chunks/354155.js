@@ -1,74 +1,73 @@
-var r = t(477900),
-    o = t(582128),
-    l = t(234103),
-    a = t(866665),
-    i = t(408278),
-    s = t(972213),
-    d = t(95362),
-    c = t(627363),
-    u = t(416733),
-    v = t(967165),
-    m = t(18112),
-    p = t(797242),
-    g = t(146587),
-    j = t(708225);
-t.d(
+var a = l(477900),
+    i = l(582128),
+    t = l(234103),
+    r = l(866665),
+    o = l(408278),
+    s = l(972213),
+    c = l(95362),
+    d = l(627363),
+    p = l(416733),
+    u = l(967165),
+    j = l(18112),
+    h = l(400880),
+    x = l(146587),
+    m = l(708225);
+l.d(
     n,
     {},
     {
         default: function (e) {
-            let { applicationId: n, guildId: t, channelId: x, ticket: f, transitionState: h, onClose: C } = e,
-                A = (0, c.YY)(n).data,
-                I = A?.conjureProjectId != null ? A : null,
-                { creator: L, isSettled: E } = (0, u.A)(I, t, !0),
-                H = (0, m.A)(n, f),
-                b = "ready" === H.type && H.canRemix ? H.project : null,
-                k = o.useMemo(() => ({ project: b, ticket: f }), [b, f]),
-                R = g.intl.string(g.t.cpT0Cq);
-            return (0, r.jsx)(l.d, {
-                transitionState: h,
-                onClose: C,
+            let { applicationId: n, guildId: l, channelId: C, ticket: k, transitionState: y, onClose: I } = e,
+                g = (0, d.YY)(n).data,
+                v = g?.conjureProjectId != null ? g : null,
+                { creator: b, isSettled: A } = (0, p.A)(v, l, !0),
+                w = (0, j.A)(n, k),
+                N = "ready" === w.type && w.canRemix ? w.project : null,
+                f = i.useMemo(() => ({ project: N, ticket: k }), [N, k]),
+                z = x.intl.string(x.t.cpT0Cq);
+            return (0, a.jsx)(t.d, {
+                transitionState: y,
+                onClose: I,
                 size: "sm",
-                "aria-label": I?.name ?? g.intl.string(g.t.ZTNur7),
-                children: (0, r.jsxs)("div", {
-                    className: j.G,
+                "aria-label": v?.name ?? x.intl.string(x.t.ZTNur7),
+                children: (0, a.jsxs)("div", {
+                    className: m.G,
                     children: [
-                        (0, r.jsx)("div", {
-                            className: j.V,
-                            children: (0, r.jsx)(a.m, {
-                                text: R,
-                                children: (0, r.jsx)(i.K, {
+                        (0, a.jsx)("div", {
+                            className: m.V,
+                            children: (0, a.jsx)(r.m, {
+                                text: z,
+                                children: (0, a.jsx)(o.K, {
                                     icon: s.XLargeIcon,
                                     size: "sm",
                                     variant: "overlay-secondary",
-                                    "aria-label": R,
-                                    onClick: C,
+                                    "aria-label": z,
+                                    onClick: I,
                                 }),
                             }),
                         }),
-                        null != I
-                            ? (0, r.jsx)(d.Ip, {
+                        null != v
+                            ? (0, a.jsx)(c.Ip, {
                                   orientation: "auto",
-                                  children: (0, r.jsx)(v.s, {
-                                      application: I,
-                                      creator: L,
+                                  children: (0, a.jsx)(u.s, {
+                                      application: v,
+                                      creator: b,
                                       remixProject: null,
-                                      editProject: null,
-                                      showFooter: !(E && null == L),
-                                      guildId: t,
-                                      linkRemix: k,
+                                      showCreator: !(A && null == b),
+                                      guildId: l,
+                                      linkRemix: f,
                                       openAppButton:
-                                          "ready" === H.type
-                                              ? (0, r.jsx)(p.A, {
-                                                    shared: H,
-                                                    guildId: t,
-                                                    channelId: x,
-                                                    size: "md",
-                                                    onClose: C,
+                                          "ready" === w.type
+                                              ? (0, a.jsx)(h.A, {
+                                                    project: w.project,
+                                                    application: w.application,
+                                                    guildId: l,
+                                                    channelId: C,
+                                                    onClose: I,
                                                 })
                                               : null,
                                       inModal: !0,
-                                      onClose: C,
+                                      onClose: I,
                                   }),
                               })
                             : null,
