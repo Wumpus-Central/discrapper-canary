@@ -11,13 +11,13 @@ var l = n(477900),
     N = n(504049),
     x = n(46653),
     g = n(696451),
-    m = n(71393),
-    h = n(576705),
-    k = n(287809),
+    h = n(71393),
+    k = n(576705),
+    m = n(287809),
     y = n(129230),
-    E = n(427262),
-    b = n(652215),
-    C = n(146587),
+    C = n(427262),
+    E = n(652215),
+    b = n(146587),
     p = n(408749);
 function f(t) {
     let { disabled: e = !1, user: n, setNickname: a, nickname: i, error: s, hasNick: A } = t,
@@ -32,16 +32,17 @@ function f(t) {
                 : (0, l.jsx)(c.Z, {
                       type: c.Z.Types.WARNING,
                       className: p.Nr,
-                      children: (0, l.jsx)(u.E, { variant: "body-md/normal", children: C.intl.string(C.t.dq3At2) }),
+                      children: (0, l.jsx)(u.E, { variant: "body-md/normal", children: b.intl.string(b.t.dq3At2) }),
                   }),
             (0, l.jsx)(d.k, {
-                label: e ? C.intl.string(C.t.EyA4q5) : C.intl.string(C.t["621LJD"]),
+                label: e ? b.intl.string(b.t.EyA4q5) : b.intl.string(b.t["621LJD"]),
                 disabled: e,
                 inputRef: N,
                 maxLength: 32,
                 value: i,
-                placeholder: E.Ay.getName(n),
+                placeholder: C.Ay.getName(n),
                 onChange: a,
+                spellCheck: !1,
                 autoFocus: !0,
             }),
             null != s
@@ -56,7 +57,7 @@ function f(t) {
                 ? (0, l.jsx)("div", {
                       className: p.cL,
                       children: (0, l.jsx)(o.Q, {
-                          text: C.intl.string(C.t.aE02Rz),
+                          text: b.intl.string(b.t.aE02Rz),
                           onClick: g,
                           textVariant: "body-sm/normal",
                       }),
@@ -72,22 +73,22 @@ n.d(
         default: function (t) {
             let { transitionState: e, user: n, guildId: c, onClose: u, analyticsSource: d, analyticsLocations: o } = t,
                 x = (0, a.bG)([g.Ay], () => (null != c ? g.Ay.getMember(c, n.id) : null)),
-                E = (0, a.bG)([h.A, k.default, m.A], () => {
-                    let t = m.A.getGuild(c);
+                C = (0, a.bG)([k.A, m.default, h.A], () => {
+                    let t = h.A.getGuild(c);
                     return (
                         null != t &&
-                        (k.default.getCurrentUser()?.id === n.id
-                            ? h.A.can(b.xBc.CHANGE_NICKNAME, t) || h.A.can(b.xBc.MANAGE_NICKNAMES, t)
-                            : h.A.canManageUser(b.xBc.MANAGE_NICKNAMES, n.id, t))
+                        (m.default.getCurrentUser()?.id === n.id
+                            ? k.A.can(E.xBc.CHANGE_NICKNAME, t) || k.A.can(E.xBc.MANAGE_NICKNAMES, t)
+                            : k.A.canManageUser(E.xBc.MANAGE_NICKNAMES, n.id, t))
                     );
                 }),
                 [p, j] = r.useState(!1),
                 [M, _] = r.useState(x?.nick ?? ""),
                 [v, G] = r.useState({});
             (0, A.Ay)(() => {
-                y.default.track(b.HAw.OPEN_MODAL, {
+                y.default.track(E.HAw.OPEN_MODAL, {
                     type: "Change Server Identity",
-                    location: b.liQ.GUILD_CHANNEL,
+                    location: E.liQ.GUILD_CHANNEL,
                     source: d,
                 });
             });
@@ -99,7 +100,7 @@ n.d(
                         if ((M !== (x?.nick ?? "") && (e = { nick: M }), null == e)) return void u();
                         try {
                             (j(!0),
-                                await i.Bo.patch({ url: b.Rsh.GUILD_MEMBER(c, n.id), body: e, rejectWithError: !1 }),
+                                await i.Bo.patch({ url: E.Rsh.GUILD_MEMBER(c, n.id), body: e, rejectWithError: !1 }),
                                 I(N.Nj.CHANGE_NICKNAME),
                                 u());
                         } catch (n) {
@@ -107,9 +108,9 @@ n.d(
                             j(!1);
                             let e = n.body?.errors ?? null;
                             (e?.nick != null
-                                ? (t = e.nick?._errors?.[0]?.message || C.intl.string(C.t.xex86n))
+                                ? (t = e.nick?._errors?.[0]?.message || b.intl.string(b.t.xex86n))
                                 : e?.username != null &&
-                                  (t = e.username?._errors?.[0]?.message || C.intl.string(C.t.xex86n)),
+                                  (t = e.username?._errors?.[0]?.message || b.intl.string(b.t.xex86n)),
                                 G({ nick: t }));
                         }
                     },
@@ -120,13 +121,13 @@ n.d(
                 children: (0, l.jsx)(s.a, {
                     transitionState: e,
                     onClose: u,
-                    title: C.intl.string(C.t.dilOF6),
+                    title: b.intl.string(b.t.dilOF6),
                     actions: [
-                        { text: C.intl.string(C.t["ETE/oC"]), onClick: u, variant: "secondary" },
-                        { text: C.intl.string(C.t["R3BPH+"]), variant: "primary", type: "submit", disabled: p },
+                        { text: b.intl.string(b.t["ETE/oC"]), onClick: u, variant: "secondary" },
+                        { text: b.intl.string(b.t["R3BPH+"]), variant: "primary", type: "submit", disabled: p },
                     ],
                     children: (0, l.jsx)(f, {
-                        disabled: !E,
+                        disabled: !C,
                         user: n,
                         error: v.nick,
                         nickname: M,

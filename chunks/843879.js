@@ -21044,6 +21044,7 @@ function yu(e) {
                     (0, bV.p)({ guildId: r.id, nickname: e });
                 },
                 disabled: !a,
+                spellCheck: !1,
                 helperText: a ? void 0 : V.intl.string(V.t.gzjxQi),
             }),
             o && (0, T.jsx)(bY, { user: s, guildId: r.id, className: yo.F }),
@@ -21919,6 +21920,7 @@ function Nd(e) {
                     maxLength: 32,
                     onChange: e.onGlobalNameChange,
                     value: e.pendingGlobalName ?? e.currentGlobalName ?? "",
+                    spellCheck: !1,
                 }),
             }),
             t && (0, T.jsx)(bY, { user: e.user, className: Nu.F }),

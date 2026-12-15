@@ -8208,6 +8208,7 @@ function uX(e) {
                 value: N,
                 onCommit: O,
                 autoComplete: "off",
+                spellCheck: !1,
                 defaultDirty: !0,
                 hideLabel: !0,
                 fullWidth: !1,
