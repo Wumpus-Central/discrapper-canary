@@ -3,33 +3,34 @@ n.d(t, {
     Vj: () => R,
     QS: () => b,
     zG: () => P,
-    yF: () => x,
+    yF: () => k,
     ab: () => N,
     iU: () => L,
     wK: () => m,
     QB: () => C,
-    Zg: () => G,
-    Pi: () => H,
-    Qb: () => V,
+    Zg: () => x,
+    Pi: () => j,
+    Qb: () => H,
     tx: () => S,
-    PL: () => B,
+    PL: () => V,
+    zF: () => U,
     vB: () => g,
     hF: () => O,
-    _M: () => W,
+    _M: () => Y,
     hw: () => v,
     JZ: () => D,
-    nm: () => Y,
-    xd: () => $,
-    CZ: () => U,
-    jE: () => w,
+    nm: () => K,
+    xd: () => z,
+    CZ: () => w,
+    jE: () => G,
     tn: () => M,
-    Sw: () => k,
-    _A: () => K,
+    Sw: () => F,
+    _A: () => $,
     MK: () => T,
-    Sn: () => j,
+    Sn: () => W,
     EJ: () => p,
     Hd: () => y,
-    F6: () => F,
+    F6: () => B,
 });
 var i,
     r = n(76573),
@@ -162,48 +163,51 @@ function M(e) {
     return f(r.bb.PROFILE_PREMIUM_FEATURES, e);
 }
 function U(e) {
-    return f(r.bb.APP_ICONS, e);
+    return f(r.bb.CUSTOM_TYPING_INDICATOR, e);
 }
 function w(e) {
-    return f(r.bb.PREMIUM_GUILD_MEMBER_PROFILE, e);
+    return f(r.bb.APP_ICONS, e);
 }
 function G(e) {
+    return f(r.bb.PREMIUM_GUILD_MEMBER_PROFILE, e);
+}
+function x(e) {
     return f(r.bb.CLIENT_THEMES, e);
 }
-function x(e, t) {
+function k(e, t) {
     return "high" === e
         ? ((0, s.CC)(t?.premiumType, c.PremiumTypes.TIER_2) || t?.hasFreePremium() === !0) &&
               f(r.bb.STREAM_HIGH_QUALITY, t)
         : ((0, s.CC)(t?.premiumType, c.PremiumTypes.TIER_1) || t?.hasFreePremium() === !0) &&
               f(r.bb.STREAM_MID_QUALITY, t);
 }
-function k(e) {
+function F(e) {
     return null != e && !e.isFractionalPremiumWithNoStandardSub() && (0, s.YE)(e, c.PremiumTypes.TIER_2);
 }
-function F(e) {
+function B(e) {
     return f(r.bb.FREE_BOOSTS, e);
 }
-function B(e) {
+function V(e) {
     return f(r.bb.STICKERS_EVERYWHERE, e);
 }
-function V(e) {
+function H(e) {
     return f(r.bb.VIDEO_FILTER_ASSETS, e);
 }
-function H(e) {
+function j(e) {
     return f(r.bb.PREMIUM_COLLECTIBLES, e);
 }
-function j(e) {
+function W(e) {
     return f(r.bb.PREMIUM_TENURE_BADGE, e);
 }
-function W(e) {
+function Y(e) {
     return (0, d.Nh)(e?.perks, r.bb.INCREASED_GROUP_DM_SIZE_LIMIT);
 }
-function Y(e) {
+function K(e) {
     return (0, d.Nh)(e?.perks, r.bb.MONTHLY_ORBS);
 }
-function K(e) {
-    return (0, d.Nh)(e?.perks, r.bb.SHOP_DISCOUNTS) || H(e);
-}
 function $(e) {
-    return (0, d.Nh)(e?.perks, r.bb.MORE_QUEST_ORBS) || k(e);
+    return (0, d.Nh)(e?.perks, r.bb.SHOP_DISCOUNTS) || j(e);
+}
+function z(e) {
+    return (0, d.Nh)(e?.perks, r.bb.MORE_QUEST_ORBS) || F(e);
 }

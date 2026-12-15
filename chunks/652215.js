@@ -2316,6 +2316,7 @@ var nF =
         (eo.GAME_MODAL = "Game Modal"),
         (eo.GAME_POPOUT = "Game Popout"),
         (eo.EMOJI_UPSELL_POPOUT = "Emoji Upsell Popout"),
+        (eo.CUSTOM_TYPING_INDICATOR_VIEWER_POPOUT = "Custom Typing Indicator Viewer Popout"),
         (eo.EMOJI_PICKER_FLOATING_UPSELL = "Emoji Picker Floating Upsell"),
         (eo.STICKER_PICKER_FLOATING_UPSELL = "Sticker Picker Floating Upsell"),
         (eo.SOUND_PICKER_FLOATING_UPSELL = "Sound Picker Floating Upsell"),

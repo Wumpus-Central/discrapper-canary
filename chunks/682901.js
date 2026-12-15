@@ -542,6 +542,7 @@ var eV =
         (u.CUSTOM_THEMES_UPSELL = "custom_themes_upsell"),
         (u.APP_ICON_INLINE_UPSELL = "app_icons_inline_upsell"),
         (u.STREAM_QUALITY_UPSELL = "stream_quality_upsell"),
+        (u.CUSTOM_TYPING_INDICATOR_VIEWER_POPOUT = "custom_typing_indicator_viewer_popout"),
         u),
     eH =
         (((_ = {})[(_.PREMIUM_TIER_1 = 1)] = "PREMIUM_TIER_1"),
