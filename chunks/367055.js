@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 695465, Version Hash: c5b11a0ba8a2fd5bf2174dbbb561ba0563f1ac2f`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 695483, Version Hash: a68e328083f33faa3f31d206ef36b41908149bd0`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "695465";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "695483";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2304,8 +2304,8 @@ let rA = (0, rn.Fe)({
             n.e(454718),
             n.e(73039),
             n.e(215456),
-        ]).then(n.bind(n, 881348)),
-    webpackId: 881348,
+        ]).then(n.bind(n, 49400)),
+    webpackId: 49400,
     name: "CapCaptureOverlay",
     renderLoader: () => null,
 });
@@ -5783,10 +5783,10 @@ let sg = (0, rn.Fe)({
                 n.e(602536),
                 n.e(153295),
                 n.e(414685),
+                n.e(454718),
                 n.e(543456),
                 n.e(30101),
                 n.e(215931),
-                n.e(454718),
                 n.e(171132),
                 n.e(439518),
                 n.e(468544),
@@ -17850,7 +17850,7 @@ let py = "isHideDevBanner",
                     className: t_()(pR.Wz, pR.mr),
                     children: [
                         (0, D.jsx)(pO, { className: pR.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "695465" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "695483" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
