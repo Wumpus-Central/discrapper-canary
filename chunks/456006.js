@@ -160,19 +160,20 @@ function M(e, t) {
     i.h.dispatch({ type: "FRAME_HOST_WINDOW_UNMOUNT", frameId: e, windowKey: t });
 }
 async function U(e) {
-    let t = u.A.getFrame(e);
-    if (null == t) return !1;
-    let { applicationId: n, surface: s } = t,
-        l = (0, h.x1)(t) ? t.data.invite : t.invite;
-    i.h.dispatch({ type: "FRAME_SET_PROXY_TICKET_REFRESHING", applicationId: n, frameId: e, refreshing: !0 });
+    let { refresh: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+        n = u.A.getFrame(e);
+    if (null == n) return !1;
+    let { applicationId: s, surface: l } = n,
+        o = (0, h.x1)(n) ? n.data.invite : n.invite;
+    i.h.dispatch({ type: "FRAME_SET_PROXY_TICKET_REFRESHING", applicationId: s, frameId: e, refreshing: !0 });
     try {
-        let t = await (0, r.D2)(n, (0, c.V)(s), s.type, l);
-        i.h.dispatch({ type: "FRAME_UPDATE_PROXY_TICKET", applicationId: n, frameId: e, proxyTicket: t });
+        let n = await (0, r.D2)(s, (0, c.V)(l), l.type, o);
+        i.h.dispatch({ type: "FRAME_UPDATE_PROXY_TICKET", applicationId: s, frameId: e, proxyTicket: n, refresh: t });
     } catch (t) {
-        let e = await (0, a.f)(t, n);
+        let e = await (0, a.f)(t, s);
         return ((0, d.A)(e.message), !1);
     } finally {
-        i.h.dispatch({ type: "FRAME_SET_PROXY_TICKET_REFRESHING", applicationId: n, frameId: e, refreshing: !1 });
+        i.h.dispatch({ type: "FRAME_SET_PROXY_TICKET_REFRESHING", applicationId: s, frameId: e, refreshing: !1 });
     }
     return !0;
 }

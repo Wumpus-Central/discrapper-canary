@@ -10,29 +10,34 @@ var i = n(855986),
 let _ = new Map(),
     E = { audible: !1 },
     A = null,
-    f = !1;
-function h(e, t) {
-    return "hidden" === e || t || f;
+    f = new Map();
+function h(e) {
+    let t = f.get(e);
+    return null != t && Date.now() - t < 5e3;
 }
-function I(e, t) {
-    return p(e, u.YQ, t);
+let I = !1;
+function p(e, t) {
+    return "hidden" === e || t || I;
 }
-function p(e, t, n) {
+function m(e, t) {
+    return g(e, u.YQ, t);
+}
+function g(e, t, n) {
     if (null == e) return !1;
     let i = _.get(e);
     return !!(0, d.x1)(i) && !!t(i.data) && (_.set(e, { ...i, data: n(i.data) }), !0);
 }
-function m(e, t) {
+function T(e, t) {
     return null != t && e.launchRequestId !== t;
 }
-function g(e) {
+function S(e) {
     for (let t of _.values()) if ((0, d.x1)(t) && t.data.iframeId === e) return t;
 }
-function T(e, t) {
-    let n = g(e);
-    return null != n && I(n.id, t);
+function N(e, t) {
+    let n = S(e);
+    return null != n && m(n.id, t);
 }
-class S extends i.Ay.Store {
+class C extends i.Ay.Store {
     static displayName = "FramesStore";
     isPageLoaded(e, t) {
         let n = _.get(e);
@@ -50,10 +55,10 @@ class S extends i.Ay.Store {
         return !(0, d.x1)(t) || "hidden" !== t.data.poolVisibility;
     }
     getFrameByIframeId(e) {
-        return g(e);
+        return S(e);
     }
     isDeviceMuted() {
-        return f;
+        return I;
     }
     getMainFrame() {
         return null != A ? (_.get(A) ?? null) : null;
@@ -76,7 +81,7 @@ class S extends i.Ay.Store {
         return Array.from(_.values()).filter((t) => (0, l.A)(t.surface) === e);
     }
 }
-let N = new S(r.h, {
+let O = new C(r.h, {
     FRAME_LAUNCH_START: function (e) {
         let {
                 applicationId: t,
@@ -105,34 +110,35 @@ let N = new S(r.h, {
     FRAME_LAUNCH: function (e) {
         let { frameId: t, proxyTicket: n, launch: i, invite: r, hostWindowKey: s, launchRequestId: l } = e,
             u = _.get(t);
-        if (null == u || m(u, l)) return !1;
-        let h = (0, a.Ay)(u.applicationId),
-            I = null != h && null != i.path ? o.A.toURLSafe(i.path, h)?.toString() : h;
-        if (null == I) {
+        if (null == u || T(u, l)) return !1;
+        let f = (0, a.Ay)(u.applicationId),
+            p = null != f && null != i.path ? o.A.toURLSafe(i.path, f)?.toString() : f;
+        if (null == p) {
             (_.delete(t), A === t && (A = null));
             return;
         }
-        let { id: p, applicationId: g, intent: T, surface: S } = u;
+        let { id: m, applicationId: g, intent: S, surface: N } = u;
         _.set(t, {
-            id: p,
+            id: m,
             applicationId: g,
-            intent: T,
-            surface: S,
+            intent: S,
+            surface: N,
             launchRequestId: u.launchRequestId,
             state: "launched",
             data: {
-                url: I,
+                url: p,
                 connectedSince: Date.now(),
                 layoutMode: d.y0.FOCUSED,
                 activityPanelMode: c.Gd.PANEL,
                 proxyTicket: n,
                 proxyTicketRefreshing: !1,
+                proxyTicketForRefresh: h(g),
                 orientationLock: null,
                 pipOrientationLock: null,
                 runsInBackground: !1,
                 pictureInPictureInteractive: !1,
                 poolVisibility: "unpooled",
-                muted: f,
+                muted: I,
                 userMuted: !1,
                 ...E,
                 iframeId: null,
@@ -146,12 +152,12 @@ let N = new S(r.h, {
     FRAME_LAUNCH_FAIL: function (e) {
         let { frameId: t, launchRequestId: n } = e,
             i = _.get(t);
-        if (null != i && m(i, n)) return !1;
+        if (null != i && T(i, n)) return !1;
         (_.delete(t), A === t && (A = null));
     },
     FRAME_STOP: function (e) {
         let { frameId: t } = e;
-        (_.delete(t), A === t && (A = null), Array.from(_.values()).some(d.x1) || (f = !1));
+        (_.delete(t), A === t && (A = null), Array.from(_.values()).some(d.x1) || (I = !1));
     },
     FRAME_CLEAR_MAIN_SLOT: function (e) {
         let { frameId: t } = e;
@@ -165,15 +171,15 @@ let N = new S(r.h, {
     },
     FRAME_UPDATE_LAYOUT_MODE: function (e) {
         let { frameId: t, layoutMode: n } = e;
-        return I(t, (e) => ({ ...e, layoutMode: n }));
+        return m(t, (e) => ({ ...e, layoutMode: n }));
     },
     FRAME_SET_PANEL_MODE: function (e) {
         let { frameId: t, activityPanelMode: n } = e;
-        return I(t, (e) => ({ ...e, activityPanelMode: n }));
+        return m(t, (e) => ({ ...e, activityPanelMode: n }));
     },
     FRAME_SET_ORIENTATION_LOCK_STATE: function (e) {
         let { frameId: t, lockState: n, pictureInPictureLockState: i } = e;
-        return I(t, (e) => ({
+        return m(t, (e) => ({
             ...e,
             orientationLock: n ?? null,
             pipOrientationLock: void 0 === i ? e.pipOrientationLock : i,
@@ -181,50 +187,50 @@ let N = new S(r.h, {
     },
     FRAME_SET_RUNS_IN_BACKGROUND: function (e) {
         let { frameId: t, enabled: n } = e;
-        return I(t, (e) => ({ ...e, runsInBackground: n }));
+        return m(t, (e) => ({ ...e, runsInBackground: n }));
     },
     FRAME_SET_PICTURE_IN_PICTURE_INTERACTIVE: function (e) {
         let { frameId: t, enabled: n } = e;
-        return I(t, (e) => ({ ...e, pictureInPictureInteractive: n }));
+        return m(t, (e) => ({ ...e, pictureInPictureInteractive: n }));
     },
     FRAME_SET_PROXY_TICKET_REFRESHING: function (e) {
         let { frameId: t, refreshing: n } = e;
-        return I(t, (e) => ({ ...e, proxyTicketRefreshing: n }));
+        return m(t, (e) => ({ ...e, proxyTicketRefreshing: n }));
     },
     FRAME_UPDATE_PROXY_TICKET: function (e) {
-        let { frameId: t, proxyTicket: n } = e;
-        return I(t, (e) => ({ ...e, proxyTicket: n }));
+        let { applicationId: t, frameId: n, proxyTicket: i, refresh: r } = e;
+        return m(n, (e) => ({ ...e, proxyTicket: i, proxyTicketForRefresh: r || h(t) }));
     },
     FRAME_POOL_VISIBILITY_UPDATE: function (e) {
         let { frameId: t, poolVisibility: n } = e;
-        return I(t, (e) => ({ ...e, poolVisibility: n, muted: h(n, e.userMuted) }));
+        return m(t, (e) => ({ ...e, poolVisibility: n, muted: p(n, e.userMuted) }));
     },
     FRAME_SET_USER_MUTED: function (e) {
         let { frameId: t, muted: n } = e;
-        return p(
+        return g(
             t,
             (e) => e.userMuted !== n,
-            (e) => ({ ...e, userMuted: n, muted: h(e.poolVisibility, n) }),
+            (e) => ({ ...e, userMuted: n, muted: p(e.poolVisibility, n) }),
         );
     },
     FRAME_SET_DEVICE_MUTED: function (e) {
         let { muted: t } = e;
-        if (f === t) return !1;
-        for (let e of ((f = t), _.values()))
+        if (I === t) return !1;
+        for (let e of ((I = t), _.values()))
             (0, d.x1)(e) &&
-                _.set(e.id, { ...e, data: { ...e.data, muted: h(e.data.poolVisibility, e.data.userMuted) } });
+                _.set(e.id, { ...e, data: { ...e.data, muted: p(e.data.poolVisibility, e.data.userMuted) } });
     },
     EMBEDDED_APP_SHIM_STATE_UPDATE: function (e) {
         let { iframeId: t, state: n } = e;
-        return T(t, (e) => ({ ...e, audible: n.audible }));
+        return N(t, (e) => ({ ...e, audible: n.audible }));
     },
     EMBEDDED_APP_SHIM_DISCONNECT: function (e) {
         let { iframeId: t } = e;
-        return T(t, (e) => ({ ...e, ...E }));
+        return N(t, (e) => ({ ...e, ...E }));
     },
     FRAME_PAGE_LOADED: function (e) {
         let { frameId: t, iframeId: n } = e;
-        return p(
+        return g(
             t,
             (e) => e.iframeId === n && !e.pageLoaded,
             (e) => ({ ...e, pageLoaded: !0 }),
@@ -232,7 +238,7 @@ let N = new S(r.h, {
     },
     FRAME_IFRAME_MOUNT: function (e) {
         let { frameId: t, iframeId: n } = e;
-        return p(
+        return g(
             t,
             (e) => e.iframeId !== n,
             (e) => ({ ...e, iframeId: n, pageLoaded: !1, pictureInPictureInteractive: !1, ...E }),
@@ -240,7 +246,7 @@ let N = new S(r.h, {
     },
     FRAME_IFRAME_UNMOUNT: function (e) {
         let { frameId: t, iframeId: n } = e;
-        return p(
+        return g(
             t,
             (e) => e.iframeId === n,
             (e) => ({ ...e, iframeId: null, pictureInPictureInteractive: !1, ...E }),
@@ -248,18 +254,25 @@ let N = new S(r.h, {
     },
     FRAME_HOST_WINDOW_MOUNT: function (e) {
         let { frameId: t, windowKey: n } = e;
-        return I(t, (e) => ({ ...e, hostWindowKey: n }));
+        return m(t, (e) => ({ ...e, hostWindowKey: n }));
     },
     FRAME_HOST_WINDOW_UNMOUNT: function (e) {
         let { frameId: t, windowKey: n } = e;
-        return p(
+        return g(
             t,
             (e) => e.hostWindowKey === n,
             (e) => ({ ...e, hostWindowKey: null }),
         );
     },
     CHANNEL_SELECT: function (e) {
-        return I(A, (e) => ({ ...e, layoutMode: d.y0.PIP }));
+        return m(A, (e) => ({ ...e, layoutMode: d.y0.PIP }));
+    },
+    APPLICATION_FRAME_UPDATE: function (e) {
+        let { applicationId: t } = e;
+        return (f.set(t, Date.now()), !1);
+    },
+    CONNECTION_OPEN: function () {
+        return (f.clear(), !1);
     },
 });
-n.d(t, {}, { A: N });
+n.d(t, {}, { A: O });

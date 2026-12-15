@@ -1,39 +1,45 @@
 var i = n(855986),
     r = n(73153),
-    l = n(91242);
-let s = new Map(),
-    a = new Set();
-class o extends i.Ay.Store {
+    l = n(91242),
+    s = n(165610);
+let a = new Map(),
+    o = new Set();
+class u extends i.Ay.Store {
     initialize() {
         this.waitFor(l.A);
     }
     isUpdateAvailable(e) {
-        return null != e && a.has(e);
+        return null != e && o.has(e);
     }
 }
-let u = new o(r.h, {
+function c(e) {
+    let t = l.A.getFrame(e),
+        n = null != t && (0, s.x1)(t) && t.data.proxyTicketForRefresh;
+    return (a.set(e, n ? Date.now() : Date.now() - 5e3), o.delete(e));
+}
+let d = new u(r.h, {
     APPLICATION_FRAME_UPDATE: function (e) {
         let { applicationId: t, updatedAt: n } = e,
             i = null != n ? Date.parse(n) : 0 / 0,
             r = !1;
         for (let { id: e, applicationId: n } of l.A.getAllFrames()) {
-            if (n !== t || a.has(e)) continue;
-            let l = s.get(e);
-            (null == l || Number.isNaN(i) || !(l >= i)) && (a.add(e), (r = !0));
+            if (n !== t || o.has(e)) continue;
+            let l = a.get(e);
+            (null == l || Number.isNaN(i) || !(l >= i)) && (o.add(e), (r = !0));
         }
         return r;
     },
     FRAME_LAUNCH: function (e) {
         let { frameId: t } = e;
-        return (s.set(t, Date.now()), a.delete(t));
+        return c(t);
     },
     FRAME_STOP: function (e) {
         let { frameId: t } = e;
-        return (s.delete(t), a.delete(t));
+        return (a.delete(t), o.delete(t));
     },
     FRAME_UPDATE_PROXY_TICKET: function (e) {
         let { frameId: t } = e;
-        return (s.set(t, Date.now()), a.delete(t));
+        return c(t);
     },
 });
 n.d(
@@ -41,7 +47,7 @@ n.d(
     {},
     {
         l: function (e) {
-            return (0, i.bG)([u], () => u.isUpdateAvailable(e), [e]);
+            return (0, i.bG)([d], () => d.isUpdateAvailable(e), [e]);
         },
     },
 );

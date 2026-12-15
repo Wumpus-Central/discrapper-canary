@@ -552,9 +552,12 @@ let $ = {
     releasePreviewControl: function (e) {
         (0, c.GU)(e);
     },
-    reloadAppFrames: function (e) {
+    reloadAppFrames: function (e, t) {
         if (null != e)
-            for (let t of a.A.getAllFrames())
-                (0, Y.x1)(t) && t.applicationId === e && !t.data.proxyTicketRefreshing && r.A.refreshProxyTicket(t.id);
+            for (let n of a.A.getAllFrames())
+                (0, Y.x1)(n) &&
+                    n.applicationId === e &&
+                    !n.data.proxyTicketRefreshing &&
+                    r.A.refreshProxyTicket(n.id, t);
     },
 };

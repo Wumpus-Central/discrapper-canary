@@ -52,7 +52,7 @@ n.d(
                 n = (0, c.l)(t),
                 a = r.useCallback(
                     (e) => {
-                        (e.stopPropagation(), d.A.refreshProxyTicket(t));
+                        (e.stopPropagation(), d.A.refreshProxyTicket(t, { refresh: !0 }));
                     },
                     [t],
                 );

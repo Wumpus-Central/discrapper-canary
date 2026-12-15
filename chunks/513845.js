@@ -4,20 +4,20 @@ var E = i(620632),
     _ = i(95701),
     c = i(260498),
     u = i(951178),
-    a = i(519325),
-    r = i(802905),
+    r = i(519325),
+    a = i(802905),
     o = i(357858),
     d = i(754027),
     s = i(652215);
-function h(t) {
-    a.A.reloadAppFrames(t);
+function h(t, e) {
+    r.A.reloadAppFrames(t, e);
 }
-function l(t) {
+function f(t) {
     let e = c.Ay.getProject(t)?.preview_application_id;
     if (null != e) for (let t of (0, d.Mm)(e)) (0, p.r)(t.id);
 }
-function R(t) {
-    r.A.isPaused(t) && n.h.dispatch({ type: "CONJURE_PREVIEW_PAUSED_SET", projectId: t, paused: !1 });
+function l(t) {
+    a.A.isPaused(t) && n.h.dispatch({ type: "CONJURE_PREVIEW_PAUSED_SET", projectId: t, paused: !1 });
 }
 i.d(
     e,
@@ -25,7 +25,7 @@ i.d(
     {
         BD: function (t) {
             let e = c.Ay.getProject(t);
-            null != e && (h(e.application_id), (0, u._7)(e) && h(e.preview_application_id ?? null));
+            null != e && (h(e.application_id, { refresh: !0 }), (0, u._7)(e) && h(e.preview_application_id ?? null));
         },
         CN: async function (t) {
             let { body: e } = await E.Bo.post({ url: s.Rsh.CONJURE_PROJECT_PREVIEW_DM(t), rejectWithError: !0 }),
@@ -43,13 +43,13 @@ i.d(
         },
         R2: h,
         T5: function (t) {
-            (0, o.Td)(t) && R(t);
+            (0, o.Td)(t) && l(t);
         },
-        _j: R,
+        _j: l,
         di: function (t, e) {
-            (n.h.dispatch({ type: "CONJURE_PREVIEW_PAUSED_SET", projectId: t, paused: !0 }), (0, p.r)(e), l(t));
+            (n.h.dispatch({ type: "CONJURE_PREVIEW_PAUSED_SET", projectId: t, paused: !0 }), (0, p.r)(e), f(t));
         },
-        rO: l,
+        rO: f,
         vX: function (t, e) {
             n.h.dispatch({ type: "CONJURE_GAME_CAPTURE_SELECT", projectId: t, captureId: e });
         },

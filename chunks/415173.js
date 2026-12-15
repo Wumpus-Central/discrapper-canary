@@ -3211,7 +3211,7 @@ function iM(e) {
             "aria-disabled": s,
             className: b()(iR.x6, iO.x),
             onClick: () => {
-                s || ib.A.refreshProxyTicket(i);
+                s || ib.A.refreshProxyTicket(i, { refresh: !0 });
             },
             children: [
                 (0, l.jsx)(ij.RefreshIcon, { size: "xxs", color: nx.A.colors.INTERACTIVE_TEXT_ACTIVE }),

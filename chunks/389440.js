@@ -840,7 +840,7 @@ function nD(e) {
     let { applicationId: n, frameId: t } = e,
         i = np(t, !0),
         r = (0, p.Rv)(),
-        a = s.useCallback(() => (0, nj.R2)(n), [n]);
+        a = s.useCallback(() => (0, nj.R2)(n, { refresh: !0 }), [n]);
     return null == i || r
         ? null
         : (0, nl.createPortal)(
@@ -1107,7 +1107,7 @@ function tI(e) {
         x = null != f.edit,
         { canPopout: I, isPoppedOut: E, popOut: C, popIn: j } = (0, tA.A)(m),
         y = s.useCallback(() => {
-            null == m || g || tu.A.refreshProxyTicket(m.id);
+            null == m || g || tu.A.refreshProxyTicket(m.id, { refresh: !0 });
         }, [m, g]),
         b = z.intl.string(z.t["UKOtz+"]),
         _ = (0, tx.x1)(m);

@@ -42,6 +42,10 @@ function u(e, t) {
                     }
                 })(e.surface),
             };
-        return (null != s && (u.discord_trace_grant = s), u);
+        return (
+            null != s && (u.discord_trace_grant = s),
+            e.data.proxyTicketForRefresh && (u.discord_frame_refresh = "true"),
+            u
+        );
     })(e, t, n, s);
 }

@@ -5,14 +5,14 @@ var l = n(620632),
     o = n(385113),
     a = n(91242),
     r = n(201718),
-    c = n(287809),
-    s = n(517244),
+    s = n(287809),
+    c = n(517244),
     p = n(513845),
     d = n(233470),
     E = n(260498),
     R = n(694233),
-    A = n(385081),
-    h = n(722701),
+    h = n(385081),
+    A = n(722701),
     w = n(652215);
 async function I(t, e) {
     let { guildId: n, alsoRemovePreviewBot: i, deleteChannels: _ } = e;
@@ -29,8 +29,8 @@ async function I(t, e) {
 async function f(t, e, n) {
     (i.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_APPLICATION_STALE", applicationId: t }),
         await Promise.all([(0, d.$N)(t), (0, u.un)(t, { force: !0 }).catch(() => {})]),
-        n && (e ? (0, s.k)(t) : (0, p.R2)(t)));
-    let l = c.default.getCurrentUser()?.id;
+        n && (e ? (0, c.k)(t) : (0, p.R2)(t, { refresh: !0 })));
+    let l = s.default.getCurrentUser()?.id;
     null != l &&
         null != o.A.getConfig(t) &&
         (async function (t) {
@@ -44,9 +44,9 @@ n.d(
     {},
     {
         Is: function (t, e, n) {
-            (0, A.Hy)(t, {
+            (0, h.Hy)(t, {
                 location: "publish",
-                code: A.xf.PUBLISH_FAILED,
+                code: h.xf.PUBLISH_FAILED,
                 message: `publish${n ? "-preview" : ""} failed`,
                 details: e,
                 isPreview: n,
@@ -61,7 +61,7 @@ n.d(
                 n = "guild" === t.install_scope ? { alsoRemovePreviewBot: !1 } : {},
                 l = await I(e, n).catch(() => null);
             if (l?.ok !== !0) return !1;
-            let u = h.A.getPublishStatus(e);
+            let u = A.A.getPublishStatus(e);
             null != u &&
                 i.h.dispatch({
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
@@ -80,7 +80,7 @@ n.d(
                                   missingViews: [],
                               },
                 });
-            let o = c.default.getCurrentUser()?.id;
+            let o = s.default.getCurrentUser()?.id;
             return (null != o && (0, _.eO)(o).catch(() => {}), !0);
         },
         tZ: async function (t, e) {
