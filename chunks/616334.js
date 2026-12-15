@@ -19,7 +19,7 @@ n.d(
                     let { default: s } = await Promise.all([
                         n.e(790853),
                         n.e(931510),
-                        n.e(534573),
+                        n.e(918550),
                         n.e(646103),
                         n.e(647381),
                         n.e(311037),

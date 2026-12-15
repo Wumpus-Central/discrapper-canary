@@ -514,4 +514,19 @@
     justify-content: flex-end
 }
 
-/*# sourceMappingURL=577137c9b4e93227.css.map*/
+.bullets_QfbIsb {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    list-style: disc outside;
+    margin: 0;
+    padding-inline-start: var(--space-16)
+}
+
+.bulletItem_QfbIsb {
+    color: var(--text-muted);
+    display: list-item;
+    list-style-type: disc
+}
+
+/*# sourceMappingURL=4e7c5e33d106a149.css.map*/
