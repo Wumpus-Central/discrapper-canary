@@ -6,17 +6,17 @@ var i = t(477900),
     r = t.n(o),
     s = t(156150),
     d = t(939249),
-    c = t(834730),
-    u = t(781507);
+    u = t(834730),
+    c = t(781507);
 t(500522);
 var x = t(668327);
-let h = { duration: 250 },
-    v = function (e) {
+let v = { duration: 250 },
+    h = function (e) {
         let {
                 currentPx: n,
                 trackBackground: t,
                 indicator: o,
-                isAnimated: v,
+                isAnimated: h,
                 isCompleted: m,
                 icon: p,
                 expansionSpring: f,
@@ -24,15 +24,15 @@ let h = { duration: 250 },
                 onMouseEnter: P,
                 onMouseLeave: j,
             } = e,
-            { label: C, targetSec: k, leftPx: E, rightPx: N, index: b } = o,
+            { label: C, targetSec: k, leftPx: b, rightPx: E, index: N } = o,
             [_, S] = l.useState(!1),
-            w = E - 4,
-            y = n >= w ? Math.min(1, (n - w) / (N - w)) : 0,
-            M = 0 === b && !m,
+            w = b - 4,
+            y = n >= w ? Math.min(1, (n - w) / (E - w)) : 0,
+            M = 0 === N && !m,
             B = !M,
             { fill: K } = (0, a.z)({
                 fill: 100 * y,
-                config: h,
+                config: v,
                 onRest: () => {
                     y <= 0 && S(!1);
                 },
@@ -44,16 +44,17 @@ let h = { duration: 250 },
             return e.stopPropagation();
         }
         let I =
-            null != g
-                ? (e) => {
-                      (e.stopPropagation(), g());
-                  }
-                : void 0;
+                null != g
+                    ? (e) => {
+                          (e.stopPropagation(), g());
+                      }
+                    : void 0,
+            R = null != C ? `${(0, c.rB)(k)} - ${C}` : (0, c.rB)(k);
         return (0, i.jsxs)(s.animated.div, {
             className: r()(x.ck, { [x.a]: M, [x.C9]: B }),
             style: {
-                left: v ? f.to((e) => E - e) : E,
-                "--custom-indicator-size": v ? f.to((e) => `${26 + 2 * e}px`) : "26px",
+                left: h ? f.to((e) => b - e) : b,
+                "--custom-indicator-size": h ? f.to((e) => `${26 + 2 * e}px`) : "26px",
                 "--custom-indicator-fill": K.to((e) => e),
                 backgroundColor: t,
             },
@@ -73,6 +74,7 @@ let h = { duration: 250 },
                 (0, i.jsx)(d.D, {
                     className: x.E6,
                     "data-testid": "ad-video-reward-indicator",
+                    "aria-label": null != I ? R : void 0,
                     onClick: I,
                     onPointerDown: A,
                     onMouseEnter: P,
@@ -82,18 +84,18 @@ let h = { duration: 250 },
                 (0, i.jsxs)("div", {
                     className: x.Ru,
                     role: "tooltip",
-                    "aria-label": null != C ? `${(0, u.rB)(k)} - ${C}` : (0, u.rB)(k),
+                    "aria-label": R,
                     children: [
-                        (0, i.jsx)(c.E, {
+                        (0, i.jsx)(u.E, {
                             variant: "body-xs/normal",
                             color: "text-overlay-light",
-                            children: (0, u.rB)(k),
+                            children: (0, c.rB)(k),
                         }),
                         null != C &&
                             (0, i.jsxs)(i.Fragment, {
                                 children: [
                                     (0, i.jsx)("span", { className: x.AE, "aria-hidden": "true" }),
-                                    (0, i.jsx)(c.E, {
+                                    (0, i.jsx)(u.E, {
                                         variant: "body-xs/normal",
                                         color: "text-overlay-light",
                                         children: C,
@@ -108,31 +110,31 @@ let h = { duration: 250 },
     m = { tension: 500, friction: 30, clamp: !0 };
 function p(e) {
     let { targetSec: n, label: t, isCompleted: o, icon: r, clickable: s = !1 } = e,
-        [d, c] = l.useState(null),
-        u = l.useRef(null),
-        [{ expansion: x }, h] = (0, a.z)(() => ({
+        [d, u] = l.useState(null),
+        c = l.useRef(null),
+        [{ expansion: x }, v] = (0, a.z)(() => ({
             expansion: 0,
             config: m,
             onRest: () => {
-                null == u.current && c(null);
+                null == c.current && u(null);
             },
         })),
         p = l.useCallback(
             (e) => {
-                ((u.current = e), null != e ? (c(e), h({ expansion: 4 })) : h({ expansion: 0 }));
+                ((c.current = e), null != e ? (u(e), v({ expansion: 4 })) : v({ expansion: 0 }));
             },
-            [h],
+            [v],
         ),
         f = l.useMemo(() => [{ index: 0, timeSec: n, widthPx: 32, gapPx: 4, align: "end", clickable: s }], [n, s]),
         g = l.useCallback(
             (e, l, a, s) => {
-                let c = { leftPx: e.leftPx, rightPx: e.rightPx, targetSec: n, index: e.index, label: t };
+                let u = { leftPx: e.leftPx, rightPx: e.rightPx, targetSec: n, index: e.index, label: t };
                 return (0, i.jsx)(
-                    v,
+                    h,
                     {
                         currentPx: l,
                         trackBackground: s,
-                        indicator: c,
+                        indicator: u,
                         isAnimated: d === e.index,
                         isCompleted: o,
                         icon: r,
