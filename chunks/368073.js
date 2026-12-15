@@ -1,3 +1,3 @@
-t.exports = JSON.parse(
-    '{"q1D42l":["L\xe5st"],"Qaxl2i":["Hudtone"],"LzorWu":["Alfabetisk"],"rt73eS":["Ofte brukt"],"L7XfA6":["Nyeste"],"+ARzoH":["Nylig brukt"],"prSmEH":["Ingen resultater"],"BYt55g":["Lyder"]}',
+e.exports = JSON.parse(
+    '{"q1D42l":["L\xe5st"],"zkXn2B":["Velg standard sortering for \xe5 endre rekkef\xf8lgen p\xe5 favoritter"],"jRSNUe":["Rekkef\xf8lgen p\xe5 emojier kan bare endres i Favoritter"],"4w8hVb":["Bruk standard"],"Qaxl2i":["Hudtone"],"LzorWu":["Alfabetisk"],"rt73eS":["Ofte brukt"],"L7XfA6":["Nyeste"],"+ARzoH":["Nylig brukt"],"PwbnCt":["Ingen plasser igjen"],"T/w5HF":["Resultater for emojier"],"flJBig":["Emojier du kan f\xe5 med Nitro"],"uSmpaV":["GIF-resultater"],"prSmEH":["Ingen resultater"],"5x+7Jv":["Finn en perfekt reaksjon"],"bGjkAy":["S\xf8keresultater"],"ewW6pM":["Klistremerker du kan f\xe5 med Nitro"],"u3qPjv":["Resultater for klistremerker"],"BYt55g":["Lyder"],"eMPWlT":["Skroll til klistremerkepakker"]}',
 );
