@@ -154,7 +154,11 @@ let $ = function (t) {
             ((0, f.Oo)(G.V), x(u.Wm.USER_SAFETY_TOOLS_BLOCK_CONFIRM));
         }, [x]),
         O = l.useCallback(() => {
-            (P.A.unblockUser(e, { location: G.Ht }, i), x(u.Wm.USER_SAFETY_TOOLS_UNBLOCK));
+            (P.A.unblockUser(e, { location: G.Ht }, i, {
+                onSuccess: () => w.A.showUnblockSuccessToast(e, i),
+                onError: () => w.A.showFailedToast(),
+            }),
+                x(u.Wm.USER_SAFETY_TOOLS_UNBLOCK));
         }, [e, i, x]),
         g = l.useCallback(() => {
             ((0, f.Oo)(G.V), x(u.Wm.USER_SAFETY_TOOLS_BLOCK_AND_REPORT_CONFIRM));
@@ -181,7 +185,7 @@ let $ = function (t) {
                     variant: "primary",
                     onPress: () => {
                         A
-                            ? (O(), w.A.showUnblockSuccessToast(e, i))
+                            ? O()
                             : (0, f.mM)(async () => {
                                   let { default: t } = await n.e(784938).then(n.bind(n, 371185));
                                   return (n) => {

@@ -1,10 +1,9 @@
 var l = n(582128),
     r = n(855986),
-    i = n(287809),
-    a = n(596556),
-    s = n(233470),
-    u = n(260498),
-    o = n(661106);
+    i = n(2177),
+    a = n(233470),
+    s = n(260498),
+    u = n(661106);
 n.d(
     t,
     {},
@@ -13,20 +12,20 @@ n.d(
             let {
                     project: t,
                     unavailable: n,
-                    creating: c,
+                    creating: o,
                 } = (0, r.cf)(
-                    [u.Ay],
-                    () => ({ project: u.Ay.getProject(e), unavailable: (0, s.su)(e), creating: (0, o.Du)(e) }),
+                    [s.Ay],
+                    () => ({ project: s.Ay.getProject(e), unavailable: (0, a.su)(e), creating: (0, u.Du)(e) }),
                     [e],
                 ),
-                d = null == t && !c;
+                c = null == t && !o;
             l.useEffect(() => {
-                d && (0, s.tF)([e]);
-            }, [d, e]);
-            let f = (0, r.bG)([a.Ay, i.default], () => a.Ay.isAccessRefused(e, i.default.getCurrentUser()?.id), [e]),
-                [m, h] = l.useState(!1),
-                g = f || (m && null == t);
-            return (g !== m && h(g), { project: t, settled: null != t || n, accessRefused: g });
+                c && (0, a.tF)([e]);
+            }, [c, e]);
+            let d = (0, i.A)(e),
+                [f, m] = l.useState(!1),
+                h = d || (f && null == t);
+            return (h !== f && m(h), { project: t, settled: null != t || n, accessRefused: h });
         },
     },
 );

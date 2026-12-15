@@ -1,12 +1,12 @@
-var l = n(477900);
+var o = n(477900);
 n(582128);
-var o = n(855986),
-    a = n(477782),
-    i = n(192308),
-    d = n(49229),
-    r = n(440121),
-    s = n(994500),
-    c = n(287809),
+var l = n(855986),
+    s = n(477782),
+    a = n(192308),
+    r = n(49229),
+    i = n(440121),
+    c = n(994500),
+    d = n(287809),
     u = n(652215),
     b = n(146587);
 n.d(
@@ -16,31 +16,33 @@ n.d(
         A: function (e) {
             let {
                     user: t,
-                    guildId: k,
-                    channelId: h,
+                    guildId: h,
+                    channelId: k,
                     onBlock: p,
-                    onIgnore: f,
-                    onUnblock: g,
-                    location: A = "ContextMenu",
-                    appContext: v = u.BRT.APP,
+                    onIgnore: A,
+                    onUnblock: f,
+                    location: g = "ContextMenu",
+                    appContext: w = u.BRT.APP,
                 } = e,
-                { id: w } = t,
-                x = (0, o.bG)([c.default], () => c.default.getCurrentUser()?.id === w, [w]),
-                C = (0, o.bG)([s.A], () => s.A.isBlocked(w), [w]);
+                { id: v } = t,
+                x = (0, l.bG)([d.default], () => d.default.getCurrentUser()?.id === v, [v]),
+                C = (0, l.bG)([c.A], () => c.A.isBlocked(v), [v]);
             return x
                 ? null
-                : (0, l.jsx)(a.Dr, {
+                : (0, o.jsx)(s.Dr, {
                       id: "block",
                       color: (C ? "default" : "danger") ?? "default",
                       label: C ? b.intl.string(b.t.XyHpKH) : b.intl.string(b.t.l4Emac),
                       action: C
                           ? () => {
-                                (g?.(),
-                                    d.A.unblockUser(w, { location: A }, h ?? void 0),
-                                    r.A.showUnblockSuccessToast(w, h ?? void 0));
+                                (f?.(),
+                                    r.A.unblockUser(v, { location: g }, k ?? void 0, {
+                                        onSuccess: () => i.A.showUnblockSuccessToast(v, k ?? void 0),
+                                        onError: () => i.A.showFailedToast(),
+                                    }));
                             }
                           : () => {
-                                (0, i.mM)(
+                                (0, a.mM)(
                                     async () => {
                                         let { default: e } = await Promise.all([
                                             n.e(337375),
@@ -54,17 +56,17 @@ n.d(
                                             n.e(826696),
                                         ]).then(n.bind(n, 796788));
                                         return (n) =>
-                                            (0, l.jsx)(e, {
+                                            (0, o.jsx)(e, {
                                                 ...n,
                                                 user: t,
-                                                guildId: k,
-                                                channelId: h,
+                                                guildId: h,
+                                                channelId: k,
                                                 onBlock: p,
-                                                onIgnore: f,
-                                                location: A,
+                                                onIgnore: A,
+                                                location: g,
                                             });
                                     },
-                                    { contextKey: (0, i.TI)(v) },
+                                    { contextKey: (0, a.TI)(w) },
                                 );
                             },
                   });

@@ -31,25 +31,25 @@ var h = e(43990),
     T = e(427262),
     g = e(534514),
     _ = e(834730),
-    O = e(512967);
-function S(t) {
+    S = e(512967);
+function O(t) {
     let { heroImage: n, children: e, header: i, description: a } = t;
     return (0, s.jsxs)(s.Fragment, {
         children: [
-            void 0 !== n && (0, s.jsx)("div", { className: O.c8, children: n }),
+            void 0 !== n && (0, s.jsx)("div", { className: S.c8, children: n }),
             (0, s.jsxs)(r.$m, {
                 "data-migration-pending": !0,
-                className: O.rf,
+                className: S.rf,
                 children: [
                     (0, s.jsxs)("div", {
-                        className: O.FS,
+                        className: S.FS,
                         children: [
                             (0, s.jsx)(g.D, { variant: "heading-xl/semibold", color: "text-strong", children: i }),
                             null != a &&
                                 (0, s.jsx)(_.E, {
                                     variant: "body-md/medium",
                                     color: "text-default",
-                                    className: O.h_,
+                                    className: S.h_,
                                     children: a,
                                 }),
                         ],
@@ -72,12 +72,12 @@ function v(t) {
             let t = E.default.getUser(n);
             return T.Ay.getName(t);
         });
-    return (0, s.jsx)(S, {
+    return (0, s.jsx)(O, {
         header: R.intl.string(R.t.sSMgC6),
         description: R.intl.formatToPlainString(R.t.q2QrTY, { username: a }),
         heroImage: (0, s.jsx)(A, { alt: R.intl.string(R.t["3QhxXJ"]) }),
         children: (0, s.jsxs)("div", {
-            className: O.UD,
+            className: S.UD,
             children: [
                 (0, s.jsx)(h.$, {
                     text: R.intl.string(R.t["+o4Q7e"]),
@@ -121,11 +121,11 @@ var f = e(889229),
 function p(t) {
     let {} = t,
         n = (0, C.RU)();
-    return (0, s.jsx)(S, {
+    return (0, s.jsx)(O, {
         heroImage: (0, s.jsx)(N, { alt: R.intl.string(R.t["2mJo21"]) }),
         header: R.intl.string(R.t.eAbVfS),
         children: (0, s.jsx)("div", {
-            className: O.lG,
+            className: S.lG,
             children: (0, s.jsx)(f.A, { tips: n, headerText: R.intl.string(R.t["0QSL1C"]) }),
         }),
     });
@@ -159,11 +159,11 @@ function F(t) {
                     return R.intl.string(R.t["65XQar"]);
             }
         }, [_]);
-    return (0, s.jsx)(S, {
+    return (0, s.jsx)(O, {
         header: R.intl.string(R.t["mWO+ys"]),
         description: R.intl.string(R.t.S0XtKF),
         children: (0, s.jsxs)("div", {
-            className: O.UD,
+            className: S.UD,
             children: [
                 (0, s.jsx)(h.$, {
                     text: o ? R.intl.string(R.t.XyHpKH) : R.intl.string(R.t.l4Emac),
@@ -172,10 +172,13 @@ function F(t) {
                     icon: y.CircleXIcon,
                     onClick: () => {
                         o
-                            ? (m(!1),
-                              L.A.unblockUser(n, { location: C.Ht }, e),
-                              l(d.Wm.USER_TAKEOVER_MODAL_UNBLOCK),
-                              b.A.showUnblockSuccessToast(n, e))
+                            ? (L.A.unblockUser(n, { location: C.Ht }, e, {
+                                  onSuccess: () => {
+                                      (m(!1), b.A.showUnblockSuccessToast(n, e));
+                                  },
+                                  onError: () => b.A.showFailedToast(),
+                              }),
+                              l(d.Wm.USER_TAKEOVER_MODAL_UNBLOCK))
                             : (m(!0),
                               l(d.Wm.USER_TAKEOVER_MODAL_BLOCK),
                               L.A.blockUser(n, { location: C.Ht }, e).then(() => {
