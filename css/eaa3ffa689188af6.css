@@ -53,17 +53,10 @@
 }
 
 .ends_tfXQFl {
-    align-items: flex-start;
     display: flex;
     gap: var(--space-8);
     justify-content: space-between;
     width: 100%
-}
-
-.lockedEnd_tfXQFl {
-    align-items: flex-end;
-    display: flex;
-    flex-direction: column
 }
 
 .field_OD20Vb {
@@ -208,10 +201,6 @@
     border-radius: 50%;
     height: 4px;
     width: 4px
-}
-
-.stopLocked_2kXYLF .dot_2kXYLF {
-    background: var(--background-mod-normal)
 }
 
 .fields_jSi0CW {
@@ -380,4 +369,4 @@
     width: var(--space-24)
 }
 
-/*# sourceMappingURL=d0a79668c60165ba.css.map*/
+/*# sourceMappingURL=eaa3ffa689188af6.css.map*/
