@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 695492, Version Hash: 42a3d70217d567353fbe8dd3780b81f6b275de41`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 695495, Version Hash: 29b6c816297179220e6ad758d92c07a286534be2`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "695492";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "695495";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3321,7 +3321,7 @@ let ry = (0, rn.Fe)({
                 n.e(459506),
                 n.e(907758),
                 n.e(875363),
-                n.e(493854),
+                n.e(95035),
                 n.e(370036),
                 n.e(836123),
                 n.e(815341),
@@ -3997,7 +3997,7 @@ let ry = (0, rn.Fe)({
                 n.e(459506),
                 n.e(907758),
                 n.e(875363),
-                n.e(493854),
+                n.e(95035),
                 n.e(370036),
                 n.e(815341),
                 n.e(164623),
@@ -17850,7 +17850,7 @@ let py = "isHideDevBanner",
                     className: t_()(pR.Wz, pR.mr),
                     children: [
                         (0, D.jsx)(pO, { className: pR.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "695492" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "695495" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -22442,7 +22442,7 @@ let Sv = (0, t$.Fe)({
                 n.e(459506),
                 n.e(907758),
                 n.e(875363),
-                n.e(493854),
+                n.e(95035),
                 n.e(370036),
                 n.e(815341),
                 n.e(164623),

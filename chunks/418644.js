@@ -13,10 +13,9 @@ function o(e, t) {
             for (let n of e.slice(0, 100)) {
                 if (!f(n)) continue;
                 let { name: e, duration: i, description: r } = n;
-                "string" == typeof e &&
-                    "number" == typeof i &&
-                    "string" == typeof r &&
-                    t.push({ name: h(e), duration: I(i), description: h(r) });
+                if ("string" != typeof e || "number" != typeof i || "string" != typeof r) continue;
+                let a = e.endsWith(".start") ? 240 : 120;
+                t.push({ name: h(e), duration: I(i), description: h(r, a) });
             }
             return t;
         })(e.serverTiming);
@@ -68,7 +67,8 @@ function f(e) {
     return "object" == typeof e && null != e;
 }
 function h(e) {
-    return e.slice(0, 120);
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 120;
+    return e.slice(0, t);
 }
 function I(e) {
     return Math.round(10 * e) / 10;

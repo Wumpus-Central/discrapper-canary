@@ -35,7 +35,7 @@ function c(e) {
             .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
             .replace(/_/g, " ")
             .toLowerCase(),
-        s = e.attrs?.cmd ?? e.attrs?.model ?? e.attrs?.label;
+        s = e.attrs?.cmd ?? e.attrs?.model ?? e.attrs?.label ?? e.attrs?.summary;
     return { service: n, operation: "string" == typeof s && "" !== s ? `${r} \xb7 ${s}` : r };
 }
 function p(e, t) {
