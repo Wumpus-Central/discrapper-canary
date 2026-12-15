@@ -4,8 +4,8 @@ var i = n(477900),
     a = n(264701),
     r = n(834730),
     o = n(870600),
-    d = n(983391),
-    u = n(623888),
+    u = n(983391),
+    d = n(623888),
     c = n(146587),
     m = n(295254);
 let p = {
@@ -23,14 +23,14 @@ n.d(
                 className: s()(m.row, m[l]),
                 children: [
                     (0, o.zM)(t.emojis)
-                        ? (0, i.jsx)(u.A, { config: t, className: m.glyph })
+                        ? (0, i.jsx)(d.A, { config: t, className: m.glyph })
                         : (0, i.jsx)(a.C, { dotRadius: 3.5, themed: !0, location: "CustomTypingIndicatorRow" }),
                     (0, i.jsx)(r.E, {
                         variant: g,
                         color: h,
                         lineClamp: 1,
                         className: m.text,
-                        children: c.intl.format((0, d.wS)(t.typingSuggestion), { name: n }),
+                        children: c.intl.format((0, u.wS)(t.typingSuggestion), { name: n }),
                     }),
                 ],
             });

@@ -4,28 +4,28 @@ var i = n(477900),
     a = n(506774),
     r = n(834730),
     o = n(434831),
-    d = n(47167),
-    u = n(976860),
+    u = n(47167),
+    d = n(976860),
     c = n(734057),
     m = n(652215),
     p = n(657371),
     g = n(146587),
     h = n(720722);
-let A = "legacyGameInviteChannelChatBannerDismissed",
-    f = new Set([
+let f = "legacyGameInviteChannelChatBannerDismissed",
+    I = new Set([
         "1433122113031639161",
         "1433122091707924543",
         "1433122057616490537",
         "1433122142479847514",
         "1433122166102163598",
     ]),
-    I = "1526555294518349946",
-    y = (0, l.v)(() => ({
-        dismissedChannelIds: a.w.get(A) ?? [],
+    A = "1526555294518349946",
+    E = (0, l.v)(() => ({
+        dismissedChannelIds: a.w.get(f) ?? [],
         dismissChannel: (e) => {
-            y.setState((t) => {
+            E.setState((t) => {
                 let n = [...t.dismissedChannelIds, e];
-                return (a.w.set(A, n), { dismissedChannelIds: n });
+                return (a.w.set(f, n), { dismissedChannelIds: n });
             });
         },
     }));
@@ -34,10 +34,10 @@ n.d(
     {},
     {
         A: function () {
-            let e = (0, s.bG)([c.A], () => c.A.getChannel(I)),
-                t = (0, d.Ay)(e);
+            let e = (0, s.bG)([c.A], () => c.A.getChannel(A)),
+                t = (0, u.Ay)(e);
             function n() {
-                y.getState().dismissChannel(I);
+                E.getState().dismissChannel(A);
             }
             return null == e || null == t
                 ? null
@@ -50,16 +50,16 @@ n.d(
                               (0, i.jsx)(o.ExperimentalLfgIcon, { size: "xs", color: "currentColor" }),
                           channelName: t,
                           onChannelClick: () => {
-                              ((0, u.pX)(m.BVt.CHANNEL(e.guild_id, e.id)), n());
+                              ((0, d.pX)(m.BVt.CHANNEL(e.guild_id, e.id)), n());
                           },
                           onDismissClick: () => n(),
                       }),
                   });
         },
         L: function (e) {
-            let { dismissedChannelIds: t } = y(),
-                n = t?.includes(I);
-            return null != (0, s.bG)([c.A], () => c.A.getChannel(I)) && f.has(e) && !n;
+            let { dismissedChannelIds: t } = E(),
+                n = t?.includes(A);
+            return null != (0, s.bG)([c.A], () => c.A.getChannel(A)) && I.has(e) && !n;
         },
     },
 );

@@ -1,43 +1,43 @@
-var l = n(477900);
-n(582128);
-var i = n(191023),
-    o = n(140735),
-    r = n(963027),
-    a = n(47167),
-    u = n(713654),
-    s = n(403362),
-    c = n(739455),
-    d = n(2242),
-    C = n(146587),
-    h = n(669748);
-function p(e) {
+var l = a(477900);
+a(582128);
+var n = a(191023),
+    r = a(140735),
+    i = a(963027),
+    s = a(47167),
+    o = a(713654),
+    u = a(403362),
+    c = a(739455),
+    h = a(2242),
+    d = a(146587),
+    p = a(669748);
+function m(e) {
     let { channelId: t } = e,
-        n = (0, c.fE)(t),
-        s = (0, a.Ay)(n);
-    if (null == n) return `[${C.intl.string(C.t.bz1PZX)}]`;
-    let d = n.isMediaChannel() ? i.ImageIcon : (0, u._U)(n.type);
+        a = (0, c.fE)(t),
+        u = (0, s.Ay)(a);
+    if (null == a) return `[${d.intl.string(d.t.bz1PZX)}]`;
+    let h = a.isMediaChannel() ? n.ImageIcon : (0, o._U)(a.type);
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            (0, l.jsx)(o.A, { children: (0, r.Ay)({ channel: n }) }),
+            (0, l.jsx)(r.A, { children: (0, i.Ay)({ channel: a }) }),
             (0, l.jsxs)("div", {
                 "aria-hidden": !0,
-                children: [null != d && (0, l.jsx)(d, { className: h.K, "aria-hidden": !0 }), s],
+                children: [null != h && (0, l.jsx)(h, { className: p.K, "aria-hidden": !0 }), u],
             }),
         ],
     });
 }
-n.d(
+a.d(
     t,
     {},
     {
         A: function (e) {
             switch (e.ref_type) {
-                case d.bN.CHANNEL:
-                    return (0, l.jsx)(p, { channelId: e.ref_id });
-                case d.bN.INTANGIBLE:
+                case h.bN.CHANNEL:
+                    return (0, l.jsx)(m, { channelId: e.ref_id });
+                case h.bN.INTANGIBLE:
                     return e.name;
                 default:
-                    (0, s.xb)(e);
+                    (0, u.xb)(e);
             }
         },
     },

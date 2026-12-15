@@ -1,20 +1,20 @@
-var l = n(435558),
-    i = n(288106);
-n.d(
+var l = a(435558),
+    n = a(288106);
+a.d(
     t,
     {},
     {
-        x: function (e, t, n) {
+        x: function (e, t, a) {
             if (null != e)
                 switch (t) {
-                    case i.GM.IN_PROGRESS: {
+                    case n.GM.IN_PROGRESS: {
                         let t = e.inProgress?.progressSteps;
                         if (null == t || 0 === t.length) return;
-                        return t[(0, l.clamp)(n, 0, t.length - 1)];
+                        return t[(0, l.clamp)(a, 0, t.length - 1)];
                     }
-                    case i.GM.EARNED:
+                    case n.GM.EARNED:
                         return e.earned;
-                    case i.GM.CONSUMED:
+                    case n.GM.CONSUMED:
                         return e.consumed;
                     default:
                         return;

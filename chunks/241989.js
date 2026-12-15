@@ -24,26 +24,26 @@ var n = l(477900),
     A = l(371794),
     C = l(427262),
     _ = l(652215),
-    D = l(682901),
-    P = l(60498),
+    P = l(682901),
+    D = l(60498),
     S = l(146587),
     R = l(242695);
 function L(e) {
     let { target: t } = e;
     switch (t?.type) {
         case "gift":
-            return S.intl.format(P.default["2PiTTi"], {
+            return S.intl.format(D.default["2PiTTi"], {
                 username: C.Ay.getUserTag(t.user),
                 nickname: C.Ay.getName(t.user),
                 avatar: (0, n.jsx)(j.A, { user: t.user, size: x._3.SIZE_16, className: R.RG }),
             });
         case "guildSubscription":
-            return S.intl.format(P.default.mXvZt2, {
+            return S.intl.format(D.default.mXvZt2, {
                 guildName: t.guild.name,
                 icon: (0, n.jsx)(g.Ay, { guild: t.guild, size: g.Ay.Sizes.SMOL, className: R.RG }),
             });
         case "boost":
-            return S.intl.format(P.default["8imbq5"], {
+            return S.intl.format(D.default["8imbq5"], {
                 guildName: t.guild.name,
                 guildIcon: () =>
                     (0, n.jsx)(g.Ay, { guild: t.guild, size: g.Ay.Sizes.SMOL, className: R.RG, active: !0 }),
@@ -108,9 +108,9 @@ l.d(
         JW: G,
         WH: function (e) {
             let { sku: t, premiumType: l, product: a, storeListing: r } = e;
-            return l === D.PremiumTypes.TIER_0
+            return l === P.PremiumTypes.TIER_0
                 ? (0, n.jsx)(O, {})
-                : l === D.PremiumTypes.TIER_2
+                : l === P.PremiumTypes.TIER_2
                   ? (0, n.jsx)(G, {})
                   : a?.type === s.R.BUNDLE
                     ? (0, n.jsx)(b.a, { product: a, staticPreviewClassName: R.C0 })

@@ -1,13 +1,13 @@
-var a = n(945810),
-    r = n(813645),
-    i = n(735729);
-let l = (0, a.mj)({
+var i = n(945810),
+    a = n(813645),
+    r = n(735729);
+let s = (0, i.mj)({
         name: "2025-04-native-markdown",
         kind: "user",
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }),
-    s = (0, a.mj)({
+    l = (0, i.mj)({
         name: "2026-10-native-markdown-setting",
         kind: "user",
         defaultConfig: { enabled: !1 },
@@ -20,16 +20,16 @@ n.d(
     {
         I2: function (e) {
             let { location: t } = e,
-                n = s.useConfig({ location: t }).enabled,
-                a = (0, i.A)(o),
-                r = l.useConfig({ location: t }).enabled;
-            return { enabled: n ? a : r };
+                n = l.useConfig({ location: t }).enabled,
+                i = (0, r.A)(o),
+                a = s.useConfig({ location: t }).enabled;
+            return { enabled: n ? i : a };
         },
         XQ: o,
-        wG: s,
+        wG: l,
         wr: function (e, t) {
             let { location: n } = e;
-            return s.getConfig({ location: n }, t).enabled ? r.A.get(o) : l.getConfig({ location: n }, t).enabled;
+            return l.getConfig({ location: n }, t).enabled ? a.A.get(o) : s.getConfig({ location: n }, t).enabled;
         },
     },
 );

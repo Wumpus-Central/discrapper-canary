@@ -1,5 +1,5 @@
-var a = n(752517);
-class r extends Error {
+var i = n(752517);
+class a extends Error {
     cause;
     retryable;
     constructor(e, t = !0) {
@@ -17,13 +17,13 @@ n.d(
     {},
     {
         P: async function () {
-            if ("u" < typeof WebAssembly) throw new r(Error("WebAssembly is unavailable"), !1);
+            if ("u" < typeof WebAssembly) throw new a(Error("WebAssembly is unavailable"), !1);
             try {
-                await (0, a.Ts)();
+                await (0, i.Ts)();
             } catch (e) {
-                throw new r(e);
+                throw new a(e);
             }
         },
-        X: r,
+        X: a,
     },
 );

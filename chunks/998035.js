@@ -48,8 +48,8 @@ var r = n(477900),
     Q = n(450047),
     V = n(61750),
     X = n(192308),
-    $ = n(780964),
-    J = n(766075),
+    J = n(780964),
+    $ = n(766075),
     ee = n(403362),
     et = n(758836),
     en = n(146587),
@@ -179,7 +179,7 @@ function ei(e) {
                         message: en.intl.format(er.default.ZvgWUV, {
                             giftCount: i,
                             onInventoryClick: function () {
-                                (f(), (0, _.bz)(), (0, J.openUserSettings)($.X.GIFT_PANEL, { analyticsLocations: R }));
+                                (f(), (0, _.bz)(), (0, $.openUserSettings)(J.X.GIFT_PANEL, { analyticsLocations: R }));
                             },
                         }),
                         role: "none",
@@ -303,8 +303,8 @@ function ec(e) {
             canShowGiftingBadgePostPurchase: V,
         } = (0, F.Pv)(),
         X = (0, R.Mq)(A) && q.length > 0,
-        $ = V && 0 === q.length;
-    function J() {
+        J = V && 0 === q.length;
+    function $() {
         return null != A ? A.skuId : null != g ? g.id : null;
     }
     function ee() {
@@ -368,7 +368,7 @@ function ec(e) {
               className: eo.EL,
               children: [
                   null != E
-                      ? (0, r.jsx)(P.A, { game: E, className: eo.__invalid_icon, size: P.M.LARGE, skuId: J() })
+                      ? (0, r.jsx)(P.A, { game: E, className: eo.__invalid_icon, size: P.M.LARGE, skuId: $() })
                       : null,
                   (0, r.jsx)(y.y, { type: y.t.PULSING_ELLIPSIS }),
               ],
@@ -395,7 +395,7 @@ function ec(e) {
                                       game: E,
                                       className: eo.__invalid_icon,
                                       size: P.M.LARGE,
-                                      skuId: J(),
+                                      skuId: $(),
                                   })
                                 : null,
                             (0, r.jsx)(C.D, {
@@ -433,7 +433,7 @@ function ec(e) {
                                               (0, r.jsx)(ep, {
                                                   giftCode: t,
                                                   onClose: () => {
-                                                      (T(), (0, _.bz)(), $ && Q());
+                                                      (T(), (0, _.bz)(), J && Q());
                                                   },
                                               }),
                                           (0, r.jsx)("div", { className: eo.yF }),
@@ -453,7 +453,7 @@ function ec(e) {
                             q.length > 0 && (0, r.jsx)(ed, { skuIds: q }),
                         ],
                     }),
-                    $ &&
+                    J &&
                         (0, r.jsx)(B.UX, {
                             children: (0, r.jsx)(c.j, {
                                 children: (0, r.jsx)("div", {

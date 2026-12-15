@@ -1,13 +1,13 @@
-n(321073);
-var l = n(582128),
-    u = n(512750),
-    r = n(855986),
-    i = n(71393),
-    o = n(645619),
-    s = n(864310),
-    A = n(568065),
-    _ = n(652215);
-let E = [
+l(321073);
+var n = l(582128),
+    u = l(512750),
+    r = l(855986),
+    i = l(71393),
+    A = l(645619),
+    o = l(864310),
+    s = l(568065),
+    E = l(652215);
+let _ = [
     { skuId: u.ec, threshold: 1 },
     { skuId: u.RV, threshold: 2 },
     { skuId: u.YG, threshold: 2 },
@@ -16,35 +16,35 @@ let E = [
     { skuId: u.jF, threshold: 1 },
     { skuId: u.OJ, threshold: 1 },
 ];
-n.d(
+l.d(
     t,
     {},
     {
         A: function (e) {
-            let t = (0, r.bG)([o.A], () => o.A.getStateForGuild(e)),
-                { available: n } = (0, s.A)(e),
+            let t = (0, r.bG)([A.A], () => A.A.getStateForGuild(e)),
+                { available: l } = (0, o.A)(e),
                 u = (0, r.bG)(
                     [i.A],
-                    () => i.A.getGuild(e)?.features.has(_.GuildFeatures.PREMIUM_TIER_3_OVERRIDE) === !0,
+                    () => i.A.getGuild(e)?.features.has(E.GuildFeatures.PREMIUM_TIER_3_OVERRIDE) === !0,
                 ),
-                [a] = l.useState(() => Math.random());
-            return l.useMemo(() => {
+                [a] = n.useState(() => Math.random());
+            return n.useMemo(() => {
                 if (null == t) return;
-                let { allPowerups: e, unlockedPowerups: l } = t,
+                let { allPowerups: e, unlockedPowerups: n } = t,
                     r = [];
-                for (let t of E) {
-                    let { skuId: i, threshold: o } = t,
-                        s = e[i];
-                    if (null == s || (u && A.o2.has(i)) || null != l[i] || !s.dependencies.every((e) => null != l[e]))
+                for (let t of _) {
+                    let { skuId: i, threshold: A } = t,
+                        o = e[i];
+                    if (null == o || (u && s.o2.has(i)) || null != n[i] || !o.dependencies.every((e) => null != n[e]))
                         continue;
-                    let _ = s.cost - n;
-                    _ > 0 && _ <= o && r.push(s);
+                    let E = o.cost - l;
+                    E > 0 && E <= A && r.push(o);
                 }
                 if (r.length > 0) {
                     let e = Math.floor(a * r.length);
                     return r[e];
                 }
-            }, [t, n, u, a]);
+            }, [t, l, u, a]);
         },
     },
 );

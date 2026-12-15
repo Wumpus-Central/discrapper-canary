@@ -85,7 +85,7 @@ l.d(
                     },
                     [y, g],
                 ),
-                D = (0, n.jsxs)(n.Fragment, {
+                P = (0, n.jsxs)(n.Fragment, {
                     children: [
                         (0, n.jsx)(m.l, {
                             label: j.intl.string(j.t["u+Cw58"]),
@@ -119,12 +119,12 @@ l.d(
                     ],
                 });
             return 0 !== l.length || I
-                ? D
+                ? P
                 : (0, n.jsx)(f.D, {
                       onClick: y,
                       "aria-label": j.intl.string(v.default.rNF29q),
                       className: b.OV,
-                      children: D,
+                      children: P,
                   });
         },
     },

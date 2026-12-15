@@ -1,3 +1,3 @@
 var l,
-    i = (((l = {})[(l.STORE_ASSET = 1)] = "STORE_ASSET"), (l[(l.EMOJI = 2)] = "EMOJI"), l);
-n.d(t, {}, { A: i });
+    n = (((l = {})[(l.STORE_ASSET = 1)] = "STORE_ASSET"), (l[(l.EMOJI = 2)] = "EMOJI"), l);
+a.d(t, {}, { A: n });

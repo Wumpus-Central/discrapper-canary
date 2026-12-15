@@ -1,11 +1,11 @@
-var a = n(855986),
-    r = n(813645);
+var i = n(855986),
+    a = n(813645);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            return (0, a.bG)([r.A], () => r.A.get(e), [e]);
+            return (0, i.bG)([a.A], () => a.A.get(e), [e]);
         },
     },
 );

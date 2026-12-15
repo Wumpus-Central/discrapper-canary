@@ -1,70 +1,70 @@
 var l,
-    n = t(477900),
-    r = t(582128),
-    s = t(503698),
-    i = t.n(s),
-    h = t(615300),
-    u = t(646514),
-    o = t(462887),
-    c = t(930861),
-    d = t(602853),
-    p = t(404374),
-    m = t(998304),
-    A = t(682901),
-    E = t(855310);
-let P = Object.freeze({
-    DURATION: { [A.PremiumTypes.TIER_0]: 1e3, [A.PremiumTypes.TIER_1]: 1e3, [A.PremiumTypes.TIER_2]: 1500 },
-    DELAY: { [A.PremiumTypes.TIER_0]: 400, [A.PremiumTypes.TIER_1]: 400, [A.PremiumTypes.TIER_2]: 2200 },
+    n = a(477900),
+    r = a(582128),
+    i = a(503698),
+    s = a.n(i),
+    o = a(615300),
+    u = a(646514),
+    c = a(462887),
+    h = a(930861),
+    d = a(602853),
+    p = a(404374),
+    m = a(998304),
+    C = a(682901),
+    A = a(855310);
+let E = Object.freeze({
+    DURATION: { [C.PremiumTypes.TIER_0]: 1e3, [C.PremiumTypes.TIER_1]: 1e3, [C.PremiumTypes.TIER_2]: 1500 },
+    DELAY: { [C.PremiumTypes.TIER_0]: 400, [C.PremiumTypes.TIER_1]: 400, [C.PremiumTypes.TIER_2]: 2200 },
     FLASH_TIME_PERCENT: 0.72,
     FLASH_DURATION_PERCENT: 0.08,
 });
-var C =
+var y =
     (((l = {}).PREMIUM_ACTIVATED = "PREMIUM_ACTIVATED"),
     (l.PREMIUM_UPDATED = "PREMIUM_UPDATED"),
     (l.PREMIUM_UPGRADED = "PREMIUM_UPGRADED"),
     (l.GUILD_BOOST_APPLIED = "GUILD_BOOST_APPLIED"),
     (l.PREMIUM_PAYMENT_STARTED = "PREMIUM_PAYMENT_STARTED"),
     l);
-class y extends r.PureComponent {
-    animation = new h.A.Value(0);
-    static Types = C;
+class f extends r.PureComponent {
+    animation = new o.A.Value(0);
+    static Types = y;
     componentDidMount() {
         this.animate();
     }
     animate() {
         let { premiumType: e } = this.props;
-        h.A.timing(this.animation, { toValue: 1, delay: P.DELAY[e], duration: P.DURATION[e] }).start();
+        o.A.timing(this.animation, { toValue: 1, delay: E.DELAY[e], duration: E.DURATION[e] }).start();
     }
     getContainerStyle() {
         let { flashColor: e } = this.props,
-            a = P.FLASH_TIME_PERCENT,
-            t = P.FLASH_DURATION_PERCENT,
+            t = E.FLASH_TIME_PERCENT,
+            a = E.FLASH_DURATION_PERCENT,
             l = (0, m.tp)(e, 0);
         return {
             backgroundColor: this.animation.interpolate({
-                inputRange: [0, a, a, a + t, 1],
+                inputRange: [0, t, t, t + a, 1],
                 outputRange: [l, l, e, e, l],
             }),
         };
     }
     getShineStyle() {
-        return h.A.accelerate({
+        return o.A.accelerate({
             transform: [
                 { translateX: this.animation.interpolate({ inputRange: [0, 1], outputRange: ["20%", "160%"] }) },
             ],
         });
     }
     getSvgBorderGradientId() {
-        let { premiumType: e, type: a } = this.props;
-        switch (a) {
+        let { premiumType: e, type: t } = this.props;
+        switch (t) {
             case "GUILD_BOOST_APPLIED":
                 return p.gi.PREMIUM_GUILD;
             case "PREMIUM_ACTIVATED":
             case "PREMIUM_PAYMENT_STARTED":
             case "PREMIUM_UPGRADED":
             case "PREMIUM_UPDATED":
-                if (e === A.PremiumTypes.TIER_0) return p.gi.PREMIUM_TIER_0;
-                if (e === A.PremiumTypes.TIER_1) return p.gi.PREMIUM_TIER_1;
+                if (e === C.PremiumTypes.TIER_0) return p.gi.PREMIUM_TIER_0;
+                if (e === C.PremiumTypes.TIER_1) return p.gi.PREMIUM_TIER_1;
                 return p.gi.PREMIUM_TIER_2;
             default:
                 throw Error("Unsupported ShineAnimation type specified");
@@ -75,7 +75,7 @@ class y extends r.PureComponent {
         switch (e) {
             case "GUILD_BOOST_APPLIED":
                 return (0, n.jsx)("svg", {
-                    className: E.bG,
+                    className: A.bG,
                     width: "304",
                     height: "48",
                     viewBox: "0 0 304 48",
@@ -92,7 +92,7 @@ class y extends r.PureComponent {
                 });
             case "PREMIUM_PAYMENT_STARTED":
                 return (0, n.jsx)("svg", {
-                    className: E.bG,
+                    className: A.bG,
                     width: "156",
                     height: "48",
                     viewBox: "0 0 156 48",
@@ -110,7 +110,7 @@ class y extends r.PureComponent {
             case "PREMIUM_ACTIVATED":
             case "PREMIUM_UPGRADED":
                 return (0, n.jsx)("svg", {
-                    className: E.bG,
+                    className: A.bG,
                     width: "298",
                     height: "48",
                     viewBox: "0 0 298 48",
@@ -127,7 +127,7 @@ class y extends r.PureComponent {
                 });
             case "PREMIUM_UPDATED":
                 return (0, n.jsx)("svg", {
-                    className: E.bG,
+                    className: A.bG,
                     width: "276",
                     height: "48",
                     viewBox: "0 0 276 48",
@@ -151,7 +151,7 @@ class y extends r.PureComponent {
         switch (e) {
             case "GUILD_BOOST_APPLIED":
                 return (0, n.jsx)("svg", {
-                    className: E.gd,
+                    className: A.gd,
                     width: "304",
                     height: "48",
                     viewBox: "0 0 304 48",
@@ -205,7 +205,7 @@ class y extends r.PureComponent {
                 });
             case "PREMIUM_PAYMENT_STARTED":
                 return (0, n.jsx)("svg", {
-                    className: E.gd,
+                    className: A.gd,
                     width: "156",
                     height: "48",
                     viewBox: "0 0 156 48",
@@ -232,7 +232,7 @@ class y extends r.PureComponent {
                 });
             case "PREMIUM_ACTIVATED":
                 return (0, n.jsx)("svg", {
-                    className: E.gd,
+                    className: A.gd,
                     width: "298",
                     height: "48",
                     viewBox: "0 0 298 48",
@@ -243,7 +243,7 @@ class y extends r.PureComponent {
                 });
             case "PREMIUM_UPGRADED":
                 return (0, n.jsx)("svg", {
-                    className: E.gd,
+                    className: A.gd,
                     width: "298",
                     height: "48",
                     viewBox: "0 0 298 48",
@@ -254,7 +254,7 @@ class y extends r.PureComponent {
                 });
             case "PREMIUM_UPDATED":
                 return (0, n.jsx)("svg", {
-                    className: E.gd,
+                    className: A.gd,
                     width: "276",
                     height: "48",
                     viewBox: "0 0 276 48",
@@ -270,16 +270,16 @@ class y extends r.PureComponent {
     render() {
         let { className: e } = this.props;
         return (0, n.jsxs)("div", {
-            className: i()(E.kL, e),
+            className: s()(A.kL, e),
             children: [
                 this.renderSvgBorder(),
-                (0, n.jsxs)(h.A.div, {
-                    className: E.Mp,
+                (0, n.jsxs)(o.A.div, {
+                    className: A.Mp,
                     style: this.getContainerStyle(),
                     children: [
-                        (0, n.jsx)(c.kF, {
+                        (0, n.jsx)(h.kF, {
                             "data-migration-pending": !0,
-                            className: E.q2,
+                            className: A.q2,
                             style: this.getShineStyle(),
                         }),
                         this.renderSvgCopy(),
@@ -289,11 +289,11 @@ class y extends r.PureComponent {
         });
     }
 }
-function M(e) {
-    let { theme: a, ...t } = e,
+function g(e) {
+    let { theme: t, ...a } = e,
         l = (0, d.r)(u.A.unsafe_rawColors.WHITE).hex(),
         r = (0, d.r)(u.A.unsafe_rawColors.BRAND_500).hex(),
-        s = (0, o.M)(a) ? l : r;
-    return (0, n.jsx)(y, { ...t, theme: a, flashColor: s });
+        i = (0, c.M)(t) ? l : r;
+    return (0, n.jsx)(f, { ...a, theme: t, flashColor: i });
 }
-((M.Types = C), t.d(a, {}, { Ay: M, Or: C }));
+((g.Types = y), a.d(t, {}, { Ay: g, Or: y }));

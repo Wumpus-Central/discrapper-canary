@@ -42,17 +42,17 @@ l.d(
                 { previousTier: E, currentTier: R } = (0, b.VR)(t, l),
                 C = null != E,
                 U = N + y(C),
-                [k, j] = r.useState(!1),
-                [w, O] = r.useState(!1),
+                [k, O] = r.useState(!1),
+                [j, w] = r.useState(!1),
                 [$, M] = r.useState(!1),
-                [P, I] = r.useState(!1),
+                [I, P] = r.useState(!1),
                 F = v && !h,
-                H = w && F && !P,
+                H = j && F && !I,
                 L = (0, p.C)((0, b.AO)(t, R, !1)) ?? p.P,
-                q = r.useMemo(() => ({ fill: (0, _.E2)(L) }), [L]),
-                B = r.useCallback(
+                B = r.useMemo(() => ({ fill: (0, _.E2)(L) }), [L]),
+                D = r.useCallback(
                     (e) => {
-                        (j(!0), I(e), T?.(e));
+                        (O(!0), P(e), T?.(e));
                     },
                     [T],
                 );
@@ -70,15 +70,15 @@ l.d(
                 }, [k]),
                 r.useEffect(() => {
                     if (!k) return;
-                    let e = setTimeout(() => O(!0), P ? 0 : U);
+                    let e = setTimeout(() => w(!0), I ? 0 : U);
                     return () => clearTimeout(e);
-                }, [P, k, U]),
+                }, [I, k, U]),
                 r.useEffect(() => {
                     if (!k) return;
                     let e = N + (0, b.ux)(C) + 1500,
-                        t = setTimeout(() => M(!0), P || h ? 0 : e);
+                        t = setTimeout(() => M(!0), I || h ? 0 : e);
                     return () => clearTimeout(t);
-                }, [C, P, h, k, N]),
+                }, [C, I, h, k, N]),
                 r.useEffect(() => {
                     $ && A?.();
                 }, [$]),
@@ -90,7 +90,7 @@ l.d(
                             (0, n.jsx)(o.x, {
                                 artboard: "Web",
                                 autoplay: H,
-                                dataBinding: q,
+                                dataBinding: B,
                                 className: i()(x.U6, "small" === S && x.Pv, !H && x.qJ),
                             }),
                         (0, n.jsx)(b.Ay, {
@@ -99,7 +99,7 @@ l.d(
                             size: S,
                             startDelay: N,
                             canStart: a,
-                            onStart: B,
+                            onStart: D,
                         }),
                     ],
                 })

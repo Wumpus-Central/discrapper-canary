@@ -45,7 +45,7 @@ function v(e) {
     r.useEffect(() => {
         C && (k(!0), d());
     }, [C]);
-    let j = r.useMemo(
+    let O = r.useMemo(
         () => ({
             "--custom-badge-unlock-color": A,
             "--custom-badge-unlock-halo": (0, c.KU)(A, 0.6),
@@ -57,7 +57,7 @@ function v(e) {
         ? null
         : (0, n.jsx)("div", {
               className: i()(g.qd, U && a ? g.qG : g.R),
-              style: j,
+              style: O,
               children: (0, n.jsxs)("div", {
                   className: i()(g.qS, m),
                   children: [
@@ -105,24 +105,24 @@ l.d(
                 [R, C] = r.useState(!1),
                 U = A >= (S ? 2 : 1),
                 k = c && (U || R),
-                [j, w] = r.useState(!1);
-            !k || U || j || w(!0);
-            let O = k && !m && !j;
+                [O, j] = r.useState(!1);
+            !k || U || O || j(!0);
+            let w = k && !m && !O;
             (r.useEffect(() => {
                 if (!c) return;
                 let e = setTimeout(() => C(!0), 3e3);
                 return () => clearTimeout(e);
             }, [c]),
                 r.useEffect(() => {
-                    k && _?.(j);
+                    k && _?.(O);
                 }, [k]));
             let $ = r.useMemo(() => ({ "--custom-badge-unlock-swap": `${T}ms` }), [T]);
             return (0, n.jsxs)("div", {
-                className: i()(g.Os, "large" === a ? g.as : g.EX, O && (y ? g.xH : g.YC)),
+                className: i()(g.Os, "large" === a ? g.as : g.EX, w && (y ? g.xH : g.YC)),
                 style: $,
                 children: [
                     S &&
-                        !j &&
+                        !O &&
                         (0, n.jsx)(v, {
                             badge: t,
                             tier: f,
@@ -130,8 +130,8 @@ l.d(
                             isAmbient: N,
                             isPreviousTier: !0,
                             onLoad: E,
-                            className: i()(O && g.rH),
-                            fillClassName: i()(g.Nl, O && g.Rt),
+                            className: i()(w && g.rH),
+                            fillClassName: i()(g.Nl, w && g.Rt),
                         }),
                     (0, n.jsx)(v, {
                         badge: t,
@@ -139,8 +139,8 @@ l.d(
                         isStarted: k,
                         isAmbient: N,
                         onLoad: E,
-                        className: i()(O && g.CN),
-                        fillClassName: i()(O && g.Eq),
+                        className: i()(w && g.CN),
+                        fillClassName: i()(w && g.Eq),
                     }),
                 ],
             });

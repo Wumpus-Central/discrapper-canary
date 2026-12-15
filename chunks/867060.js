@@ -1,11 +1,11 @@
-var l = n(582128),
-    u = n(858899);
-n.d(
+var n = l(582128),
+    u = l(858899);
+l.d(
     t,
     {},
     {
         A: function (e) {
-            l.useEffect(() => {
+            n.useEffect(() => {
                 null != e && (0, u.P0)({ text: e, variant: "critical" });
             }, [e]);
         },

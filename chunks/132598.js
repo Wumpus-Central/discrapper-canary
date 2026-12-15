@@ -112,8 +112,8 @@ let S = l.memo(function () {
 var _ = n(448388),
     b = n(309010),
     j = n(181079),
-    G = n(794412),
-    v = n(834730),
+    v = n(794412),
+    G = n(834730),
     y = n(276293),
     R = n(646514),
     M = n(983851),
@@ -128,7 +128,7 @@ function V() {
     let e = l.useCallback(() => {
         (0, D.A)({ source: "favorites_empty_sidebar" });
     }, []);
-    return (0, i.jsx)(v.E, {
+    return (0, i.jsx)(G.E, {
         variant: "body-sm/medium",
         color: "text-muted",
         children: P.intl.format(O.default.LyZZLX, { onClick: e }),
@@ -192,9 +192,9 @@ var B = n(866665),
     Y = n(485947),
     X = n(61916),
     q = n(223863),
-    J = n(994500),
-    Z = n(287809),
-    $ = n(427262),
+    Z = n(994500),
+    $ = n(287809),
+    J = n(427262),
     Q = n(487470);
 function ee(e) {
     let { withDivider: t = !1 } = e,
@@ -242,14 +242,14 @@ function ee(e) {
                                               "aria-label": P.intl.formatToPlainString(O.default.Hevebj, {
                                                   name:
                                                       e.type === c.rD.USER
-                                                          ? $.Ay.getName(e.record)
-                                                          : (0, K.m1)(e.record, Z.default, J.A),
+                                                          ? J.Ay.getName(e.record)
+                                                          : (0, K.m1)(e.record, $.default, Z.A),
                                               }),
                                               onClick: () =>
                                                   (async function (e) {
                                                       let t = await (0, q.pk)(e);
                                                       null != t &&
-                                                          (await (0, G.nR)({
+                                                          (await (0, v.nR)({
                                                               channelIds: [t],
                                                               categoryName: P.intl.string(P.t.OGiMXJ),
                                                               source: "suggestions",
@@ -285,7 +285,7 @@ function en(e) {
                 n &&
                 (async function () {
                     try {
-                        await (0, G.Nz)();
+                        await (0, v.Nz)();
                     } catch {
                         return;
                     }

@@ -295,7 +295,7 @@ function G(e) {
         X = i.useCallback(() => {
             null != h && (h(), G === w.uH.MOBILE_WEB_REDIRECT_CHECKOUT && V(!0));
         }, [h, G]);
-    function $() {
+    function J() {
         return j.NcF.has(v ?? j.hes.UNKNOWN)
             ? P.Ay.Types.PREMIUM_PAYMENT_STARTED
             : null != a
@@ -316,12 +316,12 @@ function G(e) {
                     : H.intl.string(H.t.TkTvBz)),
         b)
     )
-        return (0, l.jsx)(k.A, { type: $(), text: t, buttonText: n, hideClose: y || z, onClose: X, buttonLoading: Q });
-    let J = (0, S.z4)(r);
+        return (0, l.jsx)(k.A, { type: J(), text: t, buttonText: n, hideClose: y || z, onClose: X, buttonLoading: Q });
+    let $ = (0, S.z4)(r);
     return (0, l.jsxs)("div", {
         className: F.EL,
         children: [
-            !J && (0, l.jsx)(M, { type: $(), theme: Z }),
+            !$ && (0, l.jsx)(M, { type: J(), theme: Z }),
             t,
             y || z
                 ? null

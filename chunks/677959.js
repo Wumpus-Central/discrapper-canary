@@ -198,8 +198,8 @@ var T = l(669510),
 l(165272);
 var C = l(596034),
     _ = l(939249),
-    D = l(307301),
-    P = l(646514),
+    P = l(307301),
+    D = l(646514),
     S = l(858899),
     R = l(459357),
     L = l(99696),
@@ -215,7 +215,7 @@ function w(e) {
             (null != r && (0, L.P6)(r), l());
         },
         children: [
-            (0, a.jsx)(D.PlusSmallIcon, { color: P.A.colors.TEXT_BRAND }),
+            (0, a.jsx)(P.PlusSmallIcon, { color: D.A.colors.TEXT_BRAND }),
             (0, a.jsx)(m.E, { variant: "body-sm/medium", color: "text-brand", children: t }),
         ],
     });

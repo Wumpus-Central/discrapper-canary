@@ -117,16 +117,16 @@ a.d(
                     footerInlineNoticeProps: R,
                     footerInlineNoticeContent: k,
                     headerBadgeConfig: N,
-                    className: L,
+                    className: O,
                 } = e,
-                { setCheckoutFooterLineItemNode: O } = (0, u.ck)(),
+                { setCheckoutFooterLineItemNode: L } = (0, u.ck)(),
                 j = n.useMemo(() => (null == f ? null : g ? f : (0, l.jsx)(x, { children: f })), [f, g]);
             return c
-                ? (0, l.jsx)(y, { className: L, shouldShowUnifiedHeader: !0 })
+                ? (0, l.jsx)(y, { className: O, shouldShowUnifiedHeader: !0 })
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
                           (0, l.jsxs)("div", {
-                              className: i()(L, { [E.pg]: null == m }),
+                              className: i()(O, { [E.pg]: null == m }),
                               children: [
                                   null != a
                                       ? a
@@ -146,7 +146,7 @@ a.d(
                           (0, l.jsx)(u.UY, { children: (0, l.jsx)(h.f, { headerBadgeConfig: N }) }),
                           (0, l.jsxs)(u.bx, {
                               children: [
-                                  (0, l.jsx)("div", { ref: O }),
+                                  (0, l.jsx)("div", { ref: L }),
                                   null != _ && null != M && (0, l.jsx)(p.Qf, { className: E.NR, label: _, value: M }),
                                   j,
                                   P,

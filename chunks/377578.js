@@ -1,31 +1,31 @@
-n.d(t, { A: () => C });
-var l = n(477900);
-n(582128);
-var i = n(503698),
-    o = n.n(i),
-    r = n(646514),
-    a = n(565645),
-    u = n(855986),
-    s = n(121681),
-    c = n(35275),
-    d = n(655756);
-function C(e) {
-    let { guildId: t, emojiId: n, emojiName: i, className: C } = e,
-        h = (0, u.bG)(
-            [s.Ay],
+a.d(t, { A: () => d });
+var l = a(477900);
+a(582128);
+var n = a(503698),
+    r = a.n(n),
+    i = a(646514),
+    s = a(565645),
+    o = a(855986),
+    u = a(121681),
+    c = a(35275),
+    h = a(655756);
+function d(e) {
+    let { guildId: t, emojiId: a, emojiName: n, className: d } = e,
+        p = (0, o.bG)(
+            [u.Ay],
             () => {
-                if (null == n) return null;
-                let e = s.Ay.getDisambiguatedEmojiContext(t);
-                return e.getById(n) ?? e.getByName(n);
+                if (null == a) return null;
+                let e = u.Ay.getDisambiguatedEmojiContext(t);
+                return e.getById(a) ?? e.getByName(a);
             },
-            [t, n],
+            [t, a],
         );
-    return null != h || null != i
-        ? (0, l.jsx)(a.A, {
-              emojiId: h?.id,
-              emojiName: i ?? h?.name,
-              animated: h?.animated ?? !1,
-              className: o()(d.m, C),
+    return null != p || null != n
+        ? (0, l.jsx)(s.A, {
+              emojiId: p?.id,
+              emojiName: n ?? p?.name,
+              animated: p?.animated ?? !1,
+              className: r()(h.m, d),
           })
-        : (0, l.jsx)(c.A, { className: o()(d.m, C), color: r.A.colors.CREATOR_REVENUE_LOCKED_CHANNEL_ICON.css });
+        : (0, l.jsx)(c.A, { className: r()(h.m, d), color: i.A.colors.CREATOR_REVENUE_LOCKED_CHANNEL_ICON.css });
 }

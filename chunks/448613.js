@@ -1,43 +1,43 @@
-var l = t(308528),
-    i = t(138399),
-    a = t(355622),
-    r = t(428249),
-    s = t(451909),
-    o = t(138298),
-    u = t(940382),
-    c = t(799704),
-    d = t(734057),
-    f = t(710272),
-    A = t(381941);
-t.d(
-    n,
+var l = n(308528),
+    i = n(138399),
+    r = n(355622),
+    a = n(428249),
+    o = n(451909),
+    s = n(138298),
+    u = n(940382),
+    c = n(799704),
+    d = n(734057),
+    f = n(710272),
+    h = n(381941);
+n.d(
+    t,
     {},
     {
         p: async function (e) {
-            let { userId: n, content: t, location: S, openChannel: h = !0, whenReady: T = !1, entry: m, nonce: g } = e,
-                { valid: x, failureReason: E } = await (0, f.i)({ type: a.oU.NORMAL, content: t, channel: null });
+            let { userId: t, content: n, location: A, openChannel: S = !0, whenReady: T = !1, entry: m, nonce: g } = e,
+                { valid: x, failureReason: E } = await (0, f.i)({ type: r.oU.NORMAL, content: n, channel: null });
             if (!x) throw Error(E);
-            let p = h
-                    ? await l.A.openPrivateChannel({ recipientIds: n, location: S })
-                    : await l.A.getOrEnsurePrivateChannel(n),
+            let p = S
+                    ? await l.A.openPrivateChannel({ recipientIds: t, location: A })
+                    : await l.A.getOrEnsurePrivateChannel(t),
                 R = d.A.getChannel(p);
             if (null == R) throw Error("Failed to open private channel");
-            let y = c.Ay.getSidebarState(c.fe);
+            let C = c.Ay.getSidebarState(c.fe);
             if (
-                (h && y?.type === u.PE.VIEW_MESSAGE_REQUEST && y.channelId === R.id && o.A.closeChannelSidebar(c.fe),
+                (S && C?.type === u.PE.VIEW_MESSAGE_REQUEST && C.channelId === R.id && s.A.closeChannelSidebar(c.fe),
                 null != m)
             )
-                (0, r.d)({
+                (0, a.d)({
                     channel: R,
-                    content: t,
+                    content: n,
                     entry: m,
                     whenReady: T,
                     doNotNotifyOnError: !1,
-                    location: A.Hx.USER_PROFILE,
+                    location: h.Hx.USER_PROFILE,
                 });
             else {
-                let e = s.Ay.parse(R, t);
-                return i.A.sendMessage(R.id, e, T, { location: A.Hx.USER_PROFILE, nonce: g });
+                let e = o.Ay.parse(R, n);
+                return i.A.sendMessage(R.id, e, T, { location: h.Hx.USER_PROFILE, nonce: g });
             }
         },
     },

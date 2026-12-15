@@ -17,10 +17,10 @@ function d(e) {
 }
 let c = new Set(["queue_ms", "dns_ms", "connect_ms", "tls_ms", "request_ms", "download_ms"]),
     p = ["Arguments", "Result", "Usage", "Details"];
-function h(e, t) {
+function m(e, t) {
     return { label: e, value: t, block: t.length > 80 || t.includes("\n") };
 }
-function m(e) {
+function h(e) {
     return `$${e.toFixed(e < 1 ? 3 : 2)}`;
 }
 r.d(
@@ -42,7 +42,7 @@ r.d(
                 .filter((e) => "" !== e)
                 .join(" \xb7 ");
         },
-        UK: m,
+        UK: h,
         Zy: o,
         _y: function (e) {
             if (e < 1e3) return String(e);
@@ -57,26 +57,26 @@ r.d(
             return u.intl.formatToPlainString(l.default.nGUkob, { count: e.count });
         },
         qL: function (e) {
-            let t = [h("Start", `+${o(e.start)}`)];
-            if ((e.marker || t.push(h("Duration", d(e))), e.count > 1))
+            let t = [m("Start", `+${o(e.start)}`)];
+            if ((e.marker || t.push(m("Duration", d(e))), e.count > 1))
                 t.push(
-                    h("Calls", String(e.count)),
-                    h("Longest call", o(e.maxMs)),
-                    h("Spread over", o(e.end - e.start)),
+                    m("Calls", String(e.count)),
+                    m("Longest call", o(e.maxMs)),
+                    m("Spread over", o(e.end - e.start)),
                 );
             else if (e.children.length > 0) {
                 let r = o(e.selfMs);
-                t.push(h("Self time", null == e.span.requestTiming ? r : `${r} outside visible child calls`));
+                t.push(m("Self time", null == e.span.requestTiming ? r : `${r} outside visible child calls`));
             }
             let r = e.span.waits_on;
-            null != r && t.push(h("Waited on", `${r.span_name} in ${r.trace_name}`));
+            null != r && t.push(m("Waited on", `${r.span_name} in ${r.trace_name}`));
             let n = [
                 e.parallel ? "ran in parallel with a sibling" : null,
                 e.running ? "still running" : null,
                 e.outlivedParent ? "outlived its parent" : null,
             ].filter((e) => null != e);
-            (n.length > 0 && t.push(h("Notes", n.join(", "))),
-                null != e.span.error && t.push(h("Error", e.span.error)));
+            (n.length > 0 && t.push(m("Notes", n.join(", "))),
+                null != e.span.error && t.push(m("Error", e.span.error)));
             let s = new Map();
             for (let [t, r] of Object.entries({ ...e.span.attrs, ...(1 === e.count ? e.span.details : null) })) {
                 var a, l;
@@ -90,8 +90,8 @@ r.d(
                               : "model" === a.service
                                 ? "Usage"
                                 : "Details"),
-                    u = "cost_usd" === t ? m(Number(r)) : String(r);
-                s.set(n, [...(s.get(n) ?? []), h(t.replace(/_/g, " "), u)]);
+                    u = "cost_usd" === t ? h(Number(r)) : String(r);
+                s.set(n, [...(s.get(n) ?? []), m(t.replace(/_/g, " "), u)]);
             }
             return [
                 { title: null, rows: t },
