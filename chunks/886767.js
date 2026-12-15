@@ -141,6 +141,7 @@ function R(e) {
                     isWalletBalanceLoaded: x,
                     handleGiftCardCreditsToggle: _,
                     isSplitPaymentMode: T,
+                    isOneButtonOneCheckoutOrder: b,
                 } = (0, o.Y0)({
                     paymentSourceId: t,
                     setPaymentSourceId: n,
@@ -151,38 +152,41 @@ function R(e) {
             !(function (e) {
                 let {
                         giftCardWallet: t,
-                        isSplitPaymentMode: n,
-                        isWalletBalanceLoaded: l,
-                        walletCoversSubtotal: a,
-                        isGiftCardCreditsChecked: s,
-                        subscriptionPaymentSourceId: o,
-                        handleGiftCardCreditsToggle: c,
-                        pendingGiftCardWalletSelection: d,
-                        setPendingGiftCardWalletSelection: m,
+                        isOneButtonOneCheckoutOrder: n,
+                        isSplitPaymentMode: l,
+                        isWalletBalanceLoaded: a,
+                        walletCoversSubtotal: s,
+                        isGiftCardCreditsChecked: o,
+                        subscriptionPaymentSourceId: c,
+                        handleGiftCardCreditsToggle: d,
+                        pendingGiftCardWalletSelection: m,
+                        setPendingGiftCardWalletSelection: p,
                     } = e,
-                    p = (0, r.bG)([u.A], () => null != t && u.A.getIsFetching(t.id), [t]),
-                    h = i.useRef(!1);
+                    h = (0, r.bG)([u.A], () => null != t && u.A.getIsFetching(t.id), [t]),
+                    f = i.useRef(!1);
                 i.useEffect(() => {
-                    if (!d) {
-                        h.current = !1;
+                    if (!m) {
+                        f.current = !1;
                         return;
                     }
+                    if (n) return void p(!1);
                     if (null == t) return;
-                    if (p) {
-                        h.current = !0;
+                    if (h) {
+                        f.current = !0;
                         return;
                     }
-                    if (!l) return;
-                    let e = null == o || o === t.id;
-                    if (n || !e || s) return void m(!1);
-                    if (a) {
-                        (c(!0), m(!1));
+                    if (!a) return;
+                    let e = null == c || c === t.id;
+                    if (l || !e || o) return void p(!1);
+                    if (s) {
+                        (d(!0), p(!1));
                         return;
                     }
-                    h.current && m(!1);
-                }, [d, t, p, l, a, s, o, n, c, m]);
+                    f.current && p(!1);
+                }, [m, n, t, h, a, s, o, c, l, d, p]);
             })({
                 giftCardWallet: v,
+                isOneButtonOneCheckoutOrder: b,
                 isSplitPaymentMode: T,
                 isWalletBalanceLoaded: x,
                 walletCoversSubtotal: I,
@@ -192,11 +196,11 @@ function R(e) {
                 pendingGiftCardWalletSelection: s,
                 setPendingGiftCardWalletSelection: c,
             });
-            let b = i.useMemo(() => {
+            let N = i.useMemo(() => {
                     let e = h.find((e) => e.isDefault);
                     return null != e ? e.id : void 0;
                 }, [h]),
-                N = (0, r.bG)([d.A], () => d.A.hidePersonalInformation ?? !1);
+                j = (0, r.bG)([d.A], () => d.A.hidePersonalInformation ?? !1);
             return {
                 giftCardsEnabled: f,
                 giftCardCheckboxProps: S,
@@ -206,15 +210,15 @@ function R(e) {
                     () => ({
                         selectedPaymentSourceId: g,
                         paymentSources: h,
-                        defaultPaymentSourceId: b,
-                        hidePersonalInformation: N,
+                        defaultPaymentSourceId: N,
+                        hidePersonalInformation: j,
                         onChange: E,
                         dropdownLoading: m,
                     }),
-                    [g, h, b, N, E, m],
+                    [g, h, N, j, E, m],
                 ),
                 isSubscriptionPaidByWallet: A,
-                hidePersonalInformation: N,
+                hidePersonalInformation: j,
                 isSplitPaymentMode: T,
             };
         })({

@@ -1,4 +1,4 @@
-n.d(t, { M: () => ek });
+n.d(t, { M: () => eL });
 var r = n(477900),
     l = n(582128),
     i = n(688810),
@@ -29,12 +29,13 @@ function E() {
 var _ = n(855986),
     g = n(669815),
     S = n(202613),
-    I = n(67480);
-function A(e, t) {
+    I = n(67480),
+    A = n(712868);
+function x(e, t) {
     let { paymentSources: n, eligiblePaymentGateways: r } = t;
     return !!(null != e && e in n && (null == r || 0 === r.length || r.includes(n[e].paymentGateway)));
 }
-function x(e) {
+function P(e) {
     let {
         isGift: t,
         activeSubscription: n,
@@ -53,7 +54,7 @@ function x(e) {
     }
     return r;
 }
-let P = (e) => {
+let v = (e) => {
     let {
             isGift: t,
             activeSubscription: n,
@@ -73,15 +74,20 @@ let P = (e) => {
             setHasAddedPaymentSourceThisSession: e.setHasAddedPaymentSourceThisSession,
         })),
         h = (0, d.Q9)(),
-        f = l.useRef(!1),
+        f = (0, A.Y)(),
         m = l.useRef(!1),
-        y = l.useCallback(() => {
-            if (f.current || m.current) return;
-            if (A(u, { paymentSources: s, eligiblePaymentGateways: i })) {
-                (o(u), (f.current = !0));
+        y = l.useRef(!1),
+        E = l.useCallback(() => {
+            if (m.current || y.current) return;
+            if (f) {
+                m.current = !0;
                 return;
             }
-            let e = x({
+            if (x(u, { paymentSources: s, eligiblePaymentGateways: i })) {
+                (o(u), (m.current = !0));
+                return;
+            }
+            let e = P({
                 isGift: t,
                 activeSubscription: n,
                 defaultPaymentSourceId: r,
@@ -89,32 +95,32 @@ let P = (e) => {
                 paymentSources: s,
             });
             (null != e && s[e] instanceof S.LQ && h.getState().getAppliesWalletBalanceSeparately()) || o(e);
-        }, [t, n, r, i, o, u, h]);
+        }, [t, n, r, i, o, u, h, f]);
     l.useEffect(() => {
-        a ? y() : (0, g.$o)();
-    }, [a, y]);
-    let E = l.useCallback(
+        a ? E() : (0, g.$o)();
+    }, [a, E]);
+    let _ = l.useCallback(
         (e) => {
             let { paymentSource: t } = e;
-            ((m.current = !0), p(), c(t.id), o(t.id));
+            ((y.current = !0), p(), c(t.id), o(t.id));
         },
         [o, c, p],
     );
     return (
         l.useEffect(
             () => (
-                C.h.subscribe("BILLING_PAYMENT_SOURCE_CREATE_SUCCESS", E),
+                C.h.subscribe("BILLING_PAYMENT_SOURCE_CREATE_SUCCESS", _),
                 () => {
-                    C.h.unsubscribe("BILLING_PAYMENT_SOURCE_CREATE_SUCCESS", E);
+                    C.h.unsubscribe("BILLING_PAYMENT_SOURCE_CREATE_SUCCESS", _);
                 }
             ),
-            [E],
+            [_],
         ),
         null
     );
 };
-var v = n(531260);
-function R(e) {
+var R = n(531260);
+function T(e) {
     let { hasFetchedPaymentSources: t, hasPaymentSources: n } = e,
         {
             activeSubscription: r,
@@ -135,7 +141,7 @@ function R(e) {
         l.useEffect(() => {
             null != r && a(r.planId);
         }, [r, a]));
-    let { endsAt: o } = (0, v.A)({ forceFetch: !1, excludeReverseTrial: !0 });
+    let { endsAt: o } = (0, R.A)({ forceFetch: !1, excludeReverseTrial: !0 });
     return (
         l.useEffect(() => {
             null != o && 0 !== o.valueOf() && s(o);
@@ -143,40 +149,40 @@ function R(e) {
         null
     );
 }
-var T = n(800342),
-    b = n(328968),
-    M = n(682901);
-function k() {
+var b = n(800342),
+    M = n(328968),
+    k = n(682901);
+function L() {
     let e = (0, d.t4)((e) => e.skuIds),
-        t = l.useMemo(() => e.filter((e) => !M.oz.includes(e)), [e]),
-        n = (0, _.bG)([b.A], () => t.filter((e) => null == b.A.getForSKU(e) && !b.A.isFetchingForSKU(e)), [t]);
+        t = l.useMemo(() => e.filter((e) => !k.oz.includes(e)), [e]),
+        n = (0, _.bG)([M.A], () => t.filter((e) => null == M.A.getForSKU(e) && !M.A.isFetchingForSKU(e)), [t]);
     return (
         l.useEffect(() => {
-            for (let e of n) (0, T.QB)(e);
+            for (let e of n) (0, b.QB)(e);
         }, [n]),
         null
     );
 }
-var L = n(459357),
-    N = n(566980),
-    j = n(830382),
-    w = n(543767),
-    U = n(570221);
-function H(e) {
+var N = n(459357),
+    j = n(566980),
+    w = n(830382),
+    U = n(543767),
+    H = n(570221);
+function O(e) {
     return JSON.stringify({ ...e, paymentSourceId: void 0, previousTotal: void 0 });
 }
-var O = n(666646),
-    F = n(11939);
-function B(e) {
+var F = n(666646),
+    B = n(11939);
+function D(e) {
     let { currency: t } = e,
-        { giftCardCurrency: n } = (0, F.h)(),
+        { giftCardCurrency: n } = (0, B.h)(),
         { applyWalletBalance: r, previewApplyWalletBalance: l } = (0, d.t4)((e) => ({
             applyWalletBalance: e.applyWalletBalance,
             previewApplyWalletBalance: e.checkoutInvoicePreview?.applyWalletBalance,
         }));
     return { applyWalletBalance: r ?? void 0, currency: (r ?? l) === !0 && null != n ? n : t };
 }
-function D() {
+function G() {
     var e;
     let t,
         n,
@@ -200,9 +206,9 @@ function D() {
             setPurchasePreviewError: e.setPurchasePreviewError,
             invoicePreviewRefetchKey: e.invoicePreviewRefetchKey,
         })),
-        m = o === N.h.PURCHASING || o === N.h.COMPLETED,
-        { applyWalletBalance: C, currency: y } = B({ currency: c.loaded ? c.currency : void 0 }),
-        { enabled: E } = (0, L.c)({ location: "HeadlessCheckoutStoreOTPInvoiceFetcher" }),
+        m = o === j.h.PURCHASING || o === j.h.COMPLETED,
+        { applyWalletBalance: C, currency: y } = D({ currency: c.loaded ? c.currency : void 0 }),
+        { enabled: E } = (0, N.c)({ location: "HeadlessCheckoutStoreOTPInvoiceFetcher" }),
         _ = (0, d.t4)((e) =>
             e.getEffectivePaymentSourceId({ isSplitPaymentMode: e.getIsSplitPaymentMode({ giftCardsEnabled: E }) }),
         ),
@@ -244,52 +250,39 @@ function D() {
                     let u = (function (e, t, n) {
                             if (null == t) return;
                             let r = e.get(t);
-                            if (null != r && r.pricingKey === H(n) && r.paymentSourceId !== n.paymentSourceId)
+                            if (null != r && r.pricingKey === O(n) && r.paymentSourceId !== n.paymentSourceId)
                                 return t.total;
                         })(r.current, e, s),
-                        o = await (0, j.NY)({ ...s, previousTotal: u }),
-                        c = null != o ? U.A.createFromOTPPreview(o) : null;
+                        o = await (0, w.NY)({ ...s, previousTotal: u }),
+                        c = null != o ? H.A.createFromOTPPreview(o) : null;
                     return (
                         (l = r.current),
                         null != c &&
                             null != s.paymentSourceId &&
-                            l.set(c, { paymentSourceId: s.paymentSourceId, pricingKey: H(s) }),
+                            l.set(c, { paymentSourceId: s.paymentSourceId, pricingKey: O(s) }),
                         c
                     );
                 },
                 [i],
             )),
-            (0, w.$n)(e, a, f));
+            (0, U.$n)(e, a, f));
     return (
-        (0, O.F)(g, S),
+        (0, F.F)(g, S),
         l.useEffect(() => {
             h(S);
         }, [S, h]),
         null
     );
 }
-var G = n(120992);
-function K() {
+var K = n(120992);
+function Z() {
     let { applicationId: e, skuIds: t } = (0, d.t4)((e) => ({ applicationId: e.applicationId, skuIds: e.skuIds }));
-    return ((0, G.c)({ applicationId: e, skuIDs: t }), null);
+    return ((0, K.c)({ applicationId: e, skuIDs: t }), null);
 }
-var Z = n(166532);
-function W(e) {
-    let { fetchParams: t, refetchKey: n } = e,
-        [r, i] = (0, w.YV)(t, n),
-        { setCheckoutInvoicePreview: a } = (0, d.t4)((e) => ({
-            setCheckoutInvoicePreview: e.setCheckoutInvoicePreview,
-        }));
-    return (
-        l.useEffect(() => {
-            a(r, i);
-        }, [r, i, a]),
-        null
-    );
-}
+var W = n(166532);
 function Y(e) {
     let { fetchParams: t, refetchKey: n } = e,
-        [r, i] = (0, w.C8)(t, n),
+        [r, i] = (0, U.YV)(t, n),
         { setCheckoutInvoicePreview: a } = (0, d.t4)((e) => ({
             setCheckoutInvoicePreview: e.setCheckoutInvoicePreview,
         }));
@@ -302,15 +295,28 @@ function Y(e) {
 }
 function z(e) {
     let { fetchParams: t, refetchKey: n } = e,
-        { applyWalletBalance: r, currency: i } = B({ currency: t.currency }),
-        { enabled: a } = (0, L.c)({ location: "HeadlessFetchPremiumGiftCheckoutInvoicePreview" }),
+        [r, i] = (0, U.C8)(t, n),
+        { setCheckoutInvoicePreview: a } = (0, d.t4)((e) => ({
+            setCheckoutInvoicePreview: e.setCheckoutInvoicePreview,
+        }));
+    return (
+        l.useEffect(() => {
+            a(r, i);
+        }, [r, i, a]),
+        null
+    );
+}
+function q(e) {
+    let { fetchParams: t, refetchKey: n } = e,
+        { applyWalletBalance: r, currency: i } = D({ currency: t.currency }),
+        { enabled: a } = (0, N.c)({ location: "HeadlessFetchPremiumGiftCheckoutInvoicePreview" }),
         { isSplitPaymentMode: s, giftCardWalletId: u } = (0, d.t4)((e) => ({
             isSplitPaymentMode: e.getIsSplitPaymentMode({ giftCardsEnabled: a }),
             giftCardWalletId: e.getGiftCardWallet()?.id,
         })),
         o = null != u && t.paymentSourceId === u,
         c = s && o ? null : t.paymentSourceId,
-        [p, h] = (0, w.QQ)({ ...t, paymentSourceId: c, currency: i, applyWalletBalance: r }, n),
+        [p, h] = (0, U.QQ)({ ...t, paymentSourceId: c, currency: i, applyWalletBalance: r }, n),
         { setCheckoutInvoicePreview: f } = (0, d.t4)((e) => ({
             setCheckoutInvoicePreview: e.setCheckoutInvoicePreview,
         }));
@@ -321,9 +327,9 @@ function z(e) {
         null
     );
 }
-function q(e) {
+function Q(e) {
     let { fetchParams: t, refetchKey: n } = e,
-        [r, i] = (0, w.YV)(t, n),
+        [r, i] = (0, U.YV)(t, n),
         { setRenewalInvoicePreview: a } = (0, d.t4)((e) => ({ setRenewalInvoicePreview: e.setRenewalInvoicePreview }));
     return (
         l.useEffect(() => {
@@ -332,7 +338,7 @@ function q(e) {
         null
     );
 }
-function Q() {
+function V() {
     let e = (0, o.Ay)((e) => e.step),
         t = l.useRef(e),
         {
@@ -350,7 +356,7 @@ function Q() {
         }));
     return (l.useEffect(() => {
         let n = t.current;
-        ((t.current = e), n === Z.pn.REVIEW && e !== Z.pn.REVIEW && (a(null), s(null)));
+        ((t.current = e), n === W.pn.REVIEW && e !== W.pn.REVIEW && (a(null), s(null)));
     }, [e, a, s]),
     null == n && null == i)
         ? null
@@ -359,30 +365,30 @@ function Q() {
               children: [
                   null != n &&
                       "subscription_checkout_invoice" === n.type &&
-                      (0, r.jsx)(W, { fetchParams: n.params, refetchKey: u }),
-                  null != n &&
-                      "subscription_checkout_invoice_get_request" === n.type &&
                       (0, r.jsx)(Y, { fetchParams: n.params, refetchKey: u }),
                   null != n &&
-                      "premium_one_time_gift_purchase_invoice" === n.type &&
+                      "subscription_checkout_invoice_get_request" === n.type &&
                       (0, r.jsx)(z, { fetchParams: n.params, refetchKey: u }),
-                  null != i && (0, r.jsx)(q, { fetchParams: i.params, refetchKey: u }),
+                  null != n &&
+                      "premium_one_time_gift_purchase_invoice" === n.type &&
+                      (0, r.jsx)(q, { fetchParams: n.params, refetchKey: u }),
+                  null != i && (0, r.jsx)(Q, { fetchParams: i.params, refetchKey: u }),
               ],
           }));
 }
-var V = n(407172),
-    X = n(708146),
+var X = n(101502),
+    J = n(708146),
     $ = n(158317),
-    J = n(428865),
-    ee = n(624210);
-class et {
+    ee = n(428865),
+    et = n(624210);
+class en {
     checkoutStore;
     isPatchingRef;
     constructor(e, t) {
         ((this.checkoutStore = e), (this.isPatchingRef = t));
     }
     shouldPatchOrder(e) {
-        return !(0, J.L)(e);
+        return !(0, ee.L)(e);
     }
     persistedPaymentSourceId(e) {
         let t = e.billing_facet;
@@ -429,24 +435,24 @@ class et {
         } = this.checkoutStore.getState();
         ((this.isPatchingRef.current = !0), a(!0));
         try {
-            let e = await (0, ee.iY)({ orderId: t.id, updates: l, expectedRevision: t.revision });
+            let e = await (0, et.iY)({ orderId: t.id, updates: l, expectedRevision: t.revision });
             if (null != e) {
                 i(e);
                 let { currency: n, ...r } = l;
                 if (null != this.pendingOrderUpdates(e, r)) {
-                    let e = X.r.report({ site: "order_sync", extra: { orderId: t.id } }, "Order patch was not applied");
+                    let e = J.r.report({ site: "order_sync", extra: { orderId: t.id } }, "Order patch was not applied");
                     s(e);
                 }
             }
         } catch (e) {
             if (null != (0, $.Bs)(e)) return void (await u(t.id));
-            s(X.r.report({ site: "order_sync", extra: { orderId: t.id } }, e));
+            s(J.r.report({ site: "order_sync", extra: { orderId: t.id } }, e));
         } finally {
             ((this.isPatchingRef.current = !1), a(!1));
         }
     }
 }
-function en() {
+function er() {
     let {
             paymentSourceId: e,
             paymentGateway: t,
@@ -462,13 +468,13 @@ function en() {
             pricingOption: e.pricingOption,
             contextMetadata: e.contextMetadata,
         })),
-        s = (0, V.U)({ trackExposure: !1 }),
+        s = (0, X.U)({ trackExposure: !1 }),
         u = null != s && s.showPricingOptionToggle;
     return (
         !(function (e) {
             let t = (0, d.Q9)(),
                 n = (0, l.useRef)(!1),
-                r = (0, l.useMemo)(() => new et(t, n), [t]),
+                r = (0, l.useMemo)(() => new en(t, n), [t]),
                 { order: i, orderSyncError: a } = (0, d.t4)((e) => ({
                     order: e.order,
                     orderSyncError: e.orderSyncError,
@@ -483,7 +489,7 @@ function en() {
                     paymentGateway: t,
                     currency: n,
                     applyWalletBalance: r,
-                    pricingOption: u && null != i ? i : void 0,
+                    ...(u && null != i ? { pricingOption: i } : {}),
                     loadId: a.loadId,
                 }),
                 [e, t, n, r, u, i, a.loadId],
@@ -492,24 +498,24 @@ function en() {
         null
     );
 }
-var er = n(991690),
-    el = n(10716),
-    ei = n(578983),
-    ea = n(627363),
-    es = n(253932);
-function eu() {
+var el = n(991690),
+    ei = n(10716),
+    ea = n(578983),
+    es = n(627363),
+    eu = n(253932);
+function eo() {
     let e = (0, d.t4)((e) => e.applicationId),
-        { data: t } = (0, ea.YY)(e),
-        n = es.Q_.useSetting(),
-        r = (0, _.bG)([el.A], () => el.A.getFetchState());
+        { data: t } = (0, es.YY)(e),
+        n = eu.Q_.useSetting(),
+        r = (0, _.bG)([ei.A], () => ei.A.getFetchState());
     return (
         l.useEffect(() => {
-            null != t && t.supportsEmbeddedSurface(er.U.MAIN) && n && null == r && (0, ei.S)();
+            null != t && t.supportsEmbeddedSurface(el.U.MAIN) && n && null == r && (0, ea.S)();
         }, [t, n, r]),
         null
     );
 }
-function eo() {
+function ec() {
     let {
             orderRecord: e,
             orderSyncError: t,
@@ -541,7 +547,7 @@ function eo() {
         null
     );
 }
-function ec() {
+function ed() {
     let {
             order: e,
             lastOrderUpdateRevision: t,
@@ -560,7 +566,7 @@ function ec() {
         null
     );
 }
-function ed() {
+function ep() {
     let e = (0, d.t4)((e) => e.handleOrderUpdate);
     return (
         l.useEffect(
@@ -575,15 +581,15 @@ function ed() {
         null
     );
 }
-let ep = [
+let eh = [
         "BILLING_SUBSCRIPTION_UPDATE_FAIL",
         "GIFT_CODE_REDEEM_FAILURE",
         "PREMIUM_PAYMENT_SUBSCRIBE_FAIL",
         "PREMIUM_PAYMENT_UPDATE_FAIL",
         "SKU_PURCHASE_FAIL",
     ],
-    eh = ["BILLING_PAYMENT_FETCH_SUCCESS", "PAYMENT_UPDATE"],
-    ef = [
+    ef = ["BILLING_PAYMENT_FETCH_SUCCESS", "PAYMENT_UPDATE"],
+    em = [
         "BILLING_SUBSCRIPTION_UPDATE_START",
         "PAYMENT_AUTHENTICATION_CLEAR_ERROR",
         "PREMIUM_PAYMENT_ERROR_CLEAR",
@@ -593,7 +599,7 @@ let ep = [
         "SKU_PURCHASE_START",
         "SKU_PURCHASE_SUCCESS",
     ];
-function em() {
+function eC() {
     let {
         handlePaymentFailure: e,
         handlePaymentUpdate: t,
@@ -609,16 +615,16 @@ function em() {
     }));
     return (
         l.useEffect(() => {
-            for (let t of ep) C.h.subscribe(t, e);
-            for (let e of eh) C.h.subscribe(e, t);
-            for (let e of ef) C.h.subscribe(e, i);
+            for (let t of eh) C.h.subscribe(t, e);
+            for (let e of ef) C.h.subscribe(e, t);
+            for (let e of em) C.h.subscribe(e, i);
             return (
                 C.h.subscribe("PAYMENT_AUTHENTICATION_ERROR", n),
                 C.h.subscribe("PAYMENT_AUTHENTICATION_CANCEL", r),
                 () => {
-                    for (let t of ep) C.h.unsubscribe(t, e);
-                    for (let e of eh) C.h.unsubscribe(e, t);
-                    for (let e of ef) C.h.unsubscribe(e, i);
+                    for (let t of eh) C.h.unsubscribe(t, e);
+                    for (let e of ef) C.h.unsubscribe(e, t);
+                    for (let e of em) C.h.unsubscribe(e, i);
                     (C.h.unsubscribe("PAYMENT_AUTHENTICATION_ERROR", n),
                         C.h.unsubscribe("PAYMENT_AUTHENTICATION_CANCEL", r));
                 }
@@ -627,10 +633,10 @@ function em() {
         null
     );
 }
-var eC = n(83617),
-    ey = n(655857),
-    eE = n(652215);
-function e_() {
+var ey = n(83617),
+    eE = n(655857),
+    e_ = n(652215);
+function eg() {
     let {
             setCheckoutPriceOptions: e,
             paymentSourceId: t,
@@ -644,8 +650,8 @@ function e_() {
             isGift: e.isGift,
             excludeSubscriptionPlansBySKU: e.excludeSubscriptionPlansBySKU,
         })),
-        a = l.useMemo(() => (0, ey._r)(n), [n]),
-        { subscriptionPlanIdForCurrency: s, hasFetchedRelatedSubscriptionPlans: u } = (0, ey.ow)({
+        a = l.useMemo(() => (0, eE._r)(n), [n]),
+        { subscriptionPlanIdForCurrency: s, hasFetchedRelatedSubscriptionPlans: u } = (0, eE.ow)({
             skuIDs: a,
             paymentSourceId: t,
             isGift: r,
@@ -660,17 +666,17 @@ function e_() {
             (async function () {
                 let { current: n } = c;
                 try {
-                    n.length > 0 && !i && (await (0, eC.c_)(t, n));
+                    n.length > 0 && !i && (await (0, ey.c_)(t, n));
                 } catch (e) {
                     if (10027 !== e.code) throw e;
                 }
                 e({ paymentSourceId: t, currency: void 0, loaded: !0 });
-            })().catch(eE.tEg);
+            })().catch(e_.tEg);
         }, [t, o, i, e, s, u, r]),
         null
     );
 }
-let eg = [
+let eS = [
         "BILLING_SUBSCRIPTION_UPDATE_START",
         "PAYMENT_AUTHENTICATION_CLEAR_ERROR",
         "PREMIUM_PAYMENT_ERROR_CLEAR",
@@ -680,9 +686,9 @@ let eg = [
         "SKU_PURCHASE_START",
         "SKU_PURCHASE_SUCCESS",
     ],
-    eS = ["SKU_PURCHASE_FAIL", "PREMIUM_PAYMENT_SUBSCRIBE_FAIL"],
-    eI = ["USER_PAYMENT_CLIENT_ADD"];
-function eA() {
+    eI = ["SKU_PURCHASE_FAIL", "PREMIUM_PAYMENT_SUBSCRIBE_FAIL"],
+    eA = ["USER_PAYMENT_CLIENT_ADD"];
+function ex() {
     let {
         handlePaymentFailureForPurchaseTokenAuth: e,
         handlePurchaseTokenAuth: t,
@@ -695,19 +701,19 @@ function eA() {
     }));
     return (
         l.useEffect(() => {
-            for (let e of eg) C.h.subscribe(e, n);
-            for (let t of eS) C.h.subscribe(t, e);
-            for (let e of eI) C.h.subscribe(e, t);
+            for (let e of eS) C.h.subscribe(e, n);
+            for (let t of eI) C.h.subscribe(t, e);
+            for (let e of eA) C.h.subscribe(e, t);
             return () => {
-                for (let e of eg) C.h.unsubscribe(e, n);
-                for (let t of eS) C.h.unsubscribe(t, e);
-                for (let e of eI) C.h.unsubscribe(e, t);
+                for (let e of eS) C.h.unsubscribe(e, n);
+                for (let t of eI) C.h.unsubscribe(t, e);
+                for (let e of eA) C.h.unsubscribe(e, t);
             };
         }, [n, e, t]),
         null
     );
 }
-function ex() {
+function eP() {
     let e = (0, d.t4)((e) => e.repriceIfWalletBalanceChanged);
     return (
         l.useEffect(
@@ -722,9 +728,9 @@ function ex() {
         null
     );
 }
-var eP = n(638398),
-    ev = n(260273);
-function eR() {
+var ev = n(638398),
+    eR = n(260273);
+function eT() {
     return (
         !(function () {
             let e = (0, o.s2)(),
@@ -732,23 +738,24 @@ function eR() {
                     purchaseState: e.purchaseState,
                     setPurchaseState: e.setPurchaseState,
                 }));
-            (0, Z.zT)(e, t, n);
+            (0, W.zT)(e, t, n);
         })(),
         null
     );
 }
-let eT = [
+let eb = [
     m.C.PREMIUM_CHECKOUT,
     m.C.GUILD_ROLE_CHECKOUT,
     m.C.PREMIUM_APPS_SUBSCRIPTION_CHECKOUT,
     m.C.GUILD_BOOST_CHECKOUT,
     m.C.GAME_SERVER_SUBSCRIPTION_CHECKOUT,
 ];
-function eb(e) {
+function eM(e) {
     var t, n;
-    let { checkoutInitParameters: i = ev.rc, loadId: a, discoverySessionId: s, children: o } = e,
-        { order: c, isOrderCreationEnabled: C } = (0, eP._5)(),
-        y = (0, h.A)(() => {
+    let { checkoutInitParameters: i = eR.rc, loadId: a, discoverySessionId: s, children: o } = e,
+        { order: c, isOrderCreationEnabled: C } = (0, ev._5)(),
+        y = (0, A.d)(),
+        g = (0, h.A)(() => {
             let e = c?.id ?? a ?? (0, p.A)();
             return (
                 f.A.addBreadcrumb({ message: `Checkout session ID: ${e}` }),
@@ -756,12 +763,12 @@ function eb(e) {
             );
         }),
         {
-            initialCheckoutPaymentSourceId: g,
-            defaultPaymentSourceId: S,
-            eligiblePaymentGateways: v,
-            hasFetchedPaymentSources: T,
-            paymentSources: b,
-            hasPaymentSources: M,
+            initialCheckoutPaymentSourceId: S,
+            defaultPaymentSourceId: R,
+            eligiblePaymentGateways: b,
+            hasFetchedPaymentSources: M,
+            paymentSources: k,
+            hasPaymentSources: N,
         } = (function (e) {
             let { skuId: t, isGift: n, activeSubscription: r, initialPaymentSourceId: i } = e,
                 a = (0, _.bG)([I.A], () => I.A.get(t), [t]),
@@ -775,7 +782,7 @@ function eb(e) {
             return {
                 initialCheckoutPaymentSourceId: l.useMemo(() => {
                     var e;
-                    return A(
+                    return x(
                         (e = {
                             isGift: n,
                             activeSubscription: r,
@@ -787,7 +794,7 @@ function eb(e) {
                         e,
                     )
                         ? (e.initialPaymentSourceId ?? null)
-                        : (x(e) ?? null);
+                        : (P(e) ?? null);
                 }, [n, r, o, s, c, i]),
                 defaultPaymentSourceId: o,
                 eligiblePaymentGateways: s,
@@ -801,77 +808,77 @@ function eb(e) {
             activeSubscription: i.activeSubscription,
             initialPaymentSourceId: i.sharedCheckoutParams.initialPaymentSourceId,
         }),
-        [L] = l.useState(() => {
+        [j] = l.useState(() => {
             let e = {
                 startedPaymentFlowWithPaymentSources: null,
                 startingPremiumSubscriptionPlanId: null != i.activeSubscription ? i.activeSubscription?.planId : null,
             };
             return (
-                T && (e.startedPaymentFlowWithPaymentSources = M),
+                M && (e.startedPaymentFlowWithPaymentSources = N),
                 (0, d.y$)({
                     checkoutInitParameters: i,
                     startingValues: e,
-                    contextMetadata: y,
+                    contextMetadata: g,
                     order: c,
-                    initialPaymentSourceId: g,
+                    initialPaymentSourceId: y && null != c ? (c.billing_facet?.payment_source_id ?? null) : S,
                     initialCurrency: C
                         ? void 0
-                        : (0, ey.el)({
+                        : (0, eE.el)({
                               activeSubscription: i.activeSubscription,
                               skuIds: i.skuIds,
-                              paymentSourceId: g,
+                              paymentSourceId: S,
                               isGift: i.isGift,
                           }),
                 })
             );
         });
     l.useEffect(() => {
-        L.getState().setCheckoutInitParameters(i);
-    }, [L, i]);
-    let N = ((t = i.purchaseType), null != (n = i.unifiedCheckoutFlow) && t === eE.VVm.SUBSCRIPTION && eT.includes(n)),
-        j = i.unifiedCheckoutFlow === m.C.GUILD_ROLE_CHECKOUT,
-        w = i.purchaseType === eE.VVm.ONE_TIME && i.unifiedCheckoutFlow !== m.C.ORB_CHECKOUT,
-        U = !C && w;
+        j.getState().setCheckoutInitParameters(i);
+    }, [j, i]);
+    let w = ((t = i.purchaseType), null != (n = i.unifiedCheckoutFlow) && t === e_.VVm.SUBSCRIPTION && eb.includes(n)),
+        U = i.unifiedCheckoutFlow === m.C.GUILD_ROLE_CHECKOUT,
+        H = i.purchaseType === e_.VVm.ONE_TIME && i.unifiedCheckoutFlow !== m.C.ORB_CHECKOUT,
+        O = !C && H;
     return (0, r.jsxs)(d.Ni, {
-        value: L,
+        value: j,
         children: [
-            (0, r.jsx)(R, { hasFetchedPaymentSources: T, hasPaymentSources: M }),
-            (0, r.jsx)(eR, {}),
-            (0, r.jsx)(em, {}),
-            i.unifiedCheckoutFlow !== m.C.ORB_CHECKOUT && (0, r.jsx)(eA, {}),
-            (0, r.jsx)(ex, {}),
-            (0, r.jsx)(eu, {}),
-            (0, r.jsx)(e_, {}),
-            (0, r.jsx)(en, {}),
+            (0, r.jsx)(T, { hasFetchedPaymentSources: M, hasPaymentSources: N }),
+            (0, r.jsx)(eT, {}),
+            (0, r.jsx)(eC, {}),
+            i.unifiedCheckoutFlow !== m.C.ORB_CHECKOUT && (0, r.jsx)(ex, {}),
+            (0, r.jsx)(eP, {}),
             (0, r.jsx)(eo, {}),
-            (0, r.jsx)(ed, {}),
+            (0, r.jsx)(eg, {}),
+            (0, r.jsx)(er, {}),
             (0, r.jsx)(ec, {}),
+            (0, r.jsx)(ep, {}),
+            (0, r.jsx)(ed, {}),
             (0, r.jsx)(E, {}),
-            (0, r.jsx)(P, {
+            (0, r.jsx)(v, {
                 isGift: i.isGift,
                 activeSubscription: i.activeSubscription,
-                defaultPaymentSourceId: S,
-                eligiblePaymentGateways: v,
-                hasFetchedPaymentSources: T,
-                paymentSources: b,
+                defaultPaymentSourceId: R,
+                eligiblePaymentGateways: b,
+                hasFetchedPaymentSources: M,
+                paymentSources: k,
                 initialPaymentSourceId: i.sharedCheckoutParams.initialPaymentSourceId,
             }),
-            N && (0, r.jsx)(Q, {}),
-            j && (0, r.jsx)(k, {}),
-            w && (0, r.jsx)(K, {}),
-            U && (0, r.jsx)(D, {}),
+            w && (0, r.jsx)(V, {}),
+            U && (0, r.jsx)(L, {}),
+            H && (0, r.jsx)(Z, {}),
+            O && (0, r.jsx)(G, {}),
             o,
         ],
     });
 }
-var eM = n(783327);
-function ek(e) {
+var ek = n(783327);
+function eL(e) {
     let {
             stepConfigs: t,
             breadcrumbs: n,
             loadId: i,
             discoverySessionId: s,
-            purchaseType: u = eE.VVm.SUBSCRIPTION,
+            purchaseType: u = e_.VVm.SUBSCRIPTION,
             overrideCustomCheckoutFlow: c,
             ...d
         } = e,
@@ -882,7 +889,7 @@ function ek(e) {
             () => ({
                 skuIds: h,
                 isGift: d.isGift ?? !1,
-                sharedCheckoutParams: d.sharedCheckoutParams ?? ev.iz,
+                sharedCheckoutParams: d.sharedCheckoutParams ?? eR.iz,
                 activeSubscription: d.activeSubscription ?? null,
                 excludeSubscriptionPlansBySKU: d.excludeSubscriptionPlansBySKU ?? !1,
                 purchaseType: u,
@@ -890,7 +897,7 @@ function ek(e) {
                 customCheckoutFlow: c ?? f,
                 unifiedCheckoutFlow: d.unifiedCheckoutFlow,
                 paymentGateway: d.paymentGateway,
-                applicationId: d.applicationId ?? M.tv,
+                applicationId: d.applicationId ?? k.tv,
                 tenantParamsMap: d.tenantParamsMap ?? {},
             }),
             [
@@ -912,15 +919,15 @@ function ek(e) {
     return (0, r.jsx)(o.Gf, {
         stepConfigs: t,
         breadcrumbs: n,
-        children: (0, r.jsx)(eb, {
+        children: (0, r.jsx)(eM, {
             loadId: i,
             discoverySessionId: s,
             checkoutInitParameters: m,
-            children: (0, r.jsx)(eL, { ...d, skuIDs: h, purchaseType: u }),
+            children: (0, r.jsx)(eN, { ...d, skuIDs: h, purchaseType: u }),
         }),
     });
 }
-function eL(e) {
+function eN(e) {
     let { errorHandlingBehavior: t = "close-and-alert", onErrorReported: n, skuIDs: a, children: p } = e,
         { paymentSources: h } = (0, u.j)(),
         {
@@ -950,7 +957,7 @@ function eL(e) {
         x = (0, i.Db)(),
         P = (0, o.BQ)();
     return (0, r.jsx)(c.yv, {
-        children: (0, r.jsx)(eM.R, {
+        children: (0, r.jsx)(ek.R, {
             children: (0, r.jsx)(s.j, {
                 errorHandlingBehavior: t,
                 locationStack: x,
