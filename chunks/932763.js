@@ -13,7 +13,9 @@ n.d(
                 onClose: o,
                 title: r.intl.string(r.t.R0RpRX),
                 subtitle:
-                    "link_unavailable" === n ? r.intl.formatToPlainString(s.default.yoPvEj, { gameName: i }) : void 0,
+                    "link_unavailable" === n
+                        ? r.intl.formatToPlainString(s.default.yoPvEj, { gameName: i })
+                        : r.intl.string(r.t.ZUEGFn),
                 actions: [{ text: r.intl.string(r.t["NX+WJN"]), variant: "primary", onClick: o }],
             });
         },
