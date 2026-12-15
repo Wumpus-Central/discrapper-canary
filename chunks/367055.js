@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 695604, Version Hash: 7b37fde9bfc1b7c6bd18f047850db28f6924671b`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 695608, Version Hash: 5cd1b40eae494f91481c693bb8fd8e16e80b060a`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "695604";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "695608";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -5581,7 +5581,7 @@ let sg = (0, rn.Fe)({
                 n.e(289827),
                 n.e(138733),
                 n.e(228011),
-                n.e(759174),
+                n.e(536793),
                 n.e(998882),
                 n.e(280098),
                 n.e(181162),
@@ -5642,12 +5642,12 @@ let sg = (0, rn.Fe)({
                 n.e(621351),
                 n.e(761764),
                 n.e(327836),
+                n.e(211085),
                 n.e(925509),
                 n.e(523638),
                 n.e(781324),
                 n.e(469709),
                 n.e(864926),
-                n.e(211085),
                 n.e(852694),
                 n.e(450541),
                 n.e(647999),
@@ -17859,7 +17859,7 @@ let py = "isHideDevBanner",
                     className: t_()(pR.Wz, pR.mr),
                     children: [
                         (0, D.jsx)(pO, { className: pR.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "695604" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "695608" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -23101,7 +23101,7 @@ let Sv = (0, t$.Fe)({
                 n.e(303710),
                 n.e(409391),
                 n.e(790516),
-                n.e(759174),
+                n.e(536793),
                 n.e(181162),
                 n.e(37786),
                 n.e(340346),
@@ -24795,7 +24795,7 @@ let Sv = (0, t$.Fe)({
                 n.e(516054),
                 n.e(202669),
                 n.e(886492),
-                n.e(759174),
+                n.e(536793),
                 n.e(175284),
                 n.e(705871),
                 n.e(527462),
@@ -48668,7 +48668,7 @@ let xt = (0, t$.Fe)({
             n.e(304866),
             n.e(138733),
             n.e(228011),
-            n.e(759174),
+            n.e(536793),
             n.e(998882),
             n.e(280098),
             n.e(181162),
@@ -48750,6 +48750,7 @@ let xt = (0, t$.Fe)({
             n.e(761764),
             n.e(128781),
             n.e(327836),
+            n.e(211085),
             n.e(925509),
             n.e(523638),
             n.e(781324),
@@ -48757,7 +48758,6 @@ let xt = (0, t$.Fe)({
             n.e(469709),
             n.e(473217),
             n.e(864926),
-            n.e(211085),
             n.e(450541),
             n.e(647999),
             n.e(421778),

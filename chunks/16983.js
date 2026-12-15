@@ -1,0 +1,3 @@
+n.exports = JSON.parse(
+    '{"PmXq4H":["Discord \u0111\u01B0\u1EE3c x\xe2y d\u1EF1ng l\u1EA1i b\u1EB1ng Rust. \u1EE8ng d\u1EE5ng m\u1EDF nhanh h\u01A1n v\xe0 d\xf9ng \xedt t\xe0i nguy\xean h\u01A1n, ngay c\u1EA3 tr\xean c\xe1c thi\u1EBFt b\u1ECB \u0111\u1EDDi c\u0169. Phi\xean b\u1EA3n n\xe0y v\u1EABn c\xf2n \u1EDF giai \u0111o\u1EA1n \u0111\u1EA7u, n\xean b\u1EA1n c\xf3 th\u1EC3 g\u1EB7p m\u1ED9t s\u1ED1 l\u1ED7i, nh\u01B0ng ch\xfang t\xf4i \u0111ang nhanh ch\xf3ng kh\u1EAFc ph\u1EE5c."],"JnpDLK":["Nh\u1EADn Phoenix s\u1EDBm v\u1EDBi Nitro"],"hDwsMZ":["D\xf9ng th\u1EED Phoenix"],"9Lypny":["D\xf9ng th\u1EED s\u1EDBm Phoenix v\u1EDBi Nitro"]}',
+);
