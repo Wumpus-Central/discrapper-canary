@@ -1,4 +1,4 @@
-r.exports = {
+e.exports = {
     S7: "nameRow_qROSAv",
     iA: "iconSlot_qROSAv",
     Vs: "tile_qROSAv",

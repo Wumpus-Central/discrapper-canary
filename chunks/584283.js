@@ -120,12 +120,12 @@ var b = n(666176),
     H = n(574660),
     V = n(409626),
     F = n(692969),
-    z = n(928550),
-    Y = n(913659),
+    Y = n(928550),
+    z = n(913659),
     K = n(659051),
     W = n(359549),
-    Z = n(835517),
-    J = n(73153),
+    J = n(835517),
+    Z = n(73153),
     X = n(635377);
 let q = new (n.n(X)())({ max: 500 });
 class $ extends r.Ay.Store {
@@ -135,7 +135,7 @@ class $ extends r.Ay.Store {
         return q.get(t);
     }
 }
-let Q = new $(J.h, {
+let Q = new $(Z.h, {
     SET_MESSAGE_ACTIVITY_INVITE_COVER_IMAGE_URL: function (e) {
         let { messageId: t, coverImageURL: n } = e;
         if (q.get(t) === n) return !1;
@@ -301,7 +301,7 @@ function ec(e) {
             let { bot: n } = t;
             return {
                 iconSrc:
-                    (e.activity?.icon_override != null ? (0, Y.uD)(t.id, e.activity?.icon_override) : null) ??
+                    (e.activity?.icon_override != null ? (0, z.uD)(t.id, e.activity?.icon_override) : null) ??
                     x.Ay.getApplicationIconURL({ id: t.id, icon: t.icon, bot: n }),
                 name: e.activity?.name_override ?? t.name,
             };
@@ -316,10 +316,10 @@ function ec(e) {
                                 let { messageId: t, presenceActivity: n, application: i } = e,
                                     l = Q.getCoverImageURL({ messageId: t });
                                 if (null === l) return { cachedImageURL: null, imageURL: null };
-                                let s = 600 * (0, Z.A)(),
+                                let s = 600 * (0, J.A)(),
                                     r =
                                         (n?.assets?.invite_cover_image != null
-                                            ? (0, Y.uD)(n.application_id, n.assets.invite_cover_image, s)
+                                            ? (0, z.uD)(n.application_id, n.assets.invite_cover_image, s)
                                             : null) ??
                                         l ??
                                         i.getCoverImageURL(s) ??
@@ -333,7 +333,7 @@ function ec(e) {
                         s !== a &&
                             (function (e) {
                                 let { messageId: t, coverImageURL: n } = e;
-                                J.h.dispatch({
+                                Z.h.dispatch({
                                     type: "SET_MESSAGE_ACTIVITY_INVITE_COVER_IMAGE_URL",
                                     messageId: t,
                                     coverImageURL: n,
@@ -346,7 +346,7 @@ function ec(e) {
         { openGameProfileModal: y, launchableAppId: b } =
             ((t = o.id),
             (n = A.author.id),
-            (s = (0, z.dB)(t)),
+            (s = (0, Y.dB)(t)),
             {
                 openGameProfileModal: (0, F.A)({
                     location: "Rich Presence Activity Invite Embed",
@@ -529,7 +529,7 @@ function ef(e) {
             ((t = n.id),
             (null == o || null == o.assets || null == o.assets.large_image
                 ? null
-                : (0, Y.uD)(t, o.assets.large_image, [160, 160])) ?? void 0),
+                : (0, z.uD)(t, o.assets.large_image, [160, 160])) ?? void 0),
         info: j,
         actions: I,
         onClickContent: m,

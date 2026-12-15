@@ -1,7 +1,7 @@
-var n = i(582128),
-    r = i(775602),
-    a = i(178630);
-let l = "data-conjure-frame-resize",
+var i = n(582128),
+    r = n(775602),
+    l = n(178630);
+let a = "data-conjure-frame-resize",
     u = "conjure-canvas-frame-resize",
     o = "[data-conjure-full-bleed-canvas]",
     s = `${o} [data-conjure-preview-full-bleed]`,
@@ -15,11 +15,11 @@ function h() {
 function m(e) {
     let t = d;
     if (((d = null), null == t)) return null;
-    let i = null == p(e) ? void 0 : h();
-    return null == i ? t : { ...t, chrome: i };
+    let n = null == p(e) ? void 0 : h();
+    return null == n ? t : { ...t, chrome: n };
 }
 function p(e) {
-    if (!e.classList.contains(a.Gt) || null == e.closest(o)) return;
+    if (!e.classList.contains(l.Gt) || null == e.closest(o)) return;
     let t = getComputedStyle(e);
     return { borderColor: t.borderTopColor, borderRadius: t.borderTopLeftRadius, boxShadow: t.boxShadow };
 }
@@ -27,17 +27,17 @@ function g(e) {
     let t = { width: e.offsetWidth, height: e.offsetHeight };
     if (0 === t.width || 0 === t.height) return;
     d = t;
-    let i = p(e);
-    (null != i && (c = i),
+    let n = p(e);
+    (null != n && (c = n),
         null != f && cancelAnimationFrame(f),
         (f = requestAnimationFrame(() => {
             ((d = null), (c = null), (f = null));
         })));
 }
 function w(e, t) {
-    let i = p(e);
-    null != i &&
-        (t.borderColor !== i.borderColor || t.borderRadius !== i.borderRadius || t.boxShadow !== i.boxShadow) &&
+    let n = p(e);
+    null != n &&
+        (t.borderColor !== n.borderColor || t.borderRadius !== n.borderRadius || t.boxShadow !== n.boxShadow) &&
         e.animate([{ ...t, offset: 0 }], { id: u, duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
 }
 function b(e) {
@@ -48,10 +48,10 @@ function v(e) {
     let t = getComputedStyle(e);
     return { width: Number.parseFloat(t.width), height: Number.parseFloat(t.height) };
 }
-function x(e, t, i) {
+function x(e, t, n) {
     if (r.Ay.useReducedMotion) return;
-    let n = [...e.children].filter((e) => e.classList.contains(a.hv)),
-        o = [e, ...n];
+    let i = [...e.children].filter((e) => e.classList.contains(l.hv)),
+        o = [e, ...i];
     for (let e of o.flatMap((e) => e.getAnimations())) e.id === u && e.cancel();
     if (
         (null != t.chrome && w(e, t.chrome),
@@ -69,7 +69,7 @@ function x(e, t, i) {
             duration: b(s.getPropertyValue("--custom-conjure-canvas-frame-resize")),
             easing: s.getPropertyValue("--custom-conjure-canvas-frame-ease").trim(),
         },
-        h = n.map(v);
+        h = i.map(v);
     for (let e of o.flatMap((e) => e.getAnimations())) e instanceof CSSAnimation && e.cancel();
     let m = {
         id: u,
@@ -78,43 +78,43 @@ function x(e, t, i) {
         fill: "backwards",
     };
     if (
-        (n.forEach((e, t) => {
+        (i.forEach((e, t) => {
             e.animate([{ opacity: 0, offset: 0 }], m);
-            let { width: i, height: n } = h[t];
-            if (!Number.isFinite(i) || !Number.isFinite(n)) return;
-            let r = { minWidth: `${i}px`, maxWidth: `${i}px`, minHeight: `${n}px`, maxHeight: `${n}px` };
+            let { width: n, height: i } = h[t];
+            if (!Number.isFinite(n) || !Number.isFinite(i)) return;
+            let r = { minWidth: `${n}px`, maxWidth: `${n}px`, minHeight: `${i}px`, maxHeight: `${i}px` };
             e.animate([r, r], { id: u, duration: f.duration });
         }),
-        !i)
+        !n)
     )
         return void e.animate([{ ...c, offset: 0 }], f);
-    e.setAttribute(l, "");
+    e.setAttribute(a, "");
     let p = e.animate([c, { width: `${d.width}px`, height: `${d.height}px` }], f);
     function g() {
-        e.getAnimations().some((e) => e.id === u) || e.removeAttribute(l);
+        e.getAnimations().some((e) => e.id === u) || e.removeAttribute(a);
     }
     (p.addEventListener("finish", g), p.addEventListener("cancel", g));
 }
-i.d(
+n.d(
     t,
     {},
     {
         Ay: function (e) {
-            n.useLayoutEffect(() => {
+            i.useLayoutEffect(() => {
                 let t = e.current;
                 if (null == t) return;
-                let i = m(t);
-                return (null != i && x(t, i, !t.matches(s)), () => g(t));
+                let n = m(t);
+                return (null != n && x(t, n, !t.matches(s)), () => g(t));
             }, [e]);
         },
         JR: x,
         Tf: function (e) {
-            n.useLayoutEffect(() => {
+            i.useLayoutEffect(() => {
                 let t = e.current;
                 if (null == t) return;
-                let i = h();
+                let n = h();
                 return (
-                    null == i || r.Ay.useReducedMotion || w(t, i),
+                    null == n || r.Ay.useReducedMotion || w(t, n),
                     () => {
                         null != p(t) && g(t);
                     }

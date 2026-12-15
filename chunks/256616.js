@@ -3,35 +3,35 @@ var e = n(477900),
     a = n(855986),
     r = n(404938),
     u = n(858899),
-    o = n(192308),
-    c = n(587895),
+    c = n(192308),
+    o = n(587895),
     s = n(664619),
     d = n(733791),
     f = n(258576),
     g = n(146587);
 function p(t) {
     let { project: l, ...n } = t,
-        [o, p] = i.useState(!1),
-        [m, A] = i.useState(null),
-        v = (0, a.bG)([c.A], () => c.A.getApplication(l.application_id)?.name ?? l.name, [l.application_id, l.name]),
-        b = g.intl.formatToPlainString(f.default.m8KWic, { app: v });
+        [c, p] = i.useState(!1),
+        [A, m] = i.useState(null),
+        v = (0, a.bG)([o.A], () => o.A.getApplication(l.application_id)?.name ?? l.name, [l.application_id, l.name]),
+        y = g.intl.formatToPlainString(f.default.m8KWic, { app: v });
     return (0, e.jsx)(r.a, {
         ...n,
         role: "alertdialog",
-        title: b,
+        title: y,
         subtitle: (0, d.G5)(l),
-        "aria-label": b,
-        notice: null == m ? void 0 : { message: m, type: "critical", role: "alert" },
+        "aria-label": y,
+        notice: null == A ? void 0 : { message: A, type: "critical", role: "alert" },
         actions: [
             { text: g.intl.string(g.t["ETE/oC"]), variant: "secondary", onClick: n.onClose },
             {
                 text: g.intl.string(f.default.GqcQyH),
                 variant: "critical-primary",
-                loading: o,
-                disabled: o,
+                loading: c,
+                disabled: c,
                 onClick: () => {
                     (async function () {
-                        (p(!0), A(null));
+                        (p(!0), m(null));
                         let t = await (0, s.qt)(l);
                         (p(!1), t)
                             ? ((0, u.P0)({
@@ -39,7 +39,7 @@ function p(t) {
                                   variant: "success",
                               }),
                               n.onClose())
-                            : A(g.intl.string(f.default["rE/0SD"]));
+                            : m(g.intl.string(f.default["rE/0SD"]));
                     })().catch(() => {});
                 },
             },
@@ -51,7 +51,7 @@ n.d(
     {},
     {
         A: function (t) {
-            (0, o.qf)((l) => (0, e.jsx)(p, { ...l, ...t }));
+            (0, c.qf)((l) => (0, e.jsx)(p, { ...l, ...t }));
         },
     },
 );

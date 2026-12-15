@@ -41,12 +41,12 @@ var U = n(665260),
     H = n(528767),
     V = n(182892),
     F = n(652215),
-    z = n(55730),
-    Y = n(287613),
+    Y = n(55730),
+    z = n(287613),
     K = n(659051),
     W = n(702631),
-    Z = n(146587),
-    J = n(946255);
+    J = n(146587),
+    Z = n(946255);
 n(321073);
 var X =
     (((i = {}).DESKTOP = "desktop"),
@@ -148,21 +148,21 @@ function en(e) {
             ? (function (e) {
                   switch (e) {
                       case o.y.DESKTOP:
-                          return Z.intl.string(Z.t.aqN8U9);
+                          return J.intl.string(J.t.aqN8U9);
                       case o.y.IOS:
-                          return Z.intl.string(Z.t.CyQ5ia);
+                          return J.intl.string(J.t.CyQ5ia);
                       case o.y.ANDROID:
-                          return Z.intl.string(Z.t.fMs6uW);
+                          return J.intl.string(J.t.fMs6uW);
                       case o.y.XBOX:
-                          return Z.intl.string(Z.t.o0hjdt);
+                          return J.intl.string(J.t.o0hjdt);
                       case o.y.PLAYSTATION_4:
                       case o.y.PLAYSTATION_5:
-                          return Z.intl.string(Z.t["R/1GpG"]);
+                          return J.intl.string(J.t["R/1GpG"]);
                       default:
                           return;
                   }
               })(n)
-            : Z.intl.string(Z.t["4dGUP0"]);
+            : J.intl.string(J.t["4dGUP0"]);
     return (0, l.jsxs)("div", {
         className: et.qr,
         children: [
@@ -222,7 +222,7 @@ function el(e) {
                     ? (0, l.jsxs)(l.Fragment, {
                           children: [
                               (0, l.jsx)(E.FireIcon, { size: "xxs", color: "currentColor" }),
-                              Z.intl.string(Z.t.TsWCdW),
+                              J.intl.string(J.t.TsWCdW),
                           ],
                       })
                     : null,
@@ -264,7 +264,7 @@ function el(e) {
             } = e;
             if (l.author.id === i || !(0, K.A)(t, l, s.id)) return { canJoin: !1, remoteJoinPlatform: null };
             let c = (0, G._)(t);
-            if (!(0, Y.A)(c) || (0, W.U)(c) || (0, D.w)(n, t) || (0, O.v)(l))
+            if (!(0, z.A)(c) || (0, W.U)(c) || (0, D.w)(n, t) || (0, O.v)(l))
                 return { canJoin: !1, remoteJoinPlatform: null };
             if (r && a) return { canJoin: !0, remoteJoinPlatform: null };
             if (l.activity?.type === F.xL.JOIN && null != t) {
@@ -287,7 +287,7 @@ function el(e) {
                           : null;
                 })(t);
                 if (null != e) return { canJoin: !0, remoteJoinPlatform: e };
-                if ((0, z.A)(t, F.jUm.SUPPORTS_JOIN_URL)) return { canJoin: !0, remoteJoinPlatform: null };
+                if ((0, Y.A)(t, F.jUm.SUPPORTS_JOIN_URL)) return { canJoin: !0, remoteJoinPlatform: null };
             }
             return (0, P.Ls)() && d
                 ? { canJoin: !0, remoteJoinPlatform: null }
@@ -305,7 +305,7 @@ function el(e) {
         eA = !(
             null == I ||
             !(0, K.A)(I, t, n.id) ||
-            !(0, z.A)(I, F.jUm.SYNC) ||
+            !(0, Y.A)(I, F.jUm.SYNC) ||
             !P.isPlatformEmbedded ||
             (0, D.w)(y, I)
         ),
@@ -314,14 +314,14 @@ function el(e) {
                 t.author.id === i ||
                 !(0, K.A)(e, t, n.id) ||
                 t.activity?.type !== F.xL.JOIN_REQUEST ||
-                !(0, z.A)(e, F.jUm.JOIN)
+                !(0, Y.A)(e, F.jUm.JOIN)
             )
                 return !1;
             let l = (0, G._)(e);
-            return !(!(0, Y.A)(l) || (0, W.U)(l));
+            return !(!(0, z.A)(l) || (0, W.U)(l));
         })(I, t, n, c),
         ex = (0, D.w)(y, I),
-        eI = null != I && (0, z.A)(I, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN),
+        eI = null != I && (0, Y.A)(I, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN),
         eE = (0, u.bG)(
             [R.A],
             () => null != I && null != I.application_id && R.A.getState(I.application_id, F.xL.JOIN) === F.eAD.LOADING,
@@ -331,7 +331,7 @@ function el(e) {
             return (
                 eg
                     ? (e = {
-                          label: Z.intl.string(Z.t.VJlc0S),
+                          label: J.intl.string(J.t.VJlc0S),
                           trackingArea: N.kY.JOIN,
                           submitting: eE,
                           onClick: () => {
@@ -343,10 +343,10 @@ function el(e) {
                                   messageId: t.id,
                                   source: F.ThZ.MESSAGE_EMBED,
                                   analyticsLocations: $,
-                                  embedded: (0, z.A)(I, F.jUm.EMBEDDED),
+                                  embedded: (0, Y.A)(I, F.jUm.EMBEDDED),
                                   remotePartyId: null != ep ? I.party?.id : void 0,
                               }),
-                                  (0, J.A)({
+                                  (0, Z.A)({
                                       type: F.UqL.JOIN,
                                       source: F.ThZ.MESSAGE_EMBED,
                                       userId: t.author.id,
@@ -362,7 +362,7 @@ function el(e) {
                       })
                     : eI && el
                       ? (e = {
-                            label: Z.intl.string(Z.t.lw71Nf),
+                            label: J.intl.string(J.t.lw71Nf),
                             trackingArea: N.kY.CONNECT_ACCOUNT,
                             onClick: () => {
                                 es({ analyticsLocations: $ });
@@ -370,7 +370,7 @@ function el(e) {
                         })
                       : eA
                         ? (e = {
-                              label: Z.intl.string(Z.t.VJlc0S),
+                              label: J.intl.string(J.t.VJlc0S),
                               trackingArea: N.kY.SYNC,
                               onClick: () => {
                                   null != I && _.OH(I, t.author.id);
@@ -378,7 +378,7 @@ function el(e) {
                           })
                         : ef
                           ? (e = {
-                                label: Z.intl.string(Z.t["hC/Zey"]),
+                                label: J.intl.string(J.t["hC/Zey"]),
                                 trackingArea: N.kY.INVITE,
                                 onClick: () => {
                                     null != I &&
@@ -390,11 +390,11 @@ function el(e) {
                                         });
                                 },
                                 disabled: t.author.id === c,
-                                disabledReason: t.author.id === c ? Z.intl.string(Z.t.IBl8ID) : void 0,
+                                disabledReason: t.author.id === c ? J.intl.string(J.t.IBl8ID) : void 0,
                             })
                           : ex
                             ? (e = {
-                                  label: Z.intl.string(Z.t.KC26NR),
+                                  label: J.intl.string(J.t.KC26NR),
                                   trackingArea: N.kY.PLAY,
                                   onClick: () => {},
                                   disabled: !0,

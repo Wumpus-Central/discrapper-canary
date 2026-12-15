@@ -1,28 +1,28 @@
-var t = u(582128),
-    n = u(855986),
-    s = u(287809),
-    r = u(503275);
+var n = u(582128),
+    t = u(855986),
+    r = u(287809),
+    i = u(503275);
 u.d(
-    l,
+    e,
     {},
     {
-        A: function (e, l) {
-            let u = e?.owner_user_id ?? null,
-                [a, i] = t.useState(null);
-            t.useEffect(() => {
-                if (!l || null == u) return;
-                let e = !0;
+        A: function (l, e) {
+            let u = l?.owner_user_id ?? null,
+                [s, a] = n.useState(null);
+            n.useEffect(() => {
+                if (!e || null == u) return;
+                let l = !0;
                 return (
-                    !(async function (l) {
-                        (await (0, r.Y_)(l), e && null == s.default.getUser(l) && i(l));
+                    !(async function (e) {
+                        (await (0, i.Y_)(e), l && null == r.default.getUser(e) && a(e));
                     })(u),
                     () => {
-                        e = !1;
+                        l = !1;
                     }
                 );
-            }, [l, u]);
-            let d = (0, n.bG)([s.default], () => (null != u ? (s.default.getUser(u) ?? null) : null), [u]);
-            return t.useMemo(() => ({ owner: d, isSettled: null == u || null != d || a === u }), [d, u, a]);
+            }, [e, u]);
+            let c = (0, t.bG)([r.default], () => (null != u ? (r.default.getUser(u) ?? null) : null), [u]);
+            return n.useMemo(() => ({ owner: c, isSettled: null == u || null != c || s === u }), [c, u, s]);
         },
     },
 );

@@ -7,7 +7,7 @@ function s() {
 function o() {
     null != l && (clearTimeout(l), (l = null));
 }
-function i(e) {
+function a(e) {
     null != r && (null == e || r.iframeId === e) && (o(), (r = null), s());
 }
 n.d(
@@ -15,7 +15,7 @@ n.d(
     {},
     {
         EX: function (e) {
-            (o(), (r = { ...e }), (l = setTimeout(() => i(), 8e3)), s());
+            (o(), (r = { ...e }), (l = setTimeout(() => a(), 8e3)), s());
         },
         NO: function () {
             return r;
@@ -28,6 +28,6 @@ n.d(
                 }
             );
         },
-        ny: i,
+        ny: a,
     },
 );

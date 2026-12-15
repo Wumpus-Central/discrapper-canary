@@ -64,27 +64,27 @@ function F(e) {
         onInteractionEnd: () => m(!1),
     });
 }
-var z = n(46653),
-    Y = n(200035),
+var Y = n(46653),
+    z = n(200035),
     K = n(603131),
     W = n(587168),
-    Z = n(193738),
-    J = n(706482);
+    J = n(193738),
+    Z = n(706482);
 function X(e) {
     let { user: t, guildId: n } = e;
     return t.isNonUserBot()
         ? (0, i.jsx)(K.C, { user: t })
         : t.bot
-          ? (0, i.jsx)(Y.$, { user: t, guildId: n })
-          : (0, i.jsx)(J.yo, { user: t, guildId: n });
+          ? (0, i.jsx)(z.$, { user: t, guildId: n })
+          : (0, i.jsx)(Z.yo, { user: t, guildId: n });
 }
 function q(e) {
     let { user: t, guildId: n } = e;
-    return (0, r.bG)([z.default], () => z.default.getId() === t.id)
+    return (0, r.bG)([Y.default], () => Y.default.getId() === t.id)
         ? null
         : (0, i.jsxs)(W.A, {
               children: [
-                  !t.isNonUserBot() && (0, i.jsx)(Z.A, { user: t }),
+                  !t.isNonUserBot() && (0, i.jsx)(J.A, { user: t }),
                   (0, i.jsx)(X, { user: t, guildId: n ?? void 0 }),
               ],
           });
@@ -147,11 +147,11 @@ function ed(e) {
         [w, B] = (0, v.A)(),
         H = (0, s.A)(U, B),
         { isHovering: V } = (0, g.A)(U),
-        z = p.kt.useSetting(),
-        Y = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
+        Y = p.kt.useSetting(),
+        z = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
         K = y?.profileEffect?.skuId,
-        W = !z && !Y;
-    function Z() {
+        W = !Y && !z;
+    function J() {
         (0, C.openUserProfileModal)({
             userId: t.id,
             guildId: n,
@@ -176,7 +176,7 @@ function ed(e) {
                 headingRef: E,
                 headingText: ee.intl.formatToPlainString(ee.t["8yRya1"], { name: M }),
                 profileEffect:
-                    null != K ? (0, i.jsx)(u.A, { skuId: K, autoPlay: z, isHovering: V, useOpacityOnHover: !W }) : null,
+                    null != K ? (0, i.jsx)(u.A, { skuId: K, autoPlay: Y, isHovering: V, useOpacityOnHover: !W }) : null,
                 profileFrame: null != D ? (0, i.jsx)(h.A, { frame: D, fadeIn: !1 }) : null,
                 children: [
                     G && (0, i.jsx)(b.A, { className: el.i9 }),
@@ -196,7 +196,7 @@ function ed(e) {
                         channelId: a,
                         avatarSize: es,
                         className: el.H,
-                        onOpenProfile: Z,
+                        onOpenProfile: J,
                     }),
                     (0, i.jsx)(R.A, {
                         user: t,
@@ -213,14 +213,14 @@ function ed(e) {
                         guildId: L ?? void 0,
                         contextGuildId: n ?? void 0,
                         displayName: M,
-                        onClickName: Z,
+                        onClickName: J,
                         pronouns: y?.pronouns,
                         className: el.eF,
                         trailing: (0, i.jsx)(j.A, { displayProfile: y, themeType: ei.d.EMBED }),
                     }),
                     (0, i.jsx)(eo, { user: t, guildId: n, channelId: a }),
                     G && (0, i.jsx)(S.A.Overlay, { className: el.In, children: (0, i.jsx)(T.A, { username: M }) }),
-                    (0, i.jsx)(en, { onOpenProfile: Z }),
+                    (0, i.jsx)(en, { onOpenProfile: J }),
                 ],
             }),
         }),

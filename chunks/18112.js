@@ -1,47 +1,47 @@
-var u = e(582128),
-    t = e(855986),
-    a = e(587895),
-    i = e(287809),
-    d = e(499466),
-    r = e(260498),
-    p = e(142050),
-    c = e(76341);
-e.d(
-    n,
+var n = t(582128),
+    u = t(855986),
+    a = t(587895),
+    p = t(287809),
+    i = t(499466),
+    o = t(260498),
+    y = t(142050),
+    d = t(76341);
+t.d(
+    l,
     {},
     {
-        A: function (l) {
-            let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
-                e = (0, t.bG)([p.A], () => p.A.getStatus(l, n), [l, n]),
-                o = (0, t.bG)([a.A], () => a.A.getApplication(l) ?? null, [l]),
-                s = e?.type === "ready" ? e.projectId : null,
-                y = (0, t.bG)([r.Ay], () => (null != s ? (r.Ay.getProject(s) ?? null) : null), [s]),
-                A = (0, t.bG)([i.default], () => i.default.getCurrentUser()?.id ?? null),
-                h = (0, d.TW)("useConjureSharedProject", { autoTrackExposure: !1 }),
-                g = null == e || (null != s && null == y) || ("info_only" === e.type && h);
+        A: function (e) {
+            let l = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
+                t = (0, u.bG)([y.A], () => y.A.getStatus(e, l), [e, l]),
+                r = (0, u.bG)([a.A], () => a.A.getApplication(e) ?? null, [e]),
+                c = t?.type === "ready" ? t.projectId : null,
+                s = (0, u.bG)([o.Ay], () => (null != c ? (o.Ay.getProject(c) ?? null) : null), [c]),
+                f = (0, u.bG)([p.default], () => p.default.getCurrentUser()?.id ?? null),
+                b = (0, i.TW)("useConjureSharedProject", { autoTrackExposure: !1 }),
+                g = null == t || (null != c && null == s) || ("info_only" === t.type && b);
             return (
-                u.useEffect(() => {
-                    g && null != A && (0, c.default)(l, n);
-                }, [l, n, g, A]),
-                u.useMemo(
+                n.useEffect(() => {
+                    g && null != f && (0, d.default)(e, l);
+                }, [e, l, g, f]),
+                n.useMemo(
                     () =>
-                        null == e || "loading" === e.type
+                        null == t || "loading" === t.type
                             ? { type: "loading" }
-                            : "unavailable" === e.type || "no_access" === e.type || "expired" === e.type
-                              ? { type: e.type }
-                              : null == o
+                            : "unavailable" === t.type || "no_access" === t.type || "expired" === t.type
+                              ? { type: t.type }
+                              : null == r
                                 ? { type: "unavailable" }
-                                : "info_only" === e.type
-                                  ? { type: "info_only", application: o }
-                                  : null == y
+                                : "info_only" === t.type
+                                  ? { type: "info_only", application: r }
+                                  : null == s
                                     ? { type: "loading" }
                                     : {
                                           type: "ready",
-                                          application: o,
-                                          project: y,
-                                          canRemix: e.ticketValid || (0, r.H_)(y),
+                                          application: r,
+                                          project: s,
+                                          canRemix: t.ticketValid || (0, o.H_)(s),
                                       },
-                    [e, o, y],
+                    [t, r, s],
                 )
             );
         },

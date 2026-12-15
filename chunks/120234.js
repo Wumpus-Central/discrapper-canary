@@ -1,12 +1,12 @@
 n(321073);
 var r = n(582128),
-    s = n(36491),
-    l = n(998218);
+    l = n(36491),
+    s = n(998218);
 let i = new Map(),
     a = new Set();
 function o(e) {
     return e.includes("http")
-        ? [...new Set((e.match(l.A.URL_REGEX) ?? []).filter((e) => /^https?:\/\//i.test(e)))].slice(0, 4)
+        ? [...new Set((e.match(s.A.URL_REGEX) ?? []).filter((e) => /^https?:\/\//i.test(e)))].slice(0, 4)
         : [];
 }
 n.d(
@@ -24,7 +24,7 @@ n.d(
                             a.add(n);
                             try {
                                 let e = new Map();
-                                for (let n of (await (0, s.L4)(t)).embeds ?? [])
+                                for (let n of (await (0, l.L4)(t)).embeds ?? [])
                                     null != n.url && e.set(n.url, [...(e.get(n.url) ?? []), n]);
                                 (i.size >= 100 && i.delete(i.keys().next().value ?? ""),
                                     i.set(
@@ -43,17 +43,17 @@ n.d(
                                                                     ? { url: e.url, proxy_url: e.proxy_url }
                                                                     : { url: e.url },
                                                             );
-                                                    let s = { url: e },
-                                                        l = n.provider?.name ?? n.footer?.text;
+                                                    let l = { url: e },
+                                                        s = n.provider?.name ?? n.footer?.text;
                                                     return (
-                                                        null != n.title && (s.title = n.title),
-                                                        null != n.description && (s.description = n.description),
-                                                        null != l && (s.site = l),
-                                                        n.author?.name != null && (s.author = n.author.name),
-                                                        r.length > 0 && (s.images = r),
-                                                        t.some((e) => null != e.video) && (s.video = !0),
-                                                        null != s.title || null != s.description || null != s.images
-                                                            ? s
+                                                        null != n.title && (l.title = n.title),
+                                                        null != n.description && (l.description = n.description),
+                                                        null != s && (l.site = s),
+                                                        n.author?.name != null && (l.author = n.author.name),
+                                                        r.length > 0 && (l.images = r),
+                                                        t.some((e) => null != e.video) && (l.video = !0),
+                                                        null != l.title || null != l.description || null != l.images
+                                                            ? l
                                                             : null
                                                     );
                                                 })(t, n) ?? []

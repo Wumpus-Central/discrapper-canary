@@ -1,11 +1,11 @@
 var r = n(582128);
-let s = new Set();
+let l = new Set();
 n.d(
     t,
     {},
     {
         b: function (e, t) {
-            for (let n of s) n(e, t);
+            for (let n of l) n(e, t);
         },
         x: function (e, t) {
             let n = r.useRef(t);
@@ -18,9 +18,9 @@ n.d(
                         t === e && n.current(r);
                     };
                     return (
-                        s.add(t),
+                        l.add(t),
                         () => {
-                            s.delete(t);
+                            l.delete(t);
                         }
                     );
                 }, [e]));

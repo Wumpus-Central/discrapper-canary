@@ -1,56 +1,56 @@
-l.d(n, { C: () => p, A: () => h });
-var s = l(477900),
-    t = l(582128),
-    r = l(503698),
-    a = l.n(r),
-    i = l(855986),
-    u = l(587895),
-    c = l(537129);
-let o = ["dots", "grid", "waves", "diagonal"];
-var d = l(474736);
-let x = [d.Rt, d.K, d.RU, d.Yw, d.d5, d.YL, d.RO, d.Yq],
-    j = { dots: d.bf, grid: d.F, waves: d.R, diagonal: d.GB };
-function m(e) {
-    let n,
-        { seedId: l, started: t } = e,
-        { gradient: r, pattern: i } = {
+t.d(a, { C: () => f, A: () => m });
+var s = t(477900),
+    l = t(582128),
+    n = t(503698),
+    r = t.n(n),
+    i = t(855986),
+    d = t(587895),
+    c = t(537129);
+let u = ["dots", "grid", "waves", "diagonal"];
+var o = t(474736);
+let p = [o.Rt, o.K, o.RU, o.Yw, o.d5, o.YL, o.RO, o.Yq],
+    h = { dots: o.bf, grid: o.F, waves: o.R, diagonal: o.GB };
+function g(e) {
+    let a,
+        { seedId: t, started: l } = e,
+        { gradient: n, pattern: i } = {
             gradient:
-                (n = (function (e) {
-                    let n = 0x811c9dc5;
-                    for (let l = 0; l < e.length; l++) ((n ^= e.charCodeAt(l)), (n = Math.imul(n, 0x1000193)));
-                    return n >>> 0;
-                })(l)) % 8,
-            pattern: o[Math.floor(n / 8) % o.length],
+                (a = (function (e) {
+                    let a = 0x811c9dc5;
+                    for (let t = 0; t < e.length; t++) ((a ^= e.charCodeAt(t)), (a = Math.imul(a, 0x1000193)));
+                    return a >>> 0;
+                })(t)) % 8,
+            pattern: u[Math.floor(a / 8) % u.length],
         };
     return (0, s.jsxs)("span", {
-        className: d.qf,
+        className: o.qf,
         "aria-hidden": !0,
         children: [
-            t ? (0, s.jsx)("span", { className: a()(d.uq, x[r]) }) : null,
-            (0, s.jsx)("span", { className: a()(d.T1, j[i]) }),
+            l ? (0, s.jsx)("span", { className: r()(o.uq, p[n]) }) : null,
+            (0, s.jsx)("span", { className: r()(o.T1, h[i]) }),
         ],
     });
 }
-function p(e) {
-    let { coverURL: n, seedId: l, started: r, className: i } = e,
-        [u, c] = t.useState(null),
-        o = null != n && "" !== n.trim() && n !== u ? n : null;
+function f(e) {
+    let { coverURL: a, seedId: t, started: n, className: i } = e,
+        [d, c] = l.useState(null),
+        u = null != a && "" !== a.trim() && a !== d ? a : null;
     return (0, s.jsx)("span", {
-        className: a()(d.Iv, i),
+        className: r()(o.Iv, i),
         children:
-            null != o
-                ? (0, s.jsx)("img", { alt: "", src: o, className: a()(d.Sl, { [d.DY]: !r }), onError: () => c(o) })
-                : (0, s.jsx)(m, { seedId: l, started: r }),
+            null != u
+                ? (0, s.jsx)("img", { alt: "", src: u, className: r()(o.Sl, { [o.DY]: !n }), onError: () => c(u) })
+                : (0, s.jsx)(g, { seedId: t, started: n }),
     });
 }
-function h(e) {
-    let n,
-        l,
-        { project: r, started: a, className: o } = e,
-        d =
-            ((n = r.preview_application_id ?? r.application_id),
-            (l = (0, i.bG)([u.A], () => u.A.getApplication(n)?.getCoverImageURL(320) ?? null, [n, 320])),
-            t.useEffect(() => (0, c.A)(n), [n]),
-            l);
-    return (0, s.jsx)(p, { coverURL: d, seedId: r.id, started: a, className: o });
+function m(e) {
+    let a,
+        t,
+        { project: n, started: r, className: u } = e,
+        o =
+            ((a = n.preview_application_id ?? n.application_id),
+            (t = (0, i.bG)([d.A], () => d.A.getApplication(a)?.getCoverImageURL(320) ?? null, [a, 320])),
+            l.useEffect(() => (0, c.A)(a), [a]),
+            t);
+    return (0, s.jsx)(f, { coverURL: o, seedId: n.id, started: r, className: u });
 }

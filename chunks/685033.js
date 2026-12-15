@@ -1,46 +1,46 @@
-var e = t(582128),
-    u = t(233470);
-async function r(l, n) {
+var t = e(582128),
+    r = e(233470);
+async function a(l, n) {
     try {
-        let t = await (0, u.U1)(l, n, (0, u.gg)());
-        return t.ok ? !0 === t.body.share_links_enabled : null;
+        let e = await (0, r.U1)(l, n, (0, r.gg)());
+        return e.ok ? !0 === e.body.share_links_enabled : null;
     } catch {
         return null;
     }
 }
-t.d(
+e.d(
     n,
     {},
     {
         A: function (l) {
             let n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-                [t, u] = e.useState(null),
-                [a, i] = e.useState(!1),
-                s = e.useRef(0),
-                c = e.useCallback((l) => {
-                    ((s.current += 1), u(l), i(!1));
+                [e, r] = t.useState(null),
+                [u, s] = t.useState(!1),
+                c = t.useRef(0),
+                i = t.useCallback((l) => {
+                    ((c.current += 1), r(l), s(!1));
                 }, []);
             return (
-                e.useEffect(() => {
+                t.useEffect(() => {
                     if (!n) return;
-                    let t = new AbortController(),
-                        e = ++s.current;
+                    let e = new AbortController(),
+                        t = ++c.current;
                     return (
                         !(async function () {
-                            let n = await r(l, t.signal);
-                            t.signal.aborted || s.current !== e || (null == n ? i(!0) : (u(n), i(!1)));
+                            let n = await a(l, e.signal);
+                            e.signal.aborted || c.current !== t || (null == n ? s(!0) : (r(n), s(!1)));
                         })(),
-                        () => t.abort()
+                        () => e.abort()
                     );
                 }, [l, n]),
                 {
-                    shareLinksEnabled: t,
-                    loadFailed: a,
-                    setShareLinksEnabled: c,
-                    reload: e.useCallback(async () => {
-                        let n = ++s.current,
-                            t = await r(l);
-                        s.current === n && (null == t ? i(!0) : (u(t), i(!1)));
+                    shareLinksEnabled: e,
+                    loadFailed: u,
+                    setShareLinksEnabled: i,
+                    reload: t.useCallback(async () => {
+                        let n = ++c.current,
+                            e = await a(l);
+                        c.current === n && (null == e ? s(!0) : (r(e), s(!1)));
                     }, [l]),
                 }
             );

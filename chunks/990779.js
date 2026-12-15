@@ -1,7 +1,7 @@
 n.d(t, { A: () => R });
 var r = n(855986),
-    s = n(73153),
-    l = n(242779);
+    l = n(73153),
+    s = n(242779);
 (n(134528), n(947204));
 let i = { pending: !1, info: null, error: null, observedAt: null },
     a = { phase: "idle" },
@@ -62,7 +62,7 @@ function m(e, t, n) {
         t !== r.instanceSince &&
         h.set(e, { phase: "restarted", instanceSince: t, observedAt: n });
 }
-let R = new C(s.h, {
+let R = new C(l.h, {
     LOGOUT: function () {
         if (
             0 === d.size &&
@@ -104,15 +104,15 @@ let R = new C(s.h, {
                 reason: "Connection lost before the worker answered",
                 observedAt: new Date().toISOString(),
             });
-        let s = "pending" === p.get(t);
-        s &&
+        let l = "pending" === p.get(t);
+        l &&
             p.set(t, {
                 outcome: "failed",
                 reason: "Connection lost before the worker answered",
                 observedAt: new Date().toISOString(),
             });
-        let l = "loading" === u.get(t);
-        l && u.set(t, "failed");
+        let s = "loading" === u.get(t);
+        s && u.set(t, "failed");
         let i = _.get(t),
             a = i?.pending === !0;
         (a && _.set(t, { ...i, pending: !1, error: "Connection lost before the worker answered" }), f.delete(t));
@@ -124,7 +124,7 @@ let R = new C(s.h, {
                     reason: "Connection lost before the worker answered",
                     observedAt: new Date().toISOString(),
                 }),
-            !r && !s && !l && !a && !o)
+            !r && !l && !s && !a && !o)
         )
             return !1;
     },
@@ -168,23 +168,23 @@ let R = new C(s.h, {
         p.set(t, "pending");
     },
     CONJURE_SANDBOX_RESTART_RESULT: function (e) {
-        let { projectId: t, outcome: n, reason: r, observedAt: s } = e;
-        p.set(t, { outcome: n, reason: r, observedAt: s });
+        let { projectId: t, outcome: n, reason: r, observedAt: l } = e;
+        p.set(t, { outcome: n, reason: r, observedAt: l });
     },
     CONJURE_DEBUG_GIT_INFO_REQUESTED: function (e) {
         let { projectId: t } = e;
         _.set(t, { ...(_.get(t) ?? i), pending: !0 });
     },
     CONJURE_DEBUG_GIT_INFO_RESULT: function (e) {
-        let { projectId: t, info: n, error: r, instanceSince: s, observedAt: l } = e,
+        let { projectId: t, info: n, error: r, instanceSince: l, observedAt: s } = e,
             a = _.get(t) ?? i;
         (_.set(
             t,
             null != n
-                ? { pending: !1, info: n, error: null, observedAt: l }
-                : { ...a, pending: !1, error: r ?? "No answer", observedAt: l },
+                ? { pending: !1, info: n, error: null, observedAt: s }
+                : { ...a, pending: !1, error: r ?? "No answer", observedAt: s },
         ),
-            m(t, s, l));
+            m(t, l, s));
     },
     CONJURE_DEBUG_INSTANCE_POLL_REQUESTED: function (e) {
         let { projectId: t, requestedAt: n } = e;
@@ -199,22 +199,22 @@ let R = new C(s.h, {
         h.set(t, { phase: "pending" });
     },
     CONJURE_RESTART_AGENT_RESULT: function (e) {
-        let { projectId: t, outcome: n, reason: r, instanceSince: s, observedAt: l } = e,
+        let { projectId: t, outcome: n, reason: r, instanceSince: l, observedAt: s } = e,
             i = h.get(t)?.phase;
         if ("restarting" === n) {
             if ("pending" !== i) return !1;
-            h.set(t, { phase: "restarting", instanceSince: s ?? null, startedAt: Date.parse(l) });
+            h.set(t, { phase: "restarting", instanceSince: l ?? null, startedAt: Date.parse(s) });
         } else if ("timed_out" === n) {
             if ("restarting" !== i) return !1;
-            h.set(t, { phase: "failed", reason: r ?? "No new agent instance answered in time", observedAt: l });
-        } else h.set(t, { phase: "failed", reason: r ?? "no reason given", observedAt: l });
+            h.set(t, { phase: "failed", reason: r ?? "No new agent instance answered in time", observedAt: s });
+        } else h.set(t, { phase: "failed", reason: r ?? "no reason given", observedAt: s });
     },
     CONJURE_DEBUG_TIMING_TRACE: function (e) {
         let { projectId: t, batch: n, live: r } = e,
-            s = S.get(t) ?? [],
-            l = s.find((e) => e.id === n.trace_id) ?? null,
-            i = s
-                .filter((e) => e !== l)
+            l = S.get(t) ?? [],
+            s = l.find((e) => e.id === n.trace_id) ?? null,
+            i = l
+                .filter((e) => e !== s)
                 .concat(
                     (function (e, t, n) {
                         let r = new Map((e?.spans ?? []).map((e) => [e.id, e]));
@@ -236,22 +236,22 @@ let R = new C(s.h, {
                                     };
                                 })(r.get(e.id), e),
                             );
-                        let s = null == e || t.at >= e.as_of,
-                            l = s ? t.name : e.name;
+                        let l = null == e || t.at >= e.as_of,
+                            s = l ? t.name : e.name;
                         return {
                             id: t.trace_id,
-                            name: l,
+                            name: s,
                             started_at: t.started_at,
-                            as_of: s ? t.at : e.as_of,
+                            as_of: l ? t.at : e.as_of,
                             started_by: t.started_by,
                             spans: [...r.values()]
                                 .sort((e, t) => e.id - t.id)
-                                .map((e) => (null == e.parent && e.name !== l ? { ...e, name: l } : e)),
+                                .map((e) => (null == e.parent && e.name !== s ? { ...e, name: s } : e)),
                             dropped: Math.max(e?.dropped ?? 0, t.dropped),
-                            live: s ? n : e.live,
+                            live: l ? n : e.live,
                             category_set: "agent",
                         };
-                    })(l, n, r),
+                    })(s, n, r),
                 )
                 .sort((e, t) => t.started_at + t.as_of - (e.started_at + e.as_of))
                 .slice(0, 100)
@@ -260,7 +260,7 @@ let R = new C(s.h, {
     },
     CONJURE_CHAT_USAGE_SET: function (e) {
         let { projectId: t, turn: n } = e;
-        if (0 === (0, l.aM)(n.total)) return !1;
+        if (0 === (0, s.aM)(n.total)) return !1;
         T.set(t, n);
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {

@@ -3,8 +3,8 @@ var e = n(582128),
     a = n(803306),
     r = n(587895),
     u = n(851767),
-    o = n(808728),
-    c = n(71393),
+    c = n(808728),
+    o = n(71393),
     s = n(576705),
     d = n(287809),
     f = n(260498),
@@ -17,10 +17,10 @@ n.d(
         UC: function (t) {
             let l;
             ((l = (0, i.bG)(
-                [f.Ay, d.default, c.A, o.A, r.A, u.A, s.A],
+                [f.Ay, d.default, o.A, c.A, r.A, u.A, s.A],
                 () =>
                     (function (t) {
-                        let l = t?.guild_id == null ? null : c.A.getGuild(t.guild_id);
+                        let l = t?.guild_id == null ? null : o.A.getGuild(t.guild_id);
                         if (
                             null == t ||
                             null == l ||
