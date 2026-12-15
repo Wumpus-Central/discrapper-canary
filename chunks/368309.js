@@ -24,40 +24,40 @@ n.d(
                     onClose: t,
                     analyticsLocations: n,
                     showBetaBadge: r = !1,
-                    upsellType: y = g.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
-                    location: A,
-                    ...C
+                    upsellType: A = g.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
+                    location: y,
+                    checkoutAnalyticsSection: C,
+                    soundId: I,
+                    ...b
                 } = e,
-                I = (0, f.TM)() ? S.A : E.A,
-                { analyticsLocations: b } = (0, o.Ay)(n, a.A.PREMIUM_UPSELL),
-                v = y === g.e.SOUND_PICKER_SOUND_CLICKED;
+                N = (0, f.TM)() ? S.A : E.A,
+                { analyticsLocations: v } = (0, o.Ay)(n, a.A.PREMIUM_UPSELL),
+                T = (0, m.o)(A, C);
             (0, s.Ay)(() => {
-                (0, m.A)({ upsellType: y, location: A, analyticsLocations: b });
+                (0, m.A)({ upsellType: A, location: y, analyticsLocations: v, soundId: I });
             });
-            let N = (0, i.useCallback)(() => {
+            let k = (0, i.useCallback)(() => {
                 (h.default.track(p.HAw.PREMIUM_PROMOTION_OPENED, {
-                    location_section: p.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
+                    location_section: T ?? p.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL,
                     location_object: p.ZSU.NAVIGATION_LINK,
                 }),
                     (0, u.A)(),
                     t(),
                     (0, d.pX)(p.BVt.APPLICATION_STORE));
-            }, [t]);
+            }, [t, T]);
             return (0, l.jsx)(o.f5, {
-                value: v ? n : b,
+                value: null != T ? n : v,
                 children: (0, l.jsx)(c.A, {
                     title: x.intl.string(x.t.jGDYF0),
                     subtitle: x.intl.string(x.t["grL/hg"]),
-                    graphic: { type: "video", src: I, loop: !0, loopAt: 5 },
+                    graphic: { type: "video", src: N, loop: !0, loopAt: 5 },
                     badgeType: r ? "beta" : null,
                     badgeVariant: r ? "primary" : void 0,
-                    premiumModalAnalyticsLocation: v
-                        ? { section: p.JJy.SOUNDBOARD_SOUND_PICKER_UPSELL, object: p.ZSU.BUTTON_CTA }
-                        : void 0,
+                    premiumModalAnalyticsLocation: null != T ? { section: T, object: p.ZSU.BUTTON_CTA } : void 0,
                     secondaryCTA: x.intl.string(x.t.ZnqyZ2),
-                    onSecondaryClick: N,
+                    onSecondaryClick: k,
                     onClose: t,
-                    ...C,
+                    ...b,
                 }),
             });
         },

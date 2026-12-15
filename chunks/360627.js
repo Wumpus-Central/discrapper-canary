@@ -1,45 +1,26 @@
 var i = n(621466),
-    l = n(807348),
-    s = n(832628),
-    r = n(129230),
-    o = n(415078),
-    a = n(652215),
-    c = n(732139);
-function u(e) {
+    l = n(832628),
+    s = n(129230),
+    r = n(415078),
+    o = n(652215),
+    a = n(732139);
+function c(e) {
     return "detail" in e && 0 === e.detail ? "keyboard" : "pointer";
 }
 n.d(
     t,
     {},
     {
-        Pk: function (e) {
-            switch (e) {
-                case l.Cx.FAVORITES:
-                    return "favorites";
-                case l.Cx.FREQUENTLY_USED:
-                    return "recent";
-                case l.Cx.GUILD:
-                    return "guild";
-                case l.Cx.DEFAULTS:
-                    return "soundboard_default";
-                case l.Cx.TOP_SOUNDS:
-                    return "top_sounds";
-                case l.Cx.NITRO_PREMIUM:
-                    return "nitro_premium";
-                default:
-                    return "search";
-            }
-        },
         V$: function (e) {
             switch (e) {
-                case s.Z2.FAVORITE:
+                case l.Z2.FAVORITE:
                     return "favorites";
-                case s.Z2.RECENT:
+                case l.Z2.RECENT:
                     return "recent";
-                case s.Z2.GUILD:
-                case s.Z2.EMPTY_GUILD_UPSELL:
+                case l.Z2.GUILD:
+                case l.Z2.EMPTY_GUILD_UPSELL:
                     return "guild";
-                case s.Z2.PACK:
+                case l.Z2.PACK:
                     return "pack";
                 default:
                     return e.toLowerCase();
@@ -47,17 +28,17 @@ n.d(
         },
         m_: function (e) {
             switch (e) {
-                case c.s.FAVORITES:
+                case a.s.FAVORITES:
                     return "favorites";
-                case c.s.RECENT:
+                case a.s.RECENT:
                     return "recent";
-                case c.s.TOP_GUILD_EMOJI:
+                case a.s.TOP_GUILD_EMOJI:
                     return "top_guild";
-                case c.s.GUILD:
+                case a.s.GUILD:
                     return "guild";
-                case c.s.PACK:
+                case a.s.PACK:
                     return "pack";
-                case c.s.UNICODE:
+                case a.s.UNICODE:
                     return "standard";
                 default:
                     return e.toLowerCase();
@@ -69,13 +50,13 @@ n.d(
                 tab: n,
                 collapsed: i,
                 section: l,
-                sectionIndex: s,
-                source: o,
+                sectionIndex: r,
+                source: a,
                 guildId: c = null,
                 stickerPackId: u = null,
                 numExpressions: d,
             } = e;
-            r.default.track(a.HAw.EXPRESSION_PICKER_CATEGORY_COLLAPSE_TOGGLED, {
+            s.default.track(o.HAw.EXPRESSION_PICKER_CATEGORY_COLLAPSE_TOGGLED, {
                 location: t,
                 tab: n,
                 collapsed: i,
@@ -83,8 +64,8 @@ n.d(
                 sticker_pack_id: u,
                 num_expressions: d,
                 section: l,
-                section_index: s,
-                source: o,
+                section_index: r,
+                source: a,
             });
         },
         t_: function (e, t) {
@@ -92,21 +73,21 @@ n.d(
                 location: n,
                 tab: i,
                 section: l,
-                categoryIndex: s,
-                numCategories: o,
-                guildId: c = null,
+                categoryIndex: r,
+                numCategories: a,
+                guildId: u = null,
                 stickerPackId: d = null,
                 numExpressions: m,
             } = t;
-            r.default.track(a.HAw.EXPRESSION_PICKER_CATEGORY_SELECTED, {
+            s.default.track(o.HAw.EXPRESSION_PICKER_CATEGORY_SELECTED, {
                 location: n,
                 tab: i,
-                guild_id: c,
+                guild_id: u,
                 sticker_pack_id: d,
                 num_expressions: m,
                 section: l,
-                category_index: s,
-                num_categories: o,
+                category_index: r,
+                num_categories: a,
                 num_visible_categories: (function (e) {
                     let t = e.closest('[role="list"]'),
                         n = t?.parentElement;
@@ -119,13 +100,13 @@ n.d(
                     }
                     return s;
                 })(e.currentTarget),
-                input_method: u(e),
+                input_method: c(e),
             });
         },
         zs: function (e) {
-            if ("keyboard" === u(e)) return "keyboard";
+            if ("keyboard" === c(e)) return "keyboard";
             let t = (0, i.vq)(e.target, Element) ? e.target : null;
-            return t?.closest(`[${o.Q}]`) != null ? "preview" : "header";
+            return t?.closest(`[${r.Q}]`) != null ? "preview" : "header";
         },
     },
 );

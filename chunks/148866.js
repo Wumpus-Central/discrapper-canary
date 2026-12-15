@@ -9,12 +9,13 @@ var l = n(582128),
     d = n(129230),
     h = n(942875),
     f = n(807348),
-    m = n(458976),
-    p = n(368309),
-    g = n(797179),
-    x = n(652215),
-    S = n(682901);
-let E = {
+    m = n(316747),
+    p = n(21234),
+    g = n(368309),
+    x = n(797179),
+    S = n(652215),
+    E = n(682901);
+let A = {
     [f.Cx.SEARCH]: s.A.SOUNDBOARD_SEARCH_RESULTS_SECTION,
     [f.Cx.DEFAULTS]: s.A.SOUNDBOARD_DEFAULT_SOUNDS_SECTION,
     [f.Cx.NITRO_PREMIUM]: s.A.SOUNDBOARD_NITRO_SOUNDS_SECTION,
@@ -24,7 +25,7 @@ let E = {
     [f.Cx.TOP_SOUNDS]: s.A.SOUNDBOARD_TOP_SOUNDS_SECTION,
 };
 function y(e, t) {
-    return [...e, E[t]];
+    return [...e, A[t]];
 }
 n.d(
     t,
@@ -35,68 +36,82 @@ n.d(
                     channel: t,
                     onClose: n,
                     onSelect: s,
-                    shouldValidateSelectedSound: E,
-                    suppressPlaySound: A,
-                    shouldShowLockedSounds: C,
-                    shouldIncludeNitroPremiumSounds: I,
+                    shouldValidateSelectedSound: A,
+                    suppressPlaySound: C,
+                    shouldShowLockedSounds: I,
+                    shouldIncludeNitroPremiumSounds: b,
                 } = e,
-                { analyticsLocations: b } = (0, a.Ay)(),
+                { analyticsLocations: N } = (0, a.Ay)(),
                 { location: v } = (0, r.p)(),
-                N = l.useMemo(() => ({ ...v, section: x.JJy.SOUNDBOARD_SOUND_PICKER }), [v]),
+                T = l.useMemo(() => ({ ...v, section: S.JJy.SOUNDBOARD_SOUND_PICKER }), [v]),
                 k = (0, i.bG)([c.default], () => c.default.getCurrentUser()),
-                T = (0, u.RQ)((e) => e.searchQuery),
-                j = null != T && "" !== T,
-                _ = l.useCallback(() => {
+                _ = (0, u.RQ)((e) => e.searchQuery),
+                j = null != _ && "" !== _,
+                R = l.useCallback(() => {
                     (n(),
-                        (0, p.p)(b, {
-                            upsellType: S.e.SOUND_PICKER_SOUND_CLICKED,
-                            location: { ...N, object: x.ZSU.SOUNDBOARD_SOUND },
+                        (0, g.p)(N, {
+                            upsellType: E.e.SOUND_PICKER_SOUND_CLICKED,
+                            location: { ...T, object: S.ZSU.SOUNDBOARD_SOUND },
                         }));
-                }, [n, b, N]),
-                R = l.useCallback(
+                }, [n, N, T]),
+                O = l.useCallback(
+                    (e, t, l) => {
+                        (n(),
+                            (0, p.af)({
+                                source: p.ET.COLLECTION,
+                                subtype: j ? p.TH.SEARCH_LOCKED_SOUND : p.TH.COLLECTION_LOCKED_SOUND,
+                                sound: e,
+                                analyticsLocations: t,
+                                baseLocation: v,
+                                sectionType: l,
+                            }));
+                    },
+                    [n, j, v],
+                ),
+                P = l.useCallback(
                     (e, n, l, i) => {
-                        if ((0, h.LS)(e) && !I) return;
+                        let r = y(N, n);
+                        if ((0, h.LS)(e) && !b) return;
                         if ((0, m.do)(k, e)) {
-                            null == s && _();
+                            null == s && O(e, r, n);
                             return;
                         }
-                        if (null != s && !E) return s(e, l);
-                        let r = (0, m.Ir)(k, e, t, !1);
-                        if (null != s && E && r) s(e, l);
-                        else if (!A && r && (0, m.Au)(t))
-                            ((0, m.Ak)(e, t?.id ?? "", n, i),
+                        if (null != s && !A) return s(e, l);
+                        let a = (0, m.Ir)(k, e, t, !1);
+                        if (null != s && A && a) s(e, l);
+                        else if (!C && a && (0, m.Au)(t))
+                            ((0, m.Ak)(e, t?.id ?? "", r, i),
                                 j &&
-                                    d.default.track(x.HAw.SEARCH_RESULT_SELECTED, {
+                                    d.default.track(S.HAw.SEARCH_RESULT_SELECTED, {
                                         ...(0, o.v9)(),
-                                        search_type: x.I4_.SOUNDBOARD,
+                                        search_type: S.I4_.SOUNDBOARD,
                                         channel_id: t?.id,
-                                        query: T,
-                                        location_stack: n,
+                                        query: _,
+                                        location_stack: r,
                                     }));
                         else {
                             if ((0, m.Ir)(k, e, t)) return;
-                            C && _();
+                            I && R();
                         }
                     },
-                    [A, k, t, C, j, T, s, E, I, _],
-                ),
-                O = l.useCallback(
+                    [N, C, k, t, I, j, _, s, A, b, R, O],
+                );
+            return {
+                analyticsLocations: N,
+                analyticsLocation: T,
+                currentUser: k,
+                handleSelectItem: l.useCallback(
                     (e, t) => {
                         switch (e.item.type) {
                             case f.uq.SOUND:
-                                return R(e.item.sound, y(b, e.category), t?.shiftKey !== !0, e.item.index);
+                                return P(e.item.sound, e.category, t?.shiftKey !== !0, e.item.index);
                             case f.uq.ADD_SOUND:
-                                return (n(), (0, g.A)(e.item.guild.id));
+                                return (n(), (0, x.A)(e.item.guild.id));
                         }
                     },
-                    [b, R, n],
-                );
-            return {
-                analyticsLocations: b,
-                analyticsLocation: N,
-                currentUser: k,
-                handleSelectItem: O,
-                openPremiumUpsellForSound: _,
+                    [P, n],
+                ),
+                openPremiumUpsellForSound: R,
             };
         },
         M: y,

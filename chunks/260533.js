@@ -25,7 +25,8 @@ n.d(
             let { channel: t, isInteractive: n, analyticsLocations: S, onViewClick: N } = e,
                 C = (0, E.GV)(),
                 O = (0, A.A)(p._T),
-                R = r.useMemo(
+                R = r.useMemo(() => [...S, _.A.SOUNDBOARD_NITRO_SOUNDS_QUICK_ACCESS_BANNER], [S]),
+                y = r.useMemo(
                     () =>
                         O.slice(0, 3).map((e) => ({
                             ...e,
@@ -34,7 +35,7 @@ n.d(
                         })),
                     [O],
                 );
-            return 0 === R.length
+            return 0 === y.length
                 ? null
                 : (0, i.jsxs)("section", {
                       className: T.Ww,
@@ -83,8 +84,8 @@ n.d(
                           (0, i.jsx)(h.A, {
                               channel: t,
                               isInteractive: n,
-                              analyticsLocations: S,
-                              sounds: R,
+                              analyticsLocations: R,
+                              sounds: y,
                               onUpsellOpen: I.Ru,
                               inNitroLockedSection: !0,
                           }),

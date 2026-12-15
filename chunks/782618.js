@@ -15,7 +15,7 @@ var i = n(477900),
     I = n(253932),
     p = n(287809),
     m = n(942875),
-    g = n(458976),
+    g = n(316747),
     T = n(453997),
     S = n(792348),
     N = n(533491),
@@ -30,9 +30,10 @@ function y(e) {
             setIsChildTooltipShowing: l,
             previewSound: o,
             analyticsLocations: A,
+            channel: f,
         } = e,
-        { emojiId: f, emojiName: h } = t,
-        { text: I, icon: p } = (function (e) {
+        { emojiId: h, emojiName: I } = t,
+        { text: p, icon: m } = (function (e) {
             switch (e) {
                 case T.p.FAVORITE:
                     return {
@@ -48,24 +49,24 @@ function y(e) {
                     return { text: null, icon: null };
             }
         })(t.type),
-        m = r.useCallback(() => {
+        g = r.useCallback(() => {
             l(!0);
         }, [l]),
-        g = r.useCallback(() => {
+        S = r.useCallback(() => {
             l(!1);
         }, [l]),
-        S = (0, i.jsx)("div", {
-            onMouseEnter: m,
-            onMouseLeave: g,
-            children: (0, i.jsx)(N.PI, { sound: t, previewSound: o, analyticsLocations: A }),
-        }),
         C = (0, i.jsx)("div", {
-            onMouseEnter: null != p ? m : void 0,
-            onMouseLeave: null != p ? g : void 0,
+            onMouseEnter: g,
+            onMouseLeave: S,
+            children: (0, i.jsx)(N.PI, { sound: t, previewSound: o, analyticsLocations: A, channel: f }),
+        }),
+        y = (0, i.jsx)("div", {
+            onMouseEnter: null != m ? g : void 0,
+            onMouseLeave: null != m ? S : void 0,
             children: (0, i.jsx)(u.m, {
-                text: I,
+                text: p,
                 position: "top",
-                children: (0, i.jsx)("div", { className: R.Wo, children: p }),
+                children: (0, i.jsx)("div", { className: R.Wo, children: m }),
             }),
         });
     return n && !a
@@ -75,11 +76,11 @@ function y(e) {
                   (0, i.jsx)(_.LockIcon, {
                       size: "refresh_sm",
                       color: "currentColor",
-                      className: s()(R.C4, R.hz, R.B3, { [R.hn]: null != f || null != h }),
+                      className: s()(R.C4, R.hz, R.B3, { [R.hn]: null != h || null != I }),
                   }),
                   (0, i.jsx)("div", {
                       className: R.d7,
-                      children: (0, i.jsxs)("div", { className: R.O5, children: [S, C] }),
+                      children: (0, i.jsxs)("div", { className: R.O5, children: [C, y] }),
                   }),
               ],
           })
@@ -90,7 +91,7 @@ function y(e) {
                   (0, i.jsxs)("div", {
                       className: R.O5,
                       children: [
-                          S,
+                          C,
                           n
                               ? (0, i.jsx)(_.LockIcon, {
                                     size: "xs",
@@ -98,7 +99,7 @@ function y(e) {
                                     className: s()(R.C4, R.hz),
                                 })
                               : (0, i.jsx)(E.PlayIcon, { size: "xs", color: "currentColor", className: R.C4 }),
-                          C,
+                          y,
                       ],
                   }),
               ],
@@ -183,6 +184,7 @@ n.d(
                                 setIsChildTooltipShowing: j,
                                 previewSound: U,
                                 analyticsLocations: T,
+                                channel: n,
                             }),
                         ],
                     }),
