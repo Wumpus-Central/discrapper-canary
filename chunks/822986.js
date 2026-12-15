@@ -14135,6 +14135,7 @@ function fX(e) {
           });
 }
 let fY = {
+    logs: () => eo.default.KtPwZU,
     db: () => eo.default["7l+DFG"],
     db_preview: () => eo.default.FAuffi,
     runtime: () => eo.default["Gkl+ab"],

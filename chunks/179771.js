@@ -227,6 +227,19 @@ let a = {
         "personal.mentions.read",
         "personal.relationships.read",
     ]),
+    ADMIN_ACL_GATED: {
+        can_manage_personal_scopes: new Set([
+            "personal.activities.write",
+            "personal.dm_channels.messages.read",
+            "personal.dm_channels.messages.search",
+            "personal.dm_channels.read",
+            "personal.guilds.channels.messages.read",
+            "personal.guilds.channels.read",
+            "personal.guilds.messages.search",
+            "personal.mentions.read",
+            "personal.relationships.read",
+        ]),
+    },
     SCOPES_CAN_READ_MESSAGES: new Set([
         "dm_channels.messages.read",
         "messages.read",
