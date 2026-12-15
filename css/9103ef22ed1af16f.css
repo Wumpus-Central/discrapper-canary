@@ -55,40 +55,6 @@
     gap: 8px
 }
 
-.dmlist_FOCwq3 {
-    box-sizing: border-box;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    overflow: hidden;
-    position: relative;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    user-select: none
-}
-
-.dark_FOCwq3 {
-    background: #2b2d31
-}
-
-.light_FOCwq3 {
-    background: #f2f3f5
-}
-
-.overflowTooltip_FOCwq3 {
-    margin-inline-start: 8px;
-    max-width: 224px;
-    position: relative
-}
-
-.overflowTooltip_FOCwq3.fullWidth_FOCwq3 {
-    max-width: 100%
-}
-
-.clanTag_FOCwq3 {
-    margin-inline-start: 4px
-}
-
 .main_FOCwq3 {
     display: flex;
     flex-wrap: wrap;
@@ -226,4 +192,4 @@
     width: 2px
 }
 
-/*# sourceMappingURL=52db3a72bc3206bf.css.map*/
+/*# sourceMappingURL=9103ef22ed1af16f.css.map*/
