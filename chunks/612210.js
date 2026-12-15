@@ -70,6 +70,9 @@ n.d(
                 },
                 placed: !0 === e.view_mounts_placed,
                 missingViews: o,
+                ...(Array.isArray(e.renamable_app_channel_ids) && {
+                    renamableAppChannelIds: l(e.renamable_app_channel_ids),
+                }),
                 ...(d.length > 0 ? { newViewChannels: d } : {}),
                 ...(c.length > 0 ? { viewsWithoutAppChannel: c } : {}),
             };
@@ -79,6 +82,7 @@ n.d(
                 ? e === t
                 : e.placed === t.placed &&
                       o(e.missingViews, t.missingViews) &&
+                      o(e.renamableAppChannelIds ?? [], t.renamableAppChannelIds ?? []) &&
                       o(e.viewsWithoutAppChannel ?? [], t.viewsWithoutAppChannel ?? []) &&
                       (0, i.isEqual)(e.newViewChannels ?? [], t.newViewChannels ?? []) &&
                       e.views.length === t.views.length &&

@@ -36,7 +36,7 @@ function c(e, n, t) {
                   ...e.appChannels,
                   i(
                       (function (e, n) {
-                          let t = new Set(n.map((e) => (0, a.A)(h(e))));
+                          let t = new Set(n.map((e) => (0, a.A)(f(e))));
                           if (!t.has((0, a.A)(e))) return e;
                           for (let n = 2; ; n++) {
                               let l = ` ${n}`,
@@ -68,24 +68,34 @@ function p(e) {
     );
     return (null != e.activity && n.add(e.activity), null != e.voiceChannel && n.add(e.voiceChannel), n);
 }
-function h(e) {
+function h(e, n) {
+    if ("" === e) return "empty";
+    if (e.length > 100) return "too_long";
+    let t = (0, a.A)(e);
+    return "" === t ? "unusable" : n.has(t) ? "duplicate" : null;
+}
+function f(e) {
     let { name: n, existing: t } = e;
     return t?.recordedName ?? n.trim();
 }
-function f(e) {
+function o(e) {
     let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
     return {
         activity: e.activity,
         voice_channel: e.voiceChannel,
         app_channels: e.appChannels.map((e) => {
-            let t = h(e);
-            return null != n && e.private && d(e, n)
-                ? { name: t, view: e.view, private: !0 }
-                : { name: t, view: e.view };
+            let t = f(e),
+                l = null != n && v(e, n);
+            return {
+                name: t,
+                view: e.view,
+                ...(l && e.private && { private: !0 }),
+                ...(l && null != e.originalName && (0, a.A)(e.originalName) !== (0, a.A)(t) && { custom_name: !0 }),
+            };
         }),
     };
 }
-function o(e) {
+function d(e) {
     if (null == e || !e.placed || 0 === e.missingViews.length) return null;
     let n = new Set(e.missingViews),
         { activity: t, voiceChannel: l, appChannels: a } = e.mounts,
@@ -107,8 +117,8 @@ function o(e) {
         dropped: { activity: u(t) && null == r ? t : null, voiceChannel: u(l) && null == r ? l : null, appChannels: i },
     };
 }
-function d(e, n) {
-    return !n.some((n) => n.name === (0, a.A)(h(e)));
+function v(e, n) {
+    return !n.some((n) => n.name === (0, a.A)(f(e)));
 }
 t.d(
     n,
@@ -157,7 +167,7 @@ t.d(
                     voiceChannel: null,
                     appChannels: [],
                 };
-            let f = { ...p, activity: r(p.activity, e.views), voiceChannel: r(p.voiceChannel, e.views) };
+            let h = { ...p, activity: r(p.activity, e.views), voiceChannel: r(p.voiceChannel, e.views) };
             return u && !e.placed
                 ? (function (e, n, t) {
                       let [l] = n;
@@ -168,24 +178,24 @@ t.d(
                                   return n;
                               }),
                           ),
-                          r = new Set(e.appChannels.map((e) => (0, a.A)(h(e)))),
+                          r = new Set(e.appChannels.map((e) => (0, a.A)(f(e)))),
                           s = t.flatMap((e) => {
                               let n = (0, a.A)(e);
                               return "" === n || r.has(n) ? [] : (r.add(n), [i(e, u.has(e) ? e : l.id)]);
                           });
                       return { ...e, appChannels: [...e.appChannels, ...s].slice(0, 5) };
-                  })(f, e.views, c)
-                : f;
+                  })(h, e.views, c)
+                : h;
         },
         F7: function (e, n) {
-            return e.appChannels.filter((e) => d(e, n)).length;
+            return e.appChannels.filter((e) => v(e, n)).length;
         },
-        I8: o,
+        I8: d,
         OT: function (e, n, t) {
             let { live: a, placed: u, mounted: i } = t,
-                r = f(e, i),
+                r = o(e, i),
                 s = r.app_channels.some((e) => e.private);
-            return a && !u && !s && (0, l.isEqual)(r, f(n)) ? null : r;
+            return a && !u && !s && (0, l.isEqual)(r, o(n)) ? null : r;
         },
         RX: function (e, n) {
             let t = new Set(
@@ -199,17 +209,9 @@ t.d(
                 i = new Map(),
                 r = new Set();
             for (let n of e.appChannels) {
-                let e = h(n),
-                    t = (0, a.A)(e);
-                "" === e
-                    ? i.set(n.key, "empty")
-                    : e.length > 100
-                      ? i.set(n.key, "too_long")
-                      : "" === t
-                        ? i.set(n.key, "unusable")
-                        : r.has(t)
-                          ? i.set(n.key, "duplicate")
-                          : r.add(t);
+                let e = f(n),
+                    t = h(e, r);
+                null != t ? i.set(n.key, t) : r.add((0, a.A)(e));
             }
             return {
                 channelErrors: i,
@@ -223,10 +225,10 @@ t.d(
         },
         aN: function (e, n) {
             return e.appChannels
-                .filter((e) => d(e, n))
+                .filter((e) => v(e, n))
                 .map((e) => ({ key: e.key, label: `#${(0, a.A)(e.name)}`, isPrivate: e.private ?? !1 }));
         },
-        aO: f,
+        aO: o,
         db: function (e) {
             var n;
             let t,
@@ -234,7 +236,7 @@ t.d(
                 { personal: a = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
             if (null == e || !e.placed) return null;
             let u = e.views[0]?.id ?? null,
-                i = o(e),
+                i = d(e),
                 s =
                     null != i
                         ? i.wire
@@ -323,6 +325,7 @@ t.d(
         oH: function (e) {
             return null != e && (!e.placed || e.missingViews.length > 0);
         },
+        sr: h,
         vI: c,
         zw: function (e, n, t) {
             let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : new Set(),
@@ -333,7 +336,7 @@ t.d(
                         .map((e) => ({
                             key: e.key,
                             name: e.existing?.currentName ?? (0, a.A)(e.name),
-                            creates: d(e, t),
+                            creates: v(e, t),
                         })),
                     c = {
                         view: n,

@@ -9,7 +9,7 @@
                 socket = null;
                 supportsPublishOptions = !1;
                 open(e) {
-                    let { url: t, ticket: s, builder: o = !1, onEvent: i, onPong: n, onClose: r, onError: c } = e;
+                    let { url: t, ticket: s, builder: o = !1, onEvent: n, onPong: i, onClose: r, onError: c } = e;
                     this.close();
                     let h = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
                         a = new URLSearchParams({ ticket: s, debug: "on_demand", builder: o ? "1" : "0" }),
@@ -18,14 +18,14 @@
                         k.addEventListener("message", (e) => {
                             let t;
                             if (this.socket === k) {
-                                if ("pong" === e.data) return void n?.();
+                                if ("pong" === e.data) return void i?.();
                                 try {
                                     t = JSON.parse(e.data);
                                 } catch (e) {
                                     console.error("[conjure] ws frame parse failed", e);
                                     return;
                                 }
-                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), i(t));
+                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), n(t));
                             }
                         }),
                         k.addEventListener("error", (e) => {
@@ -48,8 +48,8 @@
                 sendUserMessage(e, t, s) {
                     let {
                         remix: o,
-                        copy: i,
-                        clarificationAnswers: n,
+                        copy: n,
+                        clarificationAnswers: i,
                         linkEmbeds: r,
                     } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                     if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
@@ -61,8 +61,8 @@
                             nonce: t,
                             attachment_ids: s,
                             remix: o,
-                            copy: i,
-                            clarification_answers: n,
+                            copy: n,
+                            clarification_answers: i,
                             link_embeds: r,
                         }),
                     );
@@ -112,6 +112,7 @@
                             ...(null != t.removedAppChannelIds && t.removedAppChannelIds.length > 0
                                 ? { removed_app_channel_ids: t.removedAppChannelIds }
                                 : {}),
+                            app_channel_renames: t.appChannelRenames,
                             ...(null != t.externalAppName ? { external_app: t.externalAppName } : {}),
                         }),
                     );
