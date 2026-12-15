@@ -65,7 +65,7 @@ n.d(
                     .map((e) => {
                         var t;
                         return s.AS.isInTypes(e, a)
-                            ? `\x01${("blockQuote" === (t = e).type ? "> " : "") + s.cv.serializeMarkdownChildren(t).join("")}`
+                            ? `\x01${e.type}:${("blockQuote" === (t = e).type ? "> " : "") + s.cv.serializeMarkdownChildren(t).join("")}`
                             : "\x02";
                     })
                     .join("\n");
