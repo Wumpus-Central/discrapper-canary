@@ -1,30 +1,28 @@
-n.d(t, { A: () => S });
+n.d(t, { A: () => g });
 var i = n(439372),
-    r = n(183636),
-    a = n(927813),
-    s = n(723702),
-    l = n(856383),
-    o = n(449010),
-    d = n(122760),
-    c = n(945810);
-let u = { questFetchJitterMs: 5 * a.A.Millis.SECOND, questHomeHeroJitterMs: 5 * a.A.Millis.SECOND },
-    _ = (0, c.mj)({
+    r = n(927813),
+    a = n(856383),
+    s = n(449010),
+    l = n(122760),
+    o = n(945810);
+let d = { questFetchJitterMs: 5 * r.A.Millis.SECOND, questHomeHeroJitterMs: 5 * r.A.Millis.SECOND },
+    c = (0, o.mj)({
         name: "2026-06-quest-fetch-reconnect-jitter",
         kind: "user",
-        defaultConfig: u,
+        defaultConfig: d,
         variations: {
-            1: { questFetchJitterMs: 60 * a.A.Millis.SECOND, questHomeHeroJitterMs: 60 * a.A.Millis.SECOND },
+            1: { questFetchJitterMs: 60 * r.A.Millis.SECOND, questHomeHeroJitterMs: 60 * r.A.Millis.SECOND },
         },
     });
-var E = n(971276);
-let A = a.A.Millis.DAY,
-    f = a.A.Millis.HOUR,
-    h = 5 * a.A.Millis.MINUTE,
-    I = 30 * a.A.Millis.MINUTE,
-    p = 5 * a.A.Millis.MINUTE,
-    m = 12 * a.A.Millis.HOUR,
-    g = 5 * a.A.Millis.MINUTE;
-class T extends i.A {
+var u = n(971276);
+let _ = r.A.Millis.DAY,
+    E = r.A.Millis.HOUR,
+    A = 5 * r.A.Millis.MINUTE,
+    f = 30 * r.A.Millis.MINUTE,
+    h = 5 * r.A.Millis.MINUTE,
+    I = 12 * r.A.Millis.HOUR,
+    p = 5 * r.A.Millis.MINUTE;
+class m extends i.A {
     instantiatedAt = Date.now();
     initialFetchTimerId = null;
     initialQuestHomeHeroFetchTimerId = null;
@@ -34,24 +32,20 @@ class T extends i.A {
     lastFetchedQuestForLocaleChangeAt = 0;
     hasHandledConnectionOpen = !1;
     _fetch(e) {
-        if (
-            (0, E.s)() &&
-            !d.A.isFetchingCurrentQuests &&
-            (l.A.addBreadcrumb({
+        (0, u.s)() &&
+            !l.A.isFetchingCurrentQuests &&
+            (a.A.addBreadcrumb({
                 category: "quests.fetch",
                 message: "QuestFetchManager._fetch triggered",
                 data: {
                     callerSource: e,
-                    storeSize: d.A.quests.size,
-                    lastFetchedCurrentQuests: d.A.lastFetchedCurrentQuests,
-                    msSinceLastFetch: Date.now() - d.A.lastFetchedCurrentQuests,
-                    isFetchingCurrentQuests: d.A.isFetchingCurrentQuests,
+                    storeSize: l.A.quests.size,
+                    lastFetchedCurrentQuests: l.A.lastFetchedCurrentQuests,
+                    msSinceLastFetch: Date.now() - l.A.lastFetchedCurrentQuests,
+                    isFetchingCurrentQuests: l.A.isFetchingCurrentQuests,
                 },
             }),
-            (0, o.N1)(),
-            (0, s.cX)() && "focused" !== r.A.getState())
-        )
-            return;
+            (0, s.N1)());
     }
     handleQuestsFetchCurrentQuestsBegin = () => {
         this.lastFetchAttemptedAt = Date.now();
@@ -65,41 +59,41 @@ class T extends i.A {
             window.clearTimeout(this.recurringFetchTimerId),
             (this.recurringFetchTimerId = window.setInterval(async () => {
                 if (
-                    (Date.now() - this.lastFetchAttemptedAt > A && this._fetch("post_connect_recurring"),
-                    (0, E.s)() && Date.now() - this.lastQuestHomeHeroFetchAttemptedAt >= f - h)
+                    (Date.now() - this.lastFetchAttemptedAt > _ && this._fetch("post_connect_recurring"),
+                    (0, u.s)() && Date.now() - this.lastQuestHomeHeroFetchAttemptedAt >= E - A)
                 )
                     try {
-                        await (0, o.Yf)();
+                        await (0, s.Yf)();
                     } catch (e) {}
-            }, I)));
-        let e = (0, E.s)(),
+            }, f)));
+        let e = (0, u.s)(),
             t = this.hasHandledConnectionOpen;
         this.hasHandledConnectionOpen = !0;
         let { questFetchJitterMs: n, questHomeHeroJitterMs: i } =
                 t && e
                     ? (function (e) {
                           let { location: t } = e;
-                          return _.getConfig({ location: t });
+                          return c.getConfig({ location: t });
                       })({ location: "QuestFetchManager" })
-                    : u,
+                    : d,
             r = Math.floor(Math.random() * n);
         if (
             ((this.initialFetchTimerId = window.setTimeout(() => {
-                Date.now() - d.A.lastFetchedCurrentQuests <= g || this._fetch("post_connect_initial");
+                Date.now() - l.A.lastFetchedCurrentQuests <= p || this._fetch("post_connect_initial");
             }, r)),
             e)
         ) {
             let e = r + Math.floor(Math.random() * i);
             this.initialQuestHomeHeroFetchTimerId = window.setTimeout(async () => {
                 try {
-                    await (0, o.Yf)();
+                    await (0, s.Yf)();
                 } catch (e) {}
             }, e);
         }
     };
     handleRunningGamesChange = () => {
-        this.instantiatedAt + m > Date.now() ||
-            d.A.lastFetchedCurrentQuests + m > Date.now() ||
+        this.instantiatedAt + I > Date.now() ||
+            l.A.lastFetchedCurrentQuests + I > Date.now() ||
             this._fetch("running_games");
     };
     handleUserSettingsProtoUpdate = (e) => {
@@ -107,7 +101,7 @@ class T extends i.A {
         !("localization" in n.proto) ||
             !t ||
             i ||
-            Date.now() - this.lastFetchedQuestForLocaleChangeAt <= p ||
+            Date.now() - this.lastFetchedQuestForLocaleChangeAt <= h ||
             ((this.lastFetchedQuestForLocaleChangeAt = Date.now()), this._fetch("user_settings"));
     };
     handleStartSession = () => {
@@ -133,4 +127,4 @@ class T extends i.A {
         LOGOUT: this.handleLogout,
     };
 }
-let S = new T();
+let g = new m();
