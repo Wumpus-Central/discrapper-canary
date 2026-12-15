@@ -22,17 +22,17 @@ let j = (0, n(945810).mj)({
 var C = n(590202),
     v = n(971649),
     f = n(108811),
-    I = n(630037),
-    p = n(855986),
+    p = n(630037),
+    I = n(855986),
     E = n(834730),
     A = n(664343),
     _ = n(573435),
     L = n(554783),
-    b = n(90084),
-    T = n(145497),
+    T = n(90084),
+    b = n(145497),
     k = n(42780),
-    R = n(287809),
-    y = n(486020),
+    y = n(287809),
+    R = n(486020),
     O = n(537975),
     M = n(146587),
     S = n(66980);
@@ -41,8 +41,8 @@ function F(e) {
 }
 function q(e) {
     let { guildId: t, isJoined: n, showBanner: l, hasNotice: a = !1 } = e,
-        { guildProfile: r, fetchGuildProfile: o } = (0, b.u)(t),
-        c = (0, p.bG)([R.default], () => R.default.getCurrentUser());
+        { guildProfile: r, fetchGuildProfile: o } = (0, T.u)(t),
+        c = (0, I.bG)([y.default], () => y.default.getCurrentUser());
     if (
         (s.useEffect(() => {
             o();
@@ -50,7 +50,7 @@ function q(e) {
         null == r)
     )
         return null;
-    let u = (0, y.V0)(r.icon) ? r.icon : y.Ay.getGuildIconURL({ id: r.id, icon: r.icon, size: 64 });
+    let u = (0, R.V0)(r.icon) ? r.icon : R.Ay.getGuildIconURL({ id: r.id, icon: r.icon, size: 64 });
     return (0, i.jsxs)("div", {
         className: d()(S.E8, { [S.lM]: n, [S.K1]: a }),
         children: [
@@ -67,6 +67,7 @@ function q(e) {
             l && (0, i.jsx)(k.J$, { profile: r, className: S.vK }),
             (0, i.jsxs)("div", {
                 className: S.XO,
+                style: { paddingTop: 59 * !!l },
                 children: [
                     (0, i.jsx)(_.Ay, {
                         mask: _.hW.CLAN_ICON,
@@ -75,7 +76,7 @@ function q(e) {
                         children: (0, i.jsx)("div", {
                             className: S.$f,
                             "aria-hidden": "true",
-                            children: (0, i.jsx)(T.j, {
+                            children: (0, i.jsx)(b.j, {
                                 guildId: r.id,
                                 guildName: r.name,
                                 guildIcon: r.icon,
@@ -122,7 +123,7 @@ function q(e) {
                                                   height: 22,
                                                   children: (0, i.jsx)("div", {
                                                       className: S.$f,
-                                                      children: (0, i.jsx)(T.j, {
+                                                      children: (0, i.jsx)(b.j, {
                                                           guildId: r.id,
                                                           guildName: r.name,
                                                           guildIcon: r.icon,
@@ -189,20 +190,20 @@ function B(e) {
     let { quest: t, sourceQuestContent: n, onClose: a } = e,
         r = t.config.taskConfigV2.tasks.ACHIEVEMENT_IN_PLATFORM,
         o = r?.entityIds[0],
-        { showBanner: p } = j.useConfig({ location: "quest_achievement_in_platform_modal" }),
+        { showBanner: I } = j.useConfig({ location: "quest_achievement_in_platform_modal" }),
         [E, A] = s.useState(!1),
         [_, L] = s.useState(null),
-        b = s.useRef(!1),
-        T = (0, v.wW)(),
+        T = s.useRef(!1),
+        b = (0, v.wW)(),
         k = t.userStatus?.completedAt != null,
-        R = (0, I.D)({
+        y = (0, p.D)({
             quest: t,
             questContent: l.uF.ACHIEVEMENT_IN_PLATFORM_MODAL,
             sourceQuestContent: n,
             shouldRedirectToQuestHome: !1,
             onCloseModal: a,
         });
-    function y(e) {
+    function R(e) {
         (0, x.r)({
             type: N.F.CLICK_INTERNAL,
             adCreativeType: c.p.QUEST,
@@ -210,18 +211,18 @@ function B(e) {
             questContentCTA: e,
             surfaceId: l.uF.ACHIEVEMENT_IN_PLATFORM_MODAL,
             sourceQuestContent: n,
-            impressionId: T(),
+            impressionId: b(),
         });
     }
     let O = (0, i.jsx)(f.A, {
         heading: M.intl.string(M.t.bnuYkB),
         subtitle: M.intl.format(M.t.VzNFbl, { serverName: t.config.messages.gameTitle }),
         ctaButton: k
-            ? { text: M.intl.string(t.userStatus?.claimedAt != null ? M.t.vTgCWx : M.t.cfY4PE), onClick: R }
+            ? { text: M.intl.string(t.userStatus?.claimedAt != null ? M.t.vTgCWx : M.t.cfY4PE), onClick: y }
             : {
                   text: M.intl.string(M.t.bnuYkB),
                   onClick: () => {
-                      null != r && (y(C.Cy.JOIN_SERVER), (0, h.A)(r.deepLink));
+                      null != r && (R(C.Cy.JOIN_SERVER), (0, h.A)(r.deepLink));
                   },
               },
         secondaryCtaButton: k
@@ -231,8 +232,8 @@ function B(e) {
                   loading: E,
                   icon: u.RefreshIcon,
                   onClick: async function () {
-                      if (!b.current) {
-                          ((b.current = !0), A(!0), L(null), y(C.Cy.DEFIBRILLATOR_IN_PLATFORM_STATUS));
+                      if (!T.current) {
+                          ((T.current = !0), A(!0), L(null), R(C.Cy.DEFIBRILLATOR_IN_PLATFORM_STATUS));
                           try {
                               let e = await (0, g.dF)(t.id);
                               null == e.completedAt && L(M.intl.string(M.t["5L6gL3"]));
@@ -243,7 +244,7 @@ function B(e) {
                                   ),
                               );
                           } finally {
-                              ((b.current = !1), A(!1));
+                              ((T.current = !1), A(!1));
                           }
                       }
                   },
@@ -252,7 +253,7 @@ function B(e) {
             children: [
                 (0, i.jsx)("div", {
                     className: d()(w.Qs, { [w.bq]: k, [w.qZ]: null != _ && !k }),
-                    children: (0, i.jsx)(q, { guildId: o, isJoined: k, showBanner: p }),
+                    children: (0, i.jsx)(q, { guildId: o, isJoined: k, showBanner: I }),
                 }),
                 null == _ || k
                     ? null

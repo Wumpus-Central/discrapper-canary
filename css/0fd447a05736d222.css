@@ -36,8 +36,8 @@
 
 .server_Onlfe1 .banner_Onlfe1 {
     display: block;
-    height: var(--space-64);
-    position: relative;
+    height: 80px;
+    position: absolute;
     width: 100%
 }
 
@@ -268,4 +268,4 @@
     padding-block: var(--space-8)
 }
 
-/*# sourceMappingURL=db56a2b530f7142d.css.map*/
+/*# sourceMappingURL=0fd447a05736d222.css.map*/
