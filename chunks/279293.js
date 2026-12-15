@@ -1,4 +1,4 @@
-(r.d(t, { x: () => eg }), r(321073));
+(r.d(t, { x: () => eM }), r(321073));
 var n,
     s,
     a,
@@ -10,14 +10,14 @@ var n,
 (r(323874), r(14289), r(35956));
 var c = r(194139),
     p = (((n = {}).SPAN = "s"), (n.MARK = "m"), (n.INFO = "i"), n);
-let h = /^[a-z][a-z0-9_]*$/,
-    m = /^[A-Za-z0-9._:-]+$/,
+let m = /^[a-z][a-z0-9_]*$/,
+    h = /^[A-Za-z0-9._:-]+$/,
     f = /^-?\d+(?:\.\d+)?$/,
     _ = new Set(Object.values(p)),
-    T = "api.total";
-function g(e) {
+    E = "api.total";
+function M(e) {
     return (function (e, t, r) {
-        if ("api" === e && "" === r) return { kind: "typed", name: T, dur: t, type: "s", start: null, fields: {} };
+        if ("api" === e && "" === r) return { kind: "typed", name: E, dur: t, type: "s", start: null, fields: {} };
         let n = (function (e) {
             let [t, ...r] = e.split(";");
             if (!t.startsWith("@") || !_.has(t.slice(1))) return null;
@@ -28,7 +28,7 @@ function g(e) {
                 let t = e.indexOf("="),
                     r = -1 === t ? e : e.slice(0, t),
                     l = -1 === t ? "" : e.slice(t + 1);
-                if (h.test(r) && m.test(l)) {
+                if (m.test(r) && h.test(l)) {
                     if ("start" === r) {
                         "i" !== n && null == a && f.test(l) && (a = Number(l));
                         continue;
@@ -41,7 +41,7 @@ function g(e) {
         return null == n ? { kind: "text", name: e, dur: t, desc: r } : { kind: "typed", name: e, dur: t, ...n };
     })(e.name, e.duration, e.description);
 }
-var M =
+var T =
         (((s = {}).START = "router.start"),
         (s.TOTAL = "router.total"),
         (s.AUTH_TRACE_GRANT = "router.auth.trace_grant"),
@@ -60,8 +60,9 @@ var M =
         (s.UPSTREAM_TRANSFORM_REQUEST = "router.upstream.transform_request"),
         (s.UPSTREAM_FETCH = "router.upstream.fetch"),
         (s.UPSTREAM_TRANSFORM_RESPONSE = "router.upstream.transform_response"),
+        (s.UPSTREAM_PREWARM = "router.upstream.prewarm"),
         s),
-    E =
+    g =
         (((a = {}).START = "conjure.start"),
         (a.TOTAL = "conjure.total"),
         (a.ROUTE_HOP = "conjure.route.hop"),
@@ -93,6 +94,9 @@ var M =
         (a.ASSET_CACHE = "conjure.asset.cache"),
         (a.ASSET_SOURCE = "conjure.asset.source"),
         (a.BUILD = "conjure.build"),
+        (a.PREWARM_STATE = "conjure.prewarm.state"),
+        (a.PREWARM_PING = "conjure.prewarm.ping"),
+        (a.PREWARM_RESULT = "conjure.prewarm.result"),
         (a.FORK_SOURCE_STATE = "conjure.fork.source_state"),
         (a.FORK_ACCEPT = "conjure.fork.accept"),
         (a.LIVE_UNAVAILABLE = "conjure.live.unavailable"),
@@ -101,30 +105,30 @@ var M =
     R = (((l = {}).MEMORY = "memory"), (l.COLO = "colo"), (l.SOURCE = "source"), l),
     A = r(204512),
     b = r(691401);
-let w = "page_request",
-    P = {
+let P = "page_request",
+    w = {
         [o.tP.PROXY_TICKET]: A.C.API,
         [o.tP.APPLICATION]: A.C.API,
         [o.tP.CSP]: A.C.APPLICATION_ROUTER,
         [o.tP.PREWARM]: A.C.APPLICATION_ROUTER,
         [o.tP.IFRAME]: A.C.UNATTRIBUTED,
-        [w]: A.C.UNATTRIBUTED,
+        [P]: A.C.UNATTRIBUTED,
     },
-    C = new Set([o.tP.PROXY_TICKET, o.tP.APPLICATION]),
-    S = "app.",
+    S = new Set([o.tP.PROXY_TICKET, o.tP.APPLICATION]),
+    C = "app.",
     O = "why_unattributed",
     y = "summary",
-    v = E.ROUTE_HOP,
-    $ = E.TOTAL,
-    N = E.APP_FETCH,
-    j = new Set([v, $, N]);
+    v = g.ROUTE_HOP,
+    $ = g.TOTAL,
+    j = g.APP_FETCH,
+    N = new Set([v, $, j]);
 function I(e) {
     return e.phases.ttfb > 0;
 }
 function U(e) {
     if (e.fromBrowserCache) return { category: A.C.BROWSER_CACHE, unattributedReason: null, children: [] };
     if (!I(e)) {
-        let t = P[e.kind],
+        let t = w[e.kind],
             r = null;
         return (
             t === A.C.UNATTRIBUTED && (r = "The browser hides this request's timing without a trace grant."),
@@ -152,20 +156,20 @@ function U(e) {
                     ((a = e),
                     (l = t),
                     (r = D(a)),
-                    C.has(a.kind)
-                        ? ((u = r), (o = l), null == (n = Y(u, T)) ? null : G("api.request", o, n, A.C.API))
+                    S.has(a.kind)
+                        ? ((u = r), (o = l), null == (n = W(u, E)) ? null : G("api.request", o, n, A.C.API))
                         : (function (e, t, r) {
-                              let n = Y(e, M.TOTAL);
+                              let n = W(e, T.TOTAL);
                               if (null == n) return null;
                               let s = Q("router.request", V(r, n.dur, null), A.C.APPLICATION_ROUTER);
-                              W(
+                              Y(
                                   s,
-                                  e.find((e) => e.name === M.START),
+                                  e.find((e) => e.name === T.START),
                               );
-                              let a = Y(e, M.UPSTREAM_FETCH);
+                              let a = W(e, T.UPSTREAM_FETCH) ?? W(e, T.UPSTREAM_PREWARM);
                               if (null == a) return s;
                               let l = B(s),
-                                  u = G(M.UPSTREAM_FETCH, l, a, A.C.NETWORK),
+                                  u = G(a.name, l, a, A.C.NETWORK),
                                   o = q(e, t, B(u), !0);
                               return (
                                   null == o
@@ -186,8 +190,8 @@ function U(e) {
                     o,
                     i = e,
                     d = t;
-                let r = P[i.kind],
-                    n = C.has(i.kind) ? null : q(D(i), L(i), d, !1);
+                let r = w[i.kind],
+                    n = S.has(i.kind) ? null : q(D(i), L(i), d, !1);
                 if (null == n)
                     return k(
                         "request.wait",
@@ -238,20 +242,20 @@ function k(e, t) {
 function D(e) {
     let t = [];
     for (let r of e.serverTiming) {
-        let e = g(r);
+        let e = M(r);
         "typed" === e.kind && t.push(e);
     }
     return t;
 }
 function L(e) {
     return e.serverTiming
-        .map((e) => g(e))
-        .filter((e) => e.name.startsWith(S) && ("text" === e.kind || e.type !== p.SPAN));
+        .map((e) => M(e))
+        .filter((e) => e.name.startsWith(C) && ("text" === e.kind || e.type !== p.SPAN));
 }
 function q(e, t, r, n) {
-    let s = Y(e, $);
+    let s = W(e, $);
     if (null == s) return null;
-    let a = Y(e, v),
+    let a = W(e, v),
         l = null,
         u = V(r, s.dur, null);
     if (null != a && n) {
@@ -264,16 +268,16 @@ function q(e, t, r, n) {
             (u = V(r, t, n.end - r.start)));
     }
     let o = Q("conjure.request", u, A.C.CONJURE_ROUTER);
-    W(
+    Y(
         o,
-        e.find((e) => e.name === E.START),
+        e.find((e) => e.name === g.START),
     );
     let i = (function (e, t) {
             let r = [];
             for (let n of e) {
                 if (
                     !n.name.startsWith("conjure.") ||
-                    j.has(n.name) ||
+                    N.has(n.name) ||
                     n.type !== p.SPAN ||
                     null == n.start ||
                     n.start < 0
@@ -285,10 +289,10 @@ function q(e, t, r, n) {
             }
             return r;
         })(e, u),
-        d = Y(e, N);
+        d = W(e, j);
     if (null != d) {
         let r = G("app.request", u, d, A.C.APP);
-        for (let t of e) t.name.startsWith(S) && t.type === p.SPAN && z(r.children, G(t.name, B(r), t, A.C.APP));
+        for (let t of e) t.name.startsWith(C) && t.type === p.SPAN && z(r.children, G(t.name, B(r), t, A.C.APP));
         if (t.length > 0) {
             var c;
             let e,
@@ -345,7 +349,7 @@ function q(e, t, r, n) {
         { hop: l, conjure: o }
     );
 }
-let x = new Set([E.APP_REQUEST]);
+let x = new Set([g.APP_REQUEST, g.PREWARM_PING]);
 function F(e, t) {
     if (e.tree.span.start !== t.tree.span.start) return e.tree.span.start - t.tree.span.start;
     let r = H(t.tree) - H(e.tree);
@@ -357,10 +361,10 @@ function K(e) {
 function H(e) {
     return K(e) - e.span.start;
 }
-function Y(e, t) {
+function W(e, t) {
     return e.find((e) => e.name === t && e.type === p.SPAN);
 }
-function W(e, t) {
+function Y(e, t) {
     if (null == t || t.type !== p.MARK) return;
     let { colo: r, isolate: n, isolate_age: s, isolate_new: a, version: l } = t.fields,
         u = [
@@ -430,7 +434,7 @@ function Q(e, t, r) {
         s = { name: e, start: t.start, end: t.end, category: r };
     return (r === A.C.UNATTRIBUTED && null != n && (s.details = { [O]: n }), { span: s, children: [] });
 }
-let X = new Set([M.START, E.START]);
+let X = new Set([T.START, g.START]);
 function Z(e) {
     var t, r;
     if (e.fromBrowserCache)
@@ -442,11 +446,11 @@ function Z(e) {
         s = [],
         a = (function (e) {
             let t = new Map();
-            for (let r of e) r.name.startsWith("conjure.") && t.set(r.name, g(r));
+            for (let r of e) r.name.startsWith("conjure.") && t.set(r.name, M(r));
             return t;
         })(e.serverTiming),
         l = (function (e) {
-            let t = e.get(E.START);
+            let t = e.get(g.START);
             if (t?.kind === "typed" && t.type === p.MARK) {
                 let e = t.fields.isolate_age;
                 return null != e && Number.isFinite(Number(e)) ? Number(e) : null;
@@ -460,7 +464,7 @@ function Z(e) {
               s.push("new Conjure isolate"))
             : (n.conjure_isolate = `warm, started ${(r = l) < 6e4 ? `${Math.round(r / 1e3)}s` : r < 36e5 ? `${Math.round(r / 6e4)}m` : `${Math.round(r / 36e5)}h`} before this request`));
     let u = (function (e) {
-        let t = e.get(E.APP_LOAD);
+        let t = e.get(g.APP_LOAD);
         if (null != t) {
             let e = ee(t, "state");
             switch (e) {
@@ -495,13 +499,13 @@ function Z(e) {
             { hits: u, misses: o } = (function (e) {
                 let t = [],
                     r = [];
-                for (let n of et(e, E.ASSET_CACHE)) {
-                    let e = g(n);
+                for (let n of et(e, g.ASSET_CACHE)) {
+                    let e = M(n);
                     ("typed" === e.kind && e.fields.layer === R.COLO ? t : r).push(n);
                 }
                 return { hits: t, misses: r };
             })(e),
-            i = et(e, E.ASSET_R2),
+            i = et(e, g.ASSET_R2),
             d = t.get("conjure.served_asset_r2");
         (u.length > 0 || o.length > 0
             ? ((r = u),
@@ -514,13 +518,13 @@ function Z(e) {
               : (t.has("conjure.served_asset_cache") || e.some((e) => "blob_cache_hit" === e.name)) &&
                 (l.asset_cache = "hit"),
             i.length > 0 && ((s = i), (l.asset_storage = `${er(s.length, "read", "reads")} in ${en(s)}ms`)));
-        let c = ee(t.get(E.ASSET_SOURCE), "asset_source");
+        let c = ee(t.get(g.ASSET_SOURCE), "asset_source");
         return (null != c && (l.asset_source = c), { details: l, missed: o.length > 0 || null != d });
     })(e.serverTiming, a);
     (Object.assign(n, o.details), o.missed && s.push("asset cache miss"));
-    let i = ee(a.get(E.BUILD), "tree");
+    let i = ee(a.get(g.BUILD), "tree");
     null != i && (n.build_tree = i);
-    let d = ee(a.get(E.BUILD), "deploy");
+    let d = ee(a.get(g.BUILD), "deploy");
     return (null != d && (n.deploy_record = d), { details: n, labels: s });
 }
 function ee(e, t) {
@@ -599,10 +603,10 @@ function eu(e, t, r) {
         c = ea((n = o.split("/").filter((e) => "" !== e))[n.length - 1] ?? null, d),
         p = { path: o };
     null != c && (p.label = c);
-    let h = es(r, d);
+    let m = es(r, d);
     return (
-        null != i && (h.host = i),
-        null != a && (h[O] = a),
+        null != i && (m.host = i),
+        null != a && (m[O] = a),
         {
             span: {
                 name: e,
@@ -611,7 +615,7 @@ function eu(e, t, r) {
                 category: s,
                 requestTiming: l,
                 attrs: p,
-                details: h,
+                details: m,
             },
             children: u,
         }
@@ -623,7 +627,7 @@ function eo(e, t) {
     return (
         n > 0 && (s = ei(Math.max(0, n - r))),
         {
-            kind: w,
+            kind: P,
             startMs: ei(t + r),
             durationMs: s,
             phases: (0, c.K)(e),
@@ -658,30 +662,30 @@ let ed = new Set([o.nW.FAILED, o.nW.TIMEOUT]),
         [o.aY.REVEALED]: !0,
         [o.aY.FRAME_REPORT]: !1,
     },
-    eh = new Set(Object.keys(ep));
-function em(e) {
-    return eh.has(e);
+    em = new Set(Object.keys(ep));
+function eh(e) {
+    return em.has(e);
 }
 function ef(e) {
     return `launch.${e}`;
 }
 let e_ = new Set([o.xo.PREFETCHED, o.xo.IN_FLIGHT]),
-    eT = new Set([o.xo.OK, o.xo.HOVER_IN_FLIGHT]);
-function eg(e) {
+    eE = new Set([o.xo.OK, o.xo.HOVER_IN_FLIGHT]);
+function eM(e) {
     var t, r, n, s;
     let a,
         l,
         c,
         p = [];
-    function h(e) {
+    function m(e) {
         let t = p.length;
         return (p.push({ id: t, ...e }), t);
     }
-    function m(e, t) {
-        let r = h({ ...e.span, parent: t });
-        for (let t of e.children) m(t, r);
+    function h(e, t) {
+        let r = m({ ...e.span, parent: t });
+        for (let t of e.children) h(t, r);
     }
-    let f = h(
+    let f = m(
         ((r = e),
         (a = u.U[r.surface].toLowerCase()),
         (l = {
@@ -697,7 +701,7 @@ function eg(e) {
                     null != e.visibleMs && (t.visible_ms = e.visibleMs),
                     null != e.visibleSource && (t.visible_source = e.visibleSource),
                     null != e.revealedMs && (t.revealed_ms = e.revealedMs));
-                let r = eP(e);
+                let r = ew(e);
                 if (
                     (null != r && (t.painted_while_hidden_ms = r),
                     null != e.appFirstPaintMs && (t.app_first_paint_ms = e.appFirstPaintMs),
@@ -720,17 +724,17 @@ function eg(e) {
         l),
     );
     for (let r of e.steps) {
-        if (!(!em((t = r.step)) || ep[t])) continue;
+        if (!(!eh((t = r.step)) || ep[t])) continue;
         let n = (function (e, t) {
-                return em(t.step) || !e_.has(t.status)
+                return eh(t.step) || !e_.has(t.status)
                     ? null
                     : (e.steps.find(
-                          (e) => e !== t && e.step === t.step && eT.has(e.status) && e.startMs <= t.startMs,
+                          (e) => e !== t && e.step === t.step && eE.has(e.status) && e.startMs <= t.startMs,
                       ) ?? null);
             })(e, r),
             s =
                 null == n
-                    ? h(
+                    ? m(
                           (function (e, t, r) {
                               var n;
                               let s = {
@@ -740,15 +744,15 @@ function eg(e) {
                                   end: eb(e, r),
                                   category: A.C.CLIENT,
                               };
-                              (em(e.step) && (s.marker = "moment"),
+                              (eh(e.step) && (s.marker = "moment"),
                                   e.status !== o.xo.OK && (s.attrs = { status: e.status }));
-                              let a = ew[e.step];
+                              let a = eP[e.step];
                               null != a && (s.attrs = { ...s.attrs, label: a });
-                              let l = eP(r);
+                              let l = ew(r);
                               return (
                                   e.step === o.aY.REVEALED &&
                                       null != l &&
-                                      (s.details = { painted_while_hidden: `${eC(l)}ms before Discord revealed it` }),
+                                      (s.details = { painted_while_hidden: `${eS(l)}ms before Discord revealed it` }),
                                   e.status === o.xo.FAILED && (s.error = "failed"),
                                   ((n = e).status === o.xo.HOVER_IN_FLIGHT ||
                                       (n.step === o.aY.APPLICATION &&
@@ -762,11 +766,11 @@ function eg(e) {
                               );
                           })(r, f, e),
                       )
-                    : h(
+                    : m(
                           (function (e, t, r, n) {
                               let s,
                                   a = eb(e, n),
-                                  l = eC(a - e.startMs),
+                                  l = eS(a - e.startMs),
                                   u = `launch ${t.step.replace(/_/g, " ")}`;
                               return {
                                   parent: r,
@@ -776,11 +780,11 @@ function eg(e) {
                                   category: A.C.CLIENT,
                                   marker: "moment",
                                   attrs: { status: e.status },
-                                  details: { waited: `${l}ms, until +${eC(a)}ms`, counted_in: `the earlier ${u} step` },
+                                  details: { waited: `${l}ms, until +${eS(a)}ms`, counted_in: `the earlier ${u} step` },
                               };
                           })(r, n, f, e),
                       );
-        for (let t of ((em(r.step) || null != n) && (s = f), r.resources))
+        for (let t of ((eh(r.step) || null != n) && (s = f), r.resources))
             !(function (t, r) {
                 let { category: n, unattributedReason: s, requestTiming: a, children: l } = U(t),
                     u = (function (e, t, r) {
@@ -792,17 +796,17 @@ function eg(e) {
                         null != u && (l.label = u);
                         let i = n;
                         if (e.kind === o.tP.IFRAME) {
-                            let t = eE(r, e);
+                            let t = eg(r, e);
                             t.ms < n &&
                                 ((i = t.ms),
-                                (a.reported_end = `+${eC(n)}ms. The browser reports this request as ending at the page's load.`),
+                                (a.reported_end = `+${eS(n)}ms. The browser reports this request as ending at the page's load.`),
                                 (a.drawn_until = eA(t)));
                         }
                         return { parent: t, name: `request.${e.kind}`, start: e.startMs, end: i, attrs: l, details: a };
                     })(t, r, e);
                 ((u.category = n), (u.requestTiming = a), null != s && (u.details = { ...u.details, [O]: s }));
-                let i = h(u);
-                for (let e of l) m(e, i);
+                let i = m(u);
+                for (let e of l) h(e, i);
             })(t, s);
     }
     let _ =
@@ -824,8 +828,8 @@ function eg(e) {
                   );
               })(e)
             : null;
-    null != _ && m(_, f);
-    let T = (function (e, t) {
+    null != _ && h(_, f);
+    let E = (function (e, t) {
             let r = e.steps.find((e) => e.step === o.aY.IFRAME_CREATED);
             if (null == r) return null;
             let n = e.steps.find((e) => e.step === o.aY.SDK_READY),
@@ -835,7 +839,7 @@ function eg(e) {
             null != n && ((s = n.startMs), (a = A.C.APP), (l = null));
             let u = r.resources.find((e) => e.kind === o.tP.IFRAME),
                 i = r.startMs,
-                c = `+${eC(i)}ms, when the iframe was created.`;
+                c = `+${eS(i)}ms, when the iframe was created.`;
             if (null == u) {
                 let t = null != e.frame ? (0, d.YK)(e.frame) : null;
                 null != t && t > r.startMs
@@ -843,7 +847,7 @@ function eg(e) {
                     : ((a = A.C.UNATTRIBUTED),
                       (l = "The browser recorded no request for the document, so this also holds it."));
             } else {
-                let t = eE(e, u);
+                let t = eg(e, u);
                 ((i = t.ms), (c = eA(t)));
             }
             if (s <= i) return null;
@@ -852,7 +856,7 @@ function eg(e) {
                 null != l && (p[O] = l), { parent: t, name: "app.page", start: i, end: s, category: a, details: p }
             );
         })(e, f),
-        g = [];
+        M = [];
     if (null != e.frame) {
         let t = (function (e, t) {
             let r = [],
@@ -874,7 +878,7 @@ function eg(e) {
             }
             return { requests: r, startedAfterLaunch: n };
         })(e.frame, e.totalMs);
-        if (((g = t.requests), null != T)) {
+        if (((M = t.requests), null != E)) {
             let r,
                 a,
                 l =
@@ -895,14 +899,14 @@ function eg(e) {
                     s > 0 &&
                         (r.requests_after_launch = `${s}. The page started these once the launch had ended, so they aren't drawn.`),
                     r);
-            T.details = { ...T.details, ...l };
+            E.details = { ...E.details, ...l };
         }
     }
-    let M = f;
-    for (let e of (null != T && (M = h(T)), g)) m(e, M);
+    let T = f;
+    for (let e of (null != E && (T = m(E)), M)) h(e, T);
     if (null != e.frame)
         for (let t of e.frame.marks)
-            h(
+            m(
                 (function (e, t, r) {
                     let n = e.name.startsWith(i.O),
                         s = n ? i.O : "app:",
@@ -917,19 +921,19 @@ function eg(e) {
                         category: n ? A.C.CONJURE_MARK : A.C.APP,
                         marker: "moment",
                     };
-                })(t, e.frame.offsetMs, M),
+                })(t, e.frame.offsetMs, T),
             );
     for (let [t, r] of [
         ["page_response", e.pageResponseMs],
         ["app_dom_ready", e.appDomReadyMs],
         ["app_first_paint", e.appFirstPaintMs],
     ])
-        null != r && h(eM(t, "moment", r, f));
+        null != r && m(eT(t, "moment", r, f));
     if (null != e.visibleMs) {
-        let t = eM("visible", "moment", e.visibleMs, f);
-        (null != e.visibleSource && (t.attrs = { source: e.visibleSource }), h(t));
+        let t = eT("visible", "moment", e.visibleMs, f);
+        (null != e.visibleSource && (t.attrs = { source: e.visibleSource }), m(t));
     }
-    let E = {
+    let g = {
         id: `frame-launch:${e.launchId}`,
         name: "App Launch",
         started_at: e.startedAt,
@@ -941,21 +945,21 @@ function eg(e) {
         category_set: "launch",
     };
     return (
-        null != e.visibleMs && (E.headline = { label: "Visible in", ms: e.visibleMs }),
+        null != e.visibleMs && (g.headline = { label: "Visible in", ms: e.visibleMs }),
         !(e.capturedMs > e.totalMs) ||
             (function (e) {
                 let t = 0;
                 for (let r of e) null != r.end && r.end > t && (t = r.end);
                 return t;
             })(p) <= e.totalMs ||
-            (h(eM("ended", "end", e.totalMs, f)), (E.ended_at = e.totalMs)),
-        E
+            (m(eT("ended", "end", e.totalMs, f)), (g.ended_at = e.totalMs)),
+        g
     );
 }
-function eM(e, t, r, n) {
+function eT(e, t, r, n) {
     return { parent: n, name: ef(e), start: r, end: r, category: A.C.CLIENT, marker: t };
 }
-function eE(e, t) {
+function eg(e, t) {
     let r = t.startMs + t.durationMs;
     if (I(t)) return { ms: r, source: "response_end" };
     let n = null;
@@ -967,17 +971,17 @@ function eR(e, t) {
     return t > e.startMs && t <= e.startMs + e.durationMs;
 }
 function eA(e) {
-    return `+${eC(e.ms)}ms, ${ec[e.source]}`;
+    return `+${eS(e.ms)}ms, ${ec[e.source]}`;
 }
 function eb(e, t) {
     return null != e.durationMs ? e.startMs + e.durationMs : e.status === o.xo.PENDING ? t.totalMs : e.startMs;
 }
-let ew = { [o.aY.IFRAME_LOAD]: "reveals the frame", [o.aY.SDK_READY]: "not needed to be visible" };
-function eP(e) {
+let eP = { [o.aY.IFRAME_LOAD]: "reveals the frame", [o.aY.SDK_READY]: "not needed to be visible" };
+function ew(e) {
     return null == e.appFirstPaintMs || null == e.revealedMs || e.revealedMs <= e.appFirstPaintMs
         ? null
         : Math.round((e.revealedMs - e.appFirstPaintMs) * 10) / 10;
 }
-function eC(e) {
+function eS(e) {
     return String(Math.round(10 * e) / 10);
 }
