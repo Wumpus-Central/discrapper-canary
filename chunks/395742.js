@@ -1,6 +1,6 @@
-(n.d(t, { A0: () => ep, Tb: () => ef, Ay: () => eg }), n(321073));
-var s,
-    a,
+(n.d(t, { A0: () => eg, Tb: () => eh, Ay: () => eE }), n(321073));
+var a,
+    s,
     i = n(477900),
     r = n(582128),
     l = n(492462),
@@ -8,14 +8,14 @@ var s,
     c = n(403581),
     o = n(793574),
     u = n(688810),
-    m = n(793943),
-    b = n(169099),
+    b = n(793943),
+    m = n(169099),
     f = n(28863),
     p = n(713271),
     h = n(506988),
     g = n(590202),
-    E = n(332560),
-    N = n(62234),
+    N = n(332560),
+    E = n(62234),
     x = n(324061),
     A = n(211824),
     R = n(464066),
@@ -23,7 +23,7 @@ var s,
     O = n(724052);
 let v = h.uF.NITRO_HOME_PERK_CARD;
 function I() {
-    (0, E.iM)({ content: v, questContentCTA: g.Cy.LEARN_MORE });
+    (0, N.iM)({ content: v, questContentCTA: g.Cy.LEARN_MORE });
 }
 function C(e, t) {
     return (0, i.jsx)(f.Anchor, { href: A.j, onClick: I, children: e }, t);
@@ -34,8 +34,8 @@ var P = n(362280),
     T = n(914313),
     y = n(216934),
     U = n(462463),
-    S = n(780964),
-    L = n(676279),
+    L = n(780964),
+    S = n(676279),
     k = n(975571),
     B = n(920050),
     V = n(852218),
@@ -52,66 +52,68 @@ var P = n(362280),
     q = n(830370);
 function $(e) {
     let { className: t, ref: n } = e,
-        s = r.useRef(null);
+        a = r.useRef(null);
     return (
         r.useImperativeHandle(n, () => ({
             play: () => {
-                s.current?.play();
+                a.current?.play();
             },
-            pause: () => s.current?.pause(),
+            pause: () => a.current?.pause(),
         })),
         (0, i.jsx)("div", {
             className: F()(t, q.k),
-            children: (0, i.jsx)(K.C, { ref: s, autoplay: !1, stateMachine: "State Machine 1", fit: "contain" }),
+            children: (0, i.jsx)(K.C, { ref: a, autoplay: !1, stateMachine: "State Machine 1", fit: "contain" }),
         })
     );
 }
-$.displayName = "PremiumRewardsBentoBoxAsset";
-var J = n(817695),
-    Z = n(612413),
-    Q = n(682901);
+(($.displayName = "PremiumRewardsBentoBoxAsset"), n(667532));
+var J = n(869649),
+    Z = n(817695),
+    Q = n(612413),
+    ee = n(682901);
 (n(92737), n(675772));
-var ee = n(577090),
-    et = n(107540),
-    en = n(30838),
+var et = n(577090),
+    en = n(107540),
+    ea = n(30838),
     es = n(952645),
-    ea = n(40694),
-    ei = n(873909),
-    er = n(336506),
-    el = n(505051);
-let ed = "/assets/035ad0fba4997f3f.svg";
-var ec = n(112992),
-    eo = n(45116),
-    eu = n(679502),
-    em = n(576765),
-    eb = n(88433),
-    ef = (((s = {}).CONTAINED = "contained"), (s.OVERLAY = "overlay"), s),
-    ep = (((a = {}).SMALL = "small"), (a.MEDIUM = "medium"), (a.LARGE = "large"), a);
-let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THREE_P_PROMOTIONS, p.N.VOICEMOD]),
-    eg = function () {
+    ei = n(783772),
+    er = n(40694),
+    el = n(873909),
+    ed = n(336506),
+    ec = n(505051);
+let eo = "/assets/035ad0fba4997f3f.svg";
+var eu = n(112992),
+    eb = n(45116),
+    em = n(679502),
+    ef = n(576765),
+    ep = n(88433),
+    eh = (((a = {}).CONTAINED = "contained"), (a.OVERLAY = "overlay"), a),
+    eg = (((s = {}).SMALL = "small"), (s.MEDIUM = "medium"), (s.LARGE = "large"), s);
+let eN = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THREE_P_PROMOTIONS, p.N.VOICEMOD]),
+    eE = function () {
         let e,
             t = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
-            { analyticsLocations: s } = (0, u.Ay)(o.A.PREMIUM_MARKETING_BENTO_BOX),
-            a = (0, U.A)({ analyticsLocations: s }),
-            f = (0, U.A)({ analyticsLocations: s, shouldOpenDisplayNameStyles: !0 }),
+            { analyticsLocations: a } = (0, u.Ay)(o.A.PREMIUM_MARKETING_BENTO_BOX),
+            s = (0, U.A)({ analyticsLocations: a }),
+            f = (0, U.A)({ analyticsLocations: a, shouldOpenDisplayNameStyles: !0 }),
             h = (0, r.useCallback)(() => {
                 (0, P.A)(X.BVt.NITRO_HOME, { search: (0, l.As)({ perk: B.XBOX_PREMIUM_PERK_CARD_ID }) });
             }, []),
-            I = (0, L.TM)(),
+            I = (0, S.TM)(),
             z = k.A.getArticleURL(X.MVz.REFERRAL_PROGRAM),
-            { shouldShowBonusOrbsUX: F, multiplier: K } = (0, T.lk)(ee.rE.NITRO_HOME_MARKETING),
+            { shouldShowBonusOrbsUX: F, multiplier: K } = (0, T.lk)(et.rE.NITRO_HOME_MARKETING),
             q = r.useRef(null),
-            ef = (0, M.b)("bento_box"),
-            ep = (function () {
+            eh = (0, M.b)("bento_box"),
+            eg = (function () {
                 let { enabled: e } = D.A.useConfig({ location: "useRecurring3PModalEligiblePartnerIds" }),
                     t = (0, G.YS)({ location: "useRecurring3PModalEligiblePartnerIds" }).functionalityEnabled,
                     { enabled: n } = H.A.useConfig({ location: "useRecurring3PModalEligiblePartnerIds" });
                 return r.useMemo(() => {
-                    let s = { [V.XY]: t, [V.KS]: e, [V.uV]: n };
-                    return V.mY.filter((e) => s[e]);
+                    let a = { [V.XY]: t, [V.KS]: e, [V.uV]: n };
+                    return V.mY.filter((e) => a[e]);
                 }, [e, t, n, void 0]);
             })().filter((e) => e !== V.uV),
-            eg = {
+            eE = {
                 serverProfiles: {
                     thumbnail: "/assets/27e5bfe55cd9ceac.png",
                     assetUrl: I
@@ -154,10 +156,10 @@ let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                         : "https://cdn.discordapp.com/assets/content/f1a6a6b7512e50f319f8749704e31d40eb06d028c854d9fb86ba89ae05cc907d.webm",
                 },
                 emojis: {
-                    thumbnail: em.A,
+                    thumbnail: ef.A,
                     assetUrl: I
                         ? "https://cdn.discordapp.com/assets/content/3f5085611f7c0ed8a1dde79c4c7f4842cd12734a4f6f7cefe043ae166257c039.mov"
-                        : eb.A,
+                        : ep.A,
                 },
                 noLimits: {
                     thumbnail:
@@ -173,7 +175,7 @@ let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                         ? "https://cdn.discordapp.com/assets/content/a3d8a5ad88850f5dbfb86dcff1844ef525771e03d2e6bf64328980a361538f05.mov"
                         : "https://cdn.discordapp.com/assets/content/1950d090a67ef578499d21526718bbbbc01d5799318f64435930ecef3e524241.webm",
                 },
-                threePPromotions: { thumbnail: ef ? (0, i.jsx)($, { ref: q }) : ed, assetUrl: ef ? void 0 : ed },
+                threePPromotions: { thumbnail: eh ? (0, i.jsx)($, { ref: q }) : eo, assetUrl: eh ? void 0 : eo },
                 youtube: {
                     thumbnail:
                         "https://cdn.discordapp.com/assets/content/67348bc7420d5ab8029fb93d7d514fcdbd39b9273c238123bb1ea90b656bfe13.webp",
@@ -182,9 +184,13 @@ let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                     thumbnail:
                         "https://cdn.discordapp.com/assets/content/6e51a46eb536e6422319f2ec4f49dc97b707b6df317f9cc144c0d2b1f4244ad0.png",
                 },
+                phoenix: {
+                    thumbnail:
+                        "https://cdn.discordapp.com/assets/content/4e736b5de6b17d0031107f1d15aeb7e7918ef6fd015faac2e7c9ef2ed2805507.png",
+                },
             },
-            eE = (0, Y.qN)("bento_box"),
-            eN =
+            ex = (0, Y.qN)("bento_box"),
+            eA =
                 ((e = (0, x.A)("bento_box")),
                 r.useMemo(
                     () =>
@@ -205,15 +211,15 @@ let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                                   }),
                                   previewImage: (0, i.jsx)("div", {
                                       className: O.U,
-                                      children: (0, i.jsx)(b.r, { alt: "", ariaHidden: !0, width: 320 }),
+                                      children: (0, i.jsx)(m.r, { alt: "", ariaHidden: !0, width: 320 }),
                                   }),
                                   actions: [
                                       {
                                           variant: "secondary",
                                           text: _.intl.string(_.t.uw9zI7),
                                           onClick: function () {
-                                              ((0, E.iM)({ content: v, questContentCTA: g.Cy.OPEN_AD_PERK_MODAL }),
-                                                  (0, N.v6)());
+                                              ((0, N.iM)({ content: v, questContentCTA: g.Cy.OPEN_AD_PERK_MODAL }),
+                                                  (0, E.v6)());
                                           },
                                       },
                                   ],
@@ -221,107 +227,107 @@ let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                             : null,
                     [e],
                 )),
-            ex = {
-                [p.N.CODE_BLURPLE]: null != eE ? eE : void 0,
-                [p.N.HEXAGON_CAMPAIGN]: null != eN ? eN : void 0,
+            eR = {
+                [p.N.CODE_BLURPLE]: null != ex ? ex : void 0,
+                [p.N.HEXAGON_CAMPAIGN]: null != eA ? eA : void 0,
                 [p.N.SERVER_PROFILES]: {
                     name: p.N.SERVER_PROFILES,
                     title: _.intl.string(_.t.I9TYMg),
                     description: _.intl.string(_.t.HMSHeH),
                     descriptionCta: _.intl.string(_.t.jVcuVY),
-                    onClick: a,
-                    previewImage: eg.serverProfiles.thumbnail,
-                    videoUrl: eg.serverProfiles.assetUrl,
+                    onClick: s,
+                    previewImage: eE.serverProfiles.thumbnail,
+                    videoUrl: eE.serverProfiles.assetUrl,
                 },
                 [p.N.REFERRAL_PROGRAM]: {
                     name: p.N.REFERRAL_PROGRAM,
                     title: _.intl.string(_.t.tPY4o9),
                     description: _.intl.format(_.t.jRPQUH, { learnMoreLink: z }),
-                    previewImage: eg.referralProgram.thumbnail,
-                    videoUrl: eg.referralProgram.assetUrl,
+                    previewImage: eE.referralProgram.thumbnail,
+                    videoUrl: eE.referralProgram.assetUrl,
                 },
                 [p.N.CUSTOM_THEMES]: {
                     name: p.N.CUSTOM_THEMES,
-                    title: _.intl.string(ea.default.XokIHM),
-                    description: _.intl.string(ea.default["7esQMC"]),
+                    title: _.intl.string(er.default.XokIHM),
+                    description: _.intl.string(er.default["7esQMC"]),
                     descriptionCta: _.intl.string(_.t.jVcuVY),
-                    previewImage: eg.customThemes.thumbnail,
+                    previewImage: eE.customThemes.thumbnail,
                     onClick: () => {
-                        (0, m.nf)(m.HP.CUSTOM_THEME);
+                        (0, b.nf)(b.HP.CUSTOM_THEME);
                     },
-                    videoUrl: eg.customThemes.assetUrl,
+                    videoUrl: eE.customThemes.assetUrl,
                 },
                 [p.N.DISPLAY_NAME_STYLES]: {
                     name: p.N.DISPLAY_NAME_STYLES,
-                    title: _.intl.string(ei.default.ABtBDQ),
-                    description: _.intl.string(ei.default.MFNXZh),
+                    title: _.intl.string(el.default.ABtBDQ),
+                    description: _.intl.string(el.default.MFNXZh),
                     descriptionCta: _.intl.string(_.t.jVcuVY),
-                    previewImage: eg.displayNameStyles.thumbnail,
+                    previewImage: eE.displayNameStyles.thumbnail,
                     onClick: f,
-                    videoUrl: eg.displayNameStyles.assetUrl,
+                    videoUrl: eE.displayNameStyles.assetUrl,
                 },
                 [p.N.SHOW_YOUR_STYLE]: {
                     name: p.N.SHOW_YOUR_STYLE,
                     title: _.intl.string(_.t.Ij3Zmv),
                     description: _.intl.string(_.t.UsOUxY),
                     descriptionCta: _.intl.string(_.t.jVcuVY),
-                    previewImage: eg.showYourStyle.thumbnail,
-                    onClick: a,
-                    videoUrl: eg.showYourStyle.assetUrl,
+                    previewImage: eE.showYourStyle.thumbnail,
+                    onClick: s,
+                    videoUrl: eE.showYourStyle.assetUrl,
                 },
                 [p.N.YOUR_SPACE]: {
                     name: p.N.YOUR_SPACE,
                     title: _.intl.string(_.t.Wme3nX),
                     description: _.intl.string(_.t["/aAIqV"]),
                     descriptionCta: _.intl.string(_.t.jVcuVY),
-                    previewImage: eg.yourSpace.thumbnail,
+                    previewImage: eE.yourSpace.thumbnail,
                     onClick: function () {
                         {
                             let { openUserSettings: e } = n(766075);
-                            e(S.X.APPEARANCE_THEME_CATEGORY, { analyticsLocations: s });
+                            e(L.X.APPEARANCE_THEME_CATEGORY, { analyticsLocations: a });
                         }
                     },
-                    videoUrl: eg.yourSpace.assetUrl,
+                    videoUrl: eE.yourSpace.assetUrl,
                 },
                 [p.N.EMOJIS]: {
                     name: p.N.EMOJIS,
                     title: _.intl.string(_.t.zY5PPb),
                     description: _.intl.string(_.t.R5Xag2),
-                    previewImage: eg.emojis.thumbnail,
-                    videoUrl: eg.emojis.assetUrl,
+                    previewImage: eE.emojis.thumbnail,
+                    videoUrl: eE.emojis.assetUrl,
                 },
                 [p.N.NO_LIMITS]: {
                     name: p.N.NO_LIMITS,
                     title: _.intl.string(_.t["6b3ydG"]),
                     description: _.intl.string(_.t["Y+IJyg"]),
-                    previewImage: eg.noLimits.thumbnail,
-                    videoUrl: eg.noLimits.assetUrl,
+                    previewImage: eE.noLimits.thumbnail,
+                    videoUrl: eE.noLimits.assetUrl,
                 },
                 [p.N.THREE_P_PROMOTIONS]: {
                     name: p.N.THREE_P_PROMOTIONS,
-                    title: ef ? _.intl.string(_.t.E4U4SS) : _.intl.string(et.default.OlObRa),
-                    description: ef ? _.intl.string(_.t["B4uSy/"]) : _.intl.string(et.default["8Gl8gP"]),
-                    descriptionCta: ef ? _.intl.string(_.t.RzWDqY) : _.intl.string(et.default.HINTfJ),
-                    previewImage: eg[p.N.THREE_P_PROMOTIONS].thumbnail,
-                    videoUrl: eg[p.N.THREE_P_PROMOTIONS].assetUrl,
+                    title: eh ? _.intl.string(_.t.E4U4SS) : _.intl.string(en.default.OlObRa),
+                    description: eh ? _.intl.string(_.t["B4uSy/"]) : _.intl.string(en.default["8Gl8gP"]),
+                    descriptionCta: eh ? _.intl.string(_.t.RzWDqY) : _.intl.string(en.default.HINTfJ),
+                    previewImage: eE[p.N.THREE_P_PROMOTIONS].thumbnail,
+                    videoUrl: eE[p.N.THREE_P_PROMOTIONS].assetUrl,
                     onClick: () =>
                         (0, w.P)({
-                            analyticsLocations: s,
-                            partnerIds: ep,
+                            analyticsLocations: a,
+                            partnerIds: eg,
                             isLocked: !0,
-                            showXboxCard: ef,
-                            title: ef ? _.intl.string(_.t.NG1e6l) : _.intl.string(_.t["7ioAjs"]),
-                            subtitle: ef
-                                ? _.intl.format(er.default.zS4GBR, {
+                            showXboxCard: eh,
+                            title: eh ? _.intl.string(_.t.NG1e6l) : _.intl.string(_.t["7ioAjs"]),
+                            subtitle: eh
+                                ? _.intl.format(ed.default.zS4GBR, {
                                       termsLink: k.A.getArticleURL(X.MVz.NITRO_2_POINT_0),
                                   })
                                 : _.intl.format(_.t.LOYRxB, {
                                       helpCenterLink: k.A.getArticleURL(X.MVz.RECURRING_PROMOTION),
                                   }),
                         }),
-                    badgeText: ef ? void 0 : _.intl.string(_.t.y2b7CA).toLocaleUpperCase(),
+                    badgeText: eh ? void 0 : _.intl.string(_.t.y2b7CA).toLocaleUpperCase(),
                     badgeVariant: "expressive",
-                    mediaRef: ef ? q : void 0,
+                    mediaRef: eh ? q : void 0,
                 },
                 [p.N.ORB_MULTIPLIER]: {
                     name: p.N.ORB_MULTIPLIER,
@@ -330,24 +336,24 @@ let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                     descriptionCta: _.intl.string(_.t.jVcuVY),
                     onClick: () => (0, y.m)({ fromContent: d.u.NITRO_HOME_PERK_CARD }),
                     badgeVariant: "expressive",
-                    previewImage: eg[p.N.ORB_MULTIPLIER].thumbnail,
-                    videoUrl: eg[p.N.ORB_MULTIPLIER].assetUrl,
+                    previewImage: eE[p.N.ORB_MULTIPLIER].thumbnail,
+                    videoUrl: eE[p.N.ORB_MULTIPLIER].assetUrl,
                 },
                 [p.N.YOUTUBE]: {
                     name: p.N.YOUTUBE,
-                    caption: (0, i.jsx)("img", { src: eu.A, alt: "YouTube Premium" }),
+                    caption: (0, i.jsx)("img", { src: em.A, alt: "YouTube Premium" }),
                     title: _.intl.string(W.default["BdIVB+"]),
                     description: _.intl.format(W.default["cCl3+a"], {
                         discountPercentage: 20,
                         months: 6,
                         helpCenterUrl: k.A.getArticleURL(X.MVz.YOUTUBE_PROMOTION),
                     }),
-                    previewImage: eg[p.N.YOUTUBE].thumbnail,
+                    previewImage: eE[p.N.YOUTUBE].thumbnail,
                     descriptionCta: _.intl.string(W.default.VwLXyT),
-                    containerClassName: el.youtubeGradient,
+                    containerClassName: ec.youtubeGradient,
                     onClick: () => {
                         (0, w.P)({
-                            analyticsLocations: s,
+                            analyticsLocations: a,
                             partnerIds: [V.NC],
                             isLocked: !0,
                             title: _.intl.string(W.default.TDZUui),
@@ -359,43 +365,60 @@ let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                 },
                 [p.N.VOICEMOD]: {
                     name: p.N.VOICEMOD,
-                    caption: (0, i.jsx)("img", { src: eo.A, alt: "Voicemod" }),
+                    caption: (0, i.jsx)("img", { src: eb.A, alt: "Voicemod" }),
                     title: _.intl.string(es.default.pkGxhZ),
                     previewImage:
                         "https://cdn.discordapp.com/assets/content/d64968f84d9c3ff6c2a731f6744e7af9e1beb7bdc9967a49749657dde0b6da45.png",
                     description: _.intl.format(es.default["4ABTfP"], {
                         termsUrl: k.A.getArticleURL(X.MVz.VOICEMOD_PROMOTION),
                     }),
-                    descriptionCta: _.intl.string(en.default.WMK6Pg),
-                    containerClassName: el.voicemodGradient,
+                    descriptionCta: _.intl.string(ea.default.WMK6Pg),
+                    containerClassName: ec.voicemodGradient,
                     onClick: () =>
                         (0, w.P)({
-                            analyticsLocations: s,
+                            analyticsLocations: a,
                             partnerIds: [V.uV],
                             isLocked: !0,
                             title: _.intl.string(es.default.AX5oOl),
-                            subtitle: _.intl.format(en.default.B1kOFr, {
+                            subtitle: _.intl.format(ea.default.B1kOFr, {
                                 termsUrl: k.A.getArticleURL(X.MVz.VOICEMOD_PROMOTION),
                             }),
                         }),
                 },
+                [p.N.PHOENIX]: {
+                    name: p.N.PHOENIX,
+                    title: _.intl.string(ei.default.JnpDLK),
+                    description: _.intl.string(ei.default.PmXq4H),
+                    previewImage: eE[p.N.PHOENIX].thumbnail,
+                    badgeText: _.intl.string(_.t.EYxi0o).toLocaleUpperCase(),
+                    badgeVariant: "inverted",
+                    actions: [
+                        {
+                            variant: "secondary",
+                            text: _.intl.string(_.t["2pG5Ga"]),
+                            onClick: () => (0, j.A)({ subscriptionTier: ee.pe.TIER_2, analyticsLocations: a }),
+                            icon: c.NitroWheelIcon,
+                            iconPosition: "start",
+                        },
+                    ],
+                },
                 [p.N.XBOX_PARTNER_PASS]: {
                     name: p.N.XBOX_PARTNER_PASS,
-                    caption: (0, i.jsx)("img", { src: ec.A, alt: "Xbox Game Pass" }),
-                    title: _.intl.string(er.default.IthhpG),
-                    description: _.intl.format(er.default.NKTF0a, {
+                    caption: (0, i.jsx)("img", { src: eu.A, alt: "Xbox Game Pass" }),
+                    title: _.intl.string(ed.default.IthhpG),
+                    description: _.intl.format(ed.default.NKTF0a, {
                         helpCenterLink: k.A.getArticleURL(X.MVz.NITRO_2_POINT_0),
                     }),
-                    previewImage: eg[p.N.XBOX_PARTNER_PASS].thumbnail,
-                    containerClassName: el.xboxGradient,
+                    previewImage: eE[p.N.XBOX_PARTNER_PASS].thumbnail,
+                    containerClassName: ec.xboxGradient,
                     actions: [
                         {
                             variant: "secondary",
                             text: _.intl.string(_.t["2pG5Ga"]),
                             onClick: () =>
                                 (0, j.A)({
-                                    subscriptionTier: Q.pe.TIER_2,
-                                    analyticsLocations: s,
+                                    subscriptionTier: ee.pe.TIER_2,
+                                    analyticsLocations: a,
                                     onSubscriptionConfirmation: h,
                                 }),
                             icon: c.NitroWheelIcon,
@@ -404,46 +427,47 @@ let eh = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                     ],
                 },
             };
-        function eA(e) {
-            let t = ex[e];
+        function e_(e) {
+            let t = eR[e];
             if (null == t) throw Error(`useBentoBoxes: missing bento config for ${e}`);
             return t;
         }
-        let eR = (function (e) {
+        let eO = (function (e) {
                 let t = (0, G.YS)({ location: "bento_box" }).functionalityEnabled,
-                    n = (0, Z.m)({ location: "bento_box" }),
-                    s = (0, M.b)("bento_box"),
-                    { enabled: a } = D.A.useConfig({ location: "bento_box" }),
+                    n = (0, Q.m)({ location: "bento_box" }),
+                    a = (0, M.b)("bento_box"),
+                    { enabled: s } = D.A.useConfig({ location: "bento_box" }),
                     i = null != (0, Y.qN)("bento_box"),
                     r = (0, x.A)("bento_box"),
                     { enabled: l } = H.A.useConfig({ location: "bento_box" }),
-                    { enabled: d } = J.A.useConfig({ location: "bento_box" }),
-                    c = [
+                    { enabled: d } = Z.A.useConfig({ location: "bento_box" }),
+                    c = (0, J.q)("bento_box"),
+                    o = [
                         ...(n ? [p.N.YOUTUBE] : []),
                         ...(l && d ? [p.N.VOICEMOD] : []),
-                        ...(s && n ? [p.N.XBOX_PARTNER_PASS] : []),
+                        ...(a && n ? [p.N.XBOX_PARTNER_PASS] : []),
                         ...(i ? [p.N.CODE_BLURPLE] : []),
-                        ...(t || a ? [p.N.THREE_P_PROMOTIONS] : []),
+                        ...(t || s ? [p.N.THREE_P_PROMOTIONS] : []),
                         ...(e ? [p.N.ORB_MULTIPLIER] : []),
                         p.N.DISPLAY_NAME_STYLES,
                         p.N.CUSTOM_THEMES,
                         p.N.SERVER_PROFILES,
                         p.N.REFERRAL_PROGRAM,
                     ];
-                return (r && c.splice(1, 0, p.N.HEXAGON_CAMPAIGN), c);
+                return (c && o.unshift(p.N.PHOENIX), r && o.splice(1, 0, p.N.HEXAGON_CAMPAIGN), o);
             })(F),
-            e_ = [],
-            eO = eR.filter((e) => eh.has(e)).length >= 3,
-            ev = t ? null : eR[0];
-        null != ev && e_.push([eA(ev)]);
-        let eI = eR.slice(+!t, t ? 2 : 3);
-        1 === eI.length ? e_.push([eA(eI[0])]) : 2 === eI.length && e_.push([eA(eI[0]), eA(eI[1])]);
-        let eC = eO ? eR.slice(t ? 2 : 3, t ? 4 : 5) : [];
+            ev = [],
+            eI = eO.filter((e) => eN.has(e)).length >= 3,
+            eC = t ? null : eO[0];
+        null != eC && ev.push([e_(eC)]);
+        let eP = eO.slice(+!t, t ? 2 : 3);
+        1 === eP.length ? ev.push([e_(eP[0])]) : 2 === eP.length && ev.push([e_(eP[0]), e_(eP[1])]);
+        let eM = eI ? eO.slice(t ? 2 : 3, t ? 4 : 5) : [];
         return (
-            1 === eC.length ? e_.push([eA(eC[0])]) : 2 === eC.length && e_.push([eA(eC[0]), eA(eC[1])]),
+            1 === eM.length ? ev.push([e_(eM[0])]) : 2 === eM.length && ev.push([e_(eM[0]), e_(eM[1])]),
             {
-                whatsNewBoxes: [...e_],
-                bestOfBoxes: [[eA(p.N.SHOW_YOUR_STYLE)], [eA(p.N.YOUR_SPACE)], [eA(p.N.EMOJIS), eA(p.N.NO_LIMITS)]],
+                whatsNewBoxes: [...ev],
+                bestOfBoxes: [[e_(p.N.SHOW_YOUR_STYLE)], [e_(p.N.YOUR_SPACE)], [e_(p.N.EMOJIS), e_(p.N.NO_LIMITS)]],
             }
         );
     };

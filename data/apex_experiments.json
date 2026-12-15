@@ -6480,6 +6480,22 @@
     }
   },
   {
+    "name": "2026-12-phoenix-nitro-marketing",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-phoenix-rollout-desktop",
     "kind": "user",
     "defaultConfig": null,

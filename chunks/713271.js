@@ -15,5 +15,6 @@ var i,
         (i.CODE_BLURPLE = "codeBlurple"),
         (i.HEXAGON_CAMPAIGN = "hexagonCampaign"),
         (i.VOICEMOD = "voicemod"),
+        (i.PHOENIX = "phoenix"),
         i);
 n.d(t, {}, { N: l });
