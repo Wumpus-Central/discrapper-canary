@@ -1,5 +1,5 @@
 (n(323874), n(14289), n(35956));
-var i = n(430593),
+var i = n(938822),
     r = n(935213);
 n.d(
     t,
@@ -7,7 +7,7 @@ n.d(
     {
         s: function (e) {
             let t,
-                n = i.A.getGrant();
+                n = (0, i.f)();
             if (null == n) return e;
             try {
                 t = new URL(e);

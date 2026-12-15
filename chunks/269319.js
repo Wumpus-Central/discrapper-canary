@@ -2,18 +2,18 @@ n(321073);
 var i = n(439372),
     r = n(333807),
     a = n(990588),
-    s = n(967657),
+    s = n(731640),
     l = n(182025),
     o = n(730929);
 let d = new Set(),
     c = new Map();
 async function u(e) {
-    let { launchId: t, frameId: n, applicationId: i, iframeId: d } = e,
-        c = ["app:"];
-    (0, r.A)(i) && c.push(o.O);
-    let u = await (0, a.r)(d, c),
-        _ = (0, s.zN)(n);
-    null != _ && _.launchId === t && _.event({ step: l.aY.FRAME_REPORT, timings: u });
+    let { launchId: t, frameId: n, applicationId: i, iframeId: d, requestNumber: c } = e,
+        u = ["app:"];
+    (0, r.A)(i) && u.push(o.O);
+    let _ = await (0, a.r)(d, u),
+        E = (0, s.zN)(n);
+    null != E && E.launchId === t && E.event({ step: l.aY.FRAME_REPORT, request: c, timings: _ });
 }
 async function _(e) {
     d.has(e.iframeId) ? await u(e) : c.set(e.iframeId, e);
@@ -22,7 +22,7 @@ async function E(e) {
     let { iframeId: t } = e;
     d.add(t);
     let n = (0, s.Ww)(t);
-    n?.event({ step: l.aY.SHIM_CONNECTED });
+    n?.event({ step: l.aY.SHIM_CONNECTED, iframeId: t });
     let i = c.get(t);
     null != i && (c.delete(t), await u(i));
 }

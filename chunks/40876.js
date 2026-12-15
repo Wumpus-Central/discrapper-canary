@@ -151,8 +151,16 @@ let r = {
         inlineRequire: () => n(269319).A,
     },
     FrameLaunchTimingManager: {
-        actions: ["FRAME_LAUNCH_START", "FRAME_LAUNCH", "FRAME_LAUNCH_FAIL", "FRAME_STOP", "LOGOUT", "CHANNEL_SELECT"],
-        inlineRequire: () => n(967657).Ay,
+        actions: [
+            "FRAME_LAUNCH_START",
+            "FRAME_LAUNCH",
+            "FRAME_LAUNCH_FAIL",
+            "FRAME_POOL_VISIBILITY_UPDATE",
+            "FRAME_STOP",
+            "LOGOUT",
+            "CHANNEL_SELECT",
+        ],
+        inlineRequire: () => n(731640).Ay,
         neverLoadBeforeConnectionOpen: !0,
     },
     EmbeddedAppShimManager: {

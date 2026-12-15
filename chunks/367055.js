@@ -714,7 +714,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 695601, Version Hash: e25e29e3d6972ee6e81042dd9b62678188f21c08`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 695604, Version Hash: 7b37fde9bfc1b7c6bd18f047850db28f6924671b`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -786,7 +786,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "695601";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "695604";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3324,8 +3324,8 @@ let ry = (0, rn.Fe)({
                 n.e(914454),
                 n.e(459506),
                 n.e(907758),
-                n.e(875363),
                 n.e(95035),
+                n.e(875363),
                 n.e(370036),
                 n.e(938058),
                 n.e(815341),
@@ -3342,7 +3342,7 @@ let ry = (0, rn.Fe)({
                 n.e(948312),
                 n.e(864905),
                 n.e(82240),
-                n.e(303123),
+                n.e(562516),
                 n.e(177119),
                 n.e(12613),
                 n.e(379786),
@@ -4002,8 +4002,8 @@ let ry = (0, rn.Fe)({
                 n.e(914454),
                 n.e(459506),
                 n.e(907758),
-                n.e(875363),
                 n.e(95035),
+                n.e(875363),
                 n.e(370036),
                 n.e(815341),
                 n.e(164623),
@@ -4016,7 +4016,7 @@ let ry = (0, rn.Fe)({
                 n.e(300857),
                 n.e(864905),
                 n.e(82240),
-                n.e(303123),
+                n.e(562516),
                 n.e(526354),
             ]).then(n.bind(n, 334123)),
         webpackId: 334123,
@@ -17859,7 +17859,7 @@ let py = "isHideDevBanner",
                     className: t_()(pR.Wz, pR.mr),
                     children: [
                         (0, D.jsx)(pO, { className: pR.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "695601" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "695604" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -22457,8 +22457,8 @@ let Sv = (0, t$.Fe)({
                 n.e(914454),
                 n.e(459506),
                 n.e(907758),
-                n.e(875363),
                 n.e(95035),
+                n.e(875363),
                 n.e(370036),
                 n.e(815341),
                 n.e(164623),
@@ -22471,7 +22471,7 @@ let Sv = (0, t$.Fe)({
                 n.e(300857),
                 n.e(864905),
                 n.e(82240),
-                n.e(303123),
+                n.e(562516),
                 n.e(956641),
                 n.e(104438),
                 n.e(203379),
@@ -42419,7 +42419,7 @@ function Pv(e) {
         }
     }
 }
-var PP = n(967657),
+var PP = n(731640),
     PM = n(182025),
     PU = n(440454);
 let Pw = 10 * iE.A.Millis.SECOND,
@@ -42683,7 +42683,7 @@ class PB extends el.EventEmitter {
                         r());
                 })(r),
                 this.emit("connect", r),
-                (0, PP.Ww)(e.iframeId)?.event({ step: PM.aY.READY, iframeId: e.iframeId }),
+                (0, PP.Ww)(e.iframeId)?.event({ step: PM.aY.SDK_READY }),
                 this.logger.info(`Socket Validated: ${r.id}`));
         } catch (e) {
             throw (this.logger.info(`Socket Closed: ${r.id}, ${e.message}`), e);

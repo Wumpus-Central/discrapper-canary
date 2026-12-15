@@ -30,6 +30,7 @@ r.d(
             return 0 === e ? "0" : o(e);
         },
         LK: function (e) {
+            if (null != e.headline) return `${e.headline.label} ${(e.headline.ms / 1e3).toFixed(2)}s`;
             let t = (0, s.bM)(e)?.end;
             return null != t ? `${(t / 1e3).toFixed(2)}s` : (0, s.lp)(e) ? "interrupted" : "still running";
         },

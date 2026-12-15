@@ -77,6 +77,10 @@ n.d(
     t,
     {},
     {
+        DA: function (e) {
+            let t = e.navigation?.domContentLoadedEventStart;
+            return null == t || t <= 0 ? null : I(e.offsetMs + t);
+        },
         PO: function (e) {
             let t = e.navigation?.loadEventEnd;
             return null == t || t <= 0 ? null : I(e.offsetMs + t);

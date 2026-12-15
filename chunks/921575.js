@@ -1,13 +1,13 @@
 n.d(t, { v: () => u });
 var i = n(727522),
     r = n(873727),
-    l = n(430593),
+    l = n(938822),
     s = n(284009),
     a = n.n(s),
     o = n(991690);
 function u(e, t) {
     let n = (0, i.useMemoOne)(() => (0, r._n)(), [e.data.url]),
-        s = (0, i.useMemoOne)(() => l.A.getGrant(), [e.data.proxyTicket]);
+        s = (0, i.useMemoOne)(() => (0, l.f)(), [e.data.proxyTicket]);
     return (function (e, t) {
         var n;
         let i,

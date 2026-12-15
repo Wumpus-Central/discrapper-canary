@@ -1,7 +1,7 @@
 (n(323874), n(14289), n(35956));
 var i = n(51906),
     r = n(620632),
-    a = n(430593),
+    a = n(938822),
     s = n(436845),
     l = n(46653),
     o = n(956518),
@@ -30,7 +30,7 @@ async function A(e, t, n, l) {
         null != t && (u.channel_id = t),
         null != n && (u.surface = n));
     let _ = (function () {
-        let e = a.A.getGrant();
+        let e = (0, a.f)();
         if (null != e) return { [c.T]: e };
     })();
     return (await r.Bo.post({ url: d.Rsh.APPLICATION_PROXY_TICKET(e), body: u, headers: _, rejectWithError: !0 })).body

@@ -6,13 +6,14 @@ var i,
     o,
     d,
     c,
-    u =
+    u,
+    _ =
         (((i = {}).SIDEBAR_MOUSEDOWN = "sidebar_mousedown"),
         (i.NAVIGATION = "navigation"),
         (i.CONJURE_PREVIEW_PREFETCH = "conjure_preview_prefetch"),
         (i.LAUNCH_FRAME = "launch_frame"),
         i),
-    _ =
+    E =
         (((r = {}).PROXY_TICKET = "proxy_ticket"),
         (r.CSP = "csp"),
         (r.APPLICATION = "application"),
@@ -22,10 +23,13 @@ var i,
         (r.IFRAME_LOAD = "iframe_load"),
         (r.HANDSHAKE = "handshake"),
         (r.SHIM_CONNECTED = "shim_connected"),
-        (r.READY = "ready"),
+        (r.SDK_READY = "sdk_ready"),
+        (r.FRAME_SHOWN = "frame_shown"),
+        (r.FRAME_PLACED = "frame_placed"),
+        (r.REVEALED = "revealed"),
         (r.FRAME_REPORT = "frame_report"),
         r),
-    E =
+    A =
         (((a = {}).OK = "ok"),
         (a.CACHED = "cached"),
         (a.SKIPPED = "skipped"),
@@ -36,14 +40,14 @@ var i,
         (a.FAILED = "failed"),
         (a.PENDING = "pending"),
         a),
-    A =
+    f =
         (((s = {}).PROXY_TICKET = "proxy_ticket"),
         (s.PREWARM = "prewarm"),
         (s.CSP = "csp"),
         (s.APPLICATION = "application"),
         (s.IFRAME = "iframe"),
         s),
-    f =
+    h =
         (((l = {}).READY = "ready"),
         (l.FAILED = "failed"),
         (l.TIMEOUT = "timeout"),
@@ -52,7 +56,7 @@ var i,
         (l.REUSED = "reused"),
         (l.ABANDONED = "abandoned"),
         l),
-    h =
+    I =
         (((o = {}).SETTLED = "settled"),
         (o.CAPPED = "capped"),
         (o.FAILED = "failed"),
@@ -62,6 +66,7 @@ var i,
         (o.REUSED = "reused"),
         (o.ABANDONED = "abandoned"),
         o),
-    I = (((d = {}).HOST = "host"), (d.SHIM = "shim"), d),
-    p = (((c = {}).NOT_REQUESTED = "not_requested"), (c.RECEIVED = "received"), (c.MISSING = "missing"), c);
-n.d(t, {}, { Lz: p, Vj: h, aY: _, cu: u, d1: I, nW: f, tP: A, xo: E });
+    p = (((d = {}).HOST = "host"), (d.SHIM = "shim"), d),
+    m = (((c = {}).REVEALED = "revealed"), (c.APP_FIRST_PAINT = "app_first_paint"), c),
+    g = (((u = {}).NOT_REQUESTED = "not_requested"), (u.RECEIVED = "received"), (u.MISSING = "missing"), u);
+n.d(t, {}, { EP: m, Lz: g, Vj: I, aY: E, cu: _, d1: p, nW: h, tP: f, xo: A });
