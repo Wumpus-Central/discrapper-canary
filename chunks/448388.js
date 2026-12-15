@@ -782,7 +782,7 @@ function e3(e) {
                 return t;
             });
         },
-        (e, t, n) => {
+        (e, t, n, i, s) => {
             e.user.bot
                 ? eQ({ type: "LOGOUT" })
                 : eA.A.ready.measure(() => {
@@ -823,10 +823,10 @@ function e3(e) {
                               a = e.guilds
                                   .filter((e) => !0 === e.unavailable && !0 !== e.geo_restricted)
                                   .map((e) => e.id),
-                              s = e.guilds.filter((e) => !0 !== e.unavailable),
-                              l = e.guilds.filter((e) => !0 === e.geo_restricted),
-                              o = null == e.user_settings_proto ? void 0 : (0, ed.Gd)(e.user_settings_proto),
-                              d =
+                              l = e.guilds.filter((e) => !0 !== e.unavailable),
+                              o = e.guilds.filter((e) => !0 === e.geo_restricted),
+                              d = null == e.user_settings_proto ? void 0 : (0, ed.Gd)(e.user_settings_proto),
+                              c =
                                   e.notification_settings?.declarative_settings_proto == null
                                       ? void 0
                                       : ec(e.notification_settings.declarative_settings_proto);
@@ -838,7 +838,7 @@ function e3(e) {
                                   staticAuthSessionId: e.static_client_session_id,
                                   user: e.user,
                                   users: e.users,
-                                  guilds: s,
+                                  guilds: l,
                                   initialPrivateChannels: i,
                                   unavailableGuilds: a,
                                   readState: e.read_state,
@@ -852,20 +852,21 @@ function e3(e) {
                                   connectedAccounts: e.connected_accounts,
                                   guildExperiments: e.guild_experiments,
                                   apexExperiments: e.apex_experiments ?? void 0,
+                                  previousInstallation: s,
                                   requiredAction: e.required_action,
                                   consents: e.consents,
                                   sessions: e0(e.sessions ?? []),
                                   pendingPayments: e.pending_payments,
                                   countryCode: e.country_code ?? void 0,
                                   guildJoinRequests: e.guild_join_requests ?? [],
-                                  userSettingsProto: o,
+                                  userSettingsProto: d,
                                   apiCodeVersion: e.api_code_version,
                                   auth: e.auth,
                                   notificationSettings: {
                                       flags: e.notification_settings.flags,
-                                      declarativeSettings: d,
+                                      declarativeSettings: c,
                                   },
-                                  geoRestrictedGuilds: l,
+                                  geoRestrictedGuilds: o,
                                   explicitContentScanVersion: e.explicit_content_scan_version,
                                   failedStates: e.failed_states,
                                   linkedUsers: e.linked_users ?? void 0,
@@ -891,8 +892,12 @@ function e3(e) {
                   });
         },
     ),
-    ez(["STATE_UPDATE"], (e) => {
-        eQ({ type: "CONNECTION_OPEN_STATE_UPDATE", apexExperiments: e.apex_experiments ?? void 0 });
+    ez(["STATE_UPDATE"], (e, t, n, i, r) => {
+        eQ({
+            type: "CONNECTION_OPEN_STATE_UPDATE",
+            apexExperiments: e.apex_experiments ?? void 0,
+            previousInstallation: r,
+        });
     }),
     ez(["EXPERIMENT_SESSION_OVERRIDE_CREATE"], (e) => {
         l.h.dispatch({

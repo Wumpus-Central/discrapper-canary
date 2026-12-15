@@ -261,7 +261,7 @@ if (null == i)
     (l = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == s.release_channel || "" === s.release_channel) &&
         (s.release_channel = l.split("-")[0]),
-    isNaN((I = parseInt("696202", 10))) || (s.client_build_number = I),
+    isNaN((I = parseInt("696215", 10))) || (s.client_build_number = I),
     null == (a = H?.app.getBuildNumber()) || isNaN(a) || (s.native_build_number = a),
     (s.client_event_source = (function () {
         try {
@@ -1174,7 +1174,10 @@ let eM = new Set([
                 client_state: { guild_versions: {} },
             },
         });
-        (performance.mark("FastConnect-identify-sent"), t.send(_), (E.identify = !0));
+        (performance.mark("FastConnect-identify-sent"),
+            t.send(_),
+            (E.installationToken = "string" == typeof o && "" !== o ? o : void 0),
+            (E.identify = !0));
     };
     r ? s() : (t.onopen = s);
 })();

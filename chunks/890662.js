@@ -1467,6 +1467,10 @@ class eK {
             preloadPromise: null,
             preloadedData: null,
             receivedAt: (0, eI.tB)(),
+            previousInstallation:
+                ("READY" === t || "STATE_UPDATE" === t) && e.apex_experiments?.installation != null
+                    ? this.socket.identifyInstallationToken
+                    : void 0,
         };
         (this.queue.push(i), this.maybePreload(i) || this.scheduleFlush(t));
     }
@@ -1578,21 +1582,21 @@ class eK {
     }
     dispatchOne(e) {
         var t, n;
-        let { data: i, type: r, compressionAnalytics: a, preloadedData: s, receivedAt: l } = e,
-            o = performance.now();
+        let { data: i, type: r, compressionAnalytics: a, preloadedData: s, receivedAt: l, previousInstallation: o } = e,
+            d = performance.now();
         if (this.socket.connectionState === D.A.RESUMING) {
-            let e = o - this.resumeAnalytics.lastUpdateTime;
+            let e = d - this.resumeAnalytics.lastUpdateTime;
             (0 === this.resumeAnalytics.numEvents
                 ? (this.resumeAnalytics.initialWaitTime = e)
                 : e > this.resumeAnalytics.largestWaitTime && (this.resumeAnalytics.largestWaitTime = e),
                 (this.resumeAnalytics.totalWaitTime += e),
-                (this.resumeAnalytics.lastUpdateTime = o),
+                (this.resumeAnalytics.lastUpdateTime = d),
                 (this.resumeAnalytics.numEvents += 1));
         }
         if ((ep.A.flush(r, i), "READY" === r)) {
             let e,
                 n,
-                d = (function (e) {
+                u = (function (e) {
                     let t = Date.now(),
                         {
                             guilds: n,
@@ -1655,7 +1659,7 @@ class eK {
                         }
                     );
                 })(i);
-            (this.getDispatchHandler(r)?.dispatch(i, r, s, l),
+            (this.getDispatchHandler(r)?.dispatch(i, r, s, l, o),
                 (t = this.socket),
                 (e = (function (e) {
                     let { _trace: t } = e,
@@ -1705,10 +1709,10 @@ class eK {
                             { num_guilds: t.length, num_guild_channels: i, num_guild_category_channels: n }
                         );
                     })(i),
-                    ...d,
-                    duration_ms_since_identify_start: o - t.identifyStartTime,
-                    duration_ms_since_connection_start: o - t.connectionStartTime,
-                    duration_ms_since_emit_start: Date.now() - o,
+                    ...u,
+                    duration_ms_since_identify_start: d - t.identifyStartTime,
+                    duration_ms_since_connection_start: d - t.connectionStartTime,
+                    duration_ms_since_emit_start: Date.now() - d,
                     is_reconnect: t.hasConnectedOnce,
                     is_fast_connect: t.isFastConnect,
                     did_force_clear_guild_hashes: t.didForceClearGuildHashes,
@@ -1739,8 +1743,10 @@ class eK {
                       ),
                   this.socket.handleResumeDispatched(),
                   (this.resumeAnalytics = eh()))
-                : this.getDispatchHandler(r)?.dispatch(i, r, s, l);
-        this.socket.connectionState === D.A.RESUMING && (this.resumeAnalytics.dispatchTime += performance.now() - o);
+                : "STATE_UPDATE" === r
+                  ? this.getDispatchHandler(r)?.dispatch(i, r, s, l, o)
+                  : this.getDispatchHandler(r)?.dispatch(i, r, s, l);
+        this.socket.connectionState === D.A.RESUMING && (this.resumeAnalytics.dispatchTime += performance.now() - d);
     }
     clear() {
         ((this.paused = !1), (this.queue.length = 0));
@@ -2127,6 +2133,7 @@ class tA extends eQ {
     identifyCompressedByteSize = 0;
     analytics = {};
     identifyCount = 0;
+    identifyInstallationToken;
     resumeUrl = null;
     iosGoingAwayEventCount = 0;
     failedConnectAttempts = 0;
@@ -2223,67 +2230,69 @@ class tA extends eQ {
             null != a && d.searchParams.append("compress", a),
             !(function (e) {
                 let t,
-                    { gatewayURL: n, newCallback: i, onOpen: r, onMessage: a, onError: s, onClose: l } = e;
+                    n,
+                    { gatewayURL: i, newCallback: r, onOpen: a, onMessage: s, onError: l, onClose: o } = e;
                 tr.enableNativeLogger(!0);
-                let o = window._ws,
-                    d = !1,
+                let d = window._ws,
                     c = !1,
-                    u = null,
+                    u = !1,
                     _ = null;
-                if (((window._ws = null), null != o)) {
-                    t = o.ws;
-                    let e = o.state.userId,
-                        i = null != e && null != ts && e !== ts;
-                    if (o.state.gateway !== n)
-                        (tr.verbose(`[FAST CONNECT] gatewayURL mismatch: ${o.state.gateway} !== ${n}`),
+                if (((window._ws = null), null != d)) {
+                    t = d.ws;
+                    let e = d.state.userId,
+                        r = null != e && null != ts && e !== ts;
+                    if (d.state.gateway !== i)
+                        (tr.verbose(`[FAST CONNECT] gatewayURL mismatch: ${d.state.gateway} !== ${i}`),
                             t.close(1e3),
                             (t = null));
-                    else if (i)
+                    else if (r)
                         (tr.log(
                             `[FAST CONNECT] refusing to adopt socket: identified user ${e} does not match switch target ${ts}`,
                         ),
                             t.close(1e3),
                             (t = null));
                     else {
-                        let e = { ...o.state };
-                        (null != e.messages &&
-                            (e.messages = e.messages.map((e) =>
-                                null != e.data && "string" == typeof e.data
-                                    ? { ...e, data: e.data.substring(0, 100) }
-                                    : e,
-                            )),
+                        let { installationToken: e, ...t } = d.state;
+                        ((n = e),
+                            null != t.messages &&
+                                (t.messages = t.messages.map((e) =>
+                                    null != e.data && "string" == typeof e.data
+                                        ? { ...e, data: e.data.substring(0, 100) }
+                                        : e,
+                                )),
                             tr.log("[FAST CONNECT] successfully took over websocket, state:", {
-                                ...e,
-                                messages: e.messages?.length,
+                                ...t,
+                                messages: t.messages?.length,
                             }),
-                            (d = o.state.open),
-                            (c = o.state.identify),
-                            (u = o.state.messages),
-                            (_ = o.state.clientState));
+                            (c = d.state.open),
+                            (u = d.state.identify),
+                            (_ = d.state.messages));
                     }
                 }
                 if (
-                    (null == t && ((t = (0, eZ.A)(n)).binaryType = "arraybuffer"),
-                    i(t),
-                    (t.onopen = () => r(c, _)),
-                    (t.onmessage = a),
-                    (t.onclose = l),
-                    (t.onerror = s),
-                    d && r(c, _),
-                    null != u)
+                    (null == t && ((t = (0, eZ.A)(i)).binaryType = "arraybuffer"),
+                    r(t),
+                    (t.onopen = () => a(u, n)),
+                    (t.onmessage = s),
+                    (t.onclose = o),
+                    (t.onerror = l),
+                    c && a(u, n),
+                    null != _)
                 )
-                    for (let e of u) t.onmessage?.(e);
+                    for (let e of _) t.onmessage?.(e);
             })({
                 gatewayURL: d.toString(),
                 newCallback: (e) => {
                     ((this.webSocket = e), this.compressionHandler.bindWebSocket(e));
                 },
-                onOpen: (e) => {
+                onOpen: (e, t) => {
                     c.A.mark(`\u{1F310}`, `GatewaySocket.onOpen ${e}`);
-                    let t = Date.now() - this.connectionStartTime;
-                    (tr.info(`[CONNECTED] ${d.toString()} in ${t} ms`),
+                    let n = Date.now() - this.connectionStartTime;
+                    (tr.info(`[CONNECTED] ${d.toString()} in ${n} ms`),
                         (this.isFastConnect = e),
-                        e ? this._doFastConnectIdentify() : this._doResumeOrIdentify());
+                        e
+                            ? ((this.identifyInstallationToken = t), this._doFastConnectIdentify())
+                            : this._doResumeOrIdentify());
                 },
                 onMessage:
                     ((e = this.compressionHandler),
@@ -2618,6 +2627,7 @@ class tA extends eQ {
         ((this.identifyUncompressedByteSize = _.length),
             (this.identifyCompressedByteSize = d.deflate(_).length),
             (this.identifyCount += 1),
+            (this.identifyInstallationToken = "string" == typeof o.installation_id ? o.installation_id : void 0),
             this.send(eq.IDENTIFY, u, !1),
             O.default.track(eA.HAw.SESSION_START_CLIENT, {}));
     }

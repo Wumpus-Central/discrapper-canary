@@ -1,5 +1,5 @@
 let i, r;
-(n.d(t, { default: () => e_ }), n(321073), n(142703));
+(n.d(t, { default: () => ef }), n(321073), n(142703));
 var a = n(247775),
     s = n(80703),
     l = n(855986),
@@ -57,70 +57,87 @@ function Z(e) {
     y.verbose(e, { tokenManagerHasToken: t, storageHasToken: n });
 }
 function ee() {
-    let e = o.w.get(b);
-    if (null != e && e.length > 0) return e;
-    let t = o.w.get("analytics_installation");
-    return null != t && t.length > 0 ? (o.w.set(b, t), t) : null;
+    let { migrateLegacy: e = !0 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+        t = o.w.get(b);
+    if (null != t && t.length > 0) return t;
+    let n = o.w.get("analytics_installation");
+    return null != n && n.length > 0 ? (e && o.w.set(b, n), n) : null;
 }
 function et() {
+    return p() ? x : null;
+}
+function en() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
     if (((w = o.w.get(L)), (x = ee()), null != $)) return $;
     let t = null != w ? w : a.getToken();
     return !(0, I.m)() || (!e && null != t) || N.A.isHandoffAvailable()
         ? Promise.resolve()
-        : en({ withGuildExperiments: !0 });
+        : ei({ withGuildExperiments: !0 });
 }
-function en(e) {
+function ei(e) {
     let { withGuildExperiments: t } = e,
         n = {},
         i = g.default.getSuperPropertiesBase64();
+    (null != i && (n["X-Super-Properties"] = i), null != w && (n["X-Fingerprint"] = w));
+    let r = et();
     return (
-        null != i && (n["X-Super-Properties"] = i),
-        null != w && (n["X-Fingerprint"] = w),
-        null != x && (n["X-Installation-ID"] = x),
-        ($ = (function (e) {
-            let { withGuildExperiments: t, headers: n, context: i } = e;
-            return f.Bo.get({
-                url: h.Rsh.EXPERIMENTS,
-                query: { with_guild_experiments: t },
-                headers: n,
-                context: i,
-                retries: 3,
-                oldFormErrors: !0,
-                rejectWithError: !1,
-            });
-        })({ withGuildExperiments: t, headers: n, context: { location: (0, I.SB)() } }).then(
-            (e) => {
-                let { fingerprint: t, assignments: n, guild_experiments: i, installation: r } = e.body;
-                (null != r && r.length > 0 && d.h.dispatch({ type: "INSTALLATION_ID", installation: r }),
-                    t && d.h.dispatch({ type: "FINGERPRINT", fingerprint: t }),
-                    d.h.dispatch({
-                        type: "EXPERIMENTS_FETCH_SUCCESS",
-                        fingerprint: t,
-                        experiments: n,
-                        guildExperiments: i,
-                    }),
-                    ($ = null));
-            },
-            () => {
+        null != r && (n["X-Installation-ID"] = r),
+        ($ = (async function () {
+            let e;
+            try {
+                e = await (function (e) {
+                    let { withGuildExperiments: t, headers: n, context: i } = e;
+                    return f.Bo.get({
+                        url: h.Rsh.EXPERIMENTS,
+                        query: { with_guild_experiments: t },
+                        headers: n,
+                        context: i,
+                        retries: 3,
+                        oldFormErrors: !0,
+                        rejectWithError: !1,
+                    });
+                })({ withGuildExperiments: t, headers: n, context: { location: (0, I.SB)() } });
+            } catch {
                 (($ = null), d.h.dispatch({ type: "EXPERIMENTS_FETCH_FAILURE" }));
-            },
-        ))
+                return;
+            }
+            let { fingerprint: i, assignments: a, guild_experiments: s, installation: l } = e.body;
+            ("string" == typeof l &&
+                l.length > 0 &&
+                d.h.dispatch({
+                    type: "INSTALLATION_ID",
+                    installation: l,
+                    ...(null != r ? { previousInstallation: r } : {}),
+                }),
+                i && d.h.dispatch({ type: "FINGERPRINT", fingerprint: i }),
+                d.h.dispatch({
+                    type: "EXPERIMENTS_FETCH_SUCCESS",
+                    fingerprint: i,
+                    experiments: a,
+                    guildExperiments: s,
+                }),
+                ($ = null),
+                null != r && "string" == typeof l && l !== r && l === et() && (await er()));
+        })())
     );
 }
-function ei() {
+async function er() {
+    let { fetchInstallationExperiments: e } = await Promise.resolve().then(n.bind(n, 620233));
+    await e(null, { refresh: !0 });
+}
+function ea() {
     ((G = w), (w = null), o.w.remove(L));
 }
-function er(e, t) {
+function es(e, t) {
     (Z("setAuthToken called."), (null == t || t !== v) && a.removeAnalyticsToken(), a.setToken(e, t));
 }
-function ea(e) {
+function el(e) {
     ((k = e), a.setAnalyticsToken(e));
 }
-function es() {
+function eo() {
     return (Z("removeAuthToken called."), a.removeAnalyticsToken(), a.removeToken());
 }
-function el() {
+function ed() {
     let e = [];
     (null != W && e.push({ type: "webauthn", challenge: W }),
         Y && e.push({ type: "totp" }),
@@ -128,22 +145,37 @@ function el() {
         j && e.push({ type: "sms" }),
         (J = e));
 }
-function eo(e) {
-    let { installation: t } = e;
-    if (null != x && x.length > 0) return !1;
-    ((x = t), p() && o.w.set(b, t));
+function ec(e) {
+    let { installation: t, previousInstallation: n } = e,
+        i = "" === x ? void 0 : (x ?? void 0);
+    if ("" === t || t === i) return !1;
+    let r = p();
+    {
+        if (null != n && !r) return !1;
+        let e = r ? o.w.get(b) : void 0;
+        if (null != e && "" !== e && e !== n) return e !== i && ((x = e), void er());
+        if ((i ?? (null != n ? ee({ migrateLegacy: !1 }) : null) ?? void 0) !== n) return !1;
+    }
+    ((x = t), r && o.w.set(b, t));
 }
-function ed() {
+function eu(e) {
+    let { apexExperiments: t, previousInstallation: n } = e;
+    return (
+        t?.installation != null &&
+        ec({ type: "INSTALLATION_ID", installation: t.installation, previousInstallation: n })
+    );
+}
+function e_() {
     ((B = !0),
-        ec(),
+        eE(),
         d.h.wait(() => {
             (0, I.pX)(h.BVt.REGISTER);
         }));
 }
-function ec(e) {
+function eE(e) {
     Z("handleLogout called.");
-    let t = es();
-    (e?.isSwitchingAccount || (t && ei(), et(), o.w.remove(R.L)),
+    let t = eo();
+    (e?.isSwitchingAccount || (t && ea(), en(), o.w.remove(R.L)),
         l.Ay.PersistedStore.clearAll({
             omit: [
                 "InstallationManagerStore",
@@ -176,25 +208,22 @@ function ec(e) {
         (j = !1),
         (q = !1),
         (Q = !1),
-        el());
+        ed());
 }
-class eu extends l.Ay.Store {
+class eA extends l.Ay.Store {
     static displayName = "AuthenticationStore";
     initialize() {
         if (((v = o.w.get(D)), (x = ee()), null == a.getToken())) {
-            let t = null == x || 0 === x.length,
-                i = et();
-            if (t) {
-                function e() {
-                    Promise.resolve()
-                        .then(n.bind(n, 620233))
-                        .then((e) => {
-                            let { fetchInstallationExperiments: t } = e;
-                            return t(null);
-                        });
-                }
-                i.then(e, e);
-            }
+            let e = null == x || 0 === x.length,
+                t = en();
+            e &&
+                (async function (e) {
+                    try {
+                        await e;
+                    } catch {}
+                    let { fetchInstallationExperiments: t } = await Promise.resolve().then(n.bind(n, 620233));
+                    await t(null);
+                })(t);
         }
         this.addChangeListener(() => void 0);
     }
@@ -223,7 +252,7 @@ class eu extends l.Ay.Store {
         return w;
     }
     getInstallationForTracking() {
-        return p() ? x : null;
+        return et();
     }
     getAnalyticsToken() {
         return k ?? a.getAnalyticsToken();
@@ -260,7 +289,7 @@ class eu extends l.Ay.Store {
         return Q;
     }
 }
-let e_ = new eu(
+let ef = new eA(
     d.h,
     {
         CONNECTION_OPEN: function (e) {
@@ -272,26 +301,28 @@ let e_ = new eu(
                 auth: a,
                 staticAuthSessionId: s,
                 apexExperiments: l,
+                previousInstallation: d,
             } = e;
             (Z("handleConnectionOpen called"),
                 S.A.setUser(t.id, t.username, t.email ?? void 0, (0, m.A)(t)),
                 (P = n),
                 (M = i),
                 (U = s),
-                ea(r),
+                el(r),
                 (v = t.id),
                 void 0 !== a && (V = a.authenticator_types),
                 o.w.set(D, t.id),
-                l?.installation != null && eo({ type: "INSTALLATION_ID", installation: l.installation }));
+                eu({ apexExperiments: l, previousInstallation: d }));
         },
+        CONNECTION_OPEN_STATE_UPDATE: (e) => eu(e),
         OVERLAY_INITIALIZE: function (e) {
             let { user: t, sessionId: n, analyticsToken: i, token: r } = e;
             (S.A.setUser(t.id, t.username, t.email ?? void 0, (0, m.A)(t)),
                 (P = n),
                 (k = i),
-                er(r, t.id),
-                null != i && ea(i),
-                ei(),
+                es(r, t.id),
+                null != i && el(i),
+                ea(),
                 (v = t.id),
                 o.w.set(D, t.id));
         },
@@ -300,9 +331,9 @@ let e_ = new eu(
             Z(`handleConnectionClosed called with code ${t}.`);
             let i = n(192308).kB;
             if (4004 === t) {
-                if (B || i(O.jc) || i(O.Uy)) return void ed();
+                if (B || i(O.jc) || i(O.Uy)) return void e_();
                 (g.default.track(h.HAw.APP_USER_DEAUTHENTICATED, { user_id: o.w.get(D) }),
-                    ec(),
+                    eE(),
                     setImmediate(() => (0, I.pX)(h.BVt.DEFAULT_LOGGED_OUT)));
             }
         },
@@ -316,7 +347,7 @@ let e_ = new eu(
         },
         LOGIN_SUCCESS: function (e) {
             let { token: t } = e;
-            ((F = h.aUe.NONE), er(t), ei(), (H = ""), (j = !1), (W = null), (r = null), el(), (q = !1), (z = null));
+            ((F = h.aUe.NONE), es(t), ea(), (H = ""), (j = !1), (W = null), (r = null), ed(), (q = !1), (z = null));
         },
         LOGIN_FAILURE: function (e) {
             let { error: t } = e;
@@ -324,12 +355,12 @@ let e_ = new eu(
                 (j = !1),
                 (W = null),
                 (r = null),
-                el(),
+                ed(),
                 (F = null != (0, _.p)(t).date_of_birth ? h.aUe.LOGIN_AGE_GATE : h.aUe.NONE));
         },
         LOGIN_MFA_STEP: function (e) {
             let { ticket: t, sms: n, webauthn: i, backup: a, totp: s, loginInstanceId: l } = e;
-            (null != t && ((H = t), (j = n), (W = i ?? null), (K = a), (Y = s), (r = l), el()), (F = h.aUe.MFA_STEP));
+            (null != t && ((H = t), (j = n), (W = i ?? null), (K = a), (Y = s), (r = l), ed()), (F = h.aUe.MFA_STEP));
         },
         LOGIN_MFA: function () {
             F = h.aUe.LOGGING_IN_MFA;
@@ -348,7 +379,7 @@ let e_ = new eu(
         },
         LOGIN_RESET: function (e) {
             let { isMultiAccount: t } = e;
-            ((F = h.aUe.NONE), (H = ""), (j = !1), (W = null), (r = null), (i = null), t || (el(), es(), et(!1)));
+            ((F = h.aUe.NONE), (H = ""), (j = !1), (W = null), (r = null), (i = null), t || (ed(), eo(), en(!1)));
         },
         LOGIN_STATUS_RESET: function () {
             F = h.aUe.NONE;
@@ -357,7 +388,7 @@ let e_ = new eu(
             let { suspendedUserToken: t } = e;
             ((q = !1), (z = t), (X = !1), setImmediate(() => (0, I.pX)(h.BVt.ACCOUNT_STANDING)));
         },
-        LOGOUT: ec,
+        LOGOUT: eE,
         FINGERPRINT: function (e) {
             let t = e.fingerprint;
             null == w
@@ -369,7 +400,7 @@ let e_ = new eu(
                       (w = t),
                       (G = t),
                       o.w.set(L, w))
-                    : et()
+                    : en()
                 : null != t &&
                   w !== t &&
                   g.default.track(h.HAw.EXTERNAL_FINGERPRINT_DROPPED, {
@@ -377,10 +408,10 @@ let e_ = new eu(
                       dropped_fingerprint: (0, s.d)(t),
                   });
         },
-        INSTALLATION_ID: eo,
+        INSTALLATION_ID: ec,
         REGISTER_SUCCESS: function (e) {
             let { token: t } = e;
-            (er(t), ei());
+            (es(t), ea());
         },
         FORGOT_PASSWORD_REQUEST: function () {
             F = h.aUe.FORGOT_PASSWORD;
@@ -390,18 +421,18 @@ let e_ = new eu(
         },
         UPDATE_TOKEN: function (e) {
             let { token: t, userId: n } = e;
-            (Z("handleUpdateToken called"), er(t, n), ei());
+            (Z("handleUpdateToken called"), es(t, n), ea());
         },
         EXPERIMENTS_FETCH: (e) => {
-            en(e);
+            ei(e);
         },
         CURRENT_USER_UPDATE: function (e) {
             let { user: t } = e;
             ((v = t.id), void 0 !== t.authenticator_types && (V = t.authenticator_types), o.w.set(D, t.id));
         },
-        AGE_GATE_LOGOUT_UNDERAGE_NEW_USER: ed,
+        AGE_GATE_LOGOUT_UNDERAGE_NEW_USER: e_,
         CLOSE_SUSPENDED_USER: function () {
-            ((z = null), (F = h.aUe.NONE), ec(), setImmediate(() => (0, I.pX)(h.BVt.DEFAULT_LOGGED_OUT)));
+            ((z = null), (F = h.aUe.NONE), eE(), setImmediate(() => (0, I.pX)(h.BVt.DEFAULT_LOGGED_OUT)));
         },
         SUSPENDED_USER_TOKEN_EXPIRED: function () {
             if (null == z || X) return !1;

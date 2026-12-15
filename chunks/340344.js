@@ -382,7 +382,7 @@ class C extends a.Ay.PersistedStore {
         (p.add(e), null != t ? this.fetchOwners.set(e, t.id) : this.fetchOwners.delete(e));
     }
     handleFetchSuccess(e, t, n) {
-        if (null != n && this.fetchOwners.get(e) !== n.id) return !1;
+        if (null != n && !this.isCurrentFetch(e, n)) return !1;
         if ((this.handleFetchFailure(e, n), null == n || null == t)) return void this.setExperimentAssignments(t);
         let i = {};
         for (let e of u) {
@@ -399,8 +399,11 @@ class C extends a.Ay.PersistedStore {
         this.setExperimentAssignments({ ...t, assignments: i }, void 0, void 0, !1);
     }
     handleFetchFailure(e, t) {
-        if (null != t && this.fetchOwners.get(e) !== t.id) return !1;
+        if (null != t && !this.isCurrentFetch(e, t)) return !1;
         (this.fetchOwners.delete(e), p.delete(e), m.add(e));
+    }
+    isCurrentFetch(e, t) {
+        return this.fetchOwners.get(e) === t.id;
     }
     isFetching(e) {
         return p.has(e);
