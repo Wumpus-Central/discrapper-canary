@@ -218,8 +218,11 @@ class O extends Error {
                 return !(0, l.gr)(e.error);
             case "stripe_wallet_exception":
                 return !1;
-            case "error":
-                return !I.test(e.error.message);
+            case "error": {
+                let { name: t, message: n } = e.error;
+                if ("LinkJsError" === t && n.includes("ljs002")) return !1;
+                return !I.test(n);
+            }
             case "gateway_sdk_error":
                 return !p.has(e.error.code);
             case "string":

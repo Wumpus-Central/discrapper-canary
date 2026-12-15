@@ -33,9 +33,9 @@ n.d(
                 ),
                 g = (0, r.useCallback)(
                     (e, t, r) => {
+                        let l = e instanceof i.Ay ? e : new i.Ay(e);
                         a.r.report({ site: "order_sign", tags: { flow: n }, extra: t }, e);
-                        let l = e instanceof i.Ay ? e : new i.Ay(e),
-                            o = null != r ? new i.Ay(r) : l;
+                        let o = null != r ? new i.Ay(r) : l;
                         return (m(o), o);
                     },
                     [n, m],

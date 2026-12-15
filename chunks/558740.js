@@ -141,6 +141,9 @@ async function g(e) {
             case "succeeded":
             case "processing":
                 return {};
+            case "canceled":
+                let o = s.last_payment_error;
+                return { error: null != o ? o : `Invalid Payment Intent status: ${s.status}` };
             default:
                 return { error: `Invalid Payment Intent status: ${s.status}` };
         }

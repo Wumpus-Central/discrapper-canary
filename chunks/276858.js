@@ -3,138 +3,147 @@ var l = n(477900),
     r = n(643909),
     a = n(503698),
     s = n.n(a),
-    o = n(289873),
-    u = n(73153),
-    c = n(380034),
-    d = n(942340),
-    m = n(550238),
-    p = n(648335),
-    h = n(211528),
-    f = n(682689),
-    C = n(783327),
-    g = n(856383),
-    E = n(240248),
-    S = n(166532),
-    I = n(676230),
-    y = n(818348),
-    A = n(400400);
-let v = [S.pn.PAYMENT_ELEMENT],
-    P = [
-        S.pn.PAYPAL_INFORMATION,
-        S.pn.VENMO_INFORMATION,
-        S.pn.CASH_APP_INFORMATION,
-        S.pn.EPS_INFORMATION,
-        S.pn.PRZELEWY24_INFORMATION,
+    o = n(683071),
+    u = n(289873),
+    c = n(73153),
+    d = n(380034),
+    m = n(942340),
+    p = n(550238),
+    h = n(648335),
+    f = n(211528),
+    C = n(682689),
+    g = n(783327),
+    E = n(856383),
+    S = n(240248),
+    I = n(166532),
+    y = n(676230),
+    A = n(818348),
+    v = n(146587),
+    P = n(400400);
+let x = [I.pn.PAYMENT_ELEMENT],
+    _ = [
+        I.pn.PAYPAL_INFORMATION,
+        I.pn.VENMO_INFORMATION,
+        I.pn.CASH_APP_INFORMATION,
+        I.pn.EPS_INFORMATION,
+        I.pn.PRZELEWY24_INFORMATION,
     ],
-    x = new Set([S.pn.PAYMENT_ELEMENT, ...P]);
-function _(e) {
+    T = new Set([I.pn.PAYMENT_ELEMENT, ..._]);
+function b(e) {
     let {
             step: t,
             billingAddressInfo: n,
             customPaymentMethodIdsToSourceTypes: a,
-            stripePaymentElementProps: o,
-            stripeAddressElementProps: u,
-            stripeElementsRef: c,
-            paymentElementSelectedType: d,
-            paymentMethodOrder: m,
-            addressElementKey: p,
-            analyticsContext: f,
-            paymentElementFooter: C,
-            layout: g,
+            stripePaymentElementProps: u,
+            stripeAddressElementProps: c,
+            stripeElementsRef: d,
+            paymentElementSelectedType: m,
+            paymentMethodOrder: h,
+            addressElementKey: C,
+            analyticsContext: g,
+            paymentElementFooter: E,
+            layout: S,
         } = e,
-        E = (0, r.useElements)();
+        T = (0, r.useElements)();
     i.useEffect(() => {
-        c.current = E;
-    }, [E, c]);
+        d.current = T;
+    }, [T, d]);
     let {
-            shouldShowPaymentElement: x,
-            shouldShowAddressElement: _,
-            excludeBodySpacing: T,
+            shouldShowPaymentElement: b,
+            shouldShowAddressElement: N,
+            excludeBodySpacing: j,
         } = i.useMemo(
             () => ({
-                shouldShowPaymentElement: v.includes(t),
-                shouldShowAddressElement: t === S.pn.ADDRESS,
-                excludeBodySpacing: P.includes(t),
+                shouldShowPaymentElement: x.includes(t),
+                shouldShowAddressElement: t === I.pn.ADDRESS,
+                excludeBodySpacing: _.includes(t),
             }),
             [t],
         ),
-        b = i.useMemo(() => {
-            if (null == d) return !1;
-            if ((0, I.i)(d)) {
-                let { renderAddressElementInStandaloneMode: e } = I.F[d];
+        R = i.useMemo(() => {
+            if (null == m) return !1;
+            if ((0, y.i)(m)) {
+                let { renderAddressElementInStandaloneMode: e } = y.F[m];
                 return e ?? !1;
             }
-        }, [d]);
+        }, [m]);
     return (0, l.jsxs)("div", {
-        className: s()(A.kL, { [A.rf]: !T }),
+        className: s()(P.kL, { [P.rf]: !j }),
         children: [
             (0, l.jsxs)("div", {
-                className: s()(x ? A.RK : [A.R, A.$u], {
-                    [A.df]: null == d,
-                    [A._m]: d === y.he.CARD,
-                    [A.JD]: d === y.he.PAYPAL,
+                className: s()(b ? P.RK : [P.R, P.$u], {
+                    [P.df]: null == m,
+                    [P._m]: m === A.he.CARD,
+                    [P.JD]: m === A.he.PAYPAL,
                 }),
                 children: [
-                    (0, l.jsx)(h.Wf, {
-                        ...o,
-                        paymentMethodOrder: m,
+                    (0, l.jsx)(f.Wf, {
+                        ...u,
+                        paymentMethodOrder: h,
                         customPaymentMethodIdsToSourceTypes: a,
                         step: t,
-                        layout: g,
-                        analyticsContext: f,
+                        layout: S,
+                        analyticsContext: g,
                     }),
-                    x && C,
+                    b && E,
                 ],
             }),
-            (0, l.jsx)("div", {
-                className: s()(A.K_, _ ? A.RK : [A.R, A.vg]),
-                children: (0, l.jsx)(h.KS, {
-                    ...u,
-                    internalKey: p,
-                    renderAsStandaloneElement: b,
-                    billingAddressInfo: n,
-                }),
+            (0, l.jsxs)("div", {
+                className: s()(P.K_, N ? P.RK : [P.R, P.vg]),
+                children: [
+                    (0, l.jsx)(f.KS, { ...c, internalKey: C, renderAsStandaloneElement: R, billingAddressInfo: n }),
+                    N && (0, p.Ro)(n)
+                        ? (0, l.jsx)("div", {
+                              className: P.J4,
+                              children: (0, l.jsx)(o.w, {
+                                  type: "info",
+                                  message: v.intl.string(v.t.LRlhb1),
+                                  role: "status",
+                              }),
+                          })
+                        : null,
+                ],
             }),
         ],
     });
 }
-function T() {
+function N() {
     return (0, l.jsx)("div", {
-        className: s()(A.kL, A.rf, A.g4),
-        children: (0, l.jsx)(o.y, { type: o.y.Type.PULSING_ELLIPSIS }),
+        className: s()(P.kL, P.rf, P.g4),
+        children: (0, l.jsx)(u.y, { type: u.y.Type.PULSING_ELLIPSIS }),
     });
 }
-let b = ["applePay", "googlePay", "link"];
+let j = ["applePay", "googlePay", "link"];
 n.d(
     t,
     {},
     {
-        Ky: P,
+        Ky: _,
         _i: function (e) {
             let { onSetupError: t, ...n } = e,
-                { layout: i, compact: a } = (0, c.EH)(),
+                { layout: i, compact: a } = (0, d.EH)(),
                 {
                     elementsOptions: s,
                     isLoading: o,
                     setupError: u,
-                    customPaymentMethodIdsToSourceTypes: m,
+                    customPaymentMethodIdsToSourceTypes: c,
                     paymentMethodOrder: p,
-                } = (0, d.p)({ onSetupError: t, elementsAppearanceOptions: { compact: a } }),
-                h = (0, C.S)();
+                } = (0, m.p)({ onSetupError: t, elementsAppearanceOptions: { compact: a } }),
+                h = (0, g.S)();
             return o || null != u || null == h
-                ? (0, l.jsx)(T, {})
+                ? (0, l.jsx)(N, {})
                 : (0, l.jsx)(r.Elements, {
                       stripe: h,
                       options: s,
-                      children: (0, l.jsx)(_, {
+                      children: (0, l.jsx)(b, {
                           ...n,
-                          customPaymentMethodIdsToSourceTypes: m,
+                          customPaymentMethodIdsToSourceTypes: c,
                           paymentMethodOrder: p,
                           layout: i,
                       }),
                   });
         },
-        eR: T,
+        eR: N,
         wD: function (e) {
             let {
                     step: t,
@@ -144,30 +153,30 @@ n.d(
                     shouldLogOnChangeEvents: s,
                     continueSessionToInitialStep: o,
                 } = e,
-                c = i.useRef(null),
+                u = i.useRef(null),
                 d = i.useRef(null),
-                [C, I] = i.useState(!1),
-                [A, v] = i.useState(!1),
-                P = o === S.pn.CREDIT_CARD_INFORMATION || o === S.pn.PAYMENT_ELEMENT,
-                [_, T] = i.useState(P ? y.he.CARD : null),
-                [N, j] = i.useState(!1),
+                [m, g] = i.useState(!1),
+                [y, v] = i.useState(!1),
+                P = o === I.pn.CREDIT_CARD_INFORMATION || o === I.pn.PAYMENT_ELEMENT,
+                [x, _] = i.useState(P ? A.he.CARD : null),
+                [b, N] = i.useState(!1),
                 [R, O] = i.useState(void 0),
                 M = (function (e) {
                     let { step: t, paymentElementSelectedType: n } = e;
-                    return x.has(t) || (t === S.pn.ADDRESS && null != n);
-                })({ step: t, paymentElementSelectedType: _ }),
+                    return T.has(t) || (t === I.pn.ADDRESS && null != n);
+                })({ step: t, paymentElementSelectedType: x }),
                 L = i.useCallback(() => {
                     O(Date.now().toString());
                 }, []);
             i.useEffect(() => {
-                t === S.pn.PAYMENT_ELEMENT && (d.current = null);
+                t === I.pn.PAYMENT_ELEMENT && (d.current = null);
             }, [t]);
-            let k = (0, f.t4)((e) => e.linkWalletEnabled),
-                w = i.useMemo(() => (k ? b : b.filter((e) => "link" !== e)), [k]),
+            let k = (0, C.t4)((e) => e.linkWalletEnabled),
+                w = i.useMemo(() => (k ? j : j.filter((e) => "link" !== e)), [k]),
                 D = i.useMemo(
                     () => ({
                         onChange: (e, t) => {
-                            (s && null != l && l.log("PaymentElements onChange event:", e), I(e.complete), T(t));
+                            (s && null != l && l.log("PaymentElements onChange event:", e), g(e.complete), _(t));
                         },
                         onReady: () => {
                             v(!0);
@@ -178,7 +187,7 @@ n.d(
                 ),
                 U = i.useMemo(
                     () => ({
-                        addressElementOnChangeFired: N,
+                        addressElementOnChangeFired: b,
                         onChange: (e) => {
                             let {
                                     complete: t,
@@ -186,7 +195,7 @@ n.d(
                                     ...r
                                 } = e,
                                 o = r.isNewAddress,
-                                u = (0, h.ZB)(n);
+                                u = (0, f.ZB)(n);
                             (s &&
                                 null != l &&
                                 l.log("AddressElement onChange event:", {
@@ -194,10 +203,10 @@ n.d(
                                     stripeIsNewAddress: o,
                                     address: n,
                                     name: i,
-                                    addressElementOnChangeFired: N,
+                                    addressElementOnChangeFired: b,
                                     isAddressSubstantial: u,
                                 }),
-                                j(!0));
+                                N(!0));
                             let c = {
                                     name: i,
                                     country: n.country,
@@ -207,14 +216,23 @@ n.d(
                                     state: n.state,
                                     postalCode: n.postal_code,
                                 },
-                                d = (0, m.Qd)(c);
+                                d = (0, p.Qd)(c),
+                                m = (0, p.Ro)(c);
                             (!t ||
                                 d ||
-                                m.im.has(n.country) ||
-                                g.A.captureMessage(
-                                    "Unexpected AddressElement validity mismatch: Stripe complete but address was computed invalid",
+                                p.im.has(n.country) ||
+                                E.A.captureMessage(
+                                    m
+                                        ? "(Postal Code) AddressElement validity mismatch: Stripe complete but the postal code our API requires is empty"
+                                        : "Unexpected AddressElement validity mismatch: Stripe complete but address was computed invalid",
                                     {
-                                        tags: { app_context: "billing", billing_context: "payment_element" },
+                                        tags: {
+                                            app_context: "billing",
+                                            billing_context: "payment_element",
+                                            country: n.country,
+                                            only_postal_code_missing: m.toString(),
+                                        },
+                                        fingerprint: m ? ["address_element_postal_code_missing"] : void 0,
                                         extra: {
                                             isValidComputed: d,
                                             stripeIsNewAddress: o,
@@ -223,7 +241,7 @@ n.d(
                                             emptyFields: Object.entries(c)
                                                 .filter((e) => {
                                                     let [, t] = e;
-                                                    return (0, E.uJ)(t);
+                                                    return (0, S.uJ)(t);
                                                 })
                                                 .map((e) => {
                                                     let [t] = e;
@@ -235,7 +253,7 @@ n.d(
                                 a(c, d && t));
                         },
                     }),
-                    [a, s, l, N, j],
+                    [a, s, l, b, N],
                 ),
                 G = i.useCallback(() => {
                     let e;
@@ -245,39 +263,39 @@ n.d(
                                 if (null == e) return;
                                 let t = e.getElement(r.AddressElement);
                                 if (null != t) return t;
-                            })(c.current)) && e.clear());
-                }, [c, a]),
+                            })(u.current)) && e.clear());
+                }, [u, a]),
                 F = i.useCallback(
                     function (e) {
                         let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
-                        (void 0 !== e && T(e), n(S.pn.PAYMENT_ELEMENT, t), j(!1), null != _ && (0, p.R8)(_) && G());
+                        (void 0 !== e && _(e), n(I.pn.PAYMENT_ELEMENT, t), N(!1), null != x && (0, h.R8)(x) && G());
                     },
-                    [n, G, _],
+                    [n, G, x],
                 );
             i.useEffect(() => {
                 function e() {
                     F(void 0);
                 }
                 return (
-                    u.h.subscribe("BRAINTREE_TOKENIZE_PAYPAL_FAIL_WINDOW_CLOSED", e),
+                    c.h.subscribe("BRAINTREE_TOKENIZE_PAYPAL_FAIL_WINDOW_CLOSED", e),
                     () => {
-                        u.h.unsubscribe("BRAINTREE_TOKENIZE_PAYPAL_FAIL_WINDOW_CLOSED", e);
+                        c.h.unsubscribe("BRAINTREE_TOKENIZE_PAYPAL_FAIL_WINDOW_CLOSED", e);
                     }
                 );
             }, [F]);
             let B = i.useCallback(() => {
-                T(null);
+                _(null);
             }, []);
             return {
                 shouldRenderPaymentElement: M,
                 stripePaymentElementProps: D,
                 stripeAddressElementProps: U,
-                stripeElementsRef: c,
+                stripeElementsRef: u,
                 lastConfirmedSetupIntentRef: d,
-                paymentElementReady: C,
-                paymentElementLoaded: A,
-                paymentElementSelectedType: _,
-                setPaymentElementSelectedType: T,
+                paymentElementReady: m,
+                paymentElementLoaded: y,
+                paymentElementSelectedType: x,
+                setPaymentElementSelectedType: _,
                 returnToPaymentElementStep: F,
                 onBackFromPaymentElement: B,
                 addressElementKey: R,

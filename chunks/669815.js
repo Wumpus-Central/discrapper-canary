@@ -296,6 +296,7 @@ async function Y() {
         null != t
             ? (e = { setupIntent: t, error: void 0 })
             : (o === v.he.CARD && B.hasCreatedPaymentMethod && (await V(r, a, o)),
+              k(a, o),
               (e = await r.confirmSetup({ redirect: "if_required", elements: a })));
         let n = e.error;
         if (
@@ -312,11 +313,13 @@ async function Y() {
             let { client_secret: t } = await c();
             (k(a, o),
                 await F(a, o),
+                k(a, o),
                 (e = await r.confirmSetup({ redirect: "if_required", clientSecret: t, elements: a })));
         }
         let { setupIntent: i } = x(e.setupIntent, e.error, (e) => M(e, !0, o));
         ((d.current = i), (E = i.payment_method));
     } else {
+        k(a, o);
         let { paymentMethod: t } = await V(r, a, o);
         if (((E = t.id), o === v.he.PIX)) {
             let n = t.billing_details;
