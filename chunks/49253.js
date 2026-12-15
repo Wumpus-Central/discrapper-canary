@@ -67,7 +67,7 @@ l.d(
         },
         eJ: function (e) {
             let { badge: t, isViewingOtherUser: l, viewerOwnsBadge: r } = e;
-            return l && !t.is_earnable && !r && t.badge_id !== n.$.STAFF;
+            return t.badge_id !== n.$.STAFF && t.badge_id !== n.$.ORB_VOID && l && !t.is_earnable && !r;
         },
         f: c,
         iC: function (e, t) {
