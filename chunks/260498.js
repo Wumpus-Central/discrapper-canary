@@ -94,6 +94,9 @@ class P extends i.Ay.Store {
     getIntegrationStatus(e) {
         return c.get(e) ?? null;
     }
+    isCreatedProjectPendingList(e) {
+        return f.has(e);
+    }
     isProjectDeleting(e) {
         return A.has(e);
     }
