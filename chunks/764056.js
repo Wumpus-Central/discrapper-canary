@@ -1,20 +1,16 @@
-n.d(t, { h: () => p });
+n.d(t, { h: () => A });
 var i = n(991690),
-    r = n(127258),
-    a = n(439372),
-    s = n(587895),
-    l = n(436283),
-    o = n(826406),
-    d = n(308277),
-    c = n(129230),
-    u = n(856383),
-    _ = n(192308),
-    E = n(73153),
-    A = n(477900);
+    r = n(439372),
+    a = n(436283),
+    s = n(308277),
+    l = n(129230),
+    o = n(192308),
+    d = n(73153),
+    c = n(477900);
 n(582128);
-var f = n(652215);
-let h = "interaction_iframe_modal";
-class I extends a.A {
+var u = n(652215);
+let _ = "interaction_iframe_modal";
+class E extends r.A {
     iframeModalOpenTimeMs = void 0;
     actions = {
         INTERACTION_MODAL_CREATE: (e) => {
@@ -587,43 +583,14 @@ class I extends a.A {
                     n.e(938695),
                     n.e(594055),
                 ]).then(n.bind(n, 121338));
-                if (
-                    (t(e),
-                    c.default.track(f.HAw.OPEN_MODAL, { type: "interaction_modal", application_id: e.application.id }),
-                    o.FH.getCurrentConfig().treatmentId >= 2)
-                ) {
-                    let t,
-                        n,
-                        i,
-                        a =
-                            ((t = l.Ay.getInteractionDebugContext(e.nonce)),
-                            (n = t?.interaction.data),
-                            (i = s.A.getApplication(e.application.id)),
-                            {
-                                interactionId: e.id,
-                                nonce: e.nonce,
-                                channelId: e.channelId,
-                                applicationId: e.application.id,
-                                hasApplicationRecord: null != i,
-                                hasActionApplicationBot: null != e.application.bot,
-                                componentCount: e.components.length,
-                                componentTypes: e.components.map((e) => e.type),
-                                sourceInteractionType: n?.interactionType,
-                                sourceApplicationId: n?.applicationId,
-                                sourceMessageId: t?.messageId,
-                                hasSourceCustomId:
-                                    n?.interactionType === r.G.MESSAGE_COMPONENT ? null != n.customId : void 0,
-                                hasSourceComponentId:
-                                    n?.interactionType === r.G.MESSAGE_COMPONENT ? null != n.componentId : void 0,
-                            });
-                    u.A.addBreadcrumb({ category: "interaction_modal", message: "Interaction modal opened", data: a });
-                }
+                (t(e),
+                    l.default.track(u.HAw.OPEN_MODAL, { type: "interaction_modal", application_id: e.application.id }));
             })(e);
         },
         INTERACTION_IFRAME_MODAL_CREATE: (e) => {
             ((this.iframeModalOpenTimeMs = Date.now()),
                 (async function (e) {
-                    let t = await (0, _.mM)(
+                    let t = await (0, o.mM)(
                         async () => {
                             let { default: t } = await Promise.all([
                                 n.e(539444),
@@ -636,27 +603,27 @@ class I extends a.A {
                                 n.e(429624),
                                 n.e(713245),
                             ]).then(n.bind(n, 949548));
-                            return (n) => (0, A.jsx)(t, { ...n, ...e });
+                            return (n) => (0, c.jsx)(t, { ...n, ...e });
                         },
                         {
                             onCloseCallback: () => {
-                                E.h.dispatch({
+                                d.h.dispatch({
                                     type: "INTERACTION_IFRAME_MODAL_CLOSE",
                                     applicationId: e.application.id,
                                 });
                             },
                         },
                     );
-                    E.h.dispatch({ type: "INTERACTION_IFRAME_MODAL_KEY_CREATE", interactionId: e.id, modalKey: t });
+                    d.h.dispatch({ type: "INTERACTION_IFRAME_MODAL_KEY_CREATE", interactionId: e.id, modalKey: t });
                 })(e),
-                c.default.track(f.HAw.OPEN_MODAL, { type: h, application_id: e.application.id }));
+                l.default.track(u.HAw.OPEN_MODAL, { type: _, application_id: e.application.id }));
         },
         INTERACTION_IFRAME_MODAL_CLOSE: (e) => {
             var t;
             let n;
             ((n = null != (t = this.iframeModalOpenTimeMs) ? Date.now() - t : void 0),
-                c.default.track(f.HAw.MODAL_DISMISSED, {
-                    type: h,
+                l.default.track(u.HAw.MODAL_DISMISSED, {
+                    type: _,
                     application_id: e.applicationId,
                     duration_open_ms: n,
                 }),
@@ -665,16 +632,16 @@ class I extends a.A {
         RPC_APP_DISCONNECTED: (e) => {
             !(function (e) {
                 var t, n;
-                let r = l.Ay.getIFrameModal();
-                if (null == r || !(0, d.A)(e)) return;
-                let { context: a } = e;
-                a.surface.type === i.U.INTERACTION_MODAL &&
-                    a.launch?.interactionId === r.interactionId &&
+                let r = a.Ay.getIFrameModal();
+                if (null == r || !(0, s.A)(e)) return;
+                let { context: l } = e;
+                l.surface.type === i.U.INTERACTION_MODAL &&
+                    l.launch?.interactionId === r.interactionId &&
                     ((t = r.applicationId),
-                    null != (n = r.modalKey) && (0, _.Oo)(n),
-                    E.h.dispatch({ type: "INTERACTION_IFRAME_MODAL_CLOSE", applicationId: t }));
+                    null != (n = r.modalKey) && (0, o.Oo)(n),
+                    d.h.dispatch({ type: "INTERACTION_IFRAME_MODAL_CLOSE", applicationId: t }));
             })(e);
         },
     };
 }
-let p = new I();
+let A = new E();

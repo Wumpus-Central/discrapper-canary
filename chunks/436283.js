@@ -52,13 +52,6 @@ class g extends a.Ay.Store {
     getIFrameModal() {
         return i;
     }
-    getInteractionDebugContext(e) {
-        if (null == e) return;
-        let t = A[e];
-        if (null != t) return { interaction: t, messageId: h[e] };
-        let n = I[e];
-        if (null != n) return { interaction: n.interaction, messageId: n.messageId };
-    }
 }
 let T = new g(s.h, {
     LOGOUT: function () {
