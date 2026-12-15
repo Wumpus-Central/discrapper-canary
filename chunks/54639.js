@@ -11783,8 +11783,18 @@ function d6(e, t, n) {
 }
 let d8 = ["wheel", "touchstart", "pointerdown", "keydown"];
 function d9(e) {
-    let t = e?.querySelectorAll("[data-conjure-plan-card]");
-    return t?.[t.length - 1]?.closest("[data-conjure-row-key]") ?? null;
+    let t = e?.querySelectorAll("[data-conjure-plan-card]"),
+        n = t?.[t.length - 1]?.closest("[data-conjure-row-key]") ?? null;
+    if (null == n) return null;
+    let l = n.dataset.conjureRowKey ?? "",
+        r = l.endsWith(":closing") ? l.slice(0, -7) : "",
+        i = n.previousElementSibling;
+    return "" !== r &&
+        (0, t4.vq)(i, HTMLElement) &&
+        i.dataset.conjureRowKey?.startsWith(r) === !0 &&
+        !i.dataset.conjureRowKey.startsWith(`${r}work-`)
+        ? i
+        : n;
 }
 let fe = a.memo(function (e) {
     let {
