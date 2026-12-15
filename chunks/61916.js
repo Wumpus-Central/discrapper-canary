@@ -1,7 +1,7 @@
 var n = s(477900),
     a = s(582128),
-    i = s(536637),
-    l = s.n(i),
+    l = s(536637),
+    i = s.n(l),
     r = s(855986),
     u = s(778712),
     o = s(56059),
@@ -20,31 +20,31 @@ var n = s(477900),
     S = s(71393),
     x = s(290863),
     _ = s(217366),
-    D = s(994500),
-    I = s(287809),
+    I = s(994500),
+    D = s(287809),
     N = s(5377),
-    y = s(403362),
-    P = s(427262),
-    j = s(969223),
+    P = s(403362),
+    y = s(427262),
+    j = s(513480),
     v = s(359378),
     G = s(790782),
     T = s(837695);
-function R(e, t) {
+function z(e, t) {
     if (null != e) return "string" == typeof t && "" !== t ? `${e}, ${t}` : e;
 }
-function z(e) {
+function M(e) {
     let { user: t, subLabel: s, ...a } = e,
-        i = P.Ay.useName(t),
-        l = P.Ay.useUserTag(t, { decoration: "never" }),
-        o = (0, r.bG)([D.A], () => D.A.getNickname(t.id)),
+        l = y.Ay.useName(t),
+        i = y.Ay.useUserTag(t, { decoration: "never" }),
+        o = (0, r.bG)([I.A], () => I.A.getNickname(t.id)),
         d = (0, r.bG)([x.A], () => x.A.getStatus(t.id)),
-        c = o ?? i,
-        m = a["aria-label"] ?? R(c, s ?? l);
+        c = o ?? l,
+        m = a["aria-label"] ?? z(c, s ?? i);
     return (0, n.jsx)(v.A, {
         listItemId: a.destination.id,
         icon: (0, n.jsx)(g.A, { "aria-hidden": !0, size: u._3.SIZE_32, user: t, status: d }),
         label: c,
-        subLabel: s ?? l,
+        subLabel: s ?? i,
         subLabelLineClamp: a.subLabelLineClamp,
         selected: a.selected,
         disabled: a.disabled,
@@ -56,17 +56,17 @@ function z(e) {
         className: a.className,
     });
 }
-function M(e) {
+function H(e) {
     let { channel: t, subLabel: s, ...a } = e,
-        i = (0, f.Ay)(t),
-        l = (0, E.i)(t),
-        r = i ?? void 0,
-        o = a["aria-label"] ?? R(r, s ?? l);
+        l = (0, f.Ay)(t),
+        i = (0, E.i)(t),
+        r = l ?? void 0,
+        o = a["aria-label"] ?? z(r, s ?? i);
     return (0, n.jsx)(v.A, {
         listItemId: a.destination.id,
         icon: (0, n.jsx)(p.A, { "aria-hidden": !0, size: u._3.SIZE_32, channel: t }),
-        label: i,
-        subLabel: s ?? l,
+        label: l,
+        subLabel: s ?? i,
         subLabelLineClamp: a.subLabelLineClamp,
         selected: a.selected,
         disabled: a.disabled,
@@ -78,17 +78,17 @@ function M(e) {
         className: a.className,
     });
 }
-function k(e) {
+function R(e) {
     let { channel: t, subLabel: s, ...a } = e,
-        i = (0, r.bG)([S.A], () => S.A.getGuild(t?.guild_id)),
+        l = (0, r.bG)([S.A], () => S.A.getGuild(t?.guild_id)),
         u = (0, f.Ay)(t),
-        b = (0, r.bG)([L.A, I.default, D.A], () => {
+        b = (0, r.bG)([L.A, D.default, I.A], () => {
             let e = L.A.getChannel(t.parent_id);
-            return null == e ? null : (0, f.m1)(e, I.default, D.A, !1);
+            return null == e ? null : (0, f.m1)(e, D.default, I.A, !1);
         }),
         g = (0, r.bG)([_.Ay], () => _.Ay.lastMessageTimestamp(t.id, G.P.CHANNEL)),
-        A = i?.name,
-        p = i?.name;
+        A = l?.name,
+        p = l?.name;
     if (t.isThread() || t.isForumPost()) {
         let e = t.isForumPost() ? o.ForumIcon : d.TextIcon;
         ((A = (0, n.jsxs)("div", {
@@ -108,7 +108,7 @@ function k(e) {
                               (0, n.jsx)(m.E, {
                                   variant: "body-xs/medium",
                                   color: "text-subtle",
-                                  children: (0, N.Fe)(l()(g)),
+                                  children: (0, N.Fe)(i()(g)),
                               }),
                           ],
                       })
@@ -118,10 +118,10 @@ function k(e) {
             (p = b));
     }
     let E = u ?? void 0,
-        C = a["aria-label"] ?? R(E, s ?? p);
+        C = a["aria-label"] ?? z(E, s ?? p);
     return (0, n.jsx)(v.A, {
         listItemId: a.destination.id,
-        icon: (0, n.jsx)(h.A, { size: h.q.SMALL_32, guild: i, channel: t }),
+        icon: (0, n.jsx)(h.A, { size: h.q.SMALL_32, guild: l, channel: t }),
         label: u,
         subLabel: s ?? A,
         subLabelLineClamp: a.subLabelLineClamp,
@@ -135,53 +135,53 @@ function k(e) {
         className: a.className,
     });
 }
-function H(e) {
+function U(e) {
     let { result: t, ...s } = e,
-        { type: a, record: i } = t;
+        { type: a, record: l } = t;
     if (a === A.rD.HEADER) return null;
-    let l = (0, C.hY)(t);
+    let i = (0, C.hY)(t);
     switch (a) {
         case A.rD.USER:
-            return (0, n.jsx)(z, { user: i, destination: l, ...s });
+            return (0, n.jsx)(M, { user: l, destination: i, ...s });
         case A.rD.GROUP_DM:
-            return (0, n.jsx)(M, { channel: i, destination: l, ...s });
+            return (0, n.jsx)(H, { channel: l, destination: i, ...s });
         case A.rD.TEXT_CHANNEL:
         case A.rD.VOICE_CHANNEL:
-            return (0, n.jsx)(k, { channel: i, destination: l, ...s });
+            return (0, n.jsx)(R, { channel: l, destination: i, ...s });
         default:
-            return (0, y.xb)(a);
+            return (0, P.xb)(a);
     }
 }
 s.d(
     t,
     {},
     {
-        N: H,
+        N: U,
         s: function (e) {
             let {
                     rowData: t,
                     message: s,
-                    originChannel: i,
-                    selectedDestinations: l,
+                    originChannel: l,
+                    selectedDestinations: i,
                     handleToggleDestination: r,
                     disableSelection: u,
                     rowClassName: o,
                     validateDestination: d,
                 } = e,
-                c = a.useMemo(() => l?.map(C.I) ?? [], [l]),
+                c = a.useMemo(() => i?.map(C.I) ?? [], [i]),
                 m = a.useCallback(
                     (e) => {
-                        let { section: a, row: l } = e;
+                        let { section: a, row: i } = e;
                         if (a > 0) return;
-                        let m = t[l],
+                        let m = t[i],
                             { type: g, record: f } = m;
                         if (g === A.rD.HEADER) return;
                         let p = (0, C.I)((0, C.hY)(m)),
-                            h = (0, j.pE)(s, i, f, d),
+                            h = (0, j.pE)(s, l, f, d),
                             E = c.includes(p),
                             L = (u && !E) || null != h;
                         return (0, n.jsx)(
-                            H,
+                            U,
                             {
                                 result: m,
                                 subLabel: null != h ? h.label : void 0,
@@ -190,14 +190,14 @@ s.d(
                                 selected: E,
                                 trailing: (0, n.jsx)(b.P, { checked: E, disabled: L }),
                                 onPressDestination: r,
-                                "aria-posinset": l + 1,
+                                "aria-posinset": i + 1,
                                 "aria-setsize": t.length,
                                 className: o,
                             },
                             p,
                         );
                     },
-                    [u, r, s, i, t, c, o, d],
+                    [u, r, s, l, t, c, o, d],
                 );
             return { sections: [t.length], sectionHeight: 0, rowHeight: 48, renderRow: m };
         },

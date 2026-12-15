@@ -1,9 +1,5 @@
 n(349828);
-var i = n(652215),
-    r = n(146587);
-function a(e) {
-    return "373" === e || e === i.YYv;
-}
+var i = n(652215);
 n.d(
     t,
     {},
@@ -11,10 +7,9 @@ n.d(
         QN: function (e) {
             return "" !== e.trim();
         },
-        YC: function (e) {
-            if (null != e) return a(e.id) ? r.intl.string(r.t.wMWyci) : e.name;
+        ai: function (e) {
+            return "373" === e || e === i.YYv;
         },
-        ai: a,
         jt: function (e) {
             return !e.isCategory();
         },

@@ -6,7 +6,7 @@ var i = n(435558),
     l = n(73153),
     o = n(717125),
     d = n(47167),
-    c = n(321784),
+    c = n(648787),
     u = n(95701),
     _ = n(488926),
     E = n(46653),
@@ -57,7 +57,7 @@ function G(e) {
                     let t = (0, c.Qp)(e);
                     if (null != t) {
                         let e = {};
-                        for (let n of t.getChannelRecords((e) => A.A.getChannel(e)))
+                        for (let n of t.channels.getChannelRecords((e) => A.A.getChannel(e)))
                             e[n.id] = { channel: n, comparator: n.position };
                         return e;
                     }
@@ -136,7 +136,7 @@ function V(e, t) {
     return null != n && ((C[n] = void 0), n === N && G(n), !0);
 }
 function H() {
-    for (let e of (0, c.VK)()) G(e.id);
+    for (let e of (0, c.VK)()) G(e.identity.id);
 }
 class j extends s.Ay.Store {
     static displayName = "GuildChannelStore";

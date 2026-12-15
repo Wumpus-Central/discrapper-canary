@@ -30,7 +30,7 @@ var u = n(246338),
     _ = n(713125),
     E = n(473529),
     A = n(313627),
-    f = n(321784),
+    f = n(648787),
     h = n(871123),
     I = n(734057),
     p = n(808728),
@@ -59,5 +59,5 @@ function N(e) {
     let r = I.A.getChannel(t);
     if (null == r) return [n, null];
     let a = (0, f.Qp)(e);
-    return null == a || a.containsChannel(r) ? [t, null] : [n, null];
+    return null == a || a.channels.containsChannel(r) ? [t, null] : [n, null];
 }

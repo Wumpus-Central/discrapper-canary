@@ -1,102 +1,89 @@
-var a = n(477900);
-n(582128);
-var i = n(855986),
-    l = n(477782),
-    r = n(192308),
-    c = n(5180),
-    d = n(576705),
-    s = n(652215),
-    o = n(146587);
-n.d(
-    t,
+var a = t(477900);
+t(582128);
+var i = t(855986),
+    l = t(477782),
+    c = t(192308),
+    r = t(576705),
+    d = t(652215),
+    s = t(146587);
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let t = (0, i.bG)([d.A], () => d.A.can(s.xBc.MANAGE_CHANNELS, e));
-            return __OVERLAY__
+            let n = (0, i.bG)([r.A], () => r.A.can(d.xBc.MANAGE_CHANNELS, e));
+            return __OVERLAY__ || !n
                 ? null
-                : (0, c.ai)(e.id)
-                  ? (0, a.jsx)(l.Dr, {
-                        id: "create-category",
-                        label: o.intl.string(o.t["ISN+NM"]),
-                        action: () =>
-                            (0, r.mM)(async () => {
-                                let { default: e } = await n.e(303956).then(n.bind(n, 703551));
-                                return (t) => (0, a.jsx)(e, { ...t });
-                            }),
-                    })
-                  : t
-                    ? [
-                          (0, a.jsx)(
-                              l.Dr,
-                              {
-                                  id: "create-channel",
-                                  label: o.intl.string(o.t["fUYU+j"]),
-                                  action: () =>
-                                      (0, r.mM)(async () => {
-                                          let { default: t } = await Promise.all([
-                                              n.e(377476),
-                                              n.e(874899),
-                                              n.e(746309),
-                                              n.e(778799),
-                                              n.e(844780),
-                                              n.e(470068),
-                                              n.e(203589),
-                                              n.e(692513),
-                                              n.e(460773),
-                                              n.e(208018),
-                                              n.e(589916),
-                                              n.e(28456),
-                                              n.e(298107),
-                                              n.e(819193),
-                                              n.e(507775),
-                                              n.e(637038),
-                                              n.e(524521),
-                                              n.e(358608),
-                                              n.e(640317),
-                                          ]).then(n.bind(n, 410380));
-                                          return (n) =>
-                                              (0, a.jsx)(t, { ...n, channelType: s.rbe.GUILD_TEXT, guildId: e.id });
-                                      }),
-                              },
-                              "create-channel",
-                          ),
-                          (0, a.jsx)(
-                              l.Dr,
-                              {
-                                  id: "create-category",
-                                  label: o.intl.string(o.t["ISN+NM"]),
-                                  action: () =>
-                                      (0, r.mM)(async () => {
-                                          let { default: t } = await Promise.all([
-                                              n.e(377476),
-                                              n.e(874899),
-                                              n.e(746309),
-                                              n.e(778799),
-                                              n.e(844780),
-                                              n.e(470068),
-                                              n.e(203589),
-                                              n.e(692513),
-                                              n.e(460773),
-                                              n.e(208018),
-                                              n.e(589916),
-                                              n.e(28456),
-                                              n.e(298107),
-                                              n.e(819193),
-                                              n.e(507775),
-                                              n.e(637038),
-                                              n.e(524521),
-                                              n.e(358608),
-                                              n.e(640317),
-                                          ]).then(n.bind(n, 410380));
-                                          return (n) =>
-                                              (0, a.jsx)(t, { ...n, channelType: s.rbe.GUILD_CATEGORY, guildId: e.id });
-                                      }),
-                              },
-                              "create-category",
-                          ),
-                      ]
-                    : null;
+                : [
+                      (0, a.jsx)(
+                          l.Dr,
+                          {
+                              id: "create-channel",
+                              label: s.intl.string(s.t["fUYU+j"]),
+                              action: () =>
+                                  (0, c.mM)(async () => {
+                                      let { default: n } = await Promise.all([
+                                          t.e(377476),
+                                          t.e(874899),
+                                          t.e(746309),
+                                          t.e(778799),
+                                          t.e(844780),
+                                          t.e(470068),
+                                          t.e(203589),
+                                          t.e(692513),
+                                          t.e(460773),
+                                          t.e(208018),
+                                          t.e(589916),
+                                          t.e(28456),
+                                          t.e(298107),
+                                          t.e(819193),
+                                          t.e(507775),
+                                          t.e(637038),
+                                          t.e(524521),
+                                          t.e(358608),
+                                          t.e(640317),
+                                      ]).then(t.bind(t, 410380));
+                                      return (t) =>
+                                          (0, a.jsx)(n, { ...t, channelType: d.rbe.GUILD_TEXT, guildId: e.id });
+                                  }),
+                          },
+                          "create-channel",
+                      ),
+                      (0, a.jsx)(
+                          l.Dr,
+                          {
+                              id: "create-category",
+                              label: s.intl.string(s.t["ISN+NM"]),
+                              action: () =>
+                                  (0, c.mM)(async () => {
+                                      let { default: n } = await Promise.all([
+                                          t.e(377476),
+                                          t.e(874899),
+                                          t.e(746309),
+                                          t.e(778799),
+                                          t.e(844780),
+                                          t.e(470068),
+                                          t.e(203589),
+                                          t.e(692513),
+                                          t.e(460773),
+                                          t.e(208018),
+                                          t.e(589916),
+                                          t.e(28456),
+                                          t.e(298107),
+                                          t.e(819193),
+                                          t.e(507775),
+                                          t.e(637038),
+                                          t.e(524521),
+                                          t.e(358608),
+                                          t.e(640317),
+                                      ]).then(t.bind(t, 410380));
+                                      return (t) =>
+                                          (0, a.jsx)(n, { ...t, channelType: d.rbe.GUILD_CATEGORY, guildId: e.id });
+                                  }),
+                          },
+                          "create-category",
+                      ),
+                  ];
         },
     },
 );

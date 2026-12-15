@@ -1,7 +1,7 @@
 var l = t(811315),
     u = t.n(l),
     s = t(855986),
-    a = t(321784),
+    a = t(648787),
     i = t(253932),
     r = t(734057),
     d = t(71393),
@@ -22,7 +22,7 @@ t.d(
                         s = c.A.getGuildId(),
                         i = (0, a.Qp)(s);
                     return null != i
-                        ? i.getSearchContext(u)
+                        ? i.channels.getSearchContext(u)
                         : null != n && null != e
                           ? { type: g.I4_.GUILD, guildId: n }
                           : null != t && null != u && u.isPrivate()

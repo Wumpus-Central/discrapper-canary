@@ -9,9 +9,9 @@ var t = n(477900),
     c = n(442433),
     u = n(793574),
     g = n(688810),
-    A = n(5180),
-    E = n(359047),
-    b = n(36942),
+    A = n(359047),
+    E = n(36942),
+    b = n(648787),
     f = n(260509),
     h = n(46653),
     _ = n(287809),
@@ -312,7 +312,7 @@ function ei(e) {
             },
         }),
         eg = (0, L.A)(ei),
-        eA = (0, E.A)(ei.id),
+        eA = (0, A.A)(ei.id),
         eE = (0, x.A)(ei),
         eb =
             ((i = { section: P.JJy.GUILD_LIST }),
@@ -325,7 +325,7 @@ function ei(e) {
                 action: () => (0, j.A)([l], i.section),
                 disabled: !g,
             })),
-        ef = (0, b.A)(ei.id),
+        ef = (0, E.A)(ei.id),
         eh = (0, N.A)(ei),
         e_ = (function (e) {
             let i = (function (e) {
@@ -440,7 +440,7 @@ function ei(e) {
             });
         })(el),
         eS = ei.features.has(P.GuildFeatures.HUB),
-        ex = (0, k.E)(ei, u.A.CONTEXT_MENU, { isEligible: !(0, A.ai)(el) && el !== P.gNP }),
+        ex = (0, k.E)(ei, u.A.CONTEXT_MENU, { isEligible: !(0, b.s8)(el) && el !== P.gNP }),
         eL = (0, k.c)(ei);
     function eN() {
         (0, a.mM)(async () => {

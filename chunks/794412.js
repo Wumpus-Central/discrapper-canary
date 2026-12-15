@@ -65,7 +65,7 @@ function G(e) {
             M.BVt.CHANNEL(
                 t,
                 (function (e, t) {
-                    let n = (0, C.g)(),
+                    let n = (0, C.computeFavoritesState)(),
                         i = n
                             .getSections()
                             .flatMap((e, t) =>

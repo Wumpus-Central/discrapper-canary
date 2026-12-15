@@ -253,6 +253,6 @@ n.d(
                 })(t);
             return { guildChannels: t, shouldShowEmptyState: l && !s, hasNoChannels: l };
         },
-        g: P,
+        computeFavoritesState: P,
     },
 );

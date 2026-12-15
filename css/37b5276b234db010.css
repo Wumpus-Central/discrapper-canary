@@ -1,31 +1,3 @@
-.container_ZcHFUr {
-    background-color: var(--background-base-lowest);
-    border-radius: var(--radius-xs);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
-    padding: var(--space-16) 0
-}
-
-.divider_ZcHFUr {
-    background-color: var(--background-base-low);
-    height: 1px
-}
-
-.section_ZcHFUr {
-    padding: 0 var(--space-16)
-}
-
-.body_ZcHFUr {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12)
-}
-
-.button_ZcHFUr {
-    padding: var(--space-8)
-}
-
 .keyComboInner_CXPwsk {
     background-color: var(--background-mod-subtle);
     border: 1px solid var(--interactive-background-hover) !important;
@@ -227,4 +199,4 @@
     padding: 4px
 }
 
-/*# sourceMappingURL=2a6c501286441ad9.css.map*/
+/*# sourceMappingURL=37b5276b234db010.css.map*/

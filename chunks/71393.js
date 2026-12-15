@@ -2,7 +2,7 @@ var i = n(357758),
     r = n(867051),
     a = n(826406),
     s = n(600866),
-    l = n(321784),
+    l = n(648787),
     o = n(260509),
     d = n(537975),
     c = n(661191),
@@ -31,7 +31,7 @@ class A extends s.yW {
     getGuild = (e) => {
         if (null == e) return;
         let t = (0, l.Qp)(e);
-        return null != t ? t.getGuildRecord() : this.database.get(e);
+        return null != t ? t.identity.getGuildRecord() : this.database.get(e);
     };
     getGuilds = this.database.memoized((e) => ({ ...e }));
     getGuildsArray = this.database.memoized((e) => Object.values(e));

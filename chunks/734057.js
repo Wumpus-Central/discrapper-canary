@@ -11,7 +11,7 @@ var i = n(435558),
     _ = n(736400),
     E = n(311016),
     A = n(626584),
-    f = n(321784),
+    f = n(648787),
     h = n(95701),
     I = n(403362),
     p = n(661191),
@@ -226,7 +226,7 @@ function ea(e) {
     null != e && !(e.id in D) && h.A_.has(e.type) && q((0, h.UE)(e));
 }
 function es() {
-    for (let e of ((w = {}), (0, f.VK)())) for (let t of e.getCategoryRecords()) w[t.id] = t;
+    for (let e of ((w = {}), (0, f.VK)())) for (let t of e.channels.getCategoryRecords()) w[t.id] = t;
 }
 class el extends s.Ay.Store {
     static displayName = "ChannelStore";
