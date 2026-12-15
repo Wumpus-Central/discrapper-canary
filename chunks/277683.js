@@ -321,7 +321,7 @@ let _ = { max: 250, maxAge: +f.A.Millis.MINUTE, updateAgeOnGet: !0 },
 let L = new (r())(_);
 function w(e, t) {
     let n = (0, g.p0)(e);
-    return null != n ? (0, g.tA)(n, t) : D(e, t);
+    return null != n && null != (0, g.Sd)(e) ? (0, g.tA)(n, t) : D(e, t);
 }
 function D(e, t) {
     let n = 0;

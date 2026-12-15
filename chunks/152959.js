@@ -1,53 +1,60 @@
-var a = n(582128),
-    r = n(273431),
-    i = n(856383),
+var i = n(582128),
+    a = n(273431),
+    r = n(856383),
+    s = n(571293),
     l = n(602345);
-let s = !1,
-    o = null,
-    u = new Set();
+let o = !1,
+    u = null,
+    c = new Set();
 async function d(e) {
     try {
         await e;
     } catch {}
 }
-function c() {
+function b() {
     let e = (async function () {
         try {
             await (0, l.P)();
         } catch (t) {
             let e = t instanceof l.X ? t : new l.X(t);
-            throw (i.A.captureException(e), e);
+            throw (r.A.captureException(e), e);
         }
-        ((s = !0), u.forEach((e) => e()));
+        ((o = !0), s.A.setFailure(null), c.forEach((e) => e()));
     })();
-    return (d(e), (o = e), e);
+    return (d(e), (u = e), e);
 }
 function f() {
-    let e, t;
+    let e;
     return (
-        o ??
-        ((e = c()),
-        (t = 0),
-        d(
-            (0, r.A)(() => (1 == ++t ? e : c()), {
-                maxAttempts: 4,
-                isRetryable: (e) => e instanceof l.X && e.retryable,
-                min: 2e3,
-                max: 3e4,
-                onUserChange: "ignore",
-            }),
+        u ??
+        (d(
+            (async function (e) {
+                let t = 0;
+                try {
+                    await (0, a.A)(() => (1 == ++t ? e : b()), {
+                        maxAttempts: 4,
+                        isRetryable: (e) => e instanceof l.X && e.retryable,
+                        min: 2e3,
+                        max: 3e4,
+                        onUserChange: "ignore",
+                    });
+                } catch (t) {
+                    let e = !t.retryable || ("u" > typeof WebAssembly && t.cause instanceof WebAssembly.CompileError);
+                    s.A.setFailure(e ? "unsupported" : "retries_exhausted");
+                }
+            })((e = b())),
         ),
         e)
     );
 }
-function b() {
-    return s;
+function h() {
+    return o;
 }
 function g(e) {
     return (
-        u.add(e),
+        c.add(e),
         () => {
-            u.delete(e);
+            c.delete(e);
         }
     );
 }
@@ -56,20 +63,20 @@ n.d(
     {},
     {
         WS: g,
-        YK: b,
+        YK: h,
         bf: function (e) {
-            e && !s && a.use(f());
+            e && !o && i.use(f());
         },
         initNativeMarkdown: f,
         n9: function (e) {
-            let t = a.useCallback(
+            let t = i.useCallback(
                 (t) => {
                     let n = g(t);
                     return (e && f(), n);
                 },
                 [e],
             );
-            return a.useSyncExternalStore(t, b);
+            return i.useSyncExternalStore(t, h);
         },
     },
 );
