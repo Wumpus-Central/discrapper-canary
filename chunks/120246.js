@@ -47,7 +47,7 @@ class R extends u.Ay.Store {
         return null != t && Date.now() - t.lastPlayedAt < k;
     }
 }
-let P = new R(I.h, {
+let O = new R(I.h, {
     VOICE_CHANNEL_EFFECT_SEND: function (e) {
         let {
             soundId: t,
@@ -129,7 +129,7 @@ let P = new R(I.h, {
         (l.delete(t), (T = l));
     },
 });
-var O = n(173660),
+var P = n(173660),
     w = n(24898),
     L = n(994500),
     D = n(287809),
@@ -567,11 +567,11 @@ function eA(e) {
         j = r.useRef(null),
         { analyticsLocations: _ } = (0, y.Ay)(E.A.SOUNDBOARD_ECHO),
         R = null != d,
-        O = d?.isExpired ?? !1;
+        P = d?.isExpired ?? !1;
     r.useEffect(() => {
         null == t ||
             null == k ||
-            O ||
+            P ||
             (function (e) {
                 let { guildId: t, channelId: n, echo: l, analyticsLocations: i } = e;
                 if (!er(et.HAw.SOUNDBOARD_ECHO_VIEWED, l)) return;
@@ -586,12 +586,12 @@ function eA(e) {
                     location_stack: i,
                 });
             })({ guildId: t, channelId: n, echo: { sound: l, authorId: s, startedAt: I }, analyticsLocations: _ });
-    }, [_, s, k, n, O, t, l, I]);
+    }, [_, s, k, n, P, t, l, I]);
     let w = r.useCallback(() => {
             v(l.soundId);
         }, [v, l.soundId]),
         U = r.useCallback(() => {
-            P.isSoundboardEchoFresh(l.soundId) && null != M.A.getVoiceStateForChannel(n) && (0, C.CZ)(l, n, _);
+            O.isSoundboardEchoFresh(l.soundId) && null != M.A.getVoiceStateForChannel(n) && (0, C.CZ)(l, n, _);
         }, [_, n, l]),
         V = (0, u.bG)([A.A], () => A.A.isPlayingSound(l.soundId), [l]),
         W = r.useRef(null),
@@ -679,16 +679,16 @@ function eC(e) {
             () => ({ channel: b.A.getChannel(n), isDeaf: w.Ay.isDeaf() }),
             [n],
         ),
-        { mute: a, suppress: c } = (0, O.A)(l),
+        { mute: a, suppress: c } = (0, P.A)(l),
         d = null;
     a
         ? (d = ea.intl.string(ea.t["Ox4/zU"]))
         : c
           ? (d = ea.intl.string(ea.t["+YBKYI"]))
           : s && (d = ea.intl.string(ea.t.X1lQli));
-    let { activeEchoes: h, expiredEchoes: f } = (0, u.cf)([P], () => ({
-            activeEchoes: P.getActiveSoundboardEchoes(),
-            expiredEchoes: P.getExpiredSoundboardEchoes(),
+    let { activeEchoes: h, expiredEchoes: f } = (0, u.cf)([O], () => ({
+            activeEchoes: O.getActiveSoundboardEchoes(),
+            expiredEchoes: O.getExpiredSoundboardEchoes(),
         })),
         [m, p] = r.useState(new Map()),
         [x, S] = r.useState(!1),

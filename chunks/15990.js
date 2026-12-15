@@ -31,8 +31,8 @@ function j(e) {
 }
 var _ = n(826745),
     R = n(442433),
-    P = n(721768),
-    O = n(555424),
+    O = n(721768),
+    P = n(555424),
     w = n(723702),
     L = n(677134),
     D = n(652215),
@@ -47,7 +47,7 @@ class V extends i.PureComponent {
             this._ref?.setSelection(e.length, e.length);
         }),
             null != m.A.getActiveCommand(this.props.channel.id) &&
-                P.Gf({ channelId: this.props.channel.id, command: null, section: null }));
+                O.Gf({ channelId: this.props.channel.id, command: null, section: null }));
     }
     componentDidUpdate(e, t) {
         this.state.nextSelection !== t.nextSelection &&
@@ -64,7 +64,7 @@ class V extends i.PureComponent {
         for (; n > 0 && !U.test(t[n - 1]);) n--;
         let i = e.selectionEnd;
         for (; i < t.length && !U.test(t[i]);) i++;
-        let r = (0, O.h3)(t.slice(n, l), t.slice(n, i));
+        let r = (0, P.h3)(t.slice(n, l), t.slice(n, i));
         return { word: r.word, fullWord: r.fullWord, isAtStart: 0 === n && !r.didTrimPrefix };
     }
     focus = () => {
@@ -365,8 +365,8 @@ function eR(e) {
         return ((e.stack = t.stack), ej.A.captureException(e), null);
     }
 }
-var eP = n(870748),
-    eO = n(855986),
+var eO = n(870748),
+    eP = n(855986),
     ew = n(31717);
 let eL = (e) => {
     let t,
@@ -374,7 +374,7 @@ let eL = (e) => {
         u = (0, $.f7)(),
         c = (0, $.zL)(),
         d = (0, $.RV)(),
-        { optionType: h, errored: p } = (0, eO.cf)(
+        { optionType: h, errored: p } = (0, eP.cf)(
             [m.A],
             () => ({
                 optionType: m.A.getOption(n, r.optionName)?.type,
@@ -382,7 +382,7 @@ let eL = (e) => {
             }),
             [n, r.optionName],
         ),
-        g = (0, eO.bG)([S.A], () => S.A.getUpload(n, r.optionName, ew.C.SlashCommand), [n, r.optionName]),
+        g = (0, eP.bG)([S.A], () => S.A.getUpload(n, r.optionName, ew.C.SlashCommand), [n, r.optionName]),
         x = s()(H.S0, H.xP, { [H.t$]: c && u, [H.$2]: (!c || !u) && p }),
         E = i.useCallback(() => {
             eh.VW.isVoid(d, r) || ed.b.selectCommandOption(d, r.optionName, !0);
@@ -480,7 +480,7 @@ function eV(e) {
             onResize: j,
             onFocus: _,
             onBlur: R,
-            onKeyDown: P,
+            onKeyDown: O,
             onKeyUp: w,
             onTab: L,
             onEnter: U,
@@ -494,7 +494,7 @@ function eV(e) {
             canUseCommands: er,
             disableAutoFocus: ey,
             disableEnterToSubmit: ej,
-            allowNewLines: eO,
+            allowNewLines: eP,
             highlightOverflowAfter: ew,
             "aria-owns": eV,
             "aria-expanded": eW,
@@ -544,7 +544,7 @@ function eV(e) {
                     (null != u &&
                         u[0].command.id !== m.A.getActiveCommand(g.id)?.id &&
                         eo.o.withMergedEntry(e, () => {
-                            (0, eP.t)(e, g.id, null, !0);
+                            (0, eO.t)(e, g.id, null, !0);
                         }),
                     a)
                 )
@@ -657,7 +657,7 @@ function eV(e) {
                     if (eb.ug.test(e)) break;
                     ((o += e), u++);
                 }
-                let d = (0, O.h3)(s, o);
+                let d = (0, P.h3)(s, o);
                 return {
                     word: d.word,
                     fullWord: d.fullWord,
@@ -868,12 +868,12 @@ function eV(e) {
             editor: e5,
             channel: g,
             disableEnterToSubmit: ej,
-            onKeyDown: P,
+            onKeyDown: O,
             onKeyUp: w,
             onTab: L,
             onEnter: U,
             onSpace: V,
-            allowNewLines: eO,
+            allowNewLines: eP,
             submit: e3,
             hideAutocomplete: J,
             moveSelection: ee,
@@ -1358,7 +1358,7 @@ class eB extends i.Component {
                 "aria-labelledby": N,
                 "aria-autocomplete": "list",
             },
-            P = f
+            O = f
                 ? (0, l.jsx)(eV, {
                       ref: this.ref,
                       ...R,
@@ -1374,7 +1374,7 @@ class eB extends i.Component {
             children: [
                 (0, l.jsx)(E.EG, { event: D.jej.INSERT_TEXT, handler: this.handleInsertText }),
                 (0, l.jsx)(E.EG, { event: D.jej.CLEAR_TEXT, handler: this.handleClearText }),
-                P,
+                O,
             ],
         });
     }

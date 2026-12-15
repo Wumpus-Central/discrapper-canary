@@ -1,4 +1,4 @@
-n.d(t, { A: () => L });
+n.d(t, { A: () => k });
 var i = n(477900),
     l = n(582128),
     s = n(503698),
@@ -21,20 +21,20 @@ var i = n(477900),
     _ = n(694080),
     C = n(82498),
     j = n(77528),
-    S = n(369805),
-    N = n(792656),
+    N = n(369805),
+    S = n(792656),
     v = n(682901),
     b = n(652215),
     R = n(146587),
     O = n(237790),
     T = n(592551);
-function L(e) {
+function k(e) {
     let t,
         {
             title: n,
             description: s,
-            analyticsLocationSection: L,
-            upsellViewedTrackingData: k,
+            analyticsLocationSection: k,
+            upsellViewedTrackingData: L,
             onClose: w,
             onDisplay: P,
             onUpsellClicked: M,
@@ -44,15 +44,15 @@ function L(e) {
             fillsPanel: F = !1,
         } = e;
     l.useEffect(() => {
-        (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, k),
-            (0, _.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, k.location_stack, () =>
-                (0, C.uq)(k.type, k.has_premium_stream_fps, k.has_premium_stream_resolution),
+        (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, L),
+            (0, _.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, L.location_stack, () =>
+                (0, C.uq)(L.type, L.has_premium_stream_fps, L.has_premium_stream_resolution),
             ),
             P?.());
-    }, [P, k]);
+    }, [P, L]);
     let K = (0, j.V)(),
         J = l.useCallback(() => (0, x.LE)(K, v.pe.TIER_2) ?? R.intl.string(R.t.pj0XBN), [K]),
-        H = (0, S.A)(v.pe.TIER_2);
+        H = (0, N.A)(v.pe.TIER_2);
     return (
         (t = D
             ? (0, y.TM)()
@@ -110,7 +110,7 @@ function L(e) {
                                             variant: "secondary",
                                             onClick: function () {
                                                 (A.default.track(b.HAw.PREMIUM_PROMOTION_OPENED, {
-                                                    location_section: L,
+                                                    location_section: k,
                                                     location_object: b.ZSU.NAVIGATION_LINK,
                                                 }),
                                                     M?.(),
@@ -122,8 +122,8 @@ function L(e) {
                                             text: R.intl.string(R.t.ZnqyZ2),
                                             fullWidth: !0,
                                         }),
-                                        (0, i.jsx)(N.A, {
-                                            premiumModalAnalyticsLocation: { section: L, object: b.ZSU.BUTTON_CTA },
+                                        (0, i.jsx)(S.A, {
+                                            premiumModalAnalyticsLocation: { section: k, object: b.ZSU.BUTTON_CTA },
                                             subscriptionTier: v.pe.TIER_2,
                                             onClick: () => {
                                                 (w(), M?.());

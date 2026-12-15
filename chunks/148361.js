@@ -40,8 +40,8 @@ n.d(
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
             let C = null != p ? p.emoji : void 0,
                 j = null != C && C.animated,
-                S = null != C && !a.Ay.isInternalEmojiForGuildId(C, E?.getGuildId()),
-                N = null != C ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
+                N = null != C && !a.Ay.isInternalEmojiForGuildId(C, E?.getGuildId()),
+                S = null != C ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
             return (0, i.jsx)(o.A, {
                 title: h.intl.string(h.t["0+11FF"]),
                 description: h.intl.string(h.t.dURIzS),
@@ -51,8 +51,8 @@ n.d(
                 fillsPanel: y,
                 upsellViewedTrackingData: {
                     type: t,
-                    is_external: S,
-                    location: { ...A, object: N },
+                    is_external: N,
+                    location: { ...A, object: S },
                     location_stack: _,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
                     has_search_query: null != x && "" !== x,

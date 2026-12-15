@@ -106,8 +106,8 @@ let _ = { width: 500, height: k.$V },
         webpackId: 854379,
         renderLoader: () => (0, l.jsx)("div", { className: j.R4, style: _, children: (0, l.jsx)(b.y, {}) }),
     }),
-    P = { height: k.$V },
-    O = i.memo(function (e) {
+    O = { height: k.$V },
+    P = i.memo(function (e) {
         let { positionTargetRef: t, align: n, ...i } = e;
         return (0, l.jsx)("span", {
             style: k.sK,
@@ -125,7 +125,7 @@ let _ = { width: 500, height: k.$V },
                     return (0, l.jsx)("section", {
                         className: j.V6,
                         role: "dialog",
-                        style: P,
+                        style: O,
                         "aria-label": T.intl.string(T.t["3CNGLK"]),
                         children: t && (0, l.jsx)(R, { ...i }),
                     });
@@ -353,7 +353,7 @@ function ed(e) {
             },
             [t, g],
         ),
-        P = i.useCallback(
+        O = i.useCallback(
             (e, t) => {
                 let n = e === g.length - 1,
                     i = g[e],
@@ -378,7 +378,7 @@ function ed(e) {
             },
             [g, x],
         ),
-        O = i.useCallback(
+        P = i.useCallback(
             (e, n) => {
                 let i = x[n.sectionIndex],
                     r = i.data[n.sectionRowIndex],
@@ -439,8 +439,8 @@ function ed(e) {
                     className: eo.p_,
                     listPadding: eu,
                     onScroll: b,
-                    renderRow: O,
-                    renderSection: P,
+                    renderRow: P,
+                    renderSection: O,
                     renderSectionHeader: R,
                     rowCount: g.length,
                     rowCountBySection: k,
@@ -495,8 +495,8 @@ function e_(e) {
     return (0, l.jsx)(ev.A, { confettiLocation: ek.k.CHAT_INPUT, children: (0, l.jsx)(ej, { ...e }) });
 }
 var eR = n(931664),
-    eP = n(631576),
-    eO = n(522602);
+    eO = n(631576),
+    eP = n(522602);
 let ew = /(!|\.|;|,|-|\u2014|\u2013|\?|"|')/g,
     eL = /(\n|\t|\s)/g;
 var eD = n(832628),
@@ -582,8 +582,8 @@ function eZ(e) {
                         j = e.height,
                         _ = 6 * r,
                         R = 2 * r,
-                        P = +r,
-                        O = 24 * r,
+                        O = +r,
+                        P = 24 * r,
                         w = 2 * r,
                         L = d.current && !h.current ? _ * (1 - p / 48) : 0,
                         D = T - s.length * _ + L;
@@ -595,10 +595,10 @@ function eZ(e) {
                             l = h.current ? t.target : Math.max(0, t.animator.getCurrentValue()),
                             i = s.length > 1 ? (e / (s.length - 1)) * 40 : 0,
                             r = null == M ? 0 : Math.max(0, Math.min((M - i) / 60, 1)),
-                            a = l * (1 - r * r) * (O - w) + w,
+                            a = l * (1 - r * r) * (P - w) + w,
                             o = D + e * _,
                             u = (j - a) / 2;
-                        n.roundRect(o, u, R, a, P);
+                        n.roundRect(o, u, R, a, O);
                     }
                     (n.fill(), (l = requestAnimationFrame(c)));
                 })),
@@ -972,7 +972,7 @@ function tR(e) {
         })
     );
 }
-function tP(e) {
+function tO(e) {
     let t,
         n,
         { reply: r, chatInputType: a } = e,
@@ -1117,7 +1117,7 @@ function tP(e) {
         }),
     });
 }
-var tO = n(202501),
+var tP = n(202501),
     tw = n(148355),
     tL = n(218782);
 let tD = i.memo(function (e) {
@@ -1140,7 +1140,7 @@ let tD = i.memo(function (e) {
                                           onBlur: () => s(null),
                                           className: tL.b,
                                           "aria-label": T.intl.formatToPlainString(T.t.BGAQRd, { name: e.name }),
-                                          onClick: () => (0, eP.x5)(t, n.drafts.type),
+                                          onClick: () => (0, eO.x5)(t, n.drafts.type),
                                           children: (0, l.jsx)("div", {
                                               className: tL.Nk,
                                               children: (0, l.jsx)(tN.CircleXIcon, {
@@ -1162,7 +1162,7 @@ let tD = i.memo(function (e) {
                           ),
                       ),
                   }),
-                  (0, l.jsx)(tO.A, { className: tL.R }),
+                  (0, l.jsx)(tP.A, { className: tL.R }),
               ],
           })
         : null;
@@ -1442,7 +1442,7 @@ function np(e, t, r, s, a) {
                 if (o) return;
                 u(!0);
                 let S = eR.A.getStickerPreview(a, t.drafts.type)?.map((e) => e.id) ?? [],
-                    E = eO.A.getUploads(a, t.drafts.type) ?? [];
+                    E = eP.A.getUploads(a, t.drafts.type) ?? [];
                 if (null == d && !f && !p && (0, eE.xz)(E, a)) {
                     (u(!1),
                         (0, m.mM)(async () => {
@@ -1616,7 +1616,7 @@ function nS(e) {
                 (s === td.oU.CREATE_ANNOUNCEMENT_POST ||
                 s === td.oU.CREATE_FORUM_POST ||
                 (function (e, t, n, l) {
-                    if (eO.A.getUploadCount(n, l) > 0) return !0;
+                    if (eP.A.getUploadCount(n, l) > 0) return !0;
                     let i = eR.A.getStickerPreview(n, l);
                     if (null != i && i.length > 0) return !0;
                     switch (e) {
@@ -1638,7 +1638,7 @@ function nS(e) {
                           isReplacement: null != eR.A.getStickerPreview(r, s.drafts.type),
                           analyticsLocations: o,
                       }),
-                      (0, eP.$x)(r, e, s.drafts.type))
+                      (0, eO.$x)(r, e, s.drafts.type))
                     : (a({ value: "", uploads: void 0, stickers: [e.id] }), t.current?.clearValue()),
                 (0, ex.v8)(),
                 t.current?.focus());
@@ -1788,7 +1788,7 @@ let nT = i.memo(function (e) {
             focused: j,
             error: _,
             renderAttachButton: R,
-            renderApplicationCommandIcon: P,
+            renderApplicationCommandIcon: O,
             renderButtons: L,
             pendingReply: D,
             onChange: M,
@@ -1836,13 +1836,13 @@ let nT = i.memo(function (e) {
         })),
         ej = ek ? eT.expressionPickerFormat : E.IG.FLEXIBLE,
         eR = !ek || eT.condensePickerWhenNarrow,
-        [eP, eO] = i.useState(!eN);
+        [eO, eP] = i.useState(!eN);
     (0, S.i4)(ec, (e) => {
         let { width: t } = e;
-        return eO(!eN && (null == t || t > 450));
+        return eP(!eN && (null == t || t > 450));
     });
     let ew = ej === E.IG.HIDDEN,
-        eL = ej === E.IG.CONDENSED || (ej === E.IG.FLEXIBLE && eR && !eP),
+        eL = ej === E.IG.CONDENSED || (ej === E.IG.FLEXIBLE && eR && !eO),
         { activeCommand: eD, activeCommandSection: eM } = (0, f.cf)([w.A], () => ({
             activeCommand: T.commands?.enabled ? w.A.getActiveCommand(k.id) : null,
             activeCommandSection: T.commands?.enabled ? w.A.getActiveCommandSection(k.id) : null,
@@ -1964,10 +1964,10 @@ let nT = i.memo(function (e) {
             eJ.emit("submit-failure");
         }, [eJ]);
     (0, tc.R)(eJ, k.guild_id, k.id);
-    let tO = null != D,
+    let tP = null != D,
         tw = (eB && !((eW || eF) && eH)) || (e8 && T.submit?.useDisabledStylesOnSubmit),
         tL = null;
-    null != eD ? (tL = P?.(eD, eM, e3.g$)) : (!eB || eK) && (tL = R?.(tO, e3.g$));
+    null != eD ? (tL = O?.(eD, eM, e3.g$)) : (!eB || eK) && (tL = R?.(tP, e3.g$));
     let { isVisible: tM, showsUpsell: tU } = (0, nd.A)({
             type: T,
             textValue: r,
@@ -2030,7 +2030,7 @@ let nT = i.memo(function (e) {
                                 channelId: t.id,
                             }),
                         ),
-                    null != s && e.push((0, l.jsx)(tP, { reply: s, chatInputType: n })),
+                    null != s && e.push((0, l.jsx)(tO, { reply: s, chatInputType: n })),
                     h && e.push((0, l.jsx)(tq, {})),
                     null != a && e.push((0, l.jsx)(t4, { channel: t, scheduledMessageDraft: a })),
                     "timestampMentionInput" === o && i.push((0, l.jsx)(t$, { error: u ?? !1 })),
@@ -2064,7 +2064,7 @@ let nT = i.memo(function (e) {
         t5 = T.layout === td.wt.INLINE,
         t8 = T.layout === td.wt.FLUSH,
         t3 = (0, l.jsx)("div", { ref: eE, className: e3.BW }),
-        t6 = tj ? (0, l.jsx)(O, { align: "right", positionTargetRef: eE, channel: k }) : null,
+        t6 = tj ? (0, l.jsx)(P, { align: "right", positionTargetRef: eE, channel: k }) : null,
         nr =
             null != L
                 ? L()
@@ -2183,7 +2183,7 @@ let nT = i.memo(function (e) {
                                                                   promptToUpload: G,
                                                                   fontSize: eX,
                                                                   spellcheckEnabled: eY,
-                                                                  canOnlyUseTextCommands: tO,
+                                                                  canOnlyUseTextCommands: tP,
                                                                   className: s()(
                                                                       {
                                                                           [e3.QI]: T === td.oU.THREAD_CREATION,
@@ -2204,14 +2204,14 @@ let nT = i.memo(function (e) {
                                     }),
                                 ],
                             }),
-                            e$ ? null : (0, l.jsx)(ed, { ref: eh, channel: k, canOnlyUseTextCommands: tO }),
+                            e$ ? null : (0, l.jsx)(ed, { ref: eh, channel: k, canOnlyUseTextCommands: tP }),
                             (0, l.jsx)(ep.A, {
                                 ref: tt,
                                 channel: k,
                                 canMentionRoles: H,
                                 canMentionChannels: z,
                                 useNewSlashCommands: eQ,
-                                canOnlyUseTextCommands: tO,
+                                canOnlyUseTextCommands: tP,
                                 canSendStickers: T.stickers?.allowSending,
                                 canSendSoundmoji: T.soundmoji?.allowSending,
                                 textValue: r,

@@ -39,7 +39,7 @@ function _(e) {
 function R(e) {
     return _(I.VW.getCurrentInline(e)?.[0]);
 }
-function P(e, t, n) {
+function O(e, t, n) {
     let l,
         i,
         r,
@@ -52,7 +52,7 @@ function P(e, t, n) {
           ? l.length
           : i) > 0 && C.b.delete(e, { distance: r, unit: "offset", reverse: n });
 }
-function O(e) {
+function P(e) {
     return { type: "other", mergeable: !1, createdAt: Date.now(), value: I.VW.richValue(e), selection: e.selection };
 }
 var w = n(113001),
@@ -575,7 +575,7 @@ ${a.raw}
             ((e.history = { index: 0, stack: [] }),
                 (e.onChange = () => {
                     let { history: t } = e;
-                    (0 === t.stack.length && ((t.stack = [O(e)]), (t.index = 0)),
+                    (0 === t.stack.length && ((t.stack = [P(e)]), (t.index = 0)),
                         null != e.selection && (y.o.currentEntry(e).selection = e.selection),
                         (d = null),
                         o());
@@ -595,7 +595,7 @@ ${a.raw}
                     n(t);
                     let i = I.VW.richValue(e);
                     i !== h &&
-                        (0 === l.stack.length && ((l.stack = [O(e)]), (l.index = 0)),
+                        (0 === l.stack.length && ((l.stack = [P(e)]), (l.index = 0)),
                         y.o.isSaving(e) &&
                             ((function (e, t, n) {
                                 var l, i;
@@ -739,11 +739,11 @@ ${a.raw}
                             }),
                             (e.deleteBackward = (n) => {
                                 let l = I.ZF.toPoint(e.selection);
-                                "line" === n && null != l && R(e) ? P(e, l, !0) : t(n);
+                                "line" === n && null != l && R(e) ? O(e, l, !0) : t(n);
                             }),
                             (e.deleteForward = (t) => {
                                 let l = I.ZF.toPoint(e.selection);
-                                "line" === t && null != l && R(e) ? P(e, l, !1) : n(t);
+                                "line" === t && null != l && R(e) ? O(e, l, !1) : n(t);
                             }),
                             (e.insertText = (t) => {
                                 if (0 > t.indexOf("\r") && 0 > t.indexOf("\n")) return void i(t);

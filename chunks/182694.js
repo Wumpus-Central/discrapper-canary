@@ -37,7 +37,7 @@ n.d(
             i.useLayoutEffect(() => {
                 j.current = n;
             }, [n]);
-            let S = i.useCallback((e) => {
+            let N = i.useCallback((e) => {
                     (clearTimeout(A.current.get(e)),
                         A.current.delete(e),
                         I((t) => {
@@ -46,7 +46,7 @@ n.d(
                             return (n.delete(e), n);
                         }));
                 }, []),
-                N = i.useCallback((e, t, n, i) => {
+                S = i.useCallback((e, t, n, i) => {
                     (clearTimeout(A.current.get(e)),
                         I((n) => new Map(n).set(e, t)),
                         A.current.set(
@@ -155,12 +155,12 @@ n.d(
                 }, [o]));
             let R = i.useCallback(
                     (e, t) => {
-                        if ("closing" === p.get(e)) return (y.current.delete(e), N(e, "opening", 370, () => S(e)), !0);
+                        if ("closing" === p.get(e)) return (y.current.delete(e), S(e, "opening", 370, () => N(e)), !0);
                         let i = n.has(e),
                             l = !E && t >= 0;
                         if (i) {
                             let i = new Set(n);
-                            return (i.delete(e), l && (v(t, !1), N(e, "opening", 370, () => S(e))), o(i), !0);
+                            return (i.delete(e), l && (v(t, !1), S(e, "opening", 370, () => N(e))), o(i), !0);
                         }
                         let s = () => {
                             t >= 0 && b(t);
@@ -170,14 +170,14 @@ n.d(
                         return (
                             l
                                 ? (y.current.add(e),
-                                  N(e, "closing", 100, () => {
-                                      (y.current.delete(e), v(t, !0), s(), N(e, "closed", 190, () => S(e)));
+                                  S(e, "closing", 100, () => {
+                                      (y.current.delete(e), v(t, !0), s(), S(e, "closed", 190, () => N(e)));
                                   }))
                                 : s(),
                             !1
                         );
                     },
-                    [n, p, E, v, b, N, S, o],
+                    [n, p, E, v, b, S, N, o],
                 ),
                 O = i.useCallback((e) => n.has(e) || "closing" === p.get(e), [n, p]);
             return {

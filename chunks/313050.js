@@ -28,8 +28,8 @@ var l = n(477900),
     j = n(339200),
     _ = n(696451),
     R = n(576705),
-    P = n(351906),
-    O = n(287809),
+    O = n(351906),
+    P = n(287809),
     w = n(31498),
     L = n(116903),
     D = n(741918),
@@ -52,16 +52,16 @@ function G(e) {
             let { channel: l, type: r } = e,
                 [s, a] = i.useState(() => (0, w.Ur)()),
                 u = (0, v.A)(),
-                c = (0, o.bG)([_.Ay, O.default], () => {
-                    let e = O.default.getCurrentUser();
+                c = (0, o.bG)([_.Ay, P.default], () => {
+                    let e = P.default.getCurrentUser();
                     return (null != l.guild_id && null != e ? _.Ay.getMember(l.guild_id, e.id)?.isPending : null) ?? !1;
                 }),
                 { canMentionEveryone: d, hidePersonalInformation: h } = (0, o.cf)(
-                    [R.A, P.A],
+                    [R.A, O.A],
                     () => ({
                         canMentionEveryone:
                             l.isPrivate() || c || r === T.oU.RULES_INPUT || R.A.can(U.xBc.MENTION_EVERYONE, l),
-                        hidePersonalInformation: P.A.hidePersonalInformation,
+                        hidePersonalInformation: O.A.hidePersonalInformation,
                     }),
                     [l, r, c],
                 ),

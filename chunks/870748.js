@@ -110,19 +110,19 @@ function R(e) {
     }
     p && s.H2(n, f);
 }
-function P(e) {
+function O(e) {
     let t = y.n$(e);
     if (null == t) return { command: null, commandText: null };
     let [n] = t,
         l = n.children[0];
     return b.l5.isText(l) ? { command: n.command, commandText: l.text } : { command: n.command, commandText: null };
 }
-function O(e, t) {
+function P(e, t) {
     let n = y.O7(e)[0];
     t();
     let l = b.ZF.toPoint(e.selection);
     if (null == l || n === y.O7(e)[0]) return;
-    let { command: i, commandText: r } = P(e);
+    let { command: i, commandText: r } = O(e);
     !(null == i || null == r || r.endsWith(" ")) &&
         b.Kh.equals(l, { path: v.fP, offset: i.displayName.length + 1 }) &&
         I.b.insertText(e, " ");
@@ -188,13 +188,13 @@ n.d(
                 (e.isInline = (e) => !!N.has(e.type) || h(e)),
                 (e.isVoid = (e) => !!("applicationCommandOption" === e.type && k.has(e.optionType)) || g(e)),
                 (e.deleteBackward = (t) => {
-                    O(e, () => E(t));
+                    P(e, () => E(t));
                 }),
                 (e.deleteForward = (t) => {
-                    O(e, () => L(t));
+                    P(e, () => L(t));
                 }),
                 (e.deleteFragment = (t) => {
-                    O(e, () => D(t));
+                    P(e, () => D(t));
                 }));
             let M = null,
                 U = null,
@@ -222,7 +222,7 @@ n.d(
                                             commandChanged: u,
                                             previousOptionValues: d,
                                         } = e,
-                                        { command: h, commandText: g } = P(t),
+                                        { command: h, commandText: g } = O(t),
                                         S = n.activeCommand,
                                         E = t.chatInputType.commands?.enabled === !0,
                                         A = null != p.A.getPendingReply(a.id);

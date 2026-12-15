@@ -36,8 +36,8 @@ n.d(
                     [p],
                 ),
                 [x, _] = i.useReducer(y, { focusedX: u, focusedY: d, columnCounts: n }),
-                { columnCounts: C, focusedX: j, focusedY: S } = x,
-                [N] = i.useState(() => (0, r.nF)(_, 16));
+                { columnCounts: C, focusedX: j, focusedY: N } = x,
+                [S] = i.useState(() => (0, r.nF)(_, 16));
             return (
                 i.useEffect(() => {
                     _({ type: l.n.UPDATE_COLUMN_COUNTS, columnCounts: n });
@@ -60,8 +60,8 @@ n.d(
                         y = i.useRef(p),
                         x = c(a(t, u, d)),
                         [_, C] = i.useState(!1),
-                        [j, S] = i.useState(!1),
-                        [N, v] = i.useState(!1),
+                        [j, N] = i.useState(!1),
+                        [S, v] = i.useState(!1),
                         [b] = i.useState(
                             () =>
                                 new r.Lp((e) => {
@@ -84,7 +84,7 @@ n.d(
                                 let i = a(t, e, n);
                                 (null != f ? f(e, n, i) : Promise.resolve()).then(() => {
                                     let e = c(i);
-                                    null != e ? (R(e), S(!1)) : requestAnimationFrame(() => S(!0));
+                                    null != e ? (R(e), N(!1)) : requestAnimationFrame(() => N(!0));
                                 });
                             },
                             [t, f, R],
@@ -100,24 +100,24 @@ n.d(
                             },
                             [g, u, d, h, t, R],
                         ),
-                        [L, k] = i.useState(!1);
+                        [k, L] = i.useState(!1);
                     i.useEffect(() => {
-                        if (!L || !_) return;
-                        k(!1);
+                        if (!k || !_) return;
+                        L(!1);
                         let e = c(a(t, u, d));
                         if (null != e) return void R(e);
                         C(!1);
                         let n = c(a(t));
                         null != n && R(n);
-                    }, [t, L, _, R, u, d]);
+                    }, [t, k, _, R, u, d]);
                     let w = i.useCallback((e) => {
-                        y.current && null == e && k(!0);
+                        y.current && null == e && L(!0);
                     }, []);
                     (i.useEffect(() => {
-                        _ && j && null != x && (R(x), S(!1));
+                        _ && j && null != x && (R(x), N(!1));
                     }, [j, x]),
                         i.useEffect(() => {
-                            _ && (N || O(u, d), v(!1));
+                            _ && (S || O(u, d), v(!1));
                         }, [u, d]));
                     let P = i.useCallback(
                             (e) => {
@@ -227,8 +227,8 @@ n.d(
                     navId: t,
                     columnCounts: C,
                     focusedX: j,
-                    focusedY: S,
-                    dispatch: N,
+                    focusedY: N,
+                    dispatch: S,
                     onSelect: m,
                     prepareFocus: f,
                     getNewFocusPosition: h,

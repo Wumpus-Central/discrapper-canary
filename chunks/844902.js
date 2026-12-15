@@ -6,8 +6,8 @@ var r = s(149468),
     l = s(963144),
     c = s(115560),
     u = s(705912),
-    d = s(652215);
-class h {
+    h = s(652215);
+class d {
     states = new Map();
     getState(e) {
         let t = (0, n.bS)(e),
@@ -56,7 +56,7 @@ class h {
         (l && (this.finishDwell(s), (s.didReachCap = !1)), Object.assign(s, t));
         let c = s.properties,
             u = s.isSurfaceActive && s.isVisible && null != c;
-        if ((u && (!a || l) && r.Ay.trackWithMetadata(d.HAw.SEARCH_MESSAGE_RESULTS_SHOWN, c), u && s.hasValidResults)) {
+        if ((u && (!a || l) && r.Ay.trackWithMetadata(h.HAw.SEARCH_MESSAGE_RESULTS_SHOWN, c), u && s.hasValidResults)) {
             if (null != s.dwell) s.dwell.properties = c;
             else if (!s.didReachCap) {
                 let e = {
@@ -76,7 +76,7 @@ class h {
         (clearTimeout(s.timeout), (e.dwell = null));
         let a = t ?? Math.min(performance.now() - s.startedAt, 1e4);
         a < 500 ||
-            r.Ay.trackWithMetadata(d.HAw.SEARCH_MESSAGE_RESULTS_DWELLED, {
+            r.Ay.trackWithMetadata(h.HAw.SEARCH_MESSAGE_RESULTS_DWELLED, {
                 ...s.properties,
                 dwell_duration_ms: Math.round(a),
             });
@@ -88,7 +88,7 @@ function o() {
 class _ {
     sessions = new Map();
     listeners = new Set();
-    messageResults = new h();
+    messageResults = new d();
     subscribe = (e) => (
         this.listeners.add(e),
         () => {
@@ -181,7 +181,7 @@ let S = new (class extends _ {
     trackSearchOpened(e) {
         (this.setViewState(e, { didTrackOpen: !0 }),
             this.initialize(e),
-            r.Ay.trackWithMetadata(d.HAw.SEARCH_OPENED, {
+            r.Ay.trackWithMetadata(h.HAw.SEARCH_OPENED, {
                 search_id: (0, l.l)(e),
                 search_session_id: this.getSessionId(e),
                 search_type: e.type,
@@ -192,7 +192,7 @@ let S = new (class extends _ {
         (this.getViewState(e).didTrackOpen || this.trackSearchOpened(e), super.refreshQueryId(e));
     }
     trackSearchClosed(e) {
-        (r.Ay.trackWithMetadata(d.HAw.SEARCH_CLOSED, {
+        (r.Ay.trackWithMetadata(h.HAw.SEARCH_CLOSED, {
             search_id: (0, l.l)(e),
             search_session_id: this.getSessionId(e),
             search_query_id: this.getQueryId(e),

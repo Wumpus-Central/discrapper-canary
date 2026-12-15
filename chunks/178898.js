@@ -20,8 +20,8 @@ var i = n(477900),
     _ = n(682901),
     C = n(146587),
     j = n(506150);
-let S = "premiumRetentionEmojiPickerNotice",
-    N = a.w.get(S);
+let N = "premiumRetentionEmojiPickerNotice",
+    S = a.w.get(N);
 n.d(
     t,
     {},
@@ -42,8 +42,8 @@ n.d(
                 return null;
             let O = b.status === x.Dmq.PAST_DUE ? (0, A.ji)(b).expiresDate : r()(b.currentPeriodStart).add(30),
                 T = `${b.id}:${O.toISOString()}`;
-            if (N === T) return null;
-            let L =
+            if (S === T) return null;
+            let k =
                 A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_0
                     ? g.k0.PREMIUM_TIER_0
                     : A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_1
@@ -54,7 +54,7 @@ n.d(
                 color: "text-default",
                 className: j.g$,
                 children: [
-                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: j.lu, color: L }),
+                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: j.lu, color: k }),
                     (0, i.jsxs)("div", {
                         className: j.Xn,
                         children: [
@@ -77,7 +77,7 @@ n.d(
                     }),
                     (0, i.jsx)(m.D, {
                         onClick: () => {
-                            (a.w.set(S, T), (N = T), v(!0));
+                            (a.w.set(N, T), (S = T), v(!0));
                         },
                         children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: j.YF }),
                     }),

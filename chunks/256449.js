@@ -28,7 +28,7 @@ function j() {
     let e = (0, r.k)();
     return e.favoriteStickers?.stickerIds ?? C;
 }
-function S() {
+function N() {
     let e = j();
     return (0, l.yK)(
         [p.A],
@@ -40,7 +40,7 @@ n.d(
     t,
     {},
     {
-        Gc: S,
+        Gc: N,
         Sr: function (e) {
             _();
             let t = (0, l.bG)([p.A], () => p.A.hasLoadedStickerPacks);
@@ -188,7 +188,7 @@ n.d(
                 let t,
                     n,
                     r,
-                    o = S(),
+                    o = N(),
                     { packs: c, frequentlyUsedStickers: m } = (0, l.cf)(
                         [p.A, E.A],
                         () => ({

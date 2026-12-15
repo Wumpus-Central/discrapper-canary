@@ -21,10 +21,10 @@ var i = n(435558),
     _ = n(652215),
     C = n(355097),
     j = n(146587);
-function S(e) {
+function N(e) {
     return "" === e ? "default" : o.A.convert.toCodePoint(e);
 }
-function N(e) {
+function S(e) {
     if (A.A.totalUnavailableGuilds > 0 || !p.A.isConnected()) return e;
     let t = e.map((e) => f.Ay.getCustomEmojiById(e) ?? g.A.getEmoji(e) ?? h.Ay.getByName(e)).filter(y.Vq);
     return [...(0, E.A)(t).keys()];
@@ -72,7 +72,7 @@ n.d(
                 I.bW.updateAsync(
                     "favoriteEmojis",
                     (e) => {
-                        if (((e.emojis = N(e.emojis)), !e.emojis.includes(t))) return !1;
+                        if (((e.emojis = S(e.emojis)), !e.emojis.includes(t))) return !1;
                         e.emojis = e.emojis.filter((e) => t !== e);
                     },
                     C.Sb.INFREQUENT_USER_ACTION,
@@ -87,7 +87,7 @@ n.d(
                 I.bW.updateAsync(
                     "favoriteEmojis",
                     (e) => {
-                        e.emojis = N(e.emojis);
+                        e.emojis = S(e.emojis);
                         let t = e.emojis.indexOf(n),
                             l = e.emojis.indexOf(i);
                         if (-1 === t || -1 === l || t === l) return !1;
@@ -102,7 +102,7 @@ n.d(
                 I.bW.updateAsync(
                     "favoriteEmojis",
                     (e) =>
-                        ((e.emojis = N(e.emojis)), l().size(e.emojis) >= 250)
+                        ((e.emojis = S(e.emojis)), l().size(e.emojis) >= 250)
                             ? (x.A.show({
                                   title: j.intl.string(j.t["+XYXtZ"]),
                                   body: j.intl.formatToPlainString(j.t.JaIyFi, { count: 250 }),
@@ -130,8 +130,8 @@ n.d(
                 n = f.Ay.diversitySurrogate;
             (n !== e &&
                 m.Ay.trackWithMetadata(_.HAw.EMOJI_SKIN_TONE_CHANGED, {
-                    from_skin_tone: S(n),
-                    to_skin_tone: S(e),
+                    from_skin_tone: N(n),
+                    to_skin_tone: N(e),
                     source: t,
                 }),
                 I.wc.updateAsync(

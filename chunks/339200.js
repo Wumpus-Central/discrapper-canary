@@ -134,10 +134,10 @@ let k = {
     j = (0, p.A)([I, k]),
     _ = (0, p.A)([b, k]),
     R = c.X(j),
-    P = c.X(_),
-    O = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
-    w = new (o())(O),
-    L = new (o())(O);
+    O = c.X(_),
+    P = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
+    w = new (o())(P),
+    L = new (o())(P);
 function D(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
@@ -607,7 +607,7 @@ let q = {
                                         a = {
                                             originalMatch: { index: 0, 0: "" },
                                             type: "paragraph",
-                                            content: (n ? P : R)(s, !0, {
+                                            content: (n ? O : R)(s, !0, {
                                                 returnMentionIds: !0,
                                                 disableAutoBlockNewlines: !0,
                                                 guildId: t,

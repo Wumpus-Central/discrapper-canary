@@ -15,7 +15,7 @@ let c = (0, i.mj)({
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     });
-function d(e) {
+function h(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : n.A;
     return t.getGuild(e)?.features.has(l.GuildFeatures.DISCOVERABLE) ?? !1;
 }
@@ -24,19 +24,19 @@ s.d(
     {},
     {
         Qc: function (e, t) {
-            if (!d(e, n.A)) return !1;
+            if (!h(e, n.A)) return !1;
             if ((0, a.PD)(e, t)) return !0;
             let s = c.getConfig({ location: t }, { autoTrackExposure: !1 }).enabled,
                 r = u.getConfig({ guildId: e, location: t }, { autoTrackExposure: !1 }).enabled;
             return s && r;
         },
-        Tc: d,
+        Tc: h,
         fu: function (e, t) {
-            let s = (0, r.bG)([n.A], () => null != e && d(e, n.A), [e]),
+            let s = (0, r.bG)([n.A], () => null != e && h(e, n.A), [e]),
                 i = (0, a.WU)(e, t),
                 l = c.useConfig({ location: t }, { autoTrackExposure: !1 }).enabled,
-                h = u.useConfig({ guildId: e ?? "", location: t }, { autoTrackExposure: !1 }).enabled;
-            return s && (i || (l && h));
+                d = u.useConfig({ guildId: e ?? "", location: t }, { autoTrackExposure: !1 }).enabled;
+            return s && (i || (l && d));
         },
         tC: c,
         xL: u,

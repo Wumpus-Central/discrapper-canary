@@ -1,11 +1,11 @@
-let n = (0, t(945810).mj)({
+let n = (0, r(945810).mj)({
     name: "2026-09-connected-thread-sidebar",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-t.d(
-    r,
+r.d(
+    t,
     {},
     {
         UN: function (e) {

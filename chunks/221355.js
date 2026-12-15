@@ -5,8 +5,8 @@ var r = s(620632),
     l = s(809291),
     c = s(705912),
     u = s(743175),
-    d = s(160963),
-    h = s(583231),
+    h = s(160963),
+    d = s(583231),
     o = s(911605),
     _ = s(386649),
     S = s(163839),
@@ -17,15 +17,15 @@ s.d(
     {
         $: async function (e) {
             let { searchContext: t, searchQueryString: s, SearchSessionAnalyticsManager: E } = e,
-                g = (0, h.qi)(t, s);
+                g = (0, d.qi)(t, s);
             if (null == g || !(0, c.Qc)(g.guildId, "fetch_answer")) return;
             let { queryText: p, guildId: y, channelIds: R, requestKey: f } = g;
             if (0 === p.length) return;
             _.A.hasSuggestions(g) || (0, o.E)(g, E);
             let T = u.A.getStatus(y, f);
-            if (null != T && T !== d.o.ERROR) return;
+            if (null != T && T !== h.o.ERROR) return;
             let w = performance.now(),
-                I = l.A.getContextualProperties(g, E);
+                m = l.A.getContextualProperties(g, E);
             a.h.dispatch({ type: "SMART_SEARCH_FETCH_START", smartSearchQuery: g });
             try {
                 let e = await r.Bo.post({
@@ -49,13 +49,13 @@ s.d(
                     s = (function (e, t) {
                         switch (e) {
                             case "not_qualified":
-                                return d.o.NOT_QUALIFIED;
+                                return h.o.NOT_QUALIFIED;
                             case "no_results":
-                                return d.o.EMPTY;
+                                return h.o.EMPTY;
                             case "success":
-                                return t > 0 ? d.o.LOADED : d.o.EMPTY;
+                                return t > 0 ? h.o.LOADED : h.o.EMPTY;
                             default:
-                                return d.o.ERROR;
+                                return h.o.ERROR;
                         }
                     })(e.body.search_status, t.length);
                 (a.h.dispatch({
@@ -74,15 +74,15 @@ s.d(
                         smartSearchStatus: s,
                         answerText: e.body.answer_text,
                         citations: t,
-                        contextualProperties: I,
+                        contextualProperties: m,
                     }));
             } catch (r) {
                 let e = r?.status,
-                    t = 404 === e ? d.o.EMPTY : d.o.ERROR,
+                    t = 404 === e ? h.o.EMPTY : h.o.ERROR,
                     s = u.A.getStatus(y, f);
-                (s !== d.o.LOADED &&
-                    s !== d.o.EMPTY &&
-                    s !== d.o.NOT_QUALIFIED &&
+                (s !== h.o.LOADED &&
+                    s !== h.o.EMPTY &&
+                    s !== h.o.NOT_QUALIFIED &&
                     a.h.dispatch({ type: "SMART_SEARCH_FETCH_FAILURE", smartSearchQuery: g, status: t }),
                     l.A.trackSmartSearchAnswerReturned({
                         smartSearchQuery: g,
@@ -92,7 +92,7 @@ s.d(
                         smartSearchStatus: t,
                         answerText: "",
                         citations: [],
-                        contextualProperties: I,
+                        contextualProperties: m,
                     }));
             }
         },

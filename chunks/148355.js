@@ -20,10 +20,10 @@ var i = n(477900),
     _ = n(378058),
     C = n(146587),
     j = n(193833);
-function S(e) {
+function N(e) {
     return e.preventDefault();
 }
-let N = { tension: 1100, friction: 40 },
+let S = { tension: 1100, friction: 40 },
     v = { tension: 1600, friction: 60 };
 function b(e, t) {
     return l.cloneElement(e, {
@@ -86,9 +86,9 @@ function T(e) {
         E = l.useRef(null),
         I = l.useRef(null),
         [A, y] = l.useState(!0),
-        [x, S] = l.useState(!1),
-        N = l.useRef(!1);
-    N.current = t && u;
+        [x, N] = l.useState(!1),
+        S = l.useRef(!1);
+    S.current = t && u;
     let v = null == o ? (0, _.zg)(r) : o;
     return (a()(null != v, `Unable to determine sticker asset URL. Sticker ID: ${r.id}`),
     l.useEffect(() => {
@@ -110,10 +110,10 @@ function T(e) {
                             t || y(!1);
                         },
                         onError: () => {
-                            t || (y(!1), S(!0), g?.());
+                            t || (y(!1), N(!0), g?.());
                         },
                     })),
-                    N.current && I.current.setState(!0));
+                    S.current && I.current.setState(!0));
             })(),
             () => {
                 (I.current?.drop(), (I.current = null), (t = !0));
@@ -141,7 +141,7 @@ function T(e) {
               }),
           });
 }
-let L = (e) => {
+let k = (e) => {
         let {
                 shouldAnimate: t,
                 sticker: n,
@@ -159,7 +159,7 @@ let L = (e) => {
             y = l.useRef(null),
             x = l.useRef(null),
             C = f ?? (0, _.zg)(n, { isPreview: !t || !h || !s, size: o }),
-            N = l.useCallback(() => {
+            S = l.useCallback(() => {
                 p(!1);
             }, []),
             v = l.useCallback(() => {
@@ -197,8 +197,8 @@ let L = (e) => {
                                   src: C,
                                   draggable: !1,
                                   onError: v,
-                                  onLoad: N,
-                                  onContextMenu: S,
+                                  onLoad: S,
+                                  onContextMenu: N,
                                   ref: x,
                               }),
                               n,
@@ -207,7 +207,7 @@ let L = (e) => {
                   }),
               });
     },
-    k = (e) => {
+    L = (e) => {
         let {
                 disableAnimation: t,
                 enlargeScaleFactor: n,
@@ -220,7 +220,7 @@ let L = (e) => {
             m = (0, u.bG)([E.Ay], () => E.Ay.useReducedMotion),
             p = l.useRef(null),
             A = { transform: `scale(${m ? 1 : 1 / n})`, opacity: 0 },
-            y = (0, h.p)(r, { ref: p, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: N }),
+            y = (0, h.p)(r, { ref: p, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: S }),
             x = l.useRef(null),
             _ = (0, g.z)(
                 { ref: x, transform: r || m ? "translateY(0)" : "translateY(-25px)", opacity: +!!r, config: v },
@@ -291,7 +291,7 @@ function w(e) {
         p = (0, y.Th)(t) && !n,
         I = l.useRef(null);
     if (null == u) return null;
-    let _ = u.format_type === x.TG.LOTTIE ? T : L;
+    let _ = u.format_type === x.TG.LOTTIE ? T : k;
     return (0, i.jsxs)(
         l.Fragment,
         {
@@ -310,7 +310,7 @@ function w(e) {
                     onError: g,
                 }),
                 s &&
-                    (0, i.jsx)(k, {
+                    (0, i.jsx)(L, {
                         disableAnimation: n,
                         enlargeScaleFactor: o,
                         enlargeWithName: r,

@@ -49,18 +49,18 @@ let I = function (e) {
             listPadding: _,
             rowCount: C,
             getScrollOffsetForIndex: j,
-            getScrollOffsetForCategory: S,
-            categoryHeight: N,
+            getScrollOffsetForCategory: N,
+            categoryHeight: S,
             onScroll: v,
             renderCategoryListItem: b,
             rowCountBySection: R,
             renderSection: O,
             navId: T,
-            itemIdPrefix: L,
+            itemIdPrefix: k,
         } = e,
-        k = u.useStore((e) => e.activeCategoryIndex),
-        w = null != T && null != L,
-        { itemIdForIndex: P, parseIndex: M } = l.useMemo(() => g(L ?? "expression-category-"), [L]),
+        L = u.useStore((e) => e.activeCategoryIndex),
+        w = null != T && null != k,
+        { itemIdForIndex: P, parseIndex: M } = l.useMemo(() => g(k ?? "expression-category-"), [k]),
         D = (function (e) {
             let {
                     navId: t,
@@ -136,20 +136,20 @@ let I = function (e) {
                     let e = f(s) ?? E.current;
                     null == e || e >= r - 1 || x(e + 1, !0);
                 }, [x, s, r]),
-                S = l.useCallback(() => {
+                N = l.useCallback(() => {
                     let e = f(s) ?? E.current;
                     null == e || e <= 0 || x(e - 1, !1);
                 }, [x, s]),
-                N = (0, c.Ay)({
+                S = (0, c.Ay)({
                     id: t,
                     isEnabled: I,
                     setFocus: y,
                     scrollToStart: _,
                     scrollToEnd: C,
                     onNavigateNextAtEnd: j,
-                    onNavigatePreviousAtStart: S,
+                    onNavigatePreviousAtStart: N,
                 }),
-                v = N.setFocus;
+                v = S.setFocus;
             return (
                 l.useEffect(() => {
                     if (!u || o < 0 || o >= r) return;
@@ -165,7 +165,7 @@ let I = function (e) {
                         (cancelAnimationFrame(l), cancelAnimationFrame(t));
                     };
                 }, [o, n, u, i, v, r]),
-                N
+                S
             );
         })({
             navId: T ?? "expression-picker-categories-disabled",
@@ -173,7 +173,7 @@ let I = function (e) {
             itemIdForIndex: P,
             parseIndex: M,
             rowCount: C,
-            activeIndex: k,
+            activeIndex: L,
             getScrollOffsetForIndex: j,
             enabled: w,
         });
@@ -192,10 +192,10 @@ let I = function (e) {
                     (n.current.scrollRowIntoView(t, { animate: !0, offset: l }), (s.current = 0), (r.current = t));
                 })));
         }, [t, n, i]);
-    })({ activeIndex: k, categoryListRef: t, getScrollOffsetForIndex: j });
-    let U = (0, E.A)({ expressionsListRef: n, store: u, getScrollOffsetForCategory: S }),
-        G = l.useCallback((e) => b(s[e], e, () => U(e), k === e), [k, s, U, b]),
-        F = l.useMemo(() => ("function" == typeof N ? (e) => N(s[e], e) : N), [s, N]),
+    })({ activeIndex: L, categoryListRef: t, getScrollOffsetForIndex: j });
+    let U = (0, E.A)({ expressionsListRef: n, store: u, getScrollOffsetForCategory: N }),
+        G = l.useCallback((e) => b(s[e], e, () => U(e), L === e), [L, s, U, b]),
+        F = l.useMemo(() => ("function" == typeof S ? (e) => S(s[e], e) : S), [s, S]),
         K = (0, i.jsx)(a.A, {
             listPadding: _,
             onScroll: v,
