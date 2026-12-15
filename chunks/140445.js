@@ -8,8 +8,8 @@ var n = l(477900),
     c = l(834730),
     o = l(123292),
     d = l(43990),
-    x = l(109802),
-    g = l(858899),
+    g = l(109802),
+    x = l(858899),
     f = l(668639),
     p = l(140735),
     h = l(957565),
@@ -76,14 +76,14 @@ async function _(t, e) {
 var P = l(314116),
     N = l(691885),
     R = l(258576);
-function T(t) {
+function w(t) {
     let { shareLink: e, isOwner: l } = t,
         { maxAge: a, setMaxAge: s, pending: u, disabled: c, revokeLinks: o } = e,
-        x = r.useMemo(() => b.map((t) => ({ id: String(t), label: j(t), value: t })), []),
+        g = r.useMemo(() => b.map((t) => ({ id: String(t), label: j(t), value: t })), []),
         f = r.useCallback(async () => {
             (await o())
-                ? (0, g.P0)({ text: m.intl.string(R.default.HzpEcv), variant: "success" })
-                : (0, g.P0)({ text: m.intl.string(R.default.NAlaya), variant: "critical" });
+                ? (0, x.P0)({ text: m.intl.string(R.default.HzpEcv), variant: "success" })
+                : (0, x.P0)({ text: m.intl.string(R.default.NAlaya), variant: "critical" });
         }, [o]),
         p = r.useCallback(() => {
             (0, P.A)({
@@ -100,7 +100,7 @@ function T(t) {
             (0, n.jsx)(N.l, {
                 selectionMode: "single",
                 label: m.intl.string(R.default.eMlOXz),
-                options: x,
+                options: g,
                 value: a,
                 onSelectionChange: (t) => s(t),
                 disabled: c || u,
@@ -122,21 +122,21 @@ function T(t) {
         ],
     });
 }
-var w = l(352631);
+var T = l(352631);
 function z(t) {
     let { project: e, sharing: l } = t,
-        { isOwner: a, options: s, mode: u, canChange: x, changing: g, loadFailed: f, changeMode: p } = l,
+        { isOwner: a, options: s, mode: u, canChange: g, changing: x, loadFailed: f, changeMode: p } = l,
         h = (function (t, e) {
             let { mode: l, changing: n, changeMode: i } = e,
                 { id: a, application_id: s, name: u } = t,
                 c = (0, k.bG)([S], () => S.getMaxAge(a)),
                 [o, d] = r.useState(null),
-                [x, g] = r.useState(!1),
+                [g, x] = r.useState(!1),
                 [f, p] = r.useState(!1),
                 h = r.useRef(!1),
                 m = "link" === l,
                 [b, j] = r.useState(m);
-            m !== b && (j(m), d(null), p(!1), m || g(!1));
+            m !== b && (j(m), d(null), p(!1), m || x(!1));
             let y = r.useRef(0);
             r.useLayoutEffect(() => {
                 m || ((y.current += 1), (h.current = !1));
@@ -152,7 +152,7 @@ function z(t) {
                 E = v(s, u),
                 L = r.useCallback(async () => {
                     if ("public" === l) return E;
-                    ((h.current = !0), g(!0), p(!1));
+                    ((h.current = !0), x(!0), p(!1));
                     let t = null;
                     if ("link" === l || (await i("link"))) {
                         let e = y.current;
@@ -165,7 +165,7 @@ function z(t) {
                             p(!0);
                         }
                     }
-                    return ((h.current = !1), g(!1), t);
+                    return ((h.current = !1), x(!1), t);
                 }, [l, E, i, a, s, u, c]);
             r.useEffect(() => {
                 if (!m || null != o || f || h.current || n) return;
@@ -188,10 +188,10 @@ function z(t) {
                 );
             }, [m, o, f, n, a, s, u, c]);
             let B = r.useCallback(async () => {
-                    ((h.current = !0), g(!0));
+                    ((h.current = !0), x(!0));
                     let t = y.current,
                         e = await i("collaborators");
-                    return (e && (d(null), p(!1)), (h.current = !1), y.current === t && g(!1), e);
+                    return (e && (d(null), p(!1)), (h.current = !1), y.current === t && x(!1), e);
                 }, [i]),
                 P = m ? o : null;
             return {
@@ -199,9 +199,9 @@ function z(t) {
                 readyLink: "public" === l ? E : P,
                 maxAge: c,
                 setMaxAge: A,
-                pending: x,
+                pending: g,
                 mintFailed: f,
-                disabled: null == l || (n && !x),
+                disabled: null == l || (n && !g),
                 prepareLink: L,
                 revokeLinks: B,
             };
@@ -210,15 +210,15 @@ function z(t) {
     b && "link" !== u && y(!1);
     let A = s.find((t) => t.value === u),
         E = "public" === u || "link" === u,
-        L = a ? ("collaborators" === u ? A?.helperText : void 0) : m.intl.string(R.default.WLBlI4);
+        L = a ? ("collaborators" === u ? A?.description : void 0) : m.intl.string(R.default.WLBlI4);
     return (0, n.jsxs)(i.B, {
         gap: 16,
         children: [
-            (0, n.jsx)(w.A, {
+            (0, n.jsx)(T.A, {
                 options: s,
                 value: u,
                 loading: null == u && !f,
-                disabled: !x || g,
+                disabled: !g || x,
                 helperText: L,
                 onChange: p,
             }),
@@ -254,11 +254,11 @@ function z(t) {
                                       : null,
                               ],
                           }),
-                          "link" === u && b ? (0, n.jsx)(T, { shareLink: h, isOwner: a }) : null,
+                          "link" === u && b ? (0, n.jsx)(w, { shareLink: h, isOwner: a }) : null,
                       ],
                   })
                 : null,
-            f && !g && "public" !== u
+            f && !x && "public" !== u
                 ? (0, n.jsxs)(i.B, {
                       direction: "horizontal",
                       gap: 8,
@@ -311,19 +311,19 @@ function I(t) {
                 (0, h.C)(
                     t,
                     () => {
-                        (C({ link: t, mode: x.e.Modes.SUCCESS }), E());
+                        (C({ link: t, mode: g.e.Modes.SUCCESS }), E());
                     },
                     () => {
-                        (C({ link: t, mode: x.e.Modes.ERROR }),
+                        (C({ link: t, mode: g.e.Modes.ERROR }),
                             E(),
-                            (0, g.P0)({ text: m.intl.string(R.default["8m6QAX"]), variant: "critical" }));
+                            (0, x.P0)({ text: m.intl.string(R.default["8m6QAX"]), variant: "critical" }));
                     },
                 );
         }, [s, j, E]),
         v = r.useId(),
         L = l || (null == s && !o),
-        B = null != s && k?.link === s ? k.mode : x.e.Modes.DEFAULT,
-        _ = B === x.e.Modes.SUCCESS ? m.intl.string(m.t.t5VZ88) : m.intl.string(m.t.OpuAlK);
+        B = null != s && k?.link === s ? k.mode : g.e.Modes.DEFAULT,
+        _ = B === g.e.Modes.SUCCESS ? m.intl.string(m.t.t5VZ88) : m.intl.string(m.t.OpuAlK);
     return (0, n.jsxs)(i.B, {
         gap: 8,
         children: [
@@ -331,12 +331,12 @@ function I(t) {
                 titleId: v,
                 children: [
                     (0, n.jsx)(p.A, { id: v, children: m.intl.string(a ? R.default.iVp3Nx : R.default.IPmhvk) }),
-                    (0, n.jsx)(x.e, {
+                    (0, n.jsx)(g.e, {
                         value: L ? "" : (s ?? ""),
                         placeholder: L ? m.intl.string(R.default["2hi1uN"]) : void 0,
                         text: _,
                         mode: B,
-                        buttonColor: x.e.ButtonColors.BRAND,
+                        buttonColor: g.e.ButtonColors.BRAND,
                         supportsCopy: h.p5,
                         disabled: L || b || u,
                         onCopy: S,
