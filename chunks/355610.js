@@ -1,4 +1,4 @@
-n.d(t, { Y: () => or });
+n.d(t, { Y: () => oa });
 var l,
     i,
     r,
@@ -52,7 +52,7 @@ var g = n(660505),
     T = n(69882),
     b = n(202475),
     N = n(473617),
-    j = n(588857),
+    j = n(818824),
     R = n(596034),
     O = n(669510),
     M = n(602787),
@@ -7122,17 +7122,21 @@ function s7() {
 function s6() {
     return V.intl.string(V.t.wmcDyu);
 }
-function s8(e) {
-    let { skuId: t } = e,
-        { immediateDelivery: n } = (0, j.U)(),
-        { skuProductLine: l } = sq({ skuId: t }),
-        i = s6(),
-        r = (0, m.useMemo)(() => ({ type: B.I0.OrbsRedemption, purchaseButtonText: i }), [i]);
-    return l === eF.EZt.SOCIAL_LAYER_GAME_ITEM
-        ? (0, s.jsx)(sF.EB, { skuId: t, purchaseButtonText: i, checkoutLegalType: B.I0.OrbsGameShop })
-        : (0, s.jsx)(B._P, { variant: r, paymentSourceType: null, immediateDelivery: n });
-}
+let s8 = (e) => {
+    let { skuId: t, purchaseButtonText: n } = e,
+        l = (0, sF.Bi)({ skuId: t, purchaseButtonText: n, checkoutLegalType: B.I0.OrbsGameShop });
+    return (0, s.jsx)(B._P, { variant: l, paymentSourceType: null });
+};
 function s5(e) {
+    let { skuId: t } = e,
+        { skuProductLine: n } = sq({ skuId: t }),
+        l = s6(),
+        i = (0, m.useMemo)(() => ({ type: B.I0.OrbsRedemption, purchaseButtonText: l }), [l]);
+    return n === eF.EZt.SOCIAL_LAYER_GAME_ITEM
+        ? (0, s.jsx)(s8, { skuId: t, purchaseButtonText: l })
+        : (0, s.jsx)(B._P, { variant: i, paymentSourceType: null });
+}
+function s9(e) {
     let { skuId: t } = e,
         { upperInlineNoticeProps: n } = (function (e) {
             let { skuId: t } = e,
@@ -7168,14 +7172,14 @@ function s5(e) {
         })({ skuId: t });
     return (0, s.jsx)(T.zJ, { upperInlineNoticeProps: n });
 }
-function s9(e) {
+function oe(e) {
     let { skuId: t } = e,
         { skuApplicationId: n, skuProductLine: l } = sq({ skuId: t }),
         i = (0, G.bG)([sD.A], () => (l === eF.EZt.SOCIAL_LAYER_GAME_ITEM ? sD.A.getApplication(n) : null), [n, l]),
         r = (0, sB.o)({ application: i, productLine: l });
     return (0, s.jsx)(T.Wl, { footerInlineNoticeProps: r });
 }
-function oe(e) {
+function ot(e) {
     let { skuId: t, handleStepChange: n, analyticsSourceLocation: l } = e,
         { primaryButtonProps: i } = (function (e) {
             let { handleStepChange: t, skuId: n, analyticsSourceLocation: l } = e,
@@ -7402,7 +7406,7 @@ function oe(e) {
                     () => ({ onClick: o, loading: u, text: h, disabled: d, tooltipText: p }),
                     [o, u, h, d, p],
                 ),
-                legalContent: (0, s.jsx)(s8, { skuId: n }),
+                legalContent: (0, s.jsx)(s5, { skuId: n }),
                 invoiceSummaryContent: null,
                 invoiceTotalDueLabel: null,
                 invoiceTotalDueValue: null,
@@ -7410,27 +7414,27 @@ function oe(e) {
         })({ handleStepChange: n, skuId: t, analyticsSourceLocation: l });
     return (0, s.jsx)(ec.lo, { primaryButtonProps: i });
 }
-let ot = (0, m.createContext)({ skuId: "" });
-function on() {
-    return (0, m.useContext)(ot);
+let on = (0, m.createContext)({ skuId: "" });
+function ol() {
+    return (0, m.useContext)(on);
 }
-let ol = { payment_gateway: e1.kM.VIRTUAL_CURRENCY, currency: eF.Yri.DISCORD_ORB },
-    oi = {
+let oi = { payment_gateway: e1.kM.VIRTUAL_CURRENCY, currency: eF.Yri.DISCORD_ORB },
+    or = {
         CHECKOUT_FLOW: u.C.ORB_CHECKOUT,
         CHECKOUT_STEPS: {
             [c.pn.REVIEW]: (e) => {
-                let { skuId: t } = on(),
+                let { skuId: t } = ol(),
                     { handleStepChange: n, analyticsSourceLocation: l } = e,
                     i = (function (e) {
                         let { skuId: t } = e,
                             { isLoading: n } = sq({ skuId: t, shouldCaptureExceptions: !0 });
                         return {
                             isStepLoading: n,
-                            upperInlineNoticeContent: (0, s.jsx)(s5, { skuId: t }),
+                            upperInlineNoticeContent: (0, s.jsx)(s9, { skuId: t }),
                             purchaseItemContent: (0, s.jsx)(s4, { skuId: t }),
                             paymentMethodContent: (0, s.jsx)(s7, {}),
-                            footerInlineNoticeContent: (0, s.jsx)(s9, { skuId: t }),
-                            legalContent: (0, s.jsx)(s8, { skuId: t }),
+                            footerInlineNoticeContent: (0, s.jsx)(oe, { skuId: t }),
+                            legalContent: (0, s.jsx)(s5, { skuId: t }),
                             invoiceSummaryContent: null,
                             invoiceTotalDueLabel: null,
                             invoiceTotalDueValue: null,
@@ -7440,7 +7444,7 @@ let ol = { payment_gateway: e1.kM.VIRTUAL_CURRENCY, currency: eF.Yri.DISCORD_ORB
                     children: [
                         (0, s.jsx)(eV.dZ, { children: (0, s.jsx)(T.T_, { ...i }) }),
                         (0, s.jsx)(eV.UX, {
-                            children: (0, s.jsx)(oe, { skuId: t, handleStepChange: n, analyticsSourceLocation: l }),
+                            children: (0, s.jsx)(ot, { skuId: t, handleStepChange: n, analyticsSourceLocation: l }),
                         }),
                     ],
                 });
@@ -7451,11 +7455,11 @@ let ol = { payment_gateway: e1.kM.VIRTUAL_CURRENCY, currency: eF.Yri.DISCORD_ORB
             CustomTenantProvider: (e) => {
                 let { skuId: t, children: n } = e,
                     l = (0, m.useMemo)(() => ({ skuId: t }), [t]);
-                return (0, s.jsx)(ot.Provider, { value: l, children: n });
+                return (0, s.jsx)(on.Provider, { value: l, children: n });
             },
             TenantPaymentModalRenderer: (e) => {
                 let { originalPaymentModalProps: t, renderPaymentModal: n } = e,
-                    { skuId: l } = on(),
+                    { skuId: l } = ol(),
                     { orbProductContext: i, skuProductLine: r } = sq({ skuId: l }),
                     a = (function (e) {
                         let { orbProductContext: t, skuProductLine: n, overrideAnalyticParams: l } = e;
@@ -7472,18 +7476,18 @@ let ol = { payment_gateway: e1.kM.VIRTUAL_CURRENCY, currency: eF.Yri.DISCORD_ORB
                                 [t, n, l],
                             ),
                         };
-                    })({ orbProductContext: i, skuProductLine: r, overrideAnalyticParams: ol });
+                    })({ orbProductContext: i, skuProductLine: r, overrideAnalyticParams: oi });
                 return n({ ...t, ...a });
             },
-            overrideAnalyticParams: ol,
+            overrideAnalyticParams: oi,
         },
     },
-    or = {
+    oa = {
         [u.C.ORB_CHECKOUT]: {
             flowType: u.C.ORB_CHECKOUT,
             implemented: !0,
             purchaseType: eF.VVm.ONE_TIME,
-            TENANT_CHECKOUT_FLOW_CONFIG: oi,
+            TENANT_CHECKOUT_FLOW_CONFIG: or,
         },
         [u.C.COLLECTIBLES_CHECKOUT]: {
             flowType: u.C.COLLECTIBLES_CHECKOUT,

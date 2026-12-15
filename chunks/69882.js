@@ -1,162 +1,172 @@
-var l = n(477900),
-    i = n(582128),
-    o = n(503698),
-    r = n.n(o),
-    a = n(683071),
-    u = n(725836),
-    s = n(176702),
-    c = n(580133),
-    d = n(169797),
-    C = n(744615);
-n(652215);
-var h = n(60498),
-    p = n(146587),
-    m = n(66414);
-function f(e) {
-    let { className: t, shouldShowUnifiedHeader: n, headerBadgeConfig: i } = e;
+var l = a(477900),
+    n = a(582128),
+    r = a(503698),
+    i = a.n(r);
+if (529845 == a.j) var s = a(815390);
+var o = a(683071),
+    u = a(725836),
+    c = a(176702),
+    h = a(580133),
+    d = a(169797),
+    p = a(744615),
+    m = a(652215),
+    C = a(60498),
+    A = a(146587),
+    E = a(66414);
+function y(e) {
+    let { className: t, shouldShowUnifiedHeader: a, headerBadgeConfig: n } = e;
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            n ? (0, l.jsx)(u.UY, { children: (0, l.jsx)(c.f, { headerBadgeConfig: i }) }) : null,
-            (0, l.jsx)(d.DJ, { className: r()(m.g4, t) }),
+            a ? (0, l.jsx)(u.UY, { children: (0, l.jsx)(h.f, { headerBadgeConfig: n }) }) : null,
+            (0, l.jsx)(d.DJ, { className: i()(E.g4, t) }),
         ],
     });
 }
-function E(e) {
+function f(e) {
     return null != e && "object" == typeof e && "message" in e && "type" in e
-        ? (0, l.jsx)(a.w, { type: e.type, hidden: e.hidden, message: e.message, role: e.role }, e.key)
-        : (0, l.jsx)(i.Fragment, { children: e.directContent }, e.key);
-}
-function _(e) {
-    return null == e || "" === e;
+        ? (0, l.jsx)(o.w, { type: e.type, hidden: e.hidden, message: e.message, role: e.role }, e.key)
+        : (0, l.jsx)(n.Fragment, { children: e.directContent }, e.key);
 }
 function g(e) {
-    let { children: t, showUpperNoticesAboveGlobalNotices: n = !1 } = e,
-        { errorMessage: o, purchaseErrorMessage: r, richNotices: u } = (0, s.u)(),
-        c = i.useRef(null);
+    return null == e || "" === e;
+}
+function P(e) {
+    let { children: t, showUpperNoticesAboveGlobalNotices: a = !1 } = e,
+        { errorMessage: r, purchaseErrorMessage: i, richNotices: s } = (0, c.u)(),
+        u = n.useRef(null);
     return (
-        i.useEffect(() => {
-            _(r) || null == c.current || c.current.scrollIntoView({ behavior: "smooth" });
-        }, [r]),
-        i.useMemo(() => {
-            if (!(!_(o) || u.length > 0 || null != t)) return null;
+        n.useEffect(() => {
+            g(i) || null == u.current || u.current.scrollIntoView({ behavior: "smooth" });
+        }, [i]),
+        n.useMemo(() => {
+            if (!(!g(r) || s.length > 0 || null != t)) return null;
             let e = (0, l.jsxs)(l.Fragment, {
-                children: [_(o) ? null : (0, l.jsx)(a.w, { type: "critical", message: o, role: "alert" }), u.map(E)],
+                children: [g(r) ? null : (0, l.jsx)(o.w, { type: "critical", message: r, role: "alert" }), s.map(f)],
             });
             return (0, l.jsx)("div", {
-                ref: c,
-                className: m.dD,
-                children: n
+                ref: u,
+                className: E.dD,
+                children: a
                     ? (0, l.jsxs)(l.Fragment, { children: [t, e] })
                     : (0, l.jsxs)(l.Fragment, { children: [e, t] }),
             });
-        }, [o, u, t, n])
+        }, [r, s, t, a])
     );
 }
-function A(e) {
-    return i.useMemo(
+function _(e) {
+    return n.useMemo(
         () =>
             null == e
                 ? null
                 : Array.isArray(e)
                   ? 0 === e.length
                       ? null
-                      : (0, l.jsx)(l.Fragment, { children: e.map((e) => E(e)) })
+                      : (0, l.jsx)(l.Fragment, { children: e.map((e) => f(e)) })
                   : null != e
-                    ? E(e)
+                    ? f(e)
                     : null,
         [e],
     );
 }
-function y(e) {
+function T(e) {
     let { footerInlineNoticeProps: t } = e,
-        n = A(t);
-    return null == n ? null : (0, l.jsx)("div", { className: m.Uu, children: n });
+        a = _(t);
+    return null == a ? null : (0, l.jsx)("div", { className: E.Uu, children: a });
 }
 function S(e) {
-    let { upperInlineNoticeProps: t, shouldShowGlobalNotices: n, showUpperNoticesAboveGlobalNotices: o } = e,
-        r = A(t);
-    return i.useMemo(
+    let { upperInlineNoticeProps: t, shouldShowGlobalNotices: a, showUpperNoticesAboveGlobalNotices: r } = e,
+        i = _(t);
+    return n.useMemo(
         () =>
-            null != r || n
-                ? n
-                    ? null != r
-                        ? (0, l.jsx)(g, { showUpperNoticesAboveGlobalNotices: o, children: r })
-                        : (0, l.jsx)(g, {})
-                    : (0, l.jsx)("div", { className: m.dD, children: r })
+            null != i || a
+                ? a
+                    ? null != i
+                        ? (0, l.jsx)(P, { showUpperNoticesAboveGlobalNotices: r, children: i })
+                        : (0, l.jsx)(P, {})
+                    : (0, l.jsx)("div", { className: E.dD, children: i })
                 : null,
-        [n, r, o],
+        [a, i, r],
     );
 }
-function T(e) {
+function x(e) {
     let { children: t } = e;
-    return (0, l.jsx)("div", { className: m.uh, children: t });
+    return (0, l.jsx)("div", { className: E.uh, children: t });
 }
-n.d(
+a.d(
     t,
     {},
     {
-        Ed: f,
+        Ed: y,
         T_: function (e) {
             let {
                     upperInlineNoticeProps: t,
-                    upperInlineNoticeContent: n,
-                    planSelectContent: o,
-                    purchaseItemContent: a,
-                    subscriptionDetailsContent: s,
-                    isStepLoading: d,
-                    paymentMethodContent: E,
-                    invoiceSummaryContent: _,
-                    promotionalNoticeContent: g,
-                    tenantProvidesPromotionalNoticeContainer: A,
-                    legalContent: N,
-                    invoiceTotalDueLabel: k = p.intl.string(h.default.R0cZsM),
-                    invoiceTotalDueValue: I,
-                    shouldShowGlobalNotices: x,
-                    showUpperNoticesAboveGlobalNotices: O,
-                    footerInlineNoticeProps: v,
-                    footerInlineNoticeContent: w,
-                    headerBadgeConfig: j,
-                    className: P,
+                    upperInlineNoticeContent: a,
+                    planSelectContent: r,
+                    purchaseItemContent: s,
+                    subscriptionDetailsContent: o,
+                    isStepLoading: c,
+                    paymentMethodContent: d,
+                    invoiceSummaryContent: m,
+                    promotionalNoticeContent: f,
+                    tenantProvidesPromotionalNoticeContainer: g,
+                    legalContent: P,
+                    invoiceTotalDueLabel: _ = A.intl.string(C.default.R0cZsM),
+                    invoiceTotalDueValue: M,
+                    shouldShowGlobalNotices: I,
+                    showUpperNoticesAboveGlobalNotices: v,
+                    footerInlineNoticeProps: R,
+                    footerInlineNoticeContent: k,
+                    headerBadgeConfig: N,
+                    className: L,
                 } = e,
-                { setCheckoutFooterLineItemNode: F } = (0, u.ck)(),
-                b = i.useMemo(() => (null == g ? null : A ? g : (0, l.jsx)(T, { children: g })), [g, A]);
-            return d
-                ? (0, l.jsx)(f, { className: P, shouldShowUnifiedHeader: !0 })
+                { setCheckoutFooterLineItemNode: O } = (0, u.ck)(),
+                j = n.useMemo(() => (null == f ? null : g ? f : (0, l.jsx)(x, { children: f })), [f, g]);
+            return c
+                ? (0, l.jsx)(y, { className: L, shouldShowUnifiedHeader: !0 })
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
                           (0, l.jsxs)("div", {
-                              className: r()(P, { [m.pg]: null == _ }),
+                              className: i()(L, { [E.pg]: null == m }),
                               children: [
-                                  null != n
-                                      ? n
+                                  null != a
+                                      ? a
                                       : (0, l.jsx)(S, {
                                             upperInlineNoticeProps: t,
-                                            shouldShowGlobalNotices: x,
-                                            showUpperNoticesAboveGlobalNotices: O,
+                                            shouldShowGlobalNotices: I,
+                                            showUpperNoticesAboveGlobalNotices: v,
                                         }),
-                                  o,
-                                  null != o && null != a && (0, l.jsx)("div", { className: m.ls }),
-                                  a,
-                                  null != s && (0, l.jsx)("div", { className: m.P3, children: s }),
-                                  (0, l.jsx)("div", { className: m.Jv, children: E }),
-                                  null != _ && (0, l.jsx)("div", { className: m.ZF, children: _ }),
+                                  r,
+                                  null != r && null != s && (0, l.jsx)("div", { className: E.ls }),
+                                  s,
+                                  null != o && (0, l.jsx)("div", { className: E.P3, children: o }),
+                                  (0, l.jsx)("div", { className: E.Jv, children: d }),
+                                  null != m && (0, l.jsx)("div", { className: E.ZF, children: m }),
                               ],
                           }),
-                          (0, l.jsx)(u.UY, { children: (0, l.jsx)(c.f, { headerBadgeConfig: j }) }),
+                          (0, l.jsx)(u.UY, { children: (0, l.jsx)(h.f, { headerBadgeConfig: N }) }),
                           (0, l.jsxs)(u.bx, {
                               children: [
-                                  (0, l.jsx)("div", { ref: F }),
-                                  null != k && null != I && (0, l.jsx)(C.Qf, { className: m.NR, label: k, value: I }),
-                                  b,
-                                  N,
-                                  null != w ? w : (0, l.jsx)(y, { footerInlineNoticeProps: v }),
+                                  (0, l.jsx)("div", { ref: O }),
+                                  null != _ && null != M && (0, l.jsx)(p.Qf, { className: E.NR, label: _, value: M }),
+                                  j,
+                                  P,
+                                  null != k ? k : (0, l.jsx)(T, { footerInlineNoticeProps: R }),
                               ],
                           }),
                       ],
                   });
         },
-        Wl: y,
-        iA: T,
+        Wl: T,
+        iA: x,
+        yg: function () {
+            return (0, l.jsx)(d.Jg, {
+                transitionState: s.i.ENTERED,
+                onClose: m.tEg,
+                size: "md",
+                isModalContentLoading: !0,
+                children: (0, l.jsx)(y, { shouldShowUnifiedHeader: !0 }),
+            });
+        },
         zJ: S,
     },
 );

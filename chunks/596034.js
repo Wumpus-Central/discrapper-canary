@@ -80,16 +80,18 @@ var E =
     (n[(n.GiftGameShop = 9)] = "GiftGameShop"),
     (n[(n.OrbsGameShop = 10)] = "OrbsGameShop"),
     n);
+let g = new Set([4, 10]);
 l.d(
     t,
     {},
     {
         I: E,
         _: function (e) {
+            let t = g.has(e.variant.type) ? void 0 : e.immediateDelivery;
             return (0, a.jsxs)("div", {
                 className: h.k,
                 children: [
-                    null != e.immediateDelivery && (0, a.jsx)(v, { ...e.immediateDelivery }),
+                    null != t && (0, a.jsx)(v, { ...t }),
                     (0, a.jsx)(r.E, {
                         variant: "body-xs/normal",
                         color: "text-muted",
