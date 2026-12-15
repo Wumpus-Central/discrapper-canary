@@ -3838,6 +3838,7 @@ var ih =
         (eP.GIFT_CARD_WALLET_CONSUMED = "gift_card_wallet_consumed"),
         (eP.ORBS_ENTRYPOINT_CLICKED = "orbs_entrypoint_clicked"),
         (eP.ORB_VOID_OPENED = "orb_void_opened"),
+        (eP.ORB_VOID_SOUND_HEARD = "orb_void_sound_heard"),
         (eP.ORB_VOID_CONSENT_VIEWED = "orb_void_consent_viewed"),
         (eP.ORB_VOID_CONSENT_ACCEPTED = "orb_void_consent_accepted"),
         (eP.ORB_VOID_OUT_OF_ORBS_VIEWED = "orb_void_out_of_orbs_viewed"),
@@ -5978,6 +5979,7 @@ var iV =
         (eJ.BUY_GIFT_CARDS = "41159846304279"),
         (eJ.CODE_BLURPLE_PROMOTION = "39188406147479-Nitro-Rewards#h_01M4Y7XV7016H1S3QY1S2JA1NC"),
         (eJ.VOICEMOD_PROMOTION = "39188406147479-Nitro-Rewards#voicemod-nitro-voice-pack"),
+        (eJ.AGE_GROUP_EXPERIENCE_BY_REGION = "42653320919447"),
         eJ),
     iH = (((eZ = {}).INVALID_BILLING_ADDRESS = "#docs-internal-guid-1731ba7c-7fff-87a1-c976-f62cc1cd2618"), eZ),
     ij =

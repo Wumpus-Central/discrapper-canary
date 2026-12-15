@@ -1,44 +1,44 @@
-var i = n(793574),
-    r = n(318346),
-    a = n(505274),
-    s = n(129230),
-    l = n(422533),
-    o = n(164562),
-    d = n(652215);
+var i = n(318346),
+    r = n(505274),
+    a = n(129230),
+    s = n(422533),
+    l = n(164562),
+    o = n(652215);
+function d(e) {
+    let t = s.A.serverSnapshot,
+        n = (0, l.ol)();
+    return {
+        location: e,
+        balance_before: r.A.balance,
+        total_burned: t?.totalBurned,
+        badge_tier: null != t && n.length > 0 ? (0, l.VL)(n, t.totalBurned) + 1 : void 0,
+    };
+}
 n.d(
     t,
     {},
     {
-        Q: function (e) {
-            let t = l.A.serverSnapshot,
-                n = (0, o.ol)(),
-                i = {
-                    location: l.A.analyticsEntrypoint,
-                    balance_before: a.A.balance,
-                    total_burned: t?.totalBurned,
-                    badge_tier: null != t && n.length > 0 ? (0, o.VL)(n, t.totalBurned) + 1 : void 0,
-                };
+        Qe: function (e) {
+            let t = d(s.A.analyticsEntrypoint);
             switch (e) {
                 case "opened":
-                    s.default.track(d.HAw.ORB_VOID_OPENED, i);
+                    a.default.track(o.HAw.ORB_VOID_OPENED, t);
                     break;
                 case "consent_viewed":
-                    s.default.track(d.HAw.ORB_VOID_CONSENT_VIEWED, i);
+                    a.default.track(o.HAw.ORB_VOID_CONSENT_VIEWED, t);
                     break;
                 case "consent_accepted":
-                    s.default.track(d.HAw.ORB_VOID_CONSENT_ACCEPTED, i);
+                    a.default.track(o.HAw.ORB_VOID_CONSENT_ACCEPTED, t);
                     break;
                 case "out_of_orbs_viewed":
-                    s.default.track(d.HAw.ORB_VOID_OUT_OF_ORBS_VIEWED, i);
+                    a.default.track(o.HAw.ORB_VOID_OUT_OF_ORBS_VIEWED, t);
             }
         },
-        p: function (e) {
-            ("account_popout" === e || "profile_badge" === e) &&
-                (0, r.Y)({
-                    pageType: "account_popout" === e ? i.A.USER_PROFILE_ACCOUNT_POPOUT : i.A.ORB_VOID_PROFILE_BADGE,
-                    sectionType: i.A.ORB_VOID,
-                    ctaObject: "account_popout" === e ? i.A.ORB_VOID_ACCOUNT_POPOUT : i.A.ORB_VOID_PROFILE_BADGE,
-                });
+        pR: function (e) {
+            (0, i.Y)(e);
+        },
+        uj: function () {
+            a.default.track(o.HAw.ORB_VOID_SOUND_HEARD, d("orb_shop"));
         },
     },
 );

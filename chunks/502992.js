@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 696380, Version Hash: 0b62b17608e6634ff8b371a2f99cf926589a22e7`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 696412, Version Hash: 04649ad69fc651911f651f09f32f339755c5f8f5`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "696380";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "696412";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2463,7 +2463,7 @@ let rC = (0, rn.Fe)({
             n.e(386830),
             n.e(519884),
             n.e(292038),
-            n.e(480427),
+            n.e(969159),
             n.e(12089),
             n.e(171300),
             n.e(897896),
@@ -2473,7 +2473,7 @@ let rC = (0, rn.Fe)({
             n.e(700712),
             n.e(423538),
             n.e(452731),
-            n.e(713398),
+            n.e(306867),
             n.e(909123),
             n.e(797142),
             n.e(525694),
@@ -2598,7 +2598,9 @@ let rC = (0, rn.Fe)({
             n.e(805197),
             n.e(519125),
             n.e(812618),
+            n.e(968669),
             n.e(154663),
+            n.e(887764),
             n.e(34486),
             n.e(748460),
             n.e(460703),
@@ -15651,7 +15653,7 @@ function f0(e) {
                     n.e(386830),
                     n.e(519884),
                     n.e(292038),
-                    n.e(480427),
+                    n.e(969159),
                     n.e(12089),
                     n.e(171300),
                     n.e(897896),
@@ -15661,7 +15663,7 @@ function f0(e) {
                     n.e(700712),
                     n.e(423538),
                     n.e(452731),
-                    n.e(713398),
+                    n.e(306867),
                     n.e(909123),
                     n.e(797142),
                     n.e(525694),
@@ -15785,7 +15787,9 @@ function f0(e) {
                     n.e(805197),
                     n.e(519125),
                     n.e(812618),
+                    n.e(968669),
                     n.e(154663),
+                    n.e(887764),
                     n.e(34486),
                     n.e(748460),
                     n.e(460703),
@@ -18044,7 +18048,7 @@ let pP = "isHideDevBanner",
                     className: t_()(pv.Wz, pv.mr),
                     children: [
                         (0, D.jsx)(pD, { className: pv.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "696380" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "696412" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -47793,7 +47797,7 @@ let xl = (0, t$.Fe)({
             n.e(450998),
             n.e(40271),
             n.e(144280),
-            n.e(713398),
+            n.e(969159),
             n.e(285558),
             n.e(939329),
             n.e(352421),
@@ -48980,6 +48984,7 @@ let xl = (0, t$.Fe)({
             n.e(360536),
             n.e(704374),
             n.e(553683),
+            n.e(280559),
             n.e(703168),
             n.e(686774),
             n.e(289827),
@@ -49001,7 +49006,6 @@ let xl = (0, t$.Fe)({
             n.e(501888),
             n.e(186546),
             n.e(960816),
-            n.e(280559),
             n.e(55266),
             n.e(168031),
             n.e(694138),

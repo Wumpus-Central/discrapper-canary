@@ -34,7 +34,7 @@ function h() {
     i.h.dispatch({ type: "ORB_VOID_MODAL_CLOSE" });
 }
 function I() {
-    (_.A.hasConsented || (0, l.Q)("consent_accepted"), i.h.dispatch({ type: "ORB_VOID_CONSENT_GRANT" }));
+    (_.A.hasConsented || (0, l.Qe)("consent_accepted"), i.h.dispatch({ type: "ORB_VOID_CONSENT_GRANT" }));
 }
 function p() {
     i.h.dispatch({ type: "ORB_VOID_ELEVATOR_MUSIC_HEARD" });

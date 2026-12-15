@@ -1,4 +1,4 @@
-t.d(a, { default: () => eZ });
+t.d(a, { default: () => eY });
 var l = t(477900),
     n = t(582128),
     i = t(731738),
@@ -37,25 +37,25 @@ var T = t(503698),
     U = t.n(T),
     S = t(536001),
     w = t(805251),
-    B = t(683071),
-    O = t(707554),
+    O = t(683071),
+    B = t(707554),
     R = t(95362),
-    M = t(404778),
-    k = t(136969),
-    D = t(775602),
+    D = t(404778),
+    M = t(136969),
+    k = t(775602),
     G = t(640708),
-    $ = t(780964),
-    L = t(766075),
+    L = t(780964),
+    $ = t(766075),
     P = t(515718),
     F = t(240248),
-    z = t(49253),
-    V = t(146587);
-let Y = [V.t["6zFA/T"], V.t.wzZHKl, V.t["+ED/nf"]];
-function K() {
+    V = t(49253),
+    z = t(146587);
+let Y = [z.t["6zFA/T"], z.t.wzZHKl, z.t["+ED/nf"]];
+function H() {
     let e = Math.floor(Math.random() * Y.length);
-    return V.intl.string(Y[e]);
+    return z.intl.string(Y[e]);
 }
-var H = t(153488),
+var K = t(153488),
     Z = t(652215),
     J = t(837381),
     q = t(116903),
@@ -66,86 +66,67 @@ var H = t(153488),
     ea = t(486020),
     et = t(696292),
     el = t(975807),
-    en = t(224689),
-    ei = t(192308),
-    es = t(442928),
-    er = t(21974),
-    ed = t(42374),
-    eo = t(475489),
-    ec = t(990820),
-    eu = t(216934),
-    eg = t(976860),
-    em = t(758836),
-    eb = t(682901);
-let ex = {
+    en = t(793574),
+    ei = t(224689),
+    es = t(198399),
+    er = t(990820),
+    ed = t(216934),
+    eo = t(976860),
+    ec = t(758836),
+    eu = t(682901);
+let eg = {
         [W.$.STAFF]: {
-            ctaLabel: () => V.intl.string(V.t.q7A8hP),
+            ctaLabel: () => z.intl.string(z.t.q7A8hP),
             ctaAction: () => (0, el.A)("https://discord.com/careers"),
         },
         [W.$.PREMIUM_TENURE]: {
             ctaLabel: (e) => {
                 let { owned: a, isViewerOnUpgradeableNitro: t } = e;
-                return !0 === t ? V.intl.string(V.t.uKFeS1) : a ? V.intl.string(V.t.xGjjkd) : V.intl.string(V.t.BTxm69);
+                return !0 === t ? z.intl.string(z.t.uKFeS1) : a ? z.intl.string(z.t.xGjjkd) : z.intl.string(z.t.BTxm69);
             },
-            ctaAction: () => (0, eg.pX)(Z.BVt.NITRO_HOME),
+            ctaAction: () => (0, eo.pX)(Z.BVt.NITRO_HOME),
         },
         [W.$.GUILD_BOOSTER]: {
             ctaLabel: (e) => {
                 let { owned: a } = e;
-                return a ? V.intl.string(V.t.VMvz3m) : V.intl.string(V.t.xFVZeU);
+                return a ? z.intl.string(z.t.VMvz3m) : z.intl.string(z.t.xFVZeU);
             },
-            ctaAction: () => (0, L.openUserSettings)($.X.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL),
+            ctaAction: () => (0, $.openUserSettings)(L.X.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL),
         },
         [W.$.ORB_PROFILE]: {
-            ctaLabel: () => V.intl.string(V.t.fG3RIg),
-            ctaAction: () => (0, eg.pX)(Z.BVt.COLLECTIBLES_SHOP_WITH_TAB(em.G2.ORBS)),
+            ctaLabel: () => z.intl.string(z.t.fG3RIg),
+            ctaAction: () => (0, eo.pX)(Z.BVt.COLLECTIBLES_SHOP_WITH_TAB(ec.G2.ORBS)),
         },
         [W.$.QUEST_COMPLETED]: {
-            ctaLabel: () => V.intl.string(V.t.swICIT),
-            ctaAction: () => (0, eu.m)({ fromContent: et.u.QUEST_BADGE }),
+            ctaLabel: () => z.intl.string(z.t.swICIT),
+            ctaAction: () => (0, ed.m)({ fromContent: et.u.QUEST_BADGE }),
         },
         [W.$.ORB_VOID]: {
-            ctaLabel: () => V.intl.string(V.t.IKc5D7),
+            ctaLabel: () => z.intl.string(z.t.IKc5D7),
             ctaAction: () => {
-                !(async function () {
-                    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "unknown";
-                    ((0, er.p)(e), (0, es.O4)(e));
-                    let a = (0, ei.lx)(),
-                        n = await (0, ei.mM)(
-                            async () => {
-                                let { default: e } = await Promise.all([
-                                    t.e(50466),
-                                    t.e(999272),
-                                    t.e(640397),
-                                    t.e(170653),
-                                    t.e(784103),
-                                    t.e(86721),
-                                    t.e(906723),
-                                    t.e(280559),
-                                    t.e(913433),
-                                    t.e(803748),
-                                ]).then(t.bind(t, 578255));
-                                return (a) => (0, l.jsx)(e, { ...a });
-                            },
-                            { contextKey: a, modalKey: eo.jK, onCloseCallback: es.sY },
-                        );
-                    return ((0, ed.p)("opened", n, a), n);
-                })();
+                (0, es.i)({
+                    entrypoint: "profile_badge",
+                    analyticsLocation: {
+                        pageType: en.A.ORB_VOID_PROFILE_BADGE,
+                        sectionType: en.A.ORB_VOID,
+                        ctaObject: en.A.ORB_VOID_PROFILE_BADGE,
+                    },
+                });
             },
             ctaButtonProps: { variant: "expressive", size: "md", fullWidth: !0 },
         },
         [W.$.GIFTING]: {
-            ctaLabel: () => V.intl.string(V.t["nUA/JW"]),
-            ctaAction: () => (0, ec.A)({ giftingOrigin: eb.vQ.BADGE_DIRECTORY }),
+            ctaLabel: () => z.intl.string(z.t["nUA/JW"]),
+            ctaAction: () => (0, er.A)({ giftingOrigin: eu.vQ.BADGE_DIRECTORY }),
         },
     },
-    eh = "badge-details";
-var e_ = t(778712),
-    ev = t(177861);
-function ef(e) {
+    em = "badge-details";
+var eb = t(778712),
+    ex = t(177861);
+function eh(e) {
     return `badge-tab-${e}`;
 }
-function ey(e) {
+function e_(e) {
     let { badge: a, isSelected: t, onSelect: i, itemId: s, showBadgeIndicator: r } = e,
         d = (0, J.rm)(s),
         o = a.owned ? a.current_tier : a.next_tier,
@@ -158,35 +139,35 @@ function ey(e) {
                 : void 0,
         u = a.badge_id === W.$.PREMIUM_TENURE ? (c?.name ?? c?.key) : c?.name,
         g = null != u ? `${a.name}, ${u}` : a.name,
-        m = r ? `${g}, ${V.intl.string(V.t.y2b7CA)}` : g,
+        m = r ? `${g}, ${z.intl.string(z.t.y2b7CA)}` : g,
         b = n.useRef(null);
     return (0, l.jsxs)(X.D, {
         ...d,
         innerRef: b,
         role: "tab",
-        id: ef(a.badge_id),
+        id: eh(a.badge_id),
         "aria-label": m,
         "aria-selected": t,
-        "aria-controls": t ? eh : void 0,
-        className: U()(ev.oL, t && ev.xO),
+        "aria-controls": t ? em : void 0,
+        className: U()(ex.oL, t && ex.xO),
         onFocus: d.onFocus,
         onClick: () => {
             (b.current?.focus(), i());
         },
         children: [
-            r && (0, l.jsx)("span", { "aria-hidden": !0, className: ev.Dn }),
+            r && (0, l.jsx)("span", { "aria-hidden": !0, className: ex.Dn }),
             null != a.simple_icon_url &&
                 (0, l.jsx)("img", {
                     src: a.simple_icon_url,
                     alt: "",
                     "aria-hidden": !0,
                     draggable: !1,
-                    className: ev.pW,
+                    className: ex.pW,
                 }),
         ],
     });
 }
-function ej(e) {
+function ev(e) {
     let { label: a, navId: t, badges: n, selectedBadgeId: i, onSelectBadge: s, badgeIndicatorIds: r } = e,
         d = (0, q.Ay)({
             id: t,
@@ -196,7 +177,7 @@ function ej(e) {
             scrollToEnd: () => Promise.resolve(),
         });
     return (0, l.jsxs)("div", {
-        className: ev.zE,
+        className: ex.zE,
         children: [
             "heading" === a.type &&
                 (0, l.jsx)(u.D, { id: a.id, variant: "heading-xs/medium", color: "text-default", children: a.text }),
@@ -210,11 +191,11 @@ function ej(e) {
                             role: "tablist",
                             "aria-labelledby": "heading" === a.type ? a.id : void 0,
                             "aria-label": "aria" === a.type ? a.text : void 0,
-                            className: ev.yq,
+                            className: ex.yq,
                             children: n.map((e, a) => {
                                 let t = e.badge_id === i;
                                 return (0, l.jsx)(
-                                    ey,
+                                    e_,
                                     {
                                         itemId: `item-${a}`,
                                         badge: e,
@@ -231,7 +212,7 @@ function ej(e) {
         ],
     });
 }
-function ep(e) {
+function ef(e) {
     let a,
         {
             selectedBadgeId: t,
@@ -257,39 +238,39 @@ function ep(e) {
         })(r, d),
         S = null != o ? ((a = Array.from(o)).length > 19 ? `${a.slice(0, 19).join("")}...` : o) : null,
         w = null != o && S !== o,
-        B =
+        O =
             null != S && w && null != U
                 ? (0, l.jsxs)("span", {
-                      className: ev._p,
-                      children: [(0, l.jsx)(ee.eu, { src: U, size: e_._3.SIZE_24, "aria-hidden": !0 }), S],
+                      className: ex._p,
+                      children: [(0, l.jsx)(ee.eu, { src: U, size: eb._3.SIZE_24, "aria-hidden": !0 }), S],
                   })
                 : S,
-        M = d && null != B ? V.intl.format(V.t.EIcwoe, { username: B }) : V.intl.string(V.t.UqnlQF),
-        k = d && null != o ? V.intl.string(V.t["75s2Rq"]) : V.intl.string(V.t["62xU4E"]),
-        D = d && null != o ? V.intl.formatToPlainString(V.t.BCjSZy, { username: o }) : V.intl.string(V.t.UqnlQF);
+        D = d && null != O ? z.intl.format(z.t.EIcwoe, { username: O }) : z.intl.string(z.t.UqnlQF),
+        M = d && null != o ? z.intl.string(z.t["75s2Rq"]) : z.intl.string(z.t["62xU4E"]),
+        k = d && null != o ? z.intl.formatToPlainString(z.t.BCjSZy, { username: o }) : z.intl.string(z.t.UqnlQF);
     return (0, l.jsx)("div", {
-        className: ev.ws,
-        children: (0, l.jsxs)(O.F, {
+        className: ex.ws,
+        children: (0, l.jsxs)(B.F, {
             component: (0, l.jsxs)("div", {
-                className: ev.NG,
+                className: ex.NG,
                 children: [
                     (0, l.jsxs)("div", {
-                        className: ev.kc,
+                        className: ex.kc,
                         children: [
-                            !w && null != U && (0, l.jsx)(ee.eu, { src: U, size: e_._3.SIZE_24, "aria-hidden": !0 }),
-                            (0, l.jsx)(u.D, { variant: "heading-lg/semibold", color: "text-strong", children: M }),
+                            !w && null != U && (0, l.jsx)(ee.eu, { src: U, size: eb._3.SIZE_24, "aria-hidden": !0 }),
+                            (0, l.jsx)(u.D, { variant: "heading-lg/semibold", color: "text-strong", children: D }),
                         ],
                     }),
-                    (0, l.jsx)(g.E, { variant: "body-sm/medium", color: "text-subtle", children: k }),
+                    (0, l.jsx)(g.E, { variant: "body-sm/medium", color: "text-subtle", children: M }),
                 ],
             }),
             children: [
                 (0, l.jsxs)(R.Ip, {
-                    className: ev.hG,
+                    className: ex.hG,
                     children: [
                         f.length > 0 &&
-                            (0, l.jsx)(ej, {
-                                label: { type: "aria", text: D },
+                            (0, l.jsx)(ev, {
+                                label: { type: "aria", text: k },
                                 navId: "badge-directory-owned",
                                 badges: f,
                                 selectedBadgeId: t,
@@ -298,11 +279,11 @@ function ep(e) {
                             }),
                         !d &&
                             v.length > 0 &&
-                            (0, l.jsx)(ej, {
+                            (0, l.jsx)(ev, {
                                 label: {
                                     type: "heading",
                                     id: "badge-directory-section-earnable",
-                                    text: V.intl.string(V.t["0YzU//"]),
+                                    text: z.intl.string(z.t["0YzU//"]),
                                 },
                                 navId: "badge-directory-earnable",
                                 badges: v,
@@ -313,77 +294,77 @@ function ep(e) {
                     ],
                 }),
                 (0, l.jsx)("div", {
-                    className: ev.HO,
+                    className: ex.HO,
                     children: d
                         ? (0, l.jsx)(m.$, {
                               variant: "secondary",
                               size: "sm",
                               fullWidth: !0,
                               onClick: c,
-                              text: V.intl.string(V.t.msyp90),
+                              text: z.intl.string(z.t.msyp90),
                           })
                         : (0, l.jsx)(m.$, {
                               variant: "secondary",
                               size: "sm",
                               fullWidth: !0,
                               onClick: b,
-                              text: V.intl.string(V.t["6CLLyH"]),
+                              text: z.intl.string(z.t["6CLLyH"]),
                           }),
                 }),
             ],
         }),
     });
 }
-var eN = t(911608),
-    eE = t(10583);
-function eA(e) {
+var ey = t(911608),
+    ej = t(10583);
+function ep(e) {
     let { badge: a, viewerBadge: t } = e,
         i = n.useId(),
-        { progress: s, threshold: r, currentArtUrl: d, nextArtUrl: o, helperText: c } = (0, z.dy)(a, t),
-        u = null != c ? { "aria-labelledby": i } : { "aria-label": V.intl.string(V.t.Uwhb1l) };
+        { progress: s, threshold: r, currentArtUrl: d, nextArtUrl: o, helperText: c } = (0, V.dy)(a, t),
+        u = null != c ? { "aria-labelledby": i } : { "aria-label": z.intl.string(z.t.Uwhb1l) };
     return (0, l.jsxs)("div", {
-        className: eE.NE,
+        className: ej.NE,
         children: [
             (0, l.jsx)(g.E, {
                 variant: "body-sm/medium",
                 color: "text-default",
-                children: V.intl.string(V.t["2m/g2c"]),
+                children: z.intl.string(z.t["2m/g2c"]),
             }),
             (0, l.jsxs)("div", {
-                className: eE.ES,
+                className: ej.ES,
                 children: [
                     null != d &&
-                        (0, l.jsx)("img", { className: eE.Tw, src: d, alt: "", "aria-hidden": !0, draggable: !1 }),
+                        (0, l.jsx)("img", { className: ej.Tw, src: d, alt: "", "aria-hidden": !0, draggable: !1 }),
                     (0, l.jsxs)("div", {
-                        className: eE.Bd,
+                        className: ej.Bd,
                         children: [
                             null != c && (0, l.jsx)(g.E, { id: i, variant: "body-sm/medium", children: c }),
                             null != r
-                                ? (0, l.jsx)(eN.z, {
+                                ? (0, l.jsx)(ey.z, {
                                       value: s?.current ?? 0,
                                       minValue: s?.floor ?? 0,
                                       maxValue: r,
                                       size: "md",
-                                      className: eE.hr,
+                                      className: ej.hr,
                                       ...u,
                                   })
                                 : null != s &&
-                                  (0, l.jsx)(eN.z, { isIndeterminate: !0, size: "md", className: eE.hr, ...u }),
+                                  (0, l.jsx)(ey.z, { isIndeterminate: !0, size: "md", className: ej.hr, ...u }),
                         ],
                     }),
                     null != o &&
-                        (0, l.jsx)("img", { className: eE.Tw, src: o, alt: "", "aria-hidden": !0, draggable: !1 }),
+                        (0, l.jsx)("img", { className: ej.Tw, src: o, alt: "", "aria-hidden": !0, draggable: !1 }),
                 ],
             }),
         ],
     });
 }
-var eI = t(824114),
-    eC = t(725859);
-function eT(e) {
+var eN = t(824114),
+    eE = t(725859);
+function eA(e) {
     return e === W.$.GAME_VARIETY || e === W.$.STREAMING || e === W.$.GAME_TIME;
 }
-function eU(e) {
+function eI(e) {
     if (e.badge_id === W.$.PREMIUM_TENURE || e.badge_id === W.$.GUILD_BOOSTER)
         return (function (e) {
             if ((e.badge_id !== W.$.PREMIUM_TENURE && e.badge_id !== W.$.GUILD_BOOSTER) || null == e.obtained_at)
@@ -399,27 +380,27 @@ function eU(e) {
             let s = Math.floor(l / 12),
                 r = l % 12;
             return s > 0 && r > 0
-                ? V.intl.formatToPlainString(V.t.X3Qd8c, { years: s, months: r })
+                ? z.intl.formatToPlainString(z.t.X3Qd8c, { years: s, months: r })
                 : s > 0
-                  ? V.intl.formatToPlainString(V.t.PClsrw, { years: s })
+                  ? z.intl.formatToPlainString(z.t.PClsrw, { years: s })
                   : r > 0
-                    ? V.intl.formatToPlainString(V.t.kridzK, { months: r })
-                    : V.intl.string(V.t["0GsO43"]);
+                    ? z.intl.formatToPlainString(z.t.kridzK, { months: r })
+                    : z.intl.string(z.t["0GsO43"]);
         })(e);
-    if (eT(e.badge_id)) {
+    if (eA(e.badge_id)) {
         let a = (function (e) {
-            if (!eT(e.badge_id)) return;
-            let a = e.badge_id === W.$.GAME_VARIETY ? eI.m.GAMES : eI.m.HOURS;
+            if (!eA(e.badge_id)) return;
+            let a = e.badge_id === W.$.GAME_VARIETY ? eN.m.GAMES : eN.m.HOURS;
             return e.stats?.find((e) => e.unit === a)?.value;
         })(e);
         if (null == a) return;
         return e.badge_id === W.$.GAME_VARIETY
-            ? V.intl.formatToPlainString(V.t["r/EUap"], { count: a })
-            : V.intl.formatToPlainString(V.t.xCjYxK, { hours: a });
+            ? z.intl.formatToPlainString(z.t["r/EUap"], { count: a })
+            : z.intl.formatToPlainString(z.t.xCjYxK, { hours: a });
     }
     return (0, F.uJ)(e.info_label) ? void 0 : e.info_label;
 }
-function eS(e) {
+function eC(e) {
     let { badge: a, tier: t, label: n, avatarUrl: i, username: s, onClick: r } = e,
         d =
             t.simple_icon_url ??
@@ -429,46 +410,46 @@ function eS(e) {
             a.complex_icon_static_url,
         o = (0, l.jsxs)(l.Fragment, {
             children: [
-                null != i && (0, l.jsx)("img", { className: eC.my, src: i, alt: "", "aria-hidden": !0 }),
+                null != i && (0, l.jsx)("img", { className: eE.my, src: i, alt: "", "aria-hidden": !0 }),
                 (0, l.jsx)(g.E, {
                     tag: "span",
                     variant: "body-xs/medium",
                     color: "text-subtle",
                     lineClamp: 1,
-                    className: eC.Xh,
+                    className: eE.Xh,
                     children: s,
                 }),
             ],
         });
     return (0, l.jsxs)("div", {
-        className: eC.Nr,
+        className: eE.Nr,
         children: [
-            null != d && (0, l.jsx)("img", { className: eC.Kk, src: d, alt: "", "aria-hidden": !0, draggable: !1 }),
+            null != d && (0, l.jsx)("img", { className: eE.Kk, src: d, alt: "", "aria-hidden": !0, draggable: !1 }),
             (0, l.jsxs)("div", {
-                className: eC.Pf,
+                className: eE.Pf,
                 children: [
                     (0, l.jsx)(g.E, {
                         variant: "body-xs/semibold",
                         color: "text-default",
-                        className: eC.TH,
+                        className: eE.TH,
                         lineClamp: 2,
                         children: n,
                     }),
                     null != r
                         ? (0, l.jsx)("button", {
                               type: "button",
-                              className: eC.kQ,
-                              "aria-label": `${V.intl.string(V.t.LuZzxn)}: ${V.intl.string(V.t.msyp90)}`,
+                              className: eE.kQ,
+                              "aria-label": `${z.intl.string(z.t.LuZzxn)}: ${z.intl.string(z.t.msyp90)}`,
                               onClick: r,
                               children: o,
                           })
-                        : (0, l.jsx)("div", { className: eC.kQ, children: o }),
+                        : (0, l.jsx)("div", { className: eE.kQ, children: o }),
                 ],
             }),
         ],
     });
 }
-function ew(e) {
+function eT(e) {
     let {
             badge: a,
             viewerBadge: t,
@@ -482,43 +463,43 @@ function ew(e) {
         u = (0, s.bG)([_.default], () => _.default.getCurrentUser()),
         g = (0, s.bG)([_.default], () => (null != n ? _.default.getUser(n) : void 0), [n]);
     if (!c) return null;
-    let m = eU(t),
-        b = eU(a);
+    let m = eI(t),
+        b = eI(a);
     return null == m || null == b
         ? null
         : (0, l.jsxs)("div", {
-              className: eC.V,
+              className: eE.V,
               children: [
-                  (0, l.jsx)(eS, {
+                  (0, l.jsx)(eC, {
                       badge: t,
                       tier: d,
                       label: m,
                       avatarUrl: u?.getAvatarURL(void 0, 32, !1),
-                      username: V.intl.string(V.t.LuZzxn),
+                      username: z.intl.string(z.t.LuZzxn),
                       onClick: r,
                   }),
-                  (0, l.jsx)(eS, {
+                  (0, l.jsx)(eC, {
                       badge: a,
                       tier: o,
                       label: b,
                       avatarUrl: g?.getAvatarURL(void 0, 32, !1),
-                      username: i ?? g?.username ?? V.intl.string(V.t.KD6OJJ),
+                      username: i ?? g?.username ?? z.intl.string(z.t.KD6OJJ),
                   }),
               ],
           });
 }
-function eB(e) {
+function eU(e) {
     let { badge: a, viewerBadge: t } = e,
         n = (0, E.YU)(t, t.current_tier),
         i = (0, E.YU)(a, a.current_tier);
-    return null == n || null == i ? null : (0, l.jsx)(ew, { ...e, viewerTier: n, displayedTier: i });
+    return null == n || null == i ? null : (0, l.jsx)(eT, { ...e, viewerTier: n, displayedTier: i });
 }
-var eO = t(647729),
-    eR = t(873571),
-    eM = t(194261),
-    ek = t(140735),
-    eD = t(836825);
-function eG(e) {
+var eS = t(647729),
+    ew = t(873571),
+    eO = t(194261),
+    eB = t(140735),
+    eR = t(836825);
+function eD(e) {
     let { badge: a, isViewingOtherUser: t, targetUsername: i, isViewerOnUpgradeableNitro: s = !1 } = e,
         r = n.useId(),
         d = t && null != i;
@@ -527,19 +508,19 @@ function eG(e) {
             d &&
                 (0, l.jsxs)(l.Fragment, {
                     children: [
-                        (0, l.jsx)(M.c, {}),
+                        (0, l.jsx)(D.c, {}),
                         (0, l.jsx)("div", {
-                            className: eD.u4,
+                            className: eR.u4,
                             children: (0, l.jsx)(g.E, {
                                 id: r,
                                 variant: "body-sm/medium",
-                                children: V.intl.formatToPlainString(V.t.KyTwIh, { username: i }),
+                                children: z.intl.formatToPlainString(z.t.KyTwIh, { username: i }),
                             }),
                         }),
                     ],
                 }),
             (0, l.jsx)("div", {
-                className: eD.SV,
+                className: eR.SV,
                 role: "list",
                 "aria-label": d ? void 0 : a.name,
                 "aria-labelledby": d ? r : void 0,
@@ -553,37 +534,37 @@ function eG(e) {
                         "div",
                         {
                             role: "listitem",
-                            className: U()(eD.zh, i && eD.ZF),
+                            className: U()(eR.zh, i && eR.ZF),
                             children: [
                                 null != r &&
                                     (0, l.jsx)("img", {
-                                        className: eD.Hw,
+                                        className: eR.Hw,
                                         src: r,
                                         alt: "",
                                         "aria-hidden": !0,
                                         draggable: !1,
                                     }),
                                 (0, l.jsxs)("div", {
-                                    className: eD.hI,
+                                    className: eR.hI,
                                     children: [
                                         null != d &&
                                             (0, l.jsx)(g.E, {
                                                 variant: "body-xs/semibold",
                                                 color: n ? "text-default" : "text-muted",
-                                                className: eD.nU,
+                                                className: eR.nU,
                                                 children: d,
                                             }),
                                         "" !== o &&
                                             (0, l.jsxs)(g.E, {
                                                 variant: "body-xs/normal",
                                                 color: n ? "text-subtle" : "text-muted",
-                                                className: eD.nU,
+                                                className: eR.nU,
                                                 children: [
                                                     !n &&
-                                                        (0, l.jsx)(eM.LockIcon, {
+                                                        (0, l.jsx)(eO.LockIcon, {
                                                             size: "xxs",
                                                             color: "currentColor",
-                                                            className: eD.Ks,
+                                                            className: eR.Ks,
                                                             "aria-hidden": !0,
                                                         }),
                                                     o,
@@ -591,7 +572,7 @@ function eG(e) {
                                             }),
                                     ],
                                 }),
-                                (0, l.jsx)(ek.A, { children: V.intl.string(n ? V.t.sTFApF : V.t.uHtDcT) }),
+                                (0, l.jsx)(eB.A, { children: z.intl.string(n ? z.t.sTFApF : z.t.uHtDcT) }),
                             ],
                         },
                         e.key,
@@ -601,27 +582,27 @@ function eG(e) {
         ],
     });
 }
-var e$ = t(260981),
-    eL = t(540418),
-    eP = t(907085),
-    eF = t(179820),
-    ez = t(954080);
-function eV() {
-    return (0, l.jsx)(G.A, { height: 3, width: 3, "aria-hidden": "true", className: ez.zN });
+var eM = t(260981),
+    ek = t(540418),
+    eG = t(907085),
+    eL = t(179820),
+    e$ = t(954080);
+function eP() {
+    return (0, l.jsx)(G.A, { height: 3, width: 3, "aria-hidden": "true", className: e$.zN });
 }
-function eY(e) {
+function eF(e) {
     let { segments: a } = e;
     return 0 === a.length
         ? null
         : (0, l.jsx)("div", {
-              className: ez.U3,
+              className: e$.U3,
               children: a.map((e, a) => {
                   let { key: t, node: n } = e;
-                  return (0, l.jsxs)("span", { className: ez.Hq, children: [a > 0 && (0, l.jsx)(eV, {}), n] }, t);
+                  return (0, l.jsxs)("span", { className: e$.Hq, children: [a > 0 && (0, l.jsx)(eP, {}), n] }, t);
               }),
           });
 }
-function eK(e) {
+function eV(e) {
     let {
             badge: a,
             viewerBadge: t,
@@ -640,7 +621,7 @@ function eK(e) {
         p = y ?? a,
         N = y ?? t,
         I = (0, E.DW)(p),
-        C = (0, s.bG)([D.Ay], () => D.Ay.useReducedMotion),
+        C = (0, s.bG)([k.Ay], () => k.Ay.useReducedMotion),
         [T, G] = n.useState(null),
         Y = null != y && T?.unlock === y,
         J = Y && T?.isMotionSkipped === !0,
@@ -650,97 +631,97 @@ function eK(e) {
         ee = n.useMemo(
             () =>
                 null != y
-                    ? (0, eO.$)({ isLevelUp: null != (0, E.YU)(y, y.previous_acked_tier), isMotionSkipped: J })
+                    ? (0, eS.$)({ isLevelUp: null != (0, E.YU)(y, y.previous_acked_tier), isMotionSkipped: J })
                     : void 0,
             [J, y],
         );
     n.useEffect(() => {
         if (!f) return;
-        let { previousTier: e, currentTier: a } = (0, eR.VR)(p, p.previous_acked_tier);
+        let { previousTier: e, currentTier: a } = (0, ew.VR)(p, p.previous_acked_tier);
         async function t(e) {
             if (null != e)
                 try {
                     await (0, P.S4)(e);
                 } catch {}
         }
-        (t((0, eR.AO)(p, e, !0)), t((0, eR.AO)(p, a, !1)));
+        (t((0, ew.AO)(p, e, !0)), t((0, ew.AO)(p, a, !1)));
     }, [p, f]);
-    let { animatedUrl: ea, imageUrl: et } = (0, z.NC)(p, I, C),
+    let { animatedUrl: ea, imageUrl: et } = (0, V.NC)(p, I, C),
         el = I?.rarity ?? p.rarity,
-        ei =
+        en =
             (function (e) {
                 if (null == e) return null;
                 switch (e) {
                     case S.x.COMMON:
                         return {
-                            type: { text: V.intl.string(V.t.L0K5ci) },
+                            type: { text: z.intl.string(z.t.L0K5ci) },
                             variant: "rarity-common",
-                            icon: e$.ExperimentalCommonIcon,
+                            icon: eM.ExperimentalCommonIcon,
                         };
                     case S.x.RARE:
                         return {
-                            type: { text: V.intl.string(V.t["sTx/5z"]) },
+                            type: { text: z.intl.string(z.t["sTx/5z"]) },
                             variant: "rarity-rare",
-                            icon: eL.ExperimentalRareIcon,
+                            icon: ek.ExperimentalRareIcon,
                         };
                     case S.x.EPIC:
                         return {
-                            type: { text: V.intl.string(V.t.RD8RiN) },
+                            type: { text: z.intl.string(z.t.RD8RiN) },
                             variant: "rarity-epic",
-                            icon: eP.ExperimentalEpicIcon,
+                            icon: eG.ExperimentalEpicIcon,
                         };
                     case S.x.MYTHIC:
                         return {
-                            type: { text: V.intl.string(V.t.vqc1ol) },
+                            type: { text: z.intl.string(z.t.vqc1ol) },
                             variant: "rarity-mythic",
-                            icon: eF.ExperimentalMythicIcon,
+                            icon: eL.ExperimentalMythicIcon,
                         };
                     default:
                         return null;
                 }
             })(el) ?? void 0,
         es = (function (e) {
-            if (e !== W.$.ORB_VOID || en.T.getConfig({ location: "badge_directory_enter_void_cta" }).enabled)
-                return ex[e];
+            if (e !== W.$.ORB_VOID || ei.T.getConfig({ location: "badge_directory_enter_void_cta" }).enabled)
+                return eg[e];
         })(p.badge_id),
-        { isNitro: er, eyebrow: ed, displayName: eo } = (0, z.iC)(p, I),
-        ec = (0, z.f)(p),
+        { isNitro: er, eyebrow: ed, displayName: eo } = (0, V.iC)(p, I),
+        ec = (0, V.f)(p),
         eu = (p.tiers?.length ?? 0) > 0,
-        eg = (function (e) {
-            let [a, t] = n.useState(K),
+        eb = (function (e) {
+            let [a, t] = n.useState(H),
                 [l, i] = n.useState(e);
-            return (e !== l && (i(e), t(K())), a);
+            return (e !== l && (i(e), t(H())), a);
         })(p.badge_id),
-        em = (0, z.HA)(p, eg),
-        eb = (0, F.uJ)(p.info_label) ? void 0 : p.info_label,
-        e_ = p.owned && el !== S.x.COMMON && null != ei,
-        ev = [];
-    (null != eb &&
-        ev.push({
+        ex = (0, V.HA)(p, eb),
+        e_ = (0, F.uJ)(p.info_label) ? void 0 : p.info_label,
+        ev = p.owned && el !== S.x.COMMON && null != en,
+        ef = [];
+    (null != e_ &&
+        ef.push({
             key: "info",
             node: (0, l.jsx)(g.E, {
                 tag: "span",
                 variant: "body-xs/medium",
                 color: "text-subtle",
-                className: ez.$L,
-                children: eb,
+                className: e$.$L,
+                children: e_,
             }),
         }),
-        ev.push({
+        ef.push({
             key: "status",
             node: (0, l.jsx)(g.E, {
                 tag: "span",
                 variant: "body-xs/medium",
                 color: "text-subtle",
-                className: ez.$L,
-                children: em,
+                className: e$.$L,
+                children: ex,
             }),
         }),
-        e_ && ev.push({ key: "rarity", node: (0, l.jsx)(w.E, { ...ei }) }));
+        ev && ef.push({ key: "rarity", node: (0, l.jsx)(w.E, { ...en }) }));
     let ey = _.default.getCurrentUser()?.premiumType,
-        ej = (0, z.Rt)(p, ey),
-        ep = (0, z.JV)({ badge: p, viewerBadge: N, isViewerOnUpgradeableNitro: ej }),
-        eN = n.useCallback(() => {
+        ej = (0, V.Rt)(p, ey),
+        eN = (0, V.JV)({ badge: p, viewerBadge: N, isViewerOnUpgradeableNitro: ej }),
+        eE = n.useCallback(() => {
             null != es &&
                 ((0, A.default)({
                     actionName: "primary_badge_action_clicked",
@@ -749,18 +730,18 @@ function eK(e) {
                     isSociallyNavigated: r,
                 }),
                 i(),
-                k.A.popAll(),
+                M.A.popAll(),
                 es.ctaAction());
         }, [p, c, r, es, i]),
-        eE = (0, z.eJ)({ badge: p, isViewingOtherUser: r, viewerOwnsBadge: b })
-            ? (0, l.jsx)(B.w, { type: "info", message: V.intl.format(V.t.vFekBs, { onViewBadges: v }), role: "none" })
+        eA = (0, V.eJ)({ badge: p, isViewingOtherUser: r, viewerOwnsBadge: b })
+            ? (0, l.jsx)(O.w, { type: "info", message: z.intl.format(z.t.vFekBs, { onViewBadges: v }), role: "none" })
             : null,
-        eI = (function (e) {
+        eC = (function (e) {
             let { badge: a, isViewingOtherUser: t } = e,
-                l = (0, s.bG)([H.A], () => H.A.hasConsented(Z.YAq.PERSONALIZATION));
+                l = (0, s.bG)([K.A], () => K.A.hasConsented(Z.YAq.PERSONALIZATION));
             return (0, E.Jn)(a.badge_id) && !t && !l;
         })({ badge: p, isViewingOtherUser: r }),
-        eC =
+        eT =
             r &&
             p.owned &&
             null != p.current_tier &&
@@ -769,44 +750,44 @@ function eK(e) {
             eu &&
             null != (0, E.YU)(N, N.current_tier) &&
             null != (0, E.YU)(p, p.current_tier),
-        eT = x && eC && null != N && null != eU(p) && null != eU(N),
-        eS = eT && !er,
-        ew = (function (e) {
+        eO = x && eT && null != N && null != eI(p) && null != eI(N),
+        eB = eO && !er,
+        eR = (function (e) {
             let { badge: a, viewerBadge: t, isViewingOtherUser: l } = e,
-                n = (0, s.bG)([H.A], () => H.A.hasConsented(Z.YAq.PERSONALIZATION)),
+                n = (0, s.bG)([K.A], () => K.A.hasConsented(Z.YAq.PERSONALIZATION)),
                 i = t ?? a,
                 r = null != (0, E.YU)(i, i.next_tier),
                 d = (0, E.Jn)(a.badge_id) && !n;
             return !l && i.owned && r && !d;
         })({ badge: p, viewerBadge: N, isViewingOtherUser: r }),
-        eM = !(0, F.uJ)(ep),
-        ek = ew || eM || eu,
-        eD = r ? p : (N ?? p),
-        eV = es?.ctaButtonProps?.fullWidth === !0;
-    return (0, l.jsx)(O.F, {
+        eP = !(0, F.uJ)(eN),
+        eV = eR || eP || eu,
+        ez = r ? p : (N ?? p),
+        eY = es?.ctaButtonProps?.fullWidth === !0;
+    return (0, l.jsx)(B.F, {
         forceLevel: 2,
         children: (0, l.jsxs)("div", {
-            id: eh,
+            id: em,
             role: "tabpanel",
-            "aria-labelledby": ef(p.badge_id),
-            className: U()(ez.SV, eT && ez.lo),
+            "aria-labelledby": eh(p.badge_id),
+            className: U()(e$.SV, eO && e$.lo),
             style: ee,
             children: [
-                (0, l.jsx)("div", { className: ez.Gw, children: (0, l.jsx)(o.J, { onClick: i, size: "sm" }) }),
+                (0, l.jsx)("div", { className: e$.Gw, children: (0, l.jsx)(o.J, { onClick: i, size: "sm" }) }),
                 (0, l.jsxs)(R.d_, {
-                    className: U()(ez.C9, Q && ez.uT, X && ez.CY),
+                    className: U()(e$.C9, Q && e$.uT, X && e$.CY),
                     children: [
                         (0, l.jsx)("div", {
-                            className: U()(ez.Rm, eS && ez._c),
+                            className: U()(e$.Rm, eB && e$._c),
                             children: j
                                 ? (0, l.jsx)(w.E, { type: "new", variant: "primary" })
-                                : eT
+                                : eO
                                   ? (0, l.jsx)(w.E, { type: "beta" })
                                   : null,
                         }),
                         null != y
                             ? (0, l.jsx)(
-                                  eO.A,
+                                  eS.A,
                                   {
                                       badge: y,
                                       previousTierKey: y.previous_acked_tier,
@@ -818,7 +799,7 @@ function eK(e) {
                               )
                             : null != et &&
                               (0, l.jsx)("img", {
-                                  className: U()(ez.y2, null != ea && er && ez.Zl, eS && ez.tE),
+                                  className: U()(e$.y2, null != ea && er && e$.Zl, eB && e$.tE),
                                   src: et,
                                   alt: "",
                                   "aria-hidden": !0,
@@ -826,107 +807,107 @@ function eK(e) {
                                   draggable: !1,
                               }),
                         (0, l.jsxs)("div", {
-                            className: U()(ez.OU, eS && ez.bO),
+                            className: U()(e$.OU, eB && e$.bO),
                             children: [
                                 (0, l.jsxs)("div", {
-                                    className: ez.cQ,
+                                    className: e$.cQ,
                                     children: [
                                         (null != y || f) &&
                                             !C &&
                                             (0, l.jsx)(u.D, {
                                                 variant: "heading-lg/semibold",
                                                 color: "text-strong",
-                                                className: U()(ez.BI, Y && ez.Dp),
+                                                className: U()(e$.BI, Y && e$.Dp),
                                                 "aria-hidden": !0,
                                                 children: (0, E.kD)(p, p.previous_acked_tier),
                                             }),
                                         (0, l.jsxs)("div", {
-                                            className: ez.nj,
+                                            className: e$.nj,
                                             children: [
                                                 (0, l.jsxs)(u.D, {
                                                     variant: er ? "nitro-sm" : "display-sm",
                                                     color: "text-strong",
-                                                    className: U()(ez._r, er && ez.ve),
+                                                    className: U()(e$._r, er && e$.ve),
                                                     children: [
                                                         null != ed &&
                                                             (0, l.jsx)(g.E, {
                                                                 tag: "span",
                                                                 variant: "body-sm/medium",
                                                                 color: "text-subtle",
-                                                                className: ez.$g,
+                                                                className: e$.$g,
                                                                 children: ed,
                                                             }),
-                                                        (0, l.jsx)("span", { className: ez.do, children: eo }),
+                                                        (0, l.jsx)("span", { className: e$.do, children: eo }),
                                                     ],
                                                 }),
-                                                (0, l.jsx)(eY, { segments: ev }),
+                                                (0, l.jsx)(eF, { segments: ef }),
                                             ],
                                         }),
                                     ],
                                 }),
                                 (0, l.jsxs)("div", {
-                                    className: ez.oA,
+                                    className: e$.oA,
                                     children: [
-                                        eC &&
+                                        eT &&
                                             null != N &&
-                                            (0, l.jsx)(eB, {
+                                            (0, l.jsx)(eU, {
                                                 badge: p,
                                                 viewerBadge: N,
                                                 displayedUserId: c,
                                                 targetUsername: d,
                                                 onViewOwnBadge: h,
                                             }),
-                                        eI &&
-                                            (0, l.jsx)(B.w, {
+                                        eC &&
+                                            (0, l.jsx)(O.w, {
                                                 type: "info",
-                                                message: V.intl.format(V.t.Zh44ni, {
+                                                message: z.intl.format(z.t.Zh44ni, {
                                                     onGoToSettings: () =>
-                                                        (0, L.openUserSettings)($.X.DATA_USAGE_PERSONALIZATION_SETTING),
+                                                        (0, $.openUserSettings)(L.X.DATA_USAGE_PERSONALIZATION_SETTING),
                                                 }),
                                                 role: "none",
                                             }),
-                                        ek &&
+                                        eV &&
                                             (0, l.jsxs)("div", {
-                                                className: ez.d9,
+                                                className: e$.d9,
                                                 children: [
-                                                    ew &&
+                                                    eR &&
                                                         (0, l.jsxs)(l.Fragment, {
                                                             children: [
-                                                                (0, l.jsx)(eA, { badge: p, viewerBadge: N }),
-                                                                (0, l.jsx)(M.c, {}),
+                                                                (0, l.jsx)(ep, { badge: p, viewerBadge: N }),
+                                                                (0, l.jsx)(D.c, {}),
                                                             ],
                                                         }),
-                                                    eM &&
+                                                    eP &&
                                                         (0, l.jsxs)("div", {
-                                                            className: U()(ez.E4, (!eu || eV) && ez.H),
+                                                            className: U()(e$.E4, (!eu || eY) && e$.H),
                                                             children: [
                                                                 (0, l.jsxs)("div", {
-                                                                    className: ez.jv,
+                                                                    className: e$.jv,
                                                                     children: [
                                                                         ec &&
                                                                             (0, l.jsx)(g.E, {
                                                                                 variant: "body-xs/medium",
                                                                                 color: "text-subtle",
-                                                                                className: ez.c$,
-                                                                                children: V.intl.string(V.t["/Gmn3f"]),
+                                                                                className: e$.c$,
+                                                                                children: z.intl.string(z.t["/Gmn3f"]),
                                                                             }),
                                                                         (0, l.jsx)(g.E, {
                                                                             variant: "body-sm/medium",
                                                                             color: "text-default",
-                                                                            className: ez.ij,
-                                                                            children: ep,
+                                                                            className: e$.ij,
+                                                                            children: eN,
                                                                         }),
                                                                     ],
                                                                 }),
                                                                 null != es &&
                                                                     (0, l.jsx)(m.$, {
-                                                                        variant: (0, z.Vg)({
+                                                                        variant: (0, V.Vg)({
                                                                             isNitro: er,
                                                                             isViewerOnUpgradeableNitro: ej,
                                                                             viewerOwnsBadge: b,
                                                                         }),
                                                                         size: "sm",
-                                                                        onClick: eN,
+                                                                        onClick: eE,
                                                                         text: es.ctaLabel({
                                                                             owned: b,
                                                                             isViewerOnUpgradeableNitro: ej,
@@ -937,18 +918,18 @@ function eK(e) {
                                                         }),
                                                     eu &&
                                                         (0, l.jsx)("div", {
-                                                            className: ez.cJ,
-                                                            children: (0, l.jsx)(eG, {
-                                                                badge: eD,
+                                                            className: e$.cJ,
+                                                            children: (0, l.jsx)(eD, {
+                                                                badge: ez,
                                                                 isViewingOtherUser: r,
                                                                 targetUsername: d,
                                                                 isViewerOnUpgradeableNitro: ej,
                                                             }),
                                                         }),
-                                                    null != eE && (0, l.jsx)("div", { className: ez.Z6, children: eE }),
+                                                    null != eA && (0, l.jsx)("div", { className: e$.Z6, children: eA }),
                                                 ],
                                             }),
-                                        !ek && eE,
+                                        !eV && eA,
                                     ],
                                 }),
                             ],
@@ -959,8 +940,8 @@ function eK(e) {
         }),
     });
 }
-var eH = t(470739);
-function eZ(e) {
+var ez = t(470739);
+function eY(e) {
     let {
             transitionState: a,
             onClose: t,
@@ -970,47 +951,47 @@ function eZ(e) {
             viewingCurrentUserBadges: S,
         } = e,
         w = (0, s.bG)([_.default], () => _.default.getCurrentUser()?.id),
-        B = null == T || T === w,
-        O = !B && null != T && !0 !== S,
-        R = O ? T : w,
-        M = null != R ? `viewed_user:${O ? "other" : "self"}` : void 0,
-        [k, D] = n.useState(j ?? null),
+        O = null == T || T === w,
+        B = !O && null != T && !0 !== S,
+        R = B ? T : w,
+        D = null != R ? `viewed_user:${B ? "other" : "self"}` : void 0,
+        [M, k] = n.useState(j ?? null),
         G = (0, s.yK)([y.Ay], () => (null != R ? y.Ay.getBadges(R) : []), [R]),
-        $ = (0, s.bG)([y.Ay], () => null != R && y.Ay.hasCatalogFor(R), [R]),
-        L = (0, s.bG)([y.Ay], () => y.Ay.hasCatalogFetchErrorFor(R), [R]),
+        L = (0, s.bG)([y.Ay], () => null != R && y.Ay.hasCatalogFor(R), [R]),
+        $ = (0, s.bG)([y.Ay], () => y.Ay.hasCatalogFetchErrorFor(R), [R]),
         P = (0, s.bG)([y.Ay], () => null != R && !y.Ay.isCatalogStaleFor(R), [R]),
-        F = !O && G.some((e) => e.owned && !0 === e.has_updates),
-        z = (0, N.e)({ location: "BadgeDirectoryModal", hasUnread: F }),
+        F = !B && G.some((e) => e.owned && !0 === e.has_updates),
+        V = (0, N.e)({ location: "BadgeDirectoryModal", hasUnread: F }),
         Y = p({ location: "BadgeDirectoryModal", autoTrackExposure: !1 });
     (n.useEffect(() => {
         null != R && (!y.Ay.hasCatalogFor(R) || y.Ay.isCatalogStaleFor(R)) && (0, v.RS)(R, { isAutomatic: !0 });
-        let e = O ? w : T;
-        !B && null != e && (!y.Ay.hasCatalogFor(e) || y.Ay.isCatalogStaleFor(e)) && (0, v.RS)(e, { isAutomatic: !0 });
-    }, [R, B, O, w, T]),
+        let e = B ? w : T;
+        !O && null != e && (!y.Ay.hasCatalogFor(e) || y.Ay.isCatalogStaleFor(e)) && (0, v.RS)(e, { isAutomatic: !0 });
+    }, [R, O, B, w, T]),
         n.useEffect(() => {
-            null != M && b.A.increment({ name: i.K.BADGE_DIRECTORY_MODAL_OPEN, tags: [M] });
-        }, [M]));
-    let K = n.useMemo(() => {
+            null != D && b.A.increment({ name: i.K.BADGE_DIRECTORY_MODAL_OPEN, tags: [D] });
+        }, [D]));
+    let H = n.useMemo(() => {
             let { earnable: e, owned: a } = (0, E.in)(G);
-            if (O) return a[0]?.badge_id ?? null;
-            let t = z ? a.find((e) => !0 === e.has_updates) : void 0;
+            if (B) return a[0]?.badge_id ?? null;
+            let t = V ? a.find((e) => !0 === e.has_updates) : void 0;
             return t?.badge_id ?? a[0]?.badge_id ?? e[0]?.badge_id ?? null;
-        }, [G, z, O]),
-        H = null != k && null != R ? y.Ay.getBadgeById(k, R) : void 0,
-        Z = null != K && null != R ? y.Ay.getBadgeById(K, R) : void 0,
-        J = H ?? Z,
-        q = !$ && !L,
-        Q = !$ && L,
-        W = !O;
+        }, [G, V, B]),
+        K = null != M && null != R ? y.Ay.getBadgeById(M, R) : void 0,
+        Z = null != H && null != R ? y.Ay.getBadgeById(H, R) : void 0,
+        J = K ?? Z,
+        q = !L && !$,
+        Q = !L && $,
+        W = !B;
     n.useEffect(() => {
-        Q && null != M && b.A.increment({ name: i.K.BADGE_DIRECTORY_ERROR_STATE_VIEWED, tags: [M] });
-    }, [Q, M]);
+        Q && null != D && b.A.increment({ name: i.K.BADGE_DIRECTORY_ERROR_STATE_VIEWED, tags: [D] });
+    }, [Q, D]);
     let X = (0, s.bG)([y.Ay], () => (null != w && null != J ? y.Ay.getBadgeById(J.badge_id, w) : void 0), [J, w]),
         ee = X?.owned ?? !1,
         ea = n.useCallback(
             function () {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-                (0, eH.openBadgeDirectoryModal)({ ...e, stackingBehavior: "replace" }).then(() => {
+                (0, ez.openBadgeDirectoryModal)({ ...e, stackingBehavior: "replace" }).then(() => {
                     t();
                 });
             },
@@ -1023,10 +1004,10 @@ function eZ(e) {
                     actionName: "view_your_badges_pressed",
                     badge: J,
                     displayedUserId: R,
-                    isSociallyNavigated: O,
+                    isSociallyNavigated: B,
                 }),
                 ea({ targetUserId: T, targetUsername: U, viewingCurrentUserBadges: !0 }));
-        }, [w, R, O, J, ea, T, U]),
+        }, [w, R, B, J, ea, T, U]),
         el = n.useCallback(() => {
             null != T &&
                 null != J &&
@@ -1034,10 +1015,10 @@ function eZ(e) {
                     actionName: "view_your_badges_pressed",
                     badge: J,
                     displayedUserId: R,
-                    isSociallyNavigated: O,
+                    isSociallyNavigated: B,
                 }),
                 ea({ initialBadgeId: J.badge_id, targetUserId: T, targetUsername: U, viewingCurrentUserBadges: !0 }));
-        }, [R, O, J, ea, T, U]),
+        }, [R, B, J, ea, T, U]),
         en = n.useCallback(() => {
             null != R && (0, v.RS)(R, { isRetry: !0 });
         }, [R]),
@@ -1046,105 +1027,105 @@ function eZ(e) {
                 actionName: "badge_directory_closed",
                 badge: J,
                 displayedUserId: R,
-                isSociallyNavigated: O,
+                isSociallyNavigated: B,
             }),
                 t());
-        }, [R, O, t, J]),
+        }, [R, B, t, J]),
         es = n.useCallback(() => {
             null != w &&
                 ((0, A.default)({
                     actionName: "customize_your_badges_pressed",
                     badge: J,
                     displayedUserId: R,
-                    isSociallyNavigated: O,
+                    isSociallyNavigated: B,
                 }),
                 ei(),
                 I.A.setState({ isOpen: !0 }),
                 (0, h.kN)(w) || (0, x.openUserProfileModal)({ userId: w }));
-        }, [w, R, ei, O, J]),
+        }, [w, R, ei, B, J]),
         er = J?.badge_id;
     (0, C.G5)({ badgeId: er, enabled: W });
-    let ed = z && !O && J?.has_updates === !0,
+    let ed = V && !B && J?.has_updates === !0,
         eo = (0, s.bG)([f.A], () => W && null != er && (0, C.Ce)(er) && !f.A.getSeenBadgeIndicators().has(er), [er, W]),
         [ec, eu] = n.useState(null);
     ec?.badgeId !== er && eu({ badgeId: er, hadNewIndicator: eo });
     let eg = null != ec && ec.badgeId === er && ec.hadNewIndicator,
         em = (0, N.e)({ location: "BadgeDirectoryModal", hasUnread: eg }) && eg,
-        eb = a === d.ip.ENTERED && (P || L),
-        [ex, eh] = n.useState(null);
+        eb = a === d.ip.ENTERED && (P || $),
+        [eh, e_] = n.useState(null);
     return (
-        null != ex && ex.badge_id !== er ? eh(null) : null == ex && ed && eb && null != J && eh({ ...J }),
+        null != eh && eh.badge_id !== er ? e_(null) : null == eh && ed && eb && null != J && e_({ ...J }),
         n.useEffect(() => {
-            null != ex && (D(ex.badge_id), (0, v.zd)(ex.badge_id));
-        }, [ex]),
+            null != eh && (k(eh.badge_id), (0, v.zd)(eh.badge_id));
+        }, [eh]),
         n.useEffect(() => {
             null != J &&
                 (0, A.default)({
                     actionName: "badge_detail_viewed",
                     badge: J,
                     displayedUserId: R,
-                    isSociallyNavigated: O,
+                    isSociallyNavigated: B,
                     hasUnreadIndicator: ed,
                 });
-        }, [er, R, O]),
+        }, [er, R, B]),
         (0, l.jsx)(r.EO, {
             "data-migration-pending": !0,
             parentComponent: "BadgeDirectoryModal",
-            "aria-label": V.intl.string(V.t.PEjP4L),
+            "aria-label": z.intl.string(z.t.PEjP4L),
             transitionState: a,
             size: r.rI.DYNAMIC,
             hideShadow: !0,
-            className: ev.CR,
+            className: ex.CR,
             children: (0, l.jsxs)(r.$m, {
                 "data-migration-pending": !0,
                 scrollbarType: "none",
-                className: ev.jE,
+                className: ex.jE,
                 children: [
                     (q || Q || null == J) &&
-                        (0, l.jsx)("div", { className: ev.b, children: (0, l.jsx)(o.J, { onClick: ei, size: "sm" }) }),
+                        (0, l.jsx)("div", { className: ex.b, children: (0, l.jsx)(o.J, { onClick: ei, size: "sm" }) }),
                     q
-                        ? (0, l.jsx)("div", { className: ev.Lq, children: (0, l.jsx)(c.y, {}) })
+                        ? (0, l.jsx)("div", { className: ex.Lq, children: (0, l.jsx)(c.y, {}) })
                         : Q
                           ? (0, l.jsxs)("div", {
-                                className: ev.IU,
+                                className: ex.IU,
                                 children: [
                                     (0, l.jsx)(u.D, {
                                         variant: "heading-lg/semibold",
                                         color: "text-strong",
-                                        children: V.intl.string(V.t.iufib1),
+                                        children: z.intl.string(z.t.iufib1),
                                     }),
                                     (0, l.jsx)(g.E, {
                                         variant: "body-sm/medium",
                                         color: "text-subtle",
-                                        className: ev.TQ,
-                                        children: V.intl.string(V.t.eAn6z2),
+                                        className: ex.TQ,
+                                        children: z.intl.string(z.t.eAn6z2),
                                     }),
                                     (0, l.jsx)(m.$, {
                                         variant: "primary",
                                         size: "sm",
                                         onClick: en,
-                                        text: V.intl.string(V.t["7NqTJn"]),
+                                        text: z.intl.string(z.t["7NqTJn"]),
                                     }),
                                 ],
                             })
                           : (0, l.jsxs)(l.Fragment, {
                                 children: [
-                                    (0, l.jsx)(ep, {
+                                    (0, l.jsx)(ef, {
                                         selectedBadgeId: J?.badge_id ?? null,
-                                        onSelectBadge: D,
+                                        onSelectBadge: k,
                                         displayedUserId: R,
-                                        isViewingOtherUser: O,
+                                        isViewingOtherUser: B,
                                         targetUsername: U,
                                         onViewOwnCatalog: et,
                                         onCustomizeBadges: es,
                                         showBadgeIndicators: W,
                                     }),
                                     null != J &&
-                                        (0, l.jsx)(eK, {
+                                        (0, l.jsx)(eV, {
                                             badge: J,
                                             viewerBadge: X,
                                             onClose: ei,
-                                            isViewingOtherUser: O,
+                                            isViewingOtherUser: B,
                                             targetUsername: U,
                                             displayedUserId: R,
                                             viewerOwnsBadge: ee,
@@ -1152,7 +1133,7 @@ function eZ(e) {
                                             onViewOwnBadge: el,
                                             onViewOwnCatalog: et,
                                             isUnread: ed,
-                                            unlock: ex,
+                                            unlock: eh,
                                             showNewTag: em,
                                         }),
                                 ],

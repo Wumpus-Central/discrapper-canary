@@ -115,7 +115,7 @@ var U = n(505774),
     es = n(146587);
 let ea = { page: O.liQ.COLLECTIBLES_SHOP, section: O.JJy.COLLECTIBLES_SHOP };
 var ei = n(196231),
-    er = n(64018),
+    er = n(251571),
     eo = n(643306),
     ec = n(686471);
 let eu = (e) => {
