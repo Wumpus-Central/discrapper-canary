@@ -369,15 +369,15 @@ function eD(e) {
         n = new Set(),
         r = new Set(),
         a = new Set(),
-        s = new Map();
-    function l(e, n) {
+        s = new Map(),
+        l = new Set();
+    for (let { iframe: t } of e) for (let e = t; null != e; e = e.parentElement) l.add(e);
+    function o(e, n) {
         !(!(0, i.vq)(e, HTMLElement) || t.has(e)) && (ei.has(e) || er.has(e) || eo(getComputedStyle(e))) && t.set(e, n);
     }
     for (let { iframe: t, clip: i } of e) {
-        let e = t.closest(`[${z}]`),
-            o = new Set();
-        for (let t = e; null != t; t = t.parentElement) o.add(t);
-        for (let e = t.parentElement; null != e; e = e.parentElement) l(e, i);
+        let e = t.closest(`[${z}]`);
+        for (let e = t.parentElement; null != e; e = e.parentElement) o(e, i);
         for (let d of (ey(() => {
             for (let [d, c] of ef(i)) {
                 let u = document.elementsFromPoint(d, c),
@@ -387,15 +387,15 @@ function eD(e) {
                     if (e?.contains(u[_]) === !0) for (let e of u.slice(0, _)) a.add(e);
                     for (let t of u.slice(_ + 1))
                         (n.add(t),
-                            l(t, i),
+                            o(t, i),
                             null == e ||
-                                o.has(t) ||
+                                l.has(t) ||
                                 s.set(
                                     (function (e, t) {
                                         let n = e;
                                         for (; null != n.parentElement && !t.has(n.parentElement);) n = n.parentElement;
                                         return n;
-                                    })(t, o),
+                                    })(t, l),
                                     i,
                                 ));
                 }
@@ -404,20 +404,13 @@ function eD(e) {
         [...R]))
             !d.isConnected || r.has(d) || "none" !== getComputedStyle(d).pointerEvents
                 ? R.delete(d)
-                : eN(d) && (n.add(d), l(d, i));
+                : eN(d) && (n.add(d), o(d, i));
     }
-    let o = new Map(),
-        d = [...a];
-    for (let [t, n] of s)
-        !(0, i.vq)(t, HTMLElement) ||
-            d.some((e) => t.contains(e)) ||
-            e.some((e) => {
-                let { iframe: n } = e;
-                return t.contains(n);
-            }) ||
-            o.set(t, n);
-    let c = [...o.keys()];
-    for (let e of [...t.keys()]) c.some((t) => t.contains(e)) && t.delete(e);
+    let d = new Map(),
+        c = [...a];
+    for (let [e, t] of s) (0, i.vq)(e, HTMLElement) && !c.some((t) => e.contains(t)) && d.set(e, t);
+    let u = [...d.keys()];
+    for (let e of [...t.keys()]) u.some((t) => t.contains(e)) && t.delete(e);
     for (let [e, n] of ((function (e) {
         let t = [...e.keys()],
             n = new Map(t.map((e) => [e, e.getBoundingClientRect()])),
@@ -471,7 +464,7 @@ function eD(e) {
     [...ei]))
         t.has(e) || ed(e, n);
     for (let e of [...ea])
-        o.has(e) ||
+        d.has(e) ||
             (function (e) {
                 for (let t of (e.removeAttribute($), Q)) e.style.removeProperty(`--native-frame-view-hole-${t}`);
                 (ea.delete(e), (h = !0));
@@ -484,22 +477,20 @@ function eD(e) {
             let n = "static" === t.position;
             (n && (e.style.position = "relative"), e.setAttribute(Y, ""), ei.set(e, n), (h = !0));
         })(e);
-    for (let e of o.keys()) (e.setAttribute($, ""), ea.has(e) || (h = !0), ea.add(e));
-    let u = new Map([...t, ...o]),
-        _ = new Map([...u.keys()].map((e) => [e, eE(e)]));
-    for (let [e, t] of u) eA(e, t, _.get(e));
-    let E = { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
-    for (let e of _.values())
-        E = {
-            left: Math.max(E.left, e.left),
-            top: Math.max(E.top, e.top),
-            right: Math.min(E.right, e.right),
-            bottom: Math.min(E.bottom, e.bottom),
+    for (let e of d.keys()) (e.setAttribute($, ""), ea.has(e) || (h = !0), ea.add(e));
+    let _ = new Map([...t, ...d]),
+        E = new Map([..._.keys()].map((e) => [e, eE(e)]));
+    for (let [e, t] of _) eA(e, t, E.get(e));
+    let A = { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
+    for (let e of E.values())
+        A = {
+            left: Math.max(A.left, e.left),
+            top: Math.max(A.top, e.top),
+            right: Math.min(A.right, e.right),
+            bottom: Math.min(A.bottom, e.bottom),
         };
-    m = u.size > 0 && 1 === e.length ? E : null;
-    let A = new WeakSet([...t.keys(), ...n]);
-    for (let { iframe: t } of e) for (let e = t; null != e; e = e.parentElement) A.add(e);
-    ((S = A),
+    ((m = _.size > 0 && 1 === e.length ? A : null),
+        (S = new WeakSet([...t.keys(), ...n, ...l])),
         (function (e, t) {
             if (null == U) return;
             let n = "";
