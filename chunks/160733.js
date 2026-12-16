@@ -103,7 +103,6 @@ function I(e) {
         reference: L,
         ownerDocument: O,
         autoUpdate: null != N,
-        positionKey: N,
         renderLayer: (e) => {
             let { placement: t, shift: n } = e,
                 r = -(n?.x ?? 0);
