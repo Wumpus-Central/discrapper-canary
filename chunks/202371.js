@@ -108,7 +108,7 @@ var V = n(648787),
     K = n(877126),
     Y = n(652215),
     X = n(486506);
-function q(e) {
+function $(e) {
     let { guild: t, controller: n, guildBanner: l, animate: s } = e,
         { value: d } = n.springs;
     return (0, i.jsx)(a.animated.div, {
@@ -126,7 +126,7 @@ function q(e) {
         }),
     });
 }
-function $(e) {
+function q(e) {
     let { guild: t, controller: n, hasBanner: l, hasSubheader: s } = e,
         { value: o } = n.springs,
         d = t.features.has(Y.GuildFeatures.DISCOVERABLE),
@@ -172,7 +172,7 @@ function Z(e) {
 function J(e) {
     let { bannerVisible: t, guild: s, onClick: r, onContextMenu: a, ariaControls: o, ariaExpanded: c, children: h } = e,
         m = (0, V.Zj)(s),
-        g = (0, H.r)(s.id)?.header,
+        g = (0, H.CR)(s.id)?.header,
         C = g?.Icon,
         x = g?.ActionButton,
         E = (0, V.s8)(s.id),
@@ -330,7 +330,7 @@ let Q = l.memo(function (e) {
                                             }),
                                         }),
                                         v &&
-                                            (0, i.jsx)($, {
+                                            (0, i.jsx)(q, {
                                                 guild: f,
                                                 controller: s,
                                                 hasBanner: null != p,
@@ -339,7 +339,7 @@ let Q = l.memo(function (e) {
                                     ],
                                 }),
                                 null != p
-                                    ? (0, i.jsx)(q, { guild: f, controller: s, guildBanner: p, animate: R })
+                                    ? (0, i.jsx)($, { guild: f, controller: s, guildBanner: p, animate: R })
                                     : null,
                                 (0, i.jsx)(ee, { controller: s }),
                             ],

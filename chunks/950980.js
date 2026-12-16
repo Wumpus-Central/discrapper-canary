@@ -35,39 +35,39 @@ n.d(
     {},
     {
         ExperimentEmbed: function (e) {
-            let { url: t } = e,
-                n = (0, h.OL)(t),
-                s = (0, h.Kb)(t),
-                { experiments: l, overridesInfo: o } = (0, T.hI)(),
-                { experiments: f, overridesInfo: O } = (0, m.op)(),
-                R = r.useMemo(() => (null == n ? null : null != l[n] ? l[n] : f[n]), [l, f, n]),
-                y = r.useMemo(() => {
-                    if (null == n);
-                    else if (null != o[n]) return o[n];
-                    else if (null != O[n]) return O[n];
-                }, [o, O, n]),
-                L = E.default.getId(),
-                b = (0, g.Fm)(R, L),
-                D = r.useMemo(() => (0, h.GI)(R, b), [b, R]),
-                v = (0, a.bG)([A.default], () => {
+            let { url: t, actions: n, stackedHeader: s = !1 } = e,
+                l = (0, h.OL)(t),
+                o = (0, h.Kb)(t),
+                { experiments: f, overridesInfo: O } = (0, T.hI)(),
+                { experiments: R, overridesInfo: y } = (0, m.op)(),
+                L = r.useMemo(() => (null == l ? null : null != f[l] ? f[l] : R[l]), [f, R, l]),
+                b = r.useMemo(() => {
+                    if (null == l);
+                    else if (null != O[l]) return O[l];
+                    else if (null != y[l]) return y[l];
+                }, [O, y, l]),
+                D = E.default.getId(),
+                v = (0, g.Fm)(L, D),
+                P = r.useMemo(() => (0, h.GI)(L, v), [v, L]),
+                M = (0, a.bG)([A.default], () => {
                     let e = A.default.getCurrentUser();
                     return e?.isStaff() || e?.isStaffPersonal();
                 });
-            if (null == n || null == R) return null;
-            let P = (0, h.hp)(R).find((e) => e.value === s),
-                M = null != P ? S.Ps.EXPERIMENT_TREATMENT : S.Ps.EXPERIMENT,
-                U = null != y && null != P && y.variantId === P.value,
-                w = (0, i.jsx)(C, { url: t }),
-                G = null;
-            return (M === S.Ps.EXPERIMENT_TREATMENT && null != P
-                ? (G = (0, i.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: P.label }))
-                : null != b &&
-                  (G = (0, i.jsxs)(d.E, {
+            if (null == l || null == L) return null;
+            let U = (0, h.hp)(L).find((e) => e.value === o),
+                w = null != U ? S.Ps.EXPERIMENT_TREATMENT : S.Ps.EXPERIMENT,
+                G = null != b && null != U && b.variantId === U.value,
+                x = (0, i.jsx)(C, { url: t }),
+                k = null;
+            return (w === S.Ps.EXPERIMENT_TREATMENT && null != U
+                ? (k = (0, i.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: U.label }))
+                : null != v &&
+                  (k = (0, i.jsxs)(d.E, {
                       variant: "body-xs/normal",
                       color: "text-muted",
-                      children: ["Server Config: ", D],
+                      children: ["Server Config: ", P],
                   })),
-            v)
+            M)
                 ? (0, i.jsxs)("div", {
                       className: N.zr,
                       children: [
@@ -75,8 +75,9 @@ n.d(
                               children: (0, i.jsx)("div", {
                                   className: N.wx,
                                   children: (0, i.jsxs)(c.B, {
-                                      direction: "horizontal",
+                                      direction: s ? "vertical" : "horizontal",
                                       justify: "space-between",
+                                      align: s ? "stretch" : void 0,
                                       children: [
                                           (0, i.jsxs)(c.B, {
                                               direction: "horizontal",
@@ -89,33 +90,42 @@ n.d(
                                                       children: [
                                                           (0, i.jsx)(d.E, {
                                                               variant: "body-md/semibold",
-                                                              children: R.title,
+                                                              children: L.title,
                                                           }),
-                                                          G,
+                                                          k,
                                                       ],
                                                   }),
                                               ],
                                           }),
-                                          w,
+                                          null != n || s
+                                              ? (0, i.jsxs)(c.B, {
+                                                    direction: "horizontal",
+                                                    gap: 4,
+                                                    align: "center",
+                                                    justify: "end",
+                                                    fullWidth: s,
+                                                    children: [n, x],
+                                                })
+                                              : x,
                                       ],
                                   }),
                               }),
                           }),
-                          null != P
+                          null != U
                               ? (0, i.jsx)(_.$, {
                                     fullWidth: !0,
-                                    variant: U ? "critical-primary" : "primary",
-                                    text: U ? `Clear Treatment ${P.value}` : `Apply Treatment ${P.value}`,
+                                    variant: G ? "critical-primary" : "primary",
+                                    text: G ? `Clear Treatment ${U.value}` : `Apply Treatment ${U.value}`,
                                     onClick: function () {
-                                        null == n ||
-                                            null == R ||
-                                            (null != P &&
-                                                (U ? (0, I.t$)(R.system, n, null) : (0, I.t$)(R.system, n, P.value)));
+                                        null == l ||
+                                            null == L ||
+                                            (null != U &&
+                                                (G ? (0, I.t$)(L.system, l, null) : (0, I.t$)(L.system, l, U.value)));
                                     },
                                 })
                               : (0, i.jsx)("div", {
                                     className: N.uh,
-                                    children: (0, i.jsx)(p.g, { experiment: R, experimentId: n, overrideInfo: y }),
+                                    children: (0, i.jsx)(p.g, { experiment: L, experimentId: l, overrideInfo: b }),
                                 }),
                       ],
                   })

@@ -1,21 +1,23 @@
 var i = n(778858),
+    r = n(648787),
     l = n(463347),
-    r = n(46653),
-    s = n(71393);
-let a = new Map();
+    s = n(46653),
+    a = n(71393);
+let o = new Map();
 n.d(
     t,
     {},
     {
         A: function (e) {
-            if (null != s.A.getGuild(e)) return Promise.resolve(!0);
-            let t = r.default.getSessionId();
+            if (null != a.A.getGuild(e)) return Promise.resolve(!0);
+            if ((0, r.s8)(e)) return Promise.resolve(!1);
+            let t = s.default.getSessionId();
             if (!(0, l.nn)(e) || null == t) return Promise.resolve(!1);
             let n = `${t}:${e}`,
-                o = a.get(n);
+                u = o.get(n);
             return (
-                null == o &&
-                    ((o = (async function (e, t) {
+                null == u &&
+                    ((u = (async function (e, t) {
                         try {
                             let t = await i.A.joinGuild(e, { lurker: !0, autoNavigate: !1 });
                             if (!0 === t.body.show_verification_form) return !1;
@@ -23,11 +25,11 @@ n.d(
                         } catch {
                             return !1;
                         } finally {
-                            a.delete(t);
+                            o.delete(t);
                         }
                     })(e, n)),
-                    a.set(n, o)),
-                o
+                    o.set(n, u)),
+                u
             );
         },
     },

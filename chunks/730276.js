@@ -2104,28 +2104,40 @@ function n3(e) {
     });
 }
 let n4 = r.memo(function (e) {
-    let { messages: t, channel: n, compact: l = !1, unreadId: i, canUncollapse: s = !0, ...o } = e,
-        { hasJumpTarget: d = !1 } = t,
-        [u, h] = r.useState(d && s),
-        m = r.useCallback(() => {
-            s && h((e) => !e);
-        }, [s]);
+    let {
+            messages: t,
+            channel: n,
+            compact: l = !1,
+            unreadId: i,
+            canUncollapse: s = !0,
+            highlightExpanded: o = !0,
+            expanded: d,
+            onExpandedChange: u,
+            ...h
+        } = e,
+        { hasJumpTarget: m = !1 } = t,
+        [g, p] = r.useState(m && s),
+        A = d ?? g,
+        f = (0, v.A)((e) => u?.(e)),
+        C = r.useCallback(() => {
+            s && (p(!A), f(!A));
+        }, [s, A, f]);
     r.useEffect(() => {
-        d && s && h(!0);
-    }, [d, s]);
-    let g = t.hasUnread ? t.content.length - 1 : t.content.length;
+        m && s && (p(!0), f(!0));
+    }, [m, s, f]);
+    let E = t.hasUnread ? t.content.length - 1 : t.content.length;
     return (0, a.jsxs)("div", {
-        className: c()({ [nE._A]: !0, [n2.sz]: u }),
+        className: c()({ [nE._A]: !0, [n2.sz]: A && o }),
         children: [
-            t.hasUnread && (!u || t.content[0]?.type === ei.TZK.DIVIDER)
+            t.hasUnread && (!A || t.content[0]?.type === ei.TZK.DIVIDER)
                 ? (0, a.jsx)(n0.A, { isUnread: !0, id: i }, "divider")
                 : null,
             (0, a.jsx)(
                 n3,
-                { count: g, compact: l, expanded: u, onClick: m, canUncollapse: s, ...o },
+                { count: E, compact: l, expanded: A, onClick: C, canUncollapse: s, ...h },
                 "collapsed-message-item",
             ),
-            u
+            A
                 ? t.content.map((e, s) => {
                       if (e.type === ei.TZK.DIVIDER && s > 0) {
                           let e = t.content[s + 1]?.isGroupStart ?? !1;

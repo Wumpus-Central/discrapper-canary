@@ -1,13 +1,13 @@
-let n, r, i, o, _, s, l, I, a, A;
+let r, n, i, o, _, s, l, I, a, A;
 var S,
     T,
-    R,
     O,
+    R,
     N,
     c,
     u,
-    L,
     d,
+    L,
     C,
     p,
     g,
@@ -36,22 +36,22 @@ function m() {
         ""
     );
 }
-((n = E(973117).n0), (r = E(28967).n));
+((r = E(973117).n0), (n = E(28967).n));
 let U = (0, E(115560).A)();
 var h = E(264572).hp;
 let w = "deviceProperties",
     $ = "devicePropertiesVersion",
     B = "referralProperties";
 function v() {}
-let H = window.DiscordNative;
-if (null != H) {
+let y = window.DiscordNative;
+if (null != y) {
     let e,
-        t = H.app.getVersion(),
-        E = H.process.platform,
-        n = H.os.release,
-        r = H.os.arch,
-        o = H.os.appArch,
-        _ = H.app.getReleaseChannel(),
+        t = y.app.getVersion(),
+        E = y.process.platform,
+        r = y.os.release,
+        n = y.os.arch,
+        o = y.os.appArch,
+        _ = y.app.getReleaseChannel(),
         s = m();
     switch (E) {
         case "win32":
@@ -73,12 +73,12 @@ if (null != H) {
             release_channel: _ || "unknown",
             client_version: t,
             ...{
-                os_version: (S = H.os.systemVersion) ?? ("darwin" === E ? "" : n),
+                os_version: (S = y.os.systemVersion) ?? ("darwin" === E ? "" : r),
                 os_version_is_release: "darwin" !== E || null != S,
-                ...("darwin" === E ? { os_sdk_version: n.split(".")[0] } : {}),
-                ...("win32" === E ? { os_sdk_version: n.split(".")[2] } : {}),
+                ...("darwin" === E ? { os_sdk_version: r.split(".")[0] } : {}),
+                ...("win32" === E ? { os_sdk_version: r.split(".")[2] } : {}),
             },
-            os_arch: r,
+            os_arch: n,
             app_arch: o,
             system_locale: s,
             has_client_mods: M(),
@@ -88,17 +88,17 @@ if (null != H) {
             ((i.browser_user_agent = P().ua || ""), (i.browser_version = P().version || "")),
         "linux" === E)
     ) {
-        let e = H.crashReporter.getMetadata();
+        let e = y.crashReporter.getMetadata();
         ((i.window_manager = e.wm),
             (i.distro = e.distro),
             (i.runtime_environment = e.runtime_environment),
             (i.display_server = e.display_server));
     } else if ("win32" === E) {
-        let e = H.os.buildRevision;
+        let e = y.os.buildRevision;
         null != e && (i.os_build_revision = e.toString());
     }
 }
-function y(e, t) {
+function H(e, t) {
     if (null == e) return "";
     t = t.replace(/[[]/, "\\[").replace(/[\]]/, "\\]");
     let E = RegExp(`[\\?&]${t}=([^&#]*)`).exec(e);
@@ -109,24 +109,24 @@ function F() {
     var e;
     let t,
         E,
-        n = {};
+        r = {};
     return (
-        (n.referrer = document.referrer),
-        (n.referring_domain = (t = document.referrer.split("/")).length >= 3 ? t[2] : ""),
+        (r.referrer = document.referrer),
+        (r.referring_domain = (t = document.referrer.split("/")).length >= 3 ? t[2] : ""),
         {
-            ...n,
+            ...r,
             ...((e = window.location.href),
             (E = {}),
             b.forEach((t) => {
-                let n = y(e, t);
-                n.length > 0 && (E[t] = n);
+                let r = H(e, t);
+                r.length > 0 && (E[t] = r);
             }),
             E),
             ...(function () {
                 let e,
                     t = {},
                     E = document.referrer,
-                    n =
+                    r =
                         0 === (e = document.referrer).search("https?://(.*)google.([^/?]*)")
                             ? "google"
                             : 0 === e.search("https?://(.*)bing.com")
@@ -136,9 +136,9 @@ function F() {
                                 : 0 === e.search("https?://(.*)duckduckgo.com")
                                   ? "duckduckgo"
                                   : null;
-                if (null != n) {
-                    t.search_engine = n;
-                    let e = y(E, "yahoo" !== n ? "q" : "p");
+                if (null != r) {
+                    t.search_engine = r;
+                    let e = H(E, "yahoo" !== r ? "q" : "p");
                     e.length > 0 && (t.mp_keyword = e);
                 }
                 return t;
@@ -149,8 +149,8 @@ function F() {
 if (null == i)
     try {
         i = (function () {
-            let e = n.get(w);
-            if (null == e || 1 !== n.get($)) {
+            let e = r.get(w);
+            if (null == e || 1 !== r.get($)) {
                 let t;
                 (((t = {}).os = (function () {
                     let { userAgent: e } = window.navigator;
@@ -168,7 +168,7 @@ if (null == i)
                     (t.browser = (function () {
                         let { userAgent: e, vendor: t = "" } = window.navigator,
                             { opera: E } = window,
-                            n = (function (e) {
+                            r = (function (e) {
                                 let { userAgentData: t } = window.navigator;
                                 for (let { brand: E } of t?.brands ?? []) {
                                     if ("Microsoft Edge" === E) return "Edge";
@@ -188,7 +188,7 @@ if (null == i)
                                 (null != window.navigator.maxTouchPoints && window.navigator.maxTouchPoints > 2)
                                 ? "Mobile Safari"
                                 : "Safari";
-                        else if (null !== n) return n;
+                        else if (null !== r) return r;
                         else if (/Android/.test(e))
                             return /Firefox/.test(e)
                                 ? "Android Firefox"
@@ -218,16 +218,16 @@ if (null == i)
                     (t.system_locale = m()),
                     (t.has_client_mods = M()),
                     (e = t),
-                    n.set(w, e),
-                    n.set($, 1));
+                    r.set(w, e),
+                    r.set($, 1));
             }
-            let t = n.get(B);
-            null == t && ((t = F()), n.set(B, t));
-            let E = r.get(B);
+            let t = r.get(B);
+            null == t && ((t = F()), r.set(B, t));
+            let E = n.get(B);
             if (null == E) {
                 var i;
                 let e;
-                ((i = F()), (e = {}), Object.keys(i).map((t) => (e[`${t}_current`] = i[t])), (E = e), r.set(B, E));
+                ((i = F()), (e = {}), Object.keys(i).map((t) => (e[`${t}_current`] = i[t])), (E = e), n.set(B, E));
             }
             return {
                 ...e,
@@ -261,8 +261,8 @@ if (null == i)
     (l = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == s.release_channel || "" === s.release_channel) &&
         (s.release_channel = l.split("-")[0]),
-    isNaN((I = parseInt("697123", 10))) || (s.client_build_number = I),
-    null == (a = H?.app.getBuildNumber()) || isNaN(a) || (s.native_build_number = a),
+    isNaN((I = parseInt("697132", 10))) || (s.client_build_number = I),
+    null == (a = y?.app.getBuildNumber()) || isNaN(a) || (s.native_build_number = a),
     (s.client_event_source = (function () {
         try {
             if (__OVERLAY__) return "OVERLAY";
@@ -284,8 +284,8 @@ var Y = E(824120),
 function W(e) {
     let t = [];
     for (let E = 0; E < e.length; E++) {
-        let n = Number(e[E]);
-        for (let e = 0; n || e < t.length; e++) ((n += 10 * (t[e] || 0)), (t[e] = n % 16), (n = (n - t[e]) / 16));
+        let r = Number(e[E]);
+        for (let e = 0; r || e < t.length; e++) ((r += 10 * (t[e] || 0)), (t[e] = r % 16), (r = (r - t[e]) / 16));
     }
     return t;
 }
@@ -300,10 +300,10 @@ class k {
                 for (let e = 0; e < 4; e++)
                     E[3 - e] = (function (e, t) {
                         let E = 0;
-                        for (let n = 0; n < 4; n++) {
-                            let r = e[t + n];
-                            if (void 0 === r) break;
-                            E += r * 16 ** n;
+                        for (let r = 0; r < 4; r++) {
+                            let n = e[t + r];
+                            if (void 0 === n) break;
+                            E += n * 16 ** r;
                         }
                         return E;
                     })(t, 4 * e);
@@ -315,20 +315,20 @@ class k {
     static fromBit(e) {
         let t = [, , , ,],
             E = Math.floor(e / 16);
-        for (let n = 0; n < 4; n++) t[3 - n] = n === E ? 1 << (e - 16 * E) : 0;
+        for (let r = 0; r < 4; r++) t[3 - r] = r === E ? 1 << (e - 16 * E) : 0;
         return new k(t);
     }
     static asUintN(e, t) {
         let { parts: E } = t,
-            n = 0,
-            r = 0;
-        for (; r < e && r < 16 * E.length;) {
-            let t = Math.min(e - r, 16),
+            r = 0,
+            n = 0;
+        for (; n < e && n < 16 * E.length;) {
+            let t = Math.min(e - n, 16),
                 i = (1 << t) - 1,
-                o = E.length - Math.floor(r / 16) - 1;
-            ((n |= (E[o] & i) << r), (r += t));
+                o = E.length - Math.floor(n / 16) - 1;
+            ((r |= (E[o] & i) << n), (n += t));
         }
-        return n;
+        return r;
     }
     constructor(e, t) {
         ((this.parts = e), (this.str = t));
@@ -357,8 +357,8 @@ class k {
         let e = Array(16);
         return (
             this.parts.forEach((t, E) => {
-                let n = W(t.toString());
-                for (let t = 0; t < 4; t++) e[t + 4 * E] = n[3 - t] || 0;
+                let r = W(t.toString());
+                for (let t = 0; t < 4; t++) e[t + 4 * E] = r[3 - t] || 0;
             }),
             (this.str = V().fromArray(e, 16).toString())
         );
@@ -420,15 +420,15 @@ class X {
 }
 function q(e, t) {
     let E = {};
-    for (let n of Object.keys(e)) {
-        let r = e[n];
-        if ("function" != typeof r) {
-            E[n] = r;
+    for (let r of Object.keys(e)) {
+        let n = e[r];
+        if ("function" != typeof n) {
+            E[r] = n;
             continue;
         }
-        E[n] = function () {
-            for (var e = arguments.length, E = Array(e), n = 0; n < e; n++) E[n] = arguments[n];
-            return r(
+        E[r] = function () {
+            for (var e = arguments.length, E = Array(e), r = 0; r < e; r++) E[r] = arguments[r];
+            return n(
                 ...(function (e, t) {
                     return e.map((e) =>
                         null == e
@@ -550,8 +550,8 @@ let et = Object.freeze({
 });
 (!(function () {
     for (var e = arguments.length, t = Array(e), E = 0; E < e; E++) t[E] = arguments[E];
-    let n = t[0];
-    for (let e = 1; e < t.length; e++) n = Q(n, t[e]);
+    let r = t[0];
+    for (let e = 1; e < t.length; e++) r = Q(r, t[e]);
 })(
     et.KICK_MEMBERS,
     et.BAN_MEMBERS,
@@ -588,8 +588,8 @@ let eE = Object.freeze({
     QUEST_HOME_PREVIEW: (e) => `${Z}/quest-home?ad_creative_ids=${e}`,
     QUEST_BAR_PREVIEW: (e) => `${Z}/quest-bar-preview?ad_creative_ids=${e}`,
 });
-var en =
-    (((T = en || {}).INDEX = "/"),
+var er =
+    (((T = er || {}).INDEX = "/"),
     (T.INDEX_WORD = "/index"),
     (T.INDEX_BUCKET = "/index/:bucketId"),
     (T.CHANGELOGS = "/changelogs/:date"),
@@ -678,14 +678,14 @@ var en =
     (T.SNOWSGIVING_GIVEAWAY_TWITTER = "/terms/snowsgiving-2020/twitter"),
     T);
 (q(eE),
-    q(en),
+    q(er),
     Object.freeze({
         FACEBOOK_URL: "https://www.facebook.com/discord/",
         INSTAGRAM_URL: "https://www.instagram.com/discord/",
         YOUTUBE_URL: "https://www.youtube.com/discord/",
         TIKTOK_URL: "https://www.tiktok.com/@discord",
     }));
-let er = "dQw4w9WgXcQ:",
+let en = "dQw4w9WgXcQ:",
     ei = null,
     eo = window.DiscordNative;
 null != eo && (ei = eo.safeStorage);
@@ -695,56 +695,56 @@ let e_ = !1,
 function eI(e) {
     return null == e || 0 === e.length
         ? { decryptedToken: null, wasEncrypted: !1 }
-        : ei?.isEncryptionAvailable() && e.startsWith(er)
-          ? { decryptedToken: ei.decryptString(e.substring(er.length)), wasEncrypted: !0 }
+        : ei?.isEncryptionAvailable() && e.startsWith(en)
+          ? { decryptedToken: ei.decryptString(e.substring(en.length)), wasEncrypted: !0 }
           : { decryptedToken: e, wasEncrypted: !1 };
 }
 var ea =
-        (((R = {})[(R.DISPATCH = 0)] = "DISPATCH"),
-        (R[(R.HEARTBEAT = 1)] = "HEARTBEAT"),
-        (R[(R.IDENTIFY = 2)] = "IDENTIFY"),
-        (R[(R.PRESENCE_UPDATE = 3)] = "PRESENCE_UPDATE"),
-        (R[(R.VOICE_STATE_UPDATE = 4)] = "VOICE_STATE_UPDATE"),
-        (R[(R.VOICE_SERVER_PING = 5)] = "VOICE_SERVER_PING"),
-        (R[(R.RESUME = 6)] = "RESUME"),
-        (R[(R.RECONNECT = 7)] = "RECONNECT"),
-        (R[(R.REQUEST_GUILD_MEMBERS = 8)] = "REQUEST_GUILD_MEMBERS"),
-        (R[(R.INVALID_SESSION = 9)] = "INVALID_SESSION"),
-        (R[(R.HELLO = 10)] = "HELLO"),
-        (R[(R.HEARTBEAT_ACK = 11)] = "HEARTBEAT_ACK"),
-        (R[(R.CALL_CONNECT = 13)] = "CALL_CONNECT"),
-        (R[(R.GUILD_SUBSCRIPTIONS = 14)] = "GUILD_SUBSCRIPTIONS"),
-        (R[(R.STREAM_CREATE = 18)] = "STREAM_CREATE"),
-        (R[(R.STREAM_DELETE = 19)] = "STREAM_DELETE"),
-        (R[(R.STREAM_WATCH = 20)] = "STREAM_WATCH"),
-        (R[(R.STREAM_PING = 21)] = "STREAM_PING"),
-        (R[(R.STREAM_SET_PAUSED = 22)] = "STREAM_SET_PAUSED"),
-        (R[(R.REQUEST_GUILD_APPLICATION_COMMANDS = 24)] = "REQUEST_GUILD_APPLICATION_COMMANDS"),
-        (R[(R.REQUEST_FORUM_UNREADS = 28)] = "REQUEST_FORUM_UNREADS"),
-        (R[(R.REMOTE_COMMAND = 29)] = "REMOTE_COMMAND"),
-        (R[(R.GET_DELETED_ENTITY_IDS_NOT_MATCHING_HASH = 30)] = "GET_DELETED_ENTITY_IDS_NOT_MATCHING_HASH"),
-        (R[(R.REQUEST_SOUNDBOARD_SOUNDS = 31)] = "REQUEST_SOUNDBOARD_SOUNDS"),
-        (R[(R.REQUEST_LAST_MESSAGES = 34)] = "REQUEST_LAST_MESSAGES"),
-        (R[(R.SEARCH_RECENT_MEMBERS = 35)] = "SEARCH_RECENT_MEMBERS"),
-        (R[(R.GUILD_SUBSCRIPTIONS_BULK = 37)] = "GUILD_SUBSCRIPTIONS_BULK"),
-        (R[(R.GUILD_CHANNELS_RESYNC = 38)] = "GUILD_CHANNELS_RESYNC"),
-        (R[(R.REQUEST_CHANNEL_MEMBER_COUNT = 39)] = "REQUEST_CHANNEL_MEMBER_COUNT"),
-        (R[(R.QOS_HEARTBEAT = 40)] = "QOS_HEARTBEAT"),
-        (R[(R.UPDATE_TIME_SPENT_SESSION_ID = 41)] = "UPDATE_TIME_SPENT_SESSION_ID"),
-        (R[(R.REQUEST_CHANNEL_INFO = 43)] = "REQUEST_CHANNEL_INFO"),
-        R),
+        (((O = {})[(O.DISPATCH = 0)] = "DISPATCH"),
+        (O[(O.HEARTBEAT = 1)] = "HEARTBEAT"),
+        (O[(O.IDENTIFY = 2)] = "IDENTIFY"),
+        (O[(O.PRESENCE_UPDATE = 3)] = "PRESENCE_UPDATE"),
+        (O[(O.VOICE_STATE_UPDATE = 4)] = "VOICE_STATE_UPDATE"),
+        (O[(O.VOICE_SERVER_PING = 5)] = "VOICE_SERVER_PING"),
+        (O[(O.RESUME = 6)] = "RESUME"),
+        (O[(O.RECONNECT = 7)] = "RECONNECT"),
+        (O[(O.REQUEST_GUILD_MEMBERS = 8)] = "REQUEST_GUILD_MEMBERS"),
+        (O[(O.INVALID_SESSION = 9)] = "INVALID_SESSION"),
+        (O[(O.HELLO = 10)] = "HELLO"),
+        (O[(O.HEARTBEAT_ACK = 11)] = "HEARTBEAT_ACK"),
+        (O[(O.CALL_CONNECT = 13)] = "CALL_CONNECT"),
+        (O[(O.GUILD_SUBSCRIPTIONS = 14)] = "GUILD_SUBSCRIPTIONS"),
+        (O[(O.STREAM_CREATE = 18)] = "STREAM_CREATE"),
+        (O[(O.STREAM_DELETE = 19)] = "STREAM_DELETE"),
+        (O[(O.STREAM_WATCH = 20)] = "STREAM_WATCH"),
+        (O[(O.STREAM_PING = 21)] = "STREAM_PING"),
+        (O[(O.STREAM_SET_PAUSED = 22)] = "STREAM_SET_PAUSED"),
+        (O[(O.REQUEST_GUILD_APPLICATION_COMMANDS = 24)] = "REQUEST_GUILD_APPLICATION_COMMANDS"),
+        (O[(O.REQUEST_FORUM_UNREADS = 28)] = "REQUEST_FORUM_UNREADS"),
+        (O[(O.REMOTE_COMMAND = 29)] = "REMOTE_COMMAND"),
+        (O[(O.GET_DELETED_ENTITY_IDS_NOT_MATCHING_HASH = 30)] = "GET_DELETED_ENTITY_IDS_NOT_MATCHING_HASH"),
+        (O[(O.REQUEST_SOUNDBOARD_SOUNDS = 31)] = "REQUEST_SOUNDBOARD_SOUNDS"),
+        (O[(O.REQUEST_LAST_MESSAGES = 34)] = "REQUEST_LAST_MESSAGES"),
+        (O[(O.SEARCH_RECENT_MEMBERS = 35)] = "SEARCH_RECENT_MEMBERS"),
+        (O[(O.GUILD_SUBSCRIPTIONS_BULK = 37)] = "GUILD_SUBSCRIPTIONS_BULK"),
+        (O[(O.GUILD_CHANNELS_RESYNC = 38)] = "GUILD_CHANNELS_RESYNC"),
+        (O[(O.REQUEST_CHANNEL_MEMBER_COUNT = 39)] = "REQUEST_CHANNEL_MEMBER_COUNT"),
+        (O[(O.QOS_HEARTBEAT = 40)] = "QOS_HEARTBEAT"),
+        (O[(O.UPDATE_TIME_SPENT_SESSION_ID = 41)] = "UPDATE_TIME_SPENT_SESSION_ID"),
+        (O[(O.REQUEST_CHANNEL_INFO = 43)] = "REQUEST_CHANNEL_INFO"),
+        O),
     eA = E(377941),
     eS = E.n(eA),
     eT =
-        (((O = {}).ALL = "ALL"),
-        (O.AVATAR_DECORATION = "AVATAR_DECORATION"),
-        (O.PROFILE_EFFECT = "PROFILE_EFFECT"),
-        (O.NAMEPLATE = "NAMEPLATE"),
-        (O.PROFILE_FRAME = "PROFILE_FRAME"),
-        (O.BUNDLE = "BUNDLE"),
-        O),
-    eR = (((N = {}).ASC = "asc"), (N.DESC = "desc"), N),
-    eO =
+        (((R = {}).ALL = "ALL"),
+        (R.AVATAR_DECORATION = "AVATAR_DECORATION"),
+        (R.PROFILE_EFFECT = "PROFILE_EFFECT"),
+        (R.NAMEPLATE = "NAMEPLATE"),
+        (R.PROFILE_FRAME = "PROFILE_FRAME"),
+        (R.BUNDLE = "BUNDLE"),
+        R),
+    eO = (((N = {}).ASC = "asc"), (N.DESC = "desc"), N),
+    eR =
         (((c = {}).PRICE = "price"),
         (c.ALPHABETICAL = "alphabetical"),
         (c.RECENCY = "recency"),
@@ -757,21 +757,21 @@ var ea =
         (u.PREMIUM_TIER_2_3_DAY = "1333912750274904064"),
         u),
     ec =
-        (((L = {}).HOME = "home"),
-        (L.CATALOG = "catalog"),
-        (L.ORBS = "orbs"),
-        (L.AVATAR_DECORATIONS = "avatar-decorations"),
-        (L.PROFILE_EFFECTS = "profile-effects"),
-        (L.NAMEPLATES = "nameplates"),
-        (L.PROFILE_FRAMES = "profile-frames"),
-        (L.BUNDLES = "bundles"),
-        (L.COLLABS = "collabs"),
-        (L.OFFER_ELIGIBLE = "offer-eligible"),
-        (L.PROMOTION = "promotion"),
-        (L.COLLECTION_INDEX = "collection-index"),
-        (L.GAME_SHOPS = "game-shops"),
-        (L.GAME_SERVERS = "game-servers"),
-        L);
+        (((d = {}).HOME = "home"),
+        (d.CATALOG = "catalog"),
+        (d.ORBS = "orbs"),
+        (d.AVATAR_DECORATIONS = "avatar-decorations"),
+        (d.PROFILE_EFFECTS = "profile-effects"),
+        (d.NAMEPLATES = "nameplates"),
+        (d.PROFILE_FRAMES = "profile-frames"),
+        (d.BUNDLES = "bundles"),
+        (d.COLLABS = "collabs"),
+        (d.OFFER_ELIGIBLE = "offer-eligible"),
+        (d.PROMOTION = "promotion"),
+        (d.COLLECTION_INDEX = "collection-index"),
+        (d.GAME_SHOPS = "game-shops"),
+        (d.GAME_SERVERS = "game-servers"),
+        d);
 (new Set(
     Object.values({
         ORB_PROFILE_BADGE: "1342211853484429445",
@@ -784,25 +784,25 @@ var ea =
     eT.PROFILE_EFFECT,
     eT.PROFILE_FRAME,
     eT.BUNDLE,
-    eO.RELEVANCE,
-    eR.DESC,
-    eO.RECENCY,
-    eR.DESC,
-    eO.PRICE,
-    eR.ASC,
-    eO.PRICE,
-    eR.DESC,
-    eO.POPULARITY,
-    eR.DESC);
-var eu = (((d = {}).ABOUT = "about"), (d.STORE = "store"), d),
-    eL =
+    eR.RELEVANCE,
+    eO.DESC,
+    eR.RECENCY,
+    eO.DESC,
+    eR.PRICE,
+    eO.ASC,
+    eR.PRICE,
+    eO.DESC,
+    eR.POPULARITY,
+    eO.DESC);
+var eu = (((L = {}).ABOUT = "about"), (L.STORE = "store"), L),
+    ed =
         (((C = {}).GENERAL = "general"),
         (C.IMAGES = "images"),
         (C.PREMIUM_DEPRECATED = "premium"),
         (C.STORE = "store"),
         (C.PRIVACY = "privacy"),
         C);
-let ed = ["@me", "@favorites", "@guilds-empty-nux", "@inbox", "@guild-upsell-list", "@waterwheels"],
+let eL = ["@me", "@favorites", "@guilds-empty-nux", "@inbox", "@guild-upsell-list", "@waterwheels"],
     eC = q(
         Object.freeze({
             INDEX: "/",
@@ -834,16 +834,16 @@ let ed = ["@me", "@favorites", "@guilds-empty-nux", "@inbox", "@guild-upsell-lis
             ME: "/channels/@me",
             MESSAGE_REQUESTS: "/message-requests",
             CHANNEL: (e, t, E) => {
-                let n = null == t ? `/channels/${e || "@me"}` : `/channels/${e || "@me"}/${t}`;
-                return null == E ? n : `${n}/${E}`;
+                let r = null == t ? `/channels/${e || "@me"}` : `/channels/${e || "@me"}/${t}`;
+                return null == E ? r : `${r}/${E}`;
             },
-            CHANNEL_THREAD_VIEW: (e, t, E, n) => {
-                let r = `/channels/${e}/${t}/threads/${E}`;
-                return null == n ? r : `${r}/${n}`;
+            CHANNEL_THREAD_VIEW: (e, t, E, r) => {
+                let n = `/channels/${e}/${t}/threads/${E}`;
+                return null == r ? n : `${n}/${r}`;
             },
             VOICE_CHAT_CHANNEL_PARTIAL: (e, t, E) => {
-                let n = `/voice/${e}/${t}`;
-                return null == E ? n : `${n}/${E}`;
+                let r = `/voice/${e}/${t}`;
+                return null == E ? r : `${r}/${E}`;
             },
             LOGIN: "/login",
             LOGIN_HANDOFF: "/login/handoff",
@@ -928,19 +928,19 @@ let ed = ["@me", "@favorites", "@guilds-empty-nux", "@inbox", "@guild-upsell-lis
                 `/billing/premium/manage?deep_link_type=${e}${null != t ? `&load_id=${t}` : ""}`,
             BILLING_MANAGE_SUBSCRIPTION_WITH_FLOW_TYPE: (e, t) =>
                 `/billing/premium/manage?flow_type=${e}${null != t ? `&load_id=${t}` : ""}`,
-            BILLING_STANDALONE_CHECKOUT_PAGE: (e, t, E, n, r, i, o) =>
-                `/billing/premium/subscribe?plan_id=${e}&gift=${t}&load_id=${E}${null != n ? `&payment_method_type=${n}` : ""}${null != r ? `&deep_link_type=${r}` : ""}${null != i ? `&use_preset_offer=${i}` : ""}${null != o ? `&flow_type=${o}` : ""}`,
-            BILLING_STANDALONE_GUILD_BOOST_CHECKOUT_PAGE: (e, t, E, n) =>
-                `/billing/guild-subscriptions/purchase?guild_id=${e}${null != t ? `&deep_link_type=${t}` : ""}${null != E ? `&load_id=${E}` : ""}${null != n ? `&flow_type=${n}` : ""}`,
+            BILLING_STANDALONE_CHECKOUT_PAGE: (e, t, E, r, n, i, o) =>
+                `/billing/premium/subscribe?plan_id=${e}&gift=${t}&load_id=${E}${null != r ? `&payment_method_type=${r}` : ""}${null != n ? `&deep_link_type=${n}` : ""}${null != i ? `&use_preset_offer=${i}` : ""}${null != o ? `&flow_type=${o}` : ""}`,
+            BILLING_STANDALONE_GUILD_BOOST_CHECKOUT_PAGE: (e, t, E, r) =>
+                `/billing/guild-subscriptions/purchase?guild_id=${e}${null != t ? `&deep_link_type=${t}` : ""}${null != E ? `&load_id=${E}` : ""}${null != r ? `&flow_type=${r}` : ""}`,
             GUILD_BOOSTING_MARKETING: (e) => `/guilds/${e}/premium-guild-subscriptions`,
             GUILD_SETTINGS: (e, t, E) => {
-                let n = `/guilds/${e}/settings${null != t ? `/${t}` : ""}`;
-                return null == E ? n : `${n}/${E}`;
+                let r = `/guilds/${e}/settings${null != t ? `/${t}` : ""}`;
+                return null == E ? r : `${r}/${E}`;
             },
             PICK_GUILD_SETTINGS: (e, t, E) => {
-                let n = `/guilds/settings${null != e ? `/${e}` : ""}`,
-                    r = null == t ? n : `${n}/${t}`;
-                return `${r}${null != E ? `?feature=${E}` : ""}`;
+                let r = `/guilds/settings${null != e ? `/${e}` : ""}`,
+                    n = null == t ? r : `${r}/${t}`;
+                return `${n}${null != E ? `?feature=${E}` : ""}`;
             },
             GUILD_EVENT_DETAILS: (e, t, E) => `/events/${e}/${t}` + (null != E ? `/${E}` : ""),
             FEATURE: (e) => `/feature/${e}`,
@@ -950,30 +950,30 @@ let ed = ["@me", "@favorites", "@guilds-empty-nux", "@inbox", "@guild-upsell-lis
             APPLICATION_DIRECTORY: "/application-directory",
             APPLICATION_DIRECTORY_PROFILE: (e) => `/application-directory/${e}`,
             APPLICATION_DIRECTORY_PROFILE_SECTION: (e, t) => `/application-directory/${e}/${t}`,
-            APPLICATION_DIRECTORY_PROFILE_STORE_SKU: (e, t) => `/application-directory/${e}/${eL.STORE}/${t}`,
+            APPLICATION_DIRECTORY_PROFILE_STORE_SKU: (e, t) => `/application-directory/${e}/${ed.STORE}/${t}`,
             APPLICATION_DIRECTORY_SEARCH: "/application-directory/search",
             FAMILY_CENTER: "/family-center",
             FAMILY_CENTER_MY_FAMILY: (e, t) => `/feature/family-center/my-family/${e}/${t}`,
             SERVER_SHOP: (e) => `/channels/${e}/shop`,
-            CHANNELS_GAME_SHOP: (e, t, E, n) => {
-                let r = `/channels/${e}/game-shop`;
-                return ((r += `/${t ?? 0}`), null != E && ((r += `/${E}`), null != n && (r += `/${n}`)), r);
+            CHANNELS_GAME_SHOP: (e, t, E, r) => {
+                let n = `/channels/${e}/game-shop`;
+                return ((n += `/${t ?? 0}`), null != E && ((n += `/${E}`), null != r && (n += `/${r}`)), n);
             },
             GAME_SHOP: (e, t, E) => {
-                let n = `/game-shop/${e}`;
-                return (null != t && ((n += `/${t}`), null != E && (n += `/${E}`)), n);
+                let r = `/game-shop/${e}`;
+                return (null != t && ((r += `/${t}`), null != E && (r += `/${E}`)), r);
             },
             GUILD_PRODUCT: (e, t) => `/channels/${e}/shop/${t}`,
             REPORT: "/report",
             REPORT_SECOND_LOOK: "/report-review",
             COLLECTIBLES_SHOP: "/shop",
-            COLLECTIBLES_SHOP_GAME_SHOP: (e, t, E, n) => {
-                let r = `/shop?tab=${ec.GAME_SHOPS}&applicationId=${e}`;
+            COLLECTIBLES_SHOP_GAME_SHOP: (e, t, E, r) => {
+                let n = `/shop?tab=${ec.GAME_SHOPS}&applicationId=${e}`;
                 return (
-                    null != t && (r += `&pageIndex=${t}`),
-                    null != E && (r += `&skuId=${E}`),
-                    null != n && (r += `&slug=${n}`),
-                    r
+                    null != t && (n += `&pageIndex=${t}`),
+                    null != E && (n += `&skuId=${E}`),
+                    null != r && (n += `&slug=${r}`),
+                    n
                 );
             },
             COLLECTIBLES_SHOP_WITH_TAB: (e) => `/shop?tab=${e}`,
@@ -1057,7 +1057,7 @@ let eD = {
     guildId() {
         let { name: e = "guildId", optional: t = !1 } =
                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-            E = ed.map(eS()).join("|");
+            E = eL.map(eS()).join("|");
         return eg(e, `${E}|\\d+`, { optional: t });
     },
     channelId() {
@@ -1113,7 +1113,7 @@ let eM = new Set([
     let e =
         ((function () {
             if (el) return;
-            ((_ = n.get("token")), (es = n.get("tokens") || {}));
+            ((_ = r.get("token")), (es = r.get("tokens") || {}));
             let { decryptedToken: e, wasEncrypted: t } = eI(_);
             ((e_ = t),
                 (o = e),
@@ -1121,16 +1121,16 @@ let eM = new Set([
                     ...Object.entries(es)
                         .map((e) => {
                             let [t, E] = e,
-                                { decryptedToken: n, wasEncrypted: r } = eI(E);
-                            return ((e_ = r || e_), [t, n]);
+                                { decryptedToken: r, wasEncrypted: n } = eI(E);
+                            return ((e_ = n || e_), [t, r]);
                         })
                         .filter((e) => {
                             let [t, E] = e;
                             return null != E;
                         }),
                 ].reduce((e, t) => {
-                    let [E, n] = t;
-                    return ((e[E] = n), e);
+                    let [E, r] = t;
+                    return ((e[E] = r), e);
                 }, {}),
                 (el = !0));
         })(),
@@ -1138,8 +1138,8 @@ let eM = new Set([
     if (null == e || __OVERLAY__) return;
     let t = window._ws.ws,
         E = window._ws.state,
-        r = E.open;
-    performance.mark("FastConnect-socket-open", { detail: { alreadyOpen: r } });
+        n = E.open;
+    performance.mark("FastConnect-socket-open", { detail: { alreadyOpen: n } });
     let s = function () {
         if (
             (performance.mark("FastConnect-identify-handler-running"),
@@ -1151,7 +1151,7 @@ let eM = new Set([
         )
             return void console.log("[FAST CONNECT] session is not required, skipping fast connect early identify");
         console.log("[FAST CONNECT] sending identify");
-        let r = (e) => JSON.stringify(e);
+        let n = (e) => JSON.stringify(e);
         if (null != window.DiscordNative) {
             let e,
                 t = window.DiscordNative;
@@ -1162,10 +1162,10 @@ let eM = new Set([
                     e = t.nativeModules.requireModule("erlpack");
                 } catch (e) {}
             }
-            null != e && (r = (t) => e.pack(t).buffer);
+            null != e && (n = (t) => e.pack(t).buffer);
         }
-        let o = n.get("installation_id_v3") ?? n.get("analytics_installation");
-        var _ = r({
+        let o = r.get("installation_id_v3") ?? r.get("analytics_installation");
+        var _ = n({
             op: ea.IDENTIFY,
             d: {
                 token: e,
@@ -1179,5 +1179,5 @@ let eM = new Set([
             (E.installationToken = "string" == typeof o && "" !== o ? o : void 0),
             (E.identify = !0));
     };
-    r ? s() : (t.onopen = s);
+    n ? s() : (t.onopen = s);
 })();

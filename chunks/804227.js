@@ -1575,38 +1575,38 @@ function ta(e) {
 var ti = r(921242);
 let to = i()(b.A.fetchMessages, 500);
 function tc(e) {
-    let { searchContext: t, className: r } = e,
-        l = (0, S.bS)(t),
-        a = (0, o.bG)([u.Ay], () => u.Ay.keyboardModeEnabled);
+    let { searchContext: t, className: r, placeholder: l } = e,
+        a = (0, S.bS)(t),
+        i = (0, o.bG)([u.Ay], () => u.Ay.keyboardModeEnabled);
     (s.useEffect(() => {
         x.A.initializeAutocomplete(t);
     }, [t]),
         s.useEffect(
             () => (
-                d.A.setSelectedSearchContext(l),
+                d.A.setSelectedSearchContext(a),
                 () => {
                     d.A.setSelectedSearchContext(null);
                 }
             ),
-            [l],
+            [a],
         ));
-    let { isSearching: i, hasResults: b } = (0, o.cf)([p.A], () => {
-            let e = p.A.getTotalCount(l);
-            return { hasResults: null != e && e > 0, isSearching: p.A.getIsFetching(l) };
+    let { isSearching: b, hasResults: I } = (0, o.cf)([p.A], () => {
+            let e = p.A.getTotalCount(a);
+            return { hasResults: null != e && e > 0, isSearching: p.A.getIsFetching(a) };
         }),
-        I = (0, o.bG)([h.Ay, m.Ay, f.A], () => {
+        T = (0, o.bG)([h.Ay, m.Ay, f.A], () => {
             let e = m.Ay.getCurrentlySelectedChannelId(),
                 t = f.A.getChannel(e);
             return h.Ay.getSection(e, t?.isDM()) === ep.YvQ.SEARCH;
         });
     s.useEffect(() => {
-        A.A.setSidebarOpen(t, I);
-    }, [t, I]);
-    let T = (0, c.Ry)(ti.b);
-    s.useEffect(() => {
-        A.A.setFiltersModalOpen(t, T);
+        A.A.setSidebarOpen(t, T);
     }, [t, T]);
-    let j = s.useCallback(
+    let j = (0, c.Ry)(ti.b);
+    s.useEffect(() => {
+        A.A.setFiltersModalOpen(t, j);
+    }, [t, j]);
+    let C = s.useCallback(
             (e) => {
                 let { queryString: r, query: l, searchEverywhere: n, searchQuerySource: s } = e;
                 (A.A.refreshQueryId(t),
@@ -1622,7 +1622,7 @@ function tc(e) {
             },
             [t],
         ),
-        C = (0, o.bG)([g.A, f.A], () => {
+        L = (0, o.bG)([g.A, f.A], () => {
             let e = (0, y._)(t) ? t.guildId : null;
             if (null != e) {
                 let t = g.A.getGuild(e);
@@ -1635,23 +1635,25 @@ function tc(e) {
             }
             return null;
         }),
-        L = s.useMemo(
+        v = s.useMemo(
             () =>
-                t.type === ep.I4_.DMS
-                    ? eS.intl.string(eS.t.m7OrlR)
-                    : null != C
-                      ? eS.intl.formatToPlainString(eS.t.LDZtFO, { name: C })
-                      : eS.intl.string(eS.t["5h0QOP"]),
-            [t.type, C],
+                null != l
+                    ? l
+                    : t.type === ep.I4_.DMS
+                      ? eS.intl.string(eS.t.m7OrlR)
+                      : null != L
+                        ? eS.intl.formatToPlainString(eS.t.LDZtFO, { name: L })
+                        : eS.intl.string(eS.t["5h0QOP"]),
+            [t.type, L, l],
         );
     return (0, n.jsx)(ta, {
         className: r,
         searchContext: t,
-        isSearching: i,
-        hasResults: b,
-        keyboardModeEnabled: a,
-        onSearch: j,
-        placeholder: L,
+        isSearching: b,
+        hasResults: I,
+        keyboardModeEnabled: i,
+        onSearch: C,
+        placeholder: v,
     });
 }
 function tu(e) {

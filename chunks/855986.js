@@ -3,14 +3,14 @@ n.d(t, {
     ru: () => a.r,
     AF: () => f,
     mk: () => I,
-    V5: () => B,
+    V5: () => H,
     il: () => y,
-    UT: () => $,
-    Ay: () => z,
-    My: () => F.My,
-    bG: () => F.bG,
-    yK: () => F.yK,
-    cf: () => F.cf,
+    UT: () => X,
+    Ay: () => q,
+    My: () => V.My,
+    bG: () => V.bG,
+    yK: () => V.yK,
+    cf: () => V.cf,
 });
 var r,
     a = n(968441);
@@ -402,8 +402,10 @@ class y {
     }
 }
 let L = { _state: void 0, _version: void 0 },
-    b = null;
-class D extends y {
+    b = null,
+    D = new d.Vy("PersistedStore"),
+    v = !1;
+class P extends y {
     static allPersistKeys = new Set();
     static userAgnosticPersistKeys = new Set();
     static _writePromises = new Map();
@@ -421,26 +423,26 @@ class D extends y {
     static clearAll(e) {
         return (
             (b = e),
-            null == D._clearAllPromise &&
-                (D._clearAllPromise = new Promise((t) => {
+            null == P._clearAllPromise &&
+                (P._clearAllPromise = new Promise((t) => {
                     requestIdleCallback(
                         () => {
-                            (D.clearPersistQueue(e),
-                                D.allPersistKeys.forEach((t) => {
-                                    D.shouldClear(e, t) && S.w.remove(t);
+                            (P.clearPersistQueue(e),
+                                P.allPersistKeys.forEach((t) => {
+                                    P.shouldClear(e, t) && S.w.remove(t);
                                 }),
                                 y.getAll().forEach((t) => {
-                                    t instanceof D &&
-                                        D.shouldClear(e, t.getClass().persistKey) &&
+                                    t instanceof P &&
+                                        P.shouldClear(e, t.getClass().persistKey) &&
                                         ((t._isInitialized = !1), t.initializeIfNeeded());
                                 }),
-                                (D._clearAllPromise = null),
+                                (P._clearAllPromise = null),
                                 t());
                         },
                         { timeout: 500 },
                     );
                 })),
-            D._clearAllPromise
+            P._clearAllPromise
         );
     }
     static shouldClear(e, t) {
@@ -449,25 +451,25 @@ class D extends y {
             case "all":
                 return !0;
             case "user-data-only":
-                return !D.userAgnosticPersistKeys.has(t);
+                return !P.userAgnosticPersistKeys.has(t);
             default:
                 return (e.type, !1);
         }
     }
     static clearPersistQueue(e) {
-        (D._writeResolvers.forEach((t, n) => {
+        (P._writeResolvers.forEach((t, n) => {
             let [i, r] = t;
-            D.shouldClear(e, n) &&
-                (D._writePromises.delete(n), D._writeResolvers.delete(n), cancelIdleCallback(r), i(!1));
+            P.shouldClear(e, n) &&
+                (P._writePromises.delete(n), P._writeResolvers.delete(n), cancelIdleCallback(r), i(!1));
         }),
-            D._writePromises.clear(),
-            D._writeResolvers.clear());
+            P._writePromises.clear(),
+            P._writeResolvers.clear());
     }
     static getAllStates() {
-        return Promise.all(Array.from(D._writePromises.values())).then(() => {
+        return Promise.all(Array.from(P._writePromises.values())).then(() => {
             let e = {};
             return (
-                D.allPersistKeys.forEach((t) => {
+                P.allPersistKeys.forEach((t) => {
                     e[t] = (S.w.get(t) ?? L)._state;
                 }),
                 e
@@ -476,7 +478,7 @@ class D extends y {
     }
     static initializeAll(e) {
         y.getAll().forEach((t) => {
-            if (t instanceof D) {
+            if (t instanceof P) {
                 let n = t.getClass().persistKey;
                 e.hasOwnProperty(n) && t.initializeFromState(e[n]);
             }
@@ -486,14 +488,14 @@ class D extends y {
         (this.initialize(e) && this.asyncPersist(),
             this._isInitialized
                 ? this.emitChange()
-                : (D.allPersistKeys.add(this.getClass().persistKey), (this._isInitialized = !0)));
+                : (P.allPersistKeys.add(this.getClass().persistKey), (this._isInitialized = !0)));
     }
     static destroy() {
         ((b = null),
             y.destroy(),
-            D.clearPersistQueue({ type: "all" }),
-            D.allPersistKeys.clear(),
-            D.userAgnosticPersistKeys.clear());
+            P.clearPersistQueue({ type: "all" }),
+            P.allPersistKeys.clear(),
+            P.userAgnosticPersistKeys.clear());
     }
     constructor(e, t, n) {
         if ((super(e, t, n), "string" != typeof this.getClass().persistKey))
@@ -513,8 +515,8 @@ class D extends y {
     initializeIfNeeded() {
         if (!this._isInitialized) {
             let e = Date.now();
-            D.allPersistKeys.add(this.getClass().persistKey);
-            let { state: t, requiresPersist: n } = D.migrateAndReadStoreState(
+            P.allPersistKeys.add(this.getClass().persistKey);
+            let { state: t, requiresPersist: n } = P.migrateAndReadStoreState(
                 this.getClass().persistKey,
                 this.getClass().migrations,
             );
@@ -524,8 +526,8 @@ class D extends y {
         }
     }
     static migrateAndReadStoreState(e, t) {
-        if (null != b && D.shouldClear(b, e)) return (S.w.remove(e), { state: void 0, requiresPersist: !1 });
-        let { _state: n, _version: i, ...r } = (null != D._clearAllPromise ? null : S.w.get(e)) ?? L,
+        if (null != b && P.shouldClear(b, e)) return (S.w.remove(e), { state: void 0, requiresPersist: !1 });
+        let { _state: n, _version: i, ...r } = (null != P._clearAllPromise ? null : S.w.get(e)) ?? L,
             a = null == t ? 0 : t.length;
         if (0 !== a && i !== a && null != t) {
             let e = i ?? 0,
@@ -537,20 +539,32 @@ class D extends y {
     }
     callback = (e) => {
         let { persistKey: t } = this.getClass();
-        (this.persist(), D._writePromises.delete(t), D._writeResolvers.delete(t), e());
+        try {
+            this.persist();
+        } catch (n) {
+            if (
+                (P._writePromises.delete(t),
+                P._writeResolvers.delete(t),
+                e(!1),
+                "object" == typeof n && null != n && "QuotaExceededError" === n.name)
+            )
+                return void (!v && ((v = !0), D.warn("Storage is full, so stores are not being saved.")));
+            throw n;
+        }
+        (P._writePromises.delete(t), P._writeResolvers.delete(t), e());
     };
     throttledCallback = T()((e) => this.callback(e), this.getClass().throttleDelay, { leading: !1 });
     asyncPersist() {
         let { persistKey: e, disableWrite: t, throttleDelay: n } = this.getClass();
-        if (D.disableWrites || t) return Promise.resolve(!1);
-        let i = D._writePromises.get(e);
+        if (P.disableWrites || t) return Promise.resolve(!1);
+        let i = P._writePromises.get(e);
         return (
             null != i ||
                 ((i = new Promise((t) => {
                     let i = n > 0 ? () => this.throttledCallback(t) : () => this.callback(t);
-                    D._writeResolvers.set(e, [t, requestIdleCallback(i, { timeout: 500 })]);
+                    P._writeResolvers.set(e, [t, requestIdleCallback(i, { timeout: 500 })]);
                 })),
-                D._writePromises.set(e, i)),
+                P._writePromises.set(e, i)),
             i
         );
     }
@@ -565,30 +579,30 @@ class D extends y {
         S.w.remove(e);
     }
 }
-class v extends D {
+class M extends P {
     initializeFromState(e) {
-        return (D.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeFromState(e));
+        return (P.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeFromState(e));
     }
     initializeIfNeeded() {
-        return (D.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeIfNeeded());
+        return (P.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeIfNeeded());
     }
     getState() {
         return this.getUserAgnosticState();
     }
 }
-var P = n(477900),
-    M = n(582128),
-    U = n(52133);
-function w(e) {
+var U = n(477900),
+    w = n(582128),
+    G = n(52133);
+function x(e) {
     return e.displayName ?? e.name ?? "<Unknown>";
 }
-function G(e) {
+function k(e) {
     let t = null,
         n = null;
     function i(e) {
-        return null != t && null != n && (0, U.A)(t, e)
+        return null != t && null != n && (0, G.A)(t, e)
             ? n
-            : null != t && null != n && (0, U.A)(t, e)
+            : null != t && null != n && (0, G.A)(t, e)
               ? ((t = e), n)
               : null;
     }
@@ -604,11 +618,11 @@ function G(e) {
         r
     );
 }
-var x = n(196765),
-    k = n(158390),
-    F = n(164636);
-let B = Symbol("NO_DATA");
-class V extends Error {
+var F = n(196765),
+    B = n(158390),
+    V = n(164636);
+let H = Symbol("NO_DATA");
+class j extends Error {
     name = "HTTPResponseError";
     status = 0;
     retryAfter;
@@ -619,43 +633,43 @@ class V extends Error {
         this.retryAfter = e;
     }
 }
-function H(e) {
+function W(e) {
     if ("number" == typeof e && Number.isFinite(e) && !(e <= 0)) return e;
 }
-function j(e, t) {
-    return Array.isArray(e) && Array.isArray(t) ? (0, U.v)(e, t) : Object.is(e, t);
+function Y(e, t) {
+    return Array.isArray(e) && Array.isArray(t) ? (0, G.v)(e, t) : Object.is(e, t);
 }
-function W(e) {
-    return e instanceof V && (e.status >= 500 || 429 === e.status);
+function K(e) {
+    return e instanceof j && (e.status >= 500 || 429 === e.status);
 }
-function Y() {
-    return new k.A();
+function $() {
+    return new B.A();
 }
-let K = (0, x.v)(() => ({
+let z = (0, F.v)(() => ({
     isLoading: !1,
     error: null,
-    backoff: new k.A(),
+    backoff: new B.A(),
     lastSuccessAt: null,
     failureLockedUntil: null,
 }));
-function $(e, t) {
+function X(e, t) {
     let {
             getQueryId: n,
             get: i,
             load: r,
             getIsLoading: a,
             getError: s,
-            retryConfig: { maxRetries: l = 5, backoff: o = Y, retryableErrors: d = W } = {},
+            retryConfig: { maxRetries: l = 5, backoff: o = $, retryableErrors: d = K } = {},
             staleAfter: c,
             failureStaleAfter: u,
         } = t,
         _ = new Map();
     function E(e) {
-        if (null == e) return K;
+        if (null == e) return z;
         let t = _.get(e);
         return (
             null == t &&
-                ((t = (0, x.v)(() => ({
+                ((t = (0, F.v)(() => ({
                     isLoading: !1,
                     error: null,
                     backoff: o(),
@@ -674,7 +688,7 @@ function $(e, t) {
             if (!s) {
                 let e = i(...n);
                 if (
-                    e === B ||
+                    e === H ||
                     (null != e &&
                         !(function (e, t) {
                             if (null == t) return !1;
@@ -695,12 +709,12 @@ function $(e, t) {
                 let e = (function (e) {
                     if (e instanceof Error) return e;
                     if ("object" == typeof e && null != e && "status" in e && "number" == typeof e.status) {
-                        let t = H(e.retryAfter);
+                        let t = W(e.retryAfter);
                         if ("body" in e && null != e.body && "object" == typeof e.body && "message" in e.body) {
-                            let n = new V(String(e.body.message));
+                            let n = new j(String(e.body.message));
                             return (n.setStatus(e.status), n.setRetryAfter(t), n);
                         }
-                        let n = new V(
+                        let n = new j(
                             Object.entries(e)
                                 .map((e) => {
                                     let [t, n] = e;
@@ -714,7 +728,7 @@ function $(e, t) {
                 })(i);
                 if ((o.setState({ error: e, isLoading: !1 }), d(e) && l > _.fails)) {
                     let i;
-                    (await _.failAsync(null == (i = H(e.retryAfter)) ? 0 : 1e3 * i),
+                    (await _.failAsync(null == (i = W(e.retryAfter)) ? 0 : 1e3 * i),
                         await A({ queryId: t, args: n, useStoreState: o, refetch: s }));
                 } else null != u && o.setState({ failureLockedUntil: Date.now() + 1e3 * u });
             }
@@ -723,26 +737,26 @@ function $(e, t) {
     function f() {
         for (var t = arguments.length, r = Array(t), l = 0; l < t; l++) r[l] = arguments[l];
         let o = (function (e) {
-                let [t, n] = (0, M.useState)(e);
-                return (e === t || (0, U.v)(e, t) || n(e), t);
+                let [t, n] = (0, w.useState)(e);
+                return (e === t || (0, G.v)(e, t) || n(e), t);
             })(r),
             d = Array.isArray(e) ? e : [e],
             c = n(...o),
             u = E(c),
-            _ = (0, F.bG)(d, () => a?.(...o), [o]),
+            _ = (0, V.bG)(d, () => a?.(...o), [o]),
             f = u((e) => null == a && e.isLoading),
-            h = (0, F.bG)(d, () => s?.(...o), [o]),
+            h = (0, V.bG)(d, () => s?.(...o), [o]),
             I = u((e) => (null == s ? e.error : null)),
-            p = (0, F.bG)(d, () => i(...o), [o], j);
+            p = (0, V.bG)(d, () => i(...o), [o], Y);
         return (
-            (0, M.useEffect)(() => {
+            (0, w.useEffect)(() => {
                 A({ queryId: c, args: o, useStoreState: u });
             }, [c, o, u]),
             {
-                data: p === B ? null : p,
+                data: p === H ? null : p,
                 error: h ?? I,
                 isLoading: _ ?? f,
-                refetch: (0, M.useCallback)(() => {
+                refetch: (0, w.useCallback)(() => {
                     A({ queryId: c, args: o, useStoreState: u, refetch: !0 });
                 }, [c, o, u]),
             }
@@ -783,25 +797,25 @@ function $(e, t) {
         f
     );
 }
-let z = {
+let q = {
     Emitter: c.A,
     Store: y,
-    PersistedStore: D,
-    DeviceSettingsStore: class extends v {},
-    OfflineCacheStore: class extends v {},
+    PersistedStore: P,
+    DeviceSettingsStore: class extends M {},
+    OfflineCacheStore: class extends M {},
     connectStores: function (e, t, n) {
         return null != n && n.forwardRef
             ? (function (e, t) {
                   return (n) => {
-                      let i = `FluxContainer(${w(n)})`;
-                      class r extends M.Component {
+                      let i = `FluxContainer(${x(n)})`;
+                      class r extends w.Component {
                           static displayName = i;
-                          memoizedGetStateFromStores = G(t);
+                          memoizedGetStateFromStores = k(t);
                           listener = new a.r(e, () => {
                               let e = this.memoizedGetStateFromStores.getCachedResult(this.props.childProps);
                               (null != e &&
                                   (this.memoizedGetStateFromStores.clear(),
-                                  (0, U.A)(this.memoizedGetStateFromStores(this.props.childProps), e))) ||
+                                  (0, G.A)(this.memoizedGetStateFromStores(this.props.childProps), e))) ||
                                   this.forceUpdate();
                           });
                           componentDidMount() {
@@ -813,27 +827,27 @@ let z = {
                           render() {
                               let { forwardedConnectStoresRef: e, childProps: t } = this.props,
                                   i = this.memoizedGetStateFromStores(t);
-                              return (0, P.jsx)(n, { ref: e, ...t, ...i });
+                              return (0, U.jsx)(n, { ref: e, ...t, ...i });
                           }
                       }
                       function s(e) {
                           let { ref: t, ...n } = e;
-                          return (0, P.jsx)(r, { childProps: n, forwardedConnectStoresRef: t });
+                          return (0, U.jsx)(r, { childProps: n, forwardedConnectStoresRef: t });
                       }
                       return ((s.displayName = `ForwardRef(${i})`), s);
                   };
               })(e, t)
             : (function (e, t) {
                   return (n) => {
-                      let i = `FluxContainer(${w(n)})`;
-                      class r extends M.Component {
+                      let i = `FluxContainer(${x(n)})`;
+                      class r extends w.Component {
                           static displayName = i;
-                          memoizedGetStateFromStores = G(t);
+                          memoizedGetStateFromStores = k(t);
                           listener = new a.r(e, () => {
                               let e = this.memoizedGetStateFromStores.getCachedResult(this.props);
                               (null != e &&
                                   (this.memoizedGetStateFromStores.clear(),
-                                  (0, U.A)(this.memoizedGetStateFromStores(this.props), e))) ||
+                                  (0, G.A)(this.memoizedGetStateFromStores(this.props), e))) ||
                                   this.forceUpdate();
                           });
                           componentDidMount() {
@@ -844,7 +858,7 @@ let z = {
                           }
                           render() {
                               let e = this.memoizedGetStateFromStores(this.props);
-                              return (0, P.jsx)(n, { ...this.props, ...e });
+                              return (0, U.jsx)(n, { ...this.props, ...e });
                           }
                       }
                       return r;

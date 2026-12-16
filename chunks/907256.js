@@ -12,6 +12,8 @@ let d = {
         getGuildRecord: () => a._z,
         getDisplayName: () => o.intl.string(o.t.wMWyci),
     },
+    availability: { isAvailable: () => !0, stores: [] },
+    navigation: { getEntryRoute: () => void 0, remembersSelection: !0 },
     channels: {
         stores: [i.A],
         containsChannel: (e) => i.A.isChannelOrParentFavorited(e),
@@ -43,6 +45,8 @@ let d = {
             let t = e.getGuildId();
             return null == t ? null : { type: s.I4_.GUILD_CHANNEL, guildId: t, channelId: e.id };
         },
+        getChannelRouteGuildId: () => void 0,
     },
+    subscriptions: null,
 };
 n.d(t, {}, { V: d });

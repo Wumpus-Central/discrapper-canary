@@ -40,24 +40,24 @@ n(645959);
 var T = n(652215);
 let S = l.VV.CONJURE;
 function N(e) {
+    let t = (0, f.Qp)(e)?.navigation.getEntryRoute();
+    if (null != t) return t;
     if (e === T.GAA) return [null, null];
-    let t = g.Ay.getChannelId(e),
-        n = p.A.getDefaultChannel(e)?.id ?? void 0;
-    if ((t === l.VV.GUILD_ONBOARDING && !_.Ay.shouldShowOnboarding(e)) || (t === l.VV.GUILD_HOME && !(0, E.K)(e)))
-        return [n, null];
-    if (t === l.VV.GUILD_SPACE)
-        return (0, A.tT)(m.A.getGuild(e), "getChannelIdForGuildTransition") ? [t, null] : [n, null];
-    if (t === l.VV.GAME_SHOP && (0, h.Ye)(e)) return [t, null];
-    if (t === l.VV.CONJURE || t === l.VV.CONJURE_PROJECT) {
-        var i;
-        let r;
-        if (((i = e), !(null != (r = m.A.getGuild(i)) && (0, u.N)(r, "getChannelIdForGuildTransition"))))
-            return [n, null];
-        let a = t === l.VV.CONJURE_PROJECT ? c.getReturnProjectId(e) : null;
+    let n = g.Ay.getChannelId(e),
+        i = p.A.getDefaultChannel(e)?.id ?? void 0;
+    if ((n === l.VV.GUILD_ONBOARDING && !_.Ay.shouldShowOnboarding(e)) || (n === l.VV.GUILD_HOME && !(0, E.K)(e)))
+        return [i, null];
+    if (n === l.VV.GUILD_SPACE)
+        return (0, A.tT)(m.A.getGuild(e), "getChannelIdForGuildTransition") ? [n, null] : [i, null];
+    if (n === l.VV.GAME_SHOP && (0, h.Ye)(e)) return [n, null];
+    if (n === l.VV.CONJURE || n === l.VV.CONJURE_PROJECT) {
+        var r;
+        let t;
+        if (((r = e), !(null != (t = m.A.getGuild(r)) && (0, u.N)(t, "getChannelIdForGuildTransition"))))
+            return [i, null];
+        let a = n === l.VV.CONJURE_PROJECT ? c.getReturnProjectId(e) : null;
         return null != a ? [l.VV.CONJURE_PROJECT, a] : [S, null];
     }
-    let r = I.A.getChannel(t);
-    if (null == r) return [n, null];
-    let a = (0, f.Qp)(e);
-    return null == a || a.channels.containsChannel(r) ? [t, null] : [n, null];
+    let a = I.A.getChannel(n);
+    return null == a || ((0, f.s8)(e) && (0, f.Qp)(e)?.channels.containsChannel(a) !== !0) ? [i, null] : [n, null];
 }

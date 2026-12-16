@@ -3812,100 +3812,114 @@ var rW = t(494208),
     rz = t(56562),
     rX = t(438653);
 function rq(e) {
-    let { channel: n } = e,
-        [t, i] = s.useState(!1),
-        r = s.useRef(null);
-    function a() {
-        i((e) => !e);
+    let { channel: n, additionalItems: t, copyLinkItem: i } = e,
+        [r, a] = s.useState(!1),
+        o = s.useRef(null);
+    function d() {
+        a((e) => !e);
     }
-    let o = z.intl.string(z.t["UKOtz+"]);
+    let c = z.intl.string(z.t["UKOtz+"]);
     return (0, l.jsx)(ts.Y, {
-        targetElementRef: r,
-        shouldShow: t,
+        targetElementRef: o,
+        shouldShow: r,
         animation: ts.Y.Animation.NONE,
         position: "bottom",
         align: "right",
         autoInvert: !1,
-        onRequestClose: () => i(!1),
+        onRequestClose: () => a(!1),
         renderPopout: function (e) {
-            return (0, l.jsx)(r$, { ...e, channel: n });
+            return (0, l.jsx)(r$, { ...e, channel: n, additionalItems: t, copyLinkItem: i });
         },
         children: (e, n) => {
             let { isShown: t } = n;
             return (0, l.jsx)(nQ.Ay.Icon, {
                 ...e,
-                ref: r,
-                onClick: a,
-                tooltip: t ? null : o,
+                ref: o,
+                onClick: d,
+                tooltip: t ? null : c,
                 icon: to.MoreHorizontalIcon,
-                "aria-label": o,
+                "aria-label": c,
                 selected: t,
             });
         },
     });
 }
 function r$(e) {
-    let { channel: n, closePopout: t, onSelect: i } = e,
-        s = (0, iv.A)(n),
-        r = (0, iM.A)(n),
-        a = (0, ik.A)(n.id),
-        o = (0, iw.A)(n),
-        d = (0, iH.A)({ id: n.id, label: z.intl.string(z.t.DQ797g) }),
-        c = (0, iS.A)(n),
-        h = (0, iR.A)(n),
-        m = (0, iL.A)(n, "Toolbar Overflow"),
-        p = (0, iO.A)(n, "Toolbar Overflow"),
-        g = (0, iP.A)(n),
-        f = (0, rY.A)(n),
-        x = (0, iF.A)(n),
-        I = (0, iD.A)(n),
-        E = n.isThread()
-            ? (0, l.jsx)(n4.Dr, {
-                  id: "jump-to-top",
-                  label: z.intl.string(z.t.nFP4oa),
-                  action: function () {
-                      nd.A.jumpToMessage({ channelId: n.id, messageId: "0", jumpType: rz.vx.INSTANT });
-                  },
-              })
-            : null,
-        C = (0, rX.z)(n),
-        j = (0, rX.C)(n),
-        y = tp.SY.useSetting(),
-        b = (0, A.bG)([l7.A], () => !u().isEmpty(l7.A.getVoiceStatesForChannel(n.id))),
-        _ = (0, A.bG)([ek.A], () => null != n.parent_id && ek.A.getChannel(n.parent_id)?.type === eo.rbe.GUILD_APP, [
-            n.parent_id,
-        ]);
+    let { channel: n, closePopout: t, onSelect: i, additionalItems: s, copyLinkItem: r } = e,
+        a = (function (e) {
+            let {
+                    copyLinkItem: n,
+                    includeCopyLink: t = !0,
+                    includeLeave: i = !0,
+                } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                s = (0, iv.A)(e),
+                r = (0, iM.A)(e),
+                a = (0, ik.A)(e.id),
+                o = (0, iw.A)(e),
+                d = (0, iH.A)({ id: e.id, label: z.intl.string(z.t.DQ797g) }),
+                c = (0, iS.A)(e),
+                h = (0, iR.A)(e),
+                m = (0, iL.A)(e, "Toolbar Overflow"),
+                p = (0, iO.A)(e, "Toolbar Overflow"),
+                g = (0, iP.A)(e),
+                f = (0, rY.A)(e),
+                x = (0, iF.A)(e),
+                I = (0, iD.A)(e),
+                E = e.isThread()
+                    ? (0, l.jsx)(n4.Dr, {
+                          id: "jump-to-top",
+                          label: z.intl.string(z.t.nFP4oa),
+                          action: function () {
+                              nd.A.jumpToMessage({ channelId: e.id, messageId: "0", jumpType: rz.vx.INSTANT });
+                          },
+                      })
+                    : null,
+                C = (0, rX.z)(e),
+                j = (0, rX.C)(e),
+                y = tp.SY.useSetting(),
+                b = (0, A.bG)([l7.A], () => !u().isEmpty(l7.A.getVoiceStatesForChannel(e.id))),
+                _ = (0, A.bG)(
+                    [ek.A],
+                    () => null != e.parent_id && ek.A.getChannel(e.parent_id)?.type === eo.rbe.GUILD_APP,
+                    [e.parent_id],
+                );
+            return [
+                (0, l.jsxs)(n4.rX, { children: [m, f] }, "thread-join"),
+                (0, l.jsxs)(
+                    n4.rX,
+                    {
+                        children: [
+                            E,
+                            o,
+                            g,
+                            a,
+                            !y || b || _
+                                ? null
+                                : (0, l.jsx)(n4.Dr, {
+                                      id: "open",
+                                      label: z.intl.string(z.t.bX7EaG),
+                                      action: function () {
+                                          (0, i6.JA)(e);
+                                      },
+                                  }),
+                            I,
+                        ],
+                    },
+                    "thread-navigation",
+                ),
+                (0, l.jsx)(n4.rX, { children: C }, "thread-favorites"),
+                (0, l.jsxs)(n4.rX, { children: [x, s, r, h] }, "thread-management"),
+                (0, l.jsxs)(n4.rX, { children: [i && p, j] }, "thread-leave"),
+                (0, l.jsxs)(n4.rX, { children: [t && (n ?? c), d] }, "thread-links"),
+            ];
+        })(n, { copyLinkItem: r });
     return (0, l.jsxs)(tr.W, {
         "data-menu-migrated": !0,
         navId: "thread-context",
         onClose: t,
         "aria-label": z.intl.string(z.t["1NBjqb"]),
         onSelect: i,
-        children: [
-            (0, l.jsxs)(n4.rX, { children: [m, f] }),
-            (0, l.jsxs)(n4.rX, {
-                children: [
-                    E,
-                    o,
-                    g,
-                    a,
-                    !y || b || _
-                        ? null
-                        : (0, l.jsx)(n4.Dr, {
-                              id: "open",
-                              label: z.intl.string(z.t.bX7EaG),
-                              action: function () {
-                                  (0, i6.JA)(n);
-                              },
-                          }),
-                    I,
-                ],
-            }),
-            (0, l.jsx)(n4.rX, { children: C }),
-            (0, l.jsxs)(n4.rX, { children: [x, s, r, h] }),
-            (0, l.jsxs)(n4.rX, { children: [p, j] }),
-            (0, l.jsxs)(n4.rX, { children: [c, d] }),
-        ],
+        children: [s ?? null, a],
     });
 }
 var rK = t(332456),

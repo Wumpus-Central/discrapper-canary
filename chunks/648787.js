@@ -20,7 +20,11 @@ function s() {
 function l(e) {
     if (null != e) return s().byId.get(e);
 }
-function o() {
+function o(e) {
+    let t = l(e);
+    if (null != t && t.availability.isAvailable()) return t;
+}
+function d() {
     return s().list;
 }
 n.d(
@@ -28,18 +32,22 @@ n.d(
     {},
     {
         IY: function () {
-            return Array.from(new Set(o().flatMap((e) => e.channels.stores)));
+            return Array.from(new Set(d().flatMap((e) => [...e.channels.stores, ...e.availability.stores])));
         },
         NV: function (e) {
             ((r = e), (a = null));
         },
-        Qp: l,
-        VK: o,
+        Qp: o,
+        VK: d,
+        Xl: function () {
+            return Array.from(new Set(d().flatMap((e) => e.availability.stores)));
+        },
         Zj: function (e) {
-            if (null != e) return l(e.id)?.identity.getDisplayName() ?? e.name;
+            if (null != e) return o(e.id)?.identity.getDisplayName() ?? e.name;
         },
         s8: function (e) {
             return null != l(e);
         },
+        yU: l,
     },
 );

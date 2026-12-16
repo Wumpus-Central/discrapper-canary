@@ -7,7 +7,7 @@ n.d(
     {
         u: function (e, t) {
             let [n, s] = (0, i.q)(e);
-            (0, r.pX)(a.BVt.CHANNEL(e, n, s), t);
+            (0, r.pX)(a.BVt.CHANNEL(e, n, s), { ...t, state: { ...t?.state, channelNavigationIntent: "enter-guild" } });
         },
     },
 );

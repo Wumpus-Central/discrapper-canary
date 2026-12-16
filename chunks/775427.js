@@ -19,10 +19,9 @@ t.d(
                 () => {
                     let e = d.A.getGuild(n),
                         u = r.A.getChannel(t),
-                        s = c.A.getGuildId(),
-                        i = (0, a.Qp)(s);
-                    return null != i
-                        ? i.channels.getSearchContext(u)
+                        s = c.A.getGuildId();
+                    return (0, a.s8)(s)
+                        ? ((0, a.Qp)(s)?.channels.getSearchContext(u) ?? null)
                         : null != n && null != e
                           ? { type: g.I4_.GUILD, guildId: n }
                           : null != t && null != u && u.isPrivate()

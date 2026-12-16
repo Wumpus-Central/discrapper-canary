@@ -25,13 +25,14 @@ function E(e, t, n) {
 class A extends s.yW {
     static displayName = "GuildStore";
     database = this.addKVDatabase("guilds", _);
+    initialize() {
+        this.syncWith((0, l.Xl)(), () => !0);
+    }
     stateWrapper() {
         return this.database;
     }
     getGuild = (e) => {
-        if (null == e) return;
-        let t = (0, l.Qp)(e);
-        return null != t ? t.identity.getGuildRecord() : this.database.get(e);
+        if (null != e) return (0, l.s8)(e) ? (0, l.Qp)(e)?.identity.getGuildRecord() : this.database.get(e);
     };
     getGuilds = this.database.memoized((e) => ({ ...e }));
     getGuildsArray = this.database.memoized((e) => Object.values(e));

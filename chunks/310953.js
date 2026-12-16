@@ -25,18 +25,20 @@ n.d(
     {},
     {
         A: function (e) {
-            let t,
-                { withVoiceChannels: n = !1, withCurrentVoiceChannel: i = !1 } =
+            let { withVoiceChannels: t = !1, withCurrentVoiceChannel: n = !1 } =
                     arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                r = arguments.length > 2 ? arguments[2] : void 0;
-            return u(
-                null != (t = (0, s.Qp)(e))
-                    ? t.channels.getChannelList()
-                    : a.A.getGuildWithoutChangingGuildActionRows(e).guildChannels,
-                { currentVoiceChannelId: c.Ay.getVoiceChannelId(), selectedChannelId: c.Ay.getChannelId() },
-                { withVoiceChannels: n, withCurrentVoiceChannel: i },
-                r,
-            );
+                i = arguments.length > 2 ? arguments[2] : void 0,
+                r = (0, s.s8)(e)
+                    ? (0, s.Qp)(e)?.channels.getChannelList()
+                    : a.A.getGuildWithoutChangingGuildActionRows(e).guildChannels;
+            return null == r
+                ? []
+                : u(
+                      r,
+                      { currentVoiceChannelId: c.Ay.getVoiceChannelId(), selectedChannelId: c.Ay.getChannelId() },
+                      { withVoiceChannels: t, withCurrentVoiceChannel: n },
+                      i,
+                  );
         },
         W: function (e, t, n) {
             let { withVoiceChannels: a = !1, withCurrentVoiceChannel: s = !1 } =

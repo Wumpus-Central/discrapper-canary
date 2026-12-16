@@ -2215,23 +2215,23 @@ class io extends a.PureComponent {
             n.update({ value: Math.min(1, Math.max(0, 1 - e / 20)), immediate: !0 }).start());
     }
     render() {
-        let { onDragStart: e, ...t } = this.props,
-            { guild: n } = t,
-            { controller: i, renderBanner: s, bannerVisible: a, communityInfoVisible: o } = this.state,
-            r = (0, n_.r)(n?.id)?.channelList.Component ?? nx.B;
+        let { onDragStart: e, pseudoGuildSidebarView: t, ...n } = this.props,
+            { guild: i } = n,
+            { controller: s, renderBanner: a, bannerVisible: o, communityInfoVisible: r } = this.state,
+            d = t?.channelList.Component ?? nx.Bn;
         return (0, l.jsxs)(il, {
             header:
-                null != n
+                null != i
                     ? (0, l.jsx)(nv.Ay, {
-                          guild: n,
-                          controller: i,
-                          renderBanner: s,
-                          bannerVisible: a,
+                          guild: i,
+                          controller: s,
+                          renderBanner: a,
+                          bannerVisible: o,
                           className: ia.F,
                           headerClassName: ia.D8,
                           onMouseDown: e,
                           disableBannerAnimation: !1,
-                          communityInfoVisible: o,
+                          communityInfoVisible: r,
                           children: (0, l.jsx)(nm.Y, {
                               targetElementRef: this.settingsIconRef,
                               position: "right",
@@ -2250,16 +2250,16 @@ class io extends a.PureComponent {
                 (0, l.jsx)("div", {
                     className: ia.o5,
                     children:
-                        null != n
-                            ? (0, l.jsx)(r, {
-                                  ...t,
-                                  guild: n,
+                        null != i
+                            ? (0, l.jsx)(d, {
+                                  ...n,
+                                  guild: i,
                                   disableManageChannels: !0,
-                                  onScroll: null != n && null != n.banner ? this.handleScroll : null,
+                                  onScroll: null != i && null != i.banner ? this.handleScroll : null,
                               })
                             : (0, l.jsx)(nC.A, { withBannerPadding: !1 }),
                 }),
-                null != n &&
+                null != i &&
                     (0, l.jsx)("section", {
                         className: ia.C3,
                         "aria-label": U.intl.string(U.t.StREWK),
@@ -2272,50 +2272,52 @@ class io extends a.PureComponent {
 function ir(e) {
     let { guildId: t, onDragStart: n } = e,
         i = (0, r.bG)([e8.A], () => e8.A.getGuild(t)),
-        s = (0, r.bG)([nb.A], () => nb.A.getChannels(t)),
-        a = (0, r.bG)([nD.A], () => nD.A.getCategories(t)),
-        { mutedChannels: o, collapseMuted: d } = (0, r.cf)([nk.Ay], () => ({
+        s = (0, n_.CR)(t),
+        a = (0, r.bG)([nb.A], () => nb.A.getChannels(t)),
+        o = (0, r.bG)([nD.A], () => nD.A.getCategories(t)),
+        { mutedChannels: d, collapseMuted: c } = (0, r.cf)([nk.Ay], () => ({
             mutedChannels: nk.Ay.getMutedChannels(t),
             collapseMuted: nk.Ay.isGuildCollapsed(t),
         })),
-        c = (0, r.bG)([nP.Ay], () => nP.Ay.getVoiceStates(t)),
-        u = (0, r.bG)([nO.A], () => nO.A.getCollapsed()),
-        { scrollTo: h } = (0, r.bG)([nj.A], () => nj.A.getGuildDimensions(t)),
-        p = (0, nN.A)((e) => {
+        u = (0, r.bG)([nP.Ay], () => nP.Ay.getVoiceStates(t)),
+        h = (0, r.bG)([nO.A], () => nO.A.getCollapsed()),
+        { scrollTo: p } = (0, r.bG)([nj.A], () => nj.A.getGuildDimensions(t)),
+        g = (0, nN.A)((e) => {
             let { channelId: t } = e;
             return t;
         }),
-        g = (0, r.bG)([e7.Ay], () => e7.Ay.getVoiceChannelId()),
-        A = (0, r.bG)([nw.A], () => nw.A.getGuildVersion(t)),
-        m = (0, r.bG)([nT.A], () => nT.A.version),
-        f = (0, r.bG)([nR.default], () => nR.default.getGuildChangeSentinel(t)),
-        E = (0, nE.a1)(i?.id),
-        y = (0, ny.vj)(i?.id),
-        S = i?.features.has(ey.GuildFeatures.COMMUNITY) ?? !1,
-        x = (0, r.bG)([nM.A], () => nM.A.getChannelId()),
-        v = (0, r.bG)([nL.A], () => nL.A.desyncedVoiceStatesCount);
+        A = (0, r.bG)([e7.Ay], () => e7.Ay.getVoiceChannelId()),
+        m = (0, r.bG)([nw.A], () => nw.A.getGuildVersion(t)),
+        f = (0, r.bG)([nT.A], () => nT.A.version),
+        E = (0, r.bG)([nR.default], () => nR.default.getGuildChangeSentinel(t)),
+        y = (0, nE.a1)(i?.id),
+        S = (0, ny.vj)(i?.id),
+        x = i?.features.has(ey.GuildFeatures.COMMUNITY) ?? !1,
+        v = (0, r.bG)([nM.A], () => nM.A.getChannelId()),
+        C = (0, r.bG)([nL.A], () => nL.A.desyncedVoiceStatesCount);
     return (0, l.jsx)(io, {
         guildId: t,
         guild: i,
         onDragStart: n,
-        channels: s,
-        categories: a,
-        mutedChannels: o,
-        scrollToChannel: h,
-        selectedChannelId: p,
-        selectedVoiceChannelId: g,
-        voiceStates: c,
-        rtcConnectedChannelId: x,
-        rtcDesyncedVoiceStatesCount: v,
-        collapsedChannels: u,
-        collapseMuted: d,
-        guildReadStateSentinel: f,
-        permissionVersion: A,
-        categoryCollapseVersion: m,
-        embeddedAppsByChannel: E,
-        activeEventsByChannel: y,
-        showNewUnreadsBar: S,
+        channels: a,
+        categories: o,
+        mutedChannels: d,
+        scrollToChannel: p,
+        selectedChannelId: g,
+        selectedVoiceChannelId: A,
+        voiceStates: u,
+        rtcConnectedChannelId: v,
+        rtcDesyncedVoiceStatesCount: C,
+        collapsedChannels: h,
+        collapseMuted: c,
+        guildReadStateSentinel: E,
+        permissionVersion: m,
+        categoryCollapseVersion: f,
+        embeddedAppsByChannel: y,
+        activeEventsByChannel: S,
+        showNewUnreadsBar: x,
         optInEnabled: !1,
+        pseudoGuildSidebarView: s,
     });
 }
 var id = n(830507),

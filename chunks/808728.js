@@ -54,9 +54,10 @@ function G(e) {
         !(function (e) {
             let { id: t } = e,
                 n = (function (e) {
-                    let t = (0, c.Qp)(e);
+                    let t = (0, c.yU)(e);
                     if (null != t) {
                         let e = {};
+                        if (!t.availability.isAvailable()) return e;
                         for (let n of t.channels.getChannelRecords((e) => A.A.getChannel(e)))
                             e[n.id] = { channel: n, comparator: n.position };
                         return e;

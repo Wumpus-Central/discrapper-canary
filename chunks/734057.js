@@ -226,7 +226,8 @@ function ea(e) {
     null != e && !(e.id in D) && h.A_.has(e.type) && q((0, h.UE)(e));
 }
 function es() {
-    for (let e of ((w = {}), (0, f.VK)())) for (let t of e.channels.getCategoryRecords()) w[t.id] = t;
+    for (let e of ((w = {}), (0, f.VK)()))
+        if (e.availability.isAvailable()) for (let t of e.channels.getCategoryRecords()) w[t.id] = t;
 }
 class el extends s.Ay.Store {
     static displayName = "ChannelStore";
