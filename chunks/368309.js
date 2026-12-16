@@ -24,17 +24,17 @@ n.d(
                     onClose: t,
                     analyticsLocations: n,
                     showBetaBadge: r = !1,
-                    upsellType: A = g.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
-                    location: y,
+                    upsellType: y = g.e.SOUND_QUICK_ACCESS_PICKER_SOUND_CLICKED,
+                    location: A,
                     checkoutAnalyticsSection: C,
                     soundId: I,
                     ...b
                 } = e,
                 N = (0, f.TM)() ? S.A : E.A,
                 { analyticsLocations: v } = (0, o.Ay)(n, a.A.PREMIUM_UPSELL),
-                T = (0, m.o)(A, C);
+                T = (0, m.o)(y, C);
             (0, s.Ay)(() => {
-                (0, m.A)({ upsellType: A, location: y, analyticsLocations: v, soundId: I });
+                (0, m.A)({ upsellType: y, location: A, analyticsLocations: v, soundId: I });
             });
             let k = (0, i.useCallback)(() => {
                 (h.default.track(p.HAw.PREMIUM_PROMOTION_OPENED, {

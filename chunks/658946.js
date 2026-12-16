@@ -1,7 +1,7 @@
 n.d(t, { G_: () => E, UR: () => g, Yf: () => A });
 var l = n(342442),
-    i = n(620632),
-    r = n(73153),
+    r = n(620632),
+    i = n(73153),
     u = n(626584),
     a = n(107563),
     s = n(287809);
@@ -51,9 +51,9 @@ async function v(e, t, n) {
     if (!n()) return;
     let A = (async function (e, t, n) {
         try {
-            let l = await i.Bo.put({ url: o.PROFILE_READ_STATE(e), body: { sections: [n] }, rejectWithError: !0 });
+            let l = await r.Bo.put({ url: o.PROFILE_READ_STATE(e), body: { sections: [n] }, rejectWithError: !0 });
             if (s.default.getCurrentUser()?.id !== t) return;
-            await r.h.dispatch({ type: "PROFILE_READ_STATE_ACK", ownerId: e, ackedAt: (0, d.CJ)(l.body) ?? {} });
+            await i.h.dispatch({ type: "PROFILE_READ_STATE_ACK", ownerId: e, ackedAt: (0, d.CJ)(l.body) ?? {} });
         } catch (e) {
             p.warn(`Failed to ack profile ${n}`, e);
         }

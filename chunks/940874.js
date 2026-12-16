@@ -23,7 +23,7 @@ function h(e, t) {
     let { projectId: n } = t;
     (_(n, e),
         (0, i.Hy)(n, {
-            ...E[e.kind],
+            ...g[e.kind],
             message: e.message,
             details: "build_error" === e.kind ? e.stderr_tail : void 0,
             turnId: e.turn_id,
@@ -38,12 +38,12 @@ function f(e, t) {
             "staff_notice" !== e.type &&
             (0, s.GO)(n));
 }
-let E = {
+let g = {
         build_error: { location: "build", code: i.xf.BUILD_FAILED },
         healthcheck_failed: { location: "healthcheck", code: i.xf.HEALTHCHECK_FAILED },
         error: { location: "agent", code: i.xf.AGENT_ERROR },
     },
-    g = { steered: !0, queued: !0, restarting: !0, answered: !0 };
+    E = { steered: !0, queued: !0, restarting: !0, answered: !0 };
 n.d(
     t,
     {},
@@ -54,7 +54,7 @@ n.d(
                 var n;
                 let { projectId: l } = t;
                 ((n = e.disposition),
-                    Object.prototype.hasOwnProperty.call(g, n) &&
+                    Object.prototype.hasOwnProperty.call(E, n) &&
                         r.h.dispatch({
                             type: "CONJURE_CHAT_MESSAGE_DISPOSITION",
                             projectId: l,

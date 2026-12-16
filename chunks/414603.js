@@ -24,21 +24,21 @@ let g = r().memoize(
         let t,
             { emoji: s, size: r, surrogateCodePoint: c, allowAnimatedEmoji: y, "aria-label": x } = e,
             _ = s.type === a.i.UNICODE && !0 === s.useSpriteSheet ? s : null,
-            j =
+            C =
                 null == _
                     ? null
                     : _.hasDiversity
                       ? n(12303)(`./spritesheet-${c}-${r}.png.js`).default
                       : n(145519)(`./spritesheet-emoji-${r}.png.js`).default,
-            C =
+            j =
                 ((t = l.useCallback(
                     (e) =>
-                        null == j
+                        null == C
                             ? () => {}
                             : (A.add(e),
-                              p.has(j) ||
-                                  I.has(j) ||
-                                  (I.add(j),
+                              p.has(C) ||
+                                  I.has(C) ||
+                                  (I.add(C),
                                   !(async function (e) {
                                       let t = new Image();
                                       ((t.src = e),
@@ -46,14 +46,14 @@ let g = r().memoize(
                                           I.delete(e),
                                           p.add(e),
                                           A.forEach((e) => e()));
-                                  })(j)),
+                                  })(C)),
                               () => {
                                   A.delete(e);
                               }),
-                    [j],
+                    [C],
                 )),
-                l.useSyncExternalStore(t, () => null == j || p.has(j)));
-        if (null != _ && null != j) {
+                l.useSyncExternalStore(t, () => null == C || p.has(C)));
+        if (null != _ && null != C) {
             let e, t, n, l;
             return (0, i.jsx)("div", {
                 className: h.x,
@@ -62,13 +62,13 @@ let g = r().memoize(
                     (n = (-e % (t = _.hasDiversity ? f.he.DiversityPerRow : f.he.NonDiversityPerRow)) * r),
                     (l = -Math.floor(e / t) * r),
                     {
-                        backgroundImage: `url('${j}')`,
+                        backgroundImage: `url('${C}')`,
                         backgroundPosition: `${n}px ${l}px`,
                         backgroundSize: _.hasDiversity ? E(r) : g(r),
                         height: r,
                         width: r,
                     }),
-                [u.J]: !C || void 0,
+                [u.J]: !j || void 0,
                 children: (0, i.jsx)(o.A, { children: x }),
             });
         }

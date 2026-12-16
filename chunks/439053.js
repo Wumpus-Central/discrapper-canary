@@ -2,24 +2,24 @@ var n = i(477900);
 i(582128);
 var l = i(503698),
     s = i.n(l),
-    r = i(156150),
-    a = i(855986),
+    a = i(156150),
+    r = i(855986),
     d = i(866323),
     o = i(994484),
     u = i(775602),
     c = i(679492),
-    A = i(518477),
-    m = i(146587),
+    g = i(518477),
+    A = i(146587),
     f = i(988199);
 i.d(
-    e,
+    t,
     {},
     {
-        A: (t) => {
-            let { className: e } = t,
+        A: (e) => {
+            let { className: t } = e,
                 { interactionTypeSent: i, showInteractionToast: l } = (0, c.Pq)(),
-                g = i === A.AQ.REPLY ? m.intl.string(m.t.BPaiaa) : m.intl.string(m.t.Ry2EtG),
-                h = (0, a.bG)([u.Ay], () => u.Ay.useReducedMotion),
+                m = i === g.AQ.REPLY ? A.intl.string(A.t.BPaiaa) : A.intl.string(A.t.Ry2EtG),
+                h = (0, r.bG)([u.Ay], () => u.Ay.useReducedMotion),
                 I = (0, d.p)(
                     l,
                     {
@@ -33,15 +33,15 @@ i.d(
                 );
             return (0, n.jsx)(n.Fragment, {
                 children: I(
-                    (t, l) =>
+                    (e, l) =>
                         l &&
-                        (0, n.jsx)(r.animated.div, {
-                            className: s()(f.J, e),
-                            style: t,
+                        (0, n.jsx)(a.animated.div, {
+                            className: s()(f.J, t),
+                            style: e,
                             children:
                                 null != i
-                                    ? (0, n.jsx)(o.y, { text: g, variant: "success" })
-                                    : (0, n.jsx)(o.y, { text: m.intl.string(m.t.tcARX0) }),
+                                    ? (0, n.jsx)(o.y, { text: m, variant: "success" })
+                                    : (0, n.jsx)(o.y, { text: A.intl.string(A.t.tcARX0) }),
                         }),
                 ),
             });

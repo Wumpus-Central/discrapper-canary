@@ -1,4 +1,4 @@
-var n = e(598349);
+var e = o(598349);
 r.exports = function (r) {
-    return n(r) || null === r;
+    return e(r) || null === r;
 };

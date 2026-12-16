@@ -1,5 +1,6 @@
 ((e = n.nmd(e)),
     (e.exports = (function () {
+        "use strict";
         function t() {
             return Y.apply(null, arguments);
         }
@@ -205,36 +206,36 @@
         var R =
                 /(\[[^\[]*\])|(\\)?([Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|N{1,5}|YYYYYY|YYYYY|YYYY|YY|y{2,4}|yo?|gg(ggg?)?|GG(GGG?)?|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?|.)/g,
             j = /(\[[^\[]*\])|(\\)?(LTS|LT|LL?L?L?|l{1,4})/g,
-            D = {},
-            M = {};
+            M = {},
+            D = {};
         function z(e, t, n, r) {
             var i = r;
             ("string" == typeof r &&
                 (i = function () {
                     return this[r]();
                 }),
-                e && (M[e] = i),
+                e && (D[e] = i),
                 t &&
-                    (M[t[0]] = function () {
+                    (D[t[0]] = function () {
                         return C(i.apply(this, arguments), t[1], t[2]);
                     }),
                 n &&
-                    (M[n] = function () {
+                    (D[n] = function () {
                         return this.localeData().ordinal(i.apply(this, arguments), e);
                     }));
         }
         function N(e, t) {
             return e.isValid()
-                ? ((D[(t = L(t, e.localeData()))] =
-                      D[t] ||
+                ? ((M[(t = L(t, e.localeData()))] =
+                      M[t] ||
                       (function (e) {
                           var t,
                               n,
                               r,
                               i = e.match(R);
                           for (n = 0, r = i.length; n < r; n++)
-                              M[i[n]]
-                                  ? (i[n] = M[i[n]])
+                              D[i[n]]
+                                  ? (i[n] = D[i[n]])
                                   : (i[n] = (t = i[n]).match(/\[[\s\S]/)
                                         ? t.replace(/^\[|\]$/g, "")
                                         : t.replace(/\\/g, ""));
@@ -245,7 +246,7 @@
                               return a;
                           };
                       })(t)),
-                  D[t](e))
+                  M[t](e))
                 : e.localeData().invalidDate();
         }
         function L(e, t) {
@@ -256,7 +257,7 @@
             for (j.lastIndex = 0; n >= 0 && j.test(e);) ((e = e.replace(j, r)), (j.lastIndex = 0), (n -= 1));
             return e;
         }
-        var I = {
+        var U = {
             D: "date",
             dates: "date",
             date: "date",
@@ -306,14 +307,14 @@
             years: "year",
             year: "year",
         };
-        function U(e) {
-            return "string" == typeof e ? I[e] || I[e.toLowerCase()] : void 0;
+        function I(e) {
+            return "string" == typeof e ? U[e] || U[e.toLowerCase()] : void 0;
         }
         function F(e) {
             var t,
                 n,
                 r = {};
-            for (n in e) a(e, n) && (t = U(n)) && (r[t] = e[n]);
+            for (n in e) a(e, n) && (t = I(n)) && (r[t] = e[n]);
             return r;
         }
         var Y,
@@ -626,7 +627,7 @@
             var r = 7 + t - n;
             return -((7 + eR(e, 0, r).getUTCDay() - t) % 7) + r - 1;
         }
-        function eD(e, t, n, r, i) {
+        function eM(e, t, n, r, i) {
             var a,
                 o,
                 u = 1 + 7 * (t - 1) + ((7 + n - r) % 7) + ej(e, r, i);
@@ -635,7 +636,7 @@
                 { year: a, dayOfYear: o }
             );
         }
-        function eM(e, t, n) {
+        function eD(e, t, n) {
             var r,
                 i,
                 a = ej(e.year(), t, n),
@@ -698,7 +699,7 @@
                 t[r] = eh(e);
             }));
         var eL = "Sun_Mon_Tue_Wed_Thu_Fri_Sat".split("_");
-        function eI(e, t, n) {
+        function eU(e, t, n) {
             var r,
                 i,
                 a,
@@ -735,7 +736,7 @@
                     ? i
                     : null;
         }
-        function eU() {
+        function eI() {
             function e(e, t) {
                 return t.length - e.length;
             }
@@ -1190,12 +1191,12 @@
                             (null != (r = (n = e)._w).GG || null != r.W || null != r.E
                                 ? ((u = 1),
                                   (s = 4),
-                                  (i = tt(r.GG, n._a[0], eM(to(), 1, 4).year)),
+                                  (i = tt(r.GG, n._a[0], eD(to(), 1, 4).year)),
                                   (a = tt(r.W, 1)),
                                   ((o = tt(r.E, 1)) < 1 || o > 7) && (c = !0))
                                 : ((u = n._locale._week.dow),
                                   (s = n._locale._week.doy),
-                                  (f = eM(to(), u, s)),
+                                  (f = eD(to(), u, s)),
                                   (i = tt(r.gg, n._a[0], f.year)),
                                   (a = tt(r.w, f.week)),
                                   null != r.d
@@ -1207,7 +1208,7 @@
                                 ? (h(n)._overflowWeeks = !0)
                                 : null != c
                                   ? (h(n)._overflowWeekday = !0)
-                                  : ((l = eD(i, a, o, u, s)), (n._a[0] = l.year), (n._dayOfYear = l.dayOfYear))),
+                                  : ((l = eM(i, a, o, u, s)), (n._a[0] = l.year), (n._dayOfYear = l.dayOfYear))),
                         null != e._dayOfYear &&
                             ((g = tt(e._a[0], y[0])),
                             (e._dayOfYear > eg(g) || 0 === e._dayOfYear) && (h(e)._overflowDayOfYear = !0),
@@ -1269,7 +1270,7 @@
                         ((f = m.substr(0, m.indexOf(s))).length > 0 && h(e).unusedInput.push(f),
                         (m = m.slice(m.indexOf(s) + s.length)),
                         (v += s.length)),
-                    M[c])
+                    D[c])
                 )
                     (s ? (h(e).empty = !1) : h(e).unusedTokens.push(c), null != s && a(ep, c) && ep[c](s, e._a, e, c));
                 else e._strict && !s && h(e).unusedTokens.push(c);
@@ -1641,10 +1642,10 @@
                 return void 0 === e ? this.localeData() : this.locale(e);
             },
         );
-        function tD() {
+        function tM() {
             return this._locale;
         }
-        function tM(e, t, n) {
+        function tD(e, t, n) {
             return e < 100 && e >= 0 ? new Date(e + 400, t, n) - 126227808e5 : new Date(e, t, n).valueOf();
         }
         function tz(e, t, n) {
@@ -1679,15 +1680,15 @@
                 (this._erasAbbrRegex = RegExp("^(" + a.join("|") + ")", "i")),
                 (this._erasNarrowRegex = RegExp("^(" + u.join("|") + ")", "i")));
         }
-        function tI(e, t) {
+        function tU(e, t) {
             z(0, [e, e.length], 0, t);
         }
-        function tU(e, t, n, r, i) {
+        function tI(e, t, n, r, i) {
             var a;
-            return null == e ? eM(this, r, i).year : (t > (a = ez(e, r, i)) && (t = a), tF.call(this, e, t, n, r, i));
+            return null == e ? eD(this, r, i).year : (t > (a = ez(e, r, i)) && (t = a), tF.call(this, e, t, n, r, i));
         }
         function tF(e, t, n, r, i) {
-            var a = eD(e, t, n, r, i),
+            var a = eM(e, t, n, r, i),
                 o = eR(a.year, 0, a.dayOfYear);
             return (this.year(o.getUTCFullYear()), this.month(o.getUTCMonth()), this.date(o.getUTCDate()), this);
         }
@@ -1734,10 +1735,10 @@
             z(0, ["GG", 2], 0, function () {
                 return this.isoWeekYear() % 100;
             }),
-            tI("gggg", "weekYear"),
-            tI("ggggg", "weekYear"),
-            tI("GGGG", "isoWeekYear"),
-            tI("GGGGG", "isoWeekYear"),
+            tU("gggg", "weekYear"),
+            tU("ggggg", "weekYear"),
+            tU("GGGG", "isoWeekYear"),
+            tU("GGGGG", "isoWeekYear"),
             ec("G", ei),
             ec("g", ei),
             ec("GG", K, q),
@@ -1905,7 +1906,7 @@
             (tB.diff = function (e, t, n) {
                 var r, i, a;
                 if (!this.isValid() || !(r = tv(e, this)).isValid()) return 0 / 0;
-                switch (((i = (r.utcOffset() - this.utcOffset()) * 6e4), (t = U(t)))) {
+                switch (((i = (r.utcOffset() - this.utcOffset()) * 6e4), (t = I(t)))) {
                     case "year":
                         a = tC(this, r) / 12;
                         break;
@@ -1937,8 +1938,8 @@
             }),
             (tB.endOf = function (e) {
                 var n, r;
-                if (void 0 === (e = U(e)) || "millisecond" === e || !this.isValid()) return this;
-                switch (((r = this._isUTC ? tz : tM), e)) {
+                if (void 0 === (e = I(e)) || "millisecond" === e || !this.isValid()) return this;
+                switch (((r = this._isUTC ? tz : tD), e)) {
                     case "year":
                         n = r(this.year() + 1, 0, 1) - 1;
                         break;
@@ -1995,7 +1996,7 @@
                 return this.to(to(), e);
             }),
             (tB.get = function (e) {
-                return T(this[(e = U(e))]) ? this[e]() : this;
+                return T(this[(e = I(e))]) ? this[e]() : this;
             }),
             (tB.invalidAt = function () {
                 return h(this).overflow;
@@ -2004,7 +2005,7 @@
                 var n = k(e) ? e : to(e);
                 return (
                     !!(this.isValid() && n.isValid()) &&
-                    ("millisecond" === (t = U(t) || "millisecond")
+                    ("millisecond" === (t = I(t) || "millisecond")
                         ? this.valueOf() > n.valueOf()
                         : n.valueOf() < this.clone().startOf(t).valueOf())
                 );
@@ -2013,7 +2014,7 @@
                 var n = k(e) ? e : to(e);
                 return (
                     !!(this.isValid() && n.isValid()) &&
-                    ("millisecond" === (t = U(t) || "millisecond")
+                    ("millisecond" === (t = I(t) || "millisecond")
                         ? this.valueOf() < n.valueOf()
                         : this.clone().endOf(t).valueOf() < n.valueOf())
                 );
@@ -2032,7 +2033,7 @@
                     r = k(e) ? e : to(e);
                 return (
                     !!(this.isValid() && r.isValid()) &&
-                    ("millisecond" === (t = U(t) || "millisecond")
+                    ("millisecond" === (t = I(t) || "millisecond")
                         ? this.valueOf() === r.valueOf()
                         : ((n = r.valueOf()),
                           this.clone().startOf(t).valueOf() <= n && n <= this.clone().endOf(t).valueOf()))
@@ -2049,7 +2050,7 @@
             }),
             (tB.lang = tj),
             (tB.locale = tR),
-            (tB.localeData = tD),
+            (tB.localeData = tM),
             (tB.max = ts),
             (tB.min = tu),
             (tB.parsingFlags = function () {
@@ -2071,13 +2072,13 @@
                         })((e = F(e))),
                         i = r.length;
                     for (n = 0; n < i; n++) this[r[n].unit](e[r[n].unit]);
-                } else if (T(this[(e = U(e))])) return this[e](t);
+                } else if (T(this[(e = I(e))])) return this[e](t);
                 return this;
             }),
             (tB.startOf = function (e) {
                 var n, r;
-                if (void 0 === (e = U(e)) || "millisecond" === e || !this.isValid()) return this;
-                switch (((r = this._isUTC ? tz : tM), e)) {
+                if (void 0 === (e = I(e)) || "millisecond" === e || !this.isValid()) return this;
+                switch (((r = this._isUTC ? tz : tD), e)) {
                     case "year":
                         n = r(this.year(), 0, 1);
                         break;
@@ -2249,7 +2250,7 @@
                 return ev(this.year());
             }),
             (tB.weekYear = function (e) {
-                return tU.call(
+                return tI.call(
                     this,
                     e,
                     this.week(),
@@ -2259,7 +2260,7 @@
                 );
             }),
             (tB.isoWeekYear = function (e) {
-                return tU.call(this, e, this.isoWeek(), this.isoWeekday(), 1, 4);
+                return tI.call(this, e, this.isoWeek(), this.isoWeekday(), 1, 4);
             }),
             (tB.quarter = tB.quarters =
                 function (e) {
@@ -2276,7 +2277,7 @@
                 }),
             (tB.isoWeek = tB.isoWeeks =
                 function (e) {
-                    var t = eM(this, 1, 4).week;
+                    var t = eD(this, 1, 4).week;
                     return null == e ? t : this.add((e - t) * 7, "d");
                 }),
             (tB.weeksInYear = function () {
@@ -2623,7 +2624,7 @@
                       this._monthsShortStrictRegex && e ? this._monthsShortStrictRegex : this._monthsShortRegex);
             }),
             (tq.week = function (e) {
-                return eM(e, this._week.dow, this._week.doy).week;
+                return eD(e, this._week.dow, this._week.doy).week;
             }),
             (tq.firstDayOfYear = function () {
                 return this._week.doy;
@@ -2653,7 +2654,7 @@
             }),
             (tq.weekdaysParse = function (e, t, n) {
                 var r, i, a;
-                if (this._weekdaysParseExact) return eI.call(this, e, t, n);
+                if (this._weekdaysParseExact) return eU.call(this, e, t, n);
                 for (
                     this._weekdaysParse ||
                         ((this._weekdaysParse = []),
@@ -2699,7 +2700,7 @@
             }),
             (tq.weekdaysRegex = function (e) {
                 return this._weekdaysParseExact
-                    ? (a(this, "_weekdaysRegex") || eU.call(this), e)
+                    ? (a(this, "_weekdaysRegex") || eI.call(this), e)
                         ? this._weekdaysStrictRegex
                         : this._weekdaysRegex
                     : (a(this, "_weekdaysRegex") || (this._weekdaysRegex = eu),
@@ -2707,7 +2708,7 @@
             }),
             (tq.weekdaysShortRegex = function (e) {
                 return this._weekdaysParseExact
-                    ? (a(this, "_weekdaysRegex") || eU.call(this), e)
+                    ? (a(this, "_weekdaysRegex") || eI.call(this), e)
                         ? this._weekdaysShortStrictRegex
                         : this._weekdaysShortRegex
                     : (a(this, "_weekdaysShortRegex") || (this._weekdaysShortRegex = eu),
@@ -2715,7 +2716,7 @@
             }),
             (tq.weekdaysMinRegex = function (e) {
                 return this._weekdaysParseExact
-                    ? (a(this, "_weekdaysRegex") || eU.call(this), e)
+                    ? (a(this, "_weekdaysRegex") || eI.call(this), e)
                         ? this._weekdaysMinStrictRegex
                         : this._weekdaysMinRegex
                     : (a(this, "_weekdaysMinRegex") || (this._weekdaysMinRegex = eu),
@@ -2863,7 +2864,7 @@
                 var t,
                     n,
                     r = this._milliseconds;
-                if ("month" === (e = U(e)) || "quarter" === e || "year" === e)
+                if ("month" === (e = I(e)) || "quarter" === e || "year" === e)
                     switch (((t = this._days + r / 864e5), (n = this._months + t0(t)), e)) {
                         case "month":
                             return n;
@@ -2933,7 +2934,7 @@
                 return tk(this);
             }),
             (ny.get = function (e) {
-                return ((e = U(e)), this.isValid() ? this[e + "s"]() : 0 / 0);
+                return ((e = I(e)), this.isValid() ? this[e + "s"]() : 0 / 0);
             }),
             (ny.milliseconds = nr),
             (ny.seconds = ni),
@@ -3000,7 +3001,7 @@
             (ny.toString = nm),
             (ny.toJSON = nm),
             (ny.locale = tR),
-            (ny.localeData = tD),
+            (ny.localeData = tM),
             (ny.toIsoString = S(
                 "toIsoString() is deprecated. Please use toISOString() instead (notice the capitals)",
                 nm,
@@ -3083,7 +3084,7 @@
             (t.weekdaysShort = function (e, t, n) {
                 return tX(e, t, n, "weekdaysShort");
             }),
-            (t.normalizeUnits = U),
+            (t.normalizeUnits = I),
             (t.relativeTimeRounding = function (e) {
                 return void 0 === e ? nc : "function" == typeof e && ((nc = e), !0);
             }),

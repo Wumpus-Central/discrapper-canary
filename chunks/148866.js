@@ -15,7 +15,7 @@ var l = n(582128),
     x = n(797179),
     S = n(652215),
     E = n(682901);
-let A = {
+let y = {
     [f.Cx.SEARCH]: s.A.SOUNDBOARD_SEARCH_RESULTS_SECTION,
     [f.Cx.DEFAULTS]: s.A.SOUNDBOARD_DEFAULT_SOUNDS_SECTION,
     [f.Cx.NITRO_PREMIUM]: s.A.SOUNDBOARD_NITRO_SOUNDS_SECTION,
@@ -24,8 +24,8 @@ let A = {
     [f.Cx.FREQUENTLY_USED]: s.A.SOUNDBOARD_FREQUENTLY_USED_SECTION,
     [f.Cx.TOP_SOUNDS]: s.A.SOUNDBOARD_TOP_SOUNDS_SECTION,
 };
-function y(e, t) {
-    return [...e, A[t]];
+function A(e, t) {
+    return [...e, y[t]];
 }
 n.d(
     t,
@@ -36,7 +36,7 @@ n.d(
                     channel: t,
                     onClose: n,
                     onSelect: s,
-                    shouldValidateSelectedSound: A,
+                    shouldValidateSelectedSound: y,
                     suppressPlaySound: C,
                     shouldShowLockedSounds: I,
                     shouldIncludeNitroPremiumSounds: b,
@@ -70,15 +70,15 @@ n.d(
                 ),
                 P = l.useCallback(
                     (e, n, l, i) => {
-                        let r = y(N, n);
+                        let r = A(N, n);
                         if ((0, h.LS)(e) && !b) return;
                         if ((0, m.do)(k, e)) {
                             null == s && O(e, r, n);
                             return;
                         }
-                        if (null != s && !A) return s(e, l);
+                        if (null != s && !y) return s(e, l);
                         let a = (0, m.Ir)(k, e, t, !1);
-                        if (null != s && A && a) s(e, l);
+                        if (null != s && y && a) s(e, l);
                         else if (!C && a && (0, m.Au)(t))
                             ((0, m.Ak)(e, t?.id ?? "", r, i),
                                 j &&
@@ -94,7 +94,7 @@ n.d(
                             I && R();
                         }
                     },
-                    [N, C, k, t, I, j, _, s, A, b, R, O],
+                    [N, C, k, t, I, j, _, s, y, b, R, O],
                 );
             return {
                 analyticsLocations: N,
@@ -114,6 +114,6 @@ n.d(
                 openPremiumUpsellForSound: R,
             };
         },
-        M: y,
+        M: A,
     },
 );

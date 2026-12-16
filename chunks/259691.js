@@ -1,7 +1,7 @@
 var n = l(477900),
     i = l(582128),
-    a = l(503698),
-    r = l.n(a),
+    r = l(503698),
+    a = l.n(r),
     s = l(939249),
     u = l(256905),
     o = l(666476),
@@ -20,30 +20,30 @@ l.d(
         A: function (e) {
             let { attachmentId: t } = e,
                 l = i.useContext(c.Fu),
-                a = (0, f.Od)(l, t),
-                b = a?.name ?? g.intl.string(h.default.ff9Q4C),
+                r = (0, f.Od)(l, t),
+                b = r?.name ?? g.intl.string(h.default.ff9Q4C),
                 y = (0, n.jsxs)(n.Fragment, {
-                    children: [(0, n.jsx)(p.A, { projectId: l, file: a, className: v.xn }), b],
+                    children: [(0, n.jsx)(p.A, { projectId: l, file: r, className: v.xn }), b],
                 });
-            return null != l && null != a && o.XB.has(a.content_type)
+            return null != l && null != r && o.XB.has(r.content_type)
                 ? (0, n.jsx)(s.D, {
                       tag: "span",
-                      className: r()(v.Pq, v.Td),
+                      className: a()(v.Pq, v.Td),
                       onClick: async () => {
                           let e;
                           try {
-                              e = await (0, d.PK)(l, a.id);
+                              e = await (0, d.PK)(l, r.id);
                           } catch {
                               return;
                           }
                           (0, u.R)({
-                              items: [{ type: "IMAGE", url: e, alt: a.name, onDownload: (0, m.B)(l, a.id) }],
+                              items: [{ type: "IMAGE", url: e, alt: r.name, onDownload: (0, m.B)(l, r.id) }],
                               startingIndex: 0,
                               shouldHideMediaOptions: !0,
                               location: "ConjureChat",
                           });
                       },
-                      "aria-label": g.intl.formatToPlainString(h.default.GtNukg, { name: a.name }),
+                      "aria-label": g.intl.formatToPlainString(h.default.GtNukg, { name: r.name }),
                       children: y,
                   })
                 : (0, n.jsx)("span", { className: v.Pq, children: y });

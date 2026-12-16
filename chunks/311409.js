@@ -53,8 +53,8 @@ function E(e) {
             showSeconds: c = !1,
             showIcon: u = !0,
             size: E = "sm",
-            variant: b,
-            onEnd: I,
+            variant: I,
+            onEnd: b,
         } = e,
         { locale: A, i18n: C } = (0, d.G9)(),
         { visibleParts: _, spokenParts: w } = (function (e, n, t, r) {
@@ -116,7 +116,7 @@ function E(e) {
                     }, [l, o]),
                     l
                 );
-            })(n, I),
+            })(n, b),
             s,
             c,
         ),
@@ -140,7 +140,7 @@ function E(e) {
             (0, r.jsx)(o.A, { children: T }),
             (0, r.jsxs)("span", {
                 "aria-hidden": !0,
-                className: l()(h.pill, h[E], p[b], !u && h.withoutIcon),
+                className: l()(h.pill, h[E], p[I], !u && h.withoutIcon),
                 children: [u ? (0, r.jsx)(B, { size: N[E], color: "currentColor", className: h.icon }) : null, L],
             }),
         ],

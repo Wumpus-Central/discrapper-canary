@@ -129,12 +129,12 @@ function v(e, t, n, r) {
             C,
             R,
             j,
-            D,
             M,
+            D,
             z,
             N = 0,
             L = new a.Buf8(4),
-            I = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+            U = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
         if (!e || !e.state || !e.output || (!e.input && 0 !== e.avail_in)) return -2;
         (12 === (n = e.state).mode && (n.mode = 13),
             (p = e.next_out),
@@ -147,7 +147,7 @@ function v(e, t, n, r) {
             (_ = n.bits),
             (w = m),
             (k = g),
-            (D = 0));
+            (M = 0));
         n: for (;;)
             switch (n.mode) {
                 case 1:
@@ -409,16 +409,16 @@ function v(e, t, n, r) {
                             if (0 === m) break n;
                             (m--, (b += f[h++] << _), (_ += 8));
                         }
-                        ((n.lens[I[n.have++]] = 7 & b), (b >>>= 3), (_ -= 3));
+                        ((n.lens[U[n.have++]] = 7 & b), (b >>>= 3), (_ -= 3));
                     }
-                    for (; n.have < 19;) n.lens[I[n.have++]] = 0;
+                    for (; n.have < 19;) n.lens[U[n.have++]] = 0;
                     if (
                         ((n.lencode = n.lendyn),
                         (n.lenbits = 7),
-                        (M = { bits: n.lenbits }),
-                        (D = l(0, n.lens, 0, 19, n.lencode, 0, n.work, M)),
-                        (n.lenbits = M.bits),
-                        D)
+                        (D = { bits: n.lenbits }),
+                        (M = l(0, n.lens, 0, 19, n.lencode, 0, n.work, D)),
+                        (n.lenbits = D.bits),
+                        M)
                     ) {
                         ((e.msg = "invalid code lengths set"), (n.mode = 30));
                         break;
@@ -475,10 +475,10 @@ function v(e, t, n, r) {
                     }
                     if (
                         ((n.lenbits = 9),
-                        (M = { bits: n.lenbits }),
-                        (D = l(1, n.lens, 0, n.nlen, n.lencode, 0, n.work, M)),
-                        (n.lenbits = M.bits),
-                        D)
+                        (D = { bits: n.lenbits }),
+                        (M = l(1, n.lens, 0, n.nlen, n.lencode, 0, n.work, D)),
+                        (n.lenbits = D.bits),
+                        M)
                     ) {
                         ((e.msg = "invalid literal/lengths set"), (n.mode = 30));
                         break;
@@ -486,10 +486,10 @@ function v(e, t, n, r) {
                     if (
                         ((n.distbits = 6),
                         (n.distcode = n.distdyn),
-                        (M = { bits: n.distbits }),
-                        (D = l(2, n.lens, n.nlen, n.ndist, n.distcode, 0, n.work, M)),
-                        (n.distbits = M.bits),
-                        D)
+                        (D = { bits: n.distbits }),
+                        (M = l(2, n.lens, n.nlen, n.ndist, n.distcode, 0, n.work, D)),
+                        (n.distbits = D.bits),
+                        M)
                     ) {
                         ((e.msg = "invalid distances set"), (n.mode = 30));
                         break;
@@ -658,10 +658,10 @@ function v(e, t, n, r) {
                     }
                     n.mode = 29;
                 case 29:
-                    D = 1;
+                    M = 1;
                     break n;
                 case 30:
-                    D = -3;
+                    M = -3;
                     break n;
                 case 31:
                     return -4;
@@ -686,8 +686,8 @@ function v(e, t, n, r) {
                   k &&
                   (e.adler = n.check = n.flags ? u(n.check, d, k, e.next_out - k) : o(n.check, d, k, e.next_out - k)),
               (e.data_type = n.bits + 64 * !!n.last + 128 * (12 === n.mode) + 256 * (20 === n.mode || 15 === n.mode)),
-              ((0 === w && 0 === k) || 4 === t) && 0 === D && (D = -5),
-              D);
+              ((0 === w && 0 === k) || 4 === t) && 0 === M && (M = -5),
+              M);
     }),
     (t.inflateEnd = function (e) {
         if (!e || !e.state) return -2;

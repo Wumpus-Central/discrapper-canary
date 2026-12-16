@@ -1,7 +1,7 @@
-var n = e(410323),
-    o = e(514575);
-r.exports = function (r, t, e) {
+var e = o(410323),
+    n = o(514575);
+r.exports = function (r, t, o) {
     try {
-        return n(o(Object.getOwnPropertyDescriptor(r, t)[e]));
+        return e(n(Object.getOwnPropertyDescriptor(r, t)[o]));
     } catch (r) {}
 };

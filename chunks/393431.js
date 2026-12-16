@@ -6,6 +6,6 @@ var n = e(739305),
     var t = i(this),
         e = o(t),
         n = a(r),
-        p = n >= 0 ? n : e + n;
-    return p < 0 || p >= e ? void 0 : t[p];
+        f = n >= 0 ? n : e + n;
+    return f < 0 || f >= e ? void 0 : t[f];
 });

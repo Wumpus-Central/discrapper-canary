@@ -25,13 +25,13 @@ n.d(
                     },
                     [],
                 ),
-                c = l.useCallback((e) => {
+                d = l.useCallback((e) => {
                     requestAnimationFrame(() => {
                         let t = n.current.get(e);
                         t?.focus();
                     });
                 }, []),
-                d = l.useCallback((e) => n.current.get(e) ?? null, []),
+                c = l.useCallback((e) => n.current.get(e) ?? null, []),
                 u = l.useCallback((e) => {
                     r.Ay.keyboardModeEnabled &&
                         requestAnimationFrame(() => {
@@ -42,11 +42,11 @@ n.d(
                 g = l.useMemo(
                     () => ({
                         registerManageWidgetButtonRef: o,
-                        manageFocusOnReorder: c,
-                        getManageButtonForWidget: d,
+                        manageFocusOnReorder: d,
+                        getManageButtonForWidget: c,
                         focusAddedWidget: u,
                     }),
-                    [o, c, d, u],
+                    [o, d, c, u],
                 );
             return (0, i.jsx)(s.Provider, { value: g, children: t });
         },

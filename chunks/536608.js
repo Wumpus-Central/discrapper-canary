@@ -1,11 +1,11 @@
 var n = l(582128);
 let i = null,
-    a = new Set();
-function r(e) {
+    r = new Set();
+function a(e) {
     return (
-        a.add(e),
+        r.add(e),
         () => {
-            a.delete(e);
+            r.delete(e);
         }
     );
 }
@@ -14,7 +14,7 @@ l.d(
     {},
     {
         MP: function (e, t) {
-            for (let l of ((i = { projectId: e, text: t }), a)) l();
+            for (let l of ((i = { projectId: e, text: t }), r)) l();
         },
         hC: function (e, t) {
             let l = e.trimEnd();
@@ -24,14 +24,14 @@ l.d(
 ${t}`;
         },
         mL: function (e, t, l) {
-            let a = n.useSyncExternalStore(r, () => i),
+            let r = n.useSyncExternalStore(a, () => i),
                 s = n.useRef(l);
             (n.useLayoutEffect(() => {
                 s.current = l;
             }),
                 n.useEffect(() => {
-                    t && null != a && a === i && a.projectId === e && ((i = null), s.current(a.text));
-                }, [a, e, t]));
+                    t && null != r && r === i && r.projectId === e && ((i = null), s.current(r.text));
+                }, [r, e, t]));
         },
     },
 );

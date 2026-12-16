@@ -156,12 +156,12 @@ class p extends l.EventEmitter {
         if (null == p && null != g) p = g;
         else if (null == p || (null != g && p.type !== g.type)) return void this.clearQuery();
         let { type: x, typeInfo: S, query: E } = p,
-            A = i || (l && (this.state.query?.queryText !== E || this.state.query?.typeInfo !== S)),
-            y = c.ML.getSetting();
-        d.allowStickers = d.allowStickers ? y : d.allowStickers;
+            y = i || (l && (this.state.query?.queryText !== E || this.state.query?.typeInfo !== S)),
+            A = c.ML.getSetting();
+        d.allowStickers = d.allowStickers ? A : d.allowStickers;
         let C = c.eK.getSetting();
         d.allowSoundmoji = d.allowSoundmoji ? C : d.allowSoundmoji;
-        let { results: I, metadata: b } = S.queryResults(this.props.channel, this.props.guild, E, d, A),
+        let { results: I, metadata: b } = S.queryResults(this.props.channel, this.props.guild, E, d, y),
             N = 0;
         for (let e of Object.values(I)) Array.isArray(e) && (N += e.length);
         l && E.length > 0 && E !== this.state.query?.queryText && (0, s.AR)(x, d);

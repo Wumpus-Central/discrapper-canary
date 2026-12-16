@@ -1,7 +1,7 @@
-var r = n(339626),
-    i = n(598349),
-    a = n(458680);
-e.exports = function (e, t, n) {
-    var o, u;
-    return (a && r((o = t.constructor)) && o !== n && i((u = o.prototype)) && u !== n.prototype && a(e, u), e);
+var E = t(339626),
+    c = t(598349),
+    e = t(458680);
+r.exports = function (r, o, t) {
+    var R, s;
+    return (e && E((R = o.constructor)) && R !== t && c((s = R.prototype)) && s !== t.prototype && e(r, s), r);
 };

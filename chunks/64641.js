@@ -187,7 +187,7 @@ function j(e, t, n) {
         r
     );
 }
-function D(e) {
+function M(e) {
     if (-1 === e._status) {
         var t = e._result;
         ((t = t()).then(
@@ -203,7 +203,7 @@ function D(e) {
     if (1 === e._status) return e._result.default;
     throw e._result;
 }
-var M =
+var D =
     "function" == typeof reportError
         ? reportError
         : function (e) {
@@ -334,7 +334,7 @@ var M =
     }),
     (t.isValidElement = P),
     (t.lazy = function (e) {
-        return { $$typeof: p, _payload: { _status: -1, _result: e }, _init: D };
+        return { $$typeof: p, _payload: { _status: -1, _result: e }, _init: M };
     }),
     (t.memo = function (e, t) {
         return { $$typeof: h, type: e, compare: void 0 === t ? null : t };
@@ -346,9 +346,9 @@ var M =
         try {
             var r = e(),
                 i = E.S;
-            (null !== i && i(n, r), "object" == typeof r && null !== r && "function" == typeof r.then && r.then(O, M));
+            (null !== i && i(n, r), "object" == typeof r && null !== r && "function" == typeof r.then && r.then(O, D));
         } catch (e) {
-            M(e);
+            D(e);
         } finally {
             (null !== t && null !== n.types && (t.types = n.types), (E.T = t));
         }

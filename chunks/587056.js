@@ -32,8 +32,8 @@ n.d(
                 S = r.getSectionDescriptors()[h];
             if (null == g || null == S) return 0;
             let E = 0 === h ? 0 : S.offset.top,
-                A = g.offset.bottom - S.offset.top <= r.getListDimensions().height;
-            return null == x || A ? 0 : (x.offset.top + x.offset.bottom) / 2 - o(h) - E;
+                y = g.offset.bottom - S.offset.top <= r.getListDimensions().height;
+            return null == x || y ? 0 : (x.offset.top + x.offset.bottom) / 2 - o(h) - E;
         },
     },
 );

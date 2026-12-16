@@ -22,7 +22,7 @@ let m = l.memo(function (e) {
         I = l.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
         [y, x, _] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
-        j = l.useCallback(
+        C = l.useCallback(
             (e) => {
                 (a.Om.setActiveCategoryIndex("" === e ? 0 : -1),
                     a.Om.setInspectedExpressionPosition(0, 0),
@@ -32,9 +32,9 @@ let m = l.memo(function (e) {
             },
             [t],
         ),
-        C = l.useCallback(() => {
-            j("");
-        }, [j]);
+        j = l.useCallback(() => {
+            C("");
+        }, [C]);
     return (
         l.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
         (0, i.jsx)(o.I, {
@@ -42,7 +42,7 @@ let m = l.memo(function (e) {
             query: A,
             ref: I,
             placeholder: x ?? g,
-            onClear: C,
+            onClear: j,
             onKeyDown: function (e) {
                 switch (e.key) {
                     case u.dh.ARROW_LEFT:
@@ -54,7 +54,7 @@ let m = l.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: j,
+            onChange: C,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),

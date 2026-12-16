@@ -1,7 +1,7 @@
-var n = e(667906),
-    o = String,
-    a = TypeError;
+var e = o(667906),
+    n = String,
+    p = TypeError;
 r.exports = function (r) {
-    if (n(r)) return r;
-    throw new a("Can't set " + o(r) + " as a prototype");
+    if (e(r)) return r;
+    throw new p("Can't set " + n(r) + " as a prototype");
 };

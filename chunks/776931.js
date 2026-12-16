@@ -16,8 +16,8 @@ var m = (((l = {}).INITIAL = "initial"), (l.AUTO = "auto"), (l.MANUAL = "manual"
     x = n(677654),
     S = n(38021),
     E = n(366010),
-    A = n(331322),
-    y = n(403581),
+    y = n(331322),
+    A = n(403581),
     C = n(534514),
     I = n(805251),
     b = n(834730),
@@ -30,26 +30,26 @@ var m = (((l = {}).INITIAL = "initial"), (l.AUTO = "auto"), (l.MANUAL = "manual"
     R = n(855986),
     O = n(921853),
     P = n(320448),
-    L = n(775602),
-    w = n(713517),
+    w = n(775602),
+    L = n(713517),
     D = n(559106),
     M = n(983851),
     U = n(565645),
     V = n(465351),
-    W = n(792348),
-    F = n(967198),
+    F = n(792348),
+    W = n(967198),
     B = n(650583);
-function K(e) {
+function G(e) {
     (e.key === B.dh.ENTER || e.key === B.dh.SPACE) && e.stopPropagation();
 }
-var G = n(146587),
+var K = n(146587),
     H = n(958623);
 let z = r.memo(function (e) {
     let { sound: t, isDecorative: n = !1, className: l, children: r, onPreview: s } = e,
         { direction: o } = (0, x.Y)(),
-        { previewSound: u } = (0, W.A)(t, null),
+        { previewSound: u } = (0, F.A)(t, null),
         { analyticsLocations: c } = (0, a.Ay)(),
-        d = G.intl.formatToPlainString(G.t["/8fYO5"], { emojiName: t.emojiName, soundName: t.name }),
+        d = K.intl.formatToPlainString(K.t["/8fYO5"], { emojiName: t.emojiName, soundName: t.name }),
         h = (0, i.jsxs)(
             "span",
             {
@@ -84,11 +84,11 @@ let z = r.memo(function (e) {
                   type: "button",
                   className: null == r ? H.Vs : H.A,
                   "aria-label": d,
-                  onKeyDown: K,
+                  onKeyDown: G,
                   onClick: (e) => {
                       (e.stopPropagation(),
                           s?.(),
-                          (0, V.A)({ sound: t, channel: null, location_stack: c, location_guild_id: F.A.getGuildId() }),
+                          (0, V.A)({ sound: t, channel: null, location_stack: c, location_guild_id: W.A.getGuildId() }),
                           u());
                   },
                   children: [
@@ -113,11 +113,11 @@ function Z(e) {
         [n, l] = r.useState(0),
         [s, o] = r.useState(null),
         u = r.useRef(null),
-        { isFocusing: h, isHoveringOrFocusing: p } = (0, w.A)(u),
+        { isFocusing: h, isHoveringOrFocusing: p } = (0, L.A)(u),
         S = r.useRef(null),
-        E = (0, R.bG)([L.Ay], () => L.Ay.useReducedMotion),
-        A = "rtl" === (0, x.Y)().direction,
-        { analyticsLocations: y } = (0, a.Ay)(),
+        E = (0, R.bG)([w.Ay], () => w.Ay.useReducedMotion),
+        y = "rtl" === (0, x.Y)().direction,
+        { analyticsLocations: A } = (0, a.Ay)(),
         C = r.useRef(m.INITIAL),
         I = r.useRef(null),
         b = t.length >= 2,
@@ -130,14 +130,14 @@ function Z(e) {
         M = t[D],
         U = t[j],
         V = t[_],
-        W = r.useCallback(
+        F = r.useCallback(
             (e, n) => !!b && null == s && ((C.current = n), E ? l((n) => (n + e + t.length) % t.length) : o(e), !0),
             [b, t.length, s, E],
         );
-    function F(e) {
+    function W(e) {
         let n = (_ + e + t.length) % t.length;
         null != V &&
-            W(e, m.MANUAL) &&
+            F(e, m.MANUAL) &&
             (function (e) {
                 let {
                     currentSound: t,
@@ -154,7 +154,7 @@ function Z(e) {
                     next_slide_index: i,
                     location_stack: r,
                 });
-            })({ currentSound: V, currentSlideIndex: _, nextSound: t[n], nextSlideIndex: n, analyticsLocations: y });
+            })({ currentSound: V, currentSlideIndex: _, nextSound: t[n], nextSlideIndex: n, analyticsLocations: A });
     }
     r.useEffect(() => {
         let e = C.current;
@@ -172,8 +172,8 @@ function Z(e) {
                     advance_type: l,
                     location_stack: i,
                 });
-            })({ sound: V, slideIndex: _, advanceType: e, analyticsLocations: y }));
-    }, [_, V, y]);
+            })({ sound: V, slideIndex: _, advanceType: e, analyticsLocations: A }));
+    }, [_, V, A]);
     let B = r.useCallback(() => {
         null != s && (l(j), o(null));
     }, [s, j]);
@@ -202,34 +202,34 @@ function Z(e) {
     }, [s, B]),
     r.useEffect(() => {
         if (E || p || !b || null != s) return;
-        let e = setInterval(() => W(1, m.AUTO), 3e3);
+        let e = setInterval(() => F(1, m.AUTO), 3e3);
         return () => clearInterval(e);
-    }, [E, p, b, s, W]),
+    }, [E, p, b, s, F]),
     E && null != s && (l(j), o(null)),
     null == M)
         ? null
         : (0, i.jsxs)("div", {
               ref: u,
               role: "group",
-              "aria-roledescription": G.intl.string(Q.default.fUfSsZ),
-              "aria-label": G.intl.string(Q.default.ZDndBD),
+              "aria-roledescription": K.intl.string(Q.default.fUfSsZ),
+              "aria-label": K.intl.string(Q.default.ZDndBD),
               className: g()($.Dk, { [$.$j]: 1 === s, [$.FC]: -1 === s }),
               onKeyDown: function (e) {
                   b &&
                       (e.key === q.ST || e.key === q.Zh) &&
-                      (e.preventDefault(), e.stopPropagation(), F(e.key === (A ? q.Zh : q.ST) ? -1 : 1));
+                      (e.preventDefault(), e.stopPropagation(), W(e.key === (y ? q.Zh : q.ST) ? -1 : 1));
               },
               children: [
                   (0, i.jsx)("div", {
                       className: $.kn,
                       children: (0, i.jsx)(v.K, {
-                          "aria-label": G.intl.string(G.t.vgfxaA),
+                          "aria-label": K.intl.string(K.t.vgfxaA),
                           variant: "icon-only",
                           size: "sm",
                           icon: O.ChevronSmallLeftIcon,
                           disabled: !b,
-                          onKeyDown: K,
-                          onClick: () => F(-1),
+                          onKeyDown: G,
+                          onClick: () => W(-1),
                       }),
                   }),
                   (0, i.jsx)("div", {
@@ -272,20 +272,20 @@ function Z(e) {
                   (0, i.jsx)("div", {
                       className: $.K2,
                       children: (0, i.jsx)(v.K, {
-                          "aria-label": G.intl.string(G.t.XiOHRX),
+                          "aria-label": K.intl.string(K.t.XiOHRX),
                           variant: "icon-only",
                           size: "sm",
                           icon: P.ChevronSmallRightIcon,
                           disabled: !b,
-                          onKeyDown: K,
-                          onClick: () => F(1),
+                          onKeyDown: G,
+                          onClick: () => W(1),
                       }),
                   }),
                   (0, i.jsx)("div", {
                       className: $.uF,
                       "aria-live": h || E ? "polite" : "off",
                       "aria-atomic": "true",
-                      children: G.intl.formatToPlainString(Q.default.gi5HMy, {
+                      children: K.intl.formatToPlainString(Q.default.gi5HMy, {
                           soundName: M.name,
                           position: D + 1,
                           total: t.length,
@@ -316,24 +316,24 @@ function ee(e) {
                       (0, i.jsxs)("div", {
                           className: Y.Zp,
                           children: [
-                              (0, i.jsxs)(A.B, {
+                              (0, i.jsxs)(y.B, {
                                   gap: 12,
                                   justify: "center",
                                   fullWidth: !1,
                                   className: Y.Qs,
                                   children: [
-                                      (0, i.jsxs)(A.B, {
+                                      (0, i.jsxs)(y.B, {
                                           gap: 4,
                                           fullWidth: !1,
                                           children: [
-                                              (0, i.jsxs)(A.B, {
+                                              (0, i.jsxs)(y.B, {
                                                   direction: "horizontal",
                                                   align: "center",
                                                   wrap: !0,
                                                   gap: 4,
                                                   fullWidth: !1,
                                                   children: [
-                                                      (0, i.jsx)(y.NitroWheelIcon, {
+                                                      (0, i.jsx)(A.NitroWheelIcon, {
                                                           size: "xs",
                                                           color: "var(--icon-default)",
                                                       }),
@@ -341,7 +341,7 @@ function ee(e) {
                                                           id: c,
                                                           variant: "heading-xs/semibold",
                                                           color: "text-default",
-                                                          children: G.intl.string(Q.default.zzXrvT),
+                                                          children: K.intl.string(Q.default.zzXrvT),
                                                       }),
                                                       (0, i.jsx)(I.E, { type: "beta", variant: "primary" }),
                                                   ],
@@ -349,7 +349,7 @@ function ee(e) {
                                               (0, i.jsx)(b.E, {
                                                   variant: "body-sm/medium",
                                                   color: "text-default",
-                                                  children: G.intl.format(Q.default.codVim, { count: 10 }),
+                                                  children: K.intl.format(Q.default.codVim, { count: 10 }),
                                               }),
                                           ],
                                       }),
@@ -359,8 +359,8 @@ function ee(e) {
                                                     size: "sm",
                                                     minWidth: 64,
                                                     variant: "secondary",
-                                                    text: G.intl.string(Q.default["2ChYpV"]),
-                                                    onKeyDown: K,
+                                                    text: K.intl.string(Q.default["2ChYpV"]),
+                                                    onKeyDown: G,
                                                     onClick: r,
                                                 })
                                               : (0, i.jsx)(a.f5, {
@@ -369,9 +369,9 @@ function ee(e) {
                                                         size: "sm",
                                                         minWidth: 64,
                                                         subscriptionTier: X.pe.TIER_2,
-                                                        buttonTextOverride: G.intl.string(G.t.hIVbiP),
+                                                        buttonTextOverride: K.intl.string(K.t.hIVbiP),
                                                         premiumModalAnalyticsLocation: J,
-                                                        onKeyDown: K,
+                                                        onKeyDown: G,
                                                         onClick: o,
                                                     }),
                                                 }),
@@ -384,11 +384,11 @@ function ee(e) {
                       (0, i.jsx)("div", {
                           className: Y.VN,
                           children: (0, i.jsx)(v.K, {
-                              "aria-label": G.intl.string(G.t.WAI6xu),
+                              "aria-label": K.intl.string(K.t.WAI6xu),
                               icon: T.XXsmallIcon,
                               variant: "icon-only",
                               size: "sm",
-                              onKeyDown: K,
+                              onKeyDown: G,
                               onClick: l,
                           }),
                       }),
@@ -410,7 +410,7 @@ function ei(e) {
         S.current ||
             ((S.current = !0), x.current?.contains(document.activeElement) === !0 && p(), (0, en.$u)(), f(e), t?.());
     }
-    function A() {
+    function y() {
         (!(function (e) {
             let { guildId: t, soundsCount: n } = e;
             c.default.track(d.HAw.EXPRESSION_PICKER_CATEGORY_SELECTED, {
@@ -433,7 +433,7 @@ function ei(e) {
                 sounds: t,
                 hasNitro: n,
                 onClose: () => E(el.i.USER_DISMISS),
-                onCheckItOutClick: () => E(el.i.TAKE_ACTION, A),
+                onCheckItOutClick: () => E(el.i.TAKE_ACTION, y),
                 onGetNitroClick: () => E(el.i.TAKE_ACTION, () => (0, et.WV)(g)),
             }),
         }),

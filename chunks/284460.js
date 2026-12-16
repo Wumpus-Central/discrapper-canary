@@ -5,18 +5,18 @@ var i = n(435558),
     a = n(478676),
     s = n.n(a),
     o = n(182490);
-let c = {
+let d = {
     ...s().defaultRules.image,
     order: s().defaultRules.link.order - 0.5,
     requiredFirstCharacters: ["!"],
     parse: (e) => ({ type: o.D.TEXT, content: e[0] }),
 };
-var d = n(862316),
+var c = n(862316),
     u = n(605275);
 let g = (0, n(551965).A)([
         l().pick(u.Ay.RULES, ["text", "link"]),
-        { image: c },
-        (0, d.Ay)({ enableBuildOverrides: !1, mustConfirmExternalLink: !0, enableEmojiClick: !1, emojiFocusable: !1 }),
+        { image: d },
+        (0, c.Ay)({ enableBuildOverrides: !1, mustConfirmExternalLink: !0, enableEmojiClick: !1, emojiFocusable: !1 }),
     ]),
     f = r.aV(g);
 function m(e, t) {

@@ -2,7 +2,7 @@ var n = e(557939),
     o = e(250594),
     a = e(503199),
     i = e(496538),
-    p = e(732376);
+    f = e(732376);
 n(
     {
         target: "Array",
@@ -25,8 +25,8 @@ n(
             var t = o(this),
                 e = a(t),
                 n = arguments.length;
-            p(e + n);
-            for (var f = 0; f < n; f++) ((t[e] = arguments[f]), e++);
+            f(e + n);
+            for (var p = 0; p < n; p++) ((t[e] = arguments[p]), e++);
             return (i(t, e), e);
         },
     },

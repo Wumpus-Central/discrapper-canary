@@ -1,27 +1,27 @@
 var n = i(855986),
     l = i(945810),
     s = i(598476),
-    r = i(287809);
-let a = { enabled: !1 },
-    d = { 0: a, 1: { enabled: !0 } },
-    o = (0, l.mj)({ name: "2026-10-profile-read-state", kind: "user", defaultConfig: a, variations: d });
+    a = i(287809);
+let r = { enabled: !1 },
+    d = { 0: r, 1: { enabled: !0 } },
+    o = (0, l.mj)({ name: "2026-10-profile-read-state", kind: "user", defaultConfig: r, variations: d });
 function u() {
-    let t = r.default.getCurrentUser()?.id;
-    if (null == t) return null;
-    let e = s.A.getAssignment("user", t, o.definition.name);
-    return e?.variantId == null || e.useAsEligibility ? null : (d[e.variantId] ?? null);
+    let e = a.default.getCurrentUser()?.id;
+    if (null == e) return null;
+    let t = s.A.getAssignment("user", e, o.definition.name);
+    return t?.variantId == null || t.useAsEligibility ? null : (d[t.variantId] ?? null);
 }
 i.d(
-    e,
+    t,
     {},
     {
         aS: u,
         bq: function () {
-            return (0, n.bG)([r.default, s.A], u);
+            return (0, n.bG)([a.default, s.A], u);
         },
-        kM: function (t) {
-            let { location: e } = t;
-            return (o.useConfig({ location: e }), null);
+        kM: function (e) {
+            let { location: t } = e;
+            return (o.useConfig({ location: t }), null);
         },
     },
 );

@@ -19,8 +19,8 @@ var i = n(477900),
     y = n(477782),
     x = n(140735),
     _ = n(554375),
-    j = n(817281),
-    C = n(4703),
+    C = n(817281),
+    j = n(4703),
     S = n(121681),
     N = n(7584),
     v = n(690521),
@@ -29,8 +29,8 @@ var i = n(477900),
     O = n(698279),
     T = n(522174),
     k = n(146587),
-    w = n(549312);
-let L = f.A.convert.fromCodePoint("1f44b"),
+    L = n(549312);
+let w = f.A.convert.fromCodePoint("1f44b"),
     P = [
         { order: b.h.DEFAULT, label: k.t.bBvAEH, icon: h.ListBulletsIcon },
         { order: b.h.NEWEST, label: T.default.L7XfA6, icon: g.SparklesIcon },
@@ -39,11 +39,11 @@ let L = f.A.convert.fromCodePoint("1f44b"),
         { order: b.h.ALPHABETICAL, label: T.default.LzorWu, icon: I.LettersIcon },
     ];
 function M(e) {
-    return v.Ay.getURL(L + e);
+    return v.Ay.getURL(w + e);
 }
 function D(e) {
     let { surrogate: t } = e;
-    return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", className: w.N, src: M(t) });
+    return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", className: L.N, src: M(t) });
 }
 function U(e) {
     return "sticker" === e.type ? O.kx.STICKER : O.kx.EMOJI;
@@ -85,7 +85,7 @@ function G(e) {
                                                   to_sort_order: n,
                                                   tab: a,
                                               }),
-                                          j.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
+                                          C.Ay.updatedUnsyncedSettings({ emojiPickerSortOrder: n }));
                                   },
                               },
                               n,
@@ -106,7 +106,7 @@ function G(e) {
                                   {
                                       id: `skin-tone-${"" === e ? "default" : e}`,
                                       group: "emoji-skin-tone",
-                                      void_label: (0, i.jsx)(x.A, { children: (0, C.r)(e) }),
+                                      void_label: (0, i.jsx)(x.A, { children: (0, j.r)(e) }),
                                       leftIcon: (0, i.jsx)(D, { surrogate: e }),
                                       leadingAccessory: { type: "emoji", src: M(e) },
                                       checked: r === e,

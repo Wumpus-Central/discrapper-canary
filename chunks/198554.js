@@ -30,8 +30,8 @@ let S = function (e) {
             actions: g,
             handleEditModal: S,
             keyboardModeEnabled: E,
-            onKeyDown: A,
-            draftType: y,
+            onKeyDown: y,
+            draftType: A,
             size: C = 1,
             ref: I,
         } = e,
@@ -73,21 +73,21 @@ let S = function (e) {
                 if (E) {
                     switch (e.which) {
                         case f.Ks6.D:
-                            (e.preventDefault(), c.A.remove(n, t, y));
+                            (e.preventDefault(), c.A.remove(n, t, A));
                             return;
                         case f.Ks6.E:
                             null != S && (e.preventDefault(), S(e));
                             return;
                         case f.Ks6.BACKSPACE:
                             e.ctrlKey
-                                ? (e.preventDefault(), c.A.clearAll(n, y))
-                                : (e.preventDefault(), c.A.remove(n, t, y));
+                                ? (e.preventDefault(), c.A.clearAll(n, A))
+                                : (e.preventDefault(), c.A.remove(n, t, A));
                             return;
                         case f.Ks6.ARROW_UP:
                             if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
                             (e.preventDefault(), h._.dispatchToLastSubscribed(f.jej.FOCUS_MESSAGES, { atEnd: !0 }));
                     }
-                    A?.(e);
+                    y?.(e);
                 }
             },
             className: a()(p.Se, l),

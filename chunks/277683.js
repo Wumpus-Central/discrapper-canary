@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => v, Q9: () => M, W: () => w }), n(321073));
+(n.d(t, { Ay: () => v, Q9: () => M, W: () => L }), n(321073));
 var l = n(626551),
     i = n(635377),
     r = n.n(i),
@@ -16,8 +16,8 @@ var l = n(626551),
     x = n(323350),
     S = n(35277),
     E = n(339200),
-    A = n(551483),
-    y = n(891031),
+    y = n(551483),
+    A = n(891031),
     C = n(611818);
 let I = new o.Vy("withCodeBlocks"),
     b = new Set(["line"]),
@@ -182,7 +182,7 @@ function k(e, t) {
             if (null != i && "ansi" === (0, d.py)(i)) {
                 let t = (function (e, t) {
                     let n = a()(e),
-                        i = L.get(n);
+                        i = w.get(n);
                     if (null != i && i.length === t) return i;
                     let r = [[]],
                         s = 0;
@@ -200,11 +200,11 @@ function k(e, t) {
                     }
                     let u = 0;
                     for (let t of (0, l.$M)(e)) {
-                        o(e.substring(u, t.position), [y.ansiControlSequence]);
+                        o(e.substring(u, t.position), [A.ansiControlSequence]);
                         let n = (0, d.OT)(t);
                         (o(t.value, null != n ? [C.ansi] : [], n), (u = t.position + t.value.length));
                     }
-                    return (o(e.substring(u), [y.ansiControlSequence]), r.length !== t) ? null : (L.set(n, r), r);
+                    return (o(e.substring(u), [A.ansiControlSequence]), r.length !== t) ? null : (w.set(n, r), r);
                 })(e, n.length);
                 for (let e = 0; e < n.length; e++) n[e].hljsTypes = t?.[e] ?? [];
             } else
@@ -318,15 +318,15 @@ let _ = { max: 250, maxAge: +f.A.Millis.MINUTE, updateAgeOnGet: !0 },
 (0, h.cP)(() => {
     j.reset();
 });
-let L = new (r())(_);
-function w(e, t) {
+let w = new (r())(_);
+function L(e, t) {
     let n = (0, g.p0)(e);
     return null != n && null != (0, g.Sd)(e) ? (0, g.tA)(n, t) : D(e, t);
 }
 function D(e, t) {
     let n = 0;
     for (let l of E.VW.nodes(e, {
-        at: { anchor: { path: A.fP, offset: 0 }, focus: t },
+        at: { anchor: { path: y.fP, offset: 0 }, focus: t },
         mode: "lowest",
         match: (e) => E.l5.isText(e),
     })) {

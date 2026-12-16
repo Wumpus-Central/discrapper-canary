@@ -49,44 +49,44 @@ var r = n(72408),
         !0),
     (A["[object Error]"] = A[E] = A["[object WeakMap]"] = !1),
     (e.exports = function e(t, n, P, C, R, j) {
-        var D,
-            M = 1 & n,
+        var M,
+            D = 1 & n,
             z = 2 & n,
             N = 4 & n;
-        if ((P && (D = R ? P(t, C, R, j) : P(t)), void 0 !== D)) return D;
+        if ((P && (M = R ? P(t, C, R, j) : P(t)), void 0 !== M)) return M;
         if (!w(t)) return t;
         var L = g(t);
         if (L) {
-            if (((D = m(t)), !M)) return l(t, D);
+            if (((M = m(t)), !D)) return l(t, M);
         } else {
-            var I = p(t),
-                U = I == E || "[object GeneratorFunction]" == I;
-            if (b(t)) return s(t, M);
-            if (I == T || I == O || (U && !R)) {
-                if (((D = z || U ? {} : v(t)), !M)) return z ? f(t, u(D, t)) : c(t, o(D, t));
+            var U = p(t),
+                I = U == E || "[object GeneratorFunction]" == U;
+            if (b(t)) return s(t, D);
+            if (U == T || U == O || (I && !R)) {
+                if (((M = z || I ? {} : v(t)), !D)) return z ? f(t, u(M, t)) : c(t, o(M, t));
             } else {
-                if (!A[I]) return R ? t : {};
-                D = y(t, I, M);
+                if (!A[U]) return R ? t : {};
+                M = y(t, U, D);
             }
         }
         j || (j = new r());
         var F = j.get(t);
         if (F) return F;
-        (j.set(t, D),
+        (j.set(t, M),
             k(t)
                 ? t.forEach(function (r) {
-                      D.add(e(r, n, P, r, t, j));
+                      M.add(e(r, n, P, r, t, j));
                   })
                 : _(t) &&
                   t.forEach(function (r, i) {
-                      D.set(i, e(r, n, P, i, t, j));
+                      M.set(i, e(r, n, P, i, t, j));
                   }));
         var Y = N ? (z ? h : d) : z ? S : x,
             $ = L ? void 0 : Y(t);
         return (
             i($ || t, function (r, i) {
-                ($ && (r = t[(i = r)]), a(D, i, e(r, n, P, i, t, j)));
+                ($ && (r = t[(i = r)]), a(M, i, e(r, n, P, i, t, j)));
             }),
-            D
+            M
         );
     }));

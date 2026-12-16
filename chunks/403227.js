@@ -20,10 +20,10 @@ var s = i(477900),
     b = i(77528),
     E = i(331322),
     T = i(805251),
-    I = i(834730),
-    C = i(76573),
-    v = i(728666),
-    R = i(427262),
+    C = i(834730),
+    I = i(76573),
+    R = i(728666),
+    v = i(427262),
     _ = i(622017),
     y = i(113090),
     P = i(88001),
@@ -36,24 +36,24 @@ let M = function (e, t) {
                     arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                 { premiumGroupMembership: i } = (0, y.A)({ useCachedData: e, fetch: t }),
                 { premiumGroupMembers: s } = (0, _.A)(i?.subscriptionId ?? null, { useCachedData: e, fetch: t });
-            return s?.primary != null ? (0, R.$3)(s?.primary) : null;
-        })({ useCachedData: !0, fetch: e === C.qT.MEMBER }),
+            return s?.primary != null ? (0, v.$3)(s?.primary) : null;
+        })({ useCachedData: !0, fetch: e === I.qT.MEMBER }),
         n = (0, r.bG)([f.A], () => f.A.getPremiumGroupSubscription());
-    return e === C.qT.UNSPECIFIED
+    return e === I.qT.UNSPECIFIED
         ? null
         : {
               subheaderString:
                   null ==
                   (i =
-                      e === C.qT.PRIMARY
-                          ? (0, v.bV)(n, { withIntervals: !0 })
+                      e === I.qT.PRIMARY
+                          ? (0, R.bV)(n, { withIntervals: !0 })
                           : null == s
                             ? null
                             : D.intl.format(S.default.Nu9LNm, { primaryName: s, premiumGroupProductName: (0, P.DP)() }))
                       ? "..."
                       : i,
               bodyString:
-                  e === C.qT.PRIMARY
+                  e === I.qT.PRIMARY
                       ? D.intl.format(S.default["+R/K74"], {
                             helpCenterLink: P.TE,
                             premiumGroupProductName: (0, P.DP)(),
@@ -80,19 +80,19 @@ function k(e) {
                     (0, s.jsx)(T.E, { type: "beta", variant: "expressive" }),
                 ],
             }),
-            (0, s.jsx)(I.E, { variant: "body-md/medium", className: O.m_, color: "text-default", children: a }),
-            (0, s.jsx)(I.E, { variant: "body-md/medium", color: "text-default", children: r }),
+            (0, s.jsx)(C.E, { variant: "body-md/medium", className: O.m_, color: "text-default", children: a }),
+            (0, s.jsx)(C.E, { variant: "body-md/medium", color: "text-default", children: r }),
         ],
     });
 }
-var L = i(194509),
-    U = i(396375),
+var U = i(194509),
+    L = i(396375),
     w = i(511484),
     G = i(774774),
     B = i(933832),
     H = i(140735),
-    F = i(789645),
-    V = i(143133),
+    V = i(789645),
+    F = i(143133),
     W = i(773669),
     z = i(580630),
     K = i(515981),
@@ -104,7 +104,7 @@ var q = i(290782),
     J = i(45526);
 function Q(e) {
     let { text: t, badge: i, variant: n } = e;
-    return (0, s.jsxs)(I.E, {
+    return (0, s.jsxs)(C.E, {
         color: "text-default",
         variant: null != n ? n : "body-sm/normal",
         children: [t, " ", i],
@@ -112,7 +112,7 @@ function Q(e) {
 }
 function $(e) {
     let { text: t, variant: i } = e;
-    return (0, s.jsx)(I.E, { color: "text-strong", variant: null != i ? i : "body-md/semibold", children: t });
+    return (0, s.jsx)(C.E, { color: "text-strong", variant: null != i ? i : "body-md/semibold", children: t });
 }
 function ee(e) {
     let { includes: t } = e;
@@ -130,7 +130,7 @@ function ee(e) {
           })
         : (0, s.jsxs)(s.Fragment, {
               children: [
-                  (0, s.jsx)(F.XSmallIcon, { size: "md", color: "currentColor", className: J.ut, "aria-hidden": !0 }),
+                  (0, s.jsx)(V.XSmallIcon, { size: "md", color: "currentColor", className: J.ut, "aria-hidden": !0 }),
                   (0, s.jsx)(H.A, { children: D.intl.string(D.t.l4qZrp) }),
               ],
           });
@@ -202,10 +202,10 @@ let ea = function (e) {
         E,
         T,
         {
-            className: I,
-            hideCTAs: C = !1,
-            headingOverride: v,
-            hidePill: R = !1,
+            className: C,
+            hideCTAs: I = !1,
+            headingOverride: R,
+            hidePill: v = !1,
             selectedPlanColumnClassName: _,
             selectedPlanTier: y = Y.PremiumTypes.TIER_2,
         } = e,
@@ -215,7 +215,7 @@ let ea = function (e) {
         O = (0, u.Ay)(),
         B = (0, c.q)(O),
         H = (0, r.bG)([h.default], () => h.default.getCurrentUser()),
-        F = null != H && H.isPremiumWithPremiumGroup(),
+        V = null != H && H.isPremiumWithPremiumGroup(),
         ea = (0, N.YE)(H, Y.PremiumTypes.TIER_2),
         el = (0, b.V)(),
         er = el?.subscriptionTrial?.skuId,
@@ -248,7 +248,7 @@ let ea = function (e) {
                     column2: (0, s.jsx)(ee, { includes: !0 }),
                 },
                 3: {
-                    label: (0, s.jsx)(Q, { text: D.intl.string((0, V.dU)(D.t.OuItFi, q.default.LoIHAO)) }),
+                    label: (0, s.jsx)(Q, { text: D.intl.string((0, F.dU)(D.t.OuItFi, q.default.LoIHAO)) }),
                     column1: (0, s.jsx)(ee, { includes: !0 }),
                     column2: (0, s.jsx)(ee, { includes: !0 }),
                 },
@@ -418,10 +418,10 @@ let ea = function (e) {
             variant: "heading-lg/semibold",
             children: D.intl.string(D.t.ED4UVD),
         }),
-        column1: (0, s.jsx)(ei, { premiumType: Y.PremiumTypes.TIER_0, isPremiumGroup: F }),
-        column2: (0, s.jsx)(ei, { premiumType: Y.PremiumTypes.TIER_2, isPremiumGroup: F }),
+        column1: (0, s.jsx)(ei, { premiumType: Y.PremiumTypes.TIER_0, isPremiumGroup: V }),
+        column2: (0, s.jsx)(ei, { premiumType: Y.PremiumTypes.TIER_2, isPremiumGroup: V }),
     };
-    (C
+    (I
         ? eh.push({
               label: null,
               column1: null,
@@ -436,40 +436,40 @@ let ea = function (e) {
               column1: (0, s.jsxs)(s.Fragment, {
                   children: [
                       er === Y.pe.TIER_2
-                          ? (0, s.jsx)(U.A, {
+                          ? (0, s.jsx)(L.A, {
                                 className: J.x6,
                                 subscriptionTier: Y.pe.TIER_0,
                                 showIcon: !1,
                                 look: o.pR.OUTLINED,
                                 color: B ? o.XD.BRAND : o.XD.WHITE,
                             })
-                          : (0, s.jsx)(U.A, { className: J.x6, subscriptionTier: Y.pe.TIER_0, showIcon: !1 }),
+                          : (0, s.jsx)(L.A, { className: J.x6, subscriptionTier: Y.pe.TIER_0, showIcon: !1 }),
                       ec === Y.PremiumTypes.TIER_2 || null != er
                           ? null
-                          : (0, s.jsx)(L.A, { className: J.x6, subscriptionTier: Y.pe.TIER_0 }),
+                          : (0, s.jsx)(U.A, { className: J.x6, subscriptionTier: Y.pe.TIER_0 }),
                   ],
               }),
               column2: (0, s.jsxs)(s.Fragment, {
                   children: [
                       er === Y.pe.TIER_0
-                          ? (0, s.jsx)(U.A, {
+                          ? (0, s.jsx)(L.A, {
                                 className: J.x6,
                                 subscriptionTier: Y.pe.TIER_2,
                                 showIcon: !1,
                                 look: o.pR.OUTLINED,
                                 color: B ? o.XD.BRAND : o.XD.WHITE,
                             })
-                          : (0, s.jsx)(U.A, { className: J.x6, subscriptionTier: Y.pe.TIER_2, showIcon: !1 }),
+                          : (0, s.jsx)(L.A, { className: J.x6, subscriptionTier: Y.pe.TIER_2, showIcon: !1 }),
                       ec === Y.PremiumTypes.TIER_0 || null != er
                           ? null
-                          : (0, s.jsx)(L.A, { className: J.x6, subscriptionTier: Y.pe.TIER_2 }),
+                          : (0, s.jsx)(U.A, { className: J.x6, subscriptionTier: Y.pe.TIER_2 }),
                   ],
               }),
               withBottomBorder: !1,
               withBottomBorderRadius: !0,
               buttonsRow: null == er,
           }),
-        (T = R
+        (T = v
             ? null
             : null != er || null != ec
               ? (0, s.jsx)(G.HU, {
@@ -491,19 +491,19 @@ let ea = function (e) {
     return (0, s.jsx)(x.f5, {
         value: P,
         children: (0, s.jsxs)("div", {
-            className: l()(J.zr, I),
+            className: l()(J.zr, C),
             "data-testid": "v2-marketing-page-comparison-table",
             children: [
                 (0, s.jsx)(d.D, {
                     className: l()(J.Qw, J.__invalid_textColor),
                     variant: "heading-xxl/semibold",
-                    children: v ?? D.intl.string(D.t.FIbMh9),
+                    children: R ?? D.intl.string(D.t.FIbMh9),
                 }),
-                F && (0, s.jsx)(k, { premiumGroupRole: H.premiumGroupRole, className: J.vg }),
+                V && (0, s.jsx)(k, { premiumGroupRole: H.premiumGroupRole, className: J.vg }),
                 (0, s.jsxs)("div", {
                     className: J.wY,
                     children: [
-                        (0, s.jsx)("div", { className: l()(_, { [J.A9]: eN, [J.ce]: !eN && !F }), children: !eN && T }),
+                        (0, s.jsx)("div", { className: l()(_, { [J.A9]: eN, [J.ce]: !eN && !V }), children: !eN && T }),
                         (0, s.jsxs)("table", {
                             className: J.tp,
                             children: [

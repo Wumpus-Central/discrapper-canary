@@ -1,7 +1,7 @@
 var n = l(582128),
     i = l(136722),
-    a = l(855986),
-    r = l(778858),
+    r = l(855986),
+    a = l(778858),
     s = l(587895);
 l(47167);
 var u = l(734057);
@@ -24,7 +24,7 @@ l.d(
     {},
     {
         Q_: function (e, t, l, m) {
-            let v = (0, a.bG)(
+            let v = (0, r.bG)(
                     [p.Ay, s.A],
                     () => {
                         let t = p.Ay.getProject(e);
@@ -37,9 +37,9 @@ l.d(
                 b = m.length > 0;
             return (
                 n.useEffect(() => {
-                    b && null != t && null != v && !o.Ay.isMember(t, v) && r.A.requestMembersById(t, [v]);
+                    b && null != t && null != v && !o.Ay.isMember(t, v) && a.A.requestMembersById(t, [v]);
                 }, [v, t, b]),
-                (0, a.bG)(
+                (0, r.bG)(
                     [u.A, o.Ay, d.A, c.A],
                     () => {
                         if (null == t || 0 === m.length) return !1;
@@ -50,13 +50,13 @@ l.d(
                             return (
                                 null != n &&
                                 !(function (e, t, l, n) {
-                                    let a =
+                                    let r =
                                         e.type === h.rbe.GUILD_VOICE || e.type === h.rbe.GUILD_STAGE_VOICE
                                             ? h.xBc.VIEW_CHANNEL
                                             : g;
-                                    if (null != l && n) return f.$3({ permission: a, user: l, context: e });
-                                    let r = e.permissionOverwrites[t]?.deny ?? i.BY;
-                                    return !i.X8(r, a);
+                                    if (null != l && n) return f.$3({ permission: r, user: l, context: e });
+                                    let a = e.permissionOverwrites[t]?.deny ?? i.BY;
+                                    return !i.X8(a, r);
                                 })(n, t, v, e)
                             );
                         });
@@ -73,7 +73,7 @@ l.d(
         },
         TN: v,
         Tj: function (e, t) {
-            return (0, a.bG)([p.Ay], () => (0, m.Ux)(p.Ay.getProject(e), t), [t, e]);
+            return (0, r.bG)([p.Ay], () => (0, m.Ux)(p.Ay.getProject(e), t), [t, e]);
         },
         U5: function (e, t) {
             return t.length < 25 ? [...e] : e.map((e) => (t.includes(e.id) ? e : { ...e, disabled: !0 }));

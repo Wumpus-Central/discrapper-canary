@@ -1,4 +1,4 @@
-n.d(t, { A: () => K });
+n.d(t, { A: () => G });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -16,8 +16,8 @@ var l = n(477900),
     x = n(579940),
     S = n(915089),
     E = n(462446),
-    A = n(750506),
-    y = n(513609),
+    y = n(750506),
+    A = n(513609),
     C = n(71393),
     I = n(597184),
     b = n(105330),
@@ -30,18 +30,18 @@ var l = n(477900),
     R = n(576705),
     O = n(351906),
     P = n(287809),
-    L = n(31498),
-    w = n(116903),
+    w = n(31498),
+    L = n(116903),
     D = n(741918),
     M = n(267102),
     U = n(652215),
     V = n(307731);
-let W = new Map([["thread", new Set(["name"])]]);
-var F = n(5867),
+let F = new Map([["thread", new Set(["name"])]]);
+var W = n(5867),
     B = n(940169);
-function K(e) {
-    var t, n, r, K;
-    let G,
+function G(e) {
+    var t, n, r, G;
+    let K,
         H,
         { ref: z, ...q } = e,
         { channel: Q, type: $, editorHeight: Z, onVisibilityChange: X, editorScrollerRef: Y, barsHeight: J } = q,
@@ -50,7 +50,7 @@ function K(e) {
         en = i.useRef(null),
         [el, ei, er] = (function (e, t, n) {
             let { channel: l, type: r } = e,
-                [s, a] = i.useState(() => (0, L.Ur)()),
+                [s, a] = i.useState(() => (0, w.Ur)()),
                 u = (0, N.A)(),
                 c = (0, o.bG)([j.Ay, P.default], () => {
                     let e = P.default.getCurrentUser();
@@ -73,7 +73,7 @@ function K(e) {
                     () =>
                         f?.untranslatedName != null &&
                         m?.name != null &&
-                        (W.get(f.untranslatedName)?.has(m.name) ?? !1),
+                        (F.get(f.untranslatedName)?.has(m.name) ?? !1),
                     [f?.untranslatedName, m?.name],
                 ),
                 g = (function (e) {
@@ -96,7 +96,7 @@ function K(e) {
                             (u.setFocus(e.toString()), r?.(e));
                         }
                     }
-                    let u = (0, w.Ay)({
+                    let u = (0, L.Ay)({
                             id: t,
                             isEnabled: l.isVisible,
                             orientation: D.Gl.VERTICAL,
@@ -120,12 +120,12 @@ function K(e) {
                         }, [l.query?.type, l.query?.queryText, l.query?.isLoading, l.isVisible, l.isInitialAfterError]),
                         u
                     );
-                })({ navId: "channel-autocomplete", scrollerRef: n, state: s, onFocus: (e) => y.setSelectedIndex(e) }),
+                })({ navId: "channel-autocomplete", scrollerRef: n, state: s, onFocus: (e) => A.setSelectedIndex(e) }),
                 x = e.editorRef.current?.getCurrentWord(),
                 S = e.editorRef.current?.getSlateEditor(),
                 E = null;
-            null != S && (E = _.VW.getSelectedParentOfType(S, L.mk)?.[0] ?? null);
-            let A = {
+            null != S && (E = _.VW.getSelectedParentOfType(S, w.mk)?.[0] ?? null);
+            let y = {
                     ...e,
                     navigator: g,
                     activeCommand: f,
@@ -148,41 +148,41 @@ function K(e) {
                             ? (0, v.AA)({ [m.name]: e.editorRef.current?.getCurrentCommandOptionValue() ?? [] }, m.name)
                             : "",
                 },
-                [y] = i.useState(() => new L.Ay(A));
+                [A] = i.useState(() => new w.Ay(y));
             return (
                 i.useEffect(() => {
-                    y.updateProps(A);
+                    A.updateProps(y);
                 }),
-                i.useImperativeHandle(t, () => y, [y]),
-                i.useEffect(() => () => y.unmount(), [y]),
+                i.useImperativeHandle(t, () => A, [A]),
+                i.useEffect(() => () => A.unmount(), [A]),
                 i.useEffect(() => {
                     function e(e) {
                         return a(e);
                     }
                     return (
-                        y.on("change", e),
-                        y.on("update", u),
+                        A.on("change", e),
+                        A.on("update", u),
                         () => {
-                            (y.off("change", e), y.off("update", u));
+                            (A.off("change", e), A.off("update", u));
                         }
                     );
-                }, [u, y]),
+                }, [u, A]),
                 i.useEffect(() => {
                     let e = s.query?.typeInfo.stores;
                     if (null != e) {
                         function t() {
-                            return y.queryResults();
+                            return A.queryResults();
                         }
                         for (let n of e) n.addChangeListener(t);
                         return () => {
                             for (let n of e) n.removeChangeListener(t);
                         };
                     }
-                }, [y, s.query?.typeInfo]),
-                [s, y, g]
+                }, [A, s.query?.typeInfo]),
+                [s, A, g]
             );
         })({ ...q, guild: et }, z, en),
-        es = $.autocomplete?.forceChatLayer ? y.Ay : A.Ay,
+        es = $.autocomplete?.forceChatLayer ? A.Ay : y.Ay,
         ea = i.useMemo(() => {
             if (!el.isVisible || el.query?.type !== I.DB.MENTIONS) return null;
             let e = el.query.results.users;
@@ -194,14 +194,14 @@ function K(e) {
             );
         }, [el.isVisible, el.query]);
     ((t = Q.guild_id),
-        (G = (0, E.A)(t)),
+        (K = (0, E.A)(t)),
         i.useEffect(() => {
-            null == ea ? G.cancel() : G(ea);
-        }, [ea, G]));
+            null == ea ? K.cancel() : K(ea);
+        }, [ea, K]));
     let eo = q.focused && null == q.expressionPickerView && el.query?.type === I.DB.MENTIONS ? el.query : null;
     ((n = null != eo),
         (r = null == eo || eo.isLoading ? null : eo.queryText),
-        (K = eo?.resultCount ?? 0),
+        (G = eo?.resultCount ?? 0),
         (H = i.useRef(null)),
         i.useEffect(() => {
             if (!n) {
@@ -211,16 +211,16 @@ function K(e) {
             if (null == r) return;
             let e = H.current,
                 t = e?.query === r;
-            if (t && (e.resultCount === K || e.wasCorrected)) return;
+            if (t && (e.resultCount === G || e.wasCorrected)) return;
             let l = setTimeout(
                 () => {
-                    ((H.current = { query: r, resultCount: K, wasCorrected: t }),
-                        m.O.announce(p.intl.formatToPlainString(p.t.VRczbQ, { count: K }), "polite"));
+                    ((H.current = { query: r, resultCount: G, wasCorrected: t }),
+                        m.O.announce(p.intl.formatToPlainString(p.t.VRczbQ, { count: G }), "polite"));
                 },
-                0 === K ? 1500 : 500,
+                0 === G ? 1500 : 500,
             );
             return () => clearTimeout(l);
-        }, [n, r, K]));
+        }, [n, r, G]));
     let eu = (0, g.aI)(el.selectedIndex);
     (0, x.gf)(ee, el.isVisible, eu);
     let ec = (0, b.l)({ editorHeight: Z, type: $, state: el }),
@@ -229,7 +229,7 @@ function K(e) {
             () => {
                 let e = h.Ay.getSelfEmbeddedActivityForChannel(Q.id),
                     t = h.Ay.getActivityPanelMode();
-                return (0, d.AX)(Q) && null != e && (0, f.H)(e.location) === Q.id && t === F.Gd.PANEL;
+                return (0, d.AX)(Q) && null != e && (0, f.H)(e.location) === Q.id && t === W.Gd.PANEL;
             },
             [Q],
         ),

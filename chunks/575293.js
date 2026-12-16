@@ -15,8 +15,8 @@ var l = n(477900),
     x = n(47167),
     S = n(713654),
     E = n(418842),
-    A = n(734057),
-    y = n(696451),
+    y = n(734057),
+    A = n(696451),
     C = n(71393),
     I = n(225142),
     b = n(374084),
@@ -29,7 +29,7 @@ var l = n(477900),
 let R = { compact: 58, cozy: 74, default: 64 };
 function O(e) {
     let { action: t } = e,
-        n = (0, o.bG)([A.A], () => A.A.getChannel(t.channelId)),
+        n = (0, o.bG)([y.A], () => y.A.getChannel(t.channelId)),
         i = (0, x.Ay)(n, !0);
     return null == n
         ? (0, l.jsx)(u.E, {
@@ -45,7 +45,7 @@ function O(e) {
 }
 function P(e) {
     let { channelId: t, emojiId: n, emojiName: i } = e,
-        r = (0, o.bG)([A.A], () => A.A.getChannel(t));
+        r = (0, o.bG)([y.A], () => y.A.getChannel(t));
     if (null == r) return null;
     let s = (0, S.gU)(r) ?? c.TextIcon;
     return (0, l.jsx)(T.A, {
@@ -55,38 +55,38 @@ function P(e) {
         defaultComponent: (0, l.jsx)(s, { className: j.p }),
     });
 }
-function L(e) {
+function w(e) {
     let { guildId: t, channel: n, className: r } = e,
         { channelAction: c, completed: x } = (0, N.j4)(t, n),
         S = (0, N.Lr)(t, c?.channelId),
-        A = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
-        y = c?.actionType === b.NewMemberActionTypes.VIEW,
+        y = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
+        A = c?.actionType === b.NewMemberActionTypes.VIEW,
         C = (0, d.r)(h.A.colors.WHITE),
         v = R[(0, E.C)()],
         [T, k] = i.useState(!1),
-        [L] = i.useState(new a.A.Value(0)),
-        [w] = i.useState(new a.A.Value(0));
+        [w] = i.useState(new a.A.Value(0)),
+        [L] = i.useState(new a.A.Value(0));
     (i.useEffect(() => {
         x
-            ? a.A.timing(L, { toValue: 0, duration: A ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !y }).start(() =>
+            ? a.A.timing(w, { toValue: 0, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !A }).start(() =>
                   k(!0),
               )
-            : a.A.timing(L, { toValue: 1, duration: A ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
-    }, [x, L, y, A]),
+            : a.A.timing(w, { toValue: 1, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
+    }, [x, w, A, y]),
         i.useEffect(() => {
-            x && T && a.A.timing(w, { toValue: 1, duration: 350 * !A, easing: a.A.Easing.quad, delay: 400 }).start();
-        }, [x, w, T, A]));
+            x && T && a.A.timing(L, { toValue: 1, duration: 350 * !y, easing: a.A.Easing.quad, delay: 400 }).start();
+        }, [x, L, T, y]));
     let D = i.useCallback(() => {
         null != S && (0, I.qo)(t, S.channelId);
     }, [t, S]);
-    return null == c || (y && !T)
+    return null == c || (A && !T)
         ? null
         : (0, l.jsx)("div", {
               className: s()(j.kL, r),
               children:
                   T && null != S
                       ? (0, l.jsx)(a.A.div, {
-                            style: { marginBottom: w.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
+                            style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
                             children: (0, l.jsxs)(f.D, {
                                 className: s()(j.vK, j.vk, { [j.pJ]: n.isForumChannel() }),
                                 onClick: D,
@@ -120,7 +120,7 @@ function L(e) {
                         })
                       : (0, l.jsxs)(a.A.div, {
                             className: s()(j.vK, { [j.pJ]: n.isForumChannel() }),
-                            style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
+                            style: { marginBottom: w.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
                             children: [
                                 (0, l.jsx)(P, {
                                     channelId: c.channelId,
@@ -163,10 +163,10 @@ n.d(
         A: function (e) {
             let { guildId: t, channel: n, className: i } = e,
                 r = (0, v.d)(t),
-                s = (0, o.bG)([y.Ay], () => y.Ay.getSelfMember(t)?.isPending === !0),
+                s = (0, o.bG)([A.Ay], () => A.Ay.getSelfMember(t)?.isPending === !0),
                 a = (0, N.jY)(t),
                 u = (0, o.bG)([C.A], () => C.A.getGuild(t)?.features.has(k.GuildFeatures.GUILD_SERVER_GUIDE));
-            return a || s || !r || !u ? null : (0, l.jsx)(L, { guildId: t, channel: n, className: i });
+            return a || s || !r || !u ? null : (0, l.jsx)(w, { guildId: t, channel: n, className: i });
         },
     },
 );

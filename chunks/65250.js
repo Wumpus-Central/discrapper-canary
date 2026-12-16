@@ -16,8 +16,8 @@ var l,
     x = n(478531),
     S = n(607470),
     E = n(274652),
-    A = n(129230),
-    y = n(652215),
+    y = n(129230),
+    A = n(652215),
     C =
         (((l = {}).DRAFT_ATTACHMENT = "draft_attachment"),
         (l.MEDIA_KEYBOARD = "media_keyboard"),
@@ -34,7 +34,7 @@ var l,
     R = n(636107),
     O = n(429955);
 let P = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
-function L(e) {
+function w(e) {
     let { alt: t, spoiler: n, renderContent: l, size: s } = e,
         [o, u] = r.useState(!1);
     return (0, i.jsx)(b.Bs.Provider, {
@@ -70,7 +70,7 @@ function L(e) {
         }),
     });
 }
-function w(e) {
+function L(e) {
     let { file: t, alt: n, spoiler: l, size: s = _.L.MEDIUM, onMouseEnter: o } = e,
         [c, d] = r.useState(),
         [h, f] = r.useState({ width: 0, height: 0 }),
@@ -132,7 +132,7 @@ function w(e) {
             className: O.clickableMedia,
             "aria-label": S,
             tabIndex: -1,
-            children: (0, i.jsx)(L, { size: s, alt: n, spoiler: l, renderContent: p }),
+            children: (0, i.jsx)(w, { size: s, alt: n, spoiler: l, renderContent: p }),
         }),
     });
 }
@@ -164,7 +164,7 @@ function D(e) {
             onMouseEnter: o,
             className: O.mediaContainer,
             children: [
-                (0, i.jsx)(L, {
+                (0, i.jsx)(w, {
                     size: s,
                     alt: n,
                     spoiler: l,
@@ -205,7 +205,7 @@ function M(e) {
     return t.isPreparing
         ? (0, i.jsx)(c.E, { variant: "body-sm/normal", children: j.intl.string(j.t.jfKTes) })
         : t.isImage && t.item.platform === E.x.WEB
-          ? (0, i.jsx)(w, { file: t.item.file, alt: t.description, spoiler: t.spoiler, size: n, onMouseEnter: l })
+          ? (0, i.jsx)(L, { file: t.item.file, alt: t.description, spoiler: t.spoiler, size: n, onMouseEnter: l })
           : !u && t.isVideo && t.item.platform === E.x.WEB
             ? (0, i.jsx)(D, {
                   file: t.item.file,
@@ -246,8 +246,8 @@ function U(e) {
         } = e,
         T = null != b,
         P = S === _.L.SMALL,
-        L = (0, o.bG)([N.A], () => N.A.getChannel(t)?.guild_id);
-    function w() {
+        w = (0, o.bG)([N.A], () => N.A.getChannel(t)?.guild_id);
+    function L() {
         g.A.remove(t, s.id, l);
     }
     function D(e) {
@@ -289,7 +289,7 @@ function U(e) {
                       n.e(159776),
                       n.e(29621),
                   ]).then(n.bind(n, 723028));
-                  return (n) => (0, i.jsx)(e, { ...n, channelId: t, clipId: b.id, onEdit: w });
+                  return (n) => (0, i.jsx)(e, { ...n, channelId: t, clipId: b.id, onEdit: L });
               })
             : (0, d.mM)(async () => {
                   var e;
@@ -304,7 +304,7 @@ function U(e) {
                   ]).then(n.bind(n, 427281));
                   return (
                       (e = l === v.C.SlashCommand ? C.APPLICATION_COMMAND : C.DRAFT_ATTACHMENT),
-                      A.default.track(y.HAw.MEDIA_DRAFT_ACTIONS_OPENED, {
+                      y.default.track(A.HAw.MEDIA_DRAFT_ACTIONS_OPENED, {
                           mime_type: "" === s.mimeType ? void 0 : s.mimeType,
                           source: e,
                       }),
@@ -358,7 +358,7 @@ function U(e) {
                 (0, i.jsx)(k.A, {
                     className: a()({ [O.action]: P }),
                     tooltip: T ? j.intl.string(j.t.MskAXa) : j.intl.string(j.t.vN7REz),
-                    onClick: w,
+                    onClick: L,
                     dangerous: !0,
                     children: (0, i.jsx)(p.TrashIcon, {
                         size: "md",
@@ -376,7 +376,7 @@ function U(e) {
         size: S,
         className: a()({ [O.attachmentItemSmall]: P }),
         children: [
-            (0, i.jsx)(M, { upload: s, size: S, clip: b, guildId: L }),
+            (0, i.jsx)(M, { upload: s, size: S, clip: b, guildId: w }),
             !I &&
                 (0, i.jsx)("div", {
                     className: O.filenameContainer,

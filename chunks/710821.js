@@ -2,10 +2,10 @@ var n = e(503199),
     o = e(120394),
     a = RangeError;
 r.exports = function (r, t, e, i) {
-    var p = n(r),
-        f = o(e),
-        u = f < 0 ? p + f : f;
-    if (u >= p || u < 0) throw new a("Incorrect index");
-    for (var y = new t(p), c = 0; c < p; c++) y[c] = c === u ? i : r[c];
-    return y;
+    var f = n(r),
+        p = o(e),
+        y = p < 0 ? f + p : p;
+    if (y >= f || y < 0) throw new a("Incorrect index");
+    for (var u = new t(f), c = 0; c < f; c++) u[c] = c === y ? i : r[c];
+    return u;
 };

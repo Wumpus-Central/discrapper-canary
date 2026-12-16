@@ -1,10 +1,10 @@
 var n = l(258576),
     i = l(146587);
-let a = {
+let r = {
         enable: ["sandbox", "files", "packages", "prepare", "build", "server", "reload"],
         disable: ["snapshot", "stopping", "reload"],
     },
-    r = {
+    a = {
         sandbox: n.default.wYBwzU,
         files: n.default["5hvVF1"],
         packages: n.default.DKR23W,
@@ -25,11 +25,11 @@ function u(e, t) {
         d = o ?? u;
     if (null == d) return null;
     l = null == o ? "reload" : "starting" === e ? t : "stopping" === e ? "stopping" : "snapshot";
-    let c = a[d];
+    let c = r[d];
     return {
         direction: d,
         title: i.intl.string("enable" === d ? n.default.NeoP8L : n.default["3+DCLs"]),
-        stepLabel: null == l ? null : i.intl.string(r[l]),
+        stepLabel: null == l ? null : i.intl.string(a[l]),
         stepIndex: null == l ? 0 : Math.max(0, c.indexOf(l)),
         stepCount: c.length,
     };

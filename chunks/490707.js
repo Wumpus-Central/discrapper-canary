@@ -5,8 +5,8 @@ l.d(
     {},
     {
         _: function (e, t) {
-            let [l, a] = n.useState(null),
-                [r, s] = n.useState(!1),
+            let [l, r] = n.useState(null),
+                [a, s] = n.useState(!1),
                 [u, o] = n.useState(0);
             return (
                 n.useEffect(() => {
@@ -14,7 +14,7 @@ l.d(
                     return (
                         (0, i.PK)(e, t).then(
                             (e) => {
-                                l || a(e);
+                                l || r(e);
                             },
                             () => {
                                 l || (0 === u ? o(1) : s(!0));
@@ -27,9 +27,9 @@ l.d(
                 }, [e, t, u]),
                 {
                     src: l,
-                    gone: r,
+                    gone: a,
                     handleError: n.useCallback(() => {
-                        (a(null),
+                        (r(null),
                             (0, i.n6)(e, t).then(
                                 (e) => {
                                     e && 0 === u ? o(1) : s(!0);

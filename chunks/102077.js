@@ -1,4 +1,4 @@
-(n.d(t, { A: () => w }), n(321073));
+(n.d(t, { A: () => L }), n(321073));
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -16,8 +16,8 @@ var l = n(477900),
     x = n(234320),
     S = n(198554),
     E = n(834730),
-    A = n(939249),
-    y = n(307955),
+    y = n(939249),
+    A = n(307955),
     C = n(424170),
     I = n(274652),
     b = n(31717),
@@ -52,7 +52,7 @@ function _(e) {
             },
             [p.length, _, n.name, t, j],
         ),
-        L = i.useCallback(
+        w = i.useCallback(
             (e) => {
                 u(!1);
                 let t = e.dataTransfer?.files[0];
@@ -66,14 +66,14 @@ function _(e) {
             null == c &&
                 (e?.addEventListener("dragover", R, !1),
                 e?.addEventListener("dragleave", O, !1),
-                e?.addEventListener("drop", L, !1)),
+                e?.addEventListener("drop", w, !1)),
             () => {
                 (e?.removeEventListener("dragover", R, !1),
                     e?.removeEventListener("dragleave", O, !1),
-                    e?.removeEventListener("drop", L, !1));
+                    e?.removeEventListener("drop", w, !1));
             }
         );
-    }, [c, R, O, L]),
+    }, [c, R, O, w]),
     null != c)
         ? (0, l.jsx)(N.A, {
               channelId: t,
@@ -105,7 +105,7 @@ function _(e) {
               ref: f,
               children: [
                   (0, l.jsx)("span", { className: s()(k.fS, { [k.Vg]: o }), children: n.displayName }),
-                  (0, l.jsx)(A.D, {
+                  (0, l.jsx)(y.D, {
                       className: k.uN,
                       onClick: () => a.current?.activateUploadDialogue(),
                       children: (0, l.jsxs)("div", {
@@ -118,7 +118,7 @@ function _(e) {
                                   children:
                                       null != x ? T.intl.format(T.t.JJzx48, { types: x }) : T.intl.string(T.t.IJyOUf),
                               }),
-                              (0, l.jsx)(y.A, {
+                              (0, l.jsx)(A.A, {
                                   ref: a,
                                   onChange: function (e) {
                                       let n = e.currentTarget?.files?.[0];
@@ -140,10 +140,10 @@ var j = n(652215),
     R = n(714731),
     O = n(969490);
 let P = [];
-function L(e) {
+function w(e) {
     let { channelId: t, type: n, ignoreUploadId: r, smallAttachments: E = !1 } = e,
-        A = (0, u.bG)([f.Ay], () => f.Ay.keyboardModeEnabled),
-        y = (0, m.A)("attachments", o.Gl.HORIZONTAL),
+        y = (0, u.bG)([f.Ay], () => f.Ay.keyboardModeEnabled),
+        A = (0, m.A)("attachments", o.Gl.HORIZONTAL),
         C = (0, u.bG)([g.A], () => g.A.getUploads(t, n.drafts.type)),
         {
             isApplicationCommand: I,
@@ -156,7 +156,7 @@ function L(e) {
             return { isApplicationCommand: !0, commandOptions: e.options, commandOptionStates: n };
         }),
         T = i.useMemo(() => b?.filter((e) => e.type === h.n4.ATTACHMENT && v?.[e.name]?.hasValue) ?? [], [b, v]),
-        [k, L] = i.useState([]);
+        [k, w] = i.useState([]);
     i.useEffect(() => {
         function e() {
             d.A.clearAll(t, n.drafts.type);
@@ -166,10 +166,10 @@ function L(e) {
             () => c.h.unsubscribe("APPLICATION_COMMAND_SET_ACTIVE_COMMAND", e)
         );
     }, [t, n]);
-    let w = i.useCallback(() => {
-        y.focusFirstVisibleItem();
-    }, [y]);
-    (0, x.Vo)({ event: j.jej.FOCUS_ATTACHMENT_AREA, handler: w });
+    let L = i.useCallback(() => {
+        A.focusFirstVisibleItem();
+    }, [A]);
+    (0, x.Vo)({ event: j.jej.FOCUS_ATTACHMENT_AREA, handler: L });
     let D = { isApplicationCommand: I, previousUploadOptions: k, uploadOptions: T },
         M = i.useRef(D);
     (i.useEffect(() => {
@@ -185,14 +185,14 @@ function L(e) {
                     e.forEach((e) => {
                         d.A.remove(t, e.name, n.drafts.type);
                     }),
-                    L(i));
+                    w(i));
             }
         }, [t, T.length, n]));
     let U = C.filter((e) => e.id !== r);
     return (!I && 0 === U.length) || (I && 0 === T.length)
         ? null
         : (0, l.jsx)(a.hD, {
-              navigator: y,
+              navigator: A,
               children: (0, l.jsx)(a.PR, {
                   children: (e) => {
                       let { ref: i, ...r } = e;
@@ -201,7 +201,7 @@ function L(e) {
                           ...r,
                           className: s()(R.I, O.KK),
                           children: I
-                              ? T.map((e) => (0, l.jsx)(_, { channelId: t, keyboardModeEnabled: A, option: e }, e.name))
+                              ? T.map((e) => (0, l.jsx)(_, { channelId: t, keyboardModeEnabled: y, option: e }, e.name))
                               : U.map((e) =>
                                     (0, l.jsx)(
                                         N.A,
@@ -209,7 +209,7 @@ function L(e) {
                                             channelId: t,
                                             draftType: n.drafts.type,
                                             upload: e,
-                                            keyboardModeEnabled: A,
+                                            keyboardModeEnabled: y,
                                             clip: e.clip,
                                             size: E ? S.L.SMALL : S.L.MEDIUM,
                                         },
@@ -221,7 +221,7 @@ function L(e) {
               }),
           });
 }
-let w = i.memo(function (e) {
+let L = i.memo(function (e) {
     let { channelId: t, type: n, canAttachFiles: i, ignoreUploadId: r, smallAttachments: s = !1 } = e;
-    return i ? (0, l.jsx)(L, { channelId: t, type: n, ignoreUploadId: r, smallAttachments: s }) : null;
+    return i ? (0, l.jsx)(w, { channelId: t, type: n, ignoreUploadId: r, smallAttachments: s }) : null;
 });

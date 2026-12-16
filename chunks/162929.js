@@ -288,11 +288,11 @@ function T(e, t, n) {
             return -1 !== n
                 ? 0 === n
                     ? e.isNeg()
-                        ? D(t, r, i)
+                        ? M(t, r, i)
                         : new t(0)
                     : new t(0 / 0)
                 : e.isZero()
-                  ? D(t, r + 4, i).times(0.5)
+                  ? M(t, r + 4, i).times(0.5)
                   : ((t.precision = r + 6),
                     (t.rounding = 1),
                     (e = new t(1).minus(e).div(e.plus(1)).sqrt().atan()),
@@ -375,7 +375,7 @@ function T(e, t, n) {
                 ? new a(i)
                 : ((t = i.abs().cmp(1)), (n = a.precision), (r = a.rounding), -1 !== t)
                   ? 0 === t
-                      ? (((e = D(a, n + 4, r).times(0.5)).s = i.s), e)
+                      ? (((e = M(a, n + 4, r).times(0.5)).s = i.s), e)
                       : new a(0 / 0)
                   : ((a.precision = n + 6),
                     (a.rounding = 1),
@@ -401,10 +401,10 @@ function T(e, t, n) {
                 h = f.rounding;
             if (c.isFinite()) {
                 if (c.isZero()) return new f(c);
-                else if (c.abs().eq(1) && d + 4 <= k) return (((o = D(f, d + 4, h).times(0.25)).s = c.s), o);
+                else if (c.abs().eq(1) && d + 4 <= k) return (((o = M(f, d + 4, h).times(0.25)).s = c.s), o);
             } else {
                 if (!c.s) return new f(0 / 0);
-                if (d + 4 <= k) return (((o = D(f, d + 4, h).times(0.5)).s = c.s), o);
+                if (d + 4 <= k) return (((o = M(f, d + 4, h).times(0.5)).s = c.s), o);
             }
             for (f.precision = u = d + 10, f.rounding = 1, e = n = Math.min(28, (u / 7 + 2) | 0); e; --e)
                 c = c.div(c.times(c).plus(1).sqrt().plus(1));
@@ -562,7 +562,7 @@ function T(e, t, n) {
         }),
     (x.naturalExponential = x.exp =
         function () {
-            return U(this);
+            return I(this);
         }),
     (x.naturalLogarithm = x.ln =
         function () {
@@ -612,7 +612,7 @@ function T(e, t, n) {
         function (e) {
             var t;
             if (void 0 !== e && !!e !== e && 1 !== e && 0 !== e) throw Error(f + e);
-            return (this.d ? ((t = M(this.d)), e && this.e + 1 > t && (t = this.e + 1)) : (t = 0 / 0), t);
+            return (this.d ? ((t = D(this.d)), e && this.e + 1 > t && (t = this.e + 1)) : (t = 0 / 0), t);
         }),
     (x.round = function () {
         var e = this.constructor;
@@ -796,7 +796,7 @@ function T(e, t, n) {
         if (
             ((c = n = new v(1)),
             (r = s = new v(0)),
-            (o = (a = (t = new v(r)).e = M(m) - this.e - 1) % 7),
+            (o = (a = (t = new v(r)).e = D(m) - this.e - 1) % 7),
             (t.d[0] = y(10, o < 0 ? 7 + o : o)),
             null == e)
         )
@@ -879,10 +879,10 @@ function T(e, t, n) {
                 : ((l = !1),
                   (s.rounding = u.s = 1),
                   (n = Math.min(12, (t + "").length)),
-                  (i = U(e.times(F(u, r + n)), r)).d &&
+                  (i = I(e.times(F(u, r + n)), r)).d &&
                       E((i = P(i, r + 5, 1)).d, r, a) &&
                       ((t = r + 10),
-                      +S((i = P(U(e.times(F(u, t + n)), t), t + 5, 1)).d).slice(r + 1, r + 15) + 1 == 1e14 &&
+                      +S((i = P(I(e.times(F(u, t + n)), t), t + 5, 1)).d).slice(r + 1, r + 15) + 1 == 1e14 &&
                           (i = P(i, r + 1, 0))),
                   (i.s = o),
                   (l = !0),
@@ -972,22 +972,22 @@ var A = (function () {
             C,
             R,
             j = i.constructor,
-            D = i.s == a.s ? 1 : -1,
-            M = i.d,
+            M = i.s == a.s ? 1 : -1,
+            D = i.d,
             z = a.d;
-        if (!M || !M[0] || !z || !z[0])
-            return new j(!i.s || !a.s || (M ? z && M[0] == z[0] : !z) ? 0 / 0 : (M && 0 == M[0]) || !z ? 0 * D : D / 0);
+        if (!D || !D[0] || !z || !z[0])
+            return new j(!i.s || !a.s || (D ? z && D[0] == z[0] : !z) ? 0 / 0 : (D && 0 == D[0]) || !z ? 0 * M : M / 0);
         for (
             l ? ((p = 1), (f = i.e - a.e)) : ((l = 1e7), (p = 7), (f = m(i.e / p) - m(a.e / p))),
                 C = z.length,
-                T = M.length,
-                _ = (b = new j(D)).d = [],
+                T = D.length,
+                _ = (b = new j(M)).d = [],
                 d = 0;
-            z[d] == (M[d] || 0);
+            z[d] == (D[d] || 0);
             d++
         );
         if (
-            (z[d] > (M[d] || 0) && f--,
+            (z[d] > (D[d] || 0) && f--,
             null == o ? ((S = o = j.precision), (u = j.rounding)) : (S = s ? o + (i.e - a.e) + 1 : o),
             S < 0)
         )
@@ -995,14 +995,14 @@ var A = (function () {
         else {
             if (((S = (S / p + 2) | 0), (d = 0), 1 == C)) {
                 for (h = 0, z = z[0], S++; (d < T || h) && S--; d++)
-                    ((O = h * l + (M[d] || 0)), (_[d] = (O / z) | 0), (h = (O % z) | 0));
+                    ((O = h * l + (D[d] || 0)), (_[d] = (O / z) | 0), (h = (O % z) | 0));
                 y = h || d < T;
             } else {
                 for (
                     (h = (l / (z[0] + 1)) | 0) > 1 &&
-                        ((z = e(z, h, l)), (M = e(M, h, l)), (C = z.length), (T = M.length)),
+                        ((z = e(z, h, l)), (D = e(D, h, l)), (C = z.length), (T = D.length)),
                         E = C,
-                        k = (w = M.slice(0, C)).length;
+                        k = (w = D.slice(0, C)).length;
                     k < C;
                 )
                     w[k++] = 0;
@@ -1024,7 +1024,7 @@ var A = (function () {
                               (k = w.length))
                             : 0 === c && (h++, (w = [0])),
                         (_[d++] = h),
-                        c && w[0] ? (w[k++] = M[E] || 0) : ((w = [M[E]]), (k = 1)));
+                        c && w[0] ? (w[k++] = D[E] || 0) : ((w = [D[E]]), (k = 1)));
                 while ((E++ < T || void 0 !== w[0]) && S--);
                 y = void 0 !== w[0];
             }
@@ -1132,11 +1132,11 @@ function j(e, t, n) {
     if (t > w) throw ((l = !0), n && (e.precision = n), Error(d));
     return P(new e(o), t, 1, !0);
 }
-function D(e, t, n) {
+function M(e, t, n) {
     if (t > k) throw Error(d);
     return P(new e(u), t, n, !0);
 }
-function M(e) {
+function D(e) {
     var t = e.length - 1,
         n = 7 * t + 1;
     if ((t = e[t])) {
@@ -1165,7 +1165,7 @@ function N(e, t, n, r) {
 function L(e) {
     return 1 & e.d[e.d.length - 1];
 }
-function I(e, t, n) {
+function U(e, t, n) {
     for (var r, i, a = new e(t[0]), o = 0; ++o < t.length;) {
         if (!(i = new e(t[o])).s) {
             a = i;
@@ -1175,7 +1175,7 @@ function I(e, t, n) {
     }
     return a;
 }
-function U(e, t) {
+function I(e, t) {
     var n,
         r,
         i,
@@ -1322,7 +1322,7 @@ function W(e, t) {
 function B(e, t) {
     var n,
         r = t.s < 0,
-        a = D(e, e.precision, 1),
+        a = M(e, e.precision, 1),
         o = a.times(0.5);
     if ((t = t.abs()).lte(o)) return ((i = r ? 4 : 1), t);
     if ((n = t.divToInt(a)).isZero()) i = r ? 3 : 2;
@@ -1433,19 +1433,19 @@ function en(e, t) {
         e.s && t.s
             ? e.d || t.d
                 ? !t.d || e.isZero()
-                    ? ((n = t.s < 0 ? D(this, r, i) : new this(0)).s = e.s)
+                    ? ((n = t.s < 0 ? M(this, r, i) : new this(0)).s = e.s)
                     : !e.d || t.isZero()
-                      ? ((n = D(this, a, 1).times(0.5)).s = e.s)
+                      ? ((n = M(this, a, 1).times(0.5)).s = e.s)
                       : t.s < 0
                         ? ((this.precision = a),
                           (this.rounding = 1),
                           (n = this.atan(A(e, t, a, 1))),
-                          (t = D(this, a, 1)),
+                          (t = M(this, a, 1)),
                           (this.precision = r),
                           (this.rounding = i),
                           (n = e.s < 0 ? n.minus(t) : n.plus(t)))
                         : (n = this.atan(A(e, t, a, 1)))
-                : ((n = D(this, a, 1).times(t.s > 0 ? 0.25 : 0.75)).s = e.s)
+                : ((n = M(this, a, 1).times(t.s > 0 ? 0.25 : 0.75)).s = e.s)
             : (n = new this(0 / 0)),
         n
     );
@@ -1529,7 +1529,7 @@ function ed() {
     return ((l = !0), n.sqrt());
 }
 function eh(e) {
-    return e instanceof eM || (e && e.toStringTag === p) || !1;
+    return e instanceof eD || (e && e.toStringTag === p) || !1;
 }
 function ep(e) {
     return new this(e).ln();
@@ -1544,10 +1544,10 @@ function ev(e) {
     return new this(e).log(10);
 }
 function eg() {
-    return I(this, arguments, -1);
+    return U(this, arguments, -1);
 }
 function eb() {
-    return I(this, arguments, 1);
+    return U(this, arguments, 1);
 }
 function e_(e, t) {
     return new this(e).mod(t);
@@ -1618,11 +1618,11 @@ function eR(e) {
 function ej(e) {
     return new this(e).tanh();
 }
-function eD(e) {
+function eM(e) {
     return P((e = new this(e)), e.e + 1, 1);
 }
 ((x[Symbol.for("nodejs.util.inspect.custom")] = x.toString), (x[Symbol.toStringTag] = "Decimal"));
-var eM = (x.constructor = (function e(t) {
+var eD = (x.constructor = (function e(t) {
     var n, r, i;
     function a(e) {
         var t, n, r;
@@ -1696,7 +1696,7 @@ var eM = (x.constructor = (function e(t) {
                                 (e.d = c),
                                 (l = !1),
                                 o && (e = A(e, i, 4 * u)),
-                                s && (e = e.times(54 > Math.abs(s) ? y(2, s) : eM.pow(2, s))),
+                                s && (e = e.times(54 > Math.abs(s) ? y(2, s) : eD.pow(2, s))),
                                 (l = !0),
                                 e);
                       })(this, e)
@@ -1756,7 +1756,7 @@ var eM = (x.constructor = (function e(t) {
         (a.sum = eC),
         (a.tan = eR),
         (a.tanh = ej),
-        (a.trunc = eD),
+        (a.trunc = eM),
         void 0 === t && (t = {}),
         t && !0 !== t.defaults)
     )
@@ -1767,4 +1767,4 @@ var eM = (x.constructor = (function e(t) {
             t.hasOwnProperty((r = i[n++])) || (t[r] = this[r]);
     return (a.config(t), a);
 })(s));
-((o = new eM(o)), (u = new eM(u)), n.d(t, {}, { W: eM }));
+((o = new eD(o)), (u = new eD(u)), n.d(t, {}, { W: eD }));

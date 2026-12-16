@@ -1,7 +1,7 @@
 var n = l(477900),
     i = l(582128),
-    a = l(646514),
-    r = l(194261),
+    r = l(646514),
+    a = l(194261),
     s = l(534514),
     u = l(834730),
     o = l(258576),
@@ -23,9 +23,9 @@ l.d(
                         children: [
                             (0, n.jsx)("span", {
                                 className: c.oL,
-                                children: (0, n.jsx)(r.LockIcon, {
+                                children: (0, n.jsx)(a.LockIcon, {
                                     size: "sm",
-                                    color: a.A.colors.ICON_SUBTLE,
+                                    color: r.A.colors.ICON_SUBTLE,
                                     "aria-hidden": !0,
                                 }),
                             }),

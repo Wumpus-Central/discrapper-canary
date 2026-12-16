@@ -24,7 +24,7 @@ n.d(
                 g = i.useRef(null),
                 [x, S] = (0, o.RQ)((e) => [e.searchQuery, e.isSearchSuggestion], r.x),
                 E = t.useStore((e) => e.searchPlaceholder),
-                [A, y] = t.useStore((e) => [e.inspectedExpressionPosition, e.hasInteracted], r.x),
+                [y, A] = t.useStore((e) => [e.inspectedExpressionPosition, e.hasInteracted], r.x),
                 C = i.useCallback(
                     (e) => {
                         (t.setActiveCategoryIndex("" === e ? 0 : -1),
@@ -58,7 +58,7 @@ n.d(
                             "aria-haspopup": "grid",
                             "aria-controls": d,
                             "aria-expanded": !0,
-                            ...(y ? { "aria-activedescendant": (0, s.Aq)(d, A.columnIndex, A.rowIndex) } : void 0),
+                            ...(A ? { "aria-activedescendant": (0, s.Aq)(d, y.columnIndex, y.rowIndex) } : void 0),
                         },
                     }),
                 })

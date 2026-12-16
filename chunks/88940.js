@@ -1,34 +1,34 @@
 var l = n(582128),
-    i = n(174947);
-function r(e) {
+    r = n(174947);
+function i(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         [, n] = l.useReducer((e) => e + 1, 0),
-        r = e?.getTime();
+        i = e?.getTime();
     return (
         l.useEffect(() => {
             let e;
-            if (null == r) return;
-            let l = r - i.G3,
+            if (null == i) return;
+            let l = i - r.G3,
                 u = () => {
-                    let i = Date.now();
-                    if (i < l) {
-                        e = setTimeout(u, Math.min(l - i, 0x7fffffff));
+                    let r = Date.now();
+                    if (r < l) {
+                        e = setTimeout(u, Math.min(l - r, 0x7fffffff));
                         return;
                     }
-                    (n(), i < r && (e = setTimeout(u, Math.min(t ? 6e4 : 0x7fffffff, r - i))));
+                    (n(), r < i && (e = setTimeout(u, Math.min(t ? 6e4 : 0x7fffffff, i - r))));
                 };
             return (u(), () => clearTimeout(e));
-        }, [r, t]),
-        (0, i._z)(e)
+        }, [i, t]),
+        (0, r._z)(e)
     );
 }
 n.d(
     t,
     {},
     {
-        A: r,
+        A: i,
         N: function (e) {
-            return null != r((0, i.fH)(e), !1);
+            return null != i((0, r.fH)(e), !1);
         },
     },
 );

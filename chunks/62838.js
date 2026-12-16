@@ -622,18 +622,18 @@ let T = /^c[^\s-]{8,}$/i,
     C = /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/i,
     R = /^[a-z0-9_-]{21}$/i,
     j = /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/,
-    D =
+    M =
         /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/,
-    M = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i,
+    D = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i,
     z =
         /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/,
     N =
         /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/,
     L =
         /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/,
-    I =
+    U =
         /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/,
-    U = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/,
+    I = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/,
     F = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/,
     Y =
         "((\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|(02)-(0[1-9]|1\\d|2[0-8])))",
@@ -709,7 +709,7 @@ class B extends E {
                           }),
                     l.dirty());
             } else if ("email" === i.kind)
-                M.test(e.data) ||
+                D.test(e.data) ||
                     (d((s = this._getOrReturnCtx(e, s)), {
                         validation: "email",
                         code: o.invalid_string,
@@ -841,7 +841,7 @@ class B extends E {
                                         }),
                                         l.dirty())
                                       : "duration" === i.kind
-                                        ? D.test(e.data) ||
+                                        ? M.test(e.data) ||
                                           (d((s = this._getOrReturnCtx(e, s)), {
                                               validation: "duration",
                                               code: o.invalid_string,
@@ -894,7 +894,7 @@ class B extends E {
                                               ? ((a = e.data),
                                                 !(
                                                     (("v4" === (u = i.version) || !u) && N.test(a)) ||
-                                                    (("v6" === u || !u) && I.test(a))
+                                                    (("v6" === u || !u) && U.test(a))
                                                 ) &&
                                                     1 &&
                                                     (d((s = this._getOrReturnCtx(e, s)), {
@@ -904,7 +904,7 @@ class B extends E {
                                                     }),
                                                     l.dirty()))
                                               : "base64" === i.kind
-                                                ? U.test(e.data) ||
+                                                ? I.test(e.data) ||
                                                   (d((s = this._getOrReturnCtx(e, s)), {
                                                       validation: "base64",
                                                       code: o.invalid_string,
@@ -2505,13 +2505,13 @@ let ej = { object: ei.lazycreate };
     (ta.ZodBranded = "ZodBranded"),
     (ta.ZodPipeline = "ZodPipeline"),
     (ta.ZodReadonly = "ZodReadonly"));
-let eD = B.create,
-    eM = H.create,
+let eM = B.create,
+    eD = H.create,
     ez = eO.create,
     eN = q.create,
     eL = V.create,
-    eI = G.create,
-    eU = X.create,
+    eU = G.create,
+    eI = X.create,
     eF = K.create,
     eY = Q.create,
     e$ = J.create,
@@ -2632,7 +2632,7 @@ var tr,
         array: eH,
         bigint: eN,
         boolean: eL,
-        date: eI,
+        date: eU,
         discriminatedUnion: eX,
         effect: e9,
         enum: e4,
@@ -2647,20 +2647,20 @@ var tr,
         never: eW,
         null: eY,
         nullable: te,
-        number: eM,
+        number: eD,
         object: eq,
         oboolean: () => eL().optional(),
-        onumber: () => eM().optional(),
+        onumber: () => eD().optional(),
         optional: e7,
-        ostring: () => eD().optional(),
+        ostring: () => eM().optional(),
         pipeline: tn,
         preprocess: tt,
         promise: e8,
         record: eJ,
         set: e1,
         strictObject: eV,
-        string: eD,
-        symbol: eU,
+        string: eM,
+        symbol: eI,
         transformer: e9,
         tuple: eQ,
         undefined: eF,

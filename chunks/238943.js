@@ -16,8 +16,8 @@ var l = n(477900),
     x = n(442247),
     S = n(454908),
     E = n(545868),
-    A = n(376943),
-    y = n(465365),
+    y = n(376943),
+    A = n(465365),
     C = n(78390),
     I = n(678473),
     b = n(654255),
@@ -31,17 +31,17 @@ var l = n(477900),
 n(209932);
 var O = n(342296),
     P = n(734057),
-    L = n(317525),
-    w = n(994500),
+    w = n(317525),
+    L = n(994500),
     D = n(351906),
     M = n(287809),
     U = n(147036),
     V = n(562153),
-    W = n(427262),
-    F = n(650583),
+    F = n(427262),
+    W = n(650583),
     B = n(146587),
-    K = n(307126);
-function G(e) {
+    G = n(307126);
+function K(e) {
     let { emoji: t } = e;
     return (0, l.jsx)(u.m, {
         text: t.name,
@@ -64,7 +64,7 @@ function z(e) {
     return (0, l.jsx)(N.A, { children: t });
 }
 function q(e) {
-    (e.key === F.dh.ENTER || e.key === F.dh.SPACE) && e.stopPropagation();
+    (e.key === W.dh.ENTER || e.key === W.dh.SPACE) && e.stopPropagation();
 }
 function Q(e) {
     let { id: t, name: n, targetRef: i, popoutProps: r, onContextMenu: s } = e;
@@ -93,16 +93,16 @@ function $(e) {
         let e = a || s.hasUniqueUsername() ? null : `#${s.discriminator}`;
         return (0, l.jsx)(u.m, {
             __unsupportedReactNodeAsText: (0, l.jsxs)("div", {
-                className: K.fX,
+                className: G.fX,
                 children: [
-                    (0, l.jsx)(m.A, { user: s, animate: !0, size: c._3.SIZE_16, className: K.my }),
-                    W.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
-                    (0, l.jsx)("span", { className: K.D2, children: e }),
+                    (0, l.jsx)(m.A, { user: s, animate: !0, size: c._3.SIZE_16, className: G.my }),
+                    F.Ay.getUserTag(s, { mode: "username", identifiable: a ? "never" : "always" }),
+                    (0, l.jsx)("span", { className: G.D2, children: e }),
                 ],
             }),
             delay: 750,
             position: "top",
-            "aria-label": W.Ay.getUserTag(s, { decoration: "never" }),
+            "aria-label": F.Ay.getUserTag(s, { decoration: "never" }),
             asContainer: !0,
             children: (0, l.jsx)(O.A, {
                 targetElementRef: d,
@@ -119,7 +119,7 @@ function $(e) {
 }
 function Z(e) {
     let { id: t, guildId: n, channelId: r } = e,
-        s = (0, o.bG)([L.A], () => (null != n ? L.A.getRole(n, t) : void 0)),
+        s = (0, o.bG)([w.A], () => (null != n ? w.A.getRole(n, t) : void 0)),
         a = (0, k.A)(n, t),
         u = (0, o.bG)([p.Ay], () => p.Ay.roleStyle),
         c = (0, R.X_)(n, s, s?.colorStrings),
@@ -164,9 +164,9 @@ function X(e) {
         s = "text",
         a = !0;
     return (null != n &&
-        ((r = (0, A.nc)(n) ? (0, g.m1)(n, M.default, w.A) : B.intl.string(B.t["/YzI63"])),
-        (s = (0, A.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
-        (a = (0, y.Y)(n.type))),
+        ((r = (0, y.nc)(n) ? (0, g.m1)(n, M.default, L.A) : B.intl.string(B.t["/YzI63"])),
+        (s = (0, y.nc)(n) ? ((0, U.QG)(n) ?? "text") : "locked"),
+        (a = (0, A.Y)(n.type))),
     a)
         ? (0, l.jsx)(N.A, { iconType: s, onContextMenu: null == n ? void 0 : i, children: r })
         : (0, l.jsx)("span", { children: "#" + r });
@@ -174,7 +174,7 @@ function X(e) {
 function Y(e) {
     let { id: t, itemId: n, guildId: i } = e,
         r = (0, C.Q)(t),
-        s = (0, o.bG)([L.A], () => (0, C.f)(L.A, t, n, i), [t, n, i]);
+        s = (0, o.bG)([w.A], () => (0, C.f)(w.A, t, n, i), [t, n, i]);
     return (0, l.jsxs)(N.A, { iconType: t, children: [r, null != s && (0, l.jsx)(v.A, {}), s] });
 }
 function J(e) {
@@ -183,7 +183,7 @@ function J(e) {
 }
 function ee(e) {
     let { timestamp: t } = e;
-    return (0, l.jsx)(I.A, { node: t, className: "R" === t.format ? K.gS : null });
+    return (0, l.jsx)(I.A, { node: t, className: "R" === t.format ? G.gS : null });
 }
 function et(e) {
     let { id: t } = e,
@@ -233,7 +233,7 @@ function es(e, t, n, i) {
             });
         }
         case "emoji":
-            return (0, l.jsxs)(eo, { attributes: r, className: h, children: [(0, l.jsx)(G, { emoji: u.emoji }), o] });
+            return (0, l.jsxs)(eo, { attributes: r, className: h, children: [(0, l.jsx)(K, { emoji: u.emoji }), o] });
         case "customEmoji":
             return (0, l.jsxs)(eo, { attributes: r, className: h, children: [(0, l.jsx)(H, { emoji: u.emoji }), o] });
         case "textMention":

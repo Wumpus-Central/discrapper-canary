@@ -1,9 +1,9 @@
 l.d(t, { U: () => $ });
 var n = l(477900),
     i = l(582128),
-    a = l.t(i, 2),
-    r = l(435558),
-    s = l.n(r),
+    r = l.t(i, 2),
+    a = l(435558),
+    s = l.n(a),
     u = l(46054),
     o = l(863071),
     d = l(932111),
@@ -49,12 +49,12 @@ function N(e) {
 function L(e) {
     var t;
     let l,
-        r,
+        a,
         { target: s, label: u } = e,
         o =
             ((t = i.useContext(d.Fu)),
-            (l = a.useContext(w.bI)?.guildId ?? null),
-            (r = (0, p.bG)(
+            (l = r.useContext(w.bI)?.guildId ?? null),
+            (a = (0, p.bG)(
                 [x.Ay, k.A, g.A, b.A, y.A],
                 () => {
                     if ("overlay" === s.type)
@@ -130,13 +130,13 @@ function L(e) {
                                 s.revision !== n?.publishedRevision
                             )
                                 return { kind: "hidden" };
-                            let a = e.guild_id ?? (null != l ? (0, w.KL)(e, l) : null);
-                            if (null == a) return { kind: "hidden" };
+                            let r = e.guild_id ?? (null != l ? (0, w.KL)(e, l) : null);
+                            if (null == r) return { kind: "hidden" };
                             return {
                                 kind: "patch_notes_offer",
                                 editorProps: {
                                     projectId: t,
-                                    guildId: a,
+                                    guildId: r,
                                     applicationId: e.application_id,
                                     projectName: e.name,
                                     publishedRevision: s.revision,
@@ -149,24 +149,24 @@ function L(e) {
                 I,
             )),
             i.useMemo(() => {
-                switch (r.kind) {
+                switch (a.kind) {
                     case "destination":
-                        return { status: "ready", onPress: () => (0, S.D5)(r.destination) };
+                        return { status: "ready", onPress: () => (0, S.D5)(a.destination) };
                     case "patch_notes_offer":
-                        return { status: "ready", onPress: () => (0, S.$l)(r.editorProps) };
+                        return { status: "ready", onPress: () => (0, S.$l)(a.editorProps) };
                     case "patch_notes_sent":
                         return {
                             status: "ready",
                             muted: !0,
                             labelOverride: P.intl.formatToPlainString(C.default["35VEu5"], { sentHook: (e) => e }),
-                            onPress: () => (0, A.Y0)(r.sent),
+                            onPress: () => (0, A.Y0)(a.sent),
                         };
                     case "unavailable":
                         return { status: "unavailable" };
                     case "hidden":
                         return { status: "hidden" };
                 }
-            }, [r]));
+            }, [a]));
     if ("hidden" === o.status) return null;
     if ("unavailable" === o.status) return u;
     let c = "app_channel" === s.type && u.startsWith("#") ? (0, n.jsx)(N, { channelId: s.channelId, label: u }) : u;

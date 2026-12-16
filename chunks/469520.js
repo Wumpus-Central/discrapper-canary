@@ -1,1 +1,1 @@
-t.exports = n(230606)("document", "documentElement");
+t.exports = e(230606)("document", "documentElement");

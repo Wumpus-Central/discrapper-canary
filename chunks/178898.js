@@ -18,8 +18,8 @@ var i = n(477900),
     y = n(822123),
     x = n(652215),
     _ = n(682901),
-    j = n(146587),
-    C = n(506150);
+    C = n(146587),
+    j = n(506150);
 let S = "premiumRetentionEmojiPickerNotice",
     N = a.w.get(S);
 n.d(
@@ -52,15 +52,15 @@ n.d(
             return (0, i.jsxs)(c.E, {
                 variant: "body-xs/medium",
                 color: "text-default",
-                className: C.g$,
+                className: j.g$,
                 children: [
-                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: C.lu, color: k }),
+                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: j.lu, color: k }),
                     (0, i.jsxs)("div", {
-                        className: C.Xn,
+                        className: j.Xn,
                         children: [
                             (0, i.jsx)(c.E, {
                                 variant: "body-xs/normal",
-                                children: j.intl.format(j.t.bTMjiO, {
+                                children: C.intl.format(C.t.bTMjiO, {
                                     planName: A.Ay.getTierDisplayNameByPlanId(b.planId),
                                     endsAt: O.toDate(),
                                 }),
@@ -70,7 +70,7 @@ n.d(
                                     onClick: () => {
                                         ((0, y.xf)(n), t(), (0, p.openUserSettings)(E.X.NITRO_PANEL));
                                     },
-                                    children: j.intl.string(j.t.W3aavh),
+                                    children: C.intl.string(C.t.W3aavh),
                                 }),
                             }),
                         ],
@@ -79,7 +79,7 @@ n.d(
                         onClick: () => {
                             (a.w.set(S, T), (N = T), v(!0));
                         },
-                        children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: C.YF }),
+                        children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: j.YF }),
                     }),
                 ],
             });

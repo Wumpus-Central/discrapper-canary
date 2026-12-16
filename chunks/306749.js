@@ -1,4 +1,4 @@
-n.d(t, { a: () => B, A: () => F });
+n.d(t, { a: () => B, A: () => W });
 var l = n(582128),
     i = n(143236),
     r = n(719442),
@@ -19,8 +19,8 @@ var d = n(267102),
     x = n(355622),
     S = n(408018),
     E = n(870748),
-    A = n(186306),
-    y = n(818948),
+    y = n(186306),
+    A = n(818948),
     C = n(35277),
     I = n(339200),
     b = n(277683);
@@ -55,8 +55,8 @@ function O(e, t, n) {
 function P(e) {
     return { type: "other", mergeable: !1, createdAt: Date.now(), value: I.VW.richValue(e), selection: e.selection };
 }
-var L = n(113001),
-    w = n(2368);
+var w = n(113001),
+    L = n(2368);
 function D(e, t, n) {
     let l = I.VW.getCurrentInline(e);
     if ("block" === t) return !0;
@@ -104,8 +104,8 @@ function D(e, t, n) {
 var M = n(694403),
     U = n(323350),
     V = n(235599),
-    W = n(551483);
-function F(e) {
+    F = n(551483);
+function W(e) {
     let t = l.useContext(d.Ay),
         n = g.SI.useSetting(),
         i = (0, f.I2)({ location: "useEditor" }).enabled,
@@ -115,7 +115,7 @@ function F(e) {
             let l = (0, r.ie)();
             return (
                 (l.children = (0, S.x7)("")),
-                (l.selection = { anchor: W.K, focus: W.K }),
+                (l.selection = { anchor: F.K, focus: F.K }),
                 B({ ...e, editor: l, windowContext: t, previewMarkdown: n }),
                 (l.nativeMarkdownSyntax = u),
                 l
@@ -326,7 +326,7 @@ function B(e) {
             );
         })((g = t))),
         l.commands?.enabled && (g = (0, E.A)(g, s)),
-        (g = (0, w.Ay)(g, s.guild_id, s.id)),
+        (g = (0, L.Ay)(g, s.guild_id, s.id)),
         l.markdown?.disableBlockQuotes ||
             (g = (function (e) {
                 let { deleteBackward: t, deleteFragment: n, insertBreak: l, onChange: i } = e;
@@ -346,7 +346,7 @@ function B(e) {
                                 s = I.VW.node(e, r),
                                 a = [i.path[0]],
                                 o = I.PW.equals(r, a) ? null : I.VW.node(e, a);
-                            A.o.withSingleEntry(e, () => {
+                            y.o.withSingleEntry(e, () => {
                                 (s?.[0].type === "blockQuote" &&
                                     I.Kh.isAtStart(l, s) &&
                                     C.b.setNodes(e, { type: "line" }, { at: r }),
@@ -387,7 +387,7 @@ function B(e) {
                     (e.onChange = () => {
                         let t = I.VW.richValue(e);
                         ((t !== r || e.previewMarkdown !== s) &&
-                            (A.o.withMergedEntry(e, () => {
+                            (y.o.withMergedEntry(e, () => {
                                 I.VW.withoutNormalizing(e, () =>
                                     (function (e) {
                                         let t = !1;
@@ -398,8 +398,8 @@ function B(e) {
                                             if (
                                                 (0, b.W)(e, r) ||
                                                 (function (e, t) {
-                                                    let n = (0, y.p0)(e);
-                                                    return null != n && (0, y.JK)(n, t);
+                                                    let n = (0, A.p0)(e);
+                                                    return null != n && (0, A.JK)(n, t);
                                                 })(e, r)
                                             ) {
                                                 "blockQuote" === l.type &&
@@ -566,17 +566,17 @@ ${a.raw}
                 onChange: o,
             } = e;
             function u(n) {
-                let l = A.o.currentEntry(e);
+                let l = y.o.currentEntry(e);
                 if ((null != l && (l.mergeable = !1), n >= e.history.stack.length)) return;
                 e.history.index = n;
-                let i = A.o.currentEntry(e);
+                let i = y.o.currentEntry(e);
                 t({ newValue: i.value, newSelection: i.selection });
             }
             ((e.history = { index: 0, stack: [] }),
                 (e.onChange = () => {
                     let { history: t } = e;
                     (0 === t.stack.length && ((t.stack = [P(e)]), (t.index = 0)),
-                        null != e.selection && (A.o.currentEntry(e).selection = e.selection),
+                        null != e.selection && (y.o.currentEntry(e).selection = e.selection),
                         (d = null),
                         o());
                 }),
@@ -596,12 +596,12 @@ ${a.raw}
                     let i = I.VW.richValue(e);
                     i !== h &&
                         (0 === l.stack.length && ((l.stack = [P(e)]), (l.index = 0)),
-                        A.o.isSaving(e) &&
+                        y.o.isSaving(e) &&
                             ((function (e, t, n) {
                                 var l, i;
                                 let r,
                                     { selection: s } = e,
-                                    a = A.o.currentEntry(e),
+                                    a = y.o.currentEntry(e),
                                     o = !0,
                                     u = !0;
                                 if (
@@ -623,31 +623,31 @@ ${a.raw}
                                     return;
                                 }
                                 o && ((l = a), (i = r), !(l?.type !== i || Date.now() - l.createdAt >= 4e3))
-                                    ? A.o.insertOrMergeEntry(e, r, u)
-                                    : A.o.insertEntry(e, r, u);
+                                    ? y.o.insertOrMergeEntry(e, r, u)
+                                    : y.o.insertEntry(e, r, u);
                             })(e, t, c),
                             (c = t)),
                         (d = t),
                         (h = i));
                 }),
                 (e.deleteBackward = (t) => {
-                    A.o.withSingleEntry(e, () => l(t));
+                    y.o.withSingleEntry(e, () => l(t));
                 }),
                 (e.deleteForward = (t) => {
-                    A.o.withSingleEntry(e, () => i(t));
+                    y.o.withSingleEntry(e, () => i(t));
                 }),
                 (e.deleteFragment = (t) => {
-                    A.o.withSingleEntry(e, () => r(t));
+                    y.o.withSingleEntry(e, () => r(t));
                 }),
                 (e.insertText = (t) => {
                     1 === t.length && d?.type === "remove_text"
-                        ? A.o.withMergedEntry(e, () => a(t))
+                        ? y.o.withMergedEntry(e, () => a(t))
                         : null != e.selection && I.ZF.isExpanded(e.selection)
-                          ? A.o.withSingleEntry(e, () => a(t))
+                          ? y.o.withSingleEntry(e, () => a(t))
                           : a(t);
                 }),
                 (e.insertData = (t) => {
-                    d?.type === "remove_text" ? A.o.withMergedEntry(e, () => s(t)) : A.o.withSingleEntry(e, () => s(t));
+                    d?.type === "remove_text" ? y.o.withMergedEntry(e, () => s(t)) : y.o.withSingleEntry(e, () => s(t));
                 }),
                 e
             );
@@ -707,12 +707,12 @@ ${a.raw}
                                     r = !1;
                                 for (
                                     ;
-                                    null != l && null != (t = I.VW.getParentVoid(e, l)) && !W.XR.includes(t[0].type);
+                                    null != l && null != (t = I.VW.getParentVoid(e, l)) && !F.XR.includes(t[0].type);
                                 )
                                     ((l = I.VW.before(e, l, { unit: "offset" })), (r = !0));
                                 for (
                                     ;
-                                    null != i && null != (n = I.VW.getParentVoid(e, i)) && !W.XR.includes(n[0].type);
+                                    null != i && null != (n = I.VW.getParentVoid(e, i)) && !F.XR.includes(n[0].type);
                                 )
                                     ((i = I.VW.after(e, i, { unit: "offset" })), (r = !0));
                                 r &&
@@ -751,7 +751,7 @@ ${a.raw}
                                 R(e)
                                     ? i(n.join("\n"))
                                     : _(e)
-                                      ? A.o.withSingleEntry(e, () => {
+                                      ? y.o.withSingleEntry(e, () => {
                                             let t = !1;
                                             for (let l of n) (t && C.b.splitNodes(e, { always: !0 }), i(l), (t = !0));
                                         })
@@ -759,7 +759,7 @@ ${a.raw}
                             }),
                             e
                         );
-                    })((g = (0, L.A)(g)))),
+                    })((g = (0, w.A)(g)))),
                 )),
                 f,
                 m,

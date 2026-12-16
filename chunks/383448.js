@@ -2,69 +2,69 @@ var n = i(477900);
 i(582128);
 var l = i(503698),
     s = i.n(l),
-    r = i(855986),
-    a = i(834730),
+    a = i(855986),
+    r = i(834730),
     d = i(28863),
     o = i(49229),
     u = i(994500),
     c = i(946356),
-    A = i(652215),
-    m = i(146587),
+    g = i(652215),
+    A = i(146587),
     f = i(342528);
 i.d(
-    e,
+    t,
     {},
     {
-        A: function (t) {
-            let { user: e, className: i } = t,
+        A: function (e) {
+            let { user: t, className: i } = e,
                 {
                     isPendingIncoming: l,
-                    isBlocked: g,
+                    isBlocked: m,
                     isIgnored: h,
-                } = (0, r.cf)([u.A], () => ({
-                    isPendingIncoming: u.A.getRelationshipType(e.id) === A.eA$.PENDING_INCOMING,
-                    isBlocked: u.A.isBlocked(e.id),
-                    isIgnored: u.A.isIgnored(e.id),
+                } = (0, a.cf)([u.A], () => ({
+                    isPendingIncoming: u.A.getRelationshipType(t.id) === g.eA$.PENDING_INCOMING,
+                    isBlocked: u.A.isBlocked(t.id),
+                    isIgnored: u.A.isIgnored(t.id),
                 }));
-            return g || (h && !l)
+            return m || (h && !l)
                 ? (0, n.jsxs)(c.A.Overlay, {
                       className: s()(f.k, i),
                       children: [
-                          g &&
-                              (0, n.jsx)(a.E, {
+                          m &&
+                              (0, n.jsx)(r.E, {
                                   variant: "body-sm/semibold",
                                   color: "text-default",
-                                  children: m.intl.string(m.t["oC/fU6"]),
+                                  children: A.intl.string(A.t["oC/fU6"]),
                               }),
                           h &&
                               (0, n.jsxs)(n.Fragment, {
                                   children: [
-                                      (0, n.jsx)(a.E, {
+                                      (0, n.jsx)(r.E, {
                                           variant: "body-sm/semibold",
                                           color: "text-default",
-                                          children: m.intl.string(m.t.HXz5An),
+                                          children: A.intl.string(A.t.HXz5An),
                                       }),
                                       (0, n.jsxs)(n.Fragment, {
                                           children: [
-                                              (0, n.jsx)(a.E, {
+                                              (0, n.jsx)(r.E, {
                                                   variant: "body-sm/semibold",
                                                   color: "text-default",
                                                   children: "\u2022",
                                               }),
-                                              (0, n.jsx)(a.E, {
+                                              (0, n.jsx)(r.E, {
                                                   variant: "body-sm/semibold",
                                                   color: "text-default",
-                                                  children: m.intl.format(m.t.PrtAqy, {
-                                                      unignoreHook: (t, i) =>
+                                                  children: A.intl.format(A.t.PrtAqy, {
+                                                      unignoreHook: (e, i) =>
                                                           (0, n.jsx)(
                                                               d.Anchor,
                                                               {
                                                                   onClick: () =>
                                                                       o.A.unignoreUser(
-                                                                          e.id,
+                                                                          t.id,
                                                                           "UserProfileRemediatedNotice",
                                                                       ),
-                                                                  children: t,
+                                                                  children: e,
                                                               },
                                                               i,
                                                           ),

@@ -1,19 +1,19 @@
-var n = e(19167),
-    o = e(598349),
-    a = e(321727),
-    i = e(828027);
+var e = o(19167),
+    n = o(598349),
+    p = o(321727),
+    c = o(828027);
 r.exports =
     Object.setPrototypeOf ||
     ("__proto__" in {}
         ? (function () {
               var r,
                   t = !1,
-                  e = {};
+                  o = {};
               try {
-                  ((r = n(Object.prototype, "__proto__", "set"))(e, []), (t = e instanceof Array));
+                  ((r = e(Object.prototype, "__proto__", "set"))(o, []), (t = o instanceof Array));
               } catch (r) {}
-              return function (e, n) {
-                  return (a(e), i(n), o(e) && (t ? r(e, n) : (e.__proto__ = n)), e);
+              return function (o, e) {
+                  return (p(o), c(e), n(o) && (t ? r(o, e) : (o.__proto__ = e)), o);
               };
           })()
         : void 0);

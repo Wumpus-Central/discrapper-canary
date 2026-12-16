@@ -1,6 +1,6 @@
 var l = n(582128),
-    i = n(855986),
-    r = n(994500),
+    r = n(855986),
+    i = n(994500),
     u = n(287809),
     a = n(922590);
 let s = [];
@@ -10,7 +10,7 @@ n.d(
     {
         q: function (e) {
             let { userId: t } = e,
-                n = (0, i.bG)([r.A, u.default], () => r.A.isFriend(t) || u.default.getUser(t)?.isProvisional),
+                n = (0, r.bG)([i.A, u.default], () => i.A.isFriend(t) || u.default.getUser(t)?.isProvisional),
                 o = (0, a.f1)(t);
             return l.useMemo(
                 () =>

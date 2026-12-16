@@ -72,13 +72,13 @@ let x = /^[a-z0-9_+\-.#]+$/i,
         inlineCode: { type: "inlineStyle", before: "`", after: "`" },
         subtext: { type: "inlineStyle", before: "-# ", after: "" },
     },
-    A = new Set(["start", "end"]),
-    y = new Map([
-        ["inlineCode", A],
-        ["spoiler", A],
-        ["s", A],
+    y = new Set(["start", "end"]),
+    A = new Map([
+        ["inlineCode", y],
+        ["spoiler", y],
+        ["s", y],
         ["subtext", new Set(["start"])],
-        ["u", A],
+        ["u", y],
     ]),
     C = new Set(["*", "_", "~", "|", "\\"]),
     I = {},
@@ -136,8 +136,8 @@ let T = {
     R = c.X(_),
     O = c.X(j),
     P = { max: 250, maxAge: +g.A.Millis.MINUTE, updateAgeOnGet: !0 },
-    L = new (o())(P),
-    w = new (o())(P);
+    w = new (o())(P),
+    L = new (o())(P);
 function D(e, t, n, l, r) {
     let { content: s, type: a } = n,
         o = null == n.originalMatch && "text" === a && "string" == typeof s;
@@ -149,7 +149,7 @@ function D(e, t, n, l, r) {
         case "paragraph":
         case "text":
         case "emoticon":
-            return W(e, t, s || "", l, r);
+            return F(e, t, s || "", l, r);
         case "emoji":
         case "customEmoji":
             if ((t.startsWith(u[0], l) || (l = H(e, t, l, t.length)), t.startsWith(u[0], l)))
@@ -222,7 +222,7 @@ function D(e, t, n, l, r) {
         case "url":
         case "link":
         case "subtext": {
-            l = K(t, l);
+            l = G(t, l);
             let { before: n, after: i } = (function (e, t) {
                     if ("inlineCode" === e) return { before: t[1], after: t[1] };
                     if ("em" === e && t[0].startsWith("_")) return { before: "_", after: "_" };
@@ -246,12 +246,12 @@ function D(e, t, n, l, r) {
                     type: a,
                 });
             return (
-                (l = F({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
+                (l = W({ result: e, sourceText: t, syntaxCharacters: n, pos: l, attributes: o })),
                 r.push(a),
-                (l = W(e, t, s ?? "", l, r)),
+                (l = F(e, t, s ?? "", l, r)),
                 r.pop(),
-                (l = F({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
-                K(t, l)
+                (l = W({ result: e, sourceText: t, syntaxCharacters: i, pos: l, attributes: c })),
+                G(t, l)
             );
         }
         default:
@@ -286,12 +286,12 @@ function M(e) {
         : [t, ...[...l, r].map((e) => `${s}_${e}`)];
 }
 function U(e, t) {
-    return y.get(e)?.has(t) ?? !1;
+    return A.get(e)?.has(t) ?? !1;
 }
 function V(e) {
     return "text" === e.type && "string" == typeof e.content && "" === e.content.trim();
 }
-function W(e, t, n, l, i) {
+function F(e, t, n, l, i) {
     return (
         "string" == typeof n
             ? (l = B({ result: e, sourceText: t, text: n, originalStart: l, attributes: i, data: null }))
@@ -299,14 +299,14 @@ function W(e, t, n, l, i) {
               n.forEach((n) => {
                   l = D(e, t, n, l, i);
               })),
-        K(t, l)
+        G(t, l)
     );
 }
-function F(e) {
+function W(e) {
     let { result: t, sourceText: n, syntaxCharacters: l, pos: i, attributes: r } = e;
     if (l.length > 0) {
         let e = n.indexOf(l, i);
-        if (-1 === e) return G(`Slate: Unable to find syntax characters "${l}" at position ${i}`, l, i);
+        if (-1 === e) return K(`Slate: Unable to find syntax characters "${l}" at position ${i}`, l, i);
         let s = n.substring(i, e + l.length);
         (t.push({ text: s, attributes: [...r], start: i, data: null }), (i = e + l.length));
     }
@@ -314,28 +314,28 @@ function F(e) {
 }
 function B(e) {
     let { result: t, sourceText: n, text: l, originalStart: i, attributes: r, data: s } = e,
-        a = K(n, i);
+        a = G(n, i);
     for (; "\n" === l.charAt(0) || " " === l.charAt(0);) l = l.substring(1);
     let o = n.indexOf(l, a);
     if ((o !== a ? (a = i = H(t, n, a, o)) : "\\" === l && "\\" === n.charAt(o + 1) && (o++, (i = ++a)), o !== a))
-        return G(`Slate: Unable to find content in source text at start position ${a} for text position ${o}`, l, i);
+        return K(`Slate: Unable to find content in source text at start position ${a} for text position ${o}`, l, i);
     let u = a + l.length,
         c = n.substring(i, u);
     return (t.push({ text: c, attributes: r.slice(), start: i, data: s }), u);
 }
-function K(e, t) {
+function G(e, t) {
     for (; "\n" === e.charAt(t) || " " === e.charAt(t);) t++;
     return t;
 }
-function G(e, t, n) {
+function K(e, t, n) {
     if (t.split("").some((e) => C.has(e))) return (S.error(e), n);
     throw Error(e);
 }
 function H(e, t, n, l) {
     for (; n < l;)
         if (C.has(t[n]))
-            ((n = F({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
-                (n = K(t, n)));
+            ((n = W({ result: e, sourceText: t, syntaxCharacters: t[n], pos: n, attributes: ["syntaxBefore"] })),
+                (n = G(t, n)));
         else break;
     return n;
 }
@@ -371,10 +371,10 @@ if ((n(827669), n(654821), !r.KE._addedDiscordOverrides)) {
                 p = X.isAncestor(h, c.path),
                 g = X.isAncestor(h, d.path),
                 x = p ? c.path[m] : 0,
-                A = g ? d.path[m] : s.children.length - 1,
-                y = o ? A : x,
-                C = o ? x : A;
-            for (let n = y; !S && (!o ? n <= C : n >= C); n += f) {
+                y = g ? d.path[m] : s.children.length - 1,
+                A = o ? y : x,
+                C = o ? x : y;
+            for (let n = A; !S && (!o ? n <= C : n >= C); n += f) {
                 let f = s.children[n],
                     m = X.child(h, n);
                 if ($.isElement(f)) {
@@ -596,7 +596,7 @@ let q = {
                             "" !== o &&
                                 (function (e, t, n) {
                                     let l = [],
-                                        i = n ? w : L,
+                                        i = n ? L : w,
                                         r = i.get(e);
                                     if (null != r) return r;
                                     let s =

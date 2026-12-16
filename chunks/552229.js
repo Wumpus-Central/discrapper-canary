@@ -36,12 +36,12 @@ e.exports = function (e, t, n, s, l, c, f, d) {
         C = 0,
         R = 0,
         j = 0,
-        D = null,
-        M = 0,
+        M = null,
+        D = 0,
         z = new r.Buf16(16),
         N = new r.Buf16(16),
         L = null,
-        I = 0;
+        U = 0;
     for (x = 0; x <= 15; x++) z[x] = 0;
     for (S = 0; S < s; S++) z[t[n + S]]++;
     for (T = k, E = 15; E >= 1 && 0 === z[E]; E--);
@@ -53,10 +53,10 @@ e.exports = function (e, t, n, s, l, c, f, d) {
     for (S = 0; S < s; S++) 0 !== t[n + S] && (f[N[t[n + S]]++] = S);
     if (
         (0 === e
-            ? ((D = L = f), (g = 19))
+            ? ((M = L = f), (g = 19))
             : 1 === e
-              ? ((D = i), (M -= 257), (L = a), (I -= 257), (g = 256))
-              : ((D = o), (L = u), (g = -1)),
+              ? ((M = i), (D -= 257), (L = a), (U -= 257), (g = 256))
+              : ((M = o), (L = u), (g = -1)),
         (j = 0),
         (S = 0),
         (x = O),
@@ -70,7 +70,7 @@ e.exports = function (e, t, n, s, l, c, f, d) {
         return 1;
     for (;;) {
         ((b = x - P),
-            f[S] < g ? ((_ = 0), (w = f[S])) : f[S] > g ? ((_ = L[I + f[S]]), (w = D[M + f[S]])) : ((_ = 96), (w = 0)),
+            f[S] < g ? ((_ = 0), (w = f[S])) : f[S] > g ? ((_ = L[U + f[S]]), (w = M[D + f[S]])) : ((_ = 96), (w = 0)),
             (h = 1 << (x - P)),
             (O = p = 1 << A));
         do l[v + (j >> P) + (p -= h)] = (b << 24) | (_ << 16) | w;

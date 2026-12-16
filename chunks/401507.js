@@ -19,8 +19,8 @@ var i = n(477900),
     y = n(676279),
     x = n(927578),
     _ = n(694080),
-    j = n(82498),
-    C = n(77528),
+    C = n(82498),
+    j = n(77528),
     S = n(369805),
     N = n(792656),
     v = n(682901),
@@ -34,8 +34,8 @@ function k(e) {
             title: n,
             description: s,
             analyticsLocationSection: k,
-            upsellViewedTrackingData: w,
-            onClose: L,
+            upsellViewedTrackingData: L,
+            onClose: w,
             onDisplay: P,
             onUpsellClicked: M,
             isEmojiPickerOverlay: D = !1,
@@ -44,13 +44,13 @@ function k(e) {
             fillsPanel: F = !1,
         } = e;
     l.useEffect(() => {
-        (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, w),
-            (0, _.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, w.location_stack, () =>
-                (0, j.uq)(w.type, w.has_premium_stream_fps, w.has_premium_stream_resolution),
+        (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, L),
+            (0, _.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, L.location_stack, () =>
+                (0, C.uq)(L.type, L.has_premium_stream_fps, L.has_premium_stream_resolution),
             ),
             P?.());
-    }, [P, w]);
-    let K = (0, C.V)(),
+    }, [P, L]);
+    let K = (0, j.V)(),
         J = l.useCallback(() => (0, x.LE)(K, v.pe.TIER_2) ?? R.intl.string(R.t.pj0XBN), [K]),
         H = (0, S.A)(v.pe.TIER_2);
     return (
@@ -63,7 +63,7 @@ function k(e) {
               : "https://cdn.discordapp.com/assets/content/c6188b952b5f1901da6986f4f06d690db24c805dfed5df35db3537ed5efb35a5.webm"),
         (0, i.jsxs)(i.Fragment, {
             children: [
-                (0, i.jsx)(a.p, { onClick: L, isVisible: !0 }),
+                (0, i.jsx)(a.p, { onClick: w, isVisible: !0 }),
                 (0, i.jsx)(c.h, {
                     color: D || G ? "nitro-pink" : "green",
                     className: r()(O.kL, { [O.Uz]: F }),
@@ -74,7 +74,7 @@ function k(e) {
                             (0, i.jsxs)("div", {
                                 className: O.Qs,
                                 children: [
-                                    (0, i.jsx)(o.s_, { "data-migration-pending": !0, onClick: L, className: O.b }),
+                                    (0, i.jsx)(o.s_, { "data-migration-pending": !0, onClick: w, className: O.b }),
                                     (0, i.jsxs)("div", {
                                         className: O.hQ,
                                         children: [
@@ -115,7 +115,7 @@ function k(e) {
                                                 }),
                                                     M?.(),
                                                     (0, p.A)(),
-                                                    L(),
+                                                    w(),
                                                     (0, E.jH)(),
                                                     (0, I.pX)(b.BVt.APPLICATION_STORE));
                                             },
@@ -126,7 +126,7 @@ function k(e) {
                                             premiumModalAnalyticsLocation: { section: k, object: b.ZSU.BUTTON_CTA },
                                             subscriptionTier: v.pe.TIER_2,
                                             onClick: () => {
-                                                (L(), M?.());
+                                                (w(), M?.());
                                             },
                                             defaultTextOverride: J(),
                                             fullWidth: !0,

@@ -139,17 +139,17 @@ var P = "bottom",
     C = "right",
     R = "left",
     j = "auto",
-    D = ["top", P, C, R],
-    M = "start",
+    M = ["top", P, C, R],
+    D = "start",
     z = "viewport",
     N = "popper",
-    L = D.reduce(function (e, t) {
-        return e.concat([t + "-" + M, t + "-end"]);
+    L = M.reduce(function (e, t) {
+        return e.concat([t + "-" + D, t + "-end"]);
     }, []),
-    I = [].concat(D, [j]).reduce(function (e, t) {
-        return e.concat([t, t + "-" + M, t + "-end"]);
+    U = [].concat(M, [j]).reduce(function (e, t) {
+        return e.concat([t, t + "-" + D, t + "-end"]);
     }, []),
-    U = ["beforeRead", "read", "afterRead", "beforeMain", "main", "afterMain", "beforeWrite", "write", "afterWrite"],
+    I = ["beforeRead", "read", "afterRead", "beforeMain", "main", "afterMain", "beforeWrite", "write", "afterWrite"],
     F = { placement: "bottom", modifiers: [], strategy: "absolute" };
 function Y() {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
@@ -196,7 +196,7 @@ function H(e) {
     if (null != l) {
         var c = "y" === l ? "height" : "width";
         switch (o) {
-            case M:
+            case D:
                 t[l] = t[l] - (n[c] / 2 - r[c] / 2);
                 break;
             case "end":
@@ -232,27 +232,27 @@ function V(e) {
     ((x = E.x), (O = E.y));
     var T = h.hasOwnProperty("x"),
         j = h.hasOwnProperty("y"),
-        D = R,
-        M = "top",
+        M = R,
+        D = "top",
         z = window;
     if (v) {
         var N = A(l),
             L = "clientHeight",
-            I = "clientWidth";
+            U = "clientWidth";
         (N === r(l) &&
             "static" !== k((N = _(l))).position &&
             "absolute" === m &&
-            ((L = "scrollHeight"), (I = "scrollWidth")),
+            ((L = "scrollHeight"), (U = "scrollWidth")),
             ("top" === f || ((f === R || f === C) && "end" === d)) &&
-                ((M = P),
+                ((D = P),
                 (O -= (b && N === z && z.visualViewport ? z.visualViewport.height : N[L]) - c.height),
                 (O *= y ? 1 : -1)),
             (f === R || (("top" === f || f === P) && "end" === d)) &&
-                ((D = C),
-                (x -= (b && N === z && z.visualViewport ? z.visualViewport.width : N[I]) - c.width),
+                ((M = C),
+                (x -= (b && N === z && z.visualViewport ? z.visualViewport.width : N[U]) - c.width),
                 (x *= y ? 1 : -1)));
     }
-    var U = Object.assign({ position: m }, v && q),
+    var I = Object.assign({ position: m }, v && q),
         F =
             !0 === g
                 ? ((t = { x: x, y: O }),
@@ -264,16 +264,16 @@ function V(e) {
     return ((x = F.x), (O = F.y), y)
         ? Object.assign(
               {},
-              U,
-              (((s = {})[M] = j ? "0" : ""),
-              (s[D] = T ? "0" : ""),
+              I,
+              (((s = {})[D] = j ? "0" : ""),
+              (s[M] = T ? "0" : ""),
               (s.transform =
                   1 >= (z.devicePixelRatio || 1)
                       ? "translate(" + x + "px, " + O + "px)"
                       : "translate3d(" + x + "px, " + O + "px, 0)"),
               s),
           )
-        : Object.assign({}, U, (((u = {})[M] = j ? O + "px" : ""), (u[D] = T ? x + "px" : ""), (u.transform = ""), u));
+        : Object.assign({}, I, (((u = {})[D] = j ? O + "px" : ""), (u[M] = T ? x + "px" : ""), (u.transform = ""), u));
 }
 var G = { left: "right", right: "left", bottom: "top", top: "bottom" };
 function X(e) {
@@ -376,10 +376,10 @@ function ea(e, t) {
         T = p.elementContext,
         R = void 0 === T ? N : T,
         j = p.altBoundary,
-        M = p.padding,
-        L = void 0 === M ? 0 : M,
-        I = er("number" != typeof L ? L : ei(L, D)),
-        U = e.rects.popper,
+        D = p.padding,
+        L = void 0 === D ? 0 : D,
+        U = er("number" != typeof L ? L : ei(L, M)),
+        I = e.rects.popper,
         F = e.elements[void 0 !== j && j ? (R === N ? "reference" : N) : R],
         Y =
             ((n = i(F) ? F : F.contextElement || _(e.elements.popper)),
@@ -414,14 +414,14 @@ function ea(e, t) {
             (f.y = f.top),
             f),
         $ = v(e.elements.reference),
-        Z = H({ reference: $, element: U, strategy: "absolute", placement: y }),
-        W = ee(Object.assign({}, U, Z)),
+        Z = H({ reference: $, element: I, strategy: "absolute", placement: y }),
+        W = ee(Object.assign({}, I, Z)),
         B = R === N ? W : $,
         q = {
-            top: Y.top - B.top + I.top,
-            bottom: B.bottom - Y.bottom + I.bottom,
-            left: Y.left - B.left + I.left,
-            right: B.right - Y.right + I.right,
+            top: Y.top - B.top + U.top,
+            bottom: B.bottom - Y.bottom + U.bottom,
+            left: Y.left - B.left + U.left,
+            right: B.right - Y.right + U.right,
         },
         V = e.modifiersData.offset;
     if (R === N && V) {
@@ -620,7 +620,7 @@ var el =
                             r = e.name,
                             i = n.offset,
                             a = void 0 === i ? [0, 0] : i,
-                            o = I.reduce(function (e, n) {
+                            o = U.reduce(function (e, n) {
                                 var r, i, o, u, s, l;
                                 return (
                                     (e[n] =
@@ -692,7 +692,7 @@ var el =
                                                   (o = r.rootBoundary),
                                                   (u = r.padding),
                                                   (s = r.flipVariations),
-                                                  (h = void 0 === (d = r.allowedAutoPlacements) ? I : d),
+                                                  (h = void 0 === (d = r.allowedAutoPlacements) ? U : d),
                                                   0 ===
                                                       (g = (v = (y = W(i))
                                                           ? s
@@ -700,7 +700,7 @@ var el =
                                                               : L.filter(function (e) {
                                                                     return W(e) === y;
                                                                 })
-                                                          : D).filter(function (e) {
+                                                          : M).filter(function (e) {
                                                           return h.indexOf(e) >= 0;
                                                       })).length && (g = v),
                                                   Object.keys(
@@ -732,10 +732,10 @@ var el =
                             ) {
                                 var E = b[O],
                                     T = Z(E),
-                                    A = W(E) === M,
+                                    A = W(E) === D,
                                     z = ["top", P].indexOf(T) >= 0,
                                     N = z ? "width" : "height",
-                                    U = ea(t, {
+                                    I = ea(t, {
                                         placement: E,
                                         boundary: c,
                                         rootBoundary: f,
@@ -747,8 +747,8 @@ var el =
                                 var Y = X(F),
                                     $ = [];
                                 if (
-                                    (a && $.push(U[T] <= 0),
-                                    u && $.push(U[F] <= 0, U[Y] <= 0),
+                                    (a && $.push(I[T] <= 0),
+                                    u && $.push(I[F] <= 0, I[Y] <= 0),
                                     $.every(function (e) {
                                         return e;
                                     }))
@@ -814,19 +814,19 @@ var el =
                                     ? { mainAxis: E, altAxis: E }
                                     : Object.assign({ mainAxis: 0, altAxis: 0 }, E),
                             j = t.modifiersData.offset ? t.modifiersData.offset[t.placement] : null,
-                            D = { x: 0, y: 0 };
+                            M = { x: 0, y: 0 };
                         if (k) {
                             if (void 0 === i || i) {
                                 var z,
                                     N = "y" === _ ? "top" : R,
                                     L = "y" === _ ? P : C,
-                                    I = "y" === _ ? "height" : "width",
-                                    U = k[_],
-                                    F = U + y[N],
-                                    Y = U - y[L],
-                                    $ = f ? -O[I] / 2 : 0,
-                                    H = g === M ? x[I] : O[I],
-                                    q = g === M ? -O[I] : -x[I],
+                                    U = "y" === _ ? "height" : "width",
+                                    I = k[_],
+                                    F = I + y[N],
+                                    Y = I - y[L],
+                                    $ = f ? -O[U] / 2 : 0,
+                                    H = g === D ? x[U] : O[U],
+                                    q = g === D ? -O[U] : -x[U],
                                     V = t.elements.arrow,
                                     G = f && V ? S(V) : { width: 0, height: 0 },
                                     X = t.modifiersData["arrow#persistent"]
@@ -834,14 +834,14 @@ var el =
                                         : en(),
                                     K = X[N],
                                     Q = X[L],
-                                    J = eo(0, x[I], G[I]),
-                                    ee = b ? x[I] / 2 - $ - J - K - T.mainAxis : H - J - K - T.mainAxis,
-                                    et = b ? -x[I] / 2 + $ + J + Q + T.mainAxis : q + J + Q + T.mainAxis,
+                                    J = eo(0, x[U], G[U]),
+                                    ee = b ? x[U] / 2 - $ - J - K - T.mainAxis : H - J - K - T.mainAxis,
+                                    et = b ? -x[U] / 2 + $ + J + Q + T.mainAxis : q + J + Q + T.mainAxis,
                                     er = t.elements.arrow && A(t.elements.arrow),
                                     ei = er ? ("y" === _ ? er.clientTop || 0 : er.clientLeft || 0) : 0,
                                     eu = null != (z = null == j ? void 0 : j[_]) ? z : 0,
-                                    es = eo(f ? h(F, U + ee - eu - ei) : F, U, f ? d(Y, U + et - eu) : Y);
-                                ((k[_] = es), (D[_] = es - U));
+                                    es = eo(f ? h(F, I + ee - eu - ei) : F, I, f ? d(Y, I + et - eu) : Y);
+                                ((k[_] = es), (M[_] = es - I));
                             }
                             if (void 0 !== a && a) {
                                 var el,
@@ -862,9 +862,9 @@ var el =
                                                 ? e_
                                                 : el
                                             : eo(f ? eb : em, eh, f ? e_ : ey);
-                                ((k[w] = ew), (D[w] = ew - eh));
+                                ((k[w] = ew), (M[w] = ew - eh));
                             }
-                            t.modifiersData[r] = D;
+                            t.modifiersData[r] = M;
                         }
                     },
                     requiresIfExists: ["offset"],
@@ -894,7 +894,7 @@ var el =
                                                     ? c(Object.assign({}, n.rects, { placement: n.placement }))
                                                     : c)
                                             ? c
-                                            : ei(c, D),
+                                            : ei(c, M),
                                     )),
                                 d = S(a),
                                 h = "y" === s ? "top" : R,
@@ -1024,7 +1024,7 @@ var el =
                                 })(e);
                         }),
                         (p = d),
-                        U.reduce(function (e, t) {
+                        I.reduce(function (e, t) {
                             return e.concat(
                                 p.filter(function (e) {
                                     return e.phase === t;
@@ -1099,8 +1099,8 @@ var el =
                                     C = P.fn,
                                     R = P.options,
                                     j = void 0 === R ? {} : R,
-                                    D = P.name;
-                                "function" == typeof C && (s = C({ state: s, options: j, name: D, instance: h }) || s);
+                                    M = P.name;
+                                "function" == typeof C && (s = C({ state: s, options: j, name: M, instance: h }) || s);
                             }
                         }
                     }

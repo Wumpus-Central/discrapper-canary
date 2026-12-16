@@ -1,7 +1,7 @@
 var l = n(477900);
 n(582128);
-var i = n(834730),
-    r = n(429913),
+var r = n(834730),
+    i = n(429913),
     u = n(102876),
     a = n(146587);
 n.d(
@@ -10,7 +10,7 @@ n.d(
     {
         A: function (e) {
             let { applicationIds: t } = e,
-                n = (0, r.A)(t).filter((e) => null != e);
+                n = (0, i.A)(t).filter((e) => null != e);
             if (0 === n.length) return null;
             let s = null;
             if (1 === n.length)
@@ -30,7 +30,7 @@ n.d(
                     applicationNameLast: () => (0, l.jsx)(u.A, { application: e }, e.id),
                 });
             }
-            return (0, l.jsx)(i.E, { variant: "body-sm/normal", children: s });
+            return (0, l.jsx)(r.E, { variant: "body-sm/normal", children: s });
         },
     },
 );

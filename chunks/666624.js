@@ -184,7 +184,7 @@ function j(e, t) {
         })(e, t),
         E(a, c, e.bl_count));
 }
-function D(e, t, n) {
+function M(e, t, n) {
     var r,
         i,
         a = -1,
@@ -207,7 +207,7 @@ function D(e, t, n) {
                 (a = i),
                 0 === o ? ((s = 138), (l = 3)) : i === o ? ((s = 6), (l = 3)) : ((s = 7), (l = 4))));
 }
-function M(e, t, n) {
+function D(e, t, n) {
     var r,
         i,
         a = -1,
@@ -287,8 +287,8 @@ function N(e, t, n, r) {
               (o = (function (e) {
                   var t;
                   for (
-                      D(e, e.dyn_ltree, e.l_desc.max_code),
-                          D(e, e.dyn_dtree, e.d_desc.max_code),
+                      M(e, e.dyn_ltree, e.l_desc.max_code),
+                          M(e, e.dyn_dtree, e.d_desc.max_code),
                           j(e, e.bl_desc),
                           t = 18;
                       t >= 3 && 0 === e.bl_tree[2 * d[t] + 1];
@@ -308,7 +308,7 @@ function N(e, t, n, r) {
                         var i;
                         for (x(e, t - 257, 5), x(e, n - 1, 5), x(e, r - 4, 4), i = 0; i < r; i++)
                             x(e, e.bl_tree[2 * d[i] + 1], 3);
-                        (M(e, e.dyn_ltree, t - 1), M(e, e.dyn_dtree, n - 1));
+                        (D(e, e.dyn_ltree, t - 1), D(e, e.dyn_dtree, n - 1));
                     })(e, e.l_desc.max_code + 1, e.d_desc.max_code + 1, o + 1),
                     R(e, e.dyn_ltree, e.dyn_dtree)),
             T(e),

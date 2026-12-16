@@ -15,8 +15,8 @@ var l = n(477900),
     x = n(750506),
     S = n(267102),
     E = n(186306),
-    A = n(339871),
-    y = n(339200),
+    y = n(339871),
+    A = n(339200),
     C = n(146587),
     I = n(9287);
 function b(e) {
@@ -93,8 +93,8 @@ function N(e) {
     let { slateEditor: t, markdownSyntax: n, children: i } = e,
         r = !1;
     if (t?.selection != null) {
-        let [e, l] = y.ZF.edges(t.selection);
-        r = null != (0, A.Sx)(t, e, l).before[n];
+        let [e, l] = A.ZF.edges(t.selection);
+        r = null != (0, y.Sx)(t, e, l).before[n];
     }
     return (0, l.jsx)(g.vN, {
         children: (0, l.jsx)("button", {
@@ -117,7 +117,7 @@ function N(e) {
             "aria-pressed": r,
             className: I.x6,
             onClick: function () {
-                null != t && E.o.withSingleEntry(t, () => (0, A.Px)(t, n));
+                null != t && E.o.withSingleEntry(t, () => (0, y.Px)(t, n));
             },
             children: i,
         }),
@@ -125,8 +125,8 @@ function N(e) {
 }
 function v(e) {
     let { blockType: t, slateEditor: n, children: i } = e,
-        r = null != n ? y.VW.getCurrentBlock(n) : null,
-        s = null != r && y.AS.isType(r[0], t);
+        r = null != n ? A.VW.getCurrentBlock(n) : null,
+        s = null != r && A.AS.isType(r[0], t);
     return (0, l.jsx)(g.vN, {
         children: (0, l.jsx)("button", {
             "aria-label": (function (e) {
@@ -135,7 +135,7 @@ function v(e) {
             "aria-pressed": s,
             className: I.x6,
             onClick: function () {
-                null != n && E.o.withSingleEntry(n, () => (0, A.fO)(n, t));
+                null != n && E.o.withSingleEntry(n, () => (0, y.fO)(n, t));
             },
             children: i,
         }),
@@ -198,9 +198,9 @@ n.d(
                         }
                     );
                 }, [f, m, p, g]));
-            let { x: E, y: A } = i.useMemo(() => {
+            let { x: E, y } = i.useMemo(() => {
                     let e = t();
-                    if (e?.selection == null || y.ZF.isCollapsed(e.selection) || !c) return { x: null, y: null };
+                    if (e?.selection == null || A.ZF.isCollapsed(e.selection) || !c) return { x: null, y: null };
                     let l = a.rL.findDocumentOrShadowRoot(e),
                         i = l.getSelection();
                     if (null == i || null == i.focusNode || null == i.anchorNode || i.isCollapsed)
@@ -225,11 +225,11 @@ n.d(
                 [v, T] = i.useState(0);
             if (
                 (i.useLayoutEffect(() => {
-                    if (null == E || null == A || null == u.current) return;
+                    if (null == E || null == y || null == u.current) return;
                     let e = u.current.getBoundingClientRect();
                     (T(e.width / 2), N(e.height + 12));
-                }, [E, A]),
-                null == E || null == A)
+                }, [E, y]),
+                null == E || null == y)
             )
                 return null;
             let k = t();
@@ -240,7 +240,7 @@ n.d(
                           id: "slate-toolbar",
                           ref: u,
                           className: I.KE,
-                          style: { top: A - C, left: E - v },
+                          style: { top: y - C, left: E - v },
                           onMouseDown: (e) => {
                               (e.preventDefault(), e.stopPropagation());
                           },

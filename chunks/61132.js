@@ -1,6 +1,6 @@
-var r = n(524152),
-    i = TypeError;
-e.exports = function (e, t) {
-    if (r(t, e)) return e;
-    throw new i("Incorrect invocation");
+var E = t(524152),
+    c = TypeError;
+r.exports = function (r, o) {
+    if (E(o, r)) return r;
+    throw new c("Incorrect invocation");
 };

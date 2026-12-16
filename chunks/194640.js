@@ -1,4 +1,4 @@
-n.d(t, { A: () => F });
+n.d(t, { A: () => W });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -16,8 +16,8 @@ var l = n(477900),
     x = n(968969),
     S = n(287809),
     E = n(927578),
-    A = n(192308),
-    y = n(939249),
+    y = n(192308),
+    A = n(939249),
     C = n(404374),
     I = n(694080),
     b = n(82498),
@@ -30,12 +30,12 @@ var l = n(477900),
     R = n(652215),
     O = n(682901),
     P = n(146587),
-    L = n(38134);
-function w(e) {
+    w = n(38134);
+function L(e) {
     let { className: t, onLearnMore: n } = e,
         i = (0, j.A)({ location: "message_length_banner_cta", fallback: P.intl.string(P.t.pj0XBN) });
     return (0, l.jsx)("div", {
-        className: s()(L.v, t),
+        className: s()(w.v, t),
         children: (0, l.jsxs)(k.B, {
             direction: "horizontal",
             align: "center",
@@ -43,7 +43,7 @@ function w(e) {
             children: [
                 (0, l.jsx)(h.E, {
                     variant: "body-sm/normal",
-                    className: L.Q,
+                    className: w.Q,
                     children: P.intl.format(P.t.dDIU0a, { onLearnMore: n }),
                 }),
                 (0, l.jsx)(_.A, {
@@ -58,7 +58,7 @@ function w(e) {
 }
 var D = n(845210);
 function M() {
-    (0, A.mM)(async () => {
+    (0, y.mM)(async () => {
         let { default: e } = await Promise.all([n.e(235257), n.e(66920)]).then(n.bind(n, 220763));
         return (t) => (0, l.jsx)(e, { ...t });
     });
@@ -80,9 +80,9 @@ function U(e) {
             (0, I.sq)(R.U7l.PREMIUM_UPSELL_VIEWED, d, () => (0, b.uq)("longer messages inline")));
     }, [a, d]),
     r && !n)
-        ? (0, l.jsx)(w, { className: t, onLearnMore: M })
+        ? (0, l.jsx)(L, { className: t, onLearnMore: M })
         : n
-          ? (0, l.jsx)(y.D, {
+          ? (0, l.jsx)(A.D, {
                 className: D.e7,
                 onClick: () => M(),
                 children: (0, l.jsx)(u.m, {
@@ -104,15 +104,15 @@ function U(e) {
             });
 }
 var V = n(263582),
-    W = n(412028);
-function F(e) {
+    F = n(412028);
+function W(e) {
     let {
             type: t,
             textValue: n,
             maxCharacterCount: i,
             showRemainingCharsAfterCount: r,
-            className: A,
-            onSelectOverflow: y,
+            className: y,
+            onSelectOverflow: A,
         } = e,
         C = x.at.useConfig({ location: "message_length_composer_layout" }, { autoTrackExposure: !1 }),
         I = (0, o.bG)([S.default], () => E.Ay.canUseIncreasedMessageLength(S.default.getCurrentUser())),
@@ -131,17 +131,17 @@ function F(e) {
                 : j > 0
                   ? P.intl.formatToPlainString(P.t.qH8uFW, { count: j })
                   : P.intl.string(P.t.YSRIqa),
-        { analyticsLocations: L } = (0, p.Ay)(m.A.CHARACTER_COUNT),
-        { isVisible: w } = (0, V.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
-    if (!w) return null;
+        { analyticsLocations: w } = (0, p.Ay)(m.A.CHARACTER_COUNT),
+        { isVisible: L } = (0, V.A)({ type: t, textValue: n, maxCharacterCount: i, showRemainingCharsAfterCount: r });
+    if (!L) return null;
     let D = j >= 0;
     return (0, l.jsx)(p.f5, {
-        value: L,
+        value: w,
         children: (0, l.jsxs)("div", {
-            className: s()(A, W.Dq, { [W.N4]: C && _ && !R && !t.upsellLongMessages?.iconOnly }),
+            className: s()(y, F.Dq, { [F.N4]: C && _ && !R && !t.upsellLongMessages?.iconOnly }),
             children: [
                 (0, l.jsxs)("div", {
-                    className: W.SW,
+                    className: F.SW,
                     children: [
                         k && D
                             ? (0, l.jsx)(u.m, {
@@ -150,7 +150,7 @@ function F(e) {
                                   children: (0, l.jsx)(c.NitroWheelIcon, {
                                       size: "md",
                                       color: "currentColor",
-                                      className: W.y,
+                                      className: F.y,
                                   }),
                               })
                             : null,
@@ -160,7 +160,7 @@ function F(e) {
                                   text: O,
                                   position: "top",
                                   children:
-                                      D || null == y
+                                      D || null == A
                                           ? (0, l.jsx)(h.E, {
                                                 variant: "body-sm/semibold",
                                                 tabularNumbers: !0,
@@ -173,14 +173,14 @@ function F(e) {
                                                 textVariant: "body-sm/semibold",
                                                 text: String(j),
                                                 "aria-label": P.intl.formatToPlainString(P.t.t3256f, { count: j }),
-                                                onClick: y,
+                                                onClick: A,
                                             }),
                               }),
                     ],
                 }),
                 (0, l.jsx)(f.A, { "aria-live": "polite", children: P.intl.format(P.t.qH8uFW, { count: j }) }),
                 _ && !R
-                    ? (0, l.jsx)(U, { className: W.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: j })
+                    ? (0, l.jsx)(U, { className: F.UX, iconOnly: t.upsellLongMessages?.iconOnly || !1, remaining: j })
                     : null,
             ],
         }),

@@ -1,6 +1,6 @@
 n.d(t, {
-    K8: () => q,
-    YX: () => $,
+    K8: () => $,
+    YX: () => q,
     Gw: () => Z,
     jz: () => Y,
     mn: () => X,
@@ -309,7 +309,7 @@ function X(e) {
         markAsDismissed: n,
     });
 }
-function q(e) {
+function $(e) {
     let { guildId: t, markAsDismissed: n, channelRowRef: l } = e,
         { gameName: s, gameName2: r } = (0, f.A)(),
         a = (0, o.bG)([m.Ay], () => m.Ay.useReducedMotion);
@@ -345,7 +345,7 @@ function q(e) {
         markAsDismissed: n,
     });
 }
-function $(e) {
+function q(e) {
     let { guildId: t, markAsDismissed: n, channelRowRef: l, ...s } = e,
         r = (0, b.A)(t);
     return (0, i.jsx)(J, {

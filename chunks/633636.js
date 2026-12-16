@@ -1,8 +1,8 @@
 var n = l(477900);
 l(582128);
 var i = l(834730),
-    a = l(383668),
-    r = l(258576),
+    r = l(383668),
+    a = l(258576),
     s = l(146587),
     u = l(391284);
 function o(e) {
@@ -35,7 +35,7 @@ l.d(
                                       id: h,
                                       variant: "body-xs/normal",
                                       color: "text-muted",
-                                      children: s.intl.string(r.default["3q5CYS"]),
+                                      children: s.intl.string(a.default["3q5CYS"]),
                                   })
                                 : null,
                             null != p ? (0, n.jsx)("span", { className: u.h5, children: p }) : null,
@@ -44,7 +44,7 @@ l.d(
                     null != d && "" !== d
                         ? (0, n.jsx)("div", {
                               id: g,
-                              children: (0, n.jsx)(a.A, {
+                              children: (0, n.jsx)(r.A, {
                                   text: d,
                                   variant: "body-sm/normal",
                                   color: "text-subtle",

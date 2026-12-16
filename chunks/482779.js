@@ -1,17 +1,17 @@
-var e,
-    o = n(101968),
-    c = n(252268),
-    u = n(143320),
-    a = n(239586),
-    i = n(469520),
-    p = n(447280),
-    f = n(583178),
-    l = "prototype",
-    s = "script",
-    d = f("IE_PROTO"),
+var n,
+    o = e(101968),
+    c = e(252268),
+    u = e(143320),
+    i = e(239586),
+    a = e(469520),
+    p = e(447280),
+    f = e(583178),
+    d = "prototype",
+    l = "script",
+    s = f("IE_PROTO"),
     v = function () {},
     h = function (t) {
-        return "<" + s + ">" + t + "</" + s + ">";
+        return "<" + l + ">" + t + "</" + l + ">";
     },
     b = function (t) {
         (t.write(h("")), t.close());
@@ -23,8 +23,8 @@ var e,
             r = p("iframe");
         return (
             (r.style.display = "none"),
-            i.appendChild(r),
-            (r.src = String("java" + s + ":")),
+            a.appendChild(r),
+            (r.src = String("java" + l + ":")),
             (t = r.contentWindow.document).open(),
             t.write(h("document.F=Object")),
             t.close(),
@@ -33,19 +33,19 @@ var e,
     },
     y = function () {
         try {
-            e = new ActiveXObject("htmlfile");
+            n = new ActiveXObject("htmlfile");
         } catch (t) {}
-        y = "u" > typeof document ? (document.domain && e ? b(e) : m()) : b(e);
-        for (var t = u.length; t--;) delete y[l][u[t]];
+        y = "u" > typeof document ? (document.domain && n ? b(n) : m()) : b(n);
+        for (var t = u.length; t--;) delete y[d][u[t]];
         return y();
     };
-((a[d] = !0),
+((i[s] = !0),
     (t.exports =
         Object.create ||
         function (t, r) {
-            var n;
+            var e;
             return (
-                null !== t ? ((v[l] = o(t)), (n = new v()), (v[l] = null), (n[d] = t)) : (n = y()),
-                void 0 === r ? n : c.f(n, r)
+                null !== t ? ((v[d] = o(t)), (e = new v()), (v[d] = null), (e[s] = t)) : (e = y()),
+                void 0 === r ? e : c.f(e, r)
             );
         }));

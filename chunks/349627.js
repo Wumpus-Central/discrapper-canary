@@ -65,11 +65,11 @@ function o(e, t) {
         throw (i(e), t);
     }
 }
-function c(e, t) {
+function a(e, t) {
     let n = o(e, t);
     return (i(e), n);
 }
-function u(e, t) {
+function c(e, t) {
     return null == t
         ? e
         : new Promise((n, r) => {
@@ -87,7 +87,7 @@ function u(e, t) {
                   : t.addEventListener("abort", i, { once: !0 });
           });
 }
-function a(e) {
+function u(e) {
     console.warn(`[libdiscore] ${e}`);
 }
 __OVERLAY__ ||
@@ -113,12 +113,12 @@ __OVERLAY__ ||
                                 throw (
                                     (i = !0),
                                     (window._libdiscoreUnsupportedBrowser = i),
-                                    a(`Unsupported browser, skipping libdiscore, error: [${e.name}] ${e.message}`),
+                                    u(`Unsupported browser, skipping libdiscore, error: [${e.name}] ${e.message}`),
                                     e
                                 );
                             }
                             if (((r = e), delete n.c[797916], 0 == --_)) throw r;
-                            (a(
+                            (u(
                                 `Failed to import libdiscore-wasm, retrying... (${_} attempts left), ${r.name}: ${r.message}`,
                             ),
                                 await (function (e) {
@@ -127,11 +127,11 @@ __OVERLAY__ ||
                         }
                 })(),
                     (e = await (function (e) {
-                        let { createPromise: t, webpackId: a, name: s } = e;
+                        let { createPromise: t, webpackId: u, name: s } = e;
                         return (async function (e, t) {
                             let {
                                 maxAttempts: n,
-                                isRetryable: a,
+                                isRetryable: u,
                                 retryAfterMs: s,
                                 onRetry: l,
                                 beforeRetry: f,
@@ -146,14 +146,14 @@ __OVERLAY__ ||
                             for (let t = 1; ; t++) {
                                 i(b);
                                 try {
-                                    return await u(Promise.resolve(e(t)), b);
+                                    return await c(Promise.resolve(e(t)), b);
                                 } catch (h) {
-                                    let e = null == a || c(b, () => a(h, t));
+                                    let e = null == u || a(b, () => u(h, t));
                                     if ((i(b), !e || t >= n)) throw h;
-                                    let r = c(b, () => d(t)),
-                                        g = c(b, () => s?.(h)),
+                                    let r = a(b, () => d(t)),
+                                        g = a(b, () => s?.(h)),
                                         w = null != g && Number.isFinite(g) && g > r ? g : r;
-                                    (c(b, () => l?.(h, { attempt: t, delayMs: w })),
+                                    (a(b, () => l?.(h, { attempt: t, delayMs: w })),
                                         await (function (e, t) {
                                             return new Promise(
                                                 null == t
@@ -170,12 +170,12 @@ __OVERLAY__ ||
                                                       },
                                             );
                                         })(w, b),
-                                        null != f && (await u(Promise.resolve(o(b, () => f(h, t))), b)));
+                                        null != f && (await c(Promise.resolve(o(b, () => f(h, t))), b)));
                                 }
                             }
                         })(
                             () => (
-                                performance.mark("importWithRetry:start", { detail: { webpackId: a, name: s } }),
+                                performance.mark("importWithRetry:start", { detail: { webpackId: u, name: s } }),
                                 t()
                             ),
                             {
@@ -183,7 +183,7 @@ __OVERLAY__ ||
                                 delayMs: (e) => Math.min(5e3, 500 * 2 ** (e - 1)),
                                 isRetryable: (e) => (
                                     console.log(e),
-                                    !(a in n.c) ||
+                                    !(u in n.c) ||
                                         (console.log(
                                             "Module was found in webpack cache so it has loaded from the network and webpack will not retry",
                                         ),

@@ -36,7 +36,7 @@ n.d(
                     [p],
                 ),
                 [x, _] = i.useReducer(y, { focusedX: u, focusedY: d, columnCounts: n }),
-                { columnCounts: j, focusedX: C, focusedY: S } = x,
+                { columnCounts: C, focusedX: j, focusedY: S } = x,
                 [N] = i.useState(() => (0, r.nF)(_, 16));
             return (
                 i.useEffect(() => {
@@ -59,15 +59,15 @@ n.d(
                         } = e,
                         y = i.useRef(p),
                         x = c(a(t, u, d)),
-                        [_, j] = i.useState(!1),
-                        [C, S] = i.useState(!1),
+                        [_, C] = i.useState(!1),
+                        [j, S] = i.useState(!1),
                         [N, v] = i.useState(!1),
                         [b] = i.useState(
                             () =>
                                 new r.Lp((e) => {
                                     let [t, n] = e.split(",").map(Number);
                                     return () => {
-                                        (j(!0), g({ type: l.n.SET_FOCUSED_POSITION, x: t, y: n }));
+                                        (C(!0), g({ type: l.n.SET_FOCUSED_POSITION, x: t, y: n }));
                                     };
                                 }),
                         );
@@ -100,22 +100,22 @@ n.d(
                             },
                             [g, u, d, h, t, R],
                         ),
-                        [k, w] = i.useState(!1);
+                        [k, L] = i.useState(!1);
                     i.useEffect(() => {
                         if (!k || !_) return;
-                        w(!1);
+                        L(!1);
                         let e = c(a(t, u, d));
                         if (null != e) return void R(e);
-                        j(!1);
+                        C(!1);
                         let n = c(a(t));
                         null != n && R(n);
                     }, [t, k, _, R, u, d]);
-                    let L = i.useCallback((e) => {
-                        y.current && null == e && w(!0);
+                    let w = i.useCallback((e) => {
+                        y.current && null == e && L(!0);
                     }, []);
                     (i.useEffect(() => {
-                        _ && C && null != x && (R(x), S(!1));
-                    }, [C, x]),
+                        _ && j && null != x && (R(x), S(!1));
+                    }, [j, x]),
                         i.useEffect(() => {
                             _ && (N || O(u, d), v(!1));
                         }, [u, d]));
@@ -178,7 +178,7 @@ n.d(
                         M = i.useCallback(
                             (e) =>
                                 e.currentTarget !== e.target
-                                    ? (_ || (j(!0), v(!0)), !1)
+                                    ? (_ || (C(!0), v(!0)), !1)
                                     : _
                                       ? (T(!1), !1)
                                       : void (E && null != x ? O(u, d) : T(!0)),
@@ -187,7 +187,7 @@ n.d(
                         D = i.useCallback((e) => {
                             if (e.target !== e.currentTarget) {
                                 if (e.currentTarget.contains(e.relatedTarget)) return !1;
-                                j(!1);
+                                C(!1);
                             }
                         }, []),
                         U = i.useMemo(() => Math.max(...n), [n]),
@@ -214,9 +214,9 @@ n.d(
                                     tabIndex: E && e === u && n === d ? 0 : -1,
                                     onFocus: b.get(`${e},${n}`),
                                 };
-                                return (e === u && n === d && (i.ref = L), i);
+                                return (e === u && n === d && (i.ref = w), i);
                             },
-                            [t, E, u, d, b, L],
+                            [t, E, u, d, b, w],
                         ),
                         K = i.useCallback((e) => ({ role: "row", "aria-rowindex": e + 1 }), []);
                     return i.useMemo(
@@ -225,8 +225,8 @@ n.d(
                     );
                 })({
                     navId: t,
-                    columnCounts: j,
-                    focusedX: C,
+                    columnCounts: C,
+                    focusedX: j,
                     focusedY: S,
                     dispatch: N,
                     onSelect: m,

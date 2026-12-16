@@ -1,4 +1,4 @@
-n.d(t, { u: () => S, default: () => T });
+n.d(t, { u: () => p, default: () => T });
 var i = n(477900),
     s = n(582128),
     l = n(855986),
@@ -8,8 +8,8 @@ var i = n(477900),
     d = n(691885),
     u = n(683071),
     c = n(56562),
-    A = n(626584),
-    h = n(967198),
+    h = n(626584),
+    A = n(967198),
     m = n(594061),
     E = n(617617);
 function g() {
@@ -19,16 +19,16 @@ var I = n(244696),
     C = n(49999),
     N = n(146587),
     _ = n(975366);
-let S = "GUILD_THEME_NUX_MODAL",
-    p = new A.A("GuildThemeNuxModal");
+let p = "GUILD_THEME_NUX_MODAL",
+    S = new h.A("GuildThemeNuxModal");
 function T(e) {
-    let { guildId: t, markAsDismissed: n, transitionState: A, onClose: E } = e,
-        [S, T] = s.useState(g),
+    let { guildId: t, markAsDismissed: n, transitionState: h, onClose: E } = e,
+        [p, T] = s.useState(g),
         [M, f] = s.useState(null),
         [b, L] = s.useState("init"),
-        x = S === c.tI.PERSONAL,
-        D = (0, l.bG)([h.A], () => h.A.getGuildId()),
-        R = (0, l.bG)(
+        x = p === c.tI.PERSONAL,
+        D = (0, l.bG)([A.A], () => A.A.getGuildId()),
+        G = (0, l.bG)(
             [I.A],
             () => {
                 let e = I.A.getGuildThemeSnapshot(t);
@@ -36,7 +36,7 @@ function T(e) {
             },
             [t],
         ),
-        G = x ? null : R;
+        R = x ? null : G;
     s.useEffect(() => {
         D !== t && E();
     }, [t, E, D]);
@@ -53,7 +53,7 @@ function T(e) {
                         (await (0, m.JM)(n), await (0, m.Sh)(e));
                     })(t, x);
                 } catch (e) {
-                    (p.error("Failed to save guild theme NUX preference", e), f(N.intl.string(N.t.fEptJP)), L("init"));
+                    (S.error("Failed to save guild theme NUX preference", e), f(N.intl.string(N.t.fEptJP)), L("init"));
                     return;
                 }
                 (L("submitted"), n(C.i.TAKE_ACTION), await E());
@@ -72,14 +72,14 @@ function T(e) {
         P = x ? N.intl.string(N.t.cvoikF) : N.intl.string(N.t["cY+Oob"]);
     return (0, i.jsx)(r.k, {
         size: "md",
-        transitionState: A,
+        transitionState: h,
         onClose: y,
         gradientColor: "blue",
         graphic: {
             type: "dynamic",
             component: a.DynamicGraphicComponent.GUILD_THEME_NUX_PREVIEW,
             aspectRatio: "16/9",
-            props: { themeSettings: G },
+            props: { themeSettings: R },
         },
         title: N.intl.string(N.t.Q9zFy9),
         subtitle: N.intl.string(N.t.XLpBLj),
@@ -100,7 +100,7 @@ function T(e) {
                 (0, i.jsx)(d.l, {
                     selectionMode: "single",
                     options: H,
-                    value: S,
+                    value: p,
                     onSelectionChange: O,
                     fullWidth: !0,
                     label: N.intl.string(N.t.Q7mm4g),

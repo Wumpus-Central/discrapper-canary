@@ -2079,11 +2079,11 @@ function e3(e) {
     }));
 var e6 = n(355097),
     e5 = n(731854);
-let e8 = window.DiscordNative;
+let e4 = window.DiscordNative;
 Y.dispatcher.getDispatchHandler = function (e) {
     return e$[e];
 };
-let e4 = new c.A("ConnectionStore"),
+let e8 = new c.A("ConnectionStore"),
     e7 = 0,
     e9 = null,
     te = !0,
@@ -2127,17 +2127,17 @@ class tl extends a.Ay.Store {
 let to = new tl(l.h, {
     START_SESSION: function () {
         return Y.isClosed()
-            ? (e4.verbose("Socket is reconnecting because of starting new session"), Y.connect())
-            : (e4.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
+            ? (e8.verbose("Socket is reconnecting because of starting new session"), Y.connect())
+            : (e8.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
     },
     LOGIN_SUCCESS: function () {
         return (
-            e4.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
+            e8.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
             !!Y.isSessionEstablished() && (Y.close(), Y.connect())
         );
     },
     LOGOUT: function (e) {
-        (e.isSwitchingAccount && K.handleAccountSwitch(), e4.verbose("Closing socket because of logout"), Y.close());
+        (e.isSwitchingAccount && K.handleAccountSwitch(), e8.verbose("Closing socket because of logout"), Y.close());
     },
     CLEAR_CACHES: function (e) {
         return (
@@ -2165,7 +2165,7 @@ let to = new tl(l.h, {
                         window?.performance?.getEntriesByType?.("navigation")?.[0]?.type === "reload" ||
                         n ||
                         i ||
-                        (await e8?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
+                        (await e4?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
                     ) &&
                         te) ||
                         0)
@@ -2183,7 +2183,7 @@ let to = new tl(l.h, {
         tn = null;
     },
     CONNECTION_CLOSED: function () {
-        (e4.verbose("connection closed dispatched"), (e7 = Date.now()));
+        (e8.verbose("connection closed dispatched"), (e7 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
         if ((e.context === e5.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && ti(), e.state !== V.S7L.DISCONNECTED))
@@ -2206,7 +2206,7 @@ let to = new tl(l.h, {
             if (h.default.getId() !== t.userId) return e;
             if (t.sessionId === e9) {
                 if (null != tn)
-                    return (e4.verbose("Ignoring voice state for own session due to VSU lock on channel:", tn), e);
+                    return (e8.verbose("Ignoring voice state for own session due to VSU lock on channel:", tn), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });
             } else {
                 if (t.guildId !== $.guildId) return e;

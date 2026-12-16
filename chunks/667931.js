@@ -62,7 +62,7 @@ function h(e) {
 function f(e, t) {
     return t.end ?? e.as_of;
 }
-function E(e, t, n, r) {
+function g(e, t, n, r) {
     let l = t
             .map((t) => [Math.max(t.start, n), Math.min(f(e, t), r)])
             .filter((e) => {
@@ -114,7 +114,7 @@ n.d(
             let o = (function l(a, o, d, u) {
                     let p = a[0],
                         h = Math.min(...a.map((e) => e.start)),
-                        g = Math.max(...a.map((t) => f(e, t))),
+                        E = Math.max(...a.map((t) => f(e, t))),
                         T = a.map((t) => f(e, t) - t.start),
                         S = 1 === a.length ? (n.get(p.id) ?? []) : [],
                         C = null == p.requestTiming ? S : S.flatMap(s),
@@ -129,10 +129,10 @@ n.d(
                             span: p,
                             count: a.length,
                             start: h,
-                            end: g,
+                            end: E,
                             totalMs: T.reduce((e, t) => e + t, 0),
                             maxMs: Math.max(...T),
-                            selfMs: g - h - E(e, C, h, g),
+                            selfMs: E - h - g(e, C, h, E),
                             running: null == p.end,
                             failed: null != p.error,
                             parallel: a.some((t) =>
@@ -144,7 +144,7 @@ n.d(
                                     );
                                 }),
                             ),
-                            outlivedParent: g > u && !A,
+                            outlivedParent: E > u && !A,
                             service: O,
                             operation: U,
                             category: y,
@@ -158,7 +158,7 @@ n.d(
                         w = new Map();
                     for (let e of C) i(e) && w.set(_(e), (w.get(_(e)) ?? 0) + 1);
                     let v = new Set(),
-                        b = N.marker ? 1 / 0 : g;
+                        b = N.marker ? 1 / 0 : E;
                     for (let e of C) {
                         let t = _(e);
                         if (i(e) && (w.get(t) ?? 0) >= 4) {
@@ -198,7 +198,7 @@ n.d(
             let s = new Map(
                 e.spans.map((t) => {
                     let [r, s] = l(t);
-                    return [t.id, s - r - E(e, n.get(t.id) ?? [], r, s)];
+                    return [t.id, s - r - g(e, n.get(t.id) ?? [], r, s)];
                 }),
             );
             if (null != t)
