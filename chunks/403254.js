@@ -1,59 +1,62 @@
-(n.r(t), n.d(t, { default: () => g }));
+(n.r(t), n.d(t, { default: () => v }));
 var l = n(477900),
     s = n(582128),
-    a = n(164636),
-    r = n(367513),
-    i = n(401843),
-    o = n(552992),
-    u = n(386467),
-    d = n(853757),
-    c = n(574172),
-    h = n(203736),
-    A = n(175203),
-    I = n(461782),
-    T = n(616356),
-    p = n(734057),
-    C = n(309010),
-    L = n(628983),
-    m = n(164617),
-    E = n(284009),
-    P = n.n(E),
-    U = n(442433),
-    M = n(793574),
-    _ = n(326567),
-    w = n(287809),
-    y = n(480890),
-    b = n(806931),
-    f = n(652215),
-    O = n(146587),
-    x = n(344624);
-let R = [o.z];
-function g(e) {
-    let { windowKey: t, channelId: o, participantId: E } = e,
-        g = (0, a.bG)([p.A], () => p.A.getChannel(o)),
-        S = (0, a.bG)([L.A], () => L.A.getParticipant(o, E), [o, E]),
-        D = null != g && null != S,
-        v = (0, a.bG)([C.Ay], () => C.Ay.getVoiceChannelId() === o);
+    a = n(503698),
+    r = n.n(a),
+    i = n(164636),
+    o = n(821609),
+    u = n(367513),
+    d = n(401843),
+    c = n(552992),
+    h = n(386467),
+    A = n(853757),
+    I = n(574172),
+    T = n(203736),
+    p = n(175203),
+    C = n(461782),
+    L = n(616356),
+    m = n(734057),
+    E = n(309010),
+    P = n(628983),
+    U = n(164617),
+    M = n(284009),
+    _ = n.n(M),
+    w = n(442433),
+    y = n(793574),
+    O = n(326567),
+    b = n(287809),
+    f = n(480890),
+    x = n(806931),
+    R = n(652215),
+    g = n(146587),
+    S = n(344624);
+let D = [c.z];
+function v(e) {
+    let { windowKey: t, channelId: a, participantId: c } = e,
+        M = (0, i.bG)([m.A], () => m.A.getChannel(a)),
+        v = (0, i.bG)([P.A], () => P.A.getParticipant(a, c), [a, c]),
+        G = null != M && null != v,
+        j = (0, i.bG)([E.Ay], () => E.Ay.getVoiceChannelId() === a);
     s.useEffect(() => {
-        (D && v) || c.close(t);
-    }, [D, v, t]);
-    let G = s.useCallback(
+        (G && j) || I.close(t);
+    }, [G, j, t]);
+    let k = s.useCallback(
             (e) => {
                 let { unmountWindow: t } = e;
-                (r.A.returnParticipant(o, E), t());
+                (u.A.returnParticipant(a, c), t());
             },
-            [o, E],
+            [a, c],
         ),
-        j = (function (e) {
+        B = (function (e) {
             let { channel: t } = e;
             return s.useCallback(
                 (e, s, a, r) => {
                     if (null == t) return;
-                    let i = { context: f.BRT.CALL_TILE_POPOUT };
+                    let i = { context: R.BRT.CALL_TILE_POPOUT };
                     switch (e.type) {
-                        case b.lp.HIDDEN_STREAM:
-                        case b.lp.STREAM:
-                            (0, U.L3)(
+                        case x.lp.HIDDEN_STREAM:
+                        case x.lp.STREAM:
+                            (0, w.L3)(
                                 s,
                                 async () => {
                                     let { default: t } = await Promise.all([
@@ -70,12 +73,12 @@ function g(e) {
                                     return (n) =>
                                         (0, l.jsx)(t, {
                                             stream: e.stream,
-                                            appContext: f.BRT.CALL_TILE_POPOUT,
+                                            appContext: R.BRT.CALL_TILE_POPOUT,
                                             minimal: a,
                                             exitFullscreen: () => {},
-                                            onInteraction: (0, y.s)("StreamContextMenu", M.A.CALL_TILE_POPOUT, {
+                                            onInteraction: (0, f.s)("StreamContextMenu", y.A.CALL_TILE_POPOUT, {
                                                 entrypoint: r,
-                                                tileType: b.qs.STREAM,
+                                                tileType: x.qs.STREAM,
                                                 targetUserId: e.user.id,
                                             }),
                                             ...n,
@@ -84,20 +87,20 @@ function g(e) {
                                 i,
                             );
                             return;
-                        case b.lp.USER:
-                            let o = w.default.getUser(e.id);
+                        case x.lp.USER:
+                            let o = b.default.getUser(e.id);
                             if (null != o) {
                                 if (a)
-                                    return (0, _.r)(s, o, t, i, (e, t) => {
-                                        (0, y.s)(e, M.A.CALL_TILE_POPOUT, {
-                                            entrypoint: b.GK.THREE_DOT,
-                                            tileType: b.qs.USER,
+                                    return (0, O.r)(s, o, t, i, (e, t) => {
+                                        (0, f.s)(e, y.A.CALL_TILE_POPOUT, {
+                                            entrypoint: x.GK.THREE_DOT,
+                                            tileType: x.qs.USER,
                                             targetUserId: o.id,
                                         })(t);
                                     });
                                 switch (t.type) {
-                                    case f.rbe.DM:
-                                        return (0, U.L3)(
+                                    case R.rbe.DM:
+                                        return (0, w.L3)(
                                             s,
                                             async () => {
                                                 let { default: e } = await Promise.all([
@@ -155,17 +158,17 @@ function g(e) {
                                                         user: o,
                                                         channel: t,
                                                         showModalItems: !0,
-                                                        onInteraction: (0, y.s)(
+                                                        onInteraction: (0, f.s)(
                                                             "DMUserContextMenu",
-                                                            M.A.CALL_TILE_POPOUT,
-                                                            { entrypoint: r, tileType: b.qs.USER, targetUserId: o.id },
+                                                            y.A.CALL_TILE_POPOUT,
+                                                            { entrypoint: r, tileType: x.qs.USER, targetUserId: o.id },
                                                         ),
                                                     });
                                             },
                                             i,
                                         );
-                                    case f.rbe.GROUP_DM:
-                                        return (0, U.L3)(
+                                    case R.rbe.GROUP_DM:
+                                        return (0, w.L3)(
                                             s,
                                             async () => {
                                                 let { default: e } = await Promise.all([
@@ -212,22 +215,22 @@ function g(e) {
                                                         user: o,
                                                         channel: t,
                                                         showModalItems: !0,
-                                                        onInteraction: (0, y.s)(
+                                                        onInteraction: (0, f.s)(
                                                             "GroupDMUserContextMenu",
-                                                            M.A.CALL_TILE_POPOUT,
-                                                            { entrypoint: r, tileType: b.qs.USER, targetUserId: o.id },
+                                                            y.A.CALL_TILE_POPOUT,
+                                                            { entrypoint: r, tileType: x.qs.USER, targetUserId: o.id },
                                                         ),
                                                     });
                                             },
                                             i,
                                         );
-                                    case f.rbe.GUILD_VOICE:
-                                    case f.rbe.PUBLIC_THREAD:
-                                    case f.rbe.PRIVATE_THREAD:
+                                    case R.rbe.GUILD_VOICE:
+                                    case R.rbe.PUBLIC_THREAD:
+                                    case R.rbe.PRIVATE_THREAD:
                                         let e = t.getGuildId();
                                         return (
-                                            P()(null != e, "GuildID null for guild voice channel"),
-                                            (0, U.L3)(
+                                            _()(null != e, "GuildID null for guild voice channel"),
+                                            (0, w.L3)(
                                                 s,
                                                 async () => {
                                                     let { default: s } = await Promise.all([
@@ -283,12 +286,12 @@ function g(e) {
                                                             channel: t,
                                                             guildId: e,
                                                             showModalItems: !0,
-                                                            onInteraction: (0, y.s)(
+                                                            onInteraction: (0, f.s)(
                                                                 "GuildChannelUserContextMenu",
-                                                                M.A.CALL_TILE_POPOUT,
+                                                                y.A.CALL_TILE_POPOUT,
                                                                 {
                                                                     entrypoint: r,
-                                                                    tileType: b.qs.USER,
+                                                                    tileType: x.qs.USER,
                                                                     targetUserId: o.id,
                                                                 },
                                                             ),
@@ -300,61 +303,65 @@ function g(e) {
                                 }
                             }
                             return;
-                        case b.lp.ACTIVITY:
+                        case x.lp.ACTIVITY:
                             return;
                     }
                 },
                 [t],
             );
-        })({ channel: g }),
-        k = (0, a.bG)([T.A], () => !!(0, b.Ay)(S) && null == T.A.getActiveStreamForApplicationStream(S.stream)),
-        B = s.useCallback(() => {
-            (0, b.Ay)(S) && (0, i.A9)(S.stream, { forceMultiple: !0 });
-        }, [S]),
-        V = s.useMemo(
+        })({ channel: M }),
+        N = (0, i.bG)([L.A], () => !!(0, x.Ay)(v) && null == L.A.getActiveStreamForApplicationStream(v.stream)),
+        V = s.useCallback(() => {
+            (0, x.Ay)(v) && (0, d.A9)(v.stream, { forceMultiple: !0 });
+        }, [v]),
+        q = s.useMemo(
             () =>
-                null == S
-                    ? O.intl.string(O.t.lfzt24)
-                    : S.type === b.lp.USER
-                      ? S.user.username
-                      : S.type === b.lp.STREAM
-                        ? O.intl.formatToPlainString(O.t["/DC1y9"], { username: S.user.username })
-                        : O.intl.string(O.t["8vlBo7"]),
-            [S],
+                null == v
+                    ? g.intl.string(g.t.lfzt24)
+                    : v.type === x.lp.USER
+                      ? v.user.username
+                      : v.type === x.lp.STREAM
+                        ? g.intl.formatToPlainString(g.t["/DC1y9"], { username: v.user.username })
+                        : g.intl.string(g.t["8vlBo7"]),
+            [v],
         ),
-        q = (0, h.A)();
-    return (0, l.jsx)(d.A, {
+        H = (0, T.A)();
+    return (0, l.jsx)(A.A, {
         withTitleBar: !0,
-        keybinds: R,
+        keybinds: D,
         windowKey: t,
-        title: V,
-        channelId: o,
-        onBeforeUnload: G,
-        appContext: f.BRT.CALL_TILE_POPOUT,
+        title: q,
+        channelId: a,
+        onBeforeUnload: k,
+        appContext: R.BRT.CALL_TILE_POPOUT,
         hideModals: !0,
-        children: D
-            ? (0, l.jsx)(u.A.Provider, {
-                  value: g.guild_id,
-                  children: (0, l.jsx)(I.Ay, {
-                      timeout: 2e3,
+        children: G
+            ? (0, l.jsx)(h.A.Provider, {
+                  value: M.guild_id,
+                  children: (0, l.jsx)(o.N, {
+                      theme: R.NJ8.ONYX,
                       children: (e) =>
-                          (0, l.jsx)("div", {
-                              className: x.V,
-                              onMouseMove: e.onActive,
-                              onMouseDown: e.onActive,
-                              onMouseLeave: e.onForceIdle,
-                              children: (0, l.jsx)(A.Ay, {
-                                  className: x.V,
-                                  participant: S,
-                                  channel: g,
-                                  width: q.width,
-                                  inCall: !0,
-                                  popoutType: m.N.CALL_TILE,
-                                  focused: !0,
-                                  noBorder: !0,
-                                  onContextMenu: j,
-                                  onClick: k ? B : void 0,
-                              }),
+                          (0, l.jsx)(C.Ay, {
+                              timeout: 2e3,
+                              children: (t) =>
+                                  (0, l.jsx)("div", {
+                                      className: r()(S.V, e),
+                                      onMouseMove: t.onActive,
+                                      onMouseDown: t.onActive,
+                                      onMouseLeave: t.onForceIdle,
+                                      children: (0, l.jsx)(p.Ay, {
+                                          className: S.V,
+                                          participant: v,
+                                          channel: M,
+                                          width: H.width,
+                                          inCall: !0,
+                                          popoutType: U.N.CALL_TILE,
+                                          focused: !0,
+                                          noBorder: !0,
+                                          onContextMenu: B,
+                                          onClick: N ? V : void 0,
+                                      }),
+                                  }),
                           }),
                   }),
               })

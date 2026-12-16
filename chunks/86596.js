@@ -130,6 +130,7 @@ class V {
     _lastLayout;
     _lastLayoutChanged = 0;
     _layoutChanges = 0;
+    layoutPaused = !1;
     _layoutBuckets;
     _automaticQualityChanges = 0;
     constructor(e, t) {
@@ -143,9 +144,19 @@ class V {
             (this._lastLayoutChanged = (0, _.tB)()));
     }
     stop() {
-        (this._statInterval.stop(),
-            (this._streamEnd = (0, _.tB)()),
-            this._incrementLayout(this._lastLayout, (this._streamEnd - this._lastLayoutChanged) / 1e3));
+        (this._statInterval.stop(), this.pause(), (this._streamEnd = (0, _.tB)()));
+    }
+    pause() {
+        if (this.layoutPaused || null != this._streamEnd) return;
+        let e = (0, _.tB)();
+        (this._incrementLayout(this._lastLayout, (e - this._lastLayoutChanged) / 1e3),
+            (this._lastLayoutChanged = e),
+            (this.layoutPaused = !0));
+    }
+    resume() {
+        this.layoutPaused &&
+            null == this._streamEnd &&
+            ((this._lastLayoutChanged = (0, _.tB)()), (this.layoutPaused = !1));
     }
     autoQualityChange() {
         this._automaticQualityChanges += 1;
@@ -153,7 +164,7 @@ class V {
     layoutChange(e) {
         if (e === this._lastLayout || null != this._streamEnd) return;
         let t = (0, _.tB)();
-        (this._incrementLayout(this._lastLayout, (t - this._lastLayoutChanged) / 1e3),
+        (this.layoutPaused || this._incrementLayout(this._lastLayout, (t - this._lastLayoutChanged) / 1e3),
             this._layoutChanges++,
             (this._lastLayout = e),
             (this._lastLayoutChanged = t));
@@ -172,7 +183,8 @@ class V {
     }
     getStats() {
         let e = { ...this._layoutBuckets };
-        null == this._streamEnd &&
+        null != this._streamEnd ||
+            this.layoutPaused ||
             (e[this._lastLayout] = (e[this._lastLayout] ?? 0) + ((0, _.tB)() - this._lastLayoutChanged) / 1e3);
         let t = {
             num_layout_changes: this._layoutChanges,
@@ -398,8 +410,12 @@ class X extends A.A {
               )
             : null;
     }
+    _stopFragmentAnalytics(e) {
+        (this.videoStreamStats.pause(),
+            e && (this.videoStreamStats.restartForFragment(), this.soundshareStats.restartForFragment()));
+    }
     _restartFragmentAnalytics() {
-        (this.videoStreamStats.restartForFragment(), this.soundshareStats.restartForFragment());
+        this.videoStreamStats.resume();
     }
     getRegion() {
         return this.analyticsContext.streamRegion;

@@ -4403,7 +4403,7 @@ class nu extends N.A {
         }
         if (this.state !== e4.S7L.DISCONNECTED) {
             let e = this._sfuEndpoint ?? this._sfuEndpointBeforeLoss;
-            (this.context === q.x.DEFAULT && this._flushVideoStreamEndedEvents(i, { sfuMigration: !1, sfuEndpoint: e }),
+            (this._flushVideoStreamEndedEvents(i, { sfuMigration: !1, sfuEndpoint: e }),
                 this._flushVoiceStreamEndedEvents());
             let t = this.getMediaSessionId();
             (eC.Ay.getMediaEngine()
@@ -4490,20 +4490,25 @@ class nu extends N.A {
     _flushVideoStreamEndedEvents(e, t) {
         let { sfuMigration: n, sfuEndpoint: i } = t,
             r = this._videoQuality;
-        if (null == r) return;
-        let a = this._sfuVideoEventsAtLoss;
-        null == a && (r.stop(), (a = this._collectVideoStreamEndedEvents(r)));
-        let s = this._getSfuFragmentAnalyticsProperties({ sfuMigration: n, sfuEndpoint: i });
+        if (null == r) return void this._stopFragmentAnalytics(!1);
+        let a = this._sfuVideoEventsAtLoss ?? this._captureVideoStreamEndedEvents(r),
+            s = this._getSfuFragmentAnalyticsProperties({ sfuMigration: n, sfuEndpoint: i });
         for (let t of a.senders) e$.default.track(e4.HAw.VIDEO_STREAM_ENDED, { ...t, reason: e, ...s });
         for (let t of (null != a.callEnded && e$.default.track(e4.HAw.VIDEO_CALL_ENDED, a.callEnded),
         a.receivers.values()))
             e$.default.track(e4.HAw.VIDEO_STREAM_ENDED, { ...t, reason: e, ...s });
     }
+    _captureVideoStreamEndedEvents(e) {
+        e.stop();
+        let t = this._collectVideoStreamEndedEvents(e);
+        return (this._stopFragmentAnalytics(t.senders.length > 0 || t.receivers.size > 0), t);
+    }
     _flushFinalVideoStreamEndedEvents(e) {
-        this._flushVideoStreamEndedEvents(e, {
+        (this._flushVideoStreamEndedEvents(e, {
             sfuMigration: !1,
             sfuEndpoint: this._sfuEndpoint ?? this._sfuEndpointBeforeLoss,
-        });
+        }),
+            (this._videoQuality = null));
     }
     _collectVideoStreamEndedEvents(e) {
         let t = { senders: [], receivers: new Map(), callEnded: null },
@@ -4810,8 +4815,9 @@ class nu extends N.A {
                 (this._videoQuality = null),
                 this.getOrCreateVideoQuality()?.seedFrom(e, { continueTimeline: 0 === t }));
         }
-        ((this._sfuFragmentStartTime = e), (this._sfuFragmentPrecedingGapMs = t), this._restartFragmentAnalytics());
+        ((this._sfuFragmentStartTime = e), (this._sfuFragmentPrecedingGapMs = t));
     }
+    _stopFragmentAnalytics(e) {}
     _restartFragmentAnalytics() {}
     _resetPerConnectionAnalyticsState() {
         ((this._pings = []),
@@ -4844,12 +4850,13 @@ class nu extends N.A {
     }
     _freezeSfuFragmentAtEndpointLoss() {
         ((this._sfuEndpointLossAt = (0, O.tB)()),
+            this._stopFragmentAnalytics(!1),
             this._spatialAudioSessionStats?.freeze(),
             (this._sfuSpatialNativeStatsAtLoss = this._spatialAudioSessionStats?.takeNativeStats() ?? null),
             this._voiceQuality?.stop(),
             this._systemResponsiveness?.stop());
         let e = this._videoQuality;
-        (null != e && (e.stop(), (this._sfuVideoEventsAtLoss = this._collectVideoStreamEndedEvents(e))),
+        (null != e && (this._sfuVideoEventsAtLoss = this._captureVideoStreamEndedEvents(e)),
             (this._sfuVoiceEventsAtLoss = this._collectVoiceStreamEndedEvents()),
             (this._sfuFragmentStatsAtLoss = {
                 ...this._voiceQuality?.getNetworkStats(),
@@ -5270,7 +5277,8 @@ class nu extends N.A {
         if (null != this._connection && null == this._videoQuality) {
             ((this._videoQuality = new tk(this._connection)),
                 this._videoQuality.updateCallUserIdsCount(this._userIds.size),
-                this._videoQuality.start());
+                this._videoQuality.start(),
+                this._restartFragmentAnalytics());
             let {
                 featureEnabled: e,
                 windowLength: t,
